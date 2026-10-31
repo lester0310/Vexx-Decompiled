@@ -81,7 +81,7 @@ namespace Intersection
     class CBox
     {
     public:
-        CBox();
+        // CBox();
 
         void Enclose(const vector3& point, f32 radius);
         void Enclose(const struct sphere& s);

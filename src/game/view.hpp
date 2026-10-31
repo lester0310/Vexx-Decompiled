@@ -28,7 +28,7 @@ struct vector3
 {
     f32 X, Y, Z;
 
-    void Zero(void) { X = 0.0f; Y = 0.0f; Z = 0.0f; }
+    void Zero(void) { Z = 0.0f; Y = 0.0f; X = 0.0f; }
     void Normalize(void);
 };
 

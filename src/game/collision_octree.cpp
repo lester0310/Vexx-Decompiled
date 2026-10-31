@@ -1,6 +1,7 @@
 #include "game/Q_CollisionOctree.hpp"
 
 extern u8 g_NonCollidingFaceFlags __asm__("lbl_802A6478");
+extern u32 g_SphereQueryCount __asm__("lbl_802A6480");
 
 namespace CollisionOctree
 {
@@ -14,3 +15,115 @@ namespace CollisionOctree
         return g_NonCollidingFaceFlags;
     }
 } // namespace CollisionOctree
+
+CCollisionOctree::CCollisionOctree()
+{
+    m_CachedInfo = 0;
+    Initialize();
+}
+
+CCollisionOctree::~CCollisionOctree()
+{
+    unload();
+    delete m_CachedInfo;
+}
+
+void CCollisionOctree::SetBounds(COneWayOctree<CCollisionOctreeNode>* pNode,
+                                 const CollisionOctree::CBounds& bounds)
+{
+    if (pNode == 0) return;
+    pNode->m_Bounds = bounds;
+    for (s32 oct = 0; oct < 8; ++oct)
+    {
+        COneWayOctree<CCollisionOctreeNode>* child = pNode->m_Children[oct];
+        if (child != 0)
+        {
+            CollisionOctree::CBounds childBounds;
+            volatile s32 dummy[2];
+            childBounds.Build(bounds, (COctant)oct);
+            SetBounds(child, childBounds);
+        }
+    }
+}
+
+void CCollisionOctree::Initialize()
+{
+    m_VertexCount = 0;
+    m_FaceCount = 0;
+    m_NodeCount = 0;
+    m_FaceListTableCount = 0;
+    m_Vertices = 0;
+    m_Faces = 0;
+    m_FacePartitionCount = 0;
+    m_NodeTable = 0;
+    m_FaceListTable = 0;
+    m_Materials = 0;
+    m_RootNode = 0;
+}
+
+void CCollisionOctree::Render(color col) const
+{
+}
+
+void CCollisionOctree::SetMaterial(CCollision& collision) const
+{
+    const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_Face;
+    if (face == 0) return;
+    s32 matIndex = face->m_MaterialIndex;
+    if (matIndex <= 0) return;
+    if (m_Materials == 0) return;
+    struct VectorHead { void* p; CMaterial** start; CMaterial** finish; };
+    VectorHead* vec = (VectorHead*)m_Materials;
+    s32 count = (s32)vec->finish - (s32)vec->start;
+    count >>= 2;
+    if (matIndex > count) return;
+    CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << 2));
+    collision.m_Material = mat;
+    collision.m_MaterialTypes = mat->m_MaterialTypes;
+}
+
+bool CCollisionOctree::FindCollisionFromSphere(CCollision& collision,
+                                              const CSphereCast& sphereCast) const
+{
+    g_SphereQueryCount++;
+    bool res = FindCollisionFromSphere(collision, m_RootNode, sphereCast);
+    if (res)
+    {
+        const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_Face;
+        if (face == 0) return res;
+        s32 matIndex = face->m_MaterialIndex;
+        if (matIndex <= 0) return res;
+        if (m_Materials == 0) return res;
+        struct VectorHead { void* p; CMaterial** start; CMaterial** finish; };
+        VectorHead* vec = (VectorHead*)m_Materials;
+        s32 count = (s32)vec->finish - (s32)vec->start;
+        count >>= 2;
+        if (matIndex > count) return res;
+        CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << 2));
+        collision.m_Material = mat;
+        collision.m_MaterialTypes = mat->m_MaterialTypes;
+    }
+    return res;
+}
+
+void CCollisionOctree::UseCachedNodes(int bUse)
+{
+    CCollisionOctreeCachedInfo* pNew;
+    if (bUse)
+    {
+        if (m_CachedInfo != 0) return;
+        pNew = new CCollisionOctreeCachedInfo;
+        delete m_CachedInfo;
+        m_CachedInfo = pNew;
+    }
+    else
+    {
+        delete m_CachedInfo;
+        m_CachedInfo = 0;
+    }
+}
+
+float CCollisionOctree::SignedDistanceToBoundary(const vector3& point) const
+{
+    return SignedDistanceToBoundary(m_RootNode, point, 1e30f);
+}

@@ -3,6 +3,8 @@ PROVIDE (__stack = 0);
 /* For some reason these two aren't emitted automatically */
 PROVIDE (_ctors = 0x8028b1d8);
 PROVIDE (_dtors = 0x8028b1dc);
+PROVIDE (__builtin_new = 0x80138888);
+PROVIDE (_vt.16CCollisionOctree = 0x802B1028);
 SECTIONS
 {
 	.comment :{ *(.comment)}

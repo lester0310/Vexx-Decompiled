@@ -1,6 +1,8 @@
 #ifndef GAME_Q_COLLISIONOCTREE_HPP
 #define GAME_Q_COLLISIONOCTREE_HPP
 
+#pragma interface
+
 /**
  * @file Q_CollisionOctree.hpp
  * @brief Hierarchical spatial partitioning collision octree, nodes, and MTF file format.
@@ -33,7 +35,12 @@
 
 // Forward declarations
 class Iff;
-class CMaterial;
+class CMaterial
+{
+public:
+    char pad[8];
+    u32  m_MaterialTypes; // 0x08
+};
 
 struct color
 {
@@ -118,6 +125,33 @@ struct CCollisionFileFormat
  *  - 32 bytes (0x20): 8 child pointers (m_Children)
  *  - 36 bytes (0x24): Node payload (m_Value)
  */
+namespace CollisionOctree {
+    struct CBounds;
+}
+
+namespace CollisionOctree
+{
+    /**
+     * @brief Hierarchical bounding box for octree subdivision.
+     * Evidence: Build__Q215CollisionOctree7CBounds (0x8011D718, 316 B).
+     * Size: 24 bytes (0x18).
+     */
+    struct CBounds
+    {
+        CBounds()
+        {
+            m_Min.Zero();
+            m_Max.Zero();
+        }
+
+        vector3 m_Min; // 0x00 - 0x0C (12 bytes)
+        vector3 m_Max; // 0x0C - 0x18 (12 bytes)
+
+        void Build(const CBounds& parent, COctant octant);
+    };
+
+} // namespace CollisionOctree
+
 template <class T>
 class COneWayOctree
 {
@@ -139,9 +173,10 @@ public:
 
     COneWayOctree<T>& operator=(const COneWayOctree<T>& other);
 
-private:
-    COneWayOctree<T>* m_Children[OCTANTS_TOTAL]; // 0x00 - 0x20 (32 bytes)
-    T                 m_Value;                   // 0x20 - 0x44 (36 bytes for CCollisionOctreeNode)
+public:
+    CollisionOctree::CBounds m_Bounds;                   // 0x00 - 0x18 (24 bytes)
+    T                        m_Value;                    // 0x18 - 0x24 (12 bytes)
+    COneWayOctree<T>*        m_Children[OCTANTS_TOTAL];  // 0x24 - 0x44 (32 bytes)
 };
 
 class CCollisionOctreeNode;
@@ -152,19 +187,6 @@ namespace CollisionOctree
     extern u8 m_NonCollidingFaceFlags;
     void SetNonCollidingFaceFlags(u8 flags);
     u8 NonCollidingFaceFlags();
-
-    /**
-     * @brief Hierarchical bounding box for octree subdivision.
-     * Evidence: Build__Q215CollisionOctree7CBounds (0x8011D718, 316 B).
-     * Size: 24 bytes (0x18).
-     */
-    struct CBounds
-    {
-        vector3 m_Min; // 0x00 - 0x0C (12 bytes)
-        vector3 m_Max; // 0x0C - 0x18 (12 bytes)
-
-        void Build(const CBounds& parent, COctant octant);
-    };
 
     /**
      * @brief Node identification and spatial clamp utility.
@@ -201,7 +223,8 @@ namespace CollisionOctree
         // Layout: 28 bytes (0x1C)
         s32     m_VertexIndices[3]; // 0x00 - 0x0C (12 bytes)
         vector3 m_Normal;           // 0x0C - 0x18 (12 bytes)
-        u32     m_MaterialFlags;    // 0x18 - 0x1C (4 bytes)
+        u16     m_Flags;            // 0x18 - 0x1A (2 bytes)
+        u16     m_MaterialIndex;    // 0x1A - 0x1C (2 bytes)
     };
 
     // Debug instrumentation counters (0x802A6480..0x802A64B4)
@@ -250,7 +273,7 @@ public:
 public:
     const CollisionOctree::CFace* const* m_FaceList;        // 0x00 - 0x04 (4 bytes)
     s32                                  m_FaceCount;       // 0x04 - 0x08 (4 bytes)
-    u8                                   m_Provisional[28]; // 0x08 - 0x24 (28 bytes provisional payload)
+    u32                                  m_Flags;           // 0x08 - 0x0C (4 bytes)
 };
 
 /**
@@ -259,11 +282,22 @@ public:
 class CCollisionOctreeCachedInfo
 {
 public:
-    CCollisionOctreeCachedInfo();
+    CCollisionOctreeCachedInfo()
+    {
+        m_End = m_Nodes + 100;
+        m_Unk1B1 = 0x1E;
+        m_Unk1B0 = 0;
+        m_Cur = m_Nodes;
+    }
 
 public:
-    const COneWayOctree<CCollisionOctreeNode>* m_CachedNodes[32];
-    s32                                       m_NumCachedNodes;
+    const COneWayOctree<CCollisionOctreeNode>* m_Nodes[100]; // 0x000 - 0x190
+    const COneWayOctree<CCollisionOctreeNode>** m_Cur;       // 0x190 - 0x194
+    const COneWayOctree<CCollisionOctreeNode>** m_End;       // 0x194 - 0x198
+    Intersection::CBox                         m_Box;       // 0x198 - 0x1B0
+    u8                                         m_Unk1B0;    // 0x1B0
+    u8                                         m_Unk1B1;    // 0x1B1
+    u8                                         m_Pad[2];    // 0x1B2 - 0x1B4
 };
 
 /**
@@ -298,7 +332,17 @@ public:
      */
     struct CMemoryUsage
     {
-        CMemoryUsage();
+        CMemoryUsage()
+        {
+            m_TotalBytes = 0;
+            m_NodeBytes = 0;
+            m_FaceBytes = 0;
+            m_FaceListBytes = 0;
+            m_VertexBytes = 0;
+            m_UnkBytes5 = 0;
+            m_UnkBytes6 = 0;
+            m_UnkBytes7 = 0;
+        }
         CMemoryUsage& operator+=(const CMemoryUsage& other);
         CMemoryUsage& operator-=(const CMemoryUsage& other);
 
@@ -314,7 +358,7 @@ public:
 
 public:
     CCollisionOctree();
-    ~CCollisionOctree(); // Non-virtual (no vtable)
+
 
     // Iff loading and initialization
     void Load(Iff* pIff);
@@ -356,6 +400,9 @@ public:
     bool FindBetterCollisionFromSphere(CCollision& collision,
                                        const CSphereCast& sphereCast) const;
     static bool FindCollisionFromSphere(CCollision& collision,
+                                        COneWayOctree<CCollisionOctreeNode>* pNode,
+                                        const CSphereCast& sphereCast);
+    static bool FindCollisionFromSphere(CCollision& collision,
                                         const COneWayOctree<CCollisionOctreeNode>* pNode,
                                         const CSphereCast& sphereCast,
                                         const Intersection::CBox& box,
@@ -372,15 +419,15 @@ public:
                                        const CCollisionOctreeCachedInfo& cachedInfo);
     void ListNodesTouchingBox(CCollisionOctreeCachedInfo& cachedInfo,
                               const COneWayOctree<CCollisionOctreeNode>* pNode);
-    int UseCachedNodes(int param) const;
+    void UseCachedNodes(int bUse);
 
     // Metrics & Material properties (Radius computes dynamically, not stored in member)
     float Radius() const;
     float SignedDistanceToBoundary(const vector3& point) const;
-    float SignedDistanceToBoundary(const COneWayOctree<CCollisionOctreeNode>& node,
-                                   const vector3& point,
-                                   float maxDist);
-    static float SignedDistanceToBoundary(const COneWayOctree<CCollisionOctreeNode>& node,
+    static float SignedDistanceToBoundary(const COneWayOctree<CCollisionOctreeNode>* pNode,
+                                          const vector3& point,
+                                          float maxDist);
+    static float SignedDistanceToBoundary(const COneWayOctree<CCollisionOctreeNode>* pNode,
                                           const vector3& point,
                                           float maxDist,
                                           const CollisionOctree::CNodeID::COtNodeID& nodeID);
@@ -410,6 +457,9 @@ public:
     CollisionOctree::CBounds             m_ScaledBounds;        // 0x40 - 0x58 [Load: 0x8011EE50 from MTF SBou]
     COneWayOctree<CCollisionOctreeNode>* m_RootNode;            // 0x58 [unload: 0x8011F274, 0x8011F2EC]
     CMemoryUsage                         m_MemoryUsage;         // 0x5C - 0x7C (32 B = 8 words) [unload: 0x8011F304..0x8011F384]
+    CCollisionOctreeCachedInfo*          m_CachedInfo;          // 0x7C - 0x80
+
+    virtual ~CCollisionOctree();
 };
 
 #endif // GAME_Q_COLLISIONOCTREE_HPP
