@@ -1,0 +1,30 @@
+#include "allocator_lifecycle.hpp"
+#include "bucket_pool.hpp"
+#ifdef TARGET_GC
+extern void *legacy_new_object(game_size_t) __asm__("__nw__FUi");
+extern char lbl_802B21A0[];
+extern "C" void *fn_8024F5F8(void *, unsigned int, unsigned int, unsigned int,
+    const void *, unsigned int, unsigned int, unsigned int);
+#endif
+extern "C" void fn_80159658()
+{
+#ifdef TARGET_GC
+    char index;
+    if (!lbl_802A79D8) {
+        index = 0;
+        void *pool = legacy_new_object(sizeof(MemoryBucketPool));
+        register void **alloc_slot __asm__("r30") = &_vexx_allocator;
+        lbl_802A79D8 = fn_8024F5F8(pool, 256, 32, 0, &index, 0, 0, 1030);
+        void *backend = legacy_new_object(4);
+        *alloc_slot = backend;
+        *static_cast<void **>(backend) = lbl_802B21A0;
+    }
+    if (!lbl_802A79DC) {
+        index = 0;
+        void *pool = legacy_new_object(sizeof(MemoryBucketPool));
+        lbl_802A79DC = fn_8024F5F8(pool, 256, 32, 0, &index, 0, 0, 225);
+    }
+#else
+    initialize_native_pool_objects();
+#endif
+}

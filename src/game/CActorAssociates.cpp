@@ -1,26 +1,12 @@
-#include <game/CActorAssociates.hpp>
-/*
-class CActor : public safe_ptr<CActor> {
-    public:
-
-};
-
-struct safe_ptr<CActor> {
-    int m_safe_ptr_6CActor_0x0;
-    int m_safe_ptr_6CActor_0x4;
-    int m_safe_ptr_6CActor_0x8;
-};
-
-safe_ptr<CActor>::safe_ptr(){
-    return;
-};
-*/
+#include "CActorAssociates.hpp"
+#ifdef TARGET_GC
+inline void *operator new(game_size_t, void *storage) { return storage; }
+#else
+#include <new>
+#endif
 CActorAssociates::CActorAssociates()
 {
-    //safe_ptr<CActor>::safe_ptr();
-    return;
-};
-CActorAssociates::~CActorAssociates()
-{
-    return;
-};
+    ::new (&actors_3c) ActorList(x_std::allocator<safe_ptr<CActor> >());
+    unknown_1c = 0;
+    unknown_20 = 0;
+}

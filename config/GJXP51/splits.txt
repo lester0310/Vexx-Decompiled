@@ -17,14 +17,114 @@ game/INPUTQ.cpp:
 	.data       start:0x8029CAF0 end:0x8029CAF8
 	.bss        start:0x802E6518 end:0x802E7924
 
+game/view.cpp:
+	.text       start:0x80011718 end:0x80011724
+
+game/x_string_reserve.cpp:
+	.text       start:0x80014EA8 end:0x80015058
+
+game/string_allocator.cpp:
+	.text       start:0x80015C1C end:0x80015C30
+
+game/x_string_delete.cpp:
+	.text       start:0x80015C30 end:0x80015CA4
+
+game/x_string_copy_ctor.cpp:
+	.text       start:0x80015CA4 end:0x80015D4C
+
+game/x_string_cstr_ctor.cpp:
+	.text       start:0x80015D4C end:0x80015E00
+
+game/x_string_assign_count.cpp:
+	.text       start:0x80015E00 end:0x80015ED8
+
+game/x_string_assign_fill.cpp:
+	.text       start:0x80015ED8 end:0x80015FAC
+
+game/x_string_data.cpp:
+	.text       start:0x80015FAC end:0x80015FB4
+
+game/x_string_resize.cpp:
+	.text       start:0x80016020 end:0x8001609C
+
+game/x_string_clear.cpp:
+	.text       start:0x8001609C end:0x800160B8
+
+game/x_string_swap.cpp:
+	.text       start:0x800166BC end:0x800166D0
+
+game/x_string_lower.cpp:
+	.text       start:0x80016A48 end:0x80016A84
+
+game/game_allocator.cpp:
+	.text       start:0x8004448C end:0x80044584
+
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
 game/CActorAssociates.cpp:
-	.text       start:0x800FDF70 end:0x800FE04C
+	.text       start:0x800FDF70 end:0x800FDFD4
+
+game/CActorAssociates_destroy.cpp:
+	.text       start:0x800FDFD4 end:0x800FE04C
 
 game/CDamageInfo.cpp:
 	.text       start:0x80123678 end:0x801236B8
+
+game/allocator_debug_dispatch.cpp:
+	.text       start:0x8013890C end:0x80138938
+
+game/x_memcpy.cpp:
+	.text       start:0x80138D84 end:0x80138EE4
+
+game/x_random.cpp:
+	.text       start:0x801397F4 end:0x8013987C
+
+game/x_frand.cpp:
+	.text       start:0x8013987C end:0x801398F0
+	.rodata     start:0x80271C40 end:0x80271C50
+
+game/x_string.cpp:
+	.text       start:0x801398F0 end:0x8013995C
+
+game/x_strncpy.cpp:
+	.text       start:0x8013995C end:0x801399C8
+
+game/x_strcat.cpp:
+	.text       start:0x801399C8 end:0x80139A04
+
+game/x_strcompare.cpp:
+	.text       start:0x80139A04 end:0x80139AA4
+
+game/x_strnicmp.cpp:
+	.text       start:0x80139AA4 end:0x80139B34
+
+game/x_stricmp.cpp:
+	.text       start:0x80139B34 end:0x80139B78
+
+game/x_strstr.cpp:
+	.text       start:0x80139B78 end:0x80139BEC
+
+game/x_character.cpp:
+	.text       start:0x80139BEC end:0x80139C84
+
+game/x_strupr.cpp:
+	.text       start:0x80139C84 end:0x80139CBC
+
+game/x_memcpy_pointer.cpp:
+	.text       start:0x80139CBC end:0x80139CDC
+
+game/x_memory.cpp:
+	.text       start:0x80139CDC end:0x80139DE8
+
+game/x_case.cpp:
+	.text       start:0x80139DE8 end:0x80139E08
+
+game/small_block_init.cpp:
+	.text       start:0x80139F10 end:0x80139F78
+
+game/small_block.cpp:
+	.text       start:0x80139F78 end:0x8013A098
 
 game/x_SetPrintHandlers.cpp:
 	.text       start:0x8013ABBC end:0x8013ABF8
@@ -33,3 +133,105 @@ game/AudioInstance.cpp:
 	.text       start:0x8013B9A8 end:0x8014358C
 	.data       start:0x802A4A20 end:0x802A678C
 	.bss        start:0x8030B3DC end:0x8030B400
+
+game/allocator_factory.cpp:
+	.text       start:0x80159658 end:0x80159718
+
+game/allocator_install.cpp:
+	.text       start:0x8015971C end:0x801597B0
+
+game/allocator_callbacks.cpp:
+	.text       start:0x801597B0 end:0x80159810
+
+game/allocator_callback_release.cpp:
+	.text       start:0x80159810 end:0x80159860
+
+game/string_allocate.cpp:
+	.text       start:0x80159860 end:0x801598C0
+
+game/string_release.cpp:
+	.text       start:0x801598C0 end:0x80159910
+
+game/allocator_context_allocate.cpp:
+	.text       start:0x80159910 end:0x80159970
+
+game/allocator_context_debug.cpp:
+	.text       start:0x80159970 end:0x801599E0
+
+game/allocator_context_release.cpp:
+	.text       start:0x801599E0 end:0x80159A3C
+
+game/allocator_flush.cpp:
+	.text       start:0x80159A3C end:0x80159A70
+
+game/allocator_ensure.cpp:
+	.text       start:0x80159AB4 end:0x80159AD4
+
+game/allocator_end.cpp:
+	.text       start:0x80159AD4 end:0x80159B44
+
+game/allocator_access.cpp:
+	.text       start:0x80159B44 end:0x80159B54
+
+game/allocator_debug_print.cpp:
+	.text       start:0x80159B54 end:0x80159B84
+
+game/allocator_terminate.cpp:
+	.text       start:0x80159B84 end:0x80159BB4
+
+game/bucket_page.cpp:
+	.text       start:0x80207978 end:0x80207A90
+
+game/bucket_core.cpp:
+	.text       start:0x80207BE0 end:0x80207F7C
+
+game/bucket_create_page.cpp:
+	.text       start:0x8020838C end:0x802083C8
+
+game/bucket_available.cpp:
+	.text       start:0x802083C8 end:0x80208410
+
+game/bucket_reset.cpp:
+	.text       start:0x8020858C end:0x8020860C
+
+game/safe_ptr.cpp:
+	.text       start:0x802257A8 end:0x802257C0
+
+game/safe_ptr_destroy.cpp:
+	.text       start:0x802257C0 end:0x80225804
+
+game/safe_ptr_access.cpp:
+	.text       start:0x802260E8 end:0x802260F0
+
+game/safe_ptr_link.cpp:
+	.text       start:0x802260F0 end:0x80226134
+
+game/safe_ptr_copy_assign.cpp:
+	.text       start:0x80226134 end:0x8022617C
+
+game/actor_list_clear.cpp:
+	.text       start:0x8023EA30 end:0x8023EAEC
+
+game/actor_list_begin.cpp:
+	.text       start:0x8023EEA0 end:0x8023EEB0
+
+game/actor_list_const.cpp:
+	.text       start:0x8023EEBC end:0x8023EED8
+
+game/actor_list_init.cpp:
+	.text       start:0x80246270 end:0x802462A8
+
+game/actor_list.cpp:
+	.text       start:0x802462A8 end:0x80246370
+
+game/bucket_pool.cpp:
+	.text       start:0x8024F6EC end:0x8024F878
+
+game/actor_list_erase.cpp:
+	.text       start:0x80251AD0 end:0x80251B7C
+
+game/safe_ptr_copy.cpp:
+	.text       start:0x80251B7C end:0x80251BB4
+
+game/actor_list_push.cpp:
+	.text       start:0x80251D74 end:0x80251E30

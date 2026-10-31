@@ -1,0 +1,33 @@
+#ifndef GAME_ALLOCATOR_CALLBACKS_HPP
+#define GAME_ALLOCATOR_CALLBACKS_HPP
+#include "game_allocator.hpp"
+#ifdef TARGET_GC
+enum { allocator_header_size = 4 };
+#else
+#include <cstddef>
+enum { allocator_header_size = alignof(std::max_align_t) };
+#endif
+
+typedef void *(*GameAllocationCallback)(unsigned int);
+typedef void (*GameReleaseCallback)(void *);
+extern GameAllocationCallback lbl_8029CB70;
+extern GameReleaseCallback _deallocator_function;
+void set_string_allocator(GameAllocationCallback, GameReleaseCallback);
+
+// Pools are opaque at this callback boundary; their layouts are in bucket_pool.hpp.
+extern void *(*lbl_802A6668)(unsigned int, const char *, int);
+extern void *lbl_802A79D8;
+extern void *lbl_802A79DC;
+extern "C" {
+void *fn_801597B0(unsigned int size);
+void fn_80159810(void *pointer);
+void *fn_80159860(unsigned int size);
+void fn_801598C0(void *pointer);
+void *fn_80159910(void *context, unsigned int size);
+void *fn_80159970(void *context, unsigned int size, const char *tag, int detail);
+void fn_801599E0(void *context, void *pointer);
+void *fn_8013890C(unsigned int size, const char *tag, int detail);
+void *fn_8024F6EC(void *pool, unsigned int total_size);
+void fn_8024F7DC(void *pool, void *allocation);
+}
+#endif

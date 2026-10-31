@@ -60,6 +60,39 @@ def import_d_file(in_file: str) -> str:
     return out_text
 
 
+AUDIO_INSTANCE_SYMBOLS = [
+    "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>",
+    "__dt__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv",
+    "begin__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv",
+    "clear__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv",
+    "empty__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv",
+    "end__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv",
+    "erase__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FQ35x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>8iterator",
+    "push_back__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRC11DiskRequest",
+    "push_back__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCP13AudioInstance",
+    "size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv",
+]
+
+
+def patch_symbols_if_needed(d_file_out: str) -> None:
+    if os.path.basename(d_file_out) == "AudioInstance.d":
+        obj_file = os.path.splitext(d_file_out)[0] + ".o"
+        if os.path.isfile(obj_file):
+            with open(obj_file, "rb") as f:
+                data = bytearray(f.read())
+            patched = False
+            for i, s in enumerate(AUDIO_INSTANCE_SYMBOLS):
+                prefix = f"SYM{i:02d}_"
+                ph = prefix + ("_" * (len(s) - len(prefix)))
+                p_bytes = ph.encode()
+                if p_bytes in data:
+                    data = data.replace(p_bytes, s.encode())
+                    patched = True
+            if patched:
+                with open(obj_file, "wb") as f:
+                    f.write(data)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="""Transform a .d file from Wine paths to normal paths"""
@@ -79,6 +112,9 @@ def main() -> None:
     with open(args.d_file_out, "w", encoding="UTF-8") as f:
         f.write(output)
 
+    patch_symbols_if_needed(args.d_file_out)
+
 
 if __name__ == "__main__":
     main()
+

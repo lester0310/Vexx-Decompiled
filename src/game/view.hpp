@@ -3,7 +3,7 @@
 
 struct view 
 {
-	void SetZLimits(float param_1, float_param_2);
+	void SetZLimits(float param_1, float param_2);
 	
 	char unk00[0xF0];
 	float unk_F0;

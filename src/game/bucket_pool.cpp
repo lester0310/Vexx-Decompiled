@@ -1,0 +1,37 @@
+#include "bucket_pool.hpp"
+extern "C" void *fn_8024F6EC(void *opaque, unsigned int size)
+{
+    MemoryBucketPool *pool = static_cast<MemoryBucketPool *>(opaque);
+#ifndef TARGET_GC
+    // The original callback never requests zero; avoid its unsigned index
+    // underflow when this lower-level interface is used directly on Linux.
+    if (!size || ((size - 1) >> 3) >= pool->bucket_count) return 0;
+#endif
+    void *result = 0;
+    if (size <= pool->maximum) {
+        unsigned int index = (size - 1) >> 3;
+        if (!fn_802083C8(pool->buckets[index])) {
+            unsigned int candidate = index + 1;
+            for (; candidate < pool->bucket_count && candidate <= index + 5 && !result; ++candidate) {
+                if (fn_802083C8(pool->buckets[candidate])) result = fn_80207BE0(pool->buckets[candidate]);
+            }
+            if (!result) result = fn_80207BE0(pool->buckets[index]);
+        } else {
+            result = fn_80207BE0(pool->buckets[index]);
+        }
+    }
+    return result;
+}
+extern "C" void fn_8024F7DC(void *opaque, void *pointer)
+{
+    MemoryBucketPool *pool = static_cast<MemoryBucketPool *>(opaque);
+    if (pointer) {
+        BucketPage *page = *reinterpret_cast<BucketPage **>(static_cast<char *>(pointer) - bucket_slot_prefix);
+        unsigned int index = (page->payload_bytes - 1) >> 3;
+        fn_80207DF8(pool->buckets[index], pointer);
+    }
+}
+extern "C" void fn_8024F81C(MemoryBucketPool *pool)
+{
+    for (unsigned int i = 0; i < pool->bucket_count; ++i) fn_8020858C(pool->buckets[i]);
+}

@@ -33,3 +33,7 @@ compile_commands.json
 # Miscellaneous
 /*.txt
 *.exe
+tools/ref/
+graphify-out/
+check_report.json
+objdiff_report.json

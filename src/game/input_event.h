@@ -1,6 +1,11 @@
-typedef struct input_event {
-    int* member1;
-    int* member2;
-    int* member3;
-    int* member4; /* PlaceHolder Structure */
-} input_event;
+#ifndef GAME_INPUT_EVENT_H
+#define GAME_INPUT_EVENT_H
+
+// Original routines copy five 32-bit words. Semantic names for the first
+// four are unknown; the final word is compared as a signed sorting key.
+struct input_event {
+    int words[4];
+    int sort_key;
+};
+
+#endif

@@ -298,13 +298,85 @@ config.libs = [
         "cflags": cflags_game,
         "progress_category": "game",  # str | List[str]
         "objects": [
-            Object(NonMatching, "game/x_SetPrintHandlers.cpp"),
-            Object(NonMatching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
-            Object(NonMatching, "game/SetZLimits.cpp"),
-            Object(NonMatching, "game/INPUTQ.cpp"),
-            Object(NonMatching, "game/AudioInstance.cpp"),
-            Object(NonMatching, "game/CActorAssociates.cpp"),
-            Object(NonMatching, "game/CDamageInfo.cpp"),
+            Object(Matching, "game/x_SetPrintHandlers.cpp"),
+            Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
+            Object(Matching, "game/SetZLimits.cpp"),
+            Object(Matching, "game/view.cpp"),
+            Object(Matching, "game/INPUTQ.cpp"),
+            Object(Matching, "game/AudioInstance.cpp"),
+            Object(Matching, "game/CActorAssociates.cpp"),
+            Object(Matching, "game/CActorAssociates_destroy.cpp"),
+            Object(Matching, "game/CDamageInfo.cpp"),
+            Object(Matching, "game/safe_ptr.cpp"),
+            Object(Matching, "game/safe_ptr_access.cpp"),
+            Object(Matching, "game/safe_ptr_destroy.cpp"),
+            Object(Matching, "game/safe_ptr_link.cpp"),
+            Object(Matching, "game/safe_ptr_copy_assign.cpp"),
+            Object(Matching, "game/game_allocator.cpp"),
+            Object(Matching, "game/actor_list.cpp"),
+            Object(Matching, "game/actor_list_init.cpp"),
+            Object(Matching, "game/actor_list_clear.cpp"),
+            Object(Matching, "game/actor_list_push.cpp"),
+            Object(Matching, "game/actor_list_erase.cpp"),
+            Object(Matching, "game/safe_ptr_copy.cpp"),
+
+            Object(Matching, "game/actor_list_begin.cpp"),
+            Object(Matching, "game/actor_list_const.cpp"),
+            Object(Matching, "game/allocator_callbacks.cpp"),
+            Object(Matching, "game/allocator_callback_release.cpp"),
+            Object(Matching, "game/string_allocate.cpp"),
+            Object(Matching, "game/string_release.cpp"),
+            Object(Matching, "game/string_allocator.cpp"),
+            Object(Matching, "game/x_string.cpp"),
+            Object(Matching, "game/x_memory.cpp"),
+            Object(Matching, "game/x_memcpy.cpp"),
+            Object(Matching, "game/x_string_delete.cpp"),
+            Object(Matching, "game/x_string_copy_ctor.cpp"),
+            Object(Matching, "game/x_string_cstr_ctor.cpp"),
+            Object(Matching, "game/x_string_assign_count.cpp"),
+            Object(Matching, "game/x_string_assign_fill.cpp"),
+            Object(Matching, "game/x_string_data.cpp"),
+            Object(Matching, "game/x_string_clear.cpp"),
+            Object(Matching, "game/x_string_swap.cpp"),
+            Object(Matching, "game/x_string_lower.cpp"),
+            Object(Matching, "game/x_string_resize.cpp"),
+            Object(NonMatching, "game/x_string_reserve.cpp"),
+            Object(Matching, "game/x_memcpy_pointer.cpp"),
+            Object(Matching, "game/x_character.cpp"),
+            Object(Matching, "game/x_strupr.cpp"),
+            Object(Matching, "game/x_case.cpp"),
+
+            Object(Matching, "game/x_stricmp.cpp"),
+            Object(Matching, "game/x_strnicmp.cpp"),
+            Object(Matching, "game/x_random.cpp"),
+            Object(Matching, "game/x_frand.cpp"),
+            Object(Matching, "game/x_strncpy.cpp"),
+            Object(Matching, "game/x_strcat.cpp"),
+            Object(Matching, "game/x_strcompare.cpp"),
+            Object(Matching, "game/x_strstr.cpp"),
+            Object(Matching, "game/allocator_factory.cpp"),
+            Object(Matching, "game/allocator_end.cpp"),
+            Object(Matching, "game/allocator_access.cpp"),
+            Object(Matching, "game/allocator_terminate.cpp"),
+            Object(Matching, "game/allocator_context_allocate.cpp"),
+            Object(Matching, "game/allocator_context_debug.cpp"),
+            Object(Matching, "game/allocator_context_release.cpp"),
+            Object(Matching, "game/allocator_flush.cpp"),
+            Object(Matching, "game/allocator_ensure.cpp"),
+            Object(Matching, "game/allocator_install.cpp"),
+            Object(Matching, "game/allocator_debug_print.cpp"),
+            Object(Matching, "game/allocator_debug_dispatch.cpp"),
+            Object(Matching, "game/bucket_create_page.cpp"),
+
+
+            Object(Matching, "game/small_block.cpp"),
+            Object(Matching, "game/small_block_init.cpp"),
+            Object(Matching, "game/bucket_page.cpp"),
+            Object(Matching, "game/bucket_core.cpp"),
+            Object(Matching, "game/bucket_available.cpp"),
+            Object(Matching, "game/bucket_reset.cpp"),
+            Object(Matching, "game/bucket_pool.cpp"),
+
         ],
     },
 ]
@@ -348,5 +420,10 @@ if args.mode == "configure":
 elif args.mode == "progress":
     # Print progress information
     calculate_progress(config)
+    try:
+        from tools.generate_dashboard import generate_dashboard
+        generate_dashboard()
+    except Exception:
+        pass
 else:
     sys.exit("Unknown mode: " + args.mode)
