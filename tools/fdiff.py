@@ -36,7 +36,9 @@ def parse_disasm(s_path: Path):
     current_fn = None
     fn_insns = []
 
-    fn_regex = re.compile(r"^\.fn\s+([A-Za-z0-9_.$]+)")
+    # Namespaced C++ symbols are emitted by dtk with `::`; retain the entire
+    # qualified name so target and compiled functions can be paired correctly.
+    fn_regex = re.compile(r"^\.fn\s+([A-Za-z0-9_:.$]+)")
     insn_regex = re.compile(r"^\s*/\*\s*([0-9A-Fa-f]+)\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f ]+)\s*\*/\s*(.*)$")
 
     for line in content.splitlines():
@@ -80,6 +82,7 @@ def main():
     parser = argparse.ArgumentParser(description="Side-by-side terminal diff of target vs compiled function.")
     parser.add_argument("unit", help="Unit name e.g. game/x_string_reserve or src/game/x_string_reserve.cpp")
     parser.add_argument("symbol", nargs="?", default=None, help="Mangled symbol name (optional, diffs first or only fn if omitted)")
+    parser.add_argument("--compiled-symbol", default=None, help="Compiled-object symbol when it differs from the target symbol")
     parser.add_argument("-n", "--lines", type=int, default=80, help="Max diff lines to show (default 80)")
     parser.add_argument("--all", action="store_true", help="Show all instructions, not only differing ones")
     parser.add_argument("--no-color", action="store_true", help="Disable colored output")
@@ -142,13 +145,15 @@ def main():
                     print(f"  {fn} ({status})")
                 sys.exit("Please specify a symbol to diff.")
 
-    if symbol not in target_fns:
-        sys.exit(f"Symbol '{symbol}' not found in target. Available: {list(target_fns.keys())}")
-    if symbol not in ours_fns:
-        sys.exit(f"Symbol '{symbol}' not found in compiled object. Available: {list(ours_fns.keys())}")
+    target_symbol = symbol
+    compiled_symbol = args.compiled_symbol or symbol
+    if target_symbol not in target_fns:
+        sys.exit(f"Symbol '{target_symbol}' not found in target. Available: {list(target_fns.keys())}")
+    if compiled_symbol not in ours_fns:
+        sys.exit(f"Symbol '{compiled_symbol}' not found in compiled object. Available: {list(ours_fns.keys())}")
 
-    L_insns = target_fns[symbol]
-    R_insns = ours_fns[symbol]
+    L_insns = target_fns[target_symbol]
+    R_insns = ours_fns[compiled_symbol]
 
     L_bytes = len(L_insns) * 4
     R_bytes = len(R_insns) * 4
@@ -168,7 +173,8 @@ def main():
     red_col = COLOR_RED if use_color else ""
     green_col = COLOR_GREEN if use_color else ""
 
-    print(f"{header_col}Diffing {symbol} in {unit}:{reset_col}")
+    label = target_symbol if target_symbol == compiled_symbol else f"{target_symbol} (compiled as {compiled_symbol})"
+    print(f"{header_col}Diffing {label} in {unit}:{reset_col}")
     print(f"Target size: {L_bytes} B ({len(L_insns)} insns) | Ours size: {R_bytes} B ({len(R_insns)} insns)")
     print(f"Exact opcode match: {exact_matches}/{max_len} ({pct:.2f}%)\n")
 
