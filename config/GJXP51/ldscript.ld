@@ -6,6 +6,7 @@ PROVIDE (_dtors = 0x8028b1dc);
 PROVIDE (__builtin_new = 0x80138888);
 PROVIDE (_vt.16CCollisionOctree = 0x802B1028);
 PROVIDE (_15CollisionOctree.m_DebugCountForRayCastInLeaf = 0x802A64B0);
+PROVIDE (_15CollisionOctree.m_DebugCountForSphereCastInLeaf = 0x802A64B4);
 SECTIONS
 {
 	.comment :{ *(.comment)}

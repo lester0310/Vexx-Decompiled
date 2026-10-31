@@ -310,6 +310,7 @@ config.libs = [
             Object(Matching, "game/CActorAssociates.cpp"),
             Object(Matching, "game/CActorAssociates_destroy.cpp"),
             Object(Matching, "game/CDamageInfo.cpp"),
+            Object(Matching, "game/collision_octree_leaf.cpp"),
             Object(Matching, "game/collision_octree_query.cpp"),
             Object(Matching, "game/collision_octree.cpp"),
             Object(Matching, "game/safe_ptr.cpp"),
