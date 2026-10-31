@@ -50,6 +50,9 @@ game/x_string_resize.cpp:
 game/x_string_clear.cpp:
 	.text       start:0x8001609C end:0x800160B8
 
+game/x_string_mutation.cpp:
+	.text       start:0x800160B8 end:0x800166BC
+
 game/x_string_swap.cpp:
 	.text       start:0x800166BC end:0x800166D0
 

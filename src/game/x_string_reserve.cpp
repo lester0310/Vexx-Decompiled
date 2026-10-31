@@ -52,8 +52,13 @@ extern "C" void reserve__Q25x_std6stringFUi(void *object, unsigned int requested
         base = static_cast<StringBufferHeader *>(lbl_8029CB70(request));
 
     base->capacity = new_capacity;
+    asm ("" : : "m"(base->capacity));
+    register int zero __asm__("r0") = 0;
     char *new_data = base->characters;
-    base->characters[0] = (base->length = 0);
+    new_data[0] = zero;
+    asm ("" : : "m"(new_data[0]));
+    base->length = zero;
+    asm ("");
     x_memcpy_pointer(new_data, data, static_cast<int>(length + 1));
     char *empty = m_EmptyData__Q25x_std6string;
     *static_cast<char **>(object) = new_data;

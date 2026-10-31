@@ -1,0 +1,10 @@
+compiler_type = "gcc"
+architecture = "powerpc"
+objdump_command = "build/binutils/powerpc-eabi-objdump -dr -EB -mpowerpc -M broadway"
+
+[weight_overrides]
+# Haifa scheduling and register allocation tuning
+perm_temp_for_expr = 80
+perm_stmt_order = 100
+perm_variable_ordering = 80
+perm_randomize_reg_alloc = 50
