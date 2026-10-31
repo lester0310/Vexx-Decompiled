@@ -56,6 +56,9 @@ game/x_string_mutation.cpp:
 game/x_string_swap.cpp:
 	.text       start:0x800166BC end:0x800166D0
 
+game/x_string_search.cpp:
+	.text       start:0x800166D0 end:0x80016A48
+
 game/x_string_lower.cpp:
 	.text       start:0x80016A48 end:0x80016A84
 

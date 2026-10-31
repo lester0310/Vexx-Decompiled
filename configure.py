@@ -339,6 +339,7 @@ config.libs = [
             Object(Matching, "game/x_string_clear.cpp"),
             Object(Matching, "game/x_string_mutation.cpp"),
             Object(Matching, "game/x_string_swap.cpp"),
+            Object(Matching, "game/x_string_search.cpp"),
             Object(Matching, "game/x_string_lower.cpp"),
             Object(Matching, "game/x_string_resize.cpp"),
             Object(Matching, "game/x_string_reserve.cpp"),
