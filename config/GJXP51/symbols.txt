@@ -4553,7 +4553,7 @@ SignedDistanceToBoundary__16CCollisionOctreePCt13COneWayOctree1Z20CCollisionOctr
 FindCollisionFromSphere__16CCollisionOctreeR10CCollisionPt13COneWayOctree1Z20CCollisionOctreeNodeRC11CSphereCast = .text:0x8011FAD0; // type:function size:0x248
 fn_8011FD18 = .text:0x8011FD18; // type:function size:0x1D4
 fn_8011FEEC = .text:0x8011FEEC; // type:function size:0x130
-CCollisionOctree::Radius = .text:0x8012001C; // type:function size:0x140
+Radius__C16CCollisionOctree = .text:0x8012001C; // type:function size:0x140
 fn_8012015C = .text:0x8012015C; // type:function size:0x128
 fn_80120284 = .text:0x80120284; // type:function size:0x113C
 fn_801213C0 = .text:0x801213C0; // type:function size:0x9D8
@@ -9288,7 +9288,7 @@ pop_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator>Fv = .text:0x802229A8; /
 fn_802229B8 = .text:0x802229B8; // type:function size:0x70
 fn_80222A28 = .text:0x80222A28; // type:function size:0x94
 fn_80222ABC = .text:0x80222ABC; // type:function size:0x34
-max<f>__5x_stdFRCfRCf = .text:0x80222AF0; // type:function size:0x20
+max__H1Zf_5x_stdRCX01T1_RCX01 = .text:0x80222AF0; // type:function size:0x20
 __rf__17safe_ptrCFv = .text:0x80222B10; // type:function size:0x8
 fn_80222B18 = .text:0x80222B18; // type:function size:0x40
 fn_80222B58 = .text:0x80222B58; // type:function size:0x44
