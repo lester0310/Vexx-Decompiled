@@ -12,6 +12,9 @@ Sections:
 game/GC_MemoryUnit.cpp:
 	.text       start:0x80009F5C end:0x8000ACD4
 
+game/GC_DVD.cpp:
+	.text       start:0x8000B318 end:0x8000C14C
+
 game/VRAM_GetRenderTargetSuggestedHeight.cpp:
 	.text       start:0x8000D37C end:0x8000D384
 
@@ -19,6 +22,9 @@ game/INPUTQ.cpp:
 	.text       start:0x8000D4DC end:0x8000D6E4
 	.data       start:0x8029CAF0 end:0x8029CAF8
 	.bss        start:0x802E6518 end:0x802E7924
+
+game/view_core.cpp:
+	.text       start:0x8000E384 end:0x8000E7FC
 
 game/view.cpp:
 	.text       start:0x80011718 end:0x80011724

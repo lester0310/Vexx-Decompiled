@@ -303,6 +303,8 @@ config.libs = [
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
             Object(Matching, "game/SetZLimits.cpp"),
             Object(Matching, "game/view.cpp"),
+            Object(NonMatching, "game/view_core.cpp"),
+            Object(NonMatching, "game/GC_DVD.cpp"),
             Object(Matching, "game/INPUTQ.cpp"),
             Object(Matching, "game/AudioInstance.cpp"),
             Object(Matching, "game/CActorAssociates.cpp"),
