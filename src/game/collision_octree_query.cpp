@@ -23,6 +23,136 @@ bool fn_8011FEEC(CCollision& collision,
 
 extern float x_sqrt(float);
 
+static inline float x_abs(float v)
+{
+    float res = v;
+    if (res < 0.0f)
+        res = -res;
+    return res;
+}
+
+float CCollisionOctree::SignedDistanceToBoundary(const COneWayOctree<CCollisionOctreeNode>* pNode,
+                                                const vector3& point,
+                                                float maxDist)
+{
+    float absMaxDist = x_abs(maxDist);
+
+    if (pNode->m_Bounds.m_Min.X - point.X >= absMaxDist ||
+        point.X - pNode->m_Bounds.m_Max.X >= absMaxDist ||
+        pNode->m_Bounds.m_Min.Z - point.Z >= absMaxDist ||
+        point.Z - pNode->m_Bounds.m_Max.Z >= absMaxDist ||
+        pNode->m_Bounds.m_Min.Y - point.Y >= absMaxDist ||
+        point.Y - pNode->m_Bounds.m_Max.Y >= absMaxDist)
+    {
+        return maxDist;
+    }
+
+    bool bHasChildren = (s32)pNode->m_Value.m_Flags > 0;
+    if (bHasChildren)
+    {
+        const COneWayOctree<CCollisionOctreeNode>* const* childPtr = pNode->m_Children;
+        const COneWayOctree<CCollisionOctreeNode>* const* endChild = childPtr + 7;
+        do
+        {
+            const COneWayOctree<CCollisionOctreeNode>* child = *childPtr++;
+            if (child != 0)
+            {
+                maxDist = SignedDistanceToBoundary(child, point, maxDist);
+            }
+        } while ((s32)childPtr <= (s32)endChild);
+        return maxDist;
+    }
+
+    const CollisionOctree::CFace* const* faceList = pNode->m_Value.m_FaceList;
+    for (s32 i = 0; i < (s32)pNode->m_Value.m_FaceCount; i++)
+    {
+        const CollisionOctree::CFace* face = faceList[i];
+        float dist;
+        {
+            vector3 diff = point - *face->m_Vertices[0];
+            dist = diff.Dot(face->m_Normal);
+        }
+
+        float absDist = dist;
+        if (dist < 0.0f)
+            absDist = -dist;
+
+        if (absDist < absMaxDist)
+        {
+            vector3 projPoint = point - face->m_Normal * dist;
+
+            s32 outsideEdge = -1;
+            s32 j = 0;
+            while (j < 3)
+            {
+                const vector3* edgeV0 = face->m_Vertices[j];
+                const vector3* edgeV1 = face->m_Vertices[(j + 1) % 3];
+                vector3 toPt = projPoint - *edgeV0;
+                vector3 edge = *edgeV1 - *edgeV0;
+
+                vector3 cross = face->m_Normal.Cross(edge);
+                float side = toPt.Dot(cross);
+                if (side > 0.0f)
+                {
+                    outsideEdge = j;
+                    float edgeDot = toPt.Dot(edge);
+                    float edgeLenSq = edge.SquaredLength();
+
+                    if (edgeDot <= 0.0f)
+                    {
+                        vector3 vDiff = point - *edgeV0;
+                        float distSq = vDiff.SquaredLength();
+                        if (distSq < maxDist * maxDist)
+                        {
+                            maxDist = x_sqrt(distSq);
+                            if (dist < 0.0f)
+                                maxDist = -maxDist;
+                            absMaxDist = x_abs(maxDist);
+                        }
+                    }
+                    else if (edgeDot >= edgeLenSq)
+                    {
+                        vector3 vDiff = point - *edgeV1;
+                        float distSq = vDiff.SquaredLength();
+                        if (distSq < maxDist * maxDist)
+                        {
+                            maxDist = x_sqrt(distSq);
+                            if (dist < 0.0f)
+                                maxDist = -maxDist;
+                            absMaxDist = x_abs(maxDist);
+                        }
+                    }
+                    else
+                    {
+                        float pad[6];
+                        float dSq = maxDist * maxDist - dist * dist;
+                        float sideSq = side * side;
+                        if (sideSq <= edgeLenSq * dSq)
+                        {
+                            maxDist = x_sqrt(dist * dist + sideSq / edgeLenSq);
+                            if (dist < 0.0f)
+                                maxDist = -maxDist;
+                            absMaxDist = x_abs(maxDist);
+                        }
+                    }
+                }
+
+                j++;
+                if (outsideEdge >= 0)
+                    break;
+            }
+
+            if (outsideEdge < 0)
+            {
+                maxDist = dist;
+                absMaxDist = x_abs(maxDist);
+            }
+
+        }
+    }
+
+    return maxDist;
+}
 
 bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
                                            COneWayOctree<CCollisionOctreeNode>* pNode,
