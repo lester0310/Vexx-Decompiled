@@ -71,10 +71,11 @@ def parse_disasm(s_path: Path):
 
 
 def normalize_for_diff(insn_text: str) -> str:
+    # Normalize branch target symbol/label (local branches: b, beq, bne, etc., but not bl function calls)
+    norm = re.sub(r"^(b(?!l\b)[a-z]*(\.|\+|-)?\s+)\S+", r"\g<1><LABEL>", insn_text)
     # Normalize local branch labels like .L_00000078 or .text+0x198
-    norm = re.sub(r"\.L_[0-9A-Fa-f]+", "<LABEL>", insn_text)
+    norm = re.sub(r"\.L_[0-9A-Fa-f]+", "<LABEL>", norm)
     norm = re.sub(r"\.text\+0x[0-9A-Fa-f]+", "<LABEL>", norm)
-    # Normalize relocation symbol offsets e.g. sym@ha, sym@l
     return norm
 
 
