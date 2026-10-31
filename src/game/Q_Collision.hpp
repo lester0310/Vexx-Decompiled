@@ -52,9 +52,9 @@ namespace Intersection
     class CContact
     {
     public:
-        CContact();
+        // CContact();
 
-        f32 Fraction() const;
+        f32 Fraction() const { return m_Fraction; }
         void SetFraction(f32 fraction);
 
         const vector3& TouchPoint() const;
@@ -165,7 +165,7 @@ public:
     class CFace
     {
     public:
-        CFace();
+        // CFace();
         s32 MaterialIndex() const;
         u8 FaceFlags() const;
 
@@ -175,7 +175,7 @@ public:
     };
 
 public:
-    CCollision();
+    // CCollision();
 
     // Reset and lifecycle
     void Reset(const Intersection::CContact* pContact, const CCollision::CFace* pFace);
@@ -218,7 +218,7 @@ public:
     void Reverse(const vector3& v);
 
     // Intersection & Contact
-    f32 Fraction() const;
+    f32 Fraction() const { return m_Contact.m_Fraction; }
     void SetFraction(f32 fraction);
     bool IsBetter(const CCollision& other) const;
     const Intersection::CContact& Contact() const;
