@@ -84,7 +84,7 @@ game/CActorAssociates_destroy.cpp:
 	.text       start:0x800FDFD4 end:0x800FE04C
 
 game/collision_octree.cpp:
-	.text       start:0x80121E18 end:0x8012223C
+	.text       start:0x80121D98 end:0x8012223C
 	.rodata     start:0x8026E134 end:0x8026E140
 
 game/CDamageInfo.cpp:

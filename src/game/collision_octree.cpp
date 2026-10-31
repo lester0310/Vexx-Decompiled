@@ -3,6 +3,36 @@
 extern u8 g_NonCollidingFaceFlags __asm__("lbl_802A6478");
 extern u32 g_SphereQueryCount __asm__("lbl_802A6480");
 
+extern "C" {
+void fn_8012595C(void*);
+void fn_80125990(void*, int);
+extern u32 lbl_8030A114[8] __asm__("lbl_8030A114");
+extern char lbl_8030A140[0x328] __asm__("lbl_8030A140");
+
+void fn_80121D98(int r3, int r4)
+{
+    if (r4 == 0xffff)
+    {
+        if (r3 != 0)
+        {
+            lbl_8030A114[0] = 0;
+            lbl_8030A114[1] = 0;
+            lbl_8030A114[2] = 0;
+            lbl_8030A114[3] = 0;
+            lbl_8030A114[4] = 0;
+            lbl_8030A114[5] = 0;
+            lbl_8030A114[6] = 0;
+            lbl_8030A114[7] = 0;
+            fn_8012595C(&lbl_8030A140);
+        }
+        else
+        {
+            fn_80125990(&lbl_8030A140, 2);
+        }
+    }
+}
+}
+
 namespace CollisionOctree
 {
     void SetNonCollidingFaceFlags(u8 flags)
@@ -129,8 +159,6 @@ float CCollisionOctree::SignedDistanceToBoundary(const vector3& point) const
 }
 
 extern "C" {
-void fn_80121D98(int, int);
-
 void fn_801221E4()
 {
     fn_80121D98(1, 0xFFFF);
