@@ -3,13 +3,13 @@
 namespace x_std
 {
     template<class T> 
-    const T & max( const T & x , const T & y )
-    {
-        return x < y ? y : x;
-    }
+    const T & max( const T & x , const T & y );
 }
 
 extern "C" {
+bool fn_8011E05C(const COneWayOctree<CCollisionOctreeNode>* pNode, const vector3& start, const vector3& end);
+bool fn_80120284(const CollisionOctree::CFace* pFace, CCollision* pCollision, const vector3& start, const vector3& end);
+float fn_802256B8(const CCollision* pCollision);
 bool fn_8011DAD4(const COneWayOctree<CCollisionOctreeNode>* pNode, const CSphereCast& sphereCast);
 bool fn_8011DF38(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* pCollision, const CSphereCast& sphereCast);
 bool fn_8011FD18(CCollision& collision,
@@ -20,6 +20,83 @@ bool fn_8011FEEC(CCollision& collision,
                  const CSphereCast& sphereCast,
                  const CCollisionOctreeCachedInfo& cachedInfo);
 }
+
+extern float x_sqrt(float);
+
+
+bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
+                                           COneWayOctree<CCollisionOctreeNode>* pNode,
+                                           const vector3& start,
+                                           const vector3& end)
+{
+    CCollision localCol;
+    volatile s32 dummy[2];
+    COneWayOctree<CCollisionOctreeNode>* pNode_r30 = pNode;
+    const vector3& r_start = start;
+    const vector3& r_end = end;
+    CCollision* r_collision = &collision;
+    bool bHit = false;
+
+    if (fn_8011E05C(pNode_r30, r_start, r_end))
+    {
+        bool bHasChildren = (s32)pNode_r30->m_Value.m_Flags > 0;
+        if (bHasChildren)
+        {
+            const COneWayOctree<CCollisionOctreeNode>* const* childBase;
+            {
+                childBase = pNode_r30->m_Children;
+            }
+            for (s32 i = 0; i < 8; i++)
+            {
+                COneWayOctree<CCollisionOctreeNode>* child = (COneWayOctree<CCollisionOctreeNode>*)childBase[i];
+                if (child != 0)
+                {
+                    if (FindCollisionWithRay(localCol, child, r_start, r_end))
+                    {
+                        if (bHit)
+                        {
+                            const CCollision* pLocal = &localCol;
+                            float localDist = fn_802256B8(pLocal);
+                            bool bCloser = localDist < fn_802256B8(r_collision);
+                            if (!bCloser)
+                                goto skip_interior;
+                        }
+                        *r_collision = localCol;
+                    skip_interior:
+                        bHit = true;
+                    }
+                }
+            }
+        }
+        else
+        {
+            const CollisionOctree::CFace* const* faceList = pNode_r30->m_Value.m_FaceList;
+            CollisionOctree::m_DebugCountForRayCastInLeaf++;
+            bool leafHit = false;
+            for (s32 i = 0; i < (s32)pNode_r30->m_Value.m_FaceCount; i++)
+            {
+                if (fn_80120284(faceList[i], &localCol, r_start, r_end))
+                {
+                    if (leafHit)
+                    {
+                        float localDist = fn_802256B8(&localCol);
+                        bool bCloser = localDist < fn_802256B8(r_collision);
+                        if (!bCloser)
+                            goto skip_leaf;
+                    }
+                    *r_collision = localCol;
+                skip_leaf:
+                    leafHit = true;
+                }
+            }
+
+bHit = leafHit;
+        }
+    }
+
+    return bHit;
+}
+
 
 extern "C" bool fn_8011FD18(CCollision& collision,
                             const COneWayOctree<CCollisionOctreeNode>* pNode,
@@ -59,7 +136,7 @@ extern "C" bool fn_8011FD18(CCollision& collision,
                         if (fn_8011FD18(localCol, child, sphereCast, box))
                         {
                             bHit = true;
-                            register const CCollision* pBest asm("r0") = &localCol;
+                            const CCollision* pBest = &localCol;
                             float dist = localCol.m_Contact.m_Fraction;
                             if (dist < bestDist)
                             {
@@ -101,7 +178,7 @@ extern "C" bool fn_8011FEEC(CCollision& collision,
                 if (fn_8011DF38(pNode, &localCol, sphereCast))
                 {
                     bHit = true;
-                    register const CCollision* pBest asm("r0") = &localCol;
+                    const CCollision* pBest = &localCol;
                     float dist = localCol.m_Contact.m_Fraction;
                     if (dist < bestDist)
                     {
@@ -124,34 +201,14 @@ float CCollisionOctree::Radius() const
 {
     float d0, d1, maxDistSq, d2, d3, d4, d5, d6, d7;
 
-    float minX = m_Bounds.m_Min.X;
-    float minY = m_Bounds.m_Min.Y;
-    float maxX = m_Bounds.m_Max.X;
-    float maxY = m_Bounds.m_Max.Y;
-    float minZ = m_Bounds.m_Min.Z;
-    float maxZ = m_Bounds.m_Max.Z;
-
-    minX *= minX;
-    minY *= minY;
-    maxX *= maxX;
-    maxY *= maxY;
-
-    float xy0 = minX + minY;
-    minY = maxX + minY;
-    minX = minX + maxY;
-    maxX = maxX + maxY;
-
-    minZ *= minZ;
-    d7 = xy0 + minZ;
-    d1 = maxX + minZ;
-    d3 = minY + minZ;
-    d5 = minX + minZ;
-
-    maxZ *= maxZ;
-    d6 = xy0 + maxZ;
-    d0 = maxX + maxZ;
-    d2 = minY + maxZ;
-    d4 = minX + maxZ;
+    d0 = m_Bounds.m_Max.X * m_Bounds.m_Max.X + m_Bounds.m_Max.Y * m_Bounds.m_Max.Y + m_Bounds.m_Max.Z * m_Bounds.m_Max.Z;
+    d1 = m_Bounds.m_Max.X * m_Bounds.m_Max.X + m_Bounds.m_Max.Y * m_Bounds.m_Max.Y + m_Bounds.m_Min.Z * m_Bounds.m_Min.Z;
+    d2 = m_Bounds.m_Max.X * m_Bounds.m_Max.X + m_Bounds.m_Min.Y * m_Bounds.m_Min.Y + m_Bounds.m_Max.Z * m_Bounds.m_Max.Z;
+    d3 = m_Bounds.m_Max.X * m_Bounds.m_Max.X + m_Bounds.m_Min.Y * m_Bounds.m_Min.Y + m_Bounds.m_Min.Z * m_Bounds.m_Min.Z;
+    d4 = m_Bounds.m_Min.X * m_Bounds.m_Min.X + m_Bounds.m_Max.Y * m_Bounds.m_Max.Y + m_Bounds.m_Max.Z * m_Bounds.m_Max.Z;
+    d5 = m_Bounds.m_Min.X * m_Bounds.m_Min.X + m_Bounds.m_Max.Y * m_Bounds.m_Max.Y + m_Bounds.m_Min.Z * m_Bounds.m_Min.Z;
+    d6 = m_Bounds.m_Min.X * m_Bounds.m_Min.X + m_Bounds.m_Min.Y * m_Bounds.m_Min.Y + m_Bounds.m_Max.Z * m_Bounds.m_Max.Z;
+    d7 = m_Bounds.m_Min.X * m_Bounds.m_Min.X + m_Bounds.m_Min.Y * m_Bounds.m_Min.Y + m_Bounds.m_Min.Z * m_Bounds.m_Min.Z;
 
     maxDistSq = x_std::max(d0, d1);
     maxDistSq = x_std::max(maxDistSq, d2);

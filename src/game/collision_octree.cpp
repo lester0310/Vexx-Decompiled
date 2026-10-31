@@ -1,7 +1,7 @@
 #include "game/Q_CollisionOctree.hpp"
 
 extern u8 g_NonCollidingFaceFlags __asm__("lbl_802A6478");
-extern u32 g_SphereQueryCount __asm__("lbl_802A6480");
+extern u32 g_RayQueryCount __asm__("lbl_802A6480");
 
 extern "C" {
 void fn_8012595C(void*);
@@ -112,11 +112,12 @@ void CCollisionOctree::SetMaterial(CCollision& collision) const
     collision.m_MaterialTypes = mat->m_MaterialTypes;
 }
 
-bool CCollisionOctree::FindCollisionFromSphere(CCollision& collision,
-                                              const CSphereCast& sphereCast) const
+bool CCollisionOctree::FindCollisionFromRay(CCollision& collision,
+                                            const vector3& start,
+                                            const vector3& end) const
 {
-    g_SphereQueryCount++;
-    bool res = FindCollisionFromSphere(collision, m_RootNode, sphereCast);
+    g_RayQueryCount++;
+    bool res = FindCollisionWithRay(collision, m_RootNode, start, end);
     if (res)
     {
         const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_Face;

@@ -221,10 +221,10 @@ namespace CollisionOctree
 
     public:
         // Layout: 28 bytes (0x1C)
-        s32     m_VertexIndices[3]; // 0x00 - 0x0C (12 bytes)
-        vector3 m_Normal;           // 0x0C - 0x18 (12 bytes)
-        u16     m_Flags;            // 0x18 - 0x1A (2 bytes)
-        u16     m_MaterialIndex;    // 0x1A - 0x1C (2 bytes)
+        vector3              m_Normal;           // 0x00 - 0x0C (12 bytes)
+        const vector3*       m_Vertices[3];      // 0x0C - 0x18 (12 bytes)
+        u16                  m_Flags;            // 0x18 - 0x1A (2 bytes)
+        u16                  m_MaterialIndex;    // 0x1A - 0x1C (2 bytes)
     };
 
     // Debug instrumentation counters (0x802A6480..0x802A64B4)
@@ -271,8 +271,8 @@ public:
     bool FindBetterCollisionFromSphere(CCollision& collision, const CSphereCast& sphereCast) const;
 
 public:
-    const CollisionOctree::CFace* const* m_FaceList;        // 0x00 - 0x04 (4 bytes)
-    s32                                  m_FaceCount;       // 0x04 - 0x08 (4 bytes)
+    s32                                  m_FaceCount;       // 0x00 - 0x04 (4 bytes)
+    const CollisionOctree::CFace* const* m_FaceList;        // 0x04 - 0x08 (4 bytes)
     u32                                  m_Flags;           // 0x08 - 0x0C (4 bytes)
 };
 
@@ -383,6 +383,10 @@ public:
     bool FindBetterCollisionFromRay(CCollision& collision,
                                     const vector3& start,
                                     const vector3& end) const;
+    static bool FindCollisionWithRay(CCollision& collision,
+                                     COneWayOctree<CCollisionOctreeNode>* pNode,
+                                     const vector3& start,
+                                     const vector3& end);
     static bool FindCollisionWithRay(CCollision& collision,
                                      const COneWayOctree<CCollisionOctreeNode>* pNode,
                                      const vector3& start,
