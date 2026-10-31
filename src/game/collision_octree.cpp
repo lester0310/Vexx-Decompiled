@@ -127,3 +127,17 @@ float CCollisionOctree::SignedDistanceToBoundary(const vector3& point) const
 {
     return SignedDistanceToBoundary(m_RootNode, point, 1e30f);
 }
+
+extern "C" {
+void fn_80121D98(int, int);
+
+void fn_801221E4()
+{
+    fn_80121D98(1, 0xFFFF);
+}
+
+void fn_80122210()
+{
+    fn_80121D98(0, 0xFFFF);
+}
+}
