@@ -299,6 +299,7 @@ config.libs = [
         "progress_category": "game",  # str | List[str]
         "objects": [
             Object(Matching, "game/x_SetPrintHandlers.cpp"),
+            Object(Matching, "game/GC_MemoryUnit.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
             Object(Matching, "game/SetZLimits.cpp"),
             Object(Matching, "game/view.cpp"),

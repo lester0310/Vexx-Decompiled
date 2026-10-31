@@ -9,6 +9,9 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
+game/GC_MemoryUnit.cpp:
+	.text       start:0x80009F5C end:0x8000A424
+
 game/VRAM_GetRenderTargetSuggestedHeight.cpp:
 	.text       start:0x8000D37C end:0x8000D384
 
