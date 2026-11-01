@@ -7,6 +7,8 @@ PROVIDE (__builtin_new = 0x80138888);
 PROVIDE (_vt.16CCollisionOctree = 0x802B1028);
 PROVIDE (_15CollisionOctree.m_DebugCountForRayCastInLeaf = 0x802A64B0);
 PROVIDE (_15CollisionOctree.m_DebugCountForSphereCastInLeaf = 0x802A64B4);
+PROVIDE (_15CollisionOctree.m_DebugCountForSphereLeafCheck = 0x802A64A0);
+PROVIDE (_15CollisionOctree.m_DebugCountForEarlyOutSphereLeafCheck = 0x802A64A4);
 SECTIONS
 {
 	.comment :{ *(.comment)}

@@ -83,6 +83,10 @@ game/CActorAssociates.cpp:
 game/CActorAssociates_destroy.cpp:
 	.text       start:0x800FDFD4 end:0x800FE04C
 
+game/collision_octree_might_touch.cpp:
+	.text       start:0x8011DAD4 end:0x8011DF38
+	.rodata     start:0x8026DF44 end:0x8026DF48
+
 game/collision_octree_leaf.cpp:
 	.text       start:0x8011DF38 end:0x8011E05C
 	.rodata     start:0x8026DF48 end:0x8026DF50

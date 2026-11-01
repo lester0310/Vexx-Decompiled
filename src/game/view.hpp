@@ -53,6 +53,11 @@ struct vector3
     }
 };
 
+inline vector3 operator+(const vector3& V1, const vector3& V2)
+{
+    return vector3(V1.X + V2.X, V1.Y + V2.Y, V1.Z + V2.Z);
+}
+
 inline vector3 operator-(const vector3& V1, const vector3& V2)
 {
     return vector3(V1.X - V2.X, V1.Y - V2.Y, V1.Z - V2.Z);
