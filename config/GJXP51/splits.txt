@@ -5814,6 +5814,9 @@ game/safe_ptr_link.cpp:
 game/safe_ptr_copy_assign.cpp:
 	.text       start:0x80226134 end:0x8022617C
 
+game/resource_pak_manager.cpp:
+	.text       start:0x8022617C end:0x80229300
+
 game/actor_list_clear.cpp:
 	.text       start:0x8023EA30 end:0x8023EAEC
 
