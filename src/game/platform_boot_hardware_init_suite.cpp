@@ -448,8 +448,9 @@ void APP_Quitting() {
 
 extern "C" {
 // 0x80006250 (188 bytes): main
-void main() {
+int main() {
     // Platform HAL boot, hardware initialization, and DVD bridge
+    return 0;
 }
 }
 
