@@ -729,6 +729,54 @@ game/fn_8015d0a4.cpp:
 game/cheartcounter_valuetoshow.cpp:
 	.text       start:0x8015D0D4 end:0x8015D0FC
 
+game/fn_8015d0fc.cpp:
+	.text       start:0x8015D0FC end:0x8015D128
+
+game/fn_8015d128.cpp:
+	.text       start:0x8015D128 end:0x8015D264
+
+game/fn_8015d264.cpp:
+	.text       start:0x8015D264 end:0x8015D49C
+
+game/fn_8015d49c.cpp:
+	.text       start:0x8015D49C end:0x8015D4C4
+
+game/fn_8015d4c4.cpp:
+	.text       start:0x8015D4C4 end:0x8015D4F4
+
+game/fn_8015d4f4.cpp:
+	.text       start:0x8015D4F4 end:0x8015D568
+
+game/fn_8015d568.cpp:
+	.text       start:0x8015D568 end:0x8015D5C4
+
+game/fn_8015d5c4.cpp:
+	.text       start:0x8015D5C4 end:0x8015D624
+
+game/fn_8015d624.cpp:
+	.text       start:0x8015D624 end:0x8015D644
+
+game/fn_8015d644.cpp:
+	.text       start:0x8015D644 end:0x8015D670
+
+game/fn_8015d670.cpp:
+	.text       start:0x8015D670 end:0x8015D888
+
+game/fn_8015d888.cpp:
+	.text       start:0x8015D888 end:0x8015DD20
+
+game/fn_8015dd20.cpp:
+	.text       start:0x8015DD20 end:0x8015DDC8
+
+game/fn_8015ddc8.cpp:
+	.text       start:0x8015DDC8 end:0x8015DDF8
+
+game/fn_8015ddf8.cpp:
+	.text       start:0x8015DDF8 end:0x8015DFD4
+
+game/fn_8015dfd4.cpp:
+	.text       start:0x8015DFD4 end:0x8015E43C
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
