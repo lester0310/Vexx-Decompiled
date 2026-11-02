@@ -2224,6 +2224,7 @@ config.libs = [
         Object(NonMatching, "game/enemies_world_creatures_predators.cpp"),
         Object(NonMatching, "game/enemies_crex_apex.cpp"),
         Object(NonMatching, "game/enemies_subterranean_stalkers.cpp"),
+        Object(NonMatching, "game/enemies_csliph_ctiktok_combat.cpp"),
             Object(Matching, "game/bucket_page.cpp"),
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
