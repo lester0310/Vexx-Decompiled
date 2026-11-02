@@ -5424,6 +5424,54 @@ game/fn_801b59ac.cpp:
 game/fn_801b5a78.cpp:
 	.text       start:0x801B5A78 end:0x801B5AE4
 
+game/fn_801b5ae4.cpp:
+	.text       start:0x801B5AE4 end:0x801B5B40
+
+game/fn_801b5b40.cpp:
+	.text       start:0x801B5B40 end:0x801B5C00
+
+game/fn_801b5c00.cpp:
+	.text       start:0x801B5C00 end:0x801B5C88
+
+game/fn_801b5c88.cpp:
+	.text       start:0x801B5C88 end:0x801B5D30
+
+game/fn_801b5d30.cpp:
+	.text       start:0x801B5D30 end:0x801B5D5C
+
+game/fn_801b5d5c.cpp:
+	.text       start:0x801B5D5C end:0x801B5D88
+
+game/fn_801b5d88.cpp:
+	.text       start:0x801B5D88 end:0x801B5FE0
+
+game/fn_801b5fe0.cpp:
+	.text       start:0x801B5FE0 end:0x801B60E4
+
+game/fn_801b60e4.cpp:
+	.text       start:0x801B60E4 end:0x801B6234
+
+game/fn_801b6234.cpp:
+	.text       start:0x801B6234 end:0x801B630C
+
+game/fn_801b630c.cpp:
+	.text       start:0x801B630C end:0x801B63FC
+
+game/fn_801b63fc.cpp:
+	.text       start:0x801B63FC end:0x801B6630
+
+game/fn_801b6630.cpp:
+	.text       start:0x801B6630 end:0x801B67FC
+
+game/fn_801b67fc.cpp:
+	.text       start:0x801B67FC end:0x801B6978
+
+game/bosses_cbasenormalyabu.cpp:
+	.text       start:0x801B6978 end:0x801B6D6C
+
+game/handlehey_q26bosses15cbasenormalyabufr6cactorp6cactorpccf.cpp:
+	.text       start:0x801B6D6C end:0x801B6F00
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
