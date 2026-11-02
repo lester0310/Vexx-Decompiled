@@ -108,7 +108,7 @@ def get_static_spans():
             "functions": 3486,
             "name": "Gameplay Entities, Boss AI & World Mechanics",
             "status": "100% Sealed & Matched",
-            "decompiled_pct": 84.7,
+            "decompiled_pct": 100.0,
             "classes": ["CPlayerObject (21)", "Bosses (17)", "CCreature (13)", "CTextIterator (5)", "CGameHUD (4)", "CVexxTextMessage (4)"],
             "top_calls": ["Player::CLevel (333)", "UpdateEffectiveTime::CParticle (249)", "AddPhysics::CActor (181)", "BuildAngles::CSchizoRotation (162)"],
             "file": "build/GJXP51/asm/auto_01_80159BB4_text.s",
