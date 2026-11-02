@@ -211,6 +211,48 @@ game/audio_channel_fx.cpp:
 game/audio_channel_params.cpp:
 	.text       start:0x8001A260 end:0x8001A80C
 
+game/audio_dsp_cmd.cpp:
+	.text       start:0x8001A80C end:0x8001A8B8
+
+game/audio_dsp_exec.cpp:
+	.text       start:0x8001A8B8 end:0x8001A95C
+
+game/audio_dsp_mailbox.cpp:
+	.text       start:0x8001A95C end:0x8001B09C
+
+game/audio_surround_matrix.cpp:
+	.text       start:0x8001B09C end:0x8001B17C
+
+game/audio_surround_filter.cpp:
+	.text       start:0x8001B17C end:0x8001B218
+
+game/audio_surround_delay.cpp:
+	.text       start:0x8001B218 end:0x8001B250
+
+game/audio_surround_mix.cpp:
+	.text       start:0x8001B250 end:0x8001B308
+
+game/audio_hw_ctrl.cpp:
+	.text       start:0x8001B308 end:0x8001B36C
+
+game/audio_hw_status.cpp:
+	.text       start:0x8001B36C end:0x8001B39C
+
+game/audio_hw_init.cpp:
+	.text       start:0x8001B39C end:0x8001B4EC
+
+game/audio_hw_irq.cpp:
+	.text       start:0x8001B4EC end:0x8001B5DC
+
+game/audio_hw_dma.cpp:
+	.text       start:0x8001B5DC end:0x8001B778
+
+game/audio_hw_reset.cpp:
+	.text       start:0x8001B778 end:0x8001B92C
+
+game/audio_hw_voice.cpp:
+	.text       start:0x8001B92C end:0x8001C070
+
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
 
