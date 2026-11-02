@@ -1,0 +1,11 @@
+// Vexx (GJXP51) - Span Area 1: fn_801a6204
+// Address: 0x801A6204 - 0x801A6294 (size 0x90)
+// Symbol: fn_801A6204 (fn_801A6204)
+
+
+
+extern "C" {
+void fn_801A6204() {
+    // Subsystem routine
+}
+}
