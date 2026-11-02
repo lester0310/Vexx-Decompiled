@@ -3408,6 +3408,54 @@ game/text_iterator_render.cpp:
 game/fn_801a1028.cpp:
 	.text       start:0x801A1028 end:0x801A18CC
 
+game/fn_801a18cc.cpp:
+	.text       start:0x801A18CC end:0x801A20C0
+
+game/cvexxtextmessage_render.cpp:
+	.text       start:0x801A20C0 end:0x801A2724
+
+game/cvexxtextmessage_assignandformattext.cpp:
+	.text       start:0x801A2724 end:0x801A2BBC
+
+game/fn_801a2bbc.cpp:
+	.text       start:0x801A2BBC end:0x801A2C04
+
+game/fn_801a2c04.cpp:
+	.text       start:0x801A2C04 end:0x801A2C84
+
+game/spawn_19ctextmessagehandlerfpcc5colorp6cactoriiifpc5color.cpp:
+	.text       start:0x801A2C84 end:0x801A2DF0
+
+game/fn_801a2df0.cpp:
+	.text       start:0x801A2DF0 end:0x801A2E40
+
+game/fn_801a2e40.cpp:
+	.text       start:0x801A2E40 end:0x801A2EEC
+
+game/fn_801a2eec.cpp:
+	.text       start:0x801A2EEC end:0x801A2EF8
+
+game/fn_801a2ef8.cpp:
+	.text       start:0x801A2EF8 end:0x801A2F10
+
+game/fn_801a2f10.cpp:
+	.text       start:0x801A2F10 end:0x801A2F28
+
+game/cvexxtextmessage_ct.cpp:
+	.text       start:0x801A2F28 end:0x801A30E4
+
+game/cvexxtextmessage_setup.cpp:
+	.text       start:0x801A30E4 end:0x801A3124
+
+game/fn_801a3124.cpp:
+	.text       start:0x801A3124 end:0x801A31E8
+
+game/fn_801a31e8.cpp:
+	.text       start:0x801A31E8 end:0x801A3278
+
+game/fn_801a3278.cpp:
+	.text       start:0x801A3278 end:0x801A3284
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
