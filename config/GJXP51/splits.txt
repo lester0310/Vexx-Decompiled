@@ -1368,6 +1368,54 @@ game/fn_8016ec40.cpp:
 game/fn_8016ee08.cpp:
 	.text       start:0x8016EE08 end:0x8016EF28
 
+game/fn_8016ef28.cpp:
+	.text       start:0x8016EF28 end:0x8016F20C
+
+game/fn_8016f20c.cpp:
+	.text       start:0x8016F20C end:0x8016F340
+
+game/fn_8016f340.cpp:
+	.text       start:0x8016F340 end:0x8016F5FC
+
+game/fn_8016f5fc.cpp:
+	.text       start:0x8016F5FC end:0x8016F868
+
+game/fn_8016f868.cpp:
+	.text       start:0x8016F868 end:0x8016FCC4
+
+game/fn_8016fcc4.cpp:
+	.text       start:0x8016FCC4 end:0x8017019C
+
+game/fn_8017019c.cpp:
+	.text       start:0x8017019C end:0x80170358
+
+game/fn_80170358.cpp:
+	.text       start:0x80170358 end:0x801704B4
+
+game/fn_801704b4.cpp:
+	.text       start:0x801704B4 end:0x80170598
+
+game/fn_80170598.cpp:
+	.text       start:0x80170598 end:0x801706D0
+
+game/fn_801706d0.cpp:
+	.text       start:0x801706D0 end:0x80170988
+
+game/fn_80170988.cpp:
+	.text       start:0x80170988 end:0x80170D80
+
+game/fn_80170d80.cpp:
+	.text       start:0x80170D80 end:0x801710F0
+
+game/fn_801710f0.cpp:
+	.text       start:0x801710F0 end:0x8017124C
+
+game/fn_8017124c.cpp:
+	.text       start:0x8017124C end:0x801715CC
+
+game/fn_801715cc.cpp:
+	.text       start:0x801715CC end:0x801716A4
+
 game/player_swim_surface.cpp:
 	.text       start:0x80177D00 end:0x80177E28
 
