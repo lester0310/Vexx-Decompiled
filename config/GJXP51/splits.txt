@@ -777,6 +777,54 @@ game/fn_8015ddf8.cpp:
 game/fn_8015dfd4.cpp:
 	.text       start:0x8015DFD4 end:0x8015E43C
 
+game/fn_8015e43c.cpp:
+	.text       start:0x8015E43C end:0x8015E98C
+
+game/fn_8015e98c.cpp:
+	.text       start:0x8015E98C end:0x8015EC44
+
+game/fn_8015ec44.cpp:
+	.text       start:0x8015EC44 end:0x8015EC6C
+
+game/fn_8015ec6c.cpp:
+	.text       start:0x8015EC6C end:0x8015ECD8
+
+game/fn_8015ecd8.cpp:
+	.text       start:0x8015ECD8 end:0x8015EDB0
+
+game/fn_8015edb0.cpp:
+	.text       start:0x8015EDB0 end:0x8015EE2C
+
+game/fn_8015ee2c.cpp:
+	.text       start:0x8015EE2C end:0x8015EE54
+
+game/fn_8015ee54.cpp:
+	.text       start:0x8015EE54 end:0x8015EE80
+
+game/fn_8015ee80.cpp:
+	.text       start:0x8015EE80 end:0x8015EEB8
+
+game/fn_8015eeb8.cpp:
+	.text       start:0x8015EEB8 end:0x8015EED8
+
+game/fn_8015eed8.cpp:
+	.text       start:0x8015EED8 end:0x8015EEF8
+
+game/fn_8015eef8.cpp:
+	.text       start:0x8015EEF8 end:0x8015EF18
+
+game/fn_8015ef18.cpp:
+	.text       start:0x8015EF18 end:0x8015EF48
+
+game/fn_8015ef48.cpp:
+	.text       start:0x8015EF48 end:0x8015EFA4
+
+game/fn_8015efa4.cpp:
+	.text       start:0x8015EFA4 end:0x8015F0BC
+
+game/fn_8015f0bc.cpp:
+	.text       start:0x8015F0BC end:0x8015F238
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
