@@ -2640,6 +2640,54 @@ game/fn_80197548.cpp:
 game/fn_80197574.cpp:
 	.text       start:0x80197574 end:0x801975E8
 
+game/fn_801975e8.cpp:
+	.text       start:0x801975E8 end:0x801976A0
+
+game/fn_801976a0.cpp:
+	.text       start:0x801976A0 end:0x80197770
+
+game/fn_80197770.cpp:
+	.text       start:0x80197770 end:0x80197780
+
+game/cplayerobject_healthinhistory.cpp:
+	.text       start:0x80197780 end:0x801977AC
+
+game/cplayerobject_sethealthinhistory.cpp:
+	.text       start:0x801977AC end:0x801977F0
+
+game/cplayerobject_livesleft.cpp:
+	.text       start:0x801977F0 end:0x8019781C
+
+game/cplayerobject_setlivesleft.cpp:
+	.text       start:0x8019781C end:0x80197860
+
+game/fn_80197860.cpp:
+	.text       start:0x80197860 end:0x8019787C
+
+game/fn_8019787c.cpp:
+	.text       start:0x8019787C end:0x801978E4
+
+game/fn_801978e4.cpp:
+	.text       start:0x801978E4 end:0x80197920
+
+game/fn_80197920.cpp:
+	.text       start:0x80197920 end:0x80197980
+
+game/fn_80197980.cpp:
+	.text       start:0x80197980 end:0x801979BC
+
+game/fn_801979bc.cpp:
+	.text       start:0x801979BC end:0x801979FC
+
+game/fn_801979fc.cpp:
+	.text       start:0x801979FC end:0x80197A34
+
+game/fn_80197a34.cpp:
+	.text       start:0x80197A34 end:0x80197AB0
+
+game/fn_80197ab0.cpp:
+	.text       start:0x80197AB0 end:0x80197B68
+
 game/minigame_ring_spawn.cpp:
 	.text       start:0x801A04C4 end:0x801A0528
 
