@@ -873,6 +873,54 @@ game/fn_8015fa74.cpp:
 game/fn_8015fac4.cpp:
 	.text       start:0x8015FAC4 end:0x8015FB00
 
+game/fn_8015fb00.cpp:
+	.text       start:0x8015FB00 end:0x8015FB5C
+
+game/fn_8015fb5c.cpp:
+	.text       start:0x8015FB5C end:0x8015FB74
+
+game/fn_8015fb74.cpp:
+	.text       start:0x8015FB74 end:0x8015FBB0
+
+game/fn_8015fbb0.cpp:
+	.text       start:0x8015FBB0 end:0x8015FBD0
+
+game/fn_8015fbd0.cpp:
+	.text       start:0x8015FBD0 end:0x8015FC90
+
+game/fn_8015fc90.cpp:
+	.text       start:0x8015FC90 end:0x8015FCBC
+
+game/cgameconditional_createlinkconditional.cpp:
+	.text       start:0x8015FCBC end:0x8015FD14
+
+game/fn_8015fd14.cpp:
+	.text       start:0x8015FD14 end:0x80160020
+
+game/fn_80160020.cpp:
+	.text       start:0x80160020 end:0x80160078
+
+game/fn_80160078.cpp:
+	.text       start:0x80160078 end:0x801600E0
+
+game/cgameevent_createlinkevent.cpp:
+	.text       start:0x801600E0 end:0x8016043C
+
+game/fn_8016043c.cpp:
+	.text       start:0x8016043C end:0x8016062C
+
+game/fn_8016062c.cpp:
+	.text       start:0x8016062C end:0x801607FC
+
+game/fn_801607fc.cpp:
+	.text       start:0x801607FC end:0x80160900
+
+game/apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp:
+	.text       start:0x80160900 end:0x801609DC
+
+game/fn_801609dc.cpp:
+	.text       start:0x801609DC end:0x80160B68
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
