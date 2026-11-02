@@ -5472,6 +5472,54 @@ game/bosses_cbasenormalyabu.cpp:
 game/handlehey_q26bosses15cbasenormalyabufr6cactorp6cactorpccf.cpp:
 	.text       start:0x801B6D6C end:0x801B6F00
 
+game/fn_801b6f00.cpp:
+	.text       start:0x801B6F00 end:0x801B71BC
+
+game/spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.cpp:
+	.text       start:0x801B71BC end:0x801B74F8
+
+game/spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3.cpp:
+	.text       start:0x801B74F8 end:0x801B77A0
+
+game/fn_801b77a0.cpp:
+	.text       start:0x801B77A0 end:0x801B7874
+
+game/fn_801b7874.cpp:
+	.text       start:0x801B7874 end:0x801B7978
+
+game/fn_801b7978.cpp:
+	.text       start:0x801B7978 end:0x801B7C10
+
+game/fn_801b7c10.cpp:
+	.text       start:0x801B7C10 end:0x801B7D4C
+
+game/bosses_cnormalyabu1.cpp:
+	.text       start:0x801B7D4C end:0x801B7E9C
+
+game/fn_801b7e9c.cpp:
+	.text       start:0x801B7E9C end:0x801B7FC0
+
+game/bosses_cnormalyabu1_801b7fc0.cpp:
+	.text       start:0x801B7FC0 end:0x801B81B0
+
+game/fn_801b81b0.cpp:
+	.text       start:0x801B81B0 end:0x801B8354
+
+game/fn_801b8354.cpp:
+	.text       start:0x801B8354 end:0x801B8430
+
+game/fn_801b8430.cpp:
+	.text       start:0x801B8430 end:0x801B8A18
+
+game/fn_801b8a18.cpp:
+	.text       start:0x801B8A18 end:0x801B8BB4
+
+game/fn_801b8bb4.cpp:
+	.text       start:0x801B8BB4 end:0x801B8FD4
+
+game/fn_801b8fd4.cpp:
+	.text       start:0x801B8FD4 end:0x801B99A4
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
