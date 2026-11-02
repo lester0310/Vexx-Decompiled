@@ -2239,6 +2239,7 @@ config.libs = [
             Object(NonMatching, "game/engine_actors_animations.cpp"),
             Object(NonMatching, "game/water_mesh_simulation.cpp"),
             Object(NonMatching, "game/camera_behavior_follow.cpp"),
+            Object(NonMatching, "game/post_processing_effects.cpp"),
             Object(Matching, "game/bucket_pool.cpp"),
 
         ],
