@@ -1953,6 +1953,54 @@ game/fn_8018f87c.cpp:
 game/fn_80193190.cpp:
 	.text       start:0x80193190 end:0x8019319C
 
+game/fn_8019319c.cpp:
+	.text       start:0x8019319C end:0x801931E4
+
+game/fn_801931e4.cpp:
+	.text       start:0x801931E4 end:0x801931F0
+
+game/fn_801931f0.cpp:
+	.text       start:0x801931F0 end:0x801931FC
+
+game/fn_801931fc.cpp:
+	.text       start:0x801931FC end:0x80193270
+
+game/fn_80193270.cpp:
+	.text       start:0x80193270 end:0x801932A4
+
+game/fn_801932a4.cpp:
+	.text       start:0x801932A4 end:0x8019331C
+
+game/fn_8019331c.cpp:
+	.text       start:0x8019331C end:0x801933F0
+
+game/fn_801933f0.cpp:
+	.text       start:0x801933F0 end:0x80193450
+
+game/initializeinventory_13cplayerobjectfv.cpp:
+	.text       start:0x80193450 end:0x80193490
+
+game/fn_80193490.cpp:
+	.text       start:0x80193490 end:0x801934FC
+
+game/fn_801934fc.cpp:
+	.text       start:0x801934FC end:0x801935F4
+
+game/fn_801935f4.cpp:
+	.text       start:0x801935F4 end:0x80193624
+
+game/fn_80193624.cpp:
+	.text       start:0x80193624 end:0x801936B4
+
+game/fn_801936b4.cpp:
+	.text       start:0x801936B4 end:0x801936F4
+
+game/fn_801936f4.cpp:
+	.text       start:0x801936F4 end:0x80193748
+
+game/fn_80193748.cpp:
+	.text       start:0x80193748 end:0x801937D8
+
 game/player_jump_transitions.cpp:
 	.text       start:0x80193D54 end:0x80193F24
 
