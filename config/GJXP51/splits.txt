@@ -2583,14 +2583,62 @@ game/fn_80196c74.cpp:
 game/fn_80196ce0.cpp:
 	.text       start:0x80196CE0 end:0x80196D00
 
+game/fn_80196d00.cpp:
+	.text       start:0x80196D00 end:0x80196D18
+
+game/fn_80196d18.cpp:
+	.text       start:0x80196D18 end:0x80196D34
+
+game/fn_80196d34.cpp:
+	.text       start:0x80196D34 end:0x80196D60
+
+game/fn_80196d60.cpp:
+	.text       start:0x80196D60 end:0x80196DEC
+
+game/fn_80196dec.cpp:
+	.text       start:0x80196DEC end:0x80196E78
+
+game/fn_80196e78.cpp:
+	.text       start:0x80196E78 end:0x80196EDC
+
+game/fn_80196edc.cpp:
+	.text       start:0x80196EDC end:0x80196F14
+
+game/fn_80196f14.cpp:
+	.text       start:0x80196F14 end:0x80196F7C
+
 game/player_jump_tuning.cpp:
 	.text       start:0x80196F7C end:0x80196F8C
+
+game/fn_80196f8c.cpp:
+	.text       start:0x80196F8C end:0x80197030
+
+game/fn_80197030.cpp:
+	.text       start:0x80197030 end:0x80197078
+
+game/fn_80197078.cpp:
+	.text       start:0x80197078 end:0x801970A8
+
+game/fn_801970a8.cpp:
+	.text       start:0x801970A8 end:0x80197160
+
+game/fn_80197160.cpp:
+	.text       start:0x80197160 end:0x80197218
 
 game/player_falling_noise.cpp:
 	.text       start:0x80197218 end:0x801972C8
 
 game/player_attack_end.cpp:
 	.text       start:0x801972C8 end:0x80197484
+
+game/fn_80197484.cpp:
+	.text       start:0x80197484 end:0x80197548
+
+game/fn_80197548.cpp:
+	.text       start:0x80197548 end:0x80197574
+
+game/fn_80197574.cpp:
+	.text       start:0x80197574 end:0x801975E8
 
 game/minigame_ring_spawn.cpp:
 	.text       start:0x801A04C4 end:0x801A0528
