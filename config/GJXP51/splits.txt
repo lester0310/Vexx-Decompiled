@@ -37,7 +37,8 @@ game/view.cpp:
 	.text       start:0x80011718 end:0x80011724
 
 game/view_accessors.cpp:
-	.text       start:0x800118B0 end:0x80011900
+	.text       start:0x800118B0 end:0x80011A48
+	.rodata     start:0x80258B30 end:0x80258B48
 
 game/x_string_reserve.cpp:
 	.text       start:0x80014EA8 end:0x80015058
@@ -107,6 +108,9 @@ game/collision_octree_touches_ray.cpp:
 
 game/collision_octree_load_faces.cpp:
 	.text       start:0x8011E4E4 end:0x8011E6D8
+
+game/collision_octree_load_face_lists.cpp:
+	.text       start:0x8011E6D8 end:0x8011E8DC
 
 game/collision_octree_query.cpp:
 	.text       start:0x8011F680 end:0x80120284
