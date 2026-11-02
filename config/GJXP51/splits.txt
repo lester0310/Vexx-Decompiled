@@ -18,16 +18,43 @@ game/GC_DVD.cpp:
 game/GC_DVD_tail.cpp:
 	.text       start:0x8000C044 end:0x8000C14C
 
+game/video_init.cpp:
+	.text       start:0x8000C14C end:0x8000C498
+
+game/video_update_time.cpp:
+	.text       start:0x8000C498 end:0x8000C5B8
+
+game/video_page_flip.cpp:
+	.text       start:0x8000C5B8 end:0x8000C860
+
 game/GC_Video.cpp:
 	.text       start:0x8000C860 end:0x8000CAA4
 
+game/GC_VRAM.cpp:
+	.text       start:0x8000CAA4 end:0x8000D37C
+
 game/VRAM_GetRenderTargetSuggestedHeight.cpp:
 	.text       start:0x8000D37C end:0x8000D384
+
+game/VRAM_GetRenderTargetSuggestedWidth.cpp:
+	.text       start:0x8000D384 end:0x8000D38C
+
+game/VRAM_UnRegisterRenderTarget.cpp:
+	.text       start:0x8000D38C end:0x8000D390
+
+game/accum_timer.cpp:
+	.text       start:0x8000D390 end:0x8000D4DC
 
 game/INPUTQ.cpp:
 	.text       start:0x8000D4DC end:0x8000D6E4
 	.data       start:0x8029CAF0 end:0x8029CAF8
 	.bss        start:0x802E6518 end:0x802E7924
+
+game/smem.cpp:
+	.text       start:0x8000D6E4 end:0x8000DC6C
+
+game/text_console.cpp:
+	.text       start:0x8000DC6C end:0x8000E384
 
 game/view_core.cpp:
 	.text       start:0x8000E384 end:0x8000E7FC
@@ -73,8 +100,23 @@ game/view_accessors.cpp:
 	.text       start:0x800118B0 end:0x80011A48
 	.rodata     start:0x80258B30 end:0x80258B48
 
+game/fullscreen_effects.cpp:
+	.text       start:0x80011A48 end:0x80013D28
+
+game/engine_states.cpp:
+	.text       start:0x80013D28 end:0x800144D8
+
+game/snapshot_effect.cpp:
+	.text       start:0x800144D8 end:0x80014AE8
+
+game/x_string_assign.cpp:
+	.text       start:0x80014AE8 end:0x80014EA8
+
 game/x_string_reserve.cpp:
 	.text       start:0x80014EA8 end:0x80015058
+
+game/x_string_ctors.cpp:
+	.text       start:0x80015058 end:0x80015C1C
 
 game/string_allocator.cpp:
 	.text       start:0x80015C1C end:0x80015C30
@@ -97,6 +139,9 @@ game/x_string_assign_fill.cpp:
 game/x_string_data.cpp:
 	.text       start:0x80015FAC end:0x80015FB4
 
+game/x_string_resize_raw.cpp:
+	.text       start:0x80015FB4 end:0x80016020
+
 game/x_string_resize.cpp:
 	.text       start:0x80016020 end:0x8001609C
 
@@ -114,6 +159,15 @@ game/x_string_search.cpp:
 
 game/x_string_lower.cpp:
 	.text       start:0x80016A48 end:0x80016A84
+
+game/x_strings.cpp:
+	.text       start:0x80016A84 end:0x80017560
+
+game/sys_init.cpp:
+	.text       start:0x80017560 end:0x800176D4
+
+game/audio_aaa.cpp:
+	.text       start:0x800176D4 end:0x800185E4
 
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
