@@ -256,6 +256,54 @@ game/audio_hw_voice.cpp:
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
 
+game/level_focus.cpp:
+	.text       start:0x80052340 end:0x80052464
+
+game/level_load.cpp:
+	.text       start:0x80052464 end:0x800524D4
+
+game/level_actor_id.cpp:
+	.text       start:0x800524D4 end:0x800524F0
+
+game/level_just_loaded.cpp:
+	.text       start:0x800524F0 end:0x80052574
+
+game/level_resources_loaded.cpp:
+	.text       start:0x80052574 end:0x800525A8
+
+game/level_render_list.cpp:
+	.text       start:0x800525A8 end:0x800525D0
+
+game/level_camera.cpp:
+	.text       start:0x800525D0 end:0x80052670
+
+game/level_fragment_init.cpp:
+	.text       start:0x80052670 end:0x80052744
+
+game/level_fragment_render.cpp:
+	.text       start:0x80052744 end:0x80052828
+
+game/level_fragment_update.cpp:
+	.text       start:0x80052828 end:0x80052910
+
+game/level_fragment_actor.cpp:
+	.text       start:0x80052910 end:0x8005299C
+
+game/level_fragment_load.cpp:
+	.text       start:0x8005299C end:0x80052A14
+
+game/level_fragment_spawn.cpp:
+	.text       start:0x80052A14 end:0x80052AB8
+
+game/level_fragment_clear.cpp:
+	.text       start:0x80052AB8 end:0x80052B60
+
+game/level_fragment_state.cpp:
+	.text       start:0x80052B60 end:0x80052BA0
+
+game/level_fragment_bind.cpp:
+	.text       start:0x80052BA0 end:0x80052C50
+
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
