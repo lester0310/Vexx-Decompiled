@@ -361,6 +361,9 @@ game/CActorAssociates.cpp:
 game/CActorAssociates_destroy.cpp:
 	.text       start:0x800FDFD4 end:0x800FE04C
 
+game/player_angle_smoothing.cpp:
+	.text       start:0x80117414 end:0x8011750C
+
 game/collision_octree_might_touch.cpp:
 	.text       start:0x8011DAD4 end:0x8011DF38
 	.rodata     start:0x8026DF44 end:0x8026DF48
@@ -534,6 +537,45 @@ game/allocator_debug_print.cpp:
 game/allocator_terminate.cpp:
 	.text       start:0x80159B84 end:0x80159BB4
 
+game/player_air_scale.cpp:
+	.text       start:0x8016A860 end:0x8016AAAC
+
+game/player_glide_velocity.cpp:
+	.text       start:0x8016AAAC end:0x8016ADB8
+
+game/player_glide_turning.cpp:
+	.text       start:0x8016ADB8 end:0x8016AF80
+
+game/player_glide_landing.cpp:
+	.text       start:0x8016AF80 end:0x8016B124
+
+game/player_glide_movement.cpp:
+	.text       start:0x8016DF78 end:0x8016E194
+
+game/player_glide_roll.cpp:
+	.text       start:0x80178900 end:0x80178A20
+
+game/player_swim_input.cpp:
+	.text       start:0x80178A20 end:0x80178B20
+
+game/player_ground_mode.cpp:
+	.text       start:0x8017DF58 end:0x8017DFC0
+
+game/player_jump_transitions.cpp:
+	.text       start:0x80193D54 end:0x80193F24
+
+game/player_swim_force.cpp:
+	.text       start:0x80196C08 end:0x80196C74
+
+game/player_jump_tuning.cpp:
+	.text       start:0x80196F7C end:0x80196F8C
+
+game/player_falling_noise.cpp:
+	.text       start:0x80197218 end:0x801972C8
+
+game/player_attack_end.cpp:
+	.text       start:0x801972C8 end:0x80197484
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
@@ -581,6 +623,9 @@ game/actor_list.cpp:
 
 game/bucket_pool.cpp:
 	.text       start:0x8024F6EC end:0x8024F878
+
+game/player_action_value.cpp:
+	.text       start:0x80251A60 end:0x80251AD0
 
 game/actor_list_erase.cpp:
 	.text       start:0x80251AD0 end:0x80251B7C

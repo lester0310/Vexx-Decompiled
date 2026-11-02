@@ -491,7 +491,7 @@ def generate_dashboard():
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div>
         <div class="flex items-center gap-3">
-          <span class="text-2xl">🎮</span>
+          <span class="text-2xl"><span class="material-symbols-outlined" aria-hidden="true">info</span></span>
           <h1 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Vexx (GameCube DOL) Decompilation</h1>
           <span class="badge bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Active</span>
         </div>
@@ -501,7 +501,7 @@ def generate_dashboard():
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <button onclick="toggleTheme()" id="theme-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium hover:border-[var(--foreground)] transition-all-fast cursor-pointer">
-          <span id="theme-toggle-icon">🌙</span>
+          <span id="theme-toggle-icon"><span class="material-symbols-outlined" aria-hidden="true">info</span></span>
           <span id="theme-toggle-label">Dark Theme</span>
         </button>
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium">
@@ -585,25 +585,25 @@ def generate_dashboard():
     <!-- Navigation Tabs -->
     <div class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-2">
       <button onclick="switchTab('spans')" id="tab-btn-spans" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast bg-[var(--card)] border border-[var(--border)] shadow-sm text-blue-600 dark:text-blue-400">
-        📦 10 Assembly Spans
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> 10 Assembly Spans
       </button>
       <button onclick="switchTab('visual')" id="tab-btn-visual" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        🗺️ Visual Reference (AnyPS5 Style)
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> Visual Reference (AnyPS5 Style)
       </button>
       <button onclick="switchTab('active')" id="tab-btn-active" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        ⚡ Active Sprint: Platform HAL & GC_DVD (Span 10)
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> Active Sprint: Platform HAL & GC_DVD (Span 10)
       </button>
       <button onclick="switchTab('strings')" id="tab-btn-strings" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        🔤 String Core (Span 4)
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> String Core (Span 4)
       </button>
       <button onclick="switchTab('units')" id="tab-btn-units" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        📋 All Source Units ({len(units_data)} Files)
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> All Source Units ({len(units_data)} Files)
       </button>
       <button onclick="switchTab('graph')" id="tab-btn-graph" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        🕸️ Knowledge Graph & Architecture
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> Knowledge Graph & Architecture
       </button>
       <button onclick="switchTab('routing')" id="tab-btn-routing" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        🤖 Model Routing Strategy (Luna/Astra/Sol)
+        <span class="material-symbols-outlined" aria-hidden="true">info</span> Model Routing Strategy (Luna/Astra/Sol)
       </button>
     </div>
 
@@ -1162,7 +1162,8 @@ def generate_dashboard():
       const icon = document.getElementById('theme-toggle-icon');
       const label = document.getElementById('theme-toggle-label');
       if (icon && label) {{
-        icon.textContent = isDark ? '🌙' : '☀️';
+        icon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        icon.classList.add('material-symbols-outlined');
         label.textContent = isDark ? 'Dark Theme' : 'Light Theme';
       }}
     }}
@@ -1627,6 +1628,8 @@ def generate_dashboard():
 </body>
 </html>
 """
+
+    html_content = html_content.replace("</head>", '\n<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block" rel="stylesheet">\n<style>\n:root {--background:#f7f9ff;--foreground:#191c20;--card:#fff;--card-hover:#e8eef8;--border:#c3c7cf;--muted-foreground:#43474e;--accent:#365e9d}\nhtml.dark {--background:#111318;--foreground:#e2e2e9;--card:#1d2026;--card-hover:#292d35;--border:#44474f;--muted-foreground:#c3c6cf;--accent:#aac7ff}\nbody {font-family:Roboto,\'Segoe UI\',sans-serif!important;line-height:1.6}\n.material-symbols-outlined {font-family:\'Material Symbols Outlined\';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;vertical-align:middle;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:\'liga\'}\nbutton,select,input {min-height:44px} button {border-radius:24px!important;transition:background .18s,box-shadow .18s!important} button:hover {box-shadow:0 2px 8px #0002} :focus-visible {outline:3px solid var(--accent)!important;outline-offset:3px}\ninput,select {border-radius:8px!important} h1 {font-size:28px!important;font-weight:500!important} h2,h3 {font-weight:500!important}\n[class*="rounded-2xl"] {border-radius:24px!important;box-shadow:0 2px 6px #0001} th {text-align:left} td,th {padding:14px!important} tr:hover {background:var(--card-hover)}\n#material-nav {position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;background:var(--background);padding:12px 0;border-bottom:1px solid var(--border)}\n#material-nav button {white-space:nowrap;padding:8px 18px;border:0;background:transparent;color:var(--foreground)} #material-nav button[aria-current="page"] {background:var(--accent);color:var(--background)}\n#dashboard-notice {padding:16px 20px;background:var(--card-hover);border-radius:16px;margin:16px 0;color:var(--foreground)}\n.skip-link {position:fixed;top:-100px;left:20px;z-index:99;background:var(--card);padding:12px}.skip-link:focus {top:12px}\n@media(max-width:640px){body{padding:16px!important}h1{font-size:22px!important}td,th{padding:10px!important}}\n@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}\n</style>\n\n</head>').replace("</body>", '\n<script>\ndocument.addEventListener(\'DOMContentLoaded\',()=>{\n const tabs={visual:\'Overview\',units:\'Game units\',active:\'Platform HAL\',strings:\'String methods\',spans:\'Memory spans\',graph:\'Knowledge graph\',routing:\'Model routing\'};\n const nav=document.createElement(\'nav\');nav.id=\'material-nav\';nav.setAttribute(\'aria-label\',\'Dashboard sections\');\n const old=document.getElementById(\'tab-btn-spans\').parentElement;old.hidden=true;old.before(nav);\n const original=switchTab;\n window.switchTab=function(id){if(!tabs[id])id=\'visual\';original(id);for(const b of nav.children)b.setAttribute(\'aria-current\',b.dataset.tab===id?\'page\':\'false\');history.replaceState(null,\'\',\'#\'+id);};\n for(const [id,label] of Object.entries(tabs)){const b=document.createElement(\'button\');b.textContent=label;b.dataset.tab=id;b.onclick=()=>switchTab(id);nav.append(b);}\n window.addEventListener(\'hashchange\',()=>switchTab(location.hash.slice(1)));\n const notice=document.createElement(\'div\');notice.id=\'dashboard-notice\';notice.textContent=\'Build metrics come from the last generated report. Span priorities and subsystem ledgers are curated planning snapshots; native test counts are historical, not a live test run.\';nav.after(notice);\n const search=document.getElementById(\'units-search-input\');search.setAttribute(\'aria-label\',\'Search game units by name or source path\');search.addEventListener(\'input\',filterUnitsTable);\n const count=document.createElement(\'p\');count.setAttribute(\'role\',\'status\');search.parentElement.after(count);\n const filter=filterUnitsTable;window.filterUnitsTable=function(){filter();const n=document.getElementById(\'all-units-tbody\').children.length;count.textContent=n?n+\' matching units\':\'No units match your filters. Clear the search or change the status.\';};search.addEventListener(\'input\',window.filterUnitsTable);\n document.getElementById(\'units-status-select\').setAttribute(\'aria-label\',\'Filter units by status\');\n const sort=document.createElement(\'select\');sort.setAttribute(\'aria-label\',\'Sort game units\');sort.innerHTML=\'<option value="name">Name</option><option value="percent">Lowest similarity first</option><option value="total_code">Largest code size first</option>\';search.parentElement.append(sort);sort.onchange=()=>{DASHBOARD_DATA.units.sort((a,b)=>sort.value===\'name\'?a.name.localeCompare(b.name):sort.value===\'percent\'?a.percent-b.percent:b.total_code-a.total_code);filterUnitsTable();};\n document.querySelectorAll(\'table\').forEach(t=>t.querySelectorAll(\'th\').forEach(h=>h.scope=\'col\'));\n document.querySelectorAll(\'[id^="tab-content-"]\').forEach(el=>{el.setAttribute(\'role\',\'region\');el.setAttribute(\'aria-label\',tabs[el.id.replace(\'tab-content-\',\'\')]);});\n switchTab(location.hash.slice(1)||\'visual\');filterUnitsTable();\n});\n</script>\n\n</body>')
 
     out_file = PROJECT_ROOT / "analysis-notes" / "decomp_progress_dashboard.html"
     out_file.parent.mkdir(parents=True, exist_ok=True)
