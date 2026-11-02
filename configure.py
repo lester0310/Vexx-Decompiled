@@ -2229,6 +2229,7 @@ config.libs = [
         Object(NonMatching, "game/enemies_respawner_tracker_proxy.cpp"),
         Object(NonMatching, "game/enemies_wallclimber_dialog_countdown.cpp"),
         Object(NonMatching, "game/enemies_mascot_player_climb.cpp"),
+        Object(NonMatching, "game/enemies_minigame_ai_camera.cpp"),
             Object(Matching, "game/bucket_page.cpp"),
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
