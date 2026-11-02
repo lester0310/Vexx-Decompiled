@@ -2976,6 +2976,54 @@ game/fn_8019a3f4.cpp:
 game/fn_8019a414.cpp:
 	.text       start:0x8019A414 end:0x8019A434
 
+game/fn_8019a434.cpp:
+	.text       start:0x8019A434 end:0x8019A454
+
+game/fn_8019a454.cpp:
+	.text       start:0x8019A454 end:0x8019A480
+
+game/fn_8019a480.cpp:
+	.text       start:0x8019A480 end:0x8019A4DC
+
+game/fn_8019a4dc.cpp:
+	.text       start:0x8019A4DC end:0x8019A530
+
+game/crecentvictims_clear.cpp:
+	.text       start:0x8019A530 end:0x8019A564
+
+game/fn_8019a564.cpp:
+	.text       start:0x8019A564 end:0x8019A6A0
+
+game/fn_8019a6a0.cpp:
+	.text       start:0x8019A6A0 end:0x8019A790
+
+game/fn_8019a790.cpp:
+	.text       start:0x8019A790 end:0x8019AA64
+
+game/fn_8019aa64.cpp:
+	.text       start:0x8019AA64 end:0x8019AC68
+
+game/fn_8019ac68.cpp:
+	.text       start:0x8019AC68 end:0x8019AD44
+
+game/fn_8019ad44.cpp:
+	.text       start:0x8019AD44 end:0x8019AF9C
+
+game/fn_8019af9c.cpp:
+	.text       start:0x8019AF9C end:0x8019B070
+
+game/fn_8019b070.cpp:
+	.text       start:0x8019B070 end:0x8019B570
+
+game/fn_8019b570.cpp:
+	.text       start:0x8019B570 end:0x8019B648
+
+game/fn_8019b648.cpp:
+	.text       start:0x8019B648 end:0x8019B670
+
+game/fn_8019b670.cpp:
+	.text       start:0x8019B670 end:0x8019B6E4
+
 game/minigame_ring_spawn.cpp:
 	.text       start:0x801A04C4 end:0x801A0528
 
