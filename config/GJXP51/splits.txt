@@ -5769,6 +5769,9 @@ game/enemies_ccreature_core.cpp:
 game/enemies_path_navigation.cpp:
 	.text       start:0x801CF960 end:0x801D11C0
 
+game/enemies_cflymbee.cpp:
+	.text       start:0x801D11C0 end:0x801D34C0
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
