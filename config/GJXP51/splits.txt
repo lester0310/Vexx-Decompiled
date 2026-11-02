@@ -4368,6 +4368,54 @@ game/fn_801aa490.cpp:
 game/fn_801aa4d4.cpp:
 	.text       start:0x801AA4D4 end:0x801AA4F8
 
+game/fn_801aa4f8.cpp:
+	.text       start:0x801AA4F8 end:0x801AA534
+
+game/fn_801aa534.cpp:
+	.text       start:0x801AA534 end:0x801AA578
+
+game/cinitialpositionbackdrop_updateposition.cpp:
+	.text       start:0x801AA578 end:0x801AA608
+
+game/fn_801aa608.cpp:
+	.text       start:0x801AA608 end:0x801AA64C
+
+game/fn_801aa64c.cpp:
+	.text       start:0x801AA64C end:0x801AA670
+
+game/fn_801aa670.cpp:
+	.text       start:0x801AA670 end:0x801AA6B4
+
+game/fn_801aa6b4.cpp:
+	.text       start:0x801AA6B4 end:0x801AA6D8
+
+game/cskycolorsphere_setup.cpp:
+	.text       start:0x801AA6D8 end:0x801AA780
+
+game/fn_801aa780.cpp:
+	.text       start:0x801AA780 end:0x801AA9A8
+
+game/fn_801aa9a8.cpp:
+	.text       start:0x801AA9A8 end:0x801AA9F0
+
+game/fn_801aa9f0.cpp:
+	.text       start:0x801AA9F0 end:0x801AAA34
+
+game/fn_801aaa34.cpp:
+	.text       start:0x801AAA34 end:0x801AAA58
+
+game/fn_801aaa58.cpp:
+	.text       start:0x801AAA58 end:0x801AAAA0
+
+game/fn_801aaaa0.cpp:
+	.text       start:0x801AAAA0 end:0x801AAAE4
+
+game/fn_801aaae4.cpp:
+	.text       start:0x801AAAE4 end:0x801AAB2C
+
+game/fn_801aab2c.cpp:
+	.text       start:0x801AAB2C end:0x801AAB50
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
