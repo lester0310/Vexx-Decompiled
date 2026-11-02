@@ -2235,6 +2235,7 @@ config.libs = [
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
             Object(Matching, "game/bucket_reset.cpp"),
+            Object(NonMatching, "game/hud_ui_overlay_suite.cpp"),
             Object(Matching, "game/bucket_pool.cpp"),
 
         ],
