@@ -3312,6 +3312,51 @@ game/fn_8019fa60.cpp:
 game/fn_8019fbc0.cpp:
 	.text       start:0x8019FBC0 end:0x8019FE00
 
+game/fn_8019fe00.cpp:
+	.text       start:0x8019FE00 end:0x8019FF84
+
+game/fn_8019ff84.cpp:
+	.text       start:0x8019FF84 end:0x8019FFAC
+
+game/fn_8019ffac.cpp:
+	.text       start:0x8019FFAC end:0x8019FFD4
+
+game/fn_8019ffd4.cpp:
+	.text       start:0x8019FFD4 end:0x801A001C
+
+game/fn_801a001c.cpp:
+	.text       start:0x801A001C end:0x801A00AC
+
+game/fn_801a00ac.cpp:
+	.text       start:0x801A00AC end:0x801A0114
+
+game/fn_801a0114.cpp:
+	.text       start:0x801A0114 end:0x801A01B0
+
+game/fn_801a01b0.cpp:
+	.text       start:0x801A01B0 end:0x801A0220
+
+game/fn_801a0220.cpp:
+	.text       start:0x801A0220 end:0x801A02D0
+
+game/fn_801a02d0.cpp:
+	.text       start:0x801A02D0 end:0x801A0390
+
+game/fn_801a0390.cpp:
+	.text       start:0x801A0390 end:0x801A043C
+
+game/fn_801a043c.cpp:
+	.text       start:0x801A043C end:0x801A046C
+
+game/fn_801a046c.cpp:
+	.text       start:0x801A046C end:0x801A0484
+
+game/fn_801a0484.cpp:
+	.text       start:0x801A0484 end:0x801A049C
+
+game/fn_801a049c.cpp:
+	.text       start:0x801A049C end:0x801A04C4
+
 game/minigame_ring_spawn.cpp:
 	.text       start:0x801A04C4 end:0x801A0528
 
@@ -3359,6 +3404,9 @@ game/text_iterator_format.cpp:
 
 game/text_iterator_render.cpp:
 	.text       start:0x801A0F64 end:0x801A1028
+
+game/fn_801a1028.cpp:
+	.text       start:0x801A1028 end:0x801A18CC
 
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
