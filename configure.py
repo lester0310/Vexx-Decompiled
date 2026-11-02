@@ -2231,6 +2231,7 @@ config.libs = [
         Object(NonMatching, "game/fn_801bd67c.cpp"),
         Object(NonMatching, "game/fn_801bd6b0.cpp"),
         Object(NonMatching, "game/bosses_yabu_final_encounter.cpp"),
+        Object(NonMatching, "game/enemies_cshadowminion.cpp"),
             Object(Matching, "game/bucket_page.cpp"),
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
