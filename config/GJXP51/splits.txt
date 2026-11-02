@@ -537,6 +537,54 @@ game/allocator_debug_print.cpp:
 game/allocator_terminate.cpp:
 	.text       start:0x80159B84 end:0x80159BB4
 
+game/hud_glyph_render.cpp:
+	.text       start:0x80159BB4 end:0x80159BE0
+
+game/hud_string_draw.cpp:
+	.text       start:0x80159BE0 end:0x80159CFC
+
+game/hud_fade_alpha.cpp:
+	.text       start:0x80159CFC end:0x80159D08
+
+game/hud_screen_bounds.cpp:
+	.text       start:0x80159D08 end:0x80159D60
+
+game/astani_font_metrics.cpp:
+	.text       start:0x80159D60 end:0x80159E28
+
+game/astani_decode_char.cpp:
+	.text       start:0x80159E28 end:0x80159F24
+
+game/astani_text_factory.cpp:
+	.text       start:0x80159F24 end:0x80159F5C
+
+game/astani_text_ctor.cpp:
+	.text       start:0x80159F5C end:0x8015A008
+
+game/astani_char_spacing.cpp:
+	.text       start:0x8015A008 end:0x8015A068
+
+game/astani_line_wrap.cpp:
+	.text       start:0x8015A068 end:0x8015A0F0
+
+game/astani_scroll_offset.cpp:
+	.text       start:0x8015A0F0 end:0x8015A148
+
+game/astani_glyph_texture.cpp:
+	.text       start:0x8015A148 end:0x8015A23C
+
+game/hud_meter_fill.cpp:
+	.text       start:0x8015A23C end:0x8015A394
+
+game/hud_meter_ticks.cpp:
+	.text       start:0x8015A394 end:0x8015A4EC
+
+game/hud_timer_digits.cpp:
+	.text       start:0x8015A4EC end:0x8015A514
+
+game/hud_icon_render.cpp:
+	.text       start:0x8015A514 end:0x8015A520
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
@@ -815,6 +863,54 @@ game/player_falling_noise.cpp:
 
 game/player_attack_end.cpp:
 	.text       start:0x801972C8 end:0x80197484
+
+game/minigame_ring_spawn.cpp:
+	.text       start:0x801A04C4 end:0x801A0528
+
+game/minigame_ring_radius.cpp:
+	.text       start:0x801A0528 end:0x801A0564
+
+game/minigame_ring_active.cpp:
+	.text       start:0x801A0564 end:0x801A0594
+
+game/minigame_ring_pickup.cpp:
+	.text       start:0x801A0594 end:0x801A05EC
+
+game/minigame_ring_score.cpp:
+	.text       start:0x801A05EC end:0x801A0618
+
+game/text_iterator_cause.cpp:
+	.text       start:0x801A0618 end:0x801A0998
+
+game/text_iterator_step.cpp:
+	.text       start:0x801A0998 end:0x801A0AC0
+
+game/text_iterator_init.cpp:
+	.text       start:0x801A0AC0 end:0x801A0AD8
+
+game/text_iterator_parse.cpp:
+	.text       start:0x801A0AD8 end:0x801A0B64
+
+game/text_iterator_token.cpp:
+	.text       start:0x801A0B64 end:0x801A0B84
+
+game/text_iterator_setup.cpp:
+	.text       start:0x801A0B84 end:0x801A0BC4
+
+game/text_iterator_ctor.cpp:
+	.text       start:0x801A0BC4 end:0x801A0C3C
+
+game/text_iterator_advance.cpp:
+	.text       start:0x801A0C3C end:0x801A0D74
+
+game/text_iterator_seek.cpp:
+	.text       start:0x801A0D74 end:0x801A0E30
+
+game/text_iterator_format.cpp:
+	.text       start:0x801A0E30 end:0x801A0F64
+
+game/text_iterator_render.cpp:
+	.text       start:0x801A0F64 end:0x801A1028
 
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
