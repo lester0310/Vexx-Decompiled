@@ -825,6 +825,54 @@ game/fn_8015efa4.cpp:
 game/fn_8015f0bc.cpp:
 	.text       start:0x8015F0BC end:0x8015F238
 
+game/fn_8015f238.cpp:
+	.text       start:0x8015F238 end:0x8015F254
+
+game/fn_8015f254.cpp:
+	.text       start:0x8015F254 end:0x8015F284
+
+game/fn_8015f284.cpp:
+	.text       start:0x8015F284 end:0x8015F2F0
+
+game/fn_8015f2f0.cpp:
+	.text       start:0x8015F2F0 end:0x8015F358
+
+game/cgamecause_createcause.cpp:
+	.text       start:0x8015F358 end:0x8015F474
+
+game/fn_8015f474.cpp:
+	.text       start:0x8015F474 end:0x8015F6E4
+
+game/conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp:
+	.text       start:0x8015F6E4 end:0x8015F858
+
+game/fn_8015f858.cpp:
+	.text       start:0x8015F858 end:0x8015F880
+
+game/fn_8015f880.cpp:
+	.text       start:0x8015F880 end:0x8015F8CC
+
+game/fn_8015f8cc.cpp:
+	.text       start:0x8015F8CC end:0x8015F928
+
+game/fn_8015f928.cpp:
+	.text       start:0x8015F928 end:0x8015F974
+
+game/fn_8015f974.cpp:
+	.text       start:0x8015F974 end:0x8015F9D0
+
+game/fn_8015f9d0.cpp:
+	.text       start:0x8015F9D0 end:0x8015FA18
+
+game/fn_8015fa18.cpp:
+	.text       start:0x8015FA18 end:0x8015FA74
+
+game/fn_8015fa74.cpp:
+	.text       start:0x8015FA74 end:0x8015FAC4
+
+game/fn_8015fac4.cpp:
+	.text       start:0x8015FAC4 end:0x8015FB00
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
