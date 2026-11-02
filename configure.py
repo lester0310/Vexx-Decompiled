@@ -2236,6 +2236,7 @@ config.libs = [
         Object(NonMatching, "game/enemies_cflymbee.cpp"),
         Object(NonMatching, "game/enemies_cgoobeast.cpp"),
         Object(NonMatching, "game/enemies_brutes_hobbletrod_hulk.cpp"),
+        Object(NonMatching, "game/enemies_world_creatures_predators.cpp"),
             Object(Matching, "game/bucket_page.cpp"),
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
