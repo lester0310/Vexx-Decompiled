@@ -1317,8 +1317,56 @@ game/fn_8016c970.cpp:
 game/fn_8016cabc.cpp:
 	.text       start:0x8016CABC end:0x8016CD20
 
+game/fn_8016cd20.cpp:
+	.text       start:0x8016CD20 end:0x8016CFD8
+
+game/fn_8016cfd8.cpp:
+	.text       start:0x8016CFD8 end:0x8016D0F8
+
+game/fn_8016d0f8.cpp:
+	.text       start:0x8016D0F8 end:0x8016D41C
+
+game/fn_8016d41c.cpp:
+	.text       start:0x8016D41C end:0x8016D55C
+
+game/fn_8016d55c.cpp:
+	.text       start:0x8016D55C end:0x8016D960
+
+game/fn_8016d960.cpp:
+	.text       start:0x8016D960 end:0x8016DD68
+
+game/fn_8016dd68.cpp:
+	.text       start:0x8016DD68 end:0x8016DE90
+
+game/fn_8016de90.cpp:
+	.text       start:0x8016DE90 end:0x8016DF78
+
 game/player_glide_movement.cpp:
 	.text       start:0x8016DF78 end:0x8016E194
+
+game/fn_8016e194.cpp:
+	.text       start:0x8016E194 end:0x8016E2C8
+
+game/fn_8016e2c8.cpp:
+	.text       start:0x8016E2C8 end:0x8016E51C
+
+game/fn_8016e51c.cpp:
+	.text       start:0x8016E51C end:0x8016E6B8
+
+game/fn_8016e6b8.cpp:
+	.text       start:0x8016E6B8 end:0x8016E808
+
+game/fn_8016e808.cpp:
+	.text       start:0x8016E808 end:0x8016EAC8
+
+game/fn_8016eac8.cpp:
+	.text       start:0x8016EAC8 end:0x8016EC40
+
+game/fn_8016ec40.cpp:
+	.text       start:0x8016EC40 end:0x8016EE08
+
+game/fn_8016ee08.cpp:
+	.text       start:0x8016EE08 end:0x8016EF28
 
 game/player_swim_surface.cpp:
 	.text       start:0x80177D00 end:0x80177E28
