@@ -1065,6 +1065,54 @@ game/fn_80163bac.cpp:
 game/fn_80163c2c.cpp:
 	.text       start:0x80163C2C end:0x80163C68
 
+game/fn_80163c68.cpp:
+	.text       start:0x80163C68 end:0x80163C90
+
+game/fn_80163c90.cpp:
+	.text       start:0x80163C90 end:0x80163CEC
+
+game/fn_80163cec.cpp:
+	.text       start:0x80163CEC end:0x80163D34
+
+game/fn_80163d34.cpp:
+	.text       start:0x80163D34 end:0x80163D90
+
+game/fn_80163d90.cpp:
+	.text       start:0x80163D90 end:0x80163DCC
+
+game/fn_80163dcc.cpp:
+	.text       start:0x80163DCC end:0x80163E4C
+
+game/fn_80163e4c.cpp:
+	.text       start:0x80163E4C end:0x80163EA8
+
+game/fn_80163ea8.cpp:
+	.text       start:0x80163EA8 end:0x80163ED4
+
+game/fn_80163ed4.cpp:
+	.text       start:0x80163ED4 end:0x80163EFC
+
+game/fn_80163efc.cpp:
+	.text       start:0x80163EFC end:0x80163F44
+
+game/fn_80163f44.cpp:
+	.text       start:0x80163F44 end:0x80163FAC
+
+game/cgamematerial_apply2.cpp:
+	.text       start:0x80163FAC end:0x80164024
+
+game/fn_80164024.cpp:
+	.text       start:0x80164024 end:0x80164050
+
+game/fn_80164050.cpp:
+	.text       start:0x80164050 end:0x80164058
+
+game/fn_80164058.cpp:
+	.text       start:0x80164058 end:0x80164074
+
+game/fn_80164074.cpp:
+	.text       start:0x80164074 end:0x801640BC
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
