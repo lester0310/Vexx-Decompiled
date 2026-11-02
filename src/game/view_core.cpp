@@ -14,41 +14,86 @@ extern float x_sqrt(float);
 static inline float x_abs(float v) { return v < 0.0f ? -v : v; }
 #endif
 
-void vector3::Normalize(void)
+#ifdef TARGET_GC
+extern const f32 gCleanZero __asm__("lbl_80258980");
+extern const f32 gCleanOne __asm__("lbl_80258984");
+extern const f32 gCleanEpsilon __asm__("lbl_80258988");
+extern const f32 gCleanEpsilonScale __asm__("lbl_8025898C");
+extern const f32 gViewZero __asm__("lbl_80258990");
+extern const f32 gViewOne __asm__("lbl_80258994");
+extern const f32 gViewXFOV __asm__("lbl_80258998");
+extern const f32 gViewNear __asm__("lbl_8025899C");
+extern const f32 gViewFar __asm__("lbl_802589A0");
+#else
+static const f32 gCleanZero = 0.0f;
+static const f32 gCleanOne = 1.0f;
+static const f32 gCleanEpsilon = 1.0e-7f;
+static const f32 gCleanEpsilonScale = 1000000.0f;
+static const f32 gViewZero = 0.0f;
+static const f32 gViewOne = 1.0f;
+static const f32 gViewXFOV = 1.57079637f;
+static const f32 gViewNear = 10.0f;
+static const f32 gViewFar = 10000.0f;
+#endif
+
+inline f32 vector3::Normalize(void)
 {
+    float inv;
     float len = X * X + Y * Y + Z * Z;
-    if (len > 0.0f) {
-        float inv = x_1oversqrt(len);
+    if (len >= gCleanEpsilon) {
+        inv = x_1oversqrt(len);
         X *= inv;
         Y *= inv;
         Z *= inv;
+    } else {
+        float x = X * gCleanEpsilonScale;
+        float y = Y * gCleanEpsilonScale;
+        float z = Z * gCleanEpsilonScale;
+        len = (x * x) + (y * y) + (z * z);
+        if (len >= gCleanEpsilon) {
+            inv = x_1oversqrt(len);
+            X = x * inv;
+            Y = y * inv;
+            Z = z * inv;
+        }
     }
+    return inv;
 }
 
-void matrix4::Zero(void)
+inline void matrix4::Zero(void)
 {
-    for (int i = 0; i < 4; ++i)
-        for (int j = 0; j < 4; ++j)
-            M[i][j] = 0.0f;
+    M[0][0] = M[0][1] = M[0][2] = M[0][3] =
+    M[1][0] = M[1][1] = M[1][2] = M[1][3] =
+    M[2][0] = M[2][1] = M[2][2] = M[2][3] =
+    M[3][0] = M[3][1] = M[3][2] = M[3][3] = 0.0f;
 }
 
-void matrix4::Identity(void)
+inline void matrix4::Identity(void)
 {
-    Zero();
-    M[0][0] = 1.0f;
-    M[1][1] = 1.0f;
-    M[2][2] = 1.0f;
-    M[3][3] = 1.0f;
+    M[0][1] = M[0][2] = M[0][3] =
+    M[1][0] = M[1][2] = M[1][3] =
+    M[2][0] = M[2][1] = M[2][3] =
+    M[3][0] = M[3][1] = M[3][2] = 0.0f;
+    M[0][0] = M[1][1] = M[2][2] = M[3][3] = 1.0f;
 }
 
+inline vector3 Cross(const vector3& V1, const vector3& V2)
+{
+    return vector3((V1.Y * V2.Z) - (V1.Z * V2.Y),
+                   (V1.Z * V2.X) - (V1.X * V2.Z),
+                   (V1.X * V2.Y) - (V1.Y * V2.X));
+}
+
+#ifndef TARGET_GC
 void matrix4::SetColumns(const vector3& vX, const vector3& vY, const vector3& vZ)
 {
     M[0][0] = vX.X; M[0][1] = vX.Y; M[0][2] = vX.Z;
     M[1][0] = vY.X; M[1][1] = vY.Y; M[1][2] = vY.Z;
     M[2][0] = vZ.X; M[2][1] = vZ.Y; M[2][2] = vZ.Z;
 }
+#endif
 
-void matrix4::Orthogonalize(void)
+inline void matrix4::Orthogonalize(void)
 {
     vector3 VX, VY, VZ;
 
@@ -63,20 +108,16 @@ void matrix4::Orthogonalize(void)
     VX.Normalize();
     VY.Normalize();
 
-    VZ.X = VX.Y * VY.Z - VX.Z * VY.Y;
-    VZ.Y = VX.Z * VY.X - VX.X * VY.Z;
-    VZ.Z = VX.X * VY.Y - VX.Y * VY.X;
-
-    VY.X = VZ.Y * VX.Z - VZ.Z * VX.Y;
-    VY.Y = VZ.Z * VX.X - VZ.X * VX.Z;
-    VY.Z = VZ.X * VY.Y - VZ.Y * VX.X;
+    VZ = Cross(VX, VY);
+    VY = Cross(VZ, VX);
 
     SetColumns(VX, VY, VZ);
+    float pad[8];
+    (void)pad;
 }
 
 extern "C" void Clean(view *self)
 {
-    f32 Dot0, Dot1, Dot2;
     f32 Len0, Len1, Len2;
     s32 i;
 
@@ -84,8 +125,7 @@ extern "C" void Clean(view *self)
     if (self->m_CleanCount > 0)
         return;
 
-    Dot0 = Dot1 = Dot2 = 0.0f;
-    Len0 = Len1 = Len2 = 0.0f;
+    Len0 = Len1 = Len2 = gCleanZero;
     for (i = 0; i < 3; i++)
     {
         Len0 += self->m_WorldOrient.M[0][i] * self->m_WorldOrient.M[0][i];
@@ -93,12 +133,9 @@ extern "C" void Clean(view *self)
         Len2 += self->m_WorldOrient.M[2][i] * self->m_WorldOrient.M[2][i];
     }
 
-    if (Len0 > 0.0f)
-        Len0 = 1.0f / x_sqrt(Len0);
-    if (Len1 > 0.0f)
-        Len1 = 1.0f / x_sqrt(Len1);
-    if (Len2 > 0.0f)
-        Len2 = 1.0f / x_sqrt(Len2);
+    Len0 = gCleanOne / x_sqrt(Len0);
+    Len1 = gCleanOne / x_sqrt(Len1);
+    Len2 = gCleanOne / x_sqrt(Len2);
 
     for (i = 0; i < 3; i++)
     {
@@ -107,42 +144,46 @@ extern "C" void Clean(view *self)
         self->m_WorldOrient.M[2][i] *= Len2;
     }
 
-    for (i = 0; i < 3; i++)
-    {
-        Dot0 += self->m_WorldOrient.M[0][i] * self->m_WorldOrient.M[1][i];
-        Dot1 += self->m_WorldOrient.M[1][i] * self->m_WorldOrient.M[2][i];
-        Dot2 += self->m_WorldOrient.M[2][i] * self->m_WorldOrient.M[0][i];
-    }
-
-    if ((x_abs(Dot0) > 0.01f) ||
-        (x_abs(Dot1) > 0.01f) ||
-        (x_abs(Dot2) > 0.01f))
-    {
-        self->m_WorldOrient.Orthogonalize();
-    }
+    self->m_WorldOrient.Orthogonalize();
 
     self->m_CleanCount = VIEW_CLEAN_COUNT;
+
+    self->m_WorldOrient.M[3][0] = gCleanZero;
+    self->m_WorldOrient.M[3][1] = gCleanZero;
+    self->m_WorldOrient.M[3][2] = gCleanZero;
+    self->m_WorldOrient.M[3][3] = gCleanOne;
+    self->m_WorldOrient.M[0][3] = gCleanZero;
+    self->m_WorldOrient.M[1][3] = gCleanZero;
+    self->m_WorldOrient.M[2][3] = gCleanZero;
+
+    self->m_DirtyFlags |= DIRTY_W2V | DIRTY_V2W | DIRTY_PLANES |
+                          DIRTY_EDGES | DIRTY_YFOV;
 }
 
 extern "C" void *__ct__4viewFv(view *self)
 {
+    s32 ViewR = 640;
+    s32 ViewB = 480;
+    s32 CleanCount = VIEW_CLEAN_COUNT;
+    u32 DirtyFlags = DIRTY_ALL;
+
     x_memset(self, 0, 4);
 
     self->m_WorldPos.Zero();
     self->m_WorldOrient.Identity();
 
-    self->m_CleanCount  = VIEW_CLEAN_COUNT;
+    self->m_CleanCount  = CleanCount;
     self->m_ViewL       = 0;
     self->m_ViewT       = 0;
-    self->m_ViewR       = 640;
-    self->m_ViewB       = 480;
+    self->m_ViewR       = ViewR;
+    self->m_ViewB       = ViewB;
     self->m_AspectRatio = 1.0f;
-    self->m_XFOV        = 1.04719755f;
-
-    self->m_ZNear       = 10.0f;
-    self->m_ZFar        = 1000.0f;
-    self->m_DirtyFlags  = DIRTY_ALL;
+    self->m_XFOV        = gViewXFOV;
+    self->m_ZNear       = gViewNear;
+    self->m_ZFar        = gViewFar;
+    self->m_DirtyFlags  = DirtyFlags;
     self->m_Locked      = 0;
+    self->m_Pad04       = 0;
 
     return self;
 }

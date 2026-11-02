@@ -22,7 +22,7 @@ typedef float radian;
 #define DIRTY_W2C          ((u32)1<<8)
 #define DIRTY_CLIP_PLANES  ((u32)1<<9)
 #define DIRTY_CLIPYFOV     ((u32)1<<10)
-#define DIRTY_ALL          ((u32)0xFFFF)
+#define DIRTY_ALL          ((u32)0x00FF)
 
 struct vector3
 {
@@ -33,7 +33,7 @@ struct vector3
     vector3(const vector3& v) : X(v.X), Y(v.Y), Z(v.Z) {}
 
     void Zero(void) { Z = 0.0f; Y = 0.0f; X = 0.0f; }
-    void Normalize(void);
+    f32 Normalize(void);
 
     f32 SquaredLength(void) const
     {
@@ -80,7 +80,12 @@ struct matrix4
     void Identity(void);
     void Zero(void);
     void Orthogonalize(void);
+#ifdef TARGET_GC
+    void SetColumns(const vector3& vX, const vector3& vY, const vector3& vZ)
+        __asm__("fn_80221370");
+#else
     void SetColumns(const vector3& vX, const vector3& vY, const vector3& vZ);
+#endif
 };
 
 struct view 
@@ -102,8 +107,23 @@ struct view
     ~view(void) {}
 
     void Clean(void);
+    void SetMatrixLocked(xbool locked);
+    void ConvertPoint(system destination, vector3& result, system source, const vector3& point);
+    void GetW2VMatrix(matrix4& matrix);
+    void GetV2WMatrix(matrix4& matrix);
+    void SetPosition(system source, const vector3& position);
+    void GetMatrix(matrix4* matrix) const;
     void SetViewport(s32 Left, s32 Top, s32 Right, s32 Bottom);
+    void SetPixelSize(f32 pixelSize);
+    void SetXFOV(radian XFOV);
     void SetZLimits(float param_1, float param_2);
+    void PointToScreen(system System, const vector3& P, vector3& ScreenP);
+    void GetViewport(s32& left, s32& top, s32& right, s32& bottom) const;
+    void GetPosition(vector3& position) const;
+    void GetXFOV(f32& fov) const;
+    void GetYFOV(f32& fov) const;
+    f32 CalculatePixelSizeForYFOV(f32 fov) const;
+    void GetZLimits(f32& nearZ, f32& farZ) const;
 
     xbool       m_Locked;
     s32         m_Pad04;
@@ -145,6 +165,8 @@ struct view
     f32         m_TopD, m_BotD, m_LftD, m_RgtD, m_NearD, m_FarD;
     system      m_VPSystem;
 
+    s32         m_Pad1A8;
+    s32         m_Pad1AC;
     u32         m_DirtyFlags;
 };
 

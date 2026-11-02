@@ -151,8 +151,8 @@ def get_static_spans():
             "size": 190556,
             "functions": 881,
             "name": "x_std::string Foundation + CGame Loop + Platform HAL",
-            "status": "Active In-Progress",
-            "classes": ["x_std::string (44 methods, 8.2 KB)", "CGame (13)", "CRealTimeProfiler", "GXSet*FIFO", "dvdfs.c"],
+            "status": "Core Matched (Paused)",
+            "classes": ["x_std::string (14 units matched)", "CGame (13)", "CRealTimeProfiler", "GXSet*FIFO", "dvdfs.c"],
             "top_calls": ["fn_80032A3C (173)", "fn_80032A14 (144)", "GXSetCPUFifo (3)", "GXSetGPFifo (3)"],
             "file": "build/GJXP51/asm/auto_01_80015C30_text.s",
             "confidence": "High",
@@ -234,18 +234,65 @@ def get_static_spans():
             "end": "0x8000D37C",
             "size": 39856,
             "functions": 229,
-            "name": "Platform HAL, GameCube Memory Card Manager & 2D Engine",
-            "status": "Pending",
-            "classes": ["GCNMemoryUnitManager", "GCNMemoryUnit", "ENG_Activate", "ENG_GetActiveView", "MC_PRINT"],
-            "top_calls": ["x_printf (48)", "MC_PRINT (18)", "x_GetTime (11)", "GXInit (1)"],
+            "name": "Platform HAL, GameCube DVD, Memory Card & Video Pipelines",
+            "status": "Active In-Progress (Current Sprint)",
+            "classes": ["GC_DVD (Active Refinement)", "GCNMemoryUnit (100% Matched)", "GC_Video (Staged)", "GC_VRAM (Staged)", "ENG_Activate"],
+            "top_calls": ["x_printf (48)", "DVDReadAsyncPrio (24)", "MC_PRINT (18)", "x_GetTime (11)", "GXInit (1)"],
             "file": "build/GJXP51/asm/auto_01_800035AC_text.s",
             "confidence": "High",
             "color": "#10b981"
         }
     ]
 
+def get_platform_cluster(units_map):
+    functions_list = [
+        {"addr": "0x80009F5C", "size": 80, "name": "fn_80009F5C (InitAppName)", "file": "src/game/GC_MemoryUnit.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x80009FAC", "size": 32, "name": "fn_80009FAC (InitFilename)", "file": "src/game/GC_MemoryUnit.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000A1A8", "size": 40, "name": "MEMORY_UNIT_SelectActiveMemoryUnit", "file": "src/game/GC_MemoryUnit.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000BD84", "size": 124, "name": "DVD_KillModule", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000BE00", "size": 264, "name": "GC_CheckDriveStatus", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C044", "size": 8, "name": "GAMECUBE_Write", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C04C", "size": 8, "name": "GAMECUBE_Flush", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C054", "size": 76, "name": "GAMECUBE_Seek", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C0A0", "size": 8, "name": "GAMECUBE_Tell", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C0A8", "size": 8, "name": "GAMECUBE_EOF", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C0B0", "size": 8, "name": "GAMECUBE_FileLength", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C0B8", "size": 60, "name": "GCDVD_AsyncCallback", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C0F4", "size": 44, "name": "GCDVD_KillModule1", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000C120", "size": 44, "name": "GCDVD_KillModule0", "file": "src/game/GC_DVD.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x8000BB08", "size": 272, "name": "InitAsyncLoad", "file": "src/game/GC_DVD.cpp", "status": "In Progress (70.6%)", "pct": 70.6},
+        {"addr": "0x8000BF08", "size": 172, "name": "GAMECUBE_Close", "file": "src/game/GC_DVD.cpp", "status": "In Progress (34.9%)", "pct": 34.9},
+        {"addr": "0x8000B630", "size": 492, "name": "GAMECUBE_Open", "file": "src/game/GC_DVD.cpp", "status": "In Progress (30.9%)", "pct": 30.9},
+        {"addr": "0x8000BFB4", "size": 144, "name": "GAMECUBE_Read", "file": "src/game/GC_DVD.cpp", "status": "In Progress (13.9%)", "pct": 13.9},
+        {"addr": "0x8000B81C", "size": 276, "name": "GAMECUBE_AsyncLoad", "file": "src/game/GC_DVD.cpp", "status": "In Progress (13.0%)", "pct": 13.0},
+        {"addr": "0x8000BC18", "size": 364, "name": "DVD_InitModule", "file": "src/game/GC_DVD.cpp", "status": "In Progress (11.0%)", "pct": 11.0},
+        {"addr": "0x8000B930", "size": 472, "name": "GAMECUBE_Synchronize", "file": "src/game/GC_DVD.cpp", "status": "In Progress (9.3%)", "pct": 9.3},
+        {"addr": "0x8000B538", "size": 248, "name": "ProcessFilename", "file": "src/game/GC_DVD.cpp", "status": "In Progress (6.4%)", "pct": 6.4},
+        {"addr": "0x8000B318", "size": 544, "name": "ReadProxy", "file": "src/game/GC_DVD.cpp", "status": "In Progress (4.4%)", "pct": 4.4},
+        {"addr": "0x8000C14C", "size": 844, "name": "VIDEO_InitModule", "file": "src/game/GC_Video.hpp (staged)", "status": "Next Queue", "pct": 0.0},
+        {"addr": "0x8000CAA4", "size": 180, "name": "FindEmptyTextureSlot", "file": "src/game/GC_VRAM.hpp (staged)", "status": "Next Queue", "pct": 0.0},
+        {"addr": "0x8000D37C", "size": 8, "name": "VRAM_GetRenderTargetSuggestedHeight", "file": "src/game/VRAM_GetRenderTargetSuggestedHeight.cpp", "status": "Matched (100.0%)", "pct": 100.0}
+    ]
+
+    matched_bytes = sum(fn["size"] for fn in functions_list if "Matched" in fn["status"])
+    matched_functions = sum(1 for fn in functions_list if "Matched" in fn["status"])
+    in_prog_functions = sum(1 for fn in functions_list if "In Progress" in fn["status"])
+    pending_functions = len(functions_list) - matched_functions - in_prog_functions
+
+    return {
+        "name": "GameCube Platform HAL Subsystems",
+        "span_id": "span-10",
+        "range": "0x800035AC - 0x8000D37C",
+        "total_functions": len(functions_list),
+        "total_bytes": sum(fn["size"] for fn in functions_list),
+        "matched_bytes": matched_bytes,
+        "matched_functions": matched_functions,
+        "in_progress_functions": in_prog_functions,
+        "pending_functions": pending_functions,
+        "functions_list": functions_list
+    }
+
 def get_string_cluster(units_map):
-    # Dynamic status lookup from units_map
     def get_unit_status(name, default_pct, default_status):
         if name in units_map:
             u = units_map[name]
@@ -261,29 +308,29 @@ def get_string_cluster(units_map):
     f_clear_st, f_clear_pct = get_unit_status("x_string_clear", 100.0, "Matched (100.0%)")
     f_swap_st, f_swap_pct = get_unit_status("x_string_swap", 100.0, "Matched (100.0%)")
     f_lower_st, f_lower_pct = get_unit_status("x_string_lower", 100.0, "Matched (100.0%)")
-    f_resize_st, f_resize_pct = get_unit_status("x_string_resize", 93.5, "In Progress (93.5%)")
+    f_resize_st, f_resize_pct = get_unit_status("x_string_resize", 100.0, "Matched (100.0%)")
+    f_search_st, f_search_pct = get_unit_status("x_string_search", 100.0, "Matched (100.0%)")
+    f_mutation_st, f_mutation_pct = get_unit_status("x_string_mutation", 100.0, "Matched (100.0%)")
+    f_reserve_st, f_reserve_pct = get_unit_status("x_string_reserve", 100.0, "Matched (100.0%)")
 
     functions_list = [
+        {"addr": "0x80014EA8", "size": 432, "name": "x_std::string::reserve(unsigned int)", "file": "src/game/x_string_reserve.cpp", "status": f_reserve_st, "pct": f_reserve_pct},
         {"addr": "0x80015C30", "size": 116, "name": "x_std::string::Delete()", "file": "src/game/x_string_delete.cpp", "status": f_delete_st, "pct": f_delete_pct},
         {"addr": "0x80015CA4", "size": 168, "name": "x_std::string::string(const string&)", "file": "src/game/x_string_copy_ctor.cpp", "status": f_copy_st, "pct": f_copy_pct},
         {"addr": "0x80015D4C", "size": 180, "name": "x_std::string::string(const char*)", "file": "src/game/x_string_cstr_ctor.cpp", "status": f_cstr_st, "pct": f_cstr_pct},
+        {"addr": "0x80015E00", "size": 216, "name": "x_std::string::assign(const char*, int)", "file": "src/game/x_string_assign_count.cpp", "status": "Matched (100.0%)", "pct": 100.0},
+        {"addr": "0x80015ED8", "size": 212, "name": "x_std::string::assign(unsigned int, char)", "file": "src/game/x_string_assign_fill.cpp", "status": "Matched (100.0%)", "pct": 100.0},
         {"addr": "0x80015FAC", "size": 8, "name": "x_std::string::x_data()", "file": "src/game/x_string_data.cpp", "status": f_data_st, "pct": f_data_pct},
-        {"addr": "0x8001609C", "size": 28, "name": "x_std::string::clear()", "file": "src/game/x_string_clear.cpp", "status": f_clear_st, "pct": f_clear_pct},
-        {"addr": "0x800166BC", "size": 20, "name": "x_std::string::swap(x_std::string&)", "file": "src/game/x_string_swap.cpp", "status": f_swap_st, "pct": f_swap_pct},
-        {"addr": "0x80016A48", "size": 60, "name": "x_std::string::x_to_lower()", "file": "src/game/x_string_lower.cpp", "status": f_lower_st, "pct": f_lower_pct},
         {"addr": "0x80016020", "size": 124, "name": "x_std::string::resize(unsigned int, char)", "file": "src/game/x_string_resize.cpp", "status": f_resize_st, "pct": f_resize_pct},
-        {"addr": "0x80015E00", "size": 216, "name": "fn_80015E00 [counted assign]", "file": "src/game/x_string_assign_count.cpp (proposed)", "status": "Pending Candidate", "pct": 0.0},
-        {"addr": "0x80015ED8", "size": 212, "name": "x_std::string::assign(unsigned int, char)", "file": "src/game/x_string_assign_fill.cpp (proposed)", "status": "Pending Candidate", "pct": 0.0},
-        {"addr": "0x80014CB0", "size": 212, "name": "x_std::string::operator=(const string&)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x80014D84", "size": 292, "name": "x_std::string::operator=(const char*)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x80014EA8", "size": 432, "name": "x_std::string::reserve(unsigned int)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x80015FB4", "size": 108, "name": "x_std::string::x_resize(unsigned int)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x80016130", "size": 144, "name": "x_std::string::operator+=(const char*)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x800162C8", "size": 116, "name": "x_std::string::append(const char*, unsigned int)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x8001633C", "size": 116, "name": "x_std::string::append(unsigned int, char)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x800167C4", "size": 164, "name": "x_std::string::find(const char*, unsigned int)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x80016868", "size": 96, "name": "x_std::string::rfind(char, unsigned int)", "file": "pending", "status": "Pending", "pct": 0.0},
-        {"addr": "0x800168C8", "size": 172, "name": "x_std::string::rfind(const char*, unsigned int)", "file": "pending", "status": "Pending", "pct": 0.0}
+        {"addr": "0x8001609C", "size": 28, "name": "x_std::string::clear()", "file": "src/game/x_string_clear.cpp", "status": f_clear_st, "pct": f_clear_pct},
+        {"addr": "0x800160B8", "size": 1540, "name": "x_std::string::mutations (11 methods)", "file": "src/game/x_string_mutation.cpp", "status": f_mutation_st, "pct": f_mutation_pct},
+        {"addr": "0x800166BC", "size": 20, "name": "x_std::string::swap(x_std::string&)", "file": "src/game/x_string_swap.cpp", "status": f_swap_st, "pct": f_swap_pct},
+        {"addr": "0x800166D0", "size": 888, "name": "x_std::string::search/compare (7 methods)", "file": "src/game/x_string_search.cpp", "status": f_search_st, "pct": f_search_pct},
+        {"addr": "0x80016A48", "size": 60, "name": "x_std::string::x_to_lower()", "file": "src/game/x_string_lower.cpp", "status": f_lower_st, "pct": f_lower_pct},
+        {"addr": "0x80014CB0", "size": 212, "name": "x_std::string::operator=(const string&)", "file": "unsplit / pending", "status": "Paused", "pct": 0.0},
+        {"addr": "0x80014D84", "size": 292, "name": "x_std::string::operator=(const char*)", "file": "unsplit / pending", "status": "Paused", "pct": 0.0},
+        {"addr": "0x80014AE8", "size": 456, "name": "fn_80014AE8 [replace/realloc helper]", "file": "unsplit / pending", "status": "Paused", "pct": 0.0},
+        {"addr": "0x80015A88", "size": 404, "name": "x_std::operator+(const char*, const string&)", "file": "unsplit / pending", "status": "Paused", "pct": 0.0}
     ]
 
     matched_bytes = sum(fn["size"] for fn in functions_list if "Matched" in fn["status"])
@@ -292,8 +339,8 @@ def get_string_cluster(units_map):
     pending_functions = len(functions_list) - matched_functions - in_prog_functions
 
     return {
-        "total_functions": 44,
-        "total_bytes": 8252,
+        "total_functions": len(functions_list),
+        "total_bytes": sum(fn["size"] for fn in functions_list),
         "range": "0x80014CB0 - 0x80016CEC",
         "matched_bytes": matched_bytes,
         "matched_functions": matched_functions,
@@ -314,9 +361,12 @@ def generate_dashboard():
     game_measures = game_cat.get("measures", {})
 
     total_code = int(measures.get("total_code", 2440188))
-    matched_code = int(measures.get("matched_code", 40104))
+    matched_code = int(measures.get("matched_code", 56180))
     total_functions = int(measures.get("total_functions", 10714))
-    matched_functions = int(measures.get("matched_functions", 126))
+    matched_functions = int(measures.get("matched_functions", 235))
+
+    game_total_code = int(game_measures.get("total_code", 59164))
+    game_matched_code = int(game_measures.get("matched_code", matched_code))
 
     units_data = []
     units_map = {}
@@ -330,10 +380,6 @@ def generate_dashboard():
             fuzzy = float(u_measures.get("fuzzy_match_percent", 0.0))
             complete = meta.get("complete", False)
             status = "Matching" if complete else "In Progress"
-            
-            # If in progress unit has a known isolated objdiff score
-            if name == "x_string_resize" and not complete:
-                fuzzy = 93.5
 
             entry = {
                 "name": name,
@@ -362,6 +408,8 @@ def generate_dashboard():
             "matched_code": matched_code,
             "total_functions": total_functions,
             "matched_functions": matched_functions,
+            "game_total_code": game_total_code,
+            "game_matched_code": game_matched_code,
             "configured_units": len(units_data),
             "matched_units": matched_units_count,
             "nonmatching_units": nonmatching_units_count,
@@ -374,6 +422,7 @@ def generate_dashboard():
             "graph_communities": 61
         },
         "spans": get_static_spans(),
+        "platform_cluster": get_platform_cluster(units_map),
         "string_cluster": get_string_cluster(units_map),
         "units": units_data,
         "graph": load_graph_data()
@@ -382,13 +431,43 @@ def generate_dashboard():
     json_str = json.dumps(dashboard_state)
 
     html_content = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vexx Decompilation — Interactive Progress Dashboard</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    if (localStorage.getItem('vexx_theme') === 'light') {{
+      document.documentElement.classList.remove('dark');
+    }} else {{
+      document.documentElement.classList.add('dark');
+    }}
+  </script>
   <style>
+    :root {{
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --muted-foreground: #64748b;
+      --accent: #3b82f6;
+    }}
+    html.dark {{
+      --background: #0b0f19;
+      --foreground: #f1f5f9;
+      --card: #131b2e;
+      --card-hover: #1c2742;
+      --border: #232f48;
+      --muted-foreground: #94a3b8;
+      --accent: #60a5fa;
+    }}
+    body {{
+      background-color: var(--background);
+      color: var(--foreground);
+      transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }}
     ::-webkit-scrollbar {{ width: 6px; height: 6px; }}
     ::-webkit-scrollbar-track {{ background: transparent; }}
     ::-webkit-scrollbar-thumb {{ background: rgba(150, 150, 150, 0.3); border-radius: 3px; }}
@@ -415,6 +494,10 @@ def generate_dashboard():
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium hover:border-[var(--foreground)] transition-all-fast cursor-pointer">
+          <span id="theme-toggle-icon">🌙</span>
+          <span id="theme-toggle-label">Dark Theme</span>
+        </button>
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           DOL Match: 100% OK
@@ -425,7 +508,7 @@ def generate_dashboard():
         </span>
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium">
           <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-          Knowledge Graph: 765 Nodes
+          Graph: 765 Nodes
         </span>
       </div>
     </header>
@@ -451,29 +534,29 @@ def generate_dashboard():
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm">
         <div class="flex justify-between items-start">
           <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Configured Game Code</span>
-          <span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">{(matched_units_count / len(units_data) * 100):.1f}%</span>
+          <span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">{(game_matched_code / game_total_code * 100):.1f}%</span>
         </div>
         <div class="mt-3">
           <div class="text-2xl font-bold text-[var(--foreground)] font-mono">{matched_units_count} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ {len(units_data)} Units</span></div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">{matched_code:,} / {matched_code:,} bytes matched</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">{game_matched_code:,} / {game_total_code:,} bytes matched</p>
         </div>
         <div class="w-full bg-[var(--border)] h-1.5 rounded-full mt-3 overflow-hidden">
-          <div class="bg-emerald-500 h-full rounded-full" style="width: {(matched_units_count / len(units_data) * 100):.1f}%;"></div>
+          <div class="bg-emerald-500 h-full rounded-full" style="width: {(game_matched_code / game_total_code * 100):.1f}%;"></div>
         </div>
       </div>
 
-      <!-- Active Subsystem Card -->
+      <!-- Active Subsystem Card: Span 10 (Platform HAL & GC_DVD) -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm">
         <div class="flex justify-between items-start">
           <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Active Sprint</span>
-          <span class="text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded">Phase 3</span>
+          <span class="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">Span 10</span>
         </div>
         <div class="mt-3">
-          <div class="text-2xl font-bold text-[var(--foreground)]">x_std::string</div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">{dashboard_state['string_cluster']['matched_functions']} Matched · {dashboard_state['string_cluster']['in_progress_functions']} In Flight · {dashboard_state['string_cluster']['pending_functions']} Queued</p>
+          <div class="text-2xl font-bold text-[var(--foreground)]">Platform HAL & DVD</div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">{dashboard_state['platform_cluster']['matched_functions']} Matched · {dashboard_state['platform_cluster']['in_progress_functions']} In Flight (GC_DVD) · {dashboard_state['platform_cluster']['pending_functions']} Staged</p>
         </div>
         <div class="w-full bg-[var(--border)] h-1.5 rounded-full mt-3 overflow-hidden">
-          <div class="bg-amber-500 h-full rounded-full" style="width: 18.2%;"></div>
+          <div class="bg-emerald-500 h-full rounded-full" style="width: {(dashboard_state['platform_cluster']['matched_functions'] / dashboard_state['platform_cluster']['total_functions'] * 100):.1f}%;"></div>
         </div>
       </div>
 
@@ -499,7 +582,10 @@ def generate_dashboard():
         📦 10 Assembly Spans
       </button>
       <button onclick="switchTab('active')" id="tab-btn-active" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
-        ⚡ Active Process: x_std::string (Span 4)
+        ⚡ Active Sprint: Platform HAL & GC_DVD (Span 10)
+      </button>
+      <button onclick="switchTab('strings')" id="tab-btn-strings" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
+        🔤 String Core (Span 4)
       </button>
       <button onclick="switchTab('units')" id="tab-btn-units" class="px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]">
         📋 All Source Units ({len(units_data)} Files)
@@ -542,7 +628,7 @@ def generate_dashboard():
       </div>
     </div>
 
-    <!-- TAB 2: ACTIVE SPRINT: x_std::string -->
+    <!-- TAB 2: ACTIVE SPRINT: PLATFORM HAL & GC_DVD (SPAN 10) -->
     <div id="tab-content-active" class="hidden space-y-6">
       
       <!-- Active Subsystem Overview Banner -->
@@ -550,36 +636,104 @@ def generate_dashboard():
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[var(--border)] pb-5">
           <div>
             <div class="flex items-center gap-2.5">
-              <span class="badge bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Lifecycle Matched · Phase 3 Active</span>
-              <h2 class="text-xl font-bold text-[var(--foreground)]">x_std::string Subsystem (Span 4 Foundation)</h2>
+              <span class="badge bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Active Sprint · Span 10 Focus</span>
+              <h2 class="text-xl font-bold text-[var(--foreground)]">Platform HAL: GameCube DVD & Hardware Drivers</h2>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] mt-1.5 max-w-3xl">
-              Complete method family spans <strong>0x80014CB0 – 0x80016CEC</strong> (44 routines / 8,252 bytes). Storage verified: 8-byte metadata header (<code class="text-xs font-mono">data[-8] = length</code>, <code class="text-xs font-mono">data[-4] = capacity</code>, <code class="text-xs font-mono">data[length] = '\\0'</code>) with static empty sentinel buffer at <code class="text-xs font-mono">0x8029CB68</code>.
+              Target Subsystem: <strong>0x800035AC – 0x8000D37C</strong> (229 functions / 39,856 bytes).
+              Includes <code class="text-xs font-mono">GC_MemoryUnit.cpp</code> (100% matched, 47 functions), <code class="text-xs font-mono">GC_DVD.cpp</code> (active matching in flight), and upcoming <code class="text-xs font-mono">GC_Video.cpp</code> / <code class="text-xs font-mono">GC_VRAM.cpp</code>.
             </p>
           </div>
           <div class="flex gap-2">
-            <span class="badge bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1">7 Matched (100%)</span>
-            <span class="badge bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-3 py-1">1 In Progress (93.5%)</span>
-            <span class="badge bg-slate-500/10 text-slate-500 border border-slate-500/20 px-3 py-1">36 Queued</span>
+            <span class="badge bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1">{dashboard_state['platform_cluster']['matched_functions']} Matched (100%)</span>
+            <span class="badge bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-3 py-1">{dashboard_state['platform_cluster']['in_progress_functions']} In Flight</span>
+            <span class="badge bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 px-3 py-1">{dashboard_state['platform_cluster']['pending_functions']} Staged</span>
+          </div>
+        </div>
+
+        <!-- Progress Metrics Inside Platform HAL -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+          <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Memory Card Manager</span>
+            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">47 / 47 Complete (100%)</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">GC_MemoryUnit C interface & manager byte-exact (3,448 B)</p>
+          </div>
+          <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">DVD File & Async Pipeline</span>
+            <div class="text-lg font-bold text-amber-600 dark:text-amber-400 mt-1">11 / 20 Matched (Active)</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">InitAsyncLoad (70.6%), GAMECUBE_Close & Open under refinement</p>
+          </div>
+          <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Video & VRAM Pipeline</span>
+            <div class="text-lg font-bold text-cyan-600 dark:text-cyan-400 mt-1">Staged & Header Ready</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">GC_Video.hpp & GC_VRAM.hpp mapped (31 routines / 4,656 B)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Functions Table in Platform Cluster -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-[var(--border)] flex justify-between items-center">
+          <h3 class="font-bold text-base text-[var(--foreground)]">GameCube Platform Subsystem Status Ledger</h3>
+          <span class="text-xs text-[var(--muted-foreground)] font-mono">Address Range: 0x80009F5C .. 0x8000D37C</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)] uppercase font-semibold">
+              <tr>
+                <th class="py-3 px-4">Address</th>
+                <th class="py-3 px-4">Function / Routine</th>
+                <th class="py-3 px-4">Size</th>
+                <th class="py-3 px-4">Source File</th>
+                <th class="py-3 px-4">Match %</th>
+                <th class="py-3 px-4">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]" id="platform-functions-tbody">
+              <!-- Dynamically populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRING FOUNDATION (SPAN 4) -->
+    <div id="tab-content-strings" class="hidden space-y-6">
+      
+      <!-- String Subsystem Overview Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[var(--border)] pb-5">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="badge bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30">Core Matched · Paused</span>
+              <h2 class="text-xl font-bold text-[var(--foreground)]">x_std::string Subsystem (Span 4 Core)</h2>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1.5 max-w-3xl">
+              Complete method family spans <strong>0x80014CB0 – 0x80016CEC</strong> (44 routines / 8,252 bytes). Core lifecycle, sizing, mutation, and search routines (14 files) are 100% matched and actively linking. Decompilation paused to prioritize GameCube platform drivers and physics engine.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <span class="badge bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1">14 Units Matched</span>
+            <span class="badge bg-slate-500/10 text-slate-500 border border-slate-500/20 px-3 py-1">Remaining Paused</span>
           </div>
         </div>
 
         <!-- Progress Metrics Inside String -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
           <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
-            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Phase 1: Zero-Call Leaves</span>
-            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">4 / 4 Complete (100%)</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">x_data (8B), clear (28B), swap (20B), x_to_lower (60B)</p>
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Lifecycle & Allocator</span>
+            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">100% Matched</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Delete, copy_ctor, cstr_ctor, reserve, data byte-exact</p>
           </div>
           <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
-            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Phase 2: Destructor & Constructors</span>
-            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">3 / 3 Complete (100%)</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Delete (116B), copy_ctor (168B), cstr_ctor (180B) byte-exact</p>
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Mutation & Resize</span>
+            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">100% Matched</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">append, insert, erase, replace, swap, resize matched</p>
           </div>
           <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
-            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Phase 3: Counted Mutation & Resize</span>
-            <div class="text-lg font-bold text-amber-600 dark:text-amber-400 mt-1">In Progress (93.5%)</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">x_string_resize (124B @ 93.5%), counted assign & fill candidate</p>
+            <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Search & Case</span>
+            <div class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">100% Matched</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">compare, find, rfind, find_last_of, x_to_upper, x_to_lower</p>
           </div>
         </div>
       </div>
@@ -610,7 +764,7 @@ def generate_dashboard():
       </div>
     </div>
 
-    <!-- TAB 3: ALL CONFIGURED SOURCE UNITS -->
+    <!-- TAB 4: ALL CONFIGURED SOURCE UNITS -->
     <div id="tab-content-units" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
@@ -650,7 +804,7 @@ def generate_dashboard():
       </div>
     </div>
 
-    <!-- TAB 4: KNOWLEDGE GRAPH & ARCHITECTURE -->
+    <!-- TAB 5: KNOWLEDGE GRAPH & ARCHITECTURE -->
     <div id="tab-content-graph" class="hidden space-y-6">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-[var(--border)] pb-4">
@@ -711,7 +865,7 @@ def generate_dashboard():
       </div>
     </div>
 
-    <!-- TAB 5: MODEL ROUTING STRATEGY -->
+    <!-- TAB 6: MODEL ROUTING STRATEGY -->
     <div id="tab-content-routing" class="hidden space-y-6">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm space-y-6">
         <div>
@@ -812,18 +966,36 @@ def generate_dashboard():
   <script>
     const DASHBOARD_DATA = {json_str};
 
+    // Dark Mode Theme Switcher
+    function toggleTheme() {{
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('vexx_theme', isDark ? 'dark' : 'light');
+      updateThemeButton(isDark);
+    }}
+
+    function updateThemeButton(isDark) {{
+      const icon = document.getElementById('theme-toggle-icon');
+      const label = document.getElementById('theme-toggle-label');
+      if (icon && label) {{
+        icon.textContent = isDark ? '🌙' : '☀️';
+        label.textContent = isDark ? 'Dark Theme' : 'Light Theme';
+      }}
+    }}
+
     // Tab Switching
     function switchTab(tabId) {{
-      const tabs = ['spans', 'active', 'units', 'graph', 'routing'];
+      const tabs = ['spans', 'active', 'strings', 'units', 'graph', 'routing'];
       tabs.forEach(t => {{
         const content = document.getElementById('tab-content-' + t);
         const btn = document.getElementById('tab-btn-' + t);
-        if (t === tabId) {{
-          content.classList.remove('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-sm font-medium transition-all-fast bg-[var(--card)] border border-[var(--border)] shadow-sm text-blue-600 dark:text-blue-400';
-        }} else {{
-          content.classList.add('hidden');
-          btn.className = 'px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]';
+        if (content && btn) {{
+          if (t === tabId) {{
+            content.classList.remove('hidden');
+            btn.className = 'px-4 py-2 rounded-xl text-sm font-medium transition-all-fast bg-[var(--card)] border border-[var(--border)] shadow-sm text-blue-600 dark:text-blue-400';
+          }} else {{
+            content.classList.add('hidden');
+            btn.className = 'px-4 py-2 rounded-xl text-sm font-medium transition-all-fast text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)]';
+          }}
         }}
       }});
     }}
@@ -881,8 +1053,8 @@ def generate_dashboard():
         
         const isCurrent = span.status.includes('Active');
         const statusBadgeColor = isCurrent 
-          ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30' 
-          : (span.status.includes('Next') ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30' : 'bg-slate-500/10 text-slate-500 border-slate-500/20');
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-bold' 
+          : (span.status.includes('Core Matched') ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30' : (span.status.includes('Next') ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30' : 'bg-slate-500/10 text-slate-500 border-slate-500/20'));
 
         card.innerHTML = `
           <div class="flex justify-between items-start gap-2 border-b border-[var(--border)] pb-3">
@@ -900,7 +1072,7 @@ def generate_dashboard():
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <span class="text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Candidate Classes:</span>
+              <span class="text-[var(--muted-foreground)] font-semibold uppercase tracking-wider">Key Classes / Modules:</span>
               <ul class="list-disc list-inside text-[var(--foreground)] mt-1 space-y-0.5">
                 ${{span.classes.slice(0, 4).map(c => `<li>${{c}}</li>`).join('')}}
               </ul>
@@ -922,9 +1094,44 @@ def generate_dashboard():
       }});
     }}
 
+    // Render Platform Functions Table (Active Tab)
+    function renderPlatformTable() {{
+      const tbody = document.getElementById('platform-functions-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      DASHBOARD_DATA.platform_cluster.functions_list.forEach(fn => {{
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[var(--background)] transition-all-fast';
+
+        let badgeClass = 'bg-slate-500/10 text-slate-500 border-slate-500/20';
+        if (fn.status.includes('Matched')) badgeClass = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+        else if (fn.status.includes('In Progress')) badgeClass = 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 font-semibold';
+        else if (fn.status.includes('Next')) badgeClass = 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30';
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-mono">${{fn.addr}}</td>
+          <td class="py-3 px-4 font-medium text-[var(--foreground)]">${{fn.name}}</td>
+          <td class="py-3 px-4 font-mono">${{fn.size}} B</td>
+          <td class="py-3 px-4 font-mono text-[var(--muted-foreground)]">${{fn.file}}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <div class="w-16 bg-[var(--border)] h-1.5 rounded-full overflow-hidden">
+                <div class="${{fn.pct === 100 ? 'bg-emerald-500' : (fn.pct > 0 ? 'bg-amber-500' : 'bg-transparent')}} h-full" style="width: ${{fn.pct}}%;"></div>
+              </div>
+              <span class="font-mono text-xs">${{fn.pct}}%</span>
+            </div>
+          </td>
+          <td class="py-3 px-4"><span class="badge border ${{badgeClass}}">${{fn.status}}</span></td>
+        `;
+        tbody.appendChild(tr);
+      }});
+    }}
+
     // Render String Functions Table
     function renderStringTable() {{
       const tbody = document.getElementById('string-functions-tbody');
+      if (!tbody) return;
       tbody.innerHTML = '';
 
       DASHBOARD_DATA.string_cluster.functions_list.forEach(fn => {{
@@ -1037,8 +1244,10 @@ def generate_dashboard():
 
     // Initialize all views on load
     document.addEventListener('DOMContentLoaded', () => {{
+      updateThemeButton(document.documentElement.classList.contains('dark'));
       renderMemoryMap();
       renderSpansCards();
+      renderPlatformTable();
       renderStringTable();
       renderUnitsTable(DASHBOARD_DATA.units);
       renderGraphTab();

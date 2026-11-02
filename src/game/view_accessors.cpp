@@ -9,22 +9,6 @@ static float x_tan(float value) { return std::tan(value); }
 static float x_atan(float value) { return std::atan(value); }
 #endif
 
-#ifndef TARGET_GC
-void view::SetViewport(s32 left, s32 top, s32 right, s32 bottom)
-{
-    m_ViewL = left;
-    m_ViewT = top;
-    m_ViewR = right;
-    m_ViewB = bottom;
-    m_DirtyFlags |= DIRTY_PROJECT | DIRTY_FRUSTUM | DIRTY_YFOV;
-}
-
-void view::SetPixelSize(f32 pixelSize)
-{
-    m_AspectRatio = pixelSize;
-    m_DirtyFlags |= DIRTY_PROJECT | DIRTY_FRUSTUM | DIRTY_YFOV;
-}
-#endif
 
 void view::GetViewport(s32& left, s32& top, s32& right, s32& bottom) const
 {

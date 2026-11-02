@@ -16,6 +16,7 @@ public:
     list(const A &);
     ~list();
     unsigned int size() const;
+    bool empty() const;
     void clear();
     void push_back(const T &value);
     iterator erase(iterator position);
