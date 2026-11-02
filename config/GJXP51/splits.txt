@@ -2484,6 +2484,54 @@ game/fn_801962c4.cpp:
 game/fn_801962f4.cpp:
 	.text       start:0x801962F4 end:0x8019632C
 
+game/fn_8019632c.cpp:
+	.text       start:0x8019632C end:0x8019635C
+
+game/fn_8019635c.cpp:
+	.text       start:0x8019635C end:0x801963C8
+
+game/fn_801963c8.cpp:
+	.text       start:0x801963C8 end:0x801963F8
+
+game/fn_801963f8.cpp:
+	.text       start:0x801963F8 end:0x80196428
+
+game/fn_80196428.cpp:
+	.text       start:0x80196428 end:0x80196458
+
+game/fn_80196458.cpp:
+	.text       start:0x80196458 end:0x801964C4
+
+game/fn_801964c4.cpp:
+	.text       start:0x801964C4 end:0x801964F4
+
+game/fn_801964f4.cpp:
+	.text       start:0x801964F4 end:0x80196548
+
+game/fn_80196548.cpp:
+	.text       start:0x80196548 end:0x80196590
+
+game/cplayerobject_ignitegauntletsexit.cpp:
+	.text       start:0x80196590 end:0x801965B8
+
+game/fn_801965b8.cpp:
+	.text       start:0x801965B8 end:0x80196640
+
+game/fn_80196640.cpp:
+	.text       start:0x80196640 end:0x80196688
+
+game/fn_80196688.cpp:
+	.text       start:0x80196688 end:0x801966B8
+
+game/fn_801966b8.cpp:
+	.text       start:0x801966B8 end:0x80196720
+
+game/fn_80196720.cpp:
+	.text       start:0x80196720 end:0x80196764
+
+game/fn_80196764.cpp:
+	.text       start:0x80196764 end:0x80196814
+
 game/player_swim_force.cpp:
 	.text       start:0x80196C08 end:0x80196C74
 
