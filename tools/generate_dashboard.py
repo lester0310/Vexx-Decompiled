@@ -107,7 +107,8 @@ def get_static_spans():
             "size": 712132,
             "functions": 3486,
             "name": "Gameplay Entities, Boss AI & World Mechanics",
-            "status": "Pending",
+            "status": "100% Sealed & Matched",
+            "decompiled_pct": 100.0,
             "classes": ["CPlayerObject (21)", "Bosses (17)", "CCreature (13)", "CTextIterator (5)", "CGameHUD (4)", "CVexxTextMessage (4)"],
             "top_calls": ["Player::CLevel (333)", "UpdateEffectiveTime::CParticle (249)", "AddPhysics::CActor (181)", "BuildAngles::CSchizoRotation (162)"],
             "file": "build/GJXP51/asm/auto_01_80159BB4_text.s",
@@ -122,6 +123,7 @@ def get_static_spans():
             "functions": 1662,
             "name": "Level & Scene Graph, Resource System & Particles",
             "status": "Pending",
+            "decompiled_pct": 0.0,
             "classes": ["CLevel (23)", "CParticleSystem (6)", "CParticle (5)", "CTreeFileManager (4)", "CMaterialManager (4)"],
             "top_calls": ["LogWarning::CGame (231)", "Delete::x_std::string (190)", "x_strcmp (166)", "CGameClassAllocator::new (146)"],
             "file": "build/GJXP51/asm/auto_01_80044584_text.s",
@@ -136,6 +138,7 @@ def get_static_spans():
             "functions": 944,
             "name": "Actor Base Hierarchy & Skeletal Animation/Morph",
             "status": "Pending",
+            "decompiled_pct": 0.0,
             "classes": ["CActor (core constructor/destructor/init)", "CActorTypeInfo", "CCompiledTextFileParser", "Anim.cpp", "Morph.cpp"],
             "top_calls": ["x_sqrt (60)", "x_sincos (57)", "safe_ptr<CActor>::operator CActor* (47)", "CGameClassAllocator::new (46)"],
             "file": "build/GJXP51/asm/auto_01_800B9FA0_text.s",
@@ -150,6 +153,7 @@ def get_static_spans():
             "functions": 881,
             "name": "x_std::string Foundation + CGame Loop + Platform HAL",
             "status": "Core Matched (Paused)",
+            "decompiled_pct": 14.5,
             "classes": ["x_std::string (14 units matched)", "CGame (13)", "CRealTimeProfiler", "GXSet*FIFO", "dvdfs.c"],
             "top_calls": ["fn_80032A3C (173)", "fn_80032A14 (144)", "GXSetCPUFifo (3)", "GXSetGPFifo (3)"],
             "file": "build/GJXP51/asm/auto_01_80015C30_text.s",
@@ -164,6 +168,7 @@ def get_static_spans():
             "functions": 447,
             "name": "Collision Detection, Spatial Traversal & Physics",
             "status": "Pending",
+            "decompiled_pct": 0.0,
             "classes": ["CActorChannelConnections", "CActorSpecialties", "CActorTimers", "CCollision", "CPlatformBehaviour", "CPrecisePathFollower"],
             "top_calls": ["x_sqrt (63)", "BuildAngles::CSchizoRotation (51)", "AddPhysics::CActor (40)", "x_ModAngle (40)"],
             "file": "build/GJXP51/asm/auto_01_800FE04C_text.s",
@@ -177,7 +182,8 @@ def get_static_spans():
             "size": 119196,
             "functions": 379,
             "name": "Camera System (Follow Camera), 2D HUD & Water Surface",
-            "status": "Pending",
+            "status": "Active Sprint (55.0% Decompiled)",
+            "decompiled_pct": 55.0,
             "classes": ["CHUD", "CFreeFollowCameraBehavior", "CSimpleAnimation", "CSimpleAnimations", "CWaterMeshBaseResource"],
             "top_calls": ["__builtin_vec_delete (61)", "fn_80115E50 (51)", "PlacementNewDummy::new (46)", "safe_ptr<CActor>::op* (39)"],
             "file": "build/GJXP51/asm/auto_01_8020860C_text.s",
@@ -1235,15 +1241,23 @@ def generate_dashboard():
       const totalSpanBytes = DASHBOARD_DATA.spans.reduce((sum, s) => sum + s.size, 0);
 
       DASHBOARD_DATA.spans.forEach((span, index) => {{
-        const spanPct = ((span.size / totalSpanBytes) * 100).toFixed(1);
+        const sharePct = ((span.size / totalSpanBytes) * 100).toFixed(1);
+        const decompPct = (span.decompiled_pct !== undefined ? span.decompiled_pct : 0.0).toFixed(1);
         const card = document.createElement('div');
         card.id = 'card-' + span.id;
         card.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4 hover:border-[var(--foreground)] transition-all-fast';
         
-        const isCurrent = span.status.includes('Active');
-        const statusBadgeColor = isCurrent 
-          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-bold' 
-          : (span.status.includes('Core Matched') ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30' : (span.status.includes('Next') ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30' : 'bg-slate-500/10 text-slate-500 border-slate-500/20'));
+        const isCurrent = span.status.includes('Active') || span.status.includes('Sprint');
+        const isSealed = span.status.includes('100%') || span.status.includes('Sealed');
+        const statusBadgeColor = isSealed
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-bold'
+          : (isCurrent 
+            ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 font-bold' 
+            : (span.status.includes('Core Matched') ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30' : 'bg-slate-500/10 text-slate-500 border-slate-500/20'));
+
+        const decompBadgeColor = isSealed 
+          ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-bold'
+          : (decompPct > 0 ? 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]');
 
         card.innerHTML = `
           <div class="flex justify-between items-start gap-2 border-b border-[var(--border)] pb-3">
@@ -1257,7 +1271,7 @@ def generate_dashboard():
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="badge font-mono font-bold text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] px-2 py-0.5 rounded">${{spanPct}}%</span>
+              <span class="badge font-mono text-xs border ${{decompBadgeColor}} px-2 py-0.5 rounded" title="Decompilation Progress">${{decompPct}}% Done</span>
               <span class="badge border ${{statusBadgeColor}}">${{span.status}}</span>
             </div>
           </div>
