@@ -299,6 +299,7 @@ config.libs = [
         "progress_category": "game",  # str | List[str]
         "objects": [
             Object(Matching, "game/x_SetPrintHandlers.cpp"),
+            Object(NonMatching, "game/platform_boot_hardware_init_suite.cpp"),
             Object(Matching, "game/GC_MemoryUnit.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
             Object(Matching, "game/SetZLimits.cpp"),
@@ -344,6 +345,7 @@ config.libs = [
             Object(NonMatching, "game/audio_hw_dma.cpp"),
             Object(NonMatching, "game/audio_hw_reset.cpp"),
             Object(NonMatching, "game/audio_hw_voice.cpp"),
+            Object(NonMatching, "game/platform_dvd_memory_bridge.cpp"),
             Object(NonMatching, "game/GC_DVD.cpp"),
             Object(Matching, "game/GC_DVD_tail.cpp"),
             Object(NonMatching, "game/video_init.cpp"),

@@ -9,8 +9,14 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
+game/platform_boot_hardware_init_suite.cpp:
+	.text       start:0x800035AC end:0x80009F5C
+
 game/GC_MemoryUnit.cpp:
 	.text       start:0x80009F5C end:0x8000ACD4
+
+game/platform_dvd_memory_bridge.cpp:
+	.text       start:0x8000ACD4 end:0x8000B318
 
 game/GC_DVD.cpp:
 	.text       start:0x8000B318 end:0x8000C044
