@@ -5787,6 +5787,9 @@ game/engine_actors_animations.cpp:
 game/water_mesh_simulation.cpp:
 	.text       start:0x8020D7F0 end:0x80213BB0
 
+game/camera_behavior_follow.cpp:
+	.text       start:0x80213BB0 end:0x80218608
+
 game/safe_ptr.cpp:
 	.text       start:0x802257A8 end:0x802257C0
 
