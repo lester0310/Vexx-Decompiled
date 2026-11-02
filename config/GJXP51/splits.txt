@@ -4464,6 +4464,54 @@ game/fn_801abc10.cpp:
 game/handleportalcrossed_13cjinxedcamerafp7cportalp6cactor.cpp:
 	.text       start:0x801ABD64 end:0x801ABE70
 
+game/useunderwaterswimcam_13cjinxedcamerafi.cpp:
+	.text       start:0x801ABE70 end:0x801ABF44
+
+game/fn_801abf44.cpp:
+	.text       start:0x801ABF44 end:0x801AC044
+
+game/fn_801ac044.cpp:
+	.text       start:0x801AC044 end:0x801AC0C8
+
+game/fn_801ac0c8.cpp:
+	.text       start:0x801AC0C8 end:0x801AC0EC
+
+game/fn_801ac0ec.cpp:
+	.text       start:0x801AC0EC end:0x801AC0F8
+
+game/fn_801ac0f8.cpp:
+	.text       start:0x801AC0F8 end:0x801AC184
+
+game/fn_801ac184.cpp:
+	.text       start:0x801AC184 end:0x801AC20C
+
+game/fn_801ac20c.cpp:
+	.text       start:0x801AC20C end:0x801AC27C
+
+game/fn_801ac27c.cpp:
+	.text       start:0x801AC27C end:0x801AC2B8
+
+game/fn_801ac2b8.cpp:
+	.text       start:0x801AC2B8 end:0x801AC348
+
+game/fn_801ac348.cpp:
+	.text       start:0x801AC348 end:0x801AC368
+
+game/fn_801ac368.cpp:
+	.text       start:0x801AC368 end:0x801AC39C
+
+game/fn_801ac39c.cpp:
+	.text       start:0x801AC39C end:0x801AC468
+
+game/fn_801ac468.cpp:
+	.text       start:0x801AC468 end:0x801AC4D0
+
+game/fn_801ac4d0.cpp:
+	.text       start:0x801AC4D0 end:0x801AC580
+
+game/fn_801ac580.cpp:
+	.text       start:0x801AC580 end:0x801AC5A0
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
