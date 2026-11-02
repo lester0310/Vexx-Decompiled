@@ -753,6 +753,54 @@ game/player_interact_push.cpp:
 game/player_interact_switch.cpp:
 	.text       start:0x80184CA8 end:0x80185E04
 
+game/player_damage_flinch.cpp:
+	.text       start:0x80185E04 end:0x80186248
+
+game/player_damage_burn.cpp:
+	.text       start:0x80186248 end:0x801864FC
+
+game/player_damage_electric.cpp:
+	.text       start:0x801864FC end:0x801867B0
+
+game/player_damage_hazard.cpp:
+	.text       start:0x801867B0 end:0x80187280
+
+game/player_health_drain.cpp:
+	.text       start:0x80187280 end:0x80187820
+
+game/player_health_heal.cpp:
+	.text       start:0x80187820 end:0x8018798C
+
+game/player_invuln_timer.cpp:
+	.text       start:0x8018798C end:0x80187A78
+
+game/player_respawn_point.cpp:
+	.text       start:0x80187A78 end:0x80188234
+
+game/player_death_trigger.cpp:
+	.text       start:0x80188234 end:0x80188304
+
+game/player_death_sequence.cpp:
+	.text       start:0x80188304 end:0x80188468
+
+game/player_shadow_energy.cpp:
+	.text       start:0x80188468 end:0x801885CC
+
+game/player_heart_absorb.cpp:
+	.text       start:0x801885CC end:0x80188774
+
+game/player_power_gauge.cpp:
+	.text       start:0x80188774 end:0x80188810
+
+game/player_suit_transform.cpp:
+	.text       start:0x80188810 end:0x80188AF4
+
+game/player_suit_revert.cpp:
+	.text       start:0x80188AF4 end:0x80188C9C
+
+game/player_suit_fx.cpp:
+	.text       start:0x80188C9C end:0x80188DA8
+
 game/player_jump_transitions.cpp:
 	.text       start:0x80193D54 end:0x80193F24
 
