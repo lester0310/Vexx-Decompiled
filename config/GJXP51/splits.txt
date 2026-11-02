@@ -4416,6 +4416,54 @@ game/fn_801aaae4.cpp:
 game/fn_801aab2c.cpp:
 	.text       start:0x801AAB2C end:0x801AAB50
 
+game/csun_setup.cpp:
+	.text       start:0x801AAB50 end:0x801AAC70
+
+game/fn_801aac70.cpp:
+	.text       start:0x801AAC70 end:0x801AAF68
+
+game/fn_801aaf68.cpp:
+	.text       start:0x801AAF68 end:0x801AB1A0
+
+game/fn_801ab1a0.cpp:
+	.text       start:0x801AB1A0 end:0x801AB1E8
+
+game/fn_801ab1e8.cpp:
+	.text       start:0x801AB1E8 end:0x801AB22C
+
+game/fn_801ab22c.cpp:
+	.text       start:0x801AB22C end:0x801AB274
+
+game/fn_801ab274.cpp:
+	.text       start:0x801AB274 end:0x801AB2E4
+
+game/fn_801ab2e4.cpp:
+	.text       start:0x801AB2E4 end:0x801AB340
+
+game/fn_801ab340.cpp:
+	.text       start:0x801AB340 end:0x801AB47C
+
+game/fn_801ab47c.cpp:
+	.text       start:0x801AB47C end:0x801AB574
+
+game/fn_801ab574.cpp:
+	.text       start:0x801AB574 end:0x801AB75C
+
+game/fn_801ab75c.cpp:
+	.text       start:0x801AB75C end:0x801AB980
+
+game/fn_801ab980.cpp:
+	.text       start:0x801AB980 end:0x801ABAA0
+
+game/fn_801abaa0.cpp:
+	.text       start:0x801ABAA0 end:0x801ABC10
+
+game/fn_801abc10.cpp:
+	.text       start:0x801ABC10 end:0x801ABD64
+
+game/handleportalcrossed_13cjinxedcamerafp7cportalp6cactor.cpp:
+	.text       start:0x801ABD64 end:0x801ABE70
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
