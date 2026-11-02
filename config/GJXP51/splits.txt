@@ -1209,6 +1209,18 @@ game/fn_80167510.cpp:
 game/fn_80167614.cpp:
 	.text       start:0x80167614 end:0x80167640
 
+game/fn_80167640.cpp:
+	.text       start:0x80167640 end:0x80167840
+
+game/fn_80167840.cpp:
+	.text       start:0x80167840 end:0x80167990
+
+game/fn_80167990.cpp:
+	.text       start:0x80167990 end:0x80167D38
+
+game/setup_13cplayerobjectfv.cpp:
+	.text       start:0x80167D38 end:0x80168304
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
@@ -1268,6 +1280,42 @@ game/player_glide_turning.cpp:
 
 game/player_glide_landing.cpp:
 	.text       start:0x8016AF80 end:0x8016B124
+
+game/fn_8016b124.cpp:
+	.text       start:0x8016B124 end:0x8016B604
+
+game/fn_8016b604.cpp:
+	.text       start:0x8016B604 end:0x8016B6C0
+
+game/fn_8016b6c0.cpp:
+	.text       start:0x8016B6C0 end:0x8016BC9C
+
+game/fn_8016bc9c.cpp:
+	.text       start:0x8016BC9C end:0x8016BE28
+
+game/fn_8016be28.cpp:
+	.text       start:0x8016BE28 end:0x8016BFB4
+
+game/fn_8016bfb4.cpp:
+	.text       start:0x8016BFB4 end:0x8016C218
+
+game/fn_8016c218.cpp:
+	.text       start:0x8016C218 end:0x8016C50C
+
+game/fn_8016c50c.cpp:
+	.text       start:0x8016C50C end:0x8016C64C
+
+game/fn_8016c64c.cpp:
+	.text       start:0x8016C64C end:0x8016C84C
+
+game/fn_8016c84c.cpp:
+	.text       start:0x8016C84C end:0x8016C970
+
+game/fn_8016c970.cpp:
+	.text       start:0x8016C970 end:0x8016CABC
+
+game/fn_8016cabc.cpp:
+	.text       start:0x8016CABC end:0x8016CD20
 
 game/player_glide_movement.cpp:
 	.text       start:0x8016DF78 end:0x8016E194
