@@ -4560,6 +4560,54 @@ game/fn_801aca4c.cpp:
 game/fn_801aca94.cpp:
 	.text       start:0x801ACA94 end:0x801ACAF8
 
+game/fn_801acaf8.cpp:
+	.text       start:0x801ACAF8 end:0x801ACB5C
+
+game/fn_801acb5c.cpp:
+	.text       start:0x801ACB5C end:0x801ACB80
+
+game/fn_801acb80.cpp:
+	.text       start:0x801ACB80 end:0x801ACBC4
+
+game/followmaintainrelativevectortofocusactor_13cjinxedcameraf7vector3fff.cpp:
+	.text       start:0x801ACBC4 end:0x801ACC40
+
+game/fn_801acc40.cpp:
+	.text       start:0x801ACC40 end:0x801ACC84
+
+game/fn_801acc84.cpp:
+	.text       start:0x801ACC84 end:0x801ACCD4
+
+game/fn_801accd4.cpp:
+	.text       start:0x801ACCD4 end:0x801ACCFC
+
+game/fn_801accfc.cpp:
+	.text       start:0x801ACCFC end:0x801ACD28
+
+game/fn_801acd28.cpp:
+	.text       start:0x801ACD28 end:0x801ACD54
+
+game/fn_801acd54.cpp:
+	.text       start:0x801ACD54 end:0x801ACD80
+
+game/fn_801acd80.cpp:
+	.text       start:0x801ACD80 end:0x801ACDBC
+
+game/fn_801acdbc.cpp:
+	.text       start:0x801ACDBC end:0x801ACF0C
+
+game/fn_801acf0c.cpp:
+	.text       start:0x801ACF0C end:0x801AD038
+
+game/fn_801ad038.cpp:
+	.text       start:0x801AD038 end:0x801AD12C
+
+game/fn_801ad12c.cpp:
+	.text       start:0x801AD12C end:0x801AD234
+
+game/fn_801ad234.cpp:
+	.text       start:0x801AD234 end:0x801AD570
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
