@@ -5793,6 +5793,9 @@ game/camera_behavior_follow.cpp:
 game/post_processing_effects.cpp:
 	.text       start:0x80218608 end:0x802193F0
 
+game/particle_effects_simulation.cpp:
+	.text       start:0x802193F0 end:0x8022108C
+
 game/safe_ptr.cpp:
 	.text       start:0x802257A8 end:0x802257C0
 
