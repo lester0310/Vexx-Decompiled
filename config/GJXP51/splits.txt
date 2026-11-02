@@ -5748,6 +5748,9 @@ game/enemies_csliph_ctiktok_combat.cpp:
 game/enemies_cghost_cyabuguard_combat.cpp:
 	.text       start:0x801E1B98 end:0x801E4414
 
+game/enemies_respawner_tracker_proxy.cpp:
+	.text       start:0x801E4414 end:0x801E6E30
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
