@@ -921,6 +921,54 @@ game/apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp:
 game/fn_801609dc.cpp:
 	.text       start:0x801609DC end:0x80160B68
 
+game/fn_80160b68.cpp:
+	.text       start:0x80160B68 end:0x80161050
+
+game/fn_80161050.cpp:
+	.text       start:0x80161050 end:0x801611E4
+
+game/cspecialcaselinkevent_determinepausemenuhinttext.cpp:
+	.text       start:0x801611E4 end:0x8016169C
+
+game/correctworldandheartcounters.cpp:
+	.text       start:0x8016169C end:0x80161888
+
+game/setglobalfingertoselectedheartactor.cpp:
+	.text       start:0x80161888 end:0x80161C30
+
+game/fn_80161c30.cpp:
+	.text       start:0x80161C30 end:0x80161D70
+
+game/fn_80161d70.cpp:
+	.text       start:0x80161D70 end:0x80161E88
+
+game/fn_80161e88.cpp:
+	.text       start:0x80161E88 end:0x80162088
+
+game/fn_80162088.cpp:
+	.text       start:0x80162088 end:0x80162398
+
+game/cvexxcountdownlinkevent_starttimer.cpp:
+	.text       start:0x80162398 end:0x801624F8
+
+game/fn_801624f8.cpp:
+	.text       start:0x801624F8 end:0x8016296C
+
+game/chudlinkevent_apply.cpp:
+	.text       start:0x8016296C end:0x80162B44
+
+game/cspawnonlevelreloadlinkevent_apply.cpp:
+	.text       start:0x80162B44 end:0x80162CDC
+
+game/fn_80162cdc.cpp:
+	.text       start:0x80162CDC end:0x80162F40
+
+game/fn_80162f40.cpp:
+	.text       start:0x80162F40 end:0x80162F68
+
+game/fn_80162f68.cpp:
+	.text       start:0x80162F68 end:0x80162FAC
+
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
 
