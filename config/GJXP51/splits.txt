@@ -1905,6 +1905,54 @@ game/fn_8018988c.cpp:
 game/fn_80189be4.cpp:
 	.text       start:0x80189BE4 end:0x80189D38
 
+game/fn_80189d38.cpp:
+	.text       start:0x80189D38 end:0x8018A288
+
+game/fn_8018a288.cpp:
+	.text       start:0x8018A288 end:0x8018A40C
+
+game/fn_8018a40c.cpp:
+	.text       start:0x8018A40C end:0x8018AFB4
+
+game/fn_8018afb4.cpp:
+	.text       start:0x8018AFB4 end:0x8018B1A8
+
+game/fn_8018b1a8.cpp:
+	.text       start:0x8018B1A8 end:0x8018C828
+
+game/fn_8018c828.cpp:
+	.text       start:0x8018C828 end:0x8018CA1C
+
+game/fn_8018ca1c.cpp:
+	.text       start:0x8018CA1C end:0x8018D5EC
+
+game/fn_8018d5ec.cpp:
+	.text       start:0x8018D5EC end:0x8018EEA0
+
+game/fn_8018eea0.cpp:
+	.text       start:0x8018EEA0 end:0x8018F064
+
+game/fn_8018f064.cpp:
+	.text       start:0x8018F064 end:0x8018F14C
+
+game/fn_8018f14c.cpp:
+	.text       start:0x8018F14C end:0x8018F2D0
+
+game/fn_8018f2d0.cpp:
+	.text       start:0x8018F2D0 end:0x8018F564
+
+game/fn_8018f564.cpp:
+	.text       start:0x8018F564 end:0x8018F658
+
+game/fn_8018f658.cpp:
+	.text       start:0x8018F658 end:0x8018F87C
+
+game/fn_8018f87c.cpp:
+	.text       start:0x8018F87C end:0x80193190
+
+game/fn_80193190.cpp:
+	.text       start:0x80193190 end:0x8019319C
+
 game/player_jump_transitions.cpp:
 	.text       start:0x80193D54 end:0x80193F24
 
