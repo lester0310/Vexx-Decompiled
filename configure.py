@@ -2246,6 +2246,7 @@ config.libs = [
             Object(NonMatching, "game/resource_manager_entries.cpp"),
             Object(NonMatching, "game/nav_data_traversal.cpp"),
             Object(NonMatching, "game/spatial_partition_trees.cpp"),
+            Object(NonMatching, "game/lightning_navlink_quaternion.cpp"),
             Object(Matching, "game/bucket_pool.cpp"),
 
         ],

@@ -5826,6 +5826,9 @@ game/nav_data_traversal.cpp:
 game/spatial_partition_trees.cpp:
 	.text       start:0x8022C39C end:0x8022DBA8
 
+game/lightning_navlink_quaternion.cpp:
+	.text       start:0x8022DBA8 end:0x8022FFB0
+
 game/actor_list_clear.cpp:
 	.text       start:0x8023EA30 end:0x8023EAEC
 
