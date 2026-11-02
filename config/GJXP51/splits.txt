@@ -4944,6 +4944,54 @@ game/fn_801b21e0.cpp:
 game/bosses_csumo.cpp:
 	.text       start:0x801B22DC end:0x801B2574
 
+game/fn_801b2574.cpp:
+	.text       start:0x801B2574 end:0x801B263C
+
+game/fn_801b263c.cpp:
+	.text       start:0x801B263C end:0x801B2708
+
+game/fn_801b2708.cpp:
+	.text       start:0x801B2708 end:0x801B2C84
+
+game/fn_801b2c84.cpp:
+	.text       start:0x801B2C84 end:0x801B2CF4
+
+game/fn_801b2cf4.cpp:
+	.text       start:0x801B2CF4 end:0x801B2E5C
+
+game/fn_801b2e5c.cpp:
+	.text       start:0x801B2E5C end:0x801B2FCC
+
+game/fn_801b2fcc.cpp:
+	.text       start:0x801B2FCC end:0x801B30C4
+
+game/fn_801b30c4.cpp:
+	.text       start:0x801B30C4 end:0x801B3204
+
+game/fn_801b3204.cpp:
+	.text       start:0x801B3204 end:0x801B3268
+
+game/fn_801b3268.cpp:
+	.text       start:0x801B3268 end:0x801B3288
+
+game/fn_801b3288.cpp:
+	.text       start:0x801B3288 end:0x801B32A8
+
+game/fn_801b32a8.cpp:
+	.text       start:0x801B32A8 end:0x801B32C8
+
+game/fn_801b32c8.cpp:
+	.text       start:0x801B32C8 end:0x801B32E8
+
+game/fn_801b32e8.cpp:
+	.text       start:0x801B32E8 end:0x801B3308
+
+game/fn_801b3308.cpp:
+	.text       start:0x801B3308 end:0x801B3328
+
+game/fn_801b3328.cpp:
+	.text       start:0x801B3328 end:0x801B3348
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
