@@ -572,6 +572,7 @@ config.libs = [
             Object(Matching, "game/allocator_ensure.cpp"),
             Object(Matching, "game/allocator_install.cpp"),
             Object(Matching, "game/allocator_debug_print.cpp"),
+            Object(NonMatching, "game/fog_debug_fonts_spatial_trees_suite.cpp"),
             Object(Matching, "game/allocator_debug_dispatch.cpp"),
             Object(Matching, "game/bucket_create_page.cpp"),
 

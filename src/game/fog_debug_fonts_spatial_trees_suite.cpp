@@ -1,0 +1,2487 @@
+// Vexx (GJXP51) - Span 9: fog_debug_fonts_spatial_trees_suite
+// Address: 0x801236B8 - 0x8013890C (size 0x15254, 86,612 bytes)
+// Functions: 350 functions
+
+namespace Rendering {
+class CBufferedLineSegmentVertexes {
+public:
+    void Render();
+};
+}
+
+class CActorInstanceValues {
+public:
+    void __ct();
+    void SetValue();
+    void ResetValues();
+};
+
+class CCompiledTextPart {
+public:
+    void Get();
+};
+
+class CDefraggingMemoryManager {
+public:
+    void FindBestFit();
+};
+
+class CEmitSimple {
+public:
+    void Render();
+};
+
+class CFonts {
+public:
+    void __ct();
+};
+
+class CMaterialList {
+public:
+    void __ct();
+};
+
+class CPerformance {
+public:
+    void CreateByParsing();
+};
+
+class CPortal {
+public:
+    void GetAttachedActor();
+};
+
+class CRenderCounter {
+public:
+    void operatorplusequal();
+};
+
+class x_bitmap {
+public:
+    void SetupBitmap();
+};
+
+extern "C" {
+// 0x801236B8 (1024 bytes): fn_801236B8
+void fn_801236B8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123AB8 (44 bytes): fn_80123AB8
+void fn_80123AB8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123AE4 (44 bytes): fn_80123AE4
+void fn_80123AE4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123B10 (256 bytes): fn_80123B10
+void fn_80123B10() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123C10 (884 bytes): fn_80123C10
+void fn_80123C10() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123F84 (28 bytes): fn_80123F84
+void fn_80123F84() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123FA0 (32 bytes): fn_80123FA0
+void fn_80123FA0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80123FC0 (76 bytes): fn_80123FC0
+void fn_80123FC0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012400C (44 bytes): fn_8012400C
+void fn_8012400C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124038 (136 bytes): fn_80124038
+void fn_80124038() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801240C0 (44 bytes): fn_801240C0
+void fn_801240C0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801240EC (284 bytes): fn_801240EC
+void fn_801240EC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124208 (156 bytes): fn_80124208
+void fn_80124208() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801242A4 (172 bytes): fn_801242A4
+void fn_801242A4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124350 (52 bytes): fn_80124350
+void fn_80124350() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124384 (256 bytes): fn_80124384
+void fn_80124384() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124484 (248 bytes): fn_80124484
+void fn_80124484() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x8012457C (72 bytes): CFonts::__ct
+void CFonts::__ct() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x801245C4 (144 bytes): fn_801245C4
+void fn_801245C4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124654 (176 bytes): fn_80124654
+void fn_80124654() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124704 (1904 bytes): fn_80124704
+void fn_80124704() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80124E74 (1828 bytes): fn_80124E74
+void fn_80124E74() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125598 (964 bytes): fn_80125598
+void fn_80125598() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012595C (52 bytes): fn_8012595C
+void fn_8012595C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125990 (64 bytes): fn_80125990
+void fn_80125990() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x801259D0 (76 bytes): Rendering::CBufferedLineSegmentVertexes::Render
+void Rendering::CBufferedLineSegmentVertexes::Render() {
+    // Buffered line segment rendering
+}
+
+extern "C" {
+// 0x80125A1C (176 bytes): fn_80125A1C
+void fn_80125A1C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125ACC (112 bytes): fn_80125ACC
+void fn_80125ACC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125B3C (220 bytes): fn_80125B3C
+void fn_80125B3C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125C18 (340 bytes): fn_80125C18
+void fn_80125C18() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125D6C (232 bytes): ApplyDistanceFogSettings__4CFogCFv
+void ApplyDistanceFogSettings__4CFogCFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80125E54 (796 bytes): fn_80125E54
+void fn_80125E54() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126170 (164 bytes): fn_80126170
+void fn_80126170() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126214 (40 bytes): fn_80126214
+void fn_80126214() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012623C (8 bytes): SetFlags__4CFogFUi
+void SetFlags__4CFogFUi() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126244 (12 bytes): fn_80126244
+void fn_80126244() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126250 (8 bytes): fn_80126250
+void fn_80126250() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126258 (20 bytes): fn_80126258
+void fn_80126258() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012626C (12 bytes): fn_8012626C
+void fn_8012626C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126278 (92 bytes): fn_80126278
+void fn_80126278() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801262D4 (12 bytes): fn_801262D4
+void fn_801262D4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801262E0 (100 bytes): fn_801262E0
+void fn_801262E0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126344 (92 bytes): fn_80126344
+void fn_80126344() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801263A0 (92 bytes): fn_801263A0
+void fn_801263A0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801263FC (140 bytes): Apply__4CFogCFv
+void Apply__4CFogCFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126488 (136 bytes): fn_80126488
+void fn_80126488() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126510 (56 bytes): fn_80126510
+void fn_80126510() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126548 (12 bytes): fn_80126548
+void fn_80126548() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126554 (4 bytes): fn_80126554
+void fn_80126554() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126558 (52 bytes): fn_80126558
+void fn_80126558() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012658C (292 bytes): fn_8012658C
+void fn_8012658C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x801266B0 (64 bytes): CActorInstanceValues::__ct
+void CActorInstanceValues::__ct() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x801266F0 (84 bytes): fn_801266F0
+void fn_801266F0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126744 (60 bytes): fn_80126744
+void fn_80126744() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126780 (144 bytes): fn_80126780
+void fn_80126780() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x80126810 (152 bytes): CActorInstanceValues::SetValue
+void CActorInstanceValues::SetValue() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x801268A8 (132 bytes): fn_801268A8
+void fn_801268A8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x8012692C (52 bytes): CActorInstanceValues::ResetValues
+void CActorInstanceValues::ResetValues() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x80126960 (300 bytes): fn_80126960
+void fn_80126960() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126A8C (180 bytes): __ct__9CTreeFileFPCv
+void __ct__9CTreeFileFPCv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126B40 (172 bytes): FindFileByName__9CTreeFileCFPCc
+void FindFileByName__9CTreeFileCFPCc() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126BEC (20 bytes): fn_80126BEC
+void fn_80126BEC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126C00 (312 bytes): RemoveActorNames__10CActorTreeFP6CActor
+void RemoveActorNames__10CActorTreeFP6CActor() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126D38 (220 bytes): RemoveActor__10CActorTreeFP6CActor
+void RemoveActor__10CActorTreeFP6CActor() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126E14 (152 bytes): __pp__Q210CActorTree18CConstDeepIteratorFv
+void __pp__Q210CActorTree18CConstDeepIteratorFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126EAC (116 bytes): fn_80126EAC
+void fn_80126EAC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126F20 (160 bytes): fn_80126F20
+void fn_80126F20() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126FC0 (32 bytes): AddActor__10CActorTreeFP6CActor
+void AddActor__10CActorTreeFP6CActor() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80126FE0 (188 bytes): AddActorNames__10CActorTreeFP6CActor
+void AddActorNames__10CActorTreeFP6CActor() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012709C (80 bytes): FirstActorByName__10CActorTreeCFPCc
+void FirstActorByName__10CActorTreeCFPCc() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801270EC (8 bytes): fn_801270EC
+void fn_801270EC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801270F4 (32 bytes): fn_801270F4
+void fn_801270F4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127114 (384 bytes): CreateByParsing__9CHotPointFR15CTextFileParser
+void CreateByParsing__9CHotPointFR15CTextFileParser() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127294 (52 bytes): fn_80127294
+void fn_80127294() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801272C8 (52 bytes): fn_801272C8
+void fn_801272C8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801272FC (76 bytes): fn_801272FC
+void fn_801272FC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127348 (132 bytes): fn_80127348
+void fn_80127348() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801273CC (32 bytes): fn_801273CC
+void fn_801273CC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801273EC (40 bytes): fn_801273EC
+void fn_801273EC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127414 (168 bytes): FindIndex__10CHotPointsCFPCc
+void FindIndex__10CHotPointsCFPCc() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801274BC (192 bytes): AddByParsing__10CHotPointsFR15CTextFileParser
+void AddByParsing__10CHotPointsFR15CTextFileParser() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012757C (60 bytes): fn_8012757C
+void fn_8012757C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801275B8 (284 bytes): fn_801275B8
+void fn_801275B8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x801276D4 (64 bytes): CMaterialList::__ct
+void CMaterialList::__ct() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x80127714 (84 bytes): fn_80127714
+void fn_80127714() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127768 (60 bytes): fn_80127768
+void fn_80127768() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801277A4 (164 bytes): fn_801277A4
+void fn_801277A4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127848 (1216 bytes): fn_80127848
+void fn_80127848() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127D08 (272 bytes): fn_80127D08
+void fn_80127D08() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80127E18 (276 bytes): fn_80127E18
+void fn_80127E18() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x80127F2C (464 bytes): CPerformance::CreateByParsing
+void CPerformance::CreateByParsing() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x801280FC (488 bytes): fn_801280FC
+void fn_801280FC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801282E4 (724 bytes): fn_801282E4
+void fn_801282E4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801285B8 (260 bytes): fn_801285B8
+void fn_801285B8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801286BC (304 bytes): fn_801286BC
+void fn_801286BC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801287EC (240 bytes): fn_801287EC
+void fn_801287EC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801288DC (1048 bytes): fn_801288DC
+void fn_801288DC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80128CF4 (1056 bytes): fn_80128CF4
+void fn_80128CF4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129114 (1148 bytes): fn_80129114
+void fn_80129114() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129590 (1092 bytes): fn_80129590
+void fn_80129590() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801299D4 (16 bytes): fn_801299D4
+void fn_801299D4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x801299E4 (12 bytes): CPortal::GetAttachedActor
+void CPortal::GetAttachedActor() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x801299F0 (80 bytes): fn_801299F0
+void fn_801299F0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129A40 (4 bytes): fn_80129A40
+void fn_80129A40() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129A44 (124 bytes): fn_80129A44
+void fn_80129A44() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129AC0 (76 bytes): fn_80129AC0
+void fn_80129AC0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129B0C (152 bytes): fn_80129B0C
+void fn_80129B0C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129BA4 (44 bytes): fn_80129BA4
+void fn_80129BA4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129BD0 (192 bytes): fn_80129BD0
+void fn_80129BD0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80129C90 (1792 bytes): fn_80129C90
+void fn_80129C90() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A390 (184 bytes): fn_8012A390
+void fn_8012A390() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A448 (56 bytes): fn_8012A448
+void fn_8012A448() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A480 (172 bytes): fn_8012A480
+void fn_8012A480() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A52C (172 bytes): fn_8012A52C
+void fn_8012A52C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A5D8 (40 bytes): __ct__16CTumblingPhysicsFv
+void __ct__16CTumblingPhysicsFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A600 (40 bytes): fn_8012A600
+void fn_8012A600() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A628 (136 bytes): fn_8012A628
+void fn_8012A628() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A6B0 (56 bytes): fn_8012A6B0
+void fn_8012A6B0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012A6E8 (1784 bytes): Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars
+void Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012ADE0 (72 bytes): __ct__7CEffectFv
+void __ct__7CEffectFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012AE28 (60 bytes): AddEffectItem__7CEffectFRC11CEffectItem
+void AddEffectItem__7CEffectFRC11CEffectItem() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012AE64 (120 bytes): Clear__7CEffectFv
+void Clear__7CEffectFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012AEDC (244 bytes): fn_8012AEDC
+void fn_8012AEDC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012AFD0 (64 bytes): fn_8012AFD0
+void fn_8012AFD0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B010 (64 bytes): fn_8012B010
+void fn_8012B010() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B050 (100 bytes): fn_8012B050
+void fn_8012B050() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B0B4 (284 bytes): fn_8012B0B4
+void fn_8012B0B4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B1D0 (292 bytes): fn_8012B1D0
+void fn_8012B1D0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B2F4 (280 bytes): Spawn__11CEmitSimpleFRC14CSpawnParticle
+void Spawn__11CEmitSimpleFRC14CSpawnParticle() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B40C (340 bytes): fn_8012B40C
+void fn_8012B40C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B560 (328 bytes): fn_8012B560
+void fn_8012B560() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B6A8 (288 bytes): fn_8012B6A8
+void fn_8012B6A8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012B7C8 (404 bytes): fn_8012B7C8
+void fn_8012B7C8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x8012B95C (328 bytes): CEmitSimple::Render
+void CEmitSimple::Render() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x8012BAA4 (84 bytes): __ct__11CEmitSimpleFv
+void __ct__11CEmitSimpleFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BAF8 (60 bytes): fn_8012BAF8
+void fn_8012BAF8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BB34 (232 bytes): fn_8012BB34
+void fn_8012BB34() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BC1C (100 bytes): fn_8012BC1C
+void fn_8012BC1C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BC80 (168 bytes): fn_8012BC80
+void fn_8012BC80() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BD28 (72 bytes): fn_8012BD28
+void fn_8012BD28() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BD70 (124 bytes): Clear__14CSpawnParticleFf
+void Clear__14CSpawnParticleFf() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BDEC (244 bytes): fn_8012BDEC
+void fn_8012BDEC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012BEE0 (468 bytes): fn_8012BEE0
+void fn_8012BEE0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C0B4 (364 bytes): fn_8012C0B4
+void fn_8012C0B4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C220 (168 bytes): fn_8012C220
+void fn_8012C220() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C2C8 (372 bytes): fn_8012C2C8
+void fn_8012C2C8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C43C (660 bytes): fn_8012C43C
+void fn_8012C43C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C6D0 (500 bytes): fn_8012C6D0
+void fn_8012C6D0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C8C4 (252 bytes): __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb
+void __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012C9C0 (192 bytes): fn_8012C9C0
+void fn_8012C9C0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CA80 (8 bytes): fn_8012CA80
+void fn_8012CA80() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CA88 (8 bytes): fn_8012CA88
+void fn_8012CA88() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CA90 (180 bytes): fn_8012CA90
+void fn_8012CA90() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x8012CB44 (228 bytes): CDefraggingMemoryManager::FindBestFit
+void CDefraggingMemoryManager::FindBestFit() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x8012CC28 (12 bytes): fn_8012CC28
+void fn_8012CC28() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CC34 (244 bytes): fn_8012CC34
+void fn_8012CC34() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CD28 (364 bytes): fn_8012CD28
+void fn_8012CD28() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CE94 (168 bytes): fn_8012CE94
+void fn_8012CE94() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012CF3C (372 bytes): fn_8012CF3C
+void fn_8012CF3C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D0B0 (500 bytes): fn_8012D0B0
+void fn_8012D0B0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D2A4 (148 bytes): fn_8012D2A4
+void fn_8012D2A4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D338 (192 bytes): fn_8012D338
+void fn_8012D338() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D3F8 (260 bytes): fn_8012D3F8
+void fn_8012D3F8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D4FC (212 bytes): fn_8012D4FC
+void fn_8012D4FC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D5D0 (192 bytes): fn_8012D5D0
+void fn_8012D5D0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D690 (8 bytes): fn_8012D690
+void fn_8012D690() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D698 (8 bytes): fn_8012D698
+void fn_8012D698() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D6A0 (180 bytes): fn_8012D6A0
+void fn_8012D6A0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D754 (228 bytes): fn_8012D754
+void fn_8012D754() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D838 (12 bytes): fn_8012D838
+void fn_8012D838() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D844 (8 bytes): fn_8012D844
+void fn_8012D844() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D84C (156 bytes): fn_8012D84C
+void fn_8012D84C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D8E8 (148 bytes): fn_8012D8E8
+void fn_8012D8E8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D97C (40 bytes): fn_8012D97C
+void fn_8012D97C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012D9A4 (632 bytes): Open__17CCompiledTextPartFPCv
+void Open__17CCompiledTextPartFPCv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012DC1C (268 bytes): fn_8012DC1C
+void fn_8012DC1C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012DD28 (268 bytes): fn_8012DD28
+void fn_8012DD28() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012DE34 (248 bytes): fn_8012DE34
+void fn_8012DE34() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012DF2C (268 bytes): fn_8012DF2C
+void fn_8012DF2C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E038 (248 bytes): fn_8012E038
+void fn_8012E038() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E130 (324 bytes): fn_8012E130
+void fn_8012E130() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E274 (52 bytes): Initialize__23CCompiledTextFileParserFv
+void Initialize__23CCompiledTextFileParserFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E2A8 (32 bytes): Next__17CCompiledTextPartCFv
+void Next__17CCompiledTextPartCFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E2C8 (72 bytes): fn_8012E2C8
+void fn_8012E2C8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E310 (72 bytes): fn_8012E310
+void fn_8012E310() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E358 (92 bytes): fn_8012E358
+void fn_8012E358() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E3B4 (92 bytes): fn_8012E3B4
+void fn_8012E3B4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x8012E410 (92 bytes): CCompiledTextPart::Get
+void CCompiledTextPart::Get() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x8012E46C (92 bytes): fn_8012E46C
+void fn_8012E46C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E4C8 (140 bytes): fn_8012E4C8
+void fn_8012E4C8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E554 (236 bytes): fn_8012E554
+void fn_8012E554() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E640 (76 bytes): fn_8012E640
+void fn_8012E640() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E68C (88 bytes): fn_8012E68C
+void fn_8012E68C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E6E4 (64 bytes): fn_8012E6E4
+void fn_8012E6E4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E724 (88 bytes): fn_8012E724
+void fn_8012E724() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E77C (28 bytes): fn_8012E77C
+void fn_8012E77C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E798 (116 bytes): FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration
+void FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E80C (112 bytes): FindProperty__15CTextFileParserCFPC9CProperty
+void FindProperty__15CTextFileParserCFPC9CProperty() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E87C (368 bytes): thunk_FUN_8012e88c
+void thunk_FUN_8012e88c() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012E9EC (704 bytes): fn_8012E9EC
+void fn_8012E9EC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012ECAC (32 bytes): fn_8012ECAC
+void fn_8012ECAC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x8012ECCC (16 bytes): CRenderCounter::operatorplusequal
+void CRenderCounter::operatorplusequal() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x8012ECDC (28 bytes): Zero__6sphereFv
+void Zero__6sphereFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012ECF8 (364 bytes): Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv
+void Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012EE64 (604 bytes): Remove__Q220CNamedItemSearchTree5CNodeFi
+void Remove__Q220CNamedItemSearchTree5CNodeFi() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F0C0 (420 bytes): Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv
+void Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F264 (292 bytes): Remove__20CNamedItemSearchTreeFPCc
+void Remove__20CNamedItemSearchTreeFPCc() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F388 (164 bytes): RemoveLargest__Q220CNamedItemSearchTree5CNodeFv
+void RemoveLargest__Q220CNamedItemSearchTree5CNodeFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F42C (164 bytes): fn_8012F42C
+void fn_8012F42C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F4D0 (192 bytes): FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv
+void FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F590 (96 bytes): fn_8012F590
+void fn_8012F590() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F5F0 (128 bytes): fn_8012F5F0
+void fn_8012F5F0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F670 (132 bytes): Add__20CNamedItemSearchTreeFPCcRb
+void Add__20CNamedItemSearchTreeFPCcRb() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F6F4 (52 bytes): Find__20CNamedItemSearchTreeFPCc
+void Find__20CNamedItemSearchTreeFPCc() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F728 (48 bytes): LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode
+void LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F758 (300 bytes): fn_8012F758
+void fn_8012F758() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012F884 (1760 bytes): fn_8012F884
+void fn_8012F884() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012FF64 (116 bytes): fn_8012FF64
+void fn_8012FF64() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8012FFD8 (212 bytes): fn_8012FFD8
+void fn_8012FFD8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801300AC (108 bytes): fn_801300AC
+void fn_801300AC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130118 (4 bytes): fn_80130118
+void fn_80130118() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013011C (76 bytes): fn_8013011C
+void fn_8013011C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130168 (188 bytes): fn_80130168
+void fn_80130168() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130224 (64 bytes): fn_80130224
+void fn_80130224() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130264 (12 bytes): fn_80130264
+void fn_80130264() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130270 (12 bytes): fn_80130270
+void fn_80130270() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013027C (120 bytes): fn_8013027C
+void fn_8013027C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801302F4 (20 bytes): fn_801302F4
+void fn_801302F4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130308 (8 bytes): fn_80130308
+void fn_80130308() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130310 (12 bytes): fn_80130310
+void fn_80130310() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013031C (336 bytes): fn_8013031C
+void fn_8013031C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013046C (28 bytes): fn_8013046C
+void fn_8013046C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130488 (92 bytes): fn_80130488
+void fn_80130488() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801304E4 (12 bytes): fn_801304E4
+void fn_801304E4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801304F0 (88 bytes): fn_801304F0
+void fn_801304F0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130548 (68 bytes): fn_80130548
+void fn_80130548() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013058C (72 bytes): fn_8013058C
+void fn_8013058C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801305D4 (76 bytes): fn_801305D4
+void fn_801305D4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130620 (148 bytes): fn_80130620
+void fn_80130620() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801306B4 (92 bytes): fn_801306B4
+void fn_801306B4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130710 (128 bytes): fn_80130710
+void fn_80130710() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130790 (128 bytes): fn_80130790
+void fn_80130790() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130810 (176 bytes): fn_80130810
+void fn_80130810() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801308C0 (152 bytes): fn_801308C0
+void fn_801308C0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130958 (764 bytes): fn_80130958
+void fn_80130958() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80130C54 (1148 bytes): fn_80130C54
+void fn_80130C54() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801310D0 (468 bytes): fn_801310D0
+void fn_801310D0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801312A4 (252 bytes): fn_801312A4
+void fn_801312A4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv
+void __ct__17CBoxCollisionPartFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801313F8 (80 bytes): fn_801313F8
+void fn_801313F8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80131448 (172 bytes): fn_80131448
+void fn_80131448() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801314F4 (120 bytes): fn_801314F4
+void fn_801314F4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013156C (164 bytes): fn_8013156C
+void fn_8013156C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80131610 (968 bytes): fn_80131610
+void fn_80131610() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801319D8 (808 bytes): fn_801319D8
+void fn_801319D8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80131D00 (1412 bytes): fn_80131D00
+void fn_80131D00() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80132284 (1660 bytes): fn_80132284
+void fn_80132284() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80132900 (472 bytes): fn_80132900
+void fn_80132900() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80132AD8 (500 bytes): fn_80132AD8
+void fn_80132AD8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80132CCC (424 bytes): fn_80132CCC
+void fn_80132CCC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80132E74 (716 bytes): fn_80132E74
+void fn_80132E74() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80133140 (3448 bytes): fn_80133140
+void fn_80133140() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80133EB8 (460 bytes): fn_80133EB8
+void fn_80133EB8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134084 (120 bytes): fn_80134084
+void fn_80134084() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+// 0x801340FC (236 bytes): x_bitmap::SetupBitmap
+void x_bitmap::SetupBitmap() {
+    // Fog, debug fonts and spatial tree routine
+}
+
+extern "C" {
+// 0x801341E8 (76 bytes): SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii
+void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134234 (32 bytes): fn_80134234
+void fn_80134234() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134254 (36 bytes): fn_80134254
+void fn_80134254() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134278 (36 bytes): fn_80134278
+void fn_80134278() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013429C (68 bytes): fn_8013429C
+void fn_8013429C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801342E0 (92 bytes): fn_801342E0
+void fn_801342E0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013433C (48 bytes): fn_8013433C
+void fn_8013433C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013436C (36 bytes): fn_8013436C
+void fn_8013436C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134390 (36 bytes): fn_80134390
+void fn_80134390() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801343B4 (108 bytes): fn_801343B4
+void fn_801343B4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134420 (40 bytes): fn_80134420
+void fn_80134420() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134448 (92 bytes): fn_80134448
+void fn_80134448() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801344A4 (28 bytes): fn_801344A4
+void fn_801344A4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801344C0 (28 bytes): fn_801344C0
+void fn_801344C0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801344DC (28 bytes): fn_801344DC
+void fn_801344DC() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801344F8 (32 bytes): fn_801344F8
+void fn_801344F8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134518 (96 bytes): fn_80134518
+void fn_80134518() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134578 (32 bytes): fn_80134578
+void fn_80134578() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134598 (72 bytes): Reset__8x_bitmapFv
+void Reset__8x_bitmapFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801345E0 (172 bytes): fn_801345E0
+void fn_801345E0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013468C (108 bytes): fn_8013468C
+void fn_8013468C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801346F8 (184 bytes): fn_801346F8
+void fn_801346F8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801347B0 (40 bytes): x_Init
+void x_Init() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801347D8 (40 bytes): x_Kill
+void x_Kill() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134800 (220 bytes): x_floor__Ff
+void x_floor__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801348DC (268 bytes): x_fmod__Fff
+void x_fmod__Fff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801349E8 (360 bytes): x_log__Ff
+void x_log__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134B50 (212 bytes): x_ldexp__Ffi
+void x_ldexp__Ffi() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80134C24 (2052 bytes): x_pow__Fff
+void x_pow__Fff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135428 (284 bytes): fn_80135428
+void fn_80135428() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135544 (304 bytes): fn_80135544
+void fn_80135544() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135674 (324 bytes): fn_80135674
+void fn_80135674() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801357B8 (304 bytes): fn_801357B8
+void fn_801357B8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801358E8 (328 bytes): fn_801358E8
+void fn_801358E8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135A30 (272 bytes): x_sin__Ff
+void x_sin__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135B40 (236 bytes): x_asin__Ff
+void x_asin__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135C2C (464 bytes): x_atan2__Fff
+void x_atan2__Fff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135DFC (328 bytes): x_sincos__FfRfRf
+void x_sincos__FfRfRf() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80135F44 (308 bytes): x_round__Fff
+void x_round__Fff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136078 (468 bytes): fn_80136078
+void fn_80136078() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013624C (60 bytes): fn_8013624C
+void fn_8013624C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136288 (100 bytes): x_sqrt__Ff
+void x_sqrt__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801362EC (192 bytes): x_ceil__Ff
+void x_ceil__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801363AC (44 bytes): x_log10__Ff
+void x_log10__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801363D8 (152 bytes): fn_801363D8
+void fn_801363D8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136470 (92 bytes): fn_80136470
+void fn_80136470() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801364CC (76 bytes): x_1oversqrt__Ff
+void x_1oversqrt__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136518 (44 bytes): x_cos__Ff
+void x_cos__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136544 (52 bytes): x_tan__Ff
+void x_tan__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136578 (44 bytes): x_acos__Ff
+void x_acos__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801365A4 (176 bytes): x_atan__Ff
+void x_atan__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136654 (184 bytes): x_ModAngle__Ff
+void x_ModAngle__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013670C (216 bytes): x_ModAngle2__Ff
+void x_ModAngle2__Ff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801367E4 (220 bytes): x_MinAngleDiff__Fff
+void x_MinAngleDiff__Fff() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801368C0 (44 bytes): fn_801368C0
+void fn_801368C0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801368EC (404 bytes): x_MemoryInit
+void x_MemoryInit() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136A80 (332 bytes): fn_80136A80
+void fn_80136A80() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136BCC (260 bytes): x_SmallBlockKill
+void x_SmallBlockKill() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80136CD0 (2312 bytes): fn_80136CD0
+void fn_80136CD0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801375D8 (748 bytes): fn_801375D8
+void fn_801375D8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801378C4 (812 bytes): fn_801378C4
+void fn_801378C4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80137BF0 (412 bytes): FindAlignedMemory__FPP11s_mem_blockPPUcii
+void FindAlignedMemory__FPP11s_mem_blockPPUcii() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80137D8C (812 bytes): x_fn_hmalloc__FiPCci
+void x_fn_hmalloc__FiPCci() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801380B8 (484 bytes): fn_801380B8
+void fn_801380B8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013829C (192 bytes): __dt__8CPosTypeFv
+void __dt__8CPosTypeFv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013835C (48 bytes): DefaultAllocateFunction__FUi
+void DefaultAllocateFunction__FUi() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013838C (44 bytes): fn_8013838C
+void fn_8013838C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801383B8 (144 bytes): x_MemoryKill__Fv
+void x_MemoryKill__Fv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80138448 (240 bytes): fn_80138448
+void fn_80138448() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80138538 (56 bytes): x_TotalMemoryFree__Fv
+void x_TotalMemoryFree__Fv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80138570 (12 bytes): x_TotalAllocatedBlocks__Fv
+void x_TotalAllocatedBlocks__Fv() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013857C (72 bytes): PrintDumpInfo__FPCc
+void PrintDumpInfo__FPCc() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801385C4 (44 bytes): x_DumpHeapInfo2
+void x_DumpHeapInfo2() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801385F0 (244 bytes): fn_801385F0
+void fn_801385F0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801386E4 (44 bytes): fn_801386E4
+void fn_801386E4() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80138710 (44 bytes): fn_80138710
+void fn_80138710() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013873C (32 bytes): __ct__8CPosTypeFUi
+void __ct__8CPosTypeFUi() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013875C (32 bytes): fn_8013875C
+void fn_8013875C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013877C (68 bytes): fn_8013877C
+void fn_8013877C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801387C0 (8 bytes): fn_801387C0
+void fn_801387C0() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801387C8 (100 bytes): fn_801387C8
+void fn_801387C8() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x8013882C (92 bytes): fn_8013882C
+void fn_8013882C() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x80138888 (44 bytes): __nw__FUi
+void __nw__FUi() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801388B4 (44 bytes): __nwa__FUiPCci
+void __nwa__FUiPCci() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
+extern "C" {
+// 0x801388E0 (44 bytes): __builtin_delete
+void __builtin_delete() {
+    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+}
+}
+
