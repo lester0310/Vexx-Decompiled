@@ -5778,6 +5778,9 @@ game/enemies_csnuffle.cpp:
 game/enemies_ctiktok.cpp:
 	.text       start:0x801C63F4 end:0x801C9414
 
+game/enemies_cghost.cpp:
+	.text       start:0x801C9414 end:0x801CC49C
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
