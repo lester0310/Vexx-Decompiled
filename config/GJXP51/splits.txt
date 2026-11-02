@@ -18,26 +18,11 @@ game/GC_MemoryUnit.cpp:
 game/platform_dvd_memory_bridge.cpp:
 	.text       start:0x8000ACD4 end:0x8000B318
 
-game/GC_DVD.cpp:
-	.text       start:0x8000B318 end:0x8000C044
+game/platform_gc_dvd_subsystem_suite.cpp:
+	.text       start:0x8000B318 end:0x8000C14C
 
-game/GC_DVD_tail.cpp:
-	.text       start:0x8000C044 end:0x8000C14C
-
-game/video_init.cpp:
-	.text       start:0x8000C14C end:0x8000C498
-
-game/video_update_time.cpp:
-	.text       start:0x8000C498 end:0x8000C5B8
-
-game/video_page_flip.cpp:
-	.text       start:0x8000C5B8 end:0x8000C860
-
-game/GC_Video.cpp:
-	.text       start:0x8000C860 end:0x8000CAA4
-
-game/GC_VRAM.cpp:
-	.text       start:0x8000CAA4 end:0x8000D37C
+game/platform_gc_video_vram_suite.cpp:
+	.text       start:0x8000C14C end:0x8000D37C
 
 game/VRAM_GetRenderTargetSuggestedHeight.cpp:
 	.text       start:0x8000D37C end:0x8000D384
@@ -142,95 +127,14 @@ game/x_string_lower.cpp:
 game/x_strings.cpp:
 	.text       start:0x80016A84 end:0x80017560
 
-game/sys_init.cpp:
-	.text       start:0x80017560 end:0x800176D4
+game/platform_audio_hardware_driver_suite.cpp:
+	.text       start:0x80017560 end:0x8001C070
 
-game/audio_aaa.cpp:
-	.text       start:0x800176D4 end:0x800185E4
+game/platform_gx_pipeline_hal_suite.cpp:
+	.text       start:0x8001C070 end:0x80030B14
 
-game/audio_init.cpp:
-	.text       start:0x800185E4 end:0x80018620
-
-game/audio_update.cpp:
-	.text       start:0x80018620 end:0x800187A8
-
-game/audio_tick.cpp:
-	.text       start:0x800187A8 end:0x80018810
-
-game/audio_dma.cpp:
-	.text       start:0x80018810 end:0x80018944
-
-game/audio_channel_clear.cpp:
-	.text       start:0x80018944 end:0x80018C84
-
-game/audio_voice_alloc.cpp:
-	.text       start:0x80018C84 end:0x80018CEC
-
-game/audio_voice_ctrl.cpp:
-	.text       start:0x80018CEC end:0x800191B0
-
-game/audio_mixer.cpp:
-	.text       start:0x800191B0 end:0x800198AC
-
-game/audio_stream.cpp:
-	.text       start:0x800198AC end:0x80019B5C
-
-game/audio_channel_status.cpp:
-	.text       start:0x80019B5C end:0x80019D5C
-
-game/audio_channel_volume.cpp:
-	.text       start:0x80019D5C end:0x80019E7C
-
-game/audio_channel_pan.cpp:
-	.text       start:0x80019E7C end:0x8001A07C
-
-game/audio_channel_fx.cpp:
-	.text       start:0x8001A07C end:0x8001A260
-
-game/audio_channel_params.cpp:
-	.text       start:0x8001A260 end:0x8001A80C
-
-game/audio_dsp_cmd.cpp:
-	.text       start:0x8001A80C end:0x8001A8B8
-
-game/audio_dsp_exec.cpp:
-	.text       start:0x8001A8B8 end:0x8001A95C
-
-game/audio_dsp_mailbox.cpp:
-	.text       start:0x8001A95C end:0x8001B09C
-
-game/audio_surround_matrix.cpp:
-	.text       start:0x8001B09C end:0x8001B17C
-
-game/audio_surround_filter.cpp:
-	.text       start:0x8001B17C end:0x8001B218
-
-game/audio_surround_delay.cpp:
-	.text       start:0x8001B218 end:0x8001B250
-
-game/audio_surround_mix.cpp:
-	.text       start:0x8001B250 end:0x8001B308
-
-game/audio_hw_ctrl.cpp:
-	.text       start:0x8001B308 end:0x8001B36C
-
-game/audio_hw_status.cpp:
-	.text       start:0x8001B36C end:0x8001B39C
-
-game/audio_hw_init.cpp:
-	.text       start:0x8001B39C end:0x8001B4EC
-
-game/audio_hw_irq.cpp:
-	.text       start:0x8001B4EC end:0x8001B5DC
-
-game/audio_hw_dma.cpp:
-	.text       start:0x8001B5DC end:0x8001B778
-
-game/audio_hw_reset.cpp:
-	.text       start:0x8001B778 end:0x8001B92C
-
-game/audio_hw_voice.cpp:
-	.text       start:0x8001B92C end:0x8001C070
+game/platform_game_main_loop_suite.cpp:
+	.text       start:0x80030B14 end:0x8004448C
 
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
