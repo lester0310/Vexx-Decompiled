@@ -600,11 +600,59 @@ game/player_glide_landing.cpp:
 game/player_glide_movement.cpp:
 	.text       start:0x8016DF78 end:0x8016E194
 
+game/player_swim_surface.cpp:
+	.text       start:0x80177D00 end:0x80177E28
+
+game/player_water_dampening.cpp:
+	.text       start:0x80177E28 end:0x80177EDC
+
+game/player_swim_idle.cpp:
+	.text       start:0x80177EDC end:0x80177FFC
+
+game/player_swim_dive.cpp:
+	.text       start:0x80177FFC end:0x80178158
+
+game/player_water_impact.cpp:
+	.text       start:0x80178158 end:0x80178218
+
+game/player_swim_turn.cpp:
+	.text       start:0x80178218 end:0x801782D8
+
+game/player_swim_stroke.cpp:
+	.text       start:0x801782D8 end:0x80178398
+
+game/player_water_current.cpp:
+	.text       start:0x80178398 end:0x80178534
+
+game/player_water_buoyancy.cpp:
+	.text       start:0x80178534 end:0x801787B0
+
+game/player_water_exit.cpp:
+	.text       start:0x801787B0 end:0x80178900
+
 game/player_glide_roll.cpp:
 	.text       start:0x80178900 end:0x80178A20
 
 game/player_swim_input.cpp:
 	.text       start:0x80178A20 end:0x80178B20
+
+game/player_swim_drift.cpp:
+	.text       start:0x80178B20 end:0x80178C30
+
+game/player_swim_paddle.cpp:
+	.text       start:0x80178C30 end:0x80178E00
+
+game/player_swim_boost.cpp:
+	.text       start:0x80178E00 end:0x80178FF0
+
+game/player_water_submerge.cpp:
+	.text       start:0x80178FF0 end:0x80179238
+
+game/player_water_leap.cpp:
+	.text       start:0x80179238 end:0x80179508
+
+game/player_shore_reach.cpp:
+	.text       start:0x80179508 end:0x80179684
 
 game/player_ground_mode.cpp:
 	.text       start:0x8017DF58 end:0x8017DFC0
