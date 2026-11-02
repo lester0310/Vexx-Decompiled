@@ -4656,6 +4656,54 @@ game/fn_801ae1b0.cpp:
 game/fn_801ae2c0.cpp:
 	.text       start:0x801AE2C0 end:0x801AE42C
 
+game/fn_801ae42c.cpp:
+	.text       start:0x801AE42C end:0x801AE520
+
+game/fn_801ae520.cpp:
+	.text       start:0x801AE520 end:0x801AE710
+
+game/fn_801ae710.cpp:
+	.text       start:0x801AE710 end:0x801AE968
+
+game/fn_801ae968.cpp:
+	.text       start:0x801AE968 end:0x801AEA88
+
+game/fn_801aea88.cpp:
+	.text       start:0x801AEA88 end:0x801AED2C
+
+game/fn_801aed2c.cpp:
+	.text       start:0x801AED2C end:0x801AEF60
+
+game/fn_801aef60.cpp:
+	.text       start:0x801AEF60 end:0x801AF0F4
+
+game/fn_801af0f4.cpp:
+	.text       start:0x801AF0F4 end:0x801AF1E0
+
+game/fn_801af1e0.cpp:
+	.text       start:0x801AF1E0 end:0x801AF40C
+
+game/fn_801af40c.cpp:
+	.text       start:0x801AF40C end:0x801AF5FC
+
+game/fn_801af5fc.cpp:
+	.text       start:0x801AF5FC end:0x801AF708
+
+game/fn_801af708.cpp:
+	.text       start:0x801AF708 end:0x801AFAB4
+
+game/bosses_cmummyball.cpp:
+	.text       start:0x801AFAB4 end:0x801AFC18
+
+game/fn_801afc18.cpp:
+	.text       start:0x801AFC18 end:0x801AFC40
+
+game/fn_801afc40.cpp:
+	.text       start:0x801AFC40 end:0x801AFC98
+
+game/fn_801afc98.cpp:
+	.text       start:0x801AFC98 end:0x801AFD84
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
