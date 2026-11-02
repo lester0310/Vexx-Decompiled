@@ -325,7 +325,7 @@ config.libs = [
             Object(Matching, "game/INPUTQ.cpp"),
             Object(NonMatching, "game/smem.cpp"),
             Object(NonMatching, "game/text_console.cpp"),
-            Object(Matching, "game/AudioInstance.cpp"),
+            Object(NonMatching, "game/AudioInstance.cpp"),
             Object(NonMatching, "game/actor_hierarchy_behavior_suite.cpp"),
             Object(NonMatching, "game/actor_physics_tumbling.cpp"),
             Object(NonMatching, "game/actor_physics.cpp"),

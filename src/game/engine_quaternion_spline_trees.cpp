@@ -4,7 +4,7 @@
 
 class CActorModeDetails {
 public:
-    void operator.delete();
+    // void operator_delete();
 };
 
 class CMainHeapMemMgr {
@@ -518,9 +518,11 @@ void fn_80233FD4() {
 }
 }
 
-// 0x80234084 (64 bytes): CActorModeDetails::operator.delete
-void CActorModeDetails::operator.delete() {
+extern "C" {
+// 0x80234084 (64 bytes): fn_80234084
+void fn_80234084() {
     // Subsystem routine
+}
 }
 
 extern "C" {

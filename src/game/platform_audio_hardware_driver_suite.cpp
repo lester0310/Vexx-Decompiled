@@ -1,23 +1,24 @@
 // Vexx (GJXP51) - Span 4: platform_audio_hardware_driver_suite
-// 0x80017560 - 0x8001C070 (19,216 bytes, 30 modules consolidated)
+// 0x80017560 - 0x8001C070
+#include "audio_internal.hpp"
+
 
 
 extern "C" {
-    void fn_80017594(void);
-    void fn_800175AC(void);
     void fn_80017620(void);
 }
 
 // 0x80017560: _InitSys
 void _InitSys(void)
 {
-    fn_80017594();
+    fn_80017594(0);
     fn_800175AC();
     fn_80017620();
 }
 
-void fn_80017594(void)
+void* fn_80017594(int prio)
 {
+    return 0;
 }
 
 void fn_800175AC(void)
@@ -83,13 +84,14 @@ void fn_80017C20(void) {}
 void fn_80017C54(void) {}
 void fn_80017C70(void) {}
 void fn_80017C8C(void) {}
+extern "C" {
 void fn_80017CA8(void) {}
 void fn_80017EE4(void) {}
 void fn_80017EF0(void) {}
 void fn_80017EF8(void) {}
-void fn_80017F34(void) {}
+void fn_80017F34(void* dst, void* src) {}
+}
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -111,7 +113,6 @@ void fn_8001860C(u32 val) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -156,7 +157,6 @@ void fn_80018620(u32 ticks) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -175,7 +175,6 @@ void fn_800187A8(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -226,7 +225,6 @@ void fn_80018880(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -253,7 +251,6 @@ void fn_80018944(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -279,7 +276,6 @@ void* fn_80018CE0(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -335,7 +331,6 @@ u32 fn_800191A8(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -412,7 +407,6 @@ void fn_800191B0(const u8* channel_data) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -507,7 +501,6 @@ void fn_80019B20(u8* voice) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -597,7 +590,6 @@ void fn_80019D58(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -644,7 +636,6 @@ void fn_80019E20(u8* voice, u16 vol) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -699,7 +690,6 @@ void fn_80019FD8(u8* voice, const u8* doppler) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -752,7 +742,6 @@ void* fn_8001A218(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -947,7 +936,6 @@ int fn_8001A71C(u32 ch, void* params) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -966,7 +954,6 @@ int fn_8001A80C(u32 ch) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -992,7 +979,6 @@ void fn_8001A8B8(void* port) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1159,7 +1145,6 @@ int fn_8001AF80(u32 ch, void* arg) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1189,7 +1174,6 @@ int fn_8001B09C(u32 ch, u32 param) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1214,7 +1198,6 @@ void fn_8001B17C(void) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1228,7 +1211,6 @@ void fn_8001B218(u32 addr) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1263,7 +1245,6 @@ int fn_8001B250(u32 ch, void* out_ptr) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1278,7 +1259,6 @@ int fn_8001B308(u8* p, int val) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1291,7 +1271,6 @@ int fn_8001B36C(u32 ch) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1341,7 +1320,6 @@ int fn_8001B39C(u32 ch, u32* p1, u32* p2) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1372,7 +1350,6 @@ int fn_8001B5D4(void* p) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1429,7 +1406,6 @@ int fn_8001B6B0(u32 ch, int val) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
@@ -1490,7 +1466,6 @@ int fn_8001B890(u32 ch, u32 voice_idx) {
 
 }
 
-#include "audio_internal.hpp"
 
 extern "C" {
 
