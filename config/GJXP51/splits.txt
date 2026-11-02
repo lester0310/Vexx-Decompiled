@@ -5745,6 +5745,9 @@ game/enemies_subterranean_stalkers.cpp:
 game/enemies_csliph_ctiktok_combat.cpp:
 	.text       start:0x801E0134 end:0x801E1B98
 
+game/enemies_cghost_cyabuguard_combat.cpp:
+	.text       start:0x801E1B98 end:0x801E4414
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
