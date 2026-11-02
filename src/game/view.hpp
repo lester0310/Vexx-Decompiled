@@ -80,6 +80,20 @@ struct matrix4
     void Identity(void);
     void Zero(void);
     void Orthogonalize(void);
+    inline void Transform(vector3* Dest, const vector3* Source, s32 NVerts) const
+    {
+        s32 i;
+        f32 X, Y, Z;
+        for (i = 0; i < NVerts; i++)
+        {
+            X = Source[i].X;
+            Y = Source[i].Y;
+            Z = Source[i].Z;
+            Dest[i].X = M[0][0] * X + M[1][0] * Y + M[2][0] * Z + M[3][0];
+            Dest[i].Y = M[0][1] * X + M[1][1] * Y + M[2][1] * Z + M[3][1];
+            Dest[i].Z = M[0][2] * X + M[1][2] * Y + M[2][2] * Z + M[3][2];
+        }
+    }
 #ifdef TARGET_GC
     void SetColumns(const vector3& vX, const vector3& vY, const vector3& vZ)
         __asm__("fn_80221370");

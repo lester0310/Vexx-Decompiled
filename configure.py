@@ -305,6 +305,7 @@ config.libs = [
             Object(Matching, "game/view.cpp"),
             Object(Matching, "game/view_accessors.cpp"),
             Object(Matching, "game/view_core.cpp"),
+            Object(Matching, "game/view_convert_point.cpp"),
             Object(NonMatching, "game/GC_DVD.cpp"),
             Object(Matching, "game/GC_DVD_tail.cpp"),
             Object(Matching, "game/GC_Video.cpp"),
