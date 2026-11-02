@@ -145,6 +145,9 @@ game/level_fragments_suite.cpp:
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
+game/actor_hierarchy_behavior_suite.cpp:
+	.text       start:0x800B9FA0 end:0x800D6824
+
 game/actor_physics_tumbling.cpp:
 	.text       start:0x800D6824 end:0x800D689C
 
@@ -192,6 +195,12 @@ game/actor_type_info.cpp:
 
 game/actor_class_name.cpp:
 	.text       start:0x800D6DE4 end:0x800D6E6C
+
+game/actor_spatial_grid_morph_suite.cpp:
+	.text       start:0x800D6E6C end:0x800EC998
+
+game/actor_skeletal_anim_tail_suite.cpp:
+	.text       start:0x800EC998 end:0x800FDF70
 
 game/CActorAssociates.cpp:
 	.text       start:0x800FDF70 end:0x800FDFD4
