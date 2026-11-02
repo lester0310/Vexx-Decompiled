@@ -1512,6 +1512,36 @@ game/cplayerobject_moveactivehandclimbing.cpp:
 game/fn_80175a7c.cpp:
 	.text       start:0x80175A7C end:0x80175BFC
 
+game/fn_80175bfc.cpp:
+	.text       start:0x80175BFC end:0x80176224
+
+game/fn_80176224.cpp:
+	.text       start:0x80176224 end:0x80176394
+
+game/fn_80176394.cpp:
+	.text       start:0x80176394 end:0x801766C0
+
+game/fn_801766c0.cpp:
+	.text       start:0x801766C0 end:0x80176FF4
+
+game/fn_80176ff4.cpp:
+	.text       start:0x80176FF4 end:0x80177104
+
+game/fn_80177104.cpp:
+	.text       start:0x80177104 end:0x8017722C
+
+game/fn_8017722c.cpp:
+	.text       start:0x8017722C end:0x8017738C
+
+game/fn_8017738c.cpp:
+	.text       start:0x8017738C end:0x80177690
+
+game/fn_80177690.cpp:
+	.text       start:0x80177690 end:0x801777D0
+
+game/fn_801777d0.cpp:
+	.text       start:0x801777D0 end:0x80177D00
+
 game/player_swim_surface.cpp:
 	.text       start:0x80177D00 end:0x80177E28
 
@@ -1565,6 +1595,24 @@ game/player_water_leap.cpp:
 
 game/player_shore_reach.cpp:
 	.text       start:0x80179508 end:0x80179684
+
+game/fn_80179684.cpp:
+	.text       start:0x80179684 end:0x80179810
+
+game/fn_80179810.cpp:
+	.text       start:0x80179810 end:0x80179970
+
+game/fn_80179970.cpp:
+	.text       start:0x80179970 end:0x80179A58
+
+game/fn_80179a58.cpp:
+	.text       start:0x80179A58 end:0x80179CA8
+
+game/fn_80179ca8.cpp:
+	.text       start:0x80179CA8 end:0x8017A108
+
+game/fn_8017a108.cpp:
+	.text       start:0x8017A108 end:0x8017A2EC
 
 game/player_ground_mode.cpp:
 	.text       start:0x8017DF58 end:0x8017DFC0
