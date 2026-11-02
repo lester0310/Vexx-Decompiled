@@ -5829,14 +5829,26 @@ game/spatial_partition_trees.cpp:
 game/lightning_navlink_quaternion.cpp:
 	.text       start:0x8022DBA8 end:0x8022FFB0
 
+game/engine_quaternion_spline_trees.cpp:
+	.text       start:0x8022FFB0 end:0x8023EA30
+
 game/actor_list_clear.cpp:
 	.text       start:0x8023EA30 end:0x8023EAEC
+
+game/engine_actor_list_clear_bridge.cpp:
+	.text       start:0x8023EAEC end:0x8023EEA0
 
 game/actor_list_begin.cpp:
 	.text       start:0x8023EEA0 end:0x8023EEB0
 
+game/engine_actor_list_begin_bridge.cpp:
+	.text       start:0x8023EEB0 end:0x8023EEBC
+
 game/actor_list_const.cpp:
 	.text       start:0x8023EEBC end:0x8023EED8
+
+game/engine_camera_mesh_transform_suite.cpp:
+	.text       start:0x8023EED8 end:0x80246270
 
 game/actor_list_init.cpp:
 	.text       start:0x80246270 end:0x802462A8
@@ -5844,8 +5856,14 @@ game/actor_list_init.cpp:
 game/actor_list.cpp:
 	.text       start:0x802462A8 end:0x80246370
 
+game/engine_audio_render_context_suite.cpp:
+	.text       start:0x80246370 end:0x8024F6EC
+
 game/bucket_pool.cpp:
 	.text       start:0x8024F6EC end:0x8024F878
+
+game/engine_bucket_allocator_bridge.cpp:
+	.text       start:0x8024F878 end:0x80251A60
 
 game/player_action_value.cpp:
 	.text       start:0x80251A60 end:0x80251AD0
@@ -5856,5 +5874,11 @@ game/actor_list_erase.cpp:
 game/safe_ptr_copy.cpp:
 	.text       start:0x80251B7C end:0x80251BB4
 
+game/engine_safe_ptr_bridge.cpp:
+	.text       start:0x80251BB4 end:0x80251D74
+
 game/actor_list_push.cpp:
 	.text       start:0x80251D74 end:0x80251E30
+
+game/engine_level_runtime_tail.cpp:
+	.text       start:0x80251E30 end:0x80256F3C
