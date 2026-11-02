@@ -2244,6 +2244,7 @@ config.libs = [
             Object(NonMatching, "game/stl_containers_debug_tail.cpp"),
             Object(NonMatching, "game/resource_pak_manager.cpp"),
             Object(NonMatching, "game/resource_manager_entries.cpp"),
+            Object(NonMatching, "game/nav_data_traversal.cpp"),
             Object(Matching, "game/bucket_pool.cpp"),
 
         ],
