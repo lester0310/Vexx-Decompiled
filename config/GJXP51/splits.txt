@@ -2148,6 +2148,54 @@ game/fn_80194664.cpp:
 game/fn_80194668.cpp:
 	.text       start:0x80194668 end:0x801946D4
 
+game/fn_801946d4.cpp:
+	.text       start:0x801946D4 end:0x801946D8
+
+game/fn_801946d8.cpp:
+	.text       start:0x801946D8 end:0x80194758
+
+game/fn_80194758.cpp:
+	.text       start:0x80194758 end:0x8019479C
+
+game/fn_8019479c.cpp:
+	.text       start:0x8019479C end:0x8019484C
+
+game/fn_8019484c.cpp:
+	.text       start:0x8019484C end:0x80194850
+
+game/fn_80194850.cpp:
+	.text       start:0x80194850 end:0x80194854
+
+game/cplayerobject_waterleaptoshoreadvance.cpp:
+	.text       start:0x80194854 end:0x80194884
+
+game/fn_80194884.cpp:
+	.text       start:0x80194884 end:0x80194938
+
+game/fn_80194938.cpp:
+	.text       start:0x80194938 end:0x8019499C
+
+game/fn_8019499c.cpp:
+	.text       start:0x8019499C end:0x80194A64
+
+game/fn_80194a64.cpp:
+	.text       start:0x80194A64 end:0x80194AEC
+
+game/fn_80194aec.cpp:
+	.text       start:0x80194AEC end:0x80194AF0
+
+game/fn_80194af0.cpp:
+	.text       start:0x80194AF0 end:0x80194B74
+
+game/fn_80194b74.cpp:
+	.text       start:0x80194B74 end:0x80194B78
+
+game/fn_80194b78.cpp:
+	.text       start:0x80194B78 end:0x80194C2C
+
+game/fn_80194c2c.cpp:
+	.text       start:0x80194C2C end:0x80194C30
+
 game/player_swim_force.cpp:
 	.text       start:0x80196C08 end:0x80196C74
 
