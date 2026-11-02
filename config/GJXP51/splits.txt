@@ -1662,8 +1662,56 @@ game/fn_8017c96c.cpp:
 game/fn_8017cc58.cpp:
 	.text       start:0x8017CC58 end:0x8017D100
 
+game/fn_8017d100.cpp:
+	.text       start:0x8017D100 end:0x8017D548
+
+game/fn_8017d548.cpp:
+	.text       start:0x8017D548 end:0x8017D67C
+
+game/fn_8017d67c.cpp:
+	.text       start:0x8017D67C end:0x8017D990
+
+game/fn_8017d990.cpp:
+	.text       start:0x8017D990 end:0x8017DA74
+
+game/fn_8017da74.cpp:
+	.text       start:0x8017DA74 end:0x8017DF58
+
 game/player_ground_mode.cpp:
 	.text       start:0x8017DF58 end:0x8017DFC0
+
+game/fn_8017dfc0.cpp:
+	.text       start:0x8017DFC0 end:0x8017E100
+
+game/fn_8017e100.cpp:
+	.text       start:0x8017E100 end:0x8017E210
+
+game/fn_8017e210.cpp:
+	.text       start:0x8017E210 end:0x8017E384
+
+game/fn_8017e384.cpp:
+	.text       start:0x8017E384 end:0x8017E50C
+
+game/fn_8017e50c.cpp:
+	.text       start:0x8017E50C end:0x8017E6E0
+
+game/fn_8017e6e0.cpp:
+	.text       start:0x8017E6E0 end:0x8017E854
+
+game/fn_8017e854.cpp:
+	.text       start:0x8017E854 end:0x8017E934
+
+game/fn_8017e934.cpp:
+	.text       start:0x8017E934 end:0x8017ED88
+
+game/fn_8017ed88.cpp:
+	.text       start:0x8017ED88 end:0x8017F180
+
+game/fn_8017f180.cpp:
+	.text       start:0x8017F180 end:0x8017F34C
+
+game/fn_8017f34c.cpp:
+	.text       start:0x8017F34C end:0x8017F78C
 
 game/player_attack_combo1.cpp:
 	.text       start:0x80180020 end:0x8018023C
