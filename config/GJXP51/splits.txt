@@ -139,8 +139,20 @@ game/platform_game_main_loop_suite.cpp:
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
 
+game/scene_level_management_suite.cpp:
+	.text       start:0x80044584 end:0x80052340
+
 game/level_fragments_suite.cpp:
 	.text       start:0x80052340 end:0x80052C50
+
+game/scene_particles_link_events_suite.cpp:
+	.text       start:0x80052C50 end:0x8006C578
+
+game/scene_materials_navigation_suite.cpp:
+	.text       start:0x8006C578 end:0x80080610
+
+game/scene_effects_swoosh_runtime_suite.cpp:
+	.text       start:0x80080610 end:0x800ABACC
 
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
