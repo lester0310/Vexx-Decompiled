@@ -705,6 +705,54 @@ game/player_dive_strike.cpp:
 game/player_attack_release.cpp:
 	.text       start:0x80182754 end:0x80182870
 
+game/player_portal_enter.cpp:
+	.text       start:0x80182870 end:0x80182988
+
+game/player_portal_teleport.cpp:
+	.text       start:0x80182988 end:0x8018338C
+
+game/player_portal_check.cpp:
+	.text       start:0x8018338C end:0x8018348C
+
+game/player_portal_cross.cpp:
+	.text       start:0x8018348C end:0x80183A28
+
+game/player_carry_pickup.cpp:
+	.text       start:0x80183A28 end:0x80183AE4
+
+game/player_carry_attach.cpp:
+	.text       start:0x80183AE4 end:0x80183BD8
+
+game/player_carry_hold.cpp:
+	.text       start:0x80183BD8 end:0x80183DDC
+
+game/player_carry_throw.cpp:
+	.text       start:0x80183DDC end:0x8018409C
+
+game/player_carry_drop.cpp:
+	.text       start:0x8018409C end:0x80184194
+
+game/player_carry_walk.cpp:
+	.text       start:0x80184194 end:0x80184420
+
+game/player_carry_throw_angle.cpp:
+	.text       start:0x80184420 end:0x8018455C
+
+game/player_carry_release.cpp:
+	.text       start:0x8018455C end:0x80184624
+
+game/player_carry_weight.cpp:
+	.text       start:0x80184624 end:0x801847CC
+
+game/player_carry_align.cpp:
+	.text       start:0x801847CC end:0x80184B88
+
+game/player_interact_push.cpp:
+	.text       start:0x80184B88 end:0x80184CA8
+
+game/player_interact_switch.cpp:
+	.text       start:0x80184CA8 end:0x80185E04
+
 game/player_jump_transitions.cpp:
 	.text       start:0x80193D54 end:0x80193F24
 
