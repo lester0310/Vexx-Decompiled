@@ -5763,6 +5763,9 @@ game/enemies_cyabuguard.cpp:
 game/enemies_cyabuguarddog.cpp:
 	.text       start:0x801CD790 end:0x801CE084
 
+game/enemies_ccreature_core.cpp:
+	.text       start:0x801CE084 end:0x801CF960
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
