@@ -537,6 +537,54 @@ game/allocator_debug_print.cpp:
 game/allocator_terminate.cpp:
 	.text       start:0x80159B84 end:0x80159BB4
 
+game/player_actor_query.cpp:
+	.text       start:0x80168304 end:0x801683AC
+
+game/player_target_search.cpp:
+	.text       start:0x801683AC end:0x80168524
+
+game/player_vtable_dispatch.cpp:
+	.text       start:0x80168524 end:0x8016859C
+
+game/player_cliff_detection.cpp:
+	.text       start:0x8016859C end:0x80168A24
+
+game/player_region_exit.cpp:
+	.text       start:0x80168A24 end:0x80168B1C
+
+game/player_cliff_shimmy.cpp:
+	.text       start:0x80168B1C end:0x80168DB8
+
+game/player_camera_check.cpp:
+	.text       start:0x80168DB8 end:0x80168E9C
+
+game/player_cliff_recovery.cpp:
+	.text       start:0x80168E9C end:0x801690A8
+
+game/player_ledge_grab.cpp:
+	.text       start:0x801690A8 end:0x80169B70
+
+game/player_cliff_climb_up.cpp:
+	.text       start:0x80169B70 end:0x80169CA0
+
+game/player_cliff_drop.cpp:
+	.text       start:0x80169CA0 end:0x80169F58
+
+game/player_cliff_turn.cpp:
+	.text       start:0x80169F58 end:0x8016A064
+
+game/player_cliff_jump.cpp:
+	.text       start:0x8016A064 end:0x8016A2E8
+
+game/player_ledge_hop.cpp:
+	.text       start:0x8016A2E8 end:0x8016A490
+
+game/player_cliff_reach.cpp:
+	.text       start:0x8016A490 end:0x8016A638
+
+game/player_cliff_swing.cpp:
+	.text       start:0x8016A638 end:0x8016A860
+
 game/player_air_scale.cpp:
 	.text       start:0x8016A860 end:0x8016AAAC
 
