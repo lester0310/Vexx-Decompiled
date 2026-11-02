@@ -6,7 +6,7 @@ extern "C" {
 }
 
 // 0x8000C498: VIDEO_UpdateTime
-void VIDEO_UpdateTime(void)
+extern "C" void fn_8000C498(void)
 {
     f64 currentTime = x_GetTime();
     f64 deltaTime = currentTime - s_LastFlipTime;

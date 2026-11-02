@@ -26,9 +26,13 @@ extern "C" bool fn_801213C0(const CollisionOctree::CFace* pFace,
                       pFace->m_Normal.Y * (pCast->m_Start.Y - v0->Y) +
                       pFace->m_Normal.Z * (pCast->m_Start.Z - v0->Z);
 
-    float distEnd = pFace->m_Normal.X * (pCast->m_End.X - v0->X) +
-                    pFace->m_Normal.Y * (pCast->m_End.Y - v0->Y) +
-                    pFace->m_Normal.Z * (pCast->m_End.Z - v0->Z);
+    float endX = pCast->m_Start.X + pCast->m_Movement.X;
+    float endY = pCast->m_Start.Y + pCast->m_Movement.Y;
+    float endZ = pCast->m_Start.Z + pCast->m_Movement.Z;
+
+    float distEnd = pFace->m_Normal.X * (endX - v0->X) +
+                    pFace->m_Normal.Y * (endY - v0->Y) +
+                    pFace->m_Normal.Z * (endZ - v0->Z);
 
     if (distStart > pCast->m_Radius && distEnd > pCast->m_Radius)
         return false;

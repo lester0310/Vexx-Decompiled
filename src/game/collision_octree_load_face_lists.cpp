@@ -27,11 +27,12 @@ extern "C" void fn_8011E6D8(FaceListState* self, void* iff)
 {
     FaceListInit init;
     register int faceCount __asm__("r8") = self->faceCount;
-    register int c __asm__("r11") = 0;
-    __asm__ volatile("" : "+r"(faceCount) : "r"(c));
+    __asm__("" : "+r"(faceCount));
     const bool smallIndices = faceCount <= 65535;
     register int a __asm__("r9") = 0;
+    register int c __asm__("r11") = 0;
     register int b __asm__("r10") = 0;
+    __asm__("" : "+r"(c) : "r"(faceCount));
     __asm__("" : "+r"(a), "+r"(b) : "r"(smallIndices));
     init.first = a;
     init.second = b;

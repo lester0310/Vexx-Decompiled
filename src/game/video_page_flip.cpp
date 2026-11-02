@@ -6,7 +6,6 @@ extern "C" {
     void VISetNextFrameBuffer(void*);
     void VIFlush(void);
     void VIWaitForRetrace(void);
-    void VIDEO_UpdateTime(void);
     void GXInvalidateVtxCache(void);
     void GXInvalidateTexAll(void);
 }
@@ -18,7 +17,7 @@ static void VIDEO_PreRender(void)
 }
 
 // 0x8000C5B8: VIDEO_PageFlip
-void VIDEO_PageFlip(xbool bClearScreen)
+extern "C" void fn_8000C5B8(xbool bClearScreen)
 {
     GXDrawDone();
 

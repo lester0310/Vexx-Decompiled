@@ -63,9 +63,13 @@ struct VideoFrameTiming
 extern VideoFrameTiming s_FrameTiming __asm__("lbl_802E6508");
 
 // The first three routines remain target assembly in this initial leaf pass.
-err VIDEO_InitModule(void) __asm__("fn_8000C14C");
-void VIDEO_UpdateTime(void) __asm__("fn_8000C498");
-void VIDEO_PageFlip(xbool bClearScreen) __asm__("fn_8000C5B8");
+err fn_8000C14C(void);
+void fn_8000C498(void);
+void fn_8000C5B8(xbool bClearScreen);
+
+inline err VIDEO_InitModule(void) { return fn_8000C14C(); }
+inline void VIDEO_UpdateTime(void) { fn_8000C498(); }
+inline void VIDEO_PageFlip(xbool bClearScreen) { fn_8000C5B8(bClearScreen); }
 
 // Recovered names are provisional except the existing alpha-blend symbol.
 void ENG_SetFPS(int mode, int param); // 52 B

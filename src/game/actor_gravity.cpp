@@ -1,7 +1,6 @@
 #include "game/actor_internal.hpp"
 
 extern "C" {
-void* __nw__19CGameClassAllocatorUi(unsigned int size);
 void __ct__13CBasicPhysicsFv(void* self);
 }
 
@@ -12,7 +11,7 @@ void CActor::SetGravityEffect(float gravity)
     {
         if (gravity != 1.0f)
         {
-            void* mem = __nw__19CGameClassAllocatorUi(0x40);
+            void* mem = allocGameClass(0x40);
             if (mem != 0)
             {
                 __ct__13CBasicPhysicsFv(mem);

@@ -3,21 +3,8 @@
 class CLevel;
 class CActor;
 
-namespace Intersection {
-    class CBox;
-}
-
-template <class T>
-class CQuickVector;
-
 extern "C" {
-void ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi(
-    const CLevel* pLevel,
-    void* pOutActors,
-    const void* pBox,
-    int mask
-);
-float x_sqrt__Ff(float);
+void fn_80050E60(const void* pLevel, void* pOutActors, const void* pBox, int mask);
 }
 
 class CCollisionSubspace
@@ -31,12 +18,7 @@ public:
 
 void CCollisionSubspace::SetActors(const CLevel& level, int mask)
 {
-    ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi(
-        &level,
-        &m_Actors,
-        this,
-        mask
-    );
+    fn_80050E60(&level, &m_Actors, this, mask);
 }
 
 extern "C" bool fn_80122884(void* self, const vector3* pt)

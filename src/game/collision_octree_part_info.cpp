@@ -27,6 +27,6 @@ public:
  */
 bool CCollisionPart::CPartInfo::ParseProperty(CTextFileParser& parser)
 {
-    (void)parser;
+    (void)&parser;
     return true;
 }

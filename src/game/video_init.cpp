@@ -26,7 +26,7 @@ extern "C" {
 }
 
 // 0x8000C14C: VIDEO_InitModule
-err VIDEO_InitModule(void)
+extern "C" err fn_8000C14C(void)
 {
     VIInit();
 

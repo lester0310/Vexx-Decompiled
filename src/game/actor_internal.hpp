@@ -1,7 +1,12 @@
 #ifndef GAME_ACTOR_INTERNAL_HPP
-#define GAME_LEVEL_INTERNAL_HPP
+#define GAME_ACTOR_INTERNAL_HPP
 
 #include "game/view.hpp"
+
+extern "C" {
+void* allocGameClass(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
+void  freeGameClass(void* p) __asm__("__dl__19CGameClassAllocatorPv");
+}
 
 class CActor
 {

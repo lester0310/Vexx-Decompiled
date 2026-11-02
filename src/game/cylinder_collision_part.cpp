@@ -2,7 +2,6 @@
 
 extern "C" {
 void __ct__14CCollisionPartFQ214CCollisionPart8KindType(void* self, int kind);
-float x_sqrt__Ff(float);
 extern void* lbl_802B1098;
 }
 
@@ -38,7 +37,7 @@ extern "C" void fn_80122A24(CCylinderCollisionPart* self)
 
     float halfH = self->m_Dimensions[1] * 0.5f;
     float halfR = maxDim * 0.5f;
-    self->m_Radius = x_sqrt__Ff(halfH * halfH + halfR * halfR);
+    self->m_Radius = x_sqrt(halfH * halfH + halfR * halfR);
 }
 
 extern "C" void fn_80122A90()

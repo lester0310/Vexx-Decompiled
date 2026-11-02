@@ -3,7 +3,7 @@
 class CCollisionPart;
 
 extern "C" {
-void* __nw__19CGameClassAllocatorUi(unsigned int size);
+void* allocGameClass(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
 void __ct__20CSphereCollisionPartFv(void* self);
 void __ct__17CBoxCollisionPartFv(void* self);
 }
@@ -34,7 +34,7 @@ CCollisionPart* CCollisionPart::CPartInfo::New() const
     {
     case 1: // Sphere
     {
-        void* mem = __nw__19CGameClassAllocatorUi(0x48);
+        void* mem = allocGameClass(0x48);
         if (mem != 0)
         {
             __ct__20CSphereCollisionPartFv(mem);
@@ -44,7 +44,7 @@ CCollisionPart* CCollisionPart::CPartInfo::New() const
     }
     case 2: // Box
     {
-        void* mem = __nw__19CGameClassAllocatorUi(0x44);
+        void* mem = allocGameClass(0x44);
         if (mem != 0)
         {
             __ct__17CBoxCollisionPartFv(mem);
