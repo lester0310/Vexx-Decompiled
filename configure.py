@@ -557,6 +557,7 @@ config.libs = [
             Object(Matching, "game/x_strcat.cpp"),
             Object(Matching, "game/x_strcompare.cpp"),
             Object(Matching, "game/x_strstr.cpp"),
+            Object(NonMatching, "game/audio_driver_spu_hal_suite.cpp"),
             Object(Matching, "game/allocator_factory.cpp"),
             Object(Matching, "game/allocator_end.cpp"),
             Object(Matching, "game/allocator_access.cpp"),

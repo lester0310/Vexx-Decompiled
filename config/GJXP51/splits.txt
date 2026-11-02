@@ -420,6 +420,9 @@ game/AudioInstance.cpp:
 	.data       start:0x802A4A20 end:0x802A678C
 	.bss        start:0x8030B3DC end:0x8030B400
 
+game/audio_driver_spu_hal_suite.cpp:
+	.text       start:0x8014358C end:0x80159658
+
 game/allocator_factory.cpp:
 	.text       start:0x80159658 end:0x80159718
 
