@@ -4512,6 +4512,54 @@ game/fn_801ac4d0.cpp:
 game/fn_801ac580.cpp:
 	.text       start:0x801AC580 end:0x801AC5A0
 
+game/fn_801ac5a0.cpp:
+	.text       start:0x801AC5A0 end:0x801AC620
+
+game/fn_801ac620.cpp:
+	.text       start:0x801AC620 end:0x801AC65C
+
+game/cjinxedcamera_addfollowadditionalmovement.cpp:
+	.text       start:0x801AC65C end:0x801AC6D0
+
+game/fn_801ac6d0.cpp:
+	.text       start:0x801AC6D0 end:0x801AC720
+
+game/fn_801ac720.cpp:
+	.text       start:0x801AC720 end:0x801AC764
+
+game/fn_801ac764.cpp:
+	.text       start:0x801AC764 end:0x801AC7C4
+
+game/fn_801ac7c4.cpp:
+	.text       start:0x801AC7C4 end:0x801AC824
+
+game/fn_801ac824.cpp:
+	.text       start:0x801AC824 end:0x801AC874
+
+game/fn_801ac874.cpp:
+	.text       start:0x801AC874 end:0x801AC90C
+
+game/fn_801ac90c.cpp:
+	.text       start:0x801AC90C end:0x801AC96C
+
+game/fn_801ac96c.cpp:
+	.text       start:0x801AC96C end:0x801AC9C0
+
+game/cjinxedcamera_handleimpendingportalcrossing.cpp:
+	.text       start:0x801AC9C0 end:0x801ACA04
+
+game/fn_801aca04.cpp:
+	.text       start:0x801ACA04 end:0x801ACA28
+
+game/fn_801aca28.cpp:
+	.text       start:0x801ACA28 end:0x801ACA4C
+
+game/fn_801aca4c.cpp:
+	.text       start:0x801ACA4C end:0x801ACA94
+
+game/fn_801aca94.cpp:
+	.text       start:0x801ACA94 end:0x801ACAF8
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
