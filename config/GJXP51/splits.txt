@@ -1614,6 +1614,54 @@ game/fn_80179ca8.cpp:
 game/fn_8017a108.cpp:
 	.text       start:0x8017A108 end:0x8017A2EC
 
+game/fn_8017a2ec.cpp:
+	.text       start:0x8017A2EC end:0x8017A3E4
+
+game/fn_8017a3e4.cpp:
+	.text       start:0x8017A3E4 end:0x8017A524
+
+game/fn_8017a524.cpp:
+	.text       start:0x8017A524 end:0x8017A784
+
+game/fn_8017a784.cpp:
+	.text       start:0x8017A784 end:0x8017A820
+
+game/fn_8017a820.cpp:
+	.text       start:0x8017A820 end:0x8017A918
+
+game/fn_8017a918.cpp:
+	.text       start:0x8017A918 end:0x8017AC60
+
+game/fn_8017ac60.cpp:
+	.text       start:0x8017AC60 end:0x8017AD40
+
+game/fn_8017ad40.cpp:
+	.text       start:0x8017AD40 end:0x8017AEC8
+
+game/checkforgroundjustbelowfeet_13cplayerobjectfr10ccollision.cpp:
+	.text       start:0x8017AEC8 end:0x8017B454
+
+game/wallinfrontofplayer_13cplayerobjectcfrc10ccollision.cpp:
+	.text       start:0x8017B454 end:0x8017B5B4
+
+game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp:
+	.text       start:0x8017B5B4 end:0x8017C138
+
+game/calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf.cpp:
+	.text       start:0x8017C138 end:0x8017C5CC
+
+game/fn_8017c5cc.cpp:
+	.text       start:0x8017C5CC end:0x8017C76C
+
+game/fn_8017c76c.cpp:
+	.text       start:0x8017C76C end:0x8017C96C
+
+game/fn_8017c96c.cpp:
+	.text       start:0x8017C96C end:0x8017CC58
+
+game/fn_8017cc58.cpp:
+	.text       start:0x8017CC58 end:0x8017D100
+
 game/player_ground_mode.cpp:
 	.text       start:0x8017DF58 end:0x8017DFC0
 
