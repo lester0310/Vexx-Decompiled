@@ -5520,6 +5520,54 @@ game/fn_801b8bb4.cpp:
 game/fn_801b8fd4.cpp:
 	.text       start:0x801B8FD4 end:0x801B99A4
 
+game/fn_801b99a4.cpp:
+	.text       start:0x801B99A4 end:0x801B9D48
+
+game/bosses_cmonsteryabu.cpp:
+	.text       start:0x801B9D48 end:0x801B9E0C
+
+game/fn_801b9e0c.cpp:
+	.text       start:0x801B9E0C end:0x801BA230
+
+game/fn_801ba230.cpp:
+	.text       start:0x801BA230 end:0x801BA304
+
+game/fn_801ba304.cpp:
+	.text       start:0x801BA304 end:0x801BA418
+
+game/fn_801ba418.cpp:
+	.text       start:0x801BA418 end:0x801BA544
+
+game/fn_801ba544.cpp:
+	.text       start:0x801BA544 end:0x801BA744
+
+game/fn_801ba744.cpp:
+	.text       start:0x801BA744 end:0x801BA86C
+
+game/fn_801ba86c.cpp:
+	.text       start:0x801BA86C end:0x801BA9F4
+
+game/fn_801ba9f4.cpp:
+	.text       start:0x801BA9F4 end:0x801BAC3C
+
+game/fn_801bac3c.cpp:
+	.text       start:0x801BAC3C end:0x801BAE68
+
+game/fn_801bae68.cpp:
+	.text       start:0x801BAE68 end:0x801BB0E4
+
+game/fn_801bb0e4.cpp:
+	.text       start:0x801BB0E4 end:0x801BB498
+
+game/fn_801bb498.cpp:
+	.text       start:0x801BB498 end:0x801BB820
+
+game/fn_801bb820.cpp:
+	.text       start:0x801BB820 end:0x801BB990
+
+game/fn_801bb990.cpp:
+	.text       start:0x801BB990 end:0x801BC018
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
