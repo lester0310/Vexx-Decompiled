@@ -32,6 +32,21 @@ Supported versions:
 
 - `GJXP51` (EU)
 
+Project Methodology: Two-Phase Decompilation Strategy
+=====================================================
+
+To maximize research velocity and structural comprehension of the Acclaim Studios Austin *Quagmire* engine while guaranteeing 100% build integrity:
+
+1. **Phase 1: High-Velocity C++ Codebase Recovery (Current Phase)**
+   - Rapidly reconstruct compiling, clean, idiomatic C++ source units (`Object(NonMatching, ...)`) across core engine and gameplay subsystems.
+   - Prioritizes architectural study, data structure recovery, control flow analysis, and native Linux simulation/unit testing.
+   - Build Invariant: The GameCube retail DOL hash (`8b48e23a123a4a5509f5ee924bda11bfc780b76e: OK`) is preserved at all times via automated slice fallbacks.
+   - Zero Inline Assembly: All code is standard C++ compiled by SN Systems ProDG (GCC 2.95.3) without inline machine instructions.
+
+2. **Phase 2: Final Polish & 1:1 Byte Parity**
+   - With working C++ modules established and validated against the native suite, individual functions are fine-tuned for compiler scheduling, register allocation, and promoted to `Object(Matching, ...)`.
+
+
 Dependencies
 ============
 

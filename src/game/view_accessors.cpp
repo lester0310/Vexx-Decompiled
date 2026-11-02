@@ -1,14 +1,5 @@
 #include "game/view.hpp"
 
-#ifdef TARGET_GC
-extern float x_tan(float);
-extern float x_atan(float);
-#else
-#include <cmath>
-static float x_tan(float value) { return std::tan(value); }
-static float x_atan(float value) { return std::atan(value); }
-#endif
-
 
 void view::GetViewport(s32& left, s32& top, s32& right, s32& bottom) const
 {

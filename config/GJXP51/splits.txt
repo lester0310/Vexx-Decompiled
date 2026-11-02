@@ -36,6 +36,36 @@ game/view_core.cpp:
 game/view_convert_point.cpp:
 	.text       start:0x8000E7FC end:0x8000EAD0
 
+game/view_rotations.cpp:
+	.text       start:0x8000EAD0 end:0x8000F4F8
+
+game/view_matrix.cpp:
+	.text       start:0x8000F4F8 end:0x8000F944
+
+game/view_projection.cpp:
+	.text       start:0x8000F944 end:0x8000FAF0
+
+game/view_planes.cpp:
+	.text       start:0x8000FAF0 end:0x80010060
+
+game/view_ray.cpp:
+	.text       start:0x80010060 end:0x8001020C
+
+game/view_edges.cpp:
+	.text       start:0x8001020C end:0x80010508
+
+game/view_culling.cpp:
+	.text       start:0x80010508 end:0x800106A0
+
+game/view_poly_culling.cpp:
+	.text       start:0x800106A0 end:0x80010FAC
+
+game/view_bbox_culling.cpp:
+	.text       start:0x80010FAC end:0x80011350
+
+game/view_lookat.cpp:
+	.text       start:0x80011350 end:0x800116B4
+
 game/view.cpp:
 	.text       start:0x800116B4 end:0x800118B0
 

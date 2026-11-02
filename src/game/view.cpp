@@ -73,7 +73,7 @@ void view::PointToScreen(system System, const vector3& P, vector3& ScreenP)
     vector3 V;
 
     ConvertPoint(V_CAMERA, V, System, P);
-    GetProjection(this, PXC0, PXC1, PYC0, PYC1);
+    ::GetProjection(this, PXC0, PXC1, PYC0, PYC1);
 
     if (V.Z >= lbl_80258AEC)
     {

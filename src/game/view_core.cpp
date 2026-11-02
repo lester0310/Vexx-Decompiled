@@ -5,12 +5,8 @@
 #ifndef TARGET_GC
 #include <cmath>
 #include <cstring>
-static inline float x_1oversqrt(float v) { return 1.0f / std::sqrt(v); }
-static inline float x_sqrt(float v) { return std::sqrt(v); }
 static inline float x_abs(float v) { return std::fabs(v); }
 #else
-extern float x_1oversqrt(float);
-extern float x_sqrt(float);
 static inline float x_abs(float v) { return v < 0.0f ? -v : v; }
 #endif
 
