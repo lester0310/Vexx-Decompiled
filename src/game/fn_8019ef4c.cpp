@@ -1,0 +1,11 @@
+// Vexx (GJXP51) - Span Area 1: fn_8019ef4c
+// Address: 0x8019EF4C - 0x8019EF50 (size 0x4)
+// Symbol: fn_8019EF4C (fn_8019EF4C)
+
+
+
+extern "C" {
+void fn_8019EF4C() {
+    // Subsystem routine
+}
+}
