@@ -2292,6 +2292,54 @@ game/fn_80195318.cpp:
 game/fn_8019531c.cpp:
 	.text       start:0x8019531C end:0x8019534C
 
+game/fn_8019534c.cpp:
+	.text       start:0x8019534C end:0x8019537C
+
+game/fn_8019537c.cpp:
+	.text       start:0x8019537C end:0x801953AC
+
+game/fn_801953ac.cpp:
+	.text       start:0x801953AC end:0x801953DC
+
+game/cplayerobject_jumpcarryingactorsetup.cpp:
+	.text       start:0x801953DC end:0x80195428
+
+game/fn_80195428.cpp:
+	.text       start:0x80195428 end:0x80195498
+
+game/fn_80195498.cpp:
+	.text       start:0x80195498 end:0x8019549C
+
+game/fn_8019549c.cpp:
+	.text       start:0x8019549C end:0x8019550C
+
+game/fn_8019550c.cpp:
+	.text       start:0x8019550C end:0x80195510
+
+game/fn_80195510.cpp:
+	.text       start:0x80195510 end:0x80195514
+
+game/fn_80195514.cpp:
+	.text       start:0x80195514 end:0x801955C8
+
+game/fn_801955c8.cpp:
+	.text       start:0x801955C8 end:0x80195664
+
+game/fn_80195664.cpp:
+	.text       start:0x80195664 end:0x80195694
+
+game/fn_80195694.cpp:
+	.text       start:0x80195694 end:0x801956DC
+
+game/fn_801956dc.cpp:
+	.text       start:0x801956DC end:0x801956E0
+
+game/fn_801956e0.cpp:
+	.text       start:0x801956E0 end:0x801956E4
+
+game/fn_801956e4.cpp:
+	.text       start:0x801956E4 end:0x801956E8
+
 game/player_swim_force.cpp:
 	.text       start:0x80196C08 end:0x80196C74
 

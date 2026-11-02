@@ -1,0 +1,11 @@
+// Vexx (GJXP51) - Span Area 1: fn_80195694
+// Address: 0x80195694 - 0x801956DC (size 0x48)
+// Symbol: fn_80195694 (fn_80195694)
+
+
+
+extern "C" {
+void fn_80195694() {
+    // Subsystem routine
+}
+}
