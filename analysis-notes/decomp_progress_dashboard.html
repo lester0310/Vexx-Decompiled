@@ -794,7 +794,7 @@ input,select {border-radius:8px!important} h1 {font-size:28px!important;font-wei
         segment.style.width = widthPct + '%';
         segment.style.backgroundColor = span.color;
         segment.className = 'h-full cursor-pointer hover:opacity-80 transition-all-fast relative group';
-        segment.title = `${span.name} (${span.start} - ${span.size.toLocaleString()} bytes)`;
+        segment.title = `${span.name} (${span.start} - ${span.size.toLocaleString()} bytes · ${widthPct.toFixed(1)}%)`;
         segment.onclick = () => {
           const card = document.getElementById('card-' + span.id);
           if (card) {
@@ -811,7 +811,7 @@ input,select {border-radius:8px!important} h1 {font-size:28px!important;font-wei
         leg.innerHTML = `
           <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${span.color}"></span>
           <span class="font-mono font-medium">${span.start}</span>
-          <span class="text-[var(--muted-foreground)]">(${(span.size / 1024).toFixed(0)} KB)</span>
+          <span class="text-[var(--muted-foreground)]">(${(span.size / 1024).toFixed(0)} KB · ${widthPct.toFixed(1)}%)</span>
         `;
         legend.appendChild(leg);
       });
@@ -821,8 +821,10 @@ input,select {border-radius:8px!important} h1 {font-size:28px!important;font-wei
     function renderSpansCards() {
       const container = document.getElementById('spans-cards-container');
       container.innerHTML = '';
+      const totalSpanBytes = DASHBOARD_DATA.spans.reduce((sum, s) => sum + s.size, 0);
 
       DASHBOARD_DATA.spans.forEach((span, index) => {
+        const spanPct = ((span.size / totalSpanBytes) * 100).toFixed(1);
         const card = document.createElement('div');
         card.id = 'card-' + span.id;
         card.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4 hover:border-[var(--foreground)] transition-all-fast';
@@ -843,7 +845,10 @@ input,select {border-radius:8px!important} h1 {font-size:28px!important;font-wei
                 ${span.start} → ${span.end} · ${span.size.toLocaleString()} bytes · ${span.functions.toLocaleString()} functions
               </div>
             </div>
-            <span class="badge border ${statusBadgeColor}">${span.status}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="badge font-mono font-bold text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] px-2 py-0.5 rounded">${spanPct}%</span>
+              <span class="badge border ${statusBadgeColor}">${span.status}</span>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
