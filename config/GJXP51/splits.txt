@@ -3168,6 +3168,54 @@ game/fn_8019d450.cpp:
 game/fn_8019d5dc.cpp:
 	.text       start:0x8019D5DC end:0x8019D7F4
 
+game/fn_8019d7f4.cpp:
+	.text       start:0x8019D7F4 end:0x8019D8D8
+
+game/fn_8019d8d8.cpp:
+	.text       start:0x8019D8D8 end:0x8019DA14
+
+game/fn_8019da14.cpp:
+	.text       start:0x8019DA14 end:0x8019DE8C
+
+game/fn_8019de8c.cpp:
+	.text       start:0x8019DE8C end:0x8019DFF0
+
+game/fn_8019dff0.cpp:
+	.text       start:0x8019DFF0 end:0x8019E1FC
+
+game/fn_8019e1fc.cpp:
+	.text       start:0x8019E1FC end:0x8019E2FC
+
+game/fn_8019e2fc.cpp:
+	.text       start:0x8019E2FC end:0x8019E5BC
+
+game/fn_8019e5bc.cpp:
+	.text       start:0x8019E5BC end:0x8019E710
+
+game/fn_8019e710.cpp:
+	.text       start:0x8019E710 end:0x8019E738
+
+game/fn_8019e738.cpp:
+	.text       start:0x8019E738 end:0x8019E768
+
+game/fn_8019e768.cpp:
+	.text       start:0x8019E768 end:0x8019E804
+
+game/fn_8019e804.cpp:
+	.text       start:0x8019E804 end:0x8019E86C
+
+game/fn_8019e86c.cpp:
+	.text       start:0x8019E86C end:0x8019E930
+
+game/fn_8019e930.cpp:
+	.text       start:0x8019E930 end:0x8019E950
+
+game/fn_8019e950.cpp:
+	.text       start:0x8019E950 end:0x8019E974
+
+game/fn_8019e974.cpp:
+	.text       start:0x8019E974 end:0x8019E9F4
+
 game/minigame_ring_spawn.cpp:
 	.text       start:0x801A04C4 end:0x801A0528
 
