@@ -5760,6 +5760,9 @@ game/enemies_mascot_player_climb.cpp:
 game/enemies_minigame_ai_camera.cpp:
 	.text       start:0x801F06C4 end:0x801F4698
 
+game/enemies_world_combat_tail.cpp:
+	.text       start:0x801F4698 end:0x80207978
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
