@@ -2234,6 +2234,7 @@ config.libs = [
         Object(NonMatching, "game/enemies_cshadowminion.cpp"),
         Object(NonMatching, "game/enemies_cshark.cpp"),
         Object(NonMatching, "game/enemies_csliph.cpp"),
+        Object(NonMatching, "game/enemies_csnuffle.cpp"),
             Object(Matching, "game/bucket_page.cpp"),
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),

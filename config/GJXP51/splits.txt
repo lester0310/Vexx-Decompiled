@@ -5772,6 +5772,9 @@ game/enemies_cshark.cpp:
 game/enemies_csliph.cpp:
 	.text       start:0x801C0B5C end:0x801C3378
 
+game/enemies_csnuffle.cpp:
+	.text       start:0x801C3378 end:0x801C63F4
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
