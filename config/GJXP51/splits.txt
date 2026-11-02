@@ -13,7 +13,13 @@ game/GC_MemoryUnit.cpp:
 	.text       start:0x80009F5C end:0x8000ACD4
 
 game/GC_DVD.cpp:
-	.text       start:0x8000B318 end:0x8000C14C
+	.text       start:0x8000B318 end:0x8000C044
+
+game/GC_DVD_tail.cpp:
+	.text       start:0x8000C044 end:0x8000C14C
+
+game/GC_Video.cpp:
+	.text       start:0x8000C860 end:0x8000CAA4
 
 game/VRAM_GetRenderTargetSuggestedHeight.cpp:
 	.text       start:0x8000D37C end:0x8000D384
@@ -25,9 +31,13 @@ game/INPUTQ.cpp:
 
 game/view_core.cpp:
 	.text       start:0x8000E384 end:0x8000E7FC
+	.rodata     start:0x80258990 end:0x80258998
 
 game/view.cpp:
 	.text       start:0x80011718 end:0x80011724
+
+game/view_accessors.cpp:
+	.text       start:0x800118B0 end:0x80011900
 
 game/x_string_reserve.cpp:
 	.text       start:0x80014EA8 end:0x80015058
@@ -94,6 +104,9 @@ game/collision_octree_leaf.cpp:
 game/collision_octree_touches_ray.cpp:
 	.text       start:0x8011E05C end:0x8011E4E4
 	.rodata     start:0x8026DF50 end:0x8026DF58
+
+game/collision_octree_load_faces.cpp:
+	.text       start:0x8011E4E4 end:0x8011E6D8
 
 game/collision_octree_query.cpp:
 	.text       start:0x8011F680 end:0x80120284

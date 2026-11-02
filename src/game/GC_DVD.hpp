@@ -1,6 +1,9 @@
 #ifndef GAME_GC_DVD_HPP
 #define GAME_GC_DVD_HPP
 
+#include "game/actor_list.hpp"
+#include "game/x_string_lifecycle.hpp"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -8,49 +11,27 @@ typedef unsigned char byte;
 typedef int xbool;
 typedef int err;
 
-#define READ_CACHE_SIZE         (1024 * 64)
-#define ASYNC_BUF_SIZE          (1024 * 64)
-
-#define READ_PRIORITY_SYNC      2
-#define READ_PRIORITY_ASYNC     3
-
-#define MAX_GC_FILES            8
-#define MAX_ASYNC_READ_TASKS    12
-#define INVALID_TASK_ID         (-99)
-
-#define X_STATUS_NOTFOUND       (-1)
-#define X_STATUS_PENDING        0
-#define X_STATUS_COMPLETE       1
-#define X_PRIORITY_LOW          0
-
-#define DVD_STATE_FATAL_ERROR   (-1)
-#define DVD_STATE_END           0
-#define DVD_STATE_BUSY          1
-#define DVD_STATE_WAITING       2
-#define DVD_STATE_COVER_CLOSED  3
-#define DVD_STATE_NO_DISK       4
-#define DVD_STATE_COVER_OPEN    5
-#define DVD_STATE_WRONG_DISK    6
-#define DVD_STATE_MOTOR_STOPPED 7
-#define DVD_STATE_PAUSING       8
-#define DVD_STATE_IGNORED       9
-#define DVD_STATE_CANCELED      10
-#define DVD_STATE_RETRY         11
-
-#define ERR_SUCCESS             0
+#define ERR_SUCCESS 0
 
 typedef void (*GC_DVD_MsgFunc)(s32 Message);
-typedef void (*QSyncReadCallback)(void);
+typedef void (*QSyncReadCallback)(s32 status);
+typedef void (*AsyncLoadCallback)(const void *pData, u32 length, void *pUserData);
 
 enum eGC_DVD_Messages
 {
-    GC_DVD_MSG_NODISK,
-    GC_DVD_MSG_COVEROPEN,
-    GC_DVD_MSG_WRONGDISK,
-    GC_DVD_MSG_RETRYERROR,
-    GC_DVD_MSG_FATALERROR,
-    GC_DVD_MSG_DONE,
-    GC_DVD_MSG_COUNT,
+    GC_DVD_MSG_NONE         = 0,
+    GC_DVD_MSG_BUSY         = 1,
+    GC_DVD_MSG_WAITING      = 2,
+    GC_DVD_MSG_READY        = 3,
+    GC_DVD_MSG_FATALERROR   = 4,
+    GC_DVD_MSG_NODISK       = 5,
+    GC_DVD_MSG_COVEROPEN    = 6,
+    GC_DVD_MSG_WRONGDISK    = 7,
+    GC_DVD_MSG_RETRYERROR   = 8,
+    GC_DVD_MSG_PAUSING      = 9,
+    GC_DVD_MSG_IGNORED      = 10,
+    GC_DVD_MSG_CANCELED     = 11,
+    GC_DVD_MSG_COUNT        = 12
 };
 
 struct DVDCommandBlock;
@@ -83,65 +64,202 @@ struct DVDFileInfo
     DVDCallback callback;
 };
 
-struct X_FILE;
+template <class T> inline void DVDDelete(T *p) { if (p) delete p; }
 
-struct GC_FILE
-{
-    DVDFileInfo m_FileInfo;
-    xbool       m_bOpen;
-    u32         m_Filepos;
-    u32         m_Filesize;
-
-    void Reset(void);
-};
-
-struct GC_AsyncTask
-{
-    X_FILE*         m_pFile;
-    s32             m_TaskID;
-    void*           m_pUserBuffer;
-    u32             m_FileOffset;
-    u32             m_SlackAmount;
-    u32             m_BytesToRead;
-    u32             m_TotalBytesRead;
-    s32             m_Status;
-    s32             m_Priority;
-    GC_AsyncTask*   m_pNext;
-
-    xbool IsValid(void);
-    void  Reset(void);
-};
-
-class GC_AsyncTaskList
-{
+namespace x_std {
+template <class T>
+class owner_ptr {
 public:
-    void          Reset(void);
-    xbool         Add(const GC_AsyncTask& NewNode);
-    xbool         Remove(s32 TaskID);
-    GC_AsyncTask* Find(s32 TaskID);
-    GC_AsyncTask* GetHead(void);
-
-protected:
-    GC_AsyncTask*  m_pListStart;
-    GC_AsyncTask   m_pNodes[MAX_ASYNC_READ_TASKS];
+    mutable T *ptr;
+    owner_ptr() : ptr(0) {}
+    owner_ptr(T *p) : ptr(p) {}
+    owner_ptr(const owner_ptr &other) : ptr(other.release()) {}
+    ~owner_ptr() { DVDDelete(ptr); }
+    T *release() const { T *value = ptr; ptr = 0; return value; }
+    owner_ptr &operator=(const owner_ptr &other) {
+        T *value = other.release();
+        if (ptr != value) DVDDelete(ptr);
+        ptr = value;
+        return *this;
+    }
+    T *get() const { return ptr; }
+    T *operator->() const { return ptr; }
+    operator T*() const { return ptr; }
 };
+}
 
-struct GC_ReadCache
+extern "C" xbool DVDClose(DVDFileInfo *pFileInfo);
+
+// Concrete GameCube buffered file descriptor (72 bytes / 0x48)
+struct CBufferedFile
 {
-    GC_FILE*    m_pFile;
-    u32         m_Start;
-    u32         m_End;
-    byte*       m_CacheBuffer;
+    u32         m_Filepos;   // 0x00
+    u32         m_Filesize;  // 0x04
+    DVDFileInfo m_FileInfo;  // 0x08 - 0x43 (size 0x3C = 60 bytes)
+    u32         m_bEOF;      // 0x44 (size 4 bytes)
 
-    void Reset(void);
+    #ifdef TARGET_GC
+    static void *operator new(unsigned int) __asm__("__nw__FUi");
+#else
+    static void *operator new(size_t) __asm__("__nw__FUi");
+#endif
+    CBufferedFile(const DVDFileInfo &info, u32 length)
+        : m_Filepos(0), m_Filesize(length), m_FileInfo(info), m_bEOF(0) {}
+    ~CBufferedFile() { DVDClose(&m_FileInfo); }
 };
 
 extern "C" {
-err  DVD_InitModule(void);
-void DVD_KillModule(void);
-void GC_SetMessageFunction(GC_DVD_MsgFunc MsgFunc);
-void GC_CheckDriveStatus(void);
-void GCDVD_SetReadCallback(QSyncReadCallback CallbackFunc);
+extern char *m_EmptyData__Q25x_std6string;
+void Delete__Q25x_std6stringFv(void *object);
+void *__ct__Q25x_std6stringFRCQ25x_std6string(void *object, const void *source);
+void *__ct__Q25x_std6stringFPCc(void *object, const char *source);
+void *__as__Q25x_std6stringFRCQ25x_std6string(void *object, const void *source);
+void x_to_upper__Q25x_std6stringFv(void *object);
+}
+
+namespace x_std {
+class string {
+public:
+    char *m_data;
+    string() : m_data(m_EmptyData__Q25x_std6string) {}
+    string(const char *s) { __ct__Q25x_std6stringFPCc(this, s); }
+    string(const string &other) { __ct__Q25x_std6stringFRCQ25x_std6string(this, &other); }
+    ~string() {
+        if (m_data != m_EmptyData__Q25x_std6string) {
+            Delete__Q25x_std6stringFv(this);
+        }
+    }
+    string &operator=(const string &other) {
+        __as__Q25x_std6stringFRCQ25x_std6string(this, &other);
+        return *this;
+    }
+    void x_to_upper() { x_to_upper__Q25x_std6stringFv(this); }
+    u32 size() const { return *(u32 *)(m_data - 8); }
+    char &operator[](u32 i) { return m_data[i]; }
+    const char &operator[](u32 i) const { return m_data[i]; }
+    const char *c_str() const { return m_data; }
+};
+string operator+(const char *lhs, const string &rhs);
+}
+
+// Asynchronous file streaming request (20 bytes / 0x14)
+struct CAsyncRequest
+{
+    x_std::string     m_Filename;     // 0x00
+    AsyncLoadCallback m_Callback;     // 0x04
+    void*             m_UserData;     // 0x08
+    s32               m_Offset;       // 0x0C
+    s32               m_Bytes;        // 0x10
+
+    CAsyncRequest() {}
+    CAsyncRequest(const x_std::string &fn, AsyncLoadCallback cb, void *ud, s32 off, s32 bytes)
+        : m_Filename(fn), m_Callback(cb), m_UserData(ud), m_Offset(off), m_Bytes(bytes) {}
+};
+
+// DVD-specific list ABI declarations. The existing actor specialization is
+// independent. Each iterator is the single node pointer returned via hidden r3.
+namespace x_std {
+template <> class list<owner_ptr<CBufferedFile>, allocator<owner_ptr<CBufferedFile> > > : public CGameClassAllocator {
+    struct link { link *next; link *previous; };
+public:
+    struct iterator { void *position; };
+    list(const allocator<owner_ptr<CBufferedFile> > &) __asm__("fn_80221168");
+    ~list();
+    void push_back(const owner_ptr<CBufferedFile> &) __asm__("fn_80220E64");
+    iterator rbegin() __asm__("fn_80220EFC");
+    iterator begin() __asm__("fn_802212A4");
+    iterator end() const __asm__("fn_802212B4");
+    iterator erase(iterator) __asm__("fn_802212C0");
+private:
+    allocator<owner_ptr<CBufferedFile> > allocator_0;
+    struct root_storage { allocator<owner_ptr<CBufferedFile> > allocator_4; link links; } root;
+    unsigned int count;
+};
+template <> class list<CAsyncRequest, allocator<CAsyncRequest> > : public CGameClassAllocator {
+    struct link { link *next; link *previous; };
+public:
+    struct iterator { void *position; };
+    list(const allocator<CAsyncRequest> &) __asm__("fn_8022126C");
+    ~list();
+    void push_back(const CAsyncRequest &) __asm__("fn_80220F0C");
+    iterator begin() __asm__("fn_80220FC0");
+    iterator end() const __asm__("fn_80221080");
+    iterator erase(iterator) __asm__("fn_80220FD0");
+    bool empty() const __asm__("fn_8022108C");
+private:
+    allocator<CAsyncRequest> allocator_0;
+    struct root_storage { allocator<CAsyncRequest> allocator_4; link links; } root;
+    unsigned int count;
+};
+}
+
+typedef x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > > DVDFileList;
+typedef x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> > DVDRequestList;
+extern "C" void DVDDeleteFileList(DVDFileList *, int) __asm__("fn_8022109C");
+extern "C" void DVDDeleteRequestList(DVDRequestList *, int) __asm__("fn_802211A0");
+// ProDG deleting-destructor entry points include the observed flag argument.
+template <> inline void DVDDelete(DVDFileList *p) { if (p) DVDDeleteFileList(p, 3); }
+template <> inline void DVDDelete(DVDRequestList *p) { if (p) DVDDeleteRequestList(p, 3); }
+
+extern "C" {
+// 0x8000B318 (size 0x220): Synchronous/asynchronous raw block reader with 32B bounce buffer
+void ReadProxy(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo);
+
+// 0x8000B538 (size 0x0F8): Path normalization to uppercase and forward-slash root
+x_std::string ProcessFilename(const char *pFilename);
+
+// 0x8000B630 (size 0x1EC): File open handler
+CBufferedFile *GAMECUBE_Open(const char *pFilename, const char *pMode);
+
+// 0x8000B81C (size 0x114): Async file read request queueing
+void GAMECUBE_AsyncLoad(const char *pFilename, AsyncLoadCallback pCallback, void *pUserData, int offset, int size);
+
+// 0x8000B930 (size 0x1D8): Async poll and synchronous wait pump
+void GAMECUBE_Synchronize(void);
+
+// 0x8000BB08 (size 0x110): Internal worker initiating asynchronous read for request
+s32 InitAsyncLoad(CAsyncRequest *pReq);
+
+void DVD_InitModule(GC_DVD_MsgFunc pMsgFunc);
+
+// 0x8000BD84 (size 0x07C): Module cleanup and list tear-down
+void DVD_KillModule(int param1, int param2);
+
+// 0x8000BE00 (size 0x108): Drive state error check and prompt messaging
+void GC_CheckDriveStatus(s32 status);
+
+// 0x8000BF08 (size 0x0AC): File close handler
+void GAMECUBE_Close(CBufferedFile *pFile);
+
+// 0x8000BFB4 (size 0x090): File read handler
+s32 GAMECUBE_Read(CBufferedFile *pFile, void *pDest, s32 bytesToRead);
+
+// 0x8000C044 (size 0x008): Stubbed file write handler (returns 0)
+s32 GAMECUBE_Write(CBufferedFile *pFile, const void *pSrc, u32 bytes);
+
+// 0x8000C04C (size 0x008): Stubbed file flush handler (returns 0)
+s32 GAMECUBE_Flush(CBufferedFile *pFile);
+
+// 0x8000C054 (size 0x04C): File seek handler
+s32 GAMECUBE_Seek(CBufferedFile *pFile, s32 offset, s32 origin);
+
+// 0x8000C0A0 (size 0x008): File tell handler
+s32 GAMECUBE_Tell(CBufferedFile *pFile);
+
+// 0x8000C0A8 (size 0x008): File EOF check handler
+xbool GAMECUBE_EOF(CBufferedFile *pFile);
+
+// 0x8000C0B0 (size 0x008): File length handler
+u32 GAMECUBE_FileLength(CBufferedFile *pFile);
+
+// 0x8000C0B8 (size 0x03C): Internal DVD interrupt completion callback
+void GCDVD_AsyncCallback(s32 result, DVDFileInfo *pFileInfo);
+
+// 0x8000C0F4 (size 0x02C): High-level cleanup wrapper (mode 1)
+void GCDVD_KillModule1(void);
+
+// 0x8000C120 (size 0x02C): High-level cleanup wrapper (mode 0)
+void GCDVD_KillModule0(void);
 }
 
 #endif // GAME_GC_DVD_HPP
