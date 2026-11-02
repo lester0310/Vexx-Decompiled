@@ -2532,8 +2532,56 @@ game/fn_80196720.cpp:
 game/fn_80196764.cpp:
 	.text       start:0x80196764 end:0x80196814
 
+game/fn_80196814.cpp:
+	.text       start:0x80196814 end:0x801968CC
+
+game/fn_801968cc.cpp:
+	.text       start:0x801968CC end:0x801968D4
+
+game/fn_801968d4.cpp:
+	.text       start:0x801968D4 end:0x80196948
+
+game/fn_80196948.cpp:
+	.text       start:0x80196948 end:0x8019696C
+
+game/fn_8019696c.cpp:
+	.text       start:0x8019696C end:0x80196990
+
+game/cplayerobject_handlefirstpersontoggle.cpp:
+	.text       start:0x80196990 end:0x80196A20
+
+game/cplayerobject_firstpersonoff.cpp:
+	.text       start:0x80196A20 end:0x80196A2C
+
+game/cplayerobject_battlecamon.cpp:
+	.text       start:0x80196A2C end:0x80196A38
+
+game/fn_80196a38.cpp:
+	.text       start:0x80196A38 end:0x80196A78
+
+game/fn_80196a78.cpp:
+	.text       start:0x80196A78 end:0x80196A80
+
+game/fn_80196a80.cpp:
+	.text       start:0x80196A80 end:0x80196A84
+
+game/fn_80196a84.cpp:
+	.text       start:0x80196A84 end:0x80196B10
+
+game/fn_80196b10.cpp:
+	.text       start:0x80196B10 end:0x80196B8C
+
+game/fn_80196b8c.cpp:
+	.text       start:0x80196B8C end:0x80196C08
+
 game/player_swim_force.cpp:
 	.text       start:0x80196C08 end:0x80196C74
+
+game/fn_80196c74.cpp:
+	.text       start:0x80196C74 end:0x80196CE0
+
+game/fn_80196ce0.cpp:
+	.text       start:0x80196CE0 end:0x80196D00
 
 game/player_jump_tuning.cpp:
 	.text       start:0x80196F7C end:0x80196F8C
