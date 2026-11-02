@@ -4704,6 +4704,54 @@ game/fn_801afc40.cpp:
 game/fn_801afc98.cpp:
 	.text       start:0x801AFC98 end:0x801AFD84
 
+game/fn_801afd84.cpp:
+	.text       start:0x801AFD84 end:0x801AFD88
+
+game/fn_801afd88.cpp:
+	.text       start:0x801AFD88 end:0x801AFE40
+
+game/fn_801afe40.cpp:
+	.text       start:0x801AFE40 end:0x801AFE44
+
+game/fn_801afe44.cpp:
+	.text       start:0x801AFE44 end:0x801AFE48
+
+game/fn_801afe48.cpp:
+	.text       start:0x801AFE48 end:0x801AFE68
+
+game/fn_801afe68.cpp:
+	.text       start:0x801AFE68 end:0x801AFE88
+
+game/fn_801afe88.cpp:
+	.text       start:0x801AFE88 end:0x801AFEA8
+
+game/fn_801afea8.cpp:
+	.text       start:0x801AFEA8 end:0x801AFEC8
+
+game/fn_801afec8.cpp:
+	.text       start:0x801AFEC8 end:0x801AFEE8
+
+game/fn_801afee8.cpp:
+	.text       start:0x801AFEE8 end:0x801AFF08
+
+game/fn_801aff08.cpp:
+	.text       start:0x801AFF08 end:0x801AFF28
+
+game/fn_801aff28.cpp:
+	.text       start:0x801AFF28 end:0x801AFF48
+
+game/fn_801aff48.cpp:
+	.text       start:0x801AFF48 end:0x801AFF68
+
+game/fn_801aff68.cpp:
+	.text       start:0x801AFF68 end:0x801AFF88
+
+game/fn_801aff88.cpp:
+	.text       start:0x801AFF88 end:0x801AFFA8
+
+game/fn_801affa8.cpp:
+	.text       start:0x801AFFA8 end:0x801AFFC8
+
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
