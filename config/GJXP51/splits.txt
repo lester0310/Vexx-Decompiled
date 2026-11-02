@@ -657,6 +657,54 @@ game/player_shore_reach.cpp:
 game/player_ground_mode.cpp:
 	.text       start:0x8017DF58 end:0x8017DFC0
 
+game/player_attack_combo1.cpp:
+	.text       start:0x80180020 end:0x8018023C
+
+game/player_attack_combo2.cpp:
+	.text       start:0x8018023C end:0x80180470
+
+game/player_claw_damage.cpp:
+	.text       start:0x80180470 end:0x80180578
+
+game/player_gauntlets.cpp:
+	.text       start:0x80180578 end:0x80180660
+
+game/player_claw_slash.cpp:
+	.text       start:0x80180660 end:0x80180E90
+
+game/player_attack_recovery.cpp:
+	.text       start:0x80180E90 end:0x80180F88
+
+game/player_ground_pound.cpp:
+	.text       start:0x80180F88 end:0x801815D8
+
+game/player_pound_impact.cpp:
+	.text       start:0x801815D8 end:0x80181688
+
+game/player_attack_air.cpp:
+	.text       start:0x80181688 end:0x8018173C
+
+game/player_claw_spin.cpp:
+	.text       start:0x8018173C end:0x80181D9C
+
+game/player_spin_cutoff.cpp:
+	.text       start:0x80181D9C end:0x80181ECC
+
+game/player_attack_knockback.cpp:
+	.text       start:0x80181ECC end:0x80181F74
+
+game/player_combo_counter.cpp:
+	.text       start:0x80181F74 end:0x80182058
+
+game/player_uppercut.cpp:
+	.text       start:0x80182058 end:0x8018228C
+
+game/player_dive_strike.cpp:
+	.text       start:0x8018228C end:0x80182754
+
+game/player_attack_release.cpp:
+	.text       start:0x80182754 end:0x80182870
+
 game/player_jump_transitions.cpp:
 	.text       start:0x80193D54 end:0x80193F24
 
