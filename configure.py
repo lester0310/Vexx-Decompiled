@@ -2237,6 +2237,7 @@ config.libs = [
             Object(Matching, "game/bucket_reset.cpp"),
             Object(NonMatching, "game/hud_ui_overlay_suite.cpp"),
             Object(NonMatching, "game/engine_actors_animations.cpp"),
+            Object(NonMatching, "game/water_mesh_simulation.cpp"),
             Object(Matching, "game/bucket_pool.cpp"),
 
         ],
