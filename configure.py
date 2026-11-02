@@ -2238,6 +2238,7 @@ config.libs = [
         Object(NonMatching, "game/enemies_ctiktok.cpp"),
         Object(NonMatching, "game/enemies_cghost.cpp"),
         Object(NonMatching, "game/enemies_cwhisper_snicker.cpp"),
+        Object(NonMatching, "game/enemies_cyabuguard.cpp"),
             Object(Matching, "game/bucket_page.cpp"),
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
