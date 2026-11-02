@@ -307,6 +307,54 @@ game/level_fragment_bind.cpp:
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
+game/actor_physics_tumbling.cpp:
+	.text       start:0x800D6824 end:0x800D689C
+
+game/actor_physics.cpp:
+	.text       start:0x800D689C end:0x800D68E0
+
+game/actor_associates.cpp:
+	.text       start:0x800D68E0 end:0x800D693C
+
+game/actor_specialties.cpp:
+	.text       start:0x800D693C end:0x800D6998
+
+game/actor_physics_floating.cpp:
+	.text       start:0x800D6998 end:0x800D69E8
+
+game/actor_draw_info.cpp:
+	.text       start:0x800D69E8 end:0x800D6A44
+
+game/actor_health_info.cpp:
+	.text       start:0x800D6A44 end:0x800D6A94
+
+game/actor_alpha.cpp:
+	.text       start:0x800D6A94 end:0x800D6AB4
+
+game/actor_set_alpha.cpp:
+	.text       start:0x800D6AB4 end:0x800D6B38
+
+game/actor_gravity.cpp:
+	.text       start:0x800D6B38 end:0x800D6BA4
+
+game/actor_damaged.cpp:
+	.text       start:0x800D6BA4 end:0x800D6BE8
+
+game/actor_tracking.cpp:
+	.text       start:0x800D6BE8 end:0x800D6C58
+
+game/actor_draw_dist.cpp:
+	.text       start:0x800D6C58 end:0x800D6D0C
+
+game/actor_max_draw_dist.cpp:
+	.text       start:0x800D6D0C end:0x800D6DC0
+
+game/actor_type_info.cpp:
+	.text       start:0x800D6DC0 end:0x800D6DE4
+
+game/actor_class_name.cpp:
+	.text       start:0x800D6DE4 end:0x800D6E6C
+
 game/CActorAssociates.cpp:
 	.text       start:0x800FDF70 end:0x800FDFD4
 
