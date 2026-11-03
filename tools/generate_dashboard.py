@@ -271,7 +271,7 @@ def get_platform_cluster(units_map):
         {"addr": "0x8000BB08", "size": 272, "name": "InitAsyncLoad", "file": "src/game/platform_gc_dvd_subsystem_suite.cpp", "status": "Matched (100.0%)", "pct": 100.0, "evidence": "gc-dvd-init-async-load-exact-match-report.md"},
         {"addr": "0x8000BF08", "size": 172, "name": "GAMECUBE_Close", "file": "src/game/GC_DVD.cpp", "status": "In Progress (34.9%)", "pct": 34.9},
         {"addr": "0x8000B630", "size": 492, "name": "GAMECUBE_Open", "file": "src/game/GC_DVD.cpp", "status": "In Progress (30.9%)", "pct": 30.9},
-        {"addr": "0x8000BFB4", "size": 144, "name": "GAMECUBE_Read", "file": "src/game/GC_DVD.cpp", "status": "In Progress (13.9%)", "pct": 13.9},
+        {"addr": "0x8000BFB4", "size": 144, "name": "GAMECUBE_Read", "file": "src/game/platform_gc_dvd_subsystem_suite.cpp", "status": "In Progress (96.4% fuzzy; not exact)", "pct": 96.4, "evidence": "gc-dvd-gamecube-read-match-investigation.md", "evidenceLabel": "Investigation report"},
         {"addr": "0x8000B81C", "size": 276, "name": "GAMECUBE_AsyncLoad", "file": "src/game/GC_DVD.cpp", "status": "In Progress (13.0%)", "pct": 13.0},
         {"addr": "0x8000BC18", "size": 364, "name": "DVD_InitModule", "file": "src/game/GC_DVD.cpp", "status": "In Progress (11.0%)", "pct": 11.0},
         {"addr": "0x8000B930", "size": 472, "name": "GAMECUBE_Synchronize", "file": "src/game/GC_DVD.cpp", "status": "In Progress (9.3%)", "pct": 9.3},
@@ -856,7 +856,7 @@ def generate_dashboard():
           <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
             <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">DVD File & Async Pipeline</span>
             <div class="text-lg font-bold text-amber-600 dark:text-amber-400 mt-1">12 / 20 Matched (Active)</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">InitAsyncLoad exact at 272 / 272 linked bytes; the enclosing source unit remains NonMatching</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">InitAsyncLoad exact at 272 / 272 linked bytes; GAMECUBE_Read is 96.4% fuzzy, not exact. The source unit remains NonMatching.</p>
           </div>
           <div class="bg-[var(--background)] p-4 rounded-xl border border-[var(--border)]">
             <span class="text-xs text-[var(--muted-foreground)] font-semibold uppercase">Video & VRAM Pipeline</span>
@@ -1521,7 +1521,7 @@ def generate_dashboard():
         if (fn.evidence) {{
           const evidenceLink = document.createElement('a');
           evidenceLink.href = fn.evidence;
-          evidenceLink.textContent = 'Exact-byte evidence';
+          evidenceLink.textContent = fn.evidenceLabel || 'Exact-byte evidence';
           evidenceLink.className = 'ml-2 underline text-blue-600 dark:text-blue-400';
           tr.lastElementChild.appendChild(evidenceLink);
         }}
