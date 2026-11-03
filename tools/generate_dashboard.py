@@ -718,6 +718,21 @@ def generate_dashboard():
           </div>
 
           <div class="space-y-4 text-xs font-mono">
+            <!-- Other Phase 2 linked-byte investigation -->
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wider text-violet-400 mb-1.5 flex justify-between">
+                <span>Other function-level investigation</span>
+                <span>Phase 2 · Game logic</span>
+              </div>
+              <div class="bg-[#070a12] rounded-xl border border-[var(--border)] p-3 space-y-1.5 leading-relaxed text-[var(--muted-foreground)]">
+                <div class="flex justify-between text-slate-300">
+                  <span class="text-violet-300 font-semibold">fn_80117414 (player angle smoothing)</span>
+                  <span>0x80117414 (96 B) · <span class="text-violet-300">22/24 linked words</span> (2 clamp deltas; not exact)</span>
+                </div>
+                <a class="text-violet-300 underline" href="player-angle-smoothing-match-investigation.md">Linked-byte investigation evidence</a>
+              </div>
+            </div>
+
             <!-- GC_DVD Group -->
             <div>
               <div class="font-bold text-xs uppercase tracking-wider text-amber-500 mb-1.5 flex justify-between">

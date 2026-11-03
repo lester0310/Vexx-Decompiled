@@ -1,19 +1,26 @@
 // Smooth a scalar with at least one step and snap to the target when the
 // remaining difference is smaller than the DOL threshold.
+extern "C" float lbl_8026D788;
+extern "C" float lbl_8026D78C;
+
 extern "C" void fn_80117414(float* result, int steps, float current,
                             float target, float fraction)
 {
-    if (steps < 1) steps = 1;
-    while (steps-- > 0)
+    int count = 1;
+    if (steps > count)
+        count = steps;
+    steps = count;
+    while (steps > 0)
     {
         float difference = target - current;
-        float distance = difference < 0.0f ? -difference : difference;
-        if (distance < 0.001f)
+        float distance = difference < lbl_8026D78C ? -difference : difference;
+        if (distance < lbl_8026D788)
         {
             current = target;
             break;
         }
         current += difference * fraction;
+        --steps;
     }
     *result = current;
 }
