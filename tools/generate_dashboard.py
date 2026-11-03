@@ -275,7 +275,7 @@ def get_platform_cluster(units_map):
         {"addr": "0x8000B81C", "size": 276, "name": "GAMECUBE_AsyncLoad", "file": "src/game/GC_DVD.cpp", "status": "In Progress (13.0%)", "pct": 13.0},
         {"addr": "0x8000BC18", "size": 364, "name": "DVD_InitModule", "file": "src/game/GC_DVD.cpp", "status": "In Progress (11.0%)", "pct": 11.0},
         {"addr": "0x8000B930", "size": 472, "name": "GAMECUBE_Synchronize", "file": "src/game/GC_DVD.cpp", "status": "In Progress (9.3%)", "pct": 9.3},
-        {"addr": "0x8000B538", "size": 248, "name": "ProcessFilename", "file": "src/game/GC_DVD.cpp", "status": "In Progress (6.4%)", "pct": 6.4},
+        {"addr": "0x8000B538", "size": 248, "name": "ProcessFilename", "file": "src/game/platform_gc_dvd_subsystem_suite.cpp", "status": "In Progress (92.34% fuzzy; 4/62 linked words equal; not exact)", "pct": 92.34, "evidence": "gc-dvd-process-filename-match-investigation.md", "evidenceLabel": "Linked-byte investigation"},
         {"addr": "0x8000B318", "size": 544, "name": "ReadProxy", "file": "src/game/GC_DVD.cpp", "status": "In Progress (4.4%)", "pct": 4.4},
         {"addr": "0x8000C14C", "size": 844, "name": "VIDEO_InitModule", "file": "src/game/GC_Video.hpp (staged)", "status": "Next Queue", "pct": 0.0},
         {"addr": "0x8000CAA4", "size": 180, "name": "FindEmptyTextureSlot", "file": "src/game/GC_VRAM.hpp (staged)", "status": "Next Queue", "pct": 0.0},
@@ -775,8 +775,9 @@ def generate_dashboard():
                 </div>
                 <div class="flex justify-between text-slate-400">
                   <span>ProcessFilename</span>
-                  <span>0x8000B538 (248 B) · 6.4% matched</span>
+                  <span>0x8000B538 (248 B) · 92.34% fuzzy; 4/62 linked words equal (not exact)</span>
                 </div>
+                <a class="text-amber-400 underline" href="gc-dvd-process-filename-match-investigation.md">Linked-byte investigation</a>
                 <div class="flex justify-between text-slate-400">
                   <span>ReadProxy</span>
                   <span>0x8000B318 (544 B) · 4.4% matched</span>
