@@ -15,6 +15,7 @@ typedef unsigned int uintptr_t;
 #endif
 
 extern "C" {
+extern const char lbl_80258618[];
 void  GC_CheckForReset(void);
 void  fn_80220E60(const s32 &);
 s32   DVDGetDriveStatus(void);
@@ -29,6 +30,7 @@ void  x_SetIOHandlers(void *openFn, void *closeFn, void *readFn, void *writeFn,
                       void *lenFn, void *asyncLoadFn, void *syncFn,
                       void *p12, void *p13);
 }
+
 
 // Global state variables mapped from symbols and BSS/data layout
 static QSyncReadCallback s_SyncReadCallback = 0; // lbl_8029CA50
@@ -162,7 +164,7 @@ x_std::string ProcessFilename(const char *pFilename)
     }
     if (s[0] != '/')
     {
-        s = "/" + s;
+        s = lbl_80258618 + s;
     }
     return s;
 }
