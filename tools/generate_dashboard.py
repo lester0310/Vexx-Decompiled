@@ -422,8 +422,8 @@ def generate_dashboard():
             "nonmatching_units": nonmatching_units_count,
             "dol_status": dol_status,
             "dol_sha1": "8b48e23a123a4a5509f5ee924bda11bfc780b76e",
-            "native_tests_pass": 10,
-            "native_tests_total": 10,
+            "native_tests_pass": 11,
+            "native_tests_total": 11,
             "graph_nodes": 765,
             "graph_edges": 1227,
             "graph_communities": 61

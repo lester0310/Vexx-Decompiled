@@ -203,7 +203,7 @@ template <> inline void DVDDelete(DVDRequestList *p) { if (p) DVDDeleteRequestLi
 
 extern "C" {
 // 0x8000B318 (size 0x220): Synchronous/asynchronous raw block reader with 32B bounce buffer
-void ReadProxy(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo);
+void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo);
 
 // 0x8000B538 (size 0x0F8): Path normalization to uppercase and forward-slash root
 x_std::string ProcessFilename(const char *pFilename);

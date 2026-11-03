@@ -19,9 +19,9 @@ void  GC_CheckForReset(void);
 void  fn_80220E60(const s32 &);
 s32   DVDGetDriveStatus(void);
 void  DVDInit(void) __asm__("fn_80021CF4");
-xbool DVDClose(DVDFileInfo *pFileInfo);
-s32   DVDReadAsyncPrio(DVDFileInfo *pFileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
-xbool DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
+xbool fn_800219BC(DVDFileInfo *pFileInfo);
+s32   fn_80021C04(DVDFileInfo *pFileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
+xbool fn_800218F4(const char *fileName, DVDFileInfo *fileInfo);
 u32   DVDGetLength(DVDFileInfo *fileInfo);
 int   x_printf(const char *format, ...);
 void  x_SetIOHandlers(void *openFn, void *closeFn, void *readFn, void *writeFn,
@@ -50,87 +50,100 @@ static DVDFileInfo                                                              
 extern "C" {
 
 // 0x8000B318 (size 0x220): Synchronous block reader with 32B cache alignment & bounce buffer
-void ReadProxy(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo)
+void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo)
 {
-    u8 *dest = (u8 *)pDest;
-    u32 offset = fileOffset;
-    u32 bytes = bytesToRead;
+    if (((uintptr_t)pDest & 0x1F) != 0)
+        goto unaligned;
+    if ((fileOffset & 0x03) != 0)
+        goto unaligned;
+    if ((bytesToRead & 0x1F) != 0)
+        goto unaligned;
 
-    // Check 32-byte alignment for buffer & length, 4-byte for file offset
-    if ((((uintptr_t)dest & 0x1F) == 0) && ((offset & 0x03) == 0) && ((bytes & 0x1F) == 0))
     {
-        s32 res = DVDReadAsyncPrio(pFileInfo, dest, bytes, offset, 0, 2);
+        s32 res = fn_80021C04(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2);
         fn_80220E60(res);
-        while (DVDGetDriveStatus() != 0)
+        register GC_DVD_MsgFunc *pSyncReadCallback = &s_SyncReadCallback;
+        for (;;)
         {
             GC_CheckForReset();
             s32 status = DVDGetDriveStatus();
             if ((u32)status > 3)
             {
-                s_SyncReadCallback(status);
+                (*pSyncReadCallback)(status);
+                continue;
             }
+            if (DVDGetDriveStatus() == 0)
+                break;
         }
         return;
     }
 
+unaligned:
     // Unaligned transfer: bounce through 64KB staging buffer
-    if (bytes <= 0x10000)
+    if (bytesToRead <= 0x10000)
     {
-        u32 lead = offset & 0x03;
+        u32 lead = fileOffset & 0x03;
         u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBuffer + 0x1F) & ~0x1F);
-        u32 readOffset = offset & ~0x03;
-        u32 readLength = (bytes + (lead + 0x1F)) & ~0x1F;
+        u32 readOffset = fileOffset & ~0x03;
+        u32 readLength = (bytesToRead + (lead + 0x1F)) & ~0x1F;
 
-        s32 res = DVDReadAsyncPrio(pFileInfo, bounce, readLength, readOffset, 0, 2);
+        s32 res = fn_80021C04(pFileInfo, bounce, readLength, readOffset, 0, 2);
         fn_80220E60(res);
-        while (DVDGetDriveStatus() != 0)
+        register GC_DVD_MsgFunc *pSyncReadCallback = &s_SyncReadCallback;
+        for (;;)
         {
             GC_CheckForReset();
             s32 status = DVDGetDriveStatus();
             if ((u32)status > 3)
             {
-                s_SyncReadCallback(status);
+                (*pSyncReadCallback)(status);
+                continue;
             }
+            if (DVDGetDriveStatus() == 0)
+                break;
         }
-        x_memcpy_pointer(dest, (void *)((uintptr_t)bounce | lead), bytes);
+        x_memcpy_pointer(pDest, (void *)((uintptr_t)bounce | lead), bytesToRead);
         return;
     }
 
     // Large chunked unaligned streaming loop
-    if ((s32)bytes > 0)
+    if ((s32)bytesToRead > 0)
     {
         u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBuffer + 0x1F) & ~0x1F);
         do
         {
-            u32 lead = offset & 0x03;
-            u32 chunk = bytes;
-            u32 readOffset = offset - lead;
+            u32 lead = fileOffset & 0x03;
+            u32 chunk = bytesToRead;
+            u32 readOffset = fileOffset - lead;
             if (chunk > 0x10000)
                 chunk = 0x10000;
 
             // Target adds this low-five-bit correction before clamping again.
             chunk += (chunk + lead + 0x1F) & 0x1F;
-            if (chunk > bytes)
-                chunk = bytes;
+            if (chunk > bytesToRead)
+                chunk = bytesToRead;
             u32 readLength = (chunk + lead + 0x1F) & ~0x1F;
 
-            s32 res = DVDReadAsyncPrio(pFileInfo, bounce, readLength, readOffset, 0, 2);
-            fn_80220E60(res);
-            while (DVDGetDriveStatus() != 0)
+            fn_80220E60(fn_80021C04(pFileInfo, bounce, readLength, readOffset, 0, 2));
+            register GC_DVD_MsgFunc *pSyncReadCallback = &s_SyncReadCallback;
+            for (;;)
             {
                 GC_CheckForReset();
                 s32 status = DVDGetDriveStatus();
-            if ((u32)status > 3)
+                if ((u32)status > 3)
                 {
-                    s_SyncReadCallback(status);
+                    (*pSyncReadCallback)(status);
+                    continue;
                 }
+                if (DVDGetDriveStatus() == 0)
+                    break;
             }
-            x_memcpy_pointer(dest, (void *)((uintptr_t)bounce | lead), chunk);
+            x_memcpy_pointer(pDest, (void *)((uintptr_t)bounce | lead), chunk);
 
-            dest += chunk;
-            offset += chunk;
-            bytes -= chunk;
-        } while ((s32)bytes > 0);
+            pDest = (void *)((u8 *)pDest + chunk);
+            fileOffset += chunk;
+            bytesToRead -= chunk;
+        } while ((s32)bytesToRead > 0);
     }
 
 }
@@ -158,8 +171,9 @@ x_std::string ProcessFilename(const char *pFilename)
 CBufferedFile *GAMECUBE_Open(const char *pFilename, const char *pMode)
 {
     xbool bRead = 0;
+    const char *m = pMode;
     xbool bWrite = 0;
-    for (const char *m = pMode; *m != '\0'; ++m)
+    for (; *m != '\0'; ++m)
     {
         int c = x_toupper(*m);
         xbool read = (c == 'R');
@@ -170,12 +184,13 @@ CBufferedFile *GAMECUBE_Open(const char *pFilename, const char *pMode)
 
     x_std::string filename = ProcessFilename(pFilename);
     DVDFileInfo fileInfo;
-    if (!DVDOpen(filename.c_str(), &fileInfo))
+    if (!fn_800218F4(filename.c_str(), &fileInfo))
     {
         return 0;
     }
 
-    x_std::owner_ptr<CBufferedFile> file(new CBufferedFile(fileInfo, fileInfo.length));
+    register u32 fileSize = fileInfo.length;
+    x_std::owner_ptr<CBufferedFile> file(new CBufferedFile(fileInfo, fileSize));
     s_pFileList->push_back(file);
     return *(CBufferedFile **)((char *)s_pFileList->rbegin().position + 8);
 }
@@ -185,8 +200,9 @@ void GAMECUBE_AsyncLoad(const char *pFilename, AsyncLoadCallback pCallback, void
 {
     x_std::string filename = ProcessFilename(pFilename);
     {
+        x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> > *pList = s_pAsyncRequestList;
         CAsyncRequest req(filename, pCallback, pUserData, offset, size);
-        s_pAsyncRequestList->push_back(req);
+        pList->push_back(req);
     }
 
     if (!s_bAsyncBusy)
@@ -201,14 +217,14 @@ void GAMECUBE_AsyncLoad(const char *pFilename, AsyncLoadCallback pCallback, void
 // 0x8000B930 (size 0x1D8): Async poll and synchronous wait pump
 void GAMECUBE_Synchronize(void)
 {
-loop:
-    GC_CheckForReset();
-    s32 status = DVDGetDriveStatus();
-    if ((u32)status > 3)
+    s32 status;
+    do
     {
-        s_SyncReadCallback(status);
-        goto loop;
-    }
+        GC_CheckForReset();
+        status = DVDGetDriveStatus();
+        if ((u32)status > 3)
+            s_SyncReadCallback(status);
+    } while ((u32)status > 3);
 
     if (s_bAsyncComplete)
     {
@@ -220,9 +236,9 @@ loop:
         }
         s_pAsyncBuffer = 0;
 
-        DVDClose(&s_AsyncFileInfo);
-        s_bAsyncComplete = 0;
+        fn_800219BC(&s_AsyncFileInfo);
         s_bAsyncBusy = 0;
+        s_bAsyncComplete = 0;
 
         for (x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >::iterator it = s_pAsyncRequestList->begin();
              it.position != s_pAsyncRequestList->end().position;
@@ -239,11 +255,14 @@ loop:
 
     if (!s_bAsyncBusy)
     {
-        while (!s_pAsyncRequestList->empty())
+        if (!s_pAsyncRequestList->empty())
         {
-            if (InitAsyncLoad((CAsyncRequest *)((char *)s_pAsyncRequestList->begin().position + 8)) == 1)
-                break;
-            s_pAsyncRequestList->erase(s_pAsyncRequestList->begin());
+            do
+            {
+                if (InitAsyncLoad((CAsyncRequest *)((char *)s_pAsyncRequestList->begin().position + 8)) == 1)
+                    break;
+                s_pAsyncRequestList->erase(s_pAsyncRequestList->begin());
+            } while (!s_pAsyncRequestList->empty());
         }
     }
 }
@@ -251,13 +270,13 @@ loop:
 // 0x8000BB08 (size 0x110): Internal worker initiating asynchronous read for request
 s32 InitAsyncLoad(CAsyncRequest *pReq)
 {
-    s32 opened = DVDOpen((const char *)pReq->m_Filename.c_str(), &s_AsyncFileInfo);
+    s32 opened = fn_800218F4((const char *)pReq->m_Filename.c_str(), &s_AsyncFileInfo);
     if (!opened || s_AsyncFileInfo.length == 0)
     {
         pReq->m_Callback(0, 0, pReq->m_UserData);
         if (opened == 1)
         {
-            DVDClose(&s_AsyncFileInfo);
+            fn_800219BC(&s_AsyncFileInfo);
         }
         return 0;
     }
@@ -268,17 +287,23 @@ s32 InitAsyncLoad(CAsyncRequest *pReq)
         pReq->m_Bytes = s_AsyncFileInfo.length - pReq->m_Offset;
     }
 
+    void **pAsyncBuffer = &s_pAsyncBuffer;
     s_AsyncLength = pReq->m_Bytes;
     void *buf = __nwa__FUiPCci(s_AsyncLength + 68);
-    u32 off = pReq->m_Offset;
-    void *alignedBuf = (void *)(((uintptr_t)buf + 0x1F) & ~0x1F);
-    u32 readOffset = off & ~3;
-    s_pAsyncBuffer = buf;
-    u32 lead = off & 3;
-    u32 readLength = (s_AsyncLength + (lead + 0x1F)) & ~0x1F;
-    s_pActiveRequest = pReq;
+    register u32 offset = pReq->m_Offset;
+    uintptr_t alignedAddress = (uintptr_t)buf + 0x1F;
+    u32 readLength = s_AsyncLength;
+    CAsyncRequest **pActiveRequest = &s_pActiveRequest;
+    u32 readOffset = offset & ~3;
+    *pAsyncBuffer = buf;
+    u32 lead = offset & 3;
+    lead += 0x1F;
+    readLength += lead;
+    *pActiveRequest = pReq;
+    alignedAddress &= ~0x1F;
+    readLength &= ~0x1F;
 
-    s32 readRes = DVDReadAsyncPrio(&s_AsyncFileInfo, alignedBuf, readLength, readOffset, GCDVD_AsyncCallback, 2);
+    s32 readRes = fn_80021C04(&s_AsyncFileInfo, (void *)alignedAddress, readLength, readOffset, GCDVD_AsyncCallback, 2);
     fn_80220E60(readRes);
     return 1;
 }
@@ -295,19 +320,22 @@ void DVD_InitModule(GC_DVD_MsgFunc pMsgFunc)
     // Allocate internal tracking lists
     typedef x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > > FileList;
     typedef x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> > RequestList;
+    register FileList **pFileList;
     {
         x_std::owner_ptr<FileList> incoming(new FileList(x_std::allocator<x_std::owner_ptr<CBufferedFile> >()));
         FileList *replacement = incoming.release();
+        pFileList = &s_pFileList;
         if (s_pFileList != replacement && s_pFileList)
             DVDDelete(s_pFileList);
-        s_pFileList = replacement;
+        *pFileList = replacement;
     }
     {
         x_std::owner_ptr<RequestList> incoming(new RequestList(x_std::allocator<CAsyncRequest>()));
         RequestList *replacement = incoming.release();
+        register RequestList **pRequestList = &s_pAsyncRequestList;
         if (s_pAsyncRequestList != replacement && s_pAsyncRequestList)
             DVDDelete(s_pAsyncRequestList);
-        s_pAsyncRequestList = replacement;
+        *pRequestList = replacement;
     }
 
     // Register engine IO dispatch handlers
@@ -383,17 +411,23 @@ void GC_CheckDriveStatus(s32 status)
 void GAMECUBE_Close(CBufferedFile *pFile)
 {
     typedef x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > > FileList;
+    register FileList **pFileList = &s_pFileList;
+    register CBufferedFile *targetFile = pFile;
     FileList::iterator it = s_pFileList->begin();
+    FileList::iterator end;
+    xbool hasNext;
     goto check;
 loop:
-    if (*(CBufferedFile **)((char *)it.position + 8) == pFile)
+    if (*(CBufferedFile **)((char *)it.position + 8) == targetFile)
     {
-        s_pFileList->erase(it);
+        (*pFileList)->erase(it);
         goto done;
     }
     it.position = *(void **)it.position;
 check:
-    if (it.position != s_pFileList->end().position)
+    end = s_pFileList->end();
+    hasNext = it.position != end.position;
+    if (hasNext)
         goto loop;
 done:
     ;
@@ -402,19 +436,17 @@ done:
 // 0x8000BFB4 (size 0x090): File read handler
 s32 GAMECUBE_Read(CBufferedFile *pFile, void *pDest, s32 bytesToRead)
 {
-    s32 pos = pFile->m_Filepos;
-    void *dest = pDest;
-    s32 size = pFile->m_Filesize;
-    s32 end = bytesToRead + pos;
-    if (size <= end)
-        size = end;
-
-    s32 actualBytes = size - pos;
+    register s32 pos = pFile->m_Filepos;
+    register s32 requestedEnd = bytesToRead + pos;
+    register s32 actualBytes = pFile->m_Filesize;
+    if (actualBytes > requestedEnd)
+        actualBytes = requestedEnd;
+    actualBytes -= pos;
     pFile->m_bEOF = (actualBytes != bytesToRead) ? 1 : 0;
 
     if (actualBytes > 0)
     {
-        ReadProxy(dest, pos, actualBytes, &pFile->m_FileInfo);
+        fn_8000B318(pDest, pos, actualBytes, &pFile->m_FileInfo);
         pFile->m_Filepos += actualBytes;
         return actualBytes;
     }
