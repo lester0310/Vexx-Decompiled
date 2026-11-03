@@ -8,15 +8,19 @@ extern "C" float lbl_802A7B14;
 extern "C" int fn_801972C8(void* player)
 {
     char* p = static_cast<char*>(player);
-    if (*reinterpret_cast<int*>(p + 0xD2C) == 0 || *reinterpret_cast<int*>(p + 0xD30) != 0) return 0;
-    *reinterpret_cast<int*>(p + 0xD2C) = 0;
-    *reinterpret_cast<unsigned int*>(p + 0x44) &= ~0x01000000U;
-    char* table = *reinterpret_cast<char**>(p + 0x260);
-    short adjustment = *reinterpret_cast<short*>(table + 0x260);
-    typedef void (*ChangeMode)(void*, int);
-    ChangeMode changeMode = *reinterpret_cast<ChangeMode*>(table + 0x264);
-    changeMode(p + adjustment, 1);
-    return 1;
+    if (*reinterpret_cast<int*>(p + 0xD2C) != 0 &&
+        *reinterpret_cast<int*>(p + 0xD30) == 0)
+    {
+        *reinterpret_cast<int*>(p + 0xD2C) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x44) &= ~0x01000000U;
+        char* table = *reinterpret_cast<char**>(p + 0x260);
+        short adjustment = *reinterpret_cast<short*>(table + 0x260);
+        typedef void (*ChangeMode)(void*, int);
+        ChangeMode changeMode = *reinterpret_cast<ChangeMode*>(table + 0x264);
+        changeMode(p + adjustment, 1);
+        return 1;
+    }
+    return 0;
 }
 
 extern "C" int fn_80197338(const void* player, const void* actor)

@@ -726,6 +726,11 @@ def generate_dashboard():
               </div>
               <div class="bg-[#070a12] rounded-xl border border-[var(--border)] p-3 space-y-1.5 leading-relaxed text-[var(--muted-foreground)]">
                 <div class="flex justify-between text-slate-300">
+                  <span class="text-emerald-300 font-semibold">fn_801972C8 (player attack end guard)</span>
+                  <span>0x801972C8 (112 B) · <span class="text-emerald-300">112/112 linked bytes</span> (exact; unit remains NonMatching)</span>
+                </div>
+                <a class="text-emerald-300 underline" href="player-attack-end-guard-exact-match-report.md">Exact linked-byte evidence</a>
+                <div class="flex justify-between text-slate-300">
                   <span class="text-violet-300 font-semibold">fn_80117414 (player angle smoothing)</span>
                   <span>0x80117414 (96 B) · <span class="text-violet-300">22/24 linked words</span> (2 clamp deltas; not exact)</span>
                 </div>
