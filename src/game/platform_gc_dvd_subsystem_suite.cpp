@@ -193,6 +193,7 @@ CBufferedFile *GAMECUBE_Open(const char *pFilename, const char *pMode)
 
     register u32 fileSize = fileInfo.length;
     x_std::owner_ptr<CBufferedFile> file(new CBufferedFile(fileInfo, fileSize));
+    file->m_bEOF = 0;
     s_pFileList->push_back(file);
     return *(CBufferedFile **)((char *)s_pFileList->rbegin().position + 8);
 }

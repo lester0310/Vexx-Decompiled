@@ -104,7 +104,7 @@ struct CBufferedFile
     static void *operator new(size_t) __asm__("__nw__FUi");
 #endif
     CBufferedFile(const DVDFileInfo &info, u32 length)
-        : m_Filepos(0), m_Filesize(length), m_FileInfo(info), m_bEOF(0) {}
+        : m_Filepos(0), m_Filesize(length), m_FileInfo(info) {}
     ~CBufferedFile() { DVDClose(&m_FileInfo); }
 };
 
