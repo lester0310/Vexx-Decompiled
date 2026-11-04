@@ -5,7 +5,12 @@
 
 
 extern "C" {
-void fn_801BCCB0() {
-    // Subsystem routine
+typedef void (*Fn801BCCB0)(void *, int);
+
+void fn_801BCCB0(void *self) {
+    void *table = *(void **)((char *)self + 0x260);
+    short offset = *(short *)((char *)table + 0x260);
+    Fn801BCCB0 function = *(Fn801BCCB0 *)((char *)table + 0x264);
+    function((char *)self + offset, 2);
 }
 }

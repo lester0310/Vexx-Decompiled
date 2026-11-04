@@ -4,8 +4,13 @@
 
 
 
+class CGeneralAi {
+public:
+    void ResetTargets();
+};
+
 extern "C" {
-void fn_801BCD3C() {
-    // Subsystem routine
+void fn_801BCD3C(CGeneralAi *self) {
+    self->ResetTargets();
 }
 }
