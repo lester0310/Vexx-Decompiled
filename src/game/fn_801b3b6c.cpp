@@ -5,7 +5,17 @@
 
 
 extern "C" {
-void fn_801B3B6C() {
-    // Subsystem routine
+extern float lbl_80281EB4;
+extern float lbl_80281EB8;
+
+void fn_801B3B6C(char* self) {
+    char* p = *(char**)(self + 0x144);
+    float f = p ? *(float*)(p + 16) : lbl_80281EB8;
+    if (f > lbl_80281EB4) {
+        char* vt = *(char**)(self + 0x260);
+        short off = *(short*)(vt + 0x260);
+        void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 0x264);
+        fn(self + off, 22);
+    }
 }
 }
