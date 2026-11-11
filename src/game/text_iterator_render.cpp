@@ -1,9 +1,34 @@
-extern "C" void fn_801A0F64(const void* textIter, float* outPos)
-{
-    if (textIter != 0 && outPos != 0)
-    {
-        const char* t = static_cast<const char*>(textIter);
-        outPos[0] = *reinterpret_cast<const float*>(t + 0x38);
-        outPos[1] = *reinterpret_cast<const float*>(t + 0x3C);
+// Vexx (GJXP51) - Span Area 1: text_iterator_render
+// Address: 0x801A0F64 - 0x801A1028 (size 0xC4)
+// Symbol: fn_801A0F64
+
+extern "C" {
+extern int lbl_802A7B90;
+extern void* lbl_8031FDE0[];
+extern const char* lbl_802A7988[];
+void* __nw__FUi(unsigned int);
+void* fn_8012FF64(void*, int);
+
+static inline void VCall20(void* obj, int arg1, const char* str) {
+    char* vtable = *(char**)((char*)obj + 0x4C);
+    short offset = *(short*)(vtable + 0x20);
+    typedef void (*Func)(void*, int, const char*);
+    Func func = *(Func*)(vtable + 0x24);
+    func((char*)obj + offset, arg1, str);
+}
+
+void fn_801A0F64(void) {
+    if (lbl_802A7B90 != 0) return;
+    for (int i = 0; i < 11; i++) {
+        void* mem = __nw__FUi(0x50);
+        void* obj = fn_8012FF64(mem, 1);
+        lbl_8031FDE0[i] = obj;
+        *(int*)((char*)obj + 0x14) = 4;
+        VCall20(lbl_8031FDE0[i], 0, lbl_802A7988[i]);
+        *(int*)((char*)lbl_8031FDE0[i] + 0x40) = 0;
+        *(int*)((char*)lbl_8031FDE0[i] + 0x40) = 1;
+        *(int*)((char*)lbl_8031FDE0[i] + 0x10) = 0;
     }
+    lbl_802A7B90 = 1;
+}
 }
