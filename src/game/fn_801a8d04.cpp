@@ -5,7 +5,19 @@
 
 
 extern "C" {
-void fn_801A8D04() {
-    // Subsystem routine
+extern void* _m_pParticle__23CParticleFormulaHandler;
+extern const float lbl_802803F4;
+extern const float lbl_802803F8;
+extern const float lbl_802803FC;
+extern const float lbl_80280400;
+void UpdateEffectiveTime__9CParticleFv(void*);
+
+float fn_801A8D04(void) {
+    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
+    if (*(float*)(p + 0x108) < lbl_802803F4) {
+        UpdateEffectiveTime__9CParticleFv(p);
+    }
+    float t = *(float*)(p + 0x108);
+    return lbl_80280400 / (t * lbl_802803F8 + lbl_802803FC);
 }
 }
