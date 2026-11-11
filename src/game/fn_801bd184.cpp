@@ -2,10 +2,30 @@
 // Address: 0x801BD184 - 0x801BD210 (size 0x8C)
 // Symbol: fn_801BD184 (fn_801BD184)
 
+typedef void (*VFnI)(void*, int);
 
+struct VTableEntryI {
+    short delta;
+    short dummy;
+    VFnI fn;
+};
 
 extern "C" {
-void fn_801BD184() {
-    // Subsystem routine
+extern const float lbl_80282D24;
+
+void fn_801BD184(void* self) {
+    char* bytes = (char*)self;
+    void* physics = *(void**)(bytes + 0x144);
+    int state = physics != 0 ? *(int*)((char*)physics + 4) : 0;
+
+    if (state == 5) {
+        char* vtable = *(char**)(bytes + 0x260);
+        VTableEntryI* entry = (VTableEntryI*)(vtable + 0x260);
+        entry->fn((char*)self + entry->delta, 2);
+    } else if (!(*(float*)(bytes + 0x51C) > lbl_80282D24)) {
+        char* vtable = *(char**)(bytes + 0x260);
+        VTableEntryI* entry = (VTableEntryI*)(vtable + 0x260);
+        entry->fn((char*)self + entry->delta, 4);
+    }
 }
 }
