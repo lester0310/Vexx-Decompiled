@@ -3,16 +3,14 @@
 // Symbol: fn_801ADF1C (fn_801ADF1C)
 
 extern "C" {
-int fn_802547E0(void*);
+int fn_802547E0(void*, void*);
 void fn_80254298(void*, void*);
 
 int fn_801ADF1C(char* self, char* arg) {
-    register char* a asm("r31") = arg;
-    register char* target asm("r30") = self + 0x2F8;
-    int res = fn_802547E0(target);
-    register int ret asm("r29") = 0;
-    if (res == 0 && a[0x30] == 0) {
-        fn_80254298(target, a);
+    int ret = 0;
+    char* target = self + 0x2F8;
+    if (fn_802547E0(target, arg) == 0 && arg[0x30] == 0) {
+        fn_80254298(target, arg);
         ret = 1;
     }
     return ret;
