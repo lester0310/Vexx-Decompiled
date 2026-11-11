@@ -2,10 +2,44 @@
 // Address: 0x80197484 - 0x80197548 (size 0xC4)
 // Symbol: fn_80197484 (fn_80197484)
 
-
-
 extern "C" {
-void fn_80197484() {
-    // Subsystem routine
+void fn_80197574(void*);
+void fn_8023F044(void*, void*);
+void fn_8025134C(void*, void*);
+void __dt_t8safe_ptr1Z6CActor(void*, int);
+// `short` (rather than `void`) is required to reproduce the retail scheduling;
+// the value is ignored. Resolved by the existing
+// `PROVIDE (__dt_t8safe_ptr1Z6CActor = 0x802257C0)` alias for the destructor call.
+short link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+extern void* _g_JinxedGame;
+void fn_80043B9C(void*, int, int, int, int, int, int);
+void fn_800D3F30(void*);
 }
+
+extern "C" int fn_80197484(char* self, void* arg2, int arg3) {
+    switch (arg3) {
+    case 5:
+        fn_80197574(self);
+        break;
+    case 7: {
+        char tmp[16];
+        fn_8023F044(tmp, arg2);
+        fn_8025134C(self + 0xAC4, tmp);
+        __dt_t8safe_ptr1Z6CActor(tmp, 2);
+        break;
+    }
+    case 9: {
+        char* p = self + 0xAE4;
+        link__t8safe_ptr1Z6CActorP6CActor(p, 0);
+        void* game = _g_JinxedGame;
+        int x = *(int*)(self + 0xAF4);
+        *(int*)(self + 0xAF0) = 1;
+        fn_80043B9C(game, x, -10, 0, 0, 1, 0);
+        break;
+    }
+    default:
+        fn_800D3F30(self);
+        break;
+    }
+    return 0;
 }
