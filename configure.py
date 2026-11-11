@@ -1417,7 +1417,7 @@ config.libs = [
         Object(Matching, "game/fn_801a2f10.cpp"),
         Object(NonMatching, "game/cvexxtextmessage_ct.cpp"),
         Object(Matching, "game/cvexxtextmessage_setup.cpp"),
-        Object(NonMatching, "game/fn_801a3124.cpp"),
+        Object(Matching, "game/fn_801a3124.cpp"),
         Object(Matching, "game/fn_801a31e8.cpp"),
         Object(Matching, "game/fn_801a3278.cpp"),
         Object(Matching, "game/fn_801a3284.cpp"),
