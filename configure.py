@@ -342,7 +342,7 @@ config.libs = [
             Object(NonMatching, "game/actor_draw_dist.cpp"),
             Object(NonMatching, "game/actor_max_draw_dist.cpp"),
             Object(Matching, "game/actor_type_info.cpp"),
-            Object(NonMatching, "game/actor_class_name.cpp"),
+            Object(Matching, "game/actor_class_name.cpp"),
             Object(NonMatching, "game/actor_spatial_grid_morph_suite.cpp"),
             Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp"),
                         Object(NonMatching, "game/player_attack_combo1.cpp"),
