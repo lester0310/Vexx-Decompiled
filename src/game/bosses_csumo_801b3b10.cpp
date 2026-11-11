@@ -1,9 +1,12 @@
 class CActor {};
 
 template <class T>
-class safe_ptr {
+class safe_ptr;
+
+template <>
+class safe_ptr<CActor> {
 public:
-    T* operator()() const;
+    CActor* operator()() const;
 };
 
 extern "C" {
