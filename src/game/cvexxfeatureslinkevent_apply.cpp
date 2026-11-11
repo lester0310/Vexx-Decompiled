@@ -1,27 +1,17 @@
 class CActor;
-class CPlayerObject {
-public:
-    void BattleCamOn();
-};
-
-class CJinxedGame {
-public:
-    CPlayerObject* Player() const;
-};
-
-class CGame {
-public:
-    void NarrateLink(CActor*, const char*, ...);
-};
 
 extern "C" {
-extern CJinxedGame* _g_JinxedGame;
-extern CGame* _g_Game;
+extern void* _g_JinxedGame;
+extern void* _g_Game;
 extern const char lbl_802767B0[];
 
-void fn_80196A38(CPlayerObject*);
-void fn_80198170(CPlayerObject*);
-void fn_80198198(CPlayerObject*);
+void* Player__11CJinxedGameCFv(void* self);
+void NarrateLink__5CGameFP6CActorPCce(void* self, CActor* actor,
+                                      const char* text, ...);
+void BattleCamOn__13CPlayerObject(void* self);
+void fn_80196A38(void*);
+void fn_80198170(void*);
+void fn_80198198(void*);
 }
 
 class CVexxFeaturesLinkEvent {
@@ -32,11 +22,11 @@ public:
 };
 
 void CVexxFeaturesLinkEvent::Apply(CActor* a, CActor* b, CActor* target) const {
-    CPlayerObject* player = _g_JinxedGame->Player();
-    _g_Game->NarrateLink(target, lbl_802767B0);
+    void* player = Player__11CJinxedGameCFv(_g_JinxedGame);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_802767B0);
     if (player) {
         if (flags & 1) {
-            player->BattleCamOn();
+            BattleCamOn__13CPlayerObject(player);
         } else if (flags & 2) {
             fn_80196A38(player);
         }
