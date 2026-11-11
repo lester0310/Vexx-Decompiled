@@ -2,9 +2,11 @@ class CActor;
 class CCollision;
 class CCollisionResponse;
 
+extern "C" void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(
+    CActor* self, CActor& other, CCollision& col, CCollisionResponse& resp);
+
 class CActor {
 public:
-    void HandleCollisionToActor(CActor& other, CCollision& col, CCollisionResponse& resp);
     bool IsPlayer() const {
         return (m_actor_flags & 2) != 0;
     }
@@ -23,7 +25,8 @@ public:
 
 void CSubtractRingPickup::HandleCollisionToActor(CActor& other, CCollision& col, CCollisionResponse& resp)
 {
-    CActor::HandleCollisionToActor(other, col, resp);
+    HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(
+        this, other, col, resp);
     bool isPlayer = true;
     if (!(other.m_actor_flags & 2)) {
         isPlayer = false;

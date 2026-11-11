@@ -1,5 +1,5 @@
 extern "C" {
-void AddSpecialties__6CActorFv(void* self);
+void AddSpecialties__6CActor(void* self);
 
 void SetTrackingId__6CActorFPCv(void* self, const void* id)
 {
@@ -10,7 +10,7 @@ void SetTrackingId__6CActorFPCv(void* self, const void* id)
     } else if (id != 0) {
         bool no_spec = (spec == 0);
         if (no_spec) {
-            AddSpecialties__6CActorFv(self);
+            AddSpecialties__6CActor(self);
         }
         spec = *(void**)((char*)self + 0x20C);
         *(const void**)((char*)spec + 0x54) = id;

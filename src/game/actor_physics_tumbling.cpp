@@ -2,7 +2,7 @@ extern "C" {
 void* __nw__FUi(unsigned int);
 void* __ct__16CTumblingPhysicsFv(void*);
 void __builtin_delete(void*);
-void AddSpecialties__6CActorFv(void*);
+void AddSpecialties__6CActor(void*);
 
 void AddTumblingPhysics__6CActorFv(void* this_ptr) {
     char* self = (char*)this_ptr;
@@ -14,7 +14,7 @@ void AddTumblingPhysics__6CActorFv(void* this_ptr) {
     }
     if (phys) return;
     if (no_spec) {
-        AddSpecialties__6CActorFv(self);
+        AddSpecialties__6CActor(self);
     }
     char* spec2 = *(char**)(self + 0x20C);
     void* nw = __ct__16CTumblingPhysicsFv(__nw__FUi(0x10));
