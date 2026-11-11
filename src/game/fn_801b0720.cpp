@@ -1,11 +1,34 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b0720
-// Address: 0x801B0720 - 0x801B07BC (size 0x9C)
-// Symbol: fn_801B0720 (fn_801B0720)
-
-
+// Vexx (GJXP51)
+// Symbol: fn_801B0720
 
 extern "C" {
-void fn_801B0720() {
-    // Subsystem routine
+extern const float lbl_8028160C;
+extern const float lbl_80281608;
+
+void fn_801CF960(void *self);
+
+void fn_801B0720(void *object) {
+    char *self = (char *)object;
+    void *physics = *(void **)(self + 0x144);
+    float value = physics != 0
+        ? *(float *)((char *)physics + 0x10)
+        : lbl_8028160C;
+
+    if (value > lbl_80281608) {
+        char *vtable = *(char **)(self + 0x260);
+        short offset = *(short *)(vtable + 0x3A0);
+        typedef void (*Callback)(void *);
+        Callback cb = *(Callback *)(vtable + 0x3A4);
+        cb(self + offset);
+        fn_801CF960(self);
+    }
+
+    if (*(unsigned char *)(self + 0x6C) != 0) {
+        char *vtable = *(char **)(self + 0x260);
+        short offset = *(short *)(vtable + 0x260);
+        typedef void (*Callback)(void *, int);
+        Callback cb = *(Callback *)(vtable + 0x264);
+        cb(self + offset, 13);
+    }
 }
 }
