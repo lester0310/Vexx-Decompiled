@@ -7,26 +7,17 @@ void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, un
 void fn_80043B9C(void* game, void* item, int, int, int, int, int);
 void fn_8019EE80(void* self);
 void fn_8019B670(void* self, int flags);
-}
 
-class CActorBase {
-public:
-    virtual ~CActorBase();
-};
-
-class CActorSub : public CActorBase {
-public:
-    virtual ~CActorSub();
-    char pad[0x68]; // up to 0x2c8 (0x260 + 0x68 = 0x2c8)
-    void* field_2c8;
-};
-
-CActorSub::~CActorSub() {
+void fn_8019E768(void* self, int flags) {
+    void* vtable = &lbl_802B68B8;
     void* game = _g_JinxedGame;
+    *(void**)((char*)self + 0x260) = vtable;
     void* item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)((char*)game + 0xb0), lbl_80273BF4, 0x80);
     fn_80043B9C(game, item, 0, 0, 0, 1, 0);
-    if (field_2c8) {
-        field_2c8 = 0;
-        fn_8019EE80(this);
+    if (*(void**)((char*)self + 0x2C8) != 0) {
+        *(void**)((char*)self + 0x2C8) = 0;
+        fn_8019EE80(self);
     }
+    fn_8019B670(self, flags);
+}
 }
