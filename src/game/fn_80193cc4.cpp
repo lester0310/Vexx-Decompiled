@@ -10,16 +10,19 @@ void SetCollides__6CActorFi(void *actor, int enabled);
 void *fn_80182754(void *actor);
 
 void fn_80193CC4(void *actor) {
-    void *physics;
+    float *physics;
     void *camera;
 
     if (*(void **)((char *)actor + 0x114) == 0)
         AddPhysics__6CActorFv(actor);
 
-    physics = *(void **)((char *)actor + 0x114);
-    *(float *)((char *)physics + 0x1C) = lbl_8027CD08;
-    *(float *)((char *)physics + 0x20) = lbl_8027CD08;
-    *(float *)((char *)physics + 0x24) = lbl_8027CD08;
+    physics = (float *)*(void **)((char *)actor + 0x114);
+    {
+        float *v = (float *)((char *)physics + 0x1C);
+        v[2] = lbl_8027CD08;
+        v[1] = lbl_8027CD08;
+        *(float *)((char *)physics + 0x1C) = lbl_8027CD08;
+    }
     SetCollides__6CActorFi(actor, 1);
     *(unsigned int *)((char *)actor + 0x40) |= 0x20;
 
