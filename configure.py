@@ -1137,7 +1137,7 @@ config.libs = [
         Object(Matching, "game/fn_801968d4.cpp"),
         Object(Matching, "game/fn_80196948.cpp"),
         Object(Matching, "game/fn_8019696c.cpp"),
-        Object(NonMatching, "game/cplayerobject_handlefirstpersontoggle.cpp"),
+        Object(Matching, "game/cplayerobject_handlefirstpersontoggle.cpp"),
         Object(Matching, "game/cplayerobject_firstpersonoff.cpp"),
         Object(Matching, "game/cplayerobject_battlecamon.cpp"),
         Object(Matching, "game/fn_80196a38.cpp"),

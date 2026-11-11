@@ -2,10 +2,29 @@
 // Address: 0x80196990 - 0x80196A20 (size 0x90)
 // Symbol: CPlayerObject::HandleFirstPersonToggle (HandleFirstPersonToggle)
 
-
-
 extern "C" {
-void HandleFirstPersonToggle() {
-    // Subsystem routine
+void FirstPersonOff__13CPlayerObject(void*);
+int fn_80177690(void*);
+void fn_80177E28(void*);
+
+void HandleFirstPersonToggle__13CPlayerObject(void* self) {
+    void* p = *(void**)((char*)self + 0x144);
+    void* q = p;
+    bool isNull = (p == 0);
+    int t1 = 0;
+    int t2;
+    if (!isNull) t1 = *(int*)q;
+    if (t1 == 26) goto off;
+    t2 = 0;
+    if (!isNull) t2 = *(int*)q;
+    if (t2 == 215) goto off;
+    if (*(int*)((char*)self + 0xBDC) == 0) goto cont;
+off:
+    FirstPersonOff__13CPlayerObject(self);
+    goto end;
+cont:
+    if (fn_80177690(self)) fn_80177E28(self);
+end:
+    ;
 }
 }
