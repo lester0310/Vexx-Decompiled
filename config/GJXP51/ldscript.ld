@@ -13,6 +13,10 @@ PROVIDE (_15CollisionOctree.m_DebugCountForRayLeafCheck = 0x802A64A8);
 PROVIDE (_15CollisionOctree.m_DebugCountForEarlyOutRayLeafCheck = 0x802A64AC);
 PROVIDE (ResetTargets__10CGeneralAi = 0x801CF960);
 PROVIDE (empty__CQ25x_stdt4list2ZP13CScreenSpriteZQ25x_std9allocator = 0x8024FACC);
+PROVIDE (__cl__Ct8safe_ptr1Z6CActor = 0x8023F414);
+PROVIDE (EndAttack__13CPlayerObject = 0x80197478);
+PROVIDE (AttemptToHandleMightyGauntlets__13CPlayerObject = 0x80180578);
+PROVIDE (Parse__10CSoundInfoPv = 0x8007E83C);
 SECTIONS
 {
 	.comment :{ *(.comment)}

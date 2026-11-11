@@ -1,24 +1,18 @@
 class CActor;
-class CPlayerObject {
-public:
+
+struct CPlayerObject {
     char pad[0xa5c];
     unsigned int field_a5c;
 };
 
-class CJinxedGame {
-public:
-    CPlayerObject* Player() const;
-};
-
-class CGame {
-public:
-    void NarrateLink(CActor*, const char*, ...);
-};
-
 extern "C" {
-extern CJinxedGame* _g_JinxedGame;
-extern CGame* _g_Game;
+extern void* _g_JinxedGame;
+extern void* _g_Game;
 extern const char lbl_80276780[];
+
+void* Player__11CJinxedGameCFv(void* self);
+void NarrateLink__5CGameFP6CActorPCce(void* self, CActor* actor,
+                                      const char* text, ...);
 
 struct EventData {
     char pad[0x2c];
@@ -27,8 +21,9 @@ struct EventData {
 };
 
 void fn_8016368C(EventData* self, CActor* a, CActor* b, CActor* target) {
-    CPlayerObject* player = _g_JinxedGame->Player();
-    _g_Game->NarrateLink(target, lbl_80276780);
+    CPlayerObject* player =
+        (CPlayerObject*)Player__11CJinxedGameCFv(_g_JinxedGame);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_80276780);
     if (player) {
         unsigned int cur = player->field_a5c;
         if (self->field_2c & 1) {
@@ -42,4 +37,3 @@ void fn_8016368C(EventData* self, CActor* a, CActor* b, CActor* target) {
     }
 }
 }
-

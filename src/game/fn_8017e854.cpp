@@ -22,16 +22,17 @@ public:
 
         bool HasMore() const { return m_node != 0; }
         CActor* operator*() const { return m_node; }
-        CConstDeepIterator& operator++();
     };
 };
 
 extern "C" {
+void __pp__Q210CActorTree18CConstDeepIteratorFv(void* self);
+
 int fn_8017E854(void* player) {
     char* pPlayer = (char*)player;
     char* level = *(char**)(pPlayer + 0x58);
     CActorTree* tree = *(CActorTree**)(level + 0xAC);
-    for (CActorTree::CConstDeepIterator it(tree); it.HasMore(); ++it) {
+    for (CActorTree::CConstDeepIterator it(tree); it.HasMore();) {
         CActor* actor = *it;
         if (actor->m_active != 0) {
             int canCarry = 1;
@@ -50,6 +51,7 @@ int fn_8017E854(void* player) {
                 }
             }
         }
+        __pp__Q210CActorTree18CConstDeepIteratorFv(&it);
     }
     return 0;
 }

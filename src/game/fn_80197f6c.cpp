@@ -1,11 +1,8 @@
-class CJinxedCamera {
-public:
-    unsigned int FollowBehavior() const;
-};
-
 extern "C" {
+unsigned int FollowBehavior__13CJinxedCameraCFv(void* self);
+
 int fn_80197F6C(char* self, void* target) {
-    if ((*(CJinxedCamera**)(self + 0x58))->FollowBehavior() & 0x10) {
+    if (FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) {
         char* cam = *(char**)(self + 0x58);
         char* obj = *(char**)(cam + 0x3ac);
         char* vtbl = *(char**)(obj + 0x260);
@@ -26,4 +23,3 @@ int fn_80197F6C(char* self, void* target) {
     return *(void**)(self + 0xd98) != target;
 }
 }
-

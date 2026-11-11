@@ -1,9 +1,5 @@
-class CPlayerObject {
-public:
-    void EndAttack();
-};
-
 extern "C" {
+void EndAttack__13CPlayerObject(void* self);
 extern void* _g_JinxedGame;
 int fn_800D4634(void*, int);
 void Clear__20CRecentPlayerAttacks(void*);
@@ -14,7 +10,7 @@ void fn_800CCCBC(void*, int);
 
 int fn_8017A2EC(void* player, int attackId) {
     char* p = (char*)player;
-    ((CPlayerObject*)player)->EndAttack();
+    EndAttack__13CPlayerObject(player);
     *(int*)(p + 0xA3C) = 0;
     if (attackId == 0x81) {
         switch (*(int*)(p + 0x8AC)) {

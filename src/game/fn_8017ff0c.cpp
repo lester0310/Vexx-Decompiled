@@ -9,12 +9,8 @@ bool fn_80197980(void*);
 void fn_80180E90(void*);
 }
 
-class CPlayerObject {
-public:
-    bool AttemptToHandleMightyGauntlets();
-};
-
 extern "C" {
+bool AttemptToHandleMightyGauntlets__13CPlayerObject(void* self);
 bool fn_8017FF0C(void* self, int action) {
     bool ret = false;
     bool enabled = (*(unsigned int*)((char*)self + 0xA5C) & (1 << action)) != 0;
@@ -42,7 +38,7 @@ bool fn_8017FF0C(void* self, int action) {
             ret = fn_80197980(self);
             break;
         case 13:
-            ret = ((CPlayerObject*)self)->AttemptToHandleMightyGauntlets();
+            ret = AttemptToHandleMightyGauntlets__13CPlayerObject(self);
             break;
         case 11:
             fn_80180E90(self);
