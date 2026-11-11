@@ -11,10 +11,10 @@ void fn_801951D8(void* actor)
 
     char* physics = *reinterpret_cast<char**>(p + 0x114);
     float zero = lbl_8027CD9C;
-    *reinterpret_cast<float*>(physics + 0x20) = zero;
-    *reinterpret_cast<float*>(physics + 0x24) = zero;
-    *reinterpret_cast<float*>(physics + 0x1C) = zero;
-
+    float* base = reinterpret_cast<float*>(physics + 0x1C);
+    base[2] = zero;
+    base[1] = zero;
+    base[0] = zero;
     if (*reinterpret_cast<int*>(p + 0xA34) != 0)
     {
         char* vtable = *reinterpret_cast<char**>(p + 0x260);

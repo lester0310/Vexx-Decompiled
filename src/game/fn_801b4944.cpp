@@ -21,10 +21,11 @@ void fn_801B4944(void* self) {
         char* phys = *(char**)((char*)self + 0x144);
         VMethod* m = (VMethod*)(vtable + 0x6B0);
         short offset = m->delta;
+        char* target = (char*)self + offset;
         if (phys != 0) {
             arg = *(int*)phys;
         }
-        if (m->fn((char*)self + offset, arg) == 0) {
+        if (m->fn(target, arg) == 0) {
             void* level = *(void**)((char*)self + 0x58);
             void* player = Player__6CLevelCFi(level, 0);
             AddPublicSetting__6CActorFQ26CActor17PublicSettingType(player, 0x2000);

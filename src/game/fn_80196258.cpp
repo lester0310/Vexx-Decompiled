@@ -16,8 +16,9 @@ void fn_80196258(void* actor)
 
     char* physics = *reinterpret_cast<char**>(p + 0x114);
     float zero = lbl_8027CDEC;
-    *reinterpret_cast<float*>(physics + 0x20) = zero;
-    *reinterpret_cast<float*>(physics + 0x24) = zero;
-    *reinterpret_cast<float*>(physics + 0x1C) = zero;
+    float* f = reinterpret_cast<float*>(physics + 0x1c);
+    f[2] = zero;
+    f[1] = zero;
+    f[0] = zero;
 }
 }

@@ -20,11 +20,10 @@ void fn_8019D450(void* thisPtr) {
     fn_800BCCFC(self);
     fn_8019B8A0(self, **(void***)(self + 0x278));
 
-    int* slots = (int*)(self + 0x2F4);
-    const int* base = lbl_802A7B54;
-
     int r27 = 0;
     while (r27 < *(int*)(self + 0x2A4)) {
+        int* slots = (int*)(self + 0x2F4);
+        const int* base = lbl_802A7B54;
         void* actor = *(void**)(self + 0x314 + r27 * 4);
         int r31 = 0;
         if (*(void**)((char*)actor + 0x228) != 0) {
@@ -35,8 +34,8 @@ void fn_8019D450(void* thisPtr) {
         if (r31 != 0) {
             void* r3 = fn_800D5F8C(actor);
             int idx = *(int*)((char*)r3 + 4);
-            int slot = *(int*)((char*)actor + 0x5BC);
-            slots[slot] = base[idx];
+            int slot = *(int*)((char*)actor + 0x5BC) * 4;
+            *(int*)((char*)slots + slot) = base[idx];
         }
 
         int flag = 1;
@@ -55,16 +54,18 @@ void fn_8019D450(void* thisPtr) {
     }
 
     int limit = *(int*)(self + 0x2AC) + 1;
+    r27 = 0;
     if (limit > 0) {
-        int i = 0;
-        int* p = slots;
+        int* p = (int*)(self + 0x2F4);
+        int off = 0;
         do {
             if (*p == -1) {
-                *p = lbl_802A7B54[i];
+                *p = *(const int*)((const char*)lbl_802A7B54 + off);
             }
-            i++;
+            r27++;
             p++;
-        } while (i < *(int*)(self + 0x2AC) + 1);
+            off += 4;
+        } while (r27 < *(int*)(self + 0x2AC) + 1);
     }
 }
 }

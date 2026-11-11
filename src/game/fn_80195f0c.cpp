@@ -12,10 +12,10 @@ void fn_80195F0C(void* actor)
 
     char* physics = *reinterpret_cast<char**>(p + 0x114);
     float zero = lbl_8027CDE4;
-    *reinterpret_cast<float*>(physics + 0x20) = zero;
-    *reinterpret_cast<float*>(physics + 0x24) = zero;
-    *reinterpret_cast<float*>(physics + 0x1C) = zero;
-
+    float* f = reinterpret_cast<float*>(physics + 0x1c);
+    f[2] = zero;
+    f[1] = zero;
+    f[0] = zero;
     fn_801815D8(actor);
     *reinterpret_cast<unsigned int*>(p + 0x44) |= 0x01000000;
 }
