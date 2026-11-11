@@ -564,7 +564,7 @@ config.libs = [
             Object(NonMatching, "game/text_iterator_cause.cpp"),
             Object(NonMatching, "game/text_iterator_step.cpp"),
             Object(Matching, "game/text_iterator_init.cpp"),
-            Object(NonMatching, "game/text_iterator_parse.cpp"),
+            Object(Matching, "game/text_iterator_parse.cpp"),
             Object(Matching, "game/text_iterator_token.cpp"),
             Object(Matching, "game/text_iterator_setup.cpp"),
             Object(NonMatching, "game/text_iterator_ctor.cpp"),

@@ -1,10 +1,24 @@
-extern "C" int fn_801A0AD8(void* textIter, const char* str)
-{
-    if (textIter != 0 && str != 0)
-    {
-        char* t = static_cast<char*>(textIter);
-        *reinterpret_cast<const char**>(t + 0x10) = str;
-        return 1;
+// Vexx (GJXP51) - Span Area 1: text_iterator_parse
+// Address: 0x801A0AD8 - 0x801A0B64 (size 0x8C)
+// Symbol: CTextIterator::ParseProperty
+
+extern "C" {
+extern char lbl_8027DC98[];
+extern char lbl_8027DCD8[];
+extern char lbl_8027DCE0[];
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+int fn_800827C4(void*, void*, void*, void*);
+int fn_800C9194(void*, void*);
+
+int ParseProperty__13CTextIteratorP9CProperty(void* self, void* prop) {
+    int ret = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(prop, self, lbl_8027DC98) != 0) {
+        ret = 1;
+    } else if (fn_800827C4((char*)self + 0x26C, prop, lbl_8027DCD8, lbl_8027DCE0) != 0) {
+        ret = 1;
+    } else if (fn_800C9194(self, prop) != 0) {
+        ret = 1;
     }
-    return 0;
+    return ret;
+}
 }
