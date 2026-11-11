@@ -1012,7 +1012,7 @@ config.libs = [
         Object(Matching, "game/fn_80194850.cpp"),
         Object(Matching, "game/cplayerobject_waterleaptoshoreadvance.cpp"),
         Object(NonMatching, "game/fn_80194884.cpp"),
-        Object(NonMatching, "game/fn_80194938.cpp"),
+        Object(Matching, "game/fn_80194938.cpp"),
         Object(NonMatching, "game/fn_8019499c.cpp"),
         Object(NonMatching, "game/fn_80194a64.cpp"),
         Object(Matching, "game/fn_80194aec.cpp"),
