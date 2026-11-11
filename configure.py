@@ -445,7 +445,7 @@ config.libs = [
             Object(NonMatching, "game/player_water_current.cpp"),
             Object(NonMatching, "game/player_water_buoyancy.cpp"),
             Object(Matching, "game/player_water_exit.cpp"),
-            Object(NonMatching, "game/player_glide_roll.cpp"),
+            Object(Matching, "game/player_glide_roll.cpp"),
                         Object(NonMatching, "game/player_swim_drift.cpp"),
             Object(NonMatching, "game/player_swim_paddle.cpp"),
             Object(NonMatching, "game/player_swim_boost.cpp"),
