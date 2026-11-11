@@ -11,6 +11,7 @@ void fn_8017A820(void *self, int enabled);
 void fn_8016A064(void *self, float elapsed);
 
 void fn_80193AD4(void *self, float elapsed) {
+    volatile int dummy[2];
     if (fn_80251790((char *)self + 0x530, 7) == 0 &&
         fn_80181D9C(self) != 0) {
         void *callback = *(void **)((char *)self + 0x260);
