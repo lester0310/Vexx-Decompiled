@@ -1,11 +1,33 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019b958
-// Address: 0x8019B958 - 0x8019B9F0 (size 0x98)
-// Symbol: fn_8019B958 (fn_8019B958)
-
-
+#include "safe_ptr.hpp"
 
 extern "C" {
-void fn_8019B958() {
-    // Subsystem routine
+extern char lbl_802B51C0;
+extern char lbl_802B5510;
+
+void fn_80252660(void *list, unsigned int flags);
+void fn_802525E8(void *allocator, void *begin, void *end, ...);
+void fn_80252244(void *vector, unsigned int flags);
+void __dt__6CActorFv(void *object, unsigned int flags);
+
+struct AllocData {
+    char alloc_byte;
+    char pad[7];
+    char pad_alloc[8];
+};
+
+void fn_8019B958(void *object, unsigned int flags) {
+    AllocData alloc;
+
+    *(void **)((char *)object + 0x260) = &lbl_802B51C0;
+    void *vector = (char *)object + 0x274;
+    fn_80252660((char *)object + 0x2B0, 2);
+    ((safe_ptr<CActor> *)((char *)object + 0x2A4))->~safe_ptr();
+
+    *(void **)((char *)object + 0x260) = &lbl_802B5510;
+    alloc.alloc_byte = 0;
+    fn_802525E8(alloc.pad_alloc, *(void **)((char *)vector + 0x4),
+                *(void **)((char *)vector + 0x8), &alloc.alloc_byte);
+    fn_80252244(vector, 2);
+    __dt__6CActorFv(object, flags);
 }
 }

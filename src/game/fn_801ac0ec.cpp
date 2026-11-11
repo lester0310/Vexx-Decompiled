@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801AC0EC() {
-    // Subsystem routine
+extern unsigned char m_dynamic_cast_info__13CJinxedCamera[];
+
+void* fn_801AC0EC() {
+    return m_dynamic_cast_info__13CJinxedCamera;
 }
 }

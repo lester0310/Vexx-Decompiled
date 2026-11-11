@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801AC348() {
-    // Subsystem routine
+void fn_800CBFD4(void *self);
+
+void fn_801AC348(void *self) {
+    fn_800CBFD4(self);
 }
 }

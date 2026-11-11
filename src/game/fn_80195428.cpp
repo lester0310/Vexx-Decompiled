@@ -1,11 +1,24 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195428
-// Address: 0x80195428 - 0x80195498 (size 0x70)
-// Symbol: fn_80195428 (fn_80195428)
-
-
-
 extern "C" {
-void fn_80195428() {
-    // Subsystem routine
+void fn_8016D960(void*);
+void fn_8017E384(void*);
+
+void fn_80195428(void* actor)
+{
+    char* p = static_cast<char*>(actor);
+    if (*reinterpret_cast<int*>(p + 0xD30) == 0)
+    {
+        *reinterpret_cast<unsigned int*>(p + 0x44) &= 0xFEFFFFFF;
+
+        char* vtable = *reinterpret_cast<char**>(p + 0x260);
+        short thisOffset = *reinterpret_cast<short*>(vtable + 0x260);
+        typedef void (*Callback)(void*, int);
+        Callback callback = *reinterpret_cast<Callback*>(vtable + 0x264);
+        callback(p + thisOffset, 0x1E);
+    }
+    else
+    {
+        fn_8016D960(actor);
+        fn_8017E384(actor);
+    }
 }
 }

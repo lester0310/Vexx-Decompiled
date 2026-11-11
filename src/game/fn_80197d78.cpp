@@ -1,11 +1,36 @@
-// Vexx (GJXP51) - Span Area 1: fn_80197d78
-// Address: 0x80197D78 - 0x80197E38 (size 0xC0)
-// Symbol: fn_80197D78 (fn_80197D78)
-
-
-
 extern "C" {
-void fn_80197D78() {
-    // Subsystem routine
+int fn_801983CC(void*);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+
+void fn_80197D78(char* self, int mode, char* actor, int flag) {
+    switch (mode) {
+    case 1: {
+        *(int*)(self + 0x564) = mode;
+        if (fn_801983CC(self) == 0) {
+            void* sp = self + 0x578;
+            char* target;
+            if (flag == 0 || (*(int*)(actor + 0x268) & 0x100) == 0) {
+                target = 0;
+            } else {
+                int b = 1;
+                if ((*(unsigned int*)(actor + 0x34) & 0x40) == 0)
+                    b = 0;
+                if (b != 0)
+                    target = 0;
+                else
+                    target = actor;
+            }
+            link__t8safe_ptr1Z6CActorP6CActor(sp, target);
+        }
+        break;
+    }
+    case 2:
+        *(int*)(self + 0x568) = 1;
+        break;
+    case 3:
+        *(int*)(self + 0x56c) = 1;
+        break;
+    }
 }
 }
+

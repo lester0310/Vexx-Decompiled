@@ -1,11 +1,17 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ac96c
-// Address: 0x801AC96C - 0x801AC9C0 (size 0x54)
-// Symbol: fn_801AC96C (fn_801AC96C)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801AC96C() {
-    // Subsystem routine
+int FollowBehavior__13CJinxedCameraCFv(void*);
+void* fn_801ACA04(void*);
+void* fn_801ACA28(void*);
+void fn_8020F4F4(void*);
+void fn_801ADFD0(void*);
+
+void fn_801AC96C(char* self) {
+    void* camera = *(void**)(self + 0x58);
+    if ((FollowBehavior__13CJinxedCameraCFv(camera) & 0x10) == 0) {
+        fn_8020F4F4(fn_801ACA04(self));
+    } else {
+        fn_801ADFD0(fn_801ACA28(self));
+    }
 }
 }

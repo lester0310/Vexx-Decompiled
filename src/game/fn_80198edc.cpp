@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_80198EDC() {
-    // Subsystem routine
+void fn_80198EDC(void *object) {
+    *(unsigned int *)((char *)object + 0xFBC) = 0;
 }
 }

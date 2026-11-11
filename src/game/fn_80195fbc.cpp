@@ -1,11 +1,9 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195fbc
-// Address: 0x80195FBC - 0x80195FE8 (size 0x2C)
-// Symbol: fn_80195FBC (fn_80195FBC)
-
-
-
 extern "C" {
-void fn_80195FBC() {
-    // Subsystem routine
+void fn_80181688(void*, int);
+
+void fn_80195FBC(void* self)
+{
+    *reinterpret_cast<int*>(static_cast<char*>(self) + 0x8AC) = 1;
+    fn_80181688(self, 1);
 }
 }

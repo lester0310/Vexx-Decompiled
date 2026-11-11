@@ -1,11 +1,27 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195bac
-// Address: 0x80195BAC - 0x80195C54 (size 0xA8)
-// Symbol: fn_80195BAC (fn_80195BAC)
-
-
-
 extern "C" {
-void fn_80195BAC() {
-    // Subsystem routine
+void fn_8016B124(void* self, int);
+void fn_801979FC(void* self);
+
+void fn_80195BAC(void* self) {
+    if ((*(unsigned int*)((char*)self + 0xa6c) & 1) != 0) {
+        fn_8016B124(self, 0);
+    }
+    if (*(int*)((char*)self + 0xa34) != 0) {
+        if (*(int*)((char*)self + 0x84c) != 0) {
+            void* vtbl = *(void**)((char*)self + 0x260);
+            typedef void (*VFunc)(void*, int);
+            short off = *(short*)((char*)vtbl + 0x260);
+            VFunc fn = *(VFunc*)((char*)vtbl + 0x264);
+            fn((char*)self + off, 1);
+        } else if (*(int*)((char*)self + 0x8ac) == 1) {
+            fn_801979FC(self);
+        } else {
+            void* vtbl = *(void**)((char*)self + 0x260);
+            typedef void (*VFunc)(void*, int);
+            short off = *(short*)((char*)vtbl + 0x260);
+            VFunc fn = *(VFunc*)((char*)vtbl + 0x264);
+            fn((char*)self + off, 0x1e);
+        }
+    }
 }
 }

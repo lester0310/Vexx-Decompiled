@@ -1,11 +1,24 @@
-// Vexx (GJXP51) - Span Area 1: crecentplayerattacks_addrecentvictim
-// Address: 0x801671A0 - 0x801671CC (size 0x2C)
-// Symbol: CRecentPlayerAttacks::AddRecentVictim (AddRecentVictim)
+class CActor;
 
+namespace x_std {
+template <class T>
+class allocator {};
 
-
-extern "C" {
-void AddRecentVictim() {
-    // Subsystem routine
+template <class T, class Allocator = allocator<T> >
+class vector {
+public:
+    void push_back(const T& val);
+};
 }
+
+class CRecentPlayerAttacks {
+public:
+    char pad[0x10];
+    x_std::vector<CActor*> m_victims;
+
+    void AddRecentVictim(CActor* pVictim);
+};
+
+void CRecentPlayerAttacks::AddRecentVictim(CActor* pVictim) {
+    m_victims.push_back(pVictim);
 }

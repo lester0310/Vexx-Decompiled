@@ -2,10 +2,13 @@
 // Address: 0x80196CE0 - 0x80196D00 (size 0x20)
 // Symbol: fn_80196CE0 (fn_80196CE0)
 
-
-
 extern "C" {
-void fn_80196CE0() {
-    // Subsystem routine
+extern const float lbl_8027CE84;
+float fn_80196CE0(void *object) {
+    char *bytes = (char *)object;
+    if (*(int *)(bytes + 0x8C4) == 0) {
+        return lbl_8027CE84;
+    }
+    return *(float *)(bytes + 0x930);
 }
 }

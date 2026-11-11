@@ -1,11 +1,9 @@
-// Vexx (GJXP51) - Span Area 1: cspawnonlevelreloadlinkevent_apply
-// Address: 0x80162B44 - 0x80162CDC (size 0x198)
-// Symbol: CSpawnOnLevelReloadLinkEvent::Apply (Apply)
+class CActor;
 
+class CSpawnOnLevelReloadLinkEvent {
+public:
+    void Apply(CActor* a, CActor* b, CActor* target) const;
+};
 
-
-extern "C" {
-void Apply() {
-    // Subsystem routine
-}
+void CSpawnOnLevelReloadLinkEvent::Apply(CActor* a, CActor* b, CActor* target) const {
 }

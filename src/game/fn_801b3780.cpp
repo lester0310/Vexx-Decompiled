@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_801B3780() {
-    // Subsystem routine
+float fn_801B3780(void* object) {
+    return *(float*)((char*)object + 0x5AC);
 }
 }

@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801B52E0() {
-    // Subsystem routine
+void SetCollides__6CActorFi(void* actor, int enabled);
+
+void fn_801B52E0(void* actor) {
+    SetCollides__6CActorFi(actor, 1);
 }
 }

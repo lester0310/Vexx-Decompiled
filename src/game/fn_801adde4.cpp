@@ -1,11 +1,14 @@
-// Vexx (GJXP51) - Span Area 1: fn_801adde4
-// Address: 0x801ADDE4 - 0x801ADE40 (size 0x5C)
-// Symbol: fn_801ADDE4 (fn_801ADDE4)
-
-
-
 extern "C" {
-void fn_801ADDE4() {
-    // Subsystem routine
+extern void* lbl_802B9FD0;
+extern void* lbl_802AFC40;
+
+void fn_802546E0(void* member, int flags);
+void __dt__6CActorFv(void* actor, int flags);
+
+void fn_801ADDE4(char* self, int flags) {
+    *(void**)(self + 0x260) = &lbl_802B9FD0;
+    fn_802546E0(self + 0x2f8, 0);
+    *(void**)(self + 0x260) = &lbl_802AFC40;
+    __dt__6CActorFv(self, flags);
 }
 }

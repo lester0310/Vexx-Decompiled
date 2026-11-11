@@ -4,8 +4,16 @@
 
 
 
+struct Data {
+    unsigned int a;
+    unsigned int b;
+};
+
 extern "C" {
-void fn_80164058() {
-    // Subsystem routine
+extern const Data lbl_80276D18[];
+
+unsigned int fn_80164058(void *self) {
+    unsigned int index = *(unsigned int *)((char *)self + 4);
+    return lbl_80276D18[index].b;
 }
 }

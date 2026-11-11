@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015f974
-// Address: 0x8015F974 - 0x8015F9D0 (size 0x5C)
-// Symbol: fn_8015F974 (fn_8015F974)
-
-
-
 extern "C" {
-void fn_8015F974() {
-    // Subsystem routine
+extern void *lbl_80275BC8;
+int GetProperty__15CTextFileParserFPvPC9CProperty(void *, void *, void *);
+int fn_80057698(void *, void *);
+
+int fn_8015F974(void *self, void *parser) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80275BC8)) {
+        return 1;
+    }
+    fn_80057698(self, parser);
 }
 }

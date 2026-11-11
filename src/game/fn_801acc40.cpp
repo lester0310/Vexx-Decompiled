@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_801acc40
-// Address: 0x801ACC40 - 0x801ACC84 (size 0x44)
-// Symbol: fn_801ACC40 (fn_801ACC40)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801ACC40() {
-    // Subsystem routine
+void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* self);
+void HaltMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(void* actor);
+
+void fn_801ACC40(char* self) {
+    void* ptr = self + 0x7A4;
+    if (__opP6CActor__Ct8safe_ptr1Z6CActor(ptr) != 0) {
+        void* actor = __opP6CActor__Ct8safe_ptr1Z6CActor(ptr);
+        HaltMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(actor);
+    }
 }
 }

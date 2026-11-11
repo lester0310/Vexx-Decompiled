@@ -1,11 +1,54 @@
-extern "C" void* fn_8015A148(void* fontManager, int glyphId)
-{
-    if (fontManager != 0)
-    {
-        char* fm = static_cast<char*>(fontManager);
-        char** textures = *reinterpret_cast<char***>(fm + 0x18);
-        if (textures != 0 && glyphId >= 0 && glyphId < 128)
-            return textures[glyphId];
-    }
-    return 0;
+extern "C" {
+extern void* lbl_802B2B90;
+void* fn_80208E2C(void*);
+void __t8safe_ptr1Z6CActor(void*);
+void Initialize__8CGameHUD(void*);
+void* __nw__FUi(unsigned int);
+void* fn_8015D024(void*);
+void* fn_8015CF2C(void*);
+void* fn_8015CE34(void*);
+void* fn_8015AB70(void*);
+void* fn_8015DDF8(void*, int, int);
+}
+
+class CHUD {
+public:
+    void AddSprite(void* sprite);
+};
+
+extern "C" {
+void* fn_8015A148(void* self) {
+    char* p = (char*)self;
+    fn_80208E2C(self);
+    *(void**)(p + 0x260) = &lbl_802B2B90;
+    __t8safe_ptr1Z6CActor(p + 0x298);
+    Initialize__8CGameHUD(self);
+
+    void* m1 = __nw__FUi(0x8C);
+    *(void**)(p + 0x284) = fn_8015D024(m1);
+
+    void* m2 = __nw__FUi(0x8C);
+    *(void**)(p + 0x288) = fn_8015CF2C(m2);
+
+    void* m3 = __nw__FUi(0x8C);
+    *(void**)(p + 0x28C) = fn_8015CE34(m3);
+
+    void* m4 = __nw__FUi(0x30C);
+    *(void**)(p + 0x290) = fn_8015AB70(m4);
+
+    void* m5 = __nw__FUi(0xD0);
+    void* s5 = fn_8015DDF8(m5, 0, 0);
+    *(int*)(p + 0x280) = 0;
+    *(void**)(p + 0x294) = s5;
+
+    CHUD* hud = (CHUD*)self;
+    hud->AddSprite(s5);
+    hud->AddSprite(*(void**)(p + 0x284));
+    hud->AddSprite(*(void**)(p + 0x288));
+    hud->AddSprite(*(void**)(p + 0x28C));
+    hud->AddSprite(*(void**)(p + 0x290));
+
+    *(unsigned char*)(p + 0x73) = 2;
+    return self;
+}
 }

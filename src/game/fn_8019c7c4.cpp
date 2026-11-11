@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_8019C7C4() {
-    // Subsystem routine
+void *__nw__FUi(unsigned int size);
+void *fn_8019CA94(void *object, void *arg1, void *arg2, void *arg3);
+
+void *fn_8019C7C4(void *arg1, void *arg2, void *arg3) {
+    void *object = __nw__FUi(0x280);
+    return fn_8019CA94(object, arg1, arg2, arg3);
 }
 }

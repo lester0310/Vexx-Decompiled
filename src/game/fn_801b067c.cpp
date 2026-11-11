@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b067c
-// Address: 0x801B067C - 0x801B06C4 (size 0x48)
-// Symbol: fn_801B067C (fn_801B067C)
-
-
 
 extern "C" {
-void fn_801B067C() {
-    // Subsystem routine
+void fn_801CF960(void*);
+void* Player__6CLevelCFi(void*, int);
+void fn_801D3518(void*, void*);
+
+void fn_801B067C(char* self) {
+    char* target = self + 0x558;
+    fn_801CF960(self);
+    void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+    fn_801D3518(target, player);
 }
 }

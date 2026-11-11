@@ -1,5 +1,11 @@
-extern "C" float fn_80159CFC(float alpha, float fadeRate)
-{
-    float res = alpha - fadeRate;
-    return res > 0.0f ? res : 0.0f;
+// Vexx (GJXP51)
+// Address: 0x80159CFC
+// Symbol: fn_80159CFC
+
+extern "C" {
+extern char lbl_802A79E8;
+
+void* fn_80159CFC(void) {
+    return &lbl_802A79E8;
+}
 }

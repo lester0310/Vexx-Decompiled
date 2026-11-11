@@ -1,11 +1,15 @@
-// Vexx (GJXP51) - Span Area 1: fn_801bd33c
-// Address: 0x801BD33C - 0x801BD370 (size 0x34)
-// Symbol: fn_801BD33C (fn_801BD33C)
-
-
+// Vexx (GJXP51)
+typedef void (*VFn)(void*);
+struct VTableEntry {
+    short delta;
+    short dummy;
+    VFn fn;
+};
 
 extern "C" {
-void fn_801BD33C() {
-    // Subsystem routine
+void fn_801BD33C(void* self) {
+    char* vtable = *(char**)((char*)self + 0x260);
+    VTableEntry* entry = (VTableEntry*)(vtable + 0x720);
+    entry->fn((char*)self + entry->delta);
 }
 }

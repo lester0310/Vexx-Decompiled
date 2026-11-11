@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019807c
-// Address: 0x8019807C - 0x801980C4 (size 0x48)
-// Symbol: fn_8019807C (fn_8019807C)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8019807C() {
-    // Subsystem routine
+void fn_800D25A0(void* self, void* portal);
+int InterLevelPortal__7CPortalCFv(void* portal);
+
+void fn_8019807C(char* self, void* portal) {
+    fn_800D25A0(self, portal);
+    if (InterLevelPortal__7CPortalCFv(portal) != 0) {
+        *(int*)(self + 0x1D4) = 0;
+    }
 }
 }

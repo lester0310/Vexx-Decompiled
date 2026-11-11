@@ -1,11 +1,22 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195c54
-// Address: 0x80195C54 - 0x80195CA8 (size 0x54)
-// Symbol: fn_80195C54 (fn_80195C54)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80195C54() {
-    // Subsystem routine
+void AddPhysics__6CActorFv(void*);
+extern const float lbl_8027CDCC;
+
+struct Vector3 {
+    float x, y, z;
+};
+
+void fn_80195C54(void* actor) {
+    char* p = (char*)actor;
+    if (*(void**)(p + 0x114) == 0)
+        AddPhysics__6CActorFv(actor);
+
+    char* physics = *(char**)(p + 0x114);
+    Vector3* v = (Vector3*)(physics + 0x1c);
+    float val = lbl_8027CDCC;
+    v->z = val;
+    v->y = val;
+    *(float*)(physics + 0x1c) = val;
 }
 }

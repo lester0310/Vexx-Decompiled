@@ -1,11 +1,27 @@
-// Vexx (GJXP51) - Span Area 1: fn_80196720
-// Address: 0x80196720 - 0x80196764 (size 0x44)
-// Symbol: fn_80196720 (fn_80196720)
+struct Sub {
+    int val;
+};
 
-
+struct Obj {
+    char pad[0x144];
+    Sub* sub;
+};
 
 extern "C" {
-void fn_80196720() {
-    // Subsystem routine
+int fn_80196720(Obj* obj) {
+    Sub* s = obj->sub;
+    int v = 0;
+    int ret = 0;
+    int b = (s == 0);
+    if (!b) v = s->val;
+    if (v == 0x69) goto yes;
+    int v2;
+    v2 = 0;
+    if (!b) v2 = s->val;
+    if (v2 == 0x6a) {
+    yes:
+        ret = 1;
+    }
+    return ret;
 }
 }

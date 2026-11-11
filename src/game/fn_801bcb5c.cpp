@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801BCB5C() {
-    // Subsystem routine
+extern const unsigned char lbl_80281FDC[];
+
+const void* fn_801BCB5C() {
+    return lbl_80281FDC;
 }
 }

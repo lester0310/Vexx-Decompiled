@@ -1,11 +1,43 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015dd20
-// Address: 0x8015DD20 - 0x8015DDC8 (size 0xA8)
-// Symbol: fn_8015DD20 (fn_8015DD20)
+class CScreenSprite;
 
+namespace x_std {
+    class allocator {};
+    template <class T, class Alloc = allocator>
+    class list {
+    public:
+        int empty() const;
+    };
+}
 
+struct BaseData {
+    char pad[0x4c];
+};
+
+struct IThing : public BaseData {
+    virtual ~IThing();
+};
 
 extern "C" {
-void fn_8015DD20() {
-    // Subsystem routine
+extern void* lbl_802B30B8[];
+
+void* fn_8024FADC(void* list);
+void fn_8024FAE8(void* list);
+void fn_8015DDC8(void* self);
+void fn_8001166C(void* member, int flag);
+void fn_80208EA0(void* self, int flag);
+
+void fn_8015DD20(void* self, int flag) {
+    *(void***)((char*)self + 0x260) = lbl_802B30B8;
+    x_std::list<CScreenSprite*>* list = (x_std::list<CScreenSprite*>*)((char*)self + 0x268);
+    while (!list->empty()) {
+        IThing* sprite = *(IThing**)fn_8024FADC(list);
+        if (sprite) {
+            delete sprite;
+        }
+        fn_8024FAE8(list);
+    }
+    fn_8015DDC8(self);
+    fn_8001166C((char*)self + 0x2a8, 2);
+    fn_80208EA0(self, flag);
 }
 }

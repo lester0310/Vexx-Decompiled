@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b3428
-// Address: 0x801B3428 - 0x801B3448 (size 0x20)
-// Symbol: fn_801B3428 (fn_801B3428)
-
-
+// Address: 0xfn_801B3428
+// Symbol: fn_801B3428
 
 extern "C" {
-void fn_801B3428() {
-    // Subsystem routine
+void fn_801B3F04(void* self);
+
+void fn_801B3428(void* self) {
+    fn_801B3F04(self);
 }
 }

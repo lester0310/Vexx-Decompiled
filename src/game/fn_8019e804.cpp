@@ -1,11 +1,15 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019e804
-// Address: 0x8019E804 - 0x8019E86C (size 0x68)
-// Symbol: fn_8019E804 (fn_8019E804)
-
-
-
 extern "C" {
-void fn_8019E804() {
-    // Subsystem routine
+extern void* lbl_8027D788;
+int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* self, void* prop);
+int fn_800C9194(void* self, void* parser);
+
+int fn_8019E804(void* self, void* parser) {
+    register void* s __asm__("r30") = self;
+    register void* p __asm__("r29") = parser;
+    register int res __asm__("r31") = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(p, s, &lbl_8027D788) || fn_800C9194(s, p)) {
+        res = 1;
+    }
+    return res;
 }
 }

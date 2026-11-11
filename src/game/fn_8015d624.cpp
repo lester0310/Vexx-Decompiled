@@ -4,8 +4,15 @@
 
 
 
+extern const float lbl_802755D4;
+
 extern "C" {
-void fn_8015D624() {
-    // Subsystem routine
+void fn_8015D624(void* object, int mode) {
+    char* bytes = (char*)object;
+
+    if (*(int*)(bytes + 0x50) != mode) {
+        *(int*)(bytes + 0x50) = mode;
+        *(float*)(bytes + 0x54) = lbl_802755D4;
+    }
 }
 }

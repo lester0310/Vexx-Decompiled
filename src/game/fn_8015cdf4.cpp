@@ -1,11 +1,17 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015cdf4
-// Address: 0x8015CDF4 - 0x8015CE28 (size 0x34)
-// Symbol: fn_8015CDF4 (fn_8015CDF4)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8015CDF4() {
-    // Subsystem routine
+extern const float lbl_802754C8;
+extern const float lbl_802754CC;
+
+void fn_8015CDF4(char* self, int flag) {
+    *(int*)(self + 0x88) = 0;
+    *(float*)(self + 0x84) = lbl_802754C8;
+    if (flag == 0) {
+        return;
+    }
+    *(int*)(self + 0x74) = 0;
+    float f = lbl_802754CC;
+    *(float*)(self + 0x78) = f;
+    *(float*)(self + 0x70) = f;
 }
 }

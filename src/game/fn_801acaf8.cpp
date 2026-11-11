@@ -1,11 +1,20 @@
-// Vexx (GJXP51) - Span Area 1: fn_801acaf8
-// Address: 0x801ACAF8 - 0x801ACB5C (size 0x64)
-// Symbol: fn_801ACAF8 (fn_801ACAF8)
-
-
+struct Pair {
+    int a;
+    int b;
+};
 
 extern "C" {
-void fn_801ACAF8() {
-    // Subsystem routine
+int fn_800D24B4(void*);
+void fn_8011A0DC(void*, void*, void*);
+void fn_801ACAF8(void* self, void* actor, void* arg3);
 }
+
+void fn_801ACAF8(void* self, void* actor, void* arg3) {
+    if (actor != 0) {
+        char* sub = (char*)self + 0x764;
+        Pair p;
+        p.b = fn_800D24B4(actor);
+        *(Pair*)(sub + 0x24) = p;
+    }
+    fn_8011A0DC(self, actor, arg3);
 }

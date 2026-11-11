@@ -1,33 +1,44 @@
-extern "C" void fn_8022599C(void*);
-extern "C" void fn_80225E14(void*, void*);
-extern "C" void fn_802256C0(void*);
+struct List {
+    char* data;
+    int pad;
+    int size;
+};
 
-// 0x80168304: Query active actors within player interaction sphere
-extern "C" void fn_80168304(void* player)
-{
-    char* p = static_cast<char*>(player);
+extern "C" {
+void fn_8022599C(void*);
+void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(void*, void*);
+void fn_802256C0(void*);
+
+void fn_80168304(void* player) {
+    char* actor = 0;
+    char* cur;
+
+    char* p = (char*)player;
     fn_8022599C(p + 0xA80);
 
-    char* cam = *reinterpret_cast<char**>(p + 0x58);
-    char* node = 0;
-    if (cam != 0)
-    {
-        char* list = *reinterpret_cast<char**>(cam + 0xAC);
-        if (list != 0 && *reinterpret_cast<int*>(list + 8) != 0)
-        {
-            node = *reinterpret_cast<char**>(list);
-        }
+    char* level = *(char**)(p + 0x58);
+    List* list = *(List**)(level + 0xAC);
+    char* r11 = 0;
+    if (list->size != 0) {
+        r11 = list->data;
     }
+    cur = r11;
+    char* it = (char*)&cur;
 
-    void* cur = node;
-    while (cur != 0)
-    {
-        char* actor = static_cast<char*>(cur);
-        unsigned int flags = *reinterpret_cast<unsigned int*>(actor + 0x34);
-        if ((flags & 0x20000000U) == 0)
-        {
-            fn_80225E14(p + 0xA80, &cur);
+    while (true) {
+        bool cond = (cur != 0);
+        if (!cond) {
+            break;
         }
-        fn_802256C0(&cur);
+        actor = cur;
+        bool flag = true;
+        if (!(*(unsigned int*)(actor + 0x34) & 0x20000000)) {
+            flag = false;
+        }
+        if (flag) {
+            push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(p + 0xA80, &actor);
+        }
+        fn_802256C0(it);
     }
+}
 }

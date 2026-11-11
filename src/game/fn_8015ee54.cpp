@@ -5,7 +5,9 @@
 
 
 extern "C" {
+void fn_8015EC44(int active, unsigned int selector);
+
 void fn_8015EE54() {
-    // Subsystem routine
+    fn_8015EC44(1, 0xFFFF);
 }
 }

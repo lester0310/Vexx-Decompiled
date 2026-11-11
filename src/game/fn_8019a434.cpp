@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_8019A434() {
-    // Subsystem routine
+void Update__6CActorFf(void*, float);
+
+void fn_8019A434(void* self, float dt) {
+    Update__6CActorFf(self, dt);
 }
 }

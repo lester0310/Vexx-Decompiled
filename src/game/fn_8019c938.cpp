@@ -1,11 +1,17 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019c938
-// Address: 0x8019C938 - 0x8019C9A0 (size 0x68)
-// Symbol: fn_8019C938 (fn_8019C938)
-
-
+extern const char lbl_8027D638[];
 
 extern "C" {
-void fn_8019C938() {
-    // Subsystem routine
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
+int fn_8019E804(void*, void*);
+int fn_8019C938(void* self, void* parser);
 }
+
+int fn_8019C938(void* self, void* parser) {
+    int res = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8027D638)) {
+        res = 1;
+    } else if (fn_8019E804(self, parser)) {
+        res = 1;
+    }
+    return res;
 }

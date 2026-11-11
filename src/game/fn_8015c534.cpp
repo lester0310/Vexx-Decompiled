@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_8015C534() {
-    // Subsystem routine
+extern const float lbl_802753BC;
+void fn_8015C534(void *object) {
+    *(unsigned int *)((char *)object + 0x84) = 1;
+    *(float *)((char *)object + 0x7C) = lbl_802753BC;
 }
 }

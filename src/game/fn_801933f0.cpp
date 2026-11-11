@@ -1,11 +1,22 @@
-// Vexx (GJXP51) - Span Area 1: fn_801933f0
-// Address: 0x801933F0 - 0x80193450 (size 0x60)
-// Symbol: fn_801933F0 (fn_801933F0)
-
-
-
 extern "C" {
-void fn_801933F0() {
-    // Subsystem routine
+void fn_800D0570(void*, void*);
+void fn_800D5F98(void*, int);
+
+struct Node {
+    int a;
+    int b;
+};
+
+void fn_801933F0(char* self, int val) {
+    int v = val;
+    char* s = self;
+    Node arr[3];
+    Node* p = arr;
+    p->b = v;
+    fn_800D0570(s, p);
+    arr[1].b = v;
+    *(Node*)(s + 0x554) = arr[1];
+    fn_800D5F98(s, v + 1);
+    arr[2].b = v;
 }
 }

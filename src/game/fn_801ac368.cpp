@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ac368
-// Address: 0x801AC368 - 0x801AC39C (size 0x34)
-// Symbol: fn_801AC368 (fn_801AC368)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
+extern void* _g_JinxedGame;
+void fn_8011582C();
+
 void fn_801AC368() {
-    // Subsystem routine
+    char* game = (char*)_g_JinxedGame;
+    if (*(int*)(game + 0x164) != 0) {
+        fn_8011582C();
+    }
 }
 }

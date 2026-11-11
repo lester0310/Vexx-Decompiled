@@ -2,10 +2,35 @@
 // Address: 0x8015AB70 - 0x8015ABE8 (size 0x78)
 // Symbol: fn_8015AB70 (fn_8015AB70)
 
+inline void* operator new(unsigned int, void* p) { return p; }
 
+struct Empty1 {
+    Empty1() {}
+};
+
+struct Empty2 {
+    Empty2() {}
+};
+
+struct Dummy {
+    Empty1 e1[6];
+    Empty2 e2[15];
+};
 
 extern "C" {
-void fn_8015AB70() {
-    // Subsystem routine
+extern void* lbl_802B2EA8;
+void* fn_8012FF64(void*, int);
+void fn_8015ABE8(void*);
+void fn_8015AE28(void*);
+
+void* fn_8015AB70(void* self) {
+    fn_8012FF64(self, 1);
+    *(int*)((char*)self + 0x98) = 0;
+    *(void**)((char*)self + 0x4C) = &lbl_802B2EA8;
+    new ((char*)self + 0x9C) Dummy;
+    *(int*)((char*)self + 0x2D8) = 0;
+    fn_8015ABE8(self);
+    fn_8015AE28(self);
+    return self;
 }
 }

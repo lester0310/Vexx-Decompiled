@@ -2,10 +2,19 @@
 // Address: 0x801B472C - 0x801B47AC (size 0x80)
 // Symbol: fn_801B472C (fn_801B472C)
 
-
-
 extern "C" {
-void fn_801B472C() {
-    // Subsystem routine
+extern void* lbl_802BBDF8;
+extern void* lbl_802BC4E8;
+void destroy_safe_actor_pointer(void*, int) __asm__("_._t8safe_ptr1Z6CActor");
+void fn_801CF850(void*, int);
+
+void fn_801B472C(char* self, int flag) {
+    *(void**)(self + 0x260) = &lbl_802BBDF8;
+    destroy_safe_actor_pointer(self + 0x654, 2);
+    destroy_safe_actor_pointer(self + 0x648, 2);
+    *(void**)(self + 0x260) = &lbl_802BC4E8;
+    destroy_safe_actor_pointer(self + 0x5E4, 2);
+    destroy_safe_actor_pointer(self + 0x580, 2);
+    fn_801CF850(self, flag);
 }
 }

@@ -34,6 +34,17 @@ compile_commands.json
 /*.txt
 *.exe
 tools/ref/
+tools/scratch/
 graphify-out/
 check_report.json
 objdiff_report.json
+
+# Local agent credentials and scratch compiler output
+.agents/
+/*.TMP
+/test.cpp
+/test.s
+
+# Archived material is retained as project evidence, including old scratch files.
+!archived/
+!archived/**

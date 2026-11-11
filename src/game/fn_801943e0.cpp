@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_801943e0
-// Address: 0x801943E0 - 0x80194424 (size 0x44)
-// Symbol: fn_801943E0 (fn_801943E0)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801943E0() {
-    // Subsystem routine
+void fn_8017E934();
+void fn_8017A820(void*, int);
+
+void fn_801943E0(char* self) {
+    if (*(int*)(self + 0xa34) != 0) {
+        fn_8017E934();
+        fn_8017A820(self, 1);
+    }
 }
 }

@@ -1,19 +1,13 @@
-#include "game/actor_internal.hpp"
-
 extern "C" {
-void __ct__13CBasicPhysicsFv(void* self);
-}
+void* __nw__19CGameClassAllocatorUi(unsigned int);
+void* __ct__13CBasicPhysicsFv(void*);
 
-void CActor::AddPhysics()
-{
-    void** ppPhys = (void**)((char*)this + 0x114);
-    if (*ppPhys == 0)
-    {
-        void* mem = allocGameClass(0x40);
-        if (mem != 0)
-        {
-            __ct__13CBasicPhysicsFv(mem);
-            *ppPhys = mem;
-        }
+void AddPhysics__6CActorFv(void* this_ptr) {
+    char* self = (char*)this_ptr;
+    void* phys = *(void**)(self + 0x114);
+    if (phys == 0) {
+        void* mem = __nw__19CGameClassAllocatorUi(0x40);
+        *(void**)(self + 0x114) = __ct__13CBasicPhysicsFv(mem);
     }
+}
 }

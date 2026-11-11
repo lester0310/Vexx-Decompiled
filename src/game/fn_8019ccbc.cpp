@@ -5,7 +5,15 @@
 
 
 extern "C" {
-void fn_8019CCBC() {
-    // Subsystem routine
+extern char lbl_802B5830;
+void *__ct__6CActorFPCcPCcPCc_800BA2D4(void *object, const char *name,
+                                      const char *geometry,
+                                      const char *animation);
+
+void *fn_8019CCBC(void *object, const char *name, const char *geometry,
+                  const char *animation) {
+    __ct__6CActorFPCcPCcPCc_800BA2D4(object, name, geometry, animation);
+    *(void **)((char *)object + 0x260) = &lbl_802B5830;
+    return object;
 }
 }

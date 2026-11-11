@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015fb74
-// Address: 0x8015FB74 - 0x8015FBB0 (size 0x3C)
-// Symbol: fn_8015FB74 (fn_8015FB74)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8015FB74() {
-    // Subsystem routine
+extern void* lbl_802B3A48;
+void fn_80057594(void*);
+
+void* fn_8015FB74(char* self) {
+    fn_80057594(self);
+    *(void**)(self + 0x10) = &lbl_802B3A48;
+    return self;
 }
 }

@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b5570
-// Address: 0x801B5570 - 0x801B55CC (size 0x5C)
-// Symbol: fn_801B5570 (fn_801B5570)
-
-
+#include "game/safe_ptr.hpp"
 
 extern "C" {
-void fn_801B5570() {
-    // Subsystem routine
+extern void* lbl_802BC4E8;
+void fn_801CF850(void*, int);
+
+void fn_801B5570(char* self, int flags) {
+    *(void**)(self + 0x260) = &lbl_802BC4E8;
+    ((safe_ptr<CActor>*)(self + 0x5e4))->~safe_ptr();
+    ((safe_ptr<CActor>*)(self + 0x580))->~safe_ptr();
+    fn_801CF850(self, flags);
 }
 }

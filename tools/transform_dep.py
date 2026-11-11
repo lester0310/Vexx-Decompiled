@@ -13,6 +13,7 @@
 
 import argparse
 import os
+import re
 from platform import uname
 
 wineprefix = os.path.join(os.environ["HOME"], ".wine")
@@ -42,18 +43,20 @@ def import_d_file(in_file: str) -> str:
                     path = line.lstrip()[:-3]
                 else:
                     path = line.strip()
-                # lowercase drive letter
-                path = path[0].lower() + path[1:]
-                if path[0] == "z":
+                # ProDG also emits relative Unix-style paths. Only paths with
+                # an actual drive prefix belong in Wine's dosdevices tree.
+                if not re.match(r"^[A-Za-z]:", path):
+                    path = path.replace("\\", "/")
+                elif path[0].lower() == "z":
                     # shortcut for z:
                     path = path[2:].replace("\\", "/")
                 elif in_wsl():
-                    path = path[0:1] + path[2:]
+                    path = path[0:1].lower() + path[2:]
                     path = os.path.join("/mnt", path.replace("\\", "/"))
                 else:
                     # use $WINEPREFIX/dosdevices to resolve path
                     path = os.path.realpath(
-                        os.path.join(winedevices, path.replace("\\", "/"))
+                        os.path.join(winedevices, path[0].lower() + path[1:].replace("\\", "/"))
                     )
                 out_text += "\t" + path + suffix + "\n"
 

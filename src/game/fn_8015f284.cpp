@@ -4,8 +4,19 @@
 
 
 
+extern void* lbl_802B3730[];
+
 extern "C" {
-void fn_8015F284() {
-    // Subsystem routine
+void* __nw__FUi(unsigned int size);
+void fn_800E06D4(void* obj, void* a, void* b, void* c);
+void fn_8015F238(void* obj);
+
+void* fn_8015F284(void* a, void* b, void* c) {
+    void* obj = __nw__FUi(0x2F0);
+    fn_800E06D4(obj, a, b, c);
+    *(void**)((char*)obj + 0x260) = lbl_802B3730;
+    fn_8015F238(obj);
+    *(int*)((char*)obj + 0x26C) = 0x41;
+    return obj;
 }
 }

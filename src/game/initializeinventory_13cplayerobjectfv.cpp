@@ -1,11 +1,16 @@
-// Vexx (GJXP51) - Span Area 1: initializeinventory_13cplayerobjectfv
-// Address: 0x80193450 - 0x80193490 (size 0x40)
-// Symbol: InitializeInventory__13CPlayerObjectFv (InitializeInventory__13CPlayerObjectFv)
-
-
-
 extern "C" {
-void InitializeInventory__13CPlayerObjectFv(void* this_ptr) {
-    // Initialization stub
+void* __nw__FUi(unsigned int);
+void* __ct__16CMascotInventoryFv(void*);
+void fn_800CCDC0(void*, void*);
 }
+
+class CPlayerObject {
+public:
+    void InitializeInventory();
+};
+
+void CPlayerObject::InitializeInventory() {
+    void* mem = __nw__FUi(0x14);
+    void* inv = __ct__16CMascotInventoryFv(mem);
+    fn_800CCDC0(this, inv);
 }

@@ -1,11 +1,16 @@
-// Vexx (GJXP51) - Span Area 1: cplayerobject_livesleft
-// Address: 0x801977F0 - 0x8019781C (size 0x2C)
-// Symbol: CPlayerObject::LivesLeft (LivesLeft)
-
-
-
 extern "C" {
-void LivesLeft() {
-    // Subsystem routine
+extern void* _g_JinxedGame;
+int fn_80043CC8(void*, int);
 }
+
+class CPlayerObject {
+public:
+    char pad[0x5b0];
+    int m_livesIdx;
+
+    int LivesLeft();
+};
+
+int CPlayerObject::LivesLeft() {
+    return fn_80043CC8(_g_JinxedGame, m_livesIdx);
 }

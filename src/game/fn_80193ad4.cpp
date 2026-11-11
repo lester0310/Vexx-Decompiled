@@ -5,7 +5,24 @@
 
 
 extern "C" {
-void fn_80193AD4() {
-    // Subsystem routine
+int fn_80251790(void *subobject, int mode);
+int fn_80181D9C(void *self);
+void fn_8017A820(void *self, int enabled);
+void fn_8016A064(void *self, float elapsed);
+
+void fn_80193AD4(void *self, float elapsed) {
+    if (fn_80251790((char *)self + 0x530, 7) == 0 &&
+        fn_80181D9C(self) != 0) {
+        void *callback = *(void **)((char *)self + 0x260);
+        short thisOffset = *(short *)((char *)callback + 0x260);
+        ((void (*)(void *, int))(*(void **)((char *)callback + 0x264)))
+            ((char *)self + thisOffset, 1);
+        return;
+    }
+
+    if (*(unsigned int *)((char *)self + 0x84C) == 0)
+        fn_8017A820(self, 1);
+    else
+        fn_8016A064(self, elapsed);
 }
 }

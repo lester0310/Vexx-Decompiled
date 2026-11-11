@@ -1,11 +1,33 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163938
-// Address: 0x80163938 - 0x801639EC (size 0xB4)
-// Symbol: fn_80163938 (fn_80163938)
-
-
-
 extern "C" {
-void fn_80163938() {
-    // Subsystem routine
+extern void* lbl_802767C4;
+extern void* lbl_802767C0;
+extern void* _g_Game;
+
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+int fn_800588B4(void*, void*);
+const char* DataFileName__5CGameCFPCc(void*, const char*);
+void __as__Q25x_std6stringFPCc(void*, const char*);
+void fn_800437CC(void*);
+
+int fn_80163938(char* self, char* parser) {
+    int ret;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802767C4)) {
+        char* vtbl = *(char**)parser;
+        ret = 1;
+        short off = *(short*)(vtbl + 0x58);
+        typedef int (*VFunc)(void*, void*);
+        VFunc fn = *(VFunc*)(vtbl + 0x5c);
+        if (fn(parser + off, &lbl_802767C0) != 0) {
+            const char* name = *(const char**)(self + 0x30);
+            const char* filename = DataFileName__5CGameCFPCc(_g_Game, name);
+            void* str = self + 0x34;
+            __as__Q25x_std6stringFPCc(str, filename);
+            fn_800437CC(str);
+        }
+    } else {
+        ret = fn_800588B4(self, parser);
+    }
+    return ret;
 }
 }
+

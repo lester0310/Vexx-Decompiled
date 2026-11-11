@@ -1,11 +1,25 @@
-// Vexx (GJXP51) - Span Area 1: crecentplayerattacks_hasrecentvictim
-// Address: 0x8016714C - 0x801671A0 (size 0x54)
-// Symbol: CRecentPlayerAttacks::HasRecentVictim (HasRecentVictim)
-
-
+class CActor;
 
 extern "C" {
-void HasRecentVictim() {
-    // Subsystem routine
+void* fn_80250748(void* first, void* last, const void* val);
 }
+
+struct VictimVector {
+    void* unk0;
+    CActor** first;
+    CActor** last;
+};
+
+class CRecentPlayerAttacks {
+public:
+    char pad[0x10];
+    VictimVector m_victims;
+
+    bool HasRecentVictim(CActor* victim);
+};
+
+bool CRecentPlayerAttacks::HasRecentVictim(CActor* victim)
+{
+    const VictimVector* v = &m_victims;
+    return fn_80250748(v->first, v->last, &victim) != v->last;
 }

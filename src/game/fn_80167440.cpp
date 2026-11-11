@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_80167440() {
-    // Subsystem routine
+void __builtin_delete(void *pointer);
+
+void fn_80167440(void *self, unsigned int flags) {
+    if ((flags & 1) != 0) {
+        __builtin_delete(self);
+    }
 }
 }

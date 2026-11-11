@@ -1,11 +1,61 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ab340
-// Address: 0x801AB340 - 0x801AB47C (size 0x13C)
-// Symbol: fn_801AB340 (fn_801AB340)
-
-
+extern const char lbl_80280EF0[];
+extern const char lbl_80280F0C[];
 
 extern "C" {
-void fn_801AB340() {
-    // Subsystem routine
+int FollowBehavior__13CJinxedCameraCFv(void*);
+void fn_8011A208(void*);
+void* fn_80215558(unsigned int);
+void* fn_8020F0EC(void*, const char*, int, int);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
+void SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
+void* fn_801ACA04(void*);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
+void* __nw__FUi(unsigned int);
+void* fn_801ADE40(void*, const char*, int, int);
+void* fn_801ACA28(void*);
+
+static inline void VCall208(void* obj) {
+    char* vtable = *(char**)((char*)obj + 0x260);
+    short offset = *(short*)(vtable + 0x208);
+    typedef void (*Func)(void*);
+    Func func = *(Func*)(vtable + 0x20C);
+    func((char*)obj + offset);
+}
+
+void fn_801AB340(void* self) {
+    char* p = (char*)self;
+    int flag = 1;
+    if ((*(int*)(p + 0x44) & 0x200) == 0) {
+        flag = 0;
+    }
+    if (flag != 0) {
+        return;
+    }
+
+    fn_8011A208(self);
+
+    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) == 0) {
+        char* sp = p + 0x7A4;
+        void* mem = fn_80215558(0x720);
+        void* actor = fn_8020F0EC(mem, lbl_80280EF0, 0, 0);
+        link__t8safe_ptr1Z6CActorP6CActor(sp, actor);
+        void* level = *(void**)(p + 0x58);
+        void* spawned = __opP6CActor__Ct8safe_ptr1Z6CActor(sp);
+        SpawnActor__6CLevelFP6CActorP6CActor(level, spawned, 0);
+        void* obj = fn_801ACA04(self);
+        VCall208(obj);
+        AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x20);
+    } else {
+        char* sp = p + 0x7B0;
+        void* mem = __nw__FUi(0x318);
+        void* actor = fn_801ADE40(mem, lbl_80280F0C, 0, 0);
+        link__t8safe_ptr1Z6CActorP6CActor(sp, actor);
+        void* level = *(void**)(p + 0x58);
+        void* spawned = __opP6CActor__Ct8safe_ptr1Z6CActor(sp);
+        SpawnActor__6CLevelFP6CActorP6CActor(level, spawned, 0);
+        void* obj = fn_801ACA28(self);
+        VCall208(obj);
+    }
 }
 }

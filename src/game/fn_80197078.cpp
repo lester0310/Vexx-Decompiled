@@ -5,7 +5,13 @@
 
 
 extern "C" {
-void fn_80197078() {
-    // Subsystem routine
+extern const float lbl_8027CEA4;
+extern const float lbl_8031E400;
+
+int fn_80197078(void *, void *entry) {
+    float value = *(float *)((char *)entry + 0x4);
+    if (value < lbl_8027CEA4)
+        value = -value;
+    return value < lbl_8031E400;
 }
 }

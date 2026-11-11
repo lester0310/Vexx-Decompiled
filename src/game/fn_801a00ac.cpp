@@ -1,11 +1,17 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a00ac
-// Address: 0x801A00AC - 0x801A0114 (size 0x68)
-// Symbol: fn_801A00AC (fn_801A00AC)
-
-
+extern const char lbl_8027DAD8[];
 
 extern "C" {
-void fn_801A00AC() {
-    // Subsystem routine
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
+int fn_8019E804(void*, void*);
+int fn_801A00AC(void* self, void* parser);
 }
+
+int fn_801A00AC(void* self, void* parser) {
+    int res = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8027DAD8)) {
+        res = 1;
+    } else if (fn_8019E804(self, parser)) {
+        res = 1;
+    }
+    return res;
 }

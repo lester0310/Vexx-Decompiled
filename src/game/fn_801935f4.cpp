@@ -5,7 +5,16 @@
 
 
 extern "C" {
-void fn_801935F4() {
-    // Subsystem routine
+extern const float lbl_8027CCA0;
+extern const float lbl_8027CCA4;
+
+void fn_801935F4(void *object, float value) {
+    char *bytes = (char *)object;
+    *(float *)(bytes + 0xB00) = value;
+    *(float *)(bytes + 0xAFC) = value == lbl_8027CCA0 ?
+        lbl_8027CCA4 : lbl_8027CCA0;
+    void *linked = *(void **)(bytes + 0x58);
+    *(unsigned int *)(bytes + 0xB04) =
+        *(unsigned int *)((char *)linked + 0x188);
 }
 }

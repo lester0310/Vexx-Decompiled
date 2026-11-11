@@ -1,11 +1,14 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195e70
-// Address: 0x80195E70 - 0x80195EB8 (size 0x48)
-// Symbol: fn_80195E70 (fn_80195E70)
-
-
-
 extern "C" {
-void fn_80195E70() {
-    // Subsystem routine
+void fn_80195E70(void* actor)
+{
+    char* p = static_cast<char*>(actor);
+    if (*reinterpret_cast<int*>(p + 0xA34) != 0)
+    {
+        char* vtable = *reinterpret_cast<char**>(p + 0x260);
+        short thisOffset = *reinterpret_cast<short*>(vtable + 0x260);
+        typedef void (*Callback)(void*, int);
+        Callback callback = *reinterpret_cast<Callback*>(vtable + 0x264);
+        callback(p + thisOffset, 1);
+    }
 }
 }

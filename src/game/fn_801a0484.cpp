@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_801A0484() {
-    // Subsystem routine
+void fn_801A0484(void *object, void *entry, unsigned int value) {
+    void *indexed_entry = *(void **)((char *)entry + 0x268);
+    unsigned int index = *(unsigned int *)((char *)indexed_entry + 0x5BC);
+    unsigned int *values = (unsigned int *)((char *)object + 0x378);
+    values[index] = value;
 }
 }

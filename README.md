@@ -26,7 +26,9 @@ Replace with your Discord server's ID and invite URL.
 
 A work-in-progress decompilation of Vexx.
 
-This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
+An existing copy of the game is required for the retail build. The repository
+contains retained disassembly evidence and legacy assembly-backed source; these
+are tracked separately from the project's pure C++ recovery objective.
 
 Supported versions:
 
@@ -37,14 +39,27 @@ Project Methodology: Two-Phase Decompilation Strategy
 
 To maximize research velocity and structural comprehension of the Acclaim Studios Austin *Quagmire* engine while guaranteeing 100% build integrity:
 
-1. **Phase 1: High-Velocity C++ Codebase Recovery (Current Phase)**
-   - Rapidly reconstruct compiling, clean, idiomatic C++ source units (`Object(NonMatching, ...)`) across core engine and gameplay subsystems.
-   - Prioritizes architectural study, data structure recovery, control flow analysis, and native Linux simulation/unit testing.
-   - Build Invariant: The GameCube retail DOL hash (`8b48e23a123a4a5509f5ee924bda11bfc780b76e: OK`) is preserved at all times via automated slice fallbacks.
-   - Zero Inline Assembly: All code is standard C++ compiled by SN Systems ProDG (GCC 2.95.3) without inline machine instructions.
+1. **Phase 1: Split topology and C++ recovery.** The retail text has been
+   divided into configured units with fallback slices. Many source units still
+   contain placeholders or partial bodies; split coverage and successful
+   compilation do not establish recovered behavior.
+2. **Phase 2: Function recovery and 1:1 byte matching (active).** Recover
+   missing behavior, compare target-compiler output with retail, and promote
+   a unit to `Object(Matching, ...)` only after verifying the complete unit.
+   `NonMatching` units continue to use retail slices in the normal link.
 
-2. **Phase 2: Final Polish & 1:1 Byte Parity**
-   - With working C++ modules established and validated against the native suite, individual functions are fine-tuned for compiler scheduling, register allocation, and promoted to `Object(Matching, ...)`.
+Use SN Systems ProDG 3.9.3 (GCC 2.95.3, C++98) and pure C++ for new or edited
+game code. Existing inline assembly and assembly-bodied units remain legacy
+work to replace and verify; a clean retail DOL alone does not establish that
+the source satisfies this rule. The target DOL SHA-1 is
+`8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
+
+`ninja all_source` compiles the configured sources. `ninja build/GJXP51/main.dol`
+builds the retail-fallback DOL; verify it with `sha1sum -c config/GJXP51/build.sha1`.
+Use `python3 tools/asmcheck.py --all --with-asm-bodied` to audit machine
+instructions contributed by assembly; register pins, symbol aliases and empty
+assembly constraints require a separate source audit. The dashboard's ObjDiff
+metrics are not a substitute for linked-byte verification.
 
 
 Dependencies
@@ -82,11 +97,7 @@ Linux
 Building
 ========
 
-- Clone the repository:
-
-  ```sh
-  git clone https://github.com/my/repo.git
-  ```
+- Clone this repository and enter its directory.
 
 - Copy your game's disc image to `orig/GJXP51`.
   - Supported formats: ISO (GCM), RVZ, WIA, WBFS, CISO, NFS, GCZ, TGC
@@ -109,9 +120,14 @@ Building
 Notice
 =======
 
-This build is still in the incredibly early stages. It is heavily reliant on a symbol map of the PS2 version from 3 months before the game's release. It can be found at [debugging.games](https://debugging.games/).
+The project uses a pre-release PS2 symbol map as a research aid. Validate names
+and behavior against the GameCube binary. Historical handoffs and superseded
+scratch files are preserved under `archived/`.
 
-As a result of this early stage, the data has not been properly split into source files. This in turn renders the next section, Diffing, harder to approach.
+Use `python3 tools/map_ps2_gc_symbols.py --output analysis-notes/ps2-gc-review.tsv` for a
+review-only cross-reference; it does not modify `symbols.txt`. The
+[local matching guide](docs/decomp_permuter_guide.md) explains how to prepare
+retail-target permuter sessions without adding inline assembly.
 
 
 Diffing

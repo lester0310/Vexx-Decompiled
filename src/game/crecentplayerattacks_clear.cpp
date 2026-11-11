@@ -1,11 +1,17 @@
-// Vexx (GJXP51) - Span Area 1: crecentplayerattacks_clear
-// Address: 0x80167118 - 0x8016714C (size 0x34)
-// Symbol: CRecentPlayerAttacks::Clear (Clear)
-
-
-
 extern "C" {
-void Clear() {
-    // Subsystem routine
+void fn_80250444(void*);
+void fn_8022599C(void*);
 }
+
+class CRecentPlayerAttacks {
+public:
+    char pad[0x10];
+    char m_vector[1];
+
+    void Clear();
+};
+
+void CRecentPlayerAttacks::Clear() {
+    fn_80250444(this);
+    fn_8022599C(m_vector);
 }

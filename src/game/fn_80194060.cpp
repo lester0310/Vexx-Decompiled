@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_80194060() {
-    // Subsystem routine
+void fn_8017E934(void *self);
+
+void fn_80194060(void *self) {
+    fn_8017E934(self);
 }
 }

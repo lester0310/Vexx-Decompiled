@@ -1,11 +1,38 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019bf50
-// Address: 0x8019BF50 - 0x8019BFF8 (size 0xA8)
-// Symbol: fn_8019BF50 (fn_8019BF50)
+class CActor;
 
+template <class T>
+struct safe_ptr {
+    T* operator()() const;
+};
 
+struct vector3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_8019BF50() {
-    // Subsystem routine
+extern safe_ptr<CActor> lbl_8031EB58;
+
+void *__nw__FUi(unsigned int size);
+void *fn_8019B570(void *object);
+void link__t8safe_ptr1Z6CActorP6CActor(void *self, void *actor);
+void fn_801936B4(void *parent, void *actor);
+void SpawnActor__6CLevelFP6CActorP6CActor(void *level, void *actor,
+                                         void *owner);
+void SetPosition__6CActorFRC7vector3(void *actor, const void *position);
+
+void *fn_8019BF50(void *parent, void *target) {
+    void *actor = __nw__FUi(0x300);
+    actor = fn_8019B570(actor);
+    *(void **)((char *)actor + 0x268) = parent;
+    link__t8safe_ptr1Z6CActorP6CActor((char *)actor + 0x2A4, target);
+    fn_801936B4(parent, actor);
+    SpawnActor__6CLevelFP6CActorP6CActor(*(void **)((char *)parent + 0x58),
+                                         actor, 0);
+    SetPosition__6CActorFRC7vector3(actor, (char *)parent + 0x48);
+
+    CActor *globalActor = lbl_8031EB58();
+    *(vector3 *)((char *)actor + 0x2F4) =
+        *(vector3 *)((char *)globalActor + 0x5A4);
+    return actor;
 }
 }

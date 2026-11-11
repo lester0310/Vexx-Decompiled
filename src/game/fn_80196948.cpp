@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_80196948() {
-    // Subsystem routine
+void fn_801978E4(void *self, unsigned int selector);
+
+void fn_80196948(void *self) {
+    fn_801978E4(self, 7);
 }
 }

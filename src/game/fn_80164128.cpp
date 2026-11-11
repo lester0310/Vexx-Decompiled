@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_80164128() {
-    // Subsystem routine
+void Update__6CActorFf(void *actor, float delta);
+
+void fn_80164128(void *actor, float delta) {
+    Update__6CActorFf(actor, delta);
 }
 }

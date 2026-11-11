@@ -1,11 +1,23 @@
-// Vexx (GJXP51) - Span Area 1: fn_801638e4
-// Address: 0x801638E4 - 0x80163938 (size 0x54)
-// Symbol: fn_801638E4 (fn_801638E4)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801638E4() {
-    // Subsystem routine
+extern void* lbl_802B3C80;
+extern void* m_EmptyData__Q25x_std6string;
+void* fn_80059CCC(void*);
+
+struct Target {
+    char pad[0x28];
+    void* vtable;
+    int a;
+    void* s2;
+    void* s1;
+};
+
+void* fn_801638E4(Target* self) {
+    fn_80059CCC(self);
+    self->vtable = &lbl_802B3C80;
+    self->s2 = m_EmptyData__Q25x_std6string;
+    self->s1 = m_EmptyData__Q25x_std6string;
+    self->a = 0;
+    return self;
 }
 }

@@ -1,11 +1,15 @@
-// Vexx (GJXP51) - Span Area 1: fn_80194618
-// Address: 0x80194618 - 0x80194664 (size 0x4C)
-// Symbol: fn_80194618 (fn_80194618)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80194618() {
-    // Subsystem routine
+int fn_801782D8();
+void* fn_80197AB0(void*);
+void UseUnderwaterSwimCam__13CJinxedCameraFi(void*, int);
+
+void fn_80194618(void* self) {
+    if (fn_801782D8() == 0) {
+        void* cam = fn_80197AB0(self);
+        if (cam != 0) {
+            UseUnderwaterSwimCam__13CJinxedCameraFi(cam, 1);
+        }
+    }
 }
 }

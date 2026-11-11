@@ -4,8 +4,14 @@
 
 
 
+struct Foo {
+    char pad[0x2F0];
+    int arr[1];
+};
+
 extern "C" {
-void fn_801A32C8() {
-    // Subsystem routine
+void fn_801A32C8(Foo *object, int index) {
+    index--;
+    object->arr[index] = 0;
 }
 }

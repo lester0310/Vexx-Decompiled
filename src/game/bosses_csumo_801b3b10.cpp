@@ -1,11 +1,31 @@
-// Vexx (GJXP51) - Span Area 1: bosses_csumo_801b3b10
-// Address: 0x801B3B10 - 0x801B3B6C (size 0x5C)
-// Symbol: Bosses::CSumo::EnterReturnMode (EnterReturnMode)
+class CActor {};
 
-
+template <class T>
+class safe_ptr {
+public:
+    T* operator()() const;
+};
 
 extern "C" {
-void EnterReturnMode() {
-    // Subsystem routine
+void fn_801D3550(void* dst, void* src);
 }
+
+namespace Bosses {
+
+class CSumo {
+public:
+    void EnterReturnMode();
+
+    char pad[0x53C];
+    char m_field53c[0x558 - 0x53C];
+    char m_field558[0x580 - 0x558];
+    safe_ptr<CActor> m_actor; // 0x580
+};
+
+void CSumo::EnterReturnMode()
+{
+    fn_801D3550(m_field53c, (char*)m_actor() + 0x48);
+    fn_801D3550(m_field558, (char*)m_actor() + 0x48);
+}
+
 }

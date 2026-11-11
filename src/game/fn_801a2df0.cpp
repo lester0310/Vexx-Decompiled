@@ -1,11 +1,14 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a2df0
-// Address: 0x801A2DF0 - 0x801A2E40 (size 0x50)
-// Symbol: fn_801A2DF0 (fn_801A2DF0)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801A2DF0() {
-    // Subsystem routine
+extern void* _g_JinxedGame;
+int fn_801555B4(void*);
+void fn_800C812C(void*);
+
+void fn_801A2DF0(char* self) {
+    if (*(int*)(self + 0x2a0) != 0) {
+        if (fn_801555B4(_g_JinxedGame) == 0) {
+            fn_800C812C(self);
+        }
+    }
 }
 }

@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_8015CE28() {
-    // Subsystem routine
+void fn_8015CE28(void* object) {
+    *(int*)((char*)object + 0x88) = 1;
 }
 }

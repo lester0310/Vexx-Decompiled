@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ac824
-// Address: 0x801AC824 - 0x801AC874 (size 0x50)
-// Symbol: fn_801AC824 (fn_801AC824)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801AC824() {
-    // Subsystem routine
+void* fn_801ACA04(void*);
+void fn_80215298(float);
+
+void fn_801AC824(void* self, float arg1) {
+    volatile int pad;
+    if (fn_801ACA04(self) != 0) {
+        fn_801ACA04(self);
+        fn_80215298(arg1);
+    }
 }
 }

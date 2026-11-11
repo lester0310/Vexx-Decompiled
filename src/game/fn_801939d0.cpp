@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_801939D0() {
-    // Subsystem routine
+extern const float lbl_802A7A3C;
+void fn_80196F8C(void *self, int enabled, float first, float second);
+
+void fn_801939D0(void *self) {
+    float value = lbl_802A7A3C;
+    fn_80196F8C(self, 1, value, value);
 }
 }

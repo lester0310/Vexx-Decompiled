@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_8019E710() {
-    // Subsystem routine
+extern unsigned int lbl_8031E774;
+
+void fn_8019E710(int enabled, unsigned int value) {
+    if (value == 0xFFFF && enabled != 0)
+        lbl_8031E774 = 0;
 }
 }

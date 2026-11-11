@@ -1,11 +1,24 @@
-// Vexx (GJXP51) - Span Area 1: fn_80167398
-// Address: 0x80167398 - 0x801673D4 (size 0x3C)
-// Symbol: fn_80167398 (fn_80167398)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80167398() {
-    // Subsystem routine
+struct Item {
+    char pad[8];
+    int id;
+    char pad2[0x1c];
+};
+
+struct Container {
+    char pad[4];
+    Item* begin;
+    Item* end;
+};
+
+Item* fn_80167398(Container* c, int id) {
+    Item* found = 0;
+    for (Item* it = c->begin; ; it++) {
+        if (found != 0) break;
+        if (it == c->end) break;
+        if (it->id == id) found = it;
+    }
+    return found;
 }
 }

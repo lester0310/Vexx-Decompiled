@@ -1,11 +1,14 @@
-// Vexx (GJXP51) - Span Area 1: fn_801670c4
-// Address: 0x801670C4 - 0x80167118 (size 0x54)
-// Symbol: fn_801670C4 (fn_801670C4)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801670C4() {
-    // Subsystem routine
+void fn_802243C0(void*, int);
+void fn_802507A4(void*, int);
+void __builtin_delete(void*);
+
+void fn_801670C4(char* self, int flags) {
+    fn_802243C0(self + 0x10, 2);
+    fn_802507A4(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }

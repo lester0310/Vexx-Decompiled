@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_801B5760() {
-    // Subsystem routine
+int fn_801B5760(void*, int value) {
+    return value == 0x1A || value == 0x17;
 }
 }

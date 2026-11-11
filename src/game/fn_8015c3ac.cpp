@@ -1,11 +1,23 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015c3ac
-// Address: 0x8015C3AC - 0x8015C440 (size 0x94)
-// Symbol: fn_8015C3AC (fn_8015C3AC)
+struct BaseData {
+    char pad[0x4c];
+};
 
+struct IThing : public BaseData {
+    virtual ~IThing();
+};
 
+extern void* lbl_802B2EA8[];
+extern "C" void fn_8012FFD8(void*, int);
 
-extern "C" {
-void fn_8015C3AC() {
-    // Subsystem routine
-}
+extern "C" void fn_8015C3AC(void* self, int flag) {
+    IThing* sub2d8 = *(IThing**)((char*)self + 0x2d8);
+    *(void***)((char*)self + 0x4c) = lbl_802B2EA8;
+    if (sub2d8) {
+        delete sub2d8;
+    }
+    IThing* sub98 = *(IThing**)((char*)self + 0x98);
+    if (sub98) {
+        delete sub98;
+    }
+    fn_8012FFD8(self, flag);
 }

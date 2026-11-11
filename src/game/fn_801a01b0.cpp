@@ -5,7 +5,27 @@
 
 
 extern "C" {
-void fn_801A01B0() {
-    // Subsystem routine
+void fn_8019EB48(void* a, void* b, void* c);
+int fn_8019E9F4(void* a);
+void fn_801A0220(void* a, void* b, void* c);
+
+struct CActor {
+    char pad[0x34];
+    unsigned int flags;
+
+    bool HasFlag() const {
+        return (flags & 0x200) != 0;
+    }
+};
+
+void fn_801A01B0(void* self, void* b, CActor* c) {
+    fn_8019EB48(self, b, c);
+    int check = 1;
+    if (!(c->flags & 0x200)) {
+        check = 0;
+    }
+    if (check && fn_8019E9F4(self) == 0) {
+        fn_801A0220(self, b, c);
+    }
 }
 }

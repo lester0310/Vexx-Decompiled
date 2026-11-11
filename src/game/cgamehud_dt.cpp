@@ -1,11 +1,45 @@
-// Vexx (GJXP51) - Span Area 1: cgamehud_dt
-// Address: 0x8015A520 - 0x8015A5D0 (size 0xB0)
-// Symbol: CGameHUD::__dt (__dt)
+#include "safe_ptr.hpp"
 
+class CScreenSprite;
 
+namespace x_std {
+    class allocator {};
+    template <class T, class Alloc = allocator>
+    class list {
+    public:
+        int empty() const;
+    };
+}
+
+struct BaseData {
+    char pad[0x4c];
+};
+
+struct IThing : public BaseData {
+    virtual ~IThing();
+};
 
 extern "C" {
-void __dt(void* this_ptr) {
-    // CGameHUD / Subsystem destructor stub
+extern void* lbl_802B2B90[];
+
+void* fn_8024FADC(void* list);
+void fn_8024FAE8(void* list);
+void Initialize__8CGameHUD(void* self);
+void fn_80208EA0(void* self, int flag);
+
+void __dt__8CGameHUD(void* self, int flag) {
+    *(void***)((char*)self + 0x260) = lbl_802B2B90;
+    x_std::list<CScreenSprite*>* list = (x_std::list<CScreenSprite*>*)((char*)self + 0x268);
+    while (!list->empty()) {
+        IThing* sprite = *(IThing**)fn_8024FADC(list);
+        if (sprite) {
+            delete sprite;
+        }
+        fn_8024FAE8(list);
+    }
+    *(int*)((char*)self + 0x280) = 0;
+    Initialize__8CGameHUD(self);
+    ((safe_ptr<CActor>*)((char*)self + 0x298))->~safe_ptr();
+    fn_80208EA0(self, flag);
 }
 }

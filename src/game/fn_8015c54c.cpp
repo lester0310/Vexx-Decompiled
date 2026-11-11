@@ -5,7 +5,9 @@
 
 
 extern "C" {
+void fn_8015C384(unsigned int arg0, unsigned int arg1);
+
 void fn_8015C54C() {
-    // Subsystem routine
+    fn_8015C384(1, 0xFFFF);
 }
 }

@@ -5,7 +5,8 @@
 
 
 extern "C" {
-void fn_801B4C20() {
-    // Subsystem routine
+int fn_801B4C20(void* object) {
+    unsigned int value = *(unsigned int*)((char*)object + 0x5D0);
+    return value == 3;
 }
 }

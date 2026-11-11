@@ -5,7 +5,20 @@
 
 
 extern "C" {
-void fn_8019549C() {
-    // Subsystem routine
+void fn_8016DD68(void* self);
+void fn_8017E384(void* self);
+
+void fn_8019549C(void* self) {
+    if (*(int*)((char*)self + 0xD30) == 0) {
+        *(unsigned int*)((char*)self + 0x44) &= ~0x01000000U;
+        char* vtbl = *(char**)((char*)self + 0x260);
+        short delta = *(short*)(vtbl + 0x260);
+        typedef void (*Callback)(void*, int);
+        Callback callback = *(Callback*)(vtbl + 0x264);
+        callback((char*)self + delta, 0x1E);
+    } else {
+        fn_8016DD68(self);
+        fn_8017E384(self);
+    }
 }
 }

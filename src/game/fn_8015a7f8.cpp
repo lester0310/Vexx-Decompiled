@@ -1,11 +1,10 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015a7f8
-// Address: 0x8015A7F8 - 0x8015A830 (size 0x38)
-// Symbol: fn_8015A7F8 (fn_8015A7F8)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8015A7F8() {
-    // Subsystem routine
+void fn_800D6450(void*, int);
+void Setup__6CActorFv(void*);
+
+void fn_8015A7F8(void* self) {
+    fn_800D6450(self, 0x71);
+    Setup__6CActorFv(self);
 }
 }

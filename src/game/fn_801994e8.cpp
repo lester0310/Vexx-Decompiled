@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_801994e8
-// Address: 0x801994E8 - 0x80199524 (size 0x3C)
-// Symbol: fn_801994E8 (fn_801994E8)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801994E8() {
-    // Subsystem routine
+float x_sqrt__Ff(float f);
+
+float fn_801994E8(char* self) {
+    float* p = (float*)(self + 0x808);
+    float x = p[0];
+    float y = p[1];
+    float z = p[2];
+    return x_sqrt__Ff(x * x + y * y + z * z);
 }
 }

@@ -5,7 +5,13 @@
 
 
 extern "C" {
-void fn_8019CC80() {
-    // Subsystem routine
+void HandlePassengerEmbarks__6CActorFP6CActor(void *actor, void *passenger);
+
+void fn_8019CC80(void *actor, void *passenger) {
+    if (passenger != 0 &&
+        passenger == *(void **)((char *)actor + 0x26C))
+        *(void **)((char *)actor + 0x26C) = 0;
+
+    HandlePassengerEmbarks__6CActorFP6CActor(actor, passenger);
 }
 }

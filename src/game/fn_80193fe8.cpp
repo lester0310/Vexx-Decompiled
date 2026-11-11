@@ -5,7 +5,12 @@
 
 
 extern "C" {
-void fn_80193FE8() {
-    // Subsystem routine
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(
+    void *actor, unsigned int setting);
+
+void fn_80193FE8(void *actor) {
+    *(unsigned int *)((char *)actor + 0x44) &= ~0x2;
+    *(unsigned int *)((char *)actor + 0x40) |= 0x20;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(actor, 0x40000);
 }
 }

@@ -1,11 +1,34 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b1c18
-// Address: 0x801B1C18 - 0x801B1D10 (size 0xF8)
-// Symbol: fn_801B1C18 (fn_801B1C18)
-
-
+extern const char lbl_80273BF4[];
 
 extern "C" {
-void fn_801B1C18() {
-    // Subsystem routine
+extern void* _g_JinxedGame;
+int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
+int fn_80043CC8(void*, int);
+void fn_80043B9C(void*, int, int, int, int, int, int);
+
+void fn_801B1C18(void* arg1, int arg2, int arg3) {
+    unsigned short id = 0x36;
+    if (arg2 != 0) {
+        id = 0x37;
+    }
+    void* game = _g_JinxedGame;
+    void* histories = *(void**)((char*)game + 0xB0);
+    int item = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, id);
+    int count = fn_80043CC8(game, item) + 1;
+    game = _g_JinxedGame;
+    histories = *(void**)((char*)game + 0xB0);
+    int item2 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, id);
+    fn_80043B9C(game, item2, count, 0, 0, 1, 0);
+
+    if (arg3 == 0) {
+        game = _g_JinxedGame;
+        histories = *(void**)((char*)game + 0xB0);
+        int item3 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);
+        int count2 = fn_80043CC8(game, item3) + 1;
+        game = _g_JinxedGame;
+        histories = *(void**)((char*)game + 0xB0);
+        int item4 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);
+        fn_80043B9C(game, item4, count2, 0, 0, 1, 0);
+    }
 }
 }

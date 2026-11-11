@@ -1,11 +1,17 @@
-// Vexx (GJXP51) - Span Area 1: cplayerobject_waterleaptoshoreadvance
-// Address: 0x80194854 - 0x80194884 (size 0x30)
-// Symbol: CPlayerObject::WaterLeapToShoreAdvance (WaterLeapToShoreAdvance)
-
-
-
 extern "C" {
-void WaterLeapToShoreAdvance() {
-    // Subsystem routine
+void fn_8017A820(void*, int);
 }
+
+class CPlayerObject {
+public:
+    char pad[0xa34];
+    int m_field_a34;
+
+    void WaterLeapToShoreAdvance();
+};
+
+void CPlayerObject::WaterLeapToShoreAdvance() {
+    if (m_field_a34 != 0) {
+        fn_8017A820(this, 1);
+    }
 }

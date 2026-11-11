@@ -5,7 +5,15 @@
 
 
 extern "C" {
-void fn_801AA534() {
-    // Subsystem routine
+void Setup__6CActorFv(void* actor);
+
+struct Vec3 {
+    int x, y, z;
+};
+
+void fn_801AA534(void* object) {
+    char* bytes = (char*)object;
+    *(Vec3*)(bytes + 0x268) = *(Vec3*)(bytes + 0x48);
+    Setup__6CActorFv(object);
 }
 }

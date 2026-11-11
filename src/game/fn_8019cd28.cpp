@@ -5,7 +5,24 @@
 
 
 extern "C" {
-void fn_8019CD28() {
-    // Subsystem routine
+extern const float lbl_8027D6B0;
+extern const float lbl_8027D6B4;
+void fn_800C0D70(void *actor, void *other, void *argument);
+
+void fn_8019CD28(void *actor, void *other, void *argument) {
+    unsigned int otherFlags = *(unsigned int *)((char *)other + 0x34);
+    if ((otherFlags & 0x8) != 0) {
+        float difference = *(float *)((char *)actor + 0x4C) -
+                           *(float *)((char *)other + 0x4C);
+        if (difference < lbl_8027D6B0)
+            difference = -difference;
+
+        if (difference < lbl_8027D6B4) {
+            unsigned int flags = *(unsigned int *)((char *)actor + 0x21C);
+            *(unsigned int *)((char *)actor + 0x21C) = flags & ~0x8;
+        }
+    }
+
+    fn_800C0D70(actor, other, argument);
 }
 }

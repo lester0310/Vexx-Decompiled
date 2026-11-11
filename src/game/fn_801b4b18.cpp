@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_801B4B18() {
-    // Subsystem routine
+int fn_801B4B18(void*, int value) {
+    int res = 0;
+    if ((unsigned int)value - 0x1DU <= 1U || value == 0x17) {
+        res = 1;
+    }
+    return res;
 }
 }

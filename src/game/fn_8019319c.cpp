@@ -5,7 +5,13 @@
 
 
 extern "C" {
-void fn_8019319C() {
-    // Subsystem routine
+void *__nw__FUi(unsigned int size);
+void *fn_80167640(void *object, const char *name, const char *type,
+                  const char *description);
+
+void *fn_8019319C(const char *name, const char *type,
+                  const char *description) {
+    void *object = __nw__FUi(0x3890);
+    return fn_80167640(object, name, type, description);
 }
 }

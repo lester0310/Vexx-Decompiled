@@ -1,11 +1,31 @@
-extern "C" void fn_80159BE0(void* ctx, const char* str, float x, float y, unsigned int color)
-{
-    if (ctx != 0 && str != 0)
-    {
-        char* c = static_cast<char*>(ctx);
-        *reinterpret_cast<const char**>(c + 0x20) = str;
-        *reinterpret_cast<float*>(c + 0x24) = x;
-        *reinterpret_cast<float*>(c + 0x28) = y;
-        *reinterpret_cast<unsigned int*>(c + 0x2C) = color;
+extern const char lbl_80274FA8[];
+extern const char lbl_80273C28[];
+
+extern "C" {
+extern void* _g_Game;
+int x_stricmp__FPCcT0(const char*, const char*);
+int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
+int fn_80044D1C(void*);
+void fn_80043B9C(void*, int, int, int, int, int, int);
+void fn_800CB61C(void*, int, void*, const char*);
+
+void fn_80159BE0(void* arg1, int arg2, void* arg3, const char* arg4) {
+    if (arg2 == 6) {
+        if (arg4 != 0 && x_stricmp__FPCcT0(arg4, lbl_80274FA8) == 0) {
+            void* histories = *(void**)((char*)_g_Game + 0xB0);
+            int item = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273C28, 9);
+            void* p98 = *(void**)((char*)_g_Game + 0x98);
+            if (fn_80044D1C(p98) == 0) {
+                fn_80043B9C(_g_Game, item, 0, 0, 0, 1, 0);
+            } else if (*(int*)((char*)*(void**)((char*)_g_Game + 0x98) + 0x10) == 4) {
+                fn_80043B9C(_g_Game, item, 2, 0, 0, 1, 0);
+            } else {
+                fn_80043B9C(_g_Game, item, 1, 0, 0, 1, 0);
+            }
+        }
+        fn_800CB61C(arg1, arg2, arg3, arg4);
+    } else {
+        fn_800CB61C(arg1, arg2, arg3, arg4);
     }
+}
 }

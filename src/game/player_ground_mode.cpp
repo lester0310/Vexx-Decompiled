@@ -1,15 +1,40 @@
-// The pointer chain and mode numbers are established by the retail DOL;
-// the types and names of the referenced objects are not yet recovered.
-extern "C" int fn_8017DF58(const void* player)
-{
-    const char* p = static_cast<const char*>(player);
-    const char* link = *reinterpret_cast<const char* const*>(p + 0x20C);
-    if (link != 0)
-    {
-        const char* state = *reinterpret_cast<const char* const*>(link + 8);
-        if (state != 0 && *reinterpret_cast<const int*>(state + 4) != 0)
-            return 1;
+struct GroundInfo {
+    char pad[4];
+    int active;
+};
+
+struct CActorSpecialties {
+    char pad[8];
+    GroundInfo* ground;
+
+    GroundInfo* GetGround() const {
+        return this != 0 ? ground : 0;
     }
-    const int* mode = *reinterpret_cast<const int* const*>(p + 0x144);
-    return mode != 0 && *mode == 0x18;
+};
+
+class CPlayerObject {
+public:
+    char pad[0x144];
+    int* m_mode;
+    char pad2[0x20C - 0x148];
+    CActorSpecialties* m_specialties;
+};
+
+extern "C" int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject* self) {
+    bool no_spec = (self->m_specialties == 0);
+    GroundInfo* g = 0;
+    if (!no_spec) {
+        g = self->m_specialties->ground;
+    }
+    if (g != 0) {
+        GroundInfo* g2 = 0;
+        if (!no_spec) {
+            g2 = self->m_specialties->ground;
+        }
+        if (g2->active != 0) {
+            return 1;
+        }
+    }
+    int mode = (self->m_mode != 0) ? *self->m_mode : 0;
+    return mode == 0x18;
 }

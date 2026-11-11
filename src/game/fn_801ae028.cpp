@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ae028
-// Address: 0x801AE028 - 0x801AE064 (size 0x3C)
-// Symbol: fn_801AE028 (fn_801AE028)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801AE028() {
-    // Subsystem routine
+extern const float lbl_80281178;
+void Setup__15CCameraBehaviorFv(void*);
+void SetMass__13CBasicPhysicsFf(void*, float);
+
+void fn_801AE028(char* self) {
+    Setup__15CCameraBehaviorFv(self);
+    SetMass__13CBasicPhysicsFf(*(void**)(self + 0x114), lbl_80281178);
 }
 }

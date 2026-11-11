@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: cheartcounter_valuetoshow
-// Address: 0x8015D0D4 - 0x8015D0FC (size 0x28)
-// Symbol: CHeartCounter::ValueToShow (ValueToShow)
-
-
-
 extern "C" {
-void ValueToShow() {
-    // Subsystem routine
+extern void* _g_JinxedGame;
+int fn_801567AC(void*);
 }
+
+class CHeartCounter {
+public:
+    int ValueToShow();
+};
+
+int CHeartCounter::ValueToShow() {
+    return fn_801567AC(_g_JinxedGame);
 }

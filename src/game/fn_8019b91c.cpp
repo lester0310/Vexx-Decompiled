@@ -5,7 +5,12 @@
 
 
 extern "C" {
-void fn_8019B91C() {
-    // Subsystem routine
+extern char lbl_802B54E0;
+void __builtin_delete(void *object);
+
+void fn_8019B91C(void *object, unsigned int flags) {
+    *(void **)object = &lbl_802B54E0;
+    if ((flags & 1) != 0)
+        __builtin_delete(object);
 }
 }

@@ -5,7 +5,8 @@
 
 
 extern "C" {
-void fn_801B0AA8() {
-    // Subsystem routine
+void fn_801B0AA8(void* object) {
+    unsigned int* flags = (unsigned int*)((char*)object + 0x224);
+    *flags |= 0x8U;
 }
 }

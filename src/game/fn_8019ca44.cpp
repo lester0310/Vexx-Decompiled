@@ -1,11 +1,20 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019ca44
-// Address: 0x8019CA44 - 0x8019CA94 (size 0x50)
-// Symbol: fn_8019CA44 (fn_8019CA44)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8019CA44() {
-    // Subsystem routine
+void SetActive__6CActorFi(void*, int);
+
+struct Container {
+    char pad[4];
+    char* cur;
+    char* end;
+};
+
+void fn_8019CA44(char* self) {
+    Container* c = (Container*)(self + 4);
+    char* end = c->end;
+    char* cur = c->cur;
+    while (cur != end) {
+        SetActive__6CActorFi(*(void**)cur, 1);
+        cur += 0x18;
+    }
 }
 }

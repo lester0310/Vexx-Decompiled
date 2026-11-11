@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801A3278() {
-    // Subsystem routine
+void fn_801A3278(void *object, float first, float second) {
+    float *values = (float *)object;
+    values[0x274 / 4] = first;
+    values[0x278 / 4] = second;
 }
 }

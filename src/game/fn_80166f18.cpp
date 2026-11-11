@@ -1,11 +1,18 @@
-// Vexx (GJXP51) - Span Area 1: fn_80166f18
-// Address: 0x80166F18 - 0x80166F64 (size 0x4C)
-// Symbol: fn_80166F18 (fn_80166F18)
-
-
 
 extern "C" {
-void fn_80166F18() {
-    // Subsystem routine
+extern const float lbl_80277054;
+extern const float lbl_80277050;
+extern int lbl_8031D0C8;
+
+struct Vec3 { float x, y, z; };
+extern Vec3 lbl_8031D0CC;
+
+void fn_80166F18(int a, int b) {
+    if (b != 0xFFFF) return;
+    if (a == 0) return;
+    float f13 = lbl_80277054;
+    float f0 = lbl_80277050;
+    lbl_8031D0C8 = 0;
+    lbl_8031D0CC.x = f0; float* p = (float*)&lbl_8031D0CC; p[2] = p[1] = f13;
 }
 }

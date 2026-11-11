@@ -5,7 +5,8 @@
 
 
 extern "C" {
-void fn_801A75C0() {
-    // Subsystem routine
+extern const float lbl_80280154;
+float fn_801A75C0() {
+    return lbl_80280154;
 }
 }

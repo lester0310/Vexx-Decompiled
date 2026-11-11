@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_8015C384() {
-    // Subsystem routine
+extern unsigned int lbl_8031D070;
+
+void fn_8015C384(unsigned int arg0, unsigned int arg1) {
+    if (arg1 == 0xFFFF && arg0 != 0) {
+        lbl_8031D070 = 0;
+    }
 }
 }

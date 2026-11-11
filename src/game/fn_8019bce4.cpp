@@ -1,11 +1,24 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019bce4
-// Address: 0x8019BCE4 - 0x8019BD78 (size 0x94)
-// Symbol: fn_8019BCE4 (fn_8019BCE4)
-
-
+struct vector3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_8019BCE4() {
-    // Subsystem routine
+void* __nw__FUi(unsigned int);
+void* fn_8019AC68(void*);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+void fn_801936B4(void*, void*);
+void SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
+void SetPosition__6CActorFRC7vector3(void*, const vector3*);
+
+void* fn_8019BCE4(char* self, const vector3* vec) {
+    void* mem = __nw__FUi(0x2f0);
+    char* actor = (char*)fn_8019AC68(mem);
+    *(void**)(actor + 0x268) = self;
+    link__t8safe_ptr1Z6CActorP6CActor(actor + 0x2a4, 0);
+    *(vector3*)(actor + 0x294) = *vec;
+    fn_801936B4(self, actor);
+    SpawnActor__6CLevelFP6CActorP6CActor(*(void**)(self + 0x58), actor, 0);
+    SetPosition__6CActorFRC7vector3(actor, (const vector3*)(self + 0x48));
+    return actor;
 }
 }

@@ -1,11 +1,10 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019ffd4
-// Address: 0x8019FFD4 - 0x801A001C (size 0x48)
-// Symbol: fn_8019FFD4 (fn_8019FFD4)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8019FFD4() {
-    // Subsystem routine
+void* __nw__FUi(unsigned int sz);
+void* fn_801A0528(void* obj, void* a, void* b, void* c);
+
+void* fn_8019FFD4(void* a, void* b, void* c) {
+    void* mem = __nw__FUi(0x268);
+    return fn_801A0528(mem, a, b, c);
 }
 }

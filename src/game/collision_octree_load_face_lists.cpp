@@ -17,41 +17,37 @@ struct FaceListInit {
 };
 struct FaceListBuffers { unsigned char small[8], large[8]; };
 
-extern int chunkLength(void*) __asm__("chunkLength__3IffFv");
-extern void readCount(void*, int*, int) __asm__("readS32_pointer");
-extern void readBytes(void*, void*, int) __asm__("readS32__3IffFPii");
-extern void* allocateArray(unsigned) __asm__("__nwa__FUiPCci");
-extern void copyBytes(void*, const void*, unsigned) __asm__("x_memcpy_pointer");
+extern "C" {
+int chunkLength__3IffFv(void*);
+void readS32_pointer(void*, int*, int);
+void readS32__3IffFPii(void*, void*, int);
+void* __nwa__FUiPCci(unsigned);
+void x_memcpy_pointer(void*, const void*, unsigned);
+}
 
 extern "C" void fn_8011E6D8(FaceListState* self, void* iff)
 {
     FaceListInit init;
-    register int faceCount __asm__("r8") = self->faceCount;
-    __asm__("" : "+r"(faceCount));
+    int faceCount = self->faceCount;
     const bool smallIndices = faceCount <= 65535;
-    register int a __asm__("r9") = 0;
-    register int c __asm__("r11") = 0;
-    register int b __asm__("r10") = 0;
-    __asm__("" : "+r"(c) : "r"(faceCount));
-    __asm__("" : "+r"(a), "+r"(b) : "r"(smallIndices));
-    init.first = a;
-    init.second = b;
-    init.third = c;
+    init.first = 0;
+    init.second = 0;
+    init.third = 0;
     FaceListBuffers buffers;
-    int bytes = chunkLength(iff);
+    int bytes = chunkLength__3IffFv(iff);
     int count;
-    readCount(iff, &count, 1);
+    readS32_pointer(iff, &count, 1);
     bytes -= 4;
     self->faceListCount = count;
-    void** table = (void**)allocateArray(count * 4);
+    void** table = (void**)__nwa__FUiPCci(count * 4);
     self->faceListTable = table;
     self->faceListBytes += self->faceListCount * 4;
 
     if (smallIndices) {
         char* input = (char*)(table + self->faceListCount) - bytes;
-        readBytes(iff, input, bytes);
+        readS32__3IffFPii(iff, input, bytes);
         for (int i = 0; i < self->faceListCount; ++i) {
-            copyBytes(buffers.small, input, 2);
+            x_memcpy_pointer(buffers.small, input, 2);
             input += 2;
             int index = buffers.small[0] | (buffers.small[1] << 8);
             int block = index / 5357;
@@ -59,9 +55,9 @@ extern "C" void fn_8011E6D8(FaceListState* self, void* iff)
         }
     } else {
         char* input = (char*)(table + self->faceListCount) - bytes;
-        readBytes(iff, input, bytes);
+        readS32__3IffFPii(iff, input, bytes);
         for (int i = 0; i < self->faceListCount; ++i) {
-            copyBytes(buffers.large, input, 3);
+            x_memcpy_pointer(buffers.large, input, 3);
             input += 3;
             int index = ((buffers.large[2] << 16) | (buffers.large[1] << 8)) | buffers.large[0];
             int block = index / 5357;

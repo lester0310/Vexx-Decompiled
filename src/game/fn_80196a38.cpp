@@ -1,11 +1,14 @@
-// Vexx (GJXP51) - Span Area 1: fn_80196a38
-// Address: 0x80196A38 - 0x80196A78 (size 0x40)
-// Symbol: fn_80196A38 (fn_80196A38)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80196A38() {
-    // Subsystem routine
+char* fn_80197AB0(void*);
+
+void fn_80196A38(char* self) {
+    *(int*)(self + 0x890) = 0;
+    char* obj = fn_80197AB0(self);
+    char* vtable = *(char**)(obj + 0x260);
+    short delta = *(short*)(vtable + 0x358);
+    typedef void (*VFn)(void*);
+    VFn fn = *(VFn*)(vtable + 0x35c);
+    fn(obj + delta);
 }
 }

@@ -5,7 +5,12 @@
 
 
 extern "C" {
-void fn_8015F254() {
-    // Subsystem routine
+extern char lbl_802B3730[];
+void fn_800E0718(void *self);
+
+void fn_8015F254(void *self) {
+    char *bytes = (char *)self;
+    *(void **)(bytes + 0x260) = lbl_802B3730;
+    fn_800E0718(self);
 }
 }

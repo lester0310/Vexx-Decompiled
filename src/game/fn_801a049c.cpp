@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_801A049C() {
-    // Subsystem routine
+void *__nw__FUi(unsigned int size);
+void *fn_801F0E60(void *self);
+
+void *fn_801A049C() {
+    return fn_801F0E60(__nw__FUi(0x2E8));
 }
 }

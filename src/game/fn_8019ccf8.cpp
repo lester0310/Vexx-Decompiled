@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_8019CCF8() {
-    // Subsystem routine
+extern char lbl_802B5830;
+void __dt__6CActorFv(void *object, unsigned int flags);
+
+void fn_8019CCF8(void *object, unsigned int flags) {
+    *(void **)((char *)object + 0x260) = &lbl_802B5830;
+    __dt__6CActorFv(object, flags);
 }
 }

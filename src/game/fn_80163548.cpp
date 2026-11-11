@@ -1,11 +1,45 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163548
-// Address: 0x80163548 - 0x80163644 (size 0xFC)
-// Symbol: fn_80163548 (fn_80163548)
-
-
+extern const void* lbl_802765FC;
+extern const char lbl_80276744[];
+extern const char lbl_80276748[];
+extern const char lbl_8027674C[];
 
 extern "C" {
-void fn_80163548() {
-    // Subsystem routine
+int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* self, const void* prop);
+int fn_80045EFC(void*, void*, const char*, const char*);
+int fn_800588B4(void* self, void* parser);
+int Parse__10CSoundInfoPv(void*, void*);
+}
+
+extern "C" {
+int fn_80163548(void* self, void* parser) {
+    char* p = (char*)self;
+    int ret = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802765FC) != 0) {
+        ret = 1;
+        if (*(int*)(p + 0x30) == 0) {
+            *(int*)(p + 0x30) = 1;
+        }
+    } else if (fn_80045EFC(p + 0x48, parser, lbl_80276744, lbl_80276748) != 0) {
+        ret = 1;
+    } else {
+        typedef int (*MatchFunc)(void*, const char*);
+        char* vt1 = *(char**)parser;
+        MatchFunc matchFunc = *(MatchFunc*)(vt1 + 0x5C);
+        short off1 = *(short*)(vt1 + 0x58);
+        if (matchFunc((char*)parser + off1, lbl_8027674C) != 0) {
+            char* vt2 = *(char**)parser;
+            p += 0x54;
+            typedef void* (*GetTokenFunc)(void*);
+            short off2 = *(short*)(vt2 + 0x50);
+            GetTokenFunc getTokenFunc = *(GetTokenFunc*)(vt2 + 0x54);
+            void* token = getTokenFunc((char*)parser + off2);
+            if (Parse__10CSoundInfoPv(p, token) != 0) {
+                ret = 1;
+            }
+        } else {
+            ret = fn_800588B4(self, parser);
+        }
+    }
+    return ret;
 }
 }

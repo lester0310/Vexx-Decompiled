@@ -1,11 +1,43 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019d7f4
-// Address: 0x8019D7F4 - 0x8019D8D8 (size 0xE4)
-// Symbol: fn_8019D7F4 (fn_8019D7F4)
+extern "C" {
+extern char *m_EmptyData__Q25x_std6string;
+extern const char lbl_8027D890[];
+void Delete__Q25x_std6stringFv(void *object);
+void fn_800C812C();
+int fn_8019EA50(void*);
+void* Player__6CLevelCFi(void*, int);
+void* fn_8019ECF0(void*, void*);
+void fn_80015884(void*, const char*, ...);
+void fn_8019DFF0(void*, void*, const char*);
+}
 
-
+namespace x_std {
+class string {
+public:
+    char *m_data;
+    string() : m_data(m_EmptyData__Q25x_std6string) {}
+    ~string() {
+        if (m_data != m_EmptyData__Q25x_std6string) {
+            Delete__Q25x_std6stringFv(this);
+        }
+    }
+};
+}
 
 extern "C" {
-void fn_8019D7F4() {
-    // Subsystem routine
+void fn_8019D7F4(void* thisPtr) {
+    char* p = (char*)thisPtr;
+    fn_800C812C();
+    if (*(int*)(p + 0x2C4) != 0 && fn_8019EA50(thisPtr) == 0) {
+        for (int i = 0; i < *(int*)(p + 0x2AC) + 1; ++i) {
+            void* level = *(void**)(p + 0x58);
+            void* player = Player__6CLevelCFi(level, i);
+            if (*(unsigned char*)((char*)player + 0x2E) != 0) {
+                x_std::string str;
+                void* arg = fn_8019ECF0(thisPtr, player);
+                fn_80015884(&str, lbl_8027D890, arg);
+                fn_8019DFF0(thisPtr, player, str.m_data);
+            }
+        }
+    }
 }
 }

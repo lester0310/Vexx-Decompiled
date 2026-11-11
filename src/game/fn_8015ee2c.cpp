@@ -5,7 +5,16 @@
 
 
 extern "C" {
-void fn_8015EE2C() {
-    // Subsystem routine
+extern const float lbl_8027589C;
+extern const float lbl_802758A0;
+
+void fn_8015EE2C(void* object, float value) {
+    char* bytes = (char*)object;
+
+    if (value < lbl_8027589C) {
+        *(float*)(bytes + 0x78) = lbl_802758A0;
+    } else {
+        *(float*)(bytes + 0x78) = value;
+    }
 }
 }

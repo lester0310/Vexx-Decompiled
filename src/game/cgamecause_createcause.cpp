@@ -1,11 +1,41 @@
-// Vexx (GJXP51) - Span Area 1: cgamecause_createcause
-// Address: 0x8015F358 - 0x8015F474 (size 0x11C)
-// Symbol: CGameCause::CreateCause (CreateCause)
-
-
+extern const char lbl_80275AC8[];
+extern const char lbl_80275AD0[];
+extern const char lbl_80275AD8[];
+extern const char lbl_80275AE0[];
+extern const char lbl_80275AE8[];
 
 extern "C" {
-void CreateCause() {
-    // Subsystem routine
+int x_stricmp__FPCcT0(const char*, const char*);
+void* __nw__19CGameClassAllocatorUi(unsigned int);
+void* fn_8015F880(void*);
+void* fn_8015F928(void*);
+void* fn_8015F9D0(void*);
+void* fn_8015FAC4(void*);
+void* fn_8015FB74(void*);
 }
+
+class CGameCause {
+public:
+    static CGameCause* CreateCause(const char* name);
+};
+
+CGameCause* CGameCause::CreateCause(const char* name) {
+    CGameCause* cause = 0;
+    if (x_stricmp__FPCcT0(name, lbl_80275AC8) == 0) {
+        cause = (CGameCause*)fn_8015F880(__nw__19CGameClassAllocatorUi(0x20));
+        *(short*)((char*)cause + 0xC) = 0x2F;
+    } else if (x_stricmp__FPCcT0(name, lbl_80275AD0) == 0) {
+        cause = (CGameCause*)fn_8015F928(__nw__19CGameClassAllocatorUi(0x20));
+        *(short*)((char*)cause + 0xC) = 0x30;
+    } else if (x_stricmp__FPCcT0(name, lbl_80275AD8) == 0) {
+        cause = (CGameCause*)fn_8015F9D0(__nw__19CGameClassAllocatorUi(0x18));
+        *(short*)((char*)cause + 0xC) = 0x31;
+    } else if (x_stricmp__FPCcT0(name, lbl_80275AE0) == 0) {
+        cause = (CGameCause*)fn_8015FAC4(__nw__19CGameClassAllocatorUi(0x18));
+        *(short*)((char*)cause + 0xC) = 0x32;
+    } else if (x_stricmp__FPCcT0(name, lbl_80275AE8) == 0) {
+        cause = (CGameCause*)fn_8015FB74(__nw__19CGameClassAllocatorUi(0x14));
+        *(short*)((char*)cause + 0xC) = 0x33;
+    }
+    return cause;
 }

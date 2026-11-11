@@ -5,7 +5,12 @@
 
 
 extern "C" {
-void fn_801936B4() {
-    // Subsystem routine
+void fn_80251D20(void *subobject);
+void fn_80251CE8(void *subobject);
+
+void fn_801936B4(void *self, void *parent) {
+    fn_80251D20((char *)self + 0x530);
+    fn_80251CE8((char *)self + 0xA4C);
+    *(void **)((char *)self + 0x288) = parent;
 }
 }

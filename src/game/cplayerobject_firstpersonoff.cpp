@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: cplayerobject_firstpersonoff
-// Address: 0x80196A20 - 0x80196A2C (size 0xC)
-// Symbol: CPlayerObject::FirstPersonOff (FirstPersonOff)
+class CPlayerObject {
+public:
+    char pad[0xd80];
+    int m_firstPersonOff;
 
+    void FirstPersonOff();
+};
 
-
-extern "C" {
-void FirstPersonOff() {
-    // Subsystem routine
-}
+void CPlayerObject::FirstPersonOff() {
+    m_firstPersonOff = 1;
 }

@@ -5,7 +5,15 @@
 
 
 extern "C" {
-void fn_80167074() {
-    // Subsystem routine
+void fn_8025077C(void*, void*);
+void fn_80225974(void*, void*);
+void fn_0x80224618(void*, int);
+
+void* fn_80167074(char* self) {
+    char buf[4];
+    fn_8025077C(self, buf);
+    fn_80225974(self + 16, buf + 1);
+    fn_0x80224618(self + 16, 20);
+    return self;
 }
 }

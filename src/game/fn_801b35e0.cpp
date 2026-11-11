@@ -1,11 +1,18 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b35e0
-// Address: 0x801B35E0 - 0x801B3644 (size 0x64)
-// Symbol: fn_801B35E0 (fn_801B35E0)
-
-
-
 extern "C" {
-void fn_801B35E0() {
-    // Subsystem routine
+void fn_800CC0BC(void*);
+void fn_801B35E0(void* self);
 }
+
+void fn_801B35E0(void* self) {
+    char* vtbl = *(char**)((char*)self + 0x260);
+    short delta1 = *(short*)(vtbl + 0x6a0);
+    void (*fn1)(void*) = *(void (**)(void*))(vtbl + 0x6a4);
+    fn1((char*)self + delta1);
+
+    fn_800CC0BC(self);
+
+    vtbl = *(char**)((char*)self + 0x260);
+    short delta2 = *(short*)(vtbl + 0x260);
+    void (*fn2)(void*, int) = *(void (**)(void*, int))(vtbl + 0x264);
+    fn2((char*)self + delta2, 1);
 }

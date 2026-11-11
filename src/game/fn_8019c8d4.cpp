@@ -1,11 +1,18 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019c8d4
-// Address: 0x8019C8D4 - 0x8019C938 (size 0x64)
-// Symbol: fn_8019C8D4 (fn_8019C8D4)
-
-
-
 extern "C" {
-void fn_8019C8D4() {
-    // Subsystem routine
+extern void* lbl_802B5E60;
+void fn_80252A60(void*, int);
+void __builtin_delete(void*);
+void fn_8019E768(void*, int);
+void fn_8019C8D4(void* self, int flags);
 }
+
+void fn_8019C8D4(void* self, int flags) {
+    char* obj = (char*)self;
+    char* sub = *(char**)(obj + 0x384);
+    *(void**)(obj + 0x260) = &lbl_802B5E60;
+    if (sub != 0) {
+        fn_80252A60(sub + 4, 2);
+        __builtin_delete(sub);
+    }
+    fn_8019E768(obj, flags);
 }

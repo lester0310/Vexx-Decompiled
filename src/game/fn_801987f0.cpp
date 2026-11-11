@@ -1,11 +1,14 @@
-// Vexx (GJXP51) - Span Area 1: fn_801987f0
-// Address: 0x801987F0 - 0x80198838 (size 0x48)
-// Symbol: fn_801987F0 (fn_801987F0)
-
-
+// Vexx (GJXP51)
+struct Vec3 {
+    int x, y, z;
+};
 
 extern "C" {
-void fn_801987F0() {
-    // Subsystem routine
+extern Vec3 lbl_8031E410;
+void fn_80198A50(void* self);
+
+void fn_801987F0(char* self) {
+    *(Vec3*)(self + 0x37E0) = lbl_8031E410;
+    fn_80198A50(self);
 }
 }

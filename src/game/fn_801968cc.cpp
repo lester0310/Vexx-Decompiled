@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_801968CC() {
-    // Subsystem routine
+void fn_801968CC(void* player, float value) {
+    *(float*)((char*)player + 0xA74) = value;
 }
 }

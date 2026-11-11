@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_801A043C() {
-    // Subsystem routine
+void *__opP6CActor__Ct8safe_ptr1Z6CActor(const void *);
+
+void *fn_801A043C(void *self, void *entry) {
+    unsigned int index = *(unsigned int *)((char *)entry + 0x5BC);
+    return __opP6CActor__Ct8safe_ptr1Z6CActor((char *)self + (index * 12 + 0x3D8));
 }
 }

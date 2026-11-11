@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_80160020
-// Address: 0x80160020 - 0x80160078 (size 0x58)
-// Symbol: fn_80160020 (fn_80160020)
-
-
 
 extern "C" {
-void fn_80160020() {
-    // Subsystem routine
+extern void* lbl_802B3B38;
+extern const float lbl_80275E04;
+void* fn_80057E68(void*);
+
+void* fn_80160020(void* self) {
+    fn_80057E68(self);
+    ((int*)self)[7] = 0; ((void**)self)[6] = &lbl_802B3B38; ((float*)self)[9] = ((float*)self)[10] = lbl_80275E04; ((int*)self)[8] = 0;
+    return self;
 }
 }

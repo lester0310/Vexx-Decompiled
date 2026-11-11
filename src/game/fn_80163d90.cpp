@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163d90
-// Address: 0x80163D90 - 0x80163DCC (size 0x3C)
-// Symbol: fn_80163D90 (fn_80163D90)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80163D90() {
-    // Subsystem routine
+extern void* lbl_802B3B60;
+void fn_80059CCC(void*);
+
+void* fn_80163D90(char* self) {
+    fn_80059CCC(self);
+    *(void**)(self + 0x28) = &lbl_802B3B60;
+    return self;
 }
 }

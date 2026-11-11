@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019ec00
-// Address: 0x8019EC00 - 0x8019EC54 (size 0x54)
-// Symbol: fn_8019EC00 (fn_8019EC00)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8019EC00() {
-    // Subsystem routine
+void* fn_80198314(void*);
+void fn_801F07E0(void*, void*);
+
+void fn_8019EC00(void* dummy, void* cam, void* dummy2, void* actor) {
+    int flag = 1;
+    if (*(void**)((char*)cam + 0x288) == 0) flag = 0;
+    if (flag) {
+        fn_801F07E0(fn_80198314(cam), actor);
+    }
 }
 }

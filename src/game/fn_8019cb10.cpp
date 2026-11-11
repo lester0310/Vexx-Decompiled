@@ -2,10 +2,39 @@
 // Address: 0x8019CB10 - 0x8019CBC8 (size 0xB8)
 // Symbol: fn_8019CB10 (fn_8019CB10)
 
-
-
 extern "C" {
-void fn_8019CB10() {
-    // Subsystem routine
+extern const float lbl_8027D6A8;
+extern const float lbl_8027D6AC;
+
+void fn_800C0D70(void *actor, void *other, void *argument);
+
+struct ActorCallbackVTableEntry {
+    short thisAdjustment;
+    short padding;
+    void (*callback)(void *object, void *other);
+};
+
+void fn_8019CB10(void *actor, void *other, void *argument) {
+    unsigned int otherFlags = *(unsigned int *)((char *)other + 0x34);
+
+    if ((otherFlags & 0x8) != 0) {
+        float verticalDifference = *(float *)((char *)actor + 0x4C) -
+                                   *(float *)((char *)other + 0x4C);
+
+        if (verticalDifference < lbl_8027D6A8)
+            verticalDifference = -verticalDifference;
+
+        if (verticalDifference < lbl_8027D6AC) {
+            void *vtable = *(void **)((char *)actor + 0x260);
+            ActorCallbackVTableEntry *entry =
+                (ActorCallbackVTableEntry *)((char *)vtable + 0xC0);
+
+            *(unsigned int *)((char *)actor + 0x278) = 0;
+            entry->callback((char *)actor + entry->thisAdjustment, other);
+            *(unsigned int *)((char *)actor + 0x278) = 1;
+        }
+    }
+
+    fn_800C0D70(actor, other, argument);
 }
 }

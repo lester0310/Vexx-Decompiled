@@ -3,7 +3,7 @@
 # Usage: ./compile.sh <input.c/.cpp> -o <output.o>
 set -e
 
-ROOT="/home/lester/Documents/ChatGPT/REA/Vexx-Decomp"
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../.." && pwd)"
 PRODG="$ROOT/build/compilers/ProDG/3.9.3"
 WIBO="$ROOT/build/tools/wibo"
 
@@ -12,7 +12,6 @@ OUTPUT="$3"
 
 env SN_NGC_PATH="$PRODG" "$WIBO" "$PRODG/ngccc.exe" \
     -c -O2 -G0 -x c++ \
-    -fno-exceptions -fno-rtti \
     -I "$ROOT/include" \
     -I "$ROOT/src" \
     -I "$ROOT/src/Speed/GameCube/bWare/GameCube/dolphinsdk/include" \

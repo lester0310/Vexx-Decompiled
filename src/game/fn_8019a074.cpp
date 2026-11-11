@@ -1,11 +1,23 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019a074
-// Address: 0x8019A074 - 0x8019A0B0 (size 0x3C)
-// Symbol: fn_8019A074 (fn_8019A074)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8019A074() {
-    // Subsystem routine
+extern const float lbl_8027D2F4;
+extern const float lbl_8027D2F8;
+extern const float lbl_8027D2FC;
+extern const float lbl_8027D300;
+
+struct S {
+    float a, b, c, d, e;
+};
+
+S* fn_8019A074(S* r3) {
+    float a = lbl_8027D2F4;
+    float b = lbl_8027D2F8;
+    float c = lbl_8027D2FC;
+    float f = lbl_8027D300;
+    r3->a = a;
+    r3->b = b;
+    r3->c = c;
+    r3->e = r3->d = f;
+    return r3;
 }
 }

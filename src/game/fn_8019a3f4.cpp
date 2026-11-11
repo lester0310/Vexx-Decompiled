@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_8019A3F4() {
-    // Subsystem routine
+void fn_800BCCFC(void *actor);
+
+void fn_8019A3F4(void *actor) {
+    fn_800BCCFC(actor);
 }
 }

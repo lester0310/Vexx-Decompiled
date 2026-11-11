@@ -1,9 +1,11 @@
-#include "game/actor_internal.hpp"
+// Vexx (GJXP51)
+extern "C" {
+extern const float lbl_80267CBC;
 
-float CActor::Alpha() const
-{
-    const void* pDraw = *(const void**)((const char*)this + 0x1E4);
-    if (pDraw == 0)
-        return 1.0f;
-    return *(const float*)((const char*)pDraw + 4);
+float fn_800D6A94(const char* self) {
+    const char* pDraw = *(const char**)(self + 0x1E4);
+    if (pDraw != 0)
+        return *(const float*)(pDraw + 4);
+    return lbl_80267CBC;
+}
 }

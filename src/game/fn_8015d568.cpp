@@ -4,8 +4,28 @@
 
 
 
+extern const float lbl_802755CC;
+
 extern "C" {
-void fn_8015D568() {
-    // Subsystem routine
+void fn_8015D624(void* object, int mode);
+
+void fn_8015D568(void* object) {
+    char* bytes = (char*)object;
+    int mode = *(int*)(bytes + 0x50);
+    switch (mode) {
+    case 0:
+    case 2:
+    default:
+        break;
+    case 1:
+    case 3: {
+        int target_mode = 3;
+        if (*(float*)(bytes + 0x58) > lbl_802755CC) {
+            target_mode = 0;
+        }
+        fn_8015D624(object, target_mode);
+        break;
+    }
+    }
 }
 }

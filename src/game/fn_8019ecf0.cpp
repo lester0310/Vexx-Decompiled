@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_8019ECF0() {
-    // Subsystem routine
+void *fn_8019ECF0(void *object, void *entry) {
+    unsigned int index = *(unsigned int *)((char *)entry + 0x5BC);
+    void **values = (void **)((char *)object + 0x2B4);
+    return values[index];
 }
 }

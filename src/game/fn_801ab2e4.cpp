@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ab2e4
-// Address: 0x801AB2E4 - 0x801AB340 (size 0x5C)
-// Symbol: fn_801AB2E4 (fn_801AB2E4)
-
-
-
 extern "C" {
-void fn_801AB2E4() {
-    // Subsystem routine
+extern void *lbl_80280C94;
+int GetProperty__15CTextFileParserFPvPC9CProperty(void *, void *, void *);
+int fn_800C9194(void *, void *);
+
+int fn_801AB2E4(void *self, void *parser) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80280C94)) {
+        return 1;
+    }
+    fn_800C9194(self, parser);
 }
 }

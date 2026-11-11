@@ -5,7 +5,12 @@
 
 
 extern "C" {
-void fn_8015F238() {
-    // Subsystem routine
+extern const float lbl_80275A7C;
+
+void fn_8015F238(void* object) {
+    float* v = (float*)((char*)object + 0x2D8);
+    v[2] = lbl_80275A7C;
+    v[1] = lbl_80275A7C;
+    *(float*)((char*)object + 0x2D8) = lbl_80275A7C;
 }
 }

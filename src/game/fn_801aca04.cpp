@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801ACA04() {
-    // Subsystem routine
+void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* self);
+
+void* fn_801ACA04(void* object) {
+    return __opP6CActor__Ct8safe_ptr1Z6CActor((char*)object + 0x7A4);
 }
 }

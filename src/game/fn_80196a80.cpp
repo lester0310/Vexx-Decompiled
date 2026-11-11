@@ -6,6 +6,6 @@
 
 extern "C" {
 void fn_80196A80() {
-    // Subsystem routine
+    // Empty retail leaf confirmed by byte comparison.
 }
 }

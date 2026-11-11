@@ -5,7 +5,13 @@
 
 
 extern "C" {
-void fn_8015FB5C() {
-    // Subsystem routine
+int fn_8015FB5C(void* object, void* actorA, void* actorB,
+                const void* value) {
+    const char* bytes = (const char*)object;
+    const unsigned int* valueWord = (const unsigned int*)value;
+
+    (void)actorA;
+    (void)actorB;
+    return *valueWord == *(const unsigned int*)(bytes + 0x14);
 }
 }

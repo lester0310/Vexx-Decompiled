@@ -5,7 +5,17 @@
 
 
 extern "C" {
-void fn_80193490() {
-    // Subsystem routine
+extern const float lbl_8027CC74;
+int fn_80196A84(void *self);
+void fn_80178534(void *self);
+
+void fn_80193490(void *self, void *source) {
+    void *physics = *(void **)((char *)source + 0x118);
+    float value = physics != 0
+        ? *(float *)((char *)physics + 0x18)
+        : lbl_8027CC74;
+
+    if (!(value <= lbl_8027CC74) && fn_80196A84(self) == 0)
+        fn_80178534(self);
 }
 }

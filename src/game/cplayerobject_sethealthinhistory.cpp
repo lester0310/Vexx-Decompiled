@@ -1,11 +1,16 @@
-// Vexx (GJXP51) - Span Area 1: cplayerobject_sethealthinhistory
-// Address: 0x801977AC - 0x801977F0 (size 0x44)
-// Symbol: CPlayerObject::SetHealthInHistory (SetHealthInHistory)
-
-
-
 extern "C" {
-void SetHealthInHistory() {
-    // Subsystem routine
+extern void* _g_JinxedGame;
+void fn_80043B9C(void*, int, int, int, int, int, int);
 }
+
+class CPlayerObject {
+public:
+    char pad[0x5b4];
+    int m_healthIdx;
+
+    void SetHealthInHistory(int val);
+};
+
+void CPlayerObject::SetHealthInHistory(int val) {
+    fn_80043B9C(_g_JinxedGame, m_healthIdx, val, 0, 0, 1, 0);
 }

@@ -11,6 +11,7 @@ PROVIDE (_15CollisionOctree.m_DebugCountForSphereLeafCheck = 0x802A64A0);
 PROVIDE (_15CollisionOctree.m_DebugCountForEarlyOutSphereLeafCheck = 0x802A64A4);
 PROVIDE (_15CollisionOctree.m_DebugCountForRayLeafCheck = 0x802A64A8);
 PROVIDE (_15CollisionOctree.m_DebugCountForEarlyOutRayLeafCheck = 0x802A64AC);
+PROVIDE (ResetTargets__10CGeneralAi = 0x801CF960);
 SECTIONS
 {
 	.comment :{ *(.comment)}

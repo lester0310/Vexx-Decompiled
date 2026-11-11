@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_8019BBC0() {
-    // Subsystem routine
+int fn_8019BBC0(void *) {
+    return 1;
 }
 }

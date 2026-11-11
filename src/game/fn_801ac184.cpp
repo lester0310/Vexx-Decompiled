@@ -2,10 +2,24 @@
 // Address: 0x801AC184 - 0x801AC20C (size 0x88)
 // Symbol: fn_801AC184 (fn_801AC184)
 
-
-
 extern "C" {
-void fn_801AC184() {
-    // Subsystem routine
+extern void* lbl_802B9C28;
+void fn_801AC2B8(void*);
+void destroy_safe_actor_pointer(void*, int) __asm__("_._t8safe_ptr1Z6CActor");
+void fn_80254108(void*, int);
+void fn_8011A004(void*, int);
+void fn_801ACCFC(void*);
+
+void fn_801AC184(char* self, int flag) {
+    *(void**)(self + 0x260) = &lbl_802B9C28;
+    fn_801AC2B8(self);
+    destroy_safe_actor_pointer(self + 0x7D4, 2);
+    destroy_safe_actor_pointer(self + 0x7B0, 2);
+    destroy_safe_actor_pointer(self + 0x7A4, 2);
+    fn_80254108(self + 0x778, 2);
+    fn_8011A004(self, 0);
+    if (flag & 1) {
+        fn_801ACCFC(self);
+    }
 }
 }

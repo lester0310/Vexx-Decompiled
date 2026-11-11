@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_8015EC44() {
-    // Subsystem routine
+extern unsigned int lbl_8031D088;
+
+void fn_8015EC44(int active, unsigned int selector) {
+    if (selector == 0xFFFF && active != 0) {
+        lbl_8031D088 = 0;
+    }
 }
 }

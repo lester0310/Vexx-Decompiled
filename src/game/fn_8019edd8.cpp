@@ -5,7 +5,19 @@
 
 
 extern "C" {
-void fn_8019EDD8() {
-    // Subsystem routine
+int fn_8019EE44(void* self, int arg);
+
+int fn_8019EDD8(void* self, int a, int b) {
+    int v1 = fn_8019EE44(self, a);
+    int v2 = fn_8019EE44(self, b);
+    if (v1 != 0 && v2 != 0) {
+        if (v1 == v2)
+            goto ret0;
+        if (v1 > v2)
+            return 1;
+    }
+    return 2;
+ret0:
+    return 0;
 }
 }

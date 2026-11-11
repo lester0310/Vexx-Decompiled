@@ -1,11 +1,10 @@
-// Vexx (GJXP51) - Span Area 1: fn_80164074
-// Address: 0x80164074 - 0x801640BC (size 0x48)
-// Symbol: fn_80164074 (fn_80164074)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80164074() {
-    // Subsystem routine
+void* __nw__FUi(unsigned int sz);
+void* fn_801640BC(void* obj, void* a, void* b, void* c);
+
+void* fn_80164074(void* a, void* b, void* c) {
+    void* mem = __nw__FUi(0x268);
+    return fn_801640BC(mem, a, b, c);
 }
 }

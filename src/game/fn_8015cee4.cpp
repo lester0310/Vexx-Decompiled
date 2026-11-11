@@ -5,7 +5,11 @@
 
 
 extern "C" {
-void fn_8015CEE4() {
-    // Subsystem routine
+extern void *_g_JinxedGame;
+
+void *fn_8015676C(void *game);
+
+void *fn_8015CEE4() {
+    return fn_8015676C(_g_JinxedGame);
 }
 }

@@ -5,7 +5,15 @@
 
 
 extern "C" {
-void fn_801B2C84() {
-    // Subsystem routine
+int fn_801B2C84(void* self) {
+    int* p = *(int**)((char*)self + 0x144);
+    bool no_p = (p == 0);
+    if ((!no_p ? *p : 0) == 0x1F ||
+        (!no_p ? *p : 0) == 0x1A ||
+        (!no_p ? *p : 0) == 0x1B ||
+        (!no_p ? *p : 0) == 0x1C) {
+        return 1;
+    }
+    return 0;
 }
 }

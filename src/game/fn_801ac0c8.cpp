@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801AC0C8() {
-    // Subsystem routine
+void link__t8safe_ptr1Z6CActorP6CActor(void* self, void* actor);
+
+void fn_801AC0C8(void* object, void* actor) {
+    link__t8safe_ptr1Z6CActorP6CActor((char*)object + 0x7D4, actor);
 }
 }

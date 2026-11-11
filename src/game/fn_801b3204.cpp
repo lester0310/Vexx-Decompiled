@@ -1,11 +1,27 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b3204
-// Address: 0x801B3204 - 0x801B3268 (size 0x64)
-// Symbol: fn_801B3204 (fn_801B3204)
-
-
+struct ListNode {
+    ListNode* next;
+    ListNode* prev;
+    int active;
+};
 
 extern "C" {
-void fn_801B3204() {
-    // Subsystem routine
+extern int lbl_8031EAF8;
+extern ListNode lbl_8031EAFC;
+void fn_801B3204(int flag, unsigned int key);
 }
+
+void fn_801B3204(int flag, unsigned int key) {
+    if (key != 0xffff) return;
+    if (flag != 0) {
+        lbl_8031EAFC.prev = 0;
+        lbl_8031EAF8 = 0;
+        lbl_8031EAFC.next = 0;
+        lbl_8031EAFC.active = 0;
+    } else {
+        if (lbl_8031EAFC.active == 0) return;
+        ListNode* next = lbl_8031EAFC.next;
+        ListNode* prev = lbl_8031EAFC.prev;
+        next->prev = prev;
+        prev->next = next;
+    }
 }

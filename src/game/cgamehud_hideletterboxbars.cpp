@@ -1,11 +1,15 @@
-// Vexx (GJXP51) - Span Area 1: cgamehud_hideletterboxbars
-// Address: 0x8015A704 - 0x8015A730 (size 0x2C)
-// Symbol: CGameHUD::HideLetterBoxBars (HideLetterBoxBars)
+extern "C" void fn_8015D5C4(void*);
 
+class CGameHUD {
+public:
+    char pad[0x280];
+    void* m_letterbox;
 
+    void HideLetterBoxBars();
+};
 
-extern "C" {
-void HideLetterBoxBars(void* this_ptr) {
-    // Letterbox bars toggle
-}
+void CGameHUD::HideLetterBoxBars() {
+    if (m_letterbox != 0) {
+        fn_8015D5C4(m_letterbox);
+    }
 }

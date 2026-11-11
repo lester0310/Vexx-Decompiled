@@ -1,14 +1,10 @@
-// Vexx (GJXP51) - Span Area 3: engine_actor_list_begin_bridge
-// Address: 0x8023EEB0 - 0x8023EEBC (size 0xC)
-// Functions: 1 functions
-
 class CFog {
 public:
-    void SetThickness();
+    char* m_ptr;
+
+    void SetThickness(char* ptr);
 };
 
-// 0x8023EEB0 (12 bytes): CFog::SetThickness
-void CFog::SetThickness() {
-    // Subsystem routine
+void CFog::SetThickness(char* ptr) {
+    m_ptr = ptr + 8;
 }
-

@@ -1,11 +1,10 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019a358
-// Address: 0x8019A358 - 0x8019A388 (size 0x30)
-// Symbol: fn_8019A358 (fn_8019A358)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_8019A358() {
-    // Subsystem routine
+extern void* lbl_802B4548;
+void __dt__6CActorFv(void* self);
+
+void fn_8019A358(char* self) {
+    *(void**)(self + 0x260) = &lbl_802B4548;
+    __dt__6CActorFv(self);
 }
 }

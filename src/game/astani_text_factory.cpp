@@ -1,12 +1,14 @@
-extern "C" void* __nw__FUi(unsigned int);
-extern "C" void __ct__22CAstaniTranslatingTextFPc(void*, const char*);
+extern "C" {
+void* __nw__FUi(unsigned int);
+void* __ct__22CAstaniTranslatingTextPCc(void*, const char*);
+}
 
-extern "C" void* Make__22CAstaniTranslatingTextFPCc(const char* text)
-{
-    void* mem = __nw__FUi(64);
-    if (mem != 0)
-    {
-        __ct__22CAstaniTranslatingTextFPc(mem, text);
-    }
-    return mem;
+class CAstaniTranslatingText {
+public:
+    static void* Make(const char* text);
+};
+
+void* CAstaniTranslatingText::Make(const char* text) {
+    void* mem = __nw__FUi(0x358);
+    return __ct__22CAstaniTranslatingTextPCc(mem, text);
 }

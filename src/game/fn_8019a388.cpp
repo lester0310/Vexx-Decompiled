@@ -5,7 +5,19 @@
 
 
 extern "C" {
-void fn_8019A388() {
-    // Subsystem routine
+void* Player__6CLevelCFi(void* level, int index);
+void Setup__6CActorFv(void* actor);
+void fn_800D45D4(void* actor, int arg);
+void fn_800D4588(void* actor, int arg);
+
+void fn_8019A388(void* actor) {
+    void* level = *(void**)((char*)actor + 0x58);
+    void* player = Player__6CLevelCFi(level, 0);
+    Setup__6CActorFv(actor);
+    if (player != 0) {
+        *(unsigned int*)((char*)actor + 0x34) &= ~8U;
+    }
+    fn_800D45D4(actor, 0);
+    fn_800D4588(actor, 0);
 }
 }

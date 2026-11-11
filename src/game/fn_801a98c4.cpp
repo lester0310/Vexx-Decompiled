@@ -5,7 +5,14 @@
 
 
 extern "C" {
-void fn_801A98C4() {
-    // Subsystem routine
+extern const float lbl_80280548;
+extern const float lbl_8028054C;
+extern const float lbl_80280550;
+int x_rand__Fv(void);
+
+float fn_801A98C4(void) {
+    float randomValue = (float)x_rand__Fv();
+    float unitValue = randomValue * lbl_80280548;
+    return unitValue * lbl_8028054C + lbl_80280550;
 }
 }

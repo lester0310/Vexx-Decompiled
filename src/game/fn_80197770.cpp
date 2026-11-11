@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_80197770() {
-    // Subsystem routine
+void fn_80197770(void* object, float delta) {
+    char* bytes = (char*)object;
+    float* accumulated = (float*)(bytes + 0x844);
+
+    *accumulated = *accumulated + delta;
 }
 }

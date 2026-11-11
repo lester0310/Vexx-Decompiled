@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_801AAA34() {
-    // Subsystem routine
+void fn_800D6450(void* object, int mode);
+
+void fn_801AAA34(void* object) {
+    fn_800D6450(object, 2);
 }
 }

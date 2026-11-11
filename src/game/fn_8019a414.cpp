@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_8019A414() {
-    // Subsystem routine
+const char *fn_801931F0(void);
+
+const char *fn_8019A414(void) {
+    return fn_801931F0();
 }
 }

@@ -1,3 +1,5 @@
+> **Project policy:** This historical research guide includes inline assembly and register-pinning examples. Do not use those examples in new or edited game source; Phase 2 candidates must follow the pure C++ rule. The original is preserved under `archived/before-local-workflow/`.
+
 # SN Systems ProDG GCC 2.95.3 Matching Guide for Vexx (GameCube)
 
 *Reference extraction and adaptation from `adonis-singh/re4` (G4BE08) and Vexx PAL (`GJXP51`).*

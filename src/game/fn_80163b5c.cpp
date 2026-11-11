@@ -1,11 +1,22 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163b5c
-// Address: 0x80163B5C - 0x80163BAC (size 0x50)
-// Symbol: fn_80163B5C (fn_80163B5C)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80163B5C() {
-    // Subsystem routine
+extern void* lbl_802B3BF0;
+extern void* m_EmptyData__Q25x_std6string;
+void* fn_80059CCC(void*);
+void* __ct__12CHistoryItemFv(void*);
+
+struct Base {
+    char pad[0x28];
+    void* vtable;
+    void* str;
+    char item[4];
+};
+
+void* fn_80163B5C(Base* self) {
+    fn_80059CCC(self);
+    self->str = m_EmptyData__Q25x_std6string;
+    self->vtable = &lbl_802B3BF0;
+    __ct__12CHistoryItemFv(&self->item);
+    return self;
 }
 }

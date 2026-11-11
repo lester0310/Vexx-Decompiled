@@ -1,11 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_80194d3c
-// Address: 0x80194D3C - 0x80194D88 (size 0x4C)
-// Symbol: fn_80194D3C (fn_80194D3C)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80194D3C() {
-    // Subsystem routine
+void AddPhysics__6CActorFv(void*);
+
+void fn_80194D3C(char* self) {
+    if (*(void**)(self + 0x114) == 0) {
+        AddPhysics__6CActorFv(self);
+    }
+    char* phys = *(char**)(self + 0x114);
+    *(float*)(phys + 0x20) = *(float*)(self + 0x2d0);
+    *(int*)(self + 0xa6c) = 5;
 }
 }

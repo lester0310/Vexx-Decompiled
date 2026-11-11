@@ -1,11 +1,16 @@
-// Vexx (GJXP51) - Span Area 1: fn_801961a4
-// Address: 0x801961A4 - 0x801961FC (size 0x58)
-// Symbol: fn_801961A4 (fn_801961A4)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801961A4() {
-    // Subsystem routine
+void fn_801961A4(char* self) {
+    if (*(unsigned char*)(self + 0x6c) != 0) {
+        int arg = 1;
+        if (*(unsigned char*)(self + 0x69) & 0x20) {
+            arg = 0x41;
+        }
+        char* vtable = *(char**)(self + 0x260);
+        short offset = *(short*)(vtable + 0x260);
+        typedef void (*Method)(void*, int);
+        Method m = *(Method*)(vtable + 0x264);
+        m(self + offset, arg);
+    }
 }
 }

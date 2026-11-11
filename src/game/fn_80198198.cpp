@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_80198198() {
-    // Subsystem routine
+void fn_80198198(void *object) {
+    *(unsigned int *)((char *)object + 0x26C) = 0;
 }
 }

@@ -4,8 +4,20 @@
 
 
 
+struct Vec3 {
+    float x, y, z;
+};
+
+extern Vec3 lbl_8031E41C;
+
 extern "C" {
-void fn_80198C60() {
-    // Subsystem routine
+void fn_800D1EE8(void* self, unsigned int flags);
+void fn_800D5944(void* self, int arg);
+
+void fn_80198C60(void* self) {
+    *(Vec3*)((char*)self + 0x37E0) = lbl_8031E41C;
+    fn_800D1EE8(self, *(unsigned int*)((char*)self + 0x40) & ~0x1CU);
+    *(int*)((char*)self + 0xFBC) = 1;
+    fn_800D5944(self, 0x32);
 }
 }

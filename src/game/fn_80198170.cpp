@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_80198170() {
-    // Subsystem routine
+void fn_801981A4(void *self);
+
+void fn_80198170(void *self) {
+    *(unsigned int *)((char *)self + 0x26C) = 1;
+    fn_801981A4(self);
 }
 }

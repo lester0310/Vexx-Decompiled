@@ -1,11 +1,56 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017e854
-// Address: 0x8017E854 - 0x8017E934 (size 0xE0)
-// Symbol: fn_8017E854 (fn_8017E854)
+extern "C" int fn_80197338(void*, void*);
 
+class CActor {
+public:
+    char pad[0x31];
+    unsigned char m_active; // 0x31
+    char pad32[6];
+    unsigned int m_flags;   // 0x38
+};
 
+class CActorTree {
+public:
+    void* m_root;
+    int pad;
+    int m_count;
+
+    class CConstDeepIterator {
+    public:
+        CActor* m_node;
+        CConstDeepIterator(const CActorTree* tree)
+            : m_node(tree->m_count != 0 ? (CActor*)tree->m_root : 0) {}
+
+        bool HasMore() const { return m_node != 0; }
+        CActor* operator*() const { return m_node; }
+        CConstDeepIterator& operator++();
+    };
+};
 
 extern "C" {
-void fn_8017E854() {
-    // Subsystem routine
+int fn_8017E854(void* player) {
+    char* pPlayer = (char*)player;
+    char* level = *(char**)(pPlayer + 0x58);
+    CActorTree* tree = *(CActorTree**)(level + 0xAC);
+    for (CActorTree::CConstDeepIterator it(tree); it.HasMore(); ++it) {
+        CActor* actor = *it;
+        if (actor->m_active != 0) {
+            int canCarry = 1;
+            if ((actor->m_flags & 2) == 0) {
+                canCarry = 0;
+            }
+            if (canCarry) {
+                if (fn_80197338(player, actor)) {
+                    char* pActor = (char*)actor;
+                    char* vtable = *(char**)(pActor + 0x260);
+                    short offset = *(short*)(vtable + 0x68);
+                    typedef void (*Callback)(void*, int, void*, int);
+                    Callback callback = *(Callback*)(vtable + 0x6C);
+                    callback(pActor + offset, 0x24, player, 0);
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
 }
 }

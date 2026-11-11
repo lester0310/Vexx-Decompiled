@@ -5,7 +5,9 @@
 
 
 extern "C" {
-void fn_80167504() {
-    // Subsystem routine
+void fn_80167504(void* object, unsigned int value) {
+    char* bytes = (char*)object;
+    *(volatile unsigned int*)(bytes + 0x5C) = value;
+    *(volatile unsigned int*)(bytes + 0x3C) = value;
 }
 }

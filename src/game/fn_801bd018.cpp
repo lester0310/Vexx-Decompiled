@@ -1,11 +1,27 @@
-// Vexx (GJXP51) - Span Area 1: fn_801bd018
-// Address: 0x801BD018 - 0x801BD0AC (size 0x94)
-// Symbol: fn_801BD018 (fn_801BD018)
-
-
+extern const char lbl_802820A4[];
+extern const char lbl_8028206C[];
 
 extern "C" {
-void fn_801BD018() {
-    // Subsystem routine
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
+int fn_801DB5B4(void*, void*);
 }
+
+static inline int parse_base(void* self, void* parser) {
+    int res = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8028206C)) {
+        res = 1;
+    } else if (fn_801DB5B4(self, parser)) {
+        res = 1;
+    }
+    return res;
+}
+
+extern "C" int fn_801BD018(void* self, void* parser) {
+    int res = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802820A4)) {
+        res = 1;
+    } else if (parse_base(self, parser)) {
+        res = 1;
+    }
+    return res;
 }

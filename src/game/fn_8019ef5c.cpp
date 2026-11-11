@@ -5,7 +5,9 @@
 
 
 extern "C" {
+void fn_8019E710(int enabled, unsigned int value);
+
 void fn_8019EF5C() {
-    // Subsystem routine
+    fn_8019E710(1, 0xFFFF);
 }
 }

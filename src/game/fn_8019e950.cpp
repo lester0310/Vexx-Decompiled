@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_8019E950() {
-    // Subsystem routine
+extern const float lbl_8027D918;
+int fn_8019E950(void *object, void *entry) {
+    char *bytes = (char *)object;
+    float threshold = *(float *)(bytes + 0x2D4) - lbl_8027D918;
+    return *(float *)((char *)entry + 0x4C) < threshold;
 }
 }

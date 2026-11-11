@@ -1,11 +1,19 @@
-// Vexx (GJXP51) - Span Area 1: bosses_csumo_801b5720
-// Address: 0x801B5720 - 0x801B5760 (size 0x40)
-// Symbol: Bosses::CSumo::BouncePlayer (BouncePlayer)
-
-
-
 extern "C" {
-void BouncePlayer() {
-    // Subsystem routine
+void* Player__6CLevelCFi(void*, int);
+void fn_801CE478(void*, void*);
+}
+
+namespace Bosses {
+class CSumo {
+public:
+    char pad[0x58];
+    void* m_level;
+
+    void BouncePlayer();
+};
+
+void CSumo::BouncePlayer() {
+    void* player = Player__6CLevelCFi(m_level, 0);
+    fn_801CE478(this, player);
 }
 }

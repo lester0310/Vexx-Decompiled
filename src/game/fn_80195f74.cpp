@@ -1,11 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195f74
-// Address: 0x80195F74 - 0x80195FBC (size 0x48)
-// Symbol: fn_80195F74 (fn_80195F74)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80195F74() {
-    // Subsystem routine
+void fn_80195F74(char* self) {
+    if (*(int*)(self + 0xa34) != 0) {
+        typedef void (*VFn)(void*, int);
+        struct VTableEntry { short delta; short dummy; VFn fn; };
+        char* vtable = *(char**)(self + 0x260);
+        VTableEntry* entry = (VTableEntry*)(vtable + 0x260);
+        entry->fn(self + entry->delta, 1);
+    }
 }
 }

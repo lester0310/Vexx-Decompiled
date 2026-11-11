@@ -5,7 +5,13 @@
 
 
 extern "C" {
-void fn_801A86CC() {
-    // Subsystem routine
+extern void* _m_pParticle__23CParticleFormulaHandler;
+extern const float lbl_80280334;
+
+float fn_801A86CC() {
+    char* particle = (char*)_m_pParticle__23CParticleFormulaHandler;
+    float constantValue = lbl_80280334;
+    float particleValue = *(float*)(particle + 0x58);
+    return constantValue - particleValue;
 }
 }

@@ -5,7 +5,10 @@
 
 
 extern "C" {
-void fn_80196D00() {
-    // Subsystem routine
+extern const float lbl_8027CE94;
+float fn_80196D00(void *, void *entry) {
+    char *bytes = (char *)entry;
+    return *(float *)(bytes + 0x4C) +
+        *(float *)(bytes + 0x98) * lbl_8027CE94;
 }
 }

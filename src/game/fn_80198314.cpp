@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80198314
-// Address: 0x80198314 - 0x80198354 (size 0x40)
-// Symbol: fn_80198314 (fn_80198314)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_80198314() {
-    // Subsystem routine
+int FollowBehavior__13CJinxedCameraCFv(void*);
+
+void* fn_80198314(char* self) {
+    if (FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) {
+        return *(void**)(self + 0x288);
+    }
+    return 0;
 }
 }
