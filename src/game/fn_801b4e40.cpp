@@ -2,10 +2,29 @@
 // Address: 0x801B4E40 - 0x801B4ED4 (size 0x94)
 // Symbol: fn_801B4E40 (fn_801B4E40)
 
-
-
 extern "C" {
-void fn_801B4E40() {
-    // Subsystem routine
+extern const float lbl_80281F04;
+extern const float lbl_80281F08;
+
+void* __cl__Ct8safe_ptr1Z6CActor(void*);
+void fn_801D3550(void*, void*);
+void fn_801D3518(void*, int);
+
+void fn_801B4E40(char* self) {
+    char* dest = self + 1368;
+    *(float*)(self + 900) = lbl_80281F04;
+
+    void* p = __cl__Ct8safe_ptr1Z6CActor(self + 1408);
+    fn_801D3550(dest, (char*)p + 72);
+    fn_801D3518(self + 1340, 0);
+    fn_801D3518(self + 1312, 0);
+
+    *(float*)(self + 1644) = lbl_80281F08;
+
+    int* q = *(int**)(self + 324);
+    bool flag = q != 0;
+    if (flag) {
+        *(int*)((char*)q + 36) = 1;
+    }
 }
 }
