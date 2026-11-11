@@ -1,41 +1,54 @@
-extern "C" int FollowBehavior__13CJinxedCameraCFv(void*);
-extern "C" void fn_80177EDC(void*);
-extern "C" void* fn_80197AB0(void*);
+extern "C" {
+extern const float lbl_80279F10;
+extern void* _g_JinxedGame;
+
+int FollowBehavior__13CJinxedCameraCFv(void*);
+void fn_80177EDC(void*);
+void* fn_80197AB0(void*);
 
 // 0x80168DB8: Check camera behavior relative to cliff/ledge state
-extern "C" void fn_80168DB8(void* player)
+void fn_80168DB8(void* player)
 {
     char* p = static_cast<char*>(player);
-    void* cam = *reinterpret_cast<void**>(p + 0x58);
-    if (cam != 0)
-    {
-        int behavior = FollowBehavior__13CJinxedCameraCFv(cam);
-        if ((behavior & 0x10) != 0)
-            return;
-    }
+    int behavior = FollowBehavior__13CJinxedCameraCFv(
+        *reinterpret_cast<void**>(p + 0x58));
+    if ((behavior & 0x10) != 0)
+        return;
 
     int flags = *reinterpret_cast<int*>(p + 0x890);
-    char* region = *reinterpret_cast<char**>(p + 0x144);
-    if (flags == 0 && region != 0 && *reinterpret_cast<int*>(region) == 27)
+
+    if (flags == 0)
+    {
+        char* region = *reinterpret_cast<char**>(p + 0x144);
+        int regionId = 0;
+        if (region != 0)
+            regionId = *reinterpret_cast<int*>(region);
+        if (regionId != 27)
+            goto afterCamera;
+    }
+
     {
         float* pVec = *reinterpret_cast<float**>(p + 0x200);
-        if (pVec != 0 && pVec[1] <= 0.0f)
+        bool skip = pVec == 0 || pVec[1] <= lbl_80279F10;
+        if (!skip)
         {
-            fn_80177EDC(player);
-            return;
+            char* game = static_cast<char*>(_g_JinxedGame);
+            if (*reinterpret_cast<int*>(game + 0x154) != 0)
+            {
+                fn_80177EDC(player);
+                return;
+            }
         }
     }
 
-    void* obj = fn_80197AB0(player);
-    if (obj != 0)
+afterCamera:
+    if (fn_80197AB0(player) != 0)
     {
-        typedef void (*Func)(void*);
-        char* vtbl = *reinterpret_cast<char**>(static_cast<char*>(obj) + 0x260);
-        if (vtbl != 0)
-        {
-            short offset = *reinterpret_cast<short*>(vtbl + 0x358);
-            Func fn = *reinterpret_cast<Func*>(vtbl + 0x35C);
-            fn(static_cast<char*>(obj) + offset);
-        }
+        char* obj = static_cast<char*>(fn_80197AB0(player));
+        char* vtbl = *reinterpret_cast<char**>(obj + 0x260);
+        short offset = *reinterpret_cast<short*>(vtbl + 0x358);
+        void (*fn)(void*) = *reinterpret_cast<void (**)(void*)>(vtbl + 0x35C);
+        fn(obj + offset);
     }
+}
 }
