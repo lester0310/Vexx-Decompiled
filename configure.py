@@ -454,7 +454,7 @@ config.libs = [
             Object(NonMatching, "game/player_shore_reach.cpp"),
             Object(Matching, "game/player_ground_mode.cpp"),
             Object(NonMatching, "game/player_falling_noise.cpp"),
-            Object(NonMatching, "game/player_swim_force.cpp"),
+            Object(Matching, "game/player_swim_force.cpp"),
             Object(Matching, "game/player_jump_tuning.cpp"),
             Object(NonMatching, "game/player_attack_end.cpp"),
             Object(Matching, "game/CActorAssociates.cpp"),
