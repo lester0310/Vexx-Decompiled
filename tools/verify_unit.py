@@ -29,11 +29,21 @@ ALIASES = {
     "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>":
         "__ct__vector_uint_ui",
 }
+SECTION_SYMBOLS = {".rodata", ".sdata2", ".sdata", ".data", ".bss", ".sbss"}
+ALLOW_SECTION_SYMBOLS = False
 
 
 def canonical(name):
     name = name.split("+0x")[0]
     return ALIASES.get(name, name)
+
+
+def symbol_matches(a, b):
+    if canonical(a) == canonical(b):
+        return True
+    if ALLOW_SECTION_SYMBOLS and (a in SECTION_SYMBOLS or b in SECTION_SYMBOLS):
+        return True
+    return False
 
 
 def read_section(obj, section):
@@ -118,12 +128,12 @@ def compare_function(tb, cb, trel, crel, toff, coff, size):
                         ok = True
             else:
                 ok = ((tw >> 26) == (cw >> 26) and tre is not None
-                      and canonical(tre[1]) == canonical(cre[1]))
+                      and symbol_matches(tre[1], cre[1]))
         elif cinside:
             ok = len(tinside) == len(cinside)
             if ok:
                 for (to2, tr), (co2, cr) in zip(tinside, cinside):
-                    if tr[0] != cr[0] or canonical(tr[1]) != canonical(cr[1]):
+                    if tr[0] != cr[0] or not symbol_matches(tr[1], cr[1]):
                         ok = False
                         break
                 ok = ok and ((tw & 0xFFFF0000) == (cw & 0xFFFF0000))
@@ -141,8 +151,17 @@ def compare_function(tb, cb, trel, crel, toff, coff, size):
 
 
 def verify(target, compiled, all_symbols=False, symbol=None):
+    global ALLOW_SECTION_SYMBOLS
     tb = read_section(target, ".text")
     cb = read_section(compiled, ".text")
+    if ALLOW_SECTION_SYMBOLS:
+        for sec in (".rodata", ".sdata2", ".data", ".sdata"):
+            try:
+                if read_section(target, sec) != read_section(compiled, sec):
+                    ALLOW_SECTION_SYMBOLS = False
+                    break
+            except subprocess.CalledProcessError:
+                pass
     trel = read_relocs(target)
     crel = read_relocs(compiled)
     tsyms = text_symbols(target)
@@ -189,7 +208,11 @@ def main():
     ap.add_argument("compiled", nargs="?")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--symbol")
+    ap.add_argument("--allow-section-symbols", action="store_true",
+                    help="treat a section symbol as equal to a named symbol in the same split data")
     args = ap.parse_args()
+    global ALLOW_SECTION_SYMBOLS
+    ALLOW_SECTION_SYMBOLS = args.allow_section_symbols
     if args.compiled is None:
         unit = args.target
         if unit.startswith("main/"):
