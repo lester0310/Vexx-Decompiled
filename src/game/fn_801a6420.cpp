@@ -16,10 +16,8 @@ float fn_801A6420(void) {
         UpdateEffectiveTime__9CParticleFv(p);
     }
     char* p2 = (char*)_m_pParticle__23CParticleFormulaHandler;
-    float c1 = lbl_8027FEF8;
-    float c2 = lbl_8027FEFC;
     float phase = *(float*)(p2 + 0x58);
     float t = *(float*)(p + 0x108);
-    return x_cos__Ff(x_ModAngle__Ff((t * c1 + (phase + phase)) * c2)) * lbl_8027FF00;
+    return x_cos__Ff(x_ModAngle__Ff((t * lbl_8027FEF8 + (phase + phase)) * lbl_8027FEFC)) * lbl_8027FF00;
 }
 }

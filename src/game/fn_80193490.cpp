@@ -15,7 +15,7 @@ void fn_80193490(void *self, void *source) {
         ? *(float *)((char *)physics + 0x18)
         : lbl_8027CC74;
 
-    if (!(value <= lbl_8027CC74) && fn_80196A84(self) == 0)
+    if (value > lbl_8027CC74 && fn_80196A84(self) == 0)
         fn_80178534(self);
 }
 }

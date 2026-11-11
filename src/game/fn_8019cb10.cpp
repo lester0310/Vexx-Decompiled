@@ -17,7 +17,11 @@ struct ActorCallbackVTableEntry {
 void fn_8019CB10(void *actor, void *other, void *argument) {
     unsigned int otherFlags = *(unsigned int *)((char *)other + 0x34);
 
-    if ((otherFlags & 0x8) != 0) {
+    int hasFlag = 1;
+    if (!(otherFlags & 0x8))
+        hasFlag = 0;
+
+    if (hasFlag) {
         float verticalDifference = *(float *)((char *)actor + 0x4C) -
                                    *(float *)((char *)other + 0x4C);
 

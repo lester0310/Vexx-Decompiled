@@ -17,16 +17,16 @@ void fn_801ADEB0(char* self) {
     vector3* v2 = (vector3*)(self + 0x2e4);
 
     v1->x = zero;
-    v1->z = one;
-    vector3* v3 = (vector3*)(self + 0x30c);
     v1->y = zero;
+    vector3* v3 = (vector3*)(self + 0x30c);
+    v1->z = one;
 
     v2->x = zero;
     v2->z = one;
     v2->y = zero;
 
-    v3->y = zero;
     v3->z = zero;
+    v3->y = zero;
     v3->x = zero;
 
     AddPhysics__6CActorFv(self);
