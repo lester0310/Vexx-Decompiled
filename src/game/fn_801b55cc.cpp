@@ -1,11 +1,18 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b55cc
-// Address: 0x801B55CC - 0x801B563C (size 0x70)
-// Symbol: fn_801B55CC (fn_801B55CC)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801B55CC() {
-    // Subsystem routine
+extern const float lbl_80281F2C;
+extern const char lbl_802BB708[];
+
+void* __nw__FUi(unsigned int);
+void fn_801B0C6C(void*, void*, void*, void*);
+
+void* fn_801B55CC(void* a, void* b, void* c) {
+    char* p = (char*)__nw__FUi(1632);
+    fn_801B0C6C(p, a, b, c);
+    *(const void**)(p + 0x260) = lbl_802BB708;
+    *(float*)(p + 0x650) = lbl_80281F2C;
+    *(float*)(p + 0x654) = lbl_80281F2C;
+    *(float*)(p + 0x658) = lbl_80281F2C;
+    return p;
 }
 }
