@@ -2,10 +2,25 @@
 // Address: 0x801B3A50 - 0x801B3ACC (size 0x7C)
 // Symbol: fn_801B3A50 (fn_801B3A50)
 
-
-
 extern "C" {
-void fn_801B3A50() {
-    // Subsystem routine
+extern const float lbl_80281EB0;
+
+void* __cl__Ct8safe_ptr1Z6CActor(void*);
+void* Player__6CLevelCFi(void*, int);
+float fn_800EB5F4(void*, void*);
+
+int fn_801B3A50(void* self) {
+    char* p = (char*)self;
+    int r = 0;
+    char* sp = p + 1408;
+    if (__cl__Ct8safe_ptr1Z6CActor(sp) != 0) {
+        void* a = __cl__Ct8safe_ptr1Z6CActor(sp);
+        void* pl = Player__6CLevelCFi(*(void**)(p + 88), 0);
+        float v = fn_800EB5F4(a, (char*)pl + 72);
+        if (v > lbl_80281EB0) {
+            r = 1;
+        }
+    }
+    return r;
 }
 }

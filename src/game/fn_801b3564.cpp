@@ -2,10 +2,25 @@
 // Address: 0x801B3564 - 0x801B35E0 (size 0x7C)
 // Symbol: fn_801B3564 (fn_801B3564)
 
-
-
 extern "C" {
-void fn_801B3564() {
-    // Subsystem routine
+extern const float lbl_80281E90;
+
+void fn_801C3A0C(void*);
+void fn_800C2D8C(void*, int);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
+
+void fn_801B3564(void* self) {
+    char* p = (char*)self;
+    char* t = *(char**)(p + 608);
+    *(int*)(p + 1488) = 0;
+    *(int*)(p + 1492) = 0;
+    short off = *(short*)(t + 1696);
+    void (*f)(void*) = *(void (**)(void*))((char*)t + 1700);
+    f(p + off);
+    fn_801C3A0C(p);
+    *(char*)(p + 943) = 0;
+    *(float*)(p + 900) = lbl_80281E90;
+    fn_800C2D8C(p, 0);
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(p, 32);
 }
 }
