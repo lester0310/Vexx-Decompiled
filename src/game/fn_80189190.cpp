@@ -17,7 +17,7 @@ void fn_801746A0(void *self, const float *position, float distance);
 void OrientPlayerOnCliff(void *self);
 void fn_801EE2D0(void *subobject);
 
-static void fn_80189190_dispatch(void *self, int event) {
+static inline void fn_80189190_dispatch(void *self, int event) {
     void *descriptor = *(void **)((char *)self + 0x260);
     short thisOffset = *(short *)((char *)descriptor + 0x260);
     void (*callback)(void *, int) =
