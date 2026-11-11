@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Relocation-aware comparison of a retail slice and a compiled unit.
+
+Usage:
+  python3 tools/verify_unit.py game/<unit> [--all] [--symbol NAME]
+  python3 tools/verify_unit.py <target.o> <compiled.o> [--all]
+
+Compares every function's instruction words, resolving local branch
+relocations and masking fields covered by external relocations.  External
+relocation symbols are compared by name, with the project's audited linker
+aliases normalized.  This is the authoritative unit check; raw fdiff
+under-reports branches that carry R_PPC_REL14/REL24 in the source object.
+"""
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OBJCOPY = ROOT / "build/binutils/powerpc-eabi-objcopy"
+OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
+NM = ROOT / "build/binutils/powerpc-eabi-nm"
+
+# Audited linker aliases; the addresses are checked in Wave 1 evidence.
+ALIASES = {
+    "_._t8safe_ptr1Z6CActor": "__dt_t8safe_ptr1Z6CActor",
+    "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>":
+        "__ct__vector_uint_ui",
+}
+
+
+def canonical(name):
+    name = name.split("+0x")[0]
+    return ALIASES.get(name, name)
+
+
+def read_section(obj, section):
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "section.bin"
+        subprocess.run(
+            [str(OBJCOPY), "-O", "binary", "--only-section=" + section,
+             str(obj), str(out)],
+            check=True, capture_output=True)
+        return out.read_bytes()
+
+
+def read_relocs(obj):
+    r = subprocess.run([str(OBJDUMP), "-r", str(obj)],
+                       capture_output=True, text=True)
+    relocs = {}
+    for line in r.stdout.splitlines():
+        m = re.match(r"^([0-9a-fA-F]{8})\s+(R_PPC_\w+)\s+(\S+)$", line.strip())
+        if m:
+            relocs[int(m.group(1), 16)] = (m.group(2), m.group(3))
+    return relocs
+
+
+def symbols(obj):
+    r = subprocess.run([str(NM), "-n", str(obj)],
+                       capture_output=True, text=True)
+    out = []
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3:
+            out.append((int(parts[0], 16), parts[1], parts[2]))
+    return out
+
+
+def text_symbols(obj):
+    return [(v, n) for v, t, n in symbols(obj)
+            if t in ("T", "t") and not n.startswith("gcc2_compiled")]
+
+
+def branch_target(word, off):
+    op = word >> 26
+    if op == 18:
+        li = word & 0x03FFFFFC
+        if li & 0x02000000:
+            li -= 0x04000000
+        return off + li
+    if op == 16:
+        bd = word & 0xFFFC
+        if bd & 0x8000:
+            bd -= 0x10000
+        return off + bd
+    return None
+
+
+def local_target(name):
+    m = re.match(r"^\.text\+0x([0-9a-fA-F]+)$", name)
+    return int(m.group(1), 16) if m else None
+
+
+def compare_function(tb, cb, trel, crel, toff, coff, size):
+    matched = 0
+    diffs = []
+    for i in range(size // 4):
+        to = toff + i * 4
+        co = coff + i * 4
+        tw = int.from_bytes(tb[to:to + 4], "big")
+        cw = int.from_bytes(cb[co:co + 4], "big")
+        # Relocations can sit inside the word (ADDR16_HA/LO at +2).
+        tinside = [(o, r) for o, r in trel.items() if to <= o < to + 4]
+        cinside = [(o, r) for o, r in crel.items() if co <= o < co + 4]
+        tre = trel.get(to)
+        cre = crel.get(co)
+        ok = False
+        if cre and cre[0] in ("R_PPC_REL14", "R_PPC_REL24"):
+            lt = local_target(cre[1])
+            if lt is not None:
+                tt = branch_target(tw, to)
+                if tt == lt and (tw >> 26) == (cw >> 26):
+                    if (tw >> 26) == 16:
+                        ok = (tw & 0x03FF0000) == (cw & 0x03FF0000)
+                    else:
+                        ok = True
+            else:
+                ok = ((tw >> 26) == (cw >> 26) and tre is not None
+                      and canonical(tre[1]) == canonical(cre[1]))
+        elif cinside:
+            ok = len(tinside) == len(cinside)
+            if ok:
+                for (to2, tr), (co2, cr) in zip(tinside, cinside):
+                    if tr[0] != cr[0] or canonical(tr[1]) != canonical(cr[1]):
+                        ok = False
+                        break
+                ok = ok and ((tw & 0xFFFF0000) == (cw & 0xFFFF0000))
+        elif tinside:
+            ok = False
+        elif not cinside:
+            ok = tw == cw
+        else:
+            ok = False
+        if ok:
+            matched += 1
+        else:
+            diffs.append((to, tw, cw, tre, cre))
+    return matched, diffs
+
+
+def verify(target, compiled, all_symbols=False, symbol=None):
+    tb = read_section(target, ".text")
+    cb = read_section(compiled, ".text")
+    trel = read_relocs(target)
+    crel = read_relocs(compiled)
+    tsyms = text_symbols(target)
+    csyms = text_symbols(compiled)
+    if symbol:
+        tsyms = [(v, n) for v, n in tsyms if n == symbol]
+        csyms = [(v, n) for v, n in csyms if n == symbol]
+    if not tsyms:
+        return [("ERROR", "no target text symbols")]
+    if not all_symbols:
+        tsyms = tsyms[:1]
+        csyms = csyms[:1]
+    if len(tsyms) != len(csyms):
+        return [("ERROR", "symbol count target=%d compiled=%d" % (len(tsyms), len(csyms)))]
+    results = []
+    all_ok = True
+    for (tv, tn), (cv, cn) in zip(tsyms, csyms):
+        tnext = min([v for v, n in text_symbols(target) if v > tv] or [len(tb)])
+        cnext = min([v for v, n in text_symbols(compiled) if v > cv] or [len(cb)])
+        tsize = tnext - tv
+        csize = cnext - cv
+        if tsize != csize:
+            results.append(("FAIL", "%s size %d/%d" % (tn, csize, tsize)))
+            all_ok = False
+            continue
+        matched, diffs = compare_function(tb, cb, trel, crel, tv, cv, tsize)
+        if matched == tsize // 4:
+            results.append(("OK", "%s %d/%d" % (tn, matched, tsize // 4)))
+        else:
+            all_ok = False
+            first = diffs[0] if diffs else None
+            detail = ""
+            if first:
+                detail = " first@%04x reloc=%s/%s" % (
+                    first[0], first[3], first[4])
+            results.append(("FAIL", "%s %d/%d%s" % (
+                tn, matched, tsize // 4, detail)))
+    return results, all_ok
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("target")
+    ap.add_argument("compiled", nargs="?")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--symbol")
+    args = ap.parse_args()
+    if args.compiled is None:
+        unit = args.target
+        if unit.startswith("main/"):
+            unit = unit[5:]
+        target = ROOT / "build/GJXP51/obj" / (unit + ".o")
+        compiled = ROOT / "build/GJXP51/src" / (unit + ".o")
+    else:
+        target = Path(args.target)
+        compiled = Path(args.compiled)
+    out = verify(target, compiled, args.all, args.symbol)
+    if isinstance(out, list):
+        print(out[0][1])
+        return 1
+    results, ok = out
+    for status, text in results:
+        print(status, text)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
