@@ -1,11 +1,17 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b5ae4
-// Address: 0x801B5AE4 - 0x801B5B40 (size 0x5C)
-// Symbol: fn_801B5AE4 (fn_801B5AE4)
-
-
 
 extern "C" {
-void fn_801B5AE4() {
-    // Subsystem routine
+extern const float lbl_80281F3C;
+void AddPhysics__6CActorFv(void*);
+void SetMass__13CBasicPhysicsFf(void*, float);
+
+void fn_801B5AE4(char* self) {
+    volatile int pad;
+    float mass = *(float*)(self + 0x58C);
+    *(float*)(self + 0x384) = lbl_80281F3C;
+    if (*(void**)(self + 0x114) == 0) {
+        AddPhysics__6CActorFv(self);
+    }
+    SetMass__13CBasicPhysicsFf(*(void**)(self + 0x114), mass);
 }
 }
