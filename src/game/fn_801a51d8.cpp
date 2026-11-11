@@ -1,11 +1,21 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a51d8
-// Address: 0x801A51D8 - 0x801A5254 (size 0x7C)
-// Symbol: fn_801A51D8 (fn_801A51D8)
-
-
-
+// Vexx (GJXP51)
 extern "C" {
-void fn_801A51D8() {
-    // Subsystem routine
+extern void* _m_pParticle__23CParticleFormulaHandler;
+extern const float lbl_8027FCAC;
+extern const float lbl_8027FCB0;
+extern const float lbl_8027FCB4;
+extern const float lbl_8027FCB8;
+
+void UpdateEffectiveTime__9CParticleFv(void*);
+float x_ModAngle__Ff(float);
+float x_sin__Ff(float);
+
+float fn_801A51D8(void) {
+    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
+    if (*(float*)(p + 0x108) < lbl_8027FCAC) {
+        UpdateEffectiveTime__9CParticleFv(p);
+    }
+    float f1 = *(float*)(p + 0x108) * 2.0f * lbl_8027FCB0 * lbl_8027FCB4;
+    return x_sin__Ff(x_ModAngle__Ff(f1)) * lbl_8027FCB8;
 }
 }
