@@ -2,10 +2,25 @@
 // Address: 0x80167468 - 0x801674DC (size 0x74)
 // Symbol: fn_80167468 (fn_80167468)
 
-
-
 extern "C" {
-void fn_80167468() {
-    // Subsystem routine
+extern const float lbl_8027706C;
+extern void* _g_JinxedGame;
+void fn_801566B0(void*, int);
+
+void fn_80167468(char* self, int flag) {
+    void* game = _g_JinxedGame;
+    float c;
+    if (flag != 0) {
+        fn_801566B0(game, 1);
+        *(int*)(self + 0x34) = 0;
+        c = lbl_8027706C;
+        *(float*)(self + 0x04) = c;
+    } else {
+        char* p = *(char**)(self + 0x3C);
+        *(int*)(p + 0x3840) = 0;
+        fn_801566B0(game, 0);
+        c = lbl_8027706C;
+    }
+    *(float*)self = c;
 }
 }
