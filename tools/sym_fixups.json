@@ -174,5 +174,23 @@
    "EndTiming__11accum_timer",
    "fn_8000D460"
   ]
+ ],
+ "platform_gc_dvd_subsystem_suite.o": [
+  [
+   "fn_8000B318",
+   "ReadProxy"
+  ],
+  [
+   "GC_CheckForReset",
+   "fn_8000511C"
+  ],
+  [
+   "DVDGetDriveStatus",
+   "fn_80023B28"
+  ],
+  [
+   "x_printf",
+   "x_printf__FPCce"
+  ]
  ]
 }
