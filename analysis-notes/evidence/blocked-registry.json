@@ -89,11 +89,11 @@
  },
  {
   "unit": "fn_80161d70",
-  "matched": 276,
+  "matched": 280,
   "total": 280,
   "class": "frame-size",
-  "worktree": "vexx-w16-b",
-  "notes": "fn_80161d70 | 0/70 | 280 / 276 | Inline dynamic_cast shape: retail is source-level `dynamic_cast<CActor*>`; ha"
+  "worktree": "vexx-opus-2",
+  "notes": "fn_80161d70 | 57/70 | 280/280 | frame 48 vs 56 (+8 B bottom padding, systematic) + int->double magic in local .rodata vs shared lbl_80276530 (constant-pool); inline dynamic_cast body incl. isType r30 already matches"
  },
  {
   "unit": "player_swim_drift",
