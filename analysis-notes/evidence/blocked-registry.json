@@ -1,0 +1,562 @@
+[
+ {
+  "unit": "text_iterator_cause",
+  "matched": 892,
+  "total": 896,
+  "class": "codegen",
+  "worktree": "vexx-w2-e"
+ },
+ {
+  "unit": "player_glide_landing",
+  "matched": 416,
+  "total": 420,
+  "class": "frame",
+  "worktree": "vexx-w8-b"
+ },
+ {
+  "unit": "player_water_current",
+  "matched": 416,
+  "total": 412,
+  "class": "constant",
+  "worktree": "vexx-w8-b"
+ },
+ {
+  "unit": "player_target_search",
+  "matched": 372,
+  "total": 376,
+  "class": "register",
+  "worktree": "vexx-w8-a"
+ },
+ {
+  "unit": "player_cliff_climb_up",
+  "matched": 300,
+  "total": 304,
+  "class": "codegen",
+  "worktree": "vexx-w8-a"
+ },
+ {
+  "unit": "fn_801acf0c",
+  "matched": 296,
+  "total": 300,
+  "class": "codegen",
+  "worktree": "vexx-w16-e"
+ },
+ {
+  "unit": "player_swim_surface",
+  "matched": 292,
+  "total": 296,
+  "class": "store-order",
+  "worktree": "vexx-w8-a"
+ },
+ {
+  "unit": "fn_8016c84c",
+  "matched": 288,
+  "total": 292,
+  "class": "codegen",
+  "worktree": "vexx-w16-d"
+ },
+ {
+  "unit": "fn_801bc018",
+  "matched": 288,
+  "total": 284,
+  "class": "store-order",
+  "worktree": "vexx-w16-b"
+ },
+ {
+  "unit": "csun_setup",
+  "matched": 284,
+  "total": 288,
+  "class": "frame",
+  "worktree": "vexx-w16-c"
+ },
+ {
+  "unit": "player_portal_enter",
+  "matched": 284,
+  "total": 280,
+  "class": "register",
+  "worktree": "vexx-w16-b"
+ },
+ {
+  "unit": "fn_80161d70",
+  "matched": 276,
+  "total": 280,
+  "class": "codegen",
+  "worktree": "vexx-w16-b"
+ },
+ {
+  "unit": "player_swim_drift",
+  "matched": 268,
+  "total": 272,
+  "class": "codegen",
+  "worktree": "vexx-w16-a"
+ },
+ {
+  "unit": "fn_80199674",
+  "matched": 264,
+  "total": 268,
+  "class": "codegen",
+  "worktree": "vexx-w15-d"
+ },
+ {
+  "unit": "fn_801ad12c",
+  "matched": 260,
+  "total": 264,
+  "class": "codegen",
+  "worktree": "vexx-w16-c1"
+ },
+ {
+  "unit": "fn_801607fc",
+  "matched": 256,
+  "total": 260,
+  "class": "codegen",
+  "worktree": "vexx-w15-c"
+ },
+ {
+  "unit": "player_swim_input",
+  "matched": 252,
+  "total": 256,
+  "class": "codegen",
+  "worktree": "vexx-w8-a"
+ },
+ {
+  "unit": "fn_801934fc",
+  "matched": 252,
+  "total": 248,
+  "class": "register",
+  "worktree": "vexx-w14-e"
+ },
+ {
+  "unit": "fn_801722f0",
+  "matched": 248,
+  "total": 252,
+  "class": "codegen",
+  "worktree": "vexx-w15-b"
+ },
+ {
+  "unit": "fn_80189790",
+  "matched": 248,
+  "total": 252,
+  "class": "codegen",
+  "worktree": "vexx-w15-b"
+ },
+ {
+  "unit": "fn_801a37a0",
+  "matched": 248,
+  "total": 252,
+  "class": "codegen",
+  "worktree": "vexx-w15-b"
+ },
+ {
+  "unit": "fn_801a3bbc",
+  "matched": 248,
+  "total": 252,
+  "class": "constant",
+  "worktree": "vexx-w4-b"
+ },
+ {
+  "unit": "fn_80199780",
+  "matched": 244,
+  "total": 248,
+  "class": "codegen",
+  "worktree": "vexx-w15-a"
+ },
+ {
+  "unit": "fn_801a389c",
+  "matched": 244,
+  "total": 248,
+  "class": "codegen",
+  "worktree": "vexx-w15-a"
+ },
+ {
+  "unit": "fn_801a3994",
+  "matched": 244,
+  "total": 248,
+  "class": "codegen",
+  "worktree": "vexx-w15-a"
+ },
+ {
+  "unit": "fn_8019cdcc",
+  "matched": 240,
+  "total": 244,
+  "class": "codegen",
+  "worktree": "vexx-w14-e"
+ },
+ {
+  "unit": "fn_801ad038",
+  "matched": 240,
+  "total": 244,
+  "class": "codegen",
+  "worktree": "vexx-w16-c1"
+ },
+ {
+  "unit": "fn_801af0f4",
+  "matched": 232,
+  "total": 236,
+  "class": "codegen",
+  "worktree": "vexx-w14-c"
+ },
+ {
+  "unit": "fn_8019a1c0",
+  "matched": 220,
+  "total": 224,
+  "class": "register",
+  "worktree": "vexx-w14-b"
+ },
+ {
+  "unit": "fn_8019ac68",
+  "matched": 216,
+  "total": 220,
+  "class": "codegen",
+  "worktree": "vexx-w14-a"
+ },
+ {
+  "unit": "fn_8019b570",
+  "matched": 212,
+  "total": 216,
+  "class": "codegen",
+  "worktree": "vexx-w13-e"
+ },
+ {
+  "unit": "fn_8019af9c",
+  "matched": 208,
+  "total": 212,
+  "class": "codegen",
+  "worktree": "vexx-w13-f"
+ },
+ {
+  "unit": "player_death_trigger",
+  "matched": 212,
+  "total": 208,
+  "class": "codegen",
+  "worktree": "vexx-w13-f"
+ },
+ {
+  "unit": "useunderwaterswimcam_13cjinxedcamerafi",
+  "matched": 208,
+  "total": 212,
+  "class": "codegen",
+  "worktree": "vexx-w13-f"
+ },
+ {
+  "unit": "cspawnonlevelreloadlinkevent_apply",
+  "matched": 416,
+  "total": 408,
+  "class": "codegen",
+  "worktree": "vexx-w2-e"
+ },
+ {
+  "unit": "fn_80194424",
+  "matched": 196,
+  "total": 200,
+  "class": "frame",
+  "worktree": "vexx-w13-b"
+ },
+ {
+  "unit": "fn_8015a830",
+  "matched": 196,
+  "total": 192,
+  "class": "codegen",
+  "worktree": "vexx-w12-e"
+ },
+ {
+  "unit": "fn_801a02d0",
+  "matched": 196,
+  "total": 192,
+  "class": "codegen",
+  "worktree": "vexx-w13-a"
+ },
+ {
+  "unit": "fn_80197160",
+  "matched": 188,
+  "total": 184,
+  "class": "register",
+  "worktree": "vexx-w12-c"
+ },
+ {
+  "unit": "fn_801671cc",
+  "matched": 184,
+  "total": 188,
+  "class": "codegen",
+  "worktree": "vexx-w12-e"
+ },
+ {
+  "unit": "player_carry_pickup",
+  "matched": 184,
+  "total": 188,
+  "class": "codegen",
+  "worktree": "vexx-w12-e"
+ },
+ {
+  "unit": "fn_8019bb04",
+  "matched": 184,
+  "total": 188,
+  "class": "codegen",
+  "worktree": "vexx-w4-b"
+ },
+ {
+  "unit": "fn_80194dd8",
+  "matched": 180,
+  "total": 184,
+  "class": "register",
+  "worktree": "vexx-w12-c"
+ },
+ {
+  "unit": "fn_801970a8",
+  "matched": 180,
+  "total": 184,
+  "class": "frame",
+  "worktree": "vexx-w12-c"
+ },
+ {
+  "unit": "fn_80198f9c",
+  "matched": 180,
+  "total": 184,
+  "class": "frame",
+  "worktree": "vexx-w12-d"
+ },
+ {
+  "unit": "fn_80199f04",
+  "matched": 180,
+  "total": 184,
+  "class": "constant",
+  "worktree": "vexx-w12-d"
+ },
+ {
+  "unit": "fn_8019479c",
+  "matched": 172,
+  "total": 176,
+  "class": "codegen",
+  "worktree": "vexx-w12-a"
+ },
+ {
+  "unit": "fn_801ac4d0",
+  "matched": 172,
+  "total": 176,
+  "class": "codegen",
+  "worktree": "vexx-w13-a"
+ },
+ {
+  "unit": "cskycolorsphere_setup",
+  "matched": 164,
+  "total": 168,
+  "class": "codegen",
+  "worktree": "vexx-w11-d"
+ },
+ {
+  "unit": "fn_801956ec",
+  "matched": 164,
+  "total": 160,
+  "class": "frame",
+  "worktree": "vexx-w11-c"
+ },
+ {
+  "unit": "fn_8017a784",
+  "matched": 160,
+  "total": 156,
+  "class": "bool",
+  "worktree": "vexx-w11-b"
+ },
+ {
+  "unit": "player_angle_smoothing",
+  "matched": 148,
+  "total": 152,
+  "class": "frame",
+  "worktree": "vexx-w4-b"
+ },
+ {
+  "unit": "fn_801981dc",
+  "matched": 148,
+  "total": 144,
+  "class": "codegen",
+  "worktree": "vexx-w10-e"
+ },
+ {
+  "unit": "fn_80189668",
+  "matched": 72,
+  "total": 74,
+  "class": "codegen",
+  "worktree": "vexx-w16-e"
+ },
+ {
+  "unit": "fn_801b128c",
+  "matched": 71,
+  "total": 73,
+  "class": "codegen",
+  "worktree": "vexx-w16-d"
+ },
+ {
+  "unit": "fn_80193624",
+  "matched": 140,
+  "total": 144,
+  "class": "register",
+  "worktree": "vexx-w4-a"
+ },
+ {
+  "unit": "fn_8019c2ac",
+  "matched": 276,
+  "total": 284,
+  "class": "codegen",
+  "worktree": "vexx-w16-b"
+ },
+ {
+  "unit": "fn_80199fbc",
+  "matched": 136,
+  "total": 140,
+  "class": "codegen",
+  "worktree": "vexx-w10-a"
+ },
+ {
+  "unit": "fn_801a9e70",
+  "matched": 136,
+  "total": 140,
+  "class": "codegen",
+  "worktree": "vexx-w10-c"
+ },
+ {
+  "unit": "fn_801a9efc",
+  "matched": 136,
+  "total": 140,
+  "class": "codegen",
+  "worktree": "vexx-w10-c"
+ },
+ {
+  "unit": "fn_801aa060",
+  "matched": 136,
+  "total": 140,
+  "class": "codegen",
+  "worktree": "vexx-w10-c"
+ },
+ {
+  "unit": "fn_801aa0ec",
+  "matched": 136,
+  "total": 140,
+  "class": "frame",
+  "worktree": "vexx-w10-c"
+ },
+ {
+  "unit": "fn_80196dec",
+  "matched": 136,
+  "total": 140,
+  "class": "store-order",
+  "worktree": "vexx-w9-e"
+ },
+ {
+  "unit": "fn_80198a50",
+  "matched": 136,
+  "total": 140,
+  "class": "register",
+  "worktree": "vexx-w9-e"
+ },
+ {
+  "unit": "fn_80199e7c",
+  "matched": 132,
+  "total": 136,
+  "class": "codegen",
+  "worktree": "vexx-w9-d"
+ },
+ {
+  "unit": "fn_801b3d4c",
+  "matched": 132,
+  "total": 136,
+  "class": "codegen",
+  "worktree": "vexx-w9-e"
+ },
+ {
+  "unit": "fn_80198f18",
+  "matched": 128,
+  "total": 132,
+  "class": "codegen",
+  "worktree": "vexx-w9-a"
+ },
+ {
+  "unit": "fn_80197a34",
+  "matched": 128,
+  "total": 124,
+  "class": "codegen",
+  "worktree": "vexx-w7-c"
+ },
+ {
+  "unit": "fn_801b21e0",
+  "matched": 61,
+  "total": 63,
+  "class": "codegen",
+  "worktree": "vexx-w15-b"
+ },
+ {
+  "unit": "fn_801ab47c",
+  "matched": 60,
+  "total": 62,
+  "class": "codegen",
+  "worktree": "vexx-w2-c"
+ },
+ {
+  "unit": "fn_80189190",
+  "matched": 84,
+  "total": 87,
+  "class": "constant",
+  "worktree": "vexx-w4-c"
+ },
+ {
+  "unit": "fn_801b42ac",
+  "matched": 112,
+  "total": 116,
+  "class": "codegen",
+  "worktree": "vexx-w7-a"
+ },
+ {
+  "unit": "fn_80194668",
+  "matched": 112,
+  "total": 108,
+  "class": "codegen",
+  "worktree": "vexx-w6-b"
+ },
+ {
+  "unit": "fn_801ba230",
+  "matched": 51,
+  "total": 53,
+  "class": "codegen",
+  "worktree": "vexx-w13-f"
+ },
+ {
+  "unit": "fn_80194550",
+  "matched": 100,
+  "total": 104,
+  "class": "store-order",
+  "worktree": "vexx-w5-e"
+ },
+ {
+  "unit": "fn_801a5484",
+  "matched": 42,
+  "total": 44,
+  "class": "constant",
+  "worktree": "vexx-w13-a"
+ },
+ {
+  "unit": "actor_damaged",
+  "matched": 64,
+  "total": 68,
+  "class": "register",
+  "worktree": "vexx-w5-a"
+ },
+ {
+  "unit": "fn_8018f564",
+  "matched": 57,
+  "total": 61,
+  "class": "codegen",
+  "worktree": "vexx-w14-d"
+ },
+ {
+  "unit": "fn_8019a6a0",
+  "matched": 56,
+  "total": 60,
+  "class": "codegen",
+  "worktree": "vexx-w14-d"
+ },
+ {
+  "unit": "fn_80196814",
+  "matched": 42,
+  "total": 46,
+  "class": "register",
+  "worktree": "vexx-w4-a"
+ }
+]
