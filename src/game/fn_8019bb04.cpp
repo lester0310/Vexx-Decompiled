@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019bb04
-// Address: 0x8019BB04 - 0x8019BBC0 (size 0xBC)
-// Symbol: fn_8019BB04 (fn_8019BB04)
+// NONMATCHING: 184/188 instructions (+16 bytes)
+// BLOCKER: frame-size
+// NOTES: `fn_8019bb04` | 184/188 B, 23/47 | Stack-slot order differs: target puts `initialValue` at `r1+8` and both all
 
 extern "C" {
 extern const float lbl_8027D594;
@@ -15,8 +15,8 @@ void fn_8023F044(void *safePointer, void *actor);
 void fn_802525C0(void *vector, void *allocator);
 
 void *fn_8019BB04(void *object, unsigned int count) {
-    unsigned int initialValue = 0;
-    unsigned int allocatorStorage;
+    unsigned int initialValue;
+    char allocatorStorage;
     char secondAllocatorStorage;
 
     __ct__6CActorFv_800BA1C4(object);
@@ -24,6 +24,7 @@ void *fn_8019BB04(void *object, unsigned int count) {
     *(unsigned int *)((char *)object + 0x268) = 0;
     *(unsigned int *)((char *)object + 0x26C) = 0;
     *(unsigned int *)((char *)object + 0x270) = 0;
+    initialValue = 0;
     fn_80252578((char *)object + 0x274, count, &initialValue,
                 &allocatorStorage);
 

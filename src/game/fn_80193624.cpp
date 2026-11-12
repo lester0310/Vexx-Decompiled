@@ -1,8 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_80193624
-// Address: 0x80193624 - 0x801936B4 (size 0x90)
-// Symbol: fn_80193624 (fn_80193624)
-
-
+// NONMATCHING: 140/144 instructions (+16 bytes)
+// BLOCKER: register-matrix
+// NOTES: `fn_80193624` | 36 | 140/144 bytes: target has one extra `mr r10,r3` (self kept in volatile reg) and a differe
 
 extern "C" {
 extern const float lbl_8027CCA8;
@@ -13,24 +11,23 @@ void fn_80117414(float *result, int steps, float current, float target,
                  float fraction);
 
 void fn_80193624(void *self, float elapsed) {
-    float *timer = (float *)((char *)self + 0xB00);
-    float value = *timer;
+    char *p = (char *)self;
+    float value = *(float *)(p + 0xB00);
 
     if (value == lbl_8027CCA8)
         return;
 
-    if (!(value <= lbl_8027CCAC)) {
+    if (value > lbl_8027CCAC) {
         value -= elapsed;
-        *timer = value;
-        if (!(value >= lbl_8027CCAC)) {
+        *(float *)(p + 0xB00) = value;
+        if (value < lbl_8027CCAC) {
             value = lbl_8027CCAC;
-            *timer = value;
+            *(float *)(p + 0xB00) = value;
         }
     }
 
-    if (*timer > lbl_8027CCAC) {
-        float *blend = (float *)((char *)self + 0xAFC);
-        fn_80117414(blend, 1, *blend, lbl_8027CCB0, lbl_8027CCB4);
-    }
+    if (*(volatile float *)(p + 0xB00) <= lbl_8027CCAC)
+        fn_80117414((float *)(p + 0xAFC), 1, *(float *)(p + 0xAFC),
+                    lbl_8027CCB0, lbl_8027CCB4);
 }
 }

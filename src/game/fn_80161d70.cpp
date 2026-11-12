@@ -1,11 +1,66 @@
-// Vexx (GJXP51) - Span Area 1: fn_80161d70
-// Address: 0x80161D70 - 0x80161E88 (size 0x118)
-// Symbol: fn_80161D70 (fn_80161D70)
-
-
+// NONMATCHING: 276/280 instructions (+16 bytes)
+// BLOCKER: frame-size
+// NOTES: fn_80161d70 | 0/70 | 280 / 276 | Inline dynamic_cast shape: retail is source-level `dynamic_cast<CActor*>`; ha
 
 extern "C" {
-void fn_80161D70() {
-    // Subsystem routine
+extern void* _g_Game;
+extern const char lbl_802764F0[];
+extern const float lbl_80276524;
+extern const float lbl_80276528;
+extern const void* lbl_802A633C;
+
+void LogWarning__5CGameFPCce(void*, const char*, ...);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
+void* fn_800F07F0(void*);
+unsigned short x_strlen__FPCc(const char*);
+void fn_800D3F98(void*, float);
+
+void fn_80161D70(void* self, void* owner, void* actor) {
+    (void)self;
+    void* widget;
+    if (actor != 0) {
+        char* p = static_cast<char*>(actor);
+        char* vtable = *reinterpret_cast<char**>(p + 0x260);
+        int isType = 0;
+        short offset = *reinterpret_cast<short*>(vtable + 8);
+        typedef void* (*GetTypeInfo)(void*);
+        GetTypeInfo getTypeInfo =
+            *reinterpret_cast<GetTypeInfo*>(vtable + 0xC);
+        void* typeInfo = getTypeInfo(p + offset);
+        const void* targetType = &lbl_802A633C;
+        if (targetType == typeInfo) {
+            isType = 1;
+        } else if (typeInfo != 0) {
+            void* base = *reinterpret_cast<void**>(typeInfo);
+            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(targetType, base) != 0) {
+                isType = 1;
+            }
+        }
+        if (isType == 0) {
+            widget = 0;
+        } else {
+            widget = actor;
+        }
+    } else {
+        widget = 0;
+    }
+
+    if (widget == 0) {
+        LogWarning__5CGameFPCce(_g_Game, lbl_802764F0);
+        return;
+    }
+
+    char* o = static_cast<char*>(owner);
+    char* sub = *reinterpret_cast<char**>(o + 0x204);
+    float delay;
+    if (sub != 0) {
+        delay = *reinterpret_cast<float*>(sub + 0xC);
+    } else {
+        delay = lbl_80276524;
+    }
+
+    char* text = static_cast<char*>(fn_800F07F0(widget));
+    delay = delay + static_cast<float>(x_strlen__FPCc(text)) / lbl_80276528;
+    fn_800D3F98(owner, delay);
 }
 }

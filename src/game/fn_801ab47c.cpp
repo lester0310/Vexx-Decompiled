@@ -1,46 +1,62 @@
+// NONMATCHING: 60/62 instructions (+8 bytes)
+// BLOCKER: register-matrix
+// NOTES: fn_801ab47c | BLOCKED | 60/62 | 248 | `mr r3,r31` placed before `cmpwi r30,0`; retail places it between `cmpwi
+
 extern "C" {
-extern void* lbl_802A7A0C;
+extern char lbl_802A7A0C[];
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void* info, void* base);
 
 int fn_801AB47C(void* thisPtr) {
-    int ret = 0;
     char* p = (char*)thisPtr;
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) == 0) {
-        bool has718 = *(int*)(p + 0x718) != 0;
-        if (!has718) {
-            void* safeActor = p + 0x6F8;
-            if (__opP6CActor__Ct8safe_ptr1Z6CActor(safeActor) != 0) {
-                if ((*(unsigned int*)(p + 0x584) | *(unsigned int*)(p + 0x588)) == 0) {
-                    thisPtr = __opP6CActor__Ct8safe_ptr1Z6CActor(safeActor);
-                    void* res = 0;
-                    if (thisPtr != 0) {
-                        char* vtable = *(char**)((char*)thisPtr + 0x260);
-                        int isType = 0;
-                        short offset = *(short*)(vtable + 8);
-                        typedef void* (*GetTI)(void*);
-                        GetTI getTI = *(GetTI*)(vtable + 0xC);
-                        void* ti = getTI((char*)thisPtr + offset);
-                        if (&lbl_802A7A0C == ti) {
-                            isType = 1;
-                        } else if (ti != 0) {
-                            void* base = *(void**)ti;
-                            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(&lbl_802A7A0C, base) != 0) {
-                                isType = 1;
-                            }
-                        }
-                        if (isType) {
-                            res = thisPtr;
-                        }
-                    }
-                    if (res != 0) {
-                        ret = 1;
-                    }
+    int ret = 0;
+    int has;
+    char* safe;
+    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) != 0) {
+        goto end;
+    }
+    has = (*(int*)(p + 0x718) != 0);
+    if (has) {
+        goto end;
+    }
+    safe = p + 0x6F8;
+    if (__opP6CActor__Ct8safe_ptr1Z6CActor(safe) == 0) {
+        goto end;
+    }
+    if ((*(unsigned int*)(p + 0x584) | *(unsigned int*)(p + 0x588)) != 0) {
+        goto end;
+    }
+    {
+        void* actor = __opP6CActor__Ct8safe_ptr1Z6CActor(safe);
+        void* valid;
+        if (actor != 0) {
+            int isType = 0;
+            char* vtable = *(char**)((char*)actor + 0x260);
+            short offset = *(short*)(vtable + 8);
+            typedef char* (*GetInfo)(void*);
+            GetInfo getInfo = *(GetInfo*)(vtable + 0xC);
+            char* info = getInfo((char*)actor + offset);
+            char* dci = &lbl_802A7A0C[0];
+            if (dci == info) {
+                isType = 1;
+            } else if (info != 0) {
+                if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(dci, *(void**)info) != 0) {
+                    isType = 1;
                 }
             }
+            valid = actor;
+            if (isType == 0) {
+                valid = 0;
+            }
+        } else {
+            valid = 0;
+        }
+        if (valid != 0) {
+            ret = 1;
         }
     }
+end:
     return ret;
 }
 }

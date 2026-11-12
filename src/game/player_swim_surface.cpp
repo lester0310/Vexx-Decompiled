@@ -1,18 +1,67 @@
-#include "game/actor_internal.hpp"
+// NONMATCHING: 292/296 instructions (+16 bytes)
+// BLOCKER: register-matrix
+// NOTES: ## player_swim_surface (`fn_80177D00`)
 
-// 0x80177D00: Maintain player surface water alignment and buoyant equilibrium
-extern "C" void fn_80177D00(void* player, float surfaceHeight)
+extern "C" {
+extern const float lbl_8027A550;
+extern const float lbl_8027A554;
+
+void AddPhysics__6CActorFv(void*);
+void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
+float x_ModAngle2__Ff(float);
+void* fn_80182754(void*);
+
+struct WaterVector
+{
+    float x;
+    float y;
+    float z;
+};
+
+// 0x80177D00
+void fn_80177D00(void* player)
 {
     char* p = static_cast<char*>(player);
-    float currentY = *reinterpret_cast<float*>(p + 0x4C);
-    float diff = surfaceHeight - currentY;
+    *reinterpret_cast<int*>(p + 0xBDC) = 1;
 
     if (*reinterpret_cast<void**>(p + 0x114) == 0)
-        static_cast<CActor*>(player)->AddPhysics();
+        AddPhysics__6CActorFv(p);
 
     char* phys = *reinterpret_cast<char**>(p + 0x114);
-    if (phys != 0)
+    float zero = lbl_8027A550;
+    *reinterpret_cast<float*>(phys + 0x1C) = zero;
+    *reinterpret_cast<float*>(phys + 0x20) = zero;
+    *reinterpret_cast<float*>(phys + 0x24) = zero;
+
+    *reinterpret_cast<float*>(p + 0x59C) = zero;
+    *reinterpret_cast<float*>(p + 0xD5C) = zero;
+
+    WaterVector angles;
+    if (*reinterpret_cast<int*>(p + 0xF4) != 0)
+        BuildAngles__15CSchizoRotationFRC10quaternion(
+            reinterpret_cast<float*>(&angles), p + 0xF8);
+    else
     {
-        *reinterpret_cast<float*>(phys + 0x20) = diff * 4.0f;
+        const int* src = reinterpret_cast<const int*>(p + 0x108);
+        *reinterpret_cast<int*>(&angles.x) = src[0];
+        *reinterpret_cast<int*>(&angles.y) = src[1];
+        *reinterpret_cast<int*>(&angles.z) = src[2];
     }
+
+    *reinterpret_cast<float*>(p + 0xD58) = angles.y;
+    *reinterpret_cast<int*>(p + 0xD78) = 0;
+    *reinterpret_cast<int*>(p + 0xD80) = 0;
+    *reinterpret_cast<float*>(p + 0xE30) = x_ModAngle2__Ff(lbl_8027A554);
+
+    char* other = static_cast<char*>(fn_80182754(p));
+    if (other != 0)
+    {
+        *reinterpret_cast<WaterVector*>(p + 0xD60) =
+            *reinterpret_cast<WaterVector*>(other + 0x48);
+        angles = *reinterpret_cast<WaterVector*>(other + 0x54C);
+        *reinterpret_cast<float*>(p + 0xD6C) = angles.x;
+        *reinterpret_cast<float*>(p + 0xD70) = angles.y;
+        *reinterpret_cast<float*>(p + 0xD74) = angles.z;
+    }
+}
 }
