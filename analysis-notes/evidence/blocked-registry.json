@@ -638,5 +638,173 @@
   "class": "constant-pool",
   "worktree": "vexx-w4-a",
   "notes": "`fn_80196814` | 46 | 42/46 words: identical code but `begin` in `r4` vs `r9` and length in `r9` vs `r11`; allo"
+ },
+ {
+  "unit": "fn_8015c578",
+  "matched": 73,
+  "total": 76,
+  "class": "register-matrix",
+  "worktree": "r17a-1",
+  "notes": "store order + missing lbl_80275450 constant load"
+ },
+ {
+  "unit": "fn_8015d128",
+  "matched": 77,
+  "total": 79,
+  "class": "constant-pool",
+  "worktree": "r17a-3",
+  "notes": "int-to-float magic relocates to local .rodata; retail lbl_80275578"
+ },
+ {
+  "unit": "fn_80166104",
+  "matched": 77,
+  "total": 83,
+  "class": "register-matrix",
+  "worktree": "r17a-5",
+  "notes": "stmw r27 vs r29, frame 64 vs 56, out[5] scheduled early"
+ },
+ {
+  "unit": "fn_8016e194",
+  "matched": 72,
+  "total": 77,
+  "class": "frame-size",
+  "worktree": "r17a-1",
+  "notes": "frame 64 vs 56, same saved set; mfcr/rlwinm bool idiom"
+ },
+ {
+  "unit": "fn_8016f20c",
+  "matched": 78,
+  "total": 77,
+  "class": "frame-size",
+  "worktree": "r17a-1",
+  "notes": "frame 48 vs 40, same saved set"
+ },
+ {
+  "unit": "fn_80170598",
+  "matched": 76,
+  "total": 78,
+  "class": "register-matrix",
+  "worktree": "r17a-2",
+  "notes": "retail keeps this+0x3880 in r30; ours addresses from r31"
+ },
+ {
+  "unit": "fn_80172058",
+  "matched": 68,
+  "total": 78,
+  "class": "frame-size",
+  "worktree": "r17a-2",
+  "notes": "retail 48 B vs ours 32 B; 16 B unreferenced frame"
+ },
+ {
+  "unit": "fn_8017a3e4",
+  "matched": 71,
+  "total": 80,
+  "class": "register-matrix",
+  "worktree": "r17a-5",
+  "notes": "block placement; branch targets shift from 0x18"
+ },
+ {
+  "unit": "fn_8017d548",
+  "matched": 25,
+  "total": 77,
+  "class": "register-matrix",
+  "worktree": "r17a-2",
+  "notes": "extra address base; retail loads 264(r31) direct"
+ },
+ {
+  "unit": "fn_8017dfc0",
+  "matched": 76,
+  "total": 80,
+  "class": "bool-idiom",
+  "worktree": "r17a-5",
+  "notes": "li/bne/li/cmpwi bool temp; frame 56 vs 48"
+ },
+ {
+  "unit": "fn_80188da8",
+  "matched": 72,
+  "total": 79,
+  "class": "register-matrix",
+  "worktree": "r17a-3",
+  "notes": "switch tree loses retail cmpw+cmplw pairs"
+ },
+ {
+  "unit": "fn_80189048",
+  "matched": 81,
+  "total": 82,
+  "class": "frame-size",
+  "worktree": "r17a-5",
+  "notes": "stmw r30/64 vs stw r31/48; cror so,eq,lt bool idiom"
+ },
+ {
+  "unit": "fn_8019a564",
+  "matched": 71,
+  "total": 79,
+  "class": "register-matrix",
+  "worktree": "r17a-3",
+  "notes": "self/list regs swapped; frame 0x18 vs 0x20"
+ },
+ {
+  "unit": "fn_801a3a8c",
+  "matched": 78,
+  "total": 76,
+  "class": "register-matrix",
+  "worktree": "r17a-1",
+  "notes": "retail saves f28+r28"
+ },
+ {
+  "unit": "fn_801b30c4",
+  "matched": 78,
+  "total": 80,
+  "class": "register-matrix",
+  "worktree": "r17a-5",
+  "notes": "switch on second call lowered differently"
+ },
+ {
+  "unit": "fn_801b7c10",
+  "matched": 30,
+  "total": 79,
+  "class": "frame-size",
+  "worktree": "r17a-3",
+  "notes": "frame 0x38 vs 0x30; bdnz schedules forward"
+ },
+ {
+  "unit": "player_carry_throw_angle",
+  "matched": 78,
+  "total": 79,
+  "class": "frame-size",
+  "worktree": "r17a-3",
+  "notes": "frame 0xa0 vs 0xa8; store order"
+ },
+ {
+  "unit": "text_iterator_advance",
+  "matched": 41,
+  "total": 78,
+  "class": "register-matrix",
+  "worktree": "r17a-2",
+  "notes": "12-float initialiser store order"
+ },
+ {
+  "unit": "text_iterator_format",
+  "matched": 41,
+  "total": 77,
+  "class": "register-matrix",
+  "worktree": "r17a-2",
+  "notes": "12-float initialiser store order"
+ },
+ {
+  "unit": "fn_80161c30",
+  "matched": 73,
+  "total": 80,
+  "class": "register-matrix",
+  "worktree": "r17a-4",
+  "notes": "register matrix + merged bool mask (andi. 1 / andi. 256)"
+ },
+ {
+  "unit": "fn_80177690",
+  "matched": 79,
+  "total": 80,
+  "class": "register-matrix",
+  "worktree": "r17a-4",
+  "notes": "block placement; branch offsets +0x80/+0x74/+0xb8"
  }
 ]

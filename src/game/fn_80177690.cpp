@@ -1,3 +1,7 @@
+// NONMATCHING: 79/80 instructions (+4 bytes)
+// BLOCKER: register-matrix
+// NOTES: block placement; branch offsets +0x80/+0x74/+0xb8
+
 extern const void* m_dynamic_cast_info__13CJinxedCamera;
 
 extern "C" {

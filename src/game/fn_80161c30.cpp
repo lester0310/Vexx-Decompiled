@@ -1,3 +1,7 @@
+// NONMATCHING: 73/80 instructions (+28 bytes)
+// BLOCKER: register-matrix
+// NOTES: register matrix + merged bool mask (andi. 1 / andi. 256)
+
 extern "C" {
 extern void* _g_JinxedGame;
 void fn_80050268(void*, int);
