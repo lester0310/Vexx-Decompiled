@@ -114,5 +114,47 @@
    "safe_list_size",
    "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
   ]
+ ],
+ "AudioInstance.o": [
+  [
+   "safe_list_ctor",
+   "fn_8024C61C"
+  ],
+  [
+   "safe_list_dtor",
+   "fn_8024C558"
+  ],
+  [
+   "safe_list_begin",
+   "fn_8024C600"
+  ],
+  [
+   "safe_list_clear",
+   "fn_8024C4C4"
+  ],
+  [
+   "safe_list_empty",
+   "fn_8024C4B4"
+  ],
+  [
+   "safe_list_end",
+   "fn_8024C610"
+  ],
+  [
+   "safe_list_erase",
+   "fn_8024C6E4"
+  ],
+  [
+   "safe_diskreq_push_back",
+   "fn_8024C43C"
+  ],
+  [
+   "safe_list_push_back",
+   "fn_8024C654"
+  ],
+  [
+   "safe_list_size",
+   "fn_8024C770"
+  ]
  ]
 }

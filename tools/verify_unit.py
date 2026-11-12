@@ -26,6 +26,18 @@ NM = ROOT / "build/binutils/powerpc-eabi-nm"
 # Audited linker aliases; the addresses are checked in Wave 1 evidence.
 ALIASES = {
     "_._t8safe_ptr1Z6CActor": "__dt_t8safe_ptr1Z6CActor",
+    # AudioInstance: x_std::list<AudioInstance*> member instantiations live at
+    # fn_8024Cxxx in symbols.txt; the retail objects keep the mangled names.
+    "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>": "fn_8024C61C",
+    "__dt__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C558",
+    "begin__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C600",
+    "clear__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C4C4",
+    "empty__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "fn_8024C4B4",
+    "end__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C610",
+    "erase__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FQ35x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>8iterator": "fn_8024C6E4",
+    "push_back__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRC11DiskRequest": "fn_8024C43C",
+    "push_back__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCP13AudioInstance": "fn_8024C654",
+    "size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "fn_8024C770",
     "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>":
         "__ct__vector_uint_ui",
 }
@@ -103,7 +115,8 @@ def local_target(name):
     return int(m.group(1), 16) if m else None
 
 
-def compare_function(tb, cb, trel, crel, toff, coff, size):
+def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
+                     tsym_off=None):
     matched = 0
     diffs = []
     for i in range(size // 4):
@@ -121,14 +134,31 @@ def compare_function(tb, cb, trel, crel, toff, coff, size):
             lt = local_target(cre[1])
             if lt is not None:
                 tt = branch_target(tw, to)
-                if tt == lt and (tw >> 26) == (cw >> 26):
+                same_op = (tw >> 26) == (cw >> 26)
+                if (tt == lt and same_op) or (
+                        tre is not None and tsym_off
+                        and tre[1] in tsym_off and tsym_off[tre[1]] == lt
+                        and same_op):
                     if (tw >> 26) == 16:
                         ok = (tw & 0x03FF0000) == (cw & 0x03FF0000)
                     else:
                         ok = True
             else:
-                ok = ((tw >> 26) == (cw >> 26) and tre is not None
-                      and symbol_matches(tre[1], cre[1]))
+                # Retail split objects keep intra-unit branch targets
+                # section-relative (".text+0x..."), while asm units name the
+                # same local function.  If our relocation names a symbol
+                # defined in this object, compare its offset to the retail
+                # target.
+                rt = local_target(tre[1]) if tre else None
+                if (rt is not None and csym_off and cre[1] in csym_off
+                        and branch_target(tw, to) == csym_off[cre[1]]):
+                    if (tw >> 26) == 16:
+                        ok = (tw & 0x03FF0000) == (cw & 0x03FF0000)
+                    else:
+                        ok = True
+                else:
+                    ok = ((tw >> 26) == (cw >> 26) and tre is not None
+                          and symbol_matches(tre[1], cre[1]))
         elif cinside:
             ok = len(tinside) == len(cinside)
             if ok:
@@ -164,6 +194,8 @@ def verify(target, compiled, all_symbols=False, symbol=None):
                 pass
     trel = read_relocs(target)
     crel = read_relocs(compiled)
+    csym_off = {n: v for v, t, n in symbols(compiled)}
+    tsym_off = {n: v for v, t, n in symbols(target)}
     tsyms = text_symbols(target)
     csyms = text_symbols(compiled)
     if symbol:
@@ -187,7 +219,8 @@ def verify(target, compiled, all_symbols=False, symbol=None):
             results.append(("FAIL", "%s size %d/%d" % (tn, csize, tsize)))
             all_ok = False
             continue
-        matched, diffs = compare_function(tb, cb, trel, crel, tv, cv, tsize)
+        matched, diffs = compare_function(tb, cb, trel, crel, tv, cv, tsize,
+                                          csym_off, tsym_off)
         if matched == tsize // 4:
             results.append(("OK", "%s %d/%d" % (tn, matched, tsize // 4)))
         else:

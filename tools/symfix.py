@@ -13,14 +13,15 @@ usage: tools/symfix.py <object.o>
 """
 
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJCOPY = ROOT / "build/binutils/powerpc-eabi-objcopy"
+NM = ROOT / "build/binutils/powerpc-eabi-nm"
 TABLE = ROOT / "tools/sym_fixups.json"
+ATTEMPTS = 5
 
 
 def renames_for(obj: Path):
@@ -28,6 +29,19 @@ def renames_for(obj: Path):
         return []
     table = json.loads(TABLE.read_text())
     return table.get(obj.name, [])
+
+
+def stale_symbols(obj: Path, olds):
+    """Return the subset of `olds` still present in the object's symbol table."""
+    proc = subprocess.run([str(NM), str(obj)], capture_output=True, text=True)
+    if proc.returncode != 0:
+        return list(olds)
+    present = set()
+    for line in proc.stdout.splitlines():
+        parts = line.split()
+        if parts:
+            present.add(parts[-1])
+    return [o for o in olds if o in present]
 
 
 def main() -> int:
@@ -38,15 +52,30 @@ def main() -> int:
     pairs = renames_for(obj)
     if not pairs:
         return 0
+
     args = [str(OBJCOPY)]
     for old, new in pairs:
         args += ["--redefine-sym", "%s=%s" % (old, new)]
     args.append(str(obj))
-    proc = subprocess.run(args, capture_output=True, text=True)
-    if proc.returncode != 0:
-        sys.stderr.write(proc.stderr)
-        return proc.returncode
-    return 0
+
+    # The emulated compiler can still be flushing the object when the wrapper
+    # regains control; objcopy may then race with it.  Re-apply until the
+    # rename is observable in the symbol table.
+    olds = [old for old, _ in pairs]
+    for _ in range(ATTEMPTS):
+        proc = subprocess.run(args, capture_output=True, text=True)
+        if proc.returncode != 0:
+            sys.stderr.write(proc.stderr)
+            return proc.returncode
+        if not stale_symbols(obj, olds):
+            return 0
+    remaining = stale_symbols(obj, olds)
+    sys.stderr.write(
+        "symfix: %s still has %d unrenamed symbol(s) after %d attempts\n"
+        % (obj, len(remaining), ATTEMPTS))
+    for name in remaining[:3]:
+        sys.stderr.write("  %s\n" % name)
+    return 1
 
 
 if __name__ == "__main__":
