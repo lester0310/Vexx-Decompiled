@@ -2,10 +2,46 @@
 // Address: 0x80194F38 - 0x8019501C (size 0xE4)
 // Symbol: fn_80194F38 (fn_80194F38)
 
-
-
 extern "C" {
-void fn_80194F38() {
-    // Subsystem routine
+extern const float m_ZeroVector__6CActor[3];
+extern const float lbl_8027CD8C;
+extern const float lbl_8027CD90;
+
+void fn_8016C84C(void* self);
+int fn_80181D9C(void* self);
+void AddPhysics__6CActorFv(void* self);
+int fn_80251790(void* self, int index);
+void fn_800D5944(void* self, int value);
+
+void fn_80194F38(void* self) {
+    char* p = static_cast<char*>(self);
+    fn_8016C84C(self);
+    if (fn_80181D9C(self) == 0) {
+        if (*reinterpret_cast<void**>(p + 0x114) == 0) {
+            AddPhysics__6CActorFv(self);
+        }
+        char* physics = *reinterpret_cast<char**>(p + 0x114);
+        float c = lbl_8027CD8C;
+        float* a = reinterpret_cast<float*>(physics + 0x1C);
+        a[2] = c;
+        a[1] = c;
+        a[0] = c;
+    }
+
+    void* physics = *reinterpret_cast<void**>(p + 0x114);
+    const float* velocity = physics != 0
+        ? reinterpret_cast<const float*>(static_cast<char*>(physics) + 0x1C)
+        : m_ZeroVector__6CActor;
+    float lengthSquared = velocity[0] * velocity[0]
+        + velocity[1] * velocity[1]
+        + velocity[2] * velocity[2];
+    if (lengthSquared < lbl_8027CD90) {
+        if (fn_80251790(p + 0x530, 7) != 0) {
+            if (*reinterpret_cast<int*>(p + 0xA3C) != 0x18) {
+                fn_800D5944(self, 0x18);
+                *reinterpret_cast<int*>(p + 0xA3C) = 0x18;
+            }
+        }
+    }
 }
 }
