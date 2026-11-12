@@ -1,13 +1,50 @@
-// 0x8018798C: Post-hit invulnerability period countdown
-extern "C" void fn_8018798C(void* player, float elapsed)
+// 0x8018798C: player climb/invulnerability helper
+struct CVec3 { float x, y, z; };
+struct CPosition { int flags; float value; char rest[16]; };
+
+extern "C" {
+extern const CVec3 lbl_8031E434;
+extern const float lbl_8027C290;
+extern const float lbl_8027C294;
+
+void fn_80198ADC(void* self);
+int fn_801EF504(void* state, int id);
+void* fn_800D2ACC(void* self);
+CPosition CWallClimber_Position_safe(void* object);
+
+void fn_8018798C(void* self);
+}
+
+extern "C" void fn_8018798C(void* self)
 {
-    char* p = static_cast<char*>(player);
-    float invuln = *reinterpret_cast<float*>(p + 0x894);
-    if (invuln > 0.0f)
+    char* p = static_cast<char*>(self);
+
+    *reinterpret_cast<CVec3*>(p + 0x37E0) = lbl_8031E434;
+    fn_80198ADC(self);
+
+    char* state = p + 0xF68;
+    *reinterpret_cast<int*>(state + 0x25EC) = fn_801EF504(state, 42);
+
+    void** slot = reinterpret_cast<void**>(p + 0x9B4);
+    float av = CWallClimber_Position_safe(slot[0]).value;
+    float bv = CWallClimber_Position_safe(slot[1]).value;
+
+    if (av > bv)
     {
-        invuln -= elapsed;
-        if (invuln < 0.0f)
-            invuln = 0.0f;
-        *reinterpret_cast<float*>(p + 0x894) = invuln;
+        char* q = static_cast<char*>(fn_800D2ACC(self));
+        char* vtable = *reinterpret_cast<char**>(q + 0x58);
+        short thisOffset = *reinterpret_cast<short*>(vtable + 0xC0);
+        typedef void (*Callback)(void*, float);
+        Callback callback = *reinterpret_cast<Callback*>(vtable + 0xC4);
+        callback(q + thisOffset, lbl_8027C290);
+    }
+    else
+    {
+        char* q = static_cast<char*>(fn_800D2ACC(self));
+        char* vtable = *reinterpret_cast<char**>(q + 0x58);
+        short thisOffset = *reinterpret_cast<short*>(vtable + 0xC0);
+        typedef void (*Callback)(void*, float);
+        Callback callback = *reinterpret_cast<Callback*>(vtable + 0xC4);
+        callback(q + thisOffset, lbl_8027C294);
     }
 }

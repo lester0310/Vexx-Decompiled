@@ -1,1 +1,26 @@
-{}
+{
+ "player_invuln_timer.o": [
+  [
+   "CWallClimber_Position_safe",
+   "CWallClimber::Position"
+  ]
+ ],
+ "fn_801b7874.o": [
+  [
+   "begin_list_safe",
+   "begin__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "end_list_safe",
+   "end__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "Actor_safe",
+   "Actor__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
+  ],
+  [
+   "Info_safe",
+   "Info__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
+  ]
+ ]
+}
