@@ -448,14 +448,6 @@
   "notes": "`fn_80193624` | 36 | 140/144 bytes: target has one extra `mr r10,r3` (self kept in volatile reg) and a differe"
  },
  {
-  "unit": "fn_8019c2ac",
-  "matched": 276,
-  "total": 284,
-  "class": "codegen",
-  "worktree": "vexx-w16-b",
-  "notes": "fn_8019c2ac | 0/71 | 284 / 276 | Container reload/loop induction differs: retail re-reads `self+0x384` every i"
- },
- {
   "unit": "fn_80199fbc",
   "matched": 136,
   "total": 140,
