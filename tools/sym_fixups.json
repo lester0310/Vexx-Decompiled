@@ -22,5 +22,61 @@
    "Info_safe",
    "Info__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
   ]
+ ],
+ "fn_8018f564.o": [
+  [
+   "safe_list_empty",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ]
+ ],
+ "player_carry_drop.o": [
+  [
+   "safe_actor",
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>14const_iterator"
+  ],
+  [
+   "safe_contains",
+   "ContainsPoint__7CRegionCFRC7vector3"
+  ]
+ ],
+ "handleportalcrossed_13cjinxedcamerafp7cportalp6cactor.o": [
+  [
+   "safe_base_handle_portal",
+   "HandlePortalCrossed__18CThirdPersonCameraFP7CPortalP6CActor"
+  ],
+  [
+   "safe_interlevel_portal",
+   "InterLevelPortal__7CPortalCFv"
+  ],
+  [
+   "safe_add_microphone",
+   "CLevel::AddMicrophone"
+  ],
+  [
+   "safe_follow_behavior",
+   "FollowBehavior__13CJinxedCameraCFv"
+  ],
+  [
+   "safe_remove_actor",
+   "RemoveActor__6CLevelFP6CActor"
+  ],
+  [
+   "safe_add_actor",
+   "AddActor__6CLevelFP6CActorP6CActor"
+  ],
+  [
+   "safe_zero_previous_movements",
+   "CFreeFollowCameraBehavior::ZeroPreviousMovementsArray"
+  ]
+ ],
+ "cplayerobject_moveactivehandclimbing.o": [
+  [
+   "Normal__12CWallClimber",
+   "CWallClimber::Normal"
+  ],
+  [
+   "MoveActiveHandClimbing__13CPlayerObject",
+   "CPlayerObject::MoveActiveHandClimbing"
+  ]
  ]
 }
