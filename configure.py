@@ -150,7 +150,10 @@ config.sjiswrap_path = args.sjiswrap
 config.ninja_path = args.ninja
 config.progress = args.progress
 if not is_windows():
-    config.wrapper = args.wrapper
+    # The fixup-aware wrapper is tracked at tools/wibo.  build/tools/wibo is
+    # owned by Ninja's download_tool rule and must remain the upstream binary.
+    local_wrapper = Path(__file__).resolve().parent / "tools" / "wibo"
+    config.wrapper = local_wrapper if local_wrapper.exists() else args.wrapper
 # Don't build asm unless we're --non-matching
 if not config.non_matching:
     config.asm_dir = None

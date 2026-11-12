@@ -1,0 +1,66 @@
+#!/bin/sh
+# Tracked wrapper for the ProDG toolchain.
+#
+# Ninja's `download_tool` rule owns `build/tools/wibo` and will overwrite
+# anything placed there, so the wrapper lives here instead and execs the
+# downloaded binary.
+#
+# 1. If the tool is `<prodg>/ngccc.exe` and a native v1.79 front end exists in
+#    `<prodg>-v1.79/`, the compile is routed through tools/prodg_compile.py.
+# 2. Otherwise the downloaded wibo binary runs as normal.
+# 3. After a successful compile, per-object symbol fixups from
+#    tools/sym_fixups.json are applied (safe identifiers -> retail spellings).
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BIN="$ROOT/build/tools/wibo"
+
+if [ ! -x "$BIN" ]; then
+    echo "wibo: downloaded binary missing: $BIN (run ninja first)" >&2
+    exit 1
+fi
+
+# Refuse to recurse if someone points this wrapper back at itself.
+if [ "$BIN" -ef "$0" ]; then
+    echo "wibo: build/tools/wibo is the wrapper, not the binary" >&2
+    exit 1
+fi
+
+case "$1" in
+    */ngccc.exe)
+        PRODG="$(dirname "$1")"
+        NATIVE="$PRODG-v1.79"
+        if [ -x "$NATIVE/cc1plus" ]; then
+            shift
+            python3 "$ROOT/tools/prodg_compile.py" "$PRODG" "$NATIVE" "$@"
+            rc=$?
+        else
+            "$BIN" "$@"
+            rc=$?
+        fi
+        ;;
+    *)
+        "$BIN" "$@"
+        rc=$?
+        ;;
+esac
+[ "$rc" -ne 0 ] && exit "$rc"
+
+out=""
+prev=""
+for a in "$@"; do
+    if [ "$prev" = "-o" ]; then out="$a"; fi
+    prev="$a"
+done
+[ -n "$out" ] || exit 0
+
+case "$*" in
+    *ngccc*) ;;
+    *) exit 0 ;;
+esac
+
+TABLE="$ROOT/tools/sym_fixups.json"
+[ -f "$TABLE" ] || exit 0
+grep -q "\"$(basename "$out")\"" "$TABLE" 2>/dev/null || exit 0
+
+python3 "$ROOT/tools/symfix.py" "$out" || exit 1
+exit 0

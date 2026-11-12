@@ -597,12 +597,21 @@ def generate_build_ninja(
         sys.exit("ProjectConfig.sjiswrap_tag missing")
 
     wrapper = config.compiler_wrapper()
-    # Only add an implicit dependency on wibo if we download it
+    # The downloaded wibo binary is an implicit dependency whenever the wrapper
+    # execs it: either directly (use_wibo) or through the tracked tools/wibo
+    # script, which execs build/tools/wibo.
     wrapper_implicit: Optional[Path] = None
-    if wrapper is not None and config.use_wibo():
-        wrapper_implicit = wrapper
+    wibo_binary = config.build_dir / "tools" / "wibo"
+    tracked_wrapper = config.tools_dir / "wibo"
+    needs_wibo = wrapper is not None and (
+        config.use_wibo()
+        or (tracked_wrapper.exists()
+            and Path(wrapper).resolve() == tracked_wrapper.resolve())
+    )
+    if needs_wibo:
+        wrapper_implicit = wibo_binary
         n.build(
-            outputs=wrapper,
+            outputs=wibo_binary,
             rule="download_tool",
             implicit=download_tool,
             variables={
@@ -709,6 +718,12 @@ def generate_build_ninja(
         mwcc_sjis_implicit.append(transform_dep)
         ngccc_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
         ngccc_implicit.append(transform_dep)
+        # Rebuild every ProDG object when the class-5 symbol table changes.
+        sym_fixups = config.tools_dir / "sym_fixups.json"
+        if sym_fixups.exists():
+            ngccc_implicit.append(sym_fixups)
+        if tracked_wrapper.exists():
+            ngccc_implicit.append(tracked_wrapper)
 
     n.comment("Link ELF file")
     n.rule(
