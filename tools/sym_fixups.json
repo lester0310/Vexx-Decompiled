@@ -78,5 +78,27 @@
    "MoveActiveHandClimbing__13CPlayerObject",
    "CPlayerObject::MoveActiveHandClimbing"
   ]
+ ],
+ "csun_setup.o": [
+  [
+   "Setup__4CSun",
+   "CSun::Setup"
+  ],
+  [
+   "CActor_Setup",
+   "Setup__6CActorFv"
+  ],
+  [
+   "CActor_SetRotation",
+   "CActor::SetRotation"
+  ],
+  [
+   "CActor_SetRotations",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "CActor_SetOrientation",
+   "CActor::SetOrientation"
+  ]
  ]
 }
