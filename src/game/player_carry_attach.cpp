@@ -1,12 +1,39 @@
-// 0x80183AE4: Snap carried object onto character socket/hands
-extern "C" void fn_80183AE4(void* player, void* carriedActor)
+// 0x80183AE4: choose a carry/attachment animation id from the last history result
+extern "C" {
+extern const float lbl_8027C19C;
+extern const float lbl_8027C1A0;
+extern char lbl_80273BF4[];
+extern char* _g_JinxedGame;
+
+float x_frand(float lo, float hi) __asm__("x_frand__Fff");
+void* FindHistoryItem(void* histories, const char* name, unsigned short id)
+    __asm__("FindHistoryItem__10CHistoriesCFPCcUs");
+int fn_80043CC8(void* game, void* item);
+
+int fn_80183AE4(void* selfv)
 {
-    char* p = static_cast<char*>(player);
-    if (carriedActor != 0)
-    {
-        char* a = static_cast<char*>(carriedActor);
-        *reinterpret_cast<float*>(a + 0x48) = *reinterpret_cast<float*>(p + 0x48);
-        *reinterpret_cast<float*>(a + 0x4C) = *reinterpret_cast<float*>(p + 0x4C) + 1.2f;
-        *reinterpret_cast<float*>(a + 0x50) = *reinterpret_cast<float*>(p + 0x50);
+    char* self = static_cast<char*>(selfv);
+    int result = 0xB1;
+    int selected = 0;
+
+    if (x_frand(lbl_8027C19C, lbl_8027C1A0) < *(float*)(self + 0x504))
+        selected = 1;
+
+    if (selected != 0) {
+        char* game = _g_JinxedGame;
+        void* histories = *(void**)(game + 0xB0);
+        void* item = FindHistoryItem(histories, lbl_80273BF4, 52);
+        switch (fn_80043CC8(game, item)) {
+        case 1: result = 0xB2; break;
+        case 2: result = 0xB3; break;
+        case 3: result = 0xB4; break;
+        case 4: result = 0xB5; break;
+        case 5: result = 0xB6; break;
+        case 6: result = 0xB7; break;
+        default: result = 0xB1; break;
+        }
     }
+
+    return result;
+}
 }
