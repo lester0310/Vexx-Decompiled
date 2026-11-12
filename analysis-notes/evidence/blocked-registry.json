@@ -68,8 +68,8 @@
   "matched": 288,
   "total": 284,
   "class": "register-matrix",
-  "worktree": "vexx-w16-b",
-  "notes": "fn_801bc018 | 0/71 | 284 / 288 | Constructor store order and stack scratch layout differ around the empty `for"
+  "worktree": "vexx-opus-4",
+  "notes": "fn_801bc018 | 0/71 | 284/288 | constructor store order / r27-r28 swap; plus empty-loop codegen: retail bdnz self (offset 0), ProDG 3.9.3 emits forward bdnz for every empty constant loop (same class as fn_801b7c10)"
  },
  {
   "unit": "csun_setup",
@@ -84,8 +84,8 @@
   "matched": 284,
   "total": 280,
   "class": "register-matrix",
-  "worktree": "vexx-w16-b",
-  "notes": "player_portal_enter | 0/71 | 280 / 284 | Vector copy/coalescing and forward-vector base register differ; retai"
+  "worktree": "vexx-opus-3",
+  "notes": "player_portal_enter | 0/71 | 280/284 | frame 64 vs 56; retail reloads forward.y from the local (lfs 4(r30)) for the dot product, source constant-folds it (fmuls f0,f31,f31); matched reference fn_80195150 avoids the local copy"
  },
  {
   "unit": "fn_80161d70",
