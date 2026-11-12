@@ -37,6 +37,14 @@
   [
    "safe_contains",
    "ContainsPoint__7CRegionCFRC7vector3"
+  ],
+  [
+   "safe_begin",
+   "begin__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor"
+  ],
+  [
+   "safe_end",
+   "end__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor"
   ]
  ],
  "handleportalcrossed_13cjinxedcamerafp7cportalp6cactor.o": [
@@ -99,6 +107,12 @@
   [
    "CActor_SetOrientation",
    "CActor::SetOrientation"
+  ]
+ ],
+ "fn_801acf0c.o": [
+  [
+   "safe_list_size",
+   "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
   ]
  ]
 }
