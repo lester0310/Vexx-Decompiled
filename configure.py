@@ -321,7 +321,7 @@ config.libs = [
             Object(NonMatching, "game/platform_gc_video_vram_suite.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedWidth.cpp"),
             Object(Matching, "game/VRAM_UnRegisterRenderTarget.cpp"),
-            Object(NonMatching, "game/accum_timer.cpp"),
+            Object(Matching, "game/accum_timer.cpp"),
             Object(Matching, "game/INPUTQ.cpp"),
             Object(NonMatching, "game/smem.cpp"),
             Object(NonMatching, "game/text_console.cpp"),

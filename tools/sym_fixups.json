@@ -156,5 +156,23 @@
    "safe_list_size",
    "fn_8024C770"
   ]
+ ],
+ "accum_timer.o": [
+  [
+   "__11accum_timer",
+   "fn_8000D390"
+  ],
+  [
+   "Clear__11accum_timer",
+   "fn_8000D3E8"
+  ],
+  [
+   "StartTiming__11accum_timer",
+   "fn_8000D42C"
+  ],
+  [
+   "EndTiming__11accum_timer",
+   "fn_8000D460"
+  ]
  ]
 }

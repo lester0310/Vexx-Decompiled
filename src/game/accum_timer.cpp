@@ -1,11 +1,12 @@
 typedef long long s64;
 
 extern "C" s64 fn_8013ACB8(void);
+extern "C" void __builtin_delete(void* p);
 
 class accum_timer {
 public:
     accum_timer(void);
-    virtual ~accum_timer(void);
+    ~accum_timer(void) {}
     void Clear(void);
     void StartTiming(void);
     void EndTiming(void);
@@ -22,8 +23,11 @@ accum_timer::accum_timer(void)
     Clear();
 }
 
-accum_timer::~accum_timer(void)
+extern "C" void fn_8000D3C0(accum_timer* self, int flags)
 {
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 
 void accum_timer::Clear(void)
