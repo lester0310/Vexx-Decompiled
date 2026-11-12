@@ -1,11 +1,42 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b0108
-// Address: 0x801B0108 - 0x801B01D0 (size 0xC8)
-// Symbol: fn_801B0108 (fn_801B0108)
-
-
-
 extern "C" {
-void fn_801B0108() {
-    // Subsystem routine
+void fn_801C3A0C();
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
+void* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(
+    void*, const char*, const char*, const void*, const void*);
+void SetActive__6CActorFi(void*, int);
+void fn_801CF960(void*);
+extern const float lbl_802815DC;
+extern const char lbl_80281310[];
+extern const char lbl_80273FD0[];
 }
+
+extern "C" void fn_801B0108(char* self) {
+    fn_801C3A0C();
+
+    *(unsigned char*)(self + 0x3B0) = 1;
+    *(float*)(self + 0x4A8) = lbl_802815DC;
+
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 32);
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+
+    *(void**)(self + 0x588) = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(
+        self, lbl_80281310, lbl_80273FD0, 0, 0);
+
+    *(void**)((char*)(*(void**)(self + 0x588)) + 0x588) = self;
+
+    {
+        char* spawned = *(char**)(self + 0x588);
+        char* vtbl = *(char**)(spawned + 0x260);
+        short off = *(short*)(vtbl + 0x260);
+        void (*fn)(void*, int) = *(void (**)(void*, int))(vtbl + 0x264);
+        fn(spawned + off, 0);
+    }
+
+    SetActive__6CActorFi(*(void**)(self + 0x588), 0);
+
+    *(unsigned char*)(self + 0x3AF) = 0;
+    *(int*)(self + 0x224) = *(int*)(self + 0x224) | 0x60;
+
+    fn_801CF960(self);
 }
