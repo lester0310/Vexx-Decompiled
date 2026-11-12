@@ -1780,7 +1780,7 @@ config.libs = [
         Object(NonMatching, "game/fn_801ac764.cpp"),
         Object(NonMatching, "game/fn_801ac7c4.cpp"),
         Object(Matching, "game/fn_801ac824.cpp"),
-        Object(NonMatching, "game/fn_801ac874.cpp"),
+        Object(Matching, "game/fn_801ac874.cpp"),
         Object(Matching, "game/fn_801ac90c.cpp"),
         Object(Matching, "game/fn_801ac96c.cpp"),
         Object(Matching, "game/cjinxedcamera_handleimpendingportalcrossing.cpp"),
