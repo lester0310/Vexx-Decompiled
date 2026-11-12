@@ -7,6 +7,7 @@ int fn_80043CC8(void*, int);
 void fn_80043B9C(void*, int, int, int, int, int, int);
 
 void fn_801B1C18(void* arg1, int arg2, int arg3) {
+    void** new_var;
     unsigned short id = 0x36;
     if (arg2 != 0) {
         id = 0x37;
@@ -18,17 +19,18 @@ void fn_801B1C18(void* arg1, int arg2, int arg3) {
     game = _g_JinxedGame;
     histories = *(void**)((char*)game + 0xB0);
     int item2 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, id);
+    new_var = &game;
     fn_80043B9C(game, item2, count, 0, 0, 1, 0);
 
     if (arg3 == 0) {
         game = _g_JinxedGame;
-        histories = *(void**)((char*)game + 0xB0);
+        histories = *(void**)((char*)(*new_var) + 0xB0);
         int item3 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);
-        int count2 = fn_80043CC8(game, item3) + 1;
+        int count2 = fn_80043CC8(*new_var, item3) + 1;
         game = _g_JinxedGame;
         histories = *(void**)((char*)game + 0xB0);
         int item4 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);
-        fn_80043B9C(game, item4, count2, 0, 0, 1, 0);
+        fn_80043B9C(*new_var, item4, count2, 0, 0, 1, 0);
     }
 }
 }
