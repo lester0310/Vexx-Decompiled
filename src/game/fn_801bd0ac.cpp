@@ -1,11 +1,30 @@
 // Vexx (GJXP51) - Span Area 1: fn_801bd0ac
 // Address: 0x801BD0AC - 0x801BD14C (size 0xA0)
-// Symbol: fn_801BD0AC (fn_801BD0AC)
-
-
+// Symbol: fn_801BD0AC
 
 extern "C" {
-void fn_801BD0AC() {
-    // Subsystem routine
+extern const float lbl_80282D1C;
+extern const float lbl_80282D20;
+
+void fn_801DB530(void* self);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
+void fn_800CB864(void* self, int a, int b, float value);
+
+void fn_801BD0AC(void* self)
+{
+    fn_801DB530(self);
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+
+    if (*(float*)((char*)self + 76) < lbl_80282D1C) {
+        void* link = *(void**)((char*)self + 512);
+        bool skip = (link == 0) ||
+                    (*(float*)((char*)link + 4) <= lbl_80282D20);
+        if (skip) {
+            return;
+        }
+
+        *(unsigned char*)((char*)self + 941) = 1;
+        fn_800CB864(self, 1, 1, lbl_80282D20);
+    }
 }
 }
