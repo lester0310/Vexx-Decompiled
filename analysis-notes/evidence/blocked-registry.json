@@ -798,5 +798,53 @@
   "class": "register-matrix",
   "worktree": "r17a-4",
   "notes": "block placement; branch offsets +0x80/+0x74/+0xb8"
+ },
+ {
+  "unit": "fn_8019ba54",
+  "matched": 41,
+  "total": 44,
+  "class": "bool-idiom",
+  "worktree": "main",
+  "notes": "fn_8019ba54 | 41/44 (164/176 B) | retail materialises !(lenSq < lbl) as fcmpu cr7 / cror / mfcr / clrlwi / cmpwi / beq; source !(<) folds to direct fcmpu+bge; forms A-L failed (K/L 45)."
+ },
+ {
+  "unit": "fn_80196f8c",
+  "matched": 38,
+  "total": 41,
+  "class": "frame-size",
+  "worktree": "main",
+  "notes": "fn_80196f8c | 38/41 (152/164 B) | retail frame 0x30 vs 0x20; branchy conditional load (cmpwi/beq/lwz/b/li) reusing one reg; explicit if/else 38, single-local 35, helper not inlined."
+ },
+ {
+  "unit": "fn_8019b7d4",
+  "matched": 17,
+  "total": 26,
+  "class": "codegen",
+  "worktree": "main",
+  "notes": "fn_8019b7d4 | 17/26 (104/104 B) | store-scheduling tie; manual best 7 mismatches; permuter score-10 output-10-1 chains +0x268/+0x270 stores and moves initialValue=0 (unverified; drop unsigned short return type)."
+ },
+ {
+  "unit": "fn_80196b10",
+  "matched": 30,
+  "total": 31,
+  "class": "register-matrix",
+  "worktree": "main",
+  "notes": "fn_80196b10 | 30/31 (120/124 B) | missing pointer mr before null-checked val load; helper/void*/char*/const/ternary/two-arm forms all coalesce; same class as fn_801ad12c."
+ },
+ {
+  "unit": "fn_801ade40",
+  "matched": 18,
+  "total": 28,
+  "class": "constant-pool",
+  "worktree": "main",
+  "notes": "fn_801ade40 | 18/28 (112/112 B) | constant-load order (0x2d0 store vs lbl_8028116C load); manual A-J unchanged at 10 mismatches; permuter output-230-1 score 230 vs base 495 (unverified)."
+ },
+ {
+  "unit": "fn_801a7a48",
+  "matched": 37,
+  "total": 35,
+  "class": "frame-size",
+  "worktree": "main",
+  "notes": "fn_801a7a48 | 37/35 (148/140 B) | retail frame 0x30 vs 0x20, f30/f31 swap; retail fcmpu+bge, candidate cror+bso from !(>=) guards; lead: rewrite as if (time < lbl). Permuter best = base 30."
  }
 ]
