@@ -11,7 +11,13 @@ void fn_800C0D70(void *actor, void *other, void *argument);
 
 void fn_8019CD28(void *actor, void *other, void *argument) {
     unsigned int otherFlags = *(unsigned int *)((char *)other + 0x34);
-    if ((otherFlags & 0x8) != 0) {
+    int hasFlag;
+    if ((otherFlags & 0x8) == 0) {
+        hasFlag = 0;
+    } else {
+        hasFlag = 1;
+    }
+    if (hasFlag) {
         float difference = *(float *)((char *)actor + 0x4C) -
                            *(float *)((char *)other + 0x4C);
         if (difference < lbl_8027D6B0)
