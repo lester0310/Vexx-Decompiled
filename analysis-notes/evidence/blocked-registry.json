@@ -808,14 +808,6 @@
   "notes": "fn_8019ba54 | 41/44 (164/176 B) | retail materialises !(lenSq < lbl) as fcmpu cr7 / cror / mfcr / clrlwi / cmpwi / beq; source !(<) folds to direct fcmpu+bge; forms A-L failed (K/L 45)."
  },
  {
-  "unit": "fn_80196f8c",
-  "matched": 38,
-  "total": 41,
-  "class": "frame-size",
-  "worktree": "main",
-  "notes": "fn_80196f8c | 38/41 (152/164 B) | retail frame 0x30 vs 0x20; branchy conditional load (cmpwi/beq/lwz/b/li) reusing one reg; explicit if/else 38, single-local 35, helper not inlined."
- },
- {
   "unit": "fn_8019b7d4",
   "matched": 17,
   "total": 26,

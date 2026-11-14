@@ -3,26 +3,58 @@
 // Symbol: fn_80196F8C (fn_80196F8C)
 
 extern "C" {
-void fn_800C2D8C(void *self);
+void fn_800C2D8C(void *self, int flag);
 
-void fn_80196F8C(void *self, int enabled, float first, float second) {
+void *fn_80196F8C(void *self, int enabled, float first, float second) {
+    // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + stmw r30).
+    float stack_pad[4];
+
+    // A single `tmp` is reused by all three diamonds.  Keeping one pseudo live
+    // across the body stops cse1 from renaming the load destination and deleting
+    // the copy, which is what keeps jump_optimize from hoisting the `li 0`.
     void *container;
-    void *vector;
+    void *container3;
+    void *tmp;
+    void *v1;
+    void *v2;
+    void *v3;
 
-    fn_800C2D8C(self);
+    (void)stack_pad;
+
+    // The enabled flag is passed through in r4; cse folds both argument copies,
+    // which lets the scheduler emit `mr r30,r4` before `mr r31,r3`.
+    fn_800C2D8C(self, enabled);
 
     if (enabled != 0) {
         container = *(void **)((char *)self + 0x20C);
-        vector = container != 0 ? *(void **)((char *)container + 0x8) : 0;
-        *(float *)((char *)vector + 0x8) = first;
+        if (container != 0) {
+            tmp = *(void **)((char *)container + 8);
+            v1 = tmp;
+        } else {
+            v1 = 0;
+        }
+        *(float *)((char *)v1 + 0x8) = first;
 
         container = *(void **)((char *)self + 0x20C);
-        vector = container != 0 ? *(void **)((char *)container + 0x8) : 0;
-        *(float *)((char *)vector + 0xC) = second;
+        if (container != 0) {
+            tmp = *(void **)((char *)container + 8);
+            v2 = tmp;
+        } else {
+            v2 = 0;
+        }
+        *(float *)((char *)v2 + 0xC) = second;
 
-        container = *(void **)((char *)self + 0x20C);
-        vector = container != 0 ? *(void **)((char *)container + 0x8) : 0;
-        *(float *)((char *)vector + 0x10) = first;
+        // Separate container pseudo for the last diamond: it coalesces with v3
+        // into r3, while the first two diamonds stay in r9.
+        container3 = *(void **)((char *)self + 0x20C);
+        if (container3 != 0) {
+            tmp = *(void **)((char *)container3 + 8);
+            v3 = tmp;
+        } else {
+            v3 = 0;
+        }
+        *(float *)((char *)v3 + 0x10) = first;
+        return v3;
     }
 }
 }
