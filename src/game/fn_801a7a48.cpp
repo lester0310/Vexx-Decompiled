@@ -12,20 +12,20 @@ extern const float lbl_802801D8;
 void UpdateEffectiveTime__9CParticleFv(void *particle);
 
 float fn_801A7A48(void) {
+    float firstTime;
+    float stack_pad[4];
     char *firstParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
-    float firstTime = *(float *)(firstParticle + 0x108);
 
-    if (!(firstTime >= lbl_802801D4))
+    if (*(float *)(firstParticle + 0x108) < lbl_802801D4)
         UpdateEffectiveTime__9CParticleFv(firstParticle);
 
     char *secondParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
     firstTime = *(float *)(firstParticle + 0x108);
-    float secondTime = *(float *)(secondParticle + 0x108);
 
-    if (!(secondTime >= lbl_802801D4)) {
+    if (*(float *)(secondParticle + 0x108) < lbl_802801D4) {
         UpdateEffectiveTime__9CParticleFv(secondParticle);
-        secondTime = *(float *)(secondParticle + 0x108);
     }
+    float secondTime = *(float *)(secondParticle + 0x108);
 
     float product = firstTime * secondTime;
     float doubledProduct = product + product;
