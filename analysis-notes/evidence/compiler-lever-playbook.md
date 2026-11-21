@@ -1,0 +1,590 @@
+# Compiler-lever playbook — GCC 2.95.3 / ProDG 3.9.3 (GJXP51)
+
+**Read this first when a Phase 2 unit is within a few instructions and you do
+not know which source lever to pull.** It maps recurring *symptoms* to
+*verified* source-level mechanisms, and links the full evidence note for each.
+It is a living document: when you match a unit with a new mechanism, add a row
+and a short section here.
+
+Scope and rules: pure ISO C++98 source, no inline asm, no register pins, no
+empty asm constraints. The historical `docs/sn_gcc_matching_guide.md` contains
+asm/pin examples for *research* only; do not copy them into game source.
+
+---
+
+## 0. How to use this document
+
+1. Run the diff and classify the residual: size/frame, register assignment,
+   branch shape, store/load order, or relocation target.
+2. Find the matching symptom in the table below.
+3. Open the linked evidence note and copy the **source shape**, not just the
+   prose. The exact declaration order and reuse pattern usually matter.
+4. Reproduce with the candidate harness, inspect the compiler dumps, and only
+   then try variations.
+5. If the lever works, document it here and in a dated evidence note.
+
+Authoritative success is always `tools/verify_unit.py <unit> --all`
+(`OK <SYMBOL> N/N`), followed by the DOL SHA check and `asmcheck`.
+
+---
+
+## 1. Symptom → lever index
+
+| Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
+| --- | --- | --- | --- |
+| Correct getter argument introduces an extra `mr r3,r31`; pointer invalidation removes it but changes field bases to `r3` | Final `jump2` register-equivalence cleanup is sensitive to return-path layout | Check the real call signatures, then group the work under a positive guard with one final return. Verified on `fn_801981dc`: `.sched2` still has the argument copy, `.jump2` removes it, and the final object matches 36/36 | [shared-exit promotion](fn_801981dc-matching-2026-11-19.md) |
+| Constant-field initializer is exactly one instruction short; retail uses `mr r9,r3`, writes through `r9`, and preserves `r3` until return | Reconstructed return type omitted a live pointer result | Model the initializer as returning its input pointer and use ordinary ascending field assignments. Verified on `fn_80199df8`, `fn_80199e7c`, `fn_80199f04`, and `fn_80199fbc`; all strict checks and the combined retail hash pass | [initializer return matches](register-initializer-return-matches-2026-11-19.md) |
+| Iterator return buffers need fixed relative offsets, while a list backup copy is hoisted across construction or receives the wrong saved register | Return-buffer placement and pointer lifetime scopes | Put both iterators and the required trailing reservation in one frame object, placement-construct return values in its members, and access nodes directly through the frame. Separate `do { ... } while (0)` scopes for construction and backup assignment restored the retail copy order and r30/r29 allocation on `fn_801ad12c` | [66/66 promotion](fn_801ad12c-matching-2026-11-19.md) |
+| Fresh-object field stores and a call-argument copy form a scheduling cycle despite matching allocation | Native C++ allocation emits a `REG_NOALIAS` note that an ordinary allocator helper call lacks | Use `new` on an appropriately sized trivial storage type. Preserve the stock flags and map the compiler allocator spelling through the per-object symbol fixup table. Verified on `fn_8019ec60`, where `new ActorStorage` restores `mr r4,r30` followed by the vtable and owner stores | [focused promotion evidence](fn_8019ec60-focused-promotion-2026-11-18.md) |
+| Retail keeps a **branchy** `if (c) x = load; else x = 0` diamond; ours collapses to `li 0` / branchless, and/or the load destination is renamed | `cse.c` qty canonicalisation (`insert_regs`, ~line 1005) + the `(set REG0 REG1)` dest-rename (~line 7960); `jump.c` hoist guard | Reuse **one function-scope `tmp`** across *all* diamonds (`tmp = load; vN = tmp;`). Keeping `tmp`'s `REGNO_LAST_UID` late stops cse from making `vN` canonical, so both instructions survive the jump passes and only `combine` merges them | [`fn_80196f8c-match-2026-11-13.md`](fn_80196f8c-match-2026-11-13.md) §1 |
+| The **last** diamond will not coalesce into the return register (extra `mr`, value stuck in `r9`) | Register web / coalescing | Give the last diamond its **own container** (`container3`) and **return the loaded value** (`return v3`). This breaks the web tying diamonds 1–2 to `r9` and pulls `container3`/`tmp`/`v3` into `r3` with no extra instruction | [`fn_80196f8c-match-2026-11-13.md`](fn_80196f8c-match-2026-11-13.md) §1 |
+| Prologue copies are **swapped**: retail `mr r30,r4` before `mr r31,r3`; ours the other way | `sched1` priority / call-dependency edges | Call the helper with **both** arguments (`fn(self, enabled)`), even if the second is logically a flag. `cse1` then folds both `(set r3, self_pseudo)` and `(set r4, enabled_pseudo)` to the incoming hard regs, so neither `mr` depends on the call; `sched1` ranks `mr r30,r4` first because it feeds the same-block `cmpwi r30,0` | [`fn_80196f8c-match-2026-11-13.md`](fn_80196f8c-match-2026-11-13.md) §2 |
+| Retail frame is **larger** than ours by `0x8`/`0x10` with the same saved set | Frame layout / unused locals | Add an **unused local array** (`float stack_pad[N]`) sized to force the retail frame. It emits no instructions; it only prevents the frame from shrinking | [`fn_80196f8c-match-2026-11-13.md`](fn_80196f8c-match-2026-11-13.md) §3, [`fn_801a7a48-rescue-2026-11-13.md`](fn_801a7a48-rescue-2026-11-13.md), [`fn_80172058-match-2026-11-15.md`](fn_80172058-match-2026-11-15.md) |
+| A negated guard emits `cror` + `bso` (or `mfcr`/`clrlwi`) where retail has `fcmpu` + `bge` | `jump`/`combine` canonicalisation | Write `if (a < b)`, **not** `if (!(a >= b))` | [`fn_801a7a48-rescue-2026-11-13.md`](fn_801a7a48-rescue-2026-11-13.md), [`near-match-triage-2026-11-12.md`](near-match-triage-2026-11-12.md) |
+| Two simultaneously-live float temps get **`f30`/`f31` swapped** | `global.c` `allocno_compare` priority + `REG_ALLOC_ORDER` | Open class. See the rescue note for the priority math (`floor_log2(refs)*refs/live_length`) and ranked source experiments | [`fn_801a7a48-rescue-2026-11-13.md`](fn_801a7a48-rescue-2026-11-13.md) |
+| A local `.rodata` bias/magic constant is used where retail references a **named label** | Object/section ownership | Add the constant's address range to the unit's split `.rodata`/`.sdata2`, then verify with `--allow-section-symbols`. Works for shared bias constants; reconfigure so auto-rodata blobs shrink around the owned range | [`compiler-blockers-2026-11-11.md`](compiler-blockers-2026-11-11.md) §1, [`fn_801a5484-match-2026-11-14.md`](fn_801a5484-match-2026-11-14.md) |
+| One extra pointer `mr` after a booleanized null test (`subfic`/`adde`/`mr`) | `cse.c` `insert_regs` / `make_regs_eqv` plus `delete_reg_equiv` before `local-alloc` | Birth a function-scope pointer pseudo immediately after the relevant call and before the branch, assign it to the loaded pointer for the first guarded load, invalidate it between guarded loads, and touch it after the second load. The first definition supplies the pre-block UID condition, the late touch makes the pseudo the canonical representative, and invalidation restores the original pointer for the later load. Verified on `fn_80196B10`; validate each unit with ProDG and relocations | [`fn-80196b10-match-2026-11-14.md`](fn-80196b10-match-2026-11-14.md), [`mr-class-reopening-2026-11-14.md`](mr-class-reopening-2026-11-14.md) |
+| In a pre-call sequence, `mr r29, r5` and `addi r3, r30, offset` are swapped (`001c` vs `0020`), despite tying on priority | `haifa-sched.c` (sched2 post-reload) `depend_count2 - depend_count1` | If the subsequent call (`link(safe_ptr*, actor*)`) is declared returning `void`, `reg_last_sets[3]` is NOT cleared across the call. Later instructions that define `r3` (e.g. vtable offset calculation) add an artificial `REG_DEP_OUTPUT` onto the earlier `r3` setup, boosting its forward dependence count above `mr r29, r5`. Declare the helper returning a scalar (`short link(...)`), which tells the dataflow analysis that `r3` is overwritten by the call return value, severing the spurious output dependence and allowing `mr r29, r5` to schedule first. | [`fn_80195d9c-match-2026-11-14.md`](fn_80195d9c-match-2026-11-14.md), [`fn_80189190-match-2026-11-15.md`](fn_80189190-match-2026-11-15.md) |
+| Conditional pointer selection emits `mr r3, r31` before `cmpwi r30, 0` (`00c4` vs `00c8`), whereas retail emits `cmpwi r30, 0` then `mr r3, r31` | `jump.c` conditional branch inversion | Do NOT use ternary `isType ? actor : 0` (which expands to extra branchy code) or `valid = actor; if (!isType) valid = 0;` (which places `mr r3, r31` into the block head before the `cmpwi`). Write `if (!isType) valid = 0; else valid = actor;`. In `jump.c`, the zero-branch is inverted into a fallthrough `mr r3, r31; bne join; li r3, 0`, placing `cmpwi r30, 0` first at the block boundary. | [`fn_801ab47c-match-2026-11-14.md`](fn_801ab47c-match-2026-11-14.md) |
+| Fallback vector copy is missing an intermediate source-base `addi` | Pointer expression and member copy lowering | Use a `const Vec3*` at `self + 0x108`, retain a direct integer load for X, and read Y and Z through the pointer; verified for `fn_8019479c` | [cluster sweep](cluster-sweep-2026-11-16.md) |
+| Multi-word vector stores are emitted out of order (`+4` then `+8` instead of `+8` then `+4`) | Haifa scheduler store sorting | Do NOT manually unroll array/word assignments (`dst[0]=s0; dst[2]=s2; dst[1]=s1;`). Use a standard 3-word struct copy (`*(Vec3*)(dst) = src_vec3;`). GCC's aggregate copy expansion natively preserves retail's `+0, +8, +4` store order. | [`fn_80189668-match-2026-11-14.md`](fn_80189668-match-2026-11-14.md) |
+| Virtual dispatch argument copy `li r4, 4` is scheduled after `lwz r9, 0x260(r31)` instead of before it | C++ argument evaluation order | Do NOT use block-scoped temporary statements (`int a = arg; char* table = *(self+0x260); ... fn(self+off, a);`). Write as a single direct call expression `(*reinterpret_cast<void(**)(char*, int)>(...))(self + offset, arg);`. In C++, arguments are evaluated before the callee expression, causing `li r4, 4` to precede the vtable load. | [`fn_801b21e0-match-2026-11-14.md`](fn_801b21e0-match-2026-11-14.md) |
+| Conditional helper call float comparison has loads swapped (`lfs f1, 0xc(r3)` vs `lfs f0, lbl_802819C0@l(r9)`) | `haifa-sched.c` `INSN_REG_WEIGHT` on tied critical paths | When writing `float t = v[3]; if (t < 0.0f) t = helper(v, t);`, `t` spans into the next block so `v[3]` does not die, while `lbl` dies and gains higher weight. Write as an explicit if-else: `if (v[3] < 0.0f) t = helper(v, v[3]); else t = v[3];`. This emits `v[3]` directly in the branch condition and restores the retail FIFO load order. | [`fn_801b128c-match-2026-11-14.md`](fn_801b128c-match-2026-11-14.md) |
+| 2D distance calculation has coordinate component loads swapped (`0x48(r3)` before `0x48(r31)` instead of vice-versa) | `haifa-sched.c` register death heuristic vs RTL emission order | In Cartesian coordinates, compute `dx` before `dz`: `float dx = self->x - other->x; float dz = self->z - other->z;`. The natural `dx` then `dz` declaration order causes GCC to load `0x48(r31)` before `0x48(r3)`. | [`fn_801ba230-match-2026-11-14.md`](fn_801ba230-match-2026-11-14.md) |
+| Target slice lacks an `R_PPC_ADDR16_HA` relocation because `dtk`'s linear scan missed an across-block `lis` -> `lfs` pair | `dtk` slice relocation recovery gap | When `main.dol` SHA-1 matches exactly, `verify_unit.py` checks that the un-relocated target word matches the resolved symbol value from `symbols.txt` (`(addr + 0x8000) >> 16`). Use `safe_list_empty` in pure C++98 with `sym_fixups.json` for template mangling mismatches. | [`fn_8018f564-match-2026-11-15.md`](fn_8018f564-match-2026-11-15.md) |
+| Two consecutive byte stores to an object (`+0x30`, `+0x31`) emit in reversed order (`+0x31` before `+0x30`) | `haifa-sched.c` register death (`INSN_REG_WEIGHT`) prioritizing final pointer use | Whichever store is evaluated second carries the `REG_DEAD` note for the pointer register, giving it negative weight in `sched1` and promoting it earlier. Invert the source declaration order (`obj[49] = 0; obj[48] = 0;`) so the death note lands on `+0x30`, restoring retail's `+0x30` then `+0x31` output order. | [`player_vtable_dispatch-match-2026-11-15.md`](player_vtable_dispatch-match-2026-11-15.md) |
+| Compound guard `if ((flags & mask) && flagB)` emits direct branch chain instead of retail's materialized `li r11, 0; li r9, 1; andi.; bne; li r9, 0; cmpwi r9, 0; ... li r11, 1; cmpwi r11, 0` | Front-end boolean short-circuit expansion | Model as two materialized flags: `int b2 = 0; int b1 = 1; if ((flags & mask) == 0) b1 = 0; if (b1) { if (flagB) b2 = 1; } if (b2 != 0)`. Matches both register allocation (`b2` in `r11`, `b1` in `r9`) and branch structure. | [`actor_draw_dist_and_max-matches-2026-11-15.md`](actor_draw_dist_and_max-matches-2026-11-15.md) |
+| In a null-guarded field extraction block, `thisOffset` and `isNull` swap registers (`r0`/`r11`), and `subfic` scratch uses `r9` instead of `r7` | `local-alloc.c` `qty_compare_1` tie-breaker and `REG_ALLOC_ORDER` | Explicitly re-read the object pointer local (`obj2 = *((char**)(p + 0x144));`) between computing `adjThis` and the guarded loads, with intermediate scratch reassignment (`obj = (char*)b; ... obj = (char*)a;`). This adjusts the lifetime length and quantity creation order of `obj2` and `isNull`, allocating `thisOffset` into `r11`, `isNull` into `r0`, and scratch into `r7`. | [`fn-8019a1c0-match-2026-11-19.md`](fn-8019a1c0-match-2026-11-19.md) |
+| Local vector delta computation is 1 instruction short (34 vs 35 insns); CSE keeps `f0` live into argument register `f1` without reloading `8(r1)`, and Haifa hoists component loads across stores | `cse.c` memory equivalence tracking and Haifa scheduler true-dependence alias checks (`canon_true_dependence`) on frame-relative vs pointer accesses | Bind the stack local `delta` to a pointer local (`vector3* d = &delta; *d = *(vector3*)(other + 0x48);`) and perform in-place component updates through `d->...`. Storing through pointer `r9` prevents GCC from folding stack offsets into `virtual_stack_vars_rtx`, flushing `delta.x` from CSE's memory equivalence table upon storing `delta.z` and forcing retail's reload `lfs f1, 8(r1)`. It also creates an alias dependency that prevents Haifa from hoisting `lfs` above preceding stores. | [`fn_80196dec-match-2026-11-20.md`](fn_80196dec-match-2026-11-20.md) |
+| Stack-slot order inverted between byte and word variables (e.g. 4-byte `initialValue` placed at `r1+12` and 1-byte `allocator` placed at `r1+8` instead of retail's `8` and `12`), plus pre-call argument copy scheduling swap | GCC frame allocation packing 1-byte locals first, and false output dependency on `r3` when a callee is declared returning `void` | Bundle stack locals in an explicit `struct FrameStorage { unsigned int initialValue; char allocatorStorage; char secondAllocatorStorage; };` to freeze stack layout order, and declare the callee returning a scalar/pointer (`void* fn_8023F044(...)`) to break the spurious `r3` dependency. Verified 47/47 on `fn_8019bb04`. | [`fn_8019bb04-match-2026-11-21.md`](fn_8019bb04-match-2026-11-21.md) |
+
+---
+
+## 2. Verified levers in detail
+
+These were recovered on `fn_80196F8C` (41/41, 164 B) and are the highest-value
+reusable mechanisms found so far.
+
+### 2.1 Share one function-scope `tmp` to defeat cse's dead-copy folding
+
+**Retail shape** (three times, once per diamond):
+
+```asm
+lwz   r9, 0x20c(r31)
+cmpwi r9, 0
+beq   .L_zero
+lwz   r9, 0x8(r9)
+b     .L_join
+.L_zero:
+li    r9, 0
+.L_join:
+stfs  f31, 0x8(r9)
+```
+
+The naive source
+
+```cpp
+if (c) { tmp = load; v = tmp; } else v = 0;
+```
+
+collapses. Two passes are involved:
+
+1. **`cse.c` (first cse pass).** For `(set vN tmp)` with
+   `qty_first_reg[REG_QTY(tmp)] == REGNO(vN)`, cse rewrites the preceding load
+   to write `vN` directly and deletes the copy (the `(set REG0 REG1)`
+   dest-rename block, `cse.c` ~7960). That leaves the then-arm as a single
+   instruction.
+2. **`jump.c` hoist guard.** The "simplify `if (...) x = a; else x = b`"
+   transform only refuses when the then-arm is not a single movable insn.
+   With the copy deleted, the arm is one `lwz` and the diamond is converted to
+   the branchless `li 0` form.
+
+**Lever.** Reuse a *single* `tmp` declared at function scope for every
+diamond:
+
+```cpp
+void *container, *container3, *tmp, *v1, *v2, *v3;
+
+container = *(void **)((char *)self + 0x20C);
+if (container != 0) {
+    tmp = *(void **)((char *)container + 8);
+    v1 = tmp;
+} else {
+    v1 = 0;
+}
+```
+
+Because the same `tmp` pseudo is reused later, `REGNO_LAST_UID(tmp)` reaches
+the last diamond. In `insert_regs`, a pseudo whose last use is beyond the
+current basic block is kept as the canonical representative
+(`uid_cuid[REGNO_LAST_UID(new)] > cse_basic_block_end`, `cse.c` ~1005-1015),
+so `tmp` stays canonical and the `(set vN tmp)` copy is not folded at cse1.
+Both instructions survive the pre-combine jump passes; `combine` merges each
+`tmp = load; vN = tmp;` pair afterwards. `flow` already supplied accurate
+per-block `REG_DEAD` notes for the shared `tmp`.
+
+**Why it is safe:** liveness is real, not faked. The shared `tmp` is genuinely
+dead after each diamond at the RTL level; only its *last uid* is late, which is
+what the cse canonicalisation heuristic reads.
+
+**Minimal shape:**
+
+```cpp
+void *tmp;                  // one, function scope
+tmp = load1(); v1 = tmp;    // diamond 1
+tmp = load2(); v2 = tmp;    // diamond 2
+tmp = load3(); v3 = tmp;    // diamond 3
+```
+
+If all diamonds are identical and you do *not* need the last one to coalesce
+into the return register, this alone fixes the branch shape.
+
+### 2.2 Separate `container3` + `return v3` to coalesce the last diamond into `r3`
+
+Retail's first two diamonds use `r9` for the container and the loaded value,
+but the third uses `r3` (the return register). If all three diamonds share one
+`container` variable, the register web ties all three to the same pseudo and
+the third stays in `r9`.
+
+**Lever.** Declare one extra container for the third diamond and return the
+third loaded value:
+
+```cpp
+container3 = *(void **)((char *)self + 0x20C);
+if (container3 != 0) {
+    tmp = *(void **)((char *)container3 + 8);
+    v3 = tmp;
+} else {
+    v3 = 0;
+}
+*(float *)((char *)v3 + 0x10) = first;
+return v3;
+```
+
+`container3`, `tmp`, and `v3` then coalesce into `r3`; `v3` is already in `r3`
+at the join label (`.L_80197010`), so the return needs no extra instruction.
+The first two diamonds keep their original `container` pseudo and stay in
+`r9`.
+
+**Rule of thumb:** when the last use of a duplicated load chain is also the
+return value, give that chain its own container and return the value. Do not
+return a differently-named temporary or store to the container, or the
+coalescing breaks.
+
+### 2.3 Pass the second argument to the helper to flip the prologue `mr` order
+
+Retail prologue:
+
+```asm
+mr r30, r4     ; enabled
+mr r31, r3     ; self
+```
+
+`assign_parms` emits the copies in declaration order (`self` then `enabled`),
+so the swap is done by **`sched1`**, not by the front end. The scheduler ranks
+the copies by their same-block dependent chain.
+
+**Lever.** Call the helper with both parameters, even if the callee's second
+parameter is only a flag:
+
+```cpp
+void fn_800C2D8C(void *self, int flag);
+...
+fn_800C2D8C(self, enabled);
+if (enabled != 0) { ... }
+```
+
+The contrast that explains the 1,212 retail functions with
+`mr r30,r4 / mr r31,r3`:
+
+- `fn(self)` only: `r4` is merely clobbered by the call, while `r3` is an
+  *active argument dependency*. The `(set r3, self_pseudo)` copy feeds the
+  call, so `mr r31,r3` wins the schedule.
+- `fn(self, enabled)`: `cse1` folds both `(set r3, self_pseudo)` and
+  `(set r4, enabled_pseudo)` to the incoming hard registers. Neither `mr` now
+  depends on the call. `enabled` still feeds the same-block `cmpwi r30, 0`, so
+  `mr r30,r4` has the longer dependent chain and is scheduled first.
+
+The call itself then needs no argument setup, which is why retail has a bare
+`bl` with `r3`/`r4` untouched.
+
+**Minimal reproductions:**
+
+```cpp
+void c1(char *self, int e) { h(self); if (e == 0) return; ... }      // mr r31,r3 first
+void c2(char *self, int e) { h0();   if (e == 0) return; ... }      // mr r30,r4 first
+void c4(char *self, int e) { h((char*)e); if (e == 0) return; ... } // mr r30,r4 first
+```
+
+**When to suspect it:** any prologue where the second parameter's copy comes
+first. Check whether the helper is called with the second parameter; if not,
+pass it.
+
+---
+
+### 2.4 Preserve a pointer `mr` with the `make_regs_eqv` / invalidation sandwich
+
+`fn_80196B10` closed the previously unresolved one-pointer-`mr` class. Retail
+emits the sequence
+
+```asm
+li    r11, 0
+subfic r10, r3, 0
+adde  r0, r10, r3
+mr    r9, r3
+lwz   r11, 4(r9)
+...
+lwz   r0, 4(r3)
+```
+
+The matching C++ shape is:
+
+```cpp
+int c = fn_801782D8(self);
+Sub* s2 = (Sub*)c;       // post-call birth, before the branch
+if (c != 0) {
+    ret = 1;
+} else {
+    Sub* s = *(Sub**)((char*)self + 0x144);
+    int b = (s == 0);
+    s2 = s;              // first guarded load uses the copied pseudo
+    if (!b) v = s2->val;
+    ...
+    s2 = (Sub*)v2;       // invalidate before the later load
+    if (!b) v2 = s->val;
+    s2 = (Sub*)v;        // late touch extends the pseudo's last UID
+}
+```
+
+The initial `s2` definition is dead in the nonzero branch, so `flow` removes
+it without emitting code. Its position still gives `make_regs_eqv` the
+pre-basic-block first UID while keeping the pseudo post-call and therefore
+volatile. The late touch makes `REGNO_LAST_UID(s2)` later than the source
+pointer's last UID, allowing `insert_regs` to choose `s2` as the canonical
+representative and retain the copy. Reassigning `s2` before the second load
+calls `delete_reg_equiv(s2)`, so the later load returns to `s` instead of
+continuing through the copied register. `local-alloc` sees overlapping live
+ranges and cannot coalesce the two pseudos, preserving `mr r9,r3`.
+
+This is a real-liveness compiler lever, not an artificial volatile or inline
+assembly workaround. `fn_80196B10` verifies `OK 31/31`, emits zero assembly
+instructions, and the linked retail DOL hash remains valid. Direct transfers
+of this shape to `fn_801AD038`, `fn_801AD12C`, `fn_8019A1C0`, and `fn_80193624`
+did not match; those units require different pointer lifetimes or surrounding
+register webs.
+
+---
+
+### 2.5 Preserve the initializer's pointer return
+
+When retail copies the destination from `r3` into `r9`, then leaves `r3`
+unchanged through the epilogue, check whether a `void` reconstruction lost
+the return value. A self-returning initializer keeps the incoming pointer
+live for the return while using a separate register for field stores:
+
+```cpp
+void* initialize(void* self) {
+    float* p = static_cast<float*>(self);
+    p[0] = first_constant;
+    p[1] = second_constant;
+    return self;
+}
+```
+
+This fixes the missing `mr r9,r3` and the dependent register matrix on four
+initializers. For `fn_80199f04`, changing only the return type and adding
+`return p;` changes 180 bytes to the exact retail 184 bytes (46/46).
+For `fn_80199674` and `fn_80199780`, changing only `void` to `char*` and
+adding `return self;` removes the final extra instruction and 16 bytes of
+frame (67/67 and 62/62).
+For related initializers, use natural field assignment order before trying
+to reproduce the final assembly's store order manually. See the
+[controlled experiments and promotion checks](register-initializer-return-matches-2026-11-19.md).
+
+Also inspect the callees' real return registers and incoming argument reads.
+Correcting a false `void` declaration can remove a register-copy mismatch,
+but it does not justify retaining a known missing argument. The
+`fn_801981dc` diagnostic in that note shows why both halves of the call
+signature must be checked before promotion.
+
+---
+
+### 2.6 Use a shared exit when a correct argument setup is redundant
+
+Before changing pointer lifetimes, check both the callee's incoming argument
+reads and its return register. For `fn_801981dc`, the getter needs `self`
+and the following setter returns a zero/one integer. Correct declarations
+with two early returns still produce 148 bytes against retail's 144 bytes.
+
+Wrap the work in a positive guard and keep one final return:
+
+```cpp
+if (enabled != 0 && state <= 1) {
+    // Update fields and call the helpers with their real arguments.
+}
+return 0;
+```
+
+In this case the final jump pass removes the redundant `mr r3,r31` before
+the getter while retaining the retail `r31` field bases. Stock `.sched2`
+and `.jump2` dumps establish the pass boundary. The GCC `jump_optimize`
+register-move path uses `find_equiv_reg`; avoid attributing this result to
+CSE1 based only on the final assembly. Positive nested guards, a common
+exit label, and a single-pass `do` scope also matched in the controlled
+experiments. See [the source, dumps and gate results](fn_801981dc-matching-2026-11-19.md).
+
+---
+
+### 2.7 Word-copy temporary and a late base pointer
+
+Two small source choices reproduce MWCC's block-copy codegen for a struct
+assigned from a local temporary (`fn_80198f9c`):
+
+* Declare the temporary with `int` fields when retail copies the payload with
+  `lwz`/`stw`. Float fields select `lfs`/`stfs` even though the block is the
+  same bytes.
+* When retail re-materialises a base pointer for the next statement
+  (`addi r11,r31,264; lfs f0,4(r11)`), introduce the typed pointer at that
+  statement. Declaring it at function scope lets the register allocator keep
+  it in a callee-saved register across the preceding call; declaring it only
+  where it is used produces the retail rematerialisation.
+
+The `+= f` that follows the copy is the signal: if the compiled code folds the
+displacement (`268(r31)`) while retail forms `264` + `4`, this lever applies.
+See [fn_80198f9c](fn-80198f9c-int-copy-volatile-pad-2026-11-19.md).
+
+---
+
+## 3. Other recurring levers
+
+### 3.1 Frame padding
+
+An unused local array forces a larger frame without emitting code:
+
+```cpp
+float stack_pad[4];   // 16 B, used by fn_80196f8c, fn_801a7a48 and fn_80172058
+(void)stack_pad;
+```
+
+Match the retail frame exactly; removing the pad usually shrinks the frame and
+changes the `addi r1, r1, -N` / epilogue offsets. Verify the saved-register
+set (`stfd`/`stmw`) stays the same.
+
+If the pad has no observable effect (no frame growth), the compiler dropped an
+unused non-volatile array. Mark it `volatile`; a `volatile float pad[2];` is
+retained and reserves the 8 bytes without emitting instructions, as used by
+`fn_80198f9c`. Declaration order decides the slot: the pad must come **after**
+the live temporary, otherwise it takes the lower stack slot and shifts every
+address (see [the fn_80198f9c evidence](fn-80198f9c-int-copy-volatile-pad-2026-11-19.md)).
+
+### 3.2 Negated comparisons
+
+`if (!(a >= b))` can materialise the predicate (`cror`/`bso`, sometimes
+`mfcr`/`clrlwi`/`cmpwi`). Write the positive form `if (a < b)` when retail
+branches directly. This is a different class from retail functions that
+*intentionally* materialise a bool (see `fn_8019ba54` in the triage note).
+
+### 3.3 `.rodata` ownership
+
+A local bias constant vs a named label is an object/section problem, not a
+codegen problem. Add the address range to the unit split and use
+`verify_unit.py --allow-section-symbols`. Reconfigure after the split edit so
+the auto-rodata blobs shrink around the owned range; then require the DOL SHA
+gate to prove the retail layout. Verified on `fn_801a5484` (shared
+`0x4330000080000000` bias at `lbl_8027FD18`). See
+[`compiler-blockers-2026-11-11.md`](compiler-blockers-2026-11-11.md) §1 and
+[`fn_801a5484-match-2026-11-14.md`](fn_801a5484-match-2026-11-14.md).
+
+### 3.4 Address-taken local forces stack re-reads
+
+When retail stores a field and then reloads the same field for the next
+expression (`stfs f31,12(r1)` followed by `lfs f0,4(r9)`), the reconstruction
+is usually forwarding the stored value. Take the address of the aggregate at
+the use site:
+
+```cpp
+v.y = c;
+float* pv = &v.x;
+float len = sqrt(pv[0]*pv[0] + pv[1]*pv[1] + pv[2]*pv[2]);
+```
+
+Taking the address makes the following reads go through memory, so the stored
+`v.y` is re-read and the rest of the contraction (load order, `y*y` first)
+falls into place. This matched `fn_80194424` at 50/50. See
+[the evidence](fn-80194424-address-taken-reload-2026-11-19.md).
+
+### 3.5 Share a return block with `goto`
+
+When two branches return the same constant and retail keeps one copy of the
+`li r3,N` block at the end, write both paths as `goto retN;` with a single
+`retN: return N;` label. Plain `return N;` statements let GCC duplicate the
+constant and if-convert the last diamond:
+
+```
+compiled:  li r3,36; fcmpu; bgt end; li r3,1
+retail:    fcmpu; ble ret1; li r3,36; b end
+```
+
+Routing the first test and the final fallthrough to the same label restores
+the shared block (`fn_801970a8`). The state gate must also stay separate:
+`if (state == 2) { ... } return 5;` yields `bne ret5`, while an early
+`if (state != 2) return 5;` is inlined and inverted to `beq skip`.
+See [the evidence](fn-801970a8-shared-return-block-2026-11-19.md).
+
+---
+
+## 4. Pass order and where each lever acts
+
+This build's `rest_of_compilation` order (GCC 2.95.3, `toplev.c`):
+
+```
+jump1 -> cse1 -> jump -> gcse -> loop -> jump -> cse2 -> jump
+      -> thread_jumps -> flow (find_basic_blocks + life_analysis)
+      -> combine -> regmove -> sched1
+      -> recompute_reg_usage + regclass -> local_alloc -> global_alloc
+      -> reload -> reload_cse_regs -> flow2 -> prologue threading
+      -> sched2 -> jump2
+```
+
+Consequences used above:
+
+- `cse1` is the pass that renames the load destination and deletes the
+  `tmp = load; v = tmp` copy. It runs *before* the jump passes that would
+  otherwise hoist the `li 0`.
+- `combine` is the first pass *after* the last pre-reload jump pass; it is what
+  legally merges the two-instruction diamond arms.
+- The post-reload `jump2` still contains the hoist code, but
+  `reload_completed` disables it.
+- `flow` computes `REG_LIVE_LENGTH`; `recompute_reg_usage` (before
+  `local_alloc`) recomputes only `REG_N_SETS`/`REG_N_REFS`. Global allocation
+  therefore sees **post-sched1 refs** but **pre-combine live lengths**. This
+  split matters for FPR allocation puzzles (see the `fn_801a7a48` rescue).
+
+Key source locations in `GC source code/NGC_GNU_SRC/NGC/gcc/`:
+
+| Pass | File / line | What it does |
+| --- | --- | --- |
+| cse canonicalisation | `cse.c:985-1020` (`insert_regs`) | chooses the canonical pseudo for a qty; a pseudo live beyond the block is preferred |
+| cse dead-copy fold | `cse.c:~7960` | rewrites `(set v tmp)` into the preceding load when `qty_first_reg[qty(tmp)] == v` |
+| jump hoist guard | `jump.c:~465-560` | refuses the branchless conversion unless the then-arm is a single movable insn |
+| global alloc order | `global.c:426-465`, `627`, `959` | allocno numbering, priority, `find_reg` |
+| local alloc priority | `local-alloc.c:1568` | same priority formula for block-local pseudos |
+| FPR order | `config/rs6000/rs6000.h:932` | `REG_ALLOC_ORDER`: `f31, f30, ...` for call-crossing float pseudos |
+| flow / reg usage | `flow.c:4961` (`recompute_reg_usage`) | recomputes only `REG_N_SETS`/`REG_N_REFS` after sched1 |
+| pass order | `toplev.c:4304-4460` | the sequence quoted above |
+
+---
+
+## 5. Diagnostic workflow
+
+### 5.1 Fast triage & shape-probing tools
+
+Before probing variations, check prior art to avoid re-testing ruled-out frame/pad/vector shapes:
+```bash
+grep -l <unit> analysis-notes/candidates/next-five-2026-11-19/*.json
+```
+
+Fast triage loop:
+```bash
+# 1. Fast unified diff of retail vs local build (relocations listed on separate lines)
+python3 tools/objdiff_uni.py <unit>
+
+# 2. Relocation-normalized side-by-side diff (pinpoints single-instruction residual mismatches)
+python3 tools/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
+
+# 3. Parallel candidate shape prober (compiles to /tmp/opencode/cands/ without polluting repo)
+python3 tools/probe_shapes.py <unit> <candidate.cpp>
+# Or batch probe via Python script importing tools.probe_shapes:
+# from tools.probe_shapes import run; run([(unit, name, src), ...], workers=4)
+
+# 4. RTL / allocator dumps
+/tmp/opencode/dumpcc.sh <candidate.cpp> -dg -dl -df -dS -dc -dr
+```
+
+Read the dumps like this:
+
+- `x.i.greg`: `;; N regs to allocate:` is the **global allocation order**;
+  `Register dispositions` shows the final hard register per pseudo; conflict
+  lines show which pseudos cannot share.
+- `x.i.lreg`: `Register N used R times across L insns` gives the exact
+  `REG_N_REFS` / `REG_LIVE_LENGTH` inputs to global allocation; the RTL below
+  shows birth/death insns and `REG_DEAD` notes.
+- `x.i.flow`: the pre-combine RTL, useful when a `REG_LIVE_LENGTH` change is
+  suspected.
+- `x.i.sched`: pre/post sched1 order, useful for prologue and store-order
+  swaps.
+- `x.i.combine`: what combine merged; useful for diamond and copy questions.
+
+Promotion gates for a matched unit:
+
+```bash
+python3 tools/verify_unit.py game/<unit> --all
+ninja build/GJXP51/main.dol && sha1sum -c config/GJXP51/build.sha1
+python3 tools/asmcheck.py game/<unit>
+ninja build/GJXP51/report.json && python3 tools/generate_dashboard.py
+```
+
+---
+
+## 6. Evidence and reference index
+
+Detailed, dated records (open these after the table points you at a class):
+
+- [`fn_80196f8c-match-2026-11-13.md`](fn_80196f8c-match-2026-11-13.md) —
+  shared-`tmp` diamonds, `container3`/`return v3` coalescing, two-arg-call
+  prologue swap, frame padding. **The three levers in §2 above.**
+- [`fn_801a7a48-rescue-2026-11-13.md`](fn_801a7a48-rescue-2026-11-13.md) —
+  open `f30`/`f31` global-allocation puzzle; full priority math, RTL
+  birth/death, and ranked experiments. Rescue brief format.
+- [`near-match-triage-2026-11-12.md`](near-match-triage-2026-11-12.md) —
+  bool-idiom/`cror` class, store-scheduling tie, permuter C-mode recipe.
+- [`compiler-blockers-2026-11-11.md`](compiler-blockers-2026-11-11.md) —
+  `.rodata` ownership fix, closed extra-`mr` class, named-constant class.
+- [`blocked-registry.md`](blocked-registry.md) — live list of blocked units
+  with current matched/total counts and one-line blockers.
+- [`../../docs/sn_gcc_matching_guide.md`](../../docs/sn_gcc_matching_guide.md) —
+  historical matching guide (research only; asm/pin examples are not for new
+  source).
+- `/home/lester/Documents/Findings.md` — Argon's compiler-behaviour notes
+  (cse dest-rename, jump hoist, scheduling priority, pass order).
+- `GC source code/NGC_GNU_SRC/NGC/gcc/` — the GCC 2.95.3 source used for all
+  line references above.
+
+For a unit-by-unit rescue brief, follow the shape of
+`fn_801a7a48-rescue-2026-11-13.md`: current candidate, full diff, retail asm,
+mechanism with exact numbers, ranked experiments, tooling, and promotion
+checklist.
+
+---
+
+## 7. Contributing a new lever
+
+When you match a unit:
+
+1. Add a row to the symptom table in §1.
+2. Add a short subsection to §2 or §3 with the **minimal source shape** and
+   the pass/mechanism.
+3. Write a dated evidence note next to this file
+   (`analysis-notes/evidence/<unit>-match-YYYY-MM-DD.md`) with the full
+   before/after, dumps, and verification commands.
+4. Update `blocked-registry.md` (remove the unit or annotate it as matched) and
+   `blocked-registry.json`.
+5. If the lever unblocks a *class*, mention the class in the row so the next
+   agent can grep for it.
+
+Keep this file about **mechanisms**, not unit status. Status belongs in the
+registry; evidence belongs in the dated notes.
+
+### fn_801ae42c: three zero stores
+
+With the pointer to self+0x2e8 declared before all stores, writing p490[2], p490[1], p490[0] produces retail stores +4, +8, +0. Verified 61/61 with no asm or register pins; the exact scheduling mechanism was not traced in RTL. See [evidence](fn_801ae42c-match-2026-11-16.md).
+
+### Missing outgoing argument: fn_80196814 (2026-11-16)
+
+Inspect callee reads before treating an argument-register discrepancy as an allocator tie. fn_802519C4 reads incoming r4 as an element pointer and returns it in r3. Correcting its declaration to void* (void*, void*) and passing vector->begin changes 42/46 to 46/46. See argon-followup-results-2026-11-16.md for source diffs and assembly.
+
+### Pointer-bound stack struct alias preservation: fn_80196dec (2026-11-20)
+
+When a 3-word struct copy to a stack local is immediately updated in place and passed to a call, declaring `vector3 delta;` as a direct variable allows GCC's early tree/RTL optimization to address all fields as direct frame offsets (`8(r1)`, `12(r1)`, `16(r1)`). Because frame offsets are provably non-overlapping, Haifa hoists all component loads ahead of stores, and CSE maintains `f0` in a register across the block without reloading `delta.x` from the stack (`lfs f1, 8(r1)`).
+
+Binding `delta` to a pointer local `vector3* d = &delta; *d = *(vector3*)(other + 0x48);` and modifying fields via `d->...` forces writes through register `r9`. GCC's alias analysis (`canon_true_dependence`) cannot prove that writes through `r9` do not alias `8(r1)`, flushing `delta.x` from CSE's equivalence table and preventing Haifa from hoisting loads across the pointer stores. This restores the exact retail 35/35 instruction sequence. See [evidence](fn_80196dec-match-2026-11-20.md).

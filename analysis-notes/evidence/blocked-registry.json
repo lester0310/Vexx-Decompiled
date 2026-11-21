@@ -257,11 +257,11 @@
   },
   {
     "unit": "fn_8019bb04",
-    "matched": 184,
+    "matched": 188,
     "total": 188,
-    "class": "frame-size",
+    "class": "resolved",
     "worktree": "vexx-w4-b",
-    "notes": "`fn_8019bb04` | 184/188 B, 23/47 | Stack-slot order differs: target puts `initialValue` at `r1+8` and both all"
+    "notes": "MATCHED 2026-11-21 \u2014 FrameStorage and void* fn_8023F044 (47/47 insns, 188 B)"
   },
   {
     "unit": "fn_80194dd8",
