@@ -949,7 +949,7 @@ config.libs = [
         Object(Matching, "game/fn_801931fc.cpp"),
         Object(Matching, "game/fn_80193270.cpp"),
         Object(Matching, "game/fn_801932a4.cpp"),
-        Object(NonMatching, "game/fn_8019331c.cpp"),
+        Object(Matching, "game/fn_8019331c.cpp"),
         Object(Matching, "game/fn_801933f0.cpp"),
         Object(Matching, "game/initializeinventory_13cplayerobjectfv.cpp"),
         Object(Matching, "game/fn_80193490.cpp"),
