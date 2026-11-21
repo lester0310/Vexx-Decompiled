@@ -13,13 +13,13 @@ void* fn_801B0078(void* arg1, void* arg2, void* arg3) {
     *(void**)(obj + 608) = &lbl_802BA9B8;
     *(float*)(obj + 1424) = lbl_802815D8;
 
-    *(int*)(obj + 1428) = 0;
     *(int*)(obj + 1408) = 0;
     *(int*)(obj + 1412) = 0;
     obj[946] = 0;
     *(int*)(obj + 1416) = 0;
     *(int*)(obj + 1420) = 0;
     *(int*)(obj + 1432) = 0;
+    *(int*)(obj + 1428) = 0;
 
     return obj;
 }
