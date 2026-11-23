@@ -1,17 +1,37 @@
-#include "game/actor_internal.hpp"
+extern "C" {
+extern const float lbl_8027BF18;
+void AddFloatingPhysics__6CActor(void*);
 
-// 0x80181688: Airborne claw spin/slice attack initiation
-extern "C" void fn_80181688(void* player)
-{
-    char* p = static_cast<char*>(player);
-    if (*reinterpret_cast<void**>(p + 0x114) == 0)
-        static_cast<CActor*>(player)->AddPhysics();
+void fn_80181688(char* p, int arg) {
+    *(int*)(p + 2220) = arg;
+    if (arg == 2) {
+        char* phys = *(char**)(p + 280);
+        float v1;
+        if (phys != 0) {
+            v1 = *(float*)(phys + 24);
+        } else {
+            v1 = lbl_8027BF18;
+        }
+        *(float*)(p + 2224) = v1;
 
-    char* phys = *reinterpret_cast<char**>(p + 0x114);
-    if (phys != 0)
-    {
-        *reinterpret_cast<float*>(phys + 0x20) *= 0.5f;
+        phys = *(char**)(p + 280);
+        float v2;
+        if (phys != 0) {
+            v2 = *(float*)(phys + 4);
+        } else {
+            v2 = lbl_8027BF18;
+        }
+        *(float*)(p + 2228) = v2;
+
+        if (*(void**)(p + 280) == 0) {
+            AddFloatingPhysics__6CActor(p);
+        }
+        *(float*)(*(char**)(p + 280) + 24) = *(float*)(p + 1172);
+
+        if (*(void**)(p + 280) == 0) {
+            AddFloatingPhysics__6CActor(p);
+        }
+        *(float*)(*(char**)(p + 280) + 4) = *(float*)(p + 1176);
     }
-
-    *reinterpret_cast<int*>(p + 0x8B0) = 4;
+}
 }

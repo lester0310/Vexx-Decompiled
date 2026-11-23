@@ -356,7 +356,7 @@ config.libs = [
             Object(NonMatching, "game/player_attack_recovery.cpp"),
             Object(NonMatching, "game/player_ground_pound.cpp"),
             Object(NonMatching, "game/player_pound_impact.cpp"),
-            Object(NonMatching, "game/player_attack_air.cpp"),
+            Object(Matching, "game/player_attack_air.cpp"),
             Object(NonMatching, "game/player_claw_spin.cpp"),
             Object(NonMatching, "game/player_spin_cutoff.cpp"),
             Object(Matching, "game/player_attack_knockback.cpp"),
