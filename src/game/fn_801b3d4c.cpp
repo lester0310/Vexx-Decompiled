@@ -21,7 +21,8 @@ void fn_801B3D4C(char* self) {
     float r = x_frand__Fff(-f, f);
     p[2] = p[0] + r;
     Vector3 lim;
-    float c = lbl_80281EC8;
+    const float* pZero = &lbl_80281EC8;
+    float c = *pZero;
     lim.x = c;
     p[2] = max__H1Zf_5x_stdRCX01T1_RCX01(p[2], lim.x);
     p[3] = c;
