@@ -1,21 +1,28 @@
-// NONMATCHING: 100/104 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: Units assigned: fn_801a68c0, fn_801a9934, fn_801aca94, fn_80194550,
-
 extern "C" {
-extern float lbl_8027CD38;
-extern float lbl_8027CD3C;
-extern float lbl_8027CD40;
-void* fn_80197AB0(void* self);
-void fn_801AC824(void* self, float val);
+extern const float lbl_8027CD3C;
+extern const float lbl_8027CD38;
+extern const float lbl_8027CD40;
+
+struct VtableTarget {
+    char pad[0x368];
+    short offset; // 0x368
+    char pad2[2];
+    void (*func)(void*, float, float); // 0x36c
+};
+
+struct ActorTarget {
+    char pad[0x260];
+    VtableTarget* vtable; // 0x260
+};
+
+ActorTarget* fn_80197AB0(void*);
+void fn_801AC824(void*, float);
 
 void fn_80194550(void* self) {
-    char* obj = (char*)fn_80197AB0(self);
-    char* inner = *(char**)(obj + 0x260);
-    void (*fn)(void*, float, float) =
-        *(void (**)(void*, float, float))(inner + 0x36C);
-    fn(obj + *(short*)(inner + 0x368), lbl_8027CD38, lbl_8027CD3C);
-    void* p = self;
-    fn_801AC824(p, lbl_8027CD40);
+    ActorTarget* target = fn_80197AB0(self);
+    VtableTarget* vt = target->vtable;
+    void* adjusted = (void*)((char*)target + vt->offset);
+    vt->func(adjusted, lbl_8027CD38, lbl_8027CD3C);
+    fn_801AC824(fn_80197AB0(self), lbl_8027CD40);
 }
 }

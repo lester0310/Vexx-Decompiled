@@ -1,7 +1,3 @@
-// NONMATCHING: 68/78 instructions (+40 bytes)
-// BLOCKER: frame-size
-// NOTES: retail 48 B vs ours 32 B; 16 B unreferenced frame
-
 // Vexx (GJXP51) - Span Area 1: fn_80172058
 // Address: 0x80172058 - 0x80172190 (size 0x138)
 
@@ -19,6 +15,10 @@ void fn_8017A820(void* self, int a);
 void fn_8017E384(void* self);
 
 void fn_80172058(void* self, float dt) {
+    // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + r31).
+    float stack_pad[4];
+    (void)stack_pad;
+
     char* s = (char*)self;
     if (*(int*)(s + 0xd30) == 0) {
         *(unsigned*)(s + 0x44) &= ~0x01000000u;

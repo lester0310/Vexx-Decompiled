@@ -1,11 +1,21 @@
-// Vexx (GJXP51) - Span Area 1: fn_801946d8
-// Address: 0x801946D8 - 0x80194758 (size 0x80)
-// Symbol: fn_801946D8 (fn_801946D8)
-
-
+// Vexx (GJXP51)
+#include "game/view.hpp"
 
 extern "C" {
-void fn_801946D8() {
-    // Subsystem routine
+extern const vector3 m_ZeroVector__6CActor;
+extern const float lbl_8027CD48;
+
+void fn_8016B124(void*, int);
+
+void fn_801946D8(char* self) {
+    fn_8016B124(self, 0);
+    char* phys = *(char**)(self + 276);
+    const vector3* vel = (phys != 0) ? (const vector3*)(phys + 28) : &m_ZeroVector__6CActor;
+    if (vel->Y <= lbl_8027CD48) {
+        char* vt = *(char**)(self + 0x260);
+        short offset = *(short*)(vt + 0x260);
+        void (*fn)(char*, int) = *(void (**)(char*, int))(vt + 0x264);
+        fn(self + offset, 92);
+    }
 }
 }

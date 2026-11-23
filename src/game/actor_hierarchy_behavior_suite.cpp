@@ -20,6 +20,8 @@ public:
     void RestorePosition();
 };
 
+extern "C" void Open__17CCompiledTextPartFPCv(void*, const void*);
+
 // 0x800B9FA0 (40 bytes): CCompiledTextFileParser::GetNext
 void CCompiledTextFileParser::GetNext() {
 }
@@ -44,6 +46,9 @@ void fn_800B9FD8() {
 
 // 0x800B9FE4 (40 bytes): CCompiledTextFileParser::RestorePosition
 void CCompiledTextFileParser::RestorePosition() {
+    char* self = reinterpret_cast<char*>(this);
+    Open__17CCompiledTextPartFPCv(
+        self + 0x10, *reinterpret_cast<const void**>(self + 0x40));
 }
 
 extern "C" {

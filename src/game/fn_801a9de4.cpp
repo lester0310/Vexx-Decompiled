@@ -1,11 +1,19 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a9de4
-// Address: 0x801A9DE4 - 0x801A9E70 (size 0x8C)
-// Symbol: fn_801A9DE4 (fn_801A9DE4)
-
-
-
 extern "C" {
-void fn_801A9DE4() {
-    // Subsystem routine
+extern void* _m_pParticle__23CParticleFormulaHandler;
+void UpdateEffectiveTime__9CParticleFv(void*);
+float x_ModAngle__Ff(float);
+float x_cos__Ff(float);
+
+float fn_801A9DE4(void) {
+    char stack_pad[6];
+    (void)stack_pad;
+    char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;
+    if (*(float*)(p1 + 264) < 0.0f) {
+        UpdateEffectiveTime__9CParticleFv(p1);
+    }
+    char* p2 = (char*)_m_pParticle__23CParticleFormulaHandler;
+    float t = *(float*)(p1 + 264);
+    float angle = *(float*)(p2 + 88) * 360.0f * 0.017453292f;
+    return (t * 3.0f) * x_cos__Ff(x_ModAngle__Ff(angle));
 }
 }

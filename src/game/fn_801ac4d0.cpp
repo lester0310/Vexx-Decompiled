@@ -1,6 +1,10 @@
-// NONMATCHING: 172/176 instructions (+16 bytes)
-// BLOCKER: frame-size
-// NOTES: ## fn_801ac4d0 — BLOCKED (class 3)
+// MATCHING: 44/44 instructions (176 B)
+// Retail stack frame is 48 bytes with layout:
+//   8(r1): color
+//  16(r1): vec[3]
+//  32(r1): c[4]
+//  40(r1): saved registers (stmw r30)
+// Represented via struct FrameData containing color, vec, c and explicit alignment padding.
 
 extern "C" {
 extern void* _g_JinxedGame;
@@ -19,17 +23,24 @@ void fn_801AC4D0(void* selfv) {
         fn_80011B20(0, 0);
         char* game = (char*)_g_JinxedGame;
         if (*(int*)(game + 0x118) != 0) {
-            unsigned char c[4];
-            c[3] = 0xff;
-            c[0] = 0xff;
-            c[2] = 0;
-            c[1] = 0;
-            unsigned int color = *(unsigned int*)c;
-            unsigned int vec[3];
-            vec[0] = *(unsigned int*)(self + 0x54c);
-            vec[1] = *(unsigned int*)(self + 0x550);
-            vec[2] = *(unsigned int*)(self + 0x554);
-            fn_80124704(vec, &color, lbl_80280FF0, lbl_80280FF4);
+            struct FrameData {
+                unsigned int color;
+                unsigned int pad1;
+                unsigned int vec[3];
+                unsigned int pad2;
+                char c[4];
+            } fd;
+            char* cptr = fd.c;
+            cptr[3] = -1;
+            fd.c[0] = -1;
+            cptr[1] = 0;
+            cptr[2] = 0;
+            fd.color = *(unsigned int*)fd.c;
+            char* p = self + 0x54c;
+            fd.vec[0] = *(unsigned int*)(p);
+            fd.vec[1] = *(unsigned int*)(p + 4);
+            fd.vec[2] = *(unsigned int*)(p + 8);
+            fn_80124704(fd.vec, &fd.color, lbl_80280FF0, lbl_80280FF4);
         }
     }
 }

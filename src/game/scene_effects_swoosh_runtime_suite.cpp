@@ -432,6 +432,7 @@ void IsSoundSuppressed__7CSoundsFv() {
 
 // 0x80082428 (12 bytes): CSounds::UnSuppressSound
 void CSounds::UnSuppressSound() {
+    *reinterpret_cast<int *>(reinterpret_cast<char *>(this) + 0x14) = 0;
 }
 
 extern "C" {
@@ -2346,6 +2347,7 @@ void fn_800A57D0() {
 
 // 0x800A581C (12 bytes): CRenderSwooshTable::Clear
 void CRenderSwooshTable::Clear() {
+    *reinterpret_cast<unsigned int*>(this) = 0;
 }
 
 extern "C" {

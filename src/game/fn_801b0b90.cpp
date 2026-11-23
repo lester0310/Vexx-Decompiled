@@ -1,11 +1,26 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b0b90
-// Address: 0x801B0B90 - 0x801B0C0C (size 0x7C)
-// Symbol: fn_801B0B90 (fn_801B0B90)
-
-
+// Vexx (GJXP51)
+#include "game/view.hpp"
 
 extern "C" {
-void fn_801B0B90() {
-    // Subsystem routine
+extern const float lbl_80281640;
+extern const float lbl_80281644;
+
+void UseGroundInfo__6CActorFi(void*, int);
+void SetGravityEffect__6CActorf(void*, float);
+void AddPhysics__6CActorFv(void*);
+void SetActive__6CActorFi(void*, int);
+
+void fn_801B0B90(char* self) {
+    UseGroundInfo__6CActorFi(self, 0);
+    SetGravityEffect__6CActorf(self, lbl_80281640);
+    if (*(void**)(self + 276) == 0) {
+        AddPhysics__6CActorFv(self);
+    }
+    char* phys = *(char**)(self + 276);
+    vector3* vel = (vector3*)(phys + 28);
+    vel->Z = lbl_80281644;
+    vel->Y = lbl_80281644;
+    vel->X = lbl_80281644;
+    SetActive__6CActorFi(*(void**)(self + 1420), 0);
 }
 }

@@ -1,50 +1,86 @@
-# IDE folders
+# ==============================================================================
+# Vexx Decompilation (.gitignore)
+# ==============================================================================
+
+# IDE / Editor configuration & cache
 .idea/
 .vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
 
-# Caches
-__pycache__
-.mypy_cache
+# Python & tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
 .cache/
 
-# Original files
+# Original game assets & extracted binaries (Keep repository clean of proprietary data)
 orig/*/*
 !orig/*/.gitkeep
+GC source code/
 *.dol
 *.rel
 *.elf
+*.iso
+*.gcm
+*.rvz
+*.wia
+*.wbfs
+*.ciso
+*.nfs
+*.gcz
+*.tgc
+
+# Extracted assembly & compiler dumps
+*.s
+*.asm
 *.o
 *.map
 *.MAP
 
-# Build files
+# Ninja / Build artifacts
 build/
 .ninja_*
 build.ninja
-
-# decompctx output
-ctx.*
-*.ctx
-
-# Generated configs
-objdiff.json
 compile_commands.json
 
-# Miscellaneous
-/*.txt
+# Context & report dumps
+ctx.*
+*.ctx
+check_report.json
+objdiff_report.json
+objdiff.json
+
+# Permuter / Scratch temporary files
+*.TMP
+*.tmp
 *.exe
+test.cpp
+test.s
+test.o
+debug_compiled_object.o
+debug_source.c
+tools/decomp-permuter/nonmatchings/
+
+# Local agent scratch & reference assets
+.agents/
 tools/ref/
 tools/scratch/
 graphify-out/
-check_report.json
-objdiff_report.json
 
-# Local agent credentials and scratch compiler output
-.agents/
-/*.TMP
-/test.cpp
-/test.s
+# Temporary / intermediate candidate exploration folders
+analysis-notes/candidates/
+analysis-notes/agent-candidates/
+analysis-notes/agent-runs/
+analysis-notes/evidence/*-tests-*/
+analysis-notes/evidence/argon-largest-units/
 
-# Archived material is retained as project evidence, including old scratch files.
+# Preserved historical archives & core evidence exceptions
 !archived/
 !archived/**
+!analysis-notes/evidence/*.s
+!analysis-notes/evidence/*/*.s
+!tools/decomp-permuter/prelude.inc

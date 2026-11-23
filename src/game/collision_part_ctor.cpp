@@ -53,6 +53,12 @@ extern "C" void fn_80122640(CCollisionPart* self, float r)
 
 CCollisionPart::CPartInfo::CPartInfo()
 {
+    m_BoundsMin[0] = 0.0f;
+    m_BoundsMin[1] = 0.0f;
+    m_BoundsMin[2] = 0.0f;
+    m_BoundsMax[0] = 0.0f;
+    m_BoundsMax[1] = 0.0f;
+    m_BoundsMax[2] = 0.0f;
     m_Kind = 0;
     m_Flags = 0x78;
     m_PartIndex = -1;

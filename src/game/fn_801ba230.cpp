@@ -1,20 +1,18 @@
-// NONMATCHING: 51/53 instructions (+8 bytes)
-// BLOCKER: codegen
-// NOTES: ### fn_801ba230 — 51/53
+// MATCHING: 53/53 instructions (100%)
+// Symbol: fn_801BA230
 
 extern "C" {
 extern const float lbl_8031EB68;
-
 void* Player__6CLevelCFi(void* level, int index);
 }
 
 extern "C" void fn_801BA230(char* self) {
     void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-    float dx = *(float*)(self + 0x50) - *(float*)((char*)player + 0x50);
-    float dz = *(float*)(self + 0x48) - *(float*)((char*)player + 0x48);
+    float dx = *(float*)(self + 0x48) - *(float*)((char*)player + 0x48);
+    float dz = *(float*)(self + 0x50) - *(float*)((char*)player + 0x50);
 
     int state;
-    if (dz * dz + dx * dx < lbl_8031EB68) {
+    if (dx * dx + dz * dz < lbl_8031EB68) {
         *(char*)(self + 0x759) = 1;
         *(char*)(self + 0x75A) = 0;
         state = 34;

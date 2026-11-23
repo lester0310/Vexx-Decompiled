@@ -7,6 +7,21 @@
 
 ---
 
+## 0. When stuck: use the verified lever playbook
+
+This guide is historical and includes asm/register-pin techniques that are
+**not allowed in Phase 2 source**. For current, pure-C++ levers, start with
+[`analysis-notes/evidence/compiler-lever-playbook.md`](../analysis-notes/evidence/compiler-lever-playbook.md).
+It indexes the recurring GCC 2.95.3 symptom classes against verified source
+mechanisms and links the dated evidence notes (notably
+`fn_80196f8c-match-2026-11-13.md` for shared-`tmp` diamonds,
+`container3` coalescing, and the two-argument-call prologue swap).
+
+Also read [`AGENTS.md`](../AGENTS.md) for the project invariants and the
+verification gates.
+
+---
+
 ## 1. Executive Summary & Toolchain Architecture
 
 The GameCube release of Vexx (`GJXP51`) is compiled using **SN Systems ProDG 3.9.3 (GCC 2.95.3)**. Unlike Metrowerks CodeWarrior, SN GCC 2.95 uses the Haifa instruction scheduler, GCC register allocation (`local-alloc.c` and `global.c`), and classic GCC RTL passes (CSE, GCSE, loop optimization, reload).

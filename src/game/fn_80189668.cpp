@@ -1,9 +1,13 @@
+
+struct Vec3 {
+    int x, y, z;
+};
 // NONMATCHING: 72/74 instructions (+8 bytes)
 // BLOCKER: register-matrix
 // NOTES: fn_80189668 | 72/74 | 296/296 | store order: only diffs are `stw` order in the 12-byte `lbl_8031E440` copy (`+
 
 extern "C" {
-extern int lbl_8031E440[3];
+extern Vec3 lbl_8031E440;
 extern const float lbl_8027C324;
 extern const float lbl_8027C328;
 extern const float lbl_8027C32C;
@@ -15,13 +19,7 @@ int fn_801EF504(void *self, int value);
 
 void fn_80189668(char *self)
 {
-    int s0 = ((int *)lbl_8031E440)[0];
-    int s1 = ((int *)lbl_8031E440)[1];
-    int s2 = ((int *)lbl_8031E440)[2];
-    *(int *)(self + 0x37E0) = s0;
-    int *dst = (int *)(self + 0x37E0);
-    dst[2] = s2;
-    dst[1] = s1;
+    *(Vec3 *)(self + 0x37E0) = lbl_8031E440;
 
     char *sub = self + 0xF68;
     *(int *)(sub + 0x54) = 1;

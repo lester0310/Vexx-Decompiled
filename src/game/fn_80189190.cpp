@@ -1,7 +1,3 @@
-// NONMATCHING: 84/87 instructions (+12 bytes)
-// BLOCKER: bool-idiom
-// NOTES: fn_80189190 | 87 (84/87) | two scheduler swaps in the `fn_801746A0` argument copy (0x6c/0x74) plus callee symb
-
 extern "C" {
 extern const float lbl_8027C30C;
 extern const float lbl_8027C310;
@@ -20,7 +16,7 @@ struct CliffVector
     float z;
 };
 
-void fn_801746A0(void* self, const float* position, float distance);
+int fn_801746A0(void* self, const float* position, float distance);
 void OrientPlayerOnCliff(void* self);
 
 #define DISPATCH_EVENT(player, event)                                     \

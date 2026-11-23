@@ -1,11 +1,20 @@
-// Vexx (GJXP51) - Span Area 1: cgamematerial_apply2
-// Address: 0x80163FAC - 0x80164024 (size 0x78)
-// Symbol: CGameMaterial::Apply2 (Apply2)
-
-
-
 extern "C" {
-void Apply2() {
-    // Subsystem routine
+extern const float lbl_80276C7C;
+void fn_80071038(void* mat, void* player, void* p3);
+void addnoise_safe(void* player, float noise);
+
+void apply2_safe(void* self, void* player, void* p3)
+{
+    float val = *(float*)((char*)self + 0x30);
+    if (val != lbl_80276C7C)
+    {
+        int b = 1;
+        if ((*(unsigned int*)((char*)player + 0x34) & 8) == 0) b = 0;
+        if (b != 0)
+        {
+            addnoise_safe(player, val);
+        }
+    }
+    fn_80071038(self, player, p3);
 }
 }

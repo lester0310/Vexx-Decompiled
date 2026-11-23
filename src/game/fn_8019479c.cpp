@@ -1,6 +1,5 @@
-// NONMATCHING: 172/176 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ### fn_8019479c — 0/44 (size 172/176, compiled one instruction short)
+// MATCHING: 44/44 instructions (176/176 bytes).
+// The fallback vector copy uses a split member pointer to match retail.
 
 extern "C" {
 extern const float lbl_8027CD4C;
@@ -22,9 +21,10 @@ void fn_8019479C(char* self) {
     if (*(int*)(self + 0xf4) != 0)
         BuildAngles__15CSchizoRotationFRC10quaternion(&r, self + 0xf8);
     else {
+        const Vec3* p = (const Vec3*)(self + 0x108);
         *(int*)&r.x = *(int*)(self + 0x108);
-        *(int*)&r.y = *(int*)(self + 0x10c);
-        *(int*)&r.z = *(int*)(self + 0x110);
+        *(int*)&r.y = *(const int*)&p->y;
+        *(int*)&r.z = *(const int*)&p->z;
     }
 
     r.z = lbl_8027CD4C;

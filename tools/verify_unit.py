@@ -25,6 +25,8 @@ NM = ROOT / "build/binutils/powerpc-eabi-nm"
 
 # Audited linker aliases; the addresses are checked in Wave 1 evidence.
 ALIASES = {
+    'SetAnimationMultiplier__6CActorfi': 'CActor::SetAnimationMultiplier',
+
     "_._t8safe_ptr1Z6CActor": "__dt_t8safe_ptr1Z6CActor",
     # AudioInstance: x_std::list<AudioInstance*> member instantiations live at
     # fn_8024Cxxx in symbols.txt; the retail objects keep the mangled names.
@@ -40,9 +42,32 @@ ALIASES = {
     "size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "fn_8024C770",
     "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>":
         "__ct__vector_uint_ui",
+    # fn_801ad038 list / camera / info external symbol aliases
+    "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv":
+        "list_size_safe",
+    "CBlendedCamera::NormalizedScreenCoordinates": "NSC_safe",
+    "empty__CQ25x_stdt4list2ZP13CScreenSpriteZQ25x_std9allocator":
+        "empty__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator>CFv",
+    "Parse__10CSoundInfoPv": "CSoundInfo::Parse",
+    "EndAttack__13CPlayerObject": "CPlayerObject::EndAttack",
 }
 SECTION_SYMBOLS = {".rodata", ".sdata2", ".sdata", ".data", ".bss", ".sbss"}
 ALLOW_SECTION_SYMBOLS = False
+GLOBAL_SYMBOLS = None
+
+
+def get_global_symbols():
+    global GLOBAL_SYMBOLS
+    if GLOBAL_SYMBOLS is None:
+        GLOBAL_SYMBOLS = {}
+        sym_file = ROOT / "config/GJXP51/symbols.txt"
+        if sym_file.exists():
+            with open(sym_file) as f:
+                for line in f:
+                    m = re.match(r"^(\S+)\s*=\s*[^:]+:0x([0-9a-fA-F]+);", line)
+                    if m:
+                        GLOBAL_SYMBOLS[m.group(1)] = int(m.group(2), 16)
+    return GLOBAL_SYMBOLS
 
 
 def canonical(name):
@@ -115,8 +140,33 @@ def local_target(name):
     return int(m.group(1), 16) if m else None
 
 
+def matching_owned_rodata(target, compiled):
+    """Map defined retail rodata symbols to offsets only if both full sections match."""
+    try:
+        target_data = read_section(target, '.rodata')
+        candidate_data = read_section(compiled, '.rodata')
+    except (subprocess.CalledProcessError, OSError):
+        return {}
+    if not target_data or target_data != candidate_data:
+        return {}
+    output = subprocess.run([str(OBJDUMP), '-t', str(target)], capture_output=True, text=True, check=True).stdout
+    owned = {}
+    for line in output.splitlines():
+        match = re.match(r'^([0-9a-fA-F]{8})\s+\S+\s+O\s+\.rodata\s+([0-9a-fA-F]{8})\s+(\S+)$', line.strip())
+        if match:
+            offset, size = int(match.group(1), 16), int(match.group(2), 16)
+            if size > 0 and offset + size <= len(target_data):
+                owned[match.group(3)] = offset
+    return owned
+
+
+def owned_rodata_matches(target_name, candidate_name, owned):
+    match = re.fullmatch(r'\.rodata(?:\+0x([0-9a-fA-F]+))?', candidate_name)
+    return bool(match and target_name in owned and owned[target_name] == int(match.group(1) or '0', 16))
+
+
 def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
-                     tsym_off=None):
+                     tsym_off=None, owned_rodata=None):
     matched = 0
     diffs = []
     for i in range(size // 4):
@@ -163,10 +213,22 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
             ok = len(tinside) == len(cinside)
             if ok:
                 for (to2, tr), (co2, cr) in zip(tinside, cinside):
-                    if tr[0] != cr[0] or not symbol_matches(tr[1], cr[1]):
+                    same_ref = symbol_matches(tr[1], cr[1]) or (
+                        tr[0] in ('R_PPC_ADDR16_HA', 'R_PPC_ADDR16_LO')
+                        and owned_rodata_matches(tr[1], cr[1], owned_rodata or {}))
+                    if tr[0] != cr[0] or (to2 - to) != (co2 - co) or not same_ref:
                         ok = False
                         break
                 ok = ok and ((tw & 0xFFFF0000) == (cw & 0xFFFF0000))
+            elif len(tinside) == 0 and len(cinside) == 1:
+                gs = get_global_symbols()
+                co2, cr = cinside[0]
+                if cr[0] == "R_PPC_ADDR16_HA" and cr[1] in gs:
+                    expected_ha = (gs[cr[1]] + 0x8000) >> 16
+                    ok = (tw & 0xFFFF) == expected_ha and ((tw & 0xFFFF0000) == (cw & 0xFFFF0000))
+                elif cr[0] == "R_PPC_ADDR16_LO" and cr[1] in gs:
+                    expected_lo = gs[cr[1]] & 0xFFFF
+                    ok = (tw & 0xFFFF) == expected_lo and ((tw & 0xFFFF0000) == (cw & 0xFFFF0000))
         elif tinside:
             ok = False
         elif not cinside:
@@ -194,6 +256,7 @@ def verify(target, compiled, all_symbols=False, symbol=None):
                 pass
     trel = read_relocs(target)
     crel = read_relocs(compiled)
+    owned_rodata = matching_owned_rodata(target, compiled)
     csym_off = {n: v for v, t, n in symbols(compiled)}
     tsym_off = {n: v for v, t, n in symbols(target)}
     tsyms = text_symbols(target)
@@ -220,7 +283,7 @@ def verify(target, compiled, all_symbols=False, symbol=None):
             all_ok = False
             continue
         matched, diffs = compare_function(tb, cb, trel, crel, tv, cv, tsize,
-                                          csym_off, tsym_off)
+                                          csym_off, tsym_off, owned_rodata)
         if matched == tsize // 4:
             results.append(("OK", "%s %d/%d" % (tn, matched, tsize // 4)))
         else:

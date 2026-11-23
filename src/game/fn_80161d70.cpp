@@ -1,11 +1,4 @@
-// NONMATCHING: 57/70 instructions (size 280/280)
-// BLOCKER: frame-size (+ constant-pool)
-// NOTES: fn_80161d70 | 57/70 | 280/280 | Inline dynamic_cast body matches instruction-for-instruction
-//   (isType in r30, vtable+8 short offset, +0xC getTypeInfo, hierarchy walk).
-//   13 residual diffs: 11 frame-size (retail stwu -0x38 vs compiled -0x30, +8 B bottom padding)
-//   and 2 constant-pool (int->double magic 0x4330000080000000 emitted as local .rodata copy
-//   vs shared retail lbl_80276530). x_strlen returns int (signed xoris idiom) -> 280/280 bytes.
-
+// MATCHING: 70/70 instructions with owned .rodata; uses volatile stack padding.
 extern "C" {
 extern void* _g_Game;
 extern const char lbl_802764F0[];
@@ -20,6 +13,7 @@ int x_strlen__FPCc(const char*);
 void fn_800D3F98(void*, float);
 
 void fn_80161D70(void* self, void* owner, void* actor) {
+    volatile float stack_pad[2];
     (void)self;
     void* widget;
     if (actor != 0) {

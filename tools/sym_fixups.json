@@ -1,4 +1,18 @@
 {
+ "fn_801ad038.o": [
+  [
+   "list_size_safe",
+   "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
+  ],
+  [
+   "NSC_safe",
+   "CBlendedCamera::NormalizedScreenCoordinates"
+  ],
+  [
+   "Info_safe",
+   "Info__70CActorInfoList<6CActor,Q223CMiniGameCameraBehavior17ActorToFollowInfo>FRCQ35x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>8iterator"
+  ]
+ ],
  "player_invuln_timer.o": [
   [
    "CWallClimber_Position_safe",
@@ -191,6 +205,108 @@
   [
    "x_printf",
    "x_printf__FPCce"
+  ]
+ ],
+ "fn_80189190.o": [
+  [
+   "OrientPlayerOnCliff",
+   "CPlayerObject::OrientPlayerOnCliff"
+  ]
+ ],
+ "cgamematerial_apply2.o": [
+  [
+   "apply2_safe",
+   "CGameMaterial::Apply2"
+  ],
+  [
+   "addnoise_safe",
+   "CPlayerObject::AddNoise"
+  ]
+ ],
+ "player_falling_noise.o": [
+  [
+   "addnoise_safe",
+   "CPlayerObject::AddNoise"
+  ]
+ ],
+ "fn_80195cac.o": [
+  [
+   "safe_list_empty",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ]
+ ],
+ "fn_80197574.o": [
+  [
+   "safe_list_empty",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ]
+ ],
+ "cand_fn_80197574.o": [
+  [
+   "safe_list_empty",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ]
+ ],
+ "fn_801b37b8.o": [
+  [
+   "CCreature_SetMode_safe",
+   "CCreature::SetMode"
+  ]
+ ],
+ "cand_fn_801b37b8.o": [
+  [
+   "CCreature_SetMode_safe",
+   "CCreature::SetMode"
+  ]
+ ],
+ "game/fn_80197574.o": [
+  [
+   "safe_list_empty",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ]
+ ],
+ "bosses_csumo_801b3f54.o": [
+  [
+   "EnterTauntMode__Q26Bosses5CSumo",
+   "Bosses::CSumo::EnterTauntMode"
+  ]
+ ],
+ "cplayerobject_orientplayeroncliff.o": [
+  [
+   "OrientPlayerOnCliff__13CPlayerObject",
+   "CPlayerObject::OrientPlayerOnCliff"
+  ],
+  [
+   "FaceNormal__12CWallClimber",
+   "CWallClimber::FaceNormal"
+  ]
+ ],
+ "fn_8016c50c.o": [
+  [
+   "SetAnimationMultiplier__6CActorfi",
+   "CActor::SetAnimationMultiplier"
+  ]
+ ],
+ "actor_damaged.o": [
+  [
+   "IsDamagedByKind__C6CActori",
+   "fn_800D6BA4"
+  ]
+ ],
+ "fn_8019ec60.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "fn_801ad12c.o": [
+  [
+   "Info_safe",
+   "Info__70CActorInfoList<6CActor,Q223CMiniGameCameraBehavior17ActorToFollowInfo>FRCQ35x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>8iterator"
+  ],
+  [
+   "list_size_safe",
+   "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
   ]
  ]
 }

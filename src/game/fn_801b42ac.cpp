@@ -1,21 +1,25 @@
-// NONMATCHING: 112/116 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ## fn_801b42ac (0x801B42AC, 29 insns / 116 bytes)
+// Vexx (GJXP51) - fn_801b42ac
+// Address: 0x801B42AC - 0x801B4320 (size 0x74)
+// NONMATCHING: 25/29 instructions (112/116 bytes)
+// BLOCKER: codegen/scheduling. All 29 instructions are present and match
+// semantically; the residual is the Haifa priority decision in block 0
+// (see can8D73.TMP.sched). GCC hoists `lfs f31,lbl_80281EE0` ahead of
+// `addi r3,self+0x61c`, `addi r4,r1,0x8`, `fadds` and `stfs field[2]`.
+// Retail issues `lfs f31` only after `stfs field[2]`, at 0x44 vs 0x34.
 
 extern "C" {
 extern const float lbl_80281EE0;
-
 float x_frand__Fff(float min, float max);
-float *max__H1Zf_5x_stdRCX01T1_RCX01(const float *a, const float *b);
+const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
-void fn_801B42AC(void *self) {
-    char *p = (char *)self;
-    float *field = (float *)(p + 1556);
-    float value = field[0] + x_frand__Fff(-field[1], field[1]);
-    const float zero = lbl_80281EE0;
-
-    field[2] = value;
-    field[2] = *max__H1Zf_5x_stdRCX01T1_RCX01(&zero, &field[2]);
-    *(float *)(p + 1568) = zero;
+void fn_801B42AC(char *self) {
+    float *field = (float *)(self + 0x614);
+    float tmp[3];
+    float rand_val = x_frand__Fff(-field[1], field[1]);
+    field[2] = field[0] + rand_val;
+    float zero = lbl_80281EE0;
+    tmp[0] = zero;
+    field[2] = max__H1Zf_5x_stdRCX01T1_RCX01(field[2], tmp[0]);
+    field[3] = zero;
 }
 }

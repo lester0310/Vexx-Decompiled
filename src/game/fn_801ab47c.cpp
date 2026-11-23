@@ -1,6 +1,6 @@
-// NONMATCHING: 60/62 instructions (+8 bytes)
-// BLOCKER: register-matrix
-// NOTES: fn_801ab47c | BLOCKED | 60/62 | 248 | `mr r3,r31` placed before `cmpwi r30,0`; retail places it between `cmpwi
+// Vexx (GJXP51) - Span Area 2: fn_801ab47c
+// Address: 0x801AB47C - 0x801AB574 (size 0xF8)
+// Symbol: fn_801AB47C (fn_801AB47C)
 
 extern "C" {
 extern char lbl_802A7A0C[];
@@ -45,9 +45,10 @@ int fn_801AB47C(void* thisPtr) {
                     isType = 1;
                 }
             }
-            valid = actor;
-            if (isType == 0) {
+            if (!isType) {
                 valid = 0;
+            } else {
+                valid = actor;
             }
         } else {
             valid = 0;

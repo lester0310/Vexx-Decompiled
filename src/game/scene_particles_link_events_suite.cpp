@@ -53,9 +53,20 @@ public:
     void Update();
 };
 
+// In-progress layouts inferred from retail offsets.
+struct FragmentList { void* allocator; void** begin; void** end; void** capacity; };
+struct FragmentHierarchyNode { char pad0[0x20]; FragmentHierarchyNode* next; char pad24[0x60]; FragmentHierarchyNode* firstChild; int unknown; int childCount; FragmentHierarchyNode* GetFirstChild() const { FragmentHierarchyNode* res = 0; if (childCount != 0) res = firstChild; return res; } };
+extern "C" void fn_80052670(void*);
+extern "C" void fn_800D26A0(void*);
+
 extern "C" {
 // 0x80052C50 (88 bytes): fn_80052C50
-void fn_80052C50() {
+void fn_80052C50(FragmentList* self) {
+    void** it = self->begin;
+    while (it != self->end) {
+        if (*it != 0) fn_80052670(*it);
+        ++it;
+    }
 }
 }
 
@@ -79,7 +90,10 @@ void FindNumberByNickName__15CLevelFragmentsCFPCc() {
 
 extern "C" {
 // 0x80052E34 (92 bytes): fn_80052E34
-void fn_80052E34() {
+void fn_80052E34(FragmentHierarchyNode* node) {
+    fn_800D26A0(node);
+    node = node->GetFirstChild();
+    if (node != 0) do { fn_80052E34(node); node = node->next; } while (node != 0);
 }
 }
 
@@ -135,7 +149,10 @@ void SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars() 
 
 extern "C" {
 // 0x80053A0C (44 bytes): fn_80053A0C
-void fn_80053A0C() {
+void* fn_80053A0C(void** self, void* level) {
+    self[0] = level; self[6] = 0; self[2] = 0; self[3] = 0;
+    self[4] = 0; self[5] = 0; self[7] = 0; self[1] = 0;
+    return self;
 }
 }
 

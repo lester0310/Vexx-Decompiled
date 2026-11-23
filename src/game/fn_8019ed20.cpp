@@ -11,7 +11,9 @@ extern "C" {
 int fn_80196720(Obj*);
 int fn_8019ED20(void* dummy, Obj* obj) {
     int ret = 0;
-    if (fn_80196720(obj)) {
+    int c = fn_80196720(obj);
+    Sub* s2 = (Sub*)c;
+    if (c) {
         ret = 1;
     } else {
         Sub* s = obj->sub;
@@ -19,14 +21,16 @@ int fn_8019ED20(void* dummy, Obj* obj) {
         int v2;
         int v3;
         int b = (s == 0);
-        Sub* s2 = s;
+        s2 = s;
         if (!b) v = s2->val;
         if (v == 0x66) goto yes;
         v2 = 0;
         if (!b) v2 = s2->val;
         if (v2 == 0x67) goto yes;
         v3 = 0;
+        s2 = (Sub*)v2;
         if (!b) v3 = s->val;
+        s2 = (Sub*)v;
         if (v3 == 0x68) {
         yes:
             ret = 1;

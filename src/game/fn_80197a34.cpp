@@ -1,27 +1,23 @@
-// NONMATCHING: 128/124 instructions (-16 bytes)
-// BLOCKER: codegen
-// NOTES: ## fn_80197a34 — BLOCKED
-
 extern "C" {
 extern const float lbl_8027CEF4;
 
-void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
-void SetRotations__6CActorFRC7radian3(void*, const float*);
+void BuildAngles__15CSchizoRotationFRC10quaternion(void*, const void*);
+void SetRotations__6CActorFRC7radian3(void*, const void*);
 
-void fn_80197A34(void* actor) {
-    char* p = static_cast<char*>(actor);
-    float angles[3];
-    if (*reinterpret_cast<int*>(p + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(angles, p + 0xF8);
+struct Vec3 { int x, y, z; };
+
+void fn_80197A34(char* self) {
+    Vec3 q;
+    if (*(int*)(self + 0xf4) != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&q, self + 0xf8);
     } else {
-        int* dst = reinterpret_cast<int*>(angles);
-        const int* src = reinterpret_cast<const int*>(p + 0x108);
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
+        const Vec3* p = (const Vec3*)(self + 0x108);
+        q.x = *(int*)(self + 0x108);
+        q.y = p->y;
+        q.z = p->z;
     }
-    angles[0] = lbl_8027CEF4;
-    angles[2] = lbl_8027CEF4;
-    SetRotations__6CActorFRC7radian3(actor, angles);
+    ((float*)&q)[0] = lbl_8027CEF4;
+    ((float*)&q)[2] = lbl_8027CEF4;
+    SetRotations__6CActorFRC7radian3(self, &q);
 }
 }

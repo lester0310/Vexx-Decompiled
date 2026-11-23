@@ -1,6 +1,5 @@
-// NONMATCHING: 71/73 instructions (+8 bytes)
-// BLOCKER: codegen
-// NOTES: fn_801b128c | FAIL fn_801B128C 71/73, first@0060 | 0 | 4
+// MATCHING: 73/73 instructions (100%)
+// Symbol: fn_801B128C
 
 extern "C" {
 int __cl__Ct8safe_ptr1Z6CActor(void*);
@@ -46,10 +45,11 @@ extern "C" void fn_801B128C(char* self, int arg)
 
     if (state == 24 || state == 5) {
         float* v = reinterpret_cast<float*>(self + 1508);
-        float t = v[3];
-        float c1 = lbl_802819C0;
-        if (t < c1)
-            t = fn_801D3288(v, t);
+        float t;
+        if (v[3] < lbl_802819C0)
+            t = fn_801D3288(v, v[3]);
+        else
+            t = v[3];
         if (t < lbl_802819C4) {
             if (state == 5) {
                 *reinterpret_cast<float*>(self + 796) =

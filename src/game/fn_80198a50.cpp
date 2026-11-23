@@ -1,7 +1,3 @@
-// NONMATCHING: 136/140 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: fn_80198a50 | FAIL size 136/140 bytes (34/35 insns) | class 4 / 3 — constant address held in `r29` (extra save
-
 struct Vec3 {
     int x, y, z;
 };
@@ -9,6 +5,7 @@ struct Vec3 {
 extern "C" {
 extern Vec3 lbl_8031E410;
 extern float lbl_802A7A28;
+extern float lbl_8027CF74;
 
 void fn_80198A50(char* self) {
     *(int*)(self + 0xFBC) = 0;
@@ -23,6 +20,6 @@ void fn_80198A50(char* self) {
     Func fn = *(Func*)(vtbl + 0x14);
     fn(obj + offset, lbl_802A7A28);
 
-    *(float*)(self + 0x894) = lbl_802A7A28;
+    *(float*)(self + 0x894) = lbl_8027CF74;
 }
 }

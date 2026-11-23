@@ -54,15 +54,18 @@ void CNormalYabu1::Begin() {
     int count = 0;
     fn_801B5D88(this);
     CActorTree* tree = *(CActorTree**)((char*)m_level + 0xAC);
+    safe_ptr* p = &m_628;
     for (CActorTree::CIterator it(tree); it.HasMore(); fn_802256C0(&it)) {
         if (x_strcmp__FPCcT0(*(char**)((char*)it.m_node + 0x74), lbl_802A7C70) == 0) {
             count++;
-            m_628.link(it.m_node);
-            m_628.operator->();
-            SetActive__6CActorFi(it.m_node, 0);
-        } else if (x_strcmp__FPCcT0(*(char**)((char*)it.m_node + 0x74), lbl_802A7C6C) == 0) {
+            p->link(it.m_node);
+            p->operator->();
+            goto deactivate;
+        }
+        if (x_strcmp__FPCcT0(*(char**)((char*)it.m_node + 0x74), lbl_802A7C6C) == 0) {
             count++;
             m_61c.link(it.m_node);
+        deactivate:
             SetActive__6CActorFi(it.m_node, 0);
         } else if (x_strcmp__FPCcT0(*(char**)((char*)it.m_node + 0x74), lbl_802A7C74) == 0) {
             count++;

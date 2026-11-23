@@ -7,16 +7,11 @@ extern const float lbl_80281A34;
 int fn_801B1A48(char* self, float value);
 }
 
-#define CALL_VIRTUAL(self, arg) \
-    do { \
-        int a_ = (arg); \
-        char* table_ = *reinterpret_cast<char**>((self) + 0x260); \
-        short offset_ = *reinterpret_cast<short*>(table_ + 0x260); \
-        void (*fn_)(char*, int) = *reinterpret_cast<void (**)(char*, int)>(table_ + 0x264); \
-        fn_((self) + offset_, a_); \
-    } while (0)
 
-#define VIRTUAL_INT(self, arg) \
+    #define CALL_VIRTUAL(self, arg) \
+        (*reinterpret_cast<void (**)(char*, int)>(*reinterpret_cast<char**>((self) + 0x260) + 0x264))( \
+            (self) + *reinterpret_cast<short*>(*reinterpret_cast<char**>((self) + 0x260) + 0x260), arg)
+    #define VIRTUAL_INT(self, arg) \
     (*reinterpret_cast<int (**)(char*, int)>(*reinterpret_cast<char**>((self) + 0x260) + 0x264))( \
         (self) + *reinterpret_cast<short*>(*reinterpret_cast<char**>((self) + 0x260) + 0x260), arg)
 

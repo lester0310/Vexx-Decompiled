@@ -1,18 +1,41 @@
-// The handler has a 64-byte action-definition array and a parallel 16-byte
-// state array. Their broader types and ownership have not yet been recovered.
-extern "C" float fn_80251A60(const void* handler, int action)
+// Vexx (GJXP51) - Player action value lookup (0x80251A60)
+// Action definition and state array lookup handler
+
+extern "C" {
+extern const float lbl_8027CFBC;
+
+struct ActionDef {
+    char pad[0x3C];
+    int action;
+};
+
+struct ActionState {
+    char pad[0x0C];
+    float value;
+};
+
+struct ActionHandler {
+    void* v0;
+    ActionDef* defs;
+    int count;
+    void* vC;
+    void* v10;
+    void* v14;
+    ActionState* states;
+};
+
+float fn_80251A60(const ActionHandler* handler, int action)
 {
-    const char* p = static_cast<const char*>(handler);
-    int count = *reinterpret_cast<const int*>(p + 8);
-    if (count <= 0) return 0.0f;
-    const char* definitions = *reinterpret_cast<const char* const*>(p + 4);
-    for (int i = 0; i < count; ++i)
+    int idx = -1;
+    int i = 0;
+    while (idx < 0 && i < handler->count)
     {
-        if (*reinterpret_cast<const int*>(definitions + i * 0x40 + 0x3C) == action)
-        {
-            const char* states = *reinterpret_cast<const char* const*>(p + 0x18);
-            return *reinterpret_cast<const float*>(states + i * 0x10 + 0x0C);
-        }
+        if (handler->defs[i].action == action)
+            idx = i;
+        i++;
     }
-    return 0.0f;
+    if (idx < 0) return lbl_8027CFBC;
+    ActionState* s = &handler->states[idx];
+    return s->value;
+}
 }

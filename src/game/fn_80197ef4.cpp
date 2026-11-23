@@ -1,11 +1,22 @@
-// Vexx (GJXP51) - Span Area 1: fn_80197ef4
-// Address: 0x80197EF4 - 0x80197F6C (size 0x78)
-// Symbol: fn_80197EF4 (fn_80197EF4)
-
-
-
 extern "C" {
-void fn_80197EF4() {
-    // Subsystem routine
+extern const float lbl_8027CF0C;
+
+int FollowBehavior__13CJinxedCameraCFv(void*);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+
+void fn_80197EF4(char* self, float dt) {
+    if (!(*(float*)(self + 0xD8C) > lbl_8027CF0C)) {
+        return;
+    }
+    float rem = *(float*)(self + 0xD8C) - dt;
+    *(float*)(self + 0xD8C) = rem;
+    if (!(rem <= lbl_8027CF0C)) {
+        return;
+    }
+    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) != 0) {
+        return;
+    }
+    link__t8safe_ptr1Z6CActorP6CActor(self + 0xD90, 0);
+    *(unsigned int*)(self + 0x44) &= ~2;
 }
 }

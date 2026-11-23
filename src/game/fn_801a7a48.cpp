@@ -2,33 +2,26 @@
 // Address: 0x801A7A48 - 0x801A7AD4 (size 0x8C)
 // Symbol: fn_801A7A48 (fn_801A7A48)
 
-
-
 extern "C" {
 extern void *_m_pParticle__23CParticleFormulaHandler;
-extern const float lbl_802801D4;
-extern const float lbl_802801D8;
 
 void UpdateEffectiveTime__9CParticleFv(void *particle);
 
 float fn_801A7A48(void) {
-    float firstTime;
     float stack_pad[4];
-    char *firstParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
+    (void)stack_pad;
 
-    if (*(float *)(firstParticle + 0x108) < lbl_802801D4)
-        UpdateEffectiveTime__9CParticleFv(firstParticle);
+    char *p = (char *)_m_pParticle__23CParticleFormulaHandler;
+    if (*(float *)(p + 0x108) < 0.0f)
+        UpdateEffectiveTime__9CParticleFv(p);
 
-    char *secondParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
-    firstTime = *(float *)(firstParticle + 0x108);
+    char *p2 = (char *)_m_pParticle__23CParticleFormulaHandler;
+    float t1 = *(float *)(p + 0x108);
+    if (*(float *)(p2 + 0x108) < 0.0f)
+        UpdateEffectiveTime__9CParticleFv(p2);
 
-    if (*(float *)(secondParticle + 0x108) < lbl_802801D4) {
-        UpdateEffectiveTime__9CParticleFv(secondParticle);
-    }
-    float secondTime = *(float *)(secondParticle + 0x108);
-
-    float product = firstTime * secondTime;
-    float doubledProduct = product + product;
-    return lbl_802801D8 - doubledProduct;
+    float t2 = *(float *)(p2 + 0x108);
+    float product = t1 * t2;
+    return 1.75f - (product + product);
 }
 }

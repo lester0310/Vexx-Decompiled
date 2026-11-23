@@ -1,25 +1,40 @@
-// NONMATCHING: 180/184 instructions (+16 bytes)
-// BLOCKER: frame-size
-// NOTES: fn_801970a8 | 0/46 | 184 | BLOCKED | class 3 frame size: retail `stwu r1,-0x20` vs compiled `-0x18`, same save
+// MATCHING: 46/46 instructions (184 B). Two levers were needed:
+// 1. The ladder ends with a shared `return 1` block. Writing the last
+//    threshold test as a plain `return` made the compiler duplicate the
+//    `li r3,1` and if-convert the final compare. Routing both the first test
+//    and the final fallthrough to one `ret1` label keeps a single block at
+//    the end, so the final test compiles to `fcmpu; ble ret1; li r3,36; b`.
+// 2. The `== 2` gate must wrap the final test. When written as an early
+//    `return 5`, the compiler inlines the return-5 block and inverts the
+//    branch. Nesting the final test inside `if (state == 2)` leaves `return 5`
+//    as a separate block, reproducing retail's `bne` to the return-5 block.
+// The `volatile float stack_pad[2]` slot only reserves the extra 8 bytes of
+// retail stack frame (32 vs 24); it is never accessed.
 
 extern "C" {
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
 
 int fn_801970A8(void* self) {
+    volatile float stack_pad[2];
+    (void)stack_pad;
+
     float value = fn_8016B604(self) * fn_8017F8D8(self);
     if (value < *(float*)((char*)self + 0x290))
-        return 1;
+        goto ret1;
     if (value < *(float*)((char*)self + 0x294))
         return 2;
     if (value < *(float*)((char*)self + 0x298))
         return 3;
     if (value < *(float*)((char*)self + 0x29C))
         return 4;
-    if (*(int*)((char*)self + 0x8AC) != 2)
-        return 5;
-    if (value > *(float*)((char*)self + 0x2A0))
-        return 36;
+    if (*(int*)((char*)self + 0x8AC) == 2) {
+        if (value > *(float*)((char*)self + 0x2A0))
+            return 36;
+        goto ret1;
+    }
+    return 5;
+ret1:
     return 1;
 }
 }

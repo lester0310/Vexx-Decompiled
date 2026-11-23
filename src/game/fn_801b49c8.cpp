@@ -11,11 +11,16 @@ int fn_801B49C8(void* thisPtr, void* arg2, int arg3) {
         void* val = lbl_802A7C20;
         *(int*)(player + 0xA5C) = 0x7FFFFFFF;
 
+        struct VMethod1 {
+            short delta;
+            short dummy;
+            void (*fn)(void*, int, void*, void*);
+        };
         char* vtable = *(char**)(p + 0x260);
-        typedef void (*VFunc1)(void*, int, void*, void*);
-        VFunc1 vfunc1 = *(VFunc1*)(vtable + 0x6C);
-        short offset1 = *(short*)(vtable + 0x68);
-        vfunc1(p + offset1, 6, thisPtr, val);
+        VMethod1* m1 = (VMethod1*)(vtable + 0x68);
+        short offset1 = m1->delta;
+        char* target1 = p + offset1;
+        m1->fn(target1, 6, p, val);
 
         vtable = *(char**)(p + 0x260);
         typedef void (*VFunc2)(void*);

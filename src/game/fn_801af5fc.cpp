@@ -1,11 +1,52 @@
-// Vexx (GJXP51) - Span Area 1: fn_801af5fc
-// Address: 0x801AF5FC - 0x801AF708 (size 0x10C)
-// Symbol: fn_801AF5FC (fn_801AF5FC)
-
-
+struct vector3 {
+    float x;
+    float y;
+    float z;
+    vector3() {}
+};
 
 extern "C" {
-void fn_801AF5FC() {
-    // Subsystem routine
+extern const float lbl_802831A4;
+extern const float lbl_80281578;
+
+int fn_801CC82C(float);
+float fn_800EB5F4(void*, void*);
+
+void fn_801AF5FC(char* self) {
+    if (fn_801CC82C(lbl_802831A4) != 0) {
+        char* other = *(char**)(self + 1412);
+        vector3* pos_self = (vector3*)(self + 72);
+        vector3* pos_other = (vector3*)(other + 72);
+        vector3 diff;
+        float dy = pos_self->y - pos_other->y;
+        float dx = pos_self->x - pos_other->x;
+        float dz = pos_self->z - pos_other->z;
+        diff.x = dx;
+        diff.y = dy;
+        diff.z = dz;
+        float dist_sq = dz * dz + (dx * dx + dy * dy);
+        float r = fn_800EB5F4(other, pos_self);
+        float denom = r * r + dist_sq;
+        float ratio = dist_sq / denom;
+        typedef void (*Fn)(void*, int);
+        volatile int pad;
+        if (ratio > lbl_80281578) {
+            *(int*)(self + 1440) = 1;
+            char* vtable = *(char**)(self + 608);
+            short off = *(short*)(vtable + 608);
+            Fn fn = *(Fn*)(vtable + 612);
+            fn(self + off, 0);
+
+            vtable = *(char**)(self + 608);
+            off = *(short*)(vtable + 608);
+            fn = *(Fn*)(vtable + 612);
+            fn(self + off, 20);
+        } else {
+            char* vtable = *(char**)(self + 608);
+            short off = *(short*)(vtable + 608);
+            Fn fn = *(Fn*)(vtable + 612);
+            fn(self + off, 5);
+        }
+    }
 }
 }

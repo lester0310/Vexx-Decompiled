@@ -1,3 +1,10 @@
+// MATCHED: 72/72 instructions (288 bytes)
+// NOTES: the null-test pointer copy needs a distinct pseudo born after the
+// loaded pointer and the first temporary, then an invalidation before the
+// second guarded load and a late touch: `q = 0; q = p; ... q = node2;
+// load via p; q = node1;`. Declaring `p11` before `p`/`node1` or dropping the
+// invalidation/touch coalesces the copy and drops the retail `mr r11,r9`.
+
 extern "C" {
 void fn_800D6328(void* player, int action);
 void fn_800D62F0(void* player, int action);
@@ -18,17 +25,20 @@ void fn_80184B88(void* player) {
     }
 
     void* p = *(void**)((char*)player + 0x144);
-    void* p11 = p;
     void* node1 = 0;
+    void* p11 = 0;
+    p11 = p;
     bool isNull = (p == 0);
     if (!isNull) {
         node1 = *(void**)((char*)p11 + 0xC);
     }
     if (node1 != 0) {
         void* node2 = 0;
+        p11 = node2;
         if (!isNull) {
             node2 = *(void**)((char*)p + 0xC);
         }
+        p11 = node1;
         int flag1 = 1;
         if ((*(int*)((char*)node2 + 0xC) & 8) == 0) {
             flag1 = 0;

@@ -1,11 +1,32 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a0114
-// Address: 0x801A0114 - 0x801A01B0 (size 0x9C)
-// Symbol: fn_801A0114 (fn_801A0114)
-
-
+#include "game/view.hpp"
 
 extern "C" {
-void fn_801A0114() {
-    // Subsystem routine
+extern const float lbl_8027DBF4;
+int ContainsPoint__7CRegionCFRC7vector3(void*, const vector3*);
+
+int fn_801A0114(char* self, char* other) {
+    const vector3* pos = (const vector3*)(other + 0x48);
+    if (pos->Y > lbl_8027DBF4) {
+        int hasFlag;
+        if ((*(int*)(other + 0x34) & 0x200) == 0) {
+            hasFlag = 0;
+        } else {
+            hasFlag = 1;
+        }
+        if (!hasFlag) {
+            return 0;
+        }
+        if (ContainsPoint__7CRegionCFRC7vector3(*(void**)(self + 0x354), pos)) {
+            void* r2 = *(void**)(self + 0x3c8);
+            if (r2 != 0) {
+                if (!ContainsPoint__7CRegionCFRC7vector3(r2, pos)) {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        }
+    }
+    return 1;
 }
 }

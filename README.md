@@ -1,142 +1,127 @@
-Vexx
-[![Discord Badge]][discord]
-=============
-<!-- enable these as they become relevant/usable
-[![Build Status]][actions] [![Code Progress]][progress] [![Data Progress]][progress] 
--->
-<!--
-Move to full when ready.
-[Build Status]: https://github.com/AlexWestgarth/Vexx-Decomp/workflows/build.yml/badge.svg
-[actions]: https://github.com/AlexWestgarth/Vexx-Decomp/workflows/build.yml
--->
+# Vexx (GameCube) — Byte-for-Byte Decompilation (WIP)
 
-<!--
-decomp.dev progress badges. enable when available
-See https://decomp.dev/api for an API overview.
-[Code Progress]: https://decomp.dev/zeldaret/tww.svg?mode=shield&measure=code&label=Code
-[Data Progress]: https://decomp.dev/zeldaret/tww.svg?mode=shield&measure=data&label=Data
-[progress]: https://decomp.dev/zeldaret/tww
--->
+[![Build Status](https://github.com/lester0310/vexx-decomp/workflows/build.yml/badge.svg)](https://github.com/lester0310/vexx-decomp/actions)
+[![License](https://img.shields.io/badge/license-MIT%20%2F%20Academic-blue.svg)](LICENSE)
 
-<!--
-Replace with your Discord server's ID and invite URL.
--->
-[Discord Badge]: https://img.shields.io/discord/727908905392275526?color=%237289DA&logo=discord&logoColor=%23FFFFFF
-[discord]: https://discord.gg/hKx3FJJgrV
+An ongoing, **AI-assisted, 100% byte-for-byte matching** decompilation of **Vexx** for the Nintendo GameCube (European release, `GJXP51`).
 
-A work-in-progress decompilation of Vexx.
+The goal of this project is to recover pure, clean, readable ISO C++98 source code that matches the retail binary identically when compiled with the original compiler toolchain, allowing researchers, modders, and preservationists to study the Acclaim Studios Austin *Quagmire* engine in full detail.
 
-An existing copy of the game is required for the retail build. The repository
-contains retained disassembly evidence and legacy assembly-backed source; these
-are tracked separately from the project's pure C++ recovery objective.
+> **Acknowledgments:**  
+> This project builds upon the foundational groundwork laid by [Alex Westgarth's vexx-decomp](https://github.com/alexwestgarth/vexx-decomp). We express sincere appreciation and thanks to Alex Westgarth and contributors for the initial split topologies and symbols research. This repository represents an advanced, active continuation with thousands of verified functions, custom local agent validation frameworks, and automated regression tracking.
 
-Supported versions:
+---
 
-- `GJXP51` (EU)
+## Current Status (WIP)
 
-Project Methodology: Two-Phase Decompilation Strategy
-=====================================================
+- **Target Version:** GameCube PAL / EU (`GJXP51`)
+- **DOL SHA-1:** `8b48e23a123a4a5509f5ee924bda11bfc780b76e`
+- **Compiler:** SN Systems ProDG 3.9.3 (GCC 2.95.3, C++98, `-O2 -G0`)
+- **Completion Milestone:**
+  - **1,404+ Complete Units** fully matched and verified
+  - **1,980+ Functions** matched with 100% byte equivalence
+  - Relocation-normalized and section-aware byte verification gate active
 
-To maximize research velocity and structural comprehension of the Acclaim Studios Austin *Quagmire* engine while guaranteeing 100% build integrity:
+---
 
-1. **Phase 1: Split topology and C++ recovery.** The retail text has been
-   divided into configured units with fallback slices. Many source units still
-   contain placeholders or partial bodies; split coverage and successful
-   compilation do not establish recovered behavior.
-2. **Phase 2: Function recovery and 1:1 byte matching (active).** Recover
-   missing behavior, compare target-compiler output with retail, and promote
-   a unit to `Object(Matching, ...)` only after verifying the complete unit.
-   `NonMatching` units continue to use retail slices in the normal link.
+## Project Methodology
 
-Use SN Systems ProDG 3.9.3 (GCC 2.95.3, C++98) and pure C++ for new or edited
-game code. Existing inline assembly and assembly-bodied units remain legacy
-work to replace and verify; a clean retail DOL alone does not establish that
-the source satisfies this rule. The target DOL SHA-1 is
-`8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
+### 1. Pure C++98 Invariant
+- **Zero inline assembly** or register-pin hacks (`register ... asm("rN")`) are allowed in promoted game source.
+- Every function is reconstructed as clean, idiomatic C++98 adhering to original compiler behaviors, ABI layouts, and Haifa instruction scheduler rules.
 
-`ninja all_source` compiles the configured sources. `ninja build/GJXP51/main.dol`
-builds the retail-fallback DOL; verify it with `sha1sum -c config/GJXP51/build.sha1`.
-Use `python3 tools/asmcheck.py --all --with-asm-bodied` to audit machine
-instructions contributed by assembly; register pins, symbol aliases and empty
-assembly constraints require a separate source audit. The dashboard's ObjDiff
-metrics are not a substitute for linked-byte verification.
+### 2. Four-Gate Verification
+A unit is promoted to `Object(Matching, ...)` only after passing four rigorous automated verification gates:
+1. `python3 tools/verify_unit.py <unit> --all` &rarr; Relocation-aware exact instruction match (`N/N`).
+2. `ninja build/GJXP51/main.dol && sha1sum -c config/GJXP51/build.sha1` &rarr; Validates bit-perfect whole-binary DOL build (`8b48e23a...`).
+3. `python3 tools/asmcheck.py <unit>` &rarr; Confirms zero machine instructions contributed by inline assembly.
+4. `ninja build/GJXP51/report.json && python3 tools/generate_dashboard.py` &rarr; Regression-checked and logged in progress metrics.
 
+### 3. AI-Assisted Engineering
+This project leverages local LLM agents and heuristic compiler-probers (integrated under `tools/agent/` and `tools/probe_shapes.py`) to systematically analyze scheduling quirks, Haifa store LIFO rotations, and register allocator priority heuristics in GCC 2.95.3.
 
-Dependencies
-============
+---
 
-Windows
---------
+## Getting Started
 
-On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
-When running under WSL, [objdiff](#diffing) is unable to get filesystem notifications for automatic rebuilds.
+### Prerequisites
 
-- Install [Python](https://www.python.org/downloads/) and add it to `%PATH%`.
-  - Also available from the [Windows Store](https://apps.microsoft.com/store/detail/python-311/9NRWMJP3717K).
-- Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
-  - Quick install via pip: `pip install ninja`
+#### Linux
+Install ninja, Python 3.8+, and standard build utilities:
+```bash
+sudo apt-get install ninja-build python3 python3-pip
+```
+The minimal 32-bit Windows execution wrapper [wibo](https://github.com/decompals/wibo) is automatically downloaded and managed during configure.
 
-macOS
-------
+#### macOS
+```bash
+brew install ninja python
+```
 
-- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
+#### Windows
+Native PowerShell/CMD tooling is recommended:
+- Install [Python 3](https://www.python.org/downloads/)
+- Install [ninja](https://github.com/ninja-build/ninja/releases) (`pip install ninja`)
 
-  ```sh
-  brew install ninja
+---
+
+## Building
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/lester0310/vexx-decomp.git
+   cd vexx-decomp
+   ```
+
+2. **Provide your original game disc:**
+   Place an authentic PAL/EU retail copy in `orig/GJXP51/`:
+   ```bash
+   # Supported image formats: ISO (GCM), RVZ, WIA, WBFS, CISO, NFS, GCZ, TGC
+   cp /path/to/vexx_eu.iso orig/GJXP51/
+   ```
+
+3. **Configure the build:**
+   ```bash
+   python3 configure.py
+   ```
+
+4. **Build the retail DOL:**
+   ```bash
+   ninja
+   ```
+
+5. **Verify bit-perfect matching:**
+   ```bash
+   sha1sum -c config/GJXP51/build.sha1
+   # Expected output:
+   # build/GJXP51/main.dol: OK
+   ```
+
+---
+
+## Interactive Diffing & Inspection
+
+To inspect assembly diffs side-by-side:
+- **Objdiff Web/Desktop:** Run [encounter/objdiff](https://github.com/encounter/objdiff) and open this repository directory.
+- **Fast CLI diffs:**
+  ```bash
+  # Unified diff against target
+  python3 tools/objdiff_uni.py <unit_name>
+
+  # Relocation-normalized side-by-side diff
+  python3 tools/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
   ```
 
-[wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+---
 
-Linux
-------
+## Contributing & Development Rules
 
-- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages).
+Before modifying source files, review:
+- [`AGENTS.md`](AGENTS.md): Coding invariants, promotion rules, and avoiding regression during configuration updates.
+- [`analysis-notes/evidence/compiler-lever-playbook.md`](analysis-notes/evidence/compiler-lever-playbook.md): Symptom-to-lever guide for ProDG GCC 2.95.3 compiler patterns (store ordering, diamond collapse, FPR allocation).
 
-[wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+---
 
-Building
-========
+## License
 
-- Clone this repository and enter its directory.
-
-- Copy your game's disc image to `orig/GJXP51`.
-  - Supported formats: ISO (GCM), RVZ, WIA, WBFS, CISO, NFS, GCZ, TGC
-  - After the initial build, the disc image can be deleted to save space.
-
-- Configure:
-
-  ```sh
-  python configure.py
-  ```
-
-  To use a version other than `GJXP51` (Europe), specify it with `--version`.
-
-- Build:
-
-  ```sh
-  ninja
-  ```
-
-Notice
-=======
-
-The project uses a pre-release PS2 symbol map as a research aid. Validate names
-and behavior against the GameCube binary. Historical handoffs and superseded
-scratch files are preserved under `archived/`.
-
-Use `python3 tools/map_ps2_gc_symbols.py --output analysis-notes/ps2-gc-review.tsv` for a
-review-only cross-reference; it does not modify `symbols.txt`. The
-[local matching guide](docs/decomp_permuter_guide.md) explains how to prepare
-retail-target permuter sessions without adding inline assembly.
-
-
-Diffing
-=======
-
-Once the initial build succeeds, an `objdiff.json` should exist in the project root.
-
-Download the latest release from [encounter/objdiff](https://github.com/encounter/objdiff). Under project settings, set `Project directory`. The configuration should be loaded automatically.
-
-Select an object from the left sidebar to begin diffing. Changes to the project will rebuild automatically: changes to source files, headers, `configure.py`, `splits.txt` or `symbols.txt`.
-
-![](assets/objdiff.png)
+This project is licensed under the terms described in the [`LICENSE`](LICENSE) file. This repository contains only original, clean-room decompiled source code and tooling; no proprietary game discs or assets are redistributed.

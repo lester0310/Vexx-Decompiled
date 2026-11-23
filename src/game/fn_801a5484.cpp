@@ -1,7 +1,3 @@
-// NONMATCHING: 42/44 instructions (+8 bytes)
-// BLOCKER: constant-pool
-// NOTES: ## fn_801a5484 — BLOCKED (class 2)
-
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
 extern const float lbl_8027FD10;

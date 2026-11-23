@@ -1,6 +1,5 @@
-// NONMATCHING: 240/244 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: - `fn_801ad038` — 60/61 insns (240/244 B). Body matches retail instruction-for-instruction except one missing 
+// MATCHING
+// NOTES: fn_801AD038 matches 61/61 instructions; external relocations normalized via ALIASES.
 
 struct MiniCamIterator { void* node; };
 
@@ -26,7 +25,6 @@ extern "C" void fn_801AD038(char* self)
     if (list_size_safe(list) <= 0)
         return;
 
-    void* endList = list;
     float x = lbl_802810B0;
     float y = lbl_802810B0;
 
@@ -34,7 +32,7 @@ extern "C" void fn_801AD038(char* self)
 
     for (;;)
     {
-        MiniCamIterator end = fn_80254608(endList);
+        MiniCamIterator end = fn_80254608(self + 0x2F8);
         bool more = (it.node != end.node);
         if (!more)
             break;

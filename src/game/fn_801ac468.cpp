@@ -1,11 +1,21 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ac468
-// Address: 0x801AC468 - 0x801AC4D0 (size 0x68)
-// Symbol: fn_801AC468 (fn_801AC468)
-
-
-
 extern "C" {
-void fn_801AC468() {
-    // Subsystem routine
+extern const float lbl_80280FE4;
+extern const float lbl_80280FE8;
+extern const float lbl_80280FEC;
+
+void fn_801175B0(void*, float, float, float);
+
+struct Target {
+    // 
+};
+
+void fn_801AC468(char* self) {
+    *(int*)(self + 0x7bc) = 1;
+    fn_801175B0(self + 0x7c0, lbl_80280FE4, lbl_80280FE8, lbl_80280FEC);
+    char* vtbl = *(char**)(self + 0x260);
+    short off = *(short*)(vtbl + 0x330);
+    typedef void (*VFunc)(void*);
+    VFunc fn = *(VFunc*)(vtbl + 0x334);
+    fn(self + off);
 }
 }

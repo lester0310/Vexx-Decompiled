@@ -1,6 +1,15 @@
-// NONMATCHING: 196/200 instructions (+16 bytes)
-// BLOCKER: frame-size
-// NOTES: fn_80194424 | 49/50 body identical | 196/200 | BLOCKED
+// MATCHING: 50/50 instructions (200 B). The length is computed through
+// `pv = &v.x`: taking the address of the local vector makes the compiler
+// reload all three components from the stack after `v.y = c`, matching
+// retail's `lfs 8(r1)` / `lfs 4(r9)` / `lfs 8(r9)` sequence and the
+// y*y-first multiply order. The volatile 8-byte pad only reserves the
+// extra stack slot (retail frame 48 vs 40); it is never accessed.
+
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
 
 extern "C" {
 float x_sqrt__Ff(float);
@@ -9,13 +18,9 @@ void AddPhysics__6CActorFv(void* self);
 extern float m_ZeroVector__6CActor[3];
 extern const float lbl_8027CD2C;
 extern const float lbl_8027CD30;
-}
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
+void fn_80194424(char* self);
+}
 
 void fn_80194424(char* self) {
     Vector3* src;
@@ -26,11 +31,14 @@ void fn_80194424(char* self) {
     }
 
     Vector3 v = *src;
+    volatile float pad[2];
+    (void)pad;
 
     float c = lbl_8027CD2C;
     v.y = c;
 
-    float len = x_sqrt__Ff(v.x * v.x + v.y * v.y + v.z * v.z);
+    float* pv = &v.x;
+    float len = x_sqrt__Ff(pv[0] * pv[0] + pv[1] * pv[1] + pv[2] * pv[2]);
     *(float*)(self + 0xD84) = len;
 
     if (*(void**)(self + 0x114) == 0) {

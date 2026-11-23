@@ -2,10 +2,35 @@
 // Address: 0x80197B68 - 0x80197C18 (size 0xB0)
 // Symbol: fn_80197B68 (fn_80197B68)
 
-
+struct vector3 {
+    float X, Y, Z;
+    vector3& operator+=(const vector3& V) {
+        X += V.X;
+        Y += V.Y;
+        Z += V.Z;
+        return *this;
+    }
+};
 
 extern "C" {
-void fn_80197B68() {
-    // Subsystem routine
+vector3 fn_80197B68(char* player) {
+    vector3 result = *(vector3*)(player + 2160);
+    vector3* pos = (vector3*)(player + 72);
+    void* phys = *(void**)(player + 324);
+
+    result += *pos;
+
+    int type;
+    if (phys != 0) {
+        type = *(int*)phys;
+    } else {
+        type = 0;
+    }
+    if (type == 27) {
+        result.Y = pos->Y;
+    } else {
+        result.Y = *(float*)(player + 2180);
+    }
+    return result;
 }
 }

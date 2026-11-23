@@ -1,21 +1,19 @@
-// NONMATCHING: 57/61 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ### fn_8018f564 — BLOCKED (57/61, 244 B = 244 B)
-
-#include "actor_list.hpp"
+// Vexx (GJXP51) - Span Area 1: fn_8018f564
+// Address: 0x8018F564 - 0x8018F658 (size 0xF4)
+// Symbol: fn_8018F564
+// MATCHING: 61/61 instructions (0xF4 bytes)
 
 extern "C" {
 extern const float lbl_8027C4E4;
 extern const float lbl_8027C4E8;
 extern const float lbl_8027C4EC;
 
+int safe_list_empty(const void* list);
 void fn_80081A08(void*, int, float, float, int);
 
 void fn_8018F564(char* self, int unused, int mode)
 {
-    typedef x_std::list<safe_ptr<CActor>, x_std::allocator<safe_ptr<CActor> > > ActorList;
-    ActorList* list = (ActorList*)(self + 2756);
-    if (list->empty() == 1)
+    if (safe_list_empty(self + 2756) == 1)
         return;
 
     switch (mode)

@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a68c0
-// Address: 0x801A68C0 - 0x801A6924 (size 0x64)
-// Symbol: fn_801A68C0 (fn_801A68C0)
-
-
-
 extern "C" {
-void fn_801A68C0() {
-    // Subsystem routine
+int x_rand__Fv(void);
+
+float fn_801A68C0(void) {
+    return (float)x_rand__Fv() * 4.6566129e-10f * 14.0f - 7.0f;
+}
+
+float fn_801A6924(void) {
+    return 10.0f;
 }
 }

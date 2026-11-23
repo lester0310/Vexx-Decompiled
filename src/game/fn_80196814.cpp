@@ -1,12 +1,9 @@
-// NONMATCHING: 42/46 instructions (+16 bytes)
-// BLOCKER: constant-pool
-// NOTES: `fn_80196814` | 46 | 42/46 words: identical code but `begin` in `r4` vs `r9` and length in `r9` vs `r11`; allo
 
 extern "C" {
 extern const float lbl_8027CE24;
 
 int fn_80251790(void*, int);
-void fn_802519C4(void*);
+void* fn_802519C4(void*, void*);
 void fn_801978E4(void*, unsigned int);
 
 struct CVector { int unk; char* begin; char* end; };
@@ -34,7 +31,7 @@ void fn_80196814(void* actor)
             if (((unsigned int)(vector->end - vector->begin) >> 3) != 0 &&
                 *reinterpret_cast<int*>(vector->begin) == 7)
             {
-                fn_802519C4(vector);
+                fn_802519C4(vector, vector->begin);
             }
             selector = 3;
         }

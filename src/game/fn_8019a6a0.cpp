@@ -1,7 +1,3 @@
-// NONMATCHING: 56/60 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ### fn_8019a6a0 — BLOCKED (56/60, 240 B = 240 B)
-
 extern "C" {
 extern const float lbl_8027D4E8;
 extern const float lbl_8027D4EC;
@@ -36,10 +32,11 @@ int fn_8019A6A0(char* self, Vector3* position)
         Vector3* dest = (Vector3*)(self + 648);
         dest->x = x;
         dest->y = lbl_8027D4E8;
+        const float* threshold = &lbl_8027D4EC;
         dest->z = z;
 
         float len2 = dest->x * dest->x + dest->y + dest->z * dest->z;
-        bool normalize = len2 >= lbl_8027D4EC;
+        bool normalize = len2 >= *threshold;
         if (normalize)
         {
             float inv = x_1oversqrt__Ff(len2);

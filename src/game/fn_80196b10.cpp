@@ -12,19 +12,23 @@ int fn_801782D8(void*);
 
 int fn_80196B10(void* self) {
     int ret = 0;
-    if (fn_801782D8(self) != 0) {
+    int c = fn_801782D8(self);
+    Sub* s2 = (Sub*)c;
+    if (c != 0) {
         ret = 1;
     } else {
         Sub* s = *(Sub**)((char*)self + 0x144);
         int v = 0;
         int b = (s == 0);
-        Sub* s2 = s;
+        s2 = s;
         if (!b) v = s2->val;
         if (v == 0x3F) {
             ret = 1;
         } else {
             int v2 = 0;
+            s2 = (Sub*)v2;
             if (!b) v2 = s->val;
+            s2 = (Sub*)v;
             if (v2 == 0x40) {
                 ret = 1;
             }

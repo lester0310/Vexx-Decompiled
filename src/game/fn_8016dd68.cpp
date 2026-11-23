@@ -1,11 +1,53 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016dd68
-// Address: 0x8016DD68 - 0x8016DE90 (size 0x128)
-// Symbol: fn_8016DD68 (fn_8016DD68)
-
-
+struct Vector3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_8016DD68() {
-    // Subsystem routine
+extern Vector3 m_ZeroVector__6CActor;
+void fn_800D5944(void*, int);
+int fn_80197030(void*);
+void fn_801979FC(void*);
+void fn_8016B124(void*, int, float);
+void fn_80178534(void*);
+
+void fn_8016DD68(void* self, float f1) {
+    char* p = (char*)self;
+    volatile int dummy[2];
+
+    float f13 = *(float*)(p + 644);
+    float f0 = *(float*)(p + 788);
+
+    if (f13 >= f0) {
+        Vector3* v = *(Vector3**)(p + 276);
+        Vector3* vec = (v != 0) ? (Vector3*)((char*)v + 28) : &m_ZeroVector__6CActor;
+        if (vec->y < *(float*)(p + 812)) {
+            int state = *(int*)(p + 2620);
+            if (state == 0 || state == 86) {
+                *(int*)(p + 2620) = 110;
+                fn_800D5944(self, 110);
+            }
+        }
+    }
+
+    if (*(int*)(p + 2620) == 110) {
+        Vector3* v = *(Vector3**)(p + 276);
+        Vector3* vec = (v != 0) ? (Vector3*)((char*)v + 28) : &m_ZeroVector__6CActor;
+        if (vec->y > *(float*)(p + 812)) {
+            *(int*)(p + 2620) = 30;
+            fn_800D5944(self, 30);
+        }
+    }
+
+    if (fn_80197030(self)) {
+        fn_801979FC(self);
+    }
+
+    if (*(int*)(p + 2668) & 1) {
+        fn_8016B124(self, 0, f1);
+    }
+
+    if (*(unsigned char*)(p + 105) & 32) {
+        fn_80178534(self);
+    }
 }
 }

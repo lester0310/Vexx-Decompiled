@@ -1,24 +1,32 @@
-// NONMATCHING: 136/140 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: fn_80196dec | FAIL size 136/140 bytes (34/35 insns) | class 4 — `f1`/`f2` swap and store order in delta update
+// MATCHING: 35/35 instructions (140 B). Exact match.
+// Lever:
+// 1. Vector local alias preservation via pointer binding `vector3* d = &delta; *d = *(vector3*)(other + 0x48);`
+// 2. Modifying fields through pointer `d->...` prevents GCC's early tree/RTL optimization from
+//    collapsing stack offset addresses into virtual_stack_vars_rtx. This maintains alias dependency
+//    between store `*(d)` and `delta.x`, preventing premature Haifa scheduler hoisting of loads,
+//    flushing CSE memory equivalence on store through r9, and reproducing retail's `lfs f1, 8(r1)` reload.
 
-struct Vec3 {
-    float x, y, z;
+struct vector3 {
+    float x;
+    float y;
+    float z;
 };
 
 extern "C" {
-extern float lbl_8027CEA0;
+extern const float lbl_8027CEA0;
 float x_atan2__Fff(float, float);
 float x_ModAngle__Ff(float);
 
 float fn_80196DEC(char* self, char* other) {
-    Vec3 delta = *(Vec3*)(other + 0x48);
-    Vec3* base = (Vec3*)(self + 0x48);
+    vector3 delta;
+    vector3* d = &delta;
+    *d = *(vector3*)(other + 0x48);
+    vector3* base = (vector3*)(self + 0x48);
 
-    delta.x -= base->x;
-    delta.y -= base->y;
-    delta.z -= base->z;
+    d->x -= base->x;
+    d->y -= base->y;
+    d->z -= base->z;
 
-    return x_ModAngle__Ff(x_atan2__Fff(delta.x, delta.z) + lbl_8027CEA0);
+    return x_ModAngle__Ff(x_atan2__Fff(d->x, d->z) + lbl_8027CEA0);
 }
 }

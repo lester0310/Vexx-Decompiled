@@ -1,6 +1,6 @@
-// NONMATCHING: 264/268 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: `fn_8017283c`, `fn_801ad12c`, `player_claw_damage`, `fn_80199674`.
+// MATCHING: 67/67 instructions (268 B). The body is void, but the retail ABI
+// keeps `self` in r3 across the stores; declaring the function as returning
+// `char*` and returning `self` reproduces the retail register allocation.
 
 extern "C" {
 extern const float lbl_8027D010;
@@ -21,7 +21,7 @@ extern const float lbl_8027D048;
 extern const float lbl_8027D04C;
 extern const float lbl_8027D050;
 
-void fn_80199674(char* self) {
+char* fn_80199674(char* self) {
     *(float*)(self + 0x00) = lbl_8027D010;
     *(float*)(self + 0x04) = lbl_8027D014;
     *(float*)(self + 0x08) = lbl_8027D018;
@@ -46,5 +46,6 @@ void fn_80199674(char* self) {
     *(float*)(self + 0x54) = lbl_8027D04C;
     *(float*)(self + 0x58) = lbl_8027D050;
     *(float*)(self + 0x5C) = lbl_8027D04C;
+    return self;
 }
 }

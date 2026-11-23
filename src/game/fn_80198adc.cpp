@@ -2,10 +2,29 @@
 // Address: 0x80198ADC - 0x80198B50 (size 0x74)
 // Symbol: fn_80198ADC (fn_80198ADC)
 
-
-
 extern "C" {
-void fn_80198ADC() {
-    // Subsystem routine
+void AddPhysics__6CActorFv(void*);
+extern const float lbl_8027CF78;
+
+struct vector3 {
+    float x, y, z;
+};
+
+void fn_80198ADC(char* self) {
+    *(int*)(self + 0xFBC) = 1;
+    if (*(void**)(self + 0x114) == 0) {
+        AddPhysics__6CActorFv(self);
+    }
+    char* phys = *(char**)(self + 0x114);
+    float zero = lbl_8027CF78;
+    vector3* svel = (vector3*)(self + 0x11C);
+    vector3* pvel = (vector3*)(phys + 0x1C);
+    pvel->z = zero;
+    pvel->y = zero;
+    pvel->x = zero;
+    svel->z = zero;
+    svel->y = zero;
+    svel->x = zero;
+    *(int*)(self + 0xA64) = 2;
 }
 }

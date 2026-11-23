@@ -2,10 +2,22 @@
 // Address: 0x801A97E0 - 0x801A9850 (size 0x70)
 // Symbol: fn_801A97E0 (fn_801A97E0)
 
-
-
 extern "C" {
-void fn_801A97E0() {
-    // Subsystem routine
+extern void* _m_pParticle__23CParticleFormulaHandler;
+extern const float lbl_80280530;
+void UpdateEffectiveTime__9CParticleFv(void*);
+
+float fn_801A97E0() {
+    char stack_pad[6];
+    (void)stack_pad;
+    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
+    char* r = *(char**)(p + 0x44);
+    float f31 = *(float*)(r + 0x7c);
+    if (*(float*)(p + 0x108) < lbl_80280530) {
+        UpdateEffectiveTime__9CParticleFv(p);
+    }
+    char* q = (char*)_m_pParticle__23CParticleFormulaHandler;
+    char* s = *(char**)(q + 0x44);
+    return (f31 - *(float*)(p + 0x108)) / *(float*)(s + 0x7c);
 }
 }
