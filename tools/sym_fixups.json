@@ -314,5 +314,11 @@
    "fn_80197478",
    "CPlayerObject::EndAttack"
   ]
+ ],
+ "player_jump_transitions.o": [
+  [
+   "fn_80193DE4",
+   "CPlayerObject::JumpExit"
+  ]
  ]
 }
