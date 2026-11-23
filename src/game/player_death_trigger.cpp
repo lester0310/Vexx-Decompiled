@@ -1,6 +1,4 @@
-// NONMATCHING: 212/208 instructions (-16 bytes)
-// BLOCKER: codegen
-// NOTES: ### player_death_trigger (fn_80188234) — body 52 insns, compiled 53
+// NONMATCHING: 47/52 instructions; direction/radius register setup differs.
 
 extern "C" {
 extern const float lbl_8027C2B0;
@@ -32,16 +30,17 @@ extern "C" bool fn_80188234(char* player, float f) {
     if (a < lbl_8027C2B8)
         a = -a;
 
-    Vec3 direction;
-    direction.x = lbl_8027C2B8;
+    Vec3 direction; Vec3* dir=&direction;
+    dir->x = lbl_8027C2B8;
     direction.y = lbl_8027C2B4 - a;
-    direction.z = lbl_8027C2B8;
+    dir->z = lbl_8027C2B8;
 
     void* level = *(void**)(player + 88);
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             level, col, player, 3, &origin, &direction, lbl_8027C2B0)
         && col->blocking)
-        return fn_80199054(player, col) != 0;
+        // Retail normalizes a zero result with subfic/adde.
+        return fn_80199054(player, col) == 0;
 
     return false;
 }

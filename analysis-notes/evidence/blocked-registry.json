@@ -125,7 +125,7 @@
     "total": 252,
     "class": "codegen",
     "worktree": "vexx-w15-b",
-    "notes": "## fn_80189790"
+    "notes": "## fn_80189790; reviewed 2026-11-23, no exact candidate. See other-five-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_801a3bbc",
@@ -181,7 +181,7 @@
     "total": 216,
     "class": "codegen",
     "worktree": "vexx-w13-e",
-    "notes": "Units: fn_8015ecd8, fn_801715cc, fn_8019b570, fn_801a34c4, fn_801a359c, fn_801b05a0."
+    "notes": "Units: fn_8015ecd8, fn_801715cc, fn_8019b570, fn_801a34c4, fn_801a359c, fn_801b05a0.; reviewed 2026-11-23, no exact candidate. See other-five-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_8019af9c",
@@ -193,11 +193,11 @@
   },
   {
     "unit": "player_death_trigger",
-    "matched": 212,
-    "total": 208,
-    "class": "codegen",
-    "worktree": "vexx-w13-f",
-    "notes": "### player_death_trigger (fn_80188234) \u2014 body 52 insns, compiled 53"
+    "matched": 47,
+    "total": 52,
+    "class": "instruction-scheduling",
+    "worktree": "main",
+    "notes": "2026-11-23: corrected helper result to ==0 per retail subfic/adde; production 208 bytes, strict 47/52. Remaining direction/radius address setup. See other-five-promotions-2026-11-23.md."
   },
   {
     "unit": "useunderwaterswimcam_13cjinxedcamerafi",
@@ -222,14 +222,6 @@
     "class": "frame-size",
     "worktree": "vexx-w12-e",
     "notes": "## fn_8015a830 \u2014 BLOCKED (closed class 3)"
-  },
-  {
-    "unit": "fn_80197160",
-    "matched": 188,
-    "total": 184,
-    "class": "register-matrix",
-    "worktree": "vexx-w12-c",
-    "notes": "fn_80197160 | 0/46 | 184 | BLOCKED | class 4 register matrix: retail saves `r29..r31` (`stmw r29,0x1c`), compi"
   },
   {
     "unit": "fn_801671cc",
@@ -502,14 +494,6 @@
     "class": "register-matrix",
     "worktree": "r17a-4",
     "notes": "block placement; branch offsets +0x80/+0x74/+0xb8"
-  },
-  {
-    "unit": "fn_8019ba54",
-    "matched": 41,
-    "total": 44,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "fn_8019ba54 | 41/44 (164/176 B) | retail materialises !(lenSq < lbl) as fcmpu cr7 / cror / mfcr / clrlwi / cmpwi / beq; source !(<) folds to direct fcmpu+bge; forms A-L failed (K/L 45)."
   },
   {
     "unit": "fn_801ade40",
