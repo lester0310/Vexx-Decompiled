@@ -418,7 +418,7 @@ config.libs = [
             Object(Matching, "game/hud_timer_digits.cpp"),
             Object(Matching, "game/hud_icon_render.cpp"),
             Object(NonMatching, "game/player_actor_query.cpp"),
-            Object(NonMatching, "game/player_target_search.cpp"),
+            Object(Matching, "game/player_target_search.cpp"),
             Object(Matching, "game/player_vtable_dispatch.cpp"),
             Object(NonMatching, "game/player_cliff_detection.cpp"),
             Object(Matching, "game/player_region_exit.cpp"),
