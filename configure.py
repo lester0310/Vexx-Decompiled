@@ -1757,7 +1757,7 @@ config.libs = [
         Object(NonMatching, "game/fn_801abaa0.cpp"),
         Object(NonMatching, "game/fn_801abc10.cpp"),
         Object(Matching, "game/handleportalcrossed_13cjinxedcamerafp7cportalp6cactor.cpp"),
-        Object(NonMatching, "game/useunderwaterswimcam_13cjinxedcamerafi.cpp"),
+        Object(Matching, "game/useunderwaterswimcam_13cjinxedcamerafi.cpp"),
         Object(Matching, "game/fn_801abf44.cpp"),
         Object(Matching, "game/fn_801ac044.cpp"),
         Object(Matching, "game/fn_801ac0c8.cpp"),

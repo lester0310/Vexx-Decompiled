@@ -1,8 +1,6 @@
-// NONMATCHING: 208/212 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ### useunderwaterswimcam_13cjinxedcamerafi — 52/53 (compiled 208 vs retail 212)
-
-#include "game/follow_camera.hpp"
+struct vector3 {
+    float x, y, z;
+};
 
 extern "C" {
 extern const float lbl_80280F90;
@@ -13,34 +11,37 @@ extern const float lbl_80280FA0;
 extern const float lbl_80280FA4;
 
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* self);
-}
+void MaintainVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFRC7vector3fff(void*, const vector3&, float, float, float);
+void MaintainLookatVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFRC7vector3(void*, const vector3&);
+void HaltMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(void*);
+void HaltMaintainingLookatRelativeVector__25CFreeFollowCameraBehaviorFv(void*);
 
-extern "C" void UseUnderwaterSwimCam__13CJinxedCameraFi(char* self, int flag) {
+void UseUnderwaterSwimCam__13CJinxedCameraFi(char* self, int flag) {
     char* focus = self + 0x7A4;
 
     if (__opP6CActor__Ct8safe_ptr1Z6CActor(focus) == 0)
         return;
 
     if (flag) {
-        vector3 v;
-        v.X = lbl_80280F90;
-        v.Y = lbl_80280F90;
-        v.Z = lbl_80280F94;
+        struct {
+            vector3 v;
+            int pad[2];
+        } local;
+        vector3* pV = &local.v;
+        local.v.x = lbl_80280F90;
+        pV->z = lbl_80280F94;
+        pV->y = lbl_80280F90;
+        MaintainVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFRC7vector3fff(
+            __opP6CActor__Ct8safe_ptr1Z6CActor(focus), *pV, lbl_80280F98, lbl_80280F9C, lbl_80280FA0);
 
-        ((CFreeFollowCameraBehavior*)__opP6CActor__Ct8safe_ptr1Z6CActor(focus))
-            ->MaintainVectorRelativeToFocusActor(v, lbl_80280F98,
-                                                 lbl_80280F9C, lbl_80280FA0);
-
-        v.X = lbl_80280F90;
-        v.Y = lbl_80280F90;
-        v.Z = lbl_80280FA4;
-
-        ((CFreeFollowCameraBehavior*)__opP6CActor__Ct8safe_ptr1Z6CActor(focus))
-            ->MaintainLookatVectorRelativeToFocusActor(v);
+        local.v.x = lbl_80280F90;
+        pV->y = lbl_80280F90;
+        pV->z = lbl_80280FA4;
+        MaintainLookatVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFRC7vector3(
+            __opP6CActor__Ct8safe_ptr1Z6CActor(focus), *pV);
     } else {
-        ((CFreeFollowCameraBehavior*)__opP6CActor__Ct8safe_ptr1Z6CActor(focus))
-            ->HaltMaintainingRelativeVector();
-        ((CFreeFollowCameraBehavior*)__opP6CActor__Ct8safe_ptr1Z6CActor(focus))
-            ->HaltMaintainingLookatRelativeVector();
+        HaltMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(__opP6CActor__Ct8safe_ptr1Z6CActor(focus));
+        HaltMaintainingLookatRelativeVector__25CFreeFollowCameraBehaviorFv(__opP6CActor__Ct8safe_ptr1Z6CActor(focus));
     }
+}
 }
