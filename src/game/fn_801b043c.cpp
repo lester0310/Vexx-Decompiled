@@ -1,11 +1,26 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b043c
-// Address: 0x801B043C - 0x801B04F4 (size 0xB8)
-// Symbol: fn_801B043C (fn_801B043C)
-
-
-
 extern "C" {
-void fn_801B043C() {
-    // Subsystem routine
+extern const float lbl_802815F0;
+void* Player__6CLevelCFi(void* level, int index);
+
+typedef void (*VFn)(void*, int);
+struct Entry { short delta; short pad; VFn fn; };
+
+void fn_801B043C(char* self) {
+    if (*(unsigned char*)(self + 0x6c) != 0) {
+        void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+        float* p512 = *(float**)((char*)player + 0x200);
+        int cond = (p512 == 0 || p512[1] <= lbl_802815F0);
+        if (cond) {
+            char* vtable = *(char**)(self + 0x260);
+            Entry* entry = (Entry*)(vtable + 0x260);
+            entry->fn(self + entry->delta, 1);
+        } else {
+            char* r9 = *(char**)(self + 0x588);
+            *(int*)(r9 + 0x59c) = 0;
+            char* vtable = *(char**)(self + 0x260);
+            Entry* entry = (Entry*)(vtable + 0x260);
+            entry->fn(self + entry->delta, 19);
+        }
+    }
 }
 }
