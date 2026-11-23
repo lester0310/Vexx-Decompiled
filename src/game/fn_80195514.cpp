@@ -1,11 +1,32 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195514
-// Address: 0x80195514 - 0x801955C8 (size 0xB4)
-// Symbol: fn_80195514 (fn_80195514)
-
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_80195514() {
-    // Subsystem routine
+extern const float lbl_802A7A3C;
+extern const float lbl_8027CDA0;
+
+void fn_80196F8C(void*, int, float, float);
+void AddPhysics__6CActorFv(void*);
+Vec3 BackwardInWorld__6CActorCFv(const void*);
+void fn_8019945C(void*, const Vec3&, int, float);
+
+void fn_80195514(char* p) {
+    float a = lbl_802A7A3C;
+    fn_80196F8C(p, 1, a, a);
+    if (*(void**)(p + 0x114) == 0)
+        AddPhysics__6CActorFv(p);
+    float* phys = (float*)(*(char**)(p + 0x114) + 0x1C);
+    float z = lbl_8027CDA0;
+    phys[2] = z;
+    phys[1] = z;
+    phys[0] = z;
+    Vec3 scaled;
+    Vec3 back = BackwardInWorld__6CActorCFv(p);
+    float factor = *(float*)(p + 0x448);
+    scaled.x = back.x * factor;
+    scaled.y = back.y * factor;
+    scaled.z = back.z * factor;
+    fn_8019945C(p, scaled, 1, *(float*)(p + 0x44C));
 }
 }
