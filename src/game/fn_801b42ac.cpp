@@ -17,7 +17,8 @@ void fn_801B42AC(char *self) {
     float tmp[3];
     float rand_val = x_frand__Fff(-field[1], field[1]);
     field[2] = field[0] + rand_val;
-    float zero = lbl_80281EE0;
+    const float* pZero = &lbl_80281EE0;
+    float zero = *pZero;
     tmp[0] = zero;
     field[2] = max__H1Zf_5x_stdRCX01T1_RCX01(field[2], tmp[0]);
     field[3] = zero;

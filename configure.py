@@ -1994,7 +1994,7 @@ config.libs = [
         Object(Matching, "game/fn_801b4240.cpp"),
         Object(Matching, "game/fn_801b4244.cpp"),
         Object(Matching, "game/fn_801b4264.cpp"),
-        Object(NonMatching, "game/fn_801b42ac.cpp"),
+        Object(Matching, "game/fn_801b42ac.cpp"),
         Object(Matching, "game/bosses_csumo_801b4320.cpp"),
         Object(Matching, "game/fn_801b43a8.cpp"),
         Object(Matching, "game/fn_801b4424.cpp"),
