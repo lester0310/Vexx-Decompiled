@@ -1,6 +1,3 @@
-// NONMATCHING: 78/80 instructions (+8 bytes)
-// BLOCKER: register-matrix
-// NOTES: switch on second call lowered differently
 
 // Vexx (GJXP51) - Span Area 1: fn_801b30c4
 // Address: 0x801B30C4 - 0x801B3204 (size 0x140)
@@ -13,7 +10,7 @@ extern void* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80043CC8(void*, int);
 
-static inline __attribute__((always_inline)) int GetHistoryState() {
+static inline int GetHistoryState() {
     char* game = (char*)_g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(
         *(void**)(game + 0xB0), lbl_80273BF4, 54);
@@ -22,12 +19,7 @@ static inline __attribute__((always_inline)) int GetHistoryState() {
 
 void fn_801B30C4(char* self) {
     int state = GetHistoryState();
-    if (state > 2) {
-        *(int*)(self + 0x5C0) = 99;
-        *(float*)(self + 0x59C) = *(float*)(self + 0x650);
-        *(float*)(self + 0x5AC) = *(float*)(self + 0x654);
-        *(float*)(self + 0x5BC) = *(float*)(self + 0x658);
-    } else {
+    if (state <= 2) {
         switch (GetHistoryState()) {
         case 0:
             *(float*)(self + 0x59C) = *(float*)(self + 0x590);
@@ -48,11 +40,13 @@ void fn_801B30C4(char* self) {
             *(int*)(self + 0x5C0) = 99;
             break;
         }
+switch(state) {case 0: *(int*)(self+0x5C0)=49; break; case 1: *(int*)(self+0x5C0)=99;break;}
     }
-    if (state == 0) {
-        *(int*)(self + 0x5C0) = 49;
-    } else if (state == 1) {
-        *(int*)(self + 0x5C0) = 99;
-    }
+    else {
+
+float x=*(float*)(self+0x650),y=*(float*)(self+0x654),z=*(float*)(self+0x658); *(float*)(self+0x59c)=x;*(float*)(self+0x5ac)=y;*(float*)(self+0x5bc)=z;*(int*)(self+0x5c0)=99;
+        }
+
 }
+
 }
