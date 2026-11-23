@@ -1,38 +1,32 @@
 #include "game/Q_Collision.hpp"
 
-class CCollisionPart
-{
-public:
-    void Initialize();
-    bool ContainsPoint(const vector3& pt) const;
-    bool TestIntersectionWithSphere(const vector3& pt, float radius) const;
+class CCollisionPart;
 
-    char pad[0x2C];
-    float m_Radius; // 0x2C
-    u8    m_Flag30; // 0x30
-    u8    m_Flag31; // 0x31
-    u8    pad32[2];
-    void* m_Vtable; // 0x34
-};
+extern "C" {
+extern const float lbl_8026E21C;
+extern const float lbl_8026E220;
 
-void CCollisionPart::Initialize()
-{
-    m_Radius = -1.0f;
-    m_Flag30 = 1;
-    m_Flag31 = 1;
+void Initialize__14CCollisionPartFv(char* self) {
+    self[0x30] = 1;
+    *(float*)(self + 0x2C) = lbl_8026E21C;
+    self[0x31] = 1;
 }
 
-extern "C" bool fn_801227C0(const CCollisionPart* self, const vector3* pt)
-{
-    (void)self;
-    (void)pt;
-    return true;
+bool fn_801227C0(const CCollisionPart* self, const vector3* pt) {
+    typedef float (*VFn)(const CCollisionPart*, const vector3*);
+    struct VTableEntry { short delta; short pad; VFn fn; };
+    char* vtbl = *(char**)((char*)self + 0x34);
+    VTableEntry* entry = (VTableEntry*)(vtbl + 0x28);
+    float dist = entry->fn((const CCollisionPart*)((char*)self + entry->delta), pt);
+    return dist <= lbl_8026E220;
 }
 
-extern "C" bool fn_8012280C(const CCollisionPart* self, const vector3* pt, float radius)
-{
-    (void)self;
-    (void)pt;
-    (void)radius;
-    return true;
+bool fn_8012280C(const CCollisionPart* self, const void* arg, float radius) {
+    typedef bool (*VFn)(const CCollisionPart*, void*, const void*);
+    struct VTableEntry { short delta; short pad; VFn fn; };
+    char stack_buf[12];
+    char* vtbl = *(char**)((char*)self + 0x34);
+    VTableEntry* entry = (VTableEntry*)(vtbl + 0x40);
+    return entry->fn((const CCollisionPart*)((char*)self + entry->delta), stack_buf, arg);
+}
 }
