@@ -1,7 +1,4 @@
-// NONMATCHING: 81/82 instructions (+4 bytes)
-// BLOCKER: frame-size
-// NOTES: stmw r30/64 vs stw r31/48; cror so,eq,lt bool idiom
-
+// MATCHING
 // Vexx (GJXP51) - Span Area 1: fn_80189048
 // Address: 0x80189048 - 0x80189190 (size 0x148)
 // Symbol: fn_80189048 (fn_80189048)
@@ -19,7 +16,7 @@ int fn_801892EC(void*);
 int fn_80188234(void*, float);
 void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
 
-static inline __attribute__((always_inline)) void CallUpdate(char* self, int mode) {
+static inline void CallUpdate(char* self, int mode) {
     char* table = *(char**)(self + 0x260);
     short offset = *(short*)(table + 0x260);
     void (*method)(void*, int) = *(void (**)(void*, int))(table + 0x264);
@@ -33,10 +30,11 @@ void fn_80189048(char* self, float dt) {
         float zero = lbl_8027C304;
         *(float*)(self + 0x894) = zero;
         if (fn_80179684(self) == 0) {
-            if (!(*(float*)(self + 0xFB4) <= zero)) {
-                *(float*)(self + 0xFB4) -= dt;
-            } else {
+            float val = *(float*)(self + 0xFB4);
+            if (val <= zero) {
                 fn_8017A820(self, 1);
+            } else {
+                *(float*)(self + 0xFB4) = val - dt;
             }
         }
     }
@@ -47,15 +45,18 @@ void fn_80189048(char* self, float dt) {
 
     if (fn_80188234(self, lbl_8027C304) != 0) {
         *(unsigned char*)(self + 0x32) |= 2;
+        float* pRot = (float*)(self + 0x108);
+        const float f31 = lbl_8027C308;
         if (*(int*)(self + 0xF4) != 0) {
             *(int*)(self + 0xF4) = 0;
-            float angles[3];
-            BuildAngles__15CSchizoRotationFRC10quaternion(angles, self + 0xF8);
-            *(float*)(self + 0x108) = angles[0];
-            *(float*)(self + 0x10C) = angles[1];
-            *(float*)(self + 0x110) = angles[2];
+            struct { int a, b, c; } angles;
+            volatile int pad[4];
+            BuildAngles__15CSchizoRotationFRC10quaternion((float*)&angles, self + 0xF8);
+            *(int*)pRot = angles.a;
+            *(int*)(pRot + 1) = angles.b;
+            *(int*)(pRot + 2) = angles.c;
         }
-        *(float*)(self + 0x10C) += lbl_8027C308;
+        pRot[1] += f31;
         CallUpdate(self, 1);
     }
 }
