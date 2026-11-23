@@ -1,5 +1,3 @@
-// MATCHING
-
 extern "C" {
 extern const float lbl_802820E8;
 extern const float lbl_802820EC;
@@ -39,13 +37,20 @@ void fn_801B60E4(void* self, void* a, int b, void* c) {
         VFunc vfunc = *(VFunc*)(vtable + 0x264);
         vfunc(s + offset, 9);
 
-        const float& ref31 = f31;
+        // Keep the two reference arguments in the retail temporary layout.
+        struct Frame {
+            float local, difference;
+            char reservation[4];
+        } frame;
+        float* ref31 = &frame.local;
+        *ref31 = f31;
         float* p1 = *(float**)(s + 0x200);
         float f13 = (p1 != 0) ? p1[1] : lbl_802820E8;
         float* p2 = *(float**)(s + 0x200);
         float f0 = (p2 != 0) ? p2[2] : lbl_802820E8;
-        float diff = f13 - f0;
-        fn_800CB864(s, 1, 1, max__H1Zf_5x_stdRCX01T1_RCX01(ref31, diff));
+        float& diff = frame.difference;
+        diff = f13 - f0;
+        fn_800CB864(s, 1, 1, max__H1Zf_5x_stdRCX01T1_RCX01(*ref31, diff));
     }
 
 exit:
