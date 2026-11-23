@@ -1,11 +1,42 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017fe1c
-// Address: 0x8017FE1C - 0x8017FF0C (size 0xF0)
-// Symbol: fn_8017FE1C (fn_8017FE1C)
 
+struct VecEntry {
+    int id;
+    float timer;
+};
 
+struct Vec8 {
+    void* allocator;
+    VecEntry* begin;
+    VecEntry* end;
+
+    inline unsigned int Size() const {
+        return (unsigned int)(end - begin);
+    }
+};
 
 extern "C" {
-void fn_8017FE1C() {
-    // Subsystem routine
+extern float lbl_802A7A18;
+void fn_802519C4(Vec8* vec, VecEntry* it);
+int fn_8017FF0C(void* self, int id);
+
+void fn_8017FE1C(char* self, float dt) {
+    volatile char pad[8];
+    Vec8* vec = (Vec8*)(self + 0xA4C);
+    unsigned int i = 0;
+    while (i < vec->Size()) {
+        vec->begin[i].timer += dt;
+        if (vec->begin[i].timer >= lbl_802A7A18) {
+            fn_802519C4(vec, &vec->begin[i]);
+        } else {
+            i++;
+        }
+    }
+
+    Vec8* vec2 = (Vec8*)(self + 0xA4C);
+    if (vec2->Size() != 0) {
+        if (fn_8017FF0C(self, vec2->begin[0].id) != 0) {
+            fn_802519C4(vec2, vec2->begin);
+        }
+    }
 }
 }
