@@ -9,10 +9,11 @@ struct FaceListState {
     char unknown24[0x40];
     int faceListBytes;
 };
+struct ZeroPair { int first, second; };
 struct FaceListInit {
-    volatile int first, second;
+    ZeroPair pair;
     char gap[8];
-    volatile int third;
+    int third;
     char tail[12];
 };
 struct FaceListBuffers { unsigned char small[8], large[8]; };
@@ -30,8 +31,9 @@ extern "C" void fn_8011E6D8(FaceListState* self, void* iff)
     FaceListInit init;
     int faceCount = self->faceCount;
     const bool smallIndices = faceCount <= 65535;
-    init.first = 0;
-    init.second = 0;
+    // Copy the two-word initializer as one aggregate.
+    ZeroPair zero = { 0, 0 };
+    init.pair = zero;
     init.third = 0;
     FaceListBuffers buffers;
     int bytes = chunkLength__3IffFv(iff);
