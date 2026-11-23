@@ -25,7 +25,13 @@ void fn_801A0998(void* self) {
     if (!item) return;
 
     unsigned short r0 = *(unsigned short*)(p26c + 6);
-    int start = (r0 == 0) ? 1 : r0;
+    int start;
+    if (r0 == 0) {
+        r0 = 1;
+        start = r0;
+    } else {
+        start = r0;
+    }
 
     int end;
     if (*(int*)(p + 0x274) == 0) {
