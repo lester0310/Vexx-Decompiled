@@ -1,11 +1,42 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b5b40
-// Address: 0x801B5B40 - 0x801B5C00 (size 0xC0)
-// Symbol: fn_801B5B40 (fn_801B5B40)
-
-
-
 extern "C" {
-void fn_801B5B40() {
-    // Subsystem routine
+extern const float lbl_80281F40;
+
+void fn_801CF960(void*);
+void* Player__6CLevelCFi(void* level, int index);
+void fn_801D3518(void*, void*);
+void AddPhysics__6CActorFv(void*);
+void SetMass__13CBasicPhysicsFf(void*, float);
+
+static inline bool HasPtr(const void* p) {
+    return p != 0;
+}
+
+static inline void SetMassHelper(char* p, float mass) {
+    if (*(void**)(p + 0x114) == 0)
+        AddPhysics__6CActorFv(p);
+    SetMass__13CBasicPhysicsFf(*(void**)(p + 0x114), mass);
+}
+
+void fn_801B5B40(char* self) {
+    volatile char pad[4];
+    char* mode = *(char**)(self + 0x144);
+    if (HasPtr(mode)) {
+        *(int*)(mode + 0x24) = 1;
+    }
+
+    char* target = self + 0x558;
+    fn_801CF960(self);
+    fn_801D3518(target, Player__6CLevelCFi(*(void**)(self + 0x58), 0));
+
+    char* phys = *(char**)(self + 0x114);
+    float oldMass;
+    if (phys != 0) {
+        oldMass = *(float*)(phys + 4);
+    } else {
+        oldMass = lbl_80281F40;
+    }
+    *(float*)(self + 0x58C) = oldMass;
+
+    SetMassHelper(self, lbl_80281F40);
 }
 }
