@@ -1,7 +1,56 @@
-// 0x8018338C: Check if player has clearance to activate portal
-extern "C" int fn_8018338C(void* player)
-{
-    char* p = static_cast<char*>(player);
-    void* portal = *reinterpret_cast<void**>(p + 0x8D0);
-    return portal != 0 && *reinterpret_cast<float*>(p + 0x8D4) <= 0.0f;
+extern "C" {
+extern const float lbl_8027C138;
+extern const float lbl_8027C13C;
+extern const float lbl_8027C140;
+
+int fn_80178218(void* self);
+const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
+
+static inline int IsSpecialMode(char* self) {
+    int ret = 0;
+    if (fn_80178218(self) != 0) {
+        ret = 1;
+    } else {
+        int* m = *(int**)(self + 0x144);
+        int either = 0;
+        int v1 = 0;
+        int isNull = (m == 0);
+        int* m2 = m;
+        if (!isNull)
+            v1 = *m2;
+        if (v1 == 63) {
+            either = 1;
+        } else {
+            int v2 = 0;
+            if (!isNull)
+                v2 = *m;
+            if (v2 == 64)
+                either = 1;
+        }
+        if (either != 0)
+            ret = 1;
+    }
+    return ret;
+}
+
+void fn_8018338C(char* self, float arg) {
+    if (IsSpecialMode(self) != 0) {
+        if (arg <= lbl_8027C138) {
+            *(float*)(self + 0x830) = lbl_8027C13C;
+        } else {
+            *(float*)(self + 0x830) = arg;
+        }
+        float tmp[3];
+        tmp[0] = lbl_8027C140;
+        float v = max__H1Zf_5x_stdRCX01T1_RCX01(*(float*)(self + 0x828), tmp[0]);
+        *(float*)(self + 0x828) = v;
+        float limit = *(float*)(self + 0x830);
+        if (v < limit) {
+            do {
+                v += v;
+            } while (v < limit);
+            *(float*)(self + 0x828) = v;
+        }
+    }
+}
 }
