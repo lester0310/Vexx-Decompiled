@@ -1,7 +1,3 @@
-// NONMATCHING: 184/188 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: ## fn_801671cc — BLOCKED (closed class 4)
-
 extern "C" {
 extern float lbl_80277064;
 void fn_80250810(void*, void*);
@@ -12,15 +8,24 @@ struct V3 {
     int c;
 };
 
+struct LocalObj {
+    int pad0;
+    int f4;
+    int f8;
+    char rest[24];
+    float f36;
+};
+
 void fn_801671CC(void* self, int a, void* b, int c, void* v1, void* v2) {
     char* s = (char*)self;
-    char local[40];
+    LocalObj local;
+    LocalObj* pLocal = &local;
+    local.pad0 = 0;
     float f = lbl_80277064;
-    *(volatile int*)(local + 8) = 0;
-    *(int*)(local + 4) = 0;
-    *(volatile int*)(local + 8) = -1;
-    *(float*)(local + 36) = f;
-    fn_80250810(self, local);
+    pLocal->f4 = 0;
+    pLocal->f8 = -1;
+    pLocal->f36 = f;
+    fn_80250810(self, pLocal);
 
     char* q = *(char**)(s + 8);
     *(int*)(q - 40) = a;
