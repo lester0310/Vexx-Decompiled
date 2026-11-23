@@ -408,7 +408,7 @@ config.libs = [
             Object(NonMatching, "game/astani_font_metrics.cpp"),
             Object(Matching, "game/astani_decode_char.cpp"),
             Object(Matching, "game/astani_text_factory.cpp"),
-            Object(NonMatching, "game/astani_text_ctor.cpp"),
+            Object(Matching, "game/astani_text_ctor.cpp"),
             Object(Matching, "game/astani_char_spacing.cpp"),
             Object(Matching, "game/astani_line_wrap.cpp"),
             Object(Matching, "game/astani_scroll_offset.cpp"),

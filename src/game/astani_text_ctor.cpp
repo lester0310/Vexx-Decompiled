@@ -1,9 +1,27 @@
-extern "C" void* x_memset__FPvii(void*, int, int);
+extern "C" {
+extern void* const _g_JinxedGame;
+extern void* m_EmptyData__Q25x_std6string;
+extern char lbl_802B24F0;
+extern char lbl_80274928[];
+extern char lbl_80273DF8[];
+extern char lbl_80273DDC[];
+extern const float lbl_802750B0;
 
-extern "C" void __ct__22CAstaniTranslatingTextFPc(void* self, const char* text)
-{
-    char* s = static_cast<char*>(self);
-    x_memset__FPvii(s, 0, 64);
-    *reinterpret_cast<const char**>(s + 4) = text;
-    *reinterpret_cast<float*>(s + 8) = 1.0f;
+void fn_800EFAD4(void*, const char*, int, int);
+void reserve__Q25x_std6stringFUi(void*, unsigned int);
+void* fn_80124654(void*, const char*);
+void* fn_800830D0(void*, const char*);
+
+void* __ct__22CAstaniTranslatingTextPCc(char* self, const char* arg1) {
+    fn_800EFAD4(self, arg1, 0, 0);
+    *(void**)(self + 0x340) = m_EmptyData__Q25x_std6string;
+    *(void**)(self + 0x260) = &lbl_802B24F0;
+    char* game = (char*)_g_JinxedGame;
+    reserve__Q25x_std6stringFUi(self + 0x340, 300);
+    *(void**)(self + 0x344) = fn_80124654(*(void**)(game + 0xA4), lbl_80274928);
+    *(void**)(self + 0x34C) = fn_800830D0(*(void**)(game + 0xC4), lbl_80273DF8);
+    *(void**)(self + 0x350) = fn_800830D0(*(void**)(game + 0xC4), lbl_80273DDC);
+    *(float*)(self + 0x348) = lbl_802750B0;
+    return self;
+}
 }
