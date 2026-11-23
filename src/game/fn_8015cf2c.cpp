@@ -1,11 +1,22 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015cf2c
-// Address: 0x8015CF2C - 0x8015CFAC (size 0x80)
-// Symbol: fn_8015CF2C (fn_8015CF2C)
-
-
-
 extern "C" {
-void fn_8015CF2C() {
-    // Subsystem routine
+extern char lbl_80274310;
+extern const float lbl_802754DC;
+extern const float lbl_802754E0;
+extern const float lbl_802754E4;
+extern char lbl_802B2F50;
+void fn_8015C578(void* self, void* arg);
+void fn_80130264(void* self, float a, float b);
+
+void* fn_8015CF2C(char* self) {
+    fn_8015C578(self, &lbl_80274310);
+    float a = lbl_802754DC;
+    float b = lbl_802754E0;
+    *(float*)(self + 0x5C) = a;
+    *(float*)(self + 0x60) = b;
+    *(void**)(self + 0x4C) = &lbl_802B2F50;
+    fn_80130264(self, a, b);
+    *(float*)(self + 0x54) = *(float*)(self + 0x5C);
+    *(float*)(self + 0x58) = lbl_802754E4;
+    return self;
 }
 }
