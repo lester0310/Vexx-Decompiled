@@ -397,7 +397,7 @@ config.libs = [
             Object(NonMatching, "game/player_suit_revert.cpp"),
             Object(Matching, "game/player_suit_fx.cpp"),
             Object(Matching, "game/player_jump_transitions.cpp"),
-            Object(NonMatching, "game/player_glide_landing.cpp"),
+            Object(Matching, "game/player_glide_landing.cpp"),
             Object(NonMatching, "game/player_glide_turning.cpp"),
             Object(NonMatching, "game/player_glide_velocity.cpp"),
             Object(NonMatching, "game/player_glide_movement.cpp"),
