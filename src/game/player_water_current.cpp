@@ -1,6 +1,3 @@
-// NONMATCHING: 416/412 instructions (-16 bytes)
-// BLOCKER: register-matrix
-// NOTES: player_water_current | BLOCKED | 104/103 | register matrix (constant caching in FPRs)
 
 #include "game/actor_internal.hpp"
 
@@ -25,6 +22,7 @@ struct WaterCurrent {
     float value2;
 };
 
+// Byte-offset field accesses preserve the retail alias dependencies.
 void fn_80178398(void* self, WaterCurrent* current, float amount)
 {
     char* p = static_cast<char*>(self); volatile char reservation[8];

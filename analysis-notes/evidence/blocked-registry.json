@@ -396,8 +396,8 @@
     "matched": 76,
     "total": 78,
     "class": "register-matrix",
-    "worktree": "r17a-2",
-    "notes": "retail keeps this+0x3880 in r30; ours addresses from r31"
+    "worktree": "main",
+    "notes": "Reviewed 2026-11-23: production strictly 304/312 bytes (historical 76/78 is an instruction count, not a strict match count). 133 isolated probes restore size/r30 but retain vector pointer/FPR allocation differences; no promotion. See big-five-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_8017a3e4",
