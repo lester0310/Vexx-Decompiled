@@ -308,5 +308,11 @@
    "list_size_safe",
    "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
   ]
+ ],
+ "player_attack_end.o": [
+  [
+   "fn_80197478",
+   "CPlayerObject::EndAttack"
+  ]
  ]
 }
