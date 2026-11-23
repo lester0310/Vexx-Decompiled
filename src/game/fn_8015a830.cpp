@@ -1,16 +1,13 @@
-// NONMATCHING: 196/192 instructions (-16 bytes)
-// BLOCKER: frame-size
-// NOTES: ## fn_8015a830 — BLOCKED (closed class 3)
-
 extern "C" {
 extern char lbl_802A79F0;
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
 
 void fn_8015A830(void* self, float arg) {
+    volatile int stack_pad[2];
     char* s = (char*)self;
     void* p = __opP6CActor__Ct8safe_ptr1Z6CActor(s + 616);
-    void* cast = 0;
+    void* cast;
 
     if (p != 0) {
         char* vt = *(char**)((char*)p + 608);
@@ -19,14 +16,15 @@ void fn_8015A830(void* self, float arg) {
         TypeFn getType = *(TypeFn*)(vt + 12);
         void* ti = getType((char*)p + adj);
 
-        int ok = 0;
-        if (ti == (void*)&lbl_802A79F0) {
-            ok = 1;
-        } else if (ti != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-                       (void*)&lbl_802A79F0, *(void**)ti)) {
-            ok = 1;
+        const void* targetType = &lbl_802A79F0;
+        int isType = (targetType == ti) ||
+            (ti != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+                (void*)targetType, *(void**)ti) != 0);
+        if (isType == 0) {
+            cast = 0;
+        } else {
+            cast = p;
         }
-        cast = ok ? p : 0;
     } else {
         cast = 0;
     }

@@ -582,7 +582,7 @@ config.libs = [
         Object(Matching, "game/cgamehud_hideletterboxbars.cpp"),
         Object(Matching, "game/fn_8015a730.cpp"),
         Object(Matching, "game/fn_8015a7f8.cpp"),
-        Object(NonMatching, "game/fn_8015a830.cpp"),
+        Object(Matching, "game/fn_8015a830.cpp"),
         Object(Matching, "game/fn_8015a8f0.cpp"),
         Object(Matching, "game/fn_8015a9a0.cpp"),
         Object(Matching, "game/fn_8015a9f4.cpp"),
