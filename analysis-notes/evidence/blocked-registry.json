@@ -1278,5 +1278,19 @@
     "class": "bool-idiom",
     "worktree": "main",
     "notes": "Alternate branch fold for short-circuit compound conditions compared to retail fcmpu / cror / bns"
+  },
+  {
+    "unit": "view_math_suite",
+    "matched": 3804,
+    "total": 11236,
+    "class": "mixed",
+    "worktree": "Vexx-Decomp",
+    "status": "nonmatching-partial-composite",
+    "matched_measure": "strict exact function bytes",
+    "exact_functions": 8,
+    "total_functions": 15,
+    "objdiff_similarity": 97.43539,
+    "objdiff_matched_functions": 9,
+    "notes": "Eight stock-exact functions integrated; Projection has equivalent local-bias relocations, sphere functions retain FPR differences; Pivot/Planes/OrientedBBox/HorizLookAt retain frame and instruction-shape gaps. No whole-unit promotion. See view-math-suite-checkpoint-2026-11-23.md."
   }
 ]

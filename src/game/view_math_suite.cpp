@@ -1,25 +1,54 @@
 // Combined view math suite: view_rotations through view_lookat
 // Address range: 0x8000EAD0 - 0x800116B4
+// NONMATCHING: eight functions pass strict verification; see
+// analysis-notes/evidence/view-math-suite-checkpoint-2026-11-23.md for residuals.
 
 // --- Begin src/game/view_rotations.cpp ---
 #include "game/view.hpp"
 
+// These operations are inlined in the retail suite. Keep their definitions in
+// this translation unit so the reconstruction does not call absent helpers.
+static inline void ViewMathIdentity(matrix4& m)
+{
+    m.M[0][1] = m.M[0][2] = m.M[0][3] =
+    m.M[1][0] = m.M[1][2] = m.M[1][3] =
+    m.M[2][0] = m.M[2][1] = m.M[2][3] =
+    m.M[3][0] = m.M[3][1] = m.M[3][2] = 0.0f;
+    m.M[0][0] = m.M[1][1] = m.M[2][2] = m.M[3][3] = 1.0f;
+}
+
+static inline void ViewMathNormalize(vector3& v)
+{
+    f32 length = v.X*v.X + v.Y*v.Y + v.Z*v.Z;
+    if (length >= 1.0e-7f) {
+        f32 inverse = x_1oversqrt(length);
+        v.X *= inverse; v.Y *= inverse; v.Z *= inverse;
+    } else {
+        f32 x = v.X*1000000.0f, y = v.Y*1000000.0f, z = v.Z*1000000.0f;
+        length = x*x + y*y + z*z;
+        if (length >= 1.0e-7f) {
+            f32 inverse = x_1oversqrt(length);
+            v.X = x*inverse; v.Y = y*inverse; v.Z = z*inverse;
+        }
+    }
+}
+
 #ifdef TARGET_GC
 extern "C" void fn_802213BC(matrix4* dest, const matrix4* a, const matrix4* b);
-matrix4 operator*(const matrix4& a, const matrix4& b)
+inline matrix4 operator*(const matrix4& a, const matrix4& b)
 {
     matrix4 res;
     fn_802213BC(&res, &a, &b);
     return res;
 }
 #else
-matrix4 operator*(const matrix4& a, const matrix4& b)
+inline matrix4 operator*(const matrix4& a, const matrix4& b)
 {
     matrix4 res;
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
             float sum = 0.0f;
-            for (int k = 0; k < 4; k++) sum += a.M[i][k] * b.M[k][j];
+            for (int k = 0; k < 4; k++) sum += a.M[k][j] * b.M[i][k];
             res.M[i][j] = sum;
         }
     }
@@ -27,55 +56,88 @@ matrix4 operator*(const matrix4& a, const matrix4& b)
 }
 #endif
 
-matrix4& matrix4::operator*=(const matrix4& M1)
+inline matrix4& matrix4::operator*=(const matrix4& M1)
 {
     *this = *this * M1;
     return *this;
 }
 
-void matrix4::RotateX(radian Rx)
-{
-    matrix4 T;
-    f32 S, C;
-    if (Rx == 0.0f) return;
-    x_sincos(Rx, S, C);
-    T.Identity();
-    T.M[1][1] =  C;
-    T.M[2][1] = -S;
-    T.M[1][2] =  S;
-    T.M[2][2] =  C;
-    *this = T * *this;
+extern "C" void x_sincos__FfRfRf(f32, f32&, f32&);
+static inline void ViewMathSinCos(f32 angle, f32& sine, f32& cosine) {
+#ifdef TARGET_GC
+    x_sincos__FfRfRf(angle,sine,cosine);
+#else
+    x_sincos(angle,sine,cosine);
+#endif
 }
-
-void matrix4::RotateY(radian Ry)
+// Explicit rotation matrices avoid an identity pass followed by overwritten
+// entries and the extra aggregate-return copies in the early scaffold.
+static inline void ViewMathRotateX(matrix4& self, radian angle, f32 zero, const f32& one)
 {
-    matrix4 T;
-    f32 S, C;
-    if (Ry == 0.0f) return;
-    x_sincos(Ry, S, C);
-    T.Identity();
-    T.M[0][0] =  C;
-    T.M[2][0] =  S;
-    T.M[0][2] = -S;
-    T.M[2][2] =  C;
-    *this = T * *this;
+    if (angle == zero) return;
+    matrix4 t, result;
+    f32 sine, cosine;
+    ViewMathSinCos(angle, sine, cosine);
+    *(f32*)((char*)&t+4)=*(f32*)((char*)&t+8)=*(f32*)((char*)&t+12)=*(f32*)((char*)&t+16)=*(f32*)((char*)&t+28)=*(f32*)((char*)&t+32)=*(f32*)((char*)&t+44)=*(f32*)((char*)&t+48)=*(f32*)((char*)&t+52)=*(f32*)((char*)&t+56)=zero;
+    *(f32*)((char*)&t+60)=one;
+    *(f32*)((char*)&t+40)=cosine;
+    *(f32*)((char*)&t+36)=-sine;
+    *(f32*)((char*)&t+24)=sine;
+    *(f32*)((char*)&t+20)=cosine;
+    *(f32*)((char*)&t+0)=one;
+#ifdef TARGET_GC
+    fn_802213BC(&result,&t,&self);
+#else
+    result=t*self;
+#endif
+    self=result;
 }
-
-void matrix4::RotateZ(radian Rz)
+static inline void ViewMathRotateY(matrix4& self, radian angle, f32 zero, const f32& one)
 {
-    matrix4 T;
-    f32 S, C;
-    if (Rz == 0.0f) return;
-    x_sincos(Rz, S, C);
-    T.Identity();
-    T.M[0][0] =  C;
-    T.M[1][0] = -S;
-    T.M[0][1] =  S;
-    T.M[1][1] =  C;
-    *this = T * *this;
+    if (angle == zero) return;
+    matrix4 t, result;
+    f32 sine, cosine;
+    ViewMathSinCos(angle, sine, cosine);
+    *(f32*)((char*)&t+4)=*(f32*)((char*)&t+12)=*(f32*)((char*)&t+16)=*(f32*)((char*)&t+24)=*(f32*)((char*)&t+28)=*(f32*)((char*)&t+36)=*(f32*)((char*)&t+44)=*(f32*)((char*)&t+48)=*(f32*)((char*)&t+52)=*(f32*)((char*)&t+56)=zero;
+    *(f32*)((char*)&t+60)=one;
+    *(f32*)((char*)&t+40)=cosine;
+    *(f32*)((char*)&t+32)=sine;
+    *(f32*)((char*)&t+20)=one;
+    *(f32*)((char*)&t+8)=-sine;
+    *(f32*)((char*)&t+0)=cosine;
+#ifdef TARGET_GC
+    fn_802213BC(&result,&t,&self);
+#else
+    result=t*self;
+#endif
+    self=result;
 }
+static inline void ViewMathRotateZ(matrix4& self, radian angle, f32 zero, const f32& one)
+{
+    if (angle == zero) return;
+    matrix4 t, result;
+    f32 sine, cosine;
+    ViewMathSinCos(angle, sine, cosine);
+    *(f32*)((char*)&t+8)=*(f32*)((char*)&t+12)=*(f32*)((char*)&t+24)=*(f32*)((char*)&t+28)=*(f32*)((char*)&t+32)=*(f32*)((char*)&t+36)=*(f32*)((char*)&t+44)=*(f32*)((char*)&t+48)=*(f32*)((char*)&t+52)=*(f32*)((char*)&t+56)=zero;
+    *(f32*)((char*)&t+60)=one;
+    *(f32*)((char*)&t+40)=one;
+    *(f32*)((char*)&t+20)=cosine;
+    *(f32*)((char*)&t+16)=-sine;
+    *(f32*)((char*)&t+4)=sine;
+    *(f32*)((char*)&t+0)=cosine;
+#ifdef TARGET_GC
+    fn_802213BC(&result,&t,&self);
+#else
+    result=t*self;
+#endif
+    self=result;
+}
+extern "C" const float lbl_802589A4, lbl_802589A8, lbl_80258AC8, lbl_80258ACC;
+inline void matrix4::RotateX(radian angle) { ViewMathRotateX(*this,angle,0.0f,1.0f); }
+inline void matrix4::RotateY(radian angle) { ViewMathRotateY(*this,angle,0.0f,1.0f); }
+inline void matrix4::RotateZ(radian angle) { ViewMathRotateZ(*this,angle,0.0f,1.0f); }
 
-void view::SetRotations(system System, const matrix4& mat)
+inline void view::SetRotations(system System, const matrix4& mat)
 {
     m_WorldOrient = mat;
     Clean();
@@ -88,87 +150,116 @@ void view::Pivot(system System, axis Axis, radian Angle)
     {
         switch (Axis)
         {
-            case V_AXIS_X: m_WorldOrient.RotateX(Angle); break;
-            case V_AXIS_Y: m_WorldOrient.RotateY(Angle); break;
-            case V_AXIS_Z: m_WorldOrient.RotateZ(Angle); break;
+            case V_AXIS_X: ViewMathRotateX(m_WorldOrient,Angle,lbl_802589A4,lbl_802589A8); break;
+            case V_AXIS_Y: ViewMathRotateY(m_WorldOrient,Angle,lbl_802589A4,lbl_802589A8); break;
+            case V_AXIS_Z: ViewMathRotateZ(m_WorldOrient,Angle,lbl_802589A4,lbl_802589A8); break;
             default: break;
         }
     }
     else if (System == V_CAMERA)
     {
         matrix4 M;
-        M.Identity();
+        M.M[0][1]=M.M[0][2]=M.M[0][3]=M.M[1][0]=M.M[1][2]=M.M[1][3]=
+        M.M[2][0]=M.M[2][1]=M.M[2][3]=M.M[3][0]=M.M[3][1]=M.M[3][2]=lbl_802589A4;
+        M.M[0][0]=M.M[1][1]=M.M[2][2]=M.M[3][3]=lbl_802589A8;
         switch (Axis)
         {
-            case V_AXIS_X: M.RotateX(Angle); break;
-            case V_AXIS_Y: M.RotateY(Angle); break;
-            case V_AXIS_Z: M.RotateZ(Angle); break;
+            case V_AXIS_X: ViewMathRotateX(M,Angle,lbl_802589A4,lbl_802589A8); break;
+            case V_AXIS_Y: ViewMathRotateY(M,Angle,lbl_802589A4,lbl_802589A8); break;
+            case V_AXIS_Z: ViewMathRotateZ(M,Angle,lbl_802589A4,lbl_802589A8); break;
             default: break;
         }
-        m_WorldOrient *= M;
+        matrix4 result;
+#ifdef TARGET_GC
+        fn_802213BC(&result,&m_WorldOrient,&M);
+#else
+        result=m_WorldOrient*M;
+#endif
+        m_WorldOrient=result;
     }
 
     Clean();
     m_DirtyFlags |= (DIRTY_W2V | DIRTY_V2W | DIRTY_PLANES | DIRTY_EDGES);
 }
 
-void view::LookAt(const vector3& From, const vector3& To, const vector3& Up, s32 Flag)
-{
-    vector3 ZAxis = To - From;
-    ZAxis.Normalize();
+extern "C" float lbl_802589AC,lbl_802589B0,lbl_802589B4,lbl_802589B8;
+static inline void ViewLookAtIdentity(matrix4& m) {
+    *(float*)((char*)&m+4) = *(float*)((char*)&m+8) = *(float*)((char*)&m+12) =
+    *(float*)((char*)&m+16) = *(float*)((char*)&m+24) = *(float*)((char*)&m+28) =
+    *(float*)((char*)&m+32) = *(float*)((char*)&m+36) = *(float*)((char*)&m+44) =
+    *(float*)((char*)&m+48) = *(float*)((char*)&m+52) = *(float*)((char*)&m+56) = lbl_802589B4;
+    *(float*)((char*)&m+0) = *(float*)((char*)&m+20) = *(float*)((char*)&m+40) = *(float*)((char*)&m+60) = lbl_802589B8;
+}
+static inline float ViewLookAtNormalize(vector3& v) {
+    float r=0.0f;
+    float length=*(float*)((char*)&v+0)**(float*)((char*)&v+0)+*(float*)((char*)&v+4)**(float*)((char*)&v+4)+*(float*)((char*)&v+8)**(float*)((char*)&v+8);
+    if(length>=lbl_802589AC) {
+        r=x_1oversqrt(length); *(float*)((char*)&v+0)*=r; *(float*)((char*)&v+4)*=r; *(float*)((char*)&v+8)*=r;
+    } else {
+        float x=*(float*)((char*)&v+0)*lbl_802589B0,y=*(float*)((char*)&v+4)*lbl_802589B0,z=*(float*)((char*)&v+8)*lbl_802589B0;
+        length=x*x+y*y+z*z;
+        if(length>=lbl_802589AC) {
+            r=x_1oversqrt(length);*(float*)((char*)&v+0)=x*r;*(float*)((char*)&v+4)=y*r;*(float*)((char*)&v+8)=z*r;
+        }
+    }
+    return r;
+}
+static inline void ViewLookAtAxes(matrix4& m,const vector3& x,const vector3& y,const vector3& z) {
+*(float*)((char*)&m+0)=*(float*)((char*)&x+0);
+*(float*)((char*)&m+4)=*(float*)((char*)&x+4);
+*(float*)((char*)&m+8)=*(float*)((char*)&x+8);
+*(float*)((char*)&m+16)=*(float*)((char*)&y+0);
+*(float*)((char*)&m+20)=*(float*)((char*)&y+4);
+*(float*)((char*)&m+24)=*(float*)((char*)&y+8);
+*(float*)((char*)&m+32)=*(float*)((char*)&z+0);
+*(float*)((char*)&m+36)=*(float*)((char*)&z+4);
+*(float*)((char*)&m+40)=*(float*)((char*)&z+8);
+}
+void view::LookAt(const vector3& From,const vector3& To,const vector3& Up,int Flag) {
+    view* self=this;
+    vector3 ZAxis=To-From;
+    ViewLookAtNormalize(ZAxis);
+    vector3 XAxis=ZAxis.Cross(Up);
+    vector3 YAxis=XAxis.Cross(ZAxis);
+    char pad[24];
+    ViewLookAtIdentity(self->m_WorldOrient);
+    ViewLookAtAxes(self->m_WorldOrient,XAxis,YAxis,ZAxis);
+    self->m_WorldPos=From;
+    if(Flag)self->Clean();
+    self->m_DirtyFlags|=0x3C;
+}
 
-    vector3 XAxis = ZAxis.Cross(Up);
-    XAxis.Normalize();
 
-    vector3 YAxis = XAxis.Cross(ZAxis);
-
-    m_WorldOrient.Identity();
-    m_WorldOrient.M[0][0] = XAxis.X;
-    m_WorldOrient.M[1][0] = XAxis.Y;
-    m_WorldOrient.M[2][0] = XAxis.Z;
-
-    m_WorldOrient.M[0][1] = YAxis.X;
-    m_WorldOrient.M[1][1] = YAxis.Y;
-    m_WorldOrient.M[2][1] = YAxis.Z;
-
-    m_WorldOrient.M[0][2] = -ZAxis.X;
-    m_WorldOrient.M[1][2] = -ZAxis.Y;
-    m_WorldOrient.M[2][2] = -ZAxis.Z;
-
-    m_WorldPos = From;
-
-    if (Flag != 0)
+extern "C" float lbl_802589BC, lbl_802589C0;
+extern "C" void fn_802213BC(matrix4*, const matrix4*, const matrix4*);
+static inline void ViewSetMatrixIdentity(matrix4& m) {
+    *(float*)((char*)&m+4) = *(float*)((char*)&m+8) = *(float*)((char*)&m+12) =
+    *(float*)((char*)&m+16) = *(float*)((char*)&m+24) = *(float*)((char*)&m+28) =
+    *(float*)((char*)&m+32) = *(float*)((char*)&m+36) = *(float*)((char*)&m+44) =
+    *(float*)((char*)&m+48) = *(float*)((char*)&m+52) = *(float*)((char*)&m+56) = lbl_802589BC;
+    *(float*)((char*)&m+0) = *(float*)((char*)&m+20) = *(float*)((char*)&m+40) = *(float*)((char*)&m+60) = lbl_802589C0;
+}
+static inline vector3 ViewSetMatrixTranslation(const matrix4& m) { return vector3(*(float*)((char*)&m+48),*(float*)((char*)&m+52),*(float*)((char*)&m+56)); }
+void view::SetMatrix(const matrix4& Orient) {
+    view* self=this;
+    ViewSetMatrixIdentity(self->m_WorldOrient);
     {
-        Clean();
+        matrix4 tmp;
+        fn_802213BC(&tmp,&Orient,&self->m_WorldOrient);
+        self->m_WorldOrient = tmp;
     }
-    m_DirtyFlags |= (DIRTY_W2V | DIRTY_V2W | DIRTY_PLANES | DIRTY_EDGES);
+    self->m_WorldPos=ViewSetMatrixTranslation(Orient);
+    self->Clean();
+    self->m_DirtyFlags |= DIRTY_ALL;
 }
 
-void view::SetMatrix(const matrix4& Orient)
-{
-    m_WorldOrient.Identity();
-    m_WorldOrient = Orient * m_WorldOrient;
-    Clean();
-    m_DirtyFlags |= (DIRTY_W2V | DIRTY_V2W | DIRTY_PLANES | DIRTY_EDGES);
-}
 
 // --- End src/game/view_rotations.cpp ---
 
 // --- Begin src/game/view_matrix.cpp ---
 #include "game/view.hpp"
 
-void matrix4::Transpose(void)
-{
-    f32 t;
-    t = M[1][0]; M[1][0] = M[0][1]; M[0][1] = t;
-    t = M[2][0]; M[2][0] = M[0][2]; M[0][2] = t;
-    t = M[3][0]; M[3][0] = M[0][3]; M[0][3] = t;
-    t = M[2][1]; M[2][1] = M[1][2]; M[1][2] = t;
-    t = M[3][1]; M[3][1] = M[1][3]; M[1][3] = t;
-    t = M[3][2]; M[3][2] = M[2][3]; M[2][3] = t;
-}
-
-void matrix4::Translate(const vector3& T)
+inline void matrix4::Translate(const vector3& T)
 {
     if ((M[0][3] == 0.0f) && (M[1][3] == 0.0f) && (M[2][3] == 0.0f) && (M[3][3] == 1.0f))
     {
@@ -195,60 +286,95 @@ void matrix4::Translate(const vector3& T)
     }
 }
 
+extern "C" const float lbl_802589CC, lbl_802589D0;
+extern "C" void fn_802213BC(matrix4*, const matrix4*, const matrix4*);
+static inline void ViewW2VIdentity(matrix4& m)
+{
+    const float* zero = &lbl_802589CC;
+    m.M[0][1] = m.M[0][2] = m.M[0][3] =
+    m.M[1][0] = m.M[1][2] = m.M[1][3] =
+    m.M[2][0] = m.M[2][1] = m.M[2][3] =
+    m.M[3][0] = m.M[3][1] = m.M[3][2] = *zero;
+    m.M[0][0] = m.M[1][1] = m.M[2][2] = m.M[3][3] = lbl_802589D0;
+}
+
+inline void matrix4::Transpose(void)
+{
+    f32 t;
+    t = M[1][0]; M[1][0] = M[0][1]; M[0][1] = t;
+    t = M[2][0]; M[2][0] = M[0][2]; M[0][2] = t;
+    t = M[3][0]; M[3][0] = M[0][3]; M[0][3] = t;
+    t = M[2][1]; M[2][1] = M[1][2]; M[1][2] = t;
+    t = M[3][1]; M[3][1] = M[1][3]; M[1][3] = t;
+    t = M[3][2]; M[3][2] = M[2][3]; M[2][3] = t;
+}
+
+static inline matrix4& ViewW2VMultiply(matrix4& self, const matrix4& rhs) { matrix4 result; fn_802213BC(&result,&self,&rhs); self=result; return self; }
 void view::GetW2VMatrix(matrix4& W2V)
 {
     if (m_DirtyFlags & DIRTY_W2V)
     {
         matrix4 M;
-        vector3 T(m_WorldPos);
+        vector3 T;
+        T = m_WorldPos;
         T = -T;
 
-        m_WorldOrient.M[3][0] = 0;
-        m_WorldOrient.M[3][1] = 0;
-        m_WorldOrient.M[3][2] = 0;
-        m_WorldOrient.M[3][3] = 1;
-        m_WorldOrient.M[0][3] = 0;
-        m_WorldOrient.M[1][3] = 0;
-        m_WorldOrient.M[2][3] = 0;
+        m_WorldOrient.M[3][0] = lbl_802589CC;
+        m_WorldOrient.M[3][1] = lbl_802589CC;
+        m_WorldOrient.M[3][2] = lbl_802589CC;
+        m_WorldOrient.M[0][3] = lbl_802589CC;
+        m_WorldOrient.M[3][3] = lbl_802589D0;
+        m_WorldOrient.M[1][3] = lbl_802589CC;
+        m_WorldOrient.M[2][3] = lbl_802589CC;
 
         m_W2V = m_WorldOrient;
         m_W2V.Transpose();
 
-        M.Identity();
+        ViewW2VIdentity(M);
         M.SetTranslation(T);
-        m_W2V *= M;
+        ViewW2VMultiply(m_W2V, M);
 
         m_DirtyFlags &= ~(DIRTY_W2V);
     }
     W2V = m_W2V;
 }
 
+
+
+extern "C" float lbl_802589D4, lbl_802589D8;
+
 void view::GetV2WMatrix(matrix4& V2W)
 {
     if (m_DirtyFlags & DIRTY_V2W)
     {
-        m_WorldOrient.M[3][0] = 0;
-        m_WorldOrient.M[3][1] = 0;
-        m_WorldOrient.M[3][2] = 0;
-        m_WorldOrient.M[3][3] = 1;
-        m_WorldOrient.M[0][3] = 0;
-        m_WorldOrient.M[1][3] = 0;
-        m_WorldOrient.M[2][3] = 0;
+        m_WorldOrient.M[3][0] = lbl_802589D4;
+        m_WorldOrient.M[3][1] = lbl_802589D4;
+        m_WorldOrient.M[3][2] = lbl_802589D4;
+        m_WorldOrient.M[3][3] = lbl_802589D8;
+        m_WorldOrient.M[0][3] = lbl_802589D4;
+        m_WorldOrient.M[1][3] = lbl_802589D4;
+        m_WorldOrient.M[2][3] = lbl_802589D4;
 
         m_V2W = m_WorldOrient;
-        m_V2W.Translate(m_WorldPos);
+        vector3* position = &m_WorldPos;
+        matrix4* matrix = &m_V2W;
+        matrix->M[3][0] += position->X;
+        matrix->M[3][1] += position->Y;
+        matrix->M[3][2] += position->Z;
 
         m_DirtyFlags &= ~(DIRTY_V2W);
     }
     V2W = m_V2W;
 }
 
+
+
 // --- End src/game/view_matrix.cpp ---
 
 // --- Begin src/game/view_projection.cpp ---
 #include "game/view.hpp"
 
-void view::GetFrustum(f32& FrustumSX, f32& FrustumSY)
+inline void view::GetFrustum(f32& FrustumSX, f32& FrustumSY)
 {
     if (m_DirtyFlags & DIRTY_FRUSTUM)
     {
@@ -263,34 +389,59 @@ void view::GetFrustum(f32& FrustumSX, f32& FrustumSY)
     FrustumSY = m_FrustumSY;
 }
 
-void view::GetProjection(f32& ProjectXC0, f32& ProjectXC1,
-                          f32& ProjectYC0, f32& ProjectYC1)
+extern "C" const float lbl_802589DC, lbl_802589E0;
+static inline void ViewProjectionFrustum(view* self, f32& FrustumSX, f32& FrustumSY)
 {
-    if (m_DirtyFlags & DIRTY_PROJECT)
-    {
-        f32 FSX, FSY;
-        GetFrustum(FSX, FSY);
-
-        m_ProjectXC0 = (m_ViewR + m_ViewL) * 0.5f;
-        m_ProjectYC0 = (m_ViewT + m_ViewB) * 0.5f;
-        m_ProjectXC1 = -FSX * ((m_ViewR - m_ViewL) * 0.5f);
-        m_ProjectYC1 = -FSY * ((m_ViewB - m_ViewT) * 0.5f);
-        m_ProjectYC1 /= m_AspectRatio;
-
-        m_DirtyFlags &= ~(DIRTY_PROJECT);
+    if (self->m_DirtyFlags & DIRTY_FRUSTUM) {
+        radian YFOV[5];
+        self->GetYFOV(YFOV[0]);
+        f32 half = lbl_802589DC;
+        f32 tx = x_tan(self->m_XFOV * half);
+        f32 one = lbl_802589E0;
+        self->m_FrustumSX = one / tx;
+        self->m_FrustumSY = one / x_tan(YFOV[0] * half);
+        self->m_DirtyFlags &= ~DIRTY_FRUSTUM;
     }
-
-    ProjectXC0 = m_ProjectXC0;
-    ProjectYC0 = m_ProjectYC0;
-    ProjectXC1 = m_ProjectXC1;
-    ProjectYC1 = m_ProjectYC1;
+    FrustumSX=self->m_FrustumSX;
+    FrustumSY=self->m_FrustumSY;
 }
+void view::GetProjection(f32& ProjectXC0,f32& ProjectXC1,f32& ProjectYC0,f32& ProjectYC1)
+{
+    if (m_DirtyFlags & DIRTY_PROJECT) {
+        f32 FSX,FSY;
+        ViewProjectionFrustum(this,FSX,FSY);
+        m_ProjectXC0=(m_ViewR+m_ViewL)*lbl_802589DC;
+        m_ProjectYC0=(m_ViewT+m_ViewB)*lbl_802589DC;
+        m_ProjectXC1=-FSX*((m_ViewR-m_ViewL)*lbl_802589DC);
+        m_ProjectYC1=-FSY*((m_ViewB-m_ViewT)*lbl_802589DC);
+        m_DirtyFlags &= ~DIRTY_PROJECT;
+    }
+    ProjectXC0=m_ProjectXC0;
+    ProjectYC0=m_ProjectYC0;
+    ProjectXC1=m_ProjectXC1;
+    ProjectYC1=m_ProjectYC1;
+}
+
 
 // --- End src/game/view_projection.cpp ---
 
 // --- Begin src/game/view_planes.cpp ---
 #include "game/view.hpp"
 
+extern "C" const float lbl_802589F0,lbl_802589F4,lbl_802589F8,lbl_802589FC;
+static inline void ViewPlanesFrustum(view* self,f32& sx,f32& sy) {
+    if(self->m_DirtyFlags&DIRTY_FRUSTUM) {
+        radian yfov;
+        self->GetYFOV(yfov);
+        f32 half=lbl_802589F4;
+        f32 tx=x_tan(self->m_XFOV*half);
+        f32 one=lbl_802589F8;
+        self->m_FrustumSX=one/tx;
+        self->m_FrustumSY=one/x_tan(yfov*half);
+        self->m_DirtyFlags&=~DIRTY_FRUSTUM;
+    }
+    sx=self->m_FrustumSX;sy=self->m_FrustumSY;
+}
 void view::GetViewPlanes(system System,
                           vector3& TopN,  f32& TopD,
                           vector3& BotN,  f32& BotD,
@@ -303,22 +454,24 @@ void view::GetViewPlanes(system System,
     {
         f32 FX, FY;
         f32 XLen, YLen;
-        vector3 Eye(0.0f, 0.0f, 0.0f);
-        vector3 FarPt(0.0f, 0.0f, 0.0f);
-        vector3 NearPt(0.0f, 0.0f, 0.0f);
+        vector3 Eye(lbl_802589F0, lbl_802589F0, lbl_802589F0);
+        vector3 FarPt(lbl_802589F0, lbl_802589F0, lbl_802589F0);
+        vector3 NearPt(lbl_802589F0, lbl_802589F0, lbl_802589F0);
 
-        GetFrustum(FX, FY);
+        // Keep both point addresses live through conversion and plane dots.
+        vector3* nearPoint=&NearPt; vector3* farPoint=&FarPt;
+        ViewPlanesFrustum(this,FX,FY);
 
-        XLen = x_1oversqrt(FX * FX + 1.0f);
-        YLen = x_1oversqrt(FY * FY + 1.0f);
-        m_TopN.X  = 0.0f;         m_TopN.Y  = (-FY) * YLen; m_TopN.Z  = YLen;
-        m_BotN.X  = 0.0f;         m_BotN.Y  = ( FY) * YLen; m_BotN.Z  = YLen;
-        m_LftN.X  = (-FX) * XLen; m_LftN.Y  = 0.0f;         m_LftN.Z  = XLen;
-        m_RgtN.X  = ( FX) * XLen; m_RgtN.Y  = 0.0f;         m_RgtN.Z  = XLen;
-        m_NearN.X = 0.0f;         m_NearN.Y = 0.0f;         m_NearN.Z = 1.0f;
-        m_FarN.X  = 0.0f;         m_FarN.Y  = 0.0f;         m_FarN.Z  = -1.0f;
-        NearPt.Z  = m_ZNear;
-        FarPt.Z   = m_ZFar;
+        XLen = lbl_802589F8/x_sqrt(FX*FX+lbl_802589F8);
+        YLen = lbl_802589F8/x_sqrt(FY*FY+lbl_802589F8);
+        m_TopN.X  = lbl_802589F0;         m_TopN.Y  = (-FY) * YLen; m_TopN.Z  = YLen;
+        m_BotN.X  = lbl_802589F0;         m_BotN.Y  = ( FY) * YLen; m_BotN.Z  = YLen;
+        m_LftN.X  = (-FX) * XLen; m_LftN.Y  = lbl_802589F0;         m_LftN.Z  = XLen;
+        m_RgtN.X  = ( FX) * XLen; m_RgtN.Y  = lbl_802589F0;         m_RgtN.Z  = XLen;
+        m_NearN.X = lbl_802589F0;         m_NearN.Y = lbl_802589F0;         m_NearN.Z = lbl_802589F8;
+        m_FarN.X  = lbl_802589F0;         m_FarN.Y  = lbl_802589F0;         m_FarN.Z  = lbl_802589FC;
+        nearPoint->Z  = m_ZNear;
+        farPoint->Z   = m_ZFar;
 
         ConvertPoint(System, m_TopN,  V_CAMERA, m_TopN);
         ConvertPoint(System, m_BotN,  V_CAMERA, m_BotN);
@@ -327,8 +480,8 @@ void view::GetViewPlanes(system System,
         ConvertPoint(System, m_NearN, V_CAMERA, m_NearN);
         ConvertPoint(System, m_FarN,  V_CAMERA, m_FarN);
         ConvertPoint(System, Eye,     V_CAMERA, Eye);
-        ConvertPoint(System, NearPt,  V_CAMERA, NearPt);
-        ConvertPoint(System, FarPt,   V_CAMERA, FarPt);
+        ConvertPoint(System, *nearPoint,  V_CAMERA, *nearPoint);
+        ConvertPoint(System, *farPoint,   V_CAMERA, *farPoint);
 
         m_TopN  -= Eye;
         m_BotN  -= Eye;
@@ -341,50 +494,72 @@ void view::GetViewPlanes(system System,
         m_BotD  = -(m_BotN.X * Eye.X + m_BotN.Y * Eye.Y + m_BotN.Z * Eye.Z);
         m_LftD  = -(m_LftN.X * Eye.X + m_LftN.Y * Eye.Y + m_LftN.Z * Eye.Z);
         m_RgtD  = -(m_RgtN.X * Eye.X + m_RgtN.Y * Eye.Y + m_RgtN.Z * Eye.Z);
-        m_NearD = -(m_NearN.X * NearPt.X + m_NearN.Y * NearPt.Y + m_NearN.Z * NearPt.Z);
-        m_FarD  = -(m_FarN.X * FarPt.X + m_FarN.Y * FarPt.Y + m_FarN.Z * FarPt.Z);
+        m_NearD = -(m_NearN.X * nearPoint->X + m_NearN.Y * nearPoint->Y + m_NearN.Z * nearPoint->Z);
+        m_FarD  = -(m_FarN.X * farPoint->X + m_FarN.Y * farPoint->Y + m_FarN.Z * farPoint->Z);
 
         m_DirtyFlags &= ~(DIRTY_PLANES);
         m_VPSystem = System;
     }
 
-    TopN  = m_TopN;   TopD  = m_TopD;
-    BotN  = m_BotN;   BotD  = m_BotD;
-    LftN  = m_LftN;   LftD  = m_LftD;
-    RgtN  = m_RgtN;   RgtD  = m_RgtD;
-    NearN = m_NearN;  NearD = m_NearD;
-    FarN  = m_FarN;   FarD  = m_FarD;
+    TopN=m_TopN;BotN=m_BotN;LftN=m_LftN;RgtN=m_RgtN;NearN=m_NearN;FarN=m_FarN;
+    TopD=m_TopD;BotD=m_BotD;LftD=m_LftD;RgtD=m_RgtD;NearD=m_NearD;FarD=m_FarD;
 }
+
 
 // --- End src/game/view_planes.cpp ---
 
 // --- Begin src/game/view_ray.cpp ---
 #include "game/view.hpp"
 
-void view::GetScreenRay(system System, f32 SX, f32 SY, vector3& Dir)
+extern "C" const float lbl_80258A00,lbl_80258A04,lbl_80258A08,lbl_80258A0C;
+static inline void RaySubtract(vector3& d,const vector3& e) { *(float*)((char*)&d+0)-=e.X;*(float*)((char*)&d+4)-=e.Y;*(float*)((char*)&d+8)-=e.Z; }
+static inline f32 RayNormalize(vector3& d)
 {
-    vector3 Eye(0.0f, 0.0f, 0.0f);
-    f32 XC0, XC1;
-    f32 YC0, YC1;
-
-    GetProjection(XC0, XC1, YC0, YC1);
-
-    Dir.Z = 1000.0f;
-    Dir.X = (SX - XC0) * (Dir.Z / XC1);
-    Dir.Y = (SY - YC0) * (Dir.Z / YC1);
-
-    ConvertPoint(System, Dir, V_CAMERA, Dir);
-    ConvertPoint(System, Eye, V_CAMERA, Eye);
-
-    Dir -= Eye;
-    Dir.Normalize();
+    f32 inverse=0.0f;
+    f32 length=d.X*d.X+d.Y*d.Y+d.Z*d.Z;
+    if(length>=lbl_80258A08) {
+        inverse=x_1oversqrt(length);
+        d.X*=inverse;d.Y*=inverse;d.Z*=inverse;
+    } else {
+        f32 x=d.X*lbl_80258A0C,y=d.Y*lbl_80258A0C,z=d.Z*lbl_80258A0C;
+        length=x*x+y*y+z*z;
+        if(length>=lbl_80258A08) {
+            inverse=x_1oversqrt(length);
+            d.X=x*inverse;d.Y=y*inverse;d.Z=z*inverse;
+        }
+    }
+    return inverse;
+}
+void view::GetScreenRay(system System,f32 SX,f32 SY,vector3& Dir)
+{
+    vector3 Eye(lbl_80258A00,lbl_80258A00,lbl_80258A00);
+    struct ProjectLocals { f32 XC0,XC1,YC0,YC1; f32 pad[6]; } coeff;
+    GetProjection(coeff.XC0,coeff.XC1,coeff.YC0,coeff.YC1);
+    Dir.Z=lbl_80258A04;
+    Dir.X=(SX-coeff.XC0)*(Dir.Z/coeff.XC1);
+    Dir.Y=(SY-coeff.YC0)*(Dir.Z/coeff.YC1);
+    ConvertPoint(System,Dir,V_CAMERA,Dir);
+    ConvertPoint(System,Eye,V_CAMERA,Eye);
+    RaySubtract(Dir,Eye);
+    RayNormalize(Dir);
 }
 
-// --- End src/game/view_ray.cpp ---
 
-// --- Begin src/game/view_edges.cpp ---
-#include "game/view.hpp"
-
+extern "C" const float lbl_80258A10,lbl_80258A14,lbl_80258A18;
+static inline void ViewEdgesFrustum(view* self,f32& sx,f32& sy) {
+    if(self->m_DirtyFlags&DIRTY_FRUSTUM) {
+        // Retain the retail inline-frustum local extent (YFOV at stack+24).
+        radian yfov[7];
+        self->GetYFOV(yfov[0]);
+        f32 half=lbl_80258A10;
+        f32 tx=x_tan(self->m_XFOV*half);
+        f32 one=lbl_80258A14;
+        self->m_FrustumSX=one/tx;
+        self->m_FrustumSY=one/x_tan(yfov[0]*half);
+        self->m_DirtyFlags&=~DIRTY_FRUSTUM;
+    }
+    sx=self->m_FrustumSX;sy=self->m_FrustumSY;
+}
 void view::GetViewEdges(system System,
                          vector3& TLEdge,
                          vector3& TREdge,
@@ -394,17 +569,20 @@ void view::GetViewEdges(system System,
     if ((m_DirtyFlags & DIRTY_EDGES) || (m_VESystem != System))
     {
         f32 FSX, FSY, DX, DY, DZ, L;
-        vector3 EY(0.0f, 0.0f, 0.0f);
+        // Its lifetime spans the frustum call; initialization follows sqrt.
+        vector3 EY;
 
-        GetFrustum(FSX, FSY);
+        ViewEdgesFrustum(this,FSX,FSY);
 
-        DZ  = 1.0f;
+        DZ  = lbl_80258A14;
         DY  = DZ / FSY;
         DX  = DZ / FSX;
-        L   = x_1oversqrt(DX * DX + DY * DY + 1.0f);
-        DZ *= L;
+        L   = DZ/x_sqrt(DX*DX+DY*DY+DZ);
+        DZ = L;
         DX *= L;
         DY *= L;
+
+        EY.X=EY.Y=EY.Z=lbl_80258A18;
 
         m_VETL.X =  DX;  m_VETL.Y =  DY;  m_VETL.Z = DZ;
         m_VETR.X = -DX;  m_VETR.Y =  DY;  m_VETR.Z = DZ;
@@ -432,12 +610,14 @@ void view::GetViewEdges(system System,
     BREdge = m_VEBR;
 }
 
+
+
 // --- End src/game/view_edges.cpp ---
 
 // --- Begin src/game/view_culling.cpp ---
 #include "game/view.hpp"
 
-xbool view::PointInView(system System, const vector3& P)
+inline xbool view::PointInView(system System, const vector3& P)
 {
     f32 FX, FY;
     vector3 V;
@@ -467,56 +647,66 @@ xbool view::PointInView(system System, const vector3& P)
     return TRUE;
 }
 
-xbool view::SphereInView(system System, const vector3& P, f32 Radius)
-{
-    f32 FX, FY;
-    f32 Offset;
-    radian YFOV;
+extern "C" const float lbl_80258A24,lbl_80258A28,lbl_80258A2C;
+static inline void SphereIntersectionFrustum(view* self,f32& FX,f32& FY,f32& YFOV) {
+    if(self->m_DirtyFlags & DIRTY_FRUSTUM) {
+        self->GetYFOV(YFOV);
+        f32 half=lbl_80258A24;
+        f32 tangent=x_tan(self->m_XFOV*half);
+        f32 one=lbl_80258A28;
+        self->m_FrustumSX=one/tangent;
+        self->m_FrustumSY=one/x_tan(YFOV*half);
+        self->m_DirtyFlags&=~DIRTY_FRUSTUM;
+    }
+    FX=self->m_FrustumSX; FY=self->m_FrustumSY;
+}
+xbool view::SphereInView(system System,const vector3& P,f32 Radius) {
+    f32 FX,FY,Offset;
     vector3 V;
-
-    ConvertPoint(V_CAMERA, V, System, P);
-    GetFrustum(FX, FY);
-
-    if (V.Z + Radius < m_ZNear) return FALSE;
-    if (V.Z - Radius > m_ZFar)  return FALSE;
-
-    Offset = Radius / x_cos(R_90 - (m_XFOV * 0.5f));
-    if ( V.X * FX > V.Z + Offset) return FALSE;
-    if (-V.X * FX > V.Z + Offset) return FALSE;
-
-    GetYFOV(YFOV);
-    Offset = Radius / x_cos(R_90 - (YFOV * 0.5f));
-    if ( V.Y * FY > V.Z + Offset) return FALSE;
-    if (-V.Y * FY > V.Z + Offset) return FALSE;
-
+    struct Frame { float frustumY; float YFOV; float pad[10]; } frame;
+    ConvertPoint(V_CAMERA,V,System,P);
+    SphereIntersectionFrustum(this,FX,FY,frame.frustumY);
+    if(V.Z+Radius<m_ZNear)return FALSE;
+    if(V.Z-Radius>m_ZFar)return FALSE;
+    f32 half=lbl_80258A24;
+    f32 rightAngle=lbl_80258A2C;
+    Offset=Radius/x_cos(rightAngle-m_XFOV*half);
+    if(V.X*FX>V.Z+Offset)return FALSE;
+    if(-V.X*FX>V.Z+Offset)return FALSE;
+    GetYFOV(frame.YFOV);
+    Offset=Radius/x_cos(rightAngle-frame.YFOV*half);
+    if(V.Y*FY>V.Z+Offset)return FALSE;
+    if(-V.Y*FY>V.Z+Offset)return FALSE;
     return TRUE;
 }
+
 
 // --- End src/game/view_culling.cpp ---
 
-// --- Begin src/game/view_poly_culling.cpp ---
-#include "game/view.hpp"
-
-#ifdef TARGET_GC
-extern "C" xbool fn_8003C3E8(vector3* pDest, s32& NDest,
-                             const vector3* pSrc, s32 NSrc,
-                             f32 A, f32 B, f32 C, f32 D);
-inline xbool ClipPolyToPlane(vector3* pDest, s32& NDest,
-                             const vector3* pSrc, s32 NSrc,
-                             f32 A, f32 B, f32 C, f32 D)
-{
-    return fn_8003C3E8(pDest, NDest, pSrc, NSrc, A, B, C, D);
+// Retail oriented-box clipping and external scratch storage.
+extern "C" {
+extern const float lbl_80258A98,lbl_80258A9C,lbl_80258AA0;
+extern const int lbl_80258A38[24];
+extern vector3 lbl_802E79C0[24];
+extern int lbl_802E7AE0;
+void* fn_8003C3E8(void*,int,int,...);
+xbool fn_80136078(vector3*,int&,const vector3*,int,float,float,float,float);
 }
-#else
-inline xbool ClipPolyToPlane(vector3* pDest, s32& NDest,
-                             const vector3* pSrc, s32 NSrc,
-                             f32 A, f32 B, f32 C, f32 D)
-{
-    return TRUE;
+inline void* operator new[](__SIZE_TYPE__,vector3* where) { return where; }
+static inline void ViewOrientedFrustum(view* self,float& sx,float& sy) {
+    if(self->m_DirtyFlags&DIRTY_FRUSTUM) {
+        float yfov;
+        self->GetYFOV(yfov);
+        float half=lbl_80258A98;
+        float tx=x_tan(self->m_XFOV*half);
+        float one=lbl_80258A9C;
+        self->m_FrustumSX=one/tx;
+        self->m_FrustumSY=one/x_tan(yfov*half);
+        self->m_DirtyFlags&=~DIRTY_FRUSTUM;
+    }
+    sx=self->m_FrustumSX;sy=self->m_FrustumSY;
 }
-#endif
-
-xbool view::PolyInView(vector3* pVert, s32 NVerts,
+static inline xbool ViewOrientedPoly(vector3* pVert, s32 NVerts,
                         vector3& TopN,  f32& TopD,
                         vector3& BotN,  f32& BotD,
                         vector3& LftN,  f32& LftD,
@@ -524,56 +714,48 @@ xbool view::PolyInView(vector3* pVert, s32 NVerts,
                         vector3& NearN, f32& NearD,
                         vector3& FarN,  f32& FarD)
 {
-    static vector3 DstV0[4 * 3 * 2];
+    vector3* DstV0=lbl_802E79C0;
+    if(!lbl_802E7AE0) { new(DstV0) vector3[24]; lbl_802E7AE0=1; }
     vector3* DstV1;
 
     DstV1 = DstV0 + NVerts * 3;
 
-    ClipPolyToPlane(DstV0, NVerts, pVert, NVerts, NearN.X, NearN.Y, NearN.Z, NearD);
+    fn_80136078(DstV0, NVerts, pVert, NVerts, NearN.X, NearN.Y, NearN.Z, NearD);
     if (NVerts == 0) return FALSE;
 
-    ClipPolyToPlane(DstV1, NVerts, DstV0, NVerts, LftN.X, LftN.Y, LftN.Z, LftD);
+    fn_80136078(DstV1, NVerts, DstV0, NVerts, LftN.X, LftN.Y, LftN.Z, LftD);
     if (NVerts == 0) return FALSE;
 
-    ClipPolyToPlane(DstV0, NVerts, DstV1, NVerts, BotN.X, BotN.Y, BotN.Z, BotD);
+    fn_80136078(DstV0, NVerts, DstV1, NVerts, BotN.X, BotN.Y, BotN.Z, BotD);
     if (NVerts == 0) return FALSE;
 
-    ClipPolyToPlane(DstV1, NVerts, DstV0, NVerts, RgtN.X, RgtN.Y, RgtN.Z, RgtD);
+    fn_80136078(DstV1, NVerts, DstV0, NVerts, RgtN.X, RgtN.Y, RgtN.Z, RgtD);
     if (NVerts == 0) return FALSE;
 
-    ClipPolyToPlane(DstV0, NVerts, DstV1, NVerts, TopN.X, TopN.Y, TopN.Z, TopD);
+    fn_80136078(DstV0, NVerts, DstV1, NVerts, TopN.X, TopN.Y, TopN.Z, TopD);
     if (NVerts == 0) return FALSE;
 
-    ClipPolyToPlane(DstV1, NVerts, DstV0, NVerts, FarN.X, FarN.Y, FarN.Z, FarD);
+    fn_80136078(DstV1, NVerts, DstV0, NVerts, FarN.X, FarN.Y, FarN.Z, FarD);
     if (NVerts == 0) return FALSE;
 
     return TRUE;
 }
 
-// --- End src/game/view_poly_culling.cpp ---
-
-// --- Begin src/game/view_bbox_culling.cpp ---
-#include "game/view.hpp"
-
 xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
 {
-    static const s32 BoxSide[4 * 6] = {
-        3, 1, 5, 7,  7, 5, 4, 6,  6, 4, 0, 2,
-        2, 0, 1, 3,  2, 3, 7, 6,  5, 1, 0, 4
-    };
     s32 i, j;
     vector3 VL[4];
     vector3 PlaneN[6];
     f32 PlaneD[6];
     vector3 BD[8];
 
-    // Check if midpoint is in view for TRIVIAL ACCEPTANCE
+    // Retail first checks the supplied corner for trivial acceptance.
     {
         vector3 MD;
         f32 FX, FY;
         vector3 V;
 
-        GetFrustum(FX, FY);
+        ViewOrientedFrustum(this,FX,FY);
         MD = Corner;
 
         V.X = (m_W2V.M[0][0] * MD.X) + (m_W2V.M[1][0] * MD.Y) + (m_W2V.M[2][0] * MD.Z) + m_W2V.M[3][0];
@@ -605,23 +787,23 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
 
         for (i = 0; i < 6; i++)
         {
-            vector3 BestPt = Corner;
-            vector3 WorstPt = Corner;
+            vector3 BestPt; BestPt=Corner;
+            vector3 WorstPt; WorstPt=Corner;
 
             for (j = 0; j < 3; j++)
             {
-                if (Dot(pAxis[j], PlaneN[i]) > 0.0f)
+                if (Dot(pAxis[j], PlaneN[i]) > lbl_80258AA0)
                     BestPt += pAxis[j];
                 else
                     WorstPt += pAxis[j];
             }
 
-            if ((Dot(PlaneN[i], BestPt) + PlaneD[i]) < 0.0f)
+            if ((Dot(PlaneN[i], BestPt) + PlaneD[i]) < lbl_80258AA0)
             {
                 return FALSE;
             }
 
-            if ((Dot(PlaneN[i], WorstPt) + PlaneD[i]) >= 0.0f)
+            if ((Dot(PlaneN[i], WorstPt) + PlaneD[i]) >= lbl_80258AA0)
                 NWorstIn++;
         }
 
@@ -643,14 +825,16 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
 
     // Use the 8 verts and do TRIVIAL REJECTION & ACCEPTANCE
     {
-        s32 VertInCount[8] = {0, 0, 0, 0, 0, 0, 0, 0};
-        s32 PlaneOutCount[6] = {0, 0, 0, 0, 0, 0};
+        s32 VertInCount[8];
+        fn_8003C3E8(VertInCount,0,32);
+        s32 PlaneOutCount[6];
+        fn_8003C3E8(PlaneOutCount,0,24);
 
         for (i = 0; i < 6; i++)
         {
             for (j = 0; j < 8; j++)
             {
-                if ((PlaneN[i].X * BD[j].X + PlaneN[i].Y * BD[j].Y + PlaneN[i].Z * BD[j].Z + PlaneD[i]) >= 0.0f)
+                if ((PlaneN[i].X * BD[j].X + PlaneN[i].Y * BD[j].Y + PlaneN[i].Z * BD[j].Z + PlaneD[i]) >= lbl_80258AA0)
                 {
                     VertInCount[j]++;
                 }
@@ -680,12 +864,12 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
     {
         s32 Result;
 
-        VL[0] = BD[BoxSide[(i << 2) + 0]];
-        VL[1] = BD[BoxSide[(i << 2) + 1]];
-        VL[2] = BD[BoxSide[(i << 2) + 2]];
-        VL[3] = BD[BoxSide[(i << 2) + 3]];
+        VL[0] = BD[lbl_80258A38[(i << 2) + 0]];
+        VL[1] = BD[lbl_80258A38[(i << 2) + 1]];
+        VL[2] = BD[lbl_80258A38[(i << 2) + 2]];
+        VL[3] = BD[lbl_80258A38[(i << 2) + 3]];
 
-        Result = PolyInView(VL, 4, PlaneN[3], PlaneD[3],
+        Result = ViewOrientedPoly(VL, 4, PlaneN[3], PlaneD[3],
                                    PlaneN[4], PlaneD[4],
                                    PlaneN[1], PlaneD[1],
                                    PlaneN[2], PlaneD[2],
@@ -698,46 +882,83 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
     return FALSE;
 }
 
-xbool view::BBoxInView(const vector3& MN, const vector3& MX)
-{
+
+extern "C" const float lbl_80258AA4,lbl_80258AA8,lbl_80258AAC;
+static inline vector3 ViewBBoxDivide(const vector3& v,float divisor) {
+    float inverse=lbl_80258AA8/divisor;
+    return vector3(v.X*inverse,v.Y*inverse,v.Z*inverse);
+}
+xbool view::BBoxInView(const vector3& MN,const vector3& MX) {
+    {
+        vector3 Eye,Dir;
+        float XC0,XC1,YC0,YC1;
+        GetPosition(Eye);
+        GetProjection(XC0,XC1,YC0,YC1);
+        GetScreenRay(V_WORLD,XC0,YC0,Dir);
+        Eye=Eye+ViewBBoxDivide(Dir*(m_ZNear+m_ZFar),lbl_80258AA4);
+        if(Eye.X>=MN.X && Eye.X<=MX.X && Eye.Y>=MN.Y && Eye.Y<=MX.Y && Eye.Z>=MN.Z && Eye.Z<=MX.Z)
+            return TRUE;
+    }
     vector3 Corner;
     vector3 Axis[3];
-
-    // Check if eye is in bbox, SUPER TRIVIAL ACCEPTANCE
-    {
-        vector3 Eye;
-        GetPosition(Eye);
-
-        if (((Eye.X >= MN.X) && (Eye.X <= MX.X)) &&
-            ((Eye.Y >= MN.Y) && (Eye.Y <= MX.Y)) &&
-            ((Eye.Z >= MN.Z) && (Eye.Z <= MX.Z))) return TRUE;
-    }
-
-    Corner = MN;
-    Axis[0].X = MX.X - MN.X; Axis[0].Y = 0.0f;        Axis[0].Z = 0.0f;
-    Axis[1].X = 0.0f;        Axis[1].Y = MX.Y - MN.Y; Axis[1].Z = 0.0f;
-    Axis[2].X = 0.0f;        Axis[2].Y = 0.0f;        Axis[2].Z = MX.Z - MN.Z;
-
-    return OrientedBBoxInView(Corner, Axis);
+    Corner=MN;
+    Axis[0].X=MX.X-MN.X; Axis[0].Y=lbl_80258AAC;Axis[0].Z=lbl_80258AAC;
+    Axis[1].X=lbl_80258AAC;Axis[1].Y=MX.Y-MN.Y;Axis[1].Z=lbl_80258AAC;
+    Axis[2].X=lbl_80258AAC;Axis[2].Y=lbl_80258AAC;Axis[2].Z=MX.Z-MN.Z;
+    return OrientedBBoxInView(Corner,Axis);
 }
+
+
+extern "C" const float lbl_80258AB0,lbl_80258AB4,lbl_80258AB8;
+static inline void SphereContainmentFrustum(view* self,f32& FX,f32& FY,f32& YFOV) {
+    if(self->m_DirtyFlags & DIRTY_FRUSTUM) {
+        self->GetYFOV(YFOV);
+        f32 half=lbl_80258AB0;
+        f32 tangent=x_tan(self->m_XFOV*half);
+        f32 one=lbl_80258AB4;
+        self->m_FrustumSX=one/tangent;
+        self->m_FrustumSY=one/x_tan(YFOV*half);
+        self->m_DirtyFlags&=~DIRTY_FRUSTUM;
+    }
+    FX=self->m_FrustumSX; FY=self->m_FrustumSY;
+}
+extern "C" xbool fn_800111B4(view* self,view::system System,const vector3& P,f32 Radius) {
+    f32 FX,FY,Offset;
+    vector3 V;
+    struct Frame { float frustumY; float YFOV; float pad[10]; } frame;
+    self->ConvertPoint(view::V_CAMERA,V,System,P);
+    SphereContainmentFrustum(self,FX,FY,frame.frustumY);
+    if(V.Z-Radius<=self->m_ZNear)return TRUE;
+    if(V.Z+Radius>=self->m_ZFar)return TRUE;
+    f32 half=lbl_80258AB0;
+    f32 rightAngle=lbl_80258AB8;
+    Offset=Radius/x_cos(rightAngle-self->m_XFOV*half);
+    if(V.X*FX>V.Z-Offset)return TRUE;
+    if(-V.X*FX>V.Z-Offset)return TRUE;
+    self->GetYFOV(frame.YFOV);
+    Offset=Radius/x_cos(rightAngle-frame.YFOV*half);
+    if(V.Y*FY>V.Z-Offset)return TRUE;
+    return -V.Y*FY>V.Z-Offset;
+}
+
 
 // --- End src/game/view_bbox_culling.cpp ---
 
 // --- Begin src/game/view_lookat.cpp ---
 #include "game/view.hpp"
 
-radian vector3::Pitch(void) const
+inline radian vector3::Pitch(void) const
 {
     f32 L = (f32)x_sqrt((X * X) + (Z * Z));
     return -x_atan2(Y, L);
 }
 
-radian vector3::Yaw(void) const
+inline radian vector3::Yaw(void) const
 {
     return x_atan2(X, Z);
 }
 
-void vector3::PitchYaw(radian& aPitch, radian& aYaw) const
+inline void vector3::PitchYaw(radian& aPitch, radian& aYaw) const
 {
     aPitch = Pitch();
     aYaw   = Yaw();
@@ -753,7 +974,7 @@ void view::HorizLookAt(system System, const vector3& To)
     V = WorldTo - m_WorldPos;
     V.PitchYaw(RX, RY);
 
-    m_WorldOrient.Identity();
+    ViewMathIdentity(m_WorldOrient);
     m_WorldOrient.RotateX(RX);
     m_WorldOrient.RotateY(RY);
 
@@ -761,7 +982,7 @@ void view::HorizLookAt(system System, const vector3& To)
     m_DirtyFlags |= (DIRTY_W2V | DIRTY_V2W | DIRTY_PLANES | DIRTY_EDGES);
 }
 
-void view::OrbitPoint(const vector3& Point, f32 Dist, radian Pitch, radian Yaw)
+inline void view::OrbitPoint(const vector3& Point, f32 Dist, radian Pitch, radian Yaw)
 {
     vector3 Pos(0.0f, 0.0f, Dist);
 
@@ -772,7 +993,7 @@ void view::OrbitPoint(const vector3& Point, f32 Dist, radian Pitch, radian Yaw)
     HorizLookAt(V_WORLD, Point);
 }
 
-void view::GetPitchYaw(radian& Pitch, radian& Yaw)
+inline void view::GetPitchYaw(radian& Pitch, radian& Yaw)
 {
     matrix4 V2W;
     GetV2WMatrix(V2W);
@@ -782,7 +1003,7 @@ void view::GetPitchYaw(radian& Pitch, radian& Yaw)
     V.PitchYaw(Pitch, Yaw);
 }
 
-void view::GetYaw(radian& Yaw)
+inline void view::GetYaw(radian& Yaw)
 {
     matrix4 V2W;
     GetV2WMatrix(V2W);
@@ -792,9 +1013,14 @@ void view::GetYaw(radian& Yaw)
     Yaw = V.Yaw();
 }
 
+extern "C" void* x_memset__FPvii(void*, int, int);
+extern "C" void __builtin_delete(void*);
+
 extern "C" void fn_8001166C(view* self, s32 flag)
 {
-    // Destructor cleanup helper
+    x_memset__FPvii(self, 0, 4);
+    if (flag & 1)
+        __builtin_delete(self);
 }
 
 // --- End src/game/view_lookat.cpp ---

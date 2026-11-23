@@ -183,11 +183,24 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
         if cre and cre[0] in ("R_PPC_REL14", "R_PPC_REL24"):
             lt = local_target(cre[1])
             if lt is not None:
-                tt = branch_target(tw, to)
+                # Relocated target words are addends, not resolved addresses.
+                # Named relocations are checked by function identity below.
+                tt = local_target(tre[1]) if tre else branch_target(tw, to)
                 same_op = (tw >> 26) == (cw >> 26)
-                if (tt == lt and same_op) or (
-                        tre is not None and tsym_off
-                        and tre[1] in tsym_off and tsym_off[tre[1]] == lt
+                # A preceding nonmatching function can move this function in
+                # the candidate section. Internal branches must still land at
+                # the same instruction relative to their own function entry.
+                same_relative_target = (tt is not None
+                    and toff <= tt < toff + size
+                    and coff <= lt < coff + size
+                    and tt - toff == lt - coff)
+                same_absolute_target = tt == lt
+                if (tt is not None and
+                        (toff <= tt < toff + size or coff <= lt < coff + size)):
+                    same_absolute_target = same_relative_target
+                if ((same_absolute_target or same_relative_target) and same_op) or (
+                        tre is not None and csym_off
+                        and tre[1] in csym_off and csym_off[tre[1]] == lt
                         and same_op):
                     if (tw >> 26) == 16:
                         ok = (tw & 0x03FF0000) == (cw & 0x03FF0000)
@@ -200,8 +213,9 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
                 # defined in this object, compare its offset to the retail
                 # target.
                 rt = local_target(tre[1]) if tre else None
-                if (rt is not None and csym_off and cre[1] in csym_off
-                        and branch_target(tw, to) == csym_off[cre[1]]):
+                if (rt is not None and csym_off and tsym_off
+                        and cre[1] in csym_off and cre[1] in tsym_off
+                        and rt == tsym_off[cre[1]]):
                     if (tw >> 26) == 16:
                         ok = (tw & 0x03FF0000) == (cw & 0x03FF0000)
                     else:
@@ -257,8 +271,8 @@ def verify(target, compiled, all_symbols=False, symbol=None):
     trel = read_relocs(target)
     crel = read_relocs(compiled)
     owned_rodata = matching_owned_rodata(target, compiled)
-    csym_off = {n: v for v, t, n in symbols(compiled)}
-    tsym_off = {n: v for v, t, n in symbols(target)}
+    csym_off = {n: v for v, n in text_symbols(compiled)}
+    tsym_off = {n: v for v, n in text_symbols(target)}
     tsyms = text_symbols(target)
     csyms = text_symbols(compiled)
     if symbol:

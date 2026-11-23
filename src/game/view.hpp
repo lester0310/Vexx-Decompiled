@@ -171,7 +171,7 @@ struct view
     enum system
     {
         V_WORLD,
-        V_CAMERA,
+        V_CAMERA
     };
     
     enum axis
@@ -281,6 +281,8 @@ struct view
     f32         m_FrustumSX;
     f32         m_FrustumSY;
 
+    s32         m_Pad110;
+    s32         m_Pad114;
     vector3     m_VETL, m_VEBL, m_VETR, m_VEBR;
     system      m_VESystem;
 
@@ -288,8 +290,6 @@ struct view
     f32         m_TopD, m_BotD, m_LftD, m_RgtD, m_NearD, m_FarD;
     system      m_VPSystem;
 
-    s32         m_Pad1A8;
-    s32         m_Pad1AC;
     u32         m_DirtyFlags;
 };
 
