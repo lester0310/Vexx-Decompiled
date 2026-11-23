@@ -406,7 +406,7 @@ config.libs = [
             Object(Matching, "game/hud_fade_alpha.cpp"),
             Object(Matching, "game/hud_screen_bounds.cpp"),
             Object(NonMatching, "game/astani_font_metrics.cpp"),
-            Object(NonMatching, "game/astani_decode_char.cpp"),
+            Object(Matching, "game/astani_decode_char.cpp"),
             Object(Matching, "game/astani_text_factory.cpp"),
             Object(NonMatching, "game/astani_text_ctor.cpp"),
             Object(Matching, "game/astani_char_spacing.cpp"),

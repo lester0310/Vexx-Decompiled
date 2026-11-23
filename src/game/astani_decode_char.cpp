@@ -33,9 +33,10 @@ void fn_80159E28(char* self) {
     }
 
     const float* pf0 = &lbl_80275080;
-    if (*(float*)(self + 0x348) > *pf0) {
+    float current = *(float*)(self + 0x348);
+    if (current > *pf0) {
         *(int*)(self + 0x2f8) = 0;
-        fn_800D6AB4(self, *pf0);
+        fn_800D6AB4(self, current);
 
         char* vtab = *(char**)(self + 0x260);
         short offset = *(short*)(vtab + 0x378);

@@ -1232,14 +1232,6 @@
     "notes": "Closed Class 6 compiler idiom (subfic/adde into cr7 booleanized pointer check)"
   },
   {
-    "unit": "astani_decode_char",
-    "matched": 60,
-    "total": 63,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Haifa scheduler tie-breaking swap on lfs f1, 0x348(r31) and lfs f0, lbl_80275080"
-  },
-  {
     "unit": "fn_801b2fcc",
     "matched": 50,
     "total": 62,
