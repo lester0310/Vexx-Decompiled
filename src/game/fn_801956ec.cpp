@@ -7,11 +7,16 @@ extern const float lbl_8027CDB4;
 extern const float lbl_8027CDB0;
 
 void fn_8017283C(void *self);
-float *fn_8022DBB4(float *a, float *b);
+float *fn_8022DBB4(float *a, float *b) __asm__("fn_0x8022DBB4");
 void *fn_800D231C(void *self);
 
 void fn_801956EC(void *object) {
     char *self = (char *)object;
+    struct {
+        float arg0;
+        float arg1;
+        int pad[4];
+    } frame;
     *(unsigned char *)(self + 0x70) = 1;
     fn_8017283C(self);
 
@@ -21,17 +26,16 @@ void fn_801956EC(void *object) {
         : lbl_8027CDB4;
     float second = lbl_8027CDB0;
 
-    float args[2];
-    args[0] = first;
-    args[1] = second;
-    float *result = fn_8022DBB4(&args[0], &args[1]);
+    frame.arg0 = first;
+    frame.arg1 = second;
+    float *result = fn_8022DBB4(&frame.arg0, &frame.arg1);
     float value = *result;
 
     void *linked = fn_800D231C(self);
     *(float *)((char *)linked + 0x18) = value;
 
-    *(float *)(self + 0xA94) = second;
     *(int *)(self + 0x268) = 1;
     *(int *)(self + 0xA90) = 0;
+    *(float *)(self + 0xA94) = second;
 }
 }
