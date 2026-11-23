@@ -1,6 +1,4 @@
-// NONMATCHING: 288/292 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: fn_8016c84c | FAIL size 288/292 | 0 | 3
+// MATCHING: 73/73 instructions (292 bytes)
 
 extern "C" {
 extern const float lbl_802A7A50;
@@ -15,6 +13,9 @@ void fn_8017A820(void*, int);
 
 extern "C" void fn_8016C84C(char* self)
 {
+    char stack_pad[5];
+    (void)stack_pad;
+
     if (*reinterpret_cast<float*>(self + 2116) < lbl_802A7A50)
         *reinterpret_cast<float*>(*reinterpret_cast<char**>(self + 276) + 20) =
             lbl_8027A0E4;
@@ -38,11 +39,17 @@ extern "C" void fn_8016C84C(char* self)
         if (st == 25 && fn_80181D9C(self) == 0)
             flag = 0;
         if (flag) {
+            struct VSlot {
+                short delta;
+                short pad;
+                void (*fn)(void*, int);
+            };
             char* tbl = *reinterpret_cast<char**>(self + 608);
             short off = *reinterpret_cast<short*>(tbl + 608);
-            void (*fn)(void*, int) =
-                *reinterpret_cast<void (**)(void*, int)>(tbl + 612);
-            fn(self + off, fn_8019801C(self));
+            VSlot* slot = reinterpret_cast<VSlot*>(tbl + 608);
+            char* adjThis = self + off;
+            int arg = fn_8019801C(self);
+            slot->fn(adjThis, arg);
             return;
         }
     }
