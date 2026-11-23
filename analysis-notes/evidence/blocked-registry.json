@@ -16,14 +16,6 @@
     "notes": "player_glide_landing | BLOCKED | 104/105 | frame +8 / block placement (tail merge)"
   },
   {
-    "unit": "player_water_current",
-    "matched": 416,
-    "total": 412,
-    "class": "register-matrix",
-    "worktree": "vexx-w8-b",
-    "notes": "player_water_current | BLOCKED | 104/103 | register matrix (constant caching in FPRs)"
-  },
-  {
     "unit": "player_target_search",
     "matched": 372,
     "total": 376,

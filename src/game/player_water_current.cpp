@@ -6,13 +6,13 @@
 
 // 0x80178398: Water current vector accumulation onto player position
 extern "C" {
-extern const float lbl_8027A568;
-extern const float lbl_8027A56C;
-extern const float lbl_8027A570;
-extern const float lbl_8027A574;
-extern const float lbl_8027A578;
-extern const float lbl_8027A57C;
-extern const float lbl_8027A580;
+extern float lbl_8027A568;
+extern float lbl_8027A56C;
+extern float lbl_8027A570;
+extern float lbl_8027A574;
+extern float lbl_8027A578;
+extern float lbl_8027A57C;
+extern float lbl_8027A580;
 
 float fn_80251A60(void*, int);
 int fn_80251790(void*, int);
@@ -27,40 +27,43 @@ struct WaterCurrent {
 
 void fn_80178398(void* self, WaterCurrent* current, float amount)
 {
-    char* p = static_cast<char*>(self);
-    if (current->state == 0)
+    char* p = static_cast<char*>(self); volatile char reservation[8];
+    if (*(int*)((char*)current) == 0)
         return;
 
-    current->timer += amount;
+    *(float*)((char*)current+4) += amount;
 
-    switch (current->state)
+    switch (*(int*)((char*)current))
     {
     case 1:
     {
         float base = *reinterpret_cast<float*>(p + 0x3B0);
+        const float* threshold=&lbl_8027A56C;
+        const float* duration=&lbl_8027A568;
         float coef = fn_80251A60(p + 0x530, 11);
-        if (coef > lbl_8027A56C)
+        if (coef > *threshold)
         {
-            coef = (coef - lbl_8027A56C) * lbl_8027A570;
+            coef -= *threshold;
+            coef *= lbl_8027A570;
             coef = coef * coef;
         }
         float v = base * coef;
-        current->value = current->value < v ? v : current->value;
-        current->value2 = fn_8011750C(lbl_8027A574, current->value,
-                                      current->timer, lbl_8027A568);
-        if (current->timer > lbl_8027A568)
+        *(float*)((char*)current+8) = *(float*)((char*)current+8) >= v ? *(float*)((char*)current+8) : v;
+        *(float*)((char*)current+12) = fn_8011750C(lbl_8027A574, *(float*)((char*)current+8),
+                                      *(float*)((char*)current+4), *duration);
+        if (*(float*)((char*)current+4) > *duration)
         {
-            current->state = 2;
-            current->value2 = current->value;
-            current->timer = lbl_8027A574;
+            *(int*)((char*)current) = 2;
+            *(float*)((char*)current+12) = *(float*)((char*)current+8);
+            *(float*)((char*)current+4) = lbl_8027A574;
         }
         break;
     }
     case 2:
-        if (current->timer > lbl_8027A578)
+        if (*(float*)((char*)current+4) > lbl_8027A578)
         {
-            current->state = 3;
-            current->timer = lbl_8027A574;
+            *(int*)((char*)current) = 3;
+            *(float*)((char*)current+4) = lbl_8027A574;
         }
         break;
     case 3:
@@ -68,14 +71,13 @@ void fn_80178398(void* self, WaterCurrent* current, float amount)
         float scale = lbl_8027A57C;
         if (fn_80251790(p + 0x530, 11) == 0)
             scale = lbl_8027A580;
-        current->value2 = fn_8011750C(current->value, lbl_8027A574,
-                                      current->timer, scale);
-        if (current->timer < scale)
+        *(float*)((char*)current+12) = fn_8011750C(*(float*)((char*)current+8), lbl_8027A574,
+                                      *(float*)((char*)current+4), scale);
+        if (!(*(float*)((char*)current+4) >= scale))
             break;
-        current->state = 0;
-        current->value = lbl_8027A574;
-        current->timer = lbl_8027A574;
-        current->value2 = lbl_8027A574;
+        *(int*)((char*)current) = 0;
+        float zero=lbl_8027A574;
+        *(float*)((char*)current+4)=zero; *(float*)((char*)current+12)=zero; *(float*)((char*)current+8)=zero;
         break;
     }
     }
