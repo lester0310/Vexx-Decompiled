@@ -1,3 +1,4 @@
+
 struct Color {
     unsigned char b0;
     unsigned char b1;
@@ -5,10 +6,10 @@ struct Color {
     unsigned char b3;
 
     inline void SetFromU32(unsigned int raw) {
-        b3 = (unsigned char)(raw >> 24);
-        b1 = (unsigned char)(raw >> 8);
-        b2 = (unsigned char)(raw >> 16);
-        b0 = (unsigned char)raw;
+        b3 = raw >> 24;
+        b2 = (raw & 0x00FF0000) >> 16;
+        b1 = (raw & 0x0000FF00) >> 8;
+        b0 = raw;
     }
 };
 
