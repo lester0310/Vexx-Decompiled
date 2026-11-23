@@ -1,27 +1,30 @@
+struct PlayerSub {
+    int mode;
+};
+
+struct Player {
+    char pad[0x144];
+    PlayerSub* sub;
+
+    inline bool IsNull() const {
+        return sub == 0;
+    }
+
+    inline int GetMode() const {
+        return IsNull() ? 0 : sub->mode;
+    }
+};
+
 extern "C" {
 int fn_800D01BC(void*);
 
-static inline int get_val(char* q, bool is_null) {
-    int v = 0;
-    if (!is_null) v = *(int*)q;
-    return v;
-}
-
-int fn_80181ECC(char* self) {
-    char* sub = *(char**)(self + 0x144);
-    int val = 0;
-    int v4;
-    bool is_null = (sub == 0);
-    if (!is_null) val = *(int*)sub;
-    if (val == 2) goto check_flag;
-    if (get_val(sub, is_null) == 3) goto check_flag;
-    if (get_val(sub, is_null) == 4) goto check_flag;
-    v4 = 0;
-    if (!is_null) v4 = *(int*)sub;
-    if (v4 == 5) {
-check_flag:
+int fn_80181ECC(Player* self) {
+    if (self->GetMode() == 2 ||
+        self->GetMode() == 3 ||
+        self->GetMode() == 4 ||
+        self->GetMode() == 5) {
         int bit_set = 1;
-        if ((*(unsigned int*)(self + 0x44) & 0x00040000) == 0)
+        if ((*(unsigned int*)((char*)self + 0x44) & 0x00040000) == 0)
             bit_set = 0;
         if (bit_set == 0) {
             goto ret_one;

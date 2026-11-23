@@ -359,7 +359,7 @@ config.libs = [
             Object(NonMatching, "game/player_attack_air.cpp"),
             Object(NonMatching, "game/player_claw_spin.cpp"),
             Object(NonMatching, "game/player_spin_cutoff.cpp"),
-            Object(NonMatching, "game/player_attack_knockback.cpp"),
+            Object(Matching, "game/player_attack_knockback.cpp"),
             Object(NonMatching, "game/player_combo_counter.cpp"),
             Object(NonMatching, "game/player_uppercut.cpp"),
             Object(NonMatching, "game/player_dive_strike.cpp"),
