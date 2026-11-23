@@ -27,9 +27,12 @@ extern "C" int fn_80197338(const void* player, const void* actor)
 {
     const float* a = reinterpret_cast<const float*>(static_cast<const char*>(player) + 0x48);
     const float* b = reinterpret_cast<const float*>(static_cast<const char*>(actor) + 0x48);
-    float x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2];
-    if (x_sqrt(x * x + y * y + z * z) < lbl_802A7B10)
-        return fn_800D5650(player, actor) < lbl_802A7B14;
+    struct Vec {float x,y,z;};
+    Vec delta; Vec* d=&delta; *d=*(const Vec*)b;
+    const Vec* base=(const Vec*)a;
+    d->x-=base->x; d->y-=base->y; d->z-=base->z;
+    if (x_sqrt(d->x*d->x + d->y*d->y + d->z*d->z) < lbl_802A7B10)
+        if (fn_800D5650(player, actor) < lbl_802A7B14) return 1;
     return 0;
 }
 
@@ -41,9 +44,9 @@ extern "C" void fn_80197400(void* player, int attack)
     ++*reinterpret_cast<unsigned int*>(p + 0x7C0);
     *reinterpret_cast<int*>(p + 0x7C4) = 0;
     const int* mode = *reinterpret_cast<const int* const*>(p + 0x144);
-    int current = mode != 0 ? *mode : 0;
-    if (current != 0xDC && current != 0xDF)
-        reinterpret_cast<safe_ptr<CActor>*>(p + 0x578)->link(0);
+    bool missing=mode==0;
+    int current = !missing ? *mode : 0;
+    if(current!=0xDC) { int second=0; if(!missing)second=*mode; if(second!=0xDF) reinterpret_cast<safe_ptr<CActor>*>(p+0x578)->link(0); }
 }
 
 

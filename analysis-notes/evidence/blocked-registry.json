@@ -384,14 +384,6 @@
     "notes": "store order + missing lbl_80275450 constant load"
   },
   {
-    "unit": "fn_80166104",
-    "matched": 77,
-    "total": 83,
-    "class": "register-matrix",
-    "worktree": "r17a-5",
-    "notes": "stmw r27 vs r29, frame 64 vs 56, out[5] scheduled early"
-  },
-  {
     "unit": "fn_8016e194",
     "matched": 72,
     "total": 77,
