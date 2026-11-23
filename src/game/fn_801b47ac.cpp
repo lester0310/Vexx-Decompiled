@@ -1,11 +1,27 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b47ac
-// Address: 0x801B47AC - 0x801B4850 (size 0xA4)
-// Symbol: fn_801B47AC (fn_801B47AC)
-
-
 
 extern "C" {
-void fn_801B47AC() {
-    // Subsystem routine
+extern void* lbl_802BBDF8;
+extern char lbl_8031EAFC;
+extern const float lbl_80281EEC;
+
+void* __nw__FUi(unsigned int);
+void fn_801B0C6C(void* self, void* a, void* b, void* c);
+void __t8safe_ptr1Z6CActor(void* self);
+void link__t8safe_ptr1Z6CActorP6CActor(void* self, void* target);
+void* __cl__Ct8safe_ptr1Z6CActor(const void* self);
+
+void* fn_801B47AC(void* a, void* b, void* c) {
+    char* obj = (char*)__nw__FUi(0x680);
+    fn_801B0C6C(obj, a, b, c);
+    *(void**)(obj + 0x260) = &lbl_802BBDF8;
+    __t8safe_ptr1Z6CActor(obj + 0x648);
+    __t8safe_ptr1Z6CActor(obj + 0x654);
+    float z = lbl_80281EEC;
+    *(float*)(obj + 0x668) = z;
+    *(float*)(obj + 0x670) = z;
+    *(float*)(obj + 0x674) = z;
+    link__t8safe_ptr1Z6CActorP6CActor(obj + 0x648, 0);
+    link__t8safe_ptr1Z6CActorP6CActor(&lbl_8031EAFC, obj);
+    return __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EAFC);
 }
 }
