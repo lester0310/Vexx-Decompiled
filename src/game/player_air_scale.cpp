@@ -1,63 +1,58 @@
-extern "C" float x_sqrt__Ff(float value);
-
-// The enclosing movement code calls this helper before gliding calculations.
-// Mode and field names remain unknown; the constants are from the retail DOL.
-extern "C" float fn_8016A860(const void* player)
-{
-    const char* p = static_cast<const char*>(player);
-    const int* modePointer = *reinterpret_cast<const int* const*>(p + 0x144);
-    int mode = modePointer != 0 ? *modePointer : 0;
-    float scale = *reinterpret_cast<const float*>(p + 0xAFC);
-
-    if (mode == 0x25)
-        return 0.0f;
-    if (mode == 0x1F || mode == 0x20)
-    {
-        const char* physics = *reinterpret_cast<const char* const*>(p + 0x114);
-        float x = 0.0f;
-        float z = 0.0f;
-        if (physics != 0)
-        {
-            x = *reinterpret_cast<const float*>(physics + 0x1C);
-            z = *reinterpret_cast<const float*>(physics + 0x24);
-        }
-        float speed = x_sqrt__Ff(x * x + z * z);
-        if (speed > 20.0f)
-            speed = 20.0f;
-        scale *= (1.0f - speed / 20.0f) * 0.3f + 0.2f;
-    }
-    return scale;
+// NONMATCHING unit: first helper matches; companion pointer-base setup differs.
+extern "C" {
+extern const float lbl_80279FBC;
+extern const float lbl_80279FC0;
+extern const float lbl_80279FC4;
+extern const float lbl_80279FC8;
+extern const float lbl_80279FCC;
+extern const float lbl_80279FD0;
+extern const float lbl_80279FD4;
+extern const float lbl_80279FD8;
+extern const float lbl_80279FDC;
+extern const float lbl_80279FE0;
+extern const float lbl_80279FE4;
+extern const float m_ZeroVector__6CActor[3];
+float x_sqrt__Ff(float);
 }
-
-// The caller selects another air-control parameter. Modes 0x1F and 0x20
-// apply the speed factor a second time; mode 2 first overrides the base.
-extern "C" float fn_8016A95C(const void* player)
-{
-    const char* p = static_cast<const char*>(player);
-    float scale = fn_8016A860(player);
-    if (*reinterpret_cast<const int*>(p + 0x8AC) == 2)
-        scale = *reinterpret_cast<const float*>(p + 0x4A8);
-
-    const int* mode = *reinterpret_cast<const int* const*>(p + 0x144);
-    int current = mode != 0 ? mode[0] : 0;
-    if (current == 0x25)
-        return 0.7f;
-    if (current == 0x1E && mode[1] == 0x25)
-        return 0.25f;
-    if (current == 0x1F || current == 0x20)
-    {
-        const char* physics = *reinterpret_cast<const char* const*>(p + 0x114);
-        float x = 0.0f;
-        float z = 0.0f;
-        if (physics != 0)
-        {
-            x = *reinterpret_cast<const float*>(physics + 0x1C);
-            z = *reinterpret_cast<const float*>(physics + 0x24);
-        }
-        float speed = x_sqrt__Ff(x * x + z * z);
-        if (speed > 20.0f)
-            speed = 20.0f;
-        scale *= (1.0f - speed / 20.0f) * 0.3f + 0.2f;
-    }
-    return scale;
+struct V {float x,y,z;};
+struct Frame {V velocity;char gap[4];float scale;};
+extern "C" float fn_8016A860(const void* player) {
+ const char* p=(const char*)player;Frame frame;
+ const int* mode=*(const int*const*)(p+0x144);
+ frame.scale=*(const float*)(p+0xAFC);
+ int current=mode?*mode:0;
+ switch(current){case 0x25:frame.scale=lbl_80279FBC;break;
+ case 0x1f:case 0x20: {
+ float* scale=&frame.scale;
+ const char* physics=*(const char*const*)(p+0x114);
+ const V* source=physics?(const V*)(physics+0x1C):(const V*)m_ZeroVector__6CActor;
+ int x=*(const int*)&source->x,y=*(const int*)&source->y,z=*(const int*)&source->z;
+ *(int*)&frame.velocity.z=z; *(int*)&frame.velocity.x=x; *(int*)&frame.velocity.y=y;
+ float speed=x_sqrt__Ff(frame.velocity.x*frame.velocity.x+frame.velocity.z*frame.velocity.z);
+ float limit=lbl_80279FC0; float clamped=speed; if(speed>limit)clamped=limit;
+ speed=lbl_80279FC4-clamped/limit; speed=speed*lbl_80279FC8+lbl_80279FCC; *scale *= speed;
+}break;}
+ return frame.scale;
+}
+extern "C" float fn_8016A95C(const void* player) {
+ const char* p=(const char*)player;Frame frame;
+ frame.scale=fn_8016A860(player);
+ if(*(const int*)(p+0x8ac)==2)frame.scale=*(const float*)(p+0x4a8);
+ const int* mode=*(const int*const*)(p+0x144);
+ const int* copy=mode;
+ bool missing=mode==0;
+ int current=0;if(!missing)current=*copy;
+ switch(current){case 0x25:frame.scale=lbl_80279FD0;break;
+ case 0x1e:{int previous=0;copy=(const int*)previous;if(!missing)previous=mode[1];copy=(const int*)current;if(previous==0x25)frame.scale=lbl_80279FD4;break;}
+ case 0x1f:case 0x20:{
+ float* scale=&frame.scale;
+ const char* physics=*(const char*const*)(p+0x114);
+ const V* source=physics?(const V*)(physics+0x1C):(const V*)m_ZeroVector__6CActor;
+ int x=*(const int*)&source->x,y=*(const int*)&source->y,z=*(const int*)&source->z;
+ *(int*)&frame.velocity.z=z; *(int*)&frame.velocity.x=x; *(int*)&frame.velocity.y=y;
+ float speed=x_sqrt__Ff(frame.velocity.x*frame.velocity.x+frame.velocity.z*frame.velocity.z);
+ float limit=lbl_80279FD8; float clamped=speed; if(speed>limit)clamped=limit;
+ speed=lbl_80279FDC-clamped/limit; speed=speed*lbl_80279FE0+lbl_80279FE4; *scale *= speed;
+}break;}
+ return frame.scale;
 }

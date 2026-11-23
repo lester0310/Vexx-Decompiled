@@ -555,9 +555,9 @@
     "unit": "fn_80196a84",
     "matched": 31,
     "total": 35,
-    "class": "bool-idiom",
+    "class": "register-allocation",
     "worktree": "main",
-    "notes": "Retail subfic/adde bool idiom + redundant mr after bool test; reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
+    "notes": "Retry 2026-11-23: materialized inner OR flag and preserved pointer copy restore 140-byte size. Strict 31/35; r10/r11 allocation differs in four instruction positions. Report 99.42857%. See retry-six-2026-11-23.md."
   },
   {
     "unit": "fn_801b0078",
