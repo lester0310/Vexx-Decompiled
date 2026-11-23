@@ -1,10 +1,13 @@
-// NONMATCHING: 78/79 instructions (+4 bytes)
-// BLOCKER: frame-size
-// NOTES: frame 0xa0 vs 0xa8; store order
+// MATCHING: 79/79 instructions (316 bytes)
 
 // 0x80184420: Calculate forward aiming vector for object toss
 struct Vec3 {
     float x, y, z;
+};
+
+struct PosFrame {
+    Vec3 pos;
+    char pad[5];
 };
 
 struct CCollision {
@@ -29,29 +32,30 @@ void fn_80184420(void* self) {
     CCollision collision;
     CCollision* col = &collision;
     Vec3 direction;
+    Vec3* pDir = &direction;
     direction.x = radius;
-    direction.y = lbl_8027C1C4;
-    direction.z = radius;
+    pDir->y = lbl_8027C1C4;
+    pDir->z = radius;
 
-    Vec3 pos;
+    PosFrame posFrame;
 
     void* level = *(void**)(p + 0x58);
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             level, col, self, 3, reinterpret_cast<const Vec3*>(p + 0x48),
-            &direction, radius) != 0) {
-        pos = *reinterpret_cast<Vec3*>(col->data + 0x18);
-
-        float a = lbl_8031E3AC;
+            pDir, radius) != 0) {
+        posFrame.pos = *reinterpret_cast<Vec3*>(col->data + 0x18);
+        const float* pA = &lbl_8031E3AC;
+        float a = *pA;
         if (a < radius) {
             a = -a;
         }
-        pos.y += a + lbl_802A7A20;
+        posFrame.pos.y += a + lbl_802A7A20;
 
-        SetPosition__6CActorFRC7vector3(self, &pos);
+        SetPosition__6CActorFRC7vector3(self, &posFrame.pos);
 
         *reinterpret_cast<CCollision*>(p + 0x8C8) = *col;
-        *(int*)(p + 0x84C) = 1;
         *(void**)(p + 0x8C4) = p + 0x8C8;
+        *(int*)(p + 0x84C) = 1;
     }
 }
 }

@@ -374,7 +374,7 @@ config.libs = [
             Object(NonMatching, "game/player_carry_throw.cpp"),
             Object(Matching, "game/player_carry_drop.cpp"),
             Object(NonMatching, "game/player_carry_walk.cpp"),
-            Object(NonMatching, "game/player_carry_throw_angle.cpp"),
+            Object(Matching, "game/player_carry_throw_angle.cpp"),
             Object(Matching, "game/player_carry_release.cpp"),
             Object(NonMatching, "game/player_carry_weight.cpp"),
             Object(NonMatching, "game/player_carry_align.cpp"),
