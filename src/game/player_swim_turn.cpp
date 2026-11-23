@@ -6,19 +6,26 @@ struct Player {
     char pad[0x144];
     PlayerSub* sub;
 
-    int GetMode() const {
-        return sub ? sub->mode : 0;
+    inline bool IsNull() const {
+        return sub == 0;
+    }
+
+    inline int GetMode() const {
+        return IsNull() ? 0 : sub->mode;
     }
 };
 
 extern "C" int fn_80178218(Player* player) {
-    if (player->GetMode() == 0x41) return 1;
-    if (player->GetMode() == 0x42) return 1;
-    if (player->GetMode() == 0x44) return 1;
-    if (player->GetMode() == 0x43) return 1;
-    if (player->GetMode() == 0xd8) return 1;
-    if (player->GetMode() == 0xd9) return 1;
-    if (player->GetMode() == 0xda) return 1;
-    if (player->GetMode() == 0xdb) return 1;
-    return 0;
+    int ret = 0;
+    if (player->GetMode() == 0x41 ||
+        player->GetMode() == 0x42 ||
+        player->GetMode() == 0x44 ||
+        player->GetMode() == 0x43 ||
+        player->GetMode() == 0xd8 ||
+        player->GetMode() == 0xd9 ||
+        player->GetMode() == 0xda ||
+        player->GetMode() == 0xdb) {
+        ret = 1;
+    }
+    return ret;
 }
