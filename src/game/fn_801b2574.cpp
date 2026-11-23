@@ -1,11 +1,33 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b2574
-// Address: 0x801B2574 - 0x801B263C (size 0xC8)
-// Symbol: fn_801B2574 (fn_801B2574)
-
-
-
 extern "C" {
-void fn_801B2574() {
-    // Subsystem routine
+extern const char* lbl_802A7BFC;
+extern const char* lbl_802A7C00;
+
+void fn_801C42D0(void*);
+int x_strcmp__FPCcT0(const char*, const char*);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+void fn_802256C0(void*);
+
+static inline bool HasPtr(const void* p) {
+    return p != 0;
+}
+
+void fn_801B2574(char* self) {
+    fn_801C42D0(self);
+
+    char* level = *(char**)(self + 0x58);
+    char* list = *(char**)(level + 0xAC);
+    char* iter = 0;
+    if (*(int*)(list + 8) != 0) {
+        iter = *(char**)list;
+    }
+
+    while (HasPtr(iter)) {
+        if (x_strcmp__FPCcT0(*(const char**)(iter + 0x74), lbl_802A7BFC) == 0) {
+            link__t8safe_ptr1Z6CActorP6CActor(self + 0x648, iter);
+        } else if (x_strcmp__FPCcT0(*(const char**)(iter + 0x74), lbl_802A7C00) == 0) {
+            link__t8safe_ptr1Z6CActorP6CActor(self + 0x654, iter);
+        }
+        fn_802256C0(&iter);
+    }
 }
 }

@@ -1,11 +1,45 @@
-// Vexx (GJXP51) - Span Area 1: slidesonsurface_13cplayerobjectcfrc10ccollision
-// Address: 0x80199248 - 0x801992FC (size 0xB4)
-// Symbol: SlidesOnSurface__13CPlayerObjectCFRC10CCollision (SlidesOnSurface__13CPlayerObjectCFRC10CCollision)
-
-
-
 extern "C" {
-void SlidesOnSurface__13CPlayerObjectCFRC10CCollision() {
-    // Subsystem routine
+extern const float lbl_8027CF98;
+extern char* _g_JinxedGame;
+
+int SlidesOnSurface__13CPlayerObjectCFRC10CCollision(const char* self, const char* col) {
+    int r8 = 0;
+    int r10 = 0;
+    int r0 = 0;
+
+    float* p512 = *(float**)(self + 512);
+    if (p512 != 0) {
+        if (p512[1] <= lbl_8027CF98) {
+            r0 = 1;
+        }
+    }
+    if (r0 != 0) {
+        return 0;
+    }
+
+    const char* p0 = *(const char* const*)(col + 0);
+    if (p0 != 0 && (*(const unsigned char*)(p0 + 25) & 16) != 0) {
+        r8 = 1;
+    }
+
+    const char* p80 = *(const char* const*)(col + 80);
+    if (p80 != 0) {
+        int r9 = 1;
+        if ((*(const unsigned int*)(p80 + 12) & 8) != 0) {
+        } else {
+            r9 = 0;
+        }
+        if (r9 != 0) {
+            r10 = 1;
+        }
+    }
+
+    if (*(const int*)(_g_JinxedGame + 336) == 0) {
+        return 0;
+    }
+    if (r10 != 0 || r8 != 0) {
+        return 1;
+    }
+    return 0;
 }
 }
