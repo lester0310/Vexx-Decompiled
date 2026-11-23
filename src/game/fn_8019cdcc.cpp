@@ -53,7 +53,7 @@ void* fn_8019CDCC(void* selfv)
         *(float*)(entry - 0x40) = initial;
         *(int*)(entry - 0x50) = -1;
         *(int*)(entry - 0x10) = 0;
-        *(int*)(entry - 0x70) = 0;
+        *(int*)(entry - 0x90) = 0;
         *(int*)(entry) = 0;
         entry += 4;
     }

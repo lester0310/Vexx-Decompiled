@@ -23,14 +23,14 @@ float fn_801A389C(void) {
     if (*(float*)(q + 0x108) < lbl_8027F970) {
         UpdateEffectiveTime__9CParticleFv(q);
     }
-    if (*(float*)(q + 0x108) >= lbl_8027F978) {
+    if (!(*(float*)(q + 0x108) < lbl_8027F978)) {
         b = b * lbl_8027F970;
     }
     char* r = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(r + 0x108) < lbl_8027F970) {
         UpdateEffectiveTime__9CParticleFv(r);
     }
-    if (*(float*)(r + 0x108) < lbl_8027F978) {
+    if (*(float*)(r + 0x108) >= lbl_8027F978) {
         return b + a;
     }
     return a * lbl_8027F970 + b;

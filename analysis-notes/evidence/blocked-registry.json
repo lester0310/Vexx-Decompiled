@@ -8,14 +8,6 @@
     "notes": "text_iterator_cause | FAIL size 892/896 | 0 | global register rotation self/actor (retail r29/r30 vs ours r30/"
   },
   {
-    "unit": "player_glide_landing",
-    "matched": 416,
-    "total": 420,
-    "class": "frame-size",
-    "worktree": "vexx-w8-b",
-    "notes": "player_glide_landing | BLOCKED | 104/105 | frame +8 / block placement (tail merge)"
-  },
-  {
     "unit": "player_target_search",
     "matched": 372,
     "total": 376,
@@ -61,7 +53,7 @@
     "total": 284,
     "class": "register-matrix",
     "worktree": "vexx-opus-4",
-    "notes": "fn_801bc018 | 0/71 | 284/288 | constructor store order / r27-r28 swap; plus empty-loop codegen: retail bdnz self (offset 0), ProDG 3.9.3 emits forward bdnz for every empty constant loop (same class as fn_801b7c10)"
+    "notes": "fn_801bc018 | 0/71 | 284/288 | constructor store order / r27-r28 swap; plus empty-loop codegen: retail bdnz self (offset 0), ProDG 3.9.3 emits forward bdnz for every empty constant loop (same class as fn_801b7c10); reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
   },
   {
     "unit": "csun_setup",
@@ -141,7 +133,7 @@
     "total": 248,
     "class": "codegen",
     "worktree": "vexx-w15-a",
-    "notes": "24 | `fn_801a389c` | 244/248 | +4 | codegen | `vexx-w15-a`"
+    "notes": "24 | `fn_801a389c` | 244/248 | +4 | codegen | `vexx-w15-a`; reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_801a3994",
@@ -157,7 +149,7 @@
     "total": 244,
     "class": "codegen",
     "worktree": "vexx-w14-e",
-    "notes": "fn_8019cdcc | 240 B vs 244 B | one missing `addi` pointer materialisation; compiler reuses one vector-base poi"
+    "notes": "fn_8019cdcc | 240 B vs 244 B | one missing `addi` pointer materialisation; compiler reuses one vector-base poi; reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_801af0f4",
@@ -173,7 +165,7 @@
     "total": 220,
     "class": "frame-size",
     "worktree": "vexx-w14-a",
-    "notes": "fn_8019ac68 | BLOCKED | size 216/220 (one instruction short)"
+    "notes": "fn_8019ac68 | BLOCKED | size 216/220 (one instruction short); reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_8019b570",
@@ -230,14 +222,6 @@
     "class": "register-matrix",
     "worktree": "vexx-w12-e",
     "notes": "## fn_801671cc \u2014 BLOCKED (closed class 4)"
-  },
-  {
-    "unit": "player_carry_pickup",
-    "matched": 184,
-    "total": 188,
-    "class": "register-matrix",
-    "worktree": "vexx-w12-e",
-    "notes": "## player_carry_pickup (`fn_80183A28`) \u2014 BLOCKED (closed class 4)"
   },
   {
     "unit": "fn_8019bb04",
@@ -573,7 +557,7 @@
     "total": 35,
     "class": "bool-idiom",
     "worktree": "main",
-    "notes": "Retail subfic/adde bool idiom + redundant mr after bool test"
+    "notes": "Retail subfic/adde bool idiom + redundant mr after bool test; reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_801b0078",
