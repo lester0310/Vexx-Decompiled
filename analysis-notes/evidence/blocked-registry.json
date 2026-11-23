@@ -857,11 +857,11 @@
   },
   {
     "unit": "fn_801b49c8",
-    "matched": 57,
+    "matched": 56,
     "total": 58,
-    "class": "store-scheduling",
+    "class": "instruction-scheduling",
     "worktree": "main",
-    "notes": "Irreducible single-schedule tie at 0x3c (li r4, 6; mr r5, r31 vs mr r5, r31; li r4, 6)"
+    "notes": "Reverified 2026-11-23: 56/58, two instruction positions swapped at 0x3c/0x40 (retail li r4,6; mr r5,r31). 81 focused candidates in five-focus-2026-11-23 did not resolve it; no proof of irreducibility. Production remains unchanged and NonMatching. See five-selected-promotions-2026-11-23.md."
   },
   {
     "unit": "fn_801b4b38",
