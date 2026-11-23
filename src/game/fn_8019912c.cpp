@@ -1,11 +1,34 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019912c
-// Address: 0x8019912C - 0x801991E4 (size 0xB8)
-// Symbol: fn_8019912C (fn_8019912C)
 
-
+struct Vec3 {
+    float x, y, z;
+    inline void Zero(float f) {
+        z = f;
+        y = f;
+        x = f;
+    }
+};
 
 extern "C" {
-void fn_8019912C() {
-    // Subsystem routine
+extern const Vec3 lbl_8031E440;
+extern const float lbl_8027CF94;
+void AddPhysics__6CActorFv(void*);
+int fn_801EF504(void*, int);
+
+void fn_8019912C(void* player) {
+    char* p = (char*)player;
+    char* base = p + 0xF68;
+    *(Vec3*)(p + 0x37E0) = lbl_8031E440;
+    *(int*)(base + 0x54) = 1;
+
+    if (*(void**)(p + 0x114) == 0)
+        AddPhysics__6CActorFv(p);
+    float zero = lbl_8027CF94;
+    ((Vec3*)(*(char**)(p + 0x114) + 0x1C))->Zero(zero);
+    ((Vec3*)(p + 0x11C))->Zero(zero);
+    *(int*)(p + 0xA64) = 2;
+    int res = fn_801EF504(base, 52);
+    *(int*)(base + 0x25EC) = res;
+*(int*)(base + 0x58) = 1;
+*(int*)(p + 0xBDC) = 0;
 }
 }
