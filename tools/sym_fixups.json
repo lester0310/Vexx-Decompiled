@@ -472,5 +472,11 @@
    "SetAnimationMultiplier__6CActorfi",
    "CActor::SetAnimationMultiplier"
   ]
+ ],
+ "fn_801b7e9c.o": [
+  [
+   "Update__Q26Bosses15CBaseNormalYabuf",
+   "Bosses::CBaseNormalYabu::Update"
+  ]
  ]
 }

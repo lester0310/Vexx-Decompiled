@@ -5,7 +5,7 @@ namespace Bosses {
 }
 
 extern "C" {
-extern const float lbl_8028256C;
+extern float lbl_8028256C;
 
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
@@ -18,6 +18,11 @@ static inline int ReadMode(const int* m, int isNull) {
 }
 
 void fn_801B7E9C(char* self, float dt) {
+    struct {
+        float tmp;
+        float pad[2];
+    } loc;
+
     ((Bosses::CBaseNormalYabu*)self)->Update(dt);
 
     int* pMode = *(int**)(self + 0x144);
@@ -42,8 +47,8 @@ void fn_801B7E9C(char* self, float dt) {
             *(float*)(timer + 8) = dur;
 
             float zero = lbl_8028256C;
-            float tmp = zero;
-            const float& mval = max__H1Zf_5x_stdRCX01T1_RCX01(*(float*)(timer + 8), tmp);
+            loc.tmp = zero;
+            float mval = max__H1Zf_5x_stdRCX01T1_RCX01(*(float*)(timer + 8), loc.tmp);
             *(float*)(timer + 12) = zero;
             *(float*)(timer + 8) = mval;
             *(int*)(self + 0x644) = 1;
