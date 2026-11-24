@@ -1,11 +1,69 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b2040
-// Address: 0x801B2040 - 0x801B21E0 (size 0x1A0)
-// Symbol: fn_801B2040 (fn_801B2040)
-
-
+struct Vec3 {
+    float x, y, z;
+    inline Vec3& operator-=(const Vec3& rhs) {
+        x -= rhs.x;
+        y -= rhs.y;
+        z -= rhs.z;
+        return *this;
+    }
+    inline Vec3& operator+=(const Vec3& rhs) {
+        x += rhs.x;
+        y += rhs.y;
+        z += rhs.z;
+        return *this;
+    }
+};
 
 extern "C" {
-void fn_801B2040() {
-    // Subsystem routine
+extern const float lbl_80281A28; // 10000.0f
+extern const float lbl_80281A2C; // 0.0f
+extern const float lbl_80281A30; // 1e-25f
+
+void fn_800C2D8C(void* self, int arg);
+void* Player__6CLevelCFi(void* level, int index);
+float x_1oversqrt__Ff(float x);
+void fn_801D3550(void* sub, const Vec3* vec);
+
+static inline int HasPtr(const void* p) {
+    int v = 1;
+    if (p == 0)
+        v = 0;
+    return v;
+}
+
+void fn_801B2040(char* self) {
+    fn_800C2D8C(self, 0);
+    *(float*)(self + 0x388) = *(float*)(self + 0x5BC);
+
+    char* mode = *(char**)(self + 0x144);
+    if (HasPtr(mode)) {
+        *(int*)(mode + 0x24) = 1;
+    }
+    *(int*)(self + 0x630) = 1;
+
+    Vec3* dir = (Vec3*)(self + 0x5D8);
+    char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+    const Vec3* pos = (const Vec3*)(self + 0x48);
+    *dir = *(const Vec3*)(player + 0x48);
+    *dir -= *pos;
+    dir->y = lbl_80281A2C;
+
+    float sq = dir->y * dir->y + dir->x * dir->x + dir->z * dir->z;
+    bool ok = (sq >= lbl_80281A30);
+    if (ok) {
+        float inv = x_1oversqrt__Ff(sq);
+        dir->x *= inv;
+        dir->y *= inv;
+        dir->z *= inv;
+    }
+
+    float scale = lbl_80281A28;
+    dir->x *= scale;
+    dir->y *= scale;
+    dir->z *= scale;
+    *dir += *pos;
+
+    fn_801D3550(self + 0x53C, dir);
+    fn_801D3550(self + 0x558, dir);
 }
 }

@@ -1,11 +1,50 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016e51c
-// Address: 0x8016E51C - 0x8016E6B8 (size 0x19C)
-// Symbol: fn_8016E51C (fn_8016E51C)
-
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_8016E51C() {
-    // Subsystem routine
+extern const float lbl_8027A194; // 0.0f
+extern const float lbl_8027A198; // 0.2f
+
+void AddPhysics__6CActorFv(void* self);
+void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
+int fn_80251790(void* sub, int arg);
+
+void fn_8016E51C(char* self) {
+    Vec3 v;
+    volatile char pad[4];
+    float zero = lbl_8027A194;
+    v.x = zero;
+    v.y = zero;
+    v.z = zero;
+
+    if (*(void**)(self + 0x114) == 0)
+        AddPhysics__6CActorFv(self);
+    *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = v;
+
+    char* mode = *(char**)(self + 0x144);
+    float modeTime = (mode != 0) ? *(float*)(mode + 0x10) : zero;
+    typedef void (*VFn)(void*, int);
+    if (modeTime > lbl_8027A198 && *(int*)(self + 0xBC0) != 0) {
+        char* vt = *(char**)(self + 0x260);
+        ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 30);
+
+        ForwardInWorld__6CActorCFv(&v, self);
+        v.x = -v.x * *(float*)(self + 0x434);
+        v.y = *(float*)(self + 0x438);
+        v.z = -v.z * *(float*)(self + 0x43C);
+
+        if (*(void**)(self + 0x114) == 0)
+            AddPhysics__6CActorFv(self);
+        *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = v;
+    } else if (*(int*)(self + 0xA34) != 0) {
+        if (fn_80251790(self + 0x530, 7) != 0) {
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 24);
+        } else {
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
+        }
+    }
 }
 }

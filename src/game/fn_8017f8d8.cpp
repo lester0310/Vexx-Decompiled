@@ -1,11 +1,69 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017f8d8
-// Address: 0x8017F8D8 - 0x8017FA6C (size 0x194)
-// Symbol: fn_8017F8D8 (fn_8017F8D8)
-
-
+struct ModeEntry {
+    int id;
+    int pad[3];
+    float* pSpeed;
+};
 
 extern "C" {
-void fn_8017F8D8() {
-    // Subsystem routine
+extern ModeEntry lbl_8031D470[194];
+extern void* _g_JinxedGame;
+int fn_80156684(void* game);
+
+static inline ModeEntry* FindModeEntry(int id) {
+    for (int i = 0; i < 194; i++) {
+        if (lbl_8031D470[i].id == id) {
+            return &lbl_8031D470[i];
+        }
+    }
+    return 0;
+}
+
+float fn_8017F8D8(char* self) {
+    volatile char pad[4];
+    int* pMode = *(int**)(self + 0x144);
+    int curId = pMode ? *pMode : 0;
+    float speed = *FindModeEntry(curId)->pSpeed;
+
+    int isNull = (pMode == 0);
+    int m = 0;
+    if (!isNull)
+        m = *pMode;
+
+    switch (m) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 36:
+        if (*(int*)(self + 0x8AC) == 2) {
+            speed = *(float*)(self + 0x49C);
+        }
+        if (fn_80156684(_g_JinxedGame) != 0) {
+            speed *= *(float*)(self + 0x4C8);
+        }
+        break;
+    case 30:
+        if (*(int*)(self + 0x8AC) == 2) {
+            speed = *(float*)(self + 0x49C);
+        } else {
+            int prevId = 0;
+            if (!isNull)
+                prevId = pMode[1];
+            speed = *FindModeEntry(prevId)->pSpeed;
+        }
+        break;
+    case 33:
+    case 34:
+    case 35:
+        speed = *(float*)(self + 0x4B4);
+        break;
+    case 47:
+    case 48:
+    case 49:
+        speed = *(float*)(self + 0x3FC);
+        break;
+    }
+    return speed;
 }
 }
