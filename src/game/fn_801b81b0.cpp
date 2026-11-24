@@ -1,11 +1,64 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b81b0
-// Address: 0x801B81B0 - 0x801B8354 (size 0x1A4)
-// Symbol: fn_801B81B0 (fn_801B81B0)
 
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_801B81B0() {
-    // Subsystem routine
+extern const float lbl_802825A4; // 2.75f
+extern const float lbl_802825A8; // 0.0f
+extern char lbl_8031EB48;
+
+char* __rf__17safe_ptrCFv(void* sp);
+void SetActive__6CActorFi(void* actor, int active);
+void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
+char* __cl__Ct8safe_ptr1Z6CActor(const void* sp);
+void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
+float x_atan2__Fff(float y, float x);
+void fn_800CB864(void* self, int a, int b, float f);
+
+void fn_801B81B0(char* self) {
+    struct {
+        Vec3 pos;
+        int pad0;
+        Vec3 diff;
+        int pad1;
+        Vec3 ang;
+        int pad2[2];
+    } loc;
+
+    char* sp = self + 0x61C;
+    SetActive__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
+
+    int idx = *(int*)(self + 0x5C8);
+    loc.pos = ((const Vec3*)(self + 0x580))[idx];
+    loc.pos.y += lbl_802825A4;
+    SetPosition__6CActorFRC7vector3(__rf__17safe_ptrCFv(sp), &loc.pos);
+
+    loc.diff = loc.pos;
+    char* target = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+    const Vec3* tPos = (const Vec3*)(target + 0x48);
+    float zero = lbl_802825A8;
+    loc.diff.x -= tPos->x;
+    loc.diff.y -= tPos->y;
+    loc.diff.y = zero;
+    loc.diff.z -= tPos->z;
+
+    char* obj = __rf__17safe_ptrCFv(sp);
+    *(unsigned char*)(obj + 0x32) |= 2;
+    if (*(int*)(obj + 0xF4) != 0) {
+        *(int*)(obj + 0xF4) = 0;
+        BuildAngles__15CSchizoRotationFRC10quaternion(&loc.ang, obj + 0xF8);
+        *(Vec3*)(obj + 0x108) = loc.ang;
+    }
+
+    Vec3* rot = (Vec3*)(obj + 0x108);
+    rot->y = x_atan2__Fff(loc.diff.x, loc.diff.z);
+    *(unsigned char*)(self + 0x3AD) = 1;
+    fn_800CB864(self, 1, 1, zero);
+
+    char* other = __rf__17safe_ptrCFv(self + 0x610);
+    typedef void (*VFn0)(void*);
+    char* vt = *(char**)(other + 0x260);
+    ((VFn0)*(void**)(vt + 0x1BC))(other + *(short*)(vt + 0x1B8));
 }
 }

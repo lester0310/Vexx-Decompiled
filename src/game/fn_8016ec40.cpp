@@ -1,11 +1,90 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016ec40
-// Address: 0x8016EC40 - 0x8016EE08 (size 0x1C8)
-// Symbol: fn_8016EC40 (fn_8016EC40)
 
+struct Vec3 {
+    float x, y, z;
+};
 
+class CPlayerObject {
+public:
+    void EndAttack();
+};
 
 extern "C" {
-void fn_8016EC40() {
-    // Subsystem routine
+extern const float lbl_8027A1C0; // 0.0f
+extern const float lbl_8027A1C4; // 15.0f
+extern const float lbl_8027A1C8; // 0.1f
+
+float fn_8016A064(void* self, float dt);
+void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
+void fn_8017A820(void* self, int flag);
+void fn_80197400(void* self, int flag);
+void Clear__20CRecentPlayerAttacks(void* attacks);
+void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
+float x_sqrt__Ff(float x);
+void fn_8019945C(void* self, const Vec3* vec, int flag, float arg);
+void fn_800D5944(void* self, int id);
+
+void fn_8016EC40(char* self, float dt) {
+    Vec3 fwd;
+    volatile char pad[20];
+    fn_8016A064(self, dt);
+
+    if (*(int*)(self + 0x84C) == 0) {
+        link__t8safe_ptr1Z6CActorP6CActor(self + 0x578, 0);
+        fn_8017A820(self, 1);
+        return;
+    }
+
+    if (*(float*)(self + 0xA60) > *(float*)(self + 0x380) ||
+        *(int*)(self + 0x590) >= *(int*)(self + 0x388)) {
+        *(int*)(self + 0x584) = 1;
+    }
+
+    if (*(unsigned char*)(self + 0x6C) == 0)
+        return;
+
+    float zero = lbl_8027A1C0;
+    float timer = *(float*)(self + 0x588);
+    if (timer > zero) {
+        *(float*)(self + 0x588) = timer - dt;
+        return;
+    }
+
+    if (*(int*)(self + 0x584) != 0) {
+        typedef void (*VFn)(void*, int);
+        char* vt = *(char**)(self + 0x260);
+        ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 223);
+        return;
+    }
+
+    ((CPlayerObject*)self)->EndAttack();
+    fn_80197400(self, 1);
+    Clear__20CRecentPlayerAttacks(self + 0x7C8);
+
+    ForwardInWorld__6CActorCFv(&fwd, self);
+    Vec3* pFwd = &fwd;
+    float targetLen = lbl_8027A1C4;
+    float len = x_sqrt__Ff(pFwd->y * pFwd->y + fwd.x * fwd.x + pFwd->z * pFwd->z);
+    float mult = (len > zero) ? (targetLen / len) : zero;
+    pFwd->x *= mult;
+    pFwd->y *= mult;
+    pFwd->z *= mult;
+
+    fn_8019945C(self, &fwd, 1, lbl_8027A1C8);
+
+    int anim = 221;
+    int state = *(int*)(self + 0x58C);
+    if (state == 1) {
+        *(int*)(self + 0x58C) = 2;
+        anim = 222;
+    } else if (state == 2) {
+        *(int*)(self + 0x58C) = 1;
+    } else {
+        *(int*)(self + 0x58C) = 2;
+        anim = 222;
+    }
+    fn_800D5944(self, anim);
+
+    *(int*)(self + 0x590) += 1;
+    *(float*)(self + 0x588) = *(float*)(self + 0x384);
 }
 }
