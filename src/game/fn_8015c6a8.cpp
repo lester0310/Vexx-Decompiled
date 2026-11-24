@@ -25,9 +25,9 @@ void fn_8015C6A8(char* self, float dt) {
     switch (state) {
     case 0:
         if (stillHolding == 0) {
-            *(float*)(self + 0x70) = zero;
             *(int*)(self + 0x74) = 1;
             *(float*)(self + 0x78) = zero;
+            *(float*)(self + 0x70) = zero;
         }
         break;
     case 1:
@@ -63,9 +63,9 @@ void fn_8015C6A8(char* self, float dt) {
         } else {
             float dur = *(float*)(self + 0x68);
             if (t >= dur) {
-                *(float*)(self + 0x70) = zero;
-                *(int*)(self + 0x74) = 0;
-                *(float*)(self + 0x78) = zero;
+*(int*)(self + 0x74) = 0;
+            *(float*)(self + 0x78) = zero;
+            *(float*)(self + 0x70) = zero;
             } else {
                 *(float*)(self + 0x78) = lbl_80275458 - (t / dur);
             }
