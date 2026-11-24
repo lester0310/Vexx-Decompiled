@@ -24,7 +24,7 @@ static inline Vec3* EnsurePhysicsVel(char* self) {
 }
 
 void fn_8016E6B8(char* self, float dt) {
-    volatile char pad[24];
+    volatile char pad[16];
     if (GetModeTime(self) < *(float*)(self + 0x368)) {
         float xzDamp = *(float*)(self + 0x36C);
         float yDamp = *(float*)(self + 0x370);
@@ -36,7 +36,8 @@ void fn_8016E6B8(char* self, float dt) {
 
         const char* phys = *(const char* const*)(self + 0x114);
         const Vec3* vel = (phys != 0) ? (const Vec3*)(phys + 0x1C) : &m_ZeroVector__6CActor;
-        float newY = vel->y * yDamp;
+        float newY = vel->y;
+        newY *= yDamp;
 
         EnsurePhysicsVel(self)->y = lbl_8027A19C;
 
