@@ -1,11 +1,62 @@
-// Vexx (GJXP51) - Span Area 1: fn_80176224
-// Address: 0x80176224 - 0x80176394 (size 0x170)
-// Symbol: fn_80176224 (fn_80176224)
-
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_80176224() {
-    // Subsystem routine
+extern const float lbl_8027A4E8;
+int fn_80197078(void* self, const Vec3* pos);
+
+static inline bool HasPtr(const void* p) {
+    return p != 0;
+}
+
+void fn_80176224(char* self, void* unused, const char* arg2) {
+    (void)unused;
+    Vec3 pos = *(const Vec3*)(arg2 + 0x24);
+    int canTransition = 0;
+    int c = fn_80197078(self, &pos);
+    int* m2 = (int*)c;
+    if (c == 0) {
+        int* m = *(int**)(self + 0x144);
+        int isNull = (m == 0);
+        int v1 = 0;
+        m2 = m;
+        if (!isNull)
+            v1 = *m2;
+        if (v1 != 103) {
+            int v2 = 0;
+            if (!isNull)
+                v2 = *m2;
+            if (v2 != 100) {
+                int v3 = 0;
+                if (!isNull)
+                    v3 = *m;
+                if (v3 != 101) {
+                    canTransition = 1;
+                }
+            }
+        }
+    }
+
+    if (canTransition != 0) {
+        float* p512 = *(float**)(self + 0x200);
+        int dead = (p512 == 0 || p512[1] <= lbl_8027A4E8);
+        typedef void (*VFn)(void*, int);
+        if (dead != 0) {
+            char* mode = *(char**)(self + 0x144);
+            if (HasPtr(mode)) {
+                *(int*)(mode + 0x24) = 0;
+            }
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 190);
+            mode = *(char**)(self + 0x144);
+            if (HasPtr(mode)) {
+                *(int*)(mode + 0x24) = 1;
+            }
+        } else {
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 103);
+        }
+    }
 }
 }
