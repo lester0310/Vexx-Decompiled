@@ -30,21 +30,21 @@ void fn_80161E88(char* self, void* a1, void* a2, char* target) {
     if (player == 0 || HasFlag8(player) == 0)
         return;
 
-    float a, b, curVal;
+    struct Locals { float a, b, curVal; float pad[2]; } loc;
     
     switch (*(int*)(self + 0x2C)) {
     case 0:
-        curVal = *(float*)(player + 0x834);
+        loc.curVal = *(float*)(player + 0x834);
         break;
     case 1:
-        curVal = *(float*)(player + 0x830);
+        loc.curVal = *(float*)(player + 0x830);
         break;
     default:
-        curVal = lbl_802765E8;
+        loc.curVal = lbl_802765E8;
         break;
     }
 
-    float res = curVal;
+    float res = loc.curVal;
     switch (*(int*)(self + 0x30)) {
     case 0:
         res = *(float*)(self + 0x34);
@@ -56,15 +56,15 @@ void fn_80161E88(char* self, void* a1, void* a2, char* target) {
         res += *(float*)(self + 0x34);
         break;
     case 3:
-        a = res - *(float*)(self + 0x34);
-        b = lbl_802765E4;
-        res = max__H1Zf_5x_stdRCX01T1_RCX01(a, b);
+        loc.a = res - *(float*)(self + 0x34);
+        loc.b = lbl_802765E4;
+        res = max__H1Zf_5x_stdRCX01T1_RCX01(loc.a, loc.b);
         break;
     case 4:
-        res = max__H1Zf_5x_stdRCX01T1_RCX01(curVal, *(float*)(self + 0x34));
+        res = max__H1Zf_5x_stdRCX01T1_RCX01(loc.curVal, *(float*)(self + 0x34));
         break;
     case 5:
-        res = fn_0x8022DBB4(curVal, *(float*)(self + 0x34));
+        res = fn_0x8022DBB4(loc.curVal, *(float*)(self + 0x34));
         break;
     case 6:
         if (*(int*)(self + 0x2C) == 1) {

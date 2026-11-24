@@ -701,7 +701,7 @@ config.libs = [
         Object(NonMatching, "game/setglobalfingertoselectedheartactor.cpp"),
         Object(NonMatching, "game/fn_80161c30.cpp"),
         Object(Matching, "game/fn_80161d70.cpp"),
-        Object(NonMatching, "game/fn_80161e88.cpp"),
+        Object(Matching, "game/fn_80161e88.cpp"),
         Object(NonMatching, "game/fn_80162088.cpp"),
         Object(NonMatching, "game/cvexxcountdownlinkevent_starttimer.cpp"),
         Object(NonMatching, "game/fn_801624f8.cpp"),
