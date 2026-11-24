@@ -64,6 +64,8 @@ python3 tools/probe_shapes.py <unit> <candidate.cpp>
 
 # 4. RTL / allocator dumps (global, local, flow, sched1, combine, raw)
 /tmp/opencode/dumpcc.sh <candidate.cpp> -dg -dl -df -dS -dc -dr
+# 5. Export comprehensive stub bundles (symbols, rodata floats, disassembly, diffs)
+python3 tools/dump_stub_bundle.py <output_bundle.md> <unit1> [unit2 ...]
 ```
 
 Useful dump reads: `x.i.greg` (`;; N regs to allocate`, dispositions,
