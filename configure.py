@@ -356,7 +356,7 @@ config.libs = [
             Object(NonMatching, "game/actor_spatial_grid_morph_suite.cpp"),
             Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp"),
                         Object(NonMatching, "game/player_attack_combo1.cpp"),
-            Object(NonMatching, "game/player_attack_combo2.cpp"),
+            Object(Matching, "game/player_attack_combo2.cpp"),
             Object(NonMatching, "game/player_claw_damage.cpp"),
             Object(Matching, "game/player_gauntlets.cpp"),
             Object(NonMatching, "game/player_claw_slash.cpp"),
