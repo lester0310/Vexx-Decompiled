@@ -695,7 +695,7 @@ config.libs = [
         Object(NonMatching, "game/apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp"),
         Object(NonMatching, "game/fn_801609dc.cpp"),
         Object(NonMatching, "game/fn_80160b68.cpp"),
-        Object(NonMatching, "game/fn_80161050.cpp"),
+        Object(Matching, "game/fn_80161050.cpp"),
         Object(NonMatching, "game/cspecialcaselinkevent_determinepausemenuhinttext.cpp"),
         Object(NonMatching, "game/correctworldandheartcounters.cpp"),
         Object(NonMatching, "game/setglobalfingertoselectedheartactor.cpp"),
