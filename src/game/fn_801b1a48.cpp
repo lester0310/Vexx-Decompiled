@@ -1,11 +1,68 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b1a48
-// Address: 0x801B1A48 - 0x801B1C18 (size 0x1D0)
-// Symbol: fn_801B1A48 (fn_801B1A48)
-
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_801B1A48() {
-    // Subsystem routine
+extern int lbl_8031EAE8;
+extern float lbl_8031EAE4;
+extern const float lbl_802819FC; // 1.48353f
+extern const float lbl_80281A00; // 0.0f
+extern const float lbl_80281A04; // 1e-25f
+
+float x_cos__Ff(float angle);
+char* __rf__17safe_ptrCFv(void* sp);
+void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
+float x_1oversqrt__Ff(float x);
+void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
+float fn_800EB5F4(void* actor, const void* pos);
+
+int fn_801B1A48(char* self, float minVal) {
+    if (lbl_8031EAE8 == 0) {
+        lbl_8031EAE4 = x_cos__Ff(lbl_802819FC);
+        lbl_8031EAE8 = 1;
+    }
+
+    char* sp = self + 0x580;
+    const Vec3* pos = (const Vec3*)(self + 0x48);
+    Vec3 diff;
+    Vec3 fwd;
+    volatile char pad[16];
+
+    char* target = __rf__17safe_ptrCFv(sp);
+    diff = *(const Vec3*)(target + 0x48);
+    diff.x -= pos->x;
+    diff.y -= pos->y;
+    diff.z -= pos->z;
+
+    ForwardInWorld__6CActorCFv(&fwd, self);
+
+    float zero = lbl_80281A00;
+    float eps = lbl_80281A04;
+
+    diff.y = zero;
+    float sq1 = diff.z * diff.z + diff.x * diff.x;
+    bool ok1 = (sq1 >= eps);
+    if (ok1) {
+        float inv = x_1oversqrt__Ff(sq1);
+        diff.x *= inv;
+        diff.z *= inv;
+    }
+
+    fwd.y = zero;
+    float sq2 = fwd.z * fwd.z + fwd.x * fwd.x;
+    bool ok2 = (sq2 >= eps);
+    if (ok2) {
+        float inv = x_1oversqrt__Ff(sq2);
+        fwd.x *= inv;
+        fwd.z *= inv;
+    }
+
+    float dot = diff.y * fwd.y + diff.x * fwd.x + diff.z * fwd.z;
+    if (dot > lbl_8031EAE4)
+        return 0;
+
+    if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(sp), pos) < minVal)
+        return 0;
+    return 1;
 }
 }

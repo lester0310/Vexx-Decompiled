@@ -1,11 +1,85 @@
-// Vexx (GJXP51) - Span Area 1: chudlinkevent_apply
-// Address: 0x8016296C - 0x80162B44 (size 0x1D8)
-// Symbol: CHudLinkEvent::Apply (Apply)
-
-
 
 extern "C" {
-void Apply() {
-    // Subsystem routine
+extern char* _g_JinxedGame;
+extern char lbl_802A79F0;
+extern const char lbl_80289D44[];
+extern const char lbl_8027688C[];
+extern const char lbl_8027689C[];
+extern const char lbl_802768A8[];
+extern const char lbl_802768B8[];
+extern const char lbl_802768C8[];
+
+void FirstActorByName__10CActorTreeCFPCc(void** out, void* tree, const char* name, ...);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+    const void* target, const void* base);
+void* fn_801591F0(void* mgr, void* level);
+void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
+void NarrateLink__5CGameFP6CActorPCce(void* game, void* actor, const char* msg, ...);
+void fn_8015A668(void* hud, int arg);
+void fn_8015A730(void* hud, int arg);
+void HideLetterBoxBars__8CGameHUD(void* hud);
+
+
+static inline void* DynamicCastHud(char* actor) {
+    void* res = 0;
+    if (actor != 0) {
+        typedef const void* (*InfoFn)(void*);
+        char* vt = *(char**)(actor + 0x260);
+        const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
+        const void* target = &lbl_802A79F0;
+        int ok = 0;
+        if (target == info) {
+            ok = 1;
+        } else if (info != 0) {
+            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(target, *(const void* const*)info) != 0)
+                ok = 1;
+        }
+        if (ok) res = actor;
+    }
+    return res;
+}
+
+
+void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char* target) {
+    (void)a1;
+    (void)a2;
+    char* level = *(char**)(target + 0x58);
+    void* found;
+    FirstActorByName__10CActorTreeCFPCc(&found, *(void**)(level + 0xAC), lbl_80289D44);
+
+    void* hud = DynamicCastHud((char*)found);
+    char* game = _g_JinxedGame;
+    if (hud == 0) {
+        hud = fn_801591F0(*(void**)(game + 0x1D4), level);
+        if (hud == 0)
+            return;
+    }
+
+    char* actor = (char*)__opP6CActor__Ct8safe_ptr1Z6CActor(level + 0x3C0);
+    typedef void (*VFn4)(void*, int, void*, const char*);
+
+    if (*(unsigned int*)(self + 0x2C) & 1) {
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8027688C);
+        fn_8015A668(hud, *(int*)(self + 0x30));
+        fn_8015A730(hud, 0);
+        if (actor != 0) {
+            char* vt = *(char**)(actor + 0x260);
+            ((VFn4)*(void**)(vt + 0x6C))(actor + *(short*)(vt + 0x68), 6, 0, lbl_8027689C);
+        }
+    }
+
+    if (*(unsigned int*)(self + 0x2C) & 2) {
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_802768A8);
+        HideLetterBoxBars__8CGameHUD(hud);
+        if (actor != 0) {
+            char* vt = *(char**)(actor + 0x260);
+            ((VFn4)*(void**)(vt + 0x6C))(actor + *(short*)(vt + 0x68), 6, 0, lbl_802768B8);
+        }
+    }
+
+    if (*(unsigned int*)(self + 0x2C) & 4) {
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_802768C8);
+        fn_8015A730(hud, 0);
+    }
 }
 }
