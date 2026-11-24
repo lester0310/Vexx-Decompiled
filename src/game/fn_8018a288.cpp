@@ -15,10 +15,7 @@ void fn_8018A40C(void* self, float dt);
 static inline float GetSpeed(const char* self) {
     const char* phys = *(const char* const*)(self + 0x114);
     const Vec3* v = (phys != 0) ? (const Vec3*)(phys + 0x1C) : &m_ZeroVector__6CActor;
-    float y = v->y;
-    float x = v->x;
-    float z = v->z;
-    return x_sqrt__Ff(y * y + x * x + z * z);
+    return x_sqrt__Ff(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
 void fn_8018A288(char* self, float dt) {
@@ -47,14 +44,13 @@ void fn_8018A288(char* self, float dt) {
                 ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 32);
             }
         } else {
-            int nextMode;
             if (GetSpeed(self) > lbl_8027C388) {
-                nextMode = 89;
+                char* vt = *(char**)(self + 0x260);
+                ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 89);
             } else {
-                nextMode = 1;
+                char* vt = *(char**)(self + 0x260);
+                ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
             }
-            char* vt = *(char**)(self + 0x260);
-            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), nextMode);
         }
     } else {
         fn_8018A40C(self, dt);
