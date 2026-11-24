@@ -1,7 +1,12 @@
+namespace Bosses {
+    struct CBaseNormalYabu {
+        void Update(float dt);
+    };
+}
+
 extern "C" {
 extern const float lbl_8028256C;
 
-void Update__Q26Bosses15CBaseNormalYabuFf(char* self, float dt);
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
@@ -13,15 +18,12 @@ static inline int ReadMode(const int* m, int isNull) {
 }
 
 void fn_801B7E9C(char* self, float dt) {
-    volatile char pad[8];
-    Update__Q26Bosses15CBaseNormalYabuFf(self, dt);
+    ((Bosses::CBaseNormalYabu*)self)->Update(dt);
 
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
-
     if (ReadMode(pMode, isNull) != 23 && ReadMode(pMode, isNull) != 13)
         return;
-
     if (*(int*)(self + 0x64C) == 0)
         return;
 
@@ -31,9 +33,8 @@ void fn_801B7E9C(char* self, float dt) {
 
     int expired = (elapsed > *(float*)(timer + 8));
     if (expired) {
-        int m = 0;
-        if (pMode != 0)
-            m = *pMode;
+        int* pMode2 = *(int**)(self + 0x144);
+        int m = pMode2 ? *pMode2 : 0;
         if (m == 23) {
             float jitter = *(float*)(timer + 4);
             float randVal = x_frand__Fff(-jitter, jitter);
@@ -44,14 +45,12 @@ void fn_801B7E9C(char* self, float dt) {
             float tmp = zero;
             const float& mval = max__H1Zf_5x_stdRCX01T1_RCX01(*(float*)(timer + 8), tmp);
             *(float*)(timer + 12) = zero;
-            *(int*)(self + 0x644) = 1;
             *(float*)(timer + 8) = mval;
+            *(int*)(self + 0x644) = 1;
 
             typedef void (*VFn)(void*, int);
             char* vtbl = *(char**)(self + 0x260);
-            short offset = *(short*)(vtbl + 0x260);
-            VFn fn = *(VFn*)(vtbl + 0x264);
-            fn(self + offset, 28);
+            ((VFn)*(void**)(vtbl + 0x264))(self + *(short*)(vtbl + 0x260), 28);
         }
     }
 }

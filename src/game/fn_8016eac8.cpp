@@ -27,29 +27,29 @@ void fn_8016EAC8(char* self) {
     if (m == 57 || ReadMode(pMode, isNull) == 58 || ReadMode(pMode, isNull) == 59) {
         float thresh = lbl_8027A1A8;
         int m2 = pMode != 0 ? *pMode : 0;
-        if (m2 == 58) {
-            thresh += *(float*)(self + 0x34C);
-        } else if (m2 > 58) {
-            if (m2 == 59) {
-                thresh = *(float*)(self + 0x350);
-            }
-        } else {
-            thresh += *(float*)(self + 0x348);
+        switch (m2) {
+        case 58:
+            thresh = *(float*)(self + 0x34C) + thresh;
+            break;
+        case 59:
+            thresh = *(float*)(self + 0x350);
+            break;
+        default:
+            thresh = *(float*)(self + 0x348) + thresh;
+            break;
         }
 
         float time = (pMode != 0) ? *(float*)((char*)pMode + 16) : lbl_8027A1AC;
         if (time > thresh) {
             float zero = lbl_8027A1AC;
-            int notAtRest = 0;
+            int atRest = 0;
             if (*(float*)(self + 0x5A4) == zero) {
-                notAtRest = (*(float*)(self + 0x5A8) != zero);
+                atRest = (*(float*)(self + 0x5A8) == zero);
             }
-            if (!notAtRest) {
+            if (atRest == 0) {
                 typedef void (*VFn)(void*, int);
                 char* vtbl = *(char**)(self + 0x260);
-                short offset = *(short*)(vtbl + 0x260);
-                VFn fn = *(VFn*)(vtbl + 0x264);
-                fn(self + offset, 5);
+                ((VFn)*(void**)(vtbl + 0x264))(self + *(short*)(vtbl + 0x260), 5);
                 return;
             }
         }
@@ -58,9 +58,7 @@ void fn_8016EAC8(char* self) {
     if (*(int*)(self + 0xA34) != 0) {
         typedef void (*VFn)(void*, int);
         char* vtbl = *(char**)(self + 0x260);
-        short offset = *(short*)(vtbl + 0x260);
-        VFn fn = *(VFn*)(vtbl + 0x264);
-        fn(self + offset, 1);
+        ((VFn)*(void**)(vtbl + 0x264))(self + *(short*)(vtbl + 0x260), 1);
     }
 }
 }
