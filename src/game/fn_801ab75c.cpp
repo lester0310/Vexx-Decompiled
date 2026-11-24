@@ -1,11 +1,88 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ab75c
-// Address: 0x801AB75C - 0x801AB980 (size 0x224)
-// Symbol: fn_801AB75C (fn_801AB75C)
+struct Vec3 {
+    float x, y, z;
+};
 
-
+struct Color4b {
+    signed char r, g, b, a;
+};
 
 extern "C" {
-void fn_801AB75C() {
-    // Subsystem routine
+extern char* _g_JinxedGame;
+extern char lbl_802A7A0C;
+extern const char lbl_80280F50[];
+extern const float lbl_80280F5C; // 0.0f
+extern const float lbl_80280F60; // 1.0f
+
+void fn_80117300(void* sub, float dt);
+void* Player__6CLevelCFi(void* level, int index);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+    const void* target, const void* base);
+void fn_80115514(void* self, const Vec3* pos, int a, int b, const char* name, float t);
+void fn_8011575C(void* self, int idx, float w);
+void fn_801155F8(void* self, const Vec3* pos, int a, int b, const char* name, float t);
+void fn_801157D4(void* self, int idx, float w);
+
+static inline char* DynamicCastPlayer(char* actor) {
+    if (actor == 0)
+        return 0;
+    typedef const void* (*InfoFn)(void*);
+    char* vt = *(char**)(actor + 0x260);
+    const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
+    int ok = 0;
+    if (info == &lbl_802A7A0C ||
+        (info != 0 &&
+         dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+             &lbl_802A7A0C, *(const void* const*)info) != 0)) {
+        ok = 1;
+    }
+    return ok ? actor : 0;
+}
+
+void fn_801AB75C(char* self, float dt) {
+    fn_80117300(self + 0x7C0, dt);
+    if (*(float*)(self + 0x7C0) == lbl_80280F5C)
+        return;
+    if ((*(int*)(self + 0x584) | *(int*)(self + 0x588)) != 0)
+        return;
+
+    char* rawPlayer = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+    if (rawPlayer == 0)
+        return;
+
+    char* player = DynamicCastPlayer(rawPlayer);
+    const Vec3* posA = (const Vec3*)(player + 0xD60);
+    const Vec3* posB = (const Vec3*)(player + 0xD6C);
+
+    Vec3 tmp;
+    volatile Color4b col;
+    volatile char pad[8];
+
+    if (*(int*)(_g_JinxedGame + 0x130) != 0) {
+        col.a = -1;
+        col.r = -1;
+        col.g = -1;
+        col.b = 0;
+        tmp = *posA;
+        col.a = -1;
+        col.r = -128;
+        col.b = 0;
+        col.g = -128;
+        tmp = *posB;
+    }
+
+    tmp = *posA;
+    fn_80115514(self, &tmp, 4, 0, lbl_80280F50, *(float*)(self + 0x7C0));
+
+    float w = lbl_80280F60 - *(float*)(self + 0x7C0);
+    fn_8011575C(self, 1, w);
+    fn_8011575C(self, 2, w);
+    fn_8011575C(self, 3, w);
+
+    tmp = *posB;
+    fn_801155F8(self, &tmp, 4, 0, lbl_80280F50, *(float*)(self + 0x7C0));
+
+    fn_801157D4(self, 1, w);
+    fn_801157D4(self, 2, w);
+    fn_801157D4(self, 3, w);
 }
 }
