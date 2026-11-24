@@ -1,11 +1,79 @@
-// Vexx (GJXP51) - Span Area 1: correctworldandheartcounters
-// Address: 0x8016169C - 0x80161888 (size 0x1EC)
-// Symbol: CorrectWorldAndHeartCounters (CorrectWorldAndHeartCounters)
 
+struct Pair8 {
+    int key;
+    int val;
+};
 
+struct CJinxedGame {
+    static int HeartsInWorld(int world);
+};
 
 extern "C" {
-void CorrectWorldAndHeartCounters() {
-    // Subsystem routine
+extern void* _g_JinxedGame;
+extern const char lbl_802763F4[];
+extern const char lbl_80276464[];
+
+void* fn_8015646C(void* game);
+void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
+void fn_800CD06C(void* actor, int a, int b);
+
+void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
+    (void)unused;
+    void* game = _g_JinxedGame;
+    char* p20C = *(char**)(actor + 0x20C);
+    char* listObj = (p20C != 0) ? *(char**)(p20C + 0x44) : 0;
+    char* worldData = (char*)fn_8015646C(game);
+
+    Pair8* begin;
+    if (listObj == 0 ||
+        ((begin = *(Pair8**)(listObj + 8)), (*(Pair8**)(listObj + 12) - begin) <= 2)) {
+        LogWarning__5CGameFPCce(game, lbl_802763F4);
+        return;
+    }
+
+    if (worldData == 0)
+        return;
+
+    int* pWorld = &begin[0].val;
+    int* pHeart = &begin[2].val;
+
+    while (*pWorld < 0)
+        *pWorld += 9;
+    while (*pWorld > 8)
+        *pWorld -= 9;
+
+    int maxHearts = CJinxedGame::HeartsInWorld(*pWorld + 1);
+    while (*pHeart < 0)
+        *pHeart += maxHearts;
+    while (*pHeart >= maxHearts)
+        *pHeart -= maxHearts;
+
+    int w = *pWorld + 1;
+    int step = (dirFlag == 0) ? -1 : 1;
+    Pair8* worlds = *(Pair8**)(worldData + 4);
+    int startW = w;
+    int found;
+    do {
+        w += step;
+        if (w <= 0) {
+            w = 9;
+        } else if (w > 9) {
+            w = 1;
+        }
+        found = 1;
+        if (worlds[w - 1].key == 0)
+            found = 0;
+        if (found == 0 && w == startW) {
+            found = 1;
+            w = 1;
+        }
+    } while (found == 0);
+
+    fn_800CD06C(actor, 3, 0);
+    fn_800CD06C(actor, 1, w - 1);
+
+    typedef void (*VFn4)(void*, int, void*, const char*);
+    char* vt = *(char**)(actor + 0x260);
+    ((VFn4)*(void**)(vt + 0x6C))(actor + *(short*)(vt + 0x68), 6, 0, lbl_80276464);
 }
 }

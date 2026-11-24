@@ -1,11 +1,68 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016062c
-// Address: 0x8016062C - 0x801607FC (size 0x1D0)
-// Symbol: fn_8016062C (fn_8016062C)
 
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_8016062C() {
-    // Subsystem routine
+extern char lbl_802A7A0C;
+extern void* lbl_802A79F8;
+
+void* Level__9CParticle(void* particle);
+void* Player__6CLevelCFi(void* level, int index);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+    const void* target, const void* base);
+void fn_80164168(void* sub, const Vec3* pos, void* player, int arg);
+void fn_80165618(void* sub, const Vec3* pos, void* actor, void* player);
+
+static inline char* DynamicCastPlayer(char* actor) {
+    if (actor == 0)
+        return 0;
+    typedef const void* (*InfoFn)(void*);
+    char* vt = *(char**)(actor + 0x260);
+    const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
+    int ok = 0;
+    if (info == &lbl_802A7A0C ||
+        (info != 0 &&
+         dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+             &lbl_802A7A0C, *(const void* const*)info) != 0)) {
+        ok = 1;
+    }
+    return ok ? actor : 0;
+}
+
+void fn_8016062C(char* self, char* particle) {
+    Vec3 pos = *(const Vec3*)(particle + 0x10);
+
+    typedef char* (*GetActorFn)(void*);
+    char* pvt = *(char**)(particle + 0x1C4);
+    char* actor = ((GetActorFn)*(void**)(pvt + 0x8C))(particle + *(short*)(pvt + 0x88));
+
+    if (actor == 0) {
+        if (*(int*)(self + 0x50) == 0) {
+            actor = (char*)Player__6CLevelCFi(Level__9CParticle(particle), 0);
+        }
+        if (actor == 0)
+            return;
+    }
+
+    char* player = DynamicCastPlayer(actor);
+    void* level = *(void**)(actor + 0x58);
+    if (player != 0) {
+        char* sub = self + 0x2C;
+        void* saved = lbl_802A79F8;
+        lbl_802A79F8 = (*(int*)(sub + 0x24) == 0) ? *(void**)(sub + 0x20) : 0;
+        fn_80164168(sub, &pos, player, -1);
+        lbl_802A79F8 = saved;
+    } else {
+        char* sub = self + 0x2C;
+        int flag = 1;
+        if (*(int*)(sub + 0x24) == 0)
+            flag = 0;
+        if (flag != 0) {
+            char* p2 = (char*)Player__6CLevelCFi(level, 0);
+            char* castP2 = DynamicCastPlayer(p2);
+            fn_80165618(sub, &pos, actor, castP2);
+        }
+    }
 }
 }
