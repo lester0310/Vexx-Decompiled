@@ -36,9 +36,8 @@ void fn_801B2E5C(char* self, float dt) {
             lbl_8031EAEC = r * r;
         }
 
-        float pz = *(float*)(player + 0x50);
-        float dz = *(float*)(self + 0x50) - pz;
         float dx = *(float*)(self + 0x48) - *(float*)(player + 0x48);
+        float dz = *(float*)(self + 0x50) - *(float*)(player + 0x50);
         if (dx * dx + dz * dz < lbl_8031EAEC) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 26);
