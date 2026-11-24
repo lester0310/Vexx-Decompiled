@@ -22,11 +22,12 @@ float fn_801AA2D8() {
     }
 
     float t30 = *(float*)((char*)p30 + 264);
-    if (t30 >= lbl_8028068C) {
-        float f13 = t31 * limit;
-        return f13 * lbl_80280690;
+    float res;
+    if (t30 < lbl_8028068C) {
+        res = t31 * lbl_80280690;
+    } else {
+        res = (t31 * limit) * lbl_80280690;
     }
-
-    return t31 * lbl_80280690;
+    return res;
 }
 }
