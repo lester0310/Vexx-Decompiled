@@ -1,11 +1,62 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b1d10
-// Address: 0x801B1D10 - 0x801B1ED8 (size 0x1C8)
-// Symbol: fn_801B1D10 (fn_801B1D10)
-
-
-
 extern "C" {
-void fn_801B1D10() {
-    // Subsystem routine
+extern const float lbl_80281A08;
+extern const float lbl_80281A0C;
+extern const float lbl_80281A10;
+extern const float lbl_80281A14;
+extern const float lbl_80281A18;
+extern const float lbl_80281A1C;
+
+void* Player__6CLevelCFi(void* level, int index);
+void fn_801CF914(void* self, void* player);
+int x_rand2__Fii(int lo, int hi);
+void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
+float fn_800EB5F4(void* actor, const void* pos);
+float fn_801D3288(void* sub);
+int fn_801B18CC(void* self);
+
+static inline bool IsExpired(const float* timer) {
+    return timer[3] > timer[2];
+}
+
+void fn_801B1D10(char* self) {
+    fn_801CF914(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0));
+
+    typedef void (*VFn)(void*, int);
+    if (*(float*)(self + 0x620) > lbl_80281A08 ||
+        (*(int*)(self + 0x5C0) > 0 && x_rand2__Fii(0, 99) <= *(int*)(self + 0x5C0))) {
+        const float* pLim = &lbl_80281A0C;
+        void* actor = __cl__Ct8safe_ptr1Z6CActor(self + 0x580);
+        float dist = fn_800EB5F4(actor, self + 0x48);
+        if (dist > *pLim) {
+            char* sub = self + 0x5E4;
+            float val = *(float*)(sub + 0xC);
+            val = (val < lbl_80281A10) ? fn_801D3288(sub) : val;
+            if (val > lbl_80281A14 && val < lbl_80281A18) {
+                *(int*)(self + 0x638) = 1;
+                char* vt = *(char**)(self + 0x260);
+                ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 13);
+                return;
+            }
+        }
+    }
+
+    if (fn_801B18CC(self) != 0)
+        return;
+
+    if (IsExpired((const float*)(self + 0x604))) {
+        char* vt = *(char**)(self + 0x260);
+        ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 22);
+    } else if (IsExpired((const float*)(self + 0x5F4))) {
+        char* vt = *(char**)(self + 0x260);
+        ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 13);
+    } else if (IsExpired((const float*)(self + 0x614))) {
+        char* sub = self + 0x5E4;
+        float val = *(float*)(sub + 0xC);
+        val = (val < lbl_80281A10) ? fn_801D3288(sub) : val;
+        if (val < lbl_80281A1C) {
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 20);
+        }
+    }
 }
 }
