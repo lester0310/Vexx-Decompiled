@@ -43,10 +43,8 @@ int fn_801B18CC(char* self) {
                     lbl_8031EADC = limit * limit;
                 }
                 char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+                float dx = *(float*)(self + 72) - *(float*)(player + 72);
                 float dz = *(float*)(self + 80) - *(float*)(player + 80);
-                float sx = *(float*)(self + 72);
-                float px = *(float*)(player + 72);
-                float dx = sx - px;
                 if (dx * dx + dz * dz < lbl_8031EADC) {
                     int res = fn_801B1A48(self, lbl_802819F8);
                     if (res == 0) {
