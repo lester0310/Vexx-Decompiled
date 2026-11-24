@@ -1,11 +1,62 @@
-// Vexx (GJXP51) - Span Area 1: fn_801bc54c
-// Address: 0x801BC54C - 0x801BC718 (size 0x1CC)
-// Symbol: fn_801BC54C (fn_801BC54C)
-
-
+struct Vec3 {
+    float x, y, z;
+    inline Vec3& operator-=(const Vec3& rhs) {
+        x -= rhs.x;
+        y -= rhs.y;
+        z -= rhs.z;
+        return *this;
+    }
+    inline Vec3& operator+=(const Vec3& rhs) {
+        x += rhs.x;
+        y += rhs.y;
+        z += rhs.z;
+        return *this;
+    }
+};
 
 extern "C" {
-void fn_801BC54C() {
-    // Subsystem routine
+extern int lbl_8031EB3C;
+extern float lbl_8031EB38;
+extern const float lbl_80282CAC; // 8.0f
+extern const float lbl_80282CB0; // 0.0f
+extern const float lbl_80282CB4; // 1e-25f
+
+void* Player__6CLevelCFi(void* level, int index);
+float x_1oversqrt__Ff(float x);
+
+void fn_801BC54C(char* self) {
+    if (lbl_8031EB3C == 0) {
+        lbl_8031EB3C = 1;
+        lbl_8031EB38 = lbl_80282CAC * lbl_80282CAC;
+    }
+
+    char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+    char* target = *(char**)(*(char**)(self + 0x620) + 4);
+
+    float dz = *(float*)(target + 0x50) - *(float*)(player + 0x50);
+    float dx = *(float*)(target + 0x48) - *(float*)(player + 0x48);
+    float distSq = dx * dx + dz * dz;
+
+    if (distSq < lbl_8031EB38) {
+        Vec3 dir = *(Vec3*)(player + 0x48);
+        dir -= *(Vec3*)(target + 0x48);
+        dir.y = lbl_80282CB0;
+
+        float lenSq = dir.y * dir.y + dir.x * dir.x + dir.z * dir.z;
+        bool ok = (lenSq >= lbl_80282CB4);
+        if (ok) {
+            float inv = x_1oversqrt__Ff(lenSq);
+            dir.x *= inv;
+            dir.y *= inv;
+            dir.z *= inv;
+        }
+
+        float factor = (lbl_8031EB38 - distSq) / lbl_8031EB38;
+        dir.x *= factor;
+        dir.y *= factor;
+        dir.z *= factor;
+
+        *(Vec3*)(player + 0x11C) += dir;
+    }
 }
 }

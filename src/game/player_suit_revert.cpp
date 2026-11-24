@@ -1,7 +1,66 @@
-// 0x80188AF4: Revert transformation suit back to standard form
-extern "C" void fn_80188AF4(void* player)
-{
-    char* p = static_cast<char*>(player);
-    *reinterpret_cast<int*>(p + 0x8FC) = 0;
-    *reinterpret_cast<unsigned int*>(p + 0xA6C) &= ~0x80U;
+struct Vec3 {
+    float x, y, z;
+};
+
+extern "C" {
+extern const float lbl_8027C2E8; // 0.0f
+extern const float lbl_8027C2EC; // 1.0f
+extern const float lbl_8027C2F0; // 0.5f
+extern const float lbl_8027C2F4; // pi
+extern const float lbl_802A7AA8; // -3.7f
+
+void AddPhysics__6CActorFv(void* self);
+int fn_8018F064(void* self);
+int fn_80179684(void* self);
+void fn_8017A820(void* self, int flag);
+int fn_801892EC(void* self);
+int fn_80188234(void* self, float arg);
+void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
+
+void fn_80188AF4(char* self) {
+    Vec3 vel;
+    char pad[8];
+    Vec3 tmp;
+
+    float zero = lbl_8027C2E8;
+    vel.x = zero;
+    vel.y = lbl_802A7AA8;
+    vel.z = zero;
+
+    if (*(void**)(self + 0x114) == 0)
+        AddPhysics__6CActorFv(self);
+    *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = vel;
+    *(float*)(self + 0x894) = lbl_8027C2EC;
+
+    if (fn_8018F064(self) == 0) {
+        if (*(float*)(self + 0x5A8) < lbl_8027C2F0) {
+            *(float*)(self + 0x894) = zero;
+            if (fn_80179684(self) == 0) {
+                *(float*)(self + 0x284) = zero;
+                fn_8017A820(self, 1);
+            }
+        }
+
+        typedef void (*VFn)(void*, int);
+        if (fn_801892EC(self) == 0) {
+            *(float*)(self + 0x284) = lbl_8027C2E8;
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 30);
+        }
+
+        if (fn_80188234(self, lbl_8027C2E8) != 0) {
+            *(float*)(self + 0x284) = lbl_8027C2E8;
+            *(unsigned char*)(self + 0x32) |= 2;
+            Vec3* rot = (Vec3*)(self + 0x108);
+            if (*(int*)(self + 0xF4) != 0) {
+                *(int*)(self + 0xF4) = 0;
+                BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, self + 0xF8);
+                *rot = tmp;
+            }
+            rot->y += lbl_8027C2F4;
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
+        }
+    }
+}
 }
