@@ -12,11 +12,9 @@ static inline char* EnsureFloatingPhysics(char* self) {
 
 void fn_801815D8(char* self) {
     switch (*(int*)(self + 0x8AC)) {
-    case 1: {
-        float z = lbl_8027BF14;
-        fn_80051F88(*(void**)(self + 0x58), z, z, z);
+    case 1:
+        fn_80051F88(*(void**)(self + 0x58), lbl_8027BF14, lbl_8027BF14, lbl_8027BF14);
         break;
-    }
     case 2:
         *(float*)(EnsureFloatingPhysics(self) + 0x18) = *(float*)(self + 0x8B0);
         *(float*)(EnsureFloatingPhysics(self) + 0x04) = *(float*)(self + 0x8B4);

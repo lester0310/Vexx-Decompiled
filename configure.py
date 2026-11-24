@@ -1245,7 +1245,7 @@ config.libs = [
         Object(Matching, "game/fn_801990a8.cpp"),
         Object(Matching, "game/fn_8019912c.cpp"),
         Object(Matching, "game/fn_801991e4.cpp"),
-        Object(NonMatching, "game/slidesonsurface_13cplayerobjectcfrc10ccollision.cpp"),
+        Object(Matching, "game/slidesonsurface_13cplayerobjectcfrc10ccollision.cpp"),
         Object(Matching, "game/fn_801992fc.cpp"),
         Object(Matching, "game/fn_8019938c.cpp"),
         Object(Matching, "game/fn_801993f8.cpp"),

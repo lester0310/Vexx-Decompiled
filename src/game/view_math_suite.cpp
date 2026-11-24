@@ -7,6 +7,7 @@ inline void view::SetRotations(system System, const matrix4& mat)
     m_DirtyFlags |= (DIRTY_W2V | DIRTY_V2W | DIRTY_PLANES | DIRTY_EDGES);
 }
 
+
 void view::Pivot(system System, axis Axis, radian Angle)
 {
     if (System == V_WORLD)
@@ -21,15 +22,14 @@ void view::Pivot(system System, axis Axis, radian Angle)
     }
     else if (System == V_CAMERA)
     {
-        matrix4 M;
-        M.M[0][1]=M.M[0][2]=M.M[0][3]=M.M[1][0]=M.M[1][2]=M.M[1][3]=
-        M.M[2][0]=M.M[2][1]=M.M[2][3]=M.M[3][0]=M.M[3][1]=M.M[3][2]=lbl_802589A4;
-        M.M[0][0]=M.M[1][1]=M.M[2][2]=M.M[3][3]=lbl_802589A8;
+        matrix4 a[1];matrix4& M=a[0];M.M[0][1]=M.M[0][2]=M.M[0][3]=M.M[1][0]=M.M[1][2]=M.M[1][3]=
+        M.M[2][0]=M.M[2][1]=M.M[2][3]=M.M[3][0]=M.M[3][1]=M.M[3][2]=0.0f;
+        M.M[0][0]=M.M[1][1]=M.M[2][2]=M.M[3][3]=1.0f;
         switch (Axis)
         {
-            case V_AXIS_X: ViewMathRotateX(M,Angle,lbl_802589A4,lbl_802589A8); break;
-            case V_AXIS_Y: ViewMathRotateY(M,Angle,lbl_802589A4,lbl_802589A8); break;
-            case V_AXIS_Z: ViewMathRotateZ(M,Angle,lbl_802589A4,lbl_802589A8); break;
+            case V_AXIS_X: ViewMathRotateX(M,Angle,0.0f,1.0f); break;
+            case V_AXIS_Y: ViewMathRotateY(M,Angle,0.0f,1.0f); break;
+            case V_AXIS_Z: ViewMathRotateZ(M,Angle,0.0f,1.0f); break;
             default: break;
         }
         matrix4 result;

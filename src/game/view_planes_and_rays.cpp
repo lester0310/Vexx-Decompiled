@@ -3,13 +3,17 @@
 extern "C" const float lbl_802589F0,lbl_802589F4,lbl_802589F8,lbl_802589FC;
 static inline void ViewPlanesFrustum(view* self,f32& sx,f32& sy) {
     if(self->m_DirtyFlags&DIRTY_FRUSTUM) {
-        radian yfov;
-        self->GetYFOV(yfov);
+        // The retail frustum temporary starts at +56 in a 224-byte frame.
+        struct {
+            radian yfov;
+            char reserved[40];
+        } frame;
+        self->GetYFOV(frame.yfov);
         f32 half=lbl_802589F4;
         f32 tx=x_tan(self->m_XFOV*half);
         f32 one=lbl_802589F8;
         self->m_FrustumSX=one/tx;
-        self->m_FrustumSY=one/x_tan(yfov*half);
+        self->m_FrustumSY=one/x_tan(frame.yfov*half);
         self->m_DirtyFlags&=~DIRTY_FRUSTUM;
     }
     sx=self->m_FrustumSX;sy=self->m_FrustumSY;
@@ -27,11 +31,11 @@ void view::GetViewPlanes(system System,
         f32 FX, FY;
         f32 XLen, YLen;
         vector3 Eye(lbl_802589F0, lbl_802589F0, lbl_802589F0);
-        vector3 FarPt(lbl_802589F0, lbl_802589F0, lbl_802589F0);
-        vector3 NearPt(lbl_802589F0, lbl_802589F0, lbl_802589F0);
-
-        // Keep both point addresses live through conversion and plane dots.
-        vector3* nearPoint=&NearPt; vector3* farPoint=&FarPt;
+        vector3 FarPt,NearPt;
+vector3* farPoint=&FarPt;
+        farPoint->Set(lbl_802589F0,lbl_802589F0,lbl_802589F0);
+        vector3* nearPoint=&NearPt;
+        nearPoint->Set(lbl_802589F0,lbl_802589F0,lbl_802589F0);
         ViewPlanesFrustum(this,FX,FY);
 
         XLen = lbl_802589F8/x_sqrt(FX*FX+lbl_802589F8);
@@ -42,8 +46,8 @@ void view::GetViewPlanes(system System,
         m_RgtN.X  = ( FX) * XLen; m_RgtN.Y  = lbl_802589F0;         m_RgtN.Z  = XLen;
         m_NearN.X = lbl_802589F0;         m_NearN.Y = lbl_802589F0;         m_NearN.Z = lbl_802589F8;
         m_FarN.X  = lbl_802589F0;         m_FarN.Y  = lbl_802589F0;         m_FarN.Z  = lbl_802589FC;
-        nearPoint->Z  = m_ZNear;
-        farPoint->Z   = m_ZFar;
+        NearPt.Z  = m_ZNear;
+        FarPt.Z   = m_ZFar;
 
         ConvertPoint(System, m_TopN,  V_CAMERA, m_TopN);
         ConvertPoint(System, m_BotN,  V_CAMERA, m_BotN);
@@ -66,8 +70,8 @@ void view::GetViewPlanes(system System,
         m_BotD  = -(m_BotN.X * Eye.X + m_BotN.Y * Eye.Y + m_BotN.Z * Eye.Z);
         m_LftD  = -(m_LftN.X * Eye.X + m_LftN.Y * Eye.Y + m_LftN.Z * Eye.Z);
         m_RgtD  = -(m_RgtN.X * Eye.X + m_RgtN.Y * Eye.Y + m_RgtN.Z * Eye.Z);
-        m_NearD = -(m_NearN.X * nearPoint->X + m_NearN.Y * nearPoint->Y + m_NearN.Z * nearPoint->Z);
-        m_FarD  = -(m_FarN.X * farPoint->X + m_FarN.Y * farPoint->Y + m_FarN.Z * farPoint->Z);
+        m_NearD = -(m_NearN.X * NearPt.X + m_NearN.Y * NearPt.Y + m_NearN.Z * NearPt.Z);
+        m_FarD  = -(m_FarN.X * FarPt.X + m_FarN.Y * FarPt.Y + m_FarN.Z * FarPt.Z);
 
         m_DirtyFlags &= ~(DIRTY_PLANES);
         m_VPSystem = System;

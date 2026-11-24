@@ -73,9 +73,9 @@ static inline xbool ViewOrientedPoly(vector3* pVert, s32 NVerts,
                         vector3& NearN, f32& NearD,
                         vector3& FarN,  f32& FarD)
 {
-    vector3* DstV0=lbl_802E79C0;
-    if(!lbl_802E7AE0) { new(DstV0) vector3[24]; lbl_802E7AE0=1; }
-    vector3* DstV1;
+    
+    if(!lbl_802E7AE0) { new(lbl_802E79C0) vector3[24]; lbl_802E7AE0=1; }
+    vector3* DstV0=lbl_802E79C0; vector3* DstV1;
 
     DstV1 = DstV0 + NVerts * 3;
 
@@ -151,18 +151,18 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
 
             for (j = 0; j < 3; j++)
             {
-                if (Dot(pAxis[j], PlaneN[i]) > lbl_80258AA0)
+                if (Dot(pAxis[j], PlaneN[i]) > 0.0f)
                     BestPt += pAxis[j];
                 else
                     WorstPt += pAxis[j];
             }
 
-            if ((Dot(PlaneN[i], BestPt) + PlaneD[i]) < lbl_80258AA0)
+            if ((Dot(PlaneN[i], BestPt) + PlaneD[i]) < 0.0f)
             {
                 return FALSE;
             }
 
-            if ((Dot(PlaneN[i], WorstPt) + PlaneD[i]) >= lbl_80258AA0)
+            if ((Dot(PlaneN[i], WorstPt) + PlaneD[i]) >= 0.0f)
                 NWorstIn++;
         }
 
@@ -186,24 +186,28 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
     {
         s32 VertInCount[8];
         fn_8003C3E8(VertInCount,0,32);
-        s32 PlaneOutCount[6];
-        fn_8003C3E8(PlaneOutCount,0,24);
+        // Preserve the retail 456-byte clipping frame.
+        struct {
+            s32 planeOutCount[6];
+            
+        } counts;
+        fn_8003C3E8(counts.planeOutCount,0,24);
 
         for (i = 0; i < 6; i++)
         {
             for (j = 0; j < 8; j++)
             {
-                if ((PlaneN[i].X * BD[j].X + PlaneN[i].Y * BD[j].Y + PlaneN[i].Z * BD[j].Z + PlaneD[i]) >= lbl_80258AA0)
+                if ((PlaneN[i].X * BD[j].X + PlaneN[i].Y * BD[j].Y + PlaneN[i].Z * BD[j].Z + PlaneD[i]) >= 0.0f)
                 {
                     VertInCount[j]++;
                 }
                 else
                 {
-                    PlaneOutCount[i]++;
+                    counts.planeOutCount[i]++;
                 }
             }
 
-            if (PlaneOutCount[i] == 8)
+            if (counts.planeOutCount[i] == 8)
             {
                 return FALSE;
             }
