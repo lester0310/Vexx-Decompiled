@@ -1,8 +1,31 @@
-// 0x801815D8: Ground pound ground strike shockwave evaluation
-extern "C" void fn_801815D8(void* player, float impactRadius)
-{
-    char* p = static_cast<char*>(player);
-    *reinterpret_cast<float*>(p + 0x8B8) = impactRadius;
-    *reinterpret_cast<float*>(p + 0x894) = 0.4f;
-    *reinterpret_cast<int*>(p + 0x8AC) = 0;
+extern "C" {
+extern const float lbl_8027BF14; // 0.0f
+
+void fn_80051F88(void* level, float a, float b, float c);
+void AddFloatingPhysics__6CActor(void* self);
+
+static inline char* EnsureFloatingPhysics(char* self) {
+    if (*(void**)(self + 0x118) == 0)
+        AddFloatingPhysics__6CActor(self);
+    return *(char**)(self + 0x118);
+}
+
+void fn_801815D8(char* self) {
+    switch (*(int*)(self + 0x8AC)) {
+    case 1: {
+        float z = lbl_8027BF14;
+        fn_80051F88(*(void**)(self + 0x58), z, z, z);
+        break;
+    }
+    case 2:
+        *(float*)(EnsureFloatingPhysics(self) + 0x18) = *(float*)(self + 0x8B0);
+        *(float*)(EnsureFloatingPhysics(self) + 0x04) = *(float*)(self + 0x8B4);
+        break;
+    case 3:
+        break;
+    }
+
+    *(int*)(self + 0x8AC) = 0;
+    *(unsigned int*)(self + 0x44) &= ~0x01000000U;
+}
 }

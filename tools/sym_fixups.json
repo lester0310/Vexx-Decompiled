@@ -1,50 +1,149 @@
 {
  "view_math_suite.o": [
-  ["Pivot__4viewQ24view6systemQ24view4axisf", "fn_8000EAD0"],
-  ["Clean__4view", "Clean"]
+  [
+   "Pivot__4viewQ24view6systemQ24view4axisf",
+   "fn_8000EAD0"
+  ],
+  [
+   "Clean__4view",
+   "Clean"
+  ]
  ],
  "view_planes_and_rays.o": [
-  ["GetW2VMatrix__4viewR7matrix4", "GetW2VMatrix__4viewFR7matrix4"],
-  ["GetV2WMatrix__4viewR7matrix4", "GetV2WMatrix__4viewFR7matrix4"],
-  ["GetProjection__4viewRfN31", "fn_8000F944"],
-  ["GetViewPlanes__4viewQ24view6systemR7vector3RfT2T3T2T3T2T3T2T3T2T3", "fn_8000FAF0"],
-  ["GetScreenRay__4viewQ24view6systemffR7vector3", "fn_80010060"],
-  ["GetViewEdges__4viewQ24view6systemR7vector3N32", "fn_8001020C"]
+  [
+   "GetW2VMatrix__4viewR7matrix4",
+   "GetW2VMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetV2WMatrix__4viewR7matrix4",
+   "GetV2WMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetProjection__4viewRfN31",
+   "fn_8000F944"
+  ],
+  [
+   "GetViewPlanes__4viewQ24view6systemR7vector3RfT2T3T2T3T2T3T2T3T2T3",
+   "fn_8000FAF0"
+  ],
+  [
+   "GetScreenRay__4viewQ24view6systemffR7vector3",
+   "fn_80010060"
+  ],
+  [
+   "GetViewEdges__4viewQ24view6systemR7vector3N32",
+   "fn_8001020C"
+  ]
  ],
  "view_box_tests.o": [
-  ["GetW2VMatrix__4viewR7matrix4", "GetW2VMatrix__4viewFR7matrix4"],
-  ["GetV2WMatrix__4viewR7matrix4", "GetV2WMatrix__4viewFR7matrix4"],
-  ["GetProjection__4viewRfN31", "fn_8000F944"],
-  ["GetViewPlanes__4viewQ24view6systemR7vector3RfT2T3T2T3T2T3T2T3T2T3", "fn_8000FAF0"],
-  ["GetScreenRay__4viewQ24view6systemffR7vector3", "fn_80010060"],
-  ["GetViewEdges__4viewQ24view6systemR7vector3N32", "fn_8001020C"],
-  ["OrientedBBoxInView__4viewR7vector3P7vector3", "fn_800106A0"]
+  [
+   "GetW2VMatrix__4viewR7matrix4",
+   "GetW2VMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetV2WMatrix__4viewR7matrix4",
+   "GetV2WMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetProjection__4viewRfN31",
+   "fn_8000F944"
+  ],
+  [
+   "GetViewPlanes__4viewQ24view6systemR7vector3RfT2T3T2T3T2T3T2T3T2T3",
+   "fn_8000FAF0"
+  ],
+  [
+   "GetScreenRay__4viewQ24view6systemffR7vector3",
+   "fn_80010060"
+  ],
+  [
+   "GetViewEdges__4viewQ24view6systemR7vector3N32",
+   "fn_8001020C"
+  ],
+  [
+   "OrientedBBoxInView__4viewR7vector3P7vector3",
+   "fn_800106A0"
+  ]
  ],
  "view_horizontal_look.o": [
-  ["HorizLookAt__4viewQ24view6systemRC7vector3", "HorizLookAt__4viewFQ24view6systemRC7vector3"],
-  ["Clean__4view", "Clean"]
+  [
+   "HorizLookAt__4viewQ24view6systemRC7vector3",
+   "HorizLookAt__4viewFQ24view6systemRC7vector3"
+  ],
+  [
+   "Clean__4view",
+   "Clean"
+  ]
  ],
  "view_orientation_matrices.o": [
-  ["LookAt__4viewRC7vector3N21i", "fn_8000F160"],
-  ["SetMatrix__4viewRC7matrix4", "fn_8000F3B8"],
-  ["GetW2VMatrix__4viewR7matrix4", "GetW2VMatrix__4viewFR7matrix4"],
-  ["GetV2WMatrix__4viewR7matrix4", "GetV2WMatrix__4viewFR7matrix4"],
-  ["Clean__4view", "Clean"],
-  ["GetProjection__4viewRfN31", "fn_8000F944"]
+  [
+   "LookAt__4viewRC7vector3N21i",
+   "fn_8000F160"
+  ],
+  [
+   "SetMatrix__4viewRC7matrix4",
+   "fn_8000F3B8"
+  ],
+  [
+   "GetW2VMatrix__4viewR7matrix4",
+   "GetW2VMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetV2WMatrix__4viewR7matrix4",
+   "GetV2WMatrix__4viewFR7matrix4"
+  ],
+  [
+   "Clean__4view",
+   "Clean"
+  ],
+  [
+   "GetProjection__4viewRfN31",
+   "fn_8000F944"
+  ]
  ],
  "view_screen_ray_and_edges.o": [
-  ["GetW2VMatrix__4viewR7matrix4", "GetW2VMatrix__4viewFR7matrix4"],
-  ["GetV2WMatrix__4viewR7matrix4", "GetV2WMatrix__4viewFR7matrix4"],
-  ["GetProjection__4viewRfN31", "fn_8000F944"],
-  ["GetScreenRay__4viewQ24view6systemffR7vector3", "fn_80010060"],
-  ["GetViewEdges__4viewQ24view6systemR7vector3N32", "fn_8001020C"],
-  ["SphereInView__4viewQ24view6systemRC7vector3f", "fn_80010508"]
+  [
+   "GetW2VMatrix__4viewR7matrix4",
+   "GetW2VMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetV2WMatrix__4viewR7matrix4",
+   "GetV2WMatrix__4viewFR7matrix4"
+  ],
+  [
+   "GetProjection__4viewRfN31",
+   "fn_8000F944"
+  ],
+  [
+   "GetScreenRay__4viewQ24view6systemffR7vector3",
+   "fn_80010060"
+  ],
+  [
+   "GetViewEdges__4viewQ24view6systemR7vector3N32",
+   "fn_8001020C"
+  ],
+  [
+   "SphereInView__4viewQ24view6systemRC7vector3f",
+   "fn_80010508"
+  ]
  ],
  "view_bbox_in_view.o": [
-  ["GetProjection__4viewRfN31", "fn_8000F944"],
-  ["GetScreenRay__4viewQ24view6systemffR7vector3", "fn_80010060"],
-  ["OrientedBBoxInView__4viewR7vector3P7vector3", "fn_800106A0"],
-  ["BBoxInView__4viewRC7vector3T1", "fn_80010FAC"]
+  [
+   "GetProjection__4viewRfN31",
+   "fn_8000F944"
+  ],
+  [
+   "GetScreenRay__4viewQ24view6systemffR7vector3",
+   "fn_80010060"
+  ],
+  [
+   "OrientedBBoxInView__4viewR7vector3P7vector3",
+   "fn_800106A0"
+  ],
+  [
+   "BBoxInView__4viewRC7vector3T1",
+   "fn_80010FAC"
+  ]
  ],
  "fn_801ad038.o": [
   [
@@ -366,6 +465,12 @@
   [
    "fn_80193DE4",
    "CPlayerObject::JumpExit"
+  ]
+ ],
+ "fn_80172190.o": [
+  [
+   "SetAnimationMultiplier__6CActorfi",
+   "CActor::SetAnimationMultiplier"
   ]
  ]
 }
