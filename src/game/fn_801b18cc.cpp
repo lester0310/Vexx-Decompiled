@@ -27,48 +27,41 @@ static inline int HasPtr(const void* p) {
 int fn_801B18CC(char* self) {
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
-    if (ReadMode(pMode, isNull) == 24)
-        return 0;
-    if (*(void**)(self + 0x640) == 0)
-        return 0;
-    if (ReadMode(pMode, isNull) == 22)
-        return 0;
-
-    typedef int (*VFn1)(void*);
-    char* vtbl = *(char**)(self + 0x260);
-    if (((VFn1)*(void**)(vtbl + 0x6DC))(self + *(short*)(vtbl + 0x6D8)) != 0)
-        return 0;
-
-    char* sub = self + 0x5E4;
-    float dist = *(float*)(sub + 12);
-    if (dist < lbl_802819EC) {
-        dist = fn_801D3288(sub);
+    if (ReadMode(pMode, isNull) != 24 &&
+        *(void**)(self + 0x640) != 0 &&
+        ReadMode(pMode, isNull) != 22) {
+        typedef int (*VFn1)(void*);
+        char* vtbl = *(char**)(self + 0x260);
+        if (((VFn1)*(void**)(vtbl + 0x6DC))(self + *(short*)(vtbl + 0x6D8)) == 0) {
+            char* sub = self + 0x5E4;
+            float dist = *(float*)(sub + 12);
+            dist = (dist < lbl_802819EC) ? fn_801D3288(sub) : dist;
+            if (dist < lbl_802819F0) {
+                if (lbl_8031EAE0 == 0) {
+                    float limit = lbl_802819F4;
+                    lbl_8031EAE0 = 1;
+                    lbl_8031EADC = limit * limit;
+                }
+                char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+                float dz = *(float*)(self + 80) - *(float*)(player + 80);
+                float sx = *(float*)(self + 72);
+                float px = *(float*)(player + 72);
+                float dx = sx - px;
+                if (dx * dx + dz * dz < lbl_8031EADC) {
+                    int res = fn_801B1A48(self, lbl_802819F8);
+                    if (res == 0) {
+                        pMode = *(int**)(self + 0x144);
+                        if (HasPtr(pMode)) {
+                            pMode[9] = res;
+                        }
+                        typedef int (*VFn2)(void*, int);
+                        vtbl = *(char**)(self + 0x260);
+                        return ((VFn2)*(void**)(vtbl + 0x264))(self + *(short*)(vtbl + 0x260), 24);
+                    }
+                }
+            }
+        }
     }
-    if (dist >= lbl_802819F0)
-        return 0;
-
-    if (lbl_8031EAE0 == 0) {
-        float limit = lbl_802819F4;
-        lbl_8031EAE0 = 1;
-        lbl_8031EADC = limit * limit;
-    }
-
-    char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-    float dx = *(float*)(self + 72) - *(float*)(player + 72);
-    float dz = *(float*)(self + 80) - *(float*)(player + 80);
-    if (dx * dx + dz * dz >= lbl_8031EADC)
-        return 0;
-
-    int res = fn_801B1A48(self, lbl_802819F8);
-    if (res != 0)
-        return 0;
-
-    pMode = *(int**)(self + 0x144);
-    if (HasPtr(pMode)) {
-        pMode[9] = res;
-    }
-    typedef int (*VFn2)(void*, int);
-    vtbl = *(char**)(self + 0x260);
-    return ((VFn2)*(void**)(vtbl + 0x264))(self + *(short*)(vtbl + 0x260), 24);
+    return 0;
 }
 }
