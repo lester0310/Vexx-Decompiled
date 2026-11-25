@@ -1,10 +1,78 @@
-// 0x80188468: Shadow wraith energy accumulation in shadow jar
-extern "C" void fn_80188468(void* player, float energyGain)
-{
-    char* p = static_cast<char*>(player);
-    float shadow = *reinterpret_cast<float*>(p + 0x8F4);
-    shadow += energyGain;
-    if (shadow > 100.0f)
-        shadow = 100.0f;
-    *reinterpret_cast<float*>(p + 0x8F4) = shadow;
+struct Vec3 {
+    float x, y, z;
+    inline Vec3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+
+extern "C" {
+extern const float lbl_8027C2C4; // 1.1f
+extern const float lbl_8027C2C8; // 0.0f
+
+int fn_801EF5C4(void* sub, Vec3* out, int idx);
+int fn_801EBBF4(void* sub, int idx);
+void fn_801EBA34(Vec3* out, void* sub, int idx);
+float x_sqrt__Ff(float x);
+void fn_801885CC(void* self, const Vec3* vec);
+
+void fn_80188468(char* self) {
+    struct {
+        Vec3 v8;  // 8(r1)
+        int pad0;
+        Vec3 v24; // 24(r1)
+        int pad1;
+        Vec3 v40; // 40(r1)
+        int pad2;
+        Vec3 v56; // 56(r1)
+        int pad3[2];
+    } loc;
+
+    float zero = lbl_8027C2C8;
+    Vec3* pv8 = &loc.v8;
+    void* sub = self + 0xF68;
+    pv8->x = zero;
+    pv8->y = zero;
+    pv8->z = zero;
+
+    if (fn_801EF5C4(sub, pv8, *(int*)(self + 0xA64)) != 0 &&
+        fn_801EBBF4(sub, *(int*)(self + 0xA64)) != 0) {
+        float scale = lbl_8027C2C4;
+        float y = pv8->y;
+        loc.v8.x *= scale;
+        float z = pv8->z;
+        pv8->y = y * scale;
+        pv8->z = z * scale;
+
+        fn_801EBA34(&loc.v24, sub, *(int*)(self + 0xA64));
+        loc.v40 = *(const Vec3*)(self + 0x48);
+        loc.v24.y = zero;
+        loc.v40.y = zero;
+
+        loc.v56.x = loc.v24.x - loc.v40.x;
+        loc.v56.y = zero;
+        loc.v56.z = loc.v24.z - loc.v40.z;
+
+        float dist = x_sqrt__Ff(loc.v56.x * loc.v56.x + zero + loc.v56.z * loc.v56.z);
+
+        float val;
+        if (*(int*)(self + 0xA64) == 0) {
+            val = -loc.v8.x - dist;
+            if (val < zero)
+                val = zero;
+            val = -val;
+        } else {
+            val = loc.v8.x - dist;
+            if (val > zero)
+                val = zero;
+        }
+        loc.v8.x = val;
+        pv8->y = zero;
+        pv8->z = zero;
+    }
+
+    fn_801885CC(self, &loc.v8);
+}
 }
