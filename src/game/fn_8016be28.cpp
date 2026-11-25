@@ -18,10 +18,7 @@ void fn_8016BE28(char* self, float dt) {
     volatile char pad[12];
     char* mode = *(char**)(self + 0x144);
     float modeTime = (mode != 0) ? *(float*)(mode + 0x10) : lbl_8027A094;
-    int flag = 1;
-    if (modeTime < lbl_8027A098)
-        flag = 0;
-    *(int*)(self + 0xF54) = flag;
+    *(int*)(self + 0xF54) = (modeTime < lbl_8027A098) ? 0 : 1;
 
     if (*(int*)(self + 0x84C) == 0) {
         fn_8017A820(self, 1);
