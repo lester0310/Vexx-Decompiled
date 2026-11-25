@@ -136,8 +136,8 @@ def branch_target(word, off):
 
 
 def local_target(name):
-    m = re.match(r"^\.text\+0x([0-9a-fA-F]+)$", name)
-    return int(m.group(1), 16) if m else None
+    m = re.match(r"^\.text(?:\+0x([0-9a-fA-F]+))?$", name)
+    return int(m.group(1), 16) if (m and m.group(1)) else (0 if m else None)
 
 
 def matching_owned_rodata(target, compiled):
