@@ -1,4 +1,3 @@
-
 extern "C" {
 extern void* lbl_802BBDF8;
 extern char lbl_8031EAFC;
@@ -7,7 +6,7 @@ extern const float lbl_80281EEC;
 void* __nw__FUi(unsigned int);
 void fn_801B0C6C(void* self, void* a, void* b, void* c);
 void __t8safe_ptr1Z6CActor(void* self);
-void link__t8safe_ptr1Z6CActorP6CActor(void* self, void* target);
+short link__t8safe_ptr1Z6CActorP6CActor(void* self, void* target);
 void* __cl__Ct8safe_ptr1Z6CActor(const void* self);
 
 void* fn_801B47AC(void* a, void* b, void* c) {
