@@ -1,4 +1,3 @@
-// NONMATCHING: retail-sized 35 instructions; two local values receive swapped registers.
 struct Sub {
     int pad;
     int val;
@@ -15,22 +14,24 @@ int fn_80196A84(void* self) {
         ret = 1;
     } else {
         Sub* s = *(Sub**)((char*)self + 0x144);
-        int v = 0; int either=0;
+
+        int either = 0;
+        int v = 0;
         int b = (s == 0);
         s2 = s;
         if (!b) v = s2->pad;
-        if (v == 0x3F) {
-            either = 1;
-        } else {
+        if (v == 0x3F) goto hit;
+        {
             int v2 = 0;
             s2 = (Sub*)v2;
             if (!b) v2 = s->pad;
             s2 = (Sub*)v;
-            if (v2 == 0x40) {
-                either = 1;
-            }
+            if (v2 != 0x40) goto miss;
         }
-        if(either) ret=1;
+    hit:
+        either = 1;
+    miss:
+        if (either) ret = 1;
     }
     return ret;
 }
