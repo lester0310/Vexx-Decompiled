@@ -484,5 +484,23 @@
             "size__Q25x_std192list",
             "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
         ]
+    ],
+    "sounds_tail.o": [
+        [
+            "CSoundMgr_StopAudioObject",
+            "CSoundManager::StopAudioObject"
+        ],
+        [
+            "CSounds_SetOffset",
+            "CSounds::SetOffset"
+        ],
+        [
+            "CSounds_SetPosition",
+            "CSounds::SetPosition"
+        ],
+        [
+            "UnSuppressSound__7CSounds",
+            "CSounds::UnSuppressSound"
+        ]
     ]
 }

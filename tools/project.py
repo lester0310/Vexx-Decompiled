@@ -735,6 +735,17 @@ def generate_build_ninja(
     )
     n.newline()
 
+    # Partial-link contiguous original DOL objects when the ProDG input list is large.
+    # Per-unit source and progress objects remain untouched.
+    n.rule(
+        name="ld_r",
+        command=f"{binutils / f'powerpc-eabi-ld{EXE}'} -r -o $out @$out.rsp",
+        description="PARTIAL LINK $out",
+        rspfile="$out.rsp",
+        rspfile_content="$in_newline",
+    )
+    n.newline()
+
     n.comment("Generate DOL")
     n.rule(
         name="elf2dol",
@@ -885,10 +896,39 @@ def generate_build_ninja(
                     elf_ldflags += f" -Map {serialize_path(elf_map)}"
                 else:
                     elf_map = None
+                link_inputs = self.inputs
+                if len(link_inputs) > 1900 and self.ldscript is not None:
+                    # Object-specific linker selectors may change semantics after
+                    # merging. Refuse to chunk when any are present.
+                    script = self.ldscript.read_text()
+                    if ".o" not in script and ".a(" not in script:
+                        prefix = serialize_path(build_path / "obj") + "/"
+                        chunk_dir = build_path / "link_chunks"
+                        chunk_dir.mkdir(parents=True, exist_ok=True)
+                        merged: List[str] = []
+                        start = 0
+                        chunk_index = 0
+                        while start < len(link_inputs):
+                            end = start
+                            while end < len(link_inputs) and link_inputs[end].startswith(prefix):
+                                end += 1
+                            if end - start >= 8:
+                                chunk = chunk_dir / f"chunk_{chunk_index:02}.o"
+                                n.build(outputs=chunk, rule="ld_r",
+                                        inputs=link_inputs[start:end],
+                                        implicit=[binutils_implicit or (binutils / f"powerpc-eabi-ld{EXE}")],
+                                        order_only="post-compile")
+                                merged.append(serialize_path(chunk))
+                                chunk_index += 1
+                                start = end
+                            else:
+                                merged.append(link_inputs[start])
+                                start += 1
+                        link_inputs = merged
                 n.build(
                     outputs=elf_path,
                     rule="link",
-                    inputs=self.inputs,
+                    inputs=link_inputs,
                     implicit=[
                         self.ldscript,
                         *ngcld_implicit,
