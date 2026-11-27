@@ -505,6 +505,7 @@ config.libs = [
             Object(NonMatching, "game/scene_particles_link_events_suite.cpp"),
             Object(NonMatching, "game/scene_materials_navigation_suite.cpp"),
             Object(Matching, "game/sounds_tail.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/text_group.cpp"),
             Object(NonMatching, "game/scene_effects_swoosh_runtime_suite.cpp"),
             Object(Matching, "game/actor_list.cpp"),
             Object(Matching, "game/actor_list_init.cpp"),

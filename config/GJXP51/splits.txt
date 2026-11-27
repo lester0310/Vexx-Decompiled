@@ -181,8 +181,11 @@ game/sounds_tail.cpp:
 	.text       start:0x80080610 end:0x80082434
 	.rodata     start:0x802620B0 end:0x802620B8
 
+game/text_group.cpp:
+	.text       start:0x80082434 end:0x80083C48
+
 game/scene_effects_swoosh_runtime_suite.cpp:
-	.text       start:0x80082434 end:0x800ABACC
+	.text       start:0x80083C48 end:0x800ABACC
 
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4

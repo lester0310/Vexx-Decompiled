@@ -502,5 +502,35 @@
             "UnSuppressSound__7CSounds",
             "CSounds::UnSuppressSound"
         ]
+    ],
+    "text_group.o": [
+        [
+            "CTextGroup_Unload",
+            "CTextGroup::Unload"
+        ],
+        [
+            "__Q25x_std6stringRCQ25x_std6string",
+            "__ct__Q25x_std6stringFRCQ25x_std6string"
+        ],
+        [
+            "find_last_of__CQ25x_std6stringPCcUi",
+            "find_last_of__Q25x_std6stringCFPCcUi"
+        ],
+        [
+            "insert__Q25x_std6stringUiPCc",
+            "insert__Q25x_std6stringFUiPCc"
+        ],
+        [
+            "insert__Q25x_std6stringUiUic",
+            "insert__Q25x_std6stringFUiUic"
+        ],
+        [
+            "__as__Q25x_std6stringPCc",
+            "__as__Q25x_std6stringFPCc"
+        ],
+        [
+            "__builtin_new",
+            "__nw__FUi"
+        ]
     ]
 }
