@@ -1,5 +1,5 @@
 extern "C" {
-extern const float lbl_80281ECC;
+extern float lbl_80281ECC; // non-const: 1 load into f0 for vel/oldMass, 1 reload into f31 for SetMassHelper
 
 void fn_801CF960(void*);
 void AddPhysics__6CActorFv(void*);
@@ -27,20 +27,18 @@ void fn_801B3DD4(char* self) {
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
     float* vel = (float*)(*(char**)(self + 0x114) + 0x1C);
-    float zero = lbl_80281ECC;
-    vel[2] = zero;
+    float zero = 0.0f;
     vel[1] = zero;
+    vel[2] = zero;
     vel[0] = zero;
 
     char* phys = *(char**)(self + 0x114);
-    float oldMass;
+    float oldMass = zero;
     if (phys != 0) {
         oldMass = *(float*)(phys + 4);
-    } else {
-        oldMass = lbl_80281ECC;
     }
     *(float*)(self + 0x58C) = oldMass;
 
-    SetMassHelper(self, lbl_80281ECC);
+    SetMassHelper(self, 0.0f);
 }
 }

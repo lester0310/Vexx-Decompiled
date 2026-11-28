@@ -17,9 +17,13 @@ void fn_801B263C(char* self) {
     Mode* m = *(Mode**)(self + 0x144);
     int isNull = (m == 0);
     if (GetId(m, isNull) == 26) return;
+    int b = 0;
     Mode* m2 = m;
-    if (GetId(m2, isNull) == 27) return;
-    if (GetId(m2, isNull) == 28) return;
+    if (m2 != 0) b = m2->id;
+    if (b == 27) return;
+    b = 0;
+    if (m2 != 0) b = m2->id;
+    if (b == 28) return;
     if (GetId(m, isNull) == 24) {
         char* sub = self + 0x5E4;
         float val = *(float*)(sub + 0xC);

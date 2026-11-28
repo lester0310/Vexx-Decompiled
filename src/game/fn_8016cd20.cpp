@@ -2,10 +2,120 @@
 // Address: 0x8016CD20 - 0x8016CFD8 (size 0x2B8)
 // Symbol: fn_8016CD20 (fn_8016CD20)
 
+struct vector3 {
+    float X, Y, Z;
+};
 
+struct quaternion {
+    float X, Y, Z, W;
+};
 
 extern "C" {
-void fn_8016CD20() {
-    // Subsystem routine
+    void fn_8016A064(void*, float);
+    void fn_8017A820(void*, int);
+    void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
+    float x_ModAngle2__Ff(float);
+    void fn_8016CABC(void*, float);
+    void fn_801777D0(void*);
+    void* fn_80182754(void*);
+    int fn_800D2424(void*);
 }
+
+extern "C" void fn_8016CD20(void* self, float dt) {
+    fn_8016A064(self, dt);
+
+    if (*(int*)((char*)self + 2124) == 0) {
+        fn_8017A820(self, 1);
+        return;
+    }
+
+    vector3 angles;
+    volatile float pad[2];
+    if (*(int*)((char*)self + 244) != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)((char*)self + 248));
+    } else {
+        const int* s = (const int*)((char*)self + 264);
+        ((int*)&angles)[0] = s[0];
+        ((int*)&angles)[1] = s[1];
+        ((int*)&angles)[2] = s[2];
+    }
+
+    *(float*)((char*)self + 3416) -= *(float*)((char*)self + 3412) - angles.Y;
+
+    if (*(int*)((char*)self + 3456) == 0) {
+        float rate1 = *(float*)((char*)self + 1244);
+        if (*(float*)((char*)self + 1444) == 0.0f) {
+            *(float*)((char*)self + 1436) = 0.0f;
+        } else {
+            *(float*)((char*)self + 1436) = rate1 * 0.017453292f * -*(float*)((char*)self + 1444) * dt;
+        }
+        *(float*)((char*)self + 3416) = x_ModAngle2__Ff(*(float*)((char*)self + 3416) + *(float*)((char*)self + 1436));
+
+        float rate2 = *(float*)((char*)self + 1236);
+        if (*(float*)((char*)self + 1448) == 0.0f) {
+            *(float*)((char*)self + 1440) = 0.0f;
+        } else {
+            *(float*)((char*)self + 1440) = rate2 * 0.017453292f * *(float*)((char*)self + 1448) * dt;
+        }
+        *(float*)((char*)self + 3420) += *(float*)((char*)self + 1440);
+    }
+
+    float maxPitch = 1.4835298f;
+    float minPitch = *(float*)((char*)self + 1232) * 0.017453292f;
+    if (*(float*)((char*)self + 3420) > maxPitch) {
+        *(float*)((char*)self + 3420) = maxPitch;
+    } else if (*(float*)((char*)self + 3420) < minPitch) {
+        *(float*)((char*)self + 3420) = minPitch;
+    }
+
+    fn_8016CABC(self, dt);
+    fn_801777D0(self);
+
+    if (*(int*)((char*)self + 3456) != 0) {
+        if (*(int*)((char*)self + 244) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)((char*)self + 248));
+        } else {
+            const int* s = (const int*)((char*)self + 264);
+            ((int*)&angles)[0] = s[0];
+            ((int*)&angles)[1] = s[1];
+            ((int*)&angles)[2] = s[2];
+        }
+
+        float angDiff = x_ModAngle2__Ff(*(float*)((char*)self + 3416) - angles.Y);
+        if (angDiff < 0.0f) {
+            angDiff = -angDiff;
+        }
+        if (angDiff < 0.017453292f) {
+            char* vtbl = *(char**)((char*)self + 608);
+            char* desc = vtbl + 608;
+            char* adj = (char*)self + *(short*)desc;
+            (*(void (**)(void*, int))(desc + 4))(adj, 1);
+            return;
+        }
+    }
+
+    if (*(int*)((char*)self + 244) != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)((char*)self + 248));
+    } else {
+        const int* s = (const int*)((char*)self + 264);
+        ((int*)&angles)[0] = s[0];
+        ((int*)&angles)[1] = s[1];
+        ((int*)&angles)[2] = s[2];
+    }
+    *(float*)((char*)self + 3412) = angles.Y;
+
+    void* act = fn_80182754(self);
+    *(int*)((char*)act + 1476) |= 64;
+
+    int flag = 0;
+    if (*(void**)((char*)self + 552) != 0 && fn_800D2424(self) != 0) {
+        flag = 1;
+    }
+
+    if (flag == 0) {
+        char* vtbl = *(char**)((char*)self + 608);
+        char* desc = vtbl + 608;
+        char* adj = (char*)self + *(short*)desc;
+        (*(void (**)(void*, int))(desc + 4))(adj, 1);
+    }
 }

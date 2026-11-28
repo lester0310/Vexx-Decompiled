@@ -38,7 +38,6 @@ void view::LookAt(const vector3& From,const vector3& To,const vector3& Up,int Fl
     ViewLookAtNormalize(ZAxis);
     vector3 XAxis=ZAxis.Cross(Up);
     vector3 YAxis=XAxis.Cross(ZAxis);
-    char pad[24];
     ViewLookAtIdentity(self->m_WorldOrient);
     ViewLookAtAxes(self->m_WorldOrient,XAxis,YAxis,ZAxis);
     self->m_WorldPos=From;
@@ -188,13 +187,13 @@ extern "C" const float lbl_802589DC, lbl_802589E0;
 static inline void ViewProjectionFrustum(view* self, f32& FrustumSX, f32& FrustumSY)
 {
     if (self->m_DirtyFlags & DIRTY_FRUSTUM) {
-        radian YFOV[5];
-        self->GetYFOV(YFOV[0]);
+        radian YFOV;
+        self->GetYFOV(YFOV);
         f32 half = lbl_802589DC;
         f32 tx = x_tan(self->m_XFOV * half);
         f32 one = lbl_802589E0;
         self->m_FrustumSX = one / tx;
-        self->m_FrustumSY = one / x_tan(YFOV[0] * half);
+        self->m_FrustumSY = one / x_tan(YFOV * half);
         self->m_DirtyFlags &= ~DIRTY_FRUSTUM;
     }
     FrustumSX=self->m_FrustumSX;

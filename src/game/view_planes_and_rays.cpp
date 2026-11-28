@@ -4,16 +4,13 @@ extern "C" const float lbl_802589F0,lbl_802589F4,lbl_802589F8,lbl_802589FC;
 static inline void ViewPlanesFrustum(view* self,f32& sx,f32& sy) {
     if(self->m_DirtyFlags&DIRTY_FRUSTUM) {
         // The retail frustum temporary starts at +56 in a 224-byte frame.
-        struct {
-            radian yfov;
-            char reserved[40];
-        } frame;
-        self->GetYFOV(frame.yfov);
+        radian yfov;
+        self->GetYFOV(yfov);
         f32 half=lbl_802589F4;
         f32 tx=x_tan(self->m_XFOV*half);
         f32 one=lbl_802589F8;
         self->m_FrustumSX=one/tx;
-        self->m_FrustumSY=one/x_tan(frame.yfov*half);
+        self->m_FrustumSY=one/x_tan(yfov*half);
         self->m_DirtyFlags&=~DIRTY_FRUSTUM;
     }
     sx=self->m_FrustumSX;sy=self->m_FrustumSY;

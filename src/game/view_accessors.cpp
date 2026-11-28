@@ -25,8 +25,6 @@ void view::GetYFOV(f32& fov) const
     const f32 height = (f32)(m_ViewB - m_ViewT);
     const f32 scaledHeight = height * m_AspectRatio;
     fov = 2.0f * x_atan(x_tan(m_XFOV * 0.5f) * (scaledHeight / width));
-    float pad[4];
-    (void)pad;
 }
 
 f32 view::CalculatePixelSizeForYFOV(f32 fov) const

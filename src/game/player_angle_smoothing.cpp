@@ -1,9 +1,6 @@
-// NONMATCHING: 148/152 instructions (+16 bytes)
-// BLOCKER: frame-size
-// NOTES: `player_angle_smoothing` | `fn_80117414` OK; `fn_80117474` 148/152 | Target reserves 32 B of locals (frame 0x5
-
 extern "C" float lbl_8026D788;
 extern "C" float lbl_8026D78C;
+extern "C" const float lbl_8026D7A0;
 
 extern "C" void fn_80117414(float* result, int steps, float current,
                             float target, float fraction)
@@ -38,12 +35,15 @@ extern "C" void fn_80117474(float* result, int steps, float current,
     if (count < steps)
         count = steps;
     steps = count;
-    do
+    if (steps > 0)
     {
-        float difference = x_ModAngle2__Ff(target - current);
-        if (difference == 0.0f)
-            break;
-        current += difference * fraction;
-    } while (--steps > 0);
+        do
+        {
+            float difference = x_ModAngle2__Ff(target - current);
+            if (difference == lbl_8026D7A0)
+                break;
+            current += difference * fraction;
+        } while (--steps > 0);
+    }
     *result = current;
 }

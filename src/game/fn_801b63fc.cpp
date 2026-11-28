@@ -1,11 +1,83 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b63fc
-// Address: 0x801B63FC - 0x801B6630 (size 0x234)
-// Symbol: fn_801B63FC (fn_801B63FC)
-
-
+struct Vec3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_801B63FC() {
-    // Subsystem routine
+extern char lbl_8031EB48;
+extern const float lbl_80282100; // 0.0f
+extern const float lbl_80282104; // 1.0f
+extern const float lbl_80282108; // -1.0f
+extern const float lbl_8028210C; // 1.65806f
+extern const float lbl_80282110; // -5.0f
+
+char* Player__6CLevelCFi(void* level, int idx);
+int fn_801DA548(void* self, void* player);
+char* __cl__Ct8safe_ptr1Z6CActor(const void* sp);
+void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
+float x_sqrt__Ff(float x);
+float x_acos__Ff(float x);
+float fn_800EB5F4(void* actor, const Vec3* pos);
+
+void fn_801B63FC(char* self) {
+    typedef void (*VFn)(void*, int);
+
+    char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+    float* p512 = *(float**)(player + 0x200);
+    int dead = 0;
+    if (p512 == 0 || p512[1] <= lbl_80282100) {
+        dead = 1;
+    }
+    if (dead != 0) {
+        char* vt = *(char**)(self + 0x260);
+        ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 2);
+        return;
+    }
+
+    if (fn_801DA548(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0)) == 0)
+        return;
+
+    struct {
+        Vec3 diff; // 8(r1)
+        int pad0;
+        Vec3 fwd;  // 24(r1)
+        int pad1[6];
+    } loc;
+
+    Vec3* myPos = (Vec3*)(self + 0x48);
+    char* tgt = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+    loc.diff = *(const Vec3*)(tgt + 0x48);
+    loc.diff.x -= myPos->x;
+    loc.diff.y -= myPos->y;
+    loc.diff.z -= myPos->z;
+
+    ForwardInWorld__6CActorCFv(&loc.fwd, self);
+
+    float zero = lbl_80282100;
+    loc.diff.y = zero;
+    loc.fwd.y = zero;
+
+    float len1 = x_sqrt__Ff(loc.diff.x * loc.diff.x + loc.diff.y * loc.diff.y + loc.diff.z * loc.diff.z);
+    float len2 = x_sqrt__Ff(loc.fwd.x * loc.fwd.x + loc.fwd.y * loc.fwd.y + loc.fwd.z * loc.fwd.z);
+    float denom = len1 * len2;
+
+    float angle;
+    if (denom == zero) {
+        angle = zero;
+    } else {
+        float cosA = (loc.diff.x * loc.fwd.x + loc.diff.y * loc.fwd.y + loc.diff.z * loc.fwd.z) / denom;
+        if (cosA > lbl_80282104) {
+            cosA = lbl_80282104;
+        } else if (cosA < lbl_80282108) {
+            cosA = lbl_80282108;
+        }
+        angle = x_acos__Ff(cosA);
+    }
+
+    if (angle > lbl_8028210C) {
+        if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48), myPos) > lbl_80282110) {
+            char* vt = *(char**)(self + 0x260);
+            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 7);
+        }
+    }
 }
 }

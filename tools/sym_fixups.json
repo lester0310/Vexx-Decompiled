@@ -485,6 +485,56 @@
             "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
         ]
     ],
+    "bosses_cnormalyabu1_801b7fc0.o": [
+        [
+            "begin_yabu_list",
+            "begin__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+        ],
+        [
+            "end_yabu_list",
+            "end__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+        ]
+    ],
+    "bosses_csumo.o": [
+        [
+            "EnterStunnedMode",
+            "Bosses::CSumo::EnterStunnedMode"
+        ]
+    ],
+    "spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3.o": [
+        [
+            "Add_ActorInfoList",
+            "Add__25CActorInfoList<6CActor,f>FP6CActor"
+        ]
+    ],
+    "fn_8019a790.o": [
+        [
+            "CNavData_GetNode",
+            "CNavData::GetNode"
+        ],
+        [
+            "CNavNode_Position",
+            "CNavNode::Position"
+        ]
+    ],
+    "fn_8015fd14.o": [
+        [
+            "CLinkConditional_IsTrue",
+            "CLinkConditional::IsTrue"
+        ]
+    ],
+    "fn_80162088.o": [
+        [
+            "CVexxCountdownLinkEvent_StartTimer",
+            "CVexxCountdownLinkEvent::StartTimer"
+        ]
+    ],
+    "fn_8016d0f8.o": [
+        [
+            "CDebugI_PrintToScreen_802269B0",
+            "CDebugI::PrintToScreen_802269B0"
+        ]
+    ],
     "sounds_tail.o": [
         [
             "CSoundMgr_StopAudioObject",
@@ -501,6 +551,22 @@
         [
             "UnSuppressSound__7CSounds",
             "CSounds::UnSuppressSound"
+        ]
+    ],
+    "fn_8017ed88.o": [
+        [
+            "empty__Q25x_std_list",
+            "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+        ],
+        [
+            "CDebugI_PrintToScreen_802269B0",
+            "CDebugI::PrintToScreen_802269B0"
+        ]
+    ],
+    "fn_8016527c.o": [
+        [
+            "CActorInstanceValues_SetValue",
+            "CActorInstanceValues::SetValue"
         ]
     ],
     "text_group.o": [
@@ -533,6 +599,12 @@
             "__nw__FUi"
         ]
     ],
+    "spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.o": [
+        [
+            "Add_ActorInfoList",
+            "Add__25CActorInfoList<6CActor,f>FP6CActor"
+        ]
+    ],
     "visibility.o": [
         [
             "CVisibility_DrawPVSStats",
@@ -551,10 +623,48 @@
             "fn_800B3C48"
         ]
     ],
+    "game/fn_8019cec0.cpp": [
+        [
+            "safe_get_world_limits",
+            "CLevel::GetWorldLimits"
+        ]
+    ],
+    "fn_8018a40c.o": [
+        [
+            "CDebugI_PrintToScreen_802269B0",
+            "CDebugI::PrintToScreen_802269B0"
+        ]
+    ],
+    "game/setup_13cplayerobjectfv.cpp": [
+        [
+            "safe_spawn_text_message",
+            "Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color"
+        ]
+    ],
+    "game/fn_80166940.cpp": [
+        [
+            "safe_set_actors",
+            "SetActors__18CCollisionSubspaceFRC6CLeveli"
+        ]
+    ],
     "streaming_video_manager.o": [
         [
             "CStreamingVideoManager_SetPresentMode",
             "CStreamingVideoManager::SetPresentMode"
+        ]
+    ],
+    "memory_unit_manager.o": [
+        [
+            "CMemoryUnitManager_Initialize",
+            "CMemoryUnitManager::Initialize"
+        ],
+        [
+            "CMemoryUnitManager_BeginCommand",
+            "CMemoryUnitManager::BeginCommand"
+        ],
+        [
+            "__as__11SaveRequestRC11SaveRequest",
+            "fn_802315B8"
         ]
     ],
     "handlehey_q26bosses15cbasenormalyabufr6cactorp6cactorpccf.o": [
@@ -573,20 +683,6 @@
         [
             "SUMMON_SHADOW_LEGION896",
             "SUMMON_SHADOW_LEGION$1896"
-        ]
-    ],
-    "memory_unit_manager.o": [
-        [
-            "CMemoryUnitManager_Initialize",
-            "CMemoryUnitManager::Initialize"
-        ],
-        [
-            "CMemoryUnitManager_BeginCommand",
-            "CMemoryUnitManager::BeginCommand"
-        ],
-        [
-            "__as__11SaveRequestRC11SaveRequest",
-            "fn_802315B8"
         ]
     ],
     "input_manager.o": [

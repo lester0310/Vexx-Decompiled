@@ -2,10 +2,187 @@
 // Address: 0x801723EC - 0x8017283C (size 0x450)
 // Symbol: fn_801723EC (fn_801723EC)
 
-
+struct vector3 {
+    float x, y, z;
+};
 
 extern "C" {
-void fn_801723EC() {
-    // Subsystem routine
+extern const float lbl_8027A3A4; // -0.75f
+extern const float lbl_8027A3A8; // 2.0f
+extern const float lbl_8027A3AC; // 0.0f
+extern const float lbl_8027A3B0; // 0.1f
+extern const float lbl_8027A3B4; // 3.0f
+extern const float lbl_8027A3B8; // 1.0f
+extern const float lbl_8027A3BC; // 0.95f
+
+extern const char lbl_8027A350[]; // "escher_"
+extern const char lbl_8027A358[]; // ".atr"
+extern const char lbl_8027A360[]; // "$\\data\\levels\\world5\\final\\level3\\pyramid_below\\pyramid_below.atr"
+extern void* _g_JinxedGame;
+
+float fn_8016A064(void* self, float dt);
+void AddPhysics__6CActorFv(void* self);
+int FollowBehavior__13CJinxedCameraCFv(void* cam);
+int LivesLeft__13CPlayerObject(void* self);
+void SetLivesLeft__13CPlayerObjecti(void* self, int lives);
+void fn_80051B6C(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
+void AddFloatingPhysics__6CActor(void* self);
+void fn_80044330(void* game);
+void fn_80155AA0(void* game);
+char* x_strstr__FPCcT0(const char*, const char*);
+int x_strlen__FPCc(const char*);
+int x_strnicmp__FPCcT0i(const char*, const char*, int);
+int x_stricmp__FPCcT0(const char*, const char*);
+void fn_80043490(void* game, void* level);
+const char* DataFileName__5CGameCFPCc(void* game, const char* path);
+void* FindLevelByFileName__5CGameCFPCc(void* game, const char* name);
+void SetUpdated__6CLevelFi(void* level, int updated);
+void* fn_80197AB0(void* self);
+void AddFollowAdditionalMovement(void* cam, const vector3* move);
+
+extern char *m_EmptyData__Q25x_std6string;
+void Delete__Q25x_std6stringFv(void *object);
+void *__ct__Q25x_std6stringFPCc(void *object, const char *source);
 }
+
+class CLevel {
+public:
+    void SetRendered(int bRender);
+    void SetPendingReload(int pending);
+};
+
+struct PlayerSub {
+    int mode;
+    char pad[0xC];
+    float value; // +0x10
+};
+
+struct Player {
+    char pad[324];
+    PlayerSub* sub;
+
+    inline bool IsNull() const {
+        return sub == 0;
+    }
+
+    inline int GetMode() const {
+        return !IsNull() ? sub->mode : 0;
+    }
+
+    inline float GetSubFloat() const {
+        return !IsNull() ? sub->value : lbl_8027A3AC;
+    }
+};
+
+extern "C" void fn_801723EC(Player* self, float dt) {
+    char* p = (char*)self;
+    if (self->GetMode() == 124 || self->GetMode() == 119 || self->GetMode() == 209) {
+        if (*(int*)(p + 3244) != 0) {
+            if (*(void**)(p + 276) == 0) {
+                AddPhysics__6CActorFv(self);
+            }
+            *(float*)(*(char**)(p + 276) + 32) = lbl_8027A3A4;
+        }
+    } else {
+        fn_8016A064(self, dt);
+    }
+
+    void* cam = *(void**)(p + 88);
+    if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
+        if (LivesLeft__13CPlayerObject(self) == 1) {
+            SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);
+        } else if (LivesLeft__13CPlayerObject(self) > 0) {
+            if (*(int*)(p + 2112) != 0) {
+                int cond = 0;
+                if (self->GetMode() == 124 || self->GetMode() == 209) {
+                    if (self->GetSubFloat() > lbl_8027A3B8) {
+                        cond = 1;
+                    }
+                } else {
+                    cond = *(int*)(p + 2612);
+                }
+                if (cond != 0) {
+                    *(int*)(p + 2112) = 0;
+                    vector3 vec;
+                    vec.x = lbl_8027A3AC;
+                    if (self->sub != 0) {
+                        self->sub->value = lbl_8027A3AC;
+                    }
+                    vec.y = lbl_8027A3AC;
+                    vec.z = lbl_8027A3AC;
+                    fn_80051B6C(*(void**)(p + 88), &vec, lbl_8027A3AC, lbl_8027A3AC, lbl_8027A3AC, lbl_8027A3B8, lbl_8027A3B0, lbl_8027A3A8, lbl_8027A3AC, lbl_8027A3AC, 0);
+                } else {
+                    float val = (self->sub != 0) ? self->sub->value : lbl_8027A3AC;
+                    if (val < lbl_8027A3B4) {
+                        int m = (self->sub != 0) ? self->sub->mode : 0;
+                        if (m == 119) {
+                            if (*(void**)(p + 280) == 0) {
+                                AddFloatingPhysics__6CActor(self);
+                            }
+                            *(float*)(*(char**)(p + 280) + 24) = lbl_8027A3BC;
+                            if (*(void**)(p + 280) == 0) {
+                                AddFloatingPhysics__6CActor(self);
+                            }
+                            *(float*)(*(char**)(p + 280) + 12) = lbl_8027A3AC;
+                        }
+                    }
+                }
+            } else {
+                float val = (self->sub != 0) ? self->sub->value : lbl_8027A3AC;
+                if (val < lbl_8027A3A8) {
+                    if (LivesLeft__13CPlayerObject(self) > 1) {
+                        void* game = _g_JinxedGame;
+                        SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);
+                        void* level = *(void**)(p + 88);
+                        ((CLevel*)level)->SetRendered(1);
+                        fn_80044330(game);
+                        fn_80155AA0(game);
+
+                        const char* filename = *(const char**)(*(char**)(p + 88) + 44);
+                        if (x_strstr__FPCcT0(filename, lbl_8027A350) != 0) {
+                            int len = x_strlen__FPCc(filename);
+                            const char* end = filename + len;
+                            const char* s = end - 12;
+                            if (len > 11) {
+                                if (x_strnicmp__FPCcT0i(s, lbl_8027A350, 7) == 0) {
+                                    if (x_stricmp__FPCcT0(end - 4, lbl_8027A358) == 0) {
+                                        int b = 0;
+                                        if (s[7] >= '1') {
+                                            b = (s[7] <= '6');
+                                        }
+                                        if (b != 0) {
+                                            fn_80043490(game, *(void**)(p + 88));
+                                            union {
+                                                char str_buf[4];
+                                                vector3 dummy;
+                                            } u;
+                                            __ct__Q25x_std6stringFPCc(u.str_buf, DataFileName__5CGameCFPCc(game, lbl_8027A360));
+                                            void* foundLevel = FindLevelByFileName__5CGameCFPCc(game, *(char**)u.str_buf);
+                                            if (foundLevel != 0) {
+                                                SetUpdated__6CLevelFi(foundLevel, 1);
+                                                ((CLevel*)foundLevel)->SetPendingReload(1);
+                                            }
+                                            if (*(char**)u.str_buf != m_EmptyData__Q25x_std6string) {
+                                                Delete__Q25x_std6stringFv(u.str_buf);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    int m2 = (self->sub != 0) ? self->sub->mode : 0;
+    if (m2 == 124) {
+        vector3 move;
+        move.x = lbl_8027A3AC;
+        move.y = dt;
+        move.z = lbl_8027A3AC;
+        fn_80197AB0(self);
+        AddFollowAdditionalMovement(self, &move);
+    }
 }

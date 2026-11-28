@@ -1,11 +1,93 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016cabc
 // Address: 0x8016CABC - 0x8016CD20 (size 0x264)
-// Symbol: fn_8016CABC (fn_8016CABC)
+// Symbol: fn_8016CABC
 
+struct radian3 {
+    float x, y, z;
+};
 
+struct quaternion {
+    float x, y, z, w;
+};
 
 extern "C" {
-void fn_8016CABC() {
-    // Subsystem routine
+extern const float lbl_8026D6B8; // 0.0166667f
+extern const float lbl_8027A0F0; // 0.261799f
+extern const float lbl_8027A0F4; // 0.0f
+extern const float lbl_8027A0F8; // 0.0872665f
+extern const float lbl_8027A0FC; // 2.87979f
+extern const float lbl_8027A100; // 0.0174533f
+extern const float lbl_8027A104; // 1.0f
+extern const float lbl_8027A108; // 0.1f
+
+void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
+float x_ModAngle2__Ff(float);
+void fn_80117414(float* val, int ticks, float target, float rate);
+void SetRotations__6CActorFRC7radian3(void*, const radian3&);
+void fn_800D5944(void*, int);
+
+void fn_8016CABC(char* self, float dt) {
+    radian3 rot;
+    if (*(int*)(self + 244) != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+    } else {
+        rot = *(radian3*)(self + 264);
+    }
+
+    float deltaAngle = x_ModAngle2__Ff(*(float*)(self + 3416) - rot.y);
+
+    bool shouldTurn = false;
+    if (*(int*)(self + 3448) != 0) {
+        shouldTurn = true;
+    } else {
+        float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
+        if (absDiff >= lbl_8027A0F8 || *(int*)(self + 3456) != 0) {
+            shouldTurn = true;
+        }
+    }
+
+    if (shouldTurn) {
+        float speedRatio;
+        if (*(int*)(self + 3456) == 0) {
+            float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
+            speedRatio = absDiff / (*(float*)(self + 1240) * lbl_8027A100);
+        } else {
+            speedRatio = lbl_8027A104;
+        }
+
+        int ticks = (int)(dt / lbl_8026D6B8);
+        fn_80117414((float*)(self + 3452), ticks, speedRatio * lbl_8027A0FC + lbl_8027A0F0, lbl_8027A108);
+
+        float step = *(float*)(self + 3452) * dt;
+        float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
+        float rotStep;
+        if (absDiff < step) {
+            *(int*)(self + 3448) = 0;
+            rotStep = deltaAngle;
+        } else {
+            rotStep = (deltaAngle >= lbl_8027A0F4) ? step : -step;
+            *(int*)(self + 3448) = 1;
+        }
+
+        if (rotStep != lbl_8027A0F4) {
+            if (*(int*)(self + 244) != 0) {
+                BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+            } else {
+                rot = *(radian3*)(self + 264);
+            }
+            rot.y += rotStep;
+            SetRotations__6CActorFRC7radian3(self, rot);
+
+            if (*(int*)(self + 2620) != 175) {
+                fn_800D5944(self, 175);
+                *(int*)(self + 2620) = 175;
+            }
+        }
+    }
+
+    if (*(int*)(self + 2620) != 26 && *(int*)(self + 3448) == 0) {
+        fn_800D5944(self, 26);
+        *(int*)(self + 2620) = 26;
+    }
 }
 }

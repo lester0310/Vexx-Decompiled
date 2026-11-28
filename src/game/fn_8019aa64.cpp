@@ -59,13 +59,12 @@ void fn_8019AA64(char* self, float dt) {
     char* owner2 = *(char**)(self + 0x268);
     Vec3* dir = (Vec3*)(self + 0x288);
     float zero = lbl_8027D4FC;
-    float dx2 = tp2->x - *(float*)(owner2 + 0x48);
+    dir->x = tp2->x - *(float*)(owner2 + 0x48);
     float dz2 = tp2->z - *(float*)(owner2 + 0x50);
-    dir->x = dx2;
     dir->y = zero;
     dir->z = dz2;
 
-    float sq = dir->x * dir->x + zero + dz2 * dz2;
+    float sq = dir->x * dir->x + zero + dir->z * dir->z;
     bool ok = (sq >= lbl_8027D500);
     if (ok) {
         float inv = x_1oversqrt__Ff(sq);

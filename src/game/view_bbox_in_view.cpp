@@ -24,14 +24,15 @@ xbool view::BBoxInView(const vector3& MN,const vector3& MX) {
     return OrientedBBoxInView(Corner,Axis);
 }
 
-static inline void SphereContainmentFrustum(view* self,f32& FX,f32& FY,f32& YFOV) {
+static inline void SphereContainmentFrustum(view* self,f32& FX,f32& FY) {
     if(self->m_DirtyFlags & DIRTY_FRUSTUM) {
-        self->GetYFOV(YFOV);
+        radian frustumY;
+        self->GetYFOV(frustumY);
         f32 half=0.5f;
         f32 tangent=x_tan(self->m_XFOV*half);
         f32 one=1.0f;
         self->m_FrustumSX=one/tangent;
-        self->m_FrustumSY=one/x_tan(YFOV*half);
+        self->m_FrustumSY=one/x_tan(frustumY*half);
         self->m_DirtyFlags&=~DIRTY_FRUSTUM;
     }
     FX=self->m_FrustumSX; FY=self->m_FrustumSY;
@@ -39,9 +40,8 @@ static inline void SphereContainmentFrustum(view* self,f32& FX,f32& FY,f32& YFOV
 extern "C" xbool fn_800111B4(view* self,view::system System,const vector3& P,f32 Radius) {
     f32 FX,FY,Offset;
     vector3 V;
-    struct Frame { float frustumY; float YFOV; float pad[10]; } frame;
     self->ConvertPoint(view::V_CAMERA,V,System,P);
-    SphereContainmentFrustum(self,FX,FY,frame.frustumY);
+    SphereContainmentFrustum(self,FX,FY);
     if(V.Z-Radius<=self->m_ZNear)return TRUE;
     if(V.Z+Radius>=self->m_ZFar)return TRUE;
     f32 half=0.5f;
@@ -49,8 +49,9 @@ extern "C" xbool fn_800111B4(view* self,view::system System,const vector3& P,f32
     Offset=Radius/x_cos(rightAngle-self->m_XFOV*half);
     if(V.X*FX>V.Z-Offset)return TRUE;
     if(-V.X*FX>V.Z-Offset)return TRUE;
-    self->GetYFOV(frame.YFOV);
-    Offset=Radius/x_cos(rightAngle-frame.YFOV*half);
+    float YFOV;
+    self->GetYFOV(YFOV);
+    Offset=Radius/x_cos(rightAngle-YFOV*half);
     if(V.Y*FY>V.Z-Offset)return TRUE;
     return -V.Y*FY>V.Z-Offset;
 }

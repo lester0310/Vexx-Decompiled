@@ -24,7 +24,7 @@ static inline f32 RayNormalize(vector3& d)
 void view::GetScreenRay(system System,f32 SX,f32 SY,vector3& Dir)
 {
     vector3 Eye(lbl_80258A00,lbl_80258A00,lbl_80258A00);
-    struct ProjectLocals { f32 XC0,XC1,YC0,YC1; f32 pad[6]; } coeff;
+    struct ProjectLocals { f32 XC0,XC1,YC0,YC1; } coeff;
     GetProjection(coeff.XC0,coeff.XC1,coeff.YC0,coeff.YC1);
     Dir.Z=lbl_80258A04;
     Dir.X=(SX-coeff.XC0)*(Dir.Z/coeff.XC1);
@@ -40,13 +40,13 @@ extern "C" const float lbl_80258A10,lbl_80258A14,lbl_80258A18;
 static inline void ViewEdgesFrustum(view* self,f32& sx,f32& sy) {
     if(self->m_DirtyFlags&DIRTY_FRUSTUM) {
         // Retain the retail inline-frustum local extent (YFOV at stack+24).
-        radian yfov[7];
-        self->GetYFOV(yfov[0]);
+        radian yfov;
+        self->GetYFOV(yfov);
         f32 half=lbl_80258A10;
         f32 tx=x_tan(self->m_XFOV*half);
         f32 one=lbl_80258A14;
         self->m_FrustumSX=one/tx;
-        self->m_FrustumSY=one/x_tan(yfov[0]*half);
+        self->m_FrustumSY=one/x_tan(yfov*half);
         self->m_DirtyFlags&=~DIRTY_FRUSTUM;
     }
     sx=self->m_FrustumSX;sy=self->m_FrustumSY;
@@ -101,14 +101,15 @@ void view::GetViewEdges(system System,
     BREdge = m_VEBR;
 }
 
-static inline void SphereIntersectionFrustum(view* self,f32& FX,f32& FY,f32& YFOV) {
+static inline void SphereIntersectionFrustum(view* self,f32& FX,f32& FY) {
     if(self->m_DirtyFlags & DIRTY_FRUSTUM) {
-        self->GetYFOV(YFOV);
+        radian frustumY;
+        self->GetYFOV(frustumY);
         f32 half=0.5f;
         f32 tangent=x_tan(self->m_XFOV*half);
         f32 one=1.0f;
         self->m_FrustumSX=one/tangent;
-        self->m_FrustumSY=one/x_tan(YFOV*half);
+        self->m_FrustumSY=one/x_tan(frustumY*half);
         self->m_DirtyFlags&=~DIRTY_FRUSTUM;
     }
     FX=self->m_FrustumSX; FY=self->m_FrustumSY;
@@ -116,9 +117,8 @@ static inline void SphereIntersectionFrustum(view* self,f32& FX,f32& FY,f32& YFO
 xbool view::SphereInView(system System,const vector3& P,f32 Radius) {
     f32 FX,FY,Offset;
     vector3 V;
-    struct Frame { float frustumY; float YFOV; float pad[10]; } frame;
     ConvertPoint(V_CAMERA,V,System,P);
-    SphereIntersectionFrustum(this,FX,FY,frame.frustumY);
+    SphereIntersectionFrustum(this,FX,FY);
     if(V.Z+Radius<m_ZNear)return FALSE;
     if(V.Z-Radius>m_ZFar)return FALSE;
     f32 half=0.5f;
@@ -126,8 +126,9 @@ xbool view::SphereInView(system System,const vector3& P,f32 Radius) {
     Offset=Radius/x_cos(rightAngle-m_XFOV*half);
     if(V.X*FX>V.Z+Offset)return FALSE;
     if(-V.X*FX>V.Z+Offset)return FALSE;
-    GetYFOV(frame.YFOV);
-    Offset=Radius/x_cos(rightAngle-frame.YFOV*half);
+    float YFOV;
+    GetYFOV(YFOV);
+    Offset=Radius/x_cos(rightAngle-YFOV*half);
     if(V.Y*FY>V.Z+Offset)return FALSE;
     if(-V.Y*FY>V.Z+Offset)return FALSE;
     return TRUE;

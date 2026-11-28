@@ -108,8 +108,6 @@ inline void matrix4::Orthogonalize(void)
     VY = Cross(VZ, VX);
 
     SetColumns(VX, VY, VZ);
-    float pad[8];
-    (void)pad;
 }
 
 extern "C" void Clean(view *self)

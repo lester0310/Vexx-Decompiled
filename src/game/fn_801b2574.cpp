@@ -1,6 +1,6 @@
 extern "C" {
-extern const char* lbl_802A7BFC;
-extern const char* lbl_802A7C00;
+extern char* lbl_802A7BFC;
+extern char* lbl_802A7C00;
 
 void fn_801C42D0(void*);
 int x_strcmp__FPCcT0(const char*, const char*);

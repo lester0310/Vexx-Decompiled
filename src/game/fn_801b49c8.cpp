@@ -9,20 +9,13 @@ int fn_801B49C8(void* thisPtr, void* arg2, int arg3) {
         void* level = *(void**)(p + 0x58);
         char* player = (char*)Player__6CLevelCFi(level, 0);
         void* val = lbl_802A7C20;
+
         *(int*)(player + 0xA5C) = 0x7FFFFFFF;
+        typedef void (*VFn4)(void*, int, void*, void*);
+        char* vt = *(char**)(p + 0x260);
+        ((VFn4)*(void**)(vt + 0x6C))(p + *(short*)(vt + 0x68), 6, (char*)thisPtr, val);
 
-        struct VMethod1 {
-            short delta;
-            short dummy;
-            void (*fn)(void*, int, void*, void*);
-        };
         char* vtable = *(char**)(p + 0x260);
-        VMethod1* m1 = (VMethod1*)(vtable + 0x68);
-        short offset1 = m1->delta;
-        char* target1 = p + offset1;
-        m1->fn(target1, 6, p, val);
-
-        vtable = *(char**)(p + 0x260);
         typedef void (*VFunc2)(void*);
         VFunc2 vfunc2 = *(VFunc2*)(vtable + 0x3A4);
         short offset2 = *(short*)(vtable + 0x3A0);
