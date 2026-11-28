@@ -1682,6 +1682,7 @@ game/player_ground_pound.cpp:
 
 game/player_pound_impact.cpp:
 	.text       start:0x801815D8 end:0x80181688
+	.rodata     start:0x8027BF14 end:0x8027BF18
 
 game/player_attack_air.cpp:
 	.text       start:0x80181688 end:0x8018173C
