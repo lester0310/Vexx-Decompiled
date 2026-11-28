@@ -556,5 +556,23 @@
             "CStreamingVideoManager_SetPresentMode",
             "CStreamingVideoManager::SetPresentMode"
         ]
+    ],
+    "handlehey_q26bosses15cbasenormalyabufr6cactorp6cactorpccf.o": [
+        [
+            "SUMMONWRAITHS1887",
+            "SUMMONWRAITHS1$1887"
+        ],
+        [
+            "SUMMONWRAITHS2890",
+            "SUMMONWRAITHS2$1890"
+        ],
+        [
+            "GET_VEXX893",
+            "GET_VEXX$1893"
+        ],
+        [
+            "SUMMON_SHADOW_LEGION896",
+            "SUMMON_SHADOW_LEGION$1896"
+        ]
     ]
 }
