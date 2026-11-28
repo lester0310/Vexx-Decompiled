@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x80083C48 - 0x800ABACC (163460 bytes, 384 functions)
+// Range: 0x800842C8 - 0x800ABACC (161796 bytes, 372 functions)
 
 class CActorModeDetails {
 public:
@@ -95,80 +95,6 @@ public:
 };
 
 
-class CVisibility {
-public:
-    void DrawPVSStats();
-};
-
-extern "C" {
-// 0x80083C48 (496 bytes): LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode
-void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode() {
-}
-}
-
-extern "C" {
-// 0x80083E38 (112 bytes): fn_80083E38
-void fn_80083E38() {
-}
-}
-
-extern "C" {
-// 0x80083EA8 (64 bytes): __ct__11CVisibilityFPCc
-void __ct__11CVisibilityFPCc() {
-}
-}
-
-extern "C" {
-// 0x80083EE8 (136 bytes): fn_80083EE8
-void fn_80083EE8() {
-}
-}
-
-extern "C" {
-// 0x80083F70 (8 bytes): isValid__11CVisibilityFv
-void isValid__11CVisibilityFv() {
-}
-}
-
-extern "C" {
-// 0x80083F78 (288 bytes): LoadData__11CVisibilityFPCc
-void LoadData__11CVisibilityFPCc() {
-}
-}
-
-// 0x80084098 (228 bytes): CVisibility::DrawPVSStats
-void CVisibility::DrawPVSStats() {
-}
-
-extern "C" {
-// 0x8008417C (72 bytes): fn_8008417C
-void fn_8008417C() {
-}
-}
-
-extern "C" {
-// 0x800841C4 (68 bytes): fn_800841C4
-void fn_800841C4() {
-}
-}
-
-extern "C" {
-// 0x80084208 (36 bytes): fn_80084208
-void fn_80084208() {
-}
-}
-
-extern "C" {
-// 0x8008422C (104 bytes): fn_8008422C
-void fn_8008422C() {
-}
-}
-
-extern "C" {
-// 0x80084294 (52 bytes): fn_80084294
-void fn_80084294() {
-}
-}
 
 extern "C" {
 // 0x800842C8 (72 bytes): fn_800842C8

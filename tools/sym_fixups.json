@@ -532,5 +532,23 @@
             "__builtin_new",
             "__nw__FUi"
         ]
+    ],
+    "visibility.o": [
+        [
+            "CVisibility_DrawPVSStats",
+            "CVisibility::DrawPVSStats"
+        ],
+        [
+            "__builtin_new",
+            "__nw__FUi"
+        ],
+        [
+            "__7IffStubi",
+            "__ct__3IffFi"
+        ],
+        [
+            "_._7IffStub",
+            "fn_800B3C48"
+        ]
     ]
 }
