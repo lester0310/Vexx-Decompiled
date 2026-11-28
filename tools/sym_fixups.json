@@ -550,5 +550,11 @@
             "_._7IffStub",
             "fn_800B3C48"
         ]
+    ],
+    "streaming_video_manager.o": [
+        [
+            "CStreamingVideoManager_SetPresentMode",
+            "CStreamingVideoManager::SetPresentMode"
+        ]
     ]
 }

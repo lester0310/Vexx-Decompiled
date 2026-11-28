@@ -508,6 +508,7 @@ config.libs = [
             Object(Matching, "game/text_group.cpp"),
             Object(Matching, "game/visibility.cpp"),
             Object(Matching, "game/actor_8008417c.cpp"),
+            Object(Matching, "game/streaming_video_manager.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/scene_effects_swoosh_runtime_suite.cpp"),
             Object(Matching, "game/actor_list.cpp"),
             Object(Matching, "game/actor_list_init.cpp"),

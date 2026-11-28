@@ -1,0 +1,124 @@
+// CStreamingVideoManager, retail text 0x800842C8..0x8008459C.
+struct VideoVTableSlot {
+    short delta;
+    short pad;
+    void* fn;
+};
+
+struct CStreamingVideoManagerData {
+    int unk00;                      // 0x00
+    int presentMode;                // 0x04
+    void (*endCallback)(void*);     // 0x08
+    void* callbackData;             // 0x0C
+    int isPlaying;                  // 0x10
+    int isPaused;                   // 0x14
+    float volume;                   // 0x18
+    char filename[264];             // 0x1C..0x123
+    int unk124;                     // 0x124
+    int unk128;                     // 0x128
+    VideoVTableSlot* vtable;        // 0x12C -> sizeof == 0x130 (304)
+};
+
+extern "C" {
+extern void* _g_Game;
+extern const float lbl_80262A08;
+extern VideoVTableSlot lbl_802AA408[];
+
+void __builtin_delete(void*);
+void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
+
+int fn_800843C0(CStreamingVideoManagerData* self);
+}
+
+static inline int VideoCallBoolSlot(CStreamingVideoManagerData* self, int idx) {
+    typedef int (*SlotFn)(void*);
+    VideoVTableSlot* slot = &self->vtable[idx];
+    return ((SlotFn)slot->fn)(reinterpret_cast<char*>(self) + slot->delta);
+}
+
+static inline void VideoCallVoidSlot(CStreamingVideoManagerData* self, int idx) {
+    typedef void (*SlotFn)(void*);
+    VideoVTableSlot* slot = &self->vtable[idx];
+    ((SlotFn)slot->fn)(reinterpret_cast<char*>(self) + slot->delta);
+}
+
+static inline int VideoStopInline(CStreamingVideoManagerData* self) {
+    if (self->isPlaying != 0) {
+        if (VideoCallBoolSlot(self, 8) != 0) {
+            self->isPlaying = 0;
+            self->isPaused = 0;
+            if (self->endCallback != 0)
+                self->endCallback(self->callbackData);
+        }
+    }
+    return self->isPlaying == 0;
+}
+
+extern "C" {
+
+CStreamingVideoManagerData* fn_800842C8(CStreamingVideoManagerData* self) {
+    self->vtable = lbl_802AA408;
+    self->volume = lbl_80262A08;
+    self->unk00 = 0;
+    self->presentMode = 0;
+    self->endCallback = 0;
+    self->callbackData = 0;
+    self->isPlaying = 0;
+    self->filename[0] = 0;
+    self->unk124 = 0;
+    self->unk128 = 0;
+    self->isPaused = 0;
+    return self;
+}
+
+void fn_80084310(CStreamingVideoManagerData* self, int flags) {
+    self->vtable = lbl_802AA408;
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+int fn_80084344(CStreamingVideoManagerData* self, const char* filename, float volume) {
+    fn_800843C0(self);
+    GetDataFileName__5CGameCFPCcPc(_g_Game, filename, self->filename);
+    self->volume = volume;
+    int ok = VideoCallBoolSlot(self, 7);
+    self->isPaused = 0;
+    self->isPlaying = ok;
+    return ok;
+}
+
+int fn_800843C0(CStreamingVideoManagerData* self) {
+    return VideoStopInline(self);
+}
+
+int fn_80084444(CStreamingVideoManagerData* self) {
+    int ret = 0;
+    if (self->isPlaying != 0 && self->isPaused == 0) {
+        ret = VideoCallBoolSlot(self, 9);
+        if (ret == 0)
+            ret = !VideoStopInline(self);
+    }
+    return ret;
+}
+
+void fn_80084508(CStreamingVideoManagerData* self) {
+    self->isPaused = 1;
+    VideoCallVoidSlot(self, 10);
+}
+
+void fn_80084544(CStreamingVideoManagerData* self) {
+    self->isPaused = 0;
+    VideoCallVoidSlot(self, 11);
+}
+
+void fn_80084580(CStreamingVideoManagerData* self, int val) {
+    self->unk00 = val;
+}
+
+void CStreamingVideoManager_SetPresentMode(CStreamingVideoManagerData* self, int mode) { self->presentMode = mode; }
+void fn_80084590() {}
+void fn_80084594() {}
+void fn_80084598() {}
+
+}
+

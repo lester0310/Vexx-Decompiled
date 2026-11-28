@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x800842C8 - 0x800ABACC (161796 bytes, 372 functions)
+// Range: 0x8008459C - 0x800ABACC (161072 bytes, 360 functions)
 
 class CActorModeDetails {
 public:
@@ -78,11 +78,6 @@ public:
 };
 
 
-class CStreamingVideoManager {
-public:
-    void SetPresentMode();
-};
-
 class CSwooshManager {
 public:
     void LoadSwooshDefinitions();
@@ -95,76 +90,6 @@ public:
 };
 
 
-
-extern "C" {
-// 0x800842C8 (72 bytes): fn_800842C8
-void fn_800842C8() {
-}
-}
-
-extern "C" {
-// 0x80084310 (52 bytes): fn_80084310
-void fn_80084310() {
-}
-}
-
-extern "C" {
-// 0x80084344 (124 bytes): fn_80084344
-void fn_80084344() {
-}
-}
-
-extern "C" {
-// 0x800843C0 (132 bytes): fn_800843C0
-void fn_800843C0() {
-}
-}
-
-extern "C" {
-// 0x80084444 (196 bytes): fn_80084444
-void fn_80084444() {
-}
-}
-
-extern "C" {
-// 0x80084508 (60 bytes): fn_80084508
-void fn_80084508() {
-}
-}
-
-extern "C" {
-// 0x80084544 (60 bytes): fn_80084544
-void fn_80084544() {
-}
-}
-
-extern "C" {
-// 0x80084580 (8 bytes): fn_80084580
-void fn_80084580() {
-}
-}
-
-// 0x80084588 (8 bytes): CStreamingVideoManager::SetPresentMode
-void CStreamingVideoManager::SetPresentMode() {
-}
-
-extern "C" {
-// 0x80084590 (4 bytes): fn_80084590
-void fn_80084590() {
-}
-}
-
-extern "C" {
-// 0x80084594 (4 bytes): fn_80084594
-void fn_80084594() {
-}
-}
-
-extern "C" {
-// 0x80084598 (4 bytes): fn_80084598
-void fn_80084598() {
-}
-}
 
 extern "C" {
 // 0x8008459C (140 bytes): fn_8008459C
