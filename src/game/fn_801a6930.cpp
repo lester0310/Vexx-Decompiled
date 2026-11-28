@@ -1,24 +1,23 @@
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
-extern const float lbl_8027FFB8;
-extern const float lbl_8027FFBC;
 
 void UpdateEffectiveTime__9CParticleFv(void*);
 
 float fn_801A6930(void) {
-    volatile char pad[16];
-    char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;
-    float thresh = lbl_8027FFB8;
-    if (*(float*)(p1 + 0x108) < thresh) {
-        UpdateEffectiveTime__9CParticleFv(p1);
+    float stack_pad[4];
+    (void)stack_pad;
+
+    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
+    if (*(float*)(p + 0x108) < 0.0f) {
+        UpdateEffectiveTime__9CParticleFv(p);
     }
     char* p2 = (char*)_m_pParticle__23CParticleFormulaHandler;
-    float t1 = *(float*)(p1 + 0x108);
-    if (*(float*)(p2 + 0x108) < thresh) {
+    float t1 = *(float*)(p + 0x108);
+    if (*(float*)(p2 + 0x108) < 0.0f) {
         UpdateEffectiveTime__9CParticleFv(p2);
     }
     float t2 = *(float*)(p2 + 0x108);
-    float prod = t1 * t2;
-    return (prod + prod) * lbl_8027FFBC;
+    float product = t1 * t2;
+    return (product + product) * 30.0f;
 }
 }
