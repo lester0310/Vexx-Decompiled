@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x8008459C - 0x800ABACC (161072 bytes, 360 functions)
+// Range: 0x800846D0 - 0x800ABACC (160764 bytes, 357 functions)
 
 class CActorModeDetails {
 public:
@@ -90,24 +90,6 @@ public:
 };
 
 
-
-extern "C" {
-// 0x8008459C (140 bytes): fn_8008459C
-void fn_8008459C() {
-}
-}
-
-extern "C" {
-// 0x80084628 (40 bytes): fn_80084628
-void fn_80084628() {
-}
-}
-
-extern "C" {
-// 0x80084650 (128 bytes): fn_80084650
-void fn_80084650() {
-}
-}
 
 extern "C" {
 // 0x800846D0 (320 bytes): fn_800846D0
