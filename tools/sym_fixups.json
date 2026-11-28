@@ -698,5 +698,71 @@
             "CInputManager_HandleDeviceConnection",
             "CInputManager::HandleDeviceConnection"
         ]
+    ],
+    "effect_sys.o": [
+        [
+            "CEffectSys_AddPartDef",
+            "CActorModeDetails::__dt"
+        ],
+        [
+            "CEffectSys_ctor",
+            "CEffectSys::__ct"
+        ],
+        [
+            "xtree_CEffect_find_nearest",
+            "find_nearest__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FRC11CStringHashRb"
+        ],
+        [
+            "xalloc_CEffect_allocate_char",
+            "x_allocate_char__Q25x_std19allocator<7CEffect>FUi"
+        ],
+        [
+            "xstd_make_pair_CEffect",
+            "make_pair<Q313x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>8iterator,b>__5x_stdFRCQ313x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>8iteratorRCb"
+        ],
+        [
+            "xtree_CPartDef_find",
+            "find__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FRC11CStringHash"
+        ],
+        [
+            "xtree_CEffect_find",
+            "find__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FRC11CStringHash"
+        ],
+        [
+            "xtree_CEffect_end",
+            "end__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>Fv"
+        ],
+        [
+            "_._15CEffectItemList",
+            "__dt__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
+        ],
+        [
+            "__11PartDefNodeRC11PartDefPair",
+            "fn_802340C4"
+        ],
+        [
+            "__11EmitDefNodeRC11EmitDefPair",
+            "fn_80234200"
+        ],
+        [
+            "__10EffectNodeRC10EffectPair",
+            "__ct__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>FRCQ25x_std29pair<C11CStringHash,7CEffect>"
+        ],
+        [
+            "__15CEffectItemListRC15CEffectItemList",
+            "__ct__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRCQ25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>"
+        ],
+        [
+            "_._11PartDefNode",
+            "fn_80233D40"
+        ],
+        [
+            "_._11EmitDefNode",
+            "fn_80233DF4"
+        ],
+        [
+            "_._10EffectNode",
+            "fn_0x80233EA8"
+        ]
     ]
 }

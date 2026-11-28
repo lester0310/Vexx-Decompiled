@@ -1,15 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x800865E4 - 0x800ABACC (152808 bytes, 319 functions)
-
-class CActorModeDetails {
-public:
-    void __dt();
-};
-
-class CEffectSys {
-public:
-    void __ct();
-};
+// Range: 0x800870E8 - 0x800ABACC (149988 bytes, 308 functions)
 
 class CEmit {
 public:
@@ -77,68 +67,6 @@ public:
 };
 
 
-
-extern "C" {
-// 0x800865E4 (328 bytes): fn_800865E4
-void fn_800865E4() {
-}
-}
-
-// 0x8008672C (304 bytes): CActorModeDetails::__dt
-void CActorModeDetails::__dt() {
-}
-
-extern "C" {
-// 0x8008685C (416 bytes): fn_8008685C
-void fn_8008685C() {
-}
-}
-
-extern "C" {
-// 0x800869FC (388 bytes): AddEffect__10CEffectSysFRC7CEffect
-void AddEffect__10CEffectSysFRC7CEffect() {
-}
-}
-
-extern "C" {
-// 0x80086B80 (648 bytes): AddSimpleEffect__10CEffectSysFRCQ25x_std6stringP8CPartDefP8CEmitDefP7matrix4P7vector3P7vector3P7vector3
-void AddSimpleEffect__10CEffectSysFRCQ25x_std6stringP8CPartDefP8CEmitDefP7matrix4P7vector3P7vector3P7vector3() {
-}
-}
-
-// 0x80086E08 (128 bytes): CEffectSys::__ct
-void CEffectSys::__ct() {
-}
-
-extern "C" {
-// 0x80086E88 (100 bytes): fn_80086E88
-void fn_80086E88() {
-}
-}
-
-extern "C" {
-// 0x80086EEC (152 bytes): Spawn__10CEffectSysFRCQ25x_std6stringP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars
-void Spawn__10CEffectSysFRCQ25x_std6stringP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars() {
-}
-}
-
-extern "C" {
-// 0x80086F84 (116 bytes): FindPartDef__10CEffectSysF11CStringHash
-void FindPartDef__10CEffectSysF11CStringHash() {
-}
-}
-
-extern "C" {
-// 0x80086FF8 (120 bytes): fn_80086FF8
-void fn_80086FF8() {
-}
-}
-
-extern "C" {
-// 0x80087070 (120 bytes): FindEffect__10CEffectSysF11CStringHash
-void FindEffect__10CEffectSysF11CStringHash() {
-}
-}
 
 extern "C" {
 // 0x800870E8 (296 bytes): Spawn__5CEmitFRC14CSpawnParticle
