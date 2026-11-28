@@ -574,5 +574,19 @@
             "SUMMON_SHADOW_LEGION896",
             "SUMMON_SHADOW_LEGION$1896"
         ]
+    ],
+    "memory_unit_manager.o": [
+        [
+            "CMemoryUnitManager_Initialize",
+            "CMemoryUnitManager::Initialize"
+        ],
+        [
+            "CMemoryUnitManager_BeginCommand",
+            "CMemoryUnitManager::BeginCommand"
+        ],
+        [
+            "__as__11SaveRequestRC11SaveRequest",
+            "fn_802315B8"
+        ]
     ]
 }

@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x800846D0 - 0x800ABACC (160764 bytes, 357 functions)
+// Range: 0x80085F78 - 0x800ABACC (154452 bytes, 332 functions)
 
 class CActorModeDetails {
 public:
@@ -32,12 +32,6 @@ class CLoadParticle {
 public:
     void FindTexSet();
     void FindTexSetNumList();
-};
-
-class CMemoryUnitManager {
-public:
-    void BeginCommand();
-    void Initialize();
 };
 
 class CPartDef {
@@ -90,152 +84,6 @@ public:
 };
 
 
-
-extern "C" {
-// 0x800846D0 (320 bytes): fn_800846D0
-void fn_800846D0() {
-}
-}
-
-extern "C" {
-// 0x80084810 (688 bytes): fn_80084810
-void fn_80084810() {
-}
-}
-
-extern "C" {
-// 0x80084AC0 (424 bytes): fn_80084AC0
-void fn_80084AC0() {
-}
-}
-
-extern "C" {
-// 0x80084C68 (568 bytes): fn_80084C68
-void fn_80084C68() {
-}
-}
-
-extern "C" {
-// 0x80084EA0 (276 bytes): fn_80084EA0
-void fn_80084EA0() {
-}
-}
-
-extern "C" {
-// 0x80084FB4 (720 bytes): fn_80084FB4
-void fn_80084FB4() {
-}
-}
-
-extern "C" {
-// 0x80085284 (328 bytes): fn_80085284
-void fn_80085284() {
-}
-}
-
-extern "C" {
-// 0x800853CC (312 bytes): fn_800853CC
-void fn_800853CC() {
-}
-}
-
-extern "C" {
-// 0x80085504 (176 bytes): fn_80085504
-void fn_80085504() {
-}
-}
-
-extern "C" {
-// 0x800855B4 (136 bytes): fn_800855B4
-void fn_800855B4() {
-}
-}
-
-// 0x8008563C (60 bytes): CMemoryUnitManager::Initialize
-void CMemoryUnitManager::Initialize() {
-}
-
-extern "C" {
-// 0x80085678 (36 bytes): fn_80085678
-void fn_80085678() {
-}
-}
-
-// 0x8008569C (152 bytes): CMemoryUnitManager::BeginCommand
-void CMemoryUnitManager::BeginCommand() {
-}
-
-extern "C" {
-// 0x80085734 (232 bytes): fn_80085734
-void fn_80085734() {
-}
-}
-
-extern "C" {
-// 0x8008581C (220 bytes): fn_8008581C
-void fn_8008581C() {
-}
-}
-
-extern "C" {
-// 0x800858F8 (220 bytes): fn_800858F8
-void fn_800858F8() {
-}
-}
-
-extern "C" {
-// 0x800859D4 (220 bytes): fn_800859D4
-void fn_800859D4() {
-}
-}
-
-extern "C" {
-// 0x80085AB0 (220 bytes): fn_80085AB0
-void fn_80085AB0() {
-}
-}
-
-extern "C" {
-// 0x80085B8C (220 bytes): fn_80085B8C
-void fn_80085B8C() {
-}
-}
-
-extern "C" {
-// 0x80085C68 (152 bytes): fn_80085C68
-void fn_80085C68() {
-}
-}
-
-extern "C" {
-// 0x80085D00 (104 bytes): fn_80085D00
-void fn_80085D00() {
-}
-}
-
-extern "C" {
-// 0x80085D68 (132 bytes): fn_80085D68
-void fn_80085D68() {
-}
-}
-
-extern "C" {
-// 0x80085DEC (108 bytes): fn_80085DEC
-void fn_80085DEC() {
-}
-}
-
-extern "C" {
-// 0x80085E58 (128 bytes): fn_80085E58
-void fn_80085E58() {
-}
-}
-
-extern "C" {
-// 0x80085ED8 (160 bytes): fn_80085ED8
-void fn_80085ED8() {
-}
-}
 
 // 0x80085F78 (292 bytes): CInputManager::ProcessInputEvents
 void CInputManager::ProcessInputEvents() {
