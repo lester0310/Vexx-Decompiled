@@ -1,14 +1,12 @@
 extern "C" {
-extern const float lbl_8027CDA4;
-
 void fn_8017A820(void*, int);
 float fn_801994E8(void*);
 
-static inline float GetModeField(const char* self) {
-    const char* mode = *(const char* const*)(self + 0x144);
+static inline float GetModeTime(char* self) {
+    char* mode = *(char**)(self + 0x144);
     if (mode != 0)
-        return *(const float*)(mode + 0x10);
-    return lbl_8027CDA4;
+        return *(float*)(mode + 0x10);
+    return 0.0f;
 }
 
 void fn_801955C8(char* self) {
@@ -17,13 +15,16 @@ void fn_801955C8(char* self) {
         return;
     }
 
-    float val = fn_801994E8(self);
-    float zero = lbl_8027CDA4;
-    int cond = (val <= zero);
-    if (cond || GetModeField(self) > *(float*)(self + 0x44C)) {
+    if (fn_801994E8(self) <= 0.0f || GetModeTime(self) > *(float*)(self + 0x44C)) {
         typedef void (*Fn)(void*, int);
         char* vt = *(char**)(self + 0x260);
         ((Fn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
     }
 }
+
+// Retail owns the 12-byte constant block at 0x8027CDA4 as {0.0f, 0.0f, 1.0f}.
+// The literal pool above supplies the first float; this tail fills the rest of
+// the symbol so the split .rodata range is complete.  Keep it declared after
+// fn_801955C8 so the pool lands at offset 0.
+extern const float modeTail[2] = { 0.0f, 1.0f };
 }
