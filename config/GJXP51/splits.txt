@@ -199,8 +199,12 @@ game/material_params_8008459c.cpp:
 game/memory_unit_manager.cpp:
 	.text       start:0x800846D0 end:0x80085F78
 
+game/input_manager.cpp:
+	.text       start:0x80085F78 end:0x800865E4
+	.rodata     start:0x80263020 end:0x80263028
+
 game/scene_effects_swoosh_runtime_suite.cpp:
-	.text       start:0x80085F78 end:0x800ABACC
+	.text       start:0x800865E4 end:0x800ABACC
 
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4

@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x80085F78 - 0x800ABACC (154452 bytes, 332 functions)
+// Range: 0x800865E4 - 0x800ABACC (152808 bytes, 319 functions)
 
 class CActorModeDetails {
 public:
@@ -19,13 +19,6 @@ public:
 class CGeometryResourceManager {
 public:
     void AsyncCallback();
-};
-
-class CInputManager {
-public:
-    void HandleDeviceConnection();
-    void ProcessInputEvents();
-    void Reset();
 };
 
 class CLoadParticle {
@@ -84,78 +77,6 @@ public:
 };
 
 
-
-// 0x80085F78 (292 bytes): CInputManager::ProcessInputEvents
-void CInputManager::ProcessInputEvents() {
-}
-
-extern "C" {
-// 0x8008609C (552 bytes): fn_8008609C
-void fn_8008609C() {
-}
-}
-
-extern "C" {
-// 0x800862C4 (32 bytes): fn_800862C4
-void fn_800862C4() {
-}
-}
-
-extern "C" {
-// 0x800862E4 (32 bytes): fn_800862E4
-void fn_800862E4() {
-}
-}
-
-// 0x80086304 (116 bytes): CInputManager::Reset
-void CInputManager::Reset() {
-}
-
-// 0x80086378 (52 bytes): CInputManager::HandleDeviceConnection
-void CInputManager::HandleDeviceConnection() {
-}
-
-extern "C" {
-// 0x800863AC (192 bytes): fn_800863AC
-void fn_800863AC() {
-}
-}
-
-extern "C" {
-// 0x8008646C (172 bytes): fn_8008646C
-void fn_8008646C() {
-}
-}
-
-extern "C" {
-// 0x80086518 (60 bytes): fn_80086518
-void fn_80086518() {
-}
-}
-
-extern "C" {
-// 0x80086554 (60 bytes): fn_80086554
-void fn_80086554() {
-}
-}
-
-extern "C" {
-// 0x80086590 (60 bytes): fn_80086590
-void fn_80086590() {
-}
-}
-
-extern "C" {
-// 0x800865CC (12 bytes): fn_800865CC
-void fn_800865CC() {
-}
-}
-
-extern "C" {
-// 0x800865D8 (12 bytes): fn_800865D8
-void fn_800865D8() {
-}
-}
 
 extern "C" {
 // 0x800865E4 (328 bytes): fn_800865E4

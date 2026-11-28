@@ -588,5 +588,19 @@
             "__as__11SaveRequestRC11SaveRequest",
             "fn_802315B8"
         ]
+    ],
+    "input_manager.o": [
+        [
+            "CInputManager_ProcessInputEvents",
+            "CInputManager::ProcessInputEvents"
+        ],
+        [
+            "CInputManager_Reset",
+            "CInputManager::Reset"
+        ],
+        [
+            "CInputManager_HandleDeviceConnection",
+            "CInputManager::HandleDeviceConnection"
+        ]
     ]
 }
