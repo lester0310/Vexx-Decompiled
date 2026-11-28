@@ -4344,6 +4344,7 @@ game/fn_801aa6b4.cpp:
 
 game/cskycolorsphere_setup.cpp:
 	.text       start:0x801AA6D8 end:0x801AA780
+	.rodata     start:0x80280AA8 end:0x80280AAC
 
 game/fn_801aa780.cpp:
 	.text       start:0x801AA780 end:0x801AA9A8

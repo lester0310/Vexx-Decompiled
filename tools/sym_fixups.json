@@ -764,5 +764,15 @@
             "_._10EffectNode",
             "fn_0x80233EA8"
         ]
+    ],
+    "cskycolorsphere_setup.o": [
+        [
+            "SetShadowType__5CMeshi",
+            "CMesh::SetShadowType"
+        ],
+        [
+            "Setup__15CSkyColorSphere",
+            "CSkyColorSphere::Setup"
+        ]
     ]
 }

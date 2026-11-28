@@ -1,28 +1,48 @@
-// NONMATCHING: 164/168 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ### cskycolorsphere_setup — 41/42 (size 164/168) — symbol name
-
 extern "C" {
 extern void* _g_pMaterialManager;
 extern const float lbl_80280AA8;
 
 void Setup__6CActorFv(void* self);
 void* fn_800D2ACC(void* self);
-void mesh_set_shadow_type(void* mesh, int type) __asm__("CMesh_SetShadowType");
 void fn_800D2FEC(void* self, float a, float b, float c);
+}
 
-void CSkyColorSphere_Setup(void* self)
-{
-    Setup__6CActorFv(self);
+struct Vector16 {
+    void* alloc;
+    char* begin;
+    char* end;
+};
 
-    void* mesh = fn_800D2ACC(self);
+struct MaterialContainer {
+    char pad[16];
+    Vector16 materials;
+};
+
+struct CMesh {
+    char pad[92];
+    MaterialContainer* container;
+    void SetShadowType(int);
+};
+
+struct CSkyColorSphere {
+    void Setup();
+    void SetScale(float s) {
+        fn_800D2FEC(this, s, s, s);
+    }
+};
+
+void CSkyColorSphere::Setup() {
+    Setup__6CActorFv(this);
+
+    CMesh* mesh = (CMesh*)fn_800D2ACC(this);
     if (mesh != 0) {
-        mesh_set_shadow_type(mesh, 0);
+        mesh->SetShadowType(0);
 
-        char* list = *(char**)((char*)mesh + 92);
-        if (list != 0) {
-            char* begin = *(char**)(list + 20);
-            char* end = *(char**)(list + 24);
+        MaterialContainer* container = mesh->container;
+        if (container != 0) {
+            Vector16* mat = &container->materials;
+            char* begin = mat->begin;
+            char* end = mat->end;
             if (((unsigned int)(end - begin) >> 4) != 0) {
                 void* manager = _g_pMaterialManager;
                 char* descriptor = *(char**)((char*)manager + 12620);
@@ -34,6 +54,5 @@ void CSkyColorSphere_Setup(void* self)
         }
     }
 
-    fn_800D2FEC(self, lbl_80280AA8, lbl_80280AA8, lbl_80280AA8);
-}
+    fn_800D2FEC(this, 195.0f, 195.0f, 195.0f);
 }
