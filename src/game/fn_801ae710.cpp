@@ -51,6 +51,7 @@ void fn_801AE710(char* self, float dt) {
         }
 
         Vec3* pd = &loc.delta;
+        const float* threshold = &lbl_80281368;
         *pd = *pt;
         const Vec3* objPos1 = (const Vec3*)(*(char**)(self + 0x584) + 0x48);
         loc.delta.x -= objPos1->x;
@@ -59,7 +60,7 @@ void fn_801AE710(char* self, float dt) {
         loc.delta.y = zero;
 
         float sq = loc.delta.x * loc.delta.x + loc.delta.z * loc.delta.z;
-        bool ok = (sq >= lbl_80281368);
+        bool ok = (sq >= *threshold);
         if (ok) {
             float inv = x_1oversqrt__Ff(sq);
             loc.delta.x *= inv;
@@ -68,8 +69,8 @@ void fn_801AE710(char* self, float dt) {
 
         float five = lbl_80281364;
         loc.delta.y *= five;
-        loc.delta.x *= five;
         loc.delta.z *= five;
+        loc.delta.x *= five;
 
         const Vec3* objPos2 = (const Vec3*)(*(char**)(self + 0x584) + 0x48);
         float myY = *(float*)(self + 0x4C);

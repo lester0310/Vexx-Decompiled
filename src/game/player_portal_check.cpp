@@ -8,22 +8,26 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
 static inline int IsSpecialMode(char* self) {
     int ret = 0;
-    if (fn_80178218(self) != 0) {
+    int c = fn_80178218(self);
+    int* m2 = (int*)c;
+    if (c != 0) {
         ret = 1;
     } else {
         int* m = *(int**)(self + 0x144);
-        int either = 0;
         int v1 = 0;
+        m2 = m;
+        int either = 0;
         int isNull = (m == 0);
-        int* m2 = m;
         if (!isNull)
             v1 = *m2;
         if (v1 == 63) {
             either = 1;
         } else {
             int v2 = 0;
+            m2 = (int*)v2;
             if (!isNull)
                 v2 = *m;
+            m2 = (int*)v1;
             if (v2 == 64)
                 either = 1;
         }
