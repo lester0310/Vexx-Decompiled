@@ -29,8 +29,10 @@ void fn_80176224(char* self, void* unused, const char* arg2) {
                 v2 = *m2;
             if (v2 != 100) {
                 int v3 = 0;
+                m2 = (int*)v3;
                 if (!isNull)
                     v3 = *m;
+                m2 = (int*)v1;
                 if (v3 != 101) {
                     canTransition = 1;
                 }
@@ -49,9 +51,9 @@ void fn_80176224(char* self, void* unused, const char* arg2) {
             }
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 190);
-            mode = *(char**)(self + 0x144);
-            if (HasPtr(mode)) {
-                *(int*)(mode + 0x24) = 1;
+            char* mode2 = *(char**)(self + 0x144);
+            if (HasPtr(mode2)) {
+                *(int*)(mode2 + 0x24) = 1;
             }
         } else {
             char* vt = *(char**)(self + 0x260);
