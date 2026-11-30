@@ -1,8 +1,11 @@
+inline void* operator new(unsigned int,void* p) {return p;}
 
 struct Vec3 {
     float x, y, z;
+ inline void subtract(const Vec3* other,float zero) {x-=other->x; z-=other->z; y=zero; }
 };
 
+struct WorkFrame { Vec3 normal; int pad0; Vec3 diff; int pad1; };
 extern "C" {
 extern const float lbl_8027A510;
 extern const float lbl_8027A514;
@@ -14,12 +17,13 @@ static inline bool HasFlag(const char* p, unsigned int mask) {
 }
 
 int fn_80176FF4(const char* self, const char* col) {
+    WorkFrame frame;
     int ret = 0;
     int ok = 0;
     unsigned int type = *(const unsigned int*)(col + 0x60);
     if (type >= 1 && type <= 2) {
-        Vec3 normal = FaceNormal__10CCollisionCFv(col);
-        if (normal.y > lbl_8027A510) {
+        new (&frame.normal) Vec3(FaceNormal__10CCollisionCFv(col));
+        if (frame.normal.y > lbl_8027A510) {
             const char* obj = *(const char* const*)(col + 0x34);
             if (HasFlag(obj, 2) || HasFlag(obj, 0x100)) {
                 ok = 1;
@@ -28,12 +32,10 @@ int fn_80176FF4(const char* self, const char* col) {
     }
 
     if (ok != 0) {
-        Vec3 diff = *(const Vec3*)(col + 0x18);
+        new (&frame.diff) Vec3(*(const Vec3*)(col + 0x18));
         float zero = lbl_8027A510;
-        diff.x -= *(const float*)(self + 0x48);
-        diff.y = zero;
-        diff.z -= *(const float*)(self + 0x50);
-        if (diff.x * diff.x + zero + diff.z * diff.z < lbl_8027A514) {
+        frame.diff.subtract((const Vec3*)(self + 0x48),zero);
+        if (frame.diff.x * frame.diff.x + zero + frame.diff.z * frame.diff.z < lbl_8027A514) {
             ret = 1;
         }
     }

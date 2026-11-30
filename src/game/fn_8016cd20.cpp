@@ -11,6 +11,9 @@ struct quaternion {
 };
 
 extern "C" {
+extern float lbl_8027A10C;
+extern const float lbl_8027A110;
+extern const float lbl_8027A114;
     void fn_8016A064(void*, float);
     void fn_8017A820(void*, int);
     void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
@@ -44,24 +47,24 @@ extern "C" void fn_8016CD20(void* self, float dt) {
 
     if (*(int*)((char*)self + 3456) == 0) {
         float rate1 = *(float*)((char*)self + 1244);
-        if (*(float*)((char*)self + 1444) == 0.0f) {
-            *(float*)((char*)self + 1436) = 0.0f;
+        if (*(float*)((char*)self + 1444) == lbl_8027A10C) {
+            *(float*)((char*)self + 1436) = lbl_8027A10C;
         } else {
-            *(float*)((char*)self + 1436) = rate1 * 0.017453292f * -*(float*)((char*)self + 1444) * dt;
+            *(float*)((char*)self + 1436) = rate1 * lbl_8027A110 * -*(float*)((char*)self + 1444) * dt;
         }
         *(float*)((char*)self + 3416) = x_ModAngle2__Ff(*(float*)((char*)self + 3416) + *(float*)((char*)self + 1436));
 
         float rate2 = *(float*)((char*)self + 1236);
-        if (*(float*)((char*)self + 1448) == 0.0f) {
-            *(float*)((char*)self + 1440) = 0.0f;
+        if (*(float*)((char*)self + 1448) == lbl_8027A10C) {
+            *(float*)((char*)self + 1440) = lbl_8027A10C;
         } else {
-            *(float*)((char*)self + 1440) = rate2 * 0.017453292f * *(float*)((char*)self + 1448) * dt;
+            *(float*)((char*)self + 1440) = rate2 * lbl_8027A110 * *(float*)((char*)self + 1448) * dt;
         }
         *(float*)((char*)self + 3420) += *(float*)((char*)self + 1440);
     }
 
-    float maxPitch = 1.4835298f;
-    float minPitch = *(float*)((char*)self + 1232) * 0.017453292f;
+    float maxPitch = lbl_8027A114;
+    float minPitch = *(float*)((char*)self + 1232) * lbl_8027A110;
     if (*(float*)((char*)self + 3420) > maxPitch) {
         *(float*)((char*)self + 3420) = maxPitch;
     } else if (*(float*)((char*)self + 3420) < minPitch) {
@@ -82,10 +85,10 @@ extern "C" void fn_8016CD20(void* self, float dt) {
         }
 
         float angDiff = x_ModAngle2__Ff(*(float*)((char*)self + 3416) - angles.Y);
-        if (angDiff < 0.0f) {
+        if (angDiff < lbl_8027A10C) {
             angDiff = -angDiff;
         }
-        if (angDiff < 0.017453292f) {
+        if (angDiff < lbl_8027A110) {
             char* vtbl = *(char**)((char*)self + 608);
             char* desc = vtbl + 608;
             char* adj = (char*)self + *(short*)desc;
