@@ -12,6 +12,9 @@ struct Vec8 {
     inline unsigned int Size() const {
         return (unsigned int)(end - begin);
     }
+    inline VecEntry& operator[](int i) {
+        return *(i + begin);
+    }
 };
 
 extern "C" {
@@ -21,12 +24,12 @@ int fn_8017FF0C(void* self, int id);
 
 void fn_8017FE1C(char* self, float dt) {
     volatile char pad[8];
-    Vec8* vec = (Vec8*)(self + 0xA4C);
     unsigned int i = 0;
-    while (i < vec->Size()) {
-        vec->begin[i].timer += dt;
-        if (vec->begin[i].timer >= lbl_802A7A18) {
-            fn_802519C4(vec, &vec->begin[i]);
+    while (i < ((Vec8*)(self + 0xA4C))->Size()) {
+        Vec8* vec = (Vec8*)(self + 0xA4C);
+        (*vec)[i].timer += dt;
+        if ((*vec)[i].timer >= lbl_802A7A18) {
+            fn_802519C4(vec, &(*vec)[i]);
         } else {
             i++;
         }
@@ -39,4 +42,5 @@ void fn_8017FE1C(char* self, float dt) {
         }
     }
 }
+
 }
