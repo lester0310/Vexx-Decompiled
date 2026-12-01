@@ -774,5 +774,11 @@
             "Setup__15CSkyColorSphere",
             "CSkyColorSphere::Setup"
         ]
+    ],
+    "bosses_cmonsteryabu.o": [
+        [
+            "HandleDamage__Q26Bosses12CMonsterYabuPvT1",
+            "Bosses::CMonsterYabu::HandleDamage"
+        ]
     ]
 }

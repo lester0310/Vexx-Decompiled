@@ -11,20 +11,26 @@ struct CMonsterYabu {
 };
 }
 
+struct Array {
+    char** data;
+    inline char* operator[](int i) {
+        return *(char**)((char*)data + (i << 2));
+    }
+};
+
 void Bosses::CMonsterYabu::HandleDamage(void* damageInfo, void* arg3) {
     char* self = (char*)this;
     char* info = (char*)damageInfo;
-    char* p16 = *(char**)(info + 16);
-    int idx;
-    if (p16 != 0 && (idx = *(int*)(p16 + 100)) >= 0) {
+    int idx = *(int*)(info + 16);
+    if (idx != 0 && (idx = *(int*)(idx + 100)) >= 0) {
         int mode = 0;
         int* pMode = *(int**)(self + 324);
         if (pMode != 0)
             mode = *pMode;
         if (mode == 29) {
             char* p164 = *(char**)(self + 164);
-            char** table = *(char***)(p164 + 12);
-            char* item = table[idx];
+            Array* table = (Array*)(p164 + 12);
+            char* item = (*table)[idx];
             const char* str = *(const char**)(item + 40);
             if (x_strcmp__FPCcT0(lbl_802A7C98, str) == 0) {
                 char* vptr = *(char**)(self + 608);
