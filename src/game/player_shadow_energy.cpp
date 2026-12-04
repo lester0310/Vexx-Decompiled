@@ -2,8 +2,10 @@ struct Vec3 {
     float x, y, z;
     inline Vec3& operator*=(float s) {
         x *= s;
-        y *= s;
-        z *= s;
+        float scaledY = y * s;
+        float scaledZ = z * s;
+        y = scaledY;
+        z = scaledZ;
         return *this;
     }
 };
@@ -39,12 +41,7 @@ void fn_80188468(char* self) {
 
     if (fn_801EF5C4(sub, pv8, *(int*)(self + 0xA64)) != 0 &&
         fn_801EBBF4(sub, *(int*)(self + 0xA64)) != 0) {
-        float scale = lbl_8027C2C4;
-        float y = pv8->y;
-        loc.v8.x *= scale;
-        float z = pv8->z;
-        pv8->y = y * scale;
-        pv8->z = z * scale;
+        *pv8 *= lbl_8027C2C4;
 
         fn_801EBA34(&loc.v24, sub, *(int*)(self + 0xA64));
         loc.v40 = *(const Vec3*)(self + 0x48);

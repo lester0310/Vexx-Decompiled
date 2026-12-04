@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x800870E8 - 0x800ABACC (149988 bytes, 308 functions)
+// Range: 0x80088288 - 0x800ABACC (145476 bytes, 301 functions)
 
 class CEmit {
 public:
@@ -67,48 +67,6 @@ public:
 };
 
 
-
-extern "C" {
-// 0x800870E8 (296 bytes): Spawn__5CEmitFRC14CSpawnParticle
-void Spawn__5CEmitFRC14CSpawnParticle() {
-}
-}
-
-extern "C" {
-// 0x80087210 (312 bytes): fn_80087210
-void fn_80087210() {
-}
-}
-
-extern "C" {
-// 0x80087348 (712 bytes): fn_80087348
-void fn_80087348() {
-}
-}
-
-extern "C" {
-// 0x80087610 (1768 bytes): fn_80087610
-void fn_80087610() {
-}
-}
-
-extern "C" {
-// 0x80087CF8 (484 bytes): fn_80087CF8
-void fn_80087CF8() {
-}
-}
-
-extern "C" {
-// 0x80087EDC (348 bytes): fn_80087EDC
-void fn_80087EDC() {
-}
-}
-
-extern "C" {
-// 0x80088038 (592 bytes): fn_80088038
-void fn_80088038() {
-}
-}
 
 extern "C" {
 // 0x80088288 (1080 bytes): fn_80088288

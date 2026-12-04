@@ -816,14 +816,6 @@
     "notes": "Tail store scheduling tie: stfs f0, 0x454 vs 0x450 adjacent stores tie"
   },
   {
-    "unit": "fn_8017fe1c",
-    "matched": 50,
-    "total": 60,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Retail reloads threshold from lbl_802A7A18 every loop iteration without hoisting, saving r27-r31 and f31"
-  },
-  {
     "unit": "fn_8019845c",
     "matched": 51,
     "total": 60,
@@ -1118,14 +1110,6 @@
     "class": "register-matrix",
     "worktree": "main",
     "notes": "Loop iterator offset scheduling tie on 40-byte element struct (v12, v24)"
-  },
-  {
-    "unit": "fn_80176ff4",
-    "matched": 62,
-    "total": 68,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Haifa scheduler instruction swap on prologue parameter copies mr r31, r4; mr r30, r3 vs mr r31, r4; mr r29, r3"
   },
   {
     "unit": "fn_801ae1b0",
