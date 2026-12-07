@@ -641,11 +641,11 @@
   },
   {
     "unit": "fn_8016b604",
-    "matched": 44,
+    "matched": 47,
     "total": 47,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Vector3::Length() clamp calculation: FPR register allocation f0 vs f13 and frame 0x28 vs 0x20"
+    "notes": "MATCHED 2026-12-07; shared branch result restores f13 intermediate. See top-two-promotions-2026-12-07.md"
   },
   {
     "unit": "fn_801b02d0",
@@ -1276,5 +1276,12 @@
     "objdiff_similarity": 97.43539,
     "objdiff_matched_functions": 9,
     "notes": "Eight stock-exact functions integrated; Projection has equivalent local-bias relocations, sphere functions retain FPR differences; Pivot/Planes/OrientedBBox/HorizLookAt retain frame and instruction-shape gaps. No whole-unit promotion. See view-math-suite-checkpoint-2026-11-23.md."
+  },
+  {
+    "unit": "fn_801b1ed8",
+    "matched": 90,
+    "total": 90,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-07; separate dispatch offset and ignored int return prevent tail merging. See top-two-promotions-2026-12-07.md"
   }
 ]
