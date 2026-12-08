@@ -1,7 +1,7 @@
 extern "C" {
 extern void* lbl_802A7C20;
 void* Player__6CLevelCFi(void*, int);
-int fn_800D3F30(void*);
+int fn_800D3F30(void*, void*, int);
 
 int fn_801B49C8(void* thisPtr, void* arg2, int arg3) {
     char* p = (char*)thisPtr;
@@ -35,7 +35,7 @@ int fn_801B49C8(void* thisPtr, void* arg2, int arg3) {
         VFunc3 vfunc3 = *(VFunc3*)(vtable + 0x264);
         vfunc3(p + offset3, 0xD);
     } else {
-        return fn_800D3F30(thisPtr);
+        return fn_800D3F30(thisPtr, arg2, arg3);
     }
     return 0;
 }
