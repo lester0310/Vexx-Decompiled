@@ -7,7 +7,7 @@ extern int lbl_8031E74C;
 extern float lbl_8031E748;
 extern const float lbl_8027D4F8; // 0.5f
 extern const float lbl_8027D4FC; // 0.0f
-extern float lbl_8027D500; // 1e-25f
+extern float lbl_8027D500[1]; // 1e-25f
 extern const float lbl_8027D504; // 0.95f
 
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
@@ -59,13 +59,13 @@ void fn_8019AA64(char* self, float dt) {
     char* owner2 = *(char**)(self + 0x268);
     Vec3* dir = (Vec3*)(self + 0x288);
     float zero = lbl_8027D4FC;
-    dir->x = tp2->x - *(float*)(owner2 + 0x48);
+    float dx2 = tp2->x - *(float*)(owner2 + 0x48);
     float dz2 = tp2->z - *(float*)(owner2 + 0x50);
+    *(float*)dir = dx2;
     dir->y = zero;
     dir->z = dz2;
-
     float sq = dir->x * dir->x + zero + dir->z * dir->z;
-    bool ok = (sq >= lbl_8027D500);
+    bool ok = (sq >= lbl_8027D500[0]);
     if (ok) {
         float inv = x_1oversqrt__Ff(sq);
         dir->x *= inv;
