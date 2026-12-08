@@ -493,6 +493,10 @@
         [
             "end_yabu_list",
             "end__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+        ],
+        [
+            "HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf",
+            "Bosses::CNormalYabu1::HandleHey"
         ]
     ],
     "bosses_csumo.o": [
