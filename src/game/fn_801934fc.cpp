@@ -1,7 +1,3 @@
-// NONMATCHING: 252/248 instructions (-16 bytes)
-// BLOCKER: register-matrix
-// NOTES: fn_801934fc | 252 B vs 248 B | one extra saved register/constant live-range; retail keeps the zero constant in
-
 struct radian3 {
     float x, y, z;
 };
@@ -19,32 +15,44 @@ void fn_801934FC(void* selfv, float delta)
     if (*(float*)(self + 0x59C) == lbl_8027CC84)
         return;
 
-    radian3 angles;
+    struct {
+        radian3 angles;
+        volatile char pad[16];
+    } loc;
     if (*(int*)(self + 0xF4) != 0)
-        BuildAngles(&angles, self + 0xF8);
-    else
-        angles = *(radian3*)(self + 0x108);
+        BuildAngles(&loc.angles, self + 0xF8);
+    else {
+        const radian3* src = (const radian3*)(self + 0x108);
+        int x = *(const int*)&src->x;
+        int y = *(const int*)&src->y;
+        int z = *(const int*)&src->z;
+        *(int*)&loc.angles.x = x;
+        *(int*)&loc.angles.y = y;
+        *(int*)&loc.angles.z = z;
+    }
 
-    float yaw = angles.y;
+    float yaw = loc.angles.y;
     float angle = x_ModAngle2(*(float*)(self + 0x59C));
     *(float*)(self + 0x59C) = angle;
 
-    if (delta != lbl_8027CC84) {
-        float magnitude = angle < lbl_8027CC84 ? -angle : angle;
+    float zero = lbl_8027CC84;
+    if (delta != zero) {
+        float magnitude = (angle < zero) ? -angle : angle;
         if (magnitude > delta) {
-            if (angle < lbl_8027CC84)
+            if (angle < zero)
                 delta = -delta;
-            *(float*)(self + 0x59C) = angle - delta;
+            magnitude = angle - delta;
+            *(float*)(self + 0x59C) = magnitude;
             yaw = yaw + delta;
         } else {
             yaw = yaw + angle;
-            *(float*)(self + 0x59C) = lbl_8027CC84;
+            *(float*)(self + 0x59C) = zero;
         }
     } else {
         yaw = yaw + angle;
     }
 
-    angles.y = yaw;
-    SetRotations(self, angles);
+    loc.angles.y = yaw;
+    SetRotations(self, loc.angles);
 }
 }

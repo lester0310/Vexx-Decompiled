@@ -97,11 +97,11 @@
   },
   {
     "unit": "fn_801934fc",
-    "matched": 252,
-    "total": 248,
-    "class": "register-matrix",
+    "matched": 62,
+    "total": 62,
+    "class": "resolved",
     "worktree": "vexx-w14-e",
-    "notes": "fn_801934fc | 252 B vs 248 B | one extra saved register/constant live-range; retail keeps the zero constant in"
+    "notes": "MATCHED 2026-12-08; ternary magnitude + reused magnitude = angle - delta restores fmr/fcmpu order and f0/f13. See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
   },
   {
     "unit": "fn_801722f0",
@@ -769,11 +769,11 @@
   },
   {
     "unit": "fn_8017d990",
-    "matched": 48,
+    "matched": 57,
     "total": 57,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Retail subfic/adde into CR7 (subfic r8, r9, 0; adde r0, r8, r9; cmpwi cr7, r0, 0); compiler folds to direct cmpwi"
+    "notes": "MATCHED 2026-12-08; post-call pointer-copy invalidation sandwich restores mr r11,r9 and lwz r10,0(r11). See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
   },
   {
     "unit": "player_combo_counter",
@@ -1290,5 +1290,12 @@
     "total": 98,
     "class": "resolved",
     "notes": "MATCHED 2026-12-07; temporary scope, helper frame padding, shared absDelta. See fn_80171858-promotion-2026-12-07.md"
+  },
+  {
+    "unit": "fn_801abaa0",
+    "matched": 92,
+    "total": 92,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-08; scalarized else copy + static inline BuildAngles wrapper avoid GCSE r27 hoisting while keeping SetRotations in r27. See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
   }
 ]
