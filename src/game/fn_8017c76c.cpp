@@ -1,8 +1,8 @@
 struct Vec3 {
     float x, y, z;
     inline void Zero(float f) {
-        y = f;
         z = f;
+        y = f;
         x = f;
     }
 };
@@ -28,7 +28,13 @@ void fn_8017C76C(char* self, const char* col) {
     if (*(int*)(self + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
     } else {
-        rot = *(const Vec3*)(self + 0x108);
+        const Vec3* src = (const Vec3*)(self + 0x108);
+        int x = *(const int*)&src->x;
+        int y = *(const int*)&src->y;
+        int z = *(const int*)&src->z;
+        *(int*)&rot.x = x;
+        *(int*)&rot.y = y;
+        *(int*)&rot.z = z;
     }
 
     if (*(void**)(self + 0x114) == 0)
@@ -45,32 +51,36 @@ void fn_8017C76C(char* self, const char* col) {
     *normal = *colNorm;
 
     rot.y = x_atan2__Fff(colNorm->x, colNorm->z);
-    rot.x = -x_atan2__Fff(normal->y, x_sqrt__Ff(normal->z * normal->z + normal->x * normal->x));
+    float len = x_sqrt__Ff(normal->x * normal->x + normal->z * normal->z);
+    rot.x = -x_atan2__Fff(normal->y, len);
     SetRotations__6CActorFRC7radian3(self, &rot);
 
-    normal->y = zero;
+    *(float*)(self + 0xA28) = zero;
 
+    float inv = 0.0f;
     float x = normal->x;
     float y = normal->y;
     float z = normal->z;
-    float sq = y * y + x * x + z * z;
+    float t = x * x;
+    t += y * y;
+    float sq = t + z * z;
     float eps = lbl_8027A6D8;
     if (sq >= eps) {
-        float inv = x_1oversqrt__Ff(sq);
+        inv = x_1oversqrt__Ff(sq);
         normal->x *= inv;
         normal->y *= inv;
         normal->z *= inv;
     } else {
         float scale = lbl_8027A6DC;
-        float sy = y * scale;
         float sx = x * scale;
+        float sy = y * scale;
         float sz = z * scale;
-        float sq2 = sy * sy + sx * sx + sz * sz;
+        float sq2 = sx * sx + sy * sy + sz * sz;
         if (sq2 >= eps) {
-            float inv = x_1oversqrt__Ff(sq2);
+            inv = x_1oversqrt__Ff(sq2);
             normal->x = sx * inv;
-            normal->z = sz * inv;
             normal->y = sy * inv;
+            normal->z = sz * inv;
         }
     }
 
