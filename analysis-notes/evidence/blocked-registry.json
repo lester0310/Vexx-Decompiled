@@ -1297,5 +1297,21 @@
     "total": 92,
     "class": "resolved",
     "notes": "MATCHED 2026-12-08; scalarized else copy + static inline BuildAngles wrapper avoid GCSE r27 hoisting while keeping SetRotations in r27. See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
+  },
+  {
+    "unit": "correctworldandheartcounters",
+    "matched": 121,
+    "total": 123,
+    "class": "register-matrix",
+    "worktree": "main",
+    "notes": "PairVec::operator[] and sym_fixups.json resolved indexing and CJinxedGame::HeartsInWorld; residual 0024 swaps cmpwi r11,0 and jump-hoisted li r31,0 in sched1. See five-pending-pool-probes-2026-12-08.md"
+  },
+  {
+    "unit": "player_shadow_energy",
+    "matched": 83,
+    "total": 89,
+    "class": "register-matrix",
+    "worktree": "main",
+    "notes": "Caching int idx creates a local-alloc spacer fixing f0 on loc.v8.x and instruction schedule; residual 0080..0094 swaps f0/f13 on y/z. See five-pending-pool-probes-2026-12-08.md"
   }
 ]

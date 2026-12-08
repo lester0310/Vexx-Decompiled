@@ -780,5 +780,11 @@
             "HandleDamage__Q26Bosses12CMonsterYabuPvT1",
             "Bosses::CMonsterYabu::HandleDamage"
         ]
+    ],
+    "correctworldandheartcounters.o": [
+        [
+            "HeartsInWorld__11CJinxedGamei",
+            "CJinxedGame::HeartsInWorld"
+        ]
     ]
 }

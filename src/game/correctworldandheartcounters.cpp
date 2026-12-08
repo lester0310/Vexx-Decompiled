@@ -4,6 +4,14 @@ struct Pair8 {
     int val;
 };
 
+struct PairVec {
+    void* alloc;
+    Pair8* begin;
+    Pair8* end;
+    inline int Size() const { return end - begin; }
+    inline const Pair8& operator[](int i) const { return begin[i]; }
+};
+
 struct CJinxedGame {
     static int HeartsInWorld(int world);
 };
@@ -24,9 +32,8 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
     char* listObj = (p20C != 0) ? *(char**)(p20C + 0x44) : 0;
     char* worldData = (char*)fn_8015646C(game);
 
-    Pair8* begin;
-    if (listObj == 0 ||
-        ((begin = *(Pair8**)(listObj + 8)), (*(Pair8**)(listObj + 12) - begin) <= 2)) {
+    PairVec* vec;
+    if (listObj == 0 || (vec = (PairVec*)(listObj + 4))->Size() <= 2) {
         LogWarning__5CGameFPCce(game, lbl_802763F4);
         return;
     }
@@ -34,6 +41,7 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
     if (worldData == 0)
         return;
 
+    Pair8* begin = vec->begin;
     int* pWorld = &begin[0].val;
     int* pHeart = &begin[2].val;
 
@@ -49,8 +57,8 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
         *pHeart -= maxHearts;
 
     int w = *pWorld + 1;
-    int step = (dirFlag == 0) ? -1 : 1;
-    Pair8* worlds = *(Pair8**)(worldData + 4);
+    int step = (dirFlag != 0) ? 1 : -1;
+    PairVec* worldsVec = (PairVec*)worldData;
     int startW = w;
     int found;
     do {
@@ -61,7 +69,7 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
             w = 1;
         }
         found = 1;
-        if (worlds[w - 1].key == 0)
+        if ((*worldsVec)[w - 1].key == 0)
             found = 0;
         if (found == 0 && w == startW) {
             found = 1;
