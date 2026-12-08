@@ -1201,11 +1201,11 @@
   },
   {
     "unit": "fn_801667e0",
-    "matched": 84,
+    "matched": 88,
     "total": 88,
-    "class": "store-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Call schedule and register tie around fn_8015664C / fn_80156708"
+    "notes": "MATCHED 2026-12-07; literal 0.0f zero constant plus owned 4-byte .rodata split flips f12/f13 allocation. See fn_801667e0-promotion-2026-12-07.md"
   },
   {
     "unit": "fn_80170358",
