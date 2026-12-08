@@ -78,7 +78,8 @@ int fn_80180020(char* self) {
                 Vec3 fwd;
                 ForwardInWorld__6CActorCFv(&fwd, self);
                 const Vec3* dir = (const Vec3*)(self + 0x5C0);
-                float dot = dir->y * fwd.y + dir->x * fwd.x + dir->z * fwd.z;
+                const Vec3* pf = &fwd;
+                float dot = dir->x * fwd.x + dir->y * pf->y + dir->z * pf->z;
                 if (dot > lbl_8027BEBC) {
                     nextMode = 191;
                 }

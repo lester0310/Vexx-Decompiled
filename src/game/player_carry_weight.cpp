@@ -26,7 +26,13 @@ void fn_80184624(char* self) {
     if (*(int*)(self + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
     } else {
-        rot = *(const Vec3*)(self + 0x108);
+        const Vec3* src = (const Vec3*)(self + 0x108);
+        int x = *(const int*)&src->x;
+        int y = *(const int*)&src->y;
+        int z = *(const int*)&src->z;
+        *(int*)&rot.x = x;
+        *(int*)&rot.y = y;
+        *(int*)&rot.z = z;
     }
     rot.x = lbl_8027C1D0;
     SetRotations__6CActorFRC7radian3(self, &rot);
@@ -45,15 +51,24 @@ void fn_80184624(char* self) {
 
     ForwardInWorld__6CActorCFv(&vec, self);
     float targetLen = lbl_8027C1D4;
-    float len = x_sqrt__Ff(vec.y * vec.y + vec.x * vec.x + vec.z * vec.z);
+    float len = x_sqrt__Ff(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z);
     float zero = lbl_8027C1D8;
-    float mult = (len > zero) ? (targetLen / len) : zero;
-    vec.x *= mult;
-    vec.y *= mult;
-    vec.z *= mult;
+    if (len > zero)
+        len = targetLen / len;
+    else
+        len = zero;
+    vec.x *= len;
+    vec.y *= len;
+    vec.z *= len;
 
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
-    *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = vec;
+    char* dst = *(char**)(self + 0x114) + 0x1C;
+    int vx = *(int*)&vec.x;
+    int vy = *(int*)&vec.y;
+    int vz = *(int*)&vec.z;
+    *(int*)(dst + 0) = vx;
+    *(int*)(dst + 4) = vy;
+    *(int*)(dst + 8) = vz;
 }
 }

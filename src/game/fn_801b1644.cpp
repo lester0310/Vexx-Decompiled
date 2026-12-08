@@ -23,9 +23,9 @@ void fn_801B1644(char* self, void* arg1, char* arg2, const char* msg, float farg
                 typedef int (*VFnCheck)(void*);
                 char* vt = *(char**)(self + 0x260);
                 if (((VFnCheck)*(void**)(vt + 0x6AC))(self + *(short*)(vt + 0x6A8)) == 0) {
-                    *(int*)(self + 0x638) = 1;
                     *(int*)(self + 0x624) = 1;
                     *(int*)(self + 0x62C) = 1;
+                    *(int*)(self + 0x638) = 1;
                     fn_801D3518(self + 0x558, player);
                     SetGravityEffect__6CActorf(self, lbl_802819E8);
 
@@ -42,18 +42,20 @@ void fn_801B1644(char* self, void* arg1, char* arg2, const char* msg, float farg
             } else if (x_strcmp__FPCcT0(msg, lbl_802A7BE0) == 0) {
                 *(int*)(arg2 + 0x628) = 0;
                 if (*(int*)(arg2 + 0x630) != 0) {
+                    int st = 0;
                     int* mode = *(int**)(arg2 + 0x144);
                     int isNull = (mode == 0);
-                    int st = 0;
                     if (!isNull)
                         st = *mode;
                     if (st != 8) {
                         typedef int (*VFnStateCheck)(void*, int);
                         char* vt = *(char**)(arg2 + 0x260);
+                        char* desc = vt + 0x6B0;
                         int arg = 0;
+                        char* obj = arg2 + *(short*)desc;
                         if (!isNull)
                             arg = *mode;
-                        if (((VFnStateCheck)*(void**)(vt + 0x6B4))(arg2 + *(short*)(vt + 0x6B0), arg) == 0) {
+                        if (((VFnStateCheck)*(void**)(desc + 4))(obj, arg) == 0) {
                             char* m2 = *(char**)(arg2 + 0x144);
                             bool hasM = (m2 != 0);
                             if (hasM)

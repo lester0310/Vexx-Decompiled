@@ -19,10 +19,22 @@ float fn_80178FF0(void*, void*);
 void fn_801715CC(char* p) {
     Vec3 pos;
     char* target = *(char**)(p + 0xA90);
-    Vec3 temp = *(Vec3*)(target + 0x48);
+    Vec3 temp;
+    const int* src = (const int*)(target + 0x48);
+    int tx = src[0];
+    int ty = src[1];
+    int tz = src[2];
+    *(int*)&temp.x = tx;
+    *(int*)&temp.y = ty;
+    *(int*)&temp.z = tz;
     temp.y = fn_80196D00(p, target);
     temp.y += fn_80196D34(p);
-    pos = temp;
+    int px = *(int*)&temp.x;
+    int py = *(int*)&temp.y;
+    int pz = *(int*)&temp.z;
+    *(int*)&pos.x = px;
+    *(int*)&pos.y = py;
+    *(int*)&pos.z = pz;
     SetPosition__6CActorFRC7vector3(p, pos);
 
     if (*(void**)(p + 0x114) == 0)

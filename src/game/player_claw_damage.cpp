@@ -8,25 +8,21 @@ int fn_80178218(void* self);
 
 static inline int IsSpecialMode(char* self) {
     int ret = 0;
-    if (fn_80178218(self) != 0) {
+    int c = fn_80178218(self);
+    int* m2 = (int*)c;
+    if (c != 0) {
         ret = 1;
     } else {
         int* m = *(int**)(self + 0x144);
         int either = 0;
+        m2 = m;
         int v1 = 0;
         int isNull = (m == 0);
-        int* m2 = m;
         if (!isNull)
             v1 = *m2;
-        if (v1 == 63) {
+        int v2;
+        if (v1 == 63 || ((v2 = 0), (m2 = (int*)v2), (!isNull ? (v2 = *m) : 0), (m2 = (int*)v1), v2 == 64))
             either = 1;
-        } else {
-            int v2 = 0;
-            if (!isNull)
-                v2 = *m;
-            if (v2 == 64)
-                either = 1;
-        }
         if (either != 0)
             ret = 1;
     }
@@ -42,8 +38,10 @@ int fn_80180470(char* self) {
         if (dead == 0) {
             if (IsSpecialMode(self) == 0) {
                 int state = *(int*)(self + 0x8AC);
-                if (state != 2 && state != 1) {
-                    ret = 1;
+                if (state != 2) {
+                    if (state != 1) {
+                        ret = 1;
+                    }
                 }
             }
         }

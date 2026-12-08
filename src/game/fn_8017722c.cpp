@@ -1,9 +1,14 @@
 struct Vec3 {
     float x, y, z;
     inline void Zero(float f) {
-        y = f;
         z = f;
+        y = f;
         x = f;
+    }
+    inline void Set(float _x, float _y, float _z) {
+        x = _x;
+        z = _z;
+        y = _y;
     }
 };
 
@@ -21,12 +26,12 @@ void x_sincos__FfRfRf(float angle, float& s, float& c);
 void fn_8017722C(char* self) {
     float zero = lbl_8027A51C;
     Vec3 v;
-    v.x = *(float*)(self + 0x5A4);
-    v.z = *(float*)(self + 0x5A8);
-    v.y = zero;
-
-    float len = x_sqrt__Ff(v.x * v.x + zero + v.z * v.z);
-    if (len < lbl_8027A518) {
+    struct { float s, c; int pad[4]; } sc;
+    float inZ0 = *(float*)(self + 0x5A8);
+    v.Set(*(float*)(self + 0x5A4), zero, inZ0);
+    const float& minLen = lbl_8027A518;
+    float len = x_sqrt__Ff(v.x * v.x + zero + inZ0 * inZ0);
+    if (len < minLen) {
         *(float*)(self + 0x5A4) = zero;
         *(float*)(self + 0x5A8) = zero;
         ((Vec3*)(self + 0x5C0))->Zero(zero);
@@ -37,8 +42,8 @@ void fn_8017722C(char* self) {
     Vec3* dir = (Vec3*)(self + 0x5C0);
     float inX = *(float*)(self + 0x5A4);
     float inZ = -*(float*)(self + 0x5A8);
-    dir->y = zero;
-    dir->z = inZ;
+    *(float*)(self + 0x5C4) = zero;
+    *(float*)(self + 0x5C8) = inZ;
     dir->x = inX;
     *(float*)(self + 0x5D8) = -x_atan2__Fff(inX, dir->z);
 
@@ -55,13 +60,11 @@ void fn_8017722C(char* self) {
         *(float*)(self + 0x5D8) = -*(float*)(self + 0x5D8);
     }
 
-    float s, c;
-    volatile char pad[12];
-    x_sincos__FfRfRf(*(float*)(self + 0x5D8), s, c);
+    x_sincos__FfRfRf(*(float*)(self + 0x5D8), sc.s, sc.c);
 
     float oldX = dir->x;
     float oldZ = dir->z;
-    dir->x = c * oldX + s * oldZ;
-    dir->z = c * oldZ - s * oldX;
+    dir->x = sc.c * oldX + sc.s * oldZ;
+    dir->z = sc.c * oldZ - sc.s * oldX;
 }
 }

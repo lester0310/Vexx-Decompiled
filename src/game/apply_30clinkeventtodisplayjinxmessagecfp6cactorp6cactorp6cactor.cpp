@@ -29,15 +29,10 @@ void Apply__30CLinkEventToDisplayJinxMessageCFP6CActorP6CActorP6CActor(
     if (player == 0)
         return;
 
-    const char* msg = *(const char* const*)(self + 0x2C);
-    if (*(const int*)(msg - 8) == 0) {
-        int id = *(const int*)(self + 0x38);
-        if (id != 0) {
-            msg = fn_80082BD8(_g_Game->table, id);
-        } else {
-            msg = 0;
-        }
-    }
+    const char* s = *(const char* const*)(self + 0x2C);
+    const char* msg = (*(const int*)(s - 8) != 0)
+        ? s
+        : ((*(const int*)(self + 0x38) != 0) ? fn_80082BD8(_g_Game->table, *(const int*)(self + 0x38)) : (const char*)0);
 
     Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
         get__17safe_ptrCFv(player + 0xB44),

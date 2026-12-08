@@ -14,23 +14,15 @@ static inline int IsSpecialMode(char* self) {
         ret = 1;
     } else {
         int* m = *(int**)(self + 0x144);
-        int v1 = 0;
-        m2 = m;
         int either = 0;
+        m2 = m;
+        int v1 = 0;
         int isNull = (m == 0);
         if (!isNull)
             v1 = *m2;
-        if (v1 == 63) {
+        int v2;
+        if (v1 == 63 || ((v2 = 0), (m2 = (int*)v2), (!isNull ? (v2 = *m) : 0), (m2 = (int*)v1), v2 == 64))
             either = 1;
-        } else {
-            int v2 = 0;
-            m2 = (int*)v2;
-            if (!isNull)
-                v2 = *m;
-            m2 = (int*)v1;
-            if (v2 == 64)
-                either = 1;
-        }
         if (either != 0)
             ret = 1;
     }

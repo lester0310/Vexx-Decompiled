@@ -1,8 +1,8 @@
 struct Vec3 {
     float x, y, z;
     inline void Zero(float f) {
-        y = f;
         z = f;
+        y = f;
         x = f;
     }
 };
@@ -32,13 +32,20 @@ void fn_8017E210(char* self, char* other) {
     if (*(int*)(target + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&angles, target + 0xF8);
     } else {
-        angles = *(const Vec3*)(target + 0x108);
+        const Vec3* src = (const Vec3*)(target + 0x108);
+        int x = *(const int*)&src->x;
+        int y = *(const int*)&src->y;
+        int z = *(const int*)&src->z;
+        *(int*)&angles.x = x;
+        *(int*)&angles.y = y;
+        *(int*)&angles.z = z;
     }
     *(float*)(self + 0xD50) = x_ModAngle2__Ff(angles.y);
 
     SetCollides__6CActorFi(*(void**)(self + 0xD30), 0);
+    float grav = lbl_8027A728;
     *(unsigned int*)(*(char**)(self + 0xD30) + 0x44) |= 0x2000;
-    SetGravityEffect__6CActorf(*(void**)(self + 0xD30), lbl_8027A728);
+    SetGravityEffect__6CActorf(*(void**)(self + 0xD30), grav);
 
     typedef void (*VFn4)(void*, int, void*, void*);
     {

@@ -1,14 +1,12 @@
-// NONMATCHING: 25/77 instructions (+208 bytes)
-// BLOCKER: register-matrix
-// NOTES: extra address base; retail loads 264(r31) direct
-
-// Vexx (GJXP51) - Span Area 1: fn_8017d548
-// Address: 0x8017D548 - 0x8017D67C (size 0x134)
-
 struct vector3 {
     float x;
     float y;
     float z;
+    inline void Zero(float f) {
+        z = f;
+        y = f;
+        x = f;
+    }
 };
 
 struct block104 {
@@ -31,17 +29,20 @@ void fn_8017D548(void* self, void* arg) {
     if (*(int*)(s + 0xf4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&v, s + 0xf8);
     } else {
-        *(vector3*)&v = *(vector3*)(s + 0x108);
+        const int* src = (const int*)(s + 0x108);
+        int x = src[0];
+        int y = src[1];
+        int z = src[2];
+        *(int*)&v.x = x;
+        *(int*)&v.y = y;
+        *(int*)&v.z = z;
     }
     v.y = x_atan2__Fff(*(float*)(a + 0x24), *(float*)(a + 0x2c)) + lbl_8027A700;
     SetRotations__6CActorFRC7radian3(s, &v);
     if (*(int*)(s + 0x114) == 0) {
         AddPhysics__6CActorFv(s);
     }
-    char* p = *(char**)(s + 0x114);
-    *(float*)(p + 0x20) = lbl_8027A704;
-    *(float*)(p + 0x24) = lbl_8027A704;
-    *(float*)(p + 0x1c) = lbl_8027A704;
+    ((vector3*)(*(char**)(s + 0x114) + 0x1c))->Zero(lbl_8027A704);
     *(block104*)(s + 0xcb8) = *(block104*)a;
 
     void* vt = *(void**)(s + 0x260);

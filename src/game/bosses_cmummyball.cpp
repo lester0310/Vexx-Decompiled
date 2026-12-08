@@ -25,18 +25,20 @@ void Bosses::CMummyBall::AdvanceBounceMode() {
     if (GetModeTime(self) > lbl_802815A0) {
 
     char* p20C = *(char**)(self + 0x20C);
+    char* sub1 = 0;
     int isNull = (p20C == 0);
     char* m2 = p20C;
-    char* sub1 = 0;
     if (!isNull)
         sub1 = *(char**)(m2 + 12);
     if (*(int*)(sub1 + 20) == 0)
         return;
 
     char* sub2 = 0;
+    m2 = 0;
     if (!isNull)
         sub2 = *(char**)(p20C + 12);
-    void* hitActor = __opP6CActor__Ct8safe_ptr1Z6CActor(sub2 + 52);
+    m2 = sub2;
+    void* hitActor = __opP6CActor__Ct8safe_ptr1Z6CActor(m2 + 52);
     if (hitActor == Player__6CLevelCFi(*(void**)(self + 0x58), 0))
         return;
 
