@@ -833,11 +833,11 @@
   },
   {
     "unit": "fn_801b5050",
-    "matched": 38,
+    "matched": 43,
     "total": 43,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Conditional float diamond beq -> fmr f0, f31; b -> stfs; jump.c collapses float diamond into branchless assignment"
+    "notes": "MATCHED 2026-12-07; defined pointer guard, shared float temporary, volatile scalar frame local. See fn_801b5050-promotion-2026-12-07.md"
   },
   {
     "unit": "player_pound_impact",

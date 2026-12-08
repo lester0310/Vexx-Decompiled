@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Float conditional load collapses and later pointer/zero reloads disappear | Shared temporary survives CSE until combine | Reuse a function-scope float tmp for the guarded load and later constant argument; a volatile scalar restores the retail frame. fn_801b5050 matches 43/43 with a defined pointer guard | [promotion evidence](fn_801b5050-promotion-2026-12-07.md) |
 | Range-result intermediate uses f1 instead of f13 | Shared result pseudo across branches | Assign one result in both the low-range and normal-range branches, then return it; fn_8016b604 matches 47/47 | [top two promotions](top-two-promotions-2026-12-07.md) |
 | Separate virtual-call offset fixes registers but shrinks function by tail merging | Call return signature affects tail sharing | Use a separate offset and the ignored scalar-return dispatch signature; fn_801b1ed8 matches 90/90 | [top two promotions](top-two-promotions-2026-12-07.md) |
 | Two guarded loads need a copied pointer but a third needs the original; a later reload chooses r9 instead of retail r3 | Pointer copy lifetime and separate post-call pseudo | Keep the copy through the first two reads, invalidate before the third and touch afterward; declare the post-call mode reload separately. fn_80176224 matches 92/92. | [2026-11-29 promotions](additional-near-match-promotions-2026-11-29.md) |
@@ -611,3 +612,7 @@ Binding `delta` to a pointer local `vector3* d = &delta; *d = *(vector3*)(other 
 ## 2026-11-29: shared frames, alias scheduling, and pointer-copy lifetime
 
 The three verified mechanisms above were tested under stock ProDG. A shared frame prevents return-by-value and copied vectors from reusing storage; placement construction preserves the intended temporary lowering, while an XZY subtraction helper restores FPR allocation. Named constants resolve relocation ownership, and a mutable zero declaration preserves observed store/load dependencies in fn_8016cd20. For three guarded reads in fn_80176224, retain the copied pointer through two reads and invalidate only before the third; use the original pointer for that read. A separate mode local after the virtual call restores the retail r3 allocation. These are observed source sensitivities, not guaranteed compiler-wide rules; see the complete evidence note for source and assembly.
+
+## Guarded physics mass and shared float temporary
+
+For fn_801b5050, retain `tmp = load; mass = tmp` in the guarded arm and redefine tmp later for the SetMass constant. The shared temporary preserves the branch through the jump passes; combine removes the copy afterward. A volatile scalar local accounts for the extra eight frame bytes. See [fn_801b5050-promotion-2026-12-07.md](fn_801b5050-promotion-2026-12-07.md).
