@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Inlined rotation uses wrong stack slot and f0/f13 are swapped | Temporary scope and shared arithmetic pseudo | Declare caller output tmp after the inline rotation call, reserve helper stack padding, and reuse absDelta for the later subtraction; fn_80171858 matches 98/98 | [promotion evidence](fn_80171858-promotion-2026-12-07.md) |
 | Float conditional load collapses and later pointer/zero reloads disappear | Shared temporary survives CSE until combine | Reuse a function-scope float tmp for the guarded load and later constant argument; a volatile scalar restores the retail frame. fn_801b5050 matches 43/43 with a defined pointer guard | [promotion evidence](fn_801b5050-promotion-2026-12-07.md) |
 | Range-result intermediate uses f1 instead of f13 | Shared result pseudo across branches | Assign one result in both the low-range and normal-range branches, then return it; fn_8016b604 matches 47/47 | [top two promotions](top-two-promotions-2026-12-07.md) |
 | Zero constant and current value swap f12/f13 in the opening compare | Named-extern constant load gets a longer live range and wins allocation | Use a literal `0.0f` for the zero value and split its 4-byte `.rodata` constant into the unit so the section symbol maps to the named retail symbol. fn_801667e0 matches 88/88 | [timer promotion](fn_801667e0-promotion-2026-12-07.md) |
@@ -617,3 +618,7 @@ The three verified mechanisms above were tested under stock ProDG. A shared fram
 ## Guarded physics mass and shared float temporary
 
 For fn_801b5050, retain `tmp = load; mass = tmp` in the guarded arm and redefine tmp later for the SetMass constant. The shared temporary preserves the branch through the jump passes; combine removes the copy afterward. A volatile scalar local accounts for the extra eight frame bytes. See [fn_801b5050-promotion-2026-12-07.md](fn_801b5050-promotion-2026-12-07.md).
+
+## Pending-turn temporary lifetime
+
+In fn_80171858, reusing absDelta for delta minus maxTurn restores f0/f13 allocation. Declaring the output temporary after the inline call permits disjoint rotation/output lifetimes to reuse a stack slot; helper-local volatile padding preserves the retail frame. See [fn_80171858-promotion-2026-12-07.md](fn_80171858-promotion-2026-12-07.md).

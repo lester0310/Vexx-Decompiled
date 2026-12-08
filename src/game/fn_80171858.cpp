@@ -1,73 +1,84 @@
 
-struct Vec3 {
-    float x, y, z;
+struct Vec3
+{
+  float x;
+  float y;
+  float z;
 };
-
 extern "C" {
-extern float lbl_8027A304;       // 0.0f
-extern const float lbl_8027A308; // 0.25f
-
-void fn_8016A638(void* self);
-void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
+extern float lbl_8027A304;
+extern const float lbl_8027A308;
+void fn_8016A638(void *self);
+void BuildAngles__15CSchizoRotationFRC10quaternion(struct Vec3 *out, const void *quat);
 float x_ModAngle2__Ff(float rad);
-void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
-float fn_8016B604(void* self);
-void AddPhysics__6CActorFv(void* self);
-void WorldDirection__6CActorCFRC7vector3(Vec3* out, const void* self, const Vec3* in);
-
-static inline void ApplyPendingTurn(char* self, float maxTurn) {
-    if (*(float*)(self + 0x59C) == lbl_8027A304)
-        return;
-
-    Vec3 rot;
-    if (*(int*)(self + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
-    } else {
-        rot = *(const Vec3*)(self + 0x108);
+void SetRotations__6CActorFRC7radian3(void *self, const struct Vec3 *rot);
+float fn_8016B604(void *self);
+void AddPhysics__6CActorFv(void *self);
+void WorldDirection__6CActorCFRC7vector3(struct Vec3 *out, const void *self, const struct Vec3 *in);
+inline static void ApplyPendingTurn(char *self, float maxTurn)
+{
+  if ((*((float *) (self + 0x59C))) == lbl_8027A304)
+    return;
+  struct Vec3 rot;
+  volatile char pad[16];
+  if ((*((int *) (self + 0xF4))) != 0)
+  {
+    BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
+  }
+  else
+  {
+    rot = *((const struct Vec3 *) (self + 0x108));
+  }
+  float y = rot.y;
+  float delta = x_ModAngle2__Ff(*((float *) (self + 0x59C)));
+  *((float *) (self + 0x59C)) = delta;
+  float zero = lbl_8027A304;
+  if (maxTurn != zero)
+  {
+    float absDelta = (delta < zero) ? (-delta) : (delta);
+    if (absDelta > maxTurn)
+    {
+      if (delta < zero)
+        maxTurn = -maxTurn;
+      absDelta = delta - maxTurn;
+      *((float *) (self + 0x59C)) = absDelta;
+      y += maxTurn;
     }
-
-    float y = rot.y;
-    float delta = x_ModAngle2__Ff(*(float*)(self + 0x59C));
-    *(float*)(self + 0x59C) = delta;
-    float zero = lbl_8027A304;
-    if (maxTurn != zero) {
-        float absDelta = (delta < zero) ? -delta : delta;
-        if (absDelta > maxTurn) {
-            if (delta < zero)
-                maxTurn = -maxTurn;
-            *(float*)(self + 0x59C) = delta - maxTurn;
-            y += maxTurn;
-        } else {
-            y += delta;
-            *(float*)(self + 0x59C) = zero;
-        }
-    } else {
-        y += delta;
+    else
+    {
+      y += delta;
+      *((float *) (self + 0x59C)) = zero;
     }
-    rot.y = y;
-    SetRotations__6CActorFRC7radian3(self, &rot);
+  }
+  else
+  {
+    y += delta;
+  }
+  rot.y = y;
+  SetRotations__6CActorFRC7radian3(self, &rot);
 }
 
-void fn_80171858(char* self) {
-    Vec3 dir; // 8(r1)
-    Vec3 tmp; // 24(r1)
-    
-
-    fn_8016A638(self);
-    ApplyPendingTurn(self, lbl_8027A304);
-
-    dir.z = -*(float*)(self + 0x410);
-    dir.x = lbl_8027A304;
-    dir.y = *(float*)(self + 0x40C);
-    dir.z *= fn_8016B604(self);
-
-    if (*(void**)(self + 0x114) == 0)
-        AddPhysics__6CActorFv(self);
-    char* phys = *(char**)(self + 0x114);
-    WorldDirection__6CActorCFRC7vector3(&tmp, self, &dir);
-    *(Vec3*)(phys + 0x1C) = tmp;
-
-    *(float*)(self + 0xA94) = lbl_8027A308;
-    *(int*)(self + 0xA6C) = 15;
+void fn_80171858(char *self)
+{
+  struct Vec3 dir;
+  char *new_var;
+  fn_8016A638(self);
+  ApplyPendingTurn(self, lbl_8027A304);
+  dir.z = -(*((float *) (self + 0x410)));
+  dir.x = lbl_8027A304;
+  dir.y = *((float *) (self + 0x40C));
+  dir.z *= fn_8016B604(self);
+  if ((*((void **) (self + 0x114))) == 0)
+  {
+    AddPhysics__6CActorFv(self);
+  }
+  struct Vec3 tmp;
+  char *phys = *((char **) (self + 0x114));
+  new_var = phys + 0x1C;
+  WorldDirection__6CActorCFRC7vector3(&tmp, self, &dir);
+  *((struct Vec3 *) new_var) = tmp;
+  *((int *) (self + 0xA6C)) = 15;
+  *((float *) (self + 0xA94)) = lbl_8027A308;
 }
+
 }
