@@ -36,14 +36,14 @@ void fn_801AEF60(char* self) {
     if (*(int*)(child + 0xF4) != 0) {
         *(int*)(child + 0xF4) = 0;
         BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, child + 0xF8);
-        *(Vec3*)(child + 0x108) = tmp;
+        { int* d_ = (int*)(child + 0x108); int a_ = ((int*)&tmp)[0]; int b_ = ((int*)&tmp)[1]; int c_ = ((int*)&tmp)[2]; d_[0] = a_; d_[1] = b_; d_[2] = c_; }
     }
 
     Vec3* childRot = (Vec3*)(child + 0x108);
     if (*(int*)(self + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, self + 0xF8);
     } else {
-        tmp = *(const Vec3*)(self + 0x108);
+        { const int* s_ = (const int*)(self + 0x108); ((int*)&tmp)[0] = s_[0]; ((int*)&tmp)[1] = s_[1]; ((int*)&tmp)[2] = s_[2]; }
     }
     childRot->y = tmp.y;
 
