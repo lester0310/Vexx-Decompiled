@@ -26,7 +26,8 @@ void fn_80170358(char* self) {
         if (*(int*)(self + 0xF4) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
         } else {
-            rot = *(const Vec3*)(self + 0x108);
+            { const int* s_ = (const int*)(self + 0x108);
+            ((int*)&rot)[0] = s_[0]; ((int*)&rot)[1] = s_[1]; ((int*)&rot)[2] = s_[2]; }
         }
         rot.x = *(float*)(self + 0xBC4) * ratio;
         SetRotations__6CActorFRC7radian3(self, &rot);
@@ -34,10 +35,11 @@ void fn_80170358(char* self) {
         if (*(int*)(self + 0xF4) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
         } else {
-            rot = *(const Vec3*)(self + 0x108);
+            { const int* s_ = (const int*)(self + 0x108);
+            ((int*)&rot)[0] = s_[0]; ((int*)&rot)[1] = s_[1]; ((int*)&rot)[2] = s_[2]; }
         }
         const Vec3* vel = GetVelocity(self);
-        float horiz = x_sqrt__Ff(vel->z * vel->z + vel->x * vel->x);
+        float horiz = x_sqrt__Ff(vel->x * vel->x + vel->z * vel->z);
         rot.x = x_atan2__Fff(vel->y, horiz);
         SetRotations__6CActorFRC7radian3(self, &rot);
     }
