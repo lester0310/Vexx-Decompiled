@@ -3432,9 +3432,11 @@ game/fn_801a32f8.cpp:
 
 game/fn_801a330c.cpp:
 	.text       start:0x801A330C end:0x801A33E8
+	.rodata     start:0x8027F910 end:0x8027F914
 
 game/fn_801a33e8.cpp:
 	.text       start:0x801A33E8 end:0x801A34C4
+	.rodata     start:0x8027F924 end:0x8027F928
 
 game/fn_801a34c4.cpp:
 	.text       start:0x801A34C4 end:0x801A359C
