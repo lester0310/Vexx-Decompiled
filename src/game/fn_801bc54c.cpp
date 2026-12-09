@@ -6,6 +6,13 @@ struct Vec3 {
         z -= rhs.z;
         return *this;
     }
+    inline Vec3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    inline float lenSq() const { return x * x + y * y + z * z; }
     inline Vec3& operator+=(const Vec3& rhs) {
         x += rhs.x;
         y += rhs.y;
@@ -37,24 +44,22 @@ void fn_801BC54C(char* self) {
     float dx = *(float*)(target + 0x48) - *(float*)(player + 0x48);
     float distSq = dx * dx + dz * dz;
 
-    if (distSq < lbl_8031EB38) {
+    float thr = lbl_8031EB38;
+    if (distSq < thr) {
         Vec3 dir = *(Vec3*)(player + 0x48);
+        Vec3 unused;
         dir -= *(Vec3*)(target + 0x48);
         dir.y = lbl_80282CB0;
 
-        float lenSq = dir.y * dir.y + dir.x * dir.x + dir.z * dir.z;
+        float lenSq = dir.lenSq();
         bool ok = (lenSq >= lbl_80282CB4);
         if (ok) {
             float inv = x_1oversqrt__Ff(lenSq);
-            dir.x *= inv;
-            dir.y *= inv;
-            dir.z *= inv;
+            dir *= inv;
         }
 
-        float factor = (lbl_8031EB38 - distSq) / lbl_8031EB38;
-        dir.x *= factor;
-        dir.y *= factor;
-        dir.z *= factor;
+        float factor = (thr - distSq) / thr;
+        dir *= factor;
 
         *(Vec3*)(player + 0x11C) += dir;
     }
