@@ -291,11 +291,11 @@
   },
   {
     "unit": "fn_801ade40",
-    "matched": 19,
+    "matched": 28,
     "total": 28,
-    "class": "constant-pool",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "19/28 instructions matched (112/112 B). vt pinned to r9 reproduces retail lfs f0 reuse and lis placement. Remaining gap is r11/r10 allocation and addi r3 scheduling."
+    "notes": "19/28 instructions matched (112/112 B). vt pinned to r9 reproduces retail lfs f0 reuse and lis placement. Remaining gap is r11/r10 allocation and addi r3 scheduling. | MATCHED 2026-12-09 28/28, commit 93cb27c (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "fn_80196c74",
