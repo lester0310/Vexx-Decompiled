@@ -4,19 +4,11 @@ struct Vec3 {
 
 struct Item {
     char data[16];
-    Item(int a, float f);
 };
-struct VecItem {
-    void push_back(const Item& it);
-};
-#define fn_802524CC _ZN4ItemC1Eif
-#define fn_802524F0 _ZN7VecItem9push_backERC4Item
 extern "C" {
-void fn_802524CC(Item* self, int a, float f);
-void fn_802524F0(VecItem* self, const Item* it);
+Item* fn_802524CC(Item* self, int a, float f);
+void fn_802524F0(void* self, const Item* it);
 }
-inline Item::Item(int a, float f) { fn_802524CC(this, a, f); }
-inline void VecItem::push_back(const Item& it) { fn_802524F0(this, &it); }
 
 
 extern "C" {
@@ -46,7 +38,10 @@ static inline const Vec3* GetTargetPos(char* self) {
 }
 
 void fn_8019AD44(char* self, float dt) {
-    volatile char pad[20];
+    struct {
+        Item it;
+        volatile char pad[12];
+    } L;
 
     SetPosition__6CActorFRC7vector3(self, (const Vec3*)(*(char**)(self + 0x268) + 0x48));
     fn_8019A564(self, dt);
@@ -70,7 +65,9 @@ void fn_8019AD44(char* self, float dt) {
         if (diff < lbl_8027D51C)
             diff = -diff;
         if (diff < lbl_8027D520) {
-            ((VecItem*)(self + 0x2B0))->push_back(Item(0, lbl_8027D524));
+            void* lst = self + 0x2B0;
+            fn_802524CC(&L.it, 0, lbl_8027D524);
+            fn_802524F0(lst, &L.it);
         }
         *(float*)(self + 0x2E8) = lbl_8027D51C;
         *(float*)(self + 0x2EC) = d2;
@@ -90,14 +87,16 @@ void fn_8019AD44(char* self, float dt) {
     const Vec3* tp2 = GetTargetPos(self);
     char* owner2 = *(char**)(self + 0x268);
     Vec3* dir = (Vec3*)(self + 0x288);
-    float zero = lbl_8027D51C;
-    dir->x = tp2->x - *(float*)(owner2 + 0x48);
+    float dx2 = tp2->x - *(float*)(owner2 + 0x48);
     float dz2 = tp2->z - *(float*)(owner2 + 0x50);
+    float zero = lbl_8027D51C;
+    dir->x = dx2;
     dir->y = zero;
     dir->z = dz2;
 
+    const float* peps = &lbl_8027D528;
     float sq = dir->x * dir->x + zero + dz2 * dz2;
-    bool ok = (sq >= lbl_8027D528);
+    bool ok = (sq >= *peps);
     if (ok) {
         float inv = x_1oversqrt__Ff(sq);
         dir->x *= inv;
