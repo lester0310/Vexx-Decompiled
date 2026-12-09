@@ -11,6 +11,14 @@ struct Node24 {
     IntVec neighbors;
 };
 
+struct NodeVec {
+    int pad0;
+    Node24* begin;
+    Node24* end;
+    Node24* cap;
+    Node24& at(int n) { return *(begin + n); }
+};
+
 struct CActorTree {
     struct CIterator {
         void* m_node;
@@ -31,18 +39,45 @@ void fn_80252990(void* vec, const Node24* elem);
 void fn_0x802235C0(void* vec, int flag);
 void fn_802256C0(void* it);
 void fn_0x8022A3EC(void* vec, const int* val);
+}
 
+// Empty STL-style allocator; default-argument temporaries become the
+// purge_addressof byte slots at 32(r1)/33(r1).
+struct Alloc {
+    Alloc() {}
+};
+
+// Temporary node: constructed, pushed, then destroyed (vector<int> dtor).
+struct NodeT {
+    char* actor;
+    int other;
+    IntVec neighbors;
+    NodeT(char* a, int o, const Alloc& al = Alloc()) : actor(a), other(o) {
+        fn_0x80223C50(&neighbors, (void*)&al);
+    }
+    ~NodeT() { fn_0x802235C0(&neighbors, 2); }
+};
+
+static inline void initVec(void* v, const Alloc& al = Alloc()) {
+    fn_80252968(v, (void*)&al);
+}
+
+static inline void pushNode(void* v, const NodeT& n) {
+    fn_80252990(v, (const Node24*)&n);
+}
+
+extern "C" {
 void* fn_8019C3C8(char* self, char* level) {
-    Node24 node; // 8(r1), 24 B
-    char alloc1; // 32(r1)
-    char alloc2; // 33(r1)
     CActorTree::CIterator it; // 36(r1)
-    int j; // 40(r1)
-    
+    int j;                    // 40(r1)
+    // Frame spacer: an 8-byte local whose address escapes only after j's,
+    // so purge_addressof gives it 48(r1); flow then deletes the dead cycle.
+    long long spacer;
+    int acc = 0, acc2 = 0;
 
     *(char**)(self + 0) = level;
     char* vec = self + 4;
-    fn_80252968(vec, &alloc1);
+    initVec(vec);
 
     char* tree = *(char**)(level + 0xAC);
     void* root = 0;
@@ -50,36 +85,37 @@ void* fn_8019C3C8(char* self, char* level) {
         root = *(void**)tree;
     it.m_node = root;
 
+    // Keeps retail's callee-saved copy (mr r28,r31): the dead store makes
+    // vec's lifetime distinct from nodes.
+    char* nodes = vec;
+    vec = 0;
     while (it.HasMore()) {
         char* actor = (char*)it.m_node;
         int cmp = x_strcmp__FPCcT0(*(const char**)(actor + 0x74), lbl_802A7B38);
         if (cmp == 0) {
+            int idx = *(Node24**)(nodes + 8) - *(Node24**)(nodes + 4);
             *(void**)(actor + 0x270) = self;
-            int idx = *(Node24**)(vec + 8) - *(Node24**)(vec + 4);
             *(int*)(actor + 0x268) = idx;
-            node.actor = actor;
-            node.other = cmp;
-            fn_0x80223C50(&node.neighbors, &alloc2);
-            fn_80252990(vec, &node);
-            fn_0x802235C0(&node.neighbors, 2);
+            pushNode(nodes, NodeT(actor, 0));
         }
         fn_802256C0(&it);
     }
 
-    int count = *(Node24**)(vec + 8) - *(Node24**)(vec + 4);
+    int count = *(Node24**)(nodes + 8) - *(Node24**)(nodes + 4);
     for (int i = 0; i < count; i++) {
         for (j = 0; j < count; j++) {
             if (i != j) {
-                Node24* arr = *(Node24**)(vec + 4);
-                char* a = arr[i].actor;
-                char* b = arr[j].actor;
+                char* a = ((NodeVec*)nodes)->at(i).actor;
+                char* b = ((NodeVec*)nodes)->at(j).actor;
                 float dz = *(float*)(a + 0x50) - *(float*)(b + 0x50);
                 float dx = *(float*)(a + 0x48) - *(float*)(b + 0x48);
                 if (dx * dx + dz * dz <= lbl_8027D65C) {
-                    fn_0x8022A3EC(&arr[i].neighbors, &j);
+                    fn_0x8022A3EC(&((NodeVec*)nodes)->at(i).neighbors, &j);
                 }
             }
         }
+        acc = acc2 + ((char*)&spacer)[4];
+        acc2 = acc;
     }
 
     return self;
