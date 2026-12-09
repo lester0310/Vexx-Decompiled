@@ -15,22 +15,6 @@ void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
 void fn_801AB574(void* cam);
 
-static inline void* DynamicCastToCamera(char* actor) {
-    if (actor == 0)
-        return 0;
-    typedef const void* (*InfoFn)(void*);
-    char* vt = *(char**)(actor + 0x260);
-    const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
-    int ok = 0;
-    if (info == &m_dynamic_cast_info__13CJinxedCamera ||
-        (info != 0 &&
-         dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-             &m_dynamic_cast_info__13CJinxedCamera, *(const void* const*)info) != 0)) {
-        ok = 1;
-    }
-    return ok ? (void*)actor : 0;
-}
-
 void fn_80189BE4(char* self) {
     *(Vec3*)(self + 0x37E0) = lbl_8031E410;
     *(int*)(self + 0xFBC) = 0;
@@ -47,12 +31,27 @@ void fn_80189BE4(char* self) {
     if (*(int*)(self + 0xBDC) != 0) {
         *(int*)(self + 0xBDC) = 0;
         char* sp = self + 0x864;
+        char* sp2 = sp;
         if (*(int*)(sp + 8) == 0) {
             char* cam = (char*)Camera__6CLevelCFi(*(void**)(self + 0x58), 0);
-            link__t8safe_ptr1Z6CActorP6CActor(sp, DynamicCastToCamera(cam));
+            void* target;
+            if (cam != 0) {
+                char* vt2 = *(char**)(cam + 0x260);
+                typedef const void* (*InfoFn)(void*);
+                const void* info = ((InfoFn)*(void**)(vt2 + 0x0C))(cam + *(short*)(vt2 + 0x08));
+                const void* tt = &m_dynamic_cast_info__13CJinxedCamera;
+                int ok = (tt == info) ||
+                    (info != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(tt, *(const void* const*)info) != 0);
+                if (ok == 0) target = 0; else target = cam;
+            } else {
+                target = 0;
+            }
+            link__t8safe_ptr1Z6CActorP6CActor(sp, target);
+            sp = 0;
         }
-        fn_801AB574(__opP6CActor__Ct8safe_ptr1Z6CActor(sp));
+        fn_801AB574(__opP6CActor__Ct8safe_ptr1Z6CActor(sp2));
         *(int*)(self + 0xBDC) = 0;
+        sp = 0;
     }
 }
 }
