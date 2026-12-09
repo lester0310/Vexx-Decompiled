@@ -1,5 +1,5 @@
 extern "C" {
-extern float lbl_80281ECC; // non-const: 1 load into f0 for vel/oldMass, 1 reload into f31 for SetMassHelper
+extern const float lbl_80281ECC; // 0.0f; const so the SetMass read does not depend on the 0x58C store
 
 void fn_801CF960(void*);
 void AddPhysics__6CActorFv(void*);
@@ -27,18 +27,26 @@ void fn_801B3DD4(char* self) {
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
     float* vel = (float*)(*(char**)(self + 0x114) + 0x1C);
-    float zero = 0.0f;
-    vel[1] = zero;
+    float zero = lbl_80281ECC;
     vel[2] = zero;
+    vel[1] = zero;
     vel[0] = zero;
 
+    // Explicit else plus a shared two-set `tmp` keeps the then-arm two insns
+    // through both jump passes, so the if/else (barrier) survives cse1/cse2 and
+    // the join keeps its own reload of +0x114 and a fresh lis for the constant.
     char* phys = *(char**)(self + 0x114);
-    float oldMass = zero;
+    float tmp;
+    float om;
     if (phys != 0) {
-        oldMass = *(float*)(phys + 4);
+        tmp = *(float*)(phys + 4);
+        om = tmp;
+    } else {
+        om = zero;
     }
-    *(float*)(self + 0x58C) = oldMass;
+    *(float*)(self + 0x58C) = om;
 
-    SetMassHelper(self, 0.0f);
+    tmp = lbl_80281ECC;
+    SetMassHelper(self, tmp);
 }
 }
