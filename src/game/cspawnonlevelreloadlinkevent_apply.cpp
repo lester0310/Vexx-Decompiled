@@ -1,6 +1,3 @@
-// NONMATCHING: 416/408 instructions (-32 bytes)
-// BLOCKER: codegen
-// NOTES: cspawnonlevelreloadlinkevent_apply | FAIL size 416/408 | 0 | retail emits `mr r3,task; lwzu r9,4(r3)` for the 
 
 class CActor;
 
@@ -44,8 +41,8 @@ void CSpawnOnLevelReloadLinkEvent::Apply(CActor* a, CActor* b, CActor* target) c
     char* task = (char*)__ct__15CLevelEntryTaskFv(__nw__FUi(0x28));
 
     __as__Q25x_std6stringFRCQ25x_std6string(task + 4, (char*)this + 0x2c);
-    *(int*)(task + 0x8) = *(int*)((char*)this + 0x30);
-    *(int*)(task + 0xc) = *(int*)((char*)this + 0x34);
+    struct Pair { int a; int b; };
+    *(Pair*)(task + 0x8) = *(const Pair*)((char*)this + 0x30);
     *(int*)(task + 0x0) = *(int*)(level + 0x30);
 
     *(Vector3*)(task + 0x10) = *(Vector3*)(t + 0x48);
@@ -54,33 +51,38 @@ void CSpawnOnLevelReloadLinkEvent::Apply(CActor* a, CActor* b, CActor* target) c
     if (*(int*)(t + 0xf4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&angles, t + 0xf8);
     } else {
-        angles = *(Vector3*)(t + 0x108);
+        const int* s_ = (const int*)(t + 0x108); ((int*)&angles)[0] = s_[0]; ((int*)&angles)[1] = s_[1]; ((int*)&angles)[2] = s_[2];
     }
     *(Vector3*)(task + 0x1c) = angles;
 
     if (*(int*)(task + 0x8) == 0) {
+        void* id = task + 0x8;
         char* spec = *(char**)(t + 0x20c);
         int arg = 0;
         if (spec != 0) {
             arg = *(int*)(spec + 0x18);
         }
-        fn_8004699C(task + 0x8, arg);
+        fn_8004699C(id, arg);
     }
 
-    if (*(int*)(*(char**)(task + 4) - 8) == 0) {
-        char* other = *(char**)(t + 0x1fc);
-        if (other != 0) {
-            __as__Q25x_std6stringFRCQ25x_std6string(task + 4, other + 0x10);
+    {
+        char** str = (char**)(task + 4);
+        if (*(int*)(*str - 8) == 0) {
+            char* other = *(char**)(t + 0x1fc);
+            if (other != 0) {
+                __as__Q25x_std6stringFRCQ25x_std6string(str, other + 0x10);
+            }
         }
     }
 
-    if (*(int*)(*(char**)(task + 4) - 8) == 0) {
+    char* name = *(char**)(task + 4);
+    if (*(int*)(name - 8) == 0) {
         LogWarning__5CGameFPCce(game, lbl_80276910);
         if (task != 0) {
             fn_8015832C(task, 3);
         }
     } else {
-        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_80276944);
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_80276944, name);
         Add__15CLevelEntryTasksFP15CLevelEntryTask(fn_80156CCC(game), task);
     }
 }
