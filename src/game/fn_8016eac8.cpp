@@ -21,25 +21,39 @@ void fn_8016EAC8(char* self) {
     }
 
     int* pMode = *(int**)(self + 0x144);
+    int m = 0;
+    int* pUse = pMode;
     int isNull = (pMode == 0);
-
-    int m = ReadMode(pMode, isNull);
-    if (m == 57 || ReadMode(pMode, isNull) == 58 || ReadMode(pMode, isNull) == 59) {
+    if (!isNull)
+        m = *pUse;
+    if (m == 57 || ReadMode(pUse, isNull) == 58 || ReadMode(pUse, isNull) == 59) {
+        do {
+        } while (0);
+        int* pM = *(int**)(self + 0x144);
+        int* pT = pM;
         float thresh = lbl_8027A1A8;
-        int m2 = pMode != 0 ? *pMode : 0;
-        switch (m2) {
-        case 58:
-            thresh = *(float*)(self + 0x34C) + thresh;
-            break;
-        case 59:
-            thresh = *(float*)(self + 0x350);
-            break;
-        default:
-            thresh = *(float*)(self + 0x348) + thresh;
-            break;
-        }
+        int m2 = (pM != 0) ? *pM : 0;
+        if (m2 == 58)
+            goto mode58;
+        if (m2 <= 58)
+            goto mode57;
+        if (m2 == 59)
+            goto mode59;
+    mode57 : {
+        float t = *(float*)(self + 0x348) + thresh;
+        thresh = t;
+    }
+        goto modeDone;
+    mode58 : {
+        float t = *(float*)(self + 0x34C) + thresh;
+        thresh = t;
+    }
+        goto modeDone;
+    mode59:
+        thresh = *(float*)(self + 0x350);
+    modeDone:;
 
-        float time = (pMode != 0) ? *(float*)((char*)pMode + 16) : lbl_8027A1AC;
+        float time = (pT != 0) ? *(float*)((char*)pT + 16) : lbl_8027A1AC;
         if (time > thresh) {
             float zero = lbl_8027A1AC;
             int atRest = 0;
