@@ -14,18 +14,22 @@ void fn_8016E51C(char* self) {
     Vec3 v;
     volatile char pad[4];
     float zero = lbl_8027A194;
+    Vec3* p = &v;
     v.x = zero;
-    v.y = zero;
-    v.z = zero;
+    p->y = zero;
+    p->z = zero;
 
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
     *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = v;
 
     char* mode = *(char**)(self + 0x144);
-    float modeTime = (mode != 0) ? *(float*)(mode + 0x10) : zero;
+    float modeTime;
+    float tmp;
+    if (mode != 0) { tmp = *(float*)(mode + 0x10); modeTime = tmp; } else { modeTime = zero; }
     typedef void (*VFn)(void*, int);
-    if (modeTime > lbl_8027A198 && *(int*)(self + 0xBC0) != 0) {
+    tmp = modeTime;
+    if (tmp > lbl_8027A198 && *(int*)(self + 0xBC0) != 0) {
         char* vt = *(char**)(self + 0x260);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 30);
 
