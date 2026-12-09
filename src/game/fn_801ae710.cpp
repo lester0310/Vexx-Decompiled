@@ -41,6 +41,11 @@ void fn_801AE710(char* self, float dt) {
         *(float*)(self + 0x590) = zero;
         Vec3* pt = &loc.targetPos;
         const float* pneg5 = &lbl_80281360;
+        // Taking &5.0f here makes its high part a multi-block pseudo: sched1
+        // then sees no lis in the scale block, and local-alloc's
+        // update_equiv_regs re-inserts it just before the 5.0f load. That
+        // shortens y's quantity span so y wins f12 over z (retail f12/f11).
+        const float* pfive = &lbl_80281364;
         char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
         *pt = *(const Vec3*)(player + 0x48);
 
@@ -67,10 +72,10 @@ void fn_801AE710(char* self, float dt) {
             loc.delta.z *= inv;
         }
 
-        float five = lbl_80281364;
+        float five = *pfive;
         loc.delta.y *= five;
-        loc.delta.z *= five;
         loc.delta.x *= five;
+        loc.delta.z *= five;
 
         const Vec3* objPos2 = (const Vec3*)(*(char**)(self + 0x584) + 0x48);
         float myY = *(float*)(self + 0x4C);
