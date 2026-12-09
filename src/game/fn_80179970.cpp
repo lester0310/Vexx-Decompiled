@@ -1,40 +1,49 @@
+struct Vec3 {
+    float x;
+    float y;
+    float z;
+};
 
 extern "C" {
-extern const float lbl_8027A61C;
-
 float x_atan2__Fff(float x, float z);
 void SetRotations__6CActorFfff(void* self, float rx, float ry, float rz);
 void fn_8016A2E8(void* self, int a, void* b);
 void AddPhysics__6CActorFv(void* self);
 
-static inline void ZeroVec(char* p, int val) {
-    *(int*)(p + 4) = val;
-    *(int*)(p + 8) = val;
-    *(int*)(p + 0) = val;
-}
-
 void fn_80179970(char* self, const char* arg1, char* arg2) {
-    char* p30 = self;
-    const float* pConst = &lbl_8027A61C;
-    *(char**)(p30 + 2752) = arg2;
+    *(char**)(self + 2752) = arg2;
     float yaw = x_atan2__Fff(*(const float*)(arg1 + 36), *(const float*)(arg1 + 44));
-    float zero_val = *pConst;
-    SetRotations__6CActorFfff(p30, zero_val, yaw, zero_val);
-    fn_8016A2E8(p30, 0, p30 + 2368);
+    SetRotations__6CActorFfff(self, 0.0f, yaw, 0.0f);
+    fn_8016A2E8(self, 0, self + 2368);
 
-    char* other = *(char**)(p30 + 2752);
-    if (*(void**)(other + 276) == 0)
+    char* other = *(char**)(self + 2752);
+    if (*(void**)(other + 276) == 0) {
         AddPhysics__6CActorFv(other);
-    int zero_int = *(int*)pConst;
-    ZeroVec(*(char**)(other + 276) + 28, zero_int);
-    ZeroVec(other + 284, zero_int);
+    }
+    float zero = 0.0f;
+    char* p276 = *(char**)(other + 276);
+    Vec3* v1 = (Vec3*)(p276 + 28);
+    v1->z = zero;
+    v1->y = zero;
+    ((Vec3*)(p276 + 28))->x = zero;
 
-    if (*(void**)(p30 + 276) == 0)
-        AddPhysics__6CActorFv(p30);
-    ZeroVec(*(char**)(p30 + 276) + 28, zero_int);
+    char* other2 = *(char**)(self + 2752);
+    Vec3* v2 = (Vec3*)(other2 + 284);
+    v2->z = zero;
+    v2->y = zero;
+    ((Vec3*)(other2 + 284))->x = zero;
+
+    if (*(void**)(self + 276) == 0) {
+        AddPhysics__6CActorFv(self);
+    }
+    char* sp276 = *(char**)(self + 276);
+    Vec3* v3 = (Vec3*)(sp276 + 28);
+    v3->z = zero;
+    v3->y = zero;
+    ((Vec3*)(sp276 + 28))->x = zero;
 
     typedef void (*VFn)(void*, int);
-    char* vt = *(char**)(p30 + 608);
-    ((VFn)*(void**)(vt + 612))(p30 + *(short*)(vt + 608), 6);
+    char* vt = *(char**)(self + 608);
+    ((VFn)*(void**)(vt + 612))(self + *(short*)(vt + 608), 6);
 }
 }
