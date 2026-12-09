@@ -722,7 +722,7 @@ config.libs = [
         Object(NonMatching, "game/fn_80162088.cpp"),
         Object(NonMatching, "game/cvexxcountdownlinkevent_starttimer.cpp"),
         Object(NonMatching, "game/fn_801624f8.cpp"),
-        Object(NonMatching, "game/chudlinkevent_apply.cpp"),
+        Object(Matching, "game/chudlinkevent_apply.cpp"),
         Object(Matching, "game/cspawnonlevelreloadlinkevent_apply.cpp"),
         Object(NonMatching, "game/fn_80162cdc.cpp"),
         Object(Matching, "game/fn_80162f40.cpp"),

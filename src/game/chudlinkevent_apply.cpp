@@ -1,4 +1,3 @@
-
 extern "C" {
 extern char* _g_JinxedGame;
 extern char lbl_802A79F0;
@@ -18,29 +17,31 @@ void NarrateLink__5CGameFP6CActorPCce(void* game, void* actor, const char* msg, 
 void fn_8015A668(void* hud, int arg);
 void fn_8015A730(void* hud, int arg);
 void HideLetterBoxBars__8CGameHUD(void* hud);
-
+}
 
 static inline void* DynamicCastHud(char* actor) {
-    void* res = 0;
+    void* target;
     if (actor != 0) {
         typedef const void* (*InfoFn)(void*);
         char* vt = *(char**)(actor + 0x260);
         const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
-        const void* target = &lbl_802A79F0;
-        int ok = 0;
-        if (target == info) {
-            ok = 1;
-        } else if (info != 0) {
-            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(target, *(const void* const*)info) != 0)
-                ok = 1;
+        const void* tt = &lbl_802A79F0;
+        int ok = (tt == info) ||
+            (info != 0 &&
+             dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+                 tt, *(const void* const*)info) != 0);
+        if (ok == 0) {
+            target = 0;
+        } else {
+            target = actor;
         }
-        if (ok) res = actor;
+    } else {
+        target = 0;
     }
-    return res;
+    return target;
 }
 
-
-void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char* target) {
+extern "C" void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char* target) {
     (void)a1;
     (void)a2;
     char* level = *(char**)(target + 0x58);
@@ -50,9 +51,12 @@ void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char* target) {
     void* hud = DynamicCastHud((char*)found);
     char* game = _g_JinxedGame;
     if (hud == 0) {
-        hud = fn_801591F0(*(void**)(game + 0x1D4), level);
-        if (hud == 0)
-            return;
+        do {
+            hud = fn_801591F0(*(void**)(game + 0x1D4), level);
+            if (hud == 0) {
+                return;
+            }
+        } while (0);
     }
 
     char* actor = (char*)__opP6CActor__Ct8safe_ptr1Z6CActor(level + 0x3C0);
@@ -81,5 +85,4 @@ void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char* target) {
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_802768C8);
         fn_8015A730(hud, 0);
     }
-}
 }
