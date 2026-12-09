@@ -434,7 +434,7 @@ config.libs = [
             Object(Matching, "game/player_camera_check.cpp"),
             Object(NonMatching, "game/player_cliff_recovery.cpp"),
             Object(NonMatching, "game/player_ledge_grab.cpp"),
-            Object(NonMatching, "game/player_cliff_climb_up.cpp"),
+            Object(Matching, "game/player_cliff_climb_up.cpp"),
             Object(NonMatching, "game/player_cliff_drop.cpp"),
             Object(Matching, "game/player_cliff_turn.cpp"),
             Object(NonMatching, "game/player_cliff_jump.cpp"),
