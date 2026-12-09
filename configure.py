@@ -910,7 +910,7 @@ config.libs = [
         Object(Matching, "game/fn_8017a820.cpp"),
         Object(NonMatching, "game/fn_8017a918.cpp"),
         Object(NonMatching, "game/fn_8017ac60.cpp"),
-        Object(NonMatching, "game/fn_8017ad40.cpp"),
+        Object(Matching, "game/fn_8017ad40.cpp"),
         Object(NonMatching, "game/checkforgroundjustbelowfeet_13cplayerobjectfr10ccollision.cpp"),
         Object(NonMatching, "game/wallinfrontofplayer_13cplayerobjectcfrc10ccollision.cpp"),
         Object(NonMatching, "game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp"),

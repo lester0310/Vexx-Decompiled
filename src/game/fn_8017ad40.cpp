@@ -1,15 +1,23 @@
 struct Vec3 {
     float x, y, z;
     inline Vec3& operator-=(const Vec3& rhs) {
+        // Cache rhs.y/rhs.z before storing to this: removes the alias
+        // dependency so both loads issue before the x store (retail order).
+        float oy = rhs.y;
+        float oz = rhs.z;
         x -= rhs.x;
-        y -= rhs.y;
-        z -= rhs.z;
+        y -= oy;
+        z -= oz;
         return *this;
     }
     inline Vec3& operator+=(const Vec3& rhs) {
+        // Cache rhs.y/rhs.z before storing to this: removes the alias
+        // dependency so both loads issue before the x store (retail order).
+        float oy = rhs.y;
+        float oz = rhs.z;
         x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
+        y += oy;
+        z += oz;
         return *this;
     }
 };
@@ -40,7 +48,7 @@ void fn_8017AD40(char* self, const char* col) {
         pv->y = -pv->y;
         pv->z = -pv->z;
 
-        float len = x_sqrt__Ff(pv->y * pv->y + v.x * v.x + pv->z * pv->z);
+        float len = x_sqrt__Ff(pv->x * pv->x + pv->y * pv->y + pv->z * pv->z);
         if (len > zero) {
             len = targetLen / len;
         } else {
