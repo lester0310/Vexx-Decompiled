@@ -1,10 +1,6 @@
-// NONMATCHING: 232/236 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: `game/fn_801af0f4` | 58/59 (size 232/236) | Class 4 block placement: retail tests `q`, branches to an out-of-l
-
 extern "C" {
+struct Arr { float v[3]; };
 extern const float lbl_80281554;
-extern const float lbl_80281554_alt __asm__("lbl_80281554");
 
 float x_frand__Fff(float, float);
 void* Player__6CLevelCFi(void*, int);
@@ -12,19 +8,20 @@ void fn_801CF914(void*, void*);
 
 void fn_801AF0F4(char* self) {
     float value;
+    float tmp;
     if (*(float*)(self + 0x590) < lbl_80281554) {
         char* p = *(char**)(self + 0x588);
         char* q = *(char**)(p + 0x200);
-        value = q != 0 ? *(float*)(q + 4) : lbl_80281554;
+        if (q != 0) { tmp = *(float*)(q + 4); value = tmp; } else { value = lbl_80281554; }
 
         int index = (int)value;
-        index = (index - 1) % 3;
-        float* ranges = (float*)(self + 0x5CC);
-        float range = ranges[index];
+        index -= 1;
+        index %= 3;
+        float range = ((Arr*)(self + 0x5CC))->v[index];
         float r = x_frand__Fff(-range, range);
-        float* bases = (float*)(self + 0x5C0);
-        *(float*)(self + 0x590) = bases[index] + r;
-        *(float*)(self + 0x598) = lbl_80281554_alt;
+        *(float*)(self + 0x590) = ((Arr*)(self + 0x5C0))->v[index] + r;
+        tmp = lbl_80281554;
+        *(float*)(self + 0x598) = tmp;
 
         char* vtable = *(char**)(self + 0x260);
         short offset = *(short*)(vtable + 0x3A0);
