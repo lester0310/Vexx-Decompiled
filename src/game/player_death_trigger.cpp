@@ -1,5 +1,3 @@
-// NONMATCHING: 47/52 instructions; direction/radius register setup differs.
-
 extern "C" {
 extern const float lbl_8027C2B0;
 extern const float lbl_8027C2B4;
@@ -24,19 +22,25 @@ struct vector3 {
 };
 
 extern "C" bool fn_80188234(char* player, float f) {
+    const float* radius = &lbl_8027C2B0;
     float a = f;
     CCollision collision;
     CCollision* col = &collision;
     vector3 origin = *(vector3*)(player + 72);
+    vector3 direction;
+    const float* one = &lbl_8027C2B4;
 
     if (a < lbl_8027C2B8)
         a = -a;
 
-    vector3 direction(lbl_8027C2B8, lbl_8027C2B4 - a, lbl_8027C2B8);
+    vector3* pd = &direction;
+    direction.x = lbl_8027C2B8;
+    direction.y = *one - a;
+    pd->z = lbl_8027C2B8;
 
     void* level = *(void**)(player + 88);
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            level, col, player, 3, &origin, &direction, lbl_8027C2B0)
+            level, col, player, 3, &origin, pd, *radius)
         && col->blocking)
         return fn_80199054(player, col) == 0;
 
