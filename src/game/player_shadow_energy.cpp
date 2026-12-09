@@ -34,21 +34,26 @@ void fn_80188468(char* self) {
     } loc;
 
     float zero = lbl_8027C2C8;
+    // &1.1f taken here moves its lis out of the scale block for sched1;
+    // local-alloc re-inserts it, so x outranks y (x f0, y f13, z f0).
+    const float* pscale = &lbl_8027C2C4;
     Vec3* pv8 = &loc.v8;
     void* sub = self + 0xF68;
     pv8->x = zero;
     pv8->y = zero;
+    // The idx0 -> r5 copy (deleted by reload) keeps sub's live length at
+    // 20 so pv8 still outranks it in global-alloc (pv8 r31, sub r30).
+    int idx0 = *(int*)(self + 0xA64);
     pv8->z = zero;
 
-    if (fn_801EF5C4(sub, pv8, *(int*)(self + 0xA64)) != 0 &&
+    if (fn_801EF5C4(sub, pv8, idx0) != 0 &&
         fn_801EBBF4(sub, *(int*)(self + 0xA64)) != 0) {
-        int idx = *(int*)(self + 0xA64);
-        float scale = lbl_8027C2C4;
+        float scale = *pscale;
         loc.v8.x *= scale;
         pv8->y *= scale;
         pv8->z *= scale;
 
-        fn_801EBA34(&loc.v24, sub, idx);
+        fn_801EBA34(&loc.v24, sub, *(int*)(self + 0xA64));
         loc.v40 = *(const Vec3*)(self + 0x48);
         loc.v24.y = zero;
         loc.v40.y = zero;

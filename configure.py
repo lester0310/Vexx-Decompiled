@@ -398,7 +398,7 @@ config.libs = [
             Object(NonMatching, "game/player_respawn_point.cpp"),
             Object(NonMatching, "game/player_death_trigger.cpp"),
             Object(NonMatching, "game/player_death_sequence.cpp"),
-            Object(NonMatching, "game/player_shadow_energy.cpp"),
+            Object(Matching, "game/player_shadow_energy.cpp"),
             Object(NonMatching, "game/player_heart_absorb.cpp"),
             Object(Matching, "game/player_power_gauge.cpp"),
             Object(NonMatching, "game/player_suit_transform.cpp"),
