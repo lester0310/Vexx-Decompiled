@@ -1,6 +1,4 @@
-// NONMATCHING: 292/296 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: ## player_swim_surface (`fn_80177D00`)
+// MATCHING: 74/74 instructions (exact match)
 
 extern "C" {
 extern const float lbl_8027A550;
@@ -29,9 +27,10 @@ void fn_80177D00(void* player)
 
     char* phys = *reinterpret_cast<char**>(p + 0x114);
     float zero = lbl_8027A550;
+    WaterVector* pv = reinterpret_cast<WaterVector*>(phys + 0x1C);
+    pv->z = zero;
+    pv->y = zero;
     *reinterpret_cast<float*>(phys + 0x1C) = zero;
-    *reinterpret_cast<float*>(phys + 0x20) = zero;
-    *reinterpret_cast<float*>(phys + 0x24) = zero;
 
     *reinterpret_cast<float*>(p + 0x59C) = zero;
     *reinterpret_cast<float*>(p + 0xD5C) = zero;
@@ -58,10 +57,16 @@ void fn_80177D00(void* player)
     {
         *reinterpret_cast<WaterVector*>(p + 0xD60) =
             *reinterpret_cast<WaterVector*>(other + 0x48);
-        angles = *reinterpret_cast<WaterVector*>(other + 0x54C);
-        *reinterpret_cast<float*>(p + 0xD6C) = angles.x;
-        *reinterpret_cast<float*>(p + 0xD70) = angles.y;
-        *reinterpret_cast<float*>(p + 0xD74) = angles.z;
+        {
+            const int* s_ = reinterpret_cast<const int*>(other + 0x54C);
+            int a_ = s_[0];
+            int b_ = s_[1];
+            int c_ = s_[2];
+            *reinterpret_cast<int*>(&angles.x) = a_;
+            *reinterpret_cast<int*>(&angles.y) = b_;
+            *reinterpret_cast<int*>(&angles.z) = c_;
+        }
+        *reinterpret_cast<WaterVector*>(p + 0xD6C) = angles;
     }
 }
 }
