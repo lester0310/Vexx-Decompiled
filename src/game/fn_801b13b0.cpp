@@ -1,3 +1,6 @@
+namespace x_std { template <class T> const T& max(const T& a, const T& b); }
+
+struct VEntry { short delta; short pad; void* fn; };
 struct Timer16 {
     float base;
     float jitter;
@@ -11,19 +14,19 @@ extern const float lbl_802819D0; // 2.0944f
 extern const float lbl_802819D4; // 4.18879f
 
 float x_frand__Fff(float lo, float hi);
-const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float* a, const float* b);
 float fn_801D3288(void* sub);
 void fn_801B18CC(void* self);
 void fn_801CE574(void* self, void* arg1, int arg2, void* arg3);
 
-static inline void ResetTimer(Timer16* t) {
+static inline void ResetTimer(Timer16* t, float& tmp) {
     float j = t->jitter;
     float delta = x_frand__Fff(-j, j);
     t->duration = t->base + delta;
-    float zero = lbl_802819CC;
-    const float* m = max__H1Zf_5x_stdRCX01T1_RCX01(&t->duration, &zero);
+    const float* pk = &lbl_802819CC;
+    float zero = *pk;
+    tmp = zero;
+    t->duration = x_std::max(t->duration, tmp);
     t->elapsed = zero;
-    t->duration = *m;
 }
 
 static inline int AngleInRange(char* self, float zero) {
@@ -38,9 +41,21 @@ static inline int AngleInRange(char* self, float zero) {
 }
 
 void fn_801B13B0(char* self, void* arg1, int arg2, void* arg3) {
-    volatile char pad[4];
+    struct {
+        float t0;
+        float t1;
+        float pad;
+    } loc;
 
-    ResetTimer((Timer16*)(self + 0x614));
+    Timer16* t0 = (Timer16*)(self + 0x614);
+    float j0 = t0->jitter;
+    float d0 = x_frand__Fff(-j0, j0);
+    const float* pk = &lbl_802819CC;
+    t0->duration = t0->base + d0;
+    float zero = *pk;
+    loc.t0 = zero;
+    t0->duration = x_std::max(t0->duration, loc.t0);
+    t0->elapsed = zero;
 
     int* mode = *(int**)(self + 0x144);
     int isNull = (mode == 0);
@@ -49,22 +64,23 @@ void fn_801B13B0(char* self, void* arg1, int arg2, void* arg3) {
         curState = *mode;
 
     if (curState == 8) {
-        if (AngleInRange(self, lbl_802819CC) != 0) {
-            typedef void (*VFnI)(void*, int);
+        if (AngleInRange(self, zero) != 0) {
+            typedef int (*VFnI)(void*, int);
             char* vt = *(char**)(self + 0x260);
             ((VFnI)*(void**)(vt + 0x6CC))(self + *(short*)(vt + 0x6C8), *(int*)(self + 0x5D4));
         }
     } else {
         typedef int (*VFnCheck)(void*, int);
-        char* vt = *(char**)(self + 0x260);
+        VEntry* e = (VEntry*)(*(char**)(self + 0x260) + 0x6B0);
+        void* obj = self + e->delta;
         int stArg = 0;
         if (!isNull)
             stArg = *mode;
-        if (((VFnCheck)*(void**)(vt + 0x6B4))(self + *(short*)(vt + 0x6B0), stArg) == 0 && arg2 != 8) {
-            if (AngleInRange(self, lbl_802819CC) != 0) {
+        if (((VFnCheck)e->fn)(obj, stArg) == 0 && arg2 != 8) {
+            if (AngleInRange(self, zero) != 0) {
                 if (*(int*)(self + 0x628) != 0) {
                     if (curState == 22)
-                        ResetTimer((Timer16*)(self + 0x604));
+                        ResetTimer((Timer16*)(self + 0x604), loc.t1);
                     typedef int (*VFn0)(void*);
                     char* vt2 = *(char**)(self + 0x260);
                     if (((VFn0)*(void**)(vt2 + 0x6DC))(self + *(short*)(vt2 + 0x6D8)) == 0) {
