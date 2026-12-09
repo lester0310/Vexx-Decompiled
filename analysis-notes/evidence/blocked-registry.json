@@ -348,11 +348,11 @@
   },
   {
     "unit": "fn_801895c8",
-    "matched": 30,
+    "matched": 40,
     "total": 40,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Vector interpolation: compiler aggressively overlaps vector subtractions/additions into registers without temporary stack spills (38 vs 40 insns)"
+    "notes": "Vector interpolation: compiler aggressively overlaps vector subtractions/additions into registers without temporary stack spills (38 vs 40 insns) | MATCHED 2026-12-09 40/40, commit 65702d3 (near-match-batch2-promotions-2026-12-09.md)"
   },
   {
     "unit": "fn_8016673c",
