@@ -1,7 +1,14 @@
+// MATCHING: 53/53 instructions (212 B)
+// Actor-derived constructor (sibling of fn_8019bb04 / fn_8019ac68).
+// Lever: the two float constants are declared mutable (`extern float`), so
+// their loads keep a memory dependence on the preceding vtable store and are
+// scheduled after it, as in retail. The first constant is read once into a
+// local and reused across both calls (kept in f31); both values are read
+// before the vector stores so the second load is not held behind them.
 
 extern "C" {
-extern const float lbl_8027D530;
-extern const float lbl_8027D534;
+extern float lbl_8027D530;
+extern float lbl_8027D534;
 extern char lbl_802B4B80;
 extern char lbl_802B51C0;
 extern char lbl_802B5510;
@@ -22,30 +29,28 @@ struct FrameStorage {
 void *fn_8019AF9C(void *object) {
     FrameStorage frame;
     __ct__6CActorFv_800BA1C4(object);
-    char *vec = ((char *)object) + 0x274;
-    unsigned int *pVal = &frame.initialValue;
     *(void **)((char *)object + 0x260) = &lbl_802B5510;
     *(unsigned int *)((char *)object + 0x268) = 0;
     *(unsigned int *)((char *)object + 0x26C) = 0;
     *(unsigned int *)((char *)object + 0x270) = 0;
     frame.initialValue = 0;
-    fn_80252578(vec, 0, pVal, &frame.allocatorStorage);
+    fn_80252578((char *)object + 0x274, 0, &frame.initialValue, &frame.allocatorStorage);
 
     *(void **)((char *)object + 0x260) = &lbl_802B51C0;
+    float v = lbl_8027D530;
+    float w = lbl_8027D534;
     float *fvec = (float *)((char *)object + 0x288);
-    fvec[1] = lbl_8027D530;
-    fvec[0] = lbl_8027D530;
-    fvec[2] = lbl_8027D534;
-    *(float *)((char *)object + 0x2A0) = lbl_8027D530;
+    fvec[0] = v;
+    fvec[1] = v;
+    fvec[2] = w;
+    *(float *)((char *)object + 0x2A0) = v;
     fn_8023F044((char *)object + 0x2A4, 0);
-
     fn_802525C0((char *)object + 0x2B0, &frame.secondAllocatorStorage);
-
     *(unsigned int *)((char *)object + 0x2CC) = 0xFFFFFFFF;
-    *(float *)((char *)object + 0x2E8) = lbl_8027D530;
-    *(void **)((char *)object + 0x260) = &lbl_802B4B80;
     *(unsigned int *)((char *)object + 0x2D0) = 0xFFFFFFFF;
-    *(float *)((char *)object + 0x2EC) = lbl_8027D530;
+    *(void **)((char *)object + 0x260) = &lbl_802B4B80;
+    *(float *)((char *)object + 0x2E8) = v;
+    *(float *)((char *)object + 0x2EC) = v;
     return object;
 }
 }
