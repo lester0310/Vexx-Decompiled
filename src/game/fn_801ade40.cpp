@@ -1,24 +1,22 @@
 // Vexx (GJXP51) - fn_801ade40
 // Address: 0x801ADE40 - 0x801ADEB0 (size 0x70)
 // Symbol: fn_801ADE40
-// NONMATCHING: 26/28 instructions (112/112 bytes)
-// Levers that moved this from 19/28 to 26/28 (all plain C++98):
-//  - lbl_8028116C declared mutable (`extern float`): its load then has a
-//    memory dependence on the preceding stores, so it is scheduled after
-//    them and the second constant reuses f0, as in retail.
+// MATCHING: 28/28 instructions (112/112 bytes)
+// Levers (all plain C++98):
+//  - Vtable store through a struct field, 0x2d0 store as a plain scalar, and
+//    lbl_8028116C read directly as a mutable scalar. GCC 2.95 assumes a
+//    struct-field store through a varying address cannot alias a fixed-address
+//    scalar, so only the 0x2d0 store feeds the lbl_8028116C load. That gives
+//    the 0x2d0 store the longer critical path, and sched2 keeps retail's
+//    `stfs 0x2d0; addi r4; stw 0x260` instead of breaking the tie on
+//    dependence count (the vtable store has an extra call-clobber anti-dep).
+//  - `pw` takes the address of lbl_8028116C early; CSE reuses its high part,
+//    which keeps `lis r10` second, as in retail.
 //  - do { } while (0) scopes: their loop notes act as scheduling barriers in
-//    sched1 and sched2. They pin the retail order of the first two `lis`
-//    instructions, the vtable address and `li r0` (r11/r10/r9/r0 allocation
-//    as in retail).
-//  - `zero` local: keeps `li r0` at the inner barrier while the 0x2f4 store
-//    stays after the second constant load.
-//  - fn_802547A8 returns void*: no false r3 output dependence, so
-//    `addi r4` is scheduled ahead of `addi r3`.
-// RESIDUAL: sched2 issues `stw r9,0x260(r30)` one slot ahead of
-// `stfs f0,0x2d0(r30)` (retail: stfs, addi r4, stw). A third barrier at the
-// 0x2d0 store fixes that pair but delays `addi r4` behind the vtable store
-// (also 26/28). Statement and type permutations and decomp-permuter runs
-// did not find 28/28.
+//    sched1 and sched2 and pin the retail order of the first instructions
+//    and the r11/r10/r9/r0 allocation.
+//  - fn_802547A8 returns void*: no false r3 output dependence, so `addi r4`
+//    is scheduled ahead of `addi r3`.
 
 extern "C" {
 extern char lbl_802B9FD0;
@@ -27,6 +25,11 @@ extern float lbl_8028116C;
 void* fn_80116A0C(void* self);
 void* fn_802547A8(void* member, void* arg);
 void fn_801ADEB0(void* self);
+
+struct VtableSlot {
+    char pad[0x260];
+    void* vtable;
+};
 
 void* fn_801ADE40(char* self) {
     char alloc;
@@ -38,13 +41,14 @@ void* fn_801ADE40(char* self) {
         do {
             int zero = 0;
             *(float*)(self + 0x2d0) = v;
-            *(void**)(self + 0x260) = pv;
-            *(float*)(self + 0x2d4) = *pw;
+            ((VtableSlot*)self)->vtable = pv;
+            *(float*)(self + 0x2d4) = lbl_8028116C;
             *(int*)(self + 0x2f4) = zero;
             fn_802547A8(self + 0x2f8, &alloc);
             fn_801ADEB0(self);
         } while (0);
     } while (0);
+    (void)pw;
     return self;
 }
 }
