@@ -86,6 +86,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Local vector delta computation is 1 instruction short (34 vs 35 insns); CSE keeps `f0` live into argument register `f1` without reloading `8(r1)`, and Haifa hoists component loads across stores | `cse.c` memory equivalence tracking and Haifa scheduler true-dependence alias checks (`canon_true_dependence`) on frame-relative vs pointer accesses | Bind the stack local `delta` to a pointer local (`vector3* d = &delta; *d = *(vector3*)(other + 0x48);`) and perform in-place component updates through `d->...`. Storing through pointer `r9` prevents GCC from folding stack offsets into `virtual_stack_vars_rtx`, flushing `delta.x` from CSE's memory equivalence table upon storing `delta.z` and forcing retail's reload `lfs f1, 8(r1)`. It also creates an alias dependency that prevents Haifa from hoisting `lfs` above preceding stores. | [`fn_80196dec-match-2026-11-20.md`](fn_80196dec-match-2026-11-20.md) |
 | Stack-slot order inverted between byte and word variables (e.g. 4-byte `initialValue` placed at `r1+12` and 1-byte `allocator` placed at `r1+8` instead of retail's `8` and `12`), plus pre-call argument copy scheduling swap | GCC frame allocation packing 1-byte locals first, and false output dependency on `r3` when a callee is declared returning `void` | Bundle stack locals in an explicit `struct FrameStorage { unsigned int initialValue; char allocatorStorage; char secondAllocatorStorage; };` to freeze stack layout order, and declare the callee returning a scalar/pointer (`void* fn_8023F044(...)`) to break the spurious `r3` dependency. Verified 47/47 on `fn_8019bb04`. | [`fn_8019bb04-match-2026-11-21.md`](fn_8019bb04-match-2026-11-21.md) |
 | Owned split `.rodata` symbol spans more bytes than the literal pool the function uses, and unused tail arrays are eliminated | Constant-pool ownership / unused static data | Keep the literal (`0.0f`) for the retail branch shape, then declare the remaining floats as an `extern const` array **after** the function. External linkage forces emission; source order puts the pool at offset 0 and the tail after it. Verified on `fn_801955c8` (12-byte `lbl_8027CDA4` = `{0,0,1.0f}`); DOL SHA passes | [fn_801955c8 rodata ownership](fn-801955c8-rodata-ownership-2026-11-27.md) |
+| Jump-hoisted `li rN, 0` schedules ahead of `cmpwi` (`li r31, 0; cmpwi r11, 0` vs retail `cmpwi r11, 0; li r31, 0`) | `haifa-sched.c` hoisting dependency-free `li` above load-delayed `cmpwi` when `jump1` simplifies `if (...) x = mem; else x = 0;` | Defer the hoist until `jump2` (post-`sched2`): write `if (c) { tmp = mem; x = tmp; } else { x = 0; }` with a shared function-scope `tmp` reused later (e.g., at the trailing vtable load). Because `tmp`'s last UID is late, `cse` keeps the copy and pre-`combine` `jump` passes leave the `li 0` in its `else` block through `sched1` and `sched2`; `combine` merges the load and `jump2` inserts `li 0` right between `cmpwi` and `beq` (when `dest != base`). `CorrectWorldAndHeartCounters` matches 123/123 | [`correctworldandheartcounters-match-2026-12-09.md`](correctworldandheartcounters-match-2026-12-09.md) |
 
 ---
 
@@ -482,8 +483,13 @@ Consequences used above:
   otherwise hoist the `li 0`.
 - `combine` is the first pass *after* the last pre-reload jump pass; it is what
   legally merges the two-instruction diamond arms.
-- The post-reload `jump2` still contains the hoist code, but
-  `reload_completed` disables it.
+- The post-reload `jump2` still runs the `if (...) x = a; else x = b;` hoist
+  (`jump.c:507-620`, which is not gated on `!reload_completed` when
+  `!SMALL_REGISTER_CLASSES` and `dest != base`), so a diamond kept intact until
+  `combine` gets hoisted *after* `sched2` right between `cmpwi` and `beq`
+  (`correctworldandheartcounters`). When `dest == base` (`lwz r9, 8(r9)` in
+  `fn_80196f8c`), `reg_referenced_between_p` blocks `jump2` and the diamond
+  stays branchy.
 - `flow` computes `REG_LIVE_LENGTH`; `recompute_reg_usage` (before
   `local_alloc`) recomputes only `REG_N_SETS`/`REG_N_REFS`. Global allocation
   therefore sees **post-sched1 refs** but **pre-combine live lengths**. This

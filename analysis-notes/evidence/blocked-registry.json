@@ -8,14 +8,6 @@
     "notes": "text_iterator_cause | FAIL size 892/896 | 0 | global register rotation self/actor (retail r29/r30 vs ours r30/"
   },
   {
-    "unit": "player_target_search",
-    "matched": 372,
-    "total": 376,
-    "class": "bool-idiom",
-    "worktree": "vexx-w8-a",
-    "notes": "## player_target_search (`fn_801683AC`)"
-  },
-  {
     "unit": "player_cliff_climb_up",
     "matched": 300,
     "total": 304,
@@ -29,7 +21,8 @@
     "total": 300,
     "class": "register-matrix",
     "worktree": "vexx-w16-e",
-    "notes": "fn_801acf0c | \u2014 | 296/300 | `Vec3` source\u2192temp\u2192dest copy: retail re-reads two temp fields; ours keeps them in "
+    "notes": "fn_801acf0c | \u2014 | 296/300 | `Vec3` source\u2192temp\u2192dest copy: retail re-reads two temp fields; ours keeps them in  | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "player_swim_surface",
@@ -38,14 +31,6 @@
     "class": "register-matrix",
     "worktree": "vexx-w8-a",
     "notes": "## player_swim_surface (`fn_80177D00`)"
-  },
-  {
-    "unit": "fn_8016c84c",
-    "matched": 288,
-    "total": 292,
-    "class": "codegen",
-    "worktree": "vexx-w16-d",
-    "notes": "fn_8016c84c | FAIL size 288/292 | 0 | 3"
   },
   {
     "unit": "fn_801bc018",
@@ -94,22 +79,6 @@
     "class": "bool-idiom",
     "worktree": "vexx-w8-a",
     "notes": "## player_swim_input (`fn_80178A20`)"
-  },
-  {
-    "unit": "fn_801934fc",
-    "matched": 62,
-    "total": 62,
-    "class": "resolved",
-    "worktree": "vexx-w14-e",
-    "notes": "MATCHED 2026-12-08; ternary magnitude + reused magnitude = angle - delta restores fmr/fcmpu order and f0/f13. See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
-  },
-  {
-    "unit": "fn_801722f0",
-    "matched": 248,
-    "total": 252,
-    "class": "codegen",
-    "worktree": "vexx-w15-b",
-    "notes": "## fn_801722f0"
   },
   {
     "unit": "fn_80189790",
@@ -192,84 +161,12 @@
     "notes": "2026-11-23: corrected helper result to ==0 per retail subfic/adde; production 208 bytes, strict 47/52. Remaining direction/radius address setup. See other-five-promotions-2026-11-23.md."
   },
   {
-    "unit": "useunderwaterswimcam_13cjinxedcamerafi",
-    "matched": 208,
-    "total": 212,
-    "class": "codegen",
-    "worktree": "vexx-w13-f",
-    "notes": "### useunderwaterswimcam_13cjinxedcamerafi \u2014 52/53 (compiled 208 vs retail 212)"
-  },
-  {
     "unit": "cspawnonlevelreloadlinkevent_apply",
     "matched": 416,
     "total": 408,
     "class": "codegen",
     "worktree": "vexx-w2-e",
     "notes": "cspawnonlevelreloadlinkevent_apply | FAIL size 416/408 | 0 | retail emits `mr r3,task; lwzu r9,4(r3)` for the "
-  },
-  {
-    "unit": "fn_8015a830",
-    "matched": 196,
-    "total": 192,
-    "class": "frame-size",
-    "worktree": "vexx-w12-e",
-    "notes": "## fn_8015a830 \u2014 BLOCKED (closed class 3)"
-  },
-  {
-    "unit": "fn_801671cc",
-    "matched": 184,
-    "total": 188,
-    "class": "register-matrix",
-    "worktree": "vexx-w12-e",
-    "notes": "## fn_801671cc \u2014 BLOCKED (closed class 4)"
-  },
-  {
-    "unit": "fn_8019bb04",
-    "matched": 188,
-    "total": 188,
-    "class": "resolved",
-    "worktree": "vexx-w4-b",
-    "notes": "MATCHED 2026-11-21 \u2014 FrameStorage and void* fn_8023F044 (47/47 insns, 188 B)"
-  },
-  {
-    "unit": "fn_80194dd8",
-    "matched": 180,
-    "total": 184,
-    "class": "register-matrix",
-    "worktree": "vexx-w12-c",
-    "notes": "fn_80194dd8 | 0/46 | 184 | BLOCKED | class 4 register matrix: first diff `lwz r9,0x114` vs `lwz r10,0x114`, th"
-  },
-  {
-    "unit": "fn_801ac4d0",
-    "matched": 172,
-    "total": 176,
-    "class": "frame-size",
-    "worktree": "vexx-w13-a",
-    "notes": "## fn_801ac4d0 \u2014 BLOCKED (class 3)"
-  },
-  {
-    "unit": "cskycolorsphere_setup",
-    "matched": 164,
-    "total": 168,
-    "class": "codegen",
-    "worktree": "vexx-w11-d",
-    "notes": "### cskycolorsphere_setup \u2014 41/42 (size 164/168) \u2014 symbol name"
-  },
-  {
-    "unit": "fn_801956ec",
-    "matched": 164,
-    "total": 160,
-    "class": "frame-size",
-    "worktree": "vexx-w11-c",
-    "notes": "### fn_801956ec \u2014 0/40 (best 39/40, size 156/160; array form 164/160)"
-  },
-  {
-    "unit": "fn_8017a784",
-    "matched": 160,
-    "total": 156,
-    "class": "bool-idiom",
-    "worktree": "vexx-w11-b",
-    "notes": "### fn_8017a784 \u2014 size 160/156"
   },
   {
     "unit": "player_angle_smoothing",
@@ -288,62 +185,6 @@
     "notes": "`fn_80193624` | 36 | 140/144 bytes: target has one extra `mr r10,r3` (self kept in volatile reg) and a differe"
   },
   {
-    "unit": "fn_801a9e70",
-    "matched": 136,
-    "total": 140,
-    "class": "frame-size",
-    "worktree": "vexx-w10-c",
-    "notes": "fn_801a9e70 | 35 | BLOCKED \u2014 same cluster as 9de4 (class 3)"
-  },
-  {
-    "unit": "fn_801a9efc",
-    "matched": 136,
-    "total": 140,
-    "class": "frame-size",
-    "worktree": "vexx-w10-c",
-    "notes": "fn_801a9efc | 35 | BLOCKED \u2014 same cluster as 9de4 (class 3)"
-  },
-  {
-    "unit": "fn_801aa060",
-    "matched": 136,
-    "total": 140,
-    "class": "frame-size",
-    "worktree": "vexx-w10-c",
-    "notes": "fn_801aa060 | 35 | BLOCKED \u2014 same cluster as 9de4 (class 3)"
-  },
-  {
-    "unit": "fn_801aa0ec",
-    "matched": 136,
-    "total": 140,
-    "class": "frame-size",
-    "worktree": "vexx-w10-c",
-    "notes": "fn_801aa0ec | 35 | BLOCKED \u2014 same cluster as 9de4 (class 3)"
-  },
-  {
-    "unit": "fn_801b3d4c",
-    "matched": 132,
-    "total": 136,
-    "class": "register-matrix",
-    "worktree": "vexx-w9-e",
-    "notes": "fn_801b3d4c | FAIL size 132/136 bytes (33/34 insns) | class 4 / 3 \u2014 `f13` vs callee-saved `f31`, frame 32 vs 4"
-  },
-  {
-    "unit": "fn_80198f18",
-    "matched": 128,
-    "total": 132,
-    "class": "codegen",
-    "worktree": "vexx-w9-a",
-    "notes": "- `src/game/fn_80198f18.cpp`"
-  },
-  {
-    "unit": "fn_801b42ac",
-    "matched": 25,
-    "total": 29,
-    "class": "codegen",
-    "worktree": "vexx-w7-a",
-    "notes": "25/29 instructions matched (112/116 B). Frame 0x30, f31 saved/restored, post-call stores matched. Only Haifa sched1 lfs f31 position (0x34 vs 0x44) remains."
-  },
-  {
     "unit": "fn_8015c578",
     "matched": 73,
     "total": 76,
@@ -358,14 +199,6 @@
     "class": "frame-size",
     "worktree": "r17a-1",
     "notes": "frame 64 vs 56, same saved set; mfcr/rlwinm bool idiom"
-  },
-  {
-    "unit": "fn_8016f20c",
-    "matched": 78,
-    "total": 77,
-    "class": "frame-size",
-    "worktree": "r17a-1",
-    "notes": "frame 48 vs 40, same saved set"
   },
   {
     "unit": "fn_80170598",
@@ -389,7 +222,8 @@
     "total": 77,
     "class": "register-matrix",
     "worktree": "r17a-2",
-    "notes": "extra address base; retail loads 264(r31) direct"
+    "notes": "extra address base; retail loads 264(r31) direct | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "fn_8017dfc0",
@@ -406,14 +240,6 @@
     "class": "register-matrix",
     "worktree": "r17a-3",
     "notes": "switch tree loses retail cmpw+cmplw pairs"
-  },
-  {
-    "unit": "fn_80189048",
-    "matched": 81,
-    "total": 82,
-    "class": "frame-size",
-    "worktree": "r17a-5",
-    "notes": "stmw r30/64 vs stw r31/48; cror so,eq,lt bool idiom"
   },
   {
     "unit": "fn_8019a564",
@@ -440,14 +266,6 @@
     "notes": "frame 0x38 vs 0x30; bdnz schedules forward"
   },
   {
-    "unit": "player_carry_throw_angle",
-    "matched": 78,
-    "total": 79,
-    "class": "frame-size",
-    "worktree": "r17a-3",
-    "notes": "frame 0xa0 vs 0xa8; store order"
-  },
-  {
     "unit": "text_iterator_advance",
     "matched": 41,
     "total": 78,
@@ -470,14 +288,6 @@
     "class": "register-matrix",
     "worktree": "r17a-4",
     "notes": "register matrix + merged bool mask (andi. 1 / andi. 256)"
-  },
-  {
-    "unit": "fn_80177690",
-    "matched": 79,
-    "total": 80,
-    "class": "register-matrix",
-    "worktree": "r17a-4",
-    "notes": "block placement; branch offsets +0x80/+0x74/+0xb8"
   },
   {
     "unit": "fn_801ade40",
@@ -520,76 +330,13 @@
     "notes": "Cluster sibling of fn_8015ce34 with alternating execution unit issue tie | MATCHED 2026-12-08 32/32, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
-    "unit": "fn_801a6930",
-    "matched": 30,
-    "total": 35,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Two simultaneous live float temporaries across UpdateEffectiveTime call blocks tie priority math; inverted f30/f31 allocation"
-  },
-  {
-    "unit": "fn_80198ccc",
-    "matched": 32,
-    "total": 35,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Haifa store-scheduling priority tie between stw 0xfbc and lwz 0xa4; inverted load/store schedule"
-  },
-  {
-    "unit": "fn_801958e8",
-    "matched": 34,
-    "total": 36,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Comparison register assignment r4 vs r0 on res != 0 check; companion to fn_80193748"
-  },
-  {
-    "unit": "fn_801b36a0",
-    "matched": 31,
-    "total": 33,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Volatile FPR f1 cross-call comparison preserved across fn_801D3288 call"
-  },
-  {
-    "unit": "fn_80196a84",
-    "matched": 31,
-    "total": 35,
-    "class": "register-allocation",
-    "worktree": "main",
-    "notes": "Retry 2026-11-23: materialized inner OR flag and preserved pointer copy restore 140-byte size. Strict 31/35; r10/r11 allocation differs in four instruction positions. Report 99.42857%. See retry-six-2026-11-23.md."
-  },
-  {
-    "unit": "fn_801b0078",
-    "matched": 32,
-    "total": 36,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Factory/constructor helper initializing object fields; sched1 store priority tie on independent memory slots"
-  },
-  {
-    "unit": "fn_80195978",
-    "matched": 29,
-    "total": 38,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Materializes fcmpu cr7 equality bit using mfcr r0 / extrwi r0, r0, 1, 30 for testing two float fields against lbl_8027CDC4"
-  },
-  {
-    "unit": "fn_801955c8",
-    "matched": 28,
-    "total": 39,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail emits fcmpu; cror un, eq, lt; bso for negated floating-point guard branch"
-  },
-  {
     "unit": "fn_8019863c",
     "matched": 30,
     "total": 39,
     "class": "register-matrix",
     "worktree": "main",
-    "notes": "Retail copies newPos = *pos using GPRs before subtracting into f0; local-alloc register tie r11/r9 vs r9/r11"
+    "notes": "Retail copies newPos = *pos using GPRs before subtracting into f0; local-alloc register tie r11/r9 vs r9/r11 | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "fn_801895c8",
@@ -600,180 +347,12 @@
     "notes": "Vector interpolation: compiler aggressively overlaps vector subtractions/additions into registers without temporary stack spills (38 vs 40 insns)"
   },
   {
-    "unit": "fn_80197cd8",
-    "matched": 35,
-    "total": 40,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Flag-dependent dispatch: sched1 orders virtual call argument setup and vtable load differently across branches"
-  },
-  {
-    "unit": "fn_801975e8",
-    "matched": 40,
-    "total": 46,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "cror un, eq, gt / bns float comparison materialization class with conditional fmr and frame 0x20 vs 0x18"
-  },
-  {
-    "unit": "fn_8019912c",
-    "matched": 40,
-    "total": 46,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Irreducible store-scheduling tie in 6 consecutive stfs zero-vector writes and 0x58 int flag store around fn_801EF504 (same as #62 fn_80189668)"
-  },
-  {
-    "unit": "fn_801afd88",
-    "matched": 38,
-    "total": 46,
-    "class": "frame-size",
-    "worktree": "main",
-    "notes": "Retail frame 0x28 with 4 saved GPRs and 1 FPR; compiler pad arrays skip 0x28 due to alignment"
-  },
-  {
-    "unit": "fn_801b043c",
-    "matched": 45,
-    "total": 46,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "cror un, eq, lt / bns bool idiom for float comparison"
-  },
-  {
-    "unit": "fn_8016b604",
-    "matched": 47,
-    "total": 47,
-    "class": "resolved",
-    "worktree": "main",
-    "notes": "MATCHED 2026-12-07; shared branch result restores f13 intermediate. See top-two-promotions-2026-12-07.md"
-  },
-  {
-    "unit": "fn_801b02d0",
-    "matched": 45,
-    "total": 47,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "cror un, eq, lt / bns bool idiom for float comparison"
-  },
-  {
-    "unit": "fn_801b50fc",
-    "matched": 42,
-    "total": 47,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Random spread & std::max application: stack frame sizing and f31 store scheduling differ"
-  },
-  {
-    "unit": "fn_801b5b40",
-    "matched": 44,
-    "total": 48,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Level player target & physics: retail keeps zero in f31 across call boundaries; compiler reloads from .rodata"
-  },
-  {
-    "unit": "player_swim_stroke",
-    "matched": 47,
-    "total": 48,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail subfic/adde bool null check idiom produces condition code in cr7; compiler emits 1 extra instruction (li r3, 0)"
-  },
-  {
-    "unit": "collision_part_test",
-    "matched": 35,
-    "total": 41,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata bias without section ownership (lbl_8026E21C/20)"
-  },
-  {
     "unit": "fn_8016673c",
     "matched": 35,
     "total": 41,
     "class": "named-constant-pool",
     "worktree": "main",
     "notes": "External .rodata bias without section ownership (lbl_80276FD0/4/8/C)"
-  },
-  {
-    "unit": "player_actor_query",
-    "matched": 36,
-    "total": 42,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Loop iterator traversal register choice r30 vs r31 with stmw/lmw stack slot ordering tie"
-  },
-  {
-    "unit": "player_attack_knockback",
-    "matched": 39,
-    "total": 42,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail subfic/adde booleanized null-check idiom with mr r11, r9 register copy"
-  },
-  {
-    "unit": "astani_text_ctor",
-    "matched": 33,
-    "total": 43,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "_g_JinxedGame vs m_EmptyData constant materialization order and mr r3, r30 vs stfs tie"
-  },
-  {
-    "unit": "fn_801980c4",
-    "matched": 34,
-    "total": 43,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Vector assignment load/store scheduling tie against scalar stfs in prologue"
-  },
-  {
-    "unit": "fn_801b47ac",
-    "matched": 35,
-    "total": 41,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata pool references without section ownership"
-  },
-  {
-    "unit": "fn_801aa2d8",
-    "matched": 36,
-    "total": 42,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata pool references without section ownership"
-  },
-  {
-    "unit": "fn_801b5c88",
-    "matched": 36,
-    "total": 42,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata pool references without section ownership"
-  },
-  {
-    "unit": "fn_80198744",
-    "matched": 36,
-    "total": 43,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata pool references without section ownership"
-  },
-  {
-    "unit": "fn_80198d58",
-    "matched": 36,
-    "total": 43,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata pool references without section ownership"
-  },
-  {
-    "unit": "fn_8017d990",
-    "matched": 57,
-    "total": 57,
-    "class": "resolved",
-    "worktree": "main",
-    "notes": "MATCHED 2026-12-08; post-call pointer-copy invalidation sandwich restores mr r11,r9 and lwz r10,0(r11). See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
   },
   {
     "unit": "player_combo_counter",
@@ -808,100 +387,13 @@
     "notes": "Reverified 2026-11-23: 56/58, two instruction positions swapped at 0x3c/0x40 (retail li r4,6; mr r5,r31). 81 focused candidates in five-focus-2026-11-23 did not resolve it; no proof of irreducibility. Production remains unchanged and NonMatching. See five-selected-promotions-2026-11-23.md. | MATCHED 2026-12-08 58/58, commit ac4cb10 (near-match-queue-promotions-2026-12-08.md)"
   },
   {
-    "unit": "fn_801b4b38",
-    "matched": 56,
-    "total": 58,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Tail store scheduling tie: stfs f0, 0x454 vs 0x450 adjacent stores tie"
-  },
-  {
-    "unit": "fn_8019845c",
-    "matched": 51,
-    "total": 60,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Piecewise interpolation block with f0 vs f12 and lis constant high-half relocation generation"
-  },
-  {
     "unit": "fn_801b630c",
     "matched": 53,
     "total": 60,
     "class": "codegen",
     "worktree": "main",
-    "notes": "Block placement / bool short-circuit branch inversion on fallback check drops target b instruction"
-  },
-  {
-    "unit": "fn_801b5050",
-    "matched": 43,
-    "total": 43,
-    "class": "resolved",
-    "worktree": "main",
-    "notes": "MATCHED 2026-12-07; defined pointer guard, shared float temporary, volatile scalar frame local. See fn_801b5050-promotion-2026-12-07.md"
-  },
-  {
-    "unit": "player_pound_impact",
-    "matched": 41,
-    "total": 44,
-    "class": "codegen",
-    "worktree": "main",
-    "notes": "Condition tree lowering: cmpwi 2 / beq / bgt / cmpwi 1 / bne with chained fmr f3, f2"
-  },
-  {
-    "unit": "fn_80194884",
-    "matched": 38,
-    "total": 45,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External named constant pool reference without section ownership (lbl_8027CD54)"
-  },
-  {
-    "unit": "fn_80194b78",
-    "matched": 38,
-    "total": 45,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External named constant pool references without section ownership (lbl_8027CD74/8/C)"
-  },
-  {
-    "unit": "fn_80195514",
-    "matched": 38,
-    "total": 45,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External named constant pool reference without section ownership (lbl_8027CDA0)"
-  },
-  {
-    "unit": "player_attack_air",
-    "matched": 39,
-    "total": 45,
-    "class": "codegen",
-    "worktree": "main",
-    "notes": "Float diamond collapse + external named constant pool reference lbl_8027BF18"
-  },
-  {
-    "unit": "player_water_dampening",
-    "matched": 40,
-    "total": 45,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "subfic/adde redundant mr after booleanized null test"
-  },
-  {
-    "unit": "slidesonsurface_13cplayerobjectcfrc10ccollision",
-    "matched": 40,
-    "total": 45,
-    "class": "codegen",
-    "worktree": "main",
-    "notes": "cror guard + block placement tie"
-  },
-  {
-    "unit": "fn_8019331c",
-    "matched": 51,
-    "total": 53,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Irreducible sched1 tie between r3 and r5 in x_strncpy call argument setup"
+    "notes": "Block placement / bool short-circuit branch inversion on fallback check drops target b instruction | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "fn_801a330c",
@@ -920,20 +412,13 @@
     "notes": "Open f30/f31 FPR allocation swap class (same as fn_801A7A48)"
   },
   {
-    "unit": "fn_801976a0",
-    "matched": 47,
-    "total": 52,
-    "class": "frame-size",
-    "worktree": "main",
-    "notes": "Stack slot allocation ordering with fn_801357B8 intpart parameter"
-  },
-  {
     "unit": "fn_801715cc",
     "matched": 50,
     "total": 54,
     "class": "store-scheduling",
     "worktree": "main",
-    "notes": "Store scheduling of zero-vector components and stack frame"
+    "notes": "Store scheduling of zero-vector components and stack frame | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor",
@@ -941,7 +426,8 @@
     "total": 55,
     "class": "register-matrix",
     "worktree": "main",
-    "notes": "Register allocation on conditional text selection and color argument pointer"
+    "notes": "Register allocation on conditional text selection and color argument pointer | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "fn_8017ac60",
@@ -950,54 +436,6 @@
     "class": "store-scheduling",
     "worktree": "main",
     "notes": "Store scheduling order on vector component subtraction"
-  },
-  {
-    "unit": "player_swim_turn",
-    "matched": 44,
-    "total": 48,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail subfic/adde boolean null test with surviving redundant pointer copy (subfic r10, r11, 0 / adde r0, r10, r11 / cmpwi cr7, r0, 0 / mr r9, r11)"
-  },
-  {
-    "unit": "player_water_impact",
-    "matched": 44,
-    "total": 48,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail subfic/adde boolean null test with surviving redundant pointer copy"
-  },
-  {
-    "unit": "bosses_cmonsteryabu",
-    "matched": 45,
-    "total": 49,
-    "class": "named-constant-pool",
-    "worktree": "main",
-    "notes": "External .rodata bias without section ownership (lbl_802829BC 0.0f)"
-  },
-  {
-    "unit": "fn_8019508c",
-    "matched": 49,
-    "total": 50,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Callee-saved pointer allocation choice: target allocates r30 to &direction across BuildAngles, pure C++ caches &angles in r30"
-  },
-  {
-    "unit": "astani_font_metrics",
-    "matched": 46,
-    "total": 50,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Haifa scheduling of bit extraction and byte stores in 4-byte endian swap sequence"
-  },
-  {
-    "unit": "fn_8019499c",
-    "matched": 48,
-    "total": 50,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Wave 13-B blocker: store order and block placement tie"
   },
   {
     "unit": "fn_801b2574",
@@ -1016,14 +454,6 @@
     "notes": "Wave 13-C blocker: zero-vector store order y, z, x + constant held in f31"
   },
   {
-    "unit": "fn_801ac39c",
-    "matched": 42,
-    "total": 51,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Wave 13-C blocker: safe_ptr address register swap r28 vs r29"
-  },
-  {
     "unit": "fn_801b263c",
     "matched": 51,
     "total": 51,
@@ -1038,14 +468,6 @@
     "class": "frame-size",
     "worktree": "main",
     "notes": "Frame size 176 vs 160 plus retail subfic/adde bool idiom and mr. record instruction"
-  },
-  {
-    "unit": "fn_801b7e9c",
-    "matched": 65,
-    "total": 73,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail subfic/adde boolean null-check into CR7 across enum cases 23 and 13 plus mfcr/rlwinm"
   },
   {
     "unit": "fn_801ab980",
@@ -1088,20 +510,13 @@
     "notes": "f28-f31 FPR allocation swap / priority tie across 5 sequential UpdateEffectiveTime calls"
   },
   {
-    "unit": "fn_801ba418",
-    "matched": 68,
-    "total": 75,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Store scheduling and constant reload ordering tie on p1664 float comparison and helper call"
-  },
-  {
     "unit": "player_claw_damage",
     "matched": 62,
     "total": 66,
     "class": "bool-idiom",
     "worktree": "main",
-    "notes": "Retail subfic/adde into CR7 (subfic r10, r9, 0; adde r0, r10, r9; cmpwi cr7, r0, 0) with r10/r8 allocation tie on dual-branch pointer test"
+    "notes": "Retail subfic/adde into CR7 (subfic r10, r9, 0; adde r0, r10, r9; cmpwi cr7, r0, 0) with r10/r8 allocation tie on dual-branch pointer test | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "fn_80167288",
@@ -1110,22 +525,6 @@
     "class": "register-matrix",
     "worktree": "main",
     "notes": "Loop iterator offset scheduling tie on 40-byte element struct (v12, v24)"
-  },
-  {
-    "unit": "fn_801ae1b0",
-    "matched": 64,
-    "total": 68,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Dual booleanized pointer diamond requiring specific register preservation (r11/r0) across conditional branch"
-  },
-  {
-    "unit": "fn_801ba304",
-    "matched": 58,
-    "total": 69,
-    "class": "store-scheduling",
-    "worktree": "main",
-    "notes": "Static initialization guard store ordering (lbl_8031EB14 and lbl_8031EB10) and distance threshold comparison order"
   },
   {
     "unit": "fn_8015efa4",
@@ -1141,7 +540,8 @@
     "total": 72,
     "class": "store-scheduling",
     "worktree": "main",
-    "notes": "Haifa store sorting tie between physics velocity zeros (+28, +32, +36) and angles 3-word copy"
+    "notes": "Haifa store sorting tie between physics velocity zeros (+28, +32, +36) and angles 3-word copy | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "player_attack_recovery",
@@ -1150,14 +550,6 @@
     "class": "bool-idiom",
     "worktree": "main",
     "notes": "Closed Class 6 compiler idiom (subfic/adde into cr7 booleanized pointer check)"
-  },
-  {
-    "unit": "fn_801b2fcc",
-    "matched": 50,
-    "total": 62,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "mfcr r0 / extrwi r0, r0, 1, 26 condition bit extraction idiom"
   },
   {
     "unit": "fn_80167510",
@@ -1173,7 +565,8 @@
     "total": 64,
     "class": "codegen",
     "worktree": "main",
-    "notes": "Full portal validation loop, angle calculation, and game call sequence"
+    "notes": "Full portal validation loop, angle calculation, and game call sequence | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "cvexxcountdownlinkevent_starttimer",
@@ -1200,14 +593,6 @@
     "notes": "Register allocation order for vector end/begin indexing (r30 vs r28) and reload scheduling of vector head"
   },
   {
-    "unit": "fn_801667e0",
-    "matched": 88,
-    "total": 88,
-    "class": "resolved",
-    "worktree": "main",
-    "notes": "MATCHED 2026-12-07; literal 0.0f zero constant plus owned 4-byte .rodata split flips f12/f13 allocation. See fn_801667e0-promotion-2026-12-07.md"
-  },
-  {
     "unit": "fn_80170358",
     "matched": 83,
     "total": 87,
@@ -1216,20 +601,13 @@
     "notes": "Callee-saved register tie: retail preserves self in r30, while ProDG assigns r31 across function body"
   },
   {
-    "unit": "fn_80172190",
-    "matched": 82,
-    "total": 88,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "FPR allocation priority tie between f30 and f31 across intermediate helper calls"
-  },
-  {
     "unit": "fn_8017722c",
     "matched": 82,
     "total": 88,
     "class": "frame-size",
     "worktree": "main",
-    "notes": "Local vector stack layout: 0x48 frame allocation vs local placement at 0x8 vs 0x18"
+    "notes": "Local vector stack layout: 0x48 frame allocation vs local placement at 0x8 vs 0x18 | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "working_tree_match": true
   },
   {
     "unit": "player_swim_dive",
@@ -1248,63 +626,12 @@
     "notes": "Prologue constant address lbl_8031E410 allocated into r10 instead of r8 (companion to fn_80198a50)"
   },
   {
-    "unit": "fn_801710f0",
-    "matched": 75,
-    "total": 87,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "Strict register tie between f30 and f31 during intermediate clamping"
-  },
-  {
     "unit": "fn_8019e5bc",
     "matched": 76,
     "total": 85,
     "class": "bool-idiom",
     "worktree": "main",
     "notes": "Alternate branch fold for short-circuit compound conditions compared to retail fcmpu / cror / bns"
-  },
-  {
-    "unit": "view_math_suite",
-    "matched": 3804,
-    "total": 11236,
-    "class": "mixed",
-    "worktree": "Vexx-Decomp",
-    "status": "nonmatching-partial-composite",
-    "matched_measure": "strict exact function bytes",
-    "exact_functions": 8,
-    "total_functions": 15,
-    "objdiff_similarity": 97.43539,
-    "objdiff_matched_functions": 9,
-    "notes": "Eight stock-exact functions integrated; Projection has equivalent local-bias relocations, sphere functions retain FPR differences; Pivot/Planes/OrientedBBox/HorizLookAt retain frame and instruction-shape gaps. No whole-unit promotion. See view-math-suite-checkpoint-2026-11-23.md."
-  },
-  {
-    "unit": "fn_801b1ed8",
-    "matched": 90,
-    "total": 90,
-    "class": "resolved",
-    "notes": "MATCHED 2026-12-07; separate dispatch offset and ignored int return prevent tail merging. See top-two-promotions-2026-12-07.md"
-  },
-  {
-    "unit": "fn_80171858",
-    "matched": 98,
-    "total": 98,
-    "class": "resolved",
-    "notes": "MATCHED 2026-12-07; temporary scope, helper frame padding, shared absDelta. See fn_80171858-promotion-2026-12-07.md"
-  },
-  {
-    "unit": "fn_801abaa0",
-    "matched": 92,
-    "total": 92,
-    "class": "resolved",
-    "notes": "MATCHED 2026-12-08; scalarized else copy + static inline BuildAngles wrapper avoid GCSE r27 hoisting while keeping SetRotations in r27. See fn_801934fc-fn_801abaa0-fn_8017d990-promotions-2026-12-08.md"
-  },
-  {
-    "unit": "correctworldandheartcounters",
-    "matched": 121,
-    "total": 123,
-    "class": "register-matrix",
-    "worktree": "main",
-    "notes": "PairVec::operator[] and sym_fixups.json resolved indexing and CJinxedGame::HeartsInWorld; residual 0024 swaps cmpwi r11,0 and jump-hoisted li r31,0 in sched1. See five-pending-pool-probes-2026-12-08.md"
   },
   {
     "unit": "player_shadow_energy",

@@ -28,8 +28,15 @@ void fn_800CD06C(void* actor, int a, int b);
 void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
     (void)unused;
     void* game = _g_JinxedGame;
+    char* tmp;
     char* p20C = *(char**)(actor + 0x20C);
-    char* listObj = (p20C != 0) ? *(char**)(p20C + 0x44) : 0;
+    char* listObj;
+    if (p20C != 0) {
+        tmp = *(char**)(p20C + 0x44);
+        listObj = tmp;
+    } else {
+        listObj = 0;
+    }
     char* worldData = (char*)fn_8015646C(game);
 
     PairVec* vec;
@@ -81,7 +88,8 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
     fn_800CD06C(actor, 1, w - 1);
 
     typedef void (*VFn4)(void*, int, void*, const char*);
-    char* vt = *(char**)(actor + 0x260);
+    tmp = *(char**)(actor + 0x260);
+    char* vt = tmp;
     ((VFn4)*(void**)(vt + 0x6C))(actor + *(short*)(vt + 0x68), 6, 0, lbl_80276464);
 }
 }
