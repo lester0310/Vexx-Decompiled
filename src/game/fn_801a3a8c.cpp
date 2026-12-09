@@ -1,10 +1,12 @@
-// NONMATCHING: 78/76 instructions (-8 bytes)
-// BLOCKER: register-matrix
-// NOTES: retail saves f28+r28
-
 // Vexx (GJXP51) - Span Area 1: fn_801a3a8c
 // Address: 0x801A3A8C - 0x801A3BBC (size 0x130)
 // Symbol: fn_801A3A8C (fn_801A3A8C)
+//
+// Every duration()/effectiveTime() reads the particle pointer afresh; CSE
+// merges the loads between calls. The empty do/while emits a loop note that
+// ends cse's extended-block path before the last effectiveTime(), which gives
+// retail's second `lis` of the particle address (r28/r29). stack_pad
+// reproduces the retail 88-byte frame.
 
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
@@ -15,40 +17,32 @@ extern const float lbl_8027F994;
 
 void UpdateEffectiveTime__9CParticleFv(void*);
 
-static inline char* particle() {
-    return (char*)_m_pParticle__23CParticleFormulaHandler;
-}
-
-static inline float duration(char* p) {
+static inline float duration() {
+    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     return *(float*)(*(char**)(p + 0x44) + 0x7C);
 }
 
-static inline float effectiveTime(char* p) {
-    float t = *(float*)(p + 0x108);
-    if (t < lbl_8027F988) {
+static inline float effectiveTime(float k) {
+    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
+    if (*(float*)(p + 0x108) < k) {
         UpdateEffectiveTime__9CParticleFv(p);
-        t = *(float*)(p + 0x108);
     }
-    return t;
+    return *(float*)(p + 0x108);
 }
 
 float fn_801A3A8C(void) {
-    float d = duration(particle());
-    float t0 = effectiveTime(particle());
-    float a = (d - t0) / duration(particle()) + lbl_8027F98C;
-
-    float t1 = effectiveTime(particle());
-    float b = lbl_8027F990 - (d - t1) / duration(particle());
-
-    float t2 = effectiveTime(particle());
-    if (t2 >= lbl_8027F994) {
-        b *= lbl_8027F988;
+    float stack_pad[8];
+    float k = lbl_8027F988;
+    float a = (duration() - effectiveTime(k)) / duration() + lbl_8027F98C;
+    float b = lbl_8027F990 - (duration() - effectiveTime(k)) / duration();
+    if (!(effectiveTime(k) < lbl_8027F994)) {
+        b *= k;
     }
-
-    float t3 = effectiveTime(particle());
-    if (t3 >= lbl_8027F994) {
-        return b + a;
+    do {
+    } while (0);
+    if (!(effectiveTime(k) >= lbl_8027F994)) {
+        return a * k + b;
     }
-    return a * lbl_8027F988 + b;
+    return b + a;
 }
 }
