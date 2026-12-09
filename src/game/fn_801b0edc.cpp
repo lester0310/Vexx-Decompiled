@@ -21,7 +21,7 @@ int x_strcmp__FPCcT0(const char* a, const char* b);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 int fn_80198354(void* player);
 int fn_801B3A50(void* self);
-void fn_801C7148(void* self, float dt);
+int fn_801C7148(void* self, float dt);
 
 void fn_801B0EDC(char* self, float dt) {
     volatile char pad[8];
@@ -45,7 +45,6 @@ void fn_801B0EDC(char* self, float dt) {
     }
 
     char* sp = self + 0x580;
-    char* sub5e4 = self + 0x5E4;
     if (*(int*)(sp + 8) == 0) {
         char* p520 = *(char**)(self + 0x208);
         int count = (p520 != 0)
@@ -54,12 +53,13 @@ void fn_801B0EDC(char* self, float dt) {
         for (int i = 0; i < count; i++) {
             char* linked = fn_800D5BB0(self, i);
             if (linked != 0 && x_strcmp__FPCcT0(lbl_802819A8, *(const char**)(linked + 0x74)) == 0) {
-                link__t8safe_ptr1Z6CActorP6CActor(sp, linked);
+                link__t8safe_ptr1Z6CActorP6CActor(self + 0x580, linked);
                 break;
             }
         }
     }
 
+    char* sub5e4 = self + 0x5E4;
     float neg1 = lbl_802819B8;
     *(float*)(sub5e4 + 0x0C) = neg1;
     float t = *(float*)(self + 0x5CC);
@@ -73,8 +73,8 @@ void fn_801B0EDC(char* self, float dt) {
     }
 
     float zero = lbl_802819B4;
-    *(float*)(self + 0x454) = zero;
     *(float*)(self + 0x450) = zero;
+    *(float*)(self + 0x454) = zero;
 
     if (*(int*)(self + 0x624) != 0) {
         int* mode = *(int**)(self + 0x144);
@@ -82,11 +82,13 @@ void fn_801B0EDC(char* self, float dt) {
         int st1 = 0;
         if (!isNull)
             st1 = *mode;
+        do {
+        } while (0);
         bool inState = (st1 == 4);
         if (!inState) {
             int st2 = 0;
             if (!isNull)
-                st2 = *mode;
+                st2 = **(int**)(self + 0x144);
             inState = (st2 == 21);
         }
 
