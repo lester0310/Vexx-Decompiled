@@ -177,11 +177,11 @@
   },
   {
     "unit": "fn_8019af9c",
-    "matched": 208,
-    "total": 212,
-    "class": "codegen",
+    "matched": 53,
+    "total": 53,
+    "class": "resolved",
     "worktree": "vexx-w13-f",
-    "notes": "### fn_8019af9c \u2014 52/53 (compiled 208 bytes vs retail 212)"
+    "notes": "### fn_8019af9c \u2014 52/53 (compiled 208 bytes vs retail 212) | MATCHED 2026-12-08 53/53, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "player_death_trigger",
@@ -273,11 +273,11 @@
   },
   {
     "unit": "player_angle_smoothing",
-    "matched": 148,
-    "total": 152,
-    "class": "frame-size",
+    "matched": 38,
+    "total": 38,
+    "class": "resolved",
     "worktree": "vexx-w4-b",
-    "notes": "`player_angle_smoothing` | `fn_80117414` OK; `fn_80117474` 148/152 | Target reserves 32 B of locals (frame 0x5"
+    "notes": "`player_angle_smoothing` | `fn_80117414` OK; `fn_80117474` 148/152 | Target reserves 32 B of locals (frame 0x5 | MATCHED 2026-12-08 38/38, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "fn_80193624",
@@ -497,27 +497,27 @@
   },
   {
     "unit": "fn_8015ce34",
-    "matched": 25,
+    "matched": 32,
     "total": 32,
-    "class": "store-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "25/32 instructions matched (reconstructed from retail). vt pinned to r11 fixes integer allocation (r9/r10/r11 match). Remaining gap is f0/f13 swap and fmr scheduling."
+    "notes": "25/32 instructions matched (reconstructed from retail). vt pinned to r11 fixes integer allocation (r9/r10/r11 match). Remaining gap is f0/f13 swap and fmr scheduling. | MATCHED 2026-12-08 32/32, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "fn_8015cf2c",
-    "matched": 21,
+    "matched": 32,
     "total": 32,
-    "class": "store-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Cluster sibling of fn_8015ce34 with alternating execution unit issue tie"
+    "notes": "Cluster sibling of fn_8015ce34 with alternating execution unit issue tie | MATCHED 2026-12-08 32/32, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "fn_8015d024",
-    "matched": 21,
+    "matched": 32,
     "total": 32,
-    "class": "store-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Cluster sibling of fn_8015ce34 with alternating execution unit issue tie"
+    "notes": "Cluster sibling of fn_8015ce34 with alternating execution unit issue tie | MATCHED 2026-12-08 32/32, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "fn_801a6930",
@@ -801,11 +801,11 @@
   },
   {
     "unit": "fn_801b49c8",
-    "matched": 56,
+    "matched": 58,
     "total": 58,
-    "class": "instruction-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Reverified 2026-11-23: 56/58, two instruction positions swapped at 0x3c/0x40 (retail li r4,6; mr r5,r31). 81 focused candidates in five-focus-2026-11-23 did not resolve it; no proof of irreducibility. Production remains unchanged and NonMatching. See five-selected-promotions-2026-11-23.md."
+    "notes": "Reverified 2026-11-23: 56/58, two instruction positions swapped at 0x3c/0x40 (retail li r4,6; mr r5,r31). 81 focused candidates in five-focus-2026-11-23 did not resolve it; no proof of irreducibility. Production remains unchanged and NonMatching. See five-selected-promotions-2026-11-23.md. | MATCHED 2026-12-08 58/58, commit ac4cb10 (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "fn_801b4b38",
@@ -1025,11 +1025,11 @@
   },
   {
     "unit": "fn_801b263c",
-    "matched": 42,
+    "matched": 51,
     "total": 51,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Wave 13-C blocker: null-bool subfic/adde vs cmpwi/beq (class 6)"
+    "notes": "Wave 13-C blocker: null-bool subfic/adde vs cmpwi/beq (class 6) | MATCHED 2026-12-08 51/51, commit a26e07a (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "player_spin_cutoff",
@@ -1185,11 +1185,11 @@
   },
   {
     "unit": "fn_801abc10",
-    "matched": 78,
+    "matched": 85,
     "total": 85,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "7-instruction delta in pointer resolution order addi r30, r31, 0x764 vs temporary r11 before fn_80253ECC"
+    "notes": "7-instruction delta in pointer resolution order addi r30, r31, 0x764 vs temporary r11 before fn_80253ECC | MATCHED 2026-12-08 85/85, commit f64318f (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "hud_meter_ticks",
