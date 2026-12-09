@@ -643,10 +643,10 @@
   },
   {
     "unit": "player_shadow_energy",
-    "matched": 83,
+    "matched": 89,
     "total": 89,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Caching int idx creates a local-alloc spacer fixing f0 on loc.v8.x and instruction schedule; residual 0080..0094 swaps f0/f13 on y/z. See five-pending-pool-probes-2026-12-08.md"
+    "notes": "Caching int idx creates a local-alloc spacer fixing f0 on loc.v8.x and instruction schedule; residual 0080..0094 swaps f0/f13 on y/z. See five-pending-pool-probes-2026-12-08.md | MATCHED 2026-12-09 89/89, commit 09908d5 (near-match-queue-promotions-2026-12-08.md)"
   }
 ]
