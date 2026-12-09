@@ -13,54 +13,54 @@ extern const float lbl_8027A734;
 
 void GetHotPoint__6CActorCFiR7matrix4(const void* self, int id, Mat4* out);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
-void fn_80244798(Mat4* dst, const Mat4* rhs);
+// Returns dst (operator*= style); the call_value form fixes r3/r4 arg scheduling.
+Mat4* fn_80244798(Mat4* dst, const Mat4* rhs);
 void fn_800BB824(void* actor, const Mat4* mat);
 
 void fn_8017E384(const char* self) {
-    Mat4 mat;       // 8(r1)..71(r1)
-    Vec3 scale;     // 72(r1)..83(r1)
-    Mat4 rot;       // 88(r1)..151(r1)
-    float s, c;     // 152(r1), 156(r1)
-
-    scale = *(const Vec3*)(*(const char* const*)(self + 0xD30) + 0x94);
-    GetHotPoint__6CActorCFiR7matrix4(self, *(const int*)(self + 0xD34), &mat);
+    // Locals in one struct: frame layout mat@8 scale@72 rot@88 s/c@152, 192-byte frame.
+    struct { Mat4 mat; Vec3 scale; float p0; Mat4 rot; float s, c; float pad[1]; } L;
+    L.scale = *(const Vec3*)(*(const char* const*)(self + 0xD30) + 0x94);
+    GetHotPoint__6CActorCFiR7matrix4(self, *(const int*)(self + 0xD34), &L.mat);
+    Mat4* pm = &L.mat;
 
     float zero = lbl_8027A730;
-    x_sincos__FfRfRf(lbl_8027A72C, s, c);
+    x_sincos__FfRfRf(lbl_8027A72C, L.s, L.c);
 
     float one = lbl_8027A734;
-    rot.m[0][0] = one;
-    rot.m[2][1] = -s;
-    rot.m[1][2] = s;
-    rot.m[2][2] = c;
-    rot.m[3][3] = one;
-    rot.m[1][1] = c;
-    rot.m[0][1] = zero;
-    rot.m[3][2] = zero;
-    rot.m[3][1] = zero;
-    rot.m[3][0] = zero;
-    rot.m[2][3] = zero;
-    rot.m[2][0] = zero;
-    rot.m[1][3] = zero;
-    rot.m[1][0] = zero;
-    rot.m[0][3] = zero;
-    rot.m[0][2] = zero;
+    // Store order drives sched1 register-weight ties (dying uses first).
+    L.rot.m[3][2] = zero;
+    L.rot.m[3][1] = zero;
+    L.rot.m[3][0] = zero;
+    L.rot.m[2][3] = zero;
+    L.rot.m[3][3] = one;
+    L.rot.m[1][1] = L.c;
+    L.rot.m[2][0] = zero;
+    L.rot.m[1][3] = zero;
+    L.rot.m[0][0] = one;
+    L.rot.m[2][1] = -L.s;
+    L.rot.m[1][0] = zero;
+    L.rot.m[0][3] = zero;
+    L.rot.m[0][2] = zero;
+    L.rot.m[0][1] = zero;
+    L.rot.m[1][2] = L.s;
+    L.rot.m[2][2] = L.c;
 
-    fn_80244798(&mat, &rot);
+    fn_80244798(pm, &L.rot);
 
-    mat.m[0][0] *= scale.x;
-    mat.m[0][1] *= scale.x;
-    mat.m[0][2] *= scale.x;
-    mat.m[0][3] *= scale.x;
-    mat.m[1][0] *= scale.y;
-    mat.m[1][1] *= scale.y;
-    mat.m[1][2] *= scale.y;
-    mat.m[1][3] *= scale.y;
-    mat.m[2][0] *= scale.z;
-    mat.m[2][1] *= scale.z;
-    mat.m[2][2] *= scale.z;
-    mat.m[2][3] *= scale.z;
+    L.mat.m[0][0] *= L.scale.x;
+    pm->m[0][1] *= L.scale.x;
+    pm->m[0][2] *= L.scale.x;
+    pm->m[0][3] *= L.scale.x;
+    pm->m[1][0] *= L.scale.y;
+    pm->m[1][1] *= L.scale.y;
+    pm->m[1][2] *= L.scale.y;
+    pm->m[1][3] *= L.scale.y;
+    pm->m[2][0] *= L.scale.z;
+    pm->m[2][1] *= L.scale.z;
+    pm->m[2][2] *= L.scale.z;
+    pm->m[2][3] *= L.scale.z;
 
-    fn_800BB824(*(void* const*)(self + 0xD30), &mat);
+    fn_800BB824(*(void* const*)(self + 0xD30), &L.mat);
 }
 }
