@@ -1,5 +1,15 @@
 extern "C" {
-extern void* _g_JinxedGame;
+struct JGame {
+    char pad[176];
+    void* hist;
+};
+
+struct SelfState {
+    char pad[712];
+    int m712;
+};
+
+extern JGame* _g_JinxedGame;
 extern const char lbl_80273C84[];
 extern const char lbl_8027D8E0[];
 extern const float lbl_8027D8EC;
@@ -12,10 +22,11 @@ void fn_80043B9C(void* game, void* item, int, int, int, int, int);
 void fn_80154A58(void* game, int, int);
 
 int fn_8019E5BC(void* unused, char* self) {
-    if (*(int*)(self + 716) == 0)
-        return 0;
-
+    (void)unused;
     char* r11 = *(char**)(self + 668);
+    if (*(int*)(self + 716) == 0) {
+        return 0;
+    }
     if (r11 != 0 && r11 == *(char**)(self + 856)) {
         void* game = *(void**)&_g_JinxedGame;
         const char* name = lbl_80273C84;
@@ -30,23 +41,22 @@ int fn_8019E5BC(void* unused, char* self) {
             fn_80043B9C(game2, item2, 0, 0, 0, 1, 0);
             return *(int*)(*(char**)(self + 632) + 8);
         } else {
+            void* g = *(void**)&_g_JinxedGame;
             *(int*)(self + 712) = 0;
-            fn_80154A58(*(void**)&_g_JinxedGame, 0, 0);
+            fn_80154A58(g, 0, 0);
             return 0;
         }
     }
 
-    char* p512 = *(char**)(self + 512);
-    int flag = 1;
-    if (p512 != 0) {
-        if (*(float*)(p512 + 4) > lbl_8027D8EC) {
-            flag = 0;
-        }
+    char* p512 = *(char**)(*(char**)(self + 856) + 512);
+    int flag = 0;
+    if (p512 == 0 || *(float*)(p512 + 4) <= lbl_8027D8EC) {
+        flag = 1;
     }
 
     if (flag == 0) {
-        *(int*)(self + 712) = 0;
-        fn_80154A58(*(void**)&_g_JinxedGame, 0, 0);
+        ((SelfState*)self)->m712 = flag;
+        fn_80154A58(_g_JinxedGame, 0, 0);
     }
     return 0;
 }
