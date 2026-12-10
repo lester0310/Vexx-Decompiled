@@ -372,7 +372,7 @@ config.libs = [
             Object(NonMatching, "game/player_uppercut.cpp"),
             Object(NonMatching, "game/player_dive_strike.cpp"),
             Object(Matching, "game/player_attack_release.cpp"),
-                        Object(NonMatching, "game/player_portal_enter.cpp"),
+                        Object(Matching, "game/player_portal_enter.cpp"),
             Object(NonMatching, "game/player_portal_teleport.cpp"),
             Object(Matching, "game/player_portal_check.cpp"),
             Object(NonMatching, "game/player_portal_cross.cpp"),
