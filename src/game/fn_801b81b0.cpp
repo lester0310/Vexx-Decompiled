@@ -1,4 +1,3 @@
-
 struct Vec3 {
     float x, y, z;
 };
@@ -27,11 +26,13 @@ void fn_801B81B0(char* self) {
     } loc;
 
     char* sp = self + 0x61C;
+    const float* pk = &lbl_802825A4;
     SetActive__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
 
     int idx = *(int*)(self + 0x5C8);
-    loc.pos = ((const Vec3*)(self + 0x580))[idx];
-    loc.pos.y += lbl_802825A4;
+    int off = idx * 12 + 0x580;
+    loc.pos = *(Vec3*)(self + off);
+    loc.pos.y += *pk;
     SetPosition__6CActorFRC7vector3(__rf__17safe_ptrCFv(sp), &loc.pos);
 
     loc.diff = loc.pos;
@@ -40,15 +41,21 @@ void fn_801B81B0(char* self) {
     float zero = lbl_802825A8;
     loc.diff.x -= tPos->x;
     loc.diff.y -= tPos->y;
-    loc.diff.y = zero;
     loc.diff.z -= tPos->z;
+    loc.diff.y = zero;
 
     char* obj = __rf__17safe_ptrCFv(sp);
     *(unsigned char*)(obj + 0x32) |= 2;
     if (*(int*)(obj + 0xF4) != 0) {
         *(int*)(obj + 0xF4) = 0;
         BuildAngles__15CSchizoRotationFRC10quaternion(&loc.ang, obj + 0xF8);
-        *(Vec3*)(obj + 0x108) = loc.ang;
+        int a0 = ((int*)&loc.ang)[0];
+        int a1 = ((int*)&loc.ang)[1];
+        int a2 = ((int*)&loc.ang)[2];
+        int* d = (int*)(obj + 0x108);
+        d[0] = a0;
+        d[1] = a1;
+        d[2] = a2;
     }
 
     Vec3* rot = (Vec3*)(obj + 0x108);
