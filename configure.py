@@ -588,7 +588,7 @@ config.libs = [
             Object(Matching, "game/minigame_ring_active.cpp"),
             Object(Matching, "game/minigame_ring_pickup.cpp"),
             Object(Matching, "game/minigame_ring_score.cpp"),
-            Object(NonMatching, "game/text_iterator_cause.cpp"),
+            Object(Matching, "game/text_iterator_cause.cpp"),
             Object(Matching, "game/text_iterator_step.cpp"),
             Object(Matching, "game/text_iterator_init.cpp"),
             Object(Matching, "game/text_iterator_parse.cpp"),

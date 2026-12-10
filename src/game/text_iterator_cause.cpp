@@ -1,6 +1,15 @@
-// NONMATCHING: 892/896 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: text_iterator_cause | FAIL size 892/896 | 0 | global register rotation self/actor (retail r29/r30 vs ours r30/
+// Vexx (GJXP51) - text_iterator_cause (CTextIterator::HandleCause)
+//
+// Matching notes:
+// - CastPlayer: inline dynamic-cast helper with `ok = (tt == ti) || (...)`
+//   and `if (ok == 0) target = 0; else target = a;` gives retail's
+//   `mr r3,a; bne; li r3,0` join and the isType/value register picks.
+// - InRange(c, lo, hi) is inlined at RTL level, so fold never sees the
+//   constant bounds: retail's `cmpwi 48; blt` + cror/mfcr materialised bool.
+// - `int* p` declared after `found = 0` keeps the span pointer copy
+//   (addi r27 / mr r31) in retail's register order.
+// - The "DD3C" arm also logs lbl_8027DCF8 when the cast fails (cross-jumped
+//   into the DD40 arm's warning in retail).
 
 extern "C" {
 extern void* _g_Game;
@@ -29,6 +38,25 @@ void fn_801A0998(void*);
 void fn_800CB61C(void*, int, void*, const char*);
 }
 
+static inline char* CastPlayer(char* a) {
+    char* target;
+    if (a != 0) {
+        char* vtable = *(char**)(a + 0x260);
+        short offset = *(short*)(vtable + 8);
+        typedef void* (*GetTI)(void*);
+        GetTI getTI = *(GetTI*)(vtable + 0xC);
+        void* ti = getTI(a + offset);
+        const void* targetType = &lbl_802A633C;
+        int isType = (targetType == ti) || (ti != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(targetType, *(void**)ti) != 0);
+        if (isType == 0) target = 0; else target = a;
+    } else {
+        target = 0;
+    }
+    return target;
+}
+
+static inline bool InRange(int c, int lo, int hi) { return c >= lo && c <= hi; }
+
 class CTextIterator {
 public:
     char pad_000[0x268];
@@ -48,9 +76,8 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
     char* a = (char*)actor;
     if (cause == 6) {
         if (x_stricmp__FPCcT0(name, lbl_8027DD34) == 0) {
-            char* span = self + 0x27C;
-            int* p = (int*)span;
             int found = 0;
+            int* p = (int*)(self + 0x27C);
             do {
                 void* end = (void*)p[2];
                 void* begin = (void*)p[1];
@@ -75,60 +102,17 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
                 }
             } while (found == 0);
         } else if (x_stricmp__FPCcT0(name, lbl_8027DD3C) == 0) {
-            void* target;
-            if (a != 0) {
-                char* vtable = *(char**)(a + 0x260);
-                short offset = *(short*)(vtable + 8);
-                typedef void* (*GetTI)(void*);
-                GetTI getTI = *(GetTI*)(vtable + 0xC);
-                void* ti = getTI(a + offset);
-                const void* targetType = &lbl_802A633C;
-                int isType = 0;
-                if (targetType == ti) {
-                    isType = 1;
-                } else if (ti != 0) {
-                    if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(targetType, *(void**)ti) != 0) {
-                        isType = 1;
-                    }
-                }
-                target = (isType != 0) ? a : 0;
-            } else {
-                target = 0;
-            }
+            void* target = CastPlayer(a);
             if (target != 0) {
                 fn_80082E3C((char*)target + 0x2AC, *(int*)(self + 0x28C));
+            } else {
+                LogWarning__5CGameFPCce(_g_Game, lbl_8027DCF8);
             }
         } else if (x_strnicmp__FPCcT0i(name, lbl_8027DD40, 4) == 0) {
             const char* p = name + 4;
             int value = 0;
-            while (1) {
-                int c = *p;
-                if (c < '0' || c > '9') {
-                    break;
-                }
-                value = value * 10 + (c - '0');
-                p++;
-            }
-            void* target;
-            if (a != 0) {
-                char* vtable = *(char**)(a + 0x260);
-                short offset = *(short*)(vtable + 8);
-                typedef void* (*GetTI)(void*);
-                GetTI getTI = *(GetTI*)(vtable + 0xC);
-                void* ti = getTI(a + offset);
-                const void* targetType = &lbl_802A633C;
-                int isType = 0;
-                if (targetType == ti) {
-                    isType = 1;
-                } else if (ti != 0) {
-                    if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(targetType, *(void**)ti) != 0) {
-                        isType = 1;
-                    }
-                }
-                target = (isType != 0) ? a : 0;
-            } else {
-                target = 0;
-            }
+            while (InRange(*p, '0', '9')) { value = value * 10 + (*p - '0'); p++; }
+            void* target = CastPlayer(a);
             if (target != 0) {
                 fn_80082E3C((char*)target + 0x2AC, *(int*)(self + 0x28C) + value);
             } else {
