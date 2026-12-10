@@ -11,7 +11,7 @@ float x_1oversqrt__Ff(float x);
 void fn_8019945C(void* actor, const Vec3* impulse, int flag, float arg);
 
 static inline bool SafeNormalizeXZ(Vec3& v) {
-    float sq = v.z * v.z + v.x * v.x;
+    float sq = v.x * v.x + v.z * v.z;
     bool ok = (sq >= lbl_80276FC0);
     if (ok) {
         float inv = x_1oversqrt__Ff(sq);
@@ -31,7 +31,8 @@ void fn_80165FB0(const char* self, char* actor, const Vec3* origin) {
     dir.x = pos->x - origin->x;
     dir.y = pos->y - origin->y;
     dir.z = pos->z - origin->z;
-    dir.y = zero;
+    Vec3* d = &dir;
+    d->y = zero;
 
     if (!SafeNormalizeXZ(dir)) {
         dir = lbl_8031D0CC;
