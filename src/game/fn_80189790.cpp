@@ -1,7 +1,3 @@
-// NONMATCHING: 248/252 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ## fn_80189790
-
 struct V3 {
     float x;
     float y;
@@ -15,16 +11,27 @@ extern float lbl_802A7A28;
 extern const float lbl_802A7AB0;
 }
 
-#define CALL_VIRTUAL(self, value) \
-    do { \
-        char* a_ = *reinterpret_cast<char**>((self) + 0xA4); \
-        char* b_ = *reinterpret_cast<char**>(a_ + 0xC); \
-        char* c_ = *reinterpret_cast<char**>(b_ + 8); \
-        char* table_ = *reinterpret_cast<char**>(c_ + 0x34); \
-        short offset_ = *reinterpret_cast<short*>(table_ + 0x10); \
-        void (*fn_)(char*, float) = *reinterpret_cast<void (**)(char*, float)>(table_ + 0x14); \
-        fn_(c_ + offset_, value); \
-    } while (0)
+static inline void CALL_VIRTUAL(char* self, float value)
+{
+    char* a_ = *reinterpret_cast<char**>(self + 0xA4);
+    char* b_ = *reinterpret_cast<char**>(a_ + 0xC);
+    char* c_ = *reinterpret_cast<char**>(b_ + 8);
+    char* table_ = *reinterpret_cast<char**>(c_ + 0x34);
+    short offset_ = *reinterpret_cast<short*>(table_ + 0x10);
+    void (*fn_)(char*, float) = *reinterpret_cast<void (**)(char*, float)>(table_ + 0x14);
+    fn_(c_ + offset_, value);
+}
+
+// Virtual call through self->0xA4->0xC->8; caller supplies the 0xA4 read.
+static inline void CALL_A(char* a_, float value)
+{
+    char* b_ = *reinterpret_cast<char**>(a_ + 0xC);
+    char* c_ = *reinterpret_cast<char**>(b_ + 8);
+    char* table_ = *reinterpret_cast<char**>(c_ + 0x34);
+    short offset_ = *reinterpret_cast<short*>(table_ + 0x10);
+    void (*fn_)(char*, float) = *reinterpret_cast<void (**)(char*, float)>(table_ + 0x14);
+    fn_(c_ + offset_, value);
+}
 
 // 0x80189790
 extern "C" void fn_80189790(char* self)
@@ -36,17 +43,23 @@ extern "C" void fn_80189790(char* self)
 
     CALL_VIRTUAL(self, lbl_802A7A28);
 
-    *reinterpret_cast<int*>(self + 0x35AC) = 0x80000;
+    *reinterpret_cast<int*>(base + 0x2644) = 0x80000;
     V3 v;
-    v.x = lbl_8027C330;
-    v.y = lbl_8027C330;
-    v.z = lbl_8027C330;
-    *reinterpret_cast<V3*>(self + 0x35A0) = v;
+    V3* pv = &v;
+    pv->x = lbl_8027C330;
+    pv->y = lbl_8027C330;
+    pv->z = lbl_8027C330;
+    int* d = reinterpret_cast<int*>(self + 0x35A0);
+    d[0] = reinterpret_cast<int*>(&v)[0];
+    d[1] = reinterpret_cast<int*>(&v)[1];
+    d[2] = reinterpret_cast<int*>(&v)[2];
 
     float f = lbl_802A7AB0;
-    *reinterpret_cast<float*>(self + 0x36C0) = f;
-    *reinterpret_cast<int*>(self + 0xE20) = zero;
     *reinterpret_cast<float*>(self + 0x35B4) = f;
+    char* a = *reinterpret_cast<char**>(self + 0xA4);
+    *reinterpret_cast<int*>(self + 0xE20) = zero;
+    *reinterpret_cast<float*>(self + 0x36C0) = f;
+    float k = lbl_802A7A28;
 
-    CALL_VIRTUAL(self, lbl_802A7A28);
+    CALL_A(a, k);
 }
