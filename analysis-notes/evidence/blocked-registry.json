@@ -740,5 +740,19 @@
     "total": 199,
     "class": "resolved",
     "notes": "MATCHED 2026-12-09 with existing -mps-float flag. See view-horizontal-look-promotion-2026-12-09.md"
+  },
+  {
+    "unit": "fn_80173f94",
+    "matched": 118,
+    "total": 118,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-10, commit 5fe0368; seven-object partial-link minimum restored the retail DOL. See near-match-promotions-2026-12-10.md"
+  },
+  {
+    "unit": "fn_801af1e0",
+    "matched": 139,
+    "total": 139,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-10, commit 34c58c4; hoisted both constant addresses and retained retail operand order. See near-match-promotions-2026-12-10.md"
   }
 ]
