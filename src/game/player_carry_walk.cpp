@@ -12,10 +12,8 @@ void* FluidRegionContaining__6CLevelCFRC7vector3(void* level, const Vec3* pt);
 
 static inline int InWater(char* self, const Vec3* pt) {
     int res = 0;
-    if (fn_8018409C(self, pt) != 0 ||
-        FluidRegionContaining__6CLevelCFRC7vector3(*(void**)(self + 0x58), pt) != 0) {
-        res = 1;
-    }
+    if (fn_8018409C(self, pt) != 0) res = 1;
+    else if (FluidRegionContaining__6CLevelCFRC7vector3(*(void**)(self + 0x58), pt) != 0) res = 1;
     return res;
 }
 
@@ -34,23 +32,19 @@ int fn_80184194(char* self, float* outHeight, const float* range) {
 
     int found = 0;
     int dir;
+    int endIn;
     if (InWater(self, &loc.p1) != 0) {
         loc.p2.y += *range;
         dir = 1;
+        endIn = InWater(self, &loc.p2);
     } else {
         loc.p2.y -= *range;
         dir = 0;
+        endIn = InWater(self, &loc.p2);
     }
-
-    int endIn = InWater(self, &loc.p2);
     int bracketed = 0;
-    if (dir != 0) {
-        if (endIn == 0)
-            bracketed = 1;
-    } else {
-        if (endIn != 0)
-            bracketed = 1;
-    }
+    if ((dir != 0 && endIn == 0) || (dir == 0 && endIn != 0))
+        bracketed = 1;
 
     loc.mid = *(const Vec3*)(self + 0x48);
     if (bracketed != 0) {
@@ -70,10 +64,10 @@ int fn_80184194(char* self, float* outHeight, const float* range) {
                         loc.p2 = loc.mid;
                     }
                 } else {
-                    if (InWater(self, &loc.mid) == 0) {
-                        loc.p1 = loc.mid;
-                    } else {
+                    if (InWater(self, &loc.mid) != 0) {
                         loc.p2 = loc.mid;
+                    } else {
+                        loc.p1 = loc.mid;
                     }
                 }
             }
