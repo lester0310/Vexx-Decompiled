@@ -491,7 +491,7 @@
     "total": 72,
     "class": "scheduling",
     "worktree": "main",
-    "notes": "Batch 5: best 55/72 (kit/best). Float load order 518-first due to sched1 dependent-count priority; see near-match-batch5-promotions-2026-12-09.md"
+    "notes": "Saved 55/72 candidate reproduced 2026-12-10. Remaining differences are the float loads and initialization stores starting at 0x40. See near-match-follow-up-2026-12-10.md"
   },
   {
     "unit": "player_swim_idle",
@@ -754,5 +754,19 @@
     "total": 139,
     "class": "resolved",
     "notes": "MATCHED 2026-12-10, commit 34c58c4; hoisted both constant addresses and retained retail operand order. See near-match-promotions-2026-12-10.md"
+  },
+  {
+    "unit": "fn_8015f0bc",
+    "matched": 89,
+    "total": 95,
+    "class": "scheduling",
+    "notes": "Saved candidate has correct size. Four Y/Z multiply and store differences and two scale-constant relocations. See near-match-follow-up-2026-12-10.md"
+  },
+  {
+    "unit": "fn_801bac3c",
+    "matched": 117,
+    "total": 139,
+    "class": "scheduling",
+    "notes": "Saved candidate matches opening block and later normalization. First mismatch 0xC8 in the first normalization. See near-match-follow-up-2026-12-10.md"
   }
 ]
