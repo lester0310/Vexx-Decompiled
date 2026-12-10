@@ -17,7 +17,7 @@ struct Vec3 {
 extern "C" {
 extern const float lbl_80281A28; // 10000.0f
 extern const float lbl_80281A2C; // 0.0f
-extern const float lbl_80281A30; // 1e-25f
+extern float lbl_80281A30; // 1e-25f
 
 void fn_800C2D8C(void* self, int arg);
 void* Player__6CLevelCFi(void* level, int index);
@@ -36,19 +36,21 @@ void fn_801B2040(char* self) {
     *(float*)(self + 0x388) = *(float*)(self + 0x5BC);
 
     char* mode = *(char**)(self + 0x144);
+    int one = 1;
     if (HasPtr(mode)) {
-        *(int*)(mode + 0x24) = 1;
+        *(int*)(mode + 0x24) = one;
     }
-    *(int*)(self + 0x630) = 1;
+    *(int*)(self + 0x630) = one;
 
     Vec3* dir = (Vec3*)(self + 0x5D8);
+    const float* pk = &lbl_80281A28;
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     const Vec3* pos = (const Vec3*)(self + 0x48);
     *dir = *(const Vec3*)(player + 0x48);
     *dir -= *pos;
-    dir->y = lbl_80281A2C;
+    *(float*)(self + 0x5DC) = lbl_80281A2C;
 
-    float sq = dir->y * dir->y + dir->x * dir->x + dir->z * dir->z;
+    float sq = dir->x * dir->x + dir->y * dir->y + dir->z * dir->z;
     bool ok = (sq >= lbl_80281A30);
     if (ok) {
         float inv = x_1oversqrt__Ff(sq);
@@ -57,7 +59,7 @@ void fn_801B2040(char* self) {
         dir->z *= inv;
     }
 
-    float scale = lbl_80281A28;
+    float scale = *pk;
     dir->x *= scale;
     dir->y *= scale;
     dir->z *= scale;
