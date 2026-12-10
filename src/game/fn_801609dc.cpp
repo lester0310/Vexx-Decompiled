@@ -25,32 +25,41 @@ static inline void ParserReadVal(void* parser, void* out) {
     func((char*)parser + offset, out);
 }
 
+struct Colour {
+    unsigned char r, g, b, a;
+};
+
+/* Unpack a packed 0xAABBGGRR word; components are widened to int before
+   the byte stores, which yields retail's rlwinm extracts. */
+static inline void UnpackColour(Colour* out, unsigned int raw) {
+    int a = raw >> 24;
+    int b = (raw >> 16) & 0xFF;
+    int g = (raw >> 8) & 0xFF;
+    int r = raw & 0xFF;
+    Colour c;
+    c.a = a;
+    c.b = b;
+    c.g = g;
+    c.r = r;
+    *out = c;
+}
+
 int fn_801609DC(void* thisPtr, void* parser) {
     char* self = (char*)thisPtr;
     int ret = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, thisPtr, lbl_80275FDC) != 0) {
         ret = 1;
     } else if (ParserMatch(parser, lbl_8027605C) != 0) {
+        unsigned int raw;
         ret = 1;
-        ParserReadVal(parser, (char*)__builtin_alloca(0) + 8);
-        unsigned int raw = *(unsigned int*)((char*)__builtin_alloca(0) + 8);
-        unsigned char bytes[4];
-        bytes[0] = (unsigned char)raw;
-        bytes[1] = (unsigned char)(raw >> 8);
-        bytes[2] = (unsigned char)(raw >> 16);
-        bytes[3] = (unsigned char)(raw >> 24);
-        *(unsigned int*)(self + 0x30) = *(unsigned int*)bytes;
+        ParserReadVal(parser, &raw);
+        UnpackColour((Colour*)(self + 0x30), raw);
         *(unsigned char*)(self + 0x33) = 0xFF;
     } else if (ParserMatch(parser, lbl_80276064) != 0) {
+        unsigned int raw;
         ret = 1;
-        ParserReadVal(parser, (char*)__builtin_alloca(0) + 0x10);
-        unsigned int raw = *(unsigned int*)((char*)__builtin_alloca(0) + 0x10);
-        unsigned char bytes[4];
-        bytes[0] = (unsigned char)raw;
-        bytes[1] = (unsigned char)(raw >> 8);
-        bytes[2] = (unsigned char)(raw >> 16);
-        bytes[3] = (unsigned char)(raw >> 24);
-        *(unsigned int*)(self + 0x34) = *(unsigned int*)bytes;
+        ParserReadVal(parser, &raw);
+        UnpackColour((Colour*)(self + 0x34), raw);
         *(unsigned char*)(self + 0x37) = 0xFF;
     } else if (fn_800588B4(thisPtr, parser) != 0) {
         ret = 1;
