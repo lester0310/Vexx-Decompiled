@@ -7,7 +7,6 @@ extern void* _g_JinxedGame;
 extern const char lbl_802759B4[];
 extern const float lbl_802759D4;
 extern const float lbl_802759D8;
-extern const float lbl_802759DC;
 extern const float lbl_802759E0;
 
 void LogWarning__5CGameFPCce(void* game, const char* fmt, ...);
@@ -16,47 +15,52 @@ void fn_800D2FEC(void* actor, float a, float b, float c);
 void Setup__6CActorFv(void* actor);
 
 void fn_8015F0BC(char* self) {
-    volatile char pad[16];
+    volatile char pad[20];
 
     Vec3* pDir = (Vec3*)(self + 728);
+    float x = *(float*)(self + 728);
     float y = pDir->y;
-    float x = pDir->x;
     float z = pDir->z;
-
-    float sq = y * y + x * x + z * z;
+    float sq = x * x + y * y + z * z;
     if (sq < lbl_802759D4) {
         LogWarning__5CGameFPCce(_g_JinxedGame, lbl_802759B4);
     } else {
-        if (sq <= lbl_802759D8) {
-            float inv = x_1oversqrt__Ff(sq);
-            pDir->x = x * inv;
-            pDir->y = y * inv;
-            pDir->z = z * inv;
+        // Share the inverse across both paths to keep the retail FPR allocation.
+        float inverseLength;
+        if (sq >= lbl_802759D8) {
+            inverseLength = x_1oversqrt__Ff(sq);
+            *(float*)(self + 728) *= inverseLength;
+            pDir->y *= inverseLength;
+            pDir->z *= inverseLength;
         } else {
-            float scale = lbl_802759DC;
-            float sy = y * scale;
+            float scale = 1000000.0f;
             float sx = x * scale;
+            float sy = y * scale;
             float sz = z * scale;
-            float ssq = sy * sy + sx * sx + sz * sz;
-            if (ssq <= lbl_802759D8) {
-                float sinv = x_1oversqrt__Ff(ssq);
-                pDir->x = sx * sinv;
-                pDir->y = sy * sinv;
-                pDir->z = sz * sinv;
+            float ssq = sx * sx + sy * sy + sz * sz;
+            if (ssq >= lbl_802759D8) {
+                inverseLength = x_1oversqrt__Ff(ssq);
+                *(float*)(self + 728) = sx * inverseLength;
+                pDir->y = sy * inverseLength;
+                pDir->z = sz * inverseLength;
             }
         }
     }
 
     Vec3* pOut = (Vec3*)(self + 740);
-    *pOut = *pDir;
-
-    float f12 = lbl_802759E0;
-    pOut->x *= f12;
-    pOut->y *= f12;
-    pOut->z *= f12;
-
-    float f1 = lbl_802759DC;
-    fn_800D2FEC(self, f1, f1, f1);
+    const Vec3* in = (const Vec3*)(self + 728);
+    int inx = *(const int*)(self + 728);
+    int iny = ((const int*)in)[1];
+    int inz = ((const int*)in)[2];
+    *(int*)(self + 740) = inx;
+    ((int*)pOut)[1] = iny;
+    ((int*)pOut)[2] = inz;
+    float factor = lbl_802759E0;
+    *(float*)(self + 740) *= factor;
+    pOut->y *= factor;
+    pOut->z *= factor;
+    // Passing the literal here retains the retail chain of argument copies.
+    fn_800D2FEC(self, 1000000.0f, 1000000.0f, 1000000.0f);
     Setup__6CActorFv(self);
 }
 }
