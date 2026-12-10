@@ -327,7 +327,7 @@ config.libs = [
             Object(Matching, "game/x_string_resize_raw.cpp"),
             Object(NonMatching, "game/x_strings.cpp"),
             Object(NonMatching, "game/platform_audio_hardware_driver_suite.cpp"),
-            Object(NonMatching, "game/platform_dvd_memory_bridge.cpp"),
+            Object(Matching, "game/platform_dvd_memory_bridge.cpp"),
             Object(NonMatching, "game/platform_gc_dvd_subsystem_suite.cpp"),
             Object(NonMatching, "game/platform_gc_video_vram_suite.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedWidth.cpp"),
