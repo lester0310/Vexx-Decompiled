@@ -733,5 +733,12 @@
     "total": 492,
     "class": "resolved",
     "notes": "MATCHED 2026-12-09; 11/11 functions, owned pool and strict verifier. See engine-states-promotion-2026-12-09.md"
+  },
+  {
+    "unit": "view_horizontal_look",
+    "matched": 199,
+    "total": 199,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-09 with existing -mps-float flag. See view-horizontal-look-promotion-2026-12-09.md"
   }
 ]

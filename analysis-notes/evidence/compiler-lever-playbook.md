@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Y rotation hoists one before its sine/cosine call; X matrix-one store schedules late | Inline argument lifetime and matrix store source order | Load the one literal inside Y after sincos, reverse repeated cosine stores, and put X[0][0] after X[3][3]. Preserve configured -mps-float; HorizLookAt matches 199/199 | [horizontal look evidence](view-horizontal-look-promotion-2026-12-09.md) |
 | Fog mode loads before two float arguments; switch tree roots at7 instead of8 | Table alias dependency and explicit no-op enum case | Declare the lookup table const and retain the no-op case16. Own the verified literal/debug-string pool. engine_states matches all eleven routines at 492/492 | [engine evidence](engine-states-promotion-2026-12-09.md) |
 | Equality input shares a register with a later zero and initializer stores schedule incorrectly | Address-taken shared scalar and store-use death notes | Take the initialized zero temporary address, use it for one later store, and put the initial state assignment last in source. fn_8000ADB0 matches 14/14; typed reset records close the whole DVD bridge at 401/401 | [DVD bridge evidence](platform-dvd-memory-bridge-promotion-2026-12-09.md) |
 | String replacement prologue stores its incoming removal argument too early; shrinking guard disappears | Address-taken frame setup order and separate shrink pseudo | Read the current length before filling the shared frame, and compute a local shrink count before its guard. x_string_assign matches 114/114 + 53/53 + 73/73 | [recovery evidence](x-string-assign-promotion-2026-12-09.md) |
@@ -666,3 +667,7 @@ For fn_8000ADB0, preserve a pointer to the initialized zero temporary and use it
 ## Engine state property and switch recovery
 
 Use reference-returning inline property getters for the retail index/base allocation, pre-shift masks for packed color extraction, and direct short circuits for color equality. A no-op case16 preserves the switch tree; const fog-mode table reads restore argument scheduling. See [engine-states-promotion-2026-12-09.md](engine-states-promotion-2026-12-09.md).
+
+## Horizontal-look configured flags and constant lifetime
+
+Probe the same per-unit extra flags as configure.py. For horizontal look, -mps-float supplies the retail frame; padding for a generic probe is incorrect. An internal Y literal and the X one-store position restore register and store scheduling. See [view-horizontal-look-promotion-2026-12-09.md](view-horizontal-look-promotion-2026-12-09.md).

@@ -317,7 +317,7 @@ config.libs = [
             Object(Matching, "game/view_screen_ray_and_edges.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/view_box_tests.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/view_bbox_in_view.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/view_horizontal_look.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/view_horizontal_look.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/view_cleanup.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/fullscreen_effects.cpp"),
             Object(Matching, "game/engine_states.cpp"),
