@@ -4,6 +4,11 @@
 
 class CActor;
 
+struct YIter {
+    void* node;
+    bool operator!=(const YIter& o) const { return node != o.node; }
+};
+
 extern "C" {
 extern const char* lbl_802A7C7C;
 extern const char* lbl_802A7C80;
@@ -14,8 +19,8 @@ extern const float lbl_802825A0; // 0.1f
 extern void* _g_JinxedGame;
 
 int x_strcmp__FPCcT0(const char*, const char*);
-void begin_yabu_list(void* out, void* list);
-void end_yabu_list(void* out, void* list);
+void begin_yabu_list(void* out, ...);
+void end_yabu_list(void* out, ...);
 void* __rf__17safe_ptrCFv(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_8019BA54(void*, void*);
@@ -29,22 +34,25 @@ void HandleHey__Q26Bosses15CBaseNormalYabuFR6CActorP6CActorPCcf(void* self, CAct
 void HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf(
     char* self, CActor& actor, CActor* other, const char* name, float val)
 {
-    volatile int pad[2];
     if (name != 0) {
         if (x_strcmp__FPCcT0(name, lbl_802A7C7C) == 0) {
-            void* it;
-            void* end;
+            long long spacer;
+            int acc = 0, acc2 = 0;
+            YIter it;
+            YIter end;
             begin_yabu_list(&it, self + 1492);
             end_yabu_list(&end, self + 1492);
             while (it != end) {
-                void* a = __rf__17safe_ptrCFv((char*)it + 8);
+                void* a = __rf__17safe_ptrCFv((char*)it.node + 8);
                 typedef void (*VirtFn)(void*);
                 char* vtbl = *(char**)((char*)a + 0x260);
                 short adj = *(short*)(vtbl + 440);
                 VirtFn fn = *(VirtFn*)(vtbl + 444);
                 fn((char*)a + adj);
-                it = *(void**)it;
+                it.node = *(void**)it.node;
             }
+            acc = acc2 + ((char*)&spacer)[4];
+            acc2 = acc;
             void* level = *(void**)(self + 88);
             void* player = Player__6CLevelCFi(level, 0);
             void* sub = *(void**)((char*)player + 648);
