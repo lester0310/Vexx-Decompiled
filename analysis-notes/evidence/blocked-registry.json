@@ -764,9 +764,9 @@
   },
   {
     "unit": "fn_801bac3c",
-    "matched": 117,
+    "matched": 139,
     "total": 139,
-    "class": "scheduling",
-    "notes": "Saved candidate matches opening block and later normalization. First mismatch 0xC8 in the first normalization. See near-match-follow-up-2026-12-10.md"
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-10, commit 4ca039e. Separate component reads, selected volatile accesses and hoisted constant addresses restore the first normalization. See fn_801bac3c-promotion-2026-12-10.md"
   }
 ]
