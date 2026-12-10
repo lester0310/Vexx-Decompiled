@@ -798,7 +798,7 @@ config.libs = [
         Object(Matching, "game/crecentplayerattacks_hasrecentvictim.cpp"),
         Object(Matching, "game/crecentplayerattacks_addrecentvictim.cpp"),
         Object(Matching, "game/fn_801671cc.cpp"),
-        Object(NonMatching, "game/fn_80167288.cpp"),
+        Object(Matching, "game/fn_80167288.cpp"),
         Object(Matching, "game/fn_80167398.cpp"),
         Object(Matching, "game/fn_801673d4.cpp"),
         Object(Matching, "game/fn_80167440.cpp"),

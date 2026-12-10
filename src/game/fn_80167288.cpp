@@ -28,22 +28,25 @@ Vec3 WorldDirection__6CActorCFRC7vector3(const void* actor, const Vec3& dir);
 int fn_800D3C0C(void* obj, void* arg1, const Vec3* origin, const Vec3* delta, int flags, float radius);
 
 Entry40* fn_80167288(const Vec40* vec, void* arg1, const void* actor, const Vec3* pos, void* obj) {
-    volatile char pad[8];
     Entry40* found = 0;
     Entry40* it = vec->begin;
     while (found == 0 && it != vec->end) {
-        Vec3 delta = WorldDirection__6CActorCFRC7vector3(actor, it->m_0C);
         Vec3 endPt;
+        Vec3 delta = WorldDirection__6CActorCFRC7vector3(actor, it->m_0C);
         Vec3* pEnd = &endPt;
-        pEnd->x = delta.x + pos->x;
-        pEnd->y = delta.y + pos->y;
-        pEnd->z = delta.z + pos->z;
+        endPt.x = delta.x + pos->x;
+        endPt.y = delta.y + pos->y;
+        endPt.z = delta.z + pos->z;
 
-        delta.x = pEnd->x - it->m_18.x;
-        delta.y = pEnd->y - it->m_18.y;
-        delta.z = pEnd->z - it->m_18.z;
+        const Vec3* origin = &it->m_18;
+        float dx = pEnd->x - origin->x;
+        float dy = pEnd->y - origin->y;
+        float dz = pEnd->z - origin->z;
+        delta.x = dx;
+        delta.y = dy;
+        delta.z = dz;
 
-        if (fn_800D3C0C(obj, arg1, &it->m_18, &delta, 64, it->m_04->radius) != 0) {
+        if (fn_800D3C0C(obj, arg1, origin, &delta, 64, it->m_04->radius) != 0) {
             found = it;
         }
         it++;
