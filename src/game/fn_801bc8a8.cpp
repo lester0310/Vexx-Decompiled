@@ -27,6 +27,9 @@ float fn_800D5650(void* self, void* target);
 void fn_801CF960(void* self);
 void SetRendered__6CActorFi(void* self, int rendered);
 
+static inline void BuildAnglesW(Vec3* out, const void* q) {
+    BuildAngles__15CSchizoRotationFRC10quaternion(out, q);
+}
 void fn_801BC8A8(char* self) {
     Vec3 pos;
     Vec3 ang;
@@ -39,8 +42,12 @@ void fn_801BC8A8(char* self) {
         pos.y = *(float*)(self + 0xAC);
         SetPosition__6CActorFRC7vector3(self, &pos);
     } else {
-        NodeVec* nv = (NodeVec*)(self + 0x610);
-        if (*(int*)(self + 0x63C) != 0 && nv->end > nv->begin) {
+        NodeVec* nv;
+        if (*(int*)(self + 0x63C) == 0 || ((nv = (NodeVec*)(self + 0x610))->end <= nv->begin)) {
+            fn_801B6F00(self, &pos);
+            pos.y = *(float*)(self + 0xAC);
+            SetPosition__6CActorFRC7vector3(self, &pos);
+        } else {
             int count = (int)(nv->end - nv->begin);
             int idx = x_rand2__Fii(0, count - 1);
             Node8* chosen = fn_80254E48(nv->begin, nv->end, nv->begin + idx);
@@ -48,10 +55,6 @@ void fn_801BC8A8(char* self) {
             const Vec3* pPos = (const Vec3*)(chosen->actor + 0x48);
             SetPosition__6CActorFRC7vector3(self, pPos);
             SetPosition__6CActorFRC7vector3(*(void**)(self + 0x624), pPos);
-        } else {
-            fn_801B6F00(self, &pos);
-            pos.y = *(float*)(self + 0xAC);
-            SetPosition__6CActorFRC7vector3(self, &pos);
         }
     }
 
@@ -59,8 +62,8 @@ void fn_801BC8A8(char* self) {
     Vec3* rot = (Vec3*)(self + 0x108);
     if (*(int*)(self + 0xF4) != 0) {
         *(int*)(self + 0xF4) = 0;
-        BuildAngles__15CSchizoRotationFRC10quaternion(&ang, self + 0xF8);
-        *rot = ang;
+        BuildAnglesW(&ang, self + 0xF8);
+        ((int*)rot)[0] = ((int*)&ang)[0]; ((int*)rot)[1] = ((int*)&ang)[1]; ((int*)rot)[2] = ((int*)&ang)[2];
     }
 
     void* target = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
