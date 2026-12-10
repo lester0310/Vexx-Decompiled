@@ -1,7 +1,3 @@
-// NONMATCHING: 284/288 instructions (+16 bytes)
-// BLOCKER: frame-size
-// NOTES: csun_setup | 71/72 (284/288 B) | class 3: retail frame 64 vs compiled 56, identical saved set; residual store/
-
 struct quaternion {
     float x, y, z, w;
 };
@@ -47,21 +43,28 @@ void CSun::Setup() {
         pitch = pitch * lbl_80280D18 * angle / lbl_80280D1C;
     }
 
-    scale = scale * lbl_80280D18;
     roll = roll * lbl_80280D18;
     yaw = yaw * lbl_80280D18;
+    scale = scale * lbl_80280D18;
 
-    quaternion q;
-    q.z = lbl_80280D14;
-    q.y = lbl_80280D14;
-    q.x = lbl_80280D14;
-    q.w = lbl_80280D20;
-    CActor_SetRotation(this, &q);
+    // Leading locals struct: q at 8, r at 24, 8 bytes of pad (frame 64).
+    struct { quaternion q; radian3 r; float pad[2]; } loc;
+    // Constants read through hoisted pointers: the loads are no longer
+    // fixed-address scalars, so they stay after the member stores (retail).
+    const float* pz = &lbl_80280D14;
+    const float* po = &lbl_80280D20;
+    float zero = *pz;
+    quaternion* pq = &loc.q;
+    pq->z = zero;
+    pq->y = zero;
+    loc.q.x = zero;
+    pq->w = *po;
+    CActor_SetRotation(this, pq);
 
-    radian3 r;
-    r.x = lbl_80280D14;
-    r.z = lbl_80280D14;
-    r.y = lbl_80280D14;
-    CActor_SetRotations(this, &r);
-    CActor_SetOrientation(this, &r);
+    radian3* pr = &loc.r;
+    loc.r.x = zero;
+    pr->y = zero;
+    pr->z = zero;
+    CActor_SetRotations(this, pr);
+    CActor_SetOrientation(this, pr);
 }
