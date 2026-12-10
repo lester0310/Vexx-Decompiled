@@ -11,6 +11,7 @@ float x_sqrt__Ff(float);
 void BuildAngles__15CSchizoRotationFRC10quaternion(void*, const void*);
 void SetRotations__6CActorFRC7radian3(void*, const void*);
 
+static inline void BA_(void* o, const void* q) { BuildAngles__15CSchizoRotationFRC10quaternion(o, q); }
 void fn_8016DE90(char* self) {
     char* phys = *(char**)(self + 276);
     *(float*)(self + 2084) = lbl_8027A170;
@@ -19,13 +20,14 @@ void fn_8016DE90(char* self) {
     
     Vec3 vel = *pVec;
     vel.y = lbl_8027A170;
-    *(float*)(self + 2232) = x_sqrt__Ff(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+    Vec3* pv = &vel;
+    *(float*)(self + 2232) = x_sqrt__Ff(pv->x * pv->x + pv->y * pv->y + pv->z * pv->z);
     
     Vec3 rot;
     if (*(int*)(self + 244) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 248);
+        BA_(&rot, self + 248);
     } else {
-        rot = *(const Vec3*)(self + 264);
+        { const int* s_ = (const int*)(self + 264); ((int*)&rot)[0] = s_[0]; ((int*)&rot)[1] = s_[1]; ((int*)&rot)[2] = s_[2]; }
     }
     
     rot.x = lbl_8027A170;
