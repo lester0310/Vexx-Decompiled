@@ -30,12 +30,13 @@ void fn_801AE520(char* self) {
     ((VFn_i)*(void**)(vt + 612))(target + *(short*)(vt + 608), 0);
 
     if (*(int*)(self + 1428) != 0) {
+        const float* pk = &lbl_80281354;
         *(int*)(self + 1428) = 0;
         RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x00200000);
         SetActive__6CActorFi(*(void**)(self + 1416), 1);
 
         pos = *(Vec3*)(self + 72);
-        pos.y += lbl_80281354;
+        pos.y += *pk;
         SetPosition__6CActorFRC7vector3(*(void**)(self + 1416), pos);
 
         char* a1416 = *(char**)(self + 1416);
@@ -43,14 +44,14 @@ void fn_801AE520(char* self) {
         if (*(int*)(a1416 + 244) != 0) {
             *(int*)(a1416 + 244) = 0;
             BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const Quat*)(a1416 + 248));
-            *(Vec3*)(a1416 + 264) = angles;
+            { int* d_ = (int*)(a1416 + 264); int a_ = ((int*)&angles)[0]; int b_ = ((int*)&angles)[1]; int c_ = ((int*)&angles)[2]; d_[0] = a_; d_[1] = b_; d_[2] = c_; }
         }
 
         Vec3* r264 = (Vec3*)(a1416 + 264);
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const Quat*)(self + 248));
         } else {
-            angles = *(Vec3*)(self + 264);
+            { const int* s_ = (const int*)(self + 264); ((int*)&angles)[0] = s_[0]; ((int*)&angles)[1] = s_[1]; ((int*)&angles)[2] = s_[2]; }
         }
         r264->y = angles.y;
 
