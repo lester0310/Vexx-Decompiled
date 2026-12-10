@@ -26,11 +26,11 @@
   },
   {
     "unit": "player_swim_surface",
-    "matched": 292,
+    "matched": 296,
     "total": 296,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "vexx-w8-a",
-    "notes": "## player_swim_surface (`fn_80177D00`)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801bc018",
@@ -162,11 +162,11 @@
   },
   {
     "unit": "cspawnonlevelreloadlinkevent_apply",
-    "matched": 416,
+    "matched": 408,
     "total": 408,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w2-e",
-    "notes": "cspawnonlevelreloadlinkevent_apply | FAIL size 416/408 | 0 | retail emits `mr r3,task; lwzu r9,4(r3)` for the "
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "player_angle_smoothing",
@@ -186,11 +186,11 @@
   },
   {
     "unit": "fn_8015c578",
-    "matched": 73,
+    "matched": 76,
     "total": 76,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "r17a-1",
-    "notes": "store order + missing lbl_80275450 constant load"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_8016e194",
@@ -307,11 +307,11 @@
   },
   {
     "unit": "fn_80196c74",
-    "matched": 26,
+    "matched": 27,
     "total": 27,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Retail subfic r0,r3,0; adde r3,r0,r3 bool materialisation for == 0 matched! Only 8-byte frame tie remains (0x30 retail vs 0x38 compiler)."
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_8015ce34",
@@ -380,11 +380,11 @@
   },
   {
     "unit": "fn_80179970",
-    "matched": 52,
+    "matched": 58,
     "total": 58,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Self lands in r29 vs retail r30; constant base in r31 vs r29"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801b49c8",
@@ -405,19 +405,19 @@
   },
   {
     "unit": "fn_801a330c",
-    "matched": 49,
+    "matched": 55,
     "total": 55,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Open f30/f31 FPR allocation swap class (same as fn_801A7A48)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801a33e8",
-    "matched": 49,
+    "matched": 55,
     "total": 55,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Open f30/f31 FPR allocation swap class (same as fn_801A7A48)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801715cc",
@@ -602,11 +602,11 @@
   },
   {
     "unit": "fn_80170358",
-    "matched": 83,
+    "matched": 87,
     "total": 87,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Callee-saved register tie: retail preserves self in r30, while ProDG assigns r31 across function body"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_8017722c",
@@ -635,11 +635,11 @@
   },
   {
     "unit": "fn_8019e5bc",
-    "matched": 76,
+    "matched": 85,
     "total": 85,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Alternate branch fold for short-circuit compound conditions compared to retail fcmpu / cror / bns"
+    "notes": "MATCHED 2026-12-09 (near-match batch 3). See near-match-batch3-promotions-2026-12-09.md"
   },
   {
     "unit": "player_shadow_energy",
