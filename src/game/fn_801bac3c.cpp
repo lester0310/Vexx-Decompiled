@@ -1,4 +1,3 @@
-
 struct Vec3 {
     float x, y, z;
 };
@@ -25,32 +24,44 @@ void fn_801BAC3C(char* self) {
 
     const Vec3* myPos = (const Vec3*)(self + 0x48);
     const Vec3* pPos = (const Vec3*)(player + 0x48);
-    float dy = myPos->y - pPos->y;
     float dx = myPos->x - pPos->x;
+    float dy = myPos->y - pPos->y;
     float dz = myPos->z - pPos->z;
     loc.v0.x = dx;
     loc.v0.y = dy;
     loc.v0.z = dz;
-
     float r = lbl_80282A34;
     typedef void (*VFn)(void*, int);
-    if (dy * dy + dx * dx + dz * dz < r * r) {
+    if (dx * dx + dy * dy + dz * dz < r * r) {
         ForwardInWorld__6CActorCFv(&loc.v0, self);
         Vec3* pFwd = &loc.v0;
 
         char* p2 = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-        const Vec3* ref = (const Vec3*)(self + 0x634);
-        loc.diff = *(const Vec3*)(p2 + 0x48);
+        const volatile Vec3* ref = (const volatile Vec3*)(self + 0x634);
+        const Vec3* const targetPos = (const Vec3*)(p2 + 0x48);
+        loc.diff = *targetPos;
 
-        float eps = lbl_80282A3C;
-        float zero = lbl_80282A38;
-
-        loc.diff.x -= ref->x;
-        float sq1 = pFwd->z * pFwd->z + pFwd->x * pFwd->x;
-        loc.diff.y -= ref->y;
+        // Separate the loads and use volatile access for the retail subtract schedule.
+        const float* epsAddress = &lbl_80282A3C;
+        float refX = ref->x;
+        volatile float& diffX = loc.diff.x;
+        float targetX = diffX;
+        float targetY = loc.diff.y;
+        float forwardZ = pFwd->z;
+        float forwardX = loc.v0.x;
+        const float* zeroAddress = &lbl_80282A38;
+        diffX = targetX - refX;
+        float targetZ = loc.diff.z;
+        float refY = ref->y;
+        float sq1 = forwardX * forwardX + forwardZ * forwardZ;
+        float eps = *epsAddress;
+        float yDiff = targetY - refY;
+        float zero = *zeroAddress;
+        static_cast<volatile Vec3&>(loc.diff).y = yDiff;
         bool ok1 = (sq1 >= eps);
-        pFwd->y = zero;
-        loc.diff.z -= ref->z;
+        float refZ = ref->z;
+        static_cast<volatile Vec3*>(pFwd)->y = zero;
+        loc.diff.z = targetZ - refZ;
         if (ok1) {
             float inv = x_1oversqrt__Ff(sq1);
             pFwd->x *= inv;
@@ -58,7 +69,7 @@ void fn_801BAC3C(char* self) {
         }
 
         loc.diff.y = zero;
-        float sq2 = loc.diff.z * loc.diff.z + loc.diff.x * loc.diff.x;
+        float sq2 = loc.diff.x * loc.diff.x + loc.diff.z * loc.diff.z;
         bool ok2 = (sq2 >= eps);
         if (ok2) {
             float inv = x_1oversqrt__Ff(sq2);
@@ -66,7 +77,7 @@ void fn_801BAC3C(char* self) {
             loc.diff.z *= inv;
         }
 
-        float dot = pFwd->y * loc.diff.y + pFwd->x * loc.diff.x + pFwd->z * loc.diff.z;
+        float dot = pFwd->x * loc.diff.x + pFwd->y * loc.diff.y + pFwd->z * loc.diff.z;
         if (x_acos__Ff(dot) > lbl_80282A40) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 34);
