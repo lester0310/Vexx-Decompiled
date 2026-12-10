@@ -13,7 +13,7 @@ int fn_80188234(void* self, float arg);
 int fn_801E9E6C(void* sub);
 void fn_801966B8(void* self);
 void fn_80174920(void* self);
-void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
+Vec3 ForwardInWorld__6CActorCFv(const void* self);
 void AddPhysics__6CActorFv(void* self);
 
 void fn_801885CC(char* self, const float* arg) {
@@ -41,22 +41,23 @@ void fn_801885CC(char* self, const float* arg) {
     fn_801EA1A4(sub, *(int*)(self + 0xA64), val);
 
     if (fn_80188234(self, zero) == 0) {
-        int ok = (fn_801E9E6C(sub) != 0);
+        int ok = 1;
+        if (fn_801E9E6C(sub) == 0) ok = 0;
         if (ok) {
             fn_801966B8(self);
             fn_80174920(self);
         }
-        if (ok)
+        int ok2 = ok;
+        if (ok2)
             return;
     }
 
-    Vec3 v;
-    volatile char pad[8];
-    Vec3* pv = &v;
     char* vt = *(char**)(self + 0x260);
     ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 30);
 
-    ForwardInWorld__6CActorCFv(pv, self);
+    Vec3 v = ForwardInWorld__6CActorCFv(self);
+    Vec3* pv = &v;
+    volatile char pad[8];
     v.x = -v.x * *(float*)(self + 0x434);
     v.y = *(float*)(self + 0x438);
     v.z = -v.z * *(float*)(self + 0x43C);
