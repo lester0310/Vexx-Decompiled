@@ -322,7 +322,7 @@ config.libs = [
             Object(NonMatching, "game/fullscreen_effects.cpp"),
             Object(NonMatching, "game/engine_states.cpp"),
             Object(NonMatching, "game/snapshot_effect.cpp"),
-            Object(NonMatching, "game/x_string_assign.cpp"),
+            Object(Matching, "game/x_string_assign.cpp"),
             Object(NonMatching, "game/x_string_ctors.cpp"),
             Object(Matching, "game/x_string_resize_raw.cpp"),
             Object(NonMatching, "game/x_strings.cpp"),

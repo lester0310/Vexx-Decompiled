@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| String replacement prologue stores its incoming removal argument too early; shrinking guard disappears | Address-taken frame setup order and separate shrink pseudo | Read the current length before filling the shared frame, and compute a local shrink count before its guard. x_string_assign matches 114/114 + 53/53 + 73/73 | [recovery evidence](x-string-assign-promotion-2026-12-09.md) |
 | Retail reloads `p->y`/`p->z` after unrelated stack stores; ours reuses or hoists them | alias.c gives no known base to a pseudo set twice; cse drops the memory entries | Reassign the pointer twice (`p = (T*)self; p = (T*)(self+off);`) and compute components into locals before storing; route pointer initialisers through a trivial `static inline` to change register numbering (`fn_801895c8`) | [batch 2](near-match-batch2-promotions-2026-12-09.md) |
 | Frame too small, and a pad you add lands at 8(r1) below the address-taken temps | `purge_addressof` gives address-taken (ADDRESSOF) scalars their stack slots last, in the order their address first escapes | Put the temps and the pad in one leading locals struct. If retail has space *after* the temps, build them in a struct inside a `static inline` helper called from the initializer of the object that comes first. For an 8-aligned spacer, read `((char*)&spacer)[4]` of a `long long` in a dead two-variable cycle (`fn_801b13b0`, `fn_801ba86c`, `fn_8017e384`, `player_cliff_climb_up`, `fn_8019c3c8`) | [batch 2](near-match-batch2-promotions-2026-12-09.md) |
 | Retail has an extra callee-saved `mr rA,rB` copy that ours folds away | gcse copy propagation and cse `make_regs_eqv`; gcse PRE | `T* b = a;` plus dead stores `a = 0;` inside the conditional block and at the end of the outer block (`fn_80189be4`, `fn_8019c3c8`). Or write the address expression again so PRE inserts the copy, or re-read the member behind `do{}while(0)` (`fn_801b0edc`) | [batch 2](near-match-batch2-promotions-2026-12-09.md) |
@@ -648,3 +649,7 @@ For fn_801b5050, retain `tmp = load; mass = tmp` in the guarded arm and redefine
 ## Pending-turn temporary lifetime
 
 In fn_80171858, reusing absDelta for delta minus maxTurn restores f0/f13 allocation. Declaring the output temporary after the inline call permits disjoint rotation/output lifetimes to reuse a stack slot; helper-local volatile padding preserves the retail frame. See [fn_80171858-promotion-2026-12-07.md](fn_80171858-promotion-2026-12-07.md).
+
+## String replacement frame setup
+
+For fn_80014AE8, read the backing string length before storing the removal argument into the shared frame. Keep the address-taken shrink field separate from the local shrink count used by its guard. This preserves the retail prologue and neg-dot guard. Allocation helpers also need a shared request local before callback selection to avoid duplicated argument setup. See [x-string-assign-promotion-2026-12-09.md](x-string-assign-promotion-2026-12-09.md).

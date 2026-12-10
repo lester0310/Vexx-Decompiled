@@ -712,5 +712,12 @@
     "class": "resolved",
     "worktree": "main",
     "notes": "MATCHED 2026-12-09 88/88, commit d026191 (near-match-batch2-promotions-2026-12-09.md)"
+  },
+  {
+    "unit": "x_string_assign",
+    "matched": 240,
+    "total": 240,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-09; all three functions (114/114,53/53,73/73). See x-string-assign-promotion-2026-12-09.md"
   }
 ]
