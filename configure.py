@@ -915,7 +915,7 @@ config.libs = [
         Object(NonMatching, "game/wallinfrontofplayer_13cplayerobjectcfrc10ccollision.cpp"),
         Object(NonMatching, "game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp"),
         Object(NonMatching, "game/calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf.cpp"),
-        Object(NonMatching, "game/fn_8017c5cc.cpp"),
+        Object(Matching, "game/fn_8017c5cc.cpp"),
         Object(Matching, "game/fn_8017c76c.cpp"),
         Object(NonMatching, "game/fn_8017c96c.cpp"),
         Object(NonMatching, "game/fn_8017cc58.cpp"),
