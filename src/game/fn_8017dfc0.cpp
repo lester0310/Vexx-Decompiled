@@ -1,6 +1,3 @@
-// NONMATCHING: 76/80 instructions (+16 bytes)
-// BLOCKER: bool-idiom
-// NOTES: li/bne/li/cmpwi bool temp; frame 56 vs 48
 
 // Vexx (GJXP51) - Span Area 1: fn_8017dfc0
 // Address: 0x8017DFC0 - 0x8017E100 (size 0x140)
@@ -30,20 +27,27 @@ public:
     };
 };
 
+// Inline bool member keeps retail's materialised flag (li 1 / bne / li 0 / cmpwi).
+struct Flags { unsigned int v; bool Has(unsigned m) const { return (v & m) != 0; } };
 int fn_8017DFC0(char* self) {
     int result = 0;
-    if ((*(unsigned int*)(self + 0xA5C) & 0x1000) != 0) {
+    // Frame spacer (fn_8019c3c8 lever): its address escapes after the
+    // iterator's, so purge_addressof places it at 16(r1) -> 56-byte frame;
+    // flow then deletes the dead acc cycle.
+    long long spacer;
+    int acc = 0, acc2 = 0;
+    void* chosen = 0;
+    float best = lbl_8027A724;
+    if (((Flags*)(self + 0xA5C))->Has(0x1000)) {
         char* level = *(char**)(self + 0x58);
         CActorTree* tree = *(CActorTree**)(level + 0xAC);
-        void* chosen = 0;
-        float best = lbl_8027A724;
 
         for (CActorTree::CIterator it(tree); it.HasMore(); fn_802256C0(&it)) {
             char* actor = (char*)*it;
             if (actor != self && fn_8017E100(self, actor)) {
                 if (chosen == 0) {
                     chosen = actor;
-                    fn_800D5650(self, chosen);
+                    best = fn_800D5650(self, chosen);
                 } else {
                     float d = fn_800D5650(self, actor);
                     float ad = d < lbl_8027A724 ? -d : d;
@@ -55,11 +59,12 @@ int fn_8017DFC0(char* self) {
                 }
             }
         }
-
-        if (chosen != 0) {
-            fn_8017E210(self, chosen);
-            result = 1;
-        }
+        acc = acc2 + ((char*)&spacer)[4];
+        acc2 = acc;
+    }
+    if (chosen != 0) {
+        fn_8017E210(self, chosen);
+        result = 1;
     }
     return result;
 }
