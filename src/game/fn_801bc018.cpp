@@ -1,16 +1,19 @@
-// NONMATCHING: 288/284 instructions (-16 bytes)
-// BLOCKER: register-matrix
-// NOTES: fn_801bc018 | 0/71 | 284 / 288 | Constructor store order and stack scratch layout differ around the empty `for
+// Levers: empty do{}while(0) after the base ctor call is a sched1 barrier that keeps
+// `q` (buf+4) in the loop preheader; buf+2 goes through a block-local copy `pp` so
+// local-alloc gives it r28 first; mutable lbl_80282C68 orders the lfs after the byte
+// stores; `int one` shares r29 with the byte store; last uses (0x644/0x600) written last
+// so sched1's register-weight tie-break emits the tail in retail order; int-returning
+// fn_80254E00 flips the arg-setup order.
 
 extern "C" {
-extern const float lbl_80282C68;
+extern float lbl_80282C68;
 extern char lbl_802BCBD8[];
 extern char lbl_802BF200[];
 extern char lbl_802C06E8[];
 
 void fn_801CF80C(void*);
 void fn_80254CC8(void*, void*);
-void fn_80254E00(void*, int, void*, void*);
+int fn_80254E00(void*, int, void*, void*);
 void fn_8023F044(void*, void*);
 
 void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
@@ -18,51 +21,57 @@ void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
     (void)arg3;
     (void)arg4;
     char* p = static_cast<char*>(self);
+    int buf[6];
+    int* pp0 = buf + 2;
 
     fn_801CF80C(self);
+    do { } while (0);
     *reinterpret_cast<void**>(p + 0x260) = lbl_802C06E8;
 
-    int buf[6];
+    int* q = buf + 4;
+    int* pb = buf;
     for (int i = 0; i < 6; i++) {
     }
 
     *reinterpret_cast<void**>(p + 0x260) = lbl_802BF200;
     *reinterpret_cast<int*>(p + 0x5C8) = 0;
     *reinterpret_cast<unsigned char*>(p + 0x3AF) = 0;
-    *reinterpret_cast<unsigned char*>(p + 0x3B3) = 1;
+    int one = 1;
+    *reinterpret_cast<unsigned char*>(p + 0x3B3) = one;
     *reinterpret_cast<float*>(p + 0x5D0) = lbl_80282C68;
-    fn_80254CC8(p + 0x5D4, buf);
+    int* pp = pp0;
+    pp0++;
+    fn_80254CC8(p + 0x5D4, pb);
 
     int flags = *reinterpret_cast<int*>(p + 0x44);
     flags = flags | 0x1000;
-    buf[2] = 0;
-    *reinterpret_cast<int*>(p + 0x44) = flags;
     *reinterpret_cast<int*>(p + 0x5E8) = -1;
-    *reinterpret_cast<void**>(p + 0x260) = lbl_802BCBD8;
     *reinterpret_cast<int*>(p + 0x5EC) = 0;
     *reinterpret_cast<int*>(p + 0x5F0) = 0;
     *reinterpret_cast<int*>(p + 0x5F4) = 0;
     *reinterpret_cast<int*>(p + 0x5F8) = 0;
+    buf[2] = 0;
     *reinterpret_cast<int*>(p + 0x5FC) = 1;
     *reinterpret_cast<int*>(p + 0x600) = 0;
     *reinterpret_cast<int*>(p + 0x604) = 0;
     *reinterpret_cast<int*>(p + 0x608) = 0;
+    *reinterpret_cast<int*>(p + 0x44) = flags;
+    pp[1] = 0;
     *reinterpret_cast<int*>(p + 0x60C) = 0;
-    buf[3] = 0;
-    fn_80254E00(p + 0x610, 6, buf + 2, buf + 4);
+    *reinterpret_cast<void**>(p + 0x260) = lbl_802BCBD8;
+    fn_80254E00(p + 0x610, 6, pp, q);
 
     *reinterpret_cast<int*>(p + 0x620) = 0;
     *reinterpret_cast<int*>(p + 0x624) = 0;
     fn_8023F044(p + 0x628, 0);
-    *reinterpret_cast<int*>(p + 0x644) = 0;
-
-    *reinterpret_cast<int*>(p + 0x600) = 1;
     *reinterpret_cast<int*>(p + 0x634) = 1;
     *reinterpret_cast<int*>(p + 0x638) = 1;
     *reinterpret_cast<int*>(p + 0x63C) = 0;
     *reinterpret_cast<int*>(p + 0x640) = 0;
     *reinterpret_cast<int*>(p + 0x648) = 1;
     *reinterpret_cast<int*>(p + 0x5F4) = 1;
+    *reinterpret_cast<int*>(p + 0x644) = 0;
+    *reinterpret_cast<int*>(p + 0x600) = 1;
 
     return self;
 }
