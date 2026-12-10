@@ -595,7 +595,7 @@ config.libs = [
             Object(Matching, "game/text_iterator_token.cpp"),
             Object(Matching, "game/text_iterator_setup.cpp"),
             Object(Matching, "game/text_iterator_ctor.cpp"),
-            Object(NonMatching, "game/text_iterator_advance.cpp"),
+            Object(Matching, "game/text_iterator_advance.cpp"),
             Object(Matching, "game/text_iterator_seek.cpp"),
             Object(Matching, "game/text_iterator_format.cpp"),
             Object(Matching, "game/text_iterator_render.cpp"),
