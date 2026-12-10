@@ -12,12 +12,6 @@ struct FixedVec {
     void** end;
     void** cap;
     void* buf[50];
-
-    inline FixedVec() {
-        begin = buf;
-        end = buf;
-        cap = buf + 50;
-    }
 };
 
 extern "C" {
@@ -33,20 +27,25 @@ void fn_80177EDC(char* self) {
     void* target = fn_80197AB0(self);
     if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) == 0) {
         if (target != 0) {
+            float t = *(float*)((char*)fn_80197AB0(self) + 0x758);
             float margin = lbl_8027A558;
-            float r = *(float*)((char*)fn_80197AB0(self) + 0x758) + margin;
+            float r = t + margin;
             const Vec3* pos = (const Vec3*)(self + 0x48);
             BBox box;
+            BBox* pb = &box;
             box.min.x = pos->x - r;
-            box.max.z = pos->z + r;
-            box.max.y = pos->y + r;
-            box.max.x = pos->x + r;
-            box.min.y = pos->y - r;
-            box.min.z = pos->z - r;
+            pb->max.x = pos->x + r;
+            pb->min.y = pos->y - r;
+            pb->max.y = pos->y + r;
+            pb->min.z = pos->z - r;
+            pb->max.z = pos->z + r;
 
             FixedVec list;
             volatile char pad[16];
-            fn_8004FE84(*(void**)(self + 0x58), &list, &box, 32);
+            list.begin = list.buf;
+            list.end = list.buf;
+            list.cap = list.buf + 50;
+            fn_8004FE84(*(void**)(self + 0x58), &list, pb, 32);
 
             float val = lbl_8027A55C;
             if (list.begin != list.end) {
