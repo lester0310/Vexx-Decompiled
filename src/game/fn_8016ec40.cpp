@@ -14,7 +14,7 @@ extern const float lbl_8027A1C4; // 15.0f
 extern const float lbl_8027A1C8; // 0.1f
 
 float fn_8016A064(void* self, float dt);
-void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
+int link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor); // result ignored; int return sets arg order
 void fn_8017A820(void* self, int flag);
 void fn_80197400(void* self, int flag);
 void Clear__20CRecentPlayerAttacks(void* attacks);
@@ -25,7 +25,7 @@ void fn_800D5944(void* self, int id);
 
 void fn_8016EC40(char* self, float dt) {
     Vec3 fwd;
-    volatile char pad[20];
+    volatile char pad[16];
     fn_8016A064(self, dt);
 
     if (*(int*)(self + 0x84C) == 0) {
@@ -48,26 +48,35 @@ void fn_8016EC40(char* self, float dt) {
         *(float*)(self + 0x588) = timer - dt;
         return;
     }
-
     if (*(int*)(self + 0x584) != 0) {
         typedef void (*VFn)(void*, int);
         char* vt = *(char**)(self + 0x260);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 223);
         return;
     }
-
+    const float* pk = &lbl_8027A1C4;
     ((CPlayerObject*)self)->EndAttack();
     fn_80197400(self, 1);
     Clear__20CRecentPlayerAttacks(self + 0x7C8);
 
     ForwardInWorld__6CActorCFv(&fwd, self);
-    Vec3* pFwd = &fwd;
-    float targetLen = lbl_8027A1C4;
-    float len = x_sqrt__Ff(pFwd->y * pFwd->y + fwd.x * fwd.x + pFwd->z * pFwd->z);
-    float mult = (len > zero) ? (targetLen / len) : zero;
-    pFwd->x *= mult;
-    pFwd->y *= mult;
-    pFwd->z *= mult;
+    Vec3* pFwd = &fwd; // set after the call: no cse with &fwd, sched1 hoists it
+    float targetLen = *pk;
+    float len = x_sqrt__Ff(fwd.x * fwd.x + pFwd->y * pFwd->y + pFwd->z * pFwd->z);
+    float t; // set twice: keeps the if/else (jump.c) alive
+    float mult;
+    if (len > zero) {
+        t = targetLen / len;
+        mult = t;
+    } else {
+        mult = zero;
+    }
+    t = pFwd->x * mult;
+    float y = pFwd->y * mult;
+    float z = pFwd->z * mult;
+    pFwd->x = t;
+    pFwd->y = y;
+    pFwd->z = z;
 
     fn_8019945C(self, &fwd, 1, lbl_8027A1C8);
 
@@ -83,8 +92,7 @@ void fn_8016EC40(char* self, float dt) {
         anim = 222;
     }
     fn_800D5944(self, anim);
-
-    *(int*)(self + 0x590) += 1;
     *(float*)(self + 0x588) = *(float*)(self + 0x384);
+    *(int*)(self + 0x590) += 1;
 }
 }
