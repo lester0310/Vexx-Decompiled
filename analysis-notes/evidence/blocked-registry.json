@@ -757,10 +757,10 @@
   },
   {
     "unit": "fn_8015f0bc",
-    "matched": 89,
+    "matched": 95,
     "total": 95,
-    "class": "scheduling",
-    "notes": "Saved candidate has correct size. Four Y/Z multiply and store differences and two scale-constant relocations. See near-match-follow-up-2026-12-10.md"
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-10, commit 9bd5a98. Shared inverse length and owned four-byte scale pool. See fn_8015f0bc-promotion-2026-12-10.md"
   },
   {
     "unit": "fn_801bac3c",
