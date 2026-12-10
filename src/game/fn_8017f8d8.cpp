@@ -24,12 +24,33 @@ float fn_8017F8D8(char* self) {
     int curId = pMode ? *pMode : 0;
     float speed = *FindModeEntry(curId)->pSpeed;
 
+    pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
     int m = 0;
     if (!isNull)
         m = *pMode;
 
     switch (m) {
+    case 47:
+    case 48:
+    case 49:
+        speed = *(float*)(self + 0x3FC);
+        break;
+    case 33:
+    case 34:
+    case 35:
+        speed = *(float*)(self + 0x4B4);
+        break;
+    case 30:
+        if (*(int*)(self + 0x8AC) == 2) {
+            speed = *(float*)(self + 0x49C);
+        } else {
+            int prevId = 0;
+            if (!isNull)
+                prevId = pMode[1];
+            speed = *FindModeEntry(prevId)->pSpeed;
+        }
+        break;
     case 1:
     case 2:
     case 3:
@@ -42,26 +63,6 @@ float fn_8017F8D8(char* self) {
         if (fn_80156684(_g_JinxedGame) != 0) {
             speed *= *(float*)(self + 0x4C8);
         }
-        break;
-    case 30:
-        if (*(int*)(self + 0x8AC) == 2) {
-            speed = *(float*)(self + 0x49C);
-        } else {
-            int prevId = 0;
-            if (!isNull)
-                prevId = pMode[1];
-            speed = *FindModeEntry(prevId)->pSpeed;
-        }
-        break;
-    case 33:
-    case 34:
-    case 35:
-        speed = *(float*)(self + 0x4B4);
-        break;
-    case 47:
-    case 48:
-    case 49:
-        speed = *(float*)(self + 0x3FC);
         break;
     }
     return speed;
