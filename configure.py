@@ -1436,7 +1436,7 @@ config.libs = [
         Object(NonMatching, "game/cvexxtextmessage_assignandformattext.cpp"),
         Object(Matching, "game/fn_801a2bbc.cpp"),
         Object(Matching, "game/fn_801a2c04.cpp"),
-        Object(NonMatching, "game/spawn_19ctextmessagehandlerfpcc5colorp6cactoriiifpc5color.cpp"),
+        Object(Matching, "game/spawn_19ctextmessagehandlerfpcc5colorp6cactoriiifpc5color.cpp"),
         Object(Matching, "game/fn_801a2df0.cpp"),
         Object(Matching, "game/fn_801a2e40.cpp"),
         Object(Matching, "game/fn_801a2eec.cpp"),

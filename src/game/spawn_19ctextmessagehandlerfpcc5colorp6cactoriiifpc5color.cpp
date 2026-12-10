@@ -32,14 +32,16 @@ extern float m_MaximumTextWidth__19CTextMessageHandler;
 
 void* __nw__FUi(unsigned int size);
 
-void __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
+void* __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
     void* self,
     const char* text,
     color col,
     CActor* parent,
-    int a, int b, int c,
-    float maxWidth,
-    float timeout,
+    // Retail passes 4 ints + 2 floats + a stack arg (customCol). maxWidth is
+    // listed before the ints so its f1 move lands between parent and a in the
+    // arg-setup RTL: that sets the pseudo live lengths that give retail's
+    // r28 (text) / r27-r25 (b,c,d) allocation.
+    float maxWidth, int a, int b, int c, int d, float timeout,
     const color* customCol
 );
 
@@ -48,17 +50,16 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
     const char* text,
     color col,
     CActor* parent,
-    int a, int b, int c,
+    int a, int b, int c, int d,
     float timeout,
     const color* customCol)
 {
     float f0 = lbl_8027DF84;
-    const char* s_text = text;
-    CActor* s_parent = parent;
-    int s_a = a;
-    int s_b = b;
-    int s_c = c;
-    const color* s_customCol = customCol;
+    // Frame spacer (+8): spacer's address escapes after push_back's &msg, so
+    // purge_addressof places it after msg (24); the acc/acc2 cycle survives
+    // cse1 and is deleted by flow, emitting no code.
+    long long spacer;
+    int acc, acc2;
 
     if (timeout < f0) {
         char* active = *(char**)(handler + 0x27C);
@@ -68,7 +69,7 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
         }
 
         if (m_Messages__19CTextMessageHandler != 0) {
-            while (m_Messages__19CTextMessageHandler->_end_of_storage > m_Messages__19CTextMessageHandler->_finish) {
+            if (m_Messages__19CTextMessageHandler->_end_of_storage > m_Messages__19CTextMessageHandler->_finish) do {
                 CVexxTextMessage* last = *(m_Messages__19CTextMessageHandler->_end_of_storage - 1);
                 if (last != 0) {
                     typedef void (*VFunc)(void*, int);
@@ -78,17 +79,14 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
                     fn((char*)last + off, 3);
                 }
                 m_Messages__19CTextMessageHandler->pop_back();
-                if (m_Messages__19CTextMessageHandler->_end_of_storage <= m_Messages__19CTextMessageHandler->_finish) {
-                    break;
-                }
-            }
+                acc2 = acc;
+            } while (m_Messages__19CTextMessageHandler->_end_of_storage > m_Messages__19CTextMessageHandler->_finish);
         }
         return;
     }
 
-    void* mem = __nw__FUi(776);
-    __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
-        mem, s_text, col, s_parent, s_a, s_b, s_c, m_MaximumTextWidth__19CTextMessageHandler, timeout, s_customCol
+    CVexxTextMessage* msg = (CVexxTextMessage*)__ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
+        __nw__FUi(776), text, col, parent, m_MaximumTextWidth__19CTextMessageHandler, a, b, c, d, timeout, customCol
     );
 
     if (m_Messages__19CTextMessageHandler == 0) {
@@ -98,7 +96,7 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
         m_Messages__19CTextMessageHandler->reserve(5);
     }
 
-    CVexxTextMessage* msg = (CVexxTextMessage*)mem;
     m_Messages__19CTextMessageHandler->push_back(msg);
+    acc = acc2 + ((char*)&spacer)[4];
 }
 }
