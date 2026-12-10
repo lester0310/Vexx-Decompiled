@@ -1777,7 +1777,7 @@ config.libs = [
         Object(Matching, "game/fn_801ab47c.cpp"),
         Object(NonMatching, "game/fn_801ab574.cpp"),
         Object(NonMatching, "game/fn_801ab75c.cpp"),
-        Object(NonMatching, "game/fn_801ab980.cpp"),
+        Object(Matching, "game/fn_801ab980.cpp"),
         Object(Matching, "game/fn_801abaa0.cpp"),
         Object(Matching, "game/fn_801abc10.cpp"),
         Object(Matching, "game/handleportalcrossed_13cjinxedcamerafp7cportalp6cactor.cpp"),
