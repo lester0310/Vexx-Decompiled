@@ -422,7 +422,7 @@ config.libs = [
             Object(Matching, "game/astani_scroll_offset.cpp"),
             Object(Matching, "game/astani_glyph_texture.cpp"),
             Object(Matching, "game/hud_meter_fill.cpp"),
-            Object(NonMatching, "game/hud_meter_ticks.cpp"),
+            Object(Matching, "game/hud_meter_ticks.cpp"),
             Object(Matching, "game/hud_timer_digits.cpp"),
             Object(Matching, "game/hud_icon_render.cpp"),
             Object(Matching, "game/player_actor_query.cpp"),
