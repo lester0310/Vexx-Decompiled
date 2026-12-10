@@ -708,7 +708,7 @@ config.libs = [
         Object(Matching, "game/cgameevent_createlinkevent.cpp"),
         Object(NonMatching, "game/fn_8016043c.cpp"),
         Object(Matching, "game/fn_8016062c.cpp"),
-        Object(NonMatching, "game/fn_801607fc.cpp"),
+        Object(Matching, "game/fn_801607fc.cpp"),
         Object(Matching, "game/apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp"),
         Object(Matching, "game/fn_801609dc.cpp"),
         Object(NonMatching, "game/fn_80160b68.cpp"),
