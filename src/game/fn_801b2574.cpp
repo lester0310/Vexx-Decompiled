@@ -7,27 +7,32 @@ int x_strcmp__FPCcT0(const char*, const char*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void fn_802256C0(void*);
 
-static inline bool HasPtr(const void* p) {
-    return p != 0;
+static inline bool HasPtr(const void* p) { return p != 0; }
+static inline char* First(char* list) {
+    char* r = 0;
+    if (*(int*)(list + 8) != 0) {
+        r = *(char**)list;
+    }
+    return r;
 }
 
 void fn_801B2574(char* self) {
     fn_801C42D0(self);
 
     char* level = *(char**)(self + 0x58);
-    char* list = *(char**)(level + 0xAC);
-    char* iter = 0;
-    if (*(int*)(list + 8) != 0) {
-        iter = *(char**)list;
-    }
+    char* iter = First(*(char**)(level + 0xAC));
+    char** p = &iter;
 
-    while (HasPtr(iter)) {
+    goto test;
+    for (;;) {
         if (x_strcmp__FPCcT0(*(const char**)(iter + 0x74), lbl_802A7BFC) == 0) {
             link__t8safe_ptr1Z6CActorP6CActor(self + 0x648, iter);
         } else if (x_strcmp__FPCcT0(*(const char**)(iter + 0x74), lbl_802A7C00) == 0) {
             link__t8safe_ptr1Z6CActorP6CActor(self + 0x654, iter);
         }
-        fn_802256C0(&iter);
+        fn_802256C0(p);
+test:
+        if (!HasPtr(iter)) break;
     }
 }
 }
