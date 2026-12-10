@@ -50,27 +50,27 @@
   },
   {
     "unit": "player_portal_enter",
-    "matched": 284,
+    "matched": 280,
     "total": 280,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "vexx-opus-3",
-    "notes": "player_portal_enter | 0/71 | 280/284 | frame 64 vs 56; retail reloads forward.y from the local (lfs 4(r30)) for the dot product, source constant-folds it (fmuls f0,f31,f31); matched reference fn_80195150 avoids the local copy"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "player_swim_drift",
-    "matched": 268,
+    "matched": 272,
     "total": 272,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w16-a",
-    "notes": "### player_swim_drift (fn_80178B20) \u2014 BLOCKED (size 268/272 B)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801607fc",
-    "matched": 256,
+    "matched": 260,
     "total": 260,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w15-c",
-    "notes": "### fn_801607fc \u2014 BLOCKED"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "player_swim_input",
@@ -130,19 +130,19 @@
   },
   {
     "unit": "fn_8019ac68",
-    "matched": 216,
+    "matched": 220,
     "total": 220,
-    "class": "frame-size",
+    "class": "resolved",
     "worktree": "vexx-w14-a",
-    "notes": "fn_8019ac68 | BLOCKED | size 216/220 (one instruction short); reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_8019b570",
-    "matched": 212,
+    "matched": 216,
     "total": 216,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w13-e",
-    "notes": "Units: fn_8015ecd8, fn_801715cc, fn_8019b570, fn_801a34c4, fn_801a359c, fn_801b05a0.; reviewed 2026-11-23, no exact candidate. See other-five-promotions-2026-11-23.md."
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_8019af9c",
@@ -202,11 +202,11 @@
   },
   {
     "unit": "fn_80170598",
-    "matched": 76,
+    "matched": 78,
     "total": 78,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Reviewed 2026-11-23: production strictly 304/312 bytes (historical 76/78 is an instruction count, not a strict match count). 133 isolated probes restore size/r30 but retain vector pointer/FPR allocation differences; no promotion. See big-five-promotions-2026-11-23.md."
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_8017a3e4",
@@ -267,11 +267,11 @@
   },
   {
     "unit": "text_iterator_advance",
-    "matched": 41,
+    "matched": 78,
     "total": 78,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "r17a-2",
-    "notes": "12-float initialiser store order"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "text_iterator_format",
@@ -372,11 +372,11 @@
   },
   {
     "unit": "fn_8016de90",
-    "matched": 52,
+    "matched": 58,
     "total": 58,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Retail saves only r31 (stw r31, 44(r1)); compiler allocates r30 and emits stmw r30 across vector angle builds"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_80179970",
@@ -479,19 +479,19 @@
   },
   {
     "unit": "fn_801ab980",
-    "matched": 65,
+    "matched": 72,
     "total": 72,
-    "class": "named-constant-pool",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "External .rodata pool bias without section ownership (lbl_80280F64/8/C/70)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801ae968",
-    "matched": 65,
+    "matched": 55,
     "total": 72,
-    "class": "named-constant-pool",
+    "class": "scheduling",
     "worktree": "main",
-    "notes": "External .rodata pool bias without section ownership (lbl_80281514-28)"
+    "notes": "Batch 5: best 55/72 (kit/best). Float load order 518-first due to sched1 dependent-count priority; see near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "player_swim_idle",
@@ -503,11 +503,11 @@
   },
   {
     "unit": "fn_801ba744",
-    "matched": 68,
+    "matched": 74,
     "total": 74,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Stack frame / register allocation matrix: retail 64 B frame with stmw r26 at 32(r1) and 4 float parameter slots; compiler allocates 56 B"
+    "notes": "MATCHED 2026-12-09 (near-match batch 5). See near-match-batch5-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801a3674",
