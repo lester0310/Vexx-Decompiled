@@ -42,11 +42,11 @@
   },
   {
     "unit": "csun_setup",
-    "matched": 284,
+    "matched": 288,
     "total": 288,
-    "class": "frame-size",
+    "class": "resolved",
     "worktree": "vexx-w16-c",
-    "notes": "csun_setup | 71/72 (284/288 B) | class 3: retail frame 64 vs compiled 56, identical saved set; residual store/"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "player_portal_enter",
@@ -74,19 +74,19 @@
   },
   {
     "unit": "player_swim_input",
-    "matched": 252,
+    "matched": 256,
     "total": 256,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "vexx-w8-a",
-    "notes": "## player_swim_input (`fn_80178A20`)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_80189790",
-    "matched": 248,
+    "matched": 252,
     "total": 252,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w15-b",
-    "notes": "## fn_80189790; reviewed 2026-11-23, no exact candidate. See other-five-promotions-2026-11-23.md."
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801a3bbc",
@@ -194,11 +194,11 @@
   },
   {
     "unit": "fn_8016e194",
-    "matched": 72,
+    "matched": 77,
     "total": 77,
-    "class": "frame-size",
+    "class": "resolved",
     "worktree": "r17a-1",
-    "notes": "frame 64 vs 56, same saved set; mfcr/rlwinm bool idiom"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_80170598",
@@ -227,11 +227,11 @@
   },
   {
     "unit": "fn_8017dfc0",
-    "matched": 76,
+    "matched": 80,
     "total": 80,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "r17a-5",
-    "notes": "li/bne/li/cmpwi bool temp; frame 56 vs 48"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_80188da8",
@@ -275,11 +275,11 @@
   },
   {
     "unit": "text_iterator_format",
-    "matched": 41,
+    "matched": 77,
     "total": 77,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "r17a-2",
-    "notes": "12-float initialiser store order"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_80161c30",
@@ -449,9 +449,9 @@
     "unit": "fn_801b2574",
     "matched": 50,
     "total": 50,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Loop-invariant lis hoisting: target recomputes lis inside loop; GCC hoists into r28/r29"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801b3dd4",
@@ -495,11 +495,11 @@
   },
   {
     "unit": "player_swim_idle",
-    "matched": 65,
+    "matched": 72,
     "total": 72,
-    "class": "named-constant-pool",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "External .rodata pool bias without section ownership (lbl_8027A558/C)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_801ba744",
@@ -553,11 +553,11 @@
   },
   {
     "unit": "player_attack_recovery",
-    "matched": 58,
+    "matched": 62,
     "total": 62,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Closed Class 6 compiler idiom (subfic/adde into cr7 booleanized pointer check)"
+    "notes": "MATCHED 2026-12-09 (near-match batch 4). See near-match-batch4-promotions-2026-12-09.md"
   },
   {
     "unit": "fn_80167510",
