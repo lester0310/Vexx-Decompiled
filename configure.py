@@ -445,7 +445,7 @@ config.libs = [
             Object(NonMatching, "game/collision_channels_actor_physics_suite.cpp"),
             Object(Matching, "game/player_angle_smoothing.cpp"),
             Object(Matching, "game/player_action_value.cpp"),
-            Object(NonMatching, "game/player_swim_input.cpp"),
+            Object(Matching, "game/player_swim_input.cpp"),
             Object(Matching, "game/player_swim_surface.cpp"),
             Object(Matching, "game/player_water_dampening.cpp"),
             Object(Matching, "game/player_swim_idle.cpp"),

@@ -1,9 +1,11 @@
-// NONMATCHING: 252/256 instructions (+16 bytes)
-// BLOCKER: bool-idiom
-// NOTES: ## player_swim_input (`fn_80178A20`)
+// player_swim_input (`fn_80178A20`) -- matches retail 64/64.
+// Levers: hoisted &lbl_8027A5A4 (lis r30 across the call), in-place input
+// -=/*=, min via ternary (separate result reg + fmr), function-scope float
+// shared by `maximum` and `previous` (global-alloc priority -> f12),
+// mutable lbl_8027A5A0 (lfs after the store), volatile pad for the 32-byte frame.
 
 extern "C" {
-extern const float lbl_8027A5A0;
+extern float lbl_8027A5A0;
 extern const float lbl_8027A5A4;
 extern const float lbl_8027A5A8;
 extern const float lbl_8027A5AC;
@@ -16,28 +18,31 @@ float fn_80251A60(const void*, int);
 float fn_80178A20(void* player)
 {
     char* p = static_cast<char*>(player);
+    volatile int pad[2];
+    float maximum;
     float desired = lbl_8027A5A0;
+    const float* pk = &lbl_8027A5A4;
     float input = fn_80251A60(p + 0x530, 11);
 
-    if (input > lbl_8027A5A4)
+    if (input > *pk)
     {
-        float normalized = (input - lbl_8027A5A4) * lbl_8027A5AC;
+        input -= *pk;
+        input *= lbl_8027A5AC;
         int mode = *reinterpret_cast<int*>(p + 0x8AC);
-        float maximum = *reinterpret_cast<float*>(p + 0x3AC);
+        maximum = *reinterpret_cast<float*>(p + 0x3AC);
         if (mode == 3)
             maximum = *reinterpret_cast<float*>(p + 0x3D8);
 
-        float curve = normalized * normalized * 2.0f;
-        if (lbl_8027A5A8 <= curve)
-            curve = lbl_8027A5A8;
-        desired = curve * maximum;
+        float curve = input * input * 2.0f;
+        float result = lbl_8027A5A8 <= curve ? lbl_8027A5A8 : curve;
+        desired = result * maximum;
     }
 
     float force = *reinterpret_cast<float*>(p + 0xCA4);
     if (desired > force)
     {
-        float previous = *reinterpret_cast<float*>(p + 0xCA0);
-        float value = previous + (desired - previous) * lbl_8027A5B0;
+        maximum = *reinterpret_cast<float*>(p + 0xCA0);
+        float value = maximum + (desired - maximum) * lbl_8027A5B0;
         *reinterpret_cast<float*>(p + 0xCA4) = value;
 
         float magnitude = value < lbl_8027A5A0 ? -value : value;
