@@ -2,12 +2,19 @@ struct Slot16 {
     int active;
     float x, y, z;
 };
+struct Self {
+    char pad0[0x144];
+    int* mode;
+    char pad1[0xC4C - 0x148];
+    Slot16 slots[5];
+    float timer;
+};
 
 extern "C" {
 extern const float lbl_8027BEE8;
 extern const float lbl_8027BEEC;
-
 void fn_80180E90(char* self) {
+    Self* p = (Self*)self;
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
     int m1 = 0;
@@ -21,14 +28,13 @@ void fn_80180E90(char* self) {
             return;
     }
 
-    if (*(float*)(self + 0xC9C) <= lbl_8027BEE8)
+    if (!(p->timer > lbl_8027BEE8))
         return;
 
     Slot16* slot = 0;
-    Slot16* arr = (Slot16*)(self + 0xC4C);
     for (int i = 0; i < 5; i++) {
-        if (arr[i].active == 0) {
-            slot = &arr[i];
+        if (p->slots[i].active == 0) {
+            slot = &p->slots[i];
             break;
         }
     }
@@ -36,10 +42,10 @@ void fn_80180E90(char* self) {
     if (slot != 0) {
         float z = lbl_8027BEEC;
         slot->active = 1;
-        slot->z = z;
         slot->y = z;
         slot->x = z;
-        *(float*)(self + 0xC9C) = z;
+        slot->z = z;
+        p->timer = z;
 
         typedef void (*VFn)(void*, int);
         char* vt = *(char**)(self + 0x260);
