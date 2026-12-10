@@ -487,11 +487,11 @@
   },
   {
     "unit": "fn_801ae968",
-    "matched": 55,
+    "matched": 60,
     "total": 72,
     "class": "scheduling",
     "worktree": "main",
-    "notes": "Saved 55/72 candidate reproduced 2026-12-10. Remaining differences are the float loads and initialization stores starting at 0x40. See near-match-follow-up-2026-12-10.md"
+    "notes": "Saved 60/72 candidate with correct size. The first difference is at 0x44, with initialization scheduling differences through the last zero store at 0xAC. See fn_801ae968-scheduling-follow-up-2026-12-10.md"
   },
   {
     "unit": "player_swim_idle",
