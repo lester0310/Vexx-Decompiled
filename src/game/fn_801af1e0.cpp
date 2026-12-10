@@ -26,8 +26,8 @@ void fn_801AF1E0(char* self) {
     }
 
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-    float dz = *(float*)(self + 0x50) - *(float*)(player + 0x50);
     float dx = *(float*)(self + 0x48) - *(float*)(player + 0x48);
+    float dz = *(float*)(self + 0x50) - *(float*)(player + 0x50);
     if (!(dx * dx + dz * dz < lbl_8031EAC4))
         return;
 
@@ -50,10 +50,13 @@ void fn_801AF1E0(char* self) {
     const Vec3* myPos = (const Vec3*)(self + 0x48);
     loc.diff = *(const Vec3*)(p2 + 0x48);
 
-    float eps = lbl_80281564;
-    float zero = lbl_80281560;
+    // Separate the constant addresses from their loads for retail scheduling.
+    const float* epsPtr = &lbl_80281564;
+    const float* zeroPtr = &lbl_80281560;
+    float eps = *epsPtr;
+    float zero = *zeroPtr;
 
-    float sq1 = pFwd->z * pFwd->z + pFwd->x * pFwd->x;
+    float sq1 = pFwd->x * pFwd->x + pFwd->z * pFwd->z;
     loc.diff.x -= myPos->x;
     loc.diff.y -= myPos->y;
     loc.diff.z -= myPos->z;
@@ -67,7 +70,7 @@ void fn_801AF1E0(char* self) {
     }
 
     loc.diff.y = zero;
-    float sq2 = loc.diff.z * loc.diff.z + loc.diff.x * loc.diff.x;
+    float sq2 = loc.diff.x * loc.diff.x + loc.diff.z * loc.diff.z;
     bool ok2 = (sq2 >= eps);
     if (ok2) {
         float inv = x_1oversqrt__Ff(sq2);
@@ -75,7 +78,7 @@ void fn_801AF1E0(char* self) {
         loc.diff.z *= inv;
     }
 
-    float dot = pFwd->y * loc.diff.y + pFwd->x * loc.diff.x + pFwd->z * loc.diff.z;
+    float dot = pFwd->x * loc.diff.x + pFwd->y * loc.diff.y + pFwd->z * loc.diff.z;
     if (dot > lbl_8031EACC) {
         typedef void (*VFn)(void*, int);
         char* vt = *(char**)(self + 0x260);
