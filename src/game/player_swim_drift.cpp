@@ -1,6 +1,9 @@
-// NONMATCHING: 268/272 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: ### player_swim_drift (fn_80178B20) — BLOCKED (size 268/272 B)
+// player_swim_drift (fn_80178B20)
+// Levers: dir.Y sum computed into a local before the dir.X store (flips the
+// sched1 lis order: lbl_8027A5BC before lbl_8031E3A8); vector3* d pointer temp
+// for mixed direct/pointer stores + call arg (mr r8,r9); hoisted
+// 'const float* pk = &lbl_802A7A20' places the lfs f1 early; volatile int
+// dummy[2] for the 184-byte frame.
 
 #include "game/actor_internal.hpp"
 
@@ -21,41 +24,36 @@ extern const float lbl_802A7A20;
 extern "C" int fn_80178B20(void* self) {
     char* p = (char*)self;
     int result = 0;
-    const vector3* g = &lbl_8031E3A8;
-
     vector3 dir;
+    const vector3* g = &lbl_8031E3A8;
+    vector3* d = &dir;
+    float ny = g->Y + lbl_8027A5B8;
     dir.X = lbl_8027A5BC;
-    dir.Y = g->Y + lbl_8027A5B8;
-    dir.Z = lbl_8027A5BC;
-
+    d->Y = ny;
+    d->Z = lbl_8027A5BC;
     char collision[104];
+    const float* pk = &lbl_802A7A20;
     void* hit = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-        *(void**)(p + 88), collision, p, 3, (const vector3*)(p + 72), &dir, lbl_802A7A20);
+        *(void**)(p + 88), collision, p, 3, (const vector3*)(p + 72), d, *pk);
     if (hit != 0) {
         vector3 pos;
-        volatile int dummy[4];
-        (void)dummy;
+        volatile int dummy[2];
         SourcePosition__10CCollisionCFv(&pos, collision);
-
         float dy = g->Y;
         if (dy < lbl_8027A5BC)
             dy = -dy;
         pos.Y += dy;
-
         if (FluidRegionContaining__6CLevelCFRC7vector3(*(void**)(p + 88), &pos) == 0) {
             SetPosition__6CActorFRC7vector3(p, &pos);
             result = 1;
-
             char* vtable = *(char**)(p + 608);
             short offset = *(short*)(vtable + 608);
             typedef void (*Callback)(void*, int);
             Callback callback = *(Callback*)(vtable + 612);
             callback(p + offset, 1);
-
             fn_80197A34(p);
         }
     }
-
     *(int*)(p + 3144) = result;
     return result;
 }
