@@ -1,65 +1,94 @@
-#include "game/view.hpp"
-
 extern "C" {
-    view* ENG_GetActiveView(void);
-    void fn_80012200(float, float, float);
-    void fn_80012624(float, float, float);
-    void fn_80012AD8(float, float, float);
+struct Color { unsigned char r,g,b,a; };
+struct Param { int value[10]; int index; inline const int& Get() const {return value[index];}inline void Set(int n){value[index]=n;} };
+extern int _s_bEND_FogLocked;
+extern unsigned int lbl_802E7B6C;
+extern Param lbl_802E7D84,lbl_802E7DDC,lbl_802E7DB0,lbl_802E7E08,lbl_802E7E34;
+extern const int lbl_80258D0C[];
+extern float lbl_80258C40,lbl_80258C44,lbl_80258C90,lbl_80258C94,lbl_80258C98;
+extern float lbl_80258C9C,lbl_80258CA0,lbl_80258CA4;
+void fn_80012200(int,int,int,int);
+void fn_80012624(int,int,int,int,int,int);
+void fn_80012AD8(Color,float,float,float,float,float,float,float,float,float);
+void *ENG_GetActiveView__Fv();
+void GetZLimits__C4viewRfT1(void*,float*,float*);
+void fn_8002E71C(int,Color,float,float,float,float);
+void fn_8002E1F4(int,Color);
+void fn_80013D28(int,int) {}
+void fn_80013D2C(int) {_s_bEND_FogLocked=0;}
+void ENG_SetFogLocked__Fi(int locked){_s_bEND_FogLocked=locked;}
+void fn_80013D48(int a,int b,int c){fn_80012200(168,a,b,c);}
+void fn_80013D7C(int a,int b,int c,int d,int e){fn_80012624(144,a,b,c,d,e);}
+void fn_80013DC0(int a,int b,int c,int d,int e){unsigned old=lbl_802E7B6C;lbl_802E7B6C=(old&~4U)|3;fn_80012624(144,a,b,c,d,e);lbl_802E7B6C=old;}
+void fn_80013E24(const Color&color,float a,float b,float c,float d,float e){fn_80012AD8(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
+extern const char debugPadding[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+void fn_80013E6C(){fn_80013D28(1,65535);}
+void fn_80013E98(){Color color;
+ if(lbl_802E7D84.Get()) {
+  unsigned packed=lbl_802E7DDC.Get();
+  color.r=packed>>24;color.g=(packed&0x00ff0000)>>16;color.b=(packed&0x0000ff00)>>8;color.a=255;
+  float nearZ,farZ;GetZLimits__C4viewRfT1(ENG_GetActiveView__Fv(),&nearZ,&farZ);
+  fn_8002E71C(lbl_80258D0C[lbl_802E7DB0.Get()],color,
+   ((float*)lbl_802E7E08.value)[lbl_802E7E08.index],((float*)lbl_802E7E34.value)[lbl_802E7E34.index],nearZ,farZ);
+ }else{color.r=0;color.g=0;color.b=0;color.a=0;fn_8002E71C(0,color,0.0f,1.0f,0.1f,1.0f);}
 }
+struct Color4 { unsigned char c[4]; };
+extern unsigned char lbl_8029CB34;
+extern unsigned char lbl_8029CB35;
+extern unsigned char lbl_8029CB36;
+extern unsigned char lbl_8029CB37;
+extern unsigned char lbl_8029CB38;
+extern unsigned char lbl_8029CB39;
+extern unsigned char lbl_8029CB3A;
+extern unsigned char lbl_8029CB3B;
+extern unsigned char lbl_8029CB3C;
+extern unsigned char lbl_8029CB3D;
+extern unsigned char lbl_8029CB3E;
+extern unsigned char lbl_8029CB3F;
+extern unsigned char lbl_8029CB40;
+extern unsigned char lbl_8029CB41;
+extern unsigned char lbl_8029CB42;
+extern unsigned char lbl_8029CB43;
+extern unsigned char lbl_8029CB44;
+extern unsigned char lbl_8029CB45;
+extern unsigned char lbl_8029CB46;
+extern unsigned char lbl_8029CB47;
+extern unsigned char lbl_8029CB48;
+extern unsigned char lbl_8029CB49;
+extern unsigned char lbl_8029CB4A;
+extern unsigned char lbl_8029CB4B;
+extern unsigned char lbl_8029CB4C;
+extern unsigned char lbl_8029CB4D;
+extern unsigned char lbl_8029CB4E;
+extern unsigned char lbl_8029CB4F;
+extern unsigned char lbl_8029CB50;
+extern unsigned char lbl_8029CB51;
+extern unsigned char lbl_8029CB52;
+extern unsigned char lbl_8029CB53;
 
-static int s_bENG_FogLocked = 0;
-
-void fn_80013D28(void)
-{
+void fn_80013FC4(int index,float value) { if(value<lbl_80258C9C)value=lbl_80258C9C;if(value>lbl_80258CA0)value=lbl_80258CA0;switch(index){
+case 0:lbl_8029CB34=(int)(value*lbl_80258CA4);break;
+case 1:lbl_8029CB35=(int)(value*lbl_80258CA4);break;
+case 2:lbl_8029CB36=(int)(value*lbl_80258CA4);break;
+case 3:lbl_8029CB37=(int)(value*lbl_80258CA4);break;
+case 4:lbl_8029CB38=(int)(value*lbl_80258CA4);break;
+case 5:lbl_8029CB39=(int)(value*lbl_80258CA4);break;
+case 6:lbl_8029CB3A=(int)(value*lbl_80258CA4);break;
+case 7:lbl_8029CB3B=(int)(value*lbl_80258CA4);break;
+case 8:lbl_8029CB3C=(int)(value*lbl_80258CA4);break;
+case 9:lbl_8029CB3D=(int)(value*lbl_80258CA4);break;
+case 10:lbl_8029CB3E=(int)(value*lbl_80258CA4);break;
+case 11:lbl_8029CB3F=(int)(value*lbl_80258CA4);break;
+case 12:lbl_8029CB40=(int)(value*lbl_80258CA4);break;
+case 13:lbl_8029CB41=(int)(value*lbl_80258CA4);break;
+case 14:lbl_8029CB42=(int)(value*lbl_80258CA4);break;
+case 16:break;case 15:lbl_8029CB43=(int)(value*lbl_80258CA4);break;
+}}
+inline static bool different(const Color4&a,const Color4&b){return a.c[0]!=b.c[0] || a.c[1]!=b.c[1] || a.c[2]!=b.c[2] || a.c[3]!=b.c[3];}
+void fn_800142B8(int force){
+if(force || ((Color4*)&lbl_8029CB44)->c[0]!=((Color4*)&lbl_8029CB34)->c[0] || ((Color4*)&lbl_8029CB44)->c[1]!=((Color4*)&lbl_8029CB34)->c[1] || ((Color4*)&lbl_8029CB44)->c[2]!=((Color4*)&lbl_8029CB34)->c[2] || ((Color4*)&lbl_8029CB44)->c[3]!=((Color4*)&lbl_8029CB34)->c[3]){fn_8002E1F4(0,*(Color*)&lbl_8029CB34);*(Color4*)&lbl_8029CB44=*(Color4*)&lbl_8029CB34;}
+if(force || ((Color4*)&lbl_8029CB48)->c[0]!=((Color4*)&lbl_8029CB38)->c[0] || ((Color4*)&lbl_8029CB48)->c[1]!=((Color4*)&lbl_8029CB38)->c[1] || ((Color4*)&lbl_8029CB48)->c[2]!=((Color4*)&lbl_8029CB38)->c[2] || ((Color4*)&lbl_8029CB48)->c[3]!=((Color4*)&lbl_8029CB38)->c[3]){fn_8002E1F4(1,*(Color*)&lbl_8029CB38);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
+if(force || ((Color4*)&lbl_8029CB4C)->c[0]!=((Color4*)&lbl_8029CB3C)->c[0] || ((Color4*)&lbl_8029CB4C)->c[1]!=((Color4*)&lbl_8029CB3C)->c[1] || ((Color4*)&lbl_8029CB4C)->c[2]!=((Color4*)&lbl_8029CB3C)->c[2] || ((Color4*)&lbl_8029CB4C)->c[3]!=((Color4*)&lbl_8029CB3C)->c[3]){fn_8002E1F4(2,*(Color*)&lbl_8029CB3C);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
+if(force || ((Color4*)&lbl_8029CB50)->c[0]!=((Color4*)&lbl_8029CB40)->c[0] || ((Color4*)&lbl_8029CB50)->c[1]!=((Color4*)&lbl_8029CB40)->c[1] || ((Color4*)&lbl_8029CB50)->c[2]!=((Color4*)&lbl_8029CB40)->c[2] || ((Color4*)&lbl_8029CB50)->c[3]!=((Color4*)&lbl_8029CB40)->c[3]){fn_8002E1F4(3,*(Color*)&lbl_8029CB40);*(Color4*)&lbl_8029CB50=*(Color4*)&lbl_8029CB40;}
 }
-
-void fn_80013D2C(int mode)
-{
-}
-
-void ENG_SetFogLocked(int bLocked)
-{
-    s_bENG_FogLocked = bLocked;
-}
-
-void fn_80013D48(float x, float y)
-{
-    fn_80012200(x, y, 1.0f);
-}
-
-void fn_80013D7C(float x, float y)
-{
-    fn_80012624(x, y, 1.0f);
-}
-
-void fn_80013DC0(float x, float y, float z)
-{
-    fn_80012624(x, y, z);
-}
-
-void fn_80013E24(float a)
-{
-    fn_80012AD8(0.0f, 0.0f, a);
-}
-
-void fn_80013E6C(void)
-{
-    fn_80013D28();
-}
-
-void fn_80013E98(void)
-{
-    view* v = ENG_GetActiveView();
-    if (v) {
-        float nearZ, farZ;
-        v->GetZLimits(nearZ, farZ);
-    }
-}
-
-void fn_80013FC4(void)
-{
-}
-
-void fn_800142B8(void)
-{
 }

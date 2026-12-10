@@ -320,7 +320,7 @@ config.libs = [
             Object(NonMatching, "game/view_horizontal_look.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/view_cleanup.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/fullscreen_effects.cpp"),
-            Object(NonMatching, "game/engine_states.cpp"),
+            Object(Matching, "game/engine_states.cpp"),
             Object(NonMatching, "game/snapshot_effect.cpp"),
             Object(Matching, "game/x_string_assign.cpp"),
             Object(NonMatching, "game/x_string_ctors.cpp"),

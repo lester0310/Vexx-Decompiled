@@ -95,6 +95,7 @@ game/fullscreen_effects.cpp:
 
 game/engine_states.cpp:
 	.text       start:0x80013D28 end:0x800144D8
+	.rodata     start:0x80258C40 end:0x80258C9C
 
 game/snapshot_effect.cpp:
 	.text       start:0x800144D8 end:0x80014AE8

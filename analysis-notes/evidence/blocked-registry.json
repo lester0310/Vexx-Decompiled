@@ -726,5 +726,12 @@
     "total": 401,
     "class": "resolved",
     "notes": "MATCHED 2026-12-09; 15/15 routines. See platform-dvd-memory-bridge-promotion-2026-12-09.md"
+  },
+  {
+    "unit": "engine_states",
+    "matched": 492,
+    "total": 492,
+    "class": "resolved",
+    "notes": "MATCHED 2026-12-09; 11/11 functions, owned pool and strict verifier. See engine-states-promotion-2026-12-09.md"
   }
 ]
