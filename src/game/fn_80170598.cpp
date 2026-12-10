@@ -1,37 +1,32 @@
-// NONMATCHING: 76/78 instructions (+8 bytes)
-// BLOCKER: register-matrix
-// NOTES: retail keeps this+0x3880 in r30; ours addresses from r31
-
 // Vexx (GJXP51) - Span Area 1: fn_80170598
 // Address: 0x80170598 - 0x801706D0 (size 0x138)
 
-struct vector3 {
-    float x;
-    float y;
-    float z;
+struct Vec3 {
+    float x, y, z;
+    void operator-=(const Vec3& o) { float ox = o.x, oy = o.y, oz = o.z; x -= ox; y -= oy; z -= oz; }
+    void operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; }
 };
-
 extern "C" {
-void SetPosition__6CActorFRC7vector3(void* self, const vector3* pos);
+void SetPosition__6CActorFRC7vector3(void* self, const Vec3* pos);
 void* fn_800D2ACC(void* self);
-
 void fn_80170598(void* self) {
     char* s = (char*)self;
     char* p = *(char**)(s + 0xa90);
     if (((*(unsigned*)(p + 0x21c) | *(unsigned*)(p + 0x220)) & 0x400) == 0) {
-        vector3 d;
-        d.x = *(float*)(p + 0x48) - *(float*)(s + 0x3880);
-        d.y = *(float*)(p + 0x4c) - *(float*)(s + 0x3884);
-        d.z = *(float*)(p + 0x50) - *(float*)(s + 0x3888);
-        vector3 v = *(vector3*)(s + 0x48);
-        v.x += d.x;
-        v.y += d.y;
-        v.z += d.z;
+        Vec3* last = (Vec3*)(s + 0x3880);
+        Vec3* pp = (Vec3*)(p + 0x48);
+        float px = pp->x;
+        float py = pp->y;
+        float pz = pp->z;
+        float ly = last->y;
+        float lz = last->z;
+        float lx = last->x;
+        Vec3 d; d.x = px - lx; d.y = py - ly; d.z = pz - lz;
+        Vec3 v = *(Vec3*)(s + 0x48);
+        v += d;
         SetPosition__6CActorFRC7vector3(s, &v);
-        char* q = *(char**)(s + 0xa90);
-        *(vector3*)(s + 0x3880) = *(vector3*)(q + 0x48);
+        *last = *(Vec3*)(*(char**)(s + 0xa90) + 0x48);
     }
-
     char* r = (char*)fn_800D2ACC(s);
     void* vt = *(void**)(r + 0x58);
     int (*fn)(void*) = (int (*)(void*))(*(void**)((char*)vt + 0x104));
