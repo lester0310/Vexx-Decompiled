@@ -98,6 +98,8 @@ class CGame;
 class CProperty;
 
 extern "C" {
+void* Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(void*, void*);
+void AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(void*, void*);
 void* __nw__FUi(unsigned int);
 void* Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(void* level, void* texture);
 extern void* _s_pPostProcessing__15CPostProcessing;
@@ -804,7 +806,20 @@ void fn_80053ACC() {
 
 extern "C" {
 // 0x80053BAC (124 bytes): fn_80053BAC
-void fn_80053BAC() {
+void* fn_80053BAC(char* self) {
+    char*& shimmerEffect = *reinterpret_cast<char**>(self + 0x1C);
+    if (shimmerEffect == 0) {
+        char* effect = static_cast<char*>(Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(
+            *reinterpret_cast<void**>(self), 0));
+        void* processing = _s_pPostProcessing__15CPostProcessing;
+        shimmerEffect = effect;
+        AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(processing, effect);
+
+        char* current = shimmerEffect;
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(current + 0x20))[5];
+        entry.call(current + entry.adjustment, 1);
+    }
+    return shimmerEffect;
 }
 }
 
