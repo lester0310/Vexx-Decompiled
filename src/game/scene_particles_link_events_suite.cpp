@@ -68,11 +68,72 @@ struct SceneLinkCauseIterator {
     SceneLink* current;
 };
 
+struct SceneParticleSlot {
+    char* target;
+
+    bool IsPresent() const {
+        return target != 0;
+    }
+};
+
+struct SceneParticleResources {
+    void* level;
+    SceneParticleSlot particleSystem;
+    void* effectSystem;
+    void* particleLoader;
+    void* particleTable;
+    char* renderPoints;
+    SceneParticleSlot swooshSystem;
+    char* shimmer;
+};
+
+struct SceneIntVirtualCall {
+    short adjustment;
+    short unused;
+    void (*call)(char*, int);
+};
+
 class CActor;
 class CGame;
 class CProperty;
 
 extern "C" {
+void* __nw__FUi(unsigned int);
+void* Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(void* level, void* texture);
+extern void* _s_pPostProcessing__15CPostProcessing;
+void AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(void*, void*);
+void fn_80086E88(void*, int);
+void fn_8008E0C0(void*, int);
+void* CEffectSys_Create(void*);
+void __builtin_delete(void*);
+void fn_800A3280(void*);
+void fn_8007C018(void*, void*);
+void fn_800A5F94(void*, int);
+void fn_800A9880(void*, int);
+void fn_80226A3C(void*, int);
+void fn_800A5584(void*, int);
+void* fn_800A5F54(void*);
+void fn_800A60F4(void*, const char*);
+void* fn_800941D0(void*);
+void GetDataFileName__5CGameCFPCcPc(CGame*, const char*, char*);
+extern void* lbl_802A4A70;
+extern int lbl_802A4A74;
+extern const char lbl_8025A77C[];
+extern const char lbl_8025A798[];
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+extern const CProperty lbl_8025BA5C;
+extern const char lbl_8025BA2C[];
+extern const char lbl_8025BA30[];
+extern const char lbl_8025BAEC[];
+extern const char lbl_8025BAF0[];
+extern const char lbl_8025BB28[];
+extern const char lbl_8025BB2C[];
+extern const char lbl_8025BB68[];
+extern const char lbl_8025BB6C[];
+extern const char lbl_8025BB70[];
+extern const char lbl_8025BB74[];
+extern const float lbl_8025BB80;
+extern const float lbl_8025BB84;
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 extern const CProperty lbl_8025BA5C;
 extern const char lbl_8025BA2C[];
@@ -542,7 +603,56 @@ void fn_80052FBC() {
 
 extern "C" {
 // 0x80052FE8 (396 bytes): fn_80052FE8
-void fn_80052FE8() {
+void fn_80052FE8(SceneParticleResources* self, unsigned int flags) {
+    if (self->particleSystem.IsPresent()) {
+        fn_800A3280(self->particleSystem.target);
+    }
+
+    if (self->shimmer != 0) {
+        fn_8007C018(_s_pPostProcessing__15CPostProcessing, self->shimmer);
+        char* shimmer = self->shimmer;
+        if (shimmer != 0) {
+            const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(shimmer + 0x20))[1];
+            entry.call(shimmer + entry.adjustment, 3);
+        }
+        self->shimmer = 0;
+    }
+
+    if (self->swooshSystem.IsPresent()) {
+        int activeSwooshSystems = --lbl_802A4A74;
+        if (activeSwooshSystems == 0) {
+            if (lbl_802A4A70 != 0) {
+                fn_800A5F94(lbl_802A4A70, 3);
+            }
+            lbl_802A4A70 = 0;
+        }
+    }
+    if (self->swooshSystem.target != 0) {
+        fn_800A9880(self->swooshSystem.target, 3);
+    }
+
+    char* renderPoints = self->renderPoints;
+    if (renderPoints != 0) {
+        fn_80226A3C(renderPoints + 4, 2);
+        __builtin_delete(renderPoints);
+    }
+    if (self->particleTable != 0) {
+        fn_800A5584(self->particleTable, 3);
+    }
+    if (self->particleLoader != 0) {
+        fn_8008E0C0(self->particleLoader, 3);
+    }
+    if (self->effectSystem != 0) {
+        fn_80086E88(self->effectSystem, 3);
+    }
+    char* system = self->particleSystem.target;
+    if (system != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(system + 0x4450))[1];
+        entry.call(system + entry.adjustment, 3);
+    }
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -552,7 +662,43 @@ void CParticleContainer::EnableParticleSystem() {
 
 extern "C" {
 // 0x80053408 (296 bytes): fn_80053408
-void fn_80053408() {
+void fn_80053408(char* self) {
+    void*& effectSystem = *reinterpret_cast<void**>(self + 8);
+    if (effectSystem != 0) {
+        fn_80086E88(effectSystem, 3);
+    }
+    effectSystem = 0;
+    void* effects = CEffectSys_Create(__nw__FUi(0x1B4));
+    if (effectSystem != 0) {
+        fn_80086E88(effectSystem, 3);
+    }
+    struct EffectsPrefix {
+        char unknown[8];
+        void* effects;
+    };
+    reinterpret_cast<EffectsPrefix*>(self)->effects = effects;
+
+    if (lbl_802A4A70 == 0) {
+        lbl_802A4A70 = fn_800A5F54(__nw__FUi(0x18));
+        char swooshPath[264];
+        GetDataFileName__5CGameCFPCcPc(_g_Game, lbl_8025A77C, swooshPath);
+        fn_800A60F4(lbl_802A4A70, swooshPath);
+    }
+    char*& particleLoader = *reinterpret_cast<char**>(self + 0xC);
+    char* previousLoader = particleLoader;
+    ++lbl_802A4A74;
+    if (previousLoader != 0) {
+        fn_8008E0C0(previousLoader, 3);
+    }
+    particleLoader = 0;
+    char* loader = static_cast<char*>(fn_800941D0(__nw__FUi(0xE4)));
+    if (particleLoader != 0) {
+        fn_8008E0C0(particleLoader, 3);
+    }
+    particleLoader = loader;
+    __as__Q25x_std6stringFPCc(reinterpret_cast<SceneString*>(loader + 8), lbl_8025A798);
+    *reinterpret_cast<void**>(particleLoader) = lbl_802A4A70;
+    *reinterpret_cast<void**>(particleLoader + 0xE0) = *reinterpret_cast<void**>(self);
 }
 }
 

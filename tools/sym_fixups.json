@@ -1,6 +1,10 @@
 {
     "scene_particles_link_events_suite.o": [
         [
+            "CEffectSys_Create",
+            "CEffectSys::__ct"
+        ],
+        [
             "Advance__13CSwooshSystem",
             "CSwooshSystem::Advance"
         ],
