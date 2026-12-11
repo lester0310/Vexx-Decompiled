@@ -93,13 +93,48 @@ struct SceneIntVirtualCall {
     void (*call)(char*, int);
 };
 
+struct SceneWordPair {
+    unsigned int first;
+    unsigned int second;
+};
+
+struct SceneEffectIdEntry {
+    short adjustment;
+    short unused;
+    int (*call)(char*);
+};
+
 class CActor;
 class CGame;
 class CProperty;
 
 extern "C" {
-void* Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(void*, void*);
-void AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(void*, void*);
+extern const char lbl_802A8918[];
+extern const char lbl_802A8978[];
+extern const char lbl_802A89A8[];
+void* __ct__12CHistoryItemFv(void*);
+extern const char lbl_802A8BB8[];
+extern const char lbl_802A8DC8[];
+extern const char lbl_8025D5C0[];
+extern const char lbl_8025D788[];
+extern const char lbl_8025D790[];
+extern const float lbl_802606AC;
+extern const float lbl_802606B0;
+extern char* lbl_802A4B48;
+extern const char lbl_8025C738[];
+extern const char lbl_802A9BD8[];
+void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
+void fn_800CFCE4(CActor*, int, int, int, int, int, float, float);
+int x_strnicmp__FPCcT0i(const char*, const char*, int);
+void fn_8006BA98(char*);
+char* fn_8007C430(void*, int, int);
+char* fn_8007C340(void*, int, int);
+void fn_8007B6E4(void*, void*);
+extern const SceneWordPair lbl_8025B9D8;
+extern const SceneWordPair lbl_8025B9E0;
+extern const SceneWordPair lbl_8025B9E8;
+char* fn_8006B9F0(char*, const SceneWordPair*);
+char* fn_8006BA44(char*, const SceneWordPair*);
 void* __nw__FUi(unsigned int);
 void* Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(void* level, void* texture);
 extern void* _s_pPostProcessing__15CPostProcessing;
@@ -1587,7 +1622,9 @@ void fn_8005A0BC(void* self, void* event) {
 
 extern "C" {
 // 0x8005A0E4 (68 bytes): fn_8005A0E4
-void fn_8005A0E4() {
+char* fn_8005A0E4() {
+    SceneWordPair descriptor = lbl_8025B9D8;
+    return fn_8006B9F0(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x40)), &descriptor);
 }
 }
 
@@ -1600,13 +1637,17 @@ void* fn_8005A128() {
 
 extern "C" {
 // 0x8005A154 (68 bytes): fn_8005A154
-void fn_8005A154() {
+char* fn_8005A154() {
+    SceneWordPair descriptor = lbl_8025B9E0;
+    return fn_8006BA44(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x40)), &descriptor);
 }
 }
 
 extern "C" {
 // 0x8005A198 (68 bytes): fn_8005A198
-void fn_8005A198() {
+char* fn_8005A198() {
+    SceneWordPair descriptor = lbl_8025B9E8;
+    return fn_8006B9F0(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x40)), &descriptor);
 }
 }
 
@@ -1796,19 +1837,44 @@ void fn_8005A9EC(char* self) {
 
 extern "C" {
 // 0x8005AA84 (136 bytes): fn_8005AA84
-void fn_8005AA84() {
+void fn_8005AA84(char* self, char* level) {
+    void* processing = _s_pPostProcessing__15CPostProcessing;
+    const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
+    int effectId = getId.call(self + getId.adjustment);
+    char* effect = fn_8007C340(processing, effectId, -1);
+    if (effect != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
+        entry.call(effect + entry.adjustment, 0);
+        fn_8007B6E4(*reinterpret_cast<void**>(level + 0x1F0), effect);
+    }
 }
 }
 
 extern "C" {
 // 0x8005AB0C (120 bytes): fn_8005AB0C
-void fn_8005AB0C() {
+void fn_8005AB0C(char* self) {
+    void* processing = _s_pPostProcessing__15CPostProcessing;
+    const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
+    int effectId = getId.call(self + getId.adjustment);
+    char* effect = fn_8007C430(processing, effectId, -1);
+    if (effect != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
+        entry.call(effect + entry.adjustment, 2);
+    }
 }
 }
 
 extern "C" {
 // 0x8005AB84 (120 bytes): fn_8005AB84
-void fn_8005AB84() {
+void fn_8005AB84(char* self) {
+    void* processing = _s_pPostProcessing__15CPostProcessing;
+    const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
+    int effectId = getId.call(self + getId.adjustment);
+    char* effect = fn_8007C430(processing, effectId, -1);
+    if (effect != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
+        entry.call(effect + entry.adjustment, 1);
+    }
 }
 }
 
@@ -2581,8 +2647,14 @@ int fn_8005DEA4(char* self, char* parser) {
 extern "C" {
 // 0x8005DF28 (88 bytes): fn_8005DF28
 void* fn_8005DF28(void* memory) {
-    // Constructor body still unrecovered.
-    return memory;
+    char* self = static_cast<char*>(memory);
+    fn_80057594(self);
+    *reinterpret_cast<const void**>(self + 0x10) = lbl_802A8BB8;
+    __ct__12CHistoryItemFv(self + 0x14);
+    *reinterpret_cast<int*>(self + 0x1C) = 0;
+    *reinterpret_cast<int*>(self + 0x20) = 0;
+    *reinterpret_cast<int*>(self + 0x24) = 1;
+    return self;
 }
 }
 
@@ -2881,16 +2953,28 @@ int fn_8005E8B0(void* self, void* parser) {
 extern "C" {
 // 0x8005E918 (84 bytes): fn_8005E918
 void* fn_8005E918(void* memory) {
-    // Constructor body still unrecovered.
-    return memory;
+    char* self = static_cast<char*>(memory);
+    fn_80057594(self);
+    char* empty = m_EmptyData__Q25x_std6string;
+    *reinterpret_cast<const void**>(self + 0x10) = lbl_802A89A8;
+    *reinterpret_cast<char**>(self + 0x18) = empty;
+    *reinterpret_cast<char**>(self + 0x1C) = empty;
+    *reinterpret_cast<int*>(self + 0x14) = 0;
+    return self;
 }
 }
 
 extern "C" {
 // 0x8005E96C (84 bytes): fn_8005E96C
 void* fn_8005E96C(void* memory) {
-    // Constructor body still unrecovered.
-    return memory;
+    char* self = static_cast<char*>(memory);
+    fn_80057594(self);
+    char* empty = m_EmptyData__Q25x_std6string;
+    *reinterpret_cast<const void**>(self + 0x10) = lbl_802A8978;
+    *reinterpret_cast<char**>(self + 0x18) = empty;
+    *reinterpret_cast<char**>(self + 0x1C) = empty;
+    *reinterpret_cast<int*>(self + 0x14) = 0;
+    return self;
 }
 }
 
@@ -2927,8 +3011,14 @@ void fn_8005EA6C() {
 extern "C" {
 // 0x8005EAC4 (84 bytes): fn_8005EAC4
 void* fn_8005EAC4(void* memory) {
-    // Constructor body still unrecovered.
-    return memory;
+    char* self = static_cast<char*>(memory);
+    fn_80057594(self);
+    char* empty = m_EmptyData__Q25x_std6string;
+    *reinterpret_cast<const void**>(self + 0x10) = lbl_802A8918;
+    *reinterpret_cast<char**>(self + 0x18) = empty;
+    *reinterpret_cast<char**>(self + 0x1C) = empty;
+    *reinterpret_cast<int*>(self + 0x14) = 0;
+    return self;
 }
 }
 
@@ -3046,7 +3136,12 @@ int fn_8005ED5C(char* self, char* parser) {
 
 extern "C" {
 // 0x8005EE00 (72 bytes): fn_8005EE00
-void fn_8005EE00() {
+bool fn_8005EE00(const int* self, void*, void*, const int* values) {
+    bool matches = false;
+    if (values != 0 && values[1] == self[6] && values[0] == self[5]) {
+        matches = values[2] == self[7];
+    }
+    return matches;
 }
 }
 
@@ -3087,7 +3182,16 @@ int fn_8005EE90(char* self, char* parser) {
 
 extern "C" {
 // 0x8005EF5C (96 bytes): fn_8005EF5C
-void fn_8005EF5C() {
+bool fn_8005EF5C(const char* self) {
+    bool result = false;
+    const char* name = *reinterpret_cast<const char* const*>(self + 0x14);
+    int length = *reinterpret_cast<const int*>(name - 8);
+    if (length == 0) {
+        result = true;
+    } else if (lbl_802A4B48 != 0) {
+        result = x_strnicmp__FPCcT0i(name, lbl_802A4B48 + 0x1C, length - 4) == 0;
+    }
+    return result;
 }
 }
 
@@ -3186,7 +3290,16 @@ int fn_8005F1DC(void* self, void* parser) {
 
 extern "C" {
 // 0x8005F244 (92 bytes): fn_8005F244
-void fn_8005F244() {
+int fn_8005F244(const char* self, void*, void*, const char* target) {
+    if (target == 0) {
+        target = lbl_8025C738;
+    }
+    int result = 0;
+    const char* name = *reinterpret_cast<const char* const*>(self + 0x14);
+    if (*reinterpret_cast<const int*>(name - 8) == 0 || x_stricmp__FPCcT0(name, target) == 0) {
+        result = 1;
+    }
+    return result;
 }
 }
 
@@ -3462,8 +3575,15 @@ int fn_80060DAC(void* self, void* parser) {
 extern "C" {
 // 0x80060E14 (88 bytes): fn_80060E14
 void* fn_80060E14(void* memory) {
-    // Constructor body still unrecovered.
-    return memory;
+    char* self = static_cast<char*>(memory);
+    fn_80057E68(self);
+    *reinterpret_cast<const void**>(self + 0x18) = lbl_802A8DC8;
+    __ct__12CHistoryItemFv(self + 0x2C);
+    *reinterpret_cast<int*>(self + 0x1C) = 0;
+    *reinterpret_cast<int*>(self + 0x20) = 0;
+    *reinterpret_cast<int*>(self + 0x24) = 0;
+    self[0x28] = 0;
+    return self;
 }
 }
 
@@ -4463,19 +4583,34 @@ void* fn_8006B9C8() {
 
 extern "C" {
 // 0x8006B9F0 (84 bytes): fn_8006B9F0
-void fn_8006B9F0() {
+char* fn_8006B9F0(char* self, const SceneWordPair* prototype) {
+    SceneWordPair descriptor = *prototype;
+    fn_80059CCC(self);
+    *reinterpret_cast<const void**>(self + 0x28) = lbl_802A9BD8;
+    fn_8006BA98(self);
+    *reinterpret_cast<SceneWordPair*>(self + 0x2C) = descriptor;
+    return self;
 }
 }
 
 extern "C" {
 // 0x8006BA44 (84 bytes): fn_8006BA44
-void fn_8006BA44() {
+char* fn_8006BA44(char* self, const SceneWordPair* prototype) {
+    SceneWordPair descriptor = *prototype;
+    fn_80059CCC(self);
+    *reinterpret_cast<const void**>(self + 0x28) = lbl_802A9BD8;
+    fn_8006BA98(self);
+    *reinterpret_cast<SceneWordPair*>(self + 0x34) = descriptor;
+    return self;
 }
 }
 
 extern "C" {
 // 0x8006BA98 (28 bytes): fn_8006BA98
-void fn_8006BA98() {
+void fn_8006BA98(char* self) {
+    SceneWordPair zero = { 0, 0 };
+    *reinterpret_cast<SceneWordPair*>(self + 0x2C) = zero;
+    *reinterpret_cast<SceneWordPair*>(self + 0x34) = zero;
 }
 }
 
@@ -4510,7 +4645,10 @@ void fn_8006BC8C(const char* self, void* particle) {
 
 extern "C" {
 // 0x8006BCC8 (100 bytes): fn_8006BCC8
-void fn_8006BCC8() {
+void fn_8006BCC8(void*, void*, CActor* source, CActor* target) {
+    const char* name = *reinterpret_cast<const char**>(reinterpret_cast<char*>(source) + 0x74);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5C0, name);
+    fn_800D3EC8(source, target, 2, 0, 0);
 }
 }
 
@@ -4647,7 +4785,11 @@ void* fn_8006C338(void* memory) {
 
 extern "C" {
 // 0x8006C374 (92 bytes): fn_8006C374
-void fn_8006C374() {
+void fn_8006C374(void*, void*, void*, CActor* target) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D788);
+    char* actor = reinterpret_cast<char*>(target);
+    const SceneVirtualEntry& entry = (*reinterpret_cast<const SceneVirtualEntry**>(actor + 0x260))[0x42];
+    entry.call(actor + entry.adjustment);
 }
 }
 
@@ -4664,7 +4806,9 @@ void* fn_8006C3D0(void* memory, int option) {
 
 extern "C" {
 // 0x8006C414 (120 bytes): fn_8006C414
-void fn_8006C414() {
+void fn_8006C414(char* self, void*, void*, CActor* target) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D790, *reinterpret_cast<int*>(self + 0x2C));
+    fn_800CFCE4(target, *reinterpret_cast<int*>(self + 0x2C), 0, 0, 0, 0, lbl_802606AC, lbl_802606B0);
 }
 }
 
