@@ -1,5 +1,14 @@
 [
   {
+    "unit": "scene_particles_link_events_suite",
+    "matched": 16156,
+    "total": 104744,
+    "class": "multi-function-recovery",
+    "matched_functions": 253,
+    "total_functions": 467,
+    "notes": "NonMatching. Exact code-byte and function counts from the strict ProDG comparison. fn_800588B4 scores 180/184. See scene-particles-link-events-recovery-2026-12-11.md."
+  },
+  {
     "unit": "text_iterator_cause",
     "matched": 892,
     "total": 896,

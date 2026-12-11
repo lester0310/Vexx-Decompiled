@@ -1,4 +1,42 @@
 {
+    "scene_particles_link_events_suite.o": [
+        [
+            "Advance__13CSwooshSystem",
+            "CSwooshSystem::Advance"
+        ],
+        [
+            "CLevel_GetCurrentCameraMatrix",
+            "CLevel::GetCurrentCameraMatrix"
+        ],
+        [
+            "CParticleSystem_Render",
+            "CParticleSystem::Render"
+        ],
+        [
+            "CDebugI_PrintToScreen_802269B0",
+            "CDebugI::PrintToScreen_802269B0"
+        ],
+        [
+            "Render__18CParticleContaineri",
+            "CParticleContainer::Render"
+        ],
+        [
+            "Update__18CParticleContainer",
+            "CParticleContainer::Update"
+        ],
+        [
+            "IsTrue__16CLinkConditional",
+            "CLinkConditional::IsTrue"
+        ],
+        [
+            "Apply__28CLinkEventToChangeVisibilityPvT1P6CActor",
+            "CLinkEventToChangeVisibility::Apply"
+        ],
+        [
+            "Apply__27CLinkEventToChangeCollisionPvT1P6CActor",
+            "CLinkEventToChangeCollision::Apply"
+        ]
+    ],
     "view_math_suite.o": [
         [
             "Pivot__4viewQ24view6systemQ24view4axisf",
