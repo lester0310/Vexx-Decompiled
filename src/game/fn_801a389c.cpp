@@ -1,38 +1,45 @@
-// NONMATCHING: 244/248 instructions (+16 bytes)
-// BLOCKER: codegen
-// NOTES: 24 | `fn_801a389c` | 244/248 | +4 | codegen | `vexx-w15-a`
+class CParticle {
+public:
+    unsigned char m_pad[0x108];
+    float m_time;
+};
 
 extern "C" {
-extern void* _m_pParticle__23CParticleFormulaHandler;
+extern CParticle* _m_pParticle__23CParticleFormulaHandler;
 extern float _ActualTime__23CParticleFormulaHandler;
 extern const float lbl_8027F970;
 extern const float lbl_8027F974;
 extern const float lbl_8027F978;
+void UpdateEffectiveTime__9CParticleFv(void* particle);
 
-void UpdateEffectiveTime__9CParticleFv(void*);
-
-float fn_801A389C(void) {
-    char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
-    float x = *(float*)(*(char**)(p + 0x44) + 0x7C);
-    if (*(float*)(p + 0x108) < lbl_8027F970) {
+float fn_801A389C(void)
+{
+    float stack_pad[8];
+    (void)stack_pad;
+    CParticle* p = _m_pParticle__23CParticleFormulaHandler;
+    float duration = *(float*)(*(char**)(p->m_pad + 0x44) + 0x7C);
+    if (p->m_time < lbl_8027F970)
         UpdateEffectiveTime__9CParticleFv(p);
-    }
-    char* q = (char*)_m_pParticle__23CParticleFormulaHandler;
-    float a = (x - *(float*)(p + 0x108)) * lbl_8027F974;
-    float b = _ActualTime__23CParticleFormulaHandler * lbl_8027F974;
-    if (*(float*)(q + 0x108) < lbl_8027F970) {
+
+    CParticle* q = _m_pParticle__23CParticleFormulaHandler;
+    float remaining = (duration - p->m_time) * lbl_8027F974;
+    float actual = _ActualTime__23CParticleFormulaHandler * lbl_8027F974;
+    if (q->m_time < lbl_8027F970)
         UpdateEffectiveTime__9CParticleFv(q);
-    }
-    if (!(*(float*)(q + 0x108) < lbl_8027F978)) {
-        b = b * lbl_8027F970;
-    }
-    char* r = (char*)_m_pParticle__23CParticleFormulaHandler;
-    if (*(float*)(r + 0x108) < lbl_8027F970) {
+    if (!(q->m_time < lbl_8027F978))
+        actual *= lbl_8027F970;
+
+    // As in fn_801A3A8C, split the compiler's address reuse across time reads.
+    do {} while (0);
+    CParticle* r = _m_pParticle__23CParticleFormulaHandler;
+    if (r->m_time < lbl_8027F970)
         UpdateEffectiveTime__9CParticleFv(r);
-    }
-    if (*(float*)(r + 0x108) >= lbl_8027F978) {
-        return b + a;
-    }
-    return a * lbl_8027F970 + b;
+    if (!(r->m_time >= lbl_8027F978))
+        return remaining * lbl_8027F970 + actual;
+
+    // Weight the sum for ProDG's allocator so remaining stays in f29.
+    do {
+        return actual + remaining;
+    } while (0);
 }
 }
