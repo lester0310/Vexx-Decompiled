@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Particle time threshold and remaining time swap f28/f29 | Loop weighting in global allocation | Wrap only the final sum return in `do { ... } while (0)` | [Particle formulas](particle-formulas-2026-12-12.md) |
 | Allocator result moves straight to the second argument register; retail keeps a separate copy before the global manager load | The manager read and object store give the result different live ranges through scheduling | Load the global manager into a local before storing the allocator result. Pass both locals to the registration call. `fn_80053BAC` matches 31/31 | [scene particle recovery](scene-particles-link-events-recovery-2026-12-11.md) |
 | Y rotation hoists one before its sine/cosine call; X matrix-one store schedules late | Inline argument lifetime and matrix store source order | Load the one literal inside Y after sincos, reverse repeated cosine stores, and put X[0][0] after X[3][3]. Preserve configured -mps-float; HorizLookAt matches 199/199 | [horizontal look evidence](view-horizontal-look-promotion-2026-12-09.md) |
 | Fog mode loads before two float arguments; switch tree roots at7 instead of8 | Table alias dependency and explicit no-op enum case | Declare the lookup table const and retain the no-op case16. Own the verified literal/debug-string pool. engine_states matches all eleven routines at 492/492 | [engine evidence](engine-states-promotion-2026-12-09.md) |
@@ -693,3 +694,9 @@ Use reference-returning inline property getters for the retail index/base alloca
 ## Horizontal-look configured flags and constant lifetime
 
 Probe the same per-unit extra flags as configure.py. For horizontal look, -mps-float supplies the retail frame; padding for a generic probe is incorrect. An internal Y literal and the X one-store position restore register and store scheduling. See [view-horizontal-look-promotion-2026-12-09.md](view-horizontal-look-promotion-2026-12-09.md).
+
+## Particle formula register allocation
+
+A single-pass loop around the final sum increases the allocation priority of its
+operands without weighting the threshold comparison. Keep the conditional return
+outside the loop. ProDG emits no loop instructions for this form.

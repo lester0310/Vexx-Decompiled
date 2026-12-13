@@ -107,19 +107,19 @@
   },
   {
     "unit": "fn_801a389c",
-    "matched": 244,
+    "matched": 248,
     "total": 248,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w15-a",
-    "notes": "24 | `fn_801a389c` | 244/248 | +4 | codegen | `vexx-w15-a`; reviewed 2026-11-23, remains NonMatching; see new-nine-promotions-2026-11-23.md."
+    "notes": "MATCHED 2026-12-12 in b17d3f3. See particle-formulas-2026-12-12.md"
   },
   {
     "unit": "fn_801a3994",
-    "matched": 244,
+    "matched": 248,
     "total": 248,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "vexx-w15-a",
-    "notes": "25 | `fn_801a3994` | 244/248 | +4 | codegen | `vexx-w15-a`"
+    "notes": "MATCHED 2026-12-12 in b17d3f3. See particle-formulas-2026-12-12.md"
   },
   {
     "unit": "fn_8019cdcc",
