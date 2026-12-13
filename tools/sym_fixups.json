@@ -405,6 +405,30 @@
         [
             "__builtin_new",
             "__nw__FUi"
+        ],
+        [
+            "Delete__Q25x_std6string",
+            "Delete__Q25x_std6stringFv"
+        ],
+        [
+            "_Q25x_std6string.m_EmptyData",
+            "m_EmptyData__Q25x_std6string"
+        ],
+        [
+            "__Q25x_std6stringPCc",
+            "__ct__Q25x_std6stringFPCc"
+        ],
+        [
+            "__Q25x_std6stringRCQ25x_std6string",
+            "__ct__Q25x_std6stringFRCQ25x_std6string"
+        ],
+        [
+            "__as__Q25x_std6stringRCQ25x_std6string",
+            "__as__Q25x_std6stringFRCQ25x_std6string"
+        ],
+        [
+            "x_to_upper__Q25x_std6string",
+            "x_to_upper__Q25x_std6stringFv"
         ]
     ],
     "fn_80189190.o": [

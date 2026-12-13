@@ -103,32 +103,22 @@ struct CBufferedFile
     ~CBufferedFile() { DVDClose(&m_FileInfo); }
 };
 
-extern "C" {
-extern char *m_EmptyData__Q25x_std6string;
-void Delete__Q25x_std6stringFv(void *object);
-void *__ct__Q25x_std6stringFRCQ25x_std6string(void *object, const void *source);
-void *__ct__Q25x_std6stringFPCc(void *object, const char *source);
-void *__as__Q25x_std6stringFRCQ25x_std6string(void *object, const void *source);
-void x_to_upper__Q25x_std6stringFv(void *object);
-}
-
 namespace x_std {
 class string {
 public:
     char *m_data;
-    string() : m_data(m_EmptyData__Q25x_std6string) {}
-    string(const char *s) { __ct__Q25x_std6stringFPCc(this, s); }
-    string(const string &other) { __ct__Q25x_std6stringFRCQ25x_std6string(this, &other); }
+    static char *m_EmptyData;
+    string() : m_data(m_EmptyData) {}
+    string(const char *s);
+    string(const string &other);
     ~string() {
-        if (m_data != m_EmptyData__Q25x_std6string) {
-            Delete__Q25x_std6stringFv(this);
+        if (m_data != m_EmptyData) {
+            Delete();
         }
     }
-    string &operator=(const string &other) {
-        __as__Q25x_std6stringFRCQ25x_std6string(this, &other);
-        return *this;
-    }
-    void x_to_upper() { x_to_upper__Q25x_std6stringFv(this); }
+    string &operator=(const string &other);
+    void x_to_upper();
+    void Delete();
     u32 size() const { return *(u32 *)(m_data - 8); }
     char &operator[](u32 i) { return m_data[i]; }
     const char &operator[](u32 i) const { return m_data[i]; }
