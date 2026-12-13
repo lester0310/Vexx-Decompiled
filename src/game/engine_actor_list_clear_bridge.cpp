@@ -2,73 +2,183 @@
 // Address: 0x8023EAEC - 0x8023EEA0 (size 0x3B4)
 // Functions: 10 functions
 
+struct ActorLinkNode {
+    ActorLinkNode* next;
+    ActorLinkNode* previous;
+    void* owner;
+};
+
+extern "C" void __builtin_delete(void*);
+extern "C" void __builtin_vec_delete(void*);
+extern "C" void __dl__19CGameClassAllocatorPv(void*);
+
+namespace x_std {
+extern void (*x_std_deallocator_function)(void*);
+}
+
+struct ParticleLink {
+    ParticleLink* next;
+    ParticleLink* previous;
+};
+
+struct ParticleList {
+    char allocator[8];
+    ParticleLink root;
+    unsigned int count;
+};
+
+struct UpdateInfo { void* function; void* context; };
+struct UpdateVector {
+    char allocator[4];
+    UpdateInfo* first;
+    UpdateInfo* last;
+    UpdateInfo* capacity;
+    void reserve(unsigned int size);
+    void insert(unsigned int index, unsigned int count, const UpdateInfo& value);
+};
+extern "C" void* __nw__FUiP23x_std_PlacementNewDummy(unsigned int, void*);
+
+static inline int nonzero_unsigned(unsigned value, int zero) {
+    return value > zero;
+}
+
+static inline void clear_particles(ParticleList* list) {
+    while (list->count != 0) {
+        ParticleLink* node = list->root.next;
+        if (node != &list->root) {
+            ParticleLink* next = node->next;
+            ParticleLink* previous = node->previous;
+            next->previous = previous;
+            previous->next = next;
+            --list->count;
+            if (x_std::x_std_deallocator_function)
+                x_std::x_std_deallocator_function(node);
+            else if (node)
+                __builtin_vec_delete(node);
+        }
+    }
+}
+
 extern "C" {
 // 0x8023EAEC (72 bytes): fn_8023EAEC
-void fn_8023EAEC() {
-    // Subsystem routine
+void fn_8023EAEC(ActorLinkNode* self, int deleteFlags) {
+    ActorLinkNode* node = self->next;
+    while (node != self) {
+        node->owner = 0;
+        node = node->next;
+    }
+    if (deleteFlags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8023EB34 (40 bytes): fn_0x8023EB34
-void fn_0x8023EB34() {
-    // Subsystem routine
+UpdateVector* fn_0x8023EB34(UpdateVector* self) {
+    self->capacity = 0;
+    volatile char allocator = *(volatile char*)self;
+    *(void* volatile*)((char*)self + 4) = 0;
+    *(void* volatile*)((char*)self + 8) = 0;
+    return self;
 }
 }
 
 extern "C" {
 // 0x8023EB5C (56 bytes): fn_0x8023EB5C
-void fn_0x8023EB5C() {
-    // Subsystem routine
+ParticleList* fn_0x8023EB5C(ParticleList* self) {
+    volatile char allocator = *(volatile char*)((char*)self + 4);
+    char* base = (char*)self + 4;
+    ((volatile int*)base)[2] = 0;
+    ((volatile int*)base)[1] = 0;
+    self->root.next = &self->root;
+    self->root.previous = &self->root;
+    self->count = 0;
+    return self;
 }
 }
 
 extern "C" {
 // 0x8023EB94 (148 bytes): fn_0x8023EB94
-void fn_0x8023EB94() {
-    // Subsystem routine
+void fn_0x8023EB94(ParticleList* self) {
+    clear_particles(self);
 }
 }
 
 extern "C" {
 // 0x8023EC28 (168 bytes): fn_8023EC28
-void fn_8023EC28() {
-    // Subsystem routine
+void fn_8023EC28(ParticleList* self, int flags) {
+    clear_particles(self);
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
 }
 
 extern "C" {
 // 0x8023ECD0 (192 bytes): fn_8023ECD0
-void fn_8023ECD0() {
-    // Subsystem routine
+void fn_8023ECD0(char* self, int destroyActors) {
+    if (destroyActors) {
+        while (*(int*)(self + 8) != 0) {
+            char* actor = *(char**)self;
+            char* link = actor ? actor + 32 : 0;
+            char* next = *(char**)link;
+            if (!next) {
+                *(char**)self = 0;
+                *(char**)(self + 4) = 0;
+            } else {
+                *(char**)self = next;
+                *(char**)(next + 36) = 0;
+            }
+            --*(int*)(self + 8);
+            if (actor) {
+                char* table = *(char**)(actor + 608);
+                char* adjusted = actor + *(short*)(table + 728);
+                (*(void (**)(void*, int))(table + 732))(adjusted, 3);
+            }
+        }
+    } else {
+        *(char**)self = 0;
+        *(char**)(self + 4) = 0;
+        *(int*)(self + 8) = 0;
+    }
 }
 }
 
 extern "C" {
 // 0x8023ED90 (16 bytes): fn_0x8023ED90
-void fn_0x8023ED90() {
-    // Subsystem routine
+void fn_0x8023ED90(void*** self) {
+    --self[2];
 }
 }
 
 extern "C" {
 // 0x8023EDA0 (56 bytes): fn_8023EDA0
-void fn_8023EDA0() {
-    // Subsystem routine
+void fn_8023EDA0(UpdateVector* self) {
+    int count = self->last - self->first;
+    if (count != 0) {
+        self->last -= count;
+        for (unsigned i = count; nonzero_unsigned(i, 0); --i)
+            self->last[i - 1].~UpdateInfo();
+    }
 }
 }
 
 extern "C" {
 // 0x8023EDD8 (120 bytes): fn_0x8023EDD8
-void fn_0x8023EDD8() {
-    // Subsystem routine
+void fn_0x8023EDD8(UpdateVector* self, const UpdateInfo* value) {
+    if (self->capacity <= self->last)
+        self->reserve((self->last - self->first) + 1);
+    UpdateInfo* slot = (UpdateInfo*)__nw__FUiP23x_std_PlacementNewDummy(sizeof(UpdateInfo), self->last);
+    *slot = *value;
+    ++self->last;
 }
 }
 
 extern "C" {
 // 0x8023EE50 (80 bytes): fn_0x8023EE50
-void fn_0x8023EE50() {
-    // Subsystem routine
+UpdateInfo* fn_0x8023EE50(UpdateVector* self, UpdateInfo* position, const UpdateInfo* value) {
+    unsigned int index = position - self->first;
+    self->insert(index, 1, *value);
+    return self->first + index;
 }
 }
 
