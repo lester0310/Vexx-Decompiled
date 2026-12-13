@@ -448,11 +448,11 @@
   },
   {
     "unit": "fn_8017ac60",
-    "matched": 50,
+    "matched": 56,
     "total": 56,
-    "class": "store-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Store scheduling order on vector component subtraction"
+    "notes": "MATCHED in 3e549f2. See actor-selection-distance-2026-12-12.md"
   },
   {
     "unit": "fn_801b2574",
@@ -570,11 +570,11 @@
   },
   {
     "unit": "fn_80167510",
-    "matched": 50,
+    "matched": 65,
     "total": 65,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Template instantiation find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
+    "notes": "MATCHED in 1b58289. See actor-selection-distance-2026-12-12.md"
   },
   {
     "unit": "player_portal_check",
