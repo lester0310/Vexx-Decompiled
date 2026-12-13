@@ -854,5 +854,39 @@
             "push_back__Q25x_stdt6vector2ZP16CVexxTextMessageZQ25x_stdt9allocator1ZP16CVexxTextMessageRCP16CVexxTextMessage",
             "push_back__Q25x_std68vector<P16CVexxTextMessage,Q25x_std30allocator<P16CVexxTextMessage>>FRCP16CVexxTextMessage"
         ]
+    ],
+    "engine_actor_list_clear_bridge.o": [
+        [
+            "fn_0x8023EB34",
+            "__ct__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FRCQ25x_std41allocator<Q26CActor19CUpdateFunctionInfo>"
+        ],
+        [
+            "fn_0x8023EB5C",
+            "__ct__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FRCQ25x_std43allocator<Q26CActor21CParticleOwnedByActor>"
+        ],
+        [
+            "fn_0x8023EB94",
+            "clear__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+        ],
+        [
+            "fn_0x8023ED90",
+            "pop_back__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>Fv"
+        ],
+        [
+            "fn_0x8023EDD8",
+            "push_back__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FRCQ26CActor19CUpdateFunctionInfo"
+        ],
+        [
+            "fn_0x8023EE50",
+            "insert__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FPQ26CActor19CUpdateFunctionInfoRCQ26CActor19CUpdateFunctionInfo"
+        ],
+        [
+            "reserve__12UpdateVectorUi",
+            "reserve__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FUi"
+        ],
+        [
+            "insert__12UpdateVectorUiUiRC10UpdateInfo",
+            "insert__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FUiUiRCQ26CActor19CUpdateFunctionInfo"
+        ]
     ]
 }
