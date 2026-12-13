@@ -187,11 +187,11 @@
   },
   {
     "unit": "fn_80193624",
-    "matched": 140,
+    "matched": 144,
     "total": 144,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "vexx-w4-a",
-    "notes": "`fn_80193624` | 36 | 140/144 bytes: target has one extra `mr r10,r3` (self kept in volatile reg) and a differe"
+    "notes": "MATCHED 36/36 in 7e57c67. See camera-timer-promotions-2026-12-12.md"
   },
   {
     "unit": "fn_8015c578",
@@ -545,11 +545,11 @@
   },
   {
     "unit": "fn_8015efa4",
-    "matched": 65,
+    "matched": 70,
     "total": 70,
-    "class": "store-scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Byte-wise Color initialization order (stb r0, 3(r9); stb r0, 40(r1); stb r11, 2(r9); stb r11, 1(r9)) across debug block"
+    "notes": "MATCHED 70/70 in 0a9c04f. See camera-timer-promotions-2026-12-12.md"
   },
   {
     "unit": "fn_8016cfd8",
