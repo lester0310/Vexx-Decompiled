@@ -805,7 +805,7 @@ config.libs = [
         Object(Matching, "game/fn_80167468.cpp"),
         Object(Matching, "game/cvexxfireballmode_isactive.cpp"),
         Object(Matching, "game/fn_80167504.cpp"),
-        Object(NonMatching, "game/fn_80167510.cpp"),
+        Object(Matching, "game/fn_80167510.cpp"),
         Object(Matching, "game/fn_80167614.cpp"),
         Object(NonMatching, "game/fn_80167640.cpp"),
         Object(Matching, "game/fn_80167840.cpp"),

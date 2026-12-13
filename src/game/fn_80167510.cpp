@@ -1,62 +1,46 @@
-// Vexx (GJXP51) - Span Area 1: fn_80167510
-// Address: 0x80167510 - 0x80167614 (size 0x104)
-// Selects a candidate actor within the angular window and updates the best record.
+struct CActor;
 
-extern "C" float fn_800D574C(void* referenceActor, void* candidateActor);
+struct Candidate {
+    CActor* actor;
+    int data;
+    float distance;
+    int tail[3];
+};
+
+struct CandidateList {
+    char pad[12];
+    CActor* actors[10];
+    unsigned int count;
+};
+
+struct SelectionState {
+    Candidate best;
+    CandidateList* list;
+};
 
 extern "C" {
-int fn_80167510(void* state, void* referenceActor, void* currentRecord,
-                void* candidateRecord) {
-    unsigned int candidateActor;
-    float angleDifference;
-    float threshold = 0.6981316804885864f;
-    char* stateBytes = (char*)state;
-    char* currentBytes = (char*)currentRecord;
-    char* candidateBytes = (char*)candidateRecord;
-    char* candidateActorList;
-    char* listEnd;
-    unsigned int count;
-    unsigned int i;
+extern const float lbl_80277070, lbl_80277074;
+float fn_800D574C(void*, CActor*);
+// Mapped to x_std::find<CActor**, CActor*> by tools/sym_fixups.json.
+CActor** findActor(CActor**, CActor**, CActor* const&);
 
-    candidateActor = *(unsigned int*)candidateBytes;
-    angleDifference = fn_800D574C(referenceActor, (void*)candidateActor);
-    if (angleDifference < 0.0f) {
-        angleDifference = -angleDifference;
-    }
-
-    if (angleDifference >= threshold) {
-        return 0;
-    }
-
-    candidateActorList = (char*)(*(unsigned int*)(stateBytes + 0x18));
-    count = *(unsigned int*)(candidateActorList + 0x34);
-    candidateActorList += 0x0C;
-    listEnd = candidateActorList + count * 4;
-
-    for (i = 0; candidateActorList + i * 4 != listEnd; ++i) {
-        if (*(unsigned int*)(candidateActorList + i * 4) == candidateActor) {
-            if (*(float*)(candidateBytes + 0x08) <
-                *(float*)(stateBytes + 0x08)) {
-                *(unsigned int*)(stateBytes + 0x00) =
-                    *(unsigned int*)(candidateBytes + 0x00);
-                *(unsigned int*)(stateBytes + 0x04) =
-                    *(unsigned int*)(candidateBytes + 0x04);
-                *(unsigned int*)(stateBytes + 0x08) =
-                    *(unsigned int*)(candidateBytes + 0x08);
-                *(unsigned int*)(stateBytes + 0x0C) =
-                    *(unsigned int*)(candidateBytes + 0x0C);
-                *(unsigned int*)(stateBytes + 0x14) =
-                    *(unsigned int*)(candidateBytes + 0x14);
-                *(unsigned int*)(stateBytes + 0x10) =
-                    *(unsigned int*)(candidateBytes + 0x10);
-            }
-            return 0;
+int fn_80167510(SelectionState* state, void* referenceActor, const Candidate* current,
+                const Candidate* candidate) {
+    CActor* actor = candidate->actor;
+    float angle = fn_800D574C(referenceActor, actor);
+    if (angle < lbl_80277070)
+        angle = -angle;
+    if (angle <= lbl_80277074) {
+        CandidateList* list = state->list;
+        CActor** end = list->actors + list->count;
+        CActor* key = actor;
+        int found = findActor(list->actors, end, key) != end;
+        if (found) {
+            if (candidate->distance < state->best.distance)
+                state->best = *candidate;
+        } else if (candidate->distance < current->distance) {
+            return 1;
         }
-    }
-
-    if (*(float*)(candidateBytes + 0x08) <
-        *(float*)(currentBytes + 0x08)) {
-        return 1;
     }
     return 0;
 }

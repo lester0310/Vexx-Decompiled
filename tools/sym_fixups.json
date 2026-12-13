@@ -1,4 +1,10 @@
 {
+    "fn_80167510.o": [
+        [
+            "findActor",
+            "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
+        ]
+    ],
     "scene_particles_link_events_suite.o": [
         [
             "CEffectSys_Create",
