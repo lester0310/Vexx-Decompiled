@@ -99,11 +99,11 @@
   },
   {
     "unit": "fn_801a3bbc",
-    "matched": 248,
+    "matched": 252,
     "total": 252,
-    "class": "bool-idiom",
+    "class": "resolved",
     "worktree": "vexx-w4-b",
-    "notes": "`fn_801a3bbc` | 248/252 B, 62/63 insns | Target reserves 16 B more stack (local area 0x8\u20130x17) and uses `f31` "
+    "notes": "MATCHED 2026-12-12 in 9f7ffd5. Used the fn_801A37A0 particle layout with <= and > time tests. Verified 63/63 and retail DOL SHA-1."
   },
   {
     "unit": "fn_801a389c",
