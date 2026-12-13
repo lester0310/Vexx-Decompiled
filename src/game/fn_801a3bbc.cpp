@@ -1,51 +1,50 @@
-// NONMATCHING: 248/252 instructions (+16 bytes)
-// BLOCKER: bool-idiom
-// NOTES: `fn_801a3bbc` | 248/252 B, 62/63 insns | Target reserves 16 B more stack (local area 0x8–0x17) and uses `f31` 
+class CParticle {
+public:
+    unsigned char m_pad[0x108];
+    float m_time;
+};
 
 extern "C" {
-extern void *_m_pParticle__23CParticleFormulaHandler;
+extern CParticle* _m_pParticle__23CParticleFormulaHandler;
 extern const float lbl_8027F998;
 extern const float lbl_8027F99C;
 extern const float lbl_8027F9A0;
+void UpdateEffectiveTime__9CParticleFv(void* particle);
 
-void UpdateEffectiveTime__9CParticleFv(void *particle);
+float fn_801A3BBC(void);
+}
 
-float fn_801A3BBC(void) {
-    char *firstParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
-    float firstTime = *(float *)(firstParticle + 0x108);
+// 0x801A3BBC
+extern "C" float fn_801A3BBC(void)
+{
+    float stack_pad[4];
+    (void)stack_pad;
 
-    if (firstTime < lbl_8027F998)
-        UpdateEffectiveTime__9CParticleFv(firstParticle);
+    CParticle* p = _m_pParticle__23CParticleFormulaHandler;
+    if (p->m_time < lbl_8027F998)
+        UpdateEffectiveTime__9CParticleFv(p);
+    float start = p->m_time;
 
-    firstTime = *(float *)(firstParticle + 0x108);
-    char *secondParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
-    float secondTime = *(float *)(secondParticle + 0x108);
+    CParticle* q = _m_pParticle__23CParticleFormulaHandler;
+    if (q->m_time < lbl_8027F998)
+        UpdateEffectiveTime__9CParticleFv(q);
+    float current = q->m_time;
 
-    if (secondTime < lbl_8027F998) {
-        UpdateEffectiveTime__9CParticleFv(secondParticle);
-        secondTime = *(float *)(secondParticle + 0x108);
-    }
+    float value;
+    if (current <= lbl_8027F99C)
+        value = start * lbl_8027F9A0;
+    else
+        value = start * lbl_8027F998 * lbl_8027F9A0;
+
+    q = _m_pParticle__23CParticleFormulaHandler;
+    if (q->m_time < lbl_8027F998)
+        UpdateEffectiveTime__9CParticleFv(q);
+    float end = q->m_time;
 
     float result;
-    if (!(secondTime <= lbl_8027F99C)) {
-        result = firstTime * lbl_8027F998;
-        result = result * lbl_8027F9A0;
-    } else {
-        result = firstTime * lbl_8027F9A0;
-    }
-
-    char *currentParticle = (char *)_m_pParticle__23CParticleFormulaHandler;
-    float currentTime = *(float *)(currentParticle + 0x108);
-    if (currentTime < lbl_8027F998) {
-        UpdateEffectiveTime__9CParticleFv(currentParticle);
-        currentTime = *(float *)(currentParticle + 0x108);
-    }
-
-    if (currentTime > lbl_8027F99C)
-        result = result + lbl_8027F9A0;
+    if (end > lbl_8027F99C)
+        result = value + lbl_8027F9A0;
     else
-        result = result + lbl_8027F998;
-
+        result = value + lbl_8027F998;
     return result;
-}
 }
