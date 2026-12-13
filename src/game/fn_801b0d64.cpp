@@ -1,8 +1,8 @@
 struct Vec3 {
     float x, y, z;
     inline void Zero(float f) {
-        y = f;
         z = f;
+        y = f;
         x = f;
     }
 };
@@ -38,14 +38,14 @@ extern "C" void fn_801B0D64(char* self) {
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x580, 0);
     Timer* t1 = (Timer*)(self + 0x604);
 
-    *(int*)(self + 0x63C) = 0;
     *(int*)(self + 0x624) = 0;
     *(int*)(self + 0x62C) = 0;
     *(int*)(self + 0x630) = 0;
     *(int*)(self + 0x634) = 0;
     *(int*)(self + 0x638) = 0;
-    *(int*)(self + 0x640) = 1;
+    *(int*)(self + 0x63C) = 0;
     *(int*)(self + 0x628) = 1;
+    *(int*)(self + 0x640) = 1;
     *(float*)(self + 0x5CC) = lbl_80281998;
     float zero = lbl_8028199C;
     ((Vec3*)(self + 0x5D8))->Zero(zero);
