@@ -65,105 +65,62 @@ extern const char lbl_802585A4[]; // "The Game Disc could not be read. Please re
 extern const char lbl_802585D8[]; // "Nintendo GameCube TM Instruction Booklet for more information.\n"
 }
 
+static inline void WaitForDrive()
+{
+    while (DVDGetDriveStatus() != 0)
+    {
+        s32 status;
+        do
+        {
+            GC_CheckForReset();
+            status = DVDGetDriveStatus();
+            if ((u32)status > 3)
+                s_SyncReadCallback(status);
+        } while ((u32)status > 3);
+    }
+}
+
 extern "C" {
 
 // 0x8000B318 (size 0x220): Synchronous block reader with 32B cache alignment & bounce buffer
 void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo)
 {
-    if (((uintptr_t)pDest & 0x1F) != 0)
-        goto unaligned;
-    if ((fileOffset & 0x03) != 0)
-        goto unaligned;
-    if ((bytesToRead & 0x1F) != 0)
-        goto unaligned;
-
+    if (((uintptr_t)pDest & 0x1F) == 0 && (fileOffset & 0x03) == 0 && (bytesToRead & 0x1F) == 0)
     {
-        s32 res = fn_80021C04(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2);
-        fn_80220E60(res);
-        register GC_DVD_MsgFunc *pSyncReadCallback = &s_SyncReadCallback;
-        for (;;)
-        {
-            GC_CheckForReset();
-            s32 status = DVDGetDriveStatus();
-            if ((u32)status > 3)
-            {
-                (*pSyncReadCallback)(status);
-                continue;
-            }
-            if (DVDGetDriveStatus() == 0)
-                break;
-        }
+        fn_80220E60(fn_80021C04(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2));
+        WaitForDrive();
         return;
     }
 
-unaligned:
-    // Unaligned transfer: bounce through 64KB staging buffer
     if (bytesToRead <= 0x10000)
     {
         u32 lead = fileOffset & 0x03;
-        u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBufferAlign) & ~0x1F);
-        u32 readOffset = fileOffset & ~0x03;
-        u32 readLength = (bytesToRead + (lead + 0x1F)) & ~0x1F;
-
-        s32 res = fn_80021C04(pFileInfo, bounce, readLength, readOffset, 0, 2);
-        fn_80220E60(res);
-        register GC_DVD_MsgFunc *pSyncReadCallback = &s_SyncReadCallback;
-        for (;;)
-        {
-            GC_CheckForReset();
-            s32 status = DVDGetDriveStatus();
-            if ((u32)status > 3)
-            {
-                (*pSyncReadCallback)(status);
-                continue;
-            }
-            if (DVDGetDriveStatus() == 0)
-                break;
-        }
-        x_memcpy_pointer(pDest, (void *)((uintptr_t)bounce | lead), bytesToRead);
+        fn_80220E60(fn_80021C04(pFileInfo, (void *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F), (bytesToRead + (lead + 0x1F)) & ~0x1F, fileOffset & ~0x03, 0, 2));
+        WaitForDrive();
+        x_memcpy_pointer(pDest, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | (fileOffset & 0x03)), bytesToRead);
         return;
     }
 
-    // Large chunked unaligned streaming loop
-    if ((s32)bytesToRead > 0)
+    u8 *dst = (u8 *)pDest;
+    u32 remaining = bytesToRead;
+    while ((s32)remaining > 0)
     {
-        u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBufferAlign) & ~0x1F);
-        do
-        {
-            u32 lead = fileOffset & 0x03;
-            u32 chunk = bytesToRead;
-            u32 readOffset = fileOffset - lead;
-            if (chunk > 0x10000)
-                chunk = 0x10000;
-
-            // Target adds this low-five-bit correction before clamping again.
-            chunk += (chunk + lead + 0x1F) & 0x1F;
-            if (chunk > bytesToRead)
-                chunk = bytesToRead;
-            u32 readLength = (chunk + lead + 0x1F) & ~0x1F;
-
-            fn_80220E60(fn_80021C04(pFileInfo, bounce, readLength, readOffset, 0, 2));
-            register GC_DVD_MsgFunc *pSyncReadCallback = &s_SyncReadCallback;
-            for (;;)
-            {
-                GC_CheckForReset();
-                s32 status = DVDGetDriveStatus();
-                if ((u32)status > 3)
-                {
-                    (*pSyncReadCallback)(status);
-                    continue;
-                }
-                if (DVDGetDriveStatus() == 0)
-                    break;
-            }
-            x_memcpy_pointer(pDest, (void *)((uintptr_t)bounce | lead), chunk);
-
-            pDest = (void *)((u8 *)pDest + chunk);
-            fileOffset += chunk;
-            bytesToRead -= chunk;
-        } while ((s32)bytesToRead > 0);
+        u8 *bounce = (u8 *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F);
+        u32 lead = fileOffset & 0x03;
+        u32 chunk = remaining;
+        u32 readOffset = fileOffset - lead;
+        if (chunk > 0x10000)
+            chunk = 0x10000;
+        chunk += (chunk + lead + 0x1F) & 0x1F;
+        if (chunk > remaining)
+            chunk = remaining;
+        fn_80220E60(fn_80021C04(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
+        WaitForDrive();
+        x_memcpy_pointer(dst, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | lead), chunk);
+        remaining -= chunk;
+        fileOffset += chunk;
+        dst += chunk;
     }
-
 }
 
 // 0x8000B538 (size 0x0F8): Path normalization to uppercase and forward-slash root
