@@ -32,22 +32,38 @@ void  x_SetIOHandlers(void *openFn, void *closeFn, void *readFn, void *writeFn,
 }
 
 
-// Global state variables mapped from symbols and BSS/data layout
-static QSyncReadCallback s_SyncReadCallback = 0; // lbl_8029CA50
-s32               s_bAsyncComplete   = 0; // lbl_8029CA54
-static s32               s_bAsyncBusy       = 0; // lbl_8029CA58
-static u32               s_AsyncLength      = 0; // lbl_8029CA5C
-void*             s_pAsyncBuffer     = 0; // lbl_8029CA60
-void*             s_pAsyncAlignedBuf = 0; // lbl_8029CA64
-CAsyncRequest*    s_pActiveRequest   = 0; // lbl_8029CA68
+// Global state lives in the retail .data/.bss splits; this unit only
+// references it, under the retail labels.
+extern QSyncReadCallback s_SyncReadCallback __asm__("lbl_8029CA50");
+extern s32               s_bAsyncComplete   __asm__("lbl_8029CA54");
+extern s32               s_bAsyncBusy       __asm__("lbl_8029CA58");
+extern u32               s_AsyncLength      __asm__("lbl_8029CA5C");
+extern void*             s_pAsyncBuffer     __asm__("lbl_8029CA60");
+extern void*             s_pAsyncAlignedBuf __asm__("lbl_8029CA64");
+extern CAsyncRequest*    s_pActiveRequest   __asm__("lbl_8029CA68");
 
-// 64 KB bounce buffer aligned to 32 bytes (lbl_802D649B)
-static u8 s_ReadProxyBuffer[0x10025];
+// 64 KB bounce buffer; retail labels its 32-byte alignment base (+0x1F).
+extern u8 s_ReadProxyBufferAlign[] __asm__("lbl_802D649B");
 
 // Tracked active file and async request collections
-static x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > >* s_pFileList;        // lbl_802E64C0
-static x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >*                                       s_pAsyncRequestList; // lbl_802E64C4
-static DVDFileInfo                                                                                         s_AsyncFileInfo;     // lbl_802E64C8
+extern x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > >* s_pFileList __asm__("lbl_802E64C0");
+extern x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >* s_pAsyncRequestList __asm__("lbl_802E64C4");
+extern DVDFileInfo s_AsyncFileInfo __asm__("lbl_802E64C8");
+
+// Drive-status prompt strings (retail .rodata labels)
+extern "C" {
+extern const char lbl_80258490[]; // "FATAL ERROR\n"
+extern const char lbl_802584A0[]; // "An error has occurred. Turn the power off and refer to the\n"
+extern const char lbl_802584DC[]; // "Nintendo GameCube TM Instruction Booklet for further instructions.\n"
+extern const char lbl_80258520[]; // "NO DISC\n"
+extern const char lbl_8025852C[]; // "Please insert the correct Game Disc.\n"
+extern const char lbl_80258554[]; // "DISC COVER OPEN\n"
+extern const char lbl_80258568[]; // "Please close the Disc Cover.\n"
+extern const char lbl_80258588[]; // "WRONG DISC\n"
+extern const char lbl_80258594[]; // "RETRY ERROR\n"
+extern const char lbl_802585A4[]; // "The Game Disc could not be read. Please read the\n"
+extern const char lbl_802585D8[]; // "Nintendo GameCube TM Instruction Booklet for more information.\n"
+}
 
 extern "C" {
 
@@ -85,7 +101,7 @@ unaligned:
     if (bytesToRead <= 0x10000)
     {
         u32 lead = fileOffset & 0x03;
-        u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBuffer + 0x1F) & ~0x1F);
+        u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBufferAlign) & ~0x1F);
         u32 readOffset = fileOffset & ~0x03;
         u32 readLength = (bytesToRead + (lead + 0x1F)) & ~0x1F;
 
@@ -111,7 +127,7 @@ unaligned:
     // Large chunked unaligned streaming loop
     if ((s32)bytesToRead > 0)
     {
-        u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBuffer + 0x1F) & ~0x1F);
+        u8 *bounce = (u8 *)(((uintptr_t)s_ReadProxyBufferAlign) & ~0x1F);
         do
         {
             u32 lead = fileOffset & 0x03;
@@ -386,26 +402,26 @@ void GC_CheckDriveStatus(s32 status)
     switch (status)
     {
     case -1:
-        x_printf("FATAL ERROR\n");
-        x_printf("An error has occurred. Turn the power off and refer to the\n");
-        x_printf("Nintendo GameCube TM Instruction Booklet for further instructions.\n");
+        x_printf(lbl_80258490);
+        x_printf(lbl_802584A0);
+        x_printf(lbl_802584DC);
         break;
     case 4:
-        x_printf("NO DISC\n");
-        x_printf("Please insert the correct Game Disc.\n");
+        x_printf(lbl_80258520);
+        x_printf(lbl_8025852C);
         break;
     case 5:
-        x_printf("DISC COVER OPEN\n");
-        x_printf("Please close the Disc Cover.\n");
+        x_printf(lbl_80258554);
+        x_printf(lbl_80258568);
         break;
     case 6:
-        x_printf("WRONG DISC\n");
-        x_printf("Please insert the correct Game Disc.\n");
+        x_printf(lbl_80258588);
+        x_printf(lbl_8025852C);
         break;
     case 11:
-        x_printf("RETRY ERROR\n");
-        x_printf("The Game Disc could not be read. Please read the\n");
-        x_printf("Nintendo GameCube TM Instruction Booklet for more information.\n");
+        x_printf(lbl_80258594);
+        x_printf(lbl_802585A4);
+        x_printf(lbl_802585D8);
         break;
     }
 }

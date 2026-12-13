@@ -393,6 +393,14 @@
         [
             "x_printf",
             "x_printf__FPCce"
+        ],
+        [
+            "DVDClose",
+            "fn_800219BC"
+        ],
+        [
+            "fn_8022108C",
+            "fn_0x8022108C"
         ]
     ],
     "fn_80189190.o": [
