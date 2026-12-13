@@ -94,31 +94,32 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
 
     if (bytesToRead <= 0x10000)
     {
-        u32 lead = fileOffset & 0x03;
-        fn_80220E60(fn_80021C04(pFileInfo, (void *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F), (bytesToRead + (lead + 0x1F)) & ~0x1F, fileOffset & ~0x03, 0, 2));
+        u32 pad = (fileOffset & 0x03) + 0x1F;
+        fn_80220E60(fn_80021C04(pFileInfo, (void *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
         WaitForDrive();
         x_memcpy_pointer(pDest, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | (fileOffset & 0x03)), bytesToRead);
         return;
     }
 
     u8 *dst = (u8 *)pDest;
+    u32 pos = fileOffset;
     u32 remaining = bytesToRead;
     while ((s32)remaining > 0)
     {
         u8 *bounce = (u8 *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F);
-        u32 lead = fileOffset & 0x03;
-        u32 chunk = remaining;
-        u32 readOffset = fileOffset - lead;
-        if (chunk > 0x10000)
-            chunk = 0x10000;
-        chunk += (chunk + lead + 0x1F) & 0x1F;
+        u32 lead = pos & 0x03;
+        u32 n = remaining;
+        u32 readOffset = pos - lead;
+        if (n > 0x10000)
+            n = 0x10000;
+        u32 chunk = n + ((n + lead + 0x1F) & 0x1F);
         if (chunk > remaining)
             chunk = remaining;
         fn_80220E60(fn_80021C04(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
         WaitForDrive();
         x_memcpy_pointer(dst, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | lead), chunk);
         remaining -= chunk;
-        fileOffset += chunk;
+        pos += chunk;
         dst += chunk;
     }
 }
