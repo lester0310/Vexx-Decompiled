@@ -1,33 +1,32 @@
-// NONMATCHING: 140/144 instructions (+16 bytes)
-// BLOCKER: register-matrix
-// NOTES: `fn_80193624` | 36 | 140/144 bytes: target has one extra `mr r10,r3` (self kept in volatile reg) and a differe
-
 extern "C" {
 extern const float lbl_8027CCA8;
 extern const float lbl_8027CCAC;
 extern const float lbl_8027CCB0;
 extern const float lbl_8027CCB4;
-void fn_80117414(float *result, int steps, float current, float target,
-                 float fraction);
+// The ABI passes current in f1 and the output pointer in r3.
+void fn_80117414(float current, float* result, int steps, float target, float fraction);
 
 void fn_80193624(void *self, float elapsed) {
     char *p = (char *)self;
+    const float* sentinel = &lbl_8027CCA8;
     float value = *(float *)(p + 0xB00);
 
-    if (value == lbl_8027CCA8)
-        return;
+    // Keep the sentinel test separate for ProDG register allocation.
+    do {
+        if (value == *sentinel)
+            return;
+    } while (0);
 
     if (value > lbl_8027CCAC) {
-        value -= elapsed;
-        *(float *)(p + 0xB00) = value;
-        if (value < lbl_8027CCAC) {
-            value = lbl_8027CCAC;
-            *(float *)(p + 0xB00) = value;
+        float next = value - elapsed;
+        *(float *)(p + 0xB00) = next;
+        if (next < lbl_8027CCAC) {
+            next = lbl_8027CCAC;
+            *(float *)(p + 0xB00) = next;
         }
     }
 
     if (*(volatile float *)(p + 0xB00) <= lbl_8027CCAC)
-        fn_80117414((float *)(p + 0xAFC), 1, *(float *)(p + 0xAFC),
-                    lbl_8027CCB0, lbl_8027CCB4);
+        fn_80117414(*(float *)(p + 0xAFC), (float *)(p + 0xAFC), 1, lbl_8027CCB0, lbl_8027CCB4);
 }
 }
