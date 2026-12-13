@@ -403,21 +403,7 @@ void GAMECUBE_Close(CBufferedFile *pFile)
 // 0x8000BFB4 (size 0x090): File read handler
 s32 GAMECUBE_Read(CBufferedFile *pFile, void *pDest, s32 bytesToRead)
 {
-    register s32 pos = pFile->m_Filepos;
-    register s32 requestedEnd = bytesToRead + pos;
-    register s32 actualBytes = pFile->m_Filesize;
-    if (actualBytes > requestedEnd)
-        actualBytes = requestedEnd;
-    actualBytes -= pos;
-    pFile->m_bEOF = (actualBytes != bytesToRead) ? 1 : 0;
-
-    if (actualBytes > 0)
-    {
-        fn_8000B318(pDest, pos, actualBytes, &pFile->m_FileInfo);
-        pFile->m_Filepos += actualBytes;
-        return actualBytes;
-    }
-    return 0;
+    return pFile->Read(pDest, bytesToRead);
 }
 
 }

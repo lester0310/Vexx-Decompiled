@@ -89,6 +89,7 @@ public:
 }
 
 extern "C" xbool DVDClose(DVDFileInfo *pFileInfo);
+extern "C" void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFileInfo);
 
 // Concrete GameCube buffered file descriptor (72 bytes / 0x48)
 struct CBufferedFile
@@ -101,6 +102,23 @@ struct CBufferedFile
     CBufferedFile(const DVDFileInfo &info, u32 length)
         : m_Filepos(0), m_Filesize(length), m_FileInfo(info) {}
     ~CBufferedFile() { DVDClose(&m_FileInfo); }
+
+    // Clamp the request to the file end, flag EOF on a short read, then
+    // read through ReadProxy. GAMECUBE_Read is a thin wrapper around this.
+    s32 Read(void *pDest, s32 bytesToRead)
+    {
+        s32 pos = m_Filepos;
+        s32 size = m_Filesize;
+        if (size > bytesToRead + pos)
+            size = bytesToRead + pos;
+        s32 actualBytes = size - pos;
+        m_bEOF = (actualBytes != bytesToRead) ? 1 : 0;
+        if (actualBytes <= 0)
+            return 0;
+        fn_8000B318(pDest, pos, actualBytes, &m_FileInfo);
+        m_Filepos += actualBytes;
+        return actualBytes;
+    }
 };
 
 namespace x_std {
