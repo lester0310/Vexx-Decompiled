@@ -21,11 +21,33 @@ struct ParticleLink {
     ParticleLink* previous;
 };
 
+struct ParticleAllocator { };
+
+// x_std::list layout: an allocator, then a root holding its own allocator
+// copy and the sentinel links. Constructing root from root.allocator_4 is
+// what emits the retail one-byte lbz/stb copy through the this+4 base.
 struct ParticleList {
-    char allocator[8];
-    ParticleLink root;
+    ParticleAllocator allocator_0;
+    struct RootStorage {
+        ParticleAllocator allocator_4;
+        ParticleLink links;
+        RootStorage(ParticleAllocator allocator) : allocator_4(allocator) {
+            links.next = 0;
+            links.previous = 0;
+        }
+    } root;
     unsigned int count;
+    ParticleList(const ParticleAllocator&) : root(root.allocator_4) {
+        root.links.next = &root.links;
+        root.links.previous = &root.links;
+        count = 0;
+    }
 };
+
+struct ParticleListPlacement;
+inline void* operator new(unsigned int, ParticleListPlacement* where) {
+    return where;
+}
 
 struct UpdateInfo { void* function; void* context; };
 struct UpdateVector {
@@ -71,8 +93,8 @@ static inline int nonzero_unsigned(unsigned value, int zero) {
 
 static inline void clear_particles(ParticleList* list) {
     while (list->count != 0) {
-        ParticleLink* node = list->root.next;
-        if (node != &list->root) {
+        ParticleLink* node = list->root.links.next;
+        if (node != &list->root.links) {
             ParticleLink* next = node->next;
             ParticleLink* previous = node->previous;
             next->previous = previous;
@@ -113,14 +135,7 @@ UpdateVector* fn_0x8023EB34(UpdateVector* self) {
 extern "C" {
 // 0x8023EB5C (56 bytes): fn_0x8023EB5C
 ParticleList* fn_0x8023EB5C(ParticleList* self) {
-    volatile char allocator = *(volatile char*)((char*)self + 4);
-    char* base = (char*)self + 4;
-    ((volatile int*)base)[2] = 0;
-    ((volatile int*)base)[1] = 0;
-    self->root.next = &self->root;
-    self->root.previous = &self->root;
-    self->count = 0;
-    return self;
+    return new ((ParticleListPlacement*)self) ParticleList(self->allocator_0);
 }
 }
 
