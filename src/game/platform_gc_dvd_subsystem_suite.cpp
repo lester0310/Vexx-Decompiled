@@ -430,26 +430,16 @@ void GC_CheckDriveStatus(s32 status)
 void GAMECUBE_Close(CBufferedFile *pFile)
 {
     typedef x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > > FileList;
-    register FileList **pFileList = &s_pFileList;
-    register CBufferedFile *targetFile = pFile;
     FileList::iterator it = s_pFileList->begin();
-    FileList::iterator end;
-    xbool hasNext;
-    goto check;
-loop:
-    if (*(CBufferedFile **)((char *)it.position + 8) == targetFile)
+    while (it.position != s_pFileList->end().position)
     {
-        (*pFileList)->erase(it);
-        goto done;
+        if (*(CBufferedFile **)((char *)it.position + 8) == pFile)
+        {
+            s_pFileList->erase(it);
+            return;
+        }
+        it.position = *(void **)it.position;
     }
-    it.position = *(void **)it.position;
-check:
-    end = s_pFileList->end();
-    hasNext = it.position != end.position;
-    if (hasNext)
-        goto loop;
-done:
-    ;
 }
 
 // 0x8000BFB4 (size 0x090): File read handler

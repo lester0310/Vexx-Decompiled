@@ -98,11 +98,6 @@ struct CBufferedFile
     DVDFileInfo m_FileInfo;  // 0x08 - 0x43 (size 0x3C = 60 bytes)
     u32         m_bEOF;      // 0x44 (size 4 bytes)
 
-    #ifdef TARGET_GC
-    static void *operator new(unsigned int) __asm__("__nw__FUi");
-#else
-    static void *operator new(size_t) __asm__("__nw__FUi");
-#endif
     CBufferedFile(const DVDFileInfo &info, u32 length)
         : m_Filepos(0), m_Filesize(length), m_FileInfo(info) {}
     ~CBufferedFile() { DVDClose(&m_FileInfo); }
