@@ -365,11 +365,11 @@
   },
   {
     "unit": "fn_8016673c",
-    "matched": 35,
+    "matched": 41,
     "total": 41,
-    "class": "named-constant-pool",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "External .rodata bias without section ownership (lbl_80276FD0/4/8/C)"
+    "notes": "MATCHED in e8237d9. See fn_8016673c-2026-12-12.md"
   },
   {
     "unit": "player_combo_counter",

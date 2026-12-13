@@ -702,3 +702,7 @@ Probe the same per-unit extra flags as configure.py. For horizontal look, -mps-f
 A single-pass loop around the final sum increases the allocation priority of its
 operands without weighting the threshold comparison. Keep the conditional return
 outside the loop. ProDG emits no loop instructions for this form.
+
+## Mixed qualifiers on external float pools
+
+In [fn_8016673C](fn_8016673c-2026-12-12.md), leaving the first two external floats unqualified and the last two const lets ProDG order the initial reads against stores while hoisting the later loads. No pool ownership change was needed.
