@@ -8,10 +8,10 @@ struct Vec3 {
 };
 
 extern "C" {
-extern float lbl_80281998; // -1.0f
+extern const float lbl_80281998; // -1.0f
 extern float lbl_8028199C; // 0.0f
-extern float lbl_802819A0; // 7.0f
-extern float lbl_802819A4; // 2.0f
+extern const float lbl_802819A0; // 7.0f
+extern const float lbl_802819A4; // 2.0f
 
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 float x_frand__Fff(float min, float max);
