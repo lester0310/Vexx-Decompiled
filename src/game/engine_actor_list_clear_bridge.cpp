@@ -35,7 +35,34 @@ struct UpdateVector {
     UpdateInfo* capacity;
     void reserve(unsigned int size);
     void insert(unsigned int index, unsigned int count, const UpdateInfo& value);
+    UpdateInfo* erase(UpdateInfo* from, UpdateInfo* to);
 };
+
+// x_std::vector::erase(first, last): the tail-move loop stores through
+// UpdateInfo*, so CSE must reload `last` before computing the new end.
+inline UpdateInfo* UpdateVector::erase(UpdateInfo* from, UpdateInfo* to) {
+    unsigned int index = from - first;
+    unsigned int count = to - from;
+    unsigned int size = last - first;
+    if (index < size) {
+        unsigned int tail = size - index;
+        if (index + count > size)
+            count = tail;
+        UpdateInfo* dst = first + index;
+        UpdateInfo* src = first + index + count;
+        unsigned int moves = tail - count;
+        for (; moves != 0; --moves)
+            *dst++ = *src++;
+        UpdateInfo* p = last - count;
+        last = p;
+        unsigned int remaining = count;
+        for (; remaining != 0; --remaining) {
+            p->~UpdateInfo();
+            ++p;
+        }
+    }
+    return from;
+}
 extern "C" void* __nw__FUiP23x_std_PlacementNewDummy(unsigned int, void*);
 
 static inline int nonzero_unsigned(unsigned value, int zero) {
@@ -153,12 +180,7 @@ void fn_0x8023ED90(void*** self) {
 extern "C" {
 // 0x8023EDA0 (56 bytes): fn_8023EDA0
 void fn_8023EDA0(UpdateVector* self) {
-    int count = self->last - self->first;
-    if (count != 0) {
-        self->last -= count;
-        for (unsigned i = count; nonzero_unsigned(i, 0); --i)
-            self->last[i - 1].~UpdateInfo();
-    }
+    self->erase(self->first, self->last);
 }
 }
 
