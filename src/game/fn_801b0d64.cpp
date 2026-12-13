@@ -8,10 +8,10 @@ struct Vec3 {
 };
 
 extern "C" {
-extern const float lbl_80281998; // -1.0f
-extern const float lbl_8028199C; // 0.0f
-extern const float lbl_802819A0; // 7.0f
-extern const float lbl_802819A4; // 2.0f
+extern float lbl_80281998; // -1.0f
+extern float lbl_8028199C; // 0.0f
+extern float lbl_802819A0; // 7.0f
+extern float lbl_802819A4; // 2.0f
 
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 float x_frand__Fff(float min, float max);
@@ -47,10 +47,8 @@ extern "C" void fn_801B0D64(char* self) {
     *(int*)(self + 0x640) = 1;
     *(int*)(self + 0x628) = 1;
     *(float*)(self + 0x5CC) = lbl_80281998;
-
     float zero = lbl_8028199C;
     ((Vec3*)(self + 0x5D8))->Zero(zero);
-
     *(float*)(self + 0x614) = lbl_802819A0;
     *(float*)(self + 0x618) = lbl_802819A4;
 
