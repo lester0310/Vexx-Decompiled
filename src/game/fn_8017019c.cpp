@@ -21,13 +21,12 @@ void UseUnderwaterSwimCam__13CJinxedCameraFi(void* cam, int enable);
 void fn_8017019C(char* self) {
     Vec3 rot;     // 8(r1)
     Vec3 velCopy; // 24(r1)
-    float a;      // 40(r1)
-    float b;      // 44(r1)
-    volatile char pad[8];
+    struct { float a, b, pad[2]; } args;
 
-    a = fn_80196C08(self);
-    b = lbl_8027A25C;
-    float mult = max__H1Zf_5x_stdRCX01T1_RCX01(a, b);
+
+    args.a = fn_80196C08(self);
+    args.b = lbl_8027A25C;
+    float mult = max__H1Zf_5x_stdRCX01T1_RCX01(args.a, args.b);
 
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
@@ -47,7 +46,10 @@ void fn_8017019C(char* self) {
     if (*(int*)(self + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
     } else {
-        rot = *(const Vec3*)(self + 0x108);
+        const int* src = (const int*)(self + 0x108);
+        ((int*)&rot)[0] = src[0];
+        ((int*)&rot)[1] = src[1];
+        ((int*)&rot)[2] = src[2];
     }
 
     int steep = (rot.x > *(float*)(self + 0x3A8) * lbl_8027A268);
@@ -56,11 +58,17 @@ void fn_8017019C(char* self) {
         const Vec3* vel = (phys != 0) ? (const Vec3*)(phys + 0x1C) : &m_ZeroVector__6CActor;
         velCopy = *vel;
         float z2 = lbl_8027A264;
-        velCopy.z = z2;
         velCopy.x = z2;
+        velCopy.z = z2;
         if (*(void**)(self + 0x114) == 0)
             AddPhysics__6CActorFv(self);
-        *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = velCopy;
+        int x = ((int*)&velCopy)[0];
+        int y = ((int*)&velCopy)[1];
+        int z = ((int*)&velCopy)[2];
+        int* dst = (int*)(*(char**)(self + 0x114) + 0x1C);
+        dst[0] = x;
+        dst[1] = y;
+        dst[2] = z;
     }
 
     ExitWater__13CPlayerObjectFv(self);
