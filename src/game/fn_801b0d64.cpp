@@ -25,12 +25,10 @@ struct Timer {
     float elapsed;
 
     inline void Reset(float zero) {
-        float r = x_frand__Fff(-jitter, jitter);
-        duration = base + r;
-        float tmp = zero;
-        float m = max__H1Zf_5x_stdRCX01T1_RCX01(duration, tmp);
+        duration = base + x_frand__Fff(-jitter, jitter);
+        float z = zero;
+        duration = max__H1Zf_5x_stdRCX01T1_RCX01(duration, z);
         elapsed = zero;
-        duration = m;
     }
 };
 
@@ -53,15 +51,14 @@ extern "C" void fn_801B0D64(char* self) {
     float zero = lbl_8028199C;
     ((Vec3*)(self + 0x5D8))->Zero(zero);
 
-    Timer* t2 = (Timer*)(self + 0x614);
-    t2->base = lbl_802819A0;
-    t2->jitter = lbl_802819A4;
+    *(float*)(self + 0x614) = lbl_802819A0;
+    *(float*)(self + 0x618) = lbl_802819A4;
 
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x5E4, self);
 
     t0->Reset(zero);
     t1->Reset(zero);
-    t2->Reset(zero);
+    ((Timer*)(self + 0x614))->Reset(zero);
 
     typedef void (*VFn0)(void*);
     char* vt = *(char**)(self + 0x260);
