@@ -276,12 +276,12 @@ void GAMECUBE_Synchronize(void)
     {
         if (!s_pAsyncRequestList->empty())
         {
-            do
+            while (!s_pAsyncRequestList->empty())
             {
                 if (InitAsyncLoad((CAsyncRequest *)((char *)s_pAsyncRequestList->begin().position + 8)) == 1)
-                    break;
+                    return;
                 s_pAsyncRequestList->erase(s_pAsyncRequestList->begin());
-            } while (!s_pAsyncRequestList->empty());
+            }
         }
     }
 }
