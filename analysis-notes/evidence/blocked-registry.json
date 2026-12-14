@@ -373,11 +373,11 @@
   },
   {
     "unit": "player_combo_counter",
-    "matched": 53,
+    "matched": 57,
     "total": 57,
-    "class": "register-matrix",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Positive threshold and subtraction registers differ at four instructions. See promotion-shortlist-2026-12-13.md."
+    "notes": "MATCHED in 4149569. See player_combo_counter-2026-12-14.md."
   },
   {
     "unit": "fn_8016de90",
