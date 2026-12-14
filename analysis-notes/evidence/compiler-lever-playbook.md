@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| A float parameter loses f31 to loop constants | Loop weighting in register allocation | Test single-pass loops around an existing use outside the main loop and verify the register order at each depth | [fn_8019d5dc](player-slots-and-vector-test-2026-12-14.md) |
 | Three reference arguments are eight bytes too high but removing padding shrinks the frame | Local array layout | Expand the calls in the caller and use the low elements of one padded float array for the arguments | [fn_801b0d64](timers-and-candidates-2026-12-14.md) |
 | Several branches target the wrong copy of a virtual call | Tail merging | Load the table and mode in each arm and jump to the shared call. Give the fallback its own call and share the return. | [fn_8017a3e4](fn_8017a3e4-2026-12-13.md) |
 | Turn step and positive limit share an FPR across a call | Inlined parameter lifetime | Copy the by-value step inside the turn helper and apply the sign only to the parameter | [fn_8016bfb4](fn_8016bfb4-2026-12-13.md) |
@@ -732,3 +733,7 @@ In fn_8017a3e4, a shared success return restored the instruction count but left 
 ### Keep padding above the reference arguments
 
 A separate pad can be allocated before address-taken scalars. One five-float array fixes the relative order of three argument slots and two padding words. In `fn_801b0d64`, writing the elements directly in the caller also avoids keeping a scratch pointer live across calls.
+
+### Weight a float parameter used outside a loop
+
+ProDG counts references inside loops more heavily. In `fn_8019d5dc`, wrapping the conditional time update in three nested single-pass loops moved dt from f29 through f30 to f31 without adding instructions. The depth depends on the competing values and their live ranges.

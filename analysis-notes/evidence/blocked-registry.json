@@ -791,5 +791,19 @@
     "total": 97,
     "class": "resolved",
     "notes": "MATCHED in 59553f1. See timers-and-candidates-2026-12-14.md"
+  },
+  {
+    "unit": "fn_8019d5dc",
+    "matched": 134,
+    "total": 134,
+    "class": "resolved",
+    "notes": "MATCHED in fdd07a2. See player-slots-and-vector-test-2026-12-14.md"
+  },
+  {
+    "unit": "fn_801b1a48",
+    "matched": 116,
+    "total": 116,
+    "class": "resolved",
+    "notes": "MATCHED in ae48c18. See player-slots-and-vector-test-2026-12-14.md"
   }
 ]
