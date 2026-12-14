@@ -1,7 +1,3 @@
-// NONMATCHING: 71/79 instructions (+32 bytes)
-// BLOCKER: register-matrix
-// NOTES: self/list regs swapped; frame 0x18 vs 0x20
-
 // Vexx (GJXP51) - Span Area 1: fn_8019a564
 // Address: 0x8019A564 - 0x8019A6A0 (size 0x13C)
 // Symbol: fn_8019A564 (fn_8019A564)
@@ -13,6 +9,7 @@ void fn_8019B8A0(void* self, void* arg);
 void fn_80251C3C(void* list);
 
 void fn_8019A564(void* self, float dt) {
+    volatile int pad[2]; // Preserve the 32-byte frame.
     char* p = static_cast<char*>(self);
 
     Update__6CActorFf(self, dt);
@@ -35,24 +32,34 @@ void fn_8019A564(void* self, float dt) {
         }
     }
 
-    char* list = p + 0x2B0;
-    char* begin = *(char**)(list + 4);
-    char* end = *(char**)(list + 8);
+    char* listBase = p + 0x2B0;
+    char* begin = *(char**)(listBase + 4);
+    char* end = *(char**)(listBase + 8);
+    char* list = listBase;
     if (((unsigned int)(end - begin) >> 4) != 0) {
         *(float*)(begin + 8) += dt;
+        listBase = 0; // Keep the saved list pointer separate from the initial loads.
     }
 
-    char* begin2 = *(char**)(list + 4);
     char* end2 = *(char**)(list + 8);
-    if (((unsigned int)(end2 - begin2) >> 4) != 0) {
-        char* entry = *(char**)(list + 4);
+    char* entry = *(char**)(list + 4);
+    int active = 1;
+    if (((unsigned int)(end2 - entry) >> 4) == 0)
+        active = 0;
+    do {} while (0); // Keep the flag materialized before the guard.
+    if (active) {
+        void* actor = *(void**)(p + 0x268);
         if (*(int*)(entry + 0xC) == 0) {
-            if (fn_8017FF0C(*(void**)(p + 0x268), *(void**)entry) != 0) {
+            if (fn_8017FF0C(actor, *(void**)entry) != 0) {
                 *(int*)(*(char**)(list + 4) + 0xC) = 1;
             }
         }
-        char* e = *(char**)(list + 4);
-        if (*(float*)(e + 8) > *(float*)(e + 4)) {
+        entry = *(char**)(list + 4);
+        float limit = *(float*)(entry + 4);
+        float elapsed = *(float*)(entry + 8);
+        int expired = elapsed > limit;
+        do {} while (0);
+        if (expired) {
             fn_80251C3C(list);
         }
     }
