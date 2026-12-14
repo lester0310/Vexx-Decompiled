@@ -8,12 +8,12 @@ struct Vec3 {
 };
 
 extern "C" {
-extern const float lbl_80281998; // -1.0f
-extern float lbl_8028199C; // 0.0f
-extern const float lbl_802819A0; // 7.0f
-extern const float lbl_802819A4; // 2.0f
+extern const float lbl_80281998;
+extern float lbl_8028199C;
+extern const float lbl_802819A0;
+extern const float lbl_802819A4;
 
-void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
+int link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 }
@@ -23,21 +23,17 @@ struct Timer {
     float jitter;
     float duration;
     float elapsed;
-
-    inline void Reset(float zero) {
-        duration = base + x_frand__Fff(-jitter, jitter);
-        float z = zero;
-        duration = max__H1Zf_5x_stdRCX01T1_RCX01(duration, z);
-        elapsed = zero;
-    }
 };
 
 extern "C" void fn_801B0D64(char* self) {
-    volatile char pad[8];
+
+    // Three address-taken arguments and two words of frame padding.
+    float storage[5];
     Timer* t0 = (Timer*)(self + 0x5F4);
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x580, 0);
     Timer* t1 = (Timer*)(self + 0x604);
 
+    Timer* t2 = (Timer*)(self + 0x614);
     *(int*)(self + 0x624) = 0;
     *(int*)(self + 0x62C) = 0;
     *(int*)(self + 0x630) = 0;
@@ -54,9 +50,20 @@ extern "C" void fn_801B0D64(char* self) {
 
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x5E4, self);
 
-    t0->Reset(zero);
-    t1->Reset(zero);
-    ((Timer*)(self + 0x614))->Reset(zero);
+    *(volatile float*)&t0->duration = t0->base + x_frand__Fff(-t0->jitter, t0->jitter);
+    *(volatile float*)&storage[0] = zero;
+    t0->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t0->duration, storage[0]);
+    t0->elapsed = zero;
+
+    *(volatile float*)&t1->duration = t1->base + x_frand__Fff(-t1->jitter, t1->jitter);
+    *(volatile float*)&storage[1] = zero;
+    t1->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t1->duration, storage[1]);
+    t1->elapsed = zero;
+
+    *(volatile float*)&t2->duration = t2->base + x_frand__Fff(-t2->jitter, t2->jitter);
+    *(volatile float*)&storage[2] = zero;
+    t2->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t2->duration, storage[2]);
+    t2->elapsed = zero;
 
     typedef void (*VFn0)(void*);
     char* vt = *(char**)(self + 0x260);
