@@ -16,33 +16,42 @@ void SetCollides__6CActorFi(void* actor, int flag);
 void SetGravityEffect__6CActorf(void* actor, float val);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int flag);
 
-void fn_8017E6E0(char* self) {
-    Vec3 rot; // 8(r1)
-    Vec3 tmp; // 24(r1)
-    Vec3 dir; // 40(r1)
-
-    float zero = lbl_8027A740;
-    rot.x = zero;
-    rot.z = zero;
-    rot.y = zero;
-
+static inline float rotationY(char* self) {
+    Vec3 angles;
     if (*(int*)(self + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, self + 0xF8);
+        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, self + 0xF8);
     } else {
-        tmp = *(const Vec3*)(self + 0x108);
+        const int* src = (const int*)(self + 0x108);
+        *(int*)&angles.x = *(int*)(self + 0x108);
+        *(int*)&angles.y = src[1];
+        *(int*)&angles.z = src[2];
     }
 
-    rot.y = tmp.y;
+    return angles.y;
+}
+
+void fn_8017E6E0(char* self) {
+    Vec3 rot;
+    float zero = lbl_8027A740;
+    rot.x = zero;
+    Vec3* r = &rot;
+    r->y = zero;
+    r->z = zero;
+
+    rot.y = rotationY(self);
+
+    Vec3 position;
+    Vec3 dir;
     const Vec3* myPos = (const Vec3*)(self + 0x48);
     SetRotations__6CActorFRC7radian3(*(void**)(self + 0xD30), &rot);
 
     void* carried = *(void**)(self + 0xD30);
     WorldDirection__6CActorCFRC7vector3(&dir, self, &lbl_8031E464);
 
-    tmp.z = myPos->z + dir.z;
-    tmp.x = myPos->x + dir.x;
-    tmp.y = myPos->y + dir.y;
-    SetPosition__6CActorFRC7vector3(carried, &tmp);
+    position.x = *(float*)(self + 0x48) + dir.x;
+    position.y = myPos->y + dir.y;
+    position.z = myPos->z + dir.z;
+    SetPosition__6CActorFRC7vector3(carried, &position);
 
     SetCollides__6CActorFi(*(void**)(self + 0xD30), 1);
     SetGravityEffect__6CActorf(*(void**)(self + 0xD30), lbl_8027A744);
@@ -59,8 +68,8 @@ void fn_8017E6E0(char* self) {
         ((VFn4)*(void**)(vt + 0x6C))(c + *(short*)(vt + 0x68), 24, 0, self);
     }
 
-    *(void**)(self + 0xD2C) = 0;
     *(void**)(self + 0xD30) = 0;
+    *(void**)(self + 0xD2C) = 0;
     *(unsigned int*)(self + 0x44) &= ~0x01000000U;
 }
 }
