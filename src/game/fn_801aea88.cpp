@@ -7,12 +7,18 @@ struct vector3 {
 };
 
 extern "C" {
+    extern const char lbl_8028120C[];
+    extern float lbl_8028152C;
+    extern const float lbl_80281530;
+    extern const float lbl_80281534;
+    extern const float lbl_80281538;
+
     void* Player__6CLevelCFi(void*, int);
     void fn_801CF960(void*);
     int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
     void* fn_800D5BB0(void*, int);
     int x_strcmp__FPCcT0(const char*, const char*);
-    void fn_801C7148(void*, float);
+    int fn_801C7148(void*, float);
     void fn_801C4A18(void*, float);
     void fn_801AEF60(void*);
     float x_1oversqrt__Ff(float);
@@ -34,23 +40,24 @@ extern "C" void fn_801AEA88(void* self, float dt) {
 
     if (Player__6CLevelCFi(*(void**)((char*)self + 88), 0)) {
         if (*(void**)((char*)self + 1412) == 0) {
-            void* r3 = *(void**)((char*)self + 520);
-            int count = r3 ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor((char*)r3 + 60) : 0;
+            void* links = *(void**)((char*)self + 520);
+            int count = links ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor((char*)links + 60) : 0;
             for (int i = 0; i < count; i++) {
                 void* actor = fn_800D5BB0(self, i);
-                if (actor && x_strcmp__FPCcT0("ArenaBounds", *(char**)((char*)actor + 116)) == 0) {
+                if (actor && x_strcmp__FPCcT0(lbl_8028120C, *(char**)((char*)actor + 116)) == 0) {
                     *(void**)((char*)self + 1412) = actor;
                     break;
                 }
             }
         }
 
+        float step = dt;
         char* vtbl = *(char**)((char*)self + 608);
         char* desc = vtbl + 976;
         char* adj = (char*)self + *(short*)desc;
         (*(void (**)(void*, float))(desc + 4))(adj, dt);
 
-        fn_801C7148(self, dt);
+        fn_801C7148(self, step);
         fn_801C4A18(self, dt);
     }
 
@@ -60,11 +67,11 @@ extern "C" void fn_801AEA88(void* self, float dt) {
         return;
     }
 
-    float f13 = *(float*)((char*)self + 1424);
-    if (f13 > 0.0f) {
-        float f0 = *(float*)((char*)self + 1428) + dt;
-        *(float*)((char*)self + 1428) = f0;
-        if (f0 > f13) {
+    float delay = *(float*)((char*)self + 1424);
+    if (delay > lbl_8028152C) {
+        float elapsed = *(float*)((char*)self + 1428) + dt;
+        *(float*)((char*)self + 1428) = elapsed;
+        if (elapsed > delay) {
             *(int*)((char*)self + 1436) = 0;
             fn_801AEF60(self);
         }
@@ -76,27 +83,34 @@ extern "C" void fn_801AEA88(void* self, float dt) {
         return;
     }
 
-    void* r9 = *(void**)((char*)self + 500);
-    float f29 = *(float*)((char*)r9 + 36);
-    float f31_val = *(float*)((char*)r9 + 40);
+    void* settings = *(void**)((char*)self + 500);
+    const float* zeroPtr = &lbl_8028152C;
+    float extent = *(float*)((char*)settings + 36);
+    dt = *(float*)((char*)settings + 40);
 
-    vector3 pos = *(vector3*)((char*)self + 72);
-    vector3 dir;
-    dir.X = pos.X - *(float*)((char*)self + 196);
-    dir.Y = 0.0f;
-    dir.Z = pos.Z - *(float*)((char*)self + 204);
-
-    float lenSq = dir.X * dir.X + dir.Z * dir.Z;
-    if (lenSq >= 1e-25f) {
+    vector3 storage;
+    const float* eps = &lbl_80281530;
+    volatile char pad[20];
+    vector3* dir = &storage;
+    const vector3* pos = (const vector3*)((char*)self + 72);
+    *dir = *pos;
+    dir->X -= *(float*)((char*)self + 196);
+    float zero = *zeroPtr;
+    dir->Y = zero;
+    dir->Z -= *(float*)((char*)self + 204);
+    float lenSq = dir->X * dir->X + dir->Z * dir->Z;
+    bool valid = lenSq >= *eps;
+    if (valid) {
         float inv = x_1oversqrt__Ff(lenSq);
-        dir.X *= inv;
-        dir.Z *= inv;
+        dir->X *= inv;
+        dir->Z *= inv;
     }
 
-    if (fn_801CD650(self, &dir, f31_val, 0.0f, f29, 0.1f)) {
+    if (fn_801CD650(self, dir, dt, zero, extent, lbl_80281534)) {
         void* bounds = *(void**)((char*)self + 1412);
-        float res = fn_800EB5F4(bounds, &pos);
-        if (res > -1.2f) {
+        const float* threshold = &lbl_80281538;
+        float res = fn_800EB5F4(bounds, pos);
+        if (res > *threshold) {
             char* vtbl = *(char**)((char*)self + 608);
             char* desc = vtbl + 608;
             char* adj = (char*)self + *(short*)desc;
