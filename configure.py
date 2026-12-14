@@ -1415,7 +1415,7 @@ config.libs = [
         Object(NonMatching, "game/fn_8019f818.cpp"),
         Object(Matching, "game/fn_8019fa60.cpp"),
         Object(NonMatching, "game/fn_8019fbc0.cpp"),
-        Object(NonMatching, "game/fn_8019fe00.cpp"),
+        Object(Matching, "game/fn_8019fe00.cpp"),
         Object(Matching, "game/fn_8019ff84.cpp"),
         Object(Matching, "game/fn_8019ffac.cpp"),
         Object(Matching, "game/fn_8019ffd4.cpp"),
