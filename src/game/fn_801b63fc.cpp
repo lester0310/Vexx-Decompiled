@@ -8,7 +8,7 @@ extern const float lbl_80282100; // 0.0f
 extern const float lbl_80282104; // 1.0f
 extern const float lbl_80282108; // -1.0f
 extern const float lbl_8028210C; // 1.65806f
-extern const float lbl_80282110; // -5.0f
+extern float lbl_80282110; // -5.0f
 
 char* Player__6CLevelCFi(void* level, int idx);
 int fn_801DA548(void* self, void* player);
@@ -40,15 +40,18 @@ void fn_801B63FC(char* self) {
         Vec3 diff; // 8(r1)
         int pad0;
         Vec3 fwd;  // 24(r1)
-        int pad1[6];
+        int pad1[5];
     } loc;
 
-    Vec3* myPos = (Vec3*)(self + 0x48);
+    Vec3* diff = &loc.diff;
+    const float* values = (const float*)(self + 0x48);
     char* tgt = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
-    loc.diff = *(const Vec3*)(tgt + 0x48);
-    loc.diff.x -= myPos->x;
-    loc.diff.y -= myPos->y;
-    loc.diff.z -= myPos->z;
+
+    *diff = *(const Vec3*)(tgt + 0x48);
+    loc.diff.x -= *(float*)(self + 0x48);
+    diff->y -= values[1];
+    diff->z -= values[2];
+    const Vec3* pos = (const Vec3*)values;
 
     ForwardInWorld__6CActorCFv(&loc.fwd, self);
 
@@ -56,7 +59,7 @@ void fn_801B63FC(char* self) {
     loc.diff.y = zero;
     loc.fwd.y = zero;
 
-    float len1 = x_sqrt__Ff(loc.diff.x * loc.diff.x + loc.diff.y * loc.diff.y + loc.diff.z * loc.diff.z);
+    float len1 = x_sqrt__Ff(loc.diff.x * loc.diff.x + diff->y * diff->y + diff->z * diff->z);
     float len2 = x_sqrt__Ff(loc.fwd.x * loc.fwd.x + loc.fwd.y * loc.fwd.y + loc.fwd.z * loc.fwd.z);
     float denom = len1 * len2;
 
@@ -64,7 +67,7 @@ void fn_801B63FC(char* self) {
     if (denom == zero) {
         angle = zero;
     } else {
-        float cosA = (loc.diff.x * loc.fwd.x + loc.diff.y * loc.fwd.y + loc.diff.z * loc.fwd.z) / denom;
+        float cosA = (loc.diff.x * loc.fwd.x + diff->y * loc.fwd.y + diff->z * loc.fwd.z) / denom;
         if (cosA > lbl_80282104) {
             cosA = lbl_80282104;
         } else if (cosA < lbl_80282108) {
@@ -74,7 +77,8 @@ void fn_801B63FC(char* self) {
     }
 
     if (angle > lbl_8028210C) {
-        if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48), myPos) > lbl_80282110) {
+        values = &lbl_80282110;
+        if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48), pos) > *values) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 7);
         }
