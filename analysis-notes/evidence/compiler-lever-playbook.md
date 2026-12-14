@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Two adjacent float and pointer argument moves are reversed | Mixed argument order | Check the interleaving of float and pointer parameters in the prototype and call | [StartTimer](starttimer-2026-12-13.md) |
 | Particle time threshold and remaining time swap f28/f29 | Loop weighting in global allocation | Wrap only the final sum return in `do { ... } while (0)` | [Particle formulas](particle-formulas-2026-12-12.md) |
 | Allocator result moves straight to the second argument register; retail keeps a separate copy before the global manager load | The manager read and object store give the result different live ranges through scheduling | Load the global manager into a local before storing the allocator result. Pass both locals to the registration call. `fn_80053BAC` matches 31/31 | [scene particle recovery](scene-particles-link-events-recovery-2026-12-11.md) |
 | Y rotation hoists one before its sine/cosine call; X matrix-one store schedules late | Inline argument lifetime and matrix store source order | Load the one literal inside Y after sincos, reverse repeated cosine stores, and put X[0][0] after X[3][3]. Preserve configured -mps-float; HorizLookAt matches 199/199 | [horizontal look evidence](view-horizontal-look-promotion-2026-12-09.md) |
@@ -712,3 +713,7 @@ outside the loop. ProDG emits no loop instructions for this form.
 ## Mixed qualifiers on external float pools
 
 In [fn_8016673C](fn_8016673c-2026-12-12.md), leaving the first two external floats unqualified and the last two const lets ProDG order the initial reads against stores while hoisting the later loads. No pool ownership change was needed.
+
+## Argument order across register classes
+
+For StartTimer, placing the second float after the actor pointer retains the same argument registers but moves the f2 setup after the r5 setup. Verify both the call and the linked image when inferring a mixed signature.

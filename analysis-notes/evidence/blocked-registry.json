@@ -587,11 +587,11 @@
   },
   {
     "unit": "cvexxcountdownlinkevent_starttimer",
-    "matched": 81,
+    "matched": 88,
     "total": 88,
-    "class": "codegen",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "Float diamond branch inversion: f31 = *(int*)(self + 0x2C) ? lbl_80276740 : lbl_8027673C generates bne to .L_60 vs retail bne to .L_38"
+    "notes": "MATCHED in ef22134. See starttimer-2026-12-13.md."
   },
   {
     "unit": "fn_801abc10",
