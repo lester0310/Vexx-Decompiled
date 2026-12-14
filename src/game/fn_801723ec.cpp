@@ -65,6 +65,10 @@ struct Player {
         return sub == 0;
     }
 
+    inline bool IsValid() const {
+        return sub != 0;
+    }
+
     inline int GetMode() const {
         return !IsNull() ? sub->mode : 0;
     }
@@ -72,30 +76,43 @@ struct Player {
     inline float GetSubFloat() const {
         return !IsNull() ? sub->value : lbl_8027A3AC;
     }
+    inline float GetSubFloatP(const float* p) const {
+        return !IsNull() ? sub->value : *p;
+    }
 };
 
 extern "C" void fn_801723EC(Player* self, float dt) {
+    union {
+        struct {
+            vector3 vec;
+            int pad[2];
+        } f;
+        char str_buf[4];
+        vector3 move;
+    } frame;
     char* p = (char*)self;
-    if (self->GetMode() == 124 || self->GetMode() == 119 || self->GetMode() == 209) {
+    if (self->GetMode() != 124 && self->GetMode() != 119 && self->GetMode() != 209) {
+        fn_8016A064(self, dt);
+    } else {
         if (*(int*)(p + 3244) != 0) {
             if (*(void**)(p + 276) == 0) {
                 AddPhysics__6CActorFv(self);
             }
             *(float*)(*(char**)(p + 276) + 32) = lbl_8027A3A4;
         }
-    } else {
-        fn_8016A064(self, dt);
     }
 
     void* cam = *(void**)(p + 88);
     if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
+        const float* pZero = &lbl_8027A3AC;
         if (LivesLeft__13CPlayerObject(self) == 1) {
             SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);
         } else if (LivesLeft__13CPlayerObject(self) > 0) {
             if (*(int*)(p + 2112) != 0) {
                 int cond = 0;
-                if (self->GetMode() == 124 || self->GetMode() == 209) {
-                    if (self->GetSubFloat() > lbl_8027A3B8) {
+                int m1 = self->GetMode();
+                if (m1 == 124 || m1 == 209) {
+                    if (self->GetSubFloatP(pZero) > lbl_8027A3B8) {
                         cond = 1;
                     }
                 } else {
@@ -103,17 +120,22 @@ extern "C" void fn_801723EC(Player* self, float dt) {
                 }
                 if (cond != 0) {
                     *(int*)(p + 2112) = 0;
-                    vector3 vec;
-                    vec.x = lbl_8027A3AC;
-                    if (self->sub != 0) {
-                        self->sub->value = lbl_8027A3AC;
+                    float zero = lbl_8027A3AC;
+                    if (self->IsValid()) {
+                        self->sub->value = zero;
                     }
-                    vec.y = lbl_8027A3AC;
-                    vec.z = lbl_8027A3AC;
-                    fn_80051B6C(*(void**)(p + 88), &vec, lbl_8027A3AC, lbl_8027A3AC, lbl_8027A3AC, lbl_8027A3B8, lbl_8027A3B0, lbl_8027A3A8, lbl_8027A3AC, lbl_8027A3AC, 0);
+                    void* cam2 = *(void**)(p + 88);
+                    vector3* vp = &frame.f.vec;
+                    frame.f.vec.x = zero;
+                    vp->y = zero;
+                    vp->z = zero;
+                    float f4 = lbl_8027A3B8;
+                    float f5 = lbl_8027A3B0;
+                    float f6 = lbl_8027A3A8;
+                    fn_80051B6C(cam2, vp, zero, zero, zero, f4, f5, f6, zero, zero, 0);
                 } else {
                     float val = (self->sub != 0) ? self->sub->value : lbl_8027A3AC;
-                    if (val < lbl_8027A3B4) {
+                    if (val >= lbl_8027A3B4) {
                         int m = (self->sub != 0) ? self->sub->mode : 0;
                         if (m == 119) {
                             if (*(void**)(p + 280) == 0) {
@@ -128,8 +150,8 @@ extern "C" void fn_801723EC(Player* self, float dt) {
                     }
                 }
             } else {
-                float val = (self->sub != 0) ? self->sub->value : lbl_8027A3AC;
-                if (val < lbl_8027A3A8) {
+                float val = (self->sub != 0) ? self->sub->value : *pZero;
+                if (val >= lbl_8027A3A8) {
                     if (LivesLeft__13CPlayerObject(self) > 1) {
                         void* game = _g_JinxedGame;
                         SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);
@@ -146,24 +168,21 @@ extern "C" void fn_801723EC(Player* self, float dt) {
                             if (len > 11) {
                                 if (x_strnicmp__FPCcT0i(s, lbl_8027A350, 7) == 0) {
                                     if (x_stricmp__FPCcT0(end - 4, lbl_8027A358) == 0) {
+                                        int one = '1';
                                         int b = 0;
-                                        if (s[7] >= '1') {
+                                        if (s[7] >= one) {
                                             b = (s[7] <= '6');
                                         }
                                         if (b != 0) {
                                             fn_80043490(game, *(void**)(p + 88));
-                                            union {
-                                                char str_buf[4];
-                                                vector3 dummy;
-                                            } u;
-                                            __ct__Q25x_std6stringFPCc(u.str_buf, DataFileName__5CGameCFPCc(game, lbl_8027A360));
-                                            void* foundLevel = FindLevelByFileName__5CGameCFPCc(game, *(char**)u.str_buf);
+                                            __ct__Q25x_std6stringFPCc(frame.str_buf, DataFileName__5CGameCFPCc(game, lbl_8027A360));
+                                            void* foundLevel = FindLevelByFileName__5CGameCFPCc(game, *(char**)frame.str_buf);
                                             if (foundLevel != 0) {
                                                 SetUpdated__6CLevelFi(foundLevel, 1);
                                                 ((CLevel*)foundLevel)->SetPendingReload(1);
                                             }
-                                            if (*(char**)u.str_buf != m_EmptyData__Q25x_std6string) {
-                                                Delete__Q25x_std6stringFv(u.str_buf);
+                                            if (*(char**)frame.str_buf != m_EmptyData__Q25x_std6string) {
+                                                Delete__Q25x_std6stringFv(frame.str_buf);
                                             }
                                         }
                                     }
@@ -178,11 +197,10 @@ extern "C" void fn_801723EC(Player* self, float dt) {
 
     int m2 = (self->sub != 0) ? self->sub->mode : 0;
     if (m2 == 124) {
-        vector3 move;
-        move.x = lbl_8027A3AC;
-        move.y = dt;
-        move.z = lbl_8027A3AC;
-        fn_80197AB0(self);
-        AddFollowAdditionalMovement(self, &move);
+        frame.move.x = lbl_8027A3AC;
+        vector3* mp = &frame.move;
+        mp->y = dt;
+        mp->z = lbl_8027A3AC;
+        AddFollowAdditionalMovement(fn_80197AB0(self), mp);
     }
 }
