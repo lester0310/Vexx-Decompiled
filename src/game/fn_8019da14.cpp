@@ -13,7 +13,7 @@ static inline float fabsf_custom(float f) {
     return (f < lbl_8027D8B0) ? -f : f;
 }
 
-int fn_8019DA14(char* self, char* r31, int r24, char* r25, float dt) {
+int fn_8019DA14(char* self, char* r31, float dt, int r24, char* r25) {
     int r26 = 0;
     if (r25 != 0) {
         bool hasFlag8 = (*(int*)(r25 + 52) & 8) != 0;
