@@ -496,11 +496,11 @@
   },
   {
     "unit": "fn_801ae968",
-    "matched": 61,
+    "matched": 72,
     "total": 72,
-    "class": "scheduling",
+    "class": "resolved",
     "worktree": "main",
-    "notes": "61/72 in src, first difference at 0x44. See actor-vector-and-initializer-2026-12-13.md."
+    "notes": "MATCHED in c3cabd1. See fn_801ae968-2026-12-14.md."
   },
   {
     "unit": "player_swim_idle",
