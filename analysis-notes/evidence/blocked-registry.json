@@ -219,11 +219,11 @@
   },
   {
     "unit": "fn_8017a3e4",
-    "matched": 71,
+    "matched": 80,
     "total": 80,
-    "class": "register-matrix",
-    "worktree": "r17a-5",
-    "notes": "block placement; branch targets shift from 0x18"
+    "class": "resolved",
+    "worktree": "main",
+    "notes": "MATCHED in be9d560. See fn_8017a3e4-2026-12-13.md."
   },
   {
     "unit": "fn_8017d548",
