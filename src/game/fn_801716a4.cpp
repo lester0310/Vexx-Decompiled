@@ -3,8 +3,8 @@ struct Vec3 {
 };
 
 extern "C" {
-extern const float lbl_8027A2FC; // 0.0f
-extern const float lbl_8027A300; // 6.28319f (2*pi)
+extern float lbl_8027A2FC;
+extern const float lbl_8027A300;
 
 int fn_8017124C(void* self);
 void fn_8016A638(void* self);
@@ -12,6 +12,44 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
 float fn_80178FF0(void* self, int arg);
+
+static inline void applyTurn(char* self, float turnStep, float zero) {
+    float maxTurn = turnStep;
+    if (*(float*)(self + 1436) != zero) {
+        Vec3 rot;
+        volatile char pad[24];
+
+        if (*(int*)(self + 244) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 248);
+        } else {
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
+        }
+        float yaw = rot.y;
+        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
+        *(float*)(self + 1436) = diff;
+        if (maxTurn != lbl_8027A2FC) {
+            float absDiff = (diff < lbl_8027A2FC) ? -diff : diff;
+            if (absDiff > maxTurn) {
+                if (diff < lbl_8027A2FC) {
+                    turnStep = -maxTurn;
+                }
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
+            } else {
+                yaw += diff;
+                *(float*)(self + 1436) = lbl_8027A2FC;
+            }
+        } else {
+            yaw += diff;
+        }
+        rot.y = yaw;
+        SetRotations__6CActorFRC7radian3(self, &rot);
+    }
+}
 
 void fn_801716A4(char* self, float dt) {
     if (fn_8017124C(self) == 0) {
@@ -22,40 +60,12 @@ void fn_801716A4(char* self, float dt) {
     }
 
     float zero = lbl_8027A2FC;
-    if (*(float*)(self + 0x5A4) == zero && *(float*)(self + 0x5A8) == zero) {
+    bool bothZero = *(float*)(self + 0x5A4) == zero && *(float*)(self + 0x5A8) == zero;
+    if (!bothZero) {
         fn_8016A638(self);
     }
 
-    float maxStep = dt * lbl_8027A300;
-    if (*(float*)(self + 0x59C) != zero) {
-        Vec3 angles;
-        if (*(int*)(self + 0xF4) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&angles, self + 0xF8);
-        } else {
-            angles = *(Vec3*)(self + 0x108);
-        }
-
-        float diff = x_ModAngle2__Ff(*(float*)(self + 0x59C));
-        *(float*)(self + 0x59C) = diff;
-
-        float rotY = angles.y;
-        if (maxStep != zero) {
-            float absDiff = (diff < zero) ? -diff : diff;
-            if (absDiff > maxStep) {
-                float step = (diff < zero) ? -maxStep : maxStep;
-                *(float*)(self + 0x59C) = diff - step;
-                rotY += step;
-            } else {
-                rotY += diff;
-                *(float*)(self + 0x59C) = zero;
-            }
-        } else {
-            rotY += diff;
-        }
-
-        angles.y = rotY;
-        SetRotations__6CActorFRC7radian3(self, &angles);
-    }
+    applyTurn(self, dt * lbl_8027A300, zero);
 
     float res = fn_80178FF0(self, *(int*)(self + 0xA90));
     *(float*)(self + 0xABC) = res;
