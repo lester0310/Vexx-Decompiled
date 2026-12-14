@@ -1,3 +1,23 @@
+struct ActorStorage801AE968 {
+    char pad0[0x260];
+    void* vt;
+    char pad1[0x3B2 - 0x264];
+    unsigned char b3B2;
+    unsigned char b3B3;
+    char pad2[0x580 - 0x3B4];
+    int i580;
+    int i584;
+    int i588;
+    int i58C;
+    float f590;
+    float f594;
+    float f598;
+    int i59C;
+    int i5A0;
+    int i5A4;
+    float vectors[12];
+};
+
 extern "C" {
 extern char lbl_802BA310;
 extern const float lbl_80281514;
@@ -7,45 +27,42 @@ extern const float lbl_80281520;
 extern const float lbl_80281524;
 extern const float lbl_80281528;
 
-void* __nw__FUi(unsigned int size);
 void fn_801CF80C(void* obj, void* a, void* b, void* c);
 void fn_80226014(float* first, float* last, const float& val);
 
 void* fn_801AE968(void* a, void* b, void* c) {
-    char* obj = (char*)__nw__FUi(0x5D8);
-    fn_801CF80C(obj, a, b, c);
-    float v0;
-    int zero = 0;
-    float* p1 = (float*)(obj + 0x5B4);
+    ActorStorage801AE968* o = new ActorStorage801AE968;
+    fn_801CF80C(o, a, b, c);
+
+    o->i580 = 0;
+    float* p0 = o->vectors;
+    o->b3B3 = 1;
+    float* p1 = o->vectors + 3;
     float zeroFloat = lbl_80281518;
-    float fillValue = *(const volatile float*)&lbl_8028151C;
+    o->i584 = 0;
+    o->b3B2 = 0;
+    o->vt = &lbl_802BA310;
     float initialValue = lbl_80281514;
+    float* p2 = o->vectors + 6;
+    o->f594 = zeroFloat;
+    o->f598 = zeroFloat;
+    o->f590 = initialValue;
+    o->i588 = 0;
+    o->i58C = 0;
 
-    *(unsigned char*)(obj + 0x3B3) = 1;
-    *(int*)(obj + 0x5A4) = zero;
-    *(void**)(obj + 0x260) = &lbl_802BA310;
-    float* p0 = (float*)(obj + 0x5A8);
-    float* p3 = (float*)(obj + 0x5CC);
-    *(int*)(obj + 0x580) = zero;
-    *(int*)(obj + 0x584) = zero;
-    *(unsigned char*)(obj + 0x3B2) = zero;
-    *(int*)(obj + 0x588) = zero;
-    *(float*)(obj + 0x598) = zeroFloat;
-    *(int*)(obj + 0x58C) = zero;
-    *(int*)(obj + 0x59C) = zero;
-    *(volatile float*)(obj + 0x594) = zeroFloat;
-    *(int*)(obj + 0x5A0) = zero;
-    *(float*)(obj + 0x590) = initialValue;
+    float v0 = lbl_8028151C;
+    o->i59C = 0;
+    o->i5A0 = 0;
+    o->i5A4 = 0;
+    float* p3 = o->vectors + 9;
 
-    v0 = fillValue;
-    float* p2 = (float*)(obj + 0x5C0);
     fn_80226014(p0, p1, v0);
     float v1 = lbl_80281520;
     fn_80226014(p1, p2, v1);
     float v2 = lbl_80281524;
     fn_80226014(p2, p3, v2);
     float v3 = lbl_80281528;
-    fn_80226014(p3, (float*)(obj + 0x5D8), v3);
-    return obj;
+    fn_80226014(p3, p3 + 3, v3);
+    return o;
 }
 }
