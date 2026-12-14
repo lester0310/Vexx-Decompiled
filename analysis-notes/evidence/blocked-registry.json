@@ -252,11 +252,11 @@
   },
   {
     "unit": "fn_8019a564",
-    "matched": 71,
+    "matched": 79,
     "total": 79,
-    "class": "register-matrix",
-    "worktree": "r17a-3",
-    "notes": "self/list regs swapped; frame 0x18 vs 0x20"
+    "class": "resolved",
+    "worktree": "main",
+    "notes": "MATCHED in 7be5078. See fn_8019a564-2026-12-13.md."
   },
   {
     "unit": "fn_801a3a8c",
