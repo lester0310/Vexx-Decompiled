@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Turn step and positive limit share an FPR across a call | Inlined parameter lifetime | Copy the by-value step inside the turn helper and apply the sign only to the parameter | [fn_8016bfb4](fn_8016bfb4-2026-12-13.md) |
 | Two adjacent float and pointer argument moves are reversed | Mixed argument order | Check the interleaving of float and pointer parameters in the prototype and call | [StartTimer](starttimer-2026-12-13.md) |
 | Particle time threshold and remaining time swap f28/f29 | Loop weighting in global allocation | Wrap only the final sum return in `do { ... } while (0)` | [Particle formulas](particle-formulas-2026-12-12.md) |
 | Allocator result moves straight to the second argument register; retail keeps a separate copy before the global manager load | The manager read and object store give the result different live ranges through scheduling | Load the global manager into a local before storing the allocator result. Pass both locals to the registration call. `fn_80053BAC` matches 31/31 | [scene particle recovery](scene-particles-link-events-recovery-2026-12-11.md) |
@@ -717,3 +718,7 @@ In [fn_8016673C](fn_8016673c-2026-12-12.md), leaving the first two external floa
 ## Argument order across register classes
 
 For StartTimer, placing the second float after the actor pointer retains the same argument registers but moves the f2 setup after the r5 setup. Verify both the call and the linked image when inferring a mixed signature.
+
+## Signed step and positive limit
+
+In fn_8016bfb4 the caller computes the step. Copying the parameter inside the inline helper preserves the retail f29 and f30 values across the angle call. The [promotion note](fn_8016bfb4-2026-12-13.md) also covers the readiness flag schedule.
