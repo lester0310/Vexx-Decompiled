@@ -12,58 +12,75 @@ struct quaternion {
 
 struct vector3 {
     float x, y, z;
+    void operator+=(const vector3& o) {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+    }
 };
 
 extern "C" {
-    void fn_8016A638(void*);
-    void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion*);
-    float x_ModAngle2__Ff(float);
-    void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-    void fn_800D5944(void*, int);
-    void fn_80196B8C(void*, float);
-    void ForwardInWorld__6CActorCFv(vector3*, void*);
-    int fn_80178B20(void*);
-    int fn_80196C74(void*);
-    void fn_80198590(void*, float);
-    void fn_8019863C(void*);
-    int fn_801985E4(void*, void*);
-    void AddPhysics__6CActorFv(void*);
-}
+extern const float lbl_8027A1FC; // 0.017453292f
+extern float lbl_8027A200; // 0.0f
 
-extern "C" void fn_8016F340(char* self, float dt) {
-    fn_8016A638(self);
+void fn_8016A638(void*);
+void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
+float x_ModAngle2__Ff(float);
+void SetRotations__6CActorFRC7radian3(void*, const radian3&);
+void fn_800D5944(void*, int);
+void fn_80196B8C(void*, float);
+void ForwardInWorld__6CActorCFv(vector3*, void*);
+int fn_80178B20(void*);
+int fn_80196C74(void*);
+void fn_80198590(void*, float);
+void fn_8019863C(void*);
+int fn_801985E4(void*, void*);
+void AddPhysics__6CActorFv(void*);
 
-    float f30 = *(float*)(self + 972) * 0.017453292f * dt;
-    float f29 = f30;
-    if (*(float*)(self + 1436) != 0.0f) {
+static inline void applyTurn(char* self, float turnStep) {
+    float maxTurn = turnStep;
+    if (*(float*)(self + 1436) != lbl_8027A200) {
         radian3 rot;
+        volatile int pad[12]; // Preserve the 112-byte frame.
         if (*(int*)(self + 244) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, (const quaternion*)(self + 248));
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
         } else {
-            rot = *(radian3*)(self + 264);
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
         }
-
+        float yaw = rot.y;
         float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
         *(float*)(self + 1436) = diff;
-        if (f29 != 0.0f) {
-            float absDiff = (diff < 0.0f) ? -diff : diff;
-            if (absDiff > f29) {
-                if (diff < 0.0f) {
-                    f30 = -f29;
+        if (maxTurn != lbl_8027A200) {
+            float absDiff = (diff < lbl_8027A200) ? -diff : diff;
+            if (absDiff > maxTurn) {
+                if (diff < lbl_8027A200) {
+                    turnStep = -maxTurn;
                 }
-                *(float*)(self + 1436) = diff - f30;
-                rot.y += f30;
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
             } else {
-                rot.y += diff;
-                *(float*)(self + 1436) = 0.0f;
+                yaw += diff;
+                *(float*)(self + 1436) = lbl_8027A200;
             }
         } else {
-            rot.y += diff;
+            yaw += diff;
         }
-        SetRotations__6CActorFRC7radian3(self, &rot);
+        rot.y = yaw;
+        SetRotations__6CActorFRC7radian3(self, rot);
     }
+}
 
-    if (*(float*)(self + 1436) != 0.0f) {
+void fn_8016F340(char* self, float dt) {
+    fn_8016A638(self);
+
+    float turnStep = *(float*)(self + 972) * lbl_8027A1FC * dt;
+    applyTurn(self, turnStep);
+
+    if (*(float*)(self + 1436) != lbl_8027A200) {
         if (*(int*)(self + 2620) != 64) {
             *(int*)(self + 2620) = 64;
             fn_800D5944(self, 64);
@@ -77,14 +94,19 @@ extern "C" void fn_8016F340(char* self, float dt) {
 
     fn_80196B8C(self, dt);
 
-    if (*(float*)(self + 3236) != 0.0f) {
+    if (*(float*)(self + 3236) != lbl_8027A200) {
         char* phys = *(char**)(self + 276);
-        vector3 fwd;
-        ForwardInWorld__6CActorCFv(&fwd, self);
+        struct {
+            vector3 delta;
+            int gap;
+            vector3 fwd;
+        } v;
+        ForwardInWorld__6CActorCFv(&v.fwd, self);
         float speed = *(float*)(self + 3236);
-        *(float*)(phys + 40) += fwd.x * speed;
-        *(float*)(phys + 44) += fwd.y * speed;
-        *(float*)(phys + 48) += fwd.z * speed;
+        v.delta.x = v.fwd.x * speed;
+        v.delta.y = v.fwd.y * speed;
+        v.delta.z = v.fwd.z * speed;
+        *(vector3*)(phys + 40) += v.delta;
     }
 
     if (fn_80178B20(self) != 0) {
@@ -113,5 +135,6 @@ extern "C" void fn_8016F340(char* self, float dt) {
         AddPhysics__6CActorFv(self);
     }
     char* phys = *(char**)(self + 276);
-    *(float*)(phys + 32) = 0.0f;
+    *(float*)(phys + 32) = lbl_8027A200;
+}
 }
