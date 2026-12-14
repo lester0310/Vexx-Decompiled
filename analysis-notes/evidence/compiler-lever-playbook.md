@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Missing cmplw branches and a repeated call in a sparse switch | Switch lowering | Use an unsigned selector and separate the final case | [fn_80188da8](turns-vectors-and-switch-2026-12-14.md) |
 | A float parameter loses f31 to loop constants | Loop weighting in register allocation | Test single-pass loops around an existing use outside the main loop and verify the register order at each depth | [fn_8019d5dc](player-slots-and-vector-test-2026-12-14.md) |
 | Three reference arguments are eight bytes too high but removing padding shrinks the frame | Local array layout | Expand the calls in the caller and use the low elements of one padded float array for the arguments | [fn_801b0d64](timers-and-candidates-2026-12-14.md) |
 | Several branches target the wrong copy of a virtual call | Tail merging | Load the table and mode in each arm and jump to the shared call. Give the fallback its own call and share the return. | [fn_8017a3e4](fn_8017a3e4-2026-12-13.md) |
@@ -737,3 +738,7 @@ A separate pad can be allocated before address-taken scalars. One five-float arr
 ### Weight a float parameter used outside a loop
 
 ProDG counts references inside loops more heavily. In `fn_8019d5dc`, wrapping the conditional time update in three nested single-pass loops moved dt from f29 through f30 to f31 without adding instructions. The depth depends on the competing values and their live ranges.
+
+## Unsigned switch ordering, December 14, 2026
+
+In `fn_80188da8`, unsigned ordering produces the retail `cmpw` equality tests followed by `cmplw` for the range splits. Grouping 0x80000 with the earlier cases loses a call site. Placing it last with its own identical call preserves all four sites and their branch destinations.

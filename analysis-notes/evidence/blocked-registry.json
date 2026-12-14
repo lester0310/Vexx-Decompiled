@@ -244,11 +244,10 @@
   },
   {
     "unit": "fn_80188da8",
-    "matched": 72,
+    "matched": 79,
     "total": 79,
-    "class": "register-matrix",
-    "worktree": "r17a-3",
-    "notes": "switch tree loses retail cmpw+cmplw pairs"
+    "class": "resolved",
+    "notes": "MATCHED in 607aee5. See turns-vectors-and-switch-2026-12-14.md"
   },
   {
     "unit": "fn_8019a564",
@@ -805,5 +804,40 @@
     "total": 116,
     "class": "resolved",
     "notes": "MATCHED in ae48c18. See player-slots-and-vector-test-2026-12-14.md"
+  },
+  {
+    "unit": "fn_801719e0",
+    "matched": 131,
+    "total": 131,
+    "class": "resolved",
+    "notes": "MATCHED in b60ae9c. See turns-vectors-and-switch-2026-12-14.md"
+  },
+  {
+    "unit": "fn_80173618",
+    "matched": 137,
+    "total": 137,
+    "class": "resolved",
+    "notes": "MATCHED in 06f3cbc. See turns-vectors-and-switch-2026-12-14.md"
+  },
+  {
+    "unit": "fn_801ab75c",
+    "matched": 137,
+    "total": 137,
+    "class": "resolved",
+    "notes": "MATCHED in 5e5bbde. See turns-vectors-and-switch-2026-12-14.md"
+  },
+  {
+    "unit": "fn_801aea88",
+    "matched": 169,
+    "total": 169,
+    "class": "resolved",
+    "notes": "MATCHED in ee6c297. See turns-vectors-and-switch-2026-12-14.md"
+  },
+  {
+    "unit": "fn_801716a4",
+    "matched": 109,
+    "total": 109,
+    "class": "resolved",
+    "notes": "MATCHED in d8dd69d. See turns-vectors-and-switch-2026-12-14.md"
   }
 ]
