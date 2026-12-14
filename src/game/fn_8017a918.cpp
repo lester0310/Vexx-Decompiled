@@ -1,31 +1,40 @@
+static inline void set114(int& st, double a, float b) { if (a >= b) st = 114; else st = 112; }
 // Vexx (GJXP51) - Span Area 1: fn_8017a918
 // Address: 0x8017A918 - 0x8017AC60 (size 0x348)
 
 struct vector3 {
     float x, y, z;
+    inline float Dot(const vector3& o) const { return x * o.x + y * o.y + z * o.z; }
+};
+
+struct FlagHelper {
+    int val;
+    bool IsNonZero() const { return val != 0; }
 };
 
 extern "C" {
+extern const float lbl_8027A65C;
+extern const float lbl_8027A660;
 float fn_8016B604(void*);
 float fn_8017F8D8(void*);
 void AddPhysics__6CActorFv(void*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 int fn_80251790(void*, int);
-int fn_80197AB0(void*);
+void* fn_80197AB0(void*);
 void fn_801ACB80(void*);
 
 void fn_8017A918(void* self) {
     vector3 stack_add;
     volatile float pad[2]; (void)pad;
-    *(float*)((char*)self + 2116) = 0.0f;
-    *(float*)((char*)self + 2808) = -1.0f;
+    *(float*)((char*)self + 2116) = lbl_8027A65C;
+    *(float*)((char*)self + 2808) = lbl_8027A660;
     int state = 1;
 
     *(vector3*)((char*)self + 2444) = *(vector3*)((char*)self + 2368);
 
     int cond = 0;
-    if (*(float*)((char*)self + 1444) == 0.0f) {
-        cond = (*(float*)((char*)self + 1448) == 0.0f);
+    if (*(float*)((char*)self + 1444) == lbl_8027A65C) {
+        cond = (*(float*)((char*)self + 1448) == lbl_8027A65C);
     }
     if (!cond) {
         float f1_1 = fn_8016B604(self);
@@ -39,11 +48,11 @@ void fn_8017A918(void* self) {
         void* sub = *(void**)((char*)self + 276);
         const vector3* pDir = (const vector3*)((char*)self + 2356);
         vector3* pTarget = (vector3*)((char*)sub + 28);
-        float dot = pTarget->x * pDir->x + pTarget->y * pDir->y + pTarget->z * pDir->z;
+        float dot = pTarget->Dot(*pDir);
         float diff = *(float*)((char*)self + 2120) - dot;
         stack_add.x = pDir->x * diff;
-        stack_add.z = pDir->z * diff;
         stack_add.y = pDir->y * diff;
+        stack_add.z = pDir->z * diff;
         pTarget->x += stack_add.x;
         pTarget->y += stack_add.y;
         pTarget->z += stack_add.z;
@@ -52,21 +61,20 @@ void fn_8017A918(void* self) {
     void* cam = *(void**)((char*)self + 88);
     if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
         float v644 = *(float*)((char*)self + 644);
+        double v644_d = v644;
         float v800 = *(float*)((char*)self + 800);
         if (v644 >= v800) {
             void* obj324 = *(void**)((char*)self + 324);
             int code324 = obj324 ? *(int*)obj324 : 0;
-            if (code324 == 92) {
-                state = 115;
-            } else if (v644 < *(float*)((char*)self + 804)) {
-                state = 112;
+            if (code324 != 92) {
+                set114(state, v644_d, *(float*)((char*)self + 804));
             } else {
-                state = 114;
+                state = 115;
             }
         } else {
             int cond2 = 0;
-            if (*(float*)((char*)self + 1444) == 0.0f) {
-                cond2 = (*(float*)((char*)self + 1448) == 0.0f);
+            if (*(float*)((char*)self + 1444) == lbl_8027A65C) {
+                cond2 = (*(float*)((char*)self + 1448) == lbl_8027A65C);
             }
             if (cond2) {
                 *(int*)((char*)self + 2616) = 109;
@@ -75,7 +83,7 @@ void fn_8017A918(void* self) {
     }
 
     if (state == 1) {
-        if (*(int*)((char*)self + 3376) == 0) {
+        if (((FlagHelper*)((char*)self + 3376))->IsNonZero()) {
             state = 8;
         } else if (fn_80251790((char*)self + 1328, 7) != 0) {
             void* obj = *(void**)((char*)self + 324);
@@ -86,15 +94,17 @@ void fn_8017A918(void* self) {
             state = 25;
         } else {
             float spd = fn_8016B604(self) * fn_8017F8D8(self);
-            if (spd >= *(float*)((char*)self + 656)) {
+            if (!(spd < *(float*)((char*)self + 656))) {
                 if (spd < *(float*)((char*)self + 660)) {
                     state = 2;
                 } else if (spd < *(float*)((char*)self + 664)) {
                     state = 3;
                 } else if (spd < *(float*)((char*)self + 668)) {
                     state = 4;
-                } else if (*(int*)((char*)self + 2220) == 2 && spd > *(float*)((char*)self + 672)) {
-                    state = 36;
+                } else if (*(int*)((char*)self + 2220) == 2) {
+                    if (spd > *(float*)((char*)self + 672)) {
+                        state = 36;
+                    }
                 } else {
                     state = 5;
                 }
@@ -106,10 +116,12 @@ void fn_8017A918(void* self) {
     if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
         void* obj = *(void**)((char*)self + 324);
         int code = obj ? *(int*)obj : 0;
-        if (code == 92) {
+        if (code != 92) {
+            if (code == 110) {
+                state = 114;
+            }
+        } else {
             state = 115;
-        } else if (code == 110) {
-            state = 114;
         }
     }
 
@@ -119,8 +131,7 @@ void fn_8017A918(void* self) {
     (*(void (**)(void*, int))(desc + 4))(adj, state);
 
     if (fn_80197AB0(self) != 0) {
-        fn_80197AB0(self);
-        fn_801ACB80(self);
+        fn_801ACB80(fn_80197AB0(self));
     }
 }
 }
