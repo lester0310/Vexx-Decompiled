@@ -24,32 +24,33 @@ int fn_801B1A48(char* self, float minVal) {
 
     char* sp = self + 0x580;
     const Vec3* pos = (const Vec3*)(self + 0x48);
-    Vec3 diff;
+    Vec3 storage;
+    Vec3* diff = &storage;
     Vec3 fwd;
     volatile char pad[16];
 
     char* target = __rf__17safe_ptrCFv(sp);
-    diff = *(const Vec3*)(target + 0x48);
-    diff.x -= pos->x;
-    diff.y -= pos->y;
-    diff.z -= pos->z;
+    *diff = *(const Vec3*)(target + 0x48);
+    diff->x -= pos->x;
+    diff->y -= pos->y;
+    diff->z -= pos->z;
 
     ForwardInWorld__6CActorCFv(&fwd, self);
 
     float zero = lbl_80281A00;
-    float eps = lbl_80281A04;
+    float eps = *(const volatile float*)&lbl_80281A04;
 
-    diff.y = zero;
-    float sq1 = diff.z * diff.z + diff.x * diff.x;
+    diff->y = zero;
+    float sq1 = diff->x * diff->x + diff->z * diff->z;
     bool ok1 = (sq1 >= eps);
     if (ok1) {
         float inv = x_1oversqrt__Ff(sq1);
-        diff.x *= inv;
-        diff.z *= inv;
+        diff->x *= inv;
+        diff->z *= inv;
     }
 
     fwd.y = zero;
-    float sq2 = fwd.z * fwd.z + fwd.x * fwd.x;
+    float sq2 = fwd.x * fwd.x + fwd.z * fwd.z;
     bool ok2 = (sq2 >= eps);
     if (ok2) {
         float inv = x_1oversqrt__Ff(sq2);
@@ -57,10 +58,12 @@ int fn_801B1A48(char* self, float minVal) {
         fwd.z *= inv;
     }
 
-    float dot = diff.y * fwd.y + diff.x * fwd.x + diff.z * fwd.z;
+    float dot = diff->x * fwd.x + diff->y * fwd.y + diff->z * fwd.z;
     if (dot > lbl_8031EAE4)
         return 0;
 
+    // Keep the two rejection paths separate in ProDG.
+    do {} while (0);
     if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(sp), pos) < minVal)
         return 0;
     return 1;
