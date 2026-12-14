@@ -1,4 +1,10 @@
 {
+    "fn_8019d5dc.o": [
+        [
+            "__builtin_new",
+            "__nw__FUi"
+        ]
+    ],
     "fn_801ae968.o": [
         [
             "__builtin_new",
