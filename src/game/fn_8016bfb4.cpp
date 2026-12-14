@@ -11,7 +11,7 @@ struct quaternion {
 };
 
 extern "C" {
-extern const float lbl_8027A0A4; // 0.0f
+extern float lbl_8027A0A4; // 0.0f
 extern const float lbl_8027A0A8; // 1.0f
 extern const float lbl_8027A0AC; // 2.35619f
 extern const float lbl_8027A0B0; // 0.0174533f
@@ -29,11 +29,53 @@ float fn_8017F8D8(void*);
 void fn_80169CA0(void*, float, float);
 int fn_801970A8(void*);
 
-void fn_8016BFB4(char* self, float dt) {
-    char* p324 = *(char**)(self + 324);
-    float f13 = p324 ? *(float*)(p324 + 16) : lbl_8027A0A4;
-    *(int*)(self + 3924) = (f13 >= lbl_8027A0A8) ? 1 : 0;
+static inline void applyTurn(char* self, float turnStep) {
+    float maxTurn = turnStep;
+    if (*(float*)(self + 1436) != lbl_8027A0A4) {
+        radian3 rot;
+        volatile int pad[8]; // Preserve the 96-byte frame.
+        if (*(int*)(self + 244) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+        } else {
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
+        }
+        float yaw = rot.y;
+        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
+        *(float*)(self + 1436) = diff;
+        if (maxTurn != lbl_8027A0A4) {
+            float absDiff = (diff < lbl_8027A0A4) ? -diff : diff;
+            if (absDiff > maxTurn) {
+                if (diff < lbl_8027A0A4) {
+                    turnStep = -maxTurn;
+                }
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
+            } else {
+                yaw += diff;
+                *(float*)(self + 1436) = lbl_8027A0A4;
+            }
+        } else {
+            yaw += diff;
+        }
+        rot.y = yaw;
+        SetRotations__6CActorFRC7radian3(self, rot);
+    }
+}
 
+void fn_8016BFB4(char* self, float dt) {
+    char* state = *(char**)(self + 324);
+    float progress = state ? *(float*)(state + 16) : lbl_8027A0A4;
+    // Keep the threshold load, flag update and next state check in separate groups.
+    float threshold = lbl_8027A0A8;
+    do {} while (0);
+    int ready = progress < threshold ? 0 : 1;
+    *(int*)(self + 3924) = ready;
+
+    do {} while (0);
     if (*(int*)(self + 2124) == 0) {
         fn_8017A820(self, 1);
         return;
@@ -49,42 +91,15 @@ void fn_8016BFB4(char* self, float dt) {
         return;
     }
 
-    float f30 = *(float*)(self + 676) * lbl_8027A0B0 * dt;
-    float f29 = f30;
-    if (*(float*)(self + 1436) != lbl_8027A0A4) {
-        radian3 rot;
-        if (*(int*)(self + 244) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
-        } else {
-            rot = *(radian3*)(self + 264);
-        }
-        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
-        *(float*)(self + 1436) = diff;
-        if (f29 != lbl_8027A0A4) {
-            float absDiff = (diff < lbl_8027A0A4) ? -diff : diff;
-            if (absDiff > f29) {
-                if (diff < lbl_8027A0A4) {
-                    f30 = -f29;
-                }
-                *(float*)(self + 1436) = diff - f30;
-                rot.y += f30;
-            } else {
-                rot.y += diff;
-                *(float*)(self + 1436) = lbl_8027A0A4;
-            }
-        } else {
-            rot.y += diff;
-        }
-        SetRotations__6CActorFRC7radian3(self, rot);
-    }
-
+    float turnStep = *(float*)(self + 676) * lbl_8027A0B0 * dt;
+    applyTurn(self, turnStep);
     fn_8016A2E8(self, 1, self + 2368);
-    float f31 = fn_8016A064(self, dt);
+    float motion = fn_8016A064(self, dt);
     float speed = fn_8016B604(self);
     *(float*)(self + 2120) = speed;
     float rate = fn_8017F8D8(self);
     *(float*)(self + 2120) = *(float*)(self + 2120) * rate;
-    fn_80169CA0(self, dt, f31);
+    fn_80169CA0(self, dt, motion);
 
     if (*(float*)(self + 2120) == lbl_8027A0A4 && *(float*)(self + 1428) > lbl_8027A0B4) {
         typedef void (*Virt)(void*, int);
@@ -96,8 +111,8 @@ void fn_8016BFB4(char* self, float dt) {
     }
 
     int res = fn_801970A8(self);
-    char* p324_2 = *(char**)(self + 324);
-    int curState = p324_2 ? *(int*)p324_2 : 0;
+    char* current = *(char**)(self + 324);
+    int curState = current ? *(int*)current : 0;
     if (res != curState) {
         typedef void (*Virt)(void*, int);
         char* vtbl = *(char**)(self + 608);
