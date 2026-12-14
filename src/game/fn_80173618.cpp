@@ -7,15 +7,15 @@ struct HitInfo {
 };
 
 extern "C" {
-extern const float lbl_8027A418; // 0.0f
-extern const float lbl_8027A41C; // 0.75f
+extern const float lbl_8027A418;
+extern const float lbl_8027A41C;
 extern const float lbl_8031E3C4;
 
 void fn_8017A820(void* self, int flag);
 int fn_801733D8(void* self, void* hit);
 void LeftwardInWorld__6CActorCFv(Vec3* out, const void* self);
 void RightwardInWorld__6CActorCFv(Vec3* out, const void* self);
-int fn_80197160(void* self, Vec3 pos, const Vec3* dir, void* outHit);
+int fn_80197160(void* self, const Vec3* pos, const Vec3* dir, void* outHit);
 void BackwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
 
@@ -26,28 +26,32 @@ void fn_80173618(char* self) {
     }
 
     int mode = fn_801733D8(self, self + 0xCB8);
-    Vec3 v1;       // 8(r1)
-    Vec3 v2;       // 24(r1)
-    HitInfo hit1;  // 40(r1)
-    HitInfo hit2;  // 144(r1)
+    Vec3 storage;
+    Vec3* p = &storage;
+    Vec3 v2;
+
 
     typedef void (*VFn)(void*, int);
     if (mode != 230) {
+        HitInfo hit1;
         int blocked = 0;
         float zero = lbl_8027A418;
-        v1.x = zero;
-        v1.z = zero;
-        v1.y = zero;
+        p->x = zero;
+        p->y = zero;
+        p->z = zero;
 
-        if (mode == 231) {
+        switch (mode) {
+        case 231:
             LeftwardInWorld__6CActorCFv(&v2, self);
-            v1 = v2;
-        } else if (mode == 232) {
+            *p = v2;
+            break;
+        case 232:
             RightwardInWorld__6CActorCFv(&v2, self);
-            v1 = v2;
+            *p = v2;
         }
 
-        if (fn_80197160(self, *(const Vec3*)(self + 0x48), &v1, &hit1) != 0) {
+        v2 = *(const Vec3*)(self + 0x48);
+        if (fn_80197160(self, &v2, &storage, &hit1) != 0) {
             blocked = 1;
         }
         if (blocked == 0) {
@@ -57,19 +61,31 @@ void fn_80173618(char* self) {
         }
     }
 
-    v1 = *(const Vec3*)(self + 0x48);
-    v1.y += lbl_8031E3C4;
+    storage = *(const Vec3*)(self + 0x48);
+    storage.y += lbl_8031E3C4;
     BackwardInWorld__6CActorCFv(&v2, self);
 
     float targetLen = lbl_8027A41C;
-    float len = x_sqrt__Ff(v2.y * v2.y + v2.x * v2.x + v2.z * v2.z);
+    float len = x_sqrt__Ff(v2.x * v2.x + v2.y * v2.y + v2.z * v2.z);
     float zero = lbl_8027A418;
-    float mult = (len > zero) ? (targetLen / len) : zero;
-    v2.x *= mult;
-    v2.y *= mult;
-    v2.z *= mult;
+    if (len > zero) {
+        len = targetLen / len;
+    } else {
+        len = zero;
+    }
+    v2.x *= len;
+    v2.y *= len;
+    v2.z *= len;
 
-    if (fn_80197160(self, v1, &v2, &hit2) == 0) {
+    // The position copy reuses the first hit record's stack slot.
+    struct Position {
+        Vec3 value;
+        char pad[92];
+    } buffer;
+    buffer.value = storage;
+    HitInfo hit2;
+    volatile char pad[8];
+    if (fn_80197160(self, &buffer.value, &v2, &hit2) == 0) {
         char* vt = *(char**)(self + 0x260);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
     }
