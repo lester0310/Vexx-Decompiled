@@ -777,5 +777,19 @@
     "total": 139,
     "class": "resolved",
     "notes": "MATCHED 2026-12-10, commit 4ca039e. Separate component reads, selected volatile accesses and hoisted constant addresses restore the first normalization. See fn_801bac3c-promotion-2026-12-10.md"
+  },
+  {
+    "unit": "fn_801b0d64",
+    "matched": 94,
+    "total": 94,
+    "class": "resolved",
+    "notes": "MATCHED in 2f7078d. See timers-and-candidates-2026-12-14.md"
+  },
+  {
+    "unit": "fn_8019fe00",
+    "matched": 97,
+    "total": 97,
+    "class": "resolved",
+    "notes": "MATCHED in 59553f1. See timers-and-candidates-2026-12-14.md"
   }
 ]

@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Three reference arguments are eight bytes too high but removing padding shrinks the frame | Local array layout | Expand the calls in the caller and use the low elements of one padded float array for the arguments | [fn_801b0d64](timers-and-candidates-2026-12-14.md) |
 | Several branches target the wrong copy of a virtual call | Tail merging | Load the table and mode in each arm and jump to the shared call. Give the fallback its own call and share the return. | [fn_8017a3e4](fn_8017a3e4-2026-12-13.md) |
 | Turn step and positive limit share an FPR across a call | Inlined parameter lifetime | Copy the by-value step inside the turn helper and apply the sign only to the parameter | [fn_8016bfb4](fn_8016bfb4-2026-12-13.md) |
 | Two adjacent float and pointer argument moves are reversed | Mixed argument order | Check the interleaving of float and pointer parameters in the prototype and call | [StartTimer](starttimer-2026-12-13.md) |
@@ -727,3 +728,7 @@ In fn_8016bfb4 the caller computes the step. Copying the parameter inside the in
 ## Virtual calls with two shared entry points
 
 In fn_8017a3e4, a shared success return restored the instruction count but left three branch relocations wrong. Separate labels for dispatch and success made the intended targets explicit. See the [verification note](fn_8017a3e4-2026-12-13.md).
+
+### Keep padding above the reference arguments
+
+A separate pad can be allocated before address-taken scalars. One five-float array fixes the relative order of three argument slots and two padding words. In `fn_801b0d64`, writing the elements directly in the caller also avoids keeping a scratch pointer live across calls.
