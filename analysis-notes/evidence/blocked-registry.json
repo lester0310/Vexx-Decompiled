@@ -373,11 +373,11 @@
   },
   {
     "unit": "player_combo_counter",
-    "matched": 49,
+    "matched": 53,
     "total": 57,
     "class": "register-matrix",
     "worktree": "main",
-    "notes": "Piecewise float curve: retail keeps third float temp f12 through common tail with swapped cror schedule"
+    "notes": "Positive threshold and subtraction registers differ at four instructions. See promotion-shortlist-2026-12-13.md."
   },
   {
     "unit": "fn_8016de90",

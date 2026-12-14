@@ -1,4 +1,3 @@
-
 extern "C" {
 extern const float lbl_8027BFBC;
 extern const float lbl_8027BFC0;
@@ -8,38 +7,36 @@ extern const float lbl_8027BFCC;
 extern const float lbl_8027BFD0;
 extern const float lbl_8027BFD4;
 
-float fn_80181F74(char* self, float f1) {
-    char* r11 = *(char**)(self + 324);
-    int r0 = 0;
-    if (r11 != 0) {
-        r0 = *(int*)r11;
-    }
-    if (r0 == 56) {
-        return lbl_8027BFC0;
-    }
-    if (f1 > lbl_8027BFBC) {
-        if (f1 > lbl_8027BFC8) {
-            float diff = (f1 - lbl_8027BFC8) / lbl_8027BFC8;
-            if (diff > lbl_8027BFCC) {
-                diff = lbl_8027BFCC;
-            }
-            return lbl_8027BFBC * diff;
-        }
-        return lbl_8027BFBC * lbl_8027BFBC;
+float fn_80181F74(char* self, float value) {
+    float fraction = lbl_8027BFBC;
+    float result = lbl_8027BFBC;
+    float scale = lbl_8027BFBC;
+    int* state = *(int**)(self + 324);
+    int mode = state ? *state : 0;
+    if (mode == 56) {
+        result = lbl_8027BFC0;
     } else {
-        if (f1 < lbl_8027BFD0) {
-            float d = (f1 - lbl_8027BFD0);
-            if (d < lbl_8027BFBC) {
-                d = -d;
+        if (value > lbl_8027BFBC) {
+            if (value > lbl_8027BFC8) {
+                scale = lbl_8027BFCC;
+                float delta = value - lbl_8027BFC8;
+                fraction = delta / lbl_8027BFC8;
+                result = scale <= fraction ? scale : fraction;
+                fraction = result;
             }
-            float denom = lbl_8027BFC4 - (-lbl_8027BFD0);
-            float diff = d / denom;
-            if (diff > lbl_8027BFCC) {
-                diff = lbl_8027BFCC;
-            }
-            return lbl_8027BFD4 * diff;
+        } else if (value < lbl_8027BFD0) {
+            scale = lbl_8027BFD4;
+            fraction = value - lbl_8027BFD0;
+            float neg = -lbl_8027BFD0;
+            float span = lbl_8027BFC4 - neg;
+            if (fraction < lbl_8027BFBC)
+                fraction = -fraction;
+            fraction /= span;
+            result = lbl_8027BFCC <= fraction ? lbl_8027BFCC : fraction;
+            fraction = result;
         }
-        return lbl_8027BFD4 * lbl_8027BFBC;
+        result = scale * fraction;
     }
+    return result;
 }
 }
