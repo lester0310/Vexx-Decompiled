@@ -13,70 +13,107 @@ struct ActionState {
     float value2;
 };
 
+struct StateVector {
+    void* allocator;
+    ActionState* first;
+    ActionState* last;
+    ActionState* capacity;
+
+    ActionState& operator[](int i) { return first[i]; }
+};
+
 struct ActionHandler {
     void* v0;
     ActionDef* defs;
     int count;
     void* vC;
     void* v10;
-    void* v14;
-    ActionState* states;
+    StateVector states;
 };
 
 int fn_80251BB4(const ActionHandler* handler, int action) {
-    int idx = -1;
     int i = 0;
-    while (idx < 0 && i < handler->count) {
-        if (handler->defs[i].action == action)
-            idx = i;
-        i++;
+    int idx = -1;
+    if (i < handler->count) {
+        const int* key = &handler->defs->action;
+        do {
+            int cur = *key;
+            key += sizeof(ActionDef) / sizeof(int);
+            if (cur == action) idx = i;
+            ++i;
+        } while (idx < 0 && i < handler->count);
     }
-    if (idx < 0) return 0;
-    ActionState* s = &handler->states[idx];
-    if (s->active == 0) return 0;
-    if (s->flags == 0) return 0;
-    return 1;
+    if (idx >= 0) {
+        int result = 0;
+        ActionState* state = &handler->states.first[idx];
+        if (state->active != 0 && state->flags != 0)
+            result = 1;
+        return result;
+    }
+    return 0;
 }
 
+static inline int remaining(unsigned n, int zero) { return n > zero; }
+
 void* fn_80251C3C(void* container, void* pos) {
-    char** c = (char**)container;
-    char* start = c[1];
-    char* finish = c[2];
-    unsigned int n = ((char*)finish - (char*)pos) >> 4;
-    if (1 < n) {
-        char* cur = (char*)pos;
-        char* next = (char*)pos + 16;
-        for (unsigned int count = n - 1; count > 0; --count) {
-            *(int*)(cur + 0) = *(int*)(next + 0);
-            *(int*)(cur + 4) = *(int*)(next + 4);
-            *(int*)(cur + 8) = *(int*)(next + 8);
-            *(int*)(cur + 12) = *(int*)(next + 12);
-            cur += 16;
-            next += 16;
+    StateVector* vector = (StateVector*)container;
+    unsigned index = (ActionState*)pos - vector->first;
+    unsigned size = vector->last - vector->first;
+    unsigned remove = 1;
+    if (index < size) {
+        unsigned available = size - index;
+        if (index + remove > size)
+            remove = available;
+        unsigned offset = index * sizeof(ActionState);
+        unsigned offset2 = (index + remove) * sizeof(ActionState);
+        ActionState* dst = (ActionState*)(offset + (unsigned)vector->first);
+        ActionState* src = (ActionState*)(offset2 + (unsigned)vector->first);
+        for (unsigned count = available - remove; count != 0; --count) {
+            *dst++ = *src++;
         }
+        vector->last -= remove;
+        for (unsigned n = remove; remaining(n, 0); --n)
+            vector->last[n - 1].~ActionState();
     }
-    c[2] = finish - 16;
     return pos;
 }
 
-void fn_80251CE8(void* container) {
-    char** c = (char**)container;
-    char* start = c[1];
-    char* finish = c[2];
-    int n = (finish - start) >> 3;
-    if (n != 0) {
-        c[2] = finish - (n << 3);
+struct PairEntry { void* first; void* second; };
+struct PairVector {
+    void* allocator;
+    PairEntry* first;
+    PairEntry* last;
+    PairEntry* capacity;
+};
+
+static inline void erase_pairs(PairVector* v, PairEntry* pos, PairEntry* end) {
+    unsigned index = pos - v->first;
+    unsigned size = v->last - v->first;
+    unsigned remove = end - pos;
+    if (index < size) {
+        unsigned available = size - index;
+        if (index + remove > size) remove = available;
+        PairEntry* dst = v->first + index;
+        PairEntry* src = v->first + (index + remove);
+        for (unsigned count = available - remove; count != 0; --count) *dst++ = *src++;
+        v->last -= remove;
+        for (unsigned n = remove; remaining(n, 0); --n) v->last[n - 1].~PairEntry();
     }
 }
 
+void fn_80251CE8(void* container) {
+    PairVector* v = (PairVector*)container;
+    erase_pairs(v, v->first, v->last);
+}
+
 void fn_80251D20(void* self) {
-    int count = *(int*)((char*)self + 8);
-    for (int i = 0; i < count; ++i) {
-        char* state = *(char**)((char*)self + 24) + i * 16;
-        *(int*)(state + 0) = 0;
-        *(int*)(state + 4) = 0;
-        *(float*)(state + 8) = lbl_8027CFC4;
-        *(float*)(state + 12) = lbl_8027CFC4;
+    ActionHandler* handler = (ActionHandler*)self;
+    for (int i = 0; i < handler->count; ++i) {
+        ActionState* state = &handler->states[i];
+        state->active = 0;
+        state->flags = 0;
+        state->value1 = lbl_8027CFC4;
+        state->value2 = lbl_8027CFC4;
     }
 }
 }

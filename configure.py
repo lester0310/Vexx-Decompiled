@@ -2260,7 +2260,7 @@ config.libs = [
             Object(NonMatching, "game/engine_camera_mesh_transform_suite.cpp"),
             Object(NonMatching, "game/engine_audio_render_context_suite.cpp"),
             Object(NonMatching, "game/engine_bucket_allocator_bridge.cpp"),
-            Object(NonMatching, "game/engine_safe_ptr_bridge.cpp"),
+            Object(Matching, "game/engine_safe_ptr_bridge.cpp"),
             Object(NonMatching, "game/engine_level_runtime_tail.cpp"),
             Object(Matching, "game/bucket_pool.cpp"),
 
