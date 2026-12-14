@@ -3,43 +3,93 @@
 // Symbol: fn_8016C218 (fn_8016C218)
 
 struct radian3 {
-    float X, Y, Z;
+    float x, y, z;
 };
 
 struct quaternion {
-    float X, Y, Z, W;
-};
-
-class CActor {
-public:
-    void SetRotations(const radian3& rot);
-};
-
-struct CSchizoRotation {
-    static void BuildAngles(radian3* out, const quaternion& q);
+    float x, y, z, w;
 };
 
 extern "C" {
-    float x_ModAngle2__Ff(float);
-    void fn_8017A820(void* actor, int arg1);
-    void fn_8016A638(void* actor);
-    void fn_8016A2E8(void* actor, int arg1, void* arg2);
-    float fn_8016A064(void* actor, float dt);
-    float fn_8016B604(void* actor);
-    float fn_8017F8D8(void* actor);
-    void fn_80169CA0(void* actor, float dt, float arg2);
-    int fn_801970A8(void* actor);
+extern float lbl_8027A0B8; // 0.0f
+extern const float lbl_8027A0BC; // 1.0f
+extern const float lbl_8027A0C0; // 2.35619f
+extern const float lbl_8027A0C4; // 3.0f
+extern const float lbl_8027A0C8; // 0.0174533f
+extern const float lbl_8027A0CC; // 0.001f
 
-    void fn_8016C218(void* self, float dt);
+void fn_8017A820(void* actor, int arg1);
+void fn_8016A638(void* actor);
+void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
+float x_ModAngle2__Ff(float);
+void SetRotations__6CActorFRC7radian3(void*, const radian3&);
+void fn_8016A2E8(void* actor, int arg1, void* arg2);
+float fn_8016A064(void* actor, float dt);
+float fn_8016B604(void* actor);
+float fn_8017F8D8(void* actor);
+void fn_80169CA0(void* actor, float dt, float arg2);
+int fn_801970A8(void* actor);
+
+// Shared caller tmp keeps the two-insn then-arm intact across cse/jump passes.
+static inline float getSp(char* actor, float& tmp) {
+    char* p = *(char**)(actor + 324);
+    float sp;
+    if (p != 0) {
+        tmp = *(float*)(p + 16);
+        sp = tmp;
+    } else {
+        sp = lbl_8027A0B8;
+    }
+    return sp;
+}
+static inline void applyTurn(char* self, float turnStep, float turnAngle) {
+    float maxTurn = turnStep;
+    if (turnAngle != lbl_8027A0B8) {
+        radian3 rot;
+        volatile int pad[8]; // Preserve the 96-byte frame.
+        if (*(int*)(self + 244) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+        } else {
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
+        }
+        float yaw = rot.y;
+        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
+        *(float*)(self + 1436) = diff;
+        if (maxTurn != lbl_8027A0B8) {
+            float absDiff = (diff < lbl_8027A0B8) ? -diff : diff;
+            if (absDiff > maxTurn) {
+                if (diff < lbl_8027A0B8) {
+                    turnStep = -maxTurn;
+                }
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
+            } else {
+                yaw += diff;
+                *(float*)(self + 1436) = lbl_8027A0B8;
+            }
+        } else {
+            yaw += diff;
+        }
+        rot.y = yaw;
+        SetRotations__6CActorFRC7radian3(self, rot);
+    }
 }
 
-extern "C" void fn_8016C218(void* self, float dt) {
-    char* actor = (char*)self;
+void fn_8016C218(char* actor, float dt) {
+    float tmp;
     char* p324 = *(char**)(actor + 324);
-    float speed = (p324 != 0) ? *(float*)(p324 + 16) : 0.0f;
+    float speed = (p324 != 0) ? *(float*)(p324 + 16) : lbl_8027A0B8;
 
-    *(int*)(actor + 3924) = (speed >= 1.0f) ? 1 : 0;
+    float threshold = lbl_8027A0BC;
+    do {} while (0);
+    int ready = speed < threshold ? 0 : 1;
+    *(int*)(actor + 3924) = ready;
 
+    do {} while (0);
     if (*(int*)(actor + 2124) == 0) {
         fn_8017A820(actor, 1);
         return;
@@ -49,82 +99,60 @@ extern "C" void fn_8016C218(void* self, float dt) {
         fn_8016A638(actor);
     }
 
-    float turnAngle = *(float*)(actor + 1436);
-    if (turnAngle > 2.35619f && *(float*)(actor + 1428) > 3.0f) {
-        char* r9 = *(char**)(actor + 608);
-        short offset = *(short*)(r9 + 608);
-        typedef void (*Func)(void*, int);
-        Func fn = *(Func*)(r9 + 612);
-        fn(actor + offset, 1);
-        return;
-    }
-
-    float step = *(float*)(actor + 676) * 0.0174533f * dt;
-    if (turnAngle != 0.0f) {
-        radian3 rot;
-        if (*(int*)(actor + 244) != 0) {
-            CSchizoRotation::BuildAngles(&rot, *(const quaternion*)(actor + 248));
+    typedef void (*Virt)(void*, int);
+    tmp = *(float*)(actor + 1436);
+    float turnAngle = tmp;
+    if (turnAngle > lbl_8027A0C0) {
+        if (*(float*)(actor + 1428) > lbl_8027A0C4) {
+            char* vtbl = *(char**)(actor + 608);
+            short adj = *(short*)(vtbl + 608);
+            Virt fn = *(Virt*)(vtbl + 612);
+            fn(actor + adj, 224);
+            return;
         } else {
-            rot = *(radian3*)(actor + 264);
+            char* vtbl = *(char**)(actor + 608);
+            short adj = *(short*)(vtbl + 608);
+            Virt fn = *(Virt*)(vtbl + 612);
+            fn(actor + adj, 1);
+            return;
+        }
+    } else {
+        float turnStep = *(float*)(actor + 676) * lbl_8027A0C8 * dt;
+        applyTurn(actor, turnStep, turnAngle);
+
+        if (*(int*)(actor + 2632) == 0) {
+            fn_8016A2E8(actor, 0, actor + 2368);
         }
 
-        turnAngle = x_ModAngle2__Ff(*(float*)(actor + 1436));
-        *(float*)(actor + 1436) = turnAngle;
-
-        if (step != 0.0f) {
-            float absTurn = (turnAngle >= 0.0f) ? turnAngle : -turnAngle;
-            if (absTurn > step) {
-                float s = (turnAngle >= 0.0f) ? step : -step;
-                *(float*)(actor + 1436) = turnAngle - s;
-                rot.Y += s;
-            } else {
-                rot.Y += turnAngle;
-                *(float*)(actor + 1436) = 0.0f;
-            }
-        } else {
-            rot.Y += turnAngle;
-        }
-
-        ((CActor*)actor)->SetRotations(rot);
-    }
-
-    if (*(int*)(actor + 2632) == 0) {
-        fn_8016A2E8(actor, 0, actor + 2368);
-    }
-
-    float diffTurn = *(float*)(actor + 1436);
-    if (diffTurn < 0.0f) diffTurn = -diffTurn;
-    if (diffTurn < 0.001f) {
-        char* p = *(char**)(actor + 324);
-        float sp = (p != 0) ? *(float*)(p + 16) : 0.0f;
-        if (sp <= 1.0f) {
+        float diffTurn = *(float*)(actor + 1436);
+        if (diffTurn < lbl_8027A0B8) diffTurn = -diffTurn;
+        if (diffTurn < lbl_8027A0CC || getSp(actor, tmp) > lbl_8027A0BC) {
             *(int*)(actor + 2632) = 0;
         }
-    }
 
-    float f31 = fn_8016A064(actor, dt);
-    float val2120 = fn_8016B604(actor);
-    *(float*)(actor + 2120) = val2120;
-    float mult = fn_8017F8D8(actor);
-    *(float*)(actor + 2120) = val2120 * mult;
-    fn_80169CA0(actor, dt, f31);
+        float f31 = fn_8016A064(actor, dt);
+        *(float*)(actor + 2120) = fn_8016B604(actor);
+        *(float*)(actor + 2120) *= fn_8017F8D8(actor);
+        fn_80169CA0(actor, dt, f31);
 
-    if (*(float*)(actor + 2120) == 0.0f && *(float*)(actor + 1428) > 3.0f) {
-        char* r9 = *(char**)(actor + 608);
-        short offset = *(short*)(r9 + 608);
-        typedef void (*Func)(void*, int);
-        Func fn = *(Func*)(r9 + 612);
-        fn(actor + offset, 224);
-    } else {
-        int state = fn_801970A8(actor);
-        char* p = *(char**)(actor + 324);
-        int targetState = (p != 0) ? *(int*)p : 0;
-        if (state != targetState) {
-            char* r9 = *(char**)(actor + 608);
-            short offset = *(short*)(r9 + 608);
-            typedef void (*Func)(void*, int);
-            Func fn = *(Func*)(r9 + 612);
-            fn(actor + offset, state);
+        if (*(float*)(actor + 2120) == lbl_8027A0B8 && *(float*)(actor + 1428) > lbl_8027A0C4) {
+            char* vtbl = *(char**)(actor + 608);
+            short adj = *(short*)(vtbl + 608);
+            Virt fn = *(Virt*)(vtbl + 612);
+            fn(actor + adj, 224);
+            return;
+        } else {
+            int state = fn_801970A8(actor);
+            char* p = *(char**)(actor + 324);
+            int targetState = (p != 0) ? *(int*)p : 0;
+            if (state != targetState) {
+                char* vt = *(char**)(actor + 608);
+                short adj = *(short*)(vt + 608);
+                Virt fn = *(Virt*)(vt + 612);
+                fn(actor + adj, state);
+            }
+            return;
         }
     }
+}
 }
