@@ -22,50 +22,63 @@ extern const float lbl_8027A108; // 0.1f
 
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
-void fn_80117414(float* val, int ticks, float target, float rate);
+void fn_80117414(float* val, int ticks, float current, float target, float rate);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
 void fn_800D5944(void*, int);
 
 void fn_8016CABC(char* self, float dt) {
     radian3 rot;
+    volatile int pad[6]; // Preserve the 96-byte stack frame.
     if (*(int*)(self + 244) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
     } else {
-        rot = *(radian3*)(self + 264);
+        const int* src = (const int*)(self + 264);
+        *(int*)&rot.x = *(int*)(self + 264);
+        *(int*)&rot.y = src[1];
+        *(int*)&rot.z = src[2];
     }
 
     float deltaAngle = x_ModAngle2__Ff(*(float*)(self + 3416) - rot.y);
 
+    // The two single-pass blocks keep deltaAngle in f31 across the smoothing call.
     bool shouldTurn = false;
     if (*(int*)(self + 3448) != 0) {
         shouldTurn = true;
     } else {
-        float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
-        if (absDiff >= lbl_8027A0F8 || *(int*)(self + 3456) != 0) {
-            shouldTurn = true;
-        }
+        do {
+            float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
+            if (absDiff >= lbl_8027A0F8 || *(int*)(self + 3456) != 0) {
+                shouldTurn = true;
+            }
+        } while (0);
     }
 
     if (shouldTurn) {
         float speedRatio;
-        if (*(int*)(self + 3456) == 0) {
-            float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
-            speedRatio = absDiff / (*(float*)(self + 1240) * lbl_8027A100);
-        } else {
-            speedRatio = lbl_8027A104;
-        }
+        do {
+            if (*(int*)(self + 3456) == 0) {
+                float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
+                speedRatio = absDiff / (*(float*)(self + 1240) * lbl_8027A100);
+            } else {
+                speedRatio = lbl_8027A104;
+            }
+        } while (0);
 
         int ticks = (int)(dt / lbl_8026D6B8);
-        fn_80117414((float*)(self + 3452), ticks, speedRatio * lbl_8027A0FC + lbl_8027A0F0, lbl_8027A108);
+        fn_80117414((float*)(self + 3452), ticks, *(float*)(self + 3452),
+                    speedRatio * lbl_8027A0FC + lbl_8027A0F0, lbl_8027A108);
 
+        float rotStep = lbl_8027A0F4;
+        float zero = rotStep;
         float step = *(float*)(self + 3452) * dt;
-        float absDiff = (deltaAngle < lbl_8027A0F4) ? -deltaAngle : deltaAngle;
-        float rotStep;
+        float absDiff = (deltaAngle < zero) ? -deltaAngle : deltaAngle;
         if (absDiff < step) {
             *(int*)(self + 3448) = 0;
             rotStep = deltaAngle;
         } else {
-            rotStep = (deltaAngle >= lbl_8027A0F4) ? step : -step;
+            rotStep = step;
+            if (deltaAngle < zero)
+                rotStep = -rotStep;
             *(int*)(self + 3448) = 1;
         }
 
@@ -73,7 +86,10 @@ void fn_8016CABC(char* self, float dt) {
             if (*(int*)(self + 244) != 0) {
                 BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
             } else {
-                rot = *(radian3*)(self + 264);
+                const int* src = (const int*)(self + 264);
+                *(int*)&rot.x = *(int*)(self + 264);
+                *(int*)&rot.y = src[1];
+                *(int*)&rot.z = src[2];
             }
             rot.y += rotStep;
             SetRotations__6CActorFRC7radian3(self, rot);
