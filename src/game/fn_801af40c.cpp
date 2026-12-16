@@ -19,43 +19,56 @@ void fn_801AF40C(char* self) {
         const Vec3* p1Pos = (const Vec3*)(p1 + 0x48);
         char* p2 = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
 
+        Vec3* d = &dst;
         Vec3 diff = *(const Vec3*)(p2 + 0x48);
         const Vec3* myPos = (const Vec3*)(self + 0x48);
-        diff.x -= myPos->x;
-        diff.y -= myPos->y;
-        diff.z -= myPos->z;
+        float dx = diff.x - *(float*)(self + 72);
+        float dy = diff.y - myPos->y;
+        float dz = diff.z - myPos->z;
+        diff.x = dx;
+        diff.y = dy;
+        diff.z = dz;
 
         float scale = lbl_80281568;
-        dst.x = diff.x * scale + p1Pos->x;
-        dst.y = p1Pos->y;
-        dst.z = diff.z * scale + p1Pos->z;
+        float x = diff.x * scale + *(float*)(p1 + 72);
+        float y = p1Pos->y;
+        float z = diff.z * scale + p1Pos->z;
+        dst.x = x;
+        d->y = y;
+        d->z = z;
     } else {
         const Vec3* myPos = (const Vec3*)(self + 0x48);
+        Vec3* d = &dst;
+        const float* pZero = &lbl_8028156C;
+        const float* epsilon = &lbl_80281570;
         dst = *myPos;
         dst.x -= *(float*)(self + 0xC4);
-        dst.y = lbl_8028156C;
-        dst.z -= *(float*)(self + 0xCC);
+        d->y = *pZero;
+        d->z -= *(float*)(self + 0xCC);
 
-        float sq = dst.z * dst.z + dst.x * dst.x;
-        bool ok = (sq >= lbl_80281570);
+        float sq = dst.x * dst.x + d->z * d->z;
+        bool ok = (sq >= *epsilon);
         if (ok) {
             float inv = x_1oversqrt__Ff(sq);
             dst.x *= inv;
-            dst.z *= inv;
+            d->z *= inv;
         }
 
         float mult = lbl_80281574;
         dst.x *= mult;
-        dst.y *= mult;
-        dst.z *= mult;
+        float y = d->y * mult;
+        float z = d->z * mult;
+        d->y = y;
+        d->z = z;
 
-        dst.x += myPos->x;
-        dst.y += myPos->y;
-        dst.z += myPos->z;
+        dst.x += *(float*)(self + 72);
+        d->y += myPos->y;
+        d->z += myPos->z;
         *(int*)(self + 0x5A0) = 0;
     }
 
-    fn_801D3550(self + 0x53C, &dst);
-    fn_801D3550(self + 0x558, &dst);
+    Vec3* result = &dst;
+    fn_801D3550(self + 0x53C, result);
+    fn_801D3550(self + 0x558, result);
 }
 }
