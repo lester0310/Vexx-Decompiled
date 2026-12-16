@@ -853,5 +853,33 @@
     "total": 83,
     "class": "resolved",
     "notes": "MATCHED in 44bc2e3. See velocity-and-rotation-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801bae68",
+    "matched": 159,
+    "total": 159,
+    "class": "resolved",
+    "notes": "MATCHED in 7a5f62d. See xz-normalization-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801af40c",
+    "matched": 124,
+    "total": 124,
+    "class": "resolved",
+    "notes": "MATCHED in e4d5c41. See xz-normalization-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801b7978",
+    "matched": 166,
+    "total": 166,
+    "class": "resolved",
+    "notes": "MATCHED in 532db61. See xz-normalization-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801b9e0c",
+    "matched": 265,
+    "total": 265,
+    "class": "resolved",
+    "notes": "MATCHED in db31ee4. See xz-normalization-2026-12-16.md"
   }
 ]

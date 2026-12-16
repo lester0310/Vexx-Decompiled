@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Timer and zero loads reversed before a comparison | Load scheduling | Read both operands through volatile-qualified lvalues in order | [fn_801b9e0c](xz-normalization-2026-12-16.md) |
 | Float load swaps with velocity address calculation | Load scheduling | Check the external float declaration | [fn_8016c970](velocity-and-rotation-2026-12-16.md) |
 | Missing cmplw branches and a repeated call in a sparse switch | Switch lowering | Use an unsigned selector and separate the final case | [fn_80188da8](turns-vectors-and-switch-2026-12-14.md) |
 | A float parameter loses f31 to loop constants | Loop weighting in register allocation | Test single-pass loops around an existing use outside the main loop and verify the register order at each depth | [fn_8019d5dc](player-slots-and-vector-test-2026-12-14.md) |
@@ -747,3 +748,7 @@ In `fn_80188da8`, unsigned ordering produces the retail `cmpw` equality tests fo
 ### External float qualifiers and load scheduling
 
 In `fn_8016c970`, declaring `lbl_802A7A3C` as `extern float` placed `lfs f1,0(r11)` before `addi r9,r10,28`. Adding `const` reversed just that pair. Check the symbol declaration when a load moves past independent address arithmetic. Keep the access read-only.
+
+### Ordering two independent comparison loads
+
+In [fn_801b9e0c](xz-normalization-2026-12-16.md), reading the timer and then zero through volatile-qualified lvalues kept their loads in source order. The comparison and optional call stayed unchanged. Check both offsets and relocations before using this pattern.
