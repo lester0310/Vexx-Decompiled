@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Float load swaps with velocity address calculation | Load scheduling | Check the external float declaration | [fn_8016c970](velocity-and-rotation-2026-12-16.md) |
 | Missing cmplw branches and a repeated call in a sparse switch | Switch lowering | Use an unsigned selector and separate the final case | [fn_80188da8](turns-vectors-and-switch-2026-12-14.md) |
 | A float parameter loses f31 to loop constants | Loop weighting in register allocation | Test single-pass loops around an existing use outside the main loop and verify the register order at each depth | [fn_8019d5dc](player-slots-and-vector-test-2026-12-14.md) |
 | Three reference arguments are eight bytes too high but removing padding shrinks the frame | Local array layout | Expand the calls in the caller and use the low elements of one padded float array for the arguments | [fn_801b0d64](timers-and-candidates-2026-12-14.md) |
@@ -742,3 +743,7 @@ ProDG counts references inside loops more heavily. In `fn_8019d5dc`, wrapping th
 ## Unsigned switch ordering, December 14, 2026
 
 In `fn_80188da8`, unsigned ordering produces the retail `cmpw` equality tests followed by `cmplw` for the range splits. Grouping 0x80000 with the earlier cases loses a call site. Placing it last with its own identical call preserves all four sites and their branch destinations.
+
+### External float qualifiers and load scheduling
+
+In `fn_8016c970`, declaring `lbl_802A7A3C` as `extern float` placed `lfs f1,0(r11)` before `addi r9,r10,28`. Adding `const` reversed just that pair. Check the symbol declaration when a load moves past independent address arithmetic. Keep the access read-only.

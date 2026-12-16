@@ -839,5 +839,19 @@
     "total": 109,
     "class": "resolved",
     "notes": "MATCHED in d8dd69d. See turns-vectors-and-switch-2026-12-14.md"
+  },
+  {
+    "unit": "fn_80172944",
+    "matched": 147,
+    "total": 147,
+    "class": "resolved",
+    "notes": "MATCHED in c02c282. See velocity-and-rotation-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8016c970",
+    "matched": 83,
+    "total": 83,
+    "class": "resolved",
+    "notes": "MATCHED in 44bc2e3. See velocity-and-rotation-2026-12-16.md"
   }
 ]
