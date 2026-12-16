@@ -1727,6 +1727,7 @@ game/player_claw_spin.cpp:
 
 game/player_spin_cutoff.cpp:
 	.text       start:0x80181D9C end:0x80181ECC
+	.rodata     start:0x8027BFB4 end:0x8027BFB8
 
 game/player_attack_knockback.cpp:
 	.text       start:0x80181ECC end:0x80181F74
