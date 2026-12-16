@@ -1433,7 +1433,7 @@ config.libs = [
         Object(NonMatching, "game/fn_801a1028.cpp"),
         Object(NonMatching, "game/fn_801a18cc.cpp"),
         Object(NonMatching, "game/cvexxtextmessage_render.cpp"),
-        Object(NonMatching, "game/cvexxtextmessage_assignandformattext.cpp"),
+        Object(Matching, "game/cvexxtextmessage_assignandformattext.cpp"),
         Object(Matching, "game/fn_801a2bbc.cpp"),
         Object(Matching, "game/fn_801a2c04.cpp"),
         Object(Matching, "game/spawn_19ctextmessagehandlerfpcc5colorp6cactoriiifpc5color.cpp"),
