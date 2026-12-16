@@ -19,48 +19,74 @@ void fn_801D3550(void* sub, const Vec3* vec);
 
 void fn_801B6630(char* self) {
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-    Vec3 dir = *(const Vec3*)(player + 0x48);
-    float zero = lbl_80282120;
+    const float* pZero = &lbl_80282120;
+    const float* epsilon = &lbl_80282124;
+    const float* mag = &lbl_8028211C;
+    // Taking the upper bound address here keeps the scale products in retail FPR order.
+    const float* hi = &lbl_80282114;
+    (void)hi;
+    Vec3 dir;
+    Vec3* d = &dir;
+    dir = *(const Vec3*)(player + 0x48);
+    float zero = *pZero;
     dir.x -= *(float*)(self + 0x48);
-    dir.y = zero;
-    dir.z -= *(float*)(self + 0x50);
+    d->y = zero;
+    d->z -= *(float*)(self + 0x50);
 
-    float sq = dir.z * dir.z + dir.x * dir.x;
-    bool ok = (sq >= lbl_80282124);
+    float sq = dir.x * dir.x + d->z * d->z;
+    bool ok = (sq >= *epsilon);
     if (ok) {
         float inv = x_1oversqrt__Ff(sq);
-        dir.x *= inv;
-        dir.z *= inv;
+        float nx = dir.x * inv;
+        float nz = d->z * inv;
+        dir.x = nx;
+        d->z = nz;
     }
 
-    float scale = lbl_8028211C;
-    dir.x *= scale;
-    dir.y *= scale;
-    dir.z *= scale;
+    float scale = *mag;
+    float dx = dir.x;
+    float dy = d->y;
+    float dz = d->z;
+    dx *= scale;
+    dy *= scale;
+    dz *= scale;
+    dir.x = dx;
+    d->y = dy;
+    d->z = dz;
 
+    float temp;
     float ang = x_frand__Fff(lbl_80282128, lbl_80282114);
     if (ang > lbl_8028212C && ang < lbl_80282118) {
         if (ang < zero) {
-            ang = lbl_8028212C;
+            temp = lbl_8028212C;
+            ang = temp;
         } else {
             ang = lbl_80282118;
         }
     }
 
-    float s, c;
-    volatile char pad[4];
-    x_sincos__FfRfRf(ang, s, c);
+    temp = ang;
+    struct { float s, c, pad[2]; } trig;
+    x_sincos__FfRfRf(temp, trig.s, trig.c);
 
-    float rx = c * dir.x + s * dir.z;
-    float rz = c * dir.z - s * dir.x;
-    dir.z = rz;
-    dir.x = rx;
+    float s = trig.s, c = trig.c;
+    Vec3* d2 = &dir;
+    float x = dir.x, z = d2->z;
+    float rx = c * x + s * z;
+    float rz = c * z - s * x;
+    d2->z = rz;
+    *(volatile float*)&dir.x = rx;
 
     const Vec3* pos = (const Vec3*)(self + 0x48);
-    dir.x += pos->x;
-    dir.y += pos->y;
-    dir.z += pos->z;
-
+    float ax = *(float*)(self + 0x48);
+    float ay = pos->y;
+    float az = pos->z;
+    float px = rx + ax;
+    float py = d2->y + ay;
+    float pz = ((volatile Vec3*)d2)->z + az;
+    ((volatile Vec3*)d2)->z = pz;
+    *(volatile float*)&dir.x = px;
+    ((volatile Vec3*)d2)->y = py;
     fn_801D3550(self + 0x53C, &dir);
     fn_801D3550(self + 0x558, &dir);
     *(unsigned char*)(self + 0x3AF) = 0;
