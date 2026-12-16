@@ -27,6 +27,7 @@ int fn_801B9E0C(void* self);
 void fn_801C43E4(void* self);
 
 void fn_801BA544(char* self, float dt) {
+    Vec3 dir;
     float t = *(float*)(self + 0x698) + dt;
     *(float*)(self + 0x698) = t;
 
@@ -37,9 +38,10 @@ void fn_801BA544(char* self, float dt) {
         float r = x_frand__Fff(-timer->jitter, timer->jitter);
         timer->duration = timer->base + r;
 
-        float zero = lbl_80282A04;
-        float tmp = zero;
-        float m = max__H1Zf_5x_stdRCX01T1_RCX01(timer->duration, tmp);
+        float zero = *(volatile float*)&lbl_80282A04;
+        struct { float tmp, pad[2]; } local;
+        local.tmp = zero;
+        float m = max__H1Zf_5x_stdRCX01T1_RCX01(timer->duration, local.tmp);
         timer->elapsed = zero;
         timer->duration = m;
 
@@ -50,28 +52,38 @@ void fn_801BA544(char* self, float dt) {
         char* vt = *(char**)(self + 0x260);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 4);
     } else {
-        Vec3 dir = *(const Vec3*)(self + 0x48);
+        const float* pZero = &lbl_80282A04;
+        const float* pa = &lbl_80282A0C;
+        const float* pc = &lbl_80282A10;
+        Vec3* d = &dir;
+        const float* epsilon = &lbl_80282A14;
+        dir = *(const Vec3*)(self + 0x48);
         const Vec3* ref = (const Vec3*)(self + 0xC4);
         dir.x -= ref->x;
-        dir.y -= ref->y;
-        dir.z -= ref->z;
+        float dy = d->y - ref->y;
+        float dz = d->z - ref->z;
+        d->y = dy;
+        d->z = dz;
 
-        float sq = dir.y * dir.y + dir.x * dir.x + dir.z * dir.z;
-        bool ok = (sq >= lbl_80282A14);
+        float sq = dir.x * dir.x + d->y * d->y + d->z * d->z;
+        bool ok = (sq >= *epsilon);
         if (ok) {
             float inv = x_1oversqrt__Ff(sq);
             dir.x *= inv;
-            dir.y *= inv;
-            dir.z *= inv;
+            float y = d->y * inv;
+            float z = d->z * inv;
+            d->y = y;
+            d->z = z;
         }
 
-        float z = lbl_80282A04;
-        if (fn_801CD650(self, &dir, lbl_80282A0C, z, lbl_80282A10, z) != 0) {
+        if (fn_801CD650(self, &dir, *pa, *pZero, *pc, *pZero) == 0) {
+            if (fn_801B9E0C(self) == 0) {
+                fn_801C43E4(self);
+            }
+        } else {
             *(float*)(self + 0x698) = lbl_80282A08;
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 34);
-        } else if (fn_801B9E0C(self) == 0) {
-            fn_801C43E4(self);
         }
     }
 }
