@@ -5,12 +5,12 @@ struct Vec3 {
 extern "C" {
 extern char lbl_8031EB48;
 extern void* lbl_802A7C68;
-extern const float lbl_802823E8; // 4.5f
+extern float lbl_802823E8; // 4.5f
 extern const float lbl_802823EC; // 10.0f
 extern const float lbl_802823F0; // -40.0f
 extern const float lbl_802823F4; // 0.1f
 extern const float lbl_802823F8; // 0.65f
-extern const float lbl_802823FC; // 0.0f
+extern float lbl_802823FC; // 0.0f
 extern const float lbl_80282400; // 6.28319f
 extern const float lbl_80282404; // 16.0f
 extern const float lbl_80282408; // 1e-25f
@@ -34,9 +34,9 @@ void fn_801B7978(char* self) {
         int pad0;
         float s;  // 24(r1)
         float c;  // 28(r1)
-        int pad1;
     } loc;
 
+    const float* pHeight = &lbl_802823EC;
     fn_800BCCFC(self);
 
     x_sincos__FfRfRf(x_frand__Fff(lbl_802823FC, lbl_80282400), &loc.s, &loc.c);
@@ -44,36 +44,42 @@ void fn_801B7978(char* self) {
     loc.c *= x_frand__Fff(lbl_802823FC, lbl_802823E8);
 
     char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
+    int height = *(const int*)pHeight;
     loc.pos = *(const Vec3*)(player + 0x48);
-    loc.pos.y = lbl_802823EC;
+    *(int*)&loc.pos.y = height;
     loc.pos.x += loc.c;
     loc.pos.z += loc.s;
 
     char* region = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
     if (ContainsPoint__7CRegionCFRC7vector3(region, &loc.pos) == 0) {
         const Vec3* regPos = (const Vec3*)(region + 0x48);
-        loc.pos.x -= regPos->x;
-        loc.pos.y -= regPos->y;
-        loc.pos.y = lbl_802823FC;
-        loc.pos.z -= regPos->z;
+        Vec3* d = &loc.pos;
+        const float* pZero = &lbl_802823FC;
+        const float* epsilon = &lbl_80282408;
+        loc.pos.x -= *(float*)(region + 72);
+        d->y -= regPos->y;
+        d->z -= regPos->z;
+        d->y = *pZero;
 
-        float sq = loc.pos.x * loc.pos.x + loc.pos.z * loc.pos.z;
-        bool ok = (sq >= lbl_80282408);
+        float sq = loc.pos.x * loc.pos.x + d->z * d->z;
+        bool ok = (sq >= *epsilon);
         if (ok) {
             float inv = x_1oversqrt__Ff(sq);
             loc.pos.x *= inv;
-            loc.pos.z *= inv;
+            d->z *= inv;
         }
 
         float rad = lbl_80282404;
         loc.pos.x *= rad;
-        loc.pos.y *= rad;
-        loc.pos.z *= rad;
+        float y = d->y * rad;
+        float z = d->z * rad;
+        d->y = y;
+        d->z = z;
 
-        loc.pos.x += regPos->x;
-        loc.pos.y += regPos->y;
-        loc.pos.z += regPos->z;
-        loc.pos.y = lbl_802823EC;
+        loc.pos.x += *(float*)(region + 72);
+        d->y += regPos->y;
+        d->z += regPos->z;
+        *(int*)&loc.pos.y = height;
     }
 
     SetPosition__6CActorFRC7vector3(self, &loc.pos);
@@ -83,14 +89,17 @@ void fn_801B7978(char* self) {
     Vec3* vel = (Vec3*)(*(char**)(self + 0x114) + 0x1C);
     float zero = lbl_802823FC;
     vel->x = zero;
-    vel->z = zero;
     vel->y = lbl_802823F0;
+    vel->z = zero;
 
     typedef void (*VFn4)(void*, int, void*, void*);
+    const float* childHeight = &lbl_8028240C;
     char* vt = *(char**)(self + 0x260);
-    ((VFn4)*(void**)(vt + 0x6C))(self + *(short*)(vt + 0x68), 6, self, lbl_802A7C68);
+    short adj = *(short*)(vt + 0x68);
+    VFn4 fn = *(VFn4*)(vt + 0x6C);
+    fn(self + adj, 6, self, lbl_802A7C68);
 
-    loc.pos.y = lbl_8028240C;
+    loc.pos.y = *childHeight;
     char* p520 = *(char**)(self + 0x208);
     char* child = (p520 != 0) ? __opP6CActor__Ct8safe_ptr1Z6CActor(p520 + 0x24) : 0;
     SetPosition__6CActorFRC7vector3(child, &loc.pos);
