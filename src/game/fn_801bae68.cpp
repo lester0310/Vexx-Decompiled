@@ -6,6 +6,11 @@ struct vector3 {
     float x, y, z;
 };
 
+class CActor {
+public:
+    void SetAnimationMultiplier(float, int);
+};
+
 extern "C" {
 extern const float lbl_80282A44; // 0.75f
 extern const float lbl_80282A48; // 17.5f
@@ -25,14 +30,13 @@ float x_frand__Fff(float, float);
 void x_sincos__FfRfRf(float, float&, float&);
 void fn_800BA160(vector3*, const vector3*, float, float);
 void AddPhysics__6CActorFv(void*);
-void SetAnimationMultiplier__6CActorfi(void*, float, int);
 void fn_801CF960(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_801D3550(void*, const vector3&);
 void UseGroundInfo__6CActorFi(void*, int);
 
 void fn_801BAE68(char* self) {
-    if ((unsigned char)self[1883] == 0) {
+    if (*(unsigned char*)(self + 1883) == 0) {
         *(int*)(self + 1704) = 0;
         vector3 dir;
         if ((unsigned char)self[1880] != 0) {
@@ -40,29 +44,36 @@ void fn_801BAE68(char* self) {
             *(float*)(self + 900) = lbl_80282A50;
         } else {
             char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
-            dir.x = *(float*)(target + 72) - *(float*)(self + 72);
-            dir.y = lbl_80282A54;
-            dir.z = *(float*)(target + 80) - *(float*)(self + 80);
+            vector3* d = &dir;
+            const float* pZero = &lbl_80282A54;
+            const float* epsilon = &lbl_80282A58;
+            dir = *(const vector3*)(target + 72);
+            dir.x -= *(float*)(self + 72);
+            d->y = *pZero;
+            d->z -= *(float*)(self + 80);
 
-            float lenSq = dir.x * dir.x + dir.z * dir.z;
-            if (lenSq >= lbl_80282A58) {
+            float lenSq = dir.x * dir.x + d->z * d->z;
+            bool ok = (lenSq >= *epsilon);
+            if (ok) {
                 float inv = x_1oversqrt__Ff(lenSq);
                 dir.x *= inv;
-                dir.z *= inv;
+                d->z *= inv;
             }
 
             dir.x *= lbl_80282A48;
-            dir.y *= lbl_80282A48;
-            dir.z *= lbl_80282A48;
+            float y = d->y * lbl_80282A48;
+            float z = d->z * lbl_80282A48;
+            d->y = y;
+            d->z = z;
 
             float randAngle = x_frand__Fff(lbl_80282A5C, lbl_80282A60);
             float s, c;
             x_sincos__FfRfRf(randAngle, s, c);
 
-            float rx = c * dir.x + s * dir.z;
-            float rz = c * dir.z - s * dir.x;
+            float rx = c * dir.x + s * d->z;
+            float rz = c * d->z - s * dir.x;
             dir.x = rx;
-            dir.z = rz;
+            d->z = rz;
 
             *(float*)(self + 900) = lbl_80282A4C;
         }
@@ -78,15 +89,22 @@ void fn_801BAE68(char* self) {
         if (*(char**)(self + 276) == 0) {
             AddPhysics__6CActorFv(self);
         }
-        *(vector3*)(*(char**)(self + 276) + 28) = vel;
+        int* dst = (int*)(*(char**)(self + 276) + 28);
+        int x = *(const int*)&vel.x;
+        int y = *(const int*)&vel.y;
+        int z = *(const int*)&vel.z;
+        dst[0] = x;
+        dst[1] = y;
+        dst[2] = z;
     } else {
-        SetAnimationMultiplier__6CActorfi(self, lbl_80282A64, 1);
+        ((CActor*)self)->SetAnimationMultiplier(lbl_80282A64, 1);
         *(float*)(self + 900) = lbl_80282A68;
     }
 
     fn_801CF960(self);
+    char* sub = self + 1368;
     char* player = (char*)Player__6CLevelCFi(*(char**)(self + 88), 0);
-    fn_801D3550(self + 1368, *(vector3*)(player + 72));
+    fn_801D3550(sub, *(vector3*)(player + 72));
     UseGroundInfo__6CActorFi(self, 1);
 
     char* vtbl = *(char**)(self + 608);

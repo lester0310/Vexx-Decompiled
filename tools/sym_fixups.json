@@ -573,6 +573,12 @@
       "CPlayerObject::JumpExit"
     ]
   ],
+  "fn_801bae68.o": [
+    [
+      "SetAnimationMultiplier__6CActorfi",
+      "CActor::SetAnimationMultiplier"
+    ]
+  ],
   "fn_80172190.o": [
     [
       "SetAnimationMultiplier__6CActorfi",
