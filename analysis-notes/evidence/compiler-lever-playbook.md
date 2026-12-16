@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Scale registers match but the random upper bound loads early | Constant address lifetime | Take the address before normalization and pass the symbol directly at the call | [fn_801b6630](vector-scale-2026-12-16.md) |
 | Timer and zero loads reversed before a comparison | Load scheduling | Read both operands through volatile-qualified lvalues in order | [fn_801b9e0c](xz-normalization-2026-12-16.md) |
 | Float load swaps with velocity address calculation | Load scheduling | Check the external float declaration | [fn_8016c970](velocity-and-rotation-2026-12-16.md) |
 | Missing cmplw branches and a repeated call in a sparse switch | Switch lowering | Use an unsigned selector and separate the final case | [fn_80188da8](turns-vectors-and-switch-2026-12-14.md) |
@@ -752,3 +753,7 @@ In `fn_8016c970`, declaring `lbl_802A7A3C` as `extern float` placed `lfs f1,0(r1
 ### Ordering two independent comparison loads
 
 In [fn_801b9e0c](xz-normalization-2026-12-16.md), reading the timer and then zero through volatile-qualified lvalues kept their loads in source order. The comparison and optional call stayed unchanged. Check both offsets and relocations before using this pattern.
+
+## Random bound load after vector scaling
+
+In [fn_801b6630](vector-scale-2026-12-16.md), declaring the upper bound pointer before the branch affected floating-point register allocation even when the call used the symbol directly. Dereferencing the pointer at the call moved the load ahead of the X store. Compare the scale registers and the timing of both argument loads separately.
