@@ -23,24 +23,40 @@ void fn_80172944(char* self) {
     char* p324 = *(char**)(self + 324);
     float f13 = p324 ? *(float*)(p324 + 16) : lbl_8027A3C8;
     if (f13 > lbl_8027A3CC) {
-        if (*(float*)(self + 1444) != lbl_8027A3C8 || *(float*)(self + 1448) != lbl_8027A3C8) {
-            vector3 dir = *(vector3*)(self + 1472);
+        float zero = lbl_8027A3C8;
+        bool bothZero = *(float*)(self + 1444) == zero && *(float*)(self + 1448) == zero;
+        if (!bothZero) {
+            vector3 dir;
+            vector3* d = &dir;
+            *d = *(vector3*)(self + 1472);
             float speed = fn_8016B604(self) * lbl_8027A3D0;
-            float len = x_sqrt__Ff(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-            float scale = (len > lbl_8027A3C8) ? (speed / len) : lbl_8027A3C8;
-            dir.x *= scale;
-            dir.y *= scale;
-            dir.z *= scale;
+            float len = x_sqrt__Ff(dir.x * dir.x + d->y * d->y + d->z * d->z);
+            if (len > zero) {
+                // Keep the speed in f31 across the square root call.
+                do {
+                    len = speed / len;
+                } while (0);
+            } else {
+                len = zero;
+            }
+            float x = d->x * len;
+            float y = d->y * len;
+            float z = d->z * len;
+            d->x = x;
+            d->y = y;
+            d->z = z;
 
             char* phys = *(char**)(self + 276);
-            vector3 curVel = phys ? *(vector3*)(phys + 28) : m_ZeroVector__6CActor;
+            vector3 curVel = *(phys ? (vector3*)(phys + 28) : &m_ZeroVector__6CActor);
             curVel.y = lbl_8027A3C8;
 
             vector3 outVel;
+            volatile char pad[16];
             fn_801171C0(&outVel, &curVel, &dir, lbl_8027A3D4, 1);
 
             char* phys2 = *(char**)(self + 276);
-            float origY = phys2 ? *(float*)(phys2 + 32) : m_ZeroVector__6CActor.y;
+            const vector3* vel = phys2 ? (vector3*)(phys2 + 28) : &m_ZeroVector__6CActor;
+            float origY = vel->y;
 
             if (*(char**)(self + 276) == 0) {
                 AddPhysics__6CActorFv(self);
@@ -57,14 +73,14 @@ void fn_80172944(char* self) {
     if (*(int*)(self + 2124) != 0 && *(int*)(self + 2128) == 0) {
         int count = *(int*)(self + 616) - 1;
         *(int*)(self + 616) = count;
-        if (count == 0) {
+        if (count != 0) {
+            fn_8017283C(self);
+        } else {
             typedef void (*Virt)(void*, int);
             char* vtbl = *(char**)(self + 608);
             short adj = *(short*)(vtbl + 608);
             Virt fn = *(Virt*)(vtbl + 612);
             fn(self + adj, 1);
-        } else {
-            fn_8017283C(self);
         }
     }
 
