@@ -3,7 +3,7 @@ struct Vec3 {
 };
 
 extern "C" {
-extern const float lbl_8027C2E8; // 0.0f
+extern float lbl_8027C2E8; // 0.0f
 extern const float lbl_8027C2EC; // 1.0f
 extern const float lbl_8027C2F0; // 0.5f
 extern const float lbl_8027C2F4; // pi
@@ -19,17 +19,18 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 
 void fn_80188AF4(char* self) {
     Vec3 vel;
-    char pad[8];
     Vec3 tmp;
+    volatile char pad[8];
 
     float zero = lbl_8027C2E8;
+    Vec3* v = &vel;
     vel.x = zero;
-    vel.y = lbl_802A7AA8;
-    vel.z = zero;
+    v->y = lbl_802A7AA8;
+    v->z = zero;
 
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
-    *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = vel;
+    *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = *v;
     *(float*)(self + 0x894) = lbl_8027C2EC;
 
     if (fn_8018F064(self) == 0) {
@@ -51,13 +52,19 @@ void fn_80188AF4(char* self) {
         if (fn_80188234(self, lbl_8027C2E8) != 0) {
             *(float*)(self + 0x284) = lbl_8027C2E8;
             *(unsigned char*)(self + 0x32) |= 2;
+            float pi = lbl_8027C2F4;
             Vec3* rot = (Vec3*)(self + 0x108);
             if (*(int*)(self + 0xF4) != 0) {
                 *(int*)(self + 0xF4) = 0;
                 BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, self + 0xF8);
-                *rot = tmp;
+                int x = *(int*)&tmp.x;
+                int y = *(int*)&tmp.y;
+                int z = *(int*)&tmp.z;
+                *(int*)&rot->x = x;
+                *(int*)&rot->y = y;
+                *(int*)&rot->z = z;
             }
-            rot->y += lbl_8027C2F4;
+            rot->y += pi;
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
         }
