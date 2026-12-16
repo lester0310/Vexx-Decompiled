@@ -6,7 +6,7 @@ extern const float lbl_8031EB68;
 void* Player__6CLevelCFi(void* level, int index);
 }
 
-extern "C" void fn_801BA230(char* self) {
+extern "C" int fn_801BA230(char* self) {
     void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     float dx = *(float*)(self + 0x48) - *(float*)((char*)player + 0x48);
     float dz = *(float*)(self + 0x50) - *(float*)((char*)player + 0x50);
@@ -30,6 +30,6 @@ extern "C" void fn_801BA230(char* self) {
 
     char* vt2 = *(char**)(self + 0x260);
     short adj2 = *(short*)(vt2 + 0x260);
-    void (*fn2)(void*, int) = *(void (**)(void*, int))(vt2 + 0x264);
-    fn2(self + adj2, state);
+    int (*fn2)(void*, int) = *(int (**)(void*, int))(vt2 + 0x264);
+    return fn2(self + adj2, state);
 }

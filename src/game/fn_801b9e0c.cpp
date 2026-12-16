@@ -19,7 +19,7 @@ extern const float lbl_802829C0;
 void* Player__6CLevelCFi(void*, int);
 int fn_80198354(void*);
 int x_rand2__Fii(int, int);
-int fn_801BA230(void*);
+int fn_801BA230(char*);
 int fn_801BF7CC(void*, float);
 int fn_801BF8A4(void*);
 float fn_801D3288(void*);
@@ -56,7 +56,7 @@ int fn_801B9E0C(void* self) {
                     *(int*)((char*)self + 1700) = 4;
                 }
             }
-            return fn_801BA230(self);
+            return fn_801BA230((char*)self);
         }
 
         if (*(char*)((char*)self + 1882) == 0) {
