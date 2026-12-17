@@ -8,14 +8,14 @@ struct Quat {
 
 extern "C" {
 extern const Vec3 m_ZeroVector__6CActor;
-extern const float lbl_8027A640;
+extern float lbl_8027A640;
 
 void fn_8016A638(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* rot, const Quat* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3& rot);
 float x_sqrt__Ff(float x);
-Vec3 WorldDirection__6CActorCFRC7vector3(const void* self, const Vec3& dir);
+void WorldDirection__6CActorCFRC7vector3(Vec3*, const void* self, const Vec3& dir);
 void AddPhysics__6CActorFv(void* self);
 
 static inline const Vec3* GetVel(const char* self) {
@@ -23,60 +23,67 @@ static inline const Vec3* GetVel(const char* self) {
     return (phys != 0) ? (const Vec3*)(phys + 28) : &m_ZeroVector__6CActor;
 }
 
-void fn_8017A108(char* self, float dt) {
-    Vec3 rot;
-    Vec3 wdir;
-    Vec3 dir;
-    char pad[36];
-
-    float f29 = dt;
-    fn_8016A638(self);
-
+static inline void applyTurn(char* self, float turnStep) {
+    float maxTurn = turnStep;
     if (*(float*)(self + 1436) != lbl_8027A640) {
+        Vec3 rot;
+        volatile int pad[14]; // Preserve the 120-byte frame.
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, (const Quat*)(self + 248));
         } else {
-            rot = *(Vec3*)(self + 264);
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
         }
-
-        float f1 = x_ModAngle2__Ff(*(float*)(self + 1436));
-        *(float*)(self + 1436) = f1;
-        float y = rot.y;
-
-        if (dt != lbl_8027A640) {
-            float f0 = f1;
-            bool neg = (f1 < lbl_8027A640);
-            if (neg) f0 = -f1;
-            if (f0 <= dt) {
-                y += f1;
-                *(float*)(self + 1436) = lbl_8027A640;
-            } else {
-                if (neg) {
-                    f29 = -dt;
-                    *(float*)(self + 1436) = f1 - f29;
-                    y += f29;
-                } else {
-                    *(float*)(self + 1436) = f1 - dt;
-                    y += dt;
+        float yaw = rot.y;
+        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
+        *(float*)(self + 1436) = diff;
+        if (maxTurn != lbl_8027A640) {
+            float absDiff = (diff < lbl_8027A640) ? -diff : diff;
+            if (absDiff > maxTurn) {
+                if (diff < lbl_8027A640) {
+                    turnStep = -maxTurn;
                 }
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
+            } else {
+                yaw += diff;
+                *(float*)(self + 1436) = lbl_8027A640;
             }
+        } else {
+            yaw += diff;
         }
-        rot.y = y;
+        rot.y = yaw;
         SetRotations__6CActorFRC7radian3(self, rot);
     }
+}
 
+void fn_8017A108(char* self, float dt) {
+    fn_8016A638(self);
+    applyTurn(self, dt);
+
+    Vec3 rot;
+    Vec3 wdir;
+    Vec3 dir;
     const Vec3* svel = GetVel(self);
+    Vec3* r = &rot;
+    Vec3* world = &wdir;
     rot = *svel;
-    rot.y = lbl_8027A640;
-    float spd = x_sqrt__Ff(rot.x * rot.x + rot.y * rot.y + rot.z * rot.z);
+    float zero = lbl_8027A640;
+    rot.y = zero;
+    float spd = x_sqrt__Ff(rot.x * rot.x + r->y * r->y + r->z * r->z);
 
-    dir.x = lbl_8027A640;
-    dir.y = lbl_8027A640;
-    dir.z = -spd;
+    Vec3* d = &dir;
+    dir.x = zero;
+    float neg = -spd;
+    d->y = zero;
+    dir.z = neg;
 
-    wdir = WorldDirection__6CActorCFRC7vector3(self, dir);
+    WorldDirection__6CActorCFRC7vector3(world, self, *d);
 
-    rot = wdir;
+    *r = *world;
     if (*(char**)(self + 276) == 0) {
         AddPhysics__6CActorFv(self);
     }
