@@ -1,16 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_801adac0
-// Address: 0x801ADAC0 - 0x801ADC5C (size 0x19C)
-// Symbol: fn_801ADAC0
-
 struct vector3 {
     float x, y, z;
 };
 
 extern "C" {
-extern const float lbl_8028110C; // 20.0f
-extern const float lbl_80281110; // 35.0f
-extern const float lbl_80281114; // 0.0f
-extern const float lbl_80281118; // 0.0f
+extern const float lbl_8028110C;
+extern const float lbl_80281110;
+extern const float lbl_80281114;
+extern const float lbl_80281118;
 extern const float lbl_8028111C;
 extern const float lbl_80281120;
 extern const float lbl_80281124;
@@ -20,45 +16,51 @@ extern char lbl_80309C0C[];
 
 char* fn_80116DA4(void* self);
 float x_sqrt__Ff(float);
-void PrintToScreen__7CDebugIFffPCce(void* debug, float x, float y, const char* fmt, ...);
-void fn_801171C0(void*, float, void*, int);
+void CDebugI_PrintToScreen_802269B0(void* debug, float x, float y, const char* fmt, ...);
+void fn_801171C0(vector3*, const vector3*, const vector3*, float, int);
 void SetPosition__6CActorFRC7vector3(void* actor, const vector3& pos);
 
 void fn_801ADAC0(char* self) {
     vector3 diff;
-    vector3 selfPos;
-    selfPos = *(vector3*)(self + 0x48);
-    diff = selfPos;
-
-    char* target = fn_80116DA4(self);
-    vector3 targetPos = *(vector3*)(target + 0x54C);
-
-    diff.x -= targetPos.x;
-    diff.y -= targetPos.y;
-    diff.z -= targetPos.z;
-
-    float distSq = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-    float dist = x_sqrt__Ff(distSq);
-
+    vector3* d = &diff;
+    const float* limit = &lbl_80281114;
+    diff = *(vector3*)(self + 72);
+    {
+        char* target = fn_80116DA4(self);
+        vector3 targetPos;
+        const vector3* src = (vector3*)(target + 1356);
+        int x = *(int*)(target + 1356);
+        int y = *(int*)&src->y;
+        int z = *(int*)&src->z;
+        *(int*)&targetPos.x = x;
+        *(int*)&targetPos.y = y;
+        *(int*)&targetPos.z = z;
+        diff.x -= targetPos.x;
+        d->y -= targetPos.y;
+        d->z -= targetPos.z;
+        diff.y = lbl_80281118;
+    }
+    // Initializing from the lower bound keeps the square-root result in f1.
+    float dist = lbl_8028110C;
+    dist = x_sqrt__Ff(diff.x * diff.x + d->y * d->y + d->z * d->z);
     float val;
-    if (dist <= lbl_80281114) {
+    if (dist >= *limit) {
         val = lbl_80281110;
     } else if (dist <= lbl_8028110C) {
         val = lbl_8028110C;
     } else {
-        float f0 = (dist - lbl_8028110C) / lbl_8028111C;
-        val = lbl_8028110C + (f0 * f0) * lbl_80281120;
+        float t = (dist - lbl_8028110C) / lbl_8028111C;
+        val = (t * t) * lbl_80281120 + lbl_8028110C;
     }
-
-    PrintToScreen__7CDebugIFffPCce(&lbl_80309C0C, lbl_80281114, lbl_80281124, lbl_802810F8, val);
+    CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80281114, lbl_80281124, lbl_802810F8, val);
 
     vector3 newPos;
-    newPos.x = selfPos.x;
-    newPos.y = val;
-    newPos.z = selfPos.z;
-
     vector3 outPos;
-    fn_801171C0(&outPos, lbl_80281128, &newPos, 1);
+    volatile int pad[2];
+    const vector3* current = (const vector3*)(self + 72);
+    newPos = *current;
+    newPos.y = val;
+    fn_801171C0(&outPos, current, &newPos, lbl_80281128, 1);
     SetPosition__6CActorFRC7vector3(self, outPos);
 }
 }

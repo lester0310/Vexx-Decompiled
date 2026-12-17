@@ -459,6 +459,12 @@
       "x_to_upper__Q25x_std6stringFv"
     ]
   ],
+  "fn_801adac0.o": [
+    [
+      "CDebugI_PrintToScreen_802269B0",
+      "CDebugI::PrintToScreen_802269B0"
+    ]
+  ],
   "player_health_heal.o": [
     [
       "OrientPlayerOnCliff",
