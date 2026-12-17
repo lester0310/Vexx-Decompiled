@@ -1011,5 +1011,26 @@
     "total": 116,
     "class": "resolved",
     "notes": "MATCHED in 2ccd60c. See player-mode-and-cliff-2026-12-16.md"
+  },
+  {
+    "unit": "player_cliff_recovery",
+    "matched": 131,
+    "total": 131,
+    "class": "resolved",
+    "notes": "MATCHED in 9e54c49. See player-recovery-and-distance-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801adac0",
+    "matched": 103,
+    "total": 103,
+    "class": "resolved",
+    "notes": "MATCHED in 172897f. See player-recovery-and-distance-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801ad570",
+    "matched": 121,
+    "total": 121,
+    "class": "resolved",
+    "notes": "MATCHED in e4d1c44. See player-recovery-and-distance-2026-12-16.md"
   }
 ]

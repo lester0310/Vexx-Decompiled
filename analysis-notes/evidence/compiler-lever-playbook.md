@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Square-root return copied to f13 before clamping | FPR allocation | Initialize the distance variable from the lower bound before assigning the call result | [Distance](player-recovery-and-distance-2026-12-16.md) |
 | Two equal field loads in separate branches collapse to one | Late cross-jumping | Write the result inside each branch before a common exit | [Cliff orientation](player-mode-and-cliff-2026-12-16.md) |
 | Indexed actor load and loop size use different base registers | Loop invariant motion | Recompute the list address independently for inline access and size, then derive the byte offset from the incremented index | [Actor lists](actor-list-loops-2026-12-16.md) |
 | Initializer argument move precedes the mask load | Return register lifetime | Check whether the initializer returns its input pointer | [fn_80179684](vector-and-iterator-2026-12-16.md) |
@@ -783,3 +784,7 @@ When retail uses two saved registers for one list, call an inline byte-offset ac
 ### Preserve repeated loads in separate branches
 
 In [player_health_heal](player-mode-and-cliff-2026-12-16.md) the second jump optimization pass merged the two loads from offset 2548. Giving each branch its own store and jump to the common exit lets GCC share the store while keeping the two loads in their original paths.
+
+### Keep the square-root return in f1 during clamping
+
+In [fn_801adac0](player-recovery-and-distance-2026-12-16.md), an initial assignment of the lower bound to the distance variable kept the call result in f1 and assigned the lower bound to f3. GCC eliminated the initial load. Initializing with zero did not produce the same allocation.
