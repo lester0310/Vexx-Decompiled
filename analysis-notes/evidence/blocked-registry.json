@@ -997,5 +997,19 @@
     "total": 124,
     "class": "resolved",
     "notes": "MATCHED in 793feea. See actor-list-loops-2026-12-16.md"
+  },
+  {
+    "unit": "player_health_heal",
+    "matched": 91,
+    "total": 91,
+    "class": "resolved",
+    "notes": "MATCHED in 0e4849d. See player-mode-and-cliff-2026-12-16.md"
+  },
+  {
+    "unit": "player_swim_paddle",
+    "matched": 116,
+    "total": 116,
+    "class": "resolved",
+    "notes": "MATCHED in 2ccd60c. See player-mode-and-cliff-2026-12-16.md"
   }
 ]
