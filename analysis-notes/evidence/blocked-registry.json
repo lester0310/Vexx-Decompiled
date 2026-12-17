@@ -291,11 +291,10 @@
   },
   {
     "unit": "fn_80161c30",
-    "matched": 73,
+    "matched": 80,
     "total": 80,
-    "class": "register-matrix",
-    "worktree": "r17a-4",
-    "notes": "register matrix + merged bool mask (andi. 1 / andi. 256)"
+    "class": "resolved",
+    "notes": "MATCHED in 5fcc58e. See actor-list-loops-2026-12-16.md"
   },
   {
     "unit": "fn_801ade40",
@@ -991,5 +990,12 @@
     "total": 99,
     "class": "resolved",
     "notes": "MATCHED in b5f5a1d. See vector-and-iterator-2026-12-16.md"
+  },
+  {
+    "unit": "player_swim_boost",
+    "matched": 124,
+    "total": 124,
+    "class": "resolved",
+    "notes": "MATCHED in 793feea. See actor-list-loops-2026-12-16.md"
   }
 ]

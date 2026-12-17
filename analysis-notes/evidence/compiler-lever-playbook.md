@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Indexed actor load and loop size use different base registers | Loop invariant motion | Recompute the list address independently for inline access and size, then derive the byte offset from the incremented index | [Actor lists](actor-list-loops-2026-12-16.md) |
 | Initializer argument move precedes the mask load | Return register lifetime | Check whether the initializer returns its input pointer | [fn_80179684](vector-and-iterator-2026-12-16.md) |
 | Output pointer move appears between vector stores | Pointer lifetime across scale selection | Reuse a pointer temporary and repeat the output assignment on the zero-length path | [player_spin_cutoff](timers-collision-2026-12-16.md) |
 | Scale registers match but the random upper bound loads early | Constant address lifetime | Take the address before normalization and pass the symbol directly at the call | [fn_801b6630](vector-scale-2026-12-16.md) |
@@ -770,3 +771,7 @@ In [player_spin_cutoff](timers-collision-2026-12-16.md), reassign the vector poi
 ## Returning the initialized object
 
 For [fn_80179684](vector-and-iterator-2026-12-16.md), the callee at 0x80216924 returns the probe in r3. Even though the caller discards that value, declaring a pointer return moved the r3 argument copy after the r5 immediate and closed the final two differences. Verify the callee before applying this.
+
+### Separate list pointers in indexed loops
+
+When retail uses two saved registers for one list, call an inline byte-offset accessor on the list expression inside the loop and repeat the expression in the trailing size test. In both [actor list examples](actor-list-loops-2026-12-16.md), `offset = ++i * 4` placed the pointer copy before the offset initialization. Sharing one local across both uses also works when retail uses only one saved base.
