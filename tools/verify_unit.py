@@ -69,6 +69,13 @@ def get_global_symbols():
                     m = re.match(r"^(\S+)\s*=\s*[^:]+:0x([0-9a-fA-F]+);", line)
                     if m:
                         GLOBAL_SYMBOLS[m.group(1)] = int(m.group(2), 16)
+        ld_file = ROOT / "config/GJXP51/ldscript.ld"
+        if ld_file.exists():
+            with open(ld_file) as f:
+                for line in f:
+                    m = re.match(r"^PROVIDE\s*\(\s*(\S+)\s*=\s*0x([0-9a-fA-F]+)\s*\)\s*;", line.strip())
+                    if m and m.group(1) not in GLOBAL_SYMBOLS:
+                        GLOBAL_SYMBOLS[m.group(1)] = int(m.group(2), 16)
     return GLOBAL_SYMBOLS
 
 

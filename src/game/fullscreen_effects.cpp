@@ -1,80 +1,805 @@
-#include "game/view.hpp"
+typedef float ps_pair __attribute__((mode(PS)));
+
+struct vector2 {
+    float X;
+    float Y;
+    inline vector2() {}
+};
+
+struct vector3 {
+    float X;
+    float Y;
+    float Z;
+    inline vector3() {}
+    inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
+};
+
+struct matrix4 {
+    union {
+        float M[4][4];
+        ps_pair ps[8];
+    };
+
+    inline matrix4() {}
+    inline matrix4(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3,
+                   ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
+        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+
+    inline void Identity(void) {
+        M[0][1] = M[0][2] = M[0][3] =
+        M[1][0] = M[1][2] = M[1][3] =
+        M[2][0] = M[2][1] = M[2][3] =
+        M[3][0] = M[3][1] = M[3][2] = 0.0f;
+        M[0][0] = M[1][1] = M[2][2] = M[3][3] = 1.0f;
+    }
+
+    inline void SetTranslation(const vector3& T) {
+        M[3][0] = T.X;
+        M[3][1] = T.Y;
+        M[3][2] = T.Z;
+    }
+
+    inline vector3 Transform(const vector3& P) const {
+        return vector3((M[0][0] * P.X) + (M[1][0] * P.Y) + (M[2][0] * P.Z) + M[3][0],
+                       (M[0][1] * P.X) + (M[1][1] * P.Y) + (M[2][1] * P.Z) + M[3][1],
+                       (M[0][2] * P.X) + (M[1][2] * P.Y) + (M[2][2] * P.Z) + M[3][2]);
+    }
+};
+
+static inline matrix4 MulAffinePS(const matrix4& a, const matrix4& b) {
+    ps_pair a0_xy = a.ps[0], a0_zw = a.ps[1];
+    ps_pair a1_xy = a.ps[2], a1_zw = a.ps[3];
+    ps_pair a2_xy = a.ps[4], a2_zw = a.ps[5];
+    ps_pair a3_xy = a.ps[6], a3_zw = a.ps[7];
+
+    ps_pair b0_xy = b.ps[0], b0_zw = b.ps[1];
+    ps_pair b1_xy = b.ps[2], b1_zw = b.ps[3];
+    ps_pair b2_xy = b.ps[4], b2_zw = b.ps[5];
+    ps_pair b3_xy = b.ps[6], b3_zw = b.ps[7];
+
+    ps_pair r0_xy = __builtin_ps_madds0(a2_xy, b0_zw, __builtin_ps_madds1(a1_xy, b0_xy, __builtin_ps_muls0(a0_xy, b0_xy)));
+    ps_pair r0_zw = __builtin_ps_madds0(a2_zw, b0_zw, __builtin_ps_madds1(a1_zw, b0_xy, __builtin_ps_muls0(a0_zw, b0_xy)));
+    ps_pair r1_xy = __builtin_ps_madds0(a2_xy, b1_zw, __builtin_ps_madds1(a1_xy, b1_xy, __builtin_ps_muls0(a0_xy, b1_xy)));
+    ps_pair r1_zw = __builtin_ps_madds0(a2_zw, b1_zw, __builtin_ps_madds1(a1_zw, b1_xy, __builtin_ps_muls0(a0_zw, b1_xy)));
+    ps_pair r2_xy = __builtin_ps_madds0(a2_xy, b2_zw, __builtin_ps_madds1(a1_xy, b2_xy, __builtin_ps_muls0(a0_xy, b2_xy)));
+    ps_pair r2_zw = __builtin_ps_madds0(a2_zw, b2_zw, __builtin_ps_madds1(a1_zw, b2_xy, __builtin_ps_muls0(a0_zw, b2_xy)));
+    ps_pair r3_xy = __builtin_ps_madds0(a2_xy, b3_zw, __builtin_ps_madds1(a1_xy, b3_xy, __builtin_ps_madds0(a0_xy, b3_xy, a3_xy)));
+    ps_pair r3_zw = __builtin_ps_madds0(a2_zw, b3_zw, __builtin_ps_madds1(a1_zw, b3_xy, __builtin_ps_madds0(a0_zw, b3_xy, a3_zw)));
+
+    return matrix4(r0_xy, r0_zw, r1_xy, r1_zw, r2_xy, r2_zw, r3_xy, r3_zw);
+}
+
+struct Color {
+    unsigned char r, g, b, a;
+};
+
+static inline Color MakeColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+    Color c = { r };
+    c.g = g;
+    c.b = b;
+    c.a = a;
+    return c;
+}
+
+struct view {
+    void GetW2VMatrix(matrix4& dst);
+    void GetV2WMatrix(matrix4& dst);
+};
 
 extern "C" {
-    void ENG_GetResolution(int& width, int& height);
-    view* ENG_GetActiveView(void);
-    void ENG_SetAlphaBlendEnable(int);
+    extern matrix4 lbl_802E7AE8;
+    extern matrix4 lbl_802E7B28;
+    extern Color lbl_802E7B68;
+    extern unsigned int lbl_802E7B6C;
+    extern int _s_bEND_FogLocked;
+    extern int lbl_802E7B74;
+    extern int lbl_802E7B78;
+    extern int lbl_802E7B7C;
+    extern int lbl_802E7B80;
+    extern int lbl_802E7B84;
+    extern int lbl_802E7B88;
+
+    void GetW2VMatrix__4viewFR7matrix4(view*, matrix4&);
+    void GetV2WMatrix__4viewFR7matrix4(view*, matrix4&);
+    void ENG_GetResolution__FRiRi(int& width, int& height);
+    view* ENG_GetActiveView__Fv(void);
     int ENG_GetAlphaBlendEnable(void);
+    void ENG_SetAlphaBlendEnable__Fi(int);
     void ENG_Get2DClipArea(int&, int&, int&, int&);
-    void fn_80013FC4(void);
-    void fn_800142B8(void);
-    void fn_800147E4(void);
+
+    void fn_80005538(int, int, int, int);
+    void fn_80005FE8(int*, int*, int*, int*);
+    void fn_8000601C(int, int, int, int);
+    void fn_80006190(matrix4*);
+    void fn_8000630C(void);
+
+    void fn_80013FC4(int, float);
+    void fn_800142B8(int);
+    void fn_800147E4(int, int);
+
+    void fn_80028DE8(int, int);
+    void fn_800297F8(void);
+    void fn_80029844(int, int, int, int, int);
+    void fn_8002A29C(int, int, int, int, int, int);
+    void fn_8002A56C(int);
+    void fn_8002AC4C(int, int, unsigned short);
+    void fn_8002AED4(int);
+    void fn_8002C25C(int, Color);
+    void fn_8002C3C4(int);
+    void fn_8002C410(int, int, int, int, int, int, int);
+    void fn_8002DCE4(int, int);
+    void fn_8002DE88(int, int, int, int, int);
+    void fn_8002DF08(int, int, int, int, int);
+    void fn_8002DF8C(int, int, int, int, int, int);
+    void fn_8002E04C(int, int, int, int, int, int);
+    void fn_8002E50C(int, int, int, int);
+    void fn_8002E6E8(int);
+    int fn_8002E9CC(int, int, int, int);
+    void fn_8002EAD0(int);
+    void fn_8002EB10(int);
+    void fn_8002EB50(int, int, int);
+    void fn_8002ED58(int, int);
+    void fn_8002EE64(const void*, int);
+    void fn_8002F03C(const void*, int);
+    void fn_8002F078(const void*, int);
+    void fn_8002F0B8(int);
+    void fn_8002FE50(void*);
+    int fn_8002FF7C(const void*, void*);
+    void fn_8003016C(void*, float, float, float, float, float, float);
 }
 
-// 0x80011A48: Fullscreen blur/matrix setup
-void fn_80011A48(void)
-{
+/* Hardware write-gather pipe at 0xCC008000 (provided by ldscript.ld). */
+union PPCWGPipe {
+    volatile unsigned char u8;
+    volatile float f32;
+};
+extern PPCWGPipe GXWGFifo;
+#define GX_FIFO_F32 (GXWGFifo.f32)
+#define GX_FIFO_U8  (GXWGFifo.u8)
+
+static inline void GXPosition3f32(float x, float y, float z) {
+    GX_FIFO_F32 = x;
+    GX_FIFO_F32 = y;
+    GX_FIFO_F32 = z;
 }
 
-// 0x80011B20: Transform / Viewport bounds computation
-void fn_80011B20(void* param1, int param2)
-{
-    view* activeView = ENG_GetActiveView();
-    if (activeView) {
-        matrix4 v2w;
-        activeView->GetV2WMatrix(v2w);
+static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+    GX_FIFO_U8 = r;
+    GX_FIFO_U8 = g;
+    GX_FIFO_U8 = b;
+    GX_FIFO_U8 = a;
+}
+
+static inline void GXTexCoord2f32(float s, float t) {
+    GX_FIFO_F32 = s;
+    GX_FIFO_F32 = t;
+}
+
+static inline void call_ortho(matrix4& m, float b, float r) {
+    fn_8003016C(&m, 0.0f, b, 0.0f, r, 0.0f, 1.0f);
+}
+static inline void call_proj(const matrix4& m, int ortho) {
+    fn_8002EE64(&m, ortho);
+}
+static inline void call_ident(float m[3][4]) {
+    fn_8002FE50(m);
+}
+static inline void call_pos(const float m[3][4], int id) {
+    fn_8002F03C(m, id);
+}
+static inline void call_nrm(const float m[3][4], int id) {
+    fn_8002F078(m, id);
+}
+
+static inline float ClampMapZ(float z) {
+    if (z < 0.0f) {
+        return 0.0f;
+    } else if (z > 1.0f) {
+        return -0.9999995f;
+    } else {
+        return z * -0.9999995f;
     }
 }
 
-// 0x80011F2C: Motion blur display passes
-void fn_80011F2C(void)
-{
-    fn_80013FC4();
-    fn_800142B8();
-    fn_800147E4();
+static inline void SetPt(vector3& v, float x, float y, float z) {
+    v.X = x;
+    v.Y = y;
+    v.Z = z;
 }
 
-// 0x80012200: Radial blur coordinate projection
-void fn_80012200(float x, float y, float radius)
+extern "C" {
+
+int fn_80011A48(void)
 {
-    int w, h;
-    ENG_GetResolution(w, h);
+    lbl_802E7B6C = 0;
+    lbl_802E7AE8.Identity();
+    lbl_802E7B28.Identity();
+    lbl_802E7B68.r = 255;
+    lbl_802E7B68.g = 255;
+    lbl_802E7B68.b = 255;
+    lbl_802E7B68.a = 255;
+    _s_bEND_FogLocked = 0;
+    return 1;
 }
 
-// 0x80012624: Radial blur multi-pass blending
-void fn_80012624(float x, float y, float intensity)
+void fn_80011B20(const matrix4* m1, const matrix4* m2)
 {
-    int w, h;
-    ENG_GetResolution(w, h);
+    matrix4 w2v;
+    matrix4 prod;
+    float mtx1[3][4];
+    float mtx2[3][4];
+
+    if (m1 == 0) {
+        lbl_802E7AE8.Identity();
+    } else {
+        lbl_802E7AE8 = *m1;
+    }
+
+    if (m2 == 0) {
+        lbl_802E7B28.Identity();
+    } else {
+        lbl_802E7B28 = *m2;
+    }
+
+    GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), w2v);
+    prod = MulAffinePS(w2v, lbl_802E7AE8);
+
+    mtx1[0][0] = -prod.M[0][0]; mtx1[1][0] = prod.M[0][1]; mtx1[2][0] = -prod.M[0][2];
+    mtx1[0][1] = -prod.M[1][0]; mtx1[1][1] = prod.M[1][1]; mtx1[2][1] = -prod.M[1][2];
+    mtx1[0][2] = -prod.M[2][0]; mtx1[1][2] = prod.M[2][1]; mtx1[2][2] = -prod.M[2][2];
+    mtx1[0][3] = -prod.M[3][0]; mtx1[1][3] = prod.M[3][1]; mtx1[2][3] = -prod.M[3][2];
+
+    fn_8002FF7C(mtx1, mtx2);
+    fn_8002F078(mtx2, 18);
+    fn_8002F03C(mtx1, 18);
+    fn_8002F0B8(18);
 }
 
-// 0x80012AD8: Prism edged blur rasterization
-void fn_80012AD8(float x, float y, float amount)
+void fn_80011F2C(unsigned int flags)
 {
-    view* activeView = ENG_GetActiveView();
-    if (activeView) {
-        matrix4 v2w;
-        activeView->GetV2WMatrix(v2w);
+    int condA = 0;
+    if ((flags & 0x30000) == 0x30000) condA = 1;
+    int condB = 1;
+    lbl_802E7B6C = flags;
+    if ((flags & 0x3000) == 0x3000) {
+        condB = 0;
+    }
+    if ((flags & 0x30000000) == 0x30000000) {
+        condB = 0;
+    }
+
+    if (condA) {
+        if (condB) {
+            fn_8002EB50(1, 3, 1);
+        } else {
+            fn_8002EB50(1, 3, 0);
+        }
+    } else {
+        if (condB) {
+            fn_8002EB50(1, 7, 1);
+        } else {
+            fn_8002EB50(0, 7, 0);
+        }
+    }
+
+    fn_8002AED4(0);
+
+    if ((lbl_802E7B6C & 0x300) == 0x300) {
+        if (!ENG_GetAlphaBlendEnable()) {
+            fn_8002C3C4(1);
+            fn_8002A56C(1);
+            fn_8002E6E8(2);
+            fn_8002E50C(0, 0, 0, 4);
+            fn_8002E50C(1, 0, 0, 4);
+            fn_8002A29C(0, 1, 4, 60, 0, 125);
+            fn_8002DF8C(0, 0, 0, 0, 1, 0);
+            fn_8002E04C(0, 0, 0, 0, 1, 0);
+            fn_8002DE88(0, 15, 10, 8, 15);
+            fn_8002DF08(0, 7, 5, 4, 7);
+            fn_8002DF8C(1, 0, 0, 0, 1, 0);
+            fn_8002E04C(1, 0, 0, 0, 1, 0);
+            fn_800147E4(1, 0);
+            fn_80013FC4(0, 0.75f);
+            fn_800142B8(1);
+            fn_8002DE88(1, 15, 0, 14, 15);
+            fn_8002DF08(1, 7, 7, 7, 0);
+        }
+    } else {
+        if (!ENG_GetAlphaBlendEnable()) {
+            fn_8002C3C4(1);
+            fn_8002A56C(0);
+            fn_8002E6E8(1);
+            fn_8002E50C(0, 255, 255, 4);
+            fn_8002DF8C(0, 0, 0, 0, 1, 0);
+            fn_8002E04C(0, 0, 0, 0, 1, 0);
+            fn_8002DE88(0, 15, 15, 15, 10);
+            fn_8002DF08(0, 7, 7, 7, 5);
+        }
     }
 }
 
-// 0x80013184: Prism blur color channel offset
-void fn_80013184(float amount)
+}
+
+struct Dead11F2CRodata {
+    double d;
+    float f0, f1, f2, f3;
+};
+extern const Dead11F2CRodata dead_11F2C_rodata = {
+    4503601774854144.0, 0.0f, 1.0f, -0.9999995f, 0.0f
+};
+
+extern "C" {
+
+void fn_80012200(int primType, int count, const vector3* verts, const Color* colors)
 {
-    view* activeView = ENG_GetActiveView();
-    if (activeView) {
-        matrix4 v2w;
-        activeView->GetV2WMatrix(v2w);
+    matrix4 savedProj;
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_80006190(&savedProj);
+        int w, h;
+        ENG_GetResolution__FRiRi(w, h);
+        fn_80005FE8(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        fn_80005538(0, 0, w, h);
+
+        matrix4 ortho;
+        call_ortho(ortho, (float)(h - 1), (float)(w - 1));
+        call_proj(ortho, 1);
+
+        float ident[3][4];
+        call_ident(ident);
+        call_pos(ident, 21);
+        call_nrm(ident, 21);
+        fn_8002F0B8(21);
+    }
+
+    fn_800297F8();
+    fn_80028DE8(9, 1);
+    fn_80029844(7, 9, 1, 4, 0);
+
+    if (colors) {
+        fn_80028DE8(11, 1);
+        fn_80029844(7, 11, 1, 5, 0);
+    } else {
+        Color c = { 255 };
+        c.g = 255;
+        c.b = 255;
+        c.a = 255;
+        fn_8002C25C(4, c);
+    }
+
+    fn_8002C410(4, 0, 0, (colors != 0) ? 1 : 0, 0, 0, 2);
+    fn_8002AC4C(primType, 7, (unsigned short)count);
+
+    if (colors) {
+        if ((lbl_802E7B6C & 3) == 3) {
+            for (int i = 0; i < count; i++) {
+                const vector3* v = &verts[i];
+                const Color* col = &colors[i];
+                float z = ClampMapZ(v->Z);
+                GXPosition3f32(v->X, v->Y, z);
+                GXColor4u8(col->r, col->g, col->b, col->a);
+            }
+        } else {
+            for (int i = 0; i < count; i++) {
+                const vector3* v = &verts[i];
+                const Color* col = &colors[i];
+                GXPosition3f32(v->X, v->Y, v->Z);
+                GXColor4u8(col->r, col->g, col->b, col->a);
+            }
+        }
+    } else {
+        if ((lbl_802E7B6C & 3) == 3) {
+            for (int i = 0; i < count; i++) {
+                const vector3* v = &verts[i];
+                float z = ClampMapZ(v->Z);
+                GXPosition3f32(v->X, v->Y, z);
+            }
+        } else {
+            for (int i = 0; i < count; i++) {
+                const vector3* v = &verts[i];
+                GXPosition3f32(v->X, v->Y, v->Z);
+            }
+        }
+    }
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_8002EE64(&savedProj, 0);
+        fn_8002F0B8(18);
+        fn_80005538(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
     }
 }
 
-// 0x800137F8: Shimmer / water warp fullscreen pass
-void fn_800137F8(void)
+void fn_80012624(int primType, int count, const vector3* verts, const Color* colors, const vector2* uvs, int unused)
 {
-    int w, h;
-    ENG_GetResolution(w, h);
-    int l, t, r, b;
-    ENG_Get2DClipArea(l, t, r, b);
-    fn_80011F2C();
-    fn_80012624(0.0f, 0.0f, 0.0f);
+    matrix4 savedProj;
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_80006190(&savedProj);
+        int w, h;
+        ENG_GetResolution__FRiRi(w, h);
+        fn_80005FE8(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        fn_80005538(0, 0, w, h);
+
+        matrix4 ortho;
+        call_ortho(ortho, (float)(h - 1), (float)(w - 1));
+        call_proj(ortho, 1);
+
+        float ident[3][4];
+        call_ident(ident);
+        call_pos(ident, 21);
+        call_nrm(ident, 21);
+        fn_8002F0B8(21);
+    }
+
+    fn_800297F8();
+    fn_80028DE8(9, 1);
+    fn_80029844(7, 9, 1, 4, 0);
+
+    if (colors) {
+        fn_80028DE8(11, 1);
+        fn_80029844(7, 11, 1, 5, 0);
+    } else {
+        if (lbl_802E7B68.r != 255 || lbl_802E7B68.g != 255 || lbl_802E7B68.b != 255 || lbl_802E7B68.a != 255) {
+            Color c;
+            c.r = lbl_802E7B68.r;
+            c.g = lbl_802E7B68.g;
+            c.b = lbl_802E7B68.b;
+            c.a = lbl_802E7B68.a;
+            fn_8002C25C(4, c);
+        } else {
+            Color c = { 255 };
+            c.g = 255;
+            c.b = 255;
+            c.a = 255;
+            fn_8002C25C(4, c);
+        }
+    }
+
+    if (uvs) {
+        fn_80028DE8(13, 1);
+        fn_80029844(7, 13, 1, 4, 0);
+    }
+
+    fn_8002C410(4, 0, 0, (colors != 0) ? 1 : 0, 0, 0, 2);
+    fn_8002AC4C(primType, 7, (unsigned short)count);
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        for (int i = 0; i < count; i++) {
+            float offX = (float)lbl_802E7B84;
+            float offY = (float)lbl_802E7B88;
+            const vector3* v = &verts[i];
+            const Color* col = &colors[i];
+            const vector2* uv = &uvs[i];
+            float x = v->X + offX;
+            float y = v->Y + offY;
+            float z = ClampMapZ(v->Z);
+            GXPosition3f32(x, y, z);
+            if (colors) {
+                GXColor4u8(col->r, col->g, col->b, col->a);
+            }
+            if (uvs) {
+                GXTexCoord2f32(uv->X, uv->Y);
+            }
+        }
+    } else {
+        for (int i = 0; i < count; i++) {
+            const vector3* v = &verts[i];
+            const Color* col = &colors[i];
+            const vector2* uv = &uvs[i];
+            GXPosition3f32(v->X, v->Y, v->Z);
+            if (colors) {
+                GXColor4u8(col->r, col->g, col->b, col->a);
+            }
+            if (uvs) {
+                GXTexCoord2f32(uv->X, uv->Y);
+            }
+        }
+    }
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_8002EE64(&savedProj, 0);
+        fn_8002F0B8(18);
+        fn_80005538(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+    }
 }
+
+void fn_80012AD8(Color c, float x, float y, float z, float w, float h, float u0, float v0, float u1, float v1)
+{
+    matrix4 savedProj;
+    vector3 pts[4];
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_80006190(&savedProj);
+        int resW, resH;
+        ENG_GetResolution__FRiRi(resW, resH);
+        fn_80005FE8(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        fn_80005538(0, 0, resW, resH);
+
+        matrix4 ortho;
+        call_ortho(ortho, (float)(resH - 1), (float)(resW - 1));
+        call_proj(ortho, 1);
+
+        float ident[3][4];
+        call_ident(ident);
+        call_pos(ident, 21);
+        call_nrm(ident, 21);
+        fn_8002F0B8(21);
+
+        z = ClampMapZ(z);
+
+        pts[0].X = x;     pts[0].Y = y;     pts[0].Z = z;
+        pts[1].X = x + w; pts[1].Y = y;     pts[1].Z = z;
+        pts[2].X = x + w; pts[2].Y = y + h; pts[2].Z = z;
+        pts[3].X = x;     pts[3].Y = y + h; pts[3].Z = z;
+    } else {
+        matrix4 v2w;
+        GetV2WMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), v2w);
+
+        v2w.SetTranslation(vector3(x, y, z));
+
+        float hw = w * 0.5f;
+        float hh = h * 0.5f;
+        float nhw = -w * 0.5f;
+        float nhh = -h * 0.5f;
+
+        SetPt(pts[0], hw, hh, 0.0f);
+        SetPt(pts[1], nhw, hh, 0.0f);
+        SetPt(pts[2], nhw, nhh, 0.0f);
+        SetPt(pts[3], hw, nhh, 0.0f);
+
+        pts[0] = v2w.Transform(pts[0]);
+        pts[1] = v2w.Transform(pts[1]);
+        pts[2] = v2w.Transform(pts[2]);
+        pts[3] = v2w.Transform(pts[3]);
+    }
+
+    fn_8002C410(4, 0, 0, 1, 0, 0, 2);
+    fn_800297F8();
+    fn_80028DE8(9, 1);
+    fn_80028DE8(11, 1);
+    fn_80028DE8(13, 1);
+    fn_80029844(7, 9, 1, 4, 0);
+    fn_80029844(7, 11, 1, 5, 0);
+    fn_80029844(7, 13, 1, 4, 0);
+    fn_8002AC4C(128, 7, 4);
+
+    GXPosition3f32(pts[0].X, pts[0].Y, pts[0].Z);
+    GXColor4u8(c.r, c.g, c.b, c.a);
+    GXTexCoord2f32(u0, v0);
+
+    GXPosition3f32(pts[1].X, pts[1].Y, pts[1].Z);
+    GXColor4u8(c.r, c.g, c.b, c.a);
+    GXTexCoord2f32(u1, v0);
+
+    GXPosition3f32(pts[2].X, pts[2].Y, pts[2].Z);
+    GXColor4u8(c.r, c.g, c.b, c.a);
+    GXTexCoord2f32(u1, v1);
+
+    GXPosition3f32(pts[3].X, pts[3].Y, pts[3].Z);
+    GXColor4u8(c.r, c.g, c.b, c.a);
+    GXTexCoord2f32(u0, v1);
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_8002EE64(&savedProj, 0);
+        fn_8002F0B8(18);
+        fn_80005538(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+    }
+}
+
+void fn_80013184(Color c0, Color c1, Color c2, Color c3, float x, float y, float z, float w, float h)
+{
+    matrix4 savedProj;
+    vector3 pts[4];
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_80006190(&savedProj);
+        int resW, resH;
+        ENG_GetResolution__FRiRi(resW, resH);
+        fn_80005FE8(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        fn_80005538(0, 0, resW, resH);
+
+        matrix4 ortho;
+        call_ortho(ortho, (float)(resH - 1), (float)(resW - 1));
+        call_proj(ortho, 1);
+
+        float ident[3][4];
+        call_ident(ident);
+        call_pos(ident, 21);
+        call_nrm(ident, 21);
+        fn_8002F0B8(21);
+
+        z = ClampMapZ(z);
+
+        pts[0].X = x;     pts[0].Y = y;     pts[0].Z = z;
+        pts[1].X = x + w; pts[1].Y = y;     pts[1].Z = z;
+        pts[2].X = x + w; pts[2].Y = y + h; pts[2].Z = z;
+        pts[3].X = x;     pts[3].Y = y + h; pts[3].Z = z;
+    } else {
+        matrix4 v2w;
+        GetV2WMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), v2w);
+
+        v2w.SetTranslation(vector3(x, y, z));
+
+        float hw = w * 0.5f;
+        float hh = h * 0.5f;
+        float nhw = -w * 0.5f;
+        float nhh = -h * 0.5f;
+
+        SetPt(pts[0], hw, hh, 0.0f);
+        SetPt(pts[1], nhw, hh, 0.0f);
+        SetPt(pts[2], nhw, nhh, 0.0f);
+        SetPt(pts[3], hw, nhh, 0.0f);
+
+        pts[0] = v2w.Transform(pts[0]);
+        pts[1] = v2w.Transform(pts[1]);
+        pts[2] = v2w.Transform(pts[2]);
+        pts[3] = v2w.Transform(pts[3]);
+    }
+
+    fn_8002C410(4, 0, 0, 1, 0, 0, 2);
+    fn_800297F8();
+    fn_80028DE8(9, 1);
+    fn_80028DE8(11, 1);
+    fn_80029844(7, 9, 1, 4, 0);
+    fn_80029844(7, 11, 1, 5, 0);
+    fn_8002AC4C(128, 7, 4);
+
+    GXPosition3f32(pts[0].X, pts[0].Y, pts[0].Z);
+    GXColor4u8(c0.r, c0.g, c0.b, c0.a);
+
+    GXPosition3f32(pts[1].X, pts[1].Y, pts[1].Z);
+    GXColor4u8(c1.r, c1.g, c1.b, c1.a);
+
+    GXPosition3f32(pts[2].X, pts[2].Y, pts[2].Z);
+    GXColor4u8(c3.r, c3.g, c3.b, c3.a);
+
+    GXPosition3f32(pts[3].X, pts[3].Y, pts[3].Z);
+    GXColor4u8(c2.r, c2.g, c2.b, c2.a);
+
+    if ((lbl_802E7B6C & 3) == 3) {
+        fn_8002EE64(&savedProj, 0);
+        fn_8002F0B8(18);
+        fn_80005538(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+    }
+}
+
+struct CColor {
+    unsigned char r, g, b, a;
+    inline CColor() {}
+};
+
+void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, int p5, int p6, int p7, int p8)
+{
+    ENG_SetAlphaBlendEnable__Fi(1);
+
+    unsigned int flags = (p2 ? 0x3333U : 0x5333U) | (p1 ? 0x05530000U : 0x05550000U);
+    fn_80011F2C(flags);
+
+    if (p0) {
+        if (p4) {
+            fn_8002E6E8(1);
+            fn_8002E50C(0, 255, 255, 4);
+            fn_8002DCE4(0, 4);
+        }
+        fn_8002EAD0(1);
+    } else {
+        fn_8002EAD0(0);
+    }
+
+    if (p1) {
+        fn_8002EB50(1, p8 ? 7 : 3, 1);
+    } else {
+        fn_8002EB50(1, p8 ? 7 : 3, 0);
+    }
+
+    if (p2) {
+        if (p3) {
+            fn_8002ED58(1, (unsigned char)(int)(alpha * 255.0f));
+        } else {
+            fn_8002ED58(0, 0);
+        }
+        fn_8002EB10(1);
+    } else {
+        fn_8002ED58(0, 0);
+        fn_8002EB10(0);
+    }
+
+    fn_8002E9CC(1, 1, 0, 3);
+    fn_8000630C();
+
+    static const float s_zero = 0.0f;
+    static const float s_one = 1.0f;
+
+    int w, h;
+    ENG_GetResolution__FRiRi(w, h);
+    int clipL, clipT, clipR, clipB;
+    ENG_Get2DClipArea(clipL, clipT, clipR, clipB);
+
+    float wf = (float)w;
+    float hf = (float)h;
+    float xEnd = wf - s_one;
+    float yEnd = hf - s_one;
+    if (p5) {
+        xEnd = wf * 0.5f;
+        yEnd = hf * 0.5f;
+    }
+
+    float du = (s_one / wf) * 0.5f;
+    float dv = (s_one / hf) * 0.5f;
+
+    vector3 verts[6];
+    vector2 uvs[6];
+    CColor colors[6];
+
+    unsigned char a = (unsigned char)(int)(alpha * 255.0f);
+
+    int k = 0;
+    verts[k].X = s_zero; verts[k].Y = s_zero; verts[k].Z = z;
+    uvs[k].X = du + s_zero; uvs[k].Y = dv + s_zero;
+    colors[k].r = 0; colors[k].g = 0; colors[k].b = 0; colors[k].a = a;
+    k++;
+
+    verts[k].X = xEnd; verts[k].Y = s_zero; verts[k].Z = z;
+    uvs[k].X = s_one - du; uvs[k].Y = dv + s_zero;
+    colors[k].r = 0; colors[k].g = 0; colors[k].b = 0; colors[k].a = a;
+    k++;
+
+    verts[k].X = xEnd; verts[k].Y = yEnd; verts[k].Z = z;
+    uvs[k].X = s_one - du; uvs[k].Y = s_one - dv;
+    colors[k].r = 0; colors[k].g = 0; colors[k].b = 0; colors[k].a = a;
+    k++;
+
+    verts[k].X = s_zero; verts[k].Y = s_zero; verts[k].Z = z;
+    uvs[k].X = du + s_zero; uvs[k].Y = dv + s_zero;
+    colors[k].r = 0; colors[k].g = 0; colors[k].b = 0; colors[k].a = a;
+    k++;
+
+    verts[k].X = xEnd; verts[k].Y = yEnd; verts[k].Z = z;
+    uvs[k].X = s_one - du; uvs[k].Y = s_one - dv;
+    colors[k].r = 0; colors[k].g = 0; colors[k].b = 0; colors[k].a = a;
+    k++;
+
+    verts[k].X = s_zero; verts[k].Y = yEnd; verts[k].Z = z;
+    uvs[k].X = du + s_zero; uvs[k].Y = s_one - dv;
+    colors[k].r = 0; colors[k].g = 0; colors[k].b = 0; colors[k].a = a;
+
+    if (p6 == 1) {
+        k = 0;
+        colors[k].r = 0;   colors[k].g = 255; colors[k].b = 0;   k++;
+        colors[k].r = 0;   colors[k].g = 0;   colors[k].b = 255; k++;
+        colors[k].r = 255; colors[k].g = 0;   colors[k].b = 0;   k++;
+        colors[k].r = 0;   colors[k].g = 255; colors[k].b = 0;   k++;
+        colors[k].r = 0;   colors[k].g = 0;   colors[k].b = 255; k++;
+        colors[k].r = 255; colors[k].g = 0;   colors[k].b = 0;
+    }
+    if (p7 == 1) {
+        k = 0;
+        colors[k].r = 127; colors[k].g = 127; colors[k].b = 127; k++;
+        colors[k].r = 127; colors[k].g = 127; colors[k].b = 127; k++;
+        colors[k].r = 127; colors[k].g = 127; colors[k].b = 127; k++;
+        colors[k].r = 127; colors[k].g = 127; colors[k].b = 127; k++;
+        colors[k].r = 127; colors[k].g = 127; colors[k].b = 127; k++;
+        colors[k].r = 127; colors[k].g = 127; colors[k].b = 127;
+    }
+
+    fn_8000601C(0, 0, w, h);
+    unsigned int savedFlags = lbl_802E7B6C;
+    lbl_802E7B6C = (savedFlags & ~4U) | 3;
+    fn_80012624(144, 6, verts, (const Color*)colors, uvs, 0);
+    lbl_802E7B6C = savedFlags;
+
+    fn_80011F2C(0x05533335U);
+    fn_8000601C(clipL, clipT, clipR, clipB);
+    ENG_SetAlphaBlendEnable__Fi(0);
+    fn_8002EB50(1, 3, 1);
+    fn_8002EAD0(1);
+    fn_8002EB10(1);
+    fn_8002ED58(0, 0);
+    fn_8002E9CC(1, 4, 5, 0);
+}
+
+}
+
+extern const float dead_137F8_rodata = 255.0f;
