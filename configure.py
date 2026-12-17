@@ -449,7 +449,7 @@ config.libs = [
             Object(Matching, "game/player_swim_surface.cpp"),
             Object(Matching, "game/player_water_dampening.cpp"),
             Object(Matching, "game/player_swim_idle.cpp"),
-            Object(NonMatching, "game/player_swim_dive.cpp"),
+            Object(Matching, "game/player_swim_dive.cpp"),
             Object(Matching, "game/player_water_impact.cpp"),
             Object(Matching, "game/player_swim_turn.cpp"),
             Object(Matching, "game/player_swim_stroke.cpp"),
