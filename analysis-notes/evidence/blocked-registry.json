@@ -1081,5 +1081,26 @@
     "total": 279,
     "class": "resolved",
     "notes": "MATCHED in 0a7c92f. See pitch-and-turn-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8016d960",
+    "matched": 258,
+    "total": 258,
+    "class": "resolved",
+    "notes": "MATCHED in bd119de. See climbing-vectors-2026-12-17.md"
+  },
+  {
+    "unit": "fn_801752f4",
+    "matched": 139,
+    "total": 139,
+    "class": "resolved",
+    "notes": "MATCHED in b324d76. See climbing-vectors-2026-12-17.md"
+  },
+  {
+    "unit": "fn_801744cc",
+    "matched": 117,
+    "total": 117,
+    "class": "resolved",
+    "notes": "MATCHED in a03d91b. See climbing-vectors-2026-12-17.md"
   }
 ]
