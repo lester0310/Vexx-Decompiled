@@ -1039,5 +1039,12 @@
     "total": 746,
     "class": "resolved",
     "notes": "MATCHED in 6e4666f. See fn_8018a40c-match-2026-12-17.md"
+  },
+  {
+    "unit": "player_cliff_swing",
+    "matched": 138,
+    "total": 138,
+    "class": "resolved",
+    "notes": "MATCHED in f8a217e. See player-cliff-swing-2026-12-17.md"
   }
 ]

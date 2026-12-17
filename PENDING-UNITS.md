@@ -143,7 +143,6 @@ nearest unfinished function | blocker class from blocked-registry.json.
 - [ ] player_uppercut | 15.5% | 0/1 fn | 564 B | next: `fn_80182058` 15.5% (564 B)
 - [ ] player_cliff_shimmy | 15.0% | 0/1 fn | 668 B | next: `fn_80168B1C` 15.0% (668 B)
 - [ ] fn_8019fbc0 | 14.9% | 0/1 fn | 576 B | next: `fn_8019FBC0` 14.9% (576 B)
-- [ ] player_cliff_swing | 14.3% | 0/1 fn | 552 B | next: `fn_8016A638` 14.3% (552 B)
 - [ ] fn_8016e2c8 | 12.7% | 0/1 fn | 596 B | next: `fn_8016E2C8` 12.7% (596 B)
 - [ ] level_fragments_suite | 12.1% | 4/32 fn | 2.3 KB | next: `fn_800524D4` 96.1% (28 B)
 - [ ] player_water_buoyancy | 11.9% | 0/1 fn | 636 B | next: `fn_80178534` 11.9% (636 B)
