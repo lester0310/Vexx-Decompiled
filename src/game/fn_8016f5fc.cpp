@@ -16,7 +16,7 @@ struct vector3 {
 
 extern "C" {
 extern const float lbl_8027A204; // 0.0174533f
-extern const float lbl_8027A208; // 0.0f
+extern float lbl_8027A208; // 0.0f
 
 void fn_8016A638(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
@@ -30,51 +30,68 @@ void fn_8019863C(void*);
 int fn_801985E4(void*, void*);
 void fn_80198590(void*, float);
 
-void fn_8016F5FC(char* self, float dt) {
-    fn_8016A638(self);
-
-    float f30 = *(float*)(self + 972) * lbl_8027A204 * dt;
-    float f29 = f30;
+static inline void applyTurn(char* self, float turnStep) {
+    float maxTurn = turnStep;
     if (*(float*)(self + 1436) != lbl_8027A208) {
         radian3 rot;
+        volatile int pad[12]; // Preserve the 112-byte frame.
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
         } else {
-            rot = *(radian3*)(self + 264);
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
         }
+        float yaw = rot.y;
         float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
         *(float*)(self + 1436) = diff;
-        if (f29 != lbl_8027A208) {
+        if (maxTurn != lbl_8027A208) {
             float absDiff = (diff < lbl_8027A208) ? -diff : diff;
-            if (absDiff > f29) {
+            if (absDiff > maxTurn) {
                 if (diff < lbl_8027A208) {
-                    f30 = -f29;
+                    turnStep = -maxTurn;
                 }
-                *(float*)(self + 1436) = diff - f30;
-                rot.y += f30;
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
             } else {
-                rot.y += diff;
+                yaw += diff;
                 *(float*)(self + 1436) = lbl_8027A208;
             }
         } else {
-            rot.y += diff;
+            yaw += diff;
         }
+        rot.y = yaw;
         SetRotations__6CActorFRC7radian3(self, rot);
     }
+}
 
+void fn_8016F5FC(char* self, float dt) {
+    fn_8016A638(self);
+
+    float turnStep = *(float*)(self + 972) * lbl_8027A204 * dt;
+    applyTurn(self, turnStep);
     fn_80196B8C(self, dt);
 
-    if (*(float*)(self + 3236) != lbl_8027A208) {
+    float zero = lbl_8027A208;
+    if (*(float*)(self + 3236) != zero) {
         char* phys = *(char**)(self + 276);
+        vector3 delta;
         vector3 fwd;
         ForwardInWorld__6CActorCFv(&fwd, self);
         float speed = *(float*)(self + 3236);
-        *(float*)(phys + 40) += fwd.x * speed;
-        *(float*)(phys + 44) += fwd.y * speed;
-        *(float*)(phys + 48) += fwd.z * speed;
+        vector3* accel = (vector3*)(phys + 40);
+        vector3* d = &delta;
+        delta.x = fwd.x * speed;
+        delta.y = fwd.y * speed;
+        delta.z = fwd.z * speed;
+        accel->x += delta.x;
+        accel->y += d->y;
+        accel->z += d->z;
     }
 
-    if (*(float*)(self + 3236) == lbl_8027A208) {
+    if (*(float*)(self + 3236) == zero) {
         typedef void (*Virt)(void*, int);
         char* vtbl = *(char**)(self + 608);
         short adj = *(short*)(vtbl + 608);
