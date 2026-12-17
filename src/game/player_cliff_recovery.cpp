@@ -1,21 +1,60 @@
-extern "C" void fn_80168B1C(void*, float, float);
-extern "C" void fn_80177EDC(void*);
+struct Vec3 {
+    float x, y, z;
+};
 
-// 0x80168E9C: Ledge slip recovery and hand re-grip calculation
-extern "C" void fn_80168E9C(void* player, float recoveryRate, float elapsed)
-{
-    char* p = static_cast<char*>(player);
-    float slip = *reinterpret_cast<float*>(p + 0x5C4);
-    if (slip > 0.0f)
-    {
-        slip -= recoveryRate * elapsed;
-        if (slip < 0.0f)
-            slip = 0.0f;
-        *reinterpret_cast<float*>(p + 0x5C4) = slip;
+extern "C" {
+int HasAnyModeFlags__6CActorCFi(void*, int);
+void ForwardInWorld__6CActorCFv(Vec3*, void*);
+float x_sqrt__Ff(float);
+int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+    void*, void*, void*, int, Vec3*, Vec3*, float);
+int fn_80197078(void*, Vec3*);
+void AddPhysics__6CActorFv(void*);
+
+void fn_80168E9C(char* self) {
+    int ok = 0;
+    if (HasAnyModeFlags__6CActorCFi(self, 0x40000)) {
+        char hit[104];
+        Vec3 pos;
+        Vec3 dir;
+        pos = *(Vec3*)(self + 72);
+        ForwardInWorld__6CActorCFv(&dir, self);
+        float radius = 0.5f;
+        float length = x_sqrt__Ff(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+        float scale = length > 0.0f ? radius / length : 0.0f;
+        dir.x *= scale;
+        dir.y *= scale;
+        dir.z *= scale;
+        Vec3* p = &pos;
+        Vec3* d = &dir;
+        float zero = 0.0f;
+        if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+                *(void**)(self + 88), hit, self, 3, p, d, zero)) {
+            pos = *(Vec3*)(self + 72);
+            pos.x += dir.x;
+            pos.y += dir.y;
+            pos.z += dir.z;
+            d->y = -1.5f;
+            dir.x = zero;
+            d->z = zero;
+            if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+                    *(void**)(self + 88), hit, self, 3, p, d, zero)) {
+                Vec3 normal = *(Vec3*)(hit + 36);
+                volatile int pad[2];
+                if (!fn_80197078(self, &normal)) goto done;
+            }
+            ok = 1;
+        }
     }
-    else
-    {
-        fn_80177EDC(player);
+done:
+    if (ok) {
+        *(int*)(self + 2380) = 1;
+        if (!*(void**)(self + 276)) AddPhysics__6CActorFv(self);
+        char* physics = *(char**)(self + 276);
+        Vec3* vel = (Vec3*)(physics + 28);
+        vel->z = 0.0f;
+        vel->y = 0.0f;
+        *(float*)(physics + 28) = 0.0f;
     }
-    fn_80168B1C(player, 0.0f, elapsed);
+}
 }

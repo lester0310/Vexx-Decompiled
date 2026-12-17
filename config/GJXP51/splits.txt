@@ -1206,6 +1206,7 @@ game/player_camera_check.cpp:
 
 game/player_cliff_recovery.cpp:
 	.text       start:0x80168E9C end:0x801690A8
+	.rodata     start:0x80279F14 end:0x80279F20
 
 game/player_ledge_grab.cpp:
 	.text       start:0x801690A8 end:0x80169B70
