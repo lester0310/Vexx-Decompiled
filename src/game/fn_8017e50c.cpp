@@ -29,62 +29,72 @@ void SetCollides__6CActorFi(void* self, int collides);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int setting);
 void SetGravityEffect__6CActorf(void* self, float gravity);
 
+static inline void ReadAngles(vector3* out, const char* self) {
+    BuildAngles__15CSchizoRotationFRC10quaternion((radian3*)out, (const quaternion*)(self + 0xF8));
+}
+
 void fn_8017E50C(char* self) {
     radian3 angles;
+    radian3* a = &angles;
     angles.x = lbl_8027A738;
-    angles.y = lbl_8027A738;
-    angles.z = lbl_8027A738;
+    a->y = lbl_8027A738;
+    a->z = lbl_8027A738;
 
     vector3 rotTemp;
     if (*(int*)(self + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion((radian3*)&rotTemp, (const quaternion*)(self + 0xF8));
+        ReadAngles(&rotTemp, self);
     } else {
-        rotTemp = *(vector3*)(self + 0x108);
+        const vector3* rot = (const vector3*)(self + 0x108);
+        int x = *(int*)&rot->x;
+        int y = *(int*)&rot->y;
+        int z = *(int*)&rot->z;
+        *(int*)&rotTemp.x = x;
+        *(int*)&rotTemp.y = y;
+        *(int*)&rotTemp.z = z;
     }
 
     angles.y = rotTemp.y;
-    void* heldActor = *(void**)(self + 0xD30);
-    SetRotations__6CActorFRC7radian3(heldActor, angles);
-
+    char** held = (char**)(self + 0xD30);
+    SetRotations__6CActorFRC7radian3(*held, angles);
+    vector3* temp = &rotTemp;
+    const vector3* pos = (const vector3*)(self + 0x48);
+    char* actor = *held;
     vector3 worldDir;
     WorldDirection__6CActorCFRC7vector3(&worldDir, self, lbl_8031E464);
+    rotTemp.x = pos->x + worldDir.x;
+    rotTemp.y = pos->y + worldDir.y;
+    rotTemp.z = pos->z + worldDir.z;
+    SetPosition__6CActorFRC7vector3(actor, *temp);
 
-    vector3 selfPos = *(vector3*)(self + 0x48);
-    vector3 newPos;
-    newPos.x = selfPos.x + worldDir.x;
-    newPos.y = selfPos.y + worldDir.y;
-    newPos.z = selfPos.z + worldDir.z;
-
-    SetPosition__6CActorFRC7vector3(heldActor, newPos);
-
-    if (*(void**)((char*)heldActor + 0x114) == 0) {
-        AddPhysics__6CActorFv(heldActor);
+    char* target = *held;
+    if (*(void**)(target + 0x114) == 0) {
+        AddPhysics__6CActorFv(target);
     }
+    char* phys = *(char**)(target + 0x114);
+    vector3* vel = (vector3*)(phys + 0x1C);
+    WorldDirection__6CActorCFRC7vector3(temp, self, lbl_8031E470);
+    *vel = *temp;
 
-    char* phys = *(char**)((char*)heldActor + 0x114);
-    vector3 velDir;
-    WorldDirection__6CActorCFRC7vector3(&velDir, self, lbl_8031E470);
+    SetCollides__6CActorFi(*held, 1);
 
-    *(vector3*)(phys + 0x1C) = velDir;
-    SetCollides__6CActorFi(heldActor, 1);
-
-    *(unsigned int*)((char*)heldActor + 0x44) &= ~0x00008000U;
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(heldActor, 0x8000);
-    SetGravityEffect__6CActorf(heldActor, lbl_8027A73C);
+    *(unsigned int*)(*held + 0x44) &= ~0x00002000U;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(*held, 0x8000);
+    SetGravityEffect__6CActorf(*held, lbl_8027A73C);
 
     typedef void (*VFunc)(char*, int, int, void*);
     char* vtable1 = *(char**)(self + 0x260);
     short off1 = *(short*)(vtable1 + 0x68);
     VFunc fn1 = *(VFunc*)(vtable1 + 0x6C);
-    fn1(self + off1, 23, 0, heldActor);
+    fn1(self + off1, 23, 0, *held);
 
-    char* heldVtable = *(char**)((char*)heldActor + 0x260);
+    char* other = *held;
+    char* heldVtable = *(char**)(other + 0x260);
     short off2 = *(short*)(heldVtable + 0x68);
     VFunc fn2 = *(VFunc*)(heldVtable + 0x6C);
-    fn2((char*)heldActor + off2, 24, 0, self);
+    fn2(other + off2, 24, 0, self);
 
-    *(void**)(self + 0xD2C) = 0;
     *(void**)(self + 0xD30) = 0;
-    *(unsigned int*)(self + 0x44) &= ~0x00800000U;
+    *(void**)(self + 0xD2C) = 0;
+    *(unsigned int*)(self + 0x44) &= ~0x01000000U;
 }
 }
