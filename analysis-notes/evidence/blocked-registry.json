@@ -626,11 +626,10 @@
   },
   {
     "unit": "player_swim_dive",
-    "matched": 78,
+    "matched": 87,
     "total": 87,
-    "class": "bool-idiom",
-    "worktree": "main",
-    "notes": "Retail boolean materialization idiom subfic r10, r9, 0; adde r0, r10, r9; cmpwi cr7, r0, 0 at offset 0x44"
+    "class": "resolved",
+    "notes": "MATCHED in 789e644. See turn-and-movement-2026-12-16.md"
   },
   {
     "unit": "fn_80189be4",
@@ -908,5 +907,47 @@
     "total": 106,
     "class": "resolved",
     "notes": "MATCHED in 96100ac. See timers-collision-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8017e50c",
+    "matched": 117,
+    "total": 117,
+    "class": "resolved",
+    "notes": "MATCHED in 2be5896. See turn-and-movement-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8016f5fc",
+    "matched": 155,
+    "total": 155,
+    "class": "resolved",
+    "notes": "MATCHED in f219de2. See turn-and-movement-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8017a108",
+    "matched": 121,
+    "total": 121,
+    "class": "resolved",
+    "notes": "MATCHED in 641db30. See turn-and-movement-2026-12-16.md"
+  },
+  {
+    "unit": "player_glide_turning",
+    "matched": 114,
+    "total": 114,
+    "class": "resolved",
+    "notes": "MATCHED in e4ac879. See turn-and-movement-2026-12-16.md"
+  },
+  {
+    "unit": "player_cliff_reach",
+    "matched": 106,
+    "total": 106,
+    "class": "resolved",
+    "notes": "MATCHED in 30a0db0. See turn-and-movement-2026-12-16.md"
+  },
+  {
+    "unit": "player_death_sequence",
+    "matched": 89,
+    "total": 89,
+    "class": "resolved",
+    "notes": "MATCHED in e9cf1f3. See turn-and-movement-2026-12-16.md"
   }
 ]
