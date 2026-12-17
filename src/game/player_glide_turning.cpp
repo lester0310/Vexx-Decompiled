@@ -1,40 +1,85 @@
-extern "C" void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
-extern "C" float x_ModAngle2__Ff(float);
-extern "C" void SetRotations__6CActorFRC7radian3(void*, const float*);
-extern "C" void fn_80178900(void*, float, float, float);
+struct radian3 {
+    float x, y, z;
+};
 
-static void rotation(char* p, float* angles)
-{
-    if (*reinterpret_cast<int*>(p + 0xF4) != 0)
-        BuildAngles__15CSchizoRotationFRC10quaternion(angles, p + 0xF8);
-    else
-    {
-        const float* source = reinterpret_cast<const float*>(p + 0x108);
-        angles[0] = source[0]; angles[1] = source[1]; angles[2] = source[2];
+struct quaternion {
+    float x, y, z, w;
+};
+
+extern "C" {
+extern float lbl_8027A014;
+extern const float lbl_8027A018;
+extern const float lbl_8027A01C;
+extern const float lbl_8027A020;
+extern const float lbl_8027A024;
+extern const float lbl_8027A028;
+
+void fn_80178900(void*, float, float, float);
+void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
+float x_ModAngle2__Ff(float);
+void SetRotations__6CActorFRC7radian3(void*, const radian3&);
+static inline void applyTurn(char* self, float pending, float turnStep) {
+    float maxTurn = turnStep;
+    if (pending != turnStep) {
+        radian3 rot;
+        volatile int pad[6];
+        if (*(int*)(self + 244) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+        } else {
+            const int* src = (const int*)(self + 264);
+            *(int*)&rot.x = *(int*)(self + 264);
+            *(int*)&rot.y = src[1];
+            *(int*)&rot.z = src[2];
+        }
+        float yaw = rot.y;
+        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
+        *(float*)(self + 1436) = diff;
+        if (maxTurn != lbl_8027A014) {
+            float absDiff = (diff < lbl_8027A014) ? -diff : diff;
+            if (absDiff > maxTurn) {
+                if (diff < lbl_8027A014) {
+                    turnStep = -maxTurn;
+                }
+                absDiff = diff - turnStep;
+                *(float*)(self + 1436) = absDiff;
+                yaw += turnStep;
+            } else {
+                yaw += diff;
+                *(float*)(self + 1436) = lbl_8027A014;
+            }
+        } else {
+            yaw += diff;
+        }
+        rot.y = yaw;
+        SetRotations__6CActorFRC7radian3(self, rot);
     }
 }
 
-extern "C" void fn_8016ADB8(void* player, float elapsed)
-{
-    char* p = static_cast<char*>(player);
-    float input = *reinterpret_cast<float*>(p + 0x5A4);
-    float delta = 0.0f;
-    if (input != 0.0f)
-        delta = *reinterpret_cast<float*>(p + 0x4C0) * 0.01745329238474369f * -input * elapsed;
-    *reinterpret_cast<float*>(p + 0x59C) = delta;
-    float angles[3];
-    if (delta != 0.0f)
-    {
-        rotation(p, angles);
-        delta = x_ModAngle2__Ff(delta);
-        *reinterpret_cast<float*>(p + 0x59C) = delta;
-        angles[1] += delta;
-        SetRotations__6CActorFRC7radian3(player, angles);
+void fn_8016ADB8(char* self, float elapsed) {
+    float input = *(float*)(self + 1444);
+    float delta = *(volatile float*)&lbl_8027A014;
+    float speed = *(volatile float*)(self + 1216);
+    if (input != delta) {
+        delta = speed * lbl_8027A018 * -input * elapsed;
     }
-    rotation(p, angles);
-    float pitchDegrees = x_ModAngle2__Ff(angles[0]) * 57.2957763671875f;
-    float value = 50.0f;
-    if (pitchDegrees > 0.0f)
-        value *= 1.0f - pitchDegrees / *reinterpret_cast<float*>(p + 0x4B0);
-    fn_80178900(player, value, 0.05f, elapsed);
+    *(float*)(self + 1436) = delta;
+    float pending = *(volatile float*)(self + 1436);
+    applyTurn(self, pending, *(volatile float*)&lbl_8027A014);
+
+    float value = lbl_8027A01C;
+    radian3 rot;
+    if (*(int*)(self + 244) != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+    } else {
+        const int* src = (const int*)(self + 264);
+        *(int*)&rot.x = *(int*)(self + 264);
+        *(int*)&rot.y = src[1];
+        *(int*)&rot.z = src[2];
+    }
+    float pitch = x_ModAngle2__Ff(rot.x) * lbl_8027A020;
+    if (pitch > lbl_8027A014) {
+        value *= lbl_8027A024 - pitch / *(float*)(self + 1200);
+    }
+    fn_80178900(self, value, lbl_8027A028, elapsed);
+}
 }

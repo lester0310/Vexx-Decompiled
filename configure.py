@@ -406,7 +406,7 @@ config.libs = [
             Object(Matching, "game/player_suit_fx.cpp"),
             Object(Matching, "game/player_jump_transitions.cpp"),
             Object(Matching, "game/player_glide_landing.cpp"),
-            Object(NonMatching, "game/player_glide_turning.cpp"),
+            Object(Matching, "game/player_glide_turning.cpp"),
             Object(NonMatching, "game/player_glide_velocity.cpp"),
             Object(NonMatching, "game/player_glide_movement.cpp"),
                                     Object(Matching, "game/hud_glyph_render.cpp"),
