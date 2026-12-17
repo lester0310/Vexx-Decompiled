@@ -1102,5 +1102,12 @@
     "total": 117,
     "class": "resolved",
     "notes": "MATCHED in a03d91b. See climbing-vectors-2026-12-17.md"
+  },
+  {
+    "unit": "fn_801ad754",
+    "matched": 219,
+    "total": 219,
+    "class": "resolved",
+    "notes": "MATCHED in ab564d7. See direction-copy-2026-12-17.md"
   }
 ]

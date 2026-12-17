@@ -88,7 +88,6 @@ nearest unfinished function | blocker class from blocked-registry.json.
 - [ ] fn_8019c594 | 66.1% | 0/1 fn | 480 B | next: `fn_8019C594` 66.1% (480 B)
 - [ ] fn_801892ec | 65.9% | 0/1 fn | 732 B | next: `fn_801892EC` 65.9% (732 B)
 - [ ] fn_8019f818 | 65.8% | 0/1 fn | 584 B | next: `fn_8019F818` 65.8% (584 B)
-- [ ] fn_801ad754 | 63.8% | 0/1 fn | 876 B | next: `fn_801AD754` 63.8% (876 B)
 - [ ] fn_801746a0 | 63.7% | 0/1 fn | 640 B | next: `fn_801746A0` 63.7% (640 B)
 - [ ] fn_8017416c | 63.5% | 0/1 fn | 864 B | next: `fn_8017416C` 63.5% (864 B)
 - [ ] fn_80179ca8 | 62.1% | 0/1 fn | 1.1 KB | next: `fn_80179CA8` 62.1% (1.1 KB)

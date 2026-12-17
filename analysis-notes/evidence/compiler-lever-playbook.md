@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Vector snapshot uses r11 instead of r6 for X | Register allocation around a redundant copy | Copy all three components back after the dot product, even when the optimized code stores only Y and Z | [Direction copy](direction-copy-2026-12-17.md) |
 | Repeated mode tests lose guarded loads or use the wrong pointer copy | Common subexpression elimination and temporary lifetime | Inline one guarded read per comparison. For a middle run of copied pointers, reuse the temporary for the later virtual table | [Guarded reads](guarded-mode-reads-2026-12-17.md) |
 | Vector copy loads a constant into r7 too early | Pointer lifetime during inlining | Pass the stack vector by pointer to a single inline copy and normalization helper | [Cliff swing](player-cliff-swing-2026-12-17.md) |
 | Timer arithmetic swaps f10 and f11 | Register priority across disjoint lifetimes | Share the earlier absolute-angle temporary with the scale and wrap only the negation in a single-pass loop | [fn_8018a40c](fn_8018a40c-match-2026-12-17.md) |
