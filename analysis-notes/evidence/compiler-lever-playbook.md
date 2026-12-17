@@ -167,6 +167,8 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Retail `cmplw cap,last` + `bgt` for a capacity test; ours `cmplw last,cap` + `blt` | Operand order of a `>=` compare on two struct members | Write the test with the operands swapped, `if (self->capacity <= self->last)`. Same semantics, and the compare and branch sense match retail. `push_back` (`fn_0x8023EDD8`) goes 28/30 → 30/30 in `engine_actor_list_clear_bridge` | [engine actor-list near-match](engine-actor-list-clear-near-match-2026-12-12.md) |
 | Retail reloads a member (`lwz r0,8(r3)`) after computing a count from it; ours reuses the first load | CSE kept the first load: the original had an intervening store loop (e.g. `x_std` tail-move) that later folded away | Recreate the library routine. `vector::clear` as `erase(first, last)` with its `for (moves = tail - count; moves; --moves) *dst++ = *src++;` loop. `fn_8023EDA0` 52/56 B → 14/14, no volatile | [engine actor-list near-match](engine-actor-list-clear-near-match-2026-12-12.md) |
 | Inlined ctor stores are correct but a `lbz`/`addi` base register pair is swapped (r10/r11) | Pseudo creation order of a hand-written body differs from a real member-init ctor | Rebuild the class layout (`x_std::list`: `root { allocator_4; links }`), write `: root(root.allocator_4)` with a by-value `RootStorage(A)` ctor, and call it from the `extern "C"` wrapper with an inline placement `new`. `fn_0x8023EB5C` 9/14 → 14/14 | [engine actor-list near-match](engine-actor-list-clear-near-match-2026-12-12.md) |
+| Retail keeps `fmuls c = m*y` and folds the *other* product into `fmadds` (`a*x + c`); ours folds `c` instead (`fmadds(m, y, a*x)` plus a stray `fmuls a*x`) | `combine.c` tries an insn's LOG_LINKS **earliest setter first** (flow.c builds them during a backward scan). If `c`'s insn precedes the `a*x` insn in RTL, `c` is folded | Emit `a*x` before `c`: write the natural `a*x + m*y` or compute `a0 = a*x` before `c`. Or set an input of `c` between the two (reusing a variable merges the two pseudos into one hard register). cse removes no-op reloads and copies (`y = p->Y`, `y = shear`, `b0 = c0`), so they do not block. Read the `insn_list` on the add in `x.i.flow` (`-df`). `fn_8018f2d0` (open) | [easiest-unit search](easiest-unit-search-2026-12-17.md) |
+| Same instruction order as retail, but two or three FPR (or GPR) pairs are swapped in a **single-block** function; `x.i.greg` says `0 regs to allocate` | `local-alloc.c` `block_alloc`: qtys ranked by `floor_log2(refs)*refs*size/(death-birth)` with insn numbers from the **post-sched1** order, then first fit in `REG_ALLOC_ORDER`. Near-ties flip when one insn is added inside one qty's range | Simulate the allocator (`analysis-notes/work/fn_8018afb4-2026-12-17/sim.py`), then use `whatif.py` to find where one extra insn gives retail's map. Add a copy that vanishes after allocation, e.g. forward an unused parameter that is already in the right argument register (`callee(d, &m, b, e)` with `e` in r6). `fn_8018afb4`/`fn_8018c828` 98 → 125/125 | [§2.8](#28-forward-an-unused-argument-to-add-a-vanishing-sched1-insn), [fn_8018afb4 match](fn_8018afb4-match-2026-12-17.md) |
 
 ---
 
@@ -462,6 +464,46 @@ assigned from a local temporary (`fn_80198f9c`):
 The `+= f` that follows the copy is the signal: if the compiled code folds the
 displacement (`268(r31)`) while retail forms `264` + `4`, this lever applies.
 See [fn_80198f9c](fn-80198f9c-int-copy-volatile-pad-2026-11-19.md).
+
+### 2.8 Forward an unused argument to add a vanishing sched1 insn
+
+In a function with one basic block, global-alloc has nothing to do
+(`;; 0 regs to allocate` in `x.i.greg`). `local-alloc.c` assigns every
+register. It ranks quantities by
+`floor_log2(refs) * refs * size / (death - birth) * 10000` (int; ties go to
+the lower qty number). Birth and death are `2 * insn_number`, counted over
+non-note insns in the **post-sched1** order. Each quantity then takes the
+first free register in `REG_ALLOC_ORDER` (f0, f13..f1, f31..f14), first over
+a range widened by one insn on each side. Copies tie the two pseudos into one
+quantity (`combine_regs`).
+
+So when retail and ours differ only by swapped FPR pairs, the pairs are
+usually near-ties. One extra insn inside one quantity's range can flip several
+pairs at once. `fn_8018afb4` had three such pairs (2545 vs 2564, 2978 vs
+2941, 2500 vs 2500). Inserting one insn anywhere in sched1 positions 24–28
+gave the exact retail map.
+
+The insn has to disappear after allocation, so it must be a copy whose two
+sides get the same hard register. In sched1, low-priority integer copies (call
+argument moves, parameter copies) fill free integer-unit slots in order. One
+more such copy lands in the next free slot. Passing the caller's unused fourth
+parameter on to the callee does this: `e` already lives in r6, so
+`p = r6` and `r6 = p` both become no-ops, and final code is unchanged.
+
+Workflow:
+
+1. Dump with `analysis-notes/work/fn_8018afb4-2026-12-17/cc1plus-dump.sh <src> <dir> [-mps-float] -dl -dg` and run
+   `analysis-notes/work/fn_8018afb4-2026-12-17/sim.py <dir>`. Every row
+   should read `sim == act` for the registers in question. If not, the model
+   is missing a tie or suggestion.
+2. Run `whatif.py` (edit its `SW` retail map) to list single insertions or moves
+   that reproduce retail.
+3. Read the sched1 trace (`-dS -fsched-verbose=4`) to see which slot an extra
+   copy would take, and pick a source construct that adds exactly that copy.
+
+CSE removes ordinary local copies (`void* t = b;`) and inline-wrapper
+parameters before sched1, so they do not work. Only copies to or from hard
+registers survive.
 
 ---
 

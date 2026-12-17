@@ -1109,5 +1109,26 @@
     "total": 219,
     "class": "resolved",
     "notes": "MATCHED in ab564d7. See direction-copy-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8018f2d0",
+    "matched": 159,
+    "total": 165,
+    "class": "combine-order/fpr-allocation",
+    "notes": "Shear block: M[1][0] f9 vs f10 and M[1][2]/M[1][3] load order. The b0=M[1][2] reuse blocks combine folding c0 but merges M10/M12 into one pseudo. Families tried up to 153 (natural), 146 (asm diagnostic). See easiest-unit-search-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8018afb4",
+    "matched": 125,
+    "total": 125,
+    "class": "resolved",
+    "notes": "MATCHED in 45d35bf. See fn_8018afb4-match-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8018c828",
+    "matched": 125,
+    "total": 125,
+    "class": "resolved",
+    "notes": "MATCHED in 45d35bf. See fn_8018afb4-match-2026-12-17.md"
   }
 ]
