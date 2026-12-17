@@ -112,6 +112,89 @@ def build_spans(report):
     return result
 
 
+PENDING_FILE = ROOT / "PENDING-UNITS.md"
+BLOCKED_FILE = ROOT / "analysis-notes/evidence/blocked-registry.json"
+PENDING_MARKS = {" ": "Pending", "~": "In progress", "!": "Blocked", "x": "Ready to promote"}
+
+
+def read_pending_marks():
+    """Status markers kept by hand in PENDING-UNITS.md ([~] [!] [x])."""
+    marks = {}
+    if PENDING_FILE.is_file():
+        for line in PENDING_FILE.read_text(encoding="utf-8").splitlines():
+            match = re.match(r"^- \[(.)\] (\S+) ", line)
+            if match:
+                marks[match[2]] = match[1]
+    return marks
+
+
+def read_blocked():
+    blocked = {}
+    if BLOCKED_FILE.is_file():
+        for entry in json.loads(BLOCKED_FILE.read_text(encoding="utf-8")):
+            if entry.get("class") and entry["class"] != "resolved":
+                blocked[entry["unit"]] = {"class": entry["class"], "notes": entry.get("notes", "")}
+    return blocked
+
+
+def locally_edited_sources():
+    """Source files with uncommitted changes (work in progress)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--", "src/game"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    return {line[3:].strip() for line in out.splitlines() if len(line) > 3}
+
+
+def build_pending(units, statuses):
+    starts = {name: start for name, start, _ in read_splits()}
+    marks = read_pending_marks()
+    blocked = read_blocked()
+    edited = locally_edited_sources()
+    cache = {}
+    rows = []
+    for unit in units:
+        meta, measures = unit.get("metadata", {}), unit.get("measures", {})
+        source = meta.get("source_path", "")
+        if statuses.get(source.removeprefix("src/"), "NonMatching") == "Matching":
+            continue
+        name = unit.get("name", "").removeprefix("main/game/")
+        size = integer(measures, "total_code")
+        matched = integer(measures, "matched_code")
+        fuzzy = float(measures["fuzzy_match_percent"]) if measures.get("fuzzy_match_percent") is not None else None
+        functions = [f for f in unit.get("functions", []) if int(f.get("size", 0)) > 0]
+        open_functions = [f for f in functions if float(f.get("fuzzy_match_percent", 0.0)) < 100.0]
+        open_functions.sort(key=lambda f: (-float(f.get("fuzzy_match_percent", 0.0)), int(f["size"])))
+        nearest = None
+        if open_functions:
+            f = open_functions[0]
+            nearest = {"name": f["name"], "fuzzy": round(float(f.get("fuzzy_match_percent", 0.0)), 2),
+                       "size": int(f["size"])}
+        state = PENDING_MARKS.get(marks.get(name, " "), "Pending")
+        block = blocked.get(name)
+        if block and state == "Pending":
+            state = "Blocked"
+        if not open_functions and fuzzy is not None and fuzzy >= 100.0 and state == "Pending":
+            state = "Ready to promote"
+        address = starts.get("game/" + name)
+        span = next((n for n, lo, hi, _ in SPANS if address is not None and lo <= address < hi), None)
+        rows.append({
+            "name": name, "source": source, "state": state,
+            "address": "0x{:08X}".format(address) if address is not None else "",
+            "span": span, "size": size, "matched": matched,
+            "functions": len(functions), "matched_functions": integer(measures, "matched_functions"),
+            "fuzzy": round(fuzzy, 2) if fuzzy is not None else None,
+            "nearest": nearest,
+            "blocker": block["class"] if block else "",
+            "blocker_notes": block["notes"][:400] if block else "",
+            "stub": bool(source_has_placeholder(source, cache)),
+            "edited": source in edited,
+        })
+    return rows
+
+
 def dol_status():
     if not DOL.is_file() or not SHA_FILE.is_file():
         return "Unavailable at generation time"
@@ -122,6 +205,98 @@ def dol_status():
 
 def timestamp(path):
     return datetime.datetime.fromtimestamp(path.stat().st_mtime, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def pending_section(pending):
+    total = len(pending)
+    remaining = sum(p["size"] - p["matched"] for p in pending)
+    near = sum(1 for p in pending if p["fuzzy"] is not None and p["fuzzy"] >= 90)
+    blocked = sum(1 for p in pending if p["state"] == "Blocked")
+    active = sum(1 for p in pending if p["state"] == "In progress" or p["edited"])
+    ready = sum(1 for p in pending if p["state"] == "Ready to promote")
+    stubs = sum(1 for p in pending if p["stub"])
+    cards = [
+        ("Pending units", "{:,}".format(total), "Configured NonMatching game units"),
+        ("Unmatched code", "{:.2f} MB".format(remaining / 1048576), "{:,} reported code bytes not yet matched".format(remaining)),
+        ("Within reach", "{:,}".format(near), "Fuzzy similarity of 90% or higher"),
+        ("In progress", "{:,}".format(active), "Marked [~] or with uncommitted source edits"),
+        ("Blocked", "{:,}".format(blocked), "Marked [!] or listed in the blocked registry"),
+        ("Ready to promote", "{:,}".format(ready), "100% similarity, still NonMatching"),
+    ]
+    card_html = "".join('<div class="card"><span class="card-label">{}</span><strong class="metric">{}</strong>'
+                        '<span class="card-note">{}</span></div>'.format(esc(a), esc(b), esc(c)) for a, b, c in cards)
+    span_options = "".join('<option value="{0}">Span {0:02d}: {1}</option>'.format(n, esc(t)) for n, _, _, t in SPANS)
+    return ('<section id="pending"><div class="section-heading"><h2>Pending units</h2>'
+            '<span class="eyebrow">{total:,} NonMatching units · {stubs:,} placeholder stubs</span></div>'
+            '<p class="section-copy">Every game unit not yet configured Matching, from the last ObjDiff report. '
+            'Status comes from the markers in PENDING-UNITS.md and the blocked registry; '
+            '“edited” means the source has uncommitted changes. The nearest function is the unfinished function '
+            'with the highest similarity. Similarity is a ranking aid, not proof of a match.</p>'
+            '<div class="cards pending-cards">{cards}</div>'
+            '<div class="panel" style="margin-top:1rem"><div class="filters">'
+            '<label>Search <input id="p-search" type="search" placeholder="Unit, function or blocker"></label>'
+            '<label>Status <select id="p-state"><option value="">All</option><option>Pending</option>'
+            '<option>In progress</option><option>Blocked</option><option>Ready to promote</option></select></label>'
+            '<label>Similarity <select id="p-band"><option value="">All</option><option value="95">95% and up</option>'
+            '<option value="90">90–94.99%</option><option value="80">80–89.99%</option><option value="50">50–79.99%</option>'
+            '<option value="0">Below 50%</option></select></label>'
+            '<label>Span <select id="p-span"><option value="">All</option>{spans}</select></label>'
+            '<label>Sort <select id="p-sort"><option value="fuzzy">Nearest match</option>'
+            '<option value="nearest">Nearest function</option><option value="small">Smallest code</option>'
+            '<option value="size">Largest code</option><option value="remaining">Most unmatched bytes</option>'
+            '<option value="functions">Most functions</option><option value="address">Address</option></select></label>'
+            '<label class="check"><input id="p-stubs" type="checkbox"> Hide placeholder stubs</label></div>'
+            '<p id="p-count" role="status"></p><div class="table-wrap"><table class="pending-table"><thead><tr>'
+            '<th>Unit</th><th>Status</th><th>Address</th><th class="num">Code</th><th class="num">Functions</th>'
+            '<th>Similarity</th><th class="num">Unmatched</th><th>Nearest unfinished function</th><th>Blocker</th>'
+            '</tr></thead><tbody id="p-rows"></tbody></table></div>'
+            '<div class="pager"><button type="button" id="p-prev">Previous</button><span id="p-page" aria-live="polite"></span>'
+            '<button type="button" id="p-next">Next</button></div></div></section>'
+            '<style>.nav a:first-child[aria-selected="false"]:not(:hover){{background:none;color:var(--muted)}}.pending-cards{{margin-top:1rem}}.filters .check{{flex-direction:row;align-items:center;gap:.5rem;min-height:44px}}'
+            '.filters .check input{{min-height:auto;width:1.1rem;height:1.1rem}}.pending-table thead{{position:static}}.pending-table td,.pending-table th{{white-space:nowrap}}.pending-table td:nth-child(n+8){{white-space:normal;min-width:10rem}}.pending-table td:first-child{{white-space:normal;overflow-wrap:anywhere;min-width:12rem}}.pending-table td:nth-child(8) code{{display:block}}'
+            '.pending-table .num{{text-align:right;font-variant-numeric:tabular-nums}}.pending-table td.wrap{{white-space:normal;min-width:14rem}}'
+            '.state{{display:inline-block;padding:.15rem .55rem;border-radius:99px;font-size:.72rem;font-weight:700}}'
+            '.state-pending{{background:var(--bar);color:var(--muted)}}.state-in-progress{{background:#e6effd;color:#2f5f9e}}'
+            '.state-blocked{{background:#fbe6e6;color:#a23b3b}}.state-ready-to-promote{{background:#e2f3ea;color:#25734f}}'
+            ':root[data-theme="dark"] .state-in-progress{{background:#26374f;color:#a9c7ff}}:root[data-theme="dark"] .state-blocked{{background:#4a2627;color:#f2b3b3}}'
+            ':root[data-theme="dark"] .state-ready-to-promote{{background:#1f3d30;color:#9fdcbc}}'
+            '.tag{{display:inline-block;margin-left:.35rem;padding:.05rem .4rem;border-radius:.35rem;font-size:.66rem;font-weight:700;background:var(--accent-soft);color:var(--accent)}}'
+            '.sim{{display:flex;align-items:center;gap:.5rem}}.sim .bar{{width:3.5rem;margin:0;height:.4rem;--span-color:var(--accent)}}'
+            '.sim b{{font-variant-numeric:tabular-nums;font-weight:650;min-width:3.6rem}}.fn small{{color:var(--muted)}}</style>'
+            ).format(total=total, stubs=stubs, cards=card_html, spans=span_options)
+
+
+PENDING_SCRIPT = r"""
+(function(){
+const data=window.DASHBOARD_PENDING||[];const $=id=>document.getElementById(id);
+const body=$('p-rows'),search=$('p-search'),state=$('p-state'),band=$('p-band'),span=$('p-span'),sort=$('p-sort'),stubs=$('p-stubs'),count=$('p-count'),prev=$('p-prev'),next=$('p-next'),label=$('p-page');
+const kb=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':n>=1024?(n/1024).toFixed(1)+' KB':n+' B';
+function cell(tr,content,cls){const td=document.createElement('td');if(cls)td.className=cls;if(content instanceof Node)td.appendChild(content);else td.textContent=content;tr.appendChild(td);return td}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const rows=data.map(u=>{const tr=document.createElement('tr');
+ const name=el('span');if(u.source){const a=el('a',null,u.name);a.href='../'+u.source;name.appendChild(a)}else name.textContent=u.name;
+ if(u.edited)name.appendChild(el('span','tag','edited'));if(u.stub)name.appendChild(el('span','tag','stub'));cell(tr,name);
+ cell(tr,el('span','state state-'+u.state.toLowerCase().replace(/ /g,'-'),u.state));
+ cell(tr,u.address?el('code',null,u.address):'—').title=u.span?'Memory span '+u.span:'';
+ cell(tr,kb(u.size),'num').title=u.size.toLocaleString()+' bytes';
+ cell(tr,u.matched_functions+' / '+u.functions,'num');
+ const sim=el('div','sim');sim.appendChild(el('b',null,u.fuzzy==null?'—':u.fuzzy.toFixed(1)+'%'));const bar=el('div','bar');const fill=el('span');fill.style.width=(u.fuzzy||0)+'%';bar.appendChild(fill);sim.appendChild(bar);cell(tr,sim);
+ cell(tr,kb(Math.max(0,u.size-u.matched)),'num');
+ if(u.nearest){const fn=el('span','fn');fn.appendChild(el('code',null,u.nearest.name));fn.appendChild(el('small',null,' '+u.nearest.fuzzy.toFixed(1)+'% · '+kb(u.nearest.size)));cell(tr,fn)}else cell(tr,'—');
+ const b=cell(tr,u.blocker||'—');if(u.blocker_notes)b.title=u.blocker_notes;
+ tr._u=u;tr._search=(u.name+' '+u.source+' '+(u.nearest?u.nearest.name:'')+' '+u.blocker).toLowerCase();return tr});
+const inBand=(f,v)=>{if(v==='')return true;if(f==null)return false;const lo=Number(v),hi={95:101,90:95,80:90,50:80,0:50}[v];return f>=lo&&f<hi};
+const sorters={fuzzy:(a,b)=>(b.fuzzy??-1)-(a.fuzzy??-1)||a.size-b.size,nearest:(a,b)=>((b.nearest?b.nearest.fuzzy:-1)-(a.nearest?a.nearest.fuzzy:-1))||a.size-b.size,
+ small:(a,b)=>a.size-b.size,size:(a,b)=>b.size-a.size,remaining:(a,b)=>(b.size-b.matched)-(a.size-a.matched),functions:(a,b)=>b.functions-a.functions||b.size-a.size,address:(a,b)=>a.address.localeCompare(b.address)};
+let page=0;const pageSize=25;
+function update(){const q=search.value.toLowerCase();const f=rows.filter(r=>{const u=r._u;return r._search.includes(q)&&(!state.value||u.state===state.value)&&inBand(u.fuzzy,band.value)&&(!span.value||String(u.span)===span.value)&&!(stubs.checked&&u.stub)});
+ f.sort((a,b)=>sorters[sort.value](a._u,b._u));const pages=Math.max(1,Math.ceil(f.length/pageSize));page=Math.min(page,pages-1);
+ body.replaceChildren(...f.slice(page*pageSize,(page+1)*pageSize));const bytes=f.reduce((s,r)=>s+Math.max(0,r._u.size-r._u.matched),0);
+ count.textContent=f.length.toLocaleString()+' of '+rows.length.toLocaleString()+' pending units · '+kb(bytes)+' unmatched';label.textContent='Page '+(page+1)+' of '+pages;prev.disabled=page===0;next.disabled=page>=pages-1}
+const reset=()=>{page=0;update()};[search].forEach(e=>e.addEventListener('input',reset));[state,band,span,sort,stubs].forEach(e=>e.addEventListener('change',reset));
+prev.addEventListener('click',()=>{page--;update()});next.addEventListener('click',()=>{page++;update()});update();
+})();
+"""
 
 
 def main():
@@ -213,7 +388,7 @@ section{{margin:2.4rem 0}}h2{{font-size:1.35rem;font-weight:650;letter-spacing:-
 @media(max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:600px){{.cards{{grid-template-columns:1fr}}.topbar{{align-items:flex-start}}h1{{font-size:1.45rem}}.nav a{{padding:.5rem .75rem}}.filters{{display:grid;grid-template-columns:1fr}}input[type=search]{{min-width:0}}.status-legend{{display:grid;grid-template-columns:1fr 1fr}}}}
 .phase-roadmap{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1.35rem 0 1.6rem}}.phase-card{{position:relative;padding:1rem 1rem 1rem 1.15rem;background:var(--surface);border:1px solid var(--border);border-radius:.9rem;box-shadow:var(--shadow)}}.phase-card:before{{content:"";position:absolute;left:0;top:.8rem;bottom:.8rem;width:3px;background:var(--border);border-radius:0 4px 4px 0}}.phase-card.done:before{{background:#43856f}}.phase-card.current{{background:var(--accent-soft);border:2px solid var(--accent);padding:.94rem 1.05rem}}.phase-card.current:before{{background:var(--accent)}}.phase-step{{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.45rem}}.phase-index{{font-size:.68rem;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}}.phase-state{{font-size:.65rem;font-weight:750;border-radius:99px;padding:.2rem .5rem;background:var(--bg);color:var(--muted);white-space:nowrap}}.phase-card.done .phase-state{{color:#26745e;background:#e4f3ec}}.phase-card.current .phase-state{{color:var(--accent);background:var(--surface)}}.phase-card h3{{font-size:.92rem;margin:.1rem 0 .35rem;line-height:1.3}}.phase-card p{{font-size:.76rem;color:var(--muted);line-height:1.45;margin:0}}@media(max-width:900px){{.phase-roadmap{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:600px){{.phase-roadmap{{grid-template-columns:1fr;gap:.6rem}}}}
 </style></head><body><div class="shell"><header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">V</div><div><h1>Vexx decompilation</h1><p class="subtitle"><span class="eyebrow">Retail build · GJXP51</span></p></div></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark theme</button></header>
-<nav class="nav" role="tablist" aria-label="Dashboard sections"><a id="tab-overview" role="tab" aria-controls="overview" aria-selected="true" href="#overview">Overview</a><a id="tab-spans" role="tab" aria-controls="spans" aria-selected="false" tabindex="-1" href="#spans">Memory spans</a><a id="tab-source-units" role="tab" aria-controls="source-units" aria-selected="false" tabindex="-1" href="#source-units">Game units</a><a id="tab-evidence" role="tab" aria-controls="evidence" aria-selected="false" tabindex="-1" href="#evidence">Evidence</a></nav>
+<nav class="nav" role="tablist" aria-label="Dashboard sections"><a id="tab-overview" role="tab" aria-controls="overview" aria-selected="true" href="#overview">Overview</a><a id="tab-spans" role="tab" aria-controls="spans" aria-selected="false" tabindex="-1" href="#spans">Memory spans</a><a id="tab-source-units" role="tab" aria-controls="source-units" aria-selected="false" tabindex="-1" href="#source-units">Game units</a><a id="tab-pending" role="tab" aria-controls="pending" aria-selected="false" tabindex="-1" href="#pending">Pending units</a><a id="tab-evidence" role="tab" aria-controls="evidence" aria-selected="false" tabindex="-1" href="#evidence">Evidence</a></nav>
 <main><section id="overview">
 <div class="phase-roadmap" aria-label="Project phases">
 <article class="phase-card done"><div class="phase-step"><span class="phase-index">Phase 1</span><span class="phase-state">Established</span></div><h3>Foundation &amp; coverage</h3><p>Target build, split map, and retail fallback are in place for GJXP51.</p></article>
@@ -237,6 +412,7 @@ section{{margin:2.4rem 0}}h2{{font-size:1.35rem;font-weight:650;letter-spacing:-
 <label>Status <select id="status"><option value="">All</option><option>Matching</option><option>NonMatching</option></select></label>
 <label>Sort <select id="sort"><option value="name">Name</option><option value="remaining">Most unmatched reported bytes</option><option value="size">Largest code size</option></select></label></div>
 <p id="count" role="status"></p><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Configuration</th><th>Code bytes</th><th>ObjDiff matched bytes</th><th>Fuzzy similarity</th><th>Source</th></tr></thead><tbody id="units"></tbody></table></div><div class="pager"><button type="button" id="previous-page">Previous</button><span id="page-label" aria-live="polite"></span><button type="button" id="next-page">Next</button></div></div></section>
+<!--PENDING-SECTION-->
 <section id="evidence"><div class="section-heading"><h2>Evidence and verification</h2><span class="eyebrow">Research notes</span></div><ul class="evidence-list"><li><a href="phase2-cleanup-audit-2026-11-03.md">Phase 2 cleanup audit</a></li>
 <li><a href="gc-dvd-gamecube-open-match-investigation.md">GAMECUBE_Open linked-byte investigation</a></li>
 <li><a href="gc-dvd-init-async-load-exact-match-report.md">InitAsyncLoad linked-byte evidence</a></li>
@@ -269,8 +445,13 @@ themeButton.addEventListener('click',()=>setTheme(document.documentElement.datas
                               span_rows="\n".join(span_rows))
     # Load the separate data file before the dashboard interaction code.
     content = content.replace('<script>\nconst body=', '<script src="dashboard-data.js"></script><script>\nconst body=')
+    pending = build_pending(units, statuses)
+    content = content.replace("<!--PENDING-SECTION-->", pending_section(pending))
+    content = content.replace("</script></body></html>", "</script><script>" + PENDING_SCRIPT + "</script></body></html>")
     OUTPUT.write_text(content, encoding="utf-8")
-    DATA_OUTPUT.write_text("window.DASHBOARD_UNITS=" + json.dumps(unit_data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    DATA_OUTPUT.write_text("window.DASHBOARD_UNITS=" + json.dumps(unit_data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+                           + "window.DASHBOARD_PENDING=" + json.dumps(pending, ensure_ascii=False, separators=(",", ":")) + ";\n",
+                           encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))
     for span in spans:
         if span["excluded_edge_bytes"] or span["missing_sources"]:
