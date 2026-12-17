@@ -49,12 +49,14 @@ static inline void AddTranslate(matrix4& m, const vector3& t) {
 }
 
 extern "C" {
-void fn_8018B1A8(void*, const matrix4*, void*);
+void fn_8018B1A8(void*, const matrix4*, void*, void*);
 
-// Near match: 98/125, exact 500/500 bytes (3 FPR tie-break swaps + .rodata split)
+// The caller forwards its own fourth argument `e`. It is already in r6,
+// so both copies disappear after allocation, but the extra sched1 insn
+// gives local-alloc the retail FPR order.
 void fn_8018AFB4(const matrix4& a, void* b, void* c, void* e, char* d) {
     matrix4 m = MulAffinePS(*(const matrix4*)(d + 328), a);
     AddTranslate(m, (*(const matrix4*)(d + 328)).RotateVector(vector3(0.0f, *(float*)(d + 192), 0.0f)));
-    fn_8018B1A8(d, &m, b);
+    fn_8018B1A8(d, &m, b, e);
 }
 }

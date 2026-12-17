@@ -913,10 +913,11 @@ def generate_build_ninja(
                             while end < len(link_inputs) and link_inputs[end].startswith(prefix):
                                 end += 1
                             # A promotion can split a retail run and push ngcld over
-                            # its input limit. Merging five-input runs containing
-                            # auto BSS objects changes alignment in GJXP51.
+                            # its input limit (2005 inputs crash it). Merging runs
+                            # containing auto BSS objects changes alignment in GJXP51,
+                            # so only four- and five-input runs without BSS are merged.
                             if end - start >= 6 or (
-                                end - start == 5
+                                end - start >= 4
                                 and not any(obj.endswith("_bss.o") for obj in link_inputs[start:end])
                             ):
                                 chunk = chunk_dir / f"chunk_{chunk_index:02}.o"

@@ -1888,12 +1888,14 @@ game/fn_8018a40c.cpp:
 
 game/fn_8018afb4.cpp:
 	.text       start:0x8018AFB4 end:0x8018B1A8
+	.rodata     start:0x8027C428 end:0x8027C42C
 
 game/fn_8018b1a8.cpp:
 	.text       start:0x8018B1A8 end:0x8018C828
 
 game/fn_8018c828.cpp:
 	.text       start:0x8018C828 end:0x8018CA1C
+	.rodata     start:0x8027C454 end:0x8027C458
 
 game/fn_8018ca1c.cpp:
 	.text       start:0x8018CA1C end:0x8018D5EC
