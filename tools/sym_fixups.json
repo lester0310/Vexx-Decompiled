@@ -1562,5 +1562,45 @@
       "Initialise__13CSwooshSystemi",
       "CSwooshSystem::Initialise"
     ]
+  ],
+  "bosses_cbasenormalyabu.o": [
+    [
+      "Update__Q26Bosses15CBaseNormalYabuf",
+      "Bosses::CBaseNormalYabu::Update"
+    ],
+    [
+      "begin_list_safe",
+      "begin__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+    ],
+    [
+      "end_list_safe",
+      "end__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+    ],
+    [
+      "Actor_safe",
+      "Actor__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
+    ],
+    [
+      "Info_safe",
+      "Info__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
+    ],
+    [
+      "safe_list_empty",
+      "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+    ],
+    [
+      "size_list_safe",
+      "size__Q25x_std102list<Q25x_std27pair<17safe_ptr,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr,f>>>CFv"
+    ],
+    [
+      "SetAnimationMultiplier__6CActorfi",
+      "CActor::SetAnimationMultiplier"
+    ]
+  ],
+  "collision_octree_load.o": [
+    [
+      "Load__16CCollisionOctreeP3Iff",
+      "CCollisionOctree::Load"
+    ]
   ]
 }

@@ -479,7 +479,7 @@ config.libs = [
             Object(Matching, "game/collision_octree_load_faces.cpp"),
             Object(Matching, "game/collision_octree_load_face_lists.cpp"),
             Object(NonMatching, "game/collision_octree_load_nodes.cpp"),
-            Object(NonMatching, "game/collision_octree_load.cpp"),
+            Object(Matching, "game/collision_octree_load.cpp"),
             Object(NonMatching, "game/collision_octree_unload.cpp"),
             Object(NonMatching, "game/collision_octree_traverse.cpp"),
             Object(Matching, "game/collision_octree_query.cpp"),
