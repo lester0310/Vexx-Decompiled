@@ -716,7 +716,7 @@ config.libs = [
         Object(NonMatching, "game/cspecialcaselinkevent_determinepausemenuhinttext.cpp"),
         Object(Matching, "game/correctworldandheartcounters.cpp"),
         Object(NonMatching, "game/setglobalfingertoselectedheartactor.cpp"),
-        Object(NonMatching, "game/fn_80161c30.cpp"),
+        Object(Matching, "game/fn_80161c30.cpp"),
         Object(Matching, "game/fn_80161d70.cpp"),
         Object(Matching, "game/fn_80161e88.cpp"),
         Object(NonMatching, "game/fn_80162088.cpp"),
