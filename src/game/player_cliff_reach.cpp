@@ -1,15 +1,66 @@
-// 0x8016A490: Arm reach extension during ledge search
-extern "C" float fn_8016A490(void* player, float extensionScale)
-{
-    char* p = static_cast<char*>(player);
-    float armLength = *reinterpret_cast<float*>(p + 0x2A4);
-    float reach = armLength * extensionScale;
+struct radian3 {
+    float x, y, z;
+};
 
-    if (*reinterpret_cast<int*>(p + 0xF4) != 0)
-    {
-        float* pReach = reinterpret_cast<float*>(p + 0x5C0);
-        reach += pReach[1] * 0.5f;
+struct quaternion {
+    float x, y, z, w;
+};
+
+extern "C" {
+extern const float lbl_80279F9C;
+extern const float lbl_80279FA0;
+extern const float lbl_80279FA4;
+extern const float lbl_80279FA8;
+
+void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
+float x_ModAngle2__Ff(float);
+float fn_8017F8D8(void*);
+void SetRotations__6CActorFfff(void*, float, float, float);
+
+void fn_8016A490(char* self, float dt) {
+    float step = *(float*)(self + 676) * lbl_80279F9C * dt;
+    radian3 rot;
+    volatile int pad[6];
+    if (*(int*)(self + 244) != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
+    } else {
+        const int* src = (const int*)(self + 264);
+        *(int*)&rot.x = *(int*)(self + 264);
+        *(int*)&rot.y = src[1];
+        *(int*)&rot.z = src[2];
+    }
+    float yaw = rot.y;
+    float* remaining = (float*)(self + 1436);
+    if (*(int*)(self + 3616)) {
+        *remaining = lbl_80279FA0;
+        return;
+    }
+    float zero = lbl_80279FA0;
+    if (*remaining == zero) return;
+    float diff = x_ModAngle2__Ff(*remaining);
+    *remaining = diff;
+    float magnitude = diff < zero ? -diff : diff;
+    if (magnitude <= step) {
+        SetRotations__6CActorFfff(self, zero, yaw + diff, zero);
+        *remaining = zero;
+        return;
     }
 
-    return reach;
+    float speed = fn_8017F8D8(self);
+    float ratio = *(float*)(self + 1428) / speed;
+    float factor = ratio <= lbl_80279FA4 ? ratio : lbl_80279FA4;
+    float limit = (factor * lbl_80279FA8 + lbl_80279FA8) * lbl_80279F9C;
+    float next = *remaining;
+    float magnitude2 = next < zero ? -next : next;
+    if (magnitude2 > limit) {
+        SetRotations__6CActorFfff(self, zero, yaw + next, zero);
+        *remaining = zero;
+    } else if (next < zero) {
+        SetRotations__6CActorFfff(self, zero, yaw - step, zero);
+        *remaining += step;
+    } else {
+        SetRotations__6CActorFfff(self, zero, yaw + step, zero);
+        *remaining -= step;
+    }
+}
 }

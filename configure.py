@@ -439,7 +439,7 @@ config.libs = [
             Object(Matching, "game/player_cliff_turn.cpp"),
             Object(NonMatching, "game/player_cliff_jump.cpp"),
             Object(NonMatching, "game/player_ledge_hop.cpp"),
-            Object(NonMatching, "game/player_cliff_reach.cpp"),
+            Object(Matching, "game/player_cliff_reach.cpp"),
             Object(NonMatching, "game/player_cliff_swing.cpp"),
             Object(Matching, "game/player_air_scale.cpp"),
             Object(NonMatching, "game/collision_channels_actor_physics_suite.cpp"),
