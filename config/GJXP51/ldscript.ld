@@ -15,6 +15,7 @@ PROVIDE (ResetTargets__10CGeneralAi = 0x801CF960);
 PROVIDE (empty__CQ25x_stdt4list2ZP13CScreenSpriteZQ25x_std9allocator = 0x8024FACC);
 PROVIDE (__cl__Ct8safe_ptr1Z6CActor = 0x8023F414);
 PROVIDE (EndAttack__13CPlayerObject = 0x80197478);
+PROVIDE (CalculateGlidingVelocity__13CPlayerObjectf = 0x8016AAAC);
 PROVIDE (AttemptToHandleMightyGauntlets__13CPlayerObject = 0x80180578);
 PROVIDE (Parse__10CSoundInfoPv = 0x8007E83C);
 PROVIDE (__dt_t8safe_ptr1Z6CActor = 0x802257C0);

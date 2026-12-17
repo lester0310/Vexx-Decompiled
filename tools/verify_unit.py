@@ -51,6 +51,7 @@ ALIASES = {
         "empty__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator>CFv",
     "Parse__10CSoundInfoPv": "CSoundInfo::Parse",
     "EndAttack__13CPlayerObject": "CPlayerObject::EndAttack",
+    "CalculateGlidingVelocity__13CPlayerObjectf": "CPlayerObject::CalculateGlidingVelocity",
 }
 SECTION_SYMBOLS = {".rodata", ".sdata2", ".sdata", ".data", ".bss", ".sbss"}
 ALLOW_SECTION_SYMBOLS = False
