@@ -1,4 +1,14 @@
 {
+  "fn_801752f4.o": [
+    [
+      "Normal__12CWallClimber",
+      "CWallClimber::Normal"
+    ],
+    [
+      "Position__12CWallClimber",
+      "CWallClimber::Position"
+    ]
+  ],
   "fn_8016f868.o": [
     [
       "SetAnimationMultiplier__6CActorfi",
