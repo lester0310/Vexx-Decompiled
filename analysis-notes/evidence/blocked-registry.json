@@ -1046,5 +1046,26 @@
     "total": 138,
     "class": "resolved",
     "notes": "MATCHED in f8a217e. See player-cliff-swing-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8017a524",
+    "matched": 152,
+    "total": 152,
+    "class": "resolved",
+    "notes": "MATCHED in 34cbd30. See guarded-mode-reads-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8018f658",
+    "matched": 137,
+    "total": 137,
+    "class": "resolved",
+    "notes": "MATCHED in 1ea54a2. See guarded-mode-reads-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8017738c",
+    "matched": 193,
+    "total": 193,
+    "class": "resolved",
+    "notes": "MATCHED in 65eba77. See guarded-mode-reads-2026-12-17.md"
   }
 ]

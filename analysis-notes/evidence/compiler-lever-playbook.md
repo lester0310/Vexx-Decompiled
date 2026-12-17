@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Repeated mode tests lose guarded loads or use the wrong pointer copy | Common subexpression elimination and temporary lifetime | Inline one guarded read per comparison. For a middle run of copied pointers, reuse the temporary for the later virtual table | [Guarded reads](guarded-mode-reads-2026-12-17.md) |
 | Vector copy loads a constant into r7 too early | Pointer lifetime during inlining | Pass the stack vector by pointer to a single inline copy and normalization helper | [Cliff swing](player-cliff-swing-2026-12-17.md) |
 | Timer arithmetic swaps f10 and f11 | Register priority across disjoint lifetimes | Share the earlier absolute-angle temporary with the scale and wrap only the negation in a single-pass loop | [fn_8018a40c](fn_8018a40c-match-2026-12-17.md) |
 | Square-root return copied to f13 before clamping | FPR allocation | Initialize the distance variable from the lower bound before assigning the call result | [Distance](player-recovery-and-distance-2026-12-16.md) |
@@ -803,3 +804,7 @@ In [fn_8018a40c](fn_8018a40c-match-2026-12-17.md) the angle was dead before the 
 ## Stack vector copy and normalization
 
 When the source pointer stays live during a constant load, try putting the copy and normalization in the same inline helper. Pass the destination by pointer and keep the caller’s local vector for the subsequent angle calculation. In [cliff swing](player-cliff-swing-2026-12-17.md), this let ProDG reuse r11 and save the destination in r30 early enough.
+
+## Repeated mode tests
+
+For a series of guarded loads sharing cr7, start with an inline reader that computes an integer null flag and returns a zero-initialized result. Call it for each comparison. When only the middle tests use a pointer copy, the next use of that temporary can change both the copy and the registers assigned later. See [three verified examples](guarded-mode-reads-2026-12-17.md).
