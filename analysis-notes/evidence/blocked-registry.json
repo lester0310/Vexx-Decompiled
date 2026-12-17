@@ -1074,5 +1074,12 @@
     "total": 264,
     "class": "resolved",
     "notes": "MATCHED in c861a19. See guarded-mode-reads-2026-12-17.md"
+  },
+  {
+    "unit": "fn_8016f868",
+    "matched": 279,
+    "total": 279,
+    "class": "resolved",
+    "notes": "MATCHED in 0a7c92f. See pitch-and-turn-2026-12-17.md"
   }
 ]

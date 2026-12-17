@@ -34,7 +34,6 @@ nearest unfinished function | blocker class from blocked-registry.json.
 - [ ] setup_13cplayerobjectfv | 80.0% | 0/1 fn | 1.4 KB | next: `Setup__13CPlayerObjectFv` 80.0% (1.4 KB)
 - [ ] fn_801706d0 | 79.7% | 0/1 fn | 696 B | next: `fn_801706D0` 79.7% (696 B)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 79.5% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 79.5% (2.9 KB)
-- [ ] fn_8016f868 | 79.4% | 0/1 fn | 1.1 KB | next: `fn_8016F868` 79.4% (1.1 KB)
 - [ ] calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf | 79.4% | 0/1 fn | 1.1 KB | next: `CalculateRedirectedStepParallelToWall__13CPlayerObjectCFRC10CCollisionf` 79.4% (1.1 KB)
 - [ ] fn_8016d55c | 79.3% | 0/1 fn | 1.0 KB | next: `fn_8016D55C` 79.3% (1.0 KB)
 - [ ] fn_801624f8 | 79.2% | 0/1 fn | 1.1 KB | next: `fn_801624F8` 79.2% (1.1 KB)
