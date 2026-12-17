@@ -1,20 +1,60 @@
-// Vexx (GJXP51) - Span Area 1: fn_8018afb4
-// Address: 0x8018AFB4 - 0x8018B1A8 (size 0x1F4)
-// Symbol: fn_8018AFB4
+typedef float ps_pair __attribute__((mode(PS)));
+
+struct vector3 {
+    float X;
+    float Y;
+    float Z;
+    inline vector3() {}
+    inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
+};
+
+struct matrix4 {
+    union {
+        float M[4][4];
+        ps_pair ps[8];
+    };
+
+    inline matrix4() {}
+    inline matrix4(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3,
+                   ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
+        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+
+    inline vector3 RotateVector(const vector3& P) const {
+        float px = P.X, py = P.Y, pz = P.Z;
+        return vector3((M[0][0] * px) + (M[1][0] * py) + (M[2][0] * pz),
+                       (M[0][1] * px) + (M[1][1] * py) + (M[2][1] * pz),
+                       (M[0][2] * px) + (M[1][2] * py) + (M[2][2] * pz));
+    }
+};
+
+static inline matrix4 MulAffinePS(const matrix4& a, const matrix4& b) {
+    return matrix4(
+        __builtin_ps_madds0(a.ps[4], b.ps[1], __builtin_ps_madds1(a.ps[2], b.ps[0], __builtin_ps_muls0(a.ps[0], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[1], __builtin_ps_madds1(a.ps[3], b.ps[0], __builtin_ps_muls0(a.ps[1], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[3], __builtin_ps_madds1(a.ps[2], b.ps[2], __builtin_ps_muls0(a.ps[0], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[3], __builtin_ps_madds1(a.ps[3], b.ps[2], __builtin_ps_muls0(a.ps[1], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[5], __builtin_ps_madds1(a.ps[2], b.ps[4], __builtin_ps_muls0(a.ps[0], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[5], __builtin_ps_madds1(a.ps[3], b.ps[4], __builtin_ps_muls0(a.ps[1], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[7], __builtin_ps_madds1(a.ps[2], b.ps[6], __builtin_ps_madds0(a.ps[0], b.ps[6], a.ps[6]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[7], __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7])))
+    );
+}
+
+static inline void AddTranslate(matrix4& m, const vector3& t) {
+    m.M[3][0] += t.X;
+    m.M[3][1] += t.Y;
+    m.M[3][2] += t.Z;
+}
 
 extern "C" {
-extern const float lbl_8027C428;
+void fn_8018B1A8(void*, const matrix4*, void*);
 
-void fn_8018B1A8(void*);
-
-void fn_8018AFB4(void* a, void* b, void* c, char* d) {
-    float f28 = lbl_8027C428;
-    float f8 = *(float*)(d + 192);
-
-    float m0 = *(float*)(d + 328);
-    float m4 = *(float*)(d + 332);
-    float m8 = *(float*)(d + 336);
-
-    fn_8018B1A8(d);
+// Near match: 98/125, exact 500/500 bytes (3 FPR tie-break swaps + .rodata split)
+void fn_8018AFB4(const matrix4& a, void* b, void* c, void* e, char* d) {
+    matrix4 m = MulAffinePS(*(const matrix4*)(d + 328), a);
+    AddTranslate(m, (*(const matrix4*)(d + 328)).RotateVector(vector3(0.0f, *(float*)(d + 192), 0.0f)));
+    fn_8018B1A8(d, &m, b);
 }
 }
