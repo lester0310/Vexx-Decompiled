@@ -9,10 +9,13 @@ Markers: `[ ]` pending · `[~]` in progress · `[x]` verifies N/N, needs promoti
 Fields: unit | unit fuzzy match | matched/total functions | code size |
 nearest unfinished function | blocker class from blocked-registry.json.
 
-- [!] fn_8018a40c | 100.0% | 0/1 fn | 2.9 KB | next: `fn_8018A40C` 100.0% (2.9 KB)
 - [ ] fn_8018f2d0 | 99.7% | 0/1 fn | 660 B | next: `fn_8018F2D0` 99.7% (660 B)
+- [ ] fn_8018afb4 | 98.6% | 0/1 fn | 500 B | next: `fn_8018AFB4` 98.6% (500 B)
+- [ ] fn_8018c828 | 98.6% | 0/1 fn | 500 B | next: `fn_8018C828` 98.6% (500 B)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)
 - [~] fn_80175a7c | 90.6% | 0/1 fn | 384 B | next: `fn_80175A7C` 90.6% (384 B)
+- [ ] player_damage_flinch | 89.0% | 0/1 fn | 1.1 KB | next: `fn_80185E04` 89.0% (1.1 KB)
+- [ ] player_health_drain | 88.0% | 0/1 fn | 1.4 KB | next: `fn_80187280` 88.0% (1.4 KB)
 - [ ] fn_8015be34 | 85.8% | 0/1 fn | 724 B | next: `fn_8015BE34` 85.8% (724 B)
 - [ ] fn_801af708 | 82.3% | 0/1 fn | 940 B | next: `fn_801AF708` 82.3% (940 B)
 - [ ] fn_80167990 | 82.1% | 0/1 fn | 936 B | next: `fn_80167990` 82.1% (936 B)
@@ -149,10 +152,7 @@ nearest unfinished function | blocker class from blocked-registry.json.
 - [ ] collision_octree_load_nodes | 9.9% | 0/1 fn | 964 B | next: `fn_8011E8DC` 9.9% (964 B)
 - [ ] player_cliff_detection | 9.4% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 9.4% (1.1 KB)
 - [ ] player_carry_throw | 8.4% | 0/1 fn | 704 B | next: `fn_80183DDC` 8.4% (704 B)
-- [ ] player_damage_flinch | 8.1% | 0/1 fn | 1.1 KB | next: `fn_80185E04` 8.1% (1.1 KB)
 - [ ] player_dive_strike | 7.6% | 0/1 fn | 1.2 KB | next: `fn_8018228C` 7.6% (1.2 KB)
-- [ ] fn_8018afb4 | 7.1% | 0/1 fn | 500 B | next: `fn_8018AFB4` 7.1% (500 B)
-- [ ] fn_8018c828 | 7.1% | 0/1 fn | 500 B | next: `fn_8018C828` 7.1% (500 B)
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] collision_octree_sphere_collision | 6.9% | 0/1 fn | 2.5 KB | next: `fn_801213C0` 6.9% (2.5 KB)
 - [ ] enemies_cshadowminion | 6.7% | 10/33 fn | 1.9 KB | next: `fn_801C06F0` 50.0% (8 B)
@@ -187,7 +187,6 @@ nearest unfinished function | blocker class from blocked-registry.json.
 - [ ] enemies_brutes_hobbletrod_hulk | 3.0% | 1/45 fn | 5.7 KB | next: `fn_801D5ED8` 50.0% (8 B)
 - [ ] resource_manager_entries | 3.0% | 0/53 fn | 7.0 KB | next: `fn_80229BA0` 33.3% (12 B)
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
-- [ ] player_health_drain | 2.6% | 0/1 fn | 1.4 KB | next: `fn_80187280` 2.6% (1.4 KB)
 - [ ] engine_bucket_allocator_bridge | 2.5% | 0/60 fn | 8.5 KB | next: `fn_8024FADC` 33.3% (12 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] enemies_respawner_tracker_proxy | 2.5% | 0/73 fn | 10.5 KB | next: `fn_801E5A84` 50.0% (8 B)

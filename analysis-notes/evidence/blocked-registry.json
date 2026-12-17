@@ -1032,5 +1032,12 @@
     "total": 121,
     "class": "resolved",
     "notes": "MATCHED in e4d1c44. See player-recovery-and-distance-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8018a40c",
+    "matched": 746,
+    "total": 746,
+    "class": "resolved",
+    "notes": "MATCHED in 6e4666f. See fn_8018a40c-match-2026-12-17.md"
   }
 ]

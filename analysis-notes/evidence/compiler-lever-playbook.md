@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Timer arithmetic swaps f10 and f11 | Register priority across disjoint lifetimes | Share the earlier absolute-angle temporary with the scale and wrap only the negation in a single-pass loop | [fn_8018a40c](fn_8018a40c-match-2026-12-17.md) |
 | Square-root return copied to f13 before clamping | FPR allocation | Initialize the distance variable from the lower bound before assigning the call result | [Distance](player-recovery-and-distance-2026-12-16.md) |
 | Two equal field loads in separate branches collapse to one | Late cross-jumping | Write the result inside each branch before a common exit | [Cliff orientation](player-mode-and-cliff-2026-12-16.md) |
 | Indexed actor load and loop size use different base registers | Loop invariant motion | Recompute the list address independently for inline access and size, then derive the byte offset from the incremented index | [Actor lists](actor-list-loops-2026-12-16.md) |
@@ -793,3 +794,7 @@ In [player_health_heal](player-mode-and-cliff-2026-12-16.md) the second jump opt
 ### Keep the square-root return in f1 during clamping
 
 In [fn_801adac0](player-recovery-and-distance-2026-12-16.md), an initial assignment of the lower bound to the distance variable kept the call result in f1 and assigned the lower bound to f3. GCC eliminated the initial load. Initializing with zero did not produce the same allocation.
+
+### Swap two floating-point registers without changing the timer schedule
+
+In [fn_8018a40c](fn_8018a40c-match-2026-12-17.md) the angle was dead before the scale calculation. Sharing their temporary and weighting the earlier negation kept the scale in f11 without adding a scheduling boundary in the timer block.
