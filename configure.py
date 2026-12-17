@@ -684,7 +684,7 @@ config.libs = [
         Object(Matching, "game/fn_8015f284.cpp"),
         Object(Matching, "game/fn_8015f2f0.cpp"),
         Object(Matching, "game/cgamecause_createcause.cpp"),
-        Object(NonMatching, "game/fn_8015f474.cpp"),
+        Object(Matching, "game/fn_8015f474.cpp"),
         Object(Matching, "game/conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp"),
         Object(Matching, "game/fn_8015f858.cpp"),
         Object(Matching, "game/fn_8015f880.cpp"),
