@@ -949,5 +949,47 @@
     "total": 89,
     "class": "resolved",
     "notes": "MATCHED in e9cf1f3. See turn-and-movement-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8016043c",
+    "matched": 124,
+    "total": 124,
+    "class": "resolved",
+    "notes": "MATCHED in f6319dc. See vector-and-iterator-2026-12-16.md"
+  },
+  {
+    "unit": "player_ledge_hop",
+    "matched": 106,
+    "total": 106,
+    "class": "resolved",
+    "notes": "MATCHED in fe1e0ba. See vector-and-iterator-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801aaf68",
+    "matched": 142,
+    "total": 142,
+    "class": "resolved",
+    "notes": "MATCHED in ee2d573. See vector-and-iterator-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8018f14c",
+    "matched": 97,
+    "total": 97,
+    "class": "resolved",
+    "notes": "MATCHED in 56eb054. See vector-and-iterator-2026-12-16.md"
+  },
+  {
+    "unit": "fn_8015f474",
+    "matched": 156,
+    "total": 156,
+    "class": "resolved",
+    "notes": "MATCHED in fb18800. See vector-and-iterator-2026-12-16.md"
+  },
+  {
+    "unit": "fn_80179684",
+    "matched": 99,
+    "total": 99,
+    "class": "resolved",
+    "notes": "MATCHED in b5f5a1d. See vector-and-iterator-2026-12-16.md"
   }
 ]

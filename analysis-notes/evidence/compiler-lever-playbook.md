@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Initializer argument move precedes the mask load | Return register lifetime | Check whether the initializer returns its input pointer | [fn_80179684](vector-and-iterator-2026-12-16.md) |
 | Output pointer move appears between vector stores | Pointer lifetime across scale selection | Reuse a pointer temporary and repeat the output assignment on the zero-length path | [player_spin_cutoff](timers-collision-2026-12-16.md) |
 | Scale registers match but the random upper bound loads early | Constant address lifetime | Take the address before normalization and pass the symbol directly at the call | [fn_801b6630](vector-scale-2026-12-16.md) |
 | Timer and zero loads reversed before a comparison | Load scheduling | Read both operands through volatile-qualified lvalues in order | [fn_801b9e0c](xz-normalization-2026-12-16.md) |
@@ -68,6 +69,9 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Retail passes a fresh `addi r3,r1,8` return slot; ours `mr r3,rN` | hidden struct-return slot address is not CSE'd | Declare the callee as returning the struct by value: `Vec3 v = f(self);` (`player_heart_absorb`) | [batch 4](near-match-batch4-promotions-2026-12-09.md) |
 | Retail `rlwinm` byte extract; ours `srwi` | narrowing to a byte field | Widen each component to `int` first: `int g = (raw >> 8) & 0xFF;` (`fn_801609dc`) | [batch 4](near-match-batch4-promotions-2026-12-09.md) |
 | Retail plain `ble` on a float compare; ours `cror so,eq,lt; bso` | `<=` must handle NaN | Write `!(a > b)` (`player_attack_recovery`) | [batch 4](near-match-batch4-promotions-2026-12-09.md) |
+| A safe-divide's zero constant gets `f13` (and sched2 swaps a later `lfs` above an `fmuls`) where retail has `f0`; an identical sibling branch already matches | global.c `expand_preferences` ties `scale = mag / len` to the dying `mag`, so `mag`'s first-operand preference (`f13`) flows through the `scale = 0` copy to the constant | Reuse the length variable as the result with an explicit `if/else`: `float s = Length(v); if (s > 0.0f) { s = mag / s; } else { s = 0.0f; }`. The merged pseudo is live while `mag` is, so the tie is gone. Swapping `mag`'s multiply operands also fixes it but flips the `fmuls` operands (`fn_8016ef28`) | [fn_8016ef28](fn_8016ef28-match-2026-12-16.md) |
+| Retail clamp loads both bounds before the first compare and uses `cror` for both tests, keeping the result in its own register | Inline arguments are evaluated before the body | `static inline float Clamp(float v, float lo, float hi) { return (v <= lo) ? lo : ((v >= hi) ? hi : v); }` called as `Clamp(t, 0.0f, 1.0f)` (`fn_8016ef28`) | [fn_8016ef28](fn_8016ef28-match-2026-12-16.md) |
+| Retail `lfs fX,832(r31); fmr fY,fX` before a compare, and our null-pointer path jumps into the compare block | gcse turns a second load of the same field into a copy | Drop the cached local: read the field in the compare and again in the other branch (`fn_8016ef28`) | [fn_8016ef28](fn_8016ef28-match-2026-12-16.md) |
 | Fixing the last store-order tie breaks register allocation (or the reverse) | Load order sets live ranges and allocation; store order sets the sched1 luid tie-break in sched2 | Read each constant into its own non-`const` local first, then do the stores in a separate order; hill-climb both lists (`text_iterator_advance`) | [batch 5](near-match-batch5-promotions-2026-12-09.md) |
 | Epsilon loads before the forward-vector fields and shifts a `cror` guard and vector stores | Address and value scheduling for two nearby float constants | Take both `const float*` addresses before either dereference; keep the retail squared-length and dot-product operand order (`fn_801af1e0`) | [promotion evidence](near-match-promotions-2026-12-10.md) |
 | FPRs for several component loads permuted (f10/f9/f13 vs f13/f10/f9) | Read order sets live ranges and local-alloc priority | Sweep the component *read* order, e.g. `px,py,pz,ly,lz,lx` (`fn_80170598`) | [batch 5](near-match-batch5-promotions-2026-12-09.md) |
@@ -762,3 +766,7 @@ In [fn_801b6630](vector-scale-2026-12-16.md), declaring the upper bound pointer 
 ## Moving the output pointer before a scale test
 
 In [player_spin_cutoff](timers-collision-2026-12-16.md), reassign the vector pointer after the length call, copy it into the outgoing pointer, and repeat that copy in the zero-length arm. This moved `mr r4,r30` before the comparison and left the component stores in retail order. A literal zero retained the separate fallback branch.
+
+## Returning the initialized object
+
+For [fn_80179684](vector-and-iterator-2026-12-16.md), the callee at 0x80216924 returns the probe in r3. Even though the caller discards that value, declaring a pointer return moved the r3 argument copy after the r5 immediate and closed the final two differences. Verify the callee before applying this.
