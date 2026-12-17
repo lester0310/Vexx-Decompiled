@@ -4,109 +4,85 @@ struct Sub {
 };
 
 extern "C" {
-extern const float lbl_8027A648; // 0.0f
-extern const float lbl_8027A64C; // 0.1f
+extern const float lbl_8027A648;
+extern const float lbl_8027A64C;
 
 int fn_80251790(void* p, int arg);
 
-static inline void CallV(char* self, int arg) {
+static inline void CallUpdate(char* self, char* vt, int arg) {
     typedef void (*VFn)(void*, int);
-    char* vt = *(char**)(self + 0x260);
     ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), arg);
 }
 
-static inline bool CheckGroup1(Sub* s) {
-    int b = (s == 0);
-    int v;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 28) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 29) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 37) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 85) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 98) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 10) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 82) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 83) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 61) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 191) return true;
-    return false;
-}
-
-static inline bool CheckGroup2(Sub* s) {
-    int b = (s == 0);
-    int v;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 91) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 56) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 79) return true;
-    v = 0;
-    if (!b) v = s->val;
-    if (v == 81) return true;
-    return false;
+static inline int ReadMode(char* self) {
+    Sub* m = *(Sub**)(self + 0x144);
+    int missing = m == 0;
+    int value = 0;
+    if (!missing) value = m->val;
+    return value;
 }
 
 int fn_8017A524(char* self) {
     char* phys = *(char**)(self + 0x144);
     float speed = (phys != 0) ? *(float*)(phys + 0x10) : lbl_8027A648;
-    if (speed >= lbl_8027A64C)
-        return 0;
+    if (!(speed < lbl_8027A64C)) goto fail;
+    // Preserve the guarded read for each comparison.
+    if (ReadMode(self) == 28 ||
+        ReadMode(self) == 29 ||
+        ReadMode(self) == 37 ||
+        ReadMode(self) == 85 ||
+        ReadMode(self) == 98 ||
+        ReadMode(self) == 10 ||
+        ReadMode(self) == 82 ||
+        ReadMode(self) == 83 ||
+        ReadMode(self) == 61 ||
+        ReadMode(self) == 191 ||
+        ReadMode(self) == 91 ||
+        ReadMode(self) == 56 ||
+        ReadMode(self) == 79 ||
+        ReadMode(self) == 81) goto fail;
+    {
+        int mode;
+        char* table;
+        int flag;
+        int pressed = 0;
+        if (*(int*)(self + 0x8AC) != 2)
+            pressed = fn_80251790(self + 0x530, 7);
 
-    Sub* s = *(Sub**)(self + 0x144);
-    if (CheckGroup1(s))
-        return 0;
+        if (pressed != 0) {
+            table = *(char**)(self + 0x260);
+            mode = 37;
+        // Modes 10, 31 and 29 share the dispatch. Mode 28 shares only the return.
+        dispatch:
+            CallUpdate(self, table, mode);
+        updated:
+            return 1;
+        }
 
-    if (CheckGroup2(s))
-        return 0;
+        flag = 1;
+        if (!*(int*)(self + 0xD30)) flag = 0;
+        if (flag) {
+            table = *(char**)(self + 0x260);
+            mode = 10;
+            goto dispatch;
+        }
 
-    int r3 = 0;
-    if (*(int*)(self + 0x8AC) != 2)
-        r3 = fn_80251790(self + 0x530, 7);
+        if (*(int*)(self + 0x3844) != 0) {
+            table = *(char**)(self + 0x260);
+            mode = 31;
+            goto dispatch;
+        }
 
-    if (r3 != 0) {
-        CallV(self, 37);
-        return 1;
+        if (*(float*)(self + 0x844) < *(float*)(self + 0x2D4) && *(int*)(self + 0x8AC) != 2) {
+            table = *(char**)(self + 0x260);
+            mode = 29;
+            goto dispatch;
+        }
+
+        CallUpdate(self, *(char**)(self + 0x260), 28);
+        goto updated;
     }
-
-    if (*(int*)(self + 0xD30) != 0) {
-        CallV(self, 10);
-        return 1;
-    }
-
-    if (*(int*)(self + 0x3844) != 0) {
-        CallV(self, 31);
-        return 1;
-    }
-
-    if (*(float*)(self + 0x844) < *(float*)(self + 0x2D4) && *(int*)(self + 0x8AC) != 2) {
-        CallV(self, 29);
-        return 1;
-    }
-
-    CallV(self, 28);
-    return 1;
+fail:
+    return 0;
 }
 }
