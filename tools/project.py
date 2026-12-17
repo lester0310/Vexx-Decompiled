@@ -913,8 +913,8 @@ def generate_build_ninja(
                             while end < len(link_inputs) and link_inputs[end].startswith(prefix):
                                 end += 1
                             # A promotion can split a retail run and push ngcld over
-                            # its input limit. Keep seven-object runs eligible too.
-                            if end - start >= 7:
+                            # its input limit. Keep six-object runs eligible too.
+                            if end - start >= 6:
                                 chunk = chunk_dir / f"chunk_{chunk_index:02}.o"
                                 n.build(outputs=chunk, rule="ld_r",
                                         inputs=link_inputs[start:end],
