@@ -1,53 +1,55 @@
-// Vexx (GJXP51) - Span Area 1: fn_801744cc
-// Address: 0x801744CC - 0x801746A0 (size 0x1D4)
-// Symbol: fn_801744CC
-
 struct vector3 {
     float x, y, z;
 };
 
 extern "C" {
-extern const float lbl_8027A44C; // 0.5f
+extern const float lbl_8027A44C;
 
-void Position__12CWallClimberFR7vector3(void* self, vector3& out);
-void Refresh__6CActorCFv(void* self);
+void Position__12CWallClimber(vector3*, void*);
+void* Refresh__6CActorCFv(void*);
 
-void fn_801744CC(vector3& outVec, char* player) {
-    vector3 pos1, pos2;
-    Position__12CWallClimberFR7vector3(*(void**)(player + 0x9B4), pos1);
-    Position__12CWallClimberFR7vector3(*(void**)(player + 0x9B8), pos2);
-
+vector3 fn_801744CC(char* self) {
+    vector3 mid, sum, a, b, transformed;
+    vector3* m = &mid;
+    Position__12CWallClimber(&a, *(void**)(self + 2484));
+    Position__12CWallClimber(&b, *(void**)(self + 2488));
+    sum.x = a.x + b.x;
+    sum.y = a.y + b.y;
+    sum.z = a.z + b.z;
     float half = lbl_8027A44C;
-    vector3 mid;
-    mid.x = (pos1.x + pos2.x) * half;
-    mid.y = (pos1.y + pos2.y) * half;
-    mid.z = (pos1.z + pos2.z) * half;
-
-    if (*(unsigned char*)(player + 0x32) != 0) {
-        typedef void (*VFunc)(char*, void*);
-        char* vtable = *(char**)(player + 0x260);
-        short offset = *(short*)(vtable + 0x308);
-        VFunc fn = *(VFunc*)(vtable + 0x30C);
-        void* target = *(void**)(player + 0x7C);
-        if (target != 0) {
-            Refresh__6CActorCFv(target);
-        }
-        fn(player + offset, target);
-        *(unsigned char*)(player + 0x32) = 0;
+    mid.x = sum.x * half;
+    mid.y = sum.y * half;
+    mid.z = sum.z * half;
+    if (self[50]) {
+        char* table = *(char**)(self + 608);
+        char* desc = table + 776;
+        char* adjusted = self + *(short*)desc;
+        void* parent = *(void**)(self + 124);
+        void* refreshed = parent ? Refresh__6CActorCFv(parent) : 0;
+        (*(void (**)(void*, void*))(desc + 4))(adjusted, refreshed);
+        self[50] = 0;
     }
 
-    char* matrix = player + 0x148;
-    float fx = *(float*)(player + 0x37EC);
-    float fy = *(float*)(player + 0x37F0);
-    float fz = *(float*)(player + 0x37F4);
+    char* matrix = self + 328;
+    vector3* offset = (vector3*)(self + 14316);
+    vector3* pos = (vector3*)(self + 72);
+    float fx = *(float*)(self + 14316);
+    float fy = offset->y;
+    float fz = offset->z;
+    transformed.x = *(float*)(self + 328) * fx + *(float*)(matrix + 0x10) * fy + *(float*)(matrix + 0x20) * fz + *(float*)(matrix + 0x30);
+    transformed.y = *(float*)(matrix + 0x04) * fx + *(float*)(matrix + 0x14) * fy + *(float*)(matrix + 0x24) * fz + *(float*)(matrix + 0x34);
+    transformed.z = *(float*)(matrix + 0x08) * fx + *(float*)(matrix + 0x18) * fy + *(float*)(matrix + 0x28) * fz + *(float*)(matrix + 0x38);
 
-    float tx = *(float*)(matrix + 0x00) * fx + *(float*)(matrix + 0x10) * fy + *(float*)(matrix + 0x20) * fz + *(float*)(matrix + 0x30);
-    float ty = *(float*)(matrix + 0x04) * fx + *(float*)(matrix + 0x14) * fy + *(float*)(matrix + 0x24) * fz + *(float*)(matrix + 0x34);
-    float tz = *(float*)(matrix + 0x08) * fx + *(float*)(matrix + 0x18) * fy + *(float*)(matrix + 0x28) * fz + *(float*)(matrix + 0x38);
-
-    vector3 pPos = *(vector3*)(player + 0x48);
-    outVec.x = (mid.x + tx) - pPos.x;
-    outVec.y = (mid.y + ty) - pPos.y;
-    outVec.z = (mid.z + tz) - pPos.z;
+    // Read all three midpoint components before reusing the first position.
+    float ax = m->x + transformed.x;
+    float ay = m->y + transformed.y;
+    float az = m->z + transformed.z;
+    a.x = ax;
+    a.y = ay;
+    a.z = az;
+    sum.x = a.x - *(float*)(self + 72);
+    sum.y = a.y - pos->y;
+    sum.z = a.z - pos->z;
+    return sum;
 }
 }

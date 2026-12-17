@@ -1,4 +1,10 @@
 {
+  "fn_801744cc.o": [
+    [
+      "Position__12CWallClimber",
+      "CWallClimber::Position"
+    ]
+  ],
   "fn_801752f4.o": [
     [
       "Normal__12CWallClimber",

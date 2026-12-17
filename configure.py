@@ -877,7 +877,7 @@ config.libs = [
         Object(NonMatching, "game/fn_8017383c.cpp"),
         Object(Matching, "game/fn_80173f94.cpp"),
         Object(NonMatching, "game/fn_8017416c.cpp"),
-        Object(NonMatching, "game/fn_801744cc.cpp"),
+        Object(Matching, "game/fn_801744cc.cpp"),
         Object(NonMatching, "game/fn_801746a0.cpp"),
         Object(NonMatching, "game/fn_80174920.cpp"),
         Object(Matching, "game/cplayerobject_orientplayeroncliff.cpp"),
