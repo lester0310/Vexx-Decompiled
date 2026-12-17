@@ -1,4 +1,10 @@
 {
+  "fn_8016f868.o": [
+    [
+      "SetAnimationMultiplier__6CActorfi",
+      "CActor::SetAnimationMultiplier"
+    ]
+  ],
   "fn_801723ec.o": [
     [
       "SetRendered__6CLeveli",
