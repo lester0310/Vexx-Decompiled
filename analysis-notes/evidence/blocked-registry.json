@@ -479,11 +479,10 @@
   },
   {
     "unit": "player_spin_cutoff",
-    "matched": 68,
+    "matched": 76,
     "total": 76,
-    "class": "frame-size",
-    "worktree": "main",
-    "notes": "Frame size 176 vs 160 plus retail subfic/adde bool idiom and mr. record instruction"
+    "class": "resolved",
+    "notes": "MATCHED in a0cc990. See timers-collision-2026-12-16.md"
   },
   {
     "unit": "fn_801ab980",
@@ -895,5 +894,19 @@
     "total": 115,
     "class": "resolved",
     "notes": "MATCHED in 3e1a6eb. See vector-scale-2026-12-16.md"
+  },
+  {
+    "unit": "fn_801b8a18",
+    "matched": 103,
+    "total": 103,
+    "class": "resolved",
+    "notes": "MATCHED in 7ca305d. See timers-collision-2026-12-16.md"
+  },
+  {
+    "unit": "player_suit_revert",
+    "matched": 106,
+    "total": 106,
+    "class": "resolved",
+    "notes": "MATCHED in 96100ac. See timers-collision-2026-12-16.md"
   }
 ]
