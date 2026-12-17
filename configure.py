@@ -393,7 +393,7 @@ config.libs = [
             Object(NonMatching, "game/player_damage_electric.cpp"),
             Object(NonMatching, "game/player_damage_hazard.cpp"),
             Object(NonMatching, "game/player_health_drain.cpp"),
-            Object(NonMatching, "game/player_health_heal.cpp"),
+            Object(Matching, "game/player_health_heal.cpp"),
             Object(Matching, "game/player_invuln_timer.cpp"),
             Object(NonMatching, "game/player_respawn_point.cpp"),
             Object(Matching, "game/player_death_trigger.cpp"),

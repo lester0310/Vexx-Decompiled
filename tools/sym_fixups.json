@@ -459,6 +459,12 @@
       "x_to_upper__Q25x_std6stringFv"
     ]
   ],
+  "player_health_heal.o": [
+    [
+      "OrientPlayerOnCliff",
+      "CPlayerObject::OrientPlayerOnCliff"
+    ]
+  ],
   "fn_80189190.o": [
     [
       "OrientPlayerOnCliff",

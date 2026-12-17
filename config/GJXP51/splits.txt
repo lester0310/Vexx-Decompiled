@@ -1811,6 +1811,7 @@ game/player_health_drain.cpp:
 
 game/player_health_heal.cpp:
 	.text       start:0x80187820 end:0x8018798C
+	.rodata     start:0x8027C288 end:0x8027C28C
 
 game/player_invuln_timer.cpp:
 	.text       start:0x8018798C end:0x80187A78
