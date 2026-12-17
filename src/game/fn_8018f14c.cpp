@@ -1,41 +1,27 @@
 struct Vec3 {
     float x, y, z;
     inline void Zero(float f) {
-        y = f;
         z = f;
+        y = f;
         x = f;
     }
     inline float Length() const;
-    inline Vec3& operator+=(const Vec3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
 };
 
-static inline Vec3 operator*(const Vec3& v, float s) {
-    Vec3 r;
-    r.x = v.x * s;
-    r.y = v.y * s;
-    r.z = v.z * s;
-    return r;
-}
-
 extern "C" {
-extern float lbl_8027C4CC;
 float x_sqrt__Ff(float x);
 }
 
 inline float Vec3::Length() const {
-    return x_sqrt__Ff(y * y + x * x + z * z);
+    return x_sqrt__Ff(x * x + y * y + z * z);
 }
 
 extern "C" void fn_8018F14C(char* self, float dt) {
+    Vec3 scaled;
     volatile char pad[24];
-    float zero = lbl_8027C4CC;
+    float zero = 0.0f;
     float timer = *(float*)(self + 0x814);
-    if (timer <= zero)
+    if (!(timer > zero))
         return;
 
     timer -= dt;
@@ -53,14 +39,26 @@ extern "C" void fn_8018F14C(char* self, float dt) {
             } else {
                 curLen = zero;
             }
-            v->x *= curLen;
-            v->y *= curLen;
-            v->z *= curLen;
+            float x = v->x * curLen;
+            float y = v->y * curLen;
+            float z = v->z * curLen;
+            v->x = x;
+            v->y = y;
+            v->z = z;
         }
     }
 
-    if (*(float*)(self + 0x814) > lbl_8027C4CC) {
-        Vec3 scaled = *(Vec3*)(self + 0x808) * dt;
-        *(Vec3*)(self + 0x11C) += scaled;
+    if (*(float*)(self + 0x814) > 0.0f) {
+        Vec3* vel = (Vec3*)(self + 0x808);
+        Vec3* pos = (Vec3*)(self + 0x11C);
+        scaled.x = vel->x * dt;
+        scaled.y = vel->y * dt;
+        scaled.z = vel->z * dt;
+        pos->x += scaled.x;
+        Vec3* p = &scaled;
+        float y = pos->y + p->y;
+        float z = pos->z + p->z;
+        pos->y = y;
+        pos->z = z;
     }
 }
