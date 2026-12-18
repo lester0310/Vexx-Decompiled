@@ -22,7 +22,7 @@ Tracks all `NonMatching` units whose retail `.o` slices contain GameCube paired-
 | `[ ]` | `game/player_damage_hazard` | 2768 B | 33 | Pending | |
 | `[ ]` | `game/fn_8018ca1c` | 3024 B | 18 | Pending | Partially reconstructed (`3128/3024`) |
 | `[ ]` | `game/player_interact_switch` | 4444 B | 23 | Pending | |
-| `[ ]` | `game/fn_8018b1a8` | 5760 B | 33 | Pending | Partially reconstructed (`5912/5760`) |
+| `[x]` | `game/fn_8018b1a8` | 5760 B | 33 | Added | `1440/1440` `OK`, `0 asm`, DOL `OK` (`.rodata` split, engine inlines, shared `S` in Normalize) |
 | `[ ]` | `game/fn_8018d5ec` | 6324 B | 43 | Pending | Partially reconstructed (`5680/6324`) |
 
 ## Multi-Function / Suite Units (14)

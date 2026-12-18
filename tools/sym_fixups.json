@@ -1692,5 +1692,23 @@
       "SourcePosition__C10CCollision",
       "SourcePosition__10CCollisionCFv"
     ]
+  ],
+  "fn_8018b1a8.o": [
+    [
+      "FaceNormal__C10CCollision",
+      "FaceNormal__10CCollisionCFv"
+    ],
+    [
+      "FindClosestBlockingCollisionFromSphere__C6CLevelR10CCollisionPC6CActoriRC7vector3T4f",
+      "FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f"
+    ],
+    [
+      "HasAnyModeFlags__C6CActori",
+      "HasAnyModeFlags__6CActorCFi"
+    ],
+    [
+      "Refresh__C6CActor",
+      "Refresh__6CActorCFv"
+    ]
   ]
 }

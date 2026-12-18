@@ -1,232 +1,324 @@
-// Vexx (GJXP51), 0x8018B1A8–0x8018C828.
-// Actor terrain alignment, local tilt/roll and pivot compensation.
-// Recovered from retail instructions. NonMatching: scalar matrix products
-// replace the retail paired-single products; compiler scheduling also differs.
+// fn_8018B1A8 (5760 B), bone callback in the CPlayerObject family
+// (PS2 name suggestion: CPlayerObject::ActualLeaningRootBoneCallBack, medium).
+// Smooths the ground normal at this+0x3858 toward the collision/ground
+// normal, then builds the lean: tilt about the horizontal axis (plus an
+// optional roll about the bone's forward axis), compensates the 0.35 pivot,
+// and writes rotation * base to the matrix at this+0xEB8.
+//
+// Matrix inlines follow the engine math library (Identity, SetupAxisRotate, InvertSRT,
+// operator*(vector3)); the matrix product is the paired-single affine product.
+// Matching levers: vector3::Normalize keeps one scale variable S for both
+// branches (a global pseudo, so the scaled results are not tied to f1); one
+// function-scope vector `v` serves the axis copies and forward vectors (stack
+// layout); the output matrix is addressed as d + 0xEB8 (hoisted psq_l bases);
+// transforms return vector3(...) directly. Owns .rodata 0x8027C42C..0x8027C454.
 
-struct B1A8Vector { float x, y, z; };
-struct B1A8Matrix { float m[16]; };
-struct B1A8Collision { unsigned int words[26]; };
+typedef float ps_pair __attribute__((mode(PS)));
 
 extern "C" {
-extern float lbl_8027C42C, lbl_8027C430, lbl_8027C434, lbl_8027C438;
-extern float lbl_8027C43C, lbl_8027C440, lbl_8027C444, lbl_8027C448;
-extern float lbl_8027C44C, lbl_8027C450;
-int HasAnyModeFlags__6CActorCFi(void*, int);
-int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-    void*, B1A8Collision&, const void*, int, const B1A8Vector&, const B1A8Vector&, float);
-B1A8Vector FaceNormal__10CCollisionCFv(const B1A8Collision*);
-void* Refresh__6CActorCFv(void*);
-float x_MinAngleDiff__Fff(float, float);
 float x_1oversqrt__Ff(float);
 float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
 float x_cos__Ff(float);
 float x_sin__Ff(float);
+float x_MinAngleDiff__Fff(float, float);
 }
 
-static inline int B1A8Normalize(B1A8Vector& v) {
-    float length = v.y*v.y + v.x*v.x + v.z*v.z;
-    if (length >= lbl_8027C444) {
-        float scale = x_1oversqrt__Ff(length);
-        v.x *= scale; v.y *= scale; v.z *= scale;
-        return 1;
-    }
-    float x = v.x*lbl_8027C448;
-    float y = v.y*lbl_8027C448;
-    float z = v.z*lbl_8027C448;
-    length = y*y + x*x + z*z;
-    if (length >= lbl_8027C444) {
-        float scale = x_1oversqrt__Ff(length);
-        v.x = x*scale; v.y = y*scale; v.z = z*scale;
-        return 1;
-    }
-    return 0;
-}
+inline float x_abs(float a) { return (a < 0 ? (float)-a : a); }
 
-static inline void B1A8Identity(B1A8Matrix& a) {
-    a.m[0] = a.m[5] = a.m[10] = a.m[15] = lbl_8027C430;
-    a.m[1] = a.m[2] = a.m[3] = a.m[4] = lbl_8027C42C;
-    a.m[6] = a.m[7] = a.m[8] = a.m[9] = lbl_8027C42C;
-    a.m[11] = a.m[12] = a.m[13] = a.m[14] = lbl_8027C42C;
-}
+struct vector3 {
+    float X, Y, Z;
+    inline vector3() {}
+    inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
 
-static inline void B1A8Rotation(B1A8Matrix& a, const B1A8Vector& axis, float angle) {
-    float cosine = x_cos__Ff(angle);
-    float sine = x_sin__Ff(angle);
-    float one = lbl_8027C430;
-    float xx = axis.x*axis.x;
-    float yy = axis.y*axis.y;
-    float zz = axis.z*axis.z;
-    float xy = axis.x*axis.y*(one-cosine);
-    float xz = axis.x*axis.z*(one-cosine);
-    float yz = axis.y*axis.z*(one-cosine);
-    float xs = axis.x*sine, ys = axis.y*sine, zs = axis.z*sine;
-    a.m[0] = (one-xx)*cosine+xx;
-    a.m[5] = (one-yy)*cosine+yy;
-    a.m[10] = (one-zz)*cosine+zz;
-    a.m[1] = xy+zs; a.m[4] = xy-zs;
-    a.m[2] = xz-ys; a.m[8] = xz+ys;
-    a.m[6] = yz+xs; a.m[9] = yz-xs;
-    a.m[3] = a.m[7] = a.m[11] = lbl_8027C42C;
-    a.m[12] = a.m[13] = a.m[14] = lbl_8027C42C;
-    a.m[15] = one;
-}
-
-static inline B1A8Vector B1A8Point(const B1A8Matrix& a, const B1A8Vector& v) {
-    B1A8Vector result;
-    result.x = a.m[0]*v.x + a.m[4]*v.y + a.m[8]*v.z + a.m[12];
-    result.y = a.m[1]*v.x + a.m[5]*v.y + a.m[9]*v.z + a.m[13];
-    result.z = a.m[2]*v.x + a.m[6]*v.y + a.m[10]*v.z + a.m[14];
-    return result;
-}
-
-static inline B1A8Vector B1A8Direction(const B1A8Matrix& a, const B1A8Vector& v) {
-    B1A8Vector result;
-    result.x = a.m[0]*v.x + a.m[4]*v.y + a.m[8]*v.z;
-    result.y = a.m[1]*v.x + a.m[5]*v.y + a.m[9]*v.z;
-    result.z = a.m[2]*v.x + a.m[6]*v.y + a.m[10]*v.z;
-    return result;
-}
-
-static inline B1A8Matrix B1A8Product(const B1A8Matrix& a, const B1A8Matrix& b) {
-    B1A8Matrix result;
-    for (int col=0; col<4; ++col) {
-        for (int row=0; row<4; ++row) {
-            result.m[col*4+row] = a.m[row]*b.m[col*4] +
-                a.m[4+row]*b.m[col*4+1] + a.m[8+row]*b.m[col*4+2] +
-                a.m[12+row]*b.m[col*4+3];
+    inline bool Normalize() {
+        float S;
+        float L = X * X + Y * Y + Z * Z;
+        if (L >= 1e-7f) {
+            S = x_1oversqrt__Ff(L);
+            X *= S; Y *= S; Z *= S;
+            return true;
         }
+        float x = X * 1000000.0f;
+        float y = Y * 1000000.0f;
+        float z = Z * 1000000.0f;
+        L = x * x + y * y + z * z;
+        if (L >= 1e-7f) {
+            S = x_1oversqrt__Ff(L);
+            X = x * S; Y = y * S; Z = z * S;
+            return true;
+        }
+        return false;
     }
-    return result;
+};
+
+inline vector3 Cross(const vector3& V1, const vector3& V2) {
+    return vector3(V1.Y * V2.Z - V1.Z * V2.Y,
+                   V1.Z * V2.X - V1.X * V2.Z,
+                   V1.X * V2.Y - V1.Y * V2.X);
 }
 
-static inline void B1A8Inverse(B1A8Matrix& a) {
-    B1A8Matrix b = a;
-    float c0 = b.m[5]*b.m[10]-b.m[6]*b.m[9];
-    float c1 = b.m[4]*b.m[10]-b.m[6]*b.m[8];
-    float c2 = b.m[4]*b.m[9]-b.m[5]*b.m[8];
-    float determinant = b.m[0]*c0-b.m[1]*c1+b.m[2]*c2;
-    float magnitude = determinant;
-    if (magnitude < lbl_8027C42C) magnitude = -magnitude;
-    if (magnitude < lbl_8027C44C) return;
-    float reciprocal = lbl_8027C430/determinant;
-    a.m[0] = reciprocal*c0;
-    a.m[4] = -reciprocal*c1;
-    a.m[8] = reciprocal*c2;
-    a.m[1] = -reciprocal*(b.m[1]*b.m[10]-b.m[2]*b.m[9]);
-    a.m[5] = reciprocal*(b.m[0]*b.m[10]-b.m[2]*b.m[8]);
-    a.m[9] = -reciprocal*(b.m[0]*b.m[9]-b.m[1]*b.m[8]);
-    a.m[2] = reciprocal*(b.m[1]*b.m[6]-b.m[2]*b.m[5]);
-    a.m[6] = -reciprocal*(b.m[0]*b.m[6]-b.m[2]*b.m[4]);
-    a.m[10] = reciprocal*(b.m[0]*b.m[5]-b.m[1]*b.m[4]);
-    a.m[3] = a.m[7] = a.m[11] = lbl_8027C42C;
-    a.m[15] = lbl_8027C430;
-    a.m[12] = -(a.m[0]*b.m[12]+a.m[4]*b.m[13]+a.m[8]*b.m[14]);
-    a.m[13] = -(a.m[1]*b.m[12]+a.m[5]*b.m[13]+a.m[9]*b.m[14]);
-    a.m[14] = -(a.m[2]*b.m[12]+a.m[6]*b.m[13]+a.m[10]*b.m[14]);
+struct matrix4 {
+    union {
+        float M[4][4];
+        ps_pair ps[8];
+    };
+
+    inline matrix4() {}
+    inline matrix4(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3,
+                   ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
+        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+
+    inline void Identity() {
+        M[0][1] = M[0][2] = M[0][3] =
+        M[1][0] = M[1][2] = M[1][3] =
+        M[2][0] = M[2][1] = M[2][3] =
+        M[3][0] = M[3][1] = M[3][2] = 0.0f;
+
+        M[0][0] =
+        M[1][1] =
+        M[2][2] =
+        M[3][3] = 1.0f;
+    }
+
+    inline void ClearTranslation() {
+        M[3][0] = 0.0f;
+        M[3][1] = 0.0f;
+        M[3][2] = 0.0f;
+    }
+
+    inline void SetTranslation(const vector3& T) {
+        M[3][0] = T.X;
+        M[3][1] = T.Y;
+        M[3][2] = T.Z;
+    }
+
+    inline bool InvertSRT() {
+        matrix4 Src(*this);
+        float Determinant;
+        float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+        float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+
+        Determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+
+        if (x_abs(Determinant) < 0.0001f)
+            return false;
+
+        Determinant = 1.0f / Determinant;
+
+        M[0][0] =  Determinant * c1;
+        M[0][1] = -Determinant * (Src.M[0][1] * Src.M[2][2] - Src.M[0][2] * Src.M[2][1]);
+        M[0][2] =  Determinant * (Src.M[0][1] * Src.M[1][2] - Src.M[0][2] * Src.M[1][1]);
+        M[0][3] = 0.0f;
+
+        M[1][0] = -Determinant * c0;
+        M[1][1] =  Determinant * (Src.M[0][0] * Src.M[2][2] - Src.M[0][2] * Src.M[2][0]);
+        M[1][2] = -Determinant * (Src.M[0][0] * Src.M[1][2] - Src.M[0][2] * Src.M[1][0]);
+        M[1][3] = 0.0f;
+
+        M[2][0] =  Determinant * c2;
+        M[2][1] = -Determinant * (Src.M[0][0] * Src.M[2][1] - Src.M[0][1] * Src.M[2][0]);
+        M[2][2] =  Determinant * (Src.M[0][0] * Src.M[1][1] - Src.M[0][1] * Src.M[1][0]);
+        M[2][3] = 0.0f;
+
+        M[3][0] = -(Src.M[3][0] * M[0][0] + Src.M[3][1] * M[1][0] + Src.M[3][2] * M[2][0]);
+        M[3][1] = -(Src.M[3][0] * M[0][1] + Src.M[3][1] * M[1][1] + Src.M[3][2] * M[2][1]);
+        M[3][2] = -(Src.M[3][0] * M[0][2] + Src.M[3][1] * M[1][2] + Src.M[3][2] * M[2][2]);
+        M[3][3] = 1.0f;
+
+        return true;
+    }
+
+    inline void SetupAxisRotate(float Angle, const vector3& Axis) {
+        float cosq = x_cos__Ff(Angle);
+        float sinq = x_sin__Ff(Angle);
+
+        float cosq1 = 1.0f - cosq;
+        float xsinq = Axis.X * sinq;
+        float ysinq = Axis.Y * sinq;
+        float zsinq = Axis.Z * sinq;
+
+        float xx = Axis.X * Axis.X;
+        float yy = Axis.Y * Axis.Y;
+        float zz = Axis.Z * Axis.Z;
+
+        float xy = Axis.X * Axis.Y;
+        float yz = Axis.Y * Axis.Z;
+        float xz = Axis.X * Axis.Z;
+
+        M[0][0] = xx + ((1.0f - xx) * cosq);
+        M[0][1] = xy * cosq1 + zsinq;
+        M[0][2] = xz * cosq1 - ysinq;
+        M[0][3] = 0.0f;
+
+        M[1][0] = xy * cosq1 - zsinq;
+        M[1][1] = yy + ((1.0f - yy) * cosq);
+        M[1][2] = yz * cosq1 + xsinq;
+        M[1][3] = 0.0f;
+
+        M[2][0] = xz * cosq1 + ysinq;
+        M[2][1] = yz * cosq1 - xsinq;
+        M[2][2] = zz + ((1.0f - zz) * cosq);
+        M[2][3] = 0.0f;
+
+        M[3][0] = 0.0f;
+        M[3][1] = 0.0f;
+        M[3][2] = 0.0f;
+        M[3][3] = 1.0f;
+    }
+
+    inline vector3 operator*(const vector3& V) const {
+        return vector3(M[0][0] * V.X + M[1][0] * V.Y + M[2][0] * V.Z + M[3][0],
+                       M[0][1] * V.X + M[1][1] * V.Y + M[2][1] * V.Z + M[3][1],
+                       M[0][2] * V.X + M[1][2] * V.Y + M[2][2] * V.Z + M[3][2]);
+    }
+
+    inline vector3 TransformNoTranslate(const vector3& V) const {
+        return vector3(M[0][0] * V.X + M[1][0] * V.Y + M[2][0] * V.Z,
+                       M[0][1] * V.X + M[1][1] * V.Y + M[2][1] * V.Z,
+                       M[0][2] * V.X + M[1][2] * V.Y + M[2][2] * V.Z);
+    }
+};
+
+inline matrix4 operator*(const matrix4& a, const matrix4& b) {
+    return matrix4(
+        __builtin_ps_madds0(a.ps[4], b.ps[1], __builtin_ps_madds1(a.ps[2], b.ps[0], __builtin_ps_muls0(a.ps[0], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[1], __builtin_ps_madds1(a.ps[3], b.ps[0], __builtin_ps_muls0(a.ps[1], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[3], __builtin_ps_madds1(a.ps[2], b.ps[2], __builtin_ps_muls0(a.ps[0], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[3], __builtin_ps_madds1(a.ps[3], b.ps[2], __builtin_ps_muls0(a.ps[1], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[5], __builtin_ps_madds1(a.ps[2], b.ps[4], __builtin_ps_muls0(a.ps[0], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[5], __builtin_ps_madds1(a.ps[3], b.ps[4], __builtin_ps_muls0(a.ps[1], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[7], __builtin_ps_madds1(a.ps[2], b.ps[6], __builtin_ps_madds0(a.ps[0], b.ps[6], a.ps[6]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[7], __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7])))
+    );
 }
 
-static inline void B1A8Refresh(char* self) {
-    if ((unsigned char)self[0x32]) {
-        char* table = *(char**)(self+0x260);
-        char* descriptor = table+0x308;
-        char* adjusted = self+*(short*)descriptor;
-        void* parent = *(void**)(self+0x7C);
-        void* refreshed = parent ? Refresh__6CActorCFv(parent) : 0;
-        (*(void (**)(void*, void*))(descriptor+4))(adjusted, refreshed);
-        self[0x32] = 0;
+struct CActor {
+    void* Refresh() const;
+    int HasAnyModeFlags(int) const;
+};
+struct CCollision {
+    char pad[0x68];
+    vector3 FaceNormal() const;
+};
+struct CLevel {
+    int FindClosestBlockingCollisionFromSphere(CCollision&, const CActor*, int, const vector3&, const vector3&, float) const;
+};
+
+struct VSlot {
+    short delta;
+    short pad;
+    void (*fn)(void*, void*);
+};
+
+static inline void EnsureBone(char* d) {
+    if (d[50]) {
+        char* vtbl = *(char**)(d + 608);
+        VSlot* slot = (VSlot*)(vtbl + 776);
+        CActor* act = *(CActor**)(d + 124);
+        slot->fn(d + slot->delta, act ? act->Refresh() : 0);
+        d[50] = 0;
     }
 }
 
-static inline B1A8Vector B1A8Forward(char* self) {
-    B1A8Vector result;
-    B1A8Refresh(self); result.x = *(float*)(self+0x168);
-    B1A8Refresh(self); result.y = *(float*)(self+0x16C);
-    B1A8Refresh(self); result.z = *(float*)(self+0x170);
-    return result;
+static inline const matrix4& GetBone(char* d) {
+    EnsureBone(d);
+    return *(const matrix4*)(d + 328);
 }
 
-extern "C" B1A8Matrix* fn_8018B1A8(char* self, const B1A8Matrix& orientation,
-                                  const B1A8Matrix& base) {
-    B1A8Vector normal;
-    normal.x = normal.z = lbl_8027C42C;
-    normal.y = lbl_8027C430;
-    float blend = lbl_8027C434;
-    if (!HasAnyModeFlags__6CActorCFi(self, 0x400000)) {
-        if (*(int*)(self+0x3844)) {
-            B1A8Collision collision;
-            B1A8Vector downward;
-            downward.x = downward.z = lbl_8027C42C;
-            downward.y = lbl_8027C440;
-            blend = lbl_8027C438;
-            if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-                    *(void**)(self+0x58), collision, self, 3,
-                    *(B1A8Vector*)(self+0x48), downward, lbl_8027C43C))
-                normal = FaceNormal__10CCollisionCFv(&collision);
+static inline vector3 GetGroundNormal(char* d) {
+    return *(vector3*)(d + 0x98C);
+}
+
+#define OUT (*(matrix4*)(d + 0xEB8))
+
+extern "C" matrix4* fn_8018B1A8(char* d, const matrix4& orient, const matrix4& base, void* e) {
+    vector3 normal(0.0f, 1.0f, 0.0f);
+    float blend = 0.26f;
+
+    if (!((CActor*)d)->HasAnyModeFlags(0x400000)) {
+        if (*(int*)(d + 0x3844)) {
+            CCollision col;
+            blend = 0.13f;
+            const float radius = 0.07f;
+            vector3 down(0.0f, -1.5f, 0.0f);
+            if ((*(CLevel**)(d + 0x58))->FindClosestBlockingCollisionFromSphere(
+                    col, (const CActor*)d, 3, *(vector3*)(d + 0x48), down, radius))
+                normal = col.FaceNormal();
         } else {
-            normal = *(B1A8Vector*)(self+0x98C);
+            normal = GetGroundNormal(d);
         }
     }
-    B1A8Vector smoothed = *(B1A8Vector*)(self+0x3858);
-    smoothed.x += x_MinAngleDiff__Fff(normal.x, smoothed.x)*blend;
-    smoothed.y += x_MinAngleDiff__Fff(normal.y, smoothed.y)*blend;
-    smoothed.z += x_MinAngleDiff__Fff(normal.z, smoothed.z)*blend;
-    B1A8Normalize(smoothed);
-    *(B1A8Vector*)(self+0x3858) = smoothed;
 
-    B1A8Matrix inverse = orientation;
-    inverse.m[12] = inverse.m[13] = inverse.m[14] = lbl_8027C42C;
-    B1A8Matrix* output = (B1A8Matrix*)(self+0xEB8);
-    *(float*)(self+0x3864) = lbl_8027C42C;
-    B1A8Vector axis;
-    axis.x = -smoothed.z; axis.y = lbl_8027C42C; axis.z = smoothed.x;
-    if (!B1A8Normalize(axis)) {
-        *output = base;
-        return output;
+    vector3 smoothed = *(vector3*)(d + 0x3858);
+    smoothed.X += x_MinAngleDiff__Fff(normal.X, smoothed.X) * blend;
+    smoothed.Y += x_MinAngleDiff__Fff(normal.Y, smoothed.Y) * blend;
+    smoothed.Z += x_MinAngleDiff__Fff(normal.Z, smoothed.Z) * blend;
+    smoothed.Normalize();
+    *(vector3*)(d + 0x3858) = smoothed;
+
+    matrix4 inverse = orient;
+    inverse.ClearTranslation();
+    *(float*)(d + 0x3864) = 0.0f;
+
+    vector3 axis(-smoothed.Z, 0.0f, smoothed.X);
+    if (!axis.Normalize()) {
+        OUT = base;
+        return &OUT;
     }
-    B1A8Vector tangent;
-    tangent.x = axis.y*smoothed.z-axis.z*smoothed.y;
-    tangent.y = axis.z*smoothed.x-axis.x*smoothed.z;
-    tangent.z = axis.x*smoothed.y-axis.y*smoothed.x;
-    B1A8Normalize(tangent);
-    *output = inverse;
-    B1A8Inverse(*output);
-    float tilt = -x_atan2__Fff(tangent.y,
-        x_sqrt__Ff(tangent.z*tangent.z+tangent.x*tangent.x));
-    *(float*)(self+0x3864) = tilt;
-    B1A8Matrix rotation;
-    B1A8Identity(rotation);
-    B1A8Rotation(rotation, axis, tilt);
-    if (*(float*)(self+0x3878) != lbl_8027C42C) {
-        B1A8Vector forward = B1A8Forward(self);
-        B1A8Normalize(forward);
-        B1A8Matrix roll;
-        B1A8Identity(roll);
-        B1A8Rotation(roll, forward, *(float*)(self+0x3878));
-        rotation = B1A8Product(rotation, roll);
+
+    vector3 tangent = Cross(axis, smoothed);
+    tangent.Normalize();
+
+    OUT = inverse;
+    OUT.InvertSRT();
+
+    float horiz = x_sqrt__Ff(tangent.X * tangent.X + tangent.Z * tangent.Z);
+    float tilt = -x_atan2__Fff(tangent.Y, horiz);
+    *(float*)(d + 0x3864) = tilt;
+
+    matrix4 rotation;
+    rotation.Identity();
+    vector3 v = axis;
+    rotation.SetupAxisRotate(tilt, v);
+    if (*(float*)(d + 0x3878) != 0.0f) {
+        matrix4 roll;
+        roll.Identity();
+        v.X = GetBone(d).M[2][0];
+        v.Y = GetBone(d).M[2][1];
+        v.Z = GetBone(d).M[2][2];
+        v.Normalize();
+        roll.SetupAxisRotate(*(float*)(d + 0x3878), v);
+        rotation = rotation * roll;
     }
-    B1A8Vector pivot;
-    pivot.x = pivot.z = lbl_8027C42C; pivot.y = lbl_8027C450;
-    B1A8Vector displacement = B1A8Point(rotation, pivot);
-    displacement.y -= lbl_8027C450;
-    displacement = B1A8Direction(*output, displacement);
-    B1A8Identity(rotation);
-    B1A8Vector localAxis = B1A8Point(*output, axis);
-    B1A8Normalize(localAxis);
-    B1A8Rotation(rotation, localAxis, *(float*)(self+0x3864));
-    if (*(float*)(self+0x3878) != lbl_8027C42C) {
-        B1A8Vector forward = B1A8Forward(self);
-        forward = B1A8Point(*output, forward);
-        B1A8Normalize(forward);
-        B1A8Matrix roll;
-        B1A8Identity(roll);
-        B1A8Rotation(roll, forward, *(float*)(self+0x3878));
-        rotation = B1A8Product(rotation, roll);
+
+    vector3 pivot(0.0f, 0.35f, 0.0f);
+    pivot = rotation * pivot;
+    pivot.Y -= 0.35f;
+    pivot = OUT.TransformNoTranslate(pivot);
+
+    rotation.Identity();
+    v = axis;
+    v = OUT * v;
+    v.Normalize();
+    rotation.SetupAxisRotate(*(float*)(d + 0x3864), v);
+    if (*(float*)(d + 0x3878) != 0.0f) {
+        matrix4 roll;
+        roll.Identity();
+        v.X = GetBone(d).M[2][0];
+        v.Y = GetBone(d).M[2][1];
+        v.Z = GetBone(d).M[2][2];
+        v = OUT * v;
+        v.Normalize();
+        roll.SetupAxisRotate(*(float*)(d + 0x3878), v);
+        rotation = rotation * roll;
     }
-    rotation.m[12] = displacement.x;
-    rotation.m[13] = displacement.y;
-    rotation.m[14] = displacement.z;
-    *output = base;
-    *output = B1A8Product(rotation, *output);
-    return output;
+
+    rotation.SetTranslation(pivot);
+    OUT = base;
+    OUT = rotation * OUT;
+    return &OUT;
 }

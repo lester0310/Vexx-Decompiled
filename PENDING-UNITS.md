@@ -94,7 +94,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8015c890 | 57.9% | 0/1 fn | 764 B | next: `fn_8015C890` 57.9% (764 B)
 - [ ] fn_8015d670 | 57.1% | 0/1 fn | 536 B | next: `fn_8015D670` 57.1% (536 B) | PS2 name: `CLoadingScreen::CLoadingScreen` (high)
 - [ ] fn_80174920 | 52.6% | 0/1 fn | 656 B | next: `fn_80174920` 52.6% (656 B)
-- [ ] fn_8018b1a8 | 52.6% | 0/1 fn | 5.6 KB | next: `fn_8018B1A8` 52.6% (5.6 KB) | PS2 name: `CPlayerObject::ActualLeaningRootBoneCallBack` (medium)
 - [ ] setglobalfingertoselectedheartactor | 51.4% | 0/1 fn | 936 B | next: `SetGlobalFingerToSelectedHeartActor` 51.4% (936 B)
 - [ ] fn_8018ca1c | 50.0% | 0/1 fn | 3.0 KB | next: `fn_8018CA1C` 50.0% (3.0 KB) | PS2 name: `CPlayerObject::ActualLeaningSpineBoneCallBack` (low)
 - [ ] fn_8019ef88 | 49.3% | 0/1 fn | 524 B | next: `fn_8019EF88` 49.3% (524 B)
