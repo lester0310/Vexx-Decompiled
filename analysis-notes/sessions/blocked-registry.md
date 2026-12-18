@@ -1,5 +1,12 @@
 # Functionally complete, toolchain-blocked units
 
+## fn_80166250: 28-byte frame gap (2026-12-18)
+
+`fn_80166250` (`CRecentPlayerAttacks::Update`) has exact size, with
+**301/315** instructions equal. Only the frame differs: retail reserves 28
+more bytes of locals above the purge-time `victim` and debug-colour slots. See
+[fn_80166250](../units/fn_80166250/index.md).
+
 ## player_interact_switch: .rodata alignment across a TU boundary (2026-12-18)
 
 `player_interact_switch` (`fn_80184CA8`) has exact size, with **970/1111**
