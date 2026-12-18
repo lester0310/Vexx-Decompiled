@@ -45,7 +45,7 @@ The active build-unit assembly files contain 409 direct calls to Delete, 63 to
 the copy constructor, and 79 to the C-string constructor. These are static call
 sites, not runtime counts. All active code units had corresponding assembly.
 Individual caller addresses/files/lines are retained in
-[evidence/string-lifecycle-active-callgraph.json](evidence/string-lifecycle-active-callgraph.json).
+[evidence/string-lifecycle-active-callgraph.json](../runs/evidence-data/string-lifecycle-active-callgraph.json).
 
 The earlier step-two index scanned every assembly file in the build tree. Stale
 files from old split configurations inflated some incoming-call counts (547 for

@@ -73,7 +73,7 @@ checkout) fails under the stock compiler — `verify_unit` reports
 `3.9.3-v1.79-off` front end. It was left `NonMatching`.
 
 The complete restored list is in
-[`matching-regression-2026-11-20-recovered-units.txt`](matching-regression-2026-11-20-recovered-units.txt).
+[`matching-regression-2026-11-20-recovered-units.txt`](../runs/evidence-data/matching-regression-2026-11-20-recovered-units.txt).
 
 ### Gates after restoration
 

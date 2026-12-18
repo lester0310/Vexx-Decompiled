@@ -70,7 +70,7 @@ and assembly checks are recorded in
 
 ## Separate prototype diagnostic: `fn_801981dc`
 
-This diagnostic is superseded by the [36/36 shared-exit promotion](fn_801981dc-matching-2026-11-19.md), which supplies the required argument and uses the correct return declaration. The following paragraphs describe the earlier, unpromoted experiments.
+This diagnostic is superseded by the [36/36 shared-exit promotion](../units/fn_801981DC/2026-11-19-matching.md), which supplies the required argument and uses the correct return declaration. The following paragraphs describe the earlier, unpromoted experiments.
 
 This unit remains NonMatching; its production source was not changed.
 The original reconstruction declares `fn_800D5944` as returning `void`,

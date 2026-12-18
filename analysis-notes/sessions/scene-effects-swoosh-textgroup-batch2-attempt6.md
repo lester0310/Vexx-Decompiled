@@ -2,7 +2,7 @@
 
 Neon, the combined stock-flag candidate passes **28/30** with the six scratch symbol mappings from Attempt 5. `fn_80083878` now matches 113/113 using a separate reference-parameter `InRangeRef` for the history function. Using that reference template globally regressed `fn_80082BD8` to 236/232, so the combined candidate retains by-value `InRange` for that function.
 
-`fn_80082CC0` remains 86/88 after introducing `assignName`; `fn_80082AB0` remains 284/296 and was kept from Attempt 5. No exact general C++ idiom for that integer CR0 lifetime was established by the lookup: the Matching collision query does show `mfcr r29` at 0x1e8 and `mtcrf 128,r29` at 0x3d0 across code and calls, but it involves a floating-point comparison. `view_convert_point` also uses CR save/restore in its prologue/epilogue, which is not the same evidence. See [collision disassembly and source](../work/scene-effects-swoosh-textgroup/batch2-attempt6-precedent.md).
+`fn_80082CC0` remains 86/88 after introducing `assignName`; `fn_80082AB0` remains 284/296 and was kept from Attempt 5. No exact general C++ idiom for that integer CR0 lifetime was established by the lookup: the Matching collision query does show `mfcr r29` at 0x1e8 and `mtcrf 128,r29` at 0x3d0 across code and calls, but it involves a floating-point comparison. `view_convert_point` also uses CR save/restore in its prologue/epilogue, which is not the same evidence. See [collision disassembly and source](work/scene-effects-swoosh-textgroup/batch2-attempt6-precedent.md).
 
 For symbol conventions, existing Matching `x_string_search.cpp`, `x_string_mutation.cpp` and `x_string_copy_ctor.cpp` declare or define the retail spelling with `extern "C"`; class-scoped compiler spellings in this experiment are mapped only in a separate scratch object via objcopy. `tools/symfix.py` supports per-object symbol mappings. Any future integration must prove these mappings in a full retail link. No asm or production change was made.
 
@@ -39,4 +39,4 @@ For symbol conventions, existing Matching `x_string_search.cpp`, `x_string_mutat
 | `fn_80083B38` | OK 14/14 |
 | `fn_80083B70` | OK 54/54 |
 
-[Two remaining source/disassembly comparisons](../work/scene-effects-swoosh-textgroup/batch2-attempt6-diffs.md) · [Attempt 5 fn_80082CC0 scheduler trace](../work/scene-effects-swoosh-textgroup/batch2-attempt6-sched2.md). Candidate: `batch2-attempt6-combined.cpp` / `batch2-attempt6-combined-fixed.o` in the work folder. No promotion; retail DOL SHA-1 remains OK.
+[Two remaining source/disassembly comparisons](work/scene-effects-swoosh-textgroup/batch2-attempt6-diffs.md) · [Attempt 5 fn_80082CC0 scheduler trace](work/scene-effects-swoosh-textgroup/batch2-attempt6-sched2.md). Candidate: `batch2-attempt6-combined.cpp` / `batch2-attempt6-combined-fixed.o` in the work folder. No promotion; retail DOL SHA-1 remains OK.

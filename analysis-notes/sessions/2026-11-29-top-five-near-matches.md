@@ -4,7 +4,7 @@ Selected by descending dashboard fuzzy score among configure.py NonMatching unit
 
 ## Outcome
 
-fn_8017fe1c promoted at 60/60, 240/240 bytes. asmcheck, full linked DOL SHA-1, report and dashboard gates passed. Follow-up work also promoted fn_8016cd20 at 174/174 and fn_80176ff4 at 68/68. player_shadow_energy and bosses_cmummyball remain open. The follow-up additionally promoted fn_80176224 at 92/92; see [additional promotion evidence](additional-near-match-promotions-2026-11-29.md).
+fn_8017fe1c promoted at 60/60, 240/240 bytes. asmcheck, full linked DOL SHA-1, report and dashboard gates passed. Follow-up work also promoted fn_8016cd20 at 174/174 and fn_80176ff4 at 68/68. player_shadow_energy and bosses_cmummyball remain open. The follow-up additionally promoted fn_80176224 at 92/92; see [additional promotion evidence](2026-11-29-additional-near-match-promotions.md).
 
 | Unit | Starting strict result | Best tested result |
 | --- | --- | --- |

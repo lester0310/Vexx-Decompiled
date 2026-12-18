@@ -23,4 +23,4 @@ Argon's diagnosis of the `mismatch_context()` selection bug is confirmed for the
 
 ## Luna sweep
 
-The 95%-or-higher fuzzy queue had 17 units. Sixteen completed three attempts; the final suite stopped during attempt two because the Codex account reached its usage limit. There were no promotions and no new verified score gains. The [full run report](../agent-runs/2026-11-17_120223.md) contains the results, hypotheses, source paths, and assembly diffs. The dashboard fuzzy percentage is not the exact verifier score and can read 100% for a NonMatching unit.
+The 95%-or-higher fuzzy queue had 17 units. Sixteen completed three attempts; the final suite stopped during attempt two because the Codex account reached its usage limit. There were no promotions and no new verified score gains. The [full run report](../runs/agent-runs/2026-11-17_120223.md) contains the results, hypotheses, source paths, and assembly diffs. The dashboard fuzzy percentage is not the exact verifier score and can read 100% for a NonMatching unit.

@@ -16,7 +16,7 @@ This note records the assistant's work in the Vexx decompilation repository and 
 
 This commit updated the GC DVD implementation and declarations, and refreshed the dashboard generator/output. Its source work is in `archived/src/game/GC_DVD.cpp`, `src/game/GC_DVD.hpp`, and `src/game/platform_gc_dvd_subsystem_suite.cpp`.
 
-The associated report, [gc-dvd-refinement-match-report.md](../archived/analysis-notes/gc-dvd-refinement-match-report.md), records the recovered DVD subsystem layout and function matching status. At the time of that report, it listed 11 of 20 routines at 100% match and documented ProDG, zero-inline-assembly, and retail DOL hash checks. Those are historical recorded results, not fresh verification from this log.
+The associated report, [gc-dvd-refinement-match-report.md](../../archived/analysis-notes/gc-dvd-refinement-match-report.md), records the recovered DVD subsystem layout and function matching status. At the time of that report, it listed 11 of 20 routines at 100% match and documented ProDG, zero-inline-assembly, and retail DOL hash checks. Those are historical recorded results, not fresh verification from this log.
 
 ### `093aae4` — progress notes and evidence
 
@@ -48,7 +48,7 @@ The most recent prior ObjDiff result recorded in the working-session context was
 
 ### Other GC DVD routines
 
-The existing [GC DVD matching report](../archived/analysis-notes/gc-dvd-refinement-match-report.md) and [archived DVD matching handoff](../archived/docs/handoff/GC_DVD_MATCHING_HANDOFF.md) hold the wider subsystem inventory and prior findings. Earlier feedback recorded high fuzzy scores for `GAMECUBE_Open` (99.731705%), `GAMECUBE_Synchronize` (98.26271%), and `GAMECUBE_Close` (90%), plus exact ObjDiff matches for `InitAsyncLoad`/`DVD_InitModule` in a prior candidate run. These are historical results; they were not reproduced during this final documentation task.
+The existing [GC DVD matching report](../../archived/analysis-notes/gc-dvd-refinement-match-report.md) and [archived DVD matching handoff](../../archived/docs/handoff/GC_DVD_MATCHING_HANDOFF.md) hold the wider subsystem inventory and prior findings. Earlier feedback recorded high fuzzy scores for `GAMECUBE_Open` (99.731705%), `GAMECUBE_Synchronize` (98.26271%), and `GAMECUBE_Close` (90%), plus exact ObjDiff matches for `InitAsyncLoad`/`DVD_InitModule` in a prior candidate run. These are historical results; they were not reproduced during this final documentation task.
 
 ## Permuter experiment
 

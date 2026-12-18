@@ -16,7 +16,7 @@ During this sprint, we completed the secondary quest targeting `adonis-singh/re4
 - **Game Units Complete**: **73 / 74 units** (**98.95%** of configured game units)
 - **Target DOL Verification**: `build/GJXP51/main.dol: OK` (SHA-1: `8b48e23a123a4a5509f5ee924bda11bfc780b76e`)
 - **Native Linux Host Tests**: **10 / 10 test suites PASS** clean with ASan/UBSan (`python3 native/build.py --sanitize`)
-- **Automated Dashboard**: Generated on every `ninja` run at [`analysis-notes/decomp_progress_dashboard.html`](decomp_progress_dashboard.html)
+- **Automated Dashboard**: Generated on every `ninja` run at [`analysis-notes/decomp_progress_dashboard.html`](../decomp_progress_dashboard.html)
 
 ---
 
@@ -35,7 +35,7 @@ ChatGPT or any future agent can and should run these tools directly from the wor
 
 ## 3. Reference Documentation Created
 
-- **[`docs/sn_gcc_matching_guide.md`](../docs/sn_gcc_matching_guide.md)**: Comprehensive reference manual covering:
+- **[`docs/sn_gcc_matching_guide.md`](../../docs/sn_gcc_matching_guide.md)**: Comprehensive reference manual covering:
   - **Haifa Scheduler Priorities**: Critical path latency, dependent counts, and stream order (LUID) tie-breaking rules.
   - **Codeless Register Laundering**: How `__asm__ ("" : "+r"(x))` breaks unwanted compiler optimizations (e.g. constant folding and GCSE frame-address hoisting) without generating instructions.
   - **Register Allocator Mechanics**: Local allocation (`local-alloc.c`, never assigns `r31`) vs Global allocation (`global.c`, assigns `r31`, `r30`, ... descending).
@@ -59,7 +59,7 @@ ChatGPT or any future agent can and should run these tools directly from the wor
 - **Address**: `0x80014EA8` | **Target Size**: `432 B` (108 instructions)
 - **Current Status**: **Exact 432-byte size parity (108 instructions)**.
 - **Symbol**: `reserve__Q25x_std6stringFUi`
-- **Current Source**: [`src/game/x_string_reserve.cpp`](../src/game/x_string_reserve.cpp)
+- **Current Source**: [`src/game/x_string_reserve.cpp`](../../src/game/x_string_reserve.cpp)
 - **Remaining Instruction Difference**:
   Running `python3 tools/fdiff.py game/x_string_reserve --all -n 200` reveals that all branch targets, stack frames (`-0x20(r1)`), and registers are aligned, with only a minor scheduler tie around `bl x_memcpy_pointer`:
 
@@ -85,11 +85,11 @@ In Target:
 2. The stores `*object = new_data` (`stw r30, 0x0(r28)`) and `base->length = length` (`stw r27, 0x0(r31)`) are issued in the load latency slot after `lwz r0, m_EmptyData@l(r9)`.
 
 **Recommended Test for ChatGPT**:
-In [`src/game/x_string_reserve.cpp`](../src/game/x_string_reserve.cpp), apply a dependency anchor between the zeroing store and the `x_memcpy_pointer` arguments, or adjust the statement ordering around `old_data != m_EmptyData`:
+In [`src/game/x_string_reserve.cpp`](../../src/game/x_string_reserve.cpp), apply a dependency anchor between the zeroing store and the `x_memcpy_pointer` arguments, or adjust the statement ordering around `old_data != m_EmptyData`:
 ```bash
 python3 tools/fdiff.py game/x_string_reserve
 ```
-Once the diff shows only local branch relocations, change `Object(NonMatching, "game/x_string_reserve.cpp")` to `Object(Matching, "game/x_string_reserve.cpp")` in [`configure.py`](../configure.py), run `ninja`, and verify `main.dol: OK`.
+Once the diff shows only local branch relocations, change `Object(NonMatching, "game/x_string_reserve.cpp")` to `Object(Matching, "game/x_string_reserve.cpp")` in [`configure.py`](../../configure.py), run `ninja`, and verify `main.dol: OK`.
 
 ---
 
@@ -98,4 +98,4 @@ Once the diff shows only local branch relocations, change `Object(NonMatching, "
 1. **Finish Span 4 (100% of Game Code Baseline)**:
    Matching `x_string_reserve.cpp` completes all 74 currently configured game units (41,088 bytes).
 2. **Launch Span 5**:
-   Proceed to the next assembly span identified in [`analysis-notes/sessions/step-one-grounded-address-map.md`](sessions/step-one-grounded-address-map.md) (e.g. `0x80016B00` string helpers or `0x80015C30`).
+   Proceed to the next assembly span identified in [`analysis-notes/sessions/step-one-grounded-address-map.md`](step-one-grounded-address-map.md) (e.g. `0x80016B00` string helpers or `0x80015C30`).

@@ -128,7 +128,7 @@ adding the 8-byte bias range (`0x8027FD18`–`0x8027FD20`) to its unit split and
 verifying with `--allow-section-symbols`; reconfiguring shrank the surrounding
 auto-rodata blobs, the constant landed at the retail address, and the DOL SHA
 stayed valid. See
-[`fn_801a5484-match-2026-11-14.md`](fn_801a5484-match-2026-11-14.md).
+[`fn_801a5484-match-2026-11-14.md`](../units/fn_801A5484/2026-11-14-match.md).
 
 The split-ownership fix applies when the named label is a single 8-byte bias
 constant that can be owned by one unit's split without overlapping another

@@ -12,7 +12,7 @@ The current agent's separately compiled `/tmp/opencode/try/*.argon_audit.o` obje
 
 ## `fn_8019a1c0` follow-up
 
-Current source below; retail/candidate detailed assembly comparison is in [the rescue brief](fn_8019a1c0-rescue-brief.md) and [the run report](../agent-runs/2026-11-17_134445.md). Baseline 51/56. The 0x5c–0x74 gap is allocation of `thisOffset`, `isNull`, and the `subfic` scratch, as recorded in the rescue brief. Liveness claims are compiler-stage hypotheses, not facts that can be inferred solely from the final assembly.
+Current source below; retail/candidate detailed assembly comparison is in [the rescue brief](../units/fn_8019A1C0/rescue-brief.md) and [the run report](../runs/agent-runs/2026-11-17_134445.md). Baseline 51/56. The 0x5c–0x74 gap is allocation of `thisOffset`, `isNull`, and the `subfic` scratch, as recorded in the rescue brief. Liveness claims are compiler-stage hypotheses, not facts that can be inferred solely from the final assembly.
 
 ```cpp
 // NONMATCHING: 51/56 instructions (residual BB4 local-alloc r0/r11 swap and r7 subfic scratch)

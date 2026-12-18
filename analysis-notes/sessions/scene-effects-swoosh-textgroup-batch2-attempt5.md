@@ -39,4 +39,4 @@ The repository contains declaration-only `__asm__` aliases, and asmcheck explici
 | `fn_80083B38` | OK 14/14 |
 | `fn_80083B70` | OK 54/54 |
 
-[Remaining sources and disassemblies](../work/scene-effects-swoosh-textgroup/batch2-attempt5-diffs.md) · [Attempt 4 RTL, jump, CSE and scheduler traces](../work/scene-effects-swoosh-textgroup/batch2-attempt5-attempt4-rtl.md). Source and renamed object are retained as `batch2-attempt5.cpp` and `batch2-attempt5-fixed.o` in the work folder. No production edit or promotion was made.
+[Remaining sources and disassemblies](work/scene-effects-swoosh-textgroup/batch2-attempt5-diffs.md) · [Attempt 4 RTL, jump, CSE and scheduler traces](work/scene-effects-swoosh-textgroup/batch2-attempt5-attempt4-rtl.md). Source and renamed object are retained as `batch2-attempt5.cpp` and `batch2-attempt5-fixed.o` in the work folder. No production edit or promotion was made.

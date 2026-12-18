@@ -1,7 +1,7 @@
 # Near-match batch 3 promotions — 2026-12-09
 
 This batch was 15 units picked because their residual diffs looked like levers from batch 2
-([near-match-batch2-promotions-2026-12-09.md](near-match-batch2-promotions-2026-12-09.md)).
+([near-match-batch2-promotions-2026-12-09.md](2026-12-09-near-match-batch2-promotions.md)).
 All 15 are now matched and promoted. So are the backups `fn_8019e5bc` and
 `chudlinkevent_apply`. Every promotion passed:
 

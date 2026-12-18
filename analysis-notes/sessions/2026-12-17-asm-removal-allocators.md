@@ -1,0 +1,98 @@
+# Inline asm removed from five allocator units (2026-12-17)
+
+## Summary
+
+Five units that were `Matching` but used inline asm and register pins now
+match with pure C++ and **0 asm instructions**. `actor_list_init` is still
+blocked and keeps its asm. `AudioInstance`, `bucket_core` and `x_memcpy` were
+out of scope (user request).
+
+| Unit | Symbol | Result |
+|---|---|---|
+| `allocator_callbacks` | `fn_801597B0` | OK 24/24, 0 asm |
+| `string_allocate` | `fn_80159860` | OK 24/24, 0 asm |
+| `allocator_context_allocate` | `fn_80159910` | OK 24/24, 0 asm |
+| `allocator_context_debug` | `fn_80159970` | OK 28/28, 0 asm |
+| `allocator_context_release` | `fn_801599E0` | OK 23/23, 0 asm |
+| `actor_list_init` | `list<safe_ptr<CActor>>::list(const A &)` | blocked, best 6/14 without asm |
+
+Gates: `ninja build/GJXP51/main.dol` and `shasum -a 1 -c config/GJXP51/build.sha1`
+OK (`8b48e23a…`); `asmcheck.py` 0 for all five; report and dashboard regenerated.
+
+The `extern ... __asm__("__nwa__FUiPCci")` declaration stays in the
+allocate units. It is a symbol alias, emits no code, and is ignored by
+`asmcheck.py` (same form as 44 other matched units).
+
+## Lever 1: record-form `mr.` for a null test after an if/else
+
+Retail:
+
+```
+bl fn_8024F6EC / li r3,0     ; two arms set r3
+mr.  r3,r3                   ; record-form move = test
+bne  skip
+```
+
+The natural `if (!block) block = game_allocate_bytes(total);` gives
+`cmpwi r3,0`. Copying the merged value into a fresh local first makes combine
+fold the copy and the compare into `or.`:
+
+```cpp
+void *block;
+if (total <= 256) block = fn_8024F6EC(pool, total);
+else block = 0;
+void *result = block;          // the lever
+if (!result) result = game_allocate_bytes(total);
+```
+
+Shapes tried and rejected for `fn_801597B0`: ternary initializer (23/24),
+`unsigned int *` result (23/24), `block = 0` then `if` (size 92/96),
+`char *` result (23/24), typed header write (23/24).
+
+## Lever 2: keep `lwz -4(rX)` and `addi` apart (no `lwzu`)
+
+`fn_801599E0` retail reads the size header and then decrements the pointer
+from two copies of the argument (`mr r3,r4; mr r9,r3`). Every form that
+derived both from one `char *` gave `lwzu` (size 80/92). A second typed view
+of the original pointer matches:
+
+```cpp
+char *block = static_cast<char *>(pointer);
+if (block) {
+    unsigned int *header = static_cast<unsigned int *>(pointer);
+    block -= allocator_header_size;
+    if (header[-1] <= 256) ... else if (block) delete[] block;
+}
+```
+
+A `static inline` wrapper around the sibling `fn_80159810` body did not help
+(size 80/92).
+
+## Blocker: `actor_list_init` (empty-class byte copy)
+
+Retail copies one byte of `root.allocator_4` (an empty `x_std::allocator`) to a
+16-byte stack frame, then stores `previous = 0`, `next = 0` through a separate
+`&root` base, then `previous = &links`, `count = 0`, `next = &links`:
+
+```
+lbz r11,4(r9); addi r10,r9,4; addi r8,r9,8; stb r11,8(r1)
+stw r0,8(r10); stw r0,4(r10); stw r8,12(r9); stw r0,16(r9); stw r8,8(r9)
+```
+
+Findings, about 150 candidates in all:
+
+- GCC 2.95 elides copy construction and copy assignment of an empty class, so
+  no `A` copy ever loads the byte (best 52/56 bytes, `stb` of an unset
+  register).
+- A one-element `char` array copy is deleted as dead (size 40/56).
+- `volatile char copy = *(char *)&r->allocator_4;` restores all 14
+  instructions, but the byte store sinks below the zero stores and the
+  registers rotate. Best 6/14 across store orders, `static inline` pointer
+  routing and a named `&root.links`.
+- Routing the zero stores through `root_storage *r = &root;` reproduces the
+  separate `&root` base register.
+
+Next experiments: give the allocator a non-empty layout only in this unit's
+view (would change `actor_list.hpp` for five other units, so check the
+DOL SHA-1), or reproduce the original inline `root_storage` constructor that
+takes `A` by value.

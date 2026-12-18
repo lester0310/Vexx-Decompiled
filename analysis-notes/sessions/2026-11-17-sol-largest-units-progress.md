@@ -1,6 +1,6 @@
 # Sol largest-unit run and progress audit — 2026-11-17
 
-The Sol run targeted three large NonMatching suites, three attempts per unit. The first two completed all three attempts. The third stopped during attempt 2 after the Codex usage limit was reached; attempt 3 was not run. No full unit was promoted. The full [run report](../agent-runs/2026-11-17_160212.md) contains per-function verifier output, candidate paths, hypotheses and assembly comparisons.
+The Sol run targeted three large NonMatching suites, three attempts per unit. The first two completed all three attempts. The third stopped during attempt 2 after the Codex usage limit was reached; attempt 3 was not run. No full unit was promoted. The full [run report](../runs/agent-runs/2026-11-17_160212.md) contains per-function verifier output, candidate paths, hypotheses and assembly comparisons.
 
 ## Saved and verified in game source
 

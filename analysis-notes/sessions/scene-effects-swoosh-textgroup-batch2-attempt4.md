@@ -35,6 +35,6 @@ Neon, the stock `-O2 -G0` scratch candidate passes **25/30** relocation-aware ch
 | `fn_80083B38` | OK 14/14 |
 | `fn_80083B70` | OK 54/54 |
 
-Full current source plus both disassemblies for the five misses: [attempt 4 diffs](../work/scene-effects-swoosh-textgroup/batch2-attempt4-diffs.md). [GCSE dumps for fn_800829AC and fn_80082AB0](../work/scene-effects-swoosh-textgroup/batch2-attempt4-gcse.md) preserve the full function-pass output.
+Full current source plus both disassemblies for the five misses: [attempt 4 diffs](work/scene-effects-swoosh-textgroup/batch2-attempt4-diffs.md). [GCSE dumps for fn_800829AC and fn_80082AB0](work/scene-effects-swoosh-textgroup/batch2-attempt4-gcse.md) preserve the full function-pass output.
 
 The candidate uses the direct `bool` expression variant for `loaded`; the `IsLoaded()` helper variant remains untested. It uses the requested inverted InRange guard and parser macro. `fn_80082CC0` uses a scoped real `x_std::string` with automatic destruction. Its generated symbols and control flow still require verification. Candidate source and renamed object remain in `analysis-notes/work/scene-effects-swoosh-textgroup/`. There were no production changes or promotions.

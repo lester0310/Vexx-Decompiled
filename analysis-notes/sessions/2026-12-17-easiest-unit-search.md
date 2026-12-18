@@ -1,10 +1,10 @@
 # Easiest-unit search: fn_8018f2d0 and fn_8018afb4/fn_8018c828 (2026-12-17)
 
 **Update:** `fn_8018afb4` and `fn_8018c828` were later promoted at 125/125 in `45d35bf`; see
-[fn_8018afb4-match-2026-12-17.md](fn_8018afb4-match-2026-12-17.md). `fn_8018f2d0` is still open. It reached 163/165 later the same day; see [fn_8018f2d0-near-match-2026-12-17.md](fn_8018f2d0-near-match-2026-12-17.md).
+[fn_8018afb4-match-2026-12-17.md](../units/fn_8018AFB4/2026-12-17-match.md). `fn_8018f2d0` is still open. It reached 163/165 later the same day; see [fn_8018f2d0-near-match-2026-12-17.md](../units/fn_8018F2D0/2026-12-17-near-match.md).
 Neither unit was promoted in the first pass. This note records the ranking, the root causes found and every source family
 tried, so the next attempt does not repeat them. Scripts and result tables are in
-[`../work/easiest-unit-2026-12-17/`](../work/easiest-unit-2026-12-17/).
+[`../work/easiest-unit-2026-12-17/`](work/easiest-unit-2026-12-17/).
 
 ## Ranking of NonMatching units
 
@@ -23,7 +23,7 @@ The 2026-12-08 stock sweep table includes units that have since been promoted. F
 
 ## fn_8018f2d0: 159/165
 
-> Superseded: the unit is now at 163/165 with retail registers. The analysis below covers the 159 source. See [fn_8018f2d0-near-match-2026-12-17.md](fn_8018f2d0-near-match-2026-12-17.md).
+> Superseded: the unit is now at 163/165 with retail registers. The analysis below covers the 159 source. See [fn_8018f2d0-near-match-2026-12-17.md](../units/fn_8018F2D0/2026-12-17-near-match.md).
 
 ### Residual
 
@@ -81,7 +81,7 @@ Allocator facts confirmed from `GC source code/.../local-alloc.c` and the dumps:
 
 ## fn_8018afb4 / fn_8018c828: 98/125 (resolved)
 
-Resolved by forwarding the unused fourth parameter to the callee. See [fn_8018afb4-match-2026-12-17.md](fn_8018afb4-match-2026-12-17.md).
+Resolved by forwarding the unused fourth parameter to the callee. See [fn_8018afb4-match-2026-12-17.md](../units/fn_8018AFB4/2026-12-17-match.md).
 The allocator is local-alloc, not global (one basic block), so the global priorities below were the wrong model.
 
 ### Residual

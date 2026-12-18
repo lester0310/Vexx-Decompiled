@@ -54,4 +54,4 @@ OK fn_80083B38 14/14
 OK fn_80083B70 54/54
 ```
 
-[Real-new scheduler trace](../work/scene-effects-swoosh-textgroup/batch2-attempt10-real-new-sched2.md). The compiler displays scheduling priorities/dependencies, but the claimed allocation scheduling cause remains an interpretation, not separately proven by a controlled byte-only change; see the unsigned-byte/placement variant results above.
+[Real-new scheduler trace](work/scene-effects-swoosh-textgroup/batch2-attempt10-real-new-sched2.md). The compiler displays scheduling priorities/dependencies, but the claimed allocation scheduling cause remains an interpretation, not separately proven by a controlled byte-only change; see the unsigned-byte/placement variant results above.

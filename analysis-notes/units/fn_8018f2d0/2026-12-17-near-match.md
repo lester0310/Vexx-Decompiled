@@ -4,7 +4,7 @@
 The source in `src/game/fn_8018f2d0.cpp` now scores **163/165**, up from 159,
 with zero asm. Every register matches retail.
 
-Work files: [`analysis-notes/work/fn_8018f2d0-2026-12-17/`](../work/fn_8018f2d0-2026-12-17/README.md).
+Work files: [`analysis-notes/work/fn_8018f2d0-2026-12-17/`](../../sessions/work/fn_8018f2d0-2026-12-17/README.md).
 
 ## Residual
 
@@ -39,7 +39,7 @@ so combine would not fold `c0`. That merged M10 and M12 into one register
    deletes the load. Final code is unchanged.
 
 This is the load counterpart of the vanishing-copy lever in
-[fn_8018afb4](fn_8018afb4-match-2026-12-17.md): an insn that exists in sched1
+[fn_8018afb4](../fn_8018afb4/2026-12-17-match.md): an insn that exists in sched1
 and local-alloc but not in the output. See playbook §2.9.
 
 ## Why the last pair does not move

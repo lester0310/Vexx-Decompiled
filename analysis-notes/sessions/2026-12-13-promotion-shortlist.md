@@ -2,7 +2,7 @@
 
 ## December 14, 2026 · Next ten
 
-**10 promotions, including 8 of the original 10.** See the [first pair](timers-and-candidates-2026-12-14.md) and [second pair](player-slots-and-vector-test-2026-12-14.md) for verification notes. The [six latest promotions](turns-vectors-and-switch-2026-12-14.md) include two additional pending units. The original ranks 5 and 8 remain open.
+**10 promotions, including 8 of the original 10.** See the [first pair](2026-12-14-timers-and-candidates.md) and [second pair](2026-12-14-player-slots-and-vector-test.md) for verification notes. The [six latest promotions](2026-12-14-turns-vectors-and-switch.md) include two additional pending units. The original ranks 5 and 8 remain open.
 
 This ranking favors small, localized differences in single-function units. It excludes blocked or active entries and files with uncommitted source edits. Fuzzy scores come from the GJXP51 report. Gap is the compiled instruction count minus retail. Offsets refer to retail code. A zero gap still requires strict verification.
 
@@ -49,8 +49,8 @@ The inline rotationY helper scopes the angles temporary so the position can reus
 
 ### player_combo_counter
 
-The [promotion](player_combo_counter-2026-12-14.md) reached 57/57 by sharing the delta and taking the base constant’s address early. The previous source matched 53/57. At offsets 0x48, 0x4C, 0x54 and 0x5C, ProDG used f13 for the positive threshold and f0 for the difference. Retail uses f12 and f1. Sharing a delta between branches fixes those operations but changes the input and scale registers. Keep the positive scale assignment and both clamp paths.
+The [promotion](2026-12-14-player-combo-counter.md) reached 57/57 by sharing the delta and taking the base constant’s address early. The previous source matched 53/57. At offsets 0x48, 0x4C, 0x54 and 0x5C, ProDG used f13 for the positive threshold and f0 for the difference. Retail uses f12 and f1. Sharing a delta between branches fixes those operations but changes the input and scale registers. Keep the positive scale assignment and both clamp paths.
 
 ### fn_801ae968
 
-The [final promotion](fn_801ae968-2026-12-14.md) used native allocation and reordered the field initializers to match 72/72.
+The [final promotion](../units/fn_801AE968/2026-12-14-notes.md) used native allocation and reordered the field initializers to match 72/72.

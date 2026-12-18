@@ -39,6 +39,6 @@ The combined candidate incorporates your supplied structures and bodies, with `X
 | `fn_80083B38` | OK 14/14 |
 | `fn_80083B70` | OK 54/54 |
 
-Full retail and candidate disassemblies for all 12 remaining misses: [batch2-attempt2-diffs.md](../work/scene-effects-swoosh-textgroup/batch2-attempt2-diffs.md). The first combined build is also preserved as `batch2.cpp` / `batch2-fixed.o` / `batch2-results.txt`; the current best is `batch2-attempt2.cpp` / `batch2-attempt2-fixed.o` / `batch2-attempt2-results.txt` in the same work folder.
+Full retail and candidate disassemblies for all 12 remaining misses: [batch2-attempt2-diffs.md](work/scene-effects-swoosh-textgroup/batch2-attempt2-diffs.md). The first combined build is also preserved as `batch2.cpp` / `batch2-fixed.o` / `batch2-results.txt`; the current best is `batch2-attempt2.cpp` / `batch2-attempt2-fixed.o` / `batch2-attempt2-results.txt` in the same work folder.
 
 No production source, split, configuration, or promotion changes were made. The existing DOL hash remains OK.

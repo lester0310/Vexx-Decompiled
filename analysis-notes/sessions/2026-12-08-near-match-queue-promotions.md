@@ -1,6 +1,6 @@
 # Near-match queue promotions — 2026-12-08
 
-Source: the ranked same-size queue in [stock-sweep-2026-12-08.md](stock-sweep-2026-12-08.md)
+Source: the ranked same-size queue in [stock-sweep-2026-12-08.md](2026-12-08-stock-sweep.md)
 (first 15 rows). Each promotion below passed every gate under stock SN ProDG 3.9.3:
 `verify_unit.py game/<unit> --all` N/N, `asmcheck.py` 0, and
 `ninja && sha1sum -c config/GJXP51/build.sha1` (`main.dol: OK`).

@@ -1,6 +1,6 @@
 # Forty promotion candidates — Argon handoff (2026-11-16)
 
-> **Update, 2026-11-16:** `fn_80197a34` and `fn_80194668` are now promoted; all required checks passed. Their dossiers below preserve the earlier pre-promotion snapshot. The remaining 38 units are the current work queue. See [promotion evidence](fn_80197a34-fn_80194668-matches-2026-11-16.md).
+> **Update, 2026-11-16:** `fn_80197a34` and `fn_80194668` are now promoted; all required checks passed. Their dossiers below preserve the earlier pre-promotion snapshot. The remaining 38 units are the current work queue. See [promotion evidence](../units/fn_80197A34/2026-11-16-fn-80194668-matches.md).
 
 ## Scope and confidence
 
@@ -17,11 +17,11 @@ Existing register pins are being left as they are at the user's request. New or 
 3. For a candidate to be promoted: verify all functions, run `python3 tools/asmcheck.py game/<unit>`, check source for pins/asm, promote in `configure.py`, build `ninja build/GJXP51/main.dol` and run `sha1sum -c config/GJXP51/build.sha1`; then run `ninja build/GJXP51/report.json` and `python3 tools/generate_dashboard.py`. Update blocker registry and write evidence after gates pass. Observe repository rules and preserve existing working-tree edits.
 4. When reporting experiments, include candidate source shape, compilation flags, exact verifier output, code size, first differing offset and semantic caveats. Relocation-aware verifier and DOL SHA are the authorities, not fuzzy scores.
 
-See [compiler lever playbook](compiler-lever-playbook.md), [blocked registry](blocked-registry.md), [near-match triage](near-match-triage-2026-11-12.md), and [previous blueprint tests](blueprint-candidate-tests-2026-11-16.md). Earlier tmp harness paths in notes may no longer exist. `tools/ngccc.py` currently cannot find its documented native cc1plus in this checkout; the fresh checks here used the stock `ngccc.exe` command emitted by `ninja -t commands`, outside the sandbox because wibo needs a blocked syscall.
+See [compiler lever playbook](../evidence/compiler-lever-playbook.md), [blocked registry](blocked-registry.md), [near-match triage](2026-11-12-near-match-triage.md), and [previous blueprint tests](2026-11-16-blueprint-candidate-tests.md). Earlier tmp harness paths in notes may no longer exist. `tools/ngccc.py` currently cannot find its documented native cc1plus in this checkout; the fresh checks here used the stock `ngccc.exe` command emitted by `ninja -t commands`, outside the sandbox because wibo needs a blocked syscall.
 
-> **Update:** `fn_8019479c` was promoted at 44/44 after the split-pointer vector experiment. See [cluster sweep](cluster-sweep-2026-11-16.md).
+> **Update:** `fn_8019479c` was promoted at 44/44 after the split-pointer vector experiment. See [cluster sweep](2026-11-16-cluster-sweep.md).
 
-> **Constant audit:** `fn_80161d70` retail and compiled bias bytes are equal, but frame and ownership remain unresolved; see [constant ownership investigation](fn_80161d70-constant-ownership-2026-11-16.md).
+> **Constant audit:** `fn_80161d70` retail and compiled bias bytes are equal, but frame and ownership remain unresolved; see [constant ownership investigation](../units/fn_80161D70/2026-11-16-constant-ownership.md).
 
 ## Next work groups from Argon
 
@@ -32,7 +32,7 @@ See [compiler lever playbook](compiler-lever-playbook.md), [blocked registry](bl
 
 These are experiment leads, not demonstrated fixes.
 
-> Update: `fn_801ae42c` promoted at 61/61; [evidence](fn_801ae42c-match-2026-11-16.md). The original queue now has 36 remaining units.
+> Update: `fn_801ae42c` promoted at 61/61; [evidence](../units/fn_801AE42C/2026-11-16-match.md). The original queue now has 36 remaining units.
 
 ## Candidate dossiers
 

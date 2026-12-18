@@ -4,9 +4,9 @@ Neon, the inline `LoadDefault` helper brings `fn_80082AB0` to **73/74**, exact 2
 
 The explicit-return helper variant was 312/296 bytes. The candidate `existing` pointer and `operator=` return-type changes did not close `fn_80082CC0`. Follow-up count probes on the 73/74 base (`int`, unsigned, and `>0 || <0`) stayed 73/74; byte division grew to 300 bytes and a short count to 304. Narrowing has potentially different behavior and was diagnostic only.
 
-A scan of 1,456 report-Matching objects whose immediate source contains no `asm` or `__asm__` tokens found no window satisfying the requested integer cmpwi/mfcr/branch/call/mtcrf/branch pattern, and one `srawi.`/branch window. This excludes immediate-source asm only; transitive headers were not audited. See [precedents and source](../work/scene-effects-swoosh-textgroup/batch2-attempt8-precedents.md).
+A scan of 1,456 report-Matching objects whose immediate source contains no `asm` or `__asm__` tokens found no window satisfying the requested integer cmpwi/mfcr/branch/call/mtcrf/branch pattern, and one `srawi.`/branch window. This excludes immediate-source asm only; transitive headers were not audited. See [precedents and source](work/scene-effects-swoosh-textgroup/batch2-attempt8-precedents.md).
 
-ProDG rejected `-fsched-verbose=9` as invalid, so no priority/weight conclusion can be drawn from it. [Non-verbose sched1/sched2 traces](../work/scene-effects-swoosh-textgroup/batch2-attempt8-scheduler.md) are preserved. [Attempt 7 short-count disassembly](../work/scene-effects-swoosh-textgroup/batch2-attempt8-short-disassembly.md) is also included. Existing string units use direct `extern "C"` names and `tools/symfix.py` supports per-object mappings; the experiment's six aliases remain scratch-only.
+ProDG rejected `-fsched-verbose=9` as invalid, so no priority/weight conclusion can be drawn from it. [Non-verbose sched1/sched2 traces](work/scene-effects-swoosh-textgroup/batch2-attempt8-scheduler.md) are preserved. [Attempt 7 short-count disassembly](work/scene-effects-swoosh-textgroup/batch2-attempt8-short-disassembly.md) is also included. Existing string units use direct `extern "C"` names and `tools/symfix.py` supports per-object mappings; the experiment's six aliases remain scratch-only.
 
 | Function | Result |
 | --- | --- |
@@ -41,4 +41,4 @@ ProDG rejected `-fsched-verbose=9` as invalid, so no priority/weight conclusion 
 | `fn_80083B38` | OK 14/14 |
 | `fn_80083B70` | OK 54/54 |
 
-[Remaining source and disassemblies](../work/scene-effects-swoosh-textgroup/batch2-attempt8-diffs.md) · [Targeted probes](../work/scene-effects-swoosh-textgroup/batch2-attempt8-probes.txt) · [Signed-count probes](../work/scene-effects-swoosh-textgroup/batch2-attempt8b-probes.txt). No production edit, split, or promotion was made.
+[Remaining source and disassemblies](work/scene-effects-swoosh-textgroup/batch2-attempt8-diffs.md) · [Targeted probes](work/scene-effects-swoosh-textgroup/batch2-attempt8-probes.txt) · [Signed-count probes](work/scene-effects-swoosh-textgroup/batch2-attempt8b-probes.txt). No production edit, split, or promotion was made.

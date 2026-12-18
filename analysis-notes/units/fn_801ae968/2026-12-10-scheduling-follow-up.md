@@ -1,6 +1,6 @@
 # fn_801ae968 initialization scheduling — 2026-12-10
 
-The saved [55/72 candidate](../work/near-match-open/fn_801ae968/best_55of72.cpp) reproduced under stock ProDG. Selective volatile access and statement-order changes produced a new [60/72 candidate](../work/near-match-open/fn_801ae968/best_60of72.cpp). Both objects are 288 bytes. The unit remains `NonMatching`, and the current DOL still matches retail byte for byte.
+The saved [55/72 candidate](../../sessions/work/near-match-open/fn_801ae968/best_55of72.cpp) reproduced under stock ProDG. Selective volatile access and statement-order changes produced a new [60/72 candidate](../../sessions/work/near-match-open/fn_801ae968/best_60of72.cpp). Both objects are 288 bytes. The unit remains `NonMatching`, and the current DOL still matches retail byte for byte.
 
 | Stock probe | Match | First mismatch |
 | --- | --- | --- |
@@ -27,4 +27,4 @@ The saved candidate reproduced at 60/72. Strict verification reports differences
 | Ordinary stack store for the first fill value | 60/72 |
 | Volatile `514` load before the `518` and `51C` loads | 59/72. The three value reads follow retail order, but the address setup and FPR assignment still differ. |
 
-The native allocation experiment follows [the `fn_8019ec60` allocation fix](fn_8019ec60-focused-promotion-2026-11-18.md). Its alias information changed the schedule but did not improve the score. Moving the flag, vtable and float assignments into the first fill call's argument expressions, and moving initialization into an inline constructor, did not beat 60/72. The dead-reassignment pattern from [the queue promotions](near-match-queue-promotions-2026-12-08.md) also failed to improve the two uses of `518`. Sweeps over individual address and value declarations, volatile qualifiers, and the independent store order did not find an exact schedule.
+The native allocation experiment follows [the `fn_8019ec60` allocation fix](../fn_8019ec60/2026-11-18-focused-promotion.md). Its alias information changed the schedule but did not improve the score. Moving the flag, vtable and float assignments into the first fill call's argument expressions, and moving initialization into an inline constructor, did not beat 60/72. The dead-reassignment pattern from [the queue promotions](../../sessions/2026-12-08-near-match-queue-promotions.md) also failed to improve the two uses of `518`. Sweeps over individual address and value declarations, volatile qualifiers, and the independent store order did not find an exact schedule.

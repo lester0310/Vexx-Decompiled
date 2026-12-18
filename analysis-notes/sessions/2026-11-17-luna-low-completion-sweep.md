@@ -1,6 +1,6 @@
 # Luna low-completion sweep — 2026-11-17
 
-Two attempts per unit with `gpt-6-luna`; promotion enabled. Dashboard fuzzy scores were used only for selection. No unit was promoted or achieved a verified whole-unit score gain. The [full run report](../agent-runs/2026-11-17_154355.md) includes candidate source diffs, per-function verifier output, assembly comparisons, and prompt logs.
+Two attempts per unit with `gpt-6-luna`; promotion enabled. Dashboard fuzzy scores were used only for selection. No unit was promoted or achieved a verified whole-unit score gain. The [full run report](../runs/agent-runs/2026-11-17_154355.md) includes candidate source diffs, per-function verifier output, assembly comparisons, and prompt logs.
 
 ## Results
 

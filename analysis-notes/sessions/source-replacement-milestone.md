@@ -1,9 +1,9 @@
 # Verified source replacement milestone — 2026-10-30
 
 Current: **4728 matching and linked code bytes, 66 functions, 46 linked objects**.
-See [sessions/memory-and-character-helpers.md](sessions/memory-and-character-helpers.md) for the
+See [sessions/memory-and-character-helpers.md](memory-and-character-helpers.md) for the
 latest additions and ten native checks. Previous milestone:
-[sessions/allocator-utilities-and-random.md](sessions/allocator-utilities-and-random.md).
+[sessions/allocator-utilities-and-random.md](allocator-utilities-and-random.md).
 The sections below retain historical results.
 
 ## Current milestone: actor handles

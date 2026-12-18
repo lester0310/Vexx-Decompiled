@@ -87,7 +87,7 @@ Promotion sequence:
 4. `ninja build/GJXP51/report.json && python3 tools/generate_dashboard.py`.
 5. Remove the `actor_damaged` row (registry #80) from
    [`blocked-registry.md`](blocked-registry.md) /
-   [`blocked-registry.json`](blocked-registry.json), and write a dated
+   [`blocked-registry.json`](../evidence/blocked-registry.json), and write a dated
    promotion note.
 
 Do not rebuild or promote anything before checking that the working-tree
@@ -565,7 +565,7 @@ Success criteria: `OK fn_80184B88 72/72`, 288 B, frame 16.
 - Source: [`fn_801a37a0.cpp`](../../src/game/fn_801a37a0.cpp)
 - Current verifier: **`OK fn_801A37A0 63/63`** (252 B, frame 0x30)
 - `asmcheck`: 0 instructions; `configure.py` entry is now `Object(Matching, ...)`.
-- Evidence: [`actor_damaged-fn_801a37a0-promotions-2026-11-16.md`](actor_damaged-fn_801a37a0-promotions-2026-11-16.md)
+- Evidence: [`actor_damaged-fn_801a37a0-promotions-2026-11-16.md`](2026-11-16-actor-damaged-fn-801a37a0-promotions.md)
 
 The unit was solved with the H1+H2+H3 levers from the original rescue brief,
 combined as a single `float result` variable instead of early returns:
@@ -964,17 +964,17 @@ last UID; for the frame cluster, whether the pad is actually reserved in the
 
 ### 7.5 Reference notes
 
-- [`compiler-lever-playbook.md`](compiler-lever-playbook.md) — symptom → lever
+- [`compiler-lever-playbook.md`](../evidence/compiler-lever-playbook.md) — symptom → lever
   index; §2.1 shared `tmp`, §2.2 container3, §2.3 two-arg call, §2.4
   pointer-`mr` sandwich, §3 frame padding / `cror` / rodata.
-- [`fn-80196b10-match-2026-11-14.md`](fn-80196b10-match-2026-11-14.md) —
+- [`fn-80196b10-match-2026-11-14.md`](../units/fn_80196B10/2026-11-14-match.md) —
   verified pointer-`mr` shape and the `cse.c`/`insert_regs` mechanism.
-- [`mr-class-reopening-2026-11-14.md`](mr-class-reopening-2026-11-14.md) —
+- [`mr-class-reopening-2026-11-14.md`](2026-11-14-mr-class-reopening.md) —
   which direct transfers failed (`fn_801ad12c`, `fn_801ad038`,
   `fn_8019a1c0`, `fn_80193624`).
-- [`argon-40-promotion-candidates-2026-11-16.md`](argon-40-promotion-candidates-2026-11-16.md)
+- [`argon-40-promotion-candidates-2026-11-16.md`](2026-11-16-argon-40-promotion-candidates.md)
   — queue and per-unit leads.
-- [`fn_801a7a48-rescue-2026-11-13.md`](fn_801a7a48-rescue-2026-11-13.md) —
+- [`fn_801a7a48-rescue-2026-11-13.md`](../units/fn_801A7A48/2026-11-13-rescue.md) —
   full rescue format and the `f30`/`f31` priority math (not needed here).
 
 ---

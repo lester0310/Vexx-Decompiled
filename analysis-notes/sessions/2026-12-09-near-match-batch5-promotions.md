@@ -1,7 +1,7 @@
 # Near-match batch 5 promotions — 2026-12-09
 
 This batch had 15 units, chosen because their remaining diffs matched levers from batches 3–4
-([batch 3](near-match-batch3-promotions-2026-12-09.md), [batch 4](near-match-batch4-promotions-2026-12-09.md)).
+([batch 3](2026-12-09-near-match-batch3-promotions.md), [batch 4](2026-12-09-near-match-batch4-promotions.md)).
 14 matched and were promoted. Each passed all four gates:
 
 - `verify_unit --all` reports OK N/N.

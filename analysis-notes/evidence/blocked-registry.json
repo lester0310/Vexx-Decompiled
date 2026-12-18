@@ -1130,5 +1130,14 @@
     "total": 125,
     "class": "resolved",
     "notes": "MATCHED in 45d35bf. See fn_8018afb4-match-2026-12-17.md"
+  },
+  {
+    "unit": "actor_list_init",
+    "matched": 14,
+    "total": 14,
+    "class": "asm-retained/empty-class-byte-copy",
+    "matched_functions": 1,
+    "total_functions": 1,
+    "notes": "Matching only with inline asm (11 instructions). Pure C++ best 6/14: GCC 2.95 elides empty-class copies, and a volatile char copy restores the instructions but not the register and store order. See sessions/2026-12-17-asm-removal-allocators.md."
   }
 ]

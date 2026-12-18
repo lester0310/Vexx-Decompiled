@@ -4,7 +4,7 @@ Neon, the verified scratch candidate passes **29/30**. The retail DOL string at 
 
 `fn_80082CC0` remains 86/88: the two adjacent instructions at 0x944 and 0x948 are swapped. The real-`new` experiment also scored 86/88 but its first failure is the allocation symbol relocation `__builtin_new` vs `__nw__FUi`, so its score is not evidence that its other instructions are equivalent. Its scratch constructor uses an inline wrapper around `fn_800AD8E8` and a real `x_std::string`, and emits a real `__builtin_new` call; that allocation ABI mapping has not been audited for integration.
 
-The correct GCC 2.95 spelling `-fsched-verbose-9` was accepted. In BB 6 the sched2 output records `Ready list (t = 8): 169 171 163`, then issues 163 on LSU and 171 on IU2; full [sched1](../work/scene-effects-swoosh-textgroup/batch2-attempt9-sched.md) and [sched2](../work/scene-effects-swoosh-textgroup/batch2-attempt9-sched2.md) traces are retained. They do not explicitly print the ready-list sort priority or register weight, so the exact tiebreak remains an inference.
+The correct GCC 2.95 spelling `-fsched-verbose-9` was accepted. In BB 6 the sched2 output records `Ready list (t = 8): 169 171 163`, then issues 163 on LSU and 171 on IU2; full [sched1](work/scene-effects-swoosh-textgroup/batch2-attempt9-sched.md) and [sched2](work/scene-effects-swoosh-textgroup/batch2-attempt9-sched2.md) traces are retained. They do not explicitly print the ready-list sort priority or register weight, so the exact tiebreak remains an inference.
 
 Existing matching string implementations expose retail spellings via `extern "C"` wrappers, while `tools/symfix.py` supports audited per-object renames. This candidate uses six scratch objcopy renames for the member spellings and `CTextGroup::Unload`; they still require full-link verification before promotion.
 
@@ -62,4 +62,4 @@ Key to Flags:
 
 ```
 
-[Remaining disassemblies](../work/scene-effects-swoosh-textgroup/batch2-attempt9-cc0-diffs.md). No production changes or promotion.
+[Remaining disassemblies](work/scene-effects-swoosh-textgroup/batch2-attempt9-cc0-diffs.md). No production changes or promotion.

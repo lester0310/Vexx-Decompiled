@@ -1,6 +1,6 @@
 # fn_801ad12c focused continuation — 2026-11-19
 
-This investigation was superseded by the 66/66 promotion documented in [fn_801ad12c-matching-2026-11-19.md](fn_801ad12c-matching-2026-11-19.md). The earlier production baseline was NonMatching at 260/264 bytes. The restored-copy candidate reaches 264 bytes and scores 55/66 without padding, or 57/66 with padding. These scores include unnormalized helper symbol names. The padding restores frame size but shifts iterator slots. The restored list copy is scheduled before the begin call. No candidate passed strict verification.
+This investigation was superseded by the 66/66 promotion documented in [fn_801ad12c-matching-2026-11-19.md](2026-11-19-matching.md). The earlier production baseline was NonMatching at 260/264 bytes. The restored-copy candidate reaches 264 bytes and scores 55/66 without padding, or 57/66 with padding. These scores include unnormalized helper symbol names. The padding restores frame size but shifts iterator slots. The restored list copy is scheduled before the begin call. No candidate passed strict verification.
 
 ## Candidate source diff
 
