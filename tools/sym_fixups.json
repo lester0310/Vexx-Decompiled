@@ -1,4 +1,14 @@
 {
+  "fn_8015d264.o": [
+    [
+      "ScreenWidth__5CGameCFv",
+      "CGame::ScreenWidth"
+    ],
+    [
+      "ScreenHeight__5CGameCFv",
+      "CGame::ScreenHeight"
+    ]
+  ],
   "fn_801744cc.o": [
     [
       "Position__12CWallClimber",

@@ -649,7 +649,7 @@ config.libs = [
         Object(Matching, "game/cheartcounter_valuetoshow.cpp"),
         Object(Matching, "game/fn_8015d0fc.cpp"),
         Object(Matching, "game/fn_8015d128.cpp"),
-        Object(NonMatching, "game/fn_8015d264.cpp"),
+        Object(Matching, "game/fn_8015d264.cpp"),
         Object(Matching, "game/fn_8015d49c.cpp"),
         Object(Matching, "game/fn_8015d4c4.cpp"),
         Object(Matching, "game/fn_8015d4f4.cpp"),

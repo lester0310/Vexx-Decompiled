@@ -1,16 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015d264
-// Address: 0x8015D264 - 0x8015D49C (size 0x238)
-// Symbol: fn_8015D264
-
 extern "C" {
-extern const float lbl_80275580; // 0.0f
-extern const float lbl_80275584; // 1.0f
-extern const double lbl_80275588; // 0x4330000080000000
-extern const float lbl_80275590; // 0.21f
-extern const float lbl_80275594; // 3.14159f
-extern const float lbl_80275598; // 0.5f
-extern const float lbl_8027559C; // 0.26f
-extern const float lbl_802755A0; // 1.01f
+
+extern const float lbl_802755A0;
 extern void* _g_Game;
 
 void fn_80130308(void* self, float t);
@@ -19,13 +9,20 @@ int ScreenHeight__5CGameCFv(void*);
 float x_cos__Ff(float);
 void fn_8013011C(void* self);
 
+static inline float CosLerp(float a, float b, float t) {
+    float c = x_cos__Ff(t * 3.14159265f);
+    float f = (1.0f - c) * 0.5f;
+    return f * (b - a) + a;
+}
+
 void fn_8015D264(char* self) {
+    volatile int pad[16];
     int state = *(int*)(self + 80);
     if (state == 3) {
         return;
     }
 
-    if (*(float*)(self + 92) == lbl_80275580) {
+    if (*(float*)(self + 92) == 0.0f) {
         return;
     }
 
@@ -33,9 +30,9 @@ void fn_8015D264(char* self) {
     if (state == 0) {
         t = *(float*)(self + 84) / *(float*)(self + 88);
     } else if (state == 1) {
-        t = lbl_80275584 - (*(float*)(self + 84) / *(float*)(self + 88));
+        t = 1.0f - (*(float*)(self + 84) / *(float*)(self + 88));
     } else {
-        t = lbl_80275584;
+        t = 1.0f;
     }
 
     fn_80130308(self, t);
@@ -43,28 +40,26 @@ void fn_8015D264(char* self) {
     float screenW = (float)ScreenWidth__5CGameCFv(_g_Game);
     float screenH = (float)ScreenHeight__5CGameCFv(_g_Game);
 
-    float f26 = t * lbl_80275594;
-    float cos1 = x_cos__Ff(f26);
-
-    char* vtbl = *(char**)(self + 76);
-    short adj1 = *(short*)(vtbl + 48);
-    void (*setSize)(void*, float, float) = *(void (**)(void*, float, float))(vtbl + 52);
-
-    float f30 = ((lbl_80275584 - cos1) * lbl_80275598) * lbl_80275590 + lbl_80275580;
-    setSize(self + adj1, (screenW + lbl_80275584) / *(float*)(self + 92), (screenH * lbl_80275590) / *(float*)(self + 96));
-
-    short adj2 = *(short*)(vtbl + 40);
-    void (*setPos)(void*, float, float) = *(void (**)(void*, float, float))(vtbl + 44);
-    setPos(self + adj2, lbl_80275580, f30 - lbl_80275590);
-
+    float pos = CosLerp(0.0f, 0.21f, t);
+    {
+        char* vt = *(char**)(self + 76);
+        (*(void (**)(void*, float, float))(vt + 52))(self + *(short*)(vt + 48), (screenW + 1.0f) / *(float*)(self + 92), (screenH * 0.21f) / *(float*)(self + 96));
+    }
+    {
+        char* vt = *(char**)(self + 76);
+        (*(void (**)(void*, float, float))(vt + 44))(self + *(short*)(vt + 40), 0.0f, pos - 0.21f);
+    }
     fn_8013011C(self);
 
-    float cos2 = x_cos__Ff(f26);
-    float f28 = ((lbl_80275584 - cos2) * lbl_80275598) * lbl_8027559C + lbl_80275580;
-    setSize(self + adj1, (screenW + lbl_80275584) / *(float*)(self + 92), (screenH * lbl_8027559C) / *(float*)(self + 96));
-
-    setPos(self + adj2, lbl_80275580, lbl_802755A0 - f28);
-
+    float pos2 = CosLerp(0.0f, 0.26f, t);
+    {
+        char* vt = *(char**)(self + 76);
+        (*(void (**)(void*, float, float))(vt + 52))(self + *(short*)(vt + 48), (screenW + 1.0f) / *(float*)(self + 92), (screenH * 0.26f) / *(float*)(self + 96));
+    }
+    {
+        char* vt = *(char**)(self + 76);
+        (*(void (**)(void*, float, float))(vt + 44))(self + *(short*)(vt + 40), 0.0f, lbl_802755A0 - pos2);
+    }
     fn_8013011C(self);
 }
 }
