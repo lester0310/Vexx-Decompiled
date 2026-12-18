@@ -12,7 +12,7 @@ void fn_801B4018(void* self) {
 
     if (*(int*)((char*)self + 0x518) != 0) {
         *(int*)((char*)self + 0x638) = 1;
-        register void* dest asm("r30") = (char*)self + 0x558;
+        void* dest = (char*)self + 0x558;
         void* sp_target = __rf__17safe_ptrCFv((char*)self + 0x580);
         fn_801D3550(dest, (char*)sp_target + 0x48);
 
