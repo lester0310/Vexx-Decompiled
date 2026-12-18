@@ -12,7 +12,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
-- [ ] player_shore_reach | 97.9% | 0/1 fn | 380 B | next: `fn_80179508` 97.9% (380 B) | PS2 name: `CPlayerObject::PositionBetweenHandsOnPole` (high)
 - [ ] fn_80179a58 | 97.1% | 0/1 fn | 592 B | next: `fn_80179A58` 97.1% (592 B) | PS2 name: `CPlayerObject::WallJumpFacing` (low)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)
 - [~] fn_80175a7c | 90.6% | 0/1 fn | 384 B | next: `fn_80175A7C` 90.6% (384 B) | PS2 name: `CPlayerObject::BounceBack` (high)
@@ -124,7 +123,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8018d5ec | 29.7% | 0/1 fn | 6.2 KB | next: `fn_8018D5EC` 29.7% (6.2 KB) | PS2 name: `CPlayerObject::FootTrackingBoneCallBack` (low)
 - [ ] fn_80164168 | 27.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 27.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
 - [ ] platform_gc_video_vram_suite | 26.6% | 12/31 fn | 4.5 KB | next: `fn_8000C14C` 50.7% (844 B)
-- [ ] collision_part_ctor | 25.6% | 1/4 fn | 356 B | next: `fn_80122740` 83.0% (100 B) | PS2 name: `CCollisionPart::~CCollisionPart` (high)
 - [ ] collision_octree_traverse | 23.8% | 0/1 fn | 740 B | next: `fn_8011F39C` 23.8% (740 B) | PS2 name: `CCollisionOctree::FindCollisionFromSphere` (high)
 - [ ] platform_audio_hardware_driver_suite | 22.6% | 8/112 fn | 18.8 KB | next: `fn_8001A260` 70.0% (8 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 304/467 fn | 102.3 KB | next: `fn_800588B4` 99.9% (736 B) | PS2 name: `CLinkEvent::ParseProperty` (high) | blocked: multi-function-recovery
