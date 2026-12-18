@@ -44,7 +44,8 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
   (class, method and argument types). Generate the list once with
   `python3 tools/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv`,
   then `grep -i <fn_name> analysis-notes/runs/ps2-gc-function-matches.tsv`.
-  Names are suggestions (about 91–97% correct by method), not facts: confirm
+  The `confidence` column is high (94–100% correct on held-out names),
+  medium (85–95%) or low (about 65%). All are suggestions, not facts: confirm
   against the code before relying on them, and do not rename symbols in bulk.
 - **Machine output** (dumps, bundles, run logs) goes in `analysis-notes/runs/`,
   which is git-ignored.
