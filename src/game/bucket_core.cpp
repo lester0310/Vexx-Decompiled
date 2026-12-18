@@ -47,16 +47,16 @@ extern "C" void *fn_80207BE0(MemoryBucket *bucket)
             remove_page(bucket->partial, page);
             add_page(bucket->full, page);
         }
-    } else if (BucketPage *empty_page = bucket->empty.head) {
-        result = pop_slot(empty_page);
-        remove_page(bucket->empty, empty_page);
-        add_page(bucket->partial, empty_page);
+    } else if (BucketPage *page = bucket->empty.head) {
+        result = pop_slot(page);
+        remove_page(bucket->empty, page);
+        add_page(bucket->partial, page);
     } else {
-        BucketPage *new_page = fn_80207978(bucket->payload_bytes, bucket->blocks_per_page, bucket->arena);
-        new_page->next = new_page;
-        new_page->previous = new_page;
-        result = pop_slot(new_page);
-        add_page(bucket->partial, new_page);
+        BucketPage *page = fn_80207978(bucket->payload_bytes, bucket->blocks_per_page, bucket->arena);
+        page->next = page;
+        page->previous = page;
+        result = pop_slot(page);
+        add_page(bucket->partial, page);
     }
     return result;
 }

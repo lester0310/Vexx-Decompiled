@@ -96,3 +96,20 @@ Next experiments: give the allocator a non-empty layout only in this unit's
 view (would change `actor_list.hpp` for five other units, so check the
 DOL SHA-1), or reproduce the original inline `root_storage` constructor that
 takes `A` by value.
+
+## Follow-up: bucket_core (same day)
+
+`bucket_core` (231 asm instructions, two functions) now matches in pure C++:
+`fn_80207BE0` 134/134 and `fn_80207DF8` 97/97, asmcheck 0, DOL SHA-1 OK.
+Both fixes were about **cross-jumping**: retail inlines `add_page` more than
+once and GCC merges identical tails. Merging only happens when the inlined
+copies get the same hard registers.
+
+- Separate `page` variables per branch. One shared variable is also assigned
+  from a call result, which biases the whole pseudo toward `r3` and breaks the
+  merge between the first two branches.
+- Use the same member expression (`bucket->empty`) for the inlined call that
+  the earlier check computed. CSE then reuses the `r10` address register, and
+  both `add_page` copies become identical.
+
+See [`units/bucket_core/index.md`](../units/bucket_core/index.md).
