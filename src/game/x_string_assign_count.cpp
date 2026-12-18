@@ -9,7 +9,7 @@ extern "C" void *fn_80015E00(void *object, const void *source,
         if (!capacity || capacity < count) {
             unsigned int new_capacity = count + 10;
             Delete__Q25x_std6stringFv(object);
-            register StringBufferHeader *base __asm__("r3");
+            StringBufferHeader *base;
             unsigned int request = count + 19;
             if (!lbl_8029CB70)
                 base = static_cast<StringBufferHeader *>(__nwa__FUiPCci(request));
@@ -23,11 +23,8 @@ extern "C" void *fn_80015E00(void *object, const void *source,
         *reinterpret_cast<unsigned int *>(data - 8) = 0;
         x_memcpy_pointer(*static_cast<char **>(object), source,
                          static_cast<int>(count));
-        data = *static_cast<char **>(object);
-        data[count] = 0;
-        register char *length_data __asm__("r11") =
-            *static_cast<char **>(object);
-        *reinterpret_cast<unsigned int *>(length_data - 8) = count;
+        (*static_cast<char **>(object))[count] = 0;
+        *reinterpret_cast<unsigned int *>(*static_cast<char **>(object) - 8) = count;
     } else {
         resize__Q25x_std6stringFUic(object, 0, 0);
         return object;
