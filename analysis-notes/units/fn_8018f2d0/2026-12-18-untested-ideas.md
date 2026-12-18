@@ -109,3 +109,9 @@ shape that legally allows `M10`, `c0`, and `M20` to all be `f10` while keeping
 `c0` (`r184`) into `f10` and `M12, M13, M00, M11` into `f9, f8, f11, f12` inside
 `local_alloc` (for example by weighting `c0` and `f11` together with a matching
 `x` vanishing-load position, without altering the `sched2` order).
+
+## 2026-12-18 attempt log (late session)
+- ~587 further variants swept (c0/M00 order + barrier, b1/m00/x/c0 do-while weights, b0_m12/m13/m20 reuse, flow2 BB-split). None beat 163/165.
+- Structural limit: sched2 prio(M12 lfs)=12 > prio(c0 fmuls)=10; b0 reuse fixes order but splits f8/f10 allocation.
+- Untested: vanishing sched1 insn / unused-arg forwarding (playbook 2.8/2.9).
+- Status: src/game/fn_8018f2d0.cpp stays at 163/165, NonMatching.
