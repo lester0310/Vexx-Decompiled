@@ -229,8 +229,8 @@ template <class T, class A> void vector<T, A>::reserve(unsigned int n) {
     }
     T* new_last = new_first + (old_last - old_first);
     capacity = new_first + n;
-    last = new_last;
     first = new_first;
+    last = new_last;
     for (T* dst = new_first, *src = old_first; dst < new_last; ++dst, ++src) {
         ::new (reinterpret_cast<x_std_PlacementNewDummy*>(dst)) T(*src);
     }
