@@ -103,6 +103,9 @@ apply the same bar here.
 6. [`docs/sn_gcc_matching_guide.md`](docs/sn_gcc_matching_guide.md) —
    historical matching guide. Its asm/register-pin examples are for research
    only and must not be copied into game source.
+7. [`docs/matching-method.md`](docs/matching-method.md) — triage order for a
+   stuck function (inline/call set, control flow, register/schedule,
+   masked/referent), helper recovery, and the fakematch table.
 
 ## Host: macOS (Apple Silicon)
 
