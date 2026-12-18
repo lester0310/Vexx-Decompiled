@@ -32,6 +32,8 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Collision query loses the saved hit address | Register allocation and scheduling | Scope the temporaries inside the successful branch and take both destination and hit addresses before the first position read. | [fn_801ab574](../units/fn_801ab574/index.md) |
+| Backward step uses a stale movement value | Register allocation and scheduling | Use the forward call output directly for the dot product and initialize the backward vector by value. This removes the extra vector copies. | [fn_8016c64c](../units/fn_8016c64c/index.md) |
 | Repeated sphere radii keep the wrong registers live | Register allocation and scheduling | Use the actual radius symbols for each virtual call and reuse one temporary when rotating the centers. | [fn_80167990](../units/fn_80167990/index.md) |
 | Float multiplication lacks a move into f1 | Register allocation and scheduling | Pass the scaled float to a double parameter. Declare the four vectors before the double output storage and add the table offset after scaling the index. | [fn_8017f180](../units/fn_8017f180/index.md) |
 | Launch calculation loses its saved vertical component | Register allocation and scheduling | Save the Y word before the second call, then restore it conditionally. Negate gravity in its own assignment before multiplying. | [fn_801af708](../units/fn_801af708/index.md) |
@@ -931,3 +933,11 @@ The sample index uses a float product and a double-precision split into integer 
 ## Repeated sphere radii keep the wrong registers live
 
 The first three radii are distinct mutable data symbols. The rotated copies reuse those radii and one temporary vector. Use the actual radius symbols for each virtual call and reuse one temporary when rotating the centers.
+
+## Backward step uses a stale movement value
+
+The earlier motion value is passed to fn_80169CA0. The displacement instead uses the comparison threshold 0.01f, after the target velocity transfer. Use the forward call output directly for the dot product and initialize the backward vector by value. This removes the extra vector copies.
+
+## Collision query loses the saved hit address
+
+Both failed actor checks lead to the same fallback. Only the valid path needs the vectors and collision record. Scope the temporaries inside the successful branch and take both destination and hit addresses before the first position read.
