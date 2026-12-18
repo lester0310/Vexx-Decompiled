@@ -1133,11 +1133,13 @@
   },
   {
     "unit": "actor_list_init",
-    "matched": 14,
+    "matched": 7,
     "total": 14,
-    "class": "asm-retained/empty-class-byte-copy",
-    "matched_functions": 1,
+    "class": "empty-class-byte-copy",
+    "matched_functions": 0,
     "total_functions": 1,
-    "notes": "Matching only with inline asm (11 instructions). Pure C++ best 6/14: GCC 2.95 elides empty-class copies, and a volatile char copy restores the instructions but not the register and store order. See sessions/2026-12-17-asm-removal-allocators.md."
+    "notes": "NonMatching since 2026-12-17; inline asm removed. Retail copies the empty root.allocator_4 byte to a stack temp. GCC 2.95 drops every pure C++ copy except a volatile char one, which reaches 7/14 aligned (5/14 exact) at best after about 450 candidates. See units/actor_list_init/index.md.",
+    "status": "demoted",
+    "updated": "2026-12-17"
   }
 ]
