@@ -108,7 +108,7 @@ extern "C" void *append__Q25x_std6stringFUic(void *object, unsigned int n, char 
 // 0x800163B0
 extern "C" void *insert__Q25x_std6stringFUiRCQ25x_std6stringUiUi(void *object, unsigned int p0, const void *str, unsigned int pos, unsigned int n)
 {
-    register unsigned int p0_reg __asm__("r29") = p0;
+    unsigned int p0_reg = p0;
     if (n > 0) {
         const char *data = *static_cast<char * const *>(str);
         unsigned int str_len = *reinterpret_cast<const unsigned int *>(data - 8);
@@ -158,7 +158,7 @@ static inline void Erase(void *object, unsigned int pos, unsigned int n)
 // 0x800165BC
 extern "C" void *erase__Q25x_std6stringFUiUi(void *object, unsigned int p0, unsigned int n)
 {
-    register unsigned int actual_n __asm__("r11");
+    unsigned int actual_n;
     if (n == 0xFFFFFFFF) {
         actual_n = 1000000000;
     } else {

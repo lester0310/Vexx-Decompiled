@@ -13,7 +13,7 @@ extern "C" void fn_80159658()
     if (!lbl_802A79D8) {
         index = 0;
         void *pool = legacy_new_object(sizeof(MemoryBucketPool));
-        register void **alloc_slot __asm__("r30") = &_vexx_allocator;
+        void **alloc_slot = &_vexx_allocator;
         lbl_802A79D8 = fn_8024F5F8(pool, 256, 32, 0, &index, 0, 0, 1030);
         void *backend = legacy_new_object(4);
         *alloc_slot = backend;

@@ -24,7 +24,7 @@ void CSumo::EnterBellyBounceMode() {
     }
     if (state == 5) {
         void* level = *(void**)((char*)this + 0x58);
-        register void* target asm("r30") = (char*)this + 0x53C;
+        void* target = (char*)this + 0x53C;
         void* player = Player__6CLevelCFi(level, 0);
         fn_801D3518(target, player);
     }

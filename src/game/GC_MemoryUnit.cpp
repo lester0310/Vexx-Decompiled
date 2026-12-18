@@ -290,7 +290,7 @@ void SetName__13GCNMemoryUnitFPc(void *this_, char *pName)
 // 0x8000A604
 int fn_8000A604(void *this_, int unitId)
 {
-    register char *self asm("r3") = (char *)this_;
+    char *self = (char *)this_;
     self += unitId * 0x68;
     return *(int *)(self + 0x1d4);
 }
@@ -306,7 +306,7 @@ int fn_8000A614(void *this_)
 // 0x8000A62C
 int fn_8000A62C(void *this_, int unitId)
 {
-    register char *self asm("r11") = (char *)this_;
+    char *self = (char *)this_;
     if (unitId == 0) {
         *(int *)(self + 0x1e4) = 1;
         return 1;
@@ -315,8 +315,8 @@ int fn_8000A62C(void *this_, int unitId)
         char *active = *(char **)(self + 0x208);
         if (active) {
             int id = *(int *)active;
-            register int offset asm("r9") = id * 0x68;
-            register char *target asm("r9") = self + offset;
+            int offset = id * 0x68;
+            char *target = self + offset;
             *(int *)(target + 0x1e4) = 1;
             return 1;
         }
@@ -327,7 +327,7 @@ int fn_8000A62C(void *this_, int unitId)
 // 0x8000A680
 int fn_8000A680(void *this_, int unitId)
 {
-    register char *self asm("r11") = (char *)this_;
+    char *self = (char *)this_;
     if (unitId == 0) {
         *(int *)(self + 0x1e4) = 0;
         return 1;
@@ -336,8 +336,8 @@ int fn_8000A680(void *this_, int unitId)
         char *active = *(char **)(self + 0x208);
         if (active) {
             int id = *(int *)active;
-            register int offset asm("r9") = id * 0x68;
-            register char *target asm("r9") = self + offset;
+            int offset = id * 0x68;
+            char *target = self + offset;
             *(int *)(target + 0x1e4) = 0;
             return 1;
         }
@@ -521,24 +521,24 @@ struct AvailableSavedGames {
 // 0x8000AADC
 int fn_8000AADC(void *this_, int type, int *pMax, void *pListings)
 {
-    register void *self asm("r10") = this_;
-    register int ValidCount asm("r3") = 0;
+    void *self = this_;
+    int ValidCount = 0;
     if (pMax) {
         *pMax = *(int *)(*(char **)((char *)self + 0x190) + type * 0x28);
     }
-    register int offset asm("r4") = type * 0xb0;
-    register AvailableSavedGames *pAvailable asm("r10") = *(AvailableSavedGames **)((char *)self + 0x194);
-    register SingleSavedGameInfo *pInfo asm("r11") = (SingleSavedGameInfo *)((char *)offset + (int)pAvailable);
+    int offset = type * 0xb0;
+    AvailableSavedGames *pAvailable = *(AvailableSavedGames **)((char *)self + 0x194);
+    SingleSavedGameInfo *pInfo = (SingleSavedGameInfo *)((char *)offset + (int)pAvailable);
     for (int index = 0; index < 4; index++) {
         if ((pInfo++)->mbValid) {
             ValidCount++;
         }
     }
     if (ValidCount) {
-        register void *ret asm("r0") = (char *)pAvailable + offset;
+        void *ret = (char *)pAvailable + offset;
         *(void **)pListings = ret;
     } else {
-        register void *ret asm("r0") = 0;
+        void *ret = 0;
         *(void **)pListings = ret;
     }
     return ValidCount;
