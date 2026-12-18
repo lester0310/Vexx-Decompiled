@@ -6,10 +6,17 @@ first) and configure.py. Status markers already set in PENDING-UNITS.md
 ([~] in progress, [x] verified, [!] blocked) are kept for units that are
 still NonMatching; promoted units drop off the list.
 
+Each unnamed next function also shows its suggested PS2 name and confidence
+from analysis-notes/runs/ps2-gc-function-matches.tsv, which is generated with
+tools/match_ps2_gc_functions.py when missing.
+
 Usage: python3 tools/gen_pending_units.py
 """
+import csv
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +24,43 @@ REPORT = ROOT / "build/GJXP51/report.json"
 CONFIGURE = ROOT / "configure.py"
 BLOCKED = ROOT / "analysis-notes/evidence/blocked-registry.json"
 OUT = ROOT / "PENDING-UNITS.md"
+NAMES = ROOT / "analysis-notes/runs/ps2-gc-function-matches.tsv"
+
+
+def short_name(mangled):
+    """GCC 2.95 mangled name -> 'Ns::Class::method' (arguments dropped)."""
+    if mangled.startswith("__ct__") or mangled.startswith("__dt__"):
+        kind, rest = ("~" if mangled[2:4] == "dt" else ""), mangled[6:]
+        cls = _classes(rest)
+        return f"{'::'.join(cls)}::{kind}{cls[-1]}" if cls else mangled
+    m = re.match(r"^(.+?)__(?=Q\d|\d)(.*)$", mangled)
+    if not m:
+        return mangled.split("__F")[0] if "__F" in mangled else mangled
+    cls = _classes(m.group(2))
+    return "::".join(cls + [m.group(1)]) if cls else mangled
+
+
+def _classes(s):
+    if s.startswith("Q"):
+        n, s = int(s[1]), s[2:]
+        out = []
+        for _ in range(n):
+            d = re.match(r"\d+", s)
+            if not d:
+                return []
+            k = int(d.group()); out.append(s[d.end():d.end() + k]); s = s[d.end() + k:]
+        return out
+    d = re.match(r"\d+", s)
+    return [s[d.end():d.end() + int(d.group())]] if d else []
+
+
+def load_names():
+    if not NAMES.exists():
+        subprocess.run([sys.executable, str(ROOT / "tools/match_ps2_gc_functions.py"), "--output", str(NAMES)],
+                       check=True, stdout=subprocess.DEVNULL)
+    with NAMES.open(newline="") as f:
+        return {r["gc_name"].lower(): (short_name(r["ps2_name"]), r["confidence"])
+                for r in csv.DictReader(f, delimiter="\t")}
 
 LINE_RE = re.compile(r"^- \[(.)\] (\S+) ")
 
@@ -43,6 +87,7 @@ def main():
             if m:
                 marks[m.group(2)] = m.group(1)
 
+    names = load_names()
     rows = []
     for u in json.loads(REPORT.read_text())["units"]:
         name = u["name"].split("/", 1)[-1]
@@ -66,6 +111,9 @@ def main():
         if open_fns:
             f = open_fns[0]
             nxt = f" | next: `{f['name']}` {float(f.get('fuzzy_match_percent', 0.0)):.1f}% ({kb(int(f['size']))})"
+            if f["name"].lower() in names:
+                nm, conf = names[f["name"].lower()]
+                nxt += f" | PS2 name: `{nm}` ({conf})"
         tag = f" | blocked: {blocked[unit]}" if unit in blocked else ""
         if not open_fns and fuzzy >= 100.0:
             # Already scores 100%: needs promotion, not decompilation.
@@ -86,7 +134,9 @@ def main():
         "Markers: `[ ]` pending · `[~]` in progress · `[x]` verifies N/N, needs promotion",
         "· `[!]` blocked (reason in analysis-notes/units/<unit>/index.md).",
         "Fields: unit | unit fuzzy match | matched/total functions | code size |",
-        "nearest unfinished function | blocker class from blocked-registry.json.",
+        "nearest unfinished function | suggested PS2 name for an unnamed function",
+        "(confidence high/medium/low; confirm before use, full name in",
+        "analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.",
         "",
     ]
     for _, _, unit, text in rows:
