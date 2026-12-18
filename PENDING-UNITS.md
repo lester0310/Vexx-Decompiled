@@ -95,7 +95,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8015d670 | 57.1% | 0/1 fn | 536 B | next: `fn_8015D670` 57.1% (536 B) | PS2 name: `CLoadingScreen::CLoadingScreen` (high)
 - [ ] fn_80174920 | 52.6% | 0/1 fn | 656 B | next: `fn_80174920` 52.6% (656 B)
 - [ ] setglobalfingertoselectedheartactor | 51.4% | 0/1 fn | 936 B | next: `SetGlobalFingerToSelectedHeartActor` 51.4% (936 B)
-- [ ] fn_8018ca1c | 50.0% | 0/1 fn | 3.0 KB | next: `fn_8018CA1C` 50.0% (3.0 KB) | PS2 name: `CPlayerObject::ActualLeaningSpineBoneCallBack` (low)
 - [ ] fn_8019ef88 | 49.3% | 0/1 fn | 524 B | next: `fn_8019EF88` 49.3% (524 B)
 - [ ] actor_list_init | 48.1% | 0/1 fn | 56 B | next: `__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor` 48.1% (56 B) | blocked: empty-class-byte-copy
 - [ ] fn_8017124c | 47.4% | 0/1 fn | 896 B | next: `fn_8017124C` 47.4% (896 B) | PS2 name: `CPlayerObject::KeepOnPoleWhileSittingOnIt` (medium)
@@ -152,6 +151,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_cflymbee | 3.9% | 3/89 fn | 8.8 KB | next: `fn_801D1730` 50.0% (8 B)
 - [ ] player_damage_hazard | 3.8% | 0/1 fn | 2.7 KB | next: `fn_801867B0` 3.8% (2.7 KB) | PS2 name: `CPlayerObject::ActualArmTrackEnemyCallBack` (high)
 - [ ] player_suit_transform | 3.7% | 0/1 fn | 740 B | next: `fn_80188810` 3.7% (740 B) | PS2 name: `CPlayerObject::LedgeHangAdvance` (medium)
+- [ ] platform_game_main_loop_suite | 3.6% | 56/359 fn | 78.4 KB | next: `fn_80044120` 99.1% (44 B) | PS2 name: `CGame::PrelistedLevelName` (high)
 - [ ] enemies_cghost_cyabuguard_combat | 3.6% | 8/96 fn | 10.1 KB | next: `fn_801E3BA4` 50.0% (8 B)
 - [ ] enemies_crex_apex | 3.6% | 9/80 fn | 8.5 KB | next: `fn_801DB6B0` 50.0% (8 B)
 - [ ] enemies_csliph | 3.6% | 15/92 fn | 10.0 KB | next: `fn_801C26C4` 50.0% (8 B)
@@ -175,7 +175,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] platform_boot_hardware_init_suite | 1.7% | 7/116 fn | 25.9 KB | next: `fn_800035B4` 40.0% (4 B)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
 - [ ] platform_gx_pipeline_hal_suite | 1.7% | 1/359 fn | 82.7 KB | next: `fn_8001E1F0` 50.0% (8 B)
-- [ ] platform_game_main_loop_suite | 1.7% | 16/359 fn | 78.4 KB | next: `fn_8003151C` 50.0% (8 B)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] fog_debug_fonts_spatial_trees_suite | 1.6% | 3/350 fn | 84.6 KB | next: `SetFlags__4CFogFUi` 50.0% (8 B)
 - [ ] collision_spatial_traversal_suite | 1.5% | 4/106 fn | 25.4 KB | next: `fn_80118368` 50.0% (8 B)

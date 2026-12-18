@@ -1,162 +1,244 @@
-// Vexx (GJXP51), 0x8018CA1C-0x8018D5EC.
-// Actor local tilt correction. Recovered from retail Gekko instructions.
-// NonMatching: scalar matrix products replace inlined paired-single products.
+// fn_8018CA1C (3024 B), bone callback in the CPlayerObject family
+// (PS2 name suggestion: CPlayerObject::ActualLeaningSpineBoneCallBack, low).
+// Inverts the orientation (translation cleared) into the matrix at
+// this+0xEB8, builds a roll about the bone's forward axis (angle this+0x3868)
+// and a tilt about the horizontal axis of the smoothed normal at this+0x3858
+// (angle -this+0x3864), both in that local frame, and stores
+// base * (tilt * roll) at this+0xEB8. Twin of fn_8018B1A8 (same inlines).
+//
+// Matching levers: the InvertSRT result is kept in a local. That adds RTL
+// insns that later vanish, which grows GCSE's expression table from 437 to 439
+// buckets. The hoisted this+0xEC0..0xEF0 pointers are numbered in bucket
+// order, which decides which one is spilled. The second axis is written with
+// vector3::Set, and the normal copy comes before tilt.Identity().
+// Owns .rodata 0x8027C458..0x8027C46C.
 
-struct CA1CVector { float x, y, z; };
-struct CA1CMatrix { float m[16]; };
+typedef float ps_pair __attribute__((mode(PS)));
 
 extern "C" {
-extern float lbl_8027C458, lbl_8027C460, lbl_8027C464, lbl_8027C468, lbl_8027C45C;
-void* Refresh__6CActorCFv(void*);
 float x_1oversqrt__Ff(float);
 float x_cos__Ff(float);
 float x_sin__Ff(float);
 }
 
-static inline int CA1CNormalize(CA1CVector& v) {
-    float length = v.y*v.y + v.x*v.x + v.z*v.z;
-    if (length >= lbl_8027C464) {
-        float scale = x_1oversqrt__Ff(length);
-        v.x *= scale; v.y *= scale; v.z *= scale;
-        return 1;
-    }
-    float x = v.x*lbl_8027C468;
-    float y = v.y*lbl_8027C468;
-    float z = v.z*lbl_8027C468;
-    length = y*y + x*x + z*z;
-    if (length >= lbl_8027C464) {
-        float scale = x_1oversqrt__Ff(length);
-        v.x = x*scale; v.y = y*scale; v.z = z*scale;
-        return 1;
-    }
-    return 0;
-}
+inline float x_abs(float a) { return (a < 0 ? (float)-a : a); }
 
-static inline void CA1CIdentity(CA1CMatrix& a) {
-    a.m[0] = a.m[5] = a.m[10] = a.m[15] = lbl_8027C460;
-    a.m[1] = a.m[2] = a.m[3] = a.m[4] = lbl_8027C458;
-    a.m[6] = a.m[7] = a.m[8] = a.m[9] = lbl_8027C458;
-    a.m[11] = a.m[12] = a.m[13] = a.m[14] = lbl_8027C458;
-}
+struct vector3 {
+    float X, Y, Z;
+    inline vector3() {}
+    inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
+    inline void Set(float aX, float aY, float aZ) { X = aX; Y = aY; Z = aZ; }
 
-static inline void CA1CRotation(CA1CMatrix& a, const CA1CVector& axis, float angle) {
-    float cosine = x_cos__Ff(angle);
-    float sine = x_sin__Ff(angle);
-    float one = lbl_8027C460;
-    float xx = axis.x*axis.x;
-    float yy = axis.y*axis.y;
-    float zz = axis.z*axis.z;
-    float xy = axis.x*axis.y*(one-cosine);
-    float xz = axis.x*axis.z*(one-cosine);
-    float yz = axis.y*axis.z*(one-cosine);
-    float xs = axis.x*sine, ys = axis.y*sine, zs = axis.z*sine;
-    a.m[0] = (one-xx)*cosine+xx;
-    a.m[5] = (one-yy)*cosine+yy;
-    a.m[10] = (one-zz)*cosine+zz;
-    a.m[1] = xy+zs; a.m[4] = xy-zs;
-    a.m[2] = xz-ys; a.m[8] = xz+ys;
-    a.m[6] = yz+xs; a.m[9] = yz-xs;
-    a.m[3] = a.m[7] = a.m[11] = lbl_8027C458;
-    a.m[12] = a.m[13] = a.m[14] = lbl_8027C458;
-    a.m[15] = one;
-}
-
-static inline CA1CVector CA1CPoint(const CA1CMatrix& a, const CA1CVector& v) {
-    CA1CVector result;
-    result.x = a.m[0]*v.x + a.m[4]*v.y + a.m[8]*v.z + a.m[12];
-    result.y = a.m[1]*v.x + a.m[5]*v.y + a.m[9]*v.z + a.m[13];
-    result.z = a.m[2]*v.x + a.m[6]*v.y + a.m[10]*v.z + a.m[14];
-    return result;
-}
-
-static inline CA1CVector CA1CDirection(const CA1CMatrix& a, const CA1CVector& v) {
-    CA1CVector result;
-    result.x = a.m[0]*v.x + a.m[4]*v.y + a.m[8]*v.z;
-    result.y = a.m[1]*v.x + a.m[5]*v.y + a.m[9]*v.z;
-    result.z = a.m[2]*v.x + a.m[6]*v.y + a.m[10]*v.z;
-    return result;
-}
-
-static inline CA1CMatrix CA1CProduct(const CA1CMatrix& a, const CA1CMatrix& b) {
-    CA1CMatrix result;
-    for (int col=0; col<4; ++col) {
-        for (int row=0; row<4; ++row) {
-            result.m[col*4+row] = a.m[row]*b.m[col*4] +
-                a.m[4+row]*b.m[col*4+1] + a.m[8+row]*b.m[col*4+2] +
-                a.m[12+row]*b.m[col*4+3];
+    inline bool Normalize() {
+        float S;
+        float L = X * X + Y * Y + Z * Z;
+        if (L >= 1e-7f) {
+            S = x_1oversqrt__Ff(L);
+            X *= S; Y *= S; Z *= S;
+            return true;
         }
+        float x = X * 1000000.0f;
+        float y = Y * 1000000.0f;
+        float z = Z * 1000000.0f;
+        L = x * x + y * y + z * z;
+        if (L >= 1e-7f) {
+            S = x_1oversqrt__Ff(L);
+            X = x * S; Y = y * S; Z = z * S;
+            return true;
+        }
+        return false;
     }
-    return result;
+};
+
+struct matrix4 {
+    union {
+        float M[4][4];
+        ps_pair ps[8];
+    };
+
+    inline matrix4() {}
+    inline matrix4(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3,
+                   ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
+        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+
+    inline void Identity() {
+        M[0][1] = M[0][2] = M[0][3] =
+        M[1][0] = M[1][2] = M[1][3] =
+        M[2][0] = M[2][1] = M[2][3] =
+        M[3][0] = M[3][1] = M[3][2] = 0.0f;
+
+        M[0][0] =
+        M[1][1] =
+        M[2][2] =
+        M[3][3] = 1.0f;
+    }
+
+    inline void ClearTranslation() {
+        M[3][0] = 0.0f;
+        M[3][1] = 0.0f;
+        M[3][2] = 0.0f;
+    }
+
+    inline void SetTranslation(const vector3& T) {
+        M[3][0] = T.X;
+        M[3][1] = T.Y;
+        M[3][2] = T.Z;
+    }
+
+    inline bool InvertSRT() {
+        matrix4 Src(*this);
+        float Determinant;
+        float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+        float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+
+        Determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+
+        if (x_abs(Determinant) < 0.0001f)
+            return false;
+
+        Determinant = 1.0f / Determinant;
+
+        M[0][0] =  Determinant * c1;
+        M[0][1] = -Determinant * (Src.M[0][1] * Src.M[2][2] - Src.M[0][2] * Src.M[2][1]);
+        M[0][2] =  Determinant * (Src.M[0][1] * Src.M[1][2] - Src.M[0][2] * Src.M[1][1]);
+        M[0][3] = 0.0f;
+
+        M[1][0] = -Determinant * c0;
+        M[1][1] =  Determinant * (Src.M[0][0] * Src.M[2][2] - Src.M[0][2] * Src.M[2][0]);
+        M[1][2] = -Determinant * (Src.M[0][0] * Src.M[1][2] - Src.M[0][2] * Src.M[1][0]);
+        M[1][3] = 0.0f;
+
+        M[2][0] =  Determinant * c2;
+        M[2][1] = -Determinant * (Src.M[0][0] * Src.M[2][1] - Src.M[0][1] * Src.M[2][0]);
+        M[2][2] =  Determinant * (Src.M[0][0] * Src.M[1][1] - Src.M[0][1] * Src.M[1][0]);
+        M[2][3] = 0.0f;
+
+        M[3][0] = -(Src.M[3][0] * M[0][0] + Src.M[3][1] * M[1][0] + Src.M[3][2] * M[2][0]);
+        M[3][1] = -(Src.M[3][0] * M[0][1] + Src.M[3][1] * M[1][1] + Src.M[3][2] * M[2][1]);
+        M[3][2] = -(Src.M[3][0] * M[0][2] + Src.M[3][1] * M[1][2] + Src.M[3][2] * M[2][2]);
+        M[3][3] = 1.0f;
+
+        return true;
+    }
+
+    inline void SetupAxisRotate(float Angle, const vector3& Axis) {
+        float cosq = x_cos__Ff(Angle);
+        float sinq = x_sin__Ff(Angle);
+
+        float cosq1 = 1.0f - cosq;
+        float xsinq = Axis.X * sinq;
+        float ysinq = Axis.Y * sinq;
+        float zsinq = Axis.Z * sinq;
+
+        float xx = Axis.X * Axis.X;
+        float yy = Axis.Y * Axis.Y;
+        float zz = Axis.Z * Axis.Z;
+
+        float xy = Axis.X * Axis.Y;
+        float yz = Axis.Y * Axis.Z;
+        float xz = Axis.X * Axis.Z;
+
+        M[0][0] = xx + ((1.0f - xx) * cosq);
+        M[0][1] = xy * cosq1 + zsinq;
+        M[0][2] = xz * cosq1 - ysinq;
+        M[0][3] = 0.0f;
+
+        M[1][0] = xy * cosq1 - zsinq;
+        M[1][1] = yy + ((1.0f - yy) * cosq);
+        M[1][2] = yz * cosq1 + xsinq;
+        M[1][3] = 0.0f;
+
+        M[2][0] = xz * cosq1 + ysinq;
+        M[2][1] = yz * cosq1 - xsinq;
+        M[2][2] = zz + ((1.0f - zz) * cosq);
+        M[2][3] = 0.0f;
+
+        M[3][0] = 0.0f;
+        M[3][1] = 0.0f;
+        M[3][2] = 0.0f;
+        M[3][3] = 1.0f;
+    }
+
+    inline vector3 operator*(const vector3& V) const {
+        return vector3(M[0][0] * V.X + M[1][0] * V.Y + M[2][0] * V.Z + M[3][0],
+                       M[0][1] * V.X + M[1][1] * V.Y + M[2][1] * V.Z + M[3][1],
+                       M[0][2] * V.X + M[1][2] * V.Y + M[2][2] * V.Z + M[3][2]);
+    }
+
+    inline vector3 TransformNoTranslate(const vector3& V) const {
+        return vector3(M[0][0] * V.X + M[1][0] * V.Y + M[2][0] * V.Z,
+                       M[0][1] * V.X + M[1][1] * V.Y + M[2][1] * V.Z,
+                       M[0][2] * V.X + M[1][2] * V.Y + M[2][2] * V.Z);
+    }
+};
+
+inline matrix4 operator*(const matrix4& a, const matrix4& b) {
+    return matrix4(
+        __builtin_ps_madds0(a.ps[4], b.ps[1], __builtin_ps_madds1(a.ps[2], b.ps[0], __builtin_ps_muls0(a.ps[0], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[1], __builtin_ps_madds1(a.ps[3], b.ps[0], __builtin_ps_muls0(a.ps[1], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[3], __builtin_ps_madds1(a.ps[2], b.ps[2], __builtin_ps_muls0(a.ps[0], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[3], __builtin_ps_madds1(a.ps[3], b.ps[2], __builtin_ps_muls0(a.ps[1], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[5], __builtin_ps_madds1(a.ps[2], b.ps[4], __builtin_ps_muls0(a.ps[0], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[5], __builtin_ps_madds1(a.ps[3], b.ps[4], __builtin_ps_muls0(a.ps[1], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[7], __builtin_ps_madds1(a.ps[2], b.ps[6], __builtin_ps_madds0(a.ps[0], b.ps[6], a.ps[6]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[7], __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7])))
+    );
 }
 
-static inline void CA1CInverse(CA1CMatrix& a) {
-    CA1CMatrix b = a;
-    float c0 = b.m[5]*b.m[10]-b.m[6]*b.m[9];
-    float c1 = b.m[4]*b.m[10]-b.m[6]*b.m[8];
-    float c2 = b.m[4]*b.m[9]-b.m[5]*b.m[8];
-    float determinant = b.m[0]*c0-b.m[1]*c1+b.m[2]*c2;
-    float magnitude = determinant;
-    if (magnitude < lbl_8027C458) magnitude = -magnitude;
-    if (magnitude < lbl_8027C45C) return;
-    float reciprocal = lbl_8027C460/determinant;
-    a.m[0] = reciprocal*c0;
-    a.m[4] = -reciprocal*c1;
-    a.m[8] = reciprocal*c2;
-    a.m[1] = -reciprocal*(b.m[1]*b.m[10]-b.m[2]*b.m[9]);
-    a.m[5] = reciprocal*(b.m[0]*b.m[10]-b.m[2]*b.m[8]);
-    a.m[9] = -reciprocal*(b.m[0]*b.m[9]-b.m[1]*b.m[8]);
-    a.m[2] = reciprocal*(b.m[1]*b.m[6]-b.m[2]*b.m[5]);
-    a.m[6] = -reciprocal*(b.m[0]*b.m[6]-b.m[2]*b.m[4]);
-    a.m[10] = reciprocal*(b.m[0]*b.m[5]-b.m[1]*b.m[4]);
-    a.m[3] = a.m[7] = a.m[11] = lbl_8027C458;
-    a.m[15] = lbl_8027C460;
-    a.m[12] = -(a.m[0]*b.m[12]+a.m[4]*b.m[13]+a.m[8]*b.m[14]);
-    a.m[13] = -(a.m[1]*b.m[12]+a.m[5]*b.m[13]+a.m[9]*b.m[14]);
-    a.m[14] = -(a.m[2]*b.m[12]+a.m[6]*b.m[13]+a.m[10]*b.m[14]);
-}
+struct CActor {
+    void* Refresh() const;
+};
 
-static inline void CA1CRefresh(char* self) {
-    if ((unsigned char)self[0x32]) {
-        char* table = *(char**)(self+0x260);
-        char* descriptor = table+0x308;
-        char* adjusted = self+*(short*)descriptor;
-        void* parent = *(void**)(self+0x7C);
-        void* refreshed = parent ? Refresh__6CActorCFv(parent) : 0;
-        (*(void (**)(void*, void*))(descriptor+4))(adjusted, refreshed);
-        self[0x32] = 0;
+struct VSlot {
+    short delta;
+    short pad;
+    void (*fn)(void*, void*);
+};
+
+static inline void EnsureBone(char* d) {
+    if (d[50]) {
+        char* vtbl = *(char**)(d + 608);
+        VSlot* slot = (VSlot*)(vtbl + 776);
+        CActor* act = *(CActor**)(d + 124);
+        slot->fn(d + slot->delta, act ? act->Refresh() : 0);
+        d[50] = 0;
     }
 }
 
-extern "C" CA1CMatrix* fn_8018CA1C(char* self, const CA1CMatrix& orientation,
-                                   const CA1CMatrix& base) {
-    CA1CMatrix rotation = orientation;
-    rotation.m[12] = rotation.m[13] = rotation.m[14] = lbl_8027C458;
-    CA1CMatrix& output = *(CA1CMatrix*)(self+0xEB8);
-    output = rotation;
-    CA1CInverse(output);
+static inline const matrix4& GetBone(char* d) {
+    EnsureBone(d);
+    return *(const matrix4*)(d + 328);
+}
 
-    CA1CMatrix roll;
-    CA1CIdentity(roll);
-    CA1CVector axis;
-    axis.x = axis.y = lbl_8027C458;
-    axis.z = lbl_8027C460;
-    CA1CRefresh(self);
-    axis = CA1CDirection(*(CA1CMatrix*)(self+0x148), axis);
-    axis = CA1CPoint(output, axis);
-    CA1CNormalize(axis);
-    CA1CRotation(roll, axis, *(float*)(self+0x3868));
+#define OUT (*(matrix4*)(d + 0xEB8))
 
-    CA1CMatrix tilt;
-    CA1CIdentity(tilt);
-    CA1CVector normal = *(CA1CVector*)(self+0x3858);
-    axis.x = -normal.z;
-    axis.y = lbl_8027C458;
-    axis.z = normal.x;
-    axis = CA1CPoint(output, axis);
-    CA1CNormalize(axis);
-    CA1CRotation(tilt, axis, -*(float*)(self+0x3864));
-    tilt = CA1CProduct(tilt, roll);
-    output = base;
-    output = CA1CProduct(output, tilt);
-    return &output;
+extern "C" matrix4* fn_8018CA1C(char* d, const matrix4& orient, const matrix4& base, void* e) {
+    matrix4 rotation = orient;
+    rotation.ClearTranslation();
+    OUT = rotation;
+    bool inverted = OUT.InvertSRT();
+
+    matrix4 roll;
+    roll.Identity();
+    vector3 v(0.0f, 0.0f, 1.0f);
+    v = GetBone(d).TransformNoTranslate(v);
+    v = OUT * v;
+    v.Normalize();
+    roll.SetupAxisRotate(*(float*)(d + 0x3868), v);
+
+    vector3 n = *(vector3*)(d + 0x3858);
+    matrix4 tilt;
+    tilt.Identity();
+    v.Set(-n.Z, 0.0f, n.X);
+    v = OUT * v;
+    v.Normalize();
+    tilt.SetupAxisRotate(-*(float*)(d + 0x3864), v);
+
+    tilt = tilt * roll;
+    OUT = base;
+    OUT = OUT * tilt;
+    return &OUT;
 }

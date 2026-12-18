@@ -1907,6 +1907,7 @@ game/fn_8018c828.cpp:
 
 game/fn_8018ca1c.cpp:
 	.text       start:0x8018CA1C end:0x8018D5EC
+	.rodata     start:0x8027C458 end:0x8027C46C
 
 game/fn_8018d5ec.cpp:
 	.text       start:0x8018D5EC end:0x8018EEA0
