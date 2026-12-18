@@ -10,10 +10,10 @@ extern const float lbl_8027A0E0;
 float fn_8016A064(void* self);
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
-void fn_80169CA0(void* self, float dt);
+void fn_80169CA0(void* self, float dt, float speed);
 void AddPhysics__6CActorFv(void* actor);
 void fn_8017A820(void* self, int arg);
-Vec3 ForwardInWorld__6CActorCFv(const void* self);
+void ForwardInWorld__6CActorCFv(Vec3*, const void* self);
 Vec3 BackwardInWorld__6CActorCFv(const void* self);
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3& pos);
 
@@ -25,16 +25,10 @@ static inline const Vec3* GetVel(const char* actor) {
 typedef void (*VFn)(void*, int);
 
 void fn_8016C64C(char* self, float dt) {
-    Vec3 fwd;
-    Vec3 newPos;
-    Vec3 scaled;
-    Vec3 bwd;
-    char pad[20];
-
-    float f31 = fn_8016A064(self);
+    float motion = fn_8016A064(self);
     *(float*)(self + 2120) = fn_8016B604(self);
     *(float*)(self + 2120) *= fn_8017F8D8(self);
-    fn_80169CA0(self, dt);
+    fn_80169CA0(self, dt, motion);
 
     char* target = *(char**)(self + 2752);
     const Vec3* tvel = GetVel(target);
@@ -58,18 +52,23 @@ void fn_8016C64C(char* self, float dt) {
         return;
     }
 
-    if (*(float*)(self + 2120) >= lbl_8027A0DC) {
-        fwd = ForwardInWorld__6CActorCFv(self);
+    Vec3 fwd;
+    float scale = lbl_8027A0DC;
+    if (!(*(float*)(self + 2120) < scale)) {
+        ForwardInWorld__6CActorCFv(&fwd, self);
+        Vec3* dir = &fwd;
         const Vec3* v1472 = (const Vec3*)(self + 1472);
-        if (fwd.x * v1472->x + fwd.y * v1472->y + fwd.z * v1472->z >= lbl_8027A0E0) {
+        if (!(fwd.x * v1472->x + dir->y * v1472->y + dir->z * v1472->z < lbl_8027A0E0)) {
             return;
         }
     }
 
-    bwd = BackwardInWorld__6CActorCFv(self);
-    scaled.x = bwd.x * f31;
-    scaled.y = bwd.y * f31;
-    scaled.z = bwd.z * f31;
+    Vec3 newPos, scaled;
+    Vec3 bwd = BackwardInWorld__6CActorCFv(self);
+    volatile char pad[12];
+    scaled.x = bwd.x * scale;
+    scaled.y = bwd.y * scale;
+    scaled.z = bwd.z * scale;
     const Vec3* mypos = (const Vec3*)(self + 72);
     newPos.x = mypos->x + scaled.x;
     newPos.y = mypos->y + scaled.y;
