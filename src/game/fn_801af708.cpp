@@ -1,111 +1,102 @@
-// Vexx (GJXP51) - Span Area 1: fn_801af708
-// Address: 0x801AF708 - 0x801AFAB4 (size 0x3AC)
-
 struct vector3 {
     float x, y, z;
-};
 
+    vector3& operator+=(const vector3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+    vector3& operator-=(const vector3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    vector3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+};
 extern "C" {
+extern const float lbl_8028157C;
+extern const float lbl_80281580;
+extern const float lbl_80281584;
+extern const float lbl_80281588;
+extern const float lbl_8028158C;
+extern const float lbl_80281590;
+extern const float lbl_80281594;
+
 void* Player__6CLevelCFi(void*, int);
 extern vector3 m_ZeroVector__6CActor;
 float fn_800EB5F4(void*, const vector3*);
 void SetActive__6CActorFi(void*, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 void fn_801D3550(void*, const vector3*);
-int fn_800BA00C(vector3*, const vector3*, float, float);
+int fn_800BA00C(vector3*, const vector3*, float, float, float);
 void fn_800BA160(vector3*, const vector3*, float, float);
 void AddPhysics__6CActorFv(void*);
 void fn_801D3518(void*, void*);
 void UseGroundInfo__6CActorFi(void*, int);
 void SetGravityEffect__6CActorf(void*, float);
 
-void fn_801AF708(void* self) {
-    int r24 = 1;
-    vector3 pos8;
+void fn_801AF708(char* self) {
+    int fallback = 1;
+    vector3 pos, vel, predicted, launch;
+    volatile int pad[2];
+    if (*(int*)(self + 1408)) {
+        char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), 0);
+        char* physics = *(char**)(player + 276);
+        vel = physics ? *(vector3*)(physics + 28) : m_ZeroVector__6CActor;
+        const float* threshold = &lbl_80281584;
+        vel.x *= lbl_8028157C;
+        vel.y = lbl_80281580;
+        vel.z *= lbl_8028157C;
 
-    if (*(int*)((char*)self + 1408) != 0) {
-        void* player = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
-        void* pPhys = *(void**)((char*)player + 276);
-        vector3 vel = pPhys ? *(vector3*)((char*)pPhys + 28) : m_ZeroVector__6CActor;
-
-        vel.x *= 0.75f;
-        vel.y = 0.0f;
-        vel.z *= 0.75f;
-
-        vector3 p40 = *(vector3*)((char*)player + 72);
-        p40.x += vel.x;
-        p40.y = *(float*)((char*)self + 76) + vel.y;
-        p40.z += vel.z;
-
-        void* a1412 = *(void**)((char*)self + 1412);
-        float h1 = fn_800EB5F4(a1412, &p40);
-        if (h1 < -1.0f) {
-            pos8 = p40;
-            r24 = 0;
-        } else {
-            float h2 = fn_800EB5F4(a1412, (const vector3*)((char*)player + 72));
-            if (h2 < -1.0f) {
-                r24 = 0;
-                pos8 = *(vector3*)((char*)player + 72);
-            }
+        vector3* origin = (vector3*)(player + 72);
+        predicted = *origin;
+        predicted.y = *(float*)(self + 76);
+        predicted += vel;
+        float height = fn_800EB5F4(*(void**)(self + 1412), &predicted);
+        float limit = *threshold;
+        if (height < limit) {
+            pos = predicted;
+            fallback = 0;
+        } else if (fn_800EB5F4(*(void**)(self + 1412), origin) < limit) {
+            fallback = 0;
+            pos = *origin;
         }
     }
-
-    if (r24 != 0) {
-        void* a1412_2 = *(void**)((char*)self + 1412);
-        pos8 = *(vector3*)((char*)a1412_2 + 72);
-        pos8.x += *(float*)((char*)self + 72);
-        pos8.y += *(float*)((char*)self + 76);
-        pos8.z += *(float*)((char*)self + 80);
-
-        pos8.x *= 0.5f;
-        pos8.y *= 0.5f;
-        pos8.z *= 0.5f;
+    vector3* center = (vector3*)(self + 72);
+    if (fallback) {
+        char* parent = *(char**)(self + 1412);
+        pos = *(vector3*)(parent + 72);
+        pos += *center;
+        pos *= lbl_80281588;
     }
-
-    void* a1412_3 = *(void**)((char*)self + 1412);
-    *(float*)(&pos8.y) = *(float*)((char*)a1412_3 + 76);
-    SetActive__6CActorFi(*(void**)((char*)self + 1420), 1);
-
-    vector3 pos24 = pos8;
-    pos24.y += 0.75f;
-    SetPosition__6CActorFRC7vector3(*(void**)((char*)self + 1420), &pos24);
-
-    fn_801D3550((char*)self + 1368, &pos8);
-
-    vector3 diff;
-    diff.x = pos8.x - *(float*)((char*)self + 72);
-    diff.y = pos8.y - *(float*)((char*)self + 76);
-    diff.z = pos8.z - *(float*)((char*)self + 80);
-
-    void* phys31 = *(void**)((char*)self + 276);
-    float val12 = phys31 ? *(float*)((char*)phys31 + 12) : 0.0f;
-    float f31 = -val12 * *(float*)((char*)*(void**)((char*)self + 88) + 56);
-
-    vector3 v56;
-    int r30 = fn_800BA00C(&v56, &diff, 0.5f, f31);
-    fn_800BA160(&v56, &diff, 1.0f, f31);
-
-    if (r30 == 0) {
-        // preserve
-    }
-
-    if (*(void**)((char*)self + 276) == 0) {
-        AddPhysics__6CActorFv(self);
-    }
-
-    void* phys = *(void**)((char*)self + 276);
-    *(vector3*)((char*)phys + 28) = v56;
-
-    void* pl = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
-    fn_801D3518((char*)self + 1368, pl);
-    fn_801D3518((char*)self + 1340, 0);
-
+    pos.y = *(float*)(*(char**)(self + 1412) + 76);
+    SetActive__6CActorFi(*(void**)(self + 1420), 1);
+    vel = pos;
+    vel.y += lbl_8028157C;
+    SetPosition__6CActorFRC7vector3(*(void**)(self + 1420), &vel);
+    fn_801D3550(self + 1368, &pos);
+    pos -= *center;
+    char* phys = *(char**)(self + 276);
+    float gravity = phys ? *(float*)(phys + 12) : lbl_80281580;
+    gravity = -gravity;
+    gravity = gravity * *(float*)(*(char**)(self + 88) + 56);
+    int solved = fn_800BA00C(&launch, &pos, lbl_80281588, lbl_8028158C, gravity);
+    // Preserve the first solution’s vertical component when it succeeded.
+    int vertical = *(int*)&launch.y;
+    fn_800BA160(&launch, &pos, lbl_80281590, gravity);
+    if (solved) *(int*)&launch.y = vertical;
+    if (!*(char**)(self + 276)) AddPhysics__6CActorFv(self);
+    char* body = *(char**)(self + 276);
+    vector3* dst = (vector3*)(body + 28);
+    int ix = *(int*)&launch.x;
+    int iy = *(int*)&launch.y;
+    int iz = *(int*)&launch.z;
+    *(int*)(body + 28) = ix;
+    *(int*)&dst->y = iy;
+    *(int*)&dst->z = iz;
+    const float* strength = &lbl_80281594;
+    void* pl = Player__6CLevelCFi(*(void**)(self + 88), 0);
+    fn_801D3518(self + 1368, pl);
+    fn_801D3518(self + 1340, 0);
     UseGroundInfo__6CActorFi(self, 1);
-    *(float*)((char*)self + 1168) = 0.0f;
-    *(float*)((char*)self + 1172) = 0.0f;
-    *(float*)((char*)self + 1176) = 0.0f;
-
-    SetGravityEffect__6CActorf(self, 2.6f);
+    vector3* reset = (vector3*)(self + 1168);
+    float zero = *(const volatile float*)&lbl_80281580;
+    float effect = *(const volatile float*)strength;
+    reset->z = zero;
+    reset->y = zero;
+    reset->x = zero;
+    SetGravityEffect__6CActorf(self, effect);
 }
 }
