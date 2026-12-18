@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Initial f1 load precedes the last argument save | Conditional float result | Assign the first call to the default result and return it after the conditional | [Bounce response](../units/fn_80175a7c/index.md) |
 | `verify_unit` FAIL with identical bytes; message shows `reloc=(…, A)/(…, B)` | Not a codegen issue: the relocation targets differ only in name | Vtable `lbl_XXXXXXXX` vs our `_vt.<len><Class>`: rename the retail symbol in `config/GJXP51/symbols.txt` to the real `_vt.` name. `__builtin_new` vs `__nw__FUi` (or other compiler-internal names): add a per-object entry to `tools/sym_fixups.json` (`collision_octree` 14/14) | [collision_octree](../units/collision_octree/index.md) |
 | Retail loops use `mtctr`/`bdnz` (even with a pointer parked in CTR); ours compare and branch | SN GCC only forms branch-on-count loops for `do { } while (--n)` with an unsigned counter | Write `if (n) do { ... } while (--n);` with `unsigned int n`, and reuse one counter variable across loops; a value assigned to it before the loops (the source address) also lands in CTR (`x_memcpy` 88/88) | [x_memcpy](../units/x_memcpy/index.md) |
 | Retail has one shared copy of an inlined helper tail; ours has two copies (function too long) | cross-jumping only merges identical insns, so both inlined copies need the same hard registers | Give each branch its own local (`if (T *p = ...) ... else if (T *p = ...)`) so a call-result branch does not bias the shared pseudo to `r3`; reuse the exact member expression (`bucket->empty`) the check used so CSE keeps one address register (`bucket_core` 134/134, 97/97) | [bucket_core](../units/bucket_core/index.md) |
@@ -889,3 +890,7 @@ When the source pointer stays live during a constant load, try putting the copy 
 ## Repeated mode tests
 
 For a series of guarded loads sharing cr7, start with an inline reader that computes an integer null flag and returns a zero-initialized result. Call it for each comparison. When only the middle tests use a pointer copy, the next use of that temporary can change both the copy and the registers assigned later. See [three verified examples](../sessions/2026-12-17-guarded-mode-reads.md).
+
+## Conditional float result
+
+When f1 is loaded before a conditional and a later call has no float argument setup, inspect the callee. In fn_80175a7c the callee overwrites f1. Capturing its result on the early path and sharing the final return with the default path moved the initial load after the last argument save. A direct return in that arm left two instructions reversed.

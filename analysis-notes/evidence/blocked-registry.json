@@ -1141,5 +1141,12 @@
     "notes": "NonMatching since 2026-12-17; inline asm removed. Retail copies the empty root.allocator_4 byte to a stack temp. GCC 2.95 drops every pure C++ copy except a volatile char one, which reaches 7/14 aligned (5/14 exact) at best after about 450 candidates. See units/actor_list_init/index.md.",
     "status": "demoted",
     "updated": "2026-12-17"
+  },
+  {
+    "unit": "fn_80175a7c",
+    "matched": 96,
+    "total": 96,
+    "class": "resolved",
+    "notes": "MATCHED in 307547c. See units/fn_80175a7c/index.md."
   }
 ]
