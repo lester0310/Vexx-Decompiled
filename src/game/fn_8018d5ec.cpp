@@ -1,6 +1,6 @@
 // Vexx (GJXP51): fn_8018D5EC, 0x8018D5EC..0x8018EEA0 (6324 retail bytes).
 // Complete scalar recovery; NonMatching. Retail uses inlined paired-single
-// matrix operations. See analysis-notes/evidence/fn_8018d5ec-recovery-2026-11-23.md
+// matrix operations. See analysis-notes/units/fn_8018d5ec/2026-11-23-recovery.md
 // for verification limits and remaining floating-point/compiler differences.
 struct D5ecVector { float x,y,z; };
 struct D5ecMatrix { float v[16]; };
