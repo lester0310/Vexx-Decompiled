@@ -1757,7 +1757,7 @@ config.libs = [
         Object(Matching, "game/fn_801aa670.cpp"),
         Object(Matching, "game/fn_801aa6b4.cpp"),
         Object(Matching, "game/cskycolorsphere_setup.cpp"),
-        Object(NonMatching, "game/fn_801aa780.cpp"),
+        Object(Matching, "game/fn_801aa780.cpp"),
         Object(Matching, "game/fn_801aa9a8.cpp"),
         Object(Matching, "game/fn_801aa9f0.cpp"),
         Object(Matching, "game/fn_801aaa34.cpp"),
