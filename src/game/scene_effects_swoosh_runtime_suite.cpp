@@ -2000,7 +2000,7 @@ void fn_800A97A0() {
 extern "C" {
 // 0x800A981C (100 bytes): fn_800A981C
 void* fn_800A981C(void* self, int a, int b, int c, float f) {
-    char tmp[20];
+    char tmp[16];
     fn_80239610((char*)self + 96, tmp);
     fn_800A8018();
     *(int*)((char*)self + 4) = a;
