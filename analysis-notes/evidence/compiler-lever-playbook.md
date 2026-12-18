@@ -32,6 +32,8 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Curve copy uses a scalar loop | Register allocation and scheduling | Assign a structure containing all samples, then index its array directly and keep the wrapped index expression inside the second access. | [fn_801aa780](../units/fn_801aa780/index.md) |
+| Cosine interpolation swaps two literal bases | Register allocation and scheduling | Pass both heights directly to the interpolation helper. Naming the first height before the call reversed the bases for zero and 0.21f. | [fn_8015d264](../units/fn_8015d264/index.md) |
 | Cosine interpolation loses position copies | Register allocation and scheduling | Copy both coordinates after the setup calls and initialize alpha before the test. Reuse alpha for both default scales. | [fn_8015cb8c](../units/fn_8015cb8c/index.md) |
 | Index increment and shift swap registers | Scheduling around a call | Scale the original index before incrementing the count, add the base offset after the count store and form the pointer after the draw. | [fn_8015be34](../units/fn_8015be34/index.md) |
 | Initial f1 load precedes the last argument save | Conditional float result | Assign the first call to the default result and return it after the conditional | [Bounce response](../units/fn_80175a7c/index.md) |
@@ -906,3 +908,11 @@ The 32-byte records start at byte 228. With all 21 float constants in retail ord
 ## Cosine interpolation loses position copies
 
 The two coordinates feed a virtual call before the animation adjusts the draw position. The seven floats occupy 0x80275484 through 0x8027549F. The next 40 bytes contain an unrelated string. The split landed in concurrent commit 00886e8 and the promotion corrected the symbol boundary. Copy both coordinates after the setup calls and initialize alpha before the test. Reuse alpha for both default scales.
+
+## Cosine interpolation swaps two literal bases
+
+The upper and lower bars use separate calls through a virtual table. Reload the table for each call. The first eight constants occupy 0x80275580 through 0x8027559F. Pass both heights directly to the interpolation helper. Naming the first height before the call reversed the bases for zero and 0.21f.
+
+## Curve copy uses a scalar loop
+
+The material update interpolates between two of 24 samples. Retail copies 96 bytes to the stack in 24-byte groups. Assign a structure containing all samples, then index its array directly and keep the wrapped index expression inside the second access.
