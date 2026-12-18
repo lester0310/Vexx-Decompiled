@@ -886,7 +886,7 @@ config.libs = [
         Object(NonMatching, "game/fn_80175520.cpp"),
         Object(NonMatching, "game/fn_80175754.cpp"),
         Object(Matching, "game/cplayerobject_moveactivehandclimbing.cpp"),
-        Object(NonMatching, "game/fn_80175a7c.cpp"),
+        Object(Matching, "game/fn_80175a7c.cpp"),
         Object(NonMatching, "game/fn_80175bfc.cpp"),
         Object(Matching, "game/fn_80176224.cpp"),
         Object(NonMatching, "game/fn_80176394.cpp"),
