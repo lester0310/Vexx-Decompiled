@@ -387,7 +387,7 @@ config.libs = [
             Object(Matching, "game/player_carry_weight.cpp"),
             Object(NonMatching, "game/player_carry_align.cpp"),
             Object(Matching, "game/player_interact_push.cpp"),
-            Object(NonMatching, "game/player_interact_switch.cpp"),
+            Object(NonMatching, "game/player_interact_switch.cpp", extra_cflags=["-mps-float"]),
                         Object(Matching, "game/player_damage_flinch.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_damage_burn.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_damage_electric.cpp", extra_cflags=["-mps-float"]),

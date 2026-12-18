@@ -194,7 +194,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
 - [ ] water_mesh_simulation | 0.9% | 0/59 fn | 24.9 KB | next: `fn_8020E6BC` 20.0% (20 B)
 - [ ] enemies_cghost | 0.9% | 0/28 fn | 12.1 KB | next: `fn_801C9B84` 3.1% (128 B) | PS2 name: `CShadowCreep::ShouldHide` (high)
-- [ ] player_interact_switch | 0.8% | 0/1 fn | 4.3 KB | next: `fn_80184CA8` 0.8% (4.3 KB) | PS2 name: `CPlayerObject::HeadTrackCallBack` (high)
+- [ ] player_interact_switch | 0.8% | 0/1 fn | 4.3 KB | next: `fn_80184CA8` 0.8% (4.3 KB) | PS2 name: `CPlayerObject::HeadTrackCallBack` (high) | blocked: rodata-tu-alignment
 - [ ] enemies_wallclimber_dialog_countdown | 0.8% | 0/42 fn | 18.7 KB | next: `fn_801E86C4` 50.0% (8 B) | PS2 name: `CCountdownDisplay::SetStartTime` (high)
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)

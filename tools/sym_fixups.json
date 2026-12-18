@@ -1722,5 +1722,11 @@
       "x_sincos__FfRfT1",
       "x_sincos__FfRfRf"
     ]
+  ],
+  "player_interact_switch.o": [
+    [
+      "Refresh__C6CActor",
+      "Refresh__6CActorCFv"
+    ]
   ]
 }
