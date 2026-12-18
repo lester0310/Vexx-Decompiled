@@ -2,7 +2,7 @@
 
 Neon, all 55 CSounds functions passed strict relocation-aware verification when tested as a standalone split. `FindSoundVirtualMicrophone` passed 123/123; `IsSoundWithinDistance` passed 110/110. `asmcheck.py game/sounds_tail` reported zero assembly instructions. This verification was performed while the experimental split existed; that split has since been removed.
 
-The prepared standalone source is `analysis-notes/sessions/work/scene-effects-swoosh-batch1/sounds_tail-integration.cpp`. It was built with per-object `-mps-float` and four scratch symbol mappings, later wired through the per-object `tools/sym_fixups.json` mechanism for the integration test. Without `-mps-float`, the prior 55-function comparison passed 52/55; two additional functions differed in frame/save offsets, while distance had the same two unresolved constant relocations before ownership was assigned.
+The prepared standalone source is `analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/sounds_tail-integration.cpp`. It was built with per-object `-mps-float` and four scratch symbol mappings, later wired through the per-object `tools/sym_fixups.json` mechanism for the integration test. Without `-mps-float`, the prior 55-function comparison passed 52/55; two additional functions differed in frame/save offsets, while distance had the same two unresolved constant relocations before ownership was assigned.
 
 ## Experimental split and ownership
 

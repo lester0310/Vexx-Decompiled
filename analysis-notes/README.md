@@ -38,3 +38,8 @@ Legacy folders were moved, not rewritten. The full record is in
 `sessions/2026-12-17-notes-migration.md`. Unit-named notes now sit in
 `units/<unit>/`, session notes in `sessions/`, and generated output in `runs/`.
 Content was not folded into `index.md`; that is still open work per unit.
+
+On 2026-12-17 the generated folders `sessions/work/`, `sessions/evidence/` and
+`sessions/bundles/`, and the two stub-bundle dumps, moved to
+`runs/sessions-work/`, `runs/sessions-evidence/` and `runs/sessions-bundles/`.
+They are no longer tracked; links in notes were rewritten to the new paths.

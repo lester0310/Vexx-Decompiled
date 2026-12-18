@@ -18,7 +18,7 @@ Known retail shape:
 
 ## Tools allowed
 
-- `tools/decomp-permuter` / `tools/permute.py` if the divide shape lands close.
+- `tools/decomp-permuter` / `tools/search/permute.py` if the divide shape lands close.
 - Any source restructuring, local types, and safe helper declarations inside
   the unit's own `.cpp`.
 - Class-5 symbol renames via `tools/sym_fixups.json`.

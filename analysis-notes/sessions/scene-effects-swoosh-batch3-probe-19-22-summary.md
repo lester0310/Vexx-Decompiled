@@ -21,4 +21,4 @@ The 15 microphone word differences are unchanged and remain listed in the [exist
 
 All probes used the already-established diagnostic `-mps-float` setting. Production sound source, `configure.py`, splits, symbol fixups and dashboard were not modified by this pass. Passing scratch functions do not establish an integrated DOL match; no integration gates were claimed.
 
-[Fresh full 55-function verification](work/scene-effects-swoosh-batch1/retained-recheck-after22.txt) · [Recheck script](work/scene-effects-swoosh-batch1/recheck_retained.py)
+[Fresh full 55-function verification](../runs/sessions-work/scene-effects-swoosh-batch1/retained-recheck-after22.txt) · [Recheck script](../runs/sessions-work/scene-effects-swoosh-batch1/recheck_retained.py)

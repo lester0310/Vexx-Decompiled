@@ -46,7 +46,7 @@ scheduler permutation described above. The hints emit no machine instructions:
 
 ## Evidence and next matching step
 
-`analysis-notes/sessions/evidence/collision-face-loader/face-list-link-check.py`
+`analysis-notes/runs/sessions-evidence/collision-face-loader/face-list-link-check.py`
 links the candidate in an isolated ELF/DOL without changing `configure.py` or
 the normal build. Its result is saved as `face-list-link-result.json`. The
 40-variant isolated scheduling probe and its results are saved beside it as

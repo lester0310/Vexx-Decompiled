@@ -100,4 +100,4 @@ OK IsSoundSuppressed__7CSoundsFv 6/6
 OK CSounds::UnSuppressSound 3/3
 ```
 
-Candidate: `analysis-notes/sessions/work/scene-effects-swoosh-batch1/24-mic-method-helper.cpp` and `24-mic-method-helper-fixed.o`. Reproduce with `probe24gen.py`, `probe24.py`, and `recheck24.py` in that folder.
+Candidate: `analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/24-mic-method-helper.cpp` and `24-mic-method-helper-fixed.o`. Reproduce with `probe24gen.py`, `probe24.py`, and `recheck24.py` in that folder.

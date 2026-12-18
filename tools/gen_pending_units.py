@@ -8,7 +8,7 @@ still NonMatching; promoted units drop off the list.
 
 Each unnamed next function also shows its suggested PS2 name and confidence
 from analysis-notes/runs/ps2-gc-function-matches.tsv, which is generated with
-tools/match_ps2_gc_functions.py when missing.
+tools/names/match_ps2_gc_functions.py when missing.
 
 Usage: python3 tools/gen_pending_units.py
 """
@@ -56,7 +56,7 @@ def _classes(s):
 
 def load_names():
     if not NAMES.exists():
-        subprocess.run([sys.executable, str(ROOT / "tools/match_ps2_gc_functions.py"), "--output", str(NAMES)],
+        subprocess.run([sys.executable, str(ROOT / "tools/names/match_ps2_gc_functions.py"), "--output", str(NAMES)],
                        check=True, stdout=subprocess.DEVNULL)
     with NAMES.open(newline="") as f:
         return {r["gc_name"].lower(): (short_name(r["ps2_name"]), r["confidence"])

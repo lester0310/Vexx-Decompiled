@@ -22,7 +22,7 @@ and are the practical unit-matching queue.
 
 ## Recommended Wave 1 scope
 
-The 150-unit candidate list in `tools/next_150_units.txt` now has 96 matching
+The 150-unit candidate list in `archived/tools/next_150_units.txt` now has 96 matching
 units and 54 remaining. Wave 1 assigns those 54 units to five agents, balanced
 by estimated recovery effort (placeholder recovery = 4, near-match = 1–2,
 multi-function surcharge). Near-match units are the quick wins; placeholder

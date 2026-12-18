@@ -1,6 +1,6 @@
 # CSounds independent matching probes
 
-The diagnostic aggregate `struct { float target; int reserved[4]; } frame` makes fn_80080610 exact at 81/81; its unexplained frame reserve remains a source-recovery limitation. The best integrated diagnostic candidate is `analysis-notes/sessions/work/scene-effects-swoosh-batch1/06-frame.cpp`. No production source was changed.
+The diagnostic aggregate `struct { float target; int reserved[4]; } frame` makes fn_80080610 exact at 81/81; its unexplained frame reserve remains a source-recovery limitation. The best integrated diagnostic candidate is `analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/06-frame.cpp`. No production source was changed.
 
 ## Full combined verification
 

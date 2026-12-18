@@ -32,4 +32,4 @@ Compilation used `ngccc.exe` through wibo, with `-O2 -G0 -x c++ -I src -DTARGET_
 | `fn_80083B38` | FAIL 12/14 first@1710 reloc=None/None |
 | `fn_80083B70` | FAIL 22/54 first@175c reloc=None/('R_PPC_REL14', '.text+0x000005b0') |
 
-The complete retail and candidate disassemblies for all nine failing functions are in [batch1-diffs.md](work/scene-effects-swoosh-textgroup/batch1-diffs.md). Relocation-aware word scores are reported only for equal-size functions; size mismatches are not assigned a misleading word score.
+The complete retail and candidate disassemblies for all nine failing functions are in [batch1-diffs.md](../runs/sessions-work/scene-effects-swoosh-textgroup/batch1-diffs.md). Relocation-aware word scores are reported only for equal-size functions; size mismatches are not assigned a misleading word score.

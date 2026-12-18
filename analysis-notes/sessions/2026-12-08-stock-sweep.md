@@ -385,7 +385,7 @@ The full gates (`ninja`, `sha1sum -c config/GJXP51/build.sha1`, `tools/asmcheck.
 
 ## Tooling
 
-`tools/probe_shapes.py` now compiles with stock `ngccc.exe` through `tools/wibo`. It uses the same invocation and `SN_NGC_PATH` as the ninja rule, and writes `<unit>.o` per candidate so `sym_fixups.json` applies. It previously used the native `3.9.3-v1.79-off` front end. Checked: `fn_801a9e70` now scores 35/35 (native: size 132/140); `correctworldandheartcounters` 121/123 and `fn_801b49c8` 56/58 match the build.
+`tools/search/probe_shapes.py` now compiles with stock `ngccc.exe` through `tools/wibo`. It uses the same invocation and `SN_NGC_PATH` as the ninja rule, and writes `<unit>.o` per candidate so `sym_fixups.json` applies. It previously used the native `3.9.3-v1.79-off` front end. Checked: `fn_801a9e70` now scores 35/35 (native: size 132/140); `correctworldandheartcounters` 121/123 and `fn_801b49c8` 56/58 match the build.
 
 Known issue: stock `ngccc.exe` under `wibo` occasionally hangs. This session saw 3 hangs in about 430 compiles; a timeout and retry handles them.
 

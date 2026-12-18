@@ -19,7 +19,7 @@ objects.** Added 1116 exactly matching bytes and 13 functions from the preceding
 
 `ninja` passed the original DOL SHA-1 check:
 `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
-`python3 tools/verify_source_milestone.py` checks all 28 linked source objects.
+`python3 archived/tools/verify_source_milestone.py` checks all 28 linked source objects.
 The original RVZ is preserved. GameCube gameplay has not been executed.
 
 Current complete objdiff report: `evidence/source-link-report.json`. The preceding

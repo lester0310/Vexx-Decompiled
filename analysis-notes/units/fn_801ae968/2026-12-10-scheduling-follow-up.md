@@ -1,6 +1,6 @@
 # fn_801ae968 initialization scheduling — 2026-12-10
 
-The saved [55/72 candidate](../../sessions/work/near-match-open/fn_801ae968/best_55of72.cpp) reproduced under stock ProDG. Selective volatile access and statement-order changes produced a new [60/72 candidate](../../sessions/work/near-match-open/fn_801ae968/best_60of72.cpp). Both objects are 288 bytes. The unit remains `NonMatching`, and the current DOL still matches retail byte for byte.
+The saved [55/72 candidate](../../runs/sessions-work/near-match-open/fn_801ae968/best_55of72.cpp) reproduced under stock ProDG. Selective volatile access and statement-order changes produced a new [60/72 candidate](../../runs/sessions-work/near-match-open/fn_801ae968/best_60of72.cpp). Both objects are 288 bytes. The unit remains `NonMatching`, and the current DOL still matches retail byte for byte.
 
 | Stock probe | Match | First mismatch |
 | --- | --- | --- |

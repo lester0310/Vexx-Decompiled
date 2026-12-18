@@ -13,12 +13,12 @@ generated output to `runs/` (git-ignored). The playbook and blocked registry sta
 |---|---|---|
 | `evidence/fn_*` (unit-named notes) | `units/<unit>/YYYY-MM-DD-<topic>.md` | ~340 |
 | `evidence/*.md` (other dated or topic notes) | `sessions/YYYY-MM-DD-<topic>.md` | ~400 |
-| `evidence/<folder>/` (test folders) | `sessions/evidence/<folder>/` | 224 |
+| `evidence/<folder>/` (test folders) | `runs/sessions-evidence/<folder>/` | 224 |
 | `evidence/*.s`, `*.json`, `*.py`, `*.txt` | `runs/evidence-data/` | 111 |
 | root-level `*.md` | `sessions/` (date prefix kept or added) | ~140 |
 | root-level data (`*.tsv`, `*.txt`) | `runs/root-data/` | 5 |
-| `work/` | `sessions/work/` | 1,773 |
-| `bundles/` | `sessions/bundles/` | 45 |
+| `work/` | `runs/sessions-work/` | 1,773 |
+| `bundles/` | `runs/sessions-bundles/` | 45 |
 | `candidates/` | `runs/candidates/` | 5,515 |
 | `agent-runs/` | `runs/agent-runs/` | 483 |
 | `agent-candidates/` | `runs/agent-candidates/` | 377 |

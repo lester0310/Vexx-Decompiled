@@ -1,0 +1,79 @@
+"""Regression cases for internal branches in independently shifted functions."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from verify_unit import compare_function  # noqa: E402
+
+
+class ShiftedBranchTests(unittest.TestCase):
+    def compare(self, target_word, candidate_word, destination, kind='R_PPC_REL14'):
+        target_start, candidate_start, size = 0x20, 0x60, 16
+        tail = bytes.fromhex('60000000600000004e800020')
+        target = bytes(target_start) + target_word.to_bytes(4, 'big') + tail
+        candidate = bytes(candidate_start) + candidate_word.to_bytes(4, 'big') + tail
+        relocations = {candidate_start: (kind, '.text+0x%x' % destination)}
+        return compare_function(target, candidate, {}, relocations,
+                                target_start, candidate_start, size)
+
+    def test_shifted_conditional_branch(self):
+        self.assertEqual(self.compare(0x4182000c, 0x41820000, 0x6c)[0], 4)
+
+    def test_shifted_unconditional_branch(self):
+        self.assertEqual(self.compare(0x4800000c, 0x48000000, 0x6c,
+                                      'R_PPC_REL24')[0], 4)
+
+    def test_different_relative_destination_rejected(self):
+        self.assertEqual(self.compare(0x4182000c, 0x41820000, 0x68)[0], 3)
+
+    def test_different_condition_rejected(self):
+        self.assertEqual(self.compare(0x4182000c, 0x40820000, 0x6c)[0], 3)
+
+    def test_destination_outside_function_not_rebased(self):
+        self.assertEqual(self.compare(0x4182000c, 0x41820000, 0x70)[0], 3)
+
+    def test_equal_section_offset_with_different_relative_target_rejected(self):
+        tail = bytes.fromhex('60000000600000004e800020')
+        target = bytes(0x20) + bytes.fromhex('4182000c') + tail
+        candidate = bytes(0x28) + bytes.fromhex('41820000') + tail
+        count, _ = compare_function(target, candidate, {},
+            {0x28: ('R_PPC_REL14', '.text+0x2c')}, 0x20, 0x28, 16)
+        self.assertEqual(count, 3)
+
+    def test_different_branch_opcode_rejected(self):
+        self.assertEqual(self.compare(0x4182000c, 0x48000000, 0x6c,
+                                      'R_PPC_REL24')[0], 3)
+
+
+class ShiftedCalleeTests(unittest.TestCase):
+    def compare(self, target_ref, candidate_ref, candidate_callee=0x200,
+                target_callee=0x100):
+        target = bytes.fromhex('480000014e800020')
+        candidate = bytes.fromhex('480000014e800020')
+        return compare_function(target, candidate,
+            {0: ('R_PPC_REL24', target_ref)},
+            {0: ('R_PPC_REL24', candidate_ref)}, 0, 0, 8,
+            {'callee': candidate_callee}, {'callee': target_callee})[0]
+
+    def test_named_target_and_shifted_section_callee(self):
+        self.assertEqual(self.compare('callee', '.text+0x200'), 2)
+
+    def test_named_target_and_wrong_section_callee(self):
+        self.assertEqual(self.compare('callee', '.text+0x204'), 1)
+
+    def test_section_target_and_named_shifted_callee(self):
+        self.assertEqual(self.compare('.text+0x100', 'callee'), 2)
+
+    def test_section_target_and_wrong_named_callee(self):
+        self.assertEqual(self.compare('.text+0x104', 'callee'), 1)
+
+    def test_cross_unit_unknown_callee_not_inferred(self):
+        self.assertEqual(self.compare('unresolved', '.text+0x200'), 1)
+
+    def test_unresolved_call_addend_is_not_a_self_call(self):
+        self.assertEqual(self.compare('unresolved', '.text+0x0'), 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

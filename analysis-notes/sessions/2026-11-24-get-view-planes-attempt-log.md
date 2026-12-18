@@ -242,4 +242,4 @@ fails, so the DOL hash gate, asmcheck, dashboard regeneration, and commit were
 not run for this unit. The pre-existing edit to
 `analysis-notes/decomp_progress_dashboard.html` was left untouched.
 
-Related generated bundle: [view-planes-and-rays-stub-bundle-2026-11-24.md](2026-11-24-view-planes-and-rays-stub-bundle.md).
+Related generated bundle: [view-planes-and-rays-stub-bundle-2026-11-24.md](../runs/sessions-bundles/2026-11-24-view-planes-and-rays-stub-bundle.md).

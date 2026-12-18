@@ -22,6 +22,11 @@ A *unit* is the path under `src/` without `.cpp`, e.g. `game/fn_801ae710`.
 | Work queue | `PENDING-UNITS.md` (regenerate: `python3 tools/gen_pending_units.py`) |
 | PowerPC binutils | `build/binutils/powerpc-eabi-*` |
 | ProDG toolchain | `build/compilers/ProDG/3.9.3/` |
+| Build chain and gates | `tools/` root (`project.py`, `wibo`, `symfix.py`, `verify_unit.py`, `asmcheck.py`, `generate_dashboard.py`, `gen_pending_units.py`) |
+| Diff and dump tools | `tools/diff/` |
+| Shape search (prober, permuter, near-match kit) | `tools/search/`, `tools/decomp-permuter/` |
+| PS2 name matcher | `tools/names/` |
+| Tool tests | `tests/` (`python3 -m unittest discover -s tests`) |
 
 Rebuild one object with `ninja build/GJXP51/src/game/<name>.o`; print its
 exact compile line with `ninja -t commands build/GJXP51/src/game/<name>.o | tail -1`.
@@ -42,7 +47,7 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
   `grep -ril <symbol> analysis-notes/`. Read matching lines, not whole legacy files.
 - **Real names:** many `fn_XXXXXXXX` functions have a suggested PS2 name
   (class, method and argument types). Generate the list once with
-  `python3 tools/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv`,
+  `python3 tools/names/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv`,
   then `grep -i <fn_name> analysis-notes/runs/ps2-gc-function-matches.tsv`.
   The `confidence` column is high (94–100% correct on held-out names),
   medium (85–95%) or low (about 65%). All are suggestions, not facts: confirm
@@ -120,22 +125,22 @@ apply the same bar here.
 
 ```bash
 # Prior art search (check ruled-out pad/frame/vector permutations first)
-grep -l <unit> analysis-notes/candidates/next-five-2026-11-19/*.json
+grep -l <unit> analysis-notes/runs/candidates/next-five-2026-11-19/*.json
 
 # 1. Fast unified diff of retail vs local build
-python3 tools/objdiff_uni.py <unit>
+python3 tools/diff/objdiff_uni.py <unit>
 
 # 2. Relocation-normalized side-by-side diff (survives branch/label/offset drift)
-python3 tools/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
+python3 tools/diff/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
 
 # 3. Parallel candidate shape prober (scores via verify_unit)
-python3 tools/probe_shapes.py <unit> <candidate.cpp>
+python3 tools/search/probe_shapes.py <unit> <candidate.cpp>
 
 # 4. Disassemble one symbol from the retail object
 build/binutils/powerpc-eabi-objdump -dr -M broadway --disassemble=<SYMBOL> build/GJXP51/obj/game/<name>.o
 
 # 5. Export comprehensive stub bundles (symbols, rodata floats, disassembly, diffs)
-python3 tools/dump_stub_bundle.py <output_bundle.md> <unit1> [unit2 ...]
+python3 tools/diff/dump_stub_bundle.py <output_bundle.md> <unit1> [unit2 ...]
 ```
 
 RTL / allocator dumps: take the compile line from `ninja -t commands` and add
@@ -153,6 +158,6 @@ Document it, don't just patch the unit:
    `analysis-notes/evidence/compiler-lever-playbook.md`.
 2. Add a dated attempt bullet to the unit's `analysis-notes/units/<unit>/index.md`
    (and a `sessions/` note if the finding spans units).
-3. Update `analysis-notes/blocked-registry.json`.
+3. Update `analysis-notes/evidence/blocked-registry.json`.
 4. Keep changes incremental and commit with the verification result in the
    message.

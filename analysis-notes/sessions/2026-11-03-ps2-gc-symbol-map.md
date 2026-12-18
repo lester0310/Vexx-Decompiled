@@ -1,6 +1,6 @@
 # PS2 / GameCube symbol cross-reference — 2026-11-03
 
-`tools/map_ps2_gc_symbols.py` produced
+`archived/tools/map_ps2_gc_symbols.py` produced
 `analysis-notes/runs/root-data/ps2-gc-symbol-candidates.tsv` from the local PS2 inventory and
 GameCube `symbols.txt`. It does not edit either input or assign an inferred
 name to a GameCube symbol. Output is created exclusively, so an existing

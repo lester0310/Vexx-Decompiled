@@ -67,6 +67,7 @@ tools/decomp-permuter/nonmatchings/
 
 # Local agent scratch & reference assets
 .agents/
+.github/copilot-instructions.md
 tools/ref/
 tools/scratch/
 graphify-out/
@@ -86,4 +87,8 @@ analysis-notes/evidence/argon-largest-units/
 !tools/decomp-permuter/prelude.inc
 
 .DS_Store
+*.textClipping
+
+# GCC RTL dumps written next to the source (-d flags)
+src/**/*.cpp.*
 analysis-notes/runs/

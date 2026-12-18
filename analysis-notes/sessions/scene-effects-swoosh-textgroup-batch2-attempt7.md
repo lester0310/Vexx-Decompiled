@@ -2,7 +2,7 @@
 
 Neon, the full constructor-return candidate remains **28/30**. Neither constructor return type nor inline group initialization changed the 86/88 scheduler swap in `fn_80082CC0`. Four count/source variants for `fn_80082AB0` were tested: int, unsigned, and signed-int-count remained 284/296; narrowing count to short produced 292/296, but can change behavior for large counts and is an exploratory result, not a promotion candidate.
 
-The Matching-object scan found integer condition mnemonic windows in `AudioInstance.o` and an adjacent `srawi.`/branch in `text_iterator_seek.o`. The first AudioInstance window does not establish that the saved condition crosses the call; the second shows a `cmpwi`/`mfcr`/conditional branch, calls, `mtcrf`, and branch. The [precedent bundle](work/scene-effects-swoosh-textgroup/batch2-attempt7-precedents.md) includes these windows and corresponding source. We have not established a transferable source idiom or a definitive combine-pass explanation. [Full requested sched1 and combine traces](work/scene-effects-swoosh-textgroup/batch2-attempt7-rtl.md) are preserved for independent analysis.
+The Matching-object scan found integer condition mnemonic windows in `AudioInstance.o` and an adjacent `srawi.`/branch in `text_iterator_seek.o`. The first AudioInstance window does not establish that the saved condition crosses the call; the second shows a `cmpwi`/`mfcr`/conditional branch, calls, `mtcrf`, and branch. The [precedent bundle](../runs/sessions-work/scene-effects-swoosh-textgroup/batch2-attempt7-precedents.md) includes these windows and corresponding source. We have not established a transferable source idiom or a definitive combine-pass explanation. [Full requested sched1 and combine traces](../runs/sessions-work/scene-effects-swoosh-textgroup/batch2-attempt7-rtl.md) are preserved for independent analysis.
 
 Existing Matching string code uses explicit `extern "C"` retail symbol spellings; `tools/symfix.py` permits per-object mappings. Attempt 7's six mappings are scratch-only and will require integration and a successful full retail link before promotion.
 
@@ -39,4 +39,4 @@ Existing Matching string code uses explicit `extern "C"` retail symbol spellings
 | `fn_80083B38` | OK 14/14 |
 | `fn_80083B70` | OK 54/54 |
 
-[Remaining disassemblies](work/scene-effects-swoosh-textgroup/batch2-attempt7-diffs.md) · [All six targeted probe results](work/scene-effects-swoosh-textgroup/batch2-attempt7-probes.txt). The retained 28/30 candidate is `batch2-attempt6-combined.cpp`; no production edits or promotions were made.
+[Remaining disassemblies](../runs/sessions-work/scene-effects-swoosh-textgroup/batch2-attempt7-diffs.md) · [All six targeted probe results](../runs/sessions-work/scene-effects-swoosh-textgroup/batch2-attempt7-probes.txt). The retained 28/30 candidate is `batch2-attempt6-combined.cpp`; no production edits or promotions were made.

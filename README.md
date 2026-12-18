@@ -38,7 +38,7 @@ A unit is promoted to `Object(Matching, ...)` only after passing four rigorous a
 4. `ninja build/GJXP51/report.json && python3 tools/generate_dashboard.py` &rarr; Regression-checked and logged in progress metrics.
 
 ### 3. AI-Assisted Engineering
-This project uses heuristic compiler-probers (`tools/probe_shapes.py`, `tools/agent/`) to systematically analyze scheduling quirks, Haifa store LIFO rotations, and register allocator priority heuristics in GCC 2.95.3.
+This project uses heuristic compiler-probers (`tools/search/probe_shapes.py`, `tools/search/near_match/`) to systematically analyze scheduling quirks, Haifa store LIFO rotations, and register allocator priority heuristics in GCC 2.95.3.
 
 ---
 
@@ -106,10 +106,10 @@ To inspect assembly diffs side-by-side:
 - **Fast CLI diffs:**
   ```bash
   # Unified diff against target
-  python3 tools/objdiff_uni.py <unit_name>
+  python3 tools/diff/objdiff_uni.py <unit_name>
 
   # Relocation-normalized side-by-side diff
-  python3 tools/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
+  python3 tools/diff/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
   ```
 
 ---

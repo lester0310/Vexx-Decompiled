@@ -30,4 +30,4 @@ fn_80082360 OK fn_80082360 18/18
 IsSoundSuppressed__7CSoundsFv OK IsSoundSuppressed__7CSoundsFv 6/6
 ```
 
-Scratch candidate: `analysis-notes/sessions/work/scene-effects-swoosh-batch1/scene_effects_swoosh_runtime_suite.cpp`. Candidate objects are diagnostic; verify each function before promotion.
+Scratch candidate: `analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/scene_effects_swoosh_runtime_suite.cpp`. Candidate objects are diagnostic; verify each function before promotion.

@@ -25,7 +25,7 @@
 
 `ninja` passes the original DOL SHA-1 check:
 `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
-`tools/verify_source_milestone.py` passes all 42 expected linked units. The floating
+`archived/tools/verify_source_milestone.py` passes all 42 expected linked units. The floating
 random helper also owns its exact 16-byte original constant range at
 80271C40..80271C50. Reported complete source data is 5156 bytes; named matching-data
 progress remains 5140 bytes. The RVZ is preserved. No original gameplay run is

@@ -26,7 +26,7 @@ OK fn_80082360 18/18
 OK IsSoundSuppressed__7CSoundsFv 6/6
 ```
 
-Scratch source: `analysis-notes/sessions/work/scene-effects-swoosh-batch1/attempt03.cpp`.
+Scratch source: `analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/attempt03.cpp`.
 
 ## Symbol fixup follow-up
 

@@ -1,6 +1,6 @@
 # Next 150 candidate audit — 2026-11-10
 
-Audited `tools/next_150_units.txt` against the current ProDG source objects in
+Audited `archived/tools/next_150_units.txt` against the current ProDG source objects in
 `build/GJXP51/src/game/` and the retail-derived object slices in
 `build/GJXP51/obj/game/`.
 

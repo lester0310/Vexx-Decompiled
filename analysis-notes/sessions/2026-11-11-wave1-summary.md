@@ -1,7 +1,7 @@
 # Matching Wave 1 summary — 2026-11-11
 
 Five subagents worked the 54 remaining units from
-`tools/next_150_units.txt`, split into balanced batches. Base commit
+`archived/tools/next_150_units.txt`, split into balanced batches. Base commit
 `77a2cd0`; final commit `a987cbe`.
 
 ## Result

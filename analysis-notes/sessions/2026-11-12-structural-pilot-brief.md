@@ -29,7 +29,7 @@ replace or delete `build/tools/wibo` (the tracked wrapper is `tools/wibo`).
 
 ## Tools allowed
 
-- `tools/decomp-permuter` / `tools/permute.py` if the unit is 1–2 register
+- `tools/decomp-permuter` / `tools/search/permute.py` if the unit is 1–2 register
   swaps from 100%.
 - Local type/helper declarations inside the unit's own `.cpp`.
 - Class-5 renames via `tools/sym_fixups.json`.

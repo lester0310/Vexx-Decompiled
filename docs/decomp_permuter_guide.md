@@ -56,7 +56,7 @@ behavior. A score of zero is not a substitute for comparing linked bytes and
 relocations. Keep the unit `NonMatching` until the entire configured unit is
 verified, rebuild the DOL, and check its SHA-1.
 
-`tools/permute.py` is a convenience wrapper for simple, self-contained
+`tools/search/permute.py` is a convenience wrapper for simple, self-contained
 C-compatible units. It refuses an existing session, a missing retail target,
 multi-function targets, includes, C++ casts/blocks, and assembly syntax instead of silently changing
 meaning or overwriting results. More complex units need the manual workflow
@@ -70,7 +70,7 @@ separate source review is required for the pure C++ policy.
 Generate a review-only cross-reference without modifying `symbols.txt`:
 
 ```bash
-python3 tools/map_ps2_gc_symbols.py --output /path/to/new-candidates.tsv
+python3 archived/tools/map_ps2_gc_symbols.py --output /path/to/new-candidates.tsv
 ```
 
 The tool never overwrites an existing output. `unique_exact_name` rows require

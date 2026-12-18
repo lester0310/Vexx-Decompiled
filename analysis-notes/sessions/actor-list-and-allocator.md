@@ -18,7 +18,7 @@ functions, eight objects. The original RVZ was not modified.
 
 `ninja` passed, including the original DOL SHA-1:
 `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
-`python3 tools/verify_source_milestone.py` checks all 11 source objects and hash.
+`python3 archived/tools/verify_source_milestone.py` checks all 11 source objects and hash.
 The current full objdiff report and original disassemblies are retained in
 `analysis-notes/evidence/`; the preceding report is `before-actor-list-report.json`.
 No runtime GameCube observation is claimed.

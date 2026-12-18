@@ -26,4 +26,4 @@ OK fn_80082360 18/18
 OK IsSoundSuppressed__7CSoundsFv 6/6
 ```
 
-Candidate: `analysis-notes/sessions/work/scene-effects-swoosh-batch1/attempt02-noalias.cpp`.
+Candidate: `analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/attempt02-noalias.cpp`.

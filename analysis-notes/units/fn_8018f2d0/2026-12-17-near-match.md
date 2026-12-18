@@ -4,7 +4,7 @@
 The source in `src/game/fn_8018f2d0.cpp` now scores **163/165**, up from 159,
 with zero asm. Every register matches retail.
 
-Work files: [`analysis-notes/work/fn_8018f2d0-2026-12-17/`](../../sessions/work/fn_8018f2d0-2026-12-17/README.md).
+Work files: [`analysis-notes/work/fn_8018f2d0-2026-12-17/`](../../runs/sessions-work/fn_8018f2d0-2026-12-17/README.md).
 
 ## Residual
 

@@ -66,7 +66,7 @@ The JSON had 164 entries. 94 of them name units whose `configure.py` entry
 is `Matching`. All 94 verify OK against the build objects.
 
 * **84** are committed `Matching` units. They were removed from the JSON,
-  following the same convention `tools/agent/decompile_agent.py` uses on
+  following the same convention the old local agent (since removed) used on
   promotion.
 * **10** are `Matching` only in the uncommitted working tree. They were
   kept, and `"working_tree_match": true` was added with a note:
@@ -98,7 +98,7 @@ float-constant pools in at least `fn_801a9e70`, `fn_801a9efc`,
 `fn_801aa060`, `fn_801aa0ec` (size 132/140 vs stock 35/35) and
 `cskycolorsphere_setup` (40/42 vs stock 42/42). It also disagrees on
 `fn_801a6930`, `player_actor_query` and `view_math_suite`. Those three are
-OK as built objects. `tools/probe_shapes.py` uses the native compiler, so a
+OK as built objects. `tools/search/probe_shapes.py` uses the native compiler, so a
 promising native probe must be rechecked with stock `ngccc.exe`, and a
 native "near miss" can be stock-exact.
 

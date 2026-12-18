@@ -1,6 +1,6 @@
 # fn_801bac3c promotion — 2026-12-10
 
-`fn_801bac3c` was promoted at **139/139** in `4ca039e`. The saved [117/139 candidate](../../sessions/work/near-match-open/fn_801bac3c/best_117of139.cpp) matched through `0xC4` and from the normalization branch at `0x128` onward. The 22 differences were inside the first normalization block.
+`fn_801bac3c` was promoted at **139/139** in `4ca039e`. The saved [117/139 candidate](../../runs/sessions-work/near-match-open/fn_801bac3c/best_117of139.cpp) matched through `0xC4` and from the normalization branch at `0x128` onward. The 22 differences were inside the first normalization block.
 
 ## First normalization
 

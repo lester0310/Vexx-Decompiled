@@ -4,7 +4,7 @@
 [fn_8018afb4-match-2026-12-17.md](../units/fn_8018AFB4/2026-12-17-match.md). `fn_8018f2d0` is still open. It reached 163/165 later the same day; see [fn_8018f2d0-near-match-2026-12-17.md](../units/fn_8018F2D0/2026-12-17-near-match.md).
 Neither unit was promoted in the first pass. This note records the ranking, the root causes found and every source family
 tried, so the next attempt does not repeat them. Scripts and result tables are in
-[`../work/easiest-unit-2026-12-17/`](work/easiest-unit-2026-12-17/).
+[`../work/easiest-unit-2026-12-17/`](../runs/sessions-work/easiest-unit-2026-12-17/).
 
 ## Ranking of NonMatching units
 

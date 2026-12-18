@@ -16,8 +16,8 @@ All builds in this probe use **diagnostic `-mps-float`**, with the existing ProD
 | `20-mic-pos-ctor` | OK 81/81 | FAIL 108/123 | FAIL size 436/440 |
 | `20-dist-result` | OK 81/81 | FAIL 108/123 | FAIL size 436/440 |
 
-Reproduction: `python3 analysis-notes/sessions/work/scene-effects-swoosh-batch1/probe20.py` from the project root. The compiler requires the permitted host runner because the restricted runner terminates `wibo` with `Bad system call`. No source, flag, symbol-fixup, split, or dashboard promotion was made.
+Reproduction: `python3 analysis-notes/runs/sessions-work/scene-effects-swoosh-batch1/probe20.py` from the project root. The compiler requires the permitted host runner because the restricted runner terminates `wibo` with `Bad system call`. No source, flag, symbol-fixup, split, or dashboard promotion was made.
 
-- [Raw results](work/scene-effects-swoosh-batch1/attempt20-results.txt)
-- [Candidate generator](work/scene-effects-swoosh-batch1/probe20gen.py)
-- [Compiler/verifier driver](work/scene-effects-swoosh-batch1/probe20.py)
+- [Raw results](../runs/sessions-work/scene-effects-swoosh-batch1/attempt20-results.txt)
+- [Candidate generator](../runs/sessions-work/scene-effects-swoosh-batch1/probe20gen.py)
+- [Compiler/verifier driver](../runs/sessions-work/scene-effects-swoosh-batch1/probe20.py)

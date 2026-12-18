@@ -21,7 +21,7 @@ matching functions, 20 source objects linked.** Before this pass: 1312 bytes,
 All are 100% in objdiff and enabled as Matching. `ninja` passed the original
 GameCube executable SHA-1 check:
 `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
-`python3 tools/verify_source_milestone.py` passes for all 20 source objects.
+`python3 archived/tools/verify_source_milestone.py` passes for all 20 source objects.
 The original RVZ is preserved; no original executable execution is claimed.
 
 ## What the recovered routines establish

@@ -54,7 +54,7 @@ words across the base constructor call. The shared reset emits the retail
 pair of zero registers when the two aggregate assignments appear in reverse
 source order.
 
-The [level-event dispatcher candidate](work/near-match-open/scene_particles_link_events_suite/level_event_dispatch.cpp)
+The [level-event dispatcher candidate](../runs/sessions-work/near-match-open/scene_particles_link_events_suite/level_event_dispatch.cpp)
 matches **693/775** at the retail size of 3,100 bytes. A separate final
 level pointer restored the retail branch and pointer copy. The residual
 differences begin with five persistent bit values and the current-level
@@ -76,7 +76,7 @@ them to 188 bytes.
   size of 660 bytes. The last initialization call now matches. The remaining
   differences cover the initial capacity clamps, early instruction
   scheduling and the signed-integer conversion constant relocation. The
-  [standalone candidate](work/near-match-open/scene_particles_link_events_suite/enable_particle_system.cpp)
+  [standalone candidate](../runs/sessions-work/near-match-open/scene_particles_link_events_suite/enable_particle_system.cpp)
   retains the exact-sized source.
 
 - `fn_800588B4` has a 736-byte reconstruction at **180/184**. All four

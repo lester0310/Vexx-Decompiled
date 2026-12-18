@@ -298,11 +298,11 @@ Promoted `player_carry_pickup` (47/47), `player_jump_transitions` (all five func
 
 31 unresolved rows were stale. 29 committed `Matching` units were re-verified strict N/N and are now marked resolved. `fn_801acf0c` (75/75) and `fn_8017d548` (77/77) match only through uncommitted working-tree edits; their `HEAD` sources still fail, so they stay open. `blocked-registry.json` dropped 84 committed-Matching entries. The 10 working-tree-only matches are flagged with `working_tree_match`.
 
-A retry of the pending-pool units under stock ProDG (v1.76, via `wibo`) produced no new full match. `correctworldandheartcounters` reaches 122/123 only with a diagnostic shape. It shows that retail's zero must become ready no earlier than the `lwz r11` result. The native `3.9.3-v1.79-off` cc1plus mis-scores float-constant units, so probes from `tools/probe_shapes.py` need stock confirmation. See [blocked-registry-audit-2026-12-08.md](2026-12-08-blocked-registry-audit.md).
+A retry of the pending-pool units under stock ProDG (v1.76, via `wibo`) produced no new full match. `correctworldandheartcounters` reaches 122/123 only with a diagnostic shape. It shows that retail's zero must become ready no earlier than the `lwz r11` result. The native `3.9.3-v1.79-off` cc1plus mis-scores float-constant units, so probes from `tools/search/probe_shapes.py` need stock confirmation. See [blocked-registry-audit-2026-12-08.md](2026-12-08-blocked-registry-audit.md).
 
 ## Stock-compiler sweep — 2026-12-08
 
-All 399 `NonMatching` units were compiled with stock ProDG and verified. None match. Not one unit had been mis-scored by the native compiler. Seventeen uncommitted working-tree promotions all verify N/N on stock. They still need the full DOL gates on the build machine before commit. `tools/probe_shapes.py` now uses the stock compiler. The ranked queue is in [stock-sweep-2026-12-08.md](2026-12-08-stock-sweep.md): 47 same-size single-function units and 276 size-differing ones, 35 of them one instruction off.
+All 399 `NonMatching` units were compiled with stock ProDG and verified. None match. Not one unit had been mis-scored by the native compiler. Seventeen uncommitted working-tree promotions all verify N/N on stock. They still need the full DOL gates on the build machine before commit. `tools/search/probe_shapes.py` now uses the stock compiler. The ranked queue is in [stock-sweep-2026-12-08.md](2026-12-08-stock-sweep.md): 47 same-size single-function units and 276 size-differing ones, 35 of them one instruction off.
 
 ## Resolution 2026-12-09 — correctworldandheartcounters
 

@@ -11,7 +11,7 @@ This adds 388 bytes and six exact functions to the 4340-byte milestone.
 | x_strupr | in-place uppercase conversion | 56 |
 
 The full rebuilt DOL retains SHA-1 `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
-`tools/verify_source_milestone.py` checks all 46 linked source objects and that hash.
+`archived/tools/verify_source_milestone.py` checks all 46 linked source objects and that hash.
 The full game's code coverage remains approximately 0.194%; this is a recovered
 component library, not a playable Linux port.
 

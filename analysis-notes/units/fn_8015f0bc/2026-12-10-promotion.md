@@ -1,6 +1,6 @@
 # fn_8015f0bc promotion — 2026-12-10
 
-`fn_8015f0bc` was promoted at **95/95** in `9bd5a98`. The saved [89/95 candidate](../../sessions/work/near-match-open/fn_8015f0bc/best_89of95.cpp) was the starting point.
+`fn_8015f0bc` was promoted at **95/95** in `9bd5a98`. The saved [89/95 candidate](../../runs/sessions-work/near-match-open/fn_8015f0bc/best_89of95.cpp) was the starting point.
 
 | Variant | Verified score |
 | --- | --- |

@@ -4,9 +4,9 @@ This batch started with the saved `fn_801ae968` candidate and used the stock Pro
 
 | Unit | Checked-in baseline | Result of this batch | Remaining difference |
 | --- | --- | --- | --- |
-| `fn_801ae968` | 73 instructions, retail 72 | Existing [55/72 candidate](work/near-match-open/fn_801ae968/best_55of72.cpp) reproduced | The initialization sequence first differs at `0x40`. |
-| `fn_8015f0bc` | 89 instructions, retail 95 | [89/95](work/near-match-open/fn_8015f0bc/best_89of95.cpp), correct size | Four Y/Z multiply and store instructions and two scale-constant relocations. |
-| `fn_801bac3c` | 91/139 | [117/139](work/near-match-open/fn_801bac3c/best_117of139.cpp) | The first normalization still starts with the wrong load at `0xC8`. |
+| `fn_801ae968` | 73 instructions, retail 72 | Existing [55/72 candidate](../runs/sessions-work/near-match-open/fn_801ae968/best_55of72.cpp) reproduced | The initialization sequence first differs at `0x40`. |
+| `fn_8015f0bc` | 89 instructions, retail 95 | [89/95](../runs/sessions-work/near-match-open/fn_8015f0bc/best_89of95.cpp), correct size | Four Y/Z multiply and store instructions and two scale-constant relocations. |
+| `fn_801bac3c` | 91/139 | [117/139](../runs/sessions-work/near-match-open/fn_801bac3c/best_117of139.cpp) | The first normalization still starts with the wrong load at `0xC8`. |
 | `player_combo_counter` | 55 instructions, retail 57 | 43/57 in this batch | Earlier work records 49/57. The materialized clamp uses different FPRs and the zero setup is swapped with the null comparison. |
 | `fn_8016673c` | 33 instructions, retail 41 | Candidate size reached 40 instructions | Explicit volatile stores preserved most overwritten stores. Base-register placement and store order still differ. |
 

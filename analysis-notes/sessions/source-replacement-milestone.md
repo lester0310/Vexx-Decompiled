@@ -18,7 +18,7 @@ for aliasing as well as obtaining the original instruction sequence.
 
 Changed files for this increment: safe_ptr.hpp/.cpp, safe_ptr_access.cpp,
 safe_ptr_destroy.cpp, splits.txt, symbols.txt, configure.py, native/build.py,
-tests/safe_ptr_host.cpp, tools/verify_source_milestone.py, and retained evidence.
+tests/safe_ptr_host.cpp, archived/tools/verify_source_milestone.py, and retained evidence.
 The constructor, conversion, destructor and global delete labels now use the
 ProDG-emitted symbols. The full DOL hash check verifies all rewritten references
 resolve without changing the original executable bytes.
@@ -58,7 +58,7 @@ there is no complete native Linux game yet and no gameplay execution evidence.
 - `python3 configure.py` and `ninja` passed, including the original build.sha1
   check. Wibo requires execution outside this environment's syscall sandbox.
 - Result DOL SHA-1: `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
-- `python3 tools/verify_source_milestone.py` independently checks that the report
+- `python3 archived/tools/verify_source_milestone.py` independently checks that the report
   marks all four objects linked with the expected matching byte counts and
   checks the DOL digest. Run ninja first so the report reflects current sources.
 - Before: 80/2440188 matching code bytes, 3/10714 functions, zero source objects
@@ -97,7 +97,7 @@ This is distinct from the mislabeled eight-byte routine at 0x800ABACC.
 
 Current result: **664 matching and linked code bytes, 10 matching functions,
 five source objects linked**, 5140 matching data bytes. `ninja` and
-`tools/verify_source_milestone.py` pass. The original DOL SHA-1 is unchanged.
+`archived/tools/verify_source_milestone.py` pass. The original DOL SHA-1 is unchanged.
 The retained current report and view disassembly are in `evidence/`.
 
 ## Next work and port prerequisites

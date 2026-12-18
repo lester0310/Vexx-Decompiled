@@ -1,6 +1,6 @@
 # PS2 → GameCube function name matcher (2026-12-17)
 
-`tools/match_ps2_gc_functions.py` suggests real names for unnamed GameCube
+`tools/names/match_ps2_gc_functions.py` suggests real names for unnamed GameCube
 functions from the unstripped PS2 Vexx ELF
 (`tools/ref/vexx_ps2/XXXX_123.45_PS2`, 11,772 named
 functions). No other project has decompiled this code (Quagmire engine; see
@@ -9,7 +9,7 @@ the reference survey in `docs/reference-projects.md`).
 ## Result
 
 First version: 3,405 of 9,132 unnamed functions (53% of unnamed code bytes); superseded by the update below.
-Order alone (the earlier `tools/map_ps2_gc_symbols.py` approach) gives only
+Order alone (the earlier `archived/tools/map_ps2_gc_symbols.py` approach) gives only
 about 300 names at that accuracy, because only 861 names match exactly and
 the two builds link files in a different order.
 

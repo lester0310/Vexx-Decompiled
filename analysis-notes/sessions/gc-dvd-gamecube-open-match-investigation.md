@@ -84,7 +84,7 @@ additional relocation/address differences in this function. The earlier
 above. The current source did not acquire a new exact match.
 
 The repeatable aligned-section checker at
-`analysis-notes/sessions/evidence/gc-dvd-open/isolated-link-check.py` links the suite
+`analysis-notes/runs/sessions-evidence/gc-dvd-open/isolated-link-check.py` links the suite
 object alone with `s_pFileList` at its retail address. After moving the EOF
 initialization from the `CBufferedFile` constructor to both `GAMECUBE_Open`
 call sites, it reports 120/123 matching words: `0xAC` (helper call), `0x174`
