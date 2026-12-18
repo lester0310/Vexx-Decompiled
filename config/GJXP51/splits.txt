@@ -1184,6 +1184,7 @@ game/fn_80167840.cpp:
 
 game/fn_80167990.cpp:
 	.text       start:0x80167990 end:0x80167D38
+	.rodata     start:0x80279E38 end:0x80279E3C
 
 game/setup_13cplayerobjectfv.cpp:
 	.text       start:0x80167D38 end:0x80168304
