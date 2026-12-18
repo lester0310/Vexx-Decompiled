@@ -15,7 +15,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_80179a58 | 97.1% | 0/1 fn | 592 B | next: `fn_80179A58` 97.1% (592 B) | PS2 name: `CPlayerObject::WallJumpFacing` (low)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)
 - [ ] player_health_drain | 88.0% | 0/1 fn | 1.4 KB | next: `fn_80187280` 88.0% (1.4 KB) | PS2 name: `CPlayerObject::ClimbingLegsBoneCallBack` (low)
-- [ ] fn_8015be34 | 85.8% | 0/1 fn | 724 B | next: `fn_8015BE34` 85.8% (724 B)
 - [ ] fn_801af708 | 82.3% | 0/1 fn | 940 B | next: `fn_801AF708` 82.3% (940 B) | PS2 name: `Bosses::CMummyBall::EnterBounceMode` (medium)
 - [ ] fn_80167990 | 82.1% | 0/1 fn | 936 B | next: `fn_80167990` 82.1% (936 B) | PS2 name: `CPlayerObject::InitializeCollisionSpheres` (medium)
 - [ ] fn_80166250 | 81.9% | 0/1 fn | 1.2 KB | next: `fn_80166250` 81.9% (1.2 KB) | PS2 name: `CRecentPlayerAttacks::Update` (high)

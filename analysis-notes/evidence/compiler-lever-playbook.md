@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Index increment and shift swap registers | Scheduling around a call | Scale the original index before incrementing the count, add the base offset after the count store and form the pointer after the draw. | [fn_8015be34](../units/fn_8015be34/index.md) |
 | Initial f1 load precedes the last argument save | Conditional float result | Assign the first call to the default result and return it after the conditional | [Bounce response](../units/fn_80175a7c/index.md) |
 | `verify_unit` FAIL with identical bytes; message shows `reloc=(…, A)/(…, B)` | Not a codegen issue: the relocation targets differ only in name | Vtable `lbl_XXXXXXXX` vs our `_vt.<len><Class>`: rename the retail symbol in `config/GJXP51/symbols.txt` to the real `_vt.` name. `__builtin_new` vs `__nw__FUi` (or other compiler-internal names): add a per-object entry to `tools/sym_fixups.json` (`collision_octree` 14/14) | [collision_octree](../units/collision_octree/index.md) |
 | Retail loops use `mtctr`/`bdnz` (even with a pointer parked in CTR); ours compare and branch | SN GCC only forms branch-on-count loops for `do { } while (--n)` with an unsigned counter | Write `if (n) do { ... } while (--n);` with `unsigned int n`, and reuse one counter variable across loops; a value assigned to it before the loops (the source address) also lands in CTR (`x_memcpy` 88/88) | [x_memcpy](../units/x_memcpy/index.md) |
@@ -895,3 +896,7 @@ For a series of guarded loads sharing cr7, start with an inline reader that comp
 ## Conditional float result
 
 When f1 is loaded before a conditional and a later call has no float argument setup, inspect the callee. In fn_80175a7c the callee overwrites f1. Capturing its result on the early path and sharing the final return with the default path moved the initial load after the last argument save. A direct return in that arm left two instructions reversed.
+
+## Index increment and shift swap registers
+
+The 32-byte records start at byte 228. With all 21 float constants in retail order, six instructions differed around the first random draw. Scale the original index before incrementing the count, add the base offset after the count store and form the pointer after the draw.
