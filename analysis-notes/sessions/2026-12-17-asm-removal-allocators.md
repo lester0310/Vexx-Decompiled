@@ -113,3 +113,13 @@ copies get the same hard registers.
   both `add_page` copies become identical.
 
 See [`units/bucket_core/index.md`](../units/bucket_core/index.md).
+
+## Follow-up: x_memcpy (same day)
+
+`x_memcpy` (88 asm instructions) matches 88/88 in pure C++. Retail looked
+hand-written because it parks the source pointer in CTR and moves counts in
+and out of CTR. It is compiler output: SN GCC 2.95 emits `mtctr`/`bdnz` only
+for `do { ... } while (--n)` with an **unsigned** counter (checked: `for`,
+`while (n--)` and signed counts give compare-and-branch loops). Reusing one
+`unsigned int n` that starts as the source address puts that pseudo in CTR
+for the whole function. See [`units/x_memcpy/index.md`](../units/x_memcpy/index.md).
