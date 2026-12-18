@@ -1815,6 +1815,7 @@ game/player_damage_electric.cpp:
 
 game/player_damage_hazard.cpp:
 	.text       start:0x801867B0 end:0x80187280
+	.rodata     start:0x8027C254 end:0x8027C268
 
 game/player_health_drain.cpp:
 	.text       start:0x80187280 end:0x80187820

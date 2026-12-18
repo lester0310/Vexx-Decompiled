@@ -1716,5 +1716,11 @@
       "Refresh__C6CActor",
       "Refresh__6CActorCFv"
     ]
+  ],
+  "player_damage_hazard.o": [
+    [
+      "x_sincos__FfRfT1",
+      "x_sincos__FfRfRf"
+    ]
   ]
 }
