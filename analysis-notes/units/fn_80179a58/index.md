@@ -1,10 +1,10 @@
 ---
 unit: game/fn_80179a58
 symbol: fn_80179A58
-status: open
-score: 144/148
+status: matched
+score: 148/148
 updated: 2026-12-18
-levers: []
+levers: [const-by-value-mem-s-u]
 ---
 
 # fn_80179a58
@@ -36,18 +36,39 @@ rescale fallback), moves halfway from `*target` toward it, and returns
   pointer after the `fn_802516EC` call. See
   [2026-12-18-clean-rewrite.md](2026-12-18-clean-rewrite.md).
 
+- 2026-12-18 (paused): `sched2` dump (`-dS -dR -fsched-verbose-5`) of block 4
+  shows the two retail diffs are same-cycle `(lsu, fpu)` vs `(fpu, lsu)` swaps:
+  at `t=14`, `389` (`lwz r0,0(r31)`, prio 15, 11 fwd deps) beats `359` (`fsubs f12`,
+  prio 15, 3 fwd deps); at `t=16`, `395` (`lwz r11,8(r31)`, prio 14, 11 fwd deps)
+  beats `379` (`fmuls f11`, prio 14, 5 fwd deps). At `t=15`, `366` (`fsubs f11`,
+  prio 15) already beats `392` (`lwz r9,4(r31)`, prio 14). `389` gets prio 15
+  because `397` (`stw r0,40(r1)`) has prio 13 from alias output deps on `398`/`399`
+  (base `r1` vs `r8`), while `389`/`395` accumulate anti/output deps on
+  `371/376/381/408/417/426` via `mem/s`. Tested ~40 tail perturbations in a temp
+  dir (`int*`/char*/ref copies, all 6 permutations each of `proj +=`, `n = d*half`,
+  `d = n-target`, `do{}while(0)`, `half` ptr/non-const, `nonconst` `target`/pi,
+  scoped delta, `ix/iy/iz` float stores, `result` ptr); none beat 144/148.
+  `src/game/fn_80179a58.cpp` untouched at 144/148.
+
+- 2026-12-18: **MATCH 148/148** (pure ISO C++98, 0 asm). Passing `target` as
+  a `const` by-value 12-byte struct (`struct vec3i { int x, y, z; };` with
+  `const vec3i target_v`, same PPC EABI `r4` pointer ABI) and reading its
+  fields directly (`*(int*)&proj.x = target_v.x; *(int*)&mp->y = target_v.y;
+  *(int*)&mp->z = target_v.z;`) marks the three `lwz` loads as `mem/s/u:SI`
+  (`RTX_UNCHANGING_P`), whereas `emit_block_move` (`proj = *target`) and
+  `*(const int*)&target_v.x` strip `/u`. That removes the 8 memory anti-deps
+  between `lwz r0/r9/r11` and the stack stores (`371/376/381/398/399/408/417/426`),
+  so `393` (`lwz r0`) keeps `prio=15` (via `394 -> 399/403`) with `fwd=3` (losing
+  the LUID tie to `363` `fsubs f12` at t=14) and `403` (`lwz r11`) keeps
+  `prio=14` with `fwd=3` (losing `depend_count` to `383` `fmuls f11`, `fwd=5`,
+  at t=16). Verified via `ninja build/GJXP51/src/game/fn_80179a58.o`,
+  `verify_unit.py game/fn_80179a58 --all` (`OK fn_80179A58 148/148`), and
+  `asmcheck.py game/fn_80179a58` (0 asm). Note: pre-existing `lint_fakes.py`
+  items on `pad[6]` and `self + 2584` are unchanged.
+
 ## Blockers
 
-- sched2 (post-reload) rank tie at t=14/15: ready list ranks insn 389
-  (`lwz r0,0(r31)`) above 359 (`fsubs y`) even though 359 has the lower
-  LUID from sched1, so this is a priority difference, not LUID. Dumps:
-  `analysis-notes/runs/sessions-work/fn_8018a40c-2026-12-10/cc1plus-dump.sh
-  <src> <dir> -dS -dR`, then read block 4 "Ready list" lines in
-  `x.i.sched2`. The `lwz` loads depend (true mem) on the earlier
-  `stw [r28+4/8]` through `result`, and the call has ANTI deps on every
-  insn. Next idea: print `INSN_PRIORITY` (or compute it from the dump) to
-  see which chain makes 389 outrank 359, or run the permuter in C mode
-  (see sessions/2026-11-12-near-match-triage.md).
+None (matched 148/148; ready for verifier/promotion).
 
 ## Sources
 

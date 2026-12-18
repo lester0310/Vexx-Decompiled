@@ -6,6 +6,10 @@ struct vector3 {
     float x, y, z;
 };
 
+struct vec3i {
+    int x, y, z;
+};
+
 extern "C" {
 extern const float lbl_8027A620; // 0.0f
 extern const float lbl_8027A624; // 1e-07f
@@ -21,8 +25,9 @@ static inline void ReadNormal(vector3* dst, const vector3* target) {
     fn_802516EC(dst, target);
 }
 
-float fn_80179A58(char* self, const vector3* target) {
+float fn_80179A58(char* self, const vec3i target_v) {
     vector3 v, n, proj, twice;
+    const vector3* target = (const vector3*)&target_v;
     volatile int pad[6];
     vector3* d = &v;
     const vector3* src = (vector3*)(self + 2584);
@@ -92,7 +97,12 @@ float fn_80179A58(char* self, const vector3* target) {
     n.x = dx * half;
     n.y = dy * half;
     n.z = dz * half;
-    proj = *target;
+    // Copy target words via the const by-value parameter so sched2 keeps
+    // mem/s/u on the lwz loads, breaking their anti-deps on stack stores.
+    vector3* mp = &proj;
+    *(int*)&proj.x = target_v.x;
+    *(int*)&mp->y = target_v.y;
+    *(int*)&mp->z = target_v.z;
     proj.x += n.x;
     proj.y += n.y;
     proj.z += n.z;
