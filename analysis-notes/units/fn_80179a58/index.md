@@ -3,7 +3,7 @@ unit: game/fn_80179a58
 symbol: fn_80179A58
 status: open
 score: 144/148
-updated: 2026-12-17
+updated: 2026-12-18
 levers: []
 ---
 
@@ -28,6 +28,13 @@ rescale fallback), moves halfway from `*target` toward it, and returns
   `vector3` `+=`/`-=`/`*=` operators, `const vector3* t` alias, int word
   copy, separate block-scoped `mid`). All ≤ 144/148; copy-first and
   block-scoped `mid` hoist the copy and regress (584/592 B). Status: open.
+
+- 2026-12-18: clean engine-math rewrite (no pad, no extern labels, needs a
+  `.rodata 0x8027A620..A634` split): best **101/148**, 580/592 B, frame 112
+  vs 136. It was not installed, and the committed source stays at 144/148.
+  The two open gaps are retail's 24 unused frame bytes and its fresh `&n`
+  pointer after the `fn_802516EC` call. See
+  [2026-12-18-clean-rewrite.md](2026-12-18-clean-rewrite.md).
 
 ## Blockers
 
