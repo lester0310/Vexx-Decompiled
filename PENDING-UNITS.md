@@ -14,8 +14,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
 - [ ] fn_80179a58 | 97.1% | 0/1 fn | 592 B | next: `fn_80179A58` 97.1% (592 B) | PS2 name: `CPlayerObject::WallJumpFacing` (low)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)
-- [ ] fn_801af708 | 82.3% | 0/1 fn | 940 B | next: `fn_801AF708` 82.3% (940 B) | PS2 name: `Bosses::CMummyBall::EnterBounceMode` (medium)
-- [ ] fn_80167990 | 82.1% | 0/1 fn | 936 B | next: `fn_80167990` 82.1% (936 B) | PS2 name: `CPlayerObject::InitializeCollisionSpheres` (medium)
 - [ ] fn_80166250 | 81.9% | 0/1 fn | 1.2 KB | next: `fn_80166250` 81.9% (1.2 KB) | PS2 name: `CRecentPlayerAttacks::Update` (high)
 - [ ] fn_8016b6c0 | 81.9% | 0/1 fn | 1.5 KB | next: `fn_8016B6C0` 81.9% (1.5 KB) | PS2 name: `CPlayerObject::IdleAdvance` (high)
 - [ ] fn_80175bfc | 81.7% | 0/1 fn | 1.5 KB | next: `fn_80175BFC` 81.7% (1.5 KB) | PS2 name: `CPlayerObject::HandleDamage` (high)
@@ -54,7 +52,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8015e43c | 74.2% | 0/1 fn | 1.3 KB | next: `fn_8015E43C` 74.2% (1.3 KB) | PS2 name: `CPowerBar::Render` (high)
 - [ ] cspecialcaselinkevent_determinepausemenuhinttext | 74.1% | 0/1 fn | 1.2 KB | next: `CSpecialCaseLinkEvent::DeterminePauseMenuHintText` 74.1% (1.2 KB)
 - [ ] fn_8016c64c | 73.8% | 0/1 fn | 512 B | next: `fn_8016C64C` 73.8% (512 B)
-- [ ] fn_8017f180 | 73.7% | 0/1 fn | 460 B | next: `fn_8017F180` 73.7% (460 B) | PS2 name: `CPlayerObject::GetLiftActorPositionForTime` (high)
 - [ ] fn_8018988c | 73.6% | 0/1 fn | 856 B | next: `fn_8018988C` 73.6% (856 B)
 - [ ] fn_8019a790 | 73.3% | 0/1 fn | 724 B | next: `fn_8019A790` 73.3% (724 B) | PS2 name: `CRex::Patrol` (medium)
 - [ ] fn_8017cc58 | 73.0% | 0/1 fn | 1.2 KB | next: `fn_8017CC58` 73.0% (1.2 KB) | PS2 name: `CPlayerObject::ShouldGrabWall` (high)

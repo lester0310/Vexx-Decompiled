@@ -32,6 +32,9 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Repeated sphere radii keep the wrong registers live | Register allocation and scheduling | Use the actual radius symbols for each virtual call and reuse one temporary when rotating the centers. | [fn_80167990](../units/fn_80167990/index.md) |
+| Float multiplication lacks a move into f1 | Register allocation and scheduling | Pass the scaled float to a double parameter. Declare the four vectors before the double output storage and add the table offset after scaling the index. | [fn_8017f180](../units/fn_8017f180/index.md) |
+| Launch calculation loses its saved vertical component | Register allocation and scheduling | Save the Y word before the second call, then restore it conditionally. Negate gravity in its own assignment before multiplying. | [fn_801af708](../units/fn_801af708/index.md) |
 | Curve copy uses a scalar loop | Register allocation and scheduling | Assign a structure containing all samples, then index its array directly and keep the wrapped index expression inside the second access. | [fn_801aa780](../units/fn_801aa780/index.md) |
 | Cosine interpolation swaps two literal bases | Register allocation and scheduling | Pass both heights directly to the interpolation helper. Naming the first height before the call reversed the bases for zero and 0.21f. | [fn_8015d264](../units/fn_8015d264/index.md) |
 | Cosine interpolation loses position copies | Register allocation and scheduling | Copy both coordinates after the setup calls and initialize alpha before the test. Reuse alpha for both default scales. | [fn_8015cb8c](../units/fn_8015cb8c/index.md) |
@@ -916,3 +919,15 @@ The upper and lower bars use separate calls through a virtual table. Reload the 
 ## Curve copy uses a scalar loop
 
 The material update interpolates between two of 24 samples. Retail copies 96 bytes to the stack in 24-byte groups. Assign a structure containing all samples, then index its array directly and keep the wrapped index expression inside the second access.
+
+## Launch calculation loses its saved vertical component
+
+The first solver takes three float arguments including 9.0f. Its vertical component survives the second solver only when the first succeeds. Save the Y word before the second call, then restore it conditionally. Negate gravity in its own assignment before multiplying.
+
+## Float multiplication lacks a move into f1
+
+The sample index uses a float product and a double-precision split into integer and fractional parts. Pass the scaled float to a double parameter. Declare the four vectors before the double output storage and add the table offset after scaling the index.
+
+## Repeated sphere radii keep the wrong registers live
+
+The first three radii are distinct mutable data symbols. The rotated copies reuse those radii and one temporary vector. Use the actual radius symbols for each virtual call and reuse one temporary when rotating the centers.
