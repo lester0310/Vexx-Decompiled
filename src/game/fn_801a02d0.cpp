@@ -1,10 +1,9 @@
-// MATCHING: 48/48 instructions with owned .rodata; uses volatile stack padding.
+// MATCHING: 48/48 instructions with owned .rodata; frame via -mps-float.
 extern "C" {
 int fn_8019ECF0(void*);
 void fn_801A0390(void*, void*, int);
 
 void fn_801A02D0(void* a, void* b, float f) {
-    volatile double stack_pad;
 
     if (f > 0.0f) {
         int n = fn_8019ECF0(a);

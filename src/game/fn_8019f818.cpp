@@ -14,8 +14,6 @@ void x_sincos__FfRfRf(float angle, float& s, float& c);
 void AddPhysics__6CActorFv(void* actor);
 
 void fn_8019F818(char* self, char* parent) {
-    volatile char pad[48];
-
     if (parent != 0) {
         float zero = lbl_8027DBB0;
         *(int*)(self + 972) += 1;

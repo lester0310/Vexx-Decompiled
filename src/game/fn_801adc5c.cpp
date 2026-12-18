@@ -20,8 +20,6 @@ void fn_8011657C(void*, float);
 void fn_801162D0(void*, void*, int, int, int);
 
 void fn_801ADC5C(char* self, float dt) {
-    volatile float pad[4];
-    (void)pad;
 
     if (*(int*)(self + 0x2F4) == 0 ||
         *(int*)(fn_80116DA4(self) + 0x574) != 0 ||

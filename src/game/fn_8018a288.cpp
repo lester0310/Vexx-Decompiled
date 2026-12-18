@@ -19,7 +19,6 @@ static inline float GetSpeed(const char* self) {
 }
 
 void fn_8018A288(char* self, float dt) {
-    volatile char pad[4];
     float zero = lbl_8027C37C;
     *(float*)(self + 0x284) = zero;
 

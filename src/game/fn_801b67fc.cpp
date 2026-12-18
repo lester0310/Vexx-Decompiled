@@ -31,9 +31,6 @@ void fn_801B67FC(char* self) {
         diff.x *= inv;
         d->z *= inv;
     }
-
-    volatile char pad[8];
-
     if (fn_801C9C04(self, &diff, 1, 1, 0, out) != 0) {
         void* level = *(void**)(self + 88);
         void* sub = self + 1368;

@@ -24,8 +24,6 @@ static inline const Vec3* GetVelocity(const char* self) {
 }
 
 void fn_8018EEA0(char* self) {
-    volatile char pad[8];
-
     if (*(int*)(self + 0x3848) != 0) {
         if (*(int*)(self + 0x3844) != 0) {
             fn_800D62F0(self, 1);

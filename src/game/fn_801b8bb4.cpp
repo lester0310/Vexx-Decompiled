@@ -29,8 +29,6 @@ static inline void ChangeMode(char* self, int next) {
 }
 
 void fn_801B8BB4(char* self, float dt) {
-    volatile char pad[8];
-    // Share the pointer temporary across the guarded reads and timer setup.
     char* tmp = self;
     if (lbl_802A7D04 != 0) {
         fn_800D6328(self, 6);

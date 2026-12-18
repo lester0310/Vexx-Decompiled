@@ -16,6 +16,7 @@ The upper and lower bars use separate calls through a virtual table. Reload the 
 ## Attempts
 
 - 2026-12-18: Pass both heights directly to the interpolation helper. Naming the first height before the call reversed the bases for zero and 0.21f. Commit 5862864 passed 142/142 with zero assembly and the retail SHA-1. Regenerated the report and dashboard.
+- 2026-12-18: removed the `volatile` frame pad and built with `extra_cflags=["-mps-float"]` (paired-single FPR save space; see `sessions/2026-12-18-mps-float-pad-sweep.md`). Result: `OK fn_8015D264 142/142`, DOL SHA-1 OK.
 
 ## Sources
 

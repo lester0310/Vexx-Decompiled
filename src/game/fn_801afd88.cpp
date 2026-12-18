@@ -7,7 +7,6 @@ int x_strcmp__FPCcT0(const char* a, const char* b);
 void HandleHey__6CActorFR6CActorP6CActorPCcf(void* self, void* a1, void* a2, const char* msg, float f);
 
 void fn_801AFD88(char* self, void* a1, void* a2, const char* msg, float f) {
-    volatile char pad[4];
     if (msg != 0) {
         void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
         if (a2 != self && a2 == player) {

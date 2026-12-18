@@ -19,6 +19,7 @@ and FPR assignment in the `delta *= 5.0f` block.
 - 2026-12-07: multiply order y, z, x. `verify_unit.py` → `144/150`
   (first mismatch `0x1a8`). Order y, x, z gives retail instruction order but
   swaps f11/f12 (`140/150`). Details: [2026-12-07-handoff.md](2026-12-07-handoff.md).
+- 2026-12-18: removed the `volatile` frame pad and built with `extra_cflags=["-mps-float"]` (paired-single FPR save space; see `sessions/2026-12-18-mps-float-pad-sweep.md`). Result: `OK fn_801AE710 150/150`, DOL SHA-1 OK.
 
 ## Blockers
 

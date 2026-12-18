@@ -29,7 +29,6 @@ void fn_801AF5FC(char* self) {
         float denom = r * r + dist_sq;
         float ratio = dist_sq / denom;
         typedef void (*Fn)(void*, int);
-        volatile int pad;
         if (ratio > lbl_80281578) {
             *(int*)(self + 1440) = 1;
             char* vtable = *(char**)(self + 608);

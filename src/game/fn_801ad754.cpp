@@ -16,7 +16,6 @@ void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 void fn_801AD754(char* self) {
     if (!*(int*)(self + 752)) return;
     vector3 v, temp, dir, step, pos;
-    volatile int pad[8];
     vector3* d = &v;
     vector3* src = (vector3*)(self + 72);
     int ix = *(int*)(self + 72);

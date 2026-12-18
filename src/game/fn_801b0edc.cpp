@@ -24,8 +24,6 @@ int fn_801B3A50(void* self);
 int fn_801C7148(void* self, float dt);
 
 void fn_801B0EDC(char* self, float dt) {
-    volatile char pad[8];
-
     if (Player__6CLevelCFi(*(void**)(self + 0x58), 0) == 0)
         return;
 

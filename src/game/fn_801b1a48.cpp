@@ -27,8 +27,6 @@ int fn_801B1A48(char* self, float minVal) {
     Vec3 storage;
     Vec3* diff = &storage;
     Vec3 fwd;
-    volatile char pad[16];
-
     char* target = __rf__17safe_ptrCFv(sp);
     *diff = *(const Vec3*)(target + 0x48);
     diff->x -= pos->x;

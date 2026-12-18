@@ -26,8 +26,6 @@ static inline const Vec3* GetTargetPos(char* self) {
 }
 
 void fn_8019AA64(char* self, float dt) {
-    volatile char pad[8];
-
     SetPosition__6CActorFRC7vector3(self, (const Vec3*)(*(char**)(self + 0x268) + 0x48));
     fn_8019A564(self, dt);
 

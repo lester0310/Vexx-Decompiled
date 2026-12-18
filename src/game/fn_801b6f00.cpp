@@ -27,7 +27,6 @@ static inline int wrap6(int idx) {
 }
 
 extern "C" void fn_801B6F00(char* self, vector3* outPos) {
-    volatile int pad[4];
     void* pLevel = *(void**)(self + 88);
     char* player = (char*)Player__6CLevelCFi(pLevel, 0);
 

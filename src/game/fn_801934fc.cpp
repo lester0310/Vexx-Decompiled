@@ -17,7 +17,6 @@ void fn_801934FC(void* selfv, float delta)
 
     struct {
         radian3 angles;
-        volatile char pad[16];
     } loc;
     if (*(int*)(self + 0xF4) != 0)
         BuildAngles(&loc.angles, self + 0xF8);

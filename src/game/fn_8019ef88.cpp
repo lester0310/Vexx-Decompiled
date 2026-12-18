@@ -20,7 +20,6 @@ void* fn_8019EF88(char* self) {
     float v0;
     void* v1;
     void* v2;
-    volatile char pad[8];
     float* pV0 = &v0;
     void** pV1 = &v1;
     void** pV2 = &v2;

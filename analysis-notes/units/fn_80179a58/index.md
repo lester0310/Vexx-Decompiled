@@ -65,6 +65,7 @@ rescale fallback), moves halfway from `*target` toward it, and returns
   `verify_unit.py game/fn_80179a58 --all` (`OK fn_80179A58 148/148`), and
   `asmcheck.py game/fn_80179a58` (0 asm). Note: pre-existing `lint_fakes.py`
   items on `pad[6]` and `self + 2584` are unchanged.
+- 2026-12-18: removed the `volatile` frame pad and built with `extra_cflags=["-mps-float"]` (paired-single FPR save space; see `sessions/2026-12-18-mps-float-pad-sweep.md`). Result: `OK fn_80179A58 148/148`, DOL SHA-1 OK.
 
 ## Blockers
 

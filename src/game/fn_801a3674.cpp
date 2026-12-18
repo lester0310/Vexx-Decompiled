@@ -9,7 +9,7 @@
 // - The else arm sits in a `do {} while (0)`: the loop notes double the
 //   REG_N_REFS weight of a/t2 there, so global-alloc ranks them above `z`
 //   and gives t2/a f31 and z f30 (retail).
-// - `volatile int pad[8]` supplies retail's 32 bytes of extra frame (88).
+// - -mps-float supplies retail's extra paired-single FPR save space (88).
 
 extern "C" {
 extern char* _m_pParticle__23CParticleFormulaHandler;
@@ -26,7 +26,6 @@ static inline float GetT(float z) {
 }
 
 float fn_801A3674(void) {
-    volatile int pad[8];
     float z = lbl_8027F958;
     float t0 = GetT(z);
     float t1 = GetT(z);

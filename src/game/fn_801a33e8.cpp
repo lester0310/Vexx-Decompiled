@@ -18,7 +18,6 @@ static inline float GetEffectiveTime(float zero) {
 }
 
 float fn_801A33E8() {
-    volatile char pad[24];
     float zero = 0.0f;
     float t0 = GetEffectiveTime(zero);
     float ang = ((t0 * lbl_8027F928) * lbl_8027F92C) * lbl_8027F930;

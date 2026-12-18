@@ -61,7 +61,6 @@ void fn_801AD570(char* self) {
 
     char* target = fn_80116DA4(self);
     vector3 pos;
-    volatile int pad[6];
     const vector3* src = (const vector3*)(target + 1356);
     int x1 = *(int*)(target + 1356);
     int y1 = *(int*)&src->y;

@@ -119,7 +119,6 @@ void fn_801B99A4(void* self, void* r4, void* r5, const char* name, float f1) {
             *(vector3*)((char*)aPhys + 28) = vel;
 
             fn_801D3518((char*)self + 1368, 0);
-            volatile int pad[4];
         }
     }
 

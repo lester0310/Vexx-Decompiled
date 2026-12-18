@@ -58,8 +58,6 @@ void fn_801AB75C(char* self, float dt) {
 
     Vec3Words tmp;
     volatile Color4b col;
-    volatile char pad[8];
-
     if (*(int*)(_g_JinxedGame + 0x130) != 0) {
         volatile Color4b* c = &col;
         c->a = -1;

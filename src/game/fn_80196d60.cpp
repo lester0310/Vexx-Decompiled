@@ -2,7 +2,7 @@
 // Lever:
 // 1. Raw word copy (lwz/stw) via Quat struct with int fields.
 // 2. Base pointer re-materialization via Vector3* introduced at the += statement.
-// 3. Volatile float qp[2] pad declared after the Quat temporary forces 48-byte stack frame.
+// 3. -mps-float reserves the paired-single FPR save space (48-byte stack frame).
 
 extern "C" {
 void BuildAngles__15CSchizoRotationFRC10quaternion(void* out, const void* q);
@@ -25,8 +25,6 @@ void fn_80196D60(char* self, float dt) {
         dst[0] = q.x;
         dst[1] = q.y;
         dst[2] = q.z;
-        volatile float qp[2];
-        (void)qp;
     }
     Vector3* p = (Vector3*)(self + 0x108);
     p->y += dt;

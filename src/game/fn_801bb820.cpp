@@ -18,7 +18,6 @@ static inline int HasFlag8(const char* p) {
 }
 
 void fn_801BB820(char* self, char* a1, void* a2, void* a3) {
-    volatile char pad[4];
     char* sp = self + 0x588;
     char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(sp);
     if (*(unsigned char*)(self + 0x595) != 0) {

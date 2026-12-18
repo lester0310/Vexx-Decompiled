@@ -19,7 +19,6 @@ struct RelatedObjectUpdateVTableEntry {
 };
 
 void fn_8019B6E4(void *actor, float delta) {
-    volatile int dummy[2];
     Update__6CActorFf(actor, delta);
 
     if (*(void **)((char *)actor + 0x26C) != 0) {

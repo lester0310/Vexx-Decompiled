@@ -38,8 +38,6 @@ float x_sin__Ff(float);
 void fn_80251558(void*);
 
 void fn_80199978(void* actor, int val) {
-    volatile float pad[4];
-    (void)pad;
     if (val != 0xFFFF || actor == 0) {
         return;
     }

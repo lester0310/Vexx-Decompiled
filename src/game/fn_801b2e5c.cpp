@@ -11,7 +11,6 @@ int fn_80198354(void* player);
 void fn_801B2CF4(void* self);
 
 void fn_801B2E5C(char* self, float dt) {
-    volatile char pad[4];
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     float t = *(float*)(self + 0x660);
     if (t >= lbl_80281D04) {

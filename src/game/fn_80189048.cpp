@@ -50,7 +50,6 @@ void fn_80189048(char* self, float dt) {
         if (*(int*)(self + 0xF4) != 0) {
             *(int*)(self + 0xF4) = 0;
             struct { int a, b, c; } angles;
-            volatile int pad[4];
             BuildAngles__15CSchizoRotationFRC10quaternion((float*)&angles, self + 0xF8);
             *(int*)pRot = angles.a;
             *(int*)(pRot + 1) = angles.b;

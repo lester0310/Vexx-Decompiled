@@ -9,7 +9,6 @@ int x_strcmp__FPCcT0(const char* a, const char* b);
 void HandleHey__6CActorFR6CActorP6CActorPCcf(void* self, void* a1, void* a2, const char* msg, float f);
 
 void fn_801AE2C0(char* self, void* a1, void* a2, const char* msg, float f) {
-    volatile char pad[8];
     const int* pMode = *(const int**)(self + 0x144);
     int mode = pMode ? *pMode : 0;
 

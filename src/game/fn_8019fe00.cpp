@@ -20,7 +20,6 @@ void* fn_8019FE00(char* self, char* arg) {
         Vec3 diff;
         Vec3* targetPos = (Vec3*)(target + 0x48);
         Vec3* currentPos = (Vec3*)(cur + 0x48);
-        volatile char pad[32];
         float x = targetPos->x - currentPos->x;
         float y = targetPos->y - currentPos->y;
         float z = targetPos->z - currentPos->z;

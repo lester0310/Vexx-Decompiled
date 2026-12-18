@@ -39,7 +39,6 @@ void fn_8019C594(char* self) {
 
     int count = *(int*)(mgr + 0x2A8);
     int negOne = -1;
-    volatile int pad[4];
     for (int i = 0; i < count; ++i) {
         char* actor = *(char**)(mgr + 804 + i * 4);
         CCollision col;

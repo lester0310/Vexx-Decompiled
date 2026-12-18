@@ -10,7 +10,6 @@ float x_sin__Ff(float);
 
 float fn_801A76C8(void) {
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
-    volatile int dummy[2];
     if (*(float*)(p + 0x108) < lbl_8028017C) {
         UpdateEffectiveTime__9CParticleFv(p);
     }

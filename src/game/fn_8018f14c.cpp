@@ -18,7 +18,6 @@ inline float Vec3::Length() const {
 
 extern "C" void fn_8018F14C(char* self, float dt) {
     Vec3 scaled;
-    volatile char pad[24];
     float zero = 0.0f;
     float timer = *(float*)(self + 0x814);
     if (!(timer > zero))

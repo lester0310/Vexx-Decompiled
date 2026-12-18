@@ -9,7 +9,6 @@ void AddPhysics__6CActorFv(void *actor);
 void SetMass__13CBasicPhysicsFf(void *phys, float mass);
 void fn_801B5050(char *self)
 {
-  volatile float pad;
   float zero = lbl_80281F10;
   char *sub = self + 1368;
   char *new_var;

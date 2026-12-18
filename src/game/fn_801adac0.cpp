@@ -56,7 +56,6 @@ void fn_801ADAC0(char* self) {
 
     vector3 newPos;
     vector3 outPos;
-    volatile int pad[2];
     const vector3* current = (const vector3*)(self + 72);
     newPos = *current;
     newPos.y = val;

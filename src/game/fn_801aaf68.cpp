@@ -84,7 +84,6 @@ void fn_801AAF68(char* self) {
     fn_800D2FEC(self, s, s, s);
 
     vector3 delta;
-    volatile char pad[24];
     float dx = *(volatile float*)&dir2->x;
     float dz = *(volatile float*)&dir2->z;
     float dy = dir2->y;

@@ -50,9 +50,6 @@ void fn_801AA780(char* self) {
     *(float*)(mat + 48) = offset;
 
     Curve curve = lbl_80280AAC;
-
-    volatile int pad[4];
-
     float sample = phase * lbl_80280B20;
     float ceilVal = x_ceil__Ff(sample);
     float frac = sample - ceilVal;

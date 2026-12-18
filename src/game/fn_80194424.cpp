@@ -2,8 +2,8 @@
 // `pv = &v.x`: taking the address of the local vector makes the compiler
 // reload all three components from the stack after `v.y = c`, matching
 // retail's `lfs 8(r1)` / `lfs 4(r9)` / `lfs 8(r9)` sequence and the
-// y*y-first multiply order. The volatile 8-byte pad only reserves the
-// extra stack slot (retail frame 48 vs 40); it is never accessed.
+// y*y-first multiply order. -mps-float reserves the extra 8-byte paired-single
+// slot for the saved FPR (retail frame 48 vs 40).
 
 struct Vector3 {
     float x;
@@ -31,8 +31,6 @@ void fn_80194424(char* self) {
     }
 
     Vector3 v = *src;
-    volatile float pad[2];
-    (void)pad;
 
     float c = lbl_8027CD2C;
     v.y = c;

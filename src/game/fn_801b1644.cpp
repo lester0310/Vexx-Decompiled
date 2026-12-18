@@ -15,7 +15,6 @@ void fn_80043B9C(void* game, void* item, int a, int b, int c, int d, int e);
 void HandleHey__6CActorFR6CActorP6CActorPCcf(void* self, void* arg1, void* arg2, const char* msg, float farg);
 
 void fn_801B1644(char* self, void* arg1, char* arg2, const char* msg, float farg) {
-    volatile char pad[8];
     if (msg != 0) {
         char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
         if (x_strcmp__FPCcT0(msg, lbl_802A7BD8) == 0) {

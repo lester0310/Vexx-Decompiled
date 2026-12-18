@@ -90,7 +90,6 @@ extern "C" void fn_801AEA88(void* self, float dt) {
 
     vector3 storage;
     const float* eps = &lbl_80281530;
-    volatile char pad[20];
     vector3* dir = &storage;
     const vector3* pos = (const vector3*)((char*)self + 72);
     *dir = *pos;

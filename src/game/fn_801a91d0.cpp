@@ -8,7 +8,6 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float fn_801A91D0(void) {
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     float limit = *(float*)(p + 0x58);
-    volatile int dummy[2];
     if (*(float*)(p + 0x108) < lbl_802804A4) {
         UpdateEffectiveTime__9CParticleFv(p);
     }

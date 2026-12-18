@@ -30,7 +30,6 @@ void SetGravityEffect__6CActorf(void*, float);
 void fn_801AF708(char* self) {
     int fallback = 1;
     vector3 pos, vel, predicted, launch;
-    volatile int pad[2];
     if (*(int*)(self + 1408)) {
         char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), 0);
         char* physics = *(char**)(player + 276);

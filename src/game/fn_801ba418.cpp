@@ -12,7 +12,6 @@ float fn_801D3288(void* sub);
 void fn_801B9E0C(void* self);
 
 void fn_801BA418(char* self) {
-    volatile char pad[4];
     if (lbl_8031EB1C == 0) {
         float* pDst = &lbl_8031EB18;
         float r = lbl_802829F4;

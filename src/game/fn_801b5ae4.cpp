@@ -6,7 +6,6 @@ void AddPhysics__6CActorFv(void*);
 void SetMass__13CBasicPhysicsFf(void*, float);
 
 void fn_801B5AE4(char* self) {
-    volatile int pad;
     float mass = *(float*)(self + 0x58C);
     *(float*)(self + 0x384) = lbl_80281F3C;
     if (*(void**)(self + 0x114) == 0) {

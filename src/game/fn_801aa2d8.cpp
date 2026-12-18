@@ -7,8 +7,6 @@ extern const float lbl_80280690;
 void UpdateEffectiveTime__9CParticleFv(void* p);
 
 float fn_801AA2D8() {
-    volatile char pad[16];
-
     void* p31 = _m_pParticle__23CParticleFormulaHandler;
     float limit = lbl_80280688;
     if (*(float*)((char*)p31 + 264) < limit) {

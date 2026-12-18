@@ -22,7 +22,6 @@ void fn_801BA9F4(char* self, float dt) {
 
     struct {
         Vec3 loc;
-        volatile char pad[8];
     } s;
 
     char* sub = *(char**)(self + 324);

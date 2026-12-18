@@ -21,7 +21,6 @@ void fn_801AE710(char* self, float dt) {
         Vec3 targetPos;         // 8(r1)
         int pad0;
         Vec3 delta;             // 24(r1)
-        volatile char pad1[16];
     } loc;
 
     char* phys = *(char**)(self + 0x144);

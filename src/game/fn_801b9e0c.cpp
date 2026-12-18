@@ -145,8 +145,6 @@ int fn_801B9E0C(void* self) {
 
         vector3 pt;
         vector3* point = &pt;
-        volatile char pad[8];
-        // Copy the vector as three words before adding the player position.
         int iy = *(int*)&d->y;
         int ix = *(int*)&dir.x;
         int iz = *(int*)&d->z;

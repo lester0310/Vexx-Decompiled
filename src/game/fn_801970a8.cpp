@@ -8,16 +8,14 @@
 //    `return 5`, the compiler inlines the return-5 block and inverts the
 //    branch. Nesting the final test inside `if (state == 2)` leaves `return 5`
 //    as a separate block, reproducing retail's `bne` to the return-5 block.
-// The `volatile float stack_pad[2]` slot only reserves the extra 8 bytes of
-// retail stack frame (32 vs 24); it is never accessed.
+// -mps-float reserves the extra 8 bytes of retail stack frame (32 vs 24) for
+// the paired-single half of the saved FPR.
 
 extern "C" {
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
 
 int fn_801970A8(void* self) {
-    volatile float stack_pad[2];
-    (void)stack_pad;
 
     float value = fn_8016B604(self) * fn_8017F8D8(self);
     if (value < *(float*)((char*)self + 0x290))

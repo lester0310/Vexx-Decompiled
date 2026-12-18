@@ -12,7 +12,6 @@ void AddPhysics__6CActorFv(void*);
 void SetMass__13CBasicPhysicsFf(void*, float);
 
 void fn_801B59AC(char* self) {
-    volatile int pad;
     char* target = *(char**)(self + 0x144);
     bool hasTarget = (target != 0);
     if (hasTarget) {

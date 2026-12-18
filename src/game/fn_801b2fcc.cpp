@@ -21,7 +21,6 @@ struct CActor {
     inline int GetState() const { return IsNull() ? 0 : m_pSM->state; }
 };
 void fn_801B2FCC(char* self, float arg) {
-    volatile char pad[4];
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     float* p512 = *(float**)(player + 0x200);
     int dead = (p512 == 0 || p512[1] <= lbl_80281E58);

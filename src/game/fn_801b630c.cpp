@@ -12,7 +12,6 @@ inline static int HasPtr(const void *p)
 
 void fn_801B630C(char *self)
 {
-  volatile char pad[4];
   int new_var;
   float zero = lbl_802820F8;
   if (!((*((float *) (self + 0x51C))) > zero))

@@ -9,7 +9,6 @@ void fn_8019B8A0(void* self, void* arg);
 void fn_80251C3C(void* list);
 
 void fn_8019A564(void* self, float dt) {
-    volatile int pad[2]; // Preserve the 32-byte frame.
     char* p = static_cast<char*>(self);
 
     Update__6CActorFf(self, dt);

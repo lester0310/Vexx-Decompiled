@@ -20,7 +20,6 @@ static inline int HasFlag8(const char* p) {
 }
 
 int fn_8019FA60(char* self, char* a1, float dt, int a2, char* a3) {
-    volatile int pad[2]; // Preserve the 56-byte frame.
     int ret = 0;
     if (fn_8019E9F4(self) == 0) {
         int state = 0;

@@ -16,7 +16,6 @@ static inline void SetMassHelper(char* p, float mass) {
 }
 
 void fn_801B3DD4(char* self) {
-    volatile char pad[4];
     char* mode = *(char**)(self + 0x144);
     if (HasPtr(mode)) {
         *(int*)(mode + 0x24) = 1;

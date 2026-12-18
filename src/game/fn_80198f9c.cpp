@@ -5,8 +5,8 @@
 // 2. Retail's `y += f` re-materialises the base pointer (addi r11,r31,264;
 //    lfs/stfs 4(r11)) instead of folding the displacement into 268(r31). Using
 //    a Vector3* introduced while entering that statement reproduces it.
-// The `volatile float qp[2]` slot only reserves the extra 8 bytes of retail
-// stack frame (48 vs 40); it is never accessed.
+// -mps-float reserves the extra 8 bytes of retail stack frame (48 vs 40) for
+// the paired-single half of the saved FPR.
 
 extern "C" {
 extern const float lbl_8027CF8C;
@@ -34,8 +34,6 @@ void fn_80198F9C(void* self) {
         dst[0] = q.x;
         dst[1] = q.y;
         dst[2] = q.z;
-        volatile float qp[2];
-        (void)qp;
     }
     Vector3* p = (Vector3*)(c + 0x108);
     p->y += f;
