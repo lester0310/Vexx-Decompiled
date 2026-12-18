@@ -1668,5 +1668,19 @@
       "_vt.14CCollisionPart",
       "lbl_802B1040"
     ]
+  ],
+  "player_health_drain.o": [
+    [
+      "FindClosestBlockingCollisionFromSphere__C6CLevelR10CCollisionPC6CActoriRC7vector3T4f",
+      "FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f"
+    ],
+    [
+      "Refresh__C6CActor",
+      "Refresh__6CActorCFv"
+    ],
+    [
+      "SourcePosition__C10CCollision",
+      "SourcePosition__10CCollisionCFv"
+    ]
   ]
 }

@@ -18,7 +18,7 @@ Tracks all `NonMatching` units whose retail `.o` slices contain GameCube paired-
 | `[x]` | `game/player_damage_burn` | 692 B | 9 | Added | `173/173` `OK`, `0 asm`, DOL `OK` (with `.rodata` split) |
 | `[x]` | `game/player_damage_electric` | 692 B | 9 | Added | `173/173` `OK`, `0 asm`, DOL `OK` (with `.rodata` split) |
 | `[x]` | `game/player_damage_flinch` | 1092 B | 10 | Added | `273/273` `OK`, `0 asm`, DOL `OK` (with `.rodata` split; engine `InvertSRT`) |
-| `[~]` | `game/player_health_drain` | 1440 B | 12 | Added (NonMatching) | `186/360` (`1440/1440 B`, `.rodata` order + `r30/r31`) |
+| `[x]` | `game/player_health_drain` | 1440 B | 12 | Added | `360/360` `OK`, `0 asm`, DOL `OK` (`.rodata` split, const-local pool order, engine `RotateY`) |
 | `[ ]` | `game/player_damage_hazard` | 2768 B | 33 | Pending | |
 | `[ ]` | `game/fn_8018ca1c` | 3024 B | 18 | Pending | Partially reconstructed (`3128/3024`) |
 | `[ ]` | `game/player_interact_switch` | 4444 B | 23 | Pending | |

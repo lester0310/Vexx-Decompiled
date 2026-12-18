@@ -392,7 +392,7 @@ config.libs = [
             Object(Matching, "game/player_damage_burn.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_damage_electric.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/player_damage_hazard.cpp"),
-            Object(NonMatching, "game/player_health_drain.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/player_health_drain.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_health_heal.cpp"),
             Object(Matching, "game/player_invuln_timer.cpp"),
             Object(NonMatching, "game/player_respawn_point.cpp"),

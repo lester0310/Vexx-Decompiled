@@ -11,10 +11,10 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [x] fn_8015cb8c | 100.0% | 1/1 fn | 528 B | ready to promote
 - [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
 - [ ] fn_80179a58 | 97.1% | 0/1 fn | 592 B | next: `fn_80179A58` 97.1% (592 B) | PS2 name: `CPlayerObject::WallJumpFacing` (low)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)
-- [ ] player_health_drain | 88.0% | 0/1 fn | 1.4 KB | next: `fn_80187280` 88.0% (1.4 KB) | PS2 name: `CPlayerObject::ClimbingLegsBoneCallBack` (low)
 - [ ] fn_801af708 | 82.3% | 0/1 fn | 940 B | next: `fn_801AF708` 82.3% (940 B) | PS2 name: `Bosses::CMummyBall::EnterBounceMode` (medium)
 - [ ] fn_80167990 | 82.1% | 0/1 fn | 936 B | next: `fn_80167990` 82.1% (936 B) | PS2 name: `CPlayerObject::InitializeCollisionSpheres` (medium)
 - [ ] fn_80166250 | 81.9% | 0/1 fn | 1.2 KB | next: `fn_80166250` 81.9% (1.2 KB) | PS2 name: `CRecentPlayerAttacks::Update` (high)
@@ -101,7 +101,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8015e98c | 58.7% | 0/1 fn | 696 B | next: `fn_8015E98C` 58.7% (696 B)
 - [ ] fn_8015c890 | 57.9% | 0/1 fn | 764 B | next: `fn_8015C890` 57.9% (764 B)
 - [ ] fn_8015d670 | 57.1% | 0/1 fn | 536 B | next: `fn_8015D670` 57.1% (536 B) | PS2 name: `CLoadingScreen::CLoadingScreen` (high)
-- [ ] fn_8015cb8c | 56.1% | 0/1 fn | 528 B | next: `fn_8015CB8C` 56.1% (528 B)
 - [ ] fn_80174920 | 52.6% | 0/1 fn | 656 B | next: `fn_80174920` 52.6% (656 B)
 - [ ] fn_8018b1a8 | 52.6% | 0/1 fn | 5.6 KB | next: `fn_8018B1A8` 52.6% (5.6 KB) | PS2 name: `CPlayerObject::ActualLeaningRootBoneCallBack` (medium)
 - [ ] setglobalfingertoselectedheartactor | 51.4% | 0/1 fn | 936 B | next: `SetGlobalFingerToSelectedHeartActor` 51.4% (936 B)

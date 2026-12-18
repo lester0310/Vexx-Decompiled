@@ -644,6 +644,7 @@ game/fn_8015c890.cpp:
 
 game/fn_8015cb8c.cpp:
 	.text       start:0x8015CB8C end:0x8015CD9C
+	.rodata     start:0x80275484 end:0x802754A0
 
 game/fn_8015cd9c.cpp:
 	.text       start:0x8015CD9C end:0x8015CDC4
@@ -1815,6 +1816,7 @@ game/player_damage_hazard.cpp:
 
 game/player_health_drain.cpp:
 	.text       start:0x80187280 end:0x80187820
+	.rodata     start:0x8027C268 end:0x8027C288
 
 game/player_health_heal.cpp:
 	.text       start:0x80187820 end:0x8018798C

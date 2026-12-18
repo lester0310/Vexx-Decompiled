@@ -1,3 +1,11 @@
+// fn_80187280 (1440 B), bone callback in the CPlayerObject family
+// (PS2 name suggestion: CPlayerObject::ClimbingLegsBoneCallBack, low).
+// Probes forward from the bone with a 0.2 radius sphere; on a hit, yaws the
+// bone matrix at this+3768 by (0.7 - distance) * 100 degrees, then returns
+// b * bone. Matrix inlines follow the engine math library (RotateY, RADIAN); the
+// reach/radius constants are const locals declared first, which puts them
+// first in the .rodata pool (owned: 0x8027C268..0x8027C288).
+
 typedef float ps_pair __attribute__((mode(PS)));
 
 struct vector3 {
@@ -23,13 +31,18 @@ struct matrix4 {
     }
 
     inline void Identity() {
-        M[3][2] = 0.0f; M[3][1] = 0.0f; M[3][0] = 0.0f;
-        M[2][3] = 0.0f; M[2][1] = 0.0f; M[2][0] = 0.0f;
-        M[1][3] = 0.0f; M[1][2] = 0.0f; M[1][0] = 0.0f;
-        M[0][3] = 0.0f; M[0][2] = 0.0f; M[0][1] = 0.0f;
-        M[1][1] = 1.0f; M[3][3] = 1.0f; M[2][2] = 1.0f;
-        M[0][0] = 1.0f;
+        M[0][1] = M[0][2] = M[0][3] =
+        M[1][0] = M[1][2] = M[1][3] =
+        M[2][0] = M[2][1] = M[2][3] =
+        M[3][0] = M[3][1] = M[3][2] = 0.0f;
+
+        M[0][0] =
+        M[1][1] =
+        M[2][2] =
+        M[3][3] = 1.0f;
     }
+
+    inline void RotateY(float Ry);
 
     inline vector3 RotateVector(const vector3& P) const {
         return vector3((M[0][0] * P.X) + (M[1][0] * P.Y) + (M[2][0] * P.Z),
@@ -50,6 +63,9 @@ static inline matrix4 MulAffinePS(const matrix4& a, const matrix4& b) {
         __builtin_ps_madds0(a.ps[5], b.ps[7], __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7])))
     );
 }
+
+#define PI (3.141592653589793238462643f)
+#define RADIAN(A) ((float)(((A) * (PI / 180.0f))))
 
 struct CActor {
     void* Refresh() const;
@@ -74,6 +90,34 @@ void x_sincos__FfRfRf(float, float&, float&);
 void fn_802213BC(matrix4*, const matrix4*, const matrix4*);
 }
 
+inline matrix4 operator*(const matrix4& M1, const matrix4& M2)
+{
+    matrix4 Result;
+    fn_802213BC(&Result, &M1, &M2);
+    return Result;
+}
+
+inline void matrix4::RotateY(float Ry)
+{
+    matrix4 T;
+    float S, C;
+
+    if (Ry == 0.0f) return;
+
+    x_sincos__FfRfRf(Ry, S, C);
+
+    T.Identity();
+
+    T.M[0][0] =  C;
+    T.M[2][0] =  S;
+    T.M[0][2] = -S;
+    T.M[2][2] =  C;
+
+    matrix4 Result;
+    fn_802213BC(&Result, &T, this);
+    *this = Result;
+}
+
 static inline void EnsureBone(char* d) {
     if (d[50]) {
         char* vtbl = *(char**)(d + 608);
@@ -84,35 +128,27 @@ static inline void EnsureBone(char* d) {
     }
 }
 
-// Near match: 186/360, exact 1440/1440 bytes
+static inline const matrix4& GetBone(char* d) {
+    EnsureBone(d);
+    return *(const matrix4*)(d + 328);
+}
+
 extern "C" matrix4* fn_80187280(void* a, const matrix4& b, void* c, void* e, char* d) {
+    const float radius = 0.2f;
+    const float reach = 0.7f;
     CCollision col;
     ((matrix4*)(d + 3768))->Identity();
-    vector3 v1(0.0f, -0.3f, 0.7f);
+    vector3 v1(0.0f, -0.3f, reach);
     vector3 v2(0.0f, 0.0f, -0.7f);
-    EnsureBone(d);
-    v1 = (*(const matrix4*)(d + 328)).RotateVector(v1);
-    EnsureBone(d);
-    v2 = (*(const matrix4*)(d + 328)).RotateVector(v2);
-    vector3 p = *(const vector3*)(d + 72) + v1;
-    if ((*(CLevel**)(d + 88))->FindClosestBlockingCollisionFromSphere(col, (const CActor*)d, 3, p, v2, 0.2f)) {
+    v1 = GetBone(d).RotateVector(v1);
+    v2 = GetBone(d).RotateVector(v2);
+    const vector3& pos = *(const vector3*)(d + 72);
+    vector3 p = pos + v1;
+    if ((*(CLevel**)(d + 88))->FindClosestBlockingCollisionFromSphere(col, (const CActor*)d, 3, p, v2, radius)) {
         vector3 src = col.SourcePosition();
         vector3 delta = src - p;
         float dist = x_sqrt__Ff(delta.LengthSq());
-        float angle = (0.7f - dist) * 100.0f * 0.0174533f;
-        if (angle != 0.0f) {
-            float s, c;
-            x_sincos__FfRfRf(angle, s, c);
-            matrix4 rot;
-            rot.Identity();
-            rot.M[0][0] = c;
-            rot.M[0][2] = -s;
-            rot.M[2][0] = s;
-            rot.M[2][2] = c;
-            matrix4 tmp;
-            fn_802213BC(&tmp, &rot, (matrix4*)(d + 3768));
-            *(matrix4*)(d + 3768) = tmp;
-        }
+        ((matrix4*)(d + 3768))->RotateY(RADIAN((reach - dist) * 100.0f));
     }
     *(matrix4*)(d + 3768) = MulAffinePS(b, *(matrix4*)(d + 3768));
     return (matrix4*)(d + 3768);
