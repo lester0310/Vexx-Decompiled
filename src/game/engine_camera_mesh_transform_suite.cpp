@@ -4,36 +4,612 @@
 
 class quaternion {
 public:
+    float x, y, z, w;
     void Negate();
 };
 
-extern "C" {
-// 0x8023EED8 (12 bytes): fn_0x8023EED8
-void fn_0x8023EED8() {
-    // Subsystem routine
+class CGameClassAllocator {
+public:
+    static void operator delete(void* ptr);
+};
+
+template <class T> struct TLinkPair {
+    T* next;
+    T* prev;
+};
+
+struct CSafePtrAnchor {
+    void* safe_ptr_head;
+    void* safe_ptr_pad;
+};
+
+class CActor;
+struct CActorsInSameOctreeNodeLinks : TLinkPair<CActor> {};
+struct CActorsInSameZoneLinks : TLinkPair<CActor> {};
+struct CActorsInSameRenderGridLinks : TLinkPair<CActor> {};
+struct CActorSiblingLinks : TLinkPair<CActor> {};
+
+class CActor : public CSafePtrAnchor,
+               public CActorsInSameOctreeNodeLinks,
+               public CActorsInSameZoneLinks,
+               public CActorsInSameRenderGridLinks,
+               public CActorSiblingLinks {
+public:
+    struct CParticleOwnedByActor {
+        char data[12];
+    };
+    char pad[0x260 - 0x28];
+    void* vptr;
+};
+
+class CRegion : public CActor {};
+class CLevel {};
+class CLight {};
+class CPortal {
+public:
+    struct CNearbyActorInfo {
+        char data[16];
+    };
+};
+class CMachineConnection {};
+class CCollisionPart {
+public:
+    struct CPartInfo {
+        char data[16];
+    };
+};
+class CActorTypeInfo {
+public:
+    class CModeInformation;
+    class CTransition;
+    class CMorph;
+};
+class CAnimationLinks {};
+class CLightning {
+public:
+    class CBranch;
+};
+class CSpringManager {
+public:
+    class CRegisteredActor {};
+};
+
+template <class T> class safe_ptr {
+public:
+    safe_ptr() : link_0(0), link_4(0), target_8(0) {}
+    ~safe_ptr() {
+        if (target_8) {
+            safe_ptr* first = link_0;
+            safe_ptr* second = link_4;
+            first->link_4 = second;
+            second->link_0 = first;
+        }
+    }
+    T* operator()() const { return target_8; }
+    operator T*() const { return target_8; }
+    bool operator==(T* other) const { return target_8 == other; }
+    bool operator!=(T* other) const { return target_8 != other; }
+private:
+    safe_ptr* link_0;
+    safe_ptr* link_4;
+    T* target_8;
+};
+
+class x_std_PlacementNewDummy;
+void* operator new(unsigned int, x_std_PlacementNewDummy*);
+extern void* game_allocate_bytes(unsigned int size) __asm__("__nwa__FUiPCci");
+
+namespace x_std {
+extern void (*x_std_deallocator_function)(void*);
+extern void* (*x_std_allocator_function)(unsigned int) __asm__("_x_std_allocator_function__5x_std");
+
+template <class T> class allocator {
+public:
+    allocator() {}
+};
+
+template <class T1, class T2> struct pair {
+    T1 first;
+    T2 second;
+};
+
+template <class T, class A> class list : public CGameClassAllocator {
+    struct link;
+public:
+    struct iterator {
+        link* position;
+        bool operator!=(const iterator& o) const { return position != o.position; }
+        iterator& operator++() { position = position->next; return *this; }
+    };
+    struct const_iterator { const link* position; };
+    unsigned int size() const { return count; }
+    bool empty() const { return count == 0; }
+    iterator begin() { iterator r = { root.links.next }; return r; }
+    iterator end() { iterator r = { &root.links }; return r; }
+    void push_back(const T& value);
+    iterator erase(iterator position);
+private:
+    struct link { link* next; link* previous; };
+    struct node { link links; T value; };
+    A allocator_0;
+    struct root_storage { A allocator_4; link links; } root;
+    unsigned int count;
+};
+
+template <class T, class A> void list<T, A>::push_back(const T& value) {
+    node* entry;
+    if (!x_std_allocator_function) {
+        entry = static_cast<node*>(game_allocate_bytes(sizeof(node)));
+    } else {
+        entry = static_cast<node*>(x_std_allocator_function(sizeof(node)));
+    }
+    ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) T(value);
+    link* sentinel = &root.links;
+    link* previous = sentinel->previous;
+    previous->next = &entry->links;
+    entry->links.previous = previous;
+    sentinel->previous = &entry->links;
+    entry->links.next = sentinel;
+    ++count;
+}
+
+template <class T, class A> typename list<T, A>::iterator list<T, A>::erase(iterator position) {
+    link* entry = position.position;
+    if (entry != &root.links) {
+        position.position = position.position->next;
+        link* next = entry->next;
+        link* previous = entry->previous;
+        next->previous = previous;
+        previous->next = next;
+        --count;
+        static_cast<node*>(static_cast<void*>(entry))->value.~T();
+        if (x_std_deallocator_function) {
+            x_std_deallocator_function(entry);
+        } else if (entry) {
+            delete[] reinterpret_cast<char*>(entry);
+        }
+    }
+    return position;
+}
+
+template <class T, class A> class vector {
+public:
+    A alloc;
+    T* first;
+    T* last;
+    T* capacity;
+    vector(const A& a);
+    ~vector();
+    void clear() {
+        unsigned int n = static_cast<unsigned int>(last - first);
+        if (n != 0) {
+            T* p = last - n;
+            last = p;
+            unsigned int count = n;
+            for (; count != 0; --count) {
+                p->~T();
+                ++p;
+            }
+        }
+    }
+    void reserve(unsigned int n);
+    void push_back(const T& val);
+    T* erase(T* pos);
+    void insert(unsigned int pos, unsigned int count, const T& val);
+    void resize(unsigned int n, T val);
+    void pop_back() { --last; }
+};
+
+template <class T, class A> vector<T, A>::vector(const A& a)
+    : alloc(a), first(0), last(0), capacity(0) {}
+
+template <class T, class A> vector<T, A>::~vector() {
+    clear();
+    T* p = first;
+    if (x_std_deallocator_function) {
+        x_std_deallocator_function(p);
+    } else if (p) {
+        delete[] reinterpret_cast<char*>(p);
+    }
+}
+
+template <class T, class A> void vector<T, A>::reserve(unsigned int n) {
+    T* old_first = first;
+    unsigned int cap = static_cast<unsigned int>(capacity - old_first);
+    if (cap >= n) return;
+    T* old_last = last;
+    if (n <= 0x1F) n = 0x20;
+    unsigned int doubled = cap + cap;
+    if (n < doubled) n = doubled;
+    T* new_first;
+    if (!x_std_allocator_function) {
+        new_first = static_cast<T*>(game_allocate_bytes(n * sizeof(T)));
+    } else {
+        new_first = static_cast<T*>(x_std_allocator_function(n * sizeof(T)));
+    }
+    T* new_last = new_first + (old_last - old_first);
+    capacity = new_first + n;
+    last = new_last;
+    first = new_first;
+    for (T* dst = new_first, *src = old_first; dst < new_last; ++dst, ++src) {
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(dst)) T(*src);
+    }
+    for (T* p = old_first; p < old_last; ++p) {
+        p->~T();
+    }
+    if (x_std_deallocator_function) {
+        x_std_deallocator_function(old_first);
+    } else if (old_first) {
+        delete[] reinterpret_cast<char*>(old_first);
+    }
+}
+
+template <class T, class A> void vector<T, A>::push_back(const T& val) {
+    if (capacity <= last) {
+        reserve(static_cast<unsigned int>(last - first) + 1);
+    }
+    ::new (reinterpret_cast<x_std_PlacementNewDummy*>(last)) T(val);
+    ++last;
+}
+
+template <class T, class A> T* vector<T, A>::erase(T* pos) {
+    unsigned int idx = static_cast<unsigned int>(pos - first);
+    unsigned int sz = static_cast<unsigned int>(last - first);
+    if (idx < sz) {
+        unsigned int count = 1;
+        unsigned int tail = sz - idx;
+        if (idx + 1 > sz) {
+            count = tail;
+        }
+        T* dst = first + idx;
+        T* src = first + idx + count;
+        unsigned int move_count = tail - count;
+        for (; move_count != 0; --move_count) {
+            *dst++ = *src++;
+        }
+        T* p = last - count;
+        last = p;
+        unsigned int rem = count;
+        for (; rem != 0; --rem) {
+            p->~T();
+            ++p;
+        }
+    }
+    return pos;
+}
+
+template <class T, class A> void vector<T, A>::insert(unsigned int pos, unsigned int count, const T& val) {
+    if (count == 0) return;
+    T* old_first = first;
+    T* old_last = last;
+    unsigned int sz = static_cast<unsigned int>(old_last - old_first);
+    unsigned int cap = static_cast<unsigned int>(capacity - old_first);
+    unsigned int new_sz = sz + count;
+    unsigned int tail = sz - pos;
+    if (cap < new_sz) {
+        unsigned int new_cap = new_sz;
+        if (new_sz <= 0x1F) new_cap = 0x20;
+        unsigned int doubled = cap + cap;
+        if (new_cap < doubled) new_cap = doubled;
+        T* new_first;
+        if (!x_std_allocator_function) {
+            new_first = static_cast<T*>(game_allocate_bytes(new_cap * sizeof(T)));
+        } else {
+            new_first = static_cast<T*>(x_std_allocator_function(new_cap * sizeof(T)));
+        }
+        capacity = new_first + new_cap;
+        first = new_first;
+        last = new_first;
+        for (unsigned int i = 0; i < pos; ++i) {
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(new_first + i)) T(old_first[i]);
+        }
+        for (unsigned int i = 0; i < count; ++i) {
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(new_first + pos + i)) T(val);
+        }
+        for (unsigned int i = 0; i < tail; ++i) {
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(new_first + pos + count + i)) T(old_first[pos + i]);
+        }
+        last = new_first + new_sz;
+        for (T* p = old_first; p < old_last; ++p) {
+            p->~T();
+        }
+        if (x_std_deallocator_function) {
+            x_std_deallocator_function(old_first);
+        } else if (old_first) {
+            delete[] reinterpret_cast<char*>(old_first);
+        }
+    } else if (tail > count) {
+        T* p = old_last - count;
+        T* dst = old_last;
+        for (unsigned int i = 0; i < count; ++i) {
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(dst + i)) T(p[i]);
+        }
+        for (unsigned int i = tail - count; i != 0; --i) {
+            old_first[pos + count + i - 1] = old_first[pos + i - 1];
+        }
+        for (unsigned int i = 0; i < count; ++i) {
+            old_first[pos + i] = val;
+        }
+        last = old_last + count;
+    } else {
+        T* p = old_first + pos;
+        for (unsigned int i = 0; i < tail; ++i) {
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(p + count + i)) T(p[i]);
+        }
+        for (unsigned int i = 0; i < count - tail; ++i) {
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(old_last + i)) T(val);
+        }
+        for (unsigned int i = 0; i < tail; ++i) {
+            p[i] = val;
+        }
+        last = old_last + count;
+    }
+}
+
+template <class T, class A> void vector<T, A>::resize(unsigned int n, T val) {
+    unsigned int sz = static_cast<unsigned int>(last - first);
+    if (n == 0) {
+        if (n < sz) {
+            T* p = last - sz;
+            last = p;
+            for (unsigned int i = sz; i != 0; --i, ++p) {
+                p->~T();
+            }
+        }
+    } else if (n > sz) {
+        insert(sz, n - sz, val);
+    } else if (n < sz) {
+        unsigned int diff = sz - n;
+        T* p = last - diff;
+        last = p;
+        for (unsigned int i = diff; i != 0; --i, ++p) {
+            p->~T();
+        }
+    }
+}
+
+template <class InputIt, class T>
+InputIt find(InputIt first, InputIt last, const T& value) {
+    for (; first != last; ++first) {
+        if (*first == value) break;
+    }
+    return first;
 }
 }
 
-extern "C" {
-// 0x8023EEE4 (12 bytes): fn_8023EEE4
-void fn_8023EEE4() {
-    // Subsystem routine
-}
+class CLightning::CBranch {
+public:
+    class CBranchNode {
+    public:
+        char data[0x30];
+    };
+    x_std::vector<CBranchNode, x_std::allocator<CBranchNode> > nodes;
+};
+
+class CActorTypeInfo::CModeInformation {
+public:
+    x_std::vector<int, x_std::allocator<int> > vec;
+    CModeInformation();
+};
+
+CActorTypeInfo::CModeInformation::CModeInformation() : vec(x_std::allocator<int>()) {}
+
+template <class T> class CActorList {
+public:
+    static T* Actor(const x_std::list<safe_ptr<CActor>, x_std::allocator<safe_ptr<CActor> > >::const_iterator& it) {
+        struct node { void* next; void* prev; safe_ptr<CActor> value; };
+        return reinterpret_cast<T*>(static_cast<CActor*>(reinterpret_cast<const node*>(it.position)->value));
+    }
+};
+
+template <class T, class InfoT> class CActorInfoList : public x_std::list<x_std::pair<safe_ptr<CActor>, InfoT>, x_std::allocator<x_std::pair<safe_ptr<CActor>, InfoT> > > {
+public:
+    typedef x_std::list<x_std::pair<safe_ptr<CActor>, InfoT>, x_std::allocator<x_std::pair<safe_ptr<CActor>, InfoT> > > list_t;
+    static T* Actor(const typename list_t::iterator& it) {
+        struct node { void* next; void* prev; x_std::pair<safe_ptr<CActor>, InfoT> value; };
+        return static_cast<T*>(static_cast<CActor*>(reinterpret_cast<node*>(it.position)->value.first));
+    }
+    static InfoT* Info(const typename list_t::iterator& it) {
+        struct node { void* next; void* prev; x_std::pair<safe_ptr<CActor>, InfoT> value; };
+        return &reinterpret_cast<node*>(it.position)->value.second;
+    }
+    void Reduce() {
+        typename list_t::iterator it = this->begin();
+        while (it != this->end()) {
+            if (Actor(it) == 0) {
+                it = this->erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
+};
+
+template <class T, class Links> class CSimpleInlineFrontList {
+    static inline T*& Next(T* item) { return static_cast<Links*>(item)->next; }
+    static inline T*& Prev(T* item) { return static_cast<Links*>(item)->prev; }
+public:
+    static void erase(T*& head, T* item) {
+        T* next = Next(item);
+        T* prev = Prev(item);
+        if (item == head) {
+            head = next;
+        } else {
+            Next(prev) = next;
+        }
+        if (next) {
+            Prev(next) = prev;
+        }
+    }
+    static void push_front(T*& head, T* item) {
+        if (head) {
+            Prev(head) = item;
+        }
+        Next(item) = head;
+        Prev(item) = 0;
+        head = item;
+    }
+};
+
+template <class T, class Links> class CInlineList {
+    static inline T*& Next(T* item) { return static_cast<Links*>(item)->next; }
+    static inline T*& Prev(T* item) { return static_cast<Links*>(item)->prev; }
+public:
+    struct iterator {
+        T* node;
+        CInlineList* list;
+        iterator(T* n, CInlineList* l) { list = l; node = n; }
+    };
+    T* head;
+    T* tail;
+    unsigned int count;
+    void push_back(T* item) {
+        Prev(item) = tail;
+        Next(item) = 0;
+        if (!tail) {
+            head = item;
+        } else {
+            Next(tail) = item;
+        }
+        tail = item;
+        ++count;
+    }
+    iterator erase(T* item, bool destroy) {
+        T* prev = Prev(item);
+        T* next = Next(item);
+        if (!prev) {
+            head = next;
+        } else {
+            Next(prev) = next;
+        }
+        if (!next) {
+            tail = prev;
+        } else {
+            Prev(next) = prev;
+        }
+        if (destroy && item) {
+            typedef void (*VFunc)(void*, int);
+            char* vtable = *(char**)((char*)item + 0x260);
+            short off = *(short*)(vtable + 0x2D8);
+            VFunc fn = *(VFunc*)(vtable + 0x2DC);
+            fn((char*)item + off, 3);
+        }
+        --count;
+        return iterator(next, this);
+    }
+};
+
+// Explicit instantiations for Batch 1
+template class CActorList<CRegion>;
+template class CActorList<CLevel>; // fn_8023EEE4
+template CActor* safe_ptr<CActor>::operator()() const;
+template void CInlineList<CActor, CActorSiblingLinks>::push_back(CActor*);
+template CInlineList<CActor, CActorSiblingLinks>::iterator CInlineList<CActor, CActorSiblingLinks>::erase(CActor*, bool);
+template class CSimpleInlineFrontList<CActor, CActorsInSameOctreeNodeLinks>;
+template class CSimpleInlineFrontList<CActor, CActorsInSameZoneLinks>;
+template class CSimpleInlineFrontList<CActor, CActorsInSameRenderGridLinks>;
+template CActor* CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Actor(const x_std::list<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, x_std::allocator<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator&);
+template CPortal::CNearbyActorInfo* CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Info(const x_std::list<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, x_std::allocator<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator&);
+template void CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Reduce();
+namespace x_std {
+template safe_ptr<CActor>* find<safe_ptr<CActor>*, const CActor*>(safe_ptr<CActor>*, safe_ptr<CActor>*, const CActor* const&);
+template safe_ptr<CActor>* find<safe_ptr<CActor>*, CActor*>(safe_ptr<CActor>*, safe_ptr<CActor>*, CActor* const&); // fn_8023F010
+template const CLevel** find<const CLevel**, const CLevel*>(const CLevel**, const CLevel**, const CLevel* const&);
+template CLight** find<CLight**, CLight*>(CLight**, CLight**, CLight* const&);
+template CPortal** find<CPortal**, CPortal*>(CPortal**, CPortal**, CPortal* const&);
+template list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::iterator list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::begin();
+template list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::iterator list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::end();
+template bool list<CLightning::CBranch, allocator<CLightning::CBranch> >::empty() const;
+template list<CLightning::CBranch, allocator<CLightning::CBranch> >::iterator list<CLightning::CBranch, allocator<CLightning::CBranch> >::begin();
+template list<CLightning::CBranch, allocator<CLightning::CBranch> >::iterator list<CLightning::CBranch, allocator<CLightning::CBranch> >::end();
+template list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::begin();
+template list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::end();
+template unsigned int list<CSpringManager::CRegisteredActor*, allocator<CSpringManager::CRegisteredActor*> >::size() const;
+template bool list<CSpringManager::CRegisteredActor*, allocator<CSpringManager::CRegisteredActor*> >::empty() const;
+template list<CSpringManager::CRegisteredActor*, allocator<CSpringManager::CRegisteredActor*> >::iterator list<CSpringManager::CRegisteredActor*, allocator<CSpringManager::CRegisteredActor*> >::begin();
+template void list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::push_back(const CActor::CParticleOwnedByActor&);
+template list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::iterator list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::erase(list<CActor::CParticleOwnedByActor, allocator<CActor::CParticleOwnedByActor> >::iterator);
+template list<CLightning::CBranch, allocator<CLightning::CBranch> >::iterator list<CLightning::CBranch, allocator<CLightning::CBranch> >::erase(list<CLightning::CBranch, allocator<CLightning::CBranch> >::iterator);
+template list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::erase(list<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, allocator<pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator);
+template void vector<CActorTypeInfo::CModeInformation*, allocator<CActorTypeInfo::CModeInformation*> >::insert(unsigned int, unsigned int, CActorTypeInfo::CModeInformation* const&);
+template void vector<CActorTypeInfo::CModeInformation*, allocator<CActorTypeInfo::CModeInformation*> >::resize(unsigned int, CActorTypeInfo::CModeInformation*);
+template void vector<CActorTypeInfo::CTransition*, allocator<CActorTypeInfo::CTransition*> >::insert(unsigned int, unsigned int, CActorTypeInfo::CTransition* const&);
+template void vector<CActorTypeInfo::CTransition*, allocator<CActorTypeInfo::CTransition*> >::resize(unsigned int, CActorTypeInfo::CTransition*);
+template void vector<CActorTypeInfo::CMorph*, allocator<CActorTypeInfo::CMorph*> >::insert(unsigned int, unsigned int, CActorTypeInfo::CMorph* const&);
+template void vector<CActorTypeInfo::CMorph*, allocator<CActorTypeInfo::CMorph*> >::resize(unsigned int, CActorTypeInfo::CMorph*);
+struct TTag_802424D8;
+template void vector<TTag_802424D8*, allocator<TTag_802424D8*> >::insert(unsigned int, unsigned int, TTag_802424D8* const&);
+template void vector<TTag_802424D8*, allocator<TTag_802424D8*> >::resize(unsigned int, TTag_802424D8*);
+template void vector<const CLevel*, allocator<const CLevel*> >::pop_back();
+struct TTag_8023F1A0; template vector<TTag_8023F1A0*, allocator<TTag_8023F1A0*> >::vector(const allocator<TTag_8023F1A0*>&);
+struct TTag_8023F99C; template vector<TTag_8023F99C*, allocator<TTag_8023F99C*> >::vector(const allocator<TTag_8023F99C*>&);
+struct TTag_80241784; template vector<TTag_80241784*, allocator<TTag_80241784*> >::vector(const allocator<TTag_80241784*>&);
+struct TTag_802417AC; template vector<TTag_802417AC*, allocator<TTag_802417AC*> >::vector(const allocator<TTag_802417AC*>&);
+struct TTag_802417D4; template vector<TTag_802417D4*, allocator<TTag_802417D4*> >::vector(const allocator<TTag_802417D4*>&);
+struct TTag_802417FC; template vector<TTag_802417FC*, allocator<TTag_802417FC*> >::vector(const allocator<TTag_802417FC*>&);
+struct TTag_80241CD4; template vector<TTag_80241CD4*, allocator<TTag_80241CD4*> >::vector(const allocator<TTag_80241CD4*>&);
+struct TTag_80241DB4; template vector<TTag_80241DB4*, allocator<TTag_80241DB4*> >::vector(const allocator<TTag_80241DB4*>&);
+struct TTag_80242114; template vector<TTag_80242114*, allocator<TTag_80242114*> >::vector(const allocator<TTag_80242114*>&);
+struct TTag_802428E4; template vector<TTag_802428E4*, allocator<TTag_802428E4*> >::vector(const allocator<TTag_802428E4*>&);
+struct TTag_8024290C; template vector<TTag_8024290C*, allocator<TTag_8024290C*> >::vector(const allocator<TTag_8024290C*>&);
+struct TTag_8024443C; template vector<TTag_8024443C*, allocator<TTag_8024443C*> >::vector(const allocator<TTag_8024443C*>&);
+struct TTag_80244524; template vector<TTag_80244524*, allocator<TTag_80244524*> >::vector(const allocator<TTag_80244524*>&);
+struct TTag_80244638; template vector<TTag_80244638*, allocator<TTag_80244638*> >::vector(const allocator<TTag_80244638*>&);
+struct TTag_80244C1C; template vector<TTag_80244C1C*, allocator<TTag_80244C1C*> >::vector(const allocator<TTag_80244C1C*>&);
+struct TTag_80244E84; template vector<TTag_80244E84*, allocator<TTag_80244E84*> >::vector(const allocator<TTag_80244E84*>&);
+struct TTag_80245500; template vector<TTag_80245500*, allocator<TTag_80245500*> >::vector(const allocator<TTag_80245500*>&);
+struct TTag_80245D2C; template vector<TTag_80245D2C*, allocator<TTag_80245D2C*> >::vector(const allocator<TTag_80245D2C*>&);
+struct TTag_80246200; template vector<TTag_80246200*, allocator<TTag_80246200*> >::vector(const allocator<TTag_80246200*>&);
+struct TTag_8023F57C; template vector<TTag_8023F57C*, allocator<TTag_8023F57C*> >::~vector();
+struct TTag_8023F9D4; template vector<TTag_8023F9D4*, allocator<TTag_8023F9D4*> >::~vector();
+struct TTag_8023FA70; template vector<TTag_8023FA70*, allocator<TTag_8023FA70*> >::~vector();
+struct TTag_8023FB0C; template vector<TTag_8023FB0C*, allocator<TTag_8023FB0C*> >::~vector();
+struct TTag_8023FE54; template vector<TTag_8023FE54*, allocator<TTag_8023FE54*> >::~vector();
+struct TTag_8023FEF0; template vector<TTag_8023FEF0*, allocator<TTag_8023FEF0*> >::~vector();
+struct TTag_80241EE4; template vector<TTag_80241EE4*, allocator<TTag_80241EE4*> >::~vector();
+struct TTag_8024227C; template vector<TTag_8024227C*, allocator<TTag_8024227C*> >::~vector();
+struct TTag_80242318; template vector<TTag_80242318*, allocator<TTag_80242318*> >::~vector();
+struct TTag_80243D6C; template vector<TTag_80243D6C*, allocator<TTag_80243D6C*> >::~vector();
+struct TTag_80243F2C; template vector<TTag_80243F2C*, allocator<TTag_80243F2C*> >::~vector();
+struct TTag_80244840; template vector<TTag_80244840*, allocator<TTag_80244840*> >::~vector();
+struct TTag_80244CB4; template vector<TTag_80244CB4*, allocator<TTag_80244CB4*> >::~vector();
+struct TTag_802451C4; template vector<TTag_802451C4*, allocator<TTag_802451C4*> >::~vector();
+struct TTag_80245328; template vector<TTag_80245328*, allocator<TTag_80245328*> >::~vector();
+struct TTag_80245B58; template vector<TTag_80245B58*, allocator<TTag_80245B58*> >::~vector();
+struct TTag_802460C4; template vector<TTag_802460C4*, allocator<TTag_802460C4*> >::~vector();
+struct TTag_8023F9C4; template void vector<TTag_8023F9C4*, allocator<TTag_8023F9C4*> >::pop_back();
+struct TTag_80241944; template void vector<TTag_80241944*, allocator<TTag_80241944*> >::pop_back();
+struct TTag_80241954; template void vector<TTag_80241954*, allocator<TTag_80241954*> >::pop_back();
+struct TTag_802419F0; template void vector<TTag_802419F0*, allocator<TTag_802419F0*> >::pop_back();
+struct TTag_80241A00; template void vector<TTag_80241A00*, allocator<TTag_80241A00*> >::pop_back();
+struct TTag_8024213C; template void vector<TTag_8024213C*, allocator<TTag_8024213C*> >::pop_back();
+struct TTag_80245598; template void vector<TTag_80245598*, allocator<TTag_80245598*> >::pop_back();
+struct TTag_80246260; template void vector<TTag_80246260*, allocator<TTag_80246260*> >::pop_back();
+struct TTag_8023F74C; template void vector<TTag_8023F74C*, allocator<TTag_8023F74C*> >::reserve(unsigned int); template void vector<TTag_8023F74C*, allocator<TTag_8023F74C*> >::push_back(TTag_8023F74C* const&);
+struct TTag_802420A4; template void vector<TTag_802420A4*, allocator<TTag_802420A4*> >::reserve(unsigned int); template void vector<TTag_802420A4*, allocator<TTag_802420A4*> >::push_back(TTag_802420A4* const&);
+struct TTag_80244C44; template void vector<TTag_80244C44*, allocator<TTag_80244C44*> >::reserve(unsigned int); template void vector<TTag_80244C44*, allocator<TTag_80244C44*> >::push_back(TTag_80244C44* const&);
+struct TTag_80244EAC; template void vector<TTag_80244EAC*, allocator<TTag_80244EAC*> >::reserve(unsigned int); template void vector<TTag_80244EAC*, allocator<TTag_80244EAC*> >::push_back(TTag_80244EAC* const&);
+struct TTag_80245528; template void vector<TTag_80245528*, allocator<TTag_80245528*> >::reserve(unsigned int); template void vector<TTag_80245528*, allocator<TTag_80245528*> >::push_back(TTag_80245528* const&);
+template void vector<unsigned short, allocator<unsigned short> >::reserve(unsigned int); template void vector<unsigned short, allocator<unsigned short> >::push_back(const unsigned short&);
+template vector<const CLevel*, allocator<const CLevel*> >::vector(const allocator<const CLevel*>&);
+template void vector<const CLevel*, allocator<const CLevel*> >::reserve(unsigned int);
+template void vector<const CLevel*, allocator<const CLevel*> >::push_back(const CLevel* const&);
+template CMachineConnection** vector<CMachineConnection*, allocator<CMachineConnection*> >::erase(CMachineConnection**);
+template void vector<CAnimationLinks*, allocator<CAnimationLinks*> >::reserve(unsigned int);
+template void vector<CAnimationLinks*, allocator<CAnimationLinks*> >::push_back(CAnimationLinks* const&);
+template void vector<CLight*, allocator<CLight*> >::reserve(unsigned int);
+template void vector<CLight*, allocator<CLight*> >::push_back(CLight* const&);
+template CLight** vector<CLight*, allocator<CLight*> >::erase(CLight**);
+template void vector<CPortal*, allocator<CPortal*> >::reserve(unsigned int);
+template void vector<CPortal*, allocator<CPortal*> >::push_back(CPortal* const&);
+template vector<CLightning::CBranch::CBranchNode, allocator<CLightning::CBranch::CBranchNode> >::~vector();
+template void vector<CLightning::CBranch::CBranchNode, allocator<CLightning::CBranch::CBranchNode> >::clear();
+template vector<safe_ptr<CActor>, allocator<safe_ptr<CActor> > >::~vector();
+template void vector<safe_ptr<CActor>, allocator<safe_ptr<CActor> > >::clear();
+template void vector<CPortal*, allocator<CPortal*> >::pop_back();
 }
 
-extern "C" {
-// 0x8023EEF0 (16 bytes): fn_0x8023EEF0
-void fn_0x8023EEF0() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x8023EF00 (12 bytes): fn_0x8023EF00
-void fn_0x8023EF00() {
-    // Subsystem routine
-}
-}
 
 extern "C" {
 // 0x8023EF0C (112 bytes): fn_8023EF0C
@@ -42,19 +618,9 @@ void fn_8023EF0C() {
 }
 }
 
-extern "C" {
-// 0x8023EF7C (148 bytes): fn_0x8023EF7C
-void fn_0x8023EF7C() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x8023F010 (52 bytes): fn_8023F010
-void fn_8023F010() {
-    // Subsystem routine
-}
-}
+
+
 
 extern "C" {
 // 0x8023F044 (52 bytes): fn_8023F044
@@ -78,13 +644,6 @@ void fn_8023F120() {
 }
 
 extern "C" {
-// 0x8023F1A0 (40 bytes): fn_8023F1A0
-void fn_8023F1A0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x8023F1C8 (172 bytes): fn_8023F1C8
 void fn_8023F1C8() {
     // Subsystem routine
@@ -98,152 +657,9 @@ void fn_8023F274() {
 }
 }
 
-extern "C" {
-// 0x8023F300 (88 bytes): fn_0x8023F300
-void fn_0x8023F300() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x8023F358 (188 bytes): fn_0x8023F358
-void fn_0x8023F358() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x8023F414 (8 bytes): fn_0x8023F414
-void fn_0x8023F414() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x8023F41C (52 bytes): fn_0x8023F41C
-void fn_0x8023F41C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F450 (160 bytes): fn_0x8023F450
-void fn_0x8023F450() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F4F0 (140 bytes): fn_0x8023F4F0
-void fn_0x8023F4F0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F57C (156 bytes): fn_8023F57C
-void fn_8023F57C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F618 (292 bytes): fn_8023F618
-void fn_8023F618() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F73C (16 bytes): fn_8023F73C
-void fn_8023F73C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F74C (112 bytes): fn_8023F74C
-void fn_8023F74C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F7BC (92 bytes): fn_0x8023F7BC
-void fn_0x8023F7BC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F818 (68 bytes): fn_0x8023F818
-void fn_0x8023F818() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F85C (92 bytes): fn_8023F85C
-void fn_8023F85C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F8B8 (68 bytes): fn_8023F8B8
-void fn_8023F8B8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F8FC (92 bytes): fn_0x8023F8FC
-void fn_0x8023F8FC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F958 (68 bytes): fn_0x8023F958
-void fn_0x8023F958() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F99C (40 bytes): fn_8023F99C
-void fn_8023F99C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F9C4 (16 bytes): fn_8023F9C4
-void fn_8023F9C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023F9D4 (156 bytes): fn_8023F9D4
-void fn_8023F9D4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023FA70 (156 bytes): fn_8023FA70
-void fn_8023FA70() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023FB0C (156 bytes): fn_8023FB0C
-void fn_8023FB0C() {
-    // Subsystem routine
-}
-}
 
 extern "C" {
 // 0x8023FBA8 (328 bytes): fn_8023FBA8
@@ -267,46 +683,15 @@ void fn_8023FD28() {
 }
 
 extern "C" {
-// 0x8023FE54 (156 bytes): fn_8023FE54
-void fn_8023FE54() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023FEF0 (156 bytes): fn_8023FEF0
-void fn_8023FEF0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x8023FF8C (440 bytes): fn_0x8023FF8C
 void fn_0x8023FF8C() {
     // Subsystem routine
 }
 }
 
-extern "C" {
-// 0x80240144 (292 bytes): fn_0x80240144
-void fn_0x80240144() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80240268 (840 bytes): fn_0x80240268
-void fn_0x80240268() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x802405B0 (164 bytes): fn_0x802405B0
-void fn_0x802405B0() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x80240654 (360 bytes): fn_80240654
@@ -322,19 +707,7 @@ void fn_802407BC() {
 }
 }
 
-extern "C" {
-// 0x802408F8 (840 bytes): fn_802408F8
-void fn_802408F8() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80240C40 (164 bytes): fn_0x80240C40
-void fn_0x80240C40() {
-    // Subsystem routine
-}
-}
 
 extern "C" {
 // 0x80240CE4 (1424 bytes): fn_80240CE4
@@ -343,54 +716,9 @@ void fn_80240CE4() {
 }
 }
 
-extern "C" {
-// 0x80241274 (840 bytes): fn_80241274
-void fn_80241274() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x802415BC (164 bytes): fn_0x802415BC
-void fn_0x802415BC() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80241660 (292 bytes): fn_0x80241660
-void fn_0x80241660() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80241784 (40 bytes): fn_80241784
-void fn_80241784() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802417AC (40 bytes): fn_802417AC
-void fn_802417AC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802417D4 (40 bytes): fn_802417D4
-void fn_802417D4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802417FC (40 bytes): fn_802417FC
-void fn_802417FC() {
-    // Subsystem routine
-}
-}
 
 extern "C" {
 // 0x80241824 (140 bytes): fn_80241824
@@ -399,30 +727,11 @@ void fn_80241824() {
 }
 }
 
-extern "C" {
-// 0x802418B0 (40 bytes): __ct__Q214CActorTypeInfo16CModeInformationFv
-void __ct__Q214CActorTypeInfo16CModeInformationFv() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x802418D8 (108 bytes): fn_802418D8
 void fn_802418D8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241944 (16 bytes): fn_80241944
-void fn_80241944() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241954 (16 bytes): fn_80241954
-void fn_80241954() {
     // Subsystem routine
 }
 }
@@ -435,39 +744,13 @@ void fn_80241964() {
 }
 
 extern "C" {
-// 0x802419F0 (16 bytes): fn_802419F0
-void fn_802419F0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241A00 (16 bytes): fn_80241A00
-void fn_80241A00() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80241A10 (228 bytes): fn_0x80241A10
 void fn_0x80241A10() {
     // Subsystem routine
 }
 }
 
-extern "C" {
-// 0x80241AF4 (52 bytes): fn_0x80241AF4
-void fn_0x80241AF4() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80241B28 (16 bytes): fn_0x80241B28
-void fn_0x80241B28() {
-    // Subsystem routine
-}
-}
 
 extern "C" {
 // 0x80241B38 (148 bytes): fn_80241B38
@@ -491,78 +774,8 @@ void fn_80241C4C() {
 }
 
 extern "C" {
-// 0x80241CD4 (40 bytes): fn_80241CD4
-void fn_80241CD4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80241CFC (184 bytes): fn_80241CFC
 void fn_80241CFC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241DB4 (40 bytes): fn_80241DB4
-void fn_80241DB4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241DDC (112 bytes): fn_0x80241DDC
-void fn_0x80241DDC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241E4C (40 bytes): fn_0x80241E4C
-void fn_0x80241E4C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241E74 (112 bytes): fn_0x80241E74
-void fn_0x80241E74() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241EE4 (156 bytes): fn_80241EE4
-void fn_80241EE4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80241F80 (292 bytes): fn_80241F80
-void fn_80241F80() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802420A4 (112 bytes): fn_802420A4
-void fn_802420A4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80242114 (40 bytes): fn_80242114
-void fn_80242114() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8024213C (16 bytes): fn_8024213C
-void fn_8024213C() {
     // Subsystem routine
 }
 }
@@ -582,57 +795,8 @@ void fn_802421E0() {
 }
 
 extern "C" {
-// 0x8024227C (156 bytes): fn_8024227C
-void fn_8024227C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80242318 (156 bytes): fn_80242318
-void fn_80242318() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802423B4 (292 bytes): fn_0x802423B4
-void fn_0x802423B4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802424D8 (840 bytes): fn_802424D8
-void fn_802424D8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80242820 (164 bytes): fn_80242820
-void fn_80242820() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x802428C4 (32 bytes): fn_802428C4
 void fn_802428C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802428E4 (40 bytes): fn_802428E4
-void fn_802428E4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8024290C (40 bytes): fn_8024290C
-void fn_8024290C() {
     // Subsystem routine
 }
 }
@@ -644,33 +808,11 @@ void fn_80242934() {
 }
 }
 
-extern "C" {
-// 0x8024296C (52 bytes): fn_0x8024296C
-void fn_0x8024296C() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x802429A0 (112 bytes): fn_0x802429A0
-void fn_0x802429A0() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80242A10 (148 bytes): fn_0x80242A10
-void fn_0x80242A10() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80242AA4 (68 bytes): fn_80242AA4
-void fn_80242AA4() {
-    // Subsystem routine
-}
-}
+
+
 
 extern "C" {
 // 0x80242AE8 (376 bytes): fn_80242AE8
@@ -700,12 +842,7 @@ void fn_8024335C() {
 }
 }
 
-extern "C" {
-// 0x8024341C (16 bytes): fn_0x8024341C
-void fn_0x8024341C() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x8024342C (260 bytes): fn_8024342C
@@ -714,12 +851,7 @@ void fn_8024342C() {
 }
 }
 
-extern "C" {
-// 0x80243530 (108 bytes): fn_0x80243530
-void fn_0x80243530() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x8024359C (56 bytes): fn_8024359C
@@ -728,12 +860,7 @@ void fn_8024359C() {
 }
 }
 
-extern "C" {
-// 0x802435D4 (16 bytes): fn_0x802435D4
-void fn_0x802435D4() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x802435E4 (144 bytes): fn_802435E4
@@ -749,19 +876,9 @@ void fn_80243674() {
 }
 }
 
-extern "C" {
-// 0x80243704 (12 bytes): fn_0x80243704
-void fn_0x80243704() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80243710 (164 bytes): fn_0x80243710
-void fn_0x80243710() {
-    // Subsystem routine
-}
-}
+
+
 
 extern "C" {
 // 0x802437B4 (188 bytes): fn_802437B4
@@ -791,19 +908,9 @@ void fn_8024397C() {
 }
 }
 
-extern "C" {
-// 0x802439AC (104 bytes): fn_802439AC
-void fn_802439AC() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80243A14 (216 bytes): fn_0x80243A14
-void fn_0x80243A14() {
-    // Subsystem routine
-}
-}
+
+
 
 extern "C" {
 // 0x80243AEC (404 bytes): fn_80243AEC
@@ -815,27 +922,6 @@ void fn_80243AEC() {
 extern "C" {
 // 0x80243C80 (236 bytes): fn_80243C80
 void fn_80243C80() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80243D6C (156 bytes): fn_80243D6C
-void fn_80243D6C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80243E08 (292 bytes): fn_0x80243E08
-void fn_0x80243E08() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80243F2C (156 bytes): fn_80243F2C
-void fn_80243F2C() {
     // Subsystem routine
 }
 }
@@ -854,12 +940,7 @@ void fn_802440F4() {
 }
 }
 
-extern "C" {
-// 0x802441C4 (108 bytes): fn_0x802441C4
-void fn_0x802441C4() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x80244230 (200 bytes): fn_80244230
@@ -875,51 +956,15 @@ void fn_802442F8() {
 }
 }
 
-extern "C" {
-// 0x80244324 (16 bytes): fn_0x80244324
-void fn_0x80244324() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80244334 (12 bytes): fn_0x80244334
-void fn_0x80244334() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80244340 (172 bytes): fn_0x80244340
-void fn_0x80244340() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x802443EC (12 bytes): fn_0x802443EC
-void fn_0x802443EC() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x802443F8 (12 bytes): fn_0x802443F8
-void fn_0x802443F8() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x80244404 (56 bytes): fn_80244404
 void fn_80244404() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8024443C (40 bytes): fn_8024443C
-void fn_8024443C() {
     // Subsystem routine
 }
 }
@@ -939,13 +984,6 @@ void fn_802444DC() {
 }
 
 extern "C" {
-// 0x80244524 (40 bytes): fn_80244524
-void fn_80244524() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x8024454C (56 bytes): fn_8024454C
 void fn_8024454C() {
     // Subsystem routine
@@ -960,27 +998,6 @@ void fn_80244584() {
 }
 
 extern "C" {
-// 0x80244638 (40 bytes): fn_80244638
-void fn_80244638() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244660 (52 bytes): fn_0x80244660
-void fn_0x80244660() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244694 (112 bytes): fn_0x80244694
-void fn_0x80244694() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80244704 (148 bytes): fn_80244704
 void fn_80244704() {
     // Subsystem routine
@@ -990,20 +1007,6 @@ void fn_80244704() {
 extern "C" {
 // 0x80244798 (168 bytes): fn_80244798
 void fn_80244798() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244840 (156 bytes): fn_80244840
-void fn_80244840() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802448DC (292 bytes): fn_802448DC
-void fn_802448DC() {
     // Subsystem routine
 }
 }
@@ -1044,62 +1047,6 @@ void fn_80244BB0() {
 }
 
 extern "C" {
-// 0x80244C1C (40 bytes): fn_80244C1C
-void fn_80244C1C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244C44 (112 bytes): fn_80244C44
-void fn_80244C44() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244CB4 (156 bytes): fn_80244CB4
-void fn_80244CB4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244D50 (292 bytes): fn_80244D50
-void fn_80244D50() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244E74 (16 bytes): fn_80244E74
-void fn_80244E74() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244E84 (40 bytes): fn_80244E84
-void fn_80244E84() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244EAC (112 bytes): fn_80244EAC
-void fn_80244EAC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80244F1C (16 bytes): fn_80244F1C
-void fn_80244F1C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80244F2C (48 bytes): fn_80244F2C
 void fn_80244F2C() {
     // Subsystem routine
@@ -1113,12 +1060,7 @@ void fn_80244F5C() {
 }
 }
 
-extern "C" {
-// 0x80244F84 (16 bytes): fn_80244F84
-void fn_80244F84() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x80244F94 (12 bytes): fn_80244F94
@@ -1127,12 +1069,7 @@ void fn_80244F94() {
 }
 }
 
-extern "C" {
-// 0x80244FA0 (8 bytes): fn_0x80244FA0
-void fn_0x80244FA0() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x80244FA8 (56 bytes): fn_80244FA8
@@ -1141,12 +1078,7 @@ void fn_80244FA8() {
 }
 }
 
-extern "C" {
-// 0x80244FE0 (16 bytes): fn_0x80244FE0
-void fn_0x80244FE0() {
-    // Subsystem routine
-}
-}
+
 
 extern "C" {
 // 0x80244FF0 (168 bytes): fn_80244FF0
@@ -1170,13 +1102,6 @@ void fn_80245128() {
 }
 
 extern "C" {
-// 0x802451C4 (156 bytes): fn_802451C4
-void fn_802451C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80245260 (52 bytes): fn_80245260
 void fn_80245260() {
     // Subsystem routine
@@ -1191,20 +1116,6 @@ void fn_80245294() {
 }
 
 extern "C" {
-// 0x80245328 (156 bytes): fn_80245328
-void fn_80245328() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802453C4 (292 bytes): fn_802453C4
-void fn_802453C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x802454E8 (12 bytes): fn_802454E8
 void fn_802454E8() {
     // Subsystem routine
@@ -1214,27 +1125,6 @@ void fn_802454E8() {
 extern "C" {
 // 0x802454F4 (12 bytes): fn_802454F4
 void fn_802454F4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80245500 (40 bytes): fn_80245500
-void fn_80245500() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80245528 (112 bytes): fn_80245528
-void fn_80245528() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80245598 (16 bytes): fn_80245598
-void fn_80245598() {
     // Subsystem routine
 }
 }
@@ -1255,7 +1145,10 @@ void fn_80245818() {
 
 // 0x80245880 (52 bytes): quaternion::Negate
 void quaternion::Negate() {
-    // Subsystem routine
+    x = -x;
+    y = -y;
+    z = -z;
+    w = -w;
 }
 
 extern "C" {
@@ -1287,36 +1180,8 @@ void fn_80245988() {
 }
 
 extern "C" {
-// 0x80245A34 (292 bytes): fn_80245A34
-void fn_80245A34() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80245B58 (156 bytes): fn_80245B58
-void fn_80245B58() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80245BF4 (200 bytes): fn_80245BF4
 void fn_80245BF4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80245CBC (112 bytes): fn_80245CBC
-void fn_80245CBC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80245D2C (40 bytes): fn_80245D2C
-void fn_80245D2C() {
     // Subsystem routine
 }
 }
@@ -1350,13 +1215,6 @@ void fn_80245FC0() {
 }
 
 extern "C" {
-// 0x802460C4 (156 bytes): fn_802460C4
-void fn_802460C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80246160 (100 bytes): fn_80246160
 void fn_80246160() {
     // Subsystem routine
@@ -1371,23 +1229,16 @@ void fn_802461C4() {
 }
 
 extern "C" {
-// 0x80246200 (40 bytes): fn_80246200
-void fn_80246200() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
 // 0x80246228 (56 bytes): fn_80246228
 void fn_80246228() {
     // Subsystem routine
 }
 }
 
-extern "C" {
-// 0x80246260 (16 bytes): fn_80246260
-void fn_80246260() {
-    // Subsystem routine
-}
-}
 
+
+extern "C" {
+struct StrideIndex { int stride; };
+void* fn_8023F73C(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
+void* fn_80244E74(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
+}
