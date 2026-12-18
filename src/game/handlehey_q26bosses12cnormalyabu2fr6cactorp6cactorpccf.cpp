@@ -13,7 +13,6 @@ void HandleHey__Q26Bosses15CBaseNormalYabuFR6CActorP6CActorPCcf(
 void HandleHey__Q26Bosses12CNormalYabu2FR6CActorP6CActorPCcf(
     char* self, void* a1, void* a2, const char* msg, float f)
 {
-    volatile char pad[4];
     if (msg != 0) {
         typedef void (*VFn)(void*, int);
         if (x_strcmp__FPCcT0(msg, PUT_YABU2_INTO_IDLE_5839) == 0) {

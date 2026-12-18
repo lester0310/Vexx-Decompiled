@@ -41,7 +41,6 @@ void fn_80177EDC(char* self) {
             pb->max.z = pos->z + r;
 
             FixedVec list;
-            volatile char pad[16];
             list.begin = list.buf;
             list.end = list.buf;
             list.cap = list.buf + 50;

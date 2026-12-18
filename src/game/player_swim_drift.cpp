@@ -2,8 +2,8 @@
 // Levers: dir.Y sum computed into a local before the dir.X store (flips the
 // sched1 lis order: lbl_8027A5BC before lbl_8031E3A8); vector3* d pointer temp
 // for mixed direct/pointer stores + call arg (mr r8,r9); hoisted
-// 'const float* pk = &lbl_802A7A20' places the lfs f1 early; volatile int
-// dummy[2] for the 184-byte frame.
+// 'const float* pk = &lbl_802A7A20' places the lfs f1 early; -mps-float
+// for the 184-byte frame.
 
 #include "game/actor_internal.hpp"
 
@@ -37,7 +37,6 @@ extern "C" int fn_80178B20(void* self) {
         *(void**)(p + 88), collision, p, 3, (const vector3*)(p + 72), d, *pk);
     if (hit != 0) {
         vector3 pos;
-        volatile int dummy[2];
         SourcePosition__10CCollisionCFv(&pos, collision);
         float dy = g->Y;
         if (dy < lbl_8027A5BC)

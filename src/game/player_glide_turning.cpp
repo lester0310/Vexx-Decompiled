@@ -22,7 +22,6 @@ static inline void applyTurn(char* self, float pending, float turnStep) {
     float maxTurn = turnStep;
     if (pending != turnStep) {
         radian3 rot;
-        volatile int pad[6];
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
         } else {

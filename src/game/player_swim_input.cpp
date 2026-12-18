@@ -2,7 +2,7 @@
 // Levers: hoisted &lbl_8027A5A4 (lis r30 across the call), in-place input
 // -=/*=, min via ternary (separate result reg + fmr), function-scope float
 // shared by `maximum` and `previous` (global-alloc priority -> f12),
-// mutable lbl_8027A5A0 (lfs after the store), volatile pad for the 32-byte frame.
+// mutable lbl_8027A5A0 (lfs after the store), -mps-float for the 32-byte frame.
 
 extern "C" {
 extern float lbl_8027A5A0;
@@ -18,7 +18,6 @@ float fn_80251A60(const void*, int);
 float fn_80178A20(void* player)
 {
     char* p = static_cast<char*>(player);
-    volatile int pad[2];
     float maximum;
     float desired = lbl_8027A5A0;
     const float* pk = &lbl_8027A5A4;

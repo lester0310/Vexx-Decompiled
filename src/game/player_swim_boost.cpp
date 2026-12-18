@@ -40,7 +40,6 @@ void fn_80178E00(char* self) {
     if (i < (unsigned int)(actors->end - actors->begin)) {
         unsigned int offset = 0;
         Vec3 delta;
-        volatile char pad[24];
         const Vec3* pos = (const Vec3*)(self + 72);
         float zero = lbl_8027A5E0;
         float height = lbl_8027A5E4;

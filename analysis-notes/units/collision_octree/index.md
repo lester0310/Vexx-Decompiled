@@ -27,6 +27,7 @@ bytes).
     to `tools/sym_fixups.json`, as six other units already do.
   - Result: verify 14/14 OK, asmcheck 0, DOL SHA-1 OK; all 11 collision
     Matching units still verify.
+- 2026-12-18: removed the `volatile` frame pad and built with `extra_cflags=["-mps-float"]` (paired-single FPR save space; see `sessions/2026-12-18-mps-float-pad-sweep.md`). Result: `14/14 functions OK`, DOL SHA-1 OK.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 // Levers: PortalVector* fp pointer temp for the copy + y/z reads; a second
 // '&forward' pointer before atan2 (gcse PRE emits retail's 'mr r30,r9');
 // static inline wrapper on BuildAngles keeps &angles out of a CSE pseudo;
-// volatile int pad[2] for the +8 frame.
+// -mps-float for the +8 frame.
 
 extern "C" {
 extern const float lbl_8027C014;
@@ -20,7 +20,6 @@ void fn_80182870(void* self) {
     const float* src = physics ? reinterpret_cast<const float*>(physics + 0x1C) : m_ZeroVector__6CActor;
     PortalVector forward;
     PortalVector angles;
-    volatile int pad[2];
     PortalVector* fp = &forward;
     *fp = *reinterpret_cast<const PortalVector*>(src);
     forward.y = lbl_8027C014;

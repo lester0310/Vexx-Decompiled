@@ -6,7 +6,6 @@ bool fn_801213C0(const CollisionOctree::CFace* pFace, CCollision* pCollision, co
 bool fn_8011DF38(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* pCollision, const CSphereCast& sphereCast)
 {
     CCollision localCol;
-    volatile s32 dummy[4];
     s32 faceCount = pNode->m_Value.m_FaceCount;
     const CollisionOctree::CFace* const* faceList = pNode->m_Value.m_FaceList;
     const CollisionOctree::CFace* const* faceEnd = faceList + faceCount;

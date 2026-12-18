@@ -25,7 +25,6 @@ int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const char* self, const
         Vec3 start;     // 112(r1), 12 B
         int pad0;       // 124(r1), 4 B
         Vec3 dir;       // 128(r1), 12 B
-        volatile char pad1[32];
     } loc;
 
     Vec3* pstart = &loc.start;

@@ -12,8 +12,6 @@ void CActor::SetGravityEffect(float gravity)
     {
         if (gravity != lbl_80267CC4)
         {
-            volatile int dummy[2];
-            (void)dummy;
             void* mem = allocGameClass(0x40);
             mem = __ct__13CBasicPhysicsFv(mem);
             *ppPhys = mem;

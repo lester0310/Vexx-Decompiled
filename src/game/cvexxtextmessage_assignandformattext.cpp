@@ -38,8 +38,6 @@ void fn_801A32E0(char* self, int index);
 int fn_80082E80(int);
 
 int AssignAndFormatText(char* self, const char* text) {
-    volatile char pad[20];
-    (void)pad;
     char* game = *(char**)&_g_Game;
     int r0 = lbl_80320854;
     char* r23;

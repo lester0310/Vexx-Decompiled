@@ -25,7 +25,6 @@ int fn_80181D9C(char* self) {
     Vec3 back;
     Vec3* tmp;
     Vec3* out;
-    volatile char pad[8];
     delta.x = lbl_8031E3C0.x - lbl_8031E3B4.x;
     delta.y = lbl_8031E3C0.y - lbl_8031E3B4.y;
     delta.z = lbl_8031E3C0.z - lbl_8031E3B4.z;

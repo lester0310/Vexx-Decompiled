@@ -40,7 +40,6 @@ void fn_80168E9C(char* self) {
             if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                     *(void**)(self + 88), hit, self, 3, p, d, zero)) {
                 Vec3 normal = *(Vec3*)(hit + 36);
-                volatile int pad[2];
                 if (!fn_80197078(self, &normal)) goto done;
             }
             ok = 1;

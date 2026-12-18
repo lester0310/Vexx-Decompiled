@@ -34,7 +34,6 @@ extern "C" float x_ModAngle2__Ff(float angle);
 // `fraction` and the comparison constant.
 extern "C" void fn_80117474(float current, float target, float fraction, float* result, int steps)
 {
-    volatile char pad[32];
     int count = 1;
     float value = current;
     if (count < steps)

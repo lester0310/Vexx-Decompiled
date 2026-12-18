@@ -69,7 +69,6 @@ void CCollisionOctree::SetBounds(COneWayOctree<CCollisionOctreeNode>* pNode,
         if (child != 0)
         {
             CollisionOctree::CBounds childBounds;
-            volatile s32 dummy[2];
             childBounds.Build(bounds, (COctant)oct);
             SetBounds(child, childBounds);
         }

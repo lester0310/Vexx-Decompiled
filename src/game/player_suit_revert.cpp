@@ -20,8 +20,6 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 void fn_80188AF4(char* self) {
     Vec3 vel;
     Vec3 tmp;
-    volatile char pad[8];
-
     float zero = lbl_8027C2E8;
     Vec3* v = &vel;
     vel.x = zero;

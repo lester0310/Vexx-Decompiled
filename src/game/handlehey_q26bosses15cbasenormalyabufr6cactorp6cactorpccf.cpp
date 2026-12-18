@@ -28,7 +28,6 @@ void HandleHey__Q26Bosses15CBaseNormalYabuFR6CActorP6CActorPCcf(
     char* self, void* a1, void* a2, const char* msg, float f)
 {
     Vec3 dir;
-    volatile char pad[4];
     if (msg != 0) {
         if (x_strcmp__FPCcT0(msg, SUMMONWRAITHS1887) == 0) {
             RightwardInWorld__6CActorCFv(&dir, self);

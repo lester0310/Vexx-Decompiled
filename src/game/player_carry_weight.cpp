@@ -17,8 +17,6 @@ void fn_80184624(char* self) {
     Vec3 rot;     // 8(r1)
     Vec3 vec;     // 24(r1)
     Vec3 fwd;     // 40(r1)
-    volatile char pad[4];
-
     typedef void (*VFn)(void*, int);
     char* vt = *(char**)(self + 0x260);
     ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 66);

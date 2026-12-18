@@ -20,7 +20,6 @@ void SetRotations__6CActorFfff(void*, float, float, float);
 void fn_8016A490(char* self, float dt) {
     float step = *(float*)(self + 676) * lbl_80279F9C * dt;
     radian3 rot;
-    volatile int pad[6];
     if (*(int*)(self + 244) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
     } else {

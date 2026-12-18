@@ -26,7 +26,6 @@ void fn_80188304(char* self) {
         Vec3 target;
         Vec3 pos;
         Vec3 delta;
-        volatile char pad[8];
         float scale = *pScale;
         move.x *= scale;
         m->y *= scale;

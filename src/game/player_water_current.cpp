@@ -25,7 +25,7 @@ struct WaterCurrent {
 // Byte-offset field accesses preserve the retail alias dependencies.
 void fn_80178398(void* self, WaterCurrent* current, float amount)
 {
-    char* p = static_cast<char*>(self); volatile char reservation[8];
+    char* p = static_cast<char*>(self);
     if (*(int*)((char*)current) == 0)
         return;
 

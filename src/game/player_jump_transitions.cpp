@@ -17,7 +17,6 @@ extern "C" void fn_80193D54(void* player)
 {
     char* p = static_cast<char*>(player);
     fn_80197A34(player);
-    volatile char reserve[8];
     float verticalSpeed = *reinterpret_cast<float*>(p + 0x2B4);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)
         AddPhysics__6CActorFv(player);
@@ -55,7 +54,6 @@ extern "C" void fn_80193DE4(void* player)
 extern "C" void fn_80193E64(void* player)
 {
     char* p = static_cast<char*>(player);
-    volatile char reserve[8];
     float verticalSpeed = *reinterpret_cast<float*>(p + 0x2C4);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)
         AddPhysics__6CActorFv(player);

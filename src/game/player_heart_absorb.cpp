@@ -57,7 +57,6 @@ void fn_801885CC(char* self, const float* arg) {
 
     Vec3 v = ForwardInWorld__6CActorCFv(self);
     Vec3* pv = &v;
-    volatile char pad[8];
     v.x = -v.x * *(float*)(self + 0x434);
     v.y = *(float*)(self + 0x438);
     v.z = -v.z * *(float*)(self + 0x43C);

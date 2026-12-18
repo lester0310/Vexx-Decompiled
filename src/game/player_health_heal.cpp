@@ -77,7 +77,6 @@ void fn_80187820(char* self) {
     ((int*)&copy)[0] = ((int*)&position)[0];
     ((int*)&copy)[1] = ((int*)&position)[1];
     ((int*)&copy)[2] = ((int*)&position)[2];
-    volatile char pad[8];
     fn_801746A0(self, &copy, lbl_802A7AD8);
     OrientPlayerOnCliff(self);
 }

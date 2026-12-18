@@ -37,7 +37,6 @@ void CPlayerObject::CalculateGlidingMovement(float elapsed) {
     float target = (negLimit + (limit - negLimit) * ((input + lbl_8027A174) * lbl_8027A178)) * lbl_8027A17C;
 
     radian3 angles;
-    volatile char pad[12]; // Preserve the 80-byte frame.
     if (*(int*)(p + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)(p + 0xF8));
     } else {

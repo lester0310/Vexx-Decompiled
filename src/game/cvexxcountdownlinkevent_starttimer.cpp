@@ -18,7 +18,6 @@ void* fn_801E6F30(void* mem, float duration, const char* name, void* actor, floa
 void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent);
 
 void* StartTimer__23CVexxCountdownLinkEventFP6CLevelP6CActor(char* self, void* level, void* actor) {
-    volatile float pad[2]; // Preserve the 48-byte retail stack frame.
     float timeVal;
     if (*(int*)(self + 0x2C) == 0)
         timeVal = lbl_8027673C;

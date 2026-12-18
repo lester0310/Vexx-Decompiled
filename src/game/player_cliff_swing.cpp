@@ -15,7 +15,6 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3*, void*);
 
 static inline float ReadYaw(char* self) {
     Vec3 angles;
-    volatile char pad[24];
     if (*(int*)(self + 244)) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&angles, self + 248);
     } else {

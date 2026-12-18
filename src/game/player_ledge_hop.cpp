@@ -12,7 +12,6 @@ float x_1oversqrt__Ff(float);
 void fn_8016A2E8(char* self, int useFacing, const Vec3* n) {
     Vec3 cross;
     Vec3 right;
-    volatile char pad[24];
     Vec3* normal;
     if (useFacing) {
         const Vec3* facing = (const Vec3*)(self + 1472);
