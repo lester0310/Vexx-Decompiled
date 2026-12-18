@@ -13,7 +13,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
 - [ ] player_interact_switch | 98.7% | 0/1 fn | 4.3 KB | next: `fn_80184CA8` 98.7% (4.3 KB) | PS2 name: `CPlayerObject::HeadTrackCallBack` (high) | blocked: rodata-tu-alignment
-- [ ] fn_80166250 | 96.1% | 0/1 fn | 1.2 KB | next: `fn_80166250` 96.1% (1.2 KB) | PS2 name: `CRecentPlayerAttacks::Update` (high) | blocked: frame-gap
 - [ ] fn_8016b6c0 | 81.9% | 0/1 fn | 1.5 KB | next: `fn_8016B6C0` 81.9% (1.5 KB) | PS2 name: `CPlayerObject::IdleAdvance` (high)
 - [ ] fn_80175bfc | 81.7% | 0/1 fn | 1.5 KB | next: `fn_80175BFC` 81.7% (1.5 KB) | PS2 name: `CPlayerObject::HandleDamage` (high)
 - [ ] fn_80160b68 | 81.6% | 0/1 fn | 1.2 KB | next: `fn_80160B68` 81.6% (1.2 KB) | PS2 name: `CSpecialCaseLinkEvent::Apply` (high)
@@ -134,7 +133,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_cyabuguard | 6.5% | 0/40 fn | 2.4 KB | next: `fn_801CCDE0` 7.7% (52 B)
 - [ ] player_ground_pound | 6.2% | 0/1 fn | 1.6 KB | next: `fn_80180F88` 6.2% (1.6 KB) | PS2 name: `CPlayerObject::AttemptToHandleJumpButtonPress` (high)
 - [ ] player_portal_cross | 6.1% | 0/1 fn | 1.4 KB | next: `HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor` 6.1% (1.4 KB)
-- [ ] scene_effects_swoosh_runtime_suite | 5.7% | 104/287 fn | 123.7 KB | next: `fn_800A981C` 98.8% (100 B) | PS2 name: `CSwooshSystem::CSwooshSystem` (high)
+- [ ] scene_effects_swoosh_runtime_suite | 5.7% | 104/287 fn | 123.7 KB | next: `fn_800A981C` 99.1% (100 B) | PS2 name: `CSwooshSystem::CSwooshSystem` (high)
 - [ ] collision_octree_ray_collision | 5.2% | 0/1 fn | 4.3 KB | next: `fn_80120284` 5.2% (4.3 KB) | PS2 name: `CollisionOctree::CFace::FindCollisionWithRay` (high)
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)

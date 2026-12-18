@@ -1,10 +1,7 @@
 // fn_80166250 (1260 B)
 // PS2 name suggestion (high): CRecentPlayerAttacks::Update(f32, CLevel&)
-//
-// NonMatching: 301/315, exact size (2026-12-18). Only the frame differs:
-// retail has 28 more bytes of locals above the debug colour (0x4F4), which
-// no tested source shape reproduces. See
-// analysis-notes/units/fn_80166250/index.md.
+// Built with -mps-float: retail reserves the paired-single half of each
+// saved FPR (f29-f31), which is the 24-byte frame difference without it.
 
 typedef int xbool;
 typedef unsigned int u32;

@@ -1,10 +1,10 @@
 ---
 unit: game/fn_80166250
 symbol: fn_80166250
-status: blocked
-score: 301/315
+status: matched
+score: 315/315
 updated: 2026-12-18
-levers: [bool-member-materialize, color-ctor-order, purge-addressof-slots, frame-gap]
+levers: [bool-member-materialize, color-ctor-order, mps-float-frame]
 ---
 
 # fn_80166250
@@ -22,7 +22,7 @@ levers: [bool-member-materialize, color-ctor-order, purge-addressof-slots, frame
 - It skips actors already in the owner's hit list (`find`, `fn_80250748`), and
   otherwise calls `CPlayerAttack::ApplyPlayerAttack` (`fn_8016527C`).
 
-Exact size, **301/315**. The only difference is the stack frame (see Blockers).
+**Matched 315/315** with `-mps-float` (all gates).
 
 ## Attempts
 
@@ -45,22 +45,15 @@ Exact size, **301/315**. The only difference is the stack frame (see Blockers).
   - `objdump` shows `bne-` against retail's `bne+` on the loop back-edges.
     That is only the unrelocated branch target in our `.o`, not a real diff.
 
+- 2026-12-18: **matched 315/315** by adding `-mps-float`. The 28-byte
+  "gap" was the paired-single save half of f29–f31 (8 bytes per saved FPR,
+  plus alignment). No source change was needed. The frame-gap shapes listed
+  in the first commit were all chasing this. Gates: verify 315/315, DOL
+  SHA-1 OK, asmcheck 0, report and dashboard regenerated.
+
 ## Blockers
 
-- **Frame: retail has 28 more bytes of locals** (CR save at 1300 vs our
-  1272; frame 1376 vs 1352). The 14 differing instructions are all prologue and epilogue.
-  - `delta` 0x4E0, `victim` 0x4F0 and the debug colour 0x4F4 match retail. They get
-    their slots last (purge_addressof). An extra 24-byte local declared in the
-    debug block lands *below* them, so the retail gap is also late or purge-time.
-  - Tried without effect on the frame:
-    - `const float&` / `CActor* const&` parameters;
-    - an empty inline debug draw with reference parameters (also with the colour as a temporary);
-    - `Contains(T value)` by value;
-    - empty destructors on `CQuickVector`/`vector3`;
-    - `delta(...)` direct initialization.
-  - `GetPosition()` by value adds 16 bytes but also a copy.
-  - `player_swim_idle` (the other `ListCollidingActors` caller) hides the
-    same kind of gap with a `volatile char pad[16]`. The cause is likely shared.
+- None.
 
 ## Sources
 
