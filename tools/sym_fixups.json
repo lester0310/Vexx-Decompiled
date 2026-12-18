@@ -1636,5 +1636,11 @@
       "Load__16CCollisionOctreeP3Iff",
       "CCollisionOctree::Load"
     ]
+  ],
+  "collision_octree.o": [
+    [
+      "__builtin_new",
+      "__nw__FUi"
+    ]
   ]
 }
