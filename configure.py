@@ -462,7 +462,7 @@ config.libs = [
             Object(Matching, "game/player_swim_boost.cpp"),
             Object(NonMatching, "game/player_water_submerge.cpp"),
             Object(NonMatching, "game/player_water_leap.cpp"),
-            Object(NonMatching, "game/player_shore_reach.cpp"),
+            Object(Matching, "game/player_shore_reach.cpp"),
             Object(Matching, "game/player_ground_mode.cpp"),
             Object(Matching, "game/player_falling_noise.cpp"),
             Object(Matching, "game/player_swim_force.cpp"),

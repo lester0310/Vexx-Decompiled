@@ -1,58 +1,40 @@
+// CPlayerObject::PositionBetweenHandsOnPole (fn_80179508, 380 B).
+// Midpoint of the two hand positions, moved by the pole actor's position and
+// the actor's world-space offset direction.
+// Declaring `point` before `offset` gives retail's stack layout
+// (point at 8(r1), offset at 24(r1), worldDir at 40(r1)).
 struct vector3 {
     float x, y, z;
+
+    vector3& operator+=(const vector3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+    vector3& operator-=(const vector3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    vector3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
 };
 
 extern "C" {
 extern const float lbl_8027A600;
 extern const vector3 lbl_8031E458;
-
-void WorldDirection__6CActorCFRC7vector3(void* out, void* actor, const vector3& v);
-
-vector3* fn_80179508(vector3* out, char* self) {
-    vector3 point;
-    vector3* dst = &point;
-    vector3 offset = *(vector3*)(self + 2724);
-    vector3* start = (vector3*)(self + 2712);
-    float scale = lbl_8027A600;
-
-    // Preserve the intermediate component stores before scaling the offset.
-    float ty = *(volatile float*)&offset.y;
-    float tz = *(volatile float*)&offset.z;
-    float tx = offset.x;
-    float x = tx - start->x;
-    *(volatile float*)&offset.x = x;
-    float y = ty - *(volatile float*)&start->y;
-    *(volatile float*)&offset.y = y;
-    float z = tz - *(volatile float*)&start->z;
-    *(volatile float*)&offset.x = x * scale;
-    *(volatile float*)&offset.y = y * scale;
-    *(volatile float*)&offset.z = z * scale;
-
-    int ix = *(int*)(self + 2712);
-    int iz = *(volatile int*)&start->z;
-    int iy = *(volatile int*)&start->y;
-    *(volatile int*)&point.x = ix;
-    *(int*)&dst->y = iy;
-    *(int*)&dst->z = iz;
-    point.x += offset.x;
-    dst->y += offset.y;
-    dst->z += offset.z;
-
-    vector3 worldDir;
-    WorldDirection__6CActorCFRC7vector3(&worldDir, self, lbl_8031E458);
-
-    char* anchor = *(char**)(self + 2704);
-    vector3* position = (vector3*)(anchor + 72);
-
-    point.x += position->x;
-    dst->y += position->y;
-    dst->z += position->z;
-
-    point.x += worldDir.x;
-    dst->y += worldDir.y;
-    dst->z += worldDir.z;
-
-    *out = *dst;
-    return out;
+vector3 WorldDirection__6CActorCFRC7vector3(void* actor, const vector3& v);
 }
+
+struct CPlayerObject {
+    char pad0[2704];
+    char* m_Pole;           // 2704 (actor, position at +72)
+    char pad2708[4];
+    vector3 m_LeftHand;     // 2712
+    vector3 m_RightHand;    // 2724
+};
+
+extern "C" vector3 fn_80179508(CPlayerObject* self)
+{
+    vector3 point;
+    vector3 offset = self->m_RightHand;
+    offset -= self->m_LeftHand;
+    offset *= lbl_8027A600; // 0.5f
+    point = self->m_LeftHand;
+    point += offset;
+    vector3 worldDir = WorldDirection__6CActorCFRC7vector3(self, lbl_8031E458);
+    point += *(vector3*)(self->m_Pole + 72);
+    point += worldDir;
+    return point;
 }
