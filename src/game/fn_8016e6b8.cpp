@@ -24,7 +24,6 @@ static inline Vec3* EnsurePhysicsVel(char* self) {
 }
 
 void fn_8016E6B8(char* self, float dt) {
-    volatile char pad[16];
     if (GetModeTime(self) < *(float*)(self + 0x368)) {
         float xzDamp = *(float*)(self + 0x36C);
         float yDamp = *(float*)(self + 0x370);

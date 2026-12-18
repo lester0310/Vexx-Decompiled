@@ -13,7 +13,6 @@ int fn_80156684(void *game);
 void fn_801566B0(void *game, int val);
 void fn_801667E0(char *self, float dt)
 {
-  volatile char pad[4];
   void *game = _g_JinxedGame;
   *((float *) (self + 4)) -= dt;
   float zero = 0.0f;

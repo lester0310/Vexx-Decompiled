@@ -29,7 +29,6 @@ int fn_8017C5CC(char* self, void* col, float dt) {
         if (*(int*)(self + 0xB50) != 0) {
             const Collision104* src = (const Collision104*)(self + 0xB54);
             Vec3 norm = *(const Vec3*)(self + 0xB78);
-            volatile int pad[2];
             float ny = norm.y;
             if (ny < lbl_8027A6C4) ny = -ny;
             int steep = 0;

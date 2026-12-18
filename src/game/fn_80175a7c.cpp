@@ -27,7 +27,6 @@ float fn_80175A7C(char* self, void* a1, char* a2) {
         if (v1 == 86 ||
             ((v2 = 0), (m = 0), (!isNull ? (v2 = *m2) : 0), (m = (int*)v1), v2 == 87)) {
             Vec3 normal, proj;
-            volatile int pad[2];
             Vec3* d = &normal;
             const Vec3* src = (Vec3*)(a2 + 36);
             int x = *(int*)(a2 + 36);

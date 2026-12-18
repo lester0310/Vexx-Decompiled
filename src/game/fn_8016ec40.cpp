@@ -25,7 +25,6 @@ void fn_800D5944(void* self, int id);
 
 void fn_8016EC40(char* self, float dt) {
     Vec3 fwd;
-    volatile char pad[16];
     fn_8016A064(self, dt);
 
     if (*(int*)(self + 0x84C) == 0) {

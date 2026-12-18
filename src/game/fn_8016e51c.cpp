@@ -12,7 +12,6 @@ int fn_80251790(void* sub, int arg);
 
 void fn_8016E51C(char* self) {
     Vec3 v;
-    volatile char pad[4];
     float zero = lbl_8027A194;
     Vec3* p = &v;
     v.x = zero;

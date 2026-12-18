@@ -20,7 +20,6 @@ static inline const Vec3* GetVelocity(const char* self) {
 
 void fn_80170358(char* self) {
     Vec3 rot;
-    volatile char pad[4];
     if (GetVelocity(self)->y > lbl_8027A26C) {
         float ratio = GetVelocity(self)->y / *(float*)(self + 0xBC8);
         if (*(int*)(self + 0xF4) != 0) {

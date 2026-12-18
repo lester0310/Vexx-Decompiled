@@ -20,7 +20,6 @@ inline static void ApplyPendingTurn(char *self, float maxTurn)
   if ((*((float *) (self + 0x59C))) == lbl_8027A304)
     return;
   struct Vec3 rot;
-  volatile char pad[16];
   if ((*((int *) (self + 0xF4))) != 0)
   {
     BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);

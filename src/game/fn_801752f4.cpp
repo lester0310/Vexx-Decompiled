@@ -75,7 +75,6 @@ void fn_801752F4(char* self) {
     }
 
     vector3 pos1, pos2;
-    volatile int pad[6];
     Position__12CWallClimber(&pos1, *(void**)(self + 2484));
     Position__12CWallClimber(&pos2, *(void**)(self + 2488));
 

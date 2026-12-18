@@ -25,7 +25,6 @@ float fn_8016B604(const char *self)
     return *((const float *) (target + 0x2A0));
   }
   struct Vec3 v;
-  volatile char pad[4];
   struct Vec3 *pv = &v;
   float zero = lbl_8027A04C;
   v.x = *((const float *) (self + 1444));

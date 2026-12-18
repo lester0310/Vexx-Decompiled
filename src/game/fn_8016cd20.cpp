@@ -33,7 +33,6 @@ extern "C" void fn_8016CD20(void* self, float dt) {
     }
 
     vector3 angles;
-    volatile float pad[2];
     if (*(int*)((char*)self + 244) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)((char*)self + 248));
     } else {

@@ -19,7 +19,6 @@ static inline ModeEntry* FindModeEntry(int id) {
 }
 
 float fn_8017F8D8(char* self) {
-    volatile char pad[4];
     int* pMode = *(int**)(self + 0x144);
     int curId = pMode ? *pMode : 0;
     float speed = *FindModeEntry(curId)->pSpeed;

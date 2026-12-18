@@ -12,8 +12,6 @@ void fn_80178534(void*);
 
 void fn_8016DD68(void* self, float f1) {
     char* p = (char*)self;
-    volatile int dummy[2];
-
     float f13 = *(float*)(p + 644);
     float f0 = *(float*)(p + 788);
 

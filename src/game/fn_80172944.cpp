@@ -51,7 +51,6 @@ void fn_80172944(char* self) {
             curVel.y = lbl_8027A3C8;
 
             vector3 outVel;
-            volatile char pad[16];
             fn_801171C0(&outVel, &curVel, &dir, lbl_8027A3D4, 1);
 
             char* phys2 = *(char**)(self + 276);

@@ -97,9 +97,6 @@ int fn_8017124C(void* self) {
     forward.y = term2_plus_cross2.y + scaled_t.y;
     forward.z = term2_plus_cross2.z + scaled_t.z;
 
-    volatile float pad[6];
-    (void)pad;
-
     float angle = x_atan2__Fff(forward.x, forward.z);
 
     vector3 selfAngles;

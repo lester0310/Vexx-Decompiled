@@ -21,7 +21,6 @@ void fn_80167468(void*, int);
 void fn_8016D41C(char* self) {
     float f31 = lbl_8027A148;
     vector3 vec;
-    volatile char pad[8];
     vector3* r30 = &vec;
     vec.x = f31;
     *(int*)(self + 0xC48) = 1;

@@ -29,7 +29,6 @@ void fn_8016C970(char* self) {
     *(float*)(self + 0x59C) = zero;
 
     Vec3 rot;
-    volatile char pad[8];
     if (*(int*)(self + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
     } else {

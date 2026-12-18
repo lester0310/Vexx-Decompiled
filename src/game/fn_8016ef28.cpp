@@ -59,8 +59,6 @@ extern "C" void fn_8016EF28(void* self) {
         float mag = *(float*)(actor + 3464) * (factor * factor);
 
         vector3 fwd = ((CActor*)actor)->ForwardInWorld();
-        volatile float pad0;
-        volatile float pad1;
         float scale = Length(fwd);
         if (scale > 0.0f) {
             scale = mag / scale;
@@ -79,8 +77,6 @@ extern "C" void fn_8016EF28(void* self) {
         float mag = *(float*)(actor + 3460) + (ratio * ratio) * (*(float*)(actor + 828) - *(float*)(actor + 3460));
 
         vector3 fwd = ((CActor*)actor)->ForwardInWorld();
-        volatile float pad0;
-        volatile float pad1;
         float fwdLen = Length(fwd);
         float scale = (fwdLen > 0.0f) ? (mag / fwdLen) : 0.0f;
         fwd.X *= scale;

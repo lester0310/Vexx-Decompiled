@@ -28,7 +28,6 @@ void fn_800D5944(void*, int);
 
 void fn_8016CABC(char* self, float dt) {
     radian3 rot;
-    volatile int pad[6]; // Preserve the 96-byte stack frame.
     if (*(int*)(self + 244) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
     } else {

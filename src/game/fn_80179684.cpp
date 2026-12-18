@@ -35,8 +35,6 @@ int fn_80179684(char* self) {
         SweepProbe probe;
         Vec3 axisY;
         Vec3 axisZ;
-        volatile char pad[8];
-
         Vec3* a = &axisX;
         SweepProbe* sweep = &probe;
         const Vec3* base = &lbl_8031E3C0;

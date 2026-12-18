@@ -68,10 +68,6 @@ void fn_8016F20C(Player* self) {
     method(obj + offset, lbl_8027A1F4, lbl_8027A1F8);
 
     fn_801AC824(fn_80197AB0(self), lbl_8027A1F0);
-
-    volatile int pad1;
-    volatile int pad2;
-
     if (self->GetPrevMode() != 0x40) {
         *(float*)(p + 0xCA8) = lbl_8027A1F0;
         fn_8019863C(self);

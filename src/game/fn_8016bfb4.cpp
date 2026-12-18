@@ -33,7 +33,6 @@ static inline void applyTurn(char* self, float turnStep) {
     float maxTurn = turnStep;
     if (*(float*)(self + 1436) != lbl_8027A0A4) {
         radian3 rot;
-        volatile int pad[8]; // Preserve the 96-byte frame.
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
         } else {

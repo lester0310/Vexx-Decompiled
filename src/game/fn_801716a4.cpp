@@ -17,8 +17,6 @@ static inline void applyTurn(char* self, float turnStep, float zero) {
     float maxTurn = turnStep;
     if (*(float*)(self + 1436) != zero) {
         Vec3 rot;
-        volatile char pad[24];
-
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 248);
         } else {

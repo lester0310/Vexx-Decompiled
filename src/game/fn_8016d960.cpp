@@ -90,7 +90,6 @@ void fn_8016D960(char* self, float dt) {
             if (*(float*)(self + 1444) == lbl_8027A158) idle = *(float*)(self + 1448) == lbl_8027A158;
             if (!idle) {
                 vector3 v;
-                volatile int pad[8];
                 CopyNormalizedDirection(&v, self);
                 vector3* n = &v;
                 vector3* reference = (vector3*)(self + 2596);

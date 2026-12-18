@@ -84,7 +84,6 @@ void fn_80173618(char* self) {
     } buffer;
     buffer.value = storage;
     HitInfo hit2;
-    volatile char pad[8];
     if (fn_80197160(self, &buffer.value, &v2, &hit2) == 0) {
         char* vt = *(char**)(self + 0x260);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);

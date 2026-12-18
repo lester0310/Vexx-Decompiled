@@ -29,7 +29,6 @@ void* fn_8015DDF8(char* self, const char* name1, const char* name2) {
     *(float*)(self + 0x7C) = zero;
 
     float fillVal = lbl_80275798;
-    volatile char pad[8];
     fn_80226014((float*)(self + 0x98), (float*)(self + 0xB0), fillVal);
 
     *(int*)(self + 0x14) = 4;

@@ -16,7 +16,6 @@ static inline float CosLerp(float a, float b, float t) {
 }
 
 void fn_8015D264(char* self) {
-    volatile int pad[16];
     int state = *(int*)(self + 80);
     if (state == 3) {
         return;

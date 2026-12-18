@@ -20,7 +20,6 @@ void fn_8016E194(void* self) {
     float offset = *(float*)(p + 0x2BC)
         - (position[0] * forward.x + position[1] * f->y + position[2] * f->z);
     vector3 delta;
-    volatile int pad[2];
     delta.x = forward.x * offset;
     delta.y = f->y * offset;
     delta.z = f->z * offset;

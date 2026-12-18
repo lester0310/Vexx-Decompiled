@@ -1,4 +1,4 @@
-// MATCHING: 70/70 instructions with owned .rodata; uses volatile stack padding.
+// MATCHING: 70/70 instructions with owned .rodata; frame via -mps-float.
 extern "C" {
 extern void* _g_Game;
 extern const char lbl_802764F0[];
@@ -13,7 +13,6 @@ int x_strlen__FPCc(const char*);
 void fn_800D3F98(void*, float);
 
 void fn_80161D70(void* self, void* owner, void* actor) {
-    volatile float stack_pad[2];
     (void)self;
     void* widget;
     if (actor != 0) {

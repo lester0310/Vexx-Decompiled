@@ -34,7 +34,6 @@ void fn_80173F94(char* self) {
     typedef void (*VFn)(void*, int);
     void* hit = self + 0xCB8;
     if (fn_80197160(self, pos, &back, hit) == 0) {
-        volatile char pad[4];
         char* vt = *(char**)(self + 0x260);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
         return;

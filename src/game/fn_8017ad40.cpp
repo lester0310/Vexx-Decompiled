@@ -38,7 +38,6 @@ void fn_8017AD40(char* self, const char* col) {
     case 109:
     case 112: {
         Vec3 v = *(const Vec3*)(col + 0x18);
-        volatile char pad[16];
         Vec3* pv = &v;
         float zero = lbl_8027A66C;
         float targetLen = lbl_8027A670;

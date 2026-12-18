@@ -65,7 +65,6 @@ void fn_8016C64C(char* self, float dt) {
 
     Vec3 newPos, scaled;
     Vec3 bwd = BackwardInWorld__6CActorCFv(self);
-    volatile char pad[12];
     scaled.x = bwd.x * scale;
     scaled.y = bwd.y * scale;
     scaled.z = bwd.z * scale;

@@ -61,8 +61,6 @@ void fn_801719E0(char* self, float dt) {
     fn_8016A638(self);
     applyTurn(self, (*(float*)(self + 0x2E0) * lbl_8027A30C) * dt);
     Vec3 vel, out, dir;
-    volatile char pad[20];
-
     if (*(float*)(self + 0xB08) == lbl_8027A310) {
         const Vec3* src = GetVel(self);
         Vec3* v = &vel;

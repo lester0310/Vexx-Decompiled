@@ -28,7 +28,6 @@ static inline void ReadNormal(vector3* dst, const vector3* target) {
 float fn_80179A58(char* self, const vec3i target_v) {
     vector3 v, n, proj, twice;
     const vector3* target = (const vector3*)&target_v;
-    volatile int pad[6];
     vector3* d = &v;
     const vector3* src = (vector3*)(self + 2584);
     int xx = *(int*)(self + 2584);

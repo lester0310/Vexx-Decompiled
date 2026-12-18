@@ -27,7 +27,6 @@ static inline void applyTurn(char* self, float turnStep) {
     float maxTurn = turnStep;
     if (*(float*)(self + 1436) != lbl_8027A640) {
         Vec3 rot;
-        volatile int pad[14]; // Preserve the 120-byte frame.
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, (const Quat*)(self + 248));
         } else {

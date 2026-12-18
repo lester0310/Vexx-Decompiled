@@ -23,8 +23,6 @@ float x_1oversqrt__Ff(float x);
 void fn_8017C76C(char* self, const char* col) {
     Vec3 rot; // 8(r1)
     Vec3 fwd; // 24(r1)
-    volatile char pad[20];
-
     if (*(int*)(self + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
     } else {

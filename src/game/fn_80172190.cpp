@@ -18,7 +18,6 @@ void fn_8017A820(void* self, int flag);
 void fn_8017E384(void* self);
 
 void fn_80172190(char* self, float dt) {
-    volatile char pad[16];
     typedef void (*VFn)(void*, int);
     if (*(void**)(self + 0xD30) == 0) {
         *(unsigned int*)(self + 0x44) &= ~0x01000000U;

@@ -25,7 +25,6 @@ void fn_801ACB80(void*);
 
 void fn_8017A918(void* self) {
     vector3 stack_add;
-    volatile float pad[2]; (void)pad;
     *(float*)((char*)self + 2116) = lbl_8027A65C;
     *(float*)((char*)self + 2808) = lbl_8027A660;
     int state = 1;
