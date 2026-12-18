@@ -1112,10 +1112,10 @@
   },
   {
     "unit": "fn_8018f2d0",
-    "matched": 159,
+    "matched": 163,
     "total": 165,
-    "class": "combine-order/fpr-allocation",
-    "notes": "Shear block: M[1][0] f9 vs f10 and M[1][2]/M[1][3] load order. The b0=M[1][2] reuse blocks combine folding c0 but merges M10/M12 into one pseudo. Families tried up to 153 (natural), 146 (asm diagnostic). See easiest-unit-search-2026-12-17.md"
+    "class": "sched2-priority/combine-order",
+    "notes": "Every register matches retail. One adjacent pair is swapped after the y copy: retail fmuls c0 (M10*y) then lfs M12; ours lfs M12 first (sched2 priority 12 vs 10). Retail needs a loop-note barrier on c0, but combine's fold order (M00*x before c0) keeps the M00 load ahead of any such barrier. x read through its own pointer w (load deleted by reload) took 159 -> 163. See fn_8018f2d0-near-match-2026-12-17.md"
   },
   {
     "unit": "fn_8018afb4",

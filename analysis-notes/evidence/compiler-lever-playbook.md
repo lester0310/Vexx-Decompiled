@@ -167,8 +167,10 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Retail `cmplw cap,last` + `bgt` for a capacity test; ours `cmplw last,cap` + `blt` | Operand order of a `>=` compare on two struct members | Write the test with the operands swapped, `if (self->capacity <= self->last)`. Same semantics, and the compare and branch sense match retail. `push_back` (`fn_0x8023EDD8`) goes 28/30 → 30/30 in `engine_actor_list_clear_bridge` | [engine actor-list near-match](engine-actor-list-clear-near-match-2026-12-12.md) |
 | Retail reloads a member (`lwz r0,8(r3)`) after computing a count from it; ours reuses the first load | CSE kept the first load: the original had an intervening store loop (e.g. `x_std` tail-move) that later folded away | Recreate the library routine. `vector::clear` as `erase(first, last)` with its `for (moves = tail - count; moves; --moves) *dst++ = *src++;` loop. `fn_8023EDA0` 52/56 B → 14/14, no volatile | [engine actor-list near-match](engine-actor-list-clear-near-match-2026-12-12.md) |
 | Inlined ctor stores are correct but a `lbz`/`addi` base register pair is swapped (r10/r11) | Pseudo creation order of a hand-written body differs from a real member-init ctor | Rebuild the class layout (`x_std::list`: `root { allocator_4; links }`), write `: root(root.allocator_4)` with a by-value `RootStorage(A)` ctor, and call it from the `extern "C"` wrapper with an inline placement `new`. `fn_0x8023EB5C` 9/14 → 14/14 | [engine actor-list near-match](engine-actor-list-clear-near-match-2026-12-12.md) |
-| Retail keeps `fmuls c = m*y` and folds the *other* product into `fmadds` (`a*x + c`); ours folds `c` instead (`fmadds(m, y, a*x)` plus a stray `fmuls a*x`) | `combine.c` tries an insn's LOG_LINKS **earliest setter first** (flow.c builds them during a backward scan). If `c`'s insn precedes the `a*x` insn in RTL, `c` is folded | Emit `a*x` before `c`: write the natural `a*x + m*y` or compute `a0 = a*x` before `c`. Or set an input of `c` between the two (reusing a variable merges the two pseudos into one hard register). cse removes no-op reloads and copies (`y = p->Y`, `y = shear`, `b0 = c0`), so they do not block. Read the `insn_list` on the add in `x.i.flow` (`-df`). `fn_8018f2d0` (open) | [easiest-unit search](easiest-unit-search-2026-12-17.md) |
+| Retail keeps `fmuls c = m*y` and folds the *other* product into `fmadds` (`a*x + c`); ours folds `c` instead (`fmadds(m, y, a*x)` plus a stray `fmuls a*x`) | `combine.c` tries an insn's LOG_LINKS **earliest setter first** (flow.c builds them during a backward scan). If `c`'s insn precedes the `a*x` insn in RTL, `c` is folded | Emit `a*x` before `c`: write the natural `a*x + m*y` or compute `a0 = a*x` before `c`. Or set an input of `c` between the two (reusing a variable merges the two pseudos into one hard register). cse removes no-op reloads and copies (`y = p->Y`, `y = shear`, `b0 = c0`), so they do not block. Read the `insn_list` on the add in `x.i.flow` (`-df`). `fn_8018f2d0` (open, 163/165) | [easiest-unit search](easiest-unit-search-2026-12-17.md), [fn_8018f2d0 near-match](fn_8018f2d0-near-match-2026-12-17.md) |
 | Same instruction order as retail, but two or three FPR (or GPR) pairs are swapped in a **single-block** function; `x.i.greg` says `0 regs to allocate` | `local-alloc.c` `block_alloc`: qtys ranked by `floor_log2(refs)*refs*size/(death-birth)` with insn numbers from the **post-sched1** order, then first fit in `REG_ALLOC_ORDER`. Near-ties flip when one insn is added inside one qty's range | Simulate the allocator (`analysis-notes/work/fn_8018afb4-2026-12-17/sim.py`), then use `whatif.py` to find where one extra insn gives retail's map. Add a copy that vanishes after allocation, e.g. forward an unused parameter that is already in the right argument register (`callee(d, &m, b, e)` with `e` in r6). `fn_8018afb4`/`fn_8018c828` 98 → 125/125 | [§2.8](#28-forward-an-unused-argument-to-add-a-vanishing-sched1-insn), [fn_8018afb4 match](fn_8018afb4-match-2026-12-17.md) |
+| The simulator says retail's FPR map needs one more sched1 insn inside a range, but there is no matching copy, and the output must not grow | Reload deletes a load into a register that already holds that memory word (`x` allocated to f13, which stored `offset.X`). The load still counts in sched1 and local-alloc | Read the value back through its **own** single-use pointer right after the store: `const float* w = &v.Z; float x = w[-2];`. combine folds the address to a stack offset, and CSE does not forward through pointer-plus-offset, so the load survives until reload. `fn_8018f2d0` 159 → 163/165 | [§2.9](#29-a-load-that-reload-deletes-still-counts-before-reload), [fn_8018f2d0 near-match](fn_8018f2d0-near-match-2026-12-17.md) |
+| Retail order differs by one adjacent pair right after a loop-note barrier, and every register matches | haifa issues the highest `INSN_PRIORITY` first. `insn_cost` clamps any adjusted link cost to **≥ 1**, so anti/output deps from hard-register reuse lengthen chains, and retail's registers fix the result | Dump real priorities with `-dS -dR -fsched-verbose-5` (dash; ProDG ignores `=N`). If retail's first insn has the lower priority, retail had a barrier on it. Check that combine and RTL order allow a note there before sweeping. `fn_8018f2d0` c0 (10) vs M12 load (12) is still open | [§2.9](#29-a-load-that-reload-deletes-still-counts-before-reload), [fn_8018f2d0 near-match](fn_8018f2d0-near-match-2026-12-17.md) |
 
 ---
 
@@ -498,12 +500,36 @@ Workflow:
    is missing a tie or suggestion.
 2. Run `whatif.py` (edit its `SW` retail map) to list single insertions or moves
    that reproduce retail.
-3. Read the sched1 trace (`-dS -fsched-verbose=4`) to see which slot an extra
+3. Read the sched1 trace (`-dS`; add `-dR -fsched-verbose-5` for the priority
+   tables, and note ProDG spells it with a dash, not `=`) to see which slot an extra
    copy would take, and pick a source construct that adds exactly that copy.
 
 CSE removes ordinary local copies (`void* t = b;`) and inline-wrapper
 parameters before sched1, so they do not work. Only copies to or from hard
 registers survive.
+
+
+### 2.9 A load that reload deletes still counts before reload
+
+When §2.8's simulator needs one more insn and no hard-register copy fits, use a
+load. After `offset.X = zero` stores f13, reading the same word back as
+`x = w[-2]` (with `const float* w = &offset.Z;` used only there) stays a real
+load through CSE and sched1. Combine folds the single-use address into the
+stack offset, and CSE does not forward the stored value through a
+pointer-plus-offset address. local-alloc gives `x` the register that already
+holds the word (f13), and reload deletes the load as a no-op. The insn sits
+in sched1 slot 18 and shifts the quantity ranges. That is enough to turn
+`fn_8018f2d0` 159/165 into 163/165 with every register matching.
+
+Variants that fail: `p->X` at offset 0 shares the stored address rtx, so CSE
+forwards it. Using one pointer twice (`q[-1]` and `q[1]`) stops combine from
+folding it, which leaves a live `addi`.
+
+The ordering of the remaining pair is a separate problem, recorded in the
+second new symptom row. Insns ready on the same cycle after a barrier
+issue by `INSN_PRIORITY`, including the false dependences that
+retail's registers create. Read the table before sweeping: in
+`fn_8018f2d0`, 842 single-edit variants of the 163 source scored no higher.
 
 ---
 
