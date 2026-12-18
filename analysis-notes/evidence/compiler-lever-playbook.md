@@ -68,6 +68,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Two adjacent float and pointer argument moves are reversed | Mixed argument order | Check the interleaving of float and pointer parameters in the prototype and call | [StartTimer](../sessions/2026-12-13-starttimer.md) |
 | Particle time threshold and remaining time swap f28/f29 | Loop weighting in global allocation | Wrap only the final sum return in `do { ... } while (0)` | [Particle formulas](../sessions/2026-12-12-particle-formulas.md) |
 | Allocator result moves straight to the second argument register; retail keeps a separate copy before the global manager load | The manager read and object store give the result different live ranges through scheduling | Load the global manager into a local before storing the allocator result. Pass both locals to the registration call. `fn_80053BAC` matches 31/31 | [scene particle recovery](../sessions/2026-12-11-scene-particles-link-events-recovery.md) |
+| Second global address moves out of a loop and costs an extra saved register | ProDG loop motion cost threshold | Compare both loop dumps and test a named method pointer and explicit state checks. See [Loop motion threshold](#loop-motion-threshold). |
 | Y rotation hoists one before its sine/cosine call; X matrix-one store schedules late | Inline argument lifetime and matrix store source order | Load the one literal inside Y after sincos, reverse repeated cosine stores, and put X[0][0] after X[3][3]. Preserve configured -mps-float; HorizLookAt matches 199/199 | [horizontal look evidence](../sessions/2026-12-09-view-horizontal-look-promotion.md) |
 | Expression feeding a call after an inner wait loop is computed before the loop; retail computes it after | GCSE PRE hoists an expression whose pseudo operands the inner loop does not change (`-dG`: `PRE/HOIST ... copying expression`) | Recompute one operand in the use block, for example `((uintptr_t)buf & ~0x1F) \| lead` instead of a `bounce` local. Loop invariant motion still shares the address register. `ReadProxy` reaches 136/136 | [DVD suite](../sessions/2026-12-12-platform-gc-dvd-subsystem-suite.md) |
 | Loop-carried parameter takes a lower callee-saved register than retail (r27 vs r29) | Global allocation priority: the parameter's live range spans the whole function | Advance a local copy (`u32 pos = fileOffset;`) in the loop instead of the parameter | [DVD suite](../sessions/2026-12-12-platform-gc-dvd-subsystem-suite.md) |
@@ -950,3 +951,19 @@ The earlier motion value is passed to fn_80169CA0. The displacement instead uses
 ## Collision query loses the saved hit address
 
 Both failed actor checks lead to the same fallback. Only the valid path needs the vectors and collision record. Scope the temporaries inside the successful branch and take both destination and hit addresses before the first position read.
+
+### Explicit small-data declarations under `-G0`
+
+For an external object whose retail relocation is `R_PPC_EMB_SDA21`, declaring the object with its observed section can cause the stock ProDG compiler to emit the same small-data relocation even with the project's `-G0` flag. For example, `extern int label __attribute__((section(".sbss")));` reproduced the loads and stores in `fn_8003151C` and `fn_8003152C`. Use `.sdata` for symbols observed in that section. The section must be confirmed from the retail symbol map, and each use still requires relocation-aware verification. This lever does not resolve differences caused by the original compiler's instruction scheduling.
+
+### Inlining accessors before repeated container operations
+
+When retail computes a container member address independently around calls, an inline accessor returning the member's address can preserve that source shape through the ProDG optimization pipeline. In `fn_80042BDC`, repeated `self->levels()` calls matched 55/55, while holding the same address in a local pointer generated a 216-byte candidate for a 220-byte target. Confirm each function independently, because inline accessors can also leave commutative indexed loads with different register encodings.
+
+### Indexed loads with reversed address registers
+
+For an indexed pointer load where the two address operands are reversed relative to retail, keep the intermediate pointer explicit in an inline accessor. In `RecoveryLevelArray::at`, `char** p = begin + i; return *p;` produced the retail operand order, while `return begin[i];` did not. This recovered four level-iteration routines, including `fn_80043418` and `fn_800434BC`, and also applied to the lookup in `fn_80044120`. Check the code that calls the accessor after changing it, since the compiler may inline it into multiple functions.
+
+### Loop motion threshold
+
+In `platform_game_main_loop_suite`, `fn_800416C0` originally had 71 and 66 real instructions in its two ProDG loop passes. Both global address loads moved before the loop on the second pass. The cost test in `gcc/loop.c` (`move_movables`) compares the loop instruction count with the product of threshold, savings and lifetime. Moving a register reduces the threshold by three. Separate checks for states 0 and 11 and a named pointer to virtual method 7 brought the counts to 74 and 69. Only the material manager address moved, preserving the original saved registers. The ordinary build verified 78/78, including relocations. These counts are specific to this loop.
