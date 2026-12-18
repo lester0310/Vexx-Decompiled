@@ -40,6 +40,12 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
   playbook and blocked registry now) or create a dated top-level note per run.
 - **Reading:** before a unit, read `units/<unit>/index.md`, then
   `grep -ril <symbol> analysis-notes/`. Read matching lines, not whole legacy files.
+- **Real names:** many `fn_XXXXXXXX` functions have a suggested PS2 name
+  (class, method and argument types). Generate the list once with
+  `python3 tools/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv`,
+  then `grep -i <fn_name> analysis-notes/runs/ps2-gc-function-matches.tsv`.
+  Names are suggestions (about 91–97% correct by method), not facts: confirm
+  against the code before relying on them, and do not rename symbols in bulk.
 - **Machine output** (dumps, bundles, run logs) goes in `analysis-notes/runs/`,
   which is git-ignored.
 
