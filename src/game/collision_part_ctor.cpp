@@ -1,13 +1,26 @@
 #include "game/Q_Collision.hpp"
+#include "game/game_allocator.hpp"
 
-extern "C" {
-void Initialize__14CCollisionPartFv(void* self);
-void Delete__Q25x_std6stringFv(void* pStr);
-void __dl__19CGameClassAllocatorPv(void* p);
-extern void* m_EmptyData__Q25x_std6string;
+// CCollisionPart constructors, SetRadius and deleting destructor (0x80122640..0x801227A4).
+// Symbol names are mapped to retail spellings in tools/sym_fixups.json
+// (wrappers -> __ct__..., _vt.14CCollisionPart -> lbl_802B1040).
+// The two 0.0f literals own .rodata 0x8026E214/0x8026E218 (one pool per function).
+
+inline void* operator new(game_size_t, void* p) { return p; }
+
+namespace x_std {
+class string {
+public:
+    string() : m_Data(m_EmptyData) {}
+    ~string() { if (m_Data != m_EmptyData) Delete(); }
+    void Delete();
+    static char* m_EmptyData;
+private:
+    char* m_Data;
+};
 }
 
-class CCollisionPart
+class CCollisionPart : public CGameClassAllocator
 {
 public:
     enum KindType
@@ -21,67 +34,65 @@ public:
 
     struct CPartInfo
     {
-        float m_BoundsMin[3];
-        float m_BoundsMax[3];
-        s16   m_PartIndex;
-        s16   m_MaterialIndex;
-        u8    m_Kind;
-        u8    m_Flags;
-        u8    pad1E[2];
-        void* m_Extra;
-        void* m_StringData;
+        vector3       m_Position;      // 0x00
+        vector3       m_Size;          // 0x0C
+        s16           m_PartIndex;     // 0x18
+        s16           m_MaterialIndex; // 0x1A
+        u8            m_Kind;          // 0x1C
+        u8            m_Flags;         // 0x1D
+        void*         m_Extra;         // 0x20
+        x_std::string m_Name;          // 0x24
 
-        CPartInfo();
+        CPartInfo()
+        {
+            m_Kind = 0;
+            m_Flags = 0x78;
+            m_Position.Zero();
+            m_Size.Zero();
+            m_PartIndex = -1;
+            m_MaterialIndex = -1;
+            m_Extra = 0;
+        }
     };
 
-    CCollisionPart(KindType kind);
-    virtual ~CCollisionPart();
+    CPartInfo m_Info;   // 0x04
+    f32       m_Radius; // 0x2C
+    u32       m_Pad30;  // 0x30
+    // vptr at 0x34 (gcc 2.95 appends the vfield after the members)
 
-    float m_Position[3];
-    float m_Bounds[3];
-    u8    m_Kind;
-    u8    pad21[3];
-    void* m_StringData;
-    float m_Radius; // 0x2C
-    void* m_Vtable; // 0x34
+    CCollisionPart(KindType kind)
+    {
+        Initialize();
+        m_Info.m_Kind = (u8)kind;
+    }
+    virtual ~CCollisionPart() {}
+    virtual void SetRadius(f32 radius);
+    void Initialize();
 };
 
+// CCollisionPart::SetRadius(f32) (vtable slot 2)
 extern "C" void fn_80122640(CCollisionPart* self, float r)
 {
     self->m_Radius = r;
 }
 
-CCollisionPart::CPartInfo::CPartInfo()
+extern "C" CCollisionPart::CPartInfo* CPartInfo_ct(CCollisionPart::CPartInfo* self)
 {
-    m_BoundsMin[0] = 0.0f;
-    m_BoundsMin[1] = 0.0f;
-    m_BoundsMin[2] = 0.0f;
-    m_BoundsMax[0] = 0.0f;
-    m_BoundsMax[1] = 0.0f;
-    m_BoundsMax[2] = 0.0f;
-    m_Kind = 0;
-    m_Flags = 0x78;
-    m_PartIndex = -1;
-    m_MaterialIndex = -1;
-    m_Extra = 0;
-    m_StringData = m_EmptyData__Q25x_std6string;
+    return ::new (self) CCollisionPart::CPartInfo;
 }
 
-CCollisionPart::CCollisionPart(KindType kind)
+extern "C" CCollisionPart* CCollisionPart_ct(CCollisionPart* self, CCollisionPart::KindType kind)
 {
-    m_Kind = (u8)kind;
-    m_StringData = m_EmptyData__Q25x_std6string;
-    Initialize__14CCollisionPartFv(this);
+    return ::new (self) CCollisionPart(kind);
 }
 
+// CCollisionPart::~CCollisionPart() deleting destructor (vtable slot 1);
+// gcc 2.95 passes the in-charge flag in r4, bit 0 = delete.
 extern "C" void fn_80122740(CCollisionPart* self, int flags)
 {
-    if (self->m_StringData != m_EmptyData__Q25x_std6string)
-    {
-        Delete__Q25x_std6stringFv(&self->m_StringData);
-    }
+    self->CCollisionPart::~CCollisionPart();
     if ((flags & 1) != 0)
     {
-        __dl__19CGameClassAllocatorPv(self);
+        CGameClassAllocator::operator delete(self);
     }
 }

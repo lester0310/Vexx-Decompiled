@@ -1642,5 +1642,31 @@
       "__builtin_new",
       "__nw__FUi"
     ]
+  ],
+  "collision_part_ctor.o": [
+    [
+      "CPartInfo_ct",
+      "__ct__Q214CCollisionPart9CPartInfoFv"
+    ],
+    [
+      "CCollisionPart_ct",
+      "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
+    ],
+    [
+      "_Q25x_std6string.m_EmptyData",
+      "m_EmptyData__Q25x_std6string"
+    ],
+    [
+      "Delete__Q25x_std6string",
+      "Delete__Q25x_std6stringFv"
+    ],
+    [
+      "Initialize__14CCollisionPart",
+      "Initialize__14CCollisionPartFv"
+    ],
+    [
+      "_vt.14CCollisionPart",
+      "lbl_802B1040"
+    ]
   ]
 }

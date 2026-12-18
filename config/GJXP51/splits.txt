@@ -365,6 +365,7 @@ game/collision_part_info_new.cpp:
 
 game/collision_part_ctor.cpp:
 	.text       start:0x80122640 end:0x801227A4
+	.rodata     start:0x8026E214 end:0x8026E21C
 
 game/collision_part_test.cpp:
 	.text       start:0x801227A4 end:0x80122848

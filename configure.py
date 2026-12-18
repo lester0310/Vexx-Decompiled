@@ -488,7 +488,7 @@ config.libs = [
             Object(Matching, "game/collision_octree.cpp"),
             Object(Matching, "game/collision_octree_part_info.cpp"),
             Object(Matching, "game/collision_part_info_new.cpp"),
-            Object(NonMatching, "game/collision_part_ctor.cpp"),
+            Object(Matching, "game/collision_part_ctor.cpp"),
             Object(Matching, "game/collision_part_test.cpp"),
             Object(NonMatching, "game/collision_subspace.cpp"),
             Object(Matching, "game/cylinder_collision_part.cpp"),
