@@ -111,6 +111,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] setglobalfingertoselectedheartactor | 51.4% | 0/1 fn | 936 B | next: `SetGlobalFingerToSelectedHeartActor` 51.4% (936 B)
 - [ ] fn_8018ca1c | 50.0% | 0/1 fn | 3.0 KB | next: `fn_8018CA1C` 50.0% (3.0 KB) | PS2 name: `CPlayerObject::ActualLeaningSpineBoneCallBack` (low)
 - [ ] fn_8019ef88 | 49.3% | 0/1 fn | 524 B | next: `fn_8019EF88` 49.3% (524 B)
+- [ ] actor_list_init | 48.1% | 0/1 fn | 56 B | next: `__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor` 48.1% (56 B) | blocked: empty-class-byte-copy
 - [ ] fn_8017124c | 47.4% | 0/1 fn | 896 B | next: `fn_8017124C` 47.4% (896 B) | PS2 name: `CPlayerObject::KeepOnPoleWhileSittingOnIt` (medium)
 - [ ] fn_801aac70 | 47.2% | 0/1 fn | 760 B | next: `fn_801AAC70` 47.2% (760 B) | PS2 name: `CSun::Update` (low)
 - [ ] fn_8017e934 | 46.6% | 0/1 fn | 1.1 KB | next: `fn_8017E934` 46.6% (1.1 KB) | PS2 name: `CPlayerObject::ActivateAutoTargetSystem` (low)
@@ -123,10 +124,10 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8018d5ec | 29.7% | 0/1 fn | 6.2 KB | next: `fn_8018D5EC` 29.7% (6.2 KB) | PS2 name: `CPlayerObject::FootTrackingBoneCallBack` (low)
 - [ ] fn_80164168 | 27.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 27.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
 - [ ] platform_gc_video_vram_suite | 26.6% | 12/31 fn | 4.5 KB | next: `fn_8000C14C` 50.7% (844 B)
+- [ ] collision_part_ctor | 25.6% | 1/4 fn | 356 B | next: `fn_80122740` 83.0% (100 B) | PS2 name: `CCollisionPart::~CCollisionPart` (high)
 - [ ] collision_octree_traverse | 23.8% | 0/1 fn | 740 B | next: `fn_8011F39C` 23.8% (740 B) | PS2 name: `CCollisionOctree::FindCollisionFromSphere` (high)
 - [ ] platform_audio_hardware_driver_suite | 22.6% | 8/112 fn | 18.8 KB | next: `fn_8001A260` 70.0% (8 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 304/467 fn | 102.3 KB | next: `fn_800588B4` 99.9% (736 B) | PS2 name: `CLinkEvent::ParseProperty` (high) | blocked: multi-function-recovery
-- [ ] collision_part_ctor | 22.2% | 0/4 fn | 356 B | next: `fn_80122640` 99.5% (8 B)
 - [ ] fn_8017fa6c | 21.1% | 0/1 fn | 768 B | next: `fn_8017FA6C` 21.1% (768 B) | PS2 name: `CPlayerObject::SetCollisionForMode` (medium)
 - [ ] text_console | 20.2% | 0/4 fn | 1.8 KB | next: `TEXT_PrintStringAt__FPCcii` 97.7% (376 B)
 - [ ] fn_801b5d88 | 19.7% | 0/1 fn | 600 B | next: `fn_801B5D88` 19.7% (600 B)
@@ -218,3 +219,4 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] x_strings | 0.3% | 0/22 fn | 2.7 KB | next: `fn_80016D78` 6.1% (156 B)
 - [ ] player_glide_velocity | 0.0% | 0/1 fn | 780 B | next: `CPlayerObject::CalculateGlidingVelocity` 0.0% (780 B)
 - [ ] x_string_ctors | 0.0% | 0/8 fn | 2.9 KB | next: `fn_80015884` 0.0% (180 B) | PS2 name: `x_std::string::x_format` (high)
+- [ ] AudioInstance | 0.0% | 0/35 fn | 31.0 KB | next: `BaseParentInstance__13AudioInstanceFv` 0.0% (20 B)
