@@ -218,7 +218,7 @@ template <class T, class A> void vector<T, A>::reserve(unsigned int n) {
     unsigned int cap = static_cast<unsigned int>(capacity - old_first);
     if (cap >= n) return;
     T* old_last = last;
-    if (n <= 0x1F) n = 0x20;
+    if (n < 128 / sizeof(T)) n = 128 / sizeof(T);
     unsigned int doubled = cap + cap;
     if (n < doubled) n = doubled;
     T* new_first;
