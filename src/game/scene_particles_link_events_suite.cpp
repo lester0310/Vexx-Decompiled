@@ -1554,17 +1554,7 @@ int fn_800588B4(void* object, void* parserObject) {
             if (value > 127) {
                 LogWarning__5CGameFPCce(_g_Game, lbl_8025BAF0, value);
             }
-            int repeatCount;
-            if (value >= 0) {
-                if (value > 1) {
-                    repeatCount = static_cast<unsigned char>(value) - 1;
-                } else {
-                    repeatCount = 0;
-                }
-            } else {
-                repeatCount = -1;
-            }
-            self[0x23] = static_cast<char>(repeatCount);
+            self[0x23] = static_cast<char>(value >= 0 ? (value > 1 ? static_cast<unsigned char>(value) - 1 : 0) : -1);
         } else {
             const SceneParseEntry& loop = (*reinterpret_cast<const SceneParseEntry**>(parser))[0x170 / 8];
             if (loop.read(parser + loop.adjustment, lbl_8025BB28, &value)) {
