@@ -1308,8 +1308,54 @@ void* fn_8003C2FC(void* dst_void, const void* src_void, unsigned int length) { c
 
 extern "C" {
 // 0x8003C3E8 (148 bytes): fn_8003C3E8
-void fn_8003C3E8() {
+// Adapted from newlib libc/string/memset.c.
+void* fn_8003C3E8(void *m, int c, unsigned int n)
+{
+    char *s = (char *)m;
+    int i;
+    unsigned long buffer;
+    unsigned long *aligned_addr;
+
+    if (n >= sizeof(long) && !((long)m & (sizeof(long)-1))) {
+        /* If we get this far, we know that n is large and m is word-aligned. */
+
+        aligned_addr = (unsigned long *)m;
+
+        /* Store C into each char sized location in BUFFER so that
+           we can set large blocks quickly.  */
+        c &= 0xff;
+        if (sizeof(long) == 4) {
+            buffer = (c << 8) | c;
+            buffer |= (buffer << 16);
+        } else {
+            buffer = 0;
+            for (i = 0; i < sizeof(long); i++)
+                buffer = (buffer << 8) | c;
+        }
+
+        while (n >= sizeof(long) * 4) {
+            *aligned_addr++ = buffer;
+            *aligned_addr++ = buffer;
+            *aligned_addr++ = buffer;
+            *aligned_addr++ = buffer;
+            n -= 4 * sizeof(long);
+        }
+
+        while (n >= sizeof(long)) {
+            *aligned_addr++ = buffer;
+            n -= sizeof(long);
+        }
+        /* Pick up the remainder with a bytewise loop.  */
+        s = (char *)aligned_addr;
+    }
+
+    while (n--) {
+        *s++ = (char)c;
+    }
+
+    return m;
 }
+
 }
 
 extern "C" {
@@ -1362,8 +1408,99 @@ void fn_8003CA6C() {
 
 extern "C" {
 // 0x8003CB98 (364 bytes): fn_8003CB98
-void fn_8003CB98() {
+/* newlib 1.8.2 libm/math/s_floor.c */
+
+/* @(#)s_floor.c 5.1 93/09/24 */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+/* A union which permits us to convert between a double and two 32 bit ints.  */
+typedef union {
+    double value;
+    struct {
+        unsigned int msw;
+        unsigned int lsw;
+    } parts;
+} ieee_double_shape_type;
+
+/* Get two 32 bit ints from a double.  */
+#define EXTRACT_WORDS(ix0, ix1, d) \
+    do { \
+        ieee_double_shape_type ew_u; \
+        ew_u.value = (d); \
+        (ix0) = ew_u.parts.msw; \
+        (ix1) = ew_u.parts.lsw; \
+    } while (0)
+/* Set a double from two 32 bit ints.  */
+#define INSERT_WORDS(d, ix0, ix1) \
+    do { \
+        ieee_double_shape_type iw_u; \
+        iw_u.parts.msw = (ix0); \
+        iw_u.parts.lsw = (ix1); \
+        (d) = iw_u.value; \
+    } while (0)
+extern double lbl_80320028 __attribute__((section(".sdata")));
+extern double lbl_80320030 __attribute__((section(".sdata")));
+double fn_8003CB98(double x) {
+    int high, low, exponent;
+    unsigned mask, rounded;
+    EXTRACT_WORDS(high, low, x);
+    exponent = ((high >> 20) & 0x7ff) - 1023;
+    // Adding the large constant raises inexact for fractional inputs.
+    if (exponent < 20) {
+        if (exponent < 0) {
+            if (x + lbl_80320028 > lbl_80320030) {
+                if (high >= 0) {
+                    high = low = 0;
+                } else if (((high & 0x7fffffff) | low) != 0) {
+                    high = 0xbff00000;
+                    low = 0;
+                }
+            }
+        } else {
+            mask = 0x000fffff >> exponent;
+            if (((high & mask) | low) == 0) return x;
+            if (x + lbl_80320028 > lbl_80320030) {
+                if (high < 0) high += 0x00100000 >> exponent;
+                high &= ~mask;
+                low = 0;
+            }
+        }
+    } else if (exponent > 51) {
+        if (exponent == 0x400) return x + x;
+        return x;
+    } else {
+        mask = 0xffffffffu >> (exponent - 20);
+        if ((low & mask) == 0) return x;
+        if (x + lbl_80320028 > lbl_80320030) {
+            if (high < 0) {
+                if (exponent == 20) {
+                    high += 1;
+                } else {
+                    rounded = low + (1u << (52 - exponent));
+                    // Increment the upper word only when the lower word wraps.
+                    int noCarry = rounded >= (unsigned)low;
+                    unsigned keep = -noCarry;
+                    high = (high & keep) | ((high + 1) & ~keep);
+                    low = rounded;
+                }
+            }
+            low &= ~mask;
+        }
+    }
+    INSERT_WORDS(x, high, low);
+    return x;
 }
+#undef INSERT_WORDS
+#undef EXTRACT_WORDS
+
 }
 
 extern "C" {
@@ -1414,18 +1551,25 @@ extern "C" {
 // Permission to use, copy, modify, and distribute this software is freely granted,
 // provided that this notice is preserved.
 union FloatWord { float value; unsigned word; int signedWord; };
-inline unsigned floatBits(float x) {
-    FloatWord f;
-    f.value = x;
-    return f.word;
-}
-inline double widenedFloat(unsigned bits) {
-    FloatWord f;
-    f.word = bits;
-    return f.value;
-}
-double fn_8003D7F8(float x) {
-    return widenedFloat(floatBits(x) & 0x7fffffff);
+#define GET_FLOAT_WORD(i, d) \
+    do { \
+        FloatWord gf_u; \
+        gf_u.value = (d); \
+        (i) = gf_u.word; \
+    } while (0)
+
+/* Set a float from a 32 bit int.  */
+#define SET_FLOAT_WORD(d, i) \
+    do { \
+        FloatWord sf_u; \
+        sf_u.word = (i); \
+        (d) = sf_u.value; \
+    } while (0)
+float fn_8003D7F8(float x) {
+    unsigned int ix;
+    GET_FLOAT_WORD(ix, x);
+    SET_FLOAT_WORD(x, ix & 0x7fffffff);
+    return x;
 }
 }
 
@@ -1478,14 +1622,95 @@ float fn_8003E0A8(float x) {
 
 extern "C" {
 // 0x8003E180 (284 bytes): fn_8003E180
-void fn_8003E180() {
+/* newlib 1.8.2 libm/common/sf_scalbn.c */
+/* sf_scalbn.c -- float version of s_scalbn.c.
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+extern float lbl_80320198 __attribute__((section(".sdata")));
+extern float lbl_8032019C __attribute__((section(".sdata")));
+extern float lbl_803201A0 __attribute__((section(".sdata")));
+extern float lbl_803201A4 __attribute__((section(".sdata")));
+float fn_8003E29C(float, float);
+float fn_8003E180(float x, int n) {
+    int exponent;
+    unsigned bits;
+    GET_FLOAT_WORD(bits, x);
+    exponent = (bits & 0x7f800000) >> 23;
+    if (exponent == 0) {
+        if ((bits & 0x7fffffff) == 0) return x;
+        // Normalize a subnormal input by multiplying by 2^25.
+        x *= lbl_80320198;
+        GET_FLOAT_WORD(bits, x);
+        exponent = int((bits & 0x7f800000) >> 23) - 25;
+        if (n < -50000) return lbl_8032019C * x;
+    }
+    if (exponent == 0xff) return x + x;
+
+    exponent = int(unsigned(exponent) + unsigned(n));
+    if (exponent > 0xfe)
+        return fn_8003E29C(lbl_803201A0, x) * lbl_803201A0;
+    if (exponent > 0) {
+        SET_FLOAT_WORD(x, (bits & 0x807fffff) | (exponent << 23));
+        return x;
+    }
+    if (exponent <= -25) {
+        // A very large positive n can wrap the exponent sum.
+        if (n > 50000)
+            return fn_8003E29C(lbl_803201A0, x) * lbl_803201A0;
+        return fn_8003E29C(lbl_8032019C, x) * lbl_8032019C;
+    }
+
+    exponent += 25;
+    SET_FLOAT_WORD(x, (bits & 0x807fffff) | (exponent << 23));
+    return x * lbl_803201A4;
 }
 }
 
 extern "C" {
 // 0x8003E29C (52 bytes): fn_8003E29C
-void fn_8003E29C() {
+/* newlib 1.8.2 libm/common/sf_copysign.c */
+/* sf_copysign.c -- float version of s_copysign.c.
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+/*
+ * copysignf(float x, float y)
+ * copysignf(x,y) returns a value with the magnitude of x and
+ * with the sign bit of y.
+ */
+
+float fn_8003E29C(float x, float y) {
+    unsigned int ix, iy;
+    GET_FLOAT_WORD(ix, x);
+    GET_FLOAT_WORD(iy, y);
+    SET_FLOAT_WORD(x, (ix & 0x7fffffff) | (iy & 0x80000000));
+    return x;
 }
+#undef GET_FLOAT_WORD
+#undef SET_FLOAT_WORD
 }
 
 extern "C" {

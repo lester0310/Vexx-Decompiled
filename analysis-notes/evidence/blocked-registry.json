@@ -1,10 +1,10 @@
 [
   {
     "unit": "platform_game_main_loop_suite",
-    "matched": 21704,
+    "matched": 22552,
     "total": 80248,
     "class": "multi-function-recovery",
-    "matched_functions": 160,
+    "matched_functions": 164,
     "total_functions": 359,
     "notes": "NonMatching. Binary counts from stock ProDG and verify_unit.py --all. The game routines from QuagMain onward match. Earlier SDK, runtime, math and startup code remains open, along with manual source review."
   },
