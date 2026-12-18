@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] fn_8015cb8c | 100.0% | 1/1 fn | 528 B | ready to promote
 - [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
 - [ ] fn_80179a58 | 97.1% | 0/1 fn | 592 B | next: `fn_80179A58` 97.1% (592 B) | PS2 name: `CPlayerObject::WallJumpFacing` (low)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)

@@ -32,6 +32,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 
 | Symptom in the diff | Mechanism / pass | Verified source lever | Evidence |
 | --- | --- | --- | --- |
+| Cosine interpolation loses position copies | Register allocation and scheduling | Copy both coordinates after the setup calls and initialize alpha before the test. Reuse alpha for both default scales. | [fn_8015cb8c](../units/fn_8015cb8c/index.md) |
 | Index increment and shift swap registers | Scheduling around a call | Scale the original index before incrementing the count, add the base offset after the count store and form the pointer after the draw. | [fn_8015be34](../units/fn_8015be34/index.md) |
 | Initial f1 load precedes the last argument save | Conditional float result | Assign the first call to the default result and return it after the conditional | [Bounce response](../units/fn_80175a7c/index.md) |
 | `verify_unit` FAIL with identical bytes; message shows `reloc=(…, A)/(…, B)` | Not a codegen issue: the relocation targets differ only in name | Vtable `lbl_XXXXXXXX` vs our `_vt.<len><Class>`: rename the retail symbol in `config/GJXP51/symbols.txt` to the real `_vt.` name. `__builtin_new` vs `__nw__FUi` (or other compiler-internal names): add a per-object entry to `tools/sym_fixups.json` (`collision_octree` 14/14) | [collision_octree](../units/collision_octree/index.md) |
@@ -901,3 +902,7 @@ When f1 is loaded before a conditional and a later call has no float argument se
 ## Index increment and shift swap registers
 
 The 32-byte records start at byte 228. With all 21 float constants in retail order, six instructions differed around the first random draw. Scale the original index before incrementing the count, add the base offset after the count store and form the pointer after the draw.
+
+## Cosine interpolation loses position copies
+
+The two coordinates feed a virtual call before the animation adjusts the draw position. The seven floats occupy 0x80275484 through 0x8027549F. The next 40 bytes contain an unrelated string. The split landed in concurrent commit 00886e8 and the promotion corrected the symbol boundary. Copy both coordinates after the setup calls and initialize alpha before the test. Reuse alpha for both default scales.
