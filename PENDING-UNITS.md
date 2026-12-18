@@ -14,8 +14,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
 - [ ] fn_80179a58 | 97.1% | 0/1 fn | 592 B | next: `fn_80179A58` 97.1% (592 B) | PS2 name: `CPlayerObject::WallJumpFacing` (low)
 - [~] bosses_cbasenormalyabu | 97.0% | 0/1 fn | 1012 B | next: `Bosses::CBaseNormalYabu::Update` 97.0% (1012 B)
-- [~] fn_80175a7c | 90.6% | 0/1 fn | 384 B | next: `fn_80175A7C` 90.6% (384 B) | PS2 name: `CPlayerObject::BounceBack` (high)
-- [ ] player_damage_flinch | 89.0% | 0/1 fn | 1.1 KB | next: `fn_80185E04` 89.0% (1.1 KB) | PS2 name: `CPlayerObject::IdentityBoneCallBack` (high)
 - [ ] player_health_drain | 88.0% | 0/1 fn | 1.4 KB | next: `fn_80187280` 88.0% (1.4 KB) | PS2 name: `CPlayerObject::ClimbingLegsBoneCallBack` (low)
 - [ ] fn_8015be34 | 85.8% | 0/1 fn | 724 B | next: `fn_8015BE34` 85.8% (724 B)
 - [ ] fn_801af708 | 82.3% | 0/1 fn | 940 B | next: `fn_801AF708` 82.3% (940 B) | PS2 name: `Bosses::CMummyBall::EnterBounceMode` (medium)

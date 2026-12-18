@@ -1,4 +1,14 @@
+// fn_80185E04 (1092 B), bone callback in the CPlayerObject damage family
+// (PS2 name suggestion: CPlayerObject::IdentityBoneCallBack).
+// Builds two bone matrices through a virtual call, strips their translation,
+// inverts the second with matrix4::InvertSRT (x_files/x_math_m4_inline.hpp,
+// determinant cofactors kept in locals as Vexx's copy does) and stores
+// inv(m2) * m1 at this+3768. The 0.0f/0.0001f/1.0f pool owns
+// .rodata 0x8027C240..0x8027C24C.
+
 typedef float ps_pair __attribute__((mode(PS)));
+
+inline float x_abs(float a) { return (a < 0 ? (float)-a : a); }
 
 struct matrix4 {
     union {
@@ -13,40 +23,47 @@ struct matrix4 {
         ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
     }
 
-    inline void ZeroTranslation() {
+    inline void ClearTranslation() {
         M[3][0] = 0.0f;
         M[3][1] = 0.0f;
         M[3][2] = 0.0f;
     }
 
-    inline void Invert() {
-        matrix4 src = *this;
-        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+    inline bool InvertSRT() {
+        matrix4 Src(*this);
+        float Determinant;
         float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
         float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
-        float det = M[0][2] * c2 + (M[0][0] * c1 - M[0][1] * c0);
-        float absDet = det;
-        if (absDet < 0.0f) absDet = -absDet;
-        if (absDet >= 0.0001f) {
-            float invDet = 1.0f / det;
-            float negInvDet = -invDet;
-            M[0][0] = invDet * c1;
-            M[0][1] = negInvDet * (src.M[0][1] * src.M[2][2] - src.M[0][2] * src.M[2][1]);
-            M[0][2] = invDet * (src.M[0][1] * src.M[1][2] - src.M[0][2] * src.M[1][1]);
-            M[0][3] = 0.0f;
-            M[1][0] = negInvDet * c0;
-            M[1][1] = invDet * (src.M[0][0] * src.M[2][2] - src.M[0][2] * src.M[2][0]);
-            M[1][2] = negInvDet * (src.M[0][0] * src.M[1][2] - src.M[0][2] * src.M[1][0]);
-            M[1][3] = 0.0f;
-            M[2][0] = invDet * c2;
-            M[2][1] = negInvDet * (src.M[0][0] * src.M[2][1] - src.M[0][1] * src.M[2][0]);
-            M[2][2] = invDet * (src.M[0][0] * src.M[1][1] - src.M[0][1] * src.M[1][0]);
-            M[2][3] = 0.0f;
-            M[3][0] = -(src.M[3][0] * M[0][0] + src.M[3][1] * M[1][0] + src.M[3][2] * M[2][0]);
-            M[3][1] = -(src.M[3][0] * M[0][1] + src.M[3][1] * M[1][1] + src.M[3][2] * M[2][1]);
-            M[3][2] = -(src.M[3][0] * M[0][2] + src.M[3][1] * M[1][2] + src.M[3][2] * M[2][2]);
-            M[3][3] = 1.0f;
-        }
+
+        Determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+
+        if (x_abs(Determinant) < 0.0001f)
+            return false;
+
+        Determinant = 1.0f / Determinant;
+
+        M[0][0] =  Determinant * c1;
+        M[0][1] = -Determinant * (Src.M[0][1] * Src.M[2][2] - Src.M[0][2] * Src.M[2][1]);
+        M[0][2] =  Determinant * (Src.M[0][1] * Src.M[1][2] - Src.M[0][2] * Src.M[1][1]);
+        M[0][3] = 0.0f;
+
+        M[1][0] = -Determinant * c0;
+        M[1][1] =  Determinant * (Src.M[0][0] * Src.M[2][2] - Src.M[0][2] * Src.M[2][0]);
+        M[1][2] = -Determinant * (Src.M[0][0] * Src.M[1][2] - Src.M[0][2] * Src.M[1][0]);
+        M[1][3] = 0.0f;
+
+        M[2][0] =  Determinant * c2;
+        M[2][1] = -Determinant * (Src.M[0][0] * Src.M[2][1] - Src.M[0][1] * Src.M[2][0]);
+        M[2][2] =  Determinant * (Src.M[0][0] * Src.M[1][1] - Src.M[0][1] * Src.M[1][0]);
+        M[2][3] = 0.0f;
+
+        M[3][0] = -(Src.M[3][0] * M[0][0] + Src.M[3][1] * M[1][0] + Src.M[3][2] * M[2][0]);
+        M[3][1] = -(Src.M[3][0] * M[0][1] + Src.M[3][1] * M[1][1] + Src.M[3][2] * M[2][1]);
+        M[3][2] = -(Src.M[3][0] * M[0][2] + Src.M[3][1] * M[1][2] + Src.M[3][2] * M[2][2]);
+        M[3][3] = 1.0f;
+
+        return true;
     }
 };
 
@@ -69,8 +86,7 @@ struct VSlot {
     void (*fn)(void*, int, matrix4*);
 };
 
-// Near match: 90/273, exact 1092/1092 bytes
-extern "C" void fn_80185E04(void* a, void* b, void* c, int mode, char* d) {
+extern "C" matrix4* fn_80185E04(void* a, void* b, void* c, int mode, char* d) {
     matrix4 m1;
     matrix4 m2;
     char* p = *(char**)(d + 144);
@@ -79,9 +95,9 @@ extern "C" void fn_80185E04(void* a, void* b, void* c, int mode, char* d) {
     char* p2 = *(char**)(d + 144);
     VSlot* s2 = (VSlot*)(*(char**)(p2 + 52) + 56);
     s2->fn(p2 + s2->delta, 4, &m2);
-    m1.ZeroTranslation();
-    m2.ZeroTranslation();
-    m2.Invert();
+    m1.ClearTranslation();
+    m2.ClearTranslation();
+    m2.InvertSRT();
     m1 = MulAffinePS(m2, m1);
-    *(matrix4*)(d + 3768) = m1;
+    return &(*(matrix4*)(d + 3768) = m1);
 }

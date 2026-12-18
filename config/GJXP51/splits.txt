@@ -1799,6 +1799,7 @@ game/player_interact_switch.cpp:
 
 game/player_damage_flinch.cpp:
 	.text       start:0x80185E04 end:0x80186248
+	.rodata     start:0x8027C240 end:0x8027C24C
 
 game/player_damage_burn.cpp:
 	.text       start:0x80186248 end:0x801864FC
