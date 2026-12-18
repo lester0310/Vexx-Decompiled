@@ -1,0 +1,3 @@
+# `fn_8019CBC8` passenger disembark handling
+
+Retail listing `build/GJXP51/asm/auto_01_801975E8_text.s`, `0x8019CBC8`–`0x8019CC7C`, loads state from `actor->level (+0x58)->+0x3AC` and checks `fn_8019E9F4(state)`. If true, it calls `HandlePassengerDisembarks(actor, passenger)` only when actor field `+0x278` is zero, then returns. If false, it returns early when actor field `+0x26C` is non-null; otherwise it calls the disembark handler. Finally, if passenger is non-null, passenger flags at `+0x34` contain `0x8`, and actor `+0x278` is nonzero, it calls `fn_8019ED04(state, passenger, 1)`. Implemented these branches. Unit remains `NonMatching`; no compile or byte comparison was run.

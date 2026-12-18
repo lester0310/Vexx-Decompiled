@@ -20,7 +20,7 @@
  *      0x8011B2B8 (GetLeftOverMovement__10CCollisionCFR7vector3)
  *      0x8011B2F0 (UnitTangent__10CCollisionCFv)
  *      0x8011B344 (FaceNormal__10CCollisionCFv)
- *  - Vexx PS2 ELF .symtab (analysis-notes/vexx_ps2_funcs.tsv: 0x00263a20 - 0x00264460)
+ *  - Vexx PS2 ELF .symtab (analysis-notes/runs/root-data/vexx_ps2_funcs.tsv: 0x00263a20 - 0x00264460)
  *  - Quagmire / RedStar default.map (GameEngine:Collision.obj)
  *  - Turok 4 debug binary assert strings (Shared/World/Collision/CollisionResponse.h)
  */

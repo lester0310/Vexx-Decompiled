@@ -1,0 +1,3 @@
+# `fn_8019EBA4` flag and state predicate
+
+Retail listing `build/GJXP51/asm/auto_01_801975E8_text.s`, `0x8019EBA4`–`0x8019EBFC`, shows a three-argument predicate: it reads flags at argument 3 offset `0x34` and returns false unless bit `0x8` is set. It then reads a state pointer from argument 2 offset `0x200`; null returns true. Otherwise it returns true when the float at state offset `+4` is greater than `lbl_8027D934`, including unordered comparison, matching the retail `fcmpu`/`cror` sequence. Argument 1 is unused. Source uses raw offsets because these parameter structures are not established here. Unit remains `NonMatching`; no build or byte comparison was performed.

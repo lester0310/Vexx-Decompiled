@@ -84,3 +84,6 @@ analysis-notes/evidence/argon-largest-units/
 !analysis-notes/evidence/*.s
 !analysis-notes/evidence/*/*.s
 !tools/decomp-permuter/prelude.inc
+
+.DS_Store
+analysis-notes/runs/

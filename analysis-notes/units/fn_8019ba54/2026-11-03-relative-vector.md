@@ -1,0 +1,3 @@
+# `fn_8019BA54` relative vector construction
+
+The retail listing for `fn_8019BA54` (`0x8019BA54`–`0x8019BB00`) reads a reference object from receiver offset `0x268`, subtracts its X/Z floats at `+0x48/+0x50` from input vector X/Z, sets output Y from `lbl_8027D588`, and stores the resulting vector at receiver offset `0x288`. It computes squared length; when that value is not below `lbl_8027D58C` (including unordered), it scales all three components by `x_1oversqrt(lengthSquared)`. Source uses the existing `vector3` and math helper. Unit remains `NonMatching`; no compile or byte comparison was run.

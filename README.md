@@ -33,12 +33,12 @@ The goal of this project is to recover pure, clean, readable ISO C++98 source co
 ### 2. Four-Gate Verification
 A unit is promoted to `Object(Matching, ...)` only after passing four rigorous automated verification gates:
 1. `python3 tools/verify_unit.py <unit> --all` &rarr; Relocation-aware exact instruction match (`N/N`).
-2. `ninja build/GJXP51/main.dol && sha1sum -c config/GJXP51/build.sha1` &rarr; Validates bit-perfect whole-binary DOL build (`8b48e23a...`).
+2. `ninja build/GJXP51/main.dol && shasum -a 1 -c config/GJXP51/build.sha1` &rarr; Validates bit-perfect whole-binary DOL build (`8b48e23a...`).
 3. `python3 tools/asmcheck.py <unit>` &rarr; Confirms zero machine instructions contributed by inline assembly.
 4. `ninja build/GJXP51/report.json && python3 tools/generate_dashboard.py` &rarr; Regression-checked and logged in progress metrics.
 
 ### 3. AI-Assisted Engineering
-This project leverages local LLM agents and heuristic compiler-probers (integrated under `tools/agent/` and `tools/probe_shapes.py`) to systematically analyze scheduling quirks, Haifa store LIFO rotations, and register allocator priority heuristics in GCC 2.95.3.
+This project uses heuristic compiler-probers (`tools/probe_shapes.py`, `tools/agent/`) to systematically analyze scheduling quirks, Haifa store LIFO rotations, and register allocator priority heuristics in GCC 2.95.3.
 
 ---
 
@@ -92,7 +92,7 @@ Native PowerShell/CMD tooling is recommended:
 
 5. **Verify bit-perfect matching:**
    ```bash
-   sha1sum -c config/GJXP51/build.sha1
+   shasum -a 1 -c config/GJXP51/build.sha1
    # Expected output:
    # build/GJXP51/main.dol: OK
    ```

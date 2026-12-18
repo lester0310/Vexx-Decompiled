@@ -25,7 +25,7 @@
  *      0x80121E18 (CollisionOctree::SetNonCollidingFaceFlags)
  *      0x80121E24 (CollisionOctree::NonCollidingFaceFlags)
  *      0x80122DA0 (COctreeCollisionPart - reads m_Bounds at +0x28 and +0x34)
- *  - Vexx PS2 ELF .symtab (analysis-notes/vexx_ps2_funcs.tsv: 0x00266ee0 - 0x0026c4d0)
+ *  - Vexx PS2 ELF .symtab (analysis-notes/runs/root-data/vexx_ps2_funcs.tsv: 0x00266ee0 - 0x0026c4d0)
  *  - Quagmire / RedStar default.map (GameEngine:CollisionOctree.obj)
  *  - MTF Final Documentation v3 (AI-RE/MTF_FINAL_DOCUMENTATION_v3.md: Vect, Boun, SBou, Face, OcNo, FaLi)
  *  - Turok 4 debug binary assert strings (Shared/World/Collision/CollisionOctree.cpp)

@@ -1,0 +1,3 @@
+# `fn_8019CD28` vertical threshold callback
+
+Retail instructions for `fn_8019CD28` (`0x8019CD28`–`0x8019CD9C`) test bit `0x8` in argument 2’s flags at `+0x34`. If set, the routine compares the Y difference (`actor +0x4C` minus `other +0x4C`) against `lbl_8027D6B0`, conditionally negates it, and if the resulting value is below `lbl_8027D6B4`, clears bit `0x8` in the receiver flags at `+0x21C`. It always calls `fn_800C0D70(actor, other, argument)`. Implemented this path and retained the unordered-float branch behavior of the retail comparisons. Unit remains `NonMatching`; no build or byte comparison was run.

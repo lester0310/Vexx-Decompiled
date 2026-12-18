@@ -1,0 +1,3 @@
+# `fn_8019EC00` conditional callback
+
+The retail listing at `build/GJXP51/asm/auto_01_801975E8_text.s`, `0x8019EC00`–`0x8019EC50`, maps argument 2 (r4) to the receiver and argument 6 (r6) to a preserved callback argument. It checks the receiver pointer at offset `0x288`; when non-null, it calls `fn_80198314(receiver)` and passes that return value plus argument 6 to `fn_801F07E0`. The helper listing confirms `fn_80198314` returns either null or the pointer at receiver offset `0x288`. The stub is replaced with that conditional forwarding flow. The unit remains `NonMatching`; no build/byte comparison was run.

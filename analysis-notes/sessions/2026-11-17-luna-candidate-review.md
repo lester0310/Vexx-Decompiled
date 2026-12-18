@@ -1,0 +1,13 @@
+# Luna low-completion candidate review — 2026-11-17
+
+Reviewed all compiled candidates from `2026-11-17_154355` and recompiled each original source using the canonical compiler. No candidate is a confirmed exact match, and none was copied into game source. Per-function size proximity is not an instruction match or proof of semantics.
+
+| Unit | Baseline and candidate evidence | Review |
+|---|---|---|
+| `collision_subspace` | `SetActors` baseline 52/60 bytes; candidate 1 68/60, candidate 2 52/60. `fn_80122884` stayed 8/344. | Candidate 1 restores `m_Actors` after a helper that receives its address, which can discard the helper's change; unsafe without evidence. Candidate 2's self-assignment did not change size. |
+| `engine_safe_ptr_bridge` | `fn_80251BB4` moved from 4/136 to 64/136 bytes; three siblings remained 4-byte stubs. | Candidate dereferences a null pointer and reads an uninitialized value. This is not usable progress despite the size increase. Attempt 2 did not compile a distinct candidate. |
+| `collision_part_test` | `fn_801227C0` moved 8/76 to 32/76 bytes; `fn_8012280C` moved 8/60 to 32/60; `Initialize` remained 5/7. | Calls to the named methods are possible research leads, but semantics, virtual dispatch and retail instructions are not established. Both candidates produce those same sizes. |
+| `collision_part_ctor` | Candidate 1 moves `CPartInfo` 56/92 to 88/92 and main constructor 76/156 to 108/156; the other two functions retain their previous results. Candidate 2 does not improve these sizes. | Added zero initialization may be a lead, but matching sizes and source semantics are unverified. Candidate 2 inserts an explicit `m_Vtable` into an already polymorphic C++ class; its layout comments are not evidence of actual ABI offsets. |
+| `cylinder_collision_part` | `fn_80122A98` moved 8/144 to 112/144 bytes, while `fn_80122B28` moved 8/84 to 36/84; one unrelated function remains OK 2/2 and seven fail sizes. | The model invented a calculation and a constant false return; notably `lower < 0` and `lower > 0` require exact zero for acceptance. Do not adopt without retail-derived behavior. |
+
+The reported aggregate `2/2` for `cylinder_collision_part` describes only the one function with a ratio; it does not mean the unit matches. Similarly, `1/2` and `5/7` omit size-failing functions. See [the complete original run report](../agent-runs/2026-11-17_154355.md) for candidate source diffs, per-function verifier messages and side-by-side assembly. Raw size comparisons can improve through incorrect instructions; no function-level score can be assigned when the verifier reports only a size mismatch.

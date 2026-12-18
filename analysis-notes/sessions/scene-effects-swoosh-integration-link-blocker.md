@@ -1,0 +1,11 @@
+# CSounds integration: linker crash
+
+Phase 1: `0x802620B0` was owned by generated `auto_03_80258B48_rodata.o`; the 8 retail bytes and candidate bytes both equal `4330000080000000`. All 499 currently configured retail objects existed and were scanned for exact `lbl_802620B0` relocations: only `scene_effects_swoosh_runtime_suite.o` referenced it. `auto_01_80052C50_text.o` is absent from configure.py, splits.txt and build.ninja, and is a stale artifact. Existing `fn_801a5484` owns an 8-byte bias range and is configured Matching. `tools/symfix.py` applies per-basename mappings from `tools/sym_fixups.json`.
+
+The proposed source/split built, including the remaining suite. Strict `verify_unit.py game/sounds_tail --all` passed 55/55, including distance 110/110; the retail and candidate rodata sections matched exactly. `asmcheck.py` passed with zero asm instructions.
+
+Full link with sounds_tail Matching failed: `ngcld.exe` under wibo exited with `Segmentation fault`. Retry `ninja -j1` reproduced it. Setting sounds_tail NonMatching with the proposed split still produced the same linker failure, so the failure is not isolated to compiled sound instructions. This suggests investigation of split/layout or the linker, but does not establish its cause. No successful DOL hash exists for the proposed split. The original split and original suite source were restored; the full fallback build then passed `build/GJXP51/main.dol: OK`. The prepared standalone source is retained as `analysis-notes/sessions/work/scene-effects-swoosh-batch1/sounds_tail-integration.cpp`; its 55/55 verification was performed before restoring the split. No promotion, dashboard refresh, or commit was made.
+
+## Retry after terminating stale assembler
+
+A detached `fn_801b06c4.cpp` wibo/NgcAs process chain had been idle for over two hours. It was terminated and the proposed Matching split rebuilt at `ninja -j2`; all compilation completed, but `ngcld.exe` again exited with `Segmentation fault`. The old process was therefore not the cause of this repeatable linker failure. The previous configuration and files were restored from pre-retry backups; a fresh full fallback link and SHA-1 check passed `build/GJXP51/main.dol: OK`.

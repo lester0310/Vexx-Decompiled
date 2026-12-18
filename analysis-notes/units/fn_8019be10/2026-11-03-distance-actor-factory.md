@@ -1,0 +1,3 @@
+# `fn_8019BE10` distance actor factory
+
+Retail listing at `build/GJXP51/asm/auto_01_801975E8_text.s`, `0x8019BE10`–`0x8019BEB4`, allocates a `0x2F0` actor and initializes it through `fn_8019AF9C`. It stores the parent at `+0x268`, links argument 2 at `+0x2A4`, registers and spawns the child in the parent’s level with null owner, removes public setting `4`, and sets the child position from parent `+0x48`. Finally it stores `(parent.x-target.x)^2 + (parent.z-target.z)^2` at child `+0x2EC` and returns the child. Added source and registered it as `NonMatching`; no build or byte comparison was run.

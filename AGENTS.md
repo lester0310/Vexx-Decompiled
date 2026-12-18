@@ -6,15 +6,60 @@ Phase 2 decompilation of Vexx (GJXP51 / EU): recover functions as pure
 ISO C++98 source and promote a unit to `Object(Matching, ...)` only after
 relocation-aware byte verification.
 
+## Layout and paths
+
+A *unit* is the path under `src/` without `.cpp`, e.g. `game/fn_801ae710`.
+
+| What | Path |
+|---|---|
+| Game source (edit here) | `src/game/<name>.cpp` |
+| Headers | `src/` (and `build/GJXP51/include/`, generated) |
+| Retail (target) object | `build/GJXP51/obj/game/<name>.o` |
+| Our compiled object | `build/GJXP51/src/game/<name>.o` |
+| Retail disassembly | `build/GJXP51/asm/` |
+| Promotion set (`Object(Matching, ...)`) | `configure.py` |
+| Splits / symbols | `config/GJXP51/splits.txt`, `config/GJXP51/symbols.txt` |
+| Work queue | `PENDING-UNITS.md` (regenerate: `python3 tools/gen_pending_units.py`) |
+| PowerPC binutils | `build/binutils/powerpc-eabi-*` |
+| ProDG toolchain | `build/compilers/ProDG/3.9.3/` |
+
+Rebuild one object with `ninja build/GJXP51/src/game/<name>.o`; print its
+exact compile line with `ninja -t commands build/GJXP51/src/game/<name>.o | tail -1`.
+
+## Evidence: where to store and read it
+
+Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
+
+- **Writing:** a unit's history goes in `analysis-notes/units/<unit>/index.md`
+  (copy `units/_template.md` if missing; folder name is the lowercase symbol).
+  Append one dated bullet under `## Attempts` with the measured score. Other
+  per-unit notes go in the same folder as `YYYY-MM-DD-<topic>.md`. Cross-unit findings go in
+  `analysis-notes/sessions/YYYY-MM-DD-<topic>.md`. Reusable compiler levers go
+  in `analysis-notes/evidence/compiler-lever-playbook.md`.
+- **Do not** add new files to `analysis-notes/evidence/` (it holds only the
+  playbook and blocked registry now) or create a dated top-level note per run.
+- **Reading:** before a unit, read `units/<unit>/index.md`, then
+  `grep -ril <symbol> analysis-notes/`. Read matching lines, not whole legacy files.
+- **Machine output** (dumps, bundles, run logs) goes in `analysis-notes/runs/`,
+  which is git-ignored.
+
+## Reference projects
+
+Other decomp projects are in `tools/ref/` (git-ignored; re-clone on a new
+machine). Index with paths and what each is good for: [`docs/reference-projects.md`](docs/reference-projects.md).
+Check them before guessing at SDK struct layouts, compiler flags or matching
+conventions. `tools/ref/sims2_decomp/CLAUDE.md` defines what counts as "matched";
+apply the same bar here.
+
 ## Invariants
 
 - New or edited game source is pure C++98: **no inline asm, no register pins
   (`register ... asm("rN")`), no empty asm constraints.**
-- Compile with the stock SN ProDG 3.9.3 toolchain via `tools/ngccc.py`
-  (`-O2 -G0 -lang=c++`). Do not change the build flags to force a match.
+- Compile with the stock SN ProDG 3.9.3 toolchain (`ngccc.exe` through
+  `tools/wibo`, as `ninja` does; `-O2 -G0 -lang=c++`). Do not change the build flags to force a match.
 - A unit is matched only when all gates pass:
   - `python3 tools/verify_unit.py <unit> --all` → `OK <SYMBOL> N/N`
-  - `ninja build/GJXP51/main.dol && sha1sum -c config/GJXP51/build.sha1`
+  - `ninja build/GJXP51/main.dol && shasum -a 1 -c config/GJXP51/build.sha1`
     → `8b48e23a123a4a5509f5ee924bda11bfc780b76e`
   - `python3 tools/asmcheck.py <unit>` → 0 asm instructions
   - `ninja build/GJXP51/report.json && python3 tools/generate_dashboard.py`
@@ -24,7 +69,7 @@ relocation-aware byte verification.
   They hold the shared promotion set and split definitions; a whole-file revert
   silently demotes every uncommitted `Object(Matching, ...)` unit. Undo only the
   intended hunks, and **commit a verified promotion immediately** — see
-  [`analysis-notes/evidence/matching-regression-configure-checkout-2026-11-20.md`](analysis-notes/evidence/matching-regression-configure-checkout-2026-11-20.md).
+  [`analysis-notes/sessions/2026-11-20-matching-regression-configure-checkout.md`](analysis-notes/sessions/2026-11-20-matching-regression-configure-checkout.md).
 
 ## Stuck on a near-match? Read these first
 
@@ -32,20 +77,37 @@ relocation-aware byte verification.
    — symptom → verified source-lever index (diamond collapse, prologue `mr`
    order, frame padding, `cror` guards, FPR allocation, `.rodata` ownership),
    with minimal templates and pass-order references. **Start here.**
-2. [`analysis-notes/evidence/fn_80196f8c-match-2026-11-13.md`](analysis-notes/evidence/fn_80196f8c-match-2026-11-13.md)
+2. [`analysis-notes/units/fn_80196f8c/2026-11-13-match.md`](analysis-notes/units/fn_80196f8c/2026-11-13-match.md)
    — the three high-value levers in full: shared function-scope `tmp`,
    separate `container3` + `return v3`, two-argument helper call.
-3. [`analysis-notes/evidence/fn_801a7a48-rescue-2026-11-13.md`](analysis-notes/evidence/fn_801a7a48-rescue-2026-11-13.md)
+3. [`analysis-notes/units/fn_801a7a48/2026-11-13-rescue.md`](analysis-notes/units/fn_801a7a48/2026-11-13-rescue.md)
    — rescue-brief format for an open unit (FPR `f30`/`f31` allocation), with
    the allocator priority math and ranked experiments.
-4. [`analysis-notes/evidence/blocked-registry.md`](analysis-notes/evidence/blocked-registry.md)
+4. [`analysis-notes/sessions/blocked-registry.md`](analysis-notes/sessions/blocked-registry.md)
    — live list of blocked units, classes, and current counts.
-5. [`analysis-notes/evidence/near-match-triage-2026-11-12.md`](analysis-notes/evidence/near-match-triage-2026-11-12.md)
+5. [`analysis-notes/sessions/2026-11-12-near-match-triage.md`](analysis-notes/sessions/2026-11-12-near-match-triage.md)
    — bool-idiom/`cror` class, store scheduling, and the permuter C-mode
    recipe.
 6. [`docs/sn_gcc_matching_guide.md`](docs/sn_gcc_matching_guide.md) —
    historical matching guide. Its asm/register-pin examples are for research
    only and must not be copied into game source.
+
+## Host: macOS (Apple Silicon)
+
+- Use `python3` and `ninja` from Homebrew (`/opt/homebrew/bin`).
+- The Windows ProDG executables run through the tracked wrapper `tools/wibo`,
+  which execs the downloaded `build/tools/wibo` (x86_64, via Rosetta 2) and
+  applies `tools/sym_fixups.json`. Never call `build/tools/wibo` directly and
+  never use `wine`. The native cc1plus front end is disabled on this host
+  (`build/compilers/ProDG/3.9.3-v1.79-off`), so every compile goes through wibo.
+- Use `build/binutils/powerpc-eabi-objdump -dr -M broadway` (universal binary),
+  not the system `objdump`.
+- SHA-1 check: `shasum -a 1 -c config/GJXP51/build.sha1` (works everywhere;
+  `sha1sum` also exists on recent macOS).
+- BSD userland: `sed -i ''` (not `sed -i`), no `grep -P`, no `readlink -f`,
+  no `timeout` (use `gtimeout` from coreutils if installed).
+- Scratch files go in a temp dir (`$TMPDIR` or `mktemp -d`), never in the repo
+  root.
 
 ## Diagnostic commands & triage tools
 
@@ -59,16 +121,19 @@ python3 tools/objdiff_uni.py <unit>
 # 2. Relocation-normalized side-by-side diff (survives branch/label/offset drift)
 python3 tools/objdiff_side.py build/GJXP51/obj/game/<unit>.o <candidate>.o
 
-# 3. Parallel candidate shape prober (writes to /tmp/opencode/cands/, scores via verify_unit)
+# 3. Parallel candidate shape prober (scores via verify_unit)
 python3 tools/probe_shapes.py <unit> <candidate.cpp>
 
-# 4. RTL / allocator dumps (global, local, flow, sched1, combine, raw)
-/tmp/opencode/dumpcc.sh <candidate.cpp> -dg -dl -df -dS -dc -dr
+# 4. Disassemble one symbol from the retail object
+build/binutils/powerpc-eabi-objdump -dr -M broadway --disassemble=<SYMBOL> build/GJXP51/obj/game/<name>.o
+
 # 5. Export comprehensive stub bundles (symbols, rodata floats, disassembly, diffs)
 python3 tools/dump_stub_bundle.py <output_bundle.md> <unit1> [unit2 ...]
 ```
 
-Useful dump reads: `x.i.greg` (`;; N regs to allocate`, dispositions,
+RTL / allocator dumps: take the compile line from `ninja -t commands` and add
+`-dg -dl -df -dS -dc -dr` (global, local, flow, sched1, combine, raw). Useful
+dump reads: `x.i.greg` (`;; N regs to allocate`, dispositions,
 conflicts), `x.i.lreg` (`Register N used R times across L insns` =
 `REG_N_REFS`/`REG_LIVE_LENGTH`, plus RTL birth/death), `x.i.flow` (pre-combine
 RTL), `x.i.sched` (prologue/store-order swaps).
@@ -79,7 +144,8 @@ Document it, don't just patch the unit:
 
 1. Add a symptom row and a short mechanism section to
    `analysis-notes/evidence/compiler-lever-playbook.md`.
-2. Write a dated evidence note in `analysis-notes/evidence/`.
-3. Update `blocked-registry.md` / `blocked-registry.json`.
+2. Add a dated attempt bullet to the unit's `analysis-notes/units/<unit>/index.md`
+   (and a `sessions/` note if the finding spans units).
+3. Update `analysis-notes/blocked-registry.json`.
 4. Keep changes incremental and commit with the verification result in the
    message.
