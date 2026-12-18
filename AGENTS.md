@@ -67,6 +67,11 @@ apply the same bar here.
 
 - New or edited game source is pure C++98: **no inline asm, no register pins
   (`register ... asm("rN")`), no empty asm constraints.**
+  - Legacy exceptions, kept by decision on 2026-12-18: nine matched units keep their
+    asm pins and constraints (listed in `LEGACY_PIN_EXCEPTIONS` in
+    `tools/lint_fakes.py`, each with an "Exception" section in its
+    `analysis-notes/units/<unit>/index.md`). Editing one of them means removing its
+    pins first. Any other unit with a pin is a violation.
 - Compile with the stock SN ProDG 3.9.3 toolchain (`ngccc.exe` through
   `tools/wibo`, as `ninja` does; `-O2 -G0 -lang=c++`). Do not change the build flags to force a match.
 - A unit is matched only when all gates pass:
