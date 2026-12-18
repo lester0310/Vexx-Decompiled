@@ -1,13 +1,6 @@
 extern "C" {
 extern void** _g_Game;
 extern const char lbl_80275480[];
-extern const float lbl_80275484; // pi
-extern const float lbl_80275488; // 1.0f
-extern const float lbl_8027548C; // 0.5f
-extern const float lbl_80275490; // 0.0f
-extern const float lbl_80275494; // 0.04f
-extern const float lbl_80275498; // 0.01f
-extern const float lbl_8027549C; // 2.0f
 
 float x_cos__Ff(float angle);
 void fn_80130224(void* self, float arg);
@@ -15,9 +8,9 @@ int x_sprintf__FPcPCce(char* dst, const char* fmt, ...);
 void fn_8015C890(void* self, const char* str, void* game, float sx, float sy, float x, float y, float alpha);
 
 static inline float CosLerp(float a, float b, float t) {
-    float c = x_cos__Ff(t * lbl_80275484);
-    float f = (lbl_80275488 - c) * lbl_8027548C;
-    return a + (b - a) * f;
+    float c = x_cos__Ff(t * 3.14159265f);
+    float f = (1.0f - c) * 0.5f;
+    return f * (b - a) + a;
 }
 
 void fn_8015CB8C(char* self) {
@@ -31,26 +24,28 @@ void fn_8015CB8C(char* self) {
     char* vt = *(char**)(self + 0x4C);
     ((VFn2)*(void**)(vt + 0x2C))(self + *(short*)(vt + 0x28), x, y);
 
-    fn_80130224(self, lbl_80275488);
+    fn_80130224(self, 1.0f);
 
+    float alpha = 1.0f;
+    float px = x, py = y;
     float t2 = *(float*)(self + 0x7C);
-    float scaleX, scaleY, alpha;
-    if (t2 < lbl_80275488) {
-        x += CosLerp(lbl_80275494, lbl_80275498, t2);
-        y += CosLerp(lbl_80275494, lbl_80275490, *(float*)(self + 0x7C));
-        scaleX = CosLerp(lbl_8027549C, lbl_80275488, *(float*)(self + 0x7C));
-        scaleY = CosLerp(lbl_8027549C, lbl_80275488, *(float*)(self + 0x7C));
+    float scaleX, scaleY;
+    float zero = 0.0f;
+    if (t2 < alpha) {
+        px += CosLerp(0.04f, 0.01f, t2);
+        py += CosLerp(0.04f, zero, *(float*)(self + 0x7C));
+        scaleX = CosLerp(2.0f, 1.0f, *(float*)(self + 0x7C));
+        scaleY = CosLerp(2.0f, 1.0f, *(float*)(self + 0x7C));
         alpha = *(float*)(self + 0x7C);
     } else {
-        y += lbl_80275490;
-        scaleX = lbl_80275488;
-        scaleY = lbl_80275488;
-        alpha = lbl_80275488;
-        x += lbl_80275498;
+        py += zero;
+        scaleX = alpha;
+        scaleY = alpha;
+        px += 0.01f;
     }
 
     char buf[80];
     x_sprintf__FPcPCce(buf, lbl_80275480, *(int*)(self + 0x50));
-    fn_8015C890(self, buf, *_g_Game, scaleX, scaleY, x, y, alpha);
+    fn_8015C890(self, buf, *_g_Game, scaleX, scaleY, px, py, alpha);
 }
 }
