@@ -374,7 +374,31 @@ void fn_80032094() {
 
 extern "C" {
 // 0x800320F0 (12 bytes): fn_800320F0
-void fn_800320F0() {
+struct SchedulerContext {
+    unsigned gpr[32], cr, lr, ctr, xer;
+    double fpr[32];
+    unsigned fpscrPad, fpscr, srr0, srr1;
+    unsigned short mode, state;
+    unsigned gqr[8], pairedPad;
+    double paired[32];
+};
+
+struct SchedulerThread;
+struct SchedulerLowMemory {
+    unsigned systemWords[53];
+    SchedulerContext* currentContext;
+    SchedulerContext* floatingPointOwner;
+    SchedulerThread* firstActive;
+    SchedulerThread* lastActive;
+    SchedulerThread* currentThread;
+};
+
+inline SchedulerLowMemory* schedulerMemory() {
+    return (SchedulerLowMemory*)0x80000000;
+}
+
+SchedulerContext* fn_800320F0() {
+    return schedulerMemory()->currentContext;
 }
 }
 
@@ -398,7 +422,11 @@ void fn_80032254() {
 
 extern "C" {
 // 0x8003225C (36 bytes): fn_8003225C
-void fn_8003225C() {
+void fn_8003225C(SchedulerContext* context) {
+    context->mode = 0;
+    context->state = 0;
+    if (schedulerMemory()->floatingPointOwner == context)
+        schedulerMemory()->floatingPointOwner = 0;
 }
 }
 
@@ -434,7 +462,14 @@ void fn_80032674() {
 
 extern "C" {
 // 0x800327A0 (28 bytes): fn_800327A0
-void fn_800327A0() {
+typedef void (*SystemErrorHandler)(unsigned short, SchedulerContext*, ...);
+extern SystemErrorHandler lbl_80302A10[20];
+
+SystemErrorHandler fn_800327A0(unsigned number, SystemErrorHandler handler) {
+    unsigned short error = number;
+    SystemErrorHandler previous = lbl_80302A10[error];
+    lbl_80302A10[error] = handler;
+    return previous;
 }
 }
 
@@ -470,13 +505,22 @@ void fn_80032A3C() {
 
 extern "C" {
 // 0x80032A60 (28 bytes): fn_80032A60
-void fn_80032A60() {
+typedef void (*SystemInterruptHandler)(short, SchedulerContext*);
+extern SystemInterruptHandler* lbl_80320520 __attribute__((section(".sbss")));
+
+SystemInterruptHandler fn_80032A60(int number, SystemInterruptHandler handler) {
+    short interrupt = number;
+    SystemInterruptHandler previous = lbl_80320520[interrupt];
+    lbl_80320520[interrupt] = handler;
+    return previous;
 }
 }
 
 extern "C" {
 // 0x80032A7C (20 bytes): fn_80032A7C
-void fn_80032A7C() {
+SystemInterruptHandler fn_80032A7C(int number) {
+    short interrupt = number;
+    return lbl_80320520[interrupt];
 }
 }
 
@@ -560,7 +604,42 @@ void fn_80033458() {
 
 extern "C" {
 // 0x80033578 (132 bytes): fn_80033578
-void fn_80033578() {
+struct ResetCallback {
+    int (*callback)(int);
+    unsigned priority;
+    ResetCallback* next;
+    ResetCallback* previous;
+};
+struct ResetQueue {
+    ResetCallback* head;
+    ResetCallback* tail;
+};
+extern ResetQueue lbl_80320538 __attribute__((section(".sbss")));
+
+void fn_80033578(ResetCallback* entry) {
+    ResetCallback* next = lbl_80320538.head;
+    while (next && next->priority <= entry->priority)
+        next = next->next;
+
+    if (!next) {
+        ResetCallback* tail = lbl_80320538.tail;
+        if (!tail)
+            lbl_80320538.head = entry;
+        else
+            tail->next = entry;
+        entry->previous = tail;
+        entry->next = 0;
+        lbl_80320538.tail = entry;
+    } else {
+        entry->next = next;
+        ResetCallback* previous = next->previous;
+        next->previous = entry;
+        entry->previous = previous;
+        if (!previous)
+            lbl_80320538.head = entry;
+        else
+            previous->next = entry;
+    }
 }
 }
 
@@ -584,7 +663,12 @@ void fn_800336B4() {
 
 extern "C" {
 // 0x8003392C (48 bytes): fn_8003392C
-void fn_8003392C() {
+static volatile unsigned* const processorInterface = (volatile unsigned*)0xcc003000;
+
+unsigned fn_8003392C() {
+    if (*(unsigned char*)0x800030e2)
+        return 0x80000000u;
+    return (processorInterface[9] & 0xfffffff8u) >> 3;
 }
 }
 
@@ -717,7 +801,33 @@ void fn_80034838(int* q) {
 
 extern "C" {
 // 0x80034848 (12 bytes): fn_80034848
-void fn_80034848() {
+struct SchedulerQueue {
+    SchedulerThread* head;
+    SchedulerThread* tail;
+};
+struct SchedulerMutex {
+    SchedulerQueue waiters;
+    SchedulerThread* owner;
+    int count;
+    SchedulerMutex* next;
+    SchedulerMutex* previous;
+};
+struct SchedulerThread {
+    SchedulerContext context;
+    unsigned short state, attributes;
+    int suspendCount, priority, basePriority;
+    void* result;
+    SchedulerQueue* queue;
+    SchedulerThread* next;
+    SchedulerThread* previous;
+    SchedulerQueue join;
+    SchedulerMutex* waitingFor;
+    SchedulerMutex* firstOwned;
+    SchedulerMutex* lastOwned;
+};
+
+SchedulerThread* fn_80034848() {
+    return schedulerMemory()->currentThread;
 }
 }
 
@@ -735,19 +845,103 @@ void fn_80034894() {
 
 extern "C" {
 // 0x800348D4 (104 bytes): fn_800348D4
-void fn_800348D4() {
+extern SchedulerQueue lbl_80302AB8[];
+extern unsigned lbl_80320560 __attribute__((section(".sbss")));
+extern int lbl_80320564 __attribute__((section(".sbss")));
+
+inline void unlinkThread(SchedulerThread* thread, SchedulerQueue* queue) {
+    SchedulerThread* next = thread->next;
+    SchedulerThread* previous = thread->previous;
+    if (!next)
+        queue->tail = previous;
+    else
+        next->previous = previous;
+    if (!previous)
+        queue->head = next;
+    else
+        previous->next = next;
+}
+
+void fn_800348D4(SchedulerThread* thread) {
+    SchedulerQueue* queue = thread->queue;
+    unlinkThread(thread, queue);
+    if (!queue->head)
+        lbl_80320560 &= ~(1u << (31 - thread->priority));
+    thread->queue = 0;
 }
 }
 
 extern "C" {
 // 0x8003493C (60 bytes): fn_8003493C
-void fn_8003493C() {
+int fn_8003493C(SchedulerThread* thread) {
+    int priority = thread->basePriority;
+    for (SchedulerMutex* mutex = thread->firstOwned; mutex; mutex = mutex->next) {
+        SchedulerThread* waiter = mutex->waiters.head;
+        if (waiter && waiter->priority < priority)
+            priority = waiter->priority;
+    }
+    return priority;
 }
 }
 
 extern "C" {
 // 0x80034978 (448 bytes): fn_80034978
-void fn_80034978() {
+inline void appendThread(SchedulerThread* thread) {
+    SchedulerThread* tail = thread->queue->tail;
+    if (!tail)
+        thread->queue->head = thread;
+    else
+        tail->next = thread;
+    thread->previous = tail;
+    thread->next = 0;
+    thread->queue->tail = thread;
+}
+
+inline void queueRunnable(SchedulerThread* thread) {
+    thread->queue = &lbl_80302AB8[thread->priority];
+    appendThread(thread);
+    lbl_80320560 |= 1u << (31 - thread->priority);
+    lbl_80320564 = 1;
+}
+
+inline void queueByPriority(SchedulerThread* thread) {
+    SchedulerThread* next = thread->queue->head;
+    while (next && next->priority <= thread->priority)
+        next = next->next;
+    if (!next) {
+        appendThread(thread);
+    } else {
+        thread->next = next;
+        SchedulerThread* previous = next->previous;
+        next->previous = thread;
+        thread->previous = previous;
+        if (!previous)
+            thread->queue->head = thread;
+        else
+            previous->next = thread;
+    }
+}
+
+SchedulerThread* fn_80034978(SchedulerThread* thread, int priority) {
+    switch (thread->state) {
+    case 1: // Ready
+        fn_800348D4(thread);
+        thread->priority = priority;
+        queueRunnable(thread);
+        break;
+    case 4: // Waiting
+        unlinkThread(thread, thread->queue);
+        thread->priority = priority;
+        queueByPriority(thread);
+        if (thread->waitingFor)
+            return thread->waitingFor->owner;
+        break;
+    case 2: // Running
+        lbl_80320564 = 1;
+        thread->priority = priority;
+        break;
+    }
+    return 0;
 }
 }
 
