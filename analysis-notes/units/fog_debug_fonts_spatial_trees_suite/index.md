@@ -2,9 +2,9 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 74/350
+score: 80/350
 updated: 2026-12-19
-levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy]
+levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved]
 ---
 
 # fog_debug_fonts_spatial_trees_suite
@@ -107,6 +107,18 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   (dropping the named negone temp) keeps retail's constant registers
   (0->r0, -1->r9); the earlier volatile form pinned store order but swapped
   the constant registers (1/7). asmcheck 0.
+- 2026-12-19 (batch 2 round 4): cross-unit helper wrappers, 6 functions
+  → 80/350. Initialize__23CCompiledTextFileParserFv: self-return zeroes ten
+  words (ascending stores; ProDG emits retail's 0x24-first order). fn_8012AFD0:
+  volatile-pinned zero stores + unit-local fn_8012AEDC call + return self.
+  fn_80126744 / fn_80127768: two-call wrappers — helper(self, arg) then
+  helper(self+0x10, arg); ProDG keeps the args in callee-saved r29/r30 across
+  the calls (stmw frame), matching retail without pins. fn_801272C8:
+  uninitialized stack slot passed to fn_80248E4C, self returned. fn_8012BAF8:
+  CParticle::RemoveParticleReferences + fn_800A48FC — the unsafe :: name is
+  reached via safe_remove_particle_references and renamed by symfix; the
+  [0x48]->[+0x4440] double dereference matches retail's lwz r9/lwz r3 pair.
+  asmcheck 0.
 
 ## Blockers
 

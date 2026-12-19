@@ -63,6 +63,52 @@ public:
     void SetupBitmap();
 };
 
+// Cross-unit helper stubs called by the wrappers below. They are defined (as
+// blr stubs) in other units; declaring them here with the signatures the call
+// sites need lets the fog unit reference them. Link resolves them across TUs.
+// safe_remove_particle_references is renamed to the retail symbol
+// CParticle::RemoveParticleReferences by tools/symfix.py (the literal :: name
+// is not a valid C identifier).
+extern "C" {
+void safe_remove_particle_references(void*);
+void fn_80247DC0(void*, void*, void*);
+void fn_80247F00(void*, void*);
+void fn_80248F2C(void*, void*);
+void fn_80248E4C(void*, void*);
+void fn_0x802215B8(void*, void*);
+void fn_800A48FC(void*, void*);
+}
+
+// Minimal CParticle view for fn_8012BAF8: RemoveParticleReferences is defined
+// in scene_effects_swoosh_runtime_suite as CParticle::RemoveParticleReferences;
+// the safe_ name is renamed to the retail symbol by tools/symfix.py. The
+// [0x48] field holds a pointer whose [+0x4440] word is the particle array.
+class CParticle {
+public:
+    void* pad00;
+    void* pad04;
+    void* pad08;
+    void* pad0C;
+    void* pad10;
+    void* pad14;
+    void* pad18;
+    void* pad1C;
+    void* pad20;
+    void* pad24;
+    void* pad28;
+    void* pad2C;
+    void* pad30;
+    void* pad34;
+    void* pad38;
+    void* pad3C;
+    void* pad40;
+    void* pad44;
+    void* ptr48;              // 0x48: pointer read by fn_8012BAF8
+    void* array0;             // 0x50
+    char pad54[4368];         // 0x50..0x110F
+    void* particleArray;      // 0x1110 placeholder (accessed via raw offset)
+};
+
 extern "C" {
 // 0x801236B8 (1024 bytes): fn_801236B8 — (int, int) signature for the wrapper
 // call sites below; body still a stub (Tier E).
@@ -457,9 +503,12 @@ void fn_801266F0() {
 }
 
 extern "C" {
-// 0x80126744 (60 bytes): fn_80126744
-void fn_80126744() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126744 (60 bytes): fn_80126744 — two-call wrapper: fn_80247DC0(this,
+// arg2, arg3) then fn_80247F00(this+0x10, arg3). ProDG saves arg3 in r29 and
+// self in r30 across the calls (stmw r29-r31 frame).
+void fn_80126744(void* self, void* arg2, void* arg3) {
+    fn_80247DC0(self, arg2, arg3);
+    fn_80247F00((char*)self + 0x10, arg3);
 }
 }
 
@@ -608,9 +657,12 @@ void fn_80127294() {
 }
 
 extern "C" {
-// 0x801272C8 (52 bytes): fn_801272C8
-void fn_801272C8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801272C8 (52 bytes): fn_801272C8 — call fn_80248E4C(self, &stack slot)
+// with an uninitialized local; ProDG keeps self in r30 and returns it.
+void* fn_801272C8(void* self) {
+    char slot[8];
+    fn_80248E4C(self, slot);
+    return self;
 }
 }
 
@@ -689,9 +741,12 @@ void fn_80127714() {
 }
 
 extern "C" {
-// 0x80127768 (60 bytes): fn_80127768
-void fn_80127768() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80127768 (60 bytes): fn_80127768 — two-call wrapper: fn_0x802215B8(this,
+// arg2) then fn_80248F2C(this+0x10, arg2). Same stmw r29-r31 shape as
+// fn_80126744.
+void fn_80127768(void* self, void* arg2) {
+    fn_0x802215B8(self, arg2);
+    fn_80248F2C((char*)self + 0x10, arg2);
 }
 }
 
@@ -962,15 +1017,22 @@ void Clear__7CEffectFv() {
 
 extern "C" {
 // 0x8012AEDC (244 bytes): fn_8012AEDC
-void fn_8012AEDC() {
+void fn_8012AEDC(void* self) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
 
 extern "C" {
-// 0x8012AFD0 (64 bytes): fn_8012AFD0
-void fn_8012AFD0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012AFD0 (64 bytes): fn_8012AFD0 — zero three fields, call the unit-local
+// helper fn_8012AEDC, return self. ProDG keeps self live across the call in a
+// callee-saved register (stmw/lmw frame); retail store order 0x38, 0x0, 0x34.
+void* fn_8012AFD0(void* self) {
+    volatile int* p = (volatile int*)self;
+    p[14] = 0;
+    p[0] = 0;
+    p[13] = 0;
+    fn_8012AEDC(self);
+    return self;
 }
 }
 
@@ -1050,9 +1112,13 @@ void __ct__11CEmitSimpleFv() {
 }
 
 extern "C" {
-// 0x8012BAF8 (60 bytes): fn_8012BAF8
-void fn_8012BAF8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012BAF8 (60 bytes): fn_8012BAF8 — remove particle references, then call
+// fn_800A48FC with the [0x44] particle-array pointer and self. Mirrors the
+// matched fn_8008DA34 shape in scene_effects_swoosh_runtime_suite.
+void fn_8012BAF8(void* self) {
+    safe_remove_particle_references(self);
+    void* p48 = ((CParticle*)self)->ptr48;
+    fn_800A48FC(*(void**)((char*)p48 + 0x4440), self);
 }
 }
 
@@ -1372,9 +1438,23 @@ void fn_8012E130() {
 }
 
 extern "C" {
-// 0x8012E274 (52 bytes): Initialize__23CCompiledTextFileParserFv
-void Initialize__23CCompiledTextFileParserFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E274 (52 bytes): Initialize__23CCompiledTextFileParserFv — zero ten
+// words. Self-return keeps the destination pseudo live (mr r9,r3 base copy);
+// ascending stores let ProDG's scheduler emit retail's 0x24-first order
+// (initializer-return lever, as fn_8012ECAC).
+void* Initialize__23CCompiledTextFileParserFv(void* self) {
+    int* p = (int*)self;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    return self;
 }
 }
 

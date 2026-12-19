@@ -225,6 +225,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | The simulator says retail's FPR map needs one more sched1 insn inside a range, but there is no matching copy, and the output must not grow | Reload deletes a load into a register that already holds that memory word (`x` allocated to f13, which stored `offset.X`). The load still counts in sched1 and local-alloc | Read the value back through its **own** single-use pointer right after the store: `const float* w = &v.Z; float x = w[-2];`. combine folds the address to a stack offset, and CSE does not forward through pointer-plus-offset, so the load survives until reload. `fn_8018f2d0` 159 → 163/165 | [§2.9](#29-a-load-that-reload-deletes-still-counts-before-reload), [fn_8018f2d0 near-match](../units/fn_8018F2D0/2026-12-17-near-match.md) |
 | Retail order differs by one adjacent pair right after a loop-note barrier, and every register matches | haifa issues the highest `INSN_PRIORITY` first. `insn_cost` clamps any adjusted link cost to **≥ 1**, so anti/output deps from hard-register reuse lengthen chains, and retail's registers fix the result | Dump real priorities with `-dS -dR -fsched-verbose-5` (dash; ProDG ignores `=N`). If retail's first insn has the lower priority, retail had a barrier on it. Check that combine and RTL order allow a note there before sweeping. `fn_8018f2d0` c0 (10) vs M12 load (12) is still open | [§2.9](#29-a-load-that-reload-deletes-still-counts-before-reload), [fn_8018f2d0 near-match](../units/fn_8018F2D0/2026-12-17-near-match.md) |
 | Callee-saved GPR ladder needs exact ref counts, and a value with paired refs (two loads/stores in one block) can only hit odd totals | Allocation priority is `int(floor_log2(n)*n/L*10000)`, and **equal ints go to the lower pseudo number**, so a one-ref tie can be enough. Wrapping a block adds refs to every insn in it. A fused decrement-and-branch loop counter sits on the back-edge jump, so `do { i++; } while (0)` doesn't change it. `LOOP_END` stops CSE1 (`cse.c:8554`), so a wrapper that ends mid-region re-loads constants and folds pointer loads into frame loads. | Count refs per depth with `analysis-notes/runs/sessions-work/fn_8018a40c-2026-12-10/refs_by_depth.py` and solve the ladder with int priorities before editing. Change parity only where a whole block can be wrapped from edge to edge. | [fn_8018a40c near-match](../units/fn_8018A40C/2026-12-10-near-match.md) |
+| A wrapper calls a member function defined in another unit whose retail mangled name contains `::` (not a valid C identifier) | Symbol naming: the relocation target must be the literal retail mangled name; `::`, `,` and `<` cannot be typed in a C identifier | Declare a unit-local C-linkage `extern` stub with the exact retail signature under a safe identifier, call it, then rename with `tools/sym_fixups.json` (safe_remove_particle_references to CParticle::RemoveParticleReferences; fn_8012BAF8 15/15) | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
 
 ---
 
@@ -1000,3 +1001,20 @@ In [fn_80179a58](../units/fn_80179a58/index.md) (144/148 → 148/148, promoted i
 ### Lowering GCSE hash-table size via local scalar caches (`InvertSRT` `tx/ty/tz`)
 
 In [fn_8018d5ec](../units/fn_8018d5ec/2026-12-18-match.md) (1581/1581 link-resolved exact, 6324/6324 B, 60/60 B `.rodata`, 0 asm), every opcode, register, local offset, and `.rodata` float matched retail verbatim, yet all 14 `reload` spill slots (`688..740`) were permuted: ours produced `[328, 496, 512, 520, 536, 552, 3776, 3784, 3792, 232, 3800, 3808, 3816, 3824]` while retail had `[3816, 3824, 328, 496, 512, 520, 536, 552, 3776, 3784, 232, 3792, 3800, 3808]`. In `-dG` (`t.i.gcse`), `PRE/HOIST` assigned pseudo numbers `r2352..r2396` in `expr_hash_table` bucket order (`905` buckets from `sets_in_cse = 1804`, `SET hash table = 453`), and `reload` (`alter_reg`) assigned stack slots `688..740` in ascending pseudo-number order. In retail's slightly smaller table (`set=451, expr=903`), `3816` and `3824` wrap past the end to the front (ahead of `328`) and `3792` moves past `232`. Hoisting `float tx = Src.M[3][0], ty = Src.M[3][1], tz = Src.M[3][2];` before the three translation dot products in `matrix4::InvertSRT()` removes 6 redundant `(set ...)` RTL insns in `t.i.cse` (`1804 -> 1798`, `set=453 -> 451`, `expr=905 -> 903`) with zero change to the emitted instructions, matching all 14/14 spill slots.
+
+## Cross-unit helper wrappers and callee-saved argument preservation, December 19, 2026
+
+Several fog-suite wrappers call helpers that are stubs in other units and have
+no valid C identifier (retail names with `::`, `,` or `<`). The reproducing
+pattern: declare the helper as a unit-local C-linkage `extern` stub with the
+exact retail signature under a safe identifier, call it with the raw self and
+offset arguments, and rename the safe identifier to the literal retail symbol
+via `tools/sym_fixups.json` (`safe_remove_particle_references` to
+`CParticle::RemoveParticleReferences` for `fn_8012BAF8`, 15/15). The wrapper
+body stays a plain call sequence; ProDG keeps the incoming arguments in
+callee-saved `r29`/`r30` across the calls (`stmw r29,16(r1)` frame), so a
+two-call wrapper (`fn_80126744` / `fn_80127768`: helper(self, arg) then
+helper(self+0x10, arg)) matches retail without register pins. A wrapper that
+only forwards an uninitialized stack slot and returns self (`fn_801272C8`, via
+`fn_80248E4C`) reproduces retail's `mr` base copy through the self-return
+lever.
