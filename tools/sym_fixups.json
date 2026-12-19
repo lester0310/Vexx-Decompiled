@@ -7,7 +7,9 @@
     ["Render__Q29Rendering28CBufferedLineSegmentVertexes", "Rendering::CBufferedLineSegmentVertexes::Render"],
     ["safe_actor_instance_values_ctor", "CActorInstanceValues::__ct"],
     ["safe_actor_instance_values_reset", "CActorInstanceValues::ResetValues"],
-    ["safe_material_list_ctor", "CMaterialList::__ct"]
+    ["safe_material_list_ctor", "CMaterialList::__ct"],
+    ["safe_cfonts_ctor", "CFonts::__ct"],
+    ["safe_compiled_text_part_get", "CCompiledTextPart::Get"]
   ],
   "platform_game_main_loop_suite.o": [
     ["MakeDataFileName__C5CGamePCc", "MakeDataFileName__5CGameCFPCc"],

@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 92/350
+score: 103/350
 updated: 2026-12-19
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved]
 ---
@@ -163,6 +163,34 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   r9 (mr r9,r3) and loads from it. Seven formulations (direct deref, ctx
   local, reordered locals, void** param) all reproduce the r11+copy form —
   register-allocation wall, left for re-probe. asmcheck 0.
+- 2026-12-19 (batch 2 round 7): Tier C accessors/ctors, 10 functions →
+  103/350 (Next__17CCompiledTextPartCFv, probed earlier, also verifies 8/8
+  in this build). **New levers:** (1) *loaded compare value doubles as the
+  call argument* — fn_80130548 and CBufferedLineSegmentVertexes::Render load
+  self[0] once into a named local used for both the condition and the callee's
+  first argument, so ProDG emits `lwz r3,0(r31); cmpwi r3,0` and keeps r3 as
+  the argument instead of a scratch r0 (17/17, 19/19). (2) *inverted
+  condition flips the fall-through path* — PrintDumpInfo__FPCc and
+  FirstActorByName matched only after writing `if (x == 0) A else B` instead
+  of `if (x != 0) B else A`, which makes ProDG lay A out as the fall-through
+  and match retail's branch polarity (18/18, 20/20). (3) *result pseudo for
+  li-before-branch / single exit* — fn_8012E2C8/fn_8012E310 and
+  CCompiledTextPart::Get use `int result = 0; ... result = 1; ... return
+  result;` to get retail's `li r8,0` before the compare and the single-exit
+  `mr r3,r8` (CCompiledTextPart::Get 23/23). (4) *argument register mapping
+  via parameter order* — fn_8013011C needs the int params ordered so they land
+  in r4/r5 and the five float params in f1-f5 exactly as retail loads them
+  (16/19, residual float/int load-order schedule). CFonts::__ct and
+  CCompiledTextPart::Get carry retail `::` names via safe-name extern "C"
+  wrappers + sym_fixups renames; the ctor helpers (fn_80247CB0/fn_80247C40,
+  fn_80249198, fn_8024B72C) take an ignored stack-slot allocator ref, so an
+  adjacent `char a;` slot supplies r1+8. Near-misses left stubbed: fn_8013429C
+  16/17 (lbzx operand order r9,r8 vs r8,r9), __ct__7CEffectFv 16/18 and
+  fn_8013058C 14/18 (addi r3/r4 interleave with the stores), fn_8012BD28 15/18
+  (addi hoist), Reset__8x_bitmapFv 76/72 (extra zero pseudo), fn_8012E2C8/E310
+  13/18 (r9/r10/r11 allocation), SetupRenderTargetBitmap 2/19 (store-order +
+  lhz register schedule), fn_8013877C 56/68 (rotated walk-to-tail loop),
+  fn_8013011C 16/19. asmcheck 0.
 
 ## Blockers
 

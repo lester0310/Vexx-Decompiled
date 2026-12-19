@@ -173,9 +173,25 @@ void fn_80123FA0(void* self) {
 }
 
 extern "C" {
-// 0x80123FC0 (76 bytes): fn_80123FC0
-void fn_80123FC0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* lbl_802A64C0[];
+
+// 0x80123FC0 (76 bytes): fn_80123FC0 — type setter: for an index in [0, 7]
+// that differs from the current value (self[2]), store the new index and point
+// self[0] at the matching lbl_802A64C0 table entry; returns 1 on change.
+int fn_80123FC0(void* self) {
+    unsigned int idx = ((unsigned int*)self)[1];
+    int result = 0;
+    if (idx <= 7u) {
+        result = 1;
+        if (idx == ((unsigned int*)self)[2]) {
+            result = 0;
+        }
+        if (result != 0) {
+            ((unsigned int*)self)[2] = idx;
+            ((void**)self)[0] = lbl_802A64C0[idx];
+        }
+    }
+    return result;
 }
 }
 
@@ -243,9 +259,20 @@ void fn_80124484() {
 }
 }
 
-// 0x8012457C (72 bytes): CFonts::__ct
-void CFonts::__ct() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+extern void fn_80247CB0(void*, void*);
+extern void fn_80247C40(void*, void*);
+
+// 0x8012457C (72 bytes): CFonts::__ct — two container helpers with stack-slot
+// arguments (slot 1 at r1+8 passed uninitialized, slot 2 at r1+12 zeroed);
+// returns self. Retail :: name via safe-name wrapper + sym_fixups rename.
+void* safe_cfonts_ctor(void* self) {
+    char a;
+    fn_80247CB0(self, &a);
+    int b = 0;
+    fn_80247C40(self, &b);
+    return self;
+}
 }
 
 extern "C" {
@@ -315,9 +342,19 @@ void fn_80125990(void* self, unsigned int flags) {
 }
 }
 
-// 0x801259D0 (76 bytes): Rendering::CBufferedLineSegmentVertexes::Render
+extern "C" { extern int fn_80125ACC(int, void*, void*, int); }
+
+// 0x801259D0 (76 bytes): Rendering::CBufferedLineSegmentVertexes::Render —
+// if the vertex count at self[0] is > 0, emit the batch through fn_80125ACC
+// (count, self+4, self+604, self[804]) and reset the count to zero. The
+// loaded count doubles as the compare value and the call's first argument.
 void Rendering::CBufferedLineSegmentVertexes::Render() {
-    // Buffered line segment rendering
+    char* self = (char*)this;
+    int count = *(int*)self;
+    if (count > 0) {
+        fn_80125ACC(count, self + 4, self + 604, ((int*)self)[201]);
+        *(int*)self = 0;
+    }
 }
 
 extern "C" {
@@ -328,8 +365,9 @@ void fn_80125A1C() {
 }
 
 extern "C" {
-// 0x80125ACC (112 bytes): fn_80125ACC
-void fn_80125ACC() {
+// 0x80125ACC (112 bytes): fn_80125ACC — (int, void*, void*, int) signature for
+// the Render call site; body still a stub.
+int fn_80125ACC(int, void*, void*, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -664,9 +702,19 @@ void AddActorNames__10CActorTreeFP6CActor() {
 }
 
 extern "C" {
-// 0x8012709C (80 bytes): FirstActorByName__10CActorTreeCFPCc
-void FirstActorByName__10CActorTreeCFPCc() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_80248AA8(void*, void*);
+
+// 0x8012709C (80 bytes): FirstActorByName__10CActorTreeCFPCc — search via
+// fn_80248AA8(((void**)arg2)[3], arg3); store the found actor's first word
+// (result[0], or 0 when not found) at self[0]; returns self.
+void* FirstActorByName__10CActorTreeCFPCc(void* self, void* arg2, void* arg3) {
+    void* result = fn_80248AA8(((void**)arg2)[3], arg3);
+    if (result == 0) {
+        ((void**)self)[0] = 0;
+    } else {
+        ((void**)self)[0] = ((void**)result)[0];
+    }
+    return self;
 }
 }
 
@@ -711,15 +759,24 @@ void* fn_801272C8(void* self) {
 }
 
 extern "C" {
-// 0x801272FC (76 bytes): fn_801272FC
-void fn_801272FC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80248C8C(void*, int);
+extern void fn_80127348(void*);
+
+// 0x801272FC (76 bytes): fn_801272FC — init via fn_80127348(self), attach via
+// fn_80248C8C(self, 2), then delete self if the low bit of flags is set.
+void fn_801272FC(void* self, int flags) {
+    fn_80127348(self);
+    fn_80248C8C(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
-// 0x80127348 (132 bytes): fn_80127348
-void fn_80127348() {
+// 0x80127348 (132 bytes): fn_80127348 — (void*) signature for the fn_801272FC
+// call site; body still a stub.
+void fn_80127348(void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -898,8 +955,9 @@ void fn_801288DC() {
 }
 
 extern "C" {
-// 0x80128CF4 (1056 bytes): fn_80128CF4
-void fn_80128CF4() {
+// 0x80128CF4 (1056 bytes): fn_80128CF4 — (void*) -> void* signature for the
+// fn_80129AC0 call site; body still a stub.
+void* fn_80128CF4(void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -958,9 +1016,18 @@ void fn_80129A44() {
 }
 
 extern "C" {
-// 0x80129AC0 (76 bytes): fn_80129AC0
-void fn_80129AC0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80129AC0 (76 bytes): fn_80129AC0 — returns 1 when self[0x24] == 0, else 0
+// when self[0x30] == 0, else fn_80128CF4(self). Single-exit shape: the result
+// pseudo is initialised to 0 before the first test (retail: li r9,0 after the
+// first load) and set to 1 only on the self[0x24] == 0 path.
+void* fn_80129AC0(void* self) {
+    void* result = 0;
+    if (((int*)self)[9] == 0) {
+        result = (void*)1;
+    } else if (((int*)self)[12] != 0) {
+        result = fn_80128CF4(self);
+    }
+    return result;
 }
 }
 
@@ -1075,9 +1142,20 @@ void Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnPartic
 }
 
 extern "C" {
-// 0x8012ADE0 (72 bytes): __ct__7CEffectFv
-void __ct__7CEffectFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80249198(void*, void*);
+extern void Clear__7CEffectFv(void*);
+
+// 0x8012ADE0 (72 bytes): __ct__7CEffectFv — CEffect ctor: zero self[0], init
+// the list at self+8 via fn_80249198 (stack slot at r1+8 passed as the
+// allocator ref), then Clear__7CEffectFv(self); returns self.
+void* __ct__7CEffectFv(void* self) {
+    ((int*)self)[0] = 0;
+    char a;
+    char* pa = &a;
+    void* list = (char*)self + 8;
+    fn_80249198(list, pa);
+    Clear__7CEffectFv(self);
+    return self;
 }
 }
 
@@ -1095,8 +1173,9 @@ void AddEffectItem__7CEffectFRC11CEffectItem(void* self, void* item) {
 }
 
 extern "C" {
-// 0x8012AE64 (120 bytes): Clear__7CEffectFv
-void Clear__7CEffectFv() {
+// 0x8012AE64 (120 bytes): Clear__7CEffectFv — (void*) signature for the
+// __ct__7CEffectFv call site; body still a stub.
+void Clear__7CEffectFv(void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -1230,9 +1309,18 @@ void fn_8012BC80() {
 }
 
 extern "C" {
-// 0x8012BD28 (72 bytes): fn_8012BD28
-void fn_8012BD28() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void x_memset__FPvii(void*, int, int);
+
+// 0x8012BD28 (72 bytes): fn_8012BD28 — CPPStatBuffer ctor (suggested name):
+// zero self[0] and self[0x88], then memset(self+8, 0, 128); returns self.
+// The memset destination is computed after the first store so the scheduler
+// interleaves it like retail (store 0, addi, store 0x88, li, li, bl).
+void* fn_8012BD28(void* self) {
+    ((int*)self)[0] = 0;
+    char* buf = (char*)self + 8;
+    ((int*)self)[34] = 0;
+    x_memset__FPvii(buf, 0, 128);
+    return self;
 }
 }
 
@@ -1482,8 +1570,9 @@ void Open__17CCompiledTextPartFPCv() {
 }
 
 extern "C" {
-// 0x8012DC1C (268 bytes): fn_8012DC1C
-void fn_8012DC1C() {
+// 0x8012DC1C (268 bytes): fn_8012DC1C — (void*, void*) -> int signature for
+// the fn_8012E640 call site; body still a stub.
+int fn_8012DC1C(void*, void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -1555,16 +1644,42 @@ void* Next__17CCompiledTextPartCFv(void* self) {
 }
 
 extern "C" {
-// 0x8012E2C8 (72 bytes): fn_8012E2C8
-void fn_8012E2C8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E2C8 (72 bytes): fn_8012E2C8 — compiled-text part accessor (int
+// variant, suggested name Get__17CCompiledTextPartCFRdi): for format 10, copy
+// the 4 bytes at self[0x14] + index*4 to out and return 1; else 0.
+int fn_8012E2C8(void* self, void* out, int index) {
+    int result = 0;
+    if (((int*)self)[1] == 10) {
+        unsigned char* src = (unsigned char*)*(unsigned int*)((char*)self + 0x14)
+            + (unsigned int)index * 4u;
+        unsigned char* dst = (unsigned char*)out;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+        result = 1;
+    }
+    return result;
 }
 }
 
 extern "C" {
-// 0x8012E310 (72 bytes): fn_8012E310
-void fn_8012E310() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E310 (72 bytes): fn_8012E310 — compiled-text part accessor (float
+// variant, suggested name Get__17CCompiledTextPartCFRfi): identical body to
+// fn_8012E2C8 (raw 4-byte copy).
+int fn_8012E310(void* self, void* out, int index) {
+    int result = 0;
+    if (((int*)self)[1] == 10) {
+        unsigned char* src = (unsigned char*)*(unsigned int*)((char*)self + 0x14)
+            + (unsigned int)index * 4u;
+        unsigned char* dst = (unsigned char*)out;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+        result = 1;
+    }
+    return result;
 }
 }
 
@@ -1582,9 +1697,22 @@ void fn_8012E3B4() {
 }
 }
 
-// 0x8012E410 (92 bytes): CCompiledTextPart::Get
-void CCompiledTextPart::Get() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+extern int x_memcpy__FPvPCvi(void*, const void*, int);
+
+// 0x8012E410 (92 bytes): CCompiledTextPart::Get — when the part type at
+// self[4] is 10 and self[8] is 16, copy the 16-byte entry at self[0x14] +
+// index * 16 to out and return 1; else 0. Retail :: name via safe-name
+// wrapper + sym_fixups rename.
+int safe_compiled_text_part_get(void* self, void* out, int index) {
+    int result = 0;
+    if (((int*)self)[1] == 10 && ((int*)self)[2] == 16) {
+        x_memcpy__FPvPCvi(out,
+            (char*)*(unsigned int*)((char*)self + 0x14) + index * 16, 16);
+        result = 1;
+    }
+    return result;
+}
 }
 
 extern "C" {
@@ -1609,9 +1737,18 @@ void fn_8012E554() {
 }
 
 extern "C" {
-// 0x8012E640 (76 bytes): fn_8012E640
-void fn_8012E640() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int fn_8012DC1C(void*, void*);
+
+// 0x8012E640 (76 bytes): fn_8012E640 — parse via fn_8012DC1C(self, &slot);
+// when it returns non-zero, *out = slot and the result is 1, else 0.
+int fn_8012E640(void* self, void* out) {
+    int result = 0;
+    void* slot;
+    if (fn_8012DC1C(self, &slot) != 0) {
+        result = 1;
+        *(void**)out = slot;
+    }
+    return result;
 }
 }
 
@@ -1836,8 +1973,9 @@ void fn_8012F758() {
 }
 
 extern "C" {
-// 0x8012F884 (1760 bytes): fn_8012F884
-void fn_8012F884() {
+// 0x8012F884 (1760 bytes): fn_8012F884 — 9-arg signature for the fn_8013011C
+// call site; body still a stub.
+void fn_8012F884(void*, int, int, float, float, float, float, float, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -1871,9 +2009,24 @@ void fn_80130118() {
 }
 
 extern "C" {
-// 0x8013011C (76 bytes): fn_8013011C
-void fn_8013011C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8012F884(void*, int, int, float, float, float, float, float, int);
+
+// 0x8013011C (76 bytes): fn_8013011C — when self[0x28] is non-zero, forward
+// the sprite fields to fn_8012F884. Register mapping (retail): r4 = self[0x14],
+// r5 = self[0x10], r6 = 0, f1 = self[0x18], f2 = self[0x1c], f3 = self[0x3c],
+// f4 = self[0x20], f5 = self[0x24].
+void fn_8013011C(void* self) {
+    if (*(int*)((char*)self + 0x28) != 0) {
+        fn_8012F884(self,
+                    *(int*)((char*)self + 0x14),
+                    *(int*)((char*)self + 0x10),
+                    *(float*)((char*)self + 0x18),
+                    *(float*)((char*)self + 0x1c),
+                    *(float*)((char*)self + 0x3c),
+                    *(float*)((char*)self + 0x20),
+                    *(float*)((char*)self + 0x24),
+                    0);
+    }
 }
 }
 
@@ -1984,29 +2137,59 @@ void fn_801304F0() {
 }
 
 extern "C" {
-// 0x80130548 (68 bytes): fn_80130548
-void fn_80130548() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_801305D4(void*, int);
+
+// 0x80130548 (68 bytes): fn_80130548 — when the link at self[0] is non-null,
+// release it via fn_801305D4(link, 3) (which deletes it), then zero self[0].
+// The loaded link doubles as the compare value and the call's first argument
+// (retail: lwz r3,0(r31); cmpwi r3,0; bl with r3 still holding the link).
+void fn_80130548(void* self) {
+    void* link = *(void**)self;
+    if (link != 0) {
+        fn_801305D4(link, 3);
+    }
+    *(void**)self = 0;
 }
 }
 
 extern "C" {
-// 0x8013058C (72 bytes): fn_8013058C
-void fn_8013058C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8024B72C(void*, void*);
+
+// 0x8013058C (72 bytes): fn_8013058C — CAnimLink ctor (suggested name): zero
+// self[0], self[4] and self[8], then init the container at self+12 via
+// fn_8024B72C(self+12, &slot); returns self.
+void* fn_8013058C(void* self) {
+    int* p = (int*)self;
+    p[2] = 0;
+    char* container = (char*)self + 12;
+    p[0] = 0;
+    char a;
+    p[1] = 0;
+    fn_8024B72C(container, &a);
+    return self;
 }
 }
 
 extern "C" {
-// 0x801305D4 (76 bytes): fn_801305D4
-void fn_801305D4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8024B56C(void*, int);
+extern void fn_80130620(void*);
+
+// 0x801305D4 (76 bytes): fn_801305D4 — CAnimLink dtor (suggested name):
+// fn_80130620(self), release the container at self+12 via fn_8024B56C(self+12,
+// 2), then delete self when the low bit of the flag argument is set.
+void fn_801305D4(void* self, int flags) {
+    fn_80130620(self);
+    fn_8024B56C((char*)self + 12, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
-// 0x80130620 (148 bytes): fn_80130620
-void fn_80130620() {
+// 0x80130620 (148 bytes): fn_80130620 — (void*) signature for the fn_801305D4
+// call site; body still a stub.
+void fn_80130620(void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -2193,8 +2376,28 @@ void x_bitmap::SetupBitmap() {
 
 extern "C" {
 // 0x801341E8 (76 bytes): SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii
-void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// — x_bitmap::SetupRenderTargetBitmap(format, width, height): format byte at
+// 0x1d, width/height halfwords at 0x10/0x14 and 0x12/0x16, flags |= 0x10 at
+// 0x1a, byte 0x1e = 1, bytes 0x1c/0x1f = 0, and the four word fields cleared.
+void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(
+        void* self, int format, int width, int height) {
+    char* p = (char*)self;
+    unsigned short flags = *(unsigned short*)(p + 0x1a);
+    flags |= 0x10;
+    p[0x1f] = 0;
+    p[0x1d] = format;
+    p[0x1c] = 0;
+    *(unsigned short*)(p + 0x14) = width;
+    *(unsigned short*)(p + 0x16) = height;
+    p[0x1e] = 1;
+    *(unsigned short*)(p + 0x1a) = flags;
+    *(unsigned short*)(p + 0x10) = width;
+    *(unsigned short*)(p + 0x12) = height;
+    int* w = (int*)p;
+    w[0] = 0;
+    w[1] = 0;
+    w[2] = 0;
+    w[3] = 0;
 }
 }
 
@@ -2232,9 +2435,15 @@ void fn_80134278() {
 }
 
 extern "C" {
-// 0x8013429C (68 bytes): fn_8013429C
+// 0x8013429C (68 bytes): fn_8013429C — pack the three bytes at
+// lbl_8030AC38 + 3 * lbl_8030AC34 into the word lbl_8030AC3C (big-endian byte
+// order: b0 << 16 | b1 << 8 | b2). lbl_8030AC34/38/3C are declared int in the
+// fn_80134234 block above.
 void fn_8013429C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int idx = (unsigned int)lbl_8030AC34;
+    unsigned int off = idx * 3u;
+    unsigned char* base = (unsigned char*)lbl_8030AC38;
+    lbl_8030AC3C = (int)((base[off] << 16) | (base[off + 1] << 8) | base[off + 2]);
 }
 }
 
@@ -2364,9 +2573,27 @@ void fn_80134578(void* self, int value) {
 }
 
 extern "C" {
-// 0x80134598 (72 bytes): Reset__8x_bitmapFv
-void Reset__8x_bitmapFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80134598 (72 bytes): Reset__8x_bitmapFv — x_bitmap::Reset: clear the four
+// word fields (0x00-0x0c), the halfword fields 0x10-0x16 and 0x1a, the flag
+// halfword 0x18 = -1, byte 0x1c = 0, 0x1d = -1, 0x1e = 0 and 0x1f = 0.
+void Reset__8x_bitmapFv(void* self) {
+    char* p = (char*)self;
+    int neg = -1;
+    p[0x1d] = (char)neg;
+    p[0x1f] = 0;
+    *(unsigned short*)(p + 0x1a) = 0;
+    int* w = (int*)p;
+    w[0] = 0;
+    w[1] = 0;
+    w[2] = 0;
+    w[3] = 0;
+    *(unsigned short*)(p + 0x10) = 0;
+    *(unsigned short*)(p + 0x12) = 0;
+    *(unsigned short*)(p + 0x14) = 0;
+    *(unsigned short*)(p + 0x16) = 0;
+    *(unsigned short*)(p + 0x18) = (unsigned short)neg;
+    p[0x1c] = 0;
+    p[0x1e] = 0;
 }
 }
 
@@ -2768,9 +2995,20 @@ int x_TotalAllocatedBlocks__Fv() {
 }
 
 extern "C" {
-// 0x8013857C (72 bytes): PrintDumpInfo__FPCc
-void PrintDumpInfo__FPCc() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* lbl_802A6714;
+extern void x_printf__FPCce(const char*, ...);
+extern void x_fprintf__FPUiPCce(void*, const char*, ...);
+
+// 0x8013857C (72 bytes): PrintDumpInfo__FPCc — when the dump FILE* at
+// lbl_802A6714 is null, x_printf to stdout; otherwise x_fprintf to it. The
+// null case is the fall-through path (retail: cmpwi; bne- over the x_printf
+// call into the x_fprintf block).
+void PrintDumpInfo__FPCc(const char* text) {
+    if (lbl_802A6714 == 0) {
+        x_printf__FPCce(text);
+    } else {
+        x_fprintf__FPUiPCce(lbl_802A6714, text);
+    }
 }
 }
 
@@ -2828,9 +3066,18 @@ void fn_8013875C() {
 }
 
 extern "C" {
-// 0x8013877C (68 bytes): fn_8013877C
-void fn_8013877C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _GlobalHead;
+
+// 0x8013877C (68 bytes): fn_8013877C — walk the _GlobalHead list to its last
+// node (node->next == 0), then store the head at out1 and tail + tail[0x14]
+// (the tail's size field) at out2.
+void fn_8013877C(void** out1, void** out2) {
+    void* node = _GlobalHead;
+    while (((void**)node)[2] != 0) {
+        node = ((void**)node)[2];
+    }
+    *out1 = _GlobalHead;
+    *out2 = (char*)node + ((int*)node)[5];
 }
 }
 

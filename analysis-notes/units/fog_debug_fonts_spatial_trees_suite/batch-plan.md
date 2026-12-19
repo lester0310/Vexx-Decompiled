@@ -3,7 +3,7 @@ unit: game/fog_debug_fonts_spatial_trees_suite
 type: batch-plan
 updated: 2026-12-19
 target: ~315/350 (90%)
-current: 92/350
+current: 103/350
 ---
 
 # Batch plan — span 9 monolith → ~90%
@@ -12,25 +12,31 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **92/350 byte-exact** and committed (latest `ed8d32b`). `verify_unit.py --all`
-  = 92 OK / 258 FAIL; `asmcheck.py` = 0 asm instructions. Baseline was 3/350
+- **103/350 byte-exact** and committed (latest round-7 commit). `verify_unit.py --all`
+  = 103 OK / 247 FAIL; `asmcheck.py` = 0 asm instructions. Baseline was 3/350
   (trivial 4 B `blr` stubs); reconstruction started from 43/350 and this run
-  advanced it to 92/350 over six committed rounds (see Progress log below).
-- Round 6 done: 10 Tier B funcs — fn_8012595C (empty counter loops survive
-  ProDG), fn_80126558 (.data singleton store + conditional delete),
-  fn_8012A448/fn_8012A6B0 (`fn_800B8098(self, lbl) != 0` bool idiom),
-  Find (stack-slot output params), CActorInstanceValues::__ct/ResetValues +
-  CMaterialList::__ct (two-call container helpers, ctor returns self), and
-  AddEffectItem (**unblocked** — the x_std push_back instantiation is the named
-  symbol fn_80249264, reachable by direct extern; no template instantiation
-  needed). New lever: fn_8012757C's rotated while loop (tail reloaded each
-  iteration) via an explicit guarded do-while with the tail read inline.
-- Remaining: **258 stubs**, including 3 near-misses left stubbed for re-probe
+  advanced it to 103/350 over seven committed rounds (see Progress log below).
+- Round 7 done: Tier C accessors/ctors, 11 funcs → 103/350. Levers: *loaded
+  compare value doubles as the first call arg* (fn_80130548, Render), *inverted
+  condition flips the fall-through polarity* (PrintDumpInfo__FPCc,
+  FirstActorByName), *result pseudo for li-before-branch / single exit*
+  (CCompiledTextPart::Get, fn_80123FC0/fn_801272FC/fn_8012E640/fn_80129AC0),
+  safe-name `extern "C"` wrappers + sym_fixups renames for retail `::` names
+  (CFonts::__ct, CCompiledTextPart::Get); Next__17CCompiledTextPartCFv was
+  round-6 code and verifies in this build.
+- Round 7 near-misses left stubbed for re-probe: fn_8013429C 16/17 (lbzx
+  operand order r9,r8 vs r8,r9), __ct__7CEffectFv 16/18 + fn_8013058C 14/18
+  (addi r3/r4 interleave with the stores), fn_8012BD28 15/18 (addi hoist),
+  Reset__8x_bitmapFv 76/72 (extra zero pseudo), fn_8012E2C8/E310 13/18
+  (r9/r10/r11 allocation), SetupRenderTargetBitmap 2/19 (store-order + lhz
+  schedule), fn_8013877C 56/68 (rotated walk-to-tail), fn_8013011C 16/19
+  (float/int load order). Plus the 3 carried-over near-misses
   (`__ct__16CTumblingPhysicsFv` best 44/40; `fn_8012D97C` best 7/10;
   `LocateNode__20CNamedItemSearchTree…` 52/48 — r11+copy base-allocation
   wall). FP watch-items (fn_80126510/fn_8012B010/fn_80130224, x_log10/x_cos/
   x_acos/x_tan) and the virtual-call thunk fn_80124350 remain.
-- To reach 90% (315): need **~223 more** of the remaining 258; skip budget ≤ ~35.
+- Remaining: **247 stubs**. To reach 90% (315): need **~212 more** of the
+  remaining 247; skip budget ≤ ~35.
 
 ## Remaining inventory by size tier
 
@@ -62,14 +68,18 @@ planning the next round.
 | `16345cb` | 2 r4 — cross-unit | 6 | 80/350 | `Initialize__23CCompiledTextFileParserFv`, `fn_8012AFD0`, `fn_80126744`, `fn_801272C8`, `fn_80127768`, `fn_8012BAF8` |
 | b2f3284 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
 | ed8d32b | 6 — Tier B remainder | 10 | 92/350 | fn_8012595C, fn_80126558, fn_8012A448, fn_8012A6B0, Find, CActorInstanceValues::__ct/ResetValues, CMaterialList::__ct, AddEffectItem, fn_8012757C (loop lever) |
+| (pending) | 7 — Tier C accessors/ctors | 11 | 103/350 | fn_80130548, PrintDumpInfo, Render, fn_80129AC0, CFonts::__ct, fn_80123FC0, fn_801272FC, fn_8012E640, FirstActorByName, Next__17CCompiledTextPartCFv, CCompiledTextPart::Get |
 
-Tier B is now nearly consumed. Remaining Tier B watch-items / likely skips:
+Tier B is now nearly consumed; Tier C started in round 7 (11 matched). Remaining
+Tier B watch-items / likely skips:
 FP-heavy `fn_80126510`, `fn_8012B010`, `fn_80130224`, the `x_` math
 (`x_log10`/`x_cos`/`x_acos`/`x_tan`), `fn_80124350` (virtual-call thunk),
-`fn_80127294` (52 B), and the 3 near-misses (`__ct__16CTumblingPhysicsFv`,
-`fn_8012D97C`, `LocateNode__20CNamedItemSearchTree…`). Next move on to **Tier C**
-(65–128 B, ~67 funcs): container/tree/effect/bitmap accessors and ctors — the
-same two-call/self-return/safe-name patterns proven in rounds 5–6.
+`fn_80127294` (52 B), and the near-misses (`__ct__16CTumblingPhysicsFv`,
+`fn_8012D97C`, `LocateNode__20CNamedItemSearchTree…`, plus the 9 round-7
+stubbed near-misses). Next move: continue **Tier C** (container/tree/effect/
+bitmap accessors and ctors — the same two-call/self-return/safe-name patterns
+proven in rounds 5–7, plus the result-pseudo and inverted-condition levers),
+then Tier D.
 
 ## Batches (easiest first; run `verify_unit.py --all` after each)
 
