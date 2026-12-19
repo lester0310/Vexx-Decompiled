@@ -2629,15 +2629,69 @@ void fn_8003F49C() {
 
 extern "C" {
 // 0x8003F964 (356 bytes): fn_8003F964
+extern void* (*_STDIO_Open)(char*, const char*);
+extern void (*_STDIO_Close)(void*);
+extern char lbl_80259268[];
+extern const char lbl_80259294[];
+extern float lbl_80259298, lbl_8025929C, lbl_802592A0;
+void Reset__8x_bitmapFv(void*);
+void fn_801346F8(void*, void*);
+void fn_8000D15C(void*);
+void fn_80005288();
+void fn_80006164();
+void fn_80011F2C(unsigned);
+void ENG_SetFogLocked__Fi(int);
+void fn_8000D1D4(void*);
+struct Color { unsigned char r, g, b, a; };
+void fn_80013E24(const Color&, float, float, float, float, float);
+void fn_80006174();
+void fn_80134084(void*, int);
+inline void setWhite(Color* color, int channel) {
+    color->a = channel;
+    color->r = channel;
+    color->g = channel;
+    color->b = channel;
+}
+
+inline void drawSplash(void* bitmap, Color& white) {
+    Color* color = &white;
+    fn_80006164();
+    fn_80011F2C(0x55555333);
+    ENG_SetFogLocked__Fi((int)bitmap);
+    fn_8000D1D4(bitmap);
+    float z = lbl_80259298;
+    float w = lbl_8025929C;
+    setWhite(color, -1);
+    float h = lbl_802592A0;
+    fn_80013E24(*color, z, z, z, w, h);
+    fn_80006174();
+}
+
 void fn_8003F964() {
+    // Load the front-end splash image and draw it to both buffers.
+    void* file = _STDIO_Open(lbl_80259268, lbl_80259294);
+    void* bitmap = __nw__FUi(32);
+    Reset__8x_bitmapFv(bitmap);
+    if (file) {
+        if (bitmap) {
+            Color white;
+            fn_801346F8(bitmap, file);
+            fn_8000D15C(bitmap);
+            fn_80005288();
+            drawSplash(bitmap, white);
+            fn_80005288();
+            drawSplash(bitmap, white);
+            fn_80005288();
+        }
+        _STDIO_Close(file);
+    }
+    if (bitmap)
+        fn_80134084(bitmap, 3);
 }
 }
 
 extern "C" {
 // 0x8003FAC8 (696 bytes): QuagMain__FiPPc
-void fn_80005288();
-void fn_80006164();
-void fn_80006174();
 void ENG_Activate__Fiiii(int, int, int, int);
 struct HostLayout { char prefix[16]; int locale; };
 struct AudioLayout { char prefix[20]; void* vtable; };
