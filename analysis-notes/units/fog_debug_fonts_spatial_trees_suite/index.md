@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 80/350
+score: 82/350
 updated: 2026-12-19
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved]
 ---
@@ -119,6 +119,20 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   reached via safe_remove_particle_references and renamed by symfix; the
   [0x48]->[+0x4440] double dereference matches retail's lwz r9/lwz r3 pair.
   asmcheck 0.
+- 2026-12-19 (batch 2 round 5): conditional-delete wrappers, 2 functions
+  → 82/350. fn_80125990 / fn_8012E6E4: `helper(self)` then
+  `if (flags & 1) __builtin_delete(self)`; ProDG preserves self/flags in
+  callee-saved r31/r30 across the call (stmw/lmw frame), matching retail's
+  bl/andi./beq/bl shape without pins (both 16/16). fn_80125990 needed a
+  **new lever**: retail's call reloc names the in-unit member
+  `Rendering::CBufferedLineSegmentVertexes::Render`, while ProDG emits the
+  mangled `Render__Q29Rendering28CBufferedLineSegmentVertexes` and a
+  section-relative reloc `.text+0x174`; verify's named-reloc fallback
+  (verify_unit.py csym_off offset match) only fires when our symbol table
+  carries the retail name. Fix: `tools/sym_fixups.json` entry renaming the
+  defined symbol (objcopy --redefine-sym) to the literal `::` retail name —
+  the intra-unit counterpart of the cross-unit safe-stub lever (playbook row
+  "wrapper calls a member function defined in another unit"). asmcheck 0.
 
 ## Blockers
 

@@ -3,7 +3,8 @@
     ["platform_portal_get_attached_actor", "CPortal::GetAttachedActor"],
     ["platform_render_counter_plus_equal", "CRenderCounter::operatorplusequal"],
     ["safe_inline_list_push_back_actor", "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"],
-    ["safe_remove_particle_references", "CParticle::RemoveParticleReferences"]
+    ["safe_remove_particle_references", "CParticle::RemoveParticleReferences"],
+    ["Render__Q29Rendering28CBufferedLineSegmentVertexes", "Rendering::CBufferedLineSegmentVertexes::Render"]
   ],
   "platform_game_main_loop_suite.o": [
     ["MakeDataFileName__C5CGamePCc", "MakeDataFileName__5CGameCFPCc"],

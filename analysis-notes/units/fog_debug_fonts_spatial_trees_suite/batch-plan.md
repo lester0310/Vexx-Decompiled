@@ -3,7 +3,7 @@ unit: game/fog_debug_fonts_spatial_trees_suite
 type: batch-plan
 updated: 2026-12-19
 target: ~315/350 (90%)
-current: 43/350
+current: 82/350
 ---
 
 # Batch plan — span 9 monolith → ~90%
@@ -12,11 +12,20 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **43/350 byte-exact** (baseline was 3/350, only trivial 4 B `blr` stubs).
-- Remaining: **294 stubs + 2 near-misses** (`fn_8012E77C` constant→register mapping
-  inverted; `fn_8013046C` missing the `mr r11,r3` base copy). Both reconstructed,
-  neither verifies yet.
-- To reach 90% (315): need **~272 of the 296 candidates**; skip budget ≤ ~24.
+- **82/350 byte-exact** and committed (latest `b0854c5`). `verify_unit.py --all`
+  = 82 OK / 268 FAIL; `asmcheck.py` = 0 asm instructions. Baseline was 3/350
+  (trivial 4 B `blr` stubs); reconstruction started from 43/350 and this run
+  advanced it to 82/350 over five committed rounds (see Progress log below).
+- Round 5 done: `fn_80125990` + `fn_8012E6E4` (conditional-delete wrappers,
+  both 16/16). fn_80125990 needed a new lever: retail's call reloc names the
+  in-unit member `Rendering::CBufferedLineSegmentVertexes::Render`, so the
+  compiled symbol is renamed by `tools/sym_fixups.json` (objcopy
+  --redefine-sym) to carry the retail name for verify's csym_off fallback.
+- Remaining: **268 stubs**, including 2 near-misses left stubbed for re-probe
+  (`__ct__16CTumblingPhysicsFv` best 44/40; `fn_8012D97C` best 7/10) and
+  `AddEffectItem__7CEffectFRC11CEffectItem`, blocked on an
+  `x_std::list<CEffectItem>::push_back` instantiation.
+- To reach 90% (315): need **~233 more** of the remaining 268; skip budget ≤ ~24.
 
 ## Remaining inventory by size tier
 
@@ -29,7 +38,31 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 | E    | >256    | 91    | `x_` math library (`x_sin`/`x_pow`/`x_log`/`x_atan2`/`x_sincos`/`x_fmod`/`x_round`), memory mgr, large `fn_80xxxx` |
 
 Full per-function lists are regenerable from the source headers + retail asm
-(`auto_01_801236B8_text.s`); the tier tables above are the working index.
+(`auto_01_801236B8_text.s`); the tier tables above are the working index. Note:
+the tier counts are from the 43/350 starting point and are now stale — Tier A
+(5) and much of Tier B have been consumed by rounds 1–4; regenerate before
+planning the next round.
+
+## Progress log
+
+| Commit | Round | Funcs | Score | Contents |
+|--------|-------|-------|-------|----------|
+| (baseline) | — | — | 3/350 | trivial 4 B `blr` stubs only |
+| (pre-run) | earlier | +40 | 43/350 | reconstruction start point |
+| `90e6fdf` | 1 — Tier A | 5 | 48/350 | trivial accessors / ctors |
+| `5ef7c73` | 2 r1 — Tier B memory | 11 | 59/350 | allocators + memory cluster |
+| `aac59a1` | 2 r2 — Tier B wrappers | 12 | 71/350 | wrappers + `.bss` accessors |
+| `02715f9` | 2 r2b | 1 | 72/350 | `fn_80134420` (global-store reference-order lever) |
+| `8555f4f` | 2 r3 — near-miss | 2 | 74/350 | `fn_8012E77C`, `fn_8013046C` carried-over fixes |
+| `16345cb` | 2 r4 — cross-unit | 6 | 80/350 | `Initialize__23CCompiledTextFileParserFv`, `fn_8012AFD0`, `fn_80126744`, `fn_801272C8`, `fn_80127768`, `fn_8012BAF8` |
+| b0854c5 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
+
+Next Tier B candidates (52–64 B): the 52 B group (`fn_80124350`, `fn_8012595C`,
+`fn_80126558`, `fn_80127294`, `Find__20CNamedItemSearchTreeFPCc`), the 56 B group
+(`fn_80126510`, `fn_8012A448`, `fn_8012A6B0`), the remaining 64 B (`fn_8012B010`),
+`fn_8012757C` (`CMaterialChanges::Find`, loop), and `LocateNode__20CNamedItemSearchTree…`
+(48 B). FP-heavy (`fn_80126510`, `fn_8012B010`, `fn_80130224`) and the
+virtual-call thunk `fn_80124350` are watch-items / likely skips.
 
 ## Batches (easiest first; run `verify_unit.py --all` after each)
 
@@ -87,3 +120,12 @@ inline asm or register pins in promoted source.
 - `unsigned int base` for indexed global reads (matches GCC register allocation).
 - `extern "C"` wrappers + `tools/sym_fixups.json` for mangled/`::` symbols.
 - Hoist `extern` declarations above first use.
+- Cross-unit helper as a C-linkage `extern` stub under a safe name, renamed by
+  `tools/sym_fixups.json` to the literal retail `::` symbol
+  (`safe_remove_particle_references` → `CParticle::RemoveParticleReferences`).
+- Stack-slot output param + `return self` reproduces retail's `mr` base copy.
+- Two-call wrapper: ProDG preserves incoming args in callee-saved `r29`/`r30`
+  across the calls (`stmw` frame) — no pins needed.
+- Reference-order lever for global `.bss` stores; inline literals (drop named
+  temps) to keep retail constant registers; `volatile` word-indexed stores to
+  pin store order against the scheduler.

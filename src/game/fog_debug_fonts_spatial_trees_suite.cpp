@@ -291,9 +291,17 @@ void fn_8012595C() {
 }
 
 extern "C" {
-// 0x80125990 (64 bytes): fn_80125990
-void fn_80125990() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __builtin_delete(void*);
+
+// 0x80125990 (64 bytes): fn_80125990 — call Render(self), then delete self if
+// the low bit of flags is set (retail: bl Render; andi. r30,1; beq; bl
+// __builtin_delete). ProDG keeps self and flags in callee-saved r31/r30 across
+// the call (stmw r30/lmw r30), matching retail without register pins.
+void fn_80125990(void* self, unsigned int flags) {
+    ((Rendering::CBufferedLineSegmentVertexes*)self)->Render();
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -1537,15 +1545,22 @@ void fn_8012E68C() {
 }
 
 extern "C" {
-// 0x8012E6E4 (64 bytes): fn_8012E6E4
-void fn_8012E6E4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8012E724(void*);
+
+// 0x8012E6E4 (64 bytes): fn_8012E6E4 — call fn_8012E724(self), then delete
+// self if the low bit of flags is set. Same shape as fn_80125990 (Render vs
+// fn_8012E724 callee); args preserved in callee-saved r31/r30 across the call.
+void fn_8012E6E4(void* self, unsigned int flags) {
+    fn_8012E724(self);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
 // 0x8012E724 (88 bytes): fn_8012E724
-void fn_8012E724() {
+void fn_8012E724(void* self) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
