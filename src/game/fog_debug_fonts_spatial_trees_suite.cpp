@@ -284,9 +284,19 @@ void fn_80125598() {
 }
 
 extern "C" {
-// 0x8012595C (52 bytes): fn_8012595C
-void fn_8012595C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012595C (52 bytes): fn_8012595C — two empty 50-iteration counter loops
+// (li 50; mtctr; bdnz), then self[0] = 0 and self[804] = 1; returns self
+// (mr r3,r11 between the stores).
+void* fn_8012595C(void* self) {
+    int i;
+    for (i = 0; i < 50; i++) {
+    }
+    for (i = 0; i < 50; i++) {
+    }
+    int* p = (int*)self;
+    p[0] = 0;
+    p[201] = 1;
+    return self;
 }
 }
 
@@ -485,9 +495,15 @@ void fn_80126554() {
 }
 
 extern "C" {
-// 0x80126558 (52 bytes): fn_80126558
-void fn_80126558() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_802B1528[];
+
+// 0x80126558 (52 bytes): fn_80126558 — self[0x44] = &lbl_802B1528 (.data
+// singleton), then conditional delete on flags & 1.
+void fn_80126558(void* self, unsigned int flags) {
+    ((void**)self)[17] = lbl_802B1528;
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -498,9 +514,21 @@ void fn_8012658C() {
 }
 }
 
-// 0x801266B0 (64 bytes): CActorInstanceValues::__ct
-void CActorInstanceValues::__ct() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+extern void fn_80248448(void*, void*);
+extern void fn_802484DC(void*, void*);
+
+// 0x801266B0 (64 bytes): CActorInstanceValues::__ct — constructs the two
+// member vectors (fn_80248448 at +0, fn_802484DC at +0x10) with stack
+// allocator refs (adjacent byte slots r1+8/r1+9); returns this (the caller
+// chains on r3 after __nw).
+void* safe_actor_instance_values_ctor(void* self) {
+    char a;
+    char b;
+    fn_80248448(self, &a);
+    fn_802484DC((char*)self + 0x10, &b);
+    return self;
+}
 }
 
 extern "C" {
@@ -539,9 +567,17 @@ void fn_801268A8() {
 }
 }
 
-// 0x8012692C (52 bytes): CActorInstanceValues::ResetValues
-void CActorInstanceValues::ResetValues() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+extern void fn_80247CE8(void*);
+extern void fn_80248504(void*);
+
+// 0x8012692C (52 bytes): CActorInstanceValues::ResetValues — clears both
+// member vectors: fn_80247CE8(self) then fn_80248504(self+0x10); self is
+// preserved in callee-saved r30 across the calls (stmw frame).
+void safe_actor_instance_values_reset(void* self) {
+    fn_80247CE8(self);
+    fn_80248504((char*)self + 0x10);
+}
 }
 
 extern "C" {
@@ -723,9 +759,26 @@ void AddByParsing__10CHotPointsFR15CTextFileParser() {
 }
 
 extern "C" {
-// 0x8012757C (60 bytes): fn_8012757C
-void fn_8012757C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012757C (60 bytes): fn_8012757C — CMaterialChanges::Find(int): scans
+// the 8-byte entries between self[4] and self[8] for a first word == i.
+// Retail rotates the loop (b into the condition) and reloads the tail
+// pointer from self[8] each iteration; the found check follows the pointer
+// increment (retail: addi then cmpwi/bne).
+void* fn_8012757C(void* self, int i) {
+    char** p = (char**)((unsigned int*)self)[1];
+    void* found = 0;
+    if (p != (char**)((unsigned int*)self)[2]) {
+        do {
+            if (*(int*)p == i) {
+                found = p;
+            }
+            p = (char**)((char*)p + 8);
+            if (found) {
+                break;
+            }
+        } while (p != (char**)((unsigned int*)self)[2]);
+    }
+    return found;
 }
 }
 
@@ -736,9 +789,20 @@ void fn_801275B8() {
 }
 }
 
-// 0x801276D4 (64 bytes): CMaterialList::__ct
-void CMaterialList::__ct() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+extern void fn_0x80223C28(void*, void*);
+extern void fn_802490F0(void*, void*);
+
+// 0x801276D4 (64 bytes): CMaterialList::__ct — same two-call shape as
+// CActorInstanceValues::__ct (fn_0x80223C28 at +0, fn_802490F0 at +0x10,
+// stack allocator refs at r1+8/r1+9); returns this.
+void* safe_material_list_ctor(void* self) {
+    char a;
+    char b;
+    fn_0x80223C28(self, &a);
+    fn_802490F0((char*)self + 0x10, &b);
+    return self;
+}
 }
 
 extern "C" {
@@ -936,9 +1000,14 @@ void fn_8012A390() {
 }
 
 extern "C" {
-// 0x8012A448 (56 bytes): fn_8012A448
-void fn_8012A448() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int fn_800B8098(void*, void*);
+extern int lbl_8026F430[];
+
+// 0x8012A448 (56 bytes): fn_8012A448 — IsProperty: dispatches through
+// fn_800B8098 with the AngularPhysics property-table label; bool result via
+// cmpwi/li/bne/li.
+int fn_8012A448(void* self, void* parser) {
+    return fn_800B8098(self, lbl_8026F430) != 0;
 }
 }
 
@@ -989,9 +1058,12 @@ void fn_8012A628() {
 }
 
 extern "C" {
-// 0x8012A6B0 (56 bytes): fn_8012A6B0
-void fn_8012A6B0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_8026F62C[];
+
+// 0x8012A6B0 (56 bytes): fn_8012A6B0 — IsProperty: same shape as fn_8012A448
+// with the FloatingPhysics property-table label.
+int fn_8012A6B0(void* self, void* parser) {
+    return fn_800B8098(self, lbl_8026F62C) != 0;
 }
 }
 
@@ -1010,9 +1082,15 @@ void __ct__7CEffectFv() {
 }
 
 extern "C" {
-// 0x8012AE28 (60 bytes): AddEffectItem__7CEffectFRC11CEffectItem
-void AddEffectItem__7CEffectFRC11CEffectItem() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80249264(void*, void*);
+
+// 0x8012AE28 (60 bytes): AddEffectItem — CEffect::AddEffectItem(const
+// CEffectItem&): push_back into the list at self+8 via the x_std
+// instantiation fn_80249264 (list<CEffectItem>::push_back), then increment
+// the effect's item count at self[1].
+void AddEffectItem__7CEffectFRC11CEffectItem(void* self, void* item) {
+    fn_80249264((char*)self + 8, item);
+    ((unsigned int*)self)[1] = ((unsigned int*)self)[1] + 1;
 }
 }
 
@@ -1717,16 +1795,36 @@ void Add__20CNamedItemSearchTreeFPCcRb() {
 }
 
 extern "C" {
-// 0x8012F6F4 (52 bytes): Find__20CNamedItemSearchTreeFPCc
-void Find__20CNamedItemSearchTreeFPCc() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+    void*, const char*, void**, void**);
+
+// 0x8012F6F4 (52 bytes): Find — stack-slot output params to LocateNode
+// (slot 1 zeroed, slot 2 uninitialized), returns slot 1 (lwz r3,8(r1)).
+void* Find__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
+    void* result = 0;
+    void* node;
+    LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+        self, name, &result, &node);
+    return result;
 }
 }
 
 extern "C" {
-// 0x8012F728 (48 bytes): LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode
-void LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
+    void*, void*, void*, void*, void*, void*, void*);
+
+// 0x8012F728 (48 bytes): LocateNode — loads ctx[0], ctx[1], ctx[2] and
+// forwards to Locate with self as the seventh argument. NEAR-MISS (52/48):
+// ProDG allocates the load base to r11 and copies it to r9 for the seventh
+// arg (mr r11,r3; mr r9,r11); retail instead saves self straight into r9
+// (mr r9,r3) and loads from it. Seven source formulations (direct deref,
+// ctx local, reordered locals, void** param) all reproduce the r11+copy
+// form — register-allocation wall, left stubbed for re-probe.
+void LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+        void* self, const char* name, void** out1, void** out2) {
+    Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
+        ((void**)self)[0], (void*)name, out1, out2,
+        ((void**)self)[1], ((void**)self)[2], self);
 }
 }
 

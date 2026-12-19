@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 82/350
+score: 92/350
 updated: 2026-12-19
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved]
 ---
@@ -133,6 +133,36 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   defined symbol (objcopy --redefine-sym) to the literal `::` retail name —
   the intra-unit counterpart of the cross-unit safe-stub lever (playbook row
   "wrapper calls a member function defined in another unit"). asmcheck 0.
+- 2026-12-19 (batch 2 round 6): Tier B remainder, 10 functions → 92/350.
+  fn_8012595C: ProDG **keeps** two empty 50-iteration counter loops
+  (`li 50; mtctr; bdnz`) from `for (i = 0; i < 50; i++) {}` — no dead-loop
+  elimination, so the trivial loop shape matches directly. fn_80126558:
+  stores a .data singleton address (`extern int lbl_802B1528[]`) at self[0x44]
+  then conditional `__builtin_delete`. fn_8012A448 / fn_8012A6B0:
+  `return fn_800B8098(self, lbl) != 0;` — the cmpwi/li r3,1/bne/li r3,0 bool
+  idiom falls out of a plain `!= 0`. Find: stack-slot output params (slot 1
+  zeroed via `void* result = 0`, slot 2 left uninitialized), returns slot 1.
+  CActorInstanceValues::__ct / CMaterialList::__ct / ResetValues: two-call
+  container helpers (fn_80248448+fn_802484DC, fn_0x80223C28+fn_802490F0,
+  fn_80247CE8+fn_80248504); the ctors **return self** (`mr r3,r30`) because
+  the caller chains on r3 after __nw — adjacent `char a; char b;` stack slots
+  serve as the (ignored) allocator refs at r1+8/r1+9; retail `::` names via
+  safe-name extern "C" wrappers + sym_fixups renames. AddEffectItem:
+  **unblocked** — the plan had it stuck on an `x_std::list<CEffectItem>::
+  push_back` instantiation, but the instantiation is a named symbol
+  (`fn_80249264`, defined in engine_audio_render_context_suite) reachable by
+  a direct extern reference; call fn_80249264(self+8, item) then increment
+  the count at self[1]. **New lever (fn_8012757C, CMaterialChanges::Find):**
+  retail's rotated while loop (`b` into the condition, tail pointer reloaded
+  from self[8] every iteration) is reproduced by an explicit
+  `if (p != tail) do { ...; if (found) break; } while (p != tail);` with the
+  tail read **inline** in both conditions — hoisting the tail into a local
+  let ProDG hoist the load and emit a top-exit beq instead. LocateNode is a
+  near-miss (52/48): ProDG allocates the load base to r11 and copies it to r9
+  for the seventh arg (mr r11,r3; mr r9,r11); retail saves self straight into
+  r9 (mr r9,r3) and loads from it. Seven formulations (direct deref, ctx
+  local, reordered locals, void** param) all reproduce the r11+copy form —
+  register-allocation wall, left for re-probe. asmcheck 0.
 
 ## Blockers
 
