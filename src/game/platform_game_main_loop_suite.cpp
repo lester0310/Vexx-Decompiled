@@ -1945,7 +1945,132 @@ float fn_8003D284(float x, float y, int iy) {
 
 extern "C" {
 // 0x8003D4A8 (848 bytes): fn_8003D4A8
+/* newlib 1.8.2 libm/math/ef_rem_pio2.c */
+/* ef_rem_pio2.c -- float version of e_rem_pio2.c
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ *
+ */
+int fn_8003D81C(float* x, float* y, int e0, int nx, int prec, const int* ipio2);
+extern float lbl_80320130 __attribute__((section(".sdata")));
+extern float lbl_80320134 __attribute__((section(".sdata")));
+extern float lbl_80320138 __attribute__((section(".sdata")));
+extern float lbl_8032013C __attribute__((section(".sdata")));
+extern float lbl_80320140 __attribute__((section(".sdata")));
+extern float lbl_80320144 __attribute__((section(".sdata")));
+extern float lbl_80320148 __attribute__((section(".sdata")));
+extern float lbl_80320158 __attribute__((section(".sdata")));
+extern float lbl_8032015C __attribute__((section(".sdata")));
+extern float lbl_80320160 __attribute__((section(".sdata")));
+extern const int lbl_80320BF8[] __attribute__((section(".sdata2")));
+extern const unsigned lbl_80320F10[] __attribute__((section(".sdata2")));
 int fn_8003D4A8(float x, float* y) {
+    float z, w, t, r, fn;
+    float tx[3];
+    int i, j, n, ix, hx;
+    int e0, nx;
+
+    GET_FLOAT_WORD(hx, x);
+    ix = hx & 0x7fffffff;
+    if (ix <= 0x3f490fd8) {
+        y[0] = x;
+        y[1] = lbl_80320130;
+        return 0;
+    }
+
+    // For one quadrant, use an extra term when x is close to pi/2.
+    if (ix < 0x4016cbe4) {
+        if (hx > 0) {
+            z = x - lbl_80320134;
+            if ((ix & 0xfffffff0) != 0x3fc90fd0) {
+                y[0] = z - lbl_80320138;
+                y[1] = (z - y[0]) - lbl_80320138;
+            } else {
+                z -= lbl_8032013C;
+                y[0] = z - lbl_80320140;
+                y[1] = (z - y[0]) - lbl_80320140;
+            }
+            return 1;
+        }
+        z = x + lbl_80320134;
+        if ((ix & 0xfffffff0) != 0x3fc90fd0) {
+            y[0] = z + lbl_80320138;
+            y[1] = (z - y[0]) + lbl_80320138;
+        } else {
+            z += lbl_8032013C;
+            y[0] = z + lbl_80320140;
+            y[1] = (z - y[0]) + lbl_80320140;
+        }
+        return -1;
+    }
+
+    if (ix <= 0x43490f80) {
+        t = fn_8003D7F8(x);
+        n = int(t * lbl_80320144 + lbl_80320148);
+        fn = float(n);
+        r = t - fn * lbl_80320134;
+        w = fn * lbl_80320138;
+        if (n < 32 && (ix & 0xffffff00) != lbl_80320F10[n - 1]) {
+            y[0] = r - w;
+        } else {
+            // Recover low bits lost to cancellation near multiples of pi/2.
+            unsigned high;
+            j = ix >> 23;
+            y[0] = r - w;
+            GET_FLOAT_WORD(high, y[0]);
+            i = j - ((high >> 23) & 0xff);
+            if (i > 8) {
+                t = r;
+                w = fn * lbl_8032013C;
+                r = t - w;
+                w = fn * lbl_80320140 - ((t - r) - w);
+                y[0] = r - w;
+                GET_FLOAT_WORD(high, y[0]);
+                i = j - ((high >> 23) & 0xff);
+                if (i > 25) {
+                    t = r;
+                    w = fn * lbl_80320158;
+                    r = t - w;
+                    w = fn * lbl_8032015C - ((t - r) - w);
+                    y[0] = r - w;
+                }
+            }
+        }
+        y[1] = (r - y[0]) - w;
+    } else {
+        if (ix >= 0x7f800000) {
+            y[0] = y[1] = x - x;
+            return 0;
+        }
+        // Split the significand into three base-256 digits.
+        e0 = (ix >> 23) - 134;
+        SET_FLOAT_WORD(z, ix - (e0 << 23));
+        for (i = 0; i < 2; ++i) {
+            tx[i] = float(int(z));
+            z = (z - tx[i]) * lbl_80320160;
+        }
+        tx[2] = z;
+        nx = 3;
+        while (tx[nx - 1] == lbl_80320130)
+            --nx;
+        n = fn_8003D81C(tx, y, e0, nx, 2, lbl_80320BF8);
+    }
+    if (hx < 0) {
+        y[0] = -y[0];
+        y[1] = -y[1];
+        return -n;
+    }
+    return n;
 }
 }
 
@@ -1964,7 +2089,192 @@ float fn_8003D7F8(float x) {
 
 extern "C" {
 // 0x8003D81C (2188 bytes): fn_8003D81C
-void fn_8003D81C() {
+/* newlib 1.8.2 libm/math/kf_rem_pio2.c */
+/* kf_rem_pio2.c -- float version of k_rem_pio2.c
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+
+float fn_8003E0A8(float);
+float fn_8003E180(float, int);
+extern const int lbl_80320FB8[] __attribute__((section(".sdata2")));
+extern const float lbl_80320FC4[] __attribute__((section(".sdata2")));
+extern float lbl_80320170 __attribute__((section(".sdata")));
+extern float lbl_80320174 __attribute__((section(".sdata")));
+extern float lbl_80320178 __attribute__((section(".sdata")));
+extern float lbl_8032017C __attribute__((section(".sdata")));
+extern float lbl_80320180 __attribute__((section(".sdata")));
+extern float lbl_80320184 __attribute__((section(".sdata")));
+extern float lbl_80320188 __attribute__((section(".sdata")));
+int fn_8003D81C(float* x, float* y, int e0, int nx, int prec, const int* ipio2) {
+    int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
+    float z, fw, f[20], fq[20], q[20];
+
+    // Convolve the input digits with the relevant window of 2/pi.
+    jk = lbl_80320FB8[prec];
+    jp = jk;
+    jx = nx - 1;
+    jv = (e0 - 3) / 8;
+    if (jv < 0)
+        jv = 0;
+    q0 = e0 - 8 * (jv + 1);
+    j = jv - jx;
+    m = jx + jk;
+    for (i = 0; i <= m; ++i, ++j)
+        f[i] = j < 0 ? lbl_80320170 : float(ipio2[j]);
+    for (i = 0; i <= jk; ++i) {
+        for (j = 0, fw = lbl_80320170; j <= jx; ++j)
+            fw += x[j] * f[jx + i - j];
+        q[i] = fw;
+    }
+
+    jz = jk;
+recompute:
+    // Extract base-256 digits starting with the least significant.
+    for (i = 0, j = jz, z = q[jz]; j > 0; ++i, --j) {
+        fw = float(int(lbl_80320174 * z));
+        iq[i] = int(z - lbl_80320178 * fw);
+        z = q[j - 1] + fw;
+    }
+    z = fn_8003E180(z, q0);
+    z -= lbl_80320180 * fn_8003E0A8(z * lbl_8032017C);
+    n = int(z);
+    z -= float(n);
+    ih = 0;
+    if (q0 > 0) {
+        i = iq[jz - 1] >> (8 - q0);
+        n += i;
+        iq[jz - 1] -= i << (8 - q0);
+        ih = iq[jz - 1] >> (7 - q0);
+    } else if (q0 == 0) {
+        ih = iq[jz - 1] >> 8;
+    } else if (z >= lbl_80320184) {
+        ih = 2;
+    }
+
+    // Round up by complementing the fractional digits.
+    if (ih > 0) {
+        ++n;
+        carry = 0;
+        for (i = 0; i < jz; ++i) {
+            j = iq[i];
+            if (carry == 0) {
+                if (j != 0) {
+                    carry = 1;
+                    iq[i] = 0x100 - j;
+                }
+            } else {
+                iq[i] = 0xff - j;
+            }
+        }
+        if (q0 > 0) {
+            switch (q0) {
+            case 1: iq[jz - 1] &= 0x7f; break;
+            case 2: iq[jz - 1] &= 0x3f; break;
+            }
+        }
+        if (ih == 2) {
+            z = lbl_80320188 - z;
+            if (carry != 0)
+                z -= fn_8003E180(lbl_80320188, q0);
+        }
+    }
+
+    // Extend the convolution if cancellation consumed all guard digits.
+    if (z == lbl_80320170) {
+        j = 0;
+        for (i = jz - 1; i >= jk; --i)
+            j |= iq[i];
+        if (j == 0) {
+            for (k = 1; iq[jk - k] == 0; ++k) {}
+            for (i = jz + 1; i <= jz + k; ++i) {
+                f[jx + i] = float(ipio2[jv + i]);
+                for (j = 0, fw = lbl_80320170; j <= jx; ++j)
+                    fw += x[j] * f[jx + i - j];
+                q[i] = fw;
+            }
+            jz += k;
+            goto recompute;
+        }
+    }
+
+    if (z == lbl_80320170) {
+        --jz;
+        q0 -= 8;
+        while (iq[jz] == 0) {
+            --jz;
+            q0 -= 8;
+        }
+    } else {
+        z = fn_8003E180(z, -q0);
+        if (z >= lbl_80320178) {
+            fw = float(int(lbl_80320174 * z));
+            iq[jz] = int(z - lbl_80320178 * fw);
+            ++jz;
+            q0 += 8;
+            iq[jz] = int(fw);
+        } else {
+            iq[jz] = int(z);
+        }
+    }
+
+    // Multiply the fractional remainder by the split pi/2 table.
+    fw = fn_8003E180(lbl_80320188, q0);
+    for (i = jz; i >= 0; --i) {
+        q[i] = fw * float(iq[i]);
+        fw *= lbl_80320174;
+    }
+    for (i = jz; i >= 0; --i) {
+        for (fw = lbl_80320170, k = 0; k <= jp && k <= jz - i; ++k)
+            fw += lbl_80320FC4[k] * q[i + k];
+        fq[jz - i] = fw;
+    }
+    switch (prec) {
+    case 0:
+        fw = lbl_80320170;
+        for (i = jz; i >= 0; --i)
+            fw += fq[i];
+        y[0] = ih == 0 ? fw : -fw;
+        break;
+    case 1:
+    case 2:
+        fw = lbl_80320170;
+        for (i = jz; i >= 0; --i)
+            fw += fq[i];
+        y[0] = ih == 0 ? fw : -fw;
+        fw = fq[0] - fw;
+        for (i = 1; i <= jz; ++i)
+            fw += fq[i];
+        y[1] = ih == 0 ? fw : -fw;
+        break;
+    case 3:
+        for (i = jz; i > 0; --i) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        for (i = jz; i > 1; --i) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        for (fw = lbl_80320170, i = jz; i >= 2; --i)
+            fw += fq[i];
+        y[0] = ih == 0 ? fq[0] : -fq[0];
+        y[1] = ih == 0 ? fq[1] : -fq[1];
+        y[2] = ih == 0 ? fw : -fw;
+    }
+    return n & 7;
 }
 }
 
