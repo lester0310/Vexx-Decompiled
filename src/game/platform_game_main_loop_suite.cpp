@@ -2593,14 +2593,211 @@ long long fn_8003E3D4(long long x, int count) { RecoveryWordPair v, r; v.value=x
 }
 
 extern "C" {
+extern const unsigned char lbl_80321014[] __attribute__((section(".sdata2")));
+extern const unsigned char lbl_80321114[] __attribute__((section(".sdata2")));
+extern const unsigned char lbl_80321214[] __attribute__((section(".sdata2")));
+extern const unsigned char lbl_80321314[] __attribute__((section(".sdata2")));
+}
+
+namespace {
+typedef unsigned long long WideUnsigned;
+
+inline unsigned normalizationShift(unsigned word, const unsigned char* lengths) {
+    unsigned offset;
+    if (word <= 0xffff)
+        offset = word > 255 ? 8 : 0;
+    else {
+        int large = word > 0xffffff;
+        offset = (24 & -large) | 16;
+    }
+    return 32 - (lengths[word >> offset] + offset);
+}
+
+// Estimate one base-65536 quotient digit. The normalized divisor has its
+// top bit set, so at most two corrections are needed for its lower half.
+#define DIVIDE_DIGIT(partial, digit, divisor, result) do { \
+    unsigned estimate = partial / top; \
+    unsigned product = estimate * bottom; \
+    unsigned next = ((partial % top) << 16) | (digit); \
+    if (next < product) { \
+        --estimate; \
+        next += divisor; \
+        if (next >= divisor && next < product) { \
+            --estimate; \
+            next += divisor; \
+        } \
+    } \
+    partial = next - product; \
+    result = estimate; \
+} while (0)
+
+#define DIVIDE_WORD(hi, lo, divisor, quotient, remainder) do { \
+    unsigned top = divisor >> 16, bottom = divisor & 0xffff; \
+    unsigned partial = hi; \
+    unsigned qh, ql; \
+    DIVIDE_DIGIT(partial, (lo) >> 16, divisor, qh); \
+    DIVIDE_DIGIT(partial, (lo) & 0xffff, divisor, ql); \
+    remainder = partial; \
+    quotient = (qh << 16) | ql; \
+} while (0)
+
+#define MULTIPLY_WORDS(a, b, high, low) do { \
+    unsigned a0 = a & 0xffff, a1 = a >> 16; \
+    unsigned b0 = b & 0xffff, b1 = b >> 16; \
+    unsigned bottom = a0 * b0; \
+    unsigned middle = a0 * b1 + (bottom >> 16); \
+    unsigned cross = a1 * b0; \
+    unsigned top = a1 * b1; \
+    middle += cross; \
+    int noCarry = middle >= cross; \
+    unsigned mask = -noCarry; \
+    top = (top & mask) | ((top + 0x10000) & ~mask); \
+    high = top + (middle >> 16); \
+    low = (middle << 16) + (bottom & 0xffff); \
+} while (0)
+
+#define SUBTRACT_WORDS(high, low, dh, dl) do { \
+    unsigned difference = low - dl; \
+    high = high - dh - (difference > low); \
+    low = difference; \
+} while (0)
+
+inline WideUnsigned joinWords(unsigned high, unsigned low) {
+    RecoveryWordPair result;
+    result.words.high = high;
+    result.words.low = low;
+    return result.value;
+}
+
+inline WideUnsigned negateMagnitude(WideUnsigned value) {
+    RecoveryWordPair input;
+    input.value = value;
+    unsigned low = -input.words.low;
+    unsigned high = -input.words.high;
+    unsigned borrow = (low | input.words.low) >> 31;
+    return joinWords(high - borrow, low);
+}
+
+template<const unsigned char* lengths>
+inline WideUnsigned divideMagnitude(WideUnsigned dividend, WideUnsigned divisor,
+                                    WideUnsigned* remainder) {
+    RecoveryWordPair numerator, denominator;
+    numerator.value = dividend;
+    denominator.value = divisor;
+    unsigned high = numerator.words.high, low = numerator.words.low;
+    unsigned dh = denominator.words.high, dl = denominator.words.low;
+    unsigned upper, lower;
+
+    if (dh == 0) {
+        // A single-word divisor can produce two words of quotient.
+        unsigned shift;
+        if (dl > high) {
+            shift = normalizationShift(dl, lengths);
+            if (shift) {
+                high = (high << shift) | (low >> (32 - shift));
+                dl <<= shift;
+                low <<= shift;
+            }
+            DIVIDE_WORD(high, low, dl, lower, high);
+            upper = 0;
+        } else {
+            if (dl == 0)
+                dl = 1u / dl;
+            shift = normalizationShift(dl, lengths);
+            if (shift == 0) {
+                high -= dl;
+                upper = 1;
+            } else {
+                unsigned inverse = 32 - shift;
+                unsigned extra = high >> inverse;
+                high = (high << shift) | (low >> inverse);
+                dl <<= shift;
+                low <<= shift;
+                DIVIDE_WORD(extra, high, dl, upper, high);
+            }
+            DIVIDE_WORD(high, low, dl, lower, high);
+        }
+        if (remainder)
+            *remainder = joinWords(0, high >> shift);
+    } else if (dh > high) {
+        upper = lower = 0;
+        if (remainder)
+            *remainder = dividend;
+    } else {
+        upper = 0;
+        unsigned shift = normalizationShift(dh, lengths);
+        if (shift == 0) {
+            lower = 0;
+            // The quotient is at most one.
+            if ((high > dh) | (low >= dl)) {
+                lower = 1;
+                SUBTRACT_WORDS(high, low, dh, dl);
+            }
+            if (remainder)
+                *remainder = joinWords(high, low);
+        } else {
+            unsigned inverse = 32 - shift;
+            unsigned extra = high >> inverse;
+            dh = (dh << shift) | (dl >> inverse);
+            dl <<= shift;
+            high = (high << shift) | (low >> inverse);
+            low <<= shift;
+            DIVIDE_WORD(extra, high, dh, lower, high);
+
+            // Correct the quotient if the low divisor word causes a borrow.
+            unsigned ph, pl;
+            MULTIPLY_WORDS(lower, dl, ph, pl);
+            if (ph > high || ((ph == high) & (pl > low))) {
+                --lower;
+                SUBTRACT_WORDS(ph, pl, dh, dl);
+            }
+            if (remainder) {
+                SUBTRACT_WORDS(high, low, ph, pl);
+                *remainder = joinWords(high >> shift, (high << inverse) | (low >> shift));
+            }
+        }
+    }
+    return joinWords(upper, lower);
+}
+#undef DIVIDE_DIGIT
+#undef DIVIDE_WORD
+#undef MULTIPLY_WORDS
+#undef SUBTRACT_WORDS
+}
+
+extern "C" {
 // 0x8003E414 (1424 bytes): fn_8003E414
-void fn_8003E414() {
+long long fn_8003E414(long long a, long long b) {
+    WideUnsigned x = a, y = b;
+    int negative = 0;
+    if (a < 0) {
+        x = negateMagnitude(x);
+        negative = -1;
+    }
+    if (b < 0) {
+        y = negateMagnitude(y);
+        negative = ~negative;
+    }
+    WideUnsigned quotient = divideMagnitude<lbl_80321014>(x, y, 0);
+    return negative ? negateMagnitude(quotient) : quotient;
 }
 }
 
 extern "C" {
 // 0x8003E9A4 (92 bytes): __floatdidf
-void __floatdidf() {
+extern const double lbl_80259008, lbl_80259010, lbl_80259018;
+double __floatdidf(long long value) {
+    RecoveryWordPair input;
+    input.value = value;
+    ieee_double_shape_type packed;
+    packed.parts.msw = 0x43300000;
+    packed.parts.lsw = input.words.high ^ 0x80000000u;
+    double high = packed.value - lbl_80259008;
+    ieee_double_shape_type lower;
+    lower.parts.msw = 0x43300000;
+    lower.parts.lsw = input.words.low;
+    double low = lower.value - lbl_80259018;
+    return (high * lbl_80259010) * lbl_80259010 + low;
 }
 }
 
@@ -2611,19 +2808,30 @@ unsigned long long fn_8003EA00(unsigned long long x, int count) { RecoveryWordPa
 
 extern "C" {
 // 0x8003EA40 (1348 bytes): fn_8003EA40
-void fn_8003EA40() {
+long long fn_8003EA40(long long a, long long b) {
+    WideUnsigned x = a, y = b, remainder;
+    if (a < 0)
+        x = negateMagnitude(x);
+    if (b < 0)
+        y = negateMagnitude(y);
+    divideMagnitude<lbl_80321114>(x, y, &remainder);
+    return a < 0 ? negateMagnitude(remainder) : remainder;
 }
 }
 
 extern "C" {
 // 0x8003EF84 (1304 bytes): fn_8003EF84
-void fn_8003EF84() {
+WideUnsigned fn_8003EF84(WideUnsigned a, WideUnsigned b) {
+    return divideMagnitude<lbl_80321214>(a, b, 0);
 }
 }
 
 extern "C" {
 // 0x8003F49C (1224 bytes): fn_8003F49C
-void fn_8003F49C() {
+WideUnsigned fn_8003F49C(WideUnsigned a, WideUnsigned b) {
+    WideUnsigned remainder;
+    divideMagnitude<lbl_80321314>(a, b, &remainder);
+    return remainder;
 }
 }
 
