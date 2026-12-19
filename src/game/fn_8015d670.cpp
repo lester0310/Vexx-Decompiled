@@ -1,86 +1,87 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015d670
 // Address: 0x8015D670 - 0x8015D888 (size 0x218)
-// Symbol: fn_8015D670
+// Symbol: fn_8015D670 (PS2 suggestion: CLoadingScreen::CLoadingScreen())
+
+struct VFn {
+    short adj;
+    short pad;
+    void* fn;
+};
+
+struct SpriteVtbl {
+    char pad0[32];
+    VFn setTex;   // 32
+    VFn setPos;   // 40
+    VFn setSize;  // 48
+};
+
+struct Sprite {
+    char pad0[16];
+    int flags;    // 16
+    char pad14[76 - 20];
+    SpriteVtbl* vtbl; // 76
+};
+
+struct LoadingScreen {
+    char pad0[608];
+    void* vtbl;          // 608
+    char pad264[640 - 612];
+    Sprite* logo;        // 640
+    Sprite* dots[8];     // 644
+    char pad2a4[680 - 676];
+    char view[4];        // 680
+};
+
+typedef void (*SetTexFn)(void*, int, const char*);
+typedef void (*SetFFFn)(void*, float, float);
 
 extern "C" {
 extern void* lbl_802B30B8;
 extern const char lbl_80274218[];
-extern const float lbl_80275648; // 1.3f
-extern const double lbl_80275650;
-extern const float lbl_80275658; // 0.111111f
-extern const float lbl_8027565C; // 0.4f
-extern const float lbl_80275660; // 0.45f
-extern const float lbl_80275664; // 1.0f
-extern const float lbl_80275668; // 0.5f
-extern const float lbl_8027566C; // 10000.0f
 extern const char lbl_80274260[];
 
 void fn_80208E2C(void*, int);
 void __ct__4viewFv(void*);
 void fn_8015DDC8(void*);
 void* __nw__FUi(unsigned int);
-void fn_8012FF64(void*, int);
+void* fn_8012FF64(void*, int);
 void fn_80130308(void*, float);
 void AddSprite__4CHUDPv(void*, void*);
 void ENG_GetResolution__FRiRi(int&, int&);
 void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
 
-void fn_8015D670(char* self) {
+LoadingScreen* fn_8015D670(LoadingScreen* self) {
     fn_80208E2C(self, 0);
-
-    *(void**)(self + 608) = &lbl_802B30B8;
-    __ct__4viewFv(self + 680);
+    self->vtbl = &lbl_802B30B8;
+    __ct__4viewFv(self->view);
     fn_8015DDC8(self);
 
     for (int i = 0; i < 8; ++i) {
-        char* spr = (char*)__nw__FUi(80);
-        fn_8012FF64(spr, 1);
-        *(void**)(self + 644 + i * 4) = spr;
-
-        char* vtbl = *(char**)(spr + 76);
-        short adj = *(short*)(vtbl + 32);
-        void (*setTex)(void*, int, const char*) = *(void (**)(void*, int, const char*))(vtbl + 36);
-        setTex(spr + adj, 0, lbl_80274218);
-
-        *(int*)(spr + 16) = 0;
-
-        char* vtbl2 = *(char**)(spr + 76);
-        short adj2 = *(short*)(vtbl2 + 48);
-        void (*setSize)(void*, float, float) = *(void (**)(void*, float, float))(vtbl2 + 52);
-        setSize(spr + adj2, lbl_80275648, lbl_80275648);
-
-        fn_80130308(spr, (float)(i + 1) * lbl_80275658);
-        AddSprite__4CHUDPv(self, spr);
+        self->dots[i] = (Sprite*)fn_8012FF64(__nw__FUi(80), 1);
+        Sprite* s = self->dots[i];
+        ((SetTexFn)s->vtbl->setTex.fn)((char*)s + s->vtbl->setTex.adj, 0, lbl_80274218);
+        self->dots[i]->flags = 0;
+        s = self->dots[i];
+        ((SetFFFn)s->vtbl->setSize.fn)((char*)s + s->vtbl->setSize.adj, 1.3f, 1.3f);
+        fn_80130308(self->dots[i], (float)(i + 1) * (1.0f / 9.0f));
+        AddSprite__4CHUDPv(self, self->dots[i]);
     }
 
-    char* spr2 = (char*)__nw__FUi(80);
-    fn_8012FF64(spr2, 1);
-    *(void**)(self + 640) = spr2;
+    self->logo = (Sprite*)fn_8012FF64(__nw__FUi(80), 1);
+    Sprite* s = self->logo;
+    ((SetTexFn)s->vtbl->setTex.fn)((char*)s + s->vtbl->setTex.adj, 0, lbl_80274260);
+    self->logo->flags = 0;
+    Sprite* s2 = self->logo;
+    ((SetFFFn)s2->vtbl->setPos.fn)((char*)s2 + s2->vtbl->setPos.adj, 0.4f, 0.45f);
+    Sprite* s3 = self->logo;
+    ((SetFFFn)s3->vtbl->setSize.fn)((char*)s3 + s3->vtbl->setSize.adj, 1.0f, 1.0f);
+    AddSprite__4CHUDPv(self, self->logo);
 
-    char* vtbl = *(char**)(spr2 + 76);
-    short adj = *(short*)(vtbl + 32);
-    void (*setTex)(void*, int, const char*) = *(void (**)(void*, int, const char*))(vtbl + 36);
-    setTex(spr2 + adj, 0, lbl_80274260);
-
-    *(int*)(spr2 + 16) = 0;
-
-    char* vtbl3 = *(char**)(spr2 + 76);
-    short adj3 = *(short*)(vtbl3 + 40);
-    void (*setPos)(void*, float, float) = *(void (**)(void*, float, float))(vtbl3 + 44);
-    setPos(spr2 + adj3, lbl_8027565C, lbl_80275660);
-
-    char* vtbl4 = *(char**)(spr2 + 76);
-    short adj4 = *(short*)(vtbl4 + 48);
-    void (*setSize)(void*, float, float) = *(void (**)(void*, float, float))(vtbl4 + 52);
-    setSize(spr2 + adj4, lbl_80275664, lbl_80275664);
-
-    AddSprite__4CHUDPv(self, spr2);
-
-    int width = 0, height = 0;
+    int width, height;
     ENG_GetResolution__FRiRi(width, height);
-
-    SetZLimits__4viewff(self + 680, lbl_80275668, lbl_8027566C);
-    SetViewport__4viewiiii(self + 680, 0, 0, width, height);
+    SetZLimits__4viewff(self->view, 0.5f, 10000.0f);
+    SetViewport__4viewiiii(self->view, 0, 0, width, height);
+    return self;
 }
 }

@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_80175bfc
+// Vexx (GJXP51) - fn_80175bfc
 // Address: 0x80175BFC - 0x80176224 (size 0x628)
-// Symbol: fn_80175BFC (fn_80175BFC)
+// Symbol: fn_80175BFC (PS2: CPlayerObject::HandleDamage(CDamageInfo&, int))
 
 extern "C" {
 extern const float lbl_8027A4D0; // 0.0f
@@ -8,233 +8,241 @@ extern const double lbl_8027A4D8;
 extern const float lbl_8027A4E0; // 0.99999f
 extern const float lbl_8027A4E4; // 1e+06f
 extern const char lbl_8027A4C0[]; // "podl"
-extern void* lbl_802A7A00;
+extern int lbl_802A7A00;
 extern void* _g_JinxedGame;
-extern void* lbl_802A7D00;
+extern char lbl_802A7D00;
 
 int fn_80196A84(void*);
 char* x_strstr__FPCcT0(const char*, const char*);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 float* fn_800D231C(void*);
 int fn_80043CC8(void*, void*);
-void fn_800CB9A0(void*, void*, void*);
+void fn_800CB9A0(void*, void*, int);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void fn_8017E6E0(void*);
 void fn_80197860(void*, int);
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
 void fn_801C9414(void*, void*);
 void SetHealthInHistory__13CPlayerObjecti(void*, int);
+}
 
-void fn_80175BFC(char* self, char* arg1, void* arg2) {
-    float fval = *(float*)arg1;
-    if (fval > lbl_8027A4D0) {
-        if ((float)(int)fval != fval) {
-            fval = (float)(int)(fval + lbl_8027A4E0);
+struct CDamageInfo {
+    float amount;
+    int type;
+    char* source;
+};
+
+static inline float GetHealth(char* self) {
+    char* h = *(char**)(self + 512);
+    return (h != 0) ? *(float*)(h + 4) : lbl_8027A4D0;
+}
+
+static inline int IsDead(char* self) {
+    char* h = *(char**)(self + 512);
+    return (h == 0) || (*(float*)(h + 4) <= lbl_8027A4D0);
+}
+
+static inline int GetMoveState(char* self) {
+    int* p = *(int**)(self + 324);
+    return (p != 0) ? *p : 0;
+}
+
+static inline void SetAnimState(char* self, int st) {
+    char* vt = *(char**)(self + 608);
+    typedef void (*Fn)(char*, int);
+    ((Fn)*(void**)(vt + 612))(self + *(short*)(vt + 608), st);
+}
+
+static inline char* DynamicCastPlayer(char* actor) {
+    char* target;
+    if (actor != 0) {
+        typedef const void* (*InfoFn)(void*);
+        char* vt = *(char**)(actor + 608);
+        const void* info = ((InfoFn)*(void**)(vt + 12))(actor + *(short*)(vt + 8));
+        const void* tt = &lbl_802A7D00;
+        int ok = (tt == info) ||
+            (info != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(tt, *(const void* const*)info) != 0);
+        if (ok == 0) target = 0; else target = actor;
+    } else {
+        target = 0;
+    }
+    return target;
+}
+
+extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
+    float amount = info->amount;
+    if (amount > lbl_8027A4D0) {
+        if (amount != (float)(int)amount) {
+            amount = (float)(int)(amount + lbl_8027A4E0);
         }
     }
 
-    int type = *(int*)(arg1 + 4);
-    int r29 = 0;
-    int r31 = 0;
+    int anim;
+    int knock;
+    float tmp;
 
-    switch (type) {
+    switch (info->type) {
     case 0:
+        anim = 0;
         if (fn_80196A84(self) != 0) {
-            r29 = 119;
+            anim = 119;
         }
+        knock = 0;
         break;
     case 1:
-        r29 = 121;
-        r31 = 1;
+        anim = 121;
+        knock = 1;
         break;
     case 2:
-        r29 = 121;
-        fval = lbl_8027A4E4;
-        r31 = 1;
+        anim = 121;
+        amount = lbl_8027A4E4;
+        knock = 1;
         break;
     case 3:
-        r29 = 120;
+        anim = 120;
+        knock = 0;
         break;
     case 4:
-        r29 = 119;
+        anim = 119;
+        knock = 0;
         break;
     case 5:
-        r29 = 122;
-        r31 = 1;
+        anim = 122;
+        knock = 1;
         break;
     case 6:
-        r29 = 123;
+        anim = 123;
+        knock = 0;
         break;
     case 8:
+        anim = 124;
+        knock = 1;
+        break;
     case 9:
-        r29 = 124;
-        r31 = 1;
+        anim = 124;
+        knock = 1;
         break;
     case 10:
-        {
-            char* p88 = *(char**)(self + 88);
-            const char* name = *(const char**)(p88 + 44);
-            r29 = 130;
-            if (x_strstr__FPCcT0(name, lbl_8027A4C0) != 0) {
-                r31 = 1;
-            }
+        anim = 130;
+        knock = 0;
+        if (x_strstr__FPCcT0(*(const char**)(*(char**)(self + 88) + 44), lbl_8027A4C0) != 0) {
+            knock = 1;
         }
+        break;
+    case 7:
+        anim = 0;
+        knock = 0;
         break;
     default:
-        r29 = 0;
-        r31 = 0;
+        anim = 0;
+        knock = 0;
         break;
     }
 
-    if (r31 != 0) {
+    if (knock != 0) {
         RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 8192);
-        float* pF = fn_800D231C(self);
-        pF[6] = lbl_8027A4D0;
-        *(float*)(self + 2100) = lbl_8027A4D0;
+        float zero = lbl_8027A4D0;
+        fn_800D231C(self)[6] = zero;
+        *(float*)(self + 2100) = zero;
     }
 
-    int r27 = 0;
-    if (r31 == 0) {
+    int ignore = 0;
+    if (knock == 0) {
         unsigned int flags = *(unsigned int*)(self + 64);
-        if ((flags & 8192) == 0 &&
-            *(float*)(self + 2100) <= lbl_8027A4D0 &&
-            (flags & 0x40000) != 0 &&
-            *(unsigned char*)(self + 46) != 0 &&
-            *(int*)&lbl_802A7A00 == 0 &&
-            fn_80043CC8(_g_JinxedGame, *(void**)(self + 1464)) == 0 &&
-            *(int*)(self + 2220) != 2)
+        if (((flags ^ 8192) & 8192) == 0 ||
+            *(float*)(self + 2100) > lbl_8027A4D0 ||
+            (flags & 0x40000) == 0 ||
+            *(unsigned char*)(self + 46) == 0 ||
+            lbl_802A7A00 != 0 ||
+            fn_80043CC8(_g_JinxedGame, *(void**)(self + 1464)) != 0 ||
+            *(int*)(self + 2220) == 2 ||
+            GetMoveState(self) == 27)
         {
-            int* p144 = *(int**)(self + 324);
-            int m0 = (p144 != 0) ? *p144 : 0;
-            if (m0 != 27) {
-                char* p512 = *(char**)(self + 512);
-                float f13 = (p512 != 0) ? *(float*)(p512 + 24) : lbl_8027A4D0;
-                if (f13 > lbl_8027A4D0) {
-                    r27 = 1;
-                }
-            } else {
-                r27 = 1;
-            }
+            ignore = 1;
         } else {
-            r27 = 1;
-        }
-    }
-
-    char* p88 = *(char**)(self + 88);
-    if ((*(int*)(p88 + 76) & 1) != 0) {
-        r27 = 1;
-    }
-
-    char* p512 = *(char**)(self + 512);
-    if (p512 == 0 || *(float*)(p512 + 4) <= lbl_8027A4D0) {
-        r27 = 1;
-    }
-
-    if (fval < lbl_8027A4D0) {
-        fn_800CB9A0(self, arg1, arg2);
-    } else if (r27 == 0) {
-        float* pF = fn_800D231C(self);
-        pF[6] = 0.0f;
-        int camFollow = FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 88));
-        if ((camFollow & 16) != 0) {
-            char* pCam = *(char**)(self + 88);
-            char* p940 = *(char**)(pCam + 940);
-            char* p608 = *(char**)(p940 + 608);
-            short off = *(short*)(p608 + 824);
-            void (*fn)(char*, char*, int, int, float) = *(void (**)(char*, char*, int, int, float))(p608 + 828);
-            fn(p940 + off, self, *(int*)(arg1 + 4), *(int*)(arg1 + 8), fval);
-            fval = 0.0f;
-            r31 = 1;
-        }
-
-        if (*(int*)(self + 3376) == 0) {
-            int* p144 = *(int**)(self + 324);
-            int m0 = (p144 != 0) ? *p144 : 0;
-            if (m0 != 7) {
-                goto check_r31;
+            // Shared function-scope `tmp` (assigned again below) keeps the
+            // retail if/else arm shape: `fmr` in the else arm, zero reloaded at the join.
+            char* h = *(char**)(self + 512);
+            float sh;
+            if (h != 0) {
+                tmp = *(float*)(h + 24);
+                sh = tmp;
+            } else {
+                sh = lbl_8027A4D0;
+            }
+            if (sh > lbl_8027A4D0) {
+                ignore = 1;
             }
         }
-        fn_8017E6E0(self);
-        {
-            char* p608 = *(char**)(self + 608);
-            short off = *(short*)(p608 + 608);
-            void (*fn)(char*, int) = *(void (**)(char*, int))(p608 + 612);
-            fn(self + off, 1);
+    }
+
+    if ((*(int*)(*(char**)(self + 88) + 76) & 1) != 0) {
+        ignore = 1;
+    }
+
+    if (IsDead(self)) {
+        ignore = 1;
+    }
+
+    if (amount < lbl_8027A4D0) {
+        fn_800CB9A0(self, info, arg2);
+    } else if (ignore == 0) {
+        int handled = 0;
+        tmp = lbl_8027A4D0;
+        fn_800D231C(self)[6] = tmp;
+        if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 88)) & 16) != 0) {
+            char* cam = *(char**)(*(char**)(self + 88) + 940);
+            char* vt = *(char**)(cam + 608);
+            typedef void (*Fn)(char*, char*, int, char*, float);
+            ((Fn)*(void**)(vt + 828))(cam + *(short*)(vt + 824), self, info->type, info->source, amount);
+            amount = lbl_8027A4D0;
+            handled = 1;
         }
 
-    check_r31:
-        if (r31 == 0) {
-            *(int*)(self + 640) = 0;
-            *(int*)(self + 632) = 0;
-            *(int*)(self + 636) = 0;
-            fn_80197860(self, r29);
-            *(float*)arg1 = fval;
-            fn_800CB9A0(self, arg1, arg2);
+        int b = (*(int*)(self + 3376) != 0);
+        if (b || GetMoveState(self) == 7) {
+            fn_8017E6E0(self);
+            SetAnimState(self, 1);
+        }
+
+        if (handled == 0) {
+            *(int*)(self + 632) = handled;
+            *(int*)(self + 636) = handled;
+            *(int*)(self + 640) = handled;
+            fn_80197860(self, anim);
+            info->amount = amount;
+            fn_800CB9A0(self, info, arg2);
             fn_80197860(self, 0);
 
-            char* cur512 = *(char**)(self + 512);
-            if (cur512 != 0 && *(float*)(cur512 + 4) > lbl_8027A4D0) {
-                int aType = *(int*)(arg1 + 4);
-                if (aType >= 6) {
-                    if (aType <= 7) {
-                        if (*(char**)(arg1 + 8) != self) {
-                            char* p608_a = *(char**)(self + 608);
-                            short off_a = *(short*)(p608_a + 608);
-                            void (*fn_a)(char*, int) = *(void (**)(char*, int))(p608_a + 612);
-                            fn_a(self + off_a, 0);
-
-                            char* p608_b = *(char**)(self + 608);
-                            short off_b = *(short*)(p608_b + 608);
-                            void (*fn_b)(char*, int) = *(void (**)(char*, int))(p608_b + 612);
-                            fn_b(self + off_b, 111);
-                        }
-                    } else if (aType == 10) {
-                        char* p608_c = *(char**)(self + 608);
-                        short off_c = *(short*)(p608_c + 608);
-                        void (*fn_c)(char*, int) = *(void (**)(char*, int))(p608_c + 612);
-                        fn_c(self + off_c, 0);
-
-                        char* p608_d = *(char**)(self + 608);
-                        short off_d = *(short*)(p608_d + 608);
-                        void (*fn_d)(char*, int) = *(void (**)(char*, int))(p608_d + 612);
-                        fn_d(self + off_d, 130);
+            if (!IsDead(self)) {
+                switch (info->type) {
+                case 6:
+                case 7:
+                    if (info->source != self) {
+                        SetAnimState(self, 0);
+                        SetAnimState(self, 111);
                     }
+                    break;
+                case 10:
+                    SetAnimState(self, 0);
+                    SetAnimState(self, 130);
+                    break;
                 }
             }
 
-            char* p512_check = *(char**)(self + 512);
-            if (p512_check != 0 && *(float*)(p512_check + 4) > lbl_8027A4D0) {
-                if (*(int*)(arg1 + 4) == 0) {
-                    char* targetActor = *(char**)(arg1 + 8);
-                    if (targetActor != 0) {
-                        char* p608 = *(char**)(targetActor + 608);
-                        short off = *(short*)(p608 + 8);
-                        void* (*dynFn)(char*) = *(void* (**)(char*))(p608 + 12);
-                        void* dynInfo = dynFn(targetActor + off);
-
-                        int isHierarchy = 0;
-                        if (dynInfo == &lbl_802A7D00) {
-                            isHierarchy = 1;
-                        } else if (dynInfo != 0) {
-                            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(&lbl_802A7D00, *(void**)dynInfo) != 0) {
-                                isHierarchy = 1;
-                            }
-                        }
-
-                        void* casted = (isHierarchy != 0) ? targetActor : 0;
-                        if (casted != 0) {
-                            fn_801C9414(casted, self);
-                        }
+            if (!IsDead(self) && info->type == 0) {
+                char* src = info->source;
+                if (src != 0) {
+                    char* p = DynamicCastPlayer(src);
+                    if (p != 0) {
+                        fn_801C9414(p, self);
                     }
                 }
             }
         }
     }
 
-    char* final512 = *(char**)(self + 512);
-    if (final512 != 0 && *(float*)(final512 + 4) > lbl_8027A4D0) {
-        float h = (final512 != 0) ? *(float*)(final512 + 4) : lbl_8027A4D0;
-        SetHealthInHistory__13CPlayerObjecti(self, (int)h);
+    if (!IsDead(self)) {
+        SetHealthInHistory__13CPlayerObjecti(self, (int)GetHealth(self));
     }
-}
 }

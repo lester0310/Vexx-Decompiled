@@ -725,6 +725,7 @@ game/fn_8015d644.cpp:
 
 game/fn_8015d670.cpp:
 	.text       start:0x8015D670 end:0x8015D888
+	.rodata     start:0x80275648 end:0x80275670
 
 game/fn_8015d888.cpp:
 	.text       start:0x8015D888 end:0x8015DD20
@@ -1376,6 +1377,7 @@ game/fn_80170988.cpp:
 
 game/fn_80170d80.cpp:
 	.text       start:0x80170D80 end:0x801710F0
+	.rodata     start:0x8027A2B4 end:0x8027A2CC
 
 game/fn_801710f0.cpp:
 	.text       start:0x801710F0 end:0x8017124C
@@ -1485,6 +1487,7 @@ game/fn_80175a7c.cpp:
 
 game/fn_80175bfc.cpp:
 	.text       start:0x80175BFC end:0x80176224
+	.rodata     start:0x8027A4D8 end:0x8027A4E0
 
 game/fn_80176224.cpp:
 	.text       start:0x80176224 end:0x80176394
