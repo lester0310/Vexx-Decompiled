@@ -12,7 +12,7 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **92/350 byte-exact** and committed (latest `R6HASH`). `verify_unit.py --all`
+- **92/350 byte-exact** and committed (latest `ed8d32b`). `verify_unit.py --all`
   = 92 OK / 258 FAIL; `asmcheck.py` = 0 asm instructions. Baseline was 3/350
   (trivial 4 B `blr` stubs); reconstruction started from 43/350 and this run
   advanced it to 92/350 over six committed rounds (see Progress log below).
@@ -61,7 +61,7 @@ planning the next round.
 | `8555f4f` | 2 r3 — near-miss | 2 | 74/350 | `fn_8012E77C`, `fn_8013046C` carried-over fixes |
 | `16345cb` | 2 r4 — cross-unit | 6 | 80/350 | `Initialize__23CCompiledTextFileParserFv`, `fn_8012AFD0`, `fn_80126744`, `fn_801272C8`, `fn_80127768`, `fn_8012BAF8` |
 | b2f3284 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
-| R6HASH | 6 — Tier B remainder | 10 | 92/350 | fn_8012595C, fn_80126558, fn_8012A448, fn_8012A6B0, Find, CActorInstanceValues::__ct/ResetValues, CMaterialList::__ct, AddEffectItem, fn_8012757C (loop lever) |
+| ed8d32b | 6 — Tier B remainder | 10 | 92/350 | fn_8012595C, fn_80126558, fn_8012A448, fn_8012A6B0, Find, CActorInstanceValues::__ct/ResetValues, CMaterialList::__ct, AddEffectItem, fn_8012757C (loop lever) |
 
 Tier B is now nearly consumed. Remaining Tier B watch-items / likely skips:
 FP-heavy `fn_80126510`, `fn_8012B010`, `fn_80130224`, the `x_` math
