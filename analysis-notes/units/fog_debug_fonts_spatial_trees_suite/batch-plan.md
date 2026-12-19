@@ -51,8 +51,8 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 Full per-function lists are regenerable from the source headers + retail asm
 (`auto_01_801236B8_text.s`); the tier tables above are the working index. Note:
 the tier counts are from the 43/350 starting point and are now stale — Tier A
-(5) and much of Tier B have been consumed by rounds 1–4; regenerate before
-planning the next round.
+(5) and most of Tier B were consumed by rounds 1–6, and round 7 (`8177fa3`)
+took 11 more from Tier C; regenerate before planning the next round.
 
 ## Progress log
 
@@ -90,7 +90,9 @@ then Tier D.
    tree accessors first; the `x_` math (`x_log10`/`x_cos`/`x_acos`/`x_tan`/`x_sqrt`)
    are FP-codegen watch-items.
 3. **Batches 5–8** — Tier C, 64 funcs, 4 rounds (~16 each). Container/tree/effect/
-   bitmap accessors and ctors; `x_1oversqrt`/`x_sqrt` watch.
+   bitmap accessors and ctors; `x_1oversqrt`/`x_sqrt` watch. **Started in round 7
+   (`8177fa3`): 11 matched → ~53 Tier C funcs left**; the 9 round-7 stubbed
+   near-misses are re-probe candidates for the next Tier C round.
 4. **Batches 9–13** — Tier D, 82 funcs, 5 rounds (~16 each). Named member fns;
    `x_` math (`x_atan`/`x_ceil`/`x_floor`/`x_ModAngle`/`x_asin`/`x_ldexp`) watch.
 5. **Batches 14–19** — Tier E, 91 funcs, grouped by family:
@@ -146,3 +148,22 @@ inline asm or register pins in promoted source.
 - Reference-order lever for global `.bss` stores; inline literals (drop named
   temps) to keep retail constant registers; `volatile` word-indexed stores to
   pin store order against the scheduler.
+- **Round 7 levers** (playbook rows added in `8177fa3`):
+  - *Loaded compare value doubles as the first call arg*: load once into a
+    named local used for both the condition and the callee's first argument;
+    ProDG keeps the load register as the argument instead of a scratch `r0`
+    (fn_80130548 17/17, Render 19/19).
+  - *Inverted condition flips the fall-through polarity*: write
+    `if (x == 0) A else B` instead of `if (x != 0) B else A` so the arm
+    retail falls through to is the source's then-arm (PrintDumpInfo 18/18,
+    FirstActorByName 20/20).
+  - *Result pseudo for li-before-branch / single exit*:
+    `int result = 0; if (cond) { ...; result = 1; } return result;` yields
+    retail's pre-branch `li` and single-exit `mr r3,rX`
+    (CCompiledTextPart::Get 23/23).
+  - *Argument register mapping via parameter order*: order int/float params so
+    they land in the exact retail registers (fn_8013011C 16/19 — partial,
+    residual float load-order schedule).
+  - *Rotated walk-to-tail loop* (fn_8013877C 56/68) and *addi/store interleave*
+    (__ct__7CEffectFv 16/18, fn_8013058C 14/18, fn_8012BD28 15/18) remain open
+    near-miss classes for re-probe.
