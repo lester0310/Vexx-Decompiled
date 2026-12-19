@@ -1396,31 +1396,6 @@ int fn_8003C638(const char *s1, const char *s2) {
 
 extern "C" {
 // 0x8003C6E0 (908 bytes): fn_8003C6E0
-void fn_8003C6E0() {
-}
-}
-
-extern "C" {
-// 0x8003CA6C (300 bytes): fn_8003CA6C
-void fn_8003CA6C() {
-}
-}
-
-extern "C" {
-// 0x8003CB98 (364 bytes): fn_8003CB98
-/* newlib 1.8.2 libm/math/s_floor.c */
-
-/* @(#)s_floor.c 5.1 93/09/24 */
-/*
- * ====================================================
- * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
- *
- * Developed at SunPro, a Sun Microsystems, Inc. business.
- * Permission to use, copy, modify, and distribute this
- * software is freely granted, provided that this notice
- * is preserved.
- * ====================================================
- */
 /* A union which permits us to convert between a double and two 32 bit ints.  */
 typedef union {
     double value;
@@ -1446,6 +1421,189 @@ typedef union {
         iw_u.parts.lsw = (ix1); \
         (d) = iw_u.value; \
     } while (0)
+extern const double lbl_80320AE0[] __attribute__((section(".sdata2")));
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+double fn_8003C6E0(double x, double y)
+{
+    int n;
+    int hx, hy, hz, ix, iy, sx, i;
+    unsigned int lx, ly, lz;
+
+    EXTRACT_WORDS(hx, lx, x);
+    EXTRACT_WORDS(hy, ly, y);
+    sx = hx & 0x80000000;
+    hx ^= sx;
+    hy &= 0x7fffffff;
+
+    if ((((hy | ly) == 0) | (hx >= 0x7ff00000)) || ((hy | ((ly | -ly) >> 31)) > 0x7ff00000))
+        return (x*y)/(x*y);
+    if (hx <= hy) {
+        if ((hx < hy) | (lx < ly))
+            return x;
+        if (lx == ly)
+            return lbl_80320AE0[(unsigned int)sx >> 31];
+    }
+
+    if (hx < 0x00100000) {
+        if (hx == 0) {
+            i = lx;
+            ix = -1043;
+            while (i > 0) {
+                i = int(unsigned(i) << 1);
+                --ix;
+            }
+        } else {
+            i = (hx << 11);
+            ix = -1022;
+            while (i > 0) {
+                i = int(unsigned(i) << 1);
+                --ix;
+            }
+        }
+    } else {
+        ix = (hx >> 20) - 1023;
+    }
+
+    if (hy < 0x00100000) {
+        if (hy == 0) {
+            i = ly;
+            iy = -1043;
+            while (i > 0) {
+                i = int(unsigned(i) << 1);
+                --iy;
+            }
+        } else {
+            i = (hy << 11);
+            iy = -1022;
+            while (i > 0) {
+                i = int(unsigned(i) << 1);
+                --iy;
+            }
+        }
+    } else {
+        iy = (hy >> 20) - 1023;
+    }
+
+    if (ix >= -1022)
+        hx = 0x00100000 | (0x000fffff & hx);
+    else {
+        n = -1022 - ix;
+        if (n <= 31) {
+            hx = (hx << n) | (lx >> (32 - n));
+            lx <<= n;
+        } else {
+            hx = lx << (n - 32);
+            lx = 0;
+        }
+    }
+
+    if (iy >= -1022)
+        hy = 0x00100000 | (0x000fffff & hy);
+    else {
+        n = -1022 - iy;
+        if (n <= 31) {
+            hy = (hy << n) | (ly >> (32 - n));
+            ly <<= n;
+        } else {
+            hy = ly << (n - 32);
+            ly = 0;
+        }
+    }
+
+    // Subtract aligned significands, propagating the low-word borrow.
+    n = ix - iy;
+    for (;;) {
+        int old = n--;
+        if (!old)
+            break;
+
+        hz = hx - hy;
+        lz = lx - ly;
+        int noBorrow = lx >= ly;
+        unsigned keep = -noBorrow;
+        hz = (hz & keep) | ((hz - 1) & ~keep);
+        if (hz < 0) {
+            hx = hx + hx + (lx >> 31);
+            lx += lx;
+        } else {
+            if ((hz | lz) == 0)
+                return lbl_80320AE0[(unsigned int)sx >> 31];
+            hx = hz + hz + (lz >> 31);
+            lx = lz + lz;
+        }
+    }
+
+    hz = hx - hy;
+    lz = lx - ly;
+    int noBorrow = lx >= ly;
+    unsigned keep = -noBorrow;
+    hz = (hz & keep) | ((hz - 1) & ~keep);
+    if (hz >= 0) {
+        hx = hz;
+        lx = lz;
+    }
+    if ((hx | lx) == 0)
+        return lbl_80320AE0[(unsigned int)sx >> 31];
+
+    while (hx < 0x00100000) {
+        hx = hx + hx + (lx >> 31);
+        lx = lx + lx;
+        iy -= 1;
+    }
+
+    if (iy >= -1022) {
+        hx = ((hx - 0x00100000) | ((iy + 1023) << 20));
+        INSERT_WORDS(x, hx | sx, lx);
+    } else {
+        n = -1022 - iy;
+        if (n <= 20) {
+            lx = (lx >> n) | ((unsigned int)hx << (32 - n));
+            hx >>= n;
+        } else if (n <= 31) {
+            lx = (hx << (32 - n)) | (lx >> n);
+            hx = sx;
+        } else {
+            lx = hx >> (n - 32);
+            hx = sx;
+        }
+        INSERT_WORDS(x, hx | sx, lx);
+        x *= 1.0;
+    }
+    return x;
+}
+}
+
+extern "C" {
+// 0x8003CA6C (300 bytes): fn_8003CA6C
+void fn_8003CA6C() {
+}
+}
+
+extern "C" {
+// 0x8003CB98 (364 bytes): fn_8003CB98
+/* newlib 1.8.2 libm/math/s_floor.c */
+
+/* @(#)s_floor.c 5.1 93/09/24 */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
 extern double lbl_80320028 __attribute__((section(".sdata")));
 extern double lbl_80320030 __attribute__((section(".sdata")));
 double fn_8003CB98(double x) {
