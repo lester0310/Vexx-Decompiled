@@ -2,9 +2,9 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 43/350
+score: 71/350
 updated: 2026-12-19
-levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix]
+levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning]
 ---
 
 # fog_debug_fonts_spatial_trees_suite
@@ -75,6 +75,26 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   declaration (`void* (*)(unsigned int, ...)`) makes ProDG emit a retail-
   absent `crclr 4*cr1+eq` before `blrl`; a non-variadic declaration (cast at
   the 3-arg call site for __nwa__) matches 11/11. asmcheck 0.
+- 2026-12-19 (batch 2 round 2): Tier B wrappers + .bss accessors, 12
+  functions, all OK → 71/350. Six 44-byte wrappers (fn_80123AB8/fn_80123AE4/
+  fn_8012400C/fn_801240C0/fn_80129BA4/fn_801368C0) pass (1|0, 0xFFFF) to
+  unit-local init stubs whose signatures were widened to (int, int).
+  **New lever:** the unsigned 16-bit constant 0xFFFF materializes as
+  `li rD,0; ori rD,rD,0xffff` (matches retail), whereas -1 gives a single
+  `li rD,-1` — pass `0xFFFF`, not `-1`, for these wrappers. fn_80126214 =
+  conditional delete (andi. r4,1; beq; bl __builtin_delete). fn_801273EC =
+  CHotPoints::Add: stack-slot the point, pass &slot to fn_80248E84. fn_
+  8012A600 = CFloatingPhysics ctor zeroing six floats from lbl_8026F68C —
+  **lever:** a `volatile float*` base pins retail's store order (0x18,4,0xc,
+  8,0x10,0x14) against ProDG's store scheduler; self-return keeps the mr
+  r11,r3 base copy. fn_8013433C/36C/390 = byte/halfword/word array accesses
+  over the lbl_8030ACxx .bss globals (int base+index convention shared with
+  fn_80134234). Three near-misses reverted to stubs (documented for re-probe):
+  __ct__16CTumblingPhysicsFv (best 44/40 — f0 reload + r9/r11 base swap;
+  explicit zero/one vars mis-allocate to 2/10), fn_8012D97C (7/10
+  non-volatile — store scheduler moves [0x10] last; volatile pins order but
+  interleaves the prologue addi/srawi/li), fn_80134420 (byte-identical but
+  GCC swaps lbl_8030AC34/AC54 across r7/r11 → reloc mismatch). asmcheck 0.
 
 ## Blockers
 

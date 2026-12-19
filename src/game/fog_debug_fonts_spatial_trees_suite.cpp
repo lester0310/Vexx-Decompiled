@@ -64,23 +64,25 @@ public:
 };
 
 extern "C" {
-// 0x801236B8 (1024 bytes): fn_801236B8
-void fn_801236B8() {
+// 0x801236B8 (1024 bytes): fn_801236B8 — (int, int) signature for the wrapper
+// call sites below; body still a stub (Tier E).
+void fn_801236B8(int, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
 
 extern "C" {
-// 0x80123AB8 (44 bytes): fn_80123AB8
+// 0x80123AB8 (44 bytes): fn_80123AB8 — wrapper: fn_801236B8(1, 0xFFFF). The
+// unsigned 0xFFFF constant materializes as li r4,0 + ori r4,r4,0xffff (retail).
 void fn_80123AB8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_801236B8(1, 0xFFFF);
 }
 }
 
 extern "C" {
-// 0x80123AE4 (44 bytes): fn_80123AE4
+// 0x80123AE4 (44 bytes): fn_80123AE4 — wrapper: fn_801236B8(0, 0xFFFF).
 void fn_80123AE4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_801236B8(0, 0xFFFF);
 }
 }
 
@@ -92,8 +94,9 @@ void fn_80123B10() {
 }
 
 extern "C" {
-// 0x80123C10 (884 bytes): fn_80123C10
-void fn_80123C10() {
+// 0x80123C10 (884 bytes): fn_80123C10 — (int, int) signature for the wrapper
+// call sites below; body still a stub (Tier E).
+void fn_80123C10(int, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -131,23 +134,24 @@ void fn_80123FC0() {
 }
 
 extern "C" {
-// 0x8012400C (44 bytes): fn_8012400C
+// 0x8012400C (44 bytes): fn_8012400C — wrapper: fn_80123C10(1, 0xFFFF).
 void fn_8012400C() {
+    fn_80123C10(1, 0xFFFF);
+}
+}
+
+extern "C" {
+// 0x80124038 (136 bytes): fn_80124038 — (int, int) signature for the wrapper
+// call sites below; body still a stub (Tier E).
+void fn_80124038(int, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
 
 extern "C" {
-// 0x80124038 (136 bytes): fn_80124038
-void fn_80124038() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x801240C0 (44 bytes): fn_801240C0
+// 0x801240C0 (44 bytes): fn_801240C0 — wrapper: fn_80124038(1, 0xFFFF).
 void fn_801240C0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_80124038(1, 0xFFFF);
 }
 }
 
@@ -302,9 +306,14 @@ void fn_80126170() {
 }
 
 extern "C" {
-// 0x80126214 (40 bytes): fn_80126214
-void fn_80126214() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __builtin_delete(void*);
+
+// 0x80126214 (40 bytes): fn_80126214 — conditional delete: if the flag's low
+// bit is set, delete self (retail: andi. r4,1; beq; bl __builtin_delete).
+void fn_80126214(void* self, unsigned int flags) {
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -629,9 +638,13 @@ int fn_801273CC() {
 }
 
 extern "C" {
-// 0x801273EC (40 bytes): fn_801273EC
-void fn_801273EC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80248E84(void*, void*);
+
+// 0x801273EC (40 bytes): fn_801273EC — CHotPoints::Add: store the point in a
+// stack slot and pass its address (retail: stw r4,8(r1); addi r4,r1,8; bl).
+void fn_801273EC(void* self, void* point) {
+    void* tmp = point;
+    fn_80248E84(self, &tmp);
 }
 }
 
@@ -772,8 +785,9 @@ void fn_80129114() {
 }
 
 extern "C" {
-// 0x80129590 (1092 bytes): fn_80129590
-void fn_80129590() {
+// 0x80129590 (1092 bytes): fn_80129590 — (int, int) signature for the wrapper
+// call sites below; body still a stub (Tier E).
+void fn_80129590(int, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -831,9 +845,9 @@ void fn_80129B0C() {
 }
 
 extern "C" {
-// 0x80129BA4 (44 bytes): fn_80129BA4
+// 0x80129BA4 (44 bytes): fn_80129BA4 — wrapper: fn_80129590(1, 0xFFFF).
 void fn_80129BA4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_80129590(1, 0xFFFF);
 }
 }
 
@@ -887,9 +901,20 @@ void __ct__16CTumblingPhysicsFv() {
 }
 
 extern "C" {
-// 0x8012A600 (40 bytes): fn_8012A600
-void fn_8012A600() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026F68C;
+
+// 0x8012A600 (40 bytes): fn_8012A600 — CFloatingPhysics ctor: zero six floats
+// at offsets 4..0x18 from lbl_8026F68C (0.0); field 0 untouched. Self-return
+// keeps the base copy (mr r11,r3); retail store order 0x18,4,0xc,8,0x10,0x14.
+void* fn_8012A600(void* self) {
+    volatile float* p = (volatile float*)self;
+    p[6] = lbl_8026F68C;
+    p[1] = lbl_8026F68C;
+    p[3] = lbl_8026F68C;
+    p[2] = lbl_8026F68C;
+    p[4] = lbl_8026F68C;
+    p[5] = lbl_8026F68C;
+    return self;
 }
 }
 
@@ -2023,23 +2048,37 @@ void fn_801342E0() {
 }
 
 extern "C" {
-// 0x8013433C (48 bytes): fn_8013433C
+// 0x8013433C (48 bytes): fn_8013433C — read byte b at [lbl_8030AC38 +
+// lbl_8030AC34], store (b<<16)|(b<<8)|b to lbl_8030AC3C (byte-replicate).
+// lbl_8030AC34/38/3C are declared int in the fn_80134234 block above.
 void fn_8013433C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC38;
+    unsigned char b = *(unsigned char*)(base + lbl_8030AC34);
+    lbl_8030AC3C = (b << 16) | (b << 8) | b;
 }
 }
 
 extern "C" {
-// 0x8013436C (36 bytes): fn_8013436C
+extern int lbl_8030AC40;
+extern int lbl_8030AC44;
+extern unsigned short lbl_8030AC4A;
+
+// 0x8013436C (36 bytes): fn_8013436C — array[lbl_8030AC40] = lbl_8030AC4A
+// (halfword store at base+index*2; retail add r9,r9,r9; sthx).
 void fn_8013436C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC44;
+    *(unsigned short*)(base + lbl_8030AC40 * 2) = lbl_8030AC4A;
 }
 }
 
 extern "C" {
-// 0x80134390 (36 bytes): fn_80134390
+extern int lbl_8030AC48;
+
+// 0x80134390 (36 bytes): fn_80134390 — array[lbl_8030AC40] = lbl_8030AC48
+// (word store at base+index*4; retail slwi r9,r9,2; stwx).
 void fn_80134390() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC44;
+    *(int*)(base + lbl_8030AC40 * 4) = lbl_8030AC48;
 }
 }
 
@@ -2285,8 +2324,9 @@ void fn_80136078() {
 }
 
 extern "C" {
-// 0x8013624C (60 bytes): fn_8013624C
-void fn_8013624C() {
+// 0x8013624C (60 bytes): fn_8013624C — (int, int) signature for the wrapper
+// call sites below; body still a stub.
+void fn_8013624C(int, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -2383,9 +2423,9 @@ void x_MinAngleDiff__Fff() {
 }
 
 extern "C" {
-// 0x801368C0 (44 bytes): fn_801368C0
+// 0x801368C0 (44 bytes): fn_801368C0 — wrapper: fn_8013624C(1, 0xFFFF).
 void fn_801368C0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_8013624C(1, 0xFFFF);
 }
 }
 
