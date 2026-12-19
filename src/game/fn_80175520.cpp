@@ -1,5 +1,26 @@
+extern "C" {
+extern const float lbl_8027A498; // 0.0f
+float x_sqrt__Ff(float x);
+}
+
 struct Vec3 {
     float x, y, z;
+
+    inline void Zero() {
+        float zero = lbl_8027A498;
+        x = y = z = zero;
+    }
+
+    inline Vec3& operator-=(const Vec3& rhs) {
+        x -= rhs.x;
+        y -= rhs.y;
+        z -= rhs.z;
+        return *this;
+    }
+
+    inline float Length() const {
+        return x_sqrt__Ff(x * x + y * y + z * z);
+    }
 };
 
 class CWallClimber {
@@ -7,30 +28,32 @@ public:
     Vec3 Position();
 };
 
-extern "C" {
-extern const float lbl_8027A498; // 0.0f
-float x_sqrt__Ff(float x);
+struct Self80175520 {
+    char pad0[0x9B4];
+    CWallClimber* climbers[3];
+    Vec3 pos0;    // 0x9C0
+    Vec3 pos1;    // 0x9CC
+    Vec3 posA;    // 0x9D8
+    Vec3 posB;    // 0x9E4
+    int lowIdx;   // 0x9F0
+    int highIdx;  // 0x9F4
+    int equal;    // 0x9F8
+    float dist;   // 0x9FC
+    float dy;     // 0xA00
+    float distXZ; // 0xA04
+    char pad1[0xA64 - 0xA08];
+    int idx;      // 0xA64
+};
 
-void fn_80175520(char* self) {
-    struct {
-        Vec3 tmp; // 8(r1)
-        int pad[3];
-    } loc;
+extern "C" void fn_80175520(Self80175520* self) {
+    self->pos0 = self->climbers[0]->Position();
+    self->pos1 = self->climbers[1]->Position();
 
-    CWallClimber** climbers = (CWallClimber**)(self + 0x9B4);
-    loc.tmp = climbers[0]->Position();
-    *(Vec3*)(self + 0x9C0) = loc.tmp;
-
-    loc.tmp = climbers[1]->Position();
-    *(Vec3*)(self + 0x9CC) = loc.tmp;
-
-    int idx = *(int*)(self + 0xA64);
-    if (idx != 2) {
-        loc.tmp = climbers[idx]->Position();
-        *(Vec3*)(self + 0x9D8) = loc.tmp;
+    if (self->idx != 2) {
+        self->posA = self->climbers[self->idx]->Position();
 
         int other;
-        switch (*(int*)(self + 0xA64)) {
+        switch (self->idx) {
         case 0:
             other = 1;
             break;
@@ -41,46 +64,33 @@ void fn_80175520(char* self) {
             other = 2;
             break;
         }
-        loc.tmp = climbers[other]->Position();
-        *(Vec3*)(self + 0x9E4) = loc.tmp;
+        self->posB = self->climbers[other]->Position();
     } else {
-        float zero = lbl_8027A498;
-        Vec3* v0 = (Vec3*)(self + 0x9D8);
-        Vec3* v1 = (Vec3*)(self + 0x9E4);
-        v0->y = zero;
-        v0->z = zero;
-        v0->x = zero;
-        v1->y = zero;
-        v1->z = zero;
-        v1->x = zero;
+        self->posA.Zero();
+        self->posB.Zero();
     }
 
-    float y0 = *(float*)(self + 0x9C4);
-    float y1 = *(float*)(self + 0x9D0);
-    *(int*)(self + 0x9F4) = 2;
-    *(int*)(self + 0x9F0) = 2;
-    *(int*)(self + 0x9F8) = 0;
+    float y0 = self->pos0.y;
+    float y1 = self->pos1.y;
+    self->lowIdx = 2;
+    self->highIdx = 2;
+    self->equal = 0;
     if (y0 > y1) {
-        *(int*)(self + 0x9F4) = 0;
-        *(int*)(self + 0x9F0) = 1;
+        self->highIdx = 0;
+        self->lowIdx = 1;
     } else if (y0 < y1) {
-        *(int*)(self + 0x9F0) = 0;
-        *(int*)(self + 0x9F4) = 1;
+        self->lowIdx = 0;
+        self->highIdx = 1;
     } else {
-        *(int*)(self + 0x9F8) = 1;
+        self->equal = 1;
     }
 
-    *(float*)(self + 0xA00) = *(float*)(self + 0x9DC) - *(float*)(self + 0x9E8);
+    self->dy = self->posA.y - self->posB.y;
 
-    Vec3* p0 = (Vec3*)(self + 0x9C0);
-    Vec3* p1 = (Vec3*)(self + 0x9CC);
-    loc.tmp = *p0;
-    loc.tmp.x -= p1->x;
-    loc.tmp.y -= p1->y;
-    loc.tmp.z -= p1->z;
-    *(float*)(self + 0x9FC) = x_sqrt__Ff(loc.tmp.x * loc.tmp.x + loc.tmp.y * loc.tmp.y + loc.tmp.z * loc.tmp.z);
+    Vec3 diff = self->pos0;
+    diff -= self->pos1;
+    self->dist = diff.Length();
 
-    loc.tmp.y = lbl_8027A498;
-    *(float*)(self + 0xA04) = x_sqrt__Ff(loc.tmp.x * loc.tmp.x + loc.tmp.y * loc.tmp.y + loc.tmp.z * loc.tmp.z);
-}
+    diff.y = lbl_8027A498;
+    self->distXZ = diff.Length();
 }
