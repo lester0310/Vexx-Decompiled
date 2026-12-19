@@ -12,7 +12,7 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **82/350 byte-exact** and committed (latest `b0854c5`). `verify_unit.py --all`
+- **82/350 byte-exact** and committed (latest `b2f3284`). `verify_unit.py --all`
   = 82 OK / 268 FAIL; `asmcheck.py` = 0 asm instructions. Baseline was 3/350
   (trivial 4 B `blr` stubs); reconstruction started from 43/350 and this run
   advanced it to 82/350 over five committed rounds (see Progress log below).
@@ -55,7 +55,7 @@ planning the next round.
 | `02715f9` | 2 r2b | 1 | 72/350 | `fn_80134420` (global-store reference-order lever) |
 | `8555f4f` | 2 r3 — near-miss | 2 | 74/350 | `fn_8012E77C`, `fn_8013046C` carried-over fixes |
 | `16345cb` | 2 r4 — cross-unit | 6 | 80/350 | `Initialize__23CCompiledTextFileParserFv`, `fn_8012AFD0`, `fn_80126744`, `fn_801272C8`, `fn_80127768`, `fn_8012BAF8` |
-| b0854c5 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
+| b2f3284 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
 
 Next Tier B candidates (52–64 B): the 52 B group (`fn_80124350`, `fn_8012595C`,
 `fn_80126558`, `fn_80127294`, `Find__20CNamedItemSearchTreeFPCc`), the 56 B group
