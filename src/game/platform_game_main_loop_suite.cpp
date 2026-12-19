@@ -1505,51 +1505,21 @@ double fn_8003CB98(double x) {
 
 extern "C" {
 // 0x8003CD04 (220 bytes): fn_8003CD04
-void fn_8003CD04() {
-}
-}
+/* newlib 1.8.2 libm/math/sf_cos.c */
+/* sf_cos.c -- float version of s_cos.c.
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
 
-extern "C" {
-// 0x8003CDE0 (128 bytes): fn_8003CDE0
-void fn_8003CDE0() {
-}
-}
-
-extern "C" {
-// 0x8003CE60 (656 bytes): fn_8003CE60
-void fn_8003CE60() {
-}
-}
-
-extern "C" {
-// 0x8003D0F0 (232 bytes): fn_8003D0F0
-void fn_8003D0F0() {
-}
-}
-
-extern "C" {
-// 0x8003D1D8 (172 bytes): fn_8003D1D8
-void fn_8003D1D8() {
-}
-}
-
-extern "C" {
-// 0x8003D284 (548 bytes): fn_8003D284
-void fn_8003D284() {
-}
-}
-
-extern "C" {
-// 0x8003D4A8 (848 bytes): fn_8003D4A8
-void fn_8003D4A8() {
-}
-}
-
-extern "C" {
-// 0x8003D7F8 (36 bytes): fn_8003D7F8
-// Derived from Sun fdlibm. Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
-// Permission to use, copy, modify, and distribute this software is freely granted,
-// provided that this notice is preserved.
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
 union FloatWord { float value; unsigned word; int signedWord; };
 #define GET_FLOAT_WORD(i, d) \
     do { \
@@ -1565,6 +1535,104 @@ union FloatWord { float value; unsigned word; int signedWord; };
         sf_u.word = (i); \
         (d) = sf_u.value; \
     } while (0)
+float fn_8003D0F0(float x, float y);
+float fn_8003D1D8(float x, float y, int iy);
+float fn_8003D284(float x, float y, int iy);
+int fn_8003D4A8(float x, float* y);
+extern float lbl_80320038 __attribute__((section(".sdata")));
+// The reducer writes a leading value and the residual correction.
+// The scoped pair keeps both accesses frame-relative with ProDG.
+struct ReducedAngle {
+    float parts[2];
+    ~ReducedAngle() {}
+};
+
+float fn_8003CD04(float x) {
+    ReducedAngle angle;
+    float zero = lbl_80320038;
+    int quadrant, bits;
+    GET_FLOAT_WORD(bits, x);
+    bits &= 0x7fffffff;
+    if (bits <= 0x3f490fd8) return fn_8003D0F0(x, zero);
+    if (bits >= 0x7f800000) return x - x;
+
+    quadrant = fn_8003D4A8(x, angle.parts);
+    switch (quadrant & 3) {
+    case 0: return fn_8003D0F0(angle.parts[0], angle.parts[1]);
+    case 1: return -fn_8003D1D8(angle.parts[0], angle.parts[1], 1);
+    case 2: return -fn_8003D0F0(angle.parts[0], angle.parts[1]);
+    default: return fn_8003D1D8(angle.parts[0], angle.parts[1], 1);
+    }
+}
+}
+
+extern "C" {
+// 0x8003CDE0 (128 bytes): fn_8003CDE0
+/* newlib 1.8.2 libm/math/sf_tan.c */
+/* sf_tan.c -- float version of s_tan.c.
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+extern float lbl_80320040 __attribute__((section(".sdata")));
+float fn_8003CDE0(float x) {
+    ReducedAngle angle;
+    float zero = lbl_80320040;
+    int quadrant, bits;
+    GET_FLOAT_WORD(bits, x);
+    bits &= 0x7fffffff;
+    if (bits <= 0x3f490fda) return fn_8003D284(x, zero, 1);
+    if (bits >= 0x7f800000) return x - x;
+
+    quadrant = fn_8003D4A8(x, angle.parts);
+    return fn_8003D284(angle.parts[0], angle.parts[1], 1 - ((quadrant & 1) << 1));
+}
+}
+
+extern "C" {
+// 0x8003CE60 (656 bytes): fn_8003CE60
+void fn_8003CE60() {
+}
+}
+
+extern "C" {
+// 0x8003D0F0 (232 bytes): fn_8003D0F0
+float fn_8003D0F0(float x, float y) {
+}
+}
+
+extern "C" {
+// 0x8003D1D8 (172 bytes): fn_8003D1D8
+float fn_8003D1D8(float x, float y, int iy) {
+}
+}
+
+extern "C" {
+// 0x8003D284 (548 bytes): fn_8003D284
+float fn_8003D284(float x, float y, int iy) {
+}
+}
+
+extern "C" {
+// 0x8003D4A8 (848 bytes): fn_8003D4A8
+int fn_8003D4A8(float x, float* y) {
+}
+}
+
+extern "C" {
+// 0x8003D7F8 (36 bytes): fn_8003D7F8
+// Derived from Sun fdlibm. Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+// Permission to use, copy, modify, and distribute this software is freely granted,
+// provided that this notice is preserved.
 float fn_8003D7F8(float x) {
     unsigned int ix;
     GET_FLOAT_WORD(ix, x);
