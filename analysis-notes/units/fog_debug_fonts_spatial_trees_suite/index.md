@@ -61,6 +61,20 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   call to `x_fn_hmalloc__FiPCci` referenced via `__asm__` label alias (the
   unit's own stub declaration conflicts with a direct extern). All 5/5 →
   48/350 OK.
+- 2026-12-19 (batch 6, plan batch 2 round 1): Tier B memory-manager cluster,
+  11 functions, all OK → 59/350. x_Init/x_Kill are three-call wrappers
+  (x_MemoryInit/x_InitSTDIO/x_InitTime; x_KillSTDIO/x_MemoryKill__Fv/
+  fn_8013ACB4). DefaultAllocateFunction/fn_8013838C/fn_801386E4/fn_80138710
+  insert the constant 5 into r4 around shuffled pass-through args and call
+  x_fn_hmalloc/__ct__8CPosTypeFUi/fn_8013875C (aliases for unit-local stubs
+  with conflicting signatures; the x_fn_hmalloc alias was hoisted above its
+  first use). x_DumpHeapInfo2 → fn_80136CD0("HeapDump.txt", 0) (stub
+  signature updated). x_TotalMemoryFree walks _GlobalHead summing type-1
+  block sizes (leaf loop, beqlr exit). __builtin_delete tail-calls
+  PTR_x_free_00384f48. **New lever:** a variadic function-pointer
+  declaration (`void* (*)(unsigned int, ...)`) makes ProDG emit a retail-
+  absent `crclr 4*cr1+eq` before `blrl`; a non-variadic declaration (cast at
+  the 3-arg call site for __nwa__) matches 11/11. asmcheck 0.
 
 ## Blockers
 

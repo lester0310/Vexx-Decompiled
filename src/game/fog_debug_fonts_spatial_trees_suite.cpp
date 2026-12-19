@@ -2146,16 +2146,29 @@ void fn_801346F8() {
 }
 
 extern "C" {
-// 0x801347B0 (40 bytes): x_Init
+extern void x_InitSTDIO();
+extern void x_InitTime();
+
+// 0x801347B0 (40 bytes): x_Init — x_MemoryInit, x_InitSTDIO, x_InitTime.
+extern void x_MemoryInit();
+
 void x_Init() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    x_MemoryInit();
+    x_InitSTDIO();
+    x_InitTime();
 }
 }
 
 extern "C" {
-// 0x801347D8 (40 bytes): x_Kill
+extern void x_KillSTDIO();
+extern void fn_8013ACB4();
+extern void x_MemoryKill__Fv();
+
+// 0x801347D8 (40 bytes): x_Kill — x_KillSTDIO, x_MemoryKill, fn_8013ACB4.
 void x_Kill() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    x_KillSTDIO();
+    x_MemoryKill__Fv();
+    fn_8013ACB4();
 }
 }
 
@@ -2399,7 +2412,7 @@ void x_SmallBlockKill() {
 
 extern "C" {
 // 0x80136CD0 (2312 bytes): fn_80136CD0
-void fn_80136CD0() {
+void fn_80136CD0(const char*, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -2447,16 +2460,22 @@ void __dt__8CPosTypeFv() {
 }
 
 extern "C" {
-// 0x8013835C (48 bytes): DefaultAllocateFunction__FUi
-void DefaultAllocateFunction__FUi() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8013835C (48 bytes): DefaultAllocateFunction(unsigned int) —
+// x_fn_hmalloc(size, 5, "", 0); lbl_80271610 is a four-byte zero word.
+extern const char lbl_80271610[];
+extern void* x_fn_hmalloc_tail_ref(void*, int, const char*, int)
+    __asm__("x_fn_hmalloc__FiPCci");
+
+void* DefaultAllocateFunction__FUi(unsigned int size) {
+    return x_fn_hmalloc_tail_ref((void*)size, 5, lbl_80271610, 0);
 }
 }
 
 extern "C" {
-// 0x8013838C (44 bytes): fn_8013838C
-void fn_8013838C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8013838C (44 bytes): fn_8013838C — x_fn_hmalloc(arg1, 5, arg2, arg3);
+// retail shuffles b to r5 and c to r6 around the constant 5 in r4.
+void* fn_8013838C(void* a, void* b, void* c) {
+    return x_fn_hmalloc_tail_ref(a, 5, (const char*)b, (int)c);
 }
 }
 
@@ -2475,9 +2494,21 @@ void fn_80138448() {
 }
 
 extern "C" {
-// 0x80138538 (56 bytes): x_TotalMemoryFree__Fv
-void x_TotalMemoryFree__Fv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _GlobalHead;
+
+// 0x80138538 (56 bytes): x_TotalMemoryFree — sum the sizes (0x14) of the
+// _GlobalHead list blocks whose type halfword (0x1C) equals 1; leaf loop,
+// retail fuses the null-list exit into beqlr.
+unsigned int x_TotalMemoryFree__Fv() {
+    char* block = (char*)_GlobalHead;
+    unsigned int total = 0;
+    while (block) {
+        if (*(unsigned short*)(block + 0x1C) == 1) {
+            total += *(unsigned int*)(block + 0x14);
+        }
+        block = *(char**)(block + 0x8);
+    }
+    return total;
 }
 }
 
@@ -2497,9 +2528,11 @@ void PrintDumpInfo__FPCc() {
 }
 
 extern "C" {
-// 0x801385C4 (44 bytes): x_DumpHeapInfo2
+// 0x801385C4 (44 bytes): x_DumpHeapInfo2 — fn_80136CD0("HeapDump.txt", 0).
+extern const char lbl_80271AB0[];
+
 void x_DumpHeapInfo2() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_80136CD0(lbl_80271AB0, 0);
 }
 }
 
@@ -2511,25 +2544,28 @@ void fn_801385F0() {
 }
 
 extern "C" {
-// 0x801386E4 (44 bytes): fn_801386E4
-void fn_801386E4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* __ct__8CPosTypeFUi(void*, int, const char*, int);
+
+// 0x801386E4 (44 bytes): fn_801386E4 — __ct__8CPosTypeFUi(arg1, 5, arg2,
+// arg3); retail shuffles b to r5 and c to r6 around the constant 5.
+void* fn_801386E4(void* a, void* b, void* c) {
+    return __ct__8CPosTypeFUi(a, 5, (const char*)b, (int)c);
 }
 }
 
 extern "C" {
-// 0x80138710 (44 bytes): fn_80138710
-void fn_80138710() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8013875C_ref(void*, int, const char*, int) __asm__("fn_8013875C");
+
+// 0x80138710 (44 bytes): fn_80138710 — fn_8013875C(arg1, 5, arg2, arg3);
+// retail shuffles b to r5 and c to r6 around the constant 5.
+void* fn_80138710(void* a, void* b, void* c) {
+    return fn_8013875C_ref(a, 5, (const char*)b, (int)c);
 }
 }
 
 extern "C" {
 // 0x8013873C (32 bytes): __ct__8CPosTypeFUi — tail call to x_fn_hmalloc with
 // pass-through argument registers (retail sets no arguments before the bl).
-extern void* x_fn_hmalloc_tail_ref(void*, int, const char*, int)
-    __asm__("x_fn_hmalloc__FiPCci");
-
 void* __ct__8CPosTypeFUi(void* self, int type, const char* file, int line) {
     return x_fn_hmalloc_tail_ref(self, type, file, line);
 }
@@ -2573,23 +2609,33 @@ void fn_8013882C() {
 }
 
 extern "C" {
-// 0x80138888 (44 bytes): __nw__FUi
-void __nw__FUi() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// A non-variadic declaration is required: a variadic function-pointer call
+// makes ProDG emit a retail-absent crclr before blrl (probe 2026-12-19).
+extern void* (*MemoryHandlers)(unsigned int);
+
+// 0x80138888 (44 bytes): __nw__FUi — operator new(unsigned int): tail call
+// through the MemoryHandlers function pointer (.data word).
+void* __nw__FUi(unsigned int size) {
+    return MemoryHandlers(size);
 }
 }
 
 extern "C" {
-// 0x801388B4 (44 bytes): __nwa__FUiPCci
-void __nwa__FUiPCci() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801388B4 (44 bytes): __nwa__FUiPCci — operator new[](unsigned int, const
+// char*, int): same MemoryHandlers tail call with three arguments; the
+// cast keeps the declaration non-variadic (no crclr).
+void* __nwa__FUiPCci(unsigned int size, const char* file, int line) {
+    return ((void* (*)(unsigned int, const char*, int))MemoryHandlers)(size, file, line);
 }
 }
 
 extern "C" {
-// 0x801388E0 (44 bytes): __builtin_delete
-void __builtin_delete() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void (*PTR_x_free_00384f48)(void*);
+
+// 0x801388E0 (44 bytes): __builtin_delete — operator delete(void*): tail
+// call through the x_free handler pointer (.data word).
+void __builtin_delete(void* p) {
+    PTR_x_free_00384f48(p);
 }
 }
 
