@@ -1855,7 +1855,91 @@ float fn_8003D1D8(float x, float y, int iy) {
 
 extern "C" {
 // 0x8003D284 (548 bytes): fn_8003D284
+/* newlib 1.8.2 libm/math/kf_tan.c */
+/* kf_tan.c -- float version of k_tan.c
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+float fn_8003D7F8(float);
+extern float lbl_80320110 __attribute__((section(".sdata")));
+extern float lbl_80320114 __attribute__((section(".sdata")));
+extern float lbl_80320118 __attribute__((section(".sdata")));
+extern float lbl_8032011C __attribute__((section(".sdata")));
+extern float lbl_80320120 __attribute__((section(".sdata")));
+extern const float lbl_80320BC4 __attribute__((section(".sdata2")));
+extern const float lbl_80320BC8 __attribute__((section(".sdata2")));
+extern const float lbl_80320BCC __attribute__((section(".sdata2")));
+extern const float lbl_80320BD0 __attribute__((section(".sdata2")));
+extern const float lbl_80320BD4 __attribute__((section(".sdata2")));
+extern const float lbl_80320BD8 __attribute__((section(".sdata2")));
+extern const float lbl_80320BDC __attribute__((section(".sdata2")));
+extern const float lbl_80320BE0 __attribute__((section(".sdata2")));
+extern const float lbl_80320BE4 __attribute__((section(".sdata2")));
+extern const float lbl_80320BE8 __attribute__((section(".sdata2")));
+extern const float lbl_80320BEC __attribute__((section(".sdata2")));
+extern const float lbl_80320BF0 __attribute__((section(".sdata2")));
+extern const float lbl_80320BF4 __attribute__((section(".sdata2")));
 float fn_8003D284(float x, float y, int iy) {
+    int hx;
+    GET_FLOAT_WORD(hx, x);
+    int ix = hx & 0x7fffffff;
+    if (ix < 0x31800000 && int(x) == 0) {
+        if ((ix | (iy + 1)) == 0)
+            return lbl_80320110 / fn_8003D7F8(x);
+        return iy == 1 ? x : lbl_80320114 / x;
+    }
+
+    // Near pi/4 evaluate the polynomial on the complementary angle.
+    if (ix >= 0x3f2ca140) {
+        if (hx < 0) {
+            x = -x;
+            y = -y;
+        }
+        float high = lbl_80320118 - x;
+        float low = lbl_8032011C - y;
+        x = high + low;
+        y = lbl_80320120;
+    }
+
+    float z = x * x;
+    float w = z * z;
+    float r = w * (w * (w * (w * (w * lbl_80320BF0 + lbl_80320BE8) + lbl_80320BE0)
+                  + lbl_80320BD8) + lbl_80320BD0) + lbl_80320BC8;
+    float v = z * (w * (w * (w * (w * (w * lbl_80320BF4 + lbl_80320BEC) + lbl_80320BE4)
+                  + lbl_80320BDC) + lbl_80320BD4) + lbl_80320BCC);
+    float s = z * x;
+    r = z * (s * (r + v) + y) + y;
+    r = lbl_80320BC4 * s + r;
+    w = x + r;
+    if (ix >= 0x3f2ca140) {
+        v = float(iy);
+        float delta = x - (w * w / (w + v) - r);
+        return float(1 - ((hx >> 30) & 2)) * (v - (delta + delta));
+    }
+    if (iy == 1)
+        return w;
+
+    // Split both operands before correcting the negative reciprocal.
+    int bits;
+    GET_FLOAT_WORD(bits, w);
+    SET_FLOAT_WORD(z, bits & 0xfffff000);
+    v = r - (z - x);
+    float a = lbl_80320114 / w;
+    float t;
+    GET_FLOAT_WORD(bits, a);
+    SET_FLOAT_WORD(t, bits & 0xfffff000);
+    s = t * z + lbl_80320110;
+    return a * (t * v + s) + t;
 }
 }
 
