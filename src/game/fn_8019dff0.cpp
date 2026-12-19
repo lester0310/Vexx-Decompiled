@@ -39,8 +39,8 @@ void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     char* vtbl = *(char**)(self + 608);
     char* cam = *(char**)(*(char**)(self + 88) + 364);
     short adj = *(short*)(vtbl + 792);
-    int (*isDead)(void*) = *(int (**)(void*))(vtbl + 796);
-    if (isDead(self + adj) != 0) return;
+    int (*checkActor)(void*, void*) = *(int (**)(void*, void*))(vtbl + 796);
+    if (checkActor(self + adj, targetActor) != 0) return;
 
     if (text == 0 || *text == '\0') return;
     if (cam == 0) return;

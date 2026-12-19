@@ -1,10 +1,10 @@
 ---
 unit: game/fn_8019dff0
 symbol: fn_8019DFF0
-status: near-match
-score: 120/131
+status: matched
+score: 131/131
 updated: 2026-12-18
-levers: [struct-copy-block-move, local-declaration-order, reference-temp]
+levers: [struct-copy-block-move, local-declaration-order, reference-temp, live-arg-jump2-noop-move]
 ---
 
 # fn_8019dff0
@@ -32,12 +32,11 @@ incoming arguments.
   target at ≥4 refs and self at ≤4. Tried without effect: plain or assigned `pos`, the
   `vtbl`/`cam` load order, an inlined `IsDead` expression, the `!= 0` form, and moving
   `tpos` before the view copy (worse, 112).
+- 2026-12-18 (matched 131/131, promoted): 2-line fix — virtual call at `vtbl + 796` takes `targetActor` as arg 2 (`int (*checkActor)(void*, void*)`, called as `checkActor(self + adj, targetActor)`). Because `r4` already holds `targetActor` on entry, post-`sched2` `jump2` (`JUMP_NOOP_MOVES` / `find_equiv_reg`) deletes the redundant `mr r4, r28` before `blrl`, while raising `targetActor` from 3 → 4 refs (`allocno_priority` 416 → 1111) to win `r28`, occupying clock-2 `iu2` to push `mr r27, r5` to clock 3, and shortening `text`'s live range so `text=r27, self=r26, &textH=r25`. `verify_unit.py --all` → `OK fn_8019DFF0 131/131`, `asmcheck.py` → 0 asm.
 
 ## Blockers
 
-- Register-allocation priority of the incoming arguments (global.c `allocno_priority`). Some
-  source shape moves one reference from `self` to `targetActor`. Next: the permuter, once
-  `pyelftools` is installed.
+- None (matched 131/131).
 
 ## Sources
 
