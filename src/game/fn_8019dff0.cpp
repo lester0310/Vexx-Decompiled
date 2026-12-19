@@ -7,23 +7,24 @@ struct vector3 {
 };
 
 struct TextRenderParams {
-    int id; // 8
-    float x; // 12
-    float y; // 16
-    char pad[8]; // 20, 24
-    float scaleX; // 28
-    float scaleY; // 32
-    char pad2[16]; // 36..48
-    void* viewData; // 52
-    void* level; // 56
+    int id; // 0
+    float x; // 4
+    float y; // 8
+    char pad[8]; // 12
+    float scaleX; // 20
+    float scaleY; // 24
+    char pad2[16]; // 28
+    void* viewData; // 44
+    void* level; // 48
+    char pad3[12]; // 52
 };
 
 struct ViewData {
-    int data[108]; // 432 bytes
+    int data[110]; // 440 bytes
 };
 
 extern "C" {
-extern void* _g_Game;
+extern char* _g_Game;
 extern const float lbl_8027D8B8; // 1.25f
 extern const float lbl_8027D8BC; // 0.5f
 extern const float lbl_8027D8C0; // 1.0f
@@ -36,18 +37,15 @@ void fn_8001166C(void*, int);
 
 void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     char* vtbl = *(char**)(self + 608);
+    char* cam = *(char**)(*(char**)(self + 88) + 364);
     short adj = *(short*)(vtbl + 792);
     int (*isDead)(void*) = *(int (**)(void*))(vtbl + 796);
     if (isDead(self + adj) != 0) return;
 
     if (text == 0 || *text == '\0') return;
-
-    char* level = *(char**)(self + 88);
-    char* cam = *(char**)(level + 364);
     if (cam == 0) return;
 
-    char* game = *(char**)_g_Game;
-    char* fontMgr = *(char**)(*(char**)(*(char**)(game + 164) + 4) + 4);
+    char* fontMgr = *(char**)(*(char**)(*(char**)(_g_Game + 164) + 4) + 4);
 
     if ((unsigned char)cam[50]) {
         char* camVtbl = *(char**)(cam + 608);
@@ -59,17 +57,11 @@ void fn_8019DFF0(char* self, char* targetActor, const char* text) {
         cam[50] = 0;
     }
 
-    ViewData view;
-    int* src = (int*)(cam + 616);
-    int* dst = view.data;
-    for (int i = 0; i < 18; ++i) {
-        dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2];
-        dst[3] = src[3]; dst[4] = src[4]; dst[5] = src[5];
-        dst += 6;
-        src += 6;
-    }
+    TextRenderParams params;
+    ViewData view = *(ViewData*)(cam + 616);
 
-    vector3 pos = *(vector3*)(targetActor + 72);
+    const vector3& tpos = *(const vector3*)(targetActor + 72);
+    vector3 pos = tpos;
     pos.y += lbl_8027D8B8;
 
     vector3 screenPos;
@@ -78,17 +70,16 @@ void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     float textW, textH;
     fn_800B2A6C(fontMgr, text, &textW, &textH);
 
-    textW *= lbl_8027D8BC;
-    textH *= lbl_8027D8BC;
+    float halfW = textW * lbl_8027D8BC;
+    float halfH = textH * lbl_8027D8BC;
 
-    TextRenderParams params;
     params.id = 52;
-    params.x = screenPos.x - textW;
-    params.y = screenPos.y - textH;
+    params.x = screenPos.x - halfW;
+    params.y = screenPos.y - halfH;
     params.scaleX = lbl_8027D8C0;
     params.scaleY = lbl_8027D8C0;
     params.viewData = &view;
-    params.level = level;
+    params.level = *(void**)(self + 88);
 
     fn_800B2334(fontMgr, text, &params);
     fn_8001166C(&view, 2);

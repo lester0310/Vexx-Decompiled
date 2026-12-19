@@ -1,98 +1,100 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015c108
 // Address: 0x8015C108 - 0x8015C384 (size 0x27C)
 // Symbol: fn_8015C108
+// Callee fn_800B2334 = CFont::PrintString(const char*, const CFont::CPrintParameters&)
+// (PS2 name suggestion, high confidence).
+// Draws `str` right-to-left twice: a black drop shadow offset by 2*scale,
+// then the white text, with the alpha byte taken from `alpha`.
+//
+// Build note: retail needs -mps-float (frame 304 = 10 saved FPRs x 16 bytes).
+// Status: 159/159 opcodes in shape; one extra `mr r10,r11` (reload_cse copy for
+// the third int->float loadaddr scratch) remains - local-alloc residue, see
+// analysis-notes/units/fn_8015c108/index.md.
 
-struct TextRenderParams {
-    int id; // 8
-    float x; // 12
-    float y; // 16
-    char pad[8]; // 20
-    int color; // 24
-    float scaleX; // 28
-    float scaleY; // 32
-    char pad2[20]; // 36
-    void* viewData; // 56
+struct Color {
+    signed char r, g, b, a;
+    void Set(signed char r_, signed char g_, signed char b_, signed char a_) { a = a_; r = r_; g = g_; b = b_; }
+};
+
+struct PrintParams {
+    int flags;       // 0
+    float x;         // 4
+    float y;         // 8
+    char pad0c[4];   // 12
+    Color color;     // 16
+    float scaleX;    // 20
+    float scaleY;    // 24
+    char pad1c[20];  // 28
+    void* viewData;  // 48
+    char pad34[12];  // 52
+};
+
+struct CharStr {
+    unsigned short c : 8;
+    unsigned short term : 8;
 };
 
 extern "C" {
-extern const double lbl_80275368;
-extern const float lbl_80275370; // 640.0f
-extern const float lbl_80275374; // 480.0f
-extern const float lbl_80275378; // 0.7f
-extern const float lbl_8027537C; // 2.0f
-extern const float lbl_80275380; // 0.5f
-extern const float lbl_80275384; // 255.99f
 extern void* _g_Game;
-
-int x_strlen__FPCc(const char*);
 int ScreenWidth__5CGameCFv(void*);
 int ScreenHeight__5CGameCFv(void*);
-void fn_800B2334(void*, const char*, TextRenderParams*);
+int x_strlen__FPCc(const char*);
+void fn_800B2334(void*, CharStr*, PrintParams*);
 
 void fn_8015C108(char* self, const char* str, void* viewData, float scaleX, float scaleY, float posX, float posY, float alpha) {
-    char* game = *(char**)_g_Game;
-    char* fontMgr = *(char**)(*(char**)(*(char**)(game + 164) + 4) + 4);
+    char* game = (char*)_g_Game;
+    void* font = *(void**)(*(char**)(*(char**)(game + 164) + 4) + 4);
 
     int len = x_strlen__FPCc(str);
-    float screenW = (float)ScreenWidth__5CGameCFv(_g_Game);
-    float screenH = (float)ScreenHeight__5CGameCFv(_g_Game);
+    float scrW = (float)ScreenWidth__5CGameCFv(_g_Game);
+    float scrH = (float)ScreenHeight__5CGameCFv(_g_Game);
 
-    scaleX = scaleX * screenW / lbl_80275370;
-    scaleY = scaleY * screenH / lbl_80275374;
+    float sx = scaleX * scrW / 640.0f;
+    float sy = scaleY * scrH / 480.0f;
 
-    float fontW = *(float*)(self + 120);
-    float spacing = fontW * scaleX * lbl_80275378;
-    float offset = ((float)len - lbl_8027537C) * spacing * lbl_80275380;
+    float spacing = *(float*)(self + 120) * sx * 0.7f;
+    float startX = posX * scrW + ((float)len - 2.0f) * spacing * 0.5f;
+    float startY = posY * scrH;
 
-    float startX = posX * screenW + offset;
-    float startY = posY * screenH;
+    PrintParams params;
+    Color col;
+    CharStr cs;
 
-    TextRenderParams params;
-    params.id = 37;
+    params.flags = 37;
     params.viewData = viewData;
-    params.scaleX = scaleX;
-    params.scaleY = scaleY;
+    params.scaleX = sx;
+    params.scaleY = sy;
+    cs.term = 0;
 
-    float shadowOffX = scaleX + scaleX;
-    float shadowOffY = scaleY + scaleY;
-
-    unsigned char aByte = (unsigned char)(alpha * lbl_80275384);
+    float shadowX = sx + sx;
+    float shadowY = sy + sy;
 
     for (int pass = 1; pass <= 2; ++pass) {
-        char colorBytes[4];
+        float x = startX;
         if (pass == 1) {
-            colorBytes[3] = (char)0xFF;
-            colorBytes[0] = 0;
-            colorBytes[1] = 0;
-            colorBytes[2] = 0;
+            col.Set(0, 0, 0, -1);
         } else {
-            colorBytes[3] = (char)0xFF;
-            colorBytes[0] = (char)0xFF;
-            colorBytes[1] = (char)0xFF;
-            colorBytes[2] = (char)0xFF;
+            col.Set(-1, -1, -1, -1);
         }
-        colorBytes[3] = aByte;
+        params.color = col;
+        unsigned char ab = (unsigned char)(alpha * 255.99f);
+        params.color.a = ab;
 
-        params.color = *(int*)colorBytes;
-
-        float curX = startX;
-        for (int i = len - 1; i >= 0; --i) {
-            char ch = str[i];
-            char charStr[2];
-            charStr[0] = ch;
-            charStr[1] = '\0';
-
+        for (const char* p = str + len - 1; p >= str; --p) {
+            unsigned char ch = *p;
             if (ch != ' ') {
-                params.x = curX;
+                cs.c = ch;
+                params.x = x;
                 params.y = startY;
                 if (pass == 1) {
-                    params.x += shadowOffX;
-                    params.y += shadowOffY;
+                    params.x += shadowX;
+                    params.y += shadowY;
                 }
-                fn_800B2334(fontMgr, charStr, &params);
+                fn_800B2334(font, &cs, &params);
             }
-            curX -= spacing;
+            x -= spacing;
         }
     }
 }
 }
+

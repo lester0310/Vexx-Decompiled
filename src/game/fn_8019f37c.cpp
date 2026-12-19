@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019f37c
 // Address: 0x8019F37C - 0x8019F724 (size 0x3A8)
+// Suggested PS2 name: MiniGame::CRingsGameReferee::Update (high confidence)
 
 extern "C" {
 void fn_8019D5DC(void*);
@@ -18,110 +19,138 @@ void fn_8019FBC0(void*);
 void fn_802256C0(void*);
 
 extern void* lbl_802A7B68;
+extern const char lbl_80273C84[];
+extern const float lbl_8027DBA8;
+extern const float lbl_8027D730;
+extern const float lbl_8027DBAC;
+}
 
-void fn_8019F37C(void* self, float dt) {
+static inline int IsDead(char* player, float zero) {
+    char* p = *(char**)(player + 512);
+    return p == 0 || *(float*)(p + 4) <= zero;
+}
+
+static inline float* Timers(char* self) {
+    return (float*)(self + 952);
+}
+
+static inline int HasPtr(char* p) {
+    return p != 0;
+}
+
+static inline bool HasFlag(char* a) {
+    unsigned int m = 512;
+    return (*(unsigned int*)(a + 52) & m) != 0;
+}
+
+static inline char* First(char* tree) {
+    char* p = 0;
+    if (*(void**)(tree + 8) != 0) {
+        p = *(char**)tree;
+    }
+    return p;
+}
+
+static inline void Next(char** it) {
+    fn_802256C0(it);
+}
+
+extern "C" void fn_8019F37C(char* self, float dt) {
     fn_8019D5DC(self);
 
-    int r23 = fn_8019E9F4(self);
-    int count = *(int*)((char*)self + 684) + 1;
+    int over = fn_8019E9F4(self);
+    int count = *(int*)(self + 684) + 1;
 
     for (int i = 0; i < count; i++) {
-        void* player = Player__6CLevelCFi(*(void**)((char*)self + 88), i);
-        int r27 = *(int*)((char*)player + 1468);
+        char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), i);
+        int slot = *(int*)(player + 1468);
+        float zero = lbl_8027DBA8;
+        float limit = lbl_8027D730;
+        float off = lbl_8027DBAC;
 
-        if (r23 == 0) {
-            char* vtbl = *(char**)((char*)self + 608);
-            char* adj = (char*)self + *(short*)(vtbl + 792);
-            int cond = (*(int (**)(void*, void*))(vtbl + 796))(adj, player);
-
-            void* p512 = *(void**)((char*)player + 512);
-            float h = p512 ? *(float*)((char*)p512 + 4) : 0.0f;
-
-            if (cond != 0 && h > 0.0f) {
-                float* timers = (float*)((char*)self + 952);
-                if (timers[r27] < 0.0f) {
-                    void* r3_648 = *(void**)((char*)player + 648);
-                    if (r3_648 != 0) {
-                        unsigned int* list = (unsigned int*)((char*)r3_648 + 688);
+        if (over == 0) {
+            char* vtbl = *(char**)(self + 608);
+            if ((*(int (**)(void*, void*))(vtbl + 796))(self + *(short*)(vtbl + 792), player) != 0 &&
+                !IsDead(player, zero)) {
+                float* t = (float*)(self + 952);
+                if (Timers(self)[slot] < zero) {
+                    char* p648 = *(char**)(player + 648);
+                    if (HasPtr(p648)) {
+                        unsigned int* list = (unsigned int*)(p648 + 688);
                         if (list[2] > list[1]) {
-                            fn_8024EC04((char*)r3_648 + 688);
+                            fn_8024EC04(list);
                         }
                     }
-
-                    if (player == *(void**)((char*)self + 856)) {
-                        SetRendered__6CActorFi(*(void**)((char*)self + 860), 0);
+                    if (player == *(char**)(self + 856)) {
+                        SetRendered__6CActorFi(*(void**)(self + 860), 0);
                     }
-                    timers[r27] = 0.0f;
+                    t[slot] = zero;
                 }
 
-                timers[r27] += dt;
-                if (timers[r27] >= 3.0f) {
-                    if (player == *(void**)((char*)self + 856)) {
-                        SetRendered__6CActorFi(*(void**)((char*)self + 860), 1);
+                t[slot] += dt;
+                if (t[slot] >= limit) {
+                    if (player == *(char**)(self + 856)) {
+                        SetRendered__6CActorFi(*(void**)(self + 860), 1);
                     }
-                    timers[r27] = -1.0f;
+                    t[slot] = off;
 
-                    char* vtbl2 = *(char**)((char*)self + 608);
-                    char* adj2 = (char*)self + *(short*)(vtbl2 + 848);
-                    (*(void (**)(void*, void*))(vtbl2 + 852))(adj2, player);
+                    char* vtbl2 = *(char**)(self + 608);
+                    (*(void (**)(void*, void*))(vtbl2 + 852))(self + *(short*)(vtbl2 + 848), player);
 
                     fn_8019EC60(self, player);
-                    void* r29 = fn_8019ECF0(self, player);
+                    void* who = fn_8019ECF0(self, player);
 
-                    void* game = *(void**)&_g_JinxedGame;
-                    void* histories = *(void**)((char*)game + 176);
-                    void* item = FindHistoryItem__10CHistoriesCFPCcUs(histories, "", (unsigned short)(r27 + 30));
-                    fn_80043B9C(game, item, r29, 0, 0, 1, 0);
+                    char* game = (char*)_g_JinxedGame;
+                    const char* name = lbl_80273C84;
+                    void* item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(game + 176), name,
+                                                                     (unsigned short)(slot + 30));
+                    fn_80043B9C(game, item, who, 0, 0, 1, 0);
                 }
-            } else {
-                ((float*)((char*)self + 952))[r27] = -1.0f;
+                continue;
             }
-        } else {
-            ((float*)((char*)self + 952))[r27] = -1.0f;
         }
+        Timers(self)[slot] = off;
     }
 
-    if (r23 == 0) {
-        if (*(int*)((char*)self + 924) != 0) {
-            if (*(int*)((char*)self + 972) < *(int*)((char*)self + 936)) {
-                *(float*)((char*)self + 976) += dt;
-                while (*(int*)((char*)self + 972) < *(int*)((char*)self + 936) && *(float*)((char*)self + 976) >= *(float*)((char*)self + 940)) {
-                    *(float*)((char*)self + 976) -= *(float*)((char*)self + 940);
-                    fn_8019F818(self, 0);
+    if (over == 0) {
+        if (*(int*)(self + 924) != 0) {
+            if (*(int*)(self + 972) < *(int*)(self + 936)) {
+                *(float*)(self + 976) += dt;
+                if (*(float*)(self + 976) >= *(float*)(self + 940)) {
+                    do {
+                        *(float*)(self + 976) -= *(float*)(self + 940);
+                        fn_8019F818(self, 0);
+                    } while (*(int*)(self + 972) < *(int*)(self + 936) &&
+                             *(float*)(self + 976) >= *(float*)(self + 940));
                 }
             }
         } else {
-            if (*(int*)((char*)self + 972) < *(int*)((char*)self + 928)) {
-                for (int j = 0; j < *(int*)((char*)self + 932); j++) {
+            if (*(int*)(self + 972) < *(int*)(self + 928)) {
+                for (int j = 0; j < *(int*)(self + 932); j++) {
                     fn_8019F818(self, 0);
                 }
             }
         }
-
         fn_8019F724(self);
         fn_8019FBC0(self);
-    } else {
-        if (*(int*)((char*)self + 980) == 0) {
-            *(int*)((char*)self + 980) = 1;
-            void* level = *(void**)((char*)self + 88);
-            void* node = *(void**)((char*)level + 172);
-            void* actorNode = 0;
-            if (*(void**)((char*)node + 8) != 0) {
-                actorNode = *(void**)node;
-            }
-
-            void* curr = actorNode;
-            while (curr != 0) {
-                if ((*(unsigned int*)((char*)curr + 52) & 512) != 0) {
-                    if (*(int*)((char*)self + 1032) != 0) {
-                        char* vtbl = *(char**)((char*)curr + 608);
-                        char* adj = (char*)curr + *(short*)(vtbl + 104);
-                        (*(void (**)(void*, int, void*, void*))(vtbl + 108))(adj, 6, curr, lbl_802A7B68);
-                    }
+    } else if (*(int*)(self + 980) == 0) {
+        *(int*)(self + 980) = 1;
+        char* tree = *(char**)(*(char**)(self + 88) + 172);
+        char* curr = First(tree);
+        char** it = &curr;
+        goto test;
+    body:
+        {
+            if (HasFlag(curr)) {
+                if (*(int*)(self + 1032) != 0) {
+                    char* vtbl = *(char**)(curr + 608);
+                    (*(void (**)(void*, int, void*, void*))(vtbl + 108))(curr + *(short*)(vtbl + 104), 6, curr,
+                                                                       lbl_802A7B68);
                 }
-                fn_802256C0(&curr);
             }
+            Next(it);
         }
+    test:
+        if (HasPtr(curr)) goto body;
     }
-}
 }

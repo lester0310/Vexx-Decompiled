@@ -4,19 +4,62 @@
 
 struct vector3 {
     float x, y, z;
+    vector3() {}
+    vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 };
 
 struct CCollision {
     char pad[52];
-    void* hitActor;
-    char pad2[40];
+    char* hitActor;
+    char pad2[48];
+};
+
+struct Slot {
+    char* obj;
+    char* actor;
+    char pad[16];
+};
+
+struct SlotList {
+    int pad;
+    Slot* first;
+    Slot* last;
+    Slot* begin() { return first; }
+    Slot* end() { return last; }
+    Slot& operator[](int i) { return first[i]; }
+    char* Nearest(const vector3& hp) {
+        char* target = 0;
+        float minDist = 100000.0f;
+        Slot* s = begin();
+        Slot* e = end();
+        for (; s != e; ++s) {
+            char* o = s->obj;
+            float dx = *(float*)(o + 72) - hp.x;
+            float dz = *(float*)(o + 80) - hp.z;
+            float d = dx * dx + dz * dz;
+            if (d < minDist) {
+                target = o;
+                minDist = d;
+            }
+        }
+        return target;
+    }
+};
+
+struct Mgr {
+    char pad[0x2A8];
+    int count;
+    char pad2[804 - 0x2AC];
+    char* actors[15];
+    int slots[1];
+};
+
+struct Self {
+    char* level;
+    SlotList list;
 };
 
 extern "C" {
-extern const float lbl_8027D660; // 0.0f
-extern const float lbl_8027D664; // -20.0f
-extern const float lbl_8027D668; // 0.25f
-extern const float lbl_8027D66C; // 100000.0f
 extern const char* lbl_802A7B38;
 extern const char* lbl_802A7B3C;
 
@@ -25,69 +68,41 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
 );
 int x_strcmp__FPCcT0(const char*, const char*);
 
-void fn_8019C594(char* self) {
-    void* level = *(void**)self;
-    char* list = self + 4;
-    char* end = *(char**)(list + 8);
-    char* cur = *(char**)(list + 4);
-    char* mgr = *(char**)((char*)level + 0x3AC);
-
-    while (cur != end) {
-        *(void**)(cur + 4) = 0;
-        cur += 24;
+void fn_8019C594(Self* self) {
+    Mgr* mgr = *(Mgr**)(self->level + 0x3AC);
+    Slot* s = self->list.begin();
+    Slot* e = self->list.end();
+    for (; s != e; ++s) {
+        s->actor = 0;
     }
 
-    int count = *(int*)(mgr + 0x2A8);
-    int negOne = -1;
+    int count = mgr->count;
     for (int i = 0; i < count; ++i) {
-        char* actor = *(char**)(mgr + 804 + i * 4);
+        char* level = self->level;
+        char* actor = mgr->actors[i];
         CCollision col;
         vector3 dir;
-        dir.x = lbl_8027D660;
-        dir.y = lbl_8027D664;
-        dir.z = lbl_8027D660;
+        CCollision* pCol = &col;
+        vector3* pDir = &dir;
+        pDir->x = 0.0f;
+        pDir->y = -20.0f;
+        pDir->z = 0.0f;
 
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            level, &col, actor, 256, *(vector3*)(actor + 0x48), dir, lbl_8027D668) != 0)
+            level, pCol, actor, 256, *(vector3*)(actor + 0x48), *pDir, 0.25f) != 0)
         {
-            char* hit = (char*)col.hitActor;
-            const char* hitName = *(const char**)(hit + 0x74);
-            if (x_strcmp__FPCcT0(hitName, lbl_802A7B38) == 0) {
-                int slot = *(int*)(hit + 0x268);
-                int idx = *(int*)(actor + 0x5BC);
-                *(int*)(mgr + 864 + idx * 4) = slot;
-                char* targetElem = *(char**)(list + 4) + slot * 24;
-                *(void**)(targetElem + 4) = actor;
-                continue;
+            if (x_strcmp__FPCcT0(*(const char**)(pCol->hitActor + 0x74), lbl_802A7B38) == 0) {
+                int slot = mgr->slots[*(int*)(actor + 0x5BC)] = *(int*)(pCol->hitActor + 0x268);
+                self->list[slot].actor = actor;
+            } else if (x_strcmp__FPCcT0(*(const char**)(pCol->hitActor + 0x74), lbl_802A7B3C) == 0) {
+                mgr->slots[*(int*)(actor + 0x5BC)] =
+                    *(int*)(self->list.Nearest(*(vector3*)(pCol->hitActor + 0x48)) + 0x268);
+            } else {
+                mgr->slots[*(int*)(actor + 0x5BC)] = -1;
             }
-            if (x_strcmp__FPCcT0(hitName, lbl_802A7B3C) == 0) {
-                char* target = 0;
-                float minDist = lbl_8027D66C;
-                char* cur = *(char**)(list + 4);
-                char* end = *(char**)(list + 8);
-                float hx = *(float*)(hit + 72);
-                float hz = *(float*)(hit + 80);
-                while (cur != end) {
-                    char* elemObj = *(char**)cur;
-                    float ex = *(float*)(elemObj + 72);
-                    float ez = *(float*)(elemObj + 80);
-                    float dx = ez - hz;
-                    float dz = ex - hx;
-                    float distSq = dx * dx + dz * dz;
-                    if (distSq < minDist) {
-                        target = elemObj;
-                        minDist = distSq;
-                    }
-                    cur += 24;
-                }
-                int slot = *(int*)(target + 0x268);
-                int idx = *(int*)(actor + 0x5BC);
-                *(int*)(mgr + 864 + idx * 4) = slot;
-                continue;
-            }
+        } else {
+            mgr->slots[*(int*)(actor + 0x5BC)] = -1;
         }
-        int idx = *(int*)(actor + 0x5BC);
-        *(int*)(mgr + 864 + idx * 4) = negOne;
     }
 }
 }
