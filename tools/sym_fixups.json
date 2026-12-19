@@ -1759,5 +1759,11 @@
       "Refresh__C6CActor",
       "Refresh__6CActorCFv"
     ]
+  ],
+  "fn_80160b68.o": [
+    ["DeterminePauseMenuHintText", "CSpecialCaseLinkEvent::DeterminePauseMenuHintText"],
+    ["__Q25x_std6stringPCc", "__ct__Q25x_std6stringFPCc"],
+    ["Delete__Q25x_std6string", "Delete__Q25x_std6stringFv"],
+    ["_Q25x_std6string.m_EmptyData", "m_EmptyData__Q25x_std6string"]
   ]
 }
