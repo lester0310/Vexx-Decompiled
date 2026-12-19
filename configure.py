@@ -813,7 +813,7 @@ config.libs = [
         Object(NonMatching, "game/setup_13cplayerobjectfv.cpp"),
         Object(NonMatching, "game/fn_8016b124.cpp"),
         Object(Matching, "game/fn_8016b604.cpp", extra_cflags=["-mps-float"]),
-        Object(NonMatching, "game/fn_8016b6c0.cpp", extra_cflags=["-mps-float"]),
+        Object(Matching, "game/fn_8016b6c0.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8016bc9c.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8016be28.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8016bfb4.cpp", extra_cflags=["-mps-float"]),

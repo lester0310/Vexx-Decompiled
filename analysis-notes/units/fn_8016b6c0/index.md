@@ -1,10 +1,10 @@
 ---
 unit: game/fn_8016b6c0
 symbol: fn_8016B6C0
-status: near-match
-score: 371/375
+status: matched
+score: 375/375
 updated: 2026-12-18
-levers: [mps-float-frame, inline-param-copy, constant-address-pointer, anim-params-mixed-base]
+levers: [mps-float-frame, inline-param-copy, constant-address-pointer, anim-params-mixed-base, do-while-0-loop-weight]
 ---
 
 # fn_8016b6c0
@@ -45,12 +45,14 @@ inlined `TurnTowards` copies (4 words).
   - Process note: `$TMPDIR` is shared with parallel agents. My `$TMPDIR/cc.sh` was
     overwritten mid-run, which gave false frame results. Keep scratch in a private
     `mktemp -d`.
+- 2026-12-18 (follow-up): still 371/375. Retail = `fmr f0,f1` *before* `fcmpu cr7,f1,f13` with abs value in f0 and zero in f13.
+  - if/else forms (`if (d<0) a=-d; else a=d;`, `!(d<0)` swapped, redundant `a=d;` first, inline `if (x<0) return -x; return x;`) → 371: registers right, fmr scheduled after fcmpu (later luid).
+  - copy-first forms (`a=d; if (d<0) a=-d;`, `a=d; if (a<0) a=-a;`, ternary, inline `AbsF` ternary/copy, `float z` local, `step` vs `maxStep` compare, `maxStep < a`) → 361/359: order right, but zero pseudo (4 refs/11 insns, priority 0.73) beats `a` (3 refs/5 insns, 0.60) in global.c and takes f0. Need +1 ref on `a` or zero live length ≥14 without changing code.
+- 2026-12-18 (matched 375/375, promoted): copy-first `float a = d;` in `TurnTowards` plus wrapping `if (d < 0) a = -d; if (a > maxStep) { ... } else { ... }` in `do { ... } while (0);`. Single-pass loop weighting raises `a`'s `global.c` priority above `zero` (`a`: 5 refs/5 insns vs `zero`: 6 refs/11 insns) while keeping `a > maxStep` (`4/2`, cr0) above `d < 0` (`6/6`, cr7), matching both `0x128` and `0x20c`. `verify_unit.py --all` → `OK fn_8016B6C0 375/375`, `asmcheck.py` → 0 asm.
 
 ## Blockers
 
-- 2 × (`fmr f0,f1` ↔ `fcmpu cr7,f1,f13`) at 0x128 and 0x20c: the order and the
-  register assignment conflict (see above). A possible fix is a vanishing insn in
-  zero's live range (playbook §2.8) to push its priority below `a`'s.
+- None (matched 375/375).
 
 ## Sources
 

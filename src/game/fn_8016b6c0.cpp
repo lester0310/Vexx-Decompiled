@@ -56,16 +56,18 @@ static inline void TurnTowards(char* self, float step) {
         float d = x_ModAngle2__Ff(*(float*)(self + 1436));
         *(float*)(self + 1436) = d;
         if (maxStep != lbl_8027A05C) {
-            float a;
-            if (d < lbl_8027A05C) a = -d; else a = d;
-            if (a > maxStep) {
-                if (d < lbl_8027A05C) step = -maxStep;
-                *(float*)(self + 1436) = d - step;
-                y += step;
-            } else {
-                y += d;
-                *(float*)(self + 1436) = lbl_8027A05C;
-            }
+            float a = d;
+            do {
+                if (d < lbl_8027A05C) a = -d;
+                if (a > maxStep) {
+                    if (d < lbl_8027A05C) step = -maxStep;
+                    *(float*)(self + 1436) = d - step;
+                    y += step;
+                } else {
+                    y += d;
+                    *(float*)(self + 1436) = lbl_8027A05C;
+                }
+            } while (0);
         } else {
             y += d;
         }
