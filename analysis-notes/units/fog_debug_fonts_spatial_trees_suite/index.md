@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 71/350
+score: 72/350
 updated: 2026-12-19
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning]
 ---
@@ -75,8 +75,8 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   declaration (`void* (*)(unsigned int, ...)`) makes ProDG emit a retail-
   absent `crclr 4*cr1+eq` before `blrl`; a non-variadic declaration (cast at
   the 3-arg call site for __nwa__) matches 11/11. asmcheck 0.
-- 2026-12-19 (batch 2 round 2): Tier B wrappers + .bss accessors, 12
-  functions, all OK → 71/350. Six 44-byte wrappers (fn_80123AB8/fn_80123AE4/
+- 2026-12-19 (batch 2 round 2): Tier B wrappers + .bss accessors, 13
+  functions, all OK → 72/350. Six 44-byte wrappers (fn_80123AB8/fn_80123AE4/
   fn_8012400C/fn_801240C0/fn_80129BA4/fn_801368C0) pass (1|0, 0xFFFF) to
   unit-local init stubs whose signatures were widened to (int, int).
   **New lever:** the unsigned 16-bit constant 0xFFFF materializes as
@@ -89,12 +89,16 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   8,0x10,0x14) against ProDG's store scheduler; self-return keeps the mr
   r11,r3 base copy. fn_8013433C/36C/390 = byte/halfword/word array accesses
   over the lbl_8030ACxx .bss globals (int base+index convention shared with
-  fn_80134234). Three near-misses reverted to stubs (documented for re-probe):
-  __ct__16CTumblingPhysicsFv (best 44/40 — f0 reload + r9/r11 base swap;
-  explicit zero/one vars mis-allocate to 2/10), fn_8012D97C (7/10
-  non-volatile — store scheduler moves [0x10] last; volatile pins order but
-  interleaves the prologue addi/srawi/li), fn_80134420 (byte-identical but
-  GCC swaps lbl_8030AC34/AC54 across r7/r11 → reloc mismatch). asmcheck 0.
+  fn_80134234). fn_80134420 = byte load replicated to two .bss words —
+  **lever:** referencing lbl_8030AC54 before lbl_8030AC34 in source makes GCC
+  materialize AC54→r7 / AC34→r11 (retail's assignment); the store scheduler
+  then emits retail's AC34-first order (the reverse of source order), so the
+  global retail stores *second* must be referenced *first*. Two near-misses
+  remain stubbed (documented for re-probe): __ct__16CTumblingPhysicsFv (best
+  44/40 — f0 reload + r9/r11 base swap; explicit zero/one vars mis-allocate
+  to 2/10), fn_8012D97C (7/10 non-volatile — store scheduler moves [0x10]
+  last; volatile pins order but interleaves the prologue addi/srawi/li).
+  asmcheck 0.
 
 ## Blockers
 

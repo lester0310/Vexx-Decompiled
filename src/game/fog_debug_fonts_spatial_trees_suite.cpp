@@ -2090,9 +2090,18 @@ void fn_801343B4() {
 }
 
 extern "C" {
-// 0x80134420 (40 bytes): fn_80134420
+extern int lbl_8030AC50;
+
+// 0x80134420 (40 bytes): fn_80134420 — read byte b at [lbl_8030AC50 +
+// lbl_8030AC4C], store to lbl_8030AC54 then lbl_8030AC34. Referencing AC54
+// first makes GCC materialize AC54->r7 / AC34->r11 (retail's assignment); the
+// store scheduler then emits retail's AC34-first order. lbl_8030AC34/4C/54
+// are declared int in the fn_80134234 block.
 void fn_80134420() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC50;
+    unsigned char b = *(unsigned char*)(base + lbl_8030AC4C);
+    lbl_8030AC54 = b;
+    lbl_8030AC34 = b;
 }
 }
 
