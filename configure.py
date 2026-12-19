@@ -2118,7 +2118,7 @@ config.libs = [
         Object(Matching, "game/bosses_cbasenormalyabu.cpp"),
         Object(Matching, "game/handlehey_q26bosses15cbasenormalyabufr6cactorp6cactorpccf.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_801b6f00.cpp", extra_cflags=["-mps-float"]),
-        Object(NonMatching, "game/spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.cpp"),
+        Object(Matching, "game/spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.cpp", extra_cflags=["-mps-float"]),
         Object(NonMatching, "game/spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3.cpp"),
         Object(Matching, "game/fn_801b77a0.cpp"),
         Object(Matching, "game/fn_801b7874.cpp"),
