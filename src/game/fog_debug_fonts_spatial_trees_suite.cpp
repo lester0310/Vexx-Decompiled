@@ -1471,14 +1471,16 @@ void fn_8012E724() {
 }
 
 extern "C" {
-// 0x8012E77C (28 bytes): fn_8012E77C
+// 0x8012E77C (28 bytes): fn_8012E77C — field-order int stores (f[6]=0,
+// f[7]=0, f[8]=-1, f[9]=0). ProDG's non-volatile store scheduler emits
+// retail's 0x24,0x20,0x18,0x1c sequence, and inlining -1 (no named temp)
+// keeps retail's constant registers (0->r0, -1->r9).
 void fn_8012E77C(void* self) {
-    volatile int* f = (volatile int*)self;
-    int negone = -1;
-    f[9] = 0;
-    f[8] = negone;
+    int* f = (int*)self;
     f[6] = 0;
     f[7] = 0;
+    f[8] = -1;
+    f[9] = 0;
 }
 }
 
@@ -1754,13 +1756,16 @@ void fn_8013031C() {
 }
 
 extern "C" {
-// 0x8013046C (28 bytes): fn_8013046C
+// 0x8013046C (28 bytes): fn_8013046C — self-return keeps the destination
+// pseudo live so ProDG emits retail's mr r11,r3 base copy; stores go through
+// r11 in retail order [4] (lbl_802B1730) then [0].
 extern const char lbl_802B1730[];
 
-void fn_8013046C(void* self) {
-    volatile char* field0 = (volatile char*)self;
-    *(void**)(field0 + 4) = (void*)lbl_802B1730;
-    *(int*)field0 = 0;
+void* fn_8013046C(void* self) {
+    char* base = (char*)self;
+    *(void**)(base + 4) = (void*)lbl_802B1730;
+    *(int*)base = 0;
+    return self;
 }
 }
 

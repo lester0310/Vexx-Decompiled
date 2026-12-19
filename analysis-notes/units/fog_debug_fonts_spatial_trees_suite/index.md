@@ -2,9 +2,9 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 72/350
+score: 74/350
 updated: 2026-12-19
-levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning]
+levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy]
 ---
 
 # fog_debug_fonts_spatial_trees_suite
@@ -99,6 +99,14 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   to 2/10), fn_8012D97C (7/10 non-volatile — store scheduler moves [0x10]
   last; volatile pins order but interleaves the prologue addi/srawi/li).
   asmcheck 0.
+- 2026-12-19 (batch 2 round 3): carried-over near-misses fixed, 2 functions
+  → 74/350. fn_8013046C: self-return (void* + return self) reproduces retail's
+  mr r11,r3 base copy and preserves the [4]-then-[0] order through a char*
+  base. fn_8012E77C: field-order non-volatile int stores (f[6..f9]) — ProDG's
+  store scheduler emits retail's 0x24,0x20,0x18,0x1c sequence and inlining -1
+  (dropping the named negone temp) keeps retail's constant registers
+  (0->r0, -1->r9); the earlier volatile form pinned store order but swapped
+  the constant registers (1/7). asmcheck 0.
 
 ## Blockers
 
