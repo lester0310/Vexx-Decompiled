@@ -1764,13 +1764,92 @@ void fn_8003CE60() {
 
 extern "C" {
 // 0x8003D0F0 (232 bytes): fn_8003D0F0
+/* newlib 1.8.2 libm/math/kf_cos.c */
+/* kf_cos.c -- float version of k_cos.c
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+extern float lbl_803200D0 __attribute__((section(".sdata")));
+extern float lbl_803200D4 __attribute__((section(".sdata")));
+extern float lbl_803200D8 __attribute__((section(".sdata")));
+extern float lbl_803200DC __attribute__((section(".sdata")));
+extern float lbl_803200E0 __attribute__((section(".sdata")));
+extern float lbl_803200E4 __attribute__((section(".sdata")));
+extern float lbl_803200E8 __attribute__((section(".sdata")));
+extern float lbl_803200EC __attribute__((section(".sdata")));
+extern float lbl_803200F0 __attribute__((section(".sdata")));
 float fn_8003D0F0(float x, float y) {
+    int bits;
+    GET_FLOAT_WORD(bits, x);
+    bits &= 0x7fffffff;
+    if (bits < 0x32000000 && int(x) == 0)
+        return lbl_803200D0;
+
+    float xy = x * y;
+    float z = x * x;
+    float r = z * (z * (z * (z * (z * (z * lbl_803200D4 + lbl_803200D8)
+                + lbl_803200DC) + lbl_803200E0) + lbl_803200E4) + lbl_803200E8);
+    if (bits < 0x3e99999a)
+        return lbl_803200D0 - (z * lbl_803200EC - (z * r - xy));
+
+    // Split the leading term to keep precision near the end of the interval.
+    float qx;
+    if (bits > 0x3f480000)
+        qx = lbl_803200F0;
+    else
+        SET_FLOAT_WORD(qx, bits - 0x01000000);
+    float hz = z * lbl_803200EC - qx;
+    float a = lbl_803200D0 - qx;
+    return a - (hz - (z * r - xy));
 }
 }
 
 extern "C" {
 // 0x8003D1D8 (172 bytes): fn_8003D1D8
+/* newlib 1.8.2 libm/math/kf_sin.c */
+/* kf_sin.c -- float version of k_sin.c
+ * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
+ */
+
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+extern float lbl_803200F4 __attribute__((section(".sdata")));
+extern float lbl_803200F8 __attribute__((section(".sdata")));
+extern float lbl_803200FC __attribute__((section(".sdata")));
+extern float lbl_80320100 __attribute__((section(".sdata")));
+extern float lbl_80320104 __attribute__((section(".sdata")));
+extern float lbl_80320108 __attribute__((section(".sdata")));
+extern float lbl_8032010C __attribute__((section(".sdata")));
 float fn_8003D1D8(float x, float y, int iy) {
+    int bits;
+    GET_FLOAT_WORD(bits, x);
+    if ((bits & 0x7fffffff) < 0x32000000 && int(x) == 0)
+        return x;
+
+    float z = x * x;
+    float v = z * x;
+    float r = z * (z * (z * (z * lbl_803200F4 + lbl_803200F8) + lbl_803200FC) + lbl_80320100) + lbl_80320104;
+    if (iy == 0)
+        return v * (z * r + lbl_80320108) + x;
+    return x - ((z * (y * lbl_8032010C - v * r) - y) - v * lbl_80320108);
 }
 }
 
