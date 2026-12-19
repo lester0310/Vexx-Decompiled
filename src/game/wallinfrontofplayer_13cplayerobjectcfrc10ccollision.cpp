@@ -6,13 +6,11 @@ struct CCollision {
     char data[104];
 };
 
+inline float AbsF(float x) { return (x < 0.0f) ? -x : x; }
 extern "C" {
-extern const float lbl_8027A684; // 0.0f
-extern const float lbl_8027A688; // 0.05f
-extern const float lbl_8027A68C; // 0.25f
 extern const float lbl_802A7A20; // 0.3f
 extern const float lbl_802A7A3C; // 0.36f
-extern const float lbl_8031E3AC;
+extern float lbl_8031E3AC;
 
 float x_sqrt__Ff(float x);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
@@ -20,50 +18,31 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
 );
 
 int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const char* self, const CCollision* col) {
-    struct {
-        CCollision hit; // 8(r1), 104 B
-        Vec3 start;     // 112(r1), 12 B
-        int pad0;       // 124(r1), 4 B
-        Vec3 dir;       // 128(r1), 12 B
-    } loc;
+    CCollision hit;
+    const Vec3& pos = *(const Vec3*)(self + 72);
+    Vec3 start = pos;
+    float val = AbsF(lbl_8031E3AC);
+    float radius = lbl_802A7A20;
+    start.y = (start.y - (val + radius)) + (lbl_802A7A3C + 0.05f);
 
-    Vec3* pstart = &loc.start;
-    Vec3* pdir = &loc.dir;
-    float zero = lbl_8027A684;
-    const Vec3* selfPos = (const Vec3*)(self + 72);
-    float val = lbl_8031E3AC;
-    *pstart = *selfPos;
+    Vec3 dir = *(const Vec3*)((const char*)col + 24);
+    Vec3 unused; // unused 16-byte local: reproduces the retail frame (playbook "unused local")
+    float reach = radius + 0.25f;
+    dir.x -= pos.x;
+    dir.z -= pos.z;
+    dir.y = 0.0f;
 
-    if (val < zero)
-        val = -val;
-
-    float f10 = lbl_802A7A20;
-    float f12 = lbl_8027A688;
-    float f13 = lbl_802A7A3C;
-    pstart->y = (pstart->y - (val + f10)) + (f13 + f12);
-
-    *pdir = *(const Vec3*)((const char*)col + 24);
-    float f31 = f10 + lbl_8027A68C;
-
-    pdir->x = pdir->x - selfPos->x;
-    pdir->y = zero;
-    pdir->z = pdir->z - selfPos->z;
-
-    float dist = x_sqrt__Ff(pdir->x * pdir->x + zero + pdir->z * pdir->z);
-
+    float dist = x_sqrt__Ff(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
     float scale;
-    if (dist > zero)
-        scale = f31 / dist;
+    if (dist > 0.0f)
+        scale = reach / dist;
     else
-        scale = zero;
+        scale = 0.0f;
+    dir.x *= scale;
+    dir.y *= scale;
+    dir.z *= scale;
 
-    pdir->x *= scale;
-    pdir->y *= scale;
-    pdir->z *= scale;
-
-    void* level = *(void**)(self + 88);
     return FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-        level, &loc.hit, self, 3, pstart, pdir, lbl_8027A684
-    );
+        *(void**)(self + 88), &hit, self, 3, &start, &dir, 0.0f);
 }
 }

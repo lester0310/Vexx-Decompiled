@@ -1618,6 +1618,7 @@ game/checkforgroundjustbelowfeet_13cplayerobjectfr10ccollision.cpp:
 
 game/wallinfrontofplayer_13cplayerobjectcfrc10ccollision.cpp:
 	.text       start:0x8017B454 end:0x8017B5B4
+	.rodata     start:0x8027A684 end:0x8027A690
 
 game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp:
 	.text       start:0x8017B5B4 end:0x8017C138

@@ -919,6 +919,10 @@ def generate_build_ninja(
                             if end - start >= 6 or (
                                 end - start >= 4
                                 and not any(obj.endswith("_bss.o") for obj in link_inputs[start:end])
+                            ) or (
+                                end - start == 3
+                                and not any(obj.endswith(("_bss.o", "_rodata.o", "_data.o", "_sdata.o", "_sdata2.o", "_sbss.o"))
+                                            for obj in link_inputs[start:end])
                             ):
                                 chunk = chunk_dir / f"chunk_{chunk_index:02}.o"
                                 n.build(outputs=chunk, rule="ld_r",
