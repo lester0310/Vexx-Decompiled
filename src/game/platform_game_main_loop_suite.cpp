@@ -1136,7 +1136,36 @@ void fn_80038C7C() {
 
 extern "C" {
 // 0x80038EA4 (144 bytes): fn_80038EA4
-void fn_80038EA4() {
+struct VideoTiming {
+    unsigned char equalization;
+    unsigned short active, preOdd, preEven, postOdd, postEven;
+    unsigned char burstStart[4];
+    unsigned short burstEnd[4];
+    unsigned short halfLines, halfLineWidth;
+    unsigned char sync, colorStart, colorEnd, blankEnd;
+    unsigned short blankStart;
+    unsigned char digitalBlankEnd;
+    unsigned short digitalBlankStart;
+};
+extern VideoTiming lbl_802A4420[];
+
+VideoTiming* fn_80038EA4(unsigned mode) {
+    VideoTiming* timings = lbl_802A4420;
+    switch (mode) {
+    case 0:  return &timings[0];
+    case 1:  return &timings[1];
+    case 4:  return &timings[2];
+    case 5:  return &timings[3];
+    case 20: return &timings[0];
+    case 21: return &timings[1];
+    case 8:  return &timings[4];
+    case 9:  return &timings[5];
+    case 2:  return &timings[6];
+    case 3:  return &timings[7];
+    case 16: return &timings[2];
+    case 17: return &timings[3];
+    default: return 0;
+    }
 }
 }
 
@@ -1160,13 +1189,108 @@ void fn_800395A4() {
 
 extern "C" {
 // 0x800395F8 (724 bytes): fn_800395F8
-void fn_800395F8() {
+struct VideoDisplay {
+    unsigned short x, y, width, height;
+    unsigned short adjustedX, adjustedY, adjustedHeight, adjustedPanY, adjustedPanHeight;
+    unsigned short bufferWidth, bufferHeight, panX, panY, panWidth, panHeight;
+    unsigned fieldMode, nonInterlaced, tv;
+    unsigned char wordsPerLine, stride, visibleWords;
+    unsigned buffer, top, bottom;
+    unsigned char xOffset;
+    int black, stereo;
+    unsigned rightBuffer, rightTop, rightBottom;
+    VideoTiming* timing;
+};
+
+extern unsigned short lbl_80303710[60];
+extern volatile unsigned lbl_803205F0 __attribute__((section(".sbss")));
+extern volatile unsigned lbl_803205F4 __attribute__((section(".sbss")));
+
+inline void setVideoRegister(unsigned index, unsigned value) {
+    lbl_80303710[index] = value;
+    // The first register occupies the most significant bit of the dirty mask.
+    unsigned high = lbl_803205F0;
+    unsigned low = lbl_803205F4;
+    if (index < 32)
+        high |= 0x80000000u >> index;
+    else
+        low |= 0x80000000u >> (index - 32);
+    lbl_803205F4 = low;
+    lbl_803205F0 = high;
+}
+
+inline void videoFieldAddresses(const VideoDisplay* display, unsigned base,
+                                unsigned* top, unsigned* bottom) {
+    unsigned pitch = display->wordsPerLine * 32;
+    unsigned row = display->adjustedPanY * pitch;
+    unsigned column = (display->panX & ~15u) * 2;
+    unsigned y = display->adjustedY;
+    unsigned mode = display->fieldMode;
+    *top = base + row + column;
+    *bottom = mode ? *top + pitch : *top;
+    if (y & 1) {
+        unsigned first = *top;
+        *top = *bottom;
+        *bottom = first;
+    }
+    *top &= 0x3fffffff;
+    *bottom &= 0x3fffffff;
+}
+
+void fn_800395F8(VideoDisplay* display, unsigned* top, unsigned* bottom,
+                 unsigned* rightTop, unsigned* rightBottom) {
+    videoFieldAddresses(display, display->buffer, top, bottom);
+    if (display->stereo)
+        videoFieldAddresses(display, display->rightBuffer, rightTop, rightBottom);
+
+    // All four addresses use the same unit, either bytes or 32-byte blocks.
+    unsigned blocks = *top >= 0x1000000 || *bottom >= 0x1000000 ||
+                      *rightTop >= 0x1000000 || *rightBottom >= 0x1000000;
+    if (blocks) {
+        *top >>= 5;
+        *bottom >>= 5;
+        *rightTop >>= 5;
+        *rightBottom >>= 5;
+    }
+    setVideoRegister(15, *top);
+    setVideoRegister(14, (blocks << 12) | (display->xOffset << 8) | (*top >> 16));
+    setVideoRegister(19, *bottom);
+    setVideoRegister(18, *bottom >> 16);
+    if (display->stereo) {
+        setVideoRegister(17, *rightTop);
+        setVideoRegister(16, *rightTop >> 16);
+        setVideoRegister(21, *rightBottom);
+        setVideoRegister(20, *rightBottom >> 16);
+    }
 }
 }
 
 extern "C" {
 // 0x800398CC (416 bytes): fn_800398CC
-void fn_800398CC() {
+void fn_800398CC(unsigned short y, unsigned short height, unsigned char equalization,
+                 unsigned short active, unsigned short preOdd, unsigned short preEven,
+                 unsigned short postOdd, unsigned short postEven, int black) {
+    unsigned short fields = equalization >= 10 ? 1 : 2;
+    unsigned short scale = equalization >= 10 ? 2 : 1;
+    unsigned before = scale * y;
+    unsigned after = scale * (fields * active - height - y);
+    unsigned short oddStart = (y & 1 ? preEven : preOdd) + before;
+    unsigned short evenStart = (y & 1 ? preOdd : preEven) + before;
+    unsigned short oddEnd = (y & 1 ? postEven : postOdd) + after;
+    unsigned short evenEnd = (y & 1 ? postOdd : postEven) + after;
+    unsigned short lines = height / fields;
+    if (black) {
+        oddStart += 2 * lines - 2;
+        evenStart += 2 * lines - 2;
+        oddEnd += 2;
+        evenEnd += 2;
+        lines = 0;
+    }
+    setVideoRegister(0, equalization | (lines << 4));
+    setVideoRegister(7, oddStart);
+    setVideoRegister(6, oddEnd);
+    setVideoRegister(9, evenStart);
+    setVideoRegister(8, evenEnd);
 }
 }
 
@@ -1201,7 +1325,24 @@ int fn_8003A40C() { return lbl_803205C8; }
 
 extern "C" {
 // 0x8003A414 (104 bytes): fn_8003A414
-void fn_8003A414() {
+extern VideoTiming* lbl_80320608 __attribute__((section(".sbss")));
+
+// The video interface exposes live vertical and horizontal counters.
+static volatile unsigned short* const videoRegisters = (volatile unsigned short*)0xcc002000;
+
+inline unsigned videoHalfLine() {
+    unsigned vertical = videoRegisters[22] & 0x7ff;
+    unsigned previous, horizontal;
+    do {
+        previous = vertical;
+        vertical = videoRegisters[22] & 0x7ff;
+        horizontal = videoRegisters[23] & 0x7ff;
+    } while (previous != vertical);
+    return 2 * (vertical - 1) + (horizontal - 1) / lbl_80320608->halfLineWidth;
+}
+
+unsigned fn_8003A414() {
+    return videoHalfLine() < lbl_80320608->halfLines;
 }
 }
 
