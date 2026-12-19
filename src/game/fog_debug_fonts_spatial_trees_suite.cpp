@@ -48,12 +48,14 @@ public:
 
 class CPortal {
 public:
-    void GetAttachedActor();
+    // Retail symbol CPortal::GetAttachedActor is defined below as
+    // platform_portal_get_attached_actor and renamed by tools/symfix.py.
 };
 
 class CRenderCounter {
 public:
-    void operatorplusequal();
+    // Retail symbol CRenderCounter::operatorplusequal is defined below as
+    // platform_render_counter_plus_equal and renamed by tools/symfix.py.
 };
 
 class x_bitmap {
@@ -98,15 +100,26 @@ void fn_80123C10() {
 
 extern "C" {
 // 0x80123F84 (28 bytes): fn_80123F84
-void fn_80123F84() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80123F84(void* self) {
+    volatile int* f = (volatile int*)self;
+    f[4] = 0;
+    f[0] = 0;
+    f[1] = 0;
+    f[2] = 0;
+    f[3] = 0;
 }
 }
 
 extern "C" {
 // 0x80123FA0 (32 bytes): fn_80123FA0
-void fn_80123FA0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80123FA0(void* self) {
+    volatile int* field0 = (volatile int*)self;
+    field0[5] = 0;
+    field0[0] = 0;
+    field0[1] = 0;
+    field0[2] = 0;
+    field0[3] = 0;
+    field0[4] = 0;
 }
 }
 
@@ -296,37 +309,45 @@ void fn_80126214() {
 }
 
 extern "C" {
-// 0x8012623C (8 bytes): SetFlags__4CFogFUi
-void SetFlags__4CFogFUi() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012623C (8 bytes): SetFlags__4CFogFUi — CFog::SetFlags(unsigned): stw r4, 0(r3)
+void SetFlags__4CFogFUi(void* self, unsigned int flags) {
+    *(unsigned int*)self = flags;
 }
 }
 
 extern "C" {
-// 0x80126244 (12 bytes): fn_80126244
-void fn_80126244() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126244 (12 bytes): fn_80126244 — stfs f1, 0x2c(r3); stfs f1, 0x4(r3)
+// volatile keeps retail's store order (compiler reordered the disjoint stores).
+void fn_80126244(void* self, float value) {
+    *(volatile float*)((char*)self + 0x2c) = value;
+    *(volatile float*)((char*)self + 0x4) = value;
 }
 }
 
 extern "C" {
-// 0x80126250 (8 bytes): fn_80126250
-void fn_80126250() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126250 (8 bytes): fn_80126250 — stfs f1, 0x2c(r3)
+void fn_80126250(void* self, float value) {
+    *(float*)((char*)self + 0x2c) = value;
 }
 }
 
 extern "C" {
-// 0x80126258 (20 bytes): fn_80126258
-void fn_80126258() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126258 (20 bytes): fn_80126258 — stfs f1,0x24; f2,0x28; f1,0x8; f2,0xc
+// volatile keeps retail's store order.
+void fn_80126258(void* self, float a, float b) {
+    *(volatile float*)((char*)self + 0x24) = a;
+    *(volatile float*)((char*)self + 0x28) = b;
+    *(volatile float*)((char*)self + 0x8) = a;
+    *(volatile float*)((char*)self + 0xc) = b;
 }
 }
 
 extern "C" {
-// 0x8012626C (12 bytes): fn_8012626C
-void fn_8012626C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012626C (12 bytes): fn_8012626C — stfs f2, 0x28(r3); stfs f1, 0x24(r3)
+// volatile keeps retail's store order.
+void fn_8012626C(void* self, float a, float b) {
+    *(volatile float*)((char*)self + 0x28) = b;
+    *(volatile float*)((char*)self + 0x24) = a;
 }
 }
 
@@ -338,9 +359,9 @@ void fn_80126278() {
 }
 
 extern "C" {
-// 0x801262D4 (12 bytes): fn_801262D4
-void fn_801262D4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801262D4 (12 bytes): fn_801262D4 — lwz r0, 0(r4); stw r0, 0x30(r3)
+void fn_801262D4(void* self, const void* source) {
+    *(int*)((char*)self + 0x30) = *(const int*)source;
 }
 }
 
@@ -387,9 +408,9 @@ void fn_80126510() {
 }
 
 extern "C" {
-// 0x80126548 (12 bytes): fn_80126548
-void fn_80126548() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126548 (12 bytes): fn_80126548 — lwz r0, 0(r4); stw r0, 0x1c(r3)
+void fn_80126548(void* self, const void* source) {
+    *(int*)((char*)self + 0x1c) = *(const int*)source;
 }
 }
 
@@ -479,9 +500,11 @@ void FindFileByName__9CTreeFileCFPCc() {
 }
 
 extern "C" {
-// 0x80126BEC (20 bytes): fn_80126BEC
-void fn_80126BEC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_8026EE14[];
+
+// 0x80126BEC (20 bytes): fn_80126BEC — mulli r0,r3,0xc; base lbl_8026EE14; add
+void* fn_80126BEC(unsigned int index) {
+    return (void*)((const char*)lbl_8026EE14 + index * 12);
 }
 }
 
@@ -521,9 +544,13 @@ void fn_80126F20() {
 }
 
 extern "C" {
-// 0x80126FC0 (32 bytes): AddActor__10CActorTreeFP6CActor
-void AddActor__10CActorTreeFP6CActor() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126FC0 (32 bytes): AddActor__10CActorTreeFP6CActor — tail call to
+// CInlineList<CActor,CActorSiblingLinks>::push_back (instantiated in
+// engine_camera_mesh_transform_suite; symfix renames the safe reference).
+extern void safe_inline_list_push_back_actor(void* list, void* item);
+
+void AddActor__10CActorTreeFP6CActor(void* self, void* actor) {
+    safe_inline_list_push_back_actor(self, actor);
 }
 }
 
@@ -542,16 +569,18 @@ void FirstActorByName__10CActorTreeCFPCc() {
 }
 
 extern "C" {
-// 0x801270EC (8 bytes): fn_801270EC
-void fn_801270EC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801270EC (8 bytes): fn_801270EC — lwz r3, 0x74(r3)
+int fn_801270EC(void* self) {
+    return *(int*)((char*)self + 0x74);
 }
 }
 
 extern "C" {
 // 0x801270F4 (32 bytes): fn_801270F4
-void fn_801270F4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern "C" const char* ClassName__6CActorCFv(const char* self);
+
+const char* fn_801270F4(const char* self) {
+    return ClassName__6CActorCFv(self);
 }
 }
 
@@ -592,8 +621,10 @@ void fn_80127348() {
 
 extern "C" {
 // 0x801273CC (32 bytes): fn_801273CC
-void fn_801273CC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern "C" int fn_80248D28();
+
+int fn_801273CC() {
+    return fn_80248D28();
 }
 }
 
@@ -748,15 +779,20 @@ void fn_80129590() {
 }
 
 extern "C" {
-// 0x801299D4 (16 bytes): fn_801299D4
-void fn_801299D4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801299D4 (16 bytes): fn_801299D4 — lwz r9,4(r3); lwz r11,0(r9); lwz r3,-8(r11)
+int fn_801299D4(void* self) {
+    void* field = *(void**)((char*)self + 4);
+    void* next = *(void**)field;
+    return *(int*)((char*)next - 8);
 }
 }
 
-// 0x801299E4 (12 bytes): CPortal::GetAttachedActor
-void CPortal::GetAttachedActor() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+// 0x801299E4 (12 bytes): retail symbol CPortal::GetAttachedActor —
+// lwz r9, 0x4(r3); lwz r3, 0x4(r9). Safe name renamed by tools/symfix.py.
+void* platform_portal_get_attached_actor(void* self) {
+    return *(void**)((char*)(*(void**)((char*)self + 4)) + 4);
+}
 }
 
 extern "C" {
@@ -1094,16 +1130,16 @@ void fn_8012C9C0() {
 }
 
 extern "C" {
-// 0x8012CA80 (8 bytes): fn_8012CA80
-void fn_8012CA80() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012CA80 (8 bytes): fn_8012CA80 — mr r3, r4: returns the second argument
+void* fn_8012CA80(void* first, void* second) {
+    return second;
 }
 }
 
 extern "C" {
-// 0x8012CA88 (8 bytes): fn_8012CA88
-void fn_8012CA88() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012CA88 (8 bytes): fn_8012CA88 — lwz r3, 0x4(r4): reads offset 4 of the second argument
+int fn_8012CA88(void* first, void* second) {
+    return *(int*)((char*)second + 4);
 }
 }
 
@@ -1120,9 +1156,10 @@ void CDefraggingMemoryManager::FindBestFit() {
 }
 
 extern "C" {
-// 0x8012CC28 (12 bytes): fn_8012CC28
-void fn_8012CC28() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012CC28 (12 bytes): fn_8012CC28 — lwz r9, 0(r4); lwz r3, 0x8(r9)
+void* fn_8012CC28(void* first, void* second) {
+    void* node = *(void**)second;
+    return *(void**)((char*)node + 8);
 }
 }
 
@@ -1197,16 +1234,16 @@ void fn_8012D5D0() {
 }
 
 extern "C" {
-// 0x8012D690 (8 bytes): fn_8012D690
-void fn_8012D690() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D690 (8 bytes): fn_8012D690 — mr r3, r4: returns the second argument
+void* fn_8012D690(void* first, void* second) {
+    return second;
 }
 }
 
 extern "C" {
-// 0x8012D698 (8 bytes): fn_8012D698
-void fn_8012D698() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D698 (8 bytes): fn_8012D698 — lwz r3, 0x4(r4): reads offset 4 of the second argument
+int fn_8012D698(void* first, void* second) {
+    return *(int*)((char*)second + 4);
 }
 }
 
@@ -1225,16 +1262,17 @@ void fn_8012D754() {
 }
 
 extern "C" {
-// 0x8012D838 (12 bytes): fn_8012D838
-void fn_8012D838() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D838 (12 bytes): fn_8012D838 — lwz r9, 0(r4); lwz r3, 0x8(r9)
+void* fn_8012D838(void* first, void* second) {
+    void* node = *(void**)second;
+    return *(void**)((char*)node + 8);
 }
 }
 
 extern "C" {
-// 0x8012D844 (8 bytes): fn_8012D844
-void fn_8012D844() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D844 (8 bytes): fn_8012D844 — li r3, 0: returns null/zero
+void* fn_8012D844(void) {
+    return 0;
 }
 }
 
@@ -1316,9 +1354,12 @@ void Initialize__23CCompiledTextFileParserFv() {
 }
 
 extern "C" {
-// 0x8012E2A8 (32 bytes): Next__17CCompiledTextPartCFv
-void Next__17CCompiledTextPartCFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E2A8 (32 bytes): Next__17CCompiledTextPartCFv — cursor + stride at
+// 0x18, or 0 when the cursor is null. The ternary shape reproduces retail's
+// beq-to-tail layout and r9/r0 register allocation (probe v6, 8/8).
+void* Next__17CCompiledTextPartCFv(void* self) {
+    char* cursor = *(char**)(char*)self;
+    return cursor ? cursor + *(int*)(char*)((char*)self + 0x18) : 0;
 }
 }
 
@@ -1406,8 +1447,13 @@ void fn_8012E724() {
 
 extern "C" {
 // 0x8012E77C (28 bytes): fn_8012E77C
-void fn_8012E77C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_8012E77C(void* self) {
+    volatile int* f = (volatile int*)self;
+    int negone = -1;
+    f[9] = 0;
+    f[8] = negone;
+    f[6] = 0;
+    f[7] = 0;
 }
 }
 
@@ -1440,21 +1486,41 @@ void fn_8012E9EC() {
 }
 
 extern "C" {
-// 0x8012ECAC (32 bytes): fn_8012ECAC
-void fn_8012ECAC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012ECAC (32 bytes): fn_8012ECAC — zero five ints. The self-return keeps
+// the destination pseudo live, reproducing retail's mr r9,r3 base copy
+// (initializer-return lever, 2026-11-19).
+void* fn_8012ECAC(void* self) {
+    int* p = (int*)self;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    return self;
 }
-}
-
-// 0x8012ECCC (16 bytes): CRenderCounter::operatorplusequal
-void CRenderCounter::operatorplusequal() {
-    // Fog, debug fonts and spatial tree routine
 }
 
 extern "C" {
-// 0x8012ECDC (28 bytes): Zero__6sphereFv
-void Zero__6sphereFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012ECCC (16 bytes): retail symbol CRenderCounter::operatorplusequal —
+// lwz r0,8(r3); add r0,r0,r4; stw r0,8(r3). Renamed by tools/symfix.py.
+void platform_render_counter_plus_equal(void* self, int value) {
+    int current = *(int*)((char*)self + 8);
+    *(int*)((char*)self + 8) = current + value;
+}
+}
+
+extern "C" {
+// 0x8012ECDC (28 bytes): Zero__6sphereFv — zero four floats loaded once from
+// the rodata label (retail store order descending); volatile pins the order.
+extern float lbl_8027018C;
+
+void Zero__6sphereFv(void* self) {
+    float zero = lbl_8027018C;
+    volatile float* s = (volatile float*)self;
+    s[3] = zero;
+    s[2] = zero;
+    s[1] = zero;
+    s[0] = zero;
 }
 }
 
@@ -1606,16 +1672,20 @@ void fn_80130224() {
 }
 
 extern "C" {
-// 0x80130264 (12 bytes): fn_80130264
-void fn_80130264() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80130264 (12 bytes): fn_80130264 — stfs f2, 0x1c(r3); stfs f1, 0x18(r3)
+// volatile keeps retail's store order.
+void fn_80130264(void* self, float a, float b) {
+    *(volatile float*)((char*)self + 0x1c) = b;
+    *(volatile float*)((char*)self + 0x18) = a;
 }
 }
 
 extern "C" {
-// 0x80130270 (12 bytes): fn_80130270
-void fn_80130270() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80130270 (12 bytes): fn_80130270 — stfs f2, 0x24(r3); stfs f1, 0x20(r3)
+// volatile keeps retail's store order.
+void fn_80130270(void* self, float a, float b) {
+    *(volatile float*)((char*)self + 0x24) = b;
+    *(volatile float*)((char*)self + 0x20) = a;
 }
 }
 
@@ -1627,23 +1697,27 @@ void fn_8013027C() {
 }
 
 extern "C" {
-// 0x801302F4 (20 bytes): fn_801302F4
-void fn_801302F4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801302F4 (20 bytes): fn_801302F4 — stfs f4,0x38; f1,0x2c; f2,0x30; f3,0x34
+// volatile keeps retail's store order.
+void fn_801302F4(void* self, float a, float b, float c, float d) {
+    *(volatile float*)((char*)self + 0x38) = d;
+    *(volatile float*)((char*)self + 0x2c) = a;
+    *(volatile float*)((char*)self + 0x30) = b;
+    *(volatile float*)((char*)self + 0x34) = c;
 }
 }
 
 extern "C" {
-// 0x80130308 (8 bytes): fn_80130308
-void fn_80130308() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80130308 (8 bytes): fn_80130308 — stfs f1, 0x3c(r3)
+void fn_80130308(void* self, float value) {
+    *(float*)((char*)self + 0x3c) = value;
 }
 }
 
 extern "C" {
-// 0x80130310 (12 bytes): fn_80130310
-void fn_80130310() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80130310 (12 bytes): fn_80130310 — lwz r0, 0(r4); stw r0, 0x44(r3)
+void fn_80130310(void* self, const void* source) {
+    *(int*)((char*)self + 0x44) = *(const int*)source;
 }
 }
 
@@ -1656,8 +1730,12 @@ void fn_8013031C() {
 
 extern "C" {
 // 0x8013046C (28 bytes): fn_8013046C
-void fn_8013046C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_802B1730[];
+
+void fn_8013046C(void* self) {
+    volatile char* field0 = (volatile char*)self;
+    *(void**)(field0 + 4) = (void*)lbl_802B1730;
+    *(int*)field0 = 0;
 }
 }
 
@@ -1669,9 +1747,9 @@ void fn_80130488() {
 }
 
 extern "C" {
-// 0x801304E4 (12 bytes): fn_801304E4
-void fn_801304E4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801304E4 (12 bytes): fn_801304E4 — li r0, 0; stw r0, 0(r3)
+void fn_801304E4(void* self) {
+    *(int*)self = 0;
 }
 }
 
@@ -1898,23 +1976,35 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii() {
 }
 
 extern "C" {
+extern int lbl_8030AC34;
+extern int lbl_8030AC38;
+extern int lbl_8030AC3C;
+extern int lbl_8030AC4C;
+extern int lbl_8030AC54;
+extern int lbl_8030AC58;
+extern int lbl_8030AC5C;
+extern unsigned char lbl_8030AC63;
+
 // 0x80134234 (32 bytes): fn_80134234
 void fn_80134234() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC38;
+    lbl_8030AC3C = *(unsigned char*)(base + lbl_8030AC34);
 }
 }
 
 extern "C" {
 // 0x80134254 (36 bytes): fn_80134254
 void fn_80134254() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC38;
+    lbl_8030AC3C = *(unsigned short*)(base + lbl_8030AC34 * 2);
 }
 }
 
 extern "C" {
 // 0x80134278 (36 bytes): fn_80134278
 void fn_80134278() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = lbl_8030AC38;
+    lbl_8030AC3C = *(int*)(base + lbl_8030AC34 * 4);
 }
 }
 
@@ -1977,28 +2067,32 @@ void fn_80134448() {
 extern "C" {
 // 0x801344A4 (28 bytes): fn_801344A4
 void fn_801344A4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    lbl_8030AC54 = lbl_8030AC4C;
+    lbl_8030AC34 = lbl_8030AC4C;
 }
 }
 
 extern "C" {
 // 0x801344C0 (28 bytes): fn_801344C0
 void fn_801344C0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    lbl_8030AC54 = lbl_8030AC4C;
+    lbl_8030AC34 = lbl_8030AC4C;
 }
 }
 
 extern "C" {
 // 0x801344DC (28 bytes): fn_801344DC
 void fn_801344DC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    lbl_8030AC54 = lbl_8030AC4C;
+    lbl_8030AC34 = lbl_8030AC4C;
 }
 }
 
 extern "C" {
 // 0x801344F8 (32 bytes): fn_801344F8
 void fn_801344F8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    const char* base = (const char*)(unsigned int)lbl_8030AC5C;
+    *(unsigned char*)(base + lbl_8030AC58) = lbl_8030AC63;
 }
 }
 
@@ -2011,8 +2105,15 @@ void fn_80134518() {
 
 extern "C" {
 // 0x80134578 (32 bytes): fn_80134578
-void fn_80134578() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80134578(void* self, int value) {
+    int field8 = *(int*)((char*)self + 8);
+    int fieldC = *(int*)((char*)self + 0xc);
+    *(int*)((char*)self + 4) = value;
+    value = value + field8;
+    if (fieldC <= 0) {
+        return;
+    }
+    *(int*)self = value;
 }
 }
 
@@ -2381,9 +2482,10 @@ void x_TotalMemoryFree__Fv() {
 }
 
 extern "C" {
-// 0x80138570 (12 bytes): x_TotalAllocatedBlocks__Fv
-void x_TotalAllocatedBlocks__Fv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80138570 (12 bytes): x_TotalAllocatedBlocks__Fv — reads the .bss counter
+extern int _NumAllocs;
+int x_TotalAllocatedBlocks__Fv() {
+    return _NumAllocs;
 }
 }
 
@@ -2423,16 +2525,22 @@ void fn_80138710() {
 }
 
 extern "C" {
-// 0x8013873C (32 bytes): __ct__8CPosTypeFUi
-void __ct__8CPosTypeFUi() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8013873C (32 bytes): __ct__8CPosTypeFUi — tail call to x_fn_hmalloc with
+// pass-through argument registers (retail sets no arguments before the bl).
+extern void* x_fn_hmalloc_tail_ref(void*, int, const char*, int)
+    __asm__("x_fn_hmalloc__FiPCci");
+
+void* __ct__8CPosTypeFUi(void* self, int type, const char* file, int line) {
+    return x_fn_hmalloc_tail_ref(self, type, file, line);
 }
 }
 
 extern "C" {
 // 0x8013875C (32 bytes): fn_8013875C
+extern "C" void fn_801380B8();
+
 void fn_8013875C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    fn_801380B8();
 }
 }
 
@@ -2444,9 +2552,9 @@ void fn_8013877C() {
 }
 
 extern "C" {
-// 0x801387C0 (8 bytes): fn_801387C0
-void fn_801387C0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801387C0 (8 bytes): fn_801387C0 — li r3, 0: returns null/zero
+void* fn_801387C0(void) {
+    return 0;
 }
 }
 

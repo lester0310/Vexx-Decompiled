@@ -1,0 +1,73 @@
+---
+unit: game/fog_debug_fonts_spatial_trees_suite
+symbol: fog_debug_fonts_spatial_trees_suite
+status: in-progress
+score: 43/350
+updated: 2026-12-19
+levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix]
+---
+
+# fog_debug_fonts_spatial_trees_suite
+
+Span 9 monolith: 0x801236B8 – 0x8013890C (0x15254, 86,612 B), 350 functions.
+Fog effects, debug fonts/render counters, buffered line segments, spatial
+partition trees, and misc helpers. The 2026-11-02 commit (9b1a323) shipped
+empty stub bodies for 347/350 functions; real reconstruction starts here.
+
+## Strategy
+
+- Function-level recovery, easiest first: 4 B (blr-only, already matching),
+  then 8 B single-instruction accessors, then 12 B pairs, then mid-size.
+- Verify each batch with `tools/verify_unit.py --all`; rebuild the unit .o
+  with ninja after every edit round.
+- extern "C" wrappers with literal retail symbol names for mangled/fn_
+  symbols (matches existing file convention); no inline asm, no register pins.
+
+## Attempts
+
+- 2026-12-19: Reconstructed the ten 8-byte accessors (SetFlags__4CFogFUi,
+  fn_80126250, fn_801270EC, fn_8012CA80, fn_8012CA88, fn_8012D690,
+  fn_8012D698, fn_8012D844, fn_80130308, fn_801387C0) from retail asm:
+  stw/stfs/lwz accessors, mr-return-second-arg, li-0 returns.
+  `verify_unit.py --all` → 13/350 OK (was 3/350). All ten verify 2/2 or 1/1.
+- 2026-12-19 (batch 2): The twelve 12-byte functions. Double-store functions
+  needed `volatile` lvalues to keep retail store order (compiler reordered
+  disjoint-offset stores); `CPortal::GetAttachedActor` needed offset-4 fix
+  and a symfix rename (safe name platform_portal_get_attached_actor);
+  `x_TotalAllocatedBlocks__Fv` reads extern `_NumAllocs`. → 25/350 OK.
+- 2026-12-19 (batch 3): 16–20 B functions — fn_80126258/fn_801302F4 (4-store
+  volatile), fn_80126BEC (lbl_8026EE14 + index*12 via extern char array),
+  fn_801299D4 (pointer chain, reads -8), CRenderCounter::operatorplusequal
+  (symfix rename platform_render_counter_plus_equal). All 5/5 or 4/4 → 30/350.
+- 2026-12-19 (batch 4): 28–36 B tier, 15 attempted. Matched 13 (fn_80123F84,
+  fn_80123FA0, fn_801270F4, fn_801273CC, fn_80134234/254/278 indexed trio via
+  `unsigned int base`, fn_801344A4/C0/DC/F8, fn_80134578, fn_8013875C). Key levers:
+  `volatile int*` word-indexed lvalues to lock store order; `unsigned int base`
+  for indexed global reads. Near-misses (not yet verifying): fn_8012E77C
+  (constant→register mapping inverted), fn_8013046C (missing `mr r11,r3`). → 43/350.
+  See batch-plan.md for the full route to ~90%.
+- 2026-12-19 (batch 5, plan batch 1): Tier A five functions. AddActor tail-
+  calls `push_back__41CInlineList<...>` via safe reference
+  `safe_inline_list_push_back_actor` (new sym_fixups.json entry; the template
+  instantiation lives in engine_camera_mesh_transform_suite.o). Next uses the
+  ternary shape (`cursor ? cursor + stride : 0`) — the if/else forms inverted
+  the branch (bne, null block first) and mis-allocated cursor to r0; the
+  ternary reproduces retail's beq-to-tail layout and r9/r0 allocation (probe
+  v6 8/8, ten shapes probed). fn_8012ECAC zeroing five ints matches via the
+  self-return initializer lever (`void*` + `return self`, ascending stores —
+  no volatile needed; restores retail's `mr r9,r3`). Zero__6sphereFv loads
+  the zero float once from `extern float lbl_8027018C` and stores descending
+  through a volatile pointer (7/7). __ct__8CPosTypeFUi is a pass-through tail
+  call to `x_fn_hmalloc__FiPCci` referenced via `__asm__` label alias (the
+  unit's own stub declaration conflicts with a direct extern). All 5/5 →
+  48/350 OK.
+
+## Blockers
+
+- None for the accessor batch; larger functions will hit register-matrix /
+  store-scheduling classes (see blocked-registry.json patterns).
+
+## Sources
+
+- build/GJXP51/asm/auto_01_801236B8_text.s (retail disassembly)
+- analysis-notes/evidence/compiler-lever-playbook.md
