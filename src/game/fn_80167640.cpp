@@ -3,8 +3,9 @@
 // Player-object constructor (allocated 0x3890 by fn_8019319c; fn_80182988 is
 // likely CPlayerObject::Initialize). CActor base, then member subobjects in
 // address order; trivial-ctor arrays give the empty bdnz loops.
-// Needs -mps-float (one saved FPR, 8 unused frame bytes) and a sym_fixups
-// entry Initialize__10CGeneratorFv -> CGenerator::Initialize.
+// Needs -mps-float (one saved FPR, 8 unused frame bytes), a .rodata split
+// 0x80279E2C-0x80279E38 (0.0f, 9999999.0f, 50.0f — owned exclusively by this
+// unit), and sym_fixups entry Initialize__10CGeneratorFv -> CGenerator::Initialize.
 // Body stores are written so each value's last use comes first in retail
 // order (sched1 prefers register-killing stores).
 
@@ -16,9 +17,6 @@ struct Alloc { Alloc() {} };
 extern "C" {
 extern void* lbl_802B4220;
 extern char* m_EmptyData__Q25x_std6string;
-extern const float lbl_80279E2C; // 0.0f
-extern const float lbl_80279E30;
-extern const float lbl_80279E34;
 
 void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
 void fn_80251558(void*);
@@ -65,9 +63,9 @@ struct Gen {
 };
 struct M80225974 { char pad[44]; M80225974() { fn_80225974(this, Alloc()); } };
 struct List { char pad[32]; List() { __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(this, Alloc()); } };
-struct F2840 { int a; int b; float c; float d; F2840() { b = 0; c = lbl_80279E2C; d = lbl_80279E2C; } };
-struct F2856 { int a; float b; float c; F2856(const float& one) : a(0), b(lbl_80279E2C), c(one) {} };
-struct F2868 { float x, y, z; F2868() { x = lbl_80279E2C; y = lbl_80279E2C; z = lbl_80279E2C; } };
+struct F2840 { int a; int b; float c; float d; F2840() { b = 0; c = 0.0f; d = 0.0f; } };
+struct F2856 { int a; float b; float c; F2856() : a(0), b(0.0f), c(9999999.0f) {} };
+struct F2868 { float x, y, z; F2868() { x = 0.0f; y = 0.0f; z = 0.0f; } };
 struct M8016673C { char pad[3816 - 3488]; M8016673C() { fn_8016673C(this); } };
 struct M8020F000 {
     char pad0[92];
@@ -114,7 +112,7 @@ struct CThing : Base {
     SafePtr m_ae4;        // 2788
     char pad_af0[2840 - 2800];
     F2840 m_b18;          // 2840
-    F2856 m_b28;         // 2856
+    F2856 m_b28;          // 2856
     F2868 m_b34;          // 2868
     char pad_b40[2884 - 2880];
     SafePtr m_b44;        // 2884
@@ -135,26 +133,26 @@ struct CThing : Base {
     CThing(const char* a, const char* b, const char* c);
 };
 
-inline CThing::CThing(const char* a, const char* b, const char* c) : Base(a, b, c), m_b28(lbl_80279E30) {
+inline CThing::CThing(const char* a, const char* b, const char* c) : Base(a, b, c) {
     fn_80182988(this);
-    float f0 = lbl_80279E2C;
-    m_594 = f0;
-    m_59c = f0;
-    m_5a0 = f0;
-    fn_800D2B60(this, f0, lbl_80279E34, f0);
-    m_5a4 = f0;
-    m_5a8 = f0;
-    m_848 = f0;
-    m_3854 = f0;
-    m_844 = f0;
+    float y = 50.0f;
+    m_594 = 0.0f;
+    m_59c = 0.0f;
+    m_5a0 = 0.0f;
+    fn_800D2B60(this, 0.0f, y, 0.0f);
+    m_5a4 = 0.0f;
+    m_5a8 = 0.0f;
+    m_848 = 0.0f;
+    m_3854 = 0.0f;
+    m_844 = 0.0f;
     m_84c = 0;
     m_854 = 0;
     m_ef8.m_68 = 2;
-    m_a4c.m_28 = f0;
-    m_3800 = f0;
+    m_a4c.m_28 = 0.0f;
+    m_3800 = 0.0f;
     m_ef8.m_5c = 0;
     m_a4c.m_18 = 2;
-    m_ef8.m_60 = f0;
+    m_ef8.m_60 = 0.0f;
     m_flags |= 8;
 }
 
