@@ -1126,25 +1126,173 @@ void fn_80036978() {
 
 extern "C" {
 // 0x80036A1C (96 bytes): fn_80036A1C
-void fn_80036A1C() {
+struct ControllerStatus {
+    unsigned short buttons;
+    signed char x, y, subX, subY;
+    unsigned char left, right, analogA, analogB;
+    signed char error;
+};
+typedef void (*ControllerDecoder)(int, ControllerStatus*, const unsigned*);
+extern unsigned lbl_803205A8 __attribute__((section(".sbss")));
+extern unsigned lbl_8031FFB0 __attribute__((section(".sdata")));
+extern unsigned lbl_8031FFB4 __attribute__((section(".sdata")));
+extern ControllerDecoder lbl_8031FFB8 __attribute__((section(".sdata")));
+extern ControllerStatus lbl_803034D0[];
+
+void fn_80036A7C(int, ControllerStatus*, const unsigned*);
+void fn_80036BF0(int, ControllerStatus*, const unsigned*);
+void fn_80036D64(int, ControllerStatus*, const unsigned*);
+
+void fn_80036A1C(unsigned spec) {
+    lbl_803205A8 = 0;
+    switch (spec) {
+    case 0:
+        lbl_8031FFB8 = fn_80036A7C;
+        break;
+    case 1:
+        lbl_8031FFB8 = fn_80036BF0;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        lbl_8031FFB8 = fn_80036D64;
+        break;
+    }
+    lbl_8031FFB4 = spec;
 }
 }
 
 extern "C" {
 // 0x80036A7C (372 bytes): fn_80036A7C
-void fn_80036A7C() {
+inline void centerControllerSticks(ControllerStatus* status) {
+    status->x -= 128;
+    status->y -= 128;
+    status->subX -= 128;
+    status->subY -= 128;
+}
+
+inline void decodeLegacyAxes(ControllerStatus* status, const unsigned* packet) {
+    status->x = packet[1] >> 16;
+    status->y = packet[1] >> 24;
+    status->subX = packet[1];
+    status->subY = packet[1] >> 8;
+    status->left = packet[0] >> 8;
+    status->right = packet[0];
+    status->analogA = 0;
+    status->analogB = 0;
+    if (status->left >= 170)
+        status->buttons |= 0x40;
+    if (status->right >= 170)
+        status->buttons |= 0x20;
+    centerControllerSticks(status);
+}
+
+void fn_80036A7C(int, ControllerStatus* status, const unsigned* packet) {
+    status->buttons = 0;
+    status->buttons |= packet[0] & 0x00080000 ? 0x0100 : 0;
+    status->buttons |= packet[0] & 0x00200000 ? 0x0200 : 0;
+    status->buttons |= packet[0] & 0x01000000 ? 0x0400 : 0;
+    status->buttons |= packet[0] & 0x00010000 ? 0x0800 : 0;
+    status->buttons |= packet[0] & 0x00100000 ? 0x1000 : 0;
+    decodeLegacyAxes(status, packet);
 }
 }
 
 extern "C" {
 // 0x80036BF0 (372 bytes): fn_80036BF0
-void fn_80036BF0() {
+void fn_80036BF0(int, ControllerStatus* status, const unsigned* packet) {
+    status->buttons = 0;
+    status->buttons |= packet[0] & 0x00800000 ? 0x0100 : 0;
+    status->buttons |= packet[0] & 0x01000000 ? 0x0200 : 0;
+    status->buttons |= packet[0] & 0x00200000 ? 0x0400 : 0;
+    status->buttons |= packet[0] & 0x00100000 ? 0x0800 : 0;
+    status->buttons |= packet[0] & 0x02000000 ? 0x1000 : 0;
+    decodeLegacyAxes(status, packet);
 }
 }
 
 extern "C" {
 // 0x80036D64 (1016 bytes): fn_80036D64
-void fn_80036D64() {
+inline signed char calibratedAxis(signed char value, signed char origin) {
+    if (origin > 0) {
+        signed char minimum = origin - 128;
+        if (value < minimum)
+            value = minimum;
+    } else if (origin < 0) {
+        signed char maximum = origin + 127;
+        if (value > maximum)
+            value = maximum;
+    }
+    return value - origin;
+}
+
+inline unsigned char calibratedTrigger(unsigned char value, unsigned char origin) {
+    if (value < origin)
+        value = origin;
+    return value - origin;
+}
+
+void fn_80036D64(int channel, ControllerStatus* status, const unsigned* packet) {
+    status->buttons = (packet[0] >> 16) & 0x3fff;
+    status->x = packet[0] >> 8;
+    status->y = packet[0];
+
+    // Each mode allocates the second word differently. Four-bit samples
+    // occupy the upper nibble of the corresponding output byte.
+    switch (lbl_8031FFB0 & 0x700) {
+    case 0:
+    case 0x500:
+    case 0x600:
+    case 0x700:
+        status->subX = packet[1] >> 24;
+        status->subY = packet[1] >> 16;
+        status->left = (packet[1] >> 8) & 0xf0;
+        status->right = (packet[1] >> 4) & 0xf0;
+        status->analogA = packet[1] & 0xf0;
+        status->analogB = packet[1] << 4;
+        break;
+    case 0x100:
+        status->subX = (packet[1] >> 24) & 0xf0;
+        status->subY = (packet[1] >> 20) & 0xf0;
+        status->left = packet[1] >> 16;
+        status->right = packet[1] >> 8;
+        status->analogA = packet[1] & 0xf0;
+        status->analogB = packet[1] << 4;
+        break;
+    case 0x200:
+        status->subX = (packet[1] >> 24) & 0xf0;
+        status->subY = (packet[1] >> 20) & 0xf0;
+        status->left = (packet[1] >> 16) & 0xf0;
+        status->right = (packet[1] >> 12) & 0xf0;
+        status->analogA = packet[1] >> 8;
+        status->analogB = packet[1];
+        break;
+    case 0x300:
+        status->subX = packet[1] >> 24;
+        status->subY = packet[1] >> 16;
+        status->left = packet[1] >> 8;
+        status->right = packet[1];
+        status->analogA = 0;
+        status->analogB = 0;
+        break;
+    case 0x400:
+        status->subX = packet[1] >> 24;
+        status->subY = packet[1] >> 16;
+        status->left = 0;
+        status->right = 0;
+        status->analogA = packet[1] >> 8;
+        status->analogB = packet[1];
+        break;
+    }
+    centerControllerSticks(status);
+    const ControllerStatus& origin = lbl_803034D0[channel];
+    status->x = calibratedAxis(status->x, origin.x);
+    status->y = calibratedAxis(status->y, origin.y);
+    status->subX = calibratedAxis(status->subX, origin.subX);
+    status->subY = calibratedAxis(status->subY, origin.subY);
+    status->left = calibratedTrigger(status->left, origin.left);
+    status->right = calibratedTrigger(status->right, origin.right);
 }
 }
 
@@ -1180,13 +1328,33 @@ void fn_80037418() {
 
 extern "C" {
 // 0x80037494 (32 bytes): fn_80037494
-void fn_80037494() {
+struct SerialTransfer {
+    int channel;
+    unsigned polling, inputLength;
+    void* input;
+    void (*callback)(int, unsigned, SchedulerContext*);
+};
+struct SerialPacket {
+    int channel;
+    void* output;
+    unsigned outputLength;
+    void* input;
+    unsigned inputLength;
+    void (*callback)(int, unsigned, SchedulerContext*);
+    long long fireTime;
+};
+extern SerialTransfer lbl_802A42B8;
+extern SerialPacket lbl_80303510[4];
+
+int fn_80037494() {
+    return lbl_802A42B8.channel != -1;
 }
 }
 
 extern "C" {
 // 0x800374B4 (60 bytes): fn_800374B4
-void fn_800374B4() {
+int fn_800374B4(int channel) {
+    return lbl_80303510[channel].channel != -1 || lbl_802A42B8.channel == channel;
 }
 }
 
@@ -1240,13 +1408,23 @@ void fn_80038038() {
 
 extern "C" {
 // 0x800380B4 (20 bytes): fn_800380B4
-void fn_800380B4() {
+struct SerialRegisters {
+    struct Channel {
+        unsigned command, responseHigh, responseLow;
+    } channels[4];
+    unsigned polling, control, status;
+};
+static volatile SerialRegisters* const serialRegisters = (volatile SerialRegisters*)0xcc006400;
+
+void fn_800380B4(int channel, unsigned command) {
+    serialRegisters->channels[channel].command = command;
 }
 }
 
 extern "C" {
 // 0x800380C8 (16 bytes): fn_800380C8
 void fn_800380C8() {
+    serialRegisters->status = 0x80000000u;
 }
 }
 
