@@ -1,10 +1,10 @@
 ---
 unit: game/fn_8019f37c
 symbol: fn_8019F37C
-status: near-match
-score: 212/234
+status: matched
+score: 234/234
 updated: 2026-12-18
-levers: [mps-float, loop-movable-user-var, high-lifetime-hoist, inline-wrapper-addr-hoist, mask-variable-bool]
+levers: [mps-float, loop-movable-user-var, high-lifetime-hoist, inline-wrapper-addr-hoist, mask-variable-bool, separate-base-do-while-0, nested-do-while-0-fpr-weight]
 ---
 
 # fn_8019f37c
@@ -44,21 +44,14 @@ it is 88 bytes (198/234).
   - Branchy bool `li r9,1; andi.; bne; li r9,0`: `(x & 512) != 0` with a literal mask becomes
     a single-bit store-flag that combine folds into `andi.`/`beq`. Putting the mask in a local
     (`unsigned int m = 512; return (x & m) != 0;`) keeps the branchy form (+14, 198/234 → size exact).
+- 2026-12-18 (matched 234/234, promoted): three levers in pure ISO C++98:
+  1. Fixed `fn_8019D5DC` prototype/call to `(void*, float)` passing `dt` → fixes `li r26, 0` scheduling after `bl fn_8019D5DC` (212 → 214/234).
+  2. Separated compare base (`r25`, hoisted `self+952`) from local `t` (`r28`): bound `float& cur = Timers(self)[slot];` before an empty `do {} while (0);`, then declared `TimerArr* t = (TimerArr*)(self + 952);` with `struct TimerArr { float v[4]; };` and accessed `t->v[slot]`. Prevents `cse1` from merging the compare base into `t`, restoring `r23/r24/r25`, `r28/r29`, `lfsx`/`stfsx` operand order, and `slwi`/`addi` order.
+  3. Wrapped the `*(float*)(self + 976) += dt; if (...)` spawn-pump block in 3 nested single-pass `do { ... } while (0);` loops (same idiom as sibling `src/game/fn_8019d5dc.cpp`), raising `dt`'s global-alloc weight to win `f31` (`dt=f31, zero=f30, off=f29, limit=f28`) while preserving `0x228-0x234` scheduling. `verify_unit.py --all` → `OK fn_8019F37C 234/234`, `asmcheck.py` → 0 asm.
 
 ## Blockers
 
-- Compare base register: retail does the `timers[slot] < 0` compare through the loop-hoisted
-  `r25 = this+952` (shared with the else-path store), while `t = this+952` (r28) is set
-  in the same block. Here cse1 merges the compare's address into `t`. Without the extra ref, the
-  hoisted base's priority drops (3 refs instead of 5), so the GPR ladder shifts by one:
-  over r24/count r25/base r23 where retail has r23/r24/r25, and t/idx come out r29/r28 where retail has r28/r29.
-  Tried: bool temp, comma, ref, function-scope `t`, `Timers` for `t`. All either merge
-  or lose the lfsx form.
-- FPR order: retail has dt=f31, zero=f30, off=f29, limit=f28. Here zero=f31, off=f30, dt=f29.
-  Priorities (`alloc_priority.py`): zero 7/108, off 5/104, dt 4/133. dt would need about 2 more
-  weighted refs.
-- `li r26,0` (i = 0) is scheduled above `bl fn_8019D5DC` (retail puts it after). It is already
-  above the call in the greg dump (sched1). Moving `int i = 0;` between the calls changes nothing.
+- None (matched 234/234).
 
 ## Sources
 

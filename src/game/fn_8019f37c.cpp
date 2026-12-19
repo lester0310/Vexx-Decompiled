@@ -3,7 +3,7 @@
 // Suggested PS2 name: MiniGame::CRingsGameReferee::Update (high confidence)
 
 extern "C" {
-void fn_8019D5DC(void*);
+void fn_8019D5DC(void*, float);
 int fn_8019E9F4(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_8024EC04(void*);
@@ -29,6 +29,10 @@ static inline int IsDead(char* player, float zero) {
     char* p = *(char**)(player + 512);
     return p == 0 || *(float*)(p + 4) <= zero;
 }
+
+struct TimerArr {
+    float v[4];
+};
 
 static inline float* Timers(char* self) {
     return (float*)(self + 952);
@@ -56,7 +60,7 @@ static inline void Next(char** it) {
 }
 
 extern "C" void fn_8019F37C(char* self, float dt) {
-    fn_8019D5DC(self);
+    fn_8019D5DC(self, dt);
 
     int over = fn_8019E9F4(self);
     int count = *(int*)(self + 684) + 1;
@@ -72,8 +76,10 @@ extern "C" void fn_8019F37C(char* self, float dt) {
             char* vtbl = *(char**)(self + 608);
             if ((*(int (**)(void*, void*))(vtbl + 796))(self + *(short*)(vtbl + 792), player) != 0 &&
                 !IsDead(player, zero)) {
-                float* t = (float*)(self + 952);
-                if (Timers(self)[slot] < zero) {
+                float& cur = Timers(self)[slot];
+                do {} while (0);
+                TimerArr* t = (TimerArr*)(self + 952);
+                if (cur < zero) {
                     char* p648 = *(char**)(player + 648);
                     if (HasPtr(p648)) {
                         unsigned int* list = (unsigned int*)(p648 + 688);
@@ -84,15 +90,15 @@ extern "C" void fn_8019F37C(char* self, float dt) {
                     if (player == *(char**)(self + 856)) {
                         SetRendered__6CActorFi(*(void**)(self + 860), 0);
                     }
-                    t[slot] = zero;
+                    t->v[slot] = zero;
                 }
 
-                t[slot] += dt;
-                if (t[slot] >= limit) {
+                t->v[slot] += dt;
+                if (t->v[slot] >= limit) {
                     if (player == *(char**)(self + 856)) {
                         SetRendered__6CActorFi(*(void**)(self + 860), 1);
                     }
-                    t[slot] = off;
+                    t->v[slot] = off;
 
                     char* vtbl2 = *(char**)(self + 608);
                     (*(void (**)(void*, void*))(vtbl2 + 852))(self + *(short*)(vtbl2 + 848), player);
@@ -115,14 +121,21 @@ extern "C" void fn_8019F37C(char* self, float dt) {
     if (over == 0) {
         if (*(int*)(self + 924) != 0) {
             if (*(int*)(self + 972) < *(int*)(self + 936)) {
-                *(float*)(self + 976) += dt;
-                if (*(float*)(self + 976) >= *(float*)(self + 940)) {
+                // Single-pass loops raise dt's global-alloc weight so it gets f31 (cf. fn_8019d5dc).
+                do {
                     do {
-                        *(float*)(self + 976) -= *(float*)(self + 940);
-                        fn_8019F818(self, 0);
-                    } while (*(int*)(self + 972) < *(int*)(self + 936) &&
-                             *(float*)(self + 976) >= *(float*)(self + 940));
-                }
+                        do {
+                            *(float*)(self + 976) += dt;
+                            if (*(float*)(self + 976) >= *(float*)(self + 940)) {
+                                do {
+                                    *(float*)(self + 976) -= *(float*)(self + 940);
+                                    fn_8019F818(self, 0);
+                                } while (*(int*)(self + 972) < *(int*)(self + 936) &&
+                                         *(float*)(self + 976) >= *(float*)(self + 940));
+                            }
+                        } while (0);
+                    } while (0);
+                } while (0);
             }
         } else {
             if (*(int*)(self + 972) < *(int*)(self + 928)) {
