@@ -1585,7 +1585,69 @@ double fn_8003C6E0(double x, double y)
 
 extern "C" {
 // 0x8003CA6C (300 bytes): fn_8003CA6C
-void fn_8003CA6C() {
+/* newlib 1.8.2 libm/math/e_log10.c */
+
+/* @(#)e_log10.c 5.1 93/09/24 */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+/* Get the more significant 32 bit int from a double.  */
+#define GET_HIGH_WORD(i, d) \
+    do { \
+        ieee_double_shape_type gh_u; \
+        gh_u.value = (d); \
+        (i) = gh_u.parts.msw; \
+    } while (0)
+#define SET_HIGH_WORD(d, v) \
+    do { \
+        ieee_double_shape_type sh_u; \
+        sh_u.value = (d); \
+        sh_u.parts.msw = (v); \
+        (d) = sh_u.value; \
+    } while (0)
+extern double lbl_8031FFF0 __attribute__((section(".sdata")));
+extern double lbl_8031FFF8 __attribute__((section(".sdata")));
+extern double lbl_80320000 __attribute__((section(".sdata")));
+extern double lbl_80320008 __attribute__((section(".sdata")));
+extern double lbl_80320010 __attribute__((section(".sdata")));
+extern double lbl_80320018 __attribute__((section(".sdata")));
+extern double lbl_80320020 __attribute__((section(".sdata")));
+double fn_8003CE60(double);
+double fn_8003CA6C(double x) {
+    int k, hx;
+    unsigned lx;
+    EXTRACT_WORDS(hx, lx, x);
+    k = 0;
+    if (hx < 0x00100000) {
+        if (((hx & 0x7fffffff) | lx) == 0)
+            return lbl_8031FFF0;
+        if (hx < 0)
+            return (x - x) / lbl_8031FFF8;
+        k -= 54;
+        x *= lbl_80320000;
+        GET_HIGH_WORD(hx, x);
+    }
+    if (hx >= 0x7ff00000)
+        return x + x;
+    k += (hx >> 20) - 1023;
+
+    int i = unsigned(k) >> 31;
+    hx = (hx & 0x000fffff) | ((0x3ff - i) << 20);
+    // Convert the signed exponent by biasing the low word of a double.
+    ieee_double_shape_type packed;
+    SET_HIGH_WORD(x, hx);
+    packed.parts.msw = 0x43300000;
+    packed.parts.lsw = unsigned(k + i) ^ 0x80000000u;
+    double y = packed.value - lbl_80320008;
+    double z = y * lbl_80320010 + fn_8003CE60(x) * lbl_80320018;
+    return z + y * lbl_80320020;
 }
 }
 
@@ -1657,7 +1719,6 @@ double fn_8003CB98(double x) {
     return x;
 }
 #undef INSERT_WORDS
-#undef EXTRACT_WORDS
 
 }
 
@@ -1758,8 +1819,105 @@ float fn_8003CDE0(float x) {
 
 extern "C" {
 // 0x8003CE60 (656 bytes): fn_8003CE60
-void fn_8003CE60() {
+/* newlib 1.8.2 libm/math/e_log.c */
+
+/* @(#)e_log.c 5.1 93/09/24 */
+/*
+ * ====================================================
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ * ====================================================
+ */
+extern double lbl_80320048 __attribute__((section(".sdata")));
+extern double lbl_80320050 __attribute__((section(".sdata")));
+extern double lbl_80320058 __attribute__((section(".sdata")));
+extern double lbl_80320060 __attribute__((section(".sdata")));
+extern double lbl_80320068 __attribute__((section(".sdata")));
+extern double lbl_80320070 __attribute__((section(".sdata")));
+extern double lbl_80320078 __attribute__((section(".sdata")));
+extern double lbl_80320080 __attribute__((section(".sdata")));
+extern double lbl_80320088 __attribute__((section(".sdata")));
+extern double lbl_80320090 __attribute__((section(".sdata")));
+extern double lbl_80320098 __attribute__((section(".sdata")));
+extern double lbl_803200A0 __attribute__((section(".sdata")));
+extern double lbl_803200A8 __attribute__((section(".sdata")));
+extern double lbl_803200B0 __attribute__((section(".sdata")));
+extern double lbl_803200B8 __attribute__((section(".sdata")));
+extern double lbl_803200C0 __attribute__((section(".sdata")));
+extern double lbl_803200C8 __attribute__((section(".sdata")));
+inline double logExponent(int k) {
+    ieee_double_shape_type packed;
+    packed.parts.lsw = unsigned(k) ^ 0x80000000u;
+    packed.parts.msw = 0x43300000;
+    return packed.value - lbl_80320068;
 }
+
+double fn_8003CE60(double x) {
+    int k, hx;
+    unsigned lx;
+    EXTRACT_WORDS(hx, lx, x);
+    k = 0;
+    if (hx < 0x00100000) {
+        if (((hx & 0x7fffffff) | lx) == 0)
+            return lbl_80320048;
+        if (hx < 0)
+            return (x - x) / lbl_80320050;
+        k -= 54;
+        x *= lbl_80320058;
+        GET_HIGH_WORD(hx, x);
+    }
+    if (hx >= 0x7ff00000)
+        return x + x;
+    k += (hx >> 20) - 1023;
+
+    // Normalize the mantissa around one.
+    hx &= 0x000fffff;
+    int i = (hx + 0x95f64) & 0x100000;
+    SET_HIGH_WORD(x, hx | (i ^ 0x3ff00000));
+    k += i >> 20;
+    double f = x - lbl_80320060;
+    double dk, r;
+    if (((2 + hx) & 0x000fffff) < 3) {
+        if (f == lbl_80320050) {
+            if (k == 0)
+                return lbl_80320050;
+            dk = logExponent(k);
+            return dk * lbl_80320070 + dk * lbl_80320078;
+        }
+        r = f * f * (lbl_80320088 - lbl_80320080 * f);
+        if (k == 0)
+            return f - r;
+        dk = logExponent(k);
+        return dk * lbl_80320070 - ((r - dk * lbl_80320078) - f);
+    }
+
+    double s = f / (lbl_80320090 + f);
+    dk = logExponent(k);
+    double z = s * s;
+    i = hx - 0x6147a;
+    double w = z * z;
+    int j = 0x6b851 - hx;
+    double t1 = w * (lbl_803200A8 + w * (lbl_803200A0 + w * lbl_80320098));
+    double t2 = z * (lbl_803200C8 + w * (lbl_803200C0 + w * (lbl_803200B8 + w * lbl_803200B0)));
+    i |= j;
+    r = t2 + t1;
+    if (i > 0) {
+        double hfsq = lbl_80320088 * f * f;
+        if (k == 0)
+            return f - (hfsq - s * (hfsq + r));
+        return dk * lbl_80320070 - ((hfsq - (s * (hfsq + r) + dk * lbl_80320078)) - f);
+    }
+    if (k == 0)
+        return f - s * (f - r);
+    return dk * lbl_80320070 - ((s * (f - r) - dk * lbl_80320078) - f);
+}
+#undef EXTRACT_WORDS
+#undef GET_HIGH_WORD
+#undef SET_HIGH_WORD
 }
 
 extern "C" {
