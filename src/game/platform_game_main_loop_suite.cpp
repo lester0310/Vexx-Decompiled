@@ -25,7 +25,7 @@ extern "C" { extern void (*lbl_80256F40[])(); }
 extern "C" { extern char lbl_803038D8[]; int fn_800AD684(void*, int, int, int, int); int fn_800AD688(void*, int); }
 union RecoveryWordPair { unsigned long long value; struct { unsigned int high, low; } words; };
 extern "C" { int fn_80043CC8(char*, void*); int fn_80046314(void*, void*, int); int fn_80046600(void*, void*, int); void fn_80043E58(char*, void*, int, int); }
-struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned short flags; unsigned short unused2; char* begin; int limit2; char unused3[68]; char** state; };
+struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned short flags; short descriptor; char* begin; int limit2; char unused3[68]; char** state; };
 extern "C" {
 extern int lbl_8031FF80 __attribute__((section(".sdata")));
 extern int lbl_8032061C __attribute__((section(".sbss")));
@@ -1899,7 +1899,374 @@ int x_vsprintf_pointer(char* p, const char* format, void* args) { return x_vspri
 
 extern "C" {
 // 0x8003AD08 (4976 bytes): x_vsprintf__FPcPCcPc
-int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*) {
+extern const char lbl_80258E10[], lbl_80258E20[], lbl_80258E30[], lbl_80258E44[];
+extern const char lbl_80258E4C[], lbl_80258E60[];
+extern const double lbl_80258E80, lbl_80258E88, lbl_80258E90;
+extern unsigned lbl_8031FFD8 __attribute__((section(".sdata")));
+extern char lbl_80303858[128];
+void* fn_8003C108(const void*, int, unsigned);
+void* fn_8003C258(void*, const void*, unsigned);
+unsigned fn_8003C47C(const char*);
+char* fn_8003C5C0();
+int fn_8003C5E4(void*, int*, const unsigned char*, unsigned, int*);
+double fn_8003CA6C(double);
+unsigned long long fn_8003EF84(unsigned long long, unsigned long long);
+unsigned long long fn_8003F49C(unsigned long long, unsigned long long);
+int fn_800032FC(int, const char*, int);
+
+enum FormatFlags {
+    AlternateForm = 1, HexPrefix = 2, LeftAdjust = 4, LongDoubleArg = 8,
+    LongArg = 16, QuadArg = 32, ShortArg = 64, ZeroFill = 128
+};
+
+// The saved integer registers precede the eight saved floating registers.
+struct FormatRegisterSave {
+    unsigned integer[8];
+    double floating[8];
+};
+
+inline char* formatIntegerSlot(PlatformVaState* args, int words) {
+    int index = (signed char)args->gpr;
+    if (unsigned(index + words) <= 8) {
+        if (words == 2 && (index & 1))
+            ++index;
+        args->gpr = index + words;
+        FormatRegisterSave* saved = (FormatRegisterSave*)args->saved;
+        return (char*)&saved->integer[index];
+    }
+    if (index < 8)
+        args->gpr = 8;
+    char* slot = args->overflow;
+    args->overflow += 4 * words;
+    return slot;
+}
+
+inline int formatInt(PlatformVaState* args) {
+    return *(int*)formatIntegerSlot(args, 1);
+}
+
+inline double formatDouble(PlatformVaState* args) {
+    int index = (signed char)args->fpr;
+    if (index < 8) {
+        ++args->fpr;
+        FormatRegisterSave* saved = (FormatRegisterSave*)args->saved;
+        return saved->floating[index];
+    }
+    char* slot = args->overflow;
+    args->overflow += 8;
+    return *(double*)slot;
+}
+
+inline unsigned long long formatUnsigned(PlatformVaState* args, int flags) {
+    if (flags & QuadArg)
+        return *(unsigned long long*)formatIntegerSlot(args, 2);
+    if (flags & LongArg)
+        return (unsigned)formatInt(args);
+    if (flags & ShortArg)
+        return (unsigned short)formatInt(args);
+    return (unsigned)formatInt(args);
+}
+
+inline void writeFormat(RecoveryFormatBuffer* stream, const char* text, int count) {
+    if (stream->flags & 0x200) {
+        fn_8003C258(stream->cursor, text, count);
+        stream->cursor += count;
+    } else {
+        if (!stream->flags && !stream->descriptor)
+            stream->descriptor = 1;
+        fn_800032FC(stream->descriptor, text, count);
+    }
+}
+
+inline void fillFormat(RecoveryFormatBuffer* stream, const char* block, int count) {
+    if (count > 0) {
+        while (count > 16) {
+            writeFormat(stream, block, 16);
+            count -= 16;
+        }
+        writeFormat(stream, block, count);
+    }
+}
+
+int x_vsprintf__FPcPCcPc(char*, void* output, const char* format, void* arguments) {
+    RecoveryFormatBuffer* stream = (RecoveryFormatBuffer*)output;
+    PlatformVaState* args = (PlatformVaState*)arguments;
+    char buffer[348];
+    char prefix[2];
+    int total = 0;
+    fn_8003C5C0();
+    int character, state = 0;
+    int* conversionState = &state;
+    for (;;) {
+        const char* text = format;
+        int consumed;
+        while ((consumed = fn_8003C5E4(lbl_8031FFEC, &character, (const unsigned char*)format,
+                                       lbl_8031FFD8, conversionState)) > 0) {
+            format += consumed;
+            if (character == '%') {
+                --format;
+                break;
+            }
+        }
+        int length = format - text;
+        if (length) {
+            writeFormat(stream, text, length);
+            total += length;
+        }
+        if (consumed <= 0)
+            break;
+        ++format;
+        char sign = 0;
+        int width = 0, precision = -1, minimumDigits = 0, flags = 0;
+        int conversion;
+        const char* digits = 0;
+        unsigned long long number;
+        int base;
+        bool integer = false;
+
+        for (;;) {
+            conversion = (signed char)*format++;
+            if (conversion == ' ') {
+                if (!sign)
+                    sign = ' ';
+            } else if (conversion == '+') {
+                sign = '+';
+            } else if (conversion == '#') {
+                flags |= AlternateForm;
+            } else if (conversion == '-') {
+                flags |= LeftAdjust;
+            } else if (conversion == '0') {
+                flags |= ZeroFill;
+            } else if (conversion == '*') {
+                width = formatInt(args);
+                if (width < 0) {
+                    width = -width;
+                    flags |= LeftAdjust;
+                }
+            } else if (conversion == '.') {
+                if (*format == '*') {
+                    ++format;
+                    precision = formatInt(args);
+                    if (precision < 0)
+                        precision = -1;
+                } else {
+                    precision = 0;
+                    while (*format >= '0' && *format <= '9')
+                        precision = precision * 10 + *format++ - '0';
+                }
+            } else if (conversion >= '1' && conversion <= '9') {
+                width = conversion - '0';
+                while (*format >= '0' && *format <= '9')
+                    width = width * 10 + *format++ - '0';
+            } else if (conversion == 'h') {
+                flags |= ShortArg;
+            } else if (conversion == 'l') {
+                if (*format == 'l') {
+                    ++format;
+                    flags |= QuadArg;
+                } else {
+                    flags |= LongArg;
+                }
+            } else if (conversion == 'q') {
+                flags |= QuadArg;
+            } else if (conversion == 'L') {
+                flags |= LongDoubleArg;
+            } else {
+                break;
+            }
+        }
+
+        text = 0;
+        switch (conversion) {
+        case 'D':
+            flags |= LongArg;
+        case 'd':
+        case 'i': {
+            long long value;
+            if (flags & QuadArg)
+                value = *(long long*)formatIntegerSlot(args, 2);
+            else if (flags & LongArg)
+                value = formatInt(args);
+            else if (flags & ShortArg)
+                value = (short)formatInt(args);
+            else
+                value = formatInt(args);
+            number = value;
+            if (value < 0) {
+                sign = '-';
+                number = -number;
+            }
+            base = 10;
+            integer = true;
+            break;
+        }
+        case 'e':
+        case 'E':
+        case 'f':
+        case 'g':
+        case 'G': {
+            int trim = 0;
+            if (precision == -1)
+                precision = 6;
+            double value = formatDouble(args);
+            if (conversion == 'g' || conversion == 'G') {
+                double magnitude = value == lbl_80258E80 ? lbl_80258E88 :
+                    fn_8003CA6C(value < lbl_80258E80 ? -value : value);
+                if (magnitude < lbl_80258E90 || magnitude >= precision)
+                    conversion = conversion == 'g' ? 'e' : 'E';
+                else
+                    conversion = 'f';
+                trim = 1;
+            }
+            if (flags & AlternateForm) {
+                if (!precision)
+                    precision = 1;
+                trim = 0;
+            }
+            text = fn_8003A850(lbl_80303858, value, precision, conversion, trim);
+            length = fn_8003C47C(text);
+            break;
+        }
+        case 'n': {
+            void* dest = *(void**)formatIntegerSlot(args, 1);
+            if (flags & QuadArg)
+                *(long long*)dest = total;
+            else if (flags & LongArg)
+                *(long*)dest = total;
+            else if (flags & ShortArg)
+                *(short*)dest = total;
+            else
+                *(int*)dest = total;
+            continue;
+        }
+        case 's': {
+            text = *(const char**)formatIntegerSlot(args, 1);
+            if (!text)
+                text = lbl_80258E44;
+            if (precision >= 0) {
+                const char* end = (const char*)fn_8003C108(text, 0, precision);
+                length = end ? end - text : precision;
+                if (length > precision)
+                    length = precision;
+            } else {
+                length = fn_8003C47C(text);
+            }
+            sign = 0;
+            break;
+        }
+        case 'p':
+            number = (unsigned)formatInt(args);
+            digits = lbl_80258E30;
+            flags |= HexPrefix;
+            conversion = 'x';
+            base = 16;
+            integer = true;
+            sign = 0;
+            break;
+        case 'O':
+            flags |= LongArg;
+        case 'o':
+            number = formatUnsigned(args, flags);
+            base = 8;
+            integer = true;
+            sign = 0;
+            break;
+        case 'U':
+            flags |= LongArg;
+        case 'u':
+            number = formatUnsigned(args, flags);
+            base = 10;
+            integer = true;
+            sign = 0;
+            break;
+        case 'x':
+        case 'X':
+            digits = conversion == 'x' ? lbl_80258E30 : lbl_80258E4C;
+            number = formatUnsigned(args, flags);
+            if ((flags & AlternateForm) && number)
+                flags |= HexPrefix;
+            base = 16;
+            integer = true;
+            sign = 0;
+            break;
+        case 'c':
+            conversion = formatInt(args);
+            break;
+        default:
+            if (!conversion)
+                return total;
+            break;
+        }
+        if (integer) {
+            minimumDigits = precision;
+            if (precision >= 0)
+                flags &= ~ZeroFill;
+            char* start = buffer + sizeof(buffer);
+            if (number || precision != 0) {
+                switch (base) {
+                case 8:
+                    do {
+                        *--start = '0' + (number & 7);
+                        number >>= 3;
+                    } while (number);
+                    if ((flags & AlternateForm) && *start != '0')
+                        *--start = '0';
+                    break;
+                case 10:
+                    while (number > 9) {
+                        *--start = '0' + fn_8003F49C(number, 10);
+                        number = fn_8003EF84(number, 10);
+                    }
+                    *--start = '0' + number;
+                    break;
+                case 16:
+                    do {
+                        *--start = digits[number & 15];
+                        number >>= 4;
+                    } while (number);
+                    break;
+                default:
+                    start = 0;
+                    break;
+                }
+            }
+            if (start) {
+                text = start;
+                length = buffer + sizeof(buffer) - start;
+            } else {
+                text = lbl_80258E60;
+                length = fn_8003C47C(text);
+            }
+        } else if (!text) {
+            buffer[0] = conversion;
+            sign = 0;
+            text = buffer;
+            length = 1;
+        }
+
+        int field = length < minimumDigits ? minimumDigits : length;
+        if (sign)
+            ++field;
+        else if (flags & HexPrefix)
+            field += 2;
+        if (!(flags & (LeftAdjust | ZeroFill)))
+            fillFormat(stream, lbl_80258E10, width - field);
+        if (sign)
+            writeFormat(stream, &sign, 1);
+        else if (flags & HexPrefix) {
+            prefix[0] = '0';
+            prefix[1] = conversion;
+            writeFormat(stream, prefix, 2);
+        }
+        if ((flags & (LeftAdjust | ZeroFill)) == ZeroFill)
+            fillFormat(stream, lbl_80258E20, width - field);
+        fillFormat(stream, lbl_80258E20, minimumDigits - length);
+        writeFormat(stream, text, length);
+        if (flags & LeftAdjust)
+            fillFormat(stream, lbl_80258E10, width - field);
+        total += field < width ? width : field;
+    }
+    return total;
 }
 }
 
@@ -2019,7 +2386,7 @@ char* fn_8003C5C0() {
 
 extern "C" {
 // 0x8003C5E4 (84 bytes): fn_8003C5E4
-int fn_8003C5E4(void*, int* out, const unsigned char* str, unsigned int n) { int temp; if (!out) out = &temp; if (str) { if (!n) return -1; *out = *str; int r = 0; if (*str) r = 1; return r; } return 0; }
+int fn_8003C5E4(void*, int* out, const unsigned char* str, unsigned int n, int*) { int temp; if (!out) out = &temp; if (str) { if (!n) return -1; *out = *str; int r = 0; if (*str) r = 1; return r; } return 0; }
 }
 
 extern "C" {
