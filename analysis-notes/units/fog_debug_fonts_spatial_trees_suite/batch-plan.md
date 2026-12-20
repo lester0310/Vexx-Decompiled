@@ -3,7 +3,7 @@ unit: game/fog_debug_fonts_spatial_trees_suite
 type: batch-plan
 updated: 2026-12-19
 target: ~315/350 (90%)
-current: 135/350 (batch 9, uncommitted)
+current: 136/350 (batch 10)
 ---
 
 # Batch plan — span 9 monolith → ~90%
@@ -12,9 +12,9 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **135/350 byte-exact** (103 committed at `8177fa3`; +30 batch 8 committed at
-  `ab64702`; +2 batch 9, this session, uncommitted). `verify_unit.py --all` =
-  135 OK / 215 FAIL;
+- **136/350 byte-exact** (103 committed at `8177fa3`; +30 batch 8 committed at
+  `ab64702`; +2 batch 9 at `fde5641`; +1 batch 10 at `35646b8`). `verify_unit.py --all` =
+  136 OK / 214 FAIL;
   `asmcheck.py` = 0 asm instructions. Baseline was 3/350 (trivial 4 B `blr`
   stubs); reconstruction started from 43/350 and this run advanced it to
   133/350 over eight rounds (see Progress log below).
@@ -37,8 +37,8 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
   `LocateNode__20CNamedItemSearchTree…` 52/48 — r11+copy base-allocation
   wall). FP watch-items (fn_80126510/fn_8012B010/fn_80130224, x_log10/x_cos/
   x_acos/x_tan) and the virtual-call thunk fn_80124350 remain.
-- Remaining: **217 stubs**. To reach 90% (315): need **~182 more** of the
-  remaining 217; skip budget ≤ ~35. Batch 8 consumed most of the remaining
+- Remaining: **214 stubs**. To reach 90% (315): need **~179 more** of the
+  remaining 214; skip budget ≤ ~35. Batch 8 consumed most of the remaining
   Tier C fresh stubs; the software-sqrt trio (x_sqrt__Ff, fn_80136470,
   x_1oversqrt__Ff) is parked as FP watch-items.
 
@@ -74,7 +74,8 @@ took 11 more from Tier C; regenerate before planning the next round.
 | ed8d32b | 6 — Tier B remainder | 10 | 92/350 | fn_8012595C, fn_80126558, fn_8012A448, fn_8012A6B0, Find, CActorInstanceValues::__ct/ResetValues, CMaterialList::__ct, AddEffectItem, fn_8012757C (loop lever) |
 | 8177fa3 | 7 — Tier C accessors/ctors | 11 | 103/350 | fn_80130548, PrintDumpInfo, Render, fn_80129AC0, CFonts::__ct, fn_80123FC0, fn_801272FC, fn_8012E640, FirstActorByName, Next__17CCompiledTextPartCFv, CCompiledTextPart::Get |
 | ab64702 | 8 — Tier C + near-miss re-probes | 30 | 133/350 | fog setters, Clear__7CEffectFv, fn_8012BC1C, fn_8012E724, fn_8012F5F0, fn_80130488, fn_801304F0, fn_8013027C, __ct__17CBoxCollisionPartFv, FindEnumeration/FindProperty, fn_801306B4, fn_801313F8, fn_80134084, fn_801342E0, fn_80134448, fn_801387C8, fn_8013882C, fn_8012E2C8/E310, fn_8013058C, fn_8012BD28 |
-| (uncommitted) | 9 — buffer-reset + byte-pack | 2 | 135/350 | fn_80124038 (nested-guard 7-buffer reset, 0xFFFF lever), fn_8013429C (base-pointer add-operand-order lever) |
+| fde5641 | 9 — buffer-reset + byte-pack | 2 | 135/350 | fn_80124038 (nested-guard 7-buffer reset, 0xFFFF lever), fn_8013429C (base-pointer add-operand-order lever) |
+| 35646b8 | 10 — fog preserve-setter | 1 | 136/350 | fn_801262E0 (volatile-load lever: pin preserve loads above the a-store) |
 
 Tier B is now nearly consumed; Tier C started in round 7 (11 matched). Remaining
 Tier B watch-items / likely skips:
@@ -141,7 +142,9 @@ inline asm or register pins in promoted source.
 
 ## Levers carried forward
 
-- `volatile int*` word-indexed lvalues to lock retail store order.
+- `volatile int*` word-indexed lvalues to lock retail store order; likewise
+  `volatile float*` *loads* to pin a preserve-value load above an a-store
+  (fn_801262E0, batch 10).
 - `unsigned int base` for indexed global reads (matches GCC register allocation).
 - `extern "C"` wrappers + `tools/sym_fixups.json` for mangled/`::` symbols.
 - Hoist `extern` declarations above first use.

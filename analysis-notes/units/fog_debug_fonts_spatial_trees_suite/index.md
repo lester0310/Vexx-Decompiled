@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 133/350
+score: 136/350
 updated: 2026-12-19
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address]
 ---
@@ -248,11 +248,27 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   re-probe. fn_8012DE34 (variable-width record decode switch on self[4], tags
   5/8/6/9/7) first formulation 176/248 — the per-tag stack staging offsets are
   irregular (r1+8/10-11/12/14-15/16-19), reverted to stub.
+- 2026-12-19 (batch 10, this session): 1 func -> 136/350 (verify_unit.py --all:
+  136 OK / 214 FAIL; asmcheck 0). **Matched:** fn_801262E0 (25/25) — fog
+  preserve-setter storing self[20] while preserving self[24]/self[28]. **New
+  lever (refines the volatile-store lever):** the two preserve-value *loads*
+  were sinking below the volatile a-store; making the loads volatile
+  (`*(volatile float*)(s+24)`, `*(volatile float*)(s+28)`) pins them above the
+  stores and reproduces retail's lfs/addi/lfs/mr/stfs/stfs schedule. Sibling
+  setters fn_80126344/fn_801263A0 remain FPR-blocked: retail gives the single
+  preserved float f13 while local-alloc gives the lone float qty f0 (first free
+  in REG_ALLOC_ORDER), so retail's f13 needs a priority flip (playbook
+  §2.8/2.9 machinery). __ct__11CEmitSimpleFv (18/21) volatile-stores attempt
+  regressed to 15/21 (disturbed the flags-load schedule) and was reverted;
+  Clear__14CSpawnParticleFf (27/31) li/lfs order left as-is.
 
 ## Blockers
 
-- Fog preserve-setters (fn_801262E0/26344/263A0): load/store scheduling and
-  FPR choice differ from retail despite base-pointer + volatile formulations.
+- Fog preserve-setters fn_80126344/fn_801263A0 (fn_801262E0 resolved in batch
+  10): FPR choice differs from retail — retail gives the single preserved float
+  f13 while ours gets f0 (local-alloc first-free-register rule); needs a
+  priority-flip lever. Load/store scheduling for fn_801262E0 was fixed by the
+  volatile-load lever.
 - fn_8012B050: fallback HA load for lbl_802A6534 is hoisted into the prologue
   regardless of do-while / end-local / volatile / array forms.
 - fn_8012FF64: frame 56 vs retail 48; unused pad / declaration-order
