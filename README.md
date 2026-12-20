@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="docs/images/hero.jpg" alt="Vexx-Decomp banner: a raised clawed gauntlet crackling with lightning, framed in gold between Yabu's glowing eyes" width="100%">
+  <img src="docs/images/hero.jpg" alt="Vexxed banner: a raised clawed gauntlet crackling with lightning, framed in gold between Yabu's glowing eyes" width="100%">
 </p>
 
-# Vexx-Decomp
+# Vexxed
+
+*A matching decompilation of **Vexx** for the Nintendo GameCube*
 
 ![Status](https://img.shields.io/badge/Status-WIP-orange?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-GameCube-6a5acd?style=flat-square)
@@ -26,7 +28,7 @@
 > The build extracts what it needs from that copy on your machine; nothing from the retail
 > disc is redistributed here.
 
-**Vexx-Decomp** is a matching decompilation of **Vexx** (Acclaim Studios Austin, 2003) for the
+**Vexxed** is a matching decompilation of **Vexx** (Acclaim Studios Austin, 2003) for the
 Nintendo GameCube. The goal is to rewrite the game's machine code as clean, readable
 **ISO C++98** that, when compiled with the game's original compiler (SN Systems ProDG 3.9.3,
 GCC 2.95-based), produces **byte-for-byte the same** `main.dol` as the retail release.
