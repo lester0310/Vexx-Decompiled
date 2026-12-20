@@ -356,7 +356,7 @@ void fn_800317D0() {
 
 extern "C" {
 // 0x800317E4 (48 bytes): fn_800317E4
-void fn_800317E4() {
+void fn_800317E4(void*, unsigned) {
 }
 }
 
@@ -605,7 +605,7 @@ SystemErrorHandler fn_800327A0(unsigned number, SystemErrorHandler handler) {
 
 extern "C" {
 // 0x800327BC (512 bytes): fn_800327BC
-void fn_800327BC() {
+void fn_800327BC(unsigned short, SchedulerContext*, unsigned, unsigned) {
 }
 }
 
@@ -904,13 +904,27 @@ void fn_80033280() {
 
 extern "C" {
 // 0x80033298 (60 bytes): fn_80033298
-void fn_80033298() {
+int fn_80033298(int final) {
+    if (final) {
+        memoryInterface[8] = 0xff;
+        fn_80032DDC(0xf0000000u);
+    }
+    return 1;
 }
 }
 
 extern "C" {
 // 0x800332D4 (108 bytes): fn_800332D4
-void fn_800332D4() {
+void fn_800332D4(short, SchedulerContext* context) {
+    unsigned high = memoryInterface[18];
+    unsigned address = memoryInterface[17] | ((high & 0x3ff) << 16);
+    unsigned cause = memoryInterface[15];
+    memoryInterface[16] = 0;
+    SystemErrorHandler handler = lbl_80302A10[15];
+    if (handler)
+        handler(15, context, cause, address);
+    else
+        fn_800327BC(15, context, cause, address);
 }
 }
 
@@ -928,13 +942,40 @@ void fn_800333C0() {
 
 extern "C" {
 // 0x80033440 (24 bytes): fn_80033440
-void fn_80033440() {
+void fn_80033440(void (*)()) {
 }
 }
 
 extern "C" {
+struct ResetCallback;
+extern ResetCallback lbl_802A3A28;
+void fn_80033578(ResetCallback*);
+
 // 0x80033458 (288 bytes): fn_80033458
 void fn_80033458() {
+    unsigned* boot = (unsigned*)0x80000000;
+    unsigned size = boot[0xf0 / 4];
+    int enabled = fn_80032A14();
+    if (size <= 0x01800000)
+        fn_80033440(fn_80033340);
+    else if (size <= 0x03000000)
+        fn_80033440(fn_800333C0);
+
+    memoryInterface[16] = 0;
+    memoryInterface[8] = 0xff;
+    fn_80032DDC(0xf0000000u);
+    fn_80032A60(0, fn_800332D4);
+    fn_80032A60(1, fn_800332D4);
+    fn_80032A60(2, fn_800332D4);
+    fn_80032A60(3, fn_800332D4);
+    fn_80032A60(4, fn_800332D4);
+    fn_80033578(&lbl_802A3A28);
+
+    unsigned simulated = boot[0xf0 / 4];
+    if (simulated < boot[0x28 / 4] && simulated == 0x01800000)
+        memoryInterface[20] = 2;
+    fn_80032E64(0x08000000);
+    fn_80032A3C(enabled);
 }
 }
 
@@ -1026,86 +1067,224 @@ void fn_80033CE8() {
 }
 
 extern "C" {
+struct SramControl {
+    union {
+        unsigned char bytes[64];
+        unsigned short words[32];
+    };
+    unsigned dirtyOffset;
+    int interrupts;
+    int locked;
+    int synced;
+};
+extern SramControl lbl_80302A60;
+
+typedef void (*SramCallback)(int, SchedulerContext*);
+int fn_80026890(unsigned, int, SramCallback);
+int fn_80026198(unsigned, int, int);
+void fn_80026984(unsigned);
+int fn_80025644(unsigned, void*, int, int, SramCallback);
+int fn_80025A2C(unsigned);
+int fn_800258A0(unsigned, void*, int, int);
+int fn_80025940(unsigned, void*, int, int, SramCallback);
+int fn_800262C4(unsigned);
+int fn_80033D68(void*, unsigned, unsigned);
+
 // 0x80033D08 (96 bytes): fn_80033D08
-void fn_80033D08() {
+void fn_80033D08(int, SchedulerContext*) {
+    SramControl* control = &lbl_80302A60;
+    unsigned offset = control->dirtyOffset;
+    control->synced = fn_80033D68(control->bytes + offset, offset, 64 - offset);
+    if (control->synced)
+        control->dirtyOffset = 64;
 }
 }
 
 extern "C" {
 // 0x80033D68 (280 bytes): fn_80033D68
-void fn_80033D68() {
+inline int writeSram(void* data, unsigned offset, unsigned length) {
+    if (!fn_80026890(0, 1, fn_80033D08))
+        return 0;
+    if (!fn_80026198(0, 1, 3)) {
+        fn_80026984(0);
+        return 0;
+    }
+    unsigned command = 0xa0000000u | (0x100 + (offset << 6));
+    int failed = !fn_80025644(0, &command, 4, 1, 0);
+    failed |= !fn_80025A2C(0);
+    failed |= !fn_800258A0(0, data, length, 1);
+    failed |= !fn_800262C4(0);
+    fn_80026984(0);
+    return !failed;
+}
+
+int fn_80033D68(void* data, unsigned offset, unsigned length) {
+    return writeSram(data, offset, length);
 }
 }
 
 extern "C" {
 // 0x80033E80 (308 bytes): fn_80033E80
+inline int readSram(void* data) {
+    fn_800317E4(data, 64);
+    if (!fn_80026890(0, 1, 0))
+        return 0;
+    if (!fn_80026198(0, 1, 3)) {
+        fn_80026984(0);
+        return 0;
+    }
+    unsigned command = 0x20000100;
+    int failed = !fn_80025644(0, &command, 4, 1, 0);
+    failed |= !fn_80025A2C(0);
+    failed |= !fn_80025940(0, data, 64, 0, 0);
+    failed |= !fn_80025A2C(0);
+    failed |= !fn_800262C4(0);
+    fn_80026984(0);
+    return !failed;
+}
+
 void fn_80033E80() {
+    SramControl* control = &lbl_80302A60;
+    control->interrupts = 0;
+    control->locked = 0;
+    control->synced = readSram(control->bytes);
+    control->dirtyOffset = 64;
 }
 }
 
 extern "C" {
 // 0x80033FB4 (92 bytes): fn_80033FB4
-void fn_80033FB4() {
+inline unsigned short* lockSram(unsigned offset) {
+    SramControl* control = &lbl_80302A60;
+    int enabled = fn_80032A14();
+    if (control->locked) {
+        fn_80032A3C(enabled);
+        return 0;
+    }
+    control->interrupts = enabled;
+    control->locked = 1;
+    return control->words + offset / 2;
+}
+
+unsigned char* fn_80033FB4() {
+    return (unsigned char*)lockSram(0);
 }
 }
 
 extern "C" {
 // 0x80034010 (92 bytes): fn_80034010
-void fn_80034010() {
+unsigned short* fn_80034010() {
+    return lockSram(20);
 }
 }
 
 extern "C" {
 // 0x8003406C (776 bytes): fn_8003406C
-void fn_8003406C() {
+int fn_8003406C(int commit, unsigned offset) {
+    SramControl* control = &lbl_80302A60;
+    if (commit) {
+        unsigned short* words = control->words;
+        if (!offset) {
+            unsigned char& flags = control->bytes[19];
+            if ((flags & 3) > 2)
+                flags &= ~3;
+            // The two checksums cover only the four configuration words.
+            words[0] = words[1] = 0;
+            for (unsigned short* p = words + 6; p < words + 10; ++p) {
+                words[0] += *p;
+                words[1] += ~*p;
+            }
+        }
+        // A pending base write also covers any newer extended settings.
+        if (offset < control->dirtyOffset)
+            control->dirtyOffset = offset;
+        unsigned start = control->dirtyOffset;
+        control->synced = writeSram(control->bytes + start, start, 64 - start);
+        if (control->synced)
+            control->dirtyOffset = 64;
+    }
+    control->locked = 0;
+    fn_80032A3C(control->interrupts);
+    return control->synced;
 }
 }
 
 extern "C" {
 // 0x80034374 (36 bytes): fn_80034374
-void fn_80034374() {
+int fn_80034374(int commit) {
+    return fn_8003406C(commit, 0);
 }
 }
 
 extern "C" {
 // 0x80034398 (36 bytes): fn_80034398
-void fn_80034398() {
+int fn_80034398(int commit) {
+    return fn_8003406C(commit, 20);
 }
 }
 
 extern "C" {
 // 0x800343BC (16 bytes): fn_800343BC
-void fn_800343BC() {
+int fn_800343BC() {
+    return lbl_80302A60.synced;
 }
 }
 
 extern "C" {
 // 0x800343CC (128 bytes): fn_800343CC
-void fn_800343CC() {
+unsigned fn_800343CC() {
+    unsigned char* data = (unsigned char*)lockSram(0);
+    unsigned stereo = (data[19] & 4) != 0;
+    fn_8003406C(0, 0);
+    return stereo;
 }
 }
 
 extern "C" {
 // 0x8003444C (164 bytes): fn_8003444C
-void fn_8003444C() {
+void fn_8003444C(unsigned mode) {
+    unsigned stereo = (mode & 1) << 2;
+    unsigned char* data = (unsigned char*)lockSram(0);
+    if (stereo == (data[19] & 4)) {
+        fn_8003406C(0, 0);
+    } else {
+        data[19] &= ~4;
+        data[19] |= stereo;
+        fn_8003406C(1, 0);
+    }
 }
 }
 
 extern "C" {
 // 0x800344F0 (108 bytes): fn_800344F0
-void fn_800344F0() {
+unsigned char fn_800344F0() {
+    unsigned char* data = (unsigned char*)lockSram(0);
+    unsigned char language = data[18];
+    fn_8003406C(0, 0);
+    return language;
 }
 }
 
 extern "C" {
 // 0x8003455C (132 bytes): fn_8003455C
-void fn_8003455C() {
+unsigned short fn_8003455C(int channel) {
+    unsigned short* extended = lockSram(20);
+    unsigned short id = extended[14 + channel];
+    fn_8003406C(0, 20);
+    return id;
 }
 }
 
 extern "C" {
 // 0x800345E0 (172 bytes): fn_800345E0
-void fn_800345E0() {
+void fn_800345E0(int channel, unsigned short id) {
+    unsigned short* extended = lockSram(20);
+    if (extended[14 + channel] != id) {
+        extended[14 + channel] = id;
+        fn_8003406C(1, 20);
+    } else {
+        fn_8003406C(0, 20);
+    }
 }
 }
 
