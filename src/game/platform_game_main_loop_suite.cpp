@@ -31,7 +31,7 @@ extern int lbl_8031FF80 __attribute__((section(".sdata")));
 extern int lbl_8032061C __attribute__((section(".sbss")));
 extern char** lbl_8031FFEC __attribute__((section(".sdata")));
 }
-extern "C" { extern int lbl_80320508 __attribute__((section(".sbss"))); extern int lbl_8031FF88 __attribute__((section(".sdata"))); extern int lbl_803205C8 __attribute__((section(".sbss"))); extern volatile int lbl_80320578 __attribute__((section(".sbss"))); }
+extern "C" { extern int lbl_80320508 __attribute__((section(".sbss"))); extern int lbl_8031FF88 __attribute__((section(".sdata"))); extern unsigned lbl_803205C8 __attribute__((section(".sbss"))); extern volatile int lbl_80320578 __attribute__((section(".sbss"))); }
 extern "C" { int x_strlen__FPCc(const char*); int compare__Q25x_std6stringCFPCc(void*, const char*); void x_to_lower__Q25x_std6stringFv(void*); extern char lbl_80259668[], lbl_80259344[]; }
 extern "C" { extern char lbl_80259618[]; char* platform_initial_game_filename(void*, void*); int x_printf__FPCce(const char*, ...); }
 extern "C" { extern const char lbl_802A46E4[]; }
@@ -3337,13 +3337,6 @@ void fn_80038C58() {
 }
 
 extern "C" {
-// 0x80038C7C (552 bytes): fn_80038C7C
-void fn_80038C7C() {
-}
-}
-
-extern "C" {
-// 0x80038EA4 (144 bytes): fn_80038EA4
 struct VideoTiming {
     unsigned char equalization;
     unsigned short active, preOdd, preEven, postOdd, postEven;
@@ -3355,10 +3348,111 @@ struct VideoTiming {
     unsigned char digitalBlankEnd;
     unsigned short digitalBlankStart;
 };
-extern VideoTiming lbl_802A4420[];
+struct VideoTables {
+    VideoTiming timings[8];
+    unsigned short filter[26];
+};
+extern VideoTables lbl_802A4420;
 
+struct VideoDisplay {
+    unsigned short x, y, width, height;
+    unsigned short adjustedX, adjustedY, adjustedHeight, adjustedPanY, adjustedPanHeight;
+    unsigned short bufferWidth, bufferHeight, panX, panY, panWidth, panHeight;
+    unsigned fieldMode, nonInterlaced, tv;
+    unsigned char wordsPerLine, stride, visibleWords;
+    unsigned buffer, top, bottom;
+    unsigned char xOffset;
+    int black, stereo;
+    unsigned rightBuffer, rightTop, rightBottom;
+    VideoTiming* timing;
+};
+
+extern unsigned short lbl_80303710[60];
+extern volatile unsigned lbl_803205F0 __attribute__((section(".sbss")));
+extern volatile unsigned lbl_803205F4 __attribute__((section(".sbss")));
+
+extern VideoTiming* lbl_80320608 __attribute__((section(".sbss")));
+
+// The video interface exposes live vertical and horizontal counters.
+static volatile unsigned short* const videoRegisters = (volatile unsigned short*)0xcc002000;
+
+typedef void (*RetraceCallback)(unsigned);
+extern unsigned short lbl_80303788[60];
+extern VideoDisplay lbl_80303800;
+extern char lbl_802A45DC[6][44];
+extern int lbl_803205CC __attribute__((section(".sbss")));
+extern SchedulerQueue lbl_803205D0 __attribute__((section(".sbss")));
+extern RetraceCallback lbl_803205D8 __attribute__((section(".sbss")));
+extern RetraceCallback lbl_803205DC __attribute__((section(".sbss")));
+extern unsigned lbl_803205E0 __attribute__((section(".sbss")));
+extern short lbl_803205E4 __attribute__((section(".sbss")));
+extern short lbl_803205E6 __attribute__((section(".sbss")));
+extern unsigned lbl_803205E8 __attribute__((section(".sbss")));
+extern unsigned lbl_803205F8 __attribute__((section(".sbss")));
+extern unsigned lbl_80320600 __attribute__((section(".sbss")));
+extern unsigned lbl_80320604 __attribute__((section(".sbss")));
+extern unsigned lbl_8032060C __attribute__((section(".sbss")));
+extern int lbl_80320610 __attribute__((section(".sbss")));
+extern int lbl_80320614 __attribute__((section(".sbss")));
+unsigned fn_8003A414();
+
+inline unsigned nextVideoRegister(unsigned high, unsigned low) {
+    return high ? firstReadyPriority(high) : 32 + firstReadyPriority(low);
+}
+
+// 0x80038C7C (552 bytes): fn_80038C7C
+void fn_80038C7C(short, SchedulerContext* interrupted) {
+    unsigned pending = 0;
+    for (int i = 0; i < 4; ++i) {
+        unsigned index = 24 + 2 * i;
+        unsigned short value = videoRegisters[index];
+        if (value & 0x8000) {
+            videoRegisters[index] = value & ~0x8000;
+            pending |= 1u << i;
+        }
+    }
+    if (pending & 12) {
+        fn_80032094(interrupted);
+        return;
+    }
+
+    ++lbl_803205C8;
+    SchedulerContext temporary;
+    fn_8003225C(&temporary);
+    fn_80032094(&temporary);
+    if (lbl_803205D8)
+        lbl_803205D8(lbl_803205C8);
+
+    // A scan-mode change must wait for the first field.
+    if (lbl_803205CC && (lbl_803205F8 != 1 || fn_8003A414())) {
+        while (lbl_80320600 || lbl_80320604) {
+            unsigned index = nextVideoRegister(lbl_80320600, lbl_80320604);
+            videoRegisters[index] = lbl_80303788[index];
+            if (index < 32)
+                lbl_80320600 &= ~(0x80000000u >> index);
+            else
+                lbl_80320604 &= ~(0x80000000u >> (index - 32));
+        }
+        lbl_803205F8 = 0;
+        lbl_80320608 = lbl_80303800.timing;
+        lbl_8032060C = lbl_80303800.tv;
+        lbl_803205CC = 0;
+        fn_80038C58();
+    }
+    if (lbl_803205DC) {
+        fn_8003225C(&temporary);
+        lbl_803205DC(lbl_803205C8);
+    }
+    fn_80035408(&lbl_803205D0);
+    fn_8003225C(&temporary);
+    fn_80032094(interrupted);
+}
+}
+
+extern "C" {
+// 0x80038EA4 (144 bytes): fn_80038EA4
 VideoTiming* fn_80038EA4(unsigned mode) {
-    VideoTiming* timings = lbl_802A4420;
+    VideoTiming* timings = lbl_802A4420.timings;
     switch (mode) {
     case 0:  return &timings[0];
     case 1:  return &timings[1];
@@ -3379,41 +3473,140 @@ VideoTiming* fn_80038EA4(unsigned mode) {
 
 extern "C" {
 // 0x80038F34 (504 bytes): fn_80038F34
-void fn_80038F34() {
+inline unsigned videoBurst(const VideoTiming* timing, unsigned index) {
+    return timing->burstStart[index] | (timing->burstEnd[index] << 5);
+}
+
+void fn_80038F34(unsigned mode) {
+    unsigned tv = mode >> 2;
+    *(unsigned*)0x800000cc = tv;
+    VideoTiming* timing = fn_80038EA4(mode);
+    videoRegisters[1] = 2;
+    // The VI reset needs a settling delay before the next hardware write.
+    for (volatile unsigned delay = 0; delay < 1000; delay += 8)
+        continue;
+    videoRegisters[1] = 0;
+    videoRegisters[3] = timing->halfLineWidth;
+    videoRegisters[2] = timing->colorEnd | (timing->colorStart << 8);
+    videoRegisters[5] = timing->sync | (timing->blankEnd << 7);
+    videoRegisters[4] = timing->blankStart << 1;
+    videoRegisters[0] = timing->equalization;
+    videoRegisters[7] = timing->preOdd + 2 * timing->active - 2;
+    videoRegisters[6] = timing->postOdd + 2;
+    videoRegisters[9] = timing->preEven + 2 * timing->active - 2;
+    videoRegisters[8] = timing->postEven + 2;
+    videoRegisters[11] = videoBurst(timing, 0);
+    videoRegisters[10] = videoBurst(timing, 2);
+    videoRegisters[13] = videoBurst(timing, 1);
+    videoRegisters[12] = videoBurst(timing, 3);
+    videoRegisters[36] = 0x2828;
+    videoRegisters[27] = 1;
+    videoRegisters[26] = 0x1001;
+    videoRegisters[25] = timing->halfLineWidth + 1;
+    videoRegisters[24] = 0x1000 | (timing->halfLines / 2 + 1);
+    if (mode == 2 || mode == 3) {
+        videoRegisters[1] = (tv << 8) | 5;
+        videoRegisters[54] = 1;
+    } else {
+        videoRegisters[1] = (tv << 8) | ((mode & 2) << 2) | 1;
+        videoRegisters[54] = 0;
+    }
 }
 }
 
 extern "C" {
 // 0x8003912C (1144 bytes): fn_8003912C
+inline void adjustVideoPosition(VideoDisplay* display) {
+    int x = (short)display->x + lbl_803205E4;
+    int limit = 720 - display->width;
+    display->adjustedX = x > limit ? limit : x < 0 ? 0 : x;
+    int scale = display->fieldMode ? 1 : 2;
+    int parity = display->y & 1;
+    int y = (short)display->y + lbl_803205E6;
+    int top = y < parity ? parity - y : 0;
+    int bottom = y + (short)display->height - (2 * (short)display->timing->active - parity);
+    if (bottom < 0)
+        bottom = 0;
+    display->adjustedY = y + top;
+    display->adjustedHeight = display->height - top - bottom;
+    display->adjustedPanY = display->panY + top / scale;
+    display->adjustedPanHeight = display->panHeight - top / scale - bottom / scale;
+}
+
 void fn_8003912C() {
+    lbl_803205E0 = 1;
+    if (!(videoRegisters[1] & 1))
+        fn_80038F34(0);
+    lbl_803205C8 = 0;
+    lbl_803205F4 = 0;
+    lbl_803205F0 = 0;
+    lbl_80320604 = lbl_80320600 = 0;
+    lbl_803205E8 = lbl_803205F8 = 0;
+    lbl_803205CC = 0;
+
+    // The first nine filter taps use ten bits each. The rest use eight.
+    const unsigned short* filter = lbl_802A4420.filter;
+    for (int i = 0; i < 3; ++i, filter += 3) {
+        videoRegisters[39 + 2 * i] = filter[0] | (filter[1] << 10);
+        videoRegisters[38 + 2 * i] = (filter[1] >> 6) | (filter[2] << 4);
+    }
+    for (int i = 0; i < 4; ++i, filter += 4) {
+        videoRegisters[45 + 2 * i] = filter[0] | (filter[1] << 8);
+        videoRegisters[44 + 2 * i] = filter[2] | (filter[3] << 8);
+    }
+    videoRegisters[56] = 640;
+    unsigned char* settings = fn_80033FB4();
+    lbl_803205E4 = (signed char)settings[16];
+    lbl_803205E6 = 0;
+    fn_80034374(0);
+
+    unsigned control = videoRegisters[1];
+    VideoDisplay* display = &lbl_80303800;
+    display->nonInterlaced = (control >> 2) & 1;
+    display->tv = (control >> 8) & 3;
+    unsigned format = display->tv == 3 ? 0 : display->tv;
+    display->timing = fn_80038EA4(format * 4 + display->nonInterlaced);
+    lbl_80303710[1] = control;
+    lbl_80320608 = display->timing;
+    lbl_8032060C = display->tv;
+    display->width = 640;
+    display->height = 2 * display->timing->active;
+    display->x = (720 - display->width) / 2;
+    display->y = 0;
+    adjustVideoPosition(display);
+    display->bufferWidth = 640;
+    display->bufferHeight = 2 * display->timing->active;
+    display->panX = display->panY = 0;
+    display->panWidth = 640;
+    display->panHeight = display->bufferHeight;
+    display->fieldMode = 0;
+    display->wordsPerLine = display->stride = display->visibleWords = 40;
+    display->xOffset = 0;
+    display->black = 1;
+    display->stereo = 0;
+    fn_80034838(&lbl_803205D0);
+    videoRegisters[24] &= 0x7fff;
+    videoRegisters[26] &= 0x7fff;
+    lbl_803205D8 = lbl_803205DC = 0;
+    fn_80032A60(24, fn_80038C7C);
+    fn_80032E64(0x80);
 }
 }
 
 extern "C" {
 // 0x800395A4 (84 bytes): fn_800395A4
 void fn_800395A4() {
+    int enabled = fn_80032A14();
+    unsigned count = lbl_803205C8;
+    do {
+        fn_8003531C(&lbl_803205D0);
+    } while (count == lbl_803205C8);
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x800395F8 (724 bytes): fn_800395F8
-struct VideoDisplay {
-    unsigned short x, y, width, height;
-    unsigned short adjustedX, adjustedY, adjustedHeight, adjustedPanY, adjustedPanHeight;
-    unsigned short bufferWidth, bufferHeight, panX, panY, panWidth, panHeight;
-    unsigned fieldMode, nonInterlaced, tv;
-    unsigned char wordsPerLine, stride, visibleWords;
-    unsigned buffer, top, bottom;
-    unsigned char xOffset;
-    int black, stereo;
-    unsigned rightBuffer, rightTop, rightBottom;
-    VideoTiming* timing;
-};
-
-extern unsigned short lbl_80303710[60];
-extern volatile unsigned lbl_803205F0 __attribute__((section(".sbss")));
-extern volatile unsigned lbl_803205F4 __attribute__((section(".sbss")));
-
 inline void setVideoRegister(unsigned index, unsigned value) {
     lbl_80303710[index] = value;
     // The first register occupies the most significant bit of the dirty mask.
@@ -3504,25 +3697,136 @@ void fn_800398CC(unsigned short y, unsigned short height, unsigned char equaliza
 
 extern "C" {
 // 0x80039A6C (1948 bytes): fn_80039A6C
-void fn_80039A6C() {
+struct VideoRenderMode {
+    unsigned mode;
+    unsigned short bufferWidth, embeddedHeight, bufferHeight;
+    unsigned short x, y, width, height;
+    unsigned fieldMode;
+};
+
+void fn_80039A6C(const VideoRenderMode* mode) {
+    int enabled = fn_80032A14();
+    VideoDisplay* display = &lbl_80303800;
+    unsigned scan = mode->mode & 3;
+    if (display->nonInterlaced != scan)
+        lbl_803205E8 = 1;
+    display->nonInterlaced = scan;
+    unsigned format = mode->mode >> 2;
+    unsigned bootFormat = *(unsigned*)0x800000cc;
+    if (format == 4 && !lbl_80320614) {
+        lbl_80320614 = 1;
+        for (unsigned i = 0; i < 6; ++i)
+            fn_800325F4(lbl_802A45DC[i]);
+        fn_800325F4(lbl_802A45DC[0]);
+    }
+    display->tv = (format == 0 || format == 2) ? bootFormat : format;
+    display->x = mode->x;
+    display->y = scan == 1 ? mode->y * 2 : mode->y;
+    display->width = mode->width;
+    display->bufferWidth = mode->bufferWidth;
+    display->bufferHeight = mode->bufferHeight;
+    display->fieldMode = mode->fieldMode;
+    display->panWidth = display->bufferWidth;
+    display->panHeight = display->bufferHeight;
+    display->panX = display->panY = 0;
+    display->height = scan >= 2 || display->fieldMode ? display->panHeight : display->panHeight * 2;
+    display->stereo = scan == 3;
+    VideoTiming* timing = fn_80038EA4(display->tv * 4 + scan);
+    display->timing = timing;
+    adjustVideoPosition(display);
+    if (!lbl_803205E0)
+        display->tv = 3;
+
+    setVideoRegister(25, (timing->halfLines & 1 ? timing->halfLineWidth : 0) + 1);
+    setVideoRegister(24, 0x1000 | (timing->halfLines / 2 + 1));
+    unsigned control = lbl_80303710[1] & ~0x30c;
+    if (scan)
+        control |= 4;
+    if (display->stereo)
+        control |= 8;
+    if (display->tv != 4 && display->tv != 5)
+        control |= display->tv << 8;
+    setVideoRegister(1, control);
+    unsigned progressive = mode->mode == 2 || mode->mode == 3;
+    setVideoRegister(54, (lbl_80303710[54] & ~1) | progressive);
+
+    unsigned width = display->width;
+    unsigned short source = display->stereo ? display->panWidth * 2 : display->panWidth;
+    if (source < width) {
+        setVideoRegister(37, 0x1000 | ((source * 256u + width - 1) / width));
+        setVideoRegister(56, source);
+    } else {
+        setVideoRegister(37, 256);
+    }
+    unsigned end = timing->blankEnd + display->adjustedX - 40;
+    unsigned start = timing->blankStart + 40 + display->adjustedX - (720 - width);
+    setVideoRegister(3, timing->halfLineWidth);
+    setVideoRegister(2, timing->colorEnd | (timing->colorStart << 8));
+    setVideoRegister(5, timing->sync | ((end & 0x1ff) << 7));
+    setVideoRegister(4, (end >> 9) | (start << 1));
+    setVideoRegister(11, videoBurst(timing, 0));
+    setVideoRegister(10, videoBurst(timing, 2));
+    setVideoRegister(13, videoBurst(timing, 1));
+    setVideoRegister(12, videoBurst(timing, 3));
+
+    display->wordsPerLine = (display->bufferWidth + 15) / 16;
+    display->stride = display->fieldMode ? 2 * display->wordsPerLine : display->wordsPerLine;
+    display->xOffset = display->panX % 16;
+    display->visibleWords = (display->xOffset + display->panWidth + 15) / 16;
+    setVideoRegister(36, display->stride | (display->visibleWords << 8));
+    if (lbl_80320610)
+        fn_800395F8(display, &display->top, &display->bottom, &display->rightTop, &display->rightBottom);
+    fn_800398CC(display->adjustedY, display->adjustedHeight, timing->equalization,
+                timing->active, timing->preOdd, timing->preEven,
+                timing->postOdd, timing->postEven, display->black);
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x8003A208 (284 bytes): fn_8003A208
 void fn_8003A208() {
+    int enabled = fn_80032A14();
+    lbl_803205F8 |= lbl_803205E8;
+    lbl_803205E8 = 0;
+    lbl_80320600 |= lbl_803205F0;
+    lbl_80320604 |= lbl_803205F4;
+    while (lbl_803205F0 || lbl_803205F4) {
+        unsigned index = nextVideoRegister(lbl_803205F0, lbl_803205F4);
+        lbl_80303788[index] = lbl_80303710[index];
+        if (index < 32)
+            lbl_803205F0 &= ~(0x80000000u >> index);
+        else
+            lbl_803205F4 &= ~(0x80000000u >> (index - 32));
+    }
+    lbl_803205CC = 1;
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x8003A324 (108 bytes): fn_8003A324
-void fn_8003A324() {
+void fn_8003A324(void* buffer) {
+    int enabled = fn_80032A14();
+    VideoDisplay* display = &lbl_80303800;
+    display->buffer = (unsigned)buffer;
+    lbl_80320610 = 1;
+    fn_800395F8(display, &display->top, &display->bottom, &display->rightTop, &display->rightBottom);
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x8003A390 (124 bytes): fn_8003A390
-void fn_8003A390() {
+void fn_8003A390(int black) {
+    int enabled = fn_80032A14();
+    VideoDisplay* display = &lbl_80303800;
+    display->black = black;
+    VideoTiming* timing = display->timing;
+    fn_800398CC(display->adjustedY, display->height, timing->equalization,
+                timing->active, timing->preOdd, timing->preEven,
+                timing->postOdd, timing->postEven, display->black);
+    fn_80032A3C(enabled);
 }
 }
 
@@ -3533,11 +3837,6 @@ int fn_8003A40C() { return lbl_803205C8; }
 
 extern "C" {
 // 0x8003A414 (104 bytes): fn_8003A414
-extern VideoTiming* lbl_80320608 __attribute__((section(".sbss")));
-
-// The video interface exposes live vertical and horizontal counters.
-static volatile unsigned short* const videoRegisters = (volatile unsigned short*)0xcc002000;
-
 inline unsigned videoHalfLine() {
     unsigned vertical = videoRegisters[22] & 0x7ff;
     unsigned previous, horizontal;
@@ -3556,7 +3855,11 @@ unsigned fn_8003A414() {
 
 extern "C" {
 // 0x8003A47C (168 bytes): fn_8003A47C
-void fn_8003A47C() {
+unsigned fn_8003A47C() {
+    int enabled = fn_80032A14();
+    unsigned first = videoHalfLine() < lbl_80320608->halfLines;
+    fn_80032A3C(enabled);
+    return (first ^ 1) ^ (lbl_80303800.adjustedY & 1);
 }
 }
 
@@ -3574,7 +3877,6 @@ unsigned fn_8003A524() {
 }
 
 extern "C" {
-extern unsigned lbl_8032060C __attribute__((section(".sbss")));
 
 // 0x8003A5BC (124 bytes): fn_8003A5BC
 unsigned fn_8003A5BC() {
