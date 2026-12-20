@@ -1044,3 +1044,12 @@ a *single-exit null guard* for `Find*` searches, *per-branch volatile table
 reloads* plus splitting a mask/shift into two statements to keep a shared
 `slwi` tail (nibble functions), and a *precomputed `int* out`* to land a
 global's address in `r8`.
+
+### Stock ProDG leaf stack pointer (2026-12-18)
+
+For the frameless OSGetStackPointer in platform_game_main_loop_suite
+(fn_80032254), the zero-level frame builtin alone emits addi r3,r1,-8.
+Returning (unsigned)__builtin_frame_address(0) + 8 yields the observed
+mr r3,r1 and blr, verified 2/2. The local rs6000/sysv4.h defines the
+32-bit non-AIX fixed area as two words. Verify the actual frame first.
+This observation is specific to the leaf getter with no calls or locals.

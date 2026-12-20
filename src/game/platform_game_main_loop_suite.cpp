@@ -416,7 +416,9 @@ void fn_8003217C() {
 
 extern "C" {
 // 0x80032254 (8 bytes): fn_80032254
-void fn_80032254() {
+unsigned fn_80032254() {
+    // ProDG reports this leaf frame eight bytes below the current stack pointer.
+    return (unsigned)__builtin_frame_address(0) + 8;
 }
 }
 
