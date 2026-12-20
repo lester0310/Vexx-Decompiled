@@ -16,8 +16,9 @@ compiler flags or matching conventions.
 
 - Cite the path and file in evidence notes, e.g.
   `tools/ref/sims2_decomp/CLAUDE.md#what-matched-means`.
-- Do not copy code from them into `src/` without a verified byte match on
-  Vexx (see the honesty rules in `AGENTS.md`).
+- Code from the open decompilation projects (`re4`, `sims2_decomp`, `dolsdk2001`,
+  `turok_pc`) may be reused only as their licenses allow, and only after a
+  verified byte match on Vexx (see the honesty rules in `AGENTS.md`).
 - Record useful findings as lever entries in
   `analysis-notes/evidence/compiler-lever-playbook.md`, not in a new note.
 - Setup on a new clone: re-clone each upstream into `tools/ref/<name>/`:

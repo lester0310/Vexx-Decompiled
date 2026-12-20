@@ -35,4 +35,4 @@ The original split, suite source, configuration and symbol-fixup file were resto
 
 Please identify the highest-signal way to isolate the linker crash: for example, independently test a text-only split and an eight-byte rodata-only ownership change, examine generated linker script/response and auto-rodata boundaries, and retain exact observations before proposing another integration. Any promotion still requires the 55-function verification, zero-asm check, successful DOL link/hash, and dashboard regeneration.
 
-More detail: `analysis-notes/sessions/scene-effects-swoosh-integration-link-blocker.md` and `analysis-notes/sessions/scene-effects-swoosh-batch3-attempt-25.md`.
+More detail: `analysis-notes/sessions/scene-effects-swoosh-integration-link-blocker.md`.

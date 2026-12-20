@@ -18,7 +18,7 @@ The split remains `NonMatching`.
 The particle initializer uses ordinary field assignments. Putting the
 `+0x18` clear at the end of the source sequence produces retail's first clear
 after the level pointer store. This supersedes the volatile-store candidate in
-[argon-fragment-followup-2026-11-16.md](2026-11-16-argon-fragment-followup.md).
+`2026-11-16-argon-fragment-followup.md`.
 
 The particle update and render use a defined pointer-member test to retain
 the materialized boolean. Update reads the scale, current time and prior
