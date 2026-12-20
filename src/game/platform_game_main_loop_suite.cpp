@@ -167,19 +167,107 @@ void fn_800311BC() {
 
 extern "C" {
 // 0x8003120C (172 bytes): fn_8003120C
-void fn_8003120C() {
+struct __attribute__((aligned(32))) HeapCell {
+    HeapCell* previous;
+    HeapCell* next;
+    int size;
+};
+struct HeapDescriptor {
+    int size;
+    HeapCell* freeHead;
+    HeapCell* allocatedHead;
+};
+extern HeapDescriptor* lbl_803204F8 __attribute__((section(".sbss")));
+extern int lbl_803204FC __attribute__((section(".sbss")));
+extern void* lbl_80320500 __attribute__((section(".sbss")));
+extern void* lbl_80320504 __attribute__((section(".sbss")));
+
+// Keep free cells sorted by address and coalesce both adjacent neighbors.
+HeapCell* fn_8003120C(HeapCell* head, HeapCell* cell) {
+    HeapCell* next = head;
+    HeapCell* previous = 0;
+    while (next && cell > next) {
+        previous = next;
+        next = next->next;
+    }
+    cell->next = next;
+    cell->previous = previous;
+    if (next) {
+        next->previous = cell;
+        if ((unsigned)cell + cell->size == (unsigned)next) {
+            cell->size += next->size;
+            next = next->next;
+            cell->next = next;
+            if (next)
+                next->previous = cell;
+        }
+    }
+    if (!previous)
+        return cell;
+    previous->next = cell;
+    if ((unsigned)previous + previous->size == (unsigned)cell) {
+        previous->size += cell->size;
+        previous->next = next;
+        if (next)
+            next->previous = previous;
+    }
+    return head;
 }
 }
 
 extern "C" {
 // 0x800312B8 (252 bytes): fn_800312B8
-void fn_800312B8() {
+inline HeapCell* unlinkHeapCell(HeapCell* head, HeapCell* cell) {
+    if (cell->next)
+        cell->next->previous = cell->previous;
+    if (!cell->previous)
+        return cell->next;
+    cell->previous->next = cell->next;
+    return head;
+}
+
+void* fn_800312B8(int index, unsigned bytes) {
+    HeapDescriptor* heap = &lbl_803204F8[index];
+    int size = (bytes + 63) & ~31u;
+    HeapCell* cell = heap->freeHead;
+    while (cell && size > cell->size)
+        cell = cell->next;
+    if (!cell)
+        return 0;
+
+    // A split needs room for another 32-byte header and one payload line.
+    unsigned excess = cell->size - size;
+    if (excess < 64) {
+        heap->freeHead = unlinkHeapCell(heap->freeHead, cell);
+    } else {
+        cell->size = size;
+        HeapCell* rest = (HeapCell*)((unsigned)cell + size);
+        rest->size = excess;
+        rest->previous = cell->previous;
+        rest->next = cell->next;
+        if (rest->next)
+            rest->next->previous = rest;
+        if (rest->previous)
+            rest->previous->next = rest;
+        else
+            heap->freeHead = rest;
+    }
+    cell->next = heap->allocatedHead;
+    cell->previous = 0;
+    if (heap->allocatedHead)
+        heap->allocatedHead->previous = cell;
+    heap->allocatedHead = cell;
+    return cell + 1;
 }
 }
 
 extern "C" {
 // 0x800313B4 (124 bytes): fn_800313B4
-void fn_800313B4() {
+void fn_800313B4(int index, void* allocation) {
+    HeapCell* cell = (HeapCell*)allocation - 1;
+    HeapDescriptor* heap = &lbl_803204F8[index];
+    heap->allocatedHead = unlinkHeapCell(heap->allocatedHead, cell);
+    heap->freeHead = fn_8003120C(heap->freeHead, cell);
 }
 }
 
@@ -192,13 +280,39 @@ int fn_80031430(int v) {
 
 extern "C" {
 // 0x80031440 (112 bytes): fn_80031440
-void fn_80031440() {
+void* fn_80031440(void* start, void* end, int count) {
+    lbl_803204F8 = (HeapDescriptor*)start;
+    lbl_803204FC = count;
+    for (int i = 0; i < lbl_803204FC; ++i) {
+        HeapDescriptor* heap = &lbl_803204F8[i];
+        heap->size = -1;
+        heap->allocatedHead = heap->freeHead = 0;
+    }
+    lbl_8031FF80 = -1;
+    lbl_80320500 = (void*)(((unsigned)(lbl_803204F8 + count) + 31) & ~31u);
+    lbl_80320504 = (void*)((unsigned)end & ~31u);
+    return lbl_80320500;
 }
 }
 
 extern "C" {
 // 0x800314B0 (108 bytes): fn_800314B0
-void fn_800314B0() {
+int fn_800314B0(void* start, void* end) {
+    unsigned first = ((unsigned)start + 31) & ~31u;
+    unsigned limit = (unsigned)end & ~31u;
+    HeapDescriptor* heap = lbl_803204F8;
+    for (int i = 0; i < lbl_803204FC; ++i, ++heap) {
+        if (heap->size < 0) {
+            heap->size = limit - first;
+            HeapCell* cell = (HeapCell*)first;
+            cell->previous = cell->next = 0;
+            cell->size = heap->size;
+            heap->freeHead = cell;
+            heap->allocatedHead = 0;
+            return i;
+        }
+    }
+    return -1;
 }
 }
 
@@ -483,7 +597,15 @@ void fn_800327BC() {
 
 extern "C" {
 // 0x800329BC (88 bytes): fn_800329BC
-void fn_800329BC() {
+extern unsigned short lbl_8031FF98 __attribute__((section(".sdata")));
+unsigned fn_800329BC() {
+    if (lbl_8031FF98 <= 1)
+        return lbl_8031FF98;
+    if (*(unsigned*)0x800000cc == 0)
+        lbl_8031FF98 = (*(volatile unsigned short*)0xcc00206e & 2) != 0;
+    else
+        lbl_8031FF98 = 0;
+    return lbl_8031FF98;
 }
 }
 
@@ -565,6 +687,11 @@ void fn_80033230() {
 extern "C" {
 // 0x80033280 (24 bytes): fn_80033280
 void fn_80033280() {
+    unsigned* base = (unsigned*)0x80000000;
+    // Clear the module list tail, head and string table in low memory.
+    base[0x30c8 / 4] = 0;
+    base[0x30d0 / 4] = 0;
+    base[0x30cc / 4] = 0;
 }
 }
 
