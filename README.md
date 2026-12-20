@@ -72,8 +72,8 @@ the tracked wrapper [`tools/wibo`](tools/wibo), never through `wine`.
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/lester0310/vexxed.git
-   cd vexxed
+   git clone https://github.com/lester0310/Vexxed.git
+   cd Vexxed
    ```
 
 2. **Add your game.** Put your EU disc image in `orig/GJXP51/`
