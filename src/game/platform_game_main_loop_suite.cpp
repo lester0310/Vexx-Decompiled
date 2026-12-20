@@ -31,7 +31,7 @@ extern int lbl_8031FF80 __attribute__((section(".sdata")));
 extern int lbl_8032061C __attribute__((section(".sbss")));
 extern char** lbl_8031FFEC __attribute__((section(".sdata")));
 }
-extern "C" { extern int lbl_80320508 __attribute__((section(".sbss"))); extern int lbl_8031FF88 __attribute__((section(".sdata"))); extern int lbl_803205C8 __attribute__((section(".sbss"))); extern int lbl_80320578 __attribute__((section(".sbss"))); }
+extern "C" { extern int lbl_80320508 __attribute__((section(".sbss"))); extern int lbl_8031FF88 __attribute__((section(".sdata"))); extern int lbl_803205C8 __attribute__((section(".sbss"))); extern volatile int lbl_80320578 __attribute__((section(".sbss"))); }
 extern "C" { int x_strlen__FPCc(const char*); int compare__Q25x_std6stringCFPCc(void*, const char*); void x_to_lower__Q25x_std6stringFv(void*); extern char lbl_80259668[], lbl_80259344[]; }
 extern "C" { extern char lbl_80259618[]; char* platform_initial_game_filename(void*, void*); int x_printf__FPCce(const char*, ...); }
 extern "C" { extern const char lbl_802A46E4[]; }
@@ -386,7 +386,7 @@ void fn_800318AC() {
 
 extern "C" {
 // 0x800318DC (56 bytes): fn_800318DC
-void fn_800318DC() {
+void fn_800318DC(void*, unsigned) {
 }
 }
 
@@ -1022,19 +1022,107 @@ void fn_80033578(ResetCallback* entry) {
 
 extern "C" {
 // 0x800335FC (112 bytes): thunk_FUN_80033600
-void thunk_FUN_80033600() {
+void thunk_FUN_80033600(unsigned) {
 }
 }
 
 extern "C" {
 // 0x8003366C (72 bytes): fn_8003366C
-void fn_8003366C() {
+void fn_8003366C(unsigned code) {
+    fn_80032A14();
+    *(volatile unsigned short*)0xcc002002 = 0;
+    fn_80031914();
+    thunk_FUN_80033600(code << 3);
 }
 }
 
 extern "C" {
+struct SchedulerMutex {
+    SchedulerQueue waiters;
+    SchedulerThread* owner;
+    int count;
+    SchedulerMutex* next;
+    SchedulerMutex* previous;
+};
+struct SchedulerThread {
+    SchedulerContext context;
+    unsigned short state, attributes;
+    int suspendCount, priority, basePriority;
+    void* result;
+    SchedulerQueue* queue;
+    SchedulerThread* next;
+    SchedulerThread* previous;
+    SchedulerQueue join;
+    SchedulerMutex* waitingFor;
+    SchedulerMutex* firstOwned;
+    SchedulerMutex* lastOwned;
+    SchedulerThread* nextActive;
+    SchedulerThread* previousActive;
+    unsigned* stackTop;
+    unsigned* stackBottom;
+    int error;
+};
+
+
+void fn_80034D68(SchedulerThread*);
+void fn_800356E0(unsigned, int);
+int fn_80037418(int);
+unsigned char* fn_80033FB4();
+int fn_80034374(int);
+int fn_800343BC();
+
+inline void cancelResetThreads() {
+    SchedulerThread* thread = schedulerMemory()->active.head;
+    while (thread) {
+        SchedulerThread* next = thread->nextActive;
+        if (thread->state == 1 || thread->state == 4)
+            fn_80034D68(thread);
+        thread = next;
+    }
+}
+
+inline int callResetCallbacks(int final) {
+    int failed = 0;
+    for (ResetCallback* entry = lbl_80320538.head; entry; entry = entry->next)
+        failed |= !entry->callback(final);
+    failed |= !fn_800343BC();
+    return !failed;
+}
+
 // 0x800336B4 (632 bytes): fn_800336B4
-void fn_800336B4() {
+void fn_800336B4(int mode, unsigned code, int menu) {
+    fn_80034854();
+    fn_800316F8();
+    int previous = 0;
+    if (mode == 2)
+        previous = fn_80037418(1);
+    while (!callResetCallbacks(0))
+        continue;
+    if (mode == 1 && menu) {
+        unsigned char* data = fn_80033FB4();
+        data[19] |= 0x40;
+        fn_80034374(1);
+        while (!fn_800343BC())
+            continue;
+    }
+    fn_80032A14();
+    callResetCallbacks(1);
+    fn_80031A3C();
+    if (mode == 1) {
+        fn_8003366C(code);
+    } else if (mode == 0) {
+        cancelResetThreads();
+        fn_80034894();
+        fn_800356E0(code, menu);
+    }
+    cancelResetThreads();
+    fn_8003C3E8((void*)0x80000040, 0, 140);
+    fn_8003C3E8((void*)0x800000d4, 0, 20);
+    fn_8003C3E8((void*)0x800000f4, 0, 4);
+    fn_8003C3E8((void*)0x80003000, 0, 192);
+    fn_8003C3E8((void*)0x800030c8, 0, 12);
+    fn_8003C3E8((void*)0x800030e2, 0, 1);
+    fn_80037418(previous);
 }
 }
 
@@ -1049,20 +1137,105 @@ unsigned fn_8003392C() {
 }
 
 extern "C" {
+typedef void (*ResetSwitchCallback)();
+extern ResetSwitchCallback lbl_80320540 __attribute__((section(".sbss")));
+extern int lbl_80320544 __attribute__((section(".sbss")));
+extern int lbl_80320548 __attribute__((section(".sbss")));
+extern unsigned lbl_803204E8 __attribute__((section(".sbss")));
+extern unsigned lbl_803204EC __attribute__((section(".sbss")));
+extern unsigned lbl_80320550 __attribute__((section(".sbss")));
+extern unsigned lbl_80320554 __attribute__((section(".sbss")));
+extern unsigned lbl_80320558 __attribute__((section(".sbss")));
+extern unsigned lbl_8032055C __attribute__((section(".sbss")));
+
+long long fn_8003552C();
+
+inline long long resetTime(unsigned high, unsigned low) {
+    return ((unsigned long long)high << 32) | low;
+}
+
+inline unsigned timerFrequency() {
+    return *(unsigned*)0x800000f8 / 4;
+}
+
+inline unsigned resetDebounceTicks() {
+    return (timerFrequency() / 125000 * 100) / 8;
+}
+
 // 0x8003395C (244 bytes): fn_8003395C
-void fn_8003395C() {
+void fn_8003395C(short, SchedulerContext*) {
+    long long start = fn_8003552C();
+    lbl_8032055C = (unsigned)start;
+    lbl_80320558 = start >> 32;
+    unsigned delay = resetDebounceTicks();
+    while (fn_8003552C() - resetTime(lbl_80320558, lbl_8032055C) < delay) {
+        if (processorInterface[0] & 0x10000)
+            break;
+    }
+    if (!(processorInterface[0] & 0x10000)) {
+        lbl_80320544 = 1;
+        lbl_80320548 = 1;
+        fn_80032DDC(0x200);
+        ResetSwitchCallback callback = lbl_80320540;
+        if (callback) {
+            lbl_80320540 = 0;
+            callback();
+        }
+    }
+    processorInterface[0] = 2;
 }
 }
 
 extern "C" {
 // 0x80033A50 (664 bytes): fn_80033A50
-void fn_80033A50() {
+int fn_80033A50() {
+    int enabled = fn_80032A14();
+    long long now = fn_8003552C();
+    int state;
+    if (!(processorInterface[0] & 0x10000)) {
+        if (!lbl_80320544) {
+            lbl_80320544 = 1;
+            state = resetTime(lbl_80320550, lbl_80320554) != 0;
+            lbl_8032055C = (unsigned)now;
+            lbl_80320558 = now >> 32;
+        } else {
+            state = resetTime(lbl_80320550, lbl_80320554) != 0 ||
+                    now - resetTime(lbl_80320558, lbl_8032055C) > resetDebounceTicks();
+        }
+    } else if (lbl_80320544) {
+        lbl_80320544 = 0;
+        state = lbl_80320548;
+        lbl_80320554 = state ? (unsigned)now : 0;
+        lbl_80320550 = state ? now >> 32 : 0;
+    } else {
+        long long released = resetTime(lbl_80320550, lbl_80320554);
+        if (released && now - released < timerFrequency() / 1000 * 40) {
+            state = 1;
+        } else {
+            state = 0;
+            lbl_80320554 = 0;
+            lbl_80320550 = 0;
+        }
+    }
+    lbl_80320548 = state;
+
+    // After the configured delay, alternate two seconds on and two off.
+    unsigned minutes = *(unsigned char*)0x800030e3 & 63;
+    if (minutes) {
+        long long deadline = resetTime(lbl_803204E8, lbl_803204EC) +
+                             (long long)(minutes * 60) * timerFrequency();
+        if (deadline < now)
+            state = !(((now - deadline) / timerFrequency() / 2) & 1);
+    }
+    fn_80032A3C(enabled);
+    return state;
 }
 }
 
 extern "C" {
 // 0x80033CE8 (32 bytes): fn_80033CE8
-void fn_80033CE8() {
+int fn_80033CE8() {
+    return fn_80033A50();
 }
 }
 
@@ -1301,33 +1474,6 @@ void fn_800346AC() {
 }
 
 extern "C" {
-struct SchedulerMutex {
-    SchedulerQueue waiters;
-    SchedulerThread* owner;
-    int count;
-    SchedulerMutex* next;
-    SchedulerMutex* previous;
-};
-struct SchedulerThread {
-    SchedulerContext context;
-    unsigned short state, attributes;
-    int suspendCount, priority, basePriority;
-    void* result;
-    SchedulerQueue* queue;
-    SchedulerThread* next;
-    SchedulerThread* previous;
-    SchedulerQueue join;
-    SchedulerMutex* waitingFor;
-    SchedulerMutex* firstOwned;
-    SchedulerMutex* lastOwned;
-    SchedulerThread* nextActive;
-    SchedulerThread* previousActive;
-    unsigned* stackTop;
-    unsigned* stackBottom;
-    int error;
-};
-
-
 struct SchedulerStorage {
     SchedulerQueue ready[32];
     SchedulerThread idle;
@@ -1748,25 +1894,38 @@ void fn_80035524() {
 
 extern "C" {
 // 0x8003552C (100 bytes): fn_8003552C
-void fn_8003552C() {
+long long fn_8003552C() {
+    int enabled = fn_80032A14();
+    unsigned long long time = x_GetTimerTicks__Fv() + *(unsigned long long*)0x800030d8;
+    fn_80032A3C(enabled);
+    return time;
 }
 }
 
 extern "C" {
+void _Exit();
+void fn_8001A2A0();
+extern void (*lbl_8028B1D8[])();
+
 // 0x80035590 (32 bytes): fn_80035590
 void fn_80035590() {
+    _Exit();
 }
 }
 
 extern "C" {
 // 0x800355B0 (84 bytes): Exit
 void Exit() {
+    for (void (**entry)() = lbl_8028B1D8; *entry; ++entry)
+        (*entry)();
+    _Exit();
 }
 }
 
 extern "C" {
 // 0x80035604 (32 bytes): _Exit
 void _Exit() {
+    fn_8001A2A0();
 }
 }
 
@@ -1790,7 +1949,11 @@ void fn_80035624(SchedulerThread* thread) {
 
 extern "C" {
 // 0x80035694 (44 bytes): fn_80035694
-void fn_80035694() {
+void fn_80035694(void (*entry)()) {
+    fn_80032A14();
+    fn_80031914();
+    // The target synchronizes the instruction stream before the transfer.
+    entry();
 }
 }
 
@@ -1806,8 +1969,78 @@ void fn_800356D4() { lbl_80320578 = 1; }
 }
 
 extern "C" {
+struct RebootHeader {
+    char date[16];
+    unsigned entry;
+    unsigned loaderSize;
+    unsigned rebootSize;
+    unsigned reserved;
+};
+struct RebootCommand {
+    RebootCommand* next;
+    RebootCommand* previous;
+    unsigned command;
+    int state;
+    unsigned offset, length;
+    void* destination;
+    unsigned currentTransfer, transferred;
+    void* discId;
+    void (*callback)(int, RebootCommand*);
+    void* userData;
+};
+extern RebootHeader lbl_803034A0;
+extern unsigned lbl_80320570 __attribute__((section(".sbss")));
+extern unsigned lbl_80320574 __attribute__((section(".sbss")));
+void fn_80021CF4();
+int fn_80023BD4(int);
+void fn_80024010(void (*)());
+int fn_80023F2C();
+int fn_80023870(RebootCommand*, void*, unsigned, unsigned, void (*)(int, RebootCommand*));
+
+inline void waitForRebootRead(volatile RebootCommand* request) {
+    for (;;) {
+        int state = request->state;
+        if (!state)
+            return;
+        if (state == -1 || (state >= 2 && state < 12))
+            fn_8003366C(*(volatile unsigned*)0x817ffffc);
+    }
+}
+
 // 0x800356E0 (448 bytes): fn_800356E0
-void fn_800356E0() {
+void fn_800356E0(unsigned, int) {
+    SchedulerContext context;
+    RebootCommand headerRead, codeRead;
+    fn_80032A14();
+    *(unsigned*)0x817ffffc = 0;
+    *(unsigned*)0x817ffff8 = 0;
+    *(unsigned char*)0x800030e2 = 1;
+    *(unsigned*)0x812fdff0 = lbl_80320570;
+    *(unsigned*)0x812fdfec = lbl_80320574;
+    fn_8003225C(&context);
+    fn_80032094(&context);
+    fn_80021CF4();
+    fn_80023BD4(1);
+    fn_80024010(fn_800356D4);
+    if (!fn_80023F2C())
+        fn_8003366C(*(unsigned*)0x817ffffc);
+    fn_80032DDC(0xffffffe0u);
+    fn_80032E64(0x400);
+    fn_80032A28();
+    while (!lbl_80320578)
+        continue;
+    fn_80023870(&headerRead, &lbl_803034A0, 32, 0x2440, 0);
+    waitForRebootRead(&headerRead);
+
+    unsigned length = (lbl_803034A0.rebootSize + 31) & ~31u;
+    unsigned offset = 0x2440 + 32 + lbl_803034A0.loaderSize;
+    while (!lbl_80320578)
+        continue;
+    void* destination = (void*)0x81300000;
+    fn_80023870(&codeRead, destination, length, offset, 0);
+    waitForRebootRead(&codeRead);
+    fn_800318DC(destination, length);
+    fn_80035694((void (*)())destination);
 }
 }
 
@@ -2081,7 +2314,15 @@ void fn_800373C4() {
 
 extern "C" {
 // 0x80037418 (124 bytes): fn_80037418
-void fn_80037418() {
+int fn_80037418(int disable) {
+    int enabled = fn_80032A14();
+    unsigned char* flags = (unsigned char*)0x800030e3;
+    int previous = (*flags & 0x40) != 0;
+    *flags &= ~0x40;
+    if (disable)
+        *flags |= 0x40;
+    fn_80032A3C(enabled);
+    return previous;
 }
 }
 
