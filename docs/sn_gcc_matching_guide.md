@@ -1,4 +1,4 @@
-> **Project policy:** This historical research guide includes inline assembly and register-pinning examples. Do not use those examples in new or edited game source; Phase 2 candidates must follow the pure C++ rule. The original is preserved under `archived/before-local-workflow/`.
+> **Project policy:** This historical research guide includes inline assembly and register-pinning examples. Do not use those examples in new or edited game source; Phase 2 candidates must follow the pure C++ rule. 
 
 # SN Systems ProDG GCC 2.95.3 Matching Guide for Vexx (GameCube)
 

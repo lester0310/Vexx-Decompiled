@@ -20,5 +20,11 @@ compiler flags or matching conventions.
   Vexx (see the honesty rules in `AGENTS.md`).
 - Record useful findings as lever entries in
   `analysis-notes/evidence/compiler-lever-playbook.md`, not in a new note.
-- Setup on a new clone: re-clone each upstream into `tools/ref/<name>/`.
-  The upstream URLs are listed in `archived/docs/handoff/ENGINE_RESEARCH_HANDOFF.md`.
+- Setup on a new clone: re-clone each upstream into `tools/ref/<name>/`:
+
+  ```bash
+  git clone https://github.com/adonis-singh/re4 tools/ref/re4
+  git clone https://github.com/natebag/Sims2DECOMP tools/ref/sims2_decomp
+  git clone https://github.com/doldecomp/dolsdk2001 tools/ref/dolsdk2001
+  git clone https://github.com/thejunkman9000/TurokEvolutionPC tools/ref/turok_pc
+  ```

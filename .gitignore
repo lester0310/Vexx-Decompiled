@@ -79,9 +79,10 @@ analysis-notes/agent-runs/
 analysis-notes/evidence/*-tests-*/
 analysis-notes/evidence/argon-largest-units/
 
-# Preserved historical archives & core evidence exceptions
-!archived/
-!archived/**
+# Local archive
+archived/
+
+# Core evidence exceptions
 !analysis-notes/evidence/*.s
 !analysis-notes/evidence/*/*.s
 !tools/decomp-permuter/prelude.inc

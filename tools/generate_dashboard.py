@@ -415,8 +415,7 @@ section{{margin:2.4rem 0}}h2{{font-size:1.35rem;font-weight:650;letter-spacing:-
 <!--PENDING-SECTION-->
 <section id="evidence"><div class="section-heading"><h2>Evidence and verification</h2><span class="eyebrow">Research notes</span></div><ul class="evidence-list"><li><a href="sessions/2026-11-03-phase2-cleanup-audit.md">Phase 2 cleanup audit</a></li>
 <li><a href="sessions/gc-dvd-gamecube-open-match-investigation.md">GAMECUBE_Open linked-byte investigation</a></li>
-<li><a href="sessions/gc-dvd-init-async-load-exact-match-report.md">InitAsyncLoad linked-byte evidence</a></li>
-<li><a href="../archived/README.md">Archive index</a></li></ul>
+<li><a href="sessions/gc-dvd-init-async-load-exact-match-report.md">InitAsyncLoad linked-byte evidence</a></li></ul>
 <p class="section-copy">Native tests and inline-assembly checks are not run by this dashboard. See the audit and rerun the relevant checks before making a current claim.</p></section></main></div>
 <script>
 const body=document.getElementById('units'), search=document.getElementById('search'), status=document.getElementById('status'), sort=document.getElementById('sort'), count=document.getElementById('count');

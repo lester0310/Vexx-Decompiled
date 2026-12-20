@@ -67,18 +67,13 @@ separate source review is required for the pure C++ policy.
 
 ## PS2 symbol candidates
 
-Generate a review-only cross-reference without modifying `symbols.txt`:
+Suggested PS2 names for unnamed `fn_XXXXXXXX` functions come from
+`tools/names/match_ps2_gc_functions.py` (see "Real names" in `AGENTS.md`):
 
 ```bash
-python3 archived/tools/map_ps2_gc_symbols.py --output /path/to/new-candidates.tsv
+python3 tools/names/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv
 ```
 
-The tool never overwrites an existing output. `unique_exact_name` rows require
-the same unique name in both inventories; they are anchors, not proof of an
-identical implementation or signature. `ordered_interval_only` rows identify
-PS2 symbols between neighboring increasing anchors. They do **not** assign a
-PS2 name to a GameCube address. Reversed intervals, duplicate names, missing
-anchors, changed platform code and ambiguous candidates need independent
-analysis. The adjacent-anchor statistic printed by the tool is not a global
-ordering guarantee. Review each proposed name against call sites, types and
-retail disassembly before changing project symbols.
+The output is review-only and never modifies `symbols.txt`. Treat every row as
+a suggestion: confirm a proposed name against call sites, types and retail
+disassembly before changing project symbols, and do not rename in bulk.
