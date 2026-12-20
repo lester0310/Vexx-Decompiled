@@ -58,6 +58,8 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Vector copy loads a constant into r7 too early | Pointer lifetime during inlining | Pass the stack vector by pointer to a single inline copy and normalization helper | [Cliff swing](../sessions/2026-12-17-player-cliff-swing.md) |
 | Timer arithmetic swaps f10 and f11 | Register priority across disjoint lifetimes | Share the earlier absolute-angle temporary with the scale and wrap only the negation in a single-pass loop | [fn_8018a40c](../units/fn_8018A40C/2026-12-17-match.md) |
 | Square-root return copied to f13 before clamping | FPR allocation | Initialize the distance variable from the lower bound before assigning the call result | [Distance](../sessions/2026-12-16-player-recovery-and-distance.md) |
+| `lbzx` byte copy uses retail's base/index reversed (`lbzx r10,r11,r9` vs retail `lbzx r9,r11,r10`) | GCC's indexed-address expansion picks the pointer-typed operand as the base | Write the address as integer arithmetic with the offset first: `*(unsigned char*)(char*)((int)index * 4 + (int)base)` — the offset becomes the base register and the loaded base the index (`fn_8012E2C8`/`fn_8012E310` 18/18) | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
+| Ctor zeroing stores all hoist above the `addi r3`/`addi r4` argument setup, breaking retail's store/addi interleave (14/18) | sched1 moves independent address computations above plain stores | Declare the field pointer `volatile int* p` and zero through it; the volatile stores pin the interleave (`fn_8013058C`, `fn_8012BD28` 18/18). A volatile store on a single field alone does not pin it | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
 | Two equal field loads in separate branches collapse to one | Late cross-jumping | Write the result inside each branch before a common exit | [Cliff orientation](../sessions/2026-12-16-player-mode-and-cliff.md) |
 | Indexed actor load and loop size use different base registers | Loop invariant motion | Recompute the list address independently for inline access and size, then derive the byte offset from the incremented index | [Actor lists](../sessions/2026-12-16-actor-list-loops.md) |
 | Initializer argument move precedes the mask load | Return register lifetime | Check whether the initializer returns its input pointer | [fn_80179684](../sessions/2026-12-16-vector-and-iterator.md) |
@@ -1023,3 +1025,22 @@ helper(self+0x10, arg)) matches retail without register pins. A wrapper that
 only forwards an uninitialized stack slot and returns self (`fn_801272C8`, via
 `fn_80248E4C`) reproduces retail's `mr` base copy through the self-return
 lever.
+
+## Offset-plus-base addressing and volatile field pointers, December 19, 2026
+
+In the fog-suite batch 8 (30 funcs, 103 → 133/350), two scheduling levers
+matched previously stuck near-misses. (1) *Offset-plus-base address*:
+`fn_8012E2C8`/`fn_8012E310` copy four bytes from `self[0x14] + index*4`; the
+natural `base + index*4` form emits `lbzx r10,r11,r9` (base = loaded value,
+index = scaled), while retail has `lbzx r9,r11,r10`. Writing the load address
+as integer arithmetic, `(char*)((int)index * 4 + (int)base)`, flips the
+indexed-address expansion so the scaled offset is the base register and the
+loaded value the index (18/18). (2) *Volatile field pointer*: `fn_8013058C`
+and `fn_8012BD28` zero fields and then call a helper with `self+12`/`self+8`;
+plain stores let sched1 hoist both `addi` setups above the stores (14/18).
+Zeroing through a `volatile int* p` pins retail's store/addi interleave
+(`18/18`); making only one field volatile did not. Related batch-8 levers:
+a *single-exit null guard* for `Find*` searches, *per-branch volatile table
+reloads* plus splitting a mask/shift into two statements to keep a shared
+`slwi` tail (nibble functions), and a *precomputed `int* out`* to land a
+global's address in `r8`.

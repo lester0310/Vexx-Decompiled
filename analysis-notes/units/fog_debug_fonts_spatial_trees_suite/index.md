@@ -2,9 +2,9 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 103/350
+score: 133/350
 updated: 2026-12-19
-levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved]
+levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address]
 ---
 
 # fog_debug_fonts_spatial_trees_suite
@@ -191,11 +191,54 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   13/18 (r9/r10/r11 allocation), SetupRenderTargetBitmap 2/19 (store-order +
   lhz register schedule), fn_8013877C 56/68 (rotated walk-to-tail loop),
   fn_8013011C 16/19. asmcheck 0.
+- 2026-12-19 (batch 8, this session, uncommitted): 30 funcs → 133/350
+  (verify_unit.py --all: 133 OK / 217 FAIL). **Matched:** fn_80125ACC (fall-off-end
+  reuses incoming r3), fn_80126278 (base-pointer fog setter + volatile tail
+  stores +48/+16), fn_801266F0/fn_80127714 (teardown wrappers), Clear__7CEffectFv
+  (stack-temp m_EmptyData via __as__11CStringHash, conditional Delete, volatile
+  float store from lbl_8026F740), fn_8012BC1C (68-byte records, fn_800A5874/4184),
+  fn_8012E724 (unlink from lbl_802A6608 list), fn_8012F5F0 (child teardown),
+  fn_80130488/fn_801304F0 (install lbl_802B1730 / lazy 28-byte construct),
+  fn_8013027C (six-param Fn1, dummy floats shift f3/f4; address-taken buf[16]
+  forces 48-byte frame), __ct__17CBoxCollisionPartFv (volatile +56 base pins
+  +60 before +64), FindEnumeration/FindProperty (single-exit null guard +
+  entry += 2/4 strides), fn_801306B4 (end-minus-start, tail base at +12),
+  fn_801313F8 (+56 base pointer), fn_80134084 (flag & 1/& 2 dtors + Reset),
+  fn_801342E0/fn_80134448 (nibble-select; split mask/shift into two statements
+  to keep shared slwi tail; precomputed int* out for r8), fn_801387C8/fn_8013882C
+  (walk +28==0, outputs node+32/node[5]/-1, zero on failure). **New levers:**
+  *offset-plus-base address* — writing `(int)index*4 + (int)base` flips lbzx to
+  retail's base=index, index=base form (fn_8012E2C8/E310 18/18); *volatile field
+  pointer* — `volatile int* p` on the ctor zeroing keeps retail's addi/store
+  interleave (fn_8013058C 18/18, fn_8012BD28 18/18); *single-exit guard* for
+  Find* searches; *per-branch volatile table reload* for nibble functions.
+  **Near-misses left:** fog preserve-setters fn_801262E0 23/25, fn_80126344
+  21/23, fn_801263A0 18/23 (all-volatile tweak regressed 263A0); fn_8012B050
+  10/25 (lbl_802A6534 HA hoist); __ct__11CEmitSimpleFv 18/21; Clear__14CSpawnParticleFf
+  27/31 (li/lfs swap); fn_8012E68C 17/22; fn_8012F590 88/96; fn_8012FF64 104/116
+  (frame 56 vs 48); fn_801300AC 104/108; fn_80130710/fn_80130790 124/128 (one mr
+  short; mask forms all fold to clrrwi, not rlwinm); fn_801314F4 112/120
+  (GCC sorts locals by size, aligned() ignored); fn_801343B4 104/108;
+  fn_80134518 100/96 (mask fold (a&F)|(g&F) -> (a|g)&F); fn_8013468C 100/108
+  (r30/r31 swap + flag-clear rlwinm); Reset__8x_bitmapFv 76/72; fn_8013877C 64/68
+  (deferred-advance walk, one mr short); __ct__7CEffectFv 16/18 (addi r4/r3
+  order, volatile no help); fn_8013011C 16/19 (float load order); fn_8013429C
+  16/17 (add operand order). **Stubs:** x_sqrt__Ff, fn_80136470, x_1oversqrt__Ff
+  (software sqrt, parked as FP watch-items); SetupRenderTargetBitmap 2/19;
+  Tier B (13) untouched. asmcheck 0.
 
 ## Blockers
 
-- None for the accessor batch; larger functions will hit register-matrix /
-  store-scheduling classes (see blocked-registry.json patterns).
+- Fog preserve-setters (fn_801262E0/26344/263A0): load/store scheduling and
+  FPR choice differ from retail despite base-pointer + volatile formulations.
+- fn_8012B050: fallback HA load for lbl_802A6534 is hoisted into the prologue
+  regardless of do-while / end-local / volatile / array forms.
+- fn_8012FF64: frame 56 vs retail 48; unused pad / declaration-order
+  permutations do not shrink it.
+- fn_801314F4: GCC sorts locals by size; aligned(16) ignored; declaration
+  order does not reproduce retail stack layout.
+- x_sqrt__Ff / fn_80136470 / x_1oversqrt__Ff: software sqrt / exponent
+  routines using ps_rsqrte; parked as FP watch-items.
 
 ## Sources
 

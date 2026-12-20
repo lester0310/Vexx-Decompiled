@@ -3,7 +3,7 @@ unit: game/fog_debug_fonts_spatial_trees_suite
 type: batch-plan
 updated: 2026-12-19
 target: ~315/350 (90%)
-current: 103/350
+current: 133/350 (uncommitted, batch 8)
 ---
 
 # Batch plan — span 9 monolith → ~90%
@@ -12,10 +12,11 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **103/350 byte-exact** and committed (latest `8177fa3`). `verify_unit.py --all`
-  = 103 OK / 247 FAIL; `asmcheck.py` = 0 asm instructions. Baseline was 3/350
-  (trivial 4 B `blr` stubs); reconstruction started from 43/350 and this run
-  advanced it to 103/350 over seven committed rounds (see Progress log below).
+- **133/350 byte-exact** (103 committed at `8177fa3`; +30 in batch 8, this
+  session, uncommitted). `verify_unit.py --all` = 133 OK / 217 FAIL;
+  `asmcheck.py` = 0 asm instructions. Baseline was 3/350 (trivial 4 B `blr`
+  stubs); reconstruction started from 43/350 and this run advanced it to
+  133/350 over eight rounds (see Progress log below).
 - Round 7 done: Tier C accessors/ctors, 11 funcs → 103/350. Levers: *loaded
   compare value doubles as the first call arg* (fn_80130548, Render), *inverted
   condition flips the fall-through polarity* (PrintDumpInfo__FPCc,
@@ -35,8 +36,10 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
   `LocateNode__20CNamedItemSearchTree…` 52/48 — r11+copy base-allocation
   wall). FP watch-items (fn_80126510/fn_8012B010/fn_80130224, x_log10/x_cos/
   x_acos/x_tan) and the virtual-call thunk fn_80124350 remain.
-- Remaining: **247 stubs**. To reach 90% (315): need **~212 more** of the
-  remaining 247; skip budget ≤ ~35.
+- Remaining: **217 stubs**. To reach 90% (315): need **~182 more** of the
+  remaining 217; skip budget ≤ ~35. Batch 8 consumed most of the remaining
+  Tier C fresh stubs; the software-sqrt trio (x_sqrt__Ff, fn_80136470,
+  x_1oversqrt__Ff) is parked as FP watch-items.
 
 ## Remaining inventory by size tier
 
@@ -69,6 +72,7 @@ took 11 more from Tier C; regenerate before planning the next round.
 | b2f3284 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
 | ed8d32b | 6 — Tier B remainder | 10 | 92/350 | fn_8012595C, fn_80126558, fn_8012A448, fn_8012A6B0, Find, CActorInstanceValues::__ct/ResetValues, CMaterialList::__ct, AddEffectItem, fn_8012757C (loop lever) |
 | 8177fa3 | 7 — Tier C accessors/ctors | 11 | 103/350 | fn_80130548, PrintDumpInfo, Render, fn_80129AC0, CFonts::__ct, fn_80123FC0, fn_801272FC, fn_8012E640, FirstActorByName, Next__17CCompiledTextPartCFv, CCompiledTextPart::Get |
+| (uncommitted) | 8 — Tier C + near-miss re-probes | 30 | 133/350 | fog setters, Clear__7CEffectFv, fn_8012BC1C, fn_8012E724, fn_8012F5F0, fn_80130488, fn_801304F0, fn_8013027C, __ct__17CBoxCollisionPartFv, FindEnumeration/FindProperty, fn_801306B4, fn_801313F8, fn_80134084, fn_801342E0, fn_80134448, fn_801387C8, fn_8013882C, fn_8012E2C8/E310, fn_8013058C, fn_8012BD28 |
 
 Tier B is now nearly consumed; Tier C started in round 7 (11 matched). Remaining
 Tier B watch-items / likely skips:
@@ -167,3 +171,19 @@ inline asm or register pins in promoted source.
   - *Rotated walk-to-tail loop* (fn_8013877C 56/68) and *addi/store interleave*
     (__ct__7CEffectFv 16/18, fn_8013058C 14/18, fn_8012BD28 15/18) remain open
     near-miss classes for re-probe.
+- **Batch 8 (this session, uncommitted) → 133/350.** 30 funcs: fog setters
+  fn_80125ACC/fn_80126278, teardown wrappers fn_801266F0/fn_80127714,
+  Clear__7CEffectFv, fn_8012BC1C, fn_8012E724, fn_8012F5F0, fn_80130488,
+  fn_801304F0, fn_8013027C, __ct__17CBoxCollisionPartFv,
+  FindEnumeration/FindProperty, fn_801306B4, fn_801313F8, fn_80134084,
+  fn_801342E0/fn_80134448, fn_801387C8/fn_8013882C, fn_8012E2C8/E310,
+  fn_8013058C, fn_8012BD28. **New levers:** *offset-plus-base address*
+  (fn_8012E2C8/E310 18/18); *volatile field pointer* for ctor zeroing
+  (fn_8013058C, fn_8012BD28 18/18); *single-exit guard* for Find* searches;
+  *per-branch volatile table reload* + split mask/shift for nibble functions;
+  *precomputed int* out* for r8 (fn_80134448). Near-misses parked with
+  measured scores in index.md (fog preserve-setters 23/25, 21/23, 18/23;
+  fn_8012B050 10/25; fn_8012FF64 frame 56 vs 48; fn_80130710/30790 124/128;
+  fn_801314F4 112/120; fn_801343B4 104/108; fn_80134518 100/96;
+  fn_8013468C 100/108; Reset 76/72; fn_8013877C 64/68; __ct__7CEffectFv 16/18;
+  fn_8013011C 16/19; fn_8013429C 16/17).

@@ -364,18 +364,27 @@ void fn_80125A1C() {
 }
 }
 
-extern "C" {
-// 0x80125ACC (112 bytes): fn_80125ACC — (int, void*, void*, int) signature for
-// the Render call site; body still a stub.
-int fn_80125ACC(int, void*, void*, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
+extern "C" { extern unsigned int fn_80011F2C(unsigned int); extern int fn_80013D48(int, void*, void*); }
+
+// 0x80125ACC (112 bytes): fn_80125ACC — guard on count and second arg;
+// flag word differs by fourth arg, then forward the three args.
+int fn_80125ACC(int a, void* b, void* c, int d) {
+    if (a != 0 && b != 0) {
+        if (d != 0) {
+            fn_80011F2C(0x05535535U);
+        } else {
+            fn_80011F2C(0x05555533U);
+        }
+        return fn_80013D48(a, b, c);
+    }
 }
 
 extern "C" {
-// 0x80125B3C (220 bytes): fn_80125B3C
-void fn_80125B3C() {
+// 0x80125B3C (220 bytes): fn_80125B3C — variadic (retail callers show the
+// variadic crclr); body still a stub.
+bool fn_80125B3C(void*, void*, ...) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    return false;
 }
 }
 
@@ -462,10 +471,21 @@ void fn_8012626C(void* self, float a, float b) {
 }
 }
 
-extern "C" {
-// 0x80126278 (92 bytes): fn_80126278
-void fn_80126278() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern "C" { extern void fn_80231544(void*); extern bool fn_80125B3C(void*, void*, ...);
+
+// 0x80126278 (92 bytes): fn_80126278 — set all three floats at self+20/24/28,
+// normalize via fn_80231544, then fn_80125B3C writes a word stored to +48 and +16.
+void fn_80126278(void* self, float a, float b, float c) {
+    char* s = (char*)self;
+    char* base = s + 20;
+    *(float*)base = a;
+    *(float*)(base + 4) = b;
+    *(float*)(base + 8) = c;
+    fn_80231544(base);
+    int v;
+    fn_80125B3C(&v, self);
+    *(volatile int*)(s + 48) = v;
+    *(volatile int*)(s + 16) = v;
 }
 }
 
@@ -477,23 +497,52 @@ void fn_801262D4(void* self, const void* source) {
 }
 
 extern "C" {
-// 0x801262E0 (100 bytes): fn_801262E0
-void fn_801262E0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801262E0 (100 bytes): fn_801262E0 — set float at self+20, preserving +24/+28.
+void fn_801262E0(void* self, float a) {
+    char* s = (char*)self;
+    float keep24 = *(float*)(s + 24);
+    float keep28 = *(float*)(s + 28);
+    char* base = s + 20;
+    *(volatile float*)base = a;
+    *(volatile float*)(base + 4) = keep24;
+    *(volatile float*)(base + 8) = keep28;
+    fn_80231544(base);
+    int v;
+    fn_80125B3C(&v, self);
+    *(volatile int*)(s + 48) = v;
+    *(volatile int*)(s + 16) = v;
 }
 }
 
 extern "C" {
-// 0x80126344 (92 bytes): fn_80126344
-void fn_80126344() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126344 (92 bytes): fn_80126344 — set float at self+24, preserving +28.
+void fn_80126344(void* self, float a) {
+    char* s = (char*)self;
+    float keep28 = *(volatile float*)(s + 28);
+    char* base = s + 20;
+    *(float*)(base + 4) = a;
+    *(volatile float*)(base + 8) = keep28;
+    fn_80231544(base);
+    int v;
+    fn_80125B3C(&v, self);
+    *(volatile int*)(s + 48) = v;
+    *(volatile int*)(s + 16) = v;
 }
 }
 
 extern "C" {
-// 0x801263A0 (92 bytes): fn_801263A0
-void fn_801263A0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801263A0 (92 bytes): fn_801263A0 — set float at self+28, preserving +24.
+void fn_801263A0(void* self, float a) {
+    char* s = (char*)self;
+    float keep24 = *(float*)(s + 24);
+    char* base = s + 20;
+    *(volatile float*)(base + 8) = a;
+    *(volatile float*)(base + 4) = keep24;
+    fn_80231544(base);
+    int v;
+    fn_80125B3C(&v, self);
+    *(volatile int*)(s + 48) = v;
+    *(volatile int*)(s + 16) = v;
 }
 }
 
@@ -569,10 +618,15 @@ void* safe_actor_instance_values_ctor(void* self) {
 }
 }
 
-extern "C" {
-// 0x801266F0 (84 bytes): fn_801266F0
-void fn_801266F0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern "C" { extern void fn_80247D2C(void*, int); extern void fn_80248470(void*, int);
+
+// 0x801266F0 (84 bytes): fn_801266F0 — tear down sub-objects, delete if flag&1.
+void fn_801266F0(void* self, int flag) {
+    fn_80247D2C((char*)self + 16, 2);
+    fn_80248470(self, 2);
+    if (flag & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -670,9 +724,26 @@ void __pp__Q210CActorTree18CConstDeepIteratorFv() {
 }
 
 extern "C" {
-// 0x80126EAC (116 bytes): fn_80126EAC
-void fn_80126EAC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* __nw__FUi(unsigned int);
+extern void fn_80248B94(void*, void*);
+extern int fn_801270EC(void*);
+extern const char* fn_801270F4(const char*);
+
+// 0x80126EAC (116 bytes): fn_80126EAC — zero three words, allocate two
+// 16-byte sub-objects via __nw__FUi and initialize each with fn_80248B94;
+// store them at +12 and +16; return self.
+void* fn_80126EAC(void* self) {
+    char* s = (char*)self;
+    *(volatile int*)(s + 8) = 0;
+    *(volatile int*)s = 0;
+    *(volatile int*)(s + 4) = 0;
+    void* first = __nw__FUi(16);
+    fn_80248B94(first, (void*)&fn_801270EC);
+    *(void**)(s + 12) = first;
+    void* second = __nw__FUi(16);
+    fn_80248B94(second, (void*)&fn_801270F4);
+    *(void**)(s + 16) = second;
+    return self;
 }
 }
 
@@ -862,10 +933,15 @@ void* safe_material_list_ctor(void* self) {
 }
 }
 
-extern "C" {
-// 0x80127714 (84 bytes): fn_80127714
-void fn_80127714() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern "C" { extern void fn_80249118(void*, int); extern void __dt__Q25x_std7stringsFv(void*, int);
+
+// 0x80127714 (84 bytes): fn_80127714 — tear down sub-objects, delete if flag&1.
+void fn_80127714(void* self, int flag) {
+    fn_80249118((char*)self + 16, 2);
+    __dt__Q25x_std7stringsFv(self, 2);
+    if (flag & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -995,9 +1071,17 @@ void* platform_portal_get_attached_actor(void* self) {
 }
 
 extern "C" {
-// 0x801299F0 (80 bytes): fn_801299F0
-void fn_801299F0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int x_memcpy__FPvPCvi(void*, const void*, int);
+
+// 0x801299F0 (80 bytes): fn_801299F0 — copy one byte from self[0] +
+// self[4] into a stack byte, bump self[4], return the byte.
+int fn_801299F0(void* self) {
+    char* s = (char*)self;
+    int offset = *(int*)(s + 4);
+    char tmp;
+    x_memcpy__FPvPCvi(&tmp, (char*)*(int*)s + offset, 1);
+    *(int*)(s + 4) += 1;
+    return (unsigned char)tmp;
 }
 }
 
@@ -1149,10 +1233,11 @@ extern void Clear__7CEffectFv(void*);
 // the list at self+8 via fn_80249198 (stack slot at r1+8 passed as the
 // allocator ref), then Clear__7CEffectFv(self); returns self.
 void* __ct__7CEffectFv(void* self) {
-    ((int*)self)[0] = 0;
+    ((volatile int*)self)[0] = 0;
     char a;
     char* pa = &a;
-    void* list = (char*)self + 8;
+    char* list = (char*)self;
+    list += 8;
     fn_80249198(list, pa);
     Clear__7CEffectFv(self);
     return self;
@@ -1173,10 +1258,25 @@ void AddEffectItem__7CEffectFRC11CEffectItem(void* self, void* item) {
 }
 
 extern "C" {
-// 0x8012AE64 (120 bytes): Clear__7CEffectFv — (void*) signature for the
-// __ct__7CEffectFv call site; body still a stub.
-void Clear__7CEffectFv(void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_802491D0(void*);
+extern void __as__11CStringHashFRCQ25x_std6string(void*, void*);
+extern void Delete__Q25x_std6stringFv(void*);
+extern int m_EmptyData__Q25x_std6string;
+extern float lbl_8026F740;
+
+// 0x8012AE64 (120 bytes): Clear__7CEffectFv — zero +4, clear the string at
+// +8, assign m_EmptyData into a stack temp and delete it if it changed,
+// then set the float at +28 from lbl_8026F740.
+void Clear__7CEffectFv(void* self) {
+    char* s = (char*)self;
+    *(int*)(s + 4) = 0;
+    fn_802491D0(s + 8);
+    int tmp = m_EmptyData__Q25x_std6string;
+    __as__11CStringHashFRCQ25x_std6string(self, &tmp);
+    if (tmp != m_EmptyData__Q25x_std6string) {
+        Delete__Q25x_std6stringFv(&tmp);
+    }
+    *(float*)(s + 28) = lbl_8026F740;
 }
 }
 
@@ -1209,9 +1309,23 @@ void fn_8012B010() {
 }
 
 extern "C" {
-// 0x8012B050 (100 bytes): fn_8012B050
-void fn_8012B050() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_802A6530[];
+extern int lbl_802A6534[];
+extern int x_strcmp__FPCcT0(const char*, const char*);
+
+// 0x8012B050 (100 bytes): fn_8012B050 — scan the 8-byte (name, value)
+// table at lbl_802A6530 for 168 bytes; return the matching value, else
+// the fallback word at lbl_802A6534.
+int fn_8012B050(const char* name) {
+    const char* const* entry = (const char* const*)lbl_802A6530;
+    const char* end = lbl_802A6530 + 168;
+    do {
+        if (x_strcmp__FPCcT0(name, entry[0]) == 0) {
+            return (int)entry[1];
+        }
+        entry += 2;
+    } while ((const char*)entry <= end);
+    return lbl_802A6534[0];
 }
 }
 
@@ -1270,9 +1384,19 @@ void CEmitSimple::Render() {
 }
 
 extern "C" {
-// 0x8012BAA4 (84 bytes): __ct__11CEmitSimpleFv
-void __ct__11CEmitSimpleFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __ct__5CEmitFv(void*);
+extern char _11CEmitSimple_virtual_table[];
+
+// 0x8012BAA4 (84 bytes): __ct__11CEmitSimpleFv — base ctor, install the
+// vtable at +452, zero +536/+540, set bit 1 at +8; return self.
+void* __ct__11CEmitSimpleFv(void* self) {
+    __ct__5CEmitFv(self);
+    int flags = *(int*)((char*)self + 8) | 2;
+    *(void**)((char*)self + 452) = _11CEmitSimple_virtual_table;
+    *(int*)((char*)self + 536) = 0;
+    *(int*)((char*)self + 8) = flags;
+    *(int*)((char*)self + 540) = 0;
+    return self;
 }
 }
 
@@ -1295,9 +1419,20 @@ void fn_8012BB34() {
 }
 
 extern "C" {
-// 0x8012BC1C (100 bytes): fn_8012BC1C
-void fn_8012BC1C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_800A5874(void*, int);
+extern void fn_800A4184(void*, void*);
+
+// 0x8012BC1C (100 bytes): fn_8012BC1C — walk 68-byte records from arr+8
+// to arr+416 calling fn_800A5874(p, 2), then call fn_800A4184 through
+// the object at self+72's field at +17472 with arr.
+void fn_8012BC1C(void* self, void* arr) {
+    char* p = (char*)arr + 8;
+    char* end = (char*)arr + 416;
+    while (p < end) {
+        fn_800A5874(p, 2);
+        p += 68;
+    }
+    fn_800A4184(*(void**)((char*)*(void**)((char*)self + 72) + 17472), arr);
 }
 }
 
@@ -1316,18 +1451,41 @@ extern void x_memset__FPvii(void*, int, int);
 // The memset destination is computed after the first store so the scheduler
 // interleaves it like retail (store 0, addi, store 0x88, li, li, bl).
 void* fn_8012BD28(void* self) {
-    ((int*)self)[0] = 0;
+    volatile int* p = (volatile int*)self;
+    p[0] = 0;
     char* buf = (char*)self + 8;
-    ((int*)self)[34] = 0;
+    p[34] = 0;
     x_memset__FPvii(buf, 0, 128);
     return self;
 }
 }
 
 extern "C" {
-// 0x8012BD70 (124 bytes): Clear__14CSpawnParticleFf
-void Clear__14CSpawnParticleFf() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026FCA8;
+extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
+
+// 0x8012BD70 (124 bytes): Clear__14CSpawnParticleFf — zero the word fields
+// in retail store order, set the two floats, set two flag words to 1,
+// link the safe_ptr at +116, then zero +136/+132.
+void Clear__14CSpawnParticleFf(void* self, float a) {
+    char* s = (char*)self;
+    int zero = 0;
+    float g = *(volatile float*)&lbl_8026FCA8;
+    *(volatile int*)s = zero;
+    *(volatile int*)(s + 4) = zero;
+    *(volatile int*)(s + 8) = zero;
+    *(volatile int*)(s + 12) = zero;
+    *(volatile int*)(s + 24) = zero;
+    *(volatile int*)(s + 28) = zero;
+    *(volatile int*)(s + 96) = zero;
+    *(volatile int*)(s + 100) = zero;
+    *(volatile float*)(s + 16) = a;
+    *(volatile float*)(s + 20) = g;
+    *(volatile int*)(s + 140) = 1;
+    *(volatile int*)(s + 104) = 1;
+    link__t8safe_ptr1Z6CActorP6CActor(s + 116, 0);
+    *(volatile int*)(s + 136) = 0;
+    *(volatile int*)(s + 132) = 0;
 }
 }
 
@@ -1650,13 +1808,12 @@ extern "C" {
 int fn_8012E2C8(void* self, void* out, int index) {
     int result = 0;
     if (((int*)self)[1] == 10) {
-        unsigned char* src = (unsigned char*)*(unsigned int*)((char*)self + 0x14)
-            + (unsigned int)index * 4u;
+        unsigned int base = *(unsigned int*)((char*)self + 0x14);
         unsigned char* dst = (unsigned char*)out;
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-        dst[3] = src[3];
+        dst[0] = *(unsigned char*)(char*)((int)index * 4 + (int)base);
+        dst[1] = *(unsigned char*)(char*)((int)index * 4 + 1 + (int)base);
+        dst[2] = *(unsigned char*)(char*)((int)index * 4 + 2 + (int)base);
+        dst[3] = *(unsigned char*)(char*)((int)index * 4 + 3 + (int)base);
         result = 1;
     }
     return result;
@@ -1670,13 +1827,12 @@ extern "C" {
 int fn_8012E310(void* self, void* out, int index) {
     int result = 0;
     if (((int*)self)[1] == 10) {
-        unsigned char* src = (unsigned char*)*(unsigned int*)((char*)self + 0x14)
-            + (unsigned int)index * 4u;
+        unsigned int base = *(unsigned int*)((char*)self + 0x14);
         unsigned char* dst = (unsigned char*)out;
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-        dst[3] = src[3];
+        dst[0] = *(unsigned char*)(char*)((int)index * 4 + (int)base);
+        dst[1] = *(unsigned char*)(char*)((int)index * 4 + 1 + (int)base);
+        dst[2] = *(unsigned char*)(char*)((int)index * 4 + 2 + (int)base);
+        dst[3] = *(unsigned char*)(char*)((int)index * 4 + 3 + (int)base);
         result = 1;
     }
     return result;
@@ -1684,16 +1840,28 @@ int fn_8012E310(void* self, void* out, int index) {
 }
 
 extern "C" {
-// 0x8012E358 (92 bytes): fn_8012E358
-void fn_8012E358() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E358 (92 bytes): fn_8012E358 — for type 10 / subtype 8, memcpy
+// 8 bytes from self[0x14] + index*8 to out and return 1; else 0.
+int fn_8012E358(void* self, void* out, int index) {
+    int result = 0;
+    if (((int*)self)[1] == 10 && ((int*)self)[2] == 8) {
+        x_memcpy__FPvPCvi(out, (char*)*(int*)((char*)self + 0x14) + index * 8, 8);
+        result = 1;
+    }
+    return result;
 }
 }
 
 extern "C" {
-// 0x8012E3B4 (92 bytes): fn_8012E3B4
-void fn_8012E3B4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E3B4 (92 bytes): fn_8012E3B4 — for type 10 / subtype 12, memcpy
+// 12 bytes from self[0x14] + index*12 to out and return 1; else 0.
+int fn_8012E3B4(void* self, void* out, int index) {
+    int result = 0;
+    if (((int*)self)[1] == 10 && ((int*)self)[2] == 12) {
+        x_memcpy__FPvPCvi(out, (char*)*(int*)((char*)self + 0x14) + index * 12, 12);
+        result = 1;
+    }
+    return result;
 }
 }
 
@@ -1716,9 +1884,15 @@ int safe_compiled_text_part_get(void* self, void* out, int index) {
 }
 
 extern "C" {
-// 0x8012E46C (92 bytes): fn_8012E46C
-void fn_8012E46C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E46C (92 bytes): fn_8012E46C — for type 10 / subtype 16, memcpy
+// 16 bytes from self[0x14] + index*16 to out and return 1; else 0.
+int fn_8012E46C(void* self, void* out, int index) {
+    int result = 0;
+    if (((int*)self)[1] == 10 && ((int*)self)[2] == 16) {
+        x_memcpy__FPvPCvi(out, (char*)*(int*)((char*)self + 0x14) + index * 16, 16);
+        result = 1;
+    }
+    return result;
 }
 }
 
@@ -1753,9 +1927,23 @@ int fn_8012E640(void* self, void* out) {
 }
 
 extern "C" {
-// 0x8012E68C (88 bytes): fn_8012E68C
-void fn_8012E68C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8012E77C(void*);
+extern void* lbl_802A6608;
+
+// 0x8012E68C (88 bytes): fn_8012E68C — save the current head of the
+// lbl_802A6608 list into self+20, clear the fields, link self as the
+// new head, then call fn_8012E77C; return self.
+void* fn_8012E68C(void* self, void* a, void* b) {
+    void* old = lbl_802A6608;
+    *(volatile void**)((char*)self + 4) = a;
+    *(volatile void**)((char*)self + 8) = b;
+    *(volatile int*)self = 0;
+    *(volatile void**)((char*)self + 20) = old;
+    *(volatile int*)((char*)self + 12) = 0;
+    *(volatile int*)((char*)self + 16) = 0;
+    lbl_802A6608 = self;
+    fn_8012E77C(self);
+    return self;
 }
 }
 
@@ -1774,9 +1962,27 @@ void fn_8012E6E4(void* self, unsigned int flags) {
 }
 
 extern "C" {
-// 0x8012E724 (88 bytes): fn_8012E724
+// 0x8012E724 (88 bytes): fn_8012E724 — unlink self from the
+// lbl_802A6608 singly-linked list (next pointer at +20).
 void fn_8012E724(void* self) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    void* head = lbl_802A6608;
+    if (head == 0) {
+        return;
+    }
+    if (head == self) {
+        lbl_802A6608 = *(void**)((char*)self + 20);
+        return;
+    }
+    void* cur = head;
+    while (cur != 0) {
+        void* next = *(void**)((char*)cur + 20);
+        if (next == self) {
+            *(void**)((char*)cur + 20) = *(void**)((char*)self + 20);
+            cur = 0;
+        } else {
+            cur = next;
+        }
+    }
 }
 }
 
@@ -1795,16 +2001,48 @@ void fn_8012E77C(void* self) {
 }
 
 extern "C" {
+extern int x_stricmp__FPCcT0(const char*, const char*);
+
 // 0x8012E798 (116 bytes): FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration
-void FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// — scan 8-byte (name, ...) entries until a null name, returning the
+// first entry whose name matches case-insensitively.
+void* FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration(const char* name, void** array) {
+    void* result = 0;
+    if (name != 0 && array != 0) {
+        void** entry = array;
+        while (*(const char**)entry != 0) {
+            if (x_stricmp__FPCcT0(name, (const char*)entry[0]) == 0) {
+                result = entry;
+            }
+            entry += 2;
+            if (result != 0) {
+                return result;
+            }
+        }
+    }
+    return result;
 }
 }
 
 extern "C" {
 // 0x8012E80C (112 bytes): FindProperty__15CTextFileParserCFPC9CProperty
-void FindProperty__15CTextFileParserCFPC9CProperty() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// — same scan as FindEnumeration but over 16-byte entries, first arg is
+// the entry array, second is the name.
+void* FindProperty__15CTextFileParserCFPC9CProperty(void** array, const char* name) {
+    void* result = 0;
+    if (array != 0) {
+        void** entry = array;
+        while (*(const char**)entry != 0) {
+            if (x_stricmp__FPCcT0(name, (const char*)entry[0]) == 0) {
+                result = entry;
+            }
+            entry += 4;
+            if (result != 0) {
+                return result;
+            }
+        }
+    }
+    return result;
 }
 }
 
@@ -1911,16 +2149,46 @@ void FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv() {
 }
 
 extern "C" {
-// 0x8012F590 (96 bytes): fn_8012F590
-void fn_8012F590() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* __nw__19CGameClassAllocatorUi(unsigned int);
+
+// 0x8012F590 (96 bytes): fn_8012F590 — allocate a 136-byte object,
+// initialise +132/+124/+128, store it at self[0], and record a and b
+// at self+4 / self+8.
+void fn_8012F590(void* self, void* a, void* b) {
+    void* obj = __nw__19CGameClassAllocatorUi(136);
+    *(volatile int*)((char*)obj + 132) = 0;
+    *(volatile int*)((char*)obj + 124) = -1;
+    *(volatile int*)((char*)obj + 128) = 0;
+    ((int*)self)[0] = (int)obj;
+    ((int*)self)[1] = (int)a;
+    ((int*)self)[2] = (int)b;
 }
 }
 
 extern "C" {
-// 0x8012F5F0 (128 bytes): fn_8012F5F0
-void fn_8012F5F0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __dt__Q220CNamedItemSearchTree5CNodeFv(void*, int);
+extern void __dl__19CGameClassAllocatorPv(void*);
+
+// 0x8012F5F0 (128 bytes): fn_8012F5F0 — tear down the children at
+// node+128 / node+132 (if present), free the node, zero self[0], and
+// delete self when flag & 1.
+void fn_8012F5F0(void* self, unsigned int flag) {
+    void* node = *(void**)self;
+    if (node != 0) {
+        void* child = *(void**)((char*)node + 128);
+        if (child != 0) {
+            __dt__Q220CNamedItemSearchTree5CNodeFv(child, 3);
+        }
+        child = *(void**)((char*)node + 132);
+        if (child != 0) {
+            __dt__Q220CNamedItemSearchTree5CNodeFv(child, 3);
+        }
+        __dl__19CGameClassAllocatorPv(node);
+    }
+    *(int*)self = 0;
+    if (flag & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -1981,9 +2249,26 @@ void fn_8012F884(void*, int, int, float, float, float, float, float, int) {
 }
 
 extern "C" {
-// 0x8012FF64 (116 bytes): fn_8012FF64
-void fn_8012FF64() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern char lbl_802B16E8[];
+extern void fn_801300AC(void*);
+extern void fn_8024B4D8(void*, void*, void*);
+extern void fn_8024B450(void*, void*, void*);
+
+// 0x8012FF64 (116 bytes): fn_8012FF64 — install lbl_802B16E8 at +76,
+// run fn_8024B4D8 on the second scratch buffer, drain a count of 1,
+// reset via fn_801300AC, then call fn_8024B450 with the first buffer.
+void fn_8012FF64(void* self, void* arg, void* third) {
+    *(void**)((char*)self + 76) = lbl_802B16E8;
+    char b[16];
+    char a[16];
+    fn_8024B4D8(self, a, third);
+    int i = 1;
+    while (i != 0) {
+        i--;
+    }
+    fn_801300AC(self);
+    *(int*)b = i;
+    fn_8024B450(self, arg, b);
 }
 }
 
@@ -1995,9 +2280,33 @@ void fn_8012FFD8() {
 }
 
 extern "C" {
-// 0x801300AC (108 bytes): fn_801300AC
-void fn_801300AC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_802702F0;
+extern float lbl_802702F4;
+
+// 0x801300AC (108 bytes): fn_801300AC — initialise the float/int
+// fields from the two globals lbl_802702F0 / lbl_802702F4 and -1 bytes.
+void fn_801300AC(void* self) {
+    char* s = (char*)self;
+    float a = lbl_802702F0;
+    float b = lbl_802702F4;
+    *(int*)(s + 20) = 0;
+    *(int*)(s + 16) = -1;
+    *(float*)(s + 60) = b;
+    *(float*)(s + 44) = a;
+    *(float*)(s + 28) = a;
+    *(float*)(s + 24) = a;
+    *(float*)(s + 32) = b;
+    *(float*)(s + 36) = b;
+    *(int*)(s + 40) = 1;
+    *(float*)(s + 48) = a;
+    *(float*)(s + 52) = b;
+    *(float*)(s + 56) = b;
+    *(int*)(s + 64) = 1;
+    *(volatile signed char*)(s + 71) = -1;
+    *(volatile signed char*)(s + 68) = -1;
+    *(volatile signed char*)(s + 70) = -1;
+    *(volatile signed char*)(s + 69) = -1;
+    *(int*)(s + 72) = 1;
 }
 }
 
@@ -2017,15 +2326,14 @@ extern void fn_8012F884(void*, int, int, float, float, float, float, float, int)
 // f4 = self[0x20], f5 = self[0x24].
 void fn_8013011C(void* self) {
     if (*(int*)((char*)self + 0x28) != 0) {
-        fn_8012F884(self,
-                    *(int*)((char*)self + 0x14),
-                    *(int*)((char*)self + 0x10),
-                    *(float*)((char*)self + 0x18),
-                    *(float*)((char*)self + 0x1c),
-                    *(float*)((char*)self + 0x3c),
-                    *(float*)((char*)self + 0x20),
-                    *(float*)((char*)self + 0x24),
-                    0);
+        float f1 = *(float*)((char*)self + 0x18);
+        float f2 = *(float*)((char*)self + 0x1c);
+        int a1 = *(int*)((char*)self + 0x14);
+        int a2 = *(int*)((char*)self + 0x10);
+        float f3 = *(float*)((char*)self + 0x3c);
+        float f4 = *(float*)((char*)self + 0x20);
+        float f5 = *(float*)((char*)self + 0x24);
+        fn_8012F884(self, a1, a2, f1, f2, f3, f4, f5, 0);
     }
 }
 }
@@ -2063,9 +2371,21 @@ void fn_80130270(void* self, float a, float b) {
 }
 
 extern "C" {
-// 0x8013027C (120 bytes): fn_8013027C
-void fn_8013027C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8013027C (120 bytes): fn_8013027C — two indirect calls through
+// the object at self+76: fn at +44/+52 with first arg self plus the
+// halfword offsets at +40/+48, float args preserved across the first.
+void fn_8013027C(void* self, void* second, float p1, float p2, float a, float b) {
+    char buf[16];
+    void* p = buf;
+    (void)p;
+    void* vt = *(void**)((char*)self + 76);
+    typedef void (*Fn1)(void*, void*, float, float, float, float);
+    Fn1 fn1 = (Fn1)*(void**)((char*)vt + 44);
+    fn1((char*)self + *(short*)((char*)vt + 40), second, p1, p2, a, b);
+    vt = *(void**)((char*)self + 76);
+    typedef void (*Fn2)(void*, float, float);
+    Fn2 fn2 = (Fn2)*(void**)((char*)vt + 52);
+    fn2((char*)self + *(short*)((char*)vt + 48), a, b);
 }
 }
 
@@ -2116,9 +2436,20 @@ void* fn_8013046C(void* self) {
 }
 
 extern "C" {
-// 0x80130488 (92 bytes): fn_80130488
-void fn_80130488() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_801305D4(void*, int);
+
+// 0x80130488 (92 bytes): fn_80130488 — install lbl_802B1730 at +4,
+// release the link at +0 via fn_801305D4(link, 3), then delete self
+// when flag & 1.
+void fn_80130488(void* self, unsigned int flag) {
+    *(void**)((char*)self + 4) = (void*)lbl_802B1730;
+    void* link = *(void**)self;
+    if (link != 0) {
+        fn_801305D4(link, 3);
+    }
+    if (flag & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -2130,9 +2461,17 @@ void fn_801304E4(void* self) {
 }
 
 extern "C" {
-// 0x801304F0 (88 bytes): fn_801304F0
-void fn_801304F0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8013058C(void*);
+extern int fn_801306B4(void*, void*, int);
+
+// 0x801304F0 (88 bytes): fn_801304F0 — lazily allocate/construct the
+// object at self[0] (28 bytes, fn_8013058C), then fn_801306B4(obj,
+// arg, 100).
+void fn_801304F0(void* self, void* arg) {
+    if (*(void**)self == 0) {
+        *(void**)self = fn_8013058C(__nw__FUi(28));
+    }
+    fn_801306B4(*(void**)self, arg, 100);
 }
 }
 
@@ -2159,13 +2498,14 @@ extern void fn_8024B72C(void*, void*);
 // self[0], self[4] and self[8], then init the container at self+12 via
 // fn_8024B72C(self+12, &slot); returns self.
 void* fn_8013058C(void* self) {
-    int* p = (int*)self;
+    volatile int* p = (volatile int*)self;
+    char a;
+    char* pa = &a;
     p[2] = 0;
     char* container = (char*)self + 12;
     p[0] = 0;
-    char a;
     p[1] = 0;
-    fn_8024B72C(container, &a);
+    fn_8024B72C(container, pa);
     return self;
 }
 }
@@ -2195,36 +2535,82 @@ void fn_80130620(void*) {
 }
 
 extern "C" {
-// 0x801306B4 (92 bytes): fn_801306B4
-void fn_801306B4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80130710(void*);
+extern void fn_8024B764(void*, void*);
+
+// 0x801306B4 (92 bytes): fn_801306B4 — when arg is non-null, insert it
+// into the vector at self+12 via fn_8024B764, then fn_80130710 and
+// return (end - start) >> 2.
+int fn_801306B4(void* self, void* arg, int count) {
+    void* tmp = arg;
+    if (arg != 0) {
+        fn_8024B764((char*)self + 12, &tmp);
+    }
+    fn_80130710(self);
+    char* base = (char*)self + 12;
+    return (*(int*)(base + 8) - *(int*)(base + 4)) >> 2;
 }
 }
 
 extern "C" {
-// 0x80130710 (128 bytes): fn_80130710
-void fn_80130710() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int fn_80130810(void*, void*);
+
+
+// 0x80130710 (128 bytes): fn_80130710 — clear bit 1 at +8, scan the
+// word vector at +12; set bit 1 and stop at the first entry whose
+// field 0 is self or for which fn_80130810 returns non-zero.
+struct VecHdr { int dummy; int* start; int* end; };
+void fn_80130710(void* self) {
+    *(int*)((char*)self + 8) &= ~0x1FFFFFFF;
+    VecHdr* vec = (VecHdr*)((char*)self + 12);
+    int* p = vec->start;
+    while (p != vec->end) {
+        void* entry = *(void**)p;
+        if (*(void**)entry == self) {
+            *(int*)((char*)self + 8) |= 2;
+            break;
+        }
+        if (fn_80130810(entry, self) != 0) {
+            *(int*)((char*)self + 8) |= 2;
+            break;
+        }
+        p++;
+    }
 }
 }
 
 extern "C" {
-// 0x80130790 (128 bytes): fn_80130790
-void fn_80130790() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_801308C0(void*, void*);
+
+// 0x80130790 (128 bytes): fn_80130790 — walk the word vector at +12,
+// zeroing entries whose field 0 is self and calling fn_801308C0 on
+// the rest, then clear bit 1 at +8.
+void fn_80130790(void* self) {
+    int* p = (int*)*(int*)((char*)self + 16);
+    char* base = (char*)self + 12;
+    while (p != (int*)*(int*)(base + 8)) {
+        void* entry = *(void**)p;
+        if (*(void**)entry == self) {
+            *(void**)entry = 0;
+        } else {
+            fn_801308C0(entry, self);
+        }
+        p++;
+    }
+    *(int*)((char*)self + 8) &= ~2;
 }
 }
 
 extern "C" {
 // 0x80130810 (176 bytes): fn_80130810
-void fn_80130810() {
+int fn_80130810(void*, void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
 
 extern "C" {
 // 0x801308C0 (152 bytes): fn_801308C0
-void fn_801308C0() {
+void fn_801308C0(void*, void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -2258,16 +2644,38 @@ void fn_801312A4() {
 }
 
 extern "C" {
-// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv
-void __ct__17CBoxCollisionPartFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* __ct__14CCollisionPartFQ214CCollisionPart8KindType(void*, int);
+extern char lbl_802B1758[];
+extern float lbl_802703CC;
+
+// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv — base ctor with
+// kind 2, install lbl_802B1758 at +52, set the three floats at +56..64
+// from lbl_802703CC; return self.
+void* __ct__17CBoxCollisionPartFv(void* self) {
+    __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 2);
+    *(void**)((char*)self + 52) = lbl_802B1758;
+    float v = lbl_802703CC;
+    volatile float* p = (volatile float*)((char*)self + 56);
+    p[1] = v;
+    p[2] = v;
+    *(volatile float*)((char*)self + 56) = v;
+    return self;
 }
 }
 
 extern "C" {
-// 0x801313F8 (80 bytes): fn_801313F8
-void fn_801313F8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float x_sqrt__Ff(float);
+
+
+// 0x801313F8 (80 bytes): fn_801313F8 — store 2 * length of the vector
+// at +56/+60/+64 into +44.
+void fn_801313F8(void* self) {
+    float y = *(float*)((char*)self + 56);
+    char* base = (char*)self + 56;
+    float x = *(float*)(base + 4);
+    float z = *(float*)(base + 8);
+    float len = y * y + x * x + z * z;
+    *(float*)((char*)self + 44) = x_sqrt__Ff(len) * 2.0f;
 }
 }
 
@@ -2279,9 +2687,23 @@ void fn_80131448() {
 }
 
 extern "C" {
-// 0x801314F4 (120 bytes): fn_801314F4
-void fn_801314F4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_802703D0;
+extern void fn_80130958(void*, void*, void*);
+
+// 0x801314F4 (120 bytes): fn_801314F4 — build three stack buffers
+// (global-filled, doubled vector, arg field) and call fn_80130958.
+void fn_801314F4(void* self, void* arg) {
+    float a[3];
+    float b[3];
+    int c;
+    a[0] = lbl_802703D0;
+    a[1] = lbl_802703D0;
+    a[2] = lbl_802703D0;
+    b[0] = *(float*)((char*)self + 56) * 2.0f;
+    b[1] = *(float*)((char*)self + 60) * 2.0f;
+    b[2] = *(float*)((char*)self + 64) * 2.0f;
+    c = *(int*)arg;
+    fn_80130958(a, b, &c);
 }
 }
 
@@ -2363,9 +2785,21 @@ void fn_80133EB8() {
 }
 
 extern "C" {
+extern void __dt__8CPosTypeFv(void*);
+extern void Reset__8x_bitmapFv(void*);
 // 0x80134084 (120 bytes): fn_80134084
-void fn_80134084() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80134084(void* self, int flag) {
+    if ((*(unsigned short*)((char*)self + 26) & 1) != 0) {
+        __dt__8CPosTypeFv(*(void**)((char*)self + 4));
+    }
+    if ((*(unsigned short*)((char*)self + 26) & 2) != 0
+        && *(int*)((char*)self + 12) > 0) {
+        __dt__8CPosTypeFv(*(void**)self);
+    }
+    Reset__8x_bitmapFv(self);
+    if ((flag & 1) != 0) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -2443,14 +2877,26 @@ void fn_8013429C() {
     unsigned int idx = (unsigned int)lbl_8030AC34;
     unsigned int off = idx * 3u;
     unsigned char* base = (unsigned char*)lbl_8030AC38;
-    lbl_8030AC3C = (int)((base[off] << 16) | (base[off + 1] << 8) | base[off + 2]);
+    lbl_8030AC3C = (int)((*((unsigned char*)(char*)((int)off + (int)base)) << 16)
+        | (*(unsigned char*)(char*)((int)(off + 1) + (int)base) << 8)
+        | *(unsigned char*)(char*)((int)(off + 2) + (int)base));
 }
 }
 
 extern "C" {
 // 0x801342E0 (92 bytes): fn_801342E0
 void fn_801342E0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    int state = lbl_8030AC34;
+    int v;
+    if ((state & 1) != 0) {
+        unsigned int base = *(volatile int*)&lbl_8030AC38;
+        v = *(unsigned char*)(base + (state >> 1)) & 0x0F;
+    } else {
+        unsigned int base = *(volatile int*)&lbl_8030AC38;
+        v = *(unsigned char*)(base + (state >> 1)) >> 4;
+    }
+    v <<= 4;
+    lbl_8030AC3C = (v << 16) | (v << 8) | v;
 }
 }
 
@@ -2492,7 +2938,18 @@ void fn_80134390() {
 extern "C" {
 // 0x801343B4 (108 bytes): fn_801343B4
 void fn_801343B4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned int base = *(volatile int*)&lbl_8030AC44;
+    unsigned int off = 3u * (unsigned int)*(volatile int*)&lbl_8030AC40;
+    *(unsigned char*)(base + off) = (unsigned char)
+        (((*(volatile int*)&lbl_8030AC48 & 0xFF00) >> 8) << 24);
+    base = *(volatile int*)&lbl_8030AC44;
+    off = 3u * (unsigned int)*(volatile int*)&lbl_8030AC40;
+    char* dst = (char*)base + off;
+    dst[1] = (unsigned char)(*(volatile int*)&lbl_8030AC48 & 0xFF);
+    base = *(volatile int*)&lbl_8030AC44;
+    off = 3u * (unsigned int)*(volatile int*)&lbl_8030AC40;
+    dst = (char*)base + off;
+    dst[2] = *(volatile unsigned char*)((char*)&lbl_8030AC48 + 3);
 }
 }
 
@@ -2515,7 +2972,18 @@ void fn_80134420() {
 extern "C" {
 // 0x80134448 (92 bytes): fn_80134448
 void fn_80134448() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    int state = lbl_8030AC4C;
+    int* out = &lbl_8030AC54;
+    int v;
+    if ((state & 1) != 0) {
+        unsigned int base = *(volatile int*)&lbl_8030AC50;
+        v = *(unsigned char*)(base + (state >> 1)) & 0x0F;
+    } else {
+        unsigned int base = *(volatile int*)&lbl_8030AC50;
+        v = *(unsigned char*)(base + (state >> 1)) >> 4;
+    }
+    *out = v;
+    lbl_8030AC34 = lbl_8030AC54;
 }
 }
 
@@ -2554,7 +3022,22 @@ void fn_801344F8() {
 extern "C" {
 // 0x80134518 (96 bytes): fn_80134518
 void fn_80134518() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    int state = lbl_8030AC58;
+    if ((state & 1) != 0) {
+        unsigned int base = *(volatile int*)&lbl_8030AC5C;
+        unsigned char g = *(volatile unsigned char*)&lbl_8030AC63;
+        unsigned char a = *(unsigned char*)(base + (state >> 1));
+        unsigned char r = (unsigned char)(a & 0x0F);
+        r |= (unsigned char)(g & 0x0F);
+        *(unsigned char*)(base + (state >> 1)) = r;
+    } else {
+        unsigned int base = *(volatile int*)&lbl_8030AC5C;
+        unsigned char g = *(volatile unsigned char*)&lbl_8030AC63;
+        unsigned char a = *(unsigned char*)(base + (state >> 1));
+        unsigned char r = (unsigned char)(a & 0x0F);
+        r |= (unsigned char)((g & 0x0F) << 4);
+        *(unsigned char*)(base + (state >> 1)) = r;
+    }
 }
 }
 
@@ -2605,9 +3088,21 @@ void fn_801345E0() {
 }
 
 extern "C" {
+extern void x_memcpy_pointer(void*, void*, int);
 // 0x8013468C (108 bytes): fn_8013468C
-void fn_8013468C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_8013468C(void* self, void* arg) {
+    if (self != arg) {
+        x_memcpy_pointer(self, arg, 32);
+    }
+    char* next = (char*)arg;
+    next += 32;
+    if (*(int*)((char*)self + 12) > 0) {
+        *(void**)self = next + *(int*)((char*)self + 8);
+    }
+    *(int*)((char*)self + 4) = (int)next;
+    unsigned int v = *(unsigned short*)((char*)self + 26);
+    v = (v >> 29) << 29;
+    *(unsigned short*)((char*)self + 26) = (unsigned short)v;
 }
 }
 
@@ -2767,7 +3262,7 @@ void fn_8013624C(int, int) {
 
 extern "C" {
 // 0x80136288 (100 bytes): x_sqrt__Ff
-void x_sqrt__Ff() {
+float x_sqrt__Ff(float) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -3073,8 +3568,12 @@ extern void* _GlobalHead;
 // (the tail's size field) at out2.
 void fn_8013877C(void** out1, void** out2) {
     void* node = _GlobalHead;
-    while (((void**)node)[2] != 0) {
-        node = ((void**)node)[2];
+    while (node != 0) {
+        void* next = *(void**)((char*)node + 8);
+        if (next == 0) {
+            break;
+        }
+        node = next;
     }
     *out1 = _GlobalHead;
     *out2 = (char*)node + ((int*)node)[5];
@@ -3089,16 +3588,45 @@ void* fn_801387C0(void) {
 }
 
 extern "C" {
-// 0x801387C8 (100 bytes): fn_801387C8
-void fn_801387C8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801387C8 (100 bytes): fn_801387C8 — walk the _GlobalHead list for a node
+// whose short at +28 is 0; on success store node+32, node[5], and -1.
+int fn_801387C8(int* out1, int* out2, int* out3) {
+    void* node = _GlobalHead;
+    while (node != 0) {
+        if (*(unsigned short*)((char*)node + 28) == 0) {
+            *out1 = (int)((char*)node + 32);
+            *out2 = ((int*)node)[5];
+            *out3 = -1;
+            return 1;
+        }
+        node = ((void**)node)[2];
+    }
+    *out1 = 0;
+    *out2 = 0;
+    *out3 = 0;
+    return 0;
 }
 }
 
 extern "C" {
-// 0x8013882C (92 bytes): fn_8013882C
-void fn_8013882C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8013882C (92 bytes): fn_8013882C — walk the list whose head is at
+// self-24 for a node whose short at +28 is 0; on success store node+32,
+// node[5], and -1.
+int fn_8013882C(void* self, int* out1, int* out2, int* out3) {
+    void* node = *(void**)((char*)self - 24);
+    while (node != 0) {
+        if (*(unsigned short*)((char*)node + 28) == 0) {
+            *out1 = (int)((char*)node + 32);
+            *out2 = ((int*)node)[5];
+            *out3 = -1;
+            return 1;
+        }
+        node = ((void**)node)[2];
+    }
+    *out1 = 0;
+    *out2 = 0;
+    *out3 = 0;
+    return 0;
 }
 }
 
