@@ -523,8 +523,8 @@ extern "C" {
 // 0x801262E0 (100 bytes): fn_801262E0 — set float at self+20, preserving +24/+28.
 void fn_801262E0(void* self, float a) {
     char* s = (char*)self;
-    float keep24 = *(float*)(s + 24);
-    float keep28 = *(float*)(s + 28);
+    float keep24 = *(volatile float*)(s + 24);
+    float keep28 = *(volatile float*)(s + 28);
     char* base = s + 20;
     *(volatile float*)base = a;
     *(volatile float*)(base + 4) = keep24;
