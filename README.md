@@ -189,3 +189,11 @@ Released under [CC0 1.0](LICENSE). This repository contains only decompiled sour
 and tooling written for this project; no proprietary game discs, code or assets are
 included. *Vexx* is a trademark of its respective owner; this project is not affiliated
 with or endorsed by it.
+
+By contributing to this repository, you agree that your contributions are released under
+the same CC0 1.0 dedication.
+
+Third-party code bundled here keeps its own license: [`tools/decomp-permuter/`](tools/decomp-permuter/LICENSE)
+is MIT-licensed (© Simon Lindholm and contributors). The build tools downloaded into `build/`
+(SN ProDG, wibo, decomp-toolkit, objdiff, binutils) are not part of this repository and are
+covered by their own licenses.
