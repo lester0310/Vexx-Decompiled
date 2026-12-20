@@ -1227,5 +1227,19 @@
     "total": 1111,
     "class": "rodata-tu-alignment",
     "notes": "NonMatching; exact size, 970/1111 insns equal (2026-12-18). Retail pads 4 bytes before the doubles at 0x8027C230 because the original TU started at player_carry_align's floats (0x8027C200); a standalone object 8-aligns them. Needs player_carry_align + player_interact_push + player_interact_switch merged into one TU. See units/player_interact_switch/index.md."
+  },
+  {
+    "unit": "fn_80126488",
+    "matched": 140,
+    "total": 136,
+    "class": "store-scheduling",
+    "notes": "fog_debug_fonts_spatial_trees_suite near-miss (best 140/136, 2026-12-19). ProDG defers the self[0x44] extern-address store past the float stores and splits the zero constant into two registers (r11 + r0) where retail keeps one (r0). Reverted to stub; see units/fog_debug_fonts_spatial_trees_suite/index.md."
+  },
+  {
+    "unit": "fn_8012DE34",
+    "matched": 176,
+    "total": 248,
+    "class": "register-matrix",
+    "notes": "fog_debug_fonts_spatial_trees_suite near-miss (best 176/248, 2026-12-19). Per-tag stack staging offsets (r1+8 / 10-11 / 12 / 14-15 / 16-19) do not follow a single-array pattern. Reverted to stub; see units/fog_debug_fonts_spatial_trees_suite/index.md."
   }
 ]
