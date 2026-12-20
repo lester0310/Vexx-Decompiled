@@ -123,45 +123,181 @@ void fn_80030B4C() {
 }
 
 extern "C" {
+struct SchedulerContext {
+    unsigned gpr[32], cr, lr, ctr, xer;
+    double fpr[32];
+    unsigned fpscrPad, fpscr, srr0, srr1;
+    unsigned short mode, state;
+    unsigned gqr[8], pairedPad;
+    double paired[32];
+};
+
+struct SystemAlarm;
+typedef void (*AlarmHandler)(SystemAlarm*, SchedulerContext*);
+struct SystemAlarm {
+    AlarmHandler handler;
+    unsigned tag;
+    long long fire;
+    SystemAlarm* previous;
+    SystemAlarm* next;
+    long long period;
+    long long start;
+};
+int fn_80032A14();
+int fn_80032A3C(int);
+long long fn_8003552C();
+
+struct AlarmQueue {
+    SystemAlarm* head;
+    SystemAlarm* tail;
+};
+extern AlarmQueue lbl_803204F0 __attribute__((section(".sbss")));
+typedef void (*ExternalExceptionHandler)(unsigned char, SchedulerContext*);
+ExternalExceptionHandler fn_800309F0(unsigned char, ExternalExceptionHandler);
+ExternalExceptionHandler fn_80030A0C(unsigned char);
+void fn_800311BC(unsigned char, SchedulerContext*);
+
 // 0x80030B60 (76 bytes): fn_80030B60
 void fn_80030B60() {
+    if (fn_80030A0C(8) != fn_800311BC) {
+        lbl_803204F0.tail = 0;
+        lbl_803204F0.head = 0;
+        fn_800309F0(8, fn_800311BC);
+    }
 }
 }
 
 extern "C" {
 // 0x80030BAC (12 bytes): fn_80030BAC
-void fn_80030BAC(int* p) {
-    *p = 0;
+void fn_80030BAC(SystemAlarm* alarm) {
+    alarm->handler = 0;
 }
 }
 
 extern "C" {
 // 0x80030BB8 (592 bytes): fn_80030BB8
-void fn_80030BB8() {
+void fn_8001A290(unsigned);
+
+inline void programAlarm(SystemAlarm* alarm) {
+    long long remaining = alarm->fire - fn_8003552C();
+    if (remaining < 0)
+        fn_8001A290(0);
+    else if (remaining < 0x80000000LL)
+        fn_8001A290((unsigned)remaining);
+    else
+        fn_8001A290(0x7fffffff);
+}
+
+void fn_80030BB8(SystemAlarm* alarm, long long fire, AlarmHandler handler) {
+    if (alarm->period > 0) {
+        long long now = fn_8003552C();
+        fire = alarm->start;
+        if (fire < now)
+            fire += alarm->period * ((now - fire) / alarm->period + 1);
+    }
+    alarm->handler = handler;
+    alarm->fire = fire;
+    SystemAlarm* next = lbl_803204F0.head;
+    while (next && next->fire <= fire)
+        next = next->next;
+    SystemAlarm* previous = next ? next->previous : lbl_803204F0.tail;
+    alarm->previous = previous;
+    alarm->next = next;
+    if (next)
+        next->previous = alarm;
+    else
+        lbl_803204F0.tail = alarm;
+    if (previous)
+        previous->next = alarm;
+    else {
+        lbl_803204F0.head = alarm;
+        programAlarm(alarm);
+    }
 }
 }
 
 extern "C" {
 // 0x80030E08 (104 bytes): fn_80030E08
-void fn_80030E08() {
+void fn_80030E08(SystemAlarm* alarm, long long delay, AlarmHandler handler) {
+    int enabled = fn_80032A14();
+    alarm->period = 0;
+    fn_80030BB8(alarm, fn_8003552C() + delay, handler);
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x80030E70 (284 bytes): fn_80030E70
-void fn_80030E70() {
+void fn_80030E70(SystemAlarm* alarm) {
+    int enabled = fn_80032A14();
+    if (alarm->handler) {
+        SystemAlarm* next = alarm->next;
+        if (next)
+            next->previous = alarm->previous;
+        else
+            lbl_803204F0.tail = alarm->previous;
+        if (alarm->previous)
+            alarm->previous->next = next;
+        else {
+            lbl_803204F0.head = next;
+            if (next)
+                programAlarm(next);
+        }
+        alarm->handler = 0;
+    }
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
+void fn_8003217C(SchedulerContext*);
+void fn_8003225C(SchedulerContext*);
+void fn_80032094(SchedulerContext*);
+int fn_80034854();
+int fn_80034894();
+void fn_80034D38();
+
 // 0x80030F8C (560 bytes): fn_80030F8C
-void fn_80030F8C() {
+void fn_80030F8C(unsigned char, SchedulerContext* interrupted) {
+    long long now = fn_8003552C();
+    SystemAlarm* alarm = lbl_803204F0.head;
+    if (!alarm) {
+        fn_8003217C(interrupted);
+        return;
+    }
+    if (now < alarm->fire) {
+        programAlarm(alarm);
+        fn_8003217C(interrupted);
+        return;
+    }
+    lbl_803204F0.head = alarm->next;
+    if (alarm->next)
+        alarm->next->previous = 0;
+    else
+        lbl_803204F0.tail = 0;
+    AlarmHandler handler = alarm->handler;
+    alarm->handler = 0;
+    if (alarm->period > 0)
+        fn_80030BB8(alarm, 0, handler);
+    if (lbl_803204F0.head)
+        programAlarm(lbl_803204F0.head);
+
+    fn_80034854();
+    SchedulerContext temporary;
+    fn_8003225C(&temporary);
+    fn_80032094(&temporary);
+    handler(alarm, interrupted);
+    fn_8003225C(&temporary);
+    fn_80032094(interrupted);
+    fn_80034894();
+    fn_80034D38();
+    fn_8003217C(interrupted);
 }
 }
 
 extern "C" {
 // 0x800311BC (80 bytes): fn_800311BC
-void fn_800311BC() {
+void fn_800311BC(unsigned char, SchedulerContext*) {
 }
 }
 
@@ -481,15 +617,6 @@ void fn_8003208C() {
 }
 
 extern "C" {
-struct SchedulerContext {
-    unsigned gpr[32], cr, lr, ctr, xer;
-    double fpr[32];
-    unsigned fpscrPad, fpscr, srr0, srr1;
-    unsigned short mode, state;
-    unsigned gqr[8], pairedPad;
-    double paired[32];
-};
-
 struct SchedulerThread;
 struct SchedulerQueue {
     SchedulerThread* head;
@@ -580,7 +707,12 @@ void fn_800325AC() {
 
 extern "C" {
 // 0x800325F4 (128 bytes): fn_800325F4
-void fn_800325F4() {
+int fn_8003C078(const char*, void*);
+void fn_800325F4(const char* format, ...) {
+    PlatformVaList args;
+    platform_va_start(args, format);
+    fn_8003C078(format, args);
+    platform_va_end(args);
 }
 }
 
@@ -673,8 +805,6 @@ static volatile unsigned short* const dspInterface = (volatile unsigned short*)0
 static volatile unsigned* const externalInterface = (volatile unsigned*)0xcc006800;
 static volatile unsigned* const audioInterface = (volatile unsigned*)0xcc006c00;
 
-typedef void (*ExternalExceptionHandler)(unsigned char, SchedulerContext*);
-ExternalExceptionHandler fn_800309F0(unsigned char, ExternalExceptionHandler);
 void fn_80033230(unsigned char, SchedulerContext*);
 void* fn_8003C3E8(void*, int, unsigned);
 unsigned fn_80032DDC(unsigned);
@@ -2045,79 +2175,6 @@ void fn_800356E0(unsigned, int) {
 }
 
 extern "C" {
-// 0x800358A0 (420 bytes): fn_800358A0
-void fn_800358A0() {
-}
-}
-
-extern "C" {
-// 0x80035A44 (196 bytes): fn_80035A44
-void fn_80035A44() {
-}
-}
-
-extern "C" {
-// 0x80035B08 (192 bytes): fn_80035B08
-void fn_80035B08() {
-}
-}
-
-extern "C" {
-// 0x80035BC8 (216 bytes): fn_80035BC8
-void fn_80035BC8() {
-}
-}
-
-extern "C" {
-// 0x80035CA0 (812 bytes): fn_80035CA0
-void fn_80035CA0() {
-}
-}
-
-extern "C" {
-// 0x80035FCC (308 bytes): fn_80035FCC
-void fn_80035FCC() {
-}
-}
-
-extern "C" {
-// 0x80036100 (256 bytes): fn_80036100
-void fn_80036100() {
-}
-}
-
-extern "C" {
-// 0x80036200 (260 bytes): fn_80036200
-void fn_80036200() {
-}
-}
-
-extern "C" {
-// 0x80036304 (528 bytes): fn_80036304
-void fn_80036304() {
-}
-}
-
-extern "C" {
-// 0x80036514 (940 bytes): fn_80036514
-void fn_80036514() {
-}
-}
-
-extern "C" {
-// 0x800368C0 (184 bytes): fn_800368C0
-void fn_800368C0() {
-}
-}
-
-extern "C" {
-// 0x80036978 (164 bytes): fn_80036978
-void fn_80036978() {
-}
-}
-
-extern "C" {
-// 0x80036A1C (96 bytes): fn_80036A1C
 struct ControllerStatus {
     unsigned short buttons;
     signed char x, y, subX, subY;
@@ -2129,12 +2186,355 @@ extern unsigned lbl_803205A8 __attribute__((section(".sbss")));
 extern unsigned lbl_8031FFB0 __attribute__((section(".sdata")));
 extern unsigned lbl_8031FFB4 __attribute__((section(".sdata")));
 extern ControllerDecoder lbl_8031FFB8 __attribute__((section(".sdata")));
-extern ControllerStatus lbl_803034D0[];
+struct ControllerOrigins {
+    ControllerStatus status[4];
+    unsigned probe[4];
+};
+extern ControllerOrigins lbl_803034D0;
 
 void fn_80036A7C(int, ControllerStatus*, const unsigned*);
 void fn_80036BF0(int, ControllerStatus*, const unsigned*);
 void fn_80036D64(int, ControllerStatus*, const unsigned*);
 
+typedef void (*SerialCallback)(int, unsigned, SchedulerContext*);
+typedef void (*TypeCallback)(int, unsigned);
+
+extern int lbl_8031FFA8 __attribute__((section(".sdata")));
+extern unsigned lbl_8031FFAC __attribute__((section(".sdata")));
+extern unsigned char lbl_8031FFBC[] __attribute__((section(".sdata")));
+extern unsigned char lbl_8031FFC0[] __attribute__((section(".sdata")));
+extern unsigned lbl_803034C0[4];
+extern ResetCallback lbl_802A42A8;
+extern unsigned lbl_80320580 __attribute__((section(".sbss")));
+extern unsigned lbl_80320584 __attribute__((section(".sbss")));
+extern unsigned lbl_80320588 __attribute__((section(".sbss")));
+extern unsigned lbl_8032058C __attribute__((section(".sbss")));
+extern unsigned lbl_80320590 __attribute__((section(".sbss")));
+extern unsigned lbl_80320594 __attribute__((section(".sbss")));
+extern unsigned lbl_80320598 __attribute__((section(".sbss")));
+extern unsigned lbl_803205B8 __attribute__((section(".sbss")));
+
+void fn_80035CA0(int, unsigned);
+void fn_80036A1C(unsigned);
+int fn_800374B4(int);
+unsigned fn_80038038(int);
+void fn_800380B4(int, unsigned);
+void fn_800380C8();
+unsigned fn_80038144(unsigned);
+unsigned fn_800381E0(unsigned);
+int fn_80038320(int, unsigned*);
+int fn_80038470(int, void*, unsigned, void*, unsigned, SerialCallback, long long);
+unsigned fn_80038874(int);
+unsigned fn_80038A38(int, TypeCallback);
+void fn_80038C58();
+
+inline unsigned controllerBit(int channel) {
+    return 0x80000000u >> channel;
+}
+
+// 0x800358A0 (420 bytes): fn_800358A0
+void fn_800358A0(int channel) {
+    ControllerStatus& origin = lbl_803034D0.status[channel];
+    switch (lbl_8031FFB0 & 0x700) {
+    case 0:
+    case 0x500:
+    case 0x600:
+    case 0x700:
+        origin.left &= 0xf0;
+        origin.right &= 0xf0;
+        origin.analogA &= 0xf0;
+        origin.analogB &= 0xf0;
+        break;
+    case 0x100:
+        origin.subX &= 0xf0;
+        origin.subY &= 0xf0;
+        origin.analogA &= 0xf0;
+        origin.analogB &= 0xf0;
+        break;
+    case 0x200:
+        origin.subX &= 0xf0;
+        origin.subY &= 0xf0;
+        origin.left &= 0xf0;
+        origin.right &= 0xf0;
+        break;
+    }
+    origin.x -= 128;
+    origin.y -= 128;
+    origin.subX -= 128;
+    origin.subY -= 128;
+    if ((lbl_8031FFAC & controllerBit(channel)) && origin.x > 64 &&
+        (fn_80038874(channel) & 0xffff0000u) == 0x09000000)
+        origin.x = 0;
+}
+}
+
+extern "C" {
+inline void enableController(int channel) {
+    unsigned response[2];
+    lbl_80320584 |= controllerBit(channel);
+    fn_80038320(channel, response);
+    fn_800380B4(channel, 0x400000 | lbl_8031FFB0);
+    fn_80038144(lbl_80320584);
+}
+
+inline void disableController(int channel) {
+    unsigned bit = controllerBit(channel);
+    int enabled = fn_80032A14();
+    fn_800381E0(bit);
+    lbl_80320584 &= ~bit;
+    lbl_80320590 &= ~bit;
+    lbl_80320594 &= ~bit;
+    lbl_80320598 &= ~bit;
+    fn_800345E0(channel, 0);
+    fn_80032A3C(enabled);
+}
+
+inline void nextController() {
+    int channel = firstReadyPriority(lbl_80320588);
+    lbl_8031FFA8 = channel;
+    if (channel != 32) {
+        lbl_80320588 &= ~controllerBit(channel);
+        fn_8003C3E8(&lbl_803034D0.status[channel], 0, sizeof(ControllerStatus));
+        fn_80038A38(channel, fn_80035CA0);
+    }
+}
+
+// 0x80035A44 (196 bytes): fn_80035A44
+void fn_80035A44(int, unsigned error, SchedulerContext*) {
+    if (!(error & 15)) {
+        fn_800358A0(lbl_8031FFA8);
+        enableController(lbl_8031FFA8);
+    }
+    nextController();
+}
+}
+
+extern "C" {
+// 0x80035B08 (192 bytes): fn_80035B08
+void fn_80035B08(int channel, unsigned error, SchedulerContext*) {
+    if (lbl_80320584 & controllerBit(channel)) {
+        if (!(error & 15))
+            fn_800358A0(channel);
+        if (error & 8)
+            disableController(channel);
+    }
+}
+}
+
+extern "C" {
+// 0x80035BC8 (216 bytes): fn_80035BC8
+void fn_80035BC8(int, unsigned error, SchedulerContext*) {
+    if (!(error & 15)) {
+        enableController(lbl_8031FFA8);
+        lbl_80320590 |= controllerBit(lbl_8031FFA8);
+    }
+    nextController();
+}
+}
+
+extern "C" {
+// 0x80035CA0 (812 bytes): fn_80035CA0
+void fn_80035CA0(int, unsigned type) {
+    int channel = lbl_8031FFA8;
+    unsigned bit = controllerBit(channel);
+    unsigned calibrate = lbl_8032058C & bit;
+    lbl_8032058C &= ~bit;
+    if (type & 15) {
+        nextController();
+        return;
+    }
+    type &= ~255u;
+    lbl_803034C0[channel] = type;
+    if ((type & 0x18000000) != 0x08000000 || !(type & 0x01000000)) {
+        nextController();
+        return;
+    }
+    if (lbl_8031FFB4 < 2) {
+        enableController(channel);
+        nextController();
+        return;
+    }
+
+    ControllerStatus* origin = &lbl_803034D0.status[channel];
+    int started = 1;
+    if (!(type & 0x80000000u) || (type & 0x04000000)) {
+        if (calibrate)
+            started = fn_80038470(channel, lbl_8031FFC0, 3, origin, 10, fn_80035A44, 0);
+        else
+            started = fn_80038470(channel, lbl_8031FFBC, 1, origin, 10, fn_80035A44, 0);
+    } else if ((type & 0x001c0000) == 0x00100000) {
+        if (type & 0x40000000)
+            started = fn_80038470(channel, lbl_8031FFBC, 1, origin, 10, fn_80035A44, 0);
+        else
+            started = fn_80038470(channel, &lbl_803034D0.probe[channel], 3, origin, 8, fn_80035BC8, 0);
+    }
+    if (!started) {
+        lbl_80320598 |= bit;
+        nextController();
+    }
+}
+}
+
+extern "C" {
+// 0x80035FCC (308 bytes): fn_80035FCC
+void fn_80035FCC(int channel, unsigned type) {
+    unsigned bit = controllerBit(channel);
+    if (!(lbl_80320584 & bit))
+        return;
+    lbl_80320590 &= ~bit;
+    lbl_80320594 &= ~bit;
+    if ((type & 0xc41c000fu) == 0xc0100000u)
+        fn_80038470(channel, lbl_8031FFBC, 1, &lbl_803034D0.status[channel], 10, fn_80035B08, 0);
+    else
+        disableController(channel);
+}
+}
+
+extern "C" {
+inline int resetControllers(unsigned mask, int explicitRequest) {
+    int enabled = fn_80032A14();
+    mask |= lbl_80320598;
+    mask &= ~(lbl_80320590 | lbl_80320594);
+    lbl_80320598 = 0;
+    lbl_80320588 |= mask;
+    unsigned active = lbl_80320584 & lbl_80320588;
+    lbl_80320584 &= ~mask;
+    if (explicitRequest ? !(*(unsigned char*)0x800030e3 & 0x40) : lbl_8031FFB4 == 4)
+        lbl_8032058C |= mask;
+    fn_800381E0(active);
+    if (lbl_8031FFA8 == 32)
+        nextController();
+    fn_80032A3C(enabled);
+    return 1;
+}
+
+// 0x80036100 (256 bytes): fn_80036100
+int fn_80036100(unsigned mask) {
+    return resetControllers(mask, 0);
+}
+}
+
+extern "C" {
+// 0x80036200 (260 bytes): fn_80036200
+int fn_80036200(unsigned mask) {
+    return resetControllers(mask, 1);
+}
+}
+
+extern "C" {
+// 0x80036304 (528 bytes): fn_80036304
+int fn_80036304() {
+    if (lbl_80320580)
+        return 1;
+    if (lbl_803205A8)
+        fn_80036A1C(lbl_803205A8);
+    lbl_80320580 = 1;
+    unsigned short* id = (unsigned short*)0x800030e0;
+    if (lbl_803205B8) {
+        unsigned long long ticks = x_GetTimerTicks__Fv();
+        unsigned sum = (ticks & 0xffff) + ((ticks >> 16) & 0xffff) +
+                       ((ticks >> 32) & 0xffff) + (ticks >> 48);
+        lbl_8032058C = 0xf0000000u;
+        *id = sum & 0x3fff;
+    }
+    for (int channel = 0; channel < 4; ++channel)
+        lbl_803034D0.probe[channel] = 0x4d000000 | (channel << 22) | ((*id & 0x3fff) << 8);
+    fn_80038C58();
+    fn_80033578(&lbl_802A42A8);
+    return fn_80036100(0xf0000000u);
+}
+}
+
+extern "C" {
+// 0x80036514 (940 bytes): fn_80036514
+inline void clearController(ControllerStatus* status, int error) {
+    status->error = error;
+    fn_8003C3E8(status, 0, 10);
+}
+
+unsigned fn_80036514(ControllerStatus* status) {
+    unsigned motors = 0;
+    int enabled = fn_80032A14();
+    for (int channel = 0; channel < 4; ++channel, ++status) {
+        unsigned bit = controllerBit(channel);
+        unsigned response[2];
+        if (lbl_80320598 & bit) {
+            fn_80036100(0);
+            clearController(status, -2);
+        } else if ((lbl_80320588 & bit) || channel == lbl_8031FFA8) {
+            clearController(status, -2);
+        } else if (!(lbl_80320584 & bit)) {
+            clearController(status, -1);
+        } else if (fn_800374B4(channel)) {
+            clearController(status, -3);
+        } else if (fn_80038038(channel) & 8) {
+            fn_80038320(channel, response);
+            if (lbl_80320590 & bit) {
+                clearController(status, 0);
+                if (!(lbl_80320594 & bit)) {
+                    lbl_80320594 |= bit;
+                    fn_80038A38(channel, fn_80035FCC);
+                }
+            } else {
+                disableController(channel);
+                clearController(status, -1);
+            }
+        } else {
+            if (!(fn_80038874(channel) & 0x20000000))
+                motors |= bit;
+            if (!fn_80038320(channel, response) || (response[0] & 0x80000000u)) {
+                clearController(status, -3);
+                continue;
+            }
+            lbl_8031FFB8(channel, status, response);
+            if (status->buttons & 0x2000) {
+                clearController(status, -3);
+                fn_80038470(channel, lbl_8031FFBC, 1, &lbl_803034D0.status[channel], 10, fn_80035B08, 0);
+            } else {
+                status->error = 0;
+                status->buttons &= ~0x80;
+            }
+        }
+    }
+    fn_80032A3C(enabled);
+    return motors;
+}
+}
+
+extern "C" {
+inline int setMotorCommand(int channel, unsigned command) {
+    if (!(lbl_80320584 & controllerBit(channel)) || (fn_80038874(channel) & 0x20000000))
+        return 0;
+    if (lbl_8031FFB4 < 2 && command == 2)
+        command = 0;
+    fn_800380B4(channel, 0x400000 | lbl_8031FFB0 | (command & 3));
+    return 1;
+}
+
+// 0x800368C0 (184 bytes): fn_800368C0
+void fn_800368C0(const unsigned* commands) {
+    int enabled = fn_80032A14();
+    int changed = 0;
+    for (int channel = 0; channel < 4; ++channel)
+        changed |= setMotorCommand(channel, commands[channel]);
+    if (changed)
+        fn_800380C8();
+    fn_80032A3C(enabled);
+}
+}
+
+extern "C" {
+// 0x80036978 (164 bytes): fn_80036978
+void fn_80036978(int channel, unsigned command) {
+    int enabled = fn_80032A14();
+    if (setMotorCommand(channel, command))
+        fn_800380C8();
+    fn_80032A3C(enabled);
+}
+}
+
+extern "C" {
+// 0x80036A1C (96 bytes): fn_80036A1C
 void fn_80036A1C(unsigned spec) {
     lbl_803205A8 = 0;
     switch (spec) {
@@ -2278,7 +2678,7 @@ void fn_80036D64(int channel, ControllerStatus* status, const unsigned* packet) 
         break;
     }
     centerControllerSticks(status);
-    const ControllerStatus& origin = lbl_803034D0[channel];
+    const ControllerStatus& origin = lbl_803034D0.status[channel];
     status->x = calibratedAxis(status->x, origin.x);
     status->y = calibratedAxis(status->y, origin.y);
     status->subX = calibratedAxis(status->subX, origin.subX);
@@ -2290,25 +2690,69 @@ void fn_80036D64(int channel, ControllerStatus* status, const unsigned* packet) 
 
 extern "C" {
 // 0x8003715C (116 bytes): fn_8003715C
-void fn_8003715C() {
+void fn_8003715C(unsigned mode) {
+    int enabled = fn_80032A14();
+    unsigned channels = lbl_80320584;
+    lbl_8031FFB0 = mode << 8;
+    lbl_80320584 &= ~channels;
+    lbl_80320590 &= ~channels;
+    lbl_80320594 &= ~channels;
+    fn_800381E0(channels);
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
+typedef void (*SamplingCallback)();
+extern SamplingCallback lbl_803205A0 __attribute__((section(".sbss")));
+extern int lbl_803205A4 __attribute__((section(".sbss")));
+SamplingCallback fn_800373C4(SamplingCallback);
+int fn_80037494();
+int fn_80037BC8(SystemInterruptHandler);
+int fn_80037C94(SystemInterruptHandler);
+
 // 0x800371D0 (404 bytes): fn_800371D0
-void fn_800371D0() {
+int fn_800371D0(int final) {
+    if (lbl_803205A0)
+        fn_800373C4(0);
+    if (final) {
+        lbl_803205A4 = 0;
+        return 1;
+    }
+    int ready = !lbl_80320588 && lbl_8031FFA8 == 32 && !fn_80037494();
+    if (!lbl_803205A4 && ready) {
+        fn_80036200(0xf0000000u);
+        lbl_803205A4 = 1;
+        return 0;
+    }
+    return ready;
 }
 }
 
 extern "C" {
 // 0x80037364 (96 bytes): fn_80037364
-void fn_80037364() {
+void fn_80037364(short, SchedulerContext* interrupted) {
+    SchedulerContext temporary;
+    if (lbl_803205A0) {
+        fn_8003225C(&temporary);
+        fn_80032094(&temporary);
+        lbl_803205A0();
+        fn_8003225C(&temporary);
+        fn_80032094(interrupted);
+    }
 }
 }
 
 extern "C" {
 // 0x800373C4 (84 bytes): fn_800373C4
-void fn_800373C4() {
+SamplingCallback fn_800373C4(SamplingCallback callback) {
+    SamplingCallback previous = lbl_803205A0;
+    lbl_803205A0 = callback;
+    if (callback)
+        fn_80037BC8(fn_80037364);
+    else
+        fn_80037C94(fn_80037364);
+    return previous;
 }
 }
 
@@ -2359,55 +2803,6 @@ int fn_800374B4(int channel) {
 }
 
 extern "C" {
-// 0x800374F0 (764 bytes): fn_800374F0
-void fn_800374F0() {
-}
-}
-
-extern "C" {
-// 0x800377EC (836 bytes): fn_800377EC
-void fn_800377EC() {
-}
-}
-
-extern "C" {
-// 0x80037B30 (152 bytes): fn_80037B30
-void fn_80037B30() {
-}
-}
-
-extern "C" {
-// 0x80037BC8 (204 bytes): fn_80037BC8
-void fn_80037BC8() {
-}
-}
-
-extern "C" {
-// 0x80037C94 (244 bytes): fn_80037C94
-void fn_80037C94() {
-}
-}
-
-extern "C" {
-// 0x80037D88 (164 bytes): fn_80037D88
-void fn_80037D88() {
-}
-}
-
-extern "C" {
-// 0x80037E2C (524 bytes): fn_80037E2C
-void fn_80037E2C() {
-}
-}
-
-extern "C" {
-// 0x80038038 (124 bytes): fn_80038038
-void fn_80038038() {
-}
-}
-
-extern "C" {
-// 0x800380B4 (20 bytes): fn_800380B4
 struct SerialRegisters {
     struct Channel {
         unsigned command, responseHigh, responseLow;
@@ -2416,6 +2811,245 @@ struct SerialRegisters {
 };
 static volatile SerialRegisters* const serialRegisters = (volatile SerialRegisters*)0xcc006400;
 
+extern unsigned lbl_802A42CC[4];
+extern SystemAlarm lbl_80303590[4];
+extern long long lbl_80303630[4];
+extern long long lbl_80303650[4];
+extern TypeCallback lbl_80303670[4][4];
+struct SerialResponseCache {
+    SystemInterruptHandler pollingHandlers[4];
+    int valid[4];
+    unsigned data[4][2];
+    unsigned scanline[4];
+    unsigned pairing[4];
+};
+extern SerialResponseCache lbl_803036B0;
+
+static volatile unsigned* const serialBuffer = (volatile unsigned*)0xcc006480;
+
+extern unsigned lbl_803205B0 __attribute__((section(".sbss")));
+unsigned fn_8003A524();
+unsigned fn_8003A5BC();
+void fn_80038B74(unsigned);
+int fn_8003824C(int);
+void fn_800385DC(int, unsigned, SchedulerContext*);
+int fn_80037E2C(int, void*, unsigned, void*, unsigned, SerialCallback);
+
+// 0x800374F0 (764 bytes): fn_800374F0
+unsigned fn_800374F0() {
+    unsigned control = serialRegisters->control;
+    unsigned status = serialRegisters->status;
+    serialRegisters->control = (control | 0x80000000u) & ~1u;
+    int channel = lbl_802A42B8.channel;
+    if (channel == -1)
+        return status;
+    lbl_80303650[channel] = fn_8003552C();
+    unsigned length = lbl_802A42B8.inputLength;
+    unsigned char* destination = (unsigned char*)lbl_802A42B8.input;
+    for (unsigned i = 0; i < length; i += 4) {
+        unsigned word = serialBuffer[i / 4];
+        for (unsigned j = 0; j < 4 && i + j < length; ++j)
+            destination[i + j] = word >> (24 - 8 * j);
+    }
+    if (serialRegisters->control & 0x20000000) {
+        status = (status >> (8 * (3 - channel))) & 15;
+        if ((status & 8) && !(lbl_802A42CC[channel] & 0x80))
+            lbl_802A42CC[channel] = 8;
+        if (!status)
+            status = 4;
+    } else {
+        lbl_80303630[channel] = fn_8003552C();
+        status = 0;
+    }
+    lbl_802A42B8.channel = -1;
+    return status;
+}
+}
+
+extern "C" {
+// 0x800377EC (836 bytes): fn_800377EC
+void fn_800377EC(short interrupt, SchedulerContext* context) {
+    unsigned control = serialRegisters->control;
+    if ((control & 0xc0000000u) == 0xc0000000u) {
+        int channel = lbl_802A42B8.channel;
+        unsigned error = fn_800374F0();
+        SerialCallback callback = lbl_802A42B8.callback;
+        lbl_802A42B8.callback = 0;
+        for (int i = 1; i <= 4; ++i) {
+            int index = (channel + i) % 4;
+            SerialPacket* packet = &lbl_80303510[index];
+            if (packet->channel == -1 || fn_8003552C() < packet->fireTime)
+                continue;
+            if (fn_80037E2C(packet->channel, packet->output, packet->outputLength,
+                            packet->input, packet->inputLength, packet->callback)) {
+                fn_80030E70(&lbl_80303590[index]);
+                packet->channel = -1;
+            }
+            break;
+        }
+        if (callback)
+            callback(channel, error, context);
+        serialRegisters->status &= 0x0f000000u >> (8 * channel);
+        if (lbl_802A42CC[channel] == 0x80 && !fn_800374B4(channel))
+            fn_80038470(channel, &lbl_803205B0, 1, &lbl_802A42CC[channel], 3,
+                        fn_800385DC, timerFrequency() / 125000 * 65 / 8);
+    }
+    if ((control & 0x18000000) == 0x18000000) {
+        unsigned line = fn_8003A524() + 1;
+        unsigned interval = (lbl_802A42B8.polling >> 16) & 0x3ff;
+        for (int i = 0; i < 4; ++i) {
+            if (fn_8003824C(i))
+                lbl_803036B0.scanline[i] = line;
+        }
+        // Wait for all enabled channels to report in the same polling window.
+        for (int i = 0; i < 4; ++i) {
+            unsigned last = lbl_803036B0.scanline[i];
+            if ((lbl_802A42B8.polling & (0x80 >> i)) && (!last || last + interval / 2 < line))
+                return;
+        }
+        for (int i = 0; i < 4; ++i)
+            lbl_803036B0.scanline[i] = 0;
+        for (int i = 0; i < 4; ++i) {
+            SystemInterruptHandler handler = lbl_803036B0.pollingHandlers[i];
+            if (handler)
+                handler(interrupt, context);
+        }
+    }
+}
+}
+
+extern "C" {
+// 0x80037B30 (152 bytes): fn_80037B30
+int fn_80037B30(int enable) {
+    int enabled = fn_80032A14();
+    unsigned control = serialRegisters->control;
+    int previous = (control & 0x08000000) != 0;
+    if (enable) {
+        for (int i = 0; i < 4; ++i)
+            lbl_803036B0.scanline[i] = 0;
+        control |= 0x08000000;
+    } else {
+        control &= ~0x08000000;
+    }
+    serialRegisters->control = control & 0x7ffffffe;
+    fn_80032A3C(enabled);
+    return previous;
+}
+}
+
+extern "C" {
+// 0x80037BC8 (204 bytes): fn_80037BC8
+int fn_80037BC8(SystemInterruptHandler handler) {
+    int enabled = fn_80032A14();
+    SystemInterruptHandler* handlers = lbl_803036B0.pollingHandlers;
+    for (int i = 0; i < 4; ++i) {
+        if (handlers[i] == handler) {
+            fn_80032A3C(enabled);
+            return 1;
+        }
+    }
+    for (int i = 0; i < 4; ++i) {
+        if (!handlers[i]) {
+            handlers[i] = handler;
+            fn_80037B30(1);
+            fn_80032A3C(enabled);
+            return 1;
+        }
+    }
+    fn_80032A3C(enabled);
+    return 0;
+}
+}
+
+extern "C" {
+// 0x80037C94 (244 bytes): fn_80037C94
+int fn_80037C94(SystemInterruptHandler handler) {
+    int enabled = fn_80032A14();
+    SystemInterruptHandler* handlers = lbl_803036B0.pollingHandlers;
+    for (int i = 0; i < 4; ++i) {
+        if (handlers[i] == handler) {
+            handlers[i] = 0;
+            int j = 0;
+            while (j < 4 && !handlers[j])
+                ++j;
+            if (j == 4)
+                fn_80037B30(0);
+            fn_80032A3C(enabled);
+            return 1;
+        }
+    }
+    fn_80032A3C(enabled);
+    return 0;
+}
+}
+
+extern "C" {
+// 0x80037D88 (164 bytes): fn_80037D88
+void fn_80037D88() {
+    for (int i = 0; i < 4; ++i)
+        lbl_80303510[i].channel = -1;
+    lbl_802A42B8.polling = 0;
+    fn_80038B74(0);
+    while (serialRegisters->control & 1)
+        continue;
+    serialRegisters->control = 0x80000000u;
+    fn_80032A60(20, fn_800377EC);
+    fn_80032E64(0x800);
+    for (int i = 0; i < 4; ++i)
+        fn_80038874(i);
+}
+}
+
+extern "C" {
+// 0x80037E2C (524 bytes): fn_80037E2C
+int fn_80037E2C(int channel, void* output, unsigned outputLength, void* input,
+                unsigned inputLength, SerialCallback callback) {
+    int enabled = fn_80032A14();
+    if (lbl_802A42B8.channel != -1) {
+        fn_80032A3C(enabled);
+        return 0;
+    }
+    serialRegisters->status &= 0x0f000000u >> (channel * 8);
+    lbl_802A42B8.channel = channel;
+    lbl_802A42B8.callback = callback;
+    lbl_802A42B8.inputLength = inputLength;
+    lbl_802A42B8.input = input;
+
+    const unsigned char* bytes = (const unsigned char*)output;
+    for (unsigned i = 0; i < outputLength; i += 4) {
+        unsigned word = 0;
+        for (unsigned j = 0; j < 4 && i + j < outputLength; ++j)
+            word |= (unsigned)bytes[i + j] << (24 - j * 8);
+        serialBuffer[i / 4] = word;
+    }
+
+    // Both seven-bit length fields encode a full 128-byte transfer as zero.
+    unsigned control = serialRegisters->control & ~0xc07f7f07u;
+    control |= 0x80000001u | (channel << 1);
+    if (callback)
+        control |= 0x40000000;
+    control |= (outputLength & 127) << 16;
+    control |= (inputLength & 127) << 8;
+    serialRegisters->control = control;
+    fn_80032A3C(enabled);
+    return 1;
+}
+}
+
+extern "C" {
+// 0x80038038 (124 bytes): fn_80038038
+unsigned fn_80038038(int channel) {
+    int enabled = fn_80032A14();
+    unsigned status = serialRegisters->status >> ((3 - channel) * 8);
+    if ((status & 8) && !(lbl_802A42CC[channel] & 0x80))
+        lbl_802A42CC[channel] = 8;
+    fn_80032A3C(enabled);
+    return status;
+}
+}
+
+extern "C" {
+// 0x800380B4 (20 bytes): fn_800380B4
 void fn_800380B4(int channel, unsigned command) {
     serialRegisters->channels[channel].command = command;
 }
@@ -2430,73 +3064,275 @@ void fn_800380C8() {
 
 extern "C" {
 // 0x800380D8 (108 bytes): fn_800380D8
-void fn_800380D8() {
+unsigned fn_800380D8(unsigned lines, unsigned count) {
+    unsigned timing = (lines << 16) | (count << 8);
+    int enabled = fn_80032A14();
+    lbl_802A42B8.polling &= ~0x03ffff00u;
+    lbl_802A42B8.polling |= timing;
+    unsigned value = lbl_802A42B8.polling;
+    serialRegisters->polling = value;
+    fn_80032A3C(enabled);
+    return value;
 }
 }
 
 extern "C" {
 // 0x80038144 (156 bytes): fn_80038144
-void fn_80038144() {
+unsigned fn_80038144(unsigned mask) {
+    if (!mask)
+        return lbl_802A42B8.polling;
+    int enabled = fn_80032A14();
+    unsigned channels = mask >> 24;
+    unsigned selected = channels >> 4;
+    lbl_802A42B8.polling &= ~selected;
+    lbl_802A42B8.polling |= channels & (0xf0 | selected);
+    unsigned value = lbl_802A42B8.polling;
+    serialRegisters->status = 0x80000000u;
+    serialRegisters->polling = value;
+    fn_80032A3C(enabled);
+    return value;
 }
 }
 
 extern "C" {
 // 0x800381E0 (108 bytes): fn_800381E0
-void fn_800381E0() {
+unsigned fn_800381E0(unsigned mask) {
+    if (!mask)
+        return lbl_802A42B8.polling;
+    int enabled = fn_80032A14();
+    unsigned value = lbl_802A42B8.polling & ~((mask >> 24) & 0xf0);
+    serialRegisters->polling = value;
+    lbl_802A42B8.polling = value;
+    fn_80032A3C(enabled);
+    return value;
 }
 }
 
 extern "C" {
 // 0x8003824C (212 bytes): fn_8003824C
-void fn_8003824C() {
+inline int cacheSerialResponse(int channel) {
+    if (!(fn_80038038(channel) & 0x20))
+        return 0;
+    unsigned* data = lbl_803036B0.data[channel];
+    data[0] = serialRegisters->channels[channel].responseHigh;
+    data[1] = serialRegisters->channels[channel].responseLow;
+    lbl_803036B0.valid[channel] = 1;
+    return 1;
+}
+
+int fn_8003824C(int channel) {
+    return cacheSerialResponse(channel);
 }
 }
 
 extern "C" {
 // 0x80038320 (196 bytes): fn_80038320
-void fn_80038320() {
+int fn_80038320(int channel, unsigned* response) {
+    int enabled = fn_80032A14();
+    cacheSerialResponse(channel);
+    int valid = lbl_803036B0.valid[channel];
+    lbl_803036B0.valid[channel] = 0;
+    if (valid) {
+        response[0] = lbl_803036B0.data[channel][0];
+        response[1] = lbl_803036B0.data[channel][1];
+    }
+    fn_80032A3C(enabled);
+    return valid;
 }
 }
 
 extern "C" {
 // 0x800383E4 (140 bytes): fn_800383E4
-void fn_800383E4() {
+void fn_800383E4(SystemAlarm* alarm, SchedulerContext*) {
+    SerialPacket* packet = &lbl_80303510[alarm - lbl_80303590];
+    if (packet->channel != -1 &&
+        fn_80037E2C(packet->channel, packet->output, packet->outputLength,
+                    packet->input, packet->inputLength, packet->callback))
+        packet->channel = -1;
 }
 }
 
 extern "C" {
 // 0x80038470 (364 bytes): fn_80038470
-void fn_80038470() {
+int fn_80038470(int channel, void* output, unsigned outputLength, void* input,
+                unsigned inputLength, SerialCallback callback, long long delay) {
+    SerialPacket* packet = &lbl_80303510[channel];
+    int enabled = fn_80032A14();
+    if (packet->channel != -1 || lbl_802A42B8.channel == channel) {
+        fn_80032A3C(enabled);
+        return 0;
+    }
+    long long now = fn_8003552C();
+    long long fire = delay ? lbl_80303650[channel] + delay : now;
+    if (now < fire) {
+        fn_80030E08(&lbl_80303590[channel], fire - now, fn_800383E4);
+    } else if (fn_80037E2C(channel, output, outputLength, input, inputLength, callback)) {
+        fn_80032A3C(enabled);
+        return 1;
+    }
+    packet->channel = channel;
+    packet->output = output;
+    packet->outputLength = outputLength;
+    packet->input = input;
+    packet->inputLength = inputLength;
+    packet->callback = callback;
+    packet->fireTime = fire;
+    fn_80032A3C(enabled);
+    return 1;
 }
 }
 
 extern "C" {
 // 0x800385DC (664 bytes): fn_800385DC
-void fn_800385DC() {
+void fn_800385DC(int channel, unsigned error, SchedulerContext*) {
+    unsigned* type = &lbl_802A42CC[channel];
+    *type = (*type & ~0x80u) | error;
+    lbl_80303630[channel] = fn_8003552C();
+    unsigned bit = controllerBit(channel);
+    unsigned fix = lbl_803205B8 & bit;
+    lbl_803205B8 &= ~bit;
+    unsigned device = *type;
+    if ((error & 15) || (device & 0x9c000000u) != 0x88000000u) {
+        fn_800345E0(channel, 0);
+    } else {
+        unsigned saved = (unsigned)fn_8003455C(channel) << 8;
+        unsigned id = device & 0x00cfff00;
+        unsigned command = 0;
+        if (fix && (saved & 0x100000)) {
+            command = 0x4e100000 | (saved & 0x00cfff00);
+        } else if (device & 0x100000) {
+            if ((saved & 0x00cfff00) != id) {
+                if (!(saved & 0x100000)) {
+                    saved = id | 0x100000;
+                    fn_800345E0(channel, saved >> 8);
+                }
+                command = 0x4e000000 | saved;
+            }
+        } else if (device & 0x40000000) {
+            saved = id | 0x100000;
+            fn_800345E0(channel, saved >> 8);
+            command = 0x4e000000 | saved;
+        } else {
+            fn_800345E0(channel, 0);
+        }
+        if (command) {
+            lbl_803036B0.pairing[channel] = command;
+            *type = 0x80;
+            fn_80038470(channel, &lbl_803036B0.pairing[channel], 3, type, 3, fn_800385DC, 0);
+            return;
+        }
+    }
+    unsigned result = *type;
+    for (int i = 0; i < 4; ++i) {
+        TypeCallback callback = lbl_80303670[channel][i];
+        if (callback) {
+            lbl_80303670[channel][i] = 0;
+            callback(channel, result);
+        }
+    }
 }
 }
 
 extern "C" {
+extern unsigned lbl_803205B4 __attribute__((section(".sbss")));
+
 // 0x80038874 (452 bytes): fn_80038874
-void fn_80038874() {
+unsigned fn_80038874(int channel) {
+    int enabled = fn_80032A14();
+    unsigned* type = &lbl_802A42CC[channel];
+    unsigned result = *type;
+    long long elapsed = fn_8003552C() - lbl_80303630[channel];
+    if (lbl_802A42B8.polling & (0x80 >> channel)) {
+        if (result != 8) {
+            lbl_80303630[channel] = fn_8003552C();
+            fn_80032A3C(enabled);
+            return result;
+        }
+        result = 0x80;
+    } else if (elapsed <= timerFrequency() / 1000 * 50 && result != 8) {
+        fn_80032A3C(enabled);
+        return result;
+    } else if (elapsed > timerFrequency() / 1000 * 75) {
+        result = 0x80;
+    }
+    *type = 0x80;
+    lbl_80303630[channel] = fn_8003552C();
+    fn_80038470(channel, &lbl_803205B4, 1, type, 3, fn_800385DC,
+                timerFrequency() / 125000 * 65 / 8);
+    fn_80032A3C(enabled);
+    return result;
 }
 }
 
 extern "C" {
 // 0x80038A38 (316 bytes): fn_80038A38
-void fn_80038A38() {
+unsigned fn_80038A38(int channel, TypeCallback callback) {
+    int enabled = fn_80032A14();
+    unsigned type = fn_80038874(channel);
+    if (lbl_802A42CC[channel] & 0x80) {
+        TypeCallback* list = lbl_80303670[channel];
+        for (int i = 0; i < 4; ++i) {
+            if (list[i] == callback)
+                break;
+            if (!list[i]) {
+                list[i] = callback;
+                break;
+            }
+        }
+    } else {
+        callback(channel, type);
+    }
+    fn_80032A3C(enabled);
+    return type;
 }
 }
 
 extern "C" {
+struct PollingRate {
+    unsigned short lines;
+    unsigned char count;
+    unsigned char reserved;
+};
+struct PollingTables {
+    PollingRate ntsc[12];
+    PollingRate pal[12];
+    char warning[56];
+};
+extern PollingTables lbl_802A4388;
+extern unsigned lbl_803205C0 __attribute__((section(".sbss")));
+
 // 0x80038B74 (228 bytes): fn_80038B74
-void fn_80038B74() {
+void fn_80038B74(unsigned rate) {
+    if (rate > 11)
+        rate = 11;
+    int enabled = fn_80032A14();
+    lbl_803205C0 = rate;
+    PollingRate* table;
+    switch (fn_8003A5BC()) {
+    case 0:
+    case 2:
+    case 5:
+        table = lbl_802A4388.ntsc;
+        break;
+    case 1:
+        table = lbl_802A4388.pal;
+        break;
+    default:
+        fn_800325F4(lbl_802A4388.warning);
+        rate = 0;
+        table = lbl_802A4388.ntsc;
+        break;
+    }
+    unsigned scale = (*(volatile unsigned short*)0xcc00206c & 1) ? 2 : 1;
+    fn_800380D8(scale * table[rate].lines, table[rate].count);
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x80038C58 (36 bytes): fn_80038C58
 void fn_80038C58() {
+    fn_80038B74(lbl_803205C0);
 }
 }
 
@@ -2726,13 +3562,36 @@ void fn_8003A47C() {
 
 extern "C" {
 // 0x8003A524 (152 bytes): fn_8003A524
-void fn_8003A524() {
+unsigned fn_8003A524() {
+    VideoTiming* timing = lbl_80320608;
+    int enabled = fn_80032A14();
+    unsigned line = videoHalfLine();
+    fn_80032A3C(enabled);
+    if (line >= timing->halfLines)
+        line -= timing->halfLines;
+    return line / 2;
 }
 }
 
 extern "C" {
+extern unsigned lbl_8032060C __attribute__((section(".sbss")));
+
 // 0x8003A5BC (124 bytes): fn_8003A5BC
-void fn_8003A5BC() {
+unsigned fn_8003A5BC() {
+    int enabled = fn_80032A14();
+    unsigned format = lbl_8032060C;
+    switch (format) {
+    case 0:
+    case 3:
+        format = 0;
+        break;
+    case 1:
+    case 4:
+        format = 1;
+        break;
+    }
+    fn_80032A3C(enabled);
+    return format;
 }
 }
 
