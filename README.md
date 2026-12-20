@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.png" alt="Vexx-Decomp banner: a glowing V emblem over floating islands and PowerPC disassembly" width="100%">
+  <img src="docs/images/hero.jpg" alt="Vexx-Decomp banner: a raised clawed gauntlet crackling with lightning, framed in gold between Yabu's glowing eyes" width="100%">
 </p>
 
 # Vexx-Decomp
