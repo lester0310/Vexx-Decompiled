@@ -203,10 +203,33 @@ void fn_8012400C() {
 }
 
 extern "C" {
-// 0x80124038 (136 bytes): fn_80124038 — (int, int) signature for the wrapper
-// call sites below; body still a stub (Tier E).
-void fn_80124038(int, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8012ECAC(void*);
+extern char lbl_8030AABC[];
+extern char lbl_8030AAD0[];
+extern char lbl_8030AAE4[];
+extern char lbl_8030AAF8[];
+extern char lbl_8030AB0C[];
+extern char lbl_8030AB20[];
+extern char lbl_8030AB34[];
+
+// 0x80124038 (136 bytes): fn_80124038 — reset seven 20-byte fog buffers
+// (each zeroed by fn_8012ECAC, five ints), gated on a2 == 0xFFFF and
+// a1 != 0. The 0xFFFF constant materializes as li+ori (unsigned 16-bit
+// lever); the two nested guards both branch to the shared exit, matching
+// retail's cmpw/bne + cmpwi/beq shape. The seven buffer addresses are
+// each a lis/addi pair feeding r3.
+void fn_80124038(int a1, int a2) {
+    if (a2 == 0xFFFF) {
+        if (a1 != 0) {
+            fn_8012ECAC(lbl_8030AABC);
+            fn_8012ECAC(lbl_8030AAD0);
+            fn_8012ECAC(lbl_8030AAE4);
+            fn_8012ECAC(lbl_8030AAF8);
+            fn_8012ECAC(lbl_8030AB0C);
+            fn_8012ECAC(lbl_8030AB20);
+            fn_8012ECAC(lbl_8030AB34);
+        }
+    }
 }
 }
 
@@ -554,9 +577,44 @@ void Apply__4CFogCFv() {
 }
 
 extern "C" {
-// 0x80126488 (136 bytes): fn_80126488
-void fn_80126488() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026EBB0;
+extern int lbl_802B1528[];
+
+// 0x80126488 (136 bytes): fn_80126488 — ctor: install the lbl_802B1528
+// singleton at self[0x44], then zero eight floats (lbl_8026EBB0), seven
+// int words and six bytes, and set the two flag bytes self[0x1f]/self[0x43]
+// to -1. A volatile char base pins the retail store/addi interleave; the
+// float is loaded once into an FPR and reused (retail f0). Returns self.
+void* fn_80126488(void* self) {
+    volatile char* p = (volatile char*)self;
+    char* base1c = (char*)self + 0x1c;
+    char* base40 = (char*)self + 0x40;
+    float z = lbl_8026EBB0;
+    *(volatile void**)(p + 0x44) = lbl_802B1528;
+    *(volatile float*)(p + 0x00) = z;
+    *(volatile float*)(p + 0x04) = z;
+    *(volatile float*)(p + 0x08) = z;
+    *(volatile float*)(p + 0x0c) = z;
+    base1c[3] = (char)-1;
+    p[0x1c] = 0;
+    base1c[2] = 0;
+    base1c[1] = 0;
+    *(volatile float*)(p + 0x3c) = z;
+    *(volatile int*)(p + 0x20) = 0;
+    *(volatile int*)(p + 0x24) = 0;
+    *(volatile int*)(p + 0x28) = 0;
+    *(volatile int*)(p + 0x2c) = 0;
+    *(volatile float*)(p + 0x30) = z;
+    *(volatile float*)(p + 0x34) = z;
+    *(volatile float*)(p + 0x38) = z;
+    base40[3] = (char)-1;
+    p[0x40] = 0;
+    base40[2] = 0;
+    base40[1] = 0;
+    *(volatile int*)(p + 0x18) = 0;
+    *(volatile int*)(p + 0x10) = 0;
+    *(volatile int*)(p + 0x14) = 0;
+    return self;
 }
 }
 
@@ -2872,14 +2930,16 @@ extern "C" {
 // 0x8013429C (68 bytes): fn_8013429C — pack the three bytes at
 // lbl_8030AC38 + 3 * lbl_8030AC34 into the word lbl_8030AC3C (big-endian byte
 // order: b0 << 16 | b1 << 8 | b2). lbl_8030AC34/38/3C are declared int in the
-// fn_80134234 block above.
+// fn_80134234 block above. The offset-plus-base address form makes ProDG emit
+// retail's add r10,r9,r8 (off+base) and the lbzx/lbz pair.
 void fn_8013429C() {
     unsigned int idx = (unsigned int)lbl_8030AC34;
     unsigned int off = idx * 3u;
     unsigned char* base = (unsigned char*)lbl_8030AC38;
-    lbl_8030AC3C = (int)((*((unsigned char*)(char*)((int)off + (int)base)) << 16)
-        | (*(unsigned char*)(char*)((int)(off + 1) + (int)base) << 8)
-        | *(unsigned char*)(char*)((int)(off + 2) + (int)base));
+    unsigned char* p = (unsigned char*)((int)off + (int)base);
+    lbl_8030AC3C = (int)(((unsigned int)p[0] << 16)
+        | ((unsigned int)p[1] << 8)
+        | (unsigned int)p[2]);
 }
 }
 

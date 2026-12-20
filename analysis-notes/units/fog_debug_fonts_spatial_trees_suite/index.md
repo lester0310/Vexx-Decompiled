@@ -227,6 +227,28 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   (software sqrt, parked as FP watch-items); SetupRenderTargetBitmap 2/19;
   Tier B (13) untouched. asmcheck 0.
 
+- 2026-12-19 (batch 9, this session): 2 funcs -> 135/350 (verify_unit.py --all:
+  135 OK / 215 FAIL; asmcheck 0). **Matched:** fn_80124038 (34/34) — reset seven
+  20-byte fog buffers (lbl_8030AABC..AB34) via seven fn_8012ECAC calls, gated by
+  a2 == 0xFFFF then a1 != 0; the nested-guard shape (cmpw/bne + cmpwi/beq, both
+  to the shared exit) plus the unsigned-16-bit 0xFFFF lever (li+ori) reproduced
+  retail exactly on the first formulation. fn_8013429C (17/17) — pack three bytes
+  at lbl_8030AC38 + 3*lbl_8030AC34 into lbl_8030AC3C; the near-miss was a single
+  add operand order (retail `add r10,r9,r8` off+base vs ours `add r10,r8,r9`
+  base+off). **New lever:** writing the byte loads as a single base pointer
+  `p = (unsigned char*)((int)off + (int)base)` then p[0]/p[1]/p[2] (instead of
+  three separate `(int)(off+k) + (int)base` expressions) flips the shared add to
+  retail's off+base operand order and keeps the lbzx/lbz schedule (extends the
+  batch-8 offset-plus-base lever to the add-operand-order case).
+  **Near-misses / reverts:** fn_80126488 (ctor zeroing eight floats + seven ints
+  + six bytes, -1 flag bytes at 0x1f/0x43, self[0x44]=lbl_802B1528) best 140/136
+  — the volatile field-pointer base pins store order but ProDG defers the
+  self[0x44] extern-address store past the float stores and splits the zero
+  constant into two registers (r11 + r0) where retail keeps one (r0); left for
+  re-probe. fn_8012DE34 (variable-width record decode switch on self[4], tags
+  5/8/6/9/7) first formulation 176/248 — the per-tag stack staging offsets are
+  irregular (r1+8/10-11/12/14-15/16-19), reverted to stub.
+
 ## Blockers
 
 - Fog preserve-setters (fn_801262E0/26344/263A0): load/store scheduling and
@@ -239,6 +261,11 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   order does not reproduce retail stack layout.
 - x_sqrt__Ff / fn_80136470 / x_1oversqrt__Ff: software sqrt / exponent
   routines using ps_rsqrte; parked as FP watch-items.
+- fn_80126488: volatile base pins the zero-store order, but the self[0x44]
+  extern-address store is deferred past the float stores and the zero constant
+  splits into two registers; retail keeps the 0x44 store first and one r0.
+- fn_8012DE34: per-tag stack staging offsets (r1+8/10-11/12/14-15/16-19) do not
+  follow a single-array pattern; formulation reverted.
 
 ## Sources
 

@@ -3,7 +3,7 @@ unit: game/fog_debug_fonts_spatial_trees_suite
 type: batch-plan
 updated: 2026-12-19
 target: ~315/350 (90%)
-current: 133/350 (uncommitted, batch 8)
+current: 135/350 (batch 9, uncommitted)
 ---
 
 # Batch plan — span 9 monolith → ~90%
@@ -12,8 +12,9 @@ Span 9: 0x801236B8 – 0x8013890C, 350 functions, 86,612 B.
 
 ## Where we are
 
-- **133/350 byte-exact** (103 committed at `8177fa3`; +30 in batch 8, this
-  session, uncommitted). `verify_unit.py --all` = 133 OK / 217 FAIL;
+- **135/350 byte-exact** (103 committed at `8177fa3`; +30 batch 8 committed at
+  `ab64702`; +2 batch 9, this session, uncommitted). `verify_unit.py --all` =
+  135 OK / 215 FAIL;
   `asmcheck.py` = 0 asm instructions. Baseline was 3/350 (trivial 4 B `blr`
   stubs); reconstruction started from 43/350 and this run advanced it to
   133/350 over eight rounds (see Progress log below).
@@ -72,7 +73,8 @@ took 11 more from Tier C; regenerate before planning the next round.
 | b2f3284 | 5 — conditional-delete | 2 | 82/350 | `fn_80125990`, `fn_8012E6E4` + in-unit Render symfix rename |
 | ed8d32b | 6 — Tier B remainder | 10 | 92/350 | fn_8012595C, fn_80126558, fn_8012A448, fn_8012A6B0, Find, CActorInstanceValues::__ct/ResetValues, CMaterialList::__ct, AddEffectItem, fn_8012757C (loop lever) |
 | 8177fa3 | 7 — Tier C accessors/ctors | 11 | 103/350 | fn_80130548, PrintDumpInfo, Render, fn_80129AC0, CFonts::__ct, fn_80123FC0, fn_801272FC, fn_8012E640, FirstActorByName, Next__17CCompiledTextPartCFv, CCompiledTextPart::Get |
-| (uncommitted) | 8 — Tier C + near-miss re-probes | 30 | 133/350 | fog setters, Clear__7CEffectFv, fn_8012BC1C, fn_8012E724, fn_8012F5F0, fn_80130488, fn_801304F0, fn_8013027C, __ct__17CBoxCollisionPartFv, FindEnumeration/FindProperty, fn_801306B4, fn_801313F8, fn_80134084, fn_801342E0, fn_80134448, fn_801387C8, fn_8013882C, fn_8012E2C8/E310, fn_8013058C, fn_8012BD28 |
+| ab64702 | 8 — Tier C + near-miss re-probes | 30 | 133/350 | fog setters, Clear__7CEffectFv, fn_8012BC1C, fn_8012E724, fn_8012F5F0, fn_80130488, fn_801304F0, fn_8013027C, __ct__17CBoxCollisionPartFv, FindEnumeration/FindProperty, fn_801306B4, fn_801313F8, fn_80134084, fn_801342E0, fn_80134448, fn_801387C8, fn_8013882C, fn_8012E2C8/E310, fn_8013058C, fn_8012BD28 |
+| (uncommitted) | 9 — buffer-reset + byte-pack | 2 | 135/350 | fn_80124038 (nested-guard 7-buffer reset, 0xFFFF lever), fn_8013429C (base-pointer add-operand-order lever) |
 
 Tier B is now nearly consumed; Tier C started in round 7 (11 matched). Remaining
 Tier B watch-items / likely skips:
