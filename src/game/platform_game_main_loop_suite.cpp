@@ -1765,7 +1765,129 @@ void fn_8003A7D4(unsigned int number, char* out, int base) { unsigned int negati
 
 extern "C" {
 // 0x8003A850 (1152 bytes): fn_8003A850
-void fn_8003A850() {
+extern char* lbl_80320618 __attribute__((section(".sbss")));
+extern const double lbl_80258DE0, lbl_80258DE8, lbl_80258DF0, lbl_80258E00;
+extern double lbl_80258E08;
+double fn_8003CB98(double);
+double fn_8003C6E0(double, double);
+
+char* fn_8003A850(char* out, double value, int precision, int format, int trim) {
+    int remaining = precision;
+    int count = 0;
+    if (value < lbl_80258DE0) {
+        *out = '-';
+        value = -value;
+        lbl_80320618 = out + 1;
+    } else {
+        lbl_80320618 = out;
+    }
+
+    // Extract the whole part from least to most significant digit.
+    if (value >= lbl_80258DE8) {
+        double whole = fn_8003CB98(value);
+        value -= whole;
+        do {
+            int digit = int(fn_8003C6E0(whole, 10.0));
+            lbl_80320618[count++] = '0' + digit;
+            whole -= digit;
+            whole /= lbl_80258DF0;
+        } while (whole >= lbl_80258DE8);
+        for (int i = 0, j = count - 1; i < j; ++i, --j) {
+            char tmp = lbl_80320618[i];
+            lbl_80320618[i] = lbl_80320618[j];
+            lbl_80320618[j] = tmp;
+        }
+    }
+
+    int exponent = count;
+    if (count == 0) {
+        if (format != 'f') {
+            if (value != lbl_80258DE0) {
+                while ((value *= lbl_80258DF0) < lbl_80258DE8 && exponent > -1021)
+                    --exponent;
+                --exponent;
+            }
+            if (value >= lbl_80258DE8) {
+                value /= lbl_80258DF0;
+                ++remaining;
+            }
+        } else {
+            lbl_80320618[count++] = '0';
+        }
+    }
+
+    int last;
+    if (exponent < 0)
+        last = remaining;
+    else if (format == 'f')
+        last = remaining + (exponent < 1 ? 1 : exponent);
+    else
+        last = remaining + 1;
+
+    // Stop extracting digits once the residual is within the accumulated error.
+    double tolerance = lbl_80258E00;
+    for (;;) {
+        value *= lbl_80258DF0;
+        int digit = int(value);
+        tolerance *= lbl_80258DF0;
+        value -= digit;
+        if (count < last && value >= tolerance && value <= lbl_80258DE8 - tolerance) {
+            lbl_80320618[count++] = '0' + digit;
+        } else {
+            if (value >= lbl_80258E08)
+                ++digit;
+            lbl_80320618[count++] = '0' + digit;
+            break;
+        }
+    }
+    while (count <= last)
+        lbl_80320618[count++] = '0';
+    if (!fn_8003A72C(lbl_80320618, last + 1)) {
+        lbl_80320618[0] = '1';
+        ++last;
+        ++exponent;
+    }
+    if (precision != 0) {
+        int point;
+        if (format == 'f') {
+            point = 1;
+            if (exponent > 0)
+                point = exponent;
+        } else {
+            point = 1;
+        }
+        for (count = last; count > point; --count)
+            lbl_80320618[count] = lbl_80320618[count - 1];
+        lbl_80320618[point] = '.';
+    } else {
+        --last;
+    }
+    if (trim) {
+        while (last && lbl_80320618[last] == '0')
+            --last;
+        if (lbl_80320618[last] == '.')
+            --last;
+    }
+    if (format != 'f') {
+        lbl_80320618[++last] = format;
+        if (exponent >= 0) {
+            lbl_80320618[++last] = '+';
+            if (exponent)
+                --exponent;
+            if (exponent <= 9)
+                lbl_80320618[++last] = '0';
+        } else {
+            lbl_80320618[++last] = '-';
+            if (exponent > -10)
+                lbl_80320618[++last] = '0';
+            exponent = -exponent;
+        }
+        ++last;
+        fn_8003A7D4(exponent, lbl_80320618 + last, 10);
+    } else {
+        lbl_80320618[last + 1] = 0;
+    }
+    return out;
 }
 }
 
