@@ -1,216 +1,264 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a18cc
-// Address: 0x801A18CC - 0x801A20C0 (size 0x7F4)
-// Symbol: fn_801A18CC (fn_801A18CC)
+// Vexx (GJXP51) - 0x801A18CC - 0x801A20C0 (size 0x7F4)
+// CVexxTextMessage::Update(float) (name suggested by the PS2 build)
+//
+// Built with -mps-float. Owns .rodata 0x8027DEA0-0x8027DEC0, so those constants must stay literals.
+
+struct CActor;
+
+struct CController {
+    char pad0[8];
+    int m_port; // 8
+};
+
+struct CPadState {
+    int m_pressed;
+    char pad4[80];
+};
+
+struct CPads {
+    char pad0[32];
+    CPadState m_pads[4]; // 32
+};
+
+struct CActorTree {
+    CActor* m_first; // 0
+    int m_4;
+    int m_count;     // 8
+};
+
+struct CLevel {
+    char pad0[172];
+    CActorTree* m_actors; // 172
+};
+
+struct CConstDeepIterator;
 
 extern "C" {
-extern const float lbl_8027DEA0; // 0.0f
-extern const float lbl_8027DEA4; // 120.0f
-extern const double lbl_8027DEA8; // 176
-extern const float lbl_8027DEB0; // 0.5f
-extern const float lbl_8027DEB4; // 4.0f
-extern const float lbl_8027DEB8; // 0.05f
-extern char lbl_8031FB30[];
+extern CPads lbl_8031FB30;
 
-void Update__6CActorFf(void*, float);
-void fn_801A3278(void*, float, float);
-int fn_800D2424(void*);
-void __pp__Q210CActorTree18CConstDeepIteratorFv(void*);
-int fn_801A32F8(void*, int);
+void Update__6CActorFf(CActor*, float);
+void __pp__Q210CActorTree18CConstDeepIteratorFv(CConstDeepIterator*);
+int fn_800D2424(CActor*);
+}
 
-void fn_801A18CC(char* self, float dt) {
-    Update__6CActorFf(self, dt);
+struct CConstDeepIterator {
+    CActor* m_actor;
 
-    char* r29 = *(char**)(self + 124);
-    if (*(int*)(self + 684) != 0 || *(int*)(self + 648) != *(int*)(self + 644)) {
-        int r11 = 0;
-        if (*(int*)(self + 728) == 0 || *(float*)(self + 716) > lbl_8027DEA0) {
-            r11 = 1;
+    CConstDeepIterator(const CActorTree* tree) : m_actor(tree->m_count ? tree->m_first : 0) {}
+    bool IsValid() const { return m_actor != 0; }
+    CActor* operator->() const { return m_actor; }
+    void operator++() { __pp__Q210CActorTree18CConstDeepIteratorFv(this); }
+};
+
+struct CActorBase {
+    char pad0[88];
+    CLevel* m_level;            // 88
+    char pad5C[124 - 92];
+    CActor* m_owner;            // 124
+    char pad80[552 - 128];
+    CController* m_controller;  // 552
+    char pad22C[608 - 556];
+
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void OnEvent(int code, CActor* sender, const void* data); // +104
+};
+
+struct CActor : CActorBase {
+    int m_264;
+    int m_268;          // 616
+    char pad26C[628 - 620];
+    float m_274;        // 628
+    float m_278;        // 632
+    char pad27C[680 - 636];
+    float m_scrollStep; // 680
+
+    bool HasControl() { return m_controller != 0 && fn_800D2424(this); }
+    bool Pressed(int button) const { return (lbl_8031FB30.m_pads[m_controller->m_port].m_pressed & button) != 0; }
+};
+
+struct CTextMessageEvent {
+    int m_code;
+};
+
+struct CVexxTextMessage : CActorBase {
+    char pad264[636 - 612];
+    float m_age;            // 636
+    float m_heldTime;       // 640
+    int m_length;           // 644
+    int m_shown;            // 648
+    float m_charTime;       // 652
+    int m_lineCount;        // 656
+    int m_visibleLines;     // 660
+    int m_topLine;          // 664
+    float m_lineHeight;     // 668
+    int m_2A0;
+    int m_done;             // 676
+    int m_2A8;
+    int m_waiting;          // 684
+    float m_promptScroll;   // 688
+    float* m_charTimes;     // 692
+    float m_clock;          // 696
+    char* m_text;           // 700
+    int m_scrolling;        // 704
+    float m_scroll;         // 708
+    int m_line;             // 712
+    float m_duration;       // 716
+    char pad2D0[728 - 720];
+    int m_needsButton;      // 728
+    int m_2DC;
+    int m_fast;             // 736
+    char pad2E4[748 - 740];
+    int m_isMenu;           // 748
+    char pad2F0[768 - 752];
+    int m_choice;           // 768
+
+    // Continues after a wait-for-button character.
+    void ResumeText() {
+        m_waiting = 0;
+        m_shown++;
+        m_promptScroll = 0.0f;
+    }
+    bool IsTimed() const { return m_needsButton == 0 || m_duration > 0.0f; }
+};
+
+extern "C" {
+void fn_801A3278(CVexxTextMessage*, float, float);
+int fn_801A32F8(CVexxTextMessage*, int);
+
+void fn_801A18CC(CVexxTextMessage* self, float elapsed) {
+    Update__6CActorFf((CActor*)self, elapsed);
+    CActor* owner = self->m_owner;
+    if (self->m_waiting || (self->m_shown == self->m_length && !self->IsTimed() && !self->m_isMenu)) {
+        float step = owner->m_scrollStep;
+        self->m_promptScroll += step;
+    }
+    if (self->m_topLine + self->m_visibleLines < self->m_lineCount
+        && (self->m_scrolling || self->m_line > self->m_topLine + self->m_visibleLines)) {
+        int top = self->m_topLine;
+        self->m_scroll += elapsed * 120.0f;
+        self->m_topLine = (int)(self->m_scroll / self->m_lineHeight);
+        if (self->m_topLine - top > 1) {
+            self->m_topLine = top + 1;
+            self->m_scroll = self->m_topLine * self->m_lineHeight;
         }
-        if (r11 == 0 && *(int*)(self + 748) == 0) {
-            *(float*)(self + 688) += *(float*)(r29 + 680);
+        if (!self->m_scrolling && self->m_scroll > self->m_topLine * self->m_lineHeight) {
+            self->m_scroll = self->m_topLine * self->m_lineHeight;
+        }
+        if (self->m_line < self->m_topLine + self->m_visibleLines - 1) {
+            self->m_scrolling = 0;
+            self->m_scroll = self->m_topLine * self->m_lineHeight;
         }
     }
-
-    int r8_664 = *(int*)(self + 664);
-    int r0_660 = *(int*)(self + 660);
-    int r9_656 = *(int*)(self + 656);
-    int sum = r8_664 + r0_660;
-
-    if (sum < r9_656) {
-        if (*(int*)(self + 704) != 0 || *(int*)(self + 712) > sum) {
-            float f11 = *(float*)(self + 708);
-            float f13 = dt * lbl_8027DEA4 + f11;
-            float f10 = *(float*)(self + 668);
-            *(float*)(self + 708) = f13;
-            int new664 = (int)(f13 / f10);
-            int diff = new664 - r8_664;
-            *(int*)(self + 664) = new664;
-            if (diff > 1) {
-                int r8_next = r8_664 + 1;
-                *(int*)(self + 664) = r8_next;
-                *(float*)(self + 708) = ((float)r8_next) * f10;
-            }
-            if (*(int*)(self + 704) == 0) {
-                float targetF = (float)*(int*)(self + 664) * *(float*)(self + 668);
-                if (*(float*)(self + 708) > targetF) {
-                    *(float*)(self + 708) = targetF;
+    fn_801A3278(self, owner->m_274, owner->m_278);
+    self->m_age += elapsed;
+    self->m_clock += elapsed;
+    if (self->m_age > 0.5f && self->m_shown < self->m_length) {
+        int running = 1;
+        if (self->m_text[self->m_shown] == 7) {
+            self->m_waiting = 1;
+            if (owner->HasControl() && owner->Pressed(0x1000)) {
+                self->ResumeText();
+                owner->m_268 = 0;
+                CTextMessageEvent event;
+                event.m_code = 2;
+                for (CConstDeepIterator it(self->m_level->m_actors); it.IsValid(); ++it) {
+                    it->OnEvent(50, 0, &event);
                 }
             }
-            if (*(int*)(self + 712) < *(int*)(self + 664) + *(int*)(self + 660) - 1) {
-                *(int*)(self + 704) = 0;
-                *(float*)(self + 708) = (float)*(int*)(self + 664) * *(float*)(self + 668);
-            }
-        }
-    }
-
-    fn_801A3278(self, *(float*)(r29 + 628), *(float*)(r29 + 632));
-
-    *(float*)(self + 636) += dt;
-    *(float*)(self + 696) += dt;
-
-    if (*(float*)(self + 636) > lbl_8027DEB0) {
-        if (*(int*)(self + 648) < *(int*)(self + 644)) {
-            char* p700 = *(char**)(self + 700);
-            int idx = *(int*)(self + 648);
-            if (p700[idx] == 7) {
-                *(int*)(self + 684) = 1;
-                int canPress = 0;
-                if (*(void**)(r29 + 552) != 0 && fn_800D2424(r29) != 0) {
-                    canPress = 1;
-                }
-                if (canPress != 0) {
-                    char* p552 = *(char**)(r29 + 552);
-                    int padIdx = *(int*)(p552 + 8);
-                    int btn = *(int*)(lbl_8031FB30 + 32 + padIdx * 84);
-                    if ((btn & 4096) != 0) {
-                        *(int*)(self + 684) = 0;
-                        *(int*)(self + 648) += 1;
-                        *(float*)(self + 688) = lbl_8027DEA0;
-                        *(int*)(r29 + 616) = 0;
-
-                        int flag = 2;
-                        char* tree = *(char**)(*(char**)(self + 88) + 172);
-                        char* it = (tree != 0 && *(int*)(tree + 8) != 0) ? *(char**)tree : 0;
-                        while (it != 0) {
-                            char* vtbl = *(char**)(it + 608);
-                            short offset = *(short*)(vtbl + 104);
-                            typedef void (*VFn)(void*, int, void*, int*);
-                            VFn fn = *(VFn*)(vtbl + 108);
-                            fn(it + offset, 50, 0, &flag);
-                            __pp__Q210CActorTree18CConstDeepIteratorFv(&it);
-                        }
-                    }
-                }
+            running = 0;
+        } else {
+            float t = self->m_charTime;
+            if (self->m_fast) {
+                self->m_charTime = t + elapsed * 4.0f;
             } else {
-                if (*(int*)(self + 736) != 0) {
-                    *(float*)(self + 652) += dt * lbl_8027DEB4;
+                self->m_charTime = t + elapsed;
+            }
+        }
+        while (self->m_charTime >= 0.05f && running && self->m_shown < self->m_length) {
+            self->m_charTime -= 0.05f;
+            if (self->m_shown < self->m_length && self->m_text[self->m_shown] == 10) {
+                if (self->m_line < self->m_topLine + self->m_visibleLines - 1) {
+                    if (running) {
+                        self->m_shown++;
+                        self->m_line++;
+                    }
                 } else {
-                    *(float*)(self + 652) += dt;
+                    self->m_scrolling = 1;
+                    running = 0;
                 }
             }
-
-            while (*(float*)(self + 652) >= lbl_8027DEB8 && *(int*)(self + 648) < *(int*)(self + 644)) {
-                *(float*)(self + 652) -= lbl_8027DEB8;
-                int curIdx = *(int*)(self + 648);
-                if (p700[curIdx] == 10) {
-                    if (*(int*)(self + 712) < *(int*)(self + 664) + *(int*)(self + 660) - 1) {
-                        *(int*)(self + 648) += 1;
-                        *(int*)(self + 712) += 1;
-                    } else {
-                        *(int*)(self + 704) = 1;
-                        break;
-                    }
+            if (running) {
+                int shown = self->m_shown;
+                if (self->m_text[shown] != 7) {
+                    self->m_charTimes[shown] = self->m_clock;
+                    self->m_shown++;
                 }
-
-                int curIdx2 = *(int*)(self + 648);
-                if (p700[curIdx2] != 7) {
-                    float* arr = *(float**)(self + 692);
-                    arr[curIdx2] = *(float*)(self + 696);
-                    *(int*)(self + 648) += 1;
-                }
-
-                int curIdx3 = *(int*)(self + 648);
-                if (curIdx3 < *(int*)(self + 644) && p700[curIdx3] == 7) {
-                    int flag = 1;
-                    char* tree = *(char**)(*(char**)(self + 88) + 172);
-                    char* it = (tree != 0 && *(int*)(tree + 8) != 0) ? *(char**)tree : 0;
-                    while (it != 0) {
-                        char* vtbl = *(char**)(it + 608);
-                        short offset = *(short*)(vtbl + 104);
-                        typedef void (*VFn)(void*, int, void*, int*);
-                        VFn fn = *(VFn*)(vtbl + 108);
-                        fn(it + offset, 50, 0, &flag);
-                        __pp__Q210CActorTree18CConstDeepIteratorFv(&it);
+                if (self->m_shown < self->m_length && self->m_text[self->m_shown] == 7) {
+                    CTextMessageEvent event;
+                    event.m_code = 1;
+                    for (CConstDeepIterator it(self->m_level->m_actors); it.IsValid(); ++it) {
+                        it->OnEvent(50, 0, &event);
                     }
+                    running = 0;
+                }
+            }
+        }
+    }
+    if (self->m_shown == self->m_length && owner->HasControl()) {
+        if (self->m_isMenu) {
+            if (owner->Pressed(0x2000) && fn_801A32F8(self, 4)) {
+                self->m_choice = 4;
+            }
+            if (owner->Pressed(0x1000) && fn_801A32F8(self, 3)) {
+                self->m_choice = 3;
+            }
+            if (owner->Pressed(0x800) && fn_801A32F8(self, 2)) {
+                self->m_choice = 2;
+            }
+            if (owner->Pressed(0x400) && fn_801A32F8(self, 1)) {
+                self->m_choice = 1;
+            }
+            if (self->m_choice) {
+                self->m_done = 1;
+                CTextMessageEvent event;
+                event.m_code = 3;
+                switch (self->m_choice) {
+                case 1:
+                    event.m_code = 3;
+                    break;
+                case 2:
+                    event.m_code = 4;
+                    break;
+                case 3:
+                    event.m_code = 5;
+                    break;
+                case 4:
+                    event.m_code = 6;
                     break;
                 }
+                for (CConstDeepIterator it(self->m_level->m_actors); it.IsValid(); ++it) {
+                    it->OnEvent(50, 0, &event);
+                }
             }
-        }
-    }
-
-    if (*(int*)(self + 648) == *(int*)(self + 644)) {
-        int canCheck = 0;
-        if (*(void**)(r29 + 552) != 0 && fn_800D2424(r29) != 0) {
-            canCheck = 1;
-        }
-        if (canCheck != 0) {
-            if (*(int*)(self + 748) != 0) {
-                char* p552 = *(char**)(r29 + 552);
-                int padIdx = *(int*)(p552 + 8);
-                int btn = *(int*)(lbl_8031FB30 + 32 + padIdx * 84);
-
-                if ((btn & 8192) != 0 && fn_801A32F8(self, 4) != 0) {
-                    *(int*)(self + 768) = 4;
-                }
-                if ((btn & 4096) != 0 && fn_801A32F8(self, 3) != 0) {
-                    *(int*)(self + 768) = 3;
-                }
-                if ((btn & 2048) != 0 && fn_801A32F8(self, 2) != 0) {
-                    *(int*)(self + 768) = 2;
-                }
-                if ((btn & 1024) != 0 && fn_801A32F8(self, 1) != 0) {
-                    *(int*)(self + 768) = 1;
-                }
-
-                int choice = *(int*)(self + 768);
-                if (choice != 0) {
-                    *(int*)(self + 676) = 1;
-                    int evVal = 3;
-                    switch (choice) {
-                    case 1: evVal = 3; break;
-                    case 2: evVal = 4; break;
-                    case 3: evVal = 5; break;
-                    case 4: evVal = 6; break;
-                    }
-                    char* tree = *(char**)(*(char**)(self + 88) + 172);
-                    char* it = (tree != 0 && *(int*)(tree + 8) != 0) ? *(char**)tree : 0;
-                    while (it != 0) {
-                        char* vtbl = *(char**)(it + 608);
-                        short offset = *(short*)(vtbl + 104);
-                        typedef void (*VFn)(void*, int, void*, int*);
-                        VFn fn = *(VFn*)(vtbl + 108);
-                        fn(it + offset, 50, 0, &evVal);
-                        __pp__Q210CActorTree18CConstDeepIteratorFv(&it);
-                    }
-                }
-            } else {
-                int r11 = 0;
-                if (*(int*)(self + 728) == 0 || *(float*)(self + 716) > lbl_8027DEA0) {
-                    r11 = 1;
-                }
-                if (r11 == 0) {
-                    char* p552 = *(char**)(r29 + 552);
-                    int padIdx = *(int*)(p552 + 8);
-                    int btn = *(int*)(lbl_8031FB30 + 32 + padIdx * 84);
-                    if ((btn & 4096) != 0) {
-                        *(int*)(self + 676) = 1;
-                    }
-                } else {
-                    *(float*)(self + 640) += dt;
-                    if (*(float*)(self + 640) >= *(float*)(self + 716)) {
-                        *(int*)(self + 676) = 1;
-                    }
-                }
+        } else if (!self->IsTimed()) {
+            if (owner->Pressed(0x1000)) {
+                self->m_done = 1;
+            }
+        } else {
+            self->m_heldTime += elapsed;
+            if (self->m_heldTime >= self->m_duration) {
+                self->m_done = 1;
             }
         }
     }
