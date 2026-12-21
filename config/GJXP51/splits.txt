@@ -3083,6 +3083,7 @@ game/fn_8019bff8.cpp:
 
 game/fn_8019c024.cpp:
 	.text       start:0x8019C024 end:0x8019C2AC
+	.rodata     start:0x8027D650 end:0x8027D654
 
 game/fn_8019c2ac.cpp:
 	.text       start:0x8019C2AC end:0x8019C3C8
