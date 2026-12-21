@@ -1,133 +1,149 @@
 // Vexx (GJXP51) - Span Area 1: fn_801bb0e4
 // Address: 0x801BB0E4 - 0x801BB498 (size 0x3B4)
+// Symbol: fn_801BB0E4
+//
+// Boss idle/attack chooser: stops residual movement, then picks one of the
+// ranged (21) or close (20) attack states, or returns to state 4.
+// Built with -mps-float. Owns .rodata 0x80282A6C-0x80282A80, so the float
+// constants must stay literals.
+
+struct vector3 {
+    float x, y, z;
+    void Zero() { z = 0.0f; y = 0.0f; x = 0.0f; }
+};
+
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
+};
+
+struct CTracker {
+    char pad0[12];
+    float m_angle; // 12 (negative until computed)
+};
+
+struct CTarget {
+    char pad0[20];
+    int m_active; // 20
+};
+
+struct CTargetRef {
+    char pad0[12];
+    CTarget* m_target; // 12
+};
+
+struct CBoss;
 
 extern "C" {
+extern float lbl_8031EB6C; // squared minimum range
+extern float lbl_8031EB70; // squared maximum range
+extern float lbl_8031EB74; // squared close range
+
 void AddPhysics__6CActorFv(void*);
 int x_rand2__Fii(int, int);
-void fn_801D3288(void*);
-void* Player__6CLevelCFi(void*, int);
-
-extern float lbl_8031EB6C;
-extern float lbl_8031EB70;
-extern float lbl_8031EB74;
-
-static inline void DispatchVtbl(void* self, int code) {
-    char* vtbl = *(char**)((char*)self + 608);
-    char* adj = (char*)self + *(short*)(vtbl + 608);
-    (*(void (**)(void*, int))(vtbl + 612))(adj, code);
+float fn_801D3288(CTracker*);
+CBoss* Player__6CLevelCFi(void*, int);
 }
 
-void fn_801BB0E4(void* self) {
-    void* r9 = *(void**)((char*)self + 324);
-    float s = r9 ? *(float*)((char*)r9 + 16) : 0.0f;
-    if (s > 0.5f) {
-        void* r9_524 = *(void**)((char*)self + 524);
-        void* r10 = r9_524 ? *(void**)((char*)r9_524 + 12) : 0;
-        if (r10 != 0) {
-            void* r11 = r9_524 ? *(void**)((char*)r9_524 + 12) : 0;
-            if (*(int*)((char*)r11 + 20) != 0) {
-                if (*(void**)((char*)self + 276) == 0) {
-                    AddPhysics__6CActorFv(self);
-                }
-                void* pPhys = *(void**)((char*)self + 276);
-                *(float*)((char*)pPhys + 28) = 0.0f;
-                *(float*)((char*)pPhys + 32) = 0.0f;
-                *(float*)((char*)pPhys + 36) = 0.0f;
+struct CBoss {
+    char pad0[72];
+    vector3 m_position;      // 72
+    char pad54[4];
+    void* m_level;           // 88
+    char pad5C[16];
+    unsigned char m_animDone; // 108
+    char pad6D[167];
+    CPhysics* m_physics;     // 276
+    char pad118[44];
+    char* m_motion;          // 324
+    char pad148[196];
+    CTargetRef* m_targetRef; // 524
+    char pad210[80];
+    char* m_vtable;          // 608
+    char pad264[1052];
+    CTracker m_tracker;      // 1664
+    char pad690[200];
+    unsigned char m_attackQueued; // 1880
+    unsigned char m_interrupted;  // 1881
+    char pad75A;
+    unsigned char m_retaliate; // 1883
 
-                char* vtbl = *(char**)((char*)self + 608);
-                char* adj = (char*)self + *(short*)(vtbl + 928);
-                (*(void (**)(void*))(vtbl + 932))(adj);
-            }
+    float Speed() const { return m_motion ? *(float*)(m_motion + 16) : 0.0f; }
+    int SetState(int state) {
+        char* entry = m_vtable + 608;
+        return (*(int (**)(void*, int))(entry + 4))((char*)this + *(short*)entry, state);
+    }
+    bool HasNoTarget() const { return m_targetRef == 0; }
+    CTarget* Target() const { return HasNoTarget() ? 0 : m_targetRef->m_target; }
+    void OnStopped() {
+        char* entry = m_vtable + 928;
+        (*(void (**)(void*))(entry + 4))((char*)this + *(short*)entry);
+    }
+    CPhysics* Physics() {
+        if (m_physics == 0)
+            AddPhysics__6CActorFv(this);
+        return m_physics;
+    }
+    float PlayerAngle() {
+        CTracker* t = &m_tracker;
+        float angle = t->m_angle;
+        return (angle < 0.0f) ? fn_801D3288(t) : angle;
+    }
+    float PlayerDistSq() {
+        CBoss* player = Player__6CLevelCFi(m_level, 0);
+        float dx = m_position.x - player->m_position.x;
+        float dz = m_position.z - player->m_position.z;
+        return dx * dx + dz * dz;
+    }
+    int TryRanged(float maxAngle) {
+        if (PlayerAngle() < maxAngle) {
+            float d = PlayerDistSq();
+            if (lbl_8031EB6C <= d && d <= lbl_8031EB70)
+                return SetState(21);
         }
+        return 0;
+    }
+    int TryClose() {
+        if (PlayerAngle() < 1.0471975803375244f && PlayerDistSq() < lbl_8031EB74)
+            return SetState(20);
+        return 0;
+    }
+};
+
+extern "C" void fn_801BB0E4(CBoss* self) {
+    if (self->Speed() > 0.5f && self->Target() != 0 && self->Target()->m_active != 0) {
+        self->Physics()->m_velocity.Zero();
+        self->OnStopped();
     }
 
-    if (*(char*)((char*)self + 108) == 0) {
+    if (self->m_animDone == 0) {
         return;
     }
 
-    if (*(char*)((char*)self + 1881) != 0) {
-        *(char*)((char*)self + 1881) = 0;
-        DispatchVtbl(self, 26);
-        return;
-    }
-
-    int res = 0;
-    if (*(char*)((char*)self + 1880) != 0) {
-        *(char*)((char*)self + 1880) = 0;
-        int r = x_rand2__Fii(0, 1);
-        if (r == 0) {
-            float f1 = *(float*)((char*)self + 1676);
-            if (f1 < 0.0f) {
-                fn_801D3288((char*)self + 1664);
-            }
-            if (f1 < 0.392699f) {
-                void* pl = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
-                float dz = *(float*)((char*)self + 80) - *(float*)((char*)pl + 80);
-                float dx = *(float*)((char*)self + 72) - *(float*)((char*)pl + 72);
-                float d2 = dz * dz + dx * dx;
-                if (d2 <= lbl_8031EB6C && d2 <= lbl_8031EB70) {
-                    DispatchVtbl(self, 21);
-                    res = 1;
-                }
-            }
-        } else if (r == 1) {
-            float f1 = *(float*)((char*)self + 1676);
-            if (f1 < 0.0f) {
-                fn_801D3288((char*)self + 1664);
-            }
-            if (f1 < 1.0472f) {
-                void* pl = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
-                float dz = *(float*)((char*)self + 80) - *(float*)((char*)pl + 80);
-                float dx = *(float*)((char*)self + 72) - *(float*)((char*)pl + 72);
-                float d2 = dz * dz + dx * dx;
-                if (d2 < lbl_8031EB74) {
-                    DispatchVtbl(self, 20);
-                    res = 1;
-                }
-            }
-        } else {
+    if (self->m_interrupted != 0) {
+        self->m_interrupted = 0;
+        self->SetState(26);
+    } else if (self->m_attackQueued != 0) {
+        self->m_attackQueued = 0;
+        switch (x_rand2__Fii(0, 1)) {
+        case 0:
+            if (self->TryRanged(0.39269909262657166f)) return;
+            break;
+        case 1:
+            if (self->TryClose()) return;
+            break;
+        default:
             return;
         }
-    } else if (*(char*)((char*)self + 1883) != 0) {
-        int r = x_rand2__Fii(0, 1);
-        if (r == 0) {
-            float f1 = *(float*)((char*)self + 1676);
-            if (f1 < 0.0f) {
-                fn_801D3288((char*)self + 1664);
-            }
-            if (f1 < 0.785398f) {
-                void* pl = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
-                float dz = *(float*)((char*)self + 80) - *(float*)((char*)pl + 80);
-                float dx = *(float*)((char*)self + 72) - *(float*)((char*)pl + 72);
-                float d2 = dz * dz + dx * dx;
-                if (d2 <= lbl_8031EB6C && d2 <= lbl_8031EB70) {
-                    DispatchVtbl(self, 21);
-                    res = 1;
-                }
-            }
+        self->SetState(4);
+    } else if (self->m_retaliate != 0) {
+        if (x_rand2__Fii(0, 1) == 0) {
+            if (self->TryRanged(0.7853981852531433f)) return;
         } else {
-            float f1 = *(float*)((char*)self + 1676);
-            if (f1 < 0.0f) {
-                fn_801D3288((char*)self + 1664);
-            }
-            if (f1 < 1.0472f) {
-                void* pl = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
-                float dz = *(float*)((char*)self + 80) - *(float*)((char*)pl + 80);
-                float dx = *(float*)((char*)self + 72) - *(float*)((char*)pl + 72);
-                float d2 = dz * dz + dx * dx;
-                if (d2 < lbl_8031EB74) {
-                    DispatchVtbl(self, 20);
-                    res = 1;
-                }
-            }
+            if (self->TryClose()) return;
         }
+        self->SetState(4);
     } else {
-        DispatchVtbl(self, 4);
-        return;
+        self->SetState(4);
     }
-
-    if (res == 0) {
-        DispatchVtbl(self, 4);
-    }
-}
 }
