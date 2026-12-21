@@ -1982,5 +1982,51 @@
    "CDebugI_PrintToScreen_802269B0",
    "CDebugI::PrintToScreen_802269B0"
   ]
+ ],
+ "fn_8018988c.o": [
+  [
+   "CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
+  ]
+ ],
+ "fn_8015e98c.o": [
+  [
+   "ScreenWidth__5CGameCFv",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGameCFv",
+   "CGame::ScreenHeight"
+  ]
+ ],
+ "fn_8015c890.o": [
+  [
+   "ScreenWidth__5CGameCFv",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGameCFv",
+   "CGame::ScreenHeight"
+  ]
+ ],
+ "fn_801a1028.o": [
+  [
+   "ScreenWidth__5CGameCFv",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGameCFv",
+   "CGame::ScreenHeight"
+  ]
+ ],
+ "fn_801624f8.o": [
+  [
+   "SetNumberOfReincarnationsLeft__8CCreatureFi",
+   "CCreature::SetNumberOfReincarnationsLeft"
+  ],
+  [
+   "__18CCreatureRespawnerPvf",
+   "CCreatureRespawner::__ct"
+  ]
  ]
 }
