@@ -1,86 +1,113 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016e2c8
-// Address: 0x8016E2C8 - 0x8016E51C (size 0x254)
-// Symbol: fn_8016E2C8
+// Vexx (GJXP51) - 0x8016E2C8 - 0x8016E51C (size 0x254)
+//
+// Hangs the player 0.7 below the middle of the two points being gripped and
+// clears the collision settings.
+// Owns .rodata 0x8027A18C-0x8027A194, so the float constants must stay literals.
 
 struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+};
+
+struct matrix4 {
+    float m[16];
+
+    vector3 Transform(const vector3& v) const {
+        return vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12], m[1] * v.x + m[5] * v.y + m[9] * v.z + m[13],
+                       m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14]);
+    }
+};
+
+struct CActor;
+extern "C" CActor* Refresh__6CActorCFv(const CActor*);
+
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad0[50];
+    unsigned char m_flags;   // 50
+    char pad33[64 - 51];
+    unsigned int m_settings; // 64
+    unsigned int m_state;    // 68
+    vector3 m_position;      // 72
+    char pad54[124 - 84];
+    CActor* m_parent;        // 124
+    char pad80[328 - 128];
+    matrix4 m_transform;     // 328
+    char pad188[608 - 392];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    SLOTS10(71_)
+    SLOTS10(81_)
+    virtual void slot91();
+    virtual void slot92();
+    virtual void slot93();
+    virtual void slot94();
+    virtual void slot95();
+    virtual void slot96();
+    virtual void UpdateTransform(CActor* parent); // +776
+
+    const vector3& Position() const { return m_position; }
+    CActor* Parent() const { return m_parent != 0 ? Refresh__6CActorCFv(m_parent) : 0; }
+    const matrix4& WorldMatrix() {
+        if (m_flags != 0) {
+            UpdateTransform(Parent());
+            m_flags = 0;
+        }
+        return m_transform;
+    }
+};
+
+struct CTwoActorGrip {
+    CActor* m_left;        // 0
+    CActor* m_right;       // 4
+    int m_8;
+    vector3 m_leftOffset;  // 12
+    vector3 m_rightOffset; // 24
+
+    vector3 Left() const { return m_left->WorldMatrix().Transform(m_leftOffset); }
+    vector3 Right() const { return m_right->WorldMatrix().Transform(m_rightOffset); }
+};
+
+struct CPlayerObject : CActor {
+    char pad264[14340 - 612];
+    CTwoActorGrip m_grip;  // 14340
+
+    const CTwoActorGrip& Grip() const { return m_grip; }
 };
 
 extern "C" {
-extern const float lbl_8027A18C; // 0.5f
-extern const float lbl_8027A190; // 0.7f
-
-void* Refresh__6CActorCFv(void*);
-void SetPosition__6CActorFRC7vector3(void*, const vector3&);
-void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
-
-static inline void refreshFlagged(char* obj)
-{
-    if ((unsigned char)obj[50] != 0) {
-        char* desc = *(char**)(obj + 608) + 776;
-        char* adjusted = obj + *(short*)desc;
-        void* parent = *(void**)(obj + 124);
-        void* refreshed;
-        if (parent != 0) {
-            refreshed = Refresh__6CActorCFv(parent);
-        } else {
-            refreshed = 0;
-        }
-        (*(void (**)(char*, void*))(desc + 4))(adjusted, refreshed);
-        obj[50] = 0;
-    }
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 }
 
-static inline void transformPoint(const float* m, float px, float py,
-                                  float pz, float* out)
-{
-    float t0 = m[4] * py;
-    float t1 = m[5] * py;
-    float t2 = m[6] * py;
-    float a0 = m[0] * px + t0;
-    float a1 = m[1] * px + t1;
-    float a2 = m[2] * px + t2;
-    float b0 = m[8] * pz + a0;
-    float b1 = m[9] * pz + a1;
-    float b2 = m[10] * pz + a2;
-    out[0] = b0 + m[12];
-    out[1] = b1 + m[13];
-    out[2] = b2 + m[14];
-}
-
-void fn_8016E2C8(char* self)
-{
-    char* objX = *(char**)(self + 14340);
-    char* base = self + 14340;
-    refreshFlagged(objX);
-
-    float pa[3];
-    transformPoint((float*)(objX + 328), *(float*)(base + 12),
-                   *(float*)(base + 16), *(float*)(base + 20), pa);
-
-    do { } while (0);
-    char* base2 = self + 14340;
-    char* objY = *(char**)(base2 + 4);
-    refreshFlagged(objY);
-
-    float pb[3];
-    transformPoint((float*)(objY + 328), *(float*)(base2 + 24),
-                   *(float*)(base2 + 28), *(float*)(base2 + 32), pb);
-
-    float sum[3];
-    sum[0] = pa[0] + pb[0];
-    sum[1] = pa[1] + pb[1];
-    sum[2] = pa[2] + pb[2];
-
-    vector3 out;
-    out.x = sum[0] * lbl_8027A18C;
-    out.y = lbl_8027A190 - sum[1] * lbl_8027A18C;
-    out.z = sum[2] * lbl_8027A18C;
-
-    SetPosition__6CActorFRC7vector3(self, out);
-
-    *(int*)(self + 0x44) |= 2;
-    *(int*)(self + 0x40) &= ~0x20;
+extern "C" void fn_8016E2C8(CPlayerObject* self) {
+    vector3 position = (self->Grip().Left() + self->Grip().Right()) * 0.5f;
+    position.y -= 0.7f;
+    SetPosition__6CActorFRC7vector3(self, position);
+    self->m_state |= 2;
+    self->m_settings &= ~0x20;
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x40000);
-}
 }
