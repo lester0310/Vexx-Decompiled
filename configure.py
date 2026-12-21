@@ -401,7 +401,7 @@ config.libs = [
             Object(Matching, "game/player_shadow_energy.cpp"),
             Object(Matching, "game/player_heart_absorb.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_power_gauge.cpp"),
-            Object(NonMatching, "game/player_suit_transform.cpp"),
+            Object(Matching, "game/player_suit_transform.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_suit_revert.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_suit_fx.cpp"),
             Object(Matching, "game/player_jump_transitions.cpp", extra_cflags=["-mps-float"]),

@@ -1885,6 +1885,7 @@ game/player_power_gauge.cpp:
 
 game/player_suit_transform.cpp:
 	.text       start:0x80188810 end:0x80188AF4
+	.rodata     start:0x8027C2D8 end:0x8027C2E8
 
 game/player_suit_revert.cpp:
 	.text       start:0x80188AF4 end:0x80188C9C
