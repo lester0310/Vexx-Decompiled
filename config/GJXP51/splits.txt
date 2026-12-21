@@ -342,6 +342,7 @@ game/collision_octree_unload.cpp:
 
 game/collision_octree_traverse.cpp:
 	.text       start:0x8011F39C end:0x8011F680
+	.rodata     start:0x8026E0C4 end:0x8026E0C8
 
 game/collision_octree_query.cpp:
 	.text       start:0x8011F680 end:0x80120284
