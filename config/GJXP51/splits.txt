@@ -1832,6 +1832,7 @@ game/player_carry_weight.cpp:
 
 game/player_carry_align.cpp:
 	.text       start:0x801847CC end:0x80184B88
+	.rodata     start:0x8027C1DC end:0x8027C200
 
 game/player_interact_push.cpp:
 	.text       start:0x80184B88 end:0x80184CA8
