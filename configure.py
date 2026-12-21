@@ -378,7 +378,7 @@ config.libs = [
             Object(NonMatching, "game/player_portal_cross.cpp"),
             Object(Matching, "game/player_carry_pickup.cpp"),
             Object(Matching, "game/player_carry_attach.cpp"),
-            Object(NonMatching, "game/player_carry_hold.cpp"),
+            Object(Matching, "game/player_carry_hold.cpp"),
             Object(NonMatching, "game/player_carry_throw.cpp"),
             Object(Matching, "game/player_carry_drop.cpp"),
             Object(Matching, "game/player_carry_walk.cpp"),
