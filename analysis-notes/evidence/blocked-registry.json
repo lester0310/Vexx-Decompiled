@@ -1241,5 +1241,12 @@
     "total": 248,
     "class": "register-matrix",
     "notes": "fog_debug_fonts_spatial_trees_suite near-miss (best 176/248, 2026-12-19). Per-tag stack staging offsets (r1+8 / 10-11 / 12 / 14-15 / 16-19) do not follow a single-array pattern. Reverted to stub; see units/fog_debug_fonts_spatial_trees_suite/index.md."
+  },
+  {
+    "unit": "fn_8019cec0",
+    "matched": 1424,
+    "total": 1424,
+    "class": "resolved",
+    "notes": "Matched 2026-12-21. Guarded countdown and separate owner slot keep the string address in r6. See units/fn_8019cec0/index.md."
   }
 ]

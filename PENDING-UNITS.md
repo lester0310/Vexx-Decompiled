@@ -21,7 +21,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8015af68 | 81.2% | 0/1 fn | 1.7 KB | next: `fn_8015AF68` 81.2% (1.7 KB)
 - [ ] fn_8019f37c | 80.6% | 0/1 fn | 936 B | next: `fn_8019F37C` 80.6% (936 B) | PS2 name: `MiniGame::CRingsGameReferee::Update` (high)
 - [ ] fn_80170d80 | 80.4% | 0/1 fn | 880 B | next: `fn_80170D80` 80.4% (880 B) | PS2 name: `CPlayerObject::PoleClimbAdvance` (medium)
-- [ ] fn_8019cec0 | 80.2% | 0/1 fn | 1.4 KB | next: `fn_8019CEC0` 80.2% (1.4 KB) | PS2 name: `MiniGame::CMiniGameReferee::Setup` (high)
 - [ ] setup_13cplayerobjectfv | 80.0% | 0/1 fn | 1.4 KB | next: `Setup__13CPlayerObjectFv` 80.0% (1.4 KB)
 - [ ] fn_801706d0 | 79.7% | 0/1 fn | 696 B | next: `fn_801706D0` 79.7% (696 B) | PS2 name: `CPlayerObject::PoleIdleAdvance` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 79.5% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 79.5% (2.9 KB)

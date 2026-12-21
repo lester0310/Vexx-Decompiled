@@ -137,40 +137,60 @@ extern "C" void fn_8019CEC0(char* self) {
 
     int p;
     if (shadowCount > 0) {
-        p = shadowCount;
-        float f31_val = lbl_8027D880;
-        int idx = 0;
+        // Keep the initial count separate from the loop test. This keeps
+        // the SpawnShadowVexx address in the call sequence on ProDG.
+        int remaining;
         do {
+            remaining = shadowCount;
+        } while (0);
+
+        Vec3 position;
+        Vec3* spawnPos = &position;
+        float heightOffset = lbl_8027D880;
+        int idx = 0;
+        p = remaining;
+        while (p != 0) {
             char* vtbl = *(char**)(self + 608);
             typedef void (*VFn)(void*, int, void*, const char*);
             VFn fn = *(VFn*)(vtbl + 108);
             fn(self + *(short*)(vtbl + 104), 6, self, lbl_8027D86C);
 
-            void* sp520 = *(void**)(self + 520);
-            void* actor29 = (sp520 != 0) ? __opP6CActor__Ct8safe_ptr1Z6CActor((char*)sp520 + 36) : 0;
+            void* actorSource = *(void**)(self + 520);
+            void* associate = (actorSource != 0) ? __opP6CActor__Ct8safe_ptr1Z6CActor((char*)actorSource + 36) : 0;
             char* target = *(char**)((unsigned int)idx + (unsigned int)spawnPoints);
 
-            link__t8safe_ptr1Z6CActorP6CActor((char*)AddAssociatesIntermediate(actor29) + 36, target);
+            link__t8safe_ptr1Z6CActorP6CActor((char*)AddAssociatesIntermediate(associate) + 36, target);
 
-            Vec3 pos = *(Vec3*)(*(char**)((unsigned int)idx + (unsigned int)spawnPoints) + 72);
-            pos.y += f31_val;
-            SetPosition__6CActorFRC7vector3(actor29, &pos);
+            char* spawnPoint = *(char**)((unsigned int)idx + (unsigned int)spawnPoints);
+            const int* xyz = (const int*)(spawnPoint + 72);
+            int xBits = xyz[0];
+            int yBits = xyz[1];
+            int zBits = xyz[2];
+            ((int*)&position)[0] = xBits;
+            ((int*)spawnPos)[1] = yBits;
+            ((int*)spawnPos)[2] = zBits;
+            position.y += heightOffset;
+            SetPosition__6CActorFRC7vector3(associate, spawnPos);
 
             vtbl = *(char**)(self + 608);
             typedef void* (*VFn872)(void*);
             VFn872 fn872 = *(VFn872*)(vtbl + 876);
-            void* r30 = fn872(self + *(short*)(vtbl + 872));
+            void* shadow = fn872(self + *(short*)(vtbl + 872));
 
             char* target2 = *(char**)((unsigned int)idx + (unsigned int)spawnPoints);
             idx += 4;
-            SetPosition__6CActorFRC7vector3(r30, target2 + 72);
-            *(void**)((char*)r30 + 616) = actor29;
-            fn_801936B4(actor29, r30);
-            char* s_tmp = self;
-            do {} while (0);
-            fn_8019BA54(r30, s_tmp + 72);
-            SpawnActor__6CLevelFP6CActorP6CActor(*(void**)(self + 88), r30, 0);
-        } while (--p != 0);
+            SetPosition__6CActorFRC7vector3(shadow, target2 + 72);
+            // Keep the owner field address separate from its store.
+            void** ownerSlot;
+            do {
+                ownerSlot = (void**)((char*)shadow + 616);
+            } while (0);
+            *ownerSlot = associate;
+            fn_801936B4(associate, shadow);
+            fn_8019BA54(shadow, self + 72);
+            SpawnActor__6CLevelFP6CActorP6CActor(*(void**)(self + 88), shadow, 0);
+            --p;
+        }
     }
 
     *(int*)(self + 684) = shadowCount;
@@ -189,11 +209,11 @@ extern "C" void fn_8019CEC0(char* self) {
         *(int*)(player + 1468) = p;
     }
 
-    int r24 = 0;
+    int shadowIndex = 0;
     for (p = 0; p < *(int*)(self + 684) + 1; ++p) {
         char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), p);
         if (!((CPlayer*)player)->HasController()) {
-            fn_801933F0(player, r24);
+            fn_801933F0(player, shadowIndex);
             char* actor = (char*)new SpawnStorage;
             fn_801F06D0(actor, 1);
             void* lvl = *(void* volatile*)(self + 88);
@@ -227,7 +247,7 @@ extern "C" void fn_8019CEC0(char* self) {
                 ((int*)rot)[2] = a2;
             }
             float retAngle = fn_800D55A0(player, self + 72);
-            r24++;
+            shadowIndex++;
             rot->y += retAngle;
         }
     }
