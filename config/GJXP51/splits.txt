@@ -1482,6 +1482,7 @@ game/fn_80175520.cpp:
 
 game/fn_80175754.cpp:
 	.text       start:0x80175754 end:0x80175974
+	.rodata     start:0x8027A4A8 end:0x8027A4B0
 
 game/cplayerobject_moveactivehandclimbing.cpp:
 	.text       start:0x80175974 end:0x80175A7C
