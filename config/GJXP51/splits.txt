@@ -4978,6 +4978,7 @@ game/fn_801b21e0.cpp:
 
 game/bosses_csumo.cpp:
 	.text       start:0x801B22DC end:0x801B2574
+	.rodata     start:0x80281A38 end:0x80281A4C
 
 game/fn_801b2574.cpp:
 	.text       start:0x801B2574 end:0x801B263C
