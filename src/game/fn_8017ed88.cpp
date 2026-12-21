@@ -1,123 +1,194 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017ed88
-// Address: 0x8017ED88 - 0x8017F180 (size 0x3F8)
+// Vexx (GJXP51) - 0x8017ED88 - 0x8017F180 (size 0x3F8)
+//
+// Runs while enemies are holding the player. Drops dead holders from the list,
+// raises or decays the break-free meter from the stick, and releases everyone
+// once it passes the limit.
+// PS2 name: CPlayerObject::ManageInhibitedState(float)
+// Built with -mps-float. Owns .rodata 0x8027A788-0x8027A7A0, so the float
+// constants must stay literals.
+
+struct CActor;
+
+struct safe_ptr {
+    int m_links[2];
+    CActor* m_actor; // 8
+};
+
+struct CActorNode {
+    CActorNode* m_next; // 0
+    CActorNode* m_prev;
+    safe_ptr m_value;   // 8
+};
+
+struct CActorIterator {
+    CActorNode* m_node;
+
+    
+    safe_ptr& operator*() const { return m_node->m_value; }
+    CActorIterator& operator++() {
+        m_node = m_node->m_next;
+        return *this;
+    }
+    bool operator!=(const CActorIterator& o) const { return m_node != o.m_node; }
+};
+
+struct CActorList;
 
 extern "C" {
-int empty__Q25x_std_list(void*);
-void begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*, void*);
-void SetThickness__4CFogPc(void*, void*);
-void erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(void*, void*, void*);
-int fn_8019826C(void*);
-extern void* _g_JinxedGame;
-void fn_80043B9C(void*, void*, int, int, int, int, int);
-void* __rf__17safe_ptrCFv(void*);
-void fn_8017A820(void*, int);
-extern void* lbl_80309C0C;
-extern const char* lbl_8027A75C;
-extern const char* lbl_80273BF4;
-extern const char* lbl_8027A774;
+bool empty__Q25x_std_list(const CActorList*);
+CActorIterator begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(CActorList*, ...);
+CActorIterator SetThickness__4CFogPc(CActorList*, ...); // list::end()
+CActorIterator erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(CActorList*, CActorIterator, ...);
+CActor* __rf__17safe_ptrCFv(const safe_ptr*);
+}
+
+struct CActorList {
+    int m_data[5];
+
+    bool empty() const { return empty__Q25x_std_list(this); }
+    CActorIterator begin() { return begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(this); }
+    CActorIterator end() { return SetThickness__4CFogPc(this); }
+    void erase(CActorIterator it) { erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(this, it); }
+};
+
+static inline float Max(float a, float b) { return a >= b ? a : b; }
+
+struct CHealth {
+    int m_0;
+    float m_amount; // 4
+};
+
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad0[512];
+    CHealth* m_health;   // 512
+    char pad204[608 - 516];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    virtual void slot51();
+    virtual void slot52();
+    virtual void slot53();
+    virtual void Release(CActor* from, int reason, int a, int b); // +432
+    SLOTS10(55_)
+    SLOTS10(65_)
+    virtual void slot75();
+    virtual void SetState(int state); // +608
+
+    bool IsDead() const { return m_health == 0 || m_health->m_amount <= 0.0f; }
+};
+
+struct CHistories;
+struct CHistoryItem;
+
+struct CGame {
+    char pad0[176];
+    CHistories* m_histories; // 176
+};
+
+struct CPlayerObject : CActor {
+    char pad264[1296 - 612];
+    float m_breakLimit;     // 1296
+    float m_decayInterval;  // 1300
+    float m_breakPerMash;   // 1304
+    float m_breakDecay;     // 1308
+    float m_struggleLimit;  // 1312
+    char pad524[2124 - 1316];
+    int m_carried;          // 2124
+    char pad850[2756 - 2128];
+    CActorList m_inhibitors; // 2756
+    int m_wasInhibited;     // 2776
+    float m_decayTimer;     // 2780
+    float m_break;          // 2784
+    char padAE4[2804 - 2788];
+    void* m_meter;          // 2804
+    char padAF8[3376 - 2808];
+    int m_controlLocked;    // 3376
+
+    void DecayBreak() {
+        m_break -= m_breakDecay;
+        m_break = Max(m_break, 0.0f);
+    }
+    void ResetDecay() { m_decayTimer = 0.0f; }
+};
+
+extern "C" {
+extern CGame* _g_JinxedGame;
+extern char lbl_80309C0C[];
+extern const char lbl_8027A75C[]; // "Inhib. Break : %6.3f"
+extern const char lbl_8027A774[]; // "Inhib. Scale : %d"
+extern const char lbl_80273BF4[]; // history path
+
+int fn_8019826C(CPlayerObject*);
+void fn_80043B9C(CGame*, void* meter, int value, int, int, int, int);
+void fn_8017A820(CPlayerObject*, int);
+CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(CHistories*, const char*, unsigned short);
+int fn_80043CC8(CGame*, CHistoryItem*);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
-void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-int fn_80043CC8(void*, void*);
+}
 
-void fn_8017ED88(void* self, float dt) {
-    void* list2756 = (char*)self + 2756;
-    int isNotEmpty = empty__Q25x_std_list(list2756) ^ 1;
+static inline void SetMeter(CPlayerObject* self, int value) { fn_80043B9C(_g_JinxedGame, self->m_meter, value, 0, 0, 1, 0); }
 
-    if (isNotEmpty != 0) {
-        void* it[2];
-        begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(it, list2756);
-        void* end[2];
-        SetThickness__4CFogPc(end, list2756);
-
-        while (it[0] != end[0]) {
-            void* node = it[0];
-            if (*(void**)((char*)node + 16) == 0) {
-                void* next[2];
-                erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(next, list2756, &node);
+extern "C" void fn_8017ED88(CPlayerObject* self, float elapsed) {
+    bool inhibited = !self->m_inhibitors.empty();
+    if (inhibited) {
+        for (CActorIterator it = self->m_inhibitors.begin(), end = self->m_inhibitors.end(); it != end; ++it) {
+            if ((*it).m_actor == 0) {
+                erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(&self->m_inhibitors, it);
             }
-            it[0] = *(void**)it[0];
         }
-
-        if (*(void**)((char*)self + 3376) == 0 && fn_8019826C(self) != 0) {
-            *(float*)((char*)self + 2784) += *(float*)((char*)self + 1304);
-            *(float*)((char*)self + 2780) = 0.0f;
+        if (!self->m_controlLocked && fn_8019826C(self)) {
+            self->m_break += self->m_breakPerMash;
+            self->ResetDecay();
         } else {
-            *(float*)((char*)self + 2780) += dt;
-            if (*(float*)((char*)self + 2780) > *(float*)((char*)self + 1300)) {
-                float v = *(float*)((char*)self + 2784) - *(float*)((char*)self + 1308);
-                *(float*)((char*)self + 2784) = (v < 0.0f) ? 0.0f : v;
-                *(float*)((char*)self + 2780) = 0.0f;
+            self->m_decayTimer += elapsed;
+            if (self->m_decayTimer > self->m_decayInterval) {
+                self->DecayBreak();
+                self->ResetDecay();
             }
         }
-
-        float f13 = *(float*)((char*)self + 2784) / *(float*)((char*)self + 1296);
-        int val = (int)((1.0f - f13) * 100.0f);
-        void* game = *(void**)&_g_JinxedGame;
-        fn_80043B9C(game, *(void**)((char*)self + 2804), val, 0, 0, 1, 0);
-
-        if (*(float*)((char*)self + 2784) > *(float*)((char*)self + 1312)) {
-            char* vtbl = *(char**)((char*)self + 608);
-            char* adj = (char*)self + *(short*)(vtbl + 608);
-            (*(void (**)(void*, int))(vtbl + 612))(adj, 161);
+        SetMeter(self, (int)((1.0f - self->m_break / self->m_breakLimit) * 100.0f));
+        if (self->m_break > self->m_struggleLimit) {
+            self->SetState(161);
         }
-
-        int cond = 0;
-        if (*(float*)((char*)self + 2784) <= *(float*)((char*)self + 1296)) {
-            if (empty__Q25x_std_list(list2756) == 0) {
-                void* p512 = *(void**)((char*)self + 512);
-                if (p512 == 0 || *(float*)((char*)p512 + 4) <= 0.0f) {
-                    cond = 1;
-                }
+        if (self->m_break > self->m_breakLimit || self->m_inhibitors.empty() || self->IsDead()) {
+            SetMeter(self, -10);
+            for (CActorIterator it = self->m_inhibitors.begin(), end = self->m_inhibitors.end(); it != end; ++it) {
+                __rf__17safe_ptrCFv(&*it)->Release(self, 6, 0, 0);
+                erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(&self->m_inhibitors, it);
             }
-        }
-
-        if (cond == 0) {
-            fn_80043B9C(*(void**)&_g_JinxedGame, *(void**)((char*)self + 2804), -10, 0, 0, 1, 0);
-
-            void* it2[2];
-            begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(it2, list2756);
-            void* end2[2];
-            SetThickness__4CFogPc(end2, list2756);
-
-            while (it2[0] != end2[0]) {
-                void* obj = __rf__17safe_ptrCFv((char*)it2[0] + 8);
-                char* vtbl = *(char**)((char*)obj + 608);
-                char* adj = (char*)obj + *(short*)(vtbl + 432);
-                (*(void (**)(void*, void*, int, int, int))(vtbl + 436))(adj, self, 6, 0, 0);
-
-                void* next2[2];
-                void* node2 = it2[0];
-                erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(next2, list2756, &node2);
-                it2[0] = *(void**)it2[0];
-            }
-
-            void* p512_2 = *(void**)((char*)self + 512);
-            if (p512_2 != 0 && *(float*)((char*)p512_2 + 4) > 0.0f) {
-                if (*(int*)((char*)self + 2124) != 0) {
-                    char* vtbl = *(char**)((char*)self + 608);
-                    char* adj = (char*)self + *(short*)(vtbl + 608);
-                    (*(void (**)(void*, int))(vtbl + 612))(adj, 162);
+            if (!self->IsDead()) {
+                if (self->m_carried) {
+                    self->SetState(162);
                 } else {
                     fn_8017A820(self, 1);
                 }
             }
         }
-
-        *(int*)((char*)self + 2776) = 1;
-        void* debugI = &lbl_80309C0C;
-        CDebugI_PrintToScreen_802269B0(debugI, lbl_8027A75C, 10.0f, 320.0f, *(float*)((char*)self + 2784));
-
-        void* gm = *(void**)&_g_JinxedGame;
-        void* histories = *(void**)((char*)gm + 176);
-        void* histItem = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 66);
-        int hRes = fn_80043CC8(gm, histItem);
-        CDebugI_PrintToScreen_802269B0(debugI, lbl_8027A774, 10.0f, 350.0f, hRes);
+        self->m_wasInhibited = 1;
+        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_8027A75C, 10.0f, 320.0f, self->m_break);
+        CGame* game = _g_JinxedGame;
+        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_8027A774, 10.0f, 350.0f,
+                                       fn_80043CC8(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 66)));
     } else {
-        if (*(int*)((char*)self + 2776) != 0) {
-            void* game = *(void**)&_g_JinxedGame;
-            fn_80043B9C(game, *(void**)((char*)self + 2804), -10, 0, 0, 1, 0);
+        if (self->m_wasInhibited) {
+            SetMeter(self, -10);
+            self->m_wasInhibited = inhibited;
         }
-        *(int*)((char*)self + 2776) = isNotEmpty;
     }
-}
 }
