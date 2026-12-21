@@ -1115,3 +1115,26 @@ Lever: `const float& limit = lbl_X;` with an `extern const float`, then compare 
 
 Symptom: `crclr 4*cr1+eq` before calls to `list::begin`, `end` or `erase`.
 Lever: declare the helper with a trailing `...`. Verified in `fn_8017ed88` and `player_water_buoyancy`.
+
+## Literal constants change float register allocation (2026-12-21)
+
+A float read through `extern const float lbl_...` can take a different register
+from the same value written as a literal. In `fn_8013156C` and `fn_801312A4`
+the running sum and the first extent swap f11/f12 until the initial value is
+`0.0f`. When only FPR names differ, try literals for the function's constants
+before permuting declarations. Literals land in the unit's own `.rodata`, so
+`verify_unit.py` still fails the function until that section is owned and
+identical. Use `tools/diff/check_literal_pool.py` to confirm that nothing else differs.
+
+## Variadic call returning int (2026-12-21)
+
+`fn_8012C2C8` and `fn_8012CF3C` were one `mr` short with printf declared `void`.
+Declaring it as returning `int` gives the retail argument schedule. The result
+does not need to be used.
+
+## Empty switch cases shape the compare tree (2026-12-21)
+
+GCC balances a switch by its case nodes, including cases that only `break`.
+In `Open__17CCompiledTextPartFPCv` the retail tree needed a range below and
+a range above the active cases (`case 0..3: break;` and `case 11: case 12:
+break;`). A `ble`/`bgt` straight to the end label is the sign of such ranges.

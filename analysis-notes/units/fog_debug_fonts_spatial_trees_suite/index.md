@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 284/350
+score: 291/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -367,13 +367,39 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   - CEmitSimple::Render indexes through `At` accessors that return references.
   - 23 failing functions are still 4-byte stubs; 43 have a body.
 
+- 2026-12-21 — Verified **284 → 291/350** with `tools/verify_unit.py --all` (59
+  failures, 0 asm instructions, DOL SHA-1 OK, no exact function lost).
+  **Matched:** Open__17CCompiledTextPartFPCv (158/158), fn_80126488 (34/34),
+  fn_801275B8 (71/71), fn_8012BEE0 (117/117), fn_801346F8 (46/46),
+  x_fmod__Fff (67/67), x_ldexp__Ffi (53/53).
+  - Open: empty case groups 0-3 and 11-12 give the retail compare tree.
+  - fn_80126488: int-parameter color setter called on a volatile member keeps
+    one zero register; `float zero` declared before the object pointer orders
+    the `mr`.
+  - fn_8012BEE0: `for (;;)` loops with `s + 24` written at each use, and the
+    loop test's `used` value stored to the stack local.
+  - fn_801346F8: allocation assigned inside the read call's argument list.
+  - x_fmod: inline floor helper that reuses `exp` as the bit counter, with 20
+    bytes of union padding.
+- 2026-12-21 — **Six more functions have exact code but are not counted**:
+  ApplyDistanceFogSettings, fn_8012C2C8, fn_8012CF3C, fn_801312A4, fn_8013156C
+  and fn_80135674. They use compiler-pooled float literals (or the int-to-float
+  bias), so `verify_unit.py` fails them until this unit owns a byte-identical
+  `.rodata`. `python3 tools/diff/check_literal_pool.py game/fog_debug_fonts_spatial_trees_suite`
+  confirms that only the literal relocations differ and that every literal's
+  bytes equal the retail constant. objdiff already counts some of these, which is
+  why the dashboard total is higher than the verifier's.
+  - For ApplyDistanceFogSettings, fn_801312A4 and fn_8013156C, no
+    named-constant form tried so far matches. The original used literals.
+  - fn_8012C2C8 / fn_8012CF3C: declare printf as returning `int`.
+
 ## Blockers
 
 - x_sqrt__Ff / x_1oversqrt__Ff: square root and reciprocal square root
   routines using ps_rsqrte; parked as FP watch-items.
-- fn_80126488: volatile base pins the zero-store order, but the self[0x44]
-  extern-address store is deferred past the float stores and the zero constant
-  splits into two registers; retail keeps the 0x44 store first and one r0.
+- `.rodata` ownership: literal-based functions cannot pass `verify_unit.py`
+  until the unit's float constants are all literals in retail order and the
+  range is added to `splits.txt`. Prefer a named `extern const` when it matches.
 
 ## Sources
 

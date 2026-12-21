@@ -965,38 +965,50 @@ extern float lbl_8026EB3C;
 extern float lbl_8026EB40;
 extern float lbl_8026EB44;
 
+struct FogManagerView {
+    int pad[17];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void SetFog(float nearDist, float farDist, float density);
+};
+
+struct FogSettings {
+    float f0;
+    float density;
+    float nearDist;
+    float farDist;
+};
+
+static inline float clamp_fog_density(float value, float low, float high) {
+    return value <= low ? low : (value >= high ? high : value);
+}
+
+static inline float fog_far_distance(float nearDist, float farDist, float density) {
+    if (density > 0.01f) {
+        farDist = nearDist + (farDist - nearDist) / density;
+    }
+    return farDist;
+}
+
 // 0x80125D6C (232 bytes): ApplyDistanceFogSettings__4CFogCFv — clamp density
 // to [lbl_8026EB3C, lbl_8026EB40] and dispatch virtual fog-range call on
 // _g_pFogManager->vtable[+64/+68].
 void ApplyDistanceFogSettings__4CFogCFv(void* self) {
-    char* fm = (char*)_g_pFogManager;
-    if (fm != 0) {
-        float d = *(float*)((char*)self + 4);
-        float clamped = lbl_8026EB3C;
-        float hi = lbl_8026EB40;
-        if (d > clamped) {
-            clamped = d;
-            if (d >= hi) {
-                clamped = hi;
-            }
-        }
-        if (clamped == lbl_8026EB40 || clamped < lbl_8026EB44) {
-            char* vt = *(char**)(fm + 68);
-            short delta = *(short*)(vt + 64);
-            void (*fn)(void*, float, float, float) =
-                *(void (**)(void*, float, float, float))(vt + 68);
-            fn(fm + delta, *(float*)((char*)self + 8), *(float*)((char*)self + 12), clamped);
+    const FogSettings* fog = (const FogSettings*)self;
+    FogManagerView* manager = (FogManagerView*)_g_pFogManager;
+    if (manager != 0) {
+        float clamped = clamp_fog_density(fog->density, 0.0f, 1.0f);
+        float density = fog->density;
+        if (clamped == 1.0f || clamped < 0.01f) {
+            manager->SetFog(fog->nearDist, fog->farDist, clamped);
         } else {
-            char* vt = *(char**)(fm + 68);
-            float nearDist = *(float*)((char*)self + 8);
-            float farDist = *(float*)((char*)self + 12);
-            short delta = *(short*)(vt + 64);
-            void (*fn)(void*, float, float, float) =
-                *(void (**)(void*, float, float, float))(vt + 68);
-            if (d > lbl_8026EB44) {
-                farDist = nearDist + (farDist - nearDist) / d;
-            }
-            fn(fm + delta, nearDist, farDist, d);
+            manager->SetFog(fog->nearDist,
+                            fog_far_distance(fog->nearDist, fog->farDist, density), density);
         }
     }
 }
@@ -1210,40 +1222,53 @@ extern "C" {
 extern float lbl_8026EBB0;
 extern int lbl_802B1528[];
 
+struct ParticleColor {
+    signed char r, g, b, a;
+
+    void Set(int red, int green, int blue, int alpha) volatile {
+        a = alpha;
+        r = red;
+        b = blue;
+        g = green;
+    }
+};
+
+struct ParticleVars {
+    float f00, f04, f08, f0c;
+    int i10, i14, i18;
+    ParticleColor startColor;
+    int i20, i24, i28, i2c;
+    float f30, f34, f38, f3c;
+    ParticleColor endColor;
+    void* vtable;
+};
+
 // 0x80126488 (136 bytes): fn_80126488 — ctor: install the lbl_802B1528
 // singleton at self[0x44], then zero eight floats (lbl_8026EBB0), seven
 // int words and six bytes, and set the two flag bytes self[0x1f]/self[0x43]
 // to -1. A volatile char base pins the retail store/addi interleave; the
 // float is loaded once into an FPR and reused (retail f0). Returns self.
 void* fn_80126488(void* self) {
-    volatile char* p = (volatile char*)self;
-    char* base1c = (char*)self + 0x1c;
-    char* base40 = (char*)self + 0x40;
-    float z = lbl_8026EBB0;
-    *(volatile void**)(p + 0x44) = lbl_802B1528;
-    *(volatile float*)(p + 0x00) = z;
-    *(volatile float*)(p + 0x04) = z;
-    *(volatile float*)(p + 0x08) = z;
-    *(volatile float*)(p + 0x0c) = z;
-    base1c[3] = (char)-1;
-    p[0x1c] = 0;
-    base1c[2] = 0;
-    base1c[1] = 0;
-    *(volatile float*)(p + 0x3c) = z;
-    *(volatile int*)(p + 0x20) = 0;
-    *(volatile int*)(p + 0x24) = 0;
-    *(volatile int*)(p + 0x28) = 0;
-    *(volatile int*)(p + 0x2c) = 0;
-    *(volatile float*)(p + 0x30) = z;
-    *(volatile float*)(p + 0x34) = z;
-    *(volatile float*)(p + 0x38) = z;
-    base40[3] = (char)-1;
-    p[0x40] = 0;
-    base40[2] = 0;
-    base40[1] = 0;
-    *(volatile int*)(p + 0x18) = 0;
-    *(volatile int*)(p + 0x10) = 0;
-    *(volatile int*)(p + 0x14) = 0;
+    float zero = lbl_8026EBB0;
+    volatile ParticleVars* vars = (volatile ParticleVars*)self;
+    vars->vtable = lbl_802B1528;
+    vars->f00 = zero;
+    vars->f04 = zero;
+    vars->f08 = zero;
+    vars->f0c = zero;
+    vars->startColor.Set(0, 0, 0, -1);
+    vars->f3c = zero;
+    vars->i20 = 0;
+    vars->i24 = 0;
+    vars->i28 = 0;
+    vars->i2c = 0;
+    vars->f30 = zero;
+    vars->f34 = zero;
+    vars->f38 = zero;
+    vars->endColor.Set(0, 0, 0, -1);
+    vars->i18 = 0;
+    vars->i10 = 0;
+    vars->i14 = 0;
     return self;
 }
 }
@@ -2078,40 +2103,56 @@ extern int fn_8013B008(void*, const char*, int);
 extern void push_back__Q25x_std7stringsFPQ25x_std6string(void*, void*);
 extern void fn_80249068(void*, void*);
 
+struct MaterialSlot {
+    float value;
+    int id;
+    int unused;
+    int next;
+};
+
+struct MaterialSlots {
+    int pad;
+    MaterialSlot* first;
+    MaterialSlot* last;
+    MaterialSlot* limit;
+
+    int Count() const { return last - first; }
+    MaterialSlot& operator[](int i) { return first[i]; }
+};
+
+struct MaterialNameTable {
+    char names[16];
+    MaterialSlots slots;
+};
+
+extern void* construct_string(void*, const char*) __asm__("__ct__Q25x_std6stringFPCc");
+
 // 0x801275B8 (284 bytes): fn_801275B8 — CMaterialList::Add: default empty
 // name to lbl_8026F0F8, link duplicate chain via +12, push name and entry,
 // return new index.
 int fn_801275B8(void* self, const char* name, int arg3) {
+    MaterialNameTable* table = (MaterialNameTable*)self;
     const char* str;
     if (name != 0 && name[0] != 0) {
         str = name;
     } else {
         str = lbl_8026F0F8;
     }
-    struct MatEntry {
-        float f0;
-        int f4;
-        int f8;
-        int next;
-    } entry;
-    entry.f0 = lbl_8026F100;
-    entry.f4 = arg3;
-    entry.f8 = 0;
+    MaterialSlot entry;
+    entry.value = lbl_8026F100;
+    entry.id = arg3;
+    entry.unused = 0;
     entry.next = -1;
-    char* vec = (char*)self + 16;
     int idx = fn_8013B008(self, str, 0);
     if (idx != -1) {
-        while (*(int*)(*(char**)(vec + 4) + (idx << 4) + 12) != -1) {
-            idx = *(int*)(*(char**)(vec + 4) + (idx << 4) + 12);
+        while (table->slots[idx].next != -1) {
+            idx = table->slots[idx].next;
         }
-        char* base = *(char**)(vec + 4);
-        *(int*)(base + (idx << 4) + 12) = (*(char**)(vec + 8) - base) >> 4;
+        table->slots[idx].next = table->slots.Count();
     }
-    void* s = __nw__FUi(4);
-    __ct__Q25x_std6stringFPCc(s, str);
-    push_back__Q25x_std7stringsFPQ25x_std6string(self, s);
-    fn_80249068(vec, &entry);
-    return ((*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4) - 1;
+    push_back__Q25x_std7stringsFPQ25x_std6string(self, construct_string(__nw__FUi(4), str));
+    fn_80249068(&table->slots, &entry);
+    return table->slots.Count() - 1;
 }
 }
 
@@ -4027,7 +4068,6 @@ extern void fn_8024ADB8(void*, void*, ...);
 // free/defrag until FindBestFit succeeds, split block via fn_8012C0B4, add to +60.
 void* fn_8012BEE0(void* self, unsigned int size, void* a3, void* a4) {
     char* s = (char*)self;
-    char* list = s + 24;
     void* it;
     unsigned int used1;
     void* found1;
@@ -4037,37 +4077,45 @@ void* fn_8012BEE0(void* self, unsigned int size, void* a3, void* a4) {
     void* end2;
     unsigned int used2;
     void* split;
-    fn_8024ADB8(&it, list);
+    typedef void (*DefragCb)(void*, void*, unsigned int);
+    fn_8024ADB8(&it, s + 24);
     if (*(int*)(s + 0x40) != 0) {
-        while (*(unsigned int*)(s + 0x30) - *(unsigned int*)(s + 0x3c) < size) {
-            used1 = *(unsigned int*)(s + 0x3c);
-            typedef void (*DefragCb)(void*, void*, unsigned int);
-            DefragCb cb = *(DefragCb*)(s + 0x34);
-            cb(self, *(void**)(s + 0x38), size - (*(unsigned int*)(s + 0x30) - *(unsigned int*)(s + 0x3c)));
+        for (;;) {
+            unsigned int total = *(unsigned int*)(s + 0x30);
+            unsigned int used = *(unsigned int*)(s + 0x3c);
+            if (total - used >= size) {
+                break;
+            }
+            used1 = used;
+            (*(DefragCb*)(s + 0x34))(self, *(void**)(s + 0x38),
+                                     size - (*(unsigned int*)(s + 0x30) - *(unsigned int*)(s + 0x3c)));
             ignore_arena_count__FRCUi(&used1);
         }
-    retry1:
-        safe_find_best_fit_var(&found1, self, size);
-        it = found1;
-        fn_8024ADB8(&end1, list);
-        if (it == end1) {
-            char* vt = *(char**)(s + 0x14);
-            defragRes = ((int (*)(void*))(*(void**)(vt + 0x24)))(s + *(short*)(vt + 0x20));
-            UNREF__FRCi(&defragRes);
-            goto retry1;
+        for (;;) {
+            safe_find_best_fit_var(&found1, self, size);
+            it = found1;
+            fn_8024ADB8(&end1, s + 24);
+            if (it == end1) {
+                char* vt = *(char**)(s + 0x14);
+                defragRes = ((int (*)(void*))(*(void**)(vt + 0x24)))(s + *(short*)(vt + 0x20));
+                UNREF__FRCi(&defragRes);
+                continue;
+            }
+            break;
         }
     } else {
-    retry2:
-        safe_find_best_fit_var(&found2, self, size);
-        it = found2;
-        fn_8024ADB8(&end2, list);
-        if (it == end2) {
-            used2 = *(unsigned int*)(s + 0x3c);
-            ignore_arena_count__FRCUi(&used2);
-            typedef void (*DefragCb)(void*, void*, unsigned int);
-            DefragCb cb = *(DefragCb*)(s + 0x34);
-            cb(self, *(void**)(s + 0x38), size);
-            goto retry2;
+        for (;;) {
+            safe_find_best_fit_var(&found2, self, size);
+            it = found2;
+            fn_8024ADB8(&end2, s + 24);
+            if (it == end2) {
+                used2 = *(unsigned int*)(s + 0x3c);
+                ignore_arena_count__FRCUi(&used2);
+                DefragCb cb = *(DefragCb*)(s + 0x34);
+                cb(self, *(void**)(s + 0x38), size);
+                continue;
+            }
+            break;
         }
     }
     struct DefragIterLocal {
@@ -4169,15 +4217,25 @@ extern const char lbl_8026FD78[];
 extern const char lbl_8026FD80[];
 extern const char lbl_8026FD88[];
 
+struct DefragUsage {
+    char pad[48];
+    unsigned int total;
+    void* callback;
+    void* userData;
+    unsigned int used;
+};
+
+// printf returns int. A void declaration changes the argument schedule.
+extern int print_defrag_usage(const char*, ...) __asm__("x_printf__FPCce");
+
 // 0x8012C2C8 (372 bytes): fn_8012C2C8 — dump defragging memory manager stats
 // and block list via x_printf.
 void fn_8012C2C8(void* self) {
     fn_8012C220(self);
     x_printf__FPCce(lbl_8026FCF8);
-    x_printf__FPCce(lbl_8026FD14,
-                    *(unsigned int*)((char*)self + 48) - *(unsigned int*)((char*)self + 60),
-                    *(unsigned int*)((char*)self + 48),
-                    (1.0f - (float)(*(unsigned int*)((char*)self + 48) - *(unsigned int*)((char*)self + 60)) / (float)*(unsigned int*)((char*)self + 48)) * 100.0f);
+    DefragUsage* usage = (DefragUsage*)self;
+    print_defrag_usage(lbl_8026FD14, usage->total - usage->used, usage->total,
+                       (1.0f - (float)(usage->total - usage->used) / (float)usage->total) * 100.0f);
     void* it;
     void* end;
     fn_8024AEEC(&it, (char*)self + 24);
@@ -4586,11 +4644,9 @@ extern const char lbl_8026FEEC[];
 void fn_8012CF3C(void* self) {
     fn_8012CE94(self);
     x_printf__FPCce(lbl_8026FE5C);
-    unsigned int total = *(unsigned int*)((char*)self + 48);
-    unsigned int used = *(unsigned int*)((char*)self + 60);
-    unsigned int freeBytes = total - used;
-    float pct = (1.0f - (float)freeBytes / (float)total) * 100.0f;
-    x_printf__FPCce(lbl_8026FE78, freeBytes, total, pct);
+    DefragUsage* usage = (DefragUsage*)self;
+    print_defrag_usage(lbl_8026FE78, usage->total - usage->used, usage->total,
+                       (1.0f - (float)(usage->total - usage->used) / (float)usage->total) * 100.0f);
     void* it;
     void* end;
     fn_8024AEEC(&it, (char*)self + 24);
@@ -5005,6 +5061,11 @@ void Open__17CCompiledTextPartFPCv(CompiledTextPart* self, const void* data) {
         self->m_Str = p;
     }
     switch (self->m_Type) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        break;
     case 4:
         self->m_Count = self->m_Size;
         break;
@@ -5025,6 +5086,9 @@ void Open__17CCompiledTextPartFPCv(CompiledTextPart* self, const void* data) {
         break;
     case 10:
         self->m_Count = self->m_Size >> 2;
+        break;
+    case 11:
+    case 12:
         break;
     }
 }
@@ -7079,7 +7143,7 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
     int hit = 0;
     float py = pt[1];
     float pz = pt[2];
-    float distSq = lbl_802703C4;
+    float distSq = 0.0f;
     float dx, dy, dz;
     if (px < -ex) {
         dx = px + ex;
@@ -7098,7 +7162,7 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
         dy = py - ey;
         distSq += dy * dy;
     } else {
-        dy = lbl_802703C4;
+        dy = 0.0f;
     }
     float ez = *(float*)((char*)self + 64);
     if (pz < -ez) {
@@ -7108,7 +7172,7 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
         dz = pz - ez;
         distSq += dz * dz;
     } else {
-        dz = lbl_802703C4;
+        dz = 0.0f;
     }
     if (distSq <= r * r) {
         hit = 1;
@@ -7213,11 +7277,12 @@ extern float lbl_802703D4;
 // 0x8013156C (164 bytes): fn_8013156C — AABB vs sphere intersection test:
 // sum squared distance outside [-ext, +ext] on X/Y/Z and compare <= r*r.
 int fn_8013156C(void* self, float* pt, float r) {
-    float distSq = lbl_802703D4;
+    // Literal zero: a named extern constant changes the f11/f12 allocation.
+    float distSq = 0.0f;
     float ex = *(float*)((char*)self + 56);
     float px = pt[0];
-    float pz = pt[2];
     float py = pt[1];
+    float pz = pt[2];
     if (px < -ex) {
         float d = px + ex;
         distSq += d * d;
@@ -7827,17 +7892,26 @@ extern int (*lbl_802A6738)(void*, void*, int);
 extern char lbl_80270F88[];
 extern void* fn_801386E4(void*, void*, void*);
 
+struct BitmapFile {
+    void* clut;
+    void* pixels;
+    int pixelSize;
+    int clutSize;
+};
+
+static inline void* bitmap_alloc(int size) {
+    return fn_801386E4((void*)size, (void*)lbl_80270F88, 0);
+}
+
 // 0x801346F8 (184 bytes): fn_801346F8 — x_bitmap::Load: read 32-byte header
 // via lbl_802A6738, allocate and read pixel buffer (+4/+8) and optional clut
 // buffer (+0/+12).
 int fn_801346F8(void* self, void* file) {
-    char* s = (char*)self;
-    lbl_802A6738(file, self, 32);
-    *(void**)(s + 4) = fn_801386E4(*(void**)(s + 8), lbl_80270F88, 0);
-    lbl_802A6738(file, *(void**)(s + 4), *(int*)(s + 8));
-    if (*(int*)(s + 12) > 0) {
-        *(void**)s = fn_801386E4(*(void**)(s + 12), lbl_80270F88, 0);
-        lbl_802A6738(file, *(void**)s, *(int*)(s + 12));
+    BitmapFile* bitmap = (BitmapFile*)self;
+    lbl_802A6738(file, bitmap, 32);
+    lbl_802A6738(file, bitmap->pixels = bitmap_alloc(bitmap->pixelSize), bitmap->pixelSize);
+    if (bitmap->clutSize > 0) {
+        lbl_802A6738(file, bitmap->clut = bitmap_alloc(bitmap->clutSize), bitmap->clutSize);
     }
     return 1;
 }
@@ -7917,37 +7991,42 @@ extern const float lbl_802710A0;
 extern const float lbl_802710A4;
 extern const double lbl_802710A8;
 
-// 0x801348DC (268 bytes): x_fmod__Fff
-float x_fmod__Fff(float x, float y) {
-    float q = x / y;
-    if (q < lbl_802710A0) {
-        return x - x_floor__Ff(q) * y;
-    }
+static inline float fmod_floor(float q) {
     union {
         float f;
         unsigned short h[2];
+        char pad[20];
     } u;
     u.f = q;
     unsigned short* p = &u.h[1];
     int exp = ((u.h[0] >> 7) & 0xff) - 0x7f;
-    float r;
     if (exp < 0) {
-        r = (q < lbl_802710A0) ? lbl_802710A4 : lbl_802710A0;
-    } else {
-        int bits = 23 - exp;
-        while (bits > 15) {
-            *p-- = 0;
-            bits -= 16;
-        }
-        if (bits > 0) {
-            *p &= safe_bmask_218[bits];
-        }
-        if (q < lbl_802710A0 && u.f != q) {
-            u.f = (float)((double)u.f - lbl_802710A8);
-        }
-        r = u.f;
+        return (q < lbl_802710A0) ? lbl_802710A4 : lbl_802710A0;
     }
-    return x - r * y;
+    exp = 23 - exp;
+    while (exp > 15) {
+        *p-- = 0;
+        exp -= 16;
+    }
+    if (exp > 0) {
+        *p &= safe_bmask_218[exp];
+    }
+    if (q < lbl_802710A0 && u.f != q) {
+        u.f = (float)((double)u.f - lbl_802710A8);
+    }
+    return u.f;
+}
+
+// 0x801348DC (268 bytes): x_fmod__Fff
+float x_fmod__Fff(float x, float y) {
+    float q = x / y;
+    float r = x;
+    if (q < lbl_802710A0) {
+        r -= x_floor__Ff(q) * y;
+    } else {
+        r -= fmod_floor(q) * y;
+    }
+    return r;
 }
 }
 
@@ -8024,8 +8103,8 @@ float x_log__Ff(float x) {
 }
 
 extern "C" {
-extern float lbl_802710F4;
-extern float lbl_802710F8;
+extern const float lbl_802710F4;
+extern const float lbl_802710F8;
 extern float lbl_8030AD30;
 
 // 0x80134B50 (212 bytes): x_ldexp__Ffi — IEEE-754 single-precision ldexp.
@@ -8059,11 +8138,11 @@ float x_ldexp__Ffi(float x, int exp) {
         return lbl_8030AD30;
     }
     p[0] &= 0x807F;
-    if (e > 0) {
-        p[0] |= (unsigned short)((e & 0xFF) << 7);
-        return x;
+    if (e <= 0) {
+        return lbl_802710F4;
     }
-    return lbl_802710F4;
+    p[0] |= (unsigned short)((e & 0xFF) << 7);
+    return x;
 }
 }
 
