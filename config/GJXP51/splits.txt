@@ -2907,6 +2907,7 @@ game/fn_80199878.cpp:
 
 game/fn_80199978.cpp:
 	.text       start:0x80199978 end:0x80199CA8
+	.rodata     start:0x8027D17C end:0x8027D1F0
 
 game/fn_80199ca8.cpp:
 	.text       start:0x80199CA8 end:0x80199CE0
