@@ -1,132 +1,157 @@
-// Vexx (GJXP51) - Span Area 1: fn_801892ec
-// Address: 0x801892EC - 0x801895C8 (size 0x2DC)
-// Symbol: fn_801892EC (fn_801892EC)
-
-struct vector3 {
-    float X, Y, Z;
-};
+// Vexx (GJXP51) - 0x801892EC - 0x801895C8 (size 0x2DC)
+//
+// Leap state: looks behind the player for a wall, and when one is found pulls
+// the player onto it and turns to face along its normal.
+// PS2 name: CPlayerObject::LeapFindAndHugWall()
+// Owns .rodata 0x8027C318-0x8027C324, so the float constants must stay literals.
 
 struct quaternion {
-    float X, Y, Z, W;
+    float x, y, z, w;
+};
+
+struct vector3 {
+    float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
 };
 
 struct matrix4 {
-    float m[4][4];
+    float m[16];
+
+    vector3 Rotate(const vector3& v) const {
+        return vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z,
+                       m[2] * v.x + m[6] * v.y + m[10] * v.z);
+    }
 };
 
-class CActor {
-public:
-    static vector3 m_ZeroVector;
-    void* Refresh() const;
-    void AddPhysics();
+struct CCollision {
+    char data[104];
 };
 
-class CCollision {
-public:
-    void SourcePosition(vector3* out) const;
-    void FaceNormal(vector3* out) const;
-};
+struct CActor;
+struct CLevel;
 
-class CLevel {
-public:
-    int FindClosestBlockingCollisionFromSphere(CCollision& col, const CActor* actor, int mask, const vector3& start, const vector3& end, float radius) const;
-};
-
-struct CSchizoRotation {
-    static void BuildAngles(vector3* out, const quaternion& q);
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
 };
 
 extern "C" {
-    int fn_80199054(void* actor, CCollision* col);
-    float x_atan2__Fff(float y, float x);
-    int fn_801892EC(void* self);
+CActor* Refresh__6CActorCFv(const CActor*);
+void AddPhysics__6CActorFv(CActor*);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+extern const vector3 m_ZeroVector__6CActor;
 }
 
-extern "C" int fn_801892EC(void* self) {
-    char* actor = (char*)self;
-    vector3 v;
-    v.X = 0.0f;
-    v.Y = 0.0f;
-    v.Z = -1.6f;
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
 
-    if (*(unsigned char*)(actor + 50) != 0) {
-        char* r9 = *(char**)(actor + 608);
-        CActor* r3 = *(CActor**)(actor + 124);
-        short offset = *(short*)(r9 + 776);
-        void* target = actor + offset;
-        void* arg = 0;
-        if (r3 != 0) {
-            arg = r3->Refresh();
+struct CActor {
+    char pad0[50];
+    unsigned char m_flags;   // 50
+    char pad33[72 - 51];
+    vector3 m_position;      // 72
+    char pad54[88 - 84];
+    CLevel* m_level;         // 88
+    char pad5C[124 - 92];
+    CActor* m_parent;        // 124
+    char pad80[244 - 128];
+    int m_useQuaternion;     // 244
+    quaternion m_quaternion; // 248
+    vector3 m_angles;        // 264
+    CPhysics* m_physics;     // 276
+    char pad118[328 - 280];
+    matrix4 m_transform;     // 328
+    char pad188[608 - 392];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    SLOTS10(71_)
+    SLOTS10(81_)
+    virtual void slot91();
+    virtual void slot92();
+    virtual void slot93();
+    virtual void slot94();
+    virtual void slot95();
+    virtual void slot96();
+    virtual void UpdateTransform(CActor* parent); // +776
+
+    const vector3& Position() const { return m_position; }
+    CLevel* Level() const { return m_level; }
+    CActor* Parent() const { return m_parent != 0 ? Refresh__6CActorCFv(m_parent) : 0; }
+    const matrix4& Transform() {
+        if (m_flags != 0) {
+            UpdateTransform(Parent());
+            m_flags = 0;
         }
-        typedef void (*Func)(void*, void*);
-        Func fn = *(Func*)(r9 + 780);
-        fn(target, arg);
-        *(unsigned char*)(actor + 50) = 0;
+        return m_transform;
     }
-
-    matrix4* m = (matrix4*)(actor + 328);
-    vector3 outVec;
-    outVec.X = m->m[0][0] * v.X + m->m[1][0] * v.Y + m->m[2][0] * v.Z;
-    outVec.Y = m->m[0][1] * v.X + m->m[1][1] * v.Y + m->m[2][1] * v.Z;
-    outVec.Z = m->m[0][2] * v.X + m->m[1][2] * v.Y + m->m[2][2] * v.Z;
-
-    char col[136];
-    vector3 start = outVec;
-    vector3 end = *(vector3*)(actor + 72);
-    CLevel* level = *(CLevel**)(actor + 88);
-
-    if (!level->FindClosestBlockingCollisionFromSphere(*(CCollision*)col, (CActor*)actor, 3, start, end, 0.2f)) {
-        return 0;
+    const vector3& Velocity() const { return m_physics != 0 ? m_physics->m_velocity : m_ZeroVector__6CActor; }
+    void SetVelocity(const vector3& velocity) {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
+        }
+        m_physics->m_velocity = velocity;
+        m_flags |= 2;
     }
-
-    if (!fn_80199054(actor, (CCollision*)col)) {
-        return 0;
+    vector3& Angles() {
+        if (m_useQuaternion) {
+            m_useQuaternion = 0;
+            m_angles = BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        }
+        return m_angles;
     }
+};
 
-    vector3 srcPos;
-    ((CCollision*)col)->SourcePosition(&srcPos);
+extern "C" {
+int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+    const CLevel*, CCollision&, const CActor*, int, const vector3&, const vector3&, float);
+int fn_80199054(CActor*, const CCollision&);
+vector3 SourcePosition__10CCollisionCFv(const CCollision*);
+vector3 FaceNormal__10CCollisionCFv(const CCollision*);
+float x_atan2__Fff(float y, float x);
+}
 
-    vector3 diff;
-    diff.X = srcPos.X - end.X;
-    diff.Y = srcPos.Y - end.Y;
-    diff.Z = srcPos.Z - end.Z;
-
-    char* physics = *(char**)(actor + 276);
-    const vector3* baseVel;
-    if (physics != 0) {
-        baseVel = (const vector3*)(physics + 28);
-    } else {
-        baseVel = &CActor::m_ZeroVector;
+extern "C" int fn_801892EC(CActor* self) {
+    CCollision hit;
+    const float radius = 0.2f;
+    vector3 v(0.0f, 0.0f, -1.6f);
+    v = self->Transform().Rotate(v);
+    vector3 position = self->Position();
+    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, hit, self, 3,
+                                                                                                position, v, radius) && fn_80199054(self, hit)) {
+        vector3 source = SourcePosition__10CCollisionCFv(&hit);
+        v = source - position;
+        self->SetVelocity(self->Velocity() + v * 2.0f);
+        vector3& angles = self->Angles();
+        vector3 normal = FaceNormal__10CCollisionCFv(&hit);
+        angles.y = x_atan2__Fff(normal.x, normal.z);
+        return 1;
     }
-
-    vector3 newVel;
-    vector3 doubleDiff;
-    doubleDiff.X = diff.X + diff.X;
-    doubleDiff.Y = diff.Y + diff.Y;
-    doubleDiff.Z = diff.Z + diff.Z;
-
-    newVel.X = baseVel->X + doubleDiff.X;
-    newVel.Y = baseVel->Y + doubleDiff.Y;
-    newVel.Z = baseVel->Z + doubleDiff.Z;
-
-    if (*(char**)(actor + 276) == 0) {
-        ((CActor*)actor)->AddPhysics();
-    }
-
-    physics = *(char**)(actor + 276);
-    *(vector3*)(physics + 28) = newVel;
-
-    *(unsigned char*)(actor + 50) |= 2;
-
-    if (*(int*)(actor + 244) != 0) {
-        *(int*)(actor + 244) = 0;
-        CSchizoRotation::BuildAngles((vector3*)&diff, *(const quaternion*)(actor + 248));
-        *(vector3*)(actor + 264) = diff;
-    }
-
-    vector3 norm;
-    ((CCollision*)col)->FaceNormal(&norm);
-    *(float*)(actor + 268) = x_atan2__Fff(norm.X, norm.Z);
-
-    return 1;
+    return 0;
 }
