@@ -1,102 +1,123 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015e98c
-// Address: 0x8015E98C - 0x8015EC44 (size 0x2B8)
-// Symbol: fn_8015E98C (fn_8015E98C)
+// Vexx (GJXP51) - 0x8015E98C - 0x8015EC44 (size 0x2B8)
+//
+// Draws a string right to left with a drop shadow (a black pass, then a white
+// outlined pass). Same routine as fn_8015c890 for another widget.
+// Built with -mps-float. Owns .rodata 0x80275848-0x80275860, so the float
+// constants must stay literals.
 
-struct TextRenderParams {
-    int id; // 8
-    float x; // 12
-    float y; // 16
-    char pad[4]; // 20
-    int color; // 24
-    float scaleX; // 28
-    float scaleY; // 32
-    char pad2[20]; // 36
-    int outlineColor; // 52
-    int outlineFlag; // 56
-    void* viewData; // 60
+struct Color {
+    unsigned char r, g, b, a;
+    Color() {}
+    Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_ = 255) { a = a_; r = r_; g = g_; b = b_; }
+};
+
+struct CTextParams {
+    int m_flags;       // 0
+    float m_x;         // 4
+    float m_y;         // 8
+    int m_0C;
+    Color m_color;     // 16
+    float m_scaleX;    // 20
+    float m_scaleY;    // 24
+    char pad1C[48 - 28];
+    void* m_font;      // 48
+    Color m_edge;      // 52
+    int m_hasEdge;     // 56
+    int m_3C;
+
+    CTextParams() { m_flags = 37; }
+    void SetScale(float x, float y) {
+        m_scaleX = x;
+        m_scaleY = y;
+        m_flags |= 4;
+    }
+    void SetFont(void* font) {
+        m_font = font;
+        m_flags |= 32;
+    }
+    void SetColor(const Color& color) {
+        m_color = color;
+        m_flags |= 1;
+    }
+    void SetEdge(const Color& color) {
+        m_edge = color;
+        m_hasEdge = 1;
+        m_flags |= 64;
+    }
+    void ClearEdge() {
+        m_hasEdge = 0;
+        m_flags &= ~64;
+    }
+};
+
+struct CFontManager;
+struct CFonts {
+    int m_0;
+    CFontManager* m_manager; // 4
+};
+struct CRenderer {
+    int m_0;
+    CFonts* m_fonts; // 4
+};
+struct CGame {
+    char pad0[164];
+    CRenderer* m_renderer; // 164
+};
+extern CGame* _g_Game;
+
+struct CWidget {
+    char pad0[148];
+    float m_glyphWidth; // 148
 };
 
 extern "C" {
-extern void* _g_Game;
-
 int x_strlen__FPCc(const char*);
-int ScreenWidth__5CGameCFv(void*);
-int ScreenHeight__5CGameCFv(void*);
-void fn_800B2334(void*, const char*, TextRenderParams*);
+int ScreenWidth__5CGameCFv(const CGame*);
+int ScreenHeight__5CGameCFv(const CGame*);
+void fn_800B2334(CFontManager*, const char*, const CTextParams&);
+}
 
-void fn_8015E98C(char* self, const char* str, void* viewData, float scaleX, float scaleY, float posX, float posY, float alpha) {
-    char* game = *(char**)_g_Game;
-    char* fontMgr = *(char**)(*(char**)(*(char**)(game + 164) + 4) + 4);
-
-    int len = x_strlen__FPCc(str);
-    float screenW = (float)ScreenWidth__5CGameCFv(_g_Game);
-    float screenH = (float)ScreenHeight__5CGameCFv(_g_Game);
-
-    scaleX = scaleX * screenW / 640.0f;
-    scaleY = scaleY * screenH / 480.0f;
-
-    float fontW = *(float*)(self + 148);
-    float spacing = fontW * scaleX * 0.7f;
-
-    float startX = posX * screenW;
-    float startY = posY * screenH;
-
-    TextRenderParams params;
-    params.id = 37 | 4 | 32;
-    params.viewData = viewData;
-    params.scaleX = scaleX;
-    params.scaleY = scaleY;
-
-    float shadowOffX = scaleX + scaleX;
-    float shadowOffY = scaleY + scaleY;
-
-    unsigned char aByte = (unsigned char)(alpha * 255.99f);
-
-    for (int pass = 1; pass <= 2; ++pass) {
-        char colorBytes[4];
+extern "C" void fn_8015E98C(CWidget* self, const char* string, void* font, float scaleX, float scaleY, float x, float y, float alpha) {
+    CFontManager* fonts = _g_Game->m_renderer->m_fonts->m_manager;
+    int length = x_strlen__FPCc(string);
+    const char* end = string + length;
+    float width = ScreenWidth__5CGameCFv(_g_Game);
+    float height = ScreenHeight__5CGameCFv(_g_Game);
+    float sx = scaleX * width / 640.0f;
+    float sy = scaleY * height / 480.0f;
+    float advance = self->m_glyphWidth * sx * 0.7f;
+    float left = x * width;
+    float top = y * height;
+    CTextParams params;
+    params.SetScale(sx, sy);
+    params.SetFont(font);
+    float shadowX = sx + sx;
+    float shadowY = sy + sy;
+    char text[2];
+    text[1] = 0;
+    for (int pass = 1; pass <= 2; pass++) {
+        float penX = left;
         if (pass == 1) {
-            colorBytes[3] = (char)0xFF;
-            colorBytes[0] = 0;
-            colorBytes[1] = 0;
-            colorBytes[2] = 0;
-            params.outlineFlag = 0;
-            params.id = (params.id | 1) & ~4;
+            params.SetColor(Color(0, 0, 0));
+            params.ClearEdge();
         } else {
-            colorBytes[3] = (char)0xFF;
-            colorBytes[0] = (char)0xFF;
-            colorBytes[1] = (char)0xFF;
-            colorBytes[2] = (char)0xFF;
-
-            char outlineBytes[4];
-            outlineBytes[3] = (char)0xFF;
-            outlineBytes[0] = (char)-56;
-            outlineBytes[1] = (char)-56;
-            outlineBytes[2] = 100;
-            params.outlineColor = *(int*)outlineBytes;
-            params.outlineFlag = 1;
-            params.id |= 1 | 64;
+            params.SetColor(Color(255, 255, 255));
+            params.SetEdge(Color(200, 200, 100));
         }
-        colorBytes[3] = aByte;
-        params.color = *(int*)colorBytes;
-
-        float curX = startX;
-        for (int i = len - 1; i >= 0; --i) {
-            char ch = str[i];
-            char charStr[2];
-            charStr[0] = ch;
-            charStr[1] = '\0';
-
-            if (ch != ' ') {
-                params.x = curX;
-                params.y = startY;
+        params.m_edge.a = params.m_color.a = (unsigned char)(alpha * 255.99f);
+        for (const char* p = end - 1; p >= string; p--) {
+            unsigned char c = *p;
+            if (c != ' ') {
+                text[0] = c;
+                params.m_x = penX;
+                params.m_y = top;
                 if (pass == 1) {
-                    params.x += shadowOffX;
-                    params.y += shadowOffY;
+                    params.m_x = penX + shadowX;
+                    params.m_y = top + shadowY;
                 }
-                fn_800B2334(fontMgr, charStr, &params);
+                fn_800B2334(fonts, text, params);
             }
-            curX -= spacing;
+            penX -= advance;
         }
     }
-}
 }
