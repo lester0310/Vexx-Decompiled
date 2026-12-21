@@ -1,116 +1,138 @@
-// Vexx (GJXP51) - Span Area 1: fn_80162088
-// Address: 0x80162088 - 0x80162398 (size 0x310)
-// Symbol: fn_80162088 (fn_80162088)
+// Vexx (GJXP51) - 0x80162088 - 0x80162398 (size 0x310)
+// CVexxCountdownLinkEvent::Apply(CActor*, CActor*, CActor*) const
+// (name suggested by the PS2 build)
+//
+// Built with -mps-float. Owns .rodata 0x8027668C-0x8027673C (the narration strings, 0, 100), so those
+// constants must stay literals.
 
-class CActor {};
+namespace x_std {
+class string {
+    char* m_data;
 
-class CGame {
 public:
-    void NarrateLink(CActor* actor, const char* fmt, ...);
+    const char* c_str() const { return m_data; }
+    int length() const { return ((int*)m_data)[-2]; }
+    bool empty() const { return length() == 0; }
 };
-
-extern CGame* _g_JinxedGame;
-
-extern "C" {
-    void fn_801E855C(void* name, void* arg2);
-    void* fn_801E84C0(void* name, void* arg2);
-    void fn_801E86C4(void* timer, float dur);
-    void fn_801E7E7C(void* timer, float dur);
-    void fn_801E86CC(void* timer, int active);
-    void fn_80043B9C(void* game, void* snd, int pct, int a, int b, int c, int d);
-
-    void CVexxCountdownLinkEvent_StartTimer(void* self, void* arg2, CActor* actor);
-
-    void fn_80162088(void* self, CActor* actor, void* arg2);
 }
 
-extern "C" void fn_80162088(void* self, CActor* actor, void* arg2) {
-    char* event = (char*)self;
+struct CHistoryItem;
+struct CPlayer;
+
+struct CSounds {
+    char pad0[24];
+    CHistoryItem* m_countdown; // 24
+};
+
+struct CActor {
+    char pad0[88];
+    CPlayer* m_player;         // 88
+    char pad5C[524 - 92];
+    CSounds* m_sounds;         // 524
+
+    CHistoryItem* CountdownSound() const { return m_sounds ? m_sounds->m_countdown : 0; }
+};
+
+struct CCountdownTimer {
+    char pad0[656];
+    float m_duration;  // 656
+    float m_remaining; // 660
+    char pad298[676 - 664];
+    float m_running;   // 676
+
+    bool IsRunning() const { return m_running > 0.0f; }
+};
+
+struct CGame;
+extern CGame* _g_JinxedGame;
+
+struct CVexxCountdownLinkEvent {
+    char pad0[48];
+    unsigned int m_flags;  // 48
+    char pad34[4];
+    float m_seconds;       // 56
+    x_std::string m_name;  // 60
+    char pad40[8];
+    CHistoryItem* m_sound; // 72
+};
+
+extern "C" {
+void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char*, ...);
+void CVexxCountdownLinkEvent_StartTimer(const CVexxCountdownLinkEvent*, CPlayer*, CActor*);
+void fn_801E855C(const char* name, CPlayer*);
+CCountdownTimer* fn_801E84C0(const char* name, CPlayer*);
+void fn_801E86C4(CCountdownTimer*, float);
+void fn_801E7E7C(CCountdownTimer*, float);
+void fn_801E86CC(CCountdownTimer*, int);
+void fn_80043B9C(CGame*, CHistoryItem*, int, int, int, int, int);
+
+void fn_80162088(const CVexxCountdownLinkEvent* self, CActor*, CActor*, CActor* actor) {
     CGame* game = _g_JinxedGame;
+    CPlayer* player = actor->m_player;
 
-    if (*(int*)arg2 == 2) {
-        int flags = *(int*)(event + 48);
-        if ((flags & 16) != 0) {
-            game->NarrateLink(actor, "Vexx countdown: cancel all");
-            fn_801E855C(0, arg2);
-        } else if ((flags & 8) != 0) {
-            const char* name = *(const char**)(event + 60);
-            game->NarrateLink(actor, "Vexx countdown: cancel '%s'", name);
-            const void* p = (*(int*)(name - 8) != 0) ? name : 0;
-            fn_801E855C((void*)p, arg2);
-        }
+    NarrateLink__5CGameFP6CActorPCce(game, actor, "Countdown");
+    if (self->m_flags & 16) {
+        NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: cancel all");
+        fn_801E855C(0, player);
+    } else if (self->m_flags & 8) {
+        NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: cancel '%s'", self->m_name.c_str());
+        fn_801E855C(self->m_name.empty() ? 0 : self->m_name.c_str(), player);
     }
-
-    int flags = *(int*)(event + 48);
-    const char* timerName = *(const char**)(event + 60);
-    float timerDur = *(float*)(event + 56);
-
-    if ((flags & 1) != 0) {
-        game->NarrateLink(actor, "Vexx countdown: start '%s' %fs", timerName, timerDur);
-        fn_801E855C((void*)timerName, arg2);
-        CVexxCountdownLinkEvent_StartTimer(self, arg2, actor);
+    if (self->m_flags & 1) {
+        NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: start '%s' %fs", self->m_name.c_str(), self->m_seconds);
+        fn_801E855C(self->m_name.c_str(), player);
+        CVexxCountdownLinkEvent_StartTimer(self, player, actor);
     }
-
-    if ((flags & 2) != 0) {
-        game->NarrateLink(actor, "Vexx countdown: restart '%s' %fs", timerName, timerDur);
-        void* timer = fn_801E84C0((void*)timerName, arg2);
+    if (self->m_flags & 2) {
+        NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: restart '%s' %fs", self->m_name.c_str(), self->m_seconds);
+        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
         if (timer == 0) {
-            CVexxCountdownLinkEvent_StartTimer(self, arg2, actor);
+            CVexxCountdownLinkEvent_StartTimer(self, player, actor);
         } else {
-            float dur = timerDur;
-            if (dur == 0.0f) {
-                dur = *(float*)((char*)timer + 656);
-            }
-            fn_801E86C4(timer, dur);
-            if (*(float*)((char*)timer + 676) != 0.0f) {
-                fn_801E7E7C(timer, dur);
+            float seconds = self->m_seconds == 0.0f ? timer->m_duration : self->m_seconds;
+            fn_801E86C4(timer, seconds);
+            if (timer->IsRunning()) {
+                fn_801E7E7C(timer, seconds);
             } else {
                 fn_801E7E7C(timer, 0.0f);
             }
         }
     }
-
-    if ((flags & 4) != 0) {
-        game->NarrateLink(actor, "Vexx countdown: add '%s' %fs", timerName, timerDur);
-        void* timer = fn_801E84C0((void*)timerName, arg2);
-        if (timer != 0) {
-            float newDur = *(float*)((char*)timer + 660) + timerDur;
-            float maxDur = *(float*)((char*)timer + 656);
-            if (maxDur != 0.0f && newDur > maxDur) {
-                newDur = maxDur;
+    if (self->m_flags & 4) {
+        NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: add '%s' %fs", self->m_name.c_str(), self->m_seconds);
+        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        if (timer) {
+            float seconds = timer->m_remaining + self->m_seconds;
+            if (timer->m_duration != 0.0f && seconds > timer->m_duration) {
+                seconds = timer->m_duration;
             }
-            fn_801E7E7C(timer, newDur);
+            fn_801E7E7C(timer, seconds);
         }
     }
-
-    if ((flags & 32) != 0) {
-        void* timer = fn_801E84C0((void*)timerName, arg2);
-        if (timer != 0) {
+    if (self->m_flags & 32) {
+        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        if (timer) {
             fn_801E86CC(timer, 1);
         }
     }
-
-    if ((flags & 64) != 0) {
-        void* timer = fn_801E84C0((void*)timerName, arg2);
-        if (timer != 0) {
+    if (self->m_flags & 64) {
+        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        if (timer) {
             fn_801E86CC(timer, 0);
         }
     }
-
-    if ((flags & 128) != 0) {
-        void* timer = fn_801E84C0((void*)timerName, arg2);
-        if (timer != 0) {
-            void* snd = *(void**)(event + 72);
-            if (snd == 0) {
-                char* p524 = *(char**)((char*)actor + 524);
-                if (p524 != 0) {
-                    snd = *(void**)(p524 + 24);
-                }
+    if (self->m_flags & 128) {
+        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        if (timer) {
+            CHistoryItem* sound = self->m_sound;
+            if (sound == 0) {
+                sound = actor->CountdownSound();
             }
-            int pct = (int)(*(float*)((char*)timer + 660) * 100.0f);
-            if (snd != 0) {
-                fn_80043B9C(game, snd, pct, 0, 0, 1, 0);
+            int percent = (int)(timer->m_remaining * 100.0f);
+            if (sound) {
+                fn_80043B9C(game, sound, percent, 0, 0, 1, 0);
             }
         }
     }
+}
 }

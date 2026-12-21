@@ -917,6 +917,7 @@ game/fn_80161e88.cpp:
 
 game/fn_80162088.cpp:
 	.text       start:0x80162088 end:0x80162398
+	.rodata     start:0x8027668C end:0x8027673C
 
 game/cvexxcountdownlinkevent_starttimer.cpp:
 	.text       start:0x80162398 end:0x801624F8
