@@ -1,154 +1,167 @@
+// Vexx (GJXP51) - 0x8019DA14 - 0x8019DE8C (size 0x478)
+//
+// Built with -mps-float. Owns .rodata 0x8027D8AC-0x8027D8B4 (0.5, 0), so those
+// constants must stay here. The local const puts 0.5 first in the pool.
+//
+// Resolves one player hitting another. Returns nonzero when the contact is fully
+// handled here.
+
+static inline float Abs(float v) { return v < 0.0f ? -v : v; }
+
+struct vector3 {
+    float x, y, z;
+};
+
+struct CStateInfo {
+    int m_state;   // 0
+    char pad4[12];
+    float m_speed; // 16
+};
+
+struct CHealth {
+    char pad0[4];
+    float m_health; // 4
+};
+
+// Reserves ten vtable slots.
+#define SLOTS10(n)           \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor;
+
+struct CActorBase {
+    char pad0[52];
+    unsigned int m_type;     // 52
+    char pad38[72 - 56];
+    vector3 m_position;      // 72
+    char pad54[324 - 84];
+    CStateInfo* m_stateInfo; // 324
+    char pad148[512 - 328];
+    CHealth* m_health;       // 512
+    char pad204[608 - 516];
+
+    SLOTS10(0) SLOTS10(1) SLOTS10(2) SLOTS10(3) SLOTS10(4)
+    SLOTS10(5) SLOTS10(6) SLOTS10(7) SLOTS10(8) SLOTS10(9)
+    virtual void slot100();
+    virtual void slot101();
+    virtual void slot102();
+    virtual void OnDamage(CActor* source, float amount, int kind, CActor* target); // +832
+    virtual void slot104();
+    virtual void slot105();
+    virtual void slot106();
+    virtual void OnHit(CActor* target, CActor* source, int state); // +864
+};
+
+struct CActor : CActorBase {
+    char pad264[648 - 612];
+    int m_controller;        // 648
+    int m_lastAttack;        // 652
+    char pad290[1980 - 656];
+    int m_team;              // 1980
+    int m_attack;            // 1984
+
+    bool IsType(unsigned int type) const { return (m_type & type) != 0; }
+    bool IsPlayer() const { return IsType(8); }
+    bool IsControlled() const { return m_controller != 0; }
+    float Speed() const { return m_stateInfo ? m_stateInfo->m_speed : 0.0f; }
+    int State() const { return m_stateInfo ? m_stateInfo->m_state : 0; }
+    bool IsDead() const { return m_health == 0 || m_health->m_health <= 0.0f; }
+};
+
+static inline int TeamMask(int team) { return 1 << (team - 1); }
+
+static inline CActor* PlayerCast(CActor* actor) { return actor ? (actor->IsPlayer() ? actor : 0) : 0; }
+
+struct CCamera;
+
 extern "C" {
-extern const float lbl_8027D8AC; // 0.5f
-extern const float lbl_8027D8B0; // 0.0f
-extern void* lbl_802A79F8;
+extern int lbl_802A79F8;
 
-bool fn_8019EDB4(void* self, void* actor);
-int fn_8019EDD8(void* self, void* a, void* b);
-void fn_80176394(void* actor, const void* pos);
-void* fn_80198314(void* player);
-void fn_801F0798(void* cam, void* target);
+int fn_8019EDB4(CActor*, CActor*);
+int fn_8019EDD8(CActor*, CActor*, CActor*);
+void fn_80176394(CActor*, const vector3*);
+CCamera* fn_80198314(CActor*);
+void fn_801F0798(CCamera*, CActor*);
 
-static inline float fabsf_custom(float f) {
-    return (f < lbl_8027D8B0) ? -f : f;
-}
-
-int fn_8019DA14(char* self, char* r31, float dt, int r24, char* r25) {
-    int r26 = 0;
-    if (r25 != 0) {
-        bool hasFlag8 = (*(int*)(r25 + 52) & 8) != 0;
-        bool r31_has648 = (*(int*)(r31 + 648) != 0);
-        bool r25_has648 = (*(int*)(r25 + 648) != 0);
-        if (hasFlag8 && r31_has648 && r25_has648) {
-            return 1;
-        }
-    }
-    if (r24 == 8 || r24 == 1) {
+int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* source) {
+    const float kEqualSpeedRange = 0.5f;
+    int handled = 0;
+    if ((source && source->IsPlayer() && target->IsControlled() && source->IsControlled()) || kind == 8 || kind == 1) {
         return 1;
     }
-
-    char* r29 = 0;
-    if (r25 != 0) {
-        if ((*(int*)(r25 + 52) & 8) != 0) {
-            r29 = r25;
+    CActor* player = PlayerCast(source);
+    if (player != target && player) {
+        int attack = player->m_attack;
+        int same = target->m_lastAttack == attack;
+        handled = handled || same || fn_8019EDB4(self, target);
+        target->m_lastAttack = attack;
+        int team = player->m_team;
+        if (team == 0) {
+            team = lbl_802A79F8;
         }
-    }
-
-    if (r29 == r31 || r29 == 0) {
-        goto check_finish;
-    }
-
-    {
-        int r30 = *(int*)(r29 + 1984);
-        int prev_r0 = *(int*)(r31 + 652);
-        int r27 = (prev_r0 != r30) ? 1 : 0;
-        r26 = 0;
-        if (r27 == 0) {
-            if (fn_8019EDB4(self, r31)) {
-                r26 = 1;
-            }
-        }
-        *(int*)(r31 + 652) = r30;
-
-        int r30_1980 = *(int*)(r29 + 1980);
-        if (r30_1980 == 0) {
-            r30_1980 = *(int*)&lbl_802A79F8;
-            if (r30_1980 == 0) {
-                r26 = 1;
-                goto check_finish;
-            }
-        }
-
-        if (r27 != 0) {
-            goto check_action;
-        }
-
-        int cmp;
-cmp = fn_8019EDD8(self, r31, r29);
-        if (cmp == 1) {
-            r26 = 1;
-            fn_80176394(r29, r31 + 72);
-        } else if (cmp == 2) {
-            r26 = 0;
-        } else if (cmp == 0) {
-            char* r10 = *(char**)(r29 + 324);
-            float f13 = (r10 != 0) ? *(float*)(r10 + 16) : lbl_8027D8B0;
-            char* r11 = *(char**)(r31 + 324);
-            float f0 = (r11 != 0) ? *(float*)(r11 + 16) : lbl_8027D8B0;
-            float diff = f13 - f0;
-            if (fabsf_custom(diff) < lbl_8027D8AC) {
-                r26 = 1;
-                if ((1 << (r30 - 1)) != 0) {
-                    int r9_31 = *(int*)(r31 + 1980);
-                    if ((1 << (r9_31 - 1)) != 0) {
-                        int r27_val = (r11 != 0) ? *(int*)r11 : 0;
-                        char* vtbl = *(char**)(self + 608);
-                        short adj = *(short*)(vtbl + 864);
-                        typedef void (*VFn)(void*, void*, void*, int);
-                        VFn vfn = *(VFn*)(vtbl + 868);
-                        int r6_val = (r10 != 0) ? *(int*)r10 : 0;
-                        vfn(self + adj, r31, r29, r6_val);
-
-                        char* vtbl2 = *(char**)(self + 608);
-                        short adj2 = *(short*)(vtbl2 + 864);
-                        VFn vfn2 = *(VFn*)(vtbl2 + 868);
-                        vfn2(self + adj2, r29, r31, r27_val);
+        if (team == 0) {
+            handled = 1;
+        } else {
+            if (!same) {
+                switch (fn_8019EDD8(self, target, player)) {
+                case 0:
+                    if (Abs(player->Speed() - target->Speed()) < kEqualSpeedRange) {
+                        handled = 1;
+                        if (TeamMask(team) && TeamMask(target->m_team)) {
+                            int state = target->State();
+                            self->OnHit(target, player, player->State());
+                            self->OnHit(player, target, state);
+                        }
+                    }
+                    break;
+                case 1:
+                    handled = 1;
+                    fn_80176394(player, &target->m_position);
+                    break;
+                case 2:
+                    handled = 0;
+                    break;
+                }
+                if (!handled) {
+                    switch (player->State()) {
+                    case 57:
+                        fn_80176394(target, &player->m_position);
+                        break;
+                    case 58:
+                        fn_80176394(target, &player->m_position);
+                        break;
+                    case 59:
+                        if (TeamMask(team) && !target->IsDead()) {
+                            self->OnHit(target, player, player->State());
+                        }
+                        break;
+                    case 61:
+                    case 91:
+                    case 191:
+                        if (TeamMask(team) && !target->IsDead()) {
+                            self->OnHit(target, player, player->State());
+                        }
+                        break;
                     }
                 }
             }
-        }
-
-        if (r26 != 0) {
-            goto check_finish;
-        }
-
-check_action:
-        char* r10_act = *(char**)(r29 + 324);
-        int action = (r10_act != 0) ? *(int*)r10_act : 0;
-        if (action == 57 || action == 58) {
-            fn_80176394(r31, r29 + 72);
-        } else if (action == 59) {
-            if ((1 << (r30 - 1)) != 0) {
-                float* h = *(float**)(r31 + 512);
-                bool dead = (h == 0 || h[1] <= lbl_8027D8B0);
-                if (!dead) {
-                    char* vtbl = *(char**)(self + 608);
-                    short adj = *(short*)(vtbl + 864);
-                    typedef void (*VFn)(void*, void*, void*, int);
-                    VFn vfn = *(VFn*)(vtbl + 868);
-                    int r6_val = (r10_act != 0) ? *(int*)r10_act : 0;
-                    vfn(self + adj, r31, r29, r6_val);
-                }
-            }
-        } else if (action == 91 || action == 61 || action == 191) {
-            if ((1 << (r30 - 1)) != 0) {
-                float* h = *(float**)(r31 + 512);
-                bool dead = (h == 0 || h[1] <= lbl_8027D8B0);
-                if (!dead) {
-                    char* vtbl = *(char**)(self + 608);
-                    short adj = *(short*)(vtbl + 864);
-                    typedef void (*VFn)(void*, void*, void*, int);
-                    VFn vfn = *(VFn*)(vtbl + 868);
-                    int r6_val = (r10_act != 0) ? *(int*)r10_act : 0;
-                    vfn(self + adj, r31, r29, r6_val);
-                }
+            if (!handled) {
+                self->OnDamage(player, amount, kind, target);
             }
         }
-
-        if (r26 == 0) {
-            char* vtbl = *(char**)(self + 608);
-            short adj = *(short*)(vtbl + 832);
-            typedef void (*VFn832)(void*, void*, int, void*, float);
-            VFn832 vfn832 = *(VFn832*)(vtbl + 836);
-            vfn832(self + adj, r29, r24, r31, dt);
-        }
     }
-
-check_finish:
-    if (*(int*)(r31 + 648) != 0 && r26 == 0) {
-        void* cam = fn_80198314(r31);
-        fn_801F0798(cam, r25);
+    if (target->IsControlled() && !handled) {
+        fn_801F0798(fn_80198314(target), source);
     }
-    return r26;
+    return handled;
 }
 }
