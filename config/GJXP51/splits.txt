@@ -1233,6 +1233,7 @@ game/player_cliff_climb_up.cpp:
 
 game/player_cliff_drop.cpp:
 	.text       start:0x80169CA0 end:0x80169F58
+	.rodata     start:0x80279F6C end:0x80279F78
 
 game/player_cliff_turn.cpp:
 	.text       start:0x80169F58 end:0x8016A064
