@@ -1563,6 +1563,7 @@ game/player_water_current.cpp:
 
 game/player_water_buoyancy.cpp:
 	.text       start:0x80178534 end:0x801787B0
+	.rodata     start:0x8027A584 end:0x8027A590
 
 game/player_water_exit.cpp:
 	.text       start:0x801787B0 end:0x80178900
