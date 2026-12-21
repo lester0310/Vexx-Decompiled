@@ -39,6 +39,54 @@
   [
    "safe_compiled_text_part_get",
    "CCompiledTextPart::Get"
+  ],
+  [
+   "safe_actor_instance_values_set_value",
+   "CActorInstanceValues::SetValue"
+  ],
+  [
+   "safe_delete_material",
+   "CMaterialManager::DeleteMaterial"
+  ],
+  [
+   "safe_list_effect_item_begin",
+   "begin__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
+  ],
+  [
+   "safe_bmask_218",
+   "bmask$218"
+  ],
+  [
+   "safe_find_best_fit",
+   "CDefraggingMemoryManager::FindBestFit"
+  ],
+  [
+   "safe_x_bitmap_setup_bitmap",
+   "x_bitmap::SetupBitmap"
+  ],
+  [
+   "safe_cfont_ctor",
+   "CFont::__ct"
+  ],
+  [
+   "safe_cperformance_create_by_parsing",
+   "CPerformance::CreateByParsing"
+  ],
+  [
+   "safe_small_block_allocator_dtor",
+   "_._20CSmallBlockAllocator"
+  ],
+  [
+   "safe_cemit_simple_render",
+   "CEmitSimple::Render"
+  ],
+  [
+   "safe_attach_entry",
+   "CRenderParticleTable::AttachEntry"
+  ],
+  [
+   "safe_safe_ptr_actor_dtor",
+   "_._t8safe_ptr1Z6CActor"
   ]
  ],
  "platform_game_main_loop_suite.o": [

@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 200/350
+score: 284/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -327,26 +327,53 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     `safe_cfont_ctor` + `int str[2]` 8-byte slot alignment).
   - `verify_unit.py --all` = **200 OK / 150 FAIL**; `asmcheck.py` = **0 asm instructions**.
 
+- 2026-12-21 — Verified **226 → 260/350** against the retail object with
+  `tools/verify_unit.py --all`. All 226 prior exact functions remain exact.
+  The 34 additions cover 6,516 bytes, bringing exact functions to 33,140
+  bytes. The unit still has 90 failures and `tools/asmcheck.py` reports 0
+  assembly instructions.
+  - `x_sin__Ff` (68/68) matched after placing both additive constants
+    first in the polynomial. The register pair used for the coefficient
+    addresses now matches. `x_sincos__FfRfRf` still differs in FPR choice.
+  - `PointerEntries::At` returning a reference gives the indexed load order
+    in FindFont and CHotPoints::FindIndex. Inline Begin/End accessors on
+    the embedded edge vector matched all five graph functions from
+    fn_80130620 through fn_801308C0. The material vector at +16 also
+    benefits from inline Count/Begin in fn_801277A4.
+  - Both tree Remove functions and CNode::Locate matched. Locate uses
+    the incoming callback and context directly. For fn_8012B050, advancing
+    the entry on mismatch and returning in the else arm kept the fallback
+    address load after the loop.
+  - CEmitSimple's active test uses an explicit integer flag. Its destructor
+    frees the result of fn_8008D96C. Reset and fn_801345E0 share an inline
+    bitmap reset with fields written in ascending offset order.
+  - The local dashboard previously counted 227 functions. The baseline
+    above uses the relocation-aware verifier for both measurements.
+
+- 2026-12-21 — Verified **260 → 284/350** with `tools/verify_unit.py --all` on a
+  fresh compile (38,924 exact bytes, 66 failures, 0 asm instructions). All 226
+  functions exact at commit 422936aa remain exact. This entry was written by a
+  later session from the source diff; the individual experiments were not logged.
+  Shapes visible in the matched source:
+  - Fog color: `FogRGBA fn_80125B3C` returns a 4-byte class whose constructor
+    assigns r, a, g, b; callers read it back as one int. fn_80126344 and
+    fn_801263A0 load all three floats into locals x, y, z before storing them,
+    which resolves the earlier f0/f13 blocker.
+  - fn_8012FF64 passes an unused allocator local and fills from a
+    `SpriteMaterial`; fn_801314F4 keeps color, origin and size in one struct.
+    Both earlier frame-layout blockers are resolved.
+  - CTreeFile (constructor, FindFileByName) uses a 16-byte `TreeFileEntry`
+    filled through a pointer.
+  - CEmitSimple::Render indexes through `At` accessors that return references.
+  - 23 failing functions are still 4-byte stubs; 43 have a body.
+
 ## Blockers
 
-- Fog preserve-setters fn_80126344/fn_801263A0 (fn_801262E0 resolved in batch
-  10): FPR choice differs from retail — retail gives the single preserved float
-  f13 while ours gets f0 (local-alloc first-free-register rule); needs a
-  priority-flip lever. Load/store scheduling for fn_801262E0 was fixed by the
-  volatile-load lever.
-- fn_8012B050: fallback HA load for lbl_802A6534 is hoisted into the prologue
-  regardless of do-while / end-local / volatile / array forms.
-- fn_8012FF64: frame 56 vs retail 48; unused pad / declaration-order
-  permutations do not shrink it.
-- fn_801314F4: GCC sorts locals by size; aligned(16) ignored; declaration
-  order does not reproduce retail stack layout.
-- x_sqrt__Ff / fn_80136470 / x_1oversqrt__Ff: software sqrt / exponent
+- x_sqrt__Ff / x_1oversqrt__Ff: square root and reciprocal square root
   routines using ps_rsqrte; parked as FP watch-items.
 - fn_80126488: volatile base pins the zero-store order, but the self[0x44]
   extern-address store is deferred past the float stores and the zero constant
   splits into two registers; retail keeps the 0x44 store first and one r0.
-- fn_8012DE34: per-tag stack staging offsets (r1+8/10-11/12/14-15/16-19) do not
-  follow a single-array pattern; formulation reverted.
 
 ## Sources
 

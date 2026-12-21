@@ -593,11 +593,11 @@ extern "C" {
 extern void fn_800EF9AC(void*, int, void*);
 extern void fn_800D3F98(void*, float);
 extern int lbl_802B11A0[];
-extern float lbl_8026E8E0;
-extern float lbl_8026E8E4;
-extern float lbl_8026E8E8;
-extern float lbl_8026E8EC;
-extern float lbl_8026E8F0;
+extern const float lbl_8026E8E0;
+extern const float lbl_8026E8E4;
+extern const float lbl_8026E8E8;
+extern const float lbl_8026E8EC;
+extern const float lbl_8026E8F0;
 
 // 0x80124208 (156 bytes): fn_80124208 — ctor calling base fn_800EF9AC +
 // fn_800D3F98, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
@@ -608,17 +608,12 @@ void* fn_80124208(void* self, void* a2, float f) {
     fn_800EF9AC(self, 0x400000, a2);
     *(void**)((char*)self + 608) = lbl_802B11A0;
     fn_800D3F98(self, f);
-    float f11 = lbl_8026E8E0;
-    float f10 = lbl_8026E8F0;
-    float f0 = lbl_8026E8E4;
-    float f13 = lbl_8026E8E8;
-    float f12 = lbl_8026E8EC;
-    *(float*)((char*)self + 664) = f11;
-    *(float*)((char*)self + 668) = f0;
-    *(float*)((char*)self + 672) = f13;
-    *(float*)((char*)self + 676) = f12;
-    *(float*)((char*)self + 740) = f10;
-    *(float*)((char*)self + 736) = f10;
+    *(float*)((char*)self + 664) = lbl_8026E8E0;
+    *(float*)((char*)self + 668) = lbl_8026E8E4;
+    *(float*)((char*)self + 672) = lbl_8026E8E8;
+    *(float*)((char*)self + 676) = lbl_8026E8EC;
+    *(float*)((char*)self + 736) = lbl_8026E8F0;
+    *(float*)((char*)self + 740) = lbl_8026E8F0;
     return self;
 }
 }
@@ -637,8 +632,10 @@ void fn_801242A4(void* self, int flags) {
     char* vec = (char*)lbl_802A64E0;
     *(void**)((char*)self + 608) = lbl_802B11A0;
     if (vec != 0) {
+        void* begin = *(void**)(vec + 4);
+        void* end = *(void**)(vec + 8);
         void* selfCopy = self;
-        void* it = fn_80247A4C(*(void**)(vec + 4), *(void**)(vec + 8), &selfCopy);
+        void* it = fn_80247A4C(begin, end, &selfCopy);
         if (it != *(void**)((char*)lbl_802A64E0 + 8)) {
             fn_80245294(lbl_802A64E0, it);
         }
@@ -793,14 +790,23 @@ void fn_801245C4(void* self, int flags) {
 extern "C" {
 extern int x_stricmp__FPCcT0(const char*, const char*);
 
+struct PointerEntries {
+    int pad;
+    char** first;
+    char** last;
+
+    int Count() const { return last - first; }
+    char*& At(int i) { return first[i]; }
+};
+
 // 0x80124654 (176 bytes): fn_80124654 — CFonts::FindFont: search entries
 // 1..N-1 for x_stricmp(entry->name, name) == 0; returns index or 0.
 int fn_80124654(void* self, const char* name) {
     int result = 0;
     if (name != 0 && name[0] != 0) {
         int i = 1;
-        while (result == 0 && i < ((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) >> 2)) {
-            char* entry = (*(char***)((char*)self + 4))[i];
+        while (result == 0 && i < ((PointerEntries*)self)->Count()) {
+            char* entry = ((PointerEntries*)self)->At(i);
             if (x_stricmp__FPCcT0(*(const char**)entry, name) == 0) {
                 result = i;
             }
@@ -883,6 +889,10 @@ extern "C" {
 // 0x80125A1C (176 bytes): fn_80125A1C — CBufferedLineSegmentVertexes::Add:
 // flush batch if count > 49, append (x, y, z) and *color, increment count.
 void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
+    // Reserve the 24-byte local area in the retail stack frame.
+    char pad[21];
+    void* ppad = pad;
+    (void)ppad;
     int col = *color;
     int count = *(int*)self;
     if (count > 49) {
@@ -892,10 +902,10 @@ void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
         }
     }
     int idx = *(int*)self;
-    float* v = (float*)((char*)self + idx * 12 + 4);
+    float* v = (float*)(idx * 12 + (int)self + 4);
     v[0] = x;
-    v[2] = z;
     v[1] = y;
+    v[2] = z;
     *(int*)((char*)self + (*(int*)self) * 4 + 604) = col;
     *(int*)self = *(int*)self + 1;
 }
@@ -917,11 +927,28 @@ int fn_80125ACC(int a, void* b, void* c, int d) {
 }
 
 extern "C" {
-// 0x80125B3C (220 bytes): fn_80125B3C — variadic (retail callers show the
-// variadic crclr); body still a stub.
-bool fn_80125B3C(void*, void*, ...) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-    return false;
+extern const float lbl_8026EABC;
+
+struct FogRGBA {
+    unsigned char r, g, b, a;
+
+    FogRGBA(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
+        r = red;
+        a = alpha;
+        g = green;
+        b = blue;
+    }
+};
+
+// 0x80125B3C (220 bytes): convert normalized fog channels to an opaque color.
+FogRGBA fn_80125B3C(const void* self) {
+    const float* channels = (const float*)self;
+    int r = (int)(channels[5] * lbl_8026EABC);
+    int g = (int)(channels[6] * lbl_8026EABC);
+    int b = (int)(channels[7] * lbl_8026EABC);
+    return FogRGBA(r < 0 ? 0 : r > 255 ? 255 : r,
+                   g < 0 ? 0 : g > 255 ? 255 : g,
+                   b < 0 ? 0 : b > 255 ? 255 : b, 255);
 }
 }
 
@@ -988,7 +1015,6 @@ extern const float lbl_8026EB78;
 extern const float lbl_8026EB7C;
 extern const float lbl_8026EB80;
 extern void fn_80231544(void*);
-extern bool fn_80125B3C(void*, void*, ...);
 
 // 0x80126170 (164 bytes): fn_80126170 — ctor initializing float defaults,
 // normalizing vec3 at +0x14 via fn_80231544, and storing fn_80125B3C result to +0x30/+0x10.
@@ -998,18 +1024,18 @@ void* fn_80126170(void* self) {
     ip[0] = 0;
     fp[1] = lbl_8026EB74;
     fp[2] = lbl_8026EB78;
-    fp[8] = lbl_8026EB80;
-    fp[11] = lbl_8026EB78;
     fp[3] = lbl_8026EB7C;
     fp[9] = lbl_8026EB78;
     fp[10] = lbl_8026EB78;
+    fp[11] = lbl_8026EB78;
+    fp[8] = lbl_8026EB80;
     float* sub = fp + 5;
     sub[0] = lbl_8026EB74;
     sub[1] = lbl_8026EB74;
     sub[2] = lbl_8026EB74;
     fn_80231544(sub);
-    int v;
-    fn_80125B3C(&v, self);
+    FogRGBA color = fn_80125B3C(self);
+    int v = *(int*)&color;
     ip[4] = v;
     ip[12] = v;
     return self;
@@ -1071,7 +1097,7 @@ void fn_8012626C(void* self, float a, float b) {
 }
 }
 
-extern "C" { extern void fn_80231544(void*); extern bool fn_80125B3C(void*, void*, ...);
+extern "C" { extern void fn_80231544(void*);
 
 // 0x80126278 (92 bytes): fn_80126278 — set all three floats at self+20/24/28,
 // normalize via fn_80231544, then fn_80125B3C writes a word stored to +48 and +16.
@@ -1082,8 +1108,8 @@ void fn_80126278(void* self, float a, float b, float c) {
     *(float*)(base + 4) = b;
     *(float*)(base + 8) = c;
     fn_80231544(base);
-    int v;
-    fn_80125B3C(&v, self);
+    FogRGBA color = fn_80125B3C(self);
+    int v = *(int*)&color;
     *(volatile int*)(s + 48) = v;
     *(volatile int*)(s + 16) = v;
 }
@@ -1107,8 +1133,8 @@ void fn_801262E0(void* self, float a) {
     *(volatile float*)(base + 4) = keep24;
     *(volatile float*)(base + 8) = keep28;
     fn_80231544(base);
-    int v;
-    fn_80125B3C(&v, self);
+    FogRGBA color = fn_80125B3C(self);
+    int v = *(int*)&color;
     *(volatile int*)(s + 48) = v;
     *(volatile int*)(s + 16) = v;
 }
@@ -1118,13 +1144,17 @@ extern "C" {
 // 0x80126344 (92 bytes): fn_80126344 — set float at self+24, preserving +28.
 void fn_80126344(void* self, float a) {
     char* s = (char*)self;
-    float keep28 = *(float*)(s + 28);
     char* base = s + 20;
-    *(float*)(base + 4) = a;
-    *(float*)(base + 8) = keep28;
+    float* ptr = (float*)base;
+    float x = *(float*)(s + 20);
+    float y = a;
+    float z = *(float*)(s + 28);
+    ptr[0] = x;
+    ptr[1] = y;
+    ptr[2] = z;
     fn_80231544(base);
-    int v;
-    fn_80125B3C(&v, self);
+    FogRGBA color = fn_80125B3C(self);
+    int v = *(int*)&color;
     *(volatile int*)(s + 48) = v;
     *(volatile int*)(s + 16) = v;
 }
@@ -1134,13 +1164,17 @@ extern "C" {
 // 0x801263A0 (92 bytes): fn_801263A0 — set float at self+28, preserving +24.
 void fn_801263A0(void* self, float a) {
     char* s = (char*)self;
-    float keep24 = *(float*)(s + 24);
     char* base = s + 20;
-    *(float*)(base + 4) = keep24;
-    *(float*)(base + 8) = a;
+    float* ptr = (float*)base;
+    float x = *(float*)(s + 20);
+    float y = *(float*)(s + 24);
+    float z = a;
+    ptr[0] = x;
+    ptr[1] = y;
+    ptr[2] = z;
     fn_80231544(base);
-    int v;
-    fn_80125B3C(&v, self);
+    FogRGBA color = fn_80125B3C(self);
+    int v = *(int*)&color;
     *(volatile int*)(s + 48) = v;
     *(volatile int*)(s + 16) = v;
 }
@@ -1266,7 +1300,7 @@ extern void* _g_Game;
 extern const char lbl_8026EC34[];
 extern const char lbl_8026EC9C[];
 extern void LogWarning__5CGameFPCce(void*, const char*, ...);
-extern void fn_8003C3E8(void*, int, int, ...);
+extern void* fn_8003C3E8(void*, int, int, ...);
 extern void fn_802483BC(void*, void*);
 extern int fn_800524D4(void*);
 extern void fn_80248324(void*, unsigned int, int);
@@ -1275,22 +1309,23 @@ extern void fn_80248324(void*, unsigned int, int);
 // CActorInstanceValues and resize byte value buffer.
 void* fn_8012658C(void* self, void* def) {
     char* s = (char*)self;
-    int size = (*(char**)(s + 8) - *(char**)(s + 4)) / 12;
-    int cap = (*(char**)(s + 12) - *(char**)(s + 4)) / 12;
+    struct ValueEntry { int id, begin, end; };
+    int size = (*(ValueEntry**)(s + 8) - *(ValueEntry**)(s + 4));
+    int cap = (*(ValueEntry**)(s + 12) - *(ValueEntry**)(s + 4));
     if (size == cap) {
         LogWarning__5CGameFPCce(_g_Game, lbl_8026EC34, size + 1);
     }
-    int entry[3];
-    fn_8003C3E8(entry, 0, 12);
+    ValueEntry entry;
+    ValueEntry* p = &entry;
+    fn_8003C3E8(p, 0, sizeof(entry));
     char* bufVec = s + 16;
-    fn_802483BC(self, entry);
-    char* end = *(char**)(s + 8);
-    int* item = (int*)(end - 12);
-    item[1] = *(char**)(bufVec + 8) - *(char**)(bufVec + 4);
+    fn_802483BC(self, p);
+    ValueEntry* item = *(ValueEntry**)(s + 8) - 1;
+    item->begin = *(char**)(bufVec + 8) - *(char**)(bufVec + 4);
     int n = fn_800524D4(def);
-    item[2] = item[1] + n + 1;
-    *(int*)(end - 12) = *(int*)((char*)def + 48);
-    unsigned int needed = item[2];
+    item->end = item->begin + n + 1;
+    item->id = *(int*)((char*)def + 48);
+    unsigned int needed = item->end;
     if ((unsigned int)(*(char**)(bufVec + 12) - *(char**)(bufVec + 4)) < needed) {
         LogWarning__5CGameFPCce(_g_Game, lbl_8026EC9C, needed);
     }
@@ -1459,29 +1494,31 @@ extern const char lbl_8026ED6C[];
 extern void __ct__Q25x_std6stringFPCc(void*, const char*);
 extern void fn_80248A38(void*, void*);
 extern void fn_802489BC(void*, unsigned int, void*);
-extern void x_memcpy_pointer(void*, void*, int);
+extern void* x_memcpy_pointer(void*, void*, int);
+
+struct TreeFileEntry {
+    int field0;
+    int field4;
+    unsigned int crc;
+    int fieldC;
+};
 
 // 0x80126A8C (180 bytes): __ct__9CTreeFileFPCv — init string "", init vector
 // at +4, resize to header count, copy 16-byte entries, empty loop 1..N-1.
-struct TreeFileEntryInit {
-    int a, b, c, d;
-    inline TreeFileEntryInit() {
-        a = 0;
-        d = 0;
-        b = 0;
-        c = 0;
-    }
-};
-
 void* __ct__9CTreeFileFPCv(void* self, const void* data) {
     char* vec = (char*)self + 4;
     __ct__Q25x_std6stringFPCc(self, lbl_8026ED6C);
-    TreeFileEntryInit entry;
+    TreeFileEntry entry;
     char alloc;
     fn_80248A38(vec, &alloc);
     *(const void**)((char*)self + 20) = data;
     unsigned int count = *(const unsigned int*)data;
-    fn_802489BC(vec, count, &entry);
+    TreeFileEntry* p = &entry;
+    p->field0 = 0;
+    p->field4 = 0;
+    p->crc = 0;
+    p->fieldC = 0;
+    fn_802489BC(vec, count, p);
     x_memcpy_pointer(*(void**)(vec + 4), (char*)data + 4, count << 4);
     unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
     unsigned int i;
@@ -1502,13 +1539,17 @@ int FindFileByName__9CTreeFileCFPCc(void* self, const char* name) {
     char* vec = (char*)self + 4;
     unsigned int len = x_strlen__FPCc(name);
     unsigned int crc = x_crc32__FPCUcUiUi(name, len, 0);
-    char pred = 0;
-    int key[4];
-    key[0] = 0;
-    key[1] = 0;
-    key[2] = crc;
-    key[3] = 0;
-    char* it = fn_80248A60(*(void**)(vec + 4), *(void**)(vec + 8), key, &pred);
+    char pred[3];
+    pred[0] = 0;
+    TreeFileEntry key;
+    TreeFileEntry* p = &key;
+    void* begin = *(void**)(vec + 4);
+    void* end = *(void**)(vec + 8);
+    p->field0 = 0;
+    p->field4 = 0;
+    key.crc = crc;
+    p->fieldC = 0;
+    char* it = fn_80248A60(begin, end, p, pred);
     if (it != *(char**)(vec + 8) && *(unsigned int*)(it + 8) == crc) {
         return (it - *(char**)(vec + 4)) >> 4;
     }
@@ -1536,8 +1577,7 @@ void RemoveActorNames__10CActorTreeFP6CActor(void* self, void* actor) {
     void* nameTree = *(void**)((char*)self + 12);
     if (actor != 0) {
         void** slot = (void**)fn_80248AA8(nameTree, *(void**)((char*)actor + 116));
-        char* cur = (char*)*slot;
-        if (cur == (char*)actor) {
+        if (*slot == actor) {
             void* next = *(void**)((char*)actor + 456);
             if (next == 0) {
                 fn_80248AC8(nameTree, *(const char**)((char*)actor + 116));
@@ -1545,8 +1585,9 @@ void RemoveActorNames__10CActorTreeFP6CActor(void* self, void* actor) {
                 *slot = next;
             }
         } else {
-            while (*(void**)(cur + 456) != 0 && *(void**)(cur + 456) != actor) {
-                cur = *(char**)(cur + 456);
+            char* cur = (char*)*slot;
+            for (; *(void**)(cur + 456) != 0 && *(void**)(cur + 456) != actor;
+                 cur = *(char**)(cur + 456)) {
             }
             if (cur != 0) {
                 *(void**)(cur + 456) = *(void**)((char*)actor + 456);
@@ -1558,8 +1599,7 @@ void RemoveActorNames__10CActorTreeFP6CActor(void* self, void* actor) {
     if (actor != 0) {
         const char* cname = ClassName__6CActorCFv((const char*)actor);
         void** slot = (void**)fn_80248AA8(classTree, (void*)cname);
-        char* cur = (char*)*slot;
-        if (cur == (char*)actor) {
+        if (*slot == actor) {
             void* next = *(void**)((char*)actor + 460);
             if (next == 0) {
                 fn_80248AC8(classTree, ClassName__6CActorCFv((const char*)actor));
@@ -1567,8 +1607,9 @@ void RemoveActorNames__10CActorTreeFP6CActor(void* self, void* actor) {
                 *slot = next;
             }
         } else {
-            while (*(void**)(cur + 460) != 0 && *(void**)(cur + 460) != actor) {
-                cur = *(char**)(cur + 460);
+            char* cur = (char*)*slot;
+            for (; *(void**)(cur + 460) != 0 && *(void**)(cur + 460) != actor;
+                 cur = *(char**)(cur + 460)) {
             }
             if (cur != 0) {
                 *(void**)(cur + 460) = *(void**)((char*)actor + 460);
@@ -1585,35 +1626,38 @@ struct ActorTreeIter {
 };
 
 extern "C" {
-extern void fn_80248AE8(void*, void*, ActorTreeIter, int, ...);
+extern void fn_80248AE8(void*, void*, const ActorTreeIter*, int, ...);
 
 // 0x80126D38 (220 bytes): RemoveActor__10CActorTreeFP6CActor — walk sibling
 // list starting at *(void**)self; remove matching actor via fn_80248AE8.
 void RemoveActor__10CActorTreeFP6CActor(void* self, void* actor) {
     int found = 0;
-    ActorTreeIter init;
-    init.node = *(void**)self;
-    init.tree = self;
-    ActorTreeIter it = init;
+    // Keep the by-value erase argument separate from the current iterator.
+    struct Iterators {
+        ActorTreeIter arg, init, next, end, it;
+    } walk;
+    walk.init.node = *(void**)self;
+    walk.init.tree = self;
+    walk.it = walk.init;
     while (!found) {
-        ActorTreeIter end;
-        end.tree = self;
-        end.node = 0;
+        ActorTreeIter* end = &walk.end;
+        end->tree = self;
+        end->node = 0;
         int neq = 1;
-        if (it.node == 0) {
+        if (walk.it.node == end->node) {
             neq = 0;
         }
         if (!neq) {
             break;
         }
-        if (it.node == actor) {
-            ActorTreeIter next;
-            fn_80248AE8(&next, self, it, 0);
+        if (walk.it.node == actor) {
             found = 1;
-            it = next;
+            walk.arg = walk.it;
+            fn_80248AE8(&walk.next, self, &walk.arg, 0);
+            walk.it = walk.next;
         } else {
-            void* nextPtr = it.node ? (char*)it.node + 0x20 : 0;
-            it.node = *(void**)nextPtr;
+            void* nextPtr = walk.it.node ? (char*)walk.it.node + 0x20 : 0;
+            walk.it.node = *(void**)nextPtr;
         }
     }
 }
@@ -1807,9 +1851,12 @@ extern char lbl_80309C16[];
 struct CHotPointInit {
     int pad;
     int name;
-    float x, y, z;
-    CHotPointInit() : name(m_EmptyData__Q25x_std6string) {
-        float* v = &x;
+    int id;
+    float position[3];
+    CHotPointInit() {
+        int* str = &name;
+        *str = m_EmptyData__Q25x_std6string;
+        float* v = position;
         float z0 = lbl_8026F028;
         v[2] = z0;
         v[1] = z0;
@@ -1867,13 +1914,13 @@ void* fn_80127294(void* self, int arg2, int* vec) {
     int* dst = p + 3;
     p[2] = arg2;
     p[1] = m_EmptyData__Q25x_std6string;
-    volatile int* v = (volatile int*)vec;
-    int x = v[0];
-    int z = v[2];
-    int y = v[1];
+
+    int x = vec[0];
+    int y = vec[1];
+    int z = vec[2];
     p[3] = x;
-    dst[2] = z;
     dst[1] = y;
+    dst[2] = z;
     return self;
 }
 }
@@ -1912,8 +1959,8 @@ extern void fn_80248E74(void*);
 // each item's string at +4 if != m_EmptyData, free item via CGameClassAllocator,
 // and pop via fn_80248E74.
 void fn_80127348(void* self) {
-    while (*(unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
-        void** end = (void**)*(volatile unsigned int*)((char*)self + 8);
+    while (*(volatile unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
+        void** end = (void**)*(unsigned int*)((char*)self + 8);
         void* item = end[-1];
         if (item != 0) {
             int* str = (int*)((char*)item + 4);
@@ -1953,9 +2000,11 @@ extern int x_stricmp__FPCcT0(const char*, const char*);
 // 0x80127414 (168 bytes): FindIndex__10CHotPointsCFPCc — linear scan of
 // hot-point vector using x_stricmp; returns index or -1.
 int FindIndex__10CHotPointsCFPCc(void* self, const char* name) {
+    // The early return leaves the loop guard clear. ProDG keeps its test in cr4.
+    int found = 0;
     int i;
-    for (i = 0; i < (int)((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) >> 2); i++) {
-        char* item = (*(char***)((char*)self + 4))[i];
+    for (i = 0; !found && i < ((PointerEntries*)self)->Count(); i++) {
+        char* item = ((PointerEntries*)self)->At(i);
         if (x_stricmp__FPCcT0(*(const char**)(item + 4), name) == 0) {
             return i;
         }
@@ -2110,14 +2159,22 @@ extern void safe_delete_material(void*, void*);
 extern void clear__Q25x_std7stringsFv(void*);
 extern void fn_80248EF4(void*);
 
+struct MaterialEntries {
+    int pad;
+    char* first;
+    char* last;
+
+    int Count() const { return (last - first) >> 4; }
+    char* Begin() const { return first; }
+};
+
 // 0x801277A4 (164 bytes): fn_801277A4 — delete all materials in vector at +16
 // if _g_pMaterialManager != 0, then clear strings and vector.
 void fn_801277A4(void* self) {
     if (_g_pMaterialManager != 0) {
-        char* vec = (char*)self + 16;
         unsigned int i;
-        for (i = 0; i < (unsigned int)((*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4); i++) {
-            char* entry = *(char**)(vec + 4) + i * 16;
+        for (i = 0; i < (unsigned int)((MaterialEntries*)((char*)self + 16))->Count(); i++) {
+            char* entry = ((MaterialEntries*)((char*)self + 16))->Begin() + i * 16;
             safe_delete_material(_g_pMaterialManager, *(void**)(entry + 4));
         }
     }
@@ -2861,7 +2918,7 @@ int fn_80129114(void* self, float dt) {
 }
 
 extern "C" {
-extern void fn_8003C3E8(void*, int, int, ...);
+extern void* fn_8003C3E8(void*, int, int, ...);
 struct PropInitEntry {
     int name;
     int type;
@@ -3048,24 +3105,24 @@ extern "C" {
 extern float lbl_8026F590;
 
 // 0x8012A390 (184 bytes): fn_8012A390 — clamp self->f[16..18] to [-lim, +lim]
-// for each axis where lim = self->f[4..6] > lbl_8026F590.
+// Skip an axis when its limit at self->f[4..6] compares <= lbl_8026F590.
 void fn_8012A390(void* self) {
     float* f = (float*)self;
-    if (f[4] > *(volatile float*)&lbl_8026F590) {
+    if (!(f[4] <= *(volatile float*)&lbl_8026F590)) {
         if (f[16] > f[4]) {
             f[16] = f[4];
         } else if (f[16] < -f[4]) {
             f[16] = -f[4];
         }
     }
-    if (f[5] > *(volatile float*)&lbl_8026F590) {
+    if (!(f[5] <= *(volatile float*)&lbl_8026F590)) {
         if (f[17] > f[5]) {
             f[17] = f[5];
         } else if (f[17] < -f[5]) {
             f[17] = -f[5];
         }
     }
-    if (f[6] > *(volatile float*)&lbl_8026F590) {
+    if (!(f[6] <= *(volatile float*)&lbl_8026F590)) {
         if (f[18] > f[6]) {
             f[18] = f[6];
         } else if (f[18] < -f[6]) {
@@ -3208,7 +3265,7 @@ void Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnPartic
 }
 
 extern "C" {
-extern void fn_80249198(void*, void*);
+extern void* fn_80249198(void*, void*);
 extern void Clear__7CEffectFv(void*);
 
 // 0x8012ADE0 (72 bytes): __ct__7CEffectFv — CEffect ctor: zero self[0], init
@@ -3340,10 +3397,11 @@ int fn_8012B050(const char* name) {
     const char* const* entry = (const char* const*)lbl_802A6530;
     const char* end = lbl_802A6530 + 168;
     do {
-        if (x_strcmp__FPCcT0(name, entry[0]) == 0) {
+        if (x_strcmp__FPCcT0(name, entry[0]) != 0) {
+            entry += 2;
+        } else {
             return (int)entry[1];
         }
-        entry += 2;
     } while ((const char*)entry <= end);
     return lbl_802A6534[0];
 }
@@ -3355,9 +3413,22 @@ extern char _5CEmit_virtual_table[];
 extern void safe_list_effect_item_begin(void*, void*, ...);
 extern void KillSimpleParticle(void*, void*, void*, void*);
 extern void fn_8012BC1C(void*, void*);
-extern void fn_8008D96C(void*);
+extern int fn_8008D96C(int*);
 extern void safe_safe_ptr_actor_dtor(void*, int);
 extern void fn_8009DC18(void*, int);
+
+struct SimpleParticleHeader {
+    unsigned int pad[2];
+    unsigned int flags;
+
+    int IsActive() const {
+        int active = 1;
+        if ((flags & 0x40000000u) == 0) {
+            active = 0;
+        }
+        return active;
+    }
+};
 
 // 0x8012B0B4 (284 bytes): fn_8012B0B4 — CEmitSimple dtor: kill active
 // particles in all chunks, free chunks via fn_8012BC1C, teardown CEmit base.
@@ -3374,8 +3445,7 @@ void fn_8012B0B4(void* self, int flags) {
             char* end = chunk + 416;
             char* cur = chunk + 8;
             while (cur != end) {
-                int active = (*(unsigned int*)(cur + 8) & 0x40000000u) != 0;
-                if (active) {
+                if (((SimpleParticleHeader*)cur)->IsActive()) {
                     KillSimpleParticle(self, cur, item, *(void**)(s + 540));
                 }
                 cur += 68;
@@ -3387,8 +3457,8 @@ void fn_8012B0B4(void* self, int flags) {
         }
     }
     *(void**)(s + 452) = _5CEmit_virtual_table;
-    fn_8008D96C(self);
-    __dl__19CGameClassAllocatorPv(self);
+    void* allocation = (void*)fn_8008D96C((int*)self);
+    __dl__19CGameClassAllocatorPv(allocation);
     safe_safe_ptr_actor_dtor(s + 464, 2);
     fn_8009DC18(self, flags);
 }
@@ -3397,10 +3467,6 @@ void fn_8012B0B4(void* self, int flags) {
 extern "C" {
 extern void fn_80095534(void*, void*, float);
 extern void safe_list_effect_item_begin(void*, void*, ...);
-
-static inline bool particle_is_active(char* p) {
-    return (*(unsigned int*)(p + 8) & 0x40000000u) != 0;
-}
 
 // 0x8012B1D0 (292 bytes): fn_8012B1D0 — update counters, count active
 // particles across 6-slot chunks at self+0x21c, and invoke virtual +0x28 on
@@ -3419,7 +3485,7 @@ void fn_8012B1D0(void* self) {
         char* p = chunk + 8;
         char* end = chunk + 0x1a0;
         while (p != end) {
-            if (particle_is_active(p)) {
+            if (((SimpleParticleHeader*)p)->IsActive()) {
                 (*(int*)(item + 0xe8))++;
             }
             p += 0x44;
@@ -3494,47 +3560,46 @@ int fn_8012B40C(void* self, int freeChunk) {
     char* eff = *(char**)(s + 488);
     safe_list_effect_item_begin(&it, *(char**)(eff + 60) + 8);
     void* item = *(void**)(it + 8);
-    if (*(void**)(s + 540) == 0) {
-        return 0;
-    }
-    if (freeChunk != 0) {
-        int r = x_rand__Fv() % *(int*)(s + 536);
-        char* chunk;
-        if (r == 0) {
-            chunk = *(char**)(s + 540);
-            *(void**)(s + 540) = *(void**)chunk;
-        } else {
-            char* cur = *(char**)(s + 540);
-            char* prev = 0;
-            while (r > 0) {
-                prev = cur;
-                cur = *(char**)cur;
-                r--;
-            }
-            chunk = cur;
-            *(void**)prev = *(void**)chunk;
-        }
-        fn_8012BC1C(self, chunk);
-        *(int*)(s + 536) = *(int*)(s + 536) - 1;
-        return 0;
-    }
-    int target = x_rand__Fv() % *(int*)(s + 508);
-    char* chunk = *(char**)(s + 540);
-    while (chunk != 0) {
-        char* cur = chunk + 8;
-        char* end = chunk + 416;
-        while (cur != end) {
-            int active = (*(unsigned int*)(cur + 8) & 0x40000000u) != 0;
-            if (active) {
-                if (target == 0) {
-                    KillSimpleParticle(self, cur, item, chunk);
-                    return 1;
+    if (*(void**)(s + 540) != 0) {
+        char* cur;
+        if (freeChunk != 0) {
+            int r = x_rand__Fv() % *(int*)(s + 536);
+            char* chunk;
+            if (r == 0) {
+                chunk = *(char**)(s + 540);
+                *(void**)(s + 540) = *(void**)chunk;
+            } else {
+                cur = *(char**)(s + 540);
+                char* prev = 0;
+                while (r > 0) {
+                    prev = cur;
+                    cur = *(char**)cur;
+                    r--;
                 }
-                target--;
+                chunk = cur;
+                *(void**)prev = *(void**)chunk;
             }
-            cur += 68;
+            fn_8012BC1C(self, chunk);
+            *(int*)(s + 536) = *(int*)(s + 536) - 1;
+        } else {
+            int target = x_rand__Fv() % *(int*)(s + 508);
+            cur = *(char**)(s + 540);
+            while (cur != 0) {
+                char* particle = cur + 8;
+                char* end = cur + 416;
+                while (particle != end) {
+                    if (((SimpleParticleHeader*)particle)->IsActive()) {
+                        if (target == 0) {
+                            KillSimpleParticle(self, particle, item, cur);
+                            return 1;
+                        }
+                        target--;
+                    }
+                    particle += 68;
+                }
+                cur = *(char**)cur;
+            }
         }
-        chunk = *(char**)chunk;
     }
     return 0;
 }
@@ -3546,13 +3611,14 @@ extern "C" {
 void* fn_8012B560(void* self, int priority) {
     char* s = (char*)self;
     if (*(int*)(s + 508) == *(int*)(s + 536) * 6) {
+        char* result;
         char* pool = *(char**)(*(char**)(s + 72) + 17472);
         char* chunk = (char*)fn_800A3898(pool);
         if (chunk == 0) {
             if (priority != 4 && fn_800A2130(*(void**)(s + 72), priority, 1, 1) != 0) {
                 fn_800A3898(*(void**)(*(char**)(s + 72) + 17472));
             }
-            chunk = 0;
+            result = 0;
         } else {
             *(int*)(chunk + 4) = 0;
             char* cur = chunk + 8;
@@ -3562,31 +3628,31 @@ void* fn_8012B560(void* self, int priority) {
                 __ct__15CSimpleParticleFv(p);
                 cur += 68;
             }
+            result = chunk;
         }
-        if (chunk == 0) {
+        if (result == 0) {
             return 0;
         }
-        *(void**)chunk = *(void**)(s + 540);
-        *(void**)(s + 540) = chunk;
+        *(void**)result = *(void**)(s + 540);
+        *(void**)(s + 540) = result;
         *(int*)(s + 536) = *(int*)(s + 536) + 1;
     }
     char* chunk = *(char**)(s + 540);
     int cnt;
-    while (chunk != 0) {
+    for (; chunk != 0; chunk = *(char**)chunk) {
         cnt = *(int*)(chunk + 4);
         if (cnt != 6) {
             break;
         }
-        chunk = *(char**)chunk;
     }
     if (chunk == 0) {
         return 0;
     }
     char* slot = chunk + 8;
-    while ((*(unsigned int*)(slot + 8) & 0x40000000u) != 0) {
+    while (((SimpleParticleHeader*)slot)->IsActive()) {
         slot += 68;
     }
-    *(int*)(chunk + 4) = cnt + 1;
+    *(int*)(chunk + 4) = *(int*)(chunk + 4) + 1;
     return slot;
 }
 }
@@ -3637,13 +3703,9 @@ extern "C" {
 extern void fn_80087348(void*, float);
 extern int fn_802269FC(void*, int);
 extern void KillSimpleParticle(void*, void*, void*, void*);
-extern void fn_80249F18(void*, void*, void*, void*, float);
+extern void fn_80249F18(void*, void*, void*, float, void*);
 extern void fn_800A5874(void*, int);
 extern void fn_800A4184(void*, void*);
-
-static inline bool is_simple_particle_active(char* p) {
-    return (*(unsigned int*)(p + 8) & 0x40000000u) ? true : false;
-}
 
 // 0x8012B7C8 (404 bytes): fn_8012B7C8 — CEmitSimple::Update(float time).
 void fn_8012B7C8(void* self, float time) {
@@ -3662,11 +3724,11 @@ void fn_8012B7C8(void* self, float time) {
             char* cur = chunk + 8;
             char* end = chunk + 0x1A0;
             while (cur != end) {
-                if (is_simple_particle_active(cur)) {
+                if (((SimpleParticleHeader*)cur)->IsActive()) {
                     if (fn_802269FC(item, 4) != 0 && (time - *(float*)(cur + 0xC)) > *(float*)(item + 0x7C)) {
                         KillSimpleParticle(self, cur, item, chunk);
                     } else {
-                        fn_80249F18(self, cur, item, chunk, time);
+                        fn_80249F18(self, cur, item, time, chunk);
                     }
                 }
                 cur += 0x44;
@@ -3703,6 +3765,26 @@ extern "C" {
 extern void fn_8009D4D0(void*);
 extern void safe_attach_entry(void*, int, int);
 
+struct SimpleRenderEntry {
+    char pad[108];
+    void* emitter;
+    unsigned int flags;
+    int value;
+};
+
+struct SimpleRenderEntries {
+    int pad;
+    SimpleRenderEntry* begin;
+    SimpleRenderEntry* end;
+    SimpleRenderEntry& At(int i) { return begin[i]; }
+};
+
+struct SimpleRenderIndices {
+    int pad[36];
+    int* data;
+    int& At(int i) { return data[i]; }
+};
+
 // 0x8012B95C (328 bytes): CEmitSimple::Render — attach emitter entry to
 // CRenderParticleTable if visible and non-empty. Retail :: name via safe-name
 // wrapper + sym_fixups rename.
@@ -3714,25 +3796,26 @@ void safe_cemit_simple_render(void* self) {
     char* item = *(char**)(it + 8);
     char* table = *(char**)(*(char**)(s + 72) + 112);
     fn_8009D4D0(self);
-    int hidden = (*(unsigned int*)(s + 8) & 0x00010000u) != 0;
+    int hidden = 1;
+    if ((*(unsigned int*)(s + 8) & 0x00010000u) == 0) {
+        hidden = 0;
+    }
     if (!hidden && *(void**)(s + 540) != 0 && *(int*)(s + 508) != 0) {
-        char* vec = table + 4;
-        int curCount = *(int*)table;
-        unsigned int cap = (*(char**)(vec + 8) - *(char**)(vec + 4)) / 120;
-        if ((unsigned int)(curCount + 2) < cap) {
-            *(int*)(*(char**)(vec + 4) + curCount * 120 + 112) = 8;
-            int idx = *(int*)table;
-            *(int*)table = idx + 1;
-            char* entry = *(char**)(vec + 4) + idx * 120;
-            *(unsigned int*)(entry + 112) |= *(unsigned int*)(item + 368);
+        SimpleRenderEntries* vec = (SimpleRenderEntries*)(table + 4);
+        unsigned int cap = vec->end - vec->begin;
+        if ((unsigned int)(*(int*)table + 2) < cap) {
+            vec->At(*(int*)table).flags = 8;
+            int idx = (*(int*)table)++;
+            SimpleRenderEntry& entry = vec->At(idx);
+            entry.flags |= *(unsigned int*)(item + 368);
             char* it2;
             char* eff2 = *(char**)(s + 488);
             safe_list_effect_item_begin(&it2, *(char**)(eff2 + 60) + 8);
             char* item2 = *(char**)(it2 + 8);
             char* mgr = *(char**)(*(char**)(s + 72) + 108);
-            *(int*)(item2 + 444) = (*(int**)(mgr + 144))[*(int*)(item2 + 592)];
+            *(int*)(item2 + 444) = ((SimpleRenderIndices*)mgr)->At(*(int*)(item2 + 592));
             safe_attach_entry(table, idx, *(int*)(item + 592));
-            *(void**)(entry + 108) = self;
+            entry.emitter = self;
         }
     }
 }
@@ -3775,16 +3858,14 @@ void fn_8012BB34(void* self, int* outCount, void* a3, void* a4, int* outEmitters
     char* chunk = *(char**)((char*)self + 540);
     while (chunk != 0) {
         char* cur = chunk + 8;
-        char* end = chunk + 416;
-        char* next = *(char**)chunk;
+        char* end = cur + 6 * 68;
         while (cur != end) {
-            int active = (*(unsigned int*)(cur + 8) & 0x40000000u) != 0;
-            if (active) {
+            if (((SimpleParticleHeader*)cur)->IsActive()) {
                 count++;
             }
             cur += 68;
         }
-        chunk = next;
+        chunk = *(char**)chunk;
     }
     *outCount += count;
     char* child = *(char**)((char*)self + 520);
@@ -3866,7 +3947,7 @@ void* fn_8012BD28(void* self) {
 }
 
 extern "C" {
-extern float lbl_8026FCA8;
+extern const float lbl_8026FCA8;
 extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 
 // 0x8012BD70 (124 bytes): Clear__14CSpawnParticleFf — zero the word fields
@@ -3874,23 +3955,21 @@ extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 // link the safe_ptr at +116, then zero +136/+132.
 void Clear__14CSpawnParticleFf(void* self, float a) {
     char* s = (char*)self;
-    int zero = 0;
-    *(volatile int*)s = zero;
-    float g = lbl_8026FCA8;
-    *(volatile int*)(s + 4) = zero;
-    *(volatile int*)(s + 8) = zero;
-    *(volatile int*)(s + 12) = zero;
-    *(volatile int*)(s + 24) = zero;
-    *(volatile int*)(s + 28) = zero;
-    *(volatile int*)(s + 96) = zero;
-    *(volatile int*)(s + 100) = zero;
-    *(volatile float*)(s + 16) = a;
-    *(volatile float*)(s + 20) = g;
-    *(volatile int*)(s + 140) = 1;
-    *(volatile int*)(s + 104) = 1;
+    *(int*)s = 0;
+    *(int*)(s + 4) = 0;
+    *(int*)(s + 8) = 0;
+    *(int*)(s + 12) = 0;
+    *(int*)(s + 24) = 0;
+    *(int*)(s + 28) = 0;
+    *(int*)(s + 96) = 0;
+    *(int*)(s + 100) = 0;
+    *(float*)(s + 16) = a;
+    *(float*)(s + 20) = lbl_8026FCA8;
+    *(int*)(s + 104) = 1;
+    *(int*)(s + 140) = 1;
     link__t8safe_ptr1Z6CActorP6CActor(s + 116, 0);
-    *(volatile int*)(s + 136) = 0;
-    *(volatile int*)(s + 132) = 0;
+    *(int*)(s + 132) = 0;
+    *(int*)(s + 136) = 0;
 }
 }
 
@@ -4595,10 +4674,10 @@ void* fn_8012D2A4(void* self, int a2, int a3, int a4, int a5) {
     int* p = (int*)self;
     p[12] = aligned;
     p[13] = a3;
-    p[15] = 0;
     p[14] = a4;
-    p[16] = a5;
     p[11] = 0;
+    p[15] = 0;
+    p[16] = a5;
     return self;
 }
 }
@@ -4788,7 +4867,7 @@ void* fn_8012D844(void) {
 extern "C" {
 extern void SMEM_StackPushMarker__Fv();
 extern void* SMEM_StackAlloc__Fi(int);
-extern void x_memcpy_pointer(void*, void*, int);
+extern void* x_memcpy_pointer(void*, void*, int);
 extern void SMEM_StackPopToMarker__Fv();
 extern void fn_801439DC(void*, void*, int, int);
 
@@ -4813,7 +4892,7 @@ extern "C" {
 extern void SMEM_StackPushMarker__Fv();
 extern void* SMEM_StackAlloc__Fi(int);
 extern void fn_80143AA4(void*, void*, int);
-extern void x_memcpy_pointer(void*, void*, int);
+extern void* x_memcpy_pointer(void*, void*, int);
 extern void SMEM_StackPopToMarker__Fv();
 
 // 0x8012D8E8 (148 bytes): fn_8012D8E8 — if dst or size is not 32-byte aligned,
@@ -5214,21 +5293,26 @@ extern const char lbl_80270028[];
 // 0x8012E130 (324 bytes): fn_8012E130 — CCompiledTextPart::Get(x_std::string&).
 int fn_8012E130(void* self, void* out) {
     int ok = 0;
-    int val;
     switch (((int*)self)[1]) {
+    case 11:
+        __as__Q25x_std6stringFPCc(out, *(const char**)((char*)self + 20));
+        ok = 1;
+        break;
     case 5: {
         signed char v;
         ((unsigned char*)&v)[0] = (**(unsigned char**)((char*)self + 20));
-        val = (int)v;
-        goto fmt;
+        fn_80015884(out, lbl_80270028, v);
+        ok = 1;
+        break;
     }
     case 6: {
         short v;
         unsigned char* p = *(unsigned char**)((char*)self + 20);
         ((unsigned char*)&v)[0] = p[0];
         ((unsigned char*)&v)[1] = p[1];
-        val = (int)v;
-        goto fmt;
+        fn_80015884(out, lbl_80270028, v);
+        ok = 1;
+        break;
     }
     case 7: {
         int v;
@@ -5237,32 +5321,28 @@ int fn_8012E130(void* self, void* out) {
         ((unsigned char*)&v)[1] = p[1];
         ((unsigned char*)&v)[2] = p[2];
         ((unsigned char*)&v)[3] = p[3];
-        val = v;
-        goto fmt;
+        fn_80015884(out, lbl_80270028, v);
+        ok = 1;
+        break;
     }
     case 8: {
         unsigned char v;
         ((unsigned char*)&v)[0] = (**(unsigned char**)((char*)self + 20));
-        val = (unsigned int)v;
-        goto fmt;
+        fn_80015884(out, lbl_80270028, v);
+        ok = 1;
+        break;
     }
     case 9: {
         unsigned short v;
         unsigned char* p = *(unsigned char**)((char*)self + 20);
         ((unsigned char*)&v)[0] = p[0];
         ((unsigned char*)&v)[1] = p[1];
-        val = (unsigned int)v;
-        goto fmt;
-    }
-    case 11:
-        __as__Q25x_std6stringFPCc(out, *(const char**)((char*)self + 20));
+        fn_80015884(out, lbl_80270028, v);
         ok = 1;
         break;
     }
+    }
     return ok;
-fmt:
-    fn_80015884(out, lbl_80270028, val);
-    return 1;
 }
 }
 
@@ -5481,10 +5561,10 @@ void* fn_8012E68C(void* self, void* a, void* b) {
     void* old = lbl_802A6608;
     *(void**)((char*)self + 4) = a;
     *(void**)((char*)self + 8) = b;
+    *(int*)((char*)self + 12) = 0;
+    *(int*)((char*)self + 16) = 0;
     *(int*)self = 0;
     *(void**)((char*)self + 20) = old;
-    *(int*)((char*)self + 16) = 0;
-    *(int*)((char*)self + 12) = 0;
     lbl_802A6608 = self;
     fn_8012E77C(self);
     return self;
@@ -5765,10 +5845,10 @@ extern int FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
 // 0x8012ECF8 (364 bytes): Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv
 void* Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv(
         void* selfPtr, const char* key, void* getName, void* userData) {
-    char* self = (char*)selfPtr;
     int found;
     int idx = FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
-        self, &found, key, (const char* (*)(void*, const void*))getName, userData);
+        selfPtr, &found, key, (const char* (*)(void*, const void*))getName, userData);
+    char* self = (char*)selfPtr;
     void* slot = 0;
     int needInsert = 0;
     if (found != 0) {
@@ -5894,7 +5974,8 @@ void* Remove__Q220CNamedItemSearchTree5CNodeFi(void* selfVoid, int idx) {
                 self->right = 0;
             }
             int newIdx = ++self->lastIdx;
-            *(void**)((char*)self + (unsigned int)(newIdx * 4 + 4)) = rep;
+            unsigned int off = newIdx * 4 + 4;
+            *(void**)(off + (char*)self) = rep;
         }
     }
     return removed;
@@ -5917,8 +5998,6 @@ void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5C
     void** outSlot = (void**)outSlotPtr;
     void** outParent = (void**)outParentPtr;
     typedef const char* (*GetNameFn)(void*, const void*);
-    GetNameFn getName = (GetNameFn)getNamePtr;
-    const void* ud = userData;
     int done = 0;
     *outParent = 0;
     *outSlot = 0;
@@ -5927,7 +6006,7 @@ void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5C
         if (cur->maxIdx < 0) {
             done = 1;
         } else {
-            const char* firstName = getName(cur->items[0], ud);
+            const char* firstName = ((GetNameFn)getNamePtr)(cur->items[0], userData);
             if (x_stricmp__FPCcT0(key, firstName) < 0) {
                 if (cur->left == 0) {
                     done = 1;
@@ -5936,7 +6015,7 @@ void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5C
                     cur = cur->left;
                 }
             } else {
-                const char* lastName = getName(cur->items[cur->maxIdx], ud);
+                const char* lastName = ((GetNameFn)getNamePtr)(cur->items[cur->maxIdx], userData);
                 if (x_stricmp__FPCcT0(key, lastName) > 0) {
                     if (cur->right == 0) {
                         done = 1;
@@ -5954,7 +6033,7 @@ void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5C
                     *pFound = 0;
                     while (hi >= lo) {
                         int mid = (hi + lo) / 2;
-                        const char* midName = getName(cur->items[mid], ud);
+                        const char* midName = ((GetNameFn)getNamePtr)(cur->items[mid], userData);
                         int cmp = midName ? x_stricmp__FPCcT0(key, midName) : 1;
                         if (cmp > 0) {
                             lo = mid + 1;
@@ -5987,14 +6066,15 @@ extern void __dt__Q220CNamedItemSearchTree5CNodeFv(void*, int);
 // 0x8012F264 (292 bytes): Remove__20CNamedItemSearchTreeFPCc — locate node,
 // remove entry, and prune node from parent if it becomes empty.
 void* Remove__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
+    void* slot = 0;
     void* removed = 0;
-    void* slot;
     void* parent = 0;
     char* node = (char*)LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
         self, name, &slot, &parent);
     if (slot != 0) {
         removed = *(void**)slot;
-        int idx = ((int)((char*)slot - 4) - (int)node) >> 2;
+        char* base = (char*)slot - 4;
+        int idx = (base - node) >> 2;
         Remove__Q220CNamedItemSearchTree5CNodeFi(node, idx);
         if (*(int*)(node + 124) < 0 && parent != 0) {
             if (*(char**)((char*)parent + 128) == node) {
@@ -6279,7 +6359,7 @@ void fn_8012F758(void* self, int align, float* out) {
 extern "C" {
 // 0x8012F884 (1760 bytes): fn_8012F884 — 9-arg signature for the fn_8013011C
 // call site; body still a stub.
-void fn_8012F884(void*, int, float, float, float, int, float, float, int) {
+void fn_8012F884(void*, int, float, float, int, float, float, float, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -6287,24 +6367,36 @@ void fn_8012F884(void*, int, float, float, float, int, float, float, int) {
 extern "C" {
 extern char lbl_802B16E8[];
 extern void fn_801300AC(void*);
-extern void fn_8024B4D8(void*, void*, void*);
-extern void fn_8024B450(void*, void*, void*);
+extern void fn_8024B4D8(void*, void*);
+extern void fn_8024B450(void*, int, void*);
 
-// 0x8012FF64 (116 bytes): fn_8012FF64 — install lbl_802B16E8 at +76,
-// run fn_8024B4D8 on the second scratch buffer, drain a count of 1,
-// reset via fn_801300AC, then call fn_8024B450 with the first buffer.
-void fn_8012FF64(void* self, void* arg, void* third) {
+struct SpriteMaterial {
+    int handle, width, height;
+};
+
+struct SpriteMaterials {
+    int allocator;
+    SpriteMaterial* begin;
+    SpriteMaterial* end;
+
+    int Count() const { return end - begin; }
+    SpriteMaterial& At(int i) { return begin[i]; }
+};
+
+// 0x8012FF64 (116 bytes): construct the vector and fill it with invalid handles.
+void* fn_8012FF64(void* self, int count) {
     *(void**)((char*)self + 76) = lbl_802B16E8;
-    char b[16];
-    char a[16];
-    fn_8024B4D8(self, a, third);
+    SpriteMaterial empty;
+    char allocator;
+    fn_8024B4D8(self, &allocator);
     int i = 1;
-    while (i != 0) {
-        i--;
-    }
+    do {
+    } while (i-- != 0);
+    SpriteMaterial* initial = &empty;
     fn_801300AC(self);
-    *(int*)b = i;
-    fn_8024B450(self, arg, b);
+    empty.handle = i;
+    fn_8024B450(self, count, initial);
+    return self;
 }
 }
 
@@ -6317,10 +6409,11 @@ extern void fn_8024B500(void*, int);
 // +76, delete valid materials in 12-byte vector, clear/reset/destroy vector,
 // conditionally __builtin_delete(self).
 void fn_8012FFD8(void* self, int flags) {
+    SpriteMaterials* entries = (SpriteMaterials*)self;
     *(void**)((char*)self + 76) = lbl_802B16E8;
     unsigned int i;
-    for (i = 0; i < (unsigned int)((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) / 12); i++) {
-        int mat = *(int*)(*(char**)((char*)self + 4) + i * 12);
+    for (i = 0; i < (unsigned int)entries->Count(); i++) {
+        int mat = entries->At(i).handle;
         if (mat != -1) {
             safe_delete_material(_g_pMaterialManager, (void*)mat);
         }
@@ -6373,7 +6466,7 @@ void fn_80130118() {
 }
 
 extern "C" {
-extern void fn_8012F884(void*, int, float, float, float, int, float, float, int);
+extern void fn_8012F884(void*, int, float, float, int, float, float, float, int);
 
 // 0x8013011C (76 bytes): fn_8013011C — when self[0x28] is non-zero, forward
 // the sprite fields to fn_8012F884. Register mapping (retail): r4 = self[0x14],
@@ -6385,8 +6478,8 @@ void fn_8013011C(void* self) {
             *(int*)((char*)self + 0x14),
             *(float*)((char*)self + 0x18),
             *(float*)((char*)self + 0x1c),
-            *(float*)((char*)self + 0x3c),
             *(int*)((char*)self + 0x10),
+            *(float*)((char*)self + 0x3c),
             *(float*)((char*)self + 0x20),
             *(float*)((char*)self + 0x24),
             0);
@@ -6401,20 +6494,20 @@ extern int fn_80074E94(void*, char*, void*, void*);
 // 0x80130168 (188 bytes): fn_80130168 — load/replace material at 12-byte
 // vector slot index; returns 1 if loaded != -1.
 int fn_80130168(void* self, int index, const char* path) {
-    if (index < 0 || (unsigned int)index >= (unsigned int)((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) / 12)) {
-        return 0;
+    SpriteMaterials* entries = (SpriteMaterials*)self;
+    int result = 0;
+    if (index >= 0 && (unsigned int)index < (unsigned int)entries->Count()) {
+        char buf[260];
+        GetDataFileName__5CGameCFPCcPc(_g_Game, path, buf);
+        SpriteMaterial& entry = entries->At(index);
+        int newMat = fn_80074E94(_g_pMaterialManager, buf, &entry.width, &entry.height);
+        if (entry.handle != -1) {
+            safe_delete_material(_g_pMaterialManager, (void*)entry.handle);
+        }
+        entry.handle = newMat;
+        result = newMat != -1;
     }
-    char buf[256];
-    GetDataFileName__5CGameCFPCcPc(_g_Game, path, buf);
-    char* base = *(char**)((char*)self + 4);
-    char* entry = base + index * 12;
-    int newMat = fn_80074E94(_g_pMaterialManager, buf, entry + 4, entry + 8);
-    int oldMat = *(int*)(base + index * 12);
-    if (oldMat != -1) {
-        safe_delete_material(_g_pMaterialManager, (void*)oldMat);
-    }
-    *(int*)(base + index * 12) = newMat;
-    return newMat != -1;
+    return result;
 }
 }
 
@@ -6426,8 +6519,8 @@ void fn_80130224(void* self, float a) {
         *(int*)((char*)self + 20),
         *(float*)((char*)self + 24),
         *(float*)((char*)self + 28),
-        a,
         *(int*)((char*)self + 16),
+        a,
         *(float*)((char*)self + 32),
         *(float*)((char*)self + 36),
         0);
@@ -6642,15 +6735,28 @@ extern "C" {
 extern void fn_80130790(void*);
 extern void fn_8024B754(void*);
 
+struct VecHdr {
+    int dummy;
+    void*** start;
+    void*** end;
+
+    void*** Begin() const { return start; }
+    void*** End() const { return end; }
+};
+
+struct GraphNodeHeader {
+    int pad[3];
+    VecHdr edges;
+};
+
 // 0x80130620 (148 bytes): fn_80130620 — if bit 1 of self[8] is set call
 // fn_80130790, then virtual-delete and pop every item in vector at self+12.
 void fn_80130620(void* self) {
     if (*(int*)((char*)self + 8) & 2) {
         fn_80130790(self);
     }
-    char* vec = (char*)self + 12;
-    while (*(unsigned int*)(vec + 8) > *(unsigned int*)(vec + 4)) {
-        void** end = *(void** volatile*)(vec + 8);
+    while (((GraphNodeHeader*)self)->edges.End() > ((GraphNodeHeader*)self)->edges.Begin()) {
+        void*** end = ((GraphNodeHeader*)self)->edges.End();
         char* item = (char*)end[-1];
         if (item != 0) {
             char* vt = *(char**)(item + 4);
@@ -6658,7 +6764,7 @@ void fn_80130620(void* self) {
             void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
             fn(item + delta, 3);
         }
-        fn_8024B754(vec);
+        fn_8024B754(&((GraphNodeHeader*)self)->edges);
     }
 }
 }
@@ -6684,22 +6790,17 @@ int fn_801306B4(void* self, void* arg, int count) {
 extern "C" {
 extern int fn_80130810(void*, void*);
 
-
 // 0x80130710 (128 bytes): fn_80130710 — clear bit 1 at +8, scan the
 // word vector at +12; set bit 1 and stop at the first entry whose
 // field 0 is self or for which fn_80130810 returns non-zero.
-struct VecHdr { int dummy; void*** start; void*** end; };
 void fn_80130710(void* self) {
     *(int*)((char*)self + 8) &= ~2;
-    void*** p = ((VecHdr*)((char*)self + 12))->start;
-    while (p != ((VecHdr*)((char*)self + 12))->end) {
+    VecHdr* vec = &((GraphNodeHeader*)self)->edges;
+    void*** p = vec->Begin();
+    while (p != ((GraphNodeHeader*)self)->edges.End()) {
         void** entry = *p;
         void* node = *entry;
-        if (node == self) {
-            *(int*)((char*)self + 8) |= 2;
-            break;
-        }
-        if (fn_80130810(node, self) != 0) {
+        if (node == self || fn_80130810(node, self) != 0) {
             *(int*)((char*)self + 8) |= 2;
             break;
         }
@@ -6715,8 +6816,9 @@ extern void fn_801308C0(void*, void*);
 // zeroing entries whose field 0 is self and calling fn_801308C0 on
 // the rest, then clear bit 1 at +8.
 void fn_80130790(void* self) {
-    void*** p = ((VecHdr*)((char*)self + 12))->start;
-    while (p != ((VecHdr*)((char*)self + 12))->end) {
+    VecHdr* vec = &((GraphNodeHeader*)self)->edges;
+    void*** p = vec->Begin();
+    while (p != ((GraphNodeHeader*)self)->edges.End()) {
         void** entry = *p;
         void* node = *entry;
         if (node == self) {
@@ -6743,14 +6845,16 @@ int fn_80130810(void* self, void* target) {
     if (target == self) {
         result = 1;
     } else {
-        char* vec = (char*)self + 12;
-        void*** it = *(void****)(vec + 4);
-        while (it != *(void****)(vec + 8)) {
-            void** entry = *it++;
-            result = fn_80130810(*entry, target);
-            if (result != 0) {
-                break;
-            }
+        VecHdr* vec = &((GraphNodeHeader*)self)->edges;
+        void*** it = vec->Begin();
+        if (it != ((GraphNodeHeader*)self)->edges.End()) {
+            do {
+                void** entry = *it++;
+                result = fn_80130810(*entry, target);
+                if (result != 0) {
+                    break;
+                }
+            } while (it != ((GraphNodeHeader*)self)->edges.End());
         }
     }
     *(unsigned int*)((char*)self + 8) &= ~1u;
@@ -6765,8 +6869,9 @@ void fn_801308C0(void* self, void* target) {
     unsigned int flags = *(unsigned int*)((char*)self + 8);
     if ((flags & 1) == 0) {
         *(unsigned int*)((char*)self + 8) = flags | 1;
-        void*** it = ((VecHdr*)((char*)target + 12))->start;
-        while (it != ((VecHdr*)((char*)target + 12))->end) {
+        VecHdr* vec = &((GraphNodeHeader*)target)->edges;
+        void*** it = vec->Begin();
+        while (it != ((GraphNodeHeader*)target)->edges.End()) {
             void** entry = *it;
             if (*entry == target) {
                 *entry = 0;
@@ -6782,7 +6887,7 @@ void fn_801308C0(void* self, void* target) {
 
 extern "C" {
 // 0x80130958 (764 bytes): fn_80130958
-void fn_80130958() {
+void fn_80130958(void*, void*, void*) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -7070,22 +7175,35 @@ int fn_80131448(void* self, const float* pt) {
 
 extern "C" {
 extern float lbl_802703D0;
-extern void fn_80130958(void*, void*, void*);
 
 // 0x801314F4 (120 bytes): fn_801314F4 — build three stack buffers
 // (global-filled, doubled vector, arg field) and call fn_80130958.
 void fn_801314F4(void* self, void* arg) {
-    float a[3];
-    float b[3];
-    int c;
-    a[0] = lbl_802703D0;
-    a[1] = lbl_802703D0;
-    a[2] = lbl_802703D0;
-    b[0] = *(float*)((char*)self + 56) * 2.0f;
-    b[1] = *(float*)((char*)self + 60) * 2.0f;
-    b[2] = *(float*)((char*)self + 64) * 2.0f;
-    c = *(int*)arg;
-    fn_80130958(a, b, &c);
+    struct Vec {
+        volatile float x, y, z, w;
+    };
+    // Keep the color and both vectors together at offsets 0, 8 and 24.
+    struct Box {
+        int color;
+        int pad;
+        Vec origin;
+        float size[4];
+    } box;
+    box.color = *(int*)arg;
+    Vec* origin = &box.origin;
+    origin->x = lbl_802703D0;
+    origin->z = lbl_802703D0;
+    origin->y = lbl_802703D0;
+    struct Extents {
+        float x;
+        volatile float y;
+        float z;
+    };
+    Extents* ext = (Extents*)((char*)self + 56);
+    box.size[0] = ext->x * 2.0f;
+    box.size[1] = ext->y * 2.0f;
+    box.size[2] = ext->z * 2.0f;
+    fn_80130958(origin, &box.size, &box.color);
 }
 }
 
@@ -7192,6 +7310,7 @@ x_color_ret fn_80132900(int index) {
     lbl_8030AC34 = index;
     lbl_8030ACA4();
     x_color_ret c;
+    (void)&c;  // Keep the channel stores based on the stack color.
     c.r = (unsigned char)((lbl_8030AC84 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC64) << -lbl_8030AC84) : (((unsigned int)lbl_8030AC3C & lbl_8030AC64) >> lbl_8030AC84));
     c.g = (unsigned char)((lbl_8030AC88 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC68) << -lbl_8030AC88) : (((unsigned int)lbl_8030AC3C & lbl_8030AC68) >> lbl_8030AC88));
     c.b = (unsigned char)((lbl_8030AC8C < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) << -lbl_8030AC8C) : (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) >> lbl_8030AC8C));
@@ -7220,6 +7339,7 @@ x_color_ret fn_80132AD8(int x, int y, int mip) {
     lbl_8030ACAC();
     lbl_8030ACA4();
     x_color_ret c;
+    (void)&c;  // Keep the channel stores based on the stack color.
     c.r = (unsigned char)((lbl_8030AC84 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC64) << -lbl_8030AC84) : (((unsigned int)lbl_8030AC3C & lbl_8030AC64) >> lbl_8030AC84));
     c.g = (unsigned char)((lbl_8030AC88 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC68) << -lbl_8030AC88) : (((unsigned int)lbl_8030AC3C & lbl_8030AC68) >> lbl_8030AC88));
     c.b = (unsigned char)((lbl_8030AC8C < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) << -lbl_8030AC8C) : (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) >> lbl_8030AC8C));
@@ -7419,20 +7539,20 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(
     char* p = (char*)self;
     unsigned short flags = *(unsigned short*)(p + 0x1a);
     flags |= 0x10;
-    p[0x1f] = 0;
+    int* w = (int*)p;
+    *(unsigned short*)(p + 0x10) = width;
+    *(unsigned short*)(p + 0x12) = height;
     p[0x1d] = format;
     p[0x1c] = 0;
     *(unsigned short*)(p + 0x14) = width;
     *(unsigned short*)(p + 0x16) = height;
     p[0x1e] = 1;
     *(unsigned short*)(p + 0x1a) = flags;
-    *(unsigned short*)(p + 0x10) = width;
-    *(unsigned short*)(p + 0x12) = height;
-    int* w = (int*)p;
-    w[0] = 0;
     w[1] = 0;
     w[2] = 0;
+    w[0] = 0;
     w[3] = 0;
+    p[0x1f] = 0;
 }
 }
 
@@ -7541,18 +7661,9 @@ void fn_80134390() {
 extern "C" {
 // 0x801343B4 (108 bytes): fn_801343B4
 void fn_801343B4() {
-    unsigned int base = *(volatile int*)&lbl_8030AC44;
-    unsigned int off = 3u * (unsigned int)*(volatile int*)&lbl_8030AC40;
-    *(unsigned char*)(base + off) = (unsigned char)
-        (((*(volatile int*)&lbl_8030AC48 & 0xFF00) >> 8) << 24);
-    base = *(volatile int*)&lbl_8030AC44;
-    off = 3u * (unsigned int)*(volatile int*)&lbl_8030AC40;
-    char* dst = (char*)base + off;
-    dst[1] = (unsigned char)(*(volatile int*)&lbl_8030AC48 & 0xFF);
-    base = *(volatile int*)&lbl_8030AC44;
-    off = 3u * (unsigned int)*(volatile int*)&lbl_8030AC40;
-    dst = (char*)base + off;
-    dst[2] = *(volatile unsigned char*)((char*)&lbl_8030AC48 + 3);
+    ((unsigned char*)(3u * lbl_8030AC40 + lbl_8030AC44))[0] = (lbl_8030AC48 & 0xFF0000) >> 16;
+    ((unsigned char*)(3u * lbl_8030AC40 + lbl_8030AC44))[1] = (lbl_8030AC48 & 0xFF00) >> 8;
+    ((unsigned char*)(3u * lbl_8030AC40 + lbl_8030AC44))[2] = *(unsigned char*)((char*)&lbl_8030AC48 + 3);
 }
 }
 
@@ -7651,26 +7762,29 @@ void fn_80134578(void* self, int value) {
 }
 
 extern "C" {
+static inline void reset_bitmap_header(void* self) {
+    char* s = (char*)self;
+    *(int*)(s + 0) = 0;
+    *(int*)(s + 4) = 0;
+    *(int*)(s + 8) = 0;
+    *(int*)(s + 12) = 0;
+    *(short*)(s + 16) = 0;
+    *(short*)(s + 18) = 0;
+    *(short*)(s + 20) = 0;
+    *(short*)(s + 22) = 0;
+    *(short*)(s + 24) = -1;
+    *(short*)(s + 26) = 0;
+    *(signed char*)(s + 28) = 0;
+    *(signed char*)(s + 29) = -1;
+    *(signed char*)(s + 30) = 0;
+    *(signed char*)(s + 31) = 0;
+}
+
 // 0x80134598 (72 bytes): Reset__8x_bitmapFv — x_bitmap::Reset: clear the four
 // word fields (0x00-0x0c), the halfword fields 0x10-0x16 and 0x1a, the flag
 // halfword 0x18 = -1, byte 0x1c = 0, 0x1d = -1, 0x1e = 0 and 0x1f = 0.
 void Reset__8x_bitmapFv(void* self) {
-    char* p = (char*)self;
-    *(unsigned short*)(p + 0x1a) = 0;
-    p[0x1d] = -1;
-    p[0x1f] = 0;
-    int* w = (int*)p;
-    w[0] = 0;
-    w[1] = 0;
-    w[2] = 0;
-    w[3] = 0;
-    *(unsigned short*)(p + 0x10) = 0;
-    *(unsigned short*)(p + 0x12) = 0;
-    *(unsigned short*)(p + 0x14) = 0;
-    *(unsigned short*)(p + 0x16) = 0;
-    *(unsigned short*)(p + 0x18) = (unsigned short)-1;
-    p[0x1c] = 0;
-    p[0x1e] = 0;
+    reset_bitmap_header(self);
 }
 }
 
@@ -7686,25 +7800,12 @@ void fn_801345E0(void* self) {
     if ((*(unsigned short*)(s + 26) & 2) && *(void**)s != 0) {
         __dt__8CPosTypeFv(*(void**)s);
     }
-    *(unsigned char*)(s + 31) = 0;
-    *(unsigned short*)(s + 26) = 0;
-    *(signed char*)(s + 29) = -1;
-    *(int*)(s + 0) = 0;
-    *(int*)(s + 4) = 0;
-    *(int*)(s + 8) = 0;
-    *(int*)(s + 12) = 0;
-    *(short*)(s + 16) = 0;
-    *(short*)(s + 18) = 0;
-    *(short*)(s + 20) = 0;
-    *(short*)(s + 22) = 0;
-    *(short*)(s + 24) = -1;
-    *(unsigned char*)(s + 28) = 0;
-    *(unsigned char*)(s + 30) = 0;
+    reset_bitmap_header(self);
 }
 }
 
 extern "C" {
-extern void x_memcpy_pointer(void*, void*, int);
+extern void* x_memcpy_pointer(void*, void*, int);
 // 0x8013468C (108 bytes): fn_8013468C — x_bitmap::Load(const void*).
 int fn_8013468C(void* self, char* arg) {
     if (self != arg) {
@@ -8249,7 +8350,7 @@ float x_sin__Ff(float x) {
         sign = lbl_802713A8;
     }
     float x2 = x * x;
-    float r = ((x2 * lbl_802713B4 + lbl_802713B0) * x2 - lbl_802713AC) * x2 + lbl_80271388;
+    float r = lbl_80271388 + ((lbl_802713B0 + x2 * lbl_802713B4) * x2 - lbl_802713AC) * x2;
     return sign * (r * x);
 }
 }
@@ -8814,13 +8915,13 @@ void fn_80136A80(unsigned int base, int size) {
     int zero = 0;
     *(int*)(blk + 20) = sz;
     *(short*)(blk + 28) = 1;
-    *(short*)(blk + 30) = (short)zero;
     *(int*)(blk + 0) = zero;
     *(int*)(blk + 4) = zero;
     *(int*)(blk + 8) = zero;
     *(int*)(blk + 12) = zero;
     *(void**)(blk + 16) = blk;
-    *(volatile int*)(blk + 24) = zero;
+    *(int*)(blk + 24) = zero;
+    *(short*)(blk + 30) = (short)zero;
     if (head == 0) {
         _GlobalHead = blk;
     } else if ((unsigned int)blk < (unsigned int)head) {
@@ -9450,6 +9551,7 @@ void x_MemoryKill__Fv() {
         lbl_802A6674();
     }
     unsigned int cnt;
+    unsigned int* count = &cnt;
     int i;
     for (i = 0; i < 32; i++) {
         if (lbl_802A6694[i] != 0) {
@@ -9457,7 +9559,7 @@ void x_MemoryKill__Fv() {
         }
     }
     cnt = lbl_8030AEDC;
-    ignore_arena_count__FRCUi(&cnt);
+    ignore_arena_count__FRCUi(count);
     lbl_802A6678 = 0;
 }
 }
@@ -9469,22 +9571,22 @@ extern void* __20CSmallBlockAllocatorPvUiUi(void*, void*, unsigned int, unsigned
 // 0x80138448 (240 bytes): fn_80138448 — x_SmallBlockInit: allocate backing
 // buffers and construct the four CSmallBlockAllocator pools (32/64/96/128 B).
 void fn_80138448(unsigned int nTiny, unsigned int nSmall, unsigned int nMed, unsigned int nLarge) {
+    void** tinyPool = &_gkTinyBlockAllocator;
     unsigned int szTiny = nTiny << 5;
-    void* bufTiny = ((void* (*)(unsigned int))__nwa__FUiPCci)(szTiny);
+    void* bufTiny = __nwa_1arg(szTiny);
+    void** smallPool = &_gkSmallBlockAllocator;
     unsigned int szSmall = nSmall << 6;
+    void** medPool = &_gkMediumBlockAllocator;
     unsigned int szMed = nMed * 96;
-    void* aTiny = __nw__FUi(28);
-    _gkTinyBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aTiny, bufTiny, szTiny, 32);
+    *tinyPool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufTiny, szTiny, 32);
+    void** largePool = &_gkLargeBlockAllocator;
     unsigned int szLarge = nLarge << 7;
-    void* bufSmall = ((void* (*)(unsigned int))__nwa__FUiPCci)(szSmall);
-    void* aSmall = __nw__FUi(28);
-    _gkSmallBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aSmall, bufSmall, szSmall, 64);
-    void* bufMed = ((void* (*)(unsigned int))__nwa__FUiPCci)(szMed);
-    void* aMed = __nw__FUi(28);
-    _gkMediumBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aMed, bufMed, szMed, 96);
-    void* bufLarge = ((void* (*)(unsigned int))__nwa__FUiPCci)(szLarge);
-    void* aLarge = __nw__FUi(28);
-    _gkLargeBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aLarge, bufLarge, szLarge, 128);
+    void* bufSmall = __nwa_1arg(szSmall);
+    *smallPool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufSmall, szSmall, 64);
+    void* bufMed = __nwa_1arg(szMed);
+    *medPool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufMed, szMed, 96);
+    void* bufLarge = __nwa_1arg(szLarge);
+    *largePool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufLarge, szLarge, 128);
 }
 }
 
@@ -9619,18 +9721,28 @@ void fn_8013875C() {
 extern "C" {
 extern void* _GlobalHead;
 
+struct ArenaLink {
+    int pad[2];
+    ArenaLink* next;
+    ArenaLink* prev;
+    void* owner;
+    int size;
+
+    ArenaLink*& Next() { return next; }
+};
+
 // 0x8013877C (68 bytes): fn_8013877C — walk the _GlobalHead list to its last
 // node (node->next == 0), then store the head at out1 and tail + tail[0x14]
 // (the tail's size field) at out2.
 void fn_8013877C(void** out1, void** out2) {
-    void* cur = _GlobalHead;
+    ArenaLink* cur = (ArenaLink*)_GlobalHead;
     while (cur != 0) {
-        void* next = *(void**)((char*)cur + 8);
+        ArenaLink* next = cur->next;
         if (next == 0) break;
-        cur = next;
+        cur = cur->Next();
     }
     *out1 = _GlobalHead;
-    *out2 = (char*)cur + ((int*)cur)[5];
+    *out2 = (char*)cur + cur->size;
 }
 }
 
