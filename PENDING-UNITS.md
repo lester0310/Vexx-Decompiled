@@ -161,7 +161,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
 - [ ] engine_bucket_allocator_bridge | 2.5% | 0/60 fn | 8.5 KB | next: `fn_8024FADC` 33.3% (12 B) | PS2 name: `x_std::list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>::front` (high)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
-- [ ] enemies_respawner_tracker_proxy | 2.5% | 0/73 fn | 10.5 KB | next: `fn_801E5A84` 50.0% (8 B)
 - [ ] stl_containers_debug_tail | 2.5% | 5/115 fn | 17.8 KB | next: `__rf__17safe_ptrCFv` 50.0% (8 B)
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
