@@ -1,127 +1,185 @@
-// Vexx (GJXP51) - Span Area 1: fn_80176394
-// Address: 0x80176394 - 0x801766C0 (size 0x32C)
-// Symbol: fn_80176394 (fn_80176394)
+// Vexx (GJXP51) - 0x80176394 - 0x801766C0 (size 0x32C)
+//
+// Knocks the player away from a point: stops them, turns them to face along or
+// against the push, and enters the matching knock-back mode (105 or 106).
+// Built with -mps-float. Owns .rodata 0x8027A4EC-0x8027A500, so the float
+// constants must stay literals.
 
-struct vector3 {
-    float X, Y, Z;
-};
-
-struct radian3 {
-    float X, Y, Z;
-};
+extern "C" {
+float x_1oversqrt__Ff(float);
+float x_atan2__Fff(float y, float x);
+}
 
 struct quaternion {
-    float X, Y, Z, W;
+    float x, y, z, w;
 };
 
-class CActor {
-public:
-    void AddPhysics();
-    vector3 ForwardInWorld() const;
-    void SetRotations(const radian3& rot);
+struct vector3 {
+    float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    void Zero() { x = y = z = 0.0f; }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float Yaw() const { return x_atan2__Fff(x, z); }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+    void Normalize() {
+        const float epsilon = 0.0000001f;
+        float lengthSquared = x * x + y * y + z * z;
+        if (lengthSquared >= epsilon) {
+            *this *= x_1oversqrt__Ff(lengthSquared);
+        } else {
+            float sx = x * 1000000.0f;
+            float sy = y * 1000000.0f;
+            float sz = z * 1000000.0f;
+            lengthSquared = sx * sx + sy * sy + sz * sz;
+            if (lengthSquared >= epsilon) {
+                lengthSquared = x_1oversqrt__Ff(lengthSquared);
+                x = sx * lengthSquared;
+                y = sy * lengthSquared;
+                z = sz * lengthSquared;
+            }
+        }
+    }
 };
 
-struct CSchizoRotation {
-    static void BuildAngles(radian3* out, const quaternion& q);
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
+};
+
+struct CMode {
+    int m_id;
+};
+
+struct CActor;
+
+extern "C" {
+void AddPhysics__6CActorFv(CActor*);
+vector3 ForwardInWorld__6CActorCFv(const CActor*);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+}
+
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad0[72];
+    vector3 m_position;      // 72
+    char pad54[244 - 84];
+    int m_useQuaternion;     // 244
+    quaternion m_quaternion; // 248
+    vector3 m_angles;        // 264
+    CPhysics* m_physics;     // 276
+    char pad118[324 - 280];
+    CMode* m_mode;           // 324
+    char pad148[608 - 328];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual void SetState(int state); // +608
+
+    const vector3& Position() const { return m_position; }
+    vector3 Rotations() const {
+        if (m_useQuaternion) {
+            return BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        }
+        return m_angles;
+    }
+    vector3& Velocity() {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
+        }
+        return m_physics->m_velocity;
+    }
+    bool NoMode() const { return m_mode == 0; }
+    int Mode() const {
+        int id = 0;
+        if (!NoMode()) {
+            id = m_mode->m_id;
+        }
+        return id;
+    }
+    bool IsKnockedBack() const {
+        bool result = false;
+        if (Mode() == 105 || Mode() == 106) {
+            result = true;
+        }
+        return result;
+    }
+};
+
+struct CPlayerObject : CActor {
+    char pad264[1104 - 612];
+    float m_knockSpeed;  // 1104
+    float m_knockTime;   // 1108
+    char pad458[2704 - 1112];
+    int m_hitCount;      // 2704
+    float m_hitTimer;    // 2708
 };
 
 extern "C" {
-    float x_1oversqrt__Ff(float);
-    float x_atan2__Fff(float y, float x);
-    int fn_80196A84(void* actor);
-    void fn_8019945C(void* actor, const vector3* vel, int arg3, float arg4);
-
-    void fn_80176394(void* self, const vector3* targetPos);
+int fn_80196A84(CPlayerObject*);
+void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
+void fn_8019945C(CPlayerObject*, float, const vector3&, int);
 }
 
-extern "C" void fn_80176394(void* self, const vector3* targetPos) {
-    char* actor = (char*)self;
-    char* p324 = *(char**)(actor + 324);
-    int state = (p324 != 0) ? *(int*)p324 : 0;
-
-    if (state == 105 || state == 106) {
+extern "C" void fn_80176394(CPlayerObject* self, const vector3& source) {
+    if (self->IsKnockedBack() || fn_80196A84(self)) {
         return;
     }
-
-    if (fn_80196A84(actor) != 0) {
-        return;
-    }
-
-    const vector3* pPos = (const vector3*)(actor + 72);
-    vector3 diff;
-    diff.X = pPos->X - targetPos->X;
-    diff.Y = pPos->Y - targetPos->Y;
-    diff.Z = pPos->Z - targetPos->Z;
-
-    float lenSq = diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z;
-    if (lenSq > 1.0e-07f) {
-        float inv = x_1oversqrt__Ff(lenSq);
-        diff.X *= inv;
-        diff.Y *= inv;
-        diff.Z *= inv;
+    vector3 direction = self->Position();
+    direction -= source;
+    direction.Normalize();
+    bool fromBehind = ForwardInWorld__6CActorCFv(self).Dot(direction) > 0.0f;
+    self->Velocity().Zero();
+    vector3 push = direction * self->m_knockSpeed;
+    int mode;
+    if (fromBehind) {
+        vector3 rotations = self->Rotations();
+        rotations.y = direction.Yaw() + 3.1415927f;
+        SetRotations__6CActorFRC7radian3(self, rotations);
+        mode = 105;
     } else {
-        vector3 scaled;
-        scaled.X = diff.X * 1.0e+06f;
-        scaled.Y = diff.Y * 1.0e+06f;
-        scaled.Z = diff.Z * 1.0e+06f;
-        float sLenSq = scaled.X * scaled.X + scaled.Y * scaled.Y + scaled.Z * scaled.Z;
-        if (sLenSq > 1.0e-07f) {
-            float inv = x_1oversqrt__Ff(sLenSq);
-            diff.X = scaled.X * inv;
-            diff.Y = scaled.Y * inv;
-            diff.Z = scaled.Z * inv;
-        }
+        vector3 rotations = self->Rotations();
+        rotations.y = direction.Yaw();
+        SetRotations__6CActorFRC7radian3(self, rotations);
+        mode = 106;
     }
-
-    vector3 fwd = ((CActor*)actor)->ForwardInWorld();
-    float dot = diff.X * fwd.X + diff.Y * fwd.Y + diff.Z * fwd.Z;
-
-    char* physics = *(char**)(actor + 276);
-    if (physics == 0) {
-        ((CActor*)actor)->AddPhysics();
-        physics = *(char**)(actor + 276);
-    }
-
-    *(float*)(physics + 28) = 0.0f;
-    *(float*)(physics + 32) = 0.0f;
-    *(float*)(physics + 36) = 0.0f;
-
-    vector3 impulse;
-    float impulseScale = *(float*)(actor + 1104);
-    impulse.X = diff.X * impulseScale;
-    impulse.Y = diff.Y * impulseScale;
-    impulse.Z = diff.Z * impulseScale;
-
-    int nextState;
-    radian3 rot;
-    if (dot > 0.0f) {
-        if (*(int*)(actor + 244) != 0) {
-            CSchizoRotation::BuildAngles(&rot, *(const quaternion*)(actor + 248));
-        } else {
-            rot = *(radian3*)(actor + 264);
-        }
-        rot.Y = x_atan2__Fff(diff.X, diff.Z) + 3.1415927f;
-        ((CActor*)actor)->SetRotations(rot);
-        nextState = 105;
-    } else {
-        if (*(int*)(actor + 244) != 0) {
-            CSchizoRotation::BuildAngles(&rot, *(const quaternion*)(actor + 248));
-        } else {
-            rot = *(radian3*)(actor + 264);
-        }
-        rot.Y = x_atan2__Fff(diff.X, diff.Z);
-        ((CActor*)actor)->SetRotations(rot);
-        nextState = 106;
-    }
-
-    fn_8019945C(actor, &impulse, 1, *(float*)(actor + 1108));
-
-    *(int*)(actor + 2704) = 0;
-    *(float*)(actor + 2708) = 0.5f;
-
-    char* r9 = *(char**)(actor + 608);
-    short offset = *(short*)(r9 + 608);
-    typedef void (*Func)(void*, int);
-    Func fn = *(Func*)(r9 + 612);
-    fn(actor + offset, nextState);
+    fn_8019945C(self, self->m_knockTime, push, 1);
+    self->m_hitCount = 0;
+    self->m_hitTimer = 0.5f;
+    self->SetState(mode);
 }
