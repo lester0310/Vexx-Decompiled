@@ -2146,7 +2146,7 @@ config.libs = [
         Object(Matching, "game/fn_801bac3c.cpp"),
         Object(Matching, "game/fn_801bae68.cpp"),
         Object(Matching, "game/fn_801bb0e4.cpp", extra_cflags=["-mps-float"]),
-        Object(NonMatching, "game/fn_801bb498.cpp"),
+        Object(Matching, "game/fn_801bb498.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_801bb820.cpp", extra_cflags=["-mps-float"]),
         Object(NonMatching, "game/fn_801bb990.cpp"),
         Object(Matching, "game/fn_801bc018.cpp"),
