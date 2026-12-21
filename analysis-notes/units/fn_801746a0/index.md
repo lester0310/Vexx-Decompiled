@@ -18,3 +18,9 @@ levers: [matrix-schedule]
   arithmetic, so it was rejected.
   Untested: moving the multiply into an inline method on the matrix (that lever fixed
   the schedule in `fn_801a18cc`).
+- 2026-12-21: no source change. Tried the inline matrix method above and about 3,000 more
+  shapes in scratch builds. With a real class, `World()`, and
+  `LocalToWorld(vector3& out, const vector3& in)` copying `in` to a local, everything
+  matches except the instruction order inside the matrix multiply. `fn_80174920` stops
+  at a similar point, and its `index.md` traces it to a register allocation tie.
+  Whether the same tie applies here has not been checked in the dumps.
