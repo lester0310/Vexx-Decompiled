@@ -1,132 +1,153 @@
-// Vexx (GJXP51) - Span Area 1: fn_80170988
-// Address: 0x80170988 - 0x80170D80 (size 0x3F8)
+// Vexx (GJXP51) - 0x80170988 - 0x80170D80 (size 0x3F8)
+// CPlayerObject::PoleDownAdvance(CActor&, float) by PS2 name match (medium)
+//
+// Built with -mps-float. Owns .rodata 0x8027A294-0x8027A2B4, so those constants
+// must stay literals.
+
+extern "C" float x_sqrt__Ff(float);
+
+static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 struct vector3 {
     float x, y, z;
+
+    float Length() const { return x_sqrt__Ff(x * x + y * y + z * z); }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    vector3& SetLength(float target) {
+        float length = Length();
+        float scale = length > 0.0f ? target / length : 0.0f;
+        return *this *= scale;
+    }
 };
 
 struct radian3 {
     float x, y, z;
 };
 
+struct VEntry {
+    short delta;
+    short index;
+    void* fn;
+};
+
+struct CFalling {
+    char pad0[16];
+    float m_speed; // 16
+};
+
+struct CPole {
+    char pad0[46];
+    unsigned char m_active; // 46
+};
+
+struct CPlayerObject {
+    char pad0[72];
+    vector3 m_position;   // 72
+    char pad54[324 - 84];
+    CFalling* m_falling;  // 324
+    char pad148[608 - 328];
+    VEntry* m_vtable;     // 608
+    char pad264[1444 - 612];
+    float m_stickX;       // 1444
+    float m_stickY;       // 1448
+    char pad5AC[2660 - 1452];
+    int m_hand;           // 2660
+    char padA68[2704 - 2664];
+    CPole* m_pole;        // 2704
+    float m_poleTimer;    // 2708
+    vector3 m_grip[3];    // 2712
+    float m_poleAngle;    // 2748
+    char padAC0[2896 - 2752];
+    int m_atPoleEnd;      // 2896
+
+    float Speed() const { return m_falling ? m_falling->m_speed : 0.0f; }
+    const vector3& Position() const { return m_position; }
+    void SetState(int state) {
+        ((void (*)(void*, int))m_vtable[76].fn)((char*)this + m_vtable[76].delta, state);
+    }
+};
+
 extern "C" {
-int fn_80179CA8(void*);
-void fn_80196D60(void*, float);
-int fn_80179508(vector3*, void*);
-int Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3*, void*, int);
-void GetRotations__6CActorCFP7radian3(void*, radian3*);
-float fn_80196DEC(void*, void*);
-void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-void SetPosition__6CActorFRC7vector3(void*, const vector3*);
-float fn_80178FF0(void*, void*);
-void fn_801710F0(void*, float);
-void ForwardInWorld__6CActorCFv(vector3*, void*);
-float x_sqrt__Ff(float);
-void fn_8019945C(void*, float, void*, int);
+extern float lbl_802A7B04; // degrees per second
 
-static inline void DispatchVtbl(void* self, int code) {
-    char* vtbl = *(char**)((char*)self + 608);
-    char* adj = (char*)self + *(short*)(vtbl + 608);
-    (*(void (**)(void*, int))(vtbl + 612))(adj, code);
-}
+void fn_80179CA8(CPlayerObject*);
+void fn_80196D60(CPlayerObject*, float);
+vector3 fn_80179508(CPlayerObject*);
+int Move__6CActorFRC7vector3P18CCollisionSubspacei(CPlayerObject*, const vector3&, void*, int);
+void GetRotations__6CActorCFP7radian3(const CPlayerObject*, radian3*);
+float fn_80196DEC(CPlayerObject*, CPole*);
+void SetRotations__6CActorFRC7radian3(CPlayerObject*, const radian3&);
+void SetPosition__6CActorFRC7vector3(CPlayerObject*, const vector3&);
+float fn_80178FF0(CPlayerObject*, CPole*);
+void fn_801710F0(CPlayerObject*, float);
+vector3 ForwardInWorld__6CActorCFv(const CPlayerObject*);
+void fn_8019945C(CPlayerObject*, float, const vector3&, int);
 
-void fn_80170988(void* self, float dt) {
+void fn_80170988(CPlayerObject* self, float elapsed) {
     fn_80179CA8(self);
-
-    void* r9_324 = *(void**)((char*)self + 324);
-    float s = r9_324 ? *(float*)((char*)r9_324 + 16) : 0.0f;
-    if (s < 0.01f) {
+    if (self->Speed() < 0.01f) {
         return;
     }
-
-    void* p2704 = *(void**)((char*)self + 2704);
-    if (*(char*)((char*)p2704 + 46) == 0) {
-        DispatchVtbl(self, 1);
+    if (!self->m_pole->m_active) {
+        self->SetState(1);
         return;
     }
-
-    float f13_1444 = *(float*)((char*)self + 1444);
-    float f30 = *(float*)((char*)self + 76);
-    float abs1444 = (f13_1444 < 0.0f) ? -f13_1444 : f13_1444;
-
-    if (abs1444 > 0.3f) {
-        float f1 = 360.0f * 0.017453292f * f13_1444 * dt;
-        fn_80196D60(self, f1);
-
-        vector3 v8;
-        fn_80179508(&v8, self);
-
-        vector3 v24;
-        v24.x = v8.x - *(float*)((char*)self + 72);
-        v24.y = v8.y - *(float*)((char*)self + 76);
-        v24.z = v8.z - *(float*)((char*)self + 80);
-
-        if (Move__6CActorFRC7vector3P18CCollisionSubspacei(self, &v24, 0, 0) == 0) {
-            void* p2704_2 = *(void**)((char*)self + 2704);
-            if (p2704_2 == 0) {
+    float startY = self->Position().y;
+    if (Abs(self->m_stickX) > 0.3f) {
+        fn_80196D60(self, self->m_stickX * (lbl_802A7B04 * 0.017453292f) * elapsed);
+        vector3 grip = fn_80179508(self);
+        vector3 move = grip;
+        move -= self->Position();
+        if (!Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {
+            if (self->m_pole == 0) {
                 return;
             }
-
-            radian3 rot;
-            vector3 pos;
-            GetRotations__6CActorCFP7radian3(self, &rot);
-            rot.y = fn_80196DEC(self, p2704_2);
-            SetRotations__6CActorFRC7radian3(self, &rot);
-            fn_80179508(&pos, self);
-            SetPosition__6CActorFRC7vector3(self, &pos);
+            radian3 rotations;
+            GetRotations__6CActorCFP7radian3(self, &rotations);
+            rotations.y = fn_80196DEC(self, self->m_pole);
+            SetRotations__6CActorFRC7radian3(self, rotations);
+            SetPosition__6CActorFRC7vector3(self, fn_80179508(self));
         }
-
-        *(float*)((char*)self + 2748) = fn_80178FF0(self, *(void**)((char*)self + 2704));
+        self->m_poleAngle = fn_80178FF0(self, self->m_pole);
     }
-
-    if (*(float*)((char*)self + 1448) > 0.3f) {
-        int idx = *(int*)((char*)self + 2660);
-        vector3* arr = (vector3*)((char*)self + 2712);
-        vector3 target = arr[idx];
-        vector3 current = *(vector3*)((char*)self + 72);
-
-        fn_801710F0(self, dt);
-
-        vector3 v40;
-        fn_80179508(&v40, self);
-
-        v40.x -= *(float*)((char*)self + 72);
-        v40.y -= *(float*)((char*)self + 76);
-        v40.z -= *(float*)((char*)self + 80);
-
-        if (Move__6CActorFRC7vector3P18CCollisionSubspacei(self, &v40, 0, 0) == 0) {
-            if (*(void**)((char*)self + 2704) == 0) {
+    if (self->m_stickY > 0.3f) {
+        vector3 oldGrip = self->m_grip[self->m_hand];
+        vector3 oldPosition = self->Position();
+        fn_801710F0(self, elapsed);
+        vector3 move = fn_80179508(self);
+        move -= self->Position();
+        if (!Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {
+            if (self->m_pole == 0) {
                 return;
             }
-            arr[idx] = target;
-            SetPosition__6CActorFRC7vector3(self, &current);
+            self->m_grip[self->m_hand] = oldGrip;
+            SetPosition__6CActorFRC7vector3(self, oldPosition);
         }
-
-        if (*(int*)((char*)self + 2896) != 0) {
-            fn_80196D60(self, 3.14159f);
-
-            vector3 fwd;
-            ForwardInWorld__6CActorCFv(&fwd, self);
-
-            float len = x_sqrt__Ff(fwd.x * fwd.x + fwd.y * fwd.y + fwd.z * fwd.z);
-            float scale = (len > 0.0f) ? (6.0f / len) : 0.0f;
-            fwd.x *= scale;
-            fwd.y *= scale;
-            fwd.z *= scale;
-
-            fn_8019945C(self, 0.2f, &fwd, 1);
-            DispatchVtbl(self, 1);
-            *(float*)((char*)self + 2708) = 0.25f;
-            return;
+        if (self->m_atPoleEnd) {
+            fn_80196D60(self, 3.1415927f);
+            vector3 forward = ForwardInWorld__6CActorCFv(self);
+            forward.SetLength(6.0f);
+            fn_8019945C(self, 0.2f, forward, 1);
+            self->SetState(1);
+            self->m_poleTimer = 0.25f;
+        } else if (startY == self->Position().y) {
+            self->SetState(30);
         }
-
-        if (*(float*)((char*)self + 76) == f30) {
-            DispatchVtbl(self, 30);
-            return;
-        }
+    } else if (self->m_hand == 0) {
+        self->SetState(77);
     } else {
-        int code = (*(int*)((char*)self + 2660) == 0) ? 77 : 78;
-        DispatchVtbl(self, code);
+        self->SetState(78);
     }
 }
 }
