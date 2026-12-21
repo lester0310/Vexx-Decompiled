@@ -1976,5 +1976,11 @@
    "ScreenHeight__5CGameCFv",
    "CGame::ScreenHeight"
   ]
+ ],
+ "player_glide_velocity.o": [
+  [
+   "CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
+  ]
  ]
 }

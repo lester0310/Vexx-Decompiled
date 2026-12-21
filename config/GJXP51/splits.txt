@@ -1248,6 +1248,7 @@ game/player_air_scale.cpp:
 
 game/player_glide_velocity.cpp:
 	.text       start:0x8016AAAC end:0x8016ADB8
+	.rodata     start:0x8027A004 end:0x8027A014
 
 game/player_glide_turning.cpp:
 	.text       start:0x8016ADB8 end:0x8016AF80

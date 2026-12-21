@@ -407,7 +407,7 @@ config.libs = [
             Object(Matching, "game/player_jump_transitions.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_glide_landing.cpp"),
             Object(Matching, "game/player_glide_turning.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/player_glide_velocity.cpp"),
+            Object(Matching, "game/player_glide_velocity.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_glide_movement.cpp", extra_cflags=["-mps-float"]),
                                     Object(Matching, "game/hud_glyph_render.cpp"),
             Object(Matching, "game/hud_string_draw.cpp"),
