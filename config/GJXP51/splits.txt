@@ -1592,6 +1592,7 @@ game/player_water_submerge.cpp:
 
 game/player_water_leap.cpp:
 	.text       start:0x80179238 end:0x80179508
+	.rodata     start:0x8027A5F0 end:0x8027A600
 
 game/player_shore_reach.cpp:
 	.text       start:0x80179508 end:0x80179684
