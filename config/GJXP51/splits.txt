@@ -863,6 +863,7 @@ game/cgameconditional_createlinkconditional.cpp:
 
 game/fn_8015fd14.cpp:
 	.text       start:0x8015FD14 end:0x80160020
+	.rodata     start:0x80275DD0 end:0x80275E08
 
 game/fn_80160020.cpp:
 	.text       start:0x80160020 end:0x80160078

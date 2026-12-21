@@ -702,7 +702,7 @@ config.libs = [
         Object(Matching, "game/fn_8015fbd0.cpp"),
         Object(Matching, "game/fn_8015fc90.cpp"),
         Object(Matching, "game/cgameconditional_createlinkconditional.cpp"),
-        Object(NonMatching, "game/fn_8015fd14.cpp"),
+        Object(Matching, "game/fn_8015fd14.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_80160020.cpp"),
         Object(Matching, "game/fn_80160078.cpp"),
         Object(Matching, "game/cgameevent_createlinkevent.cpp"),
