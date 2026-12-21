@@ -1121,10 +1121,10 @@
   },
   {
     "unit": "fn_8018f2d0",
-    "matched": 163,
+    "matched": 165,
     "total": 165,
-    "class": "sched2-priority/combine-order",
-    "notes": "Every register matches retail. One adjacent pair is swapped after the y copy: retail fmuls c0 (M10*y) then lfs M12; ours lfs M12 first (sched2 priority 12 vs 10). Retail needs a loop-note barrier on c0, but combine's fold order (M00*x before c0) keeps the M00 load ahead of any such barrier. x read through its own pointer w (load deleted by reload) took 159 -> 163. See fn_8018f2d0-near-match-2026-12-17.md"
+    "class": "resolved",
+    "notes": "MATCHED. Reusing the first Y coefficient for the X product blocks folding the Y multiply, then combine removes the second assignment. See units/fn_8018f2d0/index.md."
   },
   {
     "unit": "fn_8018afb4",

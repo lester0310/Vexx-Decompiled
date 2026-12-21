@@ -13,13 +13,11 @@ instructions equal. Its doubles are 4 bytes early. Retail pads the pool at
 
 ## Easiest-unit search: fn_8018f2d0, fn_8018afb4, fn_8018c828 (2026-12-17)
 
-`fn_8018f2d0` is still `NonMatching`; see
-[easiest-unit-search-2026-12-17.md](2026-12-17-easiest-unit-search.md).
+All three units from the [easiest-unit search](2026-12-17-easiest-unit-search.md) are resolved.
 
-* `fn_8018f2d0` is at **163/165**, and every register matches retail. One adjacent pair is swapped
-  (`fmuls c0` and the M[1][2] load). sched2 priority puts the load first (12 vs 10). Retail
-  needs a loop-note barrier on `c0`, but combine's fold order keeps the M[1][0]-row load ahead of it.
-  See [fn_8018f2d0-near-match-2026-12-17.md](../units/fn_8018F2D0/2026-12-17-near-match.md).
+* [fn_8018f2d0](../units/fn_8018f2d0/index.md) reached **165/165** on 2026-12-21.
+  Reusing the Y coefficient for the X product lets combine fold the X product
+  while preserving the separate Y multiply at +0x1EC.
 * `fn_8018afb4` and its twin `fn_8018c828` are **resolved** at 125/125 and promoted in `45d35bf`. The
   three FPR swaps were local-alloc near-ties; forwarding the unused fourth parameter adds one copy in sched1
   that vanishes after allocation. See [fn_8018afb4-match-2026-12-17.md](../units/fn_8018AFB4/2026-12-17-match.md).

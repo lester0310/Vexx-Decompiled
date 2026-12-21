@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [ ] fn_8018f2d0 | 98.8% | 0/1 fn | 660 B | next: `fn_8018F2D0` 98.8% (660 B) | blocked: sched2-priority/combine-order
 - [ ] player_interact_switch | 98.7% | 0/1 fn | 4.3 KB | next: `fn_80184CA8` 98.7% (4.3 KB) | PS2 name: `CPlayerObject::HeadTrackCallBack` (high) | blocked: rodata-tu-alignment
 - [ ] fn_8016b6c0 | 81.9% | 0/1 fn | 1.5 KB | next: `fn_8016B6C0` 81.9% (1.5 KB) | PS2 name: `CPlayerObject::IdleAdvance` (high)
 - [ ] fn_80175bfc | 81.7% | 0/1 fn | 1.5 KB | next: `fn_80175BFC` 81.7% (1.5 KB) | PS2 name: `CPlayerObject::HandleDamage` (high)
