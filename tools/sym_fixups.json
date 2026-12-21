@@ -2076,5 +2076,15 @@
    "__18CCreatureRespawnerPvf",
    "CCreatureRespawner::__ct"
   ]
+ ],
+ "collision_octree_unload.o": [
+  [
+   "_._11COctreeNode",
+   "fn_8024783C"
+  ],
+  [
+   "_._13CMaterialList",
+   "fn_8007114C"
+  ]
  ]
 }

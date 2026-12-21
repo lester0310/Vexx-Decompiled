@@ -1,51 +1,79 @@
-#include "game/Q_CollisionOctree.hpp"
+// Vexx (GJXP51) - collision_octree_unload
+// Address: 0x8011F1C8 - 0x8011F39C (size 0x1D4)
+// Symbol: unload__16CCollisionOctree
+//
+// Frees everything a collision octree owns and takes its memory off the global total.
+// The unit declares its own small view of the class, because Q_CollisionOctree.hpp types these
+// members differently (it has the partition table as a face array).
 
-extern "C" {
-void fn_8024F7DC(void* pAllocator, void* pPtr);
-void __dl__FPv(void* p);
-extern void* _g_GameAllocator;
-}
+struct COctreeNode {
+    char m_data[68];
 
-/**
- * @brief CCollisionOctree::unload (0x8011F1C8, 468 B)
- *
- * Releases memory resources associated with the collision octree:
- * vertices, polygon faces, face lists, node table, and clears memory stats.
- */
-void CCollisionOctree::unload()
-{
-    if (m_Vertices != 0)
-    {
-        __dl__FPv(m_Vertices);
-        m_Vertices = 0;
+    void DeleteChildren() __asm__("fn_80247928");
+    ~COctreeNode(); // fn_8024783C
+};
+
+struct CMaterialList {
+    ~CMaterialList(); // fn_8007114C
+};
+
+struct CMemoryUsage {
+    int m_bytes[8];
+
+    CMemoryUsage& operator-=(const CMemoryUsage& other) {
+        m_bytes[0] -= other.m_bytes[0];
+        m_bytes[1] -= other.m_bytes[1];
+        m_bytes[2] -= other.m_bytes[2];
+        m_bytes[3] -= other.m_bytes[3];
+        m_bytes[4] -= other.m_bytes[4];
+        m_bytes[5] -= other.m_bytes[5];
+        m_bytes[6] -= other.m_bytes[6];
+        m_bytes[7] -= other.m_bytes[7];
+        return *this;
     }
+};
 
-    if (m_Faces != 0)
-    {
-        __dl__FPv(m_Faces);
-        m_Faces = 0;
+extern "C" CMemoryUsage lbl_8030A114; // used by all octrees
+
+class CCollisionOctree {
+public:
+    void unload();
+
+    int m_VertexCount;
+    int m_FaceCount;
+    int m_NodeCount;
+    int m_FaceListTableCount;
+    char* m_Vertices;
+    char** m_FacePartitions; // 20
+    int m_FacePartitionCount;
+    COctreeNode* m_NodeTable; // 28
+    char* m_FaceListTable;
+    CMaterialList* m_Materials; // 36
+    char m_Bounds[48];
+    COctreeNode* m_RootNode;     // 88
+    CMemoryUsage m_MemoryUsage;  // 92
+};
+
+void CCollisionOctree::unload() {
+    for (int i = 0; i < m_FacePartitionCount; i++) {
+        delete[] m_FacePartitions[i];
+        m_FacePartitions[i] = 0;
     }
-
-    if (m_FaceListTable != 0)
-    {
-        __dl__FPv(m_FaceListTable);
-        m_FaceListTable = 0;
+    m_FacePartitionCount = 0;
+    delete[] m_Vertices;
+    m_Vertices = 0;
+    delete[] m_FacePartitions;
+    m_FacePartitions = 0;
+    delete[] m_FaceListTable;
+    m_FaceListTable = 0;
+    if (m_NodeTable != 0) {
+        // The nodes live in one array, so unlink them before freeing it.
+        m_RootNode->DeleteChildren();
+        delete[] m_NodeTable;
+    } else {
+        delete m_RootNode;
     }
-
-    if (m_NodeTable != 0)
-    {
-        __dl__FPv(m_NodeTable);
-        m_NodeTable = 0;
-    }
-
-    m_VertexCount = 0;
-    m_FaceCount = 0;
-    m_NodeCount = 0;
-    m_FaceListTableCount = 0;
-
-    m_MemoryUsage.m_TotalBytes = 0;
-    m_MemoryUsage.m_NodeBytes = 0;
-    m_MemoryUsage.m_FaceBytes = 0;
-    m_MemoryUsage.m_FaceListBytes = 0;
-    m_MemoryUsage.m_VertexBytes = 0;
+    m_RootNode = 0;
+    delete m_Materials;
+    lbl_8030A114 -= m_MemoryUsage;
 }
