@@ -1139,3 +1139,13 @@ GCC balances a switch by its case nodes, including cases that only `break`.
 In `Open__17CCompiledTextPartFPCv` the retail tree needed a range below and
 a range above the active cases (`case 0..3: break;` and `case 11: case 12:
 break;`). A `ble`/`bgt` straight to the end label is the sign of such ranges.
+
+## Repeated byte extraction instead of a shared local (2026-12-21)
+
+Symptom: retail masks a byte (`clrlwi r0,rX,24`), copies it with `mr`, tests the
+first register, and copies it again before a later loop. A single `int a = c & 0xff`
+gives one register and no copies. Lever: write the extraction at each use
+(`(unsigned char)c == 0` for the test, `unsigned char a = c;` inside the loop) and
+let GCSE create the copies. Verified in `fn_80132E74`. A redundant `& 0xff` on the
+top byte (`(c >> 24) & 0xff`) or an `(unsigned char)c` cast on the low byte also
+changes extraction order without adding an instruction (`fn_80132CCC`).

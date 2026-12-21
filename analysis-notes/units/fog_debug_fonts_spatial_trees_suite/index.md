@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 292/350
+score: 294/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -413,6 +413,23 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     slots; the store of the new node to the stack is still scheduled too late.
   - **No gain from the shapes tried:** x_log (f0/f9 zero), x_sincos (f0/f11),
     fn_80135544 (f13/f10), CConstDeepIterator `++` (`mr.` at loop entry).
+
+- 2026-12-21 — Verified **292 → 294/350** (`verify_unit.py --all`, 56 failures, 0 asm
+  instructions, DOL SHA-1 OK, no exact function lost). The literal-only group
+  grows from 7 to 11 (`check_literal_pool.py`: strict 294, literal-only 11, other 45).
+  - **Matched:** fn_80132CCC (106/106) needs `& 0xff` on the top channel, an
+    `(unsigned char)` cast on the low one, and the stride read through an inline
+    helper. fn_801358E8 (82/82) edits the parameter's own bits through a
+    bitfield pointer, with the denormal and infinity cases placed last.
+  - **Literal-only, new bodies for empty stubs:** fn_80125C18, fn_80130958,
+    fn_80131610, fn_80132E74.
+  - **New bodies, not exact:** fn_801319D8 (202/202 instructions; one `or` has its
+    operands swapped at +0x314), fn_80125598 (241/241; r9 and r11 swapped in the
+    last inlined Add), fn_80125E54 (199/199; the r8/r10 copy order at +0x134
+    and the first absolute value in f11 instead of f0).
+  - **Guessed stack space:** fn_80125598 has a 104-byte unused local and
+    fn_80130958 uses one word of a 9-word struct. Both only reproduce the retail
+    frame size. The original locals are unknown.
 
 ## Blockers
 

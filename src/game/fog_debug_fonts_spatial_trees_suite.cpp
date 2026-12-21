@@ -832,9 +832,92 @@ void fn_80124E74() {
 }
 
 extern "C" {
+}
+
+extern "C" { extern int fn_80125ACC(int, void*, void*, int); }
+
+struct LineVec {
+    float x, y, z;
+    LineVec() {}
+};
+
+struct LineColor {
+    int value;
+    LineColor() {}
+};
+
+// Inline view of Rendering::CBufferedLineSegmentVertexes: up to 50 vertices,
+// flushed through fn_80125ACC when full and when the buffer is destroyed.
+struct LineBuffer {
+    int count;
+    LineVec verts[50];
+    LineColor colors[50];
+    int mode;
+
+    LineBuffer() {
+        count = 0;
+        mode = 1;
+    }
+    ~LineBuffer() { ((Rendering::CBufferedLineSegmentVertexes*)this)->Render(); }
+
+    void Flush() {
+        if (count > 0) {
+            fn_80125ACC(count, verts, colors, mode);
+            count = 0;
+        }
+    }
+
+    void Add(float x, float y, float z, int color) {
+        if (count > 49) {
+            Flush();
+        }
+        float* v = (float*)(count * 12 + (int)this + 4);
+        v[0] = x;
+        v[1] = y;
+        v[2] = z;
+        *(int*)((char*)this + count * 4 + 604) = color;
+        count = count + 1;
+    }
+};
+
+extern "C" {
+extern float x_sin__Ff(float);
+extern float x_cos__Ff(float);
+extern float x_sqrt__Ff(float);
+}
+
+extern "C" {
 // 0x80125598 (964 bytes): fn_80125598
-void fn_80125598() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80125598(const float* center, const float* size, const int* color, float segments) {
+    float step = 6.2831855f / segments;
+    int c = *color;
+    LineBuffer lines;
+    // Retail reserves 104 unused bytes here; the original locals are unknown.
+    char pad[104];
+    void* ppad = pad;
+    (void)ppad;
+    float angle = step;
+    float halfY = size[1] * 0.5f;
+    float halfX = size[0] * 0.5f;
+    float halfZ = size[2] * 0.5f;
+    float prevX = halfX;
+    float prevZ = 0.0f;
+    float bottom = -halfY;
+    for (int i = 0; (float)i < segments; i++) {
+        float s = x_sin__Ff(angle);
+        float r = halfX * halfZ / x_sqrt__Ff((halfX * halfX - halfZ * halfZ) * s * s + halfZ * halfZ);
+        float x = r * x_cos__Ff(angle) + center[0];
+        float z = r * s + center[2];
+        lines.Add(prevX, halfY, prevZ, c);
+        lines.Add(x, halfY, z, c);
+        lines.Add(x, halfY, z, c);
+        lines.Add(x, bottom, z, c);
+        lines.Add(x, bottom, z, c);
+        lines.Add(prevX, bottom, prevZ, c);
+        prevX = x;
+        prevZ = z;
+        angle += step;
+    }
 }
 }
 
@@ -953,9 +1036,75 @@ FogRGBA fn_80125B3C(const void* self) {
 }
 
 extern "C" {
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+extern char lbl_8026EAD8[];
+extern char lbl_8026EB28[];
+
+struct FogColorVec {
+    float r, g, b;
+};
+
+struct FogColorProps {
+    int f00;
+    float f04, f08, f0c;
+    int color;
+    FogColorVec colorVec;
+    float rate;
+    float f24, f28, f2c;
+    int activeColor;
+};
+
+struct FogParserVtable {
+    char pad[368];
+    short thisOffset;
+    short index;
+    int (*getColor)(void*, void*, int*);
+};
+
+struct FogParser {
+    FogParserVtable* vtable;
+};
+
+// Packed colour, stored low byte first.
+struct FogPackedColor {
+    unsigned char a, b, g, r;
+
+    FogPackedColor(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
+    }
+};
+
+static inline void unpack_fog_color(FogColorVec* out, unsigned int color) {
+    out->r = (color >> 24) / 255.0f;
+    out->g = ((color >> 16) & 0xff) / 255.0f;
+    out->b = ((color >> 8) & 0xff) / 255.0f;
+}
+
 // 0x80125C18 (340 bytes): fn_80125C18
-void fn_80125C18() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+int fn_80125C18(void* self, void* parserArg) {
+    FogColorProps* props = (FogColorProps*)self;
+    FogParser* parser = (FogParser*)parserArg;
+    int handled = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, props, lbl_8026EAD8) != 0) {
+        props->f24 = props->f08;
+        props->f28 = props->f0c;
+        props->f2c = props->f04;
+        handled = 1;
+    } else {
+        int value;
+        if (parser->vtable->getColor((char*)parser + parser->vtable->thisOffset, lbl_8026EB28, &value) != 0) {
+            unsigned int bits = value;
+            FogPackedColor packed(bits >> 24, bits >> 16, bits >> 8, bits);
+            props->color = *(int*)&packed;
+            unpack_fog_color(&props->colorVec, props->color);
+            props->activeColor = props->color;
+            handled = 1;
+        }
+    }
+    return handled;
 }
 }
 
@@ -1015,9 +1164,78 @@ void ApplyDistanceFogSettings__4CFogCFv(void* self) {
 }
 
 extern "C" {
+}
+
+struct FogColorArg {
+    int value;
+    FogColorArg(int v) : value(v) {}
+    FogColorArg(const FogColorArg& other) : value(other.value) {}
+};
+
+// Same channels as FogRGBA, but alpha is stored first.
+struct FogOpaqueColor {
+    unsigned char r, g, b, a;
+
+    FogOpaqueColor(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
+        a = alpha;
+        r = red;
+        g = green;
+        b = blue;
+    }
+};
+
+extern "C" FogColorVec fog_color_to_vec(const FogColorArg&) __asm__("fn_8022B8E0");
+
+static inline float fog_abs(float value) {
+    if (value < 0.0f) {
+        value = -value;
+    }
+    return value;
+}
+
+static inline FogOpaqueColor pack_fog_color(const FogColorVec& v) {
+    return FogOpaqueColor((unsigned char)(int)(v.r * 255.99f), (unsigned char)(int)(v.g * 255.99f),
+                          (unsigned char)(int)(v.b * 255.99f), 255);
+}
+
+extern "C" {
 // 0x80125E54 (796 bytes): fn_80125E54
-void fn_80125E54() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80125E54(void* self) {
+    FogColorProps* fog = (FogColorProps*)self;
+    if (fog->f08 != fog->f24) {
+        fog->f08 += (fog->f24 - fog->f08) * fog->rate;
+        if (fog_abs(fog->f08 - fog->f24) <= 0.1f) {
+            fog->f08 = fog->f24;
+        }
+    }
+    if (fog->f0c != fog->f28) {
+        fog->f0c += (fog->f28 - fog->f0c) * fog->rate;
+        if (fog_abs(fog->f0c - fog->f28) <= 0.1f) {
+            fog->f0c = fog->f28;
+        }
+    }
+    if (fog->f04 != fog->f2c) {
+        fog->f04 += (fog->f2c - fog->f04) * fog->rate;
+        if (fog_abs(fog->f04 - fog->f2c) <= 0.1f) {
+            fog->f04 = fog->f2c;
+        }
+    }
+    if ((fog->color & ~255) != (fog->activeColor & ~255)) {
+        FogColorVec target = fog_color_to_vec(FogColorArg(fog->activeColor));
+        FogColorVec current = fog->colorVec;
+        current.r += (target.r - current.r) * fog->rate;
+        current.g += (target.g - current.g) * fog->rate;
+        current.b += (target.b - current.b) * fog->rate;
+        // Retail tests the red channel three times.
+        if (fog_abs(current.r - target.r) <= 0.001f && fog_abs(current.r - target.r) <= 0.001f &&
+            fog_abs(current.r - target.r) <= 0.001f) {
+            fog->color = fog->activeColor;
+            unpack_fog_color(&fog->colorVec, fog->color);
+        } else {
+            fog->colorVec = current;
+            *(FogOpaqueColor*)&fog->color = pack_fog_color(current);
+        }
+    }
 }
 }
 
@@ -6960,8 +7178,58 @@ void fn_801308C0(void* self, void* target) {
 
 extern "C" {
 // 0x80130958 (764 bytes): fn_80130958
-void fn_80130958(void*, void*, void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void fn_80130958(void* centerArg, void* sizeArg, void* color) {
+    const float* center = (const float*)centerArg;
+    const float* size = (const float*)sizeArg;
+    int c = *(const int*)color;
+    char buffer[808];
+    fn_8012595C(buffer);
+    float corner[3];
+    corner[0] = center[0] - size[0] * 0.5f;
+    corner[1] = center[1] - size[1] * 0.5f;
+    corner[2] = center[2] - size[2] * 0.5f;
+    float x = corner[0], y = corner[1], z = corner[2];
+    // Only value[0] is used. The other words fill the retail stack frame; the
+    // original locals are unknown.
+    struct {
+        int value[9];
+    } tmp;
+    for (int i = 0; i < 2; i++) {
+        float px = i * size[0] + x;
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y, z, tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y + size[1], z, tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y + size[1], z, tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y + size[1], z + size[2], tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y + size[1], z + size[2], tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y, z + size[2], tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y, z + size[2], tmp.value);
+        tmp.value[0] = c;
+        fn_80125A1C(buffer, px, y, z, tmp.value);
+    }
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x, y, z, tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x + size[0], y, z, tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x, y + size[1], z, tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x + size[0], y + size[1], z, tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x, y + size[1], z + size[2], tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x + size[0], y + size[1], z + size[2], tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x, y, z + size[2], tmp.value);
+    tmp.value[0] = c;
+    fn_80125A1C(buffer, x + size[0], y, z + size[2], tmp.value);
+    fn_80125990(buffer, 2);
 }
 }
 
@@ -7320,16 +7588,103 @@ int fn_8013156C(void* self, float* pt, float r) {
 }
 
 extern "C" {
+}
+
+struct TexelVec {
+    float x, y, z;
+    TexelVec() {}
+    TexelVec(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+
+static inline TexelVec operator*(const TexelVec& a, float s) {
+    return TexelVec(a.x * s, a.y * s, a.z * s);
+}
+static inline TexelVec operator+(const TexelVec& a, const TexelVec& b) {
+    return TexelVec(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+static inline TexelVec operator/(const TexelVec& a, float s) {
+    float inverse = 1.0f / s;
+    return TexelVec(a.x * inverse, a.y * inverse, a.z * inverse);
+}
+
+extern "C" {
+extern int lbl_8030AC2C;
+extern int lbl_8030AC30;
+extern int lbl_8030AC34;
+extern int lbl_8030AC38;
+extern int lbl_8030AC3C;
+}
+
+extern "C" {
 // 0x80131610 (968 bytes): fn_80131610
 void fn_80131610() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    // S3TC colour block (8 bytes): two RGB565 end points, then 2-bit indices.
+    unsigned int stride = 0;
+    if (lbl_8030AC30 != 0) {
+        stride = (lbl_8030AC34 - lbl_8030AC2C) / lbl_8030AC30;
+    }
+    int offset = (lbl_8030AC30 / 4) * (stride >> 2) * 8 + (lbl_8030AC2C / 4) * 8;
+    const unsigned short* block = (const unsigned short*)(lbl_8030AC38 + offset);
+    TexelVec q[4];
+    int hasTransparent = 0;
+    unsigned short c0 = block[0], c1 = block[1];
+    q[0].x = (c0 >> 8) & 0xf8;
+    q[0].y = (c0 >> 3) & 0xfc;
+    q[0].z = (c0 << 3) & 0xf8;
+    q[1].x = (c1 >> 8) & 0xf8;
+    q[1].y = (c1 >> 3) & 0xfc;
+    q[1].z = (c1 << 3) & 0xf8;
+    if (c0 <= c1) {
+        q[2] = (q[0] + q[1]) / 2.0f;
+        q[3] = TexelVec(0.0f, 0.0f, 0.0f);
+        hasTransparent = 1;
+    } else {
+        q[2] = (q[0] * 2.0f + q[1]) / 3.0f;
+        q[3] = (q[0] + q[1] * 2.0f) / 3.0f;
+    }
+    block += 2;
+    const unsigned char* rows = (const unsigned char*)block;
+    int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
+    lbl_8030AC3C = (((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+                    (unsigned short)(int)q[k].z) &
+                   ~0x100;
+    if (!hasTransparent || k != 3) {
+        lbl_8030AC3C |= 0xff000000;
+    }
 }
 }
 
 extern "C" {
 // 0x801319D8 (808 bytes): fn_801319D8
 void fn_801319D8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    // S3TC block with explicit 4-bit alpha (16 bytes): alpha rows, then colour.
+    unsigned int stride = 0;
+    if (lbl_8030AC30 != 0) {
+        stride = (lbl_8030AC34 - lbl_8030AC2C) / lbl_8030AC30;
+    }
+    int offset = (lbl_8030AC30 / 4) * (stride >> 2) * 16 + (lbl_8030AC2C / 4) * 16;
+    int colorOffset = offset + 8;
+    int base = lbl_8030AC38;
+    const unsigned short* alphaRows = (const unsigned short*)(base + offset);
+    const unsigned short* block = (const unsigned short*)(base + colorOffset);
+    TexelVec q[4];
+    unsigned short c0 = block[0], c1 = block[1];
+    q[0].x = (c0 >> 8) & 0xf8;
+    q[0].y = (c0 >> 3) & 0xfc;
+    q[0].z = (c0 << 3) & 0xf8;
+    q[1].x = (c1 >> 8) & 0xf8;
+    q[1].y = (c1 >> 3) & 0xfc;
+    q[1].z = (c1 << 3) & 0xf8;
+    q[2] = (q[0] * 2.0f + q[1]) / 3.0f;
+    q[3] = (q[0] + q[1] * 2.0f) / 3.0f;
+    block += 2;
+    const unsigned char* rows = (const unsigned char*)block;
+    int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
+    int alpha = alphaRows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 4);
+    alpha <<= 28;
+    alpha |= ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+             (unsigned short)(int)q[k].z;
+    lbl_8030AC3C = alpha;
 }
 }
 
@@ -7439,40 +7794,108 @@ extern int lbl_8030ACA0;
 extern void (*lbl_8030ACA8)();
 extern char* lbl_8030AD20;
 
+static inline int bitmap_stride(char* bmp, int mip) {
+    if (*(unsigned char*)(bmp + 0x1f) != 0) {
+        return *(short*)(*(char**)(bmp + 4) + mip * 8 + 4);
+    }
+    return *(short*)(bmp + 0x14);
+}
+
 // 0x80132CCC (424 bytes): fn_80132CCC — pack RGBA color into target pixel
 // format using global shift/mask tables and invoke pixel-writer lbl_8030ACA8.
 void fn_80132CCC(int x, int y, const unsigned int* col, int mip) {
     unsigned int c = *col;
-    unsigned int r = c >> 24;
+    unsigned int r = (c >> 24) & 0xff;
     unsigned int g = (c >> 16) & 0xff;
     unsigned int b = (c >> 8) & 0xff;
-    unsigned int a = c & 0xff;
-    int sr = lbl_8030AC94;
-    r = (sr < 0 ? (r >> -sr) : (r << sr)) & lbl_8030AC74;
-    int sg = lbl_8030AC98;
-    g = (sg < 0 ? (g >> -sg) : (g << sg)) & lbl_8030AC78;
-    int sb = lbl_8030AC9C;
-    b = (sb < 0 ? (b >> -sb) : (b << sb)) & lbl_8030AC7C;
-    int sa = lbl_8030ACA0;
-    a = (sa < 0 ? (a >> -sa) : (a << sa)) & lbl_8030AC80;
+    unsigned int a = (unsigned char)c;
+    r = (lbl_8030AC94 < 0 ? (r >> -lbl_8030AC94) : (r << lbl_8030AC94)) & lbl_8030AC74;
+    g = (lbl_8030AC98 < 0 ? (g >> -lbl_8030AC98) : (g << lbl_8030AC98)) & lbl_8030AC78;
+    b = (lbl_8030AC9C < 0 ? (b >> -lbl_8030AC9C) : (b << lbl_8030AC9C)) & lbl_8030AC7C;
+    a = (lbl_8030ACA0 < 0 ? (a >> -lbl_8030ACA0) : (a << lbl_8030ACA0)) & lbl_8030AC80;
     unsigned int unused = ~(lbl_8030AC74 | lbl_8030AC78 | lbl_8030AC7C | lbl_8030AC80);
-    char* bmp = lbl_8030AD20;
-    int stride;
-    if (*(unsigned char*)(bmp + 0x1f) != 0) {
-        stride = *(short*)(*(char**)(bmp + 4) + mip * 8 + 4);
-    } else {
-        stride = *(short*)(bmp + 0x14);
-    }
-    lbl_8030AC40 = x + y * stride;
+    lbl_8030AC40 = x + y * bitmap_stride(lbl_8030AD20, mip);
     lbl_8030AC48 = (int)(r | g | b | a | unused);
     lbl_8030ACA8();
 }
 }
 
 extern "C" {
+struct ClutColor {
+    unsigned char r, g, b, a;
+};
+
+static inline float clut_max(float a, float b) { return a > b ? a : b; }
+static inline float clut_min(float a, float b) { return a < b ? a : b; }
+
+// Hue in radians and saturation. The caller ignores both results.
+static inline void rgb_to_hue_sat(float r, float g, float b, float* hue, float* sat) {
+    float high = clut_max(clut_max(r, g), b);
+    float low = clut_min(clut_min(r, g), b);
+    *sat = high != 0.0f ? (high - low) / high : 0.0f;
+    if (*sat == 0.0f) {
+        *hue = 0.0f;
+    } else {
+        float scale = 1.0f / (high - low);
+        if (r == high) {
+            *hue = (g - b) * scale;
+        } else if (g == high) {
+            *hue = 2.0f + (b - r) * scale;
+        } else if (b == high) {
+            *hue = 4.0f + (r - g) * scale;
+        }
+        *hue *= 1.0471976f;
+        if (*hue < 0.0f) {
+            *hue += 6.2831855f;
+        }
+    }
+}
+
+static inline void color_to_hue_sat(unsigned int c, float* hue, float* sat) {
+    rgb_to_hue_sat((c >> 24) / 255.0f, ((c >> 16) & 0xff) / 255.0f, ((c >> 8) & 0xff) / 255.0f, hue, sat);
+}
+
 // 0x80132E74 (716 bytes): fn_80132E74
-void fn_80132E74() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+int fn_80132E74(const unsigned int* color, const void* clutArg, void*, int count) {
+    const ClutColor* clut = (const ClutColor*)clutArg;
+    unsigned int c = *color;
+    float hue, sat;
+    color_to_hue_sat(c, &hue, &sat);
+    int bestDist = 0x4000000;
+    int best = 0;
+    int i;
+    if ((unsigned char)c == 0) {
+        for (i = 0; i < count; i++) {
+            if (clut[i].a == 0) {
+                return i;
+            }
+        }
+    }
+    int binaryAlpha = 1;
+    for (i = 0; i < count; i++) {
+        if (clut[i].a > 0 && clut[i].a < 255) {
+            binaryAlpha = 0;
+            break;
+        }
+    }
+    for (i = 0; i < count; i++) {
+        ClutColor entry;
+        *(int*)&entry = *(const int*)&clut[i];
+        if (binaryAlpha && entry.a == 0) {
+            continue;
+        }
+        unsigned char r = c >> 24, g = c >> 16, b = c >> 8, a = c;
+        int dist = (r - entry.r) * (r - entry.r) + (g - entry.g) * (g - entry.g) +
+                   (b - entry.b) * (b - entry.b) + (a - entry.a) * (a - entry.a);
+        if (dist <= bestDist) {
+            bestDist = dist;
+            best = i;
+            if (bestDist <= 4) {
+                break;
+            }
+        }
+    }
+    return best;
 }
 }
 
@@ -8349,58 +8772,55 @@ extern const double lbl_80271370;
 extern const double lbl_80271378;
 extern const double lbl_80271380;
 
+struct DoubleBits {
+    unsigned int sign : 1;
+    unsigned int exp : 11;
+    unsigned int mant_hi : 20;
+    unsigned int mant_lo;
+};
+
 // 0x801358E8 (328 bytes): fn_801358E8 — double-precision ldexp(x, exp).
 double fn_801358E8(double x, int exp) {
-    union DoubleBits {
-        double d;
-        struct {
-            unsigned int sign : 1;
-            unsigned int exp : 11;
-            unsigned int mant_hi : 20;
-            unsigned int mant_lo : 32;
-        } f;
-    };
-    DoubleBits u;
-    u.d = x;
-    int e = (int)u.f.exp;
-    if (e == 0) {
-        if (u.f.mant_hi == 0 && u.f.mant_lo == 0) {
+    DoubleBits* bits = (DoubleBits*)&x;
+    int e = bits->exp;
+    if (e != 0) {
+        if ((unsigned int)e <= 0x7FE) {
+            e += exp;
+            if (e != 0) {
+                if ((unsigned int)e <= 0x7FE) {
+                    bits->exp = e;
+                    return x;
+                }
+                if (exp >= 0) {
+                overflow:
+                    unsigned int sign = bits->sign;
+                    x = lbl_80271370;
+                    bits->sign = sign;
+                    return lbl_8030AD28;
+                }
+                if ((unsigned int)e <= (unsigned int)-54) {
+                    unsigned int sign = bits->sign;
+                    x = lbl_80271378;
+                    bits->sign = sign;
+                    return x;
+                }
+            }
+            bits->exp = 1;
+            x *= fn_801358E8(lbl_80271380, e - 1);
             return x;
         }
-        return fn_801358E8(u.d * fn_801358E8(lbl_80271380, 53), exp - 53);
-    }
-    if ((unsigned int)e > 0x7FE) {
-        if (u.f.mant_hi != 0 || u.f.mant_lo != 0) {
-            return u.d;
-        }
-        if (exp >= 0) {
-            goto overflow;
+        if (bits->mant_hi == 0 && bits->mant_lo == 0) {
+            if (exp >= 0) {
+                goto overflow;
+            }
+            return x;
         }
         return x;
     }
-    e += exp;
-    if (e != 0) {
-        if ((unsigned int)e <= 0x7FE) {
-            u.f.exp = (unsigned int)e;
-            return u.d;
-        }
-        if (exp >= 0) {
-        overflow:
-            unsigned int sign = u.f.sign;
-            u.d = lbl_80271370;
-            u.f.sign = sign;
-            return lbl_8030AD28;
-        }
-        if ((unsigned int)e <= (unsigned int)-54) {
-            unsigned int sign = u.f.sign;
-            u.d = lbl_80271378;
-            u.f.sign = sign;
-            return u.d;
-        }
+    if (bits->mant_hi != 0 || bits->mant_lo != 0) {
+        return fn_801358E8(x * fn_801358E8(lbl_80271380, 53), exp - 53);
     }
-    u.f.exp = 1;
-    u.d = u.d * fn_801358E8(lbl_80271380, e - 1);
-    return u.d;
+    return x;
 }
 }
 
