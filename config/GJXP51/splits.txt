@@ -1939,6 +1939,7 @@ game/fn_80189be4.cpp:
 
 game/fn_80189d38.cpp:
 	.text       start:0x80189D38 end:0x8018A288
+	.rodata     start:0x8027C354 end:0x8027C37C
 
 game/fn_8018a288.cpp:
 	.text       start:0x8018A288 end:0x8018A40C
