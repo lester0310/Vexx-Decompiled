@@ -1269,6 +1269,7 @@ game/player_glide_landing.cpp:
 
 game/fn_8016b124.cpp:
 	.text       start:0x8016B124 end:0x8016B604
+	.rodata     start:0x8027A040 end:0x8027A04C
 
 game/fn_8016b604.cpp:
 	.text       start:0x8016B604 end:0x8016B6C0
