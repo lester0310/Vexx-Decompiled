@@ -1,153 +1,231 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016527c
-// Address: 0x8016527C - 0x80165618 (size 0x39C)
+// Vexx (GJXP51) - 0x8016527C - 0x80165618 (size 0x39C)
+//
+// Applies one melee attack to a victim: damage, hit events, death handling and
+// the hit effects. Sibling of fn_80165618.
+// Built with -mps-float. Owns .rodata 0x80276F88-0x80276F8C (0.0), so that
+// constant must stay a literal.
 
 struct vector3 {
     float x, y, z;
 };
 
+struct CActor;
+
+struct CCollision;
+extern "C" void fn_8011B008(CCollision*, int, int);
+
+struct CCollision {
+    char pad0[24];
+    vector3 m_position; // 24
+    char pad24[52 - 36];
+    CActor* m_actor;    // 52
+    char pad38[100 - 56];
+    int m_bone;         // 100
+    CCollision() { fn_8011B008(this, 0, 0); }
+    void SetHit(CActor* actor, const vector3& position, int bone) {
+        m_actor = actor;
+        m_bone = bone;
+        m_position = position;
+    }
+};
+
+struct CLevel {
+    char pad0[436];
+    CCollision* m_collision; // 436
+};
+
+struct CHealth {
+    char pad0[4];
+    float m_health;       // 4
+    char pad8[24 - 8];
+    float m_invulnerable; // 24
+};
+
+struct CDamageInfo {
+    char pad0[8];
+    CActor* m_attacker;      // 8
+    int m_0C;
+    CCollision* m_collision; // 16
+    int m_14;
+    CDamageInfo(float damage, int type);
+    void SetCollision(CCollision* c) { m_collision = c; }
+};
+
+struct HitEvent {
+    int id;
+    int damaged;
+    int creature;
+    int unusedC;
+    HitEvent(int id_, int damaged_, int creature_) {
+        id = id_;
+        damaged = damaged_;
+        creature = creature_;
+        unusedC = 0;
+    }
+};
+
+struct TypeInfo {
+    const TypeInfo* m_base; // 0
+};
+
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad0[88];
+    CLevel* m_level;    // 88
+    char pad5C[468 - 92];
+    int m_spawner;      // 468
+    char pad1D8[512 - 472];
+    CHealth* m_health;  // 512
+    char pad204[608 - 516];
+
+    float Health() const { return m_health ? m_health->m_health : 0.0f; }
+    bool IsDead() const { return !m_health || m_health->m_health <= 0.0f; }
+    virtual const TypeInfo* GetType() const; // +8
+    SLOTS10(2_)
+    virtual void slot12();
+    virtual void OnEvent(int code, CActor* other, HitEvent* e); // +104
+    SLOTS10(14_)
+    SLOTS10(24_)
+    SLOTS10(34_)
+    SLOTS10(44_)
+    virtual void slot54();
+    virtual void slot55();
+    virtual void slot56();
+    virtual void slot57();
+    virtual void slot58();
+    virtual void TakeDamage(CDamageInfo* info, int a); // +472
+};
+
+struct CCreature : CActor {
+    char pad264[1292 - 612];
+    int m_lastAttack; // 1292
+};
+
+struct CRecentPlayerAttacks {
+    int m_0;
+};
+
+struct SafeActorPtr {
+    int m_0;
+    int m_4;
+    void* m_link; // 8
+    void* Link() const { return m_link; }
+    CActor* Get() const;
+};
+
+struct CPlayerObject : CActor {
+    char pad264[1400 - 612];
+    SafeActorPtr m_target;         // 1400
+    char pad584[1984 - 1412];
+    int m_attackNumber;            // 1984
+    int m_7C4;
+    CRecentPlayerAttacks m_recent; // 1992
+};
+
+struct CActorInstanceValues;
+struct CJinxedGame {
+    char pad0[160];
+    CActorInstanceValues* m_values; // 160
+};
+extern CJinxedGame* _g_JinxedGame;
+
+struct CPlayerAttack {
+    float m_damage; // 0
+    char pad4[28];
+    int m_id;       // 32
+};
+
 extern "C" {
-extern void* lbl_802A7D00;
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
-int HasRecentVictim__20CRecentPlayerAttacksP6CActor(void*, void*);
-void AddRecentVictim__20CRecentPlayerAttacksP6CActor(void*, void*);
-void fn_8011B008(void*, int, int);
-void __11CDamageInfofi(void*, float, int);
-extern void* _g_JinxedGame;
-void* Next__6CActorCFv(void*);
-void fn_801268A8(void*, void*, void*, int);
-void CActorInstanceValues_SetValue(void*, void*, int);
-void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
-void fn_80165884(void*, void*, void*, void*);
-void fn_80165FB0(void*, void*, void*);
+extern const TypeInfo lbl_802A7D00;
 
-void fn_8016527C(void* r3, void* victim, void* r5, void* r6, void* player) {
-    void* r28 = 0;
-    if (victim != 0) {
-        char* vtbl = *(char**)((char*)victim + 608);
-        char* adj = (char*)victim + *(short*)(vtbl + 8);
-        void* info = (*(void* (**)(void*))(vtbl + 12))(adj);
-        int isHierarchy = 0;
-        if (info == &lbl_802A7D00) {
-            isHierarchy = 1;
-        } else if (info != 0) {
-            void* baseInfo = *(void**)info;
-            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(&lbl_802A7D00, baseInfo) != 0) {
-                isHierarchy = 1;
-            }
-        }
-        if (isHierarchy != 0) {
-            r28 = victim;
-        }
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
+int HasRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
+void AddRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
+void fn_8011B008(CCollision*, int, int);
+CActor* Next__6CActorCFv(const CActor*);
+void fn_801268A8(CActorInstanceValues*, CActor*, CLevel*, int);
+void CActorInstanceValues_SetValue(CActorInstanceValues*, CActor*, int);
+CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const SafeActorPtr*);
+void fn_80165884(CPlayerAttack*, CActor*, CActor*, const vector3*);
+void fn_80165FB0(CPlayerAttack*, CPlayerObject*, const vector3*);
+}
+
+template <const TypeInfo* Type>
+static inline bool IsKindOf(const CActor* actor) {
+    bool result = false;
+    const TypeInfo* info = actor->GetType();
+    const TypeInfo* type = Type;
+    if (type == info ||
+        (info != 0 &&
+         dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+             type, info->m_base) != 0)) {
+        result = true;
     }
+    return result;
+}
+inline CActor* SafeActorPtr::Get() const { return __opP6CActor__Ct8safe_ptr1Z6CActor(this); }
 
-    void* recentAttacks = (char*)player + 1992;
-    int hasRecent = HasRecentVictim__20CRecentPlayerAttacksP6CActor(recentAttacks, victim);
-    int cond = 0;
-    if (hasRecent == 0) {
-        if (r28 != 0) {
-            if (*(int*)((char*)r28 + 1292) != *(int*)((char*)player + 1984)) {
-                cond = 1;
-            }
-        } else {
-            cond = 1;
-        }
-    }
-
-    void* r9_512 = *(void**)((char*)victim + 512);
-    float health = r9_512 ? *(float*)((char*)r9_512 + 4) : 0.0f;
-
-    if (cond == 0) {
+extern "C" void fn_8016527C(CPlayerAttack* self, CActor* victim, const vector3* position, int bone, CPlayerObject* player) {
+    CCreature* creature = victim && IsKindOf<&lbl_802A7D00>(victim) ? (CCreature*)victim : 0;
+    CRecentPlayerAttacks* recent = &player->m_recent;
+    bool isNew = !HasRecentVictim__20CRecentPlayerAttacksP6CActor(recent, victim)
+        && (!creature || creature->m_lastAttack != player->m_attackNumber);
+    float before = victim->Health();
+    if (!isNew) {
         return;
     }
+    AddRecentVictim__20CRecentPlayerAttacksP6CActor(recent, victim);
+    CLevel* level = player->m_level;
+    bool isCreature = creature != 0;
+    CCollision* previous = level->m_collision;
+    CCollision collision;
+    collision.SetHit(victim, *position, bone);
+    level->m_collision = &collision;
 
-    AddRecentVictim__20CRecentPlayerAttacksP6CActor(recentAttacks, victim);
+    CDamageInfo info(self->m_damage, 0);
+    info.SetCollision(&collision);
+    info.m_attacker = player;
+    victim->TakeDamage(&info, 1);
 
-    int r24 = (r28 != 0) ? 1 : 0;
-    void* r26 = *(void**)((char*)player + 88);
-    void* r21 = *(void**)((char*)r26 + 436);
-
-    char buf[128];
-    fn_8011B008(buf, 0, 0);
-
-    *(void**)(buf + 100) = r6;
-    *(void**)(buf + 52) = victim;
-    *(void**)((char*)r26 + 436) = buf;
-
-    char dmgInfo[64];
-    __11CDamageInfofi(dmgInfo, *(float*)r3, 0);
-    *(void**)(dmgInfo + 16) = player;
-    *(void**)(dmgInfo + 24) = buf;
-
-    char* vtbl_v = *(char**)((char*)victim + 608);
-    char* adj_v = (char*)victim + *(short*)(vtbl_v + 472);
-    (*(void (**)(void*, void*, int))(vtbl_v + 476))(adj_v, dmgInfo, 1);
-
-    void* r9_after = *(void**)((char*)victim + 512);
-    float h_after = r9_after ? *(float*)((char*)r9_after + 4) : 0.0f;
-
-    int r22 = 0;
-    if (h_after < health) {
-        r22 = 1;
-    } else if (r24 != 0) {
-        void* p512 = *(void**)((char*)victim + 512);
-        if (p512 == 0 || *(float*)((char*)p512 + 4) <= 0.0f) {
-            r22 = 1;
-        }
-    } else {
-        void* p512 = *(void**)((char*)victim + 512);
-        if (p512 != 0 && *(float*)((char*)p512 + 4) > 0.0f) {
-            r22 = 1;
-        }
+    float after = victim->Health();
+    bool damaged = false;
+    if (after < before || (isCreature && victim->IsDead())) {
+        damaged = true;
     }
-
-    int r0_val = *(int*)((char*)r3 + 32);
-    int msgBuf[4];
-    msgBuf[0] = r0_val;
-    msgBuf[1] = r22;
-    msgBuf[2] = r24;
-    msgBuf[3] = 0;
-
-    char* vtbl_p = *(char**)((char*)player + 608);
-    char* adj_p = (char*)player + *(short*)(vtbl_p + 104);
-    (*(void (**)(void*, int, void*, void*))(vtbl_p + 108))(adj_p, 47, victim, msgBuf);
-
-    char* vtbl_v2 = *(char**)((char*)victim + 608);
-    char* adj_v2 = (char*)victim + *(short*)(vtbl_v2 + 104);
-    (*(void (**)(void*, int, void*, void*))(vtbl_v2 + 108))(adj_v2, 47, player, msgBuf);
-
-    if (h_after < health) {
-        void* r11_v = *(void**)((char*)r28 + 512);
-        if (r11_v == 0 || *(float*)((char*)r11_v + 4) <= 0.0f) {
-            if (*(int*)((char*)r28 + 468) == 0) {
-                void* game = *(void**)&_g_JinxedGame;
-                void* mgr = *(void**)((char*)game + 160);
-                void* next = Next__6CActorCFv(r28);
-                fn_801268A8(mgr, next, r26, 1);
+    if (!isCreature && victim->Health() > 0.0f) {
+        damaged = true;
+    }
+    HitEvent event(self->m_id, damaged, isCreature);
+    player->OnEvent(47, victim, &event);
+    victim->OnEvent(47, player, &event);
+    if (isCreature) {
+        if (creature->IsDead()) {
+            if (creature->m_spawner == 0) {
+                fn_801268A8(_g_JinxedGame->m_values, Next__6CActorCFv(creature), level, 1);
             } else {
-                void* game = *(void**)&_g_JinxedGame;
-                void* mgr = *(void**)((char*)game + 160);
-                void (*setValue)(void*, void*, int) = (void (*)(void*, void*, int))&_g_JinxedGame; // CActorInstanceValues::SetValue
-                (void)setValue;
+                CActorInstanceValues_SetValue(_g_JinxedGame->m_values, creature, 1);
             }
         }
-
-        if (cond != 0) {
-            void* sptr = (char*)player + 1400;
-            if (*(void**)((char*)sptr + 8) != 0) {
-                void* act = __opP6CActor__Ct8safe_ptr1Z6CActor(sptr);
-                if (r28 == act) {
-                    fn_80165884(r3, r28, player, r5);
-                }
-            } else {
-                fn_80165884(r3, r28, player, r5);
+        if (isCreature && isNew) {
+            if (!player->m_target.Link() || creature == player->m_target.Get()) {
+                fn_80165884(self, creature, player, position);
             }
-
-            if (r22 == 0) {
-                fn_80165FB0(r3, player, r5);
+            if (!damaged) {
+                fn_80165FB0(self, player, position);
             }
         }
     }
-
-    *(void**)((char*)r26 + 436) = r21;
-}
+    level->m_collision = previous;
 }
