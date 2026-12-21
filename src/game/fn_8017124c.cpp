@@ -1,122 +1,139 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017124c
-// Address: 0x8017124C - 0x801715CC (size 0x380)
+// Vexx (GJXP51) - 0x8017124C - 0x801715CC (size 0x380)
+//
+// Keeps the player seated on a pole: moves them onto its top and turns them to
+// follow its heading. Returns 0 when the move is blocked.
+// PS2 name: CPlayerObject::KeepOnPoleWhileSittingOnIt() (medium)
+// Built with -mps-float. Owns .rodata 0x8027A2F0-0x8027A2F8, so the float
+// constants must stay literals.
+
+extern "C" {
+float x_sqrt__Ff(float);
+float x_atan2__Fff(float y, float x);
+}
 
 struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    vector3 Cross(const vector3& v) const { return vector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x); }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float Length() const { return x_sqrt__Ff(x * x + y * y + z * z); }
+    float Yaw() const { return x_atan2__Fff(x, z); }
 };
 
-struct radian3 {
-    float x, y, z;
-};
+struct quaternion;
+
+extern "C" {
+void __ct__10quaternionFRC7radian3(quaternion*, const vector3&);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+}
 
 struct quaternion {
     float x, y, z, w;
+
+    quaternion() {}
+    quaternion(const vector3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { __ct__10quaternionFRC7radian3(this, angles); }
+    vector3 Rotate(const vector3& v) const {
+        vector3 axis(x, y, z);
+        vector3 uv, uuv;
+        uv = axis.Cross(v);
+        uuv = axis.Cross(uv);
+        uv *= 2.0f * w;
+        uuv *= 2.0f;
+        axis = v + uv;
+        axis += uuv;
+        return axis;
+    }
+    float Yaw() const { return Rotate(vector3(0.0f, 0.0f, 1.0f)).Yaw(); }
+};
+
+struct CActor {
+    char pad0[50];
+    unsigned char m_flags;   // 50
+    char pad33[72 - 51];
+    vector3 m_position;      // 72
+    char pad54[244 - 84];
+    int m_useQuaternion;     // 244
+    quaternion m_quaternion; // 248
+    vector3 m_angles;        // 264
+
+    const vector3& Position() const { return m_position; }
+    quaternion Orientation() const {
+        if (m_useQuaternion) {
+            return m_quaternion;
+        }
+        return quaternion(m_angles);
+    }
+    vector3 Rotations() const {
+        if (m_useQuaternion) {
+            return BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        }
+        return m_angles;
+    }
+    vector3& Angles() {
+        m_flags |= 2;
+        if (m_useQuaternion) {
+            m_useQuaternion = 0;
+            m_angles = BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        }
+        return m_angles;
+    }
+};
+
+struct CPlayerObject;
+
+extern "C" {
+float fn_80196D00(CPlayerObject*, CActor*);
+float fn_80196D34(CPlayerObject*);
+}
+
+struct CPlayerObject : CActor {
+    char pad114[2704 - 276];
+    CActor* m_pole;    // 2704
+    char padA94[2748 - 2708];
+    float m_poleAngle; // 2748
+
+    vector3 PolePoint() {
+        vector3 point = m_pole->Position();
+        point.y = fn_80196D00(this, m_pole);
+        point.y += fn_80196D34(this);
+        return point;
+    }
 };
 
 extern "C" {
-float fn_80196D00(void*);
-float fn_80196D34(void*);
-float x_sqrt__Ff(float);
-int Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3*, void*, int);
-void __ct__10quaternionFRC7radian3(quaternion*, const radian3*);
-float x_atan2__Fff(float, float);
-void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
-
-int fn_8017124C(void* self) {
-    vector3 diff;
-    void* r4 = *(void**)((char*)self + 2704);
-    vector3 pos4 = *(vector3*)((char*)r4 + 72);
-
-    pos4.y = fn_80196D00(r4);
-    pos4.y += fn_80196D34(self);
-
-    diff.x = pos4.x - *(float*)((char*)self + 72);
-    diff.y = pos4.y - *(float*)((char*)self + 76);
-    diff.z = pos4.z - *(float*)((char*)self + 80);
-
-    float distSq = diff.y * diff.y + diff.x * diff.x + diff.z * diff.z;
-    if (x_sqrt__Ff(distSq) != 0.0f) {
-        if (Move__6CActorFRC7vector3P18CCollisionSubspacei(self, &diff, 0, 0) == 0) {
-            return 0;
-        }
-    }
-
-    void* actor4 = *(void**)((char*)self + 2704);
-    quaternion q;
-    if (*(int*)((char*)actor4 + 244) != 0) {
-        q = *(quaternion*)((char*)actor4 + 248);
-    } else {
-        radian3 rad;
-        rad.x = *(float*)((char*)actor4 + 264);
-        rad.y = *(float*)((char*)actor4 + 268);
-        rad.z = *(float*)((char*)actor4 + 272);
-        __ct__10quaternionFRC7radian3(&q, &rad);
-    }
-
-    vector3 localZ;
-    localZ.x = 0.0f;
-    localZ.y = 0.0f;
-    localZ.z = 1.0f;
-
-    vector3 t;
-    t.x = q.y * localZ.z - q.z * localZ.y;
-    t.y = q.z * localZ.x - q.x * localZ.z;
-    t.z = q.x * localZ.y - q.y * localZ.x;
-
-    float two_w = q.w + q.w;
-
-    vector3 q_vec;
-    q_vec.x = q.x;
-    q_vec.y = q.y;
-    q_vec.z = q.z;
-
-    vector3 t_copy = t;
-
-    vector3 cross2;
-    cross2.x = q_vec.y * t_copy.z - q_vec.z * t_copy.y;
-    cross2.y = q_vec.z * t_copy.x - q_vec.x * t_copy.z;
-    cross2.z = q_vec.x * t_copy.y - q_vec.y * t_copy.x;
-
-    vector3 scaled_t;
-    scaled_t.x = t_copy.x * two_w;
-    scaled_t.y = t_copy.y * two_w;
-    scaled_t.z = t_copy.z * two_w;
-
-    vector3 term2;
-    term2.x = localZ.x + cross2.x;
-    term2.y = localZ.y + cross2.y;
-    term2.z = localZ.z + cross2.z;
-
-    vector3 term2_plus_cross2;
-    term2_plus_cross2.x = term2.x + cross2.x;
-    term2_plus_cross2.y = term2.y + cross2.y;
-    term2_plus_cross2.z = term2.z + cross2.z;
-
-    vector3 forward;
-    forward.x = term2_plus_cross2.x + scaled_t.x;
-    forward.y = term2_plus_cross2.y + scaled_t.y;
-    forward.z = term2_plus_cross2.z + scaled_t.z;
-
-    float angle = x_atan2__Fff(forward.x, forward.z);
-
-    vector3 selfAngles;
-    if (*(int*)((char*)self + 244) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&selfAngles, (const quaternion*)((char*)self + 248));
-    } else {
-        selfAngles.x = *(float*)((char*)self + 264);
-        selfAngles.y = *(float*)((char*)self + 268);
-        selfAngles.z = *(float*)((char*)self + 272);
-    }
-
-    if (angle != selfAngles.y + *(float*)((char*)self + 2748)) {
-        *(char*)((char*)self + 50) |= 2;
-        if (*(int*)((char*)self + 244) != 0) {
-            *(int*)((char*)self + 244) = 0;
-            BuildAngles__15CSchizoRotationFRC10quaternion((vector3*)((char*)self + 264), (const quaternion*)((char*)self + 248));
-        }
-        *(float*)((char*)self + 268) = angle - *(float*)((char*)self + 2748);
-    }
-
-    return 1;
+int Move__6CActorFRC7vector3P18CCollisionSubspacei(CPlayerObject*, const vector3&, void*, int);
 }
+
+extern "C" int fn_8017124C(CPlayerObject* self) {
+    vector3 move = self->PolePoint();
+    move -= self->Position();
+    if (move.Length() != 0.0f && !Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {
+        return 0;
+    }
+    float yaw = self->m_pole->Orientation().Yaw();
+    vector3 rotations = self->Rotations();
+    if (yaw != rotations.y + self->m_poleAngle) {
+        self->Angles().y = yaw - self->m_poleAngle;
+    }
+    return 1;
 }
