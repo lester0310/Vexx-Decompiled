@@ -1310,7 +1310,7 @@ config.libs = [
         Object(Matching, "game/crecentvictims_clear.cpp"),
         Object(Matching, "game/fn_8019a564.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8019a6a0.cpp"),
-        Object(NonMatching, "game/fn_8019a790.cpp"),
+        Object(Matching, "game/fn_8019a790.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8019aa64.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8019ac68.cpp"),
         Object(Matching, "game/fn_8019ad44.cpp", extra_cflags=["-mps-float"]),

@@ -3004,6 +3004,7 @@ game/fn_8019a6a0.cpp:
 
 game/fn_8019a790.cpp:
 	.text       start:0x8019A790 end:0x8019AA64
+	.rodata     start:0x8027D4F0 end:0x8027D4F8
 
 game/fn_8019aa64.cpp:
 	.text       start:0x8019AA64 end:0x8019AC68

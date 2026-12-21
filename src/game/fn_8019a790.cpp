@@ -1,105 +1,128 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019a790
-// Address: 0x8019A790 - 0x8019AA64 (size 0x2D4)
-// Symbol: fn_8019A790 (fn_8019A790)
+// Vexx (GJXP51) - 0x8019A790 - 0x8019AA64 (size 0x2D4)
+// CRex::Patrol (name suggested by the PS2 build, medium confidence)
+//
+// Steers toward a target, following the navigation path when it lies in
+// another node.
+// Built with -mps-float. Owns .rodata 0x8027D4F0-0x8027D4F8, so the float
+// constants must stay literals.
+
+extern "C" float x_1oversqrt__Ff(float);
 
 struct vector3 {
-    float X, Y, Z;
+    float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    bool Normalize() {
+        float lengthSquared = LengthSquared();
+        bool valid = lengthSquared >= 1e-25f;
+        if (valid) {
+            *this *= x_1oversqrt__Ff(lengthSquared);
+        }
+        return valid;
+    }
+};
+
+struct CNavNode {
+    char pad0[104];
+    float m_radius; // 104
+};
+
+struct CNavData;
+
+struct CActor {
+    char pad0[72];
+    vector3 m_position; // 72
+    const vector3& Position() const { return m_position; }
+    float FlatDistanceSquared(const vector3& p) const {
+        float dx = m_position.x - p.x;
+        float dz = m_position.z - p.z;
+        return dx * dx + dz * dz;
+    }
+};
+
+struct CLevel {
+    char pad0[260];
+    CNavData* m_navData; // 260
+};
+
+struct CRex {
+    char pad0[88];
+    CLevel* m_level;     // 88
+    char pad5C[616 - 92];
+    CActor* m_actor;     // 616
+    char pad26C[648 - 620];
+    vector3 m_direction; // 648
+    char pad294[716 - 660];
+    int m_targetNode;    // 716
+    int m_pathTarget;    // 720
+    int m_path[4];       // 724
+
+    void Face(const vector3& target) {
+        const vector3& position = m_actor->Position();
+        m_direction.Set(target.x - position.x, 0.0f, target.z - position.z);
+        m_direction.Normalize();
+    }
 };
 
 extern "C" {
-    int fn_800767E4(void* navData, const vector3* pos);
-    void* CNavData_GetNode(void* navData, int nodeIdx);
-    const vector3* CNavNode_Position(void* navNode);
-    float x_1oversqrt__Ff(float);
-    void fn_80076654(void* navData);
-    void fn_80076604(void* navData, int targetNode);
-    void fn_800756FC(void* navData, int currNode, void* obj);
-    void fn_80075C0C(void* navData, int* path, int count);
-
-    void fn_8019A790(void* self, const vector3* targetPos);
+int fn_800767E4(CNavData*, const vector3&);
+CNavNode* CNavData_GetNode(CNavData*, int);
+const vector3& CNavNode_Position(const CNavNode*);
+void fn_80076654(CNavData*);
+void fn_80076604(CNavData*, int);
+int fn_800756FC(CNavData*, int, CRex*);
+void fn_80075C0C(CNavData*, int*, int);
 }
 
-extern "C" void fn_8019A790(void* self, const vector3* targetPos) {
-    char* obj = (char*)self;
-    void* navData = *(void**)(*(char**)(obj + 88) + 260);
+static inline float Square(float v) { return v * v; }
 
-    int currNode = fn_800767E4(navData, (const vector3*)(*(char**)(obj + 616) + 72));
-    int targetNode = *(int*)(obj + 716);
-
-    if (currNode == targetNode) {
-        vector3* dir = (vector3*)(obj + 648);
-        const vector3* actorPos = (const vector3*)(*(char**)(obj + 616) + 72);
-        float dx = targetPos->X - actorPos->X;
-        float dz = targetPos->Z - actorPos->Z;
-        dir->X = dx;
-        dir->Y = 0.0f;
-        dir->Z = dz;
-        float lenSq = (0.0f + dx * dx) + dz * dz;
-        if ((lenSq >= 1.0e-25f) != 0) {
-            float inv = x_1oversqrt__Ff(lenSq);
-            dir->X *= inv;
-            dir->Y *= inv;
-            dir->Z *= inv;
-        }
-        return;
-    }
-
-    int* path = (int*)(obj + 724);
-    if (path[0] != -1 && *(int*)(obj + 720) == targetNode) {
-        void* navNode = CNavData_GetNode(navData, path[0]);
-        vector3* dir = (vector3*)(obj + 648);
-        const vector3* nodePos = CNavNode_Position(navNode);
-        const vector3* actorPos = (const vector3*)(*(char**)(obj + 616) + 72);
-        float dx = nodePos->X - actorPos->X;
-        float dz = nodePos->Z - actorPos->Z;
-        dir->X = dx;
-        dir->Y = 0.0f;
-        dir->Z = dz;
-        float lenSq = (0.0f + dx * dx) + dz * dz;
-        if ((lenSq >= 1.0e-25f) != 0) {
-            float inv = x_1oversqrt__Ff(lenSq);
-            dir->X *= inv;
-            dir->Y *= inv;
-            dir->Z *= inv;
-        }
-
-        float rad = *(float*)((char*)navNode + 104);
-        float radSq = rad * rad;
-        const vector3* actorPos2 = (const vector3*)(*(char**)(obj + 616) + 72);
-        const vector3* nPos = CNavNode_Position(navNode);
-        float dz2 = actorPos2->Z - nPos->Z;
-        float dx2 = actorPos2->X - nPos->X;
-        float distSq = dz2 * dz2 + dx2 * dx2;
-        if (distSq <= radSq) {
-            for (int i = 0; i < 3; ++i) {
-                path[i] = path[i + 1];
+extern "C" void fn_8019A790(CRex* self, const vector3& target) {
+    CNavData* nav = self->m_level->m_navData;
+    int node = fn_800767E4(nav, self->m_actor->Position());
+    if (node == self->m_targetNode) {
+        self->Face(target);
+    } else if (self->m_path[0] != -1 && self->m_pathTarget == self->m_targetNode) {
+        CNavNode* next = CNavData_GetNode(nav, self->m_path[0]);
+        self->Face(CNavNode_Position(next));
+        float reach = Square(next->m_radius);
+        CActor* actor = self->m_actor;
+        if (actor->FlatDistanceSquared(CNavNode_Position(next)) <= reach) {
+            for (int i = 1; i < 4; i++) {
+                self->m_path[i - 1] = self->m_path[i];
             }
-            path[3] = -1;
+            self->m_path[3] = -1;
         }
-        return;
-    }
-
-    vector3* dir = (vector3*)(obj + 648);
-    fn_80076654(navData);
-    fn_80076604(navData, targetNode);
-    fn_800756FC(navData, currNode, self);
-    fn_80075C0C(navData, (int*)(obj + 724), 4);
-
-    *(int*)(obj + 720) = targetNode;
-
-    void* navNode = CNavData_GetNode(navData, *(int*)(obj + 724));
-    const vector3* nodePos = CNavNode_Position(navNode);
-    const vector3* actorPos = (const vector3*)(*(char**)(obj + 616) + 72);
-    float dx = nodePos->X - actorPos->X;
-    float dz = nodePos->Z - actorPos->Z;
-    dir->X = dx;
-    dir->Y = 0.0f;
-    dir->Z = dz;
-    float lenSq = (0.0f + dx * dx) + dz * dz;
-    if ((lenSq >= 1.0e-25f) != 0) {
-        float inv = x_1oversqrt__Ff(lenSq);
-        dir->X *= inv;
-        dir->Y *= inv;
-        dir->Z *= inv;
+    } else {
+        fn_80076654(nav);
+        fn_80076604(nav, self->m_targetNode);
+        fn_800756FC(nav, node, self);
+        fn_80075C0C(nav, self->m_path, 4);
+        self->m_pathTarget = self->m_targetNode;
+        self->Face(CNavNode_Position(CNavData_GetNode(nav, self->m_path[0])));
     }
 }
