@@ -29,6 +29,13 @@ then a virtual `SetPosition(x@740, y@744)`, a font text-width call, and a virtua
   moved into an inlined helper on `self+700`; reloading `vtbl` for the second call.
   Best is still the original source (size 588/576).
 
+- 2026-12-21: no source change. Literals with an owned `.rodata` pool do not fix the store
+  order. One real bug found: `_g_Game` is dereferenced once too often (retail loads
+  `*(_g_Game)` then `+164`). Reloading `vtbl` for the second call helps. Loading 0.0 and
+  1.0 first through locals gives the retail `lis` order; reading the position through a
+  `const vec2&` reloads one of the two arguments. Untested: grouping the member stores
+  into inline methods (see `fn_801a18cc`).
+
 ## Blockers
 
 - Retail behaves as if the stores reach sched1/CSE through bases that alias analysis cannot
