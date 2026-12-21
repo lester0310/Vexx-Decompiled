@@ -928,6 +928,7 @@ game/cvexxcountdownlinkevent_starttimer.cpp:
 
 game/fn_801624f8.cpp:
 	.text       start:0x801624F8 end:0x8016296C
+	.rodata     start:0x80276854 end:0x8027685C
 
 game/chudlinkevent_apply.cpp:
 	.text       start:0x8016296C end:0x80162B44
