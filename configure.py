@@ -437,7 +437,7 @@ config.libs = [
             Object(Matching, "game/player_cliff_climb_up.cpp"),
             Object(NonMatching, "game/player_cliff_drop.cpp"),
             Object(Matching, "game/player_cliff_turn.cpp"),
-            Object(NonMatching, "game/player_cliff_jump.cpp"),
+            Object(Matching, "game/player_cliff_jump.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_ledge_hop.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_cliff_reach.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_cliff_swing.cpp", extra_cflags=["-mps-float"]),
