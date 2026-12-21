@@ -1486,24 +1486,39 @@ extern void __ct__Q25x_std6stringFPCc(void*, const char*);
 extern void fn_80248A38(void*, void*);
 extern void fn_802489BC(void*, unsigned int, void*);
 
+struct TreeFileEntry {
+    int field0;
+    int field4;
+    unsigned int crc;
+    int fieldC;
+};
+
+// Divide through an inlined item size to get retail's srawi/addze.
+static inline int file_read_items(void* file, void* buffer, int size, int count) {
+    return lbl_802A6738(file, buffer, size * count) / size;
+}
+
 // 0x80126960 (300 bytes): fn_80126960 — CTreeFile(const char* filename) ctor.
 void* fn_80126960(void* self, const char* filename) {
     __ct__Q25x_std6stringFPCc(self, filename);
     char* vec = (char*)self + 4;
-    int entry[4];
+    TreeFileEntry entry;
     char alloc;
     fn_80248A38(vec, &alloc);
+    typedef void* (*OpenFn)(const char*, const char*);
+    OpenFn open = (OpenFn)_STDIO_Open;
     *(void**)((char*)self + 20) = 0;
-    void* fp = _STDIO_Open(filename, lbl_8026ED68);
+    void* fp = open(filename, lbl_8026ED68);
     int count = 0;
-    int r1 = lbl_802A6738(fp, &count, 4) / 4;
+    int r1 = file_read_items(fp, &count, 4, 1);
     UNREF__FRCi(&r1);
-    entry[0] = 0;
-    entry[3] = 0;
-    entry[1] = 0;
-    entry[2] = 0;
-    fn_802489BC(vec, count, entry);
-    int r2 = lbl_802A6738(fp, *(void**)(vec + 4), count << 4) / 16;
+    TreeFileEntry* p = &entry;
+    p->field0 = 0;
+    p->field4 = 0;
+    p->crc = 0;
+    p->fieldC = 0;
+    fn_802489BC(vec, count, p);
+    int r2 = file_read_items(fp, *(void**)(vec + 4), 16, count);
     UNREF__FRCi(&r2);
     _STDIO_Close(fp);
     unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
@@ -1521,12 +1536,6 @@ extern void fn_80248A38(void*, void*);
 extern void fn_802489BC(void*, unsigned int, void*);
 extern void* x_memcpy_pointer(void*, void*, int);
 
-struct TreeFileEntry {
-    int field0;
-    int field4;
-    unsigned int crc;
-    int fieldC;
-};
 
 // 0x80126A8C (180 bytes): __ct__9CTreeFileFPCv — init string "", init vector
 // at +4, resize to header count, copy 16-byte entries, empty loop 1..N-1.
@@ -8171,27 +8180,28 @@ extern const double lbl_802712A8;
 
 // 0x80135428 (284 bytes): fn_80135428 — double-precision natural logarithm.
 double fn_80135428(double x) {
-    if (x <= lbl_80271250) {
+    if (x <= 0.0) {
         return lbl_8030AD28;
     }
     int n;
     double m = fn_80136470(x, &n);
     double znum;
-    if (m > lbl_80271258) {
-        znum = (m - lbl_80271260) - lbl_80271260;
-        m = m * lbl_80271260 + lbl_80271260;
+    if (m > 0.7071067811865476) {
+        znum = m - 0.5;
+        znum -= 0.5;
+        m = m * 0.5 + 0.5;
     } else {
         n -= 1;
-        znum = m - lbl_80271260;
-        m = znum * lbl_80271260 + lbl_80271260;
+        znum = m - 0.5;
+        m = znum * 0.5 + 0.5;
     }
     double z = znum / m;
     double z2 = z * z;
-    double num = z2 * ((z2 * lbl_80271268 + lbl_80271270) * z2 - lbl_80271278);
-    double den = ((z2 - lbl_80271280) * z2 + lbl_80271288) * z2 - lbl_80271290;
-    double r = z + z * (num / den);
+    double num = (z2 * -0.7895611288749126 + 16.383943563021536) * z2 - 64.12494342374558;
+    double den = ((z2 - 35.66797773903465) * z2 + 312.03222091924533) * z2 - 769.4993210849487;
+    double r = z + z * (z2 * num / den);
     double dn = (double)n;
-    return dn * lbl_802712A8 + (dn * lbl_802712A0 + r);
+    return dn * 0.693359375 + (dn * -0.00021219444005469057 + r);
 }
 }
 

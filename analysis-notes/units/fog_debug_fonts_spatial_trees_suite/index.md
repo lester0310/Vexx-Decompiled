@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 291/350
+score: 292/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -392,6 +392,27 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   - For ApplyDistanceFogSettings, fn_801312A4 and fn_8013156C, no
     named-constant form tried so far matches. The original used literals.
   - fn_8012C2C8 / fn_8012CF3C: declare printf as returning `int`.
+
+- 2026-12-21 — Verified **291 → 292/350** (`verify_unit.py --all`, 58 failures, 0 asm
+  instructions, DOL SHA-1 OK, no exact function lost).
+  - **Matched:** fn_80126960 (75/75). Division goes through an inlined
+    fread-style helper (`read(size * count) / size`), which gives `srawi/addze`;
+    a plain `/ 4` gives a branch. The open function pointer is read before the
+    +20 store.
+  - fn_80135428 (71/71 instructions) joins the literal-only group, now seven
+    functions: write `znum -= 0.5` as its own statement and compute the
+    numerator, denominator and `z2 * num / den` separately.
+  - **Leads, not applied:** fn_801380B8 differs only by an 8-byte stack gap at
+    r1+20 when the block pointer is tested through a volatile read and the
+    second counter is loaded before the block pointer is stored. fn_8013031C
+    needs `(unsigned int)(int)` for the random index, inline vector accessors
+    and literals; only f12/f13 and nearby temporaries then differ.
+    fn_801280FC drops from 25 to 8 differing lines when one safe_ptr
+    pointer is taken before the guard and used throughout.
+    fn_8012D338: `sret(self, begin_sret(list))` gives retail's stack
+    slots; the store of the new node to the stack is still scheduled too late.
+  - **No gain from the shapes tried:** x_log (f0/f9 zero), x_sincos (f0/f11),
+    fn_80135544 (f13/f10), CConstDeepIterator `++` (`mr.` at loop entry).
 
 ## Blockers
 
