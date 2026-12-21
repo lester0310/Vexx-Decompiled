@@ -1,10 +1,10 @@
 ---
 unit: game/fn_801746a0
 symbol: fn_801746A0
-status: open
-score: 112/160
+status: matched
+score: 160/160
 updated: 2026-12-21
-levers: [matrix-schedule]
+levers: [matrix-schedule, direct-member-vs-accessor]
 ---
 
 # fn_801746a0 (`CPlayerObject::MovePlayerWhileShimmyingOrClimbing`, PS2 name, medium)
@@ -29,3 +29,8 @@ levers: [matrix-schedule]
   `LocalToWorld(out, in)` copies `in`, then assigns `WorldMatrix().Transform(point)`. Only the
   schedule of the matrix multiply differs. The accessor lever from `fn_8016e2c8` has no direct
   counterpart here, since the matrix belongs to `self`.
+- 2026-12-21: **MATCHED 160/160.** Inlining the `m_flags` dirty check directly inside
+  `CActor::LocalToWorld` and calling `m_transform.Transform(point)` directly (instead of
+  routing through an extra `WorldMatrix()` inline accessor) reproduces retail's exact
+  matrix-multiply schedule, FPR allocation, and `Position()` load hoisting. Pure C++98,
+  zero pads, zero asm.
