@@ -915,12 +915,12 @@ def generate_build_ninja(
                             # A promotion can split a retail run and push ngcld over
                             # its input limit (2005 inputs crash it). Merging runs
                             # containing auto BSS objects changes alignment in GJXP51,
-                            # so only four- and five-input runs without BSS are merged.
+                            # so exclude BSS in short runs and other auto data in pairs and triples.
                             if end - start >= 6 or (
                                 end - start >= 4
                                 and not any(obj.endswith("_bss.o") for obj in link_inputs[start:end])
                             ) or (
-                                end - start == 3
+                                end - start >= 2
                                 and not any(obj.endswith(("_bss.o", "_rodata.o", "_data.o", "_sdata.o", "_sdata2.o", "_sbss.o"))
                                             for obj in link_inputs[start:end])
                             ):

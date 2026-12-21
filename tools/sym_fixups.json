@@ -1778,5 +1778,15 @@
     ["__Q25x_std6stringPCc", "__ct__Q25x_std6stringFPCc"],
     ["Delete__Q25x_std6string", "Delete__Q25x_std6stringFv"],
     ["_Q25x_std6string.m_EmptyData", "m_EmptyData__Q25x_std6string"]
+  ],
+  "enemies_respawner_tracker_proxy.o": [
+    ["SetNumberOfReincarnationsLeft__8CCreatureFi", "CCreature::SetNumberOfReincarnationsLeft"],
+    ["CDebugI_PrintToScreen_802269B0", "CDebugI::PrintToScreen_802269B0"],
+    ["destroy_actor_ptr", "_._t8safe_ptr1Z6CActor"],
+    ["__18CCreatureRespawnerPvf", "CCreatureRespawner::__ct"],
+    ["__8CTracker", "CTracker::__ct"],
+    ["Initialize__8CTracker", "CTracker::Initialize"],
+    ["__12CPlayerProxy", "CPlayerProxy::__ct"],
+    ["Initialize__12CPlayerProxy", "CPlayerProxy::Initialize"]
   ]
 }
