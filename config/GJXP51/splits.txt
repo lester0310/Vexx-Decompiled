@@ -5544,6 +5544,7 @@ game/spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.cpp:
 
 game/spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3.cpp:
 	.text       start:0x801B74F8 end:0x801B77A0
+	.rodata     start:0x8028235C end:0x80282380
 
 game/fn_801b77a0.cpp:
 	.text       start:0x801B77A0 end:0x801B7874

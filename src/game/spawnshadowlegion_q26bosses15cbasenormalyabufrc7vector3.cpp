@@ -1,94 +1,144 @@
-// Vexx (GJXP51) - Span Area 1: spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3
+// Vexx (GJXP51) - spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3
 // Address: 0x801B74F8 - 0x801B77A0 (size 0x2A8)
-// Symbol: SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3 (SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3)
+// Symbol: SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3
+//
+// Spawns twenty shadows of Yabu in a ring around the player.
+// Owns .rodata 0x8028235C-0x80282380, so the float constants must stay literals.
+// Compiled with -mps-float.
+
+extern "C" float x_1oversqrt__Ff(float);
 
 struct vector3 {
-    float X, Y, Z;
-    vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    vector3() {}
+    float x, y, z;
+
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    // Drops the height, then scales to unit length.
+    bool NormalizeXZ() {
+        y = 0.0f;
+        float lengthSquared = x * x + z * z;
+        bool valid = lengthSquared >= 1e-25f;
+        if (valid) {
+            float scale = x_1oversqrt__Ff(lengthSquared);
+            x *= scale;
+            z *= scale;
+        }
+        return valid;
+    }
+    void RotateY(float angle);
 };
 
 struct quaternion {
-    float X, Y, Z, W;
+    float x, y, z, w;
+};
+
+struct CActor;
+
+struct safe_ptr {
+    int m_links[2];
+    CActor* m_actor;
+};
+
+struct CActorInfoList {
+    char m_data[16];
 };
 
 extern "C" {
-    extern void* lbl_8031EB48;
-    void* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(void*, const char*, const char*, const vector3*, const vector3*);
-    void* __cl__Ct8safe_ptr1Z6CActor(void*);
-    float x_1oversqrt__Ff(float);
-    float x_frand__Fff(float, float);
-    void x_sincos__FfRfRf(float, float*, float*);
-    void SetPosition__6CActorFRC7vector3(void*, const vector3*);
-    void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
-    float x_atan2__Fff(float, float);
-    void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-    void* Add_ActorInfoList(void*, void*);
+void SetTrackingId__6CActorFPCv(CActor*, const void*);
+CActor* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(CActor*, const char*, const char*, const vector3*, const vector3*);
+CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
+float x_frand__Fff(float, float);
+void x_sincos__FfRfRf(float, float&, float&);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+float x_atan2__Fff(float, float);
+int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
+float* Add_ActorInfoList(CActorInfoList*, CActor*);
+
+extern const char lbl_80282330[]; // "YabuSpawn"
+extern const char lbl_80273EB4[]; // shadow actor path
+extern safe_ptr lbl_8031EB48;     // the player
 }
 
-extern "C" void SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3(void* self, const vector3& dir) {
+inline void vector3::RotateY(float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle, sine, cosine);
+    float newX = cosine * x + sine * z;
+    float newZ = cosine * z - sine * x;
+    x = newX;
+    z = newZ;
+}
+
+struct CSchizoRotation {
+    int m_isQuaternion;      // 0
+    quaternion m_quaternion; // 4
+    vector3 m_angles;        // 20
+
+    vector3& Angles() {
+        if (m_isQuaternion) {
+            m_isQuaternion = 0;
+            m_angles = BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        }
+        return m_angles;
+    }
+};
+
+struct CActor {
+    char pad0[50];
+    unsigned char m_flags;      // 50
+    char pad33[72 - 51];
+    vector3 m_position;         // 72
+    char pad54[244 - 84];
+    CSchizoRotation m_rotation; // 244
+    char pad114[1308 - 276];
+    float m_lifeTime;           // 1308
+    char pad520[1432 - 1312];
+    safe_ptr m_owner;           // 1432
+
+    const vector3& Position() const { return m_position; }
+    void SetLifeAndOwner(CActor* owner, float life) {
+        m_lifeTime = life;
+        link__t8safe_ptr1Z6CActorP6CActor(&m_owner, owner);
+    }
+};
+
+struct CBaseNormalYabu : CActor {
+    char pad5A4[1492 - 1444];
+    CActorInfoList m_spawned; // 1492
+};
+
+extern "C" void SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3(CBaseNormalYabu* self, const vector3& direction) {
+    SetTrackingId__6CActorFPCv(self, self);
     for (int i = 0; i < 20; i++) {
-        void* child = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(
-            self,
-            "YabuSpawn",
-            "$\\Data\\Actors\\creatures_boss_characters\\YABU\\Yabu_In_Game\\Shadow",
-            0,
-            0
-        );
-
-        vector3 offset;
-        offset.X = *(float*)((char*)self + 72);
-        offset.Y = dir.Y;
-        offset.Z = dir.Z;
-
-        char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
-        offset.X -= *(float*)(target + 72);
-        offset.Y -= *(float*)(target + 76);
-        offset.Z -= *(float*)(target + 80);
-        offset.Y = 0.0f;
-
-        float lenSq = offset.X * offset.X + offset.Z * offset.Z;
-        if (lenSq >= 1e-25f) {
-            float inv = x_1oversqrt__Ff(lenSq);
-            offset.X *= inv;
-            offset.Z *= inv;
-        }
-
-        float dist = x_frand__Fff(3.0f, 10.0f);
-        offset.X *= dist;
-        offset.Z *= dist;
-
-        float angle = x_frand__Fff(0.0f, 6.2831855f);
-        float s, c;
-        x_sincos__FfRfRf(angle, &s, &c);
-
-        float newX = c * offset.X + s * offset.Z;
-        float newZ = c * offset.Z - s * offset.X;
-        offset.X = newX;
-        offset.Z = newZ;
-
-        char* target2 = (char*)__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
-        vector3 spawnPos(
-            *(float*)(target2 + 72) + offset.X,
-            dir.Y + 0.1f,
-            *(float*)(target2 + 80) + offset.Z
-        );
-        SetPosition__6CActorFRC7vector3(child, &spawnPos);
-
-        *(unsigned char*)((char*)child + 50) |= 2;
-        if (*(int*)((char*)child + 244) != 0) {
-            *(int*)((char*)child + 244) = 0;
-            vector3 angles;
-            BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)((char*)child + 248));
-            *(vector3*)((char*)child + 264) = angles;
-        }
-
-        float yaw = x_atan2__Fff(dir.X, dir.Z) + 3.14159f;
-        *(float*)((char*)child + 268) = yaw;
-        *(float*)((char*)child + 1308) = 100.0f;
-
-        link__t8safe_ptr1Z6CActorP6CActor((char*)child + 1432, self);
-        void* entry = Add_ActorInfoList((char*)self + 1492, child);
-        *(float*)entry = -1.0f;
+        CActor* shadow = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(self, lbl_80282330, lbl_80273EB4, 0, 0);
+        // Pick a random point 3 to 10 units from the player.
+        vector3 position = self->Position();
+        position -= __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)->Position();
+        position.NormalizeXZ();
+        position *= x_frand__Fff(3.0f, 10.0f);
+        position.RotateY(x_frand__Fff(0.0f, 6.2831855f));
+        position += __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)->Position();
+        position.y = self->Position().y + 0.1f;
+        SetPosition__6CActorFRC7vector3(shadow, position);
+        shadow->m_flags |= 2;
+        shadow->m_rotation.Angles().y = x_atan2__Fff(direction.x, direction.z) + 3.1415927f;
+        shadow->SetLifeAndOwner(self, 100.0f);
+        *Add_ActorInfoList(&self->m_spawned, shadow) = -1.0f;
     }
 }
