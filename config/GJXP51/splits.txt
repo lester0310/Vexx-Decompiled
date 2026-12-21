@@ -1217,6 +1217,7 @@ game/player_region_exit.cpp:
 
 game/player_cliff_shimmy.cpp:
 	.text       start:0x80168B1C end:0x80168DB8
+	.rodata     start:0x80279EF8 end:0x80279F10
 
 game/player_camera_check.cpp:
 	.text       start:0x80168DB8 end:0x80168E9C
