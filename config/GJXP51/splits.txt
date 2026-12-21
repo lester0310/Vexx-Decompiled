@@ -4462,6 +4462,7 @@ game/csun_setup.cpp:
 
 game/fn_801aac70.cpp:
 	.text       start:0x801AAC70 end:0x801AAF68
+	.rodata     start:0x80280D20 end:0x80280D38
 
 game/fn_801aaf68.cpp:
 	.text       start:0x801AAF68 end:0x801AB1A0
