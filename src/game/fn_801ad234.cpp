@@ -1,89 +1,110 @@
-// Vexx (GJXP51) - Span Area 1: fn_801ad234
-// Address: 0x801AD234 - 0x801AD570 (size 0x33C)
+// Vexx (GJXP51) - 0x801AD234 - 0x801AD570 (size 0x33C)
+// CMiniGameCameraBehavior::UpdateVelocity() (name suggested by the PS2 build)
+//
+// Pushes the camera away from, or toward, the point it follows depending on how
+// large the subject is on screen.
+// Built with -mps-float. Owns .rodata 0x802810BC-0x802810D8, so the float
+// constants must stay literals.
+
+extern "C" float x_sqrt__Ff(float);
 
 struct vector3 {
     float x, y, z;
+
+    float Length() const { return x_sqrt__Ff(x * x + y * y + z * z); }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    vector3& SetLength(float target) {
+        float length = Length();
+        float scale = length > 0.0f ? target / length : 0.0f;
+        return *this *= scale;
+    }
 };
 
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
+};
+
+struct CMiniGameCamera {
+    char pad0[1356];
+    vector3 m_focus; // 1356
+    vector3 Focus() const { return m_focus; }
+};
+
+struct CCameraActor;
+
 extern "C" {
-extern vector3 m_ZeroVector__6CActor;
-void* fn_80116DA4(void*);
-float fn_801AD12C(void*, vector3*);
-float x_sqrt__Ff(float);
-void AddPhysics__6CActorFv(void*);
+extern const vector3 m_ZeroVector__6CActor;
 
-void fn_801AD234(void* self) {
-
-    vector3 v1 = *(vector3*)((char*)self + 72);
-    void* target = fn_80116DA4(self);
-
-    vector3 delta;
-    delta.x = v1.x - *(float*)((char*)target + 1356);
-    delta.y = v1.y - *(float*)((char*)target + 1360);
-    delta.z = v1.z - *(float*)((char*)target + 1364);
-
-    void* sub = *(void**)((char*)self + 276);
-    vector3 v2;
-    if (sub != 0) {
-        v2 = *(vector3*)((char*)sub + 28);
-    } else {
-        v2 = m_ZeroVector__6CActor;
-    }
-
-    float f31 = fn_801AD12C(self, &v2);
-
-    float sq = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
-    float dist = x_sqrt__Ff(sq);
-
-    float f30 = 0.0f;
-    float thresh1 = *(float*)((char*)self + 720);
-    if (f31 > thresh1) {
-        f30 = (f31 - thresh1) / (1.0f - thresh1) * 50.0f;
-    } else {
-        float thresh2 = *(float*)((char*)self + 724);
-        if (f31 < thresh2) {
-            f30 = (1.0f - (f31 / thresh2)) * -50.0f;
-        }
-    }
-
-    vector3 v3 = v1;
-    float v3_sq = v3.x * v3.x + v3.y * v3.y + v3.z * v3.z;
-    float v3_len = x_sqrt__Ff(v3_sq);
-
-    float mult = 0.0f;
-    if (v3_len > 0.0f) {
-        mult = f30 / v3_len;
-    }
-
-    v3.x *= mult;
-    v3.y *= mult;
-    v3.z *= mult;
-
-    if (f31 < *(float*)((char*)self + 724) && dist < 8.0f) {
-        float f30_scale = 1.0f;
-        if (dist < 5.0f) {
-            vector3 v4 = v1;
-            float v4_sq = v4.x * v4.x + v4.y * v4.y + v4.z * v4.z;
-            float v4_len = x_sqrt__Ff(v4_sq);
-            float m2 = 0.0f;
-            if (v4_len > 0.0f) {
-                m2 = 3.0f / v4_len;
-            }
-            v3.x = v4.x * m2;
-            v3.y = v4.y * m2;
-            v3.z = v4.z * m2;
-        } else {
-            f30_scale = (dist - 5.0f) / 3.0f;
-        }
-        v3.x *= f30_scale;
-        v3.y *= f30_scale;
-        v3.z *= f30_scale;
-    }
-
-    if (*(void**)((char*)self + 276) == 0) {
-        AddPhysics__6CActorFv(self);
-    }
-    void* sub2 = *(void**)((char*)self + 276);
-    *(vector3*)((char*)sub2 + 28) = v3;
+CMiniGameCamera* fn_80116DA4(CCameraActor*);
+float fn_801AD12C(CCameraActor*);
+void AddPhysics__6CActorFv(CCameraActor*);
 }
+
+struct CCameraActor {
+    char pad0[72];
+    vector3 m_position;  // 72
+    char pad54[276 - 84];
+    CPhysics* m_physics; // 276
+    char pad118[720 - 280];
+    float m_maxSize;     // 720
+    float m_minSize;     // 724
+
+    const vector3& Position() const { return m_position; }
+    const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector__6CActor; }
+    void SetVelocity(const vector3& v) {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
+        }
+        m_physics->m_velocity = v;
+    }
+    vector3& EditVelocity() {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
+        }
+        return m_physics->m_velocity;
+    }
+};
+
+extern "C" void fn_801AD234(CCameraActor* self) {
+    vector3 offset = self->Position();
+    offset -= fn_80116DA4(self)->Focus();
+    vector3 flat = offset;
+    flat.y = 0.0f;
+    vector3 move = self->Velocity();
+    float size = fn_801AD12C(self);
+    float distance = flat.Length();
+    float speed = 0.0f;
+    if (size > self->m_maxSize) {
+        speed = (size - self->m_maxSize) / (1.0f - self->m_maxSize) * 50.0f;
+    } else if (size < self->m_minSize) {
+        speed = (1.0f - size / self->m_minSize) * -50.0f;
+    }
+    move = offset;
+    move.SetLength(speed);
+    // Never read, but the compiler reuses its register for the 0.0f in SetLength.
+    float blend = 0.0f;
+    if (size < self->m_minSize && distance < 8.0f) {
+        float scale = 1.0f;
+        if (distance < 5.0f) {
+            move = offset;
+            move.SetLength(3.0f);
+        } else {
+            scale = (distance - 5.0f) / 3.0f;
+        }
+        move *= scale;
+        blend = scale;
+    }
+    self->SetVelocity(move);
 }
