@@ -693,7 +693,7 @@ def generate_build_ninja(
 
     # NGCLD
     ngcld = compiler_path / "ngcld.exe"
-    ngcld_cmd = f"{wrapper_cmd}{ngcld} $ldflags -o $out @$out.rsp"
+    ngcld_cmd = f"{wrapper_cmd}{ngcld} $ldflags -o $out"
     ngcld_implicit: List[Optional[Path]] = [
         compilers_implicit or ngcld,
         wrapper_implicit,
@@ -728,21 +728,22 @@ def generate_build_ninja(
     n.comment("Link ELF file")
     n.rule(
         name="link",
-        command=ngcld_cmd,
+        command=f"{ngcld_cmd} @$out.rsp",
         description="LINK $out",
         rspfile="$out.rsp",
         rspfile_content="$in_newline",
     )
     n.newline()
 
-    # Partial-link contiguous original DOL objects when the ProDG input list is large.
-    # Per-unit source and progress objects remain untouched.
+    # ProDG 3.9.3 crashes on a single @file with 2,003 objects. Have Ninja
+    # write an additional linker script instead. INPUT preserves object order
+    # and section alignment without a partial link or an input-count cutoff.
     n.rule(
-        name="ld_r",
-        command=f"{binutils / f'powerpc-eabi-ld{EXE}'} -r -o $out @$out.rsp",
-        description="PARTIAL LINK $out",
-        rspfile="$out.rsp",
-        rspfile_content="$in_newline",
+        name="link_dol",
+        command=f"{ngcld_cmd} -T $out.inputs.ld",
+        description="LINK $out",
+        rspfile="$out.inputs.ld",
+        rspfile_content="INPUT( $in_newline )",
     )
     n.newline()
 
@@ -896,50 +897,10 @@ def generate_build_ninja(
                     elf_ldflags += f" -Map {serialize_path(elf_map)}"
                 else:
                     elf_map = None
-                link_inputs = self.inputs
-                if len(link_inputs) > 1900 and self.ldscript is not None:
-                    # Object-specific linker selectors may change semantics after
-                    # merging. Refuse to chunk when any are present.
-                    script = self.ldscript.read_text()
-                    if ".o" not in script and ".a(" not in script:
-                        prefix = serialize_path(build_path / "obj") + "/"
-                        chunk_dir = build_path / "link_chunks"
-                        chunk_dir.mkdir(parents=True, exist_ok=True)
-                        merged: List[str] = []
-                        start = 0
-                        chunk_index = 0
-                        while start < len(link_inputs):
-                            end = start
-                            while end < len(link_inputs) and link_inputs[end].startswith(prefix):
-                                end += 1
-                            # A promotion can split a retail run and push ngcld over
-                            # its input limit (2005 inputs crash it). Merging runs
-                            # containing auto BSS objects changes alignment in GJXP51,
-                            # so exclude BSS in short runs and other auto data in pairs and triples.
-                            if end - start >= 6 or (
-                                end - start >= 4
-                                and not any(obj.endswith("_bss.o") for obj in link_inputs[start:end])
-                            ) or (
-                                end - start >= 2
-                                and not any(obj.endswith(("_bss.o", "_rodata.o", "_data.o", "_sdata.o", "_sdata2.o", "_sbss.o"))
-                                            for obj in link_inputs[start:end])
-                            ):
-                                chunk = chunk_dir / f"chunk_{chunk_index:02}.o"
-                                n.build(outputs=chunk, rule="ld_r",
-                                        inputs=link_inputs[start:end],
-                                        implicit=[binutils_implicit or (binutils / f"powerpc-eabi-ld{EXE}")],
-                                        order_only="post-compile")
-                                merged.append(serialize_path(chunk))
-                                chunk_index += 1
-                                start = end
-                            else:
-                                merged.append(link_inputs[start])
-                                start += 1
-                        link_inputs = merged
                 n.build(
                     outputs=elf_path,
-                    rule="link",
-                    inputs=link_inputs,
+                    rule="link_dol",
+                    inputs=self.inputs,
                     implicit=[
                         self.ldscript,
                         *ngcld_implicit,
