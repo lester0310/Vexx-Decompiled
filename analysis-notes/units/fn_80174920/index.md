@@ -1,10 +1,10 @@
 ---
 unit: game/fn_80174920
 symbol: fn_80174920
-status: open
-score: 134/164
+status: matched
+score: 164/164
 updated: 2026-12-21
-levers: [matrix-schedule, inline-method, out-parameter]
+levers: [matrix-schedule, inline-accessor, rodata-split]
 ---
 
 # fn_80174920
@@ -12,8 +12,8 @@ levers: [matrix-schedule, inline-method, out-parameter]
 ## Summary
 
 Turns the player to face away from a ledge edge: transforms both ends of the edge to
-world space, takes the heading, and sets the rotation. The draft has the exact size
-(656 B); only float register choices in the two matrix multiplies differ.
+world space, takes the heading, and sets the rotation. Owns `.rodata`
+0x8027A454-0x8027A45C.
 
 ## Attempts
 
@@ -23,11 +23,12 @@ world space, takes the heading, and sets the rotation. The draft has the exact s
   - Each end point is a separate call on `self->m_edge`, written through an
     out-parameter into a local in its own block.
   - `Set(0, angle - pi/2, 0)` for the final rotation; constructor forms add a copy.
+- 2026-12-21: 164/164. The grip member is read through an inline accessor,
+  `self->Grip().Right() - self->Grip().Left()`, where `Grip()` returns a const reference. This is
+  the same lever as `fn_8016e2c8` and fixes both matrix multiplies. The register tie blamed
+  earlier was a side effect. `angle -= 1.5707964f` on its own line keeps the result in `f1`, and
+  `rotations` is declared first.
 
 ## Blockers
 
-- The local `y` and `x` pseudos tie in local-alloc priority, so `y` gets `f0`; retail
-  gives `f0` to `x`. In the matched `fn_801744cc` two extra integer instructions fall
-  inside `y`'s live range and break the tie (24 against 22 in the `.lreg` dump). The
-  second scheduling pass then reorders the loads because of the register reuse.
-  Next idea: find what puts one more instruction in `y`'s live range.
+None.
