@@ -460,7 +460,7 @@ config.libs = [
                         Object(Matching, "game/player_swim_drift.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_swim_paddle.cpp"),
             Object(Matching, "game/player_swim_boost.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/player_water_submerge.cpp"),
+            Object(Matching, "game/player_water_submerge.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/player_water_leap.cpp"),
             Object(Matching, "game/player_shore_reach.cpp"),
             Object(Matching, "game/player_ground_mode.cpp"),

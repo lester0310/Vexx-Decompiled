@@ -1582,6 +1582,7 @@ game/player_swim_boost.cpp:
 
 game/player_water_submerge.cpp:
 	.text       start:0x80178FF0 end:0x80179238
+	.rodata     start:0x8027A5E8 end:0x8027A5F0
 
 game/player_water_leap.cpp:
 	.text       start:0x80179238 end:0x80179508
