@@ -21,24 +21,16 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
 }
 
-struct CActorVtbl {
-    int m_pad0;
-    int m_pad4;
-    short m_adj;
-    short m_pad10;
-    const dynamic_cast_info_type* (*m_getInfo)(void*);
+struct CActorBase {
+    char m_pad0[608];
+
+    virtual const dynamic_cast_info_type* GetInfo(); // +8
 };
 
-struct CActor {
-    char m_pad0[608];
-    CActorVtbl* m_vtbl; // 608
+struct CActor : CActorBase {
     char m_pad264[528];
     int m_hearts;       // 1140
     int m_health;       // 1144
-
-    const dynamic_cast_info_type* GetInfo() {
-        return m_vtbl->m_getInfo((char*)this + m_vtbl->m_adj);
-    }
 };
 
 template <const dynamic_cast_info_type* Type>

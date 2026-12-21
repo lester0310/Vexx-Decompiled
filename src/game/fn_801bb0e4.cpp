@@ -17,6 +17,11 @@ struct CPhysics {
     vector3 m_velocity; // 28
 };
 
+struct CMotion {
+    char pad0[16];
+    float m_speed; // 16
+};
+
 struct CTracker {
     char pad0[12];
     float m_angle; // 12 (negative until computed)
@@ -45,7 +50,20 @@ float fn_801D3288(CTracker*);
 CBoss* Player__6CLevelCFi(void*, int);
 }
 
-struct CBoss {
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
     char pad0[72];
     vector3 m_position;      // 72
     char pad54[4];
@@ -55,11 +73,40 @@ struct CBoss {
     char pad6D[167];
     CPhysics* m_physics;     // 276
     char pad118[44];
-    char* m_motion;          // 324
+    CMotion* m_motion;       // 324
     char pad148[196];
     CTargetRef* m_targetRef; // 524
     char pad210[80];
-    char* m_vtable;          // 608
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual int SetState(int state); // +608
+    SLOTS10(77_)
+    SLOTS10(87_)
+    SLOTS10(97_)
+    virtual void slot107();
+    virtual void slot108();
+    virtual void slot109();
+    virtual void slot110();
+    virtual void slot111();
+    virtual void slot112();
+    virtual void slot113();
+    virtual void slot114();
+    virtual void slot115();
+    virtual void OnStopped(); // +928
+};
+
+struct CBoss : CActor {
     char pad264[1052];
     CTracker m_tracker;      // 1664
     char pad690[200];
@@ -68,17 +115,9 @@ struct CBoss {
     char pad75A;
     unsigned char m_retaliate; // 1883
 
-    float Speed() const { return m_motion ? *(float*)(m_motion + 16) : 0.0f; }
-    int SetState(int state) {
-        char* entry = m_vtable + 608;
-        return (*(int (**)(void*, int))(entry + 4))((char*)this + *(short*)entry, state);
-    }
+    float Speed() const { return m_motion ? m_motion->m_speed : 0.0f; }
     bool HasNoTarget() const { return m_targetRef == 0; }
     CTarget* Target() const { return HasNoTarget() ? 0 : m_targetRef->m_target; }
-    void OnStopped() {
-        char* entry = m_vtable + 928;
-        (*(void (**)(void*))(entry + 4))((char*)this + *(short*)entry);
-    }
     CPhysics* Physics() {
         if (m_physics == 0)
             AddPhysics__6CActorFv(this);

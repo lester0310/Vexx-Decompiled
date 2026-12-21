@@ -35,11 +35,18 @@ struct radian3 {
     float x, y, z;
 };
 
-struct VEntry {
-    short delta;
-    short index;
-    void* fn;
-};
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
 
 struct CFalling {
     char pad0[16];
@@ -51,13 +58,29 @@ struct CPole {
     unsigned char m_active; // 46
 };
 
-struct CPlayerObject {
+struct CActor {
     char pad0[72];
     vector3 m_position;   // 72
     char pad54[324 - 84];
     CFalling* m_falling;  // 324
     char pad148[608 - 328];
-    VEntry* m_vtable;     // 608
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual void SetState(int state); // +608
+};
+
+struct CPlayerObject : CActor {
     char pad264[1444 - 612];
     float m_stickX;       // 1444
     float m_stickY;       // 1448
@@ -73,9 +96,6 @@ struct CPlayerObject {
 
     float Speed() const { return m_falling ? m_falling->m_speed : 0.0f; }
     const vector3& Position() const { return m_position; }
-    void SetState(int state) {
-        ((void (*)(void*, int))m_vtable[76].fn)((char*)this + m_vtable[76].delta, state);
-    }
 };
 
 extern "C" {

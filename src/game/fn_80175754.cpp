@@ -17,6 +17,82 @@ static inline vector3 operator-(const vector3& a, const vector3& b) {
     return vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CStateInfo {
+    int m_state; // 0
+};
+
+struct CPolygon {
+    char pad0[25];
+    unsigned char m_flags; // 25
+};
+
+struct CMaterial {
+    char pad0[12];
+    int m_flags; // 12
+};
+
+struct CCollision {
+    CPolygon* m_polygon;   // 0
+    char pad4[80 - 4];
+    CMaterial* m_material; // 80
+};
+
+struct CWallClimber;
+
+struct CActor {
+    char pad0[72];
+    vector3 m_position;  // 72
+    char pad54[324 - 84];
+    CStateInfo* m_state; // 324
+    char pad148[608 - 328];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual void SetState(int state); // +608
+};
+
+struct CPlayerObject : CActor {
+    char pad264[2124 - 612];
+    int m_carrying;            // 2124
+    char pad850[2196 - 2128];
+    float m_grabDelay;         // 2196
+    char pad898[2484 - 2200];
+    CWallClimber* m_leftHand;  // 2484
+    CWallClimber* m_rightHand; // 2488
+    char pad9BC[2660 - 2492];
+    int m_hand;                // 2660
+    char padA68[2832 - 2664];
+    int m_leftGrabbed;         // 2832
+    int m_rightGrabbed;        // 2836
+    char padB18[3944 - 2840];
+    int m_wallGrab[1];         // 3944
+
+    int State() const { return m_state ? m_state->m_state : 0; }
+};
+
 extern "C" {
 extern const float lbl_802A7A7C;   // 0.5f (.data)
 extern const vector3 lbl_8031ECF4; // zeroed vector (.bss)
@@ -30,14 +106,12 @@ void OrientPlayerOnCliff__13CPlayerObjectFv(void*);
 vector3 fn_801744CC(void* self);                       // GetPositionBetweenClimbers
 void Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3&, void*, int);
 
-int fn_80175754(char* self, void* actor, char* colInfo) {
-    if (*(float*)(self + 0x894) > 0.0f) {
+int fn_80175754(CPlayerObject* self, CActor* actor, CCollision* collision) {
+    if (self->m_grabDelay > 0.0f) {
         return 0;
     }
 
-    char* stateObj = *(char**)(self + 0x144);
-    int state = (stateObj != 0) ? *(int*)stateObj : 0;
-    if (state == 42 || *(int*)(self + 0x84C) != 0) {
+    if (self->State() == 42 || self->m_carrying != 0) {
         return 0;
     }
 
@@ -48,49 +122,43 @@ int fn_80175754(char* self, void* actor, char* colInfo) {
     SetCollides__6CActorFi(self, 0);
 
     // Is this collision grabbable?
-    char* colObj = *(char**)(colInfo + 0x50);
-    if (colObj != 0 &&
-        ((*(int*)(colObj + 0xC) & 4) != 0 ||
-         (*(char**)colInfo != 0 &&
-          ((unsigned char*)(*(char**)colInfo))[25] & 8) != 0)) {
-        if (fn_801EE5A4(self + 0xF68) != 0) {
-            char* vptr = *(char**)(self + 0x260);
-            short off = *(short*)(vptr + 0x260);
-            void (*fn)(void*, int) = *(void (**)(void*, int))(vptr + 0x264);
-            fn(self + off, 52);
+    CMaterial* material = collision->m_material;
+    if (material != 0 &&
+        ((material->m_flags & 4) != 0 ||
+         (collision->m_polygon != 0 &&
+          collision->m_polygon->m_flags & 8) != 0)) {
+        if (fn_801EE5A4(self->m_wallGrab) != 0) {
+            self->SetState(52);
         }
         SetCollides__6CActorFi(self, 1);
         return 1;
     }
 
-    if (fn_801E968C(*(void**)(self + 0x9B4), colInfo) == 0 ||
-        fn_801E968C(*(void**)(self + 0x9B8), colInfo) == 0) {
+    if (fn_801E968C(self->m_leftHand, collision) == 0 ||
+        fn_801E968C(self->m_rightHand, collision) == 0) {
         SetCollides__6CActorFi(self, 1);
         return 0;
     }
 
     int grabbed = 1;
     float spread = lbl_802A7A7C * 0.5f;
-    fn_801E8C94(*(void**)(self + 0x9B4), -spread, 0.0f, lbl_8031ECF4);
-    fn_801E8C94(*(void**)(self + 0x9B8), spread, 0.0f, lbl_8031ECF4);
+    fn_801E8C94(self->m_leftHand, -spread, 0.0f, lbl_8031ECF4);
+    fn_801E8C94(self->m_rightHand, spread, 0.0f, lbl_8031ECF4);
 
-    *(int*)(self + 0xA64) = 2;
+    self->m_hand = 2;
     OrientPlayerOnCliff__13CPlayerObjectFv(self);
 
-    char* vptr = *(char**)(self + 0x260);
-    short off = *(short*)(vptr + 0x260);
-    void (*fn)(void*, int) = *(void (**)(void*, int))(vptr + 0x264);
-    fn(self + off, 49);
+    self->SetState(49);
 
     vector3 climberPos = fn_801744CC(self);
     const vector3& grabPos = climberPos;
-    const vector3& playerPos = *(const vector3*)(self + 0x48);
+    const vector3& playerPos = self->m_position;
     vector3 delta = grabPos - playerPos;
     Move__6CActorFRC7vector3P18CCollisionSubspacei(self, delta, 0, 0);
 
     SetCollides__6CActorFi(self, 1);
-    *(int*)(self + 0xB10) = grabbed;
-    *(int*)(self + 0xB14) = grabbed;
+    self->m_leftGrabbed = grabbed;
+    self->m_rightGrabbed = grabbed;
     return 1;
 }
 }

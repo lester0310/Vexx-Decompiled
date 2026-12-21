@@ -66,11 +66,18 @@ struct DebugFlag {
     bool IsOn() const { return m_enabled && m_on; }
 };
 
-struct VEntry {
-    short delta;
-    short index;
-    void* fn;
-};
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
 
 struct CActor {
     char pad0[64];
@@ -80,17 +87,25 @@ struct CActor {
     char pad5C[512 - 92];
     CHealth* m_health;    // 512
     char pad204[608 - 516];
-    VEntry* m_vtable;     // 608
 
     bool HasFlag(unsigned int f) const { return (m_flags & f) != 0; }
     float Invulnerable() const { return m_health ? m_health->m_invulnerable : 0.0f; }
     float Health() const { return m_health ? m_health->m_health : 0.0f; }
-    void TakeDamage(CDamageInfo* info, int a) {
-        ((void (*)(void*, CDamageInfo*, int))m_vtable[59].fn)((char*)this + m_vtable[59].delta, info, a);
-    }
-    void OnEvent(int code, CActor* other, HitEvent* e) {
-        ((void (*)(void*, int, CActor*, HitEvent*))m_vtable[13].fn)((char*)this + m_vtable[13].delta, code, other, e);
-    }
+
+    SLOTS10(1_)
+    virtual void slot11();
+    virtual void slot12();
+    virtual void OnEvent(int code, CActor* other, HitEvent* e); // +104
+    SLOTS10(14_)
+    SLOTS10(24_)
+    SLOTS10(34_)
+    SLOTS10(44_)
+    virtual void slot54();
+    virtual void slot55();
+    virtual void slot56();
+    virtual void slot57();
+    virtual void slot58();
+    virtual void TakeDamage(CDamageInfo* info, int a); // +472
 };
 
 struct CMelee {
