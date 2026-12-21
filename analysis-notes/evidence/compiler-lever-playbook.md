@@ -1089,3 +1089,29 @@ Returning (unsigned)__builtin_frame_address(0) + 8 yields the observed
 mr r3,r1 and blr, verified 2/2. The local rs6000/sysv4.h defines the
 32-bit non-AIX fixed area as two words. Verify the actual frame first.
 This observation is specific to the leaf getter with no calls or locals.
+
+## Inline accessor for a nested member (2026-12-21)
+
+Symptom: the matrix multiply in `m_grip.Left() + m_grip.Right()` has the right instructions in the
+wrong order, and the load of the second actor comes after the stores of the first result.
+Lever: read the member through an inline accessor, `const T& Grip() const { return m_grip; }`, and
+write `self->Grip().Left()`. Verified in `fn_8016e2c8` and `fn_80174920`. `fn_8017416c` needs the
+direct `self->m_grip.Left()`, so try both.
+
+## Argument evaluated after an inline call (2026-12-21)
+
+Symptom: retail loads a constant or adds two floats after an `AddPhysics` call, ours does it before.
+Lever: make the operation a method on the returned object, `Velocity().SetComponent(direction, a + b)`,
+so the object is evaluated first (`player_cliff_drop`). When the value is a literal or a member, read
+it inside the inline instead of passing it (`player_cliff_jump`).
+
+## Address of a compare limit taken before a call (2026-12-21)
+
+Symptom: `lis rN` for a float constant sits before a call, and its `lfs` after it.
+Lever: `const float& limit = lbl_X;` with an `extern const float`, then compare the call result with
+`limit`. A literal is addressed and loaded after the call. Verified in `player_uppercut`.
+
+## Variadic list helpers (2026-12-21)
+
+Symptom: `crclr 4*cr1+eq` before calls to `list::begin`, `end` or `erase`.
+Lever: declare the helper with a trailing `...`. Verified in `fn_8017ed88` and `player_water_buoyancy`.

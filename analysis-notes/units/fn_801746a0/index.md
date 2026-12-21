@@ -24,3 +24,8 @@ levers: [matrix-schedule]
   matches except the instruction order inside the matrix multiply. `fn_80174920` stops
   at a similar point, and its `index.md` traces it to a register allocation tie.
   Whether the same tie applies here has not been checked in the dumps.
+- 2026-12-21: scratch draft at the exact size, saved in [`2026-12-21-draft.md`](2026-12-21-draft.md)
+  (109/160 by position; most of the rest is the same instructions in another order).
+  `LocalToWorld(out, in)` copies `in`, then assigns `WorldMatrix().Transform(point)`. Only the
+  schedule of the matrix multiply differs. The accessor lever from `fn_8016e2c8` has no direct
+  counterpart here, since the matrix belongs to `self`.
