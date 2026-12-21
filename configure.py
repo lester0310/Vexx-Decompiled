@@ -522,7 +522,7 @@ config.libs = [
             Object(Matching, "game/emit_shape_box_sphere.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/scene_effects_swoosh_runtime_suite.cpp"),
             Object(Matching, "game/actor_list.cpp"),
-            Object(NonMatching, "game/actor_list_init.cpp"),
+            Object(Matching, "game/actor_list_init.cpp"),
             Object(Matching, "game/actor_list_clear.cpp"),
             Object(Matching, "game/actor_list_push.cpp"),
             Object(Matching, "game/actor_list_erase.cpp"),

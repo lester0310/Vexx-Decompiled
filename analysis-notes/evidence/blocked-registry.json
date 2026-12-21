@@ -1142,14 +1142,14 @@
   },
   {
     "unit": "actor_list_init",
-    "matched": 7,
+    "matched": 14,
     "total": 14,
-    "class": "empty-class-byte-copy",
-    "matched_functions": 0,
+    "class": "resolved",
+    "matched_functions": 1,
     "total_functions": 1,
-    "notes": "NonMatching since 2026-12-17; inline asm removed. Retail copies the empty root.allocator_4 byte to a stack temp. GCC 2.95 drops every pure C++ copy except a volatile char one, which reaches 7/14 aligned (5/14 exact) at best after about 450 candidates. See units/actor_list_init/index.md.",
-    "status": "demoted",
-    "updated": "2026-12-17"
+    "notes": "MATCHED. A by-value root constructor initializes the allocator member. Instantiating only the list constructor keeps the helper inline. See units/actor_list_init/index.md.",
+    "status": "matched",
+    "updated": "2026-12-21"
   },
   {
     "unit": "fn_80175a7c",

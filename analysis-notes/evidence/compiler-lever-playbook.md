@@ -52,7 +52,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Retail has one shared copy of an inlined helper tail; ours has two copies (function too long) | cross-jumping only merges identical insns, so both inlined copies need the same hard registers | Give each branch its own local (`if (T *p = ...) ... else if (T *p = ...)`) so a call-result branch does not bias the shared pseudo to `r3`; reuse the exact member expression (`bucket->empty`) the check used so CSE keeps one address register (`bucket_core` 134/134, 97/97) | [bucket_core](../units/bucket_core/index.md) |
 | Retail null test is `mr. r3,r3` after an if/else that sets the result; ours emits `cmpwi r3,0` | combine only folds the move into a record-form `or.` when the test reads a pseudo that is a copy of the merged value | Copy the merged result into a fresh local (`void *result = block; if (!result) ...`) and use that local afterwards. Five allocator callbacks match without asm | [asm removal](../sessions/2026-12-17-asm-removal-allocators.md) |
 | Ours folds a header load and pointer decrement into `lwzu`; retail keeps `lwz -4(rX)` and a separate `addi` | the load and the decrement share one pseudo, so combine forms the update form | Read the header through a second typed view of the original pointer (`unsigned int *header = (unsigned int *)pointer; ... header[-1]`) and decrement the `char *` separately (`fn_801599E0` 23/23) | [asm removal](../sessions/2026-12-17-asm-removal-allocators.md) |
-| Retail copies one byte of an empty class to a stack slot (`lbz`/`stb`); ours drops the load or the whole copy | GCC 2.95 elides copy construction and copy assignment of empty classes; a 1-byte array copy is deleted as dead | Not solved. `volatile char` restores all instructions but not the register order (`actor_list_init` best 6/14). Treat as blocked | [asm removal](../sessions/2026-12-17-asm-removal-allocators.md) |
+| Retail copies one byte of an empty class to the stack with `lbz` and `stb` | A standalone copy can disappear, while a by-value constructor argument used in a member initializer produces the copy | Pass the allocator to the nested root constructor by value and initialize the allocator member from it. Explicitly instantiate only the outer constructor to avoid an extra symbol. | [actor_list_init, 14/14](../units/actor_list_init/index.md) |
 | Vector snapshot uses r11 instead of r6 for X | Register allocation around a redundant copy | Copy all three components back after the dot product, even when the optimized code stores only Y and Z | [Direction copy](../sessions/2026-12-17-direction-copy.md) |
 | Repeated mode tests lose guarded loads or use the wrong pointer copy | Common subexpression elimination and temporary lifetime | Inline one guarded read per comparison. For a middle run of copied pointers, reuse the temporary for the later virtual table | [Guarded reads](../sessions/2026-12-17-guarded-mode-reads.md) |
 | Vector copy loads a constant into r7 too early | Pointer lifetime during inlining | Pass the stack vector by pointer to a single inline copy and normalization helper | [Cliff swing](../sessions/2026-12-17-player-cliff-swing.md) |
@@ -601,6 +601,15 @@ when placed after that boundary. Folding the first multiply would read
 the new value of `m`, so combine folds the second multiply instead.
 The second assignment disappears before allocation. Reusing `m` for
 a load that survives combine would tie both loads to the same register.
+
+### 2.11 Copy an empty allocator in a member initializer
+
+In [actor_list_init](../units/actor_list_init/index.md), the list constructor
+takes `const A &alloc` and initializes `root(alloc)`. The nested constructor
+takes `A alloc` by value and initializes `allocator_4(alloc)`. Together they
+produce the one-byte copy from offset 4 to the stack. Check the symbol
+count as well as the instructions. Explicit instantiation of the entire
+class also emitted a 36-byte out-of-line copy of the nested constructor.
 
 ---
 

@@ -3,8 +3,9 @@
 ## Summary
 
 Five units that were `Matching` but used inline asm and register pins now
-match with pure C++ and **0 asm instructions**. `actor_list_init` is still
-blocked and keeps its asm. `AudioInstance`, `bucket_core` and `x_memcpy` were
+match with pure C++ and **0 asm instructions**. The sixth unit,
+[actor_list_init](../units/actor_list_init/index.md), reached 14/14 in pure
+C++ on 2026-12-21 after its earlier demotion. `AudioInstance`, `bucket_core` and `x_memcpy` were
 out of scope (user request).
 
 | Unit | Symbol | Result |
@@ -14,7 +15,7 @@ out of scope (user request).
 | `allocator_context_allocate` | `fn_80159910` | OK 24/24, 0 asm |
 | `allocator_context_debug` | `fn_80159970` | OK 28/28, 0 asm |
 | `allocator_context_release` | `fn_801599E0` | OK 23/23, 0 asm |
-| `actor_list_init` | `list<safe_ptr<CActor>>::list(const A &)` | blocked, best 6/14 without asm |
+| `actor_list_init` | `list<safe_ptr<CActor>>::list(const A &)` | OK 14/14, 0 asm on 2026-12-21 |
 
 Gates: `ninja build/GJXP51/main.dol` and `shasum -a 1 -c config/GJXP51/build.sha1`
 OK (`8b48e23a…`); `asmcheck.py` 0 for all five; report and dashboard regenerated.
@@ -68,7 +69,7 @@ if (block) {
 A `static inline` wrapper around the sibling `fn_80159810` body did not help
 (size 80/92).
 
-## Blocker: `actor_list_init` (empty-class byte copy)
+## Original blocker in `actor_list_init` (resolved 2026-12-21)
 
 Retail copies one byte of `root.allocator_4` (an empty `x_std::allocator`) to a
 16-byte stack frame, then stores `previous = 0`, `next = 0` through a separate

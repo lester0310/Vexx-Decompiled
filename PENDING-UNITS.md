@@ -92,7 +92,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_80174920 | 52.6% | 0/1 fn | 656 B | next: `fn_80174920` 52.6% (656 B)
 - [ ] setglobalfingertoselectedheartactor | 51.4% | 0/1 fn | 936 B | next: `SetGlobalFingerToSelectedHeartActor` 51.4% (936 B)
 - [ ] fn_8019ef88 | 49.3% | 0/1 fn | 524 B | next: `fn_8019EF88` 49.3% (524 B)
-- [ ] actor_list_init | 48.1% | 0/1 fn | 56 B | next: `__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor` 48.1% (56 B) | blocked: empty-class-byte-copy
 - [ ] fn_8017124c | 47.4% | 0/1 fn | 896 B | next: `fn_8017124C` 47.4% (896 B) | PS2 name: `CPlayerObject::KeepOnPoleWhileSittingOnIt` (medium)
 - [ ] fn_801aac70 | 47.2% | 0/1 fn | 760 B | next: `fn_801AAC70` 47.2% (760 B) | PS2 name: `CSun::Update` (low)
 - [ ] fn_8017e934 | 46.6% | 0/1 fn | 1.1 KB | next: `fn_8017E934` 46.6% (1.1 KB) | PS2 name: `CPlayerObject::ActivateAutoTargetSystem` (low)

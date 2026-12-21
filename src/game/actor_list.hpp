@@ -27,7 +27,11 @@ private:
     struct link { link *next; link *previous; };
     struct node { link links; T value; };
     A allocator_0;
-    struct root_storage { A allocator_4; link links; } root;
+    struct root_storage {
+        A allocator_4;
+        link links;
+        root_storage(A alloc);
+    } root;
     unsigned int count;
 };
 }
