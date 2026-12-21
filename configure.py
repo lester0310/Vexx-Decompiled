@@ -1943,7 +1943,7 @@ config.libs = [
         Object(NonMatching, "game/bosses_csumo.cpp"),
         Object(Matching, "game/fn_801b2574.cpp"),
         Object(Matching, "game/fn_801b263c.cpp"),
-        Object(NonMatching, "game/fn_801b2708.cpp"),
+        Object(Matching, "game/fn_801b2708.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_801b2c84.cpp"),
         Object(Matching, "game/fn_801b2cf4.cpp"),
         Object(Matching, "game/fn_801b2e5c.cpp", extra_cflags=["-mps-float"]),
