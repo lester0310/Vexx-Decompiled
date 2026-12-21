@@ -1,174 +1,234 @@
-// Vexx (GJXP51) - Span Area 1: fn_8016fcc4
+// Vexx (GJXP51) - fn_8016fcc4
 // Address: 0x8016FCC4 - 0x8017019C (size 0x4D8)
-// Symbol: fn_8016FCC4 (fn_8016FCC4)
+// Symbol: fn_8016FCC4
+//
+// PS2 name: CPlayerObject::UnderwaterSwimAdvance(CActor&, float) (medium)
+// Built with -mps-float. Owns .rodata 0x8027A234-0x8027A25C, so the float constants must stay literals.
+// Member names are descriptive.
 
-struct radian3 {
+struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
 };
 
 struct quaternion {
     float x, y, z, w;
 };
 
-struct vector3 {
-    float x, y, z;
+struct CActor;
+struct CPlayerObject;
+
+struct CAnimation {
+    int m_mode;     // 0
+    int m_previous; // 4
+    char pad8[16 - 8];
+    float m_time;   // 16
+};
+
+struct CPhysics {
+    char pad0[40];
+    vector3 m_force; // 40
+
+    void AddForce(const vector3& force) { m_force += force; }
 };
 
 extern "C" {
-extern const float lbl_8026D6B8; // 0.0166667f
-extern const float lbl_8027A234; // 0.0f
-extern const float lbl_8027A238; // 0.02f
-extern const float lbl_8027A23C; // -1.39626f
-extern const float lbl_8027A240; // -80.0f
-extern const float lbl_8027A244; // 80.0f
-extern const float lbl_8027A248; // 1.0f
-extern const float lbl_8027A24C; // 0.5f
-extern const float lbl_8027A250; // 0.0174533f
-extern const float lbl_8027A254; // 0.1f
-extern const float lbl_8027A258; // 0.03f
+extern const float lbl_8026D6B8; // length of a tick
 
-void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion*);
-void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-float fn_80196C08(void*);
-void fn_80117474(float*, int, float, float, float);
-float fn_80196C28(void*);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+vector3 ForwardInWorld__6CActorCFv(const CActor*);
+void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 float x_ModAngle2__Ff(float);
-void fn_80178900(void*, float, float, float);
-void fn_80178A20(void*);
-void ForwardInWorld__6CActorCFv(vector3*, void*);
-int fn_80196C74(void*);
-int fn_80178B20(void*);
+void fn_80117474(float& value, int ticks, float from, float to, float rate); // blends an angle
+float fn_80196C08(CPlayerObject*); // swim force scale
+float fn_80196C28(CPlayerObject*); // turn rate
+bool fn_80196C74(CPlayerObject*);  // out of the water
+void fn_80178900(CPlayerObject*, float, float, float); // banks the body
+void fn_80178A20(CPlayerObject*); // updates the swim force
+void fn_80178B20(CPlayerObject*); // goes from swimming to standing
 }
 
-static inline void callVirtual(char* self, int state) {
-    typedef void (*Virt)(void*, int);
-    char* vtbl = *(char**)(self + 608);
-    short adj = *(short*)(vtbl + 608);
-    Virt fn = *(Virt*)(vtbl + 612);
-    fn(self + adj, state);
-}
+static inline float ToRadians(float degrees) { return degrees * 0.017453292f; }
+static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
-extern "C" void fn_8016FCC4(char* self, float dt) {
-    char* pState = *(char**)(self + 324);
-    if ((pState != 0 ? *(int*)(pState + 4) : 0) == 92) {
-        float f13 = (pState != 0) ? *(float*)(pState + 16) : lbl_8027A234;
-        if (f13 < lbl_8027A238) {
-            radian3 rot;
-            if (*(int*)(self + 244) != 0) {
-                BuildAngles__15CSchizoRotationFRC10quaternion(&rot, (const quaternion*)(self + 248));
-            } else {
-                rot = *(radian3*)(self + 264);
-            }
-            rot.x = lbl_8027A23C;
-            SetRotations__6CActorFRC7radian3(self, &rot);
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad0[244];
+    int m_useQuaternion;     // 244
+    quaternion m_quaternion; // 248
+    vector3 m_angles;        // 264
+    CPhysics* m_physics;     // 276
+    char pad118[324 - 280];
+    CAnimation* m_animation; // 324
+    char pad148[608 - 328];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual void SetMode(int mode); // +608
+
+    bool HasNoAnimation() const { return m_animation == 0; }
+    int Mode() const { return m_animation ? m_animation->m_mode : 0; }
+    int PreviousMode() const { return HasNoAnimation() ? 0 : m_animation->m_previous; }
+    float ModeTime() const { return !HasNoAnimation() ? m_animation->m_time : 0.0f; }
+    vector3 Rotations() const {
+        if (m_useQuaternion) {
+            return BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
         }
+        return m_angles;
     }
+};
 
-    float f28 = (((*(float*)(self + 1448) + lbl_8027A248) * lbl_8027A24C) * (lbl_8027A244 - lbl_8027A240) + lbl_8027A240) * lbl_8027A250;
+struct CPlayerObject : CActor {
+    char pad264[956 - 612];
+    float m_bankRate;      // 956
+    float m_pitchRate;     // 960
+    float m_pitchRateMax;  // 964
+    char pad3C8[996 - 968];
+    float m_suitPitchRate;    // 996
+    float m_suitPitchRateMax; // 1000
+    char pad3EC[1436 - 1004];
+    float m_turn;          // 1436
+    int m_1440;
+    float m_stickX;        // 1444
+    float m_stickY;        // 1448
+    char pad5AC[2220 - 1452];
+    int m_suit;            // 2220
+    char pad8B0[3144 - 2224];
+    int m_leaveWater;      // 3144
+    char padC4C[3236 - 3148];
+    float m_swimForce;     // 3236
+};
 
-    radian3 rot2;
-    if (*(int*)(self + 244) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&rot2, (const quaternion*)(self + 248));
-    } else {
-        rot2 = *(radian3*)(self + 264);
-    }
-
-    float f29 = rot2.x;
-    float targetX;
-    bool isMode3 = (*(int*)(self + 2220) == 3);
-    float low = isMode3 ? *(float*)(self + 996) : *(float*)(self + 960);
-    float high = isMode3 ? *(float*)(self + 1000) : *(float*)(self + 964);
-    targetX = low + (high - low) * fn_80196C08(self);
-
-    float angleParam = f29;
-    fn_80117474(&angleParam, (int)(dt / lbl_8026D6B8), f29, f28, targetX);
-    rot2.x = angleParam;
-    SetRotations__6CActorFRC7radian3(self, &rot2);
-
-    float absF28 = (f28 >= lbl_8027A234) ? f28 : -f28;
-    if (absF28 < lbl_8027A254) {
-        int state = isMode3 ? 216 : 66;
-        char* curState = *(char**)(self + 324);
-        int curId = curState ? *(int*)curState : 0;
-        if (curId != state) {
-            callVirtual(self, state);
-        }
-    } else if (f28 < lbl_8027A234) {
-        int state = isMode3 ? 218 : 67;
-        char* curState = *(char**)(self + 324);
-        int curId = curState ? *(int*)curState : 0;
-        if (curId != state) {
-            callVirtual(self, state);
-        }
-    } else {
-        int state = isMode3 ? 217 : 68;
-        char* curState = *(char**)(self + 324);
-        int curId = curState ? *(int*)curState : 0;
-        if (curId != state) {
-            callVirtual(self, state);
-        }
-    }
-
-    float rate = fn_80196C28(self);
-    if (*(float*)(self + 1444) != lbl_8027A234) {
-        *(float*)(self + 1436) = -*(float*)(self + 1444) * rate * lbl_8027A250 * dt;
-    }
-
-    float f30 = lbl_8027A234;
-    if (*(float*)(self + 1436) != lbl_8027A234) {
-        radian3 rot3;
-        if (*(int*)(self + 244) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&rot3, (const quaternion*)(self + 248));
-        } else {
-            rot3 = *(radian3*)(self + 264);
-        }
-
-        float diff = x_ModAngle2__Ff(*(float*)(self + 1436));
-        *(float*)(self + 1436) = diff;
-        if (f30 != lbl_8027A234) {
-            float absDiff = (diff >= lbl_8027A234) ? diff : -diff;
-            if (absDiff > f30) {
-                if (diff < lbl_8027A234) {
-                    f30 = -f30;
+static inline void ApplyTurn(CPlayerObject* self, float limit) {
+    if (self->m_turn != 0.0f) {
+        vector3 rotations = self->Rotations();
+        float yaw = rotations.y;
+        float turn = x_ModAngle2__Ff(self->m_turn);
+        self->m_turn = turn;
+        if (limit != 0.0f) {
+            if (Abs(turn) > limit) {
+                if (turn < 0.0f) {
+                    limit = -limit;
                 }
-                *(float*)(self + 1436) = diff - f30;
-                rot3.y += f30;
+                self->m_turn = turn - limit;
+                yaw += limit;
             } else {
-                rot3.y += diff;
-                *(float*)(self + 1436) = lbl_8027A234;
+                yaw += turn;
+                self->m_turn = 0.0f;
             }
         } else {
-            rot3.y += diff;
+            yaw += turn;
         }
-        SetRotations__6CActorFRC7radian3(self, &rot3);
+        rotations.y = yaw;
+        SetRotations__6CActorFRC7radian3(self, rotations);
     }
+}
 
-    fn_80178900(self, *(float*)(self + 956), lbl_8027A258, dt);
-    fn_80178A20(self);
+static inline void BlendPitch(CPlayerObject* self, float pitch, float dt) {
+        vector3 rotations = self->Rotations();
+        float current = rotations.x;
+        float x = current;
+        bool suited = self->m_suit == 3;
+        float low = self->m_pitchRate;
+        if (suited) {
+            low = self->m_suitPitchRate;
+        }
+        float high = self->m_pitchRateMax;
+        if (suited) {
+            high = self->m_suitPitchRateMax;
+        }
+        float range = high - low;
+        range = low + range * fn_80196C08(self);
+        fn_80117474(x, (int)(dt / lbl_8026D6B8), current, pitch, range);
+        rotations.x = x;
+        SetRotations__6CActorFRC7radian3(self, rotations);
+}
 
-    if (*(float*)(self + 3236) != lbl_8027A234) {
-        char* phys = *(char**)(self + 276);
-        vector3 fwd;
-        ForwardInWorld__6CActorCFv(&fwd, self);
-        float speed = *(float*)(self + 3236);
-        vector3 impulse;
-        impulse.x = fwd.x * speed;
-        impulse.y = fwd.y * speed;
-        impulse.z = fwd.z * speed;
-        *(float*)(phys + 40) += impulse.x;
-        *(float*)(phys + 44) += impulse.y;
-        *(float*)(phys + 48) += impulse.z;
+// Maps a stick axis from -1..1 to low..high.
+static inline float FromStick(float low, float high, float v) { return (high - low) * ((v + 1.0f) * 0.5f) + low; }
+
+// Per-frame update while swimming under water: pitches with the stick, picks the matching animation,
+// turns, banks and pushes the player forward, and leaves the water at the surface.
+extern "C" void fn_8016FCC4(CPlayerObject* self, float dt) {
+    if (self->PreviousMode() == 92 && self->ModeTime() < 0.02f) {
+        vector3 rotations = self->Rotations();
+        rotations.x = -1.3962634f;
+        SetRotations__6CActorFRC7radian3(self, rotations);
+    }
+    float pitch = ToRadians(FromStick(-80.0f, 80.0f, self->m_stickY));
+    BlendPitch(self, pitch, dt);
+    if (Abs(pitch) < 0.1f) {
+        int mode = self->m_suit == 3 ? 216 : 66;
+        if (self->Mode() != mode) {
+            self->SetMode(mode);
+            return;
+        }
+    } else if (pitch < 0.0f) {
+        int mode = self->m_suit == 3 ? 218 : 67;
+        if (self->Mode() != mode) {
+            self->SetMode(mode);
+            return;
+        }
     } else {
-        int state = isMode3 ? 219 : 65;
-        callVirtual(self, state);
+        int mode = self->m_suit == 3 ? 217 : 68;
+        if (self->Mode() != mode) {
+            self->SetMode(mode);
+            return;
+        }
     }
-
-    if (fn_80196C74(self) != 0) {
-        if (isMode3) {
-            *(int*)(self + 3144) = 1;
-            callVirtual(self, 70);
+    float rate = fn_80196C28(self);
+    if (self->m_stickX != 0.0f) {
+        self->m_turn = ToRadians(rate) * -self->m_stickX * dt;
+    } else {
+        self->m_turn = 0.0f;
+    }
+    ApplyTurn(self, 0.0f);
+    fn_80178900(self, self->m_bankRate, 0.03f, dt);
+    fn_80178A20(self);
+    if (self->m_swimForce != 0.0f) {
+        CPhysics* physics = self->m_physics;
+        physics->AddForce(ForwardInWorld__6CActorCFv(self) * self->m_swimForce);
+    } else {
+        int mode = self->m_suit == 3 ? 219 : 65;
+        self->SetMode(mode);
+    }
+    if (fn_80196C74(self)) {
+        if (self->m_suit == 3) {
+            self->m_leaveWater = 1;
+            self->SetMode(70);
         } else {
-            callVirtual(self, 63);
+            self->SetMode(63);
         }
     } else {
         fn_80178B20(self);
