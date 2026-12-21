@@ -478,7 +478,7 @@ config.libs = [
             Object(Matching, "game/collision_octree_touches_ray.cpp"),
             Object(Matching, "game/collision_octree_load_faces.cpp"),
             Object(Matching, "game/collision_octree_load_face_lists.cpp"),
-            Object(NonMatching, "game/collision_octree_load_nodes.cpp"),
+            Object(Matching, "game/collision_octree_load_nodes.cpp"),
             Object(Matching, "game/collision_octree_load.cpp"),
             Object(Matching, "game/collision_octree_unload.cpp"),
             Object(Matching, "game/collision_octree_traverse.cpp"),

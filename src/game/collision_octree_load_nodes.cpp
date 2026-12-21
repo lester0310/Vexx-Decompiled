@@ -1,44 +1,139 @@
-#include "game/Q_CollisionOctree.hpp"
+// Vexx (GJXP51) - collision_octree_load_nodes
+// Address: 0x8011E8DC - 0x8011ECA0 (size 0x3C4)
+// Symbol: fn_8011E8DC
+//
+// CCollisionOctree::LoadOctreeNodes: unpacks the nodes of the octree and links them to their children.
 
-// Forward declarations
 class Iff;
+struct CFace;
+struct COctreeNode;
+struct COctreeNodeFormat;
 
 extern "C" {
-int chunkLength__3IffFv(void* pIff);
-void readS32_pointer(void* pIff, void* pDest, int count);
-void* __nwa__FUiPCci(unsigned int size, const char* file, int line);
-void fn_802477E8(void* pNode);
-void fn_8024F7DC(void* pAllocator, void* pPtr);
+int chunkLength__3IffFv(Iff*);
+void readS32_pointer(Iff*, int*, int count);
+void readS32__3IffFPii(Iff*, void*, int);
+int x_memcpy_pointer(void*, const void*, unsigned int); // returning int gives the argument order
+void fn_8011DA38(COctreeNode*, const COctreeNodeFormat&, CFace**); // loads the node's faces
+int fn_8024772C();                                                 // packed size of the flags
+void fn_802478B8(COctreeNode*, int octant, COctreeNode* child);    // changes a child
 }
 
-/**
- * @brief CCollisionOctree::LoadOctreeNodes (0x8011E8DC, 964 B)
- *
- * Reads OcNo chunk from MTF Iff format and builds the hierarchical octree node table.
- */
-extern "C" void fn_8011E8DC(CCollisionOctree* self, void* pIff)
-{
-    int chunkLen = chunkLength__3IffFv(pIff);
-    int nodeCount = 0;
-    readS32_pointer(pIff, &nodeCount, 1);
-    chunkLen -= 4;
+struct ZeroPair {
+    int first, second;
+};
 
-    self->m_NodeCount = nodeCount;
-    unsigned int tableSize = (unsigned int)nodeCount * 0x44;
-    void* nodeMem = __nwa__FUiPCci(tableSize + 8, "CollisionOctree.cpp", 512);
+// Same timer block as in the other octree loaders.
+struct CLoadTimer {
+    ZeroPair m_pair;
+    char m_gap[8];
+    int m_third;
+    char m_tail[12];
+};
 
-    COneWayOctree<CCollisionOctreeNode>* nodes = 0;
-    if (nodeMem != 0)
-    {
-        *(int*)nodeMem = nodeCount;
-        nodes = (COneWayOctree<CCollisionOctreeNode>*)((char*)nodeMem + 8);
-        for (int i = 0; i < nodeCount; ++i)
-        {
-            fn_802477E8(&nodes[i]);
-        }
+static inline int Read16(const unsigned char* data) { return data[0] | (data[1] << 8); }
+static inline int Read24(const unsigned char* data) { return (data[2] << 16) | (data[1] << 8) | data[0]; }
+static inline unsigned int Read32(const unsigned char* data) {
+    return (data[3] << 24) | (data[2] << 16) | (data[1] << 8) | data[0];
+}
+
+struct CPackedValue {
+    char m_data[32];
+
+    CPackedValue() __asm__("fn_80247754");
+};
+
+// A packed node: 32 bits of flags, then the indexes of its children.
+struct COctreeNodeFormat {
+    unsigned char m_data[32];
+
+    static int FlagsSize() {
+        CPackedValue value;
+        return 4;
     }
 
-    self->m_NodeTable = nodes;
-    self->m_MemoryUsage.m_NodeBytes += tableSize;
-    self->m_MemoryUsage.m_TotalBytes += tableSize;
+    unsigned int Flags() const { return Read32(m_data); }
+    int ChildCount() const { return Flags() >> 28; }
+    bool UsesLargeIndexes() const { return (Flags() & 0x0F000000) != 0; }
+    bool HasChild(int octant) const { return (Flags() & (0x10000 << octant)) != 0; }
+    int PackedSize() const {
+        int children = ChildCount();
+        bool large = UsesLargeIndexes();
+        int size = FlagsSize();
+        if (children != 0) {
+            if (large) {
+                return size + children * 3;
+            }
+            return size + children * 2;
+        }
+        return size + 4;
+    }
+    static int PackedSize(const char* data) {
+        COctreeNodeFormat format;
+        x_memcpy_pointer(&format, data, FlagsSize());
+        return format.PackedSize();
+    }
+};
+
+struct COctreeNode {
+    char m_data[68];
+
+    COctreeNode() __asm__("fn_802477E8");
+    ~COctreeNode(); // fn_8024783C
+};
+
+struct CCollisionOctree {
+    int m_vertexCount;
+    int m_faceCount;
+    int m_nodeCount;        // 8
+    char padC[28 - 12];
+    COctreeNode* m_nodes;   // 28
+    CFace** m_faceLists;    // 32
+    char pad24[104 - 36];
+    int m_nodeBytes;        // 104
+};
+
+extern "C" void fn_8011E8DC(CCollisionOctree* self, Iff* iff) {
+    CLoadTimer timer;
+    ZeroPair zero = { 0, 0 };
+    timer.m_pair = zero;
+    timer.m_third = 0;
+
+    int bytes = chunkLength__3IffFv(iff);
+    int count;
+    readS32_pointer(iff, &count, 1);
+    bytes -= 4;
+    self->m_nodeCount = count;
+    self->m_nodes = new COctreeNode[count];
+    self->m_nodeBytes += self->m_nodeCount * 68;
+
+    // The packed nodes are read into the end of the array and unpacked from its start.
+    char* input = (char*)(self->m_nodes + self->m_nodeCount) - bytes;
+    readS32__3IffFPii(iff, input, bytes);
+    for (int i = 0; i < self->m_nodeCount; i++) {
+        COctreeNodeFormat format;
+        int size = COctreeNodeFormat::PackedSize(input);
+        x_memcpy_pointer(&format, input, size);
+        COctreeNode* node = &self->m_nodes[i];
+        *node = COctreeNode();
+        fn_8011DA38(node, format, self->m_faceLists);
+        if (format.ChildCount() != 0) {
+            const unsigned char* child = format.m_data + fn_8024772C();
+            bool large = format.UsesLargeIndexes();
+            for (int octant = 0; octant <= 7; octant++) {
+                if (format.HasChild(octant)) {
+                    int index;
+                    if (large) {
+                        index = Read24(child);
+                        child += 3;
+                    } else {
+                        index = Read16(child);
+                        child += 2;
+                    }
+                    fn_802478B8(node, octant, &self->m_nodes[index]);
+                }
+            }
+        }
+        input += format.PackedSize();
+    }
 }

@@ -2086,5 +2086,31 @@
    "_._13CMaterialList",
    "fn_8007114C"
   ]
+ ],
+ "collision_octree_load_nodes.o": [
+  [
+   "_._11COctreeNode",
+   "fn_8024783C"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ]
+ ],
+ "player_carry_align.o": [
+  [
+   "Setup__12CPlayerClimbP13CPlayerObject",
+   "CPlayerClimb::Setup"
+  ]
+ ],
+ "setglobalfingertoselectedheartactor.o": [
+  [
+   "HeartsInWorld",
+   "CJinxedGame::HeartsInWorld"
+  ],
+  [
+   "AbsoluteHeartNumber",
+   "CJinxedGame::AbsoluteHeartNumber"
+  ]
  ]
 }
