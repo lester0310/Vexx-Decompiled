@@ -826,7 +826,8 @@
       "fn_800B3C48"
     ]
   ],
-  "game/fn_8019cec0.cpp": [
+  "fn_8019cec0.o": [
+    ["__builtin_new", "__nw__FUi"],
     [
       "safe_get_world_limits",
       "CLevel::GetWorldLimits"

@@ -1,4 +1,3 @@
-
 extern "C" {
 extern void* _g_Game;
 extern void* _g_JinxedGame;
@@ -31,7 +30,7 @@ void fn_802256C0(void* it);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, unsigned short id);
 int fn_80043CC8(void* game, void* item);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* sp);
-void AddAssociatesIntermediate(void* actor);
+void* AddAssociatesIntermediate(void* actor);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 void SetPosition__6CActorFRC7vector3(void* actor, const void* pos);
 void fn_801936B4(void* a, void* b);
@@ -42,9 +41,20 @@ void fn_801933F0(void* player, int val);
 void fn_801F06D0(void* actor, int val);
 void BuildAngles__15CSchizoRotationFRC10quaternion(void* outAngles, const void* quat);
 float fn_800D55A0(void* player, const void* pos);
+}
 
 struct Vec3 {
     float x, y, z;
+};
+
+struct SpawnStorage {
+    char bytes[752];
+};
+
+struct CPlayer {
+    bool HasController() const {
+        return *(void**)((const char*)this + 648) != 0;
+    }
 };
 
 struct CActorTree {
@@ -62,27 +72,29 @@ struct CActorTree {
     };
 };
 
-void fn_8019CEC0(char* self) {
+extern "C" void fn_8019CEC0(char* self) {
     char* level = *(char**)(self + 88);
     *(int*)(self + 708) = 0;
     if (*(void**)(level + 940) != 0) {
-        LogWarning__5CGameFPCce(*(void**)_g_Game, lbl_8027D7E0, *(void**)(level + 80));
+        LogWarning__5CGameFPCce(_g_Game, lbl_8027D7E0, *(void**)(level + 80));
     }
     *(void**)(level + 940) = self;
     Vec3* maxPos = (Vec3*)(self + 732);
     Vec3* minPos = (Vec3*)(self + 720);
     safe_get_world_limits(level, maxPos, minPos);
 
-    Vec3 sumPos;
-    sumPos.x = *(float*)(self + 720) + *(float*)(self + 732);
-    sumPos.y = minPos->y + maxPos->y;
-    sumPos.z = minPos->z + maxPos->z;
+    {
+        Vec3 sumPos;
+        sumPos.x = maxPos->x + minPos->x;
+        sumPos.y = maxPos->y + minPos->y;
+        sumPos.z = maxPos->z + minPos->z;
 
-    Vec3* center = (Vec3*)(self + 744);
-    *center = sumPos;
-    center->x *= lbl_8027D87C;
-    center->y *= lbl_8027D87C;
-    center->z *= lbl_8027D87C;
+        Vec3* center = (Vec3*)(self + 744);
+        *center = sumPos;
+        center->x *= lbl_8027D87C;
+        center->y *= lbl_8027D87C;
+        center->z *= lbl_8027D87C;
+    }
 
     Setup__6CActorFv(self);
 
@@ -101,34 +113,34 @@ void fn_8019CEC0(char* self) {
     void* spawnPoints[3];
     CActorTree* tree = *(CActorTree**)(*(char**)(self + 88) + 172);
     for (CActorTree::CIterator it(tree); it.HasMore(); fn_802256C0(&it)) {
-        char* node = (char*)*it;
-        const char* name = *(const char**)(node + 116);
-        if (x_strcmp__FPCcT0(name, lbl_802A7B40) == 0) {
-            spawnPoints[0] = node;
-        } else if (x_strcmp__FPCcT0(name, lbl_802A7B44) == 0) {
-            spawnPoints[1] = node;
-        } else if (x_strcmp__FPCcT0(name, lbl_802A7B48) == 0) {
-            spawnPoints[2] = node;
-        } else if (x_strcmp__FPCcT0(name, lbl_802A7B4C) == 0) {
-            *(void**)(self + 852) = node;
-        } else if (x_strcmp__FPCcT0(name, lbl_802A7B50) == 0) {
-            *(void**)(self + 860) = node;
+        if (x_strcmp__FPCcT0(*(const char**)((char*)*it + 116), lbl_802A7B40) == 0) {
+            spawnPoints[0] = *it;
+        } else if (x_strcmp__FPCcT0(*(const char**)((char*)*it + 116), lbl_802A7B44) == 0) {
+            spawnPoints[1] = *it;
+        } else if (x_strcmp__FPCcT0(*(const char**)((char*)*it + 116), lbl_802A7B48) == 0) {
+            spawnPoints[2] = *it;
+        } else if (x_strcmp__FPCcT0(*(const char**)((char*)*it + 116), lbl_802A7B4C) == 0) {
+            *(void**)(self + 852) = *it;
+        } else if (x_strcmp__FPCcT0(*(const char**)((char*)*it + 116), lbl_802A7B50) == 0) {
+            *(void**)(self + 860) = *it;
         }
     }
 
     if (*(void**)(self + 852) == 0) {
-        LogWarning__5CGameFPCce(*(void**)_g_Game, lbl_8027D848);
+        LogWarning__5CGameFPCce(_g_Game, lbl_8027D848);
     }
 
-    char* jinxed = *(char**)_g_JinxedGame;
+    char* jinxed = (char*)_g_JinxedGame;
     void* hItem = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(jinxed + 176), lbl_80273C84, 21);
     int histVal = fn_80043CC8(jinxed, hItem);
     int shadowCount = 3 - histVal;
 
+    int p;
     if (shadowCount > 0) {
+        p = shadowCount;
         float f31_val = lbl_8027D880;
         int idx = 0;
-        for (int i = shadowCount; i > 0; --i) {
+        do {
             char* vtbl = *(char**)(self + 608);
             typedef void (*VFn)(void*, int, void*, const char*);
             VFn fn = *(VFn*)(vtbl + 108);
@@ -136,12 +148,11 @@ void fn_8019CEC0(char* self) {
 
             void* sp520 = *(void**)(self + 520);
             void* actor29 = (sp520 != 0) ? __opP6CActor__Ct8safe_ptr1Z6CActor((char*)sp520 + 36) : 0;
-            char* target = (char*)spawnPoints[idx];
+            char* target = *(char**)((unsigned int)idx + (unsigned int)spawnPoints);
 
-            AddAssociatesIntermediate(actor29);
-            link__t8safe_ptr1Z6CActorP6CActor((char*)actor29 + 36, target);
+            link__t8safe_ptr1Z6CActorP6CActor((char*)AddAssociatesIntermediate(actor29) + 36, target);
 
-            Vec3 pos = *(Vec3*)(target + 72);
+            Vec3 pos = *(Vec3*)(*(char**)((unsigned int)idx + (unsigned int)spawnPoints) + 72);
             pos.y += f31_val;
             SetPosition__6CActorFRC7vector3(actor29, &pos);
 
@@ -150,62 +161,74 @@ void fn_8019CEC0(char* self) {
             VFn872 fn872 = *(VFn872*)(vtbl + 876);
             void* r30 = fn872(self + *(short*)(vtbl + 872));
 
-            idx++;
-            SetPosition__6CActorFRC7vector3(r30, target + 72);
+            char* target2 = *(char**)((unsigned int)idx + (unsigned int)spawnPoints);
+            idx += 4;
+            SetPosition__6CActorFRC7vector3(r30, target2 + 72);
             *(void**)((char*)r30 + 616) = actor29;
             fn_801936B4(actor29, r30);
-            fn_8019BA54(r30, self + 72);
+            char* s_tmp = self;
+            do {} while (0);
+            fn_8019BA54(r30, s_tmp + 72);
             SpawnActor__6CLevelFP6CActorP6CActor(*(void**)(self + 88), r30, 0);
-        }
+        } while (--p != 0);
     }
 
     *(int*)(self + 684) = shadowCount;
     *(int*)(self + 676) = shadowCount + 1;
 
-    for (int p = 0; p < *(int*)(self + 676); ++p) {
+    for (p = 0; p < *(int*)(self + 676); ++p) {
         char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), p);
-        if (*(void**)(player + 648) != 0) {
-            *(int*)(player + 544) |= 8;
-        } else {
+        if (!((CPlayer*)player)->HasController()) {
             *(void**)(self + 856) = player;
+        } else {
+            *(int*)(player + 544) |= 8;
         }
-        *(void**)(self + 788 + p * 4) = player;
-        *(void**)(self + 804 + p * 4) = player;
+        void** listB = (void**)(self + 804);
+        listB[p - 4] = player;
+        listB[p] = player;
         *(int*)(player + 1468) = p;
     }
 
-    if (*(int*)(self + 684) + 1 > 0) {
-        int r24 = 0;
-        for (int p = 0; p < *(int*)(self + 684) + 1; ++p) {
-            char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), p);
-            if (*(void**)(player + 648) == 0) {
-                fn_801933F0(player, r24);
-                char* actor = (char*)__nw__FUi(752);
-                fn_801F06D0(actor, 1);
-                *(void**)(actor + 608) = &lbl_802B6500;
-                *(void**)(actor + 616) = player;
-                SpawnActor__6CLevelFP6CActorP6CActor(*(void**)(self + 88), actor, 0);
+    int r24 = 0;
+    for (p = 0; p < *(int*)(self + 684) + 1; ++p) {
+        char* player = (char*)Player__6CLevelCFi(*(void**)(self + 88), p);
+        if (!((CPlayer*)player)->HasController()) {
+            fn_801933F0(player, r24);
+            char* actor = (char*)new SpawnStorage;
+            fn_801F06D0(actor, 1);
+            void* lvl = *(void* volatile*)(self + 88);
+            *(void**)(actor + 608) = &lbl_802B6500;
+            unsigned char saved[12];
+            unsigned int actorData = *(volatile unsigned char*)(actor + 745);
+            saved[0] = actorData;
+            *(void**)(actor + 616) = player;
+            SpawnActor__6CLevelFP6CActorP6CActor(lvl, actor, 0);
 
-                char* vtbl = *(char**)(actor + 608);
-                typedef void (*VFn792)(void*);
-                VFn792 fn792 = *(VFn792*)(vtbl + 796);
-                fn792(actor + *(short*)(vtbl + 792));
+            actorData = *(unsigned int*)(actor + 608);
+            char* vtbl = (char*)actorData;
+            typedef void (*VFn792)(void*);
+            VFn792 fn792 = *(VFn792*)(vtbl + 796);
+            fn792(actor + *(short*)(vtbl + 792));
 
-                fn_801936B4(player, actor);
-                fn_8019BA54(actor, self + 72);
+            fn_801936B4(player, actor);
+            fn_8019BA54(actor, self + 72);
 
-                *(unsigned char*)(player + 50) |= 2;
-                if (*(void**)(player + 244) != 0) {
-                    *(int*)(player + 244) = 0;
-                    Vec3 angles;
-                    BuildAngles__15CSchizoRotationFRC10quaternion(&angles, player + 248);
-                    *(Vec3*)(player + 264) = angles;
-                }
-                float retAngle = fn_800D55A0(player, self + 72);
-                r24++;
-                *(float*)(player + 268) += retAngle;
+            *(unsigned char*)(player + 50) |= 2;
+            Vec3* rot = (Vec3*)(player + 264);
+            if (*(void**)(player + 244) != 0) {
+                *(int*)(player + 244) = 0;
+                Vec3 angles;
+                BuildAngles__15CSchizoRotationFRC10quaternion(&angles, player + 248);
+                int a0 = ((int*)&angles)[0];
+                int a1 = ((int*)&angles)[1];
+                int a2 = ((int*)&angles)[2];
+                ((int*)rot)[0] = a0;
+                ((int*)rot)[1] = a1;
+                ((int*)rot)[2] = a2;
             }
+            float retAngle = fn_800D55A0(player, self + 72);
+            r24++;
+            rot->y += retAngle;
         }
     }
-}
 }
