@@ -1,82 +1,86 @@
-// Vexx (GJXP51) - Span Area 1: fn_801733d8
-// Address: 0x801733D8 - 0x80173618 (size 0x240)
-// Symbol: fn_801733D8
+// Vexx (GJXP51) - 0x801733D8 - 0x80173618 (size 0x240)
+//
+// Built with -mps-float. Owns .rodata 0x8027A408-0x8027A418, so those constants
+// must stay literals.
 
 struct vector3 {
     float x, y, z;
+
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+    bool Normalize();
 };
 
 extern "C" {
-extern const float lbl_8027A408; // 0.0f
-extern const float lbl_8027A40C; // 1e-07f
-extern const float lbl_8027A410; // 1e+06f
-extern const float lbl_8027A414; // 0.0174533f
-
 float x_1oversqrt__Ff(float);
 float x_acos__Ff(float);
-void RightwardInWorld__6CActorCFv(vector3* out, void* self);
-
-static inline void NormalizeVec(vector3& v) {
-    float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
-    if (lenSq > lbl_8027A40C) {
-        float inv = x_1oversqrt__Ff(lenSq);
-        v.x *= inv;
-        v.y *= inv;
-        v.z *= inv;
-    } else {
-        float sx = v.x * lbl_8027A410;
-        float sy = v.y * lbl_8027A410;
-        float sz = v.z * lbl_8027A410;
-        float lenSq2 = sx * sx + sy * sy + sz * sz;
-        if (lenSq2 > lbl_8027A40C) {
-            float inv = x_1oversqrt__Ff(lenSq2);
-            v.x = sx * inv;
-            v.y = sy * inv;
-            v.z = sz * inv;
-        }
-    }
 }
 
-int fn_801733D8(char* self, char* other) {
-    if (*(float*)(self + 1444) == lbl_8027A408 && *(float*)(self + 1448) == lbl_8027A408) {
-        return 1;
+static inline float Abs(float v) { return v < 0.0f ? -v : v; }
+
+inline bool vector3::Normalize() {
+    float inv;
+    float lengthSq = x * x + y * y + z * z;
+    if (lengthSq >= 0.0000001f) {
+        inv = x_1oversqrt__Ff(lengthSq);
+        x *= inv;
+        y *= inv;
+        z *= inv;
+        return true;
     }
-
-    vector3 negDir;
-    negDir.x = - *(float*)(other + 36);
-    negDir.y = - *(float*)(other + 40);
-    negDir.z = - *(float*)(other + 44);
-
-    vector3 facing = *(vector3*)(self + 1472);
-    NormalizeVec(facing);
-
-    float dot = negDir.x * facing.x + negDir.y * facing.y + negDir.z * facing.z;
-    float angle = x_acos__Ff(dot);
-
-    float absAngle = angle;
-    if (absAngle < lbl_8027A408) {
-        absAngle = -absAngle;
+    float sx = x * 1000000.0f;
+    float sy = y * 1000000.0f;
+    float sz = z * 1000000.0f;
+    lengthSq = sx * sx + sy * sy + sz * sz;
+    if (lengthSq >= 0.0000001f) {
+        inv = x_1oversqrt__Ff(lengthSq);
+        x = sx * inv;
+        y = sy * inv;
+        z = sz * inv;
+        return true;
     }
-
-    if (absAngle < *(float*)(self + 1316) * lbl_8027A414) {
-        return 230;
-    }
-
-    float checkAngle = angle;
-    if (checkAngle < lbl_8027A408) {
-        checkAngle = -checkAngle;
-    }
-
-    if (checkAngle < *(float*)(self + 1320) * lbl_8027A414) {
-        vector3 right;
-        RightwardInWorld__6CActorCFv(&right, self);
-        float dotRight = right.x * *(float*)(self + 1472) + right.y * facing.y + right.z * facing.z;
-        if (dotRight < lbl_8027A408) {
-            return 231;
-        }
-        return 232;
-    }
-
-    return 1;
+    return false;
 }
+
+struct CCollision {
+    char pad0[36];
+    vector3 m_normal; // 36
+};
+
+struct CPlayerObject {
+    char pad0[1316];
+    float m_frontAngle; // 1316
+    float m_sideAngle;  // 1320
+    char pad52C[1444 - 1324];
+    float m_stickX;     // 1444
+    float m_stickY;     // 1448
+    char pad5AC[1472 - 1452];
+    vector3 m_facing;   // 1472
+
+    bool IsStickCentered() const { return m_stickX == 0.0f && m_stickY == 0.0f; }
+};
+
+extern "C" vector3 RightwardInWorld__6CActorCFv(const CPlayerObject*);
+
+// Picks the player state for a push against a wall from the angle to it.
+extern "C" int fn_801733D8(CPlayerObject* self, const CCollision* col) {
+    int state = 1;
+    if (!self->IsStickCentered()) {
+        vector3 into = col->m_normal;
+        into.Negate();
+        vector3 facing = self->m_facing;
+        facing.Normalize();
+        float angle = x_acos__Ff(facing.Dot(into));
+        if (Abs(angle) < self->m_frontAngle * 0.017453292f) {
+            state = 230;
+        } else if (Abs(angle) <= self->m_sideAngle * 0.017453292f) {
+            state = self->m_facing.Dot(RightwardInWorld__6CActorCFv(self)) < 0.0f ? 231 : 232;
+        }
+    }
+    return state;
 }
