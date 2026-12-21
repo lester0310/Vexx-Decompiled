@@ -1,88 +1,110 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017c96c
-// Address: 0x8017C96C - 0x8017CC58 (size 0x2EC)
-// Symbol: fn_8017C96C (fn_8017C96C)
+// Vexx (GJXP51) - 0x8017C96C - 0x8017CC58 (size 0x2EC)
+//
+// Probes the wall in four places (eye, right, left, foot) and accepts it for a
+// grab only when every probe hits.
+// PS2 name: CPlayerObject::FeelAboutForWallGrabSuitability(const CCollision&) const
+// Built with -mps-float. Owns .rodata 0x8027A6E0-0x8027A6E8, so the float
+// constants must stay literals.
+
+extern "C" float x_sqrt__Ff(float);
 
 struct vector3 {
-    float X, Y, Z;
+    float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float Length() const { return x_sqrt__Ff(x * x + y * y + z * z); }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+    void SetLength(float length) {
+        float current = Length();
+        float scale;
+        if (current > 0.0f)
+            scale = length / current;
+        else
+            scale = 0.0f;
+        *this *= scale;
+    }
 };
 
-class CActor {
-public:
-    vector3 RightwardInWorld() const;
-    vector3 LeftwardInWorld() const;
+struct CActor;
+
+struct CCollision {
+    char pad0[36];
+    vector3 m_normal; // 36
+    char pad30[104 - 48];
 };
 
-class CCollision {};
+struct CLevel;
 
-class CLevel {
-public:
-    int FindClosestBlockingCollisionFromSphere(CCollision& col, const CActor* actor, int mask, const vector3& start, const vector3& end, float radius) const;
+struct CPlayerObject {
+    char pad0[72];
+    vector3 m_position; // 72
+    char pad54[88 - 84];
+    CLevel* m_level;    // 88
+
+    const vector3& Position() const { return m_position; }
+    CLevel* Level() const { return m_level; }
 };
 
 extern "C" {
-    float x_sqrt__Ff(float);
-    extern vector3 lbl_8031E3C0;
-    extern vector3 lbl_8031E3A8;
-    extern const float lbl_8027A6E0; // 0.75f
-    extern const float lbl_802A7A24; // 0.3f
+extern const vector3 lbl_8031E3A8; // foot offset
+extern const vector3 lbl_8031E3C0; // eye offset
+extern float lbl_802A7A24;         // player radius
 
-    int fn_8017C96C(void* self, void* arg1);
+vector3 RightwardInWorld__6CActorCFv(const CPlayerObject*);
+vector3 LeftwardInWorld__6CActorCFv(const CPlayerObject*);
+int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+    const CLevel*, CCollision&, const CPlayerObject*, int, const vector3&, const vector3&, float);
 }
 
-extern "C" int fn_8017C96C(void* self, void* arg1) {
-    char* actor = (char*)self;
-    vector3 vec = *(const vector3*)((char*)arg1 + 36);
-
-    float f0_75 = lbl_8027A6E0;
-    vec.X = -vec.X;
-    vec.Y = -vec.Y;
-    vec.Z = -vec.Z;
-
-    float len = x_sqrt__Ff(vec.X * vec.X + vec.Y * vec.Y + vec.Z * vec.Z);
-    float scale = (len > 0.0f) ? (f0_75 / len) : 0.0f;
-    vec.X *= scale;
-    vec.Y *= scale;
-    vec.Z *= scale;
-
-    char col[104];
-    CLevel* level = *(CLevel**)(actor + 88);
-    const vector3* pPos = (const vector3*)(actor + 72);
-
+extern "C" int fn_8017C96C(const CPlayerObject* self, const CCollision& collision) {
+    CCollision hit;
     vector3 start;
-    start.X = lbl_8031E3C0.X + pPos->X;
-    start.Y = lbl_8031E3C0.Y + pPos->Y;
-    start.Z = lbl_8031E3C0.Z + pPos->Z;
-
-    if (!level->FindClosestBlockingCollisionFromSphere(*(CCollision*)col, (CActor*)actor, 3, start, vec, 0.0f)) {
+    vector3 direction = collision.m_normal;
+    direction.Negate();
+    direction.SetLength(0.75f);
+    float radius = 0.0f;
+    start = lbl_8031E3C0;
+    start += self->Position();
+    if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+            self->m_level, hit, self, 3, start, direction, radius)) {
         return 0;
     }
-
-    vector3 right = ((CActor*)actor)->RightwardInWorld();
-    float f0_3 = lbl_802A7A24;
-    start.X = right.X * f0_3 + pPos->X;
-    start.Y = right.Y * f0_3 + pPos->Y;
-    start.Z = right.Z * f0_3 + pPos->Z;
-
-    if (!level->FindClosestBlockingCollisionFromSphere(*(CCollision*)col, (CActor*)actor, 3, start, vec, 0.0f)) {
+    start = RightwardInWorld__6CActorCFv(self);
+    start *= lbl_802A7A24;
+    start += self->Position();
+    if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+            self->m_level, hit, self, 3, start, direction, radius)) {
         return 0;
     }
-
-    vector3 left = ((CActor*)actor)->LeftwardInWorld();
-    start.X = left.X * f0_3 + pPos->X;
-    start.Y = left.Y * f0_3 + pPos->Y;
-    start.Z = left.Z * f0_3 + pPos->Z;
-
-    if (!level->FindClosestBlockingCollisionFromSphere(*(CCollision*)col, (CActor*)actor, 3, start, vec, 0.0f)) {
+    start = LeftwardInWorld__6CActorCFv(self);
+    start *= lbl_802A7A24;
+    start += self->Position();
+    if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+            self->m_level, hit, self, 3, start, direction, radius)) {
         return 0;
     }
-
-    start.X = lbl_8031E3A8.X + pPos->X;
-    start.Y = lbl_8031E3A8.Y + pPos->Y;
-    start.Z = lbl_8031E3A8.Z + pPos->Z;
-
-    if (!level->FindClosestBlockingCollisionFromSphere(*(CCollision*)col, (CActor*)actor, 3, start, vec, 0.0f)) {
+    start = lbl_8031E3A8;
+    start += self->Position();
+    if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+            self->m_level, hit, self, 3, start, direction, radius)) {
         return 0;
     }
-
     return 1;
 }
