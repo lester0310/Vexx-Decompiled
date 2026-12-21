@@ -1,77 +1,103 @@
-// Vexx (GJXP51) - Span Area 1: fn_8017416c
-// Address: 0x8017416C - 0x801744CC (size 0x360)
+// Vexx (GJXP51) - 0x8017416C - 0x801744CC (size 0x360)
+//
+// Returns the offset that keeps the player hanging midway between the two
+// actors being gripped.
+// Owns .rodata 0x8027A448-0x8027A44C, so 0.5f must stay a literal.
 
 struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
 };
 
 struct matrix4 {
-    float m[4][4];
+    float m[16];
+
+    vector3 Transform(const vector3& v) const {
+        return vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12], m[1] * v.x + m[5] * v.y + m[9] * v.z + m[13],
+                       m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14]);
+    }
 };
 
-extern "C" {
-void* Refresh__6CActorCFv(void*);
+struct CActor;
+extern "C" CActor* Refresh__6CActorCFv(const CActor*);
 
-static inline void DispatchRefresh(void* actor) {
-    if (*(char*)((char*)actor + 50) != 0) {
-        char* vtbl = *(char**)((char*)actor + 608);
-        void* r = *(void**)((char*)actor + 124);
-        void* refresh_obj = 0;
-        if (r != 0) {
-            refresh_obj = Refresh__6CActorCFv(r);
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad0[50];
+    unsigned char m_flags;   // 50
+    char pad33[72 - 51];
+    vector3 m_position;      // 72
+    char pad54[124 - 84];
+    CActor* m_parent;        // 124
+    char pad80[328 - 128];
+    matrix4 m_transform;     // 328
+    char pad188[608 - 392];
+
+    SLOTS10(1_)
+    SLOTS10(11_)
+    SLOTS10(21_)
+    SLOTS10(31_)
+    SLOTS10(41_)
+    SLOTS10(51_)
+    SLOTS10(61_)
+    SLOTS10(71_)
+    SLOTS10(81_)
+    virtual void slot91();
+    virtual void slot92();
+    virtual void slot93();
+    virtual void slot94();
+    virtual void slot95();
+    virtual void slot96();
+    virtual void UpdateTransform(CActor* parent); // +776
+
+    const vector3& Position() const { return m_position; }
+    CActor* Parent() const { return m_parent != 0 ? Refresh__6CActorCFv(m_parent) : 0; }
+    const matrix4& WorldMatrix() {
+        if (m_flags != 0) {
+            UpdateTransform(Parent());
+            m_flags = 0;
         }
-        short off = *(short*)(vtbl + 776);
-        char* adj = (char*)actor + off;
-        (*(void (**)(void*, void*))(vtbl + 780))(adj, refresh_obj);
-        *(char*)((char*)actor + 50) = 0;
+        return m_transform;
     }
-}
+};
 
-static inline void TransformPoint(vector3* out, const matrix4* mat, const vector3* pt) {
-    float x = pt->x * mat->m[0][0] + pt->y * mat->m[1][0] + pt->z * mat->m[2][0] + mat->m[3][0];
-    float y = pt->x * mat->m[0][1] + pt->y * mat->m[1][1] + pt->z * mat->m[2][1] + mat->m[3][1];
-    float z = pt->x * mat->m[0][2] + pt->y * mat->m[1][2] + pt->z * mat->m[2][2] + mat->m[3][2];
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
+struct CTwoActorGrip {
+    CActor* m_left;        // 0
+    CActor* m_right;       // 4
+    int m_8;
+    vector3 m_leftOffset;  // 12
+    vector3 m_rightOffset; // 24
 
-void fn_8017416C(vector3* out, void* obj) {
-    volatile float pad[4];
-    (void)pad;
+    vector3 Left() const { return m_left->WorldMatrix().Transform(m_leftOffset); }
+    vector3 Right() const { return m_right->WorldMatrix().Transform(m_rightOffset); }
+};
 
-    void* a1 = *(void**)((char*)obj + 14340);
-    DispatchRefresh(a1);
+struct CPlayerObject : CActor {
+    char pad264[14316 - 612];
+    vector3 m_gripOffset;  // 14316
+    char pad37F8[14340 - 14328];
+    CTwoActorGrip m_grip;  // 14340
+};
 
-    const vector3* p1 = (const vector3*)((char*)obj + 14352);
-    const matrix4* m1 = (const matrix4*)((char*)a1 + 328);
-    vector3 v1;
-    TransformPoint(&v1, m1, p1);
-
-    void* a2 = *(void**)((char*)obj + 14344);
-    DispatchRefresh(a2);
-
-    const vector3* p2 = (const vector3*)((char*)obj + 14364);
-    const matrix4* m2 = (const matrix4*)((char*)a2 + 328);
-    vector3 v2;
-    TransformPoint(&v2, m2, p2);
-
-    vector3 mid;
-    mid.x = (v1.x + v2.x) * 0.5f;
-    mid.y = (v1.y + v2.y) * 0.5f;
-    mid.z = (v1.z + v2.z) * 0.5f;
-
-    DispatchRefresh(obj);
-
-    const matrix4* m3 = (const matrix4*)((char*)obj + 328);
-    vector3 v3;
-    TransformPoint(&v3, m3, &mid);
-
-    vector3 diff;
-    diff.x = (mid.x + v3.x) - *(float*)((char*)obj + 72);
-    diff.y = (mid.y + v3.y) - *(float*)((char*)obj + 76);
-    diff.z = (mid.z + v3.z) - *(float*)((char*)obj + 80);
-
-    *out = diff;
-}
+extern "C" vector3 fn_8017416C(CPlayerObject* self) {
+    vector3 middle = (self->m_grip.Left() + self->m_grip.Right()) * 0.5f;
+    vector3 result = middle + self->WorldMatrix().Transform(self->m_gripOffset) - self->Position();
+    return result;
 }
