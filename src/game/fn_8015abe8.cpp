@@ -1,109 +1,107 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015abe8
-// Address: 0x8015ABE8 - 0x8015AE28 (size 0x240)
-// Symbol: fn_8015ABE8
+// Vexx (GJXP51) - 0x8015ABE8 - 0x8015AE28 (size 0x240)
+// CHealthMeter::Initialize() (name suggested by the PS2 build)
+//
+// Owns .rodata 0x80275228-0x80275294, so the float constants must stay literals.
+// Fields are set in declaration order after the shared reset; the scheduler then
+// moves the last use of each constant forward.
 
+struct vector2 {
+    float x, y;
+    void Set(float x_, float y_) { x = x_; y = y_; }
+};
+struct CSlot {
+    float m_scale;
+    vector2 m_offset;
+};
+struct CFontManager;
+struct CFonts { int m_0; CFontManager* m_manager; };
+struct CRenderer { int m_0; CFonts* m_fonts; };
+struct CGame { char pad0[164]; CRenderer* m_renderer; };
+extern CGame* _g_Game;
 extern "C" {
 extern const char lbl_80275224[]; // "3"
-extern const float lbl_80275228;
-extern const float lbl_8027522C;
-extern const float lbl_80275230;
-extern const float lbl_80275234;
-extern const float lbl_80275238;
-extern const float lbl_8027523C;
-extern const float lbl_80275240;
-extern const float lbl_80275244;
-extern const float lbl_80275248;
-extern const float lbl_8027524C;
-extern const float lbl_80275250;
-extern const float lbl_80275254;
-extern const float lbl_80275258;
-extern const float lbl_8027525C;
-extern const float lbl_80275260;
-extern const float lbl_80275264;
-extern const float lbl_80275268;
-extern const float lbl_8027526C;
-extern const float lbl_80275270;
-extern const float lbl_80275274;
-extern const float lbl_80275278;
-extern const float lbl_8027527C;
-extern const float lbl_80275280;
-extern const float lbl_80275284;
-extern const float lbl_80275288;
-extern const float lbl_8027528C;
-extern const float lbl_80275290;
-extern void* _g_Game;
-
-float fn_800B2A1C(void*, const char*);
-
-void fn_8015ABE8(char* self) {
-    *(int*)(self + 20) = 4;
-    *(float*)(self + 732) = lbl_80275230;
-    *(float*)(self + 740) = lbl_80275238;
-    *(float*)(self + 744) = lbl_80275234;
-    *(float*)(self + 748) = lbl_8027523C;
-    *(float*)(self + 756) = lbl_80275240;
-    *(int*)(self + 764) = 1;
-    *(float*)(self + 772) = lbl_80275244;
-    *(float*)(self + 776) = lbl_80275248;
-
-    *(int*)(self + 80) = 0;
-    *(float*)(self + 84) = lbl_80275228;
-    *(float*)(self + 88) = lbl_80275228;
-    *(float*)(self + 92) = lbl_80275228;
-    *(float*)(self + 96) = lbl_80275228;
-    *(int*)(self + 100) = 0;
-    *(float*)(self + 104) = lbl_8027522C;
-    *(float*)(self + 116) = lbl_8027522C;
-    *(int*)(self + 112) = 0;
-    *(float*)(self + 108) = lbl_80275228;
-
-    *(float*)(self + 736) = lbl_80275234;
-    *(float*)(self + 752) = lbl_8027522C;
-    *(float*)(self + 760) = lbl_80275228;
-    *(float*)(self + 768) = lbl_80275228;
-    *(int*)(self + 708) = 0;
-    *(int*)(self + 720) = 0;
-
-    *(int*)(self + 132) = 0;
-    *(float*)(self + 148) = lbl_80275228;
-    *(float*)(self + 220) = lbl_8027524C;
-    *(float*)(self + 224) = lbl_80275250;
-    *(float*)(self + 208) = lbl_80275254;
-    *(float*)(self + 212) = lbl_80275258;
-    *(float*)(self + 196) = lbl_8027525C;
-    *(float*)(self + 200) = lbl_80275260;
-    *(float*)(self + 184) = lbl_80275264;
-    *(float*)(self + 188) = lbl_80275268;
-    *(float*)(self + 172) = lbl_8027526C;
-    *(float*)(self + 176) = lbl_80275270;
-    *(float*)(self + 160) = lbl_80275274;
-    *(float*)(self + 164) = lbl_80275278;
-
-    *(float*)(self + 724) = lbl_80275228;
-    *(float*)(self + 124) = lbl_80275228;
-    *(int*)(self + 128) = 0;
-    *(float*)(self + 136) = lbl_80275228;
-    *(float*)(self + 140) = lbl_80275228;
-    *(float*)(self + 144) = lbl_80275228;
-
-    *(float*)(self + 216) = lbl_8027527C;
-    *(float*)(self + 204) = lbl_80275280;
-    *(float*)(self + 192) = lbl_80275284;
-    *(float*)(self + 180) = lbl_80275288;
-    *(float*)(self + 168) = lbl_8027528C;
-    *(float*)(self + 156) = lbl_8027522C;
-
-    char* vtbl = *(char**)(self + 76);
-    short adj1 = *(short*)(vtbl + 40);
-    void (*setPos)(void*, float, float) = *(void (**)(void*, float, float))(vtbl + 44);
-    setPos(self + adj1, *(float*)(self + 740), *(float*)(self + 744));
-
-    char* game = *(char**)_g_Game;
-    char* fontMgr = *(char**)(*(char**)(*(char**)(game + 164) + 4) + 4);
-    *(float*)(self + 120) = fn_800B2A1C(fontMgr, lbl_80275224);
-
-    short adj2 = *(short*)(vtbl + 48);
-    void (*setSize)(void*, float, float) = *(void (**)(void*, float, float))(vtbl + 52);
-    setSize(self + adj2, lbl_80275290, lbl_80275290);
+float fn_800B2A1C(CFontManager*, const char*);
 }
+struct CMeterBase {
+    char pad0[20];
+    int m_type;       // 20
+    char pad18[76 - 24];
+
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void SetPosition(float x, float y); // +40
+    virtual void SetScale(float x, float y);    // +48
+};
+struct CHealthMeter : CMeterBase {
+    int m_80;
+    float m_84, m_88, m_92, m_96;
+    int m_100;
+    float m_104, m_108;
+    int m_112;
+    float m_116;
+    float m_120, m_124;
+    int m_128, m_132;
+    float m_136, m_140, m_144, m_148, m_152;
+    CSlot m_slots[6];   // 156
+    char padE4[708 - 228];
+    int m_708;
+    int m_712, m_716;
+    int m_720;
+    float m_724, m_728, m_732, m_736;
+    vector2 m_position; // 740
+    float m_748, m_752, m_756, m_760;
+    int m_764;
+    float m_768, m_772, m_776;
+
+};
+extern "C" void fn_8015ABE8(CHealthMeter* self) {
+    self->m_80 = 0;
+    self->m_84 = 0.0f;
+    self->m_88 = 0.0f;
+    self->m_92 = 0.0f;
+    self->m_96 = 0.0f;
+    self->m_100 = 0;
+    self->m_104 = 1.0f;
+    self->m_116 = 1.0f;
+    self->m_112 = 0;
+    self->m_108 = 0.0f;
+    self->m_type = 4;
+    self->m_732 = -0.142f;
+    self->m_736 = 0.842f;
+    self->m_position.Set(0.142f, 0.842f);
+    self->m_748 = 0.2f;
+    self->m_752 = 1.0f;
+    self->m_756 = 3.0f;
+    self->m_760 = 0.0f;
+    self->m_764 = 1;
+    self->m_768 = 0.0f;
+    self->m_772 = 0.01501f;
+    self->m_776 = -0.062410004f;
+    self->m_708 = 0;
+    self->m_720 = 0;
+    self->m_724 = 0.0f;
+    self->m_124 = 0.0f;
+    self->m_128 = 0;
+    self->m_136 = 0.0f;
+    self->m_140 = 0.0f;
+    self->m_144 = 0.0f;
+    self->m_132 = 0;
+    self->m_148 = 0.0f;
+    self->m_slots[5].m_offset.Set(-0.037920002f, -0.04424f);
+    self->m_slots[4].m_offset.Set(-0.04977f, -0.01185f);
+    self->m_slots[3].m_offset.Set(-0.04345f, 0.02765f);
+    self->m_slots[2].m_offset.Set(-0.018170001f, 0.05767f);
+    self->m_slots[1].m_offset.Set(0.0158f, 0.056090005f);
+    self->m_slots[0].m_offset.Set(0.04187f, 0.02291f);
+    self->m_slots[5].m_scale = 0.55f;
+    self->m_slots[4].m_scale = 0.61f;
+    self->m_slots[3].m_scale = 0.71f;
+    self->m_slots[2].m_scale = 0.8f;
+    self->m_slots[1].m_scale = 0.92f;
+    self->m_slots[0].m_scale = 1.0f;
+    self->SetPosition(self->m_position.x, self->m_position.y);
+    self->m_120 = fn_800B2A1C(_g_Game->m_renderer->m_fonts->m_manager, lbl_80275224);
+    self->SetScale(0.79f, 0.79f);
 }

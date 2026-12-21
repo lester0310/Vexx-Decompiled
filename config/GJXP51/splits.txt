@@ -591,6 +591,7 @@ game/fn_8015ab70.cpp:
 
 game/fn_8015abe8.cpp:
 	.text       start:0x8015ABE8 end:0x8015AE28
+	.rodata     start:0x80275228 end:0x80275294
 
 game/fn_8015ae28.cpp:
 	.text       start:0x8015AE28 end:0x8015AF68

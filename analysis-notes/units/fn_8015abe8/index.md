@@ -1,10 +1,10 @@
 ---
 unit: game/fn_8015abe8
 symbol: fn_8015ABE8
-status: open
-score: size 588/576
-updated: 2026-12-18
-levers: []
+status: matched
+score: 144/144
+updated: 2026-12-21
+levers: [pool-order-gives-source-order, float-literals-own-rodata]
 ---
 
 # fn_8015abe8
@@ -36,7 +36,13 @@ then a virtual `SetPosition(x@740, y@744)`, a font text-width call, and a virtua
   `const vec2&` reloads one of the two arguments. Untested: grouping the member stores
   into inline methods (see `fn_801a18cc`).
 
-## Blockers
+- 2026-12-21: **matched 144/144.** The constant pool order gave the source order: the shared
+  reset (80..108) comes first, then the fields in declaration order (732, 736, 740, ...).
+  sched1 moves the store that is the last use of a constant ahead of the others, so the
+  emitted order looked unrelated to the fields. A real class with virtuals replaced the
+  offset casts. Owns `.rodata` `0x80275228..0x80275294`.
+
+## Blockers (resolved 2026-12-21; the aliasing theory below was wrong)
 
 - Retail behaves as if the stores reach sched1/CSE through bases that alias analysis cannot
   relate (no CSE of the stored 740/744 values, stores never reordered), but the final code is
