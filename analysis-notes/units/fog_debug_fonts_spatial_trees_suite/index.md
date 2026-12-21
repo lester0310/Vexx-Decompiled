@@ -2,9 +2,9 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 136/350
-updated: 2026-12-19
-levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address]
+score: 200/350
+updated: 2026-12-21
+levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
 
 # fog_debug_fonts_spatial_trees_suite
@@ -261,6 +261,71 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   §2.8/2.9 machinery). __ct__11CEmitSimpleFv (18/21) volatile-stores attempt
   regressed to 15/21 (disturbed the flags-load schedule) and was reverted;
   Clear__14CSpawnParticleFf (27/31) li/lfs order left as-is.
+- 2026-12-20 (batch 11): 17 funcs -> 153/350 (verify_unit.py --all: 153 OK /
+  197 FAIL; asmcheck 0). **Matched:** fn_80124350 (13/13, vtable thunk +0x260),
+  fn_801245C4 (36/36, CFonts dtor loop; `*(void** volatile*)` prevents CSE from
+  reusing the loop-condition end pointer), Apply__4CFogCFv (35/35, ascending
+  non-volatile fm[8..10] bit-unpack + virtual color call), fn_80126510 (14/14,
+  volatile store at p[3] prevents tail-duplication of stfs/blr), fn_80126780
+  (36/36), fn_801268A8 (33/33), fn_80129A44 (31/31, variadic `__asm__` alias
+  for FirstActorByName emits retail `crclr 4*cr1+eq`), fn_8012A628 (34/34,
+  hoisted `float sentinel = lbl_8026F690` keeps f13 across both comparisons),
+  fn_8012B010 (16/16), fn_8012E4C8 (35/35, `unsigned char* p = data + off`
+  after `data[off]` flips add operand order to `add r9,r9,r10`),
+  Add__20CNamedItemSearchTreeFPCcRb (33/33, `*existed = (slot != 0); if (slot
+  == 0)` reuses cr0), fn_80130224 (16/16, **new lever:** interleaving int/float
+  params in `fn_8012F884(void*, int, float, float, float, int, float, float,
+  int)` preserves PPC ABI while matching retail's float/int load schedule; also
+  improved fn_8013011C to 17/19), fn_8013624C (15/15), x_log10__Ff (11/11),
+  x_cos__Ff (11/11), x_tan__Ff (13/13), x_acos__Ff (11/11). **Near-misses:**
+  fn_80127294 (7/13), fn_80127348 (128/132), fn_8012D2A4 (35/37), fn_8012D8E8
+  (34/37), fn_8013011C (17/19), x_MemoryKill__Fv (32/36, single r28/r29 swap).
+- 2026-12-20 (batch 12): 8 funcs -> 161/350 (verify_unit.py --all: 161 OK /
+  189 FAIL; asmcheck 0). **Matched:** CActorInstanceValues::SetValue (38/38,
+  safe-name wrapper `safe_actor_instance_values_set_value` + sym_fixups),
+  fn_80126F20 (40/40, CActorTree dtor), fn_80129B0C (38/38, GetProperty +
+  virtual fallback + string::reserve), fn_8012BC80 (42/42, variadic
+  `safe_list_effect_item_begin` + sym_fixups for list::begin + 68B chunk loop),
+  fn_8012D84C (39/39, aligned SMEM write),
+  RemoveLargest__Q220CNamedItemSearchTree5CNodeFv (41/41), fn_8012F42C (41/41,
+  RemoveSmallest mirror), fn_801363D8 (38/38, double floor). **Near-misses:**
+  __pp__Q210CActorTree18CConstDeepIteratorFv (37/38, `cmpwi r9,0` vs `mr. r9,r9`),
+  fn_801308C0 (148/152), fn_801277A4 (156/164, `safe_delete_material` added to
+  sym_fixups), fn_80130620 (132/148), fn_80124208 (22/39, frame 24 vs 32),
+  fn_8013156C (29/41, f11/f12 swap), FindIndex__10CHotPointsCFPCc (140/168).
+- 2026-12-20 (batches 13–16): +23 functions → **184/350 OK**.
+  - Batch 13 (+7 → 168): `fn_8012A480` (43/43), `fn_8012A52C` (43/43),
+    `fn_8012C220` (42/42), `fn_8012CE94` (42/42), `fn_80131448` (43/43),
+    `fn_8012CA90` (45/45), `fn_8012D6A0` (45/45).
+  - Batch 14 (+5 → 173): `__dt__8CPosTypeFv` (48/48),
+    `AddActorNames__10CActorTreeFP6CActor` (47/47),
+    `AddByParsing__10CHotPointsFR15CTextFileParser` (48/48),
+    `FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv` (48/48),
+    `x_ModAngle__Ff` (46/46 — **new lever:** `char pad[5]` BLKmode 8-byte frame
+    padding).
+  - Batch 15 (+5 → 178): `fn_8012BDEC` (61/61),
+    `CDefraggingMemoryManager::FindBestFit` (57/57, `safe_find_best_fit`),
+    `fn_8012CC34` (61/61), `fn_8012D754` (57/57), `fn_801385F0` (61/61).
+  - Batch 16 (+6 → 184): `x_SmallBlockKill` (65/65), `fn_8012DC1C` (67/67),
+    `fn_8012DD28` (67/67), `fn_8012DE34` (62/62, resolved earlier blocker via
+    offset-plus-base address lever), `fn_8012DF2C` (67/67), `fn_8012E038` (62/62).
+- 2026-12-21 (batches 17–19): +16 functions → **200/350 OK** (0 asm instructions).
+  - Batch 17 (+4 → 188, `CDefraggingMemoryManager` twins): `fn_8012C9C0` (48/48),
+    `fn_8012D5D0` (48/48), `fn_8012C0B4` (91/91), `fn_8012CD28` (91/91).
+    **New levers:** inline C++ ctor on `DefragBlockInfo` + `operator new` calling
+    `__nw__FUi` reproduces 24-byte temp-struct copy & zero-overhead `new`;
+    sret `DefragIter` return reproduces hoisted sret address allocation.
+  - Batch 18 (+4 → 192): `fn_8012D4FC` (53/53), `fn_8012D3F8` (65/65,
+    pass-by-value `DefragIter` + `volatile` reload after retry loop),
+    `fn_80123B10` (64/64, **new lever:** `extern const float lbl_8026xxxx`
+    matches retail float-constant register/scheduling priority),
+    `fn_80127E18` (69/69, inline `XStrMember::~XStrMember` dtor).
+  - Batch 19 (+8 → 200): `fn_80124484` (62/62), `x_atan__Ff` (44/44),
+    `fn_80129BD0` (48/48), `fn_8012AEDC` (61/61, BLKmode frame padding),
+    `fn_801286BC` (76/76), `fn_801285B8` (65/65), `x_bitmap::SetupBitmap`
+    (59/59, `safe_x_bitmap_setup_bitmap`), `fn_80124384` (64/64,
+    `safe_cfont_ctor` + `int str[2]` 8-byte slot alignment).
+  - `verify_unit.py --all` = **200 OK / 150 FAIL**; `asmcheck.py` = **0 asm instructions**.
 
 ## Blockers
 

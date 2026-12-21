@@ -43,7 +43,6 @@ public:
 
 class CPerformance {
 public:
-    void CreateByParsing();
 };
 
 class CPortal {
@@ -60,7 +59,6 @@ public:
 
 class x_bitmap {
 public:
-    void SetupBitmap();
 };
 
 // Cross-unit helper stubs called by the wrappers below. They are defined (as
@@ -110,10 +108,77 @@ public:
 };
 
 extern "C" {
-// 0x801236B8 (1024 bytes): fn_801236B8 — (int, int) signature for the wrapper
-// call sites below; body still a stub (Tier E).
-void fn_801236B8(int, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8012E68C(void*, void*, void*);
+extern void fn_8012E6E4(void*, unsigned int);
+extern char lbl_8030A468[], lbl_8030A490[], lbl_8030A4B8[], lbl_8030A4E0[];
+extern char lbl_8030A508[], lbl_8030A530[], lbl_8030A558[], lbl_8030A580[];
+extern char lbl_8030A5A8[], lbl_8030A5D0[], lbl_8030A5F8[], lbl_8030A620[];
+extern char lbl_8030A648[], lbl_8030A670[], lbl_8030A698[], lbl_8030A6C0[];
+extern char lbl_8030A6E8[], lbl_8030A710[], lbl_8030A738[], lbl_8030A760[];
+extern char lbl_8030A788[], lbl_8030A7B0[], lbl_8030A7D8[], lbl_8030A800[];
+extern char lbl_8026E48C[], lbl_8026E498[], lbl_8026E4A4[], lbl_8026E4B8[];
+extern char lbl_8026E4C8[], lbl_8026E4E0[], lbl_8026E4F0[], lbl_8026E4FC[];
+extern char lbl_8026E510[], lbl_8026E518[], lbl_8026E530[], lbl_8026E544[];
+extern char lbl_8026E554[], lbl_8026E568[], lbl_8026E578[], lbl_8026E590[];
+extern char lbl_8026E5A4[], lbl_8026E5B4[], lbl_8026E5C0[], lbl_8026E5D4[];
+extern char lbl_8026E5E4[], lbl_8026E5F4[], lbl_8026E604[], lbl_8026E614[];
+
+// 0x801236B8 (1024 bytes): fn_801236B8 — static init/dtor for 24 debug menu nodes.
+void fn_801236B8(int init, int prio) {
+    if ((unsigned int)prio != 0xFFFFu) {
+        return;
+    }
+    if (init != 0) {
+        fn_8012E68C(lbl_8030A468, lbl_8026E48C, 0);
+        fn_8012E68C(lbl_8030A490, lbl_8026E498, lbl_8030A468);
+        fn_8012E68C(lbl_8030A4B8, lbl_8026E4A4, lbl_8030A490);
+        fn_8012E68C(lbl_8030A4E0, lbl_8026E4B8, lbl_8030A490);
+        fn_8012E68C(lbl_8030A508, lbl_8026E4C8, lbl_8030A490);
+        fn_8012E68C(lbl_8030A530, lbl_8026E4E0, lbl_8030A490);
+        fn_8012E68C(lbl_8030A558, lbl_8026E4F0, lbl_8030A490);
+        fn_8012E68C(lbl_8030A580, lbl_8026E4FC, lbl_8030A490);
+        fn_8012E68C(lbl_8030A5A8, lbl_8026E510, lbl_8030A468);
+        fn_8012E68C(lbl_8030A5D0, lbl_8026E518, lbl_8030A490);
+        fn_8012E68C(lbl_8030A5F8, lbl_8026E530, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A620, lbl_8026E544, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A648, lbl_8026E554, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A670, lbl_8026E568, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A698, lbl_8026E578, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A6C0, lbl_8026E590, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A6E8, lbl_8026E5A4, lbl_8030A5A8);
+        fn_8012E68C(lbl_8030A710, lbl_8026E5B4, lbl_8030A468);
+        fn_8012E68C(lbl_8030A738, lbl_8026E5C0, lbl_8030A710);
+        fn_8012E68C(lbl_8030A760, lbl_8026E5D4, lbl_8030A710);
+        fn_8012E68C(lbl_8030A788, lbl_8026E5E4, lbl_8030A710);
+        fn_8012E68C(lbl_8030A7B0, lbl_8026E5F4, lbl_8030A710);
+        fn_8012E68C(lbl_8030A7D8, lbl_8026E604, lbl_8030A710);
+        fn_8012E68C(lbl_8030A800, lbl_8026E614, lbl_8030A710);
+    } else {
+        fn_8012E6E4(lbl_8030A800, 2);
+        fn_8012E6E4(lbl_8030A7D8, 2);
+        fn_8012E6E4(lbl_8030A7B0, 2);
+        fn_8012E6E4(lbl_8030A788, 2);
+        fn_8012E6E4(lbl_8030A760, 2);
+        fn_8012E6E4(lbl_8030A738, 2);
+        fn_8012E6E4(lbl_8030A710, 2);
+        fn_8012E6E4(lbl_8030A6E8, 2);
+        fn_8012E6E4(lbl_8030A6C0, 2);
+        fn_8012E6E4(lbl_8030A698, 2);
+        fn_8012E6E4(lbl_8030A670, 2);
+        fn_8012E6E4(lbl_8030A648, 2);
+        fn_8012E6E4(lbl_8030A620, 2);
+        fn_8012E6E4(lbl_8030A5F8, 2);
+        fn_8012E6E4(lbl_8030A5D0, 2);
+        fn_8012E6E4(lbl_8030A5A8, 2);
+        fn_8012E6E4(lbl_8030A580, 2);
+        fn_8012E6E4(lbl_8030A558, 2);
+        fn_8012E6E4(lbl_8030A530, 2);
+        fn_8012E6E4(lbl_8030A508, 2);
+        fn_8012E6E4(lbl_8030A4E0, 2);
+        fn_8012E6E4(lbl_8030A4B8, 2);
+        fn_8012E6E4(lbl_8030A490, 2);
+        fn_8012E6E4(lbl_8030A468, 2);
+    }
 }
 }
 
@@ -133,17 +198,256 @@ void fn_80123AE4() {
 }
 
 extern "C" {
-// 0x80123B10 (256 bytes): fn_80123B10
-void fn_80123B10() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80231544(void*);
+extern const float lbl_8026E67C;
+extern const float lbl_8026E680;
+extern const float lbl_8026E684;
+extern const float lbl_8026E688;
+extern const float lbl_8026E68C;
+extern const float lbl_8026E690;
+extern const float lbl_8026E694;
+extern const float lbl_8026E698;
+
+// 0x80123B10 (256 bytes): fn_80123B10 — initialize default fields and call
+// fn_80231544 on subobject at self+0x44.
+void* fn_80123B10(void* self) {
+    char pad[5];
+    void* ppad = pad;
+    (void)ppad;
+    float one = lbl_8026E67C;
+    float k1000 = lbl_8026E680;
+    int* ip = (int*)self;
+    float* fp = (float*)self;
+    fp[15] = k1000;
+    ip[0] = 1;
+    ip[1] = 1;
+    ip[2] = 1;
+    ip[3] = 1;
+    ip[4] = 1;
+    ip[5] = 1;
+    ip[6] = 1;
+    ip[7] = 1;
+    ip[8] = 1;
+    ip[9] = 0;
+    ip[10] = 0;
+    ip[11] = 0;
+    ip[12] = 0;
+    ip[13] = 0;
+    fp[14] = one;
+    fp[16] = one;
+    float* sub = fp + 17;
+    sub[0] = one;
+    sub[1] = one;
+    sub[2] = one;
+    fn_80231544(sub);
+    ip[20] = 0;
+    fp[21] = lbl_8026E684;
+    fp[22] = lbl_8026E688;
+    fp[23] = lbl_8026E68C;
+    fp[24] = lbl_8026E690;
+    fp[25] = lbl_8026E694;
+    fp[26] = lbl_8026E690;
+    fp[27] = lbl_8026E694;
+    fp[28] = lbl_8026E698;
+    fp[29] = one;
+    return self;
 }
 }
 
 extern "C" {
-// 0x80123C10 (884 bytes): fn_80123C10 — (int, int) signature for the wrapper
-// call sites below; body still a stub (Tier E).
-void fn_80123C10(int, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_8026E6E4;
+extern const float lbl_8026E6E8;
+extern const float lbl_8026E6EC;
+extern const float lbl_8026E6F0;
+extern const float lbl_8026E6F4;
+extern const float lbl_8026E6F8;
+extern const float lbl_8026E6FC;
+extern const float lbl_8026E700;
+extern char lbl_8030A828[];
+extern char lbl_8030A850[];
+extern char lbl_8030A884[];
+extern char lbl_8030A8A0[];
+extern char lbl_8030A8B0[];
+extern char lbl_8030A8BC[];
+extern char lbl_8030A908[];
+extern char lbl_8030A930[];
+extern char lbl_8030A938[];
+extern char lbl_8030A96C[];
+extern char lbl_8030A974[];
+extern int lbl_8030A980;
+extern char lbl_8030A984[];
+extern char lbl_8030A998[];
+extern char lbl_8030A9B4[];
+extern char lbl_8030A9D4[];
+extern char lbl_8030A9E8[];
+extern int lbl_8030AA00;
+extern char lbl_8030AA04[];
+extern char lbl_8030AA38[];
+extern char lbl_8030AAB0[];
+extern void fn_80123F84(void*);
+extern void fn_80123FA0(void*);
+extern int fn_80123FC0(void*);
+
+// 0x80123C10 (884 bytes): fn_80123C10 — static initializer for global config/debug objects.
+void fn_80123C10(int init_p, int prio) {
+    char pad[16];
+    void* ppad = pad;
+    (void)ppad;
+    if (prio != 0xFFFF || init_p == 0) {
+        return;
+    }
+    *(int*)(lbl_8030A828 + 0x00) = 0;
+    *(int*)(lbl_8030A828 + 0x04) = 0;
+    *(int*)(lbl_8030A828 + 0x08) = 1;
+    *(int*)(lbl_8030A828 + 0x0c) = 1;
+    *(int*)(lbl_8030A828 + 0x10) = 1;
+    *(int*)(lbl_8030A828 + 0x14) = 0;
+    *(int*)(lbl_8030A828 + 0x18) = 0;
+    *(int*)(lbl_8030A828 + 0x1c) = 0;
+    *(int*)(lbl_8030A828 + 0x20) = 0;
+    *(float*)(lbl_8030A828 + 0x24) = lbl_8026E6E4;
+
+    *(int*)(lbl_8030A850 + 0x00) = 0;
+    *(int*)(lbl_8030A850 + 0x04) = 0;
+    *(int*)(lbl_8030A850 + 0x08) = 1;
+    *(int*)(lbl_8030A850 + 0x0c) = 1;
+    *(int*)(lbl_8030A850 + 0x18) = 0;
+    *(int*)(lbl_8030A850 + 0x1c) = 0;
+    *(int*)(lbl_8030A850 + 0x20) = 0;
+    *(int*)(lbl_8030A850 + 0x10) = 1;
+    *(int*)(lbl_8030A850 + 0x24) = 0;
+    *(int*)(lbl_8030A850 + 0x28) = 0;
+    *(int*)(lbl_8030A850 + 0x14) = 0;
+    *(float*)(lbl_8030A850 + 0x2c) = lbl_8026E6E8;
+    *(float*)(lbl_8030A850 + 0x30) = lbl_8026E6E4;
+
+    *(int*)(lbl_8030A884 + 0x00) = 0;
+    *(int*)(lbl_8030A884 + 0x04) = 0;
+    *(int*)(lbl_8030A884 + 0x08) = 0;
+    *(int*)(lbl_8030A884 + 0x0c) = 0;
+    *(int*)(lbl_8030A884 + 0x10) = 0;
+    *(int*)(lbl_8030A884 + 0x14) = 10;
+    *(float*)(lbl_8030A884 + 0x18) = lbl_8026E6EC;
+
+    *(float*)(lbl_8030A8A0 + 0x00) = lbl_8026E6F0;
+    *(float*)(lbl_8030A8A0 + 0x04) = lbl_8026E6F0;
+    *(float*)(lbl_8030A8A0 + 0x08) = lbl_8026E6F0;
+
+    *(int*)(lbl_8030A8B0 + 0x00) = 0;
+    *(float*)(lbl_8030A8B0 + 0x04) = lbl_8026E6F0;
+    *(int*)(lbl_8030A8B0 + 0x08) = 0;
+
+    *(int*)(lbl_8030A8BC + 0x00) = 1;
+    *(int*)(lbl_8030A8BC + 0x04) = 1;
+    *(int*)(lbl_8030A8BC + 0x08) = 1;
+    *(int*)(lbl_8030A8BC + 0x0c) = 1;
+    *(int*)(lbl_8030A8BC + 0x10) = 1;
+    *(int*)(lbl_8030A8BC + 0x14) = 1;
+    *(int*)(lbl_8030A8BC + 0x18) = 0;
+    *(int*)(lbl_8030A8BC + 0x1c) = 0;
+    *(int*)(lbl_8030A8BC + 0x20) = 1;
+    *(int*)(lbl_8030A8BC + 0x24) = 1;
+    *(int*)(lbl_8030A8BC + 0x28) = 1;
+    *(int*)(lbl_8030A8BC + 0x2c) = 0;
+    *(float*)(lbl_8030A8BC + 0x30) = lbl_8026E6F0;
+    *(float*)(lbl_8030A8BC + 0x34) = lbl_8026E6F4;
+    *(int*)(lbl_8030A8BC + 0x38) = 0;
+    *(float*)(lbl_8030A8BC + 0x3c) = lbl_8026E6F8;
+    *(int*)(lbl_8030A8BC + 0x40) = 1;
+    *(int*)(lbl_8030A8BC + 0x44) = 0;
+    *(int*)(lbl_8030A8BC + 0x48) = 0;
+
+    *(int*)(lbl_8030A908 + 0x00) = 0;
+    *(int*)(lbl_8030A908 + 0x14) = 0;
+    *(int*)(lbl_8030A908 + 0x18) = 0;
+    *(int*)(lbl_8030A908 + 0x04) = 0;
+    *(int*)(lbl_8030A908 + 0x08) = 0;
+    *(int*)(lbl_8030A908 + 0x0c) = 0;
+    *(float*)(lbl_8030A908 + 0x1c) = lbl_8026E6E8;
+    *(int*)(lbl_8030A908 + 0x10) = 1;
+    *(int*)(lbl_8030A908 + 0x24) = 0;
+    *(int*)(lbl_8030A908 + 0x20) = 0;
+
+    *(int*)(lbl_8030A930 + 0x00) = 0;
+    *(int*)(lbl_8030A930 + 0x04) = 0;
+
+    *(int*)(lbl_8030A938 + 0x00) = 0;
+    *(int*)(lbl_8030A938 + 0x04) = 0;
+    *(int*)(lbl_8030A938 + 0x08) = 0;
+    *(int*)(lbl_8030A938 + 0x0c) = 0;
+    *(int*)(lbl_8030A938 + 0x10) = 0;
+    *(int*)(lbl_8030A938 + 0x14) = 0;
+    *(int*)(lbl_8030A938 + 0x18) = 0;
+    *(int*)(lbl_8030A938 + 0x1c) = 0;
+    *(int*)(lbl_8030A938 + 0x20) = 0;
+    *(float*)(lbl_8030A938 + 0x24) = lbl_8026E6FC;
+    *(float*)(lbl_8030A938 + 0x28) = lbl_8026E6FC;
+    *(int*)(lbl_8030A938 + 0x2c) = 0;
+    *(int*)(lbl_8030A938 + 0x30) = 0;
+
+    *(int*)(lbl_8030A96C + 0x00) = 0;
+    *(int*)(lbl_8030A96C + 0x04) = 0;
+
+    *(int*)(lbl_8030A974 + 0x00) = 0;
+    *(int*)(lbl_8030A974 + 0x04) = 1;
+    *(float*)(lbl_8030A974 + 0x08) = lbl_8026E700;
+
+    lbl_8030A980 = 0;
+
+    *(int*)(lbl_8030A984 + 0x00) = 0;
+    *(int*)(lbl_8030A984 + 0x04) = 4;
+    *(int*)(lbl_8030A984 + 0x08) = 32;
+    *(int*)(lbl_8030A984 + 0x0c) = 1;
+    *(int*)(lbl_8030A984 + 0x10) = 0;
+
+    *(int*)(lbl_8030A998 + 0x00) = 0;
+    *(int*)(lbl_8030A998 + 0x04) = 0;
+    *(float*)(lbl_8030A998 + 0x08) = lbl_8026E6EC;
+    *(int*)(lbl_8030A998 + 0x0c) = 0;
+    *(int*)(lbl_8030A998 + 0x10) = 0;
+    *(int*)(lbl_8030A998 + 0x14) = 0;
+    *(int*)(lbl_8030A998 + 0x18) = 0;
+
+    *(int*)(lbl_8030A9B4 + 0x00) = 0;
+    *(int*)(lbl_8030A9B4 + 0x04) = 0;
+    *(int*)(lbl_8030A9B4 + 0x08) = 0;
+    {
+        char* col = lbl_8030A9B4 + 0x0c;
+        col[2] = (char)-0x56;
+        col[3] = (char)-1;
+        col[0] = (char)-0x6a;
+        col[1] = (char)-0x24;
+    }
+    *(int*)(lbl_8030A9B4 + 0x10) = 0;
+    *(int*)(lbl_8030A9B4 + 0x14) = 0;
+    *(int*)(lbl_8030A9B4 + 0x18) = 0;
+    *(int*)(lbl_8030A9B4 + 0x1c) = 0;
+
+    fn_80123F84(lbl_8030A9D4);
+    fn_80123FA0(lbl_8030A9E8);
+
+    lbl_8030AA00 = 0;
+
+    *(int*)(lbl_8030AA04 + 0x00) = 0;
+    *(int*)(lbl_8030AA04 + 0x04) = 0;
+    *(int*)(lbl_8030AA04 + 0x08) = 0;
+    *(int*)(lbl_8030AA04 + 0x0c) = 0;
+    *(int*)(lbl_8030AA04 + 0x10) = -1;
+    *(int*)(lbl_8030AA04 + 0x14) = -1;
+    *(int*)(lbl_8030AA04 + 0x18) = 0;
+    *(float*)(lbl_8030AA04 + 0x1c) = lbl_8026E6F0;
+    *(float*)(lbl_8030AA04 + 0x20) = lbl_8026E6E8;
+    *(float*)(lbl_8030AA04 + 0x24) = lbl_8026E6E8;
+    *(int*)(lbl_8030AA04 + 0x28) = -1;
+    *(int*)(lbl_8030AA04 + 0x2c) = -1;
+    *(int*)(lbl_8030AA04 + 0x30) = 1;
+
+    fn_80123B10(lbl_8030AA38);
+
+    *(int*)(lbl_8030AAB0 + 0x00) = 0;
+    *(int*)(lbl_8030AAB0 + 0x04) = 1;
+    *(int*)(lbl_8030AAB0 + 0x08) = 0;
+    fn_80123FC0(lbl_8030AAB0);
 }
 }
 
@@ -241,44 +545,205 @@ void fn_801240C0() {
 }
 
 extern "C" {
-// 0x801240EC (284 bytes): fn_801240EC
-void fn_801240EC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_800F054C(void*);
+extern void* lbl_802A64E0;
+extern const float lbl_8026E8A8;
+extern const float lbl_8026E8AC;
+extern const float lbl_8026E8B0;
+extern const float lbl_8026E8B4;
+
+// 0x801240EC (284 bytes): fn_801240EC — advance timer at +0x2e0/+0x2e4,
+// accumulate heights of matching entries in lbl_802A64E0 vector into +0x2a0/+0x2a4,
+// and call fn_800F054C(self).
+void fn_801240EC(void* self, float dt) {
+    char* s = (char*)self;
+    if (*(float*)(s + 0x2e0) < lbl_8026E8A8) {
+        float next = *(float*)(s + 0x2e0) + (dt + dt);
+        float v = (next <= lbl_8026E8A8) ? next : lbl_8026E8A8;
+        *(float*)(s + 0x2e0) = v;
+        *(float*)(s + 0x2e4) = v;
+    }
+    char* mgr = (char*)lbl_802A64E0;
+    if (mgr != 0) {
+        char** begin = *(char***)(mgr + 4);
+        unsigned int count = (unsigned int)(*(char***)(mgr + 8) - begin);
+        float before = lbl_8026E8B0;
+        float total = before;
+        int found = 0;
+        for (unsigned int i = 0; i < count; i++) {
+            char* elem = begin[i];
+            if (*(int*)(elem + 0x58) == *(int*)(s + 0x58)) {
+                float h = *(float*)(elem + 0x98) * lbl_8026E8AC;
+                total += h;
+                found = (found || elem == s);
+                if (!found) {
+                    before += h;
+                }
+            }
+        }
+        float* pos = (float*)(s + 0x2a0);
+        pos[0] = (lbl_8026E8B4 - total) + before;
+        pos[1] = lbl_8026E8B0;
+    }
+    fn_800F054C(self);
 }
 }
 
 extern "C" {
-// 0x80124208 (156 bytes): fn_80124208
-void fn_80124208() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_800EF9AC(void*, int, void*);
+extern void fn_800D3F98(void*, float);
+extern int lbl_802B11A0[];
+extern float lbl_8026E8E0;
+extern float lbl_8026E8E4;
+extern float lbl_8026E8E8;
+extern float lbl_8026E8EC;
+extern float lbl_8026E8F0;
+
+// 0x80124208 (156 bytes): fn_80124208 — ctor calling base fn_800EF9AC +
+// fn_800D3F98, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
+void* fn_80124208(void* self, void* a2, float f) {
+    char pad[5];
+    void* p = pad;
+    (void)p;
+    fn_800EF9AC(self, 0x400000, a2);
+    *(void**)((char*)self + 608) = lbl_802B11A0;
+    fn_800D3F98(self, f);
+    float f11 = lbl_8026E8E0;
+    float f10 = lbl_8026E8F0;
+    float f0 = lbl_8026E8E4;
+    float f13 = lbl_8026E8E8;
+    float f12 = lbl_8026E8EC;
+    *(float*)((char*)self + 664) = f11;
+    *(float*)((char*)self + 668) = f0;
+    *(float*)((char*)self + 672) = f13;
+    *(float*)((char*)self + 676) = f12;
+    *(float*)((char*)self + 740) = f10;
+    *(float*)((char*)self + 736) = f10;
+    return self;
 }
 }
 
 extern "C" {
-// 0x801242A4 (172 bytes): fn_801242A4
-void fn_801242A4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* lbl_802A64E0;
+extern void* fn_80247A4C(void*, void*, void*);
+extern void fn_80245294(void*, void*);
+extern void fn_802451C4(void*, int);
+extern void fn_800F31B4(void*, int);
+
+// 0x801242A4 (172 bytes): fn_801242A4 — dtor: restore vtable lbl_802B11A0,
+// remove self from lbl_802A64E0 vector (deleting vector if empty), chain base
+// dtor fn_800F31B4.
+void fn_801242A4(void* self, int flags) {
+    char* vec = (char*)lbl_802A64E0;
+    *(void**)((char*)self + 608) = lbl_802B11A0;
+    if (vec != 0) {
+        void* selfCopy = self;
+        void* it = fn_80247A4C(*(void**)(vec + 4), *(void**)(vec + 8), &selfCopy);
+        if (it != *(void**)((char*)lbl_802A64E0 + 8)) {
+            fn_80245294(lbl_802A64E0, it);
+        }
+        char* vec2 = (char*)lbl_802A64E0;
+        if (*(unsigned int*)(vec2 + 8) <= *(unsigned int*)(vec2 + 4)) {
+            if (vec2 != 0) {
+                fn_802451C4(vec2, 3);
+            }
+            lbl_802A64E0 = 0;
+        }
+    }
+    fn_800F31B4(self, flags);
 }
 }
 
 extern "C" {
-// 0x80124350 (52 bytes): fn_80124350
-void fn_80124350() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80124350 (52 bytes): fn_80124350 — virtual-call thunk through vtable at +0x260
+void fn_80124350(void* self) {
+    char* vt = *(char**)((char*)self + 608);
+    short delta = *(short*)(vt + 440);
+    void (*fn)(void*) = *(void (**)(void*))(vt + 444);
+    fn((char*)self + delta);
 }
 }
 
 extern "C" {
-// 0x80124384 (256 bytes): fn_80124384
-void fn_80124384() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_Game;
+extern void __ct__Q25x_std6stringFPCc(void*, const char*);
+extern void NormalizePath__5CGameFRQ25x_std6string(void*);
+extern void* __nw__FUi(unsigned int);
+extern int fn_80124654(void*, const char*);
+extern void* safe_cfont_ctor(void*, void*);
+extern void fn_80247C40(void*, void*);
+extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
+extern int m_EmptyData__Q25x_std6string;
+extern void Delete__Q25x_std6stringFv(void*);
+extern const char lbl_8026E954[];
+extern char lbl_80309C00[];
+
+// 0x80124384 (256 bytes): fn_80124384 — look up or load a CFont by normalized
+// path into the font vector at self+4/+8, returning its index (or 0 on empty name).
+int fn_80124384(void* self, const char* name) {
+    int idx = 0;
+    if (name != 0 && name[0] != 0) {
+        char buf[0x108];
+        char* game = (char*)_g_Game;
+        char* vt = *(char**)(game + 0x104);
+        const char* fullPath = ((const char* (*)(void*, const char*, char*))(*(void**)(vt + 0x13c)))(
+            game + *(short*)(vt + 0x138), name, buf);
+        int str[2];
+        __ct__Q25x_std6stringFPCc(str, fullPath);
+        NormalizePath__5CGameFRQ25x_std6string(str);
+        idx = fn_80124654(self, (const char*)str[0]);
+        if (idx == 0) {
+            idx = (*(void***)((char*)self + 8) - *(void***)((char*)self + 4));
+            void* font = safe_cfont_ctor(__nw__FUi(0x20), (void*)str[0]);
+            void* pFont = font;
+            fn_80247C40(self, &pFont);
+            Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E954, (void*)str[0]);
+        }
+        if (str[0] != m_EmptyData__Q25x_std6string) {
+            Delete__Q25x_std6stringFv(str);
+        }
+    }
+    return idx;
 }
 }
 
 extern "C" {
-// 0x80124484 (248 bytes): fn_80124484
-void fn_80124484() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_Game;
+extern const char* DataFileName__5CGameCFPCc(void*, const char*);
+extern void __ct__20CPlainTextFileParserFPCc(void*, const char*);
+extern void __dt__20CPlainTextFileParserFv(void*, int);
+extern void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
+extern int fn_800B9518(void*, void*);
+extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
+extern int m_EmptyData__Q25x_std6string;
+extern void Delete__Q25x_std6stringFv(void*);
+extern const char lbl_8026E968[];
+extern const char lbl_8026E98C[];
+extern char lbl_80309C00[];
+
+static inline bool parser_is_open(void* p) {
+    return *(void**)((char*)p + 0x894) != 0;
+}
+
+// 0x80124484 (248 bytes): fn_80124484 — open text file via CPlainTextFileParser,
+// report error if file handle at +0x894 is null, else load each font line via fn_80124384.
+void fn_80124484(void* self, const char* filename) {
+    char parser[0x14c0];
+    const char* path = DataFileName__5CGameCFPCc(_g_Game, filename);
+    __ct__20CPlainTextFileParserFPCc(parser, path);
+    if (!parser_is_open(parser)) {
+        ReportSeriousError__5CGameFPCce(_g_Game, lbl_8026E968, filename);
+    } else {
+        int str = m_EmptyData__Q25x_std6string;
+        while (fn_800B9518(parser, &str) != 0) {
+            fn_80124384(self, (const char*)str);
+            Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E98C, (void*)str);
+        }
+        if (str != m_EmptyData__Q25x_std6string) {
+            Delete__Q25x_std6stringFv(&str);
+        }
+    }
+    __dt__20CPlainTextFileParserFv(parser, 2);
 }
 }
 
@@ -299,16 +764,50 @@ void* safe_cfonts_ctor(void* self) {
 }
 
 extern "C" {
-// 0x801245C4 (144 bytes): fn_801245C4
-void fn_801245C4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80247CD8(void*);
+extern void fn_80247A80(void*, int);
+extern void __builtin_delete(void*);
+
+// 0x801245C4 (144 bytes): fn_801245C4 — CFonts dtor: delete each element via
+// virtual dtor at +28 (vtable +8/+12, arg 3), pop via fn_80247CD8, destroy
+// vector via fn_80247A80(self, 2), and conditionally __builtin_delete(self).
+void fn_801245C4(void* self, int flags) {
+    while (*(unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
+        void** end = *(void** volatile*)((char*)self + 8);
+        void* item = end[-1];
+        if (item != 0) {
+            char* vt = *(char**)((char*)item + 28);
+            short delta = *(short*)(vt + 8);
+            void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
+            fn((char*)item + delta, 3);
+        }
+        fn_80247CD8(self);
+    }
+    fn_80247A80(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
-// 0x80124654 (176 bytes): fn_80124654
-void fn_80124654() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int x_stricmp__FPCcT0(const char*, const char*);
+
+// 0x80124654 (176 bytes): fn_80124654 — CFonts::FindFont: search entries
+// 1..N-1 for x_stricmp(entry->name, name) == 0; returns index or 0.
+int fn_80124654(void* self, const char* name) {
+    int result = 0;
+    if (name != 0 && name[0] != 0) {
+        int i = 1;
+        while (result == 0 && i < ((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) >> 2)) {
+            char* entry = (*(char***)((char*)self + 4))[i];
+            if (x_stricmp__FPCcT0(*(const char**)entry, name) == 0) {
+                result = i;
+            }
+            i++;
+        }
+    }
+    return result;
 }
 }
 
@@ -381,9 +880,24 @@ void Rendering::CBufferedLineSegmentVertexes::Render() {
 }
 
 extern "C" {
-// 0x80125A1C (176 bytes): fn_80125A1C
-void fn_80125A1C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80125A1C (176 bytes): fn_80125A1C — CBufferedLineSegmentVertexes::Add:
+// flush batch if count > 49, append (x, y, z) and *color, increment count.
+void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
+    int col = *color;
+    int count = *(int*)self;
+    if (count > 49) {
+        if (count > 0) {
+            fn_80125ACC(count, (char*)self + 4, (char*)self + 604, ((int*)self)[201]);
+            *(int*)self = 0;
+        }
+    }
+    int idx = *(int*)self;
+    float* v = (float*)((char*)self + idx * 12 + 4);
+    v[0] = x;
+    v[2] = z;
+    v[1] = y;
+    *(int*)((char*)self + (*(int*)self) * 4 + 604) = col;
+    *(int*)self = *(int*)self + 1;
 }
 }
 
@@ -419,9 +933,45 @@ void fn_80125C18() {
 }
 
 extern "C" {
-// 0x80125D6C (232 bytes): ApplyDistanceFogSettings__4CFogCFv
-void ApplyDistanceFogSettings__4CFogCFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_pFogManager;
+extern float lbl_8026EB3C;
+extern float lbl_8026EB40;
+extern float lbl_8026EB44;
+
+// 0x80125D6C (232 bytes): ApplyDistanceFogSettings__4CFogCFv — clamp density
+// to [lbl_8026EB3C, lbl_8026EB40] and dispatch virtual fog-range call on
+// _g_pFogManager->vtable[+64/+68].
+void ApplyDistanceFogSettings__4CFogCFv(void* self) {
+    char* fm = (char*)_g_pFogManager;
+    if (fm != 0) {
+        float d = *(float*)((char*)self + 4);
+        float clamped = lbl_8026EB3C;
+        float hi = lbl_8026EB40;
+        if (d > clamped) {
+            clamped = d;
+            if (d >= hi) {
+                clamped = hi;
+            }
+        }
+        if (clamped == lbl_8026EB40 || clamped < lbl_8026EB44) {
+            char* vt = *(char**)(fm + 68);
+            short delta = *(short*)(vt + 64);
+            void (*fn)(void*, float, float, float) =
+                *(void (**)(void*, float, float, float))(vt + 68);
+            fn(fm + delta, *(float*)((char*)self + 8), *(float*)((char*)self + 12), clamped);
+        } else {
+            char* vt = *(char**)(fm + 68);
+            float nearDist = *(float*)((char*)self + 8);
+            float farDist = *(float*)((char*)self + 12);
+            short delta = *(short*)(vt + 64);
+            void (*fn)(void*, float, float, float) =
+                *(void (**)(void*, float, float, float))(vt + 68);
+            if (d > lbl_8026EB44) {
+                farDist = nearDist + (farDist - nearDist) / d;
+            }
+            fn(fm + delta, nearDist, farDist, d);
+        }
+    }
 }
 }
 
@@ -433,9 +983,36 @@ void fn_80125E54() {
 }
 
 extern "C" {
-// 0x80126170 (164 bytes): fn_80126170
-void fn_80126170() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_8026EB74;
+extern const float lbl_8026EB78;
+extern const float lbl_8026EB7C;
+extern const float lbl_8026EB80;
+extern void fn_80231544(void*);
+extern bool fn_80125B3C(void*, void*, ...);
+
+// 0x80126170 (164 bytes): fn_80126170 — ctor initializing float defaults,
+// normalizing vec3 at +0x14 via fn_80231544, and storing fn_80125B3C result to +0x30/+0x10.
+void* fn_80126170(void* self) {
+    float* fp = (float*)self;
+    int* ip = (int*)self;
+    ip[0] = 0;
+    fp[1] = lbl_8026EB74;
+    fp[2] = lbl_8026EB78;
+    fp[8] = lbl_8026EB80;
+    fp[11] = lbl_8026EB78;
+    fp[3] = lbl_8026EB7C;
+    fp[9] = lbl_8026EB78;
+    fp[10] = lbl_8026EB78;
+    float* sub = fp + 5;
+    sub[0] = lbl_8026EB74;
+    sub[1] = lbl_8026EB74;
+    sub[2] = lbl_8026EB74;
+    fn_80231544(sub);
+    int v;
+    fn_80125B3C(&v, self);
+    ip[4] = v;
+    ip[12] = v;
+    return self;
 }
 }
 
@@ -541,10 +1118,10 @@ extern "C" {
 // 0x80126344 (92 bytes): fn_80126344 — set float at self+24, preserving +28.
 void fn_80126344(void* self, float a) {
     char* s = (char*)self;
-    float keep28 = *(volatile float*)(s + 28);
+    float keep28 = *(float*)(s + 28);
     char* base = s + 20;
     *(float*)(base + 4) = a;
-    *(volatile float*)(base + 8) = keep28;
+    *(float*)(base + 8) = keep28;
     fn_80231544(base);
     int v;
     fn_80125B3C(&v, self);
@@ -559,8 +1136,8 @@ void fn_801263A0(void* self, float a) {
     char* s = (char*)self;
     float keep24 = *(float*)(s + 24);
     char* base = s + 20;
-    *(volatile float*)(base + 8) = a;
-    *(volatile float*)(base + 4) = keep24;
+    *(float*)(base + 4) = keep24;
+    *(float*)(base + 8) = a;
     fn_80231544(base);
     int v;
     fn_80125B3C(&v, self);
@@ -570,9 +1147,28 @@ void fn_801263A0(void* self, float a) {
 }
 
 extern "C" {
-// 0x801263FC (140 bytes): Apply__4CFogCFv
-void Apply__4CFogCFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_pFogManager;
+
+// 0x801263FC (140 bytes): Apply__4CFogCFv — unpack 3 flag bits to _g_pFogManager
+// (+0x20/+0x24/+0x28), call ApplyDistanceFogSettings, then virtual-call
+// _g_pFogManager->vtable[+0x48/+0x4c] with &color.
+void Apply__4CFogCFv(void* self) {
+    int* fm = (int*)_g_pFogManager;
+    if (fm != 0) {
+        unsigned int flags = *(unsigned int*)self;
+        fm[8] = flags & 1;
+        fm[9] = (flags >> 1) & 1;
+        fm[10] = (flags >> 2) & 1;
+    }
+    ApplyDistanceFogSettings__4CFogCFv(self);
+    char* fm2 = (char*)_g_pFogManager;
+    if (fm2 != 0) {
+        int col = *(int*)((char*)self + 16);
+        char* vt = *(char**)(fm2 + 68);
+        short delta = *(short*)(vt + 72);
+        void (*fn)(void*, int*) = *(void (**)(void*, int*))(vt + 76);
+        fn(fm2 + delta, &col);
+    }
 }
 }
 
@@ -619,9 +1215,22 @@ void* fn_80126488(void* self) {
 }
 
 extern "C" {
-// 0x80126510 (56 bytes): fn_80126510
-void fn_80126510() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026EBB4;
+extern float lbl_8026EBB8;
+
+// 0x80126510 (56 bytes): fn_80126510 — store (a, b, c) and 1/(b-a) or 0.
+void fn_80126510(void* self, float a, float b, float c) {
+    float* p = (float*)self;
+    p[2] = c;
+    p[0] = a;
+    p[1] = b;
+    float v;
+    if (a != b) {
+        v = lbl_8026EBB4 / (b - a);
+    } else {
+        v = lbl_8026EBB8;
+    }
+    *(volatile float*)(p + 3) = v;
 }
 }
 
@@ -653,9 +1262,40 @@ void fn_80126558(void* self, unsigned int flags) {
 }
 
 extern "C" {
-// 0x8012658C (292 bytes): fn_8012658C
-void fn_8012658C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_Game;
+extern const char lbl_8026EC34[];
+extern const char lbl_8026EC9C[];
+extern void LogWarning__5CGameFPCce(void*, const char*, ...);
+extern void fn_8003C3E8(void*, int, int, ...);
+extern void fn_802483BC(void*, void*);
+extern int fn_800524D4(void*);
+extern void fn_80248324(void*, unsigned int, int);
+
+// 0x8012658C (292 bytes): fn_8012658C — append actor definition entry to
+// CActorInstanceValues and resize byte value buffer.
+void* fn_8012658C(void* self, void* def) {
+    char* s = (char*)self;
+    int size = (*(char**)(s + 8) - *(char**)(s + 4)) / 12;
+    int cap = (*(char**)(s + 12) - *(char**)(s + 4)) / 12;
+    if (size == cap) {
+        LogWarning__5CGameFPCce(_g_Game, lbl_8026EC34, size + 1);
+    }
+    int entry[3];
+    fn_8003C3E8(entry, 0, 12);
+    char* bufVec = s + 16;
+    fn_802483BC(self, entry);
+    char* end = *(char**)(s + 8);
+    int* item = (int*)(end - 12);
+    item[1] = *(char**)(bufVec + 8) - *(char**)(bufVec + 4);
+    int n = fn_800524D4(def);
+    item[2] = item[1] + n + 1;
+    *(int*)(end - 12) = *(int*)((char*)def + 48);
+    unsigned int needed = item[2];
+    if ((unsigned int)(*(char**)(bufVec + 12) - *(char**)(bufVec + 4)) < needed) {
+        LogWarning__5CGameFPCce(_g_Game, lbl_8026EC9C, needed);
+    }
+    fn_80248324(bufVec, needed, 0);
+    return item;
 }
 }
 
@@ -699,21 +1339,67 @@ void fn_80126744(void* self, void* arg2, void* arg3) {
 }
 
 extern "C" {
-// 0x80126780 (144 bytes): fn_80126780
-void fn_80126780() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
+extern void* fn_80248534(void*, void*, int*);
 
-// 0x80126810 (152 bytes): CActorInstanceValues::SetValue
-void CActorInstanceValues::SetValue() {
-    // Fog, debug fonts and spatial tree routine
+// 0x80126780 (144 bytes): fn_80126780 — lookup actor instance byte value.
+unsigned char fn_80126780(void* self, void* actor) {
+    unsigned char result = 0;
+    void* def = *(void**)((char*)actor + 88);
+    if (def != 0 && *(int*)((char*)actor + 468) != 0) {
+        void* end = *(void**)((char*)self + 8);
+        int key = *(int*)((char*)def + 48);
+        void* it = fn_80248534(*(void**)((char*)self + 4), end, &key);
+        if (it != end) {
+            int idx = *(int*)((char*)it + 4) + *(int*)((char*)actor + 468);
+            if (idx < *(int*)((char*)it + 8)) {
+                result = (*(unsigned char**)((char*)self + 20))[idx];
+            }
+        }
+    }
+    return result;
+}
 }
 
 extern "C" {
-// 0x801268A8 (132 bytes): fn_801268A8
-void fn_801268A8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_80248568(void*, void*, int*);
+
+// 0x80126810 (152 bytes): CActorInstanceValues::SetValue — lookup/create
+// entry for actor->def and write byte value at base + actor->offset. Retail ::
+// name via safe-name wrapper + sym_fixups rename.
+void safe_actor_instance_values_set_value(void* self, void* actor, unsigned char val) {
+    void* def = *(void**)((char*)actor + 88);
+    if (def != 0 && *(int*)((char*)actor + 468) != 0) {
+        void* end = *(void**)((char*)self + 8);
+        int key = *(int*)((char*)def + 48);
+        void* it = fn_80248568(*(void**)((char*)self + 4), end, &key);
+        if (it == end) {
+            it = fn_8012658C(self, def);
+        }
+        int idx = *(int*)((char*)it + 4) + *(int*)((char*)actor + 468);
+        if (idx < *(int*)((char*)it + 8)) {
+            (*(unsigned char**)((char*)self + 20))[idx] = val;
+        }
+    }
+}
+}
+
+extern "C" {
+extern void* fn_80248568(void*, void*, int*);
+
+// 0x801268A8 (132 bytes): fn_801268A8 — set actor instance byte value.
+void fn_801268A8(void* self, int offset, void* def, unsigned char val) {
+    if (offset != 0) {
+        void* end = *(void**)((char*)self + 8);
+        int key = *(int*)((char*)def + 48);
+        void* it = fn_80248568(*(void**)((char*)self + 4), end, &key);
+        if (it == end) {
+            it = fn_8012658C(self, def);
+        }
+        int idx = *(int*)((char*)it + 4) + offset;
+        if (idx < *(int*)((char*)it + 8)) {
+            (*(unsigned char**)((char*)self + 20))[idx] = val;
+        }
+    }
 }
 }
 
@@ -731,23 +1417,102 @@ void safe_actor_instance_values_reset(void* self) {
 }
 
 extern "C" {
-// 0x80126960 (300 bytes): fn_80126960
-void fn_80126960() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* (*_STDIO_Open)(const char*, const char*);
+extern int (*lbl_802A6738)(void*, void*, int);
+extern void (*_STDIO_Close)(void*);
+extern const char lbl_8026ED68[];
+extern void UNREF__FRCi(const int*);
+extern void __ct__Q25x_std6stringFPCc(void*, const char*);
+extern void fn_80248A38(void*, void*);
+extern void fn_802489BC(void*, unsigned int, void*);
+
+// 0x80126960 (300 bytes): fn_80126960 — CTreeFile(const char* filename) ctor.
+void* fn_80126960(void* self, const char* filename) {
+    __ct__Q25x_std6stringFPCc(self, filename);
+    char* vec = (char*)self + 4;
+    int entry[4];
+    char alloc;
+    fn_80248A38(vec, &alloc);
+    *(void**)((char*)self + 20) = 0;
+    void* fp = _STDIO_Open(filename, lbl_8026ED68);
+    int count = 0;
+    int r1 = lbl_802A6738(fp, &count, 4) / 4;
+    UNREF__FRCi(&r1);
+    entry[0] = 0;
+    entry[3] = 0;
+    entry[1] = 0;
+    entry[2] = 0;
+    fn_802489BC(vec, count, entry);
+    int r2 = lbl_802A6738(fp, *(void**)(vec + 4), count << 4) / 16;
+    UNREF__FRCi(&r2);
+    _STDIO_Close(fp);
+    unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
+    unsigned int i;
+    for (i = 1; i < n; i++) {
+    }
+    return self;
 }
 }
 
 extern "C" {
-// 0x80126A8C (180 bytes): __ct__9CTreeFileFPCv
-void __ct__9CTreeFileFPCv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_8026ED6C[];
+extern void __ct__Q25x_std6stringFPCc(void*, const char*);
+extern void fn_80248A38(void*, void*);
+extern void fn_802489BC(void*, unsigned int, void*);
+extern void x_memcpy_pointer(void*, void*, int);
+
+// 0x80126A8C (180 bytes): __ct__9CTreeFileFPCv — init string "", init vector
+// at +4, resize to header count, copy 16-byte entries, empty loop 1..N-1.
+struct TreeFileEntryInit {
+    int a, b, c, d;
+    inline TreeFileEntryInit() {
+        a = 0;
+        d = 0;
+        b = 0;
+        c = 0;
+    }
+};
+
+void* __ct__9CTreeFileFPCv(void* self, const void* data) {
+    char* vec = (char*)self + 4;
+    __ct__Q25x_std6stringFPCc(self, lbl_8026ED6C);
+    TreeFileEntryInit entry;
+    char alloc;
+    fn_80248A38(vec, &alloc);
+    *(const void**)((char*)self + 20) = data;
+    unsigned int count = *(const unsigned int*)data;
+    fn_802489BC(vec, count, &entry);
+    x_memcpy_pointer(*(void**)(vec + 4), (char*)data + 4, count << 4);
+    unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
+    unsigned int i;
+    for (i = 1; i < n; i++) {
+    }
+    return self;
 }
 }
 
 extern "C" {
-// 0x80126B40 (172 bytes): FindFileByName__9CTreeFileCFPCc
-void FindFileByName__9CTreeFileCFPCc() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern unsigned int x_strlen__FPCc(const char*);
+extern unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int, unsigned int);
+extern char* fn_80248A60(void*, void*, void*, void*);
+
+// 0x80126B40 (172 bytes): FindFileByName__9CTreeFileCFPCc — lower_bound on
+// crc32(name) in 16-byte entry vector at +4; return index or -1.
+int FindFileByName__9CTreeFileCFPCc(void* self, const char* name) {
+    char* vec = (char*)self + 4;
+    unsigned int len = x_strlen__FPCc(name);
+    unsigned int crc = x_crc32__FPCUcUiUi(name, len, 0);
+    char pred = 0;
+    int key[4];
+    key[0] = 0;
+    key[1] = 0;
+    key[2] = crc;
+    key[3] = 0;
+    char* it = fn_80248A60(*(void**)(vec + 4), *(void**)(vec + 8), key, &pred);
+    if (it != *(char**)(vec + 8) && *(unsigned int*)(it + 8) == crc) {
+        return (it - *(char**)(vec + 4)) >> 4;
+    }
+    return -1;
 }
 }
 
@@ -761,23 +1526,135 @@ void* fn_80126BEC(unsigned int index) {
 }
 
 extern "C" {
-// 0x80126C00 (312 bytes): RemoveActorNames__10CActorTreeFP6CActor
-void RemoveActorNames__10CActorTreeFP6CActor() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_80248AA8(void*, void*);
+extern void fn_80248AC8(void*, const char*);
+extern const char* ClassName__6CActorCFv(const char*);
+
+// 0x80126C00 (312 bytes): RemoveActorNames__10CActorTreeFP6CActor — unlink
+// actor from both name tree (+12, chain +456) and class tree (+16, chain +460).
+void RemoveActorNames__10CActorTreeFP6CActor(void* self, void* actor) {
+    void* nameTree = *(void**)((char*)self + 12);
+    if (actor != 0) {
+        void** slot = (void**)fn_80248AA8(nameTree, *(void**)((char*)actor + 116));
+        char* cur = (char*)*slot;
+        if (cur == (char*)actor) {
+            void* next = *(void**)((char*)actor + 456);
+            if (next == 0) {
+                fn_80248AC8(nameTree, *(const char**)((char*)actor + 116));
+            } else {
+                *slot = next;
+            }
+        } else {
+            while (*(void**)(cur + 456) != 0 && *(void**)(cur + 456) != actor) {
+                cur = *(char**)(cur + 456);
+            }
+            if (cur != 0) {
+                *(void**)(cur + 456) = *(void**)((char*)actor + 456);
+            }
+        }
+        *(void**)((char*)actor + 456) = 0;
+    }
+    void* classTree = *(void**)((char*)self + 16);
+    if (actor != 0) {
+        const char* cname = ClassName__6CActorCFv((const char*)actor);
+        void** slot = (void**)fn_80248AA8(classTree, (void*)cname);
+        char* cur = (char*)*slot;
+        if (cur == (char*)actor) {
+            void* next = *(void**)((char*)actor + 460);
+            if (next == 0) {
+                fn_80248AC8(classTree, ClassName__6CActorCFv((const char*)actor));
+            } else {
+                *slot = next;
+            }
+        } else {
+            while (*(void**)(cur + 460) != 0 && *(void**)(cur + 460) != actor) {
+                cur = *(char**)(cur + 460);
+            }
+            if (cur != 0) {
+                *(void**)(cur + 460) = *(void**)((char*)actor + 460);
+            }
+        }
+        *(void**)((char*)actor + 460) = 0;
+    }
+}
+}
+
+struct ActorTreeIter {
+    void* node;
+    void* tree;
+};
+
+extern "C" {
+extern void fn_80248AE8(void*, void*, ActorTreeIter, int, ...);
+
+// 0x80126D38 (220 bytes): RemoveActor__10CActorTreeFP6CActor — walk sibling
+// list starting at *(void**)self; remove matching actor via fn_80248AE8.
+void RemoveActor__10CActorTreeFP6CActor(void* self, void* actor) {
+    int found = 0;
+    ActorTreeIter init;
+    init.node = *(void**)self;
+    init.tree = self;
+    ActorTreeIter it = init;
+    while (!found) {
+        ActorTreeIter end;
+        end.tree = self;
+        end.node = 0;
+        int neq = 1;
+        if (it.node == 0) {
+            neq = 0;
+        }
+        if (!neq) {
+            break;
+        }
+        if (it.node == actor) {
+            ActorTreeIter next;
+            fn_80248AE8(&next, self, it, 0);
+            found = 1;
+            it = next;
+        } else {
+            void* nextPtr = it.node ? (char*)it.node + 0x20 : 0;
+            it.node = *(void**)nextPtr;
+        }
+    }
 }
 }
 
 extern "C" {
-// 0x80126D38 (220 bytes): RemoveActor__10CActorTreeFP6CActor
-void RemoveActor__10CActorTreeFP6CActor() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x80126E14 (152 bytes): __pp__Q210CActorTree18CConstDeepIteratorFv
-void __pp__Q210CActorTree18CConstDeepIteratorFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80126E14 (152 bytes): __pp__Q210CActorTree18CConstDeepIteratorFv — advance
+// deep iterator: first child if non-empty, else next sibling, else climb parent
+// chain until a node with a next sibling is found.
+void __pp__Q210CActorTree18CConstDeepIteratorFv(void* self) {
+    char* cur = *(char**)self;
+    char* child = 0;
+    if (*(int*)(cur + 140) != 0) {
+        child = *(char**)(cur + 132);
+    }
+    if (child != 0) {
+        *(char**)self = child;
+        return;
+    }
+    char* sib = *(char**)(cur + 32);
+    if (sib != 0) {
+        *(char**)self = sib;
+        return;
+    }
+    char* parent = *(char**)(cur + 124);
+    if (parent == 0) {
+        parent = *(char**)(cur + 128);
+    }
+    *(char**)self = sib;
+    while (parent != 0 && *(char**)self == 0) {
+        char* psib = *(char**)(parent + 32);
+        if (psib != 0) {
+            *(char**)self = psib;
+        } else {
+            char* pp = *(char**)(parent + 124);
+            if (pp == 0) {
+                pp = *(char**)(parent + 128);
+            }
+            parent = pp;
+        }
+    }
 }
 }
 
@@ -806,9 +1683,33 @@ void* fn_80126EAC(void* self) {
 }
 
 extern "C" {
-// 0x80126F20 (160 bytes): fn_80126F20
-void fn_80126F20() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_80248C18(void*);
+extern void fn_80248BD8(void*, int);
+
+// 0x80126F20 (160 bytes): fn_80126F20 — CActorTree dtor: pop and virtual-delete
+// actors while self[8] != 0, delete child trees at +12 and +16, then
+// conditionally __builtin_delete(self).
+void fn_80126F20(void* self, int flags) {
+    while (*(int*)((char*)self + 8) != 0) {
+        char* actor = (char*)fn_80248C18(self);
+        if (actor != 0) {
+            char* vt = *(char**)(actor + 608);
+            short delta = *(short*)(vt + 728);
+            void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 732);
+            fn(actor + delta, 3);
+        }
+    }
+    void* c1 = *(void**)((char*)self + 12);
+    if (c1 != 0) {
+        fn_80248BD8(c1, 3);
+    }
+    void* c2 = *(void**)((char*)self + 16);
+    if (c2 != 0) {
+        fn_80248BD8(c2, 3);
+    }
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -824,9 +1725,39 @@ void AddActor__10CActorTreeFP6CActor(void* self, void* actor) {
 }
 
 extern "C" {
-// 0x80126FE0 (188 bytes): AddActorNames__10CActorTreeFP6CActor
-void AddActorNames__10CActorTreeFP6CActor() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void** Add_pointer__20CNamedItemSearchTreeFPCcRb(void*, const char*, int*);
+extern const char* ClassName__6CActorCFv(const char*);
+
+// 0x80126FE0 (188 bytes): AddActorNames__10CActorTreeFP6CActor — insert actor
+// into name tree (+12) and class tree (+16), linking collisions at +456/+460.
+void AddActorNames__10CActorTreeFP6CActor(void* self, void* actor) {
+    void* nameTree = *(void**)((char*)self + 12);
+    if (actor != 0) {
+        const char* name = *(const char**)((char*)actor + 116);
+        int existed = 0;
+        void** slot = Add_pointer__20CNamedItemSearchTreeFPCcRb(
+            nameTree, name, &existed);
+        if (existed != 0) {
+            *(void**)((char*)actor + 456) = *slot;
+            *slot = actor;
+        } else {
+            *slot = actor;
+            *(void**)((char*)actor + 456) = 0;
+        }
+    }
+    void* classTree = *(void**)((char*)self + 16);
+    if (actor != 0) {
+        int existed = 0;
+        const char* cname = ClassName__6CActorCFv((const char*)actor);
+        void** slot = Add_pointer__20CNamedItemSearchTreeFPCcRb(classTree, cname, &existed);
+        if (existed != 0) {
+            *(void**)((char*)actor + 460) = *slot;
+            *slot = actor;
+        } else {
+            *slot = actor;
+            *(void**)((char*)actor + 460) = 0;
+        }
+    }
 }
 }
 
@@ -864,16 +1795,86 @@ const char* fn_801270F4(const char* self) {
 }
 
 extern "C" {
+extern void* __nw__19CGameClassAllocatorUi(unsigned int);
+extern void __as__Q25x_std6stringFPCc(void*, const char*);
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+extern char lbl_8026EFC8[];
+extern const char lbl_8026EFF8[];
+extern const char lbl_8026F014[];
+extern const float lbl_8026F028;
+extern char lbl_80309C16[];
+
+struct CHotPointInit {
+    int pad;
+    int name;
+    float x, y, z;
+    CHotPointInit() : name(m_EmptyData__Q25x_std6string) {
+        float* v = &x;
+        float z0 = lbl_8026F028;
+        v[2] = z0;
+        v[1] = z0;
+        v[0] = z0;
+    }
+    static inline void* operator new(unsigned int sz) {
+        return __nw__19CGameClassAllocatorUi(sz);
+    }
+};
+
 // 0x80127114 (384 bytes): CreateByParsing__9CHotPointFR15CTextFileParser
-void CreateByParsing__9CHotPointFR15CTextFileParser() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* CreateByParsing__9CHotPointFR15CTextFileParser(void* parser) {
+    char* p = (char*)parser;
+    CHotPointInit* hpObj = new CHotPointInit();
+    char* hp = (char*)hpObj;
+    char* vt = *(char**)p;
+    const char* name = ((const char* (*)(void*))(*(void**)(vt + 0x54)))(p + *(short*)(vt + 0x50));
+    __as__Q25x_std6stringFPCc(&hpObj->name, name);
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8026EFF8, *(void**)(hp + 4));
+    vt = *(char**)p;
+    int depth = ((int (*)(void*))(*(void**)(vt + 0x34)))(p + *(short*)(vt + 0x30)) + 1;
+    vt = *(char**)p;
+    ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+    while (1) {
+        vt = *(char**)p;
+        if (((int (*)(void*))(*(void**)(vt + 0x24)))(p + *(short*)(vt + 0x20)) != 0) {
+            break;
+        }
+        vt = *(char**)p;
+        if (((int (*)(void*))(*(void**)(vt + 0x34)))(p + *(short*)(vt + 0x30)) < depth) {
+            break;
+        }
+        int handled = 0;
+        if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, hp, lbl_8026EFC8) != 0) {
+            handled = 1;
+        }
+        if (!handled) {
+            vt = *(char**)p;
+            ((void (*)(void*, const char*))(*(void**)(vt + 0x1d4)))(p + *(short*)(vt + 0x1d0), lbl_8026F014);
+        }
+        vt = *(char**)p;
+        ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+    }
+    return hp;
 }
 }
 
 extern "C" {
-// 0x80127294 (52 bytes): fn_80127294
-void fn_80127294() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int m_EmptyData__Q25x_std6string;
+
+// 0x80127294 (52 bytes): fn_80127294 — CHotPoint ctor: init string to empty,
+// store arg2 at +8, copy 3-word vector from arg3 to +12..+20; return self.
+void* fn_80127294(void* self, int arg2, int* vec) {
+    int* p = (int*)self;
+    int* dst = p + 3;
+    p[2] = arg2;
+    p[1] = m_EmptyData__Q25x_std6string;
+    volatile int* v = (volatile int*)vec;
+    int x = v[0];
+    int z = v[2];
+    int y = v[1];
+    p[3] = x;
+    dst[2] = z;
+    dst[1] = y;
+    return self;
 }
 }
 
@@ -903,10 +1904,26 @@ void fn_801272FC(void* self, int flags) {
 }
 
 extern "C" {
-// 0x80127348 (132 bytes): fn_80127348 — (void*) signature for the fn_801272FC
-// call site; body still a stub.
-void fn_80127348(void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void Delete__Q25x_std6stringFv(void*);
+extern void __dl__19CGameClassAllocatorPv(void*);
+extern void fn_80248E74(void*);
+
+// 0x80127348 (132 bytes): fn_80127348 — clear vector of CHotPoint*: delete
+// each item's string at +4 if != m_EmptyData, free item via CGameClassAllocator,
+// and pop via fn_80248E74.
+void fn_80127348(void* self) {
+    while (*(unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
+        void** end = (void**)*(volatile unsigned int*)((char*)self + 8);
+        void* item = end[-1];
+        if (item != 0) {
+            int* str = (int*)((char*)item + 4);
+            if (*str != m_EmptyData__Q25x_std6string) {
+                Delete__Q25x_std6stringFv(str);
+            }
+            __dl__19CGameClassAllocatorPv(item);
+        }
+        fn_80248E74(self);
+    }
 }
 }
 
@@ -931,16 +1948,53 @@ void fn_801273EC(void* self, void* point) {
 }
 
 extern "C" {
-// 0x80127414 (168 bytes): FindIndex__10CHotPointsCFPCc
-void FindIndex__10CHotPointsCFPCc() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int x_stricmp__FPCcT0(const char*, const char*);
+
+// 0x80127414 (168 bytes): FindIndex__10CHotPointsCFPCc — linear scan of
+// hot-point vector using x_stricmp; returns index or -1.
+int FindIndex__10CHotPointsCFPCc(void* self, const char* name) {
+    int i;
+    for (i = 0; i < (int)((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) >> 2); i++) {
+        char* item = (*(char***)((char*)self + 4))[i];
+        if (x_stricmp__FPCcT0(*(const char**)(item + 4), name) == 0) {
+            return i;
+        }
+    }
+    return -1;
 }
 }
 
 extern "C" {
-// 0x801274BC (192 bytes): AddByParsing__10CHotPointsFR15CTextFileParser
-void AddByParsing__10CHotPointsFR15CTextFileParser() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* CreateByParsing__9CHotPointFR15CTextFileParser(void*);
+extern void fn_80248E84(void*, void*);
+extern const char lbl_8026F02C[];
+
+// 0x801274BC (192 bytes): AddByParsing__10CHotPointsFR15CTextFileParser —
+// loop reading hot points at the same parser depth via virtual parser calls.
+int AddByParsing__10CHotPointsFR15CTextFileParser(void* self, void* parser) {
+    int count = 0;
+    char* vt = *(char**)parser;
+    int (*getDepth)(void*) = *(int (**)(void*))(vt + 52);
+    int depth = getDepth((char*)parser + *(short*)(vt + 48));
+    for (;;) {
+        char* vt1 = *(char**)parser;
+        int (*next)(void*, const char*) = *(int (**)(void*, const char*))(vt1 + 92);
+        if (next((char*)parser + *(short*)(vt1 + 88), lbl_8026F02C) == 0) {
+            break;
+        }
+        char* vt2 = *(char**)parser;
+        int (*getDepth2)(void*) = *(int (**)(void*))(vt2 + 52);
+        if (getDepth2((char*)parser + *(short*)(vt2 + 48)) != depth) {
+            break;
+        }
+        void* hp = CreateByParsing__9CHotPointFR15CTextFileParser(parser);
+        if (hp != 0) {
+            void* slot = hp;
+            fn_80248E84(self, &slot);
+            count++;
+        }
+    }
+    return count;
 }
 }
 
@@ -969,9 +2023,46 @@ void* fn_8012757C(void* self, int i) {
 }
 
 extern "C" {
-// 0x801275B8 (284 bytes): fn_801275B8
-void fn_801275B8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_8026F0F8[];
+extern float lbl_8026F100;
+extern int fn_8013B008(void*, const char*, int);
+extern void push_back__Q25x_std7stringsFPQ25x_std6string(void*, void*);
+extern void fn_80249068(void*, void*);
+
+// 0x801275B8 (284 bytes): fn_801275B8 — CMaterialList::Add: default empty
+// name to lbl_8026F0F8, link duplicate chain via +12, push name and entry,
+// return new index.
+int fn_801275B8(void* self, const char* name, int arg3) {
+    const char* str;
+    if (name != 0 && name[0] != 0) {
+        str = name;
+    } else {
+        str = lbl_8026F0F8;
+    }
+    struct MatEntry {
+        float f0;
+        int f4;
+        int f8;
+        int next;
+    } entry;
+    entry.f0 = lbl_8026F100;
+    entry.f4 = arg3;
+    entry.f8 = 0;
+    entry.next = -1;
+    char* vec = (char*)self + 16;
+    int idx = fn_8013B008(self, str, 0);
+    if (idx != -1) {
+        while (*(int*)(*(char**)(vec + 4) + (idx << 4) + 12) != -1) {
+            idx = *(int*)(*(char**)(vec + 4) + (idx << 4) + 12);
+        }
+        char* base = *(char**)(vec + 4);
+        *(int*)(base + (idx << 4) + 12) = (*(char**)(vec + 8) - base) >> 4;
+    }
+    void* s = __nw__FUi(4);
+    __ct__Q25x_std6stringFPCc(s, str);
+    push_back__Q25x_std7stringsFPQ25x_std6string(self, s);
+    fn_80249068(vec, &entry);
+    return ((*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4) - 1;
 }
 }
 
@@ -1014,9 +2105,24 @@ void fn_80127768(void* self, void* arg2) {
 }
 
 extern "C" {
-// 0x801277A4 (164 bytes): fn_801277A4
-void fn_801277A4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_pMaterialManager;
+extern void safe_delete_material(void*, void*);
+extern void clear__Q25x_std7stringsFv(void*);
+extern void fn_80248EF4(void*);
+
+// 0x801277A4 (164 bytes): fn_801277A4 — delete all materials in vector at +16
+// if _g_pMaterialManager != 0, then clear strings and vector.
+void fn_801277A4(void* self) {
+    if (_g_pMaterialManager != 0) {
+        char* vec = (char*)self + 16;
+        unsigned int i;
+        for (i = 0; i < (unsigned int)((*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4); i++) {
+            char* entry = *(char**)(vec + 4) + i * 16;
+            safe_delete_material(_g_pMaterialManager, *(void**)(entry + 4));
+        }
+    }
+    clear__Q25x_std7stringsFv(self);
+    fn_80248EF4((char*)self + 16);
 }
 }
 
@@ -1028,63 +2134,592 @@ void fn_80127848() {
 }
 
 extern "C" {
-// 0x80127D08 (272 bytes): fn_80127D08
-void fn_80127D08() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __t8safe_ptr1Z6CActor(void*);
+extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
+extern void safe_safe_ptr_actor_dtor(void*, int);
+extern const float lbl_8026F21C;
+extern const float lbl_8026F220;
+extern const float lbl_8026F224;
+extern const float lbl_8026F228;
+extern const float lbl_8026F22C;
+
+struct XStrMember {
+    int data;
+    XStrMember() : data(m_EmptyData__Q25x_std6string) {}
+    ~XStrMember() {
+        if (data != m_EmptyData__Q25x_std6string) {
+            Delete__Q25x_std6stringFv(this);
+        }
+    }
+};
+
+struct Fn80127D08Sub24 {
+    XStrMember name;
+    int field4;
+    int pad[7];
+    Fn80127D08Sub24() : field4(0) {}
+    static inline void* operator new(unsigned int sz) {
+        return __nw__FUi(sz);
+    }
+};
+
+// 0x80127D08 (272 bytes): fn_80127D08 — ctor initializing strings, safe_ptr,
+// float defaults, and three heap allocations (+4, +0x54, +0x5c).
+void* fn_80127D08(void* self) {
+    int* ip = (int*)self;
+    float* fp = (float*)self;
+    ip[0] = m_EmptyData__Q25x_std6string;
+    __t8safe_ptr1Z6CActor((char*)self + 0x1c);
+    float z = lbl_8026F21C;
+    ip[34] = m_EmptyData__Q25x_std6string;
+    fp[5] = z;
+    ip[24] = m_EmptyData__Q25x_std6string;
+    ip[32] = m_EmptyData__Q25x_std6string;
+    ip[33] = m_EmptyData__Q25x_std6string;
+    fp[2] = z;
+    fp[4] = z;
+    fp[6] = z;
+    link__t8safe_ptr1Z6CActorP6CActor((char*)self + 0x1c, 0);
+    ip[10] = 0;
+    ip[11] = 0;
+    ip[12] = 0;
+    ip[1] = (int)(new Fn80127D08Sub24());
+    fp[14] = lbl_8026F220;
+    fp[16] = lbl_8026F224;
+    ip[30] = 0;
+    ip[27] = 0;
+    ip[28] = 0;
+    ip[29] = 0;
+    fp[15] = lbl_8026F228;
+    fp[18] = lbl_8026F22C;
+    fp[20] = lbl_8026F224;
+    ip[31] = 1;
+    fp[17] = lbl_8026F224;
+    ip[21] = (int)__nw__FUi(0x1c);
+    ip[23] = (int)__nw__FUi(0x1c);
+    return self;
 }
 }
 
 extern "C" {
-// 0x80127E18 (276 bytes): fn_80127E18
-void fn_80127E18() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
+struct Fn80127E18Obj {
+    XStrMember s0;
+    XStrMember* p4;
+    char pad8[0x14];
+    char safePtr[0xc];
+    char pad28[0x2c];
+    void* p54;
+    int pad58;
+    void* p5c;
+    XStrMember s60;
+    char pad64[0x1c];
+    XStrMember s80;
+    XStrMember s84;
+    XStrMember s88;
+};
 
-// 0x80127F2C (464 bytes): CPerformance::CreateByParsing
-void CPerformance::CreateByParsing() {
-    // Fog, debug fonts and spatial tree routine
-}
-
-extern "C" {
-// 0x801280FC (488 bytes): fn_801280FC
-void fn_801280FC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x801282E4 (724 bytes): fn_801282E4
-void fn_801282E4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x801285B8 (260 bytes): fn_801285B8
-void fn_801285B8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x801286BC (304 bytes): fn_801286BC
-void fn_801286BC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x801287EC (240 bytes): fn_801287EC
-void fn_801287EC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80127E18 (276 bytes): fn_80127E18 — dtor freeing owned string/heap objects
+// (+4, +0x54, +0x5c), destroying string members (+0x88, +0x84, +0x80, +0x60, +0),
+// and safe_ptr at +0x1c.
+void fn_80127E18(void* self, int flags) {
+    Fn80127E18Obj* o = (Fn80127E18Obj*)self;
+    XStrMember* p = o->p4;
+    if (p != 0) {
+        p->~XStrMember();
+        __builtin_delete(p);
+    }
+    o->p4 = 0;
+    __builtin_delete(o->p54);
+    o->p54 = 0;
+    __builtin_delete(o->p5c);
+    o->p5c = 0;
+    o->s88.~XStrMember();
+    o->s84.~XStrMember();
+    o->s80.~XStrMember();
+    o->s60.~XStrMember();
+    safe_safe_ptr_actor_dtor(o->safePtr, 2);
+    o->s0.~XStrMember();
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
-// 0x801288DC (1048 bytes): fn_801288DC
-void fn_801288DC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int fn_80129B0C(void*, void*);
+extern void* lbl_802A6504;
+extern void resize__Q25x_std6stringFUic(void*, unsigned int, char);
+extern void append__Q25x_std6stringFPCcUi(void*, const char*, unsigned int);
+extern const char lbl_8026F230[];
+extern const char lbl_8026F250[];
+
+// 0x80127F2C (464 bytes): CPerformance::CreateByParsing — retail :: name via
+// safe-name wrapper + sym_fixups rename.
+void* safe_cperformance_create_by_parsing(void* parser) {
+    char* p = (char*)parser;
+    char* perf = (char*)fn_80127D08(__nw__FUi(0xb4));
+    {
+        char* vt = *(char**)p;
+        const char* name = ((const char* (*)(void*))(*(void**)(vt + 0x54)))(p + *(short*)(vt + 0x50));
+        __as__Q25x_std6stringFPCc(perf, name);
+    }
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8026F230, *(void**)perf);
+    int depth;
+    {
+        char* vt = *(char**)p;
+        depth = ((int (*)(void*))(*(void**)(vt + 0x34)))(p + *(short*)(vt + 0x30));
+    }
+    {
+        char* vt = *(char**)p;
+        ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+    }
+    while (1) {
+        {
+            char* vt = *(char**)p;
+            if (((int (*)(void*))(*(void**)(vt + 0x24)))(p + *(short*)(vt + 0x20)) != 0) {
+                break;
+            }
+        }
+        {
+            char* vt = *(char**)p;
+            if (((int (*)(void*))(*(void**)(vt + 0x34)))(p + *(short*)(vt + 0x30)) < depth + 1) {
+                break;
+            }
+        }
+        if (fn_80129B0C(perf, parser) != 0) {
+            char* vt = *(char**)p;
+            ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+        } else {
+            int isScript;
+            {
+                char* vt = *(char**)p;
+                isScript = ((int (*)(void*, void*))(*(void**)(vt + 0x5c)))(p + *(short*)(vt + 0x58), lbl_802A6504);
+            }
+            if (isScript != 0) {
+                void* scriptStr = *(void**)(perf + 4);
+                resize__Q25x_std6stringFUic(scriptStr, 0, 0);
+                const char* data;
+                {
+                    char* vt = *(char**)p;
+                    data = ((const char* (*)(void*))(*(void**)(vt + 0x74)))(p + *(short*)(vt + 0x70));
+                }
+                unsigned int len;
+                {
+                    char* vt = *(char**)p;
+                    len = ((unsigned int (*)(void*))(*(void**)(vt + 0x7c)))(p + *(short*)(vt + 0x78));
+                }
+                append__Q25x_std6stringFPCcUi(scriptStr, data, len);
+                {
+                    char* vt = *(char**)p;
+                    ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+                }
+            } else {
+                {
+                    char* vt = *(char**)p;
+                    ((void (*)(void*, const char*))(*(void**)(vt + 0x1d4)))(p + *(short*)(vt + 0x1d0), lbl_8026F250);
+                }
+                {
+                    char* vt = *(char**)p;
+                    ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+                }
+            }
+        }
+    }
+    return perf;
+}
+}
+
+extern "C" {
+extern void* __rf__17safe_ptrCFv(void*);
+extern int fn_800D2358(void*, int);
+extern int fn_800D239C(void*);
+extern const float lbl_8026F298;
+
+static inline bool is_ptr_nonzero_801280fc(void* p) {
+    return p != 0;
+}
+
+static inline char* get_20c_field8(void* a) {
+    char* p = *(char**)((char*)a + 0x20C);
+    return p ? *(char**)(p + 8) : 0;
+}
+
+// 0x801280FC (488 bytes): fn_801280FC — snapshot actor state into debug struct.
+void fn_801280FC(void* self) {
+    char* s = (char*)self;
+    if (!is_ptr_nonzero_801280fc(*(void**)(s + 0x24))) {
+        return;
+    }
+    char* a0 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    char* p0 = *(char**)(a0 + 0x144);
+    int v94 = 0;
+    if (p0 != 0) {
+        v94 = *(int*)p0;
+    }
+    *(int*)(s + 0x94) = v94;
+
+    char* a1 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    int v98 = 0;
+    if (fn_800D2358(a1, 0x4000) == 0 && *(unsigned char*)(a1 + 0x2E) != 0) {
+        v98 = 1;
+    }
+    *(int*)(s + 0x98) = v98;
+
+    int v9c = 0;
+    char* a2 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    char* p2 = *(char**)(a2 + 0x144);
+    if (is_ptr_nonzero_801280fc(p2) && *(int*)(p2 + 0x1C) != 0 && fn_800D239C(a2) != 0) {
+        v9c = 1;
+    }
+    *(int*)(s + 0x9C) = v9c;
+
+    int va0 = 0;
+    char* a3 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    char* p3 = *(char**)(a3 + 0x144);
+    if (is_ptr_nonzero_801280fc(p3) && *(int*)(p3 + 0x20) != 0 && fn_800D239C(a3) != 0) {
+        va0 = 1;
+    }
+    *(int*)(s + 0xA0) = va0;
+
+    char* a4 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    char* p4 = *(char**)(a4 + 0x114);
+    *(float*)(s + 0xA4) = p4 ? *(float*)(p4 + 0xC) : lbl_8026F298;
+
+    *(int*)(s + 0xA8) = *(int*)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x21C);
+
+    char* a5 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    char* p5 = *(char**)(a5 + 0x204);
+    *(float*)(s + 0xAC) = p5 ? *(float*)(p5 + 4) : lbl_8026F298;
+
+    int vb0 = 0;
+    if (get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) != 0 && *(int*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 4) != 0) {
+        vb0 = 1;
+    }
+    *(int*)(s + 0xB0) = vb0;
+}
+}
+
+extern "C" {
+extern void link_safe_ptr_actor_801282e4(void*, void*) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
+extern int fn_80127848_801282e4(void*, void*, float, float) __asm__("fn_80127848");
+extern void fn_800C2D8C(void*, int);
+extern void SetPosition__6CActorFRC7vector3(void*, void*);
+extern void SetRotations__6CActorFRC7radian3(void*, void*);
+extern void fn_800D4588(void*, int);
+extern void SetNeverUpdates__6CActorFi(void*, int);
+extern void SetGravityEffect__6CActorf(void*, float);
+extern const float lbl_8026F29C;
+
+static inline bool is_flag1_set_801282e4(char* p) {
+    return (*(unsigned int*)(p + 4) & 1u) != 0;
+}
+
+// 0x801282E4 (724 bytes): fn_801282E4 — attach actor to track/spline controller.
+void fn_801282E4(void* self, void* actor) {
+    char* s = (char*)self;
+    link_safe_ptr_actor_801282e4(s + 0x1C, actor);
+    int disablePhysics = 1;
+    *(int*)(*(char**)(s + 4) + 4) = 0;
+    *(float*)(s + 0x14) = lbl_8026F29C;
+    *(float*)(s + 0x4C) = lbl_8026F29C;
+    *(int*)(s + 0x58) = 0;
+    *(float*)(s + 0x0C) = *(float*)(s + 0x08);
+    *(int*)(s + 0x30) = 1;
+    char* a = (char*)__rf__17safe_ptrCFv(s + 0x1C);
+    *(unsigned int*)(a + 0x44) |= 0x00040000u;
+    fn_801280FC(self);
+    *(float*)(s + 0x18) = lbl_8026F29C;
+    *(int*)(s + 0x8C) = 0;
+    *(int*)(s + 0x90) = 0;
+    if (fn_80127848_801282e4(*(void**)(s + 4), *(void**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0) {
+        int mode = *(int*)(s + 0x74);
+        if (mode >= 0 && mode <= 2) {
+            if (mode == 0) {
+                char* pt = *(char**)(s + 0x54);
+                *(int*)(s + 0x8C) = 1;
+                *(int*)(s + 0x90) = 1;
+                SetPosition__6CActorFRC7vector3(actor, pt);
+                SetRotations__6CActorFRC7radian3(actor, pt + 0xC);
+                {
+                    char* vt = *(char**)((char*)actor + 0x260);
+                    short d = *(short*)(vt + 0x260);
+                    void (*fn)(void*, unsigned char) = *(void (**)(void*, unsigned char))(vt + 0x264);
+                    fn((char*)actor + d, *(unsigned char*)(pt + 0x18));
+                }
+            } else {
+                *(int*)(s + 0x90) = 0;
+                *(int*)(s + 0x8C) = 0;
+                if (mode == 2) {
+                    char* vt = *(char**)((char*)actor + 0x260);
+                    short d = *(short*)(vt + 0x268);
+                    void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 0x26C);
+                    fn((char*)actor + d, *(int*)(s + 0x80));
+                }
+                if (*(void**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) != 0 &&
+                    is_flag1_set_801282e4(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4))) {
+                    disablePhysics = 0;
+                    if (get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) == 0) {
+                        fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
+                        *(float*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 8) =
+                            *(float*)(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) + 0x24);
+                        *(float*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 12) =
+                            *(float*)(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) + 0x24);
+                    } else if (*(int*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 4) == 0) {
+                        fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
+                    }
+                }
+            }
+        }
+    }
+    if (is_ptr_nonzero_801280fc(*(void**)(s + 0x24))) {
+        fn_800D4588(__rf__17safe_ptrCFv(s + 0x1C), 0);
+        SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(s + 0x1C), 1);
+        if (disablePhysics != 0) {
+            fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 0);
+            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(s + 0x1C), lbl_8026F29C);
+            *(unsigned int*)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x21C) &= ~2u;
+        }
+    }
+}
+}
+
+extern "C" {
+extern void* __rf__17safe_ptrCFv(void*);
+extern void fn_800D4588(void*, int);
+extern void fn_800D45D4(void*, int);
+extern void SetNeverUpdates__6CActorFi(void*, int);
+extern void SetGravityEffect__6CActorf(void*, float);
+extern void fn_800CBBA0(void*, float);
+extern void fn_800C2D8C(void*, int);
+extern void* __ml__17safe_ptrCFv(void*);
+
+static inline bool safe_ptr_valid(void* sp) {
+    return *(void**)((char*)sp + 8) != 0;
+}
+
+// 0x801285B8 (260 bytes): fn_801285B8 — restore actor state saved in self and
+// unlink safe_ptr at self+0x1c if self+0x30 is nonzero.
+void fn_801285B8(void* self) {
+    char* s = (char*)self;
+    if (*(int*)(s + 0x30) != 0) {
+        if (safe_ptr_valid(s + 0x1c)) {
+            char* sp = s + 0x1c;
+            fn_800D4588(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x9c));
+            fn_800D45D4(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xa0));
+            SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x98) == 0);
+            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xa4));
+            *(int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21c) = *(int*)(s + 0xa8);
+            fn_800CBBA0(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xac));
+            if (*(int*)(s + 0xb0) != 0) {
+                fn_800C2D8C(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xb0));
+            }
+            *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x44) &= ~0x00040000u;
+        }
+        link__t8safe_ptr1Z6CActorP6CActor(s + 0x1c, 0);
+        *(int*)(s + 0x30) = 0;
+    }
+}
+}
+
+extern "C" {
+// 0x801286BC (304 bytes): fn_801286BC — detach actor and dispatch post-detach
+// behavior based on mode at self+0x78 (0..3).
+void fn_801286BC(void* self) {
+    char* s = (char*)self;
+    if (safe_ptr_valid(s + 0x1c)) {
+        char* actor = (char*)__ml__17safe_ptrCFv(s + 0x1c);
+        fn_801285B8(self);
+        switch (*(int*)(s + 0x78)) {
+        case 0: {
+            void* statePtr = *(void**)(actor + 0x144);
+            void* val = statePtr ? *(void**)statePtr : 0;
+            char* vt = *(char**)(actor + 0x260);
+            ((void (*)(void*, void*))(*(void**)(vt + 0x264)))(actor + *(short*)(vt + 0x260), 0);
+            vt = *(char**)(actor + 0x260);
+            ((void (*)(void*, void*))(*(void**)(vt + 0x264)))(actor + *(short*)(vt + 0x260), val);
+            break;
+        }
+        case 1:
+            fn_801282E4(self, actor);
+            break;
+        case 2: {
+            char* vt = *(char**)(actor + 0x260);
+            ((void (*)(void*, void*))(*(void**)(vt + 0x264)))(actor + *(short*)(vt + 0x260), 0);
+            vt = *(char**)(actor + 0x260);
+            ((void (*)(void*, void*))(*(void**)(vt + 0x26c)))(actor + *(short*)(vt + 0x268), *(void**)(s + 0x84));
+            break;
+        }
+        case 3: {
+            char* vt = *(char**)(actor + 0x260);
+            ((void (*)(void*))(*(void**)(vt + 0x1bc)))(actor + *(short*)(vt + 0x1b8));
+            break;
+        }
+        }
+    }
+}
+}
+
+extern "C" {
+extern void* __ml__17safe_ptrCFv(void*);
+
+// 0x801287EC (240 bytes): fn_801287EC — if safe_ptr at +28 is valid, dispatch
+// switch on state at +124 (cases 2, 3, 4).
+void fn_801287EC(void* self) {
+    char* sp = (char*)self + 28;
+    int valid = (*(int*)(sp + 8) != 0);
+    if (valid) {
+        char* actor = (char*)__ml__17safe_ptrCFv(sp);
+        switch (*(int*)((char*)self + 124)) {
+        case 1:
+            break;
+        case 2:
+            fn_801285B8(self);
+            fn_801282E4(self, actor);
+            break;
+        case 3: {
+            fn_801285B8(self);
+            char* vt1 = *(char**)(actor + 608);
+            short d1 = *(short*)(vt1 + 608);
+            void (*f1)(void*, int) = *(void (**)(void*, int))(vt1 + 612);
+            f1(actor + d1, 0);
+            char* vt2 = *(char**)(actor + 608);
+            short d2 = *(short*)(vt2 + 616);
+            void (*f2)(void*, int) = *(void (**)(void*, int))(vt2 + 620);
+            f2(actor + d2, *(int*)((char*)self + 136));
+            break;
+        }
+        case 4: {
+            fn_801285B8(self);
+            char* vt = *(char**)(actor + 608);
+            short d = *(short*)(vt + 440);
+            void (*f)(void*) = *(void (**)(void*))(vt + 444);
+            f(actor + d);
+            break;
+        }
+        }
+    }
+}
+}
+
+extern "C" {
+extern const float lbl_8026F2A0;
+extern const float lbl_8026F2A4;
+extern const float lbl_8026F2A8;
+extern void BuildAngles__15CSchizoRotationFRC10quaternion(void*, void*);
+extern float x_MinAngleDiff__Fff(float, float);
+extern int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(void*, void*, void*, void*, void*);
+extern void fn_8011A9FC(void*, void*);
+extern int SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(void*);
+extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
+
+struct Vec3_801288DC {
+    float x, y, z;
+};
+struct ColResp_801288DC {
+    int f0;
+    int f4;
+    int f8;
+    int pad[3];
+    int f18;
+    int pad2;
+};
+
+// 0x801288DC (1048 bytes): fn_801288DC — interpolate actor toward target state with collision sweep.
+int fn_801288DC(void* self, void* actor, float* pRem, float* pRetry, void* targetState, float dt) {
+    int done = 0;
+    if (dt <= lbl_8026F2A0 || *pRem >= dt - lbl_8026F2A0) {
+        done = 1;
+    }
+    Vec3_801288DC destPos;
+    destPos.x = lbl_8026F2A4;
+    destPos.y = lbl_8026F2A4;
+    destPos.z = lbl_8026F2A4;
+    Vec3_801288DC origPos = *(Vec3_801288DC*)((char*)actor + 0x48);
+    if (done) {
+        destPos = *(Vec3_801288DC*)targetState;
+        SetRotations__6CActorFRC7radian3(actor, (char*)targetState + 12);
+    } else {
+        destPos = origPos;
+        float t = *pRem / dt;
+        Vec3_801288DC rot;
+        if (*(int*)((char*)actor + 0xf4) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, (char*)actor + 0xf8);
+        } else {
+            rot = *(Vec3_801288DC*)((char*)actor + 0x108);
+        }
+        float d = (*(float**)((char*)self + 0x54))[0] - destPos.x;
+        if (d != lbl_8026F2A4) {
+            destPos.x += d * t;
+        }
+        d = (*(float**)((char*)self + 0x54))[1] - destPos.y;
+        if (d != lbl_8026F2A4) {
+            destPos.y += d * t;
+        }
+        d = (*(float**)((char*)self + 0x54))[2] - destPos.z;
+        if (d != lbl_8026F2A4) {
+            destPos.z += d * t;
+        }
+        float da = x_MinAngleDiff__Fff((*(float**)((char*)self + 0x54))[3], rot.x);
+        if (da != lbl_8026F2A4) {
+            rot.x += da * t;
+        }
+        da = x_MinAngleDiff__Fff((*(float**)((char*)self + 0x54))[4], rot.y);
+        if (da != lbl_8026F2A4) {
+            rot.y += da * t;
+        }
+        da = x_MinAngleDiff__Fff((*(float**)((char*)self + 0x54))[5], rot.z);
+        if (da != lbl_8026F2A4) {
+            rot.z += da * t;
+        }
+        SetRotations__6CActorFRC7radian3(actor, &rot);
+    }
+    float usedTime = done ? dt : *pRem;
+    volatile int doMove = 1;
+    if (doMove) {
+        ColResp_801288DC resp;
+        resp.f0 = 1;
+        resp.f4 = 0;
+        resp.f8 = 1;
+        resp.f18 = 0;
+        Vec3_801288DC delta;
+        delta.x = destPos.x - origPos.x;
+        delta.y = destPos.y - origPos.y;
+        delta.z = destPos.z - origPos.z;
+        while (resp.f0 != 0 && resp.f8 > 0) {
+            char col[0x68];
+            if (Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(actor, &delta, col, &resp, 0) != 0) {
+                resp.f0 = 0;
+            } else {
+                Vec3_801288DC tmp;
+                fn_8011A9FC(&tmp, col);
+                delta = tmp;
+            }
+            resp.f8--;
+        }
+        Vec3_801288DC diff;
+        diff.x = *(float*)((char*)actor + 0x48) - destPos.x;
+        diff.y = *(float*)((char*)actor + 0x4c) - destPos.y;
+        diff.z = *(float*)((char*)actor + 0x50) - destPos.z;
+        float eps = lbl_8026F2A8;
+        if (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z <= eps * eps ||
+            SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(self) == 1) {
+            SetPosition__6CActorFRC7vector3(actor, &destPos);
+            if (done) {
+                char* vt = *(char**)((char*)actor + 0x260);
+                short d1 = *(short*)(vt + 0x260);
+                void (*f1)(void*, unsigned char) = *(void (**)(void*, unsigned char))(vt + 0x264);
+                f1((char*)actor + d1, *(unsigned char*)((char*)targetState + 0x18));
+            }
+        } else {
+            *pRetry += usedTime;
+            done = 0;
+            SetPosition__6CActorFRC7vector3(actor, &origPos);
+        }
+    }
+    float rem = *pRem - dt;
+    float zero = lbl_8026F2A4;
+    *pRem = *max__H1Zf_5x_stdRCX01T1_RCX01(&rem, &zero);
+    return done;
 }
 }
 
@@ -1097,17 +2732,168 @@ void* fn_80128CF4(void*) {
 }
 
 extern "C" {
-// 0x80129114 (1148 bytes): fn_80129114
-void fn_80129114() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_8026F2B0;
+extern const float lbl_8026F2B4;
+extern const float lbl_8026F2B8;
+extern const float lbl_8026F2BC;
+extern const float lbl_8026F2C0;
+extern const float lbl_8026F2C4;
+extern const float lbl_8026F2C8;
+extern float x_sqrt__Ff(float);
+extern const float* fn_0x8022DBB4(const float*, const float*);
+extern void AddPhysics__6CActorFv(void*);
+extern float fn_800D5678(void*, void*);
+
+struct Vec3_80129114 {
+    float x, y, z;
+};
+
+static inline void sync_actor_rot_80129114(char* actor) {
+    *(unsigned char*)(actor + 0x32) |= 2;
+    if (*(int*)(actor + 0xf4) != 0) {
+        *(int*)(actor + 0xf4) = 0;
+        Vec3_80129114 tmp;
+        BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, actor + 0xf8);
+        *(Vec3_80129114*)(actor + 0x108) = tmp;
+    }
+}
+
+// 0x80129114 (1148 bytes): fn_80129114 — step actor position & yaw toward target snapshot.
+int fn_80129114(void* self, float dt) {
+    char* s = (char*)self;
+    char* actor = (char*)__ml__17safe_ptrCFv(s + 0x1c);
+    if (*(int*)(s + 0x8c) == 0) {
+        Vec3_80129114* target = *(Vec3_80129114**)(s + 0x54);
+        Vec3_80129114* pos = (Vec3_80129114*)(actor + 0x48);
+        Vec3_80129114 delta;
+        delta.x = target->x - pos->x;
+        delta.y = target->y - pos->y;
+        delta.z = target->z - pos->z;
+        float dist = x_sqrt__Ff(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+        if (dist <= lbl_8026F2B8) {
+            *(int*)(s + 0x8c) = 1;
+        } else {
+            float speed;
+            char* p1f4 = *(char**)(actor + 0x1f4);
+            if (p1f4 != 0 && *(float*)(p1f4 + 8) != lbl_8026F2C0) {
+                speed = *(float*)(p1f4 + 8);
+            } else {
+                speed = lbl_8026F2B0;
+            }
+            float step = speed * dt;
+            float invDist = lbl_8026F2C4 / dist;
+            delta.x *= invDist;
+            delta.y *= invDist;
+            delta.z *= invDist;
+            float moveDist = *fn_0x8022DBB4(&dist, &step);
+            delta.x *= moveDist;
+            delta.y *= moveDist;
+            delta.z *= moveDist;
+            if (*(void**)((char*)__rf__17safe_ptrCFv(s + 0x1c) + 0x1f4) != 0 &&
+                is_flag1_set_801282e4(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1c) + 0x1f4))) {
+                char* a = (char*)__rf__17safe_ptrCFv(s + 0x1c);
+                if (*(void**)(a + 0x114) == 0) {
+                    AddPhysics__6CActorFv(a);
+                }
+                Vec3_80129114* vel = (Vec3_80129114*)(*(char**)(a + 0x114) + 0x1c);
+                vel->x *= lbl_8026F2C8;
+                vel->y *= lbl_8026F2C8;
+                vel->z *= lbl_8026F2C8;
+                Vec3_80129114* accum = (Vec3_80129114*)((char*)__rf__17safe_ptrCFv(s + 0x1c) + 0x11c);
+                accum->x += delta.x;
+                accum->y += delta.y;
+                accum->z += delta.z;
+            } else {
+                Vec3_80129114 newPos;
+                newPos.x = pos->x + delta.x;
+                newPos.y = pos->y + delta.y;
+                newPos.z = pos->z + delta.z;
+                SetPosition__6CActorFRC7vector3(actor, &newPos);
+            }
+        }
+    }
+    if (*(int*)(s + 0x8c) != 0) {
+        SetPosition__6CActorFRC7vector3(actor, *(void**)(s + 0x54));
+    }
+    if (*(int*)(s + 0x90) == 0) {
+        float targetYaw;
+        if (*(int*)(s + 0x8c) != 0) {
+            targetYaw = *(float*)(*(char**)(s + 0x54) + 0x10);
+        } else {
+            targetYaw = fn_800D5678(actor, *(void**)(s + 0x54));
+        }
+        Vec3_80129114 rot;
+        if (*(int*)(actor + 0xf4) != 0) {
+            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, actor + 0xf8);
+        } else {
+            rot = *(Vec3_80129114*)(actor + 0x108);
+        }
+        float diff = x_MinAngleDiff__Fff(targetYaw, rot.y);
+        if (*(int*)(s + 0x8c) != 0 && (diff < lbl_8026F2C0 ? -diff : diff) <= lbl_8026F2BC) {
+            *(int*)(s + 0x90) = 1;
+        } else {
+            float turnSpeed;
+            char* p1f4 = *(char**)(actor + 0x1f4);
+            if (p1f4 != 0 && *(float*)(p1f4 + 0x1c) != lbl_8026F2C0) {
+                turnSpeed = *(float*)(p1f4 + 0x1c);
+            } else {
+                turnSpeed = lbl_8026F2B4;
+            }
+            float maxTurn = turnSpeed * dt;
+            float stepYaw;
+            if (diff < -maxTurn) {
+                stepYaw = -maxTurn;
+            } else if (diff > maxTurn) {
+                stepYaw = maxTurn;
+            } else {
+                stepYaw = diff;
+            }
+            sync_actor_rot_80129114(actor);
+            ((Vec3_80129114*)(actor + 0x108))->y += stepYaw;
+        }
+    }
+    if (*(int*)(s + 0x90) != 0) {
+        sync_actor_rot_80129114(actor);
+        ((Vec3_80129114*)(actor + 0x108))->y = *(float*)(*(char**)(s + 0x54) + 0x10);
+    }
+    return *(int*)(s + 0x8c) != 0 && *(int*)(s + 0x90) != 0;
 }
 }
 
 extern "C" {
-// 0x80129590 (1092 bytes): fn_80129590 — (int, int) signature for the wrapper
-// call sites below; body still a stub (Tier E).
-void fn_80129590(int, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8003C3E8(void*, int, int, ...);
+struct PropInitEntry {
+    int name;
+    int type;
+    int offset;
+    int extra;
+};
+extern int lbl_8030AB48[];
+extern int lbl_802A64F4, lbl_802A64F8, lbl_802A64FC, lbl_802A6524;
+extern int lbl_802A6520, lbl_802A6500, lbl_802A6508, lbl_802A6514;
+extern int lbl_802A650C, lbl_802A6518, lbl_802A6510, lbl_802A651C, lbl_802A6528;
+
+// 0x80129590 (1092 bytes): fn_80129590 — static init of 14-entry property table.
+void fn_80129590(int init, int prio) {
+    if ((unsigned int)prio != 0xFFFFu || init == 0) {
+        return;
+    }
+    PropInitEntry* p = (PropInitEntry*)lbl_8030AB48;
+    PropInitEntry tmp;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A64F4; tmp.type = 13; tmp.offset = 0x08; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A64F8; tmp.type = 13; tmp.offset = 0x10; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A64FC; tmp.type = 13; tmp.offset = 0x38; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6524; tmp.type = 13; tmp.offset = 0x48; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6520; tmp.type = 13; tmp.offset = 0x44; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6500; tmp.type = 13; tmp.offset = 0x50; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6508; tmp.type = 14; tmp.offset = 0x74; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6514; tmp.type = 15; tmp.offset = 0x80; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A650C; tmp.type = 14; tmp.offset = 0x78; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6518; tmp.type = 15; tmp.offset = 0x84; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6510; tmp.type = 14; tmp.offset = 0x7C; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A651C; tmp.type = 15; tmp.offset = 0x88; *p = tmp; p++;
+    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6528; tmp.type = 13; tmp.offset = 0x40; *p = tmp; p++;
+    fn_8003C3E8(p, 0, 16);
 }
 }
 
@@ -1151,9 +2937,25 @@ void fn_80129A40() {
 }
 
 extern "C" {
-// 0x80129A44 (124 bytes): fn_80129A44
-void fn_80129A44() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _g_Game;
+extern const char lbl_8026F268[];
+extern void LogWarning__5CGameFPCce(void*, const char*, ...);
+extern void* first_actor_by_name_var(void*, void*, void*, ...)
+    __asm__("FirstActorByName__10CActorTreeCFPCc");
+
+// 0x80129A44 (124 bytes): fn_80129A44 — lookup actor by name; if null log
+// warning and return 0, else attach via fn_801282E4 and return 1.
+int fn_80129A44(void* self, void* arg2) {
+    void* actor;
+    int result = 1;
+    first_actor_by_name_var(&actor, *(void**)((char*)arg2 + 172), *(void**)self);
+    if (actor == 0) {
+        result = 0;
+        LogWarning__5CGameFPCce(_g_Game, lbl_8026F268, *(void**)self);
+    } else {
+        fn_801282E4(self, actor);
+    }
+    return result;
 }
 }
 
@@ -1174,9 +2976,30 @@ void* fn_80129AC0(void* self) {
 }
 
 extern "C" {
-// 0x80129B0C (152 bytes): fn_80129B0C
-void fn_80129B0C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_8030AB48[];
+extern void* lbl_802A64F0;
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+extern void reserve__Q25x_std6stringFUi(void*, unsigned int);
+
+// 0x80129B0C (152 bytes): fn_80129B0C — try GetProperty(parser, self,
+// lbl_8030AB48); else virtual call parser->vt[368/372](lbl_802A64F0, &cap) and
+// reserve string at self[4].
+int fn_80129B0C(void* self, void* parser) {
+    int result = 0;
+    unsigned int cap = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8030AB48) != 0) {
+        result = 1;
+    } else {
+        char* vt = *(char**)parser;
+        short delta = *(short*)(vt + 368);
+        int (*fn)(void*, void*, unsigned int*) =
+            *(int (**)(void*, void*, unsigned int*))(vt + 372);
+        if (fn((char*)parser + delta, lbl_802A64F0, &cap) != 0) {
+            result = 1;
+            reserve__Q25x_std6stringFUi(*(void**)((char*)self + 4), cap);
+        }
+    }
+    return result;
 }
 }
 
@@ -1188,9 +3011,29 @@ void fn_80129BA4() {
 }
 
 extern "C" {
-// 0x80129BD0 (192 bytes): fn_80129BD0
-void fn_80129BD0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_8026F344;
+
+struct Vec3Init {
+    float x, y, z;
+    Vec3Init() : x(lbl_8026F344), y(lbl_8026F344), z(lbl_8026F344) {}
+};
+
+// 0x80129BD0 (192 bytes): fn_80129BD0 — initialize 10 vec3 members at
+// self+0x4..0x70 to lbl_8026F344 and return self.
+void* fn_80129BD0(void* self) {
+    float z = lbl_8026F344;
+    char* p = (char*)self;
+    float* v0 = (float*)(p + 0x04); v0[2] = z; v0[1] = z; v0[0] = z;
+    float* v1 = (float*)(p + 0x10); v1[2] = z; v1[1] = z; v1[0] = z;
+    float* v2 = (float*)(p + 0x1c); v2[2] = z; v2[1] = z; v2[0] = z;
+    float* v3 = (float*)(p + 0x28); v3[2] = z; v3[1] = z; v3[0] = z;
+    float* v4 = (float*)(p + 0x34); v4[2] = z; v4[1] = z; v4[0] = z;
+    float* v5 = (float*)(p + 0x40); v5[2] = z; v5[1] = z; v5[0] = z;
+    float* v6 = (float*)(p + 0x4c); v6[2] = z; v6[1] = z; v6[0] = z;
+    float* v7 = (float*)(p + 0x58); v7[2] = z; v7[1] = z; v7[0] = z;
+    float* v8 = (float*)(p + 0x64); v8[2] = z; v8[1] = z; v8[0] = z;
+    float* v9 = (float*)(p + 0x70); v9[2] = z; v9[1] = z; v9[0] = z;
+    return self;
 }
 }
 
@@ -1202,9 +3045,33 @@ void fn_80129C90() {
 }
 
 extern "C" {
-// 0x8012A390 (184 bytes): fn_8012A390
-void fn_8012A390() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026F590;
+
+// 0x8012A390 (184 bytes): fn_8012A390 — clamp self->f[16..18] to [-lim, +lim]
+// for each axis where lim = self->f[4..6] > lbl_8026F590.
+void fn_8012A390(void* self) {
+    float* f = (float*)self;
+    if (f[4] > *(volatile float*)&lbl_8026F590) {
+        if (f[16] > f[4]) {
+            f[16] = f[4];
+        } else if (f[16] < -f[4]) {
+            f[16] = -f[4];
+        }
+    }
+    if (f[5] > *(volatile float*)&lbl_8026F590) {
+        if (f[17] > f[5]) {
+            f[17] = f[5];
+        } else if (f[17] < -f[5]) {
+            f[17] = -f[5];
+        }
+    }
+    if (f[6] > *(volatile float*)&lbl_8026F590) {
+        if (f[18] > f[6]) {
+            f[18] = f[6];
+        } else if (f[18] < -f[6]) {
+            f[18] = -f[6];
+        }
+    }
 }
 }
 
@@ -1221,23 +3088,63 @@ int fn_8012A448(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8012A480 (172 bytes): fn_8012A480
-void fn_8012A480() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026F594;
+extern float lbl_8026F598;
+extern float lbl_8026F59C;
+extern float lbl_8026F5A0;
+
+static inline bool angular_in_range(float v) {
+    return v > lbl_8026F594 && v < lbl_8026F598;
+}
+
+// 0x8012A480 (172 bytes): fn_8012A480 — return 1 if none of self->f[1..3] are
+// strictly inside (lbl_8026F594, lbl_8026F598).
+int fn_8012A480(void* self) {
+    float* f = (float*)self;
+    int any = 0;
+    if (angular_in_range(f[1]) || angular_in_range(f[2]) || angular_in_range(f[3])) {
+        any = 1;
+    }
+    return any ^ 1;
 }
 }
 
 extern "C" {
-// 0x8012A52C (172 bytes): fn_8012A52C
-void fn_8012A52C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+
+// 0x8012A52C (172 bytes): fn_8012A52C — parse AngularPhysics property; if
+// matched, clamp self->f[4..6] <= lbl_8026F59C to lbl_8026F5A0.
+int fn_8012A52C(void* self, void* parser) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026F430) != 0) {
+        float thresh = lbl_8026F59C;
+        result = 1;
+        if (*(float*)((char*)self + 16) <= thresh) {
+            *(float*)((char*)self + 16) = lbl_8026F5A0;
+        }
+        if (*(float*)((char*)self + 20) <= thresh) {
+            *(float*)((char*)self + 20) = lbl_8026F5A0;
+        }
+        if (*(float*)((char*)self + 24) <= thresh) {
+            *(float*)((char*)self + 24) = lbl_8026F5A0;
+        }
+    }
+    return result;
 }
 }
 
 extern "C" {
+extern const float lbl_8026F5A4;
+extern const float lbl_8026F5A8;
+
 // 0x8012A5D8 (40 bytes): __ct__16CTumblingPhysicsFv
-void __ct__16CTumblingPhysicsFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* __ct__16CTumblingPhysicsFv(void* self) {
+    float* f = (float*)self;
+    f[0] = lbl_8026F5A4;
+    f[1] = lbl_8026F5A8;
+    f[2] = lbl_8026F5A8;
+    f[3] = lbl_8026F5A8;
+    return self;
 }
 }
 
@@ -1260,9 +3167,26 @@ void* fn_8012A600(void* self) {
 }
 
 extern "C" {
-// 0x8012A628 (136 bytes): fn_8012A628
-void fn_8012A628() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_8026F62C[];
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+extern float lbl_8026F690;
+extern float lbl_8026F694;
+
+// 0x8012A628 (136 bytes): fn_8012A628 — parse FloatingPhysics property; if
+// matched, replace sentinel lbl_8026F690 at +8/+12 with lbl_8026F694.
+int fn_8012A628(void* self, void* parser) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026F62C) != 0) {
+        float sentinel = lbl_8026F690;
+        result = 1;
+        if (*(float*)((char*)self + 8) == sentinel) {
+            *(float*)((char*)self + 8) = lbl_8026F694;
+        }
+        if (*(float*)((char*)self + 12) == sentinel) {
+            *(float*)((char*)self + 12) = lbl_8026F694;
+        }
+    }
+    return result;
 }
 }
 
@@ -1291,12 +3215,9 @@ extern void Clear__7CEffectFv(void*);
 // the list at self+8 via fn_80249198 (stack slot at r1+8 passed as the
 // allocator ref), then Clear__7CEffectFv(self); returns self.
 void* __ct__7CEffectFv(void* self) {
-    ((volatile int*)self)[0] = 0;
+    ((int*)self)[0] = 0;
     char a;
-    char* pa = &a;
-    char* list = (char*)self;
-    list += 8;
-    fn_80249198(list, pa);
+    fn_80249198((char*)self + 8, &a);
     Clear__7CEffectFv(self);
     return self;
 }
@@ -1339,9 +3260,42 @@ void Clear__7CEffectFv(void* self) {
 }
 
 extern "C" {
-// 0x8012AEDC (244 bytes): fn_8012AEDC
+extern void fn_80236174(void*, int, int);
+extern const float lbl_8026F890;
+extern const float lbl_8026F894;
+extern const float lbl_8026F898;
+
+// 0x8012AEDC (244 bytes): fn_8012AEDC — reset string hash, float fields, and
+// four flag bits via fn_80236174.
 void fn_8012AEDC(void* self) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    int* ip = (int*)self;
+    float* fp = (float*)self;
+    ip[2] = 0;
+    {
+        XStrMember tmp;
+        __as__11CStringHashFRCQ25x_std6string(self, &tmp);
+    }
+    char pad[5];
+    void* ppad = pad;
+    (void)ppad;
+    float f31 = lbl_8026F890;
+    float f0 = lbl_8026F894;
+    ip[3] = 0;
+    ip[4] = 0;
+    fp[5] = f31;
+    ip[1] = 0;
+    fp[7] = f31;
+    fp[8] = f31;
+    fp[6] = f0;
+    ip[46] = 1;
+    fn_80236174(self, 1, 0);
+    fn_80236174(self, 2, 0);
+    ip[15] = 0;
+    fp[11] = f31;
+    fp[12] = lbl_8026F898;
+    fn_80236174(self, 4, 1);
+    fp[47] = f31;
+    fn_80236174(self, 8, 1);
 }
 }
 
@@ -1360,9 +3314,17 @@ void* fn_8012AFD0(void* self) {
 }
 
 extern "C" {
-// 0x8012B010 (64 bytes): fn_8012B010
-void fn_8012B010() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8026F8C4;
+extern float lbl_8026F8C8;
+
+// 0x8012B010 (64 bytes): fn_8012B010 — if self->f[6] <= lbl_8026F8C4, compute
+// (g_Game->p9c->f28 * lbl_8026F8C8)^2 and store to self->f[6].
+void fn_8012B010(void* self) {
+    if (*(float*)((char*)self + 24) <= lbl_8026F8C4) {
+        char* p = *(char**)((char*)_g_Game + 156);
+        float v = *(float*)(p + 40) * lbl_8026F8C8;
+        *(float*)((char*)self + 24) = v * v;
+    }
 }
 }
 
@@ -1388,57 +3350,392 @@ int fn_8012B050(const char* name) {
 }
 
 extern "C" {
-// 0x8012B0B4 (284 bytes): fn_8012B0B4
-void fn_8012B0B4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern char _11CEmitSimple_virtual_table[];
+extern char _5CEmit_virtual_table[];
+extern void safe_list_effect_item_begin(void*, void*, ...);
+extern void KillSimpleParticle(void*, void*, void*, void*);
+extern void fn_8012BC1C(void*, void*);
+extern void fn_8008D96C(void*);
+extern void safe_safe_ptr_actor_dtor(void*, int);
+extern void fn_8009DC18(void*, int);
+
+// 0x8012B0B4 (284 bytes): fn_8012B0B4 — CEmitSimple dtor: kill active
+// particles in all chunks, free chunks via fn_8012BC1C, teardown CEmit base.
+void fn_8012B0B4(void* self, int flags) {
+    char* s = (char*)self;
+    *(void**)(s + 452) = _11CEmitSimple_virtual_table;
+    char* eff = *(char**)(s + 488);
+    if (eff != 0) {
+        char* it;
+        safe_list_effect_item_begin(&it, *(char**)(eff + 60) + 8);
+        void* item = *(void**)(it + 8);
+        while (*(char**)(s + 540) != 0) {
+            char* chunk = *(char**)(s + 540);
+            char* end = chunk + 416;
+            char* cur = chunk + 8;
+            while (cur != end) {
+                int active = (*(unsigned int*)(cur + 8) & 0x40000000u) != 0;
+                if (active) {
+                    KillSimpleParticle(self, cur, item, *(void**)(s + 540));
+                }
+                cur += 68;
+            }
+            char* head = *(char**)(s + 540);
+            *(void**)(s + 540) = *(void**)head;
+            fn_8012BC1C(self, head);
+            *(int*)(s + 536) = *(int*)(s + 536) - 1;
+        }
+    }
+    *(void**)(s + 452) = _5CEmit_virtual_table;
+    fn_8008D96C(self);
+    __dl__19CGameClassAllocatorPv(self);
+    safe_safe_ptr_actor_dtor(s + 464, 2);
+    fn_8009DC18(self, flags);
 }
 }
 
 extern "C" {
-// 0x8012B1D0 (292 bytes): fn_8012B1D0
-void fn_8012B1D0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80095534(void*, void*, float);
+extern void safe_list_effect_item_begin(void*, void*, ...);
+
+static inline bool particle_is_active(char* p) {
+    return (*(unsigned int*)(p + 8) & 0x40000000u) != 0;
+}
+
+// 0x8012B1D0 (292 bytes): fn_8012B1D0 — update counters, count active
+// particles across 6-slot chunks at self+0x21c, and invoke virtual +0x28 on
+// child emitters linked via +0x208/+0x1a8.
+void fn_8012B1D0(void* self) {
+    char* s = (char*)self;
+    void* it;
+    char* eff = *(char**)(s + 0x1e8);
+    safe_list_effect_item_begin(&it, *(char**)(eff + 0x3c) + 8);
+    char* item = *(char**)((char*)it + 8);
+    fn_80095534(*(void**)(s + 0x44), self, *(float*)(*(char**)(s + 0x48) + 4) - *(float*)(s + 0xc));
+    (*(int*)(*(char**)(s + 0x44) + 0xe8))++;
+    (*(int*)(*(char**)(s + 0x48) + 0xae0))++;
+    (*(int*)(*(char**)(s + 0x1e8) + 0x28))++;
+    for (char* chunk = *(char**)(s + 0x21c); chunk != 0; chunk = *(char**)chunk) {
+        char* p = chunk + 8;
+        char* end = chunk + 0x1a0;
+        while (p != end) {
+            if (particle_is_active(p)) {
+                (*(int*)(item + 0xe8))++;
+            }
+            p += 0x44;
+        }
+    }
+    for (char* child = *(char**)(s + 0x208); child != 0; child = *(char**)(child + 0x1a8)) {
+        char* vt = *(char**)(child + 0x1c4);
+        ((void (*)(void*))(*(void**)(vt + 0x2c)))(child + *(short*)(vt + 0x28));
+    }
 }
 }
 
 extern "C" {
+extern void Spawn__5CEmitFRC14CSpawnParticle(void*, void*);
+extern void safe_list_effect_item_begin(void*, void*, ...);
+extern int fn_802269FC(void*, int);
+extern float Evaluate__23CParticleFormulaHandlerFPCcPi(const char*, int*);
+extern const float lbl_8026F940;
+extern const float lbl_8026F944;
+extern const float lbl_8026F948;
+extern const float lbl_8026F94C;
+
 // 0x8012B2F4 (280 bytes): Spawn__11CEmitSimpleFRC14CSpawnParticle
-void Spawn__11CEmitSimpleFRC14CSpawnParticle() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void Spawn__11CEmitSimpleFRC14CSpawnParticle(void* self, void* spawn) {
+    char* s = (char*)self;
+    Spawn__5CEmitFRC14CSpawnParticle(self, spawn);
+    void* it;
+    char* eff = *(char**)(s + 0x1e8);
+    safe_list_effect_item_begin(&it, *(char**)(eff + 0x3c) + 8);
+    char* item = *(char**)((char*)it + 8);
+    fn_80236174(*(void**)(s + 0x1e8), 0x40, 1);
+    *(int*)(s + 0x218) = 0;
+    *(int*)(s + 0x21c) = 0;
+    if (fn_802269FC(item, 0x40) != 0) {
+        *(float*)(s + 0x224) = *(float*)(*(char**)(s + 0x48) + 0x40);
+    } else {
+        *(float*)(s + 0x224) = lbl_8026F940;
+    }
+    *(float*)(s + 0x224) *= *(float*)(item + 0x110);
+    *(float*)(s + 0x224) *= *(float*)(item + 0x104);
+    const char* formula = *(const char**)(item + 0x1fc);
+    if (formula[0] == 0) {
+        *(float*)(s + 0x228) = lbl_8026F944;
+    } else {
+        int dummy;
+        float val = Evaluate__23CParticleFormulaHandlerFPCcPi(formula, &dummy);
+        *(float*)(s + 0x228) = val;
+        if (val < lbl_8026F948) {
+            *(float*)(s + 0x228) = lbl_8026F948;
+        } else if (val > lbl_8026F944) {
+            *(float*)(s + 0x228) = lbl_8026F944;
+        }
+    }
+    float f = *(float*)(s + 0x228) * lbl_8026F94C;
+    *(volatile float*)(s + 0x220) = *(float*)(s + 0xc);
+    *(volatile float*)(s + 0x228) = f;
 }
 }
 
 extern "C" {
-// 0x8012B40C (340 bytes): fn_8012B40C
-void fn_8012B40C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int x_rand__Fv();
+extern void* fn_800A3898(void*);
+extern int fn_800A2130(void*, int, int, int);
+extern void* __nw__FUiP23x_std_PlacementNewDummy(unsigned int, void*);
+extern void __ct__15CSimpleParticleFv(void*);
+
+// 0x8012B40C (340 bytes): fn_8012B40C — CEmitSimple::FreeRandom: either unlink
+// and free a random chunk (when flag != 0) or kill a random active particle.
+int fn_8012B40C(void* self, int freeChunk) {
+    char* s = (char*)self;
+    char* it;
+    char* eff = *(char**)(s + 488);
+    safe_list_effect_item_begin(&it, *(char**)(eff + 60) + 8);
+    void* item = *(void**)(it + 8);
+    if (*(void**)(s + 540) == 0) {
+        return 0;
+    }
+    if (freeChunk != 0) {
+        int r = x_rand__Fv() % *(int*)(s + 536);
+        char* chunk;
+        if (r == 0) {
+            chunk = *(char**)(s + 540);
+            *(void**)(s + 540) = *(void**)chunk;
+        } else {
+            char* cur = *(char**)(s + 540);
+            char* prev = 0;
+            while (r > 0) {
+                prev = cur;
+                cur = *(char**)cur;
+                r--;
+            }
+            chunk = cur;
+            *(void**)prev = *(void**)chunk;
+        }
+        fn_8012BC1C(self, chunk);
+        *(int*)(s + 536) = *(int*)(s + 536) - 1;
+        return 0;
+    }
+    int target = x_rand__Fv() % *(int*)(s + 508);
+    char* chunk = *(char**)(s + 540);
+    while (chunk != 0) {
+        char* cur = chunk + 8;
+        char* end = chunk + 416;
+        while (cur != end) {
+            int active = (*(unsigned int*)(cur + 8) & 0x40000000u) != 0;
+            if (active) {
+                if (target == 0) {
+                    KillSimpleParticle(self, cur, item, chunk);
+                    return 1;
+                }
+                target--;
+            }
+            cur += 68;
+        }
+        chunk = *(char**)chunk;
+    }
+    return 0;
 }
 }
 
 extern "C" {
-// 0x8012B560 (328 bytes): fn_8012B560
-void fn_8012B560() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012B560 (328 bytes): fn_8012B560 — CEmitSimple::AllocParticle: allocate a
+// new 6-slot chunk if full, then return first inactive slot and increment count.
+void* fn_8012B560(void* self, int priority) {
+    char* s = (char*)self;
+    if (*(int*)(s + 508) == *(int*)(s + 536) * 6) {
+        char* pool = *(char**)(*(char**)(s + 72) + 17472);
+        char* chunk = (char*)fn_800A3898(pool);
+        if (chunk == 0) {
+            if (priority != 4 && fn_800A2130(*(void**)(s + 72), priority, 1, 1) != 0) {
+                fn_800A3898(*(void**)(*(char**)(s + 72) + 17472));
+            }
+            chunk = 0;
+        } else {
+            *(int*)(chunk + 4) = 0;
+            char* cur = chunk + 8;
+            char* end = chunk + 416;
+            while (cur < end) {
+                void* p = __nw__FUiP23x_std_PlacementNewDummy(68, cur);
+                __ct__15CSimpleParticleFv(p);
+                cur += 68;
+            }
+        }
+        if (chunk == 0) {
+            return 0;
+        }
+        *(void**)chunk = *(void**)(s + 540);
+        *(void**)(s + 540) = chunk;
+        *(int*)(s + 536) = *(int*)(s + 536) + 1;
+    }
+    char* chunk = *(char**)(s + 540);
+    int cnt;
+    while (chunk != 0) {
+        cnt = *(int*)(chunk + 4);
+        if (cnt != 6) {
+            break;
+        }
+        chunk = *(char**)chunk;
+    }
+    if (chunk == 0) {
+        return 0;
+    }
+    char* slot = chunk + 8;
+    while ((*(unsigned int*)(slot + 8) & 0x40000000u) != 0) {
+        slot += 68;
+    }
+    *(int*)(chunk + 4) = cnt + 1;
+    return slot;
 }
 }
 
 extern "C" {
-// 0x8012B6A8 (288 bytes): fn_8012B6A8
-void fn_8012B6A8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float x_frand__Fff(float, float);
+extern int fn_800A3148(void*, int, int);
+extern int fn_800A2130(void*, int, int, int);
+extern void fn_80249334(void*, void*, void*, float, void*, void*);
+extern const float lbl_8026F950;
+extern const float lbl_8026F954;
+
+// 0x8012B6A8 (288 bytes): fn_8012B6A8 — probabilistic particle emit check,
+// priority budget check, allocate particle via fn_8012B560, and initialize via fn_80249334.
+int fn_8012B6A8(void* self, void* a2, void* a3, float dt) {
+    char* s = (char*)self;
+    void* it[3];
+    char* eff = *(char**)(s + 0x1e8);
+    safe_list_effect_item_begin(it, *(char**)(eff + 0x3c) + 8);
+    char* item = *(char**)((char*)it[0] + 8);
+    if (*(float*)(*(char**)(s + 0x1e8) + 0x30) > lbl_8026F950) {
+        if (x_frand__Fff(lbl_8026F950, lbl_8026F954) > *(float*)(*(char**)(s + 0x1e8) + 0x30)) {
+            return 1;
+        }
+    }
+    if (fn_800A3148(*(void**)(s + 0x48), *(int*)(item + 8), 1) != 0) {
+        return 1;
+    }
+    char* mgr = *(char**)(s + 0x48);
+    if (*(int*)(mgr + 0x20) + *(int*)(mgr + 0x28) >= *(int*)(mgr + 0x14)) {
+        int prio = *(int*)(item + 8);
+        if (prio != 4) {
+            if (fn_800A2130(mgr, prio, 0, 1) == 0) {
+                return 1;
+            }
+        }
+    }
+    void* p = fn_8012B560(self, *(int*)(item + 8));
+    if (p == 0) {
+        return 0;
+    }
+    fn_80249334(self, p, item, dt, a2, a3);
+    return 1;
 }
 }
 
 extern "C" {
-// 0x8012B7C8 (404 bytes): fn_8012B7C8
-void fn_8012B7C8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80087348(void*, float);
+extern int fn_802269FC(void*, int);
+extern void KillSimpleParticle(void*, void*, void*, void*);
+extern void fn_80249F18(void*, void*, void*, void*, float);
+extern void fn_800A5874(void*, int);
+extern void fn_800A4184(void*, void*);
+
+static inline bool is_simple_particle_active(char* p) {
+    return (*(unsigned int*)(p + 8) & 0x40000000u) ? true : false;
+}
+
+// 0x8012B7C8 (404 bytes): fn_8012B7C8 — CEmitSimple::Update(float time).
+void fn_8012B7C8(void* self, float time) {
+    char* s = (char*)self;
+    char* it[3];
+    char* eff = *(char**)(s + 0x1E8);
+    safe_list_effect_item_begin(it, *(char**)(eff + 0x3C) + 8);
+    char* item = *(char**)(it[0] + 8);
+    fn_80087348(self, time);
+    char* first = *(char**)(s + 0x21C);
+    if (first != 0) {
+        char* chunk = first;
+        char* prev = 0;
+        char* toFree = 0;
+        do {
+            char* cur = chunk + 8;
+            char* end = chunk + 0x1A0;
+            while (cur != end) {
+                if (is_simple_particle_active(cur)) {
+                    if (fn_802269FC(item, 4) != 0 && (time - *(float*)(cur + 0xC)) > *(float*)(item + 0x7C)) {
+                        KillSimpleParticle(self, cur, item, chunk);
+                    } else {
+                        fn_80249F18(self, cur, item, chunk, time);
+                    }
+                }
+                cur += 0x44;
+            }
+            if (*(int*)(chunk + 4) == 0) {
+                toFree = chunk;
+            } else {
+                prev = chunk;
+            }
+            chunk = *(char**)chunk;
+            if (toFree != 0) {
+                if (prev != 0) {
+                    *(char**)prev = chunk;
+                } else {
+                    *(char**)(s + 0x21C) = chunk;
+                }
+                char* p = toFree + 8;
+                char* pend = toFree + 0x1A0;
+                while (p < pend) {
+                    fn_800A5874(p, 2);
+                    p += 0x44;
+                }
+                fn_800A4184(*(void**)(*(char**)(s + 0x48) + 0x4440), toFree);
+                toFree = 0;
+                *(int*)(s + 0x218) = *(int*)(s + 0x218) - 1;
+            }
+        } while (chunk != 0);
+        *(float*)(s + 0x220) = time;
+    }
 }
 }
 
-// 0x8012B95C (328 bytes): CEmitSimple::Render
-void CEmitSimple::Render() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+extern void fn_8009D4D0(void*);
+extern void safe_attach_entry(void*, int, int);
+
+// 0x8012B95C (328 bytes): CEmitSimple::Render — attach emitter entry to
+// CRenderParticleTable if visible and non-empty. Retail :: name via safe-name
+// wrapper + sym_fixups rename.
+void safe_cemit_simple_render(void* self) {
+    char* s = (char*)self;
+    char* it;
+    char* eff = *(char**)(s + 488);
+    safe_list_effect_item_begin(&it, *(char**)(eff + 60) + 8);
+    char* item = *(char**)(it + 8);
+    char* table = *(char**)(*(char**)(s + 72) + 112);
+    fn_8009D4D0(self);
+    int hidden = (*(unsigned int*)(s + 8) & 0x00010000u) != 0;
+    if (!hidden && *(void**)(s + 540) != 0 && *(int*)(s + 508) != 0) {
+        char* vec = table + 4;
+        int curCount = *(int*)table;
+        unsigned int cap = (*(char**)(vec + 8) - *(char**)(vec + 4)) / 120;
+        if ((unsigned int)(curCount + 2) < cap) {
+            *(int*)(*(char**)(vec + 4) + curCount * 120 + 112) = 8;
+            int idx = *(int*)table;
+            *(int*)table = idx + 1;
+            char* entry = *(char**)(vec + 4) + idx * 120;
+            *(unsigned int*)(entry + 112) |= *(unsigned int*)(item + 368);
+            char* it2;
+            char* eff2 = *(char**)(s + 488);
+            safe_list_effect_item_begin(&it2, *(char**)(eff2 + 60) + 8);
+            char* item2 = *(char**)(it2 + 8);
+            char* mgr = *(char**)(*(char**)(s + 72) + 108);
+            *(int*)(item2 + 444) = (*(int**)(mgr + 144))[*(int*)(item2 + 592)];
+            safe_attach_entry(table, idx, *(int*)(item + 592));
+            *(void**)(entry + 108) = self;
+        }
+    }
+}
 }
 
 extern "C" {
@@ -1449,11 +3746,10 @@ extern char _11CEmitSimple_virtual_table[];
 // vtable at +452, zero +536/+540, set bit 1 at +8; return self.
 void* __ct__11CEmitSimpleFv(void* self) {
     __ct__5CEmitFv(self);
-    int flags = *(int*)((char*)self + 8) | 2;
     *(void**)((char*)self + 452) = _11CEmitSimple_virtual_table;
-    *(int*)((char*)self + 536) = 0;
-    *(int*)((char*)self + 8) = flags;
     *(int*)((char*)self + 540) = 0;
+    *(int*)((char*)self + 536) = 0;
+    *(int*)((char*)self + 8) |= 2;
     return self;
 }
 }
@@ -1470,9 +3766,36 @@ void fn_8012BAF8(void* self) {
 }
 
 extern "C" {
-// 0x8012BB34 (232 bytes): fn_8012BB34
-void fn_8012BB34() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012BB34 (232 bytes): fn_8012BB34 — count active particles (bit 0x40000000
+// in 68-byte slots of 416-byte chunks at +540), add to *outCount, recurse over
+// child emitters at +520 via virtual call (+452 -> +64/+68).
+void fn_8012BB34(void* self, int* outCount, void* a3, void* a4, int* outEmitters) {
+    (*outEmitters)++;
+    int count = 0;
+    char* chunk = *(char**)((char*)self + 540);
+    while (chunk != 0) {
+        char* cur = chunk + 8;
+        char* end = chunk + 416;
+        char* next = *(char**)chunk;
+        while (cur != end) {
+            int active = (*(unsigned int*)(cur + 8) & 0x40000000u) != 0;
+            if (active) {
+                count++;
+            }
+            cur += 68;
+        }
+        chunk = next;
+    }
+    *outCount += count;
+    char* child = *(char**)((char*)self + 520);
+    while (child != 0) {
+        char* vt = *(char**)(child + 452);
+        short d = *(short*)(vt + 64);
+        void (*fn)(void*, int*, void*, void*, int*) =
+            *(void (**)(void*, int*, void*, void*, int*))(vt + 68);
+        fn(child + d, outCount, a3, a4, outEmitters);
+        child = *(char**)(child + 424);
+    }
 }
 }
 
@@ -1495,9 +3818,33 @@ void fn_8012BC1C(void* self, void* arr) {
 }
 
 extern "C" {
-// 0x8012BC80 (168 bytes): fn_8012BC80
-void fn_8012BC80() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void safe_list_effect_item_begin(void*, void*, ...);
+extern void fn_801F84D4(void*, void*);
+extern void fn_8024A4C4(void*, void*, void*);
+extern void fn_801F84D8();
+
+// 0x8012BC80 (168 bytes): fn_8012BC80 — render particle chunks at self[540]:
+// begin effect item list, call fn_801F84D4, iterate 68-byte items in each
+// 416-byte chunk via fn_8024A4C4, finish with fn_801F84D8.
+void fn_8012BC80(void* self) {
+    char* it;
+    char* p = *(char**)((char*)self + 488);
+    safe_list_effect_item_begin(&it, *(char**)(p + 60) + 8);
+    char* item = *(char**)(it + 8);
+    if (*(void**)((char*)self + 540) != 0) {
+        fn_801F84D4(*(void**)(item + 368), *(void**)(item + 444));
+        char* chunk = *(char**)((char*)self + 540);
+        while (chunk != 0) {
+            char* cur = chunk + 8;
+            char* end = chunk + 416;
+            while (cur != end) {
+                fn_8024A4C4(self, cur, item);
+                cur += 68;
+            }
+            chunk = *(char**)chunk;
+        }
+        fn_801F84D8();
+    }
 }
 }
 
@@ -1528,8 +3875,8 @@ extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 void Clear__14CSpawnParticleFf(void* self, float a) {
     char* s = (char*)self;
     int zero = 0;
-    float g = *(volatile float*)&lbl_8026FCA8;
     *(volatile int*)s = zero;
+    float g = lbl_8026FCA8;
     *(volatile int*)(s + 4) = zero;
     *(volatile int*)(s + 8) = zero;
     *(volatile int*)(s + 12) = zero;
@@ -1548,65 +3895,453 @@ void Clear__14CSpawnParticleFf(void* self, float a) {
 }
 
 extern "C" {
-// 0x8012BDEC (244 bytes): fn_8012BDEC
-void fn_8012BDEC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+static inline int list_iter_neq(void* a, void* b) {
+    return a != b;
+}
+
+extern char lbl_802B1648[];
+extern void fn_8012C2C8(void*);
+extern void __builtin_vec_delete(void*);
+extern void fn_8024AD00(void*, int);
+extern void fn_8023B580(void*, int);
+extern void fn_8024ADA8(void*, void*, ...);
+extern void fn_8024ADB8(void*, void*, ...);
+extern void fn_8023B660(void*);
+extern int lbl_802AA8E0[];
+
+// 0x8012BDEC (244 bytes): fn_8012BDEC — CDefraggingMemoryManager dtor.
+void fn_8012BDEC(void* self, int flags) {
+    *(void**)((char*)self + 20) = lbl_802B1648;
+    fn_8012C2C8(self);
+    void* it;
+    void* end;
+    fn_8024ADA8(&it, (char*)self + 24);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        __builtin_delete(*(void**)((char*)it + 8));
+        it = *(void**)it;
+    }
+    if (*(void**)((char*)self + 44) != 0) {
+        __builtin_vec_delete(*(void**)((char*)self + 44));
+    }
+    *(int*)((char*)self + 52) = 0;
+    *(int*)((char*)self + 56) = 0;
+    *(void**)((char*)self + 44) = 0;
+    fn_8024AD00((char*)self + 24, 2);
+    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
-// 0x8012BEE0 (468 bytes): fn_8012BEE0
-void fn_8012BEE0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+struct DefragIter;
+extern void safe_find_best_fit_var(void*, void*, unsigned int, ...) __asm__("safe_find_best_fit");
+extern void fn_8012C0B4_val(void*, void*, DefragIter, unsigned int, void*, void*, ...) __asm__("fn_8012C0B4");
+extern void* fn_8012CC28_val(void*, DefragIter) __asm__("fn_8012CC28");
+extern void ignore_arena_count__FRCUi(const unsigned int*);
+extern void fn_8024ADB8(void*, void*, ...);
+
+// 0x8012BEE0 (468 bytes): fn_8012BEE0 — CDefraggingMemoryManager::Allocate:
+// free/defrag until FindBestFit succeeds, split block via fn_8012C0B4, add to +60.
+void* fn_8012BEE0(void* self, unsigned int size, void* a3, void* a4) {
+    char* s = (char*)self;
+    char* list = s + 24;
+    void* it;
+    unsigned int used1;
+    void* found1;
+    void* end1;
+    int defragRes;
+    void* found2;
+    void* end2;
+    unsigned int used2;
+    void* split;
+    fn_8024ADB8(&it, list);
+    if (*(int*)(s + 0x40) != 0) {
+        while (*(unsigned int*)(s + 0x30) - *(unsigned int*)(s + 0x3c) < size) {
+            used1 = *(unsigned int*)(s + 0x3c);
+            typedef void (*DefragCb)(void*, void*, unsigned int);
+            DefragCb cb = *(DefragCb*)(s + 0x34);
+            cb(self, *(void**)(s + 0x38), size - (*(unsigned int*)(s + 0x30) - *(unsigned int*)(s + 0x3c)));
+            ignore_arena_count__FRCUi(&used1);
+        }
+    retry1:
+        safe_find_best_fit_var(&found1, self, size);
+        it = found1;
+        fn_8024ADB8(&end1, list);
+        if (it == end1) {
+            char* vt = *(char**)(s + 0x14);
+            defragRes = ((int (*)(void*))(*(void**)(vt + 0x24)))(s + *(short*)(vt + 0x20));
+            UNREF__FRCi(&defragRes);
+            goto retry1;
+        }
+    } else {
+    retry2:
+        safe_find_best_fit_var(&found2, self, size);
+        it = found2;
+        fn_8024ADB8(&end2, list);
+        if (it == end2) {
+            used2 = *(unsigned int*)(s + 0x3c);
+            ignore_arena_count__FRCUi(&used2);
+            typedef void (*DefragCb)(void*, void*, unsigned int);
+            DefragCb cb = *(DefragCb*)(s + 0x34);
+            cb(self, *(void**)(s + 0x38), size);
+            goto retry2;
+        }
+    }
+    struct DefragIterLocal {
+        void* node;
+    };
+    DefragIterLocal itCopy;
+    itCopy.node = *(void* volatile*)&it;
+    ((void (*)(void*, void*, DefragIterLocal, unsigned int, void*, void*, ...))fn_8012C0B4_val)(
+        &split, self, itCopy, size, a3, a4);
+    *(unsigned int*)(s + 0x3c) += size;
+    DefragIterLocal spCopy;
+    spCopy.node = split;
+    return ((void* (*)(void*, DefragIterLocal))fn_8012CC28_val)(self, spCopy);
 }
 }
 
 extern "C" {
-// 0x8012C0B4 (364 bytes): fn_8012C0B4
-void fn_8012C0B4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+struct DefragIter {
+    void* node;
+};
+
+struct DefragBlockInfo {
+    unsigned int size;
+    void* ptr;
+    void* fn;
+    void* user1;
+    void* user2;
+    int inUse;
+    DefragBlockInfo(unsigned int sz, void* p, void* f = 0, void* u1 = 0, void* u2 = 0, int iu = 0)
+        : size(sz), ptr(p), fn(f), user1(u1), user2(u2), inUse(iu) {}
+    DefragBlockInfo(void* p, void* f, void* u1, void* u2, int iu)
+        : ptr(p), fn(f), user1(u1), user2(u2), inUse(iu) {}
+    static inline void* operator new(unsigned int sz) {
+        return __nw__FUi(sz);
+    }
+};
+
+extern int x_memcpy__FPvPCvi(void*, const void*, int);
+extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("fn_8024ADC4");
+extern void fn_8024ACFC(void*);
+
+static inline DefragIter defrag_list_insert(void* list, DefragIter pos, DefragBlockInfo* const& val) {
+    return fn_8024ADC4_sret(list, pos, (void*)&val);
+}
+
+// 0x8012C0B4 (364 bytes): fn_8012C0B4 — allocate/split free block in defragging
+// memory manager list at self+24.
+void* fn_8012C0B4(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
+    void* node = *iterPtr;
+    DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)node + 8);
+    if (size == blk->size) {
+        *blk = DefragBlockInfo(size, blk->ptr, (void*)x_memcpy__FPvPCvi, user1, user2, 1);
+        *(void**)out = node;
+    } else {
+        void* nextNode = *(void**)node;
+        DefragBlockInfo* newBlk = new DefragBlockInfo((char*)blk->ptr + (blk->size - size), (void*)x_memcpy__FPvPCvi, user1, user2, 1);
+        DefragIter insertPos;
+        insertPos.node = nextNode;
+        DefragIter inserted = fn_8024ADC4_sret((char*)self + 24, insertPos, (newBlk->size = size, &newBlk));
+        *blk = DefragBlockInfo(blk->size - size, blk->ptr, 0, 0, 0, 0);
+        fn_8024ACFC(blk);
+        *(void**)out = inserted.node;
+    }
+    return out;
 }
 }
 
 extern "C" {
-// 0x8012C220 (168 bytes): fn_8012C220
-void fn_8012C220() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8024AEEC(void*, void*, ...);
+extern void fn_8024AEFC(void*, void*, ...);
+extern void fn_8024ACFC(void*);
+
+// 0x8012C220 (168 bytes): fn_8012C220 — iterate list at self+24; for each
+// item whose +20 word is 0, call fn_8024ACFC(item).
+void fn_8012C220(void* self) {
+    char* list = (char*)self + 24;
+    void* tmp;
+    void* it;
+    void* end;
+    fn_8024AEEC(&tmp, list);
+    fn_8024AEEC(&it, list);
+    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        char* item = *(char**)((char*)it + 8);
+        if (*(int*)(item + 20) == 0) {
+            fn_8024ACFC(item);
+        }
+        it = *(void**)it;
+    }
 }
 }
 
 extern "C" {
-// 0x8012C2C8 (372 bytes): fn_8012C2C8
-void fn_8012C2C8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void x_printf__FPCce(const char*, ...);
+extern const char lbl_8026FCF8[];
+extern const char lbl_8026FD14[];
+extern const char lbl_8026FD38[];
+extern const char lbl_8026FD70[];
+extern const char lbl_8026FD78[];
+extern const char lbl_8026FD80[];
+extern const char lbl_8026FD88[];
+
+// 0x8012C2C8 (372 bytes): fn_8012C2C8 — dump defragging memory manager stats
+// and block list via x_printf.
+void fn_8012C2C8(void* self) {
+    fn_8012C220(self);
+    x_printf__FPCce(lbl_8026FCF8);
+    x_printf__FPCce(lbl_8026FD14,
+                    *(unsigned int*)((char*)self + 48) - *(unsigned int*)((char*)self + 60),
+                    *(unsigned int*)((char*)self + 48),
+                    (1.0f - (float)(*(unsigned int*)((char*)self + 48) - *(unsigned int*)((char*)self + 60)) / (float)*(unsigned int*)((char*)self + 48)) * 100.0f);
+    void* it;
+    void* end;
+    fn_8024AEEC(&it, (char*)self + 24);
+    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)it + 8);
+        const char* status = blk->inUse ? lbl_8026FD70 : lbl_8026FD78;
+        DefragBlockInfo* blk2 = *(DefragBlockInfo**)((char*)it + 8);
+        x_printf__FPCce(lbl_8026FD38, status, blk2->ptr, blk2->size, blk2->fn, blk2->user2,
+                        blk2->user1 ? (const char*)blk2->user1 : lbl_8026FD80);
+        it = *(void**)it;
+    }
+    x_printf__FPCce(lbl_8026FD88);
 }
 }
 
 extern "C" {
-// 0x8012C43C (660 bytes): fn_8012C43C
-void fn_8012C43C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8024ADB8(void*, void*, ...);
+extern void fn_8024ADA8(void*, void*, ...);
+extern void fn_8024AE60(void*, void*, void*, ...);
+extern void fn_8012C6D0_var(void*, void*, void*, ...) __asm__("fn_8012C6D0");
+extern void __builtin_delete(void*);
+
+struct DefragBlock8012C43C {
+    unsigned int size;
+    unsigned int addr;
+    void (*moveCb)(unsigned int, unsigned int, unsigned int);
+    int f0C;
+    int f10;
+    int used;
+    inline DefragBlock8012C43C(unsigned int s, unsigned int a)
+        : size(s), addr(a), moveCb(0), f0C(0), f10(0), used(0) {}
+};
+
+// 0x8012C43C (660 bytes): fn_8012C43C — compact/defragment two free blocks.
+int fn_8012C43C(void* self) {
+    char* list = (char*)self + 0x18;
+    void* itFirst;
+    void* itSecond;
+    void* itCur;
+    fn_8024ADB8(&itFirst, list);
+    fn_8024ADB8(&itSecond, list);
+    fn_8024ADB8(&itCur, list);
+
+    for (;;) {
+        void* itBeg;
+        fn_8024ADA8(&itBeg, list);
+        if (!list_iter_neq(itCur, itBeg)) {
+            break;
+        }
+        itCur = *(void**)((char*)itCur + 4);
+        DefragBlock8012C43C* blk = *(DefragBlock8012C43C**)((char*)itCur + 8);
+        if (blk->used == 0) {
+            itFirst = itCur;
+            break;
+        }
+    }
+
+    void* itCur2 = itFirst;
+    for (;;) {
+        void* itBeg2;
+        fn_8024ADA8(&itBeg2, list);
+        if (!list_iter_neq(itCur2, itBeg2)) {
+            break;
+        }
+        itCur2 = *(void**)((char*)itCur2 + 4);
+        DefragBlock8012C43C* blk = *(DefragBlock8012C43C**)((char*)itCur2 + 8);
+        if (blk->used == 0) {
+            itSecond = itCur2;
+            break;
+        }
+    }
+
+    int done = 0;
+    void* itCheckBeg;
+    fn_8024ADA8(&itCheckBeg, list);
+    if (itFirst == itCheckBeg) {
+        done = 1;
+    } else {
+        void* itCheckEnd1;
+        fn_8024ADB8(&itCheckEnd1, list);
+        if (itFirst == itCheckEnd1) {
+            done = 1;
+        } else {
+            void* itCheckEnd2;
+            fn_8024ADB8(&itCheckEnd2, list);
+            if (itSecond == itCheckEnd2) {
+                done = 1;
+            }
+        }
+    }
+    if (done) {
+        return 0;
+    }
+
+    DefragBlock8012C43C* bFirst = *(DefragBlock8012C43C**)((char*)itFirst + 8);
+    DefragBlock8012C43C* bSecond = *(DefragBlock8012C43C**)((char*)itSecond + 8);
+    unsigned int delta = bFirst->size;
+    *bSecond = DefragBlock8012C43C(delta + bSecond->size, bSecond->addr);
+
+    void* walk = *(void**)((char*)itFirst + 4);
+    while (walk != itSecond) {
+        DefragBlock8012C43C* ub = *(DefragBlock8012C43C**)((char*)walk + 8);
+        unsigned int newAddr = ub->addr + delta;
+        ub->moveCb(newAddr, ub->addr, ub->size);
+        (*(DefragBlock8012C43C**)((char*)walk + 8))->addr = newAddr;
+        walk = *(void**)((char*)walk + 4);
+    }
+
+    __builtin_delete(*(void**)((char*)itFirst + 8));
+    void* tmpErase;
+    void* eraseArg = itFirst;
+    fn_8024AE60(&tmpErase, list, &eraseArg);
+    void* tmpMerge;
+    eraseArg = itSecond;
+    fn_8012C6D0_var(&tmpMerge, self, &eraseArg);
+    return 1;
+}
+}
+
+struct DefragBlockPlain {
+    unsigned int size;
+    void* ptr;
+    void* fn;
+    void* user1;
+    void* user2;
+    int inUse;
+};
+
+static inline DefragBlockPlain make_free_block(unsigned int sz, void* p) {
+    DefragBlockPlain tmp;
+    tmp.size = sz;
+    tmp.ptr = p;
+    tmp.inUse = 0;
+    tmp.fn = 0;
+    tmp.user1 = 0;
+    tmp.user2 = 0;
+    return tmp;
+}
+
+extern "C" {
+extern void fn_8024AE60_val(void*, void*, DefragIter, ...) __asm__("fn_8024AE60");
+
+// 0x8012C6D0 (500 bytes): fn_8012C6D0 — coalesce free block at *iterPtr with
+// adjacent free prev/next blocks in list at self+24.
+void* fn_8012C6D0(void* out, void* self, void** iterPtr) {
+    void* cur = *iterPtr;
+    char* list = (char*)self + 24;
+    fn_8024ACFC(*(void**)((char*)cur + 8));
+    void* begin;
+    fn_8024ADA8(&begin, list);
+    if (list_iter_neq(cur, begin)) {
+        void* prev = *(void**)((char*)cur + 4);
+        DefragBlockInfo* prevBlk = *(DefragBlockInfo**)((char*)prev + 8);
+        if (prevBlk->inUse == 0) {
+            DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
+            *(DefragBlockPlain*)prevBlk = make_free_block(prevBlk->size + curBlk->size, prevBlk->ptr);
+            __builtin_delete(*(void**)((char*)cur + 8));
+            DefragIter eraseIt;
+            eraseIt.node = cur;
+            void* eraseOut;
+            fn_8024AE60_val(&eraseOut, list, eraseIt);
+            cur = prev;
+            fn_8024ACFC(*(void**)((char*)cur + 8));
+        }
+    }
+    void* next = *(void**)cur;
+    char* list2 = (char*)self + 24;
+    void* end;
+    fn_8024ADB8(&end, list2);
+    int canMergeNext = 0;
+    if (list_iter_neq(next, end) && (*(DefragBlockInfo**)((char*)next + 8))->inUse == 0) {
+        canMergeNext = 1;
+    }
+    if (canMergeNext) {
+        DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
+        DefragBlockInfo* nextBlk = *(DefragBlockInfo**)((char*)next + 8);
+        *(DefragBlockPlain*)curBlk = make_free_block(curBlk->size + nextBlk->size, curBlk->ptr);
+        __builtin_delete(*(void**)((char*)next + 8));
+        DefragIter eraseIt;
+        eraseIt.node = next;
+        void* eraseOut2;
+        fn_8024AE60_val(&eraseOut2, list2, eraseIt);
+        fn_8024ACFC(*(void**)((char*)cur + 8));
+    }
+    *(void**)out = cur;
+    return out;
 }
 }
 
 extern "C" {
-// 0x8012C6D0 (500 bytes): fn_8012C6D0
-void fn_8012C6D0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
+extern int lbl_802AA8E0[];
+extern void fn_8023B628(void*, void*);
+extern void fn_8023B660(void*);
+extern void fn_8024AF08(void*, void*);
+extern void fn_8024AF40(void*, void*);
+extern void* __nwa_1arg(unsigned int) __asm__("__nwa__FUiPCci");
+extern DefragIter fn_8024ADA8_sret(void*, ...) __asm__("fn_8024ADA8");
+extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("fn_8012C6D0");
+extern void fn_8012C6D0_var(void*, void*, void*, ...) __asm__("fn_8012C6D0");
 
-extern "C" {
 // 0x8012C8C4 (252 bytes): __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb
-void __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
+    void* self, unsigned int size, void* cb, void* userData, int flag) {
+    void* it;
+    char s1;
+    char s2;
+    void* pnode;
+    void* out;
+    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    fn_8023B628(self, &s1);
+    char* list = (char*)self + 24;
+    fn_8023B660(self);
+    *(void**)((char*)self + 20) = lbl_802B1648;
+    fn_8024AF08(list, &s2);
+    void* pool = __nwa_1arg(size);
+    *(void**)((char*)self + 44) = pool;
+    *(unsigned int*)((char*)self + 48) = size;
+    *(void**)((char*)self + 52) = cb;
+    *(void**)((char*)self + 56) = userData;
+    *(int*)((char*)self + 64) = flag;
+    *(int*)((char*)self + 60) = 0;
+    DefragBlockInfo* node = new DefragBlockInfo(*(unsigned int*)((char*)self + 48), *(void**)((char*)self + 44), 0, 0, 0, 0);
+    pnode = node;
+    fn_8024AF40(list, &pnode);
+    fn_8024ADA8(&it, list);
+    fn_8012C6D0_var(&out, self, &it);
+    return self;
 }
 }
 
 extern "C" {
-// 0x8012C9C0 (192 bytes): fn_8012C9C0
-void fn_8012C9C0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8012CA80(void*, void*);
+extern DefragIter fn_8012CA90_sret(void*, void*, ...) __asm__("fn_8012CA90");
+extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("fn_8012C6D0");
+extern void fn_8012C6D0_var(void*, void*, void*, ...) __asm__("fn_8012C6D0");
+
+// 0x8012C9C0 (192 bytes): fn_8012C9C0 — free a block in defragging memory
+// manager, subtract its size from self+60, zero its fields, and coalesce.
+void fn_8012C9C0(void* self, void* handle) {
+    DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012CA80(self, handle);
+    *(unsigned int*)((char*)self + 60) -= blk->size;
+    *blk = DefragBlockInfo(blk->size, blk->ptr, 0, 0, 0, 0);
+    fn_8012C6D0_sret(self, fn_8012CA90_sret(self, handle));
 }
 }
 
@@ -1625,15 +4360,57 @@ int fn_8012CA88(void* first, void* second) {
 }
 
 extern "C" {
-// 0x8012CA90 (180 bytes): fn_8012CA90
-void fn_8012CA90() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8024ADA8(void*, void*, ...);
+extern void fn_8024ADB8(void*, void*, ...);
+
+// 0x8012CA90 (180 bytes): fn_8012CA90 — find node in list at arg2+24 whose +8
+// word equals key; store found iterator (or end) into *out and return out.
+void* fn_8012CA90(void* out, void* self, void* key) {
+    void* it;
+    void* end;
+    void* end2;
+    fn_8024ADA8(&it, (char*)self + 24);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        if (*(void**)((char*)it + 8) == key) {
+            *(void**)out = it;
+            goto done;
+        }
+        it = *(void**)it;
+    }
+    fn_8024ADB8(&end2, (char*)self + 24);
+    *(void**)out = end2;
+done:
+    return out;
 }
 }
 
-// 0x8012CB44 (228 bytes): CDefraggingMemoryManager::FindBestFit
-void CDefraggingMemoryManager::FindBestFit() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+// 0x8012CB44 (228 bytes): CDefraggingMemoryManager::FindBestFit — scan free
+// list at self+24 for smallest free block with size >= reqSize. Retail :: name
+// via safe-name wrapper + sym_fixups rename.
+void* safe_find_best_fit(void* out, void* self, unsigned int reqSize) {
+    char* list = (char*)self + 24;
+    void* best;
+    void* it;
+    void* end;
+    fn_8024ADB8(&best, list);
+    unsigned int bestSize = 1000000000u;
+    fn_8024ADA8(&it, list);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        char* blk = *(char**)((char*)it + 8);
+        if (*(int*)(blk + 20) == 0) {
+            fn_8024ACFC(blk);
+            unsigned int sz = **(unsigned int**)((char*)it + 8);
+            if (sz >= reqSize && bestSize > sz) {
+                best = it;
+                bestSize = sz;
+            }
+        }
+        it = *(void**)it;
+    }
+    *(void**)out = best;
+    return out;
+}
 }
 
 extern "C" {
@@ -1645,72 +4422,289 @@ void* fn_8012CC28(void* first, void* second) {
 }
 
 extern "C" {
-// 0x8012CC34 (244 bytes): fn_8012CC34
-void fn_8012CC34() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8012CF3C(void*);
+extern int lbl_802B1688[];
+
+// 0x8012CC34 (244 bytes): fn_8012CC34 — identical to fn_8012BDEC with
+// vtable lbl_802B1688 and fn_8012CF3C.
+void fn_8012CC34(void* self, int flags) {
+    *(void**)((char*)self + 20) = lbl_802B1688;
+    fn_8012CF3C(self);
+    void* it;
+    void* end;
+    fn_8024ADA8(&it, (char*)self + 24);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        __builtin_delete(*(void**)((char*)it + 8));
+        it = *(void**)it;
+    }
+    if (*(void**)((char*)self + 44) != 0) {
+        __builtin_vec_delete(*(void**)((char*)self + 44));
+    }
+    *(int*)((char*)self + 52) = 0;
+    *(int*)((char*)self + 56) = 0;
+    *(void**)((char*)self + 44) = 0;
+    fn_8024AD00((char*)self + 24, 2);
+    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
 extern "C" {
-// 0x8012CD28 (364 bytes): fn_8012CD28
-void fn_8012CD28() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012CD28 (364 bytes): fn_8012CD28 — identical to fn_8012C0B4.
+void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
+    void* node = *iterPtr;
+    DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)node + 8);
+    if (size == blk->size) {
+        *blk = DefragBlockInfo(size, blk->ptr, (void*)x_memcpy__FPvPCvi, user1, user2, 1);
+        *(void**)out = node;
+    } else {
+        void* nextNode = *(void**)node;
+        DefragBlockInfo* newBlk = new DefragBlockInfo((char*)blk->ptr + (blk->size - size), (void*)x_memcpy__FPvPCvi, user1, user2, 1);
+        DefragIter insertPos;
+        insertPos.node = nextNode;
+        DefragIter inserted = fn_8024ADC4_sret((char*)self + 24, insertPos, (newBlk->size = size, &newBlk));
+        *blk = DefragBlockInfo(blk->size - size, blk->ptr, 0, 0, 0, 0);
+        fn_8024ACFC(blk);
+        *(void**)out = inserted.node;
+    }
+    return out;
 }
 }
 
 extern "C" {
-// 0x8012CE94 (168 bytes): fn_8012CE94
-void fn_8012CE94() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012CE94 (168 bytes): fn_8012CE94 — identical to fn_8012C220.
+void fn_8012CE94(void* self) {
+    char* list = (char*)self + 24;
+    void* tmp;
+    void* it;
+    void* end;
+    fn_8024AEEC(&tmp, list);
+    fn_8024AEEC(&it, list);
+    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        char* item = *(char**)((char*)it + 8);
+        if (*(int*)(item + 20) == 0) {
+            fn_8024ACFC(item);
+        }
+        it = *(void**)it;
+    }
 }
 }
 
 extern "C" {
-// 0x8012CF3C (372 bytes): fn_8012CF3C
-void fn_8012CF3C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_8026FE5C[];
+extern const char lbl_8026FE78[];
+extern const char lbl_8026FE9C[];
+extern const char lbl_8026FED4[];
+extern const char lbl_8026FEDC[];
+extern const char lbl_8026FEE4[];
+extern const char lbl_8026FEEC[];
+
+// 0x8012CF3C (372 bytes): fn_8012CF3C — identical to fn_8012C2C8.
+void fn_8012CF3C(void* self) {
+    fn_8012CE94(self);
+    x_printf__FPCce(lbl_8026FE5C);
+    unsigned int total = *(unsigned int*)((char*)self + 48);
+    unsigned int used = *(unsigned int*)((char*)self + 60);
+    unsigned int freeBytes = total - used;
+    float pct = (1.0f - (float)freeBytes / (float)total) * 100.0f;
+    x_printf__FPCce(lbl_8026FE78, freeBytes, total, pct);
+    void* it;
+    void* end;
+    fn_8024AEEC(&it, (char*)self + 24);
+    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)it + 8);
+        const char* status = blk->inUse ? lbl_8026FED4 : lbl_8026FEDC;
+        DefragBlockInfo* blk2 = *(DefragBlockInfo**)((char*)it + 8);
+        x_printf__FPCce(lbl_8026FE9C, status, blk2->ptr, blk2->size, blk2->fn, blk2->user2,
+                        blk2->user1 ? (const char*)blk2->user1 : lbl_8026FEE4);
+        it = *(void**)it;
+    }
+    x_printf__FPCce(lbl_8026FEEC);
 }
 }
 
 extern "C" {
-// 0x8012D0B0 (500 bytes): fn_8012D0B0
-void fn_8012D0B0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D0B0 (500 bytes): fn_8012D0B0 — identical to fn_8012C6D0.
+void* fn_8012D0B0(void* out, void* self, void** iterPtr) {
+    void* cur = *iterPtr;
+    char* list = (char*)self + 24;
+    fn_8024ACFC(*(void**)((char*)cur + 8));
+    void* begin;
+    fn_8024ADA8(&begin, list);
+    if (list_iter_neq(cur, begin)) {
+        void* prev = *(void**)((char*)cur + 4);
+        DefragBlockInfo* prevBlk = *(DefragBlockInfo**)((char*)prev + 8);
+        if (prevBlk->inUse == 0) {
+            DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
+            *(DefragBlockPlain*)prevBlk = make_free_block(prevBlk->size + curBlk->size, prevBlk->ptr);
+            __builtin_delete(*(void**)((char*)cur + 8));
+            DefragIter eraseIt;
+            eraseIt.node = cur;
+            void* eraseOut;
+            fn_8024AE60_val(&eraseOut, list, eraseIt);
+            cur = prev;
+            fn_8024ACFC(*(void**)((char*)cur + 8));
+        }
+    }
+    void* next = *(void**)cur;
+    char* list2 = (char*)self + 24;
+    void* end;
+    fn_8024ADB8(&end, list2);
+    int canMergeNext = 0;
+    if (list_iter_neq(next, end) && (*(DefragBlockInfo**)((char*)next + 8))->inUse == 0) {
+        canMergeNext = 1;
+    }
+    if (canMergeNext) {
+        DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
+        DefragBlockInfo* nextBlk = *(DefragBlockInfo**)((char*)next + 8);
+        *(DefragBlockPlain*)curBlk = make_free_block(curBlk->size + nextBlk->size, curBlk->ptr);
+        __builtin_delete(*(void**)((char*)next + 8));
+        DefragIter eraseIt;
+        eraseIt.node = next;
+        void* eraseOut2;
+        fn_8024AE60_val(&eraseOut2, list2, eraseIt);
+        fn_8024ACFC(*(void**)((char*)cur + 8));
+    }
+    *(void**)out = cur;
+    return out;
 }
 }
 
 extern "C" {
-// 0x8012D2A4 (148 bytes): fn_8012D2A4
-void fn_8012D2A4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_802AA8E0[];
+extern int lbl_802B1688[];
+extern void fn_8023B628(void*, void*);
+extern void fn_8023B660(void*);
+extern void fn_8024AF08(void*, void*);
+
+// 0x8012D2A4 (148 bytes): fn_8012D2A4 — ctor initializing base/list members
+// and aligning arg2 up to 32 bytes.
+void* fn_8012D2A4(void* self, int a2, int a3, int a4, int a5) {
+    char s1;
+    char s2;
+    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    fn_8023B628(self, &s1);
+    fn_8023B660(self);
+    *(void**)((char*)self + 20) = lbl_802B1688;
+    fn_8024AF08((char*)self + 24, &s2);
+    int aligned = (a2 + 31) & ~31;
+    int* p = (int*)self;
+    p[12] = aligned;
+    p[13] = a3;
+    p[15] = 0;
+    p[14] = a4;
+    p[16] = a5;
+    p[11] = 0;
+    return self;
 }
 }
 
 extern "C" {
-// 0x8012D338 (192 bytes): fn_8012D338
-void fn_8012D338() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_8026FE58[];
+extern void* fn_80143708(int, int, const char*, int);
+extern void fn_8012D0B0_var(void*, void*, void*, ...) __asm__("fn_8012D0B0");
+extern void fn_8024AF40(void*, void*);
+
+// 0x8012D338 (192 bytes): fn_8012D338 — allocate aligned pool via fn_80143708,
+// create 24-byte free-block descriptor, push to list at +24, and call fn_8012D0B0.
+void fn_8012D338(void* self) {
+    char* list = (char*)self + 24;
+    void* pool = fn_80143708((*(int*)((char*)self + 48) + 31) & ~31, 0, lbl_8026FE58, 0);
+    *(void**)((char*)self + 44) = pool;
+    int* node = (int*)__nw__FUi(24);
+    int aligned = (*(int*)((char*)self + 48) + 31) & ~31;
+    node[1] = (int)pool;
+    node[5] = 0;
+    node[0] = aligned;
+    node[2] = 0;
+    node[3] = 0;
+    node[4] = 0;
+    void* pnode = node;
+    fn_8024AF40(list, &pnode);
+    void* it;
+    void* out;
+    fn_8024ADA8(&it, list);
+    fn_8012D0B0_var(&out, self, &it);
 }
 }
 
 extern "C" {
-// 0x8012D3F8 (260 bytes): fn_8012D3F8
-void fn_8012D3F8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_8012D754_var(void*, void*, int, ...) __asm__("fn_8012D754");
+extern void fn_8012CD28_val(void*, void*, DefragIter, int, void*, void*, ...) __asm__("fn_8012CD28");
+extern void* fn_8012D838_val(void*, DefragIter) __asm__("fn_8012D838");
+extern void ignore_arena_count__FRCUi(const unsigned int*);
+
+// 0x8012D3F8 (260 bytes): fn_8012D3F8 — allocate aligned size from free list,
+// looping with callback at self+52 until a fit is found, then split and return.
+void* fn_8012D3F8(void* self, int size, void* a3, void* a4) {
+    int aligned = (size + 31) & ~31;
+    DefragIter it;
+    DefragIter found;
+    DefragIter end;
+    unsigned int used;
+    DefragIter split;
+    fn_8024ADB8(&it, (char*)self + 24);
+retry:
+    fn_8012D754_var(&found, self, aligned);
+    it = found;
+    fn_8024ADB8(&end, (char*)self + 24);
+    if (it.node == end.node) {
+        used = *(unsigned int*)((char*)self + 60);
+        ignore_arena_count__FRCUi(&used);
+        typedef void (*DefragCb)(void*, void*, int);
+        DefragCb cb = *(DefragCb*)((char*)self + 52);
+        cb(self, *(void**)((char*)self + 56), aligned);
+        goto retry;
+    }
+    DefragIter itCopy;
+    itCopy.node = *(void* volatile*)&it.node;
+    fn_8012CD28_val(&split, self, itCopy, aligned, a3, a4);
+    *(int*)((char*)self + 60) += aligned;
+    return fn_8012D838_val(self, split);
 }
 }
 
 extern "C" {
-// 0x8012D4FC (212 bytes): fn_8012D4FC
-void fn_8012D4FC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8012D838(void*, void*);
+
+// 0x8012D4FC (212 bytes): fn_8012D4FC — allocate aligned size from free list:
+// find fit via fn_8012D754, split via fn_8012CD28, add to used bytes at +60,
+// return block pointer via fn_8012D838 (or 0 if not found).
+void* fn_8012D4FC(void* self, int size, void* a3, void* a4) {
+    int aligned = (size + 31) & ~31;
+    char* list = (char*)self + 24;
+    DefragIter it;
+    DefragIter found;
+    DefragIter end;
+    DefragIter split;
+    fn_8024ADB8(&it, list);
+    fn_8012D754_var(&found, self, aligned);
+    it = found;
+    fn_8024ADB8(&end, list);
+    if (it.node == end.node) {
+        return 0;
+    }
+    fn_8012CD28_val(&split, self, it, aligned, a3, a4);
+    *(int*)((char*)self + 60) += aligned;
+    return fn_8012D838_val(self, split);
 }
 }
 
 extern "C" {
-// 0x8012D5D0 (192 bytes): fn_8012D5D0
-void fn_8012D5D0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* fn_8012D690(void*, void*);
+extern DefragIter fn_8012D6A0_sret(void*, void*, ...) __asm__("fn_8012D6A0");
+extern DefragIter fn_8012D0B0_sret(void*, DefragIter, ...) __asm__("fn_8012D0B0");
+
+// 0x8012D5D0 (192 bytes): fn_8012D5D0 — identical to fn_8012C9C0.
+void fn_8012D5D0(void* self, void* handle) {
+    DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012D690(self, handle);
+    *(unsigned int*)((char*)self + 60) -= blk->size;
+    *blk = DefragBlockInfo(blk->size, blk->ptr, 0, 0, 0, 0);
+    fn_8012D0B0_sret(self, fn_8012D6A0_sret(self, handle));
 }
 }
 
@@ -1729,16 +4723,50 @@ int fn_8012D698(void* first, void* second) {
 }
 
 extern "C" {
-// 0x8012D6A0 (180 bytes): fn_8012D6A0
-void fn_8012D6A0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D6A0 (180 bytes): fn_8012D6A0 — identical to fn_8012CA90.
+void* fn_8012D6A0(void* out, void* self, void* key) {
+    void* it;
+    void* end;
+    void* end2;
+    fn_8024ADA8(&it, (char*)self + 24);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        if (*(void**)((char*)it + 8) == key) {
+            *(void**)out = it;
+            goto done;
+        }
+        it = *(void**)it;
+    }
+    fn_8024ADB8(&end2, (char*)self + 24);
+    *(void**)out = end2;
+done:
+    return out;
 }
 }
 
 extern "C" {
-// 0x8012D754 (228 bytes): fn_8012D754
-void fn_8012D754() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012D754 (228 bytes): fn_8012D754 — identical to CDefraggingMemoryManager::FindBestFit.
+void* fn_8012D754(void* out, void* self, unsigned int reqSize) {
+    char* list = (char*)self + 24;
+    void* best;
+    void* it;
+    void* end;
+    fn_8024ADB8(&best, list);
+    unsigned int bestSize = 1000000000u;
+    fn_8024ADA8(&it, list);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        char* blk = *(char**)((char*)it + 8);
+        if (*(int*)(blk + 20) == 0) {
+            fn_8024ACFC(blk);
+            unsigned int sz = **(unsigned int**)((char*)it + 8);
+            if (sz >= reqSize && bestSize > sz) {
+                best = it;
+                bestSize = sz;
+            }
+        }
+        it = *(void**)it;
+    }
+    *(void**)out = best;
+    return out;
 }
 }
 
@@ -1758,73 +4786,483 @@ void* fn_8012D844(void) {
 }
 
 extern "C" {
-// 0x8012D84C (156 bytes): fn_8012D84C
-void fn_8012D84C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void SMEM_StackPushMarker__Fv();
+extern void* SMEM_StackAlloc__Fi(int);
+extern void x_memcpy_pointer(void*, void*, int);
+extern void SMEM_StackPopToMarker__Fv();
+extern void fn_801439DC(void*, void*, int, int);
+
+// 0x8012D84C (156 bytes): fn_8012D84C — aligned write helper: if src or size
+// is not 32-byte aligned, copy into aligned SMEM buffer and write via
+// fn_801439DC; else write directly.
+void fn_8012D84C(void* self, void* dst, void* src, int size) {
+    if (((unsigned int)src & 31) != 0 || (size & 31) != 0) {
+        SMEM_StackPushMarker__Fv();
+        unsigned int raw = (unsigned int)SMEM_StackAlloc__Fi((size + 63) & ~31);
+        void* aligned = (void*)((raw + 31) & ~31);
+        x_memcpy_pointer(aligned, src, size);
+        fn_801439DC(aligned, dst, (size + 31) & ~31, 0);
+        SMEM_StackPopToMarker__Fv();
+    } else {
+        fn_801439DC(src, dst, size, 0);
+    }
 }
 }
 
 extern "C" {
-// 0x8012D8E8 (148 bytes): fn_8012D8E8
-void fn_8012D8E8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void SMEM_StackPushMarker__Fv();
+extern void* SMEM_StackAlloc__Fi(int);
+extern void fn_80143AA4(void*, void*, int);
+extern void x_memcpy_pointer(void*, void*, int);
+extern void SMEM_StackPopToMarker__Fv();
+
+// 0x8012D8E8 (148 bytes): fn_8012D8E8 — if dst or size is not 32-byte aligned,
+// read into aligned SMEM temp buffer and memcpy; else read directly.
+void fn_8012D8E8(void* self, void* dst, void* src, int size) {
+    if (((unsigned int)dst & 31) != 0 || (size & 31) != 0) {
+        SMEM_StackPushMarker__Fv();
+        int allocSize = (size + 63) & ~31;
+        void* aligned = (void*)(((unsigned int)SMEM_StackAlloc__Fi(allocSize) + 31) & ~31);
+        fn_80143AA4(aligned, src, (size + 31) & ~31);
+        x_memcpy_pointer(dst, aligned, size);
+        SMEM_StackPopToMarker__Fv();
+    } else {
+        fn_80143AA4(dst, src, size);
+    }
 }
 }
 
 extern "C" {
 // 0x8012D97C (40 bytes): fn_8012D97C
-void fn_8012D97C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* fn_8012D97C(void* self, void* buf, int bits) {
+    int* p = (int*)self;
+    p[0] = 0;
+    p[1] = bits;
+    p[2] = (bits + 7) >> 3;
+    ((void**)self)[3] = buf;
+    ((void**)self)[4] = buf;
+    return self;
 }
 }
 
 extern "C" {
+struct CompiledTextPart {
+    const void* m_Raw;
+    int m_Type;
+    unsigned int m_Size;
+    const unsigned char* m_Name;
+    const unsigned char* m_Str;
+    const unsigned char* m_Data;
+    unsigned int m_TotalSize;
+    unsigned int m_Flags;
+    unsigned int m_Count;
+    int m_Pad;
+    inline CompiledTextPart()
+        : m_Raw(0), m_Pad(0), m_Type(0), m_Size(0), m_Name(0), m_Str(0),
+          m_Data(0), m_TotalSize(0), m_Flags(0), m_Count(0) {}
+};
+
 // 0x8012D9A4 (632 bytes): Open__17CCompiledTextPartFPCv
-void Open__17CCompiledTextPartFPCv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void Open__17CCompiledTextPartFPCv(CompiledTextPart* self, const void* data) {
+    *self = CompiledTextPart();
+    if (data == 0) {
+        return;
+    }
+    self->m_Raw = data;
+    const unsigned char* p = (const unsigned char*)data;
+    unsigned char hdr = *p;
+    int h = (signed char)hdr;
+    int sizeType = (h >> 6) & 3;
+    self->m_Type = h & 0x1F;
+    p++;
+    self->m_Flags = *p;
+    p++;
+    switch (sizeType) {
+    case 0:
+        self->m_Size = 0;
+        break;
+    case 1:
+        self->m_Size = *p++;
+        break;
+    case 2: {
+        unsigned short v;
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        p += 2;
+        self->m_Size = v;
+        break;
+    }
+    case 3: {
+        unsigned char* dst = (unsigned char*)&self->m_Size;
+        dst[0] = p[0];
+        dst[1] = p[1];
+        dst[2] = p[2];
+        dst[3] = p[3];
+        p += 4;
+        break;
+    }
+    }
+    self->m_Count = 0;
+    if ((hdr & 0x20) != 0) {
+        unsigned short v;
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        p += 2;
+        self->m_Count = v;
+    }
+    unsigned int nameLen = *p++;
+    self->m_Name = p;
+    p += nameLen;
+    p++;
+    self->m_Data = p;
+    self->m_TotalSize = (unsigned int)(p - (const unsigned char*)data) + self->m_Size;
+    if (self->m_Type == 2) {
+        unsigned int vlen = *p++;
+        self->m_Str = p;
+        p += vlen;
+        p++;
+        self->m_Data = p;
+    } else if (self->m_Type == 11) {
+        self->m_Str = p;
+    }
+    switch (self->m_Type) {
+    case 4:
+        self->m_Count = self->m_Size;
+        break;
+    case 5:
+        self->m_Count = self->m_Size;
+        break;
+    case 6:
+        self->m_Count = self->m_Size >> 1;
+        break;
+    case 7:
+        self->m_Count = self->m_Size >> 2;
+        break;
+    case 8:
+        self->m_Count = self->m_Size;
+        break;
+    case 9:
+        self->m_Count = self->m_Size >> 1;
+        break;
+    case 10:
+        self->m_Count = self->m_Size >> 2;
+        break;
+    }
 }
 }
 
 extern "C" {
-// 0x8012DC1C (268 bytes): fn_8012DC1C — (void*, void*) -> int signature for
-// the fn_8012E640 call site; body still a stub.
-int fn_8012DC1C(void*, void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012DC1C (268 bytes): fn_8012DC1C — CCompiledTextPart::Get(int&, int).
+int fn_8012DC1C(void* self, int* out, int index) {
+    int ok = 1;
+    switch (((int*)self)[1]) {
+    case 5: {
+        signed char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 6: {
+        short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = v;
+        break;
+    }
+    case 7: {
+        int v;
+        unsigned char* p = (unsigned char*)(index * 4 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        ((unsigned char*)&v)[2] = p[2];
+        ((unsigned char*)&v)[3] = p[3];
+        *out = v;
+        break;
+    }
+    case 8: {
+        unsigned char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 9: {
+        unsigned short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = v;
+        break;
+    }
+    default:
+        ok = 0;
+        break;
+    }
+    return ok;
 }
 }
 
 extern "C" {
-// 0x8012DD28 (268 bytes): fn_8012DD28
-void fn_8012DD28() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012DD28 (268 bytes): fn_8012DD28 — CCompiledTextPart::Get(short&, int).
+int fn_8012DD28(void* self, short* out, int index) {
+    int ok = 1;
+    switch (((int*)self)[1]) {
+    case 5: {
+        signed char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 6: {
+        short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = v;
+        break;
+    }
+    case 7: {
+        int v;
+        unsigned char* p = (unsigned char*)(index * 4 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        ((unsigned char*)&v)[2] = p[2];
+        ((unsigned char*)&v)[3] = p[3];
+        *out = (short)v;
+        break;
+    }
+    case 8: {
+        unsigned char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 9: {
+        unsigned short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = (short)v;
+        break;
+    }
+    default:
+        ok = 0;
+        break;
+    }
+    return ok;
 }
 }
 
 extern "C" {
-// 0x8012DE34 (248 bytes): fn_8012DE34
-void fn_8012DE34() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012DE34 (248 bytes): fn_8012DE34 — CCompiledTextPart::Get(signed char&, int).
+int fn_8012DE34(void* self, signed char* out, int index) {
+    int ok = 1;
+    switch (((int*)self)[1]) {
+    case 5: {
+        signed char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 6: {
+        short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = (signed char)v;
+        break;
+    }
+    case 7: {
+        int v;
+        unsigned char* p = (unsigned char*)(index * 4 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        ((unsigned char*)&v)[2] = p[2];
+        ((unsigned char*)&v)[3] = p[3];
+        *out = (signed char)v;
+        break;
+    }
+    case 8: {
+        unsigned char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = (signed char)v;
+        break;
+    }
+    case 9: {
+        unsigned short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = (signed char)v;
+        break;
+    }
+    default:
+        ok = 0;
+        break;
+    }
+    return ok;
 }
 }
 
 extern "C" {
-// 0x8012DF2C (268 bytes): fn_8012DF2C
-void fn_8012DF2C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012DF2C (268 bytes): fn_8012DF2C — CCompiledTextPart::Get(unsigned short&, int).
+int fn_8012DF2C(void* self, unsigned short* out, int index) {
+    int ok = 1;
+    switch (((int*)self)[1]) {
+    case 5: {
+        signed char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = (unsigned short)v;
+        break;
+    }
+    case 6: {
+        short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = (unsigned short)v;
+        break;
+    }
+    case 7: {
+        int v;
+        unsigned char* p = (unsigned char*)(index * 4 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        ((unsigned char*)&v)[2] = p[2];
+        ((unsigned char*)&v)[3] = p[3];
+        *out = (unsigned short)v;
+        break;
+    }
+    case 8: {
+        unsigned char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 9: {
+        unsigned short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = v;
+        break;
+    }
+    default:
+        ok = 0;
+        break;
+    }
+    return ok;
 }
 }
 
 extern "C" {
-// 0x8012E038 (248 bytes): fn_8012E038
-void fn_8012E038() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012E038 (248 bytes): fn_8012E038 — CCompiledTextPart::Get(unsigned char&, int).
+int fn_8012E038(void* self, unsigned char* out, int index) {
+    int ok = 1;
+    switch (((int*)self)[1]) {
+    case 5: {
+        signed char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = (unsigned char)v;
+        break;
+    }
+    case 6: {
+        short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = (unsigned char)v;
+        break;
+    }
+    case 7: {
+        int v;
+        unsigned char* p = (unsigned char*)(index * 4 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        ((unsigned char*)&v)[2] = p[2];
+        ((unsigned char*)&v)[3] = p[3];
+        *out = (unsigned char)v;
+        break;
+    }
+    case 8: {
+        unsigned char v;
+        ((unsigned char*)&v)[0] = (*(unsigned char**)((char*)self + 20))[index];
+        *out = v;
+        break;
+    }
+    case 9: {
+        unsigned short v;
+        unsigned char* p = (unsigned char*)(index * 2 + (int)*(unsigned char**)((char*)self + 20));
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        *out = (unsigned char)v;
+        break;
+    }
+    default:
+        ok = 0;
+        break;
+    }
+    return ok;
 }
 }
 
 extern "C" {
-// 0x8012E130 (324 bytes): fn_8012E130
-void fn_8012E130() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __as__Q25x_std6stringFPCc(void*, const char*);
+extern void fn_80015884(void*, const char*, ...);
+extern const char lbl_80270028[];
+
+// 0x8012E130 (324 bytes): fn_8012E130 — CCompiledTextPart::Get(x_std::string&).
+int fn_8012E130(void* self, void* out) {
+    int ok = 0;
+    int val;
+    switch (((int*)self)[1]) {
+    case 5: {
+        signed char v;
+        ((unsigned char*)&v)[0] = (**(unsigned char**)((char*)self + 20));
+        val = (int)v;
+        goto fmt;
+    }
+    case 6: {
+        short v;
+        unsigned char* p = *(unsigned char**)((char*)self + 20);
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        val = (int)v;
+        goto fmt;
+    }
+    case 7: {
+        int v;
+        unsigned char* p = *(unsigned char**)((char*)self + 20);
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        ((unsigned char*)&v)[2] = p[2];
+        ((unsigned char*)&v)[3] = p[3];
+        val = v;
+        goto fmt;
+    }
+    case 8: {
+        unsigned char v;
+        ((unsigned char*)&v)[0] = (**(unsigned char**)((char*)self + 20));
+        val = (unsigned int)v;
+        goto fmt;
+    }
+    case 9: {
+        unsigned short v;
+        unsigned char* p = *(unsigned char**)((char*)self + 20);
+        ((unsigned char*)&v)[0] = p[0];
+        ((unsigned char*)&v)[1] = p[1];
+        val = (unsigned int)v;
+        goto fmt;
+    }
+    case 11:
+        __as__Q25x_std6stringFPCc(out, *(const char**)((char*)self + 20));
+        ok = 1;
+        break;
+    }
+    return ok;
+fmt:
+    fn_80015884(out, lbl_80270028, val);
+    return 1;
 }
 }
 
@@ -1955,28 +5393,76 @@ int fn_8012E46C(void* self, void* out, int index) {
 }
 
 extern "C" {
-// 0x8012E4C8 (140 bytes): fn_8012E4C8
-void fn_8012E4C8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80015E00(void*, const void*, unsigned int);
+
+// 0x8012E4C8 (140 bytes): fn_8012E4C8 — for format 12 and *offset < self[8],
+// read 2-byte length from data + *offset, copy string via fn_80015E00, and
+// advance *offset by length + 3.
+int fn_8012E4C8(void* self, void* out, int* offset) {
+    int result = 0;
+    if (((int*)self)[1] == 12) {
+        int off = *offset;
+        if (off < ((int*)self)[2]) {
+            unsigned char* data = *(unsigned char**)((char*)self + 20);
+            unsigned short len;
+            ((unsigned char*)&len)[0] = data[off];
+            unsigned char* p = data + off;
+            ((unsigned char*)&len)[1] = p[1];
+            fn_80015E00(out, p + 2, len);
+            *offset += len + 3;
+            result = 1;
+        }
+    }
+    return result;
 }
 }
 
 extern "C" {
-// 0x8012E554 (236 bytes): fn_8012E554
-void fn_8012E554() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_8027002C[];
+extern const char lbl_80270034[];
+
+// 0x8012E554 (236 bytes): fn_8012E554 — CCompiledTextPart::Get(bool&):
+// handle tag 4 (raw bool byte), numeric via fn_8012DC1C, or tag 11 ("true"/"false").
+int fn_8012E554(void* self, int* out) {
+    char* s = (char*)self;
+    int ok = 0;
+    if (*(int*)(s + 4) == 4) {
+        *out = (**(unsigned char**)(s + 0x14) != 0) ? 1 : 0;
+        ok = 1;
+    } else {
+        int tmp;
+        if (fn_8012DC1C(self, &tmp, 0) != 0) {
+            *out = (tmp != 0) ? 1 : 0;
+            ok = 1;
+        } else if (*(int*)(s + 4) == 11) {
+            const char* str = *(const char**)(s + 0x10);
+            if (str != 0) {
+                if (x_stricmp__FPCcT0(str, lbl_8027002C) == 0) {
+                    ok = 1;
+                    *out = 1;
+                } else {
+                    int cmp = x_stricmp__FPCcT0(*(const char**)(s + 0x10), lbl_80270034);
+                    if (cmp == 0) {
+                        ok = 1;
+                        *out = cmp;
+                    }
+                }
+            }
+        }
+    }
+    return ok;
 }
 }
 
 extern "C" {
-extern int fn_8012DC1C(void*, void*);
+extern int fn_8012DC1C_2arg(void*, void*) __asm__("fn_8012DC1C");
 
 // 0x8012E640 (76 bytes): fn_8012E640 — parse via fn_8012DC1C(self, &slot);
 // when it returns non-zero, *out = slot and the result is 1, else 0.
 int fn_8012E640(void* self, void* out) {
     int result = 0;
     void* slot;
-    if (fn_8012DC1C(self, &slot) != 0) {
+    if (fn_8012DC1C_2arg(self, &slot) != 0) {
         result = 1;
         *(void**)out = slot;
     }
@@ -1993,12 +5479,12 @@ extern void* lbl_802A6608;
 // new head, then call fn_8012E77C; return self.
 void* fn_8012E68C(void* self, void* a, void* b) {
     void* old = lbl_802A6608;
-    *(volatile void**)((char*)self + 4) = a;
-    *(volatile void**)((char*)self + 8) = b;
-    *(volatile int*)self = 0;
-    *(volatile void**)((char*)self + 20) = old;
-    *(volatile int*)((char*)self + 12) = 0;
-    *(volatile int*)((char*)self + 16) = 0;
+    *(void**)((char*)self + 4) = a;
+    *(void**)((char*)self + 8) = b;
+    *(int*)self = 0;
+    *(void**)((char*)self + 20) = old;
+    *(int*)((char*)self + 16) = 0;
+    *(int*)((char*)self + 12) = 0;
     lbl_802A6608 = self;
     fn_8012E77C(self);
     return self;
@@ -2105,16 +5591,131 @@ void* FindProperty__15CTextFileParserCFPC9CProperty(void** array, const char* na
 }
 
 extern "C" {
-// 0x8012E87C (368 bytes): thunk_FUN_8012e88c
-void thunk_FUN_8012e88c() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+static inline bool is_parse_ws(char c) {
+    return (c == '\t' || c == '\n' || c == '\r' || c == ' ');
+}
+
+static inline bool is_parse_digit(int c) {
+    return (c >= '0' && c <= '9');
+}
+
+// 0x8012E87C (368 bytes): thunk_FUN_8012e88c_8012E87C
+int thunk_FUN_8012e88c_8012E87C(char** pstr, int* out) {
+    while (is_parse_ws(**pstr)) {
+        (*pstr)++;
+    }
+    char* p = *pstr;
+    int sign = 1;
+    int val = 0;
+    int digits = 0;
+    if (*p == '+') {
+        p++;
+    } else if (*p == '-') {
+        sign = -1;
+        p++;
+    }
+    while (is_parse_digit(*p)) {
+        val = val * 10 + (*p - '0');
+        p++;
+        digits++;
+    }
+    int ok = 0;
+    if (digits > 0 && (is_parse_ws(*p) || *p == '\0')) {
+        ok = 1;
+    }
+    if (ok) {
+        *out = sign * val;
+        *pstr = p;
+        while (is_parse_ws(**pstr)) {
+            (*pstr)++;
+        }
+    }
+    return ok;
 }
 }
 
 extern "C" {
-// 0x8012E9EC (704 bytes): fn_8012E9EC
-void fn_8012E9EC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern double x_atof__FPCc(const char*);
+
+static inline void skip_parse_ws(char** pp) {
+    while (is_parse_ws(**pp)) {
+        (*pp)++;
+    }
+}
+
+static inline int skip_parse_digits(char** pp) {
+    int count = 0;
+    while (is_parse_digit(**pp)) {
+        count++;
+        (*pp)++;
+    }
+    return count;
+}
+
+static inline bool is_parse_sign_mp(char c) {
+    return (c == '-' || c == '+');
+}
+
+static inline bool is_parse_sign_pm(char c) {
+    return (c == '+' || c == '-');
+}
+
+static inline bool is_parse_exp(char c) {
+    return (c == 'e' || c == 'E');
+}
+
+static inline bool skip_parse_sign_mp(char** pp) {
+    if (is_parse_sign_mp(**pp)) {
+        (*pp)++;
+        return true;
+    }
+    return false;
+}
+
+static inline bool skip_parse_sign_pm(char** pp) {
+    if (is_parse_sign_pm(**pp)) {
+        (*pp)++;
+        return true;
+    }
+    return false;
+}
+
+static inline bool skip_parse_exp(char** pp) {
+    bool r = is_parse_exp(**pp);
+    if (r) {
+        (*pp)++;
+    }
+    return r;
+}
+
+// 0x8012E9EC (704 bytes): fn_8012E9EC — parse float from string stream.
+int fn_8012E9EC(char** pstr, float* out) {
+    skip_parse_ws(pstr);
+    char* p = *pstr;
+    skip_parse_sign_mp(&p);
+    int intDigits = skip_parse_digits(&p);
+    if (*p == '.') {
+        p++;
+        skip_parse_ws(&p);
+    }
+    int fracDigits = skip_parse_digits(&p);
+    int totalDigits = intDigits + fracDigits;
+    bool hasExp = skip_parse_exp(&p);
+    int expDigits = 0;
+    if (hasExp) {
+        skip_parse_sign_pm(&p);
+        expDigits = skip_parse_digits(&p);
+    }
+    int ok = 0;
+    if (totalDigits > 0 && (!hasExp || expDigits > 0)) {
+        ok = 1;
+    }
+    if (ok) {
+        *out = (float)x_atof__FPCc(*pstr);
+        skip_parse_ws(&p);
+        *pstr = p;
+    }
+    return ok;
 }
 }
 
@@ -2158,68 +5759,383 @@ void Zero__6sphereFv(void* self) {
 }
 
 extern "C" {
+extern int FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
+    void*, int*, const char*, const char* (*)(void*, const void*), const void*);
+
 // 0x8012ECF8 (364 bytes): Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv
-void Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv(
+        void* selfPtr, const char* key, void* getName, void* userData) {
+    char* self = (char*)selfPtr;
+    int found;
+    int idx = FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
+        self, &found, key, (const char* (*)(void*, const void*))getName, userData);
+    void* slot = 0;
+    int needInsert = 0;
+    if (found != 0) {
+        slot = self + (idx * 4 + 4);
+    } else {
+        if (*(int*)(self + 0x7c) > 0x1c) {
+            char* left = (char*)__nw__19CGameClassAllocatorUi(0x88);
+            *(int*)(left + 0x7c) = -1;
+            *(void**)(left + 0x80) = 0;
+            *(void**)(left + 0x84) = 0;
+            char* right = (char*)__nw__19CGameClassAllocatorUi(0x88);
+            *(int*)(right + 0x7c) = -1;
+            *(void**)(right + 0x80) = 0;
+            *(void**)(right + 0x84) = 0;
+            *(void**)(left + 0x80) = *(void**)(self + 0x80);
+            *(void**)(right + 0x84) = *(void**)(self + 0x84);
+            *(void**)(self + 0x80) = left;
+            *(void**)(self + 0x84) = right;
+            x_memcpy_pointer(left + 4, self + 4, 0x28);
+            x_memcpy_pointer(right + 4, self + 0x54, 0x28);
+            x_memcpy__FPvPCvi(self + 4, self + 0x2c, 0x28);
+            *(int*)(left + 0x7c) = 9;
+            *(int*)(self + 0x7c) = 9;
+            *(int*)(right + 0x7c) = 9;
+            idx -= 10;
+            if (idx <= 0) {
+                self = left;
+                idx += 10;
+            } else if (idx > 10) {
+                self = right;
+                idx -= 10;
+            }
+        }
+        needInsert = 1;
+    }
+    if (needInsert != 0) {
+        int newMax = *(int*)(self + 0x7c) + 1;
+        slot = self + (idx * 4 + 4);
+        int moveCount = newMax - idx;
+        *(int*)(self + 0x7c) = newMax;
+        if (moveCount != 0) {
+            x_memcpy__FPvPCvi((char*)slot + 4, slot, moveCount * 4);
+        }
+    }
+    return slot;
 }
 }
 
 extern "C" {
+extern int x_memcpy__FPvPCvi(void*, const void*, int);
+extern void* RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(void*);
+extern void* fn_8012F42C(void*);
+extern void __dt__Q220CNamedItemSearchTree5CNodeFv(void*, int);
+extern void __dl__19CGameClassAllocatorPv(void*);
+
+struct NamedTreeNodeRem {
+    int pad;
+    void* items[30];
+    int lastIdx;
+    NamedTreeNodeRem* left;
+    NamedTreeNodeRem* right;
+};
+
+static inline void delete_named_tree_node(NamedTreeNodeRem* n) {
+    if (n != 0) {
+        if (n->left != 0) {
+            __dt__Q220CNamedItemSearchTree5CNodeFv(n->left, 3);
+        }
+        if (n->right != 0) {
+            __dt__Q220CNamedItemSearchTree5CNodeFv(n->right, 3);
+        }
+        __dl__19CGameClassAllocatorPv(n);
+    }
+}
+
 // 0x8012EE64 (604 bytes): Remove__Q220CNamedItemSearchTree5CNodeFi
-void Remove__Q220CNamedItemSearchTree5CNodeFi() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* Remove__Q220CNamedItemSearchTree5CNodeFi(void* selfVoid, int idx) {
+    NamedTreeNodeRem* self = (NamedTreeNodeRem*)selfVoid;
+    void* removed = self->items[idx];
+    int rem = self->lastIdx - idx;
+    if (rem > 0) {
+        x_memcpy__FPvPCvi(&self->items[idx], &self->items[idx + 1], rem * 4);
+    }
+    self->lastIdx--;
+    if (self->lastIdx <= 14) {
+        NamedTreeNodeRem* l = self->left;
+        if (l != 0) {
+            void* rep;
+            if (l->right == 0) {
+                rep = Remove__Q220CNamedItemSearchTree5CNodeFi(l, l->lastIdx);
+            } else {
+                rep = RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(l->right);
+                if (l->right->lastIdx < 0) {
+                    delete_named_tree_node(l->right);
+                    l->right = 0;
+                }
+            }
+            if (self->left->lastIdx < 0) {
+                delete_named_tree_node(self->left);
+                self->left = 0;
+            }
+            void** items = self->items;
+            int cnt = ++self->lastIdx;
+            if (cnt != 0) {
+                x_memcpy__FPvPCvi(items + 1, items, cnt * 4);
+            }
+            self->items[0] = rep;
+        }
+        NamedTreeNodeRem* r = self->right;
+        if (r != 0) {
+            void* rep;
+            if (r->left == 0) {
+                rep = Remove__Q220CNamedItemSearchTree5CNodeFi(r, 0);
+            } else {
+                rep = fn_8012F42C(r->left);
+                if (r->left->lastIdx < 0) {
+                    delete_named_tree_node(r->left);
+                    r->left = 0;
+                }
+            }
+            if (self->right->lastIdx < 0) {
+                delete_named_tree_node(self->right);
+                self->right = 0;
+            }
+            int newIdx = ++self->lastIdx;
+            *(void**)((char*)self + (unsigned int)(newIdx * 4 + 4)) = rep;
+        }
+    }
+    return removed;
 }
 }
 
 extern "C" {
+struct SearchTreeNode {
+    int pad;
+    void* items[30];
+    int maxIdx;
+    SearchTreeNode* left;
+    SearchTreeNode* right;
+};
+
 // 0x8012F0C0 (420 bytes): Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv
-void Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
+        void* selfPtr, void* keyPtr, void* outSlotPtr, void* outParentPtr, void* getNamePtr, void* userData) {
+    const char* key = (const char*)keyPtr;
+    void** outSlot = (void**)outSlotPtr;
+    void** outParent = (void**)outParentPtr;
+    typedef const char* (*GetNameFn)(void*, const void*);
+    GetNameFn getName = (GetNameFn)getNamePtr;
+    const void* ud = userData;
+    int done = 0;
+    *outParent = 0;
+    *outSlot = 0;
+    SearchTreeNode* cur = (SearchTreeNode*)selfPtr;
+    while (!done) {
+        if (cur->maxIdx < 0) {
+            done = 1;
+        } else {
+            const char* firstName = getName(cur->items[0], ud);
+            if (x_stricmp__FPCcT0(key, firstName) < 0) {
+                if (cur->left == 0) {
+                    done = 1;
+                } else {
+                    *outParent = cur;
+                    cur = cur->left;
+                }
+            } else {
+                const char* lastName = getName(cur->items[cur->maxIdx], ud);
+                if (x_stricmp__FPCcT0(key, lastName) > 0) {
+                    if (cur->right == 0) {
+                        done = 1;
+                    } else {
+                        *outParent = cur;
+                        cur = cur->right;
+                    }
+                } else {
+                    int found = 0;
+                    int lo = 0;
+                    int hi = cur->maxIdx;
+                    int idx;
+                    done = 1;
+                    int* pFound = &found;
+                    *pFound = 0;
+                    while (hi >= lo) {
+                        int mid = (hi + lo) / 2;
+                        const char* midName = getName(cur->items[mid], ud);
+                        int cmp = midName ? x_stricmp__FPCcT0(key, midName) : 1;
+                        if (cmp > 0) {
+                            lo = mid + 1;
+                        } else if (cmp < 0) {
+                            hi = mid - 1;
+                        } else {
+                            *pFound = 1;
+                            idx = mid;
+                            goto got_idx;
+                        }
+                    }
+                    idx = lo;
+                got_idx:
+                    if (found != 0) {
+                        *outSlot = &cur->items[idx];
+                    }
+                }
+            }
+        }
+    }
+    return cur;
 }
 }
 
 extern "C" {
-// 0x8012F264 (292 bytes): Remove__20CNamedItemSearchTreeFPCc
-void Remove__20CNamedItemSearchTreeFPCc() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+    void*, const char*, void**, void**);
+extern void __dt__Q220CNamedItemSearchTree5CNodeFv(void*, int);
+
+// 0x8012F264 (292 bytes): Remove__20CNamedItemSearchTreeFPCc — locate node,
+// remove entry, and prune node from parent if it becomes empty.
+void* Remove__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
+    void* removed = 0;
+    void* slot;
+    void* parent = 0;
+    char* node = (char*)LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+        self, name, &slot, &parent);
+    if (slot != 0) {
+        removed = *(void**)slot;
+        int idx = ((int)((char*)slot - 4) - (int)node) >> 2;
+        Remove__Q220CNamedItemSearchTree5CNodeFi(node, idx);
+        if (*(int*)(node + 124) < 0 && parent != 0) {
+            if (*(char**)((char*)parent + 128) == node) {
+                if (node != 0) {
+                    void* l = *(void**)(node + 128);
+                    if (l != 0) {
+                        __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
+                    }
+                    void* r = *(void**)(node + 132);
+                    if (r != 0) {
+                        __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
+                    }
+                    __dl__19CGameClassAllocatorPv(node);
+                }
+                *(void**)((char*)parent + 128) = 0;
+            } else if (*(char**)((char*)parent + 132) == node) {
+                char* rnode = *(char**)((char*)parent + 132);
+                if (rnode != 0) {
+                    void* l = *(void**)(rnode + 128);
+                    if (l != 0) {
+                        __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
+                    }
+                    void* r = *(void**)(rnode + 132);
+                    if (r != 0) {
+                        __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
+                    }
+                    __dl__19CGameClassAllocatorPv(rnode);
+                }
+                *(void**)((char*)parent + 132) = 0;
+            }
+        }
+    }
+    return removed;
 }
 }
 
 extern "C" {
-// 0x8012F388 (164 bytes): RemoveLargest__Q220CNamedItemSearchTree5CNodeFv
-void RemoveLargest__Q220CNamedItemSearchTree5CNodeFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void __dt__Q220CNamedItemSearchTree5CNodeFv(void*, int);
+
+// 0x8012F388 (164 bytes): RemoveLargest__Q220CNamedItemSearchTree5CNodeFv —
+// recurse down right child (+132); if leaf remove last entry, else prune empty
+// right child on unwind.
+void* RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(void* self) {
+    char* right = *(char**)((char*)self + 132);
+    void* res;
+    if (right == 0) {
+        res = Remove__Q220CNamedItemSearchTree5CNodeFi(self, *(int*)((char*)self + 124));
+    } else {
+        res = RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(right);
+        char* r2 = *(char**)((char*)self + 132);
+        if (*(int*)(r2 + 124) < 0) {
+            if (r2 != 0) {
+                void* l = *(void**)(r2 + 128);
+                if (l != 0) {
+                    __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
+                }
+                void* r = *(void**)(r2 + 132);
+                if (r != 0) {
+                    __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
+                }
+                __dl__19CGameClassAllocatorPv(r2);
+            }
+            *(void**)((char*)self + 132) = 0;
+        }
+    }
+    return res;
 }
 }
 
 extern "C" {
-// 0x8012F42C (164 bytes): fn_8012F42C
-void fn_8012F42C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012F42C (164 bytes): fn_8012F42C — RemoveSmallest: mirror of RemoveLargest
+// on left child (+128) removing index 0.
+void* fn_8012F42C(void* self) {
+    char* left = *(char**)((char*)self + 128);
+    void* res;
+    if (left == 0) {
+        res = Remove__Q220CNamedItemSearchTree5CNodeFi(self, 0);
+    } else {
+        res = fn_8012F42C(left);
+        char* l2 = *(char**)((char*)self + 128);
+        if (*(int*)(l2 + 124) < 0) {
+            if (l2 != 0) {
+                void* l = *(void**)(l2 + 128);
+                if (l != 0) {
+                    __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
+                }
+                void* r = *(void**)(l2 + 132);
+                if (r != 0) {
+                    __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
+                }
+                __dl__19CGameClassAllocatorPv(l2);
+            }
+            *(void**)((char*)self + 128) = 0;
+        }
+    }
+    return res;
 }
 }
 
 extern "C" {
-// 0x8012F4D0 (192 bytes): FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv
-void FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x8012F4D0 (192 bytes): FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv —
+// binary search over sorted node entries [0..self[31]] using getName callback + x_stricmp.
+int FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
+        void* self, int* found, const char* name,
+        const char* (*getName)(void*, const void*), const void* ctx) {
+    int hi = *(int*)((char*)self + 124);
+    int lo = 0;
+    *found = 0;
+    if (hi >= 0) {
+        void** entries = (void**)((char*)self + 4);
+        do {
+            int mid = (hi + lo) / 2;
+            const char* entryName = getName(*(void**)((int)entries + (mid << 2)), ctx);
+            int cmp = entryName ? x_stricmp__FPCcT0(name, entryName) : 1;
+            if (cmp > 0) {
+                lo = mid + 1;
+            } else if (cmp < 0) {
+                hi = mid - 1;
+            } else {
+                *found = 1;
+                return mid;
+            }
+        } while (hi >= lo);
+    }
+    return lo;
 }
 }
 
 extern "C" {
 extern void* __nw__19CGameClassAllocatorUi(unsigned int);
 
-// 0x8012F590 (96 bytes): fn_8012F590 — allocate a 136-byte object,
-// initialise +132/+124/+128, store it at self[0], and record a and b
-// at self+4 / self+8.
-void fn_8012F590(void* self, void* a, void* b) {
+// 0x8012F590 (96 bytes): fn_8012F590 — CNamedItemSearchTree ctor.
+void* fn_8012F590(void* self, void* a, void* b) {
     void* obj = __nw__19CGameClassAllocatorUi(136);
-    *(volatile int*)((char*)obj + 132) = 0;
-    *(volatile int*)((char*)obj + 124) = -1;
-    *(volatile int*)((char*)obj + 128) = 0;
-    ((int*)self)[0] = (int)obj;
-    ((int*)self)[1] = (int)a;
-    ((int*)self)[2] = (int)b;
+    *(int*)((char*)obj + 128) = 0;
+    *(int*)((char*)obj + 124) = -1;
+    *(int*)((char*)obj + 132) = 0;
+    ((void**)self)[0] = obj;
+    ((void**)self)[1] = a;
+    ((void**)self)[2] = b;
+    return self;
 }
 }
 
@@ -2251,16 +6167,30 @@ void fn_8012F5F0(void* self, unsigned int flag) {
 }
 
 extern "C" {
-// 0x8012F670 (132 bytes): Add__20CNamedItemSearchTreeFPCcRb
-void Add__20CNamedItemSearchTreeFPCcRb() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const char lbl_802701E4[];
+extern void* LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+    void*, const char*, void**, void**);
+
+// 0x8012F670 (132 bytes): Add__20CNamedItemSearchTreeFPCcRb — default null name
+// to "", locate node, set *existed = (slot != 0), insert if absent, return slot.
+void* Add__20CNamedItemSearchTreeFPCcRb(void* self, const char* name, int* existed) {
+    void* slot;
+    void* node;
+    if (name == 0) {
+        name = lbl_802701E4;
+    }
+    void* ret = LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+        self, name, &slot, &node);
+    *existed = (slot != 0);
+    if (slot == 0) {
+        slot = Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv(
+            ret, name, ((void**)self)[1], ((void**)self)[2]);
+    }
+    return slot;
 }
 }
 
 extern "C" {
-extern void LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
-    void*, const char*, void**, void**);
-
 // 0x8012F6F4 (52 bytes): Find — stack-slot output params to LocateNode
 // (slot 1 zeroed, slot 2 uninitialized), returns slot 1 (lwz r3,8(r1)).
 void* Find__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
@@ -2273,8 +6203,8 @@ void* Find__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
 }
 
 extern "C" {
-extern void Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
-    void*, void*, void*, void*, void*, void*, void*);
+extern void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
+    void*, void*, void*, void*, void*, void*);
 
 // 0x8012F728 (48 bytes): LocateNode — loads ctx[0], ctx[1], ctx[2] and
 // forwards to Locate with self as the seventh argument. NEAR-MISS (52/48):
@@ -2283,25 +6213,73 @@ extern void Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearch
 // (mr r9,r3) and loads from it. Seven source formulations (direct deref,
 // ctx local, reordered locals, void** param) all reproduce the r11+copy
 // form — register-allocation wall, left stubbed for re-probe.
-void LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
+void* LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
         void* self, const char* name, void** out1, void** out2) {
-    Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
+    return Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
         ((void**)self)[0], (void*)name, out1, out2,
-        ((void**)self)[1], ((void**)self)[2], self);
+        ((void**)self)[1], ((void**)self)[2]);
 }
 }
 
 extern "C" {
-// 0x8012F758 (300 bytes): fn_8012F758
-void fn_8012F758() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void Fatal__FPCce(const char*, ...);
+extern const char lbl_80270270[];
+extern const float lbl_802702A8;
+extern const float lbl_802702AC;
+extern const float lbl_802702B0;
+
+// 0x8012F758 (300 bytes): fn_8012F758 — map alignment enum (0..8) to (x, y)
+// anchor floats in out[0..1], or Fatal on invalid value.
+void fn_8012F758(void* self, int align, float* out) {
+    (void)self;
+    switch (align) {
+    case 0:
+        out[0] = lbl_802702A8;
+        out[1] = lbl_802702A8;
+        break;
+    case 1:
+        out[0] = lbl_802702AC;
+        out[1] = lbl_802702A8;
+        break;
+    case 2:
+        out[0] = lbl_802702B0;
+        out[1] = lbl_802702A8;
+        break;
+    case 3:
+        out[0] = lbl_802702A8;
+        out[1] = lbl_802702AC;
+        break;
+    case 4:
+        out[0] = lbl_802702AC;
+        out[1] = lbl_802702AC;
+        break;
+    case 5:
+        out[0] = lbl_802702B0;
+        out[1] = lbl_802702AC;
+        break;
+    case 6:
+        out[0] = lbl_802702A8;
+        out[1] = lbl_802702B0;
+        break;
+    case 7:
+        out[0] = lbl_802702AC;
+        out[1] = lbl_802702B0;
+        break;
+    case 8:
+        out[0] = lbl_802702B0;
+        out[1] = lbl_802702B0;
+        break;
+    default:
+        Fatal__FPCce(lbl_80270270);
+        break;
+    }
 }
 }
 
 extern "C" {
 // 0x8012F884 (1760 bytes): fn_8012F884 — 9-arg signature for the fn_8013011C
 // call site; body still a stub.
-void fn_8012F884(void*, int, int, float, float, float, float, float, int) {
+void fn_8012F884(void*, int, float, float, float, int, float, float, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
@@ -2331,9 +6309,28 @@ void fn_8012FF64(void* self, void* arg, void* third) {
 }
 
 extern "C" {
-// 0x8012FFD8 (212 bytes): fn_8012FFD8
-void fn_8012FFD8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern char lbl_802B16E8[];
+extern void fn_8024B034(void*);
+extern void fn_8024B500(void*, int);
+
+// 0x8012FFD8 (212 bytes): fn_8012FFD8 — dtor: restore vtable lbl_802B16E8 at
+// +76, delete valid materials in 12-byte vector, clear/reset/destroy vector,
+// conditionally __builtin_delete(self).
+void fn_8012FFD8(void* self, int flags) {
+    *(void**)((char*)self + 76) = lbl_802B16E8;
+    unsigned int i;
+    for (i = 0; i < (unsigned int)((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) / 12); i++) {
+        int mat = *(int*)(*(char**)((char*)self + 4) + i * 12);
+        if (mat != -1) {
+            safe_delete_material(_g_pMaterialManager, (void*)mat);
+        }
+    }
+    fn_8024B034(self);
+    fn_801300AC(self);
+    fn_8024B500(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
 }
 }
 
@@ -2376,7 +6373,7 @@ void fn_80130118() {
 }
 
 extern "C" {
-extern void fn_8012F884(void*, int, int, float, float, float, float, float, int);
+extern void fn_8012F884(void*, int, float, float, float, int, float, float, int);
 
 // 0x8013011C (76 bytes): fn_8013011C — when self[0x28] is non-zero, forward
 // the sprite fields to fn_8012F884. Register mapping (retail): r4 = self[0x14],
@@ -2384,29 +6381,56 @@ extern void fn_8012F884(void*, int, int, float, float, float, float, float, int)
 // f4 = self[0x20], f5 = self[0x24].
 void fn_8013011C(void* self) {
     if (*(int*)((char*)self + 0x28) != 0) {
-        float f1 = *(float*)((char*)self + 0x18);
-        float f2 = *(float*)((char*)self + 0x1c);
-        int a1 = *(int*)((char*)self + 0x14);
-        int a2 = *(int*)((char*)self + 0x10);
-        float f3 = *(float*)((char*)self + 0x3c);
-        float f4 = *(float*)((char*)self + 0x20);
-        float f5 = *(float*)((char*)self + 0x24);
-        fn_8012F884(self, a1, a2, f1, f2, f3, f4, f5, 0);
+        fn_8012F884(self,
+            *(int*)((char*)self + 0x14),
+            *(float*)((char*)self + 0x18),
+            *(float*)((char*)self + 0x1c),
+            *(float*)((char*)self + 0x3c),
+            *(int*)((char*)self + 0x10),
+            *(float*)((char*)self + 0x20),
+            *(float*)((char*)self + 0x24),
+            0);
     }
 }
 }
 
 extern "C" {
-// 0x80130168 (188 bytes): fn_80130168
-void fn_80130168() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
+extern int fn_80074E94(void*, char*, void*, void*);
+
+// 0x80130168 (188 bytes): fn_80130168 — load/replace material at 12-byte
+// vector slot index; returns 1 if loaded != -1.
+int fn_80130168(void* self, int index, const char* path) {
+    if (index < 0 || (unsigned int)index >= (unsigned int)((*(char**)((char*)self + 8) - *(char**)((char*)self + 4)) / 12)) {
+        return 0;
+    }
+    char buf[256];
+    GetDataFileName__5CGameCFPCcPc(_g_Game, path, buf);
+    char* base = *(char**)((char*)self + 4);
+    char* entry = base + index * 12;
+    int newMat = fn_80074E94(_g_pMaterialManager, buf, entry + 4, entry + 8);
+    int oldMat = *(int*)(base + index * 12);
+    if (oldMat != -1) {
+        safe_delete_material(_g_pMaterialManager, (void*)oldMat);
+    }
+    *(int*)(base + index * 12) = newMat;
+    return newMat != -1;
 }
 }
 
 extern "C" {
-// 0x80130224 (64 bytes): fn_80130224
-void fn_80130224() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80130224 (64 bytes): fn_80130224 — forward sprite fields + incoming float
+// (as f3) to fn_8012F884.
+void fn_80130224(void* self, float a) {
+    fn_8012F884(self,
+        *(int*)((char*)self + 20),
+        *(float*)((char*)self + 24),
+        *(float*)((char*)self + 28),
+        a,
+        *(int*)((char*)self + 16),
+        *(float*)((char*)self + 32),
+        *(float*)((char*)self + 36),
+        0);
 }
 }
 
@@ -2473,9 +6497,39 @@ void fn_80130310(void* self, const void* source) {
 }
 
 extern "C" {
-// 0x8013031C (336 bytes): fn_8013031C
-void fn_8013031C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_80270340;
+
+// 0x8013031C (336 bytes): fn_8013031C — select element from vector at self+0xc
+// according to mode at self+0 (0=fixed, 1=random, 2=sequential wrap).
+void* fn_8013031C(void* self) {
+    char* s = (char*)self;
+    int mode = *(int*)s;
+    void* result = 0;
+    if (mode == 0) {
+        result = (*(void***)(s + 0x10))[*(int*)(s + 4)];
+    } else if (mode == 1) {
+        char* vec = s + 0xc;
+        if (*(void***)(vec + 8) > *(void***)(vec + 4)) {
+            int r = x_rand__Fv();
+            unsigned int count = (unsigned int)(*(void***)(vec + 8) - *(void***)(vec + 4));
+            unsigned int idx = (unsigned int)((float)r * lbl_80270340 * (float)count) % count;
+            *(unsigned int*)(s + 4) = idx;
+            result = (*(void***)(vec + 4))[idx];
+        }
+    } else if (mode == 2) {
+        char* vec = s + 0xc;
+        unsigned int cur = *(unsigned int*)(s + 4);
+        void** begin = *(void***)(vec + 4);
+        void** end = *(void***)(vec + 8);
+        result = begin[cur];
+        if (end > begin) {
+            unsigned int count = (unsigned int)(end - begin);
+            *(unsigned int*)(s + 4) = (cur + 1) % count;
+        } else {
+            *(unsigned int*)(s + 4) = 0;
+        }
+    }
+    return result;
 }
 }
 
@@ -2585,10 +6639,27 @@ void fn_801305D4(void* self, int flags) {
 }
 
 extern "C" {
-// 0x80130620 (148 bytes): fn_80130620 — (void*) signature for the fn_801305D4
-// call site; body still a stub.
-void fn_80130620(void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void fn_80130790(void*);
+extern void fn_8024B754(void*);
+
+// 0x80130620 (148 bytes): fn_80130620 — if bit 1 of self[8] is set call
+// fn_80130790, then virtual-delete and pop every item in vector at self+12.
+void fn_80130620(void* self) {
+    if (*(int*)((char*)self + 8) & 2) {
+        fn_80130790(self);
+    }
+    char* vec = (char*)self + 12;
+    while (*(unsigned int*)(vec + 8) > *(unsigned int*)(vec + 4)) {
+        void** end = *(void** volatile*)(vec + 8);
+        char* item = (char*)end[-1];
+        if (item != 0) {
+            char* vt = *(char**)(item + 4);
+            short delta = *(short*)(vt + 8);
+            void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
+            fn(item + delta, 3);
+        }
+        fn_8024B754(vec);
+    }
 }
 }
 
@@ -2617,18 +6688,18 @@ extern int fn_80130810(void*, void*);
 // 0x80130710 (128 bytes): fn_80130710 — clear bit 1 at +8, scan the
 // word vector at +12; set bit 1 and stop at the first entry whose
 // field 0 is self or for which fn_80130810 returns non-zero.
-struct VecHdr { int dummy; int* start; int* end; };
+struct VecHdr { int dummy; void*** start; void*** end; };
 void fn_80130710(void* self) {
-    *(int*)((char*)self + 8) &= ~0x1FFFFFFF;
-    VecHdr* vec = (VecHdr*)((char*)self + 12);
-    int* p = vec->start;
-    while (p != vec->end) {
-        void* entry = *(void**)p;
-        if (*(void**)entry == self) {
+    *(int*)((char*)self + 8) &= ~2;
+    void*** p = ((VecHdr*)((char*)self + 12))->start;
+    while (p != ((VecHdr*)((char*)self + 12))->end) {
+        void** entry = *p;
+        void* node = *entry;
+        if (node == self) {
             *(int*)((char*)self + 8) |= 2;
             break;
         }
-        if (fn_80130810(entry, self) != 0) {
+        if (fn_80130810(node, self) != 0) {
             *(int*)((char*)self + 8) |= 2;
             break;
         }
@@ -2644,14 +6715,14 @@ extern void fn_801308C0(void*, void*);
 // zeroing entries whose field 0 is self and calling fn_801308C0 on
 // the rest, then clear bit 1 at +8.
 void fn_80130790(void* self) {
-    int* p = (int*)*(int*)((char*)self + 16);
-    char* base = (char*)self + 12;
-    while (p != (int*)*(int*)(base + 8)) {
-        void* entry = *(void**)p;
-        if (*(void**)entry == self) {
-            *(void**)entry = 0;
+    void*** p = ((VecHdr*)((char*)self + 12))->start;
+    while (p != ((VecHdr*)((char*)self + 12))->end) {
+        void** entry = *p;
+        void* node = *entry;
+        if (node == self) {
+            *entry = 0;
         } else {
-            fn_801308C0(entry, self);
+            fn_801308C0(node, self);
         }
         p++;
     }
@@ -2660,16 +6731,52 @@ void fn_80130790(void* self) {
 }
 
 extern "C" {
-// 0x80130810 (176 bytes): fn_80130810
-int fn_80130810(void*, void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80130810 (176 bytes): fn_80130810 — recursive reachability test for target
+// guarded by visited bit 0 in self[8].
+int fn_80130810(void* self, void* target) {
+    unsigned int flags = *(unsigned int*)((char*)self + 8);
+    int result = 0;
+    if (flags & 1) {
+        return target == self;
+    }
+    *(unsigned int*)((char*)self + 8) = flags | 1;
+    if (target == self) {
+        result = 1;
+    } else {
+        char* vec = (char*)self + 12;
+        void*** it = *(void****)(vec + 4);
+        while (it != *(void****)(vec + 8)) {
+            void** entry = *it++;
+            result = fn_80130810(*entry, target);
+            if (result != 0) {
+                break;
+            }
+        }
+    }
+    *(unsigned int*)((char*)self + 8) &= ~1u;
+    return result;
 }
 }
 
 extern "C" {
-// 0x801308C0 (152 bytes): fn_801308C0
-void fn_801308C0(void*, void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801308C0 (152 bytes): fn_801308C0 — recursive unlink of target from graph
+// nodes guarded by visited bit 0 in self[8].
+void fn_801308C0(void* self, void* target) {
+    unsigned int flags = *(unsigned int*)((char*)self + 8);
+    if ((flags & 1) == 0) {
+        *(unsigned int*)((char*)self + 8) = flags | 1;
+        void*** it = ((VecHdr*)((char*)target + 12))->start;
+        while (it != ((VecHdr*)((char*)target + 12))->end) {
+            void** entry = *it;
+            if (*entry == target) {
+                *entry = 0;
+            } else {
+                fn_801308C0(*entry, target);
+            }
+            it++;
+        }
+        *(unsigned int*)((char*)self + 8) &= ~1u;
+    }
 }
 }
 
@@ -2681,23 +6788,230 @@ void fn_80130958() {
 }
 
 extern "C" {
-// 0x80130C54 (1148 bytes): fn_80130C54
-void fn_80130C54() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_802703B0;
+extern const float lbl_802703B4;
+extern const float lbl_802703B8;
+extern const float lbl_802703BC;
+extern int fn_800B5E50(void*, const void*, const void*, const void*, float);
+extern int fn_800B59F4(void*, const void*, const void*, const void*, float);
+extern int fn_800B5540(void*, const void*, const void*, const void*, float);
+extern void fn_8011B008(void*, void*, int);
+
+struct Vec3_80130C54 {
+    float x, y, z;
+    inline void Set(float a, float b, float c) {
+        x = a;
+        y = b;
+        z = c;
+    }
+};
+struct HitRes_80130C54 {
+    float t;
+    Vec3_80130C54 pt;
+    int pad[4];
+};
+
+// 0x80130C54 (1148 bytes): fn_80130C54 — 3-axis AABB sphere sweep collision test.
+int fn_80130C54(void* self, void* col, const Vec3_80130C54* pos, const Vec3_80130C54* vel, float radius) {
+    if (radius == lbl_802703B0) {
+        radius = lbl_802703B4;
+    }
+    float rPlusEps = radius + lbl_802703B4;
+    HitRes_80130C54 res;
+    Vec3_80130C54 normal;
+    Vec3_80130C54* pNormal = &normal;
+    pNormal->x = lbl_802703B0;
+    pNormal->y = lbl_802703B0;
+    pNormal->z = lbl_802703B0;
+    int hit = 0;
+
+    if (vel->x < lbl_802703B0) {
+        if (pos->x + vel->x - rPlusEps <= *(float*)((char*)self + 0x38)) {
+            if (fn_800B5E50(&res, pos, vel, (char*)self + 0x38, radius) != 0) {
+                hit = 1;
+                pNormal->Set(lbl_802703B8, lbl_802703B0, lbl_802703B0);
+            }
+        }
+    } else if (vel->x > lbl_802703B0) {
+        if (pos->x + vel->x + rPlusEps >= -*(float*)((char*)self + 0x38)) {
+            Vec3_80130C54 npos;
+            npos.x = -pos->x;
+            npos.y = pos->y;
+            npos.z = pos->z;
+            Vec3_80130C54 nvel;
+            nvel.x = -vel->x;
+            nvel.y = vel->y;
+            nvel.z = vel->z;
+            if (fn_800B5E50(&res, &npos, &nvel, (char*)self + 0x38, radius) != 0) {
+                hit = 1;
+                Vec3_80130C54 pt = res.pt;
+                pt.x = -pt.x;
+                res.pt = pt;
+                pNormal->Set(lbl_802703BC, lbl_802703B0, lbl_802703B0);
+            }
+        }
+    }
+
+    if (!hit) {
+        if (vel->y < lbl_802703B0) {
+            if (pos->y + vel->y - rPlusEps <= *(float*)((char*)self + 0x3c)) {
+                if (fn_800B59F4(&res, pos, vel, (char*)self + 0x38, radius) != 0) {
+                    hit = 1;
+                    pNormal->Set(lbl_802703B0, lbl_802703B8, lbl_802703B0);
+                }
+            }
+        } else if (vel->y > lbl_802703B0) {
+            if (pos->y + vel->y + rPlusEps >= -*(float*)((char*)self + 0x3c)) {
+                Vec3_80130C54 npos;
+                npos.x = pos->x;
+                npos.y = -pos->y;
+                npos.z = pos->z;
+                Vec3_80130C54 nvel;
+                nvel.x = vel->x;
+                nvel.y = -vel->y;
+                nvel.z = vel->z;
+                if (fn_800B59F4(&res, &npos, &nvel, (char*)self + 0x38, radius) != 0) {
+                    hit = 1;
+                    Vec3_80130C54 pt = res.pt;
+                    pt.y = -pt.y;
+                    res.pt = pt;
+                    pNormal->Set(lbl_802703B0, lbl_802703BC, lbl_802703B0);
+                }
+            }
+        }
+    }
+
+    if (!hit) {
+        if (vel->z < lbl_802703B0) {
+            if (pos->z + vel->z - rPlusEps <= *(float*)((char*)self + 0x40)) {
+                if (fn_800B5540(&res, pos, vel, (char*)self + 0x38, radius) != 0) {
+                    hit = 1;
+                    pNormal->Set(lbl_802703B0, lbl_802703B0, lbl_802703B8);
+                }
+            }
+        } else if (vel->z > lbl_802703B0) {
+            if (pos->z + vel->z + rPlusEps >= -*(float*)((char*)self + 0x40)) {
+                Vec3_80130C54 npos;
+                npos.x = pos->x;
+                npos.y = pos->y;
+                npos.z = -pos->z;
+                Vec3_80130C54 nvel;
+                nvel.x = vel->x;
+                nvel.y = vel->y;
+                nvel.z = -vel->z;
+                if (fn_800B5540(&res, &npos, &nvel, (char*)self + 0x38, radius) != 0) {
+                    hit = 1;
+                    Vec3_80130C54 pt = res.pt;
+                    pt.z = -pt.z;
+                    res.pt = pt;
+                    pNormal->Set(lbl_802703B0, lbl_802703B0, lbl_802703BC);
+                }
+            }
+        }
+    }
+
+    if (hit) {
+        fn_8011B008(col, &res, 0);
+        *(Vec3_80130C54*)((char*)col + 0x24) = *pNormal;
+    }
+    return hit;
 }
 }
 
 extern "C" {
-// 0x801310D0 (468 bytes): fn_801310D0
-void fn_801310D0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_802703C0;
+extern const float* fn_0x8022DBB4(const float*, const float*);
+extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
+extern float x_sqrt__Ff(float);
+
+// 0x801310D0 (468 bytes): fn_801310D0 — signed distance from point to box.
+float fn_801310D0(const void* box, const float* pt) {
+    float dx = (pt[0] <= lbl_802703C0) ? (-pt[0] - *(const float*)((const char*)box + 0x38)) : (pt[0] - *(const float*)((const char*)box + 0x38));
+    float dy = (pt[1] <= lbl_802703C0) ? (-pt[1] - *(const float*)((const char*)box + 0x3C)) : (pt[1] - *(const float*)((const char*)box + 0x3C));
+    float dz = (pt[2] <= lbl_802703C0) ? (-pt[2] - *(const float*)((const char*)box + 0x40)) : (pt[2] - *(const float*)((const char*)box + 0x40));
+    float res;
+    if (dx <= lbl_802703C0 && dy <= lbl_802703C0 && dz <= lbl_802703C0) {
+        res = *max__H1Zf_5x_stdRCX01T1_RCX01(&dx, fn_0x8022DBB4(&dy, &dz));
+    } else if (dx <= lbl_802703C0) {
+        if (dy <= lbl_802703C0) {
+            res = dz;
+        } else if (dz <= lbl_802703C0) {
+            res = dy;
+        } else {
+            res = x_sqrt__Ff(dy * dy + dz * dz);
+        }
+    } else if (dy <= lbl_802703C0) {
+        if (dx <= lbl_802703C0) {
+            res = dz;
+        } else if (dz <= lbl_802703C0) {
+            res = dx;
+        } else {
+            res = x_sqrt__Ff(dx * dx + dz * dz);
+        }
+    } else if (dz <= lbl_802703C0) {
+        if (dx <= lbl_802703C0) {
+            res = dy;
+        } else if (dy <= lbl_802703C0) {
+            res = dx;
+        } else {
+            res = x_sqrt__Ff(dx * dx + dy * dy);
+        }
+    } else {
+        res = x_sqrt__Ff(dx * dx + dy * dy + dz * dz);
+    }
+    return res;
 }
 }
 
 extern "C" {
-// 0x801312A4 (252 bytes): fn_801312A4
-void fn_801312A4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_802703C4;
+
+// 0x801312A4 (252 bytes): fn_801312A4 — AABB vs sphere intersection with
+// closest-point output to *out.
+int fn_801312A4(void* self, float* out, const float* pt, float r) {
+    float ex = *(float*)((char*)self + 56);
+    float px = pt[0];
+    int hit = 0;
+    float py = pt[1];
+    float pz = pt[2];
+    float distSq = lbl_802703C4;
+    float dx, dy, dz;
+    if (px < -ex) {
+        dx = px + ex;
+        distSq += dx * dx;
+    } else if (px > ex) {
+        dx = px - ex;
+        distSq += dx * dx;
+    } else {
+        dx = distSq;
+    }
+    float ey = *(float*)((char*)self + 60);
+    if (py < -ey) {
+        dy = py + ey;
+        distSq += dy * dy;
+    } else if (py > ey) {
+        dy = py - ey;
+        distSq += dy * dy;
+    } else {
+        dy = lbl_802703C4;
+    }
+    float ez = *(float*)((char*)self + 64);
+    if (pz < -ez) {
+        dz = pz + ez;
+        distSq += dz * dz;
+    } else if (pz > ez) {
+        dz = pz - ez;
+        distSq += dz * dz;
+    } else {
+        dz = lbl_802703C4;
+    }
+    if (distSq <= r * r) {
+        hit = 1;
+        out[0] = pt[0] - dx;
+        out[1] = pt[1] - dy;
+        out[2] = pt[2] - dz;
+    }
+    return hit;
 }
 }
 
@@ -2738,9 +7052,19 @@ void fn_801313F8(void* self) {
 }
 
 extern "C" {
-// 0x80131448 (172 bytes): fn_80131448
-void fn_80131448() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+static inline bool aabb_axis_in(float v, float e) {
+    return v >= -e && v <= e;
+}
+
+// 0x80131448 (172 bytes): fn_80131448 — point-in-AABB test on X/Y/Z.
+int fn_80131448(void* self, const float* pt) {
+    int res = 0;
+    if (aabb_axis_in(pt[0], *(float*)((char*)self + 56)) &&
+        aabb_axis_in(pt[1], *(float*)((char*)self + 60)) &&
+        aabb_axis_in(pt[2], *(float*)((char*)self + 64))) {
+        res = 1;
+    }
+    return res;
 }
 }
 
@@ -2766,9 +7090,40 @@ void fn_801314F4(void* self, void* arg) {
 }
 
 extern "C" {
-// 0x8013156C (164 bytes): fn_8013156C
-void fn_8013156C() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_802703D4;
+
+// 0x8013156C (164 bytes): fn_8013156C — AABB vs sphere intersection test:
+// sum squared distance outside [-ext, +ext] on X/Y/Z and compare <= r*r.
+int fn_8013156C(void* self, float* pt, float r) {
+    float distSq = lbl_802703D4;
+    float ex = *(float*)((char*)self + 56);
+    float px = pt[0];
+    float pz = pt[2];
+    float py = pt[1];
+    if (px < -ex) {
+        float d = px + ex;
+        distSq += d * d;
+    } else if (px > ex) {
+        float d = px - ex;
+        distSq += d * d;
+    }
+    float ey = *(float*)((char*)self + 60);
+    if (py < -ey) {
+        float d = py + ey;
+        distSq += d * d;
+    } else if (py > ey) {
+        float d = py - ey;
+        distSq += d * d;
+    }
+    float ez = *(float*)((char*)self + 64);
+    if (pz < -ez) {
+        float d = pz + ez;
+        distSq += d * d;
+    } else if (pz > ez) {
+        float d = pz - ez;
+        distSq += d * d;
+    }
+    return distSq <= r * r;
 }
 }
 
@@ -2801,23 +7156,122 @@ void fn_80132284() {
 }
 
 extern "C" {
-// 0x80132900 (472 bytes): fn_80132900
-void fn_80132900() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+struct x_color_ret {
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+    unsigned char a;
+};
+extern char* lbl_8030AD1C;
+extern int lbl_8030AC2C;
+extern int lbl_8030AC30;
+extern int lbl_8030AC34;
+extern int lbl_8030AC3C;
+extern int lbl_8030AC4C;
+extern unsigned int lbl_8030AC64;
+extern unsigned int lbl_8030AC68;
+extern unsigned int lbl_8030AC6C;
+extern unsigned int lbl_8030AC70;
+extern int lbl_8030AC84;
+extern int lbl_8030AC88;
+extern int lbl_8030AC8C;
+extern int lbl_8030AC90;
+extern void (*lbl_8030ACA4)();
+extern void (*lbl_8030ACAC)();
+
+// 0x80132900 (472 bytes): fn_80132900 — read CLUT color at index.
+x_color_ret fn_80132900(int index) {
+    if ((*(unsigned short*)(lbl_8030AD1C + 0x1A) & 4) != 0) {
+        int low = index & 31;
+        if (low >= 8 && low <= 15) {
+            index += 8;
+        } else if (low >= 16 && low <= 23) {
+            index -= 8;
+        }
+    }
+    lbl_8030AC34 = index;
+    lbl_8030ACA4();
+    x_color_ret c;
+    c.r = (unsigned char)((lbl_8030AC84 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC64) << -lbl_8030AC84) : (((unsigned int)lbl_8030AC3C & lbl_8030AC64) >> lbl_8030AC84));
+    c.g = (unsigned char)((lbl_8030AC88 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC68) << -lbl_8030AC88) : (((unsigned int)lbl_8030AC3C & lbl_8030AC68) >> lbl_8030AC88));
+    c.b = (unsigned char)((lbl_8030AC8C < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) << -lbl_8030AC8C) : (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) >> lbl_8030AC8C));
+    c.a = (unsigned char)((lbl_8030AC90 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC70) << -lbl_8030AC90) : (((unsigned int)lbl_8030AC3C & lbl_8030AC70) >> lbl_8030AC90));
+    if (lbl_8030AC70 == 0) {
+        c.a = 0xFF;
+    }
+    return c;
 }
 }
 
 extern "C" {
-// 0x80132AD8 (500 bytes): fn_80132AD8
-void fn_80132AD8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80132AD8 (500 bytes): fn_80132AD8 — read pixel color at (x, y, mip).
+x_color_ret fn_80132AD8(int x, int y, int mip) {
+    lbl_8030AC2C = x;
+    lbl_8030AC30 = y;
+    char* bmp = lbl_8030AD1C;
+    int* dst = &lbl_8030AC4C;
+    int stride;
+    if (*(unsigned char*)(bmp + 0x1F) != 0) {
+        stride = *(short*)(*(char**)(bmp + 4) + mip * 8 + 4);
+    } else {
+        stride = *(short*)(bmp + 0x14);
+    }
+    *dst = x + y * stride;
+    lbl_8030ACAC();
+    lbl_8030ACA4();
+    x_color_ret c;
+    c.r = (unsigned char)((lbl_8030AC84 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC64) << -lbl_8030AC84) : (((unsigned int)lbl_8030AC3C & lbl_8030AC64) >> lbl_8030AC84));
+    c.g = (unsigned char)((lbl_8030AC88 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC68) << -lbl_8030AC88) : (((unsigned int)lbl_8030AC3C & lbl_8030AC68) >> lbl_8030AC88));
+    c.b = (unsigned char)((lbl_8030AC8C < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) << -lbl_8030AC8C) : (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) >> lbl_8030AC8C));
+    c.a = (unsigned char)((lbl_8030AC90 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC70) << -lbl_8030AC90) : (((unsigned int)lbl_8030AC3C & lbl_8030AC70) >> lbl_8030AC90));
+    if (lbl_8030AC70 == 0) {
+        c.a = 0xFF;
+    }
+    return c;
 }
 }
 
 extern "C" {
-// 0x80132CCC (424 bytes): fn_80132CCC
-void fn_80132CCC() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_8030AC40;
+extern int lbl_8030AC48;
+extern unsigned int lbl_8030AC74;
+extern unsigned int lbl_8030AC78;
+extern unsigned int lbl_8030AC7C;
+extern unsigned int lbl_8030AC80;
+extern int lbl_8030AC94;
+extern int lbl_8030AC98;
+extern int lbl_8030AC9C;
+extern int lbl_8030ACA0;
+extern void (*lbl_8030ACA8)();
+extern char* lbl_8030AD20;
+
+// 0x80132CCC (424 bytes): fn_80132CCC — pack RGBA color into target pixel
+// format using global shift/mask tables and invoke pixel-writer lbl_8030ACA8.
+void fn_80132CCC(int x, int y, const unsigned int* col, int mip) {
+    unsigned int c = *col;
+    unsigned int r = c >> 24;
+    unsigned int g = (c >> 16) & 0xff;
+    unsigned int b = (c >> 8) & 0xff;
+    unsigned int a = c & 0xff;
+    int sr = lbl_8030AC94;
+    r = (sr < 0 ? (r >> -sr) : (r << sr)) & lbl_8030AC74;
+    int sg = lbl_8030AC98;
+    g = (sg < 0 ? (g >> -sg) : (g << sg)) & lbl_8030AC78;
+    int sb = lbl_8030AC9C;
+    b = (sb < 0 ? (b >> -sb) : (b << sb)) & lbl_8030AC7C;
+    int sa = lbl_8030ACA0;
+    a = (sa < 0 ? (a >> -sa) : (a << sa)) & lbl_8030AC80;
+    unsigned int unused = ~(lbl_8030AC74 | lbl_8030AC78 | lbl_8030AC7C | lbl_8030AC80);
+    char* bmp = lbl_8030AD20;
+    int stride;
+    if (*(unsigned char*)(bmp + 0x1f) != 0) {
+        stride = *(short*)(*(char**)(bmp + 4) + mip * 8 + 4);
+    } else {
+        stride = *(short*)(bmp + 0x14);
+    }
+    lbl_8030AC40 = x + y * stride;
+    lbl_8030AC48 = (int)(r | g | b | a | unused);
+    lbl_8030ACA8();
 }
 }
 
@@ -2830,15 +7284,71 @@ void fn_80132E74() {
 
 extern "C" {
 // 0x80133140 (3448 bytes): fn_80133140
-void fn_80133140() {
+void fn_80133140(void*, int, int, int, int) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
 
 extern "C" {
-// 0x80133EB8 (460 bytes): fn_80133EB8
-void fn_80133EB8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80133EB8 (460 bytes): fn_80133EB8 — box-filter RGBA mipmap downsampler.
+void fn_80133EB8(void* self, const unsigned int* src, int srcW, int srcH, unsigned int* dst, int dstW, int dstH) {
+    (void)self;
+    int scaleY = srcH / dstH;
+    int scaleX = srcW / dstW;
+    int blockArea = scaleX * scaleY;
+    for (int y = 0; y < dstH; y++) {
+        for (int x = 0; x < dstW; x++) {
+            const unsigned int* block = src + (y * scaleY) * srcW + x * scaleX;
+            int rSum = 0, gSum = 0, bSum = 0, aSum = 0;
+            int rZero = 0, gZero = 0, bZero = 0;
+            int nOpaque = 0, nZero = 0;
+            int punchThrough = 1;
+            for (int sy = 0; sy < scaleY; sy++) {
+                for (int sx = 0; sx < scaleX; sx++) {
+                    unsigned int px = block[sy * srcW + sx];
+                    unsigned int a = px >> 24;
+                    unsigned int r = (px >> 16) & 0xFF;
+                    unsigned int g = (px >> 8) & 0xFF;
+                    unsigned int b = px & 0xFF;
+                    aSum += a;
+                    if (a > 0 && a < 255) {
+                        punchThrough = 0;
+                    }
+                    if (a != 0) {
+                        rSum += r;
+                        gSum += g;
+                        bSum += b;
+                        nOpaque++;
+                    } else {
+                        rZero += r;
+                        gZero += g;
+                        bZero += b;
+                        nZero++;
+                    }
+                }
+            }
+            int outA = aSum / blockArea;
+            int outR, outG, outB;
+            if (punchThrough) {
+                if (outA > 127) {
+                    outA = 255;
+                    outR = rSum / nOpaque;
+                    outG = gSum / nOpaque;
+                    outB = bSum / nOpaque;
+                } else {
+                    outA = 0;
+                    outR = rZero / nZero;
+                    outG = gZero / nZero;
+                    outB = bZero / nZero;
+                }
+            } else {
+                outR = rSum / nOpaque;
+                outG = gSum / nOpaque;
+                outB = bSum / nOpaque;
+            }
+            dst[y * dstW + x] = (outA << 24) | (outR << 16) | (outG << 8) | outB;
+        }
+    }
 }
 }
 
@@ -2861,9 +7371,42 @@ void fn_80134084(void* self, int flag) {
 }
 }
 
-// 0x801340FC (236 bytes): x_bitmap::SetupBitmap
-void x_bitmap::SetupBitmap() {
-    // Fog, debug fonts and spatial tree routine
+extern "C" {
+// 0x801340FC (236 bytes): x_bitmap::SetupBitmap — retail :: name via safe-name
+// wrapper + sym_fixups rename.
+void safe_x_bitmap_setup_bitmap(void* selfPtr, int fmt, int w, int h, int pw, int ph, int flag1, void* dataPtr,
+                                int arg9, int flag2, int arg11, int clutSize, int clutCount, int mipCount) {
+    char* self = (char*)selfPtr;
+    *(unsigned char*)(self + 0x1d) = (unsigned char)fmt;
+    if (clutSize != 0) {
+        *(unsigned char*)(self + 0x1c) = (unsigned char)(clutCount - 1);
+    } else {
+        *(unsigned char*)(self + 0x1c) = 0;
+    }
+    *(short*)(self + 0x10) = (short)w;
+    *(short*)(self + 0x12) = (short)h;
+    *(short*)(self + 0x14) = (short)pw;
+    *(short*)(self + 0x16) = (short)ph;
+    *(int*)(self + 0x0) = clutSize;
+    *(int*)(self + 0x4) = arg9;
+    *(void**)(self + 0x8) = dataPtr;
+    *(int*)(self + 0xc) = arg11;
+    *(unsigned char*)(self + 0x1e) = 1;
+    if (flag1 != 0) {
+        *(unsigned short*)(self + 0x1a) |= 1;
+    }
+    if (flag2 != 0) {
+        *(unsigned short*)(self + 0x1a) |= 2;
+    }
+    *(unsigned char*)(self + 0x1f) = 0;
+    *(unsigned short*)(self + 0x1a) |= 0x10;
+    if (*(short*)(self + 0x10) <= 8 || *(short*)(self + 0x12) <= 8) {
+        mipCount = 0;
+    }
+    if (mipCount != 0) {
+        fn_80133140(selfPtr, mipCount, 0, 0, 0);
+    }
+}
 }
 
 extern "C" {
@@ -3084,19 +7627,11 @@ extern "C" {
 void fn_80134518() {
     int state = lbl_8030AC58;
     if ((state & 1) != 0) {
-        unsigned int base = *(volatile int*)&lbl_8030AC5C;
-        unsigned char g = *(volatile unsigned char*)&lbl_8030AC63;
-        unsigned char a = *(unsigned char*)(base + (state >> 1));
-        unsigned char r = (unsigned char)(a & 0x0F);
-        r |= (unsigned char)(g & 0x0F);
-        *(unsigned char*)(base + (state >> 1)) = r;
+        unsigned char* p = (unsigned char*)lbl_8030AC5C + (state >> 1);
+        *p = (unsigned char)((*p & 0xF0) | (lbl_8030AC63 & 0x0F));
     } else {
-        unsigned int base = *(volatile int*)&lbl_8030AC5C;
-        unsigned char g = *(volatile unsigned char*)&lbl_8030AC63;
-        unsigned char a = *(unsigned char*)(base + (state >> 1));
-        unsigned char r = (unsigned char)(a & 0x0F);
-        r |= (unsigned char)((g & 0x0F) << 4);
-        *(unsigned char*)(base + (state >> 1)) = r;
+        unsigned char* p = (unsigned char*)lbl_8030AC5C + (state >> 1);
+        *p = (unsigned char)((*p & 0x0F) | ((lbl_8030AC63 & 0x0F) << 4));
     }
 }
 }
@@ -3121,10 +7656,9 @@ extern "C" {
 // halfword 0x18 = -1, byte 0x1c = 0, 0x1d = -1, 0x1e = 0 and 0x1f = 0.
 void Reset__8x_bitmapFv(void* self) {
     char* p = (char*)self;
-    int neg = -1;
-    p[0x1d] = (char)neg;
-    p[0x1f] = 0;
     *(unsigned short*)(p + 0x1a) = 0;
+    p[0x1d] = -1;
+    p[0x1f] = 0;
     int* w = (int*)p;
     w[0] = 0;
     w[1] = 0;
@@ -3134,42 +7668,77 @@ void Reset__8x_bitmapFv(void* self) {
     *(unsigned short*)(p + 0x12) = 0;
     *(unsigned short*)(p + 0x14) = 0;
     *(unsigned short*)(p + 0x16) = 0;
-    *(unsigned short*)(p + 0x18) = (unsigned short)neg;
+    *(unsigned short*)(p + 0x18) = (unsigned short)-1;
     p[0x1c] = 0;
     p[0x1e] = 0;
 }
 }
 
 extern "C" {
-// 0x801345E0 (172 bytes): fn_801345E0
-void fn_801345E0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801345E0 (172 bytes): fn_801345E0 — x_bitmap::Kill: free owned pixel/clut
+// buffers via __dt__8CPosTypeFv and reset all header fields.
+void fn_801345E0(void* self) {
+    char* s = (char*)self;
+    if ((*(unsigned short*)(s + 26) & 1) && *(void**)(s + 4) != 0) {
+        __dt__8CPosTypeFv(*(void**)(s + 4));
+    }
+    *(void**)(s + 4) = 0;
+    if ((*(unsigned short*)(s + 26) & 2) && *(void**)s != 0) {
+        __dt__8CPosTypeFv(*(void**)s);
+    }
+    *(unsigned char*)(s + 31) = 0;
+    *(unsigned short*)(s + 26) = 0;
+    *(signed char*)(s + 29) = -1;
+    *(int*)(s + 0) = 0;
+    *(int*)(s + 4) = 0;
+    *(int*)(s + 8) = 0;
+    *(int*)(s + 12) = 0;
+    *(short*)(s + 16) = 0;
+    *(short*)(s + 18) = 0;
+    *(short*)(s + 20) = 0;
+    *(short*)(s + 22) = 0;
+    *(short*)(s + 24) = -1;
+    *(unsigned char*)(s + 28) = 0;
+    *(unsigned char*)(s + 30) = 0;
 }
 }
 
 extern "C" {
 extern void x_memcpy_pointer(void*, void*, int);
-// 0x8013468C (108 bytes): fn_8013468C
-void fn_8013468C(void* self, void* arg) {
+// 0x8013468C (108 bytes): fn_8013468C — x_bitmap::Load(const void*).
+int fn_8013468C(void* self, char* arg) {
     if (self != arg) {
         x_memcpy_pointer(self, arg, 32);
     }
-    char* next = (char*)arg;
-    next += 32;
+    arg += 32;
+    *(void**)((char*)self + 4) = arg;
+    arg += *(int*)((char*)self + 8);
     if (*(int*)((char*)self + 12) > 0) {
-        *(void**)self = next + *(int*)((char*)self + 8);
+        *(void**)self = arg;
     }
-    *(int*)((char*)self + 4) = (int)next;
-    unsigned int v = *(unsigned short*)((char*)self + 26);
-    v = (v >> 29) << 29;
-    *(unsigned short*)((char*)self + 26) = (unsigned short)v;
+    *(unsigned short*)((char*)self + 26) &= 0x1FC;
+    return 1;
 }
 }
 
 extern "C" {
-// 0x801346F8 (184 bytes): fn_801346F8
-void fn_801346F8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int (*lbl_802A6738)(void*, void*, int);
+extern char lbl_80270F88[];
+extern void* fn_801386E4(void*, void*, void*);
+
+// 0x801346F8 (184 bytes): fn_801346F8 — x_bitmap::Load: read 32-byte header
+// via lbl_802A6738, allocate and read pixel buffer (+4/+8) and optional clut
+// buffer (+0/+12).
+int fn_801346F8(void* self, void* file) {
+    char* s = (char*)self;
+    lbl_802A6738(file, self, 32);
+    *(void**)(s + 4) = fn_801386E4(*(void**)(s + 8), lbl_80270F88, 0);
+    lbl_802A6738(file, *(void**)(s + 4), *(int*)(s + 8));
+    if (*(int*)(s + 12) > 0) {
+        *(void**)s = fn_801386E4(*(void**)(s + 12), lbl_80270F88, 0);
+        lbl_802A6738(file, *(void**)s, *(int*)(s + 12));
+    }
+    return 1;
 }
 }
 
@@ -3201,30 +7770,199 @@ void x_Kill() {
 }
 
 extern "C" {
-// 0x80134800 (220 bytes): x_floor__Ff
-void x_floor__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern unsigned short safe_bmask_218[];
+extern const float lbl_80271090;
+extern const float lbl_80271094;
+extern const double lbl_80271098;
+
+// 0x80134800 (220 bytes): x_floor__Ff — IEEE-754 float floor/ceil bit-masking.
+float x_floor__Ff(float x) {
+    union {
+        float f;
+        unsigned short h[2];
+    } u;
+    u.f = x;
+    unsigned short* p = &u.h[1];
+    int bits = ((u.h[0] >> 7) & 0xff) - 0x7f;
+    float r;
+    if (bits < 0) {
+        r = lbl_80271090;
+        if (x < r) {
+            r = lbl_80271094;
+        }
+    } else {
+        bits = 23 - bits;
+        while (bits > 15) {
+            *p-- = 0;
+            bits -= 16;
+        }
+        if (bits > 0) {
+            *p &= safe_bmask_218[bits];
+        }
+        if (x < lbl_80271090 && u.f != x) {
+            u.f = (float)((double)u.f - lbl_80271098);
+        }
+        r = u.f;
+    }
+    if (r < x) {
+        r = (float)((double)r + lbl_80271098);
+    }
+    return r;
 }
 }
 
 extern "C" {
+extern const float lbl_802710A0;
+extern const float lbl_802710A4;
+extern const double lbl_802710A8;
+
 // 0x801348DC (268 bytes): x_fmod__Fff
-void x_fmod__Fff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+float x_fmod__Fff(float x, float y) {
+    float q = x / y;
+    if (q < lbl_802710A0) {
+        return x - x_floor__Ff(q) * y;
+    }
+    union {
+        float f;
+        unsigned short h[2];
+    } u;
+    u.f = q;
+    unsigned short* p = &u.h[1];
+    int exp = ((u.h[0] >> 7) & 0xff) - 0x7f;
+    float r;
+    if (exp < 0) {
+        r = (q < lbl_802710A0) ? lbl_802710A4 : lbl_802710A0;
+    } else {
+        int bits = 23 - exp;
+        while (bits > 15) {
+            *p-- = 0;
+            bits -= 16;
+        }
+        if (bits > 0) {
+            *p &= safe_bmask_218[bits];
+        }
+        if (q < lbl_802710A0 && u.f != q) {
+            u.f = (float)((double)u.f - lbl_802710A8);
+        }
+        r = u.f;
+    }
+    return x - r * y;
 }
 }
 
 extern "C" {
+extern const float lbl_802710B0;
+extern float lbl_8030AD30;
+extern const float lbl_802710B4;
+extern const float lbl_802710B8;
+extern const float lbl_802710BC;
+extern const float lbl_802710C0;
+extern const float lbl_802710C4;
+extern const float lbl_802710C8;
+extern const float lbl_802710CC;
+extern const float lbl_802710D0;
+extern const float lbl_802710D4;
+extern const float lbl_802710D8;
+extern const float lbl_802710DC;
+extern const float lbl_802710E8;
+extern const float lbl_802710EC;
+extern const float lbl_802710F0;
+
 // 0x801349E8 (360 bytes): x_log__Ff
-void x_log__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+float x_log__Ff(float x) {
+    if (x <= lbl_802710B0) {
+        return -lbl_8030AD30;
+    }
+    int e;
+    if (x != lbl_802710B0) {
+        union {
+            float f;
+            struct {
+                unsigned int sign : 1;
+                unsigned int exp : 8;
+                unsigned int mant : 23;
+            } b;
+        } u;
+        u.f = x;
+        e = (int)u.b.exp - 0x7E;
+        u.b.exp = 0x7E;
+        x = u.f;
+    } else {
+        e = 0;
+        x = lbl_802710B0;
+    }
+    if (x < lbl_802710B4) {
+        e -= 1;
+        x = (x + x) - lbl_802710B8;
+    } else {
+        x = x - lbl_802710B8;
+    }
+    float p = x * lbl_802710BC - lbl_802710C0;
+    p = p * x + lbl_802710C4;
+    p = p * x - lbl_802710C8;
+    p = p * x + lbl_802710CC;
+    p = p * x - lbl_802710D0;
+    p = p * x + lbl_802710D4;
+    p = p * x - lbl_802710D8;
+    p = p * x + lbl_802710DC;
+    p = p * x;
+    float x2 = x * x;
+    float r = p * x2;
+    float fe;
+    if (e != 0) {
+        fe = (float)e;
+        r += fe * lbl_802710E8;
+    }
+    r += x2 * lbl_802710EC;
+    x2 = x + r;
+    if (e != 0) {
+        x2 += fe * lbl_802710F0;
+    }
+    return x2;
 }
 }
 
 extern "C" {
-// 0x80134B50 (212 bytes): x_ldexp__Ffi
-void x_ldexp__Ffi() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_802710F4;
+extern float lbl_802710F8;
+extern float lbl_8030AD30;
+
+// 0x80134B50 (212 bytes): x_ldexp__Ffi — IEEE-754 single-precision ldexp.
+float x_ldexp__Ffi(float x, int exp) {
+    unsigned short* p = (unsigned short*)&x;
+    int e = (p[0] >> 7) & 0xFF;
+    if (e == 0) {
+        do {
+            if (x == lbl_802710F4) {
+                return lbl_802710F4;
+            }
+            if (exp > 0) {
+                x += x;
+                exp--;
+            }
+            if (exp < 0) {
+                if (exp < -24) {
+                    return lbl_802710F4;
+                }
+                x *= lbl_802710F8;
+                exp++;
+            }
+            if (exp == 0) {
+                return x;
+            }
+            e = (p[0] >> 7) & 0xFF;
+        } while (e == 0);
+    }
+    e += exp;
+    if (e > 255) {
+        return lbl_8030AD30;
+    }
+    p[0] &= 0x807F;
+    if (e > 0) {
+        p[0] |= (unsigned short)((e & 0xFF) << 7);
+        return x;
+    }
+    return lbl_802710F4;
 }
 }
 
@@ -3236,87 +7974,533 @@ void x_pow__Fff() {
 }
 
 extern "C" {
-// 0x80135428 (284 bytes): fn_80135428
-void fn_80135428() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern double fn_80136470(double, int*);
+extern const double lbl_80271250;
+extern double lbl_8030AD28;
+extern const double lbl_80271258;
+extern const double lbl_80271260;
+extern const double lbl_80271268;
+extern const double lbl_80271270;
+extern const double lbl_80271278;
+extern const double lbl_80271280;
+extern const double lbl_80271288;
+extern const double lbl_80271290;
+extern const double lbl_80271298;
+extern const double lbl_802712A0;
+extern const double lbl_802712A8;
+
+// 0x80135428 (284 bytes): fn_80135428 — double-precision natural logarithm.
+double fn_80135428(double x) {
+    if (x <= lbl_80271250) {
+        return lbl_8030AD28;
+    }
+    int n;
+    double m = fn_80136470(x, &n);
+    double znum;
+    if (m > lbl_80271258) {
+        znum = (m - lbl_80271260) - lbl_80271260;
+        m = m * lbl_80271260 + lbl_80271260;
+    } else {
+        n -= 1;
+        znum = m - lbl_80271260;
+        m = znum * lbl_80271260 + lbl_80271260;
+    }
+    double z = znum / m;
+    double z2 = z * z;
+    double num = z2 * ((z2 * lbl_80271268 + lbl_80271270) * z2 - lbl_80271278);
+    double den = ((z2 - lbl_80271280) * z2 + lbl_80271288) * z2 - lbl_80271290;
+    double r = z + z * (num / den);
+    double dn = (double)n;
+    return dn * lbl_802712A8 + (dn * lbl_802712A0 + r);
 }
 }
 
 extern "C" {
-// 0x80135544 (304 bytes): fn_80135544
-void fn_80135544() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern double fn_801358E8(double, int);
+extern const double lbl_802712B0;
+extern const double lbl_802712B8;
+extern const double lbl_802712C0;
+extern const double lbl_802712C8;
+extern const double lbl_802712D8;
+extern const double lbl_802712E0;
+extern const double lbl_802712E8;
+extern const double lbl_802712F0;
+extern const double lbl_802712F8;
+extern const double lbl_80271300;
+extern const double lbl_80271308;
+extern const double lbl_80271310;
+
+// 0x80135544 (304 bytes): fn_80135544 — double-precision exp(x).
+double fn_80135544(double x) {
+    if (x > lbl_802712B0 && x < lbl_802712B8) {
+        return lbl_802712C0;
+    }
+    double y = x * lbl_802712C8;
+    int n = (int)y;
+    if (n < 0) {
+        n -= 1;
+    }
+    if (y - (double)n >= lbl_802712D8) {
+        n += 1;
+    }
+    double dn = (double)n;
+    double g = (x - dn * lbl_802712E0) + dn * lbl_802712E8;
+    double z = g * g;
+    double p = ((z * lbl_802712F0 + lbl_802712F8) * z + lbl_80271300) * g;
+    double q = (z * lbl_80271308 + lbl_80271310) * z + lbl_802712D8;
+    return fn_801358E8(p / (q - p) + lbl_802712D8, n + 1);
 }
 }
 
 extern "C" {
-// 0x80135674 (324 bytes): fn_80135674
-void fn_80135674() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const double lbl_80271318;
+extern const double lbl_80271320;
+extern const double lbl_80271330;
+extern const double lbl_80271338;
+
+// 0x80135674 (324 bytes): fn_80135674 — double-precision pow(x, y).
+double fn_80135674(double x, double y) {
+    char pad[5];
+    void* ppad = pad;
+    (void)ppad;
+    if (y == lbl_80271318) {
+        return lbl_80271320;
+    }
+    if (x == lbl_80271318) {
+        if (y < lbl_80271318) {
+            return lbl_8030AD28;
+        }
+        return lbl_80271318;
+    }
+    if (x < lbl_80271318) {
+        int iy = (int)y;
+        if ((double)iy == y) {
+            double r = fn_80135428(-x) * y;
+            if (iy & 1) {
+                return -fn_80135544(r);
+            }
+            return fn_80135544(r);
+        }
+        iy = (int)(lbl_80271320 / y);
+        double diff = y - (double)iy * y;
+        if (diff > lbl_80271330 && diff < lbl_80271338 && (iy & 1)) {
+            goto neg_pow;
+        }
+        return lbl_8030AD28;
+    neg_pow:
+        return -fn_80135544(fn_80135428(-x) * y);
+    }
+    return fn_80135544(fn_80135428(x) * y);
 }
 }
 
 extern "C" {
-// 0x801357B8 (304 bytes): fn_801357B8
-void fn_801357B8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const double lbl_80271358;
+extern const double lbl_80271360;
+extern const double lbl_80271368;
+
+static inline double modf_floor_pos(double x) {
+    if (x != x || x >= lbl_80271360) {
+        return x;
+    }
+    if (x < lbl_80271358) {
+        double y = -x;
+        if (y != y || y >= lbl_80271360) {
+            return x;
+        }
+        double t = (y + lbl_80271360) - lbl_80271360;
+        if (y > t) {
+            return -(t + lbl_80271368);
+        }
+        return -t;
+    }
+    double t = (x + lbl_80271360) - lbl_80271360;
+    if (x < t) {
+        return t - lbl_80271368;
+    }
+    return t;
+}
+
+static inline double modf_ceil_neg(double x) {
+    if (x != x || x >= lbl_80271360) {
+        return x;
+    }
+    if (x < lbl_80271358) {
+        double y = -x;
+        if (y != y || y >= lbl_80271360) {
+            return x;
+        }
+        double t = (y + lbl_80271360) - lbl_80271360;
+        if (y < t) {
+            return -(t - lbl_80271368);
+        }
+        return -t;
+    }
+    double t = (x + lbl_80271360) - lbl_80271360;
+    if (x > t) {
+        return t + lbl_80271368;
+    }
+    return t;
+}
+
+// 0x801357B8 (304 bytes): fn_801357B8 — double modf(x, iptr).
+double fn_801357B8(double x, double* iptr) {
+    if (x > lbl_80271358) {
+        *iptr = modf_floor_pos(x);
+    } else {
+        *iptr = modf_ceil_neg(x);
+    }
+    return x - *iptr;
 }
 }
 
 extern "C" {
-// 0x801358E8 (328 bytes): fn_801358E8
-void fn_801358E8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const double lbl_80271370;
+extern const double lbl_80271378;
+extern const double lbl_80271380;
+
+// 0x801358E8 (328 bytes): fn_801358E8 — double-precision ldexp(x, exp).
+double fn_801358E8(double x, int exp) {
+    union DoubleBits {
+        double d;
+        struct {
+            unsigned int sign : 1;
+            unsigned int exp : 11;
+            unsigned int mant_hi : 20;
+            unsigned int mant_lo : 32;
+        } f;
+    };
+    DoubleBits u;
+    u.d = x;
+    int e = (int)u.f.exp;
+    if (e == 0) {
+        if (u.f.mant_hi == 0 && u.f.mant_lo == 0) {
+            return x;
+        }
+        return fn_801358E8(u.d * fn_801358E8(lbl_80271380, 53), exp - 53);
+    }
+    if ((unsigned int)e > 0x7FE) {
+        if (u.f.mant_hi != 0 || u.f.mant_lo != 0) {
+            return u.d;
+        }
+        if (exp >= 0) {
+            goto overflow;
+        }
+        return x;
+    }
+    e += exp;
+    if (e != 0) {
+        if ((unsigned int)e <= 0x7FE) {
+            u.f.exp = (unsigned int)e;
+            return u.d;
+        }
+        if (exp >= 0) {
+        overflow:
+            unsigned int sign = u.f.sign;
+            u.d = lbl_80271370;
+            u.f.sign = sign;
+            return lbl_8030AD28;
+        }
+        if ((unsigned int)e <= (unsigned int)-54) {
+            unsigned int sign = u.f.sign;
+            u.d = lbl_80271378;
+            u.f.sign = sign;
+            return u.d;
+        }
+    }
+    u.f.exp = 1;
+    u.d = u.d * fn_801358E8(lbl_80271380, e - 1);
+    return u.d;
 }
 }
 
 extern "C" {
-// 0x80135A30 (272 bytes): x_sin__Ff
-void x_sin__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float x_ModAngle__Ff(float);
+extern const float lbl_80271388;
+extern const float lbl_8027138C;
+extern const float lbl_80271390;
+extern const float lbl_80271394;
+extern const float lbl_80271398;
+extern const float lbl_8027139C;
+extern const float lbl_802713A0;
+extern const float lbl_802713A4;
+extern const float lbl_802713A8;
+extern const float lbl_802713AC;
+extern const float lbl_802713B0;
+extern const float lbl_802713B4;
+
+// 0x80135A30 (272 bytes): x_sin__Ff — range-reduced minimax sine approximation.
+float x_sin__Ff(float x) {
+    char pad[5];
+    void* ppad = pad;
+    (void)ppad;
+    float sign = lbl_80271388;
+    if (x < lbl_8027138C || x > lbl_80271390) {
+        x = x_ModAngle__Ff(x);
+    }
+    while (x < lbl_80271394) {
+        x += lbl_80271398;
+    }
+    while (x >= lbl_8027139C) {
+        x -= lbl_80271398;
+    }
+    if (x > lbl_802713A0) {
+        x -= lbl_802713A4;
+        sign = lbl_802713A8;
+    }
+    float x2 = x * x;
+    float r = ((x2 * lbl_802713B4 + lbl_802713B0) * x2 - lbl_802713AC) * x2 + lbl_80271388;
+    return sign * (r * x);
 }
 }
 
 extern "C" {
 // 0x80135B40 (236 bytes): x_asin__Ff
-void x_asin__Ff() {
+float x_asin__Ff(float) {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 }
 
 extern "C" {
+extern const float lbl_802713EC;
+extern const float lbl_802713F0;
+extern const float lbl_802713F4;
+extern const float lbl_802713F8;
+extern const float lbl_802713FC;
+extern const float lbl_80271400;
+extern const float lbl_80271404;
+extern const float lbl_80271408;
+extern const float lbl_8027140C;
+extern const float lbl_80271410;
+extern const float lbl_80271414;
+extern const float lbl_80271418;
+extern const float lbl_8027141C;
+extern const float lbl_80271420;
+extern const float lbl_80271424;
+extern const float lbl_80271428;
+extern const float lbl_8027142C;
+extern const float lbl_802A663C[];
+
 // 0x80135C2C (464 bytes): x_atan2__Fff
-void x_atan2__Fff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+float x_atan2__Fff(float y, float x) {
+    if (x > lbl_802713EC && x < lbl_802713F0) {
+        x = lbl_802713F4;
+    }
+    if (y > lbl_802713EC && y < lbl_802713F0) {
+        y = lbl_802713F4;
+    }
+    if (x == lbl_802713F4 && y == lbl_802713F4) {
+        return lbl_802713F4;
+    }
+    if (x == lbl_802713F4) {
+        if (y >= lbl_802713F4) {
+            return lbl_802713F8;
+        }
+        return lbl_802713FC;
+    }
+    if (y == lbl_802713F4) {
+        if (x >= lbl_802713F4) {
+            return lbl_802713F4;
+        }
+        return lbl_80271400;
+    }
+    int quad = 0;
+    if (x < lbl_802713F4) {
+        quad = 1;
+    }
+    if (y < lbl_802713F4) {
+        quad |= 2;
+    }
+    float q = y / x;
+    float aq = (quad == 0 || quad == 3) ? q : -q;
+    if (aq < lbl_802713F0) {
+        return lbl_802A663C[quad];
+    }
+    float s;
+    if (q < lbl_802713F4) {
+        s = lbl_80271404;
+    } else {
+        s = lbl_80271408;
+    }
+    float t = q * s;
+    float z = (t - lbl_80271408) / (t + lbl_80271408);
+    float z2 = z * z;
+    float r = z2 * lbl_8027140C + lbl_80271410;
+    r = r * z2 - lbl_80271414;
+    r = r * z2 + lbl_80271418;
+    r = r * z2 - lbl_8027141C;
+    r = r * z2 + lbl_80271420;
+    r = r * z2 - lbl_80271424;
+    r = r * z2 + lbl_80271428;
+    r = r * z + lbl_8027142C;
+    return r * s + lbl_802A663C[quad];
 }
 }
 
 extern "C" {
+extern const float lbl_80271430;
+extern const float lbl_80271434;
+extern const float lbl_80271438;
+extern const float lbl_8027143C;
+extern const float lbl_80271440;
+extern const float lbl_80271444;
+extern const float lbl_80271448;
+extern const float lbl_8027144C;
+extern const float lbl_80271450;
+extern const float lbl_80271454;
+extern const float lbl_80271458;
+
 // 0x80135DFC (328 bytes): x_sincos__FfRfRf
-void x_sincos__FfRfRf() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void x_sincos__FfRfRf(float x, float* s, float* c) {
+    if (x < lbl_80271430 || x > lbl_80271434) {
+        x = x_ModAngle__Ff(x);
+    }
+    while (x < lbl_80271438) {
+        x += lbl_8027143C;
+    }
+    while (x >= lbl_8027143C) {
+        x -= lbl_8027143C;
+    }
+    float cx;
+    if (x < lbl_80271440) {
+        cx = lbl_80271440 - x;
+    } else if (x < lbl_80271444) {
+        cx = lbl_80271440 - x;
+        x = lbl_80271444 - x;
+    } else if (x < lbl_80271448) {
+        cx = x - lbl_80271448;
+        x = lbl_80271444 - x;
+    } else {
+        cx = x - lbl_80271448;
+        x = x - lbl_8027143C;
+    }
+    float x2 = x * x;
+    float cx2 = cx * cx;
+    *s = (((x2 * lbl_80271458 + lbl_80271454) * x2 - lbl_80271450) * x2 + lbl_8027144C) * x;
+    *c = (((cx2 * lbl_80271458 + lbl_80271454) * cx2 - lbl_80271450) * cx2 + lbl_8027144C) * cx;
 }
 }
 
 extern "C" {
+extern float x_floor__Ff(float);
+extern const float lbl_8027145C;
+extern const float lbl_80271460;
+extern const float lbl_80271464;
+extern const double lbl_80271468;
+
+static inline float x_round_floor_inline(float v) {
+    union {
+        float f;
+        unsigned short s[2];
+        char pad[20];
+    } u;
+    u.f = v;
+    unsigned short* p = &u.s[1];
+    int bits = ((u.s[0] >> 7) & 0xFF) - 0x7F;
+    if (bits < 0) {
+        if (v < lbl_8027145C) {
+            return lbl_80271464;
+        }
+        return lbl_8027145C;
+    }
+    bits = 23 - bits;
+    while (bits > 15) {
+        *p-- = 0;
+        bits -= 16;
+    }
+    if (bits > 0) {
+        *p &= safe_bmask_218[bits];
+    }
+    if (v < lbl_8027145C && u.f != v) {
+        u.f = (float)((double)u.f - lbl_80271468);
+    }
+    return u.f;
+}
+
 // 0x80135F44 (308 bytes): x_round__Fff
-void x_round__Fff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+float x_round__Fff(float x, float y) {
+    float q = x / y;
+    if (q < lbl_8027145C) {
+        float r = x_floor__Ff(q - lbl_80271460);
+        x -= x - r * y;
+    } else {
+        float r = x_round_floor_inline(q + lbl_80271460);
+        x -= x - r * y;
+    }
+    return x;
 }
 }
 
 extern "C" {
-// 0x80136078 (468 bytes): fn_80136078
-void fn_80136078() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+struct Vec3Clip {
+    float x, y, z;
+};
+extern const float lbl_80271470;
+extern const float lbl_80271474;
+extern const float lbl_80271478;
+extern float lbl_8027147C;
+
+// 0x80136078 (468 bytes): fn_80136078 — clip polygon against plane (nx,ny,nz,d).
+int fn_80136078(Vec3Clip* dst, int* dstCount, const Vec3Clip* src, int srcCount, float nx, float ny, float nz, float d) {
+    int outCount = 0;
+    int clipped = 0;
+    *dstCount = 0;
+    if (srcCount == 0) {
+        return 0;
+    }
+    const Vec3Clip* prev = &src[srcCount - 1];
+    int prevIn = ((prev->x * nx + prev->y * ny + prev->z * nz + d) >= lbl_80271470);
+    for (int i = 0; i < srcCount; i++) {
+        const Vec3Clip* cur = &src[i];
+        int curIn = ((cur->x * nx + cur->y * ny + cur->z * nz + d) >= lbl_80271470);
+        if (prevIn) {
+            *dst++ = *prev;
+            outCount++;
+        }
+        if (prevIn != curIn) {
+            clipped = 1;
+            Vec3Clip* out = dst++;
+            outCount++;
+            float d0 = prev->x * nx + prev->y * ny + prev->z * nz + d;
+            float d1 = cur->x * nx + cur->y * ny + cur->z * nz + d;
+            if ((d0 < lbl_80271470) != (d1 < lbl_80271470)) {
+                float denom = d0 - d1;
+                float t;
+                if (denom < lbl_80271474 && denom > lbl_80271478) {
+                    t = lbl_8027147C;
+                } else {
+                    t = d0 / denom;
+                }
+                out->x = prev->x + t * (cur->x - prev->x);
+                out->y = prev->y + t * (cur->y - prev->y);
+                out->z = prev->z + t * (cur->z - prev->z);
+            }
+        }
+        prev = cur;
+        prevIn = curIn;
+    }
+    *dstCount = outCount;
+    return clipped;
 }
 }
 
 extern "C" {
-// 0x8013624C (60 bytes): fn_8013624C — (int, int) signature for the wrapper
-// call sites below; body still a stub.
-void fn_8013624C(int, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern double lbl_802A6630;
+extern float lbl_802A6638;
+extern double lbl_8030AD28;
+extern float lbl_8030AD30;
+
+// 0x8013624C (60 bytes): fn_8013624C — static initializer guarded by a2==0xFFFF
+// and a1!=0: copy lbl_802A6630 (double) and lbl_802A6638 (float) to .bss.
+void fn_8013624C(int a1, int a2) {
+    if (a2 == 0xFFFF) {
+        if (a1 != 0) {
+            double d = lbl_802A6630;
+            float f = lbl_802A6638;
+            lbl_8030AD28 = d;
+            lbl_8030AD30 = f;
+        }
+    }
 }
 }
 
@@ -3328,30 +8512,112 @@ float x_sqrt__Ff(float) {
 }
 
 extern "C" {
-// 0x801362EC (192 bytes): x_ceil__Ff
-void x_ceil__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_80271490;
+extern const float lbl_80271494;
+extern const double lbl_80271498;
+extern unsigned short safe_bmask_218[];
+
+// 0x801362EC (192 bytes): x_ceil__Ff — IEEE-754 single-precision floor/ceil via
+// halfword bitmasking (bmask$218).
+float x_ceil__Ff(float x) {
+    union {
+        float f;
+        unsigned short h[2];
+    } u;
+    u.f = x;
+    unsigned short* p = &u.h[1];
+    int bits = ((u.h[0] >> 7) & 0xff) - 0x7f;
+    float r;
+    if (bits < 0) {
+        r = lbl_80271490;
+        if (x < r) {
+            r = lbl_80271494;
+        }
+    } else {
+        bits = 23 - bits;
+        while (bits > 15) {
+            *p-- = 0;
+            bits -= 16;
+        }
+        if (bits > 0) {
+            *p &= safe_bmask_218[bits];
+        }
+        if (x < lbl_80271490 && u.f != x) {
+            u.f = (float)((double)u.f - lbl_80271498);
+        }
+        r = u.f;
+    }
+    return r;
 }
 }
 
 extern "C" {
-// 0x801363AC (44 bytes): x_log10__Ff
-void x_log10__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_802714A4;
+
+// 0x801363AC (44 bytes): x_log10__Ff — x_log(x) * log10(e).
+float x_log10__Ff(float x) {
+    return x_log__Ff(x) * lbl_802714A4;
 }
 }
 
 extern "C" {
-// 0x801363D8 (152 bytes): fn_801363D8
-void fn_801363D8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern double lbl_802714B0;
+extern double lbl_802714B8;
+extern double lbl_802714C0;
+
+// 0x801363D8 (152 bytes): fn_801363D8 — double floor via 2^52 rounding trick.
+double fn_801363D8(double x) {
+    if (x != x) {
+        return x;
+    }
+    double big = lbl_802714B0;
+    if (x >= big) {
+        return x;
+    }
+    if (x < lbl_802714B8) {
+        x = -x;
+        if (x != x || x >= big) {
+            return -x;
+        }
+        double d = (x + big) - big;
+        if (x > d) {
+            return -(d + lbl_802714C0);
+        }
+        return -d;
+    }
+    double d = (x + big) - big;
+    if (x < d) {
+        return d - lbl_802714C0;
+    }
+    return d;
 }
 }
 
 extern "C" {
-// 0x80136470 (92 bytes): fn_80136470
-void fn_80136470() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const double lbl_80271500;
+
+union FrexpBits {
+    double d;
+    struct {
+        unsigned int sign : 1;
+        unsigned int exp : 11;
+        unsigned int mant_hi : 20;
+        unsigned int mant_lo : 32;
+    } f;
+};
+
+// 0x80136470 (92 bytes): fn_80136470 — double frexp(x, exp).
+double fn_80136470(double x, int* exp) {
+    if (x != lbl_80271500) {
+        FrexpBits b;
+        b.d = x;
+        int e = (int)b.f.exp - 0x3fe;
+        b.f.exp = 0x3fe;
+        *exp = e;
+        return b.d;
+    }
+    *exp = 0;
+    return lbl_80271500;
 }
 }
 
@@ -3363,51 +8629,153 @@ void x_1oversqrt__Ff() {
 }
 
 extern "C" {
-// 0x80136518 (44 bytes): x_cos__Ff
-void x_cos__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_80271534;
+extern float lbl_80271538;
+
+// 0x80136518 (44 bytes): x_cos__Ff — x_sin(x + PI/2).
+float x_cos__Ff(float x) {
+    return x_sin__Ff(x + lbl_80271534);
 }
 }
 
 extern "C" {
-// 0x80136544 (52 bytes): x_tan__Ff
-void x_tan__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80136544 (52 bytes): x_tan__Ff — x_sincos(x, &s, &c); return s / c.
+float x_tan__Ff(float x) {
+    float s, c;
+    x_sincos__FfRfRf(x, &s, &c);
+    return s / c;
 }
 }
 
 extern "C" {
-// 0x80136578 (44 bytes): x_acos__Ff
-void x_acos__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80136578 (44 bytes): x_acos__Ff — PI/2 - x_asin(x).
+float x_acos__Ff(float x) {
+    return lbl_80271538 - x_asin__Ff(x);
 }
 }
 
 extern "C" {
-// 0x801365A4 (176 bytes): x_atan__Ff
-void x_atan__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_8027153C;
+extern const float lbl_80271540;
+extern const float lbl_80271544;
+extern const float lbl_80271548;
+extern const float lbl_8027154C;
+extern const float lbl_80271550;
+extern const float lbl_80271554;
+extern const float lbl_80271558;
+extern const float lbl_8027155C;
+extern const float lbl_80271560;
+extern const float lbl_80271564;
+extern const float lbl_80271568;
+
+// 0x801365A4 (176 bytes): x_atan__Ff — range-reduced minimax polynomial for atan(x).
+float x_atan__Ff(float x) {
+    float sign = (x < lbl_8027153C) ? lbl_80271540 : lbl_80271544;
+    float ax = x * sign;
+    float z = (ax - lbl_80271544) / (ax + lbl_80271544);
+    float z2 = z * z;
+    float r = z2 * lbl_80271548 + lbl_8027154C;
+    r = r * z2 - lbl_80271550;
+    r = r * z2 + lbl_80271554;
+    r = r * z2 - lbl_80271558;
+    r = r * z2 + lbl_8027155C;
+    r = r * z2 - lbl_80271560;
+    r = r * z2 + lbl_80271564;
+    r = r * z + lbl_80271568;
+    return r * sign;
 }
 }
 
 extern "C" {
-// 0x80136654 (184 bytes): x_ModAngle__Ff
-void x_ModAngle__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8027156C;
+extern float lbl_80271570;
+extern float lbl_80271574;
+extern float lbl_80271578;
+
+// 0x80136654 (184 bytes): x_ModAngle__Ff — normalize angle to [0, 2*PI).
+float x_ModAngle__Ff(float a) {
+    char pad[5];
+    void* p = pad;
+    (void)p;
+    if (a > lbl_8027156C || a < lbl_80271570) {
+        float two_pi = lbl_80271574;
+        a = x_fmod__Fff(a, two_pi);
+        if (a < lbl_80271578) {
+            a += two_pi;
+        }
+    } else {
+        while (a >= lbl_80271574) {
+            a -= lbl_80271574;
+        }
+        while (a < lbl_80271578) {
+            a += lbl_80271574;
+        }
+    }
+    return a;
 }
 }
 
 extern "C" {
-// 0x8013670C (216 bytes): x_ModAngle2__Ff
-void x_ModAngle2__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_8027157C;
+extern float lbl_80271580;
+extern float lbl_80271584;
+extern float lbl_80271588;
+extern float lbl_8027158C;
+
+// 0x8013670C (216 bytes): x_ModAngle2__Ff — normalize angle to [-PI, PI).
+float x_ModAngle2__Ff(float a) {
+    char pad[5];
+    void* p = pad;
+    (void)p;
+    float v = a + lbl_8027157C;
+    if (v > lbl_80271580 || v < lbl_80271584) {
+        float two_pi = lbl_80271588;
+        float t = x_fmod__Fff(v, two_pi);
+        if (t < lbl_8027158C) {
+            t += two_pi;
+        }
+        v = t;
+    } else {
+        while (v >= lbl_80271588) {
+            v -= lbl_80271588;
+        }
+        while (v < lbl_8027158C) {
+            v += lbl_80271588;
+        }
+    }
+    return v - lbl_8027157C;
 }
 }
 
 extern "C" {
-// 0x801367E4 (220 bytes): x_MinAngleDiff__Fff
-void x_MinAngleDiff__Fff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float lbl_80271590;
+extern float lbl_80271594;
+extern float lbl_80271598;
+extern float lbl_8027159C;
+extern float lbl_802715A0;
+
+// 0x801367E4 (220 bytes): x_MinAngleDiff__Fff — shortest signed angle diff.
+float x_MinAngleDiff__Fff(float a, float b) {
+    char pad[5];
+    void* p = pad;
+    (void)p;
+    float v = (a - b) + lbl_80271590;
+    if (v > lbl_80271594 || v < lbl_80271598) {
+        float two_pi = lbl_8027159C;
+        float t = x_fmod__Fff(v, two_pi);
+        if (t < lbl_802715A0) {
+            t += two_pi;
+        }
+        v = t;
+    } else {
+        while (v >= lbl_8027159C) {
+            v -= lbl_8027159C;
+        }
+        while (v < lbl_802715A0) {
+            v += lbl_8027159C;
+        }
+    }
+    return v - lbl_80271590;
 }
 }
 
@@ -3426,16 +8794,115 @@ void x_MemoryInit() {
 }
 
 extern "C" {
-// 0x80136A80 (332 bytes): fn_80136A80
-void fn_80136A80() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int lbl_8030AEC8;
+extern void* _GlobalHead;
+extern void* fn_801385F0(void*);
+extern void* lbl_8030AD58[];
+
+// 0x80136A80 (332 bytes): fn_80136A80 — x_AddArena: align arena [base, base+sz)
+// to 32B, insert into sorted _GlobalHead list, coalesce via fn_801385F0, and
+// insert into size-bucket free list lbl_8030AD58.
+void fn_80136A80(unsigned int base, int size) {
+    unsigned int end = (base + size) & ~31u;
+    unsigned int aligned = (base + 31u) & ~31u;
+    int sz = (int)(end - aligned);
+    if (sz <= 1023 || sz < lbl_8030AEC8) {
+        return;
+    }
+    char* blk = (char*)aligned;
+    char* head = (char*)_GlobalHead;
+    int zero = 0;
+    *(int*)(blk + 20) = sz;
+    *(short*)(blk + 28) = 1;
+    *(short*)(blk + 30) = (short)zero;
+    *(int*)(blk + 0) = zero;
+    *(int*)(blk + 4) = zero;
+    *(int*)(blk + 8) = zero;
+    *(int*)(blk + 12) = zero;
+    *(void**)(blk + 16) = blk;
+    *(volatile int*)(blk + 24) = zero;
+    if (head == 0) {
+        _GlobalHead = blk;
+    } else if ((unsigned int)blk < (unsigned int)head) {
+        *(void**)(blk + 8) = head;
+        *(void**)(head + 12) = blk;
+        _GlobalHead = blk;
+    } else {
+        char* cur = head;
+        while (cur != 0) {
+            if ((unsigned int)blk < (unsigned int)cur) {
+                *(void**)(blk + 8) = cur;
+                char* prev = *(char**)(cur + 12);
+                *(void**)(blk + 12) = prev;
+                *(void**)(prev + 8) = blk;
+                *(void**)(*(char**)(blk + 8) + 12) = blk;
+                break;
+            }
+            if (*(void**)(cur + 8) == 0) {
+                *(void**)(cur + 8) = blk;
+                *(void**)(blk + 12) = cur;
+                break;
+            }
+            cur = *(char**)(cur + 8);
+        }
+    }
+    blk = (char*)fn_801385F0(blk);
+    int bsz = *(int*)(blk + 20) >> 1;
+    int bucket = 0;
+    while (bsz > 0 && bucket < 20) {
+        bucket++;
+        bsz >>= 1;
+    }
+    void** slot = (void**)((char*)lbl_8030AD58 + (bucket << 3));
+    *(void**)(blk + 4) = slot;
+    *(void**)blk = *slot;
+    *slot = blk;
+    *(void**)(*(char**)blk + 4) = blk;
 }
 }
 
 extern "C" {
-// 0x80136BCC (260 bytes): x_SmallBlockKill
+extern void* _gkTinyBlockAllocator;
+extern void* _gkSmallBlockAllocator;
+extern void* _gkMediumBlockAllocator;
+extern void* _gkLargeBlockAllocator;
+extern void safe_small_block_allocator_dtor(void*, int);
+
+// 0x80136BCC (260 bytes): x_SmallBlockKill — destroy all four small-block
+// allocators and delete their backing buffers.
 void x_SmallBlockKill() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    if (_gkTinyBlockAllocator != 0) {
+        void* buf = *(void**)_gkTinyBlockAllocator;
+        safe_small_block_allocator_dtor(_gkTinyBlockAllocator, 3);
+        _gkTinyBlockAllocator = 0;
+        if (buf != 0) {
+            __builtin_vec_delete(buf);
+        }
+    }
+    if (_gkSmallBlockAllocator != 0) {
+        void* buf = *(void**)_gkSmallBlockAllocator;
+        safe_small_block_allocator_dtor(_gkSmallBlockAllocator, 3);
+        _gkSmallBlockAllocator = 0;
+        if (buf != 0) {
+            __builtin_vec_delete(buf);
+        }
+    }
+    if (_gkMediumBlockAllocator != 0) {
+        void* buf = *(void**)_gkMediumBlockAllocator;
+        safe_small_block_allocator_dtor(_gkMediumBlockAllocator, 3);
+        _gkMediumBlockAllocator = 0;
+        if (buf != 0) {
+            __builtin_vec_delete(buf);
+        }
+    }
+    if (_gkLargeBlockAllocator != 0) {
+        void* buf = *(void**)_gkLargeBlockAllocator;
+        safe_small_block_allocator_dtor(_gkLargeBlockAllocator, 3);
+        _gkLargeBlockAllocator = 0;
+        if (buf != 0) {
+            __builtin_vec_delete(buf);
+        }
+    }
 }
 }
 
@@ -3447,44 +8914,502 @@ void fn_80136CD0(const char*, int) {
 }
 
 extern "C" {
-// 0x801375D8 (748 bytes): fn_801375D8
-void fn_801375D8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int _NumAllocs;
+extern void* _GlobalHead;
+extern void* lbl_8030AEA8;
+extern int lbl_8030AEBC;
+extern int lbl_8030AEC8;
+extern void* lbl_8030AD58[];
+
+struct s_mem_block_hdr {
+    s_mem_block_hdr* nextFree;
+    s_mem_block_hdr* prevFree;
+    s_mem_block_hdr* nextGlobal;
+    s_mem_block_hdr* prevGlobal;
+    unsigned char* start;
+    int size;
+    int reqSize;
+    short isFree;
+    short isHigh;
+};
+
+// 0x801375D8 (748 bytes): fn_801375D8 — split and allocate block at alignedPtr.
+void* fn_801375D8(void* blkVoid, unsigned char* alignedPtr, int reqSize, const char* file, int line) {
+    (void)file;
+    (void)line;
+    s_mem_block_hdr* block = (s_mem_block_hdr*)blkVoid;
+    _NumAllocs++;
+    s_mem_block_hdr* alloc = (s_mem_block_hdr*)(alignedPtr - 32);
+    int leadSize = (int)((unsigned char*)alloc - block->start);
+    unsigned char* tailPtr = alignedPtr + ((reqSize + 31) & ~31);
+    int tailSize = (int)((block->start + block->size) - tailPtr);
+
+    block->prevFree->nextFree = block->nextFree;
+    block->nextFree->prevFree = block->prevFree;
+    block->prevFree = 0;
+    block->nextFree = 0;
+
+    s_mem_block_hdr saved = *block;
+    alloc->isFree = 1;
+    alloc->isHigh = 0;
+    alloc->start = saved.start;
+    alloc->size = saved.size;
+    alloc->prevGlobal = saved.prevGlobal;
+    alloc->nextFree = 0;
+    alloc->prevFree = 0;
+    alloc->reqSize = 0;
+    alloc->nextGlobal = saved.nextGlobal;
+    if (alloc->nextGlobal != 0) {
+        alloc->nextGlobal->prevGlobal = alloc;
+    }
+    if (alloc->prevGlobal != 0) {
+        alloc->prevGlobal->nextGlobal = alloc;
+    } else {
+        _GlobalHead = alloc;
+    }
+
+    alloc->isFree = 0;
+    alloc->reqSize = reqSize;
+    s_mem_block_hdr* activeHead = (s_mem_block_hdr*)&lbl_8030AEA8;
+    alloc->prevFree = activeHead;
+    alloc->nextFree = activeHead->nextFree;
+    activeHead->nextFree = alloc;
+    alloc->nextFree->prevFree = alloc;
+
+    if (leadSize >= lbl_8030AEC8) {
+        s_mem_block_hdr* lead = (s_mem_block_hdr*)alloc->start;
+        lead->prevGlobal = 0;
+        lead->isFree = 1;
+        lead->isHigh = 0;
+        lead->nextFree = 0;
+        lead->prevFree = 0;
+        lead->nextGlobal = 0;
+        lead->start = (unsigned char*)lead;
+        lead->size = leadSize;
+        lead->reqSize = 0;
+        alloc->start = (unsigned char*)alloc;
+        alloc->size -= leadSize;
+        lead->prevGlobal = alloc->prevGlobal;
+        if (lead->prevGlobal != 0) {
+            lead->prevGlobal->nextGlobal = lead;
+        } else {
+            _GlobalHead = lead;
+        }
+        lead->nextGlobal = alloc;
+        alloc->prevGlobal = lead;
+        int b = 0;
+        int sz = lead->size;
+        while ((sz >>= 1) > 0 && b < 20) {
+            b++;
+        }
+        lead->prevFree = (s_mem_block_hdr*)&lbl_8030AD58[b * 2];
+        lead->nextFree = (s_mem_block_hdr*)lbl_8030AD58[b * 2];
+        lbl_8030AD58[b * 2] = lead;
+        lead->nextFree->prevFree = lead;
+    }
+
+    if (tailSize >= lbl_8030AEC8) {
+        s_mem_block_hdr* tail = (s_mem_block_hdr*)tailPtr;
+        tail->nextGlobal = 0;
+        tail->isFree = 1;
+        tail->isHigh = 0;
+        tail->nextFree = 0;
+        tail->prevFree = 0;
+        tail->prevGlobal = 0;
+        tail->start = (unsigned char*)tail;
+        tail->size = tailSize;
+        tail->reqSize = 0;
+        alloc->size -= tailSize;
+        tail->nextGlobal = alloc->nextGlobal;
+        if (tail->nextGlobal != 0) {
+            tail->nextGlobal->prevGlobal = tail;
+        }
+        tail->prevGlobal = alloc;
+        alloc->nextGlobal = tail;
+        int b = 0;
+        int sz = tail->size;
+        while ((sz >>= 1) > 0 && b < 20) {
+            b++;
+        }
+        tail->prevFree = (s_mem_block_hdr*)&lbl_8030AD58[b * 2];
+        tail->nextFree = (s_mem_block_hdr*)lbl_8030AD58[b * 2];
+        lbl_8030AD58[b * 2] = tail;
+        tail->nextFree->prevFree = tail;
+    }
+
+    lbl_8030AEBC += alloc->size;
+    return alloc;
 }
 }
 
 extern "C" {
-// 0x801378C4 (812 bytes): fn_801378C4
-void fn_801378C4() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern unsigned int lbl_8030AEDC;
+extern unsigned int lbl_8030AD50;
+extern unsigned int lbl_8030AD54;
+extern int lbl_8030AEC4;
+extern void ignore_arena_count__FRCUi(const unsigned int*);
+
+// 0x801378C4 (812 bytes): fn_801378C4 — free and coalesce s_mem_block.
+void fn_801378C4(void* blkVoid) {
+    s_mem_block_hdr* blk = (s_mem_block_hdr*)blkVoid;
+    unsigned int cnt1 = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&cnt1);
+    if (blk->isHigh == 1 && lbl_8030AD50 >= (unsigned int)blk->start && lbl_8030AD50 <= (unsigned int)blk->start + (unsigned int)blk->size) {
+        lbl_8030AD50 = 0;
+        s_mem_block_hdr* walk = blk->nextGlobal;
+        if (walk != 0) {
+            unsigned int found = 0;
+            do {
+                if (*(int*)&walk->isFree == 1) {
+                    found = (unsigned int)walk->start;
+                }
+                walk = walk->nextGlobal;
+            } while (walk != 0 && found == 0);
+            lbl_8030AD50 = found;
+        }
+    }
+    if (blk->isHigh == 0 && lbl_8030AD54 >= (unsigned int)blk->start && lbl_8030AD54 <= (unsigned int)blk->start + (unsigned int)blk->size) {
+        lbl_8030AD54 = 0;
+        s_mem_block_hdr* walk = blk->prevGlobal;
+        if (walk != 0) {
+            unsigned int found = 0;
+            do {
+                if (*(int*)&walk->isFree == 0) {
+                    found = (unsigned int)walk->start + (unsigned int)walk->reqSize - 1;
+                }
+                walk = walk->prevGlobal;
+            } while (walk != 0 && found == 0);
+            lbl_8030AD54 = found;
+        }
+    }
+    lbl_8030AEBC -= blk->size;
+    blk->isFree = 1;
+    blk->prevFree->nextFree = blk->nextFree;
+    blk->nextFree->prevFree = blk->prevFree;
+    blk->nextFree = 0;
+    blk->prevFree = 0;
+    s_mem_block_hdr* nextG = blk->nextGlobal;
+    s_mem_block_hdr* prevG = blk->prevGlobal;
+    int sz = blk->size;
+    blk = (s_mem_block_hdr*)blk->start;
+    blk->size = sz;
+    blk->isFree = 1;
+    blk->isHigh = 0;
+    blk->nextFree = 0;
+    blk->prevFree = 0;
+    blk->start = (unsigned char*)blk;
+    blk->reqSize = 0;
+    blk->prevGlobal = prevG;
+    blk->nextGlobal = nextG;
+    if (nextG != 0) {
+        nextG->prevGlobal = blk;
+    }
+    if (prevG != 0) {
+        prevG->nextGlobal = blk;
+    } else {
+        _GlobalHead = blk;
+    }
+    lbl_8030AEC4++;
+    s_mem_block_hdr* cur = blk;
+    s_mem_block_hdr* prev = cur->prevGlobal;
+    s_mem_block_hdr* next = cur->nextGlobal;
+    if (prev != 0 && prev->isFree != 0 && prev->start + prev->size == cur->start) {
+        prev->prevFree->nextFree = prev->nextFree;
+        prev->nextFree->prevFree = prev->prevFree;
+        prev->prevFree = 0;
+        prev->nextFree = 0;
+        prev->nextGlobal = next;
+        if (next != 0) {
+            next->prevGlobal = prev;
+        }
+        prev->size += cur->size;
+        cur = prev;
+    }
+    if (next != 0 && next->isFree != 0 && cur->start + cur->size == next->start) {
+        next->prevFree->nextFree = next->nextFree;
+        next->nextFree->prevFree = next->prevFree;
+        next->prevFree = 0;
+        next->nextFree = 0;
+        cur->nextGlobal = next->nextGlobal;
+        if (cur->nextGlobal != 0) {
+            cur->nextGlobal->prevGlobal = cur;
+        }
+        cur->size += next->size;
+    }
+    int b = 0;
+    int sz2 = cur->size;
+    while ((sz2 >>= 1) > 0 && b < 20) {
+        b++;
+    }
+    cur->prevFree = (s_mem_block_hdr*)&lbl_8030AD58[b * 2];
+    cur->nextFree = (s_mem_block_hdr*)lbl_8030AD58[b * 2];
+    lbl_8030AD58[b * 2] = cur;
+    cur->nextFree->prevFree = cur;
+    unsigned int cnt2 = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&cnt2);
 }
 }
 
 extern "C" {
+extern void* lbl_8030AD58[];
+extern void* lbl_8030AE00[];
+extern void* lbl_8030AE04[];
+extern unsigned int lbl_8030AD50;
+extern unsigned int lbl_8030AD54;
+extern const char lbl_80271AC0[];
+extern const char lbl_80271AF0[];
+extern const char lbl_80271B04[];
+extern void x_printf__FPCce(const char*, ...);
+
 // 0x80137BF0 (412 bytes): FindAlignedMemory__FPP11s_mem_blockPPUcii
-void FindAlignedMemory__FPP11s_mem_blockPPUcii() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+void FindAlignedMemory__FPP11s_mem_blockPPUcii(void** outBlock, unsigned char** outPtr, int size, int alignShift) {
+    unsigned int alignMask = (1u << alignShift) - 1;
+    int tmp = ((size + 31) & ~31) + 32;
+    int bucket = 0;
+    while ((tmp >>= 1) > 0 && bucket < 20) {
+        bucket++;
+    }
+    int i = bucket;
+    size = (size + 31) & ~31;
+    void* bestBlock = 0;
+    unsigned char* bestPtr = 0;
+    int checked = 0;
+    for (; i <= 20; i++) {
+        void* node = lbl_8030AD58[i * 2];
+        while (node != &lbl_8030AE00[i * 2]) {
+            int bsize = *(int*)((char*)node + 0x14);
+            if (bsize - 32 >= size) {
+                unsigned char* aligned = (unsigned char*)node + 32;
+                aligned = (unsigned char*)(((unsigned int)aligned + alignMask) & ~alignMask);
+                if (aligned + size <= *(unsigned char**)((char*)node + 0x10) + bsize) {
+                    if (bestBlock == 0 || (unsigned int)node < (unsigned int)bestBlock) {
+                        bestPtr = aligned;
+                        bestBlock = node;
+                    }
+                }
+            }
+            node = *(void**)node;
+            checked++;
+        }
+    }
+    if (lbl_8030AD50 != 0 && (unsigned int)bestPtr >= lbl_8030AD50) {
+        x_printf__FPCce(lbl_80271AC0);
+    }
+    if (checked > 10000) {
+        x_printf__FPCce(lbl_80271AF0, checked);
+    }
+    if (bestBlock != 0) {
+        unsigned int top = (unsigned int)bestPtr + (unsigned int)size;
+        if (lbl_8030AD54 == 0 || top > lbl_8030AD54) {
+            lbl_8030AD54 = top - 1;
+        }
+    }
+    *outBlock = bestBlock;
+    *outPtr = bestPtr;
 }
 }
 
 extern "C" {
-// 0x80137D8C (812 bytes): x_fn_hmalloc__FiPCci
-void x_fn_hmalloc__FiPCci() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _gkTinyBlockAllocator;
+extern void* _gkSmallBlockAllocator;
+extern void* _gkMediumBlockAllocator;
+extern void* _gkLargeBlockAllocator;
+extern void* Allocate__20CSmallBlockAllocatorUi(void*, unsigned int);
+extern int _TinyBlockOverflows;
+extern int _SmallBlockOverflows;
+extern int _MediumBlockOverflows;
+extern int _LargeBlockOverflows;
+extern int lbl_802A667C;
+extern int lbl_802A6690;
+extern void* lbl_802A6694[];
+extern void* lbl_8031FF80;
+extern void* fn_800312B8(void*, int);
+extern void fn_80136A80(unsigned int, int);
+extern int fn_800AD304();
+
+// 0x80137D8C (812 bytes): x_fn_hmalloc__FiPCci — main heap allocator.
+void* x_fn_hmalloc__FiPCci(int size, int alignShift, const char* file, int line) {
+retry:
+    if (size == 0) {
+        return (void*)-16;
+    }
+    {
+        unsigned int cnt = lbl_8030AEDC;
+        ignore_arena_count__FRCUi(&cnt);
+    }
+    if (_gkTinyBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkTinyBlockAllocator + 8)) {
+        void* p = Allocate__20CSmallBlockAllocatorUi(_gkTinyBlockAllocator, (unsigned int)size);
+        if (p != 0) {
+            unsigned int cnt = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&cnt);
+            return p;
+        }
+        _TinyBlockOverflows++;
+    } else if (_gkSmallBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkSmallBlockAllocator + 8)) {
+        void* p = Allocate__20CSmallBlockAllocatorUi(_gkSmallBlockAllocator, (unsigned int)size);
+        if (p != 0) {
+            unsigned int cnt = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&cnt);
+            return p;
+        }
+        _SmallBlockOverflows++;
+    } else if (_gkMediumBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkMediumBlockAllocator + 8)) {
+        void* p = Allocate__20CSmallBlockAllocatorUi(_gkMediumBlockAllocator, (unsigned int)size);
+        if (p != 0) {
+            unsigned int cnt = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&cnt);
+            return p;
+        }
+        _MediumBlockOverflows++;
+    } else if (_gkLargeBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkLargeBlockAllocator + 8)) {
+        void* p = Allocate__20CSmallBlockAllocatorUi(_gkLargeBlockAllocator, (unsigned int)size);
+        if (p != 0) {
+            unsigned int cnt = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&cnt);
+            return p;
+        }
+        _LargeBlockOverflows++;
+    }
+    void* blk;
+    unsigned char* ptr;
+    FindAlignedMemory__FPP11s_mem_blockPPUcii(&blk, &ptr, size, alignShift);
+    if (blk == 0 && lbl_802A667C != 0) {
+        int grow = 0x100000;
+        int need = size + (lbl_8030AEC8 + lbl_8030AEC8) + 64;
+        if (grow < need) {
+            grow = need;
+        }
+        int alignedGrow = (grow + 31) & ~31;
+        int i = 0;
+        while (i <= 31 && lbl_802A6694[i] != 0) {
+            i++;
+        }
+        if (i <= 31) {
+            void* mem = fn_800312B8(lbl_8031FF80, alignedGrow);
+            lbl_802A6694[i] = mem;
+            if (mem != 0) {
+                fn_80136A80((unsigned int)mem, alignedGrow);
+                lbl_802A6690++;
+                FindAlignedMemory__FPP11s_mem_blockPPUcii(&blk, &ptr, size, alignShift);
+            }
+        }
+    }
+    if (blk == 0) {
+        if (fn_800AD304() != 0) {
+            unsigned int cnt = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&cnt);
+            goto retry;
+        }
+        {
+            unsigned int cnt = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&cnt);
+        }
+        goto ret_null;
+    }
+    blk = fn_801375D8(blk, ptr, size, file, line);
+    {
+        unsigned int cnt = lbl_8030AEDC;
+        ignore_arena_count__FRCUi(&cnt);
+    }
+    if (blk != 0) {
+        return (char*)blk + 32;
+    }
+ret_null:
+    return 0;
 }
 }
 
 extern "C" {
-// 0x801380B8 (484 bytes): fn_801380B8
-void fn_801380B8() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void ignore_arena_count__FRCUi(const unsigned int*);
+extern unsigned int lbl_8030AEDC;
+
+static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr, int size, int alignShift) {
+    unsigned int alignMask = (1u << alignShift) - 1;
+    int alignedSize = (size + 31) & ~31;
+    void* bestBlock = 0;
+    unsigned char* bestPtr = 0;
+    for (int i = 20; i > 0; i--) {
+        void* node = lbl_8030AE04[i * 2];
+        while (node != &lbl_8030AD58[i * 2]) {
+            int bsize = *(int*)((char*)node + 0x14);
+            if (bsize - 32 >= alignedSize) {
+                unsigned char* addr = (unsigned char*)node + bsize - alignedSize;
+                addr = (unsigned char*)(((unsigned int)addr + alignMask) & ~alignMask);
+                if (addr + alignedSize <= *(unsigned char**)((char*)node + 0x10) + bsize) {
+                    if ((unsigned int)node > (unsigned int)bestBlock) {
+                        bestPtr = addr;
+                        bestBlock = node;
+                    }
+                }
+            }
+            node = *(void**)((char*)node + 4);
+        }
+    }
+    if (bestBlock != 0) {
+        if ((unsigned int)bestPtr > lbl_8030AD54 || (unsigned int)bestPtr > lbl_8030AD50) {
+            if (lbl_8030AD50 == 0 || (unsigned int)bestPtr < lbl_8030AD50) {
+                lbl_8030AD50 = (unsigned int)bestPtr;
+            }
+        } else {
+            x_printf__FPCce(lbl_80271B04);
+            bestBlock = 0;
+            bestPtr = 0;
+        }
+    }
+    *outBlock = bestBlock;
+    *outPtr = bestPtr;
+}
+
+// 0x801380B8 (484 bytes): fn_801380B8 — high-memory aligned allocator.
+void* fn_801380B8(int size, int alignShift, const char* file, int line) {
+    if (size == 0) {
+        return (void*)-16;
+    }
+    unsigned int cnt1 = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&cnt1);
+    void* outBlock;
+    unsigned char* outPtr;
+    FindHighAlignedMemory(&outBlock, &outPtr, size, alignShift);
+    if (outBlock == 0) {
+        return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
+    }
+    char pad[5];
+    void* ppad = pad;
+    (void)ppad;
+    outBlock = fn_801375D8(outBlock, outPtr, size, file, line);
+    *(unsigned short*)((char*)outBlock + 0x1E) = 1;
+    unsigned int cnt2 = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&cnt2);
+    return outBlock ? ((char*)outBlock + 32) : 0;
 }
 }
 
 extern "C" {
-// 0x8013829C (192 bytes): __dt__8CPosTypeFv
-void __dt__8CPosTypeFv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* _gkTinyBlockAllocator;
+extern void* _gkSmallBlockAllocator;
+extern void* _gkMediumBlockAllocator;
+extern void* _gkLargeBlockAllocator;
+extern int Free__20CSmallBlockAllocatorPv(void*, void*);
+
+// 0x8013829C (192 bytes): __dt__8CPosTypeFv — x_free: ignore -16 and 0, try
+// tiny/small/medium/large block allocators, fallback to fn_801378C4(ptr - 32).
+void __dt__8CPosTypeFv(void* ptr) {
+    if (ptr == (void*)-16 || ptr == 0) {
+        return;
+    }
+    if (_gkTinyBlockAllocator != 0 && Free__20CSmallBlockAllocatorPv(_gkTinyBlockAllocator, ptr) != 0) {
+        return;
+    }
+    if (_gkSmallBlockAllocator != 0 && Free__20CSmallBlockAllocatorPv(_gkSmallBlockAllocator, ptr) != 0) {
+        return;
+    }
+    if (_gkMediumBlockAllocator != 0 && Free__20CSmallBlockAllocatorPv(_gkMediumBlockAllocator, ptr) != 0) {
+        return;
+    }
+    if (_gkLargeBlockAllocator != 0 && Free__20CSmallBlockAllocatorPv(_gkLargeBlockAllocator, ptr) != 0) {
+        return;
+    }
+    fn_801378C4((char*)ptr - 32);
 }
 }
 
@@ -3509,16 +9434,57 @@ void* fn_8013838C(void* a, void* b, void* c) {
 }
 
 extern "C" {
-// 0x801383B8 (144 bytes): x_MemoryKill__Fv
+extern void (*lbl_802A6674)();
+extern void* lbl_802A6694[32];
+extern void* lbl_8031FF80;
+extern void fn_800313B4(void*, void*);
+extern unsigned int lbl_8030AEDC;
+extern void ignore_arena_count__FRCUi(const unsigned int*);
+extern int lbl_802A6678;
+
+// 0x801383B8 (144 bytes): x_MemoryKill__Fv — invoke kill callback if set,
+// free up to 32 arenas in lbl_802A6694 via fn_800313B4, ignore arena count,
+// and clear lbl_802A6678.
 void x_MemoryKill__Fv() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    if (lbl_802A6674 != 0) {
+        lbl_802A6674();
+    }
+    unsigned int cnt;
+    int i;
+    for (i = 0; i < 32; i++) {
+        if (lbl_802A6694[i] != 0) {
+            fn_800313B4(lbl_8031FF80, lbl_802A6694[i]);
+        }
+    }
+    cnt = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&cnt);
+    lbl_802A6678 = 0;
 }
 }
 
 extern "C" {
-// 0x80138448 (240 bytes): fn_80138448
-void fn_80138448() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern void* __nwa__FUiPCci(unsigned int, const char*, int);
+extern void* __20CSmallBlockAllocatorPvUiUi(void*, void*, unsigned int, unsigned int);
+
+// 0x80138448 (240 bytes): fn_80138448 — x_SmallBlockInit: allocate backing
+// buffers and construct the four CSmallBlockAllocator pools (32/64/96/128 B).
+void fn_80138448(unsigned int nTiny, unsigned int nSmall, unsigned int nMed, unsigned int nLarge) {
+    unsigned int szTiny = nTiny << 5;
+    void* bufTiny = ((void* (*)(unsigned int))__nwa__FUiPCci)(szTiny);
+    unsigned int szSmall = nSmall << 6;
+    unsigned int szMed = nMed * 96;
+    void* aTiny = __nw__FUi(28);
+    _gkTinyBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aTiny, bufTiny, szTiny, 32);
+    unsigned int szLarge = nLarge << 7;
+    void* bufSmall = ((void* (*)(unsigned int))__nwa__FUiPCci)(szSmall);
+    void* aSmall = __nw__FUi(28);
+    _gkSmallBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aSmall, bufSmall, szSmall, 64);
+    void* bufMed = ((void* (*)(unsigned int))__nwa__FUiPCci)(szMed);
+    void* aMed = __nw__FUi(28);
+    _gkMediumBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aMed, bufMed, szMed, 96);
+    void* bufLarge = ((void* (*)(unsigned int))__nwa__FUiPCci)(szLarge);
+    void* aLarge = __nw__FUi(28);
+    _gkLargeBlockAllocator = __20CSmallBlockAllocatorPvUiUi(aLarge, bufLarge, szLarge, 128);
 }
 }
 
@@ -3577,9 +9543,39 @@ void x_DumpHeapInfo2() {
 }
 
 extern "C" {
-// 0x801385F0 (244 bytes): fn_801385F0
-void fn_801385F0() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801385F0 (244 bytes): fn_801385F0 — coalesce adjacent free heap blocks
+// (prev at +12, next at +8) when contiguous and marked free (+28 != 0).
+void* fn_801385F0(void* blk) {
+    char* cur = (char*)blk;
+    char* prev = *(char**)(cur + 12);
+    char* next = *(char**)(cur + 8);
+    if (prev != 0 && *(unsigned short*)(prev + 28) != 0 &&
+        *(unsigned int*)(prev + 16) + *(unsigned int*)(prev + 20) == *(unsigned int*)(cur + 16)) {
+        *(void**)(*(char**)(prev + 4)) = *(void**)prev;
+        *(void**)(*(char**)prev + 4) = *(void**)(prev + 4);
+        *(void**)prev = 0;
+        *(void**)(prev + 4) = 0;
+        *(char**)(prev + 8) = next;
+        if (next != 0) {
+            *(char**)(next + 12) = prev;
+        }
+        *(unsigned int*)(prev + 20) += *(unsigned int*)(cur + 20);
+        cur = prev;
+    }
+    if (next != 0 && *(unsigned short*)(next + 28) != 0 &&
+        *(unsigned int*)(cur + 16) + *(unsigned int*)(cur + 20) == *(unsigned int*)(next + 16)) {
+        *(void**)(*(char**)(next + 4)) = *(void**)next;
+        *(void**)(*(char**)next + 4) = *(void**)(next + 4);
+        *(void**)next = 0;
+        *(void**)(next + 4) = 0;
+        char* after = *(char**)(next + 8);
+        *(char**)(cur + 8) = after;
+        if (after != 0) {
+            *(char**)(after + 12) = cur;
+        }
+        *(unsigned int*)(cur + 20) += *(unsigned int*)(next + 20);
+    }
+    return cur;
 }
 }
 
@@ -3613,10 +9609,10 @@ void* __ct__8CPosTypeFUi(void* self, int type, const char* file, int line) {
 
 extern "C" {
 // 0x8013875C (32 bytes): fn_8013875C
-extern "C" void fn_801380B8();
+extern "C" void fn_801380B8_ref() __asm__("fn_801380B8");
 
 void fn_8013875C() {
-    fn_801380B8();
+    fn_801380B8_ref();
 }
 }
 
@@ -3627,16 +9623,14 @@ extern void* _GlobalHead;
 // node (node->next == 0), then store the head at out1 and tail + tail[0x14]
 // (the tail's size field) at out2.
 void fn_8013877C(void** out1, void** out2) {
-    void* node = _GlobalHead;
-    while (node != 0) {
-        void* next = *(void**)((char*)node + 8);
-        if (next == 0) {
-            break;
-        }
-        node = next;
+    void* cur = _GlobalHead;
+    while (cur != 0) {
+        void* next = *(void**)((char*)cur + 8);
+        if (next == 0) break;
+        cur = next;
     }
     *out1 = _GlobalHead;
-    *out2 = (char*)node + ((int*)node)[5];
+    *out2 = (char*)cur + ((int*)cur)[5];
 }
 }
 

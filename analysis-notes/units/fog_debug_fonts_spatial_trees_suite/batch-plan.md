@@ -1,9 +1,9 @@
 ---
 unit: game/fog_debug_fonts_spatial_trees_suite
 type: batch-plan
-updated: 2026-12-19
+updated: 2026-12-21
 target: ~315/350 (90%)
-current: 136/350 (batch 10)
+current: 200/350 (batch 19)
 ---
 
 # Batch plan — span 9 monolith → ~90%
@@ -76,6 +76,15 @@ took 11 more from Tier C; regenerate before planning the next round.
 | ab64702 | 8 — Tier C + near-miss re-probes | 30 | 133/350 | fog setters, Clear__7CEffectFv, fn_8012BC1C, fn_8012E724, fn_8012F5F0, fn_80130488, fn_801304F0, fn_8013027C, __ct__17CBoxCollisionPartFv, FindEnumeration/FindProperty, fn_801306B4, fn_801313F8, fn_80134084, fn_801342E0, fn_80134448, fn_801387C8, fn_8013882C, fn_8012E2C8/E310, fn_8013058C, fn_8012BD28 |
 | fde5641 | 9 — buffer-reset + byte-pack | 2 | 135/350 | fn_80124038 (nested-guard 7-buffer reset, 0xFFFF lever), fn_8013429C (base-pointer add-operand-order lever) |
 | 35646b8 | 10 — fog preserve-setter | 1 | 136/350 | fn_801262E0 (volatile-load lever: pin preserve loads above the a-store) |
+| (uncommitted) | 11 — Tier B/C/D sweep | 17 | 153/350 | fn_80124350, fn_801245C4, Apply__4CFogCFv, fn_80126510, fn_80126780, fn_801268A8, fn_80129A44, fn_8012A628, fn_8012B010, fn_8012E4C8, Add__20CNamedItemSearchTreeFPCcRb, fn_80130224, fn_8013624C, x_log10__Ff, x_cos__Ff, x_tan__Ff, x_acos__Ff |
+| (uncommitted) | 12 — Tier D (148–168 B) | 8 | 161/350 | CActorInstanceValues::SetValue, fn_80126F20, fn_80129B0C, fn_8012BC80, fn_8012D84C, RemoveLargest__Q220CNamedItemSearchTree5CNodeFv, fn_8012F42C, fn_801363D8 |
+| (uncommitted) | 13 — Tier D (168–180 B) | 7 | 168/350 | fn_8012A480, fn_8012A52C, fn_8012C220, fn_8012CE94, fn_80131448, fn_8012CA90, fn_8012D6A0 |
+| (uncommitted) | 14 — Tier D (184–192 B) | 5 | 173/350 | __dt__8CPosTypeFv, AddActorNames__10CActorTreeFP6CActor, AddByParsing__10CHotPointsFR15CTextFileParser, FindIndex__Q220CNamedItemSearchTree5CNode..., x_ModAngle__Ff |
+| (uncommitted) | 15 — Tier D/E mem twins | 5 | 178/350 | fn_8012BDEC, CDefraggingMemoryManager::FindBestFit, fn_8012CC34, fn_8012D754, fn_801385F0 |
+| (uncommitted) | 16 — Tier D/E Get<T> + kill | 6 | 184/350 | x_SmallBlockKill, fn_8012DC1C, fn_8012DD28, fn_8012DE34, fn_8012DF2C, fn_8012E038 |
+| (uncommitted) | 17 — CDefraggingMemoryManager twins | 4 | 188/350 | fn_8012C9C0, fn_8012D5D0, fn_8012C0B4, fn_8012CD28 |
+| (uncommitted) | 18 — Tier D alloc/ctors/dtor | 4 | 192/350 | fn_8012D4FC, fn_8012D3F8, fn_80123B10, fn_80127E18 |
+| (uncommitted) | 19 — Tier D/E sweep to 200 | 8 | 200/350 | fn_80124484, x_atan__Ff, fn_80129BD0, fn_8012AEDC, fn_801286BC, fn_801285B8, x_bitmap::SetupBitmap, fn_80124384 |
 
 Tier B is now nearly consumed; Tier C started in round 7 (11 matched). Remaining
 Tier B watch-items / likely skips:
