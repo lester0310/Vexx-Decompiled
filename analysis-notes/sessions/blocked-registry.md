@@ -1,15 +1,12 @@
 # Functionally complete, toolchain-blocked units
 
 
-## player_interact_switch: .rodata alignment across a TU boundary (2026-12-18)
+## player_interact_switch resolved on 2026-12-21
 
-`player_interact_switch` (`fn_80184CA8`) has exact size, with **970/1111**
-instructions equal. Its doubles are 4 bytes early. Retail pads the pool at
-0x8027C22C because the original TU's `.rodata` began 8-aligned at
-`player_carry_align`'s floats. Merge `player_carry_align`,
-`player_interact_push` and `player_interact_switch` into one TU once
-`player_carry_align` is recovered. See
-[player_interact_switch](../units/player_interact_switch/index.md).
+[player_interact_switch](../units/player_interact_switch/index.md) matches
+1111/1111 instructions. Exporting the three leading floats used by the bone
+setup routine restored the 64-byte aligned pool. The neighboring text
+splits remain separate.
 
 ## Easiest-unit search: fn_8018f2d0, fn_8018afb4, fn_8018c828 (2026-12-17)
 

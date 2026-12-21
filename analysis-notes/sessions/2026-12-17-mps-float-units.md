@@ -21,7 +21,7 @@ Tracks all `NonMatching` units whose retail `.o` slices contain GameCube paired-
 | `[x]` | `game/player_health_drain` | 1440 B | 12 | Added | `360/360` `OK`, `0 asm`, DOL `OK` (`.rodata` split, const-local pool order, engine `RotateY`) |
 | `[x]` | `game/player_damage_hazard` | 2768 B | 33 | Added | `692/692` `OK`, `0 asm`, DOL `OK` (`.rodata` split, inline `PreTransform` wrapper, GCSE hash-table size, `x_sincos` fixup) |
 | `[x]` | `game/fn_8018ca1c` | 3024 B | 18 | Added | `756/756` `OK`, `0 asm`, DOL `OK` (`.rodata` split, GCSE hash-table size lever) |
-| `[~]` | `game/player_interact_switch` | 4444 B | 23 | Blocked: 970/1111, exact size; `.rodata` pad needs a TU merge with `player_carry_align` | [notes](../units/player_interact_switch/index.md) |
+| `[x]` | `game/player_interact_switch` | 4444 B | 23 | Added | 1111/1111, 0 asm, DOL OK. [Aligned pool and quaternion inlines](../units/player_interact_switch/index.md) |
 | `[x]` | `game/fn_8018b1a8` | 5760 B | 33 | Added | `1440/1440` `OK`, `0 asm`, DOL `OK` (`.rodata` split, engine inlines, shared `S` in Normalize) |
 | `[ ]` | `game/fn_8018d5ec` | 6324 B | 43 | Pending | Partially reconstructed (`5680/6324`) |
 

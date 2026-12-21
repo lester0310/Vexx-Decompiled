@@ -1223,10 +1223,10 @@
   },
   {
     "unit": "player_interact_switch",
-    "matched": 970,
+    "matched": 1111,
     "total": 1111,
-    "class": "rodata-tu-alignment",
-    "notes": "NonMatching; exact size, 970/1111 insns equal (2026-12-18). Retail pads 4 bytes before the doubles at 0x8027C230 because the original TU started at player_carry_align's floats (0x8027C200); a standalone object 8-aligns them. Needs player_carry_align + player_interact_push + player_interact_switch merged into one TU. See units/player_interact_switch/index.md."
+    "class": "resolved",
+    "notes": "MATCHED. The aligned pool begins with three externally visible floats at 0x8027C200. Inlining the quaternion constructor and Identity restores the register assignments and schedule. See units/player_interact_switch/index.md."
   },
   {
     "unit": "fn_80126488",

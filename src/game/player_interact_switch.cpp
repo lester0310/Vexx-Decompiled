@@ -1,12 +1,12 @@
 // fn_80184CA8 (4444 B, -mps-float)
 // PS2 name suggestion (high): CPlayerObject::HeadTrackCallBack(
 //   const matrix4*, const matrix4*, const vector3&, int, void*)
-//
-// NonMatching: 970/1111 insns equal, exact size (2026-12-18). Blocked on
-// .rodata alignment: retail pads 4 bytes before the doubles at 0x8027C230
-// because the original TU's .rodata starts with player_carry_align's
-// floats (0x8027C200..0x8027C208). A standalone object 8-aligns them at
-// +0x20. See analysis-notes/units/player_interact_switch/index.md.
+
+// The bone setup routine fn_801847CC reads the first three constants in
+// this pool. They are the pitch limits (+/-20 degrees) and the up vector's Y.
+extern const float lbl_8027C200 = 0.34906584f;
+extern const float lbl_8027C204 = -0.34906584f;
+extern const float lbl_8027C208 = 1.0f;
 
 typedef float ps_pair __attribute__((mode(PS)));
 
@@ -44,6 +44,13 @@ struct matrix4;
 struct quaternion {
     float X, Y, Z, W;
     inline quaternion() {}
+    inline void Identity() {
+        X = 0.0f;
+        Y = 0.0f;
+        Z = 0.0f;
+        W = 1.0f;
+    }
+    inline quaternion(const matrix4& M);
     inline void BuildMatrix(matrix4& M) const;
 };
 
@@ -177,6 +184,10 @@ struct matrix4 {
     }
 };
 
+inline quaternion::quaternion(const matrix4& M) {
+    fn_802455A8(this, M);
+}
+
 inline void quaternion::BuildMatrix(matrix4& M) const {
     float tx  = 2.0f * X;
     float ty  = 2.0f * Y;
@@ -267,33 +278,6 @@ struct CActor {
     void* Refresh() const;
 };
 
-struct VSlot {
-    short delta;
-    short pad;
-    void (*fn)(void*, void*);
-};
-
-static inline void EnsureBone(char* d) {
-    if (d[50]) {
-        char* vtbl = *(char**)(d + 608);
-        VSlot* slot = (VSlot*)(vtbl + 776);
-        CActor* act = *(CActor**)(d + 124);
-        slot->fn(d + slot->delta, act ? act->Refresh() : 0);
-        d[50] = 0;
-    }
-}
-
-static inline const matrix4& GetBone(char* d) {
-    EnsureBone(d);
-    return *(const matrix4*)(d + 328);
-}
-
-struct HeadLook {
-    char pad[24];
-    vector3 Target;
-    int HasTarget;
-};
-
 struct CSchizoRotation {
     int IsQuat;
     quaternion Quat;
@@ -310,65 +294,127 @@ struct HeadTrack {
     radian3 Min;
     float Pitch;
     float Yaw;
+    char unknown20[4];
+};
+
+struct TargetActor {
+    char unknown00[12];
+    int Flags;
+};
+
+struct HandleData {
+    char unknown00[12];
+    TargetActor* Actor;
 };
 
 struct CHandle {
-    char* m_p;
+    HandleData* m_p;
     inline bool IsNull() const { return m_p == 0; }
-    inline char* Get() const { return IsNull() ? 0 : *(char**)(m_p + 12); }
+    inline TargetActor* Get() const { return IsNull() ? 0 : m_p->Actor; }
 };
 
-static inline char* GetLockTarget(char* d) {
-    return ((CHandle*)(d + 324))->Get();
+struct VSlot {
+    short delta;
+    short index;
+    void (*fn)(void*, void*);
+};
+
+struct HeadLook {
+    char unknown00[24];
+    vector3 Target;
+    int HasTarget;
+};
+
+// Player fields used by the head tracking callback.
+struct HeadTrackPlayer {
+    char unknown000[50];
+    char BoneDirty;
+    char unknown033[64 - 51];
+    int ModeFlags;
+    char unknown044[4];
+    vector3 Position;
+    char unknown054[124 - 84];
+    CActor* Actor;
+    char unknown080[0xF4 - 128];
+    CSchizoRotation Rotation;
+    char unknown114[0x144 - 0x114];
+    CHandle LockTarget;
+    matrix4 Bone;
+    char unknown188[0x260 - 0x188];
+    VSlot* VTable;
+    char unknown264[0xE24 - 0x264];
+    HeadTrack Tracks[3]; // bones 4, 3, 2
+    char unknownE90[0xEB8 - 0xE90];
+    matrix4 Output;
+    HeadLook Look;
+    char unknownF20[0xF54 - 0xF20];
+    int TrackingEnabled;
+    float Blend;
+};
+
+static inline void EnsureBone(HeadTrackPlayer* d) {
+    if (d->BoneDirty) {
+        VSlot* slot = &d->VTable[97];
+        CActor* act = d->Actor;
+        slot->fn(reinterpret_cast<char*>(d) + slot->delta, act ? act->Refresh() : 0);
+        d->BoneDirty = 0;
+    }
 }
 
-static inline bool HasFlags(char* o, int f) {
-    return (*(int*)(o + 12) & f) != 0;
+static inline const matrix4& GetBone(HeadTrackPlayer* d) {
+    EnsureBone(d);
+    return d->Bone;
 }
 
-static inline bool HasModeFlags(char* d, int f) {
-    return (*(int*)(d + 64) & f) != 0;
+static inline TargetActor* GetLockTarget(HeadTrackPlayer* d) {
+    return d->LockTarget.Get();
 }
 
-static inline HeadLook* GetLook(char* d) {
-    return (HeadLook*)(d + 0xEF8);
+static inline bool HasFlags(TargetActor* o, int f) {
+    return (o->Flags & f) != 0;
 }
 
-#define OUT (*(matrix4*)(d + 0xEB8))
+static inline bool HasModeFlags(HeadTrackPlayer* d, int f) {
+    return (d->ModeFlags & f) != 0;
+}
+
+static inline HeadLook* GetLook(HeadTrackPlayer* d) {
+    return &d->Look;
+}
 
 extern "C" matrix4* fn_80184CA8(const matrix4* parent, const matrix4* local, const vector3&,
                                 int bone, void* player) {
     const float blendSpeed = 0.045f;
     const float turnRate = 0.04f;
     const float eyeHeight = 0.3f;
-    char* d = (char*)player;
+    HeadTrackPlayer* d = static_cast<HeadTrackPlayer*>(player);
 
-    bool tracking = GetLockTarget(d) && HasFlags(GetLockTarget(d), 8) && *(int*)(d + 0xF54) &&
+    bool tracking = GetLockTarget(d) && HasFlags(GetLockTarget(d), 8) && d->TrackingEnabled &&
                     HasModeFlags(d, 0x2000000) && GetLook(d)->HasTarget;
     if (!tracking) {
-        if (*(float*)(d + 0xF58) > 0.0f)
-            *(float*)(d + 0xF58) -= blendSpeed;
+        if (d->Blend > 0.0f)
+            d->Blend -= blendSpeed;
     } else {
-        if (*(float*)(d + 0xF58) < 1.0f)
-            *(float*)(d + 0xF58) += blendSpeed;
+        if (d->Blend < 1.0f)
+            d->Blend += blendSpeed;
     }
 
     vector3 target;
-    vector3 eye = *(vector3*)(d + 0x48);
+    vector3 eye = d->Position;
     eye.Y += eyeHeight;
     if (GetLook(d)->HasTarget)
-        target = *(vector3*)(d + 0xF10);
+        target = GetLook(d)->Target;
     else
         target = eye + GetBone(d).TransformNoTranslate(vector3(0.0f, 0.0f, -1.0f));
 
     HeadTrack* ht = 0;
     switch (bone) {
-    case 2: ht = (HeadTrack*)(d + 0xE6C); break;
-    case 3: ht = (HeadTrack*)(d + 0xE48); break;
-    case 4: ht = (HeadTrack*)(d + 0xE24); break;
+    case 2: ht = &d->Tracks[2]; break;
+    case 3: ht = &d->Tracks[1]; break;
+    case 4: ht = &d->Tracks[0]; break;
     }
 
-    vector3 delta = target - *(vector3*)(d + 0x48);
+    vector3 delta = target - d->Position;
     radian3 aim;
     float dist = x_sqrt(delta.X * delta.X + delta.Z * delta.Z);
     aim.Pitch = -x_atan2(delta.Y, dist);
@@ -377,10 +423,11 @@ extern "C" matrix4* fn_80184CA8(const matrix4* parent, const matrix4* local, con
     radian3 lo = ht->Min;
     radian3 hi = ht->Max;
     {
-        radian3 rot = ((const CSchizoRotation*)(d + 0xF4))->GetAngles();
+        radian3 rot = d->Rotation.GetAngles();
 
         aim.Yaw = aim.Yaw - rot.Yaw + 3.1415927f;
         aim.Pitch -= rot.Pitch;
+        // Retail also subtracts roll here. Only pitch and yaw feed the goal.
         aim.Roll -= rot.Roll;
     }
     aim.Yaw = x_ModAngle2(aim.Yaw);
@@ -395,10 +442,7 @@ extern "C" matrix4* fn_80184CA8(const matrix4* parent, const matrix4* local, con
 
     radian3 rot(3.1415927f - aim.Pitch, aim.Yaw, 1.5707964f);
     quaternion goal;
-    goal.X = 0.0f;
-    goal.Y = 0.0f;
-    goal.Z = 0.0f;
-    goal.W = 1.0f;
+    goal.Identity();
     __ct__10quaternionFRC7radian3(&goal, rot);
 
     matrix4 m = *parent;
@@ -408,13 +452,12 @@ extern "C" matrix4* fn_80184CA8(const matrix4* parent, const matrix4* local, con
 
     matrix4 cur;
     cur = MulPS(m, *local);
-    quaternion q;
-    fn_802455A8(&q, cur);
-    float t = 1.0f - x_cos(*(float*)(d + 0xF58) * 1.5707964f);
+    quaternion q(cur);
+    float t = 1.0f - x_cos(d->Blend * 1.5707964f);
     quaternion qn;
     qn = BlendSpherical(q, goal, t);
     qn.BuildMatrix(cur);
     cur = MulPS(inv, cur);
-    OUT = cur;
-    return &OUT;
+    d->Output = cur;
+    return &d->Output;
 }

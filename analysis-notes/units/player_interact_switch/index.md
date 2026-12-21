@@ -1,9 +1,9 @@
 ---
 unit: game/player_interact_switch
 symbol: fn_80184CA8
-status: blocked
-score: 970/1111
-updated: 2026-12-18
+status: matched
+score: 1111/1111
+updated: 2026-12-21
 levers: [mps-float, engine-math-inlines, hand-unrolled-invert, assign-not-init-copy, gcse-pre-address, rodata-tu-alignment]
 ---
 
@@ -21,8 +21,7 @@ static head-bone callback: r3 = parent, r4 = local, r6 = bone, r7 = player.
 - It clamps the per-bone pitch and yaw (`+0xE24/E48/E6C`).
 - It slerps the local rotation towards that goal and returns `&player+0xEB8`.
 
-Exact size, 970/1111 instructions equal. **Blocked on `.rodata` alignment**
-(see Blockers), so it stays `NonMatching`.
+Promoted with `-mps-float`. All 4,444 bytes of code and all 64 bytes of the aligned constant pool match.
 
 ## Attempts
 
@@ -52,26 +51,28 @@ Exact size, 970/1111 instructions equal. **Blocked on `.rodata` alignment**
   - A new `radian3 rot(PI - aim.Pitch, aim.Yaw, PI/2)` and separate
     `goal.X/Y/Z/W` stores gave **970/1111**, exact size. Source installed.
 
-## Blockers
+- 2026-12-21 — **1111/1111**. An inline matrix-to-quaternion constructor restored the argument registers and removed the allocation differences across Invert and the copies. Moving the four identity stores into `quaternion::Identity()` fixed the remaining 17 scheduled instructions. The named fields in the partial player layout compile identically to the original offset accesses.
 
-- **`.rodata` alignment across a TU boundary.** Retail's pool is 8 floats
-  (0x8027C20C..C228), a zero pad word at C22C, then doubles at C230/C238.
-  - The pad exists because the original TU's `.rodata` started 8-aligned at
-    `player_carry_align`'s floats (C200/C204/C208). So
-    `player_carry_align` + `player_interact_push` + `player_interact_switch`
-    were one TU.
-  - A standalone object 8-aligns its doubles at +0x20 (section 0x30 bytes,
-    `2**3`). The `lfd` targets therefore resolve 4 bytes early, and verify
-    counts them as mismatches. The section also can't be linked at C20C.
-  - Fix: merge the three into one TU once `player_carry_align` is recovered.
-    No source lever can add the pad.
-- The remaining text differences are scheduling and allocation, not shape:
-  - The `rot`/`goal` stores before the quaternion constructor are scheduled differently.
-  - In Invert eliminate/back-solve, the hoisted `ws+4..` pointers go to different registers (r3/r9/r12).
-  - In the copy-back and final copy, r9 and r11 are swapped.
+## Constant pool
+
+The old split started at 0x8027C20C. The compiler aligned the two doubles at relative offset 0x20, four bytes too early. Referencing the double symbols externally and ending the float split at 0x8027C22C worked as a test. The final split owns the full pool from 0x8027C200 through 0x8027C23F.
+
+The first three floats have external linkage because the bone setup routine `fn_801847CC` loads them at +0x340, +0x350 and +0x378. The callback contributes eight floats. ProDG then inserts the four alignment bytes at 0x8027C22C and emits the doubles at 0x8027C230 and 0x8027C238. Both neighboring text splits stay separate.
+
+## Register allocation
+
+With a direct call to `fn_802455A8`, GCSE reused previously computed addresses. At +0xCA8 the compiler copied r28 into r4 and reloaded r3 from the stack. The inlined constructor puts both addresses directly in the argument registers in the first RTL dump. This gives the retail `addi r3,r1,344` and `addi r4,r1,280` and removes the register preferences that affected the earlier matrix loops and final copy.
+
+## Retail behavior
+
+The callback expects bones 2, 3 or 4. It subtracts the player's roll at +0x3EC even though the aim calculation assigns only pitch and yaw. The roll result is unused. Initializing it or removing the subtraction changes the generated code.
+
+## Verification
+
+The Ninja build passed `verify_unit.py --all` at 1111/1111, the independent 64-byte pool comparison, asmcheck (zero) and fake-match lint (zero findings). The linked DOL SHA-1 is `8b48e23a123a4a5509f5ee924bda11bfc780b76e`.
 
 ## Sources
 
-- Best candidate: `src/game/player_interact_switch.cpp`.
+- [Matched source](../../../src/game/player_interact_switch.cpp).
 - [player_damage_hazard](../player_damage_hazard/index.md) and
   [fn_8018ca1c](../fn_8018ca1c/index.md) for the shared engine inlines.
