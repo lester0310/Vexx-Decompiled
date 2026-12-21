@@ -1,10 +1,10 @@
 ---
 unit: game/fn_8015c108
 symbol: fn_8015C108
-status: near-match
-score: size 640/636 (158/159 retail insns in order + 1 extra)
-updated: 2026-12-18
-levers: [mps-float, inline-setter-store-order, named-temp-fpr-priority]
+status: matched
+score: 159/159
+updated: 2026-12-20
+levers: [mps-float, inline-setter-store-order, named-temp-fpr-priority, reg-dead-sched1-weight]
 ---
 
 # fn_8015c108
@@ -41,7 +41,21 @@ saved FPRs at 16 bytes each). Every instruction is right except one extra
   statements, random orders of the params setup, `flen` temporaries,
   `offset` temporaries, `startX +=`, and `(len - 2.0f)` forms.
 
+- 2026-12-20: **MATCHED 159/159.** Traced the `480`/`483` sched1 collision in
+  `haifa-sched.c` (`rank_for_schedule` + `find_insn_reg_weight`): because `str + len`
+  was hoisted by `loop.c` to the end of block 0, `REG_DEAD(len)` sat on `str + len`
+  instead of `xoris` (`482`) before sched1. That left `INSN_REG_WEIGHT(482) == +1`,
+  tying `floatsidf2_loadaddr` (`483`), which then won on `depend_count` (3 vs 1) and
+  issued right after `480` (`load2`). Writing `const char* end = str + len;` right
+  after `int len = x_strlen(str);` puts `REG_DEAD(len)` on `482` before sched1,
+  giving `INSN_REG_WEIGHT(482) = 0 < 1` so `482` beats `483`, separates `480` and
+  `483`, eliminates `mr r10,r11`, fixes the `2.0f` `r10`/`r11` swap, and moves
+  `li r11,1` before `lhz`. Added `fn_8015c108.o` fixups for `CGame::ScreenWidth`
+  and `CGame::ScreenHeight` in `tools/sym_fixups.json`.
+
 ## Blockers
+
+- None (resolved 2026-12-20).
 
 - The extra `mr r10,r11` comes from the third int→float conversion
   (`(float)len`). Its `floatsidf2_loadaddr` scratch pseudo (no code) is

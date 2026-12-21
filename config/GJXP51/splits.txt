@@ -610,6 +610,7 @@ game/fn_8015be34.cpp:
 
 game/fn_8015c108.cpp:
 	.text       start:0x8015C108 end:0x8015C384
+	.rodata     start:0x80275368 end:0x802753B0
 
 game/fn_8015c384.cpp:
 	.text       start:0x8015C384 end:0x8015C3AC
@@ -1180,6 +1181,7 @@ game/fn_80167614.cpp:
 
 game/fn_80167640.cpp:
 	.text       start:0x80167640 end:0x80167840
+	.rodata     start:0x80279E2C end:0x80279E38
 
 game/fn_80167840.cpp:
 	.text       start:0x80167840 end:0x80167990
@@ -1372,6 +1374,7 @@ game/fn_80170598.cpp:
 
 game/fn_801706d0.cpp:
 	.text       start:0x801706D0 end:0x80170988
+	.rodata     start:0x8027A27C end:0x8027A294
 
 game/fn_80170988.cpp:
 	.text       start:0x80170988 end:0x80170D80
@@ -3088,6 +3091,7 @@ game/fn_8019c3c8.cpp:
 
 game/fn_8019c594.cpp:
 	.text       start:0x8019C594 end:0x8019C774
+	.rodata     start:0x8027D660 end:0x8027D698
 
 game/fn_8019c774.cpp:
 	.text       start:0x8019C774 end:0x8019C79C
@@ -5495,6 +5499,7 @@ game/fn_801b6f00.cpp:
 
 game/spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.cpp:
 	.text       start:0x801B71BC end:0x801B74F8
+	.rodata     start:0x80282348 end:0x80282350
 
 game/spawnshadowlegion_q26bosses15cbasenormalyabufrc7vector3.cpp:
 	.text       start:0x801B74F8 end:0x801B77A0

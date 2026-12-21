@@ -7,9 +7,9 @@
 // then the white text, with the alpha byte taken from `alpha`.
 //
 // Build note: retail needs -mps-float (frame 304 = 10 saved FPRs x 16 bytes).
-// Status: 159/159 opcodes in shape; one extra `mr r10,r11` (reload_cse copy for
-// the third int->float loadaddr scratch) remains - local-alloc residue, see
-// analysis-notes/units/fn_8015c108/index.md.
+// Status: MATCHED 159/159. Hoisting `const char* end = str + len;` before
+// `(float)len` puts REG_DEAD(len) on xoris before sched1, dropping its
+// INSN_REG_WEIGHT below floatsidf2_loadaddr so xoris separates load2 and loadaddr3.
 
 struct Color {
     signed char r, g, b, a;
@@ -46,6 +46,7 @@ void fn_8015C108(char* self, const char* str, void* viewData, float scaleX, floa
     void* font = *(void**)(*(char**)(*(char**)(game + 164) + 4) + 4);
 
     int len = x_strlen__FPCc(str);
+    const char* end = str + len;
     float scrW = (float)ScreenWidth__5CGameCFv(_g_Game);
     float scrH = (float)ScreenHeight__5CGameCFv(_g_Game);
 
@@ -80,7 +81,7 @@ void fn_8015C108(char* self, const char* str, void* viewData, float scaleX, floa
         unsigned char ab = (unsigned char)(alpha * 255.99f);
         params.color.a = ab;
 
-        for (const char* p = str + len - 1; p >= str; --p) {
+        for (const char* p = end - 1; p >= str; --p) {
             unsigned char ch = *p;
             if (ch != ' ') {
                 cs.c = ch;
@@ -98,3 +99,6 @@ void fn_8015C108(char* self, const char* str, void* viewData, float scaleX, floa
 }
 }
 
+
+// Per-TU copy of a shared header string (223 copies in retail); owning it keeps the unit's .rodata contiguous.
+extern const char lbl_80275388[] = "Blocking on an async load for CRC=%x.\n";
