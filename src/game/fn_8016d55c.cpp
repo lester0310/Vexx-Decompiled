@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016d55c
 // Address: 0x8016D55C - 0x8016D960 (size 0x404)
+// Built with -mps-float: retail saves paired-single halves of f30-f31 (+16 B frame).
 
 struct vector3 {
     float x, y, z;
@@ -14,130 +15,161 @@ struct quaternion {
 };
 
 extern "C" {
-void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
+extern const float lbl_8027A14C; // 0.0f
+extern const float lbl_8027A150; // 4.0f
+extern const float lbl_8027A154; // 1.0f
+
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
 int fn_80251790(void*, int);
 void AddPhysics__6CActorFv(void*);
 float fn_8016B604(void*);
 extern vector3 m_ZeroVector__6CActor;
-void ForwardInWorld__6CActorCFv(vector3*, void*);
-void fn_80197AB0(void*);
+vector3 ForwardInWorld__6CActorCFv(void*);
+void* fn_80197AB0(void*);
 void AddFollowAdditionalMovement(void*, const vector3*);
-void fn_801AC6D0(float);
+void fn_801AC6D0(void*, float);
+
+struct Input {
+    bool IsZero(void* self) {
+        return *(float*)((char*)self + 1444) == lbl_8027A14C &&
+               *(float*)((char*)self + 1448) == lbl_8027A14C;
+    }
+};
+
+struct ActorPhys {
+    char pad[28];
+    vector3 vel;
+};
+
+static inline vector3 CallBA(const quaternion* q) {
+    return BuildAngles__15CSchizoRotationFRC10quaternion(q);
+}
+
+static inline void CopyVec3(vector3& dst, const vector3& src) {
+    int a = *(const int*)&src.x;
+    int b = *(const int*)&src.y;
+    int c = *(const int*)&src.z;
+    *(int*)&dst.x = a;
+    *(int*)&dst.y = b;
+    *(int*)&dst.z = c;
+}
+
+static inline void SetVec(vector3* v, float x, float y, float z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline void SubAssign(vector3& a, const vector3& b) {
+    float bx = b.x;
+    float by = b.y;
+    a.x -= bx;
+    a.y -= by;
+    a.z -= b.z;
+}
+
+static inline vector3* EnsureVel(void* self) {
+    if (*(void**)((char*)self + 276) == 0) {
+        AddPhysics__6CActorFv(self);
+    }
+    return &(*(ActorPhys**)((char*)self + 276))->vel;
+}
+
+static inline vector3 GetAngles(void* self) {
+    if (*(int*)((char*)self + 244) != 0) {
+        return BuildAngles__15CSchizoRotationFRC10quaternion((const quaternion*)((char*)self + 248));
+    }
+    return *(vector3*)((char*)self + 264);
+}
 
 void fn_8016D55C(void* self) {
-    if (*(float*)((char*)self + 1444) == 0.0f && *(float*)((char*)self + 1448) == 0.0f) {
-        vector3 angles;
-        if (*(int*)((char*)self + 244) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)((char*)self + 248));
-        } else {
-            angles = *(vector3*)((char*)self + 264);
-        }
-        angles.y = *(float*)((char*)self + 1496);
+    Input inp;
+    if (!inp.IsZero(self)) {
+        float yaw = *(float*)((char*)self + 1496);
+        vector3 angles = GetAngles(self);
+        angles.y = yaw;
         SetRotations__6CActorFRC7radian3(self, (const radian3*)&angles);
     }
 
-    void* r29 = (char*)self + 1328;
-    if (fn_80251790(r29, 5) != 0) {
-        if (*(void**)((char*)self + 276) == 0) {
-            AddPhysics__6CActorFv(self);
-        }
-        void* pPhys = *(void**)((char*)self + 276);
+    if (fn_80251790((char*)self + 1328, 5) != 0) {
+        vector3* vel = EnsureVel(self);
         float speed = *(float*)((char*)self + 1052);
-        if (fn_80251790(r29, 1) != 0) {
-            *(float*)((char*)pPhys + 32) = speed * 4.0f;
+        float vy;
+        if (fn_80251790((char*)self + 1328, 1) != 0) {
+            vy = speed * lbl_8027A150;
         } else {
-            *(float*)((char*)pPhys + 32) = speed;
+            vy = speed;
         }
-    } else if (fn_80251790(r29, 6) != 0) {
-        if (*(void**)((char*)self + 276) == 0) {
-            AddPhysics__6CActorFv(self);
-        }
-        void* pPhys = *(void**)((char*)self + 276);
+        vel->y = vy;
+    } else if (fn_80251790((char*)self + 1328, 6) != 0) {
+        vector3* vel = EnsureVel(self);
         float speed = -*(float*)((char*)self + 1052);
-        if (fn_80251790(r29, 1) != 0) {
-            *(float*)((char*)pPhys + 32) = speed * 4.0f;
+        float vy;
+        if (fn_80251790((char*)self + 1328, 1) != 0) {
+            vy = speed * lbl_8027A150;
         } else {
-            *(float*)((char*)pPhys + 32) = speed;
+            vy = speed;
         }
+        vel->y = vy;
     } else {
-        if (*(void**)((char*)self + 276) == 0) {
-            AddPhysics__6CActorFv(self);
-        }
-        *(float*)((char*)*(void**)((char*)self + 276) + 32) = 0.0f;
+        EnsureVel(self)->y = lbl_8027A14C;
     }
 
     float f1 = fn_8016B604(self);
     float f31 = f1 * *(float*)((char*)self + 1056);
-    if (fn_80251790(r29, 1) != 0) {
-        f31 *= 4.0f;
+    if (fn_80251790((char*)self + 1328, 1) != 0) {
+        f31 *= lbl_8027A150;
     }
 
-    if (*(void**)((char*)self + 276) == 0) {
-        AddPhysics__6CActorFv(self);
-    }
-    *(float*)((char*)*(void**)((char*)self + 276) + 28) = 0.0f;
+    EnsureVel(self)->x = lbl_8027A14C;
+    EnsureVel(self)->z = lbl_8027A14C;
 
-    if (*(void**)((char*)self + 276) == 0) {
-        AddPhysics__6CActorFv(self);
-    }
-    *(float*)((char*)*(void**)((char*)self + 276) + 36) = 0.0f;
-
-    if (fn_80251790(r29, 0) != 0) {
+    vector3 tmp;
+    if (fn_80251790((char*)self + 1328, 0) != 0) {
         *(char*)((char*)self + 50) |= 2;
+        vector3* rot = (vector3*)((char*)self + 264);
         if (*(int*)((char*)self + 244) != 0) {
             *(int*)((char*)self + 244) = 0;
-            BuildAngles__15CSchizoRotationFRC10quaternion((vector3*)((char*)self + 264), (const quaternion*)((char*)self + 248));
+            CopyVec3(*rot, CallBA((const quaternion*)((char*)self + 248)));
         }
-        *(float*)((char*)self + 268) = 0.0f;
+        rot->y = lbl_8027A14C;
 
         float f0 = *(float*)((char*)self + 1056);
         float f13 = *(float*)((char*)self + 1444) * f0;
         float f12 = *(float*)((char*)self + 1448) * f0;
-        if (fn_80251790(r29, 1) != 0) {
-            f12 *= 4.0f;
-            f13 *= 4.0f;
+        if (fn_80251790((char*)self + 1328, 1) != 0) {
+            f13 *= lbl_8027A150;
+            f12 *= lbl_8027A150;
         }
 
         void* phys = *(void**)((char*)self + 276);
         vector3* pVel = phys ? (vector3*)((char*)phys + 28) : &m_ZeroVector__6CActor;
-        vector3 v8;
-        v8.x = f13;
-        v8.y = pVel->y;
-        v8.z = f12;
-
-        if (*(void**)((char*)self + 276) == 0) {
-            AddPhysics__6CActorFv(self);
-        }
-        *(vector3*)((char*)*(void**)((char*)self + 276) + 28) = v8;
+        SetVec(&tmp, f13, pVel->y, f12);
+        *EnsureVel(self) = tmp;
     } else {
-        if (*(void**)((char*)self + 276) == 0) {
-            AddPhysics__6CActorFv(self);
-        }
-        void* pPhys = *(void**)((char*)self + 276);
-        vector3 fwd;
-        ForwardInWorld__6CActorCFv(&fwd, self);
-
-        vector3 vScaled;
-        vScaled.x = fwd.x * f31;
-        vScaled.y = fwd.y * f31;
-        vScaled.z = fwd.z * f31;
-
-        *(float*)((char*)pPhys + 28) += vScaled.x;
-        *(float*)((char*)pPhys + 32) += vScaled.y;
-        *(float*)((char*)pPhys + 36) += vScaled.z;
+        EnsureVel(self);
+        char* pPhys = *(char**)((char*)self + 276);
+        vector3* vel = (vector3*)(pPhys + 28);
+        vector3 fwd = ForwardInWorld__6CActorCFv(self);
+        float x = fwd.x * f31;
+        float y = fwd.y * f31;
+        float z = fwd.z * f31;
+        vector3* pt = &tmp;
+        tmp.x = x;
+        tmp.y = y;
+        tmp.z = z;
+        *(float*)(pPhys + 28) += x;
+        vel->y += pt->y;
+        vel->z += pt->z;
     }
 
-    vector3 diff = *(vector3*)((char*)self + 72);
-    diff.x -= *(float*)((char*)self + 196);
-    diff.y -= *(float*)((char*)self + 200);
-    diff.z -= *(float*)((char*)self + 204);
-    diff.x = 0.0f;
-    diff.z = 0.0f;
+    tmp = *(vector3*)((char*)self + 72);
+    SubAssign(tmp, *(vector3*)((char*)self + 196));
+    tmp.z = lbl_8027A14C;
+    tmp.x = lbl_8027A14C;
 
-    fn_80197AB0(self);
-    AddFollowAdditionalMovement(self, &diff);
-    fn_80197AB0(self);
-    fn_801AC6D0(1.0f);
+    AddFollowAdditionalMovement(fn_80197AB0(self), &tmp);
+    fn_801AC6D0(fn_80197AB0(self), lbl_8027A154);
 }
 }
