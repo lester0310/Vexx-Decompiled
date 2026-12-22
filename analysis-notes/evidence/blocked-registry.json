@@ -1255,5 +1255,12 @@
     "total": 1160,
     "class": "frame-slot",
     "notes": "NonMatching. 290/290 instructions agree; retail has one unused 4-byte slot at 152(r1) before sin/cos. A volatile local closes it but is a lint-blocked fake. See units/fn_8016859c/index.md."
+  },
+  {
+    "unit": "handlefootspherecollision_13cplayerobjectfrc10ccollisionf",
+    "matched": 2596,
+    "total": 2948,
+    "class": "register-matrix",
+    "notes": "NonMatching. Same 737 instructions except one swapped pair; frame 8 bytes too large and three saved registers rotated. Exact only with fake code (unused vector, impossible flag test), so not promoted. See units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md."
   }
 ]

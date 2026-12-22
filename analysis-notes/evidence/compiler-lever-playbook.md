@@ -1222,3 +1222,19 @@ Before adding a `.rodata` split, check three things. A failed link prints only e
 - **Lever:** use a small vector class and write `i < v->size()` and `(*v)[i]`; do not cache
   the count or the first pointer in locals.
 - **Evidence:** `fn_801240EC` (exact code, literal pool open).
+
+## Player collision units: levers from three promotions (2026-12-21)
+
+| Symptom | Lever | Evidence |
+|---|---|---|
+| Real calls to `Dot`, `operator*`, `operator-=` appear although all are in-class inlines | An in-class inline was defined before the operators it uses. Move it below them in the class | `fn_801766C0` |
+| Store, load constant, store, where ours loads both constants first | Set the fields in one member function that also reads the last value itself (`Restart()`) | `fn_801766C0` |
+| A result variable lives on the stack (`stw`/`lwz`) instead of a saved register | It was passed as `bool&` to an inline helper. Write the test out in both places; the compiler merges the copies | `fn_801766C0` |
+| Leftover `li r0,0; cmpwi r0,0; bne` after a test of the same value | A bool helper wrapped in another bool helper; each level uses up one constant-folding pass | `fn_801766C0` |
+| `li r0,0` for a bool comes after the absolute value | `float slope = Abs(y);` first, then `bool steep = false; if (slope < limit) steep = true;` | `CheckForGroundJustBelowFeet` |
+| Angles written straight into the final slot from two branches | Return by value from two `return` statements, with the callee declared returning the struct | `CPlayerObject::Setup` |
+| `switch` compare tree has a different pivot from retail | A case is missing whose body is empty; retail shows no compare for it. Count nodes (ranges count twice) | `HandleFootSphereCollision` (open) |
+| Dot product has f12/f13 swapped | Read the vector through an accessor returning `const vector3&` | `HandleFootSphereCollision` (open) |
+
+**Section start not on 8 bytes:** when the object holds a double, the split must start on a multiple of 8. Own the
+constants from the next such address and keep the earlier ones `extern const` (`CPlayerObject::Setup`).

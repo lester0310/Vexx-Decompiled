@@ -22,3 +22,9 @@ levers: [real classes, nested bool part test, Restart() method, HasNoState acces
 ## Blockers
 
 - None (resolved 2026-12-21).
+
+## Open question
+
+- `part == 0 && !IsLimb(part)` is a redundant check, and `IsLimb` only wraps `IsNotFeet`. The form was found by
+  search. Retail does carry the leftover `li r0,0; cmpwi r0,0; bne`, so some doubly wrapped test was there, but
+  its real name and meaning are unknown. If this is judged a fakematch, set the unit back to NonMatching.

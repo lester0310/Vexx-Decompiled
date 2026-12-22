@@ -1,349 +1,456 @@
+// Vexx (GJXP51) - CPlayerObject::HandleFootSphereCollision
+// Address: 0x8017B5B4 - 0x8017C138 (size 0xB84)
+// Symbol: HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf
+//
+// NonMatching: same instructions as retail, but the frame is 8 bytes larger and three saved registers are
+// rotated. See analysis-notes/units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md.
+// Class and member names are descriptive.
+
+extern "C" float x_1oversqrt__Ff(float);
 
 struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    bool operator!=(const vector3& v) const { return x != v.x || y != v.y || z != v.z; }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    void Clear() { x = y = z = 0.0f; }
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    // Falls back to a scaled copy when the vector is too short to normalise directly.
+    bool Normalize() {
+        float lengthSquared = LengthSquared();
+        if (lengthSquared >= 1e-07f) {
+            lengthSquared = x_1oversqrt__Ff(lengthSquared); // same variable, now the scale
+            *this *= lengthSquared;
+            return true;
+        }
+        float bigX = x * 1e+06f;
+        float bigY = y * 1e+06f;
+        float bigZ = z * 1e+06f;
+        lengthSquared = bigX * bigX + bigY * bigY + bigZ * bigZ;
+        if (lengthSquared >= 1e-07f) {
+            lengthSquared = x_1oversqrt__Ff(lengthSquared);
+            Set(bigX * lengthSquared, bigY * lengthSquared, bigZ * lengthSquared);
+            return true;
+        }
+        return false;
+    }
+};
+
+struct CLevel;
+struct CActor;
+
+struct CSurface {
+    char pad0[16];
+    float m_friction; // 16, negative when unset
+};
+
+struct CPhysics {
+    char pad0[20];
+    float m_friction;   // 20
+    char pad18[28 - 24];
+    vector3 m_velocity; // 28
 };
 
 struct CCollision {
-    char data[104];
+    char pad0[24];
+    vector3 m_position;  // 24
+    vector3 m_normal;    // 36
+    char pad30[52 - 48];
+    CActor* m_actor;     // 52
+    char pad38[80 - 56];
+    CSurface* m_surface; // 80
+    char pad54[92 - 84];
+    int m_edge;          // 92
+    char pad60[104 - 96];
+
+    const vector3& Normal() const { return m_normal; }
 };
 
 struct CDamageInfo {
-    char data[36];
+    char data[24];
+
+    CDamageInfo(float amount, int type);
+};
+
+struct CState {
+    int m_id;     // 0
+    char pad4[16 - 4];
+    float m_time; // 16
+};
+
+struct CStateInfo {
+    int m_id;       // 0
+    float m_length; // 4
+    char pad8[20 - 8];
+};
+
+extern "C" void AddPhysics__6CActorFv(CActor*);
+
+struct CActor {
+    char pad0[64];
+    int m_flags;         // 64
+    char pad44[276 - 68];
+    CPhysics* m_physics; // 276
+    char pad118[324 - 280];
+    CState* m_state;     // 324
+    char pad148[608 - 328];
+
+    virtual void slot01();
+    virtual void slot02();
+    virtual void slot03();
+    virtual void slot04();
+    virtual void slot05();
+    virtual void slot06();
+    virtual void slot07();
+    virtual void slot08();
+    virtual void slot09();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void slot17();
+    virtual void slot18();
+    virtual void slot19();
+    virtual void slot20();
+    virtual void slot21();
+    virtual void slot22();
+    virtual void slot23();
+    virtual void slot24();
+    virtual void slot25();
+    virtual void slot26();
+    virtual void slot27();
+    virtual void slot28();
+    virtual void slot29();
+    virtual void slot30();
+    virtual void slot31();
+    virtual void slot32();
+    virtual void slot33();
+    virtual void slot34();
+    virtual void slot35();
+    virtual void slot36();
+    virtual void slot37();
+    virtual void slot38();
+    virtual void slot39();
+    virtual void slot40();
+    virtual void slot41();
+    virtual void slot42();
+    virtual void slot43();
+    virtual void slot44();
+    virtual void slot45();
+    virtual void slot46();
+    virtual void slot47();
+    virtual void slot48();
+    virtual void slot49();
+    virtual void slot50();
+    virtual void slot51();
+    virtual void slot52();
+    virtual void slot53();
+    virtual void slot54();
+    virtual void slot55();
+    virtual void slot56();
+    virtual void slot57();
+    virtual void slot58();
+    virtual void Damage(const CDamageInfo&, int); // +472
+    virtual void slot60();
+    virtual void slot61();
+    virtual void slot62();
+    virtual void slot63();
+    virtual void slot64();
+    virtual void slot65();
+    virtual void slot66();
+    virtual void slot67();
+    virtual void slot68();
+    virtual void slot69();
+    virtual void slot70();
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual void SetState(int); // +608
+
+    bool IsVulnerable() const { return !(m_flags & 8192); }
+    void TakeHeat(float amount) {
+        CDamageInfo damage(amount, 1);
+        Damage(damage, 1);
+    }
+    bool HasNoState() const { return m_state == 0; }
+    int State() const { return HasNoState() ? 0 : m_state->m_id; }
+    int StateId() const { return m_state ? m_state->m_id : 0; }
+    float StateTime() const { return m_state ? m_state->m_time : 0.0f; }
+    float Friction() const { return m_physics ? m_physics->m_friction : 0.0f; }
+    CPhysics& Physics() {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
+        }
+        return *m_physics;
+    }
+};
+
+struct CPlayerObject : CActor {
+    char pad264[644 - 612];
+    float m_heat;                 // 644
+    char pad288[812 - 648];
+    float m_812;
+    char pad330[2124 - 816];
+    int m_onGround;               // 2124
+    int m_wasOnGround;            // 2128
+    int m_slides;                 // 2132
+    char pad858[2140 - 2136];
+    float m_2140;
+    char pad860[2220 - 2144];
+    int m_2220;
+    char pad8B0[2244 - 2224];
+    CCollision* m_groundCollision; // 2244
+    CCollision m_ground;          // 2248
+    float m_groundFriction;       // 2352
+    char pad934[2368 - 2356];
+    vector3 m_groundNormal;       // 2368
+    char pad94C[2668 - 2380];
+    int m_2668;
+    char padA70[3360 - 2672];
+    int m_isStuck;                // 3360
+    char padD24[14448 - 3364];
+    float m_14448;
+
+    void SetGround() {
+        m_groundCollision = &m_ground;
+        const vector3& normal = m_ground.m_normal;
+        m_groundNormal = normal;
+        m_groundNormal.Normalize();
+        m_groundFriction = 1.0f;
+        const CCollision& found = *m_groundCollision;
+        if (found.m_surface && found.m_surface->m_friction >= 0.0f) {
+            m_groundFriction = found.m_surface->m_friction;
+        } else {
+            m_groundFriction = found.m_actor ? found.m_actor->Friction() : 1.0f;
+        }
+    }
 };
 
 extern "C" {
-extern const float lbl_8027A690; // 0.0f
-extern const float lbl_8027A694; // 0.5f
-extern const float lbl_8027A698; // -0.001f
-extern const float lbl_8027A69C; // 1e-07f
-extern const float lbl_8027A6A0; // 1e+06f
-extern const float lbl_8027A6A4; // 1.0f
-extern const float lbl_8027A6A8; // 4.0f
-extern const float lbl_8027A6AC; // 3.0f
-extern const float lbl_8027A6B0; // 2.0f
-extern const float lbl_802A7A20; // 0.3f
-extern float lbl_8031E400;
-extern float lbl_8031E3AC;
-extern int lbl_8031D470[];
+extern float lbl_8031E400; // smallest normal y of walkable ground
+extern float lbl_8031E3AC; // height of the player's origin
+extern float lbl_802A7A20; // foot radius, 0.3
+extern CStateInfo lbl_8031D470[194];
+int SlidesOnSurface__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, const CCollision&);
+int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
+int InFallingMode__13CPlayerObjectCFv(const CPlayerObject*);
+vector3 ForwardInWorld__6CActorCFv(const CActor*);
+int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, const CCollision&);
+int fn_8017C5CC(CPlayerObject*, CCollision&, float);
+int CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(CPlayerObject*, CCollision&);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+void fn_80197A34(CPlayerObject*);
+void fn_80197548(CPlayerObject*, float);
+int fn_8016A2E8(CPlayerObject*, int, const vector3&);
+void fn_80189D38(CPlayerObject*);
+void fn_8016AF80(CPlayerObject*);
+void fn_8017A918(CPlayerObject*);
+int fn_8017AC60(CPlayerObject*, const CCollision&);
+int fn_8017AD40(CPlayerObject*, const CCollision&);
+}
 
-int SlidesOnSurface__13CPlayerObjectCFRC10CCollision(void* self, const CCollision* col);
-int InGroundWalkingMode__13CPlayerObjectCFv(void* self);
-void ForwardInWorld__6CActorCFv(vector3* out, void* self);
-int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(void* self, const CCollision* col);
-void fn_8017C5CC(void* self, const CCollision* col, float f1);
-int CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(void* self, CCollision* col);
-int InFallingMode__13CPlayerObjectCFv(void* self);
-void AddPhysics__6CActorFv(void* self);
-void fn_80197A34(void* self);
-void SetPosition__6CActorFRC7vector3(void* self, const vector3* pos);
-void fn_80197548(void* self, float f1);
-float x_1oversqrt__Ff(float);
-void fn_8016A2E8(void* self, int, const vector3*);
-void fn_80189D38(void* self);
-void fn_8016AF80(void* self);
-void fn_8017A918(void* self);
-int fn_8017AC60(void* self, const CCollision* col);
-void fn_8017AD40(void* self, const CCollision* col);
-void __11CDamageInfofi(CDamageInfo* self, float amount, int type);
+static inline float Abs(float value) { return value < 0.0f ? -value : value; }
 
-int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(char* self, const CCollision& col, float f1) {
-    CCollision localCol = col;
-    int r26 = 1;
-    int r28 = 1;
-    int slides = SlidesOnSurface__13CPlayerObjectCFRC10CCollision(self, &localCol);
-    *(int*)(self + 2132) = slides;
-
-    int* statePtr = *(int**)(self + 324);
-    int state = 0;
-    if (statePtr != 0) {
-        state = *statePtr;
+static inline bool IsSteep(const vector3& normal) {
+    float slope = Abs(normal.y);
+    bool steep = false;
+    if (slope < lbl_8031E400) {
+        steep = true;
     }
-    if (state == 86 || state == 87) {
+    return steep;
+}
+
+static inline bool Blocks(vector3 normal, int slides) {
+    bool result = false;
+    if (IsSteep(normal) && !slides) {
+        result = true;
+    }
+    return result;
+}
+
+static inline const CStateInfo* FindState(int id) {
+    for (int i = 0; i < 194; i++) {
+        if (lbl_8031D470[i].m_id == id) {
+            return &lbl_8031D470[i];
+        }
+    }
+    return 0;
+}
+
+static inline float Overheat(float heat) {
+    if (heat >= 4.0f) {
+        return 4.0f;
+    }
+    if (heat >= 3.0f) {
+        return 3.0f;
+    }
+    if (heat >= 2.0f) {
+        return 2.0f;
+    }
+    return 1.0f;
+}
+
+// Handles the sphere at the player's feet touching something. Returns whether the player should be stopped.
+extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlayerObject* self, const CCollision& collision, float time) {
+    int stops = 1;
+    bool update = true;
+    CCollision ground = collision;
+    self->m_slides = SlidesOnSurface__13CPlayerObjectCFRC10CCollision(self, ground);
+    if (self->State() == 86 || self->State() == 87) {
         return 1;
     }
-
-    vector3 normal = *(vector3*)((char*)&localCol + 36);
-    float absY = normal.y;
-    if (absY < lbl_8027A690) {
-        absY = -absY;
-    }
-
-    int cond10 = 0;
-    if (absY < lbl_8031E400 && slides == 0) {
-        cond10 = 1;
-    }
-
-    if (cond10 != 0) {
-        if (InGroundWalkingMode__13CPlayerObjectCFv(self) != 0) {
-            if (*(int*)(self + 3360) != 0) {
-                localCol = *(CCollision*)(self + 2248);
-            } else {
-                vector3 fwd;
-                ForwardInWorld__6CActorCFv(&fwd, self);
-                vector3 colNormal = *(vector3*)((char*)&col + 36);
-                float dot = colNormal.x * fwd.x + colNormal.y * fwd.y + colNormal.z * fwd.z;
-                if (dot > lbl_8027A690) {
-                    if (CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, &localCol) == 0) {
-                        return 0;
-                    }
-                } else if (WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(self, &localCol) != 0) {
-                    fn_8017C5CC(self, &localCol, f1);
-                    if (CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, &localCol) == 0) {
-                        return 0;
-                    }
-                } else {
-                    if (CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, &localCol) != 0) {
-                        localCol = *(CCollision*)(self + 2248);
-                    } else {
-                        return 0;
-                    }
+    if (Blocks(ground.m_normal, self->m_slides)) {
+        if (InGroundWalkingMode__13CPlayerObjectCFv(self)) {
+            if (self->m_isStuck) {
+                ground = self->m_ground;
+            } else if (collision.Normal().Dot(ForwardInWorld__6CActorCFv(self)) > 0.0f) {
+                if (!CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, ground)) {
+                    return 0;
                 }
-            }
-        } else if (InFallingMode__13CPlayerObjectCFv(self) != 0) {
-            void* sPtr = *(void**)(self + 324);
-            float f16 = sPtr ? *(float*)((char*)sPtr + 16) : lbl_8027A690;
-            if (f16 < lbl_8027A694 && *(float*)(self + 2140) < lbl_8027A698) {
-                localCol = *(CCollision*)(self + 2248);
-                r28 = 1;
-                char* vtbl = *(char**)(self + 608);
-                short off = *(short*)(vtbl + 608);
-                void (*fn)(void*, int) = *(void (**)(void*, int))(vtbl + 612);
-                fn(self + off, 1);
-                if (*(void**)(self + 276) == 0) {
-                    AddPhysics__6CActorFv(self);
-                }
-                float* phys = (float*)*(void**)(self + 276);
-                phys[7] = lbl_8027A690;
-                phys[8] = lbl_8027A690;
-                phys[9] = lbl_8027A690;
-                *(int*)(self + 3360) = r28;
-            } else if (*(int*)((char*)&col + 92) >= 0) {
-                if (CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, &localCol) == 0) {
+            } else if (WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(self, ground)) {
+                if (!fn_8017C5CC(self, ground, time)) {
                     return 0;
                 }
             } else {
-                return 0;
+                if (!CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, ground)) {
+                    return 0;
+                }
+                ground = self->m_ground;
             }
-        } else if (*(int*)((char*)&col + 92) >= 0) {
-            if (CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, &localCol) == 0) {
-                return 0;
-            }
+        } else if (InFallingMode__13CPlayerObjectCFv(self) && self->StateTime() >= 0.5f && self->m_2140 >= -0.001f) {
+            ground = self->m_ground;
+            update = 1;
+            self->SetState(1);
+            self->Physics().m_velocity.Clear();
+            self->m_isStuck = 1;
         } else {
-            return 0;
+            if (collision.m_edge < 0 || !CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, ground)) {
+                return 0;
+            }
         }
     } else {
-        *(int*)(self + 3360) = 0;
+        self->m_isStuck = 0;
     }
-
-    *(CCollision*)(self + 2248) = localCol;
-    CCollision* r28_col = (CCollision*)(self + 2248);
-
-    statePtr = *(int**)(self + 324);
-    int s = 0;
-    if (statePtr != 0) {
-        s = *statePtr;
-    }
-    if (s == 33 || s == 34 || s == 35) {
+    self->m_ground = ground;
+    if (self->State() == 33 || self->State() == 34 || self->State() == 35) {
         fn_80197A34(self);
-        vector3 pos = *(vector3*)((char*)&col + 24);
-        float dy = lbl_8031E3AC;
-        if (dy < lbl_8027A690) {
-            dy = -dy;
-        }
-        pos.y += (dy + lbl_802A7A20);
-        SetPosition__6CActorFRC7vector3(self, &pos);
-        char* vtbl = *(char**)(self + 608);
-        short off = *(short*)(vtbl + 608);
-        void (*fn)(void*, int) = *(void (**)(void*, int))(vtbl + 612);
-        fn(self + off, 129);
-        *(int*)(self + 2220) = 0;
-        // loop lbl_8031D470
-        float f1_arg = 0.0f;
-        for (int i = 0; i < 194; i++) {
-            if (lbl_8031D470[i * 5] == 33) {
-                f1_arg = *(float*)((char*)&lbl_8031D470[i * 5] + 4);
+        vector3 position = collision.m_position;
+        position.y += Abs(lbl_8031E3AC) + lbl_802A7A20;
+        SetPosition__6CActorFRC7vector3(self, position);
+        self->SetState(129);
+        self->m_2220 = 0;
+        fn_80197548(self, FindState(33)->m_length);
+        self->m_2668 = 0;
+    }
+    if (!self->m_wasOnGround) {
+        if (self->m_slides) {
+            self->m_ground = ground;
+            self->SetGround();
+            fn_8016A2E8(self, 0, self->m_groundNormal);
+            fn_80189D38(self);
+        } else {
+            switch (self->StateId()) {
+            case 32:
+                self->SetState(86);
+                break;
+            case 33:
+            case 34:
+            case 35:
+                fn_8016AF80(self);
+                break;
+            case 11:
+            case 28:
+            case 29:
+            case 30:
+            case 37:
+            case 61:
+            case 84:
+            case 92:
+            case 98:
+            case 110:
+                fn_8017A918(self);
+                break;
+            case 71:
+            case 73:
+                self->SetState(1);
+                break;
+            case 56:
+            case 85:
+                self->SetState(1);
+                break;
+            case 86:
+            case 87:
+            case 129:
                 break;
             }
         }
-        fn_80197548(self, f1_arg);
-        *(int*)(self + 2668) = 0;
-    }
-
-    if (*(int*)(self + 2128) == 0) {
-        if (*(int*)(self + 2132) != 0) {
-            localCol = *r28_col;
-            *(CCollision**)(self + 2244) = r28_col;
-            vector3 normal2 = *(vector3*)((char*)self + 2284);
-            *(vector3*)(self + 2368) = normal2;
-            vector3* pNorm = (vector3*)(self + 2368);
-            float lenSq = pNorm->x * pNorm->x + pNorm->y * pNorm->y + pNorm->z * pNorm->z;
-            if (lenSq >= lbl_8027A69C) {
-                float inv = x_1oversqrt__Ff(lenSq);
-                pNorm->x *= inv;
-                pNorm->y *= inv;
-                pNorm->z *= inv;
-            } else {
-                float scale = lbl_8027A6A0;
-                float sx = pNorm->x * scale;
-                float sy = pNorm->y * scale;
-                float sz = pNorm->z * scale;
-                float lenSq2 = sx * sx + sy * sy + sz * sz;
-                if (lenSq2 >= lbl_8027A69C) {
-                    float inv = x_1oversqrt__Ff(lenSq2);
-                    pNorm->x = sx * inv;
-                    pNorm->y = sy * inv;
-                    pNorm->z = sz * inv;
-                }
-            }
-
-            *(float*)(self + 2352) = lbl_8027A6A4;
-            char* colObj80 = *(char**)((char*)r28_col + 80);
-            if (colObj80 != 0 && *(float*)(colObj80 + 16) >= lbl_8027A690) {
-                *(float*)(self + 2352) = *(float*)(colObj80 + 16);
-            } else {
-                char* colObj52 = *(char**)((char*)r28_col + 52);
-                if (colObj52 != 0) {
-                    char* phys = *(char**)(colObj52 + 276);
-                    if (phys != 0) {
-                        *(float*)(self + 2352) = *(float*)(phys + 20);
-                    } else {
-                        *(float*)(self + 2352) = lbl_8027A690;
-                    }
-                } else {
-                    *(float*)(self + 2352) = lbl_8027A6A4;
-                }
-            }
-
-            fn_8016A2E8(self, 0, (vector3*)(self + 2368));
-            fn_80189D38(self);
-            r26 = 0;
-        } else {
-            void* st = *(void**)(self + 324);
-            int curSt = st ? *(int*)st : 0;
-            switch (curSt) {
-                case 32: {
-                    char* vtbl = *(char**)(self + 608);
-                    short off = *(short*)(vtbl + 608);
-                    void (*fn)(void*, int) = *(void (**)(void*, int))(vtbl + 612);
-                    fn(self + off, 86);
-                    break;
-                }
-                case 33:
-                case 34:
-                case 35:
-                    fn_8016AF80(self);
-                    break;
-                case 11:
-                case 28:
-                case 29:
-                case 30:
-                case 37:
-                case 61:
-                case 84:
-                case 92:
-                case 98:
-                case 110:
-                    fn_8017A918(self);
-                    break;
-                case 71:
-                case 73:
-                case 56:
-                case 85: {
-                    char* vtbl = *(char**)(self + 608);
-                    short off = *(short*)(vtbl + 608);
-                    void (*fn)(void*, int) = *(void (**)(void*, int))(vtbl + 612);
-                    fn(self + off, 1);
-                    break;
-                }
-                default:
-                    break;
-            }
-            r26 = 0;
-        }
+        stops = 0;
+    } else if (self->m_slides) {
+        fn_80189D38(self);
     } else {
-        if (*(int*)(self + 2132) != 0) {
-            fn_80189D38(self);
-        } else {
-            void* st = *(void**)(self + 324);
-            int curSt = st ? *(int*)st : 0;
-            if (curSt == 11 || curSt == 30 || (curSt >= 33 && curSt <= 35) || curSt == 37 || curSt == 84) {
-                fn_80197A34(self);
-                fn_8017A918(self);
-            } else if (fn_8017AC60(self, &col) != 0) {
-                fn_8017AD40(self, &col);
+        switch (self->StateId()) {
+        case 11:
+        case 30:
+        case 33:
+        case 34:
+        case 35:
+        case 37:
+        case 84:
+            fn_80197A34(self);
+            fn_8017A918(self);
+            break;
+        default:
+            if (fn_8017AC60(self, collision)) {
+                fn_8017AD40(self, collision);
             }
+            break;
         }
     }
-
-    if (r28 != 0) {
-        *(CCollision*)(self + 2248) = localCol;
-        *(CCollision**)(self + 2244) = r28_col;
-        vector3 normal2 = *(vector3*)((char*)self + 2284);
-        *(vector3*)(self + 2368) = normal2;
-        vector3* pNorm = (vector3*)(self + 2368);
-        float lenSq = pNorm->x * pNorm->x + pNorm->y * pNorm->y + pNorm->z * pNorm->z;
-        if (lenSq >= lbl_8027A69C) {
-            float inv = x_1oversqrt__Ff(lenSq);
-            pNorm->x *= inv;
-            pNorm->y *= inv;
-            pNorm->z *= inv;
-        } else {
-            float scale = lbl_8027A6A0;
-            float sx = pNorm->x * scale;
-            float sy = pNorm->y * scale;
-            float sz = pNorm->z * scale;
-            float lenSq2 = sx * sx + sy * sy + sz * sz;
-            if (lenSq2 >= lbl_8027A69C) {
-                float inv = x_1oversqrt__Ff(lenSq2);
-                pNorm->x = sx * inv;
-                pNorm->y = sy * inv;
-                pNorm->z = sz * inv;
-            }
-        }
-
-        *(float*)(self + 2352) = lbl_8027A6A4;
-        char* colObj80 = *(char**)((char*)r28_col + 80);
-        if (colObj80 != 0 && *(float*)(colObj80 + 16) >= lbl_8027A690) {
-            *(float*)(self + 2352) = *(float*)(colObj80 + 16);
-        } else {
-            char* colObj52 = *(char**)((char*)r28_col + 52);
-            if (colObj52 != 0) {
-                char* phys = *(char**)(colObj52 + 276);
-                if (phys != 0) {
-                    *(float*)(self + 2352) = *(float*)(phys + 20);
-                } else {
-                    *(float*)(self + 2352) = lbl_8027A690;
-                }
-            } else {
-                *(float*)(self + 2352) = lbl_8027A6A4;
-            }
-        }
-
-        *(int*)(self + 2124) = 1;
+    if (update) {
+        self->m_ground = ground;
+        self->SetGround();
+        self->m_onGround = 1;
     }
-
-    if (*(int*)(self + 2124) != 0) {
-        float f12 = *(float*)(self + 644);
-        if (f12 > lbl_8027A690 && (*(int*)(self + 64) & 8192) == 0 && *(float*)(self + 14448) < *(float*)(self + 812)) {
-            if (f12 >= lbl_8027A6A4) {
-                float dmg = lbl_8027A6A4;
-                if (f12 >= lbl_8027A6A8) {
-                    dmg = lbl_8027A6A8;
-                } else if (f12 >= lbl_8027A6AC) {
-                    dmg = lbl_8027A6AC;
-                } else if (f12 >= lbl_8027A6B0) {
-                    dmg = lbl_8027A6B0;
-                }
-                CDamageInfo dinfo;
-                __11CDamageInfofi(&dinfo, dmg, 1);
-                char* vtbl = *(char**)(self + 608);
-                short off = *(short*)(vtbl + 472);
-                void (*fn)(void*, CDamageInfo*, int) = *(void (**)(void*, CDamageInfo*, int))(vtbl + 476);
-                fn(self + off, &dinfo, 1);
-            }
-        }
+    if (self->m_onGround && self->m_heat > 0.0f && self->IsVulnerable() && self->m_14448 < self->m_812 && self->m_heat >= 1.0f) {
+        self->TakeHeat(Overheat(self->m_heat));
     }
-
-    return r26;
-}
+    return stops;
 }
