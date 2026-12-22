@@ -517,6 +517,7 @@ game/named_item_search_tree.cpp:
 
 game/screen_sprite.cpp:
 	.text       start:0x8012F758 end:0x8013031C
+	.rodata     start:0x802702B8 end:0x802702C8
 
 game/random_pick_anim_link.cpp:
 	.text       start:0x8013031C end:0x80130958

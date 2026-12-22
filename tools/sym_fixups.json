@@ -125,6 +125,10 @@
  ],
  "screen_sprite.o": [
   [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
    "platform_render_counter_plus_equal",
    "CRenderCounter::operatorplusequal"
   ],

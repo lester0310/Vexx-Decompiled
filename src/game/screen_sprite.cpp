@@ -59,22 +59,16 @@ void fn_8012F758(void* self, int align, float* out) {
         break;
     }
 }
-    extern void* __ct__4viewFv(void*);
-    extern void fn_8001166C(void*, int);
 }
 
 struct SpriteColor {
-    unsigned char r, g, b, a;
+    signed char r, g, b, a;
 };
 
-struct SpriteView {
+struct view {
     int words[110];
-    SpriteView() {
-        __ct__4viewFv(this);
-    }
-    ~SpriteView() {
-        fn_8001166C(this, 2);
-    }
+    view() __asm__("__ct__4viewFv");
+    ~view();
     void SetViewport(int left, int top, int width, int height) __asm__("SetViewport__4viewiiii");
     void GetViewport(int& left, int& top, int& right, int& bottom) const __asm__("GetViewport__C4viewRiN31");
     void Post() __asm__("fn_80005388");
@@ -94,7 +88,7 @@ struct SpriteCamera {
     char pad2[480];
     char* vtable;
     int pad3;
-    SpriteView viewData;
+    view viewData;
 };
 
 struct SpriteLevel {
@@ -132,18 +126,25 @@ struct SpriteAnchor {
     SpriteAnchor() {} };
 
 struct Sprite {
-    int f0;
+    int allocator;
     SpriteEntry* entries;
-    char pad8[36];
+    SpriteEntry* entriesEnd;
+    SpriteEntry* entriesLimit;
+    int field10;
+    int field14;
+    float offsetX, offsetY;
+    float scaleX, scaleY;
+    int field28;
     float u0, v0, u1, v1;
-    int f60;
+    float field3C;
     int inCamera;
     SpriteColor color;
     int opaque;
+    SpriteEntry& Entry(int i) { return entries[i]; }
 };
 
 extern "C" {
-    extern const SpriteView* active_view() __asm__("ENG_GetActiveView__Fv");
+    extern const view* active_view() __asm__("ENG_GetActiveView__Fv");
     extern SpriteGame* sprite_game __asm__("_g_Game");
     extern SpriteManager* sprite_materials __asm__("_g_pMaterialManager");
     extern void* Refresh__6CActorCFv(void*);
@@ -171,28 +172,27 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     int top = 0, left = 0, right = 0, bottom = 0;
     SpriteCamera* camera = 0;
     int width, height;
-    SpriteView screen;
-    SpriteView saved;
-    SpriteView& current = saved;
+    view screen;
+    view saved;
     if (sprite_game->level != 0) camera = sprite_game->level->camera;
-    current = *active_view();
+    saved = *active_view();
     if (useActive) {
-        current = *active_view();
-        current.GetViewport(left, top, right, bottom);
+        saved = *active_view();
+        saved.GetViewport(left, top, right, bottom);
         width = right - left;
         height = bottom - top;
     } else if (camera == 0) {
-        current = *active_view();
+        saved = *active_view();
         width = sprite_game->ScreenWidth();
         height = sprite_game->ScreenHeight();
-        screen = current;
+        screen = saved;
         screen.SetViewport(0, 0, width, height);
         screen.Post();
     } else if (self->inCamera) {
         SpriteCamera* active = sprite_game->level->camera;
         CameraRefresh(active);
-        current = active->viewData;
-        current.GetViewport(left, top, right, bottom);
+        saved = active->viewData;
+        saved.GetViewport(left, top, right, bottom);
         width = right - left;
         height = bottom - top;
     } else {
@@ -201,7 +201,7 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
         if (sprite_game->level->camera != last) return;
         width = sprite_game->ScreenWidth();
         height = sprite_game->ScreenHeight();
-        screen = current;
+        screen = saved;
         screen.SetViewport(0, 0, width, height);
         screen.Post();
     }
@@ -209,15 +209,15 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     y *= (float)height;
     x += (float)left;
     y += (float)top;
-    float w = (float)self->entries[index].width * scaleX;
-    float h = (float)self->entries[index].height * scaleY;
+    float w = (float)self->Entry(index).width * scaleX;
+    float h = (float)self->Entry(index).height * scaleY;
     SpriteAnchor anchor;
     sprite_anchor(self, align, anchor);
     x += anchor.x * w;
     y += anchor.y * h;
     count_render(sprite_render_counter, 2);
     SpriteMaterialCall* call = (SpriteMaterialCall*)(sprite_materials->vtable + 80);
-    call->fn((char*)sprite_materials + call->delta, self->entries[index].handle, sprite_game->time, 0, 0);
+    call->fn((char*)sprite_materials + call->delta, self->Entry(index).handle, sprite_game->time, 0, 0);
     fn_80011F2C(useActive ? 0x05353333 : 0x05553333);
     if (self->opaque) {
         fn_8000D2D0(0, 0);
@@ -228,7 +228,7 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     draw_sprite_quad(self->color, x, y, -1.0f, w, h, self->u0, self->v0, self->u1, self->v1);
     fn_80011F2C(0x05335335);
     fn_8000D2D0(1, 1);
-    current.Post();
+    saved.Post();
 }
 extern char lbl_802B16E8[];
 extern void fn_801300AC(void*);
@@ -286,33 +286,30 @@ void fn_8012FFD8(void* self, int flags) {
         __builtin_delete(self);
     }
 }
-extern float lbl_802702F0;
-extern float lbl_802702F4;
+extern float lbl_802702F0;       // 0.0f
+extern const float lbl_802702F4; // 1.0f
 
-// 0x801300AC (108 bytes): fn_801300AC — initialise the float/int
-// fields from the two globals lbl_802702F0 / lbl_802702F4 and -1 bytes.
+// 0x801300AC (108 bytes): fn_801300AC — reset the sprite: no offset, unit scale,
+// full texture, white. The zero comes from the unit's lbl_802702F0.
 void fn_801300AC(void* self) {
-    char* s = (char*)self;
-    float a = lbl_802702F0;
-    float b = lbl_802702F4;
-    *(int*)(s + 20) = 0;
-    *(int*)(s + 16) = -1;
-    *(float*)(s + 60) = b;
-    *(float*)(s + 44) = a;
-    *(float*)(s + 28) = a;
-    *(float*)(s + 24) = a;
-    *(float*)(s + 32) = b;
-    *(float*)(s + 36) = b;
-    *(int*)(s + 40) = 1;
-    *(float*)(s + 48) = a;
-    *(float*)(s + 52) = b;
-    *(float*)(s + 56) = b;
-    *(int*)(s + 64) = 1;
-    *(volatile signed char*)(s + 71) = -1;
-    *(volatile signed char*)(s + 68) = -1;
-    *(volatile signed char*)(s + 70) = -1;
-    *(volatile signed char*)(s + 69) = -1;
-    *(int*)(s + 72) = 1;
+    Sprite* sprite = (Sprite*)self;
+    *(int*)((char*)self + 16) = -1;
+    *(int*)((char*)self + 20) = 0;
+    sprite->offsetX = sprite->offsetY = lbl_802702F0;
+    sprite->scaleX = lbl_802702F4;
+    sprite->scaleY = lbl_802702F4;
+    sprite->field28 = 1;
+    sprite->u0 = sprite->v0 = lbl_802702F0;
+    sprite->u1 = lbl_802702F4;
+    sprite->v1 = lbl_802702F4;
+    sprite->field3C = lbl_802702F4;
+    sprite->inCamera = 1;
+    SpriteColor* color = &sprite->color;
+    color->a = -1;
+    color->r = -1;
+    color->g = -1;
+    color->b = -1;
+    sprite->opaque = 1;
 }
 
 // 0x80130118 (4 bytes): fn_80130118
