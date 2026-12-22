@@ -1,0 +1,24 @@
+---
+unit: game/GC_VRAM
+symbol: fn_8000CAA4 (0x8000CAA4-0x8000D37C)
+status: open
+score: 16/17 functions; fn_8000CB58 253/261
+updated: 2026-12-22
+levers: []
+---
+
+# GC_VRAM
+
+GameCube texture memory: registers bitmaps and loads them as GX textures.
+
+## Attempts
+
+- 2026-12-22: split from `platform_gc_video_vram_suite` (see `gc_video`). 16/17 from a rewrite of the retail code.
+- 2026-12-22: `fn_8000CB58` 253/261, right size and order. Only three saved registers rotate: retail has palette format
+  r28, texture format r27, `pTlut` r26; ours has r26, r28, r27.
+  - Priorities (refs, length): pTexture 502, texture format 3/116 = 258, pTlut 2/82 = 243, palette format 3/138 = 217.
+    Retail needs the palette format between 258 and 502. `update_equiv_regs` doubles the length of a register whose first
+    assignment has a constant `REG_EQUAL` note; undoubled (3/69) it would be 434, which fits.
+  - `cse` adds that note to every constant assignment to a register. Ruled out (about 190 shapes): types u8/s8/u16/s16/
+    u32/enum, function scope, inline helper by value, reference or pointer, ternary, switch, if/else, a bool in
+    between, a default in another variable. `do { } while (0)` gives refs 5 and r29 (too high), and is not allowed.

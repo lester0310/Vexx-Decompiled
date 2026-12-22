@@ -24,8 +24,13 @@ game/platform_dvd_memory_bridge.cpp:
 game/platform_gc_dvd_subsystem_suite.cpp:
 	.text       start:0x8000B318 end:0x8000C14C
 
-game/platform_gc_video_vram_suite.cpp:
-	.text       start:0x8000C14C end:0x8000D37C
+game/GC_Video.cpp:
+	.text       start:0x8000C14C end:0x8000CAA4
+	.rodata     start:0x80258668 end:0x802586F8
+
+game/GC_VRAM.cpp:
+	.text       start:0x8000CAA4 end:0x8000D37C
+	.rodata     start:0x80258740 end:0x802587C0
 
 game/VRAM_GetRenderTargetSuggestedHeight.cpp:
 	.text       start:0x8000D37C end:0x8000D384

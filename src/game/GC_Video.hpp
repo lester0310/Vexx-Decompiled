@@ -7,6 +7,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
+typedef short s16;
+typedef long long s64;
 typedef int xbool;
 typedef int err;
 
@@ -62,7 +64,6 @@ struct VideoFrameTiming
 };
 extern VideoFrameTiming s_FrameTiming __asm__("lbl_802E6508");
 
-// The first three routines remain target assembly in this initial leaf pass.
 err fn_8000C14C(void);
 void fn_8000C498(void);
 void fn_8000C5B8(xbool bClearScreen);
@@ -79,7 +80,7 @@ void VIDEO_KillModule(void); // 88 B
 xbool VIDEO_IsFieldMode(void); // 28 B
 void VIDEO_GC_EnableTextureCopyFiltering(xbool bEnable); // 32 B
 void ENG_BeginRenderMode(void); // 192 B
-// This dispatches GX copy-clamp modes, not a color/depth clear operation.
+// Sets the gamma of the display copy (1.0, 1.7 or 2.2).
 void GC_DRAW_Clear(int clearMode); // 96 B
 void ENG_SetGlobalAlpha(float alpha); // 12 B
 // Registered in .ctorsdtors; initializes timing through ENG_SetFPS(1, 0xFFFF).

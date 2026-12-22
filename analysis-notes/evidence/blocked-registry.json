@@ -1289,5 +1289,14 @@
     "matched_functions": 19,
     "total_functions": 20,
     "notes": "NonMatching. CodeWarrior GC/1.2.5n. fn_8014E89C: order of two volatile accesses."
+  },
+  {
+    "unit": "GC_VRAM",
+    "matched": 253,
+    "total": 261,
+    "class": "register-allocation",
+    "matched_functions": 16,
+    "total_functions": 17,
+    "notes": "NonMatching. Only fn_8000CB58 is open: three saved registers rotate (palette format r28 in retail, r26 here). See the unit page for the priorities and ruled-out shapes."
   }
 ]
