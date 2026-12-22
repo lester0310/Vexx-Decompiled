@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] GC_Engine | 100.0% | 30/30 fn | 6.4 KB | blocked: stripped-function-constants | ready to promote
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
