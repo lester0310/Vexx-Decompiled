@@ -169,9 +169,8 @@ void Spawn__11CEmitSimpleFRC14CSpawnParticle(void* self, void* spawn) {
             *(float*)(s + 0x228) = lbl_8026F944;
         }
     }
-    float f = *(float*)(s + 0x228) * lbl_8026F94C;
-    *(volatile float*)(s + 0x220) = *(float*)(s + 0xc);
-    *(volatile float*)(s + 0x228) = f;
+    *(float*)(s + 0x228) *= lbl_8026F94C;
+    *(float*)(s + 0x220) = *(float*)(s + 0xc);
 }
 extern int x_rand__Fv();
 extern void* fn_800A3898(void*);

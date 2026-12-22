@@ -158,14 +158,22 @@ extern void fn_80248B94(void*, void*);
 extern int fn_801270EC(void*);
 extern const char* fn_801270F4(const char*);
 
-// 0x80126EAC (116 bytes): fn_80126EAC — zero three words, allocate two
+// CInlineList<CActor, CActorSiblingLinks>: the first member of CActorTree.
+struct ActorList {
+    void* head;
+    void* tail;
+    int count;
+};
+
+// 0x80126EAC (116 bytes): CActorTree::CActorTree — clear the actor list, allocate two
 // 16-byte sub-objects via __nw__FUi and initialize each with fn_80248B94;
 // store them at +12 and +16; return self.
 void* fn_80126EAC(void* self) {
     char* s = (char*)self;
-    *(volatile int*)(s + 8) = 0;
-    *(volatile int*)s = 0;
-    *(volatile int*)(s + 4) = 0;
+    ActorList* list = (ActorList*)self;
+    list->head = 0;
+    list->tail = 0;
+    list->count = 0;
     void* first = __nw__FUi(16);
     fn_80248B94(first, (void*)&fn_801270EC);
     *(void**)(s + 12) = first;

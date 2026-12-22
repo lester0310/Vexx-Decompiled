@@ -1540,6 +1540,8 @@ the visible code failed because the missing statement leaves no instruction behi
 | The instruction order is right except for two address loads, and registers are swapped, also in the next loop | A first store that the compiler deleted because the same variable is set again later | Add one extra store at a time: `arena_free = 0; ... arena_free = 0x7FFFFFFF;`. Rank variants by order alone first, ignoring registers |
 | The frame is 8 bytes too large, and a local is reloaded right after its null test | Unreachable code after a `return`, with a loop in it. Its stack slots and loop notes survive, its instructions do not | Copy the retry loop of the sibling function after the `return` |
 | `volatile` was needed to order the stores of a setter or constructor | The scheduler moves the last store of a run to the front | Real members in declaration order, no `volatile` |
+| `volatile` was needed to load a vector end pointer twice: once for the loop test, once for the last element | The loop used inline `begin()` and `end()` members | `while (v->end() > v->begin()) { item = v->back(); ... }` with `x_std::vector` from `game/x_vector.hpp`. The operand order matters: `begin() < end()` swaps the two loads |
+| `volatile` was needed to reload an iterator after a retry loop | The loop was written with `goto` | `while (1) { ...; if (it == end) { ...; continue; } break; }`, then pass the iterator directly |
 | A single shared store after an `if/else` (`b L; ...; L: stfs`) is duplicated in ours | The conditional was assigned straight to memory | Assign it to a local first, then store the local |
 | A block of constants that no function reads | Functions that the retail linker removed | Compare with the PS2 function list, then name them `extern const` in order |
 

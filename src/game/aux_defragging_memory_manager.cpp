@@ -288,21 +288,21 @@ void* fn_8012D3F8(void* self, int size, void* a3, void* a4) {
     unsigned int used;
     DefragIter split;
     fn_8024ADB8(&it, (char*)self + 24);
-retry:
-    fn_8012D754_var(&found, self, aligned);
-    it = found;
-    fn_8024ADB8(&end, (char*)self + 24);
-    if (it.node == end.node) {
-        used = *(unsigned int*)((char*)self + 60);
-        ignore_arena_count__FRCUi(&used);
-        typedef void (*DefragCb)(void*, void*, int);
-        DefragCb cb = *(DefragCb*)((char*)self + 52);
-        cb(self, *(void**)((char*)self + 56), aligned);
-        goto retry;
+    while (1) {
+        fn_8012D754_var(&found, self, aligned);
+        it = found;
+        fn_8024ADB8(&end, (char*)self + 24);
+        if (it.node == end.node) {
+            used = *(unsigned int*)((char*)self + 60);
+            ignore_arena_count__FRCUi(&used);
+            typedef void (*DefragCb)(void*, void*, int);
+            DefragCb cb = *(DefragCb*)((char*)self + 52);
+            cb(self, *(void**)((char*)self + 56), aligned);
+            continue;
+        }
+        break;
     }
-    DefragIter itCopy;
-    itCopy.node = *(void* volatile*)&it.node;
-    fn_8012CD28_val(&split, self, itCopy, aligned, a3, a4);
+    fn_8012CD28_val(&split, self, it, aligned, a3, a4);
     *(int*)((char*)self + 60) += aligned;
     return fn_8012D838_val(self, split);
 }

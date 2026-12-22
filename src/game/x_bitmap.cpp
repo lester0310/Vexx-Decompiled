@@ -1045,10 +1045,10 @@ void fn_801342E0() {
     int state = lbl_8030AC34;
     int v;
     if ((state & 1) != 0) {
-        unsigned int base = *(volatile int*)&lbl_8030AC38;
+        unsigned int base = lbl_8030AC38;
         v = *(unsigned char*)(base + (state >> 1)) & 0x0F;
     } else {
-        unsigned int base = *(volatile int*)&lbl_8030AC38;
+        unsigned int base = lbl_8030AC38;
         v = *(unsigned char*)(base + (state >> 1)) >> 4;
     }
     v <<= 4;
@@ -1104,10 +1104,10 @@ void fn_80134448() {
     int* out = &lbl_8030AC54;
     int v;
     if ((state & 1) != 0) {
-        unsigned int base = *(volatile int*)&lbl_8030AC50;
+        unsigned int base = lbl_8030AC50;
         v = *(unsigned char*)(base + (state >> 1)) & 0x0F;
     } else {
-        unsigned int base = *(volatile int*)&lbl_8030AC50;
+        unsigned int base = lbl_8030AC50;
         v = *(unsigned char*)(base + (state >> 1)) >> 4;
     }
     *out = v;

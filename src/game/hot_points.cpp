@@ -1,6 +1,8 @@
 // Vexx (GJXP51) - hot_points
 // Address: 0x80127114 - 0x8012757C, 9 functions.
 
+#include "game/x_vector.hpp"
+
 extern "C" {
 void fn_80248E4C(void*, void*);
 extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
@@ -124,9 +126,9 @@ extern void fn_80248E74(void*);
 // each item's string at +4 if != m_EmptyData, free item via CGameClassAllocator,
 // and pop via fn_80248E74.
 void fn_80127348(void* self) {
-    while (*(volatile unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
-        void** end = (void**)*(unsigned int*)((char*)self + 8);
-        void* item = end[-1];
+    x_std::vector<void*>* points = (x_std::vector<void*>*)self;
+    while (points->end() > points->begin()) {
+        void* item = points->back();
         if (item != 0) {
             int* str = (int*)((char*)item + 4);
             if (*str != m_EmptyData__Q25x_std6string) {

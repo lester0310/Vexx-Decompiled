@@ -1,6 +1,8 @@
 // Vexx (GJXP51) - text_fonts
 // Address: 0x80124384 - 0x80124704, 5 functions.
 
+#include "game/x_vector.hpp"
+
 extern "C" {
 extern void* _g_Game;
 extern void __ct__Q25x_std6stringFPCc(void*, const char*);
@@ -94,9 +96,9 @@ extern void __builtin_delete(void*);
 // virtual dtor at +28 (vtable +8/+12, arg 3), pop via fn_80247CD8, destroy
 // vector via fn_80247A80(self, 2), and conditionally __builtin_delete(self).
 void fn_801245C4(void* self, int flags) {
-    while (*(unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
-        void** end = *(void** volatile*)((char*)self + 8);
-        void* item = end[-1];
+    x_std::vector<void*>* fonts = (x_std::vector<void*>*)self;
+    while (fonts->end() > fonts->begin()) {
+        void* item = fonts->back();
         if (item != 0) {
             char* vt = *(char**)((char*)item + 28);
             short delta = *(short*)(vt + 8);

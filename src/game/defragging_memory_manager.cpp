@@ -109,7 +109,7 @@ void* fn_8012BEE0(void* self, unsigned int size, void* a3, void* a4) {
         void* node;
     };
     DefragIterLocal itCopy;
-    itCopy.node = *(void* volatile*)&it;
+    itCopy.node = it;
     ((void (*)(void*, void*, DefragIterLocal, unsigned int, void*, void*, ...))fn_8012C0B4_val)(
         &split, self, itCopy, size, a3, a4);
     *(unsigned int*)(s + 0x3c) += size;

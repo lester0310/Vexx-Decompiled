@@ -371,18 +371,18 @@ void fn_80130224(void* self, float a) {
         0);
 }
 
-// 0x80130264 (12 bytes): fn_80130264 — stfs f2, 0x1c(r3); stfs f1, 0x18(r3)
-// volatile keeps retail's store order.
-void fn_80130264(void* self, float a, float b) {
-    *(volatile float*)((char*)self + 0x1c) = b;
-    *(volatile float*)((char*)self + 0x18) = a;
+// 0x80130264 (12 bytes): CScreenSprite::SetPosition
+void fn_80130264(void* self, float x, float y) {
+    Sprite* sprite = (Sprite*)self;
+    sprite->offsetX = x;
+    sprite->offsetY = y;
 }
 
-// 0x80130270 (12 bytes): fn_80130270 — stfs f2, 0x24(r3); stfs f1, 0x20(r3)
-// volatile keeps retail's store order.
-void fn_80130270(void* self, float a, float b) {
-    *(volatile float*)((char*)self + 0x24) = b;
-    *(volatile float*)((char*)self + 0x20) = a;
+// 0x80130270 (12 bytes): CScreenSprite::SetScale
+void fn_80130270(void* self, float x, float y) {
+    Sprite* sprite = (Sprite*)self;
+    sprite->scaleX = x;
+    sprite->scaleY = y;
 }
 
 // 0x8013027C (120 bytes): fn_8013027C — two indirect calls through
@@ -399,13 +399,13 @@ void fn_8013027C(void* self, void* second, float p1, float p2, float a, float b)
     fn2((char*)self + *(short*)((char*)vt + 48), a, b);
 }
 
-// 0x801302F4 (20 bytes): fn_801302F4 — stfs f4,0x38; f1,0x2c; f2,0x30; f3,0x34
-// volatile keeps retail's store order.
-void fn_801302F4(void* self, float a, float b, float c, float d) {
-    *(volatile float*)((char*)self + 0x38) = d;
-    *(volatile float*)((char*)self + 0x2c) = a;
-    *(volatile float*)((char*)self + 0x30) = b;
-    *(volatile float*)((char*)self + 0x34) = c;
+// 0x801302F4 (20 bytes): CScreenSprite::SetUV
+void fn_801302F4(void* self, float u0, float v0, float u1, float v1) {
+    Sprite* sprite = (Sprite*)self;
+    sprite->u0 = u0;
+    sprite->v0 = v0;
+    sprite->u1 = u1;
+    sprite->v1 = v1;
 }
 
 // 0x80130308 (8 bytes): fn_80130308 — stfs f1, 0x3c(r3)

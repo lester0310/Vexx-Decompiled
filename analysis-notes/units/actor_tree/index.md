@@ -3,7 +3,7 @@ unit: game/actor_tree
 symbol: actor_tree
 status: matched
 score: 11/11
-updated: 2026-12-21
+updated: 2026-12-22
 levers: [inline-accessor-copy, reused-local]
 ---
 
@@ -18,6 +18,7 @@ levers: [inline-accessor-copy, reused-local]
 - 2026-12-21: split into its own unit. `verify_unit.py` -> `10/11`. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
 - 2026-12-22: **matched**, `11/11`. `__pp__Q210CActorTree18CConstDeepIteratorFv`: "parent, or the alternate parent" is an inline accessor used twice, whose returned copy gives `mr. r9,r9`; the `sibling` local is reused inside the climbing loop, which gives it `r0`.
+- 2026-12-22: the constructor clears the actor list members in declaration order. No `volatile` is needed. Still `11/11`.
 
 ## Blockers
 

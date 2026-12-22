@@ -58,3 +58,11 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 
 Files own only the constants their functions use; the shared header strings stay in the auto-generated data.
 Three oversized auto-detected symbols (`lbl_8026EA20`, `lbl_8026FDB4`, `lbl_8026FF14`) were cut to their real size in `symbols.txt`.
+
+## Volatile casts removed (2026-12-22)
+
+Eight matched units used `volatile` casts to force an instruction order: `text_fonts`, `actor_tree`, `hot_points`,
+`emit_simple`, `defragging_memory_manager`, `aux_defragging_memory_manager`, `screen_sprite` and `x_bitmap`. All casts
+are gone and all functions still match. Real members in natural order, `x_std::vector` accessors and a structured retry
+loop replaced them. The casts in `defragging_memory_manager` and `x_bitmap` had no effect. `x_memory_heap` keeps one
+`volatile`: the Dolphin SDK declares its heap handle that way.
