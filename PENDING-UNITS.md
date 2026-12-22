@@ -29,6 +29,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] sdk_os_alarm | 92.7% | 5/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery
 - [ ] sdk_gx_transform | 90.8% | 12/15 fn | 1.5 KB | next: `fn_8002F018` 0.0% (36 B)
 - [ ] sdk_os_reset | 88.7% | 3/5 fn | 996 B | next: `fn_800336B4` 100.0% (632 B) | blocked: multi-function-recovery
+- [ ] sdk_os | 87.8% | 7/11 fn | 2.3 KB | next: `fn_800309EC` 0.0% (4 B) | blocked: multi-function-recovery
 - [ ] sdk_os_time | 85.5% | 1/3 fn | 132 B | next: `fn_80035524` 70.0% (8 B) | blocked: multi-function-recovery
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
@@ -46,10 +47,11 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
 - [ ] fn_80164168 | 29.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 29.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
 - [ ] platform_gc_video_vram_suite | 26.6% | 12/31 fn | 4.5 KB | next: `fn_8000C14C` 50.7% (844 B)
+- [ ] sdk_ppc | 25.6% | 2/16 fn | 172 B | next: `fn_8001A260` 0.0% (8 B) | blocked: multi-function-recovery
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
+- [ ] sdk_mtx | 21.0% | 1/8 fn | 800 B | next: `fn_800300A0` 80.4% (204 B) | blocked: multi-function-recovery
 - [ ] fn_80162cdc | 15.8% | 0/1 fn | 612 B | next: `fn_80162CDC` 15.8% (612 B) | PS2 name: `CCommandLinkEvent::Apply` (high)
-- [ ] platform_audio_hardware_driver_suite | 14.9% | 6/77 fn | 11.4 KB | next: `fn_8001A260` 70.0% (8 B)
 - [ ] fn_8019fbc0 | 14.9% | 0/1 fn | 576 B | next: `fn_8019FBC0` 14.9% (576 B) | PS2 name: `MiniGame::CRingsGameReferee::CalculateRingsClosestToPlayers` (high)
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] collision_octree_sphere_collision | 6.9% | 0/1 fn | 2.5 KB | next: `fn_801213C0` 6.9% (2.5 KB) | PS2 name: `CollisionOctree::CFace::FindCollisionFromSphere` (high)
@@ -72,7 +74,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
-- [ ] platform_gx_pipeline_hal_suite | 2.2% | 1/20 fn | 3.2 KB | next: `fn_800309EC` 40.0% (4 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
 - [ ] platform_boot_hardware_init_suite | 1.7% | 7/116 fn | 25.9 KB | next: `fn_800035B4` 40.0% (4 B)
