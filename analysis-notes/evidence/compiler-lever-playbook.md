@@ -1609,3 +1609,19 @@ Evidence: [crt_format](../units/crt_format/index.md), [older library compiler](.
 | Loads through a walking pointer stay in order with stores to globals; ours moves the loads up | The pointer was assigned a second time, so the alias analysis has no base for it | Walk part of the data with a second (byte) pointer and assign it back (`fn_800063A8`) |
 | `cmplwi`-free range test that ours folds to `addi` + `cmplwi` | The original is a `switch` with consecutive cases | `switch (x) { case A: case B: break; default: ... }` (`GC_Input`) |
 | The object does not change after a rebuild, with no message | An `__asm__` label with `::` stops the assembler, exit code 0 | Use a safe name and `tools/sym_fixups.json` |
+
+## Named constants, inline members and masks (2026-12-22)
+
+Evidence: [jinxed_level](../units/jinxed_level/index.md), [mascot_saved_game](../units/mascot_saved_game/index.md),
+[level_entry_tasks](../units/level_entry_tasks/index.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Retail tests the same flag twice (`cmpwi rX,0; bne` before and after a guarded call); ours jumps straight to the body | `bool popup = false; if (!world && f()) popup = true;` lets jump threading remove the second test | `const bool popup = !world && f();` (`Setup__12CJinxedLevelFv`) |
+| The `lis` of a float argument sits before earlier calls and its base is in a saved register | The constant has a name in the source, before the call | `const float scale = 16.0f;` and pass `scale` |
+| Two dead `mr` copies in a run of `unsigned`-to-`float` conversions have swapped registers | `x & 255` is an `and` pattern, other channels are bit-field extracts, and the first scheduler treats them differently | Write every channel as shifts, `(rgba << 24) >> 24`: the final instruction is the same `clrlwi` |
+| Stores to a color or vector go through a saved address, the last member first | The values pass through an inline `Set(float, float, float, float)` | Give the class a `Set` overload that takes the packed source |
+| `li r,1; cmpwi; li r,0` for a null test | An inline member with a flag; `? true : false` folds | `bool x = true; if (!p) x = false; return x;` |
+| `mfcr`/`rlwinm` of a bit test has an extra `xori` | `!(x & 1)` or `(x & 1) == 0` as the returned value | `if (x & 1) return false; return true;` |
+| `andi.` result is kept and compared again later with `cmpwi cr7` | The masked value is stored in the condition | `if ((world = Flags() & 1) && ...)` |
+| A list member's destructor is called with `li r4,0` | The list type derives from a class with a member `operator delete` | An inline empty destructor in a derived struct (`ActorHandles`) |

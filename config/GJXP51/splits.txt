@@ -1098,6 +1098,8 @@ game/jinxed_game.cpp:
 
 game/jinxed_level.cpp:
 	.text       start:0x80156E84 end:0x801582EC
+	.rodata     start:0x80273748 end:0x802739F8
+	.data       start:0x802A7910 end:0x802A796C
 
 game/level_entry_tasks.cpp:
 	.text       start:0x801582EC end:0x80158588
