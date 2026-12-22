@@ -543,7 +543,7 @@ config.libs = [
             Object(Matching, "game/sdk_dvd_low.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_exi.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_uart.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
-            Object(NonMatching, "game/sdk_gx_init.cpp"),
+            Object(Matching, "game/sdk_gx_init.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_gx_fifo.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_gx_attr.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_gx_misc.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),

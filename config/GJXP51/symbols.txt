@@ -23643,6 +23643,7 @@ lbl_803022A8 = .bss:0x803022A8; // type:object size:0x68 data:4byte
 lbl_80302310 = .bss:0x80302310; // type:object size:0x68
 lbl_80302378 = .bss:0x80302378; // type:object size:0xC0
 gxData = .bss:0x80302438; // type:object size:0x4F8 scope:local
+mainFifo = .bss:0x80302930; // type:object size:0x80 scope:local
 lbl_803029C0 = .bss:0x803029C0; // type:object size:0x50
 lbl_80302A10 = .bss:0x80302A10; // type:object size:0x50
 lbl_80302A60 = .bss:0x80302A60; // type:object size:0x58 data:2byte

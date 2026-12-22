@@ -272,6 +272,9 @@ game/sdk_uart.cpp:
 
 game/sdk_gx_init.cpp:
 	.text       start:0x8002708C end:0x8002817C
+	.bss        start:0x80302438 end:0x803029B0
+	.sdata      start:0x8031FF18 end:0x8031FF1C
+	.sdata2     start:0x80320888 end:0x803208A8
 
 game/sdk_gx_fifo.cpp:
 	.text       start:0x8002817C end:0x80028C90
