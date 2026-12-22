@@ -1,114 +1,170 @@
-// Vexx (GJXP51) - Span Area 2: enemies_cwhisper_snicker
-// Address: 0x801CC49C - 0x801CCDE0 (size 0x944)
-// Functions: 27 functions
+// Vexx (GJXP51) - Enemies: whisper/snicker creature and shared mode entry points
+// Range: 0x801CC49C - 0x801CCDE0 (2372 bytes, 27 functions)
+#include "game/creature.hpp"
 
 extern "C" {
-// 0x801CC49C (276 bytes): ModeTable__8CWhisperCFv
-void fn_801CC49C() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+int fn_801C7148(Creature*, float);
+void fn_801C6DAC(Creature*, float);
+void fn_801C4A18(Creature*, float);
+
+
+
+void fn_801CC49C(Creature* self, float dt) {
+    if (canReachPlayer(self)) {
+        fn_801C7148(self, dt);
+        self->V122(dt);
+        if (self->animation && self->animation->weight > 0.0f)
+            fn_801C6DAC(self, dt);
+        fn_801C4A18(self, dt);
+    }
 }
-// 0x801CC5B0 (280 bytes): ModeHierarchy__8CWhisperCFv
-void fn_801CC5B0() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+extern const Property lbl_802841D8;
+const Property lbl_802841D8 = { { 0, 0, 0, 0 } };
+
+bool fn_801CC5B0(Creature* self, TextFileParser* parser) {
+    return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802841D8)
+        || parseCreature(self, parser);
 }
-// 0x801CC6C8 (356 bytes): __ct__8CWhisperFPCcPCcPCc
-void fn_801CC6C8() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+struct CameraActor : ActorBase {};
+struct FadeView {
+    int words[13];
+    float nearFade, farFade;
+    void SetFade(float nearValue, float farValue) {
+        nearFade = nearValue;
+        farFade = farValue;
+    }
+};
+struct Game { int words[39]; FadeView* view; };
+struct Counter { int words[5]; };
+extern Game* _g_Game;
+extern int lbl_8030A8E0;
+extern Counter lbl_8030AB20, lbl_8030AB34;
+float x_sqrt__Ff(float);
+void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
+void fn_801C5934(Creature*);
+CameraActor* Camera__6CLevelCFi(Level*, int);
+int fn_800D54F8(CameraActor*, const Vec3*);
+void fn_800C8D08(Creature*, float);
+void addToCounter(Counter*, int);
 }
-// 0x801CC82C (284 bytes): __dt__8CWhisperFv
-void fn_801CC82C() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+struct Whisper : Creature {
+    int word1368[8];
+    int glowing;                    // 1400
+};
+
+extern "C" {
+// 0x801CC6C8: draw the glow pass when the camera can see this creature.
+void fn_801CC6C8(Whisper* self) {
+    RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x200000);
+    fn_801C5934(self);
+    if (self->glowing && self->IsVisible() && lbl_8030A8E0) {
+        const Vec3& position = self->position;
+        bool rendered = false;
+        CameraActor* camera = Camera__6CLevelCFi(self->level, 0);
+        if (fn_800D54F8(camera, &position)) {
+            rendered = true;
+            float length = x_sqrt__Ff(distanceSquared(position, camera->position));
+            self->flags68 |= 0x10;
+            AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x200000);
+            FadeView* view = _g_Game->view;
+            float nearFade = view->nearFade;
+            float farFade = view->farFade;
+            view->SetFade(1.0f, 1.0f);
+            fn_800C8D08(self, length);
+            view->SetFade(nearFade, farFade);
+        }
+        addToCounter(&lbl_8030AB20, rendered);
+        addToCounter(&lbl_8030AB34, !rendered);
+    }
 }
-// 0x801CC948 (40 bytes): Make__8CWhisperFPCcPCcPCc
-void fn_801CC948() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+int targetIsSet(ActorTarget*);
+const Vec3* fn_801D345C(ActorTarget*);
+
+inline bool hasTarget(Creature* self) { return targetIsSet(&self->target) != 0; }
+
+// 0x801CC82C: is the target within range? Height counts only while airborne.
+bool fn_801CC82C(Creature* self, float range) {
+    if (hasTarget(self)) {
+        float squared;
+        if (self->MovesVertically()) {
+            const Vec3& target = *fn_801D345C(&self->target);
+            const Vec3& position = self->position;
+            squared = distanceSquared(position, target);
+        } else {
+            const Vec3& target = *fn_801D345C(&self->target);
+            squared = flatDistanceSquared(self->position, target);
+        }
+        return squared <= range * range;
+    }
+    return true;
 }
-// 0x801CC970 (12 bytes): ParseProperty__8CWhisperFR15CTextFileParser
-void fn_801CC970() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+extern int lbl_8031EBB0;
+extern const char lbl_802A7D00[], lbl_802835A4[], lbl_802834E4[];
+
+void fn_801CC948(int initialize, int priority) {
+    if (priority == 0xFFFF && initialize)
+        lbl_8031EBB0 = 0;
 }
-// 0x801CC97C (72 bytes): DoAttack__8CWhisperFv
-void fn_801CC97C() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+const char* fn_801CC970() { return lbl_802A7D00; }
+
+void* __nw__FUi(unsigned int size);
+Creature* fn_801CF7A0(void*, const char*, const char*, const char*);
+
+Creature* fn_801CC97C(const char* name, const char* geometry, const char* animation) {
+    return fn_801CF7A0(__nw__FUi(1400), name, geometry, animation);
 }
-// 0x801CC9C4 (8 bytes): EnterAttackMode__8CWhisperFv
-void fn_801CC9C4() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+float fn_801CC9C4(Creature* self) { return self->bodyScale; }
+
+float fn_801C3410(int mode);
+float fn_801C34C4(int mode);
+
+float fn_801CC9CC(Creature* self, int mode) {
+    float speed;
+    if (self->HasFixedSpeeds() || self->fixedSpeeds)
+        speed = self->moveSpeeds[mode];
+    else
+        speed = fn_801C3410(mode);
+    return self->speedScale * speed;
 }
-// 0x801CC9CC (116 bytes): AdvanceAttackMode__8CWhisperFf
-void fn_801CC9CC() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+float fn_801CCA40(Creature* self, int mode) {
+    float speed;
+    if (self->HasFixedSpeeds() || self->fixedSpeeds)
+        speed = self->turnSpeeds[mode];
+    else
+        speed = fn_801C34C4(mode);
+    return self->speedScale * speed;
 }
-// 0x801CCA40 (116 bytes): ModeTable__8CSnickerCFv
-void fn_801CCA40() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+
+int fn_801CCAB4(Creature* self) {
+    self->V118();
+    return 1;
 }
-// 0x801CCAB4 (56 bytes): ModeHierarchy__8CSnickerCFv
-void fn_801CCAB4() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
+const char* fn_801CCAEC() { return lbl_802835A4; }
+const char* fn_801CCAF8() { return lbl_802834E4; }
+int fn_801CCB04(Creature* self) {
+    self->V119();
+    return 1;
 }
-// 0x801CCAEC (12 bytes): EnterSwoopAttack__8CSnickerFR6CActor
-void fn_801CCAEC() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCAF8 (12 bytes): AdvanceSwoopAttack__8CSnickerFR6CActorf
-void fn_801CCAF8() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCB04 (56 bytes): ExitSwoopAttack__8CSnickerFR6CActor
-void fn_801CCB04() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCB3C (52 bytes): __ct__8CSnickerFPCcPCcPCc
-void fn_801CCB3C() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCB70 (52 bytes): __dt__8CSnickerFv
-void fn_801CCB70() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCBA4 (52 bytes): Make__8CSnickerFPCcPCcPCc
-void fn_801CCBA4() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCBD8 (52 bytes): ParseProperty__8CSnickerFR15CTextFileParser
-void fn_801CCBD8() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCC0C (52 bytes): Update__8CSnickerFf
-void fn_801CCC0C() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCC40 (52 bytes): BounceAndDamagePlayerOnCollision__8CSnickerCFv
-void fn_801CCC40() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCC74 (52 bytes): DoAttack__8CSnickerFv
-void fn_801CCC74() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCCA8 (52 bytes): EnterSwoopAttackMode__8CSnickerFv
-void fn_801CCCA8() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCCDC (52 bytes): AdvanceSwoopAttackMode__8CSnickerFf
-void fn_801CCCDC() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCD10 (52 bytes): ExitSwoopAttackMode__8CSnickerFv
-void fn_801CCD10() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCD44 (52 bytes): EnterAttackMode__8CSnickerFv
-void fn_801CCD44() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCD78 (52 bytes): AdvanceAttackMode__8CSnickerFf
-void fn_801CCD78() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
-// 0x801CCDAC (52 bytes): ExitFadeAwayMode__8CSnickerFv
-void fn_801CCDAC() {
-    // CWhisper / CSnicker aerial swoop and ambush routine
-}
+void fn_801CCB3C(Creature* self) { self->V156(); }
+void fn_801CCB70(Creature* self) { self->V157(); }
+void fn_801CCBA4(Creature* self) { self->V158(); }
+void fn_801CCBD8(Creature* self) { self->V159(); }
+void fn_801CCC0C(Creature* self) { self->V160(); }
+void fn_801CCC40(Creature* self) { self->V161(); }
+void fn_801CCC74(Creature* self) { self->V162(); }
+void fn_801CCCA8(Creature* self) { self->V163(); }
+void fn_801CCCDC(Creature* self) { self->V164(); }
+void fn_801CCD10(Creature* self) { self->V165(); }
+void fn_801CCD44(Creature* self) { self->V166(); }
+void fn_801CCD78(Creature* self) { self->V167(); }
+void fn_801CCDAC(Creature* self) { self->V168(); }
 }

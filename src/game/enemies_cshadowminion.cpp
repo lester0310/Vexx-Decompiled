@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Shadow minion modes and its companion creature
-// Range: 0x801C0004 - 0x801C07A8 (1956 bytes, 34 functions)
+// Range: 0x801C0004 - 0x801C07A8 (1956 bytes, 33 functions)
 #include "game/creature.hpp"
 
 extern "C" {

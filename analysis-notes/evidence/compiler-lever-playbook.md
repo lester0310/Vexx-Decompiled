@@ -1171,6 +1171,9 @@ Each row is verified in the named unit. See its `units/<unit>/index.md` for the 
 | One flag of a 32-bit bitfield word is tested with `lhz` + `andi.`; ours has `lwz` + `andis.` | The bit is read through an accessor: `bool InWater() const { return inWater; }`. Testing the bitfield directly gives the word load | `enemies_cyabuguarddog` |
 | Code is identical but two floats are swapped in the literal pool | The first constant was expanded before the call or expression it is compared with. Name it first: `const float reach = 20.0f; if (f() > reach)` | `enemies_cyabuguarddog` |
 | Three float loads from a `const Vec3&` sit after stores to a stack vector; retail loads them first | Bind the source reference before the first change to the stack vector | `enemies_cyabuguard` |
+| `mr r3` and `fmr f1` before one call are swapped, other calls in the function are right | The callee returns `int`, not `void`; the declared return type changes the argument schedule | `enemies_cwhisper_snicker` fn_801CC49C |
+| Distance between two vectors: order of the six loads differs | Bind `const Vec3& position = self->position;` after the call that gives the other vector, and take the differences in scalars before storing them | `enemies_cwhisper_snicker` fn_801CC82C |
+| `addi r11,rN,table` early, then `addi r9,r9,-1; slwi; lfsx` | Bind the table to a reference first and index it through a member function `At(int)` | `enemies_cshadowminion` |
 | Table entry read with `lbzx`/`lhzx` | `table[index].member` each time, not a `const T&` to the entry; an `unsigned char` flag, since `bool` normalises | `DeterminePauseMenuHintText` |
 | Constructed points are copied from stack temporaries into an array | `const vector2 points[8] = { vector2(..), .. }`; without `const` the temporaries are elided | `fn_8015d888` |
 | End points of a blend are loaded before the cosine call | Pass them by value to an inline `Ease(from, to, t)` that calls the cosine itself | `fn_8015e43c` |

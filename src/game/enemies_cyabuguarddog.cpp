@@ -7,8 +7,6 @@ public:
     void UpdateMode(float dt);
 };
 
-inline float distance(float value) { return value < 0.0f ? -value : value; }
-
 extern "C" {
 void fn_800D3670(Creature*, int);
 void fn_802551F8(ActorList*, Creature*);
@@ -33,17 +31,7 @@ void fn_801CD790(Creature* self, int leaving) {
         fn_802552E4(&level->chasers, self);
 }
 
-// 0x801CD7E8: is the player at a height this creature can reach?
-bool fn_801CD7E8(Creature* self) {
-    if (!Player__6CLevelCFi(self->level, 0))
-        return false;
-    if (!self->IsFlying()) {
-        const float reach = 20.0f;
-        if (distance(Player__6CLevelCFi(self->level, 0)->position.y - self->position.y) > reach)
-            return false;
-    }
-    return true;
-}
+bool fn_801CD7E8(Creature* self) { return canReachPlayer(self); }
 
 void fn_801CD88C(Creature* self) { fn_801CF4F0(self, 0); }
 }
@@ -125,26 +113,7 @@ int fn_801CDED4(Creature* self) {
     return 1;
 }
 
-struct TextFileParser;
-struct Property;
-extern const Property lbl_80283B54, lbl_802831B8, lbl_80283218, lbl_80283354;
-int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
-int fn_800C9194(Creature*, TextFileParser*);
-
-inline bool parse(TextFileParser* parser, void* value, const Property* property) {
-    bool parsed = false;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, value, property))
-        parsed = true;
-    return parsed;
-}
-
-bool fn_801CDF4C(Creature* self, TextFileParser* parser) {
-    return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80283B54)
-        || parse(parser, &self->word620[5], &lbl_802831B8)
-        || parse(parser, &self->word620[7], &lbl_80283218)
-        || parse(parser, &self->word620[15], &lbl_80283354)
-        || fn_800C9194(self, parser);
-}
+bool fn_801CDF4C(Creature* self, TextFileParser* parser) { return parseCreature(self, parser); }
 
 void fn_801CF914(Creature*, Creature*);
 

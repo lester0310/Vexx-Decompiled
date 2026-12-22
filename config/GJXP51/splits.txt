@@ -5913,6 +5913,7 @@ game/enemies_cghost.cpp:
 
 game/enemies_cwhisper_snicker.cpp:
 	.text       start:0x801CC49C end:0x801CCDE0
+	.rodata     start:0x802841D0 end:0x802841EC
 
 game/enemies_cyabuguard.cpp:
 	.text       start:0x801CCDE0 end:0x801CD790

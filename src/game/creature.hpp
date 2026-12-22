@@ -6,10 +6,31 @@
 
 struct Vec3 {
     float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    float SquaredLength() const { return x * x + y * y + z * z; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
 };
+
+inline Vec3 operator-(const Vec3& a, const Vec3& b) {
+    return Vec3(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
+inline float distanceSquared(const Vec3& a, const Vec3& b) {
+    float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+    Vec3 d;
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    return x * x + y * y + z * z;
+}
+
+inline float flatDistanceSquared(const Vec3& a, const Vec3& b) {
+    float x = a.x - b.x, z = a.z - b.z;
+    return x * x + z * z;
+}
 
 struct Creature;
 
@@ -27,11 +48,13 @@ struct CreatureMode {
     float time;             // 16
 };
 struct Health { int kind; float points; };
+struct Visibility { int words[10]; int visible; };
+struct Animation { int word0; int flags; int words[4]; float weight; float speed; };
 
 struct ActorBase {
     int word0[16];
     unsigned flags;             // 64
-    int word68;
+    int flags68;                // 68
     Vec3 position;              // 72
     int word84;
     Level* level;               // 88
@@ -40,10 +63,12 @@ struct ActorBase {
     char byte109[215];
     CreatureMode* mode;         // 324
     int word328[43];
-    void* word500;
+    Animation* animation;       // 500
     int word504[2];
     Health* health;             // 512
-    int word516[6];
+    int word516[2];
+    Visibility* visibility;     // 524
+    int word528[3];
     int collisionKinds;         // 540
     int word544;
     int settings548;            // 548
@@ -293,14 +318,46 @@ struct Creature : CreatureModes {
     unsigned stateLow : 11;
     unsigned surrendered : 1;
     unsigned stateRest : 4;
-    int word620[70];
+    int settings620;            // 620
+    int word624[4];
+    int property640[2];         // 640
+    int property648[8];         // 648
+    int property680[55];        // 680
     float speed;                // 900
     int word904[7];
     int lastAnimation;          // 932
-    int word936[101];
+    int word936[2];
+    char byte944[3];
+    unsigned char fixedSpeeds;  // 947
+    int word948[17];
+    float moveSpeeds[11];       // 1016
+    float turnSpeeds[11];       // 1060
+    float speedScale;           // 1104
+    int word1108[47];
+    float bodyScale;            // 1296
+    int word1300[10];
     ActorTarget target;         // 1340
 
+    int IsVisible() const { return visibility ? visibility->visible : 0; }
+    bool AnimationHas(int mask) const {
+        bool set = true;
+        if (!(animation->flags & mask))
+            set = false;
+        return set;
+    }
+    bool MovesVertically() const {
+        bool vertical = false;
+        if (animation && AnimationHas(0xA0))
+            vertical = true;
+        return vertical;
+    }
     int ModeId() const { return mode ? mode->id : 0; }
+    bool HasFixedSpeeds() const {
+        bool fixed = true;
+        if (!(settings620 & 0x20))
+            fixed = false;
+        return fixed;
+    }
     float ModeTime() const { return mode ? mode->time : 0.0f; }
     float HealthPoints() const { return health ? health->points : 0.0f; }
     bool IsDead() const {
@@ -318,8 +375,43 @@ struct Creature : CreatureModes {
     bool InWater() const { return inWater; }
 };
 
+struct TextFileParser;
+struct Property { int words[4]; };
+
 extern "C" {
 Creature* Player__6CLevelCFi(Level*, int);
+int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
+int fn_800C9194(Creature*, TextFileParser*);
+extern const Property lbl_80283B54, lbl_802831B8, lbl_80283218, lbl_80283354;
+}
+
+inline float distance(float value) { return value < 0.0f ? -value : value; }
+
+// Is the player at a height this creature can reach?
+inline bool canReachPlayer(Creature* self) {
+    if (!Player__6CLevelCFi(self->level, 0))
+        return false;
+    if (!self->IsFlying()) {
+        const float reach = 20.0f;
+        if (distance(Player__6CLevelCFi(self->level, 0)->position.y - self->position.y) > reach)
+            return false;
+    }
+    return true;
+}
+
+inline bool parseProperty(TextFileParser* parser, void* value, const Property* property) {
+    bool parsed = false;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, value, property))
+        parsed = true;
+    return parsed;
+}
+
+inline bool parseCreature(Creature* self, TextFileParser* parser) {
+    return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80283B54)
+        || parseProperty(parser, self->property640, &lbl_802831B8)
+        || parseProperty(parser, self->property648, &lbl_80283218)
+        || parseProperty(parser, self->property680, &lbl_80283354)
+        || fn_800C9194(self, parser);
 }
 
 #endif
