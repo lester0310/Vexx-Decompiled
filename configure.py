@@ -499,7 +499,7 @@ config.libs = [
             Object(Matching, "game/safe_ptr_copy_assign.cpp"),
             Object(NonMatching, "game/platform_gx_pipeline_hal_suite.cpp"),
             Object(NonMatching, "game/platform_game_main_loop_suite.cpp"),
-            Object(NonMatching, "game/game_main_loop.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/game_main_loop.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/game_allocator.cpp"),
             Object(NonMatching, "game/scene_level_management_suite.cpp"),
             Object(NonMatching, "game/level_fragments_suite.cpp"),

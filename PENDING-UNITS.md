@@ -13,7 +13,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
-- [ ] game_main_loop | 97.4% | 115/126 fn | 18.4 KB | next: `CGame::UpdateLoadingScreen` 0.0% (4 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] fog_debug_fonts_spatial_trees_suite | 74.1% | 309/350 fn | 84.6 KB | next: `fn_8012C6D0` 100.0% (500 B) | PS2 name: `CDefraggingMemoryManager::MakeBlockFree` (high)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)

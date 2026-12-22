@@ -1,10 +1,10 @@
 ---
 unit: game/game_main_loop
 symbol: QuagMain__FiPPc .. 0x8004448C (126 functions)
-status: open
+status: matched
 score: 126/126 functions byte-exact
 updated: 2026-12-21
-levers: [mps-float, split]
+levers: [mps-float, split, real copy assignment, stl-style reverse loop, float literal owns rodata]
 ---
 
 # game_main_loop
@@ -12,6 +12,17 @@ levers: [mps-float, split]
 ## Attempts
 
 - 2026-12-21: split from `platform_game_main_loop_suite` at `QuagMain` (0x8003FAC8), because this half is built with
-  `-mps-float` and the runtime half is not. 126/126 with both fake stack pads removed. Not promoted yet: the source
-  still has `volatile` casts on ordinary data and a one-pass `do { } while (false)`, which are fake code. History
-  before the split: [platform_game_main_loop_suite](../platform_game_main_loop_suite/index.md).
+  `-mps-float` and the runtime half is not. 126/126 with both fake stack pads removed. History before the split:
+  [platform_game_main_loop_suite](../platform_game_main_loop_suite/index.md).
+- 2026-12-21: **promoted**, 126/126, DOL SHA-1 OK, `.rodata` 0x80259634-0x80259638. The fake code that remained was
+  replaced by what it stood for:
+  - The `volatile` word-by-word copies -> `LevelCreationInfo` (two strings, ten options) and its ordinary copy and assignment.
+  - `volatile` iterator store in `fn_800405DC` -> `for (it = list.rbegin(); it != list.rend(); ++it)`.
+  - `volatile` store in `fn_80041BB0` -> the time scale is a member of an 8-byte object, not a lone `float`.
+  - one-pass `do { } while (false)` in `fn_800417F8` -> a `0.0f` literal instead of an extern constant.
+  - shared `zero` in `fn_8003FE5C` -> `resetResource(self, 0)`, the same free-and-replace every member uses.
+
+## Quirks kept
+
+- `fn_800417F8` sets `tick = 1` on both paths and then tests it. The test is in the retail code (`li r0,1; cmpwi r0,0`);
+  the original expression behind it is not known.

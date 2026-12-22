@@ -1238,3 +1238,16 @@ Before adding a `.rodata` split, check three things. A failed link prints only e
 
 **Section start not on 8 bytes:** when the object holds a double, the split must start on a multiple of 8. Own the
 constants from the next such address and keep the earlier ones `extern const` (`CPlayerObject::Setup`).
+
+## Dead stores and `volatile`: levers from game_main_loop (2026-12-21)
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Struct copied as strict `lwz`/`stw` pairs that only `volatile` reproduces | Memberwise copy of a class with string members | Declare the struct with its strings and use plain `a = b` or `T x(a)` |
+| Retail keeps a store that is overwritten a few instructions later, with a global read between | GCC drops the first store only if the read cannot alias it. A lone global scalar never aliases a struct member; a member of a global struct may | Make the global a struct member. Check its size in `symbols.txt` (`lbl_8030A8B4` is 8 bytes, not 4) |
+| Null store of a default-constructed iterator is kept before the real value | Same rule, through the list pointer | STL-style list with `begin/end/rbegin/rend` called on the member directly (not through a pointer accessor) |
+| `f30`/`f31` swapped between a parameter and a constant hoisted from a loop | The constant is an `extern const float` | Write the literal and claim its `.rodata` word |
+| One zero lives in its own register | It is an argument of an inlined setter | `reset(member, 0)` helper, not a shared `zero` local |
+
+One file cannot mix `-mps-float` settings (no pragma or attribute works), so a suite whose functions need both must be
+split. Proof of flag off: the room below the saved registers is smaller than 8 bytes per saved FPR.

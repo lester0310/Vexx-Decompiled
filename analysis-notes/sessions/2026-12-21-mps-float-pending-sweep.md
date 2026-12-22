@@ -48,3 +48,5 @@ Alternatives ruled out first, each by a compile:
 
 The suite is now `platform_game_main_loop_suite` (0x80030B14-0x8003FAC8, flag off, 41/233) and
 `game_main_loop` (0x8003FAC8-0x8004448C, from `QuagMain`, flag on, 126/126, both pads removed).
+
+`game_main_loop` was then cleaned of fake code and promoted: see [its notes](../units/game_main_loop/index.md).

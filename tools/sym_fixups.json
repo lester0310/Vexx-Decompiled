@@ -117,10 +117,6 @@
    "__as__Q25x_std6stringFRCQ25x_std6string"
   ],
   [
-   "platform_has_pending_levels",
-   "CGame::HasPendingLevels"
-  ],
-  [
    "platform_navlink_ctor",
    "CNavLink::__ct"
   ],
@@ -207,6 +203,54 @@
   [
    "platform_full_name",
    "FullName$2679"
+  ],
+  [
+   "__Q25x_std6stringPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "HasPendingLevels__5CGame",
+   "CGame::HasPendingLevels"
+  ],
+  [
+   "InitializeFileSystem__5CGame",
+   "CGame::InitializeFileSystem"
+  ],
+  [
+   "InitializeLoadingScreen__5CGame",
+   "CGame::InitializeLoadingScreen"
+  ],
+  [
+   "MoveLevelToStandby__5CGamePv",
+   "CGame::MoveLevelToStandby"
+  ],
+  [
+   "RenderLoadingScreen__5CGame",
+   "CGame::RenderLoadingScreen"
+  ],
+  [
+   "ResetHistories__5CGame",
+   "CGame::ResetHistories"
+  ],
+  [
+   "ScreenHeight__5CGame",
+   "CGame::ScreenHeight"
+  ],
+  [
+   "ScreenWidth__5CGame",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "SetLanguage__5CGamei",
+   "CGame::SetLanguage"
+  ],
+  [
+   "UpdateLoadingScreen__5CGame",
+   "CGame::UpdateLoadingScreen"
+  ],
+  [
+   "IsCollectingShadows__14CShadowManager",
+   "CShadowManager::IsCollectingShadows"
   ]
  ],
  "fn_8015d264.o": [
