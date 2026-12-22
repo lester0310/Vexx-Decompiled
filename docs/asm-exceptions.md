@@ -115,7 +115,7 @@ runs on the console. The original is one hand-written assembly file. The project
 0x800035C0 - 0x80004830 on 2026-12-22, and 0x80003380 - 0x800035C0 on the same day where assembly
 is the only way to match. For that part, C++ versions were compiled with ProDG and CodeWarrior first:
 neither gives these instructions. The seven functions that are a lone `blr` are C++. The approval does
-not cover other SN library code. Every function in the table is assembly in full. It is file-scope `asm`, because ProDG cannot compile a function
+not cover other SN library code (the next section has its own). Every function in the table is assembly in full. It is file-scope `asm`, because ProDG cannot compile a function
 without a prologue.
 
 | Function | Asm instructions | Evidence in the retail code |
@@ -160,6 +160,23 @@ without a prologue.
 | `fn_800046AC` | 39 | copies the code of `fn_80004460` by address |
 | `fn_80004748` | 11 | `mtsprg`, a second entry point in the middle |
 | `fn_80004774` | 47 | `mfsrr0`, `mfsprg`, ends in a jump |
+
+## SN Systems runtime functions for CodeWarrior code
+
+`src/game/sn_runtime_helpers.cpp` (0x800048A0 - 0x80004904) gives CodeWarrior-built code its runtime functions. The
+original is one assembly file in SN's library (`tealeaf.o` in `libsn.a`, as the RE4 project also found). The project owner
+approved these eight functions on 2026-12-22. Every function is assembly in full, at file scope.
+
+| Function | Name | Asm instructions | Evidence in the retail code |
+|---|---|---:|---|
+| `fn_800048A0` | `__cvt_fp2unsigned` | 18 | separate `addi` for the constant's address; six SN compilers all fold it into the `lfd` |
+| `fn_800048E8` | `__shr2u` | 1 | a lone jump into libgcc; the compilers make a call with a frame |
+| `thunk_FUN_8003e414` | `__div2i` | 1 | the same |
+| `thunk_FUN_8003e394` | `__shl2i` | 1 | the same |
+| `fn_800048F4` | `__mod2i` | 1 | the same |
+| `thunk_FUN_8003e3d4` | `__shr2i` | 1 | the same |
+| `fn_800048FC` | `__div2u` | 1 | the same |
+| `fn_80004900` | `__mod2u` | 1 | the same |
 
 ## Evidence
 

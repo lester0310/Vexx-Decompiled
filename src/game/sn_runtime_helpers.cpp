@@ -1,171 +1,107 @@
-// SN runtime helpers (0x80004830 - 0x800049F8)
+// Runtime functions under CodeWarrior's names (0x800048A0 - 0x80004904)
 //
-// Library code from SN Systems (libsn), not game code. The original has three parts, built in three ways:
-//   0x80004830  C, SN compiler, with small-data addressing (not -G0): heap growth for the C library.
-//   0x800048A0  Assembly: runtime functions that CodeWarrior-built code (the Dolphin SDK) calls by CodeWarrior's names.
-//               The 64-bit ones are single jumps into libgcc.
-//   0x80004904  C, CodeWarrior: __va_arg for CodeWarrior's variable argument lists.
-
-typedef unsigned int u32;
-typedef unsigned char u8;
-typedef long long s64;
-typedef unsigned long long u64;
+// SN Systems library code (libsn), not game code. CodeWarrior-built code (the Dolphin SDK) calls these for float
+// conversion and 64-bit maths. SN's versions convert the number here, or jump into libgcc.
+//
+// ASM EXCEPTION (docs/asm-exceptions.md): the original is one assembly file. A port does not need it: the comment on
+// each function gives the C++ meaning.
 
 extern "C" {
 
-extern volatile int lbl_8031FF80; // __OSCurrHeap
-
-void* fn_800312B8(int heap, u32 size); // OSAllocFromHeap
-char* fn_8003151C(void);               // OSGetArenaHi
-char* fn_80031524(void);               // OSGetArenaLo
-void fn_80031534(void* pNewLo);        // OSSetArenaLo
-
-// CodeWarrior's PowerPC EABI argument list
-struct SVaList
-{
-    char gpr;            // next general register, 0-8
-    char fpr;            // next float register, 0-8
-    char reserved[2];
-    char* pOverflow;     // arguments on the stack
-    char* pSaveArea;     // saved registers: 8 words, then 8 doubles
-};
-
-enum EVaArgType
-{
-    VA_ARG_ON_STACK = 0, // passed by address
-    VA_ARG_WORD = 1,
-    VA_ARG_DOUBLE_WORD = 2,
-    VA_ARG_REAL = 3,
-    VA_ARG_VECTOR = 4
-};
-
-// 0x80004830: take memory from the OS arena, or from the current heap when the arena is too small
-void* fn_80004830(u32 size)
-{
-    void* pMem;
-    char* pLo = fn_80031524();
-    char* pHi = fn_8003151C();
-
-    pLo = (char*)(((u32)pLo + 31) & ~31);
-    pHi = (char*)((u32)pHi & ~31);
-    size = (size + 31) & ~31;
-
-    if ((int)size > pHi - pLo)
-    {
-        pMem = fn_800312B8(lbl_8031FF80, size);
-    }
-    else
-    {
-        fn_80031534(pLo + size);
-        pMem = pLo;
-    }
-    return pMem;
-}
-
-// 0x800048A0: __cvt_fp2unsigned
-u32 fn_800048A0(double value)
-{
-    return (u32)value;
-}
-
-// 0x800048E8: __shr2u
-u64 fn_800048E8(u64 value, int shift)
-{
-    return value >> shift;
-}
-
-// 0x800048EC: __div2i
-s64 thunk_FUN_8003e414(s64 a, s64 b)
-{
-    return a / b;
-}
-
-// 0x800048F0: __shl2i
-s64 thunk_FUN_8003e394(s64 value, int shift)
-{
-    return value << shift;
-}
-
-// 0x800048F4: __mod2i
-s64 fn_800048F4(s64 a, s64 b)
-{
-    return a % b;
-}
-
-// 0x800048F8: __shr2i
-s64 thunk_FUN_8003e3d4(s64 value, int shift)
-{
-    return value >> shift;
-}
-
-// 0x800048FC: __div2u
-u64 fn_800048FC(u64 a, u64 b)
-{
-    return a / b;
-}
-
-// 0x80004900: __mod2u
-u64 fn_80004900(u64 a, u64 b)
-{
-    return a % b;
-}
-
-// 0x80004904: __va_arg, the address of the next argument
-void* fn_80004904(SVaList* pList, u8 type)
-{
-    char* pReg = &pList->gpr;
-    int reg = pList->gpr;
-    int maxReg = 8;
-    int size = 4;
-    int regCount = 1;
-    int skip = 0;
-    int saveOffset = 0;
-    int regSize = 4;
-    char* pArg;
-
-    if (type == VA_ARG_VECTOR)
-    {
-        pArg = (char*)(((u32)pList->pOverflow + 15) & ~15);
-        pList->pOverflow = pArg + 16;
-        return pArg;
-    }
-    if (type == VA_ARG_REAL)
-    {
-        pReg = &pList->fpr;
-        reg = pList->fpr;
-        size = 8;
-        saveOffset = 32;
-        regSize = 8;
-    }
-    if (type == VA_ARG_DOUBLE_WORD)
-    {
-        size = 8;
-        maxReg = 7;
-        if (reg & 1)
-        {
-            skip = 1; // 64-bit values start at an even register
-        }
-        regCount = 2;
-    }
-
-    if (reg < maxReg)
-    {
-        reg += skip;
-        pArg = pList->pSaveArea + saveOffset + reg * regSize;
-        *pReg = reg + regCount;
-    }
-    else
-    {
-        *pReg = 8;
-        pArg = (char*)(((size - 1) + (u32)pList->pOverflow) & ~(size - 1));
-        pList->pOverflow = pArg + size;
-    }
-
-    if (type == VA_ARG_ON_STACK)
-    {
-        pArg = *(char**)pArg;
-    }
-    return pArg;
-}
+extern const double lbl_80257108 = 2147483648.0; // 2^31
 
 }
+
+// 0x800048A0, __cvt_fp2unsigned: return (unsigned int)value;
+// fctiwz converts to a signed number, so 2^31 is subtracted from larger values first and the top bit is set after.
+asm(
+    ".text\n"
+    ".align 2\n"
+    ".globl fn_800048A0\n"
+    ".type fn_800048A0,@function\n"
+    "fn_800048A0:\n"
+    "stwu 1,-16(1)\n"
+    "lis 9,lbl_80257108@ha\n"
+    "addi 9,9,lbl_80257108@l\n"
+    "lfd 0,0(9)\n"
+    "fcmpu 0,1,0\n"
+    "cror 3,2,1\n"
+    "bc 12,3,.Lcvt_large\n"
+    "fctiwz 0,1\n"
+    "stfd 0,8(1)\n"
+    "lwz 3,12(1)\n"
+    "b .Lcvt_done\n"
+    ".Lcvt_large:\n"
+    "fsub 0,1,0\n"
+    "fctiwz 13,0\n"
+    "stfd 13,8(1)\n"
+    "lwz 3,12(1)\n"
+    "xoris 3,3,0x8000\n"
+    ".Lcvt_done:\n"
+    "addi 1,1,16\n"
+    "blr\n"
+    ".size fn_800048A0,.-fn_800048A0\n"
+);
+
+// 0x800048E8, __shr2u: unsigned 64-bit value >> shift (libgcc __lshrdi3)
+asm(
+    ".globl fn_800048E8\n"
+    ".type fn_800048E8,@function\n"
+    "fn_800048E8:\n"
+    "b fn_8003EA00\n"
+    ".size fn_800048E8,.-fn_800048E8\n"
+);
+
+// 0x800048EC, __div2i: signed 64-bit a / b (libgcc __divdi3)
+asm(
+    ".globl thunk_FUN_8003e414\n"
+    ".type thunk_FUN_8003e414,@function\n"
+    "thunk_FUN_8003e414:\n"
+    "b fn_8003E414\n"
+    ".size thunk_FUN_8003e414,.-thunk_FUN_8003e414\n"
+);
+
+// 0x800048F0, __shl2i: 64-bit value << shift (libgcc __ashldi3)
+asm(
+    ".globl thunk_FUN_8003e394\n"
+    ".type thunk_FUN_8003e394,@function\n"
+    "thunk_FUN_8003e394:\n"
+    "b fn_8003E394\n"
+    ".size thunk_FUN_8003e394,.-thunk_FUN_8003e394\n"
+);
+
+// 0x800048F4, __mod2i: signed 64-bit a % b (libgcc __moddi3)
+asm(
+    ".globl fn_800048F4\n"
+    ".type fn_800048F4,@function\n"
+    "fn_800048F4:\n"
+    "b fn_8003EA40\n"
+    ".size fn_800048F4,.-fn_800048F4\n"
+);
+
+// 0x800048F8, __shr2i: signed 64-bit value >> shift (libgcc __ashrdi3)
+asm(
+    ".globl thunk_FUN_8003e3d4\n"
+    ".type thunk_FUN_8003e3d4,@function\n"
+    "thunk_FUN_8003e3d4:\n"
+    "b fn_8003E3D4\n"
+    ".size thunk_FUN_8003e3d4,.-thunk_FUN_8003e3d4\n"
+);
+
+// 0x800048FC, __div2u: unsigned 64-bit a / b (libgcc __udivdi3)
+asm(
+    ".globl fn_800048FC\n"
+    ".type fn_800048FC,@function\n"
+    "fn_800048FC:\n"
+    "b fn_8003EF84\n"
+    ".size fn_800048FC,.-fn_800048FC\n"
+);
+
+// 0x80004900, __mod2u: unsigned 64-bit a % b (libgcc __umoddi3)
+asm(
+    ".globl fn_80004900\n"
+    ".type fn_80004900,@function\n"
+    "fn_80004900:\n"
+    "b fn_8003F49C\n"
+    ".size fn_80004900,.-fn_80004900\n"
+);

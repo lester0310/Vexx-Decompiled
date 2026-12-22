@@ -93,6 +93,9 @@ apply the same bar here.
     - `sdk_mtx` alone uses GC/1.2.5 (`sdk_mtx_toolchain`), by decision on 2026-12-22: its retail
       epilogue has `mtlr r0` between the register loads, which 1.2.5n never emits. Another unit
       needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-22: SN's `libsn` code at 0x80004830-0x800049F8 is three units, built as in the original.
+    `sn_heap_grow` alone adds `-G8` (retail reads `__OSCurrHeap` with `@sda21`). `sn_va_arg` uses CodeWarrior like the SDK units (exact only
+    with it). `sn_runtime_helpers` is assembly (`docs/asm-exceptions.md`). Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone adds `-finline-functions`. Retail emits its small functions, `main` included,
     after the static initializer, which only this flag does. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone has two **stand-in functions** for code that the original linker stripped. Their

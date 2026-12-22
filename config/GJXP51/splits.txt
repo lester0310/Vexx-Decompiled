@@ -12,8 +12,15 @@ Sections:
 game/sn_debugger_stub.cpp:
 	.text       start:0x80003380 end:0x80004830
 
+game/sn_heap_grow.cpp:
+	.text       start:0x80004830 end:0x800048A0
+
 game/sn_runtime_helpers.cpp:
-	.text       start:0x80004830 end:0x800049F8
+	.text       start:0x800048A0 end:0x80004904
+	.rodata     start:0x80257108 end:0x80257110
+
+game/sn_va_arg.cpp:
+	.text       start:0x80004904 end:0x800049F8
 
 game/GC_Engine.cpp:
 	.text       start:0x800049F8 end:0x800063A8

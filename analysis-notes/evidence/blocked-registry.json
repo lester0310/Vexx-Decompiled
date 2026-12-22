@@ -1289,14 +1289,5 @@
     "matched_functions": 14,
     "total_functions": 15,
     "notes": "NonMatching, 14/15. Only the constructor fn_80008508 is open: retail keeps separate zero registers in the loop that constructs the units. See the unit page."
-  },
-  {
-    "unit": "sn_runtime_helpers",
-    "matched": 0,
-    "total": 10,
-    "class": "toolchain-approval",
-    "matched_functions": 0,
-    "total_functions": 10,
-    "notes": "NonMatching. Source recovered. Three pieces: C that needs -G8, eight assembly functions, and __va_arg, which is CodeWarrior code. Each needs approval. See the unit page."
   }
 ]

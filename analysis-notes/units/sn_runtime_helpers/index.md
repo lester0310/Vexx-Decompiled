@@ -1,8 +1,8 @@
 ---
 unit: game/sn_runtime_helpers
-symbol: fn_80004830 (0x80004830-0x800049F8)
-status: open
-score: "0/10 with the project flags; 2 C functions exact with their original compilers"
+symbol: fn_800048A0 (0x800048A0-0x80004904)
+status: matched
+score: 8/8 functions
 updated: 2026-12-22
 levers: []
 ---
@@ -34,3 +34,6 @@ Library code from SN Systems (libsn), not game code. It is three pieces, built i
   - Its only constant is the double 2^31 at 0x80257108 (8 bytes). The strings after it belong to another file.
   - To promote: split into three units, approve `-G8` for the first, CodeWarrior for the third, and eight assembly functions for the second.
   - The earlier guesses (`__fixunsdfsi`, SN library compiler) were wrong: the library compiler is not needed.
+- 2026-12-22: **matched and promoted, all 10 functions.** The project owner approved the split, `-G8`, CodeWarrior and the eight assembly functions.
+  The unit is now three: `sn_heap_grow` (1/1), `sn_runtime_helpers` (8/8, 25 asm instructions) and `sn_va_arg` (1/1). The full link gives the
+  right SHA-1. `lbl_80257108` was split in `symbols.txt`: the double (8 bytes) is this unit's, the two strings after it are not.
