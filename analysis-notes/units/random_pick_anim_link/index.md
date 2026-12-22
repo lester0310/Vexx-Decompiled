@@ -1,10 +1,10 @@
 ---
 unit: game/random_pick_anim_link
 symbol: random_pick_anim_link
-status: in-progress
-score: 13/14
+status: matched
+score: 14/14
 updated: 2026-12-21
-levers: []
+levers: [named-literal-pool-order, rodata-ownership]
 ---
 
 # random_pick_anim_link
@@ -17,10 +17,11 @@ levers: []
 
 - 2026-12-21: split into its own unit. `verify_unit.py` -> `13/14`. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
+- 2026-12-22: **matched**, `14/14`. `fn_8013031C`: the random scale is `const float scale = 1.0f / 32767.0f;` inside an inline `RandomUnit()`. Retail has that constant before the integer-conversion constants in the pool, which showed that it is named before the conversion; a literal in the expression swaps `f12` and `f13`. Owns `.rodata` 0x80270340-0x80270358.
 
 ## Blockers
 
-- `fn_8013031C` (12): register names only. 140+ forms of the random index tried.
+None.
 
 ## Sources
 

@@ -5,7 +5,6 @@ extern "C" {
 extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);
 extern int x_rand__Fv();
-extern const float lbl_80270340;
 
 struct PickVector {
     void* alloc;
@@ -23,6 +22,12 @@ struct RandomPick {
     PickVector items;
 };
 
+// Random number in [0, 1].
+static inline float RandomUnit() {
+    const float scale = 1.0f / 32767.0f;
+    return (float)x_rand__Fv() * scale;
+}
+
 // 0x8013031C (336 bytes): fn_8013031C — select element from vector at self+0xc
 // according to mode at self+0 (0=fixed, 1=random, 2=sequential wrap).
 void* fn_8013031C(void* self) {
@@ -33,7 +38,7 @@ void* fn_8013031C(void* self) {
     } else if (s->mode == 1) {
         PickVector& v = s->items;
         if (v.last > v.first) {
-            s->index = (int)((float)x_rand__Fv() * lbl_80270340 * (float)v.size()) % v.size();
+            s->index = (int)(RandomUnit() * (float)v.size()) % v.size();
             result = v[s->index];
         }
     } else if (s->mode == 2) {
