@@ -2240,7 +2240,7 @@ config.libs = [
         Object(Matching, "game/fn_801bd67c.cpp"),
         Object(Matching, "game/fn_801bd6b0.cpp"),
         Object(NonMatching, "game/bosses_yabu_final_encounter.cpp"),
-        Object(NonMatching, "game/enemies_cshadowminion.cpp"),
+        Object(Matching, "game/enemies_cshadowminion.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/enemies_cshark.cpp"),
         Object(NonMatching, "game/enemies_csliph.cpp"),
         Object(NonMatching, "game/enemies_csnuffle.cpp"),

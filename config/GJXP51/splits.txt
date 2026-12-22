@@ -5894,6 +5894,7 @@ game/bosses_yabu_final_encounter.cpp:
 
 game/enemies_cshadowminion.cpp:
 	.text       start:0x801C0004 end:0x801C07A8
+	.rodata     start:0x80282DD4 end:0x80282E10
 
 game/enemies_cshark.cpp:
 	.text       start:0x801C07A8 end:0x801C0B5C

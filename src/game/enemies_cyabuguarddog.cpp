@@ -109,18 +109,18 @@ void fn_801CDDC4(Creature* self) {
 }
 
 struct Actor;
-int targetIsSet(int*);
-Actor* fn_801D345C(int*);
+int targetIsSet(ActorTarget*);
+Actor* fn_801D345C(ActorTarget*);
 int fn_801C7A98(Creature*, Actor*);
 
 int fn_801CDE5C(Creature* self) {
-    if (targetIsSet(self->target) && fn_801C7A98(self, fn_801D345C(self->target)))
+    if (targetIsSet(&self->target) && fn_801C7A98(self, fn_801D345C(&self->target)))
         self->V147(0);
     return 1;
 }
 
 int fn_801CDED4(Creature* self) {
-    if (targetIsSet(self->target) && fn_801C7A98(self, fn_801D345C(self->target)))
+    if (targetIsSet(&self->target) && fn_801C7A98(self, fn_801D345C(&self->target)))
         self->V148(0);
     return 1;
 }

@@ -1,138 +1,230 @@
-// Vexx (GJXP51) - Span Area 2: enemies_cshadowminion
-// Address: 0x801C0004 - 0x801C07A8 (size 0x7A4)
-// Functions: 33 functions
+// Vexx (GJXP51) - Shadow minion modes and its companion creature
+// Range: 0x801C0004 - 0x801C07A8 (1956 bytes, 34 functions)
+#include "game/creature.hpp"
 
 extern "C" {
-// 0x801C0004 (136 bytes): End__13CShadowMinionFv
-void fn_801C0004() {
-    // CShadowMinion enemy state and behavior routine
+float x_frand__Fff(float low, float high);
+const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
+void* __nw__FUi(unsigned int size);
+void setAnimationMultiplier(ActorBase*, int, float);
+void UseGroundInfo__6CActorFi(ActorBase*, int);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
+void fn_801CF960(Creature*);
+void fn_801D3518(ActorTarget*, Creature*);
 }
-// 0x801C008C (108 bytes): ParseProperty__13CShadowMinionFR15CTextFileParser
-void fn_801C008C() {
-    // CShadowMinion enemy state and behavior routine
+
+// A delay picked at random around a base value.
+struct RandomDelay {
+    float base, spread, duration, elapsed;
+    void Reset() {
+        duration = base + x_frand__Fff(-spread, spread);
+        duration = maxFloat(duration, 0.0f);
+        elapsed = 0.0f;
+    }
+};
+
+// One value per remaining health point.
+template <int N> struct HealthTable {
+    float values[N];
+    float At(int index) const { return values[index]; }
+};
+
+struct ShadowMinion : Creature {
+    ActorTarget prey;               // 1368
+    int word1396[63];
+    RandomDelay attackDelay;        // 1648
+    int word1664[8];
+    int hitCount;                   // 1696
+    int repeats;                    // 1700
+    int word1704;
+    HealthTable<15> speeds;         // 1708
+    HealthTable<28> waits;          // 1768
+    char byte1880[2];
+    unsigned char wounded;                  // 1882
+    unsigned char charging;                 // 1883
+};
+
+extern "C" {
+void fn_801C0004(ShadowMinion* self) {
+    const float chaseTime = 0.2f;
+    if (self->ModeTime() > chaseTime)
+        fn_801D3518(&self->prey, 0);
+    if (self->animationDone)
+        self->V76(4);
 }
-// 0x801C00F8 (68 bytes): HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf
-void fn_801C00F8() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C008C(ShadowMinion* self) {
+    if (self->HealthPoints() < 2.0f)
+        self->wounded = true;
+    self->V116();
 }
-// 0x801C013C (72 bytes): HandleBeingHurt__13CShadowMinionFv
-void fn_801C013C() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C00F8(ShadowMinion* self) {
+    Level* level = self->level;
+    ActorTarget* prey = &self->prey;
+    fn_801D3518(prey, Player__6CLevelCFi(level, 0));
 }
-// 0x801C0184 (4 bytes): BounceAndDamagePlayerOnCollision__13CShadowMinionCFv
-void fn_801C0184() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C013C(ShadowMinion* self) {
+    if (self->animationDone)
+        self->V76(27);
 }
-// 0x801C0188 (4 bytes): ShouldIgnoreObstacleHandling__13CShadowMinionCFv
-void fn_801C0188() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0184(ShadowMinion*) {}
+void fn_801C0188(ShadowMinion*) {}
+
+void fn_801C018C(ShadowMinion* self) {
+    if (self->animationDone) {
+        if (self->repeats > 0) {
+            self->repeats--;
+            self->V76(26);
+        } else {
+            self->repeats = -1;
+            self->V76(4);
+        }
+    }
 }
-// 0x801C018C (132 bytes): EnterRecoverOrNextBestMode__13CShadowMinionFv
-void fn_801C018C() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0210(ShadowMinion* self) { self->attackDelay.Reset(); }
+void fn_801C0284(ShadowMinion*) {}
+
+void fn_801C0288(ShadowMinion* self) {
+    if (self->animationDone)
+        self->V76(4);
 }
-// 0x801C0210 (116 bytes): TargetIsWithinAttackRange__13CShadowMinionCFf
-void fn_801C0210() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C02D0(ShadowMinion*) {}
+
+void fn_801C02D4(ShadowMinion* self) {
+    fn_801CF960(self);
+    const HealthTable<15>& speeds = self->speeds;
+    setAnimationMultiplier(self, 1, speeds.At((int)self->HealthPoints() - 1));
 }
-// 0x801C0284 (4 bytes): DoAttack__13CShadowMinionFv
-void fn_801C0284() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0344(ShadowMinion* self) { setAnimationMultiplier(self, 1, 1.0f); }
+void fn_801C0370(ShadowMinion* self) { fn_801CF960(self); }
+
+void fn_801C0390(ShadowMinion* self) {
+    if (self->animationDone)
+        self->V76(8);
 }
-// 0x801C0288 (72 bytes): DoIdle__13CShadowMinionFv
-void fn_801C0288() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C03D8(ShadowMinion*) {}
+void fn_801C03DC(ShadowMinion*) {}
+
+void fn_801C03E0(ShadowMinion* self) {
+    if (self->animationDone)
+        self->V76(32);
 }
-// 0x801C02D0 (4 bytes): AdvanceIdleMode__13CShadowMinionFf
-void fn_801C02D0() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0428(ShadowMinion*) {}
+void fn_801C042C(ShadowMinion*) {}
+
+void fn_801C0430(ShadowMinion* self) {
+    float time = self->ModeTime();
+    const HealthTable<28>& waits = self->waits;
+    if (time > waits.At((int)self->HealthPoints() - 1))
+        self->V76(12);
 }
-// 0x801C02D4 (112 bytes): EnterApproachMode__13CShadowMinionFv
-void fn_801C02D4() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C04C8(ShadowMinion*) {}
+void fn_801C04CC(ShadowMinion* self) { self->hitCount++; }
+
+void fn_801C04DC(ShadowMinion* self) {
+    if (self->animationDone)
+        self->V76(12);
 }
-// 0x801C0344 (44 bytes): EnterIdleLookMode__13CShadowMinionFv
-void fn_801C0344() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0524(ShadowMinion* self) {
+    setAnimationMultiplier(self, 1, 1.0f);
+    self->speed = 1.0f;
+    UseGroundInfo__6CActorFi(self, 0);
+    self->charging = false;
 }
-// 0x801C0370 (32 bytes): AdvanceIdleLookMode__13CShadowMinionFf
-void fn_801C0370() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0578(ShadowMinion*) {}
+
+// The follower code below was a separate source file. Its constants start with
+// this word, which nothing in the game reads.
+extern const float lbl_80282DF8;
+const float lbl_80282DF8 = 0.0f;
+
+struct ActorPtr { void* words[3]; };
+void __dt_t8safe_ptr1Z6CActor(ActorPtr*, int);
+void fn_8023F044(ActorPtr*, void*);
+Creature* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+extern void* const lbl_802BD360[];
+extern const char lbl_80282BC8[], lbl_80282B84[];
 }
-// 0x801C0390 (72 bytes): ExitIdleLookMode__13CShadowMinionFv
-void fn_801C0390() {
-    // CShadowMinion enemy state and behavior routine
+
+// A minion that follows the player and belongs to another creature.
+struct Follower : ActorBase {
+    void* const* modes;             // 608
+    int word612[145];
+    float reach;                    // 1192
+    int word1196[51];
+    Creature* player;               // 1400
+    Vec3 lastPosition;              // 1404
+    ActorPtr owner;                 // 1416
+    unsigned char flag1428, flag1429, flag1430;
+};
+
+extern "C" {
+void fn_801C3840(Follower*, const char*, const char*, const char*);
+void fn_801C3900(Follower*, int);
+void fn_801C3A0C(Follower*);
+float fn_801CE144(Follower*);
+
+void fn_801C057C(Follower* self, int flags) {
+    self->modes = lbl_802BD360;
+    __dt_t8safe_ptr1Z6CActor(&self->owner, 2);
+    fn_801C3900(self, flags);
 }
-// 0x801C03D8 (4 bytes): EnterSwingLowMode__13CShadowMinionFv
-void fn_801C03D8() {
-    // CShadowMinion enemy state and behavior routine
+
+Follower* fn_801C05CC(const char* name, const char* geometry, const char* animation) {
+    Follower* self = (Follower*)__nw__FUi(sizeof(Follower));
+    fn_801C3840(self, name, geometry, animation);
+    self->modes = lbl_802BD360;
+    self->player = 0;
+    self->lastPosition.Set(0.0f, 0.0f, 0.0f);
+    fn_8023F044(&self->owner, 0);
+    self->flag1428 = false;
+    self->flag1429 = false;
+    self->flag1430 = false;
+    return self;
 }
-// 0x801C03DC (4 bytes): AdvanceSwingLowMode__13CShadowMinionFf
-void fn_801C03DC() {
-    // CShadowMinion enemy state and behavior routine
+
+void fn_801C0660(Follower* self) {
+    fn_801C3A0C(self);
+    self->reach = -1.0f;
+    self->player = Player__6CLevelCFi(self->level, 0);
+    self->lastPosition = Player__6CLevelCFi(self->level, 0)->position;
+    self->settings548 |= 0x140;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
-// 0x801C03E0 (72 bytes): ExitSwingLowMode__13CShadowMinionFv
-void fn_801C03E0() {
-    // CShadowMinion enemy state and behavior routine
+
+int fn_801C06F0(Follower*) { return 0; }
+
+struct Slots {
+    int word0;
+    unsigned capacity, used;
+    bool HasRoom() const { return used <= capacity; }
+};
+
+struct Owner : Creature {
+    int word1368[46];
+    Slots slots;                    // 1552
+};
+
+// 0x801C06F8: turn speed; faster while the owner is at full strength.
+float fn_801C06F8(Follower* self) {
+    const float fastTurn = 7.0f;
+    Owner* owner = (Owner*)__cl__Ct8safe_ptr1Z6CActor(&self->owner);
+    if (owner && owner->slots.HasRoom() && owner->HealthPoints() == 1.0f && self->flag1429)
+        return fastTurn;
+    return fn_801CE144(self);
 }
-// 0x801C0428 (4 bytes): EnterSwingHighMode__13CShadowMinionFv
-void fn_801C0428() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C042C (4 bytes): AdvanceSwingHighMode__13CShadowMinionFf
-void fn_801C042C() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C0430 (152 bytes): ExitSwingHighMode__13CShadowMinionFv
-void fn_801C0430() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C04C8 (4 bytes): EnterThrowMode__13CShadowMinionFv
-void fn_801C04C8() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C04CC (16 bytes): AdvanceThrowMode__13CShadowMinionFf
-void fn_801C04CC() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C04DC (72 bytes): ExitThrowMode__13CShadowMinionFv
-void fn_801C04DC() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C0524 (84 bytes): EnableWeaponPlayerCollision__13CShadowMinionFv
-void fn_801C0524() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C0578 (4 bytes): DisableWeaponPlayerCollision__13CShadowMinionFv
-void fn_801C0578() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C057C (80 bytes): EnterEvadeMode__13CShadowMinionFv
-void fn_801C057C() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C05CC (148 bytes): AdvanceEvadeMode__13CShadowMinionFf
-void fn_801C05CC() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C0660 (144 bytes): ExitEvadeMode__13CShadowMinionFv
-void fn_801C0660() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C06F0 (8 bytes): EnterIdleAttackMode__13CShadowMinionFv
-void fn_801C06F0() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C06F8 (152 bytes): AdvanceIdleAttackMode__13CShadowMinionFf
-void fn_801C06F8() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C0790 (12 bytes): ExitIdleAttackMode__13CShadowMinionFv
-void fn_801C0790() {
-    // CShadowMinion enemy state and behavior routine
-}
-// 0x801C079C (12 bytes): EnterAttackOrNextBestMode__13CShadowMinionFv
-void fn_801C079C() {
-    // CShadowMinion enemy state and behavior routine
-}
+
+const char* fn_801C0790() { return lbl_80282BC8; }
+const char* fn_801C079C() { return lbl_80282B84; }
 }

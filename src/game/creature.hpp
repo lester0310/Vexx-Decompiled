@@ -6,6 +6,7 @@
 
 struct Vec3 {
     float x, y, z;
+    void Set(float a, float b, float c) { x = a; y = b; z = c; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
 };
@@ -34,7 +35,9 @@ struct ActorBase {
     Vec3 position;              // 72
     int word84;
     Level* level;               // 88
-    int word92[58];
+    int word92[4];
+    unsigned char animationDone;        // 108
+    char byte109[215];
     CreatureMode* mode;         // 324
     int word328[43];
     void* word500;
@@ -42,7 +45,9 @@ struct ActorBase {
     Health* health;             // 512
     int word516[6];
     int collisionKinds;         // 540
-    int word544[16];
+    int word544;
+    int settings548;            // 548
+    int word552[14];
 };
 
 // The table pointer follows the actor fields, at offset 608.
@@ -279,6 +284,8 @@ struct CreatureModes : ActorBase {
     virtual void V230();
 };
 
+struct ActorTarget { int words[7]; };
+
 struct Creature : CreatureModes {
     unsigned word612;
     unsigned stateHigh : 15;    // 616
@@ -286,10 +293,12 @@ struct Creature : CreatureModes {
     unsigned stateLow : 11;
     unsigned surrendered : 1;
     unsigned stateRest : 4;
-    int word620[78];
+    int word620[70];
+    float speed;                // 900
+    int word904[7];
     int lastAnimation;          // 932
     int word936[101];
-    int target[4];              // 1340
+    ActorTarget target;         // 1340
 
     int ModeId() const { return mode ? mode->id : 0; }
     float ModeTime() const { return mode ? mode->time : 0.0f; }
