@@ -6,7 +6,7 @@
     "class": "multi-function-recovery",
     "matched_functions": 1,
     "total_functions": 2,
-    "notes": "NonMatching. `fn_8003153C` is still open. About 3,900 generated forms were tried. With a 64-bit `mail` the missing `clrlwi r5,r0,16` appears (111/111 instructions, 4 differ), but retail also loads the constant 0x8AC later and keeps DSP_CONTROL in r0, not r3. That suggests that `mail` was in use until after scheduling. Empty checks, inline helpers and blocks did not reproduce it."
+    "notes": "NonMatching. `fn_8003153C` differs in one register. A 64-bit OR of the mail halves gives the missing `clrlwi` and the schedule, but `high` is in r3 and retail has r5. The exact forms known compute a wrong mail (fakematch), so they are not used. See the unit page."
   },
   {
     "unit": "platform_game_main_loop_suite",
