@@ -12,7 +12,6 @@ extern void safe_safe_ptr_actor_dtor(void*, int);
 typedef float PairedFloat __attribute__((mode(PS)));
 
 extern "C" {
-    extern void __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(void*, const void*);
     extern void spawn_vars_init(void*) __asm__("fn_80226AA8");
     extern void Clear__14CSpawnParticleFf(void*, float);
 }
@@ -25,9 +24,7 @@ struct SpawnActorPtr {
     ~SpawnActorPtr() {
         safe_safe_ptr_actor_dtor(this, 2);
     }
-    void operator=(const SpawnActorPtr& other) {
-        __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(this, &other);
-    }
+    SpawnActorPtr& operator=(const SpawnActorPtr& other) __asm__("__as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor");
     void Clear() {
         link__t8safe_ptr1Z6CActorP6CActor(this, 0);
     }
@@ -40,15 +37,13 @@ struct SpawnVars {
     int field14;
     int field18;
     int field1C;
-    SpawnVars() {
-        spawn_vars_init(this);
-    }
+    SpawnVars() {}
     void Clear() {
         field0 = 0;
         field4 = 0;
         actor.Clear();
-        field1C = 0;
         field18 = 0;
+        field1C = 0;
     }
 };
 
@@ -133,6 +128,7 @@ struct SpawnParams {
     SpawnVars vars;
     int field8C;
     SpawnParams() {
+        spawn_vars_init(&vars);
         Clear__14CSpawnParticleFf(this, 0.0f);
     }
     float Time() const {
@@ -168,16 +164,11 @@ struct SpawnNode {
 
 struct SpawnIter {
     SpawnNode* node;
-    SpawnIter() {} SpawnIter(const SpawnIter& o) : node(o.node) {} int operator==(const SpawnIter& o) const {
-        return node == o.node;
-    } int operator!=(const SpawnIter& o) const {
-        return !(*this == o);
-    } SpawnIter& operator++() {
-        node = node->next;
-        return *this;
-    } SpawnItem& operator*() const {
-        return node->item;
-    }
+    SpawnIter() {}
+    int operator==(const SpawnIter& o) const { return node == o.node; }
+    int operator!=(const SpawnIter& o) const { return (node != o.node) ? 1 : 0; }
+    SpawnIter& operator++() { node = node->next; return *this; }
+    SpawnItem& operator*() const { return node->item; }
 };
 
 struct SpawnEffect {
@@ -209,9 +200,9 @@ SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18
     int index = 0;
     int isFirst = 1;
     SpawnedParticle* result = 0;
-    for (SpawnIter it = spawn_items_begin(self->items); it.node != spawn_items_end(self->items).node; it.node = it.node->next) {
+    SpawnIter it; for (it = spawn_items_begin(self->items); it != spawn_items_end(self->items); ++it) {
+        SpawnItem& item = *it;
         SpawnParams spawn;
-        SpawnItem& item = it.node->item;
         if (isFirst) {
             spawn.parent = parent;
             spawn.count = count;

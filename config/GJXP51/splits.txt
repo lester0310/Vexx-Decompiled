@@ -472,6 +472,7 @@ game/floating_physics.cpp:
 
 game/effect.cpp:
 	.text       start:0x8012A6E8 end:0x8012AEDC
+	.rodata     start:0x8026F714 end:0x8026F718
 
 game/particle_emitter_base.cpp:
 	.text       start:0x8012AEDC end:0x8012B0B4
