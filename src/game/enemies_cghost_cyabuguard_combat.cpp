@@ -2,6 +2,88 @@
 // Address: 0x801E1B98 - 0x801E4414 (size 0x287C)
 // Functions: 96 functions
 
+
+extern "C" {
+extern char lbl_802864A8[];
+extern char lbl_80286494[];
+extern char lbl_80286508[];
+extern char lbl_80286500[];
+extern char lbl_80286550[];
+extern char lbl_8028653C[];
+extern char lbl_802866C8[];
+extern char lbl_802866AC[];
+extern char lbl_802CD588[];
+extern char lbl_802CCEC8[];
+extern char lbl_802CC808[];
+extern char lbl_802CDC48[];
+extern char lbl_80286528[];
+extern char lbl_80286590[];
+extern void* lbl_802A7E1C;
+extern void* lbl_802A7E18;
+extern const float lbl_80286604;
+extern const float lbl_80286608;
+extern const float lbl_8028660C;
+extern const float lbl_8028662C;
+extern const float lbl_802867E4;
+extern int lbl_8031ECC8;
+
+void fn_801C3900(void*);
+void* __nw__FUi(unsigned int);
+void* fn_801C3840(void*, void*, void*, void*);
+void* Player__6CLevelCFi(int, int);
+void fn_801CF914(void*, void*);
+void fn_801C3A0C(void*);
+void fn_800D6AB4(void*, float);
+void fn_801C7148(void*, float);
+void fn_801C4A18(void*, float);
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
+int fn_801CDF4C(void*, void*);
+void fn_801CF960(void*);
+void fn_801C9754(void*);
+void fn_801CEF1C(void*);
+void fn_801E30A4(char*);
+void fn_801E30E4(char*);
+void fn_801E312C(void*);
+void fn_801E3C94(void*);
+void fn_801E3D08(void*);
+void fn_801E3DD4(void*);
+void fn_801E3DD8(void*);
+void fn_801E3DDC(void*);
+void fn_801E3EB0(void*);
+void fn_801E25F4(char*, unsigned short);
+}
+
+static inline void VCall0(char* self, int entry) {
+    char* t = *(char**)(self + 608);
+    void (*fn)(char*) = *(void (**)(char*))(t + entry + 4);
+    fn(self + *(short*)(t + entry));
+}
+static inline void VCall1(char* self, int entry, int arg) {
+    char* t = *(char**)(self + 608);
+    void (*fn)(char*, int) = *(void (**)(char*, int))(t + entry + 4);
+    fn(self + *(short*)(t + entry), arg);
+}
+static inline void VCallF(char* self, int entry, float arg) {
+    char* t = *(char**)(self + 608);
+    void (*fn)(char*, float) = *(void (**)(char*, float))(t + entry + 4);
+    fn(self + *(short*)(t + entry), arg);
+}
+static inline void VCall3(char* self, int entry, int a, int b, void* c) {
+    char* t = *(char**)(self + 608);
+    void (*fn)(char*, int, int, void*) = *(void (**)(char*, int, int, void*))(t + entry + 4);
+    fn(self + *(short*)(t + entry), a, b, c);
+}
+static inline void VCall4(char* self, int entry, int a, int b, void* c, void* d) {
+    char* t = *(char**)(self + 608);
+    void (*fn)(char*, int, int, void*, void*) = *(void (**)(char*, int, int, void*, void*))(t + entry + 4);
+    fn(self + *(short*)(t + entry), a, b, c, d);
+}
+static inline int VCall1R(char* self, int entry, int arg) {
+    char* t = *(char**)(self + 608);
+    int (*fn)(char*, int) = *(int (**)(char*, int))(t + entry + 4);
+    return fn(self + *(short*)(t + entry), arg);
+}
+
 class CGhost {
 public:
     void EnterFadeAwayMode();
@@ -54,57 +136,64 @@ void fn_801E250C() {
 
 extern "C" {
 // 0x801E25F4 (40 bytes): fn_801E25F4
-void fn_801E25F4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E25F4(char* self, unsigned short arg) {
+    if (arg == 0xFFFF && self != 0) {
+        lbl_8031ECC8 = 0;
+    }
 }
 }
 
 extern "C" {
 // 0x801E261C (12 bytes): fn_801E261C
-void fn_801E261C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E261C() {
+    return lbl_802864A8;
 }
 }
 
 extern "C" {
 // 0x801E2628 (12 bytes): fn_801E2628
-void fn_801E2628() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E2628() {
+    return lbl_80286494;
 }
 }
 
 extern "C" {
 // 0x801E2634 (52 bytes): fn_801E2634
-void fn_801E2634() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2634(char* self) {
+    VCall0(self, 1696);
 }
 }
 
 extern "C" {
 // 0x801E2668 (52 bytes): fn_801E2668
-void fn_801E2668() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2668(char* self) {
+    VCall0(self, 1704);
 }
 }
 
 extern "C" {
 // 0x801E269C (52 bytes): fn_801E269C
-void fn_801E269C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E269C(char* self) {
+    VCall0(self, 1712);
 }
 }
 
 extern "C" {
 // 0x801E26D0 (72 bytes): fn_801E26D0
-void fn_801E26D0() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E26D0(char* self) {
+    fn_801C3A0C(self);
+    self[944] = 1;
+    self[947] = 1;
+    fn_800D6AB4(self, lbl_80286604);
 }
 }
 
 extern "C" {
 // 0x801E2718 (96 bytes): fn_801E2718
-void fn_801E2718() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2718(char* self, float dt) {
+    fn_801C7148(self, dt);
+    VCallF(self, 976, dt);
+    fn_801C4A18(self, dt);
 }
 }
 
@@ -159,22 +248,27 @@ void fn_801E29B4() {
 
 extern "C" {
 // 0x801E29B8 (28 bytes): fn_801E29B8
-void fn_801E29B8() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E29B8(char* self) {
+    *(int*)(self + 548) &= 0xFFFFFFF7;
+    *(int*)(self + 544) |= 10;
 }
 }
 
 extern "C" {
 // 0x801E29D4 (32 bytes): fn_801E29D4
-void fn_801E29D4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E29D4(char* self) {
+    int v = *(int*)(self + 544);
+    v &= 0xFFFFFFF7;
+    *(int*)(self + 548) |= 8;
+    v &= 0xFFFFFFFD;
+    *(int*)(self + 544) = v;
 }
 }
 
 extern "C" {
 // 0x801E29F4 (68 bytes): fn_801E29F4
-void fn_801E29F4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E29F4(char* self) {
+    VCall3(self, 104, 6, (int)self, lbl_802A7E1C);
 }
 }
 
@@ -208,50 +302,65 @@ void fn_801E2B7C() {
 
 extern "C" {
 // 0x801E2C10 (120 bytes): fn_801E2C10
-void fn_801E2C10() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2C10(char* self) {
+    VCall4(self, 104, 6, (int)self, lbl_802A7E18, 0);
+    VCallF(self, 936, lbl_8028662C);
+    fn_801CF960(self);
 }
 }
 
 extern "C" {
 // 0x801E2C88 (68 bytes): fn_801E2C88
-void fn_801E2C88() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2C88(char* self) {
+    if (self[108]) {
+        VCall0(self, 440);
+    }
 }
 }
 
 extern "C" {
 // 0x801E2CCC (12 bytes): fn_801E2CCC
-void fn_801E2CCC() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E2CCC() {
+    return lbl_80286508;
 }
 }
 
 extern "C" {
 // 0x801E2CD8 (12 bytes): fn_801E2CD8
-void fn_801E2CD8() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E2CD8() {
+    return lbl_80286500;
 }
 }
 
 extern "C" {
 // 0x801E2CE4 (48 bytes): fn_801E2CE4
-void fn_801E2CE4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2CE4(char* self) {
+    *(void**)(self + 608) = lbl_802CD588;
+    fn_801C3900(self);
 }
 }
 
 extern "C" {
 // 0x801E2D14 (100 bytes): fn_801E2D14
-void fn_801E2D14() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" char* fn_801E2D14(char* a, char* b, char* c) {
+    char* mem = (char*)__nw__FUi(1408);
+    fn_801C3840(mem, a, b, c);
+    *(int*)(mem + 1400) = 0;
+    *(void**)(mem + 608) = lbl_802CCEC8;
+    return mem;
 }
 }
 
 extern "C" {
 // 0x801E2D78 (104 bytes): fn_801E2D78
-void fn_801E2D78() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" int fn_801E2D78(char* self, char* parser) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286528) != 0) {
+        result = 1;
+    } else if (fn_801CDF4C(self, parser) != 0) {
+        result = 1;
+    }
+    return result;
 }
 }
 
@@ -264,92 +373,113 @@ void fn_801E2DE0() {
 
 extern "C" {
 // 0x801E2E54 (56 bytes): fn_801E2E54
-void fn_801E2E54() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2E54(char* self) {
+    VCall1(self, 608, 5);
 }
 }
 
 extern "C" {
 // 0x801E2E8C (104 bytes): fn_801E2E8C
-void fn_801E2E8C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2E8C(char* self) {
+    if (!self[108]) {
+        void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
+        if (*(int*)((char*)player + 64) & 4) {
+            return;
+        }
+    }
+    VCall1(self, 608, 19);
 }
 }
 
 extern "C" {
 // 0x801E2EF4 (12 bytes): fn_801E2EF4
-void fn_801E2EF4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E2EF4() {
+    return lbl_80286550;
 }
 }
 
 extern "C" {
 // 0x801E2F00 (12 bytes): fn_801E2F00
-void fn_801E2F00() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E2F00() {
+    return lbl_8028653C;
 }
 }
 
 extern "C" {
 // 0x801E2F0C (32 bytes): fn_801E2F0C
-void fn_801E2F0C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2F0C(char* self) {
+    fn_801E30A4(self);
 }
 }
 
 extern "C" {
 // 0x801E2F2C (32 bytes): fn_801E2F2C
-void fn_801E2F2C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2F2C(char* self) {
+    fn_801E30E4(self);
 }
 }
 
 extern "C" {
 // 0x801E2F4C (32 bytes): fn_801E2F4C
-void fn_801E2F4C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2F4C(char* self) {
+    fn_801E312C(self);
 }
 }
 
 extern "C" {
 // 0x801E2F6C (48 bytes): fn_801E2F6C
-void fn_801E2F6C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E2F6C(char* self) {
+    *(void**)(self + 608) = lbl_802CD588;
+    fn_801C3900(self);
 }
 }
 
 extern "C" {
 // 0x801E2F9C (104 bytes): fn_801E2F9C
-void fn_801E2F9C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" char* fn_801E2F9C(char* a, char* b, char* c) {
+    char* mem = (char*)__nw__FUi(1416);
+    fn_801C3840(mem, a, b, c);
+    *(int*)(mem + 1408) = 0;
+    *(void**)(mem + 608) = lbl_802CC808;
+    *(int*)(mem + 1400) = 0;
+    return mem;
 }
 }
 
 extern "C" {
 // 0x801E3004 (104 bytes): fn_801E3004
-void fn_801E3004() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" int fn_801E3004(char* self, char* parser) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286590) != 0) {
+        result = 1;
+    } else if (fn_801CDF4C(self, parser) != 0) {
+        result = 1;
+    }
+    return result;
 }
 }
 
 extern "C" {
 // 0x801E306C (56 bytes): fn_801E306C
-void fn_801E306C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E306C(char* self) {
+    VCall1(self, 608, 20);
 }
 }
 
 extern "C" {
 // 0x801E30A4 (64 bytes): fn_801E30A4
-void fn_801E30A4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E30A4(char* self) {
+    void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
+    fn_801CF914(self, player);
 }
 }
 
 extern "C" {
 // 0x801E30E4 (72 bytes): fn_801E30E4
-void fn_801E30E4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E30E4(char* self) {
+    if (self[108]) {
+        VCall1(self, 608, 5);
+    }
 }
 }
 
@@ -369,8 +499,8 @@ void fn_801E3130() {
 
 extern "C" {
 // 0x801E31EC (44 bytes): fn_801E31EC
-void fn_801E31EC() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E31EC(char* self) {
+    fn_801E25F4((char*)1, 0xFFFF);
 }
 }
 
@@ -411,64 +541,65 @@ void fn_801E3794() {
 
 extern "C" {
 // 0x801E37BC (12 bytes): fn_801E37BC
-void fn_801E37BC() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E37BC() {
+    return lbl_802866C8;
 }
 }
 
 extern "C" {
 // 0x801E37C8 (12 bytes): fn_801E37C8
-void fn_801E37C8() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" const char* fn_801E37C8() {
+    return lbl_802866AC;
 }
 }
 
 extern "C" {
 // 0x801E37D4 (32 bytes): fn_801E37D4
-void fn_801E37D4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E37D4(char* self) {
+    fn_801E3C94(self);
 }
 }
 
 extern "C" {
 // 0x801E37F4 (32 bytes): fn_801E37F4
-void fn_801E37F4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E37F4(char* self) {
+    fn_801E3D08(self);
 }
 }
 
 extern "C" {
 // 0x801E3814 (32 bytes): fn_801E3814
-void fn_801E3814() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3814(char* self) {
+    fn_801E3DD4(self);
 }
 }
 
 extern "C" {
 // 0x801E3834 (32 bytes): fn_801E3834
-void fn_801E3834() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3834(char* self) {
+    fn_801E3DD8(self);
 }
 }
 
 extern "C" {
 // 0x801E3854 (32 bytes): fn_801E3854
-void fn_801E3854() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3854(char* self) {
+    fn_801E3DDC(self);
 }
 }
 
 extern "C" {
 // 0x801E3874 (32 bytes): fn_801E3874
-void fn_801E3874() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3874(char* self) {
+    fn_801E3EB0(self);
 }
 }
 
 extern "C" {
 // 0x801E3894 (48 bytes): fn_801E3894
-void fn_801E3894() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3894(char* self) {
+    *(void**)(self + 608) = lbl_802CDC48;
+    fn_801C3900(self);
 }
 }
 
@@ -509,15 +640,32 @@ void fn_801E3A18() {
 
 extern "C" {
 // 0x801E3A5C (44 bytes): fn_801E3A5C
-void fn_801E3A5C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" int fn_801E3A5C(char* self, int mode) {
+    int result = 0;
+    if (mode == 6) {
+        goto set_one;
+    }
+    if (mode == 16 && self[941] != 0) {
+        goto set_one;
+    }
+    return result;
+set_one:
+    result = 1;
+    return result;
 }
 }
 
 extern "C" {
 // 0x801E3A88 (60 bytes): fn_801E3A88
-void fn_801E3A88() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3A88(char* self) {
+    int* pMode = *(int**)(self + 324);
+    int mode = 0;
+    if (pMode != 0) {
+        mode = *pMode;
+    }
+    if (mode != 6) {
+        fn_801C9754(self);
+    }
 }
 }
 
@@ -537,15 +685,15 @@ void fn_801E3B30() {
 
 extern "C" {
 // 0x801E3BA4 (8 bytes): fn_801E3BA4
-void fn_801E3BA4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" int fn_801E3BA4() {
+    return 0;
 }
 }
 
 extern "C" {
 // 0x801E3BAC (8 bytes): fn_801E3BAC
-void fn_801E3BAC() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" int fn_801E3BAC() {
+    return 0;
 }
 }
 
@@ -558,8 +706,8 @@ void fn_801E3BB4() {
 
 extern "C" {
 // 0x801E3C5C (56 bytes): fn_801E3C5C
-void fn_801E3C5C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3C5C(char* self) {
+    VCall1(self, 608, 1);
 }
 }
 
@@ -621,8 +769,9 @@ void fn_801E3F34() {
 
 extern "C" {
 // 0x801E3FD8 (56 bytes): fn_801E3FD8
-void fn_801E3FD8() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+extern "C" void fn_801E3FD8(char* self) {
+    fn_801CEF1C(self);
+    *(float*)(self + 900) = lbl_802867E4;
 }
 }
 

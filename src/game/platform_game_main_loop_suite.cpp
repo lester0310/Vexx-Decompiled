@@ -111,14 +111,31 @@ public:
 };
 
 extern "C" {
+// Register accessors in the platform support unit.
+unsigned fn_8001A260();
+void fn_8001A268(unsigned);
+unsigned fn_8001A270();
+void fn_8001A278(unsigned);
+unsigned fn_8001A280();
+void fn_8001A288(unsigned);
+void fn_8001A298();
+unsigned Clear__17CRealTimeProfilerFv();
+void PPCMthid2(unsigned);
+void fn_80031914();
+static volatile unsigned* const discInterface = (volatile unsigned*)0xcc006000;
+
 // 0x80030B14 (56 bytes): fn_80030B14
 void fn_80030B14() {
+    PPCMthid2(Clear__17CRealTimeProfilerFv() | 0xa0000000u);
+    fn_80031914();
+    // The target also synchronizes and clears GQR0.
 }
 }
 
 extern "C" {
 // 0x80030B4C (20 bytes): fn_80030B4C
-void fn_80030B4C() {
+unsigned fn_80030B4C() {
+    return discInterface[9] & 0xff;
 }
 }
 
@@ -297,7 +314,9 @@ void fn_80030F8C(unsigned char, SchedulerContext* interrupted) {
 
 extern "C" {
 // 0x800311BC (80 bytes): fn_800311BC
-void fn_800311BC(unsigned char, SchedulerContext*) {
+void fn_800311BC(unsigned char exception, SchedulerContext* context) {
+    // The exception entry still needs to save GPRs and GQRs before dispatch.
+    fn_80030F8C(exception, context);
 }
 }
 
@@ -473,20 +492,92 @@ void fn_80031534(int v) { lbl_8031FF88 = v; }
 }
 
 extern "C" {
+static volatile unsigned short* const dspInterface = (volatile unsigned short*)0xcc005000;
+static volatile unsigned* const dspDma = (volatile unsigned*)0xcc005020;
+extern unsigned char lbl_802A26F0[128];
+void* fn_8003C258(void*, const void*, unsigned);
+void fn_80031814(void*, unsigned);
+unsigned fn_80035524();
+
+inline void waitDspMailbox() {
+    unsigned message;
+    do {
+        unsigned high = dspInterface[2];
+        message = (high << 16) | dspInterface[3];
+    } while (message & 0x80000000u);
+}
+
+inline void resetDsp() {
+    dspInterface[5] |= 1;
+    while (dspInterface[5] & 1)
+        continue;
+}
+
+inline void sendDspBootBlock() {
+    dspDma[0] = 0x01000000;
+    dspDma[1] = 0;
+    dspDma[2] = 32;
+    unsigned short status;
+    do {
+        status = dspInterface[5];
+    } while (!(status & 0x20));
+    dspInterface[5] = status;
+}
+
 // 0x8003153C (444 bytes): fn_8003153C
 void fn_8003153C() {
+    void* work = (void*)0x81000000;
+    fn_8003C258((void*)(fn_8003151C() - 128), work, 128);
+    fn_8003C258(work, lbl_802A26F0, 128);
+    fn_80031814(work, 128);
+    dspInterface[9] = 0x43;
+    dspInterface[5] = 0x8ac;
+    resetDsp();
+    dspInterface[0] = 0;
+    waitDspMailbox();
+    sendDspBootBlock();
+    unsigned start = fn_80035524();
+    while ((int)(fn_80035524() - start) < 2194)
+        continue;
+    sendDspBootBlock();
+    dspInterface[5] &= ~0x800;
+    while (dspInterface[5] & 0x400)
+        continue;
+    dspInterface[5] &= ~4;
+    while (!(dspInterface[2] & 0x8000))
+        continue;
+    unsigned short status = dspInterface[5];
+    (void)dspInterface[3];
+    dspInterface[5] = status | 4;
+    dspInterface[5] = 0x8ac;
+    resetDsp();
+    fn_8003C258(work, (void*)(fn_8003151C() - 128), 128);
 }
 }
 
 extern "C" {
 // 0x800316F8 (216 bytes): fn_800316F8
 void fn_800316F8() {
+    dspInterface[5] = 0x804;
+    dspInterface[27] &= ~0x8000;
+    while (dspInterface[5] & 0x400)
+        continue;
+    while (dspInterface[5] & 0x200)
+        continue;
+    dspInterface[5] = 0x8ac;
+    dspInterface[0] = 0;
+    waitDspMailbox();
+    unsigned start = fn_80035524();
+    while ((int)(fn_80035524() - start) < 44)
+        continue;
+    resetDsp();
 }
 }
 
 extern "C" {
 // 0x800317D0 (20 bytes): fn_800317D0
 void fn_800317D0() {
+    fn_8001A278(fn_8001A270() | 0x4000);
 }
 }
 
@@ -497,8 +588,14 @@ void fn_800317E4(void*, unsigned) {
 }
 
 extern "C" {
+void fn_8003187C(void*, unsigned);
+
 // 0x80031814 (52 bytes): fn_80031814
-void fn_80031814() {
+void fn_80031814(void* address, unsigned length) {
+    if (length) {
+        fn_8003187C(address, length);
+        fn_8001A298();
+    }
 }
 }
 
@@ -510,13 +607,26 @@ void fn_80031848() {
 
 extern "C" {
 // 0x8003187C (48 bytes): fn_8003187C
-void fn_8003187C() {
+void fn_8003187C(void*, unsigned) {
 }
 }
 
 extern "C" {
 // 0x800318AC (48 bytes): fn_800318AC
-void fn_800318AC() {
+void fn_800318AC(void* address, unsigned length) {
+    if (!length)
+        return;
+    // The retail cache-zero loop includes an extra line for an unaligned start.
+    unsigned start = (unsigned)address;
+    if (start & 31)
+        length += 32;
+    unsigned lines = (length + 31) / 32;
+    unsigned* line = (unsigned*)(start & ~31u);
+    while (lines--) {
+        for (int i = 0; i < 8; ++i)
+            line[i] = 0;
+        line += 8;
+    }
 }
 }
 
@@ -529,12 +639,14 @@ void fn_800318DC(void*, unsigned) {
 extern "C" {
 // 0x80031914 (16 bytes): fn_80031914
 void fn_80031914() {
+    fn_8001A278(fn_8001A270() | 0x800);
 }
 }
 
 extern "C" {
 // 0x80031924 (20 bytes): fn_80031924
 void fn_80031924() {
+    fn_8001A278(fn_8001A270() | 0x8000);
 }
 }
 
@@ -547,72 +659,152 @@ void fn_80031938() {
 extern "C" {
 // 0x80031A04 (56 bytes): fn_80031A04
 void fn_80031A04() {
+    int enabled = fn_80032A14();
+    fn_80031938();
+    fn_80032A3C(enabled);
 }
 }
 
 extern "C" {
 // 0x80031A3C (40 bytes): fn_80031A3C
 void fn_80031A3C() {
+    fn_800317E4((void*)0xe0000000, 512 * 32);
+    PPCMthid2(Clear__17CRealTimeProfilerFv() & ~0x10000000u);
 }
 }
 
 extern "C" {
 // 0x80031A64 (36 bytes): fn_80031A64
-void fn_80031A64() {
+void fn_80031A64(void*, const void*, unsigned) {
 }
 }
 
 extern "C" {
 // 0x80031A88 (172 bytes): fn_80031A88
-void fn_80031A88() {
+unsigned fn_80031A88(void* destination, const void* source, unsigned length) {
+    unsigned blocks = (length + 31) / 32;
+    unsigned transactions = (blocks + 127) / 128;
+    unsigned char* output = (unsigned char*)destination;
+    const unsigned char* input = (const unsigned char*)source;
+    while (blocks) {
+        if (blocks < 128) {
+            fn_80031A64(output, input, blocks);
+            break;
+        }
+        // Zero encodes a full 128-line DMA transaction.
+        fn_80031A64(output, input, 0);
+        blocks -= 128;
+        output += 4096;
+        input += 4096;
+    }
+    return transactions;
 }
 }
 
 extern "C" {
 // 0x80031B34 (24 bytes): fn_80031B34
-void fn_80031B34() {
+void fn_80031B34(int threshold) {
+    while ((int)((Clear__17CRealTimeProfilerFv() >> 24) & 15) > threshold)
+        continue;
 }
 }
 
 extern "C" {
+extern char lbl_802A2770[];
+void fn_800209C8(const char*, ...);
+void fn_800325F4(const char*, ...);
+void fn_80032280(SchedulerContext*);
+void fn_8001A2A0();
+typedef void (*SystemErrorHandler)(unsigned short, SchedulerContext*, ...);
+extern SystemErrorHandler lbl_80302A10[20];
+
+SystemErrorHandler fn_800327A0(unsigned, SystemErrorHandler);
+
 // 0x80031B4C (152 bytes): fn_80031B4C
 void fn_80031B4C() {
+    fn_8001A288(fn_8001A280() & 0x7fffffffu);
+    fn_8001A288(fn_8001A280() | 0x200000);
+    while (fn_8001A280() & 1)
+        continue;
+    fn_8001A288(fn_8001A280() & ~0x200000u);
+    while (fn_8001A280() & 1)
+        fn_800209C8(lbl_802A2770);
 }
 }
 
 extern "C" {
 // 0x80031BE4 (352 bytes): fn_80031BE4
-void fn_80031BE4() {
+void fn_80031BE4(unsigned short, SchedulerContext* context, ...) {
+    unsigned hid2 = Clear__17CRealTimeProfilerFv();
+    fn_800325F4(lbl_802A2770 + 44);
+    fn_800325F4(lbl_802A2770 + 68, hid2, context->srr1);
+    if (!(hid2 & 0x00f00000) || !(context->srr1 & 0x00200000)) {
+        fn_800325F4(lbl_802A2770 + 96);
+        fn_80032280(context);
+        fn_8001A2A0();
+    }
+    fn_800325F4(lbl_802A2770 + 144);
+    fn_800325F4(lbl_802A2770 + 204);
+    if (hid2 & 0x800000)
+        fn_800325F4(lbl_802A2770 + 260);
+    if (hid2 & 0x400000)
+        fn_800325F4(lbl_802A2770 + 324);
+    if (hid2 & 0x200000)
+        fn_800325F4(lbl_802A2770 + 368);
+    if (hid2 & 0x100000)
+        fn_800325F4(lbl_802A2770 + 400);
+    PPCMthid2(hid2);
 }
 }
 
 extern "C" {
 // 0x80031D44 (244 bytes): fn_80031D44
 void fn_80031D44() {
+    if (!(fn_8001A270() & 0x8000)) {
+        fn_80031924();
+        fn_800209C8(lbl_802A2770 + 428);
+    }
+    if (!(fn_8001A270() & 0x4000)) {
+        fn_800317D0();
+        fn_800209C8(lbl_802A2770 + 456);
+    }
+    if (!(fn_8001A280() & 0x80000000u)) {
+        unsigned saved = fn_8001A260();
+        fn_8001A268(0x30);
+        fn_8001A288(fn_8001A280() & 0x7fffffffu);
+        fn_80031B4C();
+        fn_8001A268(saved);
+        fn_8001A288((fn_8001A280() | 0x80000000u) & ~0x200000u);
+        fn_800209C8(lbl_802A2770 + 484);
+    }
+    fn_800327A0(1, fn_80031BE4);
+    fn_800209C8(lbl_802A2770 + 508);
 }
 }
 
 extern "C" {
 // 0x80031E38 (292 bytes): fn_80031E38
-void fn_80031E38() {
+void fn_80031E38(SchedulerContext*, SchedulerContext*) {
 }
 }
 
 extern "C" {
 // 0x80031F5C (296 bytes): fn_80031F5C
-void fn_80031F5C() {
+void fn_80031F5C(SchedulerContext*, SchedulerContext*, SchedulerContext*) {
 }
 }
 
 extern "C" {
 // 0x80032084 (8 bytes): fn_80032084
-void fn_80032084() {
+void fn_80032084(SchedulerContext* context) {
+    fn_80031E38(context, context);
 }
 }
 
 extern "C" {
 // 0x8003208C (8 bytes): fn_8003208C
-void fn_8003208C() {
+void fn_8003208C(SchedulerContext* context, SchedulerContext* current) {
+    fn_80031F5C(context, current, context);
 }
 }
 
@@ -644,7 +836,11 @@ void fn_80032094(SchedulerContext* context) {
         context->srr1 |= 0x2000;
     else
         context->srr1 &= ~0x2000u;
-    // The matching MSR update and instruction synchronization are still missing.
+    unsigned msr = fn_8001A260() | 2;
+    if (memory->floatingPointOwner != context)
+        msr &= ~0x2000u;
+    fn_8001A268(msr);
+    // The retail non-owner path also synchronizes the instruction stream.
 }
 }
 
@@ -665,7 +861,13 @@ int fn_800320FC(SchedulerContext*) {
 
 extern "C" {
 // 0x8003217C (216 bytes): fn_8003217C
-void fn_8003217C(SchedulerContext*) {
+void fn_8003217C(SchedulerContext* context) {
+    // An interrupt inside OSDisableInterrupts restarts the exchange.
+    unsigned start = (unsigned)fn_80032A14;
+    if (context->srr0 >= start && context->srr0 <= start + 16)
+        context->srr0 = start;
+    context->state &= ~2;
+    // Register restoration and the return-from-interrupt instruction are pending.
 }
 }
 
@@ -688,20 +890,81 @@ void fn_8003225C(SchedulerContext* context) {
 }
 
 extern "C" {
+extern char lbl_802A29A0[];
+unsigned fn_800048A0(double);
+struct StackFrame {
+    StackFrame* previous;
+    unsigned returnAddress;
+};
+
+inline void dumpStackFrames(StackFrame* frame, const char* format) {
+    for (unsigned i = 0; frame && frame != (StackFrame*)-1 && i < 16; ++i) {
+        fn_800325F4(format, frame, frame->previous, frame->returnAddress);
+        frame = frame->previous;
+    }
+}
+
 // 0x80032280 (680 bytes): fn_80032280
-void fn_80032280() {
+void fn_80032280(SchedulerContext* context) {
+    const char* text = lbl_802A29A0;
+    fn_800325F4(text, context);
+    for (unsigned i = 0; i < 16; ++i) {
+        unsigned low = context->gpr[i];
+        unsigned high = context->gpr[i + 16];
+        fn_800325F4(text + 68, i, low, (int)low, i + 16, high, (int)high);
+    }
+    fn_800325F4(text + 116, context->lr, context->cr);
+    fn_800325F4(text + 164, context->srr0, context->srr1);
+    fn_800325F4(text + 212);
+    for (unsigned i = 0; i < 4; ++i)
+        fn_800325F4(text + 232, i, context->gqr[i], i + 4, context->gqr[i + 4]);
+    if (context->state & 1) {
+        int enabled = fn_80032A14();
+        SchedulerContext* saved = schedulerMemory()->currentContext;
+        SchedulerContext temporary;
+        fn_8003225C(&temporary);
+        fn_80032094(&temporary);
+        fn_800325F4(text + 268);
+        for (unsigned i = 0; i < 32; i += 2)
+            fn_800325F4(text + 288, i, fn_800048A0(context->fpr[i]),
+                        i + 1, fn_800048A0(context->fpr[i + 1]));
+        fn_800325F4(text + 316);
+        for (unsigned i = 0; i < 32; i += 2)
+            fn_800325F4(text + 336, i, fn_800048A0(context->paired[i]),
+                        i + 1, fn_800048A0(context->paired[i + 1]));
+        fn_8003225C(&temporary);
+        fn_80032094(saved);
+        fn_80032A3C(enabled);
+    }
+    fn_800325F4(text + 368);
+    dumpStackFrames((StackFrame*)context->gpr[1], text + 408);
 }
 }
 
 extern "C" {
 // 0x80032528 (132 bytes): fn_80032528
-void fn_80032528() {
+void fn_80032528(unsigned char, SchedulerContext* context) {
+    fn_8001A268(fn_8001A260() | 0x2000);
+    SchedulerContext* owner = schedulerMemory()->floatingPointOwner;
+    schedulerMemory()->floatingPointOwner = context;
+    if (owner != context) {
+        if (owner)
+            fn_80031F5C(context, context, owner);
+        fn_80031E38(context, context);
+    }
+    context->state &= ~2;
+    // The exception epilogue restores the interrupted registers with FP enabled.
 }
 }
 
 extern "C" {
+extern char lbl_802A2B54[];
+
 // 0x800325AC (72 bytes): fn_800325AC
 void fn_800325AC() {
+    fn_800309F0(7, fn_80032528);
+    schedulerMemory()->floatingPointOwner = 0;
+    fn_800209C8(lbl_802A2B54);
 }
 }
 
@@ -717,16 +980,24 @@ void fn_800325F4(const char* format, ...) {
 }
 
 extern "C" {
+extern char lbl_802A2B78[];
+
 // 0x80032674 (300 bytes): fn_80032674
-void fn_80032674() {
+void fn_80032674(const char* file, int line, const char* format, ...) {
+    fn_80032A14();
+    PlatformVaList args;
+    platform_va_start(args, format);
+    fn_8003C078(format, args);
+    platform_va_end(args);
+    fn_800325F4(lbl_802A2B78, file, line);
+    fn_800325F4(lbl_802A2B78 + 24);
+    dumpStackFrames((StackFrame*)fn_80032254(), lbl_802A2B78 + 64);
+    fn_8001A2A0();
 }
 }
 
 extern "C" {
 // 0x800327A0 (28 bytes): fn_800327A0
-typedef void (*SystemErrorHandler)(unsigned short, SchedulerContext*, ...);
-extern SystemErrorHandler lbl_80302A10[20];
-
 SystemErrorHandler fn_800327A0(unsigned number, SystemErrorHandler handler) {
     unsigned short error = number;
     SystemErrorHandler previous = lbl_80302A10[error];
@@ -736,8 +1007,62 @@ SystemErrorHandler fn_800327A0(unsigned number, SystemErrorHandler handler) {
 }
 
 extern "C" {
+extern unsigned lbl_80320524 __attribute__((section(".sbss")));
+extern short lbl_80320528 __attribute__((section(".sbss")));
+extern unsigned lbl_80320530 __attribute__((section(".sbss")));
+extern unsigned lbl_80320534 __attribute__((section(".sbss")));
+extern char lbl_8031FF90[] __attribute__((section(".sdata")));
+unsigned long long x_GetTimerTicks__Fv();
+
+
+
 // 0x800327BC (512 bytes): fn_800327BC
-void fn_800327BC(unsigned short, SchedulerContext*, unsigned, unsigned) {
+void fn_800327BC(unsigned char error, SchedulerContext* context, unsigned dsisr, unsigned dar) {
+    const char* text = lbl_802A2B78;
+    if (!(context->srr1 & 2)) {
+        fn_800325F4(text + 92, error);
+    } else {
+        if (lbl_80302A10[error]) {
+            fn_80034854();
+            lbl_80302A10[error](error, context, dsisr, dar);
+            fn_80034894();
+            fn_80034D38();
+            fn_8003217C(context);
+            return;
+        }
+        if (error == 8) {
+            fn_8003217C(context);
+            return;
+        }
+        fn_800325F4(text + 124, error);
+    }
+    fn_800325F4(lbl_8031FF90);
+    fn_80032280(context);
+    fn_800325F4(text + 148, dsisr, dar);
+    fn_800325F4(text + 200, x_GetTimerTicks__Fv());
+    switch (error) {
+    case 2:
+        fn_800325F4(text + 216, context->srr0, dar);
+        break;
+    case 3:
+        fn_800325F4(text + 312, context->srr0);
+        break;
+    case 5:
+        fn_800325F4(text + 388, context->srr0, dar);
+        break;
+    case 6:
+        fn_800325F4(text + 488, context->srr0);
+        break;
+    case 15:
+        fn_800325F4(lbl_8031FF90);
+        fn_800325F4(text + 584, dspInterface[24], dspInterface[25]);
+        fn_800325F4(text + 616, dspInterface[16], dspInterface[17]);
+        fn_800325F4(text + 648, discInterface[5]);
+        break;
+    }
+    unsigned long long ticks = ((unsigned long long)lbl_80320530 << 32) | lbl_80320534;
+    fn_800325F4(text + 676, lbl_80320528, lbl_80320524, ticks);
+    fn_8001A2A0();
 }
 }
 
@@ -758,22 +1083,27 @@ unsigned fn_800329BC() {
 extern "C" {
 // 0x80032A14 (20 bytes): fn_80032A14
 int fn_80032A14() {
-    // Stub for the MSR interrupt state exchange.
-    return 0;
+    unsigned msr = fn_8001A260();
+    fn_8001A268(msr & ~0x8000u);
+    return (msr >> 15) & 1;
 }
 }
 
 extern "C" {
 // 0x80032A28 (20 bytes): fn_80032A28
-void fn_80032A28() {
+int fn_80032A28() {
+    unsigned msr = fn_8001A260();
+    fn_8001A268(msr | 0x8000);
+    return (msr >> 15) & 1;
 }
 }
 
 extern "C" {
 // 0x80032A3C (36 bytes): fn_80032A3C
-int fn_80032A3C(int) {
-    // Stub for the MSR interrupt state exchange.
-    return 0;
+int fn_80032A3C(int enabled) {
+    unsigned msr = fn_8001A260();
+    fn_8001A268(enabled ? msr | 0x8000 : msr & ~0x8000u);
+    return (msr >> 15) & 1;
 }
 }
 
@@ -801,7 +1131,6 @@ SystemInterruptHandler fn_80032A7C(int number) {
 extern "C" {
 static volatile unsigned* const processorInterface = (volatile unsigned*)0xcc003000;
 static volatile unsigned short* const memoryInterface = (volatile unsigned short*)0xcc004000;
-static volatile unsigned short* const dspInterface = (volatile unsigned short*)0xcc005000;
 static volatile unsigned* const externalInterface = (volatile unsigned*)0xcc006800;
 static volatile unsigned* const audioInterface = (volatile unsigned*)0xcc006c00;
 
@@ -927,10 +1256,6 @@ unsigned fn_80032E64(unsigned bits) {
 
 extern "C" {
 extern unsigned lbl_802A39A8[32];
-extern unsigned lbl_80320524 __attribute__((section(".sbss")));
-extern short lbl_80320528 __attribute__((section(".sbss")));
-extern unsigned lbl_80320530 __attribute__((section(".sbss")));
-extern unsigned lbl_80320534 __attribute__((section(".sbss")));
 int fn_80034854();
 int fn_80034894();
 void fn_80034D38();
@@ -939,8 +1264,10 @@ unsigned long long x_GetTimerTicks__Fv();
 // 0x80032EEC (836 bytes): fn_80032EEC
 void fn_80032EEC(unsigned char, SchedulerContext* context) {
     unsigned cause = processorInterface[0] & ~0x10000u;
-    if (!cause || !(cause & processorInterface[1]))
+    if (!cause || !(cause & processorInterface[1])) {
         fn_8003217C(context);
+        return;
+    }
 
     unsigned pending = 0;
     if (cause & 0x80) {
@@ -1009,6 +1336,7 @@ void fn_80032EEC(unsigned char, SchedulerContext* context) {
             fn_80034894();
             fn_80034D38();
             fn_8003217C(context);
+            return;
         }
     }
     fn_8003217C(context);
@@ -1017,7 +1345,9 @@ void fn_80032EEC(unsigned char, SchedulerContext* context) {
 
 extern "C" {
 // 0x80033230 (80 bytes): fn_80033230
-void fn_80033230(unsigned char, SchedulerContext*) {
+void fn_80033230(unsigned char exception, SchedulerContext* context) {
+    // The exception entry still needs to save GPRs and GQRs before dispatch.
+    fn_80032EEC(exception, context);
 }
 }
 
@@ -1152,7 +1482,16 @@ void fn_80033578(ResetCallback* entry) {
 
 extern "C" {
 // 0x800335FC (112 bytes): thunk_FUN_80033600
-void thunk_FUN_80033600(unsigned) {
+void thunk_FUN_80033600(unsigned code) {
+    fn_8001A278(fn_8001A270() | 8);
+    unsigned start = fn_80035524();
+    while (fn_80035524() - start < 4388)
+        continue;
+    processorInterface[9] = 3;
+    processorInterface[9] = code;
+    // Once reset is asserted, the processor must not return to the caller.
+    for (;;)
+        continue;
 }
 }
 
@@ -2018,7 +2357,8 @@ unsigned long long x_GetTimerTicks__Fv() {
 
 extern "C" {
 // 0x80035524 (8 bytes): fn_80035524
-void fn_80035524() {
+unsigned fn_80035524() {
+    return (unsigned)x_GetTimerTicks__Fv();
 }
 }
 

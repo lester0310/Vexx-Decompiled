@@ -4,7 +4,7 @@ class CLevel;
 class CActor;
 
 extern "C" {
-void fn_80050E60(const void* pLevel, void* pOutActors, const void* pBox, int mask);
+void fn_8004FE84(const void* level, void* actors, const void* box, int mask);
 }
 
 class CCollisionSubspace
@@ -13,12 +13,14 @@ public:
     void SetActors(const CLevel& level, int mask);
 
     char pad[0x18];
-    void* m_Actors; // 0x18
+    void* m_pBegin; // 0x18
+    void* m_pEnd;   // 0x1C
 };
 
 void CCollisionSubspace::SetActors(const CLevel& level, int mask)
 {
-    fn_80050E60(&level, &m_Actors, this, mask);
+    m_pEnd = m_pBegin;
+    fn_8004FE84(&level, &m_pBegin, this, mask);
 }
 
 extern "C" bool fn_80122884(void* self, const vector3* pt)
