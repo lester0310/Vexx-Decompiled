@@ -1280,14 +1280,5 @@
     "matched_functions": 21,
     "total_functions": 22,
     "notes": "NonMatching. Only fn_80006DD4 is open (separate block for other errors, order of two instructions in the disconnect message). See the unit page."
-  },
-  {
-    "unit": "GC_MemoryCard",
-    "matched": 14,
-    "total": 15,
-    "class": "register-allocation",
-    "matched_functions": 14,
-    "total_functions": 15,
-    "notes": "NonMatching, 14/15. Only the constructor fn_80008508 is open: retail keeps separate zero registers in the loop that constructs the units. See the unit page."
   }
 ]

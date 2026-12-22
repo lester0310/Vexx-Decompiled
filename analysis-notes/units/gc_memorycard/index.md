@@ -1,10 +1,10 @@
 ---
 unit: game/GC_MemoryCard
 symbol: MC_PRINT__FUcPce (0x800084BC-0x80009F5C)
-status: open
-score: 14/15 functions
+status: matched
+score: 15/15 functions
 updated: 2026-12-22
-levers: [callee-return-type-argument-order, switch-case-also-tested-before, inline-setter-by-index, constant-in-local, mps-float]
+levers: [callee-return-type-argument-order, switch-case-also-tested-before, inline-setter-by-index, constant-in-local, mps-float, 64-bit-field-register-pair]
 ---
 
 # GC_MemoryCard
@@ -29,3 +29,9 @@ Memory card manager (`PS2MemoryUnitManager` in the PS2 version).
     list or assignment, any order, nested or flat icon data, default arguments, setters with parameters, locals. Its later stores
     also suggest one inline reset of the transfer state that includes +216 and +220.
   - This unit, `GC_MemoryUnit` and `platform_dvd_memory_bridge` share one constant section in retail (0x80258108 on), so they are probably one original file.
+- 2026-12-22: **matched, 15/15, and promoted.** The constructor `fn_80008508`:
+  - The "separate constants" in r28 and r29 are one **64-bit zero**: +96 is a single `s64`, not two words. That also explains the bigger frame.
+    The name `serialNumber` is a guess (the SDK's card serial number is 64-bit); only its reset is seen. `icon` in `MemoryUnit` was wrong.
+  - One inline `Reset` clears the transfer, +284 and +288 included. `bScanning` is cleared before +64.
+  - Equal 32-bit constants in a loop are always merged by `combine_movables` in `loop.c`, unless they are also live outside the loop. So
+    no order or initializer form could have worked.

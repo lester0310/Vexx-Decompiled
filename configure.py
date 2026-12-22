@@ -351,7 +351,7 @@ config.libs = [
             Object(Matching, "game/GC_Engine.cpp", extra_cflags=["-mps-float", "-finline-functions", "-DMATCHING_BUILD"]),
             Object(Matching, "game/GC_Font.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/GC_Input.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/GC_MemoryCard.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/GC_MemoryCard.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_MemoryUnit.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
             Object(Matching, "game/SetZLimits.cpp"),

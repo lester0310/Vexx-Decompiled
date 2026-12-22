@@ -5,6 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
+typedef long long s64;
 typedef double f64;
 
 struct CARDFileInfo
@@ -176,18 +177,6 @@ struct ResourceHeader
     s32 fileSize;
 };
 
-struct ConsoleIcon
-{
-    char* pData;
-    s32 size;
-
-    ConsoleIcon()
-    {
-        pData = 0;
-        size = 0;
-    }
-};
-
 struct MemoryUnit
 {
     s32 id;
@@ -203,12 +192,13 @@ struct MemoryUnit
     s32 freeBlocks;
     s32 freeFiles;
     s32 unknown5C;
-    ConsoleIcon icon;
+    s64 serialNumber;    // name is a guess: only its reset is known
 
     MemoryUnit()
     {
         id = -1;
         bScanned = 0;
+        serialNumber = 0;
         fn_8000A468(this);
     }
 };
@@ -256,6 +246,17 @@ struct FileTransfer
     FileTransfer()
     {
         pSector = (char*)fn_801386E4(CARD_SECTOR_SIZE, lbl_80258174, 0);
+    }
+
+    void Reset()
+    {
+        fileName[0] = 0;
+        unknown268 = 0;
+        bCreate = 0;
+        fileSize = 0;
+        dataSize = 0;
+        pData = 0;
+        bufferSize = 0;
     }
 
     void Clear()
@@ -426,13 +427,11 @@ GCMemoryUnitManager::GCMemoryUnitManager(char* pName)
     index = 0;
     pActive = 0;
     slot = -1;
-    io.Clear();
-    io.pData = 0;
-    io.bufferSize = 0;
+    io.Reset();
     x_strncpy__FPcPCcUi(title, pName, sizeof(title));
     fn_8000A590(this, lbl_80258188);
-    unknown64 = 0;
     bScanning = 0;
+    unknown64 = 0;
 }
 
 static inline s32 ReadFile(void* pBuffer, s32 size, s32 count, s32 file)
