@@ -2435,9 +2435,102 @@ void fn_801277A4(void* self) {
 }
 
 extern "C" {
-// 0x80127848 (1216 bytes): fn_80127848
-void fn_80127848() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern int x_memcpy__FPvPCvi(void*, const void*, int);
+extern int fn_801299F0(void*);
+}
+
+// Performance stream: recorded snapshot bytes plus the current read offset.
+struct PerfStream {
+    char* data;
+    int pos;
+
+    signed char ReadByte() {
+        int offset = pos;
+        signed char value;
+        x_memcpy__FPvPCvi(&value, data + offset, 1);
+        pos += 1;
+        return value;
+    }
+    float ReadFloat() {
+        int offset = pos;
+        float value;
+        x_memcpy__FPvPCvi(&value, data + offset, 4);
+        pos += 4;
+        return value;
+    }
+};
+
+extern "C" {
+// 0x80127848 (1216 bytes): fn_80127848 — read one snapshot from the stream:
+// scaled byte deltas (mode 0) or absolute floats (mode 0x40), position in
+// snap[0..2], angles in snap[3..5] and one byte at +24. Restores the offset
+// and returns 0 for an unknown mode. Suggested PS2 name:
+// CPerformanceStream::GetSnapShot.
+int fn_80127848(PerfStream* self, float* snap, float posScale, float rotScale) {
+    int start = self->pos;
+    int ok = 0;
+    unsigned char flags[3];
+    flags[0] = 0;
+    flags[1] = 0;
+    int header = fn_801299F0(self);
+    flags[0] = header & 0x3F;
+    int mode = header & 0xC0;
+    if ((header & 1) == 0) {
+        flags[1] = 0;
+    } else {
+        flags[1] = fn_801299F0(self);
+    }
+    if (mode == 0) {
+        if (flags[0] & 32) {
+            snap[0] += (float)self->ReadByte() * posScale;
+        }
+        if (flags[0] & 16) {
+            snap[1] += (float)self->ReadByte() * posScale;
+        }
+        if (flags[0] & 8) {
+            snap[2] += (float)self->ReadByte() * posScale;
+        }
+        if (flags[0] & 4) {
+            snap[3] += (float)self->ReadByte() * rotScale * 0.017453292f;
+        }
+        if (flags[0] & 2) {
+            snap[4] += (float)self->ReadByte() * rotScale * 0.017453292f;
+        }
+        if (flags[1] & 128) {
+            snap[5] += (float)self->ReadByte() * rotScale * 0.017453292f;
+        }
+    } else if (mode == 0x40) {
+        if (flags[0] & 32) {
+            snap[0] = self->ReadFloat();
+        }
+        if (flags[0] & 16) {
+            snap[1] = self->ReadFloat();
+        }
+        if (flags[0] & 8) {
+            snap[2] = self->ReadFloat();
+        }
+        if (flags[0] & 4) {
+            snap[3] = self->ReadFloat();
+        }
+        if (flags[0] & 2) {
+            snap[4] = self->ReadFloat();
+        }
+        if (flags[1] & 128) {
+            snap[5] = self->ReadFloat();
+        }
+    } else {
+        goto fail;
+    }
+    if (flags[1] & 64) {
+        ((unsigned char*)snap)[24] = self->ReadByte();
+    }
+    ok = 1;
+    goto end;
+fail:
+    self->pos = start;
+    ok = 0;
+end:
+    return ok;
 }
 }
 
@@ -2709,7 +2802,6 @@ void fn_801280FC(void* self) {
 
 extern "C" {
 extern void link_safe_ptr_actor_801282e4(void*, void*) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
-extern int fn_80127848_801282e4(void*, void*, float, float) __asm__("fn_80127848");
 extern void fn_800C2D8C(void*, int);
 extern void SetPosition__6CActorFRC7vector3(void*, void*);
 extern void SetRotations__6CActorFRC7radian3(void*, void*);
@@ -2722,70 +2814,90 @@ static inline bool is_flag1_set_801282e4(char* p) {
     return (*(unsigned int*)(p + 4) & 1u) != 0;
 }
 
+static inline int perf_flags_bit0(char* p) {
+    int set = 1;
+    if ((*(unsigned int*)(p + 4) & 1u) == 0) {
+        set = 0;
+    }
+    return set;
+}
+
+static inline void perf_actor_set_state(char* actor, unsigned char state) {
+    char* vt = *(char**)(actor + 0x260);
+    ((void (*)(void*, unsigned char))*(void**)(vt + 0x264))(actor + *(short*)(vt + 0x260), state);
+}
+
+static inline void perf_actor_set_mode(char* actor, int mode) {
+    char* vt = *(char**)(actor + 0x260);
+    ((void (*)(void*, int))*(void**)(vt + 0x26C))(actor + *(short*)(vt + 0x268), mode);
+}
+
+static inline float perf_actor_config_speed(char* sp) {
+    return *(float*)(*(char**)((char*)__rf__17safe_ptrCFv(sp) + 0x1F4) + 0x24);
+}
+
+static inline void perf_actor_reset_speeds(char* sp) {
+    fn_800C2D8C(__rf__17safe_ptrCFv(sp), 1);
+    *(float*)(get_20c_field8(__rf__17safe_ptrCFv(sp)) + 8) = perf_actor_config_speed(sp);
+    *(float*)(get_20c_field8(__rf__17safe_ptrCFv(sp)) + 12) = perf_actor_config_speed(sp);
+}
+
 // 0x801282E4 (724 bytes): fn_801282E4 — attach actor to track/spline controller.
 void fn_801282E4(void* self, void* actor) {
     char* s = (char*)self;
     link_safe_ptr_actor_801282e4(s + 0x1C, actor);
-    int disablePhysics = 1;
     *(int*)(*(char**)(s + 4) + 4) = 0;
     *(float*)(s + 0x14) = lbl_8026F29C;
     *(float*)(s + 0x4C) = lbl_8026F29C;
     *(int*)(s + 0x58) = 0;
     *(float*)(s + 0x0C) = *(float*)(s + 0x08);
     *(int*)(s + 0x30) = 1;
+    int disablePhysics = 1;
     char* a = (char*)__rf__17safe_ptrCFv(s + 0x1C);
     *(unsigned int*)(a + 0x44) |= 0x00040000u;
     fn_801280FC(self);
     *(float*)(s + 0x18) = lbl_8026F29C;
     *(int*)(s + 0x8C) = 0;
     *(int*)(s + 0x90) = 0;
-    if (fn_80127848_801282e4(*(void**)(s + 4), *(void**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0) {
-        int mode = *(int*)(s + 0x74);
-        if (mode >= 0 && mode <= 2) {
-            if (mode == 0) {
-                char* pt = *(char**)(s + 0x54);
-                *(int*)(s + 0x8C) = 1;
-                *(int*)(s + 0x90) = 1;
-                SetPosition__6CActorFRC7vector3(actor, pt);
-                SetRotations__6CActorFRC7radian3(actor, pt + 0xC);
-                {
-                    char* vt = *(char**)((char*)actor + 0x260);
-                    short d = *(short*)(vt + 0x260);
-                    void (*fn)(void*, unsigned char) = *(void (**)(void*, unsigned char))(vt + 0x264);
-                    fn((char*)actor + d, *(unsigned char*)(pt + 0x18));
-                }
-            } else {
-                *(int*)(s + 0x90) = 0;
-                *(int*)(s + 0x8C) = 0;
-                if (mode == 2) {
-                    char* vt = *(char**)((char*)actor + 0x260);
-                    short d = *(short*)(vt + 0x268);
-                    void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 0x26C);
-                    fn((char*)actor + d, *(int*)(s + 0x80));
-                }
-                if (*(void**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) != 0 &&
-                    is_flag1_set_801282e4(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4))) {
-                    disablePhysics = 0;
-                    if (get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) == 0) {
-                        fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
-                        *(float*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 8) =
-                            *(float*)(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) + 0x24);
-                        *(float*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 12) =
-                            *(float*)(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) + 0x24);
-                    } else if (*(int*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 4) == 0) {
-                        fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
-                    }
+    if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0) {
+        switch (*(int*)(s + 0x74)) {
+        case 1:
+        case 2: {
+            *(int*)(s + 0x8C) = 0;
+            *(int*)(s + 0x90) = 0;
+            if (*(int*)(s + 0x74) == 2) {
+                perf_actor_set_mode((char*)actor, *(int*)(s + 0x80));
+            }
+            if (*(void**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) != 0 &&
+                perf_flags_bit0(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4))) {
+                disablePhysics = 0;
+                if (get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) == 0) {
+                    perf_actor_reset_speeds(s + 0x1C);
+                } else if (*(int*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 4) == 0) {
+                    fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
                 }
             }
+            break;
+        }
+        case 0: {
+            char* pt = *(char**)(s + 0x54);
+            *(int*)(s + 0x8C) = 1;
+            *(int*)(s + 0x90) = 1;
+            SetPosition__6CActorFRC7vector3(actor, pt);
+            SetRotations__6CActorFRC7radian3(actor, pt + 0xC);
+            perf_actor_set_state((char*)actor, *(unsigned char*)(pt + 0x18));
+            break;
+        }
         }
     }
-    if (is_ptr_nonzero_801280fc(*(void**)(s + 0x24))) {
-        fn_800D4588(__rf__17safe_ptrCFv(s + 0x1C), 0);
-        SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(s + 0x1C), 1);
+    char* sp = s + 0x1C;
+    if (is_ptr_nonzero_801280fc(*(void**)(sp + 8))) {
+        fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
+        SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
         if (disablePhysics != 0) {
-            fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 0);
-            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(s + 0x1C), lbl_8026F29C);
-            *(unsigned int*)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x21C) &= ~2u;
+            fn_800C2D8C(__rf__17safe_ptrCFv(sp), 0);
+            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), lbl_8026F29C);
+            *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
         }
     }
 }
@@ -3032,10 +3144,122 @@ int fn_801288DC(void* self, void* actor, float* pRem, float* pRetry, void* targe
 }
 
 extern "C" {
-// 0x80128CF4 (1056 bytes): fn_80128CF4 — (void*) -> void* signature for the
-// fn_80129AC0 call site; body still a stub.
-void* fn_80128CF4(void*) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_8026F2AC;
+extern int fn_80129114(void*, float);
+extern int fn_801299D4(void*);
+extern void* platform_portal_get_attached_actor(void*);
+extern void AddPhysics__6CActorFv(void*);
+}
+
+struct PerfVec3 {
+    float x, y, z;
+};
+
+static inline int perf_stream_at_end(char* s) {
+    int end = 0;
+    if (*(int*)(s + 0x30) == 0 || (int)platform_portal_get_attached_actor(s) >= fn_801299D4(s)) {
+        end = 1;
+    }
+    return end;
+}
+
+static inline void perf_actor_advance(char* actor, float dt) {
+    char* vt = *(char**)(actor + 0x260);
+    ((void (*)(void*, float))*(void**)(vt + 0x304))(actor + *(short*)(vt + 0x300), dt);
+}
+
+static inline PerfVec3* perf_actor_velocity(char* actor) {
+    if (*(void**)(actor + 0x114) == 0) {
+        AddPhysics__6CActorFv(actor);
+    }
+    return (PerfVec3*)(*(char**)(actor + 0x114) + 0x1c);
+}
+
+extern "C" {
+// 0x80128CF4 (1056 bytes): fn_80128CF4 — advance a playing performance by dt:
+// approach the first snapshot, then step the actor through the stream until the
+// time is used up. Suggested PS2 name: CPerformance::AdvancePlaying.
+int fn_80128CF4(void* self, float dt) {
+    char* s = (char*)self;
+    int result = 0;
+    char* sp = s + 0x1c;
+    char* actor = (char*)__ml__17safe_ptrCFv(sp);
+    if (*(int*)(s + 0x8c) == 0 || *(int*)(s + 0x90) == 0) {
+        if (fn_80129114(s, dt) != 0) {
+            char* snap = *(char**)(s + 0x54);
+            SetPosition__6CActorFRC7vector3(actor, snap);
+            SetRotations__6CActorFRC7radian3(actor, snap + 12);
+            perf_actor_set_state(actor, *(unsigned char*)(snap + 0x18));
+            if (is_ptr_nonzero_801280fc(*(void**)(sp + 8))) {
+                fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
+                SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
+                fn_800C2D8C(__rf__17safe_ptrCFv(sp), 0);
+                SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), lbl_8026F2AC);
+                *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
+            }
+        } else {
+            perf_actor_advance(actor, dt);
+        }
+        result = 0;
+    } else if (perf_stream_at_end(s) && *(int*)(s + 0x58) != 0) {
+        fn_801286BC(s);
+        result = *(int*)(s + 0x30) == 0;
+    } else {
+        dt *= *(float*)(s + 0x50);
+        float wait = *(float*)(s + 0xc);
+        if (wait > lbl_8026F2AC) {
+            wait -= dt;
+            *(float*)(s + 0xc) = wait;
+            if (*(float*)(s + 8) <= lbl_8026F2AC) {
+                dt = -wait;
+                *(float*)(s + 0xc) = lbl_8026F2AC;
+            }
+        }
+        if (*(float*)(s + 0xc) <= lbl_8026F2AC) {
+            float rem = dt;
+            float retry = lbl_8026F2AC;
+            *(float*)(s + 0x14) += dt;
+            *(int*)(s + 0x58) = fn_801288DC(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
+            float used = dt - rem;
+            if (*(int*)(s + 0x58) == 0 && retry > lbl_8026F2AC) {
+                retry += rem;
+                rem = lbl_8026F2AC;
+            }
+            float left;
+            float zero;
+            *(float*)(s + 0x18) = *(int*)(s + 0x58) == 0
+                ? (left = *(float*)(s + 0x18) - used + retry, zero = lbl_8026F2AC,
+                   *max__H1Zf_5x_stdRCX01T1_RCX01(&left, &zero))
+                : lbl_8026F2AC;
+            if (*(float*)(s + 0x18) <= lbl_8026F2AC) {
+                *(float*)(s + 0x18) = *(float*)(s + 0x38);
+            }
+            while (*(int*)(s + 0x58) != 0 && !perf_stream_at_end(s)) {
+                *(int*)(s + 0x58) = 0;
+                *(float*)(s + 0x18) = *(float*)(s + 0x38);
+                if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0 && rem > lbl_8026F2AC) {
+                    float before = rem;
+                    *(int*)(s + 0x58) = fn_801288DC(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
+                    float left2 = *(float*)(s + 0x18) - (before - retry - rem);
+                    float zero2 = lbl_8026F2AC;
+                    *(float*)(s + 0x18) = *max__H1Zf_5x_stdRCX01T1_RCX01(&left2, &zero2);
+                }
+            }
+            *(float*)(s + 0x4c) += retry;
+            PerfVec3* v = perf_actor_velocity(actor);
+            v->x = v->y = v->z = lbl_8026F2AC;
+            perf_actor_advance(actor, dt);
+            float length = *(float*)(s + 0x40);
+            if (*(float*)(s + 0x4c) >= length) {
+                if (*(int*)(s + 0x7c) != 0) {
+                    if (*(int*)(s + 0x7c) != 1) {
+                        fn_801287EC(s);
+                    }
+                }
+            }
+        }
+    }
+    return result;
 }
 }
 
@@ -3269,15 +3493,15 @@ int fn_80129A44(void* self, void* arg2) {
 
 extern "C" {
 // 0x80129AC0 (76 bytes): fn_80129AC0 — returns 1 when self[0x24] == 0, else 0
-// when self[0x30] == 0, else fn_80128CF4(self). Single-exit shape: the result
+// when self[0x30] == 0, else fn_80128CF4(self, dt). Single-exit shape: the result
 // pseudo is initialised to 0 before the first test (retail: li r9,0 after the
 // first load) and set to 1 only on the self[0x24] == 0 path.
-void* fn_80129AC0(void* self) {
-    void* result = 0;
+int fn_80129AC0(void* self, float dt) {
+    int result = 0;
     if (((int*)self)[9] == 0) {
-        result = (void*)1;
+        result = 1;
     } else if (((int*)self)[12] != 0) {
-        result = fn_80128CF4(self);
+        result = fn_80128CF4(self, dt);
     }
     return result;
 }
@@ -4562,25 +4786,25 @@ int fn_8012C43C(void* self) {
 }
 }
 
-struct DefragBlockPlain {
+// Pointer member with its own constructor: retail stores it directly to the
+// temporary's stack slot instead of through the constructor's this pointer.
+struct DefragPtr {
+    void* p;
+    DefragPtr(void* ptr) : p(ptr) {}
+};
+
+struct DefragFreeBlock {
     unsigned int size;
-    void* ptr;
+    DefragPtr ptr;
     void* fn;
     void* user1;
     void* user2;
     int inUse;
-};
 
-static inline DefragBlockPlain make_free_block(unsigned int sz, void* p) {
-    DefragBlockPlain tmp;
-    tmp.size = sz;
-    tmp.ptr = p;
-    tmp.inUse = 0;
-    tmp.fn = 0;
-    tmp.user1 = 0;
-    tmp.user2 = 0;
-    return tmp;
-}
+    DefragFreeBlock(unsigned int sz, void* p) : size(sz), ptr(p), fn(0), user1(0), user2(0), inUse(0) {}
+    // By value: retail builds the block on the stack, then copies it in.
+    void Set(DefragFreeBlock other) { *this = other; }
+};
 
 extern "C" {
 extern void fn_8024AE60_val(void*, void*, DefragIter, ...) __asm__("fn_8024AE60");
@@ -4598,7 +4822,7 @@ void* fn_8012C6D0(void* out, void* self, void** iterPtr) {
         DefragBlockInfo* prevBlk = *(DefragBlockInfo**)((char*)prev + 8);
         if (prevBlk->inUse == 0) {
             DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
-            *(DefragBlockPlain*)prevBlk = make_free_block(prevBlk->size + curBlk->size, prevBlk->ptr);
+            ((DefragFreeBlock*)prevBlk)->Set(DefragFreeBlock(prevBlk->size + curBlk->size, prevBlk->ptr));
             __builtin_delete(*(void**)((char*)cur + 8));
             DefragIter eraseIt;
             eraseIt.node = cur;
@@ -4609,22 +4833,21 @@ void* fn_8012C6D0(void* out, void* self, void** iterPtr) {
         }
     }
     void* next = *(void**)cur;
-    char* list2 = (char*)self + 24;
-    void* end;
-    fn_8024ADB8(&end, list2);
     int canMergeNext = 0;
+    void* end;
+    fn_8024ADB8(&end, (char*)self + 24);
     if (list_iter_neq(next, end) && (*(DefragBlockInfo**)((char*)next + 8))->inUse == 0) {
         canMergeNext = 1;
     }
     if (canMergeNext) {
         DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
         DefragBlockInfo* nextBlk = *(DefragBlockInfo**)((char*)next + 8);
-        *(DefragBlockPlain*)curBlk = make_free_block(curBlk->size + nextBlk->size, curBlk->ptr);
+        ((DefragFreeBlock*)curBlk)->Set(DefragFreeBlock(curBlk->size + nextBlk->size, curBlk->ptr));
         __builtin_delete(*(void**)((char*)next + 8));
         DefragIter eraseIt;
         eraseIt.node = next;
         void* eraseOut2;
-        fn_8024AE60_val(&eraseOut2, list2, eraseIt);
+        fn_8024AE60_val(&eraseOut2, (char*)self + 24, eraseIt);
         fn_8024ACFC(*(void**)((char*)cur + 8));
     }
     *(void**)out = cur;
@@ -4882,7 +5105,7 @@ void* fn_8012D0B0(void* out, void* self, void** iterPtr) {
         DefragBlockInfo* prevBlk = *(DefragBlockInfo**)((char*)prev + 8);
         if (prevBlk->inUse == 0) {
             DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
-            *(DefragBlockPlain*)prevBlk = make_free_block(prevBlk->size + curBlk->size, prevBlk->ptr);
+            ((DefragFreeBlock*)prevBlk)->Set(DefragFreeBlock(prevBlk->size + curBlk->size, prevBlk->ptr));
             __builtin_delete(*(void**)((char*)cur + 8));
             DefragIter eraseIt;
             eraseIt.node = cur;
@@ -4893,22 +5116,21 @@ void* fn_8012D0B0(void* out, void* self, void** iterPtr) {
         }
     }
     void* next = *(void**)cur;
-    char* list2 = (char*)self + 24;
-    void* end;
-    fn_8024ADB8(&end, list2);
     int canMergeNext = 0;
+    void* end;
+    fn_8024ADB8(&end, (char*)self + 24);
     if (list_iter_neq(next, end) && (*(DefragBlockInfo**)((char*)next + 8))->inUse == 0) {
         canMergeNext = 1;
     }
     if (canMergeNext) {
         DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
         DefragBlockInfo* nextBlk = *(DefragBlockInfo**)((char*)next + 8);
-        *(DefragBlockPlain*)curBlk = make_free_block(curBlk->size + nextBlk->size, curBlk->ptr);
+        ((DefragFreeBlock*)curBlk)->Set(DefragFreeBlock(curBlk->size + nextBlk->size, curBlk->ptr));
         __builtin_delete(*(void**)((char*)next + 8));
         DefragIter eraseIt;
         eraseIt.node = next;
         void* eraseOut2;
-        fn_8024AE60_val(&eraseOut2, list2, eraseIt);
+        fn_8024AE60_val(&eraseOut2, (char*)self + 24, eraseIt);
         fn_8024ACFC(*(void**)((char*)cur + 8));
     }
     *(void**)out = cur;

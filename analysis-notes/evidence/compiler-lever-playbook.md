@@ -1170,3 +1170,23 @@ Each row is verified in the named unit. See its `units/<unit>/index.md` for the 
 
 The masked diff hides float values. Compare `.rodata` with retail before promoting: `fn_8019b070` had
 zero masked differences with three wrong constants.
+
+## Struct copied from the stack with no store forwarding (2026-12-21)
+
+- **Symptom:** a temporary is filled on the stack, then every word is reloaded from
+  `N(r1)` in order and stored to the destination. A plain `*dst = T(a, b)` instead
+  reuses the registers that still hold the values.
+- **Lever:** pass the temporary **by value** to an inline member that assigns it:
+  `void Set(T other) { *this = other; }` with `dst->Set(T(a, b))`.
+- **Related:** if one member is stored through `r1` while its neighbours go through the
+  constructor's `this` register, give that member its own class with a constructor.
+- **Evidence:** `fn_8012C6D0` and `fn_8012D0B0`, 42 to 19 with the setter, then 17 to 6
+  with the member class. Not byte-exact yet (a 4-byte frame slot is left).
+
+## Two equality tests that must stay separate (2026-12-21)
+
+- **Symptom:** retail has `cmpwi 0; beq` then `cmpwi 1; beq`; ours has one `cmplwi 1; ble`,
+  or a compare tree from a `switch`.
+- **Lever:** nest the tests: `if (x != 0) { if (x != 1) f(); }`. Joining them with `&&`
+  lets the compiler fold them into a range check.
+- **Evidence:** `fn_80128CF4` (264/264).

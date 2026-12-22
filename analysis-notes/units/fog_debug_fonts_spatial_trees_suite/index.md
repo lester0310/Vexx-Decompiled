@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 294/350
+score: 295/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -443,6 +443,18 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     x_sqrt and x_1oversqrt written with them do not match: float to `__ps_t`
     conversion goes through the stack, and retail uses f0-f3 in a fixed pattern,
     which suggests hand-written asm.
+
+- 2026-12-21 — Verified **294 → 295/350** strict, 12 literal-only (was 11), 0 asm,
+  DOL SHA-1 OK, no exact function lost. 14 functions are still empty stubs.
+  - **fn_80128CF4** (1,056 bytes) matches strictly. It takes `(self, float dt)`;
+    `fn_80129AC0` now passes `dt` through instead of calling it with one argument.
+  - **fn_80127848** (1,216 bytes) is literal-only exact.
+  - **fn_801282E4** 62 → 11: `case 0` comes last, and the +0x1C pointer is a local only
+    in the tail. Left: retail keeps a copy of that pointer in r29 and reuses r30.
+  - **fn_8012C6D0 / fn_8012D0B0** 105 → 6 each: the free block is passed by value to an
+    inline setter, and its pointer member has its own constructor. Left: retail has 4
+    more bytes in the frame at r1+36, before `begin`. Unused 3-byte locals, real
+    iterator classes and by-value iterator helpers did not reproduce it.
 
 ## Blockers
 
