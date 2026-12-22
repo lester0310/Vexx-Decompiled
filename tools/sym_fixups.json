@@ -91,6 +91,12 @@
  ],
  "platform_game_main_loop_suite.o": [
   [
+   "platform_ctype_offset",
+   "_ctype_[1]"
+  ]
+ ],
+ "game_main_loop.o": [
+  [
    "MakeDataFileName__C5CGamePCc",
    "MakeDataFileName__5CGameCFPCc"
   ],
@@ -113,10 +119,6 @@
   [
    "platform_has_pending_levels",
    "CGame::HasPendingLevels"
-  ],
-  [
-   "platform_ctype_offset",
-   "_ctype_[1]"
   ],
   [
    "platform_navlink_ctor",

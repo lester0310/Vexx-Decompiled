@@ -35,3 +35,16 @@ and frame size against retail. The flag only matters for functions that save a f
 `fn_80166940` has the retail frame (4232) with the flag, but its source is still incomplete. For three
 other units (`player_ground_pound`, `player_claw_spin`, `player_ledge_grab`) the source is not
 the full function yet, so frames mean nothing there.
+
+## Follow-up: the main loop suite was split
+
+Alternatives ruled out first, each by a compile:
+
+- Flag off for the whole file: `fn_80042150` and `fn_800417F8` match only with never-read stack pads
+  (`frameSpace[2]`, `frameSpace[4]`: 8 bytes per saved FPR). Without them, 91/99 and 225/238.
+- Flag on for the whole file: `fn_8003A850` gets a 128-byte frame against 88. Retail has 8 bytes below the saved
+  registers, and the flag needs 40 for its five FPRs, so no source can give the retail frame.
+- Switching inside the file: this compiler ignores `#pragma ps-float`, `target("ps-float")` and `ps_float`.
+
+The suite is now `platform_game_main_loop_suite` (0x80030B14-0x8003FAC8, flag off, 41/233) and
+`game_main_loop` (0x8003FAC8-0x8004448C, from `QuagMain`, flag on, 126/126, both pads removed).

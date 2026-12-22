@@ -1,12 +1,12 @@
 [
   {
     "unit": "platform_game_main_loop_suite",
-    "matched": 22908,
-    "total": 80248,
+    "matched": 4024,
+    "total": 61364,
     "class": "multi-function-recovery",
-    "matched_functions": 167,
-    "total_functions": 359,
-    "notes": "NonMatching. Binary counts from stock ProDG and verify_unit.py --all. The game routines from QuagMain onward match. Earlier SDK, runtime, math and startup code remains open, along with manual source review."
+    "matched_functions": 41,
+    "total_functions": 233,
+    "notes": "NonMatching. SDK, runtime, math and startup code, built without -mps-float. The game code from QuagMain onward moved to game_main_loop (built with -mps-float) on 2026-12-21."
   },
   {
     "unit": "scene_particles_link_events_suite",
