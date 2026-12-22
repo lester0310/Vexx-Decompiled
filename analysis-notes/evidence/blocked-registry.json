@@ -39,7 +39,7 @@
     "total": 300,
     "class": "register-matrix",
     "worktree": "vexx-w16-e",
-    "notes": "fn_801acf0c | \u2014 | 296/300 | `Vec3` source\u2192temp\u2192dest copy: retail re-reads two temp fields; ours keeps them in  | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
+    "notes": "fn_801acf0c | — | 296/300 | `Vec3` source→temp→dest copy: retail re-reads two temp fields; ours keeps them in  | 2026-12-08: verifies OK only with uncommitted working-tree source/configure.py; commit pending (blocked-registry-audit-2026-12-08.md)",
     "working_tree_match": true
   },
   {
@@ -168,7 +168,7 @@
     "total": 53,
     "class": "resolved",
     "worktree": "vexx-w13-f",
-    "notes": "### fn_8019af9c \u2014 52/53 (compiled 208 bytes vs retail 212) | MATCHED 2026-12-08 53/53, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
+    "notes": "### fn_8019af9c — 52/53 (compiled 208 bytes vs retail 212) | MATCHED 2026-12-08 53/53, commit 18cc10d (near-match-queue-promotions-2026-12-08.md)"
   },
   {
     "unit": "player_death_trigger",
@@ -1248,5 +1248,12 @@
     "total": 1424,
     "class": "resolved",
     "notes": "Matched 2026-12-21. Guarded countdown and separate owner slot keep the string address in r6. See units/fn_8019cec0/index.md."
+  },
+  {
+    "unit": "player_cliff_detection",
+    "matched": 1008,
+    "total": 1160,
+    "class": "frame-slot",
+    "notes": "NonMatching. 290/290 instructions agree; retail has one unused 4-byte slot at 152(r1) before sin/cos. A volatile local closes it but is a lint-blocked fake. See units/fn_8016859c/index.md."
   }
 ]

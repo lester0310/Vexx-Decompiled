@@ -11,12 +11,11 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] setup_13cplayerobjectfv | 80.0% | 0/1 fn | 1.4 KB | next: `Setup__13CPlayerObjectFv` 80.0% (1.4 KB)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 79.5% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 79.5% (2.9 KB)
-- [ ] calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf | 79.4% | 0/1 fn | 1.1 KB | next: `CalculateRedirectedStepParallelToWall__13CPlayerObjectCFRC10CCollisionf` 79.4% (1.1 KB)
 - [ ] fn_801766c0 | 77.4% | 0/1 fn | 2.3 KB | next: `fn_801766C0` 77.4% (2.3 KB) | PS2 name: `CPlayerObject::HandleCollisionToActor` (high)
-- [ ] fn_8019b070 | 76.5% | 0/1 fn | 1.2 KB | next: `fn_8019B070` 76.5% (1.2 KB)
 - [ ] fn_80165884 | 76.1% | 0/1 fn | 1.8 KB | next: `fn_80165884` 76.1% (1.8 KB) | PS2 name: `CPlayerAttack::BounceVictimBack` (high)
 - [ ] fn_80174ca4 | 75.5% | 0/1 fn | 1.6 KB | next: `fn_80174CA4` 75.5% (1.6 KB) | PS2 name: `CPlayerObject::GrabLedge` (medium)
 - [ ] fn_8015e43c | 74.2% | 0/1 fn | 1.3 KB | next: `fn_8015E43C` 74.2% (1.3 KB) | PS2 name: `CPowerBar::Render` (high)
@@ -24,12 +23,9 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] checkforgroundjustbelowfeet_13cplayerobjectfr10ccollision | 71.7% | 0/1 fn | 1.4 KB | next: `CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision` 71.7% (1.4 KB)
-- [ ] fn_8016b124 | 71.6% | 0/1 fn | 1.2 KB | next: `fn_8016B124` 71.6% (1.2 KB) | PS2 name: `CPlayerObject::CalculateAirborneMovement` (high)
-- [ ] fn_80189d38 | 71.5% | 0/1 fn | 1.3 KB | next: `fn_80189D38` 71.5% (1.3 KB) | PS2 name: `CPlayerObject::SlideDownSlope` (medium)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
-- [ ] fn_801777d0 | 67.5% | 0/1 fn | 1.3 KB | next: `fn_801777D0` 67.5% (1.3 KB) | PS2 name: `CPlayerObject::UpdateFPCameraPosition` (medium)
-- [ ] fog_debug_fonts_spatial_trees_suite | 63.8% | 299/350 fn | 84.6 KB | next: `x_sincos__FfRfRf` 99.5% (328 B)
+- [ ] fog_debug_fonts_spatial_trees_suite | 70.2% | 305/350 fn | 84.6 KB | next: `fn_801319D8` 100.0% (808 B)
 - [ ] platform_game_main_loop_suite | 62.2% | 156/359 fn | 78.4 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
@@ -47,7 +43,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_80162cdc | 15.8% | 0/1 fn | 612 B | next: `fn_80162CDC` 15.8% (612 B) | PS2 name: `CCommandLinkEvent::Apply` (high)
 - [ ] fn_8019fbc0 | 14.9% | 0/1 fn | 576 B | next: `fn_8019FBC0` 14.9% (576 B) | PS2 name: `MiniGame::CRingsGameReferee::CalculateRingsClosestToPlayers` (high)
 - [ ] level_fragments_suite | 12.1% | 4/32 fn | 2.3 KB | next: `fn_800524D4` 96.1% (28 B) | PS2 name: `CLevel::LastActorId` (high)
-- [ ] player_cliff_detection | 9.4% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 9.4% (1.1 KB)
 - [ ] player_dive_strike | 7.6% | 0/1 fn | 1.2 KB | next: `fn_8018228C` 7.6% (1.2 KB) | PS2 name: `CPlayerObject::UpdateCameraTrackingPosition` (high)
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] collision_octree_sphere_collision | 6.9% | 0/1 fn | 2.5 KB | next: `fn_801213C0` 6.9% (2.5 KB) | PS2 name: `CollisionOctree::CFace::FindCollisionFromSphere` (high)
