@@ -238,8 +238,30 @@ game/sdk_dvd_fs.cpp:
 	.data       start:0x802A0910 end:0x802A0A44
 	.sdata      start:0x8031FE78 end:0x8031FE80
 
-game/platform_dvd_drive_suite.cpp:
-	.text       start:0x80021CF4 end:0x80025550
+game/sdk_dvd.cpp:
+	.text       start:0x80021CF4 end:0x8002412C
+	.data       start:0x802A0D00 end:0x802A0E18
+	.bss        start:0x80302140 end:0x80302218
+	.sdata      start:0x8031FE80 end:0x8031FE88
+
+game/sdk_dvd_queue.cpp:
+	.text       start:0x8002412C end:0x80024324
+	.bss        start:0x80302218 end:0x80302238
+
+game/sdk_dvd_error.cpp:
+	.text       start:0x80024324 end:0x800244BC
+	.data       start:0x802A0F80 end:0x802A0FC8
+
+game/sdk_dvd_fst_load.cpp:
+	.text       start:0x800244BC end:0x800246FC
+	.data       start:0x802A0FC8 end:0x802A1038
+	.bss        start:0x80302238 end:0x803022A8
+	.sdata      start:0x8031FEC0 end:0x8031FED0
+
+game/sdk_dvd_low.cpp:
+	.text       start:0x800246FC end:0x80025550
+	.bss        start:0x803022A8 end:0x80302378
+	.sdata      start:0x8031FED0 end:0x8031FED8
 
 game/sdk_exi.cpp:
 	.text       start:0x80025550 end:0x80026E1C

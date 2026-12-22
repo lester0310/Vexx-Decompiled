@@ -1325,6 +1325,7 @@ Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions)
 | Byte-extraction instructions in another order | `(x & 0x180000) >> 19` and `(x >> 19) & 3` schedule differently | Try shift then mask (`fn_8001F5B8`) |
 | Code equal, stack buffer offset and saved registers differ | Declaration order sets both | Shuffle the declarations in a grid first, then name missing values above the buffer (`fn_8001F7C0`) |
 | 64-bit reads through `addi rN,base,8` + `lwz 4(rN)` | Loop counts bytes | `for (i = 0; i < 32; i += 8) *(unsigned long long*)&bytes[i]` (`fn_8001F388`) |
+| Retail merges `x == 4 \|\| x == 5` into `addi`/`cmplwi`/`ble` after a load in `r3`; ours compares one by one from `r0` | The field is read through a volatile pointer, so the load is not folded into the first compare | Only where an interrupt really changes the field: read it through a `volatile` view (`fn_80023E54`) |
 
 `tools/verify_unit.py` compares pooled references (`...bss.0`, `@12`, `name$34`) by section offset, only when the whole section matches.
 
