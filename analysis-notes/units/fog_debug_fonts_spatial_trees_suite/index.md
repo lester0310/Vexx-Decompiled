@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 295/350
+score: 296/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -455,6 +455,22 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     inline setter, and its pointer member has its own constructor. Left: retail has 4
     more bytes in the frame at r1+36, before `begin`. Unused 3-byte locals, real
     iterator classes and by-value iterator helpers did not reproduce it.
+
+- 2026-12-21 — Verified **295 → 296/350** strict, 13 literal-only (was 12), 0 asm,
+  DOL SHA-1 OK, no exact function lost. 14 functions are still empty stubs.
+  - **fn_80136078** (117 instructions) matches strictly. The two sign tests are stored
+    in ints and compared, and one constant is read through a `volatile` pointer because
+    retail loads it inside the loop.
+  - **fn_801240EC** 21 → literal-only exact: the loop condition calls `size()` each time,
+    the limit is a local float, and the constants are literals.
+  - **fn_801378C4** 61 → 31, **fn_8013031C** 36 → 12 (register names only),
+    **`__pp__…CConstDeepIterator`** 6 → 1 (`mr.` in retail, `cmpwi` in ours).
+  - Tried, not installed: **fn_8012C6D0 / fn_8012D0B0** reach 4 with an iterator class that
+    has an empty destructor, but the last argument then sits at r1+36, not r1+32. Forcing
+    the slot adds three dead stores (score 3).
+  - Tried, not installed: **fn_8012D338** 14 → 12. The nested call
+    `f(self, begin(list))`, with `begin` returning a 4-byte iterator by value, gives
+    retail's stack slots. The order of the node field stores is left.
 
 ## Blockers
 

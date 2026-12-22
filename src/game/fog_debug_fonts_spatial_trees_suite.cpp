@@ -546,28 +546,38 @@ extern const float lbl_8026E8AC;
 extern const float lbl_8026E8B0;
 extern const float lbl_8026E8B4;
 
+// Retail re-evaluates size() in the loop condition.
+struct FogPtrVector {
+    void* alloc;
+    char** first;
+    char** last;
+
+    unsigned int size() const { return (unsigned int)(last - first); }
+    char*& operator[](unsigned int i) { return first[i]; }
+};
+
 // 0x801240EC (284 bytes): fn_801240EC — advance timer at +0x2e0/+0x2e4,
 // accumulate heights of matching entries in lbl_802A64E0 vector into +0x2a0/+0x2a4,
 // and call fn_800F054C(self).
 void fn_801240EC(void* self, float dt) {
     char* s = (char*)self;
-    if (*(float*)(s + 0x2e0) < lbl_8026E8A8) {
+    float limit = 1.0f;
+    if (*(float*)(s + 0x2e0) < limit) {
         float next = *(float*)(s + 0x2e0) + (dt + dt);
-        float v = (next <= lbl_8026E8A8) ? next : lbl_8026E8A8;
+        float v = next <= limit ? next : limit;
         *(float*)(s + 0x2e0) = v;
         *(float*)(s + 0x2e4) = v;
     }
     char* mgr = (char*)lbl_802A64E0;
     if (mgr != 0) {
-        char** begin = *(char***)(mgr + 4);
-        unsigned int count = (unsigned int)(*(char***)(mgr + 8) - begin);
-        float before = lbl_8026E8B0;
+        FogPtrVector* items = (FogPtrVector*)mgr;
+        float before = 0.0f;
         float total = before;
         int found = 0;
-        for (unsigned int i = 0; i < count; i++) {
-            char* elem = begin[i];
+        for (unsigned int i = 0; i < items->size(); i++) {
+            char* elem = (*items)[i];
             if (*(int*)(elem + 0x58) == *(int*)(s + 0x58)) {
-                float h = *(float*)(elem + 0x98) * lbl_8026E8AC;
+                float h = *(float*)(elem + 0x98) * 0.05f;
                 total += h;
                 found = (found || elem == s);
                 if (!found) {
@@ -576,8 +586,8 @@ void fn_801240EC(void* self, float dt) {
             }
         }
         float* pos = (float*)(s + 0x2a0);
-        pos[0] = (lbl_8026E8B4 - total) + before;
-        pos[1] = lbl_8026E8B0;
+        pos[0] = (0.9f - total) + before;
+        pos[1] = 0.0f;
     }
     fn_800F054C(self);
 }
@@ -1922,7 +1932,7 @@ void __pp__Q210CActorTree18CConstDeepIteratorFv(void* self) {
         parent = *(char**)(cur + 128);
     }
     *(char**)self = sib;
-    while (parent != 0 && *(char**)self == 0) {
+    while (*(char**)self == 0 && parent != 0) {
         char* psib = *(char**)(parent + 32);
         if (psib != 0) {
             *(char**)self = psib;
@@ -7082,34 +7092,42 @@ void fn_80130310(void* self, const void* source) {
 extern "C" {
 extern const float lbl_80270340;
 
+struct PickVector {
+    void* alloc;
+    void** first;
+    void** last;
+
+    unsigned int size() const { return (unsigned int)(last - first); }
+    void*& operator[](unsigned int i) { return first[i]; }
+};
+
+struct RandomPick {
+    int mode; // 0: fixed index, 1: random, 2: cycle
+    unsigned int index;
+    int field8;
+    PickVector items;
+};
+
 // 0x8013031C (336 bytes): fn_8013031C — select element from vector at self+0xc
 // according to mode at self+0 (0=fixed, 1=random, 2=sequential wrap).
 void* fn_8013031C(void* self) {
-    char* s = (char*)self;
-    int mode = *(int*)s;
+    RandomPick* s = (RandomPick*)self;
     void* result = 0;
-    if (mode == 0) {
-        result = (*(void***)(s + 0x10))[*(int*)(s + 4)];
-    } else if (mode == 1) {
-        char* vec = s + 0xc;
-        if (*(void***)(vec + 8) > *(void***)(vec + 4)) {
-            int r = x_rand__Fv();
-            unsigned int count = (unsigned int)(*(void***)(vec + 8) - *(void***)(vec + 4));
-            unsigned int idx = (unsigned int)((float)r * lbl_80270340 * (float)count) % count;
-            *(unsigned int*)(s + 4) = idx;
-            result = (*(void***)(vec + 4))[idx];
+    if (s->mode == 0) {
+        result = s->items[s->index];
+    } else if (s->mode == 1) {
+        PickVector& v = s->items;
+        if (v.last > v.first) {
+            s->index = (int)((float)x_rand__Fv() * lbl_80270340 * (float)v.size()) % v.size();
+            result = v[s->index];
         }
-    } else if (mode == 2) {
-        char* vec = s + 0xc;
-        unsigned int cur = *(unsigned int*)(s + 4);
-        void** begin = *(void***)(vec + 4);
-        void** end = *(void***)(vec + 8);
-        result = begin[cur];
-        if (end > begin) {
-            unsigned int count = (unsigned int)(end - begin);
-            *(unsigned int*)(s + 4) = (cur + 1) % count;
+    } else if (s->mode == 2) {
+        PickVector& v = s->items;
+        result = v[s->index];
+        if (v.last > v.first) {
+            s->index = (s->index + 1) % v.size();
         } else {
-            *(unsigned int*)(s + 4) = 0;
+            s->index = 0;
         }
     }
     return result;
@@ -9260,14 +9278,17 @@ int fn_80136078(Vec3Clip* dst, int* dstCount, const Vec3Clip* src, int srcCount,
             outCount++;
             float d0 = prev->x * nx + prev->y * ny + prev->z * nz + d;
             float d1 = cur->x * nx + cur->y * ny + cur->z * nz + d;
-            if ((d0 < lbl_80271470) != (d1 < lbl_80271470)) {
-                float denom = d0 - d1;
-                float t;
-                if (denom < lbl_80271474 && denom > lbl_80271478) {
-                    t = lbl_8027147C;
+            int inside0 = !(d0 < lbl_80271470);
+            int outside1 = d1 < lbl_80271470;
+            if (inside0 == outside1) {
+                d1 = d0 - d1;
+                if (d1 < lbl_80271474 && d1 > lbl_80271478) {
+                    // Retail loads this constant inside the loop.
+                    d1 = *(volatile const float*)&lbl_8027147C;
                 } else {
-                    t = d0 / denom;
+                    d1 = d0 / d1;
                 }
+                float t = d1;
                 out->x = prev->x + t * (cur->x - prev->x);
                 out->y = prev->y + t * (cur->y - prev->y);
                 out->z = prev->z + t * (cur->z - prev->z);
@@ -9842,7 +9863,7 @@ void fn_801378C4(void* blkVoid) {
     s_mem_block_hdr* blk = (s_mem_block_hdr*)blkVoid;
     unsigned int cnt1 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt1);
-    if (blk->isHigh == 1 && lbl_8030AD50 >= (unsigned int)blk->start && lbl_8030AD50 <= (unsigned int)blk->start + (unsigned int)blk->size) {
+    if (blk->isHigh == 1 && (unsigned int)blk->start <= lbl_8030AD50 && (unsigned int)blk->start + (unsigned int)blk->size >= lbl_8030AD50) {
         lbl_8030AD50 = 0;
         s_mem_block_hdr* walk = blk->nextGlobal;
         if (walk != 0) {
@@ -9856,7 +9877,7 @@ void fn_801378C4(void* blkVoid) {
             lbl_8030AD50 = found;
         }
     }
-    if (blk->isHigh == 0 && lbl_8030AD54 >= (unsigned int)blk->start && lbl_8030AD54 <= (unsigned int)blk->start + (unsigned int)blk->size) {
+    if (blk->isHigh == 0 && (unsigned int)blk->start <= lbl_8030AD54 && (unsigned int)blk->start + (unsigned int)blk->size >= lbl_8030AD54) {
         lbl_8030AD54 = 0;
         s_mem_block_hdr* walk = blk->prevGlobal;
         if (walk != 0) {
@@ -9881,12 +9902,12 @@ void fn_801378C4(void* blkVoid) {
     int sz = blk->size;
     blk = (s_mem_block_hdr*)blk->start;
     blk->size = sz;
+    blk->start = (unsigned char*)blk;
+    blk->reqSize = 0;
     blk->isFree = 1;
     blk->isHigh = 0;
     blk->nextFree = 0;
     blk->prevFree = 0;
-    blk->start = (unsigned char*)blk;
-    blk->reqSize = 0;
     blk->prevGlobal = prevG;
     blk->nextGlobal = nextG;
     if (nextG != 0) {
@@ -9901,11 +9922,11 @@ void fn_801378C4(void* blkVoid) {
     s_mem_block_hdr* cur = blk;
     s_mem_block_hdr* prev = cur->prevGlobal;
     s_mem_block_hdr* next = cur->nextGlobal;
-    if (prev != 0 && prev->isFree != 0 && prev->start + prev->size == cur->start) {
+    if (prev != 0 && *(unsigned short*)&prev->isFree != 0 && prev->start + prev->size == cur->start) {
         prev->prevFree->nextFree = prev->nextFree;
         prev->nextFree->prevFree = prev->prevFree;
-        prev->prevFree = 0;
         prev->nextFree = 0;
+        prev->prevFree = 0;
         prev->nextGlobal = next;
         if (next != 0) {
             next->prevGlobal = prev;
@@ -9913,11 +9934,11 @@ void fn_801378C4(void* blkVoid) {
         prev->size += cur->size;
         cur = prev;
     }
-    if (next != 0 && next->isFree != 0 && cur->start + cur->size == next->start) {
+    if (next != 0 && *(unsigned short*)&next->isFree != 0 && cur->start + cur->size == next->start) {
         next->prevFree->nextFree = next->nextFree;
         next->nextFree->prevFree = next->prevFree;
-        next->prevFree = 0;
         next->nextFree = 0;
+        next->prevFree = 0;
         cur->nextGlobal = next->nextGlobal;
         if (cur->nextGlobal != 0) {
             cur->nextGlobal->prevGlobal = cur;
@@ -9929,9 +9950,9 @@ void fn_801378C4(void* blkVoid) {
     while ((sz2 >>= 1) > 0 && b < 20) {
         b++;
     }
-    cur->prevFree = (s_mem_block_hdr*)&lbl_8030AD58[b * 2];
-    cur->nextFree = (s_mem_block_hdr*)lbl_8030AD58[b * 2];
-    lbl_8030AD58[b * 2] = cur;
+    cur->prevFree = (s_mem_block_hdr*)(lbl_8030AD58 + b * 2);
+    cur->nextFree = *(s_mem_block_hdr**)(lbl_8030AD58 + b * 2);
+    *(s_mem_block_hdr**)(lbl_8030AD58 + b * 2) = cur;
     cur->nextFree->prevFree = cur;
     unsigned int cnt2 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt2);

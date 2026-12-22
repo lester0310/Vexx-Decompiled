@@ -1167,9 +1167,26 @@ Each row is verified in the named unit. See its `units/<unit>/index.md` for the 
 | All components are loaded before the first store | Compute the differences into locals, or pass them to `Set(x, y, z)` | `fn_801777d0`, `fn_8019b070` |
 | `li r9,1; andi.; bne; li r9,0; cmpwi` for a flag test | Accessor with `bool set = true; if (!(flags & f)) set = false; return set;` | `fn_801777d0` |
 | `lis` for a constant sits in a saved register across a call, with the `lfs` after it | `const float` local declared before the call; also puts the constants first in `.rodata` | `player_cliff_detection` (open) |
+| Operands of `position - lastPosition` load in the wrong order | Read the subtracted vector through a `const vector3&` accessor | `player_dive_strike` |
+| Table entry read with `lbzx`/`lhzx` | `table[index].member` each time, not a `const T&` to the entry; an `unsigned char` flag, since `bool` normalises | `DeterminePauseMenuHintText` |
+| Constructed points are copied from stack temporaries into an array | `const vector2 points[8] = { vector2(..), .. }`; without `const` the temporaries are elided | `fn_8015d888` |
+| End points of a blend are loaded before the cosine call | Pass them by value to an inline `Ease(from, to, t)` that calls the cosine itself | `fn_8015e43c` |
+| A zero-check ternary flips its branch once `0.0` is external | `if (v == zero) r = zero; else r = v;` | `fn_80165884` |
+| `li r0,1; stb` shares its `1` with the next flag accessor | Inline setter `void SetFlag(bool on)` | `fn_80165884` |
+| A colour is copied to a second slot before `UNREF` | Pass it through two by-value inlines | `fn_80174ca4` |
 
 The masked diff hides float values. Compare `.rodata` with retail before promoting: `fn_8019b070` had
 zero masked differences with three wrong constants.
+
+Before adding a `.rodata` split, check three things. A failed link prints only exit code 99.
+
+- **The end is 8-byte aligned, or the object has no `double`.** The section is padded to 8 bytes and would push
+  the next unit (`DeterminePauseMenuHintText`). If it does not fit, own only the pooled `double` and keep
+  the other constants external.
+- **No 4-byte zero constant is left alone in a gap next to the split.** The splitter drops it as padding and its
+  symbol becomes undefined (`fn_80165884`).
+- **No symbol crosses the split ends.** Some float symbols in `symbols.txt` are declared too long. Cut them at the
+  constant and add a symbol for the rest (`fn_8015d888`, `fn_80174ca4`).
 
 ## Struct copied from the stack with no store forwarding (2026-12-21)
 
@@ -1190,3 +1207,18 @@ zero masked differences with three wrong constants.
 - **Lever:** nest the tests: `if (x != 0) { if (x != 1) f(); }`. Joining them with `&&`
   lets the compiler fold them into a range check.
 - **Evidence:** `fn_80128CF4` (264/264).
+
+## Constant loaded inside the loop instead of before it (2026-12-21)
+
+- **Symptom:** retail has the `lis`/`lfs` of a constant in the loop body; ours moves it
+  in front of the loop.
+- **Lever:** read it through a volatile pointer: `x = *(volatile const float*)&lbl;`. It
+  gives the retail bytes, but the original source probably looked different.
+- **Evidence:** `fn_80136078` (117/117).
+
+## Vector size recomputed in the loop condition (2026-12-21)
+
+- **Symptom:** retail has an extra register copy of the element count before the loop.
+- **Lever:** use a small vector class and write `i < v->size()` and `(*v)[i]`; do not cache
+  the count or the first pointer in locals.
+- **Evidence:** `fn_801240EC` (exact code, literal pool open).
