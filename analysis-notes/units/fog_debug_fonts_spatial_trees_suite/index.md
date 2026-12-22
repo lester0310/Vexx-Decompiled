@@ -500,6 +500,12 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   - Functional only: `x_sqrt__Ff`, `x_1oversqrt__Ff`, `x_asin__Ff`. Retail is
     hand-written paired-single assembly with fixed registers; ours uses the
     `__builtin_ps_*` builtins and spills at each float/PS conversion.
+- 2026-12-21: wrote the last empty stub, `Spawn__7CEffect…` (CEffect::Spawn): 447
+  instructions against 446, 130 raw differences, 18 when register names and stack offsets are
+  ignored. Our frame is 16 bytes larger: retail copies the `begin()` iterator from a
+  temporary (0x98) and computes the item address before constructing the spawn record.
+  Strict stays **298/350**, literal-only 16. No stubs are left in the unit: the 3
+  remaining placeholder bodies are 4-byte `blr` functions in retail.
 
 ## Blockers
 
