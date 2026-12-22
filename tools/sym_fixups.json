@@ -2049,6 +2049,12 @@
    "m_EmptyData__Q25x_std6string"
   ]
  ],
+ "resource_pak_manager.o": [
+  [
+   "CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
+  ]
+ ],
  "enemies_respawner_tracker_proxy.o": [
   [
    "SetNumberOfReincarnationsLeft__8CCreatureFi",

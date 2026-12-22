@@ -46,8 +46,8 @@ template <class T> struct vector {
     static inline void copyItems(const T* from, unsigned int count, T* to) {
         for (; count != 0; --count) {
             *to = *from;
-            ++from;
             ++to;
+            ++from;
         }
     }
     static inline void destroyItems(T* item, unsigned int count) {
@@ -191,6 +191,47 @@ template <class T> struct vector {
             constructCopiesBackward(last - 1, count, first + newLength - 1);
             copyItemsBackward(last + ~count, rest, last - 1);
             fillItems(first + index, count, value);
+        }
+        last = first + newLength;
+    }
+
+    // Inserts `count` items copied from `values` at `index`.
+    inline void insertRange(unsigned int index, unsigned int count, const T* values) {
+        T* oldLast = last;
+        T* oldFirst = first;
+        unsigned int length = static_cast<unsigned int>(oldLast - oldFirst);
+        if (count == 0)
+            return;
+        unsigned int space = static_cast<unsigned int>(capacity - oldFirst);
+        unsigned int newLength = length + count;
+        unsigned int tail = length - index;
+        if (space < newLength) {
+            unsigned int newSpace = newLength;
+            if (newSpace < 128 / sizeof(T))
+                newSpace = 128 / sizeof(T);
+            unsigned int doubled = space + space;
+            if (newSpace < doubled)
+                newSpace = doubled;
+            T* newFirst = allocateItems(newSpace);
+            capacity = newFirst + newSpace;
+            first = newFirst;
+            last = newFirst;
+            constructCopies(oldFirst, index, first);
+            constructCopies(values, count, first + index);
+            constructCopies(oldFirst + index, tail, first + (index + count));
+            for (T* item = oldFirst; item < oldLast; ++item)
+                item->~T();
+            deallocate(oldFirst);
+        } else if (count >= tail) {
+            unsigned int extra = count - tail;
+            constructCopiesBackward(last - 1, tail, first + newLength - 1);
+            constructCopies(values + tail, extra, first + (index + tail));
+            copyItems(values, tail, first + index);
+        } else {
+            unsigned int rest = length - index - count;
+            constructCopiesBackward(last - 1, count, first + newLength - 1);
+            copyItemsBackward(last + ~count, rest, last - 1);
+            copyItems(values, count, first + index);
         }
         last = first + newLength;
     }

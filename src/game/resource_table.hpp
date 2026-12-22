@@ -4,6 +4,7 @@
 // Resource tables and the counted handles into them.
 #include "game/x_vector.hpp"
 #include "game/x_list.hpp"
+#include "game/x_text.hpp"
 
 extern "C" {
 void ignore_arena_count__FRCUi(const unsigned int&);
@@ -16,12 +17,29 @@ enum {
     kResourceUnloaded = 0xFFFF
 };
 
+struct ResourcePak {
+    int word0;
+    int size;                       // 4
+    int word8;
+    unsigned int hash;              // 12: crc32 of the path
+    int users;                      // 16
+    virtual ~ResourcePak();
+};
+struct ResourceLoader {
+    int words[5];
+    virtual void Slot1();           // 20: table of virtual functions
+    virtual void Slot2();
+    virtual void Release(unsigned int state);
+    virtual void Slot4();
+    virtual void* Resolve(unsigned int state);
+};
+
 struct ResourceEntry {
     int references;
     unsigned int state;             // 4: a pointer, or 0xFFFD to 0xFFFF
     int word8;
     unsigned int hash;              // 12: crc32 of the name
-    int loaded;                     // 16
+    ResourcePak* pak;               // 16
     bool IsPending() const { return !(state - kResourceFailed > 2); }
     bool Is(unsigned int value) const { return state == value; }
 };
@@ -34,16 +52,21 @@ struct ResourceRequest {
 
 struct ResourceTable {
     x_std::vector<ResourceEntry> entries;
-    int words16[9];
+    x_std::list<ResourcePak*> paks;         // 16
+    int pakBytes;                           // 36
+    ResourceLoader* loader;                 // 40
+    int words44[2];
     x_std::list<ResourceRequest> requests;  // 52
 
     virtual void Slot1();                   // 72: table of virtual functions
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void Dispose(unsigned int index);
+    virtual ResourcePak* OpenPak(const char* path, int argument, unsigned int hash);
     virtual void Slot4();
     virtual void Unload(unsigned int index);
     virtual void Load(unsigned int index, const char* source);
 
+    ResourceEntry* EntryAt(unsigned int index) { return entries.first + index; }
+    ResourceEntry& At(unsigned int index) { return *EntryAt(index); }
     void Check(unsigned int index) const {
         ignore_arena_count__FRCUi(index);
         UNREF__FRCUi(this);
@@ -67,6 +90,191 @@ template <ResourceCount add, ResourceCount release> struct ResourceHandle {
     ResourceHandle(unsigned int index_, ResourceTable* table_) : index(index_), table(table_) { table->AddReference(index); }
     ResourceHandle(const ResourceHandle& other) : index(other.index), table(other.table) { add(table, index); }
     ~ResourceHandle() { release(table, index); }
+    ResourceHandle& operator=(const ResourceHandle& other) {
+        if (&other != this) {
+            table->Release(index);
+            table = other.table;
+            index = other.index;
+            table->AddReference(index);
+        }
+        return *this;
+    }
 };
+
+struct Pair { int first, second; };
+
+extern "C" {
+void fn_80229C24(ResourceTable*, unsigned int);
+void fn_0x80229BAC(ResourceTable*, unsigned int);
+void fn_80229D70(ResourceTable*, unsigned int);
+void fn_0x80229CF8(ResourceTable*, unsigned int);
+void fn_80229EBC(ResourceTable*, unsigned int);
+void fn_0x80229E44(ResourceTable*, unsigned int);
+void fn_8022A008(ResourceTable*, unsigned int);
+void fn_0x80229F90(ResourceTable*, unsigned int);
+}
+typedef ResourceHandle<fn_80229C24, fn_0x80229BAC> HandleA;
+typedef ResourceHandle<fn_80229D70, fn_0x80229CF8> HandleB;
+typedef ResourceHandle<fn_80229EBC, fn_0x80229E44> HandleC;
+typedef ResourceHandle<fn_8022A008, fn_0x80229F90> HandleD;
+
+struct SharedBuffer {
+    int size;
+    int words4[17];
+    const char* data;               // 72
+};
+struct LoadBuffer;
+struct ResourceReceiver {
+    int words[11];
+    void (*receive)(const char*, int, void*);  // 44
+};
+extern "C" {
+extern LoadBuffer* lbl_802A7E40;
+void fn_801F6D08();
+extern void* (*_STDIO_Open)(const char*, const char*);
+extern int (*_STDIO_FileLength)(void*);
+extern int (*lbl_802A6738)(void*, const void*, int);
+extern void (*_STDIO_Close)(void*);
+// Strings shared with resource_pak_manager, which owns them.
+extern const char lbl_8025B0D4[];   // "rb"
+extern const char lbl_8025B0D8[];   // allocation tag
+}
+struct LoadBuffer {
+    SharedBuffer* buffer;
+    static inline LoadBuffer* Get() {
+        if (!lbl_802A7E40)
+            fn_801F6D08();
+        return lbl_802A7E40;
+    }
+    static inline const char* Data() {
+        SharedBuffer* buffer = Get()->buffer;
+        if (!buffer)
+            return 0;
+        return buffer->data;
+    }
+    static inline int Size() {
+        LoadBuffer* self = Get();
+        return self->buffer ? self->buffer->size : 0;
+    }
+};
+
+struct NamedLists;
+extern "C" void fn_80055960(NamedLists*, const NamedLists&);
+extern "C" void fn_0x802235C0(void*, int);
+extern "C" void fn_0x8022A26C(x_std::vector<Pair>*, int);
+extern "C" void* fn_80138710(unsigned int, const char*, int);
+extern "C" void __dt__8CPosTypeFv(void*);
+
+// A name with two vectors.
+struct NamedLists {
+    int words[4];
+    Text name;                      // 16
+    int first[4];                   // 20
+    int second[4];                  // 36, a vector of pairs
+    NamedLists(const NamedLists& other) { fn_80055960(this, other); }
+    ~NamedLists() {
+        fn_0x8022A26C(reinterpret_cast<x_std::vector<Pair>*>(second), 2);
+        fn_0x802235C0(first, 2);
+        name.Free();
+    }
+};
+// The same vector, with its storage from the game heap.
+struct NamedListsVector : x_std::vector<NamedLists> {
+    // Frees a block and clears the pointer to it.
+    static inline void releaseStorage(NamedLists* block) {
+        if (block)
+            __dt__8CPosTypeFv(block);
+        block = 0;
+    }
+    void reserve(unsigned int count) {
+        NamedLists* oldFirst = first;
+        unsigned int space = static_cast<unsigned int>(capacity - oldFirst);
+        if (space >= count)
+            return;
+        NamedLists* oldLast = last;
+        if (count < 128 / sizeof(NamedLists))
+            count = 128 / sizeof(NamedLists);
+        unsigned int doubled = space + space;
+        if (count < doubled)
+            count = doubled;
+        NamedLists* newFirst = static_cast<NamedLists*>(fn_80138710(count * sizeof(NamedLists), lbl_8025B0D8, 0));
+        NamedLists* newLast = newFirst + (oldLast - oldFirst);
+        capacity = newFirst + count;
+        first = newFirst;
+        last = newLast;
+        for (NamedLists *to = newFirst, *from = oldFirst; to < newLast; ++to, ++from)
+            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(to)) NamedLists(*from);
+        for (NamedLists* item = oldFirst; item < oldLast; ++item)
+            item->~NamedLists();
+        releaseStorage(oldFirst);
+    }
+};
+struct NameText;
+extern "C" void __ct__Q25x_std6stringFRCQ25x_std6string(NameText*, const NameText&);
+extern "C" NameText* __as__Q25x_std6stringFRCQ25x_std6string(NameText*, const NameText&);
+struct NameText {
+    int word;
+    NameText(const NameText& other) { __ct__Q25x_std6stringFRCQ25x_std6string(this, other); }
+    ~NameText() { reinterpret_cast<Text*>(this)->Free(); }
+    NameText& operator=(const NameText& other) { return *__as__Q25x_std6stringFRCQ25x_std6string(this, other); }
+};
+
+extern "C" {
+int fn_800ACD94(const char*, const ResourceTable*);
+int fn_800ACE48(ResourceTable*);
+unsigned int x_strlen__FPCc(const char*);
+unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int, unsigned int);
+void fn_80228648(x_std::vector<ResourceEntry>*, unsigned int);
+}
+
+// The three functions retail repeats for every resource type:
+//   makeHandle: handle of a named entry; a name that is new gets a slot of its own
+//   readFile:   reads a file into the shared buffer when it fits, then hands it to the receiver
+//   loadHandle: handle of a named resource; an unloaded entry is loaded from the source
+#define DEFINE_RESOURCE_TYPE(Handle, makeHandle, readFile, loadHandle) \
+Handle makeHandle(ResourceTable* table, const char* name) { \
+    int found = fn_800ACD94(name, table); \
+    if (found != -1) \
+        return Handle(found, table); \
+    int slot = fn_800ACE48(table); \
+    ResourceEntry local; \
+    ResourceEntry& entry = local; \
+    entry.references = 0; \
+    entry.state = kResourceNone; \
+    entry.word8 = 0; \
+    entry.hash = x_crc32__FPCUcUiUi(name, x_strlen__FPCc(name), 0); \
+    entry.pak = 0; \
+    if (slot == -1) { \
+        if (table->entries.capacity <= table->entries.last) \
+            fn_80228648(&table->entries, table->entries.size() + 1); \
+        table->entries.append(entry); \
+        return Handle(table->entries.size() - 1, table); \
+    } \
+    ResourceEntry& target = table->entries.first[slot]; \
+    target = entry; \
+    return Handle(slot, table); \
+} \
+void readFile(ResourceReceiver* self, void* data, const char* name) { \
+    int read = 0; \
+    void* file = _STDIO_Open(name, lbl_8025B0D4); \
+    int length = _STDIO_FileLength(file); \
+    const char* buffer = LoadBuffer::Data(); \
+    if (LoadBuffer::Size() - 0x4000 >= length) \
+        read = lbl_802A6738(file, buffer, length); \
+    else \
+        buffer = name; \
+    _STDIO_Close(file); \
+    self->receive(buffer, read, data); \
+} \
+Handle loadHandle(ResourceTable* table, const char* source) { \
+    Handle handle = makeHandle(table, source); \
+    unsigned int index = handle.index; \
+    ResourceEntry& entry = table->Entry(index); \
+    if (entry.state != kResourceUnloaded && entry.IsPending()) { \
+        entry.state = kResourceUnloaded; \
+        table->Load(index, source); \
+    } \
+    return handle; \
+}
 
 #endif

@@ -15,10 +15,47 @@ template <class T> struct list {
         T value;                    // 8
     };
 
+    struct iterator {
+        link* position;
+        iterator(link* p) : position(p) {}
+        T& operator*() const { return static_cast<node*>(static_cast<void*>(position))->value; }
+        iterator& operator++() {
+            position = position->next;
+            return *this;
+        }
+        bool operator!=(const iterator& other) const { return position != other.position; }
+    };
+
     allocator alloc;
     int unused4;
     link root;                      // 8
     unsigned int count;             // 16
+
+    iterator begin() { return iterator(root.next); }
+    iterator end() { return iterator(&root); }
+
+    inline iterator erase(iterator position) {
+        link* entry = position.position;
+        if (entry != &root) {
+            position.position = position.position->next;
+            link* next = entry->next;
+            link* previous = entry->previous;
+            next->previous = previous;
+            previous->next = next;
+            --count;
+            static_cast<node*>(static_cast<void*>(entry))->value.~T();
+            deallocate(entry);
+        }
+        return position;
+    }
+    inline void remove(const T& value) {
+        for (iterator it = begin(); it != end();) {
+            if (*it == value)
+                it = erase(it);
+            else
+                ++it;
+        }
+    }
 
     static inline void insertBefore(link* position, link* entry) {
         link* previous = position->previous;
