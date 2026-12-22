@@ -68,6 +68,29 @@ struct ActorTreeIter {
     void* tree;
 };
 
+struct DeepNode {
+    char base[32];
+    DeepNode* sibling;
+    char field24[88];
+    DeepNode* parent;
+    DeepNode* altParent;
+    DeepNode* firstChild;
+    DeepNode* lastChild;
+    int childCount;
+};
+
+struct DeepIterator {
+    DeepNode* node;
+};
+
+static inline DeepNode* Parent(const DeepNode* n) {
+    return n->parent ? n->parent : n->altParent;
+}
+
+static inline DeepNode* FirstChild(const DeepNode* n) {
+    return n->childCount != 0 ? n->firstChild : 0;
+}
+
 extern "C" {
 extern void fn_80248AE8(void*, void*, const ActorTreeIter*, int, ...);
 
@@ -108,36 +131,26 @@ void RemoveActor__10CActorTreeFP6CActor(void* self, void* actor) {
 // 0x80126E14 (152 bytes): __pp__Q210CActorTree18CConstDeepIteratorFv — advance
 // deep iterator: first child if non-empty, else next sibling, else climb parent
 // chain until a node with a next sibling is found.
-void __pp__Q210CActorTree18CConstDeepIteratorFv(void* self) {
-    char* cur = *(char**)self;
-    char* child = 0;
-    if (*(int*)(cur + 140) != 0) {
-        child = *(char**)(cur + 132);
-    }
+void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator* self) {
+    DeepNode* cur = self->node;
+    DeepNode* child = FirstChild(cur);
     if (child != 0) {
-        *(char**)self = child;
+        self->node = child;
         return;
     }
-    char* sib = *(char**)(cur + 32);
-    if (sib != 0) {
-        *(char**)self = sib;
+    DeepNode* sibling = cur->sibling;
+    if (sibling != 0) {
+        self->node = sibling;
         return;
     }
-    char* parent = *(char**)(cur + 124);
-    if (parent == 0) {
-        parent = *(char**)(cur + 128);
-    }
-    *(char**)self = sib;
-    while (*(char**)self == 0 && parent != 0) {
-        char* psib = *(char**)(parent + 32);
-        if (psib != 0) {
-            *(char**)self = psib;
+    DeepNode* parent = Parent(cur);
+    self->node = sibling;
+    while (self->node == 0 && parent != 0) {
+        sibling = parent->sibling;
+        if (sibling != 0) {
+            self->node = sibling;
         } else {
-            char* pp = *(char**)(parent + 124);
-            if (pp == 0) {
-                pp = *(char**)(parent + 128);
-            }
-            parent = pp;
+            parent = Parent(parent);
         }
     }
 }
