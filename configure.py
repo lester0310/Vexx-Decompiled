@@ -881,7 +881,7 @@ config.libs = [
         Object(Matching, "game/fn_801746a0.cpp"),
         Object(Matching, "game/fn_80174920.cpp"),
         Object(Matching, "game/cplayerobject_orientplayeroncliff.cpp"),
-        Object(NonMatching, "game/fn_80174ca4.cpp"),
+        Object(Matching, "game/fn_80174ca4.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_801752f4.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_80175520.cpp"),
         Object(Matching, "game/fn_80175754.cpp", extra_cflags=["-mps-float"]),

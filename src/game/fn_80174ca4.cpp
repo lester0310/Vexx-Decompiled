@@ -1,230 +1,299 @@
-// Vexx (GJXP51) - Span Area 1: fn_80174ca4
+// Vexx (GJXP51) - fn_80174ca4
 // Address: 0x80174CA4 - 0x801752F4 (size 0x650)
-// Symbol: fn_80174CA4 (fn_80174CA4)
+// Symbol: fn_80174CA4
+//
+// PS2 name: CPlayerObject::GrabLedge (medium). Built with -mps-float.
+// Owns .rodata 0x8027A464-0x8027A47C, so the float constants must stay literals.
+// Member names are descriptive.
+
+extern "C" float x_1oversqrt__Ff(float);
 
 struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    bool operator!=(const vector3& v) const { return x != v.x || y != v.y || z != v.z; }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    void Clear() { x = y = z = 0.0f; }
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    // Falls back to a scaled copy when the vector is too short to normalise directly.
+    bool Normalize() {
+        float lengthSquared = LengthSquared();
+        if (lengthSquared >= 1e-07f) {
+            lengthSquared = x_1oversqrt__Ff(lengthSquared); // same variable, now the scale
+            *this *= lengthSquared;
+            return true;
+        }
+        float bigX = x * 1e+06f;
+        float bigY = y * 1e+06f;
+        float bigZ = z * 1e+06f;
+        lengthSquared = bigX * bigX + bigY * bigY + bigZ * bigZ;
+        if (lengthSquared >= 1e-07f) {
+            lengthSquared = x_1oversqrt__Ff(lengthSquared);
+            Set(bigX * lengthSquared, bigY * lengthSquared, bigZ * lengthSquared);
+            return true;
+        }
+        return false;
+    }
 };
 
 struct color {
     unsigned char r, g, b, a;
+
+    color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) {
+        a = a_;
+        b = b_;
+        g = g_;
+        r = r_;
+    }
 };
 
+struct CLevel;
+struct CActor;
+struct CPlayerObject;
+struct CRailing;
+
 struct CCollision {
-    char pad[0x70];
+    int m_hasEdge;      // 0
+    char pad4[24 - 4];
+    vector3 m_position; // 24
+    char pad24[52 - 36];
+    int m_surface;      // 52
+    char pad38[80 - 56];
+    CActor* m_actor;    // 80
+    char pad54[92 - 84];
+    int m_edge;         // 92
+    char pad60[104 - 96];
+
+    CCollision() {}
+    const vector3& Position() const { return m_position; }
+};
+
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
 };
 
 extern "C" {
 extern const vector3 m_ZeroVector__6CActor;
-extern const vector3 lbl_8031E3CC;
-extern const float lbl_8027A464; // 0.0f
-extern const float lbl_8027A468; // 0.1f
-extern const float lbl_8027A46C; // -1.6f
-extern const float lbl_8027A470; // 1e-07f
-extern const float lbl_8027A474; // 1e+06f
-extern const float lbl_8027A478; // 0.3f
-
-int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-    void* level, CCollision& col, void* actor, int flags, const vector3& start, const vector3& dir, float radius);
-vector3* FaceNormal__10CCollisionCFv(vector3* outNormal, const CCollision* col);
-void UNREF_color(const color&) __asm__("UNREF_color");
-int fn_80199054(void*, void*);
-void SetCollides__6CActorFi(void*, int);
-void fn_8011B180(vector3*, void*, int);
-float x_1oversqrt__Ff(float);
-int fn_801EAE7C(void*, const vector3&, const vector3&);
-int fn_80188234(void*, float);
-void fn_80174920(void*);
-void fn_8017416C(vector3*, void*);
-void SetPosition__6CActorFRC7vector3(void*, const vector3&);
-void AddPhysics__6CActorFv(void*);
-
-static inline bool normalizeVec(vector3& v) {
-    float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
-    if (lenSq > lbl_8027A470) {
-        float inv = x_1oversqrt__Ff(lenSq);
-        v.x *= inv;
-        v.y *= inv;
-        v.z *= inv;
-        return true;
-    }
-    float scaledX = v.x * lbl_8027A474;
-    float scaledY = v.y * lbl_8027A474;
-    float scaledZ = v.z * lbl_8027A474;
-    float lenSq2 = scaledX * scaledX + scaledY * scaledY + scaledZ * scaledZ;
-    if (lenSq2 > lbl_8027A470) {
-        float inv2 = x_1oversqrt__Ff(lenSq2);
-        v.x = scaledX * inv2;
-        v.y = scaledY * inv2;
-        v.z = scaledZ * inv2;
-        return true;
-    }
-    return false;
+extern const vector3 lbl_8031E3CC; // offset of the grabbing hands
+int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int flags, const vector3& start, const vector3& move, float radius);
+vector3 FaceNormal__10CCollisionCFv(const CCollision*);
+void UNREF_color(const color&); // UNREF<color>, renamed by tools/sym_fixups.json
+int fn_80199054(CPlayerObject*, const CCollision&);
+void SetCollides__6CActorFi(CActor*, int);
+vector3 fn_8011B180(const CCollision*, int edge); // direction of an edge
+int fn_801EAE7C(void*, const vector3& from, const vector3& to);
+int fn_80188234(CPlayerObject*, float);
+void fn_80174920(CPlayerObject*);
+vector3 fn_8017416C(const CPlayerObject*); // where the player hangs
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+void AddPhysics__6CActorFv(CActor*);
 }
 
-int fn_80174CA4(char* self, int unused, char* hitInfo) {
-    char* phys = *(char**)(self + 276);
-    const vector3* vel = (phys != 0) ? (const vector3*)(phys + 28) : &m_ZeroVector__6CActor;
+struct CActor {
+    char pad0[72];
+    vector3 m_position;     // 72
+    char pad54[88 - 84];
+    CLevel* m_level;        // 88
+    char pad5C[276 - 92];
+    CPhysics* m_physics;    // 276
+    int m_280;
+    vector3 m_acceleration; // 284
+    char pad128[608 - 296];
 
-    if (vel->y > lbl_8027A464) return 0;
-    if (*(float*)(self + 3252) > lbl_8027A464) return 0;
-    if (*(int*)(self + 2220) == 2) return 0;
+    virtual void slot01();
+    virtual void slot02();
+    virtual void slot03();
+    virtual void slot04();
+    virtual void slot05();
+    virtual void slot06();
+    virtual void slot07();
+    virtual void slot08();
+    virtual void slot09();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void slot17();
+    virtual void slot18();
+    virtual void slot19();
+    virtual void slot20();
+    virtual void slot21();
+    virtual void slot22();
+    virtual void slot23();
+    virtual void slot24();
+    virtual void slot25();
+    virtual void slot26();
+    virtual void slot27();
+    virtual void slot28();
+    virtual void slot29();
+    virtual void slot30();
+    virtual void slot31();
+    virtual void slot32();
+    virtual void slot33();
+    virtual void slot34();
+    virtual void slot35();
+    virtual void slot36();
+    virtual void slot37();
+    virtual void slot38();
+    virtual void slot39();
+    virtual void slot40();
+    virtual void slot41();
+    virtual void slot42();
+    virtual void slot43();
+    virtual void slot44();
+    virtual void slot45();
+    virtual void slot46();
+    virtual void slot47();
+    virtual void slot48();
+    virtual void slot49();
+    virtual void slot50();
+    virtual void slot51();
+    virtual void slot52();
+    virtual void slot53();
+    virtual void slot54();
+    virtual void slot55();
+    virtual void slot56();
+    virtual void slot57();
+    virtual void slot58();
+    virtual void slot59();
+    virtual void slot60();
+    virtual void slot61();
+    virtual void slot62();
+    virtual void slot63();
+    virtual void slot64();
+    virtual void slot65();
+    virtual void slot66();
+    virtual void slot67();
+    virtual void slot68();
+    virtual void slot69();
+    virtual void slot70();
+    virtual void slot71();
+    virtual void slot72();
+    virtual void slot73();
+    virtual void slot74();
+    virtual void slot75();
+    virtual void SetState(int); // +608
 
-    vector3 start = *(vector3*)(self + 72);
-    start.x += lbl_8031E3CC.x;
-    start.y += lbl_8031E3CC.y;
-    start.z += lbl_8031E3CC.z;
-
-    const vector3* hitPos = (const vector3*)(hitInfo + 24);
-    vector3 dir;
-    dir.x = hitPos->x - start.x;
-    dir.y = hitPos->y - start.y;
-    dir.z = hitPos->z - start.z;
-
-    CCollision col;
-    void* level = *(void**)(self + 88);
-    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            level, col, self, 3, start, dir, 0.0f))
-    {
-        if (*(int*)(hitInfo + 52) != *(int*)((char*)&col + 52)) {
-            return 0;
+    const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector__6CActor; }
+    CPhysics& Physics() {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
         }
-        vector3 n1, n2;
-        FaceNormal__10CCollisionCFv(&n1, &col);
-        FaceNormal__10CCollisionCFv(&n2, (CCollision*)hitInfo);
-        if (n1.x != n2.x || n1.y != n2.y || n1.z != n2.z) {
+        return *m_physics;
+    }
+};
+
+struct CPlayerObject : CActor {
+    char pad264[2220 - 612];
+    int m_mode;          // 2220
+    char pad8B0[2832 - 2224];
+    int m_2832;
+    int m_2836;
+    char padB18[3252 - 2840];
+    float m_grabDelay;   // 3252
+    char padCB8[14340 - 3256];
+    int m_ledgeProbe;    // 14340
+};
+
+// Debug drawing, compiled out.
+static inline void Unused(color c) { UNREF_color(c); }
+static inline void DrawSphere(const vector3&, float, color c) { Unused(c); }
+
+// Grabs the ledge that was hit, when the way to it is free, there is room below, and both hands find an edge.
+extern "C" int fn_80174CA4(CPlayerObject* self, CActor*, const CCollision& hit) {
+    if (self->Velocity().y > 0.0f || self->m_grabDelay > 0.0f || self->m_mode == 2) {
+        return 0;
+    }
+    vector3 start = self->m_position;
+    start += lbl_8031E3CC;
+    vector3 move = hit.Position();
+    move -= start;
+    CCollision blocking;
+    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, blocking, self, 3, start, move, 0.0f)) {
+        if (hit.m_surface != blocking.m_surface || FaceNormal__10CCollisionCFv(&blocking) != FaceNormal__10CCollisionCFv(&hit)) {
             return 0;
         }
     }
-
-    vector3 spherePos = *(vector3*)(self + 72);
-    spherePos.y = hitPos->y;
-
-    vector3 sphereDir;
-    sphereDir.x = lbl_8027A464;
-    sphereDir.y = lbl_8027A46C;
-    sphereDir.z = lbl_8027A464;
-
-    color c1, c2;
-    c1.r = 0; c1.g = 0; c1.b = 0xFF; c1.a = 0;
-    UNREF_color(c1);
-
-    vector3 probeTarget;
-    probeTarget.x = spherePos.x + sphereDir.x;
-    probeTarget.y = spherePos.y + sphereDir.y;
-    probeTarget.z = spherePos.z + sphereDir.z;
-
-    c2.r = 0; c2.g = 0xFF; c2.b = 0; c2.a = 0;
-    UNREF_color(c2);
-
-    CCollision col2;
-    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            level, col2, self, 3, spherePos, sphereDir, lbl_8027A468))
-    {
-        if (*(int*)((char*)&col2 + 80) != 0) {
-            if (fn_80199054(self, &col2) == 0) {
+    vector3 top = self->m_position;
+    top.y = hit.Position().y;
+    CCollision below;
+    const float radius = 0.1f;
+    vector3 down(0.0f, -1.6f, 0.0f);
+    DrawSphere(top, radius, color(0, 0, 255, 0));
+    DrawSphere(top + down, radius, color(0, 255, 0, 0));
+    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, below, self, 3, top, down, radius) && below.m_actor && !fn_80199054(self, below)) {
+        SetCollides__6CActorFi(self, 1);
+        return 0;
+    }
+    SetCollides__6CActorFi(self, 0);
+    if (hit.m_hasEdge || hit.m_edge >= 0) {
+        vector3 raw = fn_8011B180(&hit, hit.m_edge);
+        vector3 edge = raw;
+        if (edge.Normalize()) {
+            vector3 side = hit.Position() - self->m_position;
+            side.Normalize();
+            // turn a quarter in the ground plane
+            float x = side.x;
+            side.x = -side.z;
+            side.z = x;
+            if (side.Dot(edge) < 0.0f) {
+                edge.Negate();
+            }
+            vector3 half = edge * 0.3f;
+            if (!fn_801EAE7C(&self->m_ledgeProbe, hit.Position() - half, hit.Position() + half)) {
                 SetCollides__6CActorFi(self, 1);
                 return 0;
             }
         }
     }
-
-    SetCollides__6CActorFi(self, 0);
-
-    if (*(int*)hitInfo == 0 && *(int*)(hitInfo + 92) < 0) {
-        goto fallthrough;
-    }
-
-    {
-        vector3 v1;
-        fn_8011B180(&v1, hitInfo, *(int*)(hitInfo + 92));
-        vector3 v2 = v1;
-        if (!normalizeVec(v2)) {
-            goto fallthrough;
-        }
-
-        vector3 vDelta;
-        vDelta.x = *(float*)(hitInfo + 24) - *(float*)(self + 72);
-        vDelta.y = *(float*)(hitInfo + 28) - *(float*)(self + 76);
-        vDelta.z = *(float*)(hitInfo + 32) - *(float*)(self + 80);
-
-        float lenSq = vDelta.x * vDelta.x + vDelta.y * vDelta.y + vDelta.z * vDelta.z;
-        if (lenSq > lbl_8027A470) {
-            float inv = x_1oversqrt__Ff(lenSq);
-            vDelta.x *= inv;
-            vDelta.y *= inv;
-            vDelta.z *= inv;
-        } else {
-            float sx = vDelta.y * lbl_8027A474;
-            float sy = vDelta.x * lbl_8027A474;
-            float sz = vDelta.z * lbl_8027A474;
-            float lenSq2 = sx * sx + sy * sy + sz * sz;
-            if (lenSq2 > lbl_8027A470) {
-                float inv2 = x_1oversqrt__Ff(lenSq2);
-                vDelta.x = sy * inv2;
-                vDelta.y = sx * inv2;
-                vDelta.z = sz * inv2;
-            }
-        }
-
-        float dot = -vDelta.z * v2.x + vDelta.y * v2.y + vDelta.x * v2.z;
-        vDelta.x = -vDelta.z;
-        vDelta.z = vDelta.x;
-        if (dot < lbl_8027A464) {
-            v2.x = -v2.x;
-            v2.y = -v2.y;
-            v2.z = -v2.z;
-        }
-
-        vector3 vScaled;
-        vScaled.x = v2.x * lbl_8027A478;
-        vScaled.y = v2.y * lbl_8027A478;
-        vScaled.z = v2.z * lbl_8027A478;
-
-        vector3 p1, p2;
-        p2.x = *(float*)(hitInfo + 24) + vScaled.x;
-        p2.y = *(float*)(hitInfo + 28) + vScaled.y;
-        p2.z = *(float*)(hitInfo + 32) + vScaled.z;
-
-        p1.x = *(float*)(hitInfo + 24) - vScaled.x;
-        p1.y = *(float*)(hitInfo + 28) - vScaled.y;
-        p1.z = *(float*)(hitInfo + 32) - vScaled.z;
-
-        if (fn_801EAE7C(self + 14340, p1, p2) == 0) {
-            SetCollides__6CActorFi(self, 1);
-            return 0;
-        }
-    }
-
-fallthrough:
-    if (fn_80188234(self, lbl_8027A464) == 0) {
+    if (fn_80188234(self, 0.0f)) {
         SetCollides__6CActorFi(self, 1);
-        fn_80174920(self);
-        vector3 newPos;
-        fn_8017416C(&newPos, self);
-        SetPosition__6CActorFRC7vector3(self, newPos);
-        if (*(void**)(self + 276) == 0) {
-            AddPhysics__6CActorFv(self);
-        }
-        char* pPhys = *(char**)(self + 276);
-        *(float*)(pPhys + 28) = lbl_8027A464;
-        *(float*)(pPhys + 32) = lbl_8027A464;
-        *(float*)(pPhys + 36) = lbl_8027A464;
-        *(float*)(self + 284) = lbl_8027A464;
-        *(float*)(self + 288) = lbl_8027A464;
-        *(float*)(self + 292) = lbl_8027A464;
-
-        char* p608 = *(char**)(self + 608);
-        short off = *(short*)(p608 + 608);
-        void (*fn)(char*, int) = *(void (**)(char*, int))(p608 + 612);
-        fn(self + off, 38);
-
-        *(int*)(self + 2836) = 1;
-        *(int*)(self + 2832) = 1;
-        return 1;
+        return 0;
     }
-
     SetCollides__6CActorFi(self, 1);
-    return 0;
-}
+    fn_80174920(self);
+    SetPosition__6CActorFRC7vector3(self, fn_8017416C(self));
+    self->Physics().m_velocity.Clear();
+    self->m_acceleration.Clear();
+    self->SetState(38);
+    self->m_2832 = 1;
+    self->m_2836 = 1;
+    return 1;
 }

@@ -1499,6 +1499,7 @@ game/cplayerobject_orientplayeroncliff.cpp:
 
 game/fn_80174ca4.cpp:
 	.text       start:0x80174CA4 end:0x801752F4
+	.rodata     start:0x8027A464 end:0x8027A47C
 
 game/fn_801752f4.cpp:
 	.text       start:0x801752F4 end:0x80175520

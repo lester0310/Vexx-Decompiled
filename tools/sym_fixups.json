@@ -2184,5 +2184,11 @@
    "_.tmp_0.52",
    "lbl_8031E75C"
   ]
+ ],
+ "fn_80174ca4.o": [
+  [
+   "UNREF_color",
+   "UNREF<5color>__FRC5color"
+  ]
  ]
 }
