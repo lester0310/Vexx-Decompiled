@@ -17,6 +17,7 @@ typedef int xbool;
 enum input_gadget {
     INPUT_MSG_DISCONNECT = 0x17F,
     INPUT_MSG_CONNECT = 0x180,
+    INPUT_GCN_BTN_BEGIN = 0x185,
     INPUT_GCN_BUTTONS = 0x186,          // the 14 button gadgets follow in the order of PADStatus::button
     INPUT_GCN_BTN_LAST = 0x193,
     INPUT_GCN_LEFT = 0x186,
@@ -179,6 +180,7 @@ void fn_80006DD4(void)
 // Removes the dead zone and scales the rest to 0..1, keeping the sign.
 static inline f32 ApplyDeadZone(f32 value)
 {
+    f32 size = value;
     if (value <= s_DeadZone && value >= -s_DeadZone)
         return 0.0f;
     if (value >= s_Saturation)
@@ -186,23 +188,29 @@ static inline f32 ApplyDeadZone(f32 value)
     if (value <= -s_Saturation)
         return -1.0f;
     f32 sign = value >= 0.0f ? 1.0f : -1.0f;
-    f32 size = value < 0.0f ? -value : value;
+    if (value < 0.0f)
+        size = -value;
     return sign * (size - s_DeadZone) / (s_Saturation - s_DeadZone);
 }
 
-static inline f32 NormalizeStick(s32 value, f32 minimum, f32 maximum)
+static inline f32 NormalizeStick(const s8& value)
 {
     f32 result;
     if (value >= 0)
-        result = (f32)value / maximum;
+        result = (f32)value / 85.0f;
     else
-        result = -(f32)value / minimum;
+        result = -(f32)value / -85.0f;
     return ApplyDeadZone(result);
 }
 
-static inline f32 NormalizeTrigger(u32 value, f32 maximum)
+static inline f32 NormalizeCStick(const s8& value)
 {
-    return ApplyDeadZone((f32)value / maximum);
+    f32 result;
+    if (value >= 0)
+        result = (f32)value / 75.0f;
+    else
+        result = -(f32)value / -75.0f;
+    return ApplyDeadZone(result);
 }
 
 // 0x80006EF4: read one pad and queue an event for each change
@@ -223,8 +231,15 @@ void fn_80006EF4(s32 port)
             if (changed & 1)
             {
                 s32 gadget = i + INPUT_GCN_BUTTONS;
-                if (gadget > INPUT_GCN_L || gadget < INPUT_GCN_R)
+                switch (gadget)
+                {
+                case INPUT_GCN_R:
+                case INPUT_GCN_L:
+                    break;      // the analog values of the triggers decide these, see below
+                default:
                     fn_80008268(port, i, (state.Buttons >> i) & 1);
+                    break;
+                }
                 switch (gadget)
                 {
                 case INPUT_GCN_Z:
@@ -262,12 +277,12 @@ void fn_80006EF4(s32 port)
         }
     }
 
-    state.StickX.Current = NormalizeStick(status.stickX, -85.0f, 85.0f);
-    state.StickY.Current = NormalizeStick(status.stickY, -85.0f, 85.0f);
-    state.CStickX.Current = NormalizeStick(status.substickX, -75.0f, 75.0f);
-    state.CStickY.Current = NormalizeStick(status.substickY, -75.0f, 75.0f);
-    state.TriggerL.Current = NormalizeTrigger(status.triggerL, 215.0f);
-    state.TriggerR.Current = NormalizeTrigger(status.triggerR, 223.0f);
+    state.StickX.Current = NormalizeStick(status.stickX);
+    state.StickY.Current = NormalizeStick(status.stickY);
+    state.CStickX.Current = NormalizeCStick(status.substickX);
+    state.CStickY.Current = NormalizeCStick(status.substickY);
+    state.TriggerL.Current = ApplyDeadZone((f32)status.triggerL / 215.0f);
+    state.TriggerR.Current = ApplyDeadZone((f32)status.triggerR / 223.0f);
 
     if (state.StickX.Previous != state.StickX.Current || state.StickY.Previous != state.StickY.Current)
         fn_800082EC(port, INPUT_GCN_STICK, state.StickX.Current, state.StickY.Current);
@@ -310,37 +325,35 @@ void fn_80007A64(s32 port, f64 now)
     xbool stop = 0;
     if (state.RumbleIntensity > 0.0f)
     {
-        if (!state.RumblePaused)
+        const f32 updateTime = 0.04f;       // seconds between two calls
+        if (state.RumblePaused)
+            stop = 1;
+        else if (!state.RumbleMotorOn)
         {
-            if (!state.RumbleMotorOn)
+            if (state.RumbleCharge <= 0.0)
             {
-                if (state.RumbleCharge <= 0.0)
-                {
-                    PADControlMotor(port, PAD_MOTOR_RUMBLE);
-                    state.RumbleMotorOn = 1;
-                    state.RumbleCharge = 0.04f;
-                }
-                else
-                    state.RumbleCharge -= state.RumbleIntensity * 0.04f;
-            }
-            else if (now - state.RumbleStart >= state.RumbleDuration)
-            {
-                state.RumbleIntensity = 0.0f;
-                state.RumbleCharge = 0.0;
-                state.RumbleActive = 0;
-                state.RumblePaused = 0;
-                stop = 1;
-            }
-            else if (state.RumbleCharge <= 0.0)
-            {
-                state.RumbleCharge = 0.04f;
-                stop = 1;
+                PADControlMotor(port, PAD_MOTOR_RUMBLE);
+                state.RumbleMotorOn = 1;
+                state.RumbleCharge = updateTime;
             }
             else
-                state.RumbleCharge -= (1.0 - state.RumbleIntensity) * 0.04f;
+                state.RumbleCharge -= state.RumbleIntensity * updateTime;
+        }
+        else if (now - state.RumbleStart >= state.RumbleDuration)
+        {
+            state.RumbleIntensity = 0.0f;
+            stop = 1;
+            state.RumbleCharge = 0.0;
+            state.RumblePaused = 0;
+            state.RumbleActive = 0;
+        }
+        else if (state.RumbleCharge <= 0.0)
+        {
+            state.RumbleCharge = updateTime;
+            stop = 1;
         }
         else
-            stop = 1;
+            state.RumbleCharge -= (1.0 - state.RumbleIntensity) * updateTime;
     }
     else if (state.RumbleMotorOn)
         stop = 1;
@@ -475,10 +488,18 @@ int fn_80007F70(s16 port, s16 gadget)
 {
     if (port < 0 || port >= MAX_PADS)
         return 0;
-    if (gadget >= INPUT_GCN_BUTTONS && gadget <= INPUT_GCN_BTN_LAST)
-        return (s_PadState[port].EventButtons >> (gadget - INPUT_GCN_BUTTONS)) & 1;
-    return 0;
+    if (gadget <= INPUT_GCN_BTN_BEGIN)
+        return 0;
+    if (gadget > INPUT_GCN_BTN_LAST)
+        return 0;
+    return (s_PadState[port].EventButtons >> (gadget - INPUT_GCN_BUTTONS)) & 1;
 }
+
+// Constants of two functions that the original linker dropped as unused (a button as an analog value: 1 or 0?).
+extern const f32 lbl_802580AC = 0.0f;
+extern const f32 lbl_802580B0 = 1.0f;
+extern const f32 lbl_802580B4 = 0.0f;
+extern const f32 lbl_802580B8 = 1.0f;
 
 // 0x80007FC0
 f32 fn_80007FC0(s16 port, s16 gadget)
@@ -493,6 +514,9 @@ f32 fn_80007FC0(s16 port, s16 gadget)
     }
     return 0.0f;
 }
+
+// Constant of a function that the original linker dropped as unused.
+extern const f32 lbl_802580C0 = 0.0f;
 
 // 0x80008018
 void fn_80008018(s32 port, f32 intensity, f32 duration)
@@ -510,8 +534,9 @@ void fn_80008018(s32 port, f32 intensity, f32 duration)
         state.RumbleCharge = 0.0;
     state.RumbleIntensity = intensity;
     state.RumblePaused = 0;
+    const f32 startupTime = 0.07f;
     state.RumbleStart = x_GetTime();
-    state.RumbleDuration = duration + 0.07f;
+    state.RumbleDuration = duration + startupTime;
     state.RumbleActive = 1;
     if (intensity <= 0.0f)
         state.RumbleMotorOn = 1;
