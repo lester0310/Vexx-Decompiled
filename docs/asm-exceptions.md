@@ -110,14 +110,28 @@ Game code still needs approval function by function.
 
 ## SN Systems debugger stub
 
-`src/game/sn_debugger_stub.cpp` (0x800035C0 - 0x80004830) is the part of the SN debugger that
+`src/game/sn_debugger_stub.cpp` (0x80003380 - 0x80004830) is the part of the SN debugger that
 runs on the console. The original is one hand-written assembly file. The project owner approved
-this address range on 2026-12-22; the approval does not cover other SN library code. Every
-function is assembly in full. It is file-scope `asm`, because ProDG cannot compile a function
+0x800035C0 - 0x80004830 on 2026-12-22, and 0x80003380 - 0x800035C0 on the same day where assembly
+is the only way to match. For that part, C++ versions were compiled with ProDG and CodeWarrior first:
+neither gives these instructions. The seven functions that are a lone `blr` are C++. The approval does
+not cover other SN library code. Every function in the table is assembly in full. It is file-scope `asm`, because ProDG cannot compile a function
 without a prologue.
 
 | Function | Asm instructions | Evidence in the retail code |
 |---|---:|---|
+| `fn_80003380` | 63 | reads `r31` unset, never returns |
+| `fn_8000347C` | 21 | reads `r31` unset, ends in jumps without a frame |
+| `fn_800034D0` | 5 | jumps into the middle of `fn_80003380` |
+| `fn_800034E4` | 29 | addresses with `lis @h`/`ori @l`, into code that it overwrites |
+| `fn_80003558` | 11 | `lis @h`/`ori @l` between the prologue and the call; 11 instructions where both compilers give 12 |
+| `fn_80003584` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `fn_8000358C` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `fn_80003594` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `fn_8000359C` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `fn_800035A4` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `fn_800035AC` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `fn_800035B4` | 1 | a lone jump into another function; both compilers make a call with a frame |
 | `fn_800035C0` | 22 | part of the same file; its loops use `lwzu`/`stwu` with a pointer compare |
 | `fn_80003618` | 33 | reads the state address with `lis @h`/`ori @l` |
 | `fn_8000369C` | 20 | saves `lr` before `stwu`, addresses with `ori @l` |

@@ -11,7 +11,7 @@ levers: []
 
 ## Summary
 
-ProDG code, 0x80004830 - 0x80009F5C. The SN Systems debugger stub before it is now `sn_debugger_stub` and `sn_debugger_patches`.
+ProDG code, 0x80004830 - 0x80009F5C. The SN Systems debugger stub before it is now `sn_debugger_stub`.
 
 ## Attempts
 

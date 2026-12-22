@@ -1,8 +1,8 @@
 ---
 unit: game/sn_debugger_stub
-symbol: fn_800035C0
+symbol: fn_80003380
 status: matched
-score: 28/28
+score: 47/47
 updated: 2026-12-22
 levers: []
 ---
@@ -11,7 +11,7 @@ levers: []
 
 ## Summary
 
-SN Systems debugger stub, 0x800035C0 - 0x80004830. Hand-written assembly, approved by the project owner. Split from `platform_boot_hardware_init_suite`.
+SN Systems debugger stub, 0x80003380 - 0x80004830. Hand-written assembly, approved by the project owner. Split from `platform_boot_hardware_init_suite`.
 
 ## Attempts
 
@@ -19,3 +19,4 @@ SN Systems debugger stub, 0x800035C0 - 0x80004830. Hand-written assembly, approv
   - The SN assembler knows registers only as numbers, so the file defines `r0`-`r31`, `f0`-`f31` and the special registers with `.set`. It has no `mfibatu`/`mfdbatu` forms.
   - When it rejects a line, `ngccc` prints nothing, returns 0 and writes no object. `ninja` then reports success. Check that the `.o` exists.
   - The command table (0x80003E4C) and three `lis`/`ori` pairs are plain numbers to dtk; `add_relocations` in `config/GJXP51/config.yml` names their targets.
+- 2026-12-22: 47/47 (1,316 asm instructions). Extended to 0x80003380 after the project owner approved assembly where it is the only way. `fn_80003558`, a host-call branch, `fn_800034E4` and `fn_8000347C` were first written as C++ and compiled with ProDG 3.9.3 and CodeWarrior GC/1.2.5n: both use `@ha`/`addi` or `@ha`/`stw @l`, build a frame for each jump and load the state address, so none can match. The seven lone `blr` functions between the host calls are C++. `sn_debugger_patches` no longer exists.

@@ -49,7 +49,7 @@ SPANS = [
     (7, 0x8022617C, 0x8023EA30, "Containers and resources"),
     (8, 0x8014358C, 0x80159658, "Audio hardware and save state"),
     (9, 0x801236B8, 0x8013890C, "Fog, debug rendering and spatial trees"),
-    (10, 0x800035AC, 0x8000D37C, "Platform boot, DVD, memory card and video"),
+    (10, 0x80003380, 0x8000D37C, "Platform boot, DVD, memory card and video"),
 ]
 
 # Band colors must stay in sync with the status legend and the memory map.

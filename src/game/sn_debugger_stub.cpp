@@ -1,10 +1,10 @@
-// SN Systems debugger stub (0x800035C0 - 0x80004830): the part of the SN debugger that runs on the
+// SN Systems debugger stub (0x80003380 - 0x80004830): the part of the SN debugger that runs on the
 // console. It takes over the exceptions, saves the context of the program and handles commands from
 // the host: read and write memory and registers, list modules and threads, stop and continue.
 //
 // ASM EXCEPTION (docs/asm-exceptions.md): the original is one hand-written assembly file. r31 holds
 // the state (lbl_802D44E0) through all functions, the handlers return through r30, and functions
-// jump into each other.
+// jump into each other. Only the empty functions between the host calls are C++.
 //
 // The state starts with the saved context, one register each 8 bytes; the names below are its other fields.
 // The SN assembler knows registers only as numbers, so their names are defined too.
@@ -134,8 +134,238 @@ asm(
     ".set DBAT3L, 543\n"
 );
 
+// 0x80003380: a host call (trap words 0x10 - 0x16; r3 = the low digit): send its number and the saved r3-r5 to
+// the host, then serve commands until the answer comes
+asm(
+    ".globl fn_80003380\n"
+    "fn_80003380:\n"
+    "    slwi r7, r3, 2\n"
+    "    lis r6, lbl_8028B1E0@h\n"
+    "    ori r6, r6, lbl_8028B1E0@l\n"
+    "    lwz r3, 0x18(r31)\n"
+    "    lwz r4, 0x20(r31)\n"
+    "    lwz r5, 0x28(r31)\n"
+    "    lwzx r6, r7, r6\n"
+    "    lis r7, lbl_8028B230@h\n"
+    "    ori r7, r7, lbl_8028B230@l\n"
+    "    stb r6, 0x8(r7)\n"
+    "    li r8, 0x10\n"
+    "    li r6, 0x2\n"
+    "    sthbrx r8, r6, r7\n"
+    "    stw r3, 0xc(r7)\n"
+    "    stw r4, 0x10(r7)\n"
+    "    stw r5, 0x14(r7)\n"
+    "    mr r3, r7\n"
+    "    li r4, 0x18\n"
+    "    lwz r0, DRIVER_WRITE(r31)\n"
+    "    mtlr r0\n"
+    "    blrl\n"
+    "    li r4, 0x0\n"
+    "    lis r3, lbl_8028B248@h\n"
+    "    ori r3, r3, lbl_8028B248@l\n"
+    "    stw r4, 0x0(r3)\n"
+    ".L_800033E4:\n"
+    "    li r3, 0x0\n"
+    "    stw r3, BYTES_WAITING(r31)\n"
+    ".L_800033EC:\n"
+    "    lwz r0, DRIVER_POLL(r31)\n"
+    "    mtlr r0\n"
+    "    blrl\n"
+    "    cmpwi r3, 0x0\n"
+    "    beq .L_800033EC\n"
+    "    stw r3, BYTES_WAITING(r31)\n"
+    "    cmplwi r3, 0x1008\n"
+    "    ble .L_80003414\n"
+    "    lis r3, 0x0\n"
+    "    ori r3, r3, 0x1008\n"
+    ".L_80003414:\n"
+    "    mr r4, r3\n"
+    "    stw r4, PACKET_SIZE(r31)\n"
+    "    addi r3, r31, PACKET\n"
+    "    lwz r0, DRIVER_READ(r31)\n"
+    "    mtlr r0\n"
+    "    blrl\n"
+    "    cmpwi r3, 0x0\n"
+    "    beq .L_80003444\n"
+    "    lis r3, lbl_8028B24C@h\n"
+    "    ori r3, r3, lbl_8028B24C@l\n"
+    "    bl fn_800325F4\n"
+    "    b .L_800033E4\n"
+    ".L_80003444:\n"
+    "    lbz r3, PACKET(r31)\n"
+    "    cmplwi r3, 0xd\n"
+    "    blt .L_80003460\n"
+    "    lis r3, lbl_8028B268@h\n"
+    "    ori r3, r3, lbl_8028B268@l\n"
+    "    bl fn_800325F4\n"
+    "    b .L_800033E4\n"
+    ".L_80003460:\n"
+    "    slwi r3, r3, 2\n"
+    "    lis r4, lbl_8028B1FC@h\n"
+    "    ori r4, r4, lbl_8028B1FC@l\n"
+    "    lwzx r5, r3, r4\n"
+    "    mtlr r5\n"
+    "    blrl\n"
+    "    b .L_800033E4\n"
+);
+
+// 0x8000347C: command during a host call: the answer. Put it in the saved r3 and continue after the trap,
+// or stop there if the host asked for that
+asm(
+    ".globl fn_8000347C\n"
+    "fn_8000347C:\n"
+    "    li r4, 0x0\n"
+    "    sth r4, PACKET_LENGTH(r31)\n"
+    "    addi r3, r31, PACKET\n"
+    "    li r4, 0x8\n"
+    "    lwz r0, DRIVER_WRITE(r31)\n"
+    "    mtlr r0\n"
+    "    blrl\n"
+    "    lwz r3, PACKET_DATA(r31)\n"
+    "    stw r3, 0x18(r31)\n"
+    "    lwz r3, 0x370(r31)\n"
+    "    addi r3, r3, 0x4\n"
+    "    stw r3, 0x370(r31)\n"
+    "    lis r3, lbl_8028B248@h\n"
+    "    ori r3, r3, lbl_8028B248@l\n"
+    "    lwz r3, 0x0(r3)\n"
+    "    cmpwi r3, 0x0\n"
+    "    beq fn_80003D7C\n"
+    "    lwz r3, 0x378(r31)\n"
+    "    ori r3, r3, 0x400\n"
+    "    stw r3, 0x378(r31)\n"
+    "    b fn_80003D7C\n"
+);
+
+// 0x800034D0: command during a host call: remember to stop after the answer
+asm(
+    ".globl fn_800034D0\n"
+    "fn_800034D0:\n"
+    "    li r4, 0x1\n"
+    "    lis r3, lbl_8028B248@h\n"
+    "    ori r3, r3, lbl_8028B248@l\n"
+    "    stw r4, 0x0(r3)\n"
+    "    b .L_800033E4\n"
+);
+
+// 0x800034E4: write the trap words 0x10 - 0x16 over the branches of the seven host calls below
+asm(
+    ".globl fn_800034E4\n"
+    "fn_800034E4:\n"
+    "    li r3, 0x10\n"
+    "    lis r4, fn_80003584@h\n"
+    "    ori r4, r4, fn_80003584@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    addi r3, r3, 0x1\n"
+    "    lis r4, fn_8000358C@h\n"
+    "    ori r4, r4, fn_8000358C@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    addi r3, r3, 0x1\n"
+    "    lis r4, fn_80003594@h\n"
+    "    ori r4, r4, fn_80003594@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    addi r3, r3, 0x1\n"
+    "    lis r4, fn_8000359C@h\n"
+    "    ori r4, r4, fn_8000359C@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    addi r3, r3, 0x1\n"
+    "    lis r4, fn_800035A4@h\n"
+    "    ori r4, r4, fn_800035A4@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    addi r3, r3, 0x1\n"
+    "    lis r4, fn_800035AC@h\n"
+    "    ori r4, r4, fn_800035AC@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    addi r3, r3, 0x1\n"
+    "    lis r4, fn_800035B4@h\n"
+    "    ori r4, r4, fn_800035B4@l\n"
+    "    stw r3, 0x0(r4)\n"
+    "    blr\n"
+);
+
+// 0x80003558: what a host call does while there is no debugger: print a message and return -1
+asm(
+    ".globl fn_80003558\n"
+    "fn_80003558:\n"
+    "    mflr r0\n"
+    "    stw r0, 0x4(r1)\n"
+    "    stwu r1, -0x8(r1)\n"
+    "    lis r3, lbl_8028B281@h\n"
+    "    ori r3, r3, lbl_8028B281@l\n"
+    "    bl fn_800325F4\n"
+    "    li r3, -0x1\n"
+    "    addi r1, r1, 0x8\n"
+    "    lwz r0, 0x4(r1)\n"
+    "    mtlr r0\n"
+    "    blr\n"
+);
+
+// 0x80003584: host call 0
+asm(
+    ".globl fn_80003584\n"
+    "fn_80003584:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_80003588() {}
+
+// 0x8000358C: host call 1
+asm(
+    ".globl fn_8000358C\n"
+    "fn_8000358C:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_80003590() {}
+
+// 0x80003594: host call 2
+asm(
+    ".globl fn_80003594\n"
+    "fn_80003594:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_80003598() {}
+
+// 0x8000359C: host call 3
+asm(
+    ".globl fn_8000359C\n"
+    "fn_8000359C:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_800035A0() {}
+
+// 0x800035A4: host call 4
+asm(
+    ".globl fn_800035A4\n"
+    "fn_800035A4:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_800035A8() {}
+
+// 0x800035AC: host call 5
+asm(
+    ".globl fn_800035AC\n"
+    "fn_800035AC:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_800035B0() {}
+
+// 0x800035B4: host call 6
+asm(
+    ".globl fn_800035B4\n"
+    "fn_800035B4:\n"
+    "    b fn_80003558\n"
+);
+
+extern "C" void fn_800035B8() {}
+
 // 0x800035C0: copy r5 bytes from r4 to r3, by words when all three are aligned
 asm(
+    ".balign 16\n"
     ".globl fn_800035C0\n"
     "fn_800035C0:\n"
     "    andi. r6, r3, 0x3\n"

@@ -142,6 +142,18 @@ ASM_EXCEPTIONS = {
     },
     # SN Systems debugger stub, one hand-written assembly file, approved on 2026-12-22
     "src/game/sn_debugger_stub.cpp": {
+        "fn_80003380": 63,
+        "fn_8000347C": 21,
+        "fn_800034D0": 5,
+        "fn_800034E4": 29,
+        "fn_80003558": 11,
+        "fn_80003584": 1,
+        "fn_8000358C": 1,
+        "fn_80003594": 1,
+        "fn_8000359C": 1,
+        "fn_800035A4": 1,
+        "fn_800035AC": 1,
+        "fn_800035B4": 1,
         "fn_800035C0": 22,
         "fn_80003618": 33,
         "fn_8000369C": 20,
