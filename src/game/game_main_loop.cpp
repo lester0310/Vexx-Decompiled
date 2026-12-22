@@ -56,7 +56,7 @@ extern "C" { extern char lbl_803038D8[]; int fn_800AD684(void*, int, int, int, i
 extern "C" { int fn_80043CC8(char*, void*); int fn_80046314(void*, void*, int); int fn_80046600(void*, void*, int); void fn_80043E58(char*, void*, int, int); }
 extern "C" { int x_strlen__FPCc(const char*); int compare__Q25x_std6stringCFPCc(void*, const char*); void x_to_lower__Q25x_std6stringFv(void*); extern char lbl_80259668[], lbl_80259344[]; }
 extern "C" { extern char lbl_80259618[]; char* platform_initial_game_filename(void*, void*); int x_printf__FPCce(const char*, ...); }
-extern "C" { extern float lbl_80259B80, lbl_80259704; struct TimeSettings { float timeScale; }; extern TimeSettings lbl_8030A8B4; }
+extern "C" { extern float lbl_80259B80, lbl_80259704; struct TimeSettings { int field0; float timeScale; int field8; }; extern TimeSettings lbl_8030A8B0; }
 extern "C" { extern char* lbl_802A4A1C; void* fn_80046BCC(void*, char*); void fn_80046C28(void*, int); }
 extern "C" { void platform_level_standby(void*, int); void fn_80051D20(void*, int, int, void*); }
 extern "C" { extern char platform_full_name[]; }
@@ -935,7 +935,7 @@ void fn_8007EBA8(void*, const char*);
 void fn_8007EC34(void*, const char*);
 void platform_memory_unit_initialize(void*, const char*);
 char* DataFileName__5CGameCFPCc(void*, const char*);
-extern int lbl_8030A970;
+extern int lbl_8030A96C[];  // options object, 2 fields
 extern const char lbl_8025957C[], lbl_80259598[], lbl_802595B4[];
 extern const char lbl_802595CC[], lbl_802595E4[], lbl_802595FC[];
 void fn_800412DC(char* self, char* config) {
@@ -962,7 +962,7 @@ void fn_800412DC(char* self, char* config) {
     fn_80082CC0(((GameLayout*)self)->language, lbl_80259598);
     fn_8008317C(((GameLayout*)self)->language);
     if (!self[226]) {
-        if (!lbl_8030A970) {
+        if (!lbl_8030A96C[1]) {
             fn_80045844(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
             fn_8007EC58(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
             fn_8007EBA8(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));
@@ -1190,7 +1190,7 @@ void fn_80041BB0(char* self) {
     float seconds = elapsed * g_sOneOverTimerTicksPerSecond;
     float minimum = lbl_8025965C;
     frame->delta = seconds;
-    float speed = lbl_8030A8B4.timeScale;
+    float speed = lbl_8030A8B0.timeScale;
     frame->last = now;
     frame->delta = seconds * speed;
     frame->delta = *max__H1Zf_5x_stdRCX01T1_RCX01(&frame->delta, &minimum);
@@ -1586,7 +1586,7 @@ void fn_80043114(void*) {
 
 extern "C" {
 // 0x80043160 (76 bytes): fn_80043160
-float fn_80043160(float x) { float upper = lbl_80259B80 * lbl_8030A8B4.timeScale; float lower = lbl_80259704; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
+float fn_80043160(float x) { float upper = lbl_80259B80 * lbl_8030A8B0.timeScale; float lower = lbl_80259704; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
 }
 
 // 0x800431AC (4 bytes): CGame::UpdateFakeJoystickInputs

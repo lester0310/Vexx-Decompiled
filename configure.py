@@ -603,7 +603,7 @@ config.libs = [
             Object(Matching, "game/allocator_install.cpp"),
             Object(Matching, "game/allocator_debug_print.cpp"),
             Object(Matching, "game/debug_stat_counters.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/game_language_settings.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/game_language_settings.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/engine_static_init_80124038.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/vertex_format_setup.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/text_fonts.cpp", extra_cflags=["-mps-float"]),

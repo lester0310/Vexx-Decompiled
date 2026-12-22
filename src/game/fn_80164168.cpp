@@ -38,7 +38,7 @@ struct AttackEventEntry {
 extern "C" {
 extern const float lbl_80276F7C, lbl_80276F80, lbl_80276F84;
 extern char lbl_802A7D00;
-extern int lbl_8030A908, lbl_8030A910;
+extern int lbl_8030A908[];  // options object, 10 fields
 void fn_8004FE84(char*, AttackCandidates*, AttackBox*, int);
 int fn_800D3DC0(char*, AttackVector*, const AttackVector*, float, int);
 int fn_800D3C0C(char*, AttackCollision*, const AttackVector*, const AttackVector*, float, int);
@@ -65,7 +65,7 @@ static inline int AttackFlags(char* actor, int offset, unsigned int mask) {
 }
 static inline int AttackDebug() {
     int enabled = 0;
-    if (lbl_8030A910 && lbl_8030A908) enabled = 1;
+    if (lbl_8030A908[2] && lbl_8030A908[0]) enabled = 1;
     return enabled;
 }
 static inline int AttackPointer(void* pointer) {

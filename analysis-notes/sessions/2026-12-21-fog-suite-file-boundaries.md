@@ -19,7 +19,7 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 | File | Functions | Strict | State |
 |---|---|---|---|
 | `debug_stat_counters` | 0x801236B8-0x80123B10 | 3/3 | Matching |
-| `game_language_settings` | 0x80123B10-0x80124038 | 5/6 | open |
+| `game_language_settings` | 0x80123B10-0x80124038 | 6/6 | matched |
 | `engine_static_init_80124038` | 0x80124038-0x801240EC | 2/2 | Matching |
 | `vertex_format_setup` | 0x801240EC-0x80124384 | 4/4 | Matching |
 | `text_fonts` | 0x80124384-0x80124704 | 5/5 | Matching |

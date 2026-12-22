@@ -377,6 +377,33 @@
    "CMaterialManager::DeleteMaterial"
   ]
  ],
+ "game_language_settings.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80123C10"
+  ],
+  [
+   "_GLOBAL_.I.__13CameraOptions",
+   "fn_8012400C",
+   "ctor"
+  ],
+  [
+   "__13CameraOptions",
+   "fn_80123B10"
+  ],
+  [
+   "Clear__10Options9D4",
+   "fn_80123F84"
+  ],
+  [
+   "Clear__10Options9E8",
+   "fn_80123FA0"
+  ],
+  [
+   "Update__14LanguageOption",
+   "fn_80123FC0"
+  ]
+ ],
  "performance.o": [
   [
    "__builtin_new",

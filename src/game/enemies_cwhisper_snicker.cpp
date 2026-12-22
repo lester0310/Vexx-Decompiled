@@ -39,7 +39,7 @@ struct FadeView {
 struct Game { int words[39]; FadeView* view; };
 struct Counter { int words[5]; };
 extern Game* _g_Game;
-extern int lbl_8030A8E0;
+extern int lbl_8030A8BC[];  // options object, 19 fields
 extern Counter lbl_8030AB20, lbl_8030AB34;
 float x_sqrt__Ff(float);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
@@ -60,7 +60,7 @@ extern "C" {
 void fn_801CC6C8(Whisper* self) {
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x200000);
     fn_801C5934(self);
-    if (self->glowing && self->IsVisible() && lbl_8030A8E0) {
+    if (self->glowing && self->IsVisible() && lbl_8030A8BC[9]) {
         const Vec3& position = self->position;
         bool rendered = false;
         CameraActor* camera = Camera__6CLevelCFi(self->level, 0);

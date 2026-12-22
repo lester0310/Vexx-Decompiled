@@ -1479,3 +1479,15 @@ Evidence: [performance](../units/performance/index.md).
 
 `tools/diff` scores count shifted instructions, so one missing instruction looks like 100 differences. Rank variants by
 an aligned diff instead: it showed that a variant scored 129 was closer than one scored 28.
+
+## Global option objects: levers (2026-12-22)
+
+Evidence: [game_language_settings](../units/game_language_settings/index.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Static initializer calls a tiny function out of line although its class is inline | The inline constructor calls a member that is defined later in the file | `T() { Clear(); } void Clear();` in the class, and `inline void T::Clear()` after the objects |
+| Stores of one object are out of declaration order | The constructor assigns in its body. An initializer list always runs in declaration order | Use the list for objects in order, body assignments for the others |
+| `addi r9,rThis,off; mr r3,r9` before a call on a member | The member is a sub-object whose own constructor makes the call | `Direction(float, float, float) : ... { fn(this); }` |
+| `volatile` was needed to order stores in a static initializer | It was hand-written initialization code | Real global objects. The scheduler then gives retail's order |
+| Retail symbols split one object into several | The splitter cut at addresses used elsewhere | Merge them in `symbols.txt` and index the object in the units that use the inner names |

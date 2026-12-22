@@ -45,7 +45,7 @@ extern const char lbl_802628DC[]; // "valid"
 extern const char lbl_802628E4[]; // "invalid"
 extern const char lbl_802628EC[]; // "%i of %i drawn"
 extern const char lbl_802628FC[]; // "location had %i samples"
-extern int lbl_8030A928;
+extern int lbl_8030A908[];  // options object, 10 fields
 extern int lbl_802A4B3C;
 
 int seekChunk__3IffFPCci(IffStub*, const char*, int);
@@ -174,7 +174,7 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
 }
 
 void CVisibility_DrawPVSStats(CVisibilityData* self) {
-    if (lbl_8030A928 != 0) {
+    if (lbl_8030A908[8] != 0) {
         int y = 13;
         fn_8013A210(2, y++, lbl_802628B0, self->m_camX, self->m_camY, self->m_camZ);
         fn_8013A210(2, y++, lbl_802628C4, self->m_camValid ? lbl_802628DC : lbl_802628E4);

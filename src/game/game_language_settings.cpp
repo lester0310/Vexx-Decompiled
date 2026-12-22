@@ -1,293 +1,342 @@
 // Vexx (GJXP51) - game_language_settings
 // Address: 0x80123B10 - 0x80124038, 6 functions.
+//
+// The global option objects at 0x8030A828-0x8030AABC, their constructors, and the
+// static initializer that the compiler generates for them.
 
 extern "C" {
 extern void fn_80231544(void*);
-extern const float lbl_8026E67C;
-extern const float lbl_8026E680;
-extern const float lbl_8026E684;
-extern const float lbl_8026E688;
-extern const float lbl_8026E68C;
-extern const float lbl_8026E690;
-extern const float lbl_8026E694;
-extern const float lbl_8026E698;
-
-// 0x80123B10 (256 bytes): fn_80123B10 — initialize default fields and call
-// fn_80231544 on subobject at self+0x44.
-void* fn_80123B10(void* self) {
-    float one = lbl_8026E67C;
-    float k1000 = lbl_8026E680;
-    int* ip = (int*)self;
-    float* fp = (float*)self;
-    fp[15] = k1000;
-    ip[0] = 1;
-    ip[1] = 1;
-    ip[2] = 1;
-    ip[3] = 1;
-    ip[4] = 1;
-    ip[5] = 1;
-    ip[6] = 1;
-    ip[7] = 1;
-    ip[8] = 1;
-    ip[9] = 0;
-    ip[10] = 0;
-    ip[11] = 0;
-    ip[12] = 0;
-    ip[13] = 0;
-    fp[14] = one;
-    fp[16] = one;
-    float* sub = fp + 17;
-    sub[0] = one;
-    sub[1] = one;
-    sub[2] = one;
-    fn_80231544(sub);
-    ip[20] = 0;
-    fp[21] = lbl_8026E684;
-    fp[22] = lbl_8026E688;
-    fp[23] = lbl_8026E68C;
-    fp[24] = lbl_8026E690;
-    fp[25] = lbl_8026E694;
-    fp[26] = lbl_8026E690;
-    fp[27] = lbl_8026E694;
-    fp[28] = lbl_8026E698;
-    fp[29] = one;
-    return self;
-}
-extern const float lbl_8026E6E4;
-extern const float lbl_8026E6E8;
-extern const float lbl_8026E6EC;
-extern const float lbl_8026E6F0;
-extern const float lbl_8026E6F4;
-extern const float lbl_8026E6F8;
-extern const float lbl_8026E6FC;
-extern const float lbl_8026E700;
-extern char lbl_8030A828[];
-extern char lbl_8030A850[];
-extern char lbl_8030A884[];
-extern char lbl_8030A8A0[];
-extern char lbl_8030A8B0[];
-extern char lbl_8030A8BC[];
-extern char lbl_8030A908[];
-extern char lbl_8030A930[];
-extern char lbl_8030A938[];
-extern char lbl_8030A96C[];
-extern char lbl_8030A974[];
-extern int lbl_8030A980;
-extern char lbl_8030A984[];
-extern char lbl_8030A998[];
-extern char lbl_8030A9B4[];
-extern char lbl_8030A9D4[];
-extern char lbl_8030A9E8[];
-extern int lbl_8030AA00;
-extern char lbl_8030AA04[];
-extern char lbl_8030AA38[];
-extern char lbl_8030AAB0[];
-extern void fn_80123F84(void*);
-extern void fn_80123FA0(void*);
-extern int fn_80123FC0(void*);
-
-// 0x80123C10 (884 bytes): fn_80123C10 — static initializer for global config/debug objects.
-void fn_80123C10(int init_p, int prio) {
-    if (prio != 0xFFFF || init_p == 0) {
-        return;
-    }
-    *(int*)(lbl_8030A828 + 0x00) = 0;
-    *(int*)(lbl_8030A828 + 0x04) = 0;
-    *(int*)(lbl_8030A828 + 0x08) = 1;
-    *(int*)(lbl_8030A828 + 0x0c) = 1;
-    *(int*)(lbl_8030A828 + 0x10) = 1;
-    *(int*)(lbl_8030A828 + 0x14) = 0;
-    *(int*)(lbl_8030A828 + 0x18) = 0;
-    *(int*)(lbl_8030A828 + 0x1c) = 0;
-    *(int*)(lbl_8030A828 + 0x20) = 0;
-    *(float*)(lbl_8030A828 + 0x24) = lbl_8026E6E4;
-
-    *(int*)(lbl_8030A850 + 0x00) = 0;
-    *(int*)(lbl_8030A850 + 0x04) = 0;
-    *(int*)(lbl_8030A850 + 0x08) = 1;
-    *(int*)(lbl_8030A850 + 0x0c) = 1;
-    *(int*)(lbl_8030A850 + 0x18) = 0;
-    *(int*)(lbl_8030A850 + 0x1c) = 0;
-    *(int*)(lbl_8030A850 + 0x20) = 0;
-    *(int*)(lbl_8030A850 + 0x10) = 1;
-    *(int*)(lbl_8030A850 + 0x24) = 0;
-    *(int*)(lbl_8030A850 + 0x28) = 0;
-    *(int*)(lbl_8030A850 + 0x14) = 0;
-    *(float*)(lbl_8030A850 + 0x2c) = lbl_8026E6E8;
-    *(float*)(lbl_8030A850 + 0x30) = lbl_8026E6E4;
-
-    *(int*)(lbl_8030A884 + 0x00) = 0;
-    *(int*)(lbl_8030A884 + 0x04) = 0;
-    *(int*)(lbl_8030A884 + 0x08) = 0;
-    *(int*)(lbl_8030A884 + 0x0c) = 0;
-    *(int*)(lbl_8030A884 + 0x10) = 0;
-    *(int*)(lbl_8030A884 + 0x14) = 10;
-    *(float*)(lbl_8030A884 + 0x18) = lbl_8026E6EC;
-
-    *(float*)(lbl_8030A8A0 + 0x00) = lbl_8026E6F0;
-    *(float*)(lbl_8030A8A0 + 0x04) = lbl_8026E6F0;
-    *(float*)(lbl_8030A8A0 + 0x08) = lbl_8026E6F0;
-
-    *(int*)(lbl_8030A8B0 + 0x00) = 0;
-    *(float*)(lbl_8030A8B0 + 0x04) = lbl_8026E6F0;
-    *(int*)(lbl_8030A8B0 + 0x08) = 0;
-
-    *(int*)(lbl_8030A8BC + 0x00) = 1;
-    *(int*)(lbl_8030A8BC + 0x04) = 1;
-    *(int*)(lbl_8030A8BC + 0x08) = 1;
-    *(int*)(lbl_8030A8BC + 0x0c) = 1;
-    *(int*)(lbl_8030A8BC + 0x10) = 1;
-    *(int*)(lbl_8030A8BC + 0x14) = 1;
-    *(int*)(lbl_8030A8BC + 0x18) = 0;
-    *(int*)(lbl_8030A8BC + 0x1c) = 0;
-    *(int*)(lbl_8030A8BC + 0x20) = 1;
-    *(int*)(lbl_8030A8BC + 0x24) = 1;
-    *(int*)(lbl_8030A8BC + 0x28) = 1;
-    *(int*)(lbl_8030A8BC + 0x2c) = 0;
-    *(float*)(lbl_8030A8BC + 0x30) = lbl_8026E6F0;
-    *(float*)(lbl_8030A8BC + 0x34) = lbl_8026E6F4;
-    *(int*)(lbl_8030A8BC + 0x38) = 0;
-    *(float*)(lbl_8030A8BC + 0x3c) = lbl_8026E6F8;
-    *(int*)(lbl_8030A8BC + 0x40) = 1;
-    *(int*)(lbl_8030A8BC + 0x44) = 0;
-    *(int*)(lbl_8030A8BC + 0x48) = 0;
-
-    *(int*)(lbl_8030A908 + 0x00) = 0;
-    *(int*)(lbl_8030A908 + 0x14) = 0;
-    *(int*)(lbl_8030A908 + 0x18) = 0;
-    *(int*)(lbl_8030A908 + 0x04) = 0;
-    *(int*)(lbl_8030A908 + 0x08) = 0;
-    *(int*)(lbl_8030A908 + 0x0c) = 0;
-    *(float*)(lbl_8030A908 + 0x1c) = lbl_8026E6E8;
-    *(int*)(lbl_8030A908 + 0x10) = 1;
-    *(int*)(lbl_8030A908 + 0x24) = 0;
-    *(int*)(lbl_8030A908 + 0x20) = 0;
-
-    *(int*)(lbl_8030A930 + 0x00) = 0;
-    *(int*)(lbl_8030A930 + 0x04) = 0;
-
-    *(int*)(lbl_8030A938 + 0x00) = 0;
-    *(int*)(lbl_8030A938 + 0x04) = 0;
-    *(int*)(lbl_8030A938 + 0x08) = 0;
-    *(int*)(lbl_8030A938 + 0x0c) = 0;
-    *(int*)(lbl_8030A938 + 0x10) = 0;
-    *(int*)(lbl_8030A938 + 0x14) = 0;
-    *(int*)(lbl_8030A938 + 0x18) = 0;
-    *(int*)(lbl_8030A938 + 0x1c) = 0;
-    *(int*)(lbl_8030A938 + 0x20) = 0;
-    *(float*)(lbl_8030A938 + 0x24) = lbl_8026E6FC;
-    *(float*)(lbl_8030A938 + 0x28) = lbl_8026E6FC;
-    *(int*)(lbl_8030A938 + 0x2c) = 0;
-    *(int*)(lbl_8030A938 + 0x30) = 0;
-
-    *(int*)(lbl_8030A96C + 0x00) = 0;
-    *(int*)(lbl_8030A96C + 0x04) = 0;
-
-    *(int*)(lbl_8030A974 + 0x00) = 0;
-    *(int*)(lbl_8030A974 + 0x04) = 1;
-    *(float*)(lbl_8030A974 + 0x08) = lbl_8026E700;
-
-    lbl_8030A980 = 0;
-
-    *(int*)(lbl_8030A984 + 0x00) = 0;
-    *(int*)(lbl_8030A984 + 0x04) = 4;
-    *(int*)(lbl_8030A984 + 0x08) = 32;
-    *(int*)(lbl_8030A984 + 0x0c) = 1;
-    *(int*)(lbl_8030A984 + 0x10) = 0;
-
-    *(int*)(lbl_8030A998 + 0x00) = 0;
-    *(int*)(lbl_8030A998 + 0x04) = 0;
-    *(float*)(lbl_8030A998 + 0x08) = lbl_8026E6EC;
-    *(int*)(lbl_8030A998 + 0x0c) = 0;
-    *(int*)(lbl_8030A998 + 0x10) = 0;
-    *(int*)(lbl_8030A998 + 0x14) = 0;
-    *(int*)(lbl_8030A998 + 0x18) = 0;
-
-    *(int*)(lbl_8030A9B4 + 0x00) = 0;
-    *(int*)(lbl_8030A9B4 + 0x04) = 0;
-    *(int*)(lbl_8030A9B4 + 0x08) = 0;
-    {
-        char* col = lbl_8030A9B4 + 0x0c;
-        col[2] = (char)-0x56;
-        col[3] = (char)-1;
-        col[0] = (char)-0x6a;
-        col[1] = (char)-0x24;
-    }
-    *(int*)(lbl_8030A9B4 + 0x10) = 0;
-    *(int*)(lbl_8030A9B4 + 0x14) = 0;
-    *(int*)(lbl_8030A9B4 + 0x18) = 0;
-    *(int*)(lbl_8030A9B4 + 0x1c) = 0;
-
-    fn_80123F84(lbl_8030A9D4);
-    fn_80123FA0(lbl_8030A9E8);
-
-    lbl_8030AA00 = 0;
-
-    *(int*)(lbl_8030AA04 + 0x00) = 0;
-    *(int*)(lbl_8030AA04 + 0x04) = 0;
-    *(int*)(lbl_8030AA04 + 0x08) = 0;
-    *(int*)(lbl_8030AA04 + 0x0c) = 0;
-    *(int*)(lbl_8030AA04 + 0x10) = -1;
-    *(int*)(lbl_8030AA04 + 0x14) = -1;
-    *(int*)(lbl_8030AA04 + 0x18) = 0;
-    *(float*)(lbl_8030AA04 + 0x1c) = lbl_8026E6F0;
-    *(float*)(lbl_8030AA04 + 0x20) = lbl_8026E6E8;
-    *(float*)(lbl_8030AA04 + 0x24) = lbl_8026E6E8;
-    *(int*)(lbl_8030AA04 + 0x28) = -1;
-    *(int*)(lbl_8030AA04 + 0x2c) = -1;
-    *(int*)(lbl_8030AA04 + 0x30) = 1;
-
-    fn_80123B10(lbl_8030AA38);
-
-    *(int*)(lbl_8030AAB0 + 0x00) = 0;
-    *(int*)(lbl_8030AAB0 + 0x04) = 1;
-    *(int*)(lbl_8030AAB0 + 0x08) = 0;
-    fn_80123FC0(lbl_8030AAB0);
-}
-
-// 0x80123F84 (28 bytes): fn_80123F84
-void fn_80123F84(void* self) {
-    volatile int* f = (volatile int*)self;
-    f[4] = 0;
-    f[0] = 0;
-    f[1] = 0;
-    f[2] = 0;
-    f[3] = 0;
-}
-
-// 0x80123FA0 (32 bytes): fn_80123FA0
-void fn_80123FA0(void* self) {
-    volatile int* field0 = (volatile int*)self;
-    field0[5] = 0;
-    field0[0] = 0;
-    field0[1] = 0;
-    field0[2] = 0;
-    field0[3] = 0;
-    field0[4] = 0;
-}
 extern void* lbl_802A64C0[];
+}
 
-// 0x80123FC0 (76 bytes): fn_80123FC0 — type setter: for an index in [0, 7]
-// that differs from the current value (self[2]), store the new index and point
-// self[0] at the matching lbl_802A64C0 table entry; returns 1 on change.
-int fn_80123FC0(void* self) {
-    unsigned int idx = ((unsigned int*)self)[1];
-    int result = 0;
-    if (idx <= 7u) {
-        result = 1;
-        if (idx == ((unsigned int*)self)[2]) {
-            result = 0;
+struct Color {
+    unsigned char r, g, b, a;
+    Color(int red, int green, int blue, int alpha) {
+        a = alpha;
+        r = red;
+        g = green;
+        b = blue;
+    }
+};
+
+struct Options828 {
+    int field0, field4, field8, fieldC, field10, field14, field18;
+    int field1C, field20;
+    float field24;
+    Options828()
+        : field0(0), field4(0), field8(1), fieldC(1), field10(1), field14(0), field18(0),
+          field1C(0), field20(0), field24(40.0f) {}
+};
+
+struct Options850 {
+    int field0, field4, field8, fieldC, field10, field14, field18;
+    int field1C, field20, field24, field28;
+    float field2C, field30;
+    Options850() {
+        field0 = 0;
+        field4 = 0;
+        field8 = 1;
+        fieldC = 1;
+        field18 = 0;
+        field1C = 0;
+        field20 = 0;
+        field10 = 1;
+        field24 = 0;
+        field28 = 0;
+        field14 = 0;
+        field2C = 0.0f;
+        field30 = 40.0f;
+    }
+};
+
+struct Options884 {
+    int field0, field4, field8, fieldC, field10, field14;
+    float field18;
+    Options884()
+        : field0(0), field4(0), field8(0), fieldC(0), field10(0), field14(10),
+          field18(5.0f) {}
+};
+
+struct Options8A0 {
+    float field0, field4, field8;
+    int fieldC;
+    Options8A0()
+        : field0(1.0f), field4(1.0f), field8(1.0f) {}
+};
+
+struct TimeOptions {
+    int field0;
+    float timeScale;
+    int field8;
+    TimeOptions()
+        : field0(0), timeScale(1.0f), field8(0) {}
+};
+
+struct Options8BC {
+    int field0, field4, field8, fieldC, field10, field14, field18;
+    int field1C, field20, field24, field28, field2C;
+    float field30, field34;
+    int field38;
+    float field3C;
+    int field40, field44, field48;
+    Options8BC()
+        : field0(1), field4(1), field8(1), fieldC(1), field10(1), field14(1), field18(0),
+          field1C(0), field20(1), field24(1), field28(1), field2C(0), field30(1.0f),
+          field34(10000.0f), field38(0), field3C(60.0f), field40(1), field44(0),
+          field48(0) {}
+};
+
+struct Options908 {
+    int field0, field4, field8, fieldC, field10, field14, field18;
+    float field1C;
+    int field20, field24;
+    Options908() {
+        field0 = 0;
+        field14 = 0;
+        field18 = 0;
+        field4 = 0;
+        field8 = 0;
+        fieldC = 0;
+        field1C = 0.0f;
+        field10 = 1;
+        field20 = 0;
+        field24 = 0;
+    }
+};
+
+struct Options930 {
+    int field0, field4;
+    Options930()
+        : field0(0), field4(0) {}
+};
+
+struct Options938 {
+    int field0, field4, field8, fieldC, field10, field14, field18;
+    int field1C, field20;
+    float field24, field28;
+    int field2C, field30;
+    Options938()
+        : field0(0), field4(0), field8(0), fieldC(0), field10(0), field14(0), field18(0),
+          field1C(0), field20(0), field24(0.5f), field28(0.5f), field2C(0), field30(0) {}
+};
+
+struct Options96C {
+    int field0, field4;
+    Options96C()
+        : field0(0), field4(0) {}
+};
+
+struct Options974 {
+    int field0, field4;
+    float field8;
+    Options974()
+        : field0(0), field4(1), field8(30.0f) {}
+};
+
+struct Options980 {
+    int field0;
+    Options980()
+        : field0(0) {}
+};
+
+struct Options984 {
+    int field0, field4, field8, fieldC, field10;
+    Options984()
+        : field0(0), field4(4), field8(32), fieldC(1), field10(0) {}
+};
+
+struct Options998 {
+    int field0, field4;
+    float field8;
+    int fieldC, field10, field14, field18;
+    Options998() {
+        field0 = 0;
+        field4 = 0;
+        fieldC = 0;
+        field10 = 0;
+        field14 = 0;
+        field18 = 0;
+        field8 = 5.0f;
+    }
+};
+
+struct Options9B4 {
+    int field0, field4, field8;
+    Color fieldC;
+    int field10, field14, field18, field1C;
+    Options9B4()
+        : field0(0), field4(0), field8(0), fieldC(0x96, 0xDC, 0xAA, 0xFF), field10(0),
+          field14(0), field18(0), field1C(0) {}
+};
+
+struct Options9D4 {
+    int fields[5];
+    Options9D4() { Clear(); }
+    void Clear();
+};
+
+struct Options9E8 {
+    int fields[6];
+    Options9E8() { Clear(); }
+    void Clear();
+};
+
+struct OptionsA00 {
+    int field0;
+    OptionsA00()
+        : field0(0) {}
+};
+
+struct OptionsA04 {
+    int field0, field4, field8, fieldC, field10, field14, field18;
+    float field1C, field20, field24;
+    int field28, field2C, field30;
+    OptionsA04() {
+        field0 = 0;
+        field4 = 0;
+        field18 = 0;
+        field8 = 0;
+        fieldC = 0;
+        field10 = -1;
+        field14 = -1;
+        field1C = 1.0f;
+        field20 = 0.0f;
+        field24 = 0.0f;
+        field28 = -1;
+        field2C = -1;
+        field30 = 1;
+    }
+};
+
+struct Direction {
+    float x, y, z;
+    Direction(float x_, float y_, float z_) : x(x_), y(y_), z(z_) { fn_80231544(this); }
+};
+
+struct CameraOptions {
+    int flag0, flag1, flag2, flag3, flag4, flag5, flag6, flag7, flag8;
+    int field24, field28, field2C, field30, field34;
+    float field38, field3C, field40;
+    Direction field44;
+    int field50;
+    float field54, field58, field5C, field60, field64, field68, field6C, field70, field74;
+    CameraOptions();
+};
+
+struct LanguageOption {
+    void* name;
+    unsigned int language;
+    unsigned int current;
+    LanguageOption() : name(0), language(1), current(0) { Update(); }
+    int Update();
+};
+
+// 0x80123B10 (256 bytes): CameraOptions::CameraOptions()
+CameraOptions::CameraOptions()
+    : flag0(1),
+      flag1(1),
+      flag2(1),
+      flag3(1),
+      flag4(1),
+      flag5(1),
+      flag6(1),
+      flag7(1),
+      flag8(1),
+      field24(0),
+      field28(0),
+      field2C(0),
+      field30(0),
+      field34(0),
+      field38(1.0f),
+      field3C(1000.0f),
+      field40(1.0f),
+      field44(1.0f, 1.0f, 1.0f),
+      field50(0),
+      field54(1.7f),
+      field58(0.28f),
+      field5C(0.75f),
+      field60(0.38f),
+      field64(0.5f),
+      field68(0.38f),
+      field6C(0.5f),
+      field70(1.5f),
+      field74(1.0f) {}
+
+// 0x80123C10 (884 bytes) is __static_initialization_and_destruction_0 for these
+// objects, and 0x8012400C (44 bytes) is its _GLOBAL_.I stub.
+Options828 lbl_8030A828;
+Options850 lbl_8030A850;
+Options884 lbl_8030A884;
+Options8A0 lbl_8030A8A0;
+TimeOptions lbl_8030A8B0;  // Time settings; game_main_loop reads timeScale.
+Options8BC lbl_8030A8BC;
+Options908 lbl_8030A908;
+Options930 lbl_8030A930;
+Options938 lbl_8030A938;
+Options96C lbl_8030A96C;
+Options974 lbl_8030A974;
+Options980 lbl_8030A980;
+Options984 lbl_8030A984;
+Options998 lbl_8030A998;
+Options9B4 lbl_8030A9B4;
+Options9D4 lbl_8030A9D4;
+Options9E8 lbl_8030A9E8;
+OptionsA00 lbl_8030AA00;
+OptionsA04 lbl_8030AA04;
+CameraOptions lbl_8030AA38;
+LanguageOption lbl_8030AAB0;  // The language option.
+
+// The names that lbl_802A64C0 points to.
+extern "C" {
+extern const char lbl_8026E69C[] = "None";
+extern const char lbl_8026E6A4[] = "American";
+extern const char lbl_8026E6B0[] = "British";
+extern const char lbl_8026E6B8[] = "French";
+extern const char lbl_8026E6C0[] = "German";
+extern const char lbl_8026E6C8[] = "Japanese";
+extern const char lbl_8026E6D4[] = "Spanish";
+extern const char lbl_8026E6DC[] = "Italian";
+}
+
+// Retail emits these inline functions between the static initializer and its stub.
+// The pragmas make this file their home. The constructors above call them before
+// they are defined, so the calls stay out of line.
+#pragma implementation
+#pragma interface
+
+// 0x80123F84 (28 bytes)
+inline void Options9D4::Clear() {
+    fields[0] = 0;
+    fields[1] = 0;
+    fields[2] = 0;
+    fields[3] = 0;
+    fields[4] = 0;
+}
+
+// 0x80123FA0 (32 bytes)
+inline void Options9E8::Clear() {
+    fields[0] = 0;
+    fields[1] = 0;
+    fields[2] = 0;
+    fields[3] = 0;
+    fields[4] = 0;
+    fields[5] = 0;
+}
+
+// 0x80123FC0 (76 bytes): for a language in [0, 7] that differs from the current one,
+// store it and look up its name. Returns 1 on change.
+inline int LanguageOption::Update() {
+    unsigned int index = language;
+    int changed = 0;
+    if (index <= 7u) {
+        changed = 1;
+        if (index == current) {
+            changed = 0;
         }
-        if (result != 0) {
-            ((unsigned int*)self)[2] = idx;
-            ((void**)self)[0] = lbl_802A64C0[idx];
+        if (changed != 0) {
+            current = index;
+            name = lbl_802A64C0[index];
         }
     }
-    return result;
-}
-
-// 0x8012400C (44 bytes): fn_8012400C — wrapper: fn_80123C10(1, 0xFFFF).
-void fn_8012400C() {
-    fn_80123C10(1, 0xFFFF);
-}
+    return changed;
 }
