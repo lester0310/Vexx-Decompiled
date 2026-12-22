@@ -16,13 +16,16 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] enemies_ccreature_core | 99.8% | 77/84 fn | 6.2 KB | next: `fn_801CF50C` 99.9% (224 B) | PS2 name: `CCreature::PlayAnimationOverlay` (high)
+- [ ] resource_pak_release | 99.8% | 0/2 fn | 704 B | next: `fn_0x80227F8C` 99.8% (352 B)
 - [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B)
+- [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
 - [ ] fog_debug_fonts_spatial_trees_suite | 99.3% | 332/350 fn | 84.6 KB | next: `fn_801319D8` 100.0% (808 B)
-- [ ] resource_pak_manager | 98.5% | 40/46 fn | 12.4 KB | next: `fn_0x80227F8C` 99.8% (352 B)
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
+- [ ] fn_80227A94 | 94.5% | 2/3 fn | 1.2 KB | next: `fn_80227A94` 92.3% (920 B)
 - [ ] sdk_os_alarm | 92.7% | 5/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery
+- [ ] fn_80250488 | 83.8% | 0/1 fn | 296 B | next: `fn_80250488` 83.8% (296 B)
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
@@ -30,6 +33,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
 - [ ] platform_dolphin_sdk_suite | 67.3% | 38/165 fn | 35.6 KB | next: `fn_80033458` 99.9% (288 B) | blocked: multi-function-recovery
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
+- [ ] fn_802232CC | 59.7% | 0/1 fn | 208 B | next: `fn_802232CC` 59.7% (208 B)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
 - [ ] fn_8017383c | 59.0% | 0/1 fn | 1.8 KB | next: `fn_8017383C` 59.0% (1.8 KB)
 - [ ] fn_801bb990 | 45.8% | 0/1 fn | 1.6 KB | next: `fn_801BB990` 45.8% (1.6 KB)
@@ -60,9 +64,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_audio_render_context_suite | 3.1% | 22/294 fn | 36.9 KB | next: `__ml__17safe_ptrCFv` 50.0% (8 B)
 - [ ] enemies_brutes_hobbletrod_hulk | 3.0% | 1/45 fn | 5.7 KB | next: `fn_801D5ED8` 50.0% (8 B)
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
-- [ ] engine_bucket_allocator_bridge | 2.5% | 0/60 fn | 8.5 KB | next: `fn_8024FADC` 33.3% (12 B) | PS2 name: `x_std::list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>::front` (high)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
-- [ ] stl_containers_debug_tail | 2.5% | 5/115 fn | 17.8 KB | next: `__rf__17safe_ptrCFv` 50.0% (8 B)
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
@@ -90,4 +92,5 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
 - [ ] particle_effects_simulation | 0.4% | 1/29 fn | 31.2 KB | next: `fn_80221080` 33.3% (12 B)
+- [ ] fn_802213BC | 0.0% | 0/1 fn | 256 B | next: `fn_802213BC` 0.0% (256 B)
 - [ ] AudioInstance | 0.0% | 0/35 fn | 31.0 KB | next: `BaseParentInstance__13AudioInstanceFv` 0.0% (20 B)
