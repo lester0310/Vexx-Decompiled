@@ -2,11 +2,11 @@
   {
     "unit": "platform_game_main_loop_suite",
     "matched": 4024,
-    "total": 61364,
+    "total": 61008,
     "class": "multi-function-recovery",
     "matched_functions": 41,
-    "total_functions": 233,
-    "notes": "NonMatching. SDK, runtime, math and startup code, built without -mps-float. The game code from QuagMain onward moved to game_main_loop (built with -mps-float) on 2026-12-21."
+    "total_functions": 232,
+    "notes": "NonMatching. 0x80030B14-0x8003A638 is Dolphin SDK code compiled with CodeWarrior GC/1.2.5n and cannot match with ProDG. The rest is SN runtime, fdlibm and libgcc."
   },
   {
     "unit": "scene_particles_link_events_suite",

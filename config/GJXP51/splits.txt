@@ -162,7 +162,11 @@ game/platform_gx_pipeline_hal_suite.cpp:
 	.text       start:0x8001C070 end:0x80030B14
 
 game/platform_game_main_loop_suite.cpp:
-	.text       start:0x80030B14 end:0x8003FAC8
+	.text       start:0x80030B14 end:0x8003F964
+
+game/splash_screen.cpp:
+	.text       start:0x8003F964 end:0x8003FAC8
+	.rodata     start:0x80259298 end:0x802592A4
 
 game/game_main_loop.cpp:
 	.text       start:0x8003FAC8 end:0x8004448C
