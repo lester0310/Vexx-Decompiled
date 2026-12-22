@@ -19,6 +19,8 @@
 #define floorf                fn_8003E0A8
 #define scalbnf               fn_8003E180
 #define copysignf             fn_8003E29C
+#define __ieee754_powf        fn_80153704
+#define __ieee754_sqrtf       fn_80153E34
 
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
@@ -85,6 +87,8 @@ typedef union {
 double __ieee754_fmod(double x, double y);
 double __ieee754_log(double x);
 double __ieee754_log10(double x);
+float __ieee754_powf(float x, float y);
+float __ieee754_sqrtf(float x);
 double floor(double x);
 float cosf(float x);
 float tanf(float x);

@@ -1037,8 +1037,23 @@ game/AudioInstance.cpp:
 	.data       start:0x802A4A20 end:0x802A678C
 	.bss        start:0x8030B3DC end:0x8030B400
 
-game/audio_driver_spu_hal_suite.cpp:
-	.text       start:0x8014358C end:0x8014E46C
+game/audio_spu_memory.cpp:
+	.text       start:0x8014358C end:0x80143C74
+
+game/audio_item_instance_pairs.cpp:
+	.text       start:0x80143C74 end:0x80144098
+
+game/audio_item_object.cpp:
+	.text       start:0x80144098 end:0x80145330
+
+game/audio_driver.cpp:
+	.text       start:0x80145330 end:0x80147D84
+
+game/audio_platform.cpp:
+	.text       start:0x80147D84 end:0x8014E178
+
+game/audio_sample_manager.cpp:
+	.text       start:0x8014E178 end:0x8014E46C
 
 game/sdk_ai.cpp:
 	.text       start:0x8014E46C end:0x8014ED48
@@ -1060,8 +1075,38 @@ game/sdk_mix.cpp:
 	.text       start:0x801508C0 end:0x80152B44
 	.data       start:0x802A68E8 end:0x802A74A8
 
-game/jinxed_game_level_suite.cpp:
-	.text       start:0x80152B44 end:0x80159658
+game/crt_malloc.cpp:
+	.text       start:0x80152B44 end:0x80153704
+
+game/libm_powf.c:
+	.text       start:0x80153704 end:0x80153E34
+	.sdata      start:0x803201D8 end:0x80320268
+	.sdata2     start:0x80321498 end:0x8032151C
+
+game/libm_sqrtf.c:
+	.text       start:0x80153E34 end:0x80153F40
+	.sdata2     start:0x8032151C end:0x80321524
+
+game/crt_exception.c:
+	.text       start:0x80153F40 end:0x8015402C
+	.bss        start:0x8031CF90 end:0x8031CFA0
+	.sdata      start:0x80320268 end:0x80320270
+	.sbss       start:0x803206CC end:0x803206D8
+
+game/jinxed_game.cpp:
+	.text       start:0x8015402C end:0x80156E84
+
+game/jinxed_level.cpp:
+	.text       start:0x80156E84 end:0x801582EC
+
+game/level_entry_tasks.cpp:
+	.text       start:0x801582EC end:0x80158588
+
+game/mascot_saved_game.cpp:
+	.text       start:0x80158588 end:0x801591C4
+
+game/jinxed_world_actor.cpp:
+	.text       start:0x801591C4 end:0x80159658
 
 game/allocator_factory.cpp:
 	.text       start:0x80159658 end:0x80159718

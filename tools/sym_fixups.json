@@ -3174,6 +3174,12 @@
    "stripped"
   ]
  ],
+ "crt_exception.o": [
+  [
+   "memset",
+   "fn_8003C3E8"
+  ]
+ ],
  "GC_MemoryCard.o": [
   [
    "__19GCMemoryUnitManagerPc",

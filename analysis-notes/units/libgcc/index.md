@@ -15,5 +15,4 @@ One page for all `libgcc_*` units: `libgcc2.c` of GCC 2.95.3 as SN published it,
 ## Attempts
 
 - 2026-12-22: all 10 functions exact: constructors and `__main`, the three 64-bit shifts, the four divisions, `__floatdidf`.
-- Lead: libgcc's exception code is at 0x80153F60-0x8015402C, inside `jinxed_game_level_suite`. It matches with `-G8`
-  and the stock compiler. Not split; `-G8` needs the project owner's approval.
+- 2026-12-22: libgcc's exception code at 0x80153F40-0x8015402C is now `crt_exception`: exact with the stock compiler and normal flags.
