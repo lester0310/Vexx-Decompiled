@@ -1,0 +1,59 @@
+#include "game/stl_containers.hpp"
+
+extern "C" {
+const int& fn_802214BC(const int& a, const int& b) { return a <= b ? a : b; }
+
+const int& fn_802214D4(const int& a, const int& b) { return a >= b ? a : b; }
+
+const unsigned int& maximum_unsigned__FRCUiRCUi(const unsigned int& a, const unsigned int& b) { return a >= b ? a : b; }
+
+const unsigned int& fn_80221504(const unsigned int& a, const unsigned int& b) { return a <= b ? a : b; }
+
+void fn_0x8022151C(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_0x802215B8(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_802216DC(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+DEFINE_RESOURCE_WAIT(fn_80221800, lbl_802592AC)
+
+DEFINE_RESOURCE_DATA(fn_80221900, fn_80221800)
+
+DEFINE_RESOURCE_WAIT(fn_802219D0, lbl_802592AC)
+
+DEFINE_RESOURCE_DATA(fn_80221AD0, fn_802219D0)
+
+DEFINE_RESOURCE_WAIT(fn_80221BA0, lbl_802592AC)
+
+DEFINE_RESOURCE_DATA(fn_80221CA0, fn_80221BA0)
+
+void ignore_arena_count__FRCUi() {}
+
+void UNREF__FRCUi() {}
+
+void fn_80221D78(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80221E9C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80221FC0(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_802220E4(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80222208(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_802222A4(x_std::vector<FlaggedName>* self) { self->clear(); }
+
+void fn_80222320(x_std::vector<LinkRecord>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+
+void fn_8022240C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80222530(x_std::vector<FlaggedName>* self, unsigned int count) { self->reserve(count); }
+}

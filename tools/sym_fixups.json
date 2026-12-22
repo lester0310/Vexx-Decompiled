@@ -2087,6 +2087,52 @@
    "CGenerator::Initialize"
   ]
  ],
+ "stl_containers_debug_tail.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "fn_802213BC.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "container_name_members.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "fn_80222684.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "container_vector_members.o": [
+  [
+   "CGame__PreviousLevelName",
+   "CGame::PreviousLevelName"
+  ],
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "fn_802232CC.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "container_actor_members.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
  "enemies_respawner_tracker_proxy.o": [
   [
    "SetNumberOfReincarnationsLeft__8CCreatureFi",

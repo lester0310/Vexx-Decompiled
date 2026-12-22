@@ -1394,3 +1394,20 @@ templates first: most of this region repeats them. Units: `spatial_partition_tre
 | Global counter is reloaded after an earlier member store | Wrap the global in a one-field struct with an inline member function |
 | Struct result pointer has an extra `mr` | Return the struct by value from the function |
 | `.rodata` words that nothing reads, between two pools | Constants of dead-stripped functions: define them as named constants and fix the symbol sizes |
+
+**Input bindings and container tails (2026-12-21, second batch)**
+
+- A zero constant that is both held in f31 and reloaded in a conditional: declare `const float zero = lbl;` inside the
+  loop for the held uses, and read a second non-const `extern float` view of the same label in the conditional.
+- One `beq` shared by two arms (`cmpwi a; b L; cmpwi c; L: beq`): write an if/else in each arm with opposite sense, so
+  that cross-jumping merges the tails.
+- `addi rX,rBase,offset` before `lwz 4(rX)`: the access goes through an inline member of the sub-object.
+- `lwz r9,4(pak)` before the null test of `delete pak` and before `lwz r0,36(self)`: read the member through an inline
+  accessor (`self->pakBytes -= pak->Size();`), not directly.
+- List erase that returns the next position: work on a raw `link*` parameter and build the iterator only in the
+  return (`x_std::list::eraseLink`). The by-value iterator version adds or misplaces a copy.
+- List header built in place (`stw self,12; stw 0,16; stw self,8`): zero both links in the anchor's initializer list,
+  then assign `next`, `previous`, `count` in the constructor body.
+- `li r3,1; blr; li r3,0; blr` with the store in the first arm: assign a `bool` local in both arms and return it.
+- Extra registers holding `index * 20`: check the branch targets first. In the resource unload functions the final
+  two stores run on every path, not only in the last arm.

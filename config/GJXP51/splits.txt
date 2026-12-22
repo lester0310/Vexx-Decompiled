@@ -6004,7 +6004,25 @@ game/particle_effects_simulation.cpp:
 	.text       start:0x802193F0 end:0x8022108C
 
 game/stl_containers_debug_tail.cpp:
-	.text       start:0x8022108C end:0x802257A8
+	.text       start:0x8022108C end:0x802213BC
+
+game/fn_802213BC.cpp:
+	.text       start:0x802213BC end:0x802214BC
+
+game/container_name_members.cpp:
+	.text       start:0x802214BC end:0x80222684
+
+game/fn_80222684.cpp:
+	.text       start:0x80222684 end:0x802227F8
+
+game/container_vector_members.cpp:
+	.text       start:0x802227F8 end:0x802232CC
+
+game/fn_802232CC.cpp:
+	.text       start:0x802232CC end:0x8022339C
+
+game/container_actor_members.cpp:
+	.text       start:0x8022339C end:0x802257A8
 
 game/safe_ptr.cpp:
 	.text       start:0x802257A8 end:0x802257C0

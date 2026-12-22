@@ -48,6 +48,21 @@ template <class T> struct list {
         }
         return position;
     }
+    // The same for a raw link, which keeps the result separate from the erased link.
+    inline iterator eraseLink(link* position) {
+        link* entry = position;
+        if (entry != &root) {
+            position = position->next;
+            link* next = entry->next;
+            link* previous = entry->previous;
+            next->previous = previous;
+            previous->next = next;
+            --count;
+            static_cast<node*>(static_cast<void*>(entry))->value.~T();
+            deallocate(entry);
+        }
+        return iterator(position);
+    }
     inline void pop_front() {
         link* entry = root.next;
         if (entry != &root) {
@@ -56,6 +71,7 @@ template <class T> struct list {
             next->previous = previous;
             previous->next = next;
             --count;
+            static_cast<node*>(static_cast<void*>(entry))->value.~T();
             deallocate(entry);
         }
     }
@@ -66,6 +82,11 @@ template <class T> struct list {
             else
                 ++it;
         }
+    }
+
+    inline void clear() {
+        while (count != 0)
+            pop_front();
     }
 
     static inline void insertBefore(link* position, link* entry) {
@@ -84,6 +105,17 @@ template <class T> struct list {
         ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) T(value);
         insertBefore(&root, &entry->links);
         ++count;
+    }
+    inline iterator insert(iterator position, const T& value) {
+        node* entry;
+        if (!x_std_allocator_function)
+            entry = static_cast<node*>(x_std_allocate(sizeof(node)));
+        else
+            entry = static_cast<node*>(x_std_allocator_function(sizeof(node)));
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) T(value);
+        insertBefore(position.position, &entry->links);
+        ++count;
+        return iterator(&entry->links);
     }
 };
 }

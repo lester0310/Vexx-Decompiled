@@ -23,6 +23,7 @@ struct ResourcePak {
     int word8;
     unsigned int hash;              // 12: crc32 of the path
     int users;                      // 16
+    int Size() const { return size; }
     virtual ~ResourcePak();
 };
 struct ResourceLoader {
@@ -275,6 +276,61 @@ Handle loadHandle(ResourceTable* table, const char* source) { \
         table->Load(index, source); \
     } \
     return handle; \
+}
+
+extern "C" {
+extern void (*lbl_802A6758)();
+void x_printf__FPCce(const char*, ...);
+}
+
+// Waits until an entry is loaded.
+#define DEFINE_RESOURCE_WAIT(wait, message) \
+void wait(ResourceTable* self, unsigned int index) { \
+    const ResourceEntry& first = self->At(index); \
+    if (first.Is(kResourceFailed)) \
+        return; \
+    if (first.Is(kResourceUnloaded)) \
+        x_printf__FPCce(message, first.hash); \
+    while (self->Entry(index).IsPending()) { \
+        const ResourceEntry& current = self->At(index); \
+        if (!current.Is(kResourceUnloaded)) { \
+            ResourceEntry entry = current; \
+            return; \
+        } \
+        lbl_802A6758(); \
+    } \
+}
+
+// Releases an entry: the last user of a pack closes it, and a loose resource is destroyed.
+#define DEFINE_RESOURCE_UNLOAD(unload, wait, destroy) \
+void unload(ResourceTable* self, unsigned int index) { \
+    ResourcePak* pak = self->Entry(index).pak; \
+    if (pak) { \
+        bool used = false; \
+        self->Dispose(index); \
+        for (unsigned int i = 0; i < self->entries.size(); ++i) { \
+            if (self->At(i).pak == pak && self->At(i).references != 0) { \
+                used = true; \
+                break; \
+            } \
+        } \
+        if (!used) { \
+            self->pakBytes -= pak->Size(); \
+            delete pak; \
+        } \
+    } else { \
+        if (self->At(index).Is(kResourceUnloaded)) \
+            wait(self, index); \
+        unsigned int state = self->At(index).state; \
+        if (!(state - kResourceFailed <= 2)) { \
+            void* data = self->loader->Resolve(state); \
+            self->Dispose(index); \
+            destroy(data, 2); \
+            self->loader->Release(state); \
+        } \
+    } \
+    self->At(index).pak = 0; \
+    self->At(index).state = kResourceFailed; \
 }
 
 #endif

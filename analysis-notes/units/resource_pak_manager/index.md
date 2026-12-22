@@ -2,7 +2,7 @@
 unit: game/resource_pak_manager
 symbol: resource_pak_manager
 status: open
-score: 40/46
+score: 43/46
 updated: 2026-12-21
 levers: []
 ---
@@ -23,3 +23,6 @@ Resource table members (packs, handles) and `x_std` container members. All 46 fu
     resolved data gives the fresh 0 (score 0.846) but not the copies, and is not plausible source, so it was not kept.
   - `fn_0x80227F8C`, `fn_0x802280EC` (84/88): only r8/r10 are swapped between the searched pack and the list end.
   - `fn_80227A94` (916/920 bytes): range insert of strings; the `int` version of the same template is exact.
+- 2026-12-21 (second pass): the three unload functions are exact. The final `pak = 0` and `state = 0xFFFD` run on
+  every path, and the byte count is read through `ResourcePak::Size()`. Result: 43/46. For `fn_80227A94` a
+  declared-only string constructor or assignment changes nothing; retail keeps one more condition in cr4.
