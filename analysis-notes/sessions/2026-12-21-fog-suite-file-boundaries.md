@@ -27,14 +27,14 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 | `fog` | 0x80125B3C-0x8012658C | 22/22 | matched 2026-12-22 |
 | `actor_instance_values` | 0x8012658C-0x80126960 | 8/8 | Matching |
 | `tree_file` | 0x80126960-0x80126BEC | 3/3 | Matching |
-| `actor_tree` | 0x80126BEC-0x80127114 | 10/11 | open |
+| `actor_tree` | 0x80126BEC-0x80127114 | 11/11 | matched 2026-12-22 |
 | `hot_points` | 0x80127114-0x8012757C | 9/9 | Matching |
 | `material_changes` | 0x8012757C-0x801275B8 | 1/1 | Matching |
 | `material_list` | 0x801275B8-0x80127848 | 5/5 | Matching |
 | `performance` | 0x80127848-0x80129BD0 | 21/21 | matched |
-| `tumbling_physics` | 0x80129BD0-0x8012A600 | 6/7 | open |
+| `tumbling_physics` | 0x80129BD0-0x8012A600 | 7/7 | matched 2026-12-22 |
 | `floating_physics` | 0x8012A600-0x8012A6E8 | 3/3 | Matching |
-| `effect` | 0x8012A6E8-0x8012AEDC | 3/4 | open |
+| `effect` | 0x8012A6E8-0x8012AEDC | 4/4 | matched 2026-12-22 |
 | `particle_emitter_base` | 0x8012AEDC-0x8012B0B4 | 4/4 | Matching |
 | `emit_simple` | 0x8012B0B4-0x8012BD28 | 13/13 | Matching |
 | `particle_stat_buffer` | 0x8012BD28-0x8012BD70 | 1/1 | Matching |
@@ -48,13 +48,13 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 | `render_counter` | 0x8012ECCC-0x8012ECDC | 1/1 | Matching |
 | `sphere_zero` | 0x8012ECDC-0x8012ECF8 | 1/1 | Matching |
 | `named_item_search_tree` | 0x8012ECF8-0x8012F758 | 12/12 | Matching |
-| `screen_sprite` | 0x8012F758-0x8013031C | 13/15 | open |
-| `random_pick_anim_link` | 0x8013031C-0x80130958 | 13/14 | open |
-| `box_collision_part` | 0x80130958-0x80131610 | 5/9 | open |
-| `x_bitmap` | 0x80131610-0x801347B0 | 29/34 | open |
+| `screen_sprite` | 0x8012F758-0x8013031C | 15/15 | matched 2026-12-22 |
+| `random_pick_anim_link` | 0x8013031C-0x80130958 | 14/14 | matched 2026-12-22 |
+| `box_collision_part` | 0x80130958-0x80131610 | 9/9 | matched 2026-12-21 |
+| `x_bitmap` | 0x80131610-0x801347B0 | 34/34 | matched 2026-12-21 |
 | `x_init` | 0x801347B0-0x80134800 | 2/2 | Matching |
-| `x_math` | 0x80134800-0x801368EC | 21/31 | open |
-| `x_memory_heap` | 0x801368EC-0x8013890C | 29/30 | open |
+| `x_math` | 0x80134800-0x801368EC | 31/31 | matched 2026-12-22 |
+| `x_memory_heap` | 0x801368EC-0x8013890C | 30/30 | matched 2026-12-22 |
 
 Files own only the constants their functions use; the shared header strings stay in the auto-generated data.
 Three oversized auto-detected symbols (`lbl_8026EA20`, `lbl_8026FDB4`, `lbl_8026FF14`) were cut to their real size in `symbols.txt`.

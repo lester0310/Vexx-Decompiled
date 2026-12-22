@@ -683,7 +683,7 @@ config.libs = [
             Object(Matching, "game/x_bitmap.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/x_init.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/x_math.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/x_memory_heap.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/x_memory_heap.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/allocator_debug_dispatch.cpp"),
             Object(Matching, "game/bucket_create_page.cpp"),
 

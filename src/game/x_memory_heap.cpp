@@ -21,7 +21,8 @@ extern void* bucket_heads[21][2] __asm__("lbl_8030AD58");
 extern void* bucket_tails[21][2] __asm__("lbl_8030AE00");
 extern void* global_head __asm__("_GlobalHead");
 extern void* arena_blocks[] __asm__("lbl_802A6694");
-extern void* main_heap __asm__("lbl_8031FF80");
+// The Dolphin SDK declares its current heap as volatile (__OSCurrHeap).
+extern volatile int main_heap __asm__("lbl_8031FF80");
 extern int arena_free __asm__("lbl_8030AEB8");
 extern int init_done __asm__("lbl_8030AEDC");
 extern int lbl_8030AEBC, lbl_8030AEC4, lbl_8030AEC8;
@@ -32,17 +33,18 @@ extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _La
 extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
 extern char* arena_high() __asm__("fn_8003151C");
 extern char* arena_low() __asm__("fn_80031524");
-extern void* heap_alloc(void*, int) __asm__("fn_800312B8");
+extern void* heap_alloc(int, int) __asm__("fn_800312B8");
 extern void fn_80136A80(unsigned int, int);
 
 // 0x801368EC (404 bytes): x_MemoryInit — reset the free lists and counters, then
 // claim the largest block the system heap can give (minus 102 KB) as the arena.
 // Retail traps with an illegal instruction (.long 1) when nothing fits.
 void x_MemoryInit() {
+    arena_free = 0;
     lbl_8030AEBC = 0;
     active_head[1] = 0;
-    active_tail[0] = 0;
     active_head[0] = active_tail;
+    active_tail[0] = 0;
     active_tail[1] = active_head;
     arena_free = 0x7FFFFFFF;
     for (int i = 0; i <= 20; i++) {
@@ -61,13 +63,15 @@ void x_MemoryInit() {
     _SmallBlockOverflows = 0;
     _MediumBlockOverflows = 0;
     _LargeBlockOverflows = 0;
-    lbl_802A667C = 1;
     lbl_802A6678 = 1;
-    int size = arena_high() - arena_low();
-    size -= 102 * 1024;
+    lbl_802A667C = 1;
+    int size = arena_high() - arena_low() - 102 * 1024;
     while ((arena_blocks[0] = heap_alloc(main_heap, size)) == 0) {
         size -= 1024;
-        if (size == 0) *(volatile int*)0 = 0;
+        if (size == 0) {
+            // ASM EXCEPTION (docs/asm-exceptions.md): retail stops the console with an illegal instruction.
+            asm(".long 1");
+        }
     }
     arena_free = size;
     fn_80136A80((unsigned int)arena_blocks[0], size);
