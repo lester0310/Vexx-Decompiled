@@ -2276,7 +2276,7 @@ config.libs = [
             Object(NonMatching, "game/particle_effects_simulation.cpp"),
             Object(NonMatching, "game/stl_containers_debug_tail.cpp"),
             Object(NonMatching, "game/resource_pak_manager.cpp"),
-            Object(NonMatching, "game/resource_manager_entries.cpp"),
+            Object(Matching, "game/resource_manager_entries.cpp"),
             Object(Matching, "game/nav_data_traversal.cpp"),
             Object(NonMatching, "game/fn_8022b8e0.cpp"),
             Object(Matching, "game/link_event_destructors.cpp"),
