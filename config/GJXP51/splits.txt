@@ -1796,6 +1796,7 @@ game/player_uppercut.cpp:
 
 game/player_dive_strike.cpp:
 	.text       start:0x8018228C end:0x80182754
+	.rodata     start:0x8027BFF8 end:0x8027C014
 
 game/player_attack_release.cpp:
 	.text       start:0x80182754 end:0x80182870

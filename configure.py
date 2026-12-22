@@ -370,7 +370,7 @@ config.libs = [
             Object(Matching, "game/player_attack_knockback.cpp"),
             Object(Matching, "game/player_combo_counter.cpp"),
             Object(Matching, "game/player_uppercut.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/player_dive_strike.cpp"),
+            Object(Matching, "game/player_dive_strike.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_attack_release.cpp"),
                         Object(Matching, "game/player_portal_enter.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/player_portal_teleport.cpp"),
