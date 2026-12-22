@@ -596,6 +596,7 @@ config.libs = [
             Object(Matching, "game/sdk_si.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_si_sampling_rate.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_vi.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/crt_format.cpp"),
             Object(NonMatching, "game/platform_game_main_loop_suite.cpp"),
             Object(Matching, "game/splash_screen.cpp"),
             Object(Matching, "game/game_main_loop.cpp", extra_cflags=["-mps-float"]),

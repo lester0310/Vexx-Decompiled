@@ -535,10 +535,18 @@
    "_._20CSmallBlockAllocator"
   ]
  ],
- "platform_game_main_loop_suite.o": [
+ "crt_format.o": [
   [
    "platform_ctype_offset",
    "_ctype_[1]"
+  ],
+  [
+   "__umoddi3",
+   "fn_8003F49C"
+  ],
+  [
+   "__udivdi3",
+   "fn_8003EF84"
   ]
  ],
  "game_main_loop.o": [

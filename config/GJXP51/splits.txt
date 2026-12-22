@@ -483,8 +483,12 @@ game/sdk_vi.cpp:
 	.bss        start:0x80303710 end:0x80303858
 	.sbss       start:0x803205C8 end:0x80320618
 
+game/crt_format.cpp:
+	.text       start:0x8003A638 end:0x8003C6E0
+	.rodata     start:0x80258DE0 end:0x80258EA0
+
 game/platform_game_main_loop_suite.cpp:
-	.text       start:0x8003A638 end:0x8003F964
+	.text       start:0x8003C6E0 end:0x8003F964
 
 game/splash_screen.cpp:
 	.text       start:0x8003F964 end:0x8003FAC8

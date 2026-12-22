@@ -10,12 +10,12 @@
   },
   {
     "unit": "platform_game_main_loop_suite",
-    "matched": 3920,
-    "total": 21292,
-    "class": "multi-function-recovery",
-    "matched_functions": 31,
-    "total_functions": 46,
-    "notes": "NonMatching. SN runtime, fdlibm and libgcc, built with ProDG."
+    "matched": 1688,
+    "total": 12932,
+    "class": "toolchain",
+    "matched_functions": 12,
+    "total_functions": 25,
+    "notes": "NonMatching. fdlibm and libgcc from another build of SN's compiler, not 3.9.3. Exact with a rebuilt one; needs a toolchain decision. See sessions/2026-12-22-older-library-compiler.md."
   },
   {
     "unit": "scene_particles_link_events_suite",

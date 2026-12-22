@@ -1571,3 +1571,14 @@ Evidence: [fn_80227A94](../units/fn_80227a94/index.md), [resource_pak_release](.
 
 To see the tie, compare `;; N regs to allocate` in `x.i.greg` and the `PRE: redundant insn` order in `x.i.gcse` for a
 variant that is right and one that is wrong.
+
+## C runtime: formatting code and prebuilt libraries (2026-12-22)
+
+Evidence: [crt_format](../units/crt_format/index.md), [older library compiler](../sessions/2026-12-22-older-library-compiler.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Float constants load with different registers or order although the values are right | The constants are `extern const` symbols in our source and literals in the original | Use literals and give the unit its `.rodata` range |
+| `crclr 4*cr1+eq` before a call to `__udivdi3` or `__umoddi3` is missing | The compiler's own library call sets it, a normal prototype does not | Write `a / b` and `a % b`, and map the names in `tools/sym_fixups.json` |
+| A two-byte array filled with two stores becomes one `sth` | The array is 2-aligned and the stores are merged | Try a size of 3: it also moves the frame offsets |
+| Many small scheduling differences in libm or libgcc code that no source change removes | Another compiler build made the library | Check the session note before you spend time on it |
