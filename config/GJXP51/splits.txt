@@ -12,8 +12,21 @@ Sections:
 game/sn_debugger_stub.cpp:
 	.text       start:0x80003380 end:0x80004830
 
-game/platform_boot_hardware_init_suite.cpp:
-	.text       start:0x80004830 end:0x80009F5C
+game/sn_runtime_helpers.cpp:
+	.text       start:0x80004830 end:0x800049F8
+
+game/GC_Engine.cpp:
+	.text       start:0x800049F8 end:0x800063A8
+
+game/GC_Font.cpp:
+	.text       start:0x800063A8 end:0x80006DD4
+
+game/GC_Input.cpp:
+	.text       start:0x80006DD4 end:0x800084BC
+	.rodata     start:0x80258020 end:0x80258108
+
+game/GC_MemoryCard.cpp:
+	.text       start:0x800084BC end:0x80009F5C
 
 game/GC_MemoryUnit.cpp:
 	.text       start:0x80009F5C end:0x8000ACD4

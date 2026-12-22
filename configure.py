@@ -324,7 +324,11 @@ config.libs = [
         "objects": [
             Object(Matching, "game/x_SetPrintHandlers.cpp"),
             Object(Matching, "game/sn_debugger_stub.cpp"),
-            Object(NonMatching, "game/platform_boot_hardware_init_suite.cpp"),
+            Object(NonMatching, "game/sn_runtime_helpers.cpp"),
+            Object(NonMatching, "game/GC_Engine.cpp", extra_cflags=["-mps-float"]),
+            Object(NonMatching, "game/GC_Font.cpp", extra_cflags=["-mps-float"]),
+            Object(NonMatching, "game/GC_Input.cpp", extra_cflags=["-mps-float"]),
+            Object(NonMatching, "game/GC_MemoryCard.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_MemoryUnit.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
             Object(Matching, "game/SetZLimits.cpp"),

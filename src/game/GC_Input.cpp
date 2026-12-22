@@ -1,0 +1,649 @@
+// GameCube controllers: polls the pads, queues input events and drives the rumble motors (0x80006DD4 - 0x800084BC)
+
+#include "INPUTQ.hpp"
+
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+typedef float f32;
+typedef double f64;
+typedef int xbool;
+
+#define MAX_PADS 4
+
+enum input_gadget {
+    INPUT_MSG_DISCONNECT = 0x17F,
+    INPUT_MSG_CONNECT = 0x180,
+    INPUT_GCN_BUTTONS = 0x186,          // the 14 button gadgets follow in the order of PADStatus::button
+    INPUT_GCN_BTN_LAST = 0x193,
+    INPUT_GCN_LEFT = 0x186,
+    INPUT_GCN_Z = 0x18A,
+    INPUT_GCN_R = 0x18B,
+    INPUT_GCN_L = 0x18C,
+    INPUT_GCN_A = 0x18E,
+    INPUT_GCN_B = 0x18F,
+    INPUT_GCN_X = 0x190,
+    INPUT_GCN_Y = 0x191,
+    INPUT_GCN_STICK = 0x196,
+    INPUT_GCN_CSTICK = 0x197,
+    INPUT_GCN_ANALOG_Z = 0x198,         // button state as an analog value
+    INPUT_GCN_ANALOG_R = 0x199,
+    INPUT_GCN_ANALOG_L = 0x19A,
+    INPUT_GCN_ANALOG_A = 0x19B,
+    INPUT_GCN_ANALOG_B = 0x19C,
+    INPUT_GCN_ANALOG_X = 0x19D,
+    INPUT_GCN_ANALOG_Y = 0x19E
+};
+
+enum event_type { EVENT_MESSAGE, EVENT_DIGITAL, EVENT_ANALOG, EVENT_ANALOG2 };
+
+#define DEVICE_GCN_PAD 6
+
+struct PADStatus {
+    u16 button;
+    s8 stickX;
+    s8 stickY;
+    s8 substickX;
+    s8 substickY;
+    u8 triggerL;
+    u8 triggerR;
+    u8 analogA;
+    u8 analogB;
+    s8 err;
+};
+
+struct analog_value {
+    f32 Current;
+    f32 Previous;
+};
+
+struct pad_state {
+    analog_value StickX;        // 0x00
+    analog_value StickY;        // 0x08
+    analog_value CStickX;       // 0x10
+    analog_value CStickY;       // 0x18
+    analog_value TriggerL;      // 0x20
+    analog_value TriggerR;      // 0x28
+    u16 Buttons;                // 0x30
+    u16 PreviousButtons;        // 0x32
+    xbool Connected;            // 0x34
+    s32 Error;                  // 0x38
+    f32 EventStickX;            // 0x3C: from here to 0x57, the state of the last event taken from the queue
+    f32 EventStickY;            // 0x40
+    f32 EventCStickX;           // 0x44
+    f32 EventCStickY;           // 0x48
+    f32 EventTriggerL;          // 0x4C
+    f32 EventTriggerR;          // 0x50
+    u16 EventButtons;           // 0x54
+    u16 Debounce;               // 0x56
+    f32 RumbleIntensity;        // 0x58
+    f64 RumbleStart;            // 0x60
+    f64 RumbleDuration;         // 0x68
+    f64 RumbleCharge;           // 0x70
+    xbool RumbleActive;         // 0x78
+    xbool RumblePaused;         // 0x7C
+    xbool RumbleMotorOn;        // 0x80
+    f32 AnalogZ;                // 0x84
+    f32 AnalogR;                // 0x88
+    f32 AnalogL;                // 0x8C
+    f32 AnalogA;                // 0x90
+    f32 AnalogB;                // 0x94
+    f32 AnalogX;                // 0x98
+    f32 AnalogY;                // 0x9C
+    s32 unknownA0[6];
+};
+
+extern "C" {
+extern xbool _Initialized;
+extern s32 s_EventSequence __asm__("lbl_8029CA24");
+extern f32 s_DeadZone __asm__("lbl_8029CA28");
+extern f32 s_Saturation __asm__("lbl_8029CA2C");
+extern PADStatus s_PadStatus[MAX_PADS] __asm__("lbl_802D6168");
+extern pad_state s_PadState[MAX_PADS] __asm__("lbl_802D6198");
+
+int PADReset(u32 mask) __asm__("fn_80036100");
+int PADRecalibrate(u32 mask) __asm__("fn_80036200");
+int PADInit(void) __asm__("fn_80036304");
+u32 PADRead(PADStatus*) __asm__("fn_80036514");
+void PADControlMotor(int channel, u32 command) __asm__("fn_80036978");
+void PADSetSpec(u32 spec) __asm__("fn_8003715C");
+
+#define PAD_MOTOR_STOP 0
+#define PAD_MOTOR_RUMBLE 1
+#define PAD_MOTOR_STOP_HARD 2
+
+void fn_80006DD4(void);                                 // CheckConnections
+void fn_80006EF4(s32 port);                             // ReadPad
+void fn_80007A64(s32 port, f64 now);                    // UpdateRumble
+void fn_80007C00(input_event* event);                   // UpdateState
+f32 fn_80007D0C(s16 port, s16 gadget);                  // INPUT_GetLocatorX
+void fn_80007E90(void);                                 // INPUT_Update
+void fn_80007F48(void);                                 // INPUT_ClearDebounce
+int fn_80007F70(s16 port, s16 gadget);                  // INPUT_GetButton
+f32 fn_80007FC0(s16 port, s16 gadget);                  // INPUT_GetLocatorY
+void fn_80008018(s32 port, f32 intensity, f32 duration);    // RumbleStart
+void fn_80008108(s32 port);                             // RumbleStop
+void fn_80008158(s32 port);                             // RumblePause
+void fn_800081D4(s32 port);                             // RumbleResume
+f32 fn_80008250(s32 port);                              // RumbleGetIntensity
+void fn_80008268(s16 port, s32 button, xbool down);     // QueueButton
+void fn_800082EC(s16 port, s16 gadget, f32 x, f32 y);   // QueueStick
+void fn_80008358(s16 port, s16 gadget, f32 value);      // QueueAnalog
+void fn_800083CC(s16 port);                             // QueueConnect
+void fn_80008444(s16 port);                             // QueueDisconnect
+}
+
+f64 x_GetTime(void);
+void x_printf(const char* format, ...);
+void* x_memset(void*, int, int);
+int INPUT_InitModule(void);
+void INPUT_KillModule(void);
+int INPUT_GetNextEvent(input_event& event);
+
+// 0x80006DD4
+void fn_80006DD4(void)
+{
+    u32 resetMask = 0;
+    for (s32 i = 0; i < MAX_PADS; i++)
+    {
+        u32 bit = 0x80000000 >> i;
+        if (s_PadStatus[i].err == 0)
+        {
+            if (!s_PadState[i].Connected)
+            {
+                x_printf("PAD CONNECT: %d\n", i);
+                s_PadState[i].Connected = 1;
+                fn_800083CC(i);
+            }
+        }
+        else if (s_PadStatus[i].err == -1)
+        {
+            resetMask |= bit;
+            if (s_PadState[i].Connected)
+            {
+                x_printf("PAD DISCONNECT: %d\n", i);
+                x_memset(&s_PadState[i], 0, sizeof(pad_state));
+                s_PadState[i].Connected = 0;
+                fn_80008444(i);
+            }
+        }
+        s_PadState[i].Error = s_PadStatus[i].err;
+    }
+    if (resetMask)
+        PADReset(resetMask);
+}
+
+// Removes the dead zone and scales the rest to 0..1, keeping the sign.
+static inline f32 ApplyDeadZone(f32 value)
+{
+    if (value <= s_DeadZone && value >= -s_DeadZone)
+        return 0.0f;
+    if (value >= s_Saturation)
+        return 1.0f;
+    if (value <= -s_Saturation)
+        return -1.0f;
+    f32 sign = value >= 0.0f ? 1.0f : -1.0f;
+    f32 size = value < 0.0f ? -value : value;
+    return sign * (size - s_DeadZone) / (s_Saturation - s_DeadZone);
+}
+
+static inline f32 NormalizeStick(s32 value, f32 minimum, f32 maximum)
+{
+    f32 result;
+    if (value >= 0)
+        result = (f32)value / maximum;
+    else
+        result = -(f32)value / minimum;
+    return ApplyDeadZone(result);
+}
+
+static inline f32 NormalizeTrigger(u32 value, f32 maximum)
+{
+    return ApplyDeadZone((f32)value / maximum);
+}
+
+// 0x80006EF4: read one pad and queue an event for each change
+void fn_80006EF4(s32 port)
+{
+    pad_state& state = s_PadState[port];
+    PADStatus& status = s_PadStatus[port];
+    if (!state.Connected)
+        return;
+
+    state.Buttons = status.button;
+    if (state.Buttons != state.PreviousButtons)
+    {
+        u16 changed = state.PreviousButtons ^ state.Buttons;
+        s32 i = 0;
+        while (changed)
+        {
+            if (changed & 1)
+            {
+                s32 gadget = i + INPUT_GCN_BUTTONS;
+                if (gadget > INPUT_GCN_L || gadget < INPUT_GCN_R)
+                    fn_80008268(port, i, (state.Buttons >> i) & 1);
+                switch (gadget)
+                {
+                case INPUT_GCN_Z:
+                    state.AnalogZ = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_Z, state.AnalogZ);
+                    break;
+                case INPUT_GCN_R:
+                    state.AnalogR = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_R, state.AnalogR);
+                    break;
+                case INPUT_GCN_L:
+                    state.AnalogL = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_L, state.AnalogL);
+                    break;
+                case INPUT_GCN_A:
+                    state.AnalogA = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_A, state.AnalogA);
+                    break;
+                case INPUT_GCN_B:
+                    state.AnalogB = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_B, state.AnalogB);
+                    break;
+                case INPUT_GCN_X:
+                    state.AnalogX = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_X, state.AnalogX);
+                    break;
+                case INPUT_GCN_Y:
+                    state.AnalogY = (state.Buttons >> i) & 1;
+                    fn_80008358(port, INPUT_GCN_ANALOG_Y, state.AnalogY);
+                    break;
+                }
+            }
+            i++;
+            changed >>= 1;
+        }
+    }
+
+    state.StickX.Current = NormalizeStick(status.stickX, -85.0f, 85.0f);
+    state.StickY.Current = NormalizeStick(status.stickY, -85.0f, 85.0f);
+    state.CStickX.Current = NormalizeStick(status.substickX, -75.0f, 75.0f);
+    state.CStickY.Current = NormalizeStick(status.substickY, -75.0f, 75.0f);
+    state.TriggerL.Current = NormalizeTrigger(status.triggerL, 215.0f);
+    state.TriggerR.Current = NormalizeTrigger(status.triggerR, 223.0f);
+
+    if (state.StickX.Previous != state.StickX.Current || state.StickY.Previous != state.StickY.Current)
+        fn_800082EC(port, INPUT_GCN_STICK, state.StickX.Current, state.StickY.Current);
+    if (state.CStickX.Previous != state.CStickX.Current || state.CStickY.Previous != state.CStickY.Current)
+        fn_800082EC(port, INPUT_GCN_CSTICK, state.CStickX.Current, state.CStickY.Current);
+
+    if (state.TriggerL.Previous != state.TriggerL.Current)
+    {
+        fn_80008358(port, INPUT_GCN_L, state.TriggerL.Current);
+        if (state.TriggerL.Previous < 0.08f && state.TriggerL.Current >= 0.08f)
+            fn_80008268(port, INPUT_GCN_L - INPUT_GCN_BUTTONS, 1);
+        else if (state.TriggerL.Previous >= 0.08f && state.TriggerL.Current < 0.08f)
+            fn_80008268(port, INPUT_GCN_L - INPUT_GCN_BUTTONS, 0);
+    }
+    if (state.TriggerR.Previous != state.TriggerR.Current)
+    {
+        fn_80008358(port, INPUT_GCN_R, state.TriggerR.Current);
+        if (state.TriggerR.Previous < 0.08f && state.TriggerR.Current >= 0.08f)
+            fn_80008268(port, INPUT_GCN_R - INPUT_GCN_BUTTONS, 1);
+        else if (state.TriggerR.Previous >= 0.08f && state.TriggerR.Current < 0.08f)
+            fn_80008268(port, INPUT_GCN_R - INPUT_GCN_BUTTONS, 0);
+    }
+
+    state.StickX.Previous = state.StickX.Current;
+    state.StickY.Previous = state.StickY.Current;
+    state.CStickX.Previous = state.CStickX.Current;
+    state.CStickY.Previous = state.CStickY.Current;
+    state.TriggerL.Previous = state.TriggerL.Current;
+    state.TriggerR.Previous = state.TriggerR.Current;
+    state.PreviousButtons = state.Buttons;
+}
+
+// 0x80007A64: the motor is only on or off, so weaker rumbles switch it on for a part of the time
+void fn_80007A64(s32 port, f64 now)
+{
+    pad_state& state = s_PadState[port];
+    if (!state.Connected)
+        return;
+
+    xbool stop = 0;
+    if (state.RumbleIntensity > 0.0f)
+    {
+        if (!state.RumblePaused)
+        {
+            if (!state.RumbleMotorOn)
+            {
+                if (state.RumbleCharge <= 0.0)
+                {
+                    PADControlMotor(port, PAD_MOTOR_RUMBLE);
+                    state.RumbleMotorOn = 1;
+                    state.RumbleCharge = 0.04f;
+                }
+                else
+                    state.RumbleCharge -= state.RumbleIntensity * 0.04f;
+            }
+            else if (now - state.RumbleStart >= state.RumbleDuration)
+            {
+                state.RumbleIntensity = 0.0f;
+                state.RumbleCharge = 0.0;
+                state.RumbleActive = 0;
+                state.RumblePaused = 0;
+                stop = 1;
+            }
+            else if (state.RumbleCharge <= 0.0)
+            {
+                state.RumbleCharge = 0.04f;
+                stop = 1;
+            }
+            else
+                state.RumbleCharge -= (1.0 - state.RumbleIntensity) * 0.04f;
+        }
+        else
+            stop = 1;
+    }
+    else if (state.RumbleMotorOn)
+        stop = 1;
+
+    if (stop)
+    {
+        if (state.RumbleActive)
+            PADControlMotor(port, PAD_MOTOR_STOP);
+        else
+            PADControlMotor(port, PAD_MOTOR_STOP_HARD);
+        state.RumbleMotorOn = 0;
+    }
+}
+
+// 0x80007C00: apply a queued event to the state that the game reads
+void fn_80007C00(input_event* event)
+{
+    pad_state& state = s_PadState[event->port];
+    if (event->type == EVENT_DIGITAL)
+    {
+        u16 mask = 1 << (event->gadget - INPUT_GCN_BUTTONS);
+        if (event->state == 1)
+        {
+            if (state.EventButtons & mask)
+                state.Debounce &= ~mask;
+            else
+                state.Debounce |= mask;
+            state.EventButtons |= mask;
+        }
+        else
+        {
+            state.Debounce &= ~mask;
+            state.EventButtons &= ~mask;
+        }
+    }
+    else if (event->type == EVENT_ANALOG2)
+    {
+        if (event->gadget == INPUT_GCN_STICK)
+        {
+            state.EventStickX = event->x;
+            state.EventStickY = event->y;
+        }
+        else if (event->gadget == INPUT_GCN_CSTICK)
+        {
+            state.EventCStickX = event->x;
+            state.EventCStickY = event->y;
+        }
+    }
+    else if (event->type == EVENT_ANALOG)
+    {
+        if (event->gadget == INPUT_GCN_L)
+            state.EventTriggerL = event->x;
+        else if (event->gadget == INPUT_GCN_R)
+            state.EventTriggerR = event->x;
+    }
+}
+
+// 0x80007D0C
+f32 fn_80007D0C(s16 port, s16 gadget)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return 0.0f;
+    pad_state& state = s_PadState[port];
+    switch (gadget)
+    {
+    case INPUT_GCN_STICK: return state.EventStickX;
+    case INPUT_GCN_CSTICK: return state.EventCStickX;
+    case INPUT_GCN_L: return state.EventTriggerL;
+    case INPUT_GCN_R: return state.EventTriggerR;
+    case INPUT_GCN_ANALOG_Z: return state.AnalogZ;
+    case INPUT_GCN_ANALOG_R: return state.AnalogR;
+    case INPUT_GCN_ANALOG_L: return state.AnalogL;
+    case INPUT_GCN_ANALOG_A: return state.AnalogA;
+    case INPUT_GCN_ANALOG_B: return state.AnalogB;
+    case INPUT_GCN_ANALOG_X: return state.AnalogX;
+    case INPUT_GCN_ANALOG_Y: return state.AnalogY;
+    }
+    return 0.0f;
+}
+
+// 0x80007E0C
+int INPUT_InitModule(void)
+{
+    _Initialized = 1;
+    INPUTQ_InitModule();
+    PADSetSpec(3);
+    PADInit();
+    PADRecalibrate(0xF0000000);
+    x_memset(s_PadState, 0, sizeof(s_PadState));
+    return 1;
+}
+
+// 0x80007E64
+void INPUT_KillModule(void)
+{
+    _Initialized = 0;
+    INPUTQ_KillModule();
+}
+
+// 0x80007E90
+void fn_80007E90(void)
+{
+    PADRead(s_PadStatus);
+    f64 now = x_GetTime();
+    for (s32 i = 0; i < MAX_PADS; i++)
+    {
+        fn_80006EF4(i);
+        fn_80007A64(i, now);
+    }
+    fn_80006DD4();
+}
+
+// 0x80007EF8
+int INPUT_GetNextEvent(input_event& event)
+{
+    if (INPUTQ_GetNEvents() == 0)
+        return 0;
+    int result = INPUTQ_DeQueue(event);
+    fn_80007C00(&event);
+    return result;
+}
+
+// 0x80007F48
+void fn_80007F48(void)
+{
+    for (s32 i = 0; i < MAX_PADS; i++)
+        s_PadState[i].Debounce = 0;
+}
+
+// 0x80007F70
+int fn_80007F70(s16 port, s16 gadget)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return 0;
+    if (gadget >= INPUT_GCN_BUTTONS && gadget <= INPUT_GCN_BTN_LAST)
+        return (s_PadState[port].EventButtons >> (gadget - INPUT_GCN_BUTTONS)) & 1;
+    return 0;
+}
+
+// 0x80007FC0
+f32 fn_80007FC0(s16 port, s16 gadget)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return 0.0f;
+    pad_state& state = s_PadState[port];
+    switch (gadget)
+    {
+    case INPUT_GCN_STICK: return state.EventStickY;
+    case INPUT_GCN_CSTICK: return state.EventCStickY;
+    }
+    return 0.0f;
+}
+
+// 0x80008018
+void fn_80008018(s32 port, f32 intensity, f32 duration)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return;
+    pad_state& state = s_PadState[port];
+    if (intensity < 0.0f)
+        intensity = 0.0f;
+    else if (intensity > 1.0f)
+        intensity = 1.0f;
+    if (duration < 0.0f)
+        duration = 0.0f;
+    if (!state.RumbleActive)
+        state.RumbleCharge = 0.0;
+    state.RumbleIntensity = intensity;
+    state.RumblePaused = 0;
+    state.RumbleStart = x_GetTime();
+    state.RumbleDuration = duration + 0.07f;
+    state.RumbleActive = 1;
+    if (intensity <= 0.0f)
+        state.RumbleMotorOn = 1;
+    else
+        state.RumbleMotorOn = 0;
+}
+
+// 0x80008108
+void fn_80008108(s32 port)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return;
+    pad_state& state = s_PadState[port];
+    state.RumbleIntensity = 0.0f;
+    state.RumblePaused = 0;
+    state.RumbleStart = 0.0;
+    state.RumbleDuration = 0.0;
+    state.RumbleCharge = 0.0;
+    state.RumbleActive = 0;
+    state.RumbleMotorOn = 1;
+}
+
+// 0x80008158
+void fn_80008158(s32 port)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return;
+    pad_state& state = s_PadState[port];
+    if (state.RumbleIntensity > 0.0f && !state.RumblePaused)
+    {
+        state.RumblePaused = 1;
+        state.RumbleDuration = state.RumbleDuration - (x_GetTime() - state.RumbleStart);
+    }
+}
+
+// 0x800081D4
+void fn_800081D4(s32 port)
+{
+    if (port < 0 || port >= MAX_PADS)
+        return;
+    pad_state& state = s_PadState[port];
+    if (state.RumbleIntensity > 0.0f && state.RumblePaused)
+    {
+        state.RumblePaused = 0;
+        state.RumbleMotorOn = 0;
+        state.RumbleStart = x_GetTime();
+        state.RumbleCharge = 0.0;
+    }
+}
+
+// 0x80008250
+f32 fn_80008250(s32 port)
+{
+    return s_PadState[port].RumbleIntensity;
+}
+
+// 0x80008268
+void fn_80008268(s16 port, s32 button, xbool down)
+{
+    input_event event;
+    event.device = DEVICE_GCN_PAD;
+    event.port = port;
+    event.type = EVENT_DIGITAL;
+    event.gadget = button + INPUT_GCN_BUTTONS;
+    event.sort_key = s_EventSequence;
+    event.state = down ? 1 : 0;
+    event.x = 0.0f;
+    event.y = 0.0f;
+    INPUTQ_EnQueue(event);
+    s_EventSequence++;
+}
+
+// 0x800082EC
+void fn_800082EC(s16 port, s16 gadget, f32 x, f32 y)
+{
+    input_event event;
+    event.device = DEVICE_GCN_PAD;
+    event.type = EVENT_ANALOG2;
+    event.gadget = gadget;
+    event.port = port;
+    event.sort_key = s_EventSequence;
+    event.state = 0;
+    event.x = x;
+    event.y = y;
+    INPUTQ_EnQueue(event);
+    s_EventSequence++;
+}
+
+// 0x80008358
+void fn_80008358(s16 port, s16 gadget, f32 value)
+{
+    input_event event;
+    event.device = DEVICE_GCN_PAD;
+    event.type = EVENT_ANALOG;
+    event.gadget = gadget;
+    event.port = port;
+    event.sort_key = s_EventSequence;
+    event.state = 0;
+    event.x = value;
+    event.y = 0.0f;
+    INPUTQ_EnQueue(event);
+    s_EventSequence++;
+}
+
+// 0x800083CC
+void fn_800083CC(s16 port)
+{
+    input_event event;
+    event.device = DEVICE_GCN_PAD;
+    event.type = EVENT_MESSAGE;
+    event.sort_key = s_EventSequence;
+    event.gadget = INPUT_MSG_CONNECT;
+    event.port = port;
+    event.state = 0x184;
+    event.x = 0.0f;
+    event.y = 0.0f;
+    INPUTQ_EnQueue(event);
+    s_EventSequence++;
+}
+
+// 0x80008444
+void fn_80008444(s16 port)
+{
+    input_event event;
+    event.device = DEVICE_GCN_PAD;
+    event.type = EVENT_MESSAGE;
+    event.sort_key = s_EventSequence;
+    event.gadget = INPUT_MSG_DISCONNECT;
+    event.port = port;
+    event.state = 0;
+    event.x = 0.0f;
+    event.y = 0.0f;
+    INPUTQ_EnQueue(event);
+    s_EventSequence++;
+}

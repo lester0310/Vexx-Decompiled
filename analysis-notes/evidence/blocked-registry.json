@@ -1298,5 +1298,50 @@
     "matched_functions": 16,
     "total_functions": 17,
     "notes": "NonMatching. Only fn_8000CB58 is open: three saved registers rotate (palette format r28 in retail, r26 here). See the unit page for the priorities and ruled-out shapes."
+  },
+  {
+    "unit": "GC_Input",
+    "matched": 8,
+    "total": 22,
+    "class": "multi-function-recovery",
+    "matched_functions": 8,
+    "total_functions": 22,
+    "notes": "NonMatching. Rewritten from retail; 9 more functions differ only in a constant offset. See the unit page."
+  },
+  {
+    "unit": "GC_Engine",
+    "matched": 5,
+    "total": 30,
+    "class": "multi-function-recovery",
+    "matched_functions": 5,
+    "total_functions": 30,
+    "notes": "NonMatching. Old stubs, not rewritten yet. See the unit page."
+  },
+  {
+    "unit": "GC_Font",
+    "matched": 0,
+    "total": 10,
+    "class": "multi-function-recovery",
+    "matched_functions": 0,
+    "total_functions": 10,
+    "notes": "NonMatching. Old stubs, not rewritten yet. See the unit page."
+  },
+  {
+    "unit": "GC_MemoryCard",
+    "matched": 0,
+    "total": 15,
+    "class": "multi-function-recovery",
+    "matched_functions": 0,
+    "total_functions": 15,
+    "notes": "NonMatching. Old stubs, not rewritten yet. See the unit page."
+  },
+  {
+    "unit": "sn_runtime_helpers",
+    "matched": 0,
+    "total": 10,
+    "class": "multi-function-recovery",
+    "matched_functions": 0,
+    "total_functions": 10,
+    "notes": "NonMatching. SN library helpers; may need the library compiler. See the unit page."
   }
 ]
