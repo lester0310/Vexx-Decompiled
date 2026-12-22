@@ -42,6 +42,12 @@ ASM_EXCEPTIONS = {
     "src/game/x_math.cpp": {"x_asin__Ff": 11, "x_sqrt__Ff": 11, "x_1oversqrt__Ff": 6},
     "src/game/x_memory_heap.cpp": {"x_MemoryInit": 1},
     # Dolphin SDK, approved as a group on 2026-12-22
+    "src/game/sdk_ai.cpp": {
+        "fn_8014EB0C": 22,
+    },
+    "src/game/sdk_axfx_reverb.cpp": {
+        "fn_8015025C": 237,
+    },
     "src/game/sdk_db.cpp": {
         "fn_8002099C": 4,
     },

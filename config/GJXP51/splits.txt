@@ -898,7 +898,30 @@ game/AudioInstance.cpp:
 	.bss        start:0x8030B3DC end:0x8030B400
 
 game/audio_driver_spu_hal_suite.cpp:
-	.text       start:0x8014358C end:0x80159658
+	.text       start:0x8014358C end:0x8014E46C
+
+game/sdk_ai.cpp:
+	.text       start:0x8014E46C end:0x8014ED48
+
+game/sdk_ar.cpp:
+	.text       start:0x8014ED48 end:0x8014F8D4
+
+game/sdk_arq.cpp:
+	.text       start:0x8014F8D4 end:0x8014FC68
+
+game/sdk_axfx_reverb.cpp:
+	.text       start:0x8014FC68 end:0x80150864
+	.sdata2     start:0x80321458 end:0x80321498
+
+game/sdk_axfx.cpp:
+	.text       start:0x80150864 end:0x801508C0
+
+game/sdk_mix.cpp:
+	.text       start:0x801508C0 end:0x80152B44
+	.data       start:0x802A68E8 end:0x802A74A8
+
+game/jinxed_game_level_suite.cpp:
+	.text       start:0x80152B44 end:0x80159658
 
 game/allocator_factory.cpp:
 	.text       start:0x80159658 end:0x80159718
