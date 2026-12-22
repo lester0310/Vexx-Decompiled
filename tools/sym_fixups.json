@@ -1,4 +1,10 @@
 {
+ "splitting_planes.o": [
+  [
+   "Load__16CSplittingPlanesPv",
+   "CSplittingPlanes::Load"
+  ]
+ ],
  "actor_time_events.o": [
   [
    "UpdateTimeEvents__11CTimeEventsP10EventActorf",

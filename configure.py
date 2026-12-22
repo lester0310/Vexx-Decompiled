@@ -419,7 +419,7 @@ config.libs = [
             Object(Matching, "game/mesh_animation_defaults.cpp"),
             Object(NonMatching, "game/mesh_resource_time_events.cpp"),
             Object(Matching, "game/animation_frame_blocks.cpp"),
-            Object(NonMatching, "game/splitting_planes.cpp"),
+            Object(Matching, "game/splitting_planes.cpp"),
             # Both update methods reserve eight extra bytes per saved FPR.
             Object(Matching, "game/actor_time_events.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/animation_cache_lookup.cpp"),
