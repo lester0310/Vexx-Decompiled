@@ -2400,7 +2400,7 @@ config.libs = [
             Object(Matching, "game/resource_handle_members.cpp"),
             Object(Matching, "game/resource_manager_entries.cpp"),
             Object(Matching, "game/nav_data_traversal.cpp"),
-            Object(NonMatching, "game/fn_8022b8e0.cpp"),
+            Object(Matching, "game/fn_8022b8e0.cpp"),
             Object(Matching, "game/link_event_destructors.cpp"),
             Object(Matching, "game/spatial_partition_trees.cpp"),
             Object(Matching, "game/lightning_navlink_quaternion.cpp"),

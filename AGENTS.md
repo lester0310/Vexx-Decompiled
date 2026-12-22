@@ -94,6 +94,10 @@ apply the same bar here.
   - Write SDK source from the retail disassembly. Do not copy it from `tools/ref/`: RE4's
     license excludes its SDK source and `dolsdk2001` has none
     (see [`docs/reference-projects.md`](docs/reference-projects.md)).
+- A shared inline copy whose constants belong to an earlier file cannot own its `.rodata` (dtk reports a cyclic link
+  order). Use `extern const` for its floats and strings. Only when the compiler makes the constant itself (such as the
+  integer-to-float bias), add a `"rodata"` entry to `tools/sym_fixups.json`: `symfix.py` checks the bytes against the
+  retail image, and a difference stops the build. Example: `fn_8022b8e0`.
 - A unit is matched only when all gates pass:
   - `python3 tools/verify_unit.py <unit> --all` → `OK <SYMBOL> N/N`
   - `ninja build/GJXP51/main.dol && shasum -a 1 -c config/GJXP51/build.sha1`

@@ -14,10 +14,18 @@ retail constructor table is linked from .ctorsdtors and names the stub from
 another object, so the stub is made global and the object's own .ctors entry is
 dropped (it would add a section to the DOL, and this ngcld crashes on /DISCARD/).
 
+A pair [".rodata", "<retail address>", "rodata"] is for a shared inline copy whose
+constants sit with an earlier file: its code and constants then need opposite link
+orders, so the object cannot own the range. The object's .rodata is compared with the
+retail image at that address (a difference stops the build), its relocations are
+pointed at the symbols there, and the duplicate section is dropped.
+
 usage: tools/symfix.py <object.o>
 """
 
 import json
+import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OBJCOPY = ROOT / "build/binutils/powerpc-eabi-objcopy"
 NM = ROOT / "build/binutils/powerpc-eabi-nm"
 TABLE = ROOT / "tools/sym_fixups.json"
+SYMBOLS = ROOT / "config/GJXP51/symbols.txt"
+DOL = ROOT / "orig/GJXP51/sys/main.dol"
 ATTEMPTS = 5
 
 
@@ -49,15 +59,118 @@ def stale_symbols(obj: Path, olds):
     return [o for o in olds if o in present]
 
 
+def dol_bytes(dol: bytes, address: int, size: int) -> bytes:
+    """Return `size` bytes of the retail image at `address`."""
+    offsets, addresses, sizes = (struct.unpack_from(">18I", dol, at) for at in (0, 0x48, 0x90))
+    for offset, start, length in zip(offsets, addresses, sizes):
+        if start <= address and address + size <= start + length:
+            return dol[offset + address - start:offset + address - start + size]
+    raise ValueError("0x%08X is not in the retail image" % address)
+
+
+def rodata_symbols(text: str, address: int, size: int):
+    """Map address -> (name, size) for the .rodata symbols in the range."""
+    found = {}
+    for m in re.finditer(r"^(\S+) = \.rodata:0x([0-9A-Fa-f]+);.*?size:0x([0-9A-Fa-f]+)", text, re.M):
+        start = int(m[2], 16)
+        if address <= start < address + size:
+            found[start] = (m[1], int(m[3], 16))
+    return found
+
+
+def match_rodata(data: bytes, address: int, offsets, symbols, retail: bytes):
+    """Check `data` against the retail bytes; return offset -> retail symbol name."""
+    names = {}
+    end = 0
+    for offset in sorted(set(offsets)):
+        if address + offset not in symbols:
+            raise ValueError("no .rodata symbol at 0x%08X" % (address + offset))
+        name, size = symbols[address + offset]
+        names[offset] = name
+        end = max(end, offset + size)
+    if not names or end > len(data) or data[:end] != retail[:end]:
+        raise ValueError("constants differ from the retail image at 0x%08X" % address)
+    # Only the section's own alignment padding may follow the last constant.
+    if len(data) - end >= 8 or any(data[end:]):
+        raise ValueError("unreferenced constants after 0x%08X" % (address + end))
+    return names
+
+
+def redirect_rodata(obj: Path, address: int):
+    """Point the object's .rodata relocations at the retail symbols and drop the section."""
+    elf = bytearray(obj.read_bytes())
+    shoff, = struct.unpack_from(">I", elf, 0x20)
+    shnum, shstrndx = struct.unpack_from(">HH", elf, 0x30)
+    headers = [list(struct.unpack_from(">10I", elf, shoff + 40 * i)) for i in range(shnum)]
+
+    def body(h):
+        return bytes(elf[h[4]:h[4] + h[5]])
+
+    def cstr(table, at):
+        return table[at:table.index(b"\0", at)].decode()
+
+    names = [cstr(body(headers[shstrndx]), h[0]) for h in headers]
+    if ".rodata" not in names:
+        raise ValueError("the object has no .rodata")
+    rodata = names.index(".rodata")
+    symtab = next(h for h in headers if h[1] == 2)
+    strtab = headers[symtab[6]]
+    symbols, strings = bytearray(body(symtab)), bytearray(body(strtab))
+    bases = {}
+    for i in range(len(symbols) // 16):
+        _, value, _, _, _, section = struct.unpack_from(">IIIBBH", symbols, 16 * i)
+        if section == rodata:
+            bases[i] = value
+
+    uses = []
+    for h in headers:
+        if h[1] != 4:
+            continue
+        for at in range(h[4], h[4] + h[5], 12):
+            _, info, addend = struct.unpack_from(">IIi", elf, at)
+            if info >> 8 in bases:
+                uses.append((at, info & 0xFF, bases[info >> 8] + addend))
+    data = body(headers[rodata])
+    targets = match_rodata(data, address, [use[2] for use in uses],
+                           rodata_symbols(SYMBOLS.read_text(), address, len(data)),
+                           dol_bytes(DOL.read_bytes(), address, len(data)))
+    index = {}
+    for offset, name in targets.items():
+        index[offset] = len(symbols) // 16
+        symbols += struct.pack(">IIIBBH", len(strings), 0, 0, 0x10, 0, 0)
+        strings += name.encode() + b"\0"
+    for at, kind, offset in uses:
+        struct.pack_into(">Ii", elf, at + 4, index[offset] << 8 | kind, 0)
+    for h, table in ((symtab, symbols), (strtab, strings)):
+        elf += b"\0" * (-len(elf) % 4)
+        h[4], h[5] = len(elf), len(table)
+        elf += table
+    for i, h in enumerate(headers):
+        struct.pack_into(">10I", elf, shoff + 40 * i, *h)
+    obj.write_bytes(elf)
+    subprocess.run([str(OBJCOPY), "--remove-section", ".rodata", str(obj)], check=True)
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
     obj = Path(sys.argv[1])
-    pairs = renames_for(obj)
-    if not pairs:
-        return 0
+    entries = renames_for(obj)
+    pairs = [e for e in entries if "rodata" not in e[2:]]
+    status = rename(obj, pairs) if pairs else 0
+    for _, address, *_ in (e for e in entries if "rodata" in e[2:]):
+        if status == 0:
+            try:
+                redirect_rodata(obj, int(address, 16))
+            except ValueError as error:
+                sys.stderr.write("symfix: %s: %s\n" % (obj, error))
+                obj.unlink()  # ninja must not take the unchecked object as built
+                status = 1
+    return status
 
+
+def rename(obj: Path, pairs) -> int:
     args = [str(OBJCOPY)]
     for old, new, *flags in pairs:
         args += ["--redefine-sym", "%s=%s" % (old, new)]

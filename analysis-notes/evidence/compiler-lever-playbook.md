@@ -1551,3 +1551,18 @@ the visible code failed because the missing statement leaves no instruction behi
 
 **Read the PS2 build early.** `analysis-notes/runs/root-data/vexx_ps2_funcs.tsv` lists every PS2 function with its address. That
 compiler (CodeWarrior) inlines less, so its calls show the original helpers. `tools/names/ps2_disasm.py <name>` prints one function.
+
+## Inline copies, tie-breaks and shared constants (2026-12-22)
+
+Evidence: [fn_80227A94](../units/fn_80227a94/index.md), [resource_pak_release](../units/resource_pak_release/index.md),
+[fn_8022b8e0](../units/fn_8022b8e0/index.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Two scratch registers are swapped, and one copy of a parameter is scheduled one place early | The parameter is a pointer in our source and an integer handle in the original | Read the PS2 signature. Take `unsigned int handle` and copy it to a typed local first |
+| Retail keeps a condition in `cr4`, ours saves it in a general register with `mfcr` | Two pseudos have equal priority. The tie is decided by their numbers, which follow the size of the gcse hash table (half the instruction count, made odd) | Change how many register copies exist, not the visible code: loops in place or in a helper, parameters by value or by reference, plain pointers or iterator objects. Unused locals and wrapper calls change nothing |
+| The start pointer of a copy loop adds its operands in the other order | `T* p = base + n` names the result directly. A constructor or helper argument goes through a temporary | Build it as an iterator object: `const_iterator from(last + n);` |
+| The unit is byte exact but owning its `.rodata` gives "Cyclic dependency encountered while resolving link order" | A shared inline copy: its code is placed after all files, its constants stay with the file that made it | Float or string: `extern const`. A constant that the compiler makes itself: a `"rodata"` entry in `tools/sym_fixups.json`, which is checked against the retail image |
+
+To see the tie, compare `;; N regs to allocate` in `x.i.greg` and the `PRE: redundant insn` order in `x.i.gcse` for a
+variant that is right and one that is wrong.

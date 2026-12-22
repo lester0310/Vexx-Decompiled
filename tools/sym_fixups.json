@@ -3089,5 +3089,12 @@
    "_4CFog.MemberProperties",
    "lbl_8026EAD8"
   ]
+ ],
+ "fn_8022b8e0.o": [
+  [
+   ".rodata",
+   "0x8025C6A8",
+   "rodata"
+  ]
  ]
 }

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - colour bytes to a vector
 // Range: 0x8022B8E0 - 0x8022B978
-// A shared inline copy: its constants sit with an earlier file, so it cannot link in address order.
+// A shared inline copy: its constants sit with an earlier file, so tools/symfix.py checks them
+// against the retail image and links the copy at 0x8025C6A8.
 
 struct Vec3 {
     float x, y, z;
