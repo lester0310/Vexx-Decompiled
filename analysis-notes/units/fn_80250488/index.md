@@ -1,9 +1,9 @@
 ---
 unit: game/fn_80250488
 symbol: fn_80250488
-status: open
-score: 268/296 bytes
-updated: 2026-12-21
+status: matched
+score: 1/1
+updated: 2026-12-22
 levers: []
 ---
 

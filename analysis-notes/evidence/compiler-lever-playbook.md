@@ -1452,3 +1452,13 @@ templates first: most of this region repeats them. Units: `spatial_partition_tre
   `operator=` and an `operator++` that assigns a new object.
 - Constants owned by an earlier file: name them with `extern const float` and load each into a local where retail
   loads it. The local is then held across calls like a literal, without owning `.rodata`.
+
+### Effect and timer classes (post_processing_effects, 2026-12-22)
+
+- **Virtual tables without `.data` ownership:** declare real classes with `virtual` members after `#pragma interface`. The compiler then refers to `_vt.<len><Class>` instead of emitting it, and `tools/sym_fixups.json` maps that name to the retail `lbl_` symbol. This also puts the table store in the place a constructor has it.
+- **The compiler exits without a message** when an `__asm__("name")` label is put on a constructor or destructor. Use a fix-up entry (`__5Timeri`, `_._5Timer`) instead. A fix-up table with the same target twice is refused.
+- **Constant load placed after a store** (`stw`, then `lis`, `addi`, `mr`, `lfs`): retail treats the load as if the store could change it. Declare the constant as a non-`const` array element and read it once into a local.
+- **A store lands later than its constant's register suggests** (`li r11,0` first, `stw r11` second): the member is set twice, once in the initialiser list and again in the body. Flow analysis deletes the first store but keeps the order of the constants.
+- **The address of a class result is set in both branches** (`addi r9,r1,8; mr r28,r9` against `addi r28,r1,8`): write `T value = test ? stored : call();` in the function itself. An inline helper with two returns gives one address.
+- **C library data through the small-data area** (`R_PPC_EMB_SDA21`) in a `-G0` build: declare it with `__attribute__((section(".sdata")))`.
+- **A fresh register directly after another one died** (retail reuses `r9`, ours takes `r11`): local allocation avoids a register whose life ended one instruction earlier. Look for a block boundary there.
