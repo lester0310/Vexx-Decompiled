@@ -1,6 +1,9 @@
 #ifndef GAME_JINXED_GAME_HPP
 #define GAME_JINXED_GAME_HPP
 
+// The virtual tables are linked from the retail data section, not emitted by the units that include this file.
+#pragma interface
+
 // CGame, CJinxedGame and their history tables, as seen by the CJinxedGame, CJinxedLevel and CMascotSavedGame units.
 // Virtual function names come from the PS2 build where one was found; slotNN is an unnamed entry of the virtual table.
 
@@ -12,18 +15,27 @@ class CLinkCause;
 class CLinkConditional;
 class CMemoryUnitData;
 
-struct CHistoryValue {
-    int value;
-    int limit;
-};
+struct CHistoryValue;
 extern "C" {
 bool fn_80046B20(const void* history, int item);          // CHistory::ItemSaveFlagSet, items count from 1
 void fn_80223C08(CHistoryValue* value, int limit);         // clamps the value to its limit
 }
+struct CHistoryValue {
+    int value;
+    int limit;
+    void Set(int newValue) {
+        value = newValue;
+        fn_80223C08(this, limit);
+    }
+};
 
 struct CHistory {
     x_std::vector<CHistoryValue> values;
+    int unknown16;
+    short id;  // 20
     int NumberOfItems() const { return values.last - values.first; }
+    CHistoryValue& Item(int item) { return values[item - 1]; }  // items count from 1
+    unsigned int ItemId(int item) const { return (id << 16) | item; }
 };
 struct CHistories {
     x_std::vector<CHistory*> histories;
@@ -42,6 +54,7 @@ struct GameMode { int mode; };
 
 class CActorTypeList;
 class CLevelEntryTasks;
+class CGameSettings;
 class CMascotSavedGame;
 class CWorldActor;
 class CControllers;
@@ -50,15 +63,17 @@ class CSoundManager;
 
 class CGame {
 public:
-    char unknown0[8];
+    CLevel* currentLevel;
+    int unknown4;
     x_std::vector<CLevel*> activeLevels;   // 8
     x_std::vector<CLevel*> standbyLevels;  // 24
     char unknown40[104];
     unsigned int frame;  // 144
     char unknown148[4];
     GameMode* mode;  // 152
-    struct GameSettings* settings;  // 156
-    char unknown160[16];
+    class CGameSettings* settings;  // 156
+    void* actorValues;  // 160
+    char unknown164[12];
     CHistories* histories;  // 176
     char unknown180[20];
     CTreeFileManager* treeFiles;  // 200
@@ -67,7 +82,9 @@ public:
     CControllers* controllers;  // 212
     int unknown216;
     CActorTypeList* actorTypes;  // 220
-    char unknown224[36];
+    unsigned char showsLoadingScreen;  // 224
+    char unknown225[35];
+    CGame(const char* name);
     // 260: virtual table
     virtual ~CGame();
     virtual void Begin(void* settings);
@@ -129,14 +146,88 @@ public:
     }
 };
 
+// Owns one object and deletes it.
+template <class T> class x_ptr {
+public:
+    T* object;
+    x_ptr() : object(0) {}
+    ~x_ptr() { delete object; }
+    x_ptr& operator=(T* newObject) {
+        delete object;
+        object = newObject;
+        return *this;
+    }
+    operator T*() const { return object; }
+    T* operator->() const { return object; }
+    bool Exists() const {
+        bool exists = true;
+        if (!object) exists = false;
+        return exists;
+    }
+};
+
+typedef void (*PreUpdateTask)();
+struct TaskListAllocator { TaskListAllocator() {} };
+// x_std::vector<void (*)()>. Its members are out of line, in the container unit.
+struct PreUpdateTasks {
+    TaskListAllocator alloc;
+    PreUpdateTask* first;
+    PreUpdateTask* last;
+    PreUpdateTask* capacity;
+    PreUpdateTasks(const TaskListAllocator& a = TaskListAllocator());
+    ~PreUpdateTasks();
+    PreUpdateTask* begin() { return first; }
+    PreUpdateTask* end() { return last; }
+    void push_back(const PreUpdateTask& task);
+    void swap(PreUpdateTasks& other);
+};
+
+class CParticleSystemMemory {
+public:
+    int unknown0[73];
+    CParticleSystemMemory();
+    ~CParticleSystemMemory();
+};
+
+class CLevelEntryTasks {
+public:
+    int unknown0[4];
+    CLevelEntryTasks();
+    ~CLevelEntryTasks();
+};
+#ifndef GAME_WORLD_ACTOR_DEFINED
+class CWorldActor {
+public:
+    int unknown0[4];
+    CWorldActor();
+    ~CWorldActor();
+};
+#endif
+
 class CJinxedGame : public CGame {
 public:
-    char unknown264[176];
-    CMascotSavedGame* savedGame;         // 440
-    CLevelEntryTasks* levelEntryTasks;   // 444
-    char unknown448[20];
-    CWorldActor* worldActor;  // 468
-    float playTime;           // 472
+    float unknown264, unknown268;
+    int unknown272, unknown276, unknown280, unknown284, unknown288, unknown292, unknown296, unknown300, unknown304;
+    int unknown308, unknown312, unknown316, unknown320, unknown324, unknown328, unknown332, unknown336, unknown340;
+    int unknown344, unknown348, unknown352, unknown356, unknown360, unknown364, unknown368, unknown372;
+    CHistory* gameHistory;       // 376
+    CHistory* cheatHistory;      // 380
+    CHistory* inventoryHistory;  // 384
+    CHistory* heartHistory;      // 388
+    CHistory* optionsHistory;    // 392
+    CHistory* frontEndHistory;   // 396
+    int unknown400[9];
+    int unknown436;
+    CMascotSavedGame* savedGame;               // 440
+    x_ptr<CLevelEntryTasks> levelEntryTasks;   // 444
+    int topmostLevel;                          // 448
+    PreUpdateTasks preUpdateTasks;             // 452
+    x_ptr<CWorldActor> worldActor;             // 468
+    float playTime;                            // 472
+    CParticleSystemMemory particleMemory;      // 476
+
+    CJinxedGame();
+    virtual ~CJinxedGame();
 };
 
 extern CJinxedGame* _g_JinxedGame;

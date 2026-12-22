@@ -1095,6 +1095,9 @@ game/crt_exception.c:
 
 game/jinxed_game.cpp:
 	.text       start:0x8015402C end:0x80156E84
+	.rodata     start:0x80272D78 end:0x80273748
+	.data       start:0x802A78D8 end:0x802A7910
+	.bss        start:0x8031CFA0 end:0x8031D008
 
 game/jinxed_level.cpp:
 	.text       start:0x80156E84 end:0x801582EC

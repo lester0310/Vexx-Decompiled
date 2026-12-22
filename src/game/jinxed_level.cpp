@@ -26,9 +26,6 @@ struct CActorTree {
     int unknown4;
     int count;
 };
-struct CPlayer : CActor {
-    char unknown612[0];
-};
 // A color with one byte per channel, red in the top byte.
 struct RgbaColor {
     unsigned int rgba;
@@ -63,13 +60,13 @@ public:
 };
 class CJinxedCamera : public CActor {
 public:
-    char unknown612[1412];
+    char unknown616[1408];
     static void* operator new(unsigned int size);
     CJinxedCamera(const char* name, const char*, const char*);
 };
 class CMicrophone : public CActor {
 public:
-    char unknown612[12];
+    char unknown616[8];
     CMicrophone(const char* name, const char*, const char*);
 };
 

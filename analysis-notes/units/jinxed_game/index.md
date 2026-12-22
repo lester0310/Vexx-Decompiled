@@ -1,8 +1,8 @@
 ---
 unit: game/jinxed_game
 symbol: fn_8015402C
-status: open
-score: 0
+status: matched
+score: 77/77 functions
 updated: 2026-12-22
 levers: []
 ---
@@ -16,6 +16,7 @@ CJinxedGame. ProDG game code.
 ## Attempts
 
 - 2026-12-22: Split from `jinxed_game_level_suite` along the PS2 class names.
+- 77/77, promoted with its own `.rodata` (0x80272D78-0x80273748), `.data` (0x802A78D8-0x802A7910) and `.bss` (0x8031CFA0-0x8031D008). `-mps-float` explains the saved FPR slots of the frames. What each hard function needed: `x_std::string` with a declared copy constructor and `substr` by value (`fn_8015509C`: 8-byte aligned temporaries, no `crclr`); `static const int` lengths and an `else if` chain as in the PS2 build (`ReplacementFont`); `delete settings; settings = 0;` (`Begin`: the parameter register becomes the shared zero), `rumbleIntensity` set last in the settings constructor, and the material id stored by a member function (`GeometryEntry::LoadId`) so that its address is strength reduced; `CurrentMode() == 4 || CurrentMode() == 3` through an inline getter; one accessor call per flag test in the level loops. dtk missed one relocation (0x801551C8), added in `config.yml`. The static initializer `fn_80155D18` is written as a normal function.
 
 ## Blockers
 

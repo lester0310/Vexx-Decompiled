@@ -1616,7 +1616,7 @@ Evidence: [crt_format](../units/crt_format/index.md), [older library compiler](.
 
 ## Named constants, inline members and masks (2026-12-22)
 
-Evidence: [jinxed_level](../units/jinxed_level/index.md), [mascot_saved_game](../units/mascot_saved_game/index.md),
+Evidence: [jinxed_game](../units/jinxed_game/index.md), [jinxed_level](../units/jinxed_level/index.md), [mascot_saved_game](../units/mascot_saved_game/index.md),
 [level_entry_tasks](../units/level_entry_tasks/index.md).
 
 | Symptom | Cause | Lever |
@@ -1629,3 +1629,7 @@ Evidence: [jinxed_level](../units/jinxed_level/index.md), [mascot_saved_game](..
 | `mfcr`/`rlwinm` of a bit test has an extra `xori` | `!(x & 1)` or `(x & 1) == 0` as the returned value | `if (x & 1) return false; return true;` |
 | `andi.` result is kept and compared again later with `cmpwi cr7` | The masked value is stored in the condition | `if ((world = Flags() & 1) && ...)` |
 | A list member's destructor is called with `li r4,0` | The list type derives from a class with a member `operator delete` | An inline empty destructor in a derived struct (`ActorHandles`) |
+| A class temporary is 4-byte aligned where retail aligns it to 8, or a call that returns the class has an extra `crclr` | The compiler keeps a one-word class in an integer mode unless it has its own copy constructor | Declare the copy constructor (`string(const string&);`), and return the class by value |
+| One array field in a loop is stored with `stwx` where retail has a pointer of its own; `.loop` says `giv ... not worth while, 73 vs 75` | The address of `a[i].field` is worth one unit, below the loop's instruction count | Store the field from a member function or through a reference to the item: the item address is one more instruction and pays for the reduction |
+| A parameter's saved register is later the zero of many stores | The parameter is cleared after its last use | `delete settings; settings = 0;` |
+| Function-local statics: value and guard addresses use the wrong saved registers | `static int` values are re-read; constant ones are not | `static const int length = f(text);` |

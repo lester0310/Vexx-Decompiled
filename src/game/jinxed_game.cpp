@@ -1,457 +1,1420 @@
-// Vexx (GJXP51) - CJinxedGame
-// Range: 0x8015402C - 0x80156E84 (11864 bytes, 65 functions)
+// Vexx (GJXP51) - CJinxedGame: the game object of Vexx, with its actor types, histories and loading screen
+// Range: 0x8015402C - 0x80156E84 (11864 bytes, 77 functions)
 
-extern "C" {
-// 0x8015402C: fn_8015402C
-void fn_8015402C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
+// The virtual tables are linked from the retail data section, not emitted here.
+#pragma interface
 
-extern "C" {
-// 0x801541E0: fn_801541E0
-void fn_801541E0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
+#include "game/game_allocator.hpp"
+#include "game/jinxed_actor.hpp"
+#include "game/jinxed_game.hpp"
+#include "game/x_string.hpp"
 
-extern "C" {
-// 0x80154338: fn_80154338
-void fn_80154338() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
+extern char* m_EmptyData__Q25x_std6string;
+extern const unsigned int npos__Q25x_std6string;
+extern "C" void Delete__Q25x_std6stringFv(void*);
 
-extern "C" {
-// 0x80154448: fn_80154448
-void fn_80154448() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x801548B0: fn_801548B0
-void fn_801548B0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80154A58: fn_80154A58
-void fn_80154A58() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// The members that are declared only are out of line (tools/sym_fixups.json has their addresses).
+namespace x_std {
+struct string {
+    char* data;
+    string() : data(m_EmptyData__Q25x_std6string) {}
+    string(const char* text);
+    string(const string& other);
+    ~string() {
+        if (data != m_EmptyData__Q25x_std6string) Delete__Q25x_std6stringFv(this);
+    }
+    string& operator=(const char* text);
+    string& operator+=(const char* text);
+    int compare(const char* text) const;
+    int compare(unsigned int position, unsigned int count, const char* text) const;
+    unsigned int find(const char* text, unsigned int position) const;
+    unsigned int rfind(const char* text, unsigned int position) const;
+    void resize(unsigned int count, char fill);
+    string substr(unsigned int position, unsigned int count) const;
+    char operator[](int index) const { return data[index]; }
+    int length() const { return reinterpret_cast<const int*>(data)[-2]; }
+};
 }
 
+// CGame::CLevelCreationInfo: the level to load next and how to push it.
+struct CLevelCreationInfo {
+    x_std::string file;
+    int reload, updated, allowOthers, dead, portalTarget;
+    int swapWithPrevious, moveToBottom, showLoading, rendered;
+    x_std::string start;
+    int flags;
+    CLevelCreationInfo();
+};
+
+enum LevelFlag { LEVEL_WORLD = 1, LEVEL_FREE_CAMERA = 16 };
+class CLevel {
+public:
+    char unknown0[48];
+    int id;  // 48
+    char unknown52[24];
+    int state;  // 76
+    char unknown80[312];
+    unsigned int updates;  // 392
+    char unknown396[453];
+    unsigned char inStandby;  // 849
+    char unknown850[10];
+    // 860: virtual table
+    virtual void Reload(int);
+    virtual ~CLevel();
+    int Flags() const;  // out of line
+};
+class CJinxedLevel : public CLevel {
+public:
+    char unknown864[76];
+    CActor* unknown940;
+    char unknown944[40];
+    CJinxedLevel(const char* name);
+};
+
+class CPlayer : public CActor {
+public:
+    char unknown616[2268];
+    safe_ptr<CActor> unknown2884;
+    CPlayer();
+};
+struct ActorFields {
+    char unknown0[636];
+    int unknown636;
+};
+
+// A creature shadow or a menu object: a geometry and the object that draws it.
+class CMeshObject {
+public:
+    char unknown0[88];
+    virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4(); virtual void slot5();
+    virtual void slot6(); virtual void slot7();
+    virtual int slot8(int);
+};
+class CGeometry : public CGameClassAllocator {
+public:
+    CMeshObject* mesh;  // 4
+    int unknown8[11];
+    virtual ~CGeometry();
+    CGeometry(const char* name, int, signed char, const void* names);
+};
+struct GeometryEntry {
+    CGeometry* geometry;
+    int id;
+    void LoadId() { id = geometry->mesh->slot8(0); }
+};
+
+class CLoadingScreen : public CActor {
+public:
+    char unknown616[504];
+    CLoadingScreen();
+};
+class CVexxDeity {
+public:
+    char unknown0[744];
+    CVexxDeity(const char*, const char*);
+};
+class CMascotSavedGame {
+public:
+    int unknown0[4];
+    int checkedSlot;  // 16
+    int checking;     // 20
+    int unknown24[6];
+    CMascotSavedGame();
+    ~CMascotSavedGame();
+};
+
+class CGameSettings {
+public:
+    int unknown0;
+    int unknown4, unknown8, unknown12;
+    char unknown16;
+    int unknown20;
+    int unknown24;
+    int skipLoadingScreen;  // 28
+    float unknown32, unknown36, unknown40;
+    int unknown44[2];
+    float unknown52, unknown56;
+    int unknown60[3];
+    float rumbleIntensity;  // 72
+    int unknown76, unknown80, unknown84, unknown88, unknown92, unknown96, unknown100, unknown104;
+    virtual ~CGameSettings();
+    CGameSettings();
+};
+class CJinxedGameSettings : public CGameSettings {
+public:
+    virtual ~CJinxedGameSettings();
+    CJinxedGameSettings() {
+        unknown4 = 25;
+        unknown8 = 20;
+        unknown12 = 8000;
+        unknown16 = 64;
+        unknown20 = 0x10000000;
+        skipLoadingScreen = 0;
+        unknown32 = 60.0f;
+        unknown36 = 45.0f;
+        unknown40 = 55.0f;
+        unknown52 = 13.0f;
+        unknown56 = 15.0f;
+        unknown76 = 0;
+        unknown80 = 0;
+        unknown84 = 0;
+        unknown88 = 1;
+        unknown92 = 2;
+        unknown96 = 0;
+        unknown100 = 4;
+        unknown104 = 3;
+        rumbleIntensity = 1.0f;
+    }
+};
+
+// The classes of the navigation system. The game has its own class for each of them.
+class CPathNode : public CGameClassAllocator { public: int unknown0[16]; virtual ~CPathNode(); CPathNode(); };
+class CJinxedPathNode : public CPathNode { public: virtual ~CJinxedPathNode(); CJinxedPathNode() {} };
+class CPathNodeLink : public CGameClassAllocator { public: int unknown0[41]; virtual ~CPathNodeLink(); CPathNodeLink(); };
+class CJinxedPathNodeLink : public CPathNodeLink { public: virtual ~CJinxedPathNodeLink(); CJinxedPathNodeLink() {} };
+class CNavNode : public CGameClassAllocator { public: int unknown0[26]; virtual ~CNavNode(); CNavNode(); };
+class CJinxedNavNode : public CNavNode { public: virtual ~CJinxedNavNode(); CJinxedNavNode() {} };
+class CNavLink : public CGameClassAllocator { public: int unknown0[7]; virtual ~CNavLink(); CNavLink(); };
+class CJinxedNavLink : public CNavLink { public: virtual ~CJinxedNavLink(); CJinxedNavLink() {} };
+class CNavData { public: int unknown0[22]; virtual ~CNavData(); CNavData(); };
+class CJinxedNavData : public CNavData { public: virtual ~CJinxedNavData(); CJinxedNavData() {} };
+class CJinxedMaterial : public CGameClassAllocator { public: int unknown0[12]; CJinxedMaterial(const char*); };
+
+class CControllers {
+public:
+    unsigned int connected;          // 0
+    unsigned int connectedAtStart;   // 4
+    bool WasConnected(int controller) const {
+        bool was = true;
+        if (!(connectedAtStart & (1 << controller))) was = false;
+        return was;
+    }
+};
+
+struct MemoryUnitFile {
+    int exists;
+    int unknown4[2];
+    char name[32];
+};
+class CMemoryUnitData {
+public:
+    int type;  // 0: 0 for a saved game, 1 for the options
+    int slot;  // 4
+    int unknown8;
+    void* buffer;         // 12
+    x_std::string title;  // 16
+    int titleLength;      // 20
+    x_std::string file;   // 24
+    int operation;        // 28, 1 is a save
+    int unknown32;
+    MemoryUnitFile files[4];  // 36
+    int hasFiles;    // 212
+    int fileCount;   // 216
+    int freeBlocks;  // 220
+};
+
+struct MessageList { int unknown0; void** first; void** last; };
+class CMaterialManager {
+public:
+    int unknown0;
+    struct MaterialSettings { char unknown0[1060]; float unknown1060; }* settings;  // 4
+};
+struct CDebug;
+struct CreationInfo {
+    const char* type;
+    CActor* (*create)(const char* name, const char* type, const char* values);
+};
+
+extern CMaterialManager* _g_pMaterialManager;
+extern MessageList* m_Messages__19CTextMessageHandler;
 extern "C" {
-// 0x80154B88: fn_80154B88
-void fn_80154B88() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
+extern CDebug lbl_80309C00;
+extern int (*_STDIO_FileExists)(const char*);
+
+int x_sprintf__FPcPCce(char*, const char*, ...);
+int x_atoi__FPCc(const char*);
+double x_GetTime__Fv();
+const int& fn_8022F1F8(const int&, const int&);        // x_min
+void fn_8024EF04(CGeometry** first, CGeometry** last, CGeometry* const& value);  // x_std::fill
+void fn_8024EF24(int* first, int* last, const int& value);                      // x_std::fill
+void Print__7CDebugIFiPCce(CDebug*, int, const char*, ...);
+void* fn_800A4668(int, int, int, int);
+void fn_800A470C(CParticleSystemMemory*, void*, float);
+int LogWarning__5CGameFPCce(CGame*, const char*, ...);
+void fn_80042504(CGame*, int);                         // CGame::SetGlobalRenderFlags
+void fn_80045844(CTreeFileManager*, const char*, int, int, int);  // CTreeFileManager::MountTree
+const char* DataFileName__5CGameCFPCc(const CGame*, const char*);
+void fn_800412DC(CGame*, CGameSettings*);              // CGame::Begin
+void fn_80041FF8(CGame*, const char*);                 // CGame::RestartLevel
+void fn_80043418(CGame*);                              // CGame::PopLevels
+int fn_80043490(CGame*, CLevel*);                      // CGame::RemoveLevel
+void fn_800417F8(CGame*, float);                       // CGame::Update
+void fn_800429B0(CGame*, unsigned int, unsigned int);  // CGame::HandleChangeInConnectedControllers
+int fn_800442D8(CGame*);
+void fn_80044180(CGame*);
+CLevel* fn_800438AC(const CGame*, int, int, int);      // CGame::TopmostLevel
+void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
+void fn_80043B9C(CGame*, unsigned int item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
+CLinkCause* fn_80043544(CGame*, const char*);
+CLinkEvent* fn_80043568(CGame*, const char*);
+CLinkConditional* fn_8004358C(CGame*, const char*);
+CLinkCause* CreateCause__10CGameCausePCc(const char*);
+CLinkEvent* CreateLinkEvent__10CGameEventPCc(const char*);
+CLinkConditional* CreateLinkConditional__16CGameConditionalPCc(const char*);
+CActor* CreateActor__5CGameFP6CLevelPCcPCcPCc(CGame*, CLevel*, const char*, const char*, const char*);
+const CreationInfo* FindCreationInfo__13ActorCreationFPCcPCQ213ActorCreation13CCreationInfoi(const char*, const CreationInfo*, int);
+void CGame__InitializeFileSystem(CGame*);
+void CGame__InitializeLoadingScreen(CGame*);
+void CGame__UpdateLoadingScreen(CGame*);
+void CGame__RenderLoadingScreen(CGame*);
+void CGame__ResetHistories(CGame*, int);
+void CActorInstanceValues__ResetValues(void*);
+CHistory* fn_80046D78(CHistories*, const char*);  // CHistories::FindHistory
+unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
+void fn_80044A14(CControllers*, float);           // CGameControllers::SetRumbleIntensity
+int fn_80074E94(CMaterialManager*, const char*, int, int);
+void CMaterialManager__DeleteMaterial(CMaterialManager*, int);
+void fn_80085678(void*, const char*);
+void fn_801A0F64();
+void fn_801A2C04();
+int fn_800343CC();
+void fn_8003444C(int);
+int fn_8013B870(int, int);  // sets the speaker configuration
+void CSoundManager__PauseAll(CSoundManager*);
+void fn_80051D20(CLevel*, short, CActor*, const void*);  // CLevel::TriggerLinks
+void fn_80050484(CLevel*);
+void fn_801584DC(CLevelEntryTasks*);              // CLevelEntryTasks::Clear
+void fn_80158E78(CMascotSavedGame*);              // CMascotSavedGame::FillSavedGameBuffer
+void fn_80158EE0(CMascotSavedGame*);              // CMascotSavedGame::ProcessSavedGameBuffer
+void fn_80158D24(CMascotSavedGame*);              // CMascotSavedGame::FillOptionsSaveBuffer
+void fn_80158DC8(CMascotSavedGame*);              // CMascotSavedGame::ProcessOptionsSaveBuffer
+int fn_8015888C(CMascotSavedGame*);               // CMascotSavedGame::GetHeartsCollectedFromSavedGameStream
+void fn_801590EC(CMascotSavedGame*, int slot, int hearts);  // CMascotSavedGame::SetSaveGamesHeartsCollected
+void* CMascotSavedGame__SavedGameBuffer(CMascotSavedGame*);
+void* CMascotSavedGame__OptionsSaveBuffer(CMascotSavedGame*);
+int CMascotSavedGame__GetSaveGamesHeartsCollected(CMascotSavedGame*, int slot);
+void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame*);
+GameAllocatorBackend* MakeGameAllocator();
+void TestGameAllocator();
+
+extern const char lbl_80273BF4[];  // "$\\Data\\History\\Game.hst"
+extern const char lbl_80273C0C[];  // "$\\Data\\History\\Options.hst"
+extern const char lbl_80273C28[];  // "$\\Data\\History\\FrontEnd.hst"
+extern const char lbl_80273C64[];  // "$\\Data\\History\\MemoryUnit.hst"
+extern const char lbl_80273D4C[];  // "$\\Data\\History\\Cheat.hst"
+extern const char lbl_80273D68[];  // "$\\Data\\History\\Inventory.hst"
+extern const char lbl_80273DA8[];  // "$\\Data\\History\\Hearts.hst"
+extern const char lbl_80274878[];  // "$\\Data\\Levels\\frontend\\MemoryCard\\Begin\\Begin.atr"
+extern const char lbl_802748AC[];  // "$\\Data\\Levels\\frontend\\pause_screen\\pause_screen.atr"
+extern const char lbl_802748E4[];  // "$\\Data\\Levels\\Frontend\\ReconnectController\\ReconnectController.atr"
+extern const char lbl_80274948[];  // "$\\Data\\Fonts\\Jinx24font.fnt"
+extern const char lbl_80274180[];  // the textures and the mesh of the creature shadow
+extern const char lbl_802741B0[];
+extern const char lbl_802741E0[];
+extern const char* lbl_802A79B8[3];
+extern const char* lbl_802A79C4[3];
+
+CActor* Make__22CAstaniTranslatingTextPCc(const char*, const char*, const char*);
+CActor* fn_8024EFB4(const char*, const char*, const char*);
+CActor* fn_801E4220(const char*, const char*, const char*);
+CActor* CPlayerProxy____ct(const char*, const char*, const char*);
+CActor* fn_801BF570(const char*, const char*, const char*);
+CActor* fn_801B0078(const char*, const char*, const char*);
+CActor* fn_801AE968(const char*, const char*, const char*);
+CActor* fn_801BE6DC(const char*, const char*, const char*);
+CActor* fn_801C09A8(const char*, const char*, const char*);
+CActor* fn_801B47AC(const char*, const char*, const char*);
+CActor* fn_801B55CC(const char*, const char*, const char*);
+CActor* fn_801C05CC(const char*, const char*, const char*);
+CActor* fn_801BCE1C(const char*, const char*, const char*);
+CActor* fn_801BE168(const char*, const char*, const char*);
+CActor* fn_801BE3DC(const char*, const char*, const char*);
+CActor* fn_8024EFFC(const char*, const char*, const char*);
+CActor* CTracker____ct(const char*, const char*, const char*);
+CActor* fn_8024F044(const char*, const char*, const char*);
+CActor* fn_801CC97C(const char*, const char*, const char*);
+CActor* fn_801C2134(const char*, const char*, const char*);
+CActor* fn_801C2D38(const char*, const char*, const char*);
+CActor* fn_801D0048(const char*, const char*, const char*);
+CActor* fn_801D02E0(const char*, const char*, const char*);
+CActor* fn_801D2AC0(const char*, const char*, const char*);
+CActor* fn_801D16A8(const char*, const char*, const char*);
+CActor* fn_801D2A70(const char*, const char*, const char*);
+CActor* fn_801D4468(const char*, const char*, const char*);
+CActor* fn_801D55D8(const char*, const char*, const char*);
+CActor* fn_801D5CC8(const char*, const char*, const char*);
+CActor* fn_801D6958(const char*, const char*, const char*);
+CActor* fn_801D469C(const char*, const char*, const char*);
+CActor* fn_801D7008(const char*, const char*, const char*);
+CActor* fn_801D733C(const char*, const char*, const char*);
+CActor* fn_801D804C(const char*, const char*, const char*);
+CActor* fn_801D9DAC(const char*, const char*, const char*);
+CActor* fn_801DBC58(const char*, const char*, const char*);
+CActor* fn_801DCC40(const char*, const char*, const char*);
+CActor* fn_801DB7DC(const char*, const char*, const char*);
+CActor* fn_801DD5FC(const char*, const char*, const char*);
+CActor* fn_801DFF20(const char*, const char*, const char*);
+CActor* fn_801E2F9C(const char*, const char*, const char*);
+CActor* fn_801E0E24(const char*, const char*, const char*);
+CActor* fn_801E1480(const char*, const char*, const char*);
+CActor* fn_801E2D14(const char*, const char*, const char*);
+CActor* fn_801E38C4(const char*, const char*, const char*);
+CActor* fn_801E4CEC(const char*, const char*, const char*);
+CActor* fn_8015AA14(const char*, const char*, const char*);
+CActor* fn_800E1C88(const char*, const char*, const char*);
+CActor* fn_801E524C(const char*, const char*, const char*);
+CActor* fn_8024F08C(const char*, const char*, const char*);
+CActor* fn_8019C7C4(const char*, const char*, const char*);
+CActor* fn_8019C79C(const char*, const char*, const char*);
+CActor* fn_8019FFD4(const char*, const char*, const char*);
+CActor* fn_8019FFAC(const char*, const char*, const char*);
+CActor* fn_8019C80C(const char*, const char*, const char*);
+CActor* fn_8024F0D4(const char*, const char*, const char*);
+CActor* fn_8024F11C(const char*, const char*, const char*);
+CActor* fn_8019319C(const char*, const char*, const char*);
+CActor* fn_8019A2C8(const char*, const char*, const char*);
+CActor* fn_801E5838(const char*, const char*, const char*);
+CActor* fn_8015EF48(const char*, const char*, const char*);
+CActor* fn_80164074(const char*, const char*, const char*);
+CActor* fn_801AA9A8(const char*, const char*, const char*);
+CActor* fn_801AAA58(const char*, const char*, const char*);
+CActor* fn_801AB1A0(const char*, const char*, const char*);
+CActor* fn_801E5B70(const char*, const char*, const char*);
+CActor* fn_801A0BC4(const char*, const char*, const char*);
+CActor* fn_801E64FC(const char*, const char*, const char*);
+CActor* fn_8015F284(const char*, const char*, const char*);
+CActor* fn_801E6690(const char*, const char*, const char*);
+CActor* fn_801E6CC4(const char*, const char*, const char*);
+// Strings of the inline functions in x_debug.hpp, x_file.hpp and x_memory.hpp, emitted by this file.
+extern const char lbl_80272D78[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+extern const char lbl_80272DC0[] = "Filename not saved in release builds.";
+extern const char lbl_80272DE8[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+
+const char* lbl_802A78D8 = "supertree%d.tre";
+CJinxedGame* _g_JinxedGame = 0;
+CLoadingScreen* lbl_802A78E0 = 0;
+const char* lbl_802A78E4[2] = {lbl_80274180, lbl_802741B0};  // shadow textures
+const char* lbl_802A78EC[2] = {lbl_802741E0, 0};             // shadow meshes
+int lbl_802A78F4 = 0;                                        // the save slot used last
+extern const char* lbl_802A78F8;
+extern const char* lbl_802A78FC;
+extern const char* lbl_802A7900;
+extern const char lbl_80272EA4[];
+extern const char lbl_80272EE0[];
+int lbl_8031CFB8;  // not used by this unit
+int lbl_8031CFBC;
+GeometryEntry lbl_8031CFC0[3];
+GeometryEntry lbl_8031CFD8[3];
+double lbl_8031CFF0;
+double lbl_8031CFF8;
+int lbl_8031D000;
+extern int lbl_80320834[2];
+extern CGeometry* lbl_8032083C[2];
+
+extern const CreationInfo lbl_802734BC[71];
+extern const int lbl_802736F4[10];
+extern const int lbl_8027371C[11];
+
+int fn_801548B0(CJinxedGame*);
+void fn_8015580C(CJinxedGame*);
+void fn_80155BC8(void);
+void fn_80155D18(int, int);
+void fn_80155F54(CJinxedGame*);
+void fn_80155F58();
+void fn_80156D98(CJinxedGame*);
+CHistory* fn_8015637C(CJinxedGame*);
+CHistory* fn_801563F4(CJinxedGame*);
+CHistory* fn_8015646C(CJinxedGame*);
+CHistory* fn_801564E4(CJinxedGame*);
+CHistory* fn_8015655C(CJinxedGame*);
+CHistory* fn_801565D4(CJinxedGame*);
+int CJinxedGame__AbsoluteHeartNumber(int world, int heart);
 }
+
+static inline CGeometry* MakeGeometry(const char* name) {
+    CGeometry* geometry;
+    if (name)
+        geometry = new CGeometry(name, 0, 0, 0);
+    else
+        geometry = 0;
+    return geometry;
+}
+static inline CHistory* FindHistory(const char* name) {
+    CHistory* history = fn_80046D78(_g_JinxedGame->histories, name);
+    if (!history) LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80272EE0, name);
+    return history;
+}
+static inline CHistory* GameHistory(CJinxedGame* self) {
+    if (!self->gameHistory) self->gameHistory = FindHistory(lbl_80273BF4);
+    return self->gameHistory;
+}
+static inline CHistory* HeartHistory(CJinxedGame* self) {
+    if (!self->heartHistory) self->heartHistory = FindHistory(lbl_80273DA8);
+    return self->heartHistory;
+}
+static inline CHistory* FrontEndHistory(CJinxedGame* self) {
+    if (!self->frontEndHistory) self->frontEndHistory = FindHistory(lbl_80273C28);
+    return self->frontEndHistory;
+}
+static inline CLevel* TopLevel(x_std::vector<CLevel*>& levels) {
+    CLevel* level = 0;
+    if (levels.end() > levels.begin()) level = levels.back();
+    return level;
+}
+static inline CActor* FirstPlayer(CJinxedGame* self) {
+    CActor* player = 0;
+    for (int i = int(self->activeLevels.size()) - 1; !player && i >= 0; --i) {
+        CLevel* level = self->activeLevels[i];
+        if (PlayerCount__6CLevelCFv(level) > 0) player = Player__6CLevelCFi(level, 0);
+    }
+    return player;
+}
+static inline bool IsBetween(int value, int low, int high) { return value >= low && value <= high; }
+static inline int CurrentMode() { return _g_Game->mode->mode; }
+static inline bool HasMessage(CActor* actor) {
+    return reinterpret_cast<ActorFields*>(actor)->unknown636 ||
+           (m_Messages__19CTextMessageHandler && m_Messages__19CTextMessageHandler->last > m_Messages__19CTextMessageHandler->first);
+}
+static inline bool EndsWith(const char* text, int length, const char* end, int endLength) {
+    bool ends = false;
+    if (length >= endLength) ends = x_stricmp(text + length - endLength, end) == 0;
+    return ends;
+}
+
+// 0x8015402C
+CJinxedGame::CJinxedGame() : CGame("Jinxed") {
+    unknown272 = 0;
+    unknown280 = 0;
+    unknown284 = 0;
+    unknown316 = 0;
+    unknown320 = 0;
+    unknown288 = 0;
+    unknown292 = 0;
+    unknown296 = 0;
+    unknown300 = 0;
+    unknown304 = 0;
+    unknown308 = 0;
+    unknown312 = 0;
+    unknown324 = 0;
+    unknown332 = 0;
+    unknown328 = 0;
+    unknown352 = 0;
+    unknown356 = 0;
+    unknown360 = 0;
+    unknown276 = 0;
+    unknown368 = 0;
+    unknown372 = 0;
+    unknown264 = 0.0f;
+    unknown268 = 0.0f;
+    unknown336 = 1;
+    unknown340 = 1;
+    unknown344 = 1;
+    unknown348 = 1;
+    unknown364 = 1;
+    fn_80042504(this, 0x3030000);
+    topmostLevel = -1;
+    worldActor = new CWorldActor;
+    for (int i = 1; i >= 0; --i) lbl_80320834[i] = -1;
+    fn_8024EF04(lbl_8032083C, lbl_8032083C + 2, 0);
+    if (_g_pMaterialManager && _g_pMaterialManager->settings) _g_pMaterialManager->settings->unknown1060 = 75.0f;
+    fn_800A470C(&particleMemory, fn_800A4668(0, 800, 0, 0), 1.0f);
+}
+
+// 0x801541E0
+CJinxedGame::~CJinxedGame() {
+    fn_801A2C04();
+    for (int i = 0; i < 2; ++i) {
+        CMaterialManager__DeleteMaterial(_g_pMaterialManager, lbl_80320834[i]);
+        lbl_80320834[i] = -1;
+    }
+    for (int i = 0; i < 2; ++i) {
+        CGeometry* mesh = lbl_8032083C[i];
+        lbl_8032083C[i] = 0;
+        delete mesh;
+    }
+    if (lbl_802A78E0) {
+        delete lbl_802A78E0;
+        lbl_802A78E0 = 0;
+    }
+    delete savedGame;
 }
 
 extern "C" {
-// 0x80154EFC: fn_80154EFC
-void fn_80154EFC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+
+// 0x80154338: CJinxedGame::InitializeFileSystem
+void fn_80154338(CJinxedGame* self) {
+    char name[128];
+    CGame__InitializeFileSystem(self);
+    int number = 0;
+    do {
+        x_sprintf__FPcPCce(name, lbl_802A78D8, number);
+        if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(self, name))) break;
+        fn_80045844(self->treeFiles, DataFileName__5CGameCFPCc(self, name), 0, 0, 0);
+        ++number;
+    } while (number < 100);
+    number = 0;
+    do {
+        x_sprintf__FPcPCce(name, "patch%d.tre", number);
+        if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(self, name))) break;
+        fn_80045844(self->treeFiles, DataFileName__5CGameCFPCc(self, name), 0, 0, 0);
+        ++number;
+    } while (number < 100);
 }
 
-extern "C" {
-// 0x8015509C: fn_8015509C
-void fn_8015509C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// Block names of the object files, read by another unit.
+extern const char lbl_80272E70[] = "ATTR";
+extern const char lbl_80272E78[] = "OPEN";
+
+// 0x80154448: CJinxedGame::Begin
+void fn_80154448(CJinxedGame* self, CGameSettings* settings) {
+    delete settings;
+    settings = 0;
+    fn_800412DC(self, new CJinxedGameSettings);
+    self->savedGame = new CMascotSavedGame;
+    self->optionsHistory = 0;
+    self->frontEndHistory = 0;
+    self->unknown436 = 0;
+    self->gameHistory = 0;
+    self->cheatHistory = 0;
+    self->inventoryHistory = 0;
+    self->heartHistory = 0;
+    self->playTime = 0.0f;
+    self->optionsHistory = fn_8015655C(self);
+    self->frontEndHistory = fn_801565D4(self);
+    self->optionsHistory->Item(6).Set(_g_Game->unknown216);
+    if (self->frontEndHistory) self->frontEndHistory->Item(6).Set(1);
+    self->frontEndHistory->Item(9).Set(0);
+    fn_8024EF24(self->unknown400, self->unknown400 + 9, 0);
+    fn_80044A14(_g_Game->controllers, self->settings->rumbleIntensity);
+    for (int i = 0; i < 2; ++i) {
+        const char* name = lbl_802A78E4[i];
+        if (name)
+            lbl_80320834[i] = fn_80074E94(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
+        else
+            lbl_80320834[i] = -1;
+    }
+    for (int i = 0; i < 2; ++i) lbl_8032083C[i] = MakeGeometry(lbl_802A78EC[i]);
+    for (int i = 0; i < 3; ++i) {
+        lbl_8031CFC0[i].geometry = MakeGeometry(lbl_802A79B8[i]);
+        lbl_8031CFC0[i].LoadId();
+        lbl_8031CFD8[i].geometry = MakeGeometry(lbl_802A79C4[i]);
+        lbl_8031CFD8[i].LoadId();
+    }
+    fn_80085678(self->unknown204, "Vexx");
+    fn_8015637C(self);
+    fn_801563F4(self);
+    fn_8015646C(self);
+    fn_801564E4(self);
+    fn_8015655C(self);
+    fn_801565D4(self);
+    fn_801A0F64();
+    unsigned char speakers = fn_800343CC();
+    switch (speakers) {
+    case 0:
+        fn_8013B870(0, 0);
+        self->optionsHistory->Item(15).Set(speakers);
+        break;
+    case 1:
+        fn_8013B870(1, 0);
+        self->optionsHistory->Item(15).Set(speakers);
+        break;
+    default:
+        fn_8013B870(1, 0);
+        self->optionsHistory->Item(15).Set(1);
+        break;
+    }
 }
 
-extern "C" {
-// 0x801553D0: fn_801553D0
-void fn_801553D0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+extern const char lbl_80272EA4[] = "Could not find actor type '%s', so created default actor";
+extern const char lbl_80272EE0[] = "Could not find history: %s";
+const char* lbl_802A78F8 = "game";     // the name of a saved game file
+const char* lbl_802A78FC = "options";  // the name of the options file
+
+// 0x801548B0: CJinxedGame::CheckForAndHandleControllersBeingUnplugged
+int fn_801548B0(CJinxedGame* self) {
+    int handled = 0;
+    if (!fn_800442D8(self) && self->frontEndHistory && self->frame > 1 && self->frontEndHistory->Item(6).value == 0) {
+        unsigned int now = self->controllers->connected;
+        for (int i = 0; i < 8; ++i) {
+            int connected = now & (1 << i);
+            if (_g_Game->controllers->WasConnected(i) && !connected) {
+                CLevelCreationInfo info;
+                if (self->frontEndHistory->Item(6).value != 1) {
+                    info.file = lbl_802748AC;
+                    CSoundManager__PauseAll(self->sounds);
+                    info.dead = 1;
+                    info.allowOthers = 0;
+                    info.showLoading = 0;
+                    info.rendered = 1;
+                    PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(self, info);
+                    self->frontEndHistory->Item(6).Set(3);
+                }
+                self->frontEndHistory->Item(7).Set(1);
+                fn_80043B9C(self, self->frontEndHistory->ItemId(15), i, 0, 0, 1, 0);
+                handled = 1;
+                break;
+            }
+        }
+    }
+    return handled;
 }
 
-extern "C" {
-// 0x801555B4: fn_801555B4
-void fn_801555B4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x801556A0: fn_801556A0
-void fn_801556A0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8015580C: fn_8015580C
-void fn_8015580C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80154A58: CJinxedGame::RestartLevel
+void fn_80154A58(CJinxedGame* self, const char* file, const char* start) {
+    for (int i = int(self->activeLevels.size()) - 1; i >= 0; --i) {
+        CLevel* level = self->activeLevels[i];
+        if (level->Flags() & LEVEL_FREE_CAMERA) static_cast<CJinxedLevel*>(level)->unknown940->Reset();
+    }
+    if (!file || !*file) {
+        fn_80041FF8(self, start);
+    } else {
+        fn_80043418(self);
+        CLevelCreationInfo info;
+        info.file = file;
+        info.dead = 0;
+        info.allowOthers = 0;
+        info.start = start;
+        PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(self, info);
+    }
 }
 
-extern "C" {
-// 0x80155974: fn_80155974
-void fn_80155974() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80155AA0: fn_80155AA0
-void fn_80155AA0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80154B88: whether the player reads a message
+int fn_80154B88(CJinxedGame* self) {
+    bool reading = false;
+    CPlayer* player = static_cast<CPlayer*>(FirstPlayer(self));
+    if (player && player->unknown2884.get()) {
+        reading = HasMessage(player->unknown2884.get());
+    }
+    return reading;
 }
 
-extern "C" {
-// 0x80155BC8: fn_80155BC8
-void fn_80155BC8() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80154C78: CJinxedGame::AssignMemoryUnitData
+void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
+    data.title = "Vexx";
+    data.titleLength = data.title.length();
+    unsigned int position = data.file.find("new", 0);
+    if (position != npos__Q25x_std6string) data.file.resize(position, 0);
+    if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
+        data.type = 0;
+        int digit = data.file[data.file.length() - 1];
+        if (IsBetween(digit, '0', '3')) {
+            int slot = digit - '0';
+            data.slot = slot;
+            fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), data.slot, 0, 0, 1, 0);
+            lbl_802A78F4 = slot;
+        } else {
+            data.slot = lbl_802A78F4;
+        }
+        fn_80158E78(self->savedGame);
+        data.buffer = CMascotSavedGame__SavedGameBuffer(self->savedGame);
+        if (data.operation == 1) {
+            int hearts = fn_8015888C(self->savedGame);
+            fn_801590EC(self->savedGame, lbl_802A78F4, hearts);
+        }
+        if (CurrentMode() == 4 || CurrentMode() == 3) {
+            char text[32];
+            data.title += "Save";
+            int slot = data.slot;
+            x_sprintf__FPcPCce(text, "%d Hearts:%d", slot + 1, CMascotSavedGame__GetSaveGamesHeartsCollected(self->savedGame, slot));
+            data.title += text;
+        }
+    } else if (data.file.compare("options") == 0) {
+        data.type = 1;
+        data.slot = 0;
+        if (data.operation == 1) fn_80158D24(self->savedGame);
+        if (CurrentMode() == 4)
+            data.title += "Options";
+        else if (CurrentMode() == 3)
+            data.title = "Options";
+        data.buffer = CMascotSavedGame__OptionsSaveBuffer(self->savedGame);
+    }
 }
 
-extern "C" {
-// 0x80155D18: fn_80155D18
-void fn_80155D18() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+const char* lbl_802A7900 = "Hearts:";  // comes before the number of hearts in a file title
+
+// 0x80154EFC: CJinxedGame::HandleLoadDataComplete
+void fn_80154EFC(CJinxedGame* self, CMemoryUnitData& data) {
+    if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
+        fn_80158EE0(self->savedGame);
+        fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), lbl_802A78F4, 0, 0, 1, 0);
+        int hearts = fn_8015888C(self->savedGame);
+        fn_801590EC(self->savedGame, lbl_802A78F4, hearts);
+    } else {
+        fn_80158DC8(self->savedGame);
+        unsigned char speakers = fn_800343CC();
+        if (speakers == 0) {
+            self->optionsHistory->Item(15).Set(speakers);
+            fn_8013B870(0, 0);
+        } else {
+            CHistoryValue& item = self->optionsHistory->Item(15);
+            switch (item.value) {
+            case 0:
+                item.Set(1);
+                fn_8013B870(1, 0);
+                fn_8003444C(1);
+                break;
+            case 1:
+                fn_8013B870(1, 0);
+                fn_8003444C(1);
+                break;
+            case 2:
+                fn_8013B870(2, 0);
+                fn_8003444C(1);
+                break;
+            default:
+                fn_8013B870(1, 0);
+                fn_8003444C(1);
+                break;
+            }
+        }
+    }
+    _g_Game->slot50();
 }
 
-extern "C" {
-// 0x80155E54: fn_80155E54
-void fn_80155E54() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8015509C: takes over the directory of the memory card
+void fn_8015509C(CJinxedGame* self, CMemoryUnitData& data) {
+    if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
+        if (data.hasFiles > 0) {
+            for (int i = 0; i < data.fileCount; ++i) {
+                int exists = 0;
+                if (data.files[i].exists) exists = 1;
+                fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, i + 2), exists, 0, 0, 1, 0);
+                if (!exists) {
+                    fn_801590EC(self->savedGame, i, -1);
+                } else if (CurrentMode() != 2) {
+                    x_std::string name(data.files[i].name);
+                    unsigned int position = name.rfind(lbl_802A7900, npos__Q25x_std6string);
+                    if (position != npos__Q25x_std6string) {
+                        int hearts = x_atoi__FPCc(name.substr(position + x_strlen(lbl_802A7900), npos__Q25x_std6string).data);
+                        fn_801590EC(self->savedGame, i, hearts);
+                    } else {
+                        fn_801590EC(self->savedGame, i, -1);
+                    }
+                }
+            }
+        }
+        fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, 11), data.hasFiles, 0, 0, 1, 0);
+    }
+    if (CurrentMode() == 4) data.freeBlocks = 72;
+    fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, 13), data.freeBlocks, 0, 0, 1, 0);
 }
 
-extern "C" {
-// 0x80155E60: MakeGame
+// 0x8015530C: CJinxedGame::UpdateLoadingScreen
+void CJinxedGame__UpdateLoadingScreen(CJinxedGame* self) {
+    if (self->showsLoadingScreen) {
+        lbl_8031CFF0 += x_GetTime__Fv() - lbl_8031CFF8;
+        lbl_8031CFF8 = x_GetTime__Fv();
+        if (lbl_8031CFF0 > 0.05f) {
+            ++lbl_8031D000;
+            lbl_8031CFF0 = 0.0;
+            if (!_g_Game->settings->skipLoadingScreen) self->RenderLoadingScreen();
+        }
+        CGame__UpdateLoadingScreen(self);
+    }
+}
+
+// 0x801553D0: CJinxedGame::HandleChangeInConnectedControllers
+void fn_801553D0(CJinxedGame* self, unsigned int before, unsigned int now) {
+    if (self->frontEndHistory) {
+        switch (self->frontEndHistory->Item(6).value) {
+        case 0:
+        case 1:
+        case 2: break;
+        case 3: {
+            int handled = 0;
+            for (int i = 0; i < 4 && !handled; ++i) {
+                int connected = now & (1 << i);
+                if ((before & (1 << i)) != connected) {
+                    if (!connected)
+                        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "removed %d\n", i + 1);
+                    else
+                        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "added %d\n", i + 1);
+                    if (_g_Game->controllers->WasConnected(i) && !connected) {
+                        self->frontEndHistory->Item(7).Set(1);
+                        fn_80043B9C(self, self->frontEndHistory->ItemId(15), i, 0, 0, 1, 0);
+                        CLevelCreationInfo info;
+                        info.file = lbl_802748E4;
+                        info.dead = 1;
+                        info.allowOthers = 0;
+                        info.showLoading = 0;
+                        info.rendered = 1;
+                        PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(self, info);
+                        handled = 1;
+                    }
+                }
+            }
+        }
+        }
+    }
+    fn_800429B0(self, before, now);
+}
+
+// 0x801555B4: whether the pause screen is open
+int fn_801555B4(CJinxedGame* self) {
+    if (FrontEndHistory(self)) return FrontEndHistory(_g_JinxedGame)->Item(6).value == 3;
+    return 0;
+}
+
+// 0x801556A0: CJinxedGame::ReplacementFont
+const char* fn_801556A0(CJinxedGame*, const char* name) {
+    int length = x_strlen(name);
+    static const char* proportional = "Proportional.fnt";
+    static const int proportionalLength = x_strlen(proportional);
+    static const char* onScreen = "onscreen.fnt";
+    static const int onScreenLength = x_strlen(onScreen);
+    static const char* turok = "turokfont_regular.fnt";
+    static const int turokLength = x_strlen(turok);
+    if (EndsWith(name, length, proportional, proportionalLength)) {
+        name = lbl_80274948;
+    } else if (EndsWith(name, length, onScreen, onScreenLength)) {
+        name = lbl_80274948;
+    } else if (EndsWith(name, length, turok, turokLength)) {
+        name = lbl_80274948;
+    }
+    return name;
+}
+
+// A message of an inline function, not used in this build.
+extern const char lbl_80272F9C[] = "Blocking on an async load for CRC=%x.\n";
+
+// 0x8015580C: tells the other world levels that a new level is on top
+void fn_8015580C(CJinxedGame* self) {
+    CLevel* top = fn_800438AC(self, 1, 0, 0);
+    int trigger = 2048;
+    for (int i = 0; i < int(self->activeLevels.size()); ++i) {
+        CLevel* level = self->activeLevels[i];
+        if (level != top && (level->Flags() & LEVEL_WORLD) && !level->inStandby && level->updates) fn_80051D20(level, 28, 0, &trigger);
+    }
+    for (int i = 0; i < int(self->standbyLevels.size()); ++i) {
+        CLevel* level = self->standbyLevels[i];
+        if (level != top && (level->Flags() & LEVEL_WORLD) && !level->inStandby && level->updates) fn_80051D20(level, 28, 0, &trigger);
+    }
+}
+
+// 0x80155974: removes the world levels
+void fn_80155974(CJinxedGame* self) {
+    for (int i = 0; i < int(self->activeLevels.size()); ++i) {
+        CLevel* level = self->activeLevels[i];
+        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) fn_80043490(self, level);
+    }
+    for (int i = 0; i < int(self->standbyLevels.size()); ++i) {
+        CLevel* level = self->standbyLevels[i];
+        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) fn_80043490(self, level);
+    }
+}
+
+// 0x80155AA0: reloads the world levels before the next update
+void fn_80155AA0(CJinxedGame* self) {
+    CJinxedGame* game = _g_JinxedGame;
+    int trigger = 2048;
+    for (int i = 0; i < int(game->activeLevels.size()); ++i) {
+        CLevel* level = game->activeLevels[i];
+        fn_80051D20(level, 28, 0, &trigger);
+        fn_80050484(level);
+    }
+    for (int i = 0; i < int(game->standbyLevels.size()); ++i) {
+        CLevel* level = game->standbyLevels[i];
+        fn_80051D20(level, 28, 0, &trigger);
+        fn_80050484(level);
+    }
+    self->preUpdateTasks.push_back(fn_80155BC8);
+}
+
+// 0x80155BC8: the task of fn_80155AA0
+void fn_80155BC8(void) {
+    CJinxedGame* game = _g_JinxedGame;
+    for (int i = 0; i < int(game->activeLevels.size()); ++i) {
+        CLevel* level = game->activeLevels[i];
+        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) level->Reload(1);
+    }
+    for (int i = 0; i < int(game->standbyLevels.size()); ++i) {
+        CLevel* level = game->standbyLevels[i];
+        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) level->Reload(1);
+    }
+}
+
+// 0x80155D18: the static initializers and destructors of this unit
+void fn_80155D18(int initialize, int priority) {
+    if (priority == 65535) {
+        if (initialize) {
+            lbl_8031CFBC = 0;
+            for (int i = 0; i < 3; ++i) {
+                lbl_8031CFC0[i].geometry = 0;
+                lbl_8031CFC0[i].id = -1;
+            }
+            for (int i = 0; i < 3; ++i) {
+                lbl_8031CFD8[i].geometry = 0;
+                lbl_8031CFD8[i].id = -1;
+            }
+        } else {
+            if (lbl_8031CFD8) {
+                GeometryEntry* entry = lbl_8031CFD8 + 3;
+                while (entry != lbl_8031CFD8) {
+                    --entry;
+                    delete entry->geometry;
+                }
+            }
+            if (lbl_8031CFC0) {
+                GeometryEntry* entry = lbl_8031CFC0 + 3;
+                while (entry != lbl_8031CFC0) {
+                    --entry;
+                    delete entry->geometry;
+                }
+            }
+        }
+    }
+}
+
+// 0x80155E54: CJinxedGame::StartupLevelFileName
+const char* fn_80155E54() { return lbl_80274878; }
+
+// 0x80155E60
 void MakeGame() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80155EA8: fn_80155EA8
-void fn_80155EA8() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+    _g_GameAllocator = MakeGameAllocator();
+    TestGameAllocator();
+    _g_JinxedGame = new CJinxedGame;
 }
 
-extern "C" {
-// 0x80155EB4: fn_80155EB4
-void fn_80155EB4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80155EA8: CJinxedGame::Name
+const char* fn_80155EA8() { return "Jinxed"; }
+
+// 0x80155EB4
+int fn_80155EB4() { return 20; }
+
+// 0x80155EBC: CJinxedGame::Update
+void fn_80155EBC(CJinxedGame* self, float dt) {
+    fn_80155F58();
+    fn_80156D98(self);
+    fn_801548B0(self);
+    fn_800417F8(self, dt);
+    CLevel* top = fn_800438AC(self, 1, 0, 0);
+    int id = -1;
+    if (top) id = top->id;
+    if (id != self->topmostLevel) {
+        self->topmostLevel = id;
+        fn_8015580C(self);
+    }
+    fn_80155F54(self);
 }
 
-extern "C" {
-// 0x80155EBC: fn_80155EBC
-void fn_80155EBC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
+// 0x80155F54
+void fn_80155F54(CJinxedGame*) {}
 
-extern "C" {
-// 0x80155F54: fn_80155F54
-void fn_80155F54() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80155F58: fn_80155F58
+// 0x80155F58
 void fn_80155F58() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80155F68: fn_80155F68
-void fn_80155F68() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+    for (int i = 0; i < 8; ++i) {
+    }
 }
 
-extern "C" {
-// 0x80155F7C: fn_80155F7C
-void fn_80155F7C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80155FB4: fn_80155FB4
-void fn_80155FB4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80155F68
+void fn_80155F68(CJinxedGame*, int* values) {
+    values[0] = 1;
+    values[1] = 1;
+    values[2] = 1;
 }
 
-extern "C" {
-// 0x80156160: fn_80156160
-void fn_80156160() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80155F7C: CJinxedGame::CreateLevel
+CLevel* fn_80155F7C(CJinxedGame*, const char* name) { return new CJinxedLevel(name); }
+
+// 0x80155FB4: CJinxedGame::CreateActor
+CActor* fn_80155FB4(CJinxedGame* self, CLevel* level, const char* name, const char* type, const char* values) {
+    CActor* actor;
+    const CreationInfo* info = FindCreationInfo__13ActorCreationFPCcPCQ213ActorCreation13CCreationInfoi(type, lbl_802734BC, 71);
+    if (!info)
+        actor = CreateActor__5CGameFP6CLevelPCcPCcPCc(self, level, name, type, values);
+    else if (!info->create)
+        actor = new CActor(name, type, values);
+    else
+        actor = info->create(name, type, values);
+    if (!actor) {
+        if (type && *type) LogWarning__5CGameFPCce(self, lbl_80272EA4, type);
+        actor = new CActor(name, type, values);
+    }
+    return actor;
 }
 
-extern "C" {
-// 0x80156198: Player__11CJinxedGameCFv
-void Player__11CJinxedGameCFv() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156228: fn_80156228
-void fn_80156228() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801560AC
+CLinkCause* CJinxedGame__CreateLinkCause(CJinxedGame* self, const char* name) {
+    CLinkCause* cause = fn_80043544(self, name);
+    if (!cause) cause = CreateCause__10CGameCausePCc(name);
+    return cause;
 }
 
-extern "C" {
-// 0x8015626C: fn_8015626C
-void fn_8015626C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x801562B0: fn_801562B0
-void fn_801562B0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801560E8
+CLinkEvent* CJinxedGame__CreateLinkEvent(CJinxedGame* self, const char* name) {
+    CLinkEvent* event = fn_80043568(self, name);
+    if (!event) event = CreateLinkEvent__10CGameEventPCc(name);
+    return event;
 }
 
-extern "C" {
-// 0x801562F4: fn_801562F4
-void fn_801562F4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156338: fn_80156338
-void fn_80156338() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156124
+CLinkConditional* CJinxedGame__CreateLinkConditional(CJinxedGame* self, const char* name) {
+    CLinkConditional* conditional = fn_8004358C(self, name);
+    if (!conditional) conditional = CreateLinkConditional__16CGameConditionalPCc(name);
+    return conditional;
 }
 
-extern "C" {
-// 0x8015637C: fn_8015637C
-void fn_8015637C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156160: CJinxedGame::CreateMaterial
+void* fn_80156160(CJinxedGame*, const char* name) { return new CJinxedMaterial(name); }
+
+// 0x80156198: CJinxedGame::Player
+CActor* Player__11CJinxedGameCFv(CJinxedGame* self) { return FirstPlayer(self); }
+
+// 0x80156228
+void* fn_80156228() { return new CJinxedPathNode; }
+// 0x8015626C
+void* fn_8015626C() { return new CJinxedPathNodeLink; }
+// 0x801562B0: CJinxedGame::CreateNavigationNode
+void* fn_801562B0() { return new CJinxedNavNode; }
+// 0x801562F4: CJinxedGame::CreateNavigationLink
+void* fn_801562F4() { return new CJinxedNavLink; }
+// 0x80156338: CJinxedGame::CreateNavigationData
+void* fn_80156338() { return new CJinxedNavData; }
+
+// 0x8015637C: CJinxedGame::GameHistory
+CHistory* fn_8015637C(CJinxedGame* self) { return GameHistory(self); }
+
+// 0x801563F4: CJinxedGame::CheatHistory
+CHistory* fn_801563F4(CJinxedGame* self) {
+    if (!self->cheatHistory) self->cheatHistory = FindHistory(lbl_80273D4C);
+    return self->cheatHistory;
 }
 
-extern "C" {
-// 0x801563F4: fn_801563F4
-void fn_801563F4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8015646C: fn_8015646C
-void fn_8015646C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8015646C: CJinxedGame::InventoryHistory
+CHistory* fn_8015646C(CJinxedGame* self) {
+    if (!self->inventoryHistory) self->inventoryHistory = FindHistory(lbl_80273D68);
+    return self->inventoryHistory;
 }
 
-extern "C" {
-// 0x801564E4: fn_801564E4
-void fn_801564E4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801564E4: CJinxedGame::HeartHistory
+CHistory* fn_801564E4(CJinxedGame* self) { return HeartHistory(self); }
+
+// 0x8015655C: CJinxedGame::OptionsHistory
+CHistory* fn_8015655C(CJinxedGame* self) {
+    if (!self->optionsHistory) self->optionsHistory = FindHistory(lbl_80273C0C);
+    return self->optionsHistory;
 }
 
-extern "C" {
-// 0x8015655C: fn_8015655C
-void fn_8015655C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801565D4: CJinxedGame::FrontEndHistory
+CHistory* fn_801565D4(CJinxedGame* self) { return FrontEndHistory(self); }
+
+// 0x8015664C: CJinxedGame::VexxPowerLevel
+int fn_8015664C(CJinxedGame* self) {
+    int level = 0;
+    if (self->gameHistory) level = self->gameHistory->Item(96).value;
+    return level;
 }
 
-extern "C" {
-// 0x801565D4: fn_801565D4
-void fn_801565D4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8015664C: fn_8015664C
-void fn_8015664C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156668: CJinxedGame::VexxPowerLimit
+int fn_80156668(CJinxedGame* self) {
+    int limit = 0;
+    if (self->gameHistory) limit = self->gameHistory->Item(97).value;
+    return limit;
 }
 
-extern "C" {
-// 0x80156668: fn_80156668
-void fn_80156668() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156684: fn_80156684
-void fn_80156684() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156684: CJinxedGame::VexxPowerIsOn
+int fn_80156684(CJinxedGame* self) {
+    int on = 0;
+    if (self->gameHistory) on = self->gameHistory->Item(98).value != 0;
+    return on;
 }
 
-extern "C" {
-// 0x801566B0: fn_801566B0
-void fn_801566B0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801566B0: CJinxedGame::SetVexxPowerOn
+void fn_801566B0(CJinxedGame* self, int on) {
+    if (self->gameHistory) fn_80043B9C(self, self->gameHistory->ItemId(98), on ? 1 : 0, 0, 0, 1, 0);
 }
 
-extern "C" {
-// 0x80156708: fn_80156708
-void fn_80156708() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8015676C: fn_8015676C
-void fn_8015676C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156708: CJinxedGame::SetVexxPowerLevel
+void fn_80156708(CJinxedGame* self, int level) {
+    if (self->gameHistory) {
+        int limit = self->gameHistory->Item(97).value;
+        self->gameHistory->Item(96).Set(fn_8022F1F8(level, limit));
+    }
 }
 
-extern "C" {
-// 0x8015678C: fn_8015678C
-void fn_8015678C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8015676C
+int fn_8015676C(CJinxedGame* self) {
+    return self->gameHistory ? self->gameHistory->Item(7).value : 0;
 }
 
-extern "C" {
-// 0x801567AC: fn_801567AC
-void fn_801567AC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8015678C
+int fn_8015678C(CJinxedGame* self) {
+    return self->gameHistory ? self->gameHistory->Item(8).value : 0;
 }
 
-extern "C" {
-// 0x8015682C: fn_8015682C
-void fn_8015682C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801567AC: the total number of hearts collected
+int fn_801567AC(CJinxedGame* self) { return GameHistory(self)->Item(9).value; }
+
+// 0x8015682C: CJinxedGame::SetTotalHeartsCollected
+void fn_8015682C(CJinxedGame* self, int hearts) { GameHistory(self)->Item(9).Set(hearts); }
+
+// 0x801568BC
+int CJinxedGame__HeartWasPickedUp(CJinxedGame* self, int world, int heart) {
+    int picked = 0;
+    CHistory* history = HeartHistory(self);
+    if (history) picked = history->Item(CJinxedGame__AbsoluteHeartNumber(world, heart)).value != 0;
+    return picked;
 }
 
-extern "C" {
-// 0x80156978: fn_80156978
-void fn_80156978() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156978
+void fn_80156978() {}
+
+// 0x8015697C
+void CJinxedGame__ResetHistories(CJinxedGame* self, int all) {
+    CActorInstanceValues__ResetValues(self->actorValues);
+    if (self->levelEntryTasks.Exists()) fn_801584DC(self->levelEntryTasks);
+    CGame__ResetHistories(self, all);
 }
 
-extern "C" {
-// 0x801569DC: fn_801569DC
-void fn_801569DC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156A6C: fn_80156A6C
-void fn_80156A6C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801569DC
+void fn_801569DC(CJinxedGame* self, CMemoryUnitData& data) {
+    if (data.file.compare(0, x_strlen(lbl_802A78FC), lbl_802A78FC) && CurrentMode() == 2 && self->savedGame->checking) {
+        fn_801590EC(self->savedGame, self->savedGame->checkedSlot, 0);
+        CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(self->savedGame);
+    }
 }
 
-extern "C" {
-// 0x80156AE8: fn_80156AE8
-void fn_80156AE8() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156AEC: fn_80156AEC
-void fn_80156AEC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156A6C: CJinxedGame::HandleSaveDataComplete
+void fn_80156A6C(CJinxedGame* self, CMemoryUnitData& data) {
+    int hearts = fn_8015888C(self->savedGame);
+    if (data.type == 0) fn_801590EC(self->savedGame, data.slot, hearts);
 }
 
-extern "C" {
-// 0x80156B54: fn_80156B54
-void fn_80156B54() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156ABC
+void CJinxedGame__HandleDeleteDataComplete(CJinxedGame* self, CMemoryUnitData& data) { fn_801590EC(self->savedGame, data.slot, -1); }
+
+// 0x80156AE8
+void fn_80156AE8() {}
+
+// 0x80156AEC: CJinxedGame::SetSaveGamesHeartsChecked
+void fn_80156AEC(CJinxedGame*) {
+    fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 19), 1, 0, 0, 1, 0);
 }
 
-extern "C" {
-// 0x80156B74: fn_80156B74
-void fn_80156B74() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156C88: fn_80156C88
-void fn_80156C88() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156B54: CJinxedGame::ShadowMaterial
+int fn_80156B54(CJinxedGame*, unsigned int shape) {
+    int material = -1;
+    if (shape <= 1) material = lbl_80320834[shape];
+    return material;
 }
 
-extern "C" {
-// 0x80156CC0: fn_80156CC0
-void fn_80156CC0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156B74: CJinxedGame::ShadowMesh
+CGeometry* fn_80156B74(CJinxedGame*, int shape) { return lbl_8032083C[shape]; }
+
+// 0x80156B88
+void CJinxedGame__InitializeLoadingScreen(CJinxedGame* self) {
+    if (!self->showsLoadingScreen) {
+        lbl_8031D000 = 0;
+        if (!lbl_802A78E0) lbl_802A78E0 = new CLoadingScreen;
+        self->showsLoadingScreen = 1;
+        lbl_8031CFF0 = 1.0;
+        CGame__InitializeLoadingScreen(self);
+    }
 }
 
-extern "C" {
-// 0x80156CC8: fn_80156CC8
-void fn_80156CC8() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156CCC: fn_80156CCC
-void fn_80156CCC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156C04
+void CJinxedGame__RenderLoadingScreen(CJinxedGame* self) {
+    if (self->showsLoadingScreen) {
+        self->currentLevel = TopLevel(self->activeLevels);
+        lbl_802A78E0->slot5();
+        self->currentLevel = 0;
+        CGame__RenderLoadingScreen(self);
+    }
 }
 
-extern "C" {
-// 0x80156D2C: fn_80156D2C
-void fn_80156D2C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80156D98: fn_80156D98
-void fn_80156D98() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156C88
+void fn_80156C88(CJinxedGame* self) {
+    if (self->showsLoadingScreen) {
+        self->showsLoadingScreen = 0;
+        fn_80044180(self);
+    }
 }
 
-extern "C" {
-// 0x80156E24: fn_80156E24
-void fn_80156E24() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156CC0
+int fn_80156CC0(CJinxedGame*, int value) { return value; }
+
+// 0x80156CC8
+void fn_80156CC8() {}
+
+// 0x80156CCC: CJinxedGame::SetLevelEntryTasks
+CLevelEntryTasks* fn_80156CCC(CJinxedGame* self) {
+    if (!self->levelEntryTasks) self->levelEntryTasks = new CLevelEntryTasks;
+    return self->levelEntryTasks;
 }
 
-extern "C" {
-// 0x80156E2C: fn_80156E2C
-void fn_80156E2C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156D2C: CJinxedGame::CreateDeity
+void* fn_80156D2C(CJinxedGame*, const char* name, const char* type) { return new CVexxDeity(name, type); }
+
+// 0x80156D6C
+int CJinxedGame__HeartsInWorld(int world) { return lbl_802736F4[world]; }
+
+// 0x80156D80
+int CJinxedGame__AbsoluteHeartNumber(int world, int heart) { return lbl_8027371C[world] + heart; }
+
+// 0x80156D98: CJinxedGame::ExecutePreUpdateTasks
+void fn_80156D98(CJinxedGame* self) {
+    if (self->preUpdateTasks.end() > self->preUpdateTasks.begin()) {
+        PreUpdateTasks tasks;
+        tasks.swap(self->preUpdateTasks);
+        PreUpdateTask* first = tasks.begin();
+        PreUpdateTask* end = tasks.end();
+        for (PreUpdateTask* task = first; task != end; ++task) (*task)();
+    }
 }
 
-extern "C" {
-// 0x80156E58: fn_80156E58
-void fn_80156E58() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80156E24
+CParticleSystemMemory* fn_80156E24(CJinxedGame* self) { return &self->particleMemory; }
+
+// 0x80156E2C
+void fn_80156E2C() { fn_80155D18(1, 65535); }
+// 0x80156E58
+void fn_80156E58() { fn_80155D18(0, 65535); }
+
+// The actor types that the game can create by name.
+CActor* Make__22CAstaniTranslatingTextPCc(const char*, const char*, const char*);
+CActor* fn_8024EFB4(const char*, const char*, const char*);
+CActor* fn_801E4220(const char*, const char*, const char*);
+CActor* CPlayerProxy____ct(const char*, const char*, const char*);
+CActor* fn_801BF570(const char*, const char*, const char*);
+CActor* fn_801B0078(const char*, const char*, const char*);
+CActor* fn_801AE968(const char*, const char*, const char*);
+CActor* fn_801BE6DC(const char*, const char*, const char*);
+CActor* fn_801C09A8(const char*, const char*, const char*);
+CActor* fn_801B47AC(const char*, const char*, const char*);
+CActor* fn_801B55CC(const char*, const char*, const char*);
+CActor* fn_801C05CC(const char*, const char*, const char*);
+CActor* fn_801BCE1C(const char*, const char*, const char*);
+CActor* fn_801BE168(const char*, const char*, const char*);
+CActor* fn_801BE3DC(const char*, const char*, const char*);
+CActor* fn_8024EFFC(const char*, const char*, const char*);
+CActor* CTracker____ct(const char*, const char*, const char*);
+CActor* fn_8024F044(const char*, const char*, const char*);
+CActor* fn_801CC97C(const char*, const char*, const char*);
+CActor* fn_801C2134(const char*, const char*, const char*);
+CActor* fn_801C2D38(const char*, const char*, const char*);
+CActor* fn_801D0048(const char*, const char*, const char*);
+CActor* fn_801D02E0(const char*, const char*, const char*);
+CActor* fn_801D2AC0(const char*, const char*, const char*);
+CActor* fn_801D16A8(const char*, const char*, const char*);
+CActor* fn_801D2A70(const char*, const char*, const char*);
+CActor* fn_801D4468(const char*, const char*, const char*);
+CActor* fn_801D55D8(const char*, const char*, const char*);
+CActor* fn_801D5CC8(const char*, const char*, const char*);
+CActor* fn_801D6958(const char*, const char*, const char*);
+CActor* fn_801D469C(const char*, const char*, const char*);
+CActor* fn_801D7008(const char*, const char*, const char*);
+CActor* fn_801D733C(const char*, const char*, const char*);
+CActor* fn_801D804C(const char*, const char*, const char*);
+CActor* fn_801D9DAC(const char*, const char*, const char*);
+CActor* fn_801DBC58(const char*, const char*, const char*);
+CActor* fn_801DCC40(const char*, const char*, const char*);
+CActor* fn_801DB7DC(const char*, const char*, const char*);
+CActor* fn_801DD5FC(const char*, const char*, const char*);
+CActor* fn_801DFF20(const char*, const char*, const char*);
+CActor* fn_801E2F9C(const char*, const char*, const char*);
+CActor* fn_801E0E24(const char*, const char*, const char*);
+CActor* fn_801E1480(const char*, const char*, const char*);
+CActor* fn_801E2D14(const char*, const char*, const char*);
+CActor* fn_801E38C4(const char*, const char*, const char*);
+CActor* fn_801E4CEC(const char*, const char*, const char*);
+CActor* fn_8015AA14(const char*, const char*, const char*);
+CActor* fn_800E1C88(const char*, const char*, const char*);
+CActor* fn_801E524C(const char*, const char*, const char*);
+CActor* fn_8024F08C(const char*, const char*, const char*);
+CActor* fn_8019C7C4(const char*, const char*, const char*);
+CActor* fn_8019C79C(const char*, const char*, const char*);
+CActor* fn_8019FFD4(const char*, const char*, const char*);
+CActor* fn_8019FFAC(const char*, const char*, const char*);
+CActor* fn_8019C80C(const char*, const char*, const char*);
+CActor* fn_8024F0D4(const char*, const char*, const char*);
+CActor* fn_8024F11C(const char*, const char*, const char*);
+CActor* fn_8019319C(const char*, const char*, const char*);
+CActor* fn_8019A2C8(const char*, const char*, const char*);
+CActor* fn_801E5838(const char*, const char*, const char*);
+CActor* fn_8015EF48(const char*, const char*, const char*);
+CActor* fn_80164074(const char*, const char*, const char*);
+CActor* fn_801AA9A8(const char*, const char*, const char*);
+CActor* fn_801AAA58(const char*, const char*, const char*);
+CActor* fn_801AB1A0(const char*, const char*, const char*);
+CActor* fn_801E5B70(const char*, const char*, const char*);
+CActor* fn_801A0BC4(const char*, const char*, const char*);
+CActor* fn_801E64FC(const char*, const char*, const char*);
+CActor* fn_8015F284(const char*, const char*, const char*);
+CActor* fn_801E6690(const char*, const char*, const char*);
+CActor* fn_801E6CC4(const char*, const char*, const char*);
+extern const CreationInfo lbl_802734BC[] = {
+    {"Astani text", Make__22CAstaniTranslatingTextPCc},
+    {"AsteroidBelt", fn_8024EFB4},
+    {"Attachment", fn_801E4220},
+    {"AutoAdmin", CPlayerProxy____ct},
+    {"Bosses: MonsterYabu", fn_801BF570},
+    {"Bosses: Mummy", fn_801B0078},
+    {"Bosses: MummyBall", fn_801AE968},
+    {"Bosses: NormalYabu1", fn_801BE6DC},
+    {"Bosses: NormalYabu2", fn_801C09A8},
+    {"Bosses: Sumo1", fn_801B47AC},
+    {"Bosses: Sumo2", fn_801B55CC},
+    {"Bosses: YabuBigFireball", fn_801C05CC},
+    {"Bosses: YabuShadowWraith", fn_801BCE1C},
+    {"Bosses: YabuShadowWraith2", fn_801BE168},
+    {"Bosses: YabuSmallFireball", fn_801BE3DC},
+    {"CentralIsland", fn_8024EFFC},
+    {"CinemaDarby", CTracker____ct},
+    {"Clouds", fn_8024F044},
+    {"Creature", fn_801CC97C},
+    {"Creature: BlastBug", fn_801C2134},
+    {"Creature: BoulderDasher", fn_801C2D38},
+    {"Creature: Flemblossom1", fn_801D0048},
+    {"Creature: Flemblossom2", fn_801D02E0},
+    {"Creature: Flink", fn_801D2AC0},
+    {"Creature: Flopper", fn_801D16A8},
+    {"Creature: Flymbee", fn_801D2A70},
+    {"Creature: GooBeast", fn_801D4468},
+    {"Creature: HobbleTrod", fn_801D55D8},
+    {"Creature: Hulk", fn_801D5CC8},
+    {"Creature: Krunk", fn_801D6958},
+    {"Creature: MiniGooBeast", fn_801D469C},
+    {"Creature: Moddax", fn_801D7008},
+    {"Creature: Podling", fn_801D733C},
+    {"Creature: Puggle", fn_801D804C},
+    {"Creature: Rex", fn_801D9DAC},
+    {"Creature: ShadowCreep", fn_801DBC58},
+    {"Creature: ShadowMinion", fn_801DCC40},
+    {"Creature: ShadowWraith", fn_801DB7DC},
+    {"Creature: Shark", fn_801DD5FC},
+    {"Creature: Sliph", fn_801DFF20},
+    {"Creature: Snicker", fn_801E2F9C},
+    {"Creature: Snuffle", fn_801E0E24},
+    {"Creature: TikTok", fn_801E1480},
+    {"Creature: Whisper", fn_801E2D14},
+    {"Creature: YabuGuard", fn_801E38C4},
+    {"Generator", fn_801E4CEC},
+    {"Hud proxy", fn_8015AA14},
+    {"Lightning", fn_800E1C88},
+    {"LineMonitor", fn_801E524C},
+    {"Meteor", fn_8024F08C},
+    {"MiniGame: FallAwayPlatform", fn_8019C7C4},
+    {"MiniGame: FallAwayReferee", fn_8019C79C},
+    {"MiniGame: RingPickup", fn_8019FFD4},
+    {"MiniGame: RingsReferee", fn_8019FFAC},
+    {"MiniGame: TriggeredPlatform", fn_8019C80C},
+    {"OuterIsland", fn_8024F0D4},
+    {"Planet", fn_8024F11C},
+    {"PLAYER", fn_8019319C},
+    {"PlayerProxy", fn_8019A2C8},
+    {"ProximityMonitor", fn_801E5838},
+    {"Screen slash", fn_8015EF48},
+    {"ShardPickup", fn_80164074},
+    {"SkyColorSphere", fn_801AA9A8},
+    {"StarField", fn_801AAA58},
+    {"Sun", fn_801AB1A0},
+    {"Synchronized", fn_801E5B70},
+    {"Text Iterator", fn_801A0BC4},
+    {"Tracker", fn_801E64FC},
+    {"Vexx Camera Accent Light", fn_8015F284},
+    {"WindShip", fn_801E6690},
+    {"Wings", fn_801E6CC4},
+};
+extern const int lbl_802736F4[10] = {0, 10, 9, 9, 9, 10, 9, 8, 9, 8};
+extern const int lbl_8027371C[11] = {0, 0, 10, 19, 28, 37, 47, 56, 64, 73, 0};
 }

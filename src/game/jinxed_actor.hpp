@@ -20,12 +20,13 @@ struct vector3 {
 
 class CActor {
 public:
-    char unknown0[72];
+    double unknown0[9];
     vector3 position;  // 72
     char unknown84[4];
     CLevel* level;  // 88
     char unknown92[516];
     // 608: virtual table
+    CActor(const char* name, const char* type, const char* values);
     virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4(); virtual void slot5();
     virtual void slot6(); virtual void slot7(); virtual void slot8(); virtual void slot9(); virtual void slot10();
     virtual void slot11(); virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();

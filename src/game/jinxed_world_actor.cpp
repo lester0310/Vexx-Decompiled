@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - the world actor holder of CJinxedGame, and CJinxedGame::Version
 // Range: 0x801591C4 - 0x80159658 (1172 bytes, 7 functions)
 
+#define GAME_WORLD_ACTOR_DEFINED
 #include "game/jinxed_actor.hpp"
 #include "game/jinxed_game.hpp"
 #include "game/x_string.hpp"
@@ -8,7 +9,7 @@
 // The actor that belongs to the game and moves from level to level (the game HUD).
 class CWorldActorObject : public CActor {
 public:
-    char unknown612[68];
+    char unknown616[64];
     CWorldActorObject(const char* name);
 };
 class CWorldActor {
