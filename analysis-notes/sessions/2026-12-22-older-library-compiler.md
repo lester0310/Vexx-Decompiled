@@ -56,3 +56,24 @@ tables. libgcc: `-O2 -G1024 -U_ARCH_PPC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -D
 
 **Not done.** Nothing in the build uses the edited compiler. That is a toolchain change and needs the project owner's
 approval, like the two CodeWarrior exceptions in `AGENTS.md`.
+
+## Second check (another session, same day)
+
+The table above was measured again with separate scripts: 20 of 20 with the edited compiler, 5 of 20 without the edits.
+
+- **No shipped compiler does it.** ProDG 3.5 (V1.37), 3.5b140, 3.7, 3.8.1 and 3.9.3 give the same counts, 5 of 20, with the
+  final sources and flags. So do 56 other CPU, tuning and optimiser settings, tried on 3.5 and 3.9.3: never more than 5.
+- **The constants match too.** The `.sdata` and `.sdata2` bytes of the maths files are in the DOL in the same order as the
+  code, from 0x8031FFF0 and from 0x80320AD8. The four division tables follow at 0x80321014. The edits were not tuned on data.
+  Three very small pools (`cosf`, `tanf`, `floorf`) are too short to locate by searching.
+- **Edits 1 and 2 undo changes that SN recorded.** The source has `SN-Phil: set cheap branches for NGC` above
+  `BRANCH_COST 0`.
+- **Edit 3 is the weak one.** It was chosen by trying variants. Only `fn_8003D0F0`, `fn_8003D1D8`, `fn_8003D284`,
+  `fn_8003D4A8` and `fn_8003D81C` depend on the form of that pattern.
+- **Sources.** SN's own `libgcc2.c` in `GC source code/` gives the five libgcc functions exactly. The maths sources are
+  fdlibm, under Sun's permissive notice. RE4's `LICENSE` puts its `tools/` (build script and host patches) under CC0; its
+  `src/` is not covered, so the scratch `tconfig.h`, which came from there, must be written again.
+
+**Also found.** 0x80153F60-0x8015402C, inside `jinxed_game_level_suite`, is libgcc's exception code: `__default_terminate`,
+`__terminate`, `eh_context_initialize` and `eh_context_static`. All four are exact from SN's `libgcc2.c` with `-G8`, with either
+compiler. That is a different `-G` value from the project's, so it also needs approval.
