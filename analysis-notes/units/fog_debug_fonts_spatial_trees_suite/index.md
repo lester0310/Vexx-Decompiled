@@ -427,9 +427,22 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     operands swapped at +0x314), fn_80125598 (241/241; r9 and r11 swapped in the
     last inlined Add), fn_80125E54 (199/199; the r8/r10 copy order at +0x134
     and the first absolute value in f11 instead of f0).
-  - **Guessed stack space:** fn_80125598 has a 104-byte unused local and
-    fn_80130958 uses one word of a 9-word struct. Both only reproduce the retail
-    frame size. The original locals are unknown.
+
+- 2026-12-21 — **This unit is built with `-mps-float`** (`extra_cflags` in
+  `configure.py`). Score unchanged: **294/350** strict, 11 literal-only, 0 asm,
+  DOL SHA-1 OK, no exact function lost.
+  - **Evidence:** retail frames are 8 bytes larger per saved FPR. Earlier batches
+    imitated that with fake `pad` locals (`fn_80125A1C`: 3 FPRs, 24 bytes;
+    `fn_80125598`: 13 FPRs, 104 bytes). With the flag on, every one of those pads
+    could be deleted and each function that matched still matches, including
+    x_sin, x_round, x_fmod and the x_ModAngle family.
+  - fn_801282E4, fn_801288DC and fn_80130C54 now have the retail frame size. Do
+    not add pads for saved-FPR space in this unit; older notes that suggest
+    them are superseded.
+  - `__builtin_ps_rsqrte`, `__builtin_ps_res` and similar exist with the flag, but
+    x_sqrt and x_1oversqrt written with them do not match: float to `__ps_t`
+    conversion goes through the stack, and retail uses f0-f3 in a fixed pattern,
+    which suggests hand-written asm.
 
 ## Blockers
 

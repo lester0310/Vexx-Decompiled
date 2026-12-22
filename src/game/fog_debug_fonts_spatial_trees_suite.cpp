@@ -211,9 +211,6 @@ extern const float lbl_8026E698;
 // 0x80123B10 (256 bytes): fn_80123B10 — initialize default fields and call
 // fn_80231544 on subobject at self+0x44.
 void* fn_80123B10(void* self) {
-    char pad[5];
-    void* ppad = pad;
-    (void)ppad;
     float one = lbl_8026E67C;
     float k1000 = lbl_8026E680;
     int* ip = (int*)self;
@@ -290,9 +287,6 @@ extern int fn_80123FC0(void*);
 
 // 0x80123C10 (884 bytes): fn_80123C10 — static initializer for global config/debug objects.
 void fn_80123C10(int init_p, int prio) {
-    char pad[16];
-    void* ppad = pad;
-    (void)ppad;
     if (prio != 0xFFFF || init_p == 0) {
         return;
     }
@@ -602,9 +596,6 @@ extern const float lbl_8026E8F0;
 // 0x80124208 (156 bytes): fn_80124208 — ctor calling base fn_800EF9AC +
 // fn_800D3F98, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
 void* fn_80124208(void* self, void* a2, float f) {
-    char pad[5];
-    void* p = pad;
-    (void)p;
     fn_800EF9AC(self, 0x400000, a2);
     *(void**)((char*)self + 608) = lbl_802B11A0;
     fn_800D3F98(self, f);
@@ -892,10 +883,6 @@ void fn_80125598(const float* center, const float* size, const int* color, float
     float step = 6.2831855f / segments;
     int c = *color;
     LineBuffer lines;
-    // Retail reserves 104 unused bytes here; the original locals are unknown.
-    char pad[104];
-    void* ppad = pad;
-    (void)ppad;
     float angle = step;
     float halfY = size[1] * 0.5f;
     float halfX = size[0] * 0.5f;
@@ -972,10 +959,6 @@ extern "C" {
 // 0x80125A1C (176 bytes): fn_80125A1C — CBufferedLineSegmentVertexes::Add:
 // flush batch if count > 49, append (x, y, z) and *color, increment count.
 void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
-    // Reserve the 24-byte local area in the retail stack frame.
-    char pad[21];
-    void* ppad = pad;
-    (void)ppad;
     int col = *color;
     int count = *(int*)self;
     if (count > 49) {
@@ -3600,9 +3583,6 @@ void fn_8012AEDC(void* self) {
         XStrMember tmp;
         __as__11CStringHashFRCQ25x_std6string(self, &tmp);
     }
-    char pad[5];
-    void* ppad = pad;
-    (void)ppad;
     float f31 = lbl_8026F890;
     float f0 = lbl_8026F894;
     ip[3] = 0;
@@ -3937,7 +3917,7 @@ extern const float lbl_8026F954;
 // priority budget check, allocate particle via fn_8012B560, and initialize via fn_80249334.
 int fn_8012B6A8(void* self, void* a2, void* a3, float dt) {
     char* s = (char*)self;
-    void* it[3];
+    void* it[1];
     char* eff = *(char**)(s + 0x1e8);
     safe_list_effect_item_begin(it, *(char**)(eff + 0x3c) + 8);
     char* item = *(char**)((char*)it[0] + 8);
@@ -3978,7 +3958,7 @@ extern void fn_800A4184(void*, void*);
 // 0x8012B7C8 (404 bytes): fn_8012B7C8 — CEmitSimple::Update(float time).
 void fn_8012B7C8(void* self, float time) {
     char* s = (char*)self;
-    char* it[3];
+    char* it[1];
     char* eff = *(char**)(s + 0x1E8);
     safe_list_effect_item_begin(it, *(char**)(eff + 0x3C) + 8);
     char* item = *(char**)(it[0] + 8);
@@ -6841,9 +6821,6 @@ extern "C" {
 // the object at self+76: fn at +44/+52 with first arg self plus the
 // halfword offsets at +40/+48, float args preserved across the first.
 void fn_8013027C(void* self, void* second, float p1, float p2, float a, float b) {
-    char buf[16];
-    void* p = buf;
-    (void)p;
     void* vt = *(void**)((char*)self + 76);
     typedef void (*Fn1)(void*, void*, float, float, float, float);
     Fn1 fn1 = (Fn1)*(void**)((char*)vt + 44);
@@ -7189,46 +7166,42 @@ void fn_80130958(void* centerArg, void* sizeArg, void* color) {
     corner[1] = center[1] - size[1] * 0.5f;
     corner[2] = center[2] - size[2] * 0.5f;
     float x = corner[0], y = corner[1], z = corner[2];
-    // Only value[0] is used. The other words fill the retail stack frame; the
-    // original locals are unknown.
-    struct {
-        int value[9];
-    } tmp;
+    int tmp;
     for (int i = 0; i < 2; i++) {
         float px = i * size[0] + x;
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y, z, tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y + size[1], z, tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y + size[1], z, tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y + size[1], z + size[2], tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y + size[1], z + size[2], tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y, z + size[2], tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y, z + size[2], tmp.value);
-        tmp.value[0] = c;
-        fn_80125A1C(buffer, px, y, z, tmp.value);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z, &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z, &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z, &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z, &tmp);
     }
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x, y, z, tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x + size[0], y, z, tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x, y + size[1], z, tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x + size[0], y + size[1], z, tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x, y + size[1], z + size[2], tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x + size[0], y + size[1], z + size[2], tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x, y, z + size[2], tmp.value);
-    tmp.value[0] = c;
-    fn_80125A1C(buffer, x + size[0], y, z + size[2], tmp.value);
+    tmp = c;
+    fn_80125A1C(buffer, x, y, z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y, z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x, y + size[1], z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y + size[1], z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x, y + size[1], z + size[2], &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y + size[1], z + size[2], &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x, y, z + size[2], &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y, z + size[2], &tmp);
     fn_80125990(buffer, 2);
 }
 }
@@ -8427,7 +8400,6 @@ static inline float fmod_floor(float q) {
     union {
         float f;
         unsigned short h[2];
-        char pad[20];
     } u;
     u.f = q;
     unsigned short* p = &u.h[1];
@@ -8673,9 +8645,6 @@ extern const double lbl_80271338;
 
 // 0x80135674 (324 bytes): fn_80135674 — double-precision pow(x, y).
 double fn_80135674(double x, double y) {
-    char pad[5];
-    void* ppad = pad;
-    (void)ppad;
     if (y == lbl_80271318) {
         return lbl_80271320;
     }
@@ -8841,9 +8810,6 @@ extern const float lbl_802713B4;
 
 // 0x80135A30 (272 bytes): x_sin__Ff — range-reduced minimax sine approximation.
 float x_sin__Ff(float x) {
-    char pad[5];
-    void* ppad = pad;
-    (void)ppad;
     float sign = lbl_80271388;
     if (x < lbl_8027138C || x > lbl_80271390) {
         x = x_ModAngle__Ff(x);
@@ -9002,7 +8968,6 @@ static inline float x_round_floor_inline(float v) {
     union {
         float f;
         unsigned short s[2];
-        char pad[20];
     } u;
     u.f = v;
     unsigned short* p = &u.s[1];
@@ -9304,9 +9269,6 @@ extern float lbl_80271578;
 
 // 0x80136654 (184 bytes): x_ModAngle__Ff — normalize angle to [0, 2*PI).
 float x_ModAngle__Ff(float a) {
-    char pad[5];
-    void* p = pad;
-    (void)p;
     if (a > lbl_8027156C || a < lbl_80271570) {
         float two_pi = lbl_80271574;
         a = x_fmod__Fff(a, two_pi);
@@ -9334,9 +9296,6 @@ extern float lbl_8027158C;
 
 // 0x8013670C (216 bytes): x_ModAngle2__Ff — normalize angle to [-PI, PI).
 float x_ModAngle2__Ff(float a) {
-    char pad[5];
-    void* p = pad;
-    (void)p;
     float v = a + lbl_8027157C;
     if (v > lbl_80271580 || v < lbl_80271584) {
         float two_pi = lbl_80271588;
@@ -9366,9 +9325,6 @@ extern float lbl_802715A0;
 
 // 0x801367E4 (220 bytes): x_MinAngleDiff__Fff — shortest signed angle diff.
 float x_MinAngleDiff__Fff(float a, float b) {
-    char pad[5];
-    void* p = pad;
-    (void)p;
     float v = (a - b) + lbl_80271590;
     if (v > lbl_80271594 || v < lbl_80271598) {
         float two_pi = lbl_8027159C;
@@ -9983,9 +9939,6 @@ void* fn_801380B8(int size, int alignShift, const char* file, int line) {
     if (outBlock == 0) {
         return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
     }
-    char pad[5];
-    void* ppad = pad;
-    (void)ppad;
     outBlock = fn_801375D8(outBlock, outPtr, size, file, line);
     *(unsigned short*)((char*)outBlock + 0x1E) = 1;
     unsigned int cnt2 = lbl_8030AEDC;
