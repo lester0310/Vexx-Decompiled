@@ -1,7 +1,10 @@
 #include "game/resource_pak.hpp"
 
 extern "C" {
-void fn_0x80227F8C(ResourceTable* self, ResourcePak* pak) {
+// TResourceManager<T>::UnLoadResourcePakFile(unsigned int): one copy per resource type.
+// The handle is the address of the pack.
+void fn_0x80227F8C(ResourceTable* self, unsigned int handle) {
+    ResourcePak* pak = reinterpret_cast<ResourcePak*>(handle);
     bool found = false;
     for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
         if (*it != pak)
@@ -18,7 +21,8 @@ void fn_0x80227F8C(ResourceTable* self, ResourcePak* pak) {
     }
 }
 
-void fn_0x802280EC(ResourceTable* self, ResourcePak* pak) {
+void fn_0x802280EC(ResourceTable* self, unsigned int handle) {
+    ResourcePak* pak = reinterpret_cast<ResourcePak*>(handle);
     bool found = false;
     for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
         if (*it != pak)
