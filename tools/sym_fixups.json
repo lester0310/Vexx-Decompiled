@@ -2055,6 +2055,38 @@
    "CDebugI::PrintToScreen_802269B0"
   ]
  ],
+ "engine_bucket_allocator_bridge.o": [
+  [
+   "CMemoryBucket_ShowStats",
+   "CMemoryBucket::ShowStats"
+  ],
+  [
+   "__dt__20CSmallBlockAllocator",
+   "_._20CSmallBlockAllocator"
+  ],
+  [
+   "ShowStats__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_CFiPFPCc_v",
+   "ShowStats__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>CFiPFPCc_v"
+  ],
+  [
+   "empty__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_CFv",
+   "empty__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator>CFv"
+  ]
+ ],
+ "input_event_bindings.o": [
+  [
+   "empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ],
+  [
+   "UNREF_5color___FRC5color",
+   "UNREF<5color>__FRC5color"
+  ],
+  [
+   "CGenerator__Initialize",
+   "CGenerator::Initialize"
+  ]
+ ],
  "enemies_respawner_tracker_proxy.o": [
   [
    "SetNumberOfReincarnationsLeft__8CCreatureFi",

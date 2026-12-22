@@ -43,6 +43,8 @@ template <class T> struct vector {
 
     unsigned int size() const { return static_cast<unsigned int>(last - first); }
 
+    T& operator[](unsigned int index) { return first[index]; }
+
     static inline void copyItems(const T* from, unsigned int count, T* to) {
         for (; count != 0; --count) {
             *to = *from;

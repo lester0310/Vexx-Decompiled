@@ -48,6 +48,17 @@ template <class T> struct list {
         }
         return position;
     }
+    inline void pop_front() {
+        link* entry = root.next;
+        if (entry != &root) {
+            link* next = entry->next;
+            link* previous = entry->previous;
+            next->previous = previous;
+            previous->next = next;
+            --count;
+            deallocate(entry);
+        }
+    }
     inline void remove(const T& value) {
         for (iterator it = begin(); it != end();) {
             if (*it == value)
