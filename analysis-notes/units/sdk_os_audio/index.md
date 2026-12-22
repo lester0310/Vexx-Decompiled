@@ -14,3 +14,4 @@ CodeWarrior GC/1.2.5n unit. Background: [the SDK note](../../sessions/2026-12-21
 ## Attempts
 
 - 2026-12-21: `fn_800316F8` exact. `fn_8003153C` is 110/111: retail keeps a dead `clrlwi r5,r0,16` in the last mail poll. About 700 variable type and loop variants tried, best 97.7% similarity.
+- 2026-12-22: about 320 more variants (assignment in the loop condition, inline mail readers, `& 0xFFFF` reads, `u32` mail). No change: still 110/111, only the dead `clrlwi r5,r0,16`.

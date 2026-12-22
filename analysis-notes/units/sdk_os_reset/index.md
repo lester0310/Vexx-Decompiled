@@ -2,7 +2,7 @@
 unit: game/sdk_os_reset
 symbol: sdk_os_reset
 status: open
-score: 2/5
+score: 3/5
 updated: 2026-12-22
 levers: []
 ---

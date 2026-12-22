@@ -2,7 +2,7 @@
 unit: game/sdk_os_context
 symbol: sdk_os_context
 status: open
-score: 2/13
+score: 4/13
 updated: 2026-12-22
 levers: []
 ---

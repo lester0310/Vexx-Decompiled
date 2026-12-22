@@ -2,7 +2,7 @@
 unit: game/sdk_os_memory
 symbol: sdk_os_memory
 status: open
-score: 0/6
+score: 2/6
 updated: 2026-12-22
 levers: []
 ---
