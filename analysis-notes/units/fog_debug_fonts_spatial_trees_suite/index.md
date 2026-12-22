@@ -12,6 +12,8 @@ levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoist
 **Split into 37 units on 2026-12-21.** This page is the history up to that point; new attempts go in the new
 units' own pages. List and boundaries: [session note](../../sessions/2026-12-21-fog-suite-file-boundaries.md).
 
+**All 37 units are matched since 2026-12-22 (350/350 functions).**
+
 Span 9 monolith: 0x801236B8 – 0x8013890C (0x15254, 86,612 B), 350 functions.
 Fog effects, debug fonts/render counters, buffered line segments, spatial
 partition trees, and misc helpers. The 2026-11-02 commit (9b1a323) shipped

@@ -18,9 +18,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] resource_pak_release | 99.8% | 0/2 fn | 704 B | next: `fn_0x80227F8C` 99.8% (352 B)
 - [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B)
-- [ ] x_memory_heap | 99.7% | 28/30 fn | 8.0 KB | next: `fn_801380B8` 99.0% (484 B) | PS2 name: `x_fn_hmalloc_top` (high)
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
-- [ ] fog | 98.6% | 21/22 fn | 2.6 KB | next: `fn_80125E54` 95.3% (796 B)
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
@@ -75,7 +73,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
-- [ ] platform_dvd_drive_suite | 1.9% | 0/69 fn | 14.1 KB | next: `fn_80023F24` 50.0% (8 B)
 - [ ] platform_gx_pipeline_hal_suite | 1.9% | 1/189 fn | 39.2 KB | next: `GXGetCPUFifo` 50.0% (8 B)
 - [ ] platform_boot_hardware_init_suite | 1.7% | 7/116 fn | 25.9 KB | next: `fn_800035B4` 40.0% (4 B)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
