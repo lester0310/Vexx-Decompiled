@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 3: Actor Hierarchy and Base Behavior
-// Range: 0x800B9FA0 - 0x800D6824 (116868 bytes, 355 functions)
+// Range: 0x800BA00C - 0x800D6824 (116760 bytes, 350 functions)
 
 class CActor {
 public:
@@ -13,43 +13,6 @@ public:
     void SetRotation();
     void UpdateTimeEvents();
 };
-
-class CCompiledTextFileParser {
-public:
-    void GetNext();
-    void RestorePosition();
-};
-
-extern "C" void Open__17CCompiledTextPartFPCv(void*, const void*);
-
-// 0x800B9FA0 (40 bytes): CCompiledTextFileParser::GetNext
-void CCompiledTextFileParser::GetNext() {
-}
-
-extern "C" {
-// 0x800B9FC8 (8 bytes): fn_800B9FC8
-void fn_800B9FC8() {
-}
-}
-
-extern "C" {
-// 0x800B9FD0 (8 bytes): fn_800B9FD0
-void fn_800B9FD0() {
-}
-}
-
-extern "C" {
-// 0x800B9FD8 (12 bytes): fn_800B9FD8
-void fn_800B9FD8() {
-}
-}
-
-// 0x800B9FE4 (40 bytes): CCompiledTextFileParser::RestorePosition
-void CCompiledTextFileParser::RestorePosition() {
-    char* self = reinterpret_cast<char*>(this);
-    Open__17CCompiledTextPartFPCv(
-        self + 0x10, *reinterpret_cast<const void**>(self + 0x40));
-}
 
 extern "C" {
 // 0x800BA00C (340 bytes): fn_800BA00C
@@ -873,7 +836,8 @@ void Refresh__6CActorCFv() {
 
 extern "C" {
 // 0x800D22F4 (8 bytes): fn_800D22F4
-void fn_800D22F4() {
+void* fn_800D22F4(char* self) {
+    return self + 0x48;
 }
 }
 
@@ -903,19 +867,22 @@ void fn_800D2370() {
 
 extern "C" {
 // 0x800D2394 (8 bytes): fn_800D2394
-void fn_800D2394() {
+void* fn_800D2394(char* self) {
+    return self + 0x94;
 }
 }
 
 extern "C" {
 // 0x800D239C (8 bytes): fn_800D239C
-void fn_800D239C() {
+unsigned char fn_800D239C(const unsigned char* self) {
+    return self[0x2E];
 }
 }
 
 extern "C" {
 // 0x800D23A4 (8 bytes): fn_800D23A4
-void fn_800D23A4() {
+int fn_800D23A4() {
+    return 1;
 }
 }
 
@@ -951,7 +918,10 @@ void fn_800D247C() {
 
 extern "C" {
 // 0x800D24A4 (16 bytes): GroundInfoIsActive__6CActorCFv
-void GroundInfoIsActive__6CActorCFv() {
+int GroundInfoIsActive__6CActorCFv(const char* self) {
+    const char* info = *reinterpret_cast<const char* const*>(self + 0x20C);
+    const char* state = *reinterpret_cast<const char* const*>(info + 0x0C);
+    return *reinterpret_cast<const int*>(state + 4);
 }
 }
 
@@ -1033,7 +1003,8 @@ void fn_800D2888() {
 
 extern "C" {
 // 0x800D28D4 (16 bytes): ForceRefresh__6CActorFv
-void ForceRefresh__6CActorFv() {
+void ForceRefresh__6CActorFv(unsigned char* self) {
+    self[0x32] |= 0x0F;
 }
 }
 
@@ -1249,7 +1220,8 @@ void fn_800D378C() {
 
 extern "C" {
 // 0x800D3868 (8 bytes): fn_800D3868
-void fn_800D3868() {
+int fn_800D3868() {
+    return 1;
 }
 }
 
@@ -1387,7 +1359,8 @@ void fn_800D3EE8() {
 
 extern "C" {
 // 0x800D3F30 (8 bytes): fn_800D3F30
-void fn_800D3F30() {
+int fn_800D3F30() {
+    return 0;
 }
 }
 
@@ -1543,7 +1516,8 @@ void fn_800D44BC() {
 
 extern "C" {
 // 0x800D44D4 (8 bytes): fn_800D44D4
-void fn_800D44D4() {
+int fn_800D44D4() {
+    return 0;
 }
 }
 
@@ -1645,7 +1619,8 @@ void fn_800D4ACC() {
 
 extern "C" {
 // 0x800D4B30 (8 bytes): fn_800D4B30
-void fn_800D4B30() {
+int fn_800D4B30() {
+    return 0;
 }
 }
 
@@ -1741,7 +1716,8 @@ void RemoveChannelDriver__6CActorFPC6CActor() {
 
 extern "C" {
 // 0x800D5184 (8 bytes): fn_800D5184
-void fn_800D5184() {
+int fn_800D5184(void*, int value) {
+    return value;
 }
 }
 
@@ -1751,7 +1727,8 @@ void CActor::IdText() {
 
 extern "C" {
 // 0x800D5198 (8 bytes): fn_800D5198
-void fn_800D5198() {
+int fn_800D5198() {
+    return 1;
 }
 }
 
@@ -1805,7 +1782,8 @@ void fn_800D5448() {
 
 extern "C" {
 // 0x800D5488 (8 bytes): fn_800D5488
-void fn_800D5488() {
+int fn_800D5488() {
+    return 0;
 }
 }
 
@@ -1965,13 +1943,15 @@ void CActor::ParticleFollowingRemove() {
 
 extern "C" {
 // 0x800D5F80 (12 bytes): fn_800D5F80
-void fn_800D5F80() {
+void* fn_800D5F80(char* self) {
+    return *reinterpret_cast<char**>(self + 0x228) + 4;
 }
 }
 
 extern "C" {
 // 0x800D5F8C (12 bytes): fn_800D5F8C
-void fn_800D5F8C() {
+void* fn_800D5F8C(char* self) {
+    return *reinterpret_cast<char**>(self + 0x228) + 4;
 }
 }
 

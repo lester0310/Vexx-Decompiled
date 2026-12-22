@@ -1,4 +1,14 @@
 {
+ "compiled_text_parser_position.o": [
+  [
+   "GetNext__23CCompiledTextFileParserPv",
+   "CCompiledTextFileParser::GetNext"
+  ],
+  [
+   "RestorePosition__23CCompiledTextFileParser",
+   "CCompiledTextFileParser::RestorePosition"
+  ]
+ ],
  "post_processing_effects.o": [
   [
    "__builtin_new",

@@ -705,8 +705,11 @@ game/scene_effects_swoosh_runtime_suite.cpp:
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
+game/compiled_text_parser_position.cpp:
+	.text       start:0x800B9FA0 end:0x800BA00C
+
 game/actor_hierarchy_behavior_suite.cpp:
-	.text       start:0x800B9FA0 end:0x800D6824
+	.text       start:0x800BA00C end:0x800D6824
 
 game/actor_physics_tumbling.cpp:
 	.text       start:0x800D6824 end:0x800D689C
