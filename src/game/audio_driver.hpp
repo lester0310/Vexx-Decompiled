@@ -19,9 +19,9 @@ struct AAAIOP_ReadReply;
 extern "C" {
 // The platform layer (audio_platform.cpp).
 void PlatformReleaseSoundMemory__FP10ItemObject(ItemObject*);
-void PlatformReleaseInstanceInterface__FP13AudioInstance(AudioInstance*, int);
+int PlatformReleaseInstanceInterface__FP13AudioInstance(AudioInstance*, int);
 int PlatformGetNumberOfChannels__Fv();
-void PlatformProcessMessageQueue__Fv();
+int PlatformProcessMessageQueue__Fv();
 void PlatformPumpSoundHardware__Fv();
 void PlatformUpdateTime__FP11AudioDriver(AudioDriver*);
 void Platform_Cheap3DUpdate__FP13AudioInstance(AudioInstance*);
@@ -29,15 +29,15 @@ void PlatformSetHeadPhoneState__Fb(bool);
 int PlatformCheckRoom__FUi(unsigned int);
 int PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(int, void**, int*, const char*);
 void PlatformReleaseFileHandleAsNeeded__FPv(void*);
-void PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int, const char*, ItemObject*, AAAIOP_ReadReply*, unsigned int,
+int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int, const char*, ItemObject*, AAAIOP_ReadReply*, unsigned int,
                                                                           unsigned int, unsigned int);
-void fn_80148EC0(int, const char*);                                       // starts the sound hardware
+int fn_80148EC0(int, const char*);                                        // starts the sound hardware
 int fn_8014A6A0(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
-void fn_8014BAC0(ItemObject*);                                            // PlatformGetSoundMemHeader
+int fn_8014BAC0(ItemObject*);                                         // PlatformGetSoundMemHeader
 void fn_8014BDCC(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
-void fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
+int fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
 char* fn_8014CDFC(const char*);                                           // PlatformReadFile
-void fn_8014D410(int);
+int fn_8014D410(int);
 void fn_8014D598(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read
 int fn_8014D714(void*, AAAIOP_ReadReply*, int);                           // is the read done?
 int fn_8014D77C(AudioInstance*);
@@ -313,7 +313,7 @@ public:
 
 // One controller value that can change the playback, with its limit.
 struct ItemModulation {
-    int id;
+    unsigned int id;
     int value;
 };
 struct ItemModulations {
@@ -411,10 +411,29 @@ public:
 
 // A point in time: seconds, and milliseconds in the range 0-999.
 struct AudioTime {
-    int seconds;
+    unsigned int seconds;
     short milliseconds;
     AudioTime() : seconds(0), milliseconds(0) {}
+    void Set(unsigned int newSeconds, int newMilliseconds) {
+        seconds = newSeconds;
+        milliseconds = newMilliseconds;
+    }
 };
+inline AudioTime operator-(const AudioTime& left, const AudioTime& right) {
+    AudioTime result;
+    result.milliseconds = left.milliseconds - right.milliseconds;
+    while (result.milliseconds < 0) {
+        result.milliseconds += 1000;
+        result.seconds--;
+    }
+    result.seconds += left.seconds - right.seconds;
+    return result;
+}
+inline bool operator>(const AudioTime& time, const float& seconds) {
+    if (time.seconds < static_cast<unsigned int>(seconds)) return false;
+    if (time.seconds > static_cast<unsigned int>(seconds)) return true;
+    return time.milliseconds > static_cast<short>(static_cast<int>(seconds * 1000.0f) % 1000);
+}
 
 struct vector3 {
     float x, y, z;
@@ -434,6 +453,91 @@ struct Instance3DParms {
     float fields72[8];
 };
 
+// The start of a voice of the hardware library (AXVPB of the Dolphin SDK), with the members that the platform layer reads.
+struct Voice;
+struct HardwareVoice {
+    int fields0[5];
+    Voice* owner;  // 20, the user context
+    int fields24[75];
+    unsigned short field324;
+    unsigned short state;  // 326, 1 when it plays
+    unsigned short fields328[47];
+    unsigned short loopFlag;  // 422
+    unsigned short format;
+    unsigned short loopAddressHigh;
+    unsigned short loopAddressLow;
+    unsigned short endAddressHigh;
+    unsigned short endAddressLow;
+    unsigned short currentAddressHigh;  // 434
+    unsigned short currentAddressLow;
+};
+
+// One channel of a playing sound (28 bytes).
+enum VoiceState { VOICE_FREE = 0, VOICE_PLAYING = 1, VOICE_RESTART = 2, VOICE_FADED = 3 };
+struct Voice {
+    int field0;
+    HardwareVoice* hardware;  // 4
+    int field8;
+    AudioTime time;  // 12, when it started
+    int state;       // 20
+    int field24;
+};
+
+// What the position of a 3D sound gives (12 bytes).
+struct PAN3D {
+    float volume;
+    float front;
+    float side;
+};
+
+// The voices of a sample, or of a stream (20 bytes).
+struct VoiceInterface {
+    int field0;
+    unsigned int size;  // 4, of the stream in its file
+    int field8;
+    PAN3D* pan;  // 12, of a 3D sound
+    Voice* voices;
+};
+
+// One half of the buffer of a stream in sound memory.
+struct StreamSegment {
+    unsigned int start;
+    unsigned int end;
+    int state;
+    int offset;  // from the start of the stream
+};
+
+// The state of a stream (96 bytes).
+struct StreamInterface {
+    int status;
+    AudioTime time;             // 4
+    int chunkReady;             // 12
+    int readPosition;           // 16
+    int bufferSize;             // 20
+    unsigned int buffered;      // 24, bytes in buffer
+    int fileOffset;             // 28
+    unsigned int halfSize;      // 32
+    StreamSegment segments[2];  // 36
+    int segment;                // 68
+    unsigned int lastPosition;  // 72
+    unsigned int position;      // 76
+    int mode;                   // 80
+    char* buffer;               // 84
+    VoiceInterface* voices;     // 88
+    AudioInstance* instance;    // 92
+};
+
+// The stream that plays now in a sequence, and the number of the next one.
+struct SequencePosition {
+    AudioInstance* instance;
+    int next;
+};
+// One stream of a sequence. The numbers of the streams that can follow come after it.
+struct SequenceEntry {
+    AudioInstance* instance;
+    int next;
+};
+
 // The values that SetModulatorValue changes. The parameters of a category use the first four.
 enum AAA_PARM_NAME { PARM_VOLUME = 0, PARM_PAN = 1, PARM_2 = 2, PARM_PITCH = 3 };
 
@@ -446,6 +550,7 @@ enum AudioResult {
     AUDIO_BAD_ID = -101,
     AUDIO_NO_CHANNEL = -200,
     AUDIO_NOT_IN_QUEUE = -207,
+    AUDIO_TOO_MANY_USERS = -209,
     AUDIO_BAD_PARM = -304,
     AUDIO_BAD_CATEGORY = -306,
     AUDIO_ALREADY_LOADED = -307,
@@ -483,8 +588,10 @@ public:
     ItemObject* object;  // 12
     unsigned int flags;  // 16
     union {
-        VoiceInterface* voices;   // 20, for a sample
-        StreamInterface* stream;  // for a stream
+        VoiceInterface* voices;      // 20, for a sample
+        StreamInterface* stream;     // for a stream
+        SequencePosition* sequence;  // for a list of streams that play one after the other
+        InstanceList* children;      // for another list
     };
     float field24;
     float startVolume;  // 28
@@ -512,7 +619,7 @@ public:
     void StopPlayback(float fadeTime, bool now);
     void SetModulatorValue(AAA_PARM_NAME parm, float value, bool now);
     int GetModulatorValue(AAA_PARM_NAME parm, float* value);
-    void Restore3DDefaultModulatorValue(int parm);
+    int Restore3DDefaultModulatorValue(int parm);
     void RestoreDefaultModulatorValue(int parm);
     void PurgePlaybackStatus();
     AudioInstance* BaseParentInstance();
@@ -530,7 +637,11 @@ public:
         return State() == PLAY_STATE_5 || State() == PLAY_PLAYING || State() == PLAY_PAUSED || State() == PLAY_FADING ||
                State() == PLAY_STATE_8;
     }
-    int NumberOfCopies() const { return copies > 0 ? copies : 1; }
+    int NumberOfCopies() const {
+        int count = copies;
+        if (count <= 0) count = 1;
+        return count;
+    }
 };
 
 // The item objects that are loaded, with the instance that owns each one, sorted by id.

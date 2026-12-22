@@ -1633,3 +1633,21 @@ Evidence: [jinxed_game](../units/jinxed_game/index.md), [jinxed_level](../units/
 | One array field in a loop is stored with `stwx` where retail has a pointer of its own; `.loop` says `giv ... not worth while, 73 vs 75` | The address of `a[i].field` is worth one unit, below the loop's instruction count | Store the field from a member function or through a reference to the item: the item address is one more instruction and pays for the reduction |
 | A parameter's saved register is later the zero of many stores | The parameter is cleared after its last use | `delete settings; settings = 0;` |
 | Function-local statics: value and guard addresses use the wrong saved registers | `static int` values are re-read; constant ones are not | `static const int length = f(text);` |
+
+## Audio driver and platform layer (2026-12-22)
+
+Evidence: [audio_driver](../units/audio_driver/index.md), [audio_platform](../units/audio_platform/index.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| One function with a saved FPR has a frame 8 bytes too small, its neighbours match | `-mps-float` is missing, and a wrong buffer size in a neighbour hides it | Test the flag before any shape. Suspect odd buffer sizes (260 instead of 256) |
+| `ori rX,rX,8` where ours has `addi rX,rX,8`, in the size of a header plus an array | The size was written with `count - 1` | `sizeof(Pool) + (count - 1) * sizeof(Item)` for a struct that ends in `Item items[1]` |
+| The size of an allocation is computed in both branches of the allocator test | The size is an expression in each branch, not an inline parameter | Write the conditional out: `!allocator ? new char[n * size] : allocator->allocate(n * size)` |
+| `addi r9,obj,24; mr rN,r9`: the address of a member is copied for a loop | An inline accessor is called again in the loop | `object->Info()->type` at each use, no local pointer |
+| `li r31,0` comes before the first test of a function that returns 0 | `int result = 0;` at the top, and the zero is shared with the stores | Declare the result first and return it, also when it never changes |
+| The address of a global is formed late and kept for two calls | A pointer local, set after the values are computed | `AudioTime* now = &m_FrameTime; f(now, a); g(now, b);` |
+| `lha`/`sth` in the copy of a short member, ours has `lhz` | The value goes through an `int` | A setter with an `int` parameter, or an `int` local |
+| Range test with shared tails | Two nested tests, not one combined `||` | `if (start < end) { if (p >= start && p <= end) x = true; } else { if (p >= start || p <= end) x = true; }` |
+| `cmpwi 0; bgt; li 1` for "at least 1", ours has `cmpwi 1; bge` | `?:` is folded to a maximum | `int n = copies; if (n <= 0) n = 1;` |
+| A frame has 8 bytes that no instruction uses, and fewer tests are moved out of a loop | A float-to-int conversion that the compiler deleted: its stack slot and its weight in the loop stay | Look for a value that is computed and not used (`PlatformSet3DSampleModulatorValue`, still open) |
+| A load from a small-data global comes before the copy of the parameter | The global is `volatile` in the SDK | `extern volatile int __OSCurrHeap` (`lbl_8031FF80`) |

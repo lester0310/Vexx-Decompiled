@@ -81,7 +81,7 @@ inline char* UpperCasePath(char* path) {
 // 0x80145330 (304 bytes): makes the driver. Returns null when it cannot start.
 AudioDriver* AudioDriver::Initialize(char* name, int mode, float rate, unsigned int memory, VECTORBehavior* newBehavior) {
     AAA_THREE_D_LISTENER listener;
-    char path[260];
+    char path[256];
     char* file;
     x_strcpy__FPcPCc(path, name);
     file = UpperCasePath(path);
