@@ -15,7 +15,7 @@
     "class": "multi-function-recovery",
     "matched_functions": 1,
     "total_functions": 2,
-    "notes": "NonMatching. fn_8003153C is 110/111 (one dead clrlwi)."
+    "notes": "NonMatching. `fn_8003153C` is still one instruction short: retail keeps a dead `clrlwi r5,r0,16` in the last mail loop. 42 forms of the loop and of the mail expression (types, inline readers, assignment in the condition, casts, order) did not give it."
   },
   {
     "unit": "sdk_os_memory",
@@ -43,15 +43,6 @@
     "matched_functions": 7,
     "total_functions": 8,
     "notes": "NonMatching. The six paired-single functions match. Open: `fn_800300A0` 45/51. It is exact when compiled with CodeWarrior GC/1.2.5 (also 1.0 and 1.1) instead of 1.2.5n: those schedule `mtlr r0` between the register loads, as retail does. A different compiler version needs a decision by the project owner."
-  },
-  {
-    "unit": "sdk_os",
-    "matched": 271,
-    "total": 580,
-    "class": "multi-function-recovery",
-    "matched_functions": 13,
-    "total_functions": 14,
-    "notes": "NonMatching. The four vectors match. Open: `fn_80030390` 232/238, because `__ArenaLo`, `_stack_addr` and `__ArenaHi` are addresses that the linker makes."
   },
   {
     "unit": "platform_game_main_loop_suite",

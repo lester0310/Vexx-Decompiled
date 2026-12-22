@@ -1317,6 +1317,9 @@ Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions)
 | `.text` longer than retail although every function matches | CodeWarrior emits unused copies of `static` helpers and our linker keeps them | `static inline` |
 | `.sbss` order wrong by one variable | Function statics take their place in definition order | Declare the global `extern` and define it after that function |
 | `ngcld` exits 99, undefined `__shl2i`, `__shr2i`, `__shr2u`, `__div2i` | 64-bit runtime helpers have other labels in retail | An entry in `tools/sym_fixups.json` (applied to CodeWarrior objects since 2026-12-22) |
+| A constant of ours lands in another order than in retail `.sdata2` | Retail kept the constant of a function that its linker removed | Own only the part of the section that we emit and use the other constant through its label (`sdk_gx_transform`) |
+| Retail has `lis`/`addi` of an address outside every section | A symbol made by the CodeWarrior linker (`_stack_addr`, `__ArenaLo`, `__ArenaHi`) | `PROVIDE` it in `config/GJXP51/ldscript.ld` (`sdk_os`) |
+| `mtlr r0` between the register loads of the epilogue, all else equal | Built with CodeWarrior GC/1.2.5 or older, not 1.2.5n | Open question for the project owner (`sdk_mtx`) |
 | Frame larger than the variables need, code equal | Every named local counts, also one in a macro block that never reaches the stack | Name the values where the original did (`sdk_ax_command`: one local in the command macro; `sdk_gx_init`: the register numbers) |
 | `mr` and chains of `b` where we give `addi rX,rY,0` and none | The peephole pass is off after an assembly function in the same file | `#pragma peephole off` at that place (`sdk_gx_init`, `sdk_os`) |
 | Pointer copied (`addi r26,r3,0`) where retail computes it in its own register, or an array address loaded too late | Assignment and test are separate statements | Assign inside the condition (`sdk_ax_voice`, `sdk_ax_studio`) |

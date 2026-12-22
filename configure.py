@@ -566,7 +566,7 @@ config.libs = [
             Object(Matching, "game/sdk_gx_perf.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/sdk_mtx.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_mtx44.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
-            Object(NonMatching, "game/sdk_os.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_os.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/sdk_os_alarm.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_os_alloc.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_os_arena.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
