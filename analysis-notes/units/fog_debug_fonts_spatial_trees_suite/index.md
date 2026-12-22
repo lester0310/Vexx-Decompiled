@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 300/350
+score: 305/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -520,6 +520,13 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   Tested: `__builtin_ps_*` code gets f0/f13/f12…, is scheduled, and loads constants
   with `psq_l`; retail uses f0-f3 in a fixed block with `lfs` constants. This compiler
   also has no `__builtin_trap`, so the `.long 1` in `x_MemoryInit` has no C++ source.
+- 2026-12-21: 300 -> 305 strict (45 fail), 19 literal-only (the previous bullet said 19 for that run; the tool reported 18).
+  - Defragmenting memory managers rebuilt on one list-iterator class returned and passed by value:
+    `fn_8012C43C` 109 -> 0, `fn_8012C6D0` and `fn_8012D0B0` 6 -> 0 (merge step as one inline helper taking both
+    iterators by value, which explains the extra stack slot), `fn_8012D338` 14 -> 0,
+    `__ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb` 17 -> 0 (empty tag objects in inline helpers).
+    The last two also needed the `__builtin_new` -> `__nw__FUi` entry that other units already have in `sym_fixups.json`.
+  - `fn_80130C54` 122 -> 0, literal-only: real vector class, the point written back through an inline setter only.
 
 ## Blockers
 

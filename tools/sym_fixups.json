@@ -1,6 +1,10 @@
 {
  "fog_debug_fonts_spatial_trees_suite.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
    "platform_portal_get_attached_actor",
    "CPortal::GetAttachedActor"
   ],

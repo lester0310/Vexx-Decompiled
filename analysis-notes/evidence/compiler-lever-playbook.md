@@ -1321,3 +1321,26 @@ Verified in `game/fog_debug_fonts_spatial_trees_suite` (`fn_801280FC` 25 → 0,
 - **A constant and a later variable share one FPR:** they are one source variable
   (`float fe = 0.0f; … x = fe; … fe = (float)e;`).
 - **An inline method defined after its first use in the same class is not inlined.**
+
+## A stack slot is 4 bytes off and list iterators are involved (2026-12-21)
+
+**Symptom:** every later stack slot is 4 bytes too low, or `!=` is materialised as `li r11,1/0` while `==` compares directly.
+
+**Lever:** write a one-pointer iterator class. Return it and pass it by value, and put a repeated
+"merge and erase" step in one inline helper that takes its iterators by value. The by-value parameter gets its own
+slot. Keep the class without user constructors: adding a copy constructor changed 6 differences into 117.
+Verified on `fn_8012C43C`, `fn_8012C6D0`, `fn_8012D0B0`, `fn_8012D338`.
+
+Empty allocator or tag arguments (`addi r4,r1,12` then `addi r4,r1,13`) are locals of inline helpers, one per helper.
+Function-scope `char` variables shift the slots instead.
+
+## A struct is copied out through a pointer and back through direct stack addresses (2026-12-21)
+
+**Symptom:** the copy out uses `stw 4(r11)`/`stw 8(r11)`, and the copy back reads `92(r1)`/`96(r1)`.
+
+**Lever:** plain assignment on the way out, inline `SetPoint(const Vec&)` on the way back. Verified on `fn_80130C54`.
+
+## A cleared constant stays in a register instead of being re-materialised (2026-12-21)
+
+**Lever:** pass the size or value to the inline clearing helper as `const int&`. On `fn_80129590` this reduced
+237 differences to 15 (not yet exact).

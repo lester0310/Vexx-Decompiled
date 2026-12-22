@@ -5292,169 +5292,166 @@ extern void fn_8024AE60(void*, void*, void*, ...);
 extern void fn_8012C6D0_var(void*, void*, void*, ...) __asm__("fn_8012C6D0");
 extern void __builtin_delete(void*);
 
-struct DefragBlock8012C43C {
-    unsigned int size;
-    unsigned int addr;
-    void (*moveCb)(unsigned int, unsigned int, unsigned int);
-    int f0C;
-    int f10;
-    int used;
-    inline DefragBlock8012C43C(unsigned int s, unsigned int a)
-        : size(s), addr(a), moveCb(0), f0C(0), f10(0), used(0) {}
-};
-
-// 0x8012C43C (660 bytes): fn_8012C43C — compact/defragment two free blocks.
-int fn_8012C43C(void* self) {
-    char* list = (char*)self + 0x18;
-    void* itFirst;
-    void* itSecond;
-    void* itCur;
-    fn_8024ADB8(&itFirst, list);
-    fn_8024ADB8(&itSecond, list);
-    fn_8024ADB8(&itCur, list);
-
-    for (;;) {
-        void* itBeg;
-        fn_8024ADA8(&itBeg, list);
-        if (!list_iter_neq(itCur, itBeg)) {
-            break;
-        }
-        itCur = *(void**)((char*)itCur + 4);
-        DefragBlock8012C43C* blk = *(DefragBlock8012C43C**)((char*)itCur + 8);
-        if (blk->used == 0) {
-            itFirst = itCur;
-            break;
-        }
-    }
-
-    void* itCur2 = itFirst;
-    for (;;) {
-        void* itBeg2;
-        fn_8024ADA8(&itBeg2, list);
-        if (!list_iter_neq(itCur2, itBeg2)) {
-            break;
-        }
-        itCur2 = *(void**)((char*)itCur2 + 4);
-        DefragBlock8012C43C* blk = *(DefragBlock8012C43C**)((char*)itCur2 + 8);
-        if (blk->used == 0) {
-            itSecond = itCur2;
-            break;
-        }
-    }
-
-    int done = 0;
-    void* itCheckBeg;
-    fn_8024ADA8(&itCheckBeg, list);
-    if (itFirst == itCheckBeg) {
-        done = 1;
-    } else {
-        void* itCheckEnd1;
-        fn_8024ADB8(&itCheckEnd1, list);
-        if (itFirst == itCheckEnd1) {
-            done = 1;
-        } else {
-            void* itCheckEnd2;
-            fn_8024ADB8(&itCheckEnd2, list);
-            if (itSecond == itCheckEnd2) {
-                done = 1;
-            }
-        }
-    }
-    if (done) {
-        return 0;
-    }
-
-    DefragBlock8012C43C* bFirst = *(DefragBlock8012C43C**)((char*)itFirst + 8);
-    DefragBlock8012C43C* bSecond = *(DefragBlock8012C43C**)((char*)itSecond + 8);
-    unsigned int delta = bFirst->size;
-    *bSecond = DefragBlock8012C43C(delta + bSecond->size, bSecond->addr);
-
-    void* walk = *(void**)((char*)itFirst + 4);
-    while (walk != itSecond) {
-        DefragBlock8012C43C* ub = *(DefragBlock8012C43C**)((char*)walk + 8);
-        unsigned int newAddr = ub->addr + delta;
-        ub->moveCb(newAddr, ub->addr, ub->size);
-        (*(DefragBlock8012C43C**)((char*)walk + 8))->addr = newAddr;
-        walk = *(void**)((char*)walk + 4);
-    }
-
-    __builtin_delete(*(void**)((char*)itFirst + 8));
-    void* tmpErase;
-    void* eraseArg = itFirst;
-    fn_8024AE60(&tmpErase, list, &eraseArg);
-    void* tmpMerge;
-    eraseArg = itSecond;
-    fn_8012C6D0_var(&tmpMerge, self, &eraseArg);
-    return 1;
-}
 }
 
-// Pointer member with its own constructor: retail stores it directly to the
-// temporary's stack slot instead of through the constructor's this pointer.
-struct DefragPtr {
-    void* p;
-    DefragPtr(void* ptr) : p(ptr) {}
+extern "C" {
+extern void __builtin_delete(void*);
+}
+// Shared classes for the defragmenting memory managers (0x8012C43C-0x8012D338).
+struct DefragTag {};
+struct DefragAddress {
+    unsigned int value;
+    DefragAddress(unsigned int v) : value(v) {}
 };
-
-struct DefragFreeBlock {
+struct DefragBlock {
     unsigned int size;
-    DefragPtr ptr;
-    void* fn;
+    DefragAddress address;
+    void (*move)(unsigned int, unsigned int, unsigned int);
     void* user1;
     void* user2;
     int inUse;
-
-    DefragFreeBlock(unsigned int sz, void* p) : size(sz), ptr(p), fn(0), user1(0), user2(0), inUse(0) {}
-    // By value: retail builds the block on the stack, then copies it in.
-    void Set(DefragFreeBlock other) { *this = other; }
+    DefragBlock(unsigned int s, unsigned int a) : size(s), address(a), move(0), user1(0), user2(0), inUse(0) {}
 };
+// Same layout with a plain address: its constructor stores through `this`.
+struct DefragPlainBlock {
+    unsigned int size;
+    unsigned int address;
+    void (*move)(unsigned int, unsigned int, unsigned int);
+    void* user1;
+    void* user2;
+    int inUse;
+    DefragPlainBlock(unsigned int s, unsigned int a) : size(s), address(a), move(0), user1(0), user2(0), inUse(0) {}
+};
+
+struct DefragNode {
+    DefragNode* next;
+    DefragNode* prev;
+    DefragBlock* block;
+};
+struct DefragListIter {
+    DefragNode* node;
+    DefragBlock*& operator*() const {
+        return node->block;
+    }
+    DefragListIter& operator++() {
+        node = node->next;
+        return *this;
+    }
+    DefragListIter& operator--() {
+        node = node->prev;
+        return *this;
+    }
+    bool operator==(const DefragListIter& o) const {
+        return node == o.node;
+    }
+    bool operator!=(const DefragListIter& o) const {
+        return node != o.node;
+    }
+};
+struct DefragManager {
+    int base[5];
+    void* vtable;
+    char list[12];
+    char pad24[8];
+    void* pool;
+    unsigned int size;
+    void* callback;
+    void* userData;
+    int field3C;
+    int field40;
+};
+extern "C" {
+    extern DefragListIter defrag_begin(void*, ...) __asm__("fn_8024ADA8");
+    extern DefragListIter defrag_end(void*, ...) __asm__("fn_8024ADB8");
+    extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("fn_8024AE60");
+    extern void defrag_push(void*, DefragBlock* const&) __asm__("fn_8024AF40");
+    extern void defrag_check(void*) __asm__("fn_8024ACFC");
+    extern DefragListIter defrag_merge_a(void*, DefragListIter, ...) __asm__("fn_8012C6D0");
+    extern DefragListIter defrag_merge_b(void*, DefragListIter, ...) __asm__("fn_8012D0B0");
+    extern void* defrag_alloc_pool(int, int, const char*, int) __asm__("fn_80143708");
+    extern void defrag_list_ctor(void*, DefragTag*) __asm__("fn_8024AF08");
+    extern void defrag_base_ctor(void*, DefragTag*) __asm__("fn_8023B628");
+}
+static inline void DefragInitBase(void* base) {
+    DefragTag tag;
+    defrag_base_ctor(base, &tag);
+}
+static inline void DefragInitList(void* list) {
+    DefragTag tag;
+    defrag_list_ctor(list, &tag);
+}
+// Grow `into` by the size of `from`, then delete `from`.
+static inline void DefragAbsorb(void* list, DefragListIter into, DefragListIter from) {
+    **into = DefragBlock((*into)->size + (*from)->size, (*into)->address.value);
+    __builtin_delete(*from);
+    defrag_erase(list, from);
+}
+
+extern "C" {
+// 0x8012C43C (660 bytes): fn_8012C43C — compact/defragment two free blocks.
+int fn_8012C43C(void* object) {
+    DefragManager* self = (DefragManager*)object;
+    DefragListIter first = defrag_end(self->list);
+    DefragListIter second = defrag_end(self->list);
+    DefragListIter cur = defrag_end(self->list);
+    while (cur != defrag_begin(self->list)) {
+        --cur;
+        if ((*cur)->inUse == 0) {
+            first = cur;
+            break;
+        }
+    }
+    DefragListIter scan = first;
+    while (scan != defrag_begin(self->list)) {
+        --scan;
+        if ((*scan)->inUse == 0) {
+            second = scan;
+            break;
+        }
+    }
+    if (first == defrag_begin(self->list) || first == defrag_end(self->list) || second == defrag_end(self->list)) return 0;
+    unsigned int offset = (*first)->size;
+    *(DefragPlainBlock*)*second = DefragPlainBlock(offset + (*second)->size, (*second)->address.value);
+    DefragListIter walk = first;
+    --walk;
+    while (!(walk == second)) {
+        unsigned int to = (*walk)->address.value + offset;
+        (*walk)->move(to, (*walk)->address.value, (*walk)->size);
+        (*walk)->address.value = to;
+        --walk;
+    }
+    __builtin_delete(*first);
+    defrag_erase(self->list, first);
+    defrag_merge_a(self, second);
+    return 1;
+}
+}
 
 extern "C" {
 extern void fn_8024AE60_val(void*, void*, DefragIter, ...) __asm__("fn_8024AE60");
 
 // 0x8012C6D0 (500 bytes): fn_8012C6D0 — coalesce free block at *iterPtr with
 // adjacent free prev/next blocks in list at self+24.
-void* fn_8012C6D0(void* out, void* self, void** iterPtr) {
-    void* cur = *iterPtr;
-    char* list = (char*)self + 24;
-    fn_8024ACFC(*(void**)((char*)cur + 8));
-    void* begin;
-    fn_8024ADA8(&begin, list);
-    if (list_iter_neq(cur, begin)) {
-        void* prev = *(void**)((char*)cur + 4);
-        DefragBlockInfo* prevBlk = *(DefragBlockInfo**)((char*)prev + 8);
-        if (prevBlk->inUse == 0) {
-            DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
-            ((DefragFreeBlock*)prevBlk)->Set(DefragFreeBlock(prevBlk->size + curBlk->size, prevBlk->ptr));
-            __builtin_delete(*(void**)((char*)cur + 8));
-            DefragIter eraseIt;
-            eraseIt.node = cur;
-            void* eraseOut;
-            fn_8024AE60_val(&eraseOut, list, eraseIt);
+DefragListIter fn_8012C6D0(DefragManager* self, DefragListIter cur) {
+    defrag_check(*cur);
+    if (cur != defrag_begin(self->list)) {
+        DefragListIter prev = cur;
+        --prev;
+        if ((*prev)->inUse == 0) {
+            DefragAbsorb(self->list, prev, cur);
+
             cur = prev;
-            fn_8024ACFC(*(void**)((char*)cur + 8));
+            defrag_check(*cur);
         }
     }
-    void* next = *(void**)cur;
-    int canMergeNext = 0;
-    void* end;
-    fn_8024ADB8(&end, (char*)self + 24);
-    if (list_iter_neq(next, end) && (*(DefragBlockInfo**)((char*)next + 8))->inUse == 0) {
-        canMergeNext = 1;
+    DefragListIter next = cur;
+    ++next;
+    if (next != defrag_end(self->list) && (*next)->inUse == 0) {
+        DefragAbsorb(self->list, cur, next);
+
+        defrag_check(*cur);
     }
-    if (canMergeNext) {
-        DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
-        DefragBlockInfo* nextBlk = *(DefragBlockInfo**)((char*)next + 8);
-        ((DefragFreeBlock*)curBlk)->Set(DefragFreeBlock(curBlk->size + nextBlk->size, curBlk->ptr));
-        __builtin_delete(*(void**)((char*)next + 8));
-        DefragIter eraseIt;
-        eraseIt.node = next;
-        void* eraseOut2;
-        fn_8024AE60_val(&eraseOut2, (char*)self + 24, eraseIt);
-        fn_8024ACFC(*(void**)((char*)cur + 8));
-    }
-    *(void**)out = cur;
-    return out;
+    return cur;
 }
 }
 
@@ -5470,31 +5467,20 @@ extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("fn_8012C6D0"
 extern void fn_8012C6D0_var(void*, void*, void*, ...) __asm__("fn_8012C6D0");
 
 // 0x8012C8C4 (252 bytes): __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb
-void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
-    void* self, unsigned int size, void* cb, void* userData, int flag) {
-    void* it;
-    char s1;
-    char s2;
-    void* pnode;
-    void* out;
-    *(void**)((char*)self + 20) = lbl_802AA8E0;
-    fn_8023B628(self, &s1);
-    char* list = (char*)self + 24;
+void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragManager* self, unsigned int size, void* callback, void* userData, int flag) {
+    self->vtable = lbl_802AA8E0;
+    DefragInitBase(self);
     fn_8023B660(self);
-    *(void**)((char*)self + 20) = lbl_802B1648;
-    fn_8024AF08(list, &s2);
-    void* pool = __nwa_1arg(size);
-    *(void**)((char*)self + 44) = pool;
-    *(unsigned int*)((char*)self + 48) = size;
-    *(void**)((char*)self + 52) = cb;
-    *(void**)((char*)self + 56) = userData;
-    *(int*)((char*)self + 64) = flag;
-    *(int*)((char*)self + 60) = 0;
-    DefragBlockInfo* node = new DefragBlockInfo(*(unsigned int*)((char*)self + 48), *(void**)((char*)self + 44), 0, 0, 0, 0);
-    pnode = node;
-    fn_8024AF40(list, &pnode);
-    fn_8024ADA8(&it, list);
-    fn_8012C6D0_var(&out, self, &it);
+    self->vtable = lbl_802B1648;
+    DefragInitList(self->list);
+    self->pool = __nwa_1arg(size);
+    self->size = size;
+    self->callback = callback;
+    self->userData = userData;
+    self->field40 = flag;
+    self->field3C = 0;
+    defrag_push(self->list, new DefragBlock(self->size, (unsigned int)self->pool));
+    defrag_merge_a(self, defrag_begin(self->list));
     return self;
 }
 }
@@ -5697,47 +5683,26 @@ void fn_8012CF3C(void* self) {
 
 extern "C" {
 // 0x8012D0B0 (500 bytes): fn_8012D0B0 — identical to fn_8012C6D0.
-void* fn_8012D0B0(void* out, void* self, void** iterPtr) {
-    void* cur = *iterPtr;
-    char* list = (char*)self + 24;
-    fn_8024ACFC(*(void**)((char*)cur + 8));
-    void* begin;
-    fn_8024ADA8(&begin, list);
-    if (list_iter_neq(cur, begin)) {
-        void* prev = *(void**)((char*)cur + 4);
-        DefragBlockInfo* prevBlk = *(DefragBlockInfo**)((char*)prev + 8);
-        if (prevBlk->inUse == 0) {
-            DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
-            ((DefragFreeBlock*)prevBlk)->Set(DefragFreeBlock(prevBlk->size + curBlk->size, prevBlk->ptr));
-            __builtin_delete(*(void**)((char*)cur + 8));
-            DefragIter eraseIt;
-            eraseIt.node = cur;
-            void* eraseOut;
-            fn_8024AE60_val(&eraseOut, list, eraseIt);
+DefragListIter fn_8012D0B0(DefragManager* self, DefragListIter cur) {
+    defrag_check(*cur);
+    if (cur != defrag_begin(self->list)) {
+        DefragListIter prev = cur;
+        --prev;
+        if ((*prev)->inUse == 0) {
+            DefragAbsorb(self->list, prev, cur);
+
             cur = prev;
-            fn_8024ACFC(*(void**)((char*)cur + 8));
+            defrag_check(*cur);
         }
     }
-    void* next = *(void**)cur;
-    int canMergeNext = 0;
-    void* end;
-    fn_8024ADB8(&end, (char*)self + 24);
-    if (list_iter_neq(next, end) && (*(DefragBlockInfo**)((char*)next + 8))->inUse == 0) {
-        canMergeNext = 1;
+    DefragListIter next = cur;
+    ++next;
+    if (next != defrag_end(self->list) && (*next)->inUse == 0) {
+        DefragAbsorb(self->list, cur, next);
+
+        defrag_check(*cur);
     }
-    if (canMergeNext) {
-        DefragBlockInfo* curBlk = *(DefragBlockInfo**)((char*)cur + 8);
-        DefragBlockInfo* nextBlk = *(DefragBlockInfo**)((char*)next + 8);
-        ((DefragFreeBlock*)curBlk)->Set(DefragFreeBlock(curBlk->size + nextBlk->size, curBlk->ptr));
-        __builtin_delete(*(void**)((char*)next + 8));
-        DefragIter eraseIt;
-        eraseIt.node = next;
-        void* eraseOut2;
-        fn_8024AE60_val(&eraseOut2, (char*)self + 24, eraseIt);
-        fn_8024ACFC(*(void**)((char*)cur + 8));
-    }
-    *(void**)out = cur;
-    return out;
+    return cur;
 }
 }
 
@@ -5778,24 +5743,11 @@ extern void fn_8024AF40(void*, void*);
 
 // 0x8012D338 (192 bytes): fn_8012D338 — allocate aligned pool via fn_80143708,
 // create 24-byte free-block descriptor, push to list at +24, and call fn_8012D0B0.
-void fn_8012D338(void* self) {
-    char* list = (char*)self + 24;
-    void* pool = fn_80143708((*(int*)((char*)self + 48) + 31) & ~31, 0, lbl_8026FE58, 0);
-    *(void**)((char*)self + 44) = pool;
-    int* node = (int*)__nw__FUi(24);
-    int aligned = (*(int*)((char*)self + 48) + 31) & ~31;
-    node[1] = (int)pool;
-    node[5] = 0;
-    node[0] = aligned;
-    node[2] = 0;
-    node[3] = 0;
-    node[4] = 0;
-    void* pnode = node;
-    fn_8024AF40(list, &pnode);
-    void* it;
-    void* out;
-    fn_8024ADA8(&it, list);
-    fn_8012D0B0_var(&out, self, &it);
+void fn_8012D338(DefragManager* self) {
+    void* pool = defrag_alloc_pool((self->size + 31) & ~31, 0, lbl_8026FE58, 0);
+    self->pool = pool;
+    defrag_push(self->list, new DefragBlock((self->size + 31) & ~31, (unsigned int)pool));
+    defrag_merge_b(self, defrag_begin(self->list));
 }
 }
 
@@ -8196,133 +8148,112 @@ void fn_80130958(void* centerArg, void* sizeArg, void* color) {
 }
 
 extern "C" {
-extern const float lbl_802703B0;
-extern const float lbl_802703B4;
-extern const float lbl_802703B8;
-extern const float lbl_802703BC;
 extern int fn_800B5E50(void*, const void*, const void*, const void*, float);
 extern int fn_800B59F4(void*, const void*, const void*, const void*, float);
 extern int fn_800B5540(void*, const void*, const void*, const void*, float);
 extern void fn_8011B008(void*, void*, int);
 
-struct Vec3_80130C54 {
+struct SweepVec {
     float x, y, z;
-    inline void Set(float a, float b, float c) {
+    SweepVec() {}
+    SweepVec(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Set(float a, float b, float c) {
         x = a;
         y = b;
         z = c;
     }
 };
-struct HitRes_80130C54 {
+struct SweepHit {
     float t;
-    Vec3_80130C54 pt;
+    SweepVec point;
     int pad[4];
+    void SetPoint(const SweepVec& p) { point = p; }
+};
+struct SweepBox {
+    char pad0[0x38];
+    SweepVec size;
+};
+struct SweepCollision {
+    char pad0[0x24];
+    SweepVec normal;
 };
 
 // 0x80130C54 (1148 bytes): fn_80130C54 — 3-axis AABB sphere sweep collision test.
-int fn_80130C54(void* self, void* col, const Vec3_80130C54* pos, const Vec3_80130C54* vel, float radius) {
-    if (radius == lbl_802703B0) {
-        radius = lbl_802703B4;
-    }
-    float rPlusEps = radius + lbl_802703B4;
-    HitRes_80130C54 res;
-    Vec3_80130C54 normal;
-    Vec3_80130C54* pNormal = &normal;
-    pNormal->x = lbl_802703B0;
-    pNormal->y = lbl_802703B0;
-    pNormal->z = lbl_802703B0;
-    int hit = 0;
-
-    if (vel->x < lbl_802703B0) {
-        if (pos->x + vel->x - rPlusEps <= *(float*)((char*)self + 0x38)) {
-            if (fn_800B5E50(&res, pos, vel, (char*)self + 0x38, radius) != 0) {
-                hit = 1;
-                pNormal->Set(lbl_802703B8, lbl_802703B0, lbl_802703B0);
+int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const SweepVec* vel, float radius) {
+    if (radius == 0.0f) radius = 0.01f;
+    float reach = radius + 0.01f;
+    int found = 0;
+    SweepHit hit;
+    SweepVec normal(0.0f, 0.0f, 0.0f);
+    if (vel->x < 0.0f) {
+        if (pos->x + vel->x - reach <= self->size.x) {
+            if (fn_800B5E50(&hit, pos, vel, &self->size, radius)) {
+                found = 1;
+                normal.Set(1.0f, 0.0f, 0.0f);
             }
         }
-    } else if (vel->x > lbl_802703B0) {
-        if (pos->x + vel->x + rPlusEps >= -*(float*)((char*)self + 0x38)) {
-            Vec3_80130C54 npos;
-            npos.x = -pos->x;
-            npos.y = pos->y;
-            npos.z = pos->z;
-            Vec3_80130C54 nvel;
-            nvel.x = -vel->x;
-            nvel.y = vel->y;
-            nvel.z = vel->z;
-            if (fn_800B5E50(&res, &npos, &nvel, (char*)self + 0x38, radius) != 0) {
-                hit = 1;
-                Vec3_80130C54 pt = res.pt;
-                pt.x = -pt.x;
-                res.pt = pt;
-                pNormal->Set(lbl_802703BC, lbl_802703B0, lbl_802703B0);
+    } else if (vel->x > 0.0f) {
+        if (pos->x + vel->x + reach >= -self->size.x) {
+            SweepVec start(-pos->x, pos->y, pos->z);
+            SweepVec move(-vel->x, vel->y, vel->z);
+            if (fn_800B5E50(&hit, &start, &move, &self->size, radius)) {
+                found = 1;
+                SweepVec p = hit.point;
+                p.x = -p.x;
+                hit.SetPoint(p);
+                normal.Set(-1.0f, 0.0f, 0.0f);
             }
         }
     }
-
-    if (!hit) {
-        if (vel->y < lbl_802703B0) {
-            if (pos->y + vel->y - rPlusEps <= *(float*)((char*)self + 0x3c)) {
-                if (fn_800B59F4(&res, pos, vel, (char*)self + 0x38, radius) != 0) {
-                    hit = 1;
-                    pNormal->Set(lbl_802703B0, lbl_802703B8, lbl_802703B0);
+    if (!found) {
+        if (vel->y < 0.0f) {
+            if (pos->y + vel->y - reach <= self->size.y) {
+                if (fn_800B59F4(&hit, pos, vel, &self->size, radius)) {
+                    found = 1;
+                    normal.Set(0.0f, 1.0f, 0.0f);
                 }
             }
-        } else if (vel->y > lbl_802703B0) {
-            if (pos->y + vel->y + rPlusEps >= -*(float*)((char*)self + 0x3c)) {
-                Vec3_80130C54 npos;
-                npos.x = pos->x;
-                npos.y = -pos->y;
-                npos.z = pos->z;
-                Vec3_80130C54 nvel;
-                nvel.x = vel->x;
-                nvel.y = -vel->y;
-                nvel.z = vel->z;
-                if (fn_800B59F4(&res, &npos, &nvel, (char*)self + 0x38, radius) != 0) {
-                    hit = 1;
-                    Vec3_80130C54 pt = res.pt;
-                    pt.y = -pt.y;
-                    res.pt = pt;
-                    pNormal->Set(lbl_802703B0, lbl_802703BC, lbl_802703B0);
+        } else if (vel->y > 0.0f) {
+            if (pos->y + vel->y + reach >= -self->size.y) {
+                SweepVec start(pos->x, -pos->y, pos->z);
+                SweepVec move(vel->x, -vel->y, vel->z);
+                if (fn_800B59F4(&hit, &start, &move, &self->size, radius)) {
+                    found = 1;
+                    SweepVec p = hit.point;
+                    p.y = -p.y;
+                    hit.SetPoint(p);
+                    normal.Set(0.0f, -1.0f, 0.0f);
                 }
             }
         }
     }
-
-    if (!hit) {
-        if (vel->z < lbl_802703B0) {
-            if (pos->z + vel->z - rPlusEps <= *(float*)((char*)self + 0x40)) {
-                if (fn_800B5540(&res, pos, vel, (char*)self + 0x38, radius) != 0) {
-                    hit = 1;
-                    pNormal->Set(lbl_802703B0, lbl_802703B0, lbl_802703B8);
+    if (!found) {
+        if (vel->z < 0.0f) {
+            if (pos->z + vel->z - reach <= self->size.z) {
+                if (fn_800B5540(&hit, pos, vel, &self->size, radius)) {
+                    found = 1;
+                    normal.Set(0.0f, 0.0f, 1.0f);
                 }
             }
-        } else if (vel->z > lbl_802703B0) {
-            if (pos->z + vel->z + rPlusEps >= -*(float*)((char*)self + 0x40)) {
-                Vec3_80130C54 npos;
-                npos.x = pos->x;
-                npos.y = pos->y;
-                npos.z = -pos->z;
-                Vec3_80130C54 nvel;
-                nvel.x = vel->x;
-                nvel.y = vel->y;
-                nvel.z = -vel->z;
-                if (fn_800B5540(&res, &npos, &nvel, (char*)self + 0x38, radius) != 0) {
-                    hit = 1;
-                    Vec3_80130C54 pt = res.pt;
-                    pt.z = -pt.z;
-                    res.pt = pt;
-                    pNormal->Set(lbl_802703B0, lbl_802703B0, lbl_802703BC);
+        } else if (vel->z > 0.0f) {
+            if (pos->z + vel->z + reach >= -self->size.z) {
+                SweepVec start(pos->x, pos->y, -pos->z);
+                SweepVec move(vel->x, vel->y, -vel->z);
+                if (fn_800B5540(&hit, &start, &move, &self->size, radius)) {
+                    found = 1;
+                    SweepVec p = hit.point;
+                    p.z = -p.z;
+                    hit.SetPoint(p);
+                    normal.Set(0.0f, 0.0f, -1.0f);
                 }
             }
         }
     }
-
-    if (hit) {
-        fn_8011B008(col, &res, 0);
-        *(Vec3_80130C54*)((char*)col + 0x24) = *pNormal;
+    if (found) {
+        fn_8011B008(col, &hit, 0);
+        col->normal = normal;
     }
-    return hit;
+    return found;
 }
 }
 
