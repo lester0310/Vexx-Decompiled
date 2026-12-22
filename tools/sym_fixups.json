@@ -2904,6 +2904,12 @@
    "view::SetMatrixLocked"
   ]
  ],
+ "sdk_gx_framebuffer.o": [
+  [
+   "__cvt_fp2unsigned",
+   "fn_800048A0"
+  ]
+ ],
  "sdk_os_context.o": [
   [
    "__cvt_fp2unsigned",

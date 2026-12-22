@@ -17,9 +17,36 @@ struct GxFifo {
     s32 count;                          // 28
     u32 reserved[24];                   // 32
 };
-struct GxRegion {
-    u32 words[4];
+struct GxPalette {
+    u32 format;                         // 0
+    u32 address;                        // 4
+    u16 count;                          // 8
 };
+struct GxTextureRegion {
+    u32 even;                           // 0
+    u32 odd;                            // 4
+    u32 unknown;                        // 8
+    u8 wide;                            // 12
+    u8 cached;                          // 13
+};
+struct GxPaletteRegion {
+    u32 address;                        // 0
+    GxPalette palette;                  // 4
+};
+struct GxTexture {
+    u32 mode;                           // 0
+    u32 levels;                         // 4
+    u32 image;                          // 8
+    u32 address;                        // 12
+    void* userData;                     // 16
+    int format;                         // 20
+    u32 palette;                        // 24
+    u16 loadCount;                      // 28
+    u8 loadFormat;                      // 30
+    u8 flags;                           // 31
+};
+typedef GxTextureRegion* (*GxTextureRegionCallback)(GxTexture* texture, int map);
+typedef GxPaletteRegion* (*GxPaletteRegionCallback)(u32 palette);
 // Shadow copies of the graphics registers
 struct GxState {
     u16 noVertices;                     // 0
@@ -53,30 +80,45 @@ struct GxState {
     u32 colorCombiner[16];              // 304
     u32 alphaCombiner[16];              // 368
     u32 combinerSelect[8];              // 432
-    u32 depthMode;                      // 464
-    u32 blendMode;                      // 468
-    u32 destinationAlpha;               // 472
+    u32 blendMode;                      // 464
+    u32 destinationAlpha;               // 468
+    u32 depthMode;                      // 472
     u32 pixelControl;                   // 476
-    u32 copyDisplay[7];                 // 480
-    u32 copyControl;                    // 508
-    u32 copyTexture;                    // 512
+    u32 displaySource;                  // 480
+    u32 displaySize;                    // 484
+    u32 displayStride;                  // 488
+    u32 displayCopy;                    // 492
+    u32 textureSource;                  // 496
+    u32 textureSize;                    // 500
+    u32 textureStride;                  // 504
+    u32 textureCopy;                    // 508
+    u8 copiesDepth;                     // 512
     u32 generalMode;                    // 516
-    GxRegion textureRegions[8];         // 520
-    GxRegion paletteTextureRegions[4];  // 648
+    GxTextureRegion textureRegions[8];        // 520
+    GxTextureRegion paletteTextureRegions[4];  // 648
     u32 nextTextureRegion;              // 712
     u32 nextPaletteTextureRegion;       // 716
-    GxRegion paletteRegions[20];        // 720
-    void* textureRegionCallback;        // 1040
-    void* paletteRegionCallback;        // 1044
+    GxPaletteRegion paletteRegions[20];       // 720
+    GxTextureRegionCallback textureRegionCallback;       // 1040
+    GxPaletteRegionCallback paletteRegionCallback;       // 1044
     u32 normalType;                     // 1048
     u8 hasNormals;                      // 1052
     u8 hasBinormals;                    // 1053
-    u8 unknown1054[210];                // 1054
+    u8 unknown1054[62];                 // 1054
+    u32 textureImage[8];                // 1116
+    u32 textureMode[8];                 // 1148
+    u32 stageTexture[16];               // 1180
+    u32 manualScale;                    // 1244
+    u32 stageCoordinates;               // 1248
+    u32 unknown1252[3];                 // 1252
     u8 inDisplayList;                   // 1264
     u8 saveContext;                     // 1265
     u8 flushNeeded;                     // 1266
     u8 unknown1267;                     // 1267
     u32 dirty;                          // 1268
+};
+struct GxColor {
+    u8 r, g, b, a;
 };
 union GxPipe {
     volatile u8 b;
@@ -89,6 +131,7 @@ enum GxBool { GX_FALSE, GX_TRUE };
 // Replaces a field of a shadow register
 #define SET_FIELD(word, size, shift, value) \
     ((word) = ((u32)(word) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(value) << (shift)))
+#define SEND_TRANSFORM_REGISTER(address, value) (gxPipe.b = 0x10, gxPipe.w = (address), gxPipe.w = (value))
 #define SEND_PIXEL_REGISTER(value) (gxPipe.b = 0x61, gxPipe.w = (value))
 
 extern "C" {
@@ -111,6 +154,7 @@ GxFifo* GXGetCPUFifo();
 GxFifo* fn_800289D0();
 
 // Attributes, commands and geometry
+void fn_8002C7B4(int format, u16 width, u16 height, u32* rows, u32* columns, u32* tiles);
 void fn_800294CC();
 void fn_80029520();
 void fn_80029F1C();
@@ -122,6 +166,8 @@ void fn_8002AD3C();
 void fn_8002AF68();
 void fn_8002D258();
 void fn_8002DBF4();
+
+void __GXFlushTextureState();
 
 // Other files
 void fn_8001A298();

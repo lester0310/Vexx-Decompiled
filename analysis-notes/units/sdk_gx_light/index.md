@@ -1,0 +1,18 @@
+---
+unit: game/sdk_gx_light
+symbol: fn_8002BCE8
+status: matched
+score: 12/12
+updated: 2026-12-22
+levers: [codewarrior-sdk]
+---
+
+# sdk_gx_light
+
+## Summary
+
+Dolphin SDK, graphics lights: 0x8002BCE8 - 0x8002C5F4. One original file, split from `platform_gx_pipeline_hal_suite`.
+
+## Attempts
+
+- 2026-12-22: `verify_unit.py` → 12/12, promoted. All 12 functions match (SHA-1 OK, asmcheck 0, lint 0). In `fn_8002C410` the order of the first two register fields (enable, then material) decides the whole schedule.
