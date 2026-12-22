@@ -16,6 +16,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
+- [ ] GC_MemoryCard | 99.7% | 14/15 fn | 6.7 KB | next: `fn_80008508` 95.5% (388 B) | PS2 name: `PS2MemoryUnitManager::PS2MemoryUnitManager` (high) | blocked: register-allocation
 - [ ] GC_Input | 99.5% | 21/22 fn | 5.7 KB | next: `fn_80006DD4` 90.8% (288 B) | blocked: multi-function-recovery
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
@@ -78,7 +79,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
 - [ ] water_mesh_simulation | 0.9% | 0/59 fn | 24.9 KB | next: `fn_8020E6BC` 20.0% (20 B)
 - [ ] enemies_cghost | 0.9% | 0/28 fn | 12.1 KB | next: `fn_801C9B84` 3.1% (128 B) | PS2 name: `CShadowCreep::ShouldHide` (high)
-- [ ] GC_MemoryCard | 0.9% | 0/15 fn | 6.7 KB | next: `MC_PRINT__FUcPce` 5.3% (76 B) | blocked: multi-function-recovery
 - [ ] enemies_wallclimber_dialog_countdown | 0.8% | 0/42 fn | 18.7 KB | next: `fn_801E86C4` 50.0% (8 B) | PS2 name: `CCountdownDisplay::SetStartTime` (high)
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
