@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from verify_unit import compare_function, parse_section_pointers, same_data, split_addend  # noqa: E402
+from verify_unit import compare_function, parse_section_pointers, resolve_pointers, same_data, split_addend  # noqa: E402
 
 
 class ShiftedBranchTests(unittest.TestCase):
@@ -113,6 +113,33 @@ class PointerDataTests(unittest.TestCase):
     def test_plain_bytes_must_still_match(self):
         self.assertFalse(same_data(bytes(12), bytes(11) + b'\1', self.target, self.target))
         self.assertFalse(same_data(bytes(12), bytes(12), self.target, {}))
+
+
+class CrossSectionPointerTests(unittest.TestCase):
+    """A pointer from .data into .rodata may be spelled as a label or as a section offset."""
+    kind = 'R_PPC_ADDR32'
+    target_places = {'.rodata': ('.rodata', 0), 'lbl_name': ('.rodata', 8), 'lbl_bss': ('.bss', 8)}
+    places = {'.rodata': ('.rodata', 0), '.bss': ('.bss', 0)}
+
+    def same(self, target, candidate, good):
+        a = resolve_pointers({0: (self.kind,) + target}, self.target_places, good)
+        b = resolve_pointers({0: (self.kind,) + candidate}, self.places, good)
+        return same_data(bytes(4), bytes(4), a, b)
+
+    def test_same_place_in_a_proven_section(self):
+        self.assertTrue(self.same(('lbl_name', 0), ('.rodata', 8), {'.rodata'}))
+        self.assertTrue(self.same(('lbl_name', 4), ('.rodata', 12), {'.rodata'}))
+
+    def test_other_offset_fails(self):
+        self.assertFalse(self.same(('lbl_name', 0), ('.rodata', 4), {'.rodata'}))
+
+    def test_section_that_is_not_proven_fails(self):
+        self.assertFalse(self.same(('lbl_name', 0), ('.rodata', 8), set()))
+        self.assertFalse(self.same(('lbl_bss', 0), ('.bss', 8), {'.rodata'}))
+
+    def test_other_section_or_unknown_symbol_fails(self):
+        self.assertFalse(self.same(('lbl_name', 0), ('.bss', 8), {'.rodata', '.bss'}))
+        self.assertFalse(self.same(('lbl_name', 0), ('other', 8), {'.rodata'}))
 
 
 if __name__ == '__main__':

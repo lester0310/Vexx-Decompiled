@@ -95,6 +95,9 @@ apply the same bar here.
       needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone adds `-finline-functions`. Retail emits its small functions, `main` included,
     after the static initializer, which only this flag does. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-22: `GC_Engine` alone has two **stand-in functions** for code that the original linker stripped. Their
+    bodies are guesses; only their constants are in the retail game. They sit behind `MATCHING_BUILD` (defined for this unit only) with a
+    comment that says why, and `symfix.py` removes their code (`"stripped"` entry). Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only

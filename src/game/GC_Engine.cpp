@@ -1009,5 +1009,30 @@ void fn_8000632C(const char* pText)
 
 }
 
-// Constants of a function that the original linker dropped as unused.
-extern const f32 lbl_80257EF4[3] = { 1.0f, 1.0f, 1000.0f };
+#ifdef MATCHING_BUILD
+// STAND-INS, NOT RECOVERED CODE.
+//
+// Why they are here: the original file ended with small functions that nothing called. The original linker removed their
+// code, but it kept their constants (1.0, 1.0 and 1000.0 at 0x80257EF4). The compiler writes the constants of these late
+// functions after all named data, so an array cannot put them in the right place. Only functions can.
+//
+// The bodies are guesses: only the three constants are known from the retail game. Nothing calls these functions.
+// tools/symfix.py removes the section with their code after compiling, so the game contains only the constants.
+// A port does not need them: leave MATCHING_BUILD undefined.
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+
+extern "C" {
+f32 GC_Engine_StandIn1(f32 x) STRIPPED_BY_LINKER;
+f32 GC_Engine_StandIn2(f32 x) STRIPPED_BY_LINKER;
+
+f32 GC_Engine_StandIn1(f32 x)
+{
+    return 1.0f / x;
+}
+
+f32 GC_Engine_StandIn2(f32 x)
+{
+    return 1.0f / x * 1000.0f;
+}
+}
+#endif

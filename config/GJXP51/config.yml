@@ -70,3 +70,16 @@ add_relocations:
   - source: .text:0x8000453C
     type: l
     target: lbl_802D44C0
+  # GC_Engine, fn_80005B7C: dtk leaves these four references as plain numbers.
+  - source: .text:0x80005D3C
+    type: ha
+    target: lbl_8028B498
+  - source: .text:0x80005D5C
+    type: ha
+    target: lbl_8028B47C
+  - source: .text:0x80005DFC
+    type: l
+    target: lbl_8028B47C
+  - source: .text:0x80005E10
+    type: l
+    target: lbl_8028B498

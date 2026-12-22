@@ -346,7 +346,7 @@ config.libs = [
             Object(Matching, "game/x_SetPrintHandlers.cpp"),
             Object(Matching, "game/sn_debugger_stub.cpp"),
             Object(NonMatching, "game/sn_runtime_helpers.cpp"),
-            Object(NonMatching, "game/GC_Engine.cpp", extra_cflags=["-mps-float", "-finline-functions"]),
+            Object(Matching, "game/GC_Engine.cpp", extra_cflags=["-mps-float", "-finline-functions", "-DMATCHING_BUILD"]),
             Object(Matching, "game/GC_Font.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/GC_Input.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/GC_MemoryCard.cpp", extra_cflags=["-mps-float"]),

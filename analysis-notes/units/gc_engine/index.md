@@ -1,10 +1,10 @@
 ---
 unit: game/GC_Engine
 symbol: fn_800049F8 (0x800049F8-0x800063A8)
-status: open
-score: "all code exact; 12 constant bytes of stripped functions still block promotion"
+status: matched
+score: 30/30 functions
 updated: 2026-12-22
-levers: [constant-flag-before-if-else, matrix-store-order, late-local-initializer, dropped-function-constants, mps-float]
+levers: [constant-flag-before-if-else, matrix-store-order, late-local-initializer, dropped-function-constants, mps-float, finline-functions, stripped-function-stand-ins]
 ---
 
 # GC_Engine
@@ -43,3 +43,9 @@ GameCube engine: start and shutdown, disc error screens, views, clip areas, page
     invented functions and a step to `symfix.py` (this `ngcld` crashes on `/DISCARD/`).
   - `verify_unit.py` gives 20/30 for that object. The other ten differ only in names: it compares pointers in .data by symbol name, so retail's
     `lbl_80257160` and our `.rodata+8` count as different although they are the same place, and all .data references then fail.
+- 2026-12-22: **matched, 30/30, and promoted.** The project owner approved the stand-ins for this unit, with a comment in the source.
+  - `GC_Engine_StandIn1` and `GC_Engine_StandIn2` put 1.0, 1.0 and 1000.0 at 0x80257EF4. They are **not recovered code**. `symfix.py` removes
+    their section `.stripped`, and stops the build if other code uses it. Without `MATCHING_BUILD` (a port) they do not exist.
+  - `verify_unit.py` now resolves a pointer into a section that is already proven equal, so `lbl_80257160` and `.rodata+8` are the same
+    place. Pointers into any other section must still match by name. All 2,052 matched units gave the same result as before.
+  - dtk left four references in `fn_80005B7C` as plain numbers; they are now in `add_relocations` in `config.yml`.

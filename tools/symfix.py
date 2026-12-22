@@ -21,6 +21,11 @@ orders, so the object cannot own the range. The object's .rodata is compared wit
 retail image at that address (a difference stops the build), its relocations are
 pointed at the symbols there, and the duplicate section is dropped.
 
+An entry [".stripped", "", "stripped"] removes the section `.stripped` with its symbols.
+It holds stand-ins for functions that the original linker removed as unused but whose
+constants it kept. No other section name is accepted, and the build stops if the
+section is missing or the rest of the object still uses something in it.
+
 usage: tools/symfix.py <object.o>
 """
 
@@ -33,11 +38,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJCOPY = ROOT / "build/binutils/powerpc-eabi-objcopy"
+OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
 NM = ROOT / "build/binutils/powerpc-eabi-nm"
 TABLE = ROOT / "tools/sym_fixups.json"
 SYMBOLS = ROOT / "config/GJXP51/symbols.txt"
 DOL = ROOT / "orig/GJXP51/sys/main.dol"
 ATTEMPTS = 5
+STRIPPED = ".stripped"
 
 
 def renames_for(obj: Path):
@@ -152,19 +159,71 @@ def redirect_rodata(obj: Path, address: int):
     subprocess.run([str(OBJCOPY), "--remove-section", ".rodata", str(obj)], check=True)
 
 
+def section_symbols(listing: str, section: str):
+    """Names of the symbols that an `objdump -t` listing defines in the section."""
+    names = []
+    for line in listing.splitlines():
+        m = re.match(r"^[0-9a-fA-F]{8} .{7} (\S+)\t[0-9a-fA-F]{8} (?:0x\w+ )?(\S+)$", line)
+        if m and m[1] == section and m[2] != section:
+            names.append(m[2])
+    return names
+
+
+def outside_uses(listing: str, section: str, names):
+    """Relocations of an `objdump -r` listing outside the section that point into it."""
+    uses, current = [], None
+    for line in listing.splitlines():
+        m = re.match(r"^RELOCATION RECORDS FOR \[(.+)\]:", line)
+        if m:
+            current = m[1]
+            continue
+        m = re.match(r"^[0-9a-fA-F]{8}\s+R_PPC_\w+\s+(\S+)$", line)
+        if m and current != section:
+            base = re.sub(r"[+-]0x[0-9a-fA-F]+$", "", m[1])
+            if base == section or base in names:
+                uses.append("%s: %s" % (current, m[1]))
+    return uses
+
+
+def strip_section(obj: Path, section: str):
+    """Remove the stand-ins for functions that the original linker stripped."""
+    if section != STRIPPED:
+        raise ValueError("only %s may be stripped, not %s" % (STRIPPED, section))
+    listings = [subprocess.run([str(OBJDUMP), flag, str(obj)], capture_output=True, text=True, check=True).stdout
+                for flag in ("-t", "-r")]
+    names = section_symbols(listings[0], section)
+    if not names:
+        raise ValueError("the object has no functions in %s" % section)
+    uses = outside_uses(listings[1], section, names)
+    if uses:
+        raise ValueError("stripped code is still used by " + uses[0])
+    args = [str(OBJCOPY), "--remove-section", section, "--remove-section", ".rela" + section]
+    for name in names:
+        args += ["--strip-symbol", name]
+    subprocess.run(args + [str(obj)], check=True)
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
     obj = Path(sys.argv[1])
     entries = renames_for(obj)
-    pairs = [e for e in entries if "rodata" not in e[2:]]
+    pairs = [e for e in entries if "rodata" not in e[2:] and "stripped" not in e[2:]]
     status = rename(obj, pairs) if pairs else 0
     for _, address, *_ in (e for e in entries if "rodata" in e[2:]):
         if status == 0:
             try:
                 redirect_rodata(obj, int(address, 16))
             except ValueError as error:
+                sys.stderr.write("symfix: %s: %s\n" % (obj, error))
+                obj.unlink()  # ninja must not take the unchecked object as built
+                status = 1
+    for section, *_ in (e for e in entries if "stripped" in e[2:]):
+        if status == 0:
+            try:
+                strip_section(obj, section)
+            except (ValueError, subprocess.CalledProcessError) as error:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1

@@ -196,6 +196,21 @@ def same_data(target_data, candidate_data, target_pointers, candidate_pointers):
     return a == b
 
 
+def resolve_pointers(pointers, places, good):
+    """Name a pointer by its place when it leads into a section already proven equal.
+
+    Retail's `lbl_80257160` and our `.rodata+8` are then the same target. A pointer into
+    any other section keeps its symbol name, so it must still match by name.
+    """
+    resolved = {}
+    for offset, (kind, name, addend) in pointers.items():
+        if name in places and places[name][0] in good:
+            section, start = places[name]
+            name, addend = section, start + addend
+        resolved[offset] = (kind, name, addend)
+    return resolved
+
+
 def matching_owned_rodata(target, compiled):
     """Map defined retail rodata symbols to offsets only if both full sections match."""
     try:
@@ -271,13 +286,15 @@ def matching_data_places(target, compiled):
             sizes.append({name: int(size, 16) for name, size in
                           re.findall(r'^\s*\d+ (\.\w+)\s+([0-9a-fA-F]{8})', headers, re.M)})
         good = set()
+        # .rodata comes first, so a pointer from .data into it can be resolved.
         for section in DATA_SECTIONS:
             if not sizes[0].get(section) or not sizes[1].get(section):
                 continue
+            pointers = [resolve_pointers(section_pointers(path, section), found, good)
+                        for path, found in zip((target, compiled), places)]
             target_data = read_section(target, section)
             data = padded_data(sizes[0][section], target_data, sizes[1][section], read_section(compiled, section))
-            if data is not None and same_data(target_data, data, section_pointers(target, section),
-                                              section_pointers(compiled, section)):
+            if data is not None and same_data(target_data, data, *pointers):
                 good.add(section)
     except (subprocess.CalledProcessError, OSError):
         return {}, {}

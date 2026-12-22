@@ -1282,15 +1282,6 @@
     "notes": "NonMatching. Only fn_80006DD4 is open (separate block for other errors, order of two instructions in the disconnect message). See the unit page."
   },
   {
-    "unit": "GC_Engine",
-    "matched": 3,
-    "total": 30,
-    "class": "stripped-function-constants",
-    "matched_functions": 3,
-    "total_functions": 30,
-    "notes": "NonMatching. -finline-functions is approved and in use, and the code is exact. 12 constant bytes of functions that the original linker stripped are out of place. See the unit page."
-  },
-  {
     "unit": "GC_MemoryCard",
     "matched": 14,
     "total": 15,

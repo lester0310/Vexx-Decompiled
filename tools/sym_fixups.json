@@ -3167,6 +3167,11 @@
    "_GLOBAL_.D.lbl_8028B4C4",
    "fn_8000637C",
    "dtor"
+  ],
+  [
+   ".stripped",
+   "",
+   "stripped"
   ]
  ],
  "GC_MemoryCard.o": [
