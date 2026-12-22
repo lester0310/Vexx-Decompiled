@@ -20,6 +20,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
+- [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
@@ -64,7 +65,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] scene_level_management_suite | 1.4% | 5/227 fn | 55.4 KB | next: `fn_80044D1C` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.4% | 11/195 fn | 59.8 KB | next: `fn_800EED28` 12.5% (32 B)
-- [ ] mesh_resource_time_events | 1.3% | 0/14 fn | 4.1 KB | next: `fn_800FC904` 4.0% (100 B) | PS2 name: `Morph::CMorphTable::Reset` (high)
 - [ ] audio_platform | 1.3% | 6/80 fn | 25.0 KB | next: `PlatformGetNumberOfChannels__Fv` 50.0% (8 B)
 - [ ] actor_hierarchy_behavior_suite | 1.2% | 28/350 fn | 114.0 KB | next: `fn_800D221C` 33.3% (12 B)
 - [ ] enemies_world_combat_tail | 1.2% | 20/240 fn | 76.7 KB | next: `fn_801F7760` 50.0% (8 B)
