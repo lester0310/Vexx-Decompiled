@@ -709,7 +709,19 @@ game/compiled_text_parser_position.cpp:
 	.text       start:0x800B9FA0 end:0x800BA00C
 
 game/actor_hierarchy_behavior_suite.cpp:
-	.text       start:0x800BA00C end:0x800D6824
+	.text       start:0x800BA00C end:0x800D221C
+
+game/actor_component_access.cpp:
+	.text       start:0x800D221C end:0x800D24CC
+
+game/actor_history_orientation.cpp:
+	.text       start:0x800D24CC end:0x800D3868
+
+game/actor_world_motion.cpp:
+	.text       start:0x800D3868 end:0x800D3B0C
+
+game/actor_collision_placement.cpp:
+	.text       start:0x800D3B0C end:0x800D6824
 
 game/actor_physics_tumbling.cpp:
 	.text       start:0x800D6824 end:0x800D689C
