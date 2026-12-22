@@ -1,0 +1,18 @@
+---
+unit: game/spatial_partition_trees
+symbol: spatial_partition_trees
+status: matched
+score: 73/73
+updated: 2026-12-21
+levers: []
+---
+
+# spatial_partition_trees
+
+## Summary
+
+Destructors of link events and one vector reserve.
+
+## Attempts
+
+- 2026-12-21: Generated from the retail patterns: base destructor calls and released strings; container member from x_vector.hpp. Result: matched, 73/73.

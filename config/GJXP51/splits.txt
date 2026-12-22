@@ -6028,7 +6028,13 @@ game/resource_manager_entries.cpp:
 	.text       start:0x80229300 end:0x8022AF04
 
 game/nav_data_traversal.cpp:
-	.text       start:0x8022AF04 end:0x8022C39C
+	.text       start:0x8022AF04 end:0x8022B8E0
+
+game/fn_8022b8e0.cpp:
+	.text       start:0x8022B8E0 end:0x8022B978
+
+game/link_event_destructors.cpp:
+	.text       start:0x8022B978 end:0x8022C39C
 
 game/spatial_partition_trees.cpp:
 	.text       start:0x8022C39C end:0x8022DBA8
