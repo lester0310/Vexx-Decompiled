@@ -1149,3 +1149,24 @@ gives one register and no copies. Lever: write the extraction at each use
 let GCSE create the copies. Verified in `fn_80132E74`. A redundant `& 0xff` on the
 top byte (`(c >> 24) & 0xff`) or an `(unsigned char)c` cast on the low byte also
 changes extraction order without adding an instruction (`fn_80132CCC`).
+
+## Player and camera units: levers from 20 promotions (2026-12-21)
+
+Each row is verified in the named unit. See its `units/<unit>/index.md` for the source.
+
+| Symptom | Source shape | Unit |
+|---|---|---|
+| `0.0f` is loaded again right after a vector is scaled, then reused | `bool SetLength(float)` that returns `length > 0.0f`, with the result unused | `fn_8017d100`, `fn_8017da74`, `fn_8016b124`, `CalculateRedirectedStepParallelToWall` |
+| Wrong FPRs around `x_1oversqrt` in a normalise with a scaled fallback | One variable holds the squared length and then its inverse root, in both branches | `CalculateRedirectedStepParallelToWall` |
+| `cmpwi` comes before `li r31,0` | Accessor with a `const char*&` out parameter, or a constructor that takes the owner | `fn_801624f8` |
+| Guarded one-time initialiser with its own `.bss` | Function-scope `static const`; add a `.bss` split and map `name.N` and `_.tmp_K.N` in `tools/sym_fixups.json` | `fn_8017f34c` (vector, guard at +0xC), `fn_8019b070` (float, guard at +4) |
+| Two range tests are folded into one unsigned compare | Use a `switch`, or keep the lower limit in a variable | `fn_8017da74`, `fn_80189d38` |
+| Later stack temporaries should reuse an earlier slot | Put the earlier ones in a block scope or an inline helper | `fn_8017f34c`, `fn_80179ca8` |
+| A value moves between FPRs in a chain of steps | Compound assignment on one variable (`acc = a / b; acc *= dt;`) | `fn_8016fcc4`, `fn_8016b124` |
+| Two equal vector copies share one tail and load straight from the stack | `SetVelocity(const vector3&)` called in both branches; declare it after the inline accessor it calls | `fn_80189d38` |
+| All components are loaded before the first store | Compute the differences into locals, or pass them to `Set(x, y, z)` | `fn_801777d0`, `fn_8019b070` |
+| `li r9,1; andi.; bne; li r9,0; cmpwi` for a flag test | Accessor with `bool set = true; if (!(flags & f)) set = false; return set;` | `fn_801777d0` |
+| `lis` for a constant sits in a saved register across a call, with the `lfs` after it | `const float` local declared before the call; also puts the constants first in `.rodata` | `player_cliff_detection` (open) |
+
+The masked diff hides float values. Compare `.rodata` with retail before promoting: `fn_8019b070` had
+zero masked differences with three wrong constants.
