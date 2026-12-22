@@ -18,9 +18,10 @@ struct MorphTable {
     int count;
     MorphEntry* entries;
 };
+struct MorphRange { short count, start; };
 struct MorphTargets {
-    int* first;
-    int* second;
+    unsigned short* indices;
+    MorphRange* ranges;
     int count;
     void* handle;
     void* table;
@@ -35,7 +36,8 @@ struct MorphStream {
     short unused, frameCount;
     float duration;
     int rate;
-    int fieldC, field10;
+    int encoding;
+    float* keys;
     int count;
     MorphSubstream* streams;
     char* bytes;
@@ -43,7 +45,7 @@ struct MorphStream {
     float scale;
     short blockFrames;
     short compressed;
-    int field2C;
+    int byteCount;
     void* key;
 };
 struct StreamData {

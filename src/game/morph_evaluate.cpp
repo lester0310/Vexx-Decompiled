@@ -25,10 +25,10 @@ void fn_800FC780(MorphLayer* layer, float delta) {
 
 void fn_800FC824(MorphTargets* self, int flags) {
     self->table = lbl_802AF5D8;
-    if (self->first) __builtin_vec_delete(self->first);
-    self->first = 0;
-    if (self->second) __builtin_vec_delete(self->second);
-    self->second = 0;
+    if (self->indices) __builtin_vec_delete(self->indices);
+    self->indices = 0;
+    if (self->ranges) __builtin_vec_delete(self->ranges);
+    self->ranges = 0;
     CacheManager* manager = lbl_802A6280->manager;
     void* handle = self->handle;
     unsigned count = self->count;
