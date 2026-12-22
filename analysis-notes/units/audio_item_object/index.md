@@ -1,8 +1,8 @@
 ---
 unit: game/audio_item_object
 symbol: LoadItemInfo__10ItemObjectFPvi
-status: open
-score: 0
+status: matched
+score: 9/9 functions
 updated: 2026-12-22
 levers: []
 ---
@@ -16,6 +16,7 @@ ItemObject. ProDG game code.
 ## Attempts
 
 - 2026-12-22: Split from `audio_driver_spu_hal_suite` along the PS2 class names.
+- 9/9, promoted. Real classes from the PS2 names are in `src/game/audio_driver.hpp`, shared by the six audio units. The parameter blocks are read word by word with inline constructors (`DigitalParms` and the classes derived from it).
 
 ## Blockers
 

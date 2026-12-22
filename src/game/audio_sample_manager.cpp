@@ -1,44 +1,85 @@
-// Vexx (GJXP51) - SampleManager
+// Vexx (GJXP51) - SampleManager: the samples in sound memory and their users
 // Range: 0x8014E178 - 0x8014E46C (756 bytes, 6 functions)
 
-extern "C" {
-// 0x8014E178: fn_8014E178
-void fn_8014E178() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+#include "game/audio_driver.hpp"
+
+extern "C" const char lbl_80272D28[];  // "WARNING:  SampleManager() Vector Growth.  Memory Fragmentation is probable!\n"
+
+// 0x8014E178 (144 bytes)
+void SampleManager::InsertSample(int id, void* data) {
+    Sample sample(id, data);
+    Sample* position = samples.begin();
+    while (position != samples.end() && position->id < sample.id) ++position;
+    if (position == samples.end())
+        samples.push_back(sample);
+    else
+        samples.insert(position, sample);
 }
 
-extern "C" {
-// 0x8014E208: UnlockSample__13SampleManagerFi
-void UnlockSample__13SampleManagerFi() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8014E29C: fn_8014E29C
-void fn_8014E29C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8014E2F4: fn_8014E2F4
-void fn_8014E2F4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8014E208 (148 bytes): removes the sample when it has no more users. Returns true if its data can be freed.
+bool SampleManager::UnlockSample(int id) {
+    bool unused = true;
+    int index = FindSampleIndex(id);
+    if (index != -1) {
+        if (samples[index].locks) samples[index].locks--;
+        Sample* position = samples.begin();
+        if (samples[index].locks) {
+            unused = false;
+        } else {
+            for (int i = 0; i < index; i++) ++position;
+            samples.erase(position);
+        }
+    }
+    return unused;
 }
 
-extern "C" {
-// 0x8014E340: FindSampleIndex__13SampleManagerFi
-void FindSampleIndex__13SampleManagerFi() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8014E29C (88 bytes)
+bool SampleManager::LockSample(int id) {
+    bool found = false;
+    int index = FindSampleIndex(id);
+    if (index != -1) {
+        found = true;
+        samples[index].locks++;
+    }
+    return found;
 }
 
-extern "C" {
-// 0x8014E3F0: fn_8014E3F0
-void fn_8014E3F0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
+// 0x8014E2F4 (76 bytes)
+void* SampleManager::FindSamplePointer(int id) {
+    void* data = 0;
+    int index = FindSampleIndex(id);
+    if (index != -1) data = samples[index].data;
+    return data;
 }
+
+// 0x8014E340 (176 bytes): binary search. Returns -1 if there is no sample with this id.
+int SampleManager::FindSampleIndex(int id) {
+    int result = -1;
+    bool found = false;
+    int low = 0;
+    if (samples.empty()) return -1;
+    int high = samples.size();
+    int middle;
+    do {
+        middle = (high - low) / 2 + low;
+        if (middle == low) break;
+        if (samples[middle].id < id)
+            low = middle;
+        else if (samples[middle].id > id)
+            high = middle;
+        else
+            found = true;
+    } while (!found);
+    if (found || samples[middle].id == id) result = middle;
+    return result;
+}
+
+// 0x8014E3F0 (124 bytes): tells if there is room for one more sample
+bool SampleManager::PreInsertTest() {
+    bool room = true;
+    if (samples.size() >= samples.capacity()) {
+        x_printf__FPCce(lbl_80272D28);
+        if (fixedSize) room = false;
+    }
+    return room;
 }

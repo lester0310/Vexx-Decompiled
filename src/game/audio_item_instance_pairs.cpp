@@ -1,58 +1,96 @@
-// Vexx (GJXP51) - ItemInstancePairManager
+// Vexx (GJXP51) - ItemInstancePairManager: the loaded item objects and the instances that own them
 // Range: 0x80143C74 - 0x80144098 (1060 bytes, 8 functions)
 
-extern "C" {
-// 0x80143C74: fn_80143C74
-void fn_80143C74() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+#include "game/audio_driver.hpp"
+
+extern "C" const char lbl_80272748[];  // "WARNING:  IIPM() Vector Growth.  Memory Fragmentation is probable!\n"
+
+// 0x80143C74 (192 bytes)
+ItemInstancePairManager::~ItemInstancePairManager() {
+    ItemInstancePair pair;
+    ItemInstancePair* position = pairs.begin();
+    while (!pairs.empty() && position != pairs.end()) {
+        pair = *position;
+        if (pair.Instance()) pair.Instance()->Destroy(false);
+        ++position;
+    }
 }
 
-extern "C" {
-// 0x80143D34: fn_80143D34
-void fn_80143D34() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80143DFC: RemoveInstance__23ItemInstancePairManagerFP13AudioInstance
-void RemoveInstance__23ItemInstancePairManagerFP13AudioInstance() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80143E5C: ValidateObject__23ItemInstancePairManagerFP10ItemObject
-void ValidateObject__23ItemInstancePairManagerFP10ItemObject() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80143D34 (200 bytes): adds a pair, or gives an existing pair its instance
+void ItemInstancePairManager::InsertItem(ItemInstancePair* pair) {
+    int index = FindItemOccurrenceIndex(pair->id);
+    if (index == -1) {
+        ItemInstancePair* position = pairs.begin();
+        while (position != pairs.end() && pair->id > position->id) ++position;
+        if (position == pairs.end())
+            pairs.push_back(*pair);
+        else
+            pairs.insert(position, *pair);
+    } else if (!pairs[index].instance) {
+        pairs[index].instance = pair->instance;
+    }
 }
 
-extern "C" {
-// 0x80143EBC: FindItemObjectPtrByID__23ItemInstancePairManagerFi
-void FindItemObjectPtrByID__23ItemInstancePairManagerFi() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80143F08: RemoveBaseItem__23ItemInstancePairManagerFib
-void RemoveBaseItem__23ItemInstancePairManagerFib() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80143DFC (96 bytes)
+void ItemInstancePairManager::RemoveInstance(AudioInstance* instance) {
+    int index = FindItemOccurrenceIndex(instance->object->id);
+    if (index >= 0 && pairs[index].instance == instance) pairs[index].instance = 0;
 }
 
-extern "C" {
-// 0x80143F6C: fn_80143F6C
-void fn_80143F6C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x80143E5C (96 bytes)
+bool ItemInstancePairManager::ValidateObject(ItemObject* object) {
+    bool found = false;
+    for (unsigned int i = 0; i < pairs.size() && !found; i++) {
+        if (object == pairs[i].object) found = true;
+    }
+    return found;
 }
 
-extern "C" {
-// 0x8014401C: fn_8014401C
-void fn_8014401C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
+// 0x80143EBC (76 bytes)
+ItemObject* ItemInstancePairManager::FindItemObjectPtrByID(int id) {
+    ItemObject* object = 0;
+    int index = FindItemOccurrenceIndex(id);
+    if (index >= 0) object = pairs[index].object;
+    return object;
 }
+
+// 0x80143F08 (100 bytes)
+void ItemInstancePairManager::RemoveBaseItem(int id, bool remove) {
+    int index = FindItemOccurrenceIndex(id);
+    if (index >= 0) {
+        pairs[index].object = 0;
+        if (remove) pairs.erase(pairs.begin() + index);
+    }
+}
+
+// 0x80143F6C (176 bytes): binary search. Returns -1 if there is no pair with this id.
+int ItemInstancePairManager::FindItemOccurrenceIndex(int id) {
+    int result = -1;
+    bool found = false;
+    int low = 0;
+    if (pairs.empty()) return -1;
+    int high = pairs.size();
+    int middle;
+    do {
+        middle = (high - low) / 2 + low;
+        if (middle == low) break;
+        if (pairs[middle].id < id)
+            low = middle;
+        else if (pairs[middle].id > id)
+            high = middle;
+        else
+            found = true;
+    } while (!found);
+    if (found || pairs[middle].id == id) result = middle;
+    return result;
+}
+
+// 0x8014401C (124 bytes): tells if there is room for one more pair
+bool ItemInstancePairManager::PreInsertTest() {
+    bool room = true;
+    if (pairs.size() >= pairs.capacity()) {
+        x_printf__FPCce(lbl_80272748);
+        if (fixedSize) room = false;
+    }
+    return room;
 }

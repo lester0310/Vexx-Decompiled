@@ -1,0 +1,755 @@
+#ifndef GAME_AUDIO_DRIVER_HPP
+#define GAME_AUDIO_DRIVER_HPP
+
+// The audio driver: item objects (the loaded sound data), their playing instances, the driver and the platform layer.
+// Class and member function names come from the PS2 build. fieldNN is a member whose meaning is not known.
+
+// The virtual tables and the container members are linked from other units, not emitted here.
+#pragma interface
+
+class AudioInstance;
+class ItemObject;
+class AudioDriver;
+struct VoiceInterface;
+struct StreamInterface;
+
+struct AAA_THREE_D_LISTENER;
+struct AAAIOP_ReadReply;
+
+extern "C" {
+// The platform layer (audio_platform.cpp).
+void PlatformReleaseSoundMemory__FP10ItemObject(ItemObject*);
+void PlatformReleaseInstanceInterface__FP13AudioInstance(AudioInstance*, int);
+int PlatformGetNumberOfChannels__Fv();
+void PlatformProcessMessageQueue__Fv();
+void PlatformPumpSoundHardware__Fv();
+void PlatformUpdateTime__FP11AudioDriver(AudioDriver*);
+void Platform_Cheap3DUpdate__FP13AudioInstance(AudioInstance*);
+void PlatformSetHeadPhoneState__Fb(bool);
+int PlatformCheckRoom__FUi(unsigned int);
+int PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(int, void**, int*, const char*);
+void PlatformReleaseFileHandleAsNeeded__FPv(void*);
+void PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int, const char*, ItemObject*, AAAIOP_ReadReply*, unsigned int,
+                                                                          unsigned int, unsigned int);
+void fn_80148EC0(int, const char*);                                       // starts the sound hardware
+int fn_8014A6A0(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
+void fn_8014BAC0(ItemObject*);                                            // PlatformGetSoundMemHeader
+void fn_8014BDCC(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
+void fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
+char* fn_8014CDFC(const char*);                                           // PlatformReadFile
+void fn_8014D410(int);
+void fn_8014D598(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read
+int fn_8014D714(void*, AAAIOP_ReadReply*, int);                           // is the read done?
+int fn_8014D77C(AudioInstance*);
+int fn_8014D7AC(ItemObject*, const void*, int);
+void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short);
+int fn_8014D7B8(AudioInstance*, const void*, int);
+void fn_8014D820(AudioInstance*);
+void fn_8014D83C(AudioInstance*, int*, int*);
+int fn_8014D8DC(AudioInstance*, const void*, int);                        // PlatformLoadStreamBuffer
+int fn_8014DA00(AudioInstance*);                                          // PlatformGetStreamStatus
+void fn_8014DA88(AudioInstance*, int);                                    // PlatformSetStreamStatus
+void fn_8014DB48();
+void fn_8014DC8C(const char*, char*);                                     // MyExtractPath
+int fn_8014DEBC(ItemObject*);                                             // PlatformResolveHWInterface
+void fn_8014E078(int);                                                    // sets the speaker configuration
+
+char* x_strcpy__FPcPCc(char*, const char*);
+unsigned int x_strlen__FPCc(const char*);
+int x_strncmp__FPCcT0i(const char*, const char*, int);
+char* x_strupr__FPc(char*);
+int x_memcmp__FPCvT0i(const void*, const void*, int);
+void* fn_801386E4(unsigned int size, const char* file, int line);  // memory allocation
+void __dt__8CPosTypeFv(void*);                                     // memory release
+void* x_memset__FPvii(void*, int, int);
+void* x_memcpy_pointer(void*, const void*, int);
+int x_printf__FPCce(const char*, ...);
+}
+
+// One block of sound memory (ARAM) in the list of its region.
+struct VAGMEM {
+    VAGMEM* next;
+    VAGMEM* previous;
+    unsigned int address;  // aligned to 32 bytes
+    unsigned int start;
+    int size;
+};
+
+// The game's memory manager, or null when the game uses the C library heap.
+class GameAllocatorBackend {
+public:
+    virtual void* allocate(unsigned int size) = 0;
+    virtual void* allocate_debug(unsigned int size, const char* file, int line) = 0;
+    virtual void release(void* pointer) = 0;
+};
+extern GameAllocatorBackend* _g_GameAllocator;
+
+class CGameClassAllocator {
+public:
+    static void* operator new(unsigned int size);
+    static void operator delete(void* pointer);
+};
+
+#define GAME_NEW_BYTES(size) \
+    (!_g_GameAllocator ? static_cast<void*>(new char[size]) : _g_GameAllocator->allocate(size))
+#define GAME_DELETE_BYTES(pointer) \
+    (!_g_GameAllocator ? delete[] reinterpret_cast<char*>(pointer) : _g_GameAllocator->release(pointer))
+
+inline void* GameAllocate(unsigned int size) {
+    if (!_g_GameAllocator) return new char[size];
+    return _g_GameAllocator->allocate(size);
+}
+inline void GameRelease(void* pointer) {
+    if (!_g_GameAllocator)
+        delete[] static_cast<char*>(pointer);
+    else
+        _g_GameAllocator->release(pointer);
+}
+
+// x_std::vector as this module uses it. The members without a body are the copies in the container units.
+// All allocators are empty. The one of a pointer vector converts to the one of the vector of void*.
+struct AudioPointerAllocator {
+    AudioPointerAllocator() {}
+};
+struct AudioAllocator {
+    AudioAllocator() {}
+    AudioAllocator(const AudioPointerAllocator&) {}
+};
+template <class T> struct AudioVector {
+    AudioAllocator alloc;
+    T* first;
+    T* last;
+    T* capacityEnd;
+    AudioVector(const AudioAllocator& source = AudioAllocator());
+    ~AudioVector();
+    void push_back(const T& value);
+    void insert(T* position, const T& value);
+    void erase(T* position);
+    void resize(unsigned int count, T value);
+    void reserve(unsigned int count);
+    T* begin() { return first; }
+    T* end() { return last; }
+    bool empty() const { return last <= first; }
+    unsigned int size() const { return last - first; }
+    unsigned int capacity() const { return capacityEnd - first; }
+    T& operator[](int index) { return first[index]; }
+};
+
+// A vector of pointers: all of them share the code of the vector of void*.
+template <class T> struct AudioPointerVector : public AudioVector<void*> {
+    AudioPointerVector(const AudioPointerAllocator& source = AudioPointerAllocator()) : AudioVector<void*>(AudioAllocator(source)) {}
+    void push_back(const T& value) { AudioVector<void*>::push_back(reinterpret_cast<void* const&>(value)); }
+    T* begin() { return reinterpret_cast<T*>(first); }
+    T* end() { return reinterpret_cast<T*>(last); }
+    T& operator[](int index) { return begin()[index]; }
+};
+
+// x_std::list, also without bodies.
+template <class T> struct AudioList : public CGameClassAllocator {
+    struct node {
+        node* next;
+        node* previous;
+        T value;
+    };
+    struct iterator {
+        node* position;
+        iterator() {}
+        iterator(node* newPosition) : position(newPosition) {}
+        T& operator*() const { return position->value; }
+        iterator& operator++() {
+            position = position->next;
+            return *this;
+        }
+        bool operator==(const iterator& other) const { return position == other.position; }
+        bool operator!=(const iterator& other) const { return position != other.position; }
+    };
+    int fields4[4];
+    AudioList(const AudioAllocator& source = AudioAllocator());
+    ~AudioList();
+    bool empty() const;
+    unsigned int size() const;
+    iterator begin();
+    iterator end();
+    void push_back(const T& value);
+    iterator erase(iterator position);
+};
+typedef AudioList<AudioInstance*> InstanceList;
+
+enum ItemType {
+    ITEM_SAMPLE = 0,
+    ITEM_STREAM = 32,
+    ITEM_TYPE_64 = 64,
+    ITEM_LIST_128 = 128,
+    ITEM_LIST_129 = 129,
+    ITEM_LIST_130 = 130,
+    ITEM_LIST_131 = 131,
+    ITEM_TYPE_135 = 135,
+    ITEM_TYPE_136 = 136,
+    ITEM_LIST_137 = 137,
+    ITEM_LIST_138 = 138,
+    ITEM_INVALID = 255
+};
+enum ItemState {
+    ITEM_READ_HEADER = 0,
+    ITEM_HEADER_REQUESTED = 1,
+    ITEM_FIND_DATA = 2,
+    ITEM_READ_DATA = 3,
+    ITEM_READ_4 = 4,
+    ITEM_READ_5 = 5,
+    ITEM_READ_6 = 6,
+    ITEM_READ_STREAM_HEADER = 8,
+    ITEM_FIND_STREAM_SEEK_SET = 9,
+    ITEM_LOADED = 10,
+    ITEM_NOT_LOADED = 11
+};
+enum ItemFlags {
+    ITEM_FLAG_1 = 1,
+    ITEM_FLAG_2 = 2,
+    ITEM_FLAG_16 = 16,
+    ITEM_IS_3D = 32,
+    ITEM_HAS_PAN = 64,
+    ITEM_HAS_VARIANCE = 128
+};
+
+// The 3D parameters of an object, 52 bytes in the file.
+class SL_3DParms {
+public:
+    int parms[13];
+    // 52: virtual table
+    void Load3DParmsFromBuffer(const char* buffer);
+    virtual ~SL_3DParms();
+    virtual int BufferSize();
+};
+
+// The parameters of an object as they are in the file. Each type of object has its own class.
+class DigitalParms : public CGameClassAllocator {
+public:
+    int priority;  // 4
+    int parms8[11];
+    int field52;
+    SL_3DParms* parms3D;  // 56
+    // 60: virtual table
+    inline DigitalParms(const char* buffer);
+    virtual ~DigitalParms();
+    virtual int BufferSize();
+    virtual int Get52();
+    virtual void Set52(int);
+    virtual int slot5();
+    virtual void slot6(int);
+    virtual int slot7();
+    virtual void slot8(int);
+    virtual int SampleRate();
+    virtual void SetSampleRate(int);
+    virtual float slot11();
+    virtual void slot12(float);
+    virtual float slot13();
+    virtual void slot14(float);
+    virtual float slot15();
+    virtual void slot16(float);
+    virtual float slot17();
+    virtual void slot18(float);
+    virtual int slot19();
+    virtual void slot20(int);
+    virtual float slot21();
+    virtual void slot22(float);
+    virtual float slot23();
+    virtual void slot24(float);
+    virtual float slot25();
+    virtual void slot26(float);
+    virtual float slot27();
+    virtual void slot28(float);
+    virtual float slot29();
+    virtual void slot30(float);
+    virtual int slot31();
+    virtual void slot32(int);
+    virtual int MaximumInstances();
+    virtual int slot34();
+    virtual void slot35(int);
+    virtual int NumberOfItems();
+    virtual void SetNumberOfItems(int);
+    virtual int NumberOfVariances();
+    virtual void SetNumberOfVariances(int);
+    virtual int InterleaveSize();
+    virtual void SetInterleaveSize(int);
+    virtual int slot42();
+};
+class StreamParms : public DigitalParms {
+public:
+    int parms64[2];
+    int sampleRate;             // 72
+    unsigned short interleave;  // 76
+    inline StreamParms(const char* buffer, bool is3D, const char* buffer3D);
+    virtual ~StreamParms();
+};
+class SampleParms : public DigitalParms {
+public:
+    int parms64[6];
+    int sampleRate;             // 88
+    unsigned short interleave;  // 92
+    inline SampleParms(const char* buffer, bool is3D, const char* buffer3D);
+    virtual ~SampleParms();
+};
+class Type64Parms : public DigitalParms {
+public:
+    int parms64[3];
+    inline Type64Parms(const char* buffer);
+    virtual ~Type64Parms();
+};
+class ListParms : public DigitalParms {
+public:
+    int numberOfItems;
+    int numberOfVariances;
+    int parms72[3];
+    inline ListParms(const char* buffer);
+    virtual ~ListParms();
+};
+class Type136Parms {
+public:
+    int parms[15];
+    // 60: virtual table
+    inline Type136Parms(const char* buffer);
+    virtual ~Type136Parms();
+};
+
+// One controller value that can change the playback, with its limit.
+struct ItemModulation {
+    int id;
+    int value;
+};
+struct ItemModulations {
+    int count;
+    ItemModulation items[1];
+};
+
+// The header of an object in its file.
+struct ItemHeader {
+    int linkedID;  // the object that has the data, or -1
+    unsigned int type;     // an ItemType
+    unsigned int format;  // number of channels in the low byte
+    int size;
+    int category;
+    unsigned int flags;
+    bool Valid() const { return type != ITEM_INVALID; }
+    ItemHeader() : linkedID(-1), type(0), format(0), size(0), category(0), flags(0) {}
+    bool Is3D() const { return (flags & ITEM_IS_3D) != 0; }
+    int NumberOfChannels() const { return format & 0xFF; }
+    bool HasChildren() const {
+        switch (type) {
+        case ITEM_LIST_128:
+        case ITEM_LIST_129:
+        case ITEM_LIST_130:
+        case ITEM_LIST_131:
+        case ITEM_LIST_137:
+        case ITEM_LIST_138: return true;
+        default: return false;
+        }
+    }
+};
+
+// The data of one channel in sound memory. header is a DSPADPCM header of the Dolphin SDK.
+struct SampleHeader {
+    unsigned int sampleCount;
+    unsigned int nibbleCount;
+    unsigned int sampleRate;
+    unsigned short loopFlag;
+    unsigned short format;
+    unsigned int loopStart;
+    unsigned int loopEnd;
+    unsigned int currentAddress;
+    unsigned short coefficients[16];
+    unsigned short gain;
+    unsigned short predictorScale;
+    unsigned short history1;
+    unsigned short history2;
+    unsigned short loopPredictorScale;
+    unsigned short loopHistory1;
+    unsigned short loopHistory2;
+    unsigned short padding[11];
+};
+struct ChannelData {
+    unsigned int address;
+    unsigned int nibbleAddress;
+    unsigned int size;
+    SampleHeader header;
+};
+
+// The loaded data of one object, shared by its instances.
+class ItemObject : public CGameClassAllocator {
+public:
+    int state;  // 4
+    int id;
+    char* data;
+    int field16;
+    ChannelData* channels;  // 20
+    ItemHeader header;      // 24
+    DigitalParms* parms;    // 48
+    int references;
+    int users;
+    int fileOffset;  // 60
+    int loadedSize;
+    int field68;
+    int field72;
+    void* file;  // 76
+    int soundMemorySize;
+    ItemModulations* modulations;  // 84
+
+    ItemObject(int newID)
+        : state(ITEM_READ_HEADER), id(newID), data(0), field16(0), channels(0), parms(0), references(0), users(0), fileOffset(0),
+          loadedSize(0), file(0), soundMemorySize(0), modulations(0) {}
+    ~ItemObject();
+    ItemHeader* Info() { return &header; }
+    inline void CheckHeader();
+    void LoadItemInfo(const char* buffer, int id);
+    int LoadDigitalParms(const char* buffer);
+    void ReleaseDigitalParms();
+    void UnloadChildObjects(bool dereference, bool destroy);
+    void QueueChildrenForObjectLoad(bool reference);
+    void ReleaseDataMemory();
+    void ItemObjectDestroyer(bool remove);
+    bool LoadData(const void* buffer, int size);
+};
+
+// A point in time: seconds, and milliseconds in the range 0-999.
+struct AudioTime {
+    int seconds;
+    short milliseconds;
+    AudioTime() : seconds(0), milliseconds(0) {}
+};
+
+struct vector3 {
+    float x, y, z;
+};
+
+// The parameters of a 3D sound (104 bytes), or two numbers for a sound with a pan position.
+struct Instance3DParms {
+    vector3 position;
+    vector3 velocity;
+    float minimumDistance;  // 24
+    float maximumDistance;
+    float field32;
+    float rolloff;  // 36
+    float fields40[6];
+    float field64;
+    float reverb;  // 68
+    float fields72[8];
+};
+
+// The values that SetModulatorValue changes. The parameters of a category use the first four.
+enum AAA_PARM_NAME { PARM_VOLUME = 0, PARM_PAN = 1, PARM_2 = 2, PARM_PITCH = 3 };
+
+// Results of the driver functions.
+enum AudioResult {
+    AUDIO_OK = 0,
+    AUDIO_FAILED = -1,
+    AUDIO_NO_ROOM = -6,
+    AUDIO_READING_STOPPED = -100,
+    AUDIO_BAD_ID = -101,
+    AUDIO_NO_CHANNEL = -200,
+    AUDIO_NOT_IN_QUEUE = -207,
+    AUDIO_BAD_PARM = -304,
+    AUDIO_BAD_CATEGORY = -306,
+    AUDIO_ALREADY_LOADED = -307,
+    AUDIO_NOT_SUPPORTED = -600,
+    AUDIO_IS_STREAM = -603
+};
+
+// What the callback of the user reports.
+enum AudioEvent { EVENT_STARTED = 1, EVENT_STOPPED = 2, EVENT_ENDED = 4, EVENT_RESUMED = 8, EVENT_PAUSED = 16 };
+
+enum InstanceFlags {
+    INSTANCE_PRECACHED = 2,
+    INSTANCE_FLAG_8 = 8,
+    INSTANCE_DESTROY_AT_END = 16,
+    INSTANCE_3D_CHANGED = 64,
+    INSTANCE_PAUSED = 128,
+    INSTANCE_IN_STREAM_LIST = 256,
+    INSTANCE_FLAG_1024 = 1024
+};
+enum PlayState {
+    PLAY_STOPPED = 0,
+    PLAY_STATE_3 = 3,
+    PLAY_PLAYING = 4,
+    PLAY_STATE_5 = 5,
+    PLAY_PAUSED = 6,
+    PLAY_FADING = 7,
+    PLAY_STATE_8 = 8
+};
+
+// One playing (or ready to play) sound.
+class AudioInstance : public CGameClassAllocator {
+public:
+    int field4;
+    int field8;
+    ItemObject* object;  // 12
+    unsigned int flags;  // 16
+    union {
+        VoiceInterface* voices;   // 20, for a sample
+        StreamInterface* stream;  // for a stream
+    };
+    float field24;
+    float startVolume;  // 28
+    float volume;       // 32
+    float field36;
+    float pan;  // 40
+    float field44;
+    float pitch;  // 48
+    float field52;
+    float field56;
+    int loops;  // 60
+    int loopsLeft;
+    int field68;
+    AudioInstance* list;  // 72
+    int playState;        // 76
+    AudioInstance* parent;
+    float fade84;
+    float fade88;
+    int fields92[4];
+    int copies;  // 108
+    Instance3DParms* parms3D;
+
+    AudioInstance(int id, void* parent);
+    void Destroy(bool deleteThis);
+    void StopPlayback(float fadeTime, bool now);
+    void SetModulatorValue(AAA_PARM_NAME parm, float value, bool now);
+    int GetModulatorValue(AAA_PARM_NAME parm, float* value);
+    void Restore3DDefaultModulatorValue(int parm);
+    void RestoreDefaultModulatorValue(int parm);
+    void PurgePlaybackStatus();
+    AudioInstance* BaseParentInstance();
+    AudioInstance* GetProxyInstance();
+    int UpdateInstancePlayStatus();
+    void PlayQueuedInstance();
+    void PostLoadOperations(bool);
+    void ResumePlayback();
+    void PausePlayback();
+    void StartPlayback(bool);
+    int IsNOTPrecacheCandidate();
+    int State() const { return playState; }
+    void SetState(int newState) { playState = newState; }
+    bool IsPlaying() const {
+        return State() == PLAY_STATE_5 || State() == PLAY_PLAYING || State() == PLAY_PAUSED || State() == PLAY_FADING ||
+               State() == PLAY_STATE_8;
+    }
+    int NumberOfCopies() const { return copies > 0 ? copies : 1; }
+};
+
+// The item objects that are loaded, with the instance that owns each one, sorted by id.
+struct ItemInstancePair {
+    int id;
+    AudioInstance* instance;
+    ItemObject* object;
+    ItemInstancePair() : id(-1), instance(0), object(0) {}
+    ~ItemInstancePair() {}
+    void Set(int newID, AudioInstance* newInstance, ItemObject* newObject) {
+        id = newID;
+        instance = newInstance;
+        object = newObject;
+    }
+    AudioInstance* Instance() const { return instance; }
+};
+class ItemInstancePairManager {
+public:
+    AudioVector<ItemInstancePair> pairs;
+    int fixedSize;  // 16
+    ItemInstancePairManager() : fixedSize(0) {}
+    void Reserve(int count, int fixed) {
+        pairs.reserve(count);
+        fixedSize = fixed;
+    }
+    ~ItemInstancePairManager();
+    void InsertItem(ItemInstancePair*);
+    void RemoveInstance(AudioInstance*);
+    bool ValidateObject(ItemObject*);
+    ItemObject* FindItemObjectPtrByID(int id);
+    AudioInstance* FindInstancePtrByID(int id);
+    void RemoveBaseItem(int id, bool remove);
+    int FindItemOccurrenceIndex(int id);
+    bool PreInsertTest();
+};
+
+// The samples in sound memory, with their number of users, sorted by id.
+struct Sample {
+    int id;
+    int locks;
+    void* data;
+    Sample(int newId, void* newData) : id(newId), locks(1), data(newData) {}
+};
+class SampleManager {
+public:
+    AudioVector<Sample> samples;
+    int fixedSize;  // 16
+    SampleManager() : fixedSize(0) {}
+    void Reserve(int count, int fixed) {
+        samples.reserve(count);
+        fixedSize = fixed;
+    }
+    void InsertSample(int id, void* data);
+    bool UnlockSample(int id);
+    bool LockSample(int id);
+    void* FindSamplePointer(int id);
+    int FindSampleIndex(int id);
+    bool PreInsertTest();
+};
+
+// The position of the listener and the reverb of the place (108 bytes).
+struct AAA_THREE_D_LISTENER {
+    vector3 position;
+    vector3 velocity;
+    vector3 front;  // 24
+    vector3 top;
+    float field48;
+    float field52;
+    float field56;
+    float reverb[12];  // 60
+};
+
+// Changes of the default table sizes. size tells which of them are present.
+struct VECTORBehavior {
+    unsigned int size;
+    int requests;
+    int requestsFixed;
+    int items;
+    int itemsFixed;
+    int samples;
+    int samplesFixed;
+    int instances;
+    int instancesFixed;
+};
+
+// Volume, pan and pitch of all sounds of a category.
+struct Category {
+    float volume;
+    float pan;
+    float pitch;
+    float fields12[3];
+};
+
+enum RequestType { REQUEST_INSTANCE = 0, REQUEST_OBJECT = 1, REQUEST_OBJECT_REFERENCE = 2 };
+struct DiskRequest {
+    int type;
+    union {
+        AudioInstance* instance;
+        ItemObject* object;
+    };
+    DiskRequest() : type(REQUEST_INSTANCE), object(0) {}
+    ~DiskRequest() {}
+    DiskRequest(ItemObject* newObject, bool reference) {
+        int newType = reference ? REQUEST_OBJECT_REFERENCE : REQUEST_OBJECT;
+        type = newType;
+        object = newObject;
+    }
+    DiskRequest(AudioInstance* newInstance) : type(REQUEST_INSTANCE), instance(newInstance) {}
+};
+
+// First bytes of each object, kept in memory for all objects.
+// They are packed: only 6 bytes for each object.
+struct ItemCacheEntry {
+    int flags;
+    unsigned short type;
+};
+enum { ITEM_CACHE_ENTRY_SIZE = 6 };
+
+// The answer to a file read, with its data.
+struct AAAIOP_ReadReply {
+    int done;
+    int size;
+    char data[65600];
+};
+
+enum ReadMode { READ_BLOCKING = 0, READ_ASYNC = 1, READ_MODE_3 = 3 };
+enum DiskState { DISK_IDLE = 0, DISK_READING = 1, DISK_STATE_2 = 2, DISK_DONE = 3 };
+
+typedef void (*AudioCallback)(AudioInstance* instance, int id, int event);
+
+class AudioDriver : public CGameClassAllocator {
+public:
+    SampleManager samples;                  // 4
+    char* cache;                            // 24, the packed ItemCacheEntry data
+    int readMode;                           // 28
+    int diskState;                          // 32
+    int error;                              // 36
+    int aborting;                           // 40
+    float updateRate;                       // 44
+    float updateTime;                       // 48
+    float version;                          // 52
+    int numberOfCategories;                 // 56
+    int requestedSize;                      // 60
+    int numberOfItems;                      // 64
+    int fileID;                             // 68
+    AudioVector<DiskRequest> requests;      // 72
+    AudioVector<Category> categories;       // 88
+    ItemInstancePairManager items;          // 104
+    AudioPointerVector<InstanceList*> channels;    // 124
+    AudioPointerVector<AudioInstance*> instances;  // 140
+    AudioVector<int> table156;              // 156
+    AAA_THREE_D_LISTENER listener;          // 172
+    unsigned int soundMemoryLimit;          // 280
+    unsigned int soundMemoryUsed;           // 284
+    int callbackEvents;                     // 288
+    AudioCallback callback;                 // 292
+    char* fileName;                         // 296
+    char path[256];                         // 300
+    int field556;
+    int voicesUsed;           // 560
+    int speakers;             // 564
+    int field568;
+    VECTORBehavior behavior;  // 572
+    AAAIOP_ReadReply reply;   // 608
+
+    static AudioDriver* DriverPointer;
+    static int m_AudioDriverDebugLevel;
+    static AudioTime m_FrameTime;
+
+    static AudioDriver* Initialize(char* name, int mode, float rate, unsigned int memory, VECTORBehavior* newBehavior);
+    AudioDriver(const char* name, int mode, float rate, unsigned int memory, VECTORBehavior* newBehavior);
+    ~AudioDriver();
+    int Abort(float fadeTime);
+    int CategorySetModulatorValue(int category, AAA_PARM_NAME parm, float value);
+    int QueueClearPastInstance(int channel, AudioInstance* instance);
+    int LoadAudioObject(unsigned int id, AudioInstance** result, AudioInstance* parent);
+    int ManageSound();
+    int DiskInterface();
+    int FindOpenChannel(AudioInstance* instance);
+    int RemoveInstanceFromPlaybackQueue(AudioInstance* instance);
+    void AudioInstance_CancelPendingDiskTransactions(AudioInstance* instance);
+    int Set3dListenerValue(unsigned int mask, AAA_THREE_D_LISTENER* values);
+    void AudioInstance_RequestPriorityService(const DiskRequest& request);
+    void ResumeAll();
+    void PauseAll();
+    void AbortAtOnce();
+    int CategoryGetModulatorValue(int category, AAA_PARM_NAME parm, float* value);
+    void PurgeAudioDriver(bool keepPrecached);
+    void KickStartQueue(int channel);
+    void AddInstanceToGlobalList(void* instance);
+    int GIL_PreInsert();
+    void RemoveInstanceFromGlobalList(void* instance);
+    void AddInstanceToChannelQueue(AudioInstance* instance, int channel);
+    bool IsChannelOpen(int channel);
+    int Get3dListenerValue(AAA_THREE_D_LISTENER* values);
+    void CallBack_Started(AudioInstance* instance);
+    void CallBack_Stopped(AudioInstance* instance);
+    void CallBack_Ended(AudioInstance* instance);
+    void CallBack_Resumed(AudioInstance* instance);
+    void CallBack_Paused(AudioInstance* instance);
+    void SetFileName(const char* name);
+    void DebugValidateObject(void* object);
+    int ReserveStreamBuffers(int count);
+    int SpeakerConfig(int configuration, bool headphones);
+    void SetSpeakers(int configuration);
+    int IsNOTPrecacheCandidate(int id);
+    unsigned short GetTypeFromCache(int id);
+    int GetFlagsFromCache(int id);
+    int CheckStream(int id);
+
+    void AddRequest(const DiskRequest& request) { requests.push_back(request); }
+    bool RoomForSoundMemory(unsigned int size) const {
+        if (soundMemoryLimit) return size < soundMemoryLimit - soundMemoryUsed;
+        return true;
+    }
+    void ReadCache(ItemCacheEntry* entry, int id) const {
+        x_memcpy_pointer(entry, cache + id * ITEM_CACHE_ENTRY_SIZE, ITEM_CACHE_ENTRY_SIZE);
+    }
+};
+
+
+#endif
