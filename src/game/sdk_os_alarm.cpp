@@ -35,7 +35,12 @@ extern volatile unsigned discInterface[16] : 0xCC006000;
 void fn_80030B14() {
     PPCMthid2(Clear__17CRealTimeProfilerFv() | 0xa0000000u);
     fn_80031914();
-    // The target also synchronizes and clears GQR0.
+    __sync();
+    // ASM EXCEPTION (docs/asm-exceptions.md): clears GQR0
+    asm {
+        li r3, 0
+        mtspr GQR0, r3
+    }
 }
 }
 
@@ -234,8 +239,28 @@ void fn_80030F8C(unsigned char, SchedulerContext* interrupted) {
 
 extern "C" {
 // 0x800311BC (80 bytes): fn_800311BC
-void fn_800311BC(unsigned char exception, SchedulerContext* context) {
-    // The exception entry still needs to save GPRs and GQRs before dispatch.
-    fn_80030F8C(exception, context);
+// ASM EXCEPTION (docs/asm-exceptions.md): exception entry, saves all registers and GQRs
+asm void fn_800311BC(unsigned char exception, SchedulerContext* context) {
+    nofralloc
+    stw r0, 0x0(r4)
+    stw r1, 0x4(r4)
+    stw r2, 0x8(r4)
+    stmw r6, 0x18(r4)
+    mfspr r0, GQR1
+    stw r0, 0x1a8(r4)
+    mfspr r0, GQR2
+    stw r0, 0x1ac(r4)
+    mfspr r0, GQR3
+    stw r0, 0x1b0(r4)
+    mfspr r0, GQR4
+    stw r0, 0x1b4(r4)
+    mfspr r0, GQR5
+    stw r0, 0x1b8(r4)
+    mfspr r0, GQR6
+    stw r0, 0x1bc(r4)
+    mfspr r0, GQR7
+    stw r0, 0x1c0(r4)
+    stwu r1, -0x8(r1)
+    b fn_80030F8C
 }
 }

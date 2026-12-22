@@ -359,6 +359,7 @@ game/sdk_gx_pixel.cpp:
 
 game/sdk_gx_transform.cpp:
 	.text       start:0x8002EE64 end:0x8002F458
+	.sdata2     start:0x80320A00 end:0x80320A10
 
 game/sdk_gx_perf.cpp:
 	.text       start:0x8002F458 end:0x8002FE4C
@@ -366,6 +367,7 @@ game/sdk_gx_perf.cpp:
 
 game/sdk_mtx.cpp:
 	.text       start:0x8002FE4C end:0x8003016C
+	.sdata      start:0x8031FF78 end:0x8031FF80
 
 game/sdk_mtx44.cpp:
 	.text       start:0x8003016C end:0x80030204

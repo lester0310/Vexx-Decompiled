@@ -8,8 +8,9 @@ Method:
 Identifies asm("...") statements in C++ code (register pins `register ... asm("rN")` and symbol
 aliases `extern ... __asm__("sym")` never emit code and are ignored).
 Compiles the unit with -S to assembly and checks if any asm markers emit actual machine instructions.
-CodeWarrior units (Dolphin SDK code) have no -S marker route, so every asm function, asm block
-or asm statement in their source is counted instead; there are no pins or aliases to exempt.
+CodeWarrior units (Dolphin SDK code) have no -S marker route, so the instructions written in every
+asm function and asm block of their source are counted instead, per function. Asm in any other form
+cannot be counted and always fails.
 Functions listed in ASM_EXCEPTIONS (docs/asm-exceptions.md) may contain exactly the number of asm
 instructions recorded there; a different count, or asm in any other function, still fails.
 Exit status 1 when any listed unit emits an instruction from asm that is not a recorded exception.
@@ -40,6 +41,99 @@ ASM_BODIED = {
 ASM_EXCEPTIONS = {
     "src/game/x_math.cpp": {"x_asin__Ff": 11, "x_sqrt__Ff": 11, "x_1oversqrt__Ff": 6},
     "src/game/x_memory_heap.cpp": {"x_MemoryInit": 1},
+    # Dolphin SDK, approved as a group on 2026-12-22
+    "src/game/sdk_db.cpp": {
+        "fn_8002099C": 4,
+    },
+    "src/game/sdk_gx_transform.cpp": {
+        "fn_8002EFB0": 13,
+        "fn_8002EFE4": 13,
+        "fn_8002F018": 9,
+    },
+    "src/game/sdk_mtx.cpp": {
+        "fn_8002FE50": 8,
+        "fn_8002FE7C": 13,
+        "fn_8002FEB0": 51,
+        "fn_8002FF7C": 50,
+        "fn_80030044": 10,
+        "fn_80030078": 8,
+    },
+    "src/game/sdk_os.cpp": {
+        "fn_800309C8": 9,
+        "fn_800309EC": 1,
+        "fn_80030A20": 39,
+        "fn_80030ABC": 22,
+    },
+    "src/game/sdk_os_alarm.cpp": {
+        "fn_80030B14": 2,
+        "fn_800311BC": 20,
+    },
+    "src/game/sdk_os_cache.cpp": {
+        "fn_800317D0": 5,
+        "fn_800317E4": 12,
+        "fn_80031814": 13,
+        "fn_80031848": 13,
+        "fn_8003187C": 12,
+        "fn_800318AC": 12,
+        "fn_800318DC": 14,
+        "fn_80031914": 4,
+        "fn_80031924": 5,
+        "fn_80031938": 51,
+        "fn_80031A3C": 10,
+        "fn_80031A64": 9,
+        "fn_80031B34": 6,
+    },
+    "src/game/sdk_os_context.cpp": {
+        "fn_80031E38": 73,
+        "fn_80031F5C": 74,
+        "fn_80032084": 2,
+        "fn_8003208C": 2,
+        "fn_80032094": 23,
+        "fn_800320FC": 32,
+        "fn_8003217C": 54,
+        "fn_80032254": 2,
+        "fn_80032528": 33,
+    },
+    "src/game/sdk_os_interrupt.cpp": {
+        "fn_80032A14": 5,
+        "fn_80032A28": 5,
+        "fn_80032A3C": 9,
+        "fn_80033230": 20,
+    },
+    "src/game/sdk_os_memory.cpp": {
+        "fn_80033340": 32,
+        "fn_800333C0": 32,
+        "fn_80033440": 6,
+    },
+    "src/game/sdk_os_reboot.cpp": {
+        "fn_80035694": 4,
+    },
+    "src/game/sdk_os_reset.cpp": {
+        "thunk_FUN_80033600": 28,
+    },
+    "src/game/sdk_os_sync.cpp": {
+        "fn_8003468C": 8,
+    },
+    "src/game/sdk_os_time.cpp": {
+        "x_GetTimerTicks__Fv": 6,
+        "fn_80035524": 2,
+    },
+    "src/game/sdk_ppc.cpp": {
+        "fn_8001A260": 2,
+        "fn_8001A268": 2,
+        "fn_8001A270": 2,
+        "fn_8001A278": 2,
+        "fn_8001A280": 2,
+        "fn_8001A288": 2,
+        "fn_8001A290": 2,
+        "fn_8001A298": 2,
+        "fn_8001A2A0": 5,
+        "Clear__17CRealTimeProfilerFv": 2,
+        "PPCMthid2": 2,
+        "fn_8001A2C4": 3,
+        "PPCMtwpar": 2,
+        "fn_8001A300": 2,
+    },
 }
 # Directives that place raw words in the code, so they count as instructions.
 DATA_IN_CODE = re.compile(r"\.(?:long|word|4byte|int)\b")
@@ -96,11 +190,56 @@ def compile_cmd(src_path: str) -> str:
     return cmd
 
 
+CW_FUNCTION = re.compile(r"([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{")
+CW_NOT_FUNCTION = {"if", "while", "for", "switch", "catch"}
+CW_DIRECTIVE = re.compile(r"(?:nofralloc|fralloc|entry)\b")
+
+
 def count_cw_asm(src: str) -> list:
-    """Lines of a CodeWarrior source that use asm, ignoring comments and strings."""
+    """(line, instruction, function) for all asm in a CodeWarrior source, ignoring comments and strings.
+
+    An `asm` that is not a function or a block gives an entry without a function, which no
+    exception can cover.
+    """
     src = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), src, flags=re.S)
     src = LITERAL.sub('""', re.sub(r"//[^\n]*", "", src))
-    return [src.count("\n", 0, m.start()) + 1 for m in CW_ASM.finditer(src)]
+    hits = []
+    for m in CW_ASM.finditer(src):
+        line = src.count("\n", 0, m.start()) + 1
+        block = re.match(r"(?:\s*volatile)?\s*\{", src[m.end():])
+        if block:
+            start = m.end() + block.end()
+            names = [f.group(1) for f in CW_FUNCTION.finditer(src, 0, m.start()) if f.group(1) not in CW_NOT_FUNCTION]
+            function = names[-1] if names else None
+        else:
+            head = re.match(r"[^;{}()]*?([A-Za-z_]\w*)\s*\([^;{}]*\)\s*([;{])", src[m.end():])
+            if not head:
+                hits.append((line, "asm", None))
+                continue
+            if head.group(2) == ";":
+                continue  # A declaration emits nothing
+            function = head.group(1)
+            start = m.end() + head.end()
+        end = src.find("}", start)
+        body = src[start:end if end >= 0 else len(src)]
+        offset = start
+        for row in body.split("\n"):
+            for part in row.split(";"):
+                part = re.sub(r"^\s*(?:[A-Za-z_]\w*:\s*)*", "", part).strip()
+                if part and not CW_DIRECTIVE.match(part):
+                    hits.append((src.count("\n", 0, offset) + 1, part, function))
+            offset += len(row) + 1
+    return hits
+
+
+def report(src_rel, hits):
+    """Print the asm that no recorded exception covers and return its instruction count."""
+    hits, excepted = split_exceptions(src_rel, hits)
+    note = f" ({excepted} more allowed by docs/asm-exceptions.md)" if excepted else ""
+    print(f"{src_rel} {len(hits)} asm instructions{note}")
+    for line_num, h, function in hits:
+        print(f"    line {line_num:5d}: {h}  [{function}]")
+    return len(hits)
 
 
 def check(src_rel: str) -> int:
@@ -111,9 +250,7 @@ def check(src_rel: str) -> int:
         return 1
 
     if "mwcceppc.exe" in cmd:
-        lines = count_cw_asm(src_file.read_text(errors="replace"))
-        print(f"{src_rel} {len(lines)}" + "".join(f"\n    line {n}: asm" for n in lines))
-        return len(lines)
+        return report(src_rel, count_cw_asm(src_file.read_text(errors="replace")))
 
     tmp_src = src_file.with_name(".asmcheck_" + src_file.name)
     tmp_src.write_text(mark_source(src_file.read_text(errors="replace")))
@@ -153,12 +290,7 @@ def check(src_rel: str) -> int:
         print(f"{src_rel} {len(hits)} asm-bodied")
         return len(hits)
 
-    hits, excepted = split_exceptions(src_rel, hits)
-    note = f" ({excepted} more allowed by docs/asm-exceptions.md)" if excepted else ""
-    print(f"{src_rel} {len(hits)} asm instructions{note}")
-    for line_num, h, function in hits:
-        print(f"    line {line_num:5d}: {h}  [{function}]")
-    return len(hits)
+    return report(src_rel, hits)
 
 
 def all_units():

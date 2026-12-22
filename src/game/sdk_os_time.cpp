@@ -9,9 +9,23 @@ extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
-// Hand-written assembly in retail: read the time base register.
-s64 x_GetTimerTicks__Fv() { return 0; }
-u32 fn_80035524() { return 0; }
+// ASM EXCEPTION (docs/asm-exceptions.md): reads the time base
+asm s64 x_GetTimerTicks__Fv() {
+    nofralloc
+    mftb r3, 269
+    mftb r4, 268
+    mftb r5, 269
+    cmpw r3, r5
+    bne x_GetTimerTicks__Fv
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): reads the time base
+asm u32 fn_80035524() {
+    nofralloc
+    mftb r3, 268
+    blr
+}
 
 // 0x8003552C: time since the epoch
 s64 fn_8003552C() {

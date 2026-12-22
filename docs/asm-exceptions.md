@@ -2,7 +2,7 @@
 
 `AGENTS.md` forbids inline assembly in game source. This page lists the functions
 that are exempt, why, and how to add another one. The project owner approved the
-first four on 2026-12-21.
+first four on 2026-12-21, and hand-written Dolphin SDK functions as a group on 2026-12-22.
 
 An exception covers **one function**, not a file or a unit. The list that the
 tools enforce is `ASM_EXCEPTIONS` in [`tools/asmcheck.py`](../tools/asmcheck.py): each function has
@@ -20,6 +20,91 @@ any other function, still fails the gate.
 
 Everything else in these functions is C++. The square roots live in two inline
 helpers, `PairedSqrtEstimate` and `PairedInvSqrt`.
+
+## Dolphin SDK functions
+
+The SDK's register, cache, exception and matrix code was written in assembly. The
+project owner approved these functions as a group on 2026-12-22, so a new one needs
+no separate approval if **all** of these are true:
+
+- The unit is Dolphin SDK code, built with CodeWarrior.
+- The retail function contains instructions that the compiler never emits from C++
+  (privileged, cache-control, synchronization or paired-single instructions), or uses
+  registers in a way it never does (reads `r1`, jumps to another function without a
+  frame). A near match is not evidence.
+- A function that is mostly C++ stays C++, with an `asm` block for only the
+  instructions that need it. A lone `sync` is the `__sync()` intrinsic, not asm.
+- The body is written from the retail disassembly, not copied from `tools/ref/`.
+- The function has a row here and its exact count in `ASM_EXCEPTIONS`.
+
+Game code still needs approval function by function.
+
+| File | Function | Asm instructions | Evidence in the retail code |
+|---|---|---:|---|
+| `sdk_db` | `fn_8002099C` | 4 of 4 | `mfmsr`, `mtmsr` |
+| `sdk_gx_transform` | `fn_8002EFB0` | 13 of 13 | `psq_l`, `psq_st` |
+| `sdk_gx_transform` | `fn_8002EFE4` | 13 of 13 | `psq_l`, `psq_st` |
+| `sdk_gx_transform` | `fn_8002F018` | 9 of 9 | `psq_l`, `psq_st` |
+| `sdk_mtx` | `fn_8002FE50` | 8 of 11 | `psq_st`, `ps_merge01`, `ps_merge10` |
+| `sdk_mtx` | `fn_8002FE7C` | 13 of 13 | `psq_l`, `psq_st` |
+| `sdk_mtx` | `fn_8002FEB0` | 51 of 51 | `psq_l`, `ps_muls0`, `ps_madds1`, `ps_madds0`, `psq_st` |
+| `sdk_mtx` | `fn_8002FF7C` | 50 of 50 | `psq_l`, `ps_merge10`, `ps_mul`, `ps_msub`, `ps_sub`, `ps_madd` ... |
+| `sdk_mtx` | `fn_80030044` | 10 of 13 | `psq_st` |
+| `sdk_mtx` | `fn_80030078` | 8 of 10 | `psq_st` |
+| `sdk_os` | `fn_800309C8` | 9 of 9 | `mtmsr` |
+| `sdk_os` | `fn_800309EC` | 1 of 1 | `bla 0x60`: an absolute call to low memory |
+| `sdk_os` | `fn_80030A20` | 39 of 39 | `mtsprg`, `mfsprg`, `mfcr`, `mfxer`, `mfsrr0`, `mfsrr1` ... |
+| `sdk_os` | `fn_80030ABC` | 22 of 22 | `mfspr`, `mfdsisr`, `mfdar` |
+| `sdk_os_alarm` | `fn_80030B14` | 2 of 14 | `sync`, `mtspr` |
+| `sdk_os_alarm` | `fn_800311BC` | 20 of 20 | `mfspr` |
+| `sdk_os_cache` | `fn_800317D0` | 5 of 5 | `sync`, `mfspr`, `mtspr` |
+| `sdk_os_cache` | `fn_800317E4` | 12 of 12 | `dcbi` |
+| `sdk_os_cache` | `fn_80031814` | 13 of 13 | `dcbf`, `sc` |
+| `sdk_os_cache` | `fn_80031848` | 13 of 13 | `dcbst`, `sc` |
+| `sdk_os_cache` | `fn_8003187C` | 12 of 12 | `dcbf` |
+| `sdk_os_cache` | `fn_800318AC` | 12 of 12 | `dcbz` |
+| `sdk_os_cache` | `fn_800318DC` | 14 of 14 | `icbi`, `sync`, `isync` |
+| `sdk_os_cache` | `fn_80031914` | 4 of 4 | `mfspr`, `mtspr` |
+| `sdk_os_cache` | `fn_80031924` | 5 of 5 | `isync`, `mfspr`, `mtspr` |
+| `sdk_os_cache` | `fn_80031938` | 51 of 51 | `mfmsr`, `mtmsr`, `dcbt`, `dcbst`, `mfspr`, `mtspr` ... |
+| `sdk_os_cache` | `fn_80031A3C` | 10 of 10 | `dcbi`, `mfspr`, `mtspr` |
+| `sdk_os_cache` | `fn_80031A64` | 9 of 9 | `mtspr` |
+| `sdk_os_cache` | `fn_80031B34` | 6 of 6 | `mfspr` |
+| `sdk_os_context` | `fn_80031E38` | 73 of 73 | `mtfsf`, `mfspr`, `psq_l` |
+| `sdk_os_context` | `fn_80031F5C` | 74 of 74 | `mffs`, `mfspr`, `psq_st` |
+| `sdk_os_context` | `fn_80032084` | 2 of 2 | `addi` and a jump without a frame: CodeWarrior always calls |
+| `sdk_os_context` | `fn_8003208C` | 2 of 2 | `addi` and a jump without a frame: CodeWarrior always calls |
+| `sdk_os_context` | `fn_80032094` | 23 of 23 | `mfmsr`, `mtmsr`, `isync` |
+| `sdk_os_context` | `fn_800320FC` | 32 of 32 | `mfspr`, `mfcr`, `mfmsr`, `mfxer` |
+| `sdk_os_context` | `fn_8003217C` | 54 of 54 | `mtspr`, `mtxer`, `mfmsr`, `mtmsr`, `mtsrr0`, `mtsrr1` ... |
+| `sdk_os_context` | `fn_80032254` | 2 of 2 | reads the stack pointer |
+| `sdk_os_context` | `fn_80032528` | 33 of 33 | `mfmsr`, `mtmsr`, `isync`, `mtsrr1`, `mtsrr0`, `mtxer` ... |
+| `sdk_os_interrupt` | `fn_80032A14` | 5 of 5 | `mfmsr`, `mtmsr` |
+| `sdk_os_interrupt` | `fn_80032A28` | 5 of 5 | `mfmsr`, `mtmsr` |
+| `sdk_os_interrupt` | `fn_80032A3C` | 9 of 9 | `mfmsr`, `mtmsr` |
+| `sdk_os_interrupt` | `fn_80033230` | 20 of 20 | `mfspr` |
+| `sdk_os_memory` | `fn_80033340` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
+| `sdk_os_memory` | `fn_800333C0` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
+| `sdk_os_memory` | `fn_80033440` | 6 of 6 | `mtsrr0`, `mfmsr`, `mtsrr1`, `rfi` |
+| `sdk_os_reboot` | `fn_80035694` | 4 of 16 | `sync`, `isync` |
+| `sdk_os_reset` | `thunk_FUN_80033600` | 28 of 28 | `mfspr`, `mtspr`, `isync`, `sync`, `mftb` |
+| `sdk_os_sync` | `fn_8003468C` | 8 of 8 | `mfspr`, `mtspr`, `isync`, `sync`, `rfi` |
+| `sdk_os_time` | `x_GetTimerTicks__Fv` | 6 of 6 | `mftb` |
+| `sdk_os_time` | `fn_80035524` | 2 of 2 | `mftb` |
+| `sdk_ppc` | `fn_8001A260` | 2 of 2 | `mfmsr` |
+| `sdk_ppc` | `fn_8001A268` | 2 of 2 | `mtmsr` |
+| `sdk_ppc` | `fn_8001A270` | 2 of 2 | `mfspr` |
+| `sdk_ppc` | `fn_8001A278` | 2 of 2 | `mtspr` |
+| `sdk_ppc` | `fn_8001A280` | 2 of 2 | `mfspr` |
+| `sdk_ppc` | `fn_8001A288` | 2 of 2 | `mtspr` |
+| `sdk_ppc` | `fn_8001A290` | 2 of 2 | `mtdec` |
+| `sdk_ppc` | `fn_8001A298` | 2 of 2 | `sc` |
+| `sdk_ppc` | `fn_8001A2A0` | 5 of 5 | `sync` |
+| `sdk_ppc` | `Clear__17CRealTimeProfilerFv` | 2 of 2 | `mfspr` |
+| `sdk_ppc` | `PPCMthid2` | 2 of 2 | `mtspr` |
+| `sdk_ppc` | `fn_8001A2C4` | 3 of 3 | `sync`, `mfspr` |
+| `sdk_ppc` | `PPCMtwpar` | 2 of 2 | `mtspr` |
+| `sdk_ppc` | `fn_8001A300` | 2 of 2 | `mtfsb1` |
 
 ## Evidence
 
@@ -52,7 +137,8 @@ Assembly is the last resort, not a way to finish a near match. Before you ask:
    never emits from C++, fixed registers repeated across functions, or a raw data
    word in the code. "I could not find the C++" is not evidence.
 2. Try the compiler's own builtins and record the result.
-3. **Get the project owner's approval** for that function by name.
+3. **Get the project owner's approval** for that function by name (Dolphin SDK
+   functions: see the group approval above).
 
 Then:
 

@@ -1,21 +1,12 @@
 [
   {
-    "unit": "sdk_db",
-    "matched": 208,
-    "total": 224,
-    "class": "multi-function-recovery",
-    "matched_functions": 4,
-    "total_functions": 5,
-    "notes": "NonMatching. fn_8002099C is hand-written asm in retail."
-  },
-  {
     "unit": "sdk_os_alarm",
     "matched": 496,
     "total": 1784,
     "class": "multi-function-recovery",
-    "matched_functions": 5,
+    "matched_functions": 7,
     "total_functions": 9,
-    "notes": "NonMatching. fn_800311BC is asm in the SDK."
+    "notes": "NonMatching. `fn_80030B14` and `fn_800311BC` match. Open: `fn_80030BB8` 145/148 and `fn_80030F8C` (one instruction too many)."
   },
   {
     "unit": "sdk_os_audio",
@@ -27,103 +18,40 @@
     "notes": "NonMatching. fn_8003153C is 110/111 (one dead clrlwi)."
   },
   {
-    "unit": "sdk_os_cache",
-    "matched": 56,
-    "total": 1640,
-    "class": "multi-function-recovery",
-    "matched_functions": 1,
-    "total_functions": 18,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Nearly all functions are cache and register instructions, which need asm."
-  },
-  {
-    "unit": "sdk_os_context",
-    "matched": 84,
-    "total": 1980,
-    "class": "multi-function-recovery",
-    "matched_functions": 2,
-    "total_functions": 13,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Register saves and restores need asm; `fn_80032280` (context dump) is plain C."
-  },
-  {
-    "unit": "sdk_os_interrupt",
-    "matched": 164,
-    "total": 2156,
-    "class": "multi-function-recovery",
-    "matched_functions": 3,
-    "total_functions": 11,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The three interrupt switches and `fn_80033230` need asm; `fn_80032B04`, `fn_80032DDC`, `fn_80032E64` and `fn_80032EEC` look like plain C."
-  },
-  {
     "unit": "sdk_os_memory",
     "matched": 0,
     "total": 736,
     "class": "multi-function-recovery",
-    "matched_functions": 0,
+    "matched_functions": 5,
     "total_functions": 6,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_80033340` and `fn_800333C0` need asm."
+    "notes": "NonMatching. The BAT functions match. Open: `fn_80033458` 63/72, frame only."
   },
   {
     "unit": "sdk_os_reset",
     "matched": 180,
     "total": 996,
     "class": "multi-function-recovery",
-    "matched_functions": 2,
+    "matched_functions": 4,
     "total_functions": 5,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `thunk_FUN_80033600` needs asm."
-  },
-  {
-    "unit": "sdk_os_sync",
-    "matched": 0,
-    "total": 132,
-    "class": "multi-function-recovery",
-    "matched_functions": 0,
-    "total_functions": 2,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_8003468C` needs asm."
+    "notes": "NonMatching. `thunk_FUN_80033600` matches. Open: `fn_800336B4` 153/158, frame only."
   },
   {
     "unit": "sdk_mtx",
     "matched": 1,
     "total": 200,
     "class": "multi-function-recovery",
-    "matched_functions": 1,
+    "matched_functions": 7,
     "total_functions": 8,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Six matrix functions are paired-single asm."
+    "notes": "NonMatching. The six paired-single functions match. Open: `fn_800300A0` 45/51. It is exact when compiled with CodeWarrior GC/1.2.5 (also 1.0 and 1.1) instead of 1.2.5n: those schedule `mtlr r0` between the register loads, as retail does. A different compiler version needs a decision by the project owner."
   },
   {
     "unit": "sdk_os",
     "matched": 271,
     "total": 580,
     "class": "multi-function-recovery",
-    "matched_functions": 6,
+    "matched_functions": 13,
     "total_functions": 14,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The exception vectors need asm."
-  },
-  {
-    "unit": "sdk_ppc",
-    "matched": 11,
-    "total": 43,
-    "class": "multi-function-recovery",
-    "matched_functions": 2,
-    "total_functions": 16,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The register accessors need asm."
-  },
-  {
-    "unit": "sdk_os_time",
-    "matched": 0,
-    "total": 132,
-    "class": "multi-function-recovery",
-    "matched_functions": 0,
-    "total_functions": 3,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The time-base reads need asm."
-  },
-  {
-    "unit": "sdk_os_reboot",
-    "matched": 76,
-    "total": 784,
-    "class": "multi-function-recovery",
-    "matched_functions": 3,
-    "total_functions": 8,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_80035694` needs asm. The range probably holds more than one original file."
+    "notes": "NonMatching. The four vectors match. Open: `fn_80030390` 232/238, because `__ArenaLo`, `_stack_addr` and `__ArenaHi` are addresses that the linker makes."
   },
   {
     "unit": "platform_game_main_loop_suite",

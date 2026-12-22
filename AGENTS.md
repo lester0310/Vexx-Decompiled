@@ -77,13 +77,17 @@ apply the same bar here.
     assembly in the original are listed, with evidence, in
     [`docs/asm-exceptions.md`](docs/asm-exceptions.md). Read it before you add asm anywhere:
     each new exception needs the project owner's approval and an entry there.
+  - By decision on 2026-12-22, hand-written **Dolphin SDK** functions are approved as a group:
+    CodeWarrior units may use `asm` functions or blocks where the retail code proves assembly
+    (privileged, cache, synchronization or paired-single instructions). The conditions and the
+    list are in `docs/asm-exceptions.md`; each function still needs its row and exact count.
 - Compile with the stock SN ProDG 3.9.3 toolchain (`ngccc.exe` through
   `tools/wibo`, as `ninja` does; `-O2 -G0 -lang=c++`). Do not change the build flags to force a match.
   - Exception, by decision on 2026-12-21: **Dolphin SDK code** was built by CodeWarrior in
     retail, so those units use `toolchain_version=sdk_toolchain, cflags=cflags_sdk`
     (GC/1.2.5n) in `configure.py`. Use it only where the retail prologue proves it
-    (`stw r0,4(r1)` before `stwu r1`). The no-asm rule still applies, so SDK functions
-    that were asm in the original stay open.
+    (`stw r0,4(r1)` before `stwu r1`). SDK functions that were asm in
+    the original follow the assembly exception above.
   - Write SDK source from the retail disassembly. Do not copy it from `tools/ref/`: RE4's
     license excludes its SDK source and `dolsdk2001` has none
     (see [`docs/reference-projects.md`](docs/reference-projects.md)).

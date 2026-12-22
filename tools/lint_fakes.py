@@ -110,7 +110,7 @@ def lint_file(path):
         if legacy and name in ASM_RULES:
             continue
         # asmcheck.py limits these units to the approved functions and instruction counts.
-        if name == "inline-asm" and f"src/game/{path.name}" in ASM_EXCEPTIONS:
+        if name in ("inline-asm", "cw-asm-function") and f"src/game/{path.name}" in ASM_EXCEPTIONS:
             continue
         for m in rx.finditer(text):
             line = text.count("\n", 0, m.start()) + 1

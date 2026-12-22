@@ -11,6 +11,9 @@ void fn_8002F018(const f32* matrix, volatile GxPipe* pipe);
 void fn_8002F3D4(int attribute);
 void fn_8002FE4C(f32 nearest, f32 side);
 
+// 0.5, shared with a function that the linker removed
+extern const f32 lbl_803209F8;
+
 // 0x8002EE64
 void fn_8002EE64(const f32 matrix[4][4], int type) {
     gx->projectionType = type;
@@ -48,11 +51,55 @@ void fn_8002EF38(f32* values) {
     values[6] = gx->projection[5];
 }
 
-// 0x8002EFB0: assembly in retail (paired singles)
+// ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix to the pipe with paired singles
+asm void fn_8002EFB0(const f32* matrix, volatile GxPipe* pipe) {
+    nofralloc
+    psq_l f0, 0x0(r3), 0, 0
+    psq_l f1, 0x8(r3), 0, 0
+    psq_l f2, 0x10(r3), 0, 0
+    psq_l f3, 0x18(r3), 0, 0
+    psq_l f4, 0x20(r3), 0, 0
+    psq_l f5, 0x28(r3), 0, 0
+    psq_st f0, 0x0(r4), 0, 0
+    psq_st f1, 0x0(r4), 0, 0
+    psq_st f2, 0x0(r4), 0, 0
+    psq_st f3, 0x0(r4), 0, 0
+    psq_st f4, 0x0(r4), 0, 0
+    psq_st f5, 0x0(r4), 0, 0
+    blr
+}
 
-// 0x8002EFE4: assembly in retail (paired singles)
+// ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix to the pipe with paired singles
+asm void fn_8002EFE4(const f32* matrix, volatile GxPipe* pipe) {
+    nofralloc
+    psq_l f0, 0x0(r3), 0, 0
+    lfs f1, 0x8(r3)
+    psq_l f2, 0x10(r3), 0, 0
+    lfs f3, 0x18(r3)
+    psq_l f4, 0x20(r3), 0, 0
+    lfs f5, 0x28(r3)
+    psq_st f0, 0x0(r4), 0, 0
+    stfs f1, 0x0(r4)
+    psq_st f2, 0x0(r4), 0, 0
+    stfs f3, 0x0(r4)
+    psq_st f4, 0x0(r4), 0, 0
+    stfs f5, 0x0(r4)
+    blr
+}
 
-// 0x8002F018: assembly in retail (paired singles)
+// ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix to the pipe with paired singles
+asm void fn_8002F018(const f32* matrix, volatile GxPipe* pipe) {
+    nofralloc
+    psq_l f0, 0x0(r3), 0, 0
+    psq_l f1, 0x8(r3), 0, 0
+    psq_l f2, 0x10(r3), 0, 0
+    psq_l f3, 0x18(r3), 0, 0
+    psq_st f0, 0x0(r4), 0, 0
+    psq_st f1, 0x0(r4), 0, 0
+    psq_st f2, 0x0(r4), 0, 0
+    psq_st f3, 0x0(r4), 0, 0
+    blr
+}
 
 #pragma peephole off // CodeWarrior leaves it off after an assembly function
 // 0x8002F03C
@@ -107,11 +154,11 @@ void fn_8002F178(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 fart
     f32 lowest;
     f32 highest;
     if (field == 0)
-        top -= 0.5f;
-    sx = width / 2.0f;
-    sy = -height / 2.0f;
-    ox = 342.0f + (left + width / 2.0f);
-    oy = 342.0f + (top + height / 2.0f);
+        top -= lbl_803209F8;
+    sx = width * lbl_803209F8;
+    sy = -height * lbl_803209F8;
+    ox = 342.0f + (left + width * lbl_803209F8);
+    oy = 342.0f + (top + height * lbl_803209F8);
     lowest = 16777215.0f * nearest;
     highest = 16777215.0f * farthest;
     sz = highest - lowest;

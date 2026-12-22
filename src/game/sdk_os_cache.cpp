@@ -9,17 +9,210 @@ extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
-// Everything up to fn_80031A64, and fn_80031B34, is hand-written assembly in retail.
-void fn_800317D0() { fn_8001A278(fn_8001A270() | 0x4000); }
-void fn_800317E4(void*, u32) {}
-void fn_80031814(void* address, u32 size) { fn_8003187C(address, size); }
-void fn_80031848(void*, u32) {}
-void fn_8003187C(void*, u32) {}
-void fn_800318AC(void*, u32) {}
-void fn_800318DC(void*, u32) {}
-void fn_80031914() { fn_8001A278(fn_8001A270() | 0x800); }
-void fn_80031924() { fn_8001A278(fn_8001A270() | 0x8000); }
-void fn_80031938() {}
+// ASM EXCEPTION (docs/asm-exceptions.md): turns the data cache on
+asm void fn_800317D0() {
+    nofralloc
+    sync
+    mfspr r3, HID0
+    ori r3, r3, 0x4000
+    mtspr HID0, r3
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): invalidates data cache blocks
+asm void fn_800317E4(void* address, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi. r5, r3, 27
+    beq at_800317F8
+    addi r4, r4, 0x20
+at_800317F8:
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+at_80031804:
+    dcbi r0, r3
+    addi r3, r3, 0x20
+    bdnz at_80031804
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): flushes data cache blocks
+asm void fn_80031814(void* address, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi. r5, r3, 27
+    beq at_80031828
+    addi r4, r4, 0x20
+at_80031828:
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+at_80031834:
+    dcbf r0, r3
+    addi r3, r3, 0x20
+    bdnz at_80031834
+    sc
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): stores data cache blocks
+asm void fn_80031848(void* address, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi. r5, r3, 27
+    beq at_8003185C
+    addi r4, r4, 0x20
+at_8003185C:
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+at_80031868:
+    dcbst r0, r3
+    addi r3, r3, 0x20
+    bdnz at_80031868
+    sc
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): flushes data cache blocks without waiting
+asm void fn_8003187C(void* address, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi. r5, r3, 27
+    beq at_80031890
+    addi r4, r4, 0x20
+at_80031890:
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+at_8003189C:
+    dcbf r0, r3
+    addi r3, r3, 0x20
+    bdnz at_8003189C
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): clears data cache blocks
+asm void fn_800318AC(void* address, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi. r5, r3, 27
+    beq at_800318C0
+    addi r4, r4, 0x20
+at_800318C0:
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+at_800318CC:
+    dcbz r0, r3
+    addi r3, r3, 0x20
+    bdnz at_800318CC
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): invalidates instruction cache blocks
+asm void fn_800318DC(void* address, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi. r5, r3, 27
+    beq at_800318F0
+    addi r4, r4, 0x20
+at_800318F0:
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+at_800318FC:
+    icbi r0, r3
+    addi r3, r3, 0x20
+    bdnz at_800318FC
+    sync
+    isync
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): freezes the instruction cache (HID0)
+asm void fn_80031914() {
+    nofralloc
+    mfspr r3, HID0
+    ori r3, r3, 0x800
+    mtspr HID0, r3
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): turns the instruction cache on
+asm void fn_80031924() {
+    nofralloc
+    isync
+    mfspr r3, HID0
+    ori r3, r3, 0x8000
+    mtspr HID0, r3
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): sets the locked cache up
+asm void fn_80031938() {
+    nofralloc
+    mfmsr r5
+    ori r5, r5, 0x1000
+    mtmsr r5
+    lis r3, 0x8000
+    li r4, 0x400
+    mtctr r4
+at_80031950:
+    dcbt r0, r3
+    dcbst r0, r3
+    addi r3, r3, 0x20
+    bdnz at_80031950
+    mfspr r4, 920
+    oris r4, r4, 0x100f
+    mtspr 920, r4
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    lis r3, 0xe000
+    ori r3, r3, 0x2
+    mtdbatl 3, r3
+    ori r3, r3, 0x1fe
+    mtdbatu 3, r3
+    isync
+    lis r3, 0xe000
+    li r6, 0x200
+    mtctr r6
+    li r6, 0x0
+at_800319C4:
+    dcbz_l r6, r3
+    addi r3, r3, 0x20
+    bdnz at_800319C4
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    blr
+}
 
 // 0x80031A04: enables the locked cache
 void fn_80031A04() {
@@ -28,11 +221,35 @@ void fn_80031A04() {
     fn_80032A3C(enabled);
 }
 
-void fn_80031A3C() {
-    fn_800317E4((void*)0xE0000000, 512 * 32);
-    PPCMthid2(Clear__17CRealTimeProfilerFv() & ~0x10000000);
+// ASM EXCEPTION (docs/asm-exceptions.md): turns the locked cache off
+asm void fn_80031A3C() {
+    nofralloc
+    lis r3, 0xe000
+    li r4, 0x200
+    mtctr r4
+at_80031A48:
+    dcbi r0, r3
+    addi r3, r3, 0x20
+    bdnz at_80031A48
+    mfspr r4, 920
+    rlwinm r4, r4, 0, 4, 2
+    mtspr 920, r4
+    blr
 }
-void fn_80031A64(void*, void*, u32) {}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): starts a locked cache transfer
+asm void fn_80031A64(void* to, void* from, u32 blocks) {
+    nofralloc
+    extrwi r6, r5, 5, 25
+    clrlwi r3, r3, 4
+    or r6, r6, r3
+    mtspr DMA_U, r6
+    clrlslwi r6, r5, 30, 2
+    or r6, r6, r4
+    ori r6, r6, 0x2
+    mtspr DMA_L, r6
+    blr
+}
 
 // 0x80031A88: queues transfers of up to 128 cache blocks each and returns their number
 u32 fn_80031A88(u8* to, u8* from, u32 size) {
@@ -54,9 +271,16 @@ u32 fn_80031A88(u8* to, u8* from, u32 size) {
     return transactions;
 }
 
-void fn_80031B34(u32 length) {
-    while ((Clear__17CRealTimeProfilerFv() >> 24 & 15) > length)
-        ;
+// ASM EXCEPTION (docs/asm-exceptions.md): reads HID2 until the transfer queue is short enough
+asm void fn_80031B34(u32 length) {
+    nofralloc
+    addi r3, r3, 0x1
+at_80031B38:
+    mfspr r4, 920
+    extrwi r4, r4, 4, 4
+    cmpw cr2, r4, r3
+    bge cr2, at_80031B38
+    blr
 }
 
 // 0x80031B4C: invalidates the L2 cache

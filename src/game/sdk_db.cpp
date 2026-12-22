@@ -33,10 +33,15 @@ void fn_80020954() {
     fn_8001A2A0();
 }
 
-// 0x8002099C: hand-written assembly in retail (turns address translation on)
-void fn_8002099C() {}
+// ASM EXCEPTION (docs/asm-exceptions.md): turns address translation on in MSR
+asm void fn_8002099C() {
+    nofralloc
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtmsr r3
+    b fn_80020954
+}
 
-#pragma peephole off
 // 0x800209AC
 int fn_800209AC(u8 exception) { return (int)(lbl_80320358->exceptionMask & (1 << exception)); }
 

@@ -41,14 +41,47 @@ void fn_80033578(ResetFunction* entry) {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
-// Hand-written assembly in retail, so the compiler could not inline it.
-#pragma auto_inline off
-void thunk_FUN_80033600(u32 code) {
-    fn_8001A278(fn_8001A270() | 8);
-    processorInterface[9] = 3;
-    processorInterface[9] = code;
+// ASM EXCEPTION (docs/asm-exceptions.md): resets the console from the instruction cache
+asm void thunk_FUN_80033600(u32 code) {
+    nofralloc
+    b at_8003361C
+at_80033600:
+    mfspr r8, HID0
+    ori r8, r8, 0x8
+    mtspr HID0, r8
+    isync
+    sync
+    nop
+    b at_80033620
+at_8003361C:
+    b at_8003363C
+at_80033620:
+    mftb r5, 268
+at_80033624:
+    mftb r6, 268
+    subf r7, r5, r6
+    cmplwi r7, 0x1124
+    blt at_80033624
+    nop
+    b at_80033640
+at_8003363C:
+    b at_8003365C
+at_80033640:
+    lis r8, 0xcc00
+    ori r8, r8, 0x3000
+    li r4, 0x3
+    stw r4, 0x24(r8)
+    stw r3, 0x24(r8)
+    nop
+    b at_80033660
+at_8003365C:
+    b at_80033668
+at_80033660:
+    nop
+    b at_80033660
+at_80033668:
+    b at_80033600
 }
-#pragma auto_inline reset
 
 // 0x8003366C
 void fn_8003366C(u32 code) {

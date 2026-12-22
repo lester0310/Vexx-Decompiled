@@ -17,21 +17,41 @@ extern u32 lbl_802A39A8[];                      // interrupt masks by priority
 
 #define BIT(n) (0x80000000ul >> (n))
 
-// Hand-written assembly in retail: they return the previous state of the interrupt bit.
-int fn_80032A14() {
-    u32 msr = fn_8001A260();
-    fn_8001A268(msr & ~0x8000);
-    return msr >> 15 & 1;
+// These return the previous state of the interrupt bit.
+// ASM EXCEPTION (docs/asm-exceptions.md): changes the interrupt bit of MSR
+asm int fn_80032A14() {
+    nofralloc
+    mfmsr r3
+    rlwinm r4, r3, 0, 17, 15
+    mtmsr r4
+    extrwi r3, r3, 1, 16
+    blr
 }
-int fn_80032A28() {
-    u32 msr = fn_8001A260();
-    fn_8001A268(msr | 0x8000);
-    return msr >> 15 & 1;
+
+// ASM EXCEPTION (docs/asm-exceptions.md): changes the interrupt bit of MSR
+asm int fn_80032A28() {
+    nofralloc
+    mfmsr r3
+    ori r4, r3, 0x8000
+    mtmsr r4
+    extrwi r3, r3, 1, 16
+    blr
 }
-int fn_80032A3C(int enabled) {
-    u32 msr = fn_8001A260();
-    fn_8001A268(enabled ? msr | 0x8000 : msr & ~0x8000);
-    return msr >> 15 & 1;
+
+// ASM EXCEPTION (docs/asm-exceptions.md): changes the interrupt bit of MSR
+asm int fn_80032A3C(int enabled) {
+    nofralloc
+    cmpwi r3, 0x0
+    mfmsr r4
+    beq at_80032A50
+    ori r5, r4, 0x8000
+    b at_80032A54
+at_80032A50:
+    rlwinm r5, r4, 0, 17, 15
+at_80032A54:
+    mtmsr r5
+    extrwi r3, r4, 1, 16
+    blr
 }
 
 // 0x80032A60
@@ -274,6 +294,28 @@ void fn_80032EEC(u8, Context* context) {
     fn_8003217C(context);
 }
 
-// Hand-written assembly in retail: saves the registers first.
-void fn_80033230(u8 exception, Context* context) { fn_80032EEC(exception, context); }
+// ASM EXCEPTION (docs/asm-exceptions.md): exception entry, saves all registers and GQRs
+asm void fn_80033230(u8 exception, Context* context) {
+    nofralloc
+    stw r0, 0x0(r4)
+    stw r1, 0x4(r4)
+    stw r2, 0x8(r4)
+    stmw r6, 0x18(r4)
+    mfspr r0, GQR1
+    stw r0, 0x1a8(r4)
+    mfspr r0, GQR2
+    stw r0, 0x1ac(r4)
+    mfspr r0, GQR3
+    stw r0, 0x1b0(r4)
+    mfspr r0, GQR4
+    stw r0, 0x1b4(r4)
+    mfspr r0, GQR5
+    stw r0, 0x1b8(r4)
+    mfspr r0, GQR6
+    stw r0, 0x1bc(r4)
+    mfspr r0, GQR7
+    stw r0, 0x1c0(r4)
+    stwu r1, -0x8(r1)
+    b fn_80032EEC
+}
 }

@@ -41,12 +41,18 @@ extern void* regionEnd : 0x812FDFEC;
 void fn_80021CF4(); int fn_80023BD4(int); void fn_80024010(void (*)()); int fn_80023F2C();
 int fn_80023870(CommandBlock*, void*, s32, s32, void (*)(s32, CommandBlock*));
 
-// Hand-written assembly in retail: jumps to the loaded program, and an epilogue left over from it.
-void fn_80035694(void*) {
+// 0x80035694: jumps to the loaded program
+void fn_80035694(register void* start) {
     fn_80032A14();
     fn_80031914();
+    // ASM EXCEPTION (docs/asm-exceptions.md): synchronizes, then returns into the program
+    asm {
+        sync
+        isync
+        mtlr start
+        blr
+    }
 }
-void fn_800356C0() {}
 
 // 0x800356D4: disc callback
 void fn_800356D4() { lbl_80320578 = 1; }

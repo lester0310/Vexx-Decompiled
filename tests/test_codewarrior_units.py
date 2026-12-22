@@ -14,7 +14,20 @@ import verify_unit
 class CodeWarriorAsmGates(unittest.TestCase):
     def test_asmcheck_counts_asm_functions_and_blocks(self):
         src = "asm void f() {\n nofralloc\n blr\n}\nvoid g() {\n asm { sync }\n}\n"
-        self.assertEqual(asmcheck.count_cw_asm(src), [1, 6])
+        self.assertEqual(asmcheck.count_cw_asm(src), [(3, "blr", "f"), (6, "sync", "g")])
+
+    def test_asmcheck_names_the_function_of_each_instruction(self):
+        src = ("asm int f(int a);\nasm int f(int a) {\n nofralloc\nat: addi r3, r3, 1; nop\n entry end\n b at\n}\n"
+               "void g(int a) {\n if (a) {\n  asm {\n   isync\n  }\n }\n}\n"
+               'void h() { asm("nop"); }\n')
+        self.assertEqual(asmcheck.count_cw_asm(src), [
+            (4, "addi r3, r3, 1", "f"), (4, "nop", "f"), (6, "b at", "f"), (11, "isync", "g"), (15, "asm", None)])
+
+    def test_asm_without_a_recorded_function_is_never_allowed(self):
+        unit = "src/game/sdk_db.cpp"
+        hits = asmcheck.count_cw_asm("asm void other() {\n nofralloc\n mfmsr r3\n blr\n}\n")
+        self.assertEqual(len(asmcheck.split_exceptions(unit, hits)[0]), 2)
+        self.assertEqual(len(asmcheck.split_exceptions(unit, [(1, "asm", None)])[0]), 1)
 
     def test_asmcheck_ignores_comments_and_strings(self):
         src = '// asm here\n/* asm\n asm */\nconst char* s = "asm";\nint asmCount;\n'

@@ -104,9 +104,9 @@ void fn_80034710();
 s64 fn_8003552C();
 void fn_80037D88();
 
-extern u8 lbl_80030A78[];               // places inside the exception vector fn_80030A20
-extern u8 lbl_80030A88[];
-extern u8 lbl_80030AB8[];
+void lbl_80030A78();                    // places inside the exception vector fn_80030A20
+void lbl_80030A88();
+void lbl_80030AB8();
 
 static DriveInformation driveInformation;
 static DriveCommand driveCommand;
@@ -257,10 +257,10 @@ void fn_80030748() {
     u8* start;
     u32 size;
     void* destination;
-    number = (u32*)lbl_80030A88;
+    number = (u32*)(void*)lbl_80030A88;
     instruction = *number;
     start = (u8*)fn_80030A20;
-    size = lbl_80030AB8 - (u8*)fn_80030A20;
+    size = (u8*)lbl_80030AB8 - (u8*)fn_80030A20;
     destination = CACHED(0x60);
     if (*(u32*)destination == 0) {
         fn_800209C8("Installing OSDBIntegrator\n");
@@ -277,9 +277,9 @@ void fn_80030748() {
         *number = instruction | exception;
         if (fn_800209AC(exception)) {
             fn_800209C8(">>> OSINIT: exception %d vectored to debugger\n", exception);
-            fn_8003C258(lbl_80030A78, (void*)fn_800309EC, (u8*)fn_800309F0 - (u8*)fn_800309EC);
+            fn_8003C258((void*)lbl_80030A78, (void*)fn_800309EC, (u8*)fn_800309F0 - (u8*)fn_800309EC);
         } else {
-            u32* word = (u32*)lbl_80030A78;
+            u32* word = (u32*)(void*)lbl_80030A78;
             u32 offset;
             for (offset = 0; offset < (u8*)fn_800309F0 - (u8*)fn_800309EC; offset += 4)
                 *word++ = NOP;
@@ -297,6 +297,26 @@ void fn_80030748() {
     fn_800209C8("Exceptions initialized...\n");
 }
 
+// ASM EXCEPTION (docs/asm-exceptions.md): debugger entry in low memory
+asm void fn_800309C8() {
+    nofralloc
+    li r5, 0x40
+    mflr r3
+    stw r3, 0xc(r5)
+    lwz r3, 0x8(r5)
+    oris r3, r3, 0x8000
+    mtlr r3
+    li r3, 0x30
+    mtmsr r3
+    blr
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): jump that is copied into the exception vectors
+asm void fn_800309EC() {
+    nofralloc
+    bla 0x60
+}
+
 // 0x800309F0
 ExceptionHandler fn_800309F0(u8 exception, ExceptionHandler handler) {
     ExceptionHandler previous;
@@ -307,4 +327,79 @@ ExceptionHandler fn_800309F0(u8 exception, ExceptionHandler handler) {
 
 // 0x80030A0C
 ExceptionHandler fn_80030A0C(u8 exception) { return lbl_803204D4[exception]; }
+
+// ASM EXCEPTION (docs/asm-exceptions.md): exception vector that is copied to low memory
+asm void fn_80030A20() {
+    nofralloc
+    mtsprg 0, r4
+    lwz r4, 0xc0(r0)
+    stw r3, 0xc(r4)
+    mfsprg r3, 0
+    stw r3, 0x10(r4)
+    stw r5, 0x14(r4)
+    lhz r3, 0x1a2(r4)
+    ori r3, r3, 0x2
+    sth r3, 0x1a2(r4)
+    mfcr r3
+    stw r3, 0x80(r4)
+    mflr r3
+    stw r3, 0x84(r4)
+    mfctr r3
+    stw r3, 0x88(r4)
+    mfxer r3
+    stw r3, 0x8c(r4)
+    mfsrr0 r3
+    stw r3, 0x198(r4)
+    mfsrr1 r3
+    stw r3, 0x19c(r4)
+    mr r5, r3
+    entry lbl_80030A78
+    nop
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    entry lbl_80030A88
+    li r3, 0x0
+    lwz r4, 0xd4(r0)
+    rlwinm. r5, r5, 0, 30, 30
+    bne at_80030AA8
+    lis r5, fn_80030ABC@ha
+    addi r5, r5, fn_80030ABC@l
+    mtsrr0 r5
+    rfi
+at_80030AA8:
+    clrlslwi r5, r3, 24, 2
+    lwz r5, 0x3000(r5)
+    mtsrr0 r5
+    rfi
+    entry lbl_80030AB8
+    nop
+}
+
+// ASM EXCEPTION (docs/asm-exceptions.md): default exception entry, saves all registers and GQRs
+asm void fn_80030ABC(u8 exception, Context* context) {
+    nofralloc
+    stw r0, 0x0(r4)
+    stw r1, 0x4(r4)
+    stw r2, 0x8(r4)
+    stmw r6, 0x18(r4)
+    mfspr r0, GQR1
+    stw r0, 0x1a8(r4)
+    mfspr r0, GQR2
+    stw r0, 0x1ac(r4)
+    mfspr r0, GQR3
+    stw r0, 0x1b0(r4)
+    mfspr r0, GQR4
+    stw r0, 0x1b4(r4)
+    mfspr r0, GQR5
+    stw r0, 0x1b8(r4)
+    mfspr r0, GQR6
+    stw r0, 0x1bc(r4)
+    mfspr r0, GQR7
+    stw r0, 0x1c0(r4)
+    mfdsisr r5
+    mfdar r6
+    stwu r1, -0x8(r1)
+    b fn_800327BC
+}
 }
