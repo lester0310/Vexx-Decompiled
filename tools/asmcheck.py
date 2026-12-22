@@ -140,6 +140,37 @@ ASM_EXCEPTIONS = {
         "PPCMtwpar": 2,
         "fn_8001A300": 2,
     },
+    # SN Systems debugger stub, one hand-written assembly file, approved on 2026-12-22
+    "src/game/sn_debugger_stub.cpp": {
+        "fn_800035C0": 22,
+        "fn_80003618": 33,
+        "fn_8000369C": 20,
+        "fn_800036EC": 82,
+        "fn_80003834": 49,
+        "fn_800038F8": 6,
+        "fn_80003910": 1,
+        "fn_80003914": 17,
+        "fn_80003958": 17,
+        "fn_8000399C": 21,
+        "fn_800039F0": 38,
+        "fn_80003A88": 52,
+        "fn_80003B58": 16,
+        "fn_80003B98": 41,
+        "fn_80003C3C": 1,
+        "fn_80003C40": 75,
+        "fn_80003D6C": 4,
+        "fn_80003D7C": 52,
+        "lbl_80003E4C": 13,
+        "fn_80003E80": 17,
+        "fn_80003EC4": 113,
+        "fn_80004088": 113,
+        "fn_8000424C": 133,
+        "fn_80004460": 75,
+        "fn_8000458C": 72,
+        "fn_800046AC": 39,
+        "fn_80004748": 11,
+        "fn_80004774": 47,
+    },
 }
 # Directives that place raw words in the code, so they count as instructions.
 DATA_IN_CODE = re.compile(r"\.(?:long|word|4byte|int)\b")
@@ -288,6 +319,10 @@ def check(src_rel: str) -> int:
         line_num, text = ln.split(MARK, 1)[1].split("@", 1)
         for part in re.split(r"\s*;\s*|\\n", text.strip()):
             part = part.strip()
+            label = LABEL.fullmatch(part)
+            if label:
+                function = label.group(1)  # A function written as file-scope asm
+                continue
             if not part or (part.startswith(".") and not DATA_IN_CODE.match(part)) or part.startswith("#") or re.fullmatch(r"[\w.$]+:", part):
                 continue
             hits.append((int(line_num), part, function))

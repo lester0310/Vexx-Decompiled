@@ -8,3 +8,65 @@ splits: config/GJXP51/splits.txt
 # See config.example.yml for a list.
 # mv_comment_version: 11
 #ldscript_template: build/GJXP51/ldscript.lcf
+# Addresses that dtk does not see in the hand-written SN debugger stub: the command table and
+# three lis/ori pairs in the copied exception vector.
+add_relocations:
+  - source: .text:0x80003E4C
+    type: abs
+    target: fn_80003910
+  - source: .text:0x80003E50
+    type: abs
+    target: fn_80003958
+  - source: .text:0x80003E54
+    type: abs
+    target: fn_8000399C
+  - source: .text:0x80003E58
+    type: abs
+    target: fn_800039F0
+  - source: .text:0x80003E5C
+    type: abs
+    target: fn_80003A88
+  - source: .text:0x80003E60
+    type: abs
+    target: fn_80003D7C
+  - source: .text:0x80003E64
+    type: abs
+    target: fn_80003914
+  - source: .text:0x80003E68
+    type: abs
+    target: fn_80003910
+  - source: .text:0x80003E6C
+    type: abs
+    target: fn_80003B58
+  - source: .text:0x80003E70
+    type: abs
+    target: fn_80003910
+  - source: .text:0x80003E74
+    type: abs
+    target: fn_80003910
+  - source: .text:0x80003E78
+    type: abs
+    target: fn_80003B98
+  - source: .text:0x80003E7C
+    type: abs
+    target: fn_80003C40
+  - source: .text:0x80004480
+    type: hi
+    target: fn_80004460
+    addend: 0x54
+  - source: .text:0x80004484
+    type: l
+    target: fn_80004460
+    addend: 0x54
+  - source: .text:0x800044B4
+    type: hi
+    target: lbl_802D44E0
+  - source: .text:0x800044B8
+    type: l
+    target: lbl_802D44E0
+  - source: .text:0x80004538
+    type: hi
+    target: lbl_802D44C0
+  - source: .text:0x8000453C
+    type: l
+    target: lbl_802D44C0

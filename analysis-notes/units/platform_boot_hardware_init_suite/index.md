@@ -1,6 +1,6 @@
 ---
 unit: game/platform_boot_hardware_init_suite
-symbol: thunk_FUN_80003558_800035AC
+symbol: fn_80004830
 status: open
 score: not measured
 updated: 2026-12-22
@@ -11,7 +11,7 @@ levers: []
 
 ## Summary
 
-Boot code, 0x800035AC - 0x80009F5C. 0x800035C0 - 0x80004830 is the SN Systems debugger stub; ProDG code follows.
+ProDG code, 0x80004830 - 0x80009F5C. The SN Systems debugger stub before it is now `sn_debugger_stub` and `sn_debugger_patches`.
 
 ## Attempts
 
@@ -20,3 +20,4 @@ Boot code, 0x800035AC - 0x80009F5C. 0x800035C0 - 0x80004830 is the SN Systems de
   - Addresses are built with `lis @h` / `ori @l`; compiled code uses `@ha` / `addi`.
   - `fn_80003D7C` restores all registers from a saved context and ends in `rfi`; `fn_8000424C` and `gap_01_80004460_text` save the exception state (`mfsrr0`, `mfsrr1`, `mfdar`, `mfdsisr`).
   - The strings are the debugger's: "snPause() : Stopped.", "Unable to put snPause in PPCHalt", "Int mode enabled".
+- 2026-12-22: The project owner approved the assembly; the stub moved to `sn_debugger_stub` (28/28).

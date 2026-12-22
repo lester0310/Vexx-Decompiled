@@ -9,8 +9,14 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
+game/sn_debugger_patches.cpp:
+	.text       start:0x800035AC end:0x800035C0
+
+game/sn_debugger_stub.cpp:
+	.text       start:0x800035C0 end:0x80004830
+
 game/platform_boot_hardware_init_suite.cpp:
-	.text       start:0x800035AC end:0x80009F5C
+	.text       start:0x80004830 end:0x80009F5C
 
 game/GC_MemoryUnit.cpp:
 	.text       start:0x80009F5C end:0x8000ACD4

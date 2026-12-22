@@ -108,6 +108,45 @@ Game code still needs approval function by function.
 | `sdk_ppc` | `PPCMtwpar` | 2 of 2 | `mtspr` |
 | `sdk_ppc` | `fn_8001A300` | 2 of 2 | `mtfsb1` |
 
+## SN Systems debugger stub
+
+`src/game/sn_debugger_stub.cpp` (0x800035C0 - 0x80004830) is the part of the SN debugger that
+runs on the console. The original is one hand-written assembly file. The project owner approved
+this address range on 2026-12-22; the approval does not cover other SN library code. Every
+function is assembly in full. It is file-scope `asm`, because ProDG cannot compile a function
+without a prologue.
+
+| Function | Asm instructions | Evidence in the retail code |
+|---|---:|---|
+| `fn_800035C0` | 22 | part of the same file; its loops use `lwzu`/`stwu` with a pointer compare |
+| `fn_80003618` | 33 | reads the state address with `lis @h`/`ori @l` |
+| `fn_8000369C` | 20 | saves `lr` before `stwu`, addresses with `ori @l` |
+| `fn_800036EC` | 82 | two different epilogues, `r31` saved after the first exit |
+| `fn_80003834` | 49 | loads `r1`, never returns, branches to itself as a loop |
+| `fn_800038F8` | 6 | returns through `r30` without saving it |
+| `fn_80003910` | 1 | command table entry |
+| `fn_80003914` | 17 | returns through `r30`, reads `r31` unset |
+| `fn_80003958` | 17 | returns through `r30`, reads `r31` unset |
+| `fn_8000399C` | 21 | returns through `r30`, reads `r31` unset |
+| `fn_800039F0` | 38 | returns through `r30`, reads `r31` unset |
+| `fn_80003A88` | 52 | returns through `r30`, reads `r31` unset |
+| `fn_80003B58` | 16 | returns through `r30`, reads `r31` unset |
+| `fn_80003B98` | 41 | returns through `r30`, reads `r31` unset |
+| `fn_80003C3C` | 1 | a lone jump into another function |
+| `fn_80003C40` | 75 | returns through `r30`, reads `r31` unset |
+| `fn_80003D6C` | 4 | returns through `r30` |
+| `fn_80003D7C` | 52 | loads every register, `rfi` |
+| `lbl_80003E4C` | 13 | the command table: 13 addresses between the functions |
+| `fn_80003E80` | 17 | `mtspr`, `mtsrr0`, `mtsrr1` |
+| `fn_80003EC4` | 113 | `mtmsr`, `isync`, `psq_l` |
+| `fn_80004088` | 113 | `mtmsr`, `isync`, `psq_st` |
+| `fn_8000424C` | 133 | `mfspr`, `mfsr`, `mfsprg`, `mfdar` |
+| `fn_80004460` | 75 | `mfsrr0`, `rfi`, four data words, position-independent start |
+| `fn_8000458C` | 72 | takes the state in `r3` and `r31`, ends in a jump to the command loop |
+| `fn_800046AC` | 39 | copies the code of `fn_80004460` by address |
+| `fn_80004748` | 11 | `mtsprg`, a second entry point in the middle |
+| `fn_80004774` | 47 | `mfsrr0`, `mfsprg`, ends in a jump |
+
 ## Evidence
 
 ### Square roots (`x_sqrt__Ff`, `x_asin__Ff`, `x_1oversqrt__Ff`)

@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from verify_unit import compare_function, parse_section_pointers, same_data  # noqa: E402
+from verify_unit import compare_function, parse_section_pointers, same_data, split_addend  # noqa: E402
 
 
 class ShiftedBranchTests(unittest.TestCase):
@@ -16,6 +16,26 @@ class ShiftedBranchTests(unittest.TestCase):
         relocations = {candidate_start: (kind, '.text+0x%x' % destination)}
         return compare_function(target, candidate, {}, relocations,
                                 target_start, candidate_start, size)
+
+    def compare_named(self, addend):
+        """Retail names the function and an offset; ours is section-relative."""
+        tail = bytes.fromhex('60000000600000004e800020')
+        target = bytes(0x20) + bytes.fromhex('41820000') + tail
+        candidate = bytes(0x60) + bytes.fromhex('41820000') + tail
+        return compare_function(target, candidate, {0x20: ('R_PPC_REL14', 'fn_a+0x%08x' % addend)},
+                                {0x60: ('R_PPC_REL14', '.text+0x6c')}, 0x20, 0x60, 16,
+                                {'fn_a': 0x60}, {'fn_a': 0x20})[0]
+
+    def test_function_relative_destination(self):
+        self.assertEqual(self.compare_named(0xc), 4)
+
+    def test_different_function_relative_destination_rejected(self):
+        self.assertEqual(self.compare_named(0x8), 3)
+
+    def test_addends_have_a_sign(self):
+        self.assertEqual(split_addend('fn_a-0x00000004'), ('fn_a', -4))
+        self.assertEqual(split_addend('fn_a+0x210'), ('fn_a', 0x210))
+        self.assertEqual(split_addend('fn_a'), ('fn_a', 0))
 
     def test_shifted_conditional_branch(self):
         self.assertEqual(self.compare(0x4182000c, 0x41820000, 0x6c)[0], 4)

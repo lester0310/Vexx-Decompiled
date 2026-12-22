@@ -285,8 +285,20 @@ def matching_data_places(target, compiled):
 
 
 def split_addend(name):
-    base, _, addend = name.partition('+0x')
-    return base, int(addend or '0', 16)
+    m = re.match(r"^(.*?)([+-])0x([0-9a-fA-F]+)$", name)
+    if not m:
+        return name, 0
+    return m.group(1), int(m.group(2) + m.group(3), 16)
+
+
+def branch_destination(name, sym_off):
+    """The section offset a branch relocation names, as .text+0x... or as a function in the object."""
+    offset = local_target(name)
+    if offset is None and sym_off:
+        base, addend = split_addend(name)
+        if base in sym_off:
+            offset = sym_off[base] + addend
+    return offset
 
 
 def same_place(target_name, candidate_name, places):
@@ -320,7 +332,7 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
             if lt is not None:
                 # Relocated target words are addends, not resolved addresses.
                 # Named relocations are checked by function identity below.
-                tt = local_target(tre[1]) if tre else branch_target(tw, to)
+                tt = branch_destination(tre[1], tsym_off) if tre else branch_target(tw, to)
                 same_op = (tw >> 26) == (cw >> 26)
                 # A preceding nonmatching function can move this function in
                 # the candidate section. Internal branches must still land at
