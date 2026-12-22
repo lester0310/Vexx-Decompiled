@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 298/350
+score: 300/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -506,6 +506,20 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   temporary (0x98) and computes the item address before constructing the spawn record.
   Strict stays **298/350**, literal-only 16. No stubs are left in the unit: the 3
   remaining placeholder bodies are 4-byte `blr` functions in retail.
+- 2026-12-21: strict 298 → **300/350**, literal-only 16 → 19. The performance
+  controller group is rebuilt on real classes (`PerfActorPtr`, `PerfActor`, `PerfVec`,
+  …) with small inline methods instead of `char*` arithmetic:
+  - `fn_801280FC` 25 → 0 and `fn_80129114` 133 → 0 (both strict).
+  - `fn_801288DC` 167 → 0 (literal-only: named constants give 14).
+  - `x_log__Ff` 4 → 0: one variable holds the zero and later `(float)e`.
+  - `fn_80135544` 17 → 0: found by a random source-shape search.
+  - Open in the same group: `fn_801282E4` 11 (the fourth `safe_ptr` call recomputes
+    `self + 0x1C`); `fn_80129590` reaches 15 with an entry class whose constructor
+    passes the clear size by `const int&` (not installed).
+- 2026-12-21: `x_sqrt__Ff`, `x_1oversqrt__Ff` and `x_asin__Ff` cannot match in C++.
+  Tested: `__builtin_ps_*` code gets f0/f13/f12…, is scheduled, and loads constants
+  with `psq_l`; retail uses f0-f3 in a fixed block with `lfs` constants. This compiler
+  also has no `__builtin_trap`, so the `.long 1` in `x_MemoryInit` has no C++ source.
 
 ## Blockers
 

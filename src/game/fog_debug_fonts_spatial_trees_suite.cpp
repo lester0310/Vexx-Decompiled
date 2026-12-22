@@ -2902,58 +2902,209 @@ static inline char* get_20c_field8(void* a) {
     return p ? *(char**)(p + 8) : 0;
 }
 
+}
+
+extern "C" {
+extern float x_sqrt__Ff(float);
+extern void* __ml__17safe_ptrCFv(void*);
+}
+// Shared layouts for the performance controller functions (0x801280FC-0x80129590).
+struct PerfVec {
+    float x, y, z;
+    PerfVec() {}
+    PerfVec(float a, float b, float c) : x(a), y(b), z(c) {}
+    float SquaredLength() const {
+        return x * x + y * y + z * z;
+    }
+    float Length() const {
+        return x_sqrt__Ff(SquaredLength());
+    }
+    PerfVec& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    PerfVec& operator+=(const PerfVec& o) {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+};
+static inline PerfVec operator+(const PerfVec& a, const PerfVec& b) {
+    return PerfVec(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+static inline PerfVec operator-(const PerfVec& a, const PerfVec& b) {
+    return PerfVec(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+extern "C" {
+    extern PerfVec perf_build_angles(const void*) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
+    extern PerfVec perf_collision_slide(const void*) __asm__("fn_8011A9FC");
+    extern void AddPhysics__6CActorFv(void*);
+}
+struct PerfPhysics {
+    char pad0[12];
+    float fieldC;
+    char pad10[12];
+    PerfVec velocity;
+};
+struct PerfAnim {
+    int field0;
+    char pad4[24];
+    int field1C;
+    int field20;
+};
+struct PerfConfig {
+    int field0;
+    unsigned int flags;
+    float speed;
+    char padC[16];
+    float turnSpeed;
+    char pad20[4];
+    float walkSpeed;
+    int Flag() const {
+        int set = 1;
+        if ((flags & 1) == 0) set = 0;
+        return set;
+    }
+};
+struct PerfGravity {
+    char pad0[4];
+    float field4;
+};
+struct PerfSpeeds {
+    int field0;
+    int field4;
+    float field8;
+    float fieldC;
+};
+struct PerfShape {
+    char pad0[8];
+    PerfSpeeds* speeds;
+};
+struct PerfActor {
+    char pad0[0x2E];
+    unsigned char field2E;
+    char pad2F[3];
+    unsigned char flags32;
+    char pad33[0x11];
+    unsigned int flags44;
+    PerfVec position;
+    char pad54[0xA0];
+    int useQuat;
+    float quat[4];
+    PerfVec angles;
+    PerfPhysics* physics;
+    char pad118[4];
+    PerfVec push;
+    char pad128[0x1C];
+    PerfAnim* anim;
+    char pad148[0xAC];
+    PerfConfig* config;
+    char pad1F8[12];
+    PerfGravity* gravity;
+    char pad208[4];
+    PerfShape* shape;
+    char pad210[12];
+    int field21C;
+    PerfVec GetAngles() const {
+        if (useQuat) return perf_build_angles(quat);
+        return angles;
+    }
+    PerfVec& Angles() {
+        flags32 |= 2;
+        if (useQuat) {
+            useQuat = 0;
+            angles = perf_build_angles(quat);
+        } return angles;
+    }
+    PerfPhysics* Physics() {
+        if (physics == 0) AddPhysics__6CActorFv(this);
+        return physics;
+    }
+    bool HasAnim() const {
+        return anim != 0;
+    }
+    int AnimId() const {
+        return anim ? anim->field0 : 0;
+    }
+    bool IsGrounded() const {
+        return fn_800D2358((void*)this, 0x4000) == 0 && field2E != 0;
+    }
+    bool AnimFlag1C() const {
+        return HasAnim() && anim->field1C != 0 && fn_800D239C((void*)this) != 0;
+    }
+    bool AnimFlag20() const {
+        return HasAnim() && anim->field20 != 0 && fn_800D239C((void*)this) != 0;
+    }
+    float PhysicsScale() const {
+        return physics ? physics->fieldC : lbl_8026F298;
+    }
+    float Gravity() const {
+        return gravity ? gravity->field4 : lbl_8026F298;
+    }
+    PerfSpeeds* Speeds() const {
+        return shape ? shape->speeds : 0;
+    }
+};
+struct PerfActorPtr {
+    int a, b;
+    PerfActor* object;
+    bool IsValid() const {
+        return object != 0;
+    }
+    PerfActor* operator->() const {
+        return (PerfActor*)__rf__17safe_ptrCFv((void*)this);
+    }
+    PerfActor& operator*() const {
+        return *(PerfActor*)__ml__17safe_ptrCFv((void*)this);
+    }
+};
+struct PerfPoint {
+    PerfVec position;
+    PerfVec rotation;
+    unsigned char state;
+};
+struct PerfController {
+    char pad0[0x1C];
+    PerfActorPtr actor;
+    char pad28[0x2C];
+    PerfPoint* points;
+    char pad58[0x34];
+    int moved, turned;
+    int animId, isGrounded, animFlag1C, animFlag20;
+    float physicsScale;
+    int field21C;
+    float gravity;
+    int hasSpeeds;
+};
+struct PerfCollision {
+    int data[26];
+};
+struct PerfResponse {
+    int retry;
+    int field4;
+    int count;
+    int fieldC, field10, field14;
+    int field18;
+    int field1C;
+    PerfResponse() : retry(1), field4(0), count(1), field18(0) {}
+};
+
+extern "C" {
 // 0x801280FC (488 bytes): fn_801280FC — snapshot actor state into debug struct.
-void fn_801280FC(void* self) {
-    char* s = (char*)self;
-    if (!is_ptr_nonzero_801280fc(*(void**)(s + 0x24))) {
-        return;
-    }
-    char* a0 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
-    char* p0 = *(char**)(a0 + 0x144);
-    int v94 = 0;
-    if (p0 != 0) {
-        v94 = *(int*)p0;
-    }
-    *(int*)(s + 0x94) = v94;
-
-    char* a1 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
-    int v98 = 0;
-    if (fn_800D2358(a1, 0x4000) == 0 && *(unsigned char*)(a1 + 0x2E) != 0) {
-        v98 = 1;
-    }
-    *(int*)(s + 0x98) = v98;
-
-    int v9c = 0;
-    char* a2 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
-    char* p2 = *(char**)(a2 + 0x144);
-    if (is_ptr_nonzero_801280fc(p2) && *(int*)(p2 + 0x1C) != 0 && fn_800D239C(a2) != 0) {
-        v9c = 1;
-    }
-    *(int*)(s + 0x9C) = v9c;
-
-    int va0 = 0;
-    char* a3 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
-    char* p3 = *(char**)(a3 + 0x144);
-    if (is_ptr_nonzero_801280fc(p3) && *(int*)(p3 + 0x20) != 0 && fn_800D239C(a3) != 0) {
-        va0 = 1;
-    }
-    *(int*)(s + 0xA0) = va0;
-
-    char* a4 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
-    char* p4 = *(char**)(a4 + 0x114);
-    *(float*)(s + 0xA4) = p4 ? *(float*)(p4 + 0xC) : lbl_8026F298;
-
-    *(int*)(s + 0xA8) = *(int*)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x21C);
-
-    char* a5 = (char*)__rf__17safe_ptrCFv(s + 0x1C);
-    char* p5 = *(char**)(a5 + 0x204);
-    *(float*)(s + 0xAC) = p5 ? *(float*)(p5 + 4) : lbl_8026F298;
-
-    int vb0 = 0;
-    if (get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) != 0 && *(int*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 4) != 0) {
-        vb0 = 1;
-    }
-    *(int*)(s + 0xB0) = vb0;
+void fn_801280FC(void* object) {
+    PerfController* self = (PerfController*)object;
+    if (!self->actor.IsValid()) return;
+    self->animId = self->actor->AnimId();
+    self->isGrounded = self->actor->IsGrounded();
+    self->animFlag1C = self->actor->AnimFlag1C();
+    self->animFlag20 = self->actor->AnimFlag20();
+    self->physicsScale = self->actor->PhysicsScale();
+    self->field21C = self->actor->field21C;
+    self->gravity = self->actor->Gravity();
+    self->hasSpeeds = self->actor->Speeds() != 0 && self->actor->Speeds()->field4 != 0;
 }
 }
 
@@ -2966,10 +3117,6 @@ extern void fn_800D4588(void*, int);
 extern void SetNeverUpdates__6CActorFi(void*, int);
 extern void SetGravityEffect__6CActorf(void*, float);
 extern const float lbl_8026F29C;
-
-static inline bool is_flag1_set_801282e4(char* p) {
-    return (*(unsigned int*)(p + 4) & 1u) != 0;
-}
 
 static inline int perf_flags_bit0(char* p) {
     int set = 1;
@@ -3189,113 +3336,65 @@ extern void fn_8011A9FC(void*, void*);
 extern int SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(void*);
 extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 
-struct Vec3_801288DC {
-    float x, y, z;
-};
-struct ColResp_801288DC {
-    int f0;
-    int f4;
-    int f8;
-    int pad[3];
-    int f18;
-    int pad2;
-};
-
 // 0x801288DC (1048 bytes): fn_801288DC — interpolate actor toward target state with collision sweep.
-int fn_801288DC(void* self, void* actor, float* pRem, float* pRetry, void* targetState, float dt) {
+int fn_801288DC(void* object, void* actorObject, float* remaining, float* retry, void* targetState, float dt) {
+    PerfController* self = (PerfController*)object;
+    PerfActor* actor = (PerfActor*)actorObject;
+    PerfPoint* target = (PerfPoint*)targetState;
     int done = 0;
-    if (dt <= lbl_8026F2A0 || *pRem >= dt - lbl_8026F2A0) {
-        done = 1;
-    }
-    Vec3_801288DC destPos;
-    destPos.x = lbl_8026F2A4;
-    destPos.y = lbl_8026F2A4;
-    destPos.z = lbl_8026F2A4;
-    Vec3_801288DC origPos = *(Vec3_801288DC*)((char*)actor + 0x48);
+    int move;
+    if (dt <= lbl_8026F2A0 || *remaining >= dt - lbl_8026F2A0) done = 1;
+    PerfVec dest(0.0f, 0.0f, 0.0f);
+    PerfVec start = actor->position;
     if (done) {
-        destPos = *(Vec3_801288DC*)targetState;
-        SetRotations__6CActorFRC7radian3(actor, (char*)targetState + 12);
+        dest = target->position;
+        SetRotations__6CActorFRC7radian3(actor, &target->rotation);
+        move = 1;
     } else {
-        destPos = origPos;
-        float t = *pRem / dt;
-        Vec3_801288DC rot;
-        if (*(int*)((char*)actor + 0xf4) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, (char*)actor + 0xf8);
-        } else {
-            rot = *(Vec3_801288DC*)((char*)actor + 0x108);
-        }
-        float d = (*(float**)((char*)self + 0x54))[0] - destPos.x;
-        if (d != lbl_8026F2A4) {
-            destPos.x += d * t;
-        }
-        d = (*(float**)((char*)self + 0x54))[1] - destPos.y;
-        if (d != lbl_8026F2A4) {
-            destPos.y += d * t;
-        }
-        d = (*(float**)((char*)self + 0x54))[2] - destPos.z;
-        if (d != lbl_8026F2A4) {
-            destPos.z += d * t;
-        }
-        float da = x_MinAngleDiff__Fff((*(float**)((char*)self + 0x54))[3], rot.x);
-        if (da != lbl_8026F2A4) {
-            rot.x += da * t;
-        }
-        da = x_MinAngleDiff__Fff((*(float**)((char*)self + 0x54))[4], rot.y);
-        if (da != lbl_8026F2A4) {
-            rot.y += da * t;
-        }
-        da = x_MinAngleDiff__Fff((*(float**)((char*)self + 0x54))[5], rot.z);
-        if (da != lbl_8026F2A4) {
-            rot.z += da * t;
-        }
+        dest = start;
+        float t = *remaining / dt;
+        PerfVec rot = actor->GetAngles();
+        float dx = self->points->position.x - dest.x;
+        if (dx != 0.0f) dest.x += dx * t;
+        float dy = self->points->position.y - dest.y;
+        if (dy != 0.0f) dest.y += dy * t;
+        float dz = self->points->position.z - dest.z;
+        if (dz != 0.0f) dest.z += dz * t;
+        float a = x_MinAngleDiff__Fff(self->points->rotation.x, rot.x);
+        if (a != 0.0f) rot.x += a * t;
+        a = x_MinAngleDiff__Fff(self->points->rotation.y, rot.y);
+        if (a != 0.0f) rot.y += a * t;
+        a = x_MinAngleDiff__Fff(self->points->rotation.z, rot.z);
+        if (a != 0.0f) rot.z += a * t;
         SetRotations__6CActorFRC7radian3(actor, &rot);
+        move = 1;
     }
-    float usedTime = done ? dt : *pRem;
-    volatile int doMove = 1;
-    if (doMove) {
-        ColResp_801288DC resp;
-        resp.f0 = 1;
-        resp.f4 = 0;
-        resp.f8 = 1;
-        resp.f18 = 0;
-        Vec3_801288DC delta;
-        delta.x = destPos.x - origPos.x;
-        delta.y = destPos.y - origPos.y;
-        delta.z = destPos.z - origPos.z;
-        while (resp.f0 != 0 && resp.f8 > 0) {
-            char col[0x68];
-            if (Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(actor, &delta, col, &resp, 0) != 0) {
-                resp.f0 = 0;
+    float used = done ? dt : *remaining;
+    if (move) {
+        PerfResponse response;
+        PerfVec delta = dest - start;
+        while (response.retry != 0 && response.count > 0) {
+            PerfCollision hit;
+            if (Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(actor, &delta, &hit, &response, 0) != 0) {
+                response.retry = 0;
             } else {
-                Vec3_801288DC tmp;
-                fn_8011A9FC(&tmp, col);
-                delta = tmp;
+                delta = perf_collision_slide(&hit);
             }
-            resp.f8--;
+            response.count--;
         }
-        Vec3_801288DC diff;
-        diff.x = *(float*)((char*)actor + 0x48) - destPos.x;
-        diff.y = *(float*)((char*)actor + 0x4c) - destPos.y;
-        diff.z = *(float*)((char*)actor + 0x50) - destPos.z;
-        float eps = lbl_8026F2A8;
-        if (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z <= eps * eps ||
-            SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(self) == 1) {
-            SetPosition__6CActorFRC7vector3(actor, &destPos);
-            if (done) {
-                char* vt = *(char**)((char*)actor + 0x260);
-                short d1 = *(short*)(vt + 0x260);
-                void (*f1)(void*, unsigned char) = *(void (**)(void*, unsigned char))(vt + 0x264);
-                f1((char*)actor + d1, *(unsigned char*)((char*)targetState + 0x18));
-            }
+        PerfVec diff = actor->position - dest;
+        if (diff.SquaredLength() <= lbl_8026F2A8 * lbl_8026F2A8 || SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(self) == 1) {
+            SetPosition__6CActorFRC7vector3(actor, &dest);
+            if (done) perf_actor_set_state((char*)actor, target->state);
         } else {
-            *pRetry += usedTime;
+            *retry += used;
             done = 0;
-            SetPosition__6CActorFRC7vector3(actor, &origPos);
+            SetPosition__6CActorFRC7vector3(actor, &start);
         }
     }
-    float rem = *pRem - dt;
-    float zero = lbl_8026F2A4;
-    *pRem = *max__H1Zf_5x_stdRCX01T1_RCX01(&rem, &zero);
+    float left = *remaining - dt;
+    float zero = 0.0f;
+    *remaining = *max__H1Zf_5x_stdRCX01T1_RCX01(&left, &zero);
     return done;
 }
 }
@@ -3433,119 +3532,46 @@ extern const float* fn_0x8022DBB4(const float*, const float*);
 extern void AddPhysics__6CActorFv(void*);
 extern float fn_800D5678(void*, void*);
 
-struct Vec3_80129114 {
-    float x, y, z;
-};
-
-static inline void sync_actor_rot_80129114(char* actor) {
-    *(unsigned char*)(actor + 0x32) |= 2;
-    if (*(int*)(actor + 0xf4) != 0) {
-        *(int*)(actor + 0xf4) = 0;
-        Vec3_80129114 tmp;
-        BuildAngles__15CSchizoRotationFRC10quaternion(&tmp, actor + 0xf8);
-        *(Vec3_80129114*)(actor + 0x108) = tmp;
-    }
-}
-
+static inline float perf_abs(float v) { return v < lbl_8026F2C0 ? -v : v; }
+static inline float perf_clamp(float v, float lo, float hi) { if (v < lo) return lo; if (v > hi) return hi; return v; }
 // 0x80129114 (1148 bytes): fn_80129114 — step actor position & yaw toward target snapshot.
-int fn_80129114(void* self, float dt) {
-    char* s = (char*)self;
-    char* actor = (char*)__ml__17safe_ptrCFv(s + 0x1c);
-    if (*(int*)(s + 0x8c) == 0) {
-        Vec3_80129114* target = *(Vec3_80129114**)(s + 0x54);
-        Vec3_80129114* pos = (Vec3_80129114*)(actor + 0x48);
-        Vec3_80129114 delta;
-        delta.x = target->x - pos->x;
-        delta.y = target->y - pos->y;
-        delta.z = target->z - pos->z;
-        float dist = x_sqrt__Ff(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
-        if (dist <= lbl_8026F2B8) {
-            *(int*)(s + 0x8c) = 1;
+int fn_80129114(void* object, float dt) {
+    PerfController* self = (PerfController*)object;
+    PerfActor& actor = *self->actor;
+    if (self->moved == 0) {
+        PerfVec delta = self->points->position - actor.position;
+        float distance = delta.Length();
+        if (distance <= lbl_8026F2B8) {
+            self->moved = 1;
         } else {
-            float speed;
-            char* p1f4 = *(char**)(actor + 0x1f4);
-            if (p1f4 != 0 && *(float*)(p1f4 + 8) != lbl_8026F2C0) {
-                speed = *(float*)(p1f4 + 8);
-            } else {
-                speed = lbl_8026F2B0;
-            }
+            float speed = actor.config != 0 && actor.config->speed != lbl_8026F2C0 ? actor.config->speed : lbl_8026F2B0;
             float step = speed * dt;
-            float invDist = lbl_8026F2C4 / dist;
-            delta.x *= invDist;
-            delta.y *= invDist;
-            delta.z *= invDist;
-            float moveDist = *fn_0x8022DBB4(&dist, &step);
-            delta.x *= moveDist;
-            delta.y *= moveDist;
-            delta.z *= moveDist;
-            if (*(void**)((char*)__rf__17safe_ptrCFv(s + 0x1c) + 0x1f4) != 0 &&
-                is_flag1_set_801282e4(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1c) + 0x1f4))) {
-                char* a = (char*)__rf__17safe_ptrCFv(s + 0x1c);
-                if (*(void**)(a + 0x114) == 0) {
-                    AddPhysics__6CActorFv(a);
-                }
-                Vec3_80129114* vel = (Vec3_80129114*)(*(char**)(a + 0x114) + 0x1c);
-                vel->x *= lbl_8026F2C8;
-                vel->y *= lbl_8026F2C8;
-                vel->z *= lbl_8026F2C8;
-                Vec3_80129114* accum = (Vec3_80129114*)((char*)__rf__17safe_ptrCFv(s + 0x1c) + 0x11c);
-                accum->x += delta.x;
-                accum->y += delta.y;
-                accum->z += delta.z;
+            delta *= lbl_8026F2C4 / distance;
+            delta *= *fn_0x8022DBB4(&distance, &step);
+            if (self->actor->config != 0 && self->actor->config->Flag()) {
+                self->actor->Physics()->velocity *= lbl_8026F2C8;
+                self->actor->push += delta;
             } else {
-                Vec3_80129114 newPos;
-                newPos.x = pos->x + delta.x;
-                newPos.y = pos->y + delta.y;
-                newPos.z = pos->z + delta.z;
-                SetPosition__6CActorFRC7vector3(actor, &newPos);
+                PerfVec next = actor.position + delta;
+                SetPosition__6CActorFRC7vector3(&actor, &next);
             }
         }
     }
-    if (*(int*)(s + 0x8c) != 0) {
-        SetPosition__6CActorFRC7vector3(actor, *(void**)(s + 0x54));
-    }
-    if (*(int*)(s + 0x90) == 0) {
-        float targetYaw;
-        if (*(int*)(s + 0x8c) != 0) {
-            targetYaw = *(float*)(*(char**)(s + 0x54) + 0x10);
+    if (self->moved) SetPosition__6CActorFRC7vector3(&actor, &self->points->position);
+    if (self->turned == 0) {
+        float yaw = self->moved ? self->points->rotation.y : fn_800D5678(&actor, &self->points->position);
+        float diff = x_MinAngleDiff__Fff(yaw, actor.GetAngles().y);
+        if (self->moved && perf_abs(diff) <= lbl_8026F2BC) {
+            self->turned = 1;
         } else {
-            targetYaw = fn_800D5678(actor, *(void**)(s + 0x54));
-        }
-        Vec3_80129114 rot;
-        if (*(int*)(actor + 0xf4) != 0) {
-            BuildAngles__15CSchizoRotationFRC10quaternion(&rot, actor + 0xf8);
-        } else {
-            rot = *(Vec3_80129114*)(actor + 0x108);
-        }
-        float diff = x_MinAngleDiff__Fff(targetYaw, rot.y);
-        if (*(int*)(s + 0x8c) != 0 && (diff < lbl_8026F2C0 ? -diff : diff) <= lbl_8026F2BC) {
-            *(int*)(s + 0x90) = 1;
-        } else {
-            float turnSpeed;
-            char* p1f4 = *(char**)(actor + 0x1f4);
-            if (p1f4 != 0 && *(float*)(p1f4 + 0x1c) != lbl_8026F2C0) {
-                turnSpeed = *(float*)(p1f4 + 0x1c);
-            } else {
-                turnSpeed = lbl_8026F2B4;
-            }
-            float maxTurn = turnSpeed * dt;
-            float stepYaw;
-            if (diff < -maxTurn) {
-                stepYaw = -maxTurn;
-            } else if (diff > maxTurn) {
-                stepYaw = maxTurn;
-            } else {
-                stepYaw = diff;
-            }
-            sync_actor_rot_80129114(actor);
-            ((Vec3_80129114*)(actor + 0x108))->y += stepYaw;
+            float turn = actor.config != 0 && actor.config->turnSpeed != lbl_8026F2C0 ? actor.config->turnSpeed : lbl_8026F2B4;
+            float limit = turn * dt;
+            float turnBy = perf_clamp(diff, -limit, limit);
+            actor.Angles().y += turnBy;
         }
     }
-    if (*(int*)(s + 0x90) != 0) {
-        sync_actor_rot_80129114(actor);
-        ((Vec3_80129114*)(actor + 0x108))->y = *(float*)(*(char**)(s + 0x54) + 0x10);
-    }
-    return *(int*)(s + 0x8c) != 0 && *(int*)(s + 0x90) != 0;
+    if (self->turned) actor.Angles().y = self->points->rotation.y;
+    return self->moved && self->turned;
 }
 }
 
@@ -9926,11 +9952,12 @@ extern const float lbl_802710F0;
 
 // 0x801349E8 (360 bytes): x_log__Ff
 float x_log__Ff(float x) {
-    if (x <= lbl_802710B0) {
+    float fe = lbl_802710B0;
+    if (x <= fe) {
         return -lbl_8030AD30;
     }
     int e;
-    if (x != lbl_802710B0) {
+    if (x != fe) {
         union {
             float f;
             struct {
@@ -9945,7 +9972,7 @@ float x_log__Ff(float x) {
         x = u.f;
     } else {
         e = 0;
-        x = lbl_802710B0;
+        x = fe;
     }
     if (x < lbl_802710B4) {
         e -= 1;
@@ -9964,7 +9991,6 @@ float x_log__Ff(float x) {
     p = p * x;
     float x2 = x * x;
     float r = p * x2;
-    float fe;
     if (e != 0) {
         fe = (float)e;
         r += fe * lbl_802710E8;
@@ -10199,10 +10225,12 @@ extern const double lbl_80271310;
 
 // 0x80135544 (304 bytes): fn_80135544 — double-precision exp(x).
 double fn_80135544(double x) {
+    double g;
+    double y;
     if (x > lbl_802712B0 && x < lbl_802712B8) {
         return lbl_802712C0;
     }
-    double y = x * lbl_802712C8;
+    y = x * lbl_802712C8;
     int n = (int)y;
     if (n < 0) {
         n -= 1;
@@ -10210,12 +10238,11 @@ double fn_80135544(double x) {
     if (y - (double)n >= lbl_802712D8) {
         n += 1;
     }
-    double dn = (double)n;
-    double g = (x - dn * lbl_802712E0) + dn * lbl_802712E8;
-    double z = g * g;
-    double p = ((z * lbl_802712F0 + lbl_802712F8) * z + lbl_80271300) * g;
-    double q = (z * lbl_80271308 + lbl_80271310) * z + lbl_802712D8;
-    return fn_801358E8(p / (q - p) + lbl_802712D8, n + 1);
+    g = (double)n;
+    g = (x - g * lbl_802712E0) + g * lbl_802712E8;
+    y = g * g;
+    double p = ((y * lbl_802712F0 + lbl_802712F8) * y + lbl_80271300) * g;
+    return fn_801358E8(p / (((y * lbl_80271308 + lbl_80271310) * y + lbl_802712D8) - p) + lbl_802712D8, n + 1);
 }
 }
 

@@ -1301,3 +1301,23 @@ Verified in `game/fog_debug_fonts_spatial_trees_suite`.
   `!(a >= b)`; `a < b` gives a plain `bge`.
 - **Compiler rejects `~T() __asm__("fn_…")`** unless the name starts with `_._`. Use
   an inline destructor that calls the function with `(this, 2)`.
+
+## Rebuild the classes before tuning registers (2026-12-21)
+
+Verified in `game/fog_debug_fonts_spatial_trees_suite` (`fn_801280FC` 25 → 0,
+`fn_801288DC` 167 → 0, `fn_80129114` 133 → 0).
+
+- **Many wrong registers in a function that uses `self + offset` helpers:** replace the
+  `char*` arithmetic with a struct whose members are real classes. An inlined method
+  creates its own `this` pseudo, and that decides which address stays in a register.
+- **Vector code:** use a class with a value constructor, `operator+/-`, `*=`, `+=` and
+  `SquaredLength()`. A getter returning the vector by value (`GetAngles()`) gives retail's
+  direct return slot.
+- **Frame 16 bytes too large, code otherwise equal:** a named vector local should be an
+  unnamed temporary (`f(actor.GetAngles().y)`), so its stack slot is reused.
+- **`li r0,1; cmpwi r0,0` on a value that is always 1:** the source sets the flag in both
+  arms of the preceding `if/else`; the arms are merged after constant propagation.
+- **Constructor stores in an odd order:** use a member initializer list in declaration order.
+- **A constant and a later variable share one FPR:** they are one source variable
+  (`float fe = 0.0f; … x = fe; … fe = (float)e;`).
+- **An inline method defined after its first use in the same class is not inlined.**
