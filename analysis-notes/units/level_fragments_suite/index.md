@@ -1,0 +1,18 @@
+---
+unit: game/level_fragments_suite
+symbol: level_fragments_suite
+status: matched
+score: 32/32
+updated: 2026-12-21
+levers: []
+---
+
+# level_fragments_suite
+
+## Summary
+
+Level focus, level state flags, render list and level fragments.
+
+## Attempts
+
+- 2026-12-21: Rewrote on Actor, Level and Fragment structs. Levers: assignment operator returning a reference fixes argument order; loaded kept in an int gives the xori/subfic value reused in cr7; list with an operator[] gives stwx base, index order; do/while keeps the reload of last at the loop top. Result: matched, 32/32.

@@ -527,7 +527,7 @@ config.libs = [
             Object(Matching, "game/game_main_loop.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/game_allocator.cpp"),
             Object(NonMatching, "game/scene_level_management_suite.cpp"),
-            Object(NonMatching, "game/level_fragments_suite.cpp"),
+            Object(Matching, "game/level_fragments_suite.cpp"),
             Object(NonMatching, "game/scene_particles_link_events_suite.cpp"),
             Object(NonMatching, "game/scene_materials_navigation_suite.cpp"),
             Object(Matching, "game/sounds_tail.cpp", extra_cflags=["-mps-float"]),

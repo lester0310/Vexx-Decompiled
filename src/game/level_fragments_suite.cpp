@@ -1,431 +1,375 @@
-// Combined level fragments suite: level_focus through level_fragment_bind
-// Address range: 0x80052340 - 0x80052C50
+// Vexx (GJXP51) - level focus, state flags, render list and level fragments
+// Range: 0x80052340 - 0x80052C50 (2320 bytes, 32 functions)
 
-// --- Begin src/game/level_focus.cpp ---
-#include "game/level_internal.hpp"
-#include "game/safe_ptr.hpp"
-
-extern "C" {
-void __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(void* dest, const void* src);
-void link__t8safe_ptr1Z6CActorP6CActor(void* self, CActor* actor);
-}
-
-/**
- * @brief CLevel::SetFocus (0x80052340, 292 B)
- *
- * Sets camera focus target actor using safe_ptr tracking.
- */
-extern "C" void fn_80052340(CLevel* self, int cameraIndex, CActor* pActor, int unk)
-{
-    (void)self;
-    (void)cameraIndex;
-    (void)pActor;
-    (void)unk;
-}
-
-// --- End src/game/level_focus.cpp ---
-
-// --- Begin src/game/level_load.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-unsigned int fn_8013A490(const char* name);
-}
-
-extern "C" void fn_80052464()
-{
-}
-
-void CLevel::SetUpdated(int bUpdate)
-{
-    pad[0x34C] = (char)bUpdate;
-}
-
-void CLevel::SetPendingReload(int bReload)
-{
-    pad[0x34D] = (char)bReload;
-}
-
-void CLevel::SetAllowsOthersToUpdate(int bAllow)
-{
-    pad[0x34E] = (char)bAllow;
-}
-
-void CLevel::SetDead(int bDead)
-{
-    pad[0x34F] = (char)bDead;
-}
-
-void CLevel::SetIsPortalTarget(int bTarget)
-{
-    pad[0x350] = (char)bTarget;
-}
-
-void CLevel::SetPendingStandby(int bStandby)
-{
-    pad[0x352] = (char)bStandby;
-}
-
-void CLevel::SetRendered(int bRender)
-{
-    pad[0x353] = (char)bRender;
-}
-
-void CLevel::SetWasJustMovedOffStandby(int bMoved)
-{
-    pad[0x354] = (char)bMoved;
-}
-
-unsigned int CLevel::HashedId(const char* name)
-{
-    return fn_8013A490(name);
-}
-
-// --- End src/game/level_load.cpp ---
-
-// --- Begin src/game/level_actor_id.cpp ---
-#include "game/level_internal.hpp"
-
-/**
- * @brief CLevel::LastActorId (0x800524D4, 28 B)
- *
- * Returns the index of the last actor in the level's actor vector.
- */
-extern "C" int fn_800524D4(const CLevel* self)
-{
-    const int* vectorPtr = (const int*)((const char*)self + 0xC0);
-    int begin = vectorPtr[1];
-    int end = vectorPtr[2];
-    return ((end - begin) >> 2) - 1;
-}
-
-// --- End src/game/level_actor_id.cpp ---
-
-// --- Begin src/game/level_just_loaded.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-int fn_80052574(const CLevel* self);
-}
-
-/**
- * @brief CLevel::WasJustLoaded (0x800524F0, 132 B)
- *
- * Checks if the level just finished loading, updates state flag, and returns status.
- */
-extern "C" int fn_800524F0(CLevel* self)
-{
-    unsigned char* pBytes = (unsigned char*)self;
-    if (pBytes[0x356] != 0)
-        return 0;
-
-    int loadState = *(int*)(pBytes + 0x310);
-    if (loadState == 0 || loadState == 11 || (loadState == 4 && fn_80052574(self) != 0))
-    {
-        pBytes[0x356] = 1;
-        return 1;
+struct Actor;
+struct ActorPtr {
+    int previous, next;
+    Actor* actor;
+    bool IsSet() const {
+        bool set = true;
+        if (!actor)
+            set = false;
+        return set;
     }
-
-    return 0;
-}
-
-// --- End src/game/level_just_loaded.cpp ---
-
-// --- Begin src/game/level_resources_loaded.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-extern void* _g_Game;
-}
-
-/**
- * @brief CLevel::ResourcesHaveBeenLoaded (0x80052574, 52 B)
- *
- * Verifies that all level resources have completed loading.
- */
-extern "C" int fn_80052574(const CLevel* self)
-{
-    void* game = _g_Game;
-    if (game != 0)
-    {
-        void* pSub = *(void**)((char*)game + 0x9C);
-        if (pSub != 0)
-        {
-            int check = *(int*)((char*)pSub + 0x1C);
-            if (check != 0)
-            {
-                int state = *(int*)((const char*)self + 0x310);
-                return (state == 0xB) ? 0 : 1;
-            }
-        }
-    }
-    return 1;
-}
-
-// --- End src/game/level_resources_loaded.cpp ---
-
-// --- Begin src/game/level_render_list.cpp ---
-#include "game/level_internal.hpp"
-
-class CGame
-{
-public:
-    static void StartThreadedLevelLoad();
 };
 
-void CGame::StartThreadedLevelLoad()
-{
-}
+struct Resources {
+    char pad0[20];
+    int id;
+};
 
-void CLevel::RemoveFromRenderList(CActor& actor)
-{
-    unsigned short* pSlot = (unsigned short*)((char*)&actor + 0x2C);
-    unsigned int slot = *pSlot;
-    if (slot != 0)
-    {
-        *pSlot = 0;
-        void** renderList = *(void***)((char*)this + 0x14C);
-        if (renderList != 0)
-        {
-            renderList[slot] = 0;
+struct ActorBase {
+    char pad0[32];
+    Actor* next;                    // 32
+    char pad36[8];
+    unsigned short renderIndex;     // 44
+    char pad46[86];
+    Actor* children;                // 132
+    int word136;
+    int childCount;                 // 140
+    char pad144[364];
+    Resources* resources;           // 508
+    char pad512[96];
+
+    Actor* FirstChild() const { return childCount ? children : 0; }
+};
+struct Actor : ActorBase {
+    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
+    virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10();
+    virtual void V11(); virtual void V12();
+    virtual void HandleEvent(int event, int sender, const int* data);     // 13
+    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18();
+    virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
+    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28();
+    virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33();
+    virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38();
+    virtual void V39(); virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43();
+    virtual void V44();
+    virtual void LoadResources(int id, int unused);                       // 45
+};
+
+struct ActorList {
+    int allocator;
+    Actor** first;
+    Actor** last;
+};
+
+// Slots hold actor handles; slot 0 means "not in the list".
+struct RenderList {
+    int* slots;
+    int& operator[](int index) { return slots[index]; }
+};
+
+struct Level {
+    char pad0[192];
+    int allocator192;
+    Actor** firstActor;             // 196
+    Actor** lastActor;              // 200
+    char pad204[128];
+    RenderList renderList;          // 332
+    char pad336[172];
+    ActorPtr focus[9];              // 508
+    ActorPtr previousFocus[9];      // 616
+    char pad724[60];
+    int state;                      // 784
+    char pad788[16];
+    ActorList reserved;             // 804
+    char pad816[4];
+    int word820;
+    int word824;
+    char pad828[16];
+    unsigned char updated;                  // 844
+    unsigned char pendingReload;            // 845
+    unsigned char allowsOthersToUpdate;     // 846
+    unsigned char dead;                     // 847
+    unsigned char isPortalTarget;           // 848
+    unsigned char byte849;
+    unsigned char pendingStandby;           // 850
+    unsigned char rendered;                 // 851
+    unsigned char wasJustMovedOffStandby;   // 852
+    unsigned char byte853;
+    unsigned char wasJustLoaded;            // 854
+
+    bool IsIdle() const {
+        bool idle = false;
+        if (state == 0 || state == 11)
+            idle = true;
+        return idle;
+    }
+};
+
+struct Loader {
+    char pad0[28];
+    int busy;
+};
+struct Game {
+    char pad0[156];
+    Loader* loader;
+};
+
+enum { FRAGMENT_EMPTY = 0, FRAGMENT_LOADING = 1, FRAGMENT_LOADED = 3 };
+
+struct Fragment {
+    Actor* actor;                   // 0
+    int word4, word8;
+    int state;                      // 12
+    int word16;
+    int updated;                    // 20
+    int rendered;                   // 24
+};
+
+struct StringHash { int value; };
+
+extern void* m_EmptyData__Q25x_std6string __asm__("m_EmptyData__Q25x_std6string");
+extern "C" void Delete__Q25x_std6stringFv(void*);
+extern "C" void __builtin_delete(void*);
+
+struct String {
+    void* data;
+    ~String() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete__Q25x_std6stringFv(this);
+    }
+};
+struct FragmentName {
+    int word0;
+    String level;
+    String fragment;
+};
+struct FragmentNames {
+    int allocator;
+    FragmentName** first;
+    FragmentName** last;
+    FragmentName*& Back() { return *(last - 1); }
+    int Size() const { return last - first; }
+};
+
+extern "C" {
+extern Game* _g_Game;
+
+ActorPtr& __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(ActorPtr&, const ActorPtr&);
+void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, Actor*);
+Actor* __rf__17safe_ptrCFv(const ActorPtr*);
+Actor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+void __as__11CStringHashFPCc(StringHash*, const char*);
+Actor** fn_802262E4(Actor** first, Actor** last, Actor* const* value);
+void fn_0x80226318(ActorList*, Actor* const*);
+void fn_80050530(int, int);
+int ResourcesAreLoaded__6CActorCFv(const Actor*);
+void SetNeverUpdates__6CActorFi(Actor*, int);
+void SetRendered__6CActorFi(Actor*, int);
+void fn_800D26A0(Actor*);
+void fn_80052E34(Actor*);
+void fn_80226934(FragmentNames*, const char*);
+void fn_80226424(FragmentNames*, int);
+void fn_8022695C(FragmentNames*);
+void fn_80226388(FragmentNames*, int);
+
+int fn_80052574(const Level*);
+int fn_8005299C(const Actor*);
+void LoadActorResources__FP6CActor(Actor*);
+
+static inline void sendEvent(const ActorPtr& to, int event, int sender, const int& data) {
+    __rf__17safe_ptrCFv(&to)->HandleEvent(event, sender, &data);
+}
+static inline void sendFocus(const ActorPtr& to, int focused) { sendEvent(to, 25, 0, focused); }
+
+// 0x80052340: change the actor a camera follows, telling the old and the new one
+void fn_80052340(Level* self, int camera, Actor* actor, int notify) {
+    ActorPtr& previous = self->previousFocus[camera];
+    ActorPtr& focus = self->focus[camera];
+    __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(previous, focus);
+    link__t8safe_ptr1Z6CActorP6CActor(&focus, actor);
+    if (notify) {
+        if (self->previousFocus[camera].IsSet()) {
+            sendFocus(previous, 0);
+        }
+        if (self->focus[camera].IsSet() && actor == __opP6CActor__Ct8safe_ptr1Z6CActor(&focus)) {
+            sendFocus(focus, 1);
         }
     }
 }
 
-// --- End src/game/level_render_list.cpp ---
+void fn_80052464() {}
 
-// --- Begin src/game/level_camera.cpp ---
-#include "game/level_internal.hpp"
-#include "game/view.hpp"
+void SetUpdated__6CLevelFi(Level* self, int value) { self->updated = value; }
+void CLevel_SetPendingReload(Level* self, int value) { self->pendingReload = value; }
+void SetAllowsOthersToUpdate__6CLevelFi(Level* self, int value) { self->allowsOthersToUpdate = value; }
+void CLevel_SetDead(Level* self, int value) { self->dead = value; }
+void CLevel_SetIsPortalTarget(Level* self, int value) { self->isPortalTarget = value; }
+void CLevel_SetPendingStandby(Level* self, int value) { self->pendingStandby = value; }
+void CLevel_SetRendered(Level* self, int value) { self->rendered = value; }
+void CLevel_SetWasJustMovedOffStandby(Level* self, int value) { self->wasJustMovedOffStandby = value; }
 
-extern "C" {
-void fn_802262E4();
+int HashedId__6CLevelFPCc(const char* name) {
+    StringHash hash;
+    __as__11CStringHashFPCc(&hash, name);
+    return hash.value;
 }
 
-extern "C" void fn_800525D0(CLevel* self, int val)
-{
-    *(int*)((char*)self + 0x334) = val;
+int fn_800524D4(const Level* self) {
+    const ActorList* actors = reinterpret_cast<const ActorList*>(&self->allocator192);
+    return (actors->last - actors->first) - 1;
 }
 
-extern "C" void fn_800525D8(CLevel* self, unsigned int val)
-{
-    (void)self;
-    (void)val;
+// 0x800524F0: true once, when the level has finished loading
+int fn_800524F0(Level* self) {
+    int loaded = 0;
+    if (!self->wasJustLoaded) {
+        if (self->IsIdle() || (self->state == 4 && fn_80052574(self))) {
+            loaded = 1;
+            self->wasJustLoaded = loaded;
+        }
+    }
+    return loaded;
 }
 
-void view::SetMatrixLocked(int locked)
-{
-    *(int*)((char*)this + 0x4C) = locked;
+int fn_80052574(const Level* self) {
+    int loaded;
+    if (_g_Game->loader->busy)
+        loaded = self->state == 11;
+    else
+        loaded = 1;
+    return loaded;
 }
 
-extern "C" void fn_80052638()
-{
-}
+void CGame_StartThreadedLevelLoad() {}
 
-extern "C" void fn_8005263C(CLevel* self, int val)
-{
-    *(int*)((char*)self + 0x338) = val;
-}
-
-extern "C" void fn_80052644(CLevel* self)
-{
-    (void)self;
-}
-
-// --- End src/game/level_camera.cpp ---
-
-// --- Begin src/game/level_fragment_init.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-int ResourcesAreLoaded__6CActorCFv(void* pActor);
-int fn_8005299C(void* pActor);
-extern void* _g_Game;
-}
-
-/**
- * @brief CLevelFragment initialization check (0x80052670, 212 B)
- *
- * Checks actor resource loading status within level fragment.
- */
-extern "C" void fn_80052670(CLevelFragment* self)
-{
-    (void)self;
-}
-
-// --- End src/game/level_fragment_init.cpp ---
-
-// --- Begin src/game/level_fragment_render.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-void SetRendered__6CActorFi(void* pActor, int bRender);
-}
-
-/**
- * @brief CLevelFragment::SetRendered (0x80052744, 228 B)
- *
- * Sets visibility state of level fragment and updates linked actor render state.
- */
-void CLevelFragment::SetRendered(int bRender)
-{
-    *(int*)((char*)this + 0x18) = bRender;
-    void* pActor = *(void**)this;
-    if (pActor != 0)
-    {
-        SetRendered__6CActorFi(pActor, bRender);
+void RemoveFromRenderList__6CLevelFR6CActor(Level* self, Actor* actor) {
+    int index = actor->renderIndex;
+    if (index) {
+        int empty = 0;
+        actor->renderIndex = empty;
+        self->renderList[index] = empty;
     }
 }
 
-// --- End src/game/level_fragment_render.cpp ---
+void fn_800525D0(Level* self, int value) { self->word820 = value; }
 
-// --- Begin src/game/level_fragment_update.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-void SetNeverUpdates__6CActorFi(void* pActor, int bNever);
+void fn_800525D8(Level* self, Actor* actor) {
+    ActorList& list = self->reserved;
+    if (fn_802262E4(list.first, list.last, &actor) == list.last)
+        fn_0x80226318(&list, &actor);
 }
 
-/**
- * @brief CLevelFragment::SetUpdated (0x80052828, 232 B)
- *
- * Sets update state of level fragment and enables/disables actor ticking.
- */
-void CLevelFragment::SetUpdated(int bUpdate)
-{
-    *(int*)((char*)this + 0x14) = bUpdate;
-    void* pActor = *(void**)this;
-    if (pActor != 0)
-    {
-        SetNeverUpdates__6CActorFi(pActor, (bUpdate != 0) ? 0 : 1);
-    }
-}
+void view_SetMatrixLocked(char* self, int locked) { *reinterpret_cast<int*>(self + 76) = locked; }
 
-// --- End src/game/level_fragment_update.cpp ---
+void fn_80052638() {}
 
-// --- Begin src/game/level_fragment_actor.cpp ---
-#include "game/level_internal.hpp"
+void fn_8005263C(Level* self, int value) { self->word824 = value; }
 
-void CLevelFragment::SetActor(CActor* pActor)
-{
-    *(void**)this = (void*)pActor;
-}
+void fn_80052644() { fn_80050530(1, 65535); }
 
-extern "C" void LoadActorResources__FP6CActor(CActor* pActor)
-{
-    (void)pActor;
-}
-
-// --- End src/game/level_fragment_actor.cpp ---
-
-// --- Begin src/game/level_fragment_load.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-int ResourcesAreLoaded__6CActorCFv(void* pActor);
-}
-
-/**
- * @brief Recursive actor resource check (0x8005299C, 120 B)
- *
- * Verifies that resources are loaded for an actor and all its child entities.
- */
-extern "C" int fn_8005299C(void* pActor)
-{
-    if (pActor == 0)
+static inline int allLoaded(const Actor* actor) {
+    if (ResourcesAreLoaded__6CActorCFv(actor)) {
+        for (const Actor* child = actor->FirstChild(); child; child = child->next)
+            if (!fn_8005299C(child))
+                return 0;
         return 1;
-
-    if (!ResourcesAreLoaded__6CActorCFv(pActor))
-        return 0;
-
-    void* pChild = *(void**)((char*)pActor + 0x84);
-    while (pChild != 0)
-    {
-        if (!fn_8005299C(pChild))
-            return 0;
-        pChild = *(void**)((char*)pChild + 0x20);
     }
-
-    return 1;
+    return 0;
+}
+static inline void loadAll(Actor* actor) {
+    if (actor->resources)
+        actor->LoadResources(actor->resources->id, 0);
+    for (Actor* child = actor->FirstChild(); child; child = child->next)
+        LoadActorResources__FP6CActor(child);
 }
 
-// --- End src/game/level_fragment_load.cpp ---
-
-// --- Begin src/game/level_fragment_spawn.cpp ---
-#include "game/level_internal.hpp"
-
-/**
- * @brief CLevelFragment component activation (0x80052A14, 164 B)
- *
- * Activates actor components in level fragment if not in dormant states.
- */
-extern "C" void fn_80052A14(CLevelFragment* self)
-{
-    (void)self;
+// 0x80052670: switch the fragment on once its actor's resources are in memory
+void fn_80052670(Fragment* self) {
+    if (self->state == FRAGMENT_LOADING && !_g_Game->loader->busy && allLoaded(self->actor)) {
+        self->state = FRAGMENT_LOADED;
+        SetNeverUpdates__6CActorFi(self->actor, self->updated == 0);
+        SetRendered__6CActorFi(self->actor, self->rendered);
+    }
 }
 
-// --- End src/game/level_fragment_spawn.cpp ---
-
-// --- Begin src/game/level_fragment_clear.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-void SetNeverUpdates__6CActorFi(void* pActor, int bNever);
-void SetRendered__6CActorFi(void* pActor, int bRender);
-void fn_800D26A0(void* pActor);
+static inline void startLoading(Fragment* self) {
+    if (self->state != FRAGMENT_LOADING && self->state != FRAGMENT_LOADED) {
+        loadAll(self->actor);
+        self->state = FRAGMENT_LOADING;
+    }
 }
 
-/**
- * @brief CLevelFragment deactivation and teardown (0x80052AB8, 168 B)
- *
- * Disables updates and rendering for fragment actors upon detachment.
- */
-extern "C" void fn_80052AB8(CLevelFragment* self)
-{
-    (void)self;
+void SetRendered__14CLevelFragmentFi(Fragment* self, int rendered) {
+    Actor* actor = self->actor;
+    self->rendered = rendered;
+    if (actor) {
+        if (rendered) {
+            int loaded = self->state == FRAGMENT_LOADED;
+            if (loaded) {
+                SetRendered__6CActorFi(actor, rendered);
+            } else if (self->state != FRAGMENT_LOADING && !loaded) {
+                loadAll(actor);
+                self->state = FRAGMENT_LOADING;
+            }
+        } else {
+            SetRendered__6CActorFi(actor, 0);
+        }
+    }
 }
 
-// --- End src/game/level_fragment_clear.cpp ---
-
-// --- Begin src/game/level_fragment_state.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-void fn_80226934(void* self, void* pVal);
-void fn_80226424(void* self, int count);
+void SetUpdated__14CLevelFragmentFi(Fragment* self, int updated) {
+    Actor* actor = self->actor;
+    self->updated = updated;
+    if (actor) {
+        if (updated) {
+            int loaded = self->state == FRAGMENT_LOADED;
+            if (loaded) {
+                SetNeverUpdates__6CActorFi(actor, 0);
+            } else if (self->state != FRAGMENT_LOADING && !loaded) {
+                loadAll(actor);
+                self->state = FRAGMENT_LOADING;
+            }
+        } else {
+            SetNeverUpdates__6CActorFi(actor, 1);
+        }
+    }
 }
 
-/**
- * @brief CLevelFragment capacity and state allocation (0x80052B60, 64 B)
- *
- * Pre-reserves fragment actor list entries.
- */
-extern "C" void fn_80052B60(CLevelFragment* self)
-{
-    (void)self;
+void SetActor__14CLevelFragmentFP6CActor(Fragment* self, Actor* actor) { self->actor = actor; }
+
+void LoadActorResources__FP6CActor(Actor* actor) { loadAll(actor); }
+
+int fn_8005299C(const Actor* actor) { return allLoaded(actor); }
+
+void fn_80052A14(Fragment* self) { startLoading(self); }
+
+// 0x80052AB8: switch the fragment off and free its actor's resources
+void fn_80052AB8(Fragment* self) {
+    if (self->state == FRAGMENT_LOADING) {
+        self->word16 = 0;
+    } else {
+    SetNeverUpdates__6CActorFi(self->actor, 1);
+    SetRendered__6CActorFi(self->actor, 0);
+    Actor* actor = self->actor;
+    fn_800D26A0(actor);
+    for (Actor* child = actor->FirstChild(); child; child = child->next)
+        fn_80052E34(child);
+    self->state = FRAGMENT_EMPTY;
+    self->word16 = 0;
+    self->updated = 0;
+    self->rendered = 0;
+    }
 }
 
-// --- End src/game/level_fragment_state.cpp ---
-
-// --- Begin src/game/level_fragment_bind.cpp ---
-#include "game/level_internal.hpp"
-
-extern "C" {
-void Delete__Q25x_std6stringFv(void* pStr);
-void __builtin_delete(void* p);
-extern void* m_EmptyData__Q25x_std6string;
+FragmentNames* fn_80052B60(FragmentNames* self) {
+    char allocator;
+    fn_80226934(self, &allocator);
+    fn_80226424(self, 10);
+    return self;
 }
 
-/**
- * @brief CLevelFragment string table cleanup (0x80052BA0, 176 B)
- *
- * Iterates through bound level fragment strings, releasing x_std::string instances.
- */
-extern "C" void fn_80052BA0(void* self, int count)
-{
-    (void)self;
-    (void)count;
+void fn_80052BA0(FragmentNames* self, int flags) {
+    if (self->last > self->first) {
+        do {
+            delete self->Back();
+            fn_8022695C(self);
+        } while (self->last > self->first);
+    }
+    fn_80226388(self, 2);
+    if (flags & 1)
+        __builtin_delete(self);
 }
-
-// --- End src/game/level_fragment_bind.cpp ---
-
+}

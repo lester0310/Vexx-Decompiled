@@ -2355,5 +2355,39 @@
    "COctreeCollisionPart_SetRadius",
    "COctreeCollisionPart::SetRadius"
   ]
+ ],
+ "level_fragments_suite.o": [
+  [
+   "CLevel_SetPendingReload",
+   "CLevel::SetPendingReload"
+  ],
+  [
+   "CLevel_SetDead",
+   "CLevel::SetDead"
+  ],
+  [
+   "CLevel_SetIsPortalTarget",
+   "CLevel::SetIsPortalTarget"
+  ],
+  [
+   "CLevel_SetPendingStandby",
+   "CLevel::SetPendingStandby"
+  ],
+  [
+   "CLevel_SetRendered",
+   "CLevel::SetRendered"
+  ],
+  [
+   "CLevel_SetWasJustMovedOffStandby",
+   "CLevel::SetWasJustMovedOffStandby"
+  ],
+  [
+   "CGame_StartThreadedLevelLoad",
+   "CGame::StartThreadedLevelLoad"
+  ],
+  [
+   "view_SetMatrixLocked",
+   "view::SetMatrixLocked"
+  ]
  ]
 }
