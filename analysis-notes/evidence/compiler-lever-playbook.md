@@ -1344,3 +1344,11 @@ Function-scope `char` variables shift the slots instead.
 
 **Lever:** pass the size or value to the inline clearing helper as `const int&`. On `fn_80129590` this reduced
 237 differences to 15 (not yet exact).
+
+## A global is zeroed, searched for in a loop, and stored once after it (2026-12-21)
+
+**Symptom:** `li r11,0` before the loop, tests on `r11` inside it, and a single `lis`/`stw r11` to the global after it.
+
+**Lever:** write to the global inside the loop (`while (p != 0 && g == 0) { if (...) g = p->start; p = p->next; }`).
+The loop pass keeps it in a register. It stops doing so if the loop reads memory through a cast of the same type as the
+global, so test two adjacent `short` fields as fields, not as `*(int*)&field`. Verified on `fn_801378C4`.

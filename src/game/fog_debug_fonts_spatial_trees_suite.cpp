@@ -902,7 +902,8 @@ void fn_80124704(const float* center, const int* color, float radius, float segm
         float angle = 0.0f;
         x = center[0];
         y = center[1];
-        z = center[2] + radius;
+        z = center[2];
+        z += radius;
         lines.Add(x, y, z, c);
         angle += step;
         for (int i = 1; (float)i < count; i += 2) {
@@ -922,7 +923,8 @@ void fn_80124704(const float* center, const int* color, float radius, float segm
         float angle = 0.0f;
         x = center[0];
         y = center[1];
-        z = center[2] + radius;
+        z = center[2];
+        z += radius;
         lines.Add(x, y, z, c);
         angle += step;
         for (int i = 1; (float)i < count; i += 2) {
@@ -11308,112 +11310,107 @@ struct s_mem_block_hdr {
     int reqSize;
     short isFree;
     short isHigh;
+
+    void Unlink() {
+        prevFree->nextFree = nextFree;
+        nextFree->prevFree = prevFree;
+        nextFree = 0;
+        prevFree = 0;
+    }
+    void Push(s_mem_block_hdr** head) {
+        prevFree = (s_mem_block_hdr*)head;
+        nextFree = *head;
+        *head = this;
+        nextFree->prevFree = this;
+    }
+    void Reset(int bytes, unsigned char* from) {
+        nextFree = 0;
+        prevFree = 0;
+        start = from;
+        size = bytes;
+        reqSize = 0;
+        isFree = 1;
+        isHigh = 0;
+    }
+    void ResetLinked(int bytes, unsigned char* from, s_mem_block_hdr* prev, s_mem_block_hdr* next) {
+        nextFree = 0;
+        prevFree = 0;
+        start = from;
+        size = bytes;
+        reqSize = 0;
+        isFree = 1;
+        isHigh = 0;
+        nextGlobal = next;
+        prevGlobal = prev;
+    }
+    void ResetAll(int bytes) {
+        nextFree = 0;
+        prevFree = 0;
+        nextGlobal = 0;
+        prevGlobal = 0;
+        start = (unsigned char*)this;
+        size = bytes;
+        reqSize = 0;
+        isFree = 1;
+        isHigh = 0;
+    }
 };
 
+struct s_mem_bin {
+    s_mem_block_hdr* nextFree;
+    s_mem_block_hdr* prevFree;
+};
+extern s_mem_bin s_mem_bins[] __asm__("lbl_8030AD58");
+extern s_mem_bin s_mem_active __asm__("lbl_8030AEA8");
+extern s_mem_block_hdr* s_mem_global_head __asm__("_GlobalHead");
+
+// Free-list bin for a block size: floor(log2(size)), at most 20.
+static inline int mem_bin_index(int size) {
+    int bin = 0;
+    while ((size >>= 1) > 0 && bin < 20) {
+        bin++;
+    }
+    return bin;
+}
+
 // 0x801375D8 (748 bytes): fn_801375D8 — split and allocate block at alignedPtr.
-void* fn_801375D8(void* blkVoid, unsigned char* alignedPtr, int reqSize, const char* file, int line) {
-    (void)file;
-    (void)line;
-    s_mem_block_hdr* block = (s_mem_block_hdr*)blkVoid;
+s_mem_block_hdr* fn_801375D8(s_mem_block_hdr* block, unsigned char* alignedPtr, int reqSize, const char* file, int line) {
     _NumAllocs++;
-    s_mem_block_hdr* alloc = (s_mem_block_hdr*)(alignedPtr - 32);
-    int leadSize = (int)((unsigned char*)alloc - block->start);
     unsigned char* tailPtr = alignedPtr + ((reqSize + 31) & ~31);
-    int tailSize = (int)((block->start + block->size) - tailPtr);
-
-    block->prevFree->nextFree = block->nextFree;
-    block->nextFree->prevFree = block->prevFree;
-    block->prevFree = 0;
-    block->nextFree = 0;
-
+    s_mem_block_hdr* alloc = (s_mem_block_hdr*)(alignedPtr - 32);
+    int tailSize = block->start + block->size - tailPtr;
+    int leadSize = (unsigned char*)alloc - block->start;
+    block->Unlink();
     s_mem_block_hdr saved = *block;
-    alloc->isFree = 1;
-    alloc->isHigh = 0;
-    alloc->start = saved.start;
-    alloc->size = saved.size;
-    alloc->prevGlobal = saved.prevGlobal;
-    alloc->nextFree = 0;
-    alloc->prevFree = 0;
-    alloc->reqSize = 0;
-    alloc->nextGlobal = saved.nextGlobal;
-    if (alloc->nextGlobal != 0) {
-        alloc->nextGlobal->prevGlobal = alloc;
-    }
-    if (alloc->prevGlobal != 0) {
-        alloc->prevGlobal->nextGlobal = alloc;
-    } else {
-        _GlobalHead = alloc;
-    }
-
+    alloc->ResetLinked(saved.size, saved.start, saved.prevGlobal, saved.nextGlobal);
+    if (alloc->nextGlobal) alloc->nextGlobal->prevGlobal = alloc;
+    if (alloc->prevGlobal) alloc->prevGlobal->nextGlobal = alloc;
+    else s_mem_global_head = alloc;
     alloc->isFree = 0;
     alloc->reqSize = reqSize;
-    s_mem_block_hdr* activeHead = (s_mem_block_hdr*)&lbl_8030AEA8;
-    alloc->prevFree = activeHead;
-    alloc->nextFree = activeHead->nextFree;
-    activeHead->nextFree = alloc;
-    alloc->nextFree->prevFree = alloc;
-
+    alloc->Push(&s_mem_active.nextFree);
     if (leadSize >= lbl_8030AEC8) {
         s_mem_block_hdr* lead = (s_mem_block_hdr*)alloc->start;
-        lead->prevGlobal = 0;
-        lead->isFree = 1;
-        lead->isHigh = 0;
-        lead->nextFree = 0;
-        lead->prevFree = 0;
-        lead->nextGlobal = 0;
-        lead->start = (unsigned char*)lead;
-        lead->size = leadSize;
-        lead->reqSize = 0;
+        lead->ResetAll(leadSize);
         alloc->start = (unsigned char*)alloc;
         alloc->size -= leadSize;
         lead->prevGlobal = alloc->prevGlobal;
-        if (lead->prevGlobal != 0) {
-            lead->prevGlobal->nextGlobal = lead;
-        } else {
-            _GlobalHead = lead;
-        }
+        if (lead->prevGlobal) lead->prevGlobal->nextGlobal = lead;
+        else s_mem_global_head = lead;
         lead->nextGlobal = alloc;
         alloc->prevGlobal = lead;
-        int b = 0;
-        int sz = lead->size;
-        while ((sz >>= 1) > 0 && b < 20) {
-            b++;
-        }
-        lead->prevFree = (s_mem_block_hdr*)&lbl_8030AD58[b * 2];
-        lead->nextFree = (s_mem_block_hdr*)lbl_8030AD58[b * 2];
-        lbl_8030AD58[b * 2] = lead;
-        lead->nextFree->prevFree = lead;
+        lead->Push(&s_mem_bins[mem_bin_index(lead->size)].nextFree);
     }
-
     if (tailSize >= lbl_8030AEC8) {
         s_mem_block_hdr* tail = (s_mem_block_hdr*)tailPtr;
-        tail->nextGlobal = 0;
-        tail->isFree = 1;
-        tail->isHigh = 0;
-        tail->nextFree = 0;
-        tail->prevFree = 0;
-        tail->prevGlobal = 0;
-        tail->start = (unsigned char*)tail;
-        tail->size = tailSize;
-        tail->reqSize = 0;
+        tail->ResetAll(tailSize);
         alloc->size -= tailSize;
         tail->nextGlobal = alloc->nextGlobal;
-        if (tail->nextGlobal != 0) {
-            tail->nextGlobal->prevGlobal = tail;
-        }
+        if (tail->nextGlobal) tail->nextGlobal->prevGlobal = tail;
         tail->prevGlobal = alloc;
         alloc->nextGlobal = tail;
-        int b = 0;
-        int sz = tail->size;
-        while ((sz >>= 1) > 0 && b < 20) {
-            b++;
-        }
-        tail->prevFree = (s_mem_block_hdr*)&lbl_8030AD58[b * 2];
-        tail->nextFree = (s_mem_block_hdr*)lbl_8030AD58[b * 2];
-        lbl_8030AD58[b * 2] = tail;
-        tail->nextFree->prevFree = tail;
+        tail->Push(&s_mem_bins[mem_bin_index(tail->size)].nextFree);
     }
-
     lbl_8030AEBC += alloc->size;
     return alloc;
 }
@@ -11431,32 +11428,20 @@ void fn_801378C4(void* blkVoid) {
     s_mem_block_hdr* blk = (s_mem_block_hdr*)blkVoid;
     unsigned int cnt1 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt1);
-    if (blk->isHigh == 1 && (unsigned int)blk->start <= lbl_8030AD50 && (unsigned int)blk->start + (unsigned int)blk->size >= lbl_8030AD50) {
+    if (blk->isHigh == 1 && (unsigned int)blk->start <= lbl_8030AD50 && (unsigned int)(blk->start + blk->size) >= lbl_8030AD50) {
         lbl_8030AD50 = 0;
         s_mem_block_hdr* walk = blk->nextGlobal;
-        if (walk != 0) {
-            unsigned int found = 0;
-            do {
-                if (*(int*)&walk->isFree == 1) {
-                    found = (unsigned int)walk->start;
-                }
-                walk = walk->nextGlobal;
-            } while (walk != 0 && found == 0);
-            lbl_8030AD50 = found;
+        while (walk != 0 && lbl_8030AD50 == 0) {
+            if (walk->isFree == 0 && walk->isHigh == 1) lbl_8030AD50 = (unsigned int)walk->start;
+            walk = walk->nextGlobal;
         }
     }
-    if (blk->isHigh == 0 && (unsigned int)blk->start <= lbl_8030AD54 && (unsigned int)blk->start + (unsigned int)blk->size >= lbl_8030AD54) {
+    if (blk->isHigh == 0 && (unsigned int)blk->start <= lbl_8030AD54 && (unsigned int)(blk->start + blk->size) >= lbl_8030AD54) {
         lbl_8030AD54 = 0;
         s_mem_block_hdr* walk = blk->prevGlobal;
-        if (walk != 0) {
-            unsigned int found = 0;
-            do {
-                if (*(int*)&walk->isFree == 0) {
-                    found = (unsigned int)walk->start + (unsigned int)walk->reqSize - 1;
-                }
-                walk = walk->prevGlobal;
-            } while (walk != 0 && found == 0);
-            lbl_8030AD54 = found;
+        while (walk != 0 && lbl_8030AD54 == 0) {
+            if (walk->isFree == 0 && walk->isHigh == 0) lbl_8030AD54 = (unsigned int)(walk->start + walk->reqSize - 1);
+            walk = walk->prevGlobal;
         }
     }
     lbl_8030AEBC -= blk->size;
@@ -11469,13 +11454,7 @@ void fn_801378C4(void* blkVoid) {
     s_mem_block_hdr* prevG = blk->prevGlobal;
     int sz = blk->size;
     blk = (s_mem_block_hdr*)blk->start;
-    blk->size = sz;
-    blk->start = (unsigned char*)blk;
-    blk->reqSize = 0;
-    blk->isFree = 1;
-    blk->isHigh = 0;
-    blk->nextFree = 0;
-    blk->prevFree = 0;
+    blk->Reset(sz, (unsigned char*)blk);
     blk->prevGlobal = prevG;
     blk->nextGlobal = nextG;
     if (nextG != 0) {
@@ -11683,7 +11662,7 @@ retry:
         }
         goto ret_null;
     }
-    blk = fn_801375D8(blk, ptr, size, file, line);
+    blk = fn_801375D8((s_mem_block_hdr*)blk, ptr, size, file, line);
     {
         unsigned int cnt = lbl_8030AEDC;
         ignore_arena_count__FRCUi(&cnt);
@@ -11750,7 +11729,7 @@ void* fn_801380B8(int size, int alignShift, const char* file, int line) {
     if (outBlock == 0) {
         return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
     }
-    outBlock = fn_801375D8(outBlock, outPtr, size, file, line);
+    outBlock = fn_801375D8((s_mem_block_hdr*)outBlock, outPtr, size, file, line);
     *(unsigned short*)((char*)outBlock + 0x1E) = 1;
     unsigned int cnt2 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt2);

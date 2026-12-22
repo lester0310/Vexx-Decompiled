@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 305/350
+score: 307/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -527,6 +527,12 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     `__ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb` 17 -> 0 (empty tag objects in inline helpers).
     The last two also needed the `__builtin_new` -> `__nw__FUi` entry that other units already have in `sym_fixups.json`.
   - `fn_80130C54` 122 -> 0, literal-only: real vector class, the point written back through an inline setter only.
+- 2026-12-21: 305 -> 307 strict (43 fail).
+  - `fn_801378C4` 31 -> 0: the search loop writes the global directly and the compiler keeps it in a register. The combined
+    word test is `isFree == 0 && isHigh == 1`; reading it through `*(int*)&walk->isFree` blocks that promotion by aliasing.
+  - `fn_801375D8` 46 -> 0: `s_mem_block_hdr` methods (`Unlink`, `Push`, `ResetLinked`), size argument before start, and
+    the tail pointer computed before the block pointer.
+  - `fn_80124704` 18 -> 8: `z = center[2]; z += radius;` at the start of circles 2 and 3 (not yet exact).
 
 ## Blockers
 
