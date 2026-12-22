@@ -2910,6 +2910,12 @@
    "fn_800048A0"
   ]
  ],
+ "sdk_ax_voice.o": [
+  [
+   "__cvt_fp2unsigned",
+   "fn_800048A0"
+  ]
+ ],
  "sdk_gx_pixel.o": [
   [
    "__cvt_fp2unsigned",

@@ -99,6 +99,15 @@
     "notes": "NonMatching. CodeWarrior GC/1.2.5n. The exception vectors need asm."
   },
   {
+    "unit": "sdk_ppc",
+    "matched": 11,
+    "total": 43,
+    "class": "multi-function-recovery",
+    "matched_functions": 2,
+    "total_functions": 16,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The register accessors need asm."
+  },
+  {
     "unit": "sdk_os_time",
     "matched": 0,
     "total": 132,

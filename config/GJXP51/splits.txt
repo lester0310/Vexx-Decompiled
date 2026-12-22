@@ -164,8 +164,47 @@ game/x_string_lower.cpp:
 game/x_strings.cpp:
 	.text       start:0x80016A84 end:0x80017560
 
-game/platform_audio_hardware_driver_suite.cpp:
-	.text       start:0x80017560 end:0x8001A30C
+game/sdk_ax.cpp:
+	.text       start:0x80017560 end:0x80017594
+
+game/sdk_ax_alloc.cpp:
+	.text       start:0x80017594 end:0x80017A5C
+	.bss        start:0x802E7E90 end:0x802E7F90
+	.sbss       start:0x80320298 end:0x803202A0
+
+game/sdk_ax_aux.cpp:
+	.text       start:0x80017A5C end:0x80017EF0
+	.bss        start:0x802E7FA0 end:0x802EACA0
+	.sbss       start:0x803202A0 end:0x803202D8
+
+game/sdk_ax_command.cpp:
+	.text       start:0x80017EF0 end:0x80018620
+	.bss        start:0x802EACA0 end:0x802EB2A0
+	.sbss       start:0x803202D8 end:0x803202F0
+
+game/sdk_ax_output.cpp:
+	.text       start:0x80018620 end:0x80018CE0
+	.bss        start:0x802EB2A0 end:0x802EFAA8
+	.sbss       start:0x803202F0 end:0x80320310
+
+game/sdk_ax_studio.cpp:
+	.text       start:0x80018CE0 end:0x800191A8
+	.bss        start:0x802EFAC0 end:0x802EFAF8
+	.sbss       start:0x80320310 end:0x80320338
+
+game/sdk_ax_voice.cpp:
+	.text       start:0x800191A8 end:0x8001A218
+	.data       start:0x8029CB78 end:0x8029CC50
+	.bss        start:0x802EFB00 end:0x80300F00
+	.sbss       start:0x80320338 end:0x80320348
+	.sdata2     start:0x80320880 end:0x80320888
+
+game/sdk_ax_profile.cpp:
+	.text       start:0x8001A218 end:0x8001A260
+	.sbss       start:0x80320348 end:0x80320358
+
+game/sdk_ppc.cpp:
+	.text       start:0x8001A260 end:0x8001A30C
 
 game/sdk_card_bios.cpp:
 	.text       start:0x8001A30C end:0x8001B5D4
