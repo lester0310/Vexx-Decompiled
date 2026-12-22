@@ -1,4 +1,18 @@
 {
+ "mesh_animation_defaults.o": [
+  [
+   "SetAnimation__5CMeshRCi",
+   "CMesh::SetAnimation"
+  ],
+  [
+   "SetShadowType__5CMeshi",
+   "CMesh::SetShadowType"
+  ],
+  [
+   "GetShadowType__5CMesh",
+   "CMesh::GetShadowType"
+  ]
+ ],
  "compiled_text_parser_position.o": [
   [
    "GetNext__23CCompiledTextFileParserPv",

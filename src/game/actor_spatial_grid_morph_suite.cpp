@@ -10,7 +10,7 @@ public:
 
 class CActorTypeList {
 public:
-    void BytesReadFromAtrFiles();
+    int BytesReadFromAtrFiles();
 };
 
 class CLightManager {
@@ -22,7 +22,7 @@ public:
 class CLightning {
 public:
     void End();
-    void SetSpawnedBranchNumSegmentRange();
+    void SetSpawnedBranchNumSegmentRange(int minimum, int maximum);
     void Update();
 };
 
@@ -256,13 +256,17 @@ void fn_800D9120() {
 
 extern "C" {
 // 0x800D914C (20 bytes): fn_800D914C
-void fn_800D914C() {
+void fn_800D914C(unsigned char* self) {
+    self[1] = 1;
+    self[2] = 0;
 }
 }
 
 extern "C" {
 // 0x800D9160 (20 bytes): fn_800D9160
-void fn_800D9160() {
+void fn_800D9160(unsigned char* self) {
+    self[1] = 0;
+    self[2] = 1;
 }
 }
 
@@ -436,7 +440,8 @@ void AddHotPoints__14CActorTypeInfoFR15CTextFileParser() {
 
 extern "C" {
 // 0x800DBE84 (24 bytes): fn_800DBE84
-void fn_800DBE84() {
+int fn_800DBE84(const int* self) {
+    return self[17] ? 1 : 0;
 }
 }
 
@@ -525,12 +530,14 @@ void FindType__14CActorTypeListCFPCc() {
 }
 
 // 0x800DCC44 (8 bytes): CActorTypeList::BytesReadFromAtrFiles
-void CActorTypeList::BytesReadFromAtrFiles() {
+int CActorTypeList::BytesReadFromAtrFiles() {
+    return reinterpret_cast<const int*>(this)[4];
 }
 
 extern "C" {
 // 0x800DCC4C (8 bytes): fn_800DCC4C
-void fn_800DCC4C() {
+int fn_800DCC4C(const int* self) {
+    return self[5];
 }
 }
 
@@ -578,7 +585,9 @@ void fn_800DD4A0() {
 
 extern "C" {
 // 0x800DD8C8 (12 bytes): fn_800DD8C8
-void fn_800DD8C8() {
+void* fn_800DD8C8() {
+    extern char lbl_802A62F8[];
+    return lbl_802A62F8;
 }
 }
 
@@ -644,7 +653,9 @@ void fn_800DDB84() {
 
 extern "C" {
 // 0x800DDBA4 (12 bytes): fn_800DDBA4
-void fn_800DDBA4() {
+void* fn_800DDBA4() {
+    extern char lbl_802A6300[];
+    return lbl_802A6300;
 }
 }
 
@@ -762,7 +773,8 @@ void fn_800E0984() {
 
 extern "C" {
 // 0x800E09F0 (8 bytes): fn_800E09F0
-void fn_800E09F0() {
+float fn_800E09F0(const float* self) {
+    return self[163];
 }
 }
 
@@ -888,12 +900,17 @@ void fn_800E1E9C() {
 
 extern "C" {
 // 0x800E1EDC (12 bytes): fn_800E1EDC
-void fn_800E1EDC() {
+void fn_800E1EDC(int* self, int minimum, int maximum) {
+    self[180] = minimum;
+    self[181] = maximum;
 }
 }
 
 // 0x800E1EE8 (12 bytes): CLightning::SetSpawnedBranchNumSegmentRange
-void CLightning::SetSpawnedBranchNumSegmentRange() {
+void CLightning::SetSpawnedBranchNumSegmentRange(int minimum, int maximum) {
+    int* self = reinterpret_cast<int*>(this);
+    self[182] = minimum;
+    self[183] = maximum;
 }
 
 extern "C" {
@@ -982,7 +999,9 @@ void fn_800E2520() {
 
 extern "C" {
 // 0x800E2564 (24 bytes): fn_800E2564
-void fn_800E2564() {
+void fn_800E2564(unsigned* self) {
+    self[136] = 8;
+    self[13] |= 0x200;
 }
 }
 
@@ -1120,7 +1139,9 @@ void fn_800E6FFC() {
 
 extern "C" {
 // 0x800E718C (12 bytes): fn_800E718C
-void fn_800E718C() {
+void* fn_800E718C() {
+    extern char lbl_802A6310[];
+    return lbl_802A6310;
 }
 }
 
@@ -1138,7 +1159,9 @@ void Update__7CPortalFf() {
 
 extern "C" {
 // 0x800E72B8 (12 bytes): fn_800E72B8
-void fn_800E72B8() {
+void fn_800E72B8(void* value) {
+    extern void* lbl_802A630C;
+    lbl_802A630C = value;
 }
 }
 
@@ -1210,7 +1233,8 @@ void fn_800E75C4() {
 
 extern "C" {
 // 0x800E7664 (8 bytes): fn_800E7664
-void fn_800E7664() {
+int fn_800E7664(const int* self) {
+    return self[156];
 }
 }
 
@@ -1313,20 +1337,25 @@ void fn_800E7B10() {
 }
 
 extern "C" {
+extern unsigned char lbl_802A6308;
+
 // 0x800E7B78 (12 bytes): fn_800E7B78
-void fn_800E7B78() {
+unsigned char fn_800E7B78() {
+    return lbl_802A6308;
 }
 }
 
 extern "C" {
 // 0x800E7B84 (20 bytes): fn_800E7B84
 void fn_800E7B84() {
+    ++lbl_802A6308;
 }
 }
 
 extern "C" {
 // 0x800E7B98 (20 bytes): fn_800E7B98
 void fn_800E7B98() {
+    --lbl_802A6308;
 }
 }
 
@@ -1386,19 +1415,22 @@ void fn_800E7F50() {
 
 extern "C" {
 // 0x800E7FB4 (8 bytes): fn_800E7FB4
-void fn_800E7FB4() {
+int fn_800E7FB4() {
+    return 0;
 }
 }
 
 extern "C" {
 // 0x800E7FBC (8 bytes): fn_800E7FBC
-void fn_800E7FBC() {
+int fn_800E7FBC() {
+    return 0;
 }
 }
 
 extern "C" {
 // 0x800E7FC4 (8 bytes): fn_800E7FC4
-void fn_800E7FC4() {
+int fn_800E7FC4() {
+    return 0;
 }
 }
 
@@ -1410,7 +1442,9 @@ void fn_800E7FCC() {
 
 extern "C" {
 // 0x800E8090 (20 bytes): fn_800E8090
-void fn_800E8090() {
+int* fn_800E8090(int* self) {
+    self[1] = self[0] = 0;
+    return self;
 }
 }
 
@@ -1440,7 +1474,9 @@ void fn_800E8754() {
 
 extern "C" {
 // 0x800E8784 (12 bytes): fn_800E8784
-void fn_800E8784() {
+void* fn_800E8784() {
+    extern char lbl_802A6318[];
+    return lbl_802A6318;
 }
 }
 
@@ -1554,13 +1590,15 @@ void fn_800EB278() {
 
 extern "C" {
 // 0x800EB310 (8 bytes): fn_800EB310
-void fn_800EB310() {
+float fn_800EB310(const float* self) {
+    return self[212];
 }
 }
 
 extern "C" {
 // 0x800EB318 (8 bytes): fn_800EB318
-void fn_800EB318() {
+void fn_800EB318(float* self, float value) {
+    self[212] = value;
 }
 }
 
@@ -1716,7 +1754,9 @@ void fn_800EC828() {
 
 extern "C" {
 // 0x800EC8A8 (20 bytes): fn_800EC8A8
-void fn_800EC8A8() {
+int* fn_800EC8A8(int* self) {
+    self[0] = self[1] = 0;
+    return self;
 }
 }
 

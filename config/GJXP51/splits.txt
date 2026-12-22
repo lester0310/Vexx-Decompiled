@@ -763,7 +763,13 @@ game/actor_spatial_grid_morph_suite.cpp:
 	.text       start:0x800D6E6C end:0x800EC998
 
 game/actor_skeletal_anim_tail_suite.cpp:
-	.text       start:0x800EC998 end:0x800FDF70
+	.text       start:0x800EC998 end:0x800FB89C
+
+game/mesh_animation_defaults.cpp:
+	.text       start:0x800FB89C end:0x800FBB90
+
+game/mesh_resource_time_events.cpp:
+	.text       start:0x800FBB90 end:0x800FDF70
 
 game/CActorAssociates.cpp:
 	.text       start:0x800FDF70 end:0x800FDFD4

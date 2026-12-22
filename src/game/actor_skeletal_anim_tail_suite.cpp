@@ -1,34 +1,9 @@
 // Vexx (GJXP51) - Span 3: Skeletal Animation Stream and Runtime Tail
-// Range: 0x800EC998 - 0x800FDF70 (71128 bytes, 286 functions)
+// Range: 0x800EC998 - 0x800FB89C (61188 bytes, 195 functions)
 
 class CAlphaManager {
 public:
-    void SetBlinkingStatus();
-};
-
-class CMesh {
-public:
-    void GetShadowType();
-    void SetAnimation();
-    void SetShadowType();
-};
-
-class CMeshResource {
-public:
-    void __ct();
-};
-
-class CSplittingPlanes {
-public:
-    void Load();
-};
-
-class CTimeEvents {
-public:
-    void TriggerActorTimeLinks();
-    void TriggerAnimationLinks();
-    void UpdateAnimationEvents();
-    void UpdateTimeEvents();
+    void SetBlinkingStatus(int status);
 };
 
 class CVideoActor {
@@ -323,7 +298,9 @@ void fn_800EF4FC() {
 
 extern "C" {
 // 0x800EF664 (12 bytes): fn_800EF664
-void fn_800EF664() {
+void* fn_800EF664() {
+    extern char lbl_802A6330[];
+    return lbl_802A6330;
 }
 }
 
@@ -525,7 +502,9 @@ void fn_800F30F4() {
 
 extern "C" {
 // 0x800F3160 (12 bytes): fn_800F3160
-void fn_800F3160() {
+void* fn_800F3160() {
+    extern char lbl_802A633C[];
+    return lbl_802A633C;
 }
 }
 
@@ -579,7 +558,8 @@ void fn_800F3494() {
 
 extern "C" {
 // 0x800F34C8 (8 bytes): fn_800F34C8
-void fn_800F34C8() {
+int fn_800F34C8() {
+    return 0;
 }
 }
 
@@ -591,7 +571,8 @@ void fn_800F34D0() {
 
 extern "C" {
 // 0x800F3534 (8 bytes): fn_800F3534
-void fn_800F3534() {
+int fn_800F3534() {
+    return 0;
 }
 }
 
@@ -694,7 +675,8 @@ void fn_800F3E3C() {
 }
 
 // 0x800F3EB8 (8 bytes): CAlphaManager::SetBlinkingStatus
-void CAlphaManager::SetBlinkingStatus() {
+void CAlphaManager::SetBlinkingStatus(int status) {
+    reinterpret_cast<int*>(this)[2] = status;
 }
 
 extern "C" {
@@ -873,7 +855,8 @@ void fn_800F9320() {
 
 extern "C" {
 // 0x800F9428 (8 bytes): fn_800F9428
-void fn_800F9428() {
+int fn_800F9428(const int* self) {
+    return self[18];
 }
 }
 
@@ -945,7 +928,12 @@ void fn_800FA194() {
 
 extern "C" {
 // 0x800FA248 (24 bytes): fn_800FA248
-void fn_800FA248() {
+void fn_800FA248(void* part, void* value) {
+    void** fields = static_cast<void**>(part);
+    void* previous = fields[3];
+    fields[10] = value;
+    fields[11] = previous;
+    static_cast<int*>(part)[9] = 1;
 }
 }
 
@@ -969,7 +957,9 @@ void fn_800FA318() {
 
 extern "C" {
 // 0x800FA544 (24 bytes): fn_800FA544
-void fn_800FA544() {
+int* fn_800FA544(int* self) {
+    self[2] = self[1] = self[0] = 0;
+    return self;
 }
 }
 
@@ -1107,7 +1097,8 @@ void fn_800FACCC() {
 
 extern "C" {
 // 0x800FAD20 (8 bytes): fn_800FAD20
-void fn_800FAD20() {
+float fn_800FAD20(const float* self) {
+    return self[7];
 }
 }
 
@@ -1119,7 +1110,8 @@ void fn_800FAD28() {
 
 extern "C" {
 // 0x800FADD8 (8 bytes): fn_800FADD8
-void fn_800FADD8() {
+void fn_800FADD8(int* self, int value) {
+    self[1] = value;
 }
 }
 
@@ -1198,533 +1190,5 @@ void fn_800FB7C8() {
 extern "C" {
 // 0x800FB7F0 (172 bytes): fn_800FB7F0
 void fn_800FB7F0() {
-}
-}
-
-extern "C" {
-// 0x800FB89C (4 bytes): fn_800FB89C
-void fn_800FB89C() {
-}
-}
-
-extern "C" {
-// 0x800FB8A0 (8 bytes): fn_800FB8A0
-void fn_800FB8A0() {
-}
-}
-
-extern "C" {
-// 0x800FB8A8 (60 bytes): fn_800FB8A8
-void fn_800FB8A8() {
-}
-}
-
-extern "C" {
-// 0x800FB8E4 (8 bytes): fn_800FB8E4
-void fn_800FB8E4() {
-}
-}
-
-extern "C" {
-// 0x800FB8EC (8 bytes): fn_800FB8EC
-void fn_800FB8EC() {
-}
-}
-
-extern "C" {
-// 0x800FB8F4 (8 bytes): fn_800FB8F4
-void fn_800FB8F4() {
-}
-}
-
-// 0x800FB8FC (116 bytes): CMesh::SetAnimation
-void CMesh::SetAnimation() {
-}
-
-extern "C" {
-// 0x800FB970 (4 bytes): fn_800FB970
-void fn_800FB970() {
-}
-}
-
-extern "C" {
-// 0x800FB974 (4 bytes): fn_800FB974
-void fn_800FB974() {
-}
-}
-
-extern "C" {
-// 0x800FB978 (4 bytes): fn_800FB978
-void fn_800FB978() {
-}
-}
-
-extern "C" {
-// 0x800FB97C (8 bytes): fn_800FB97C
-void fn_800FB97C() {
-}
-}
-
-extern "C" {
-// 0x800FB984 (12 bytes): fn_800FB984
-void fn_800FB984() {
-}
-}
-
-extern "C" {
-// 0x800FB990 (12 bytes): fn_800FB990
-void fn_800FB990() {
-}
-}
-
-extern "C" {
-// 0x800FB99C (8 bytes): fn_800FB99C
-void fn_800FB99C() {
-}
-}
-
-extern "C" {
-// 0x800FB9A4 (128 bytes): fn_800FB9A4
-void fn_800FB9A4() {
-}
-}
-
-extern "C" {
-// 0x800FBA24 (28 bytes): fn_800FBA24
-void fn_800FBA24() {
-}
-}
-
-extern "C" {
-// 0x800FBA40 (4 bytes): fn_800FBA40
-void fn_800FBA40() {
-}
-}
-
-extern "C" {
-// 0x800FBA44 (4 bytes): fn_800FBA44
-void fn_800FBA44() {
-}
-}
-
-extern "C" {
-// 0x800FBA48 (4 bytes): fn_800FBA48
-void fn_800FBA48() {
-}
-}
-
-extern "C" {
-// 0x800FBA4C (4 bytes): fn_800FBA4C
-void fn_800FBA4C() {
-}
-}
-
-extern "C" {
-// 0x800FBA50 (4 bytes): fn_800FBA50
-void fn_800FBA50() {
-}
-}
-
-extern "C" {
-// 0x800FBA54 (4 bytes): fn_800FBA54
-void fn_800FBA54() {
-}
-}
-
-extern "C" {
-// 0x800FBA58 (4 bytes): fn_800FBA58
-void fn_800FBA58() {
-}
-}
-
-extern "C" {
-// 0x800FBA5C (8 bytes): fn_800FBA5C
-void fn_800FBA5C() {
-}
-}
-
-extern "C" {
-// 0x800FBA64 (8 bytes): fn_800FBA64
-void fn_800FBA64() {
-}
-}
-
-extern "C" {
-// 0x800FBA6C (4 bytes): fn_800FBA6C
-void fn_800FBA6C() {
-}
-}
-
-extern "C" {
-// 0x800FBA70 (4 bytes): fn_800FBA70
-void fn_800FBA70() {
-}
-}
-
-extern "C" {
-// 0x800FBA74 (8 bytes): fn_800FBA74
-void fn_800FBA74() {
-}
-}
-
-extern "C" {
-// 0x800FBA7C (8 bytes): fn_800FBA7C
-void fn_800FBA7C() {
-}
-}
-
-extern "C" {
-// 0x800FBA84 (24 bytes): fn_800FBA84
-void fn_800FBA84() {
-}
-}
-
-extern "C" {
-// 0x800FBA9C (24 bytes): fn_800FBA9C
-void fn_800FBA9C() {
-}
-}
-
-extern "C" {
-// 0x800FBAB4 (36 bytes): fn_800FBAB4
-void fn_800FBAB4() {
-}
-}
-
-// 0x800FBAD8 (8 bytes): CMesh::SetShadowType
-void CMesh::SetShadowType() {
-}
-
-// 0x800FBAE0 (8 bytes): CMesh::GetShadowType
-void CMesh::GetShadowType() {
-}
-
-extern "C" {
-// 0x800FBAE8 (4 bytes): fn_800FBAE8
-void fn_800FBAE8() {
-}
-}
-
-extern "C" {
-// 0x800FBAEC (4 bytes): fn_800FBAEC
-void fn_800FBAEC() {
-}
-}
-
-extern "C" {
-// 0x800FBAF0 (4 bytes): fn_800FBAF0
-void fn_800FBAF0() {
-}
-}
-
-extern "C" {
-// 0x800FBAF4 (4 bytes): fn_800FBAF4
-void fn_800FBAF4() {
-}
-}
-
-extern "C" {
-// 0x800FBAF8 (8 bytes): fn_800FBAF8
-void fn_800FBAF8() {
-}
-}
-
-extern "C" {
-// 0x800FBB00 (4 bytes): fn_800FBB00
-void fn_800FBB00() {
-}
-}
-
-extern "C" {
-// 0x800FBB04 (4 bytes): fn_800FBB04
-void fn_800FBB04() {
-}
-}
-
-extern "C" {
-// 0x800FBB08 (8 bytes): fn_800FBB08
-void fn_800FBB08() {
-}
-}
-
-extern "C" {
-// 0x800FBB10 (8 bytes): fn_800FBB10
-void fn_800FBB10() {
-}
-}
-
-extern "C" {
-// 0x800FBB18 (4 bytes): fn_800FBB18
-void fn_800FBB18() {
-}
-}
-
-extern "C" {
-// 0x800FBB1C (8 bytes): fn_800FBB1C
-void fn_800FBB1C() {
-}
-}
-
-extern "C" {
-// 0x800FBB24 (8 bytes): fn_800FBB24
-void fn_800FBB24() {
-}
-}
-
-extern "C" {
-// 0x800FBB2C (4 bytes): fn_800FBB2C
-void fn_800FBB2C() {
-}
-}
-
-extern "C" {
-// 0x800FBB30 (8 bytes): fn_800FBB30
-void fn_800FBB30() {
-}
-}
-
-extern "C" {
-// 0x800FBB38 (88 bytes): fn_800FBB38
-void fn_800FBB38() {
-}
-}
-
-// 0x800FBB90 (84 bytes): CMeshResource::__ct
-void CMeshResource::__ct() {
-}
-
-extern "C" {
-// 0x800FBBE4 (192 bytes): fn_800FBBE4
-void fn_800FBBE4() {
-}
-}
-
-extern "C" {
-// 0x800FBCA4 (112 bytes): fn_800FBCA4
-void fn_800FBCA4() {
-}
-}
-
-extern "C" {
-// 0x800FBD14 (140 bytes): fn_800FBD14
-void fn_800FBD14() {
-}
-}
-
-extern "C" {
-// 0x800FBDA0 (480 bytes): fn_800FBDA0
-void fn_800FBDA0() {
-}
-}
-
-extern "C" {
-// 0x800FBF80 (536 bytes): fn_800FBF80
-void fn_800FBF80() {
-}
-}
-
-extern "C" {
-// 0x800FC198 (1216 bytes): fn_800FC198
-void fn_800FC198() {
-}
-}
-
-extern "C" {
-// 0x800FC658 (296 bytes): fn_800FC658
-void fn_800FC658() {
-}
-}
-
-extern "C" {
-// 0x800FC780 (164 bytes): fn_800FC780
-void fn_800FC780() {
-}
-}
-
-extern "C" {
-// 0x800FC824 (224 bytes): fn_800FC824
-void fn_800FC824() {
-}
-}
-
-extern "C" {
-// 0x800FC904 (100 bytes): fn_800FC904
-void fn_800FC904() {
-}
-}
-
-extern "C" {
-// 0x800FC968 (168 bytes): fn_800FC968
-void fn_800FC968() {
-}
-}
-
-extern "C" {
-// 0x800FCA10 (272 bytes): fn_800FCA10
-void fn_800FCA10() {
-}
-}
-
-extern "C" {
-// 0x800FCB20 (164 bytes): fn_800FCB20
-void fn_800FCB20() {
-}
-}
-
-extern "C" {
-// 0x800FCBC4 (32 bytes): fn_800FCBC4
-void fn_800FCBC4() {
-}
-}
-
-extern "C" {
-// 0x800FCBE4 (152 bytes): fn_800FCBE4
-void fn_800FCBE4() {
-}
-}
-
-extern "C" {
-// 0x800FCC7C (116 bytes): fn_800FCC7C
-void fn_800FCC7C() {
-}
-}
-
-extern "C" {
-// 0x800FCCF0 (8 bytes): fn_800FCCF0
-void fn_800FCCF0() {
-}
-}
-
-extern "C" {
-// 0x800FCCF8 (64 bytes): fn_800FCCF8
-void fn_800FCCF8() {
-}
-}
-
-// 0x800FCD38 (884 bytes): CSplittingPlanes::Load
-void CSplittingPlanes::Load() {
-}
-
-extern "C" {
-// 0x800FD0AC (32 bytes): fn_800FD0AC
-void fn_800FD0AC() {
-}
-}
-
-extern "C" {
-// 0x800FD0CC (132 bytes): fn_800FD0CC
-void fn_800FD0CC() {
-}
-}
-
-extern "C" {
-// 0x800FD150 (200 bytes): fn_800FD150
-void fn_800FD150() {
-}
-}
-
-extern "C" {
-// 0x800FD218 (104 bytes): __ct__11CTimeEventsFP19CAnimationLinksList
-void __ct__11CTimeEventsFP19CAnimationLinksList() {
-}
-}
-
-extern "C" {
-// 0x800FD280 (88 bytes): __dt__11CTimeEventsFv
-void __dt__11CTimeEventsFv() {
-}
-}
-
-// 0x800FD2D8 (160 bytes): CTimeEvents::UpdateTimeEvents
-void CTimeEvents::UpdateTimeEvents() {
-}
-
-// 0x800FD378 (128 bytes): CTimeEvents::UpdateAnimationEvents
-void CTimeEvents::UpdateAnimationEvents() {
-}
-
-extern "C" {
-// 0x800FD3F8 (104 bytes): SetTimeLinksListPtr__11CTimeEventsFv
-void SetTimeLinksListPtr__11CTimeEventsFv() {
-}
-}
-
-extern "C" {
-// 0x800FD460 (100 bytes): fn_800FD460
-void fn_800FD460() {
-}
-}
-
-// 0x800FD4C4 (104 bytes): CTimeEvents::TriggerActorTimeLinks
-void CTimeEvents::TriggerActorTimeLinks() {
-}
-
-// 0x800FD52C (104 bytes): CTimeEvents::TriggerAnimationLinks
-void CTimeEvents::TriggerAnimationLinks() {
-}
-
-extern "C" {
-// 0x800FD594 (708 bytes): fn_800FD594
-void fn_800FD594() {
-}
-}
-
-extern "C" {
-// 0x800FD858 (496 bytes): fn_800FD858
-void fn_800FD858() {
-}
-}
-
-extern "C" {
-// 0x800FDA48 (296 bytes): fn_800FDA48
-void fn_800FDA48() {
-}
-}
-
-extern "C" {
-// 0x800FDB70 (328 bytes): fn_800FDB70
-void fn_800FDB70() {
-}
-}
-
-extern "C" {
-// 0x800FDCB8 (72 bytes): Install__21UncompressedAnimationFUiUi
-void Install__21UncompressedAnimationFUiUi() {
-}
-}
-
-extern "C" {
-// 0x800FDD00 (40 bytes): fn_800FDD00
-void fn_800FDD00() {
-}
-}
-
-extern "C" {
-// 0x800FDD28 (68 bytes): fn_800FDD28
-void fn_800FDD28() {
-}
-}
-
-extern "C" {
-// 0x800FDD6C (36 bytes): fn_800FDD6C
-void fn_800FDD6C() {
-}
-}
-
-extern "C" {
-// 0x800FDD90 (208 bytes): __ct__Q221UncompressedAnimation6CCacheFUiUi
-void __ct__Q221UncompressedAnimation6CCacheFUiUi() {
-}
-}
-
-extern "C" {
-// 0x800FDE60 (252 bytes): fn_800FDE60
-void fn_800FDE60() {
-}
-}
-
-extern "C" {
-// 0x800FDF5C (20 bytes): fn_800FDF5C
-void fn_800FDF5C() {
 }
 }
