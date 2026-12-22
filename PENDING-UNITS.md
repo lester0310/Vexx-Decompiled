@@ -18,6 +18,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B) | blocked: multi-function-recovery
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
+- [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
@@ -60,14 +61,15 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
 - [ ] platform_boot_hardware_init_suite | 1.7% | 7/116 fn | 25.9 KB | next: `fn_800035B4` 40.0% (4 B)
+- [ ] jinxed_game_level_suite | 1.7% | 6/147 fn | 26.8 KB | next: `fn_80155EB4` 50.0% (8 B) | PS2 name: `CJinxedGame::DefaultSoundUpdateDistance` (high)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] collision_spatial_traversal_suite | 1.5% | 4/106 fn | 25.4 KB | next: `fn_80118368` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.5% | 22/286 fn | 69.5 KB | next: `fn_800F34C8` 50.0% (8 B)
 - [ ] enemies_minigame_ai_camera | 1.5% | 9/64 fn | 16.0 KB | next: `fn_801F0F4C` 20.0% (20 B)
-- [ ] audio_driver_spu_hal_suite | 1.5% | 16/361 fn | 88.2 KB | next: `fn_80147B4C` 50.0% (8 B) | PS2 name: `AudioDriver::ReserveStreamBuffers` (low)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] scene_level_management_suite | 1.4% | 5/227 fn | 55.4 KB | next: `fn_80044D1C` 50.0% (8 B)
+- [ ] audio_driver_spu_hal_suite | 1.4% | 8/156 fn | 43.7 KB | next: `fn_80147B4C` 50.0% (8 B) | PS2 name: `AudioDriver::ReserveStreamBuffers` (low)
 - [ ] actor_spatial_grid_morph_suite | 1.2% | 12/286 fn | 86.8 KB | next: `fn_800DCC4C` 50.0% (8 B) | PS2 name: `CActorTypeList::BytesSavedFromAtrFiles` (high)
 - [ ] enemies_world_combat_tail | 1.2% | 20/240 fn | 76.7 KB | next: `fn_801F7760` 50.0% (8 B)
 - [ ] actor_hierarchy_behavior_suite | 1.2% | 13/355 fn | 114.1 KB | next: `fn_800B9FC8` 50.0% (8 B)
