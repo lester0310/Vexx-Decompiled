@@ -74,9 +74,9 @@ struct GxState {
     u32 scissorBottomRight;             // 252
     u32 textureOrder[8];                // 256
     u32 indirectOrder;                  // 288
-    u32 bpMask;                         // 292
-    u32 indirectMask;                   // 296
-    u32 textureStage;                   // 300
+    u32 indirectMask;                         // 292
+    u32 indirectScale0;                   // 296
+    u32 indirectScale1;                   // 300
     u32 colorCombiner[16];              // 304
     u32 alphaCombiner[16];              // 368
     u32 combinerSelect[8];              // 432
@@ -104,13 +104,19 @@ struct GxState {
     u32 normalType;                     // 1048
     u8 hasNormals;                      // 1052
     u8 hasBinormals;                    // 1053
-    u8 unknown1054[62];                 // 1054
+    int projectionType;                 // 1056
+    f32 projection[6];                  // 1060
+    f32 viewport[6];                    // 1084
+    u8 rangeEnabled;                    // 1108
+    f32 rangeSide;                      // 1112
     u32 textureImage[8];                // 1116
     u32 textureMode[8];                 // 1148
     u32 stageTexture[16];               // 1180
     u32 manualScale;                    // 1244
     u32 stageCoordinates;               // 1248
-    u32 unknown1252[3];                 // 1252
+    int perfSource0;                    // 1252
+    int perfSource1;                    // 1256
+    u32 perfSelect;                     // 1260
     u8 inDisplayList;                   // 1264
     u8 saveContext;                     // 1265
     u8 flushNeeded;                     // 1266

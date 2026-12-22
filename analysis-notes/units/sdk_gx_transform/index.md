@@ -1,0 +1,18 @@
+---
+unit: game/sdk_gx_transform
+symbol: fn_8002EE64
+status: open
+score: 12/15
+updated: 2026-12-22
+levers: [codewarrior-sdk]
+---
+
+# sdk_gx_transform
+
+## Summary
+
+Dolphin SDK, graphics transforms: 0x8002EE64 - 0x8002F458. One original file, split from `platform_gx_pipeline_hal_suite`.
+
+## Attempts
+
+- 2026-12-22: 12 of 15 functions are byte exact in the standalone comparison. The other three, `fn_8002EFB0`, `fn_8002EFE4` and `fn_8002F018`, copy matrices to the graphics pipe with paired-single loads and stores, which only assembly can produce; they need an approved entry in `docs/asm-exceptions.md`. The functions after them were compiled with the peephole optimizer off (`#pragma peephole off`): CodeWarrior leaves it off after an assembly function. The constants (0x803209F8 - 0x80320A10) are not claimed yet.

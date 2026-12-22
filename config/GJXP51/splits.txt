@@ -300,8 +300,28 @@ game/sdk_gx_texture.cpp:
 	.sdata      start:0x8031FF30 end:0x8031FF70
 	.sdata2     start:0x80320928 end:0x80320950
 
+game/sdk_gx_bump.cpp:
+	.text       start:0x8002D614 end:0x8002DCE4
+	.sdata2     start:0x80320960 end:0x80320964
+
+game/sdk_gx_tev.cpp:
+	.text       start:0x8002DCE4 end:0x8002E71C
+	.data       start:0x802A1E10 end:0x802A1E38
+
+game/sdk_gx_pixel.cpp:
+	.text       start:0x8002E71C end:0x8002EE64
+	.data       start:0x802A1E38 end:0x802A1E58
+	.sdata2     start:0x80320998 end:0x803209C8
+
+game/sdk_gx_transform.cpp:
+	.text       start:0x8002EE64 end:0x8002F458
+
+game/sdk_gx_perf.cpp:
+	.text       start:0x8002F458 end:0x8002FE4C
+	.data       start:0x802A1E58 end:0x802A1FA0
+
 game/platform_gx_pipeline_hal_suite.cpp:
-	.text       start:0x8002D614 end:0x80030B14
+	.text       start:0x8002FE4C end:0x80030B14
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C
