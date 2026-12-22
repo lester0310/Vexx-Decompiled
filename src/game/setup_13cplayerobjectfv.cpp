@@ -1,236 +1,446 @@
-extern "C" {
-extern void* _g_JinxedGame;
-extern const char lbl_80279E4C[]; // "Could not find entrance point '%s'"
-extern const char lbl_80279E70[]; // "There was more than one entrance point '%s'"
-extern const char lbl_80279E3C[]; // "CarryingObject"
-extern const char lbl_80273BF4[]; // "$\\Data\\History\\Game.hst"
-extern const char lbl_802770E8[]; // ""
-extern const void* lbl_80279B6C;
-extern const float lbl_80279E9C; // 0.0f
-extern const float lbl_80279EA0; // 0.5f
-extern const float lbl_80279EA4; // 0.0174533f
-extern const float lbl_80279EA8; // 12.0f
-extern const float lbl_80279EAC; // 40.0f
-extern const float lbl_80279EB0; // 1.0f
-extern const float lbl_80279EB4; // -1.0f
-extern const double lbl_80279EB8; // 4.5036e+15 (magic double)
-extern const float lbl_802A7A40; // 2.85f
-extern void* lbl_8031E3A0;
-extern void* lbl_8031E410;
-extern void* g_PlayerParameters;
+// Vexx (GJXP51) - CPlayerObject::Setup
+// Address: 0x80167D38 - 0x80168304 (size 0x5CC)
+// Symbol: Setup__13CPlayerObjectFv
+//
+// Owns .rodata 0x80279EA0-0x80279EC0, so those float constants must stay literals. The 0.0 and the strings
+// before it start at an address that is not a multiple of 8 and stay external.
+// Class and member names are descriptive.
 
-void fn_8011B008(void*, int, int);
-void BuildAngles__15CSchizoRotationFRC10quaternion(void* angles, const void* quat);
-void SetRotations__6CActorFfff(void* actor, float x, float y, float z);
-void SetCollides__6CActorFi(void* actor, int collides);
-void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int setting);
-void* FindHistoryItem__10CHistoriesCFPCcUs(void* hist, const char* name, unsigned short id);
-int FollowBehavior__13CJinxedCameraCFv(void* cam);
-int FindIndex__10CHotPointsCFPCc(void* hp, const char* name);
-void fn_802518F0(void*, const void*, int);
-void clear__Q25x_std6stringFv(void* str);
-void FirstActorByName__10CActorTreeCFPCc(void* outActor, void* tree, const char* name);
-void LogWarning__5CGameFPCce(void* game, const char* fmt, ...);
-void SetPosition__6CActorFRC7vector3(void* actor, const void* pos);
-void SetRotations__6CActorFRC7radian3(void* actor, const void* rot);
-void* fn_80197AB0(void* player);
-void __as__Q25x_std6stringFPCc(void* str, const char* s);
-void Setup__6CActorFv(void* actor);
-void fn_8020EA20(void*, void*, int, void*, int);
-void UseGroundInfo__6CActorFi(void* actor, int use);
-void InitializeInventory__13CPlayerObject(void* player);
-void fn_801683AC(void* player, void* context);
-int fn_8015936C(void*);
-void* __nw__FUi(unsigned int size);
-void fn_8015A148(void*, int);
-void fn_8015938C(void*, void*);
-void fn_801A0C3C(void*);
-void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
-void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent);
-void safe_spawn_text_message(void* actor, const char* text, void* color, int a3, int a4, int a5, float f1, const void* pColor);
-void fn_80168304(void* player);
-int HealthInHistory__13CPlayerObject(void* player);
-const int* fn_80225DFC(const int* a, const int* b);
-void fn_800CB864(void* player, int, int, float);
-void SetHealthInHistory__13CPlayerObjecti(void* player, int health);
-
-struct Vec3 {
+struct vector3 {
     float x, y, z;
+
+    vector3() {}
 };
 
-void Setup__13CPlayerObjectFv(char* self) {
-    char* jinxed = *(char**)_g_JinxedGame;
-    fn_8011B008(self + 2248, 0, 0);
+struct radian3 {
+    float x, y, z;
 
-    *(void**)(self + 14384) = self;
+    radian3() {}
+};
 
-    Vec3 rotAngles;
-    if (*(void**)(self + 244) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&rotAngles, self + 248);
-    } else {
-        rotAngles = *(Vec3*)(self + 264);
+struct quaternion {
+    float x, y, z, w;
+};
+
+struct color {
+    unsigned char r, g, b, a;
+
+    color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) {
+        a = a_;
+        b = b_;
+        g = g_;
+        r = r_;
     }
+};
 
-    SetRotations__6CActorFfff(self, lbl_80279E9C, rotAngles.y, lbl_80279E9C);
-    char* level = *(char**)(self + 88);
+struct CActor;
+struct CPlayerObject;
+struct CActorTree;
+struct CHistories;
+struct CHistoryItem;
+struct CHotPoints;
+struct CModeStack;
+
+struct CGame {
+    char pad0[176];
+    CHistories* m_histories; // 176
+    char padB4[276 - 180];
+    int m_276;
+    char pad118[468 - 280];
+    CModeStack* m_modes;     // 468
+};
+
+struct CLevel {
+    char pad0[72];
+    int m_flags;             // 72
+    char pad4C[168 - 76];
+    const char* m_entrance;  // 168
+    CActorTree* m_actors;    // 172
+};
+
+struct CModel {
+    char pad0[68];
+    CHotPoints* m_hotPoints; // 68
+};
+
+struct CPhysics {
+    char pad0[12];
+    float m_gravity;         // 12
+    float m_mass;            // 16
+    float m_friction;        // 20
+    float m_bounce;          // 24
+};
+
+struct CString {
+    char data[20];
+};
+
+struct CName {
+    char data[20];
+};
+
+struct safe_ptr {
+    CActor* m_actor;
+    safe_ptr* m_next;
+    safe_ptr* m_previous;
+};
+
+struct CCollision {
+    char data[104];
+};
+
+struct CRange {
+    int m_low;
+    int m_high;
+};
+
+struct CPlayerParameters {
+    char pad0[1252 - 656];
+    float m_sightRange; // 596
+    float m_sightAngle; // 600
+    char pad25C[672 - 604];
+};
+
+extern "C" {
+radian3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+}
+
+struct CActor {
+    char pad0[68];
+    int m_filterFlags;        // 68
+    vector3 m_position;       // 72
+    char pad54[88 - 84];
+    CLevel* m_level;          // 88
+    char pad5C[244 - 92];
+    int m_isQuaternion;       // 244
+    quaternion m_quaternion;  // 248
+    radian3 m_angles;         // 264
+    CPhysics* m_physics;      // 276
+    char pad118[456 - 280];
+    CActor* m_nextNamesake;   // 456
+    char pad1CC[508 - 460];
+    CModel* m_model;          // 508
+    char pad200[608 - 512];
+
+    virtual void slot001();
+    virtual void slot002();
+    virtual void slot003();
+    virtual void slot004();
+    virtual void slot005();
+    virtual void slot006();
+    virtual void slot007();
+    virtual void slot008();
+    virtual void slot009();
+    virtual void slot010();
+    virtual void slot011();
+    virtual void slot012();
+    virtual void slot013();
+    virtual void slot014();
+    virtual void slot015();
+    virtual void slot016();
+    virtual void slot017();
+    virtual void slot018();
+    virtual void slot019();
+    virtual void slot020();
+    virtual void slot021();
+    virtual void slot022();
+    virtual void slot023();
+    virtual void slot024();
+    virtual void slot025();
+    virtual void slot026();
+    virtual void slot027();
+    virtual void slot028();
+    virtual void slot029();
+    virtual void slot030();
+    virtual void slot031();
+    virtual void slot032();
+    virtual void slot033();
+    virtual void slot034();
+    virtual void slot035();
+    virtual void slot036();
+    virtual void slot037();
+    virtual void slot038();
+    virtual void slot039();
+    virtual void slot040();
+    virtual void slot041();
+    virtual void slot042();
+    virtual void slot043();
+    virtual void slot044();
+    virtual void slot045();
+    virtual void slot046();
+    virtual void slot047();
+    virtual void slot048();
+    virtual void slot049();
+    virtual void slot050();
+    virtual void slot051();
+    virtual void slot052();
+    virtual void slot053();
+    virtual void slot054();
+    virtual void slot055();
+    virtual void slot056();
+    virtual void slot057();
+    virtual void slot058();
+    virtual void slot059();
+    virtual void slot060();
+    virtual void slot061();
+    virtual void slot062();
+    virtual void slot063();
+    virtual void slot064();
+    virtual void slot065();
+    virtual void slot066();
+    virtual void slot067();
+    virtual void slot068();
+    virtual void slot069();
+    virtual void slot070();
+    virtual void slot071();
+    virtual void slot072();
+    virtual void slot073();
+    virtual void slot074();
+    virtual void slot075();
+    virtual void SetState(int); // +608
+    virtual void slot077();
+    virtual void slot078();
+    virtual void slot079();
+    virtual void slot080();
+    virtual void slot081();
+    virtual void slot082();
+    virtual void slot083();
+    virtual void slot084();
+    virtual void slot085();
+    virtual void slot086();
+    virtual void slot087();
+    virtual void slot088();
+    virtual void slot089();
+    virtual void slot090();
+    virtual void slot091();
+    virtual void slot092();
+    virtual void slot093();
+    virtual void slot094();
+    virtual void slot095();
+    virtual void slot096();
+    virtual void slot097();
+    virtual void slot098();
+    virtual void slot099();
+    virtual void slot100();
+    virtual void slot101();
+    virtual void slot102();
+    virtual void slot103();
+    virtual void PlayerEntered(CPlayerObject*, int); // +832
+    virtual void PlayerStarted(CPlayerObject*, int, int, int); // +840
+
+    radian3 Rotations() const {
+        if (m_isQuaternion) {
+            return BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        }
+        return m_angles;
+    }
+};
+
+struct CActorIterator {
+    CActor* m_actor;
+
+    operator CActor*() const { return m_actor; }
+    CActorIterator& operator++() {
+        m_actor = m_actor->m_nextNamesake;
+        return *this;
+    }
+};
+
+struct CSight {
+    int m_0;
+    CActor* m_owner;     // 4
+    float m_angle;       // 8
+    float m_rangeSquared; // 12
+
+};
+
+struct CTrail {
+    char pad0[84];
+    int m_84;
+
+    void Stop() { m_84 = 0; }
+};
+
+struct CPlayerObject : CActor {
+    char pad264[648 - 612];
+    void* m_648;
+    char pad28C[656 - 652];
+    CPlayerParameters m_parameters; // 656
+    CName m_name;             // 1328
+    char pad544[1456 - 1348];
+    CHistoryItem* m_1456;
+    CHistoryItem* m_1460;
+    CHistoryItem* m_1464;
+    char pad5BC[2080 - 1468];
+    CString m_entrance;       // 2080
+    char pad834[2180 - 2100];
+    float m_startHeight;      // 2180
+    char pad888[2248 - 2184];
+    CCollision m_ground;      // 2248
+    char pad930[2804 - 2352];
+    CHistoryItem* m_2804;
+    char padAF8[2840 - 2808];
+    CSight m_sight;           // 2840
+    char padB28[2884 - 2856];
+    safe_ptr m_message;       // 2884
+    char padB50[3380 - 2896];
+    int m_carryPoint;         // 3380
+    char padD38[3616 - 3384];
+    int m_3616;
+    char padE24[3832 - 3620];
+    char m_3832[3944 - 3832];
+    CTrail m_trail;           // 3944
+    char padFC0[14304 - 4032];
+    vector3 m_14304;
+    vector3 m_14316;
+    char pad37F8[14384 - 14328];
+    CPlayerObject* m_14384;
+    char pad3834[14404 - 14388];
+    int m_14404;
+    int m_14408;
+    int m_14412;
+
+    bool HasName() const {
+        bool result = true;
+        if (!m_648) {
+            result = false;
+        }
+        return result;
+    }
+};
+
+extern "C" {
+extern CGame* _g_JinxedGame;
+extern CPlayerParameters g_PlayerParameters;
+extern const char lbl_80273BF4[]; // "$\Data\History\Game.hst"
+extern const char lbl_802770E8[]; // ""
+extern const char lbl_80279B6C[];
+extern const char lbl_80279E3C[]; // "CarryingObject"
+extern const char lbl_80279E4C[]; // "Could not find entrance point '%s'"
+extern const char lbl_80279E70[]; // "There was more than one entrance point '%s'"
+extern const float lbl_80279E9C;  // 0.0f
+extern float lbl_802A7A40;        // 2.85f
+extern CRange lbl_8031E3A0;
+extern vector3 lbl_8031E410;      // the origin
+
+void fn_8011B008(CCollision*, int, int);
+void SetRotations__6CActorFfff(CActor*, float, float, float);
+void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+void SetCollides__6CActorFi(CActor*, int);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
+void UseGroundInfo__6CActorFi(CActor*, int);
+void Setup__6CActorFv(CActor*);
+CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
+int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
+int FindIndex__10CHotPointsCFPCc(const CHotPoints*, const char*);
+void fn_802518F0(void*, const char*, int);
+void clear__Q25x_std6stringFv(CString*);
+void __as__Q25x_std6stringFPCc(CString*, const char*);
+CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+CActor* fn_80197AB0(CPlayerObject*);
+void fn_8020EA20(void*, CPlayerObject*, int, CRange, int);
+void InitializeInventory__13CPlayerObject(CPlayerObject*);
+void fn_801683AC(CPlayerObject*, CLevel*);
+int fn_8015936C(CModeStack*);
+void fn_8015938C(CModeStack*, void*);
+void* __nw__FUi(unsigned int);
+void* fn_8015A148(void*, int);
+CActor* fn_801A0C3C(void*);
+int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
+int SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
+void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(CActor*, const char*, color, CActor*, int, int, int, float, const color*, int);
+void fn_80168304(CPlayerObject*);
+int HealthInHistory__13CPlayerObject(CPlayerObject*);
+const int& fn_80225DFC(const int&, const int&); // max
+void fn_800CB864(CPlayerObject*, int, int, float);
+void SetHealthInHistory__13CPlayerObjecti(CPlayerObject*, int);
+}
+
+// Prepares the player for a level: history items, entrance point, physics, inventory and health.
+extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
+    CGame* game = _g_JinxedGame;
+    fn_8011B008(&self->m_ground, 0, 0);
+    self->m_14384 = self;
+    float heading = self->Rotations().y;
+    SetRotations__6CActorFfff(self, lbl_80279E9C, heading, lbl_80279E9C);
+    CLevel* level = self->m_level;
     SetCollides__6CActorFi(self, 1);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x10000);
-    *(int*)(self + 68) |= 0xa000;
+    self->m_filterFlags |= 0xA000;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
-
-    *(float*)(self + 2180) = *(float*)(self + 76) + lbl_80279EA0;
-
-    void* histories = *(void**)(jinxed + 176);
-    *(void**)(self + 1456) = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 1);
-    *(void**)(self + 1460) = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 2);
-    *(void**)(self + 1464) = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 130);
-    *(void**)(self + 2804) = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 66);
-
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 88)) & 16) == 0) {
-        char* p508 = *(char**)(self + 508);
-        *(int*)(self + 3380) = FindIndex__10CHotPointsCFPCc(*(void**)(p508 + 68), lbl_80279E3C);
+    self->m_startHeight = self->m_position.y + 0.5f;
+    self->m_1456 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 1);
+    self->m_1460 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 2);
+    self->m_1464 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 130);
+    self->m_2804 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 66);
+    if (!(FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16)) {
+        self->m_carryPoint = FindIndex__10CHotPointsCFPCc(self->m_model->m_hotPoints, lbl_80279E3C);
     }
-
-    if (*(void**)(self + 648) == 0) {
-        fn_802518F0(self + 1328, lbl_80279B6C, 11);
+    if (!self->HasName()) {
+        fn_802518F0(&self->m_name, lbl_80279B6C, 11);
     }
-
-    void* p2080 = self + 2080;
-    const char* entranceName = *(const char**)(*(char**)(self + 88) + 168);
-    clear__Q25x_std6stringFv(p2080);
-
-    if (entranceName != 0 && entranceName[0] != '\0') {
-        void* found = 0;
-        FirstActorByName__10CActorTreeCFPCc(&found, *(void**)(*(char**)(self + 88) + 172), entranceName);
-        char* pt = (char*)found;
-        if (pt == 0) {
-            LogWarning__5CGameFPCce(jinxed, lbl_80279E4C, entranceName);
+    const char* entrance = self->m_level->m_entrance;
+    clear__Q25x_std6stringFv(&self->m_entrance);
+    if (entrance && *entrance) {
+        CActorIterator it = FirstActorByName__10CActorTreeCFPCc(self->m_level->m_actors, entrance);
+        CActor* point = it;
+        if (!point) {
+            LogWarning__5CGameFPCce(game, lbl_80279E4C, entrance);
         } else {
-            SetPosition__6CActorFRC7vector3(self, pt + 72);
-            Vec3 entranceRot;
-            if (*(void**)(pt + 244) != 0) {
-                BuildAngles__15CSchizoRotationFRC10quaternion(&entranceRot, pt + 248);
-            } else {
-                entranceRot = *(Vec3*)(pt + 264);
+            SetPosition__6CActorFRC7vector3(self, point->m_position);
+            SetRotations__6CActorFRC7radian3(self, point->Rotations());
+            ++it;
+            if (it) {
+                LogWarning__5CGameFPCce(game, lbl_80279E70, entrance);
             }
-            SetRotations__6CActorFRC7radian3(self, &entranceRot);
-
-            if (*(void**)((char*)found + 456) != 0) {
-                found = *(void**)((char*)found + 456);
-                LogWarning__5CGameFPCce(jinxed, lbl_80279E70, entranceName);
-            }
-
-            char* cam = (char*)fn_80197AB0(self);
-            char* vtbl = *(char**)(cam + 608);
-            typedef void (*VFn832)(void*, void*, int);
-            VFn832 fn832 = *(VFn832*)(vtbl + 836);
-            fn832(cam + *(short*)(vtbl + 832), self, 1);
-
-            __as__Q25x_std6stringFPCc(p2080, entranceName);
+            fn_80197AB0(self)->PlayerEntered(self, 1);
+            __as__Q25x_std6stringFPCc(&self->m_entrance, entrance);
         }
     }
-
     Setup__6CActorFv(self);
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 4096);
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x1000);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x40000);
-
-    char* p2840 = self + 2840;
-    *(void**)(p2840 + 4) = self;
-    *(float*)(p2840 + 8) = *(float*)(self + 1256) * lbl_80279EA4;
-    *(float*)(p2840 + 12) = *(float*)(self + 1252) * *(float*)(self + 1252);
-
-    int param32[2];
-    param32[0] = *(int*)&lbl_8031E3A0;
-    param32[1] = *((int*)&lbl_8031E3A0 + 1);
-    fn_8020EA20(self + 3832, self, 1, param32, 0);
-
-    *(int*)(self + 14404) = 0;
-    *(int*)(self + 14412) = 0;
-    *(int*)(self + 14408) = 1;
-    *(int*)(self + 3944 + 84) = 0;
-
-    int* p410 = (int*)&lbl_8031E410;
-    *(int*)(self + 14304) = p410[0];
-    *(int*)(self + 14304 + 8) = p410[2];
-    *(int*)(self + 14304 + 4) = p410[1];
-
-    *(int*)(self + 14316) = p410[0];
-    *(int*)(self + 14316 + 8) = p410[2];
-    *(int*)(self + 14316 + 4) = p410[1];
-
-    int* dst = (int*)&g_PlayerParameters;
-    int* src = (int*)(self + 656);
-    for (int i = 0; i < 28; ++i) {
-        dst[i * 6 + 0] = src[i * 6 + 0];
-        dst[i * 6 + 1] = src[i * 6 + 1];
-        dst[i * 6 + 2] = src[i * 6 + 2];
-        dst[i * 6 + 3] = src[i * 6 + 3];
-        dst[i * 6 + 4] = src[i * 6 + 4];
-        dst[i * 6 + 5] = src[i * 6 + 5];
-    }
-
+    CSight& sight = self->m_sight;
+    sight.m_owner = self;
+    sight.m_angle = self->m_parameters.m_sightAngle * 0.017453292f;
+    sight.m_rangeSquared = self->m_parameters.m_sightRange * self->m_parameters.m_sightRange;
+    fn_8020EA20(self->m_3832, self, 1, lbl_8031E3A0, 0);
+    self->m_14404 = 0;
+    self->m_14412 = 0;
+    self->m_14408 = 1;
+    self->m_trail.Stop();
+    self->m_14304 = lbl_8031E410;
+    self->m_14316 = lbl_8031E410;
+    g_PlayerParameters = self->m_parameters;
     UseGroundInfo__6CActorFi(self, 1);
     InitializeInventory__13CPlayerObject(self);
-
-    float f0;
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 88)) & 16) != 0) {
-        f0 = lbl_80279EA8;
-    } else {
-        f0 = lbl_80279EAC;
-    }
-
-    char* p276 = *(char**)(self + 276);
-    *(float*)(p276 + 16) = f0;
-    *(float*)(p276 + 12) = lbl_802A7A40;
-    *(float*)(p276 + 20) = lbl_80279EB0;
-    *(float*)(p276 + 24) = lbl_80279E9C;
-
+    float mass = FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16 ? 12.0f : 40.0f;
+    self->m_physics->m_mass = mass;
+    self->m_physics->m_gravity = lbl_802A7A40;
+    self->m_physics->m_friction = 1.0f;
+    self->m_physics->m_bounce = lbl_80279E9C;
     fn_801683AC(self, level);
-
-    *(int*)(self + 3616) = 0;
-
-    void* r30 = *(void**)(jinxed + 468);
-    if (fn_8015936C(r30) == 0) {
-        void* nw = __nw__FUi(680);
-        fn_8015A148(nw, 0);
-        fn_8015938C(r30, nw);
+    self->m_3616 = 0;
+    CModeStack* modes = game->m_modes;
+    if (!fn_8015936C(modes)) {
+        fn_8015938C(modes, fn_8015A148(__nw__FUi(680), 0));
     }
-
-    if ((*(int*)(*(char**)(self + 88) + 72) & 1) != 0) {
-        char* spawned = (char*)__nw__FUi(696);
-        fn_801A0C3C(spawned);
-        link__t8safe_ptr1Z6CActorP6CActor(self + 2884, spawned);
-        SpawnActor__6CLevelFP6CActorP6CActor(level, spawned, 0);
-
-        char colorBytes[4];
-        colorBytes[3] = 0;
-        colorBytes[2] = 0;
-        colorBytes[1] = 0;
-        colorBytes[0] = 0;
-        safe_spawn_text_message(spawned, lbl_802770E8, colorBytes, 0, 0, 0, lbl_80279EB4, 0);
+    if (self->m_level->m_flags & 1) {
+        CActor* message = fn_801A0C3C(__nw__FUi(696));
+        link__t8safe_ptr1Z6CActorP6CActor(&self->m_message, message);
+        SpawnActor__6CLevelFP6CActorP6CActor(level, message, 0);
+        Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(message, lbl_802770E8, color(0, 0, 0, 0), 0, 0, 0, 0, -1.0f, 0, 0);
     }
-
-    char* vtbl = *(char**)(self + 608);
-    typedef void (*VFn608)(void*, int);
-    VFn608 fn608 = *(VFn608*)(vtbl + 612);
-    fn608(self + *(short*)(vtbl + 608), 1);
-
+    self->SetState(1);
     fn_80168304(self);
-
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 88)) & 16) != 0) {
-        char* cam = (char*)fn_80197AB0(self);
-        char* camVtbl = *(char**)(cam + 608);
-        typedef void (*VFn840)(void*, void*, int, int, int);
-        VFn840 fn840 = *(VFn840*)(camVtbl + 844);
-        fn840(cam + *(short*)(camVtbl + 840), self, 1, 0, 1);
+    if (FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16) {
+        fn_80197AB0(self)->PlayerStarted(self, 1, 0, 1);
     } else {
-        int h = HealthInHistory__13CPlayerObject(self);
-        int one = 1;
-        int healthVal = *fn_80225DFC(&h, &one);
-        fn_800CB864(self, 1, 1, (float)healthVal);
-        SetHealthInHistory__13CPlayerObjecti(self, healthVal);
+        int health = fn_80225DFC(HealthInHistory__13CPlayerObject(self), 1);
+        fn_800CB864(self, 1, 1, (float)health);
+        SetHealthInHistory__13CPlayerObjecti(self, health);
     }
-
-    *(int*)(jinxed + 276) = 0;
-}
+    game->m_276 = 0;
 }

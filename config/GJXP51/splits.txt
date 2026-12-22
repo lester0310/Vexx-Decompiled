@@ -1205,6 +1205,7 @@ game/fn_80167990.cpp:
 
 game/setup_13cplayerobjectfv.cpp:
 	.text       start:0x80167D38 end:0x80168304
+	.rodata     start:0x80279EA0 end:0x80279EC0
 
 game/player_actor_query.cpp:
 	.text       start:0x80168304 end:0x801683AC
