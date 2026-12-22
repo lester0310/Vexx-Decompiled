@@ -26,7 +26,7 @@ A *unit* is the path under `src/` without `.cpp`, e.g. `game/fn_801ae710`.
 | Build chain and gates | `tools/` root (`project.py`, `wibo`, `symfix.py`, `verify_unit.py`, `asmcheck.py`, `generate_dashboard.py`, `gen_pending_units.py`) |
 | Diff and dump tools | `tools/diff/` |
 | Shape search (prober, permuter, near-match kit) | `tools/search/`, `tools/decomp-permuter/` |
-| PS2 name matcher | `tools/names/` |
+| PS2 name matcher and PS2 disassembler (`ps2_disasm.py`) | `tools/names/` |
 | Tool tests | `tests/` (`python3 -m unittest discover -s tests`) |
 
 Rebuild one object with `ninja build/GJXP51/src/game/<name>.o`; print its

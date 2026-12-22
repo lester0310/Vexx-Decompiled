@@ -1,15 +1,36 @@
-// Vexx (GJXP51) - fog
+// Vexx (GJXP51) - distance fog: CFog and the CFogManager base class
 // Address: 0x80125B3C - 0x8012658C, 22 functions.
+// Class, method and argument names come from the PS2 build's symbols.
 
-extern "C" {
-extern void fn_80231544(void*);
-extern void __builtin_delete(void*);
-extern const float lbl_8026EABC;
+// The CFogManager table is linked from the retail data section, not emitted here.
+#pragma interface
 
-struct FogRGBA {
+// Strings of the inline functions in x_debug.hpp, emitted by this file.
+extern const char kDebugStrings[76] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+
+class CTextFileParser;
+
+enum { PROPERTY_END = 0, PROPERTY_FLAGS = 4, PROPERTY_FLOAT = 13 };
+
+struct CProperty {
+    const char* name;
+    int type;
+    int offset;
+    int extra;
+};
+
+struct color {
+    unsigned int value;
+
+    color() {}
+    color(unsigned int v) : value(v) {}
+};
+
+// Byte views of a color. Each constructor stores in the order that retail does.
+struct clamped_color {
     unsigned char r, g, b, a;
 
-    FogRGBA(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
+    clamped_color(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
         r = red;
         a = alpha;
         g = green;
@@ -17,50 +38,22 @@ struct FogRGBA {
     }
 };
 
-// 0x80125B3C (220 bytes): convert normalized fog channels to an opaque color.
-FogRGBA fn_80125B3C(const void* self) {
-    const float* channels = (const float*)self;
-    int r = (int)(channels[5] * lbl_8026EABC);
-    int g = (int)(channels[6] * lbl_8026EABC);
-    int b = (int)(channels[7] * lbl_8026EABC);
-    return FogRGBA(r < 0 ? 0 : r > 255 ? 255 : r,
-                   g < 0 ? 0 : g > 255 ? 255 : g,
-                   b < 0 ? 0 : b > 255 ? 255 : b, 255);
-}
-extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
-extern char lbl_8026EAD8[];
-extern char lbl_8026EB28[];
+struct packed_color {
+    unsigned char r, g, b, a;
 
-struct FogColorVec {
-    float r, g, b;
+    packed_color(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
+        a = alpha;
+        r = red;
+        g = green;
+        b = blue;
+    }
 };
 
-struct FogColorProps {
-    int f00;
-    float f04, f08, f0c;
-    int color;
-    FogColorVec colorVec;
-    float rate;
-    float f24, f28, f2c;
-    int activeColor;
-};
-
-struct FogParserVtable {
-    char pad[368];
-    short thisOffset;
-    short index;
-    int (*getColor)(void*, void*, int*);
-};
-
-struct FogParser {
-    FogParserVtable* vtable;
-};
-
-// Packed colour, stored low byte first.
-struct FogPackedColor {
+// The parser returns a color with its bytes reversed.
+struct reversed_color {
     unsigned char a, b, g, r;
 
-    FogPackedColor(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
+    reversed_color(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
         r = red;
         g = green;
         b = blue;
@@ -68,406 +61,391 @@ struct FogPackedColor {
     }
 };
 
-static inline void unpack_fog_color(FogColorVec* out, unsigned int color) {
-    out->r = (color >> 24) / 255.0f;
-    out->g = ((color >> 16) & 0xff) / 255.0f;
-    out->b = ((color >> 8) & 0xff) / 255.0f;
-}
-
-// 0x80125C18 (340 bytes): fn_80125C18
-int fn_80125C18(void* self, void* parserArg) {
-    FogColorProps* props = (FogColorProps*)self;
-    FogParser* parser = (FogParser*)parserArg;
-    int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, props, lbl_8026EAD8) != 0) {
-        props->f24 = props->f08;
-        props->f28 = props->f0c;
-        props->f2c = props->f04;
-        handled = 1;
-    } else {
-        int value;
-        if (parser->vtable->getColor((char*)parser + parser->vtable->thisOffset, lbl_8026EB28, &value) != 0) {
-            unsigned int bits = value;
-            FogPackedColor packed(bits >> 24, bits >> 16, bits >> 8, bits);
-            props->color = *(int*)&packed;
-            unpack_fog_color(&props->colorVec, props->color);
-            props->activeColor = props->color;
-            handled = 1;
-        }
-    }
-    return handled;
-}
-extern void* _g_pFogManager;
-
-struct FogManagerView {
-    int pad[17];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void SetFog(float nearDist, float farDist, float density);
-};
-
-struct FogSettings {
-    float f0;
-    float density;
-    float nearDist;
-    float farDist;
-};
-
-static inline float clamp_fog_density(float value, float low, float high) {
-    return value <= low ? low : (value >= high ? high : value);
-}
-
-static inline float fog_far_distance(float nearDist, float farDist, float density) {
-    if (density > 0.01f) {
-        farDist = nearDist + (farDist - nearDist) / density;
-    }
-    return farDist;
-}
-
-// 0x80125D6C (232 bytes): ApplyDistanceFogSettings__4CFogCFv — clamp density
-// to [lbl_8026EB3C, lbl_8026EB40] and dispatch virtual fog-range call on
-// _g_pFogManager->vtable[+64/+68].
-void ApplyDistanceFogSettings__4CFogCFv(void* self) {
-    const FogSettings* fog = (const FogSettings*)self;
-    FogManagerView* manager = (FogManagerView*)_g_pFogManager;
-    if (manager != 0) {
-        float clamped = clamp_fog_density(fog->density, 0.0f, 1.0f);
-        float density = fog->density;
-        if (clamped == 1.0f || clamped < 0.01f) {
-            manager->SetFog(fog->nearDist, fog->farDist, clamped);
-        } else {
-            manager->SetFog(fog->nearDist,
-                            fog_far_distance(fog->nearDist, fog->farDist, density), density);
-        }
-    }
-}
-}
-
-struct FogColorArg {
+struct color_arg {
     int value;
-    FogColorArg(int v) : value(v) {}
-    FogColorArg(const FogColorArg& other) : value(other.value) {}
+
+    color_arg(int v) : value(v) {}
+    color_arg(const color_arg& other) : value(other.value) {}
 };
 
-// Same channels as FogRGBA, but alpha is stored first.
-struct FogOpaqueColor {
-    unsigned char r, g, b, a;
+struct vector3 {
+    float x, y, z;
 
-    FogOpaqueColor(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) {
-        a = alpha;
-        r = red;
-        g = green;
-        b = blue;
+    vector3() {}
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
     }
 };
-extern "C" FogColorVec fog_color_to_vec(const FogColorArg&) __asm__("fn_8022B8E0");
 
-static inline float fog_abs(float value) {
+struct parser_vtable {
+    char unused[368];
+    short offset;
+    short index;
+    int (*GetColor)(void*, const char*, color*);
+};
+
+struct parser_view {
+    parser_vtable* vtable;
+};
+
+extern "C" {
+void fn_80231544(vector3*);
+int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
+vector3 color_to_rgb(const color_arg&) __asm__("fn_8022B8E0");
+}
+
+static inline float absolute(float value) {
     if (value < 0.0f) {
         value = -value;
     }
     return value;
 }
 
-static inline FogOpaqueColor pack_fog_color(const FogColorVec& v) {
-    return FogOpaqueColor((unsigned char)(int)(v.r * 255.99f), (unsigned char)(int)(v.g * 255.99f),
-                          (unsigned char)(int)(v.b * 255.99f), 255);
+static inline float clamp(float value, float low, float high) {
+    return value <= low ? low : (value >= high ? high : value);
 }
 
-extern "C" {
-// 0x80125E54 (796 bytes): fn_80125E54
-void fn_80125E54(void* self) {
-    FogColorProps* fog = (FogColorProps*)self;
-    if (fog->f08 != fog->f24) {
-        fog->f08 += (fog->f24 - fog->f08) * fog->rate;
-        if (fog_abs(fog->f08 - fog->f24) <= 0.1f) {
-            fog->f08 = fog->f24;
+class CFog {
+public:
+    static const CProperty MemberProperties[];
+
+    unsigned int m_Flags;
+    float m_Thickness;
+    float m_Start;
+    float m_End;
+    color m_Color;
+    vector3 m_RGB;
+    float m_Rate;
+    float m_DesiredStart;
+    float m_DesiredEnd;
+    float m_DesiredThickness;
+    color m_DesiredColor;
+
+    clamped_color ColorFromRGB() const;
+    int ParseProperty(CTextFileParser& parser);
+    void ApplyDistanceFogSettings() const;
+    void Update(float elapsed);
+    CFog();
+    ~CFog();
+    void SetFlags(unsigned int flags);
+    void SetThickness(float thickness);
+    void SetDesiredThickness(float thickness);
+    void SetDistances(float start, float end);
+    void SetDesiredDistances(float start, float end);
+    void SetColor(float r, float g, float b);
+    void SetDesiredColor(color c);
+    void SetRed(float r);
+    void SetGreen(float g);
+    void SetBlue(float b);
+    void Apply() const;
+
+private:
+    void SetRGBFromColor() {
+        m_RGB.Set((m_Color.value >> 24) / 255.0f, ((m_Color.value >> 16) & 0xff) / 255.0f,
+                  ((m_Color.value >> 8) & 0xff) / 255.0f);
+    }
+    void SetColor(const color& c) {
+        m_Color = c;
+        m_DesiredColor = c;
+        SetRGBFromColor();
+    }
+    // Takes the color back from m_RGB after a channel changed.
+    void SetColorFromRGB() {
+        fn_80231544(&m_RGB);
+        clamped_color packed = ColorFromRGB();
+        m_DesiredColor = m_Color = *(color*)&packed;
+    }
+    float AdjustedEndDistance(float thickness) const {
+        float end = m_End;
+        if (thickness > 0.01f) {
+            end = m_Start + (end - m_Start) / thickness;
         }
+        return end;
     }
-    if (fog->f0c != fog->f28) {
-        fog->f0c += (fog->f28 - fog->f0c) * fog->rate;
-        if (fog_abs(fog->f0c - fog->f28) <= 0.1f) {
-            fog->f0c = fog->f28;
-        }
+    void ApplyColor() const;
+    void ApplyFlags() const;
+    static packed_color Pack(const vector3& v) {
+        return packed_color((unsigned char)(int)(v.x * 255.99f), (unsigned char)(int)(v.y * 255.99f),
+                            (unsigned char)(int)(v.z * 255.99f), 255);
     }
-    if (fog->f04 != fog->f2c) {
-        fog->f04 += (fog->f2c - fog->f04) * fog->rate;
-        if (fog_abs(fog->f04 - fog->f2c) <= 0.1f) {
-            fog->f04 = fog->f2c;
-        }
-    }
-    if ((fog->color & ~255) != (fog->activeColor & ~255)) {
-        FogColorVec target = fog_color_to_vec(FogColorArg(fog->activeColor));
-        FogColorVec current = fog->colorVec;
-        current.r += (target.r - current.r) * fog->rate;
-        current.g += (target.g - current.g) * fog->rate;
-        current.b += (target.b - current.b) * fog->rate;
-        // Retail tests the red channel three times.
-        if (fog_abs(current.r - target.r) <= 0.001f && fog_abs(current.r - target.r) <= 0.001f &&
-            fog_abs(current.r - target.r) <= 0.001f) {
-            fog->color = fog->activeColor;
-            unpack_fog_color(&fog->colorVec, fog->color);
-        } else {
-            fog->colorVec = current;
-            *(FogOpaqueColor*)&fog->color = pack_fog_color(current);
-        }
-    }
-}
-extern const float lbl_8026EB74;
-extern const float lbl_8026EB78;
-extern const float lbl_8026EB7C;
-extern const float lbl_8026EB80;
+};
 
-// 0x80126170 (164 bytes): fn_80126170 — ctor initializing float defaults,
-// normalizing vec3 at +0x14 via fn_80231544, and storing fn_80125B3C result to +0x30/+0x10.
-void* fn_80126170(void* self) {
-    float* fp = (float*)self;
-    int* ip = (int*)self;
-    ip[0] = 0;
-    fp[1] = lbl_8026EB74;
-    fp[2] = lbl_8026EB78;
-    fp[3] = lbl_8026EB7C;
-    fp[9] = lbl_8026EB78;
-    fp[10] = lbl_8026EB78;
-    fp[11] = lbl_8026EB78;
-    fp[8] = lbl_8026EB80;
-    float* sub = fp + 5;
-    sub[0] = lbl_8026EB74;
-    sub[1] = lbl_8026EB74;
-    sub[2] = lbl_8026EB74;
-    fn_80231544(sub);
-    FogRGBA color = fn_80125B3C(self);
-    int v = *(int*)&color;
-    ip[4] = v;
-    ip[12] = v;
-    return self;
-}
-
-// 0x80126214 (40 bytes): fn_80126214 — conditional delete: if the flag's low
-// bit is set, delete self (retail: andi. r4,1; beq; bl __builtin_delete).
-void fn_80126214(void* self, unsigned int flags) {
-    if (flags & 1) {
-        __builtin_delete(self);
-    }
-}
-
-// 0x8012623C (8 bytes): SetFlags__4CFogFUi — CFog::SetFlags(unsigned): stw r4, 0(r3)
-void SetFlags__4CFogFUi(void* self, unsigned int flags) {
-    *(unsigned int*)self = flags;
-}
-
-// 0x80126244 (12 bytes): fn_80126244 — stfs f1, 0x2c(r3); stfs f1, 0x4(r3)
-// volatile keeps retail's store order (compiler reordered the disjoint stores).
-void fn_80126244(void* self, float value) {
-    *(volatile float*)((char*)self + 0x2c) = value;
-    *(volatile float*)((char*)self + 0x4) = value;
-}
-
-// 0x80126250 (8 bytes): fn_80126250 — stfs f1, 0x2c(r3)
-void fn_80126250(void* self, float value) {
-    *(float*)((char*)self + 0x2c) = value;
-}
-
-// 0x80126258 (20 bytes): fn_80126258 — stfs f1,0x24; f2,0x28; f1,0x8; f2,0xc
-// volatile keeps retail's store order.
-void fn_80126258(void* self, float a, float b) {
-    *(volatile float*)((char*)self + 0x24) = a;
-    *(volatile float*)((char*)self + 0x28) = b;
-    *(volatile float*)((char*)self + 0x8) = a;
-    *(volatile float*)((char*)self + 0xc) = b;
-}
-
-// 0x8012626C (12 bytes): fn_8012626C — stfs f2, 0x28(r3); stfs f1, 0x24(r3)
-// volatile keeps retail's store order.
-void fn_8012626C(void* self, float a, float b) {
-    *(volatile float*)((char*)self + 0x28) = b;
-    *(volatile float*)((char*)self + 0x24) = a;
-}
-
-// 0x80126278 (92 bytes): fn_80126278 — set all three floats at self+20/24/28,
-// normalize via fn_80231544, then fn_80125B3C writes a word stored to +48 and +16.
-void fn_80126278(void* self, float a, float b, float c) {
-    char* s = (char*)self;
-    char* base = s + 20;
-    *(float*)base = a;
-    *(float*)(base + 4) = b;
-    *(float*)(base + 8) = c;
-    fn_80231544(base);
-    FogRGBA color = fn_80125B3C(self);
-    int v = *(int*)&color;
-    *(volatile int*)(s + 48) = v;
-    *(volatile int*)(s + 16) = v;
-}
-
-// 0x801262D4 (12 bytes): fn_801262D4 — lwz r0, 0(r4); stw r0, 0x30(r3)
-void fn_801262D4(void* self, const void* source) {
-    *(int*)((char*)self + 0x30) = *(const int*)source;
-}
-
-// 0x801262E0 (100 bytes): fn_801262E0 — set float at self+20, preserving +24/+28.
-void fn_801262E0(void* self, float a) {
-    char* s = (char*)self;
-    float keep24 = *(volatile float*)(s + 24);
-    float keep28 = *(volatile float*)(s + 28);
-    char* base = s + 20;
-    *(volatile float*)base = a;
-    *(volatile float*)(base + 4) = keep24;
-    *(volatile float*)(base + 8) = keep28;
-    fn_80231544(base);
-    FogRGBA color = fn_80125B3C(self);
-    int v = *(int*)&color;
-    *(volatile int*)(s + 48) = v;
-    *(volatile int*)(s + 16) = v;
-}
-
-// 0x80126344 (92 bytes): fn_80126344 — set float at self+24, preserving +28.
-void fn_80126344(void* self, float a) {
-    char* s = (char*)self;
-    char* base = s + 20;
-    float* ptr = (float*)base;
-    float x = *(float*)(s + 20);
-    float y = a;
-    float z = *(float*)(s + 28);
-    ptr[0] = x;
-    ptr[1] = y;
-    ptr[2] = z;
-    fn_80231544(base);
-    FogRGBA color = fn_80125B3C(self);
-    int v = *(int*)&color;
-    *(volatile int*)(s + 48) = v;
-    *(volatile int*)(s + 16) = v;
-}
-
-// 0x801263A0 (92 bytes): fn_801263A0 — set float at self+28, preserving +24.
-void fn_801263A0(void* self, float a) {
-    char* s = (char*)self;
-    char* base = s + 20;
-    float* ptr = (float*)base;
-    float x = *(float*)(s + 20);
-    float y = *(float*)(s + 24);
-    float z = a;
-    ptr[0] = x;
-    ptr[1] = y;
-    ptr[2] = z;
-    fn_80231544(base);
-    FogRGBA color = fn_80125B3C(self);
-    int v = *(int*)&color;
-    *(volatile int*)(s + 48) = v;
-    *(volatile int*)(s + 16) = v;
-}
-
-// 0x801263FC (140 bytes): Apply__4CFogCFv — unpack 3 flag bits to _g_pFogManager
-// (+0x20/+0x24/+0x28), call ApplyDistanceFogSettings, then virtual-call
-// _g_pFogManager->vtable[+0x48/+0x4c] with &color.
-void Apply__4CFogCFv(void* self) {
-    int* fm = (int*)_g_pFogManager;
-    if (fm != 0) {
-        unsigned int flags = *(unsigned int*)self;
-        fm[8] = flags & 1;
-        fm[9] = (flags >> 1) & 1;
-        fm[10] = (flags >> 2) & 1;
-    }
-    ApplyDistanceFogSettings__4CFogCFv(self);
-    char* fm2 = (char*)_g_pFogManager;
-    if (fm2 != 0) {
-        int col = *(int*)((char*)self + 16);
-        char* vt = *(char**)(fm2 + 68);
-        short delta = *(short*)(vt + 72);
-        void (*fn)(void*, int*) = *(void (**)(void*, int*))(vt + 76);
-        fn(fm2 + delta, &col);
-    }
-}
-extern float lbl_8026EBB0;
-extern int lbl_802B1528[];
-
-struct ParticleColor {
+// Signed bytes: retail stores alpha 255 as -1.
+struct fog_color {
     signed char r, g, b, a;
 
-    void Set(int red, int green, int blue, int alpha) volatile {
+    void Set(int red, int green, int blue, int alpha) {
         a = alpha;
         r = red;
-        b = blue;
         g = green;
+        b = blue;
     }
 };
 
-struct ParticleVars {
-    float f00, f04, f08, f0c;
-    int i10, i14, i18;
-    ParticleColor startColor;
-    int i20, i24, i28, i2c;
-    float f30, f34, f38, f3c;
-    ParticleColor endColor;
-    void* vtable;
+class CFogManager {
+public:
+    float m_Start;
+    float m_End;
+    float m_Density;
+    float m_Scale;
+    int m_10, m_14, m_18;
+    fog_color m_Color;
+    int m_Flag0, m_Flag1, m_Flag2;
+    int m_2C;
+    float m_30, m_34, m_38, m_3C;
+    fog_color m_40;
+
+    CFogManager();
+    virtual ~CFogManager();
+    virtual void Unknown1() = 0;
+    virtual void Unknown2() = 0;
+    virtual void Unknown3() = 0;
+    virtual void Unknown4() = 0;
+    virtual void Unknown5() = 0;
+    virtual void Unknown6() = 0;
+    virtual void SetRange(float start, float end, float density);
+    virtual void SetColor(color c);
+    virtual void Post();
 };
 
-// 0x80126488 (136 bytes): fn_80126488 — ctor: install the lbl_802B1528
-// singleton at self[0x44], then zero eight floats (lbl_8026EBB0), seven
-// int words and six bytes, and set the two flag bytes self[0x1f]/self[0x43]
-// to -1. A volatile char base pins the retail store/addi interleave; the
-// float is loaded once into an FPR and reused (retail f0). Returns self.
-void* fn_80126488(void* self) {
-    float zero = lbl_8026EBB0;
-    volatile ParticleVars* vars = (volatile ParticleVars*)self;
-    vars->vtable = lbl_802B1528;
-    vars->f00 = zero;
-    vars->f04 = zero;
-    vars->f08 = zero;
-    vars->f0c = zero;
-    vars->startColor.Set(0, 0, 0, -1);
-    vars->f3c = zero;
-    vars->i20 = 0;
-    vars->i24 = 0;
-    vars->i28 = 0;
-    vars->i2c = 0;
-    vars->f30 = zero;
-    vars->f34 = zero;
-    vars->f38 = zero;
-    vars->endColor.Set(0, 0, 0, -1);
-    vars->i18 = 0;
-    vars->i10 = 0;
-    vars->i14 = 0;
-    return self;
-}
-extern float lbl_8026EBB4;
-extern float lbl_8026EBB8;
+extern CFogManager* fog_manager __asm__("_g_pFogManager");
 
-// 0x80126510 (56 bytes): fn_80126510 — store (a, b, c) and 1/(b-a) or 0.
-void fn_80126510(void* self, float a, float b, float c) {
-    float* p = (float*)self;
-    p[2] = c;
-    p[0] = a;
-    p[1] = b;
-    float v;
-    if (a != b) {
-        v = lbl_8026EBB4 / (b - a);
+// 0x80125B3C (220 bytes)
+clamped_color CFog::ColorFromRGB() const {
+    int r = (int)(m_RGB.x * 255.99f);
+    int g = (int)(m_RGB.y * 255.99f);
+    int b = (int)(m_RGB.z * 255.99f);
+    return clamped_color(r < 0 ? 0 : r > 255 ? 255 : r,
+                         g < 0 ? 0 : g > 255 ? 255 : g,
+                         b < 0 ? 0 : b > 255 ? 255 : b, 255);
+}
+
+const CProperty CFog::MemberProperties[] = {
+    { "f_f", PROPERTY_FLAGS, 0, 0 },
+    { "f_t", PROPERTY_FLOAT, 4, 0 },
+    { "f_bd", PROPERTY_FLOAT, 8, 0 },
+    { "f_ed", PROPERTY_FLOAT, 12, 0 },
+    { 0, PROPERTY_END, 0, 0 },
+};
+
+// 0x80125C18 (340 bytes)
+int CFog::ParseProperty(CTextFileParser& parser) {
+    int handled = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, MemberProperties) != 0) {
+        m_DesiredStart = m_Start;
+        m_DesiredEnd = m_End;
+        m_DesiredThickness = m_Thickness;
+        handled = 1;
     } else {
-        v = lbl_8026EBB8;
+        color value;
+        parser_view* view = (parser_view*)&parser;
+        if (view->vtable->GetColor((char*)view + view->vtable->offset, "f_c", &value) != 0) {
+            unsigned int bits = value.value;
+            reversed_color packed(bits >> 24, bits >> 16, bits >> 8, bits);
+            m_Color = *(color*)&packed;
+            SetRGBFromColor();
+            m_DesiredColor = m_Color;
+            handled = 1;
+        }
     }
-    *(volatile float*)(p + 3) = v;
+    return handled;
 }
 
-// 0x80126548 (12 bytes): fn_80126548 — lwz r0, 0(r4); stw r0, 0x1c(r3)
-void fn_80126548(void* self, const void* source) {
-    *(int*)((char*)self + 0x1c) = *(const int*)source;
-}
-
-// 0x80126554 (4 bytes): fn_80126554
-void fn_80126554() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-
-// 0x80126558 (52 bytes): fn_80126558 — self[0x44] = &lbl_802B1528 (.data
-// singleton), then conditional delete on flags & 1.
-void fn_80126558(void* self, unsigned int flags) {
-    ((void**)self)[17] = lbl_802B1528;
-    if (flags & 1) {
-        __builtin_delete(self);
+// 0x80125D6C (232 bytes)
+void CFog::ApplyDistanceFogSettings() const {
+    CFogManager* manager = fog_manager;
+    if (manager != 0) {
+        float clamped = clamp(m_Thickness, 0.0f, 1.0f);
+        float thickness = m_Thickness;
+        if (clamped == 1.0f || clamped < 0.01f) {
+            manager->SetRange(m_Start, m_End, clamped);
+        } else {
+            manager->SetRange(m_Start, AdjustedEndDistance(thickness), thickness);
+        }
     }
 }
+
+// 0x80125E54 (796 bytes)
+void CFog::Update(float elapsed) {
+    const float kTolerance = 0.1f;
+    if (m_Start != m_DesiredStart) {
+        m_Start += (m_DesiredStart - m_Start) * m_Rate;
+        if (absolute(m_Start - m_DesiredStart) <= kTolerance) {
+            m_Start = m_DesiredStart;
+        }
+    }
+    if (m_End != m_DesiredEnd) {
+        m_End += (m_DesiredEnd - m_End) * m_Rate;
+        if (absolute(m_End - m_DesiredEnd) <= kTolerance) {
+            m_End = m_DesiredEnd;
+        }
+    }
+    if (m_Thickness != m_DesiredThickness) {
+        m_Thickness += (m_DesiredThickness - m_Thickness) * m_Rate;
+        if (absolute(m_Thickness - m_DesiredThickness) <= kTolerance) {
+            m_Thickness = m_DesiredThickness;
+        }
+    }
+    if ((m_Color.value & ~255) != (m_DesiredColor.value & ~255)) {
+        vector3 desired = color_to_rgb(color_arg(m_DesiredColor.value));
+        const float kColorTolerance = 0.001f;
+        vector3 rgb = m_RGB;
+        rgb.x += (desired.x - rgb.x) * m_Rate;
+        rgb.y += (desired.y - rgb.y) * m_Rate;
+        rgb.z += (desired.z - rgb.z) * m_Rate;
+        // Retail tests the red channel three times.
+        if (absolute(rgb.x - desired.x) <= kColorTolerance &&
+            absolute(rgb.x - desired.x) <= kColorTolerance &&
+            absolute(rgb.x - desired.x) <= kColorTolerance) {
+            SetColor(m_DesiredColor);
+        } else {
+            m_RGB = rgb;
+            *(packed_color*)&m_Color = Pack(rgb);
+        }
+    }
 }
+
+// Constants of functions that the retail linker removed: CFog::SetRGBFromColor, the
+// two color setters, CFog::AdjustedEndDistance and one that follows SetRange.
+extern const double kStrippedBias0 = 4503599627370496.0;
+extern const float kStrippedMax0 = 255.0f;
+
+// 0x80126170 (164 bytes)
+CFog::CFog() : m_Flags(0), m_Thickness(1.0f), m_Start(0.0f), m_End(100.0f) {
+    m_DesiredStart = 0.0f;
+    m_DesiredEnd = 0.0f;
+    m_DesiredThickness = 0.0f;
+    m_Rate = 0.06f;
+    m_RGB.Set(1.0f, 1.0f, 1.0f);
+    SetColorFromRGB();
+}
+
+// 0x80126214 (40 bytes)
+CFog::~CFog() {}
+
+// 0x8012623C (8 bytes)
+void CFog::SetFlags(unsigned int flags) { m_Flags = flags; }
+
+// 0x80126244 (12 bytes)
+void CFog::SetThickness(float thickness) {
+    m_Thickness = thickness;
+    m_DesiredThickness = thickness;
+}
+
+// 0x80126250 (8 bytes)
+void CFog::SetDesiredThickness(float thickness) { m_DesiredThickness = thickness; }
+
+// 0x80126258 (20 bytes)
+void CFog::SetDistances(float start, float end) {
+    m_Start = start;
+    m_End = end;
+    m_DesiredStart = start;
+    m_DesiredEnd = end;
+}
+
+// 0x8012626C (12 bytes)
+void CFog::SetDesiredDistances(float start, float end) {
+    m_DesiredStart = start;
+    m_DesiredEnd = end;
+}
+
+// 0x80126278 (92 bytes)
+void CFog::SetColor(float r, float g, float b) {
+    m_RGB.Set(r, g, b);
+    SetColorFromRGB();
+}
+
+extern const double kStrippedBias1 = 4503599627370496.0;
+extern const float kStrippedMax1 = 255.0f;
+extern const double kStrippedBias2 = 4503599627370496.0;
+extern const float kStrippedMax2 = 255.0f;
+
+// 0x801262D4 (12 bytes)
+void CFog::SetDesiredColor(color c) { m_DesiredColor = c; }
+
+// 0x801262E0 (100 bytes)
+void CFog::SetRed(float r) {
+    m_RGB.Set(r, m_RGB.y, m_RGB.z);
+    SetColorFromRGB();
+}
+
+// 0x80126344 (92 bytes)
+void CFog::SetGreen(float g) {
+    m_RGB.Set(m_RGB.x, g, m_RGB.z);
+    SetColorFromRGB();
+}
+
+// 0x801263A0 (92 bytes)
+void CFog::SetBlue(float b) {
+    m_RGB.Set(m_RGB.x, m_RGB.y, b);
+    SetColorFromRGB();
+}
+
+inline void CFog::ApplyFlags() const {
+    CFogManager* manager = fog_manager;
+    if (manager != 0) {
+        unsigned int flags = m_Flags;
+        manager->m_Flag0 = flags & 1;
+        manager->m_Flag1 = (flags >> 1) & 1;
+        manager->m_Flag2 = (flags >> 2) & 1;
+    }
+}
+
+inline void CFog::ApplyColor() const {
+    CFogManager* manager = fog_manager;
+    if (manager != 0) {
+        manager->SetColor(m_Color);
+    }
+}
+
+// 0x801263FC (140 bytes)
+void CFog::Apply() const {
+    ApplyFlags();
+    ApplyDistanceFogSettings();
+    ApplyColor();
+}
+
+extern const float kStrippedDistance[3] = { 0.01f, 0.0f, 1.0f };
+
+// 0x80126488 (136 bytes)
+CFogManager::CFogManager() {
+    m_Start = 0.0f;
+    m_End = 0.0f;
+    m_Density = 0.0f;
+    m_Scale = 0.0f;
+    m_Color.Set(0, 0, 0, -1);
+    m_Flag0 = 0;
+    m_Flag1 = 0;
+    m_Flag2 = 0;
+    m_2C = 0;
+    m_30 = 0.0f;
+    m_34 = 0.0f;
+    m_38 = 0.0f;
+    m_3C = 0.0f;
+    m_40.Set(0, 0, 0, -1);
+    m_10 = 0;
+    m_14 = 0;
+    m_18 = 0;
+}
+
+// 0x80126510 (56 bytes)
+void CFogManager::SetRange(float start, float end, float density) {
+    m_Start = start;
+    m_End = end;
+    m_Density = density;
+    float scale = start != end ? 1.0f / (end - start) : 0.0f;
+    m_Scale = scale;
+}
+
+extern const float kStrippedOne = 1.0f;
+
+// 0x80126548 (12 bytes)
+void CFogManager::SetColor(color c) { *(color*)&m_Color = c; }
+
+// 0x80126554 (4 bytes)
+void CFogManager::Post() {}
+
+// 0x80126558 (52 bytes)
+CFogManager::~CFogManager() {}

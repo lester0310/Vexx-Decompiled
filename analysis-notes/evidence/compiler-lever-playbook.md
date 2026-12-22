@@ -1521,3 +1521,20 @@ Evidence: [game_language_settings](../units/game_language_settings/index.md).
 | `addi r9,rThis,off; mr r3,r9` before a call on a member | The member is a sub-object whose own constructor makes the call | `Direction(float, float, float) : ... { fn(this); }` |
 | `volatile` was needed to order stores in a static initializer | It was hand-written initialization code | Real global objects. The scheduler then gives retail's order |
 | Retail symbols split one object into several | The splitter cut at addresses used elsewhere | Merge them in `symbols.txt` and index the object in the units that use the inner names |
+
+## Look outside the function: constants, PS2 code, deleted code (2026-12-22)
+
+Evidence: [fog](../units/fog/index.md), [x_memory_heap](../units/x_memory_heap/index.md). In both units, large sweeps of
+the visible code failed because the missing statement leaves no instruction behind.
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| All instructions match, but the constants of one function are in another order | The compiler stores a constant when it first meets it | A constant that comes too early was a named local: `const float kTolerance = 0.1f;` at the top. It loads exactly like the literal |
+| Only scratch registers differ in one block | A statement that the compiler deleted, such as a store of a value back to its own address | Look for a setter that writes two members: `SetColor(m_DesiredColor)` stores `m_Color` and `m_DesiredColor` |
+| The frame is 8 bytes too large, and a local is reloaded right after its null test | Unreachable code after a `return`, with a loop in it. Its stack slots and loop notes survive, its instructions do not | Copy the retry loop of the sibling function after the `return` |
+| `volatile` was needed to order the stores of a setter or constructor | The scheduler moves the last store of a run to the front | Real members in declaration order, no `volatile` |
+| A single shared store after an `if/else` (`b L; ...; L: stfs`) is duplicated in ours | The conditional was assigned straight to memory | Assign it to a local first, then store the local |
+| A block of constants that no function reads | Functions that the retail linker removed | Compare with the PS2 function list, then name them `extern const` in order |
+
+**Read the PS2 build early.** `analysis-notes/runs/root-data/vexx_ps2_funcs.tsv` lists every PS2 function with its address. That
+compiler (CodeWarrior) inlines less, so its calls show the original helpers. `tools/names/ps2_disasm.py <name>` prints one function.

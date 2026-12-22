@@ -601,6 +601,7 @@ game/debug_line_segments.cpp:
 
 game/fog.cpp:
 	.text       start:0x80125B3C end:0x8012658C
+	.rodata     start:0x8026EA70 end:0x8026EBC0
 
 game/actor_instance_values.cpp:
 	.text       start:0x8012658C end:0x80126960

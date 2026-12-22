@@ -24,7 +24,7 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 | `vertex_format_setup` | 0x801240EC-0x80124384 | 4/4 | Matching |
 | `text_fonts` | 0x80124384-0x80124704 | 5/5 | Matching |
 | `debug_line_segments` | 0x80124704-0x80125B3C | 8/8 | Matching |
-| `fog` | 0x80125B3C-0x8012658C | 19/22 | open |
+| `fog` | 0x80125B3C-0x8012658C | 22/22 | matched 2026-12-22 |
 | `actor_instance_values` | 0x8012658C-0x80126960 | 8/8 | Matching |
 | `tree_file` | 0x80126960-0x80126BEC | 3/3 | Matching |
 | `actor_tree` | 0x80126BEC-0x80127114 | 10/11 | open |
