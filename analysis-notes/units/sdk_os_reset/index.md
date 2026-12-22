@@ -16,3 +16,4 @@ Reset (0x80033578-0x8003395C). `thunk_FUN_80033600` needs asm. CodeWarrior GC/1.
 ## Attempts
 
 - 2026-12-22: moved out of `platform_dolphin_sdk_suite` with its code unchanged. Result: open, 2/5.
+- 2026-12-22 (second pass): 3/5. fn_800336B4 is 153/158: only the frame differs (64 bytes against 48). fn_800335FC (thunk_FUN_80033600) is asm in retail.

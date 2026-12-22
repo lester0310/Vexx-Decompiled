@@ -1317,6 +1317,10 @@ Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions)
 | `.text` longer than retail although every function matches | CodeWarrior emits unused copies of `static` helpers and our linker keeps them | `static inline` |
 | `.sbss` order wrong by one variable | Function statics take their place in definition order | Declare the global `extern` and define it after that function |
 | `ngcld` exits 99, undefined `__shl2i`, `__shr2i`, `__shr2u`, `__div2i` | 64-bit runtime helpers have other labels in retail | An entry in `tools/sym_fixups.json` (applied to CodeWarrior objects since 2026-12-22) |
+| Only the first functions of a file have folded addresses and scheduled prologues | They come before the file's first asm function, so the peephole pass still ran | Put `#pragma peephole off` after them, not at the top (`sdk_os_memory`) |
+| Interrupt mask code swaps callee-saved registers | The effective mask is a separate local, and declaration order counts | `u32 user; u32 current; int enabled; u32 previous; u32 pending;` (`fn_80032DDC`) |
+| `lwzx r31` straight into the saved register, frame 8 bytes larger | Retail inlined a small getter | Read the table through a `static inline` getter (`fn_80032EEC`) |
+| A stand-in for an asm function gets inlined into its caller | Retail could not inline asm | `#pragma auto_inline off` around the stand-ins only, `reset` after |
 
 `tools/verify_unit.py` compares pooled references (`...bss.0`, `@12`, `name$34`) by section offset, only when the whole section matches.
 

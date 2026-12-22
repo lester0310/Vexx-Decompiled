@@ -1,177 +1,98 @@
 // Vexx (GJXP51) - Dolphin OS: contexts
 // Range: 0x80031E38 - 0x800325F4
-// Built with CodeWarrior GC/1.2.5n.
-#pragma auto_inline off
+// Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/platform_dolphin_sdk_types.hpp"
 
+extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
-extern "C" {
-// 0x80031E38 (292 bytes): fn_80031E38
-void fn_80031E38(SchedulerContext*, SchedulerContext*) {
-}
-}
 
-extern "C" {
-// 0x80031F5C (296 bytes): fn_80031F5C
-void fn_80031F5C(SchedulerContext*, SchedulerContext*, SchedulerContext*) {
-}
-}
-
-extern "C" {
-// 0x80032084 (8 bytes): fn_80032084
-void fn_80032084(SchedulerContext* context) {
-    fn_80031E38(context, context);
-}
-}
-
-extern "C" {
-// 0x8003208C (8 bytes): fn_8003208C
-void fn_8003208C(SchedulerContext* context, SchedulerContext* current) {
-    fn_80031F5C(context, current, context);
-}
-}
-
-extern "C" {
-
-// 0x80032094 (92 bytes): fn_80032094
-void fn_80032094(SchedulerContext* context) {
-    SchedulerLowMemory* memory = schedulerMemory();
-    memory->currentContext = context;
-    memory->systemWords[48] = (unsigned)context & 0x3fffffffu;
-    if (memory->floatingPointOwner == context)
+// The register save, load and switch functions are hand-written assembly in retail,
+// so the compiler could not inline them.
+#pragma auto_inline off
+void fn_80031E38(Context*, Context*) {}
+void fn_80031F5C(Context*, Context*, Context*) {}
+void fn_80032084(Context* context) { fn_80031E38(context, context); }
+void fn_8003208C(Context* context) { fn_80031F5C(context, context, context); }
+void fn_80032094(Context* context) {
+    currentContext = context;
+    physicalContext = (u32)context & 0x3FFFFFFF;
+    if (fpuContext == context)
         context->srr1 |= 0x2000;
     else
-        context->srr1 &= ~0x2000u;
-    unsigned msr = fn_8001A260() | 2;
-    if (memory->floatingPointOwner != context)
-        msr &= ~0x2000u;
-    fn_8001A268(msr);
-    // The retail non-owner path also synchronizes the instruction stream.
-}
+        context->srr1 &= ~0x2000;
 }
 
-extern "C" {
-// 0x800320F0 (12 bytes): fn_800320F0
-SchedulerContext* fn_800320F0() {
-    return schedulerMemory()->currentContext;
-}
-}
+#pragma auto_inline reset
 
-extern "C" {
-// 0x800320FC (128 bytes): fn_800320FC
-int fn_800320FC(SchedulerContext*) {
-    // Stub for the register save and resumed return path.
-    return 0;
-}
-}
+// 0x800320F0
+Context* fn_800320F0() { return currentContext; }
 
-extern "C" {
-// 0x8003217C (216 bytes): fn_8003217C
-void fn_8003217C(SchedulerContext* context) {
-    // An interrupt inside OSDisableInterrupts restarts the exchange.
-    unsigned start = (unsigned)fn_80032A14;
-    if (context->srr0 >= start && context->srr0 <= start + 16)
-        context->srr0 = start;
-    context->state &= ~2;
-    // Register restoration and the return-from-interrupt instruction are pending.
-}
-}
+#pragma auto_inline off
+int fn_800320FC(Context*) { return 0; }
+void fn_8003217C(Context*) {}
+u32 fn_80032254() { return 0; }
+#pragma auto_inline reset
 
-extern "C" {
-// 0x80032254 (8 bytes): fn_80032254
-unsigned fn_80032254() {
-    // Pending: retail returns r1. CodeWarrior has no builtin for it, and the SDK uses asm.
-    return 0;
-}
-}
-
-extern "C" {
-// 0x8003225C (36 bytes): fn_8003225C
-void fn_8003225C(SchedulerContext* context) {
+// 0x8003225C
+void fn_8003225C(Context* context) {
     context->mode = 0;
     context->state = 0;
-    if (schedulerMemory()->floatingPointOwner == context)
-        schedulerMemory()->floatingPointOwner = 0;
-}
-}
-
-extern "C" {
-extern char lbl_802A29A0[];
-unsigned fn_800048A0(double);
-struct StackFrame {
-    StackFrame* previous;
-    unsigned returnAddress;
-};
-
-inline void dumpStackFrames(StackFrame* frame, const char* format) {
-    for (unsigned i = 0; frame && frame != (StackFrame*)-1 && i < 16; ++i) {
-        fn_800325F4(format, frame, frame->previous, frame->returnAddress);
-        frame = frame->previous;
-    }
+    if (context == fpuContext)
+        fpuContext = 0;
 }
 
-// 0x80032280 (680 bytes): fn_80032280
-void fn_80032280(SchedulerContext* context) {
-    const char* text = lbl_802A29A0;
-    fn_800325F4(text, context);
-    for (unsigned i = 0; i < 16; ++i) {
-        unsigned low = context->gpr[i];
-        unsigned high = context->gpr[i + 16];
-        fn_800325F4(text + 68, i, low, (int)low, i + 16, high, (int)high);
-    }
-    fn_800325F4(text + 116, context->lr, context->cr);
-    fn_800325F4(text + 164, context->srr0, context->srr1);
-    fn_800325F4(text + 212);
-    for (unsigned i = 0; i < 4; ++i)
-        fn_800325F4(text + 232, i, context->gqr[i], i + 4, context->gqr[i + 4]);
-    if (context->state & 1) {
-        int enabled = fn_80032A14();
-        SchedulerContext* saved = schedulerMemory()->currentContext;
-        SchedulerContext temporary;
+// 0x80032280: prints a context and its stack
+void fn_80032280(Context* context) {
+    u32 i;
+    u32* frame;
+    fn_800325F4("------------------------- Context 0x%08x -------------------------\n", context);
+    for (i = 0; i < 16; ++i)
+        fn_800325F4("r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n", i, context->gpr[i], context->gpr[i], i + 16,
+                    context->gpr[i + 16], context->gpr[i + 16]);
+    fn_800325F4("LR   = 0x%08x                   CR   = 0x%08x\n", context->lr, context->cr);
+    fn_800325F4("SRR0 = 0x%08x                   SRR1 = 0x%08x\n", context->srr0, context->srr1);
+    fn_800325F4("\nGQRs----------\n");
+    for (i = 0; i < 4; ++i)
+        fn_800325F4("gqr%d = 0x%08x \t gqr%d = 0x%08x\n", i, context->gqr[i], i + 4, context->gqr[i + 4]);
+    if ((u32)context->state & 1) {
+        Context* current;
+        int enabled;
+        Context temporary;
+        enabled = fn_80032A14();
+        current = fn_800320F0();
         fn_8003225C(&temporary);
         fn_80032094(&temporary);
-        fn_800325F4(text + 268);
-        for (unsigned i = 0; i < 32; i += 2)
-            fn_800325F4(text + 288, i, fn_800048A0(context->fpr[i]),
-                        i + 1, fn_800048A0(context->fpr[i + 1]));
-        fn_800325F4(text + 316);
-        for (unsigned i = 0; i < 32; i += 2)
-            fn_800325F4(text + 336, i, fn_800048A0(context->paired[i]),
-                        i + 1, fn_800048A0(context->paired[i + 1]));
+        fn_800325F4("\n\nFPRs----------\n");
+        for (i = 0; i < 32; i += 2)
+            fn_800325F4("fr%d \t= %d \t fr%d \t= %d\n", i, (u32)context->fpr[i], i + 1, (u32)context->fpr[i + 1]);
+        fn_800325F4("\n\nPSFs----------\n");
+        for (i = 0; i < 32; i += 2)
+            fn_800325F4("ps%d \t= 0x%x \t ps%d \t= 0x%x\n", i, (u32)context->paired[i], i + 1, (u32)context->paired[i + 1]);
         fn_8003225C(&temporary);
-        fn_80032094(saved);
+        fn_80032094(current);
         fn_80032A3C(enabled);
     }
-    fn_800325F4(text + 368);
-    dumpStackFrames((StackFrame*)context->gpr[1], text + 408);
-}
+    fn_800325F4("\nAddress:      Back Chain    LR Save\n");
+    for (i = 0, frame = (u32*)context->gpr[1]; frame && (u32)frame != 0xFFFFFFFF && i++ < 16; frame = (u32*)*frame)
+        fn_800325F4("0x%08x:   0x%08x    0x%08x\n", frame, frame[0], frame[1]);
 }
 
-extern "C" {
-// 0x80032528 (132 bytes): fn_80032528
-void fn_80032528(unsigned char, SchedulerContext* context) {
-    fn_8001A268(fn_8001A260() | 0x2000);
-    SchedulerContext* owner = schedulerMemory()->floatingPointOwner;
-    schedulerMemory()->floatingPointOwner = context;
+void fn_80032528(u8, Context* context) {
+    Context* owner = fpuContext;
+    fpuContext = context;
     if (owner != context) {
         if (owner)
             fn_80031F5C(context, context, owner);
         fn_80031E38(context, context);
     }
-    context->state &= ~2;
-    // The exception epilogue restores the interrupted registers with FP enabled.
-}
 }
 
-extern "C" {
-extern char lbl_802A2B54[];
-
-// 0x800325AC (72 bytes): fn_800325AC
+// 0x800325AC
 void fn_800325AC() {
     fn_800309F0(7, fn_80032528);
-    schedulerMemory()->floatingPointOwner = 0;
-    fn_800209C8(lbl_802A2B54);
+    fpuContext = 0;
+    fn_800209C8("FPU-unavailable handler installed\n");
 }
 }

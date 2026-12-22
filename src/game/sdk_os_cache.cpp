@@ -1,214 +1,124 @@
 // Vexx (GJXP51) - Dolphin OS: caches
 // Range: 0x800317D0 - 0x80031E38
-// Built with CodeWarrior GC/1.2.5n.
+// Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 #pragma auto_inline off
 
 #include "game/platform_dolphin_sdk_types.hpp"
 
 extern "C" {
-// 0x800317D0 (20 bytes): fn_800317D0
-void fn_800317D0() {
-    fn_8001A278(fn_8001A270() | 0x4000);
-}
-}
+// This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
+#pragma peephole off
 
-extern "C" {
-// 0x800317E4 (48 bytes): fn_800317E4
-void fn_800317E4(void*, unsigned) {
-}
-}
+// Everything up to fn_80031A64, and fn_80031B34, is hand-written assembly in retail.
+void fn_800317D0() { fn_8001A278(fn_8001A270() | 0x4000); }
+void fn_800317E4(void*, u32) {}
+void fn_80031814(void* address, u32 size) { fn_8003187C(address, size); }
+void fn_80031848(void*, u32) {}
+void fn_8003187C(void*, u32) {}
+void fn_800318AC(void*, u32) {}
+void fn_800318DC(void*, u32) {}
+void fn_80031914() { fn_8001A278(fn_8001A270() | 0x800); }
+void fn_80031924() { fn_8001A278(fn_8001A270() | 0x8000); }
+void fn_80031938() {}
 
-extern "C" {
-void fn_8003187C(void*, unsigned);
-
-// 0x80031814 (52 bytes): fn_80031814
-void fn_80031814(void* address, unsigned length) {
-    if (length) {
-        fn_8003187C(address, length);
-        fn_8001A298();
-    }
-}
-}
-
-extern "C" {
-// 0x80031848 (52 bytes): fn_80031848
-void fn_80031848() {
-}
-}
-
-extern "C" {
-// 0x8003187C (48 bytes): fn_8003187C
-void fn_8003187C(void*, unsigned) {
-}
-}
-
-extern "C" {
-// 0x800318AC (48 bytes): fn_800318AC
-void fn_800318AC(void* address, unsigned length) {
-    if (!length)
-        return;
-    // The retail cache-zero loop includes an extra line for an unaligned start.
-    unsigned start = (unsigned)address;
-    if (start & 31)
-        length += 32;
-    unsigned lines = (length + 31) / 32;
-    unsigned* line = (unsigned*)(start & ~31u);
-    while (lines--) {
-        for (int i = 0; i < 8; ++i)
-            line[i] = 0;
-        line += 8;
-    }
-}
-}
-
-extern "C" {
-// 0x800318DC (56 bytes): fn_800318DC
-void fn_800318DC(void*, unsigned) {
-}
-}
-
-extern "C" {
-// 0x80031914 (16 bytes): fn_80031914
-void fn_80031914() {
-    fn_8001A278(fn_8001A270() | 0x800);
-}
-}
-
-extern "C" {
-// 0x80031924 (20 bytes): fn_80031924
-void fn_80031924() {
-    fn_8001A278(fn_8001A270() | 0x8000);
-}
-}
-
-extern "C" {
-// 0x80031938 (204 bytes): fn_80031938
-void fn_80031938() {
-}
-}
-
-extern "C" {
-// 0x80031A04 (56 bytes): fn_80031A04
+// 0x80031A04: enables the locked cache
 void fn_80031A04() {
     int enabled = fn_80032A14();
     fn_80031938();
     fn_80032A3C(enabled);
 }
-}
 
-extern "C" {
-// 0x80031A3C (40 bytes): fn_80031A3C
 void fn_80031A3C() {
-    fn_800317E4((void*)0xe0000000, 512 * 32);
-    PPCMthid2(Clear__17CRealTimeProfilerFv() & ~0x10000000u);
+    fn_800317E4((void*)0xE0000000, 512 * 32);
+    PPCMthid2(Clear__17CRealTimeProfilerFv() & ~0x10000000);
 }
-}
+void fn_80031A64(void*, void*, u32) {}
 
-extern "C" {
-// 0x80031A64 (36 bytes): fn_80031A64
-void fn_80031A64(void*, const void*, unsigned) {
-}
-}
-
-extern "C" {
-// 0x80031A88 (172 bytes): fn_80031A88
-unsigned fn_80031A88(void* destination, const void* source, unsigned length) {
-    unsigned blocks = (length + 31) / 32;
-    unsigned transactions = (blocks + 127) / 128;
-    unsigned char* output = (unsigned char*)destination;
-    const unsigned char* input = (const unsigned char*)source;
+// 0x80031A88: queues transfers of up to 128 cache blocks each and returns their number
+u32 fn_80031A88(u8* to, u8* from, u32 size) {
+    u32 blocks;
+    u32 transactions;
+    blocks = (size + 31) / 32;
+    transactions = (blocks + 127) / 128;
     while (blocks) {
         if (blocks < 128) {
-            fn_80031A64(output, input, blocks);
-            break;
+            fn_80031A64(to, from, blocks);
+            blocks = 0;
+        } else {
+            fn_80031A64(to, from, 0);
+            blocks -= 128;
+            to += 4096;
+            from += 4096;
         }
-        // Zero encodes a full 128-line DMA transaction.
-        fn_80031A64(output, input, 0);
-        blocks -= 128;
-        output += 4096;
-        input += 4096;
     }
     return transactions;
 }
+
+void fn_80031B34(u32 length) {
+    while ((Clear__17CRealTimeProfilerFv() >> 24 & 15) > length)
+        ;
 }
 
-extern "C" {
-// 0x80031B34 (24 bytes): fn_80031B34
-void fn_80031B34(int threshold) {
-    while ((int)((Clear__17CRealTimeProfilerFv() >> 24) & 15) > threshold)
-        continue;
-}
-}
-
-extern "C" {
-extern char lbl_802A2770[];
-void fn_800209C8(const char*, ...);
-void fn_800325F4(const char*, ...);
-void fn_80032280(SchedulerContext*);
-void fn_8001A2A0();
-typedef void (*SystemErrorHandler)(unsigned short, SchedulerContext*, ...);
-extern SystemErrorHandler lbl_80302A10[20];
-
-SystemErrorHandler fn_800327A0(unsigned, SystemErrorHandler);
-
-// 0x80031B4C (152 bytes): fn_80031B4C
+// 0x80031B4C: invalidates the L2 cache
 void fn_80031B4C() {
-    fn_8001A288(fn_8001A280() & 0x7fffffffu);
+    __sync();
+    fn_8001A288(fn_8001A280() & 0x7FFFFFFF);
+    __sync();
     fn_8001A288(fn_8001A280() | 0x200000);
     while (fn_8001A280() & 1)
-        continue;
-    fn_8001A288(fn_8001A280() & ~0x200000u);
+        ;
+    fn_8001A288(fn_8001A280() & ~0x200000);
     while (fn_8001A280() & 1)
-        fn_800209C8(lbl_802A2770);
-}
+        fn_800209C8(">>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n");
 }
 
-extern "C" {
-// 0x80031BE4 (352 bytes): fn_80031BE4
-void fn_80031BE4(unsigned short, SchedulerContext* context, ...) {
-    unsigned hid2 = Clear__17CRealTimeProfilerFv();
-    fn_800325F4(lbl_802A2770 + 44);
-    fn_800325F4(lbl_802A2770 + 68, hid2, context->srr1);
-    if (!(hid2 & 0x00f00000) || !(context->srr1 & 0x00200000)) {
-        fn_800325F4(lbl_802A2770 + 96);
+// 0x80031BE4: machine check handler for the locked cache DMA
+void fn_80031BE4(u16, Context* context, ...) {
+    u32 hid2 = Clear__17CRealTimeProfilerFv();
+    fn_800325F4("Machine check received\n");
+    fn_800325F4("HID2 = 0x%x   SRR1 = 0x%x\n", hid2, context->srr1);
+    if (!(hid2 & 0x00F00000) || !(context->srr1 & 0x00200000)) {
+        fn_800325F4("Machine check was not DMA/locked cache related\n");
         fn_80032280(context);
         fn_8001A2A0();
     }
-    fn_800325F4(lbl_802A2770 + 144);
-    fn_800325F4(lbl_802A2770 + 204);
-    if (hid2 & 0x800000)
-        fn_800325F4(lbl_802A2770 + 260);
-    if (hid2 & 0x400000)
-        fn_800325F4(lbl_802A2770 + 324);
-    if (hid2 & 0x200000)
-        fn_800325F4(lbl_802A2770 + 368);
-    if (hid2 & 0x100000)
-        fn_800325F4(lbl_802A2770 + 400);
+    fn_800325F4("DMAErrorHandler(): An error occurred while processing DMA.\n");
+    fn_800325F4("The following errors have been detected and cleared :\n");
+    if (hid2 & 0x00800000)
+        fn_800325F4("\t- Requested a locked cache tag that was already in the cache\n");
+    if (hid2 & 0x00400000)
+        fn_800325F4("\t- DMA attempted to access normal cache\n");
+    if (hid2 & 0x00200000)
+        fn_800325F4("\t- DMA missed in data cache\n");
+    if (hid2 & 0x00100000)
+        fn_800325F4("\t- DMA queue overflowed\n");
     PPCMthid2(hid2);
 }
-}
 
-extern "C" {
-// 0x80031D44 (244 bytes): fn_80031D44
+// 0x80031D44: turns the caches on
 void fn_80031D44() {
     if (!(fn_8001A270() & 0x8000)) {
         fn_80031924();
-        fn_800209C8(lbl_802A2770 + 428);
+        fn_800209C8("L1 i-caches initialized\n");
     }
     if (!(fn_8001A270() & 0x4000)) {
         fn_800317D0();
-        fn_800209C8(lbl_802A2770 + 456);
+        fn_800209C8("L1 d-caches initialized\n");
     }
-    if (!(fn_8001A280() & 0x80000000u)) {
-        unsigned saved = fn_8001A260();
+    if (!(fn_8001A280() & 0x80000000)) {
+        u32 state = fn_8001A260();
+        __sync();
         fn_8001A268(0x30);
-        fn_8001A288(fn_8001A280() & 0x7fffffffu);
+        __sync();
+        __sync();
+        fn_8001A288(fn_8001A280() & 0x7FFFFFFF);
+        __sync();
         fn_80031B4C();
-        fn_8001A268(saved);
-        fn_8001A288((fn_8001A280() | 0x80000000u) & ~0x200000u);
-        fn_800209C8(lbl_802A2770 + 484);
+        fn_8001A268(state);
+        fn_8001A288((fn_8001A280() | 0x80000000) & ~0x200000);
+        fn_800209C8("L2 cache initialized\n");
     }
     fn_800327A0(1, fn_80031BE4);
-    fn_800209C8(lbl_802A2770 + 508);
+    fn_800209C8("Locked cache machine check handler installed\n");
 }
 }

@@ -2,7 +2,7 @@
 unit: game/sdk_os_reboot
 symbol: sdk_os_reboot
 status: open
-score: 3/8
+score: 2/4
 updated: 2026-12-22
 levers: []
 ---
@@ -16,3 +16,4 @@ Program exit and reboot (0x80035590-0x800358A0). `fn_80035694` needs asm. The ra
 ## Attempts
 
 - 2026-12-22: moved out of `platform_dolphin_sdk_suite` with its code unchanged. Result: open, 3/8.
+- 2026-12-22 (second pass): 2/4 after the split of `sdk_os_exit` and `sdk_os_mutex`. fn_800356E0 is exact with an owned header in `.bss`. fn_80035694 and fn_800356C0 are asm in retail.

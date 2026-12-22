@@ -534,6 +534,8 @@ config.libs = [
             Object(NonMatching, "game/sdk_os_sync.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_os_thread.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/sdk_os_time.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_os_exit.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_os_mutex.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/sdk_os_reboot.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_pad.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_si.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),

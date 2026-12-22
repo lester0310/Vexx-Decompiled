@@ -1,32 +1,25 @@
 // Vexx (GJXP51) - Dolphin OS: time
 // Range: 0x8003550C - 0x80035590
-// Built with CodeWarrior GC/1.2.5n.
+// Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 #pragma auto_inline off
 
 #include "game/platform_dolphin_sdk_types.hpp"
 
+extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
-extern "C" {
-// 0x8003550C (24 bytes): x_GetTimerTicks__Fv
-unsigned long long x_GetTimerTicks__Fv() {
-    // Stub for the time-base register read.
-    return 0;
-}
-}
 
-extern "C" {
-// 0x80035524 (8 bytes): fn_80035524
-unsigned fn_80035524() {
-    return (unsigned)x_GetTimerTicks__Fv();
-}
-}
+// Hand-written assembly in retail: read the time base register.
+s64 x_GetTimerTicks__Fv() { return 0; }
+u32 fn_80035524() { return 0; }
 
-extern "C" {
-// 0x8003552C (100 bytes): fn_8003552C
-long long fn_8003552C() {
-    int enabled = fn_80032A14();
-    unsigned long long time = x_GetTimerTicks__Fv() + *(unsigned long long*)0x800030d8;
+// 0x8003552C: time since the epoch
+s64 fn_8003552C() {
+    int enabled;
+    s64 time;
+    s64* offset = &systemTime;
+    enabled = fn_80032A14();
+    time = *offset + x_GetTimerTicks__Fv();
     fn_80032A3C(enabled);
     return time;
 }

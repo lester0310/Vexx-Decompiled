@@ -1,150 +1,155 @@
-// Vexx (GJXP51) - types and functions shared by the Dolphin OS files
+// Vexx (GJXP51) - types, low memory and functions shared by the Dolphin OS files
 #pragma once
 
-extern "C" {
-// Register accessors in the platform support unit.
-unsigned fn_8001A260();
-void fn_8001A268(unsigned);
-unsigned fn_8001A270();
-void fn_8001A278(unsigned);
-unsigned fn_8001A280();
-void fn_8001A288(unsigned);
-void fn_8001A298();
-unsigned Clear__17CRealTimeProfilerFv();
-void PPCMthid2(unsigned);
-void fn_80031914();
-struct SchedulerContext {
-    unsigned gpr[32], cr, lr, ctr, xer;
+typedef signed long s32;
+typedef unsigned long u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef long long s64;
+
+struct Context {
+    u32 gpr[32];
+    u32 cr, lr, ctr, xer;
     double fpr[32];
-    unsigned fpscrPad, fpscr, srr0, srr1;
-    unsigned short mode, state;
-    unsigned gqr[8], pairedPad;
+    double fpscr;
+    u32 srr0, srr1;
+    u16 mode, state;
+    u32 gqr[8];
+    u32 unknown;
     double paired[32];
 };
-
-struct SystemAlarm;
-typedef void (*AlarmHandler)(SystemAlarm*, SchedulerContext*);
-struct SystemAlarm {
-    AlarmHandler handler;
-    unsigned tag;
-    long long fire;
-    SystemAlarm* previous;
-    SystemAlarm* next;
-    long long period;
-    long long start;
+struct Thread;
+struct ThreadQueue {
+    Thread* head;
+    Thread* tail;
 };
-int fn_80032A14();
-int fn_80032A3C(int);
-long long fn_8003552C();
-
-struct AlarmQueue {
-    SystemAlarm* head;
-    SystemAlarm* tail;
-};
-extern AlarmQueue lbl_803204F0;
-typedef void (*ExternalExceptionHandler)(unsigned char, SchedulerContext*);
-ExternalExceptionHandler fn_800309F0(unsigned char, ExternalExceptionHandler);
-ExternalExceptionHandler fn_80030A0C(unsigned char);
-void fn_800311BC(unsigned char, SchedulerContext*);
-
-void fn_8003217C(SchedulerContext*);
-void fn_8003225C(SchedulerContext*);
-void fn_80032094(SchedulerContext*);
-int fn_80034854();
-int fn_80034894();
-void fn_80034D38();
-int fn_8003151C();
-int fn_80031524();
-void fn_8003152C(int);
-void fn_80031534(int);
-void* fn_8003C258(void*, const void*, unsigned);
-void fn_80031814(void*, unsigned);
-unsigned fn_80035524();
-void fn_80030BAC(SystemAlarm*);
-void fn_80030E08(SystemAlarm*, long long, AlarmHandler);
-void fn_80030E70(SystemAlarm*);
-void fn_800316F8();
-extern volatile unsigned discInterface[16] : 0xCC006000;
-extern volatile unsigned short dspInterface[32] : 0xCC005000;
-extern volatile unsigned dspDma[3] : 0xCC005020;
-
-struct SchedulerThread;
-struct SchedulerQueue {
-    SchedulerThread* head;
-    SchedulerThread* tail;
-};
-
-struct SchedulerLowMemory {
-    unsigned systemWords[53];
-    SchedulerContext* currentContext;
-    SchedulerContext* floatingPointOwner;
-    SchedulerQueue active;
-    SchedulerThread* currentThread;
-};
-
-inline SchedulerLowMemory* schedulerMemory() {
-    return (SchedulerLowMemory*)0x80000000;
-}
-
-struct SchedulerMutex {
-    SchedulerQueue waiters;
-    SchedulerThread* owner;
-    int count;
-    SchedulerMutex* next;
-    SchedulerMutex* previous;
-};
-struct SchedulerThread {
-    SchedulerContext context;
-    unsigned short state, attributes;
-    int suspendCount, priority, basePriority;
+struct Thread {
+    Context context;
+    u16 state, attributes;
+    s32 suspend, priority, basePriority;
     void* result;
-    SchedulerQueue* queue;
-    SchedulerThread* next;
-    SchedulerThread* previous;
-    SchedulerQueue join;
-    SchedulerMutex* waitingFor;
-    SchedulerMutex* firstOwned;
-    SchedulerMutex* lastOwned;
-    SchedulerThread* nextActive;
-    SchedulerThread* previousActive;
-    unsigned* stackTop;
-    unsigned* stackBottom;
-    int error;
+    ThreadQueue* queue;
+    Thread* next;
+    Thread* previous;
+    ThreadQueue join;
+    void* mutex;
+    void* mutexes[2];
+    Thread* nextActive;
+    Thread* previousActive;
 };
-struct ResetCallback {
-    int (*callback)(int);
-    unsigned priority;
-    ResetCallback* next;
-    ResetCallback* previous;
+struct ResetFunction {
+    int (*function)(int final);
+    u32 priority;
+    ResetFunction* next;
+    ResetFunction* previous;
 };
+struct Settings {
+    u8 unknown0[19];
+    u8 flags;
+};
+typedef void (*InterruptHandler)(s16 interrupt, Context* context);
+typedef void (*ErrorHandler)(u16 error, Context* context, ...);
+typedef void (*ExceptionHandler)(u8 exception, Context* context);
 
-typedef void (*SystemErrorHandler)(unsigned short, SchedulerContext*, ...);
-typedef void (*SystemInterruptHandler)(short, SchedulerContext*);
-extern SystemErrorHandler lbl_80302A10[20];
-extern unsigned lbl_80320524;
-extern short lbl_80320528;
-extern unsigned lbl_80320530;
-extern unsigned lbl_80320534;
-extern volatile unsigned processorInterface[16] : 0xCC003000;
-extern volatile unsigned short memoryInterface[64] : 0xCC004000;
+extern "C" {
+// Low memory
+extern u32 physicalMemory : 0x80000028;
+extern u32 physicalContext : 0x800000C0;
+extern u32 interruptMask : 0x800000C4;
+extern u32 interruptUserMask : 0x800000C8;
+extern Context* currentContext : 0x800000D4;
+extern Context* fpuContext : 0x800000D8;
+extern ThreadQueue activeThreads : 0x800000DC;
+extern u32 simulatedMemory : 0x800000F0;
+extern s64 systemTime : 0x800030D8;
+extern u8 rebootFlag : 0x800030E2;
+
+// Hardware registers
+extern volatile u16 videoInterface[64] : 0xCC002000;
+extern volatile u32 processorInterface[12] : 0xCC003000;
+extern volatile u16 memoryInterface[64] : 0xCC004000;
+extern volatile u16 dspInterface[32] : 0xCC005000;
+extern volatile u32 externalInterface[16] : 0xCC006800;
+extern volatile u32 audioInterface[8] : 0xCC006C00;
+
+// Register accessors
+u32 fn_8001A260();
+void fn_8001A268(u32);
+u32 fn_8001A270();
+void fn_8001A278(u32);
+u32 fn_8001A280();
+void fn_8001A288(u32);
+void fn_8001A2A0();
+u32 Clear__17CRealTimeProfilerFv();
+void PPCMthid2(u32);
 
 void fn_800209C8(const char*, ...);
-void fn_800325F4(const char*, ...);
-void fn_80032280(SchedulerContext*);
-void fn_8001A2A0();
-SystemErrorHandler fn_800327A0(unsigned, SystemErrorHandler);
-void fn_800327BC(unsigned char, SchedulerContext*, unsigned, unsigned);
-int fn_80032A28();
-SystemInterruptHandler fn_80032A60(int, SystemInterruptHandler);
-unsigned fn_80032DDC(unsigned);
-unsigned fn_80032E64(unsigned);
-void fn_80033578(ResetCallback*);
-void fn_8003366C(unsigned);
-void fn_800318DC(void*, unsigned);
+ExceptionHandler fn_800309F0(u8, ExceptionHandler);
+void fn_800316F8();
+
+// Caches
+void fn_800317D0();
+void fn_800317E4(void*, u32);
+void fn_80031814(void*, u32);
+void fn_8003187C(void*, u32);
+void fn_800318DC(void*, u32);
+void fn_80031914();
+void fn_80031924();
+void fn_80031938();
 void fn_80031A3C();
-extern volatile int lbl_80320578;
-void fn_80034838(SchedulerQueue*);
-void fn_80035408(SchedulerQueue*);
-unsigned long long x_GetTimerTicks__Fv();
-void* fn_8003C3E8(void*, int, unsigned);
+void fn_80031A64(void*, void*, u32);
+
+// Contexts
+void fn_80031E38(Context*, Context*);
+void fn_80031F5C(Context*, Context*, Context*);
+void fn_80032094(Context*);
+Context* fn_800320F0();
+void fn_8003217C(Context*);
+void fn_8003225C(Context*);
+void fn_80032280(Context*);
+void fn_80032528(u8, Context*);
+
+// Errors
+void fn_800325F4(const char*, ...);
+ErrorHandler fn_800327A0(u16, ErrorHandler);
+void fn_800327BC(u16, Context*, u32, u32);
+extern ErrorHandler lbl_80302A10[20];
+
+// Interrupts
+int fn_80032A14();
+int fn_80032A28();
+int fn_80032A3C(int);
+InterruptHandler fn_80032A60(s16, InterruptHandler);
+InterruptHandler fn_80032A7C(s16);
+u32 fn_80032B04(u32, u32);
+u32 fn_80032DDC(u32);
+u32 fn_80032E64(u32);
+void fn_80032EEC(u8, Context*);
+void fn_80033230(u8, Context*);
+
+// Memory and reset
+void fn_80033340();
+void fn_800333C0();
+void fn_80033440(void (*)());
+void fn_80033578(ResetFunction*);
+void thunk_FUN_80033600(u32);
+void fn_8003366C(u32);
+Settings* fn_80033FB4();
+int fn_80034374(int);
+int fn_800343BC();
+
+// Threads, time and reboot
+s32 fn_80034854();
+s32 fn_80034894();
+void fn_80034D38();
+void fn_80034D68(Thread*);
+s64 x_GetTimerTicks__Fv();
+u32 fn_80035524();
+void fn_80035694(void*);
+void fn_800356E0(u32, int);
+
+int fn_80037418(int);
+void* fn_8003C258(void*, const void*, u32);
+void* fn_8003C3E8(void*, int, u32);
 }

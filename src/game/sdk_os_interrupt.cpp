@@ -1,277 +1,279 @@
 // Vexx (GJXP51) - Dolphin OS: interrupts
 // Range: 0x80032A14 - 0x80033280
-// Built with CodeWarrior GC/1.2.5n.
+// Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 #pragma auto_inline off
 
 #include "game/platform_dolphin_sdk_types.hpp"
 
+extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
-extern "C" {
-// 0x80032A14 (20 bytes): fn_80032A14
+
+extern InterruptHandler* lbl_80320520;          // handler table
+extern volatile u32 lbl_80320524;               // address the last interrupt stopped
+extern volatile s16 lbl_80320528;               // last interrupt
+extern volatile s64 lbl_80320530;               // time of the last interrupt
+extern u32 lbl_802A39A8[];                      // interrupt masks by priority
+
+#define BIT(n) (0x80000000ul >> (n))
+
+// Hand-written assembly in retail: they return the previous state of the interrupt bit.
 int fn_80032A14() {
-    unsigned msr = fn_8001A260();
-    fn_8001A268(msr & ~0x8000u);
-    return (msr >> 15) & 1;
+    u32 msr = fn_8001A260();
+    fn_8001A268(msr & ~0x8000);
+    return msr >> 15 & 1;
 }
-}
-
-extern "C" {
-// 0x80032A28 (20 bytes): fn_80032A28
 int fn_80032A28() {
-    unsigned msr = fn_8001A260();
+    u32 msr = fn_8001A260();
     fn_8001A268(msr | 0x8000);
-    return (msr >> 15) & 1;
+    return msr >> 15 & 1;
 }
-}
-
-extern "C" {
-// 0x80032A3C (36 bytes): fn_80032A3C
 int fn_80032A3C(int enabled) {
-    unsigned msr = fn_8001A260();
-    fn_8001A268(enabled ? msr | 0x8000 : msr & ~0x8000u);
-    return (msr >> 15) & 1;
-}
+    u32 msr = fn_8001A260();
+    fn_8001A268(enabled ? msr | 0x8000 : msr & ~0x8000);
+    return msr >> 15 & 1;
 }
 
-extern "C" {
-// 0x80032A60 (28 bytes): fn_80032A60
-typedef void (*SystemInterruptHandler)(short, SchedulerContext*);
-extern SystemInterruptHandler* lbl_80320520;
-
-SystemInterruptHandler fn_80032A60(int number, SystemInterruptHandler handler) {
-    short interrupt = number;
-    SystemInterruptHandler previous = lbl_80320520[interrupt];
+// 0x80032A60
+InterruptHandler fn_80032A60(s16 interrupt, InterruptHandler handler) {
+    InterruptHandler previous = lbl_80320520[interrupt];
     lbl_80320520[interrupt] = handler;
     return previous;
 }
-}
 
-extern "C" {
-// 0x80032A7C (20 bytes): fn_80032A7C
-SystemInterruptHandler fn_80032A7C(int number) {
-    short interrupt = number;
-    return lbl_80320520[interrupt];
-}
-}
+static inline InterruptHandler getHandler(s16 interrupt) { return lbl_80320520[interrupt]; }
 
-extern "C" {
-extern volatile unsigned externalInterface[16] : 0xCC006800;
-extern volatile unsigned audioInterface[8] : 0xCC006C00;
+// 0x80032A7C
+InterruptHandler fn_80032A7C(s16 interrupt) { return lbl_80320520[interrupt]; }
 
-void fn_80033230(unsigned char, SchedulerContext*);
-void* fn_8003C3E8(void*, int, unsigned);
-unsigned fn_80032DDC(unsigned);
-
-// 0x80032A90 (116 bytes): fn_80032A90
+// 0x80032A90
 void fn_80032A90() {
-    lbl_80320520 = (SystemInterruptHandler*)0x80003040;
+    lbl_80320520 = (InterruptHandler*)0x80003040;
     fn_8003C3E8(lbl_80320520, 0, 128);
-    schedulerMemory()->systemWords[49] = 0;
-    schedulerMemory()->systemWords[50] = 0;
-    processorInterface[1] = 0xf0;
-    fn_80032DDC(0xffffffe0u);
+    ((u32*)0x80000000)[49] = 0;                 // interruptMask
+    ((u32*)0x80000000)[50] = 0;                 // interruptUserMask
+    processorInterface[1] = 0xF0;
+    fn_80032DDC(0xFFFFFFE0);
     fn_800309F0(4, fn_80033230);
 }
-}
 
-extern "C" {
-// 0x80032B04 (728 bytes): fn_80032B04
-unsigned fn_80032B04(unsigned pending, unsigned mask) {
-    // Service the highest-priority pending group and retire all its bits.
-    if (pending & 0xf8000000u) {
-        unsigned enables = 0x0;
-        if (!(mask & (0x80000000u >> 0))) enables |= 0x1;
-        if (!(mask & (0x80000000u >> 1))) enables |= 0x2;
-        if (!(mask & (0x80000000u >> 2))) enables |= 0x4;
-        if (!(mask & (0x80000000u >> 3))) enables |= 0x8;
-        if (!(mask & (0x80000000u >> 4))) enables |= 0x10;
-        memoryInterface[14] = enables;
-        return pending & ~0xf8000000u;
-    }
-    if (pending & 0x07000000u) {
-        unsigned enables = dspInterface[5] & ~0x1f8u;
-        if (!(mask & (0x80000000u >> 5))) enables |= 0x10;
-        if (!(mask & (0x80000000u >> 6))) enables |= 0x40;
-        if (!(mask & (0x80000000u >> 7))) enables |= 0x100;
-        dspInterface[5] = enables;
-        return pending & ~0x07000000u;
-    }
-    if (pending & 0x00800000u) {
-        unsigned enables = audioInterface[0] & ~0x2cu;
-        if (!(mask & (0x80000000u >> 8))) enables |= 0x4;
+// 0x80032B04: writes the mask of the first pending device, returns the bits left to do
+u32 fn_80032B04(u32 pending, u32 mask) {
+    u32 enables;
+    switch (__cntlzw(pending)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        enables = 0;
+        if (!(mask & BIT(0))) enables |= 1;
+        if (!(mask & BIT(1))) enables |= 2;
+        if (!(mask & BIT(2))) enables |= 4;
+        if (!(mask & BIT(3))) enables |= 8;
+        if (!(mask & BIT(4))) enables |= 16;
+        memoryInterface[14] = (u16)enables;
+        pending &= ~0xF8000000;
+        break;
+    case 5:
+    case 6:
+    case 7:
+        enables = dspInterface[5];
+        enables &= ~0x1F8;
+        if (!(mask & BIT(5))) enables |= 0x10;
+        if (!(mask & BIT(6))) enables |= 0x40;
+        if (!(mask & BIT(7))) enables |= 0x100;
+        dspInterface[5] = (u16)enables;
+        pending &= ~0x07000000;
+        break;
+    case 8:
+        enables = audioInterface[0];
+        enables &= ~0x2C;
+        if (!(mask & BIT(8))) enables |= 4;
         audioInterface[0] = enables;
-        return pending & ~0x00800000u;
-    }
-    if (pending & 0x00700000u) {
-        unsigned enables = externalInterface[0] & ~0x2c0fu;
-        if (!(mask & (0x80000000u >> 9))) enables |= 0x1;
-        if (!(mask & (0x80000000u >> 10))) enables |= 0x4;
-        if (!(mask & (0x80000000u >> 11))) enables |= 0x400;
+        pending &= ~0x00800000;
+        break;
+    case 9:
+    case 10:
+    case 11:
+        enables = externalInterface[0];
+        enables &= ~0x2C0F;
+        if (!(mask & BIT(9))) enables |= 1;
+        if (!(mask & BIT(10))) enables |= 4;
+        if (!(mask & BIT(11))) enables |= 0x400;
         externalInterface[0] = enables;
-        return pending & ~0x00700000u;
-    }
-    if (pending & 0x000e0000u) {
-        unsigned enables = externalInterface[5] & ~0xc0fu;
-        if (!(mask & (0x80000000u >> 12))) enables |= 0x1;
-        if (!(mask & (0x80000000u >> 13))) enables |= 0x4;
-        if (!(mask & (0x80000000u >> 14))) enables |= 0x400;
+        pending &= ~0x00700000;
+        break;
+    case 12:
+    case 13:
+    case 14:
+        enables = externalInterface[5];
+        enables &= ~0xC0F;
+        if (!(mask & BIT(12))) enables |= 1;
+        if (!(mask & BIT(13))) enables |= 4;
+        if (!(mask & BIT(14))) enables |= 0x400;
         externalInterface[5] = enables;
-        return pending & ~0x000e0000u;
-    }
-    if (pending & 0x00018000u) {
-        unsigned enables = externalInterface[10] & ~0xfu;
-        if (!(mask & (0x80000000u >> 15))) enables |= 0x1;
-        if (!(mask & (0x80000000u >> 16))) enables |= 0x4;
+        pending &= ~0x000E0000;
+        break;
+    case 15:
+    case 16:
+        enables = externalInterface[10];
+        enables &= ~0xF;
+        if (!(mask & BIT(15))) enables |= 1;
+        if (!(mask & BIT(16))) enables |= 4;
         externalInterface[10] = enables;
-        return pending & ~0x00018000u;
-    }
-    if (pending & 0x00007fe0u) {
-        unsigned enables = 0xf0;
-        if (!(mask & (0x80000000u >> 17))) enables |= 0x800;
-        if (!(mask & (0x80000000u >> 20))) enables |= 0x8;
-        if (!(mask & (0x80000000u >> 21))) enables |= 0x4;
-        if (!(mask & (0x80000000u >> 22))) enables |= 0x2;
-        if (!(mask & (0x80000000u >> 23))) enables |= 0x1;
-        if (!(mask & (0x80000000u >> 24))) enables |= 0x100;
-        if (!(mask & (0x80000000u >> 25))) enables |= 0x1000;
-        if (!(mask & (0x80000000u >> 18))) enables |= 0x200;
-        if (!(mask & (0x80000000u >> 19))) enables |= 0x400;
-        if (!(mask & (0x80000000u >> 26))) enables |= 0x2000;
+        pending &= ~0x00018000;
+        break;
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+        enables = 0xF0;
+        if (!(mask & BIT(17))) enables |= 0x800;
+        if (!(mask & BIT(20))) enables |= 8;
+        if (!(mask & BIT(21))) enables |= 4;
+        if (!(mask & BIT(22))) enables |= 2;
+        if (!(mask & BIT(23))) enables |= 1;
+        if (!(mask & BIT(24))) enables |= 0x100;
+        if (!(mask & BIT(25))) enables |= 0x1000;
+        if (!(mask & BIT(18))) enables |= 0x200;
+        if (!(mask & BIT(19))) enables |= 0x400;
+        if (!(mask & BIT(26))) enables |= 0x2000;
         processorInterface[1] = enables;
-        return pending & ~0x00007fe0u;
+        pending &= ~0x00007FE0;
+        break;
+    default:
+        break;
     }
     return pending;
 }
-}
 
-extern "C" {
-// 0x80032DDC (136 bytes): fn_80032DDC
-unsigned fn_80032DDC(unsigned bits) {
-    int enabled = fn_80032A14();
-    unsigned* masks = &schedulerMemory()->systemWords[49];
-    unsigned old = masks[0];
-    unsigned local = masks[1];
-    unsigned pending = bits & ~(old | local);
-    masks[0] = old | bits;
-    unsigned effective = masks[0] | local;
+// 0x80032DDC: masks interrupts
+u32 fn_80032DDC(u32 mask) {
+    u32 user;
+    u32 current;
+    int enabled;
+    u32 previous;
+    u32 pending;
+    enabled = fn_80032A14();
+    previous = interruptMask;
+    user = interruptUserMask;
+    pending = mask & ~(previous | user);
+    mask |= previous;
+    interruptMask = mask;
+    current = mask | user;
     while (pending)
-        pending = fn_80032B04(pending, effective);
+        pending = fn_80032B04(pending, current);
     fn_80032A3C(enabled);
-    return old;
-}
+    return previous;
 }
 
-extern "C" {
-// 0x80032E64 (136 bytes): fn_80032E64
-unsigned fn_80032E64(unsigned bits) {
-    int enabled = fn_80032A14();
-    unsigned* masks = &schedulerMemory()->systemWords[49];
-    unsigned old = masks[0];
-    unsigned local = masks[1];
-    unsigned pending = bits & (old | local);
-    masks[0] = old & ~bits;
-    unsigned effective = masks[0] | local;
+// 0x80032E64: unmasks interrupts
+u32 fn_80032E64(u32 mask) {
+    u32 user;
+    u32 current;
+    int enabled;
+    u32 previous;
+    u32 pending;
+    enabled = fn_80032A14();
+    previous = interruptMask;
+    user = interruptUserMask;
+    pending = mask & (previous | user);
+    mask = previous & ~mask;
+    interruptMask = mask;
+    current = mask | user;
     while (pending)
-        pending = fn_80032B04(pending, effective);
+        pending = fn_80032B04(pending, current);
     fn_80032A3C(enabled);
-    return old;
-}
+    return previous;
 }
 
-extern "C" {
-extern unsigned lbl_802A39A8[32];
-int fn_80034854();
-int fn_80034894();
-void fn_80034D38();
-unsigned long long x_GetTimerTicks__Fv();
-
-// 0x80032EEC (836 bytes): fn_80032EEC
-void fn_80032EEC(unsigned char, SchedulerContext* context) {
-    unsigned cause = processorInterface[0] & ~0x10000u;
-    if (!cause || !(cause & processorInterface[1])) {
+// 0x80032EEC: finds the cause and calls its handler
+void fn_80032EEC(u8, Context* context) {
+    InterruptHandler handler;
+    s16 interrupt;
+    u32 source;
+    u32 cause;
+    u32 unmasked;
+    u32* priority;
+    u32 status;
+    source = processorInterface[0];
+    source &= ~0x00010000;
+    if (source == 0 || (source & processorInterface[1]) == 0)
         fn_8003217C(context);
-        return;
+    cause = 0;
+    if (source & 0x80) {
+        status = memoryInterface[15];
+        if (status & 1) cause |= BIT(0);
+        if (status & 2) cause |= BIT(1);
+        if (status & 4) cause |= BIT(2);
+        if (status & 8) cause |= BIT(3);
+        if (status & 16) cause |= BIT(4);
     }
-
-    unsigned pending = 0;
-    if (cause & 0x80) {
-        unsigned status = memoryInterface[15];
-        if (status & 0x1) pending |= 0x80000000u >> 0;
-        if (status & 0x2) pending |= 0x80000000u >> 1;
-        if (status & 0x4) pending |= 0x80000000u >> 2;
-        if (status & 0x8) pending |= 0x80000000u >> 3;
-        if (status & 0x10) pending |= 0x80000000u >> 4;
+    if (source & 0x40) {
+        status = dspInterface[5];
+        if (status & 8) cause |= BIT(5);
+        if (status & 0x20) cause |= BIT(6);
+        if (status & 0x80) cause |= BIT(7);
     }
-    if (cause & 0x40) {
-        unsigned status = dspInterface[5];
-        if (status & 0x8) pending |= 0x80000000u >> 5;
-        if (status & 0x20) pending |= 0x80000000u >> 6;
-        if (status & 0x80) pending |= 0x80000000u >> 7;
+    if (source & 0x20) {
+        status = audioInterface[0];
+        if (status & 8) cause |= BIT(8);
     }
-    if (cause & 0x20) {
-        unsigned status = audioInterface[0];
-        if (status & 0x8) pending |= 0x80000000u >> 8;
-    }
-    if (cause & 0x10) {
-        unsigned status = externalInterface[0];
-        if (status & 0x2) pending |= 0x80000000u >> 9;
-        if (status & 0x8) pending |= 0x80000000u >> 10;
-        if (status & 0x800) pending |= 0x80000000u >> 11;
+    if (source & 0x10) {
+        status = externalInterface[0];
+        if (status & 2) cause |= BIT(9);
+        if (status & 8) cause |= BIT(10);
+        if (status & 0x800) cause |= BIT(11);
         status = externalInterface[5];
-        if (status & 0x2) pending |= 0x80000000u >> 12;
-        if (status & 0x8) pending |= 0x80000000u >> 13;
-        if (status & 0x800) pending |= 0x80000000u >> 14;
+        if (status & 2) cause |= BIT(12);
+        if (status & 8) cause |= BIT(13);
+        if (status & 0x800) cause |= BIT(14);
         status = externalInterface[10];
-        if (status & 0x2) pending |= 0x80000000u >> 15;
-        if (status & 0x8) pending |= 0x80000000u >> 16;
+        if (status & 2) cause |= BIT(15);
+        if (status & 8) cause |= BIT(16);
     }
-    if (cause & 0x2000) pending |= 0x80000000u >> 26;
-    if (cause & 0x1000) pending |= 0x80000000u >> 25;
-    if (cause & 0x400) pending |= 0x80000000u >> 19;
-    if (cause & 0x200) pending |= 0x80000000u >> 18;
-    if (cause & 0x100) pending |= 0x80000000u >> 24;
-    if (cause & 0x8) pending |= 0x80000000u >> 20;
-    if (cause & 0x4) pending |= 0x80000000u >> 21;
-    if (cause & 0x2) pending |= 0x80000000u >> 22;
-    if (cause & 0x800) pending |= 0x80000000u >> 17;
-    if (cause & 0x1) pending |= 0x80000000u >> 23;
-
-    unsigned* masks = &schedulerMemory()->systemWords[49];
-    pending &= ~(masks[0] | masks[1]);
-    if (pending) {
-        const unsigned* priority = lbl_802A39A8;
-        while (!(pending & *priority))
-            ++priority;
-        unsigned selected = pending & *priority;
-        short number = 0;
-        while (!(selected & (0x80000000u >> number)))
-            ++number;
-        SystemInterruptHandler handler = lbl_80320520[number];
+    if (source & 0x2000) cause |= BIT(26);
+    if (source & 0x1000) cause |= BIT(25);
+    if (source & 0x400) cause |= BIT(19);
+    if (source & 0x200) cause |= BIT(18);
+    if (source & 0x100) cause |= BIT(24);
+    if (source & 8) cause |= BIT(20);
+    if (source & 4) cause |= BIT(21);
+    if (source & 2) cause |= BIT(22);
+    if (source & 0x800) cause |= BIT(17);
+    if (source & 1) cause |= BIT(23);
+    unmasked = cause & ~(interruptMask | interruptUserMask);
+    if (unmasked) {
+        for (priority = lbl_802A39A8;; priority++) {
+            if (unmasked & *priority) {
+                interrupt = (s16)__cntlzw(unmasked & *priority);
+                break;
+            }
+        }
+        handler = getHandler(interrupt);
         if (handler) {
-            if (number > 4) {
-                lbl_80320528 = number;
-                unsigned long long ticks = x_GetTimerTicks__Fv();
-                lbl_80320534 = (unsigned)ticks;
-                lbl_80320530 = ticks >> 32;
+            if (interrupt > 4) {
+                lbl_80320528 = interrupt;
+                lbl_80320530 = x_GetTimerTicks__Fv();
                 lbl_80320524 = context->srr0;
             }
             fn_80034854();
-            handler(number, context);
+            handler(interrupt, context);
             fn_80034894();
             fn_80034D38();
             fn_8003217C(context);
-            return;
         }
     }
     fn_8003217C(context);
 }
-}
 
-extern "C" {
-// 0x80033230 (80 bytes): fn_80033230
-void fn_80033230(unsigned char exception, SchedulerContext* context) {
-    // The exception entry still needs to save GPRs and GQRs before dispatch.
-    fn_80032EEC(exception, context);
-}
+// Hand-written assembly in retail: saves the registers first.
+void fn_80033230(u8 exception, Context* context) { fn_80032EEC(exception, context); }
 }
