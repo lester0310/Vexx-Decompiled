@@ -93,6 +93,8 @@ apply the same bar here.
     - `sdk_mtx` alone uses GC/1.2.5 (`sdk_mtx_toolchain`), by decision on 2026-12-22: its retail
       epilogue has `mtlr r0` between the register loads, which 1.2.5n never emits. Another unit
       needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-22: `GC_Engine` alone adds `-finline-functions`. Retail emits its small functions, `main` included,
+    after the static initializer, which only this flag does. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only

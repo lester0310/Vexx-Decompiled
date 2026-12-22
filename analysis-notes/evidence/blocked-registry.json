@@ -1285,10 +1285,10 @@
     "unit": "GC_Engine",
     "matched": 3,
     "total": 30,
-    "class": "function-order",
+    "class": "stripped-function-constants",
     "matched_functions": 3,
     "total_functions": 30,
-    "notes": "NonMatching. All code recovered. Function order needs -finline-functions (not approved) and 12 constant bytes of a dropped function have no known source form. Counts are from verify_unit, which pairs by position. See the unit page."
+    "notes": "NonMatching. -finline-functions is approved and in use, and the code is exact. 12 constant bytes of functions that the original linker stripped are out of place. See the unit page."
   },
   {
     "unit": "GC_MemoryCard",

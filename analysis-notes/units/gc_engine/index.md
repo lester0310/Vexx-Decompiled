@@ -2,7 +2,7 @@
 unit: game/GC_Engine
 symbol: fn_800049F8 (0x800049F8-0x800063A8)
 status: open
-score: "code recovered; 27/30 functions equal by name with the approved flags, not promotable (function order)"
+score: "all code exact; 12 constant bytes of stripped functions still block promotion"
 updated: 2026-12-22
 levers: [constant-flag-before-if-else, matrix-store-order, late-local-initializer, dropped-function-constants, mps-float]
 ---
@@ -33,3 +33,13 @@ GameCube engine: start and shutdown, disc error screens, views, clip areas, page
   - 0x80257F00 is the start of `GC_Font`'s `x_debug.hpp` strings, which confirms the end of this unit's constants.
   - A comparison that ignores label names hid a wrong store order (`s_InTask = 0` belongs after the three unknown counters). Resolve
     the relocations before calling a function equal.
+- 2026-12-22: **`-finline-functions` approved by the project owner for this unit only** and added to `configure.py`. The function order is now
+  retail's. Point 1 above is closed; point 2 is still open, so the unit stays NonMatching.
+  - 13 more plain forms were tried for the 12 bytes at 0x80257EF4 (template statics used from inline functions, local statics, anonymous
+    namespace, dead code in the empty functions). Named data is always written before the constant pools of the late functions.
+  - Scratch proof of the cause: two extra functions after `fn_8000632C` (`1.0f / x` and `1.0f / x * 1000.0f`) in a section of their own give every
+    byte of .text, .rodata and .data. With that section removed from the object, the whole game links to the right SHA-1 with our object.
+    Their bodies are guesses: only their constants survive in retail. **Not in the source**: it needs a decision, because it adds
+    invented functions and a step to `symfix.py` (this `ngcld` crashes on `/DISCARD/`).
+  - `verify_unit.py` gives 20/30 for that object. The other ten differ only in names: it compares pointers in .data by symbol name, so retail's
+    `lbl_80257160` and our `.rodata+8` count as different although they are the same place, and all .data references then fail.
