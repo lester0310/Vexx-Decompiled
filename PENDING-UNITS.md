@@ -12,45 +12,36 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] fn_8022b8e0 | 100.0% | 1/1 fn | 152 B | ready to promote
+- [ ] sdk_os_reset | 100.0% | 4/5 fn | 996 B | next: `fn_800336B4` 100.0% (632 B) | blocked: multi-function-recovery
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
+- [ ] sdk_os_memory | 100.0% | 5/6 fn | 736 B | next: `fn_80033458` 99.9% (288 B) | blocked: multi-function-recovery
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] resource_pak_release | 99.8% | 0/2 fn | 704 B | next: `fn_0x80227F8C` 99.8% (352 B)
 - [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B)
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
+- [ ] sdk_os_alarm | 97.8% | 7/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
+- [ ] sdk_mtx | 95.0% | 7/8 fn | 800 B | next: `fn_800300A0` 80.4% (204 B) | blocked: multi-function-recovery
 - [ ] fn_80227A94 | 94.5% | 2/3 fn | 1.2 KB | next: `fn_80227A94` 92.3% (920 B)
-- [ ] sdk_os_reboot | 94.5% | 2/4 fn | 524 B | next: `fn_80035694` 70.4% (44 B) | blocked: multi-function-recovery
-- [ ] sdk_db | 93.9% | 4/5 fn | 236 B | next: `fn_8002099C` 10.0% (16 B) | blocked: multi-function-recovery
-- [ ] sdk_os_interrupt | 92.8% | 7/11 fn | 2.1 KB | next: `fn_80032A14` 0.0% (20 B) | blocked: multi-function-recovery
-- [ ] sdk_os_alarm | 92.7% | 5/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery
-- [ ] sdk_gx_transform | 90.8% | 12/15 fn | 1.5 KB | next: `fn_8002F018` 0.0% (36 B)
-- [ ] sdk_os_reset | 88.7% | 3/5 fn | 996 B | next: `fn_800336B4` 100.0% (632 B) | blocked: multi-function-recovery
-- [ ] sdk_os | 87.8% | 7/11 fn | 2.3 KB | next: `fn_800309EC` 0.0% (4 B) | blocked: multi-function-recovery
-- [ ] sdk_os_time | 85.5% | 1/3 fn | 132 B | next: `fn_80035524` 70.0% (8 B) | blocked: multi-function-recovery
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
-- [ ] sdk_os_memory | 62.6% | 2/6 fn | 736 B | next: `fn_80033458` 99.9% (288 B) | blocked: multi-function-recovery
-- [ ] sdk_os_cache | 62.4% | 5/18 fn | 1.6 KB | next: `fn_80031814` 36.8% (52 B) | blocked: multi-function-recovery
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
 - [ ] fn_802232CC | 59.7% | 0/1 fn | 208 B | next: `fn_802232CC` 59.7% (208 B)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
 - [ ] fn_8017383c | 59.0% | 0/1 fn | 1.8 KB | next: `fn_8017383C` 59.0% (1.8 KB)
 - [ ] fn_801bb990 | 45.8% | 0/1 fn | 1.6 KB | next: `fn_801BB990` 45.8% (1.6 KB)
-- [ ] sdk_os_context | 44.7% | 4/13 fn | 1.9 KB | next: `fn_80032254` 70.0% (8 B) | blocked: multi-function-recovery
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
 - [ ] fn_80164168 | 29.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 29.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
 - [ ] platform_gc_video_vram_suite | 26.6% | 12/31 fn | 4.5 KB | next: `fn_8000C14C` 50.7% (844 B)
-- [ ] sdk_ppc | 25.6% | 2/16 fn | 172 B | next: `fn_8001A260` 0.0% (8 B) | blocked: multi-function-recovery
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
-- [ ] sdk_mtx | 21.0% | 1/8 fn | 800 B | next: `fn_800300A0` 80.4% (204 B) | blocked: multi-function-recovery
 - [ ] fn_80162cdc | 15.8% | 0/1 fn | 612 B | next: `fn_80162CDC` 15.8% (612 B) | PS2 name: `CCommandLinkEvent::Apply` (high)
 - [ ] fn_8019fbc0 | 14.9% | 0/1 fn | 576 B | next: `fn_8019FBC0` 14.9% (576 B) | PS2 name: `MiniGame::CRingsGameReferee::CalculateRingsClosestToPlayers` (high)
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
@@ -63,7 +54,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)
-- [ ] sdk_os_sync | 4.2% | 0/2 fn | 132 B | next: `fn_8003468C` 5.0% (32 B) | blocked: multi-function-recovery
 - [ ] player_portal_teleport | 4.1% | 0/1 fn | 2.5 KB | next: `fn_80182988` 4.1% (2.5 KB) | PS2 name: `CPlayerObject::Initialize` (high)
 - [ ] enemies_cflymbee | 3.9% | 3/89 fn | 8.8 KB | next: `fn_801D1730` 50.0% (8 B)
 - [ ] enemies_crex_apex | 3.6% | 9/80 fn | 8.5 KB | next: `fn_801DB6B0` 50.0% (8 B)
