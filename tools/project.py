@@ -35,6 +35,9 @@ from typing import (
 from . import ninja_syntax
 from .ninja_syntax import serialize_path
 
+# The compiler of SN's prebuilt libraries, built by tools/sn_library_cc.
+LIBRARY_TOOLCHAIN = "ProDG/3.9.3-library"
+
 if sys.platform == "cygwin":
     sys.exit(
         f"Cygwin/MSYS2 is not supported."
@@ -787,6 +790,38 @@ def generate_build_ninja(
     )
     n.newline()
 
+    # SN library units: cpp and the assembler from ProDG 3.9.3, cc1 from tools/sn_library_cc
+    library_cc1 = compilers / LIBRARY_TOOLCHAIN / "cc1"
+    library_tool = config.tools_dir / "sn_library_cc"
+    ngccc_py = config.tools_dir / "ngccc.py"
+    n.comment("SN library build")
+    n.rule(
+        name="sn_library_cc",
+        command=f"$python {library_tool / 'build.py'} {library_cc1.parent}",
+        description="BUILD $out",
+    )
+    n.build(
+        outputs=library_cc1,
+        rule="sn_library_cc",
+        implicit=[
+            library_tool / "build.py",
+            library_tool / "Makefile",
+            *sorted((library_tool / "host").glob("*.h")),
+            *sorted((library_tool / "patches").glob("*.patch")),
+        ],
+        order_only=[p for p in [compilers_implicit] if p],
+    )
+    n.rule(
+        name="prodg_library",
+        command=f"$python {ngccc_py} --prodg-dir {compilers / 'ProDG' / '3.9.3'} --wrapper {wrapper}"
+        f" --native-dir {library_cc1.parent} $cflags --depfile $basefile.d -c -o $out $in",
+        description="ProDG library $out",
+        depfile="$basefile.d",
+        deps="gcc",
+    )
+    library_implicit = [library_cc1, ngccc_py, *ngccc_implicit]
+    n.newline()
+
     n.comment("Assemble asm")
     n.rule(
         name="as",
@@ -1002,6 +1037,7 @@ def generate_build_ninja(
             extra_cflags = obj.options["extra_cflags"]
             # CodeWarrior compiles the Dolphin SDK units; ProDG everything else
             is_mwcc = not str(obj.options["toolchain_version"]).startswith("ProDG/")
+            is_library = obj.options["toolchain_version"] == LIBRARY_TOOLCHAIN
 
             # Add appropriate language flag if it doesn't exist already
             # Added directly to the source so it flows to other generation tasks
@@ -1031,7 +1067,7 @@ def generate_build_ninja(
             n.comment(f"{obj.name}: {lib_name} (linked {obj.completed})")
             n.build(
                 outputs=obj.src_obj_path,
-                rule="mwcc" if is_mwcc else "prodg",
+                rule="mwcc" if is_mwcc else "prodg_library" if is_library else "prodg",
                 inputs=src_path,
                 variables={
                     "toolchain_version": Path(obj.options["toolchain_version"]),
@@ -1042,7 +1078,7 @@ def generate_build_ninja(
                     ),
                     "basefile": obj.src_obj_path.with_suffix(""),
                 },
-                implicit=mwcc_implicit if is_mwcc else ngccc_implicit,
+                implicit=mwcc_implicit if is_mwcc else library_implicit if is_library else ngccc_implicit,
                 order_only="pre-compile",
             )
 
@@ -1621,6 +1657,7 @@ def generate_objdiff_config(
         "ProDG/3.7": "prodg_37",
         "ProDG/3.8.1": "prodg_381",
         "ProDG/3.9.3": "prodg_393",
+        LIBRARY_TOOLCHAIN: "prodg_393",  # the closest one objdiff knows
     }
 
     def add_unit(

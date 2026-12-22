@@ -54,8 +54,7 @@ tables. libgcc: `-O2 -G1024 -U_ARCH_PPC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -D
 
 **What is stock.** SN's formatting code just before it matches with 3.9.3. It is now its own unit, `game/crt_format`.
 
-**Not done.** Nothing in the build uses the edited compiler. That is a toolchain change and needs the project owner's
-approval, like the two CodeWarrior exceptions in `AGENTS.md`.
+**Done.** Approved by the project owner and added on 2026-12-22: see "Added to the build" below.
 
 ## Second check (another session, same day)
 
@@ -77,3 +76,18 @@ The table above was measured again with separate scripts: 20 of 20 with the edit
 **Also found.** 0x80153F60-0x8015402C, inside `jinxed_game_level_suite`, is libgcc's exception code: `__default_terminate`,
 `__terminate`, `eh_context_initialize` and `eh_context_static`. All four are exact from SN's `libgcc2.c` with `-G8`, with either
 compiler. That is a different `-G` value from the project's, so it also needs approval.
+
+## Added to the build
+
+`tools/sn_library_cc` builds the compiler from `GC source code/` with two patches: the host port, and the three edits above.
+Nothing else is changed. The scratch build also had a memory-flag change from the RE4 project (`MEM_SET_IN_STRUCT_P`); it is
+not needed. Without it, the host port alone still equals the shipped 3.9.3 `cc1.exe` on the 20 functions, and the three edits
+still give 20 of 20.
+
+The old `platform_game_main_loop_suite` is now 25 units, one for each original file: 15 of libm code, one libm constant, 9 of
+libgcc. All 25 functions are exact, and the image links to the retail checksum with the constants from source.
+
+- **`sinf` was linked and then dropped.** Four zero bytes at 0x8032003C sit between the constants of `cosf` and `tanf`. No code
+  uses them. `sf_sin.c` compiles to exactly one such constant, so `libm_sinf` holds only that.
+- **Symbol sizes.** Several `.sdata2` symbols covered more than one file (for example `lbl_80320AE0`) and were split at the
+  file boundaries. `lbl_803201B0` needed `align:8`.

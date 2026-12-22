@@ -9,15 +9,6 @@
     "notes": "NonMatching. `fn_8003153C` differs in one register. A 64-bit OR of the mail halves gives the missing `clrlwi` and the schedule, but `high` is in r3 and retail has r5. The exact forms known compute a wrong mail (fakematch), so they are not used. See the unit page."
   },
   {
-    "unit": "platform_game_main_loop_suite",
-    "matched": 1688,
-    "total": 12932,
-    "class": "toolchain",
-    "matched_functions": 12,
-    "total_functions": 25,
-    "notes": "NonMatching. fdlibm and libgcc from another build of SN's compiler, not 3.9.3. Exact with a rebuilt one; needs a toolchain decision. See sessions/2026-12-22-older-library-compiler.md."
-  },
-  {
     "unit": "scene_particles_link_events_suite",
     "matched": 21464,
     "total": 104744,

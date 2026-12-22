@@ -71,7 +71,7 @@ def kb(n):
 
 def main():
     pending = set(
-        re.findall(r'Object\(NonMatching, "game/([^"]+)\.cpp"', CONFIGURE.read_text())
+        re.findall(r'Object\(NonMatching, "game/([^"]+)\.c(?:pp)?"', CONFIGURE.read_text())
     )
 
     blocked = {}

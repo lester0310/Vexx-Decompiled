@@ -271,6 +271,27 @@ cflags_sdk = [
 ]
 
 
+# SN Systems' prebuilt libm and libgcc came from a compiler that is not in any ProDG release we have.
+# tools/sn_library_cc builds it from SN's source. Use these for the SN library units only (approved
+# on 2026-12-22, see AGENTS.md).
+library_toolchain = "ProDG/3.9.3-library"
+cflags_libm = [
+    *cflags_base,
+    "-lang=c",
+    "-O2",
+    "-G1024",
+    "-msafe-sda",
+    "-fno-builtin",
+    "-mstrict-align",
+]
+cflags_libgcc = [
+    *cflags_base,
+    "-lang=c",
+    "-O2",
+    "-G1024",
+]
+
+
 # Helper function for Dolphin libraries
 def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
     return {
@@ -601,7 +622,31 @@ config.libs = [
             Object(Matching, "game/sdk_si_sampling_rate.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_vi.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/crt_format.cpp"),
-            Object(NonMatching, "game/platform_game_main_loop_suite.cpp"),
+            Object(Matching, "game/libm_fmod.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_log10.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_floor.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_cosf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_sinf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_tanf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_log.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_kernel_cosf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_kernel_sinf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_kernel_tanf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_rem_pio2f.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_fabsf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_kernel_rem_pio2f.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_floorf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_scalbnf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libm_copysignf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
+            Object(Matching, "game/libgcc_main.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_ashldi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_ashrdi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_divdi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_floatdidf.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_lshrdi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_moddi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_udivdi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
+            Object(Matching, "game/libgcc_umoddi3.c", toolchain_version=library_toolchain, cflags=cflags_libgcc),
             Object(Matching, "game/splash_screen.cpp"),
             Object(Matching, "game/game_main_loop.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/game_allocator.cpp"),

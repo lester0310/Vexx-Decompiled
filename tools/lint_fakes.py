@@ -8,7 +8,7 @@ and the fakematch table.
 usage:
     python3 tools/lint_fakes.py                    # every Matching unit in configure.py
     python3 tools/lint_fakes.py game/<unit> ...    # named units
-    python3 tools/lint_fakes.py --all-src          # every src/game/*.cpp
+    python3 tools/lint_fakes.py --all-src          # every src/game/*.cpp and *.c
 
 Blocking rules (exit status 1) break an AGENTS.md invariant or are fakes that
 should never reach a match. Review rules are printed but do not fail the run:
@@ -98,7 +98,15 @@ ASM_RULES = {"inline-asm", "register-asm", "empty-asm-constraint"}
 
 def matching_units():
     text = CONFIGURE.read_text()
-    return re.findall(r'Object\(Matching,\s*"(game/[^"]+)\.cpp"', text)
+    return re.findall(r'Object\(Matching,\s*"(game/[^"]+\.c(?:pp)?)"', text)
+
+
+def source_path(unit):
+    """The source file of a unit: C++, or C for the SN library units."""
+    if unit.endswith((".cpp", ".c")):
+        return SRC / unit
+    c_path = SRC / (unit + ".c")
+    return c_path if c_path.is_file() else SRC / (unit + ".cpp")
 
 
 def lint_file(path):
@@ -123,15 +131,15 @@ def lint_file(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("units", nargs="*", help="unit names such as game/fn_801ae710")
-    ap.add_argument("--all-src", action="store_true", help="lint every src/game/*.cpp")
+    ap.add_argument("--all-src", action="store_true", help="lint every src/game/*.cpp and *.c")
     args = ap.parse_args()
 
     if args.all_src:
-        files = sorted((SRC / "game").glob("*.cpp"))
+        files = sorted(p for p in (SRC / "game").iterdir() if p.suffix in (".cpp", ".c"))
     elif args.units:
-        files = [SRC / (u if u.endswith(".cpp") else u + ".cpp") for u in args.units]
+        files = [source_path(u) for u in args.units]
     else:
-        files = [SRC / (u + ".cpp") for u in matching_units()]
+        files = [source_path(u) for u in matching_units()]
 
     blocking_total = review_total = 0
     units_with_blocking = 0

@@ -502,8 +502,110 @@ game/crt_format.cpp:
 	.text       start:0x8003A638 end:0x8003C6E0
 	.rodata     start:0x80258DE0 end:0x80258EA0
 
-game/platform_game_main_loop_suite.cpp:
-	.text       start:0x8003C6E0 end:0x8003F964
+game/libm_fmod.c:
+	.text       start:0x8003C6E0 end:0x8003CA6C
+	.sdata2     start:0x80320AD8 end:0x80320AF0
+
+game/libm_log10.c:
+	.text       start:0x8003CA6C end:0x8003CB98
+	.sdata      start:0x8031FFF0 end:0x80320028
+	.sdata2     start:0x80320AF0 end:0x80320B18
+
+game/libm_floor.c:
+	.text       start:0x8003CB98 end:0x8003CD04
+	.sdata      start:0x80320028 end:0x80320038
+	.sdata2     start:0x80320B18 end:0x80320B20
+
+game/libm_cosf.c:
+	.text       start:0x8003CD04 end:0x8003CDE0
+	.sdata      start:0x80320038 end:0x8032003C
+	.sdata2     start:0x80320B20 end:0x80320B28
+
+game/libm_sinf.c:
+	.sdata      start:0x8032003C end:0x80320040
+
+game/libm_tanf.c:
+	.text       start:0x8003CDE0 end:0x8003CE60
+	.sdata      start:0x80320040 end:0x80320048
+
+game/libm_log.c:
+	.text       start:0x8003CE60 end:0x8003D0F0
+	.sdata      start:0x80320048 end:0x803200D0
+	.sdata2     start:0x80320B28 end:0x80320B80
+
+game/libm_kernel_cosf.c:
+	.text       start:0x8003D0F0 end:0x8003D1D8
+	.sdata      start:0x803200D0 end:0x803200F4
+	.sdata2     start:0x80320B80 end:0x80320B9C
+
+game/libm_kernel_sinf.c:
+	.text       start:0x8003D1D8 end:0x8003D284
+	.sdata      start:0x803200F4 end:0x80320110
+	.sdata2     start:0x80320B9C end:0x80320BB8
+
+game/libm_kernel_tanf.c:
+	.text       start:0x8003D284 end:0x8003D4A8
+	.sdata      start:0x80320110 end:0x80320130
+	.sdata2     start:0x80320BB8 end:0x80320BF8
+
+game/libm_rem_pio2f.c:
+	.text       start:0x8003D4A8 end:0x8003D7F8
+	.sdata      start:0x80320130 end:0x80320168
+	.sdata2     start:0x80320BF8 end:0x80320FB8
+
+game/libm_fabsf.c:
+	.text       start:0x8003D7F8 end:0x8003D81C
+
+game/libm_kernel_rem_pio2f.c:
+	.text       start:0x8003D81C end:0x8003E0A8
+	.sdata      start:0x80320168 end:0x80320190
+	.sdata2     start:0x80320FB8 end:0x80321000
+
+game/libm_floorf.c:
+	.text       start:0x8003E0A8 end:0x8003E180
+	.sdata      start:0x80320190 end:0x80320198
+	.sdata2     start:0x80321000 end:0x80321004
+
+game/libm_scalbnf.c:
+	.text       start:0x8003E180 end:0x8003E29C
+	.sdata      start:0x80320198 end:0x803201A8
+	.sdata2     start:0x80321004 end:0x80321014
+
+game/libm_copysignf.c:
+	.text       start:0x8003E29C end:0x8003E2D0
+
+game/libgcc_main.c:
+	.text       start:0x8003E2D0 end:0x8003E394
+	.sbss       start:0x8032061C end:0x80320620
+
+game/libgcc_ashldi3.c:
+	.text       start:0x8003E394 end:0x8003E3D4
+
+game/libgcc_ashrdi3.c:
+	.text       start:0x8003E3D4 end:0x8003E414
+
+game/libgcc_divdi3.c:
+	.text       start:0x8003E414 end:0x8003E9A4
+	.sdata2     start:0x80321014 end:0x80321114
+
+game/libgcc_floatdidf.c:
+	.text       start:0x8003E9A4 end:0x8003EA00
+	.rodata     start:0x80259008 end:0x80259020
+
+game/libgcc_lshrdi3.c:
+	.text       start:0x8003EA00 end:0x8003EA40
+
+game/libgcc_moddi3.c:
+	.text       start:0x8003EA40 end:0x8003EF84
+	.sdata2     start:0x80321114 end:0x80321214
+
+game/libgcc_udivdi3.c:
+	.text       start:0x8003EF84 end:0x8003F49C
+	.sdata2     start:0x80321214 end:0x80321314
+
+game/libgcc_umoddi3.c:
+	.text       start:0x8003F49C end:0x8003F964
+	.sdata2     start:0x80321314 end:0x80321414
 
 game/splash_screen.cpp:
 	.text       start:0x8003F964 end:0x8003FAC8

@@ -84,7 +84,7 @@ def read_splits():
             name = line[:-1]
         match = re.search(r"\.text\s+start:(0x[0-9a-fA-F]+)\s+end:(0x[0-9a-fA-F]+)", line)
         if name and match:
-            entries.append((name.removesuffix(".cpp"), int(match[1], 16), int(match[2], 16)))
+            entries.append((re.sub(r"\.c(pp)?$", "", name), int(match[1], 16), int(match[2], 16)))
     return entries
 
 

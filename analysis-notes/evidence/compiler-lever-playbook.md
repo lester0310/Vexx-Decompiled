@@ -1288,6 +1288,19 @@ Linking: retail's constructor table is `.ctorsdtors`. Add the stub to `tools/sym
 `"ctor"`; `symfix.py` makes it global and drops the object's `.ctors`. Do not use `/DISCARD/` in the linker script:
 this `ngcld` exits 99 without a message.
 
+## SN library units (2026-12-22)
+
+SN's prebuilt libm and libgcc were built by another SN compiler. No source change makes 3.9.3 give their code. Signs:
+branchless comparisons (`subfc`/`subfe`) where 3.9.3 branches, dependent float instructions spaced about three apart, and
+constants in `.sdata` next to `.sdata2`. Use `toolchain_version=library_toolchain` (rules in `AGENTS.md`, evidence in
+[the session note](../sessions/2026-12-22-older-library-compiler.md)). SN's formatting code (`crt_format`) is stock 3.9.3.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Every function matches but the image is shifted after a small-data range | A split hides padding, or a dropped function left its constant | Compare `main.dol` with the retail one address by address, then give the bytes their own range (`libm_sinf`) or add `align:8` to the next symbol |
+
+---
+
 ## CodeWarrior SDK units (2026-12-21)
 
 Dolphin SDK code is built with CodeWarrior GC/1.2.5n, not ProDG. Recognise it by `stw r0,4(r1)` before `stwu r1`.

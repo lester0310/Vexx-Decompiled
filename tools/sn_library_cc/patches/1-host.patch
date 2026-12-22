@@ -1,0 +1,123 @@
+Host port: lets SN's Windows source build and run on a 64-bit macOS or Linux host. emit-rtl.c, real.h and varasm.c
+read a double constant as two 32-bit halves instead of with a memory copy, which needs a 32-bit host. This does not
+change the generated code: with only this patch, the compiler gives the same code as the shipped 3.9.3 cc1.exe on the
+20 functions checked.
+
+--- a/gcc/SNMisc.c
++++ b/gcc/SNMisc.c
+@@ -1,37 +1,5 @@
+-/* ===============================================================
+- *
+- *  SN Systems Ltd : File Revision History
+- *
+- *  $Archive: /Dolphin/gnu tools/gcc/gcc/SNMisc.c $
+- *
+- *  Last Modified 
+- *  $Date: 5/11/01 14:36 $ by $Author: Phil $
+- *
+- *  History:
+- *
+- *  $History: SNMisc.c $
+- * 
+- * *****************  Version 1  *****************
+- * User: Phil         Date: 5/11/01    Time: 14:36
+- * Created in $/Dolphin/gnu tools/gcc/gcc
+- * 
+- * 
+- *  $NoKeywords: $
+- *
+- * =============================================================== */
+-
+-
+-// SN-Phil: windows kludge for directory sensing
+-#define WIN32_LEAN_AND_MEAN
+-#include <windows.h>
+-
+-int host_is_japanese(void)
++/* Host port: replaces the Windows language check, which wibo always answers with "no".  */
++int host_is_japanese (void)
+ {
+-  LANGID id = GetSystemDefaultLangID();
+-  if ( LANG_JAPANESE == PRIMARYLANGID(id) )
+-  {
+-   return 1;
+-  } ;
+   return 0;
+-} ;
+-
++}
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -5042,7 +5042,11 @@
+   progname = p;
+ 
+ //Dave - need these for devstudio errors
++#ifndef _MAX_PATH
++#define _MAX_PATH 4096
++#endif
+  filename_check = malloc ( _MAX_PATH );
++ filename_check[0] = 0;
+  linenumber_check = 0;
+ //end Dave
+ 
+--- a/gcc/emit-rtl.c
++++ b/gcc/emit-rtl.c
+@@ -3725,7 +3725,7 @@
+ 	  bzero ((char *) &u, sizeof u);  /* Zero any holes in a structure.  */
+ 	  u.d = i == 0 ? dconst0 : i == 1 ? dconst1 : dconst2;
+ 
+-	  bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (tem), sizeof u);
++	  XWINT (tem, 2) = u.i[0]; XWINT (tem, 3) = u.i[1];
+ 	  CONST_DOUBLE_MEM (tem) = cc0_rtx;
+ 	  PUT_MODE (tem, mode);
+ 
+--- a/gcc/real.h
++++ b/gcc/real.h
+@@ -488,7 +488,7 @@
+ 
+ #define REAL_VALUE_FROM_CONST_DOUBLE(to, from)		\
+ do { union real_extract u;				\
+-     bcopy ((char *) &CONST_DOUBLE_LOW ((from)), (char *) &u, sizeof u); \
++     u.i[0] = XWINT ((from), 2); u.i[1] = XWINT ((from), 3); \
+      to = u.d; } while (0)
+ 
+ /* Return a CONST_DOUBLE with value R and mode M.  */
+--- a/gcc/varasm.c
++++ b/gcc/varasm.c
+@@ -2271,7 +2271,7 @@
+      If one is found, return it.  */
+ 
+   for (r = const_double_chain; r; r = CONST_DOUBLE_CHAIN (r))
+-    if (! bcmp ((char *) &CONST_DOUBLE_LOW (r), (char *) &u, sizeof u)
++    if (XWINT (r, 2) == u.i[0] && XWINT (r, 3) == u.i[1]
+ 	&& GET_MODE (r) == mode)
+       return r;
+ 
+@@ -2287,7 +2287,7 @@
+   rtl_in_saveable_obstack ();
+   r = rtx_alloc (CONST_DOUBLE);
+   PUT_MODE (r, mode);
+-  bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (r), sizeof u);
++  XWINT (r, 2) = u.i[0]; XWINT (r, 3) = u.i[1];
+   pop_obstacks ();
+ 
+   /* Don't touch const_double_chain in nested function; see force_const_mem.
+@@ -3427,8 +3427,7 @@
+       if (GET_MODE (x) != VOIDmode)
+ 	{
+ 	  value->mode = GET_MODE (x);
+-	  bcopy ((char *) &CONST_DOUBLE_LOW (x),
+-		 (char *) &value->un.du, sizeof value->un.du);
++	  { union real_extract *q = (union real_extract *) &value->un.du; q->i[0] = XWINT (x, 2); q->i[1] = XWINT (x, 3); }
+ 	}
+       else
+ 	{
+@@ -3857,7 +3856,7 @@
+ 	  if (GET_CODE (x) != CONST_DOUBLE)
+ 	    abort ();
+ 
+-	  bcopy ((char *) &CONST_DOUBLE_LOW (x), (char *) &u, sizeof u);
++	  u.i[0] = XWINT (x, 2); u.i[1] = XWINT (x, 3);
+ 	  assemble_real (u.d, pool->mode);
+ 	  break;
+ 

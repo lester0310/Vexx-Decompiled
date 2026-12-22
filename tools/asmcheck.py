@@ -308,7 +308,12 @@ def check(src_rel: str) -> int:
             s_file = Path(tmp) / "out.s"
             # Replace source and -c -o <obj> with -S -o <s_file>
             mod_cmd = cmd.replace(src_rel, str(tmp_src.relative_to(ROOT)))
-            mod_cmd = re.sub(r"-c\s+-o\s+\S+", f"-S -o {s_file}", mod_cmd)
+            if "tools/ngccc.py" in cmd:
+                # The SN library compiler: ngccc.py has no -S, it saves the assembly next to the object.
+                mod_cmd = re.sub(r"--depfile\s+\S+", f"--save-asm {s_file}", mod_cmd)
+                mod_cmd = re.sub(r"-c\s+-o\s+\S+", f"-c -o {Path(tmp) / 'out.o'}", mod_cmd)
+            else:
+                mod_cmd = re.sub(r"-c\s+-o\s+\S+", f"-S -o {s_file}", mod_cmd)
             # Remove -MMD if present
             mod_cmd = mod_cmd.replace("-MMD", "")
 

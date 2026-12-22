@@ -8,7 +8,8 @@ relocation-aware byte verification.
 
 ## Layout and paths
 
-A *unit* is the path under `src/` without `.cpp`, e.g. `game/fn_801ae710`.
+A *unit* is the path under `src/` without its extension, e.g. `game/fn_801ae710`. Sources are `.cpp`; only the SN library
+units (`libm_*`, `libgcc_*`) are `.c`.
 
 | What | Path |
 |---|---|
@@ -23,6 +24,7 @@ A *unit* is the path under `src/` without `.cpp`, e.g. `game/fn_801ae710`.
 | PowerPC binutils | `build/binutils/powerpc-eabi-*` |
 | ProDG toolchain (game, runtime) | `build/compilers/ProDG/3.9.3/` |
 | CodeWarrior toolchain (Dolphin SDK units only) | `build/compilers/GC/1.2.5n/` |
+| Library compiler (SN library units only) | `build/compilers/ProDG/3.9.3-library/`, built by `tools/sn_library_cc/` |
 | Build chain and gates | `tools/` root (`project.py`, `wibo`, `symfix.py`, `verify_unit.py`, `asmcheck.py`, `generate_dashboard.py`, `gen_pending_units.py`) |
 | Diff and dump tools | `tools/diff/` |
 | Shape search (prober, permuter, near-match kit) | `tools/search/`, `tools/decomp-permuter/` |
@@ -91,6 +93,13 @@ apply the same bar here.
     - `sdk_mtx` alone uses GC/1.2.5 (`sdk_mtx_toolchain`), by decision on 2026-12-22: its retail
       epilogue has `mtlr r0` between the register loads, which 1.2.5n never emits. Another unit
       needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
+    ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
+    Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only
+    for code that is identified as an SN library function and that 3.9.3 cannot match. Do not change its patches to force a
+    match: every library unit must stay exact with the same compiler. Evidence:
+    [`2026-12-22-older-library-compiler.md`](analysis-notes/sessions/2026-12-22-older-library-compiler.md).
+    - Library sources may come from the original releases (newlib's fdlibm, SN's `libgcc2.c`). Keep their licence notices.
   - Write SDK source from the retail disassembly. Do not copy it from `tools/ref/`: RE4's
     license excludes its SDK source and `dolsdk2001` has none
     (see [`docs/reference-projects.md`](docs/reference-projects.md)).

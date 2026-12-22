@@ -59,6 +59,8 @@ from evidence rather than guesswork.
 | Python 3.8+ | `brew install python` on macOS |
 | ninja | `brew install ninja` on macOS |
 | Rosetta 2 (Apple Silicon) | Runs the x86_64 `wibo` binary that hosts the Windows compiler |
+| SN Systems' GCC source | From ProDG 3.9.3's source release: extract `NGC_GNU_SRC.zip` into `GC source code/`, or set `SN_GCC_SRC` to its `NGC` folder. Used to build the compiler of SN's own libraries ([`tools/sn_library_cc`](tools/sn_library_cc/README.md)) |
+| `make` and `clang` (macOS) or `gcc` (Linux) | Build that compiler; on macOS, `xcode-select --install` |
 
 Everything else (SN ProDG 3.9.3 compilers, PowerPC binutils, [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
 [objdiff](https://github.com/encounter/objdiff) and [wibo](https://github.com/decompals/wibo))
@@ -201,6 +203,9 @@ By contributing to this repository, you agree that your contributions are releas
 the same CC0 1.0 dedication.
 
 Third-party code bundled here keeps its own license: [`tools/decomp-permuter/`](tools/decomp-permuter/LICENSE)
-is MIT-licensed (© Simon Lindholm and contributors). The build tools downloaded into `build/`
+is MIT-licensed (© Simon Lindholm and contributors). The `libm_*` files in `src/game/` are newlib's fdlibm
+(© Sun Microsystems, permissive notice in each file). The `libgcc*` files there and the patches in
+[`tools/sn_library_cc/`](tools/sn_library_cc/README.md) are from GCC (GPL 2 or later; the libgcc files also carry GCC's
+linking exception). The build tools downloaded into `build/`
 (SN ProDG, wibo, decomp-toolkit, objdiff, binutils) are not part of this repository and are
 covered by their own licenses.
