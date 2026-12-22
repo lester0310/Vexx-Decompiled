@@ -1294,9 +1294,9 @@
     "unit": "sn_runtime_helpers",
     "matched": 0,
     "total": 10,
-    "class": "multi-function-recovery",
+    "class": "toolchain-approval",
     "matched_functions": 0,
     "total_functions": 10,
-    "notes": "NonMatching. SN library helpers; may need the library compiler. See the unit page."
+    "notes": "NonMatching. Source recovered. Three pieces: C that needs -G8, eight assembly functions, and __va_arg, which is CodeWarrior code. Each needs approval. See the unit page."
   }
 ]
