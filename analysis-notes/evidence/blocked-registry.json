@@ -36,15 +36,6 @@
     "notes": "NonMatching. `thunk_FUN_80033600` matches. Open: `fn_800336B4` 153/158, frame only."
   },
   {
-    "unit": "sdk_mtx",
-    "matched": 1,
-    "total": 200,
-    "class": "multi-function-recovery",
-    "matched_functions": 7,
-    "total_functions": 8,
-    "notes": "NonMatching. The six paired-single functions match. Open: `fn_800300A0` 45/51. It is exact when compiled with CodeWarrior GC/1.2.5 (also 1.0 and 1.1) instead of 1.2.5n: those schedule `mtlr r0` between the register loads, as retail does. A different compiler version needs a decision by the project owner."
-  },
-  {
     "unit": "platform_game_main_loop_suite",
     "matched": 3920,
     "total": 21292,

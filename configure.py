@@ -252,6 +252,9 @@ config.linker_version = "ProDG/3.9.3"
 # The Dolphin SDK objects in retail were built by CodeWarrior, not ProDG.
 # Use these for SDK units only.
 sdk_toolchain = "GC/1.2.5n"
+# The matrix library schedules `mtlr r0` between the register loads of an epilogue, which 1.2.5n
+# does not do (approved for sdk_mtx on 2026-12-22, see AGENTS.md).
+sdk_mtx_toolchain = "GC/1.2.5"
 cflags_sdk = [
     "-nodefaults",
     "-proc gekko",
@@ -564,7 +567,7 @@ config.libs = [
             Object(Matching, "game/sdk_gx_pixel.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_gx_transform.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_gx_perf.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
-            Object(NonMatching, "game/sdk_mtx.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_mtx.cpp", toolchain_version=sdk_mtx_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_mtx44.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_os.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/sdk_os_alarm.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),

@@ -88,6 +88,9 @@ apply the same bar here.
     (GC/1.2.5n) in `configure.py`. Use it only where the retail prologue proves it
     (`stw r0,4(r1)` before `stwu r1`). SDK functions that were asm in
     the original follow the assembly exception above.
+    - `sdk_mtx` alone uses GC/1.2.5 (`sdk_mtx_toolchain`), by decision on 2026-12-22: its retail
+      epilogue has `mtlr r0` between the register loads, which 1.2.5n never emits. Another unit
+      needs the same evidence and the project owner's approval.
   - Write SDK source from the retail disassembly. Do not copy it from `tools/ref/`: RE4's
     license excludes its SDK source and `dolsdk2001` has none
     (see [`docs/reference-projects.md`](docs/reference-projects.md)).
