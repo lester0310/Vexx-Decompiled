@@ -81,6 +81,24 @@
     "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_8003468C` needs asm."
   },
   {
+    "unit": "sdk_mtx",
+    "matched": 1,
+    "total": 200,
+    "class": "multi-function-recovery",
+    "matched_functions": 1,
+    "total_functions": 8,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Six matrix functions are paired-single asm."
+  },
+  {
+    "unit": "sdk_os",
+    "matched": 271,
+    "total": 580,
+    "class": "multi-function-recovery",
+    "matched_functions": 6,
+    "total_functions": 14,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The exception vectors need asm."
+  },
+  {
     "unit": "sdk_os_time",
     "matched": 0,
     "total": 132,

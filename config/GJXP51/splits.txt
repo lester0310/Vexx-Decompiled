@@ -325,8 +325,17 @@ game/sdk_gx_perf.cpp:
 	.text       start:0x8002F458 end:0x8002FE4C
 	.data       start:0x802A1E58 end:0x802A1FA0
 
-game/platform_gx_pipeline_hal_suite.cpp:
-	.text       start:0x8002FE4C end:0x80030B14
+game/sdk_mtx.cpp:
+	.text       start:0x8002FE4C end:0x8003016C
+
+game/sdk_mtx44.cpp:
+	.text       start:0x8003016C end:0x80030204
+	.sdata2     start:0x80320A70 end:0x80320A80
+
+game/sdk_os.cpp:
+	.text       start:0x80030204 end:0x80030B14
+	.data       start:0x802A1FB0 end:0x802A2170
+	.bss        start:0x803029C0 end:0x80302A10
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C
