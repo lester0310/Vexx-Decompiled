@@ -392,7 +392,6 @@ void fn_8008DB00(CParticle* self, Vec3* v) {
 extern "C" {
 // 0x8008DB54 (108 bytes): fn_8008DB54
 void fn_8008DB54(void* self, void* a, void* b, float f) {
-    volatile float stack_pad[2];
     fn_8009AB04(self, a, b, f);
     void* p = *(void**)((char*)self + 520);
     while (p) {
@@ -2000,7 +1999,7 @@ void fn_800A97A0() {
 extern "C" {
 // 0x800A981C (100 bytes): fn_800A981C
 void* fn_800A981C(void* self, int a, int b, int c, float f) {
-    char tmp[16];
+    char tmp[4];
     fn_80239610((char*)self + 96, tmp);
     fn_800A8018();
     *(int*)((char*)self + 4) = a;

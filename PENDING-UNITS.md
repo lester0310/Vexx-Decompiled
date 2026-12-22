@@ -28,7 +28,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] smem | 31.6% | 0/7 fn | 1.4 KB | next: `SMEM_Toggle__Fv` 79.2% (164 B)
 - [ ] fn_80164168 | 27.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 27.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
 - [ ] platform_gc_video_vram_suite | 26.6% | 12/31 fn | 4.5 KB | next: `fn_8000C14C` 50.7% (844 B)
-- [ ] enemies_cghost_cyabuguard_combat | 23.3% | 49/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
+- [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] platform_audio_hardware_driver_suite | 22.6% | 8/112 fn | 18.8 KB | next: `fn_8001A260` 70.0% (8 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] text_console | 20.2% | 0/4 fn | 1.8 KB | next: `TEXT_PrintStringAt__FPCcii` 97.7% (376 B)
