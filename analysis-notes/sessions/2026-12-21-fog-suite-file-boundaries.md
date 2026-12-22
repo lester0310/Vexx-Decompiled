@@ -31,7 +31,7 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 | `hot_points` | 0x80127114-0x8012757C | 9/9 | Matching |
 | `material_changes` | 0x8012757C-0x801275B8 | 1/1 | Matching |
 | `material_list` | 0x801275B8-0x80127848 | 5/5 | Matching |
-| `performance` | 0x80127848-0x80129BD0 | 16/21 | open |
+| `performance` | 0x80127848-0x80129BD0 | 21/21 | matched |
 | `tumbling_physics` | 0x80129BD0-0x8012A600 | 6/7 | open |
 | `floating_physics` | 0x8012A600-0x8012A6E8 | 3/3 | Matching |
 | `effect` | 0x8012A6E8-0x8012AEDC | 3/4 | open |

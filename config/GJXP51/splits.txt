@@ -462,6 +462,8 @@ game/material_list.cpp:
 
 game/performance.cpp:
 	.text       start:0x80127848 end:0x80129BD0
+	.rodata     start:0x8026F210 end:0x8026F340
+	.bss        start:0x8030AB48 end:0x8030AC28
 
 game/tumbling_physics.cpp:
 	.text       start:0x80129BD0 end:0x8012A600

@@ -379,6 +379,19 @@
  ],
  "performance.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80129590"
+  ],
+  [
+   "_GLOBAL_.I.fn_80127848",
+   "fn_80129BA4",
+   "ctor"
+  ],
+  [
    "platform_portal_get_attached_actor",
    "CPortal::GetAttachedActor"
   ],

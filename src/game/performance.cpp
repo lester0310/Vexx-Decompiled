@@ -114,10 +114,10 @@ end:
 extern void __t8safe_ptr1Z6CActor(void*);
 extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 extern void safe_safe_ptr_actor_dtor(void*, int);
-extern const float lbl_8026F21C;
-extern const float lbl_8026F220;
-extern const float lbl_8026F224;
-extern const float lbl_8026F228;
+extern float perf_zero __asm__("lbl_8026F21C");
+extern float perf_frame __asm__("lbl_8026F220");
+extern float perf_one __asm__("lbl_8026F224");
+extern float perf_rate __asm__("lbl_8026F228");
 extern const float lbl_8026F22C;
 
 struct XStrMember {
@@ -135,47 +135,70 @@ struct Fn80127D08Sub24 {
     int field4;
     int pad[7];
     Fn80127D08Sub24() : field4(0) {}
-    static inline void* operator new(unsigned int sz) {
-        return __nw__FUi(sz);
-    }
 };
 
-// 0x80127D08 (272 bytes): fn_80127D08 — ctor initializing strings, safe_ptr,
-// float defaults, and three heap allocations (+4, +0x54, +0x5c).
+// 0x80127D08 (272 bytes): fn_80127D08 — constructor: strings, safe_ptr, float
+// defaults, and three heap allocations (+4, +0x54, +0x5c).
+struct PerformanceFields {
+    int name;
+    Fn80127D08Sub24* stream;
+    float field8;
+    int fieldC;
+    float field10, field14, field18;
+    int actor[3];
+    int field28, field2C, field30, field34;
+    float field38, field3C, field40, field44, field48;
+    int field4C;
+    float field50;
+    void* point;
+    int field58;
+    void* previousPoint;
+    int beginWith;
+    int field64, field68;
+    int field6C, field70, field74, field78, field7C;
+    int beginMode, endMode, abortMode;
+};
+
 void* fn_80127D08(void* self) {
-    int* ip = (int*)self;
-    float* fp = (float*)self;
-    ip[0] = m_EmptyData__Q25x_std6string;
-    __t8safe_ptr1Z6CActor((char*)self + 0x1c);
-    float z = lbl_8026F21C;
-    ip[34] = m_EmptyData__Q25x_std6string;
-    fp[5] = z;
-    ip[24] = m_EmptyData__Q25x_std6string;
-    ip[32] = m_EmptyData__Q25x_std6string;
-    ip[33] = m_EmptyData__Q25x_std6string;
-    fp[2] = z;
-    fp[4] = z;
-    fp[6] = z;
-    link__t8safe_ptr1Z6CActorP6CActor((char*)self + 0x1c, 0);
-    ip[10] = 0;
-    ip[11] = 0;
-    ip[12] = 0;
-    ip[1] = (int)(new Fn80127D08Sub24());
-    fp[14] = lbl_8026F220;
-    fp[16] = lbl_8026F224;
-    ip[30] = 0;
-    ip[27] = 0;
-    ip[28] = 0;
-    ip[29] = 0;
-    fp[15] = lbl_8026F228;
-    fp[18] = lbl_8026F22C;
-    fp[20] = lbl_8026F224;
-    ip[31] = 1;
-    fp[17] = lbl_8026F224;
-    ip[21] = (int)__nw__FUi(0x1c);
-    ip[23] = (int)__nw__FUi(0x1c);
+    PerformanceFields* o = (PerformanceFields*)self;
+    o->name = m_EmptyData__Q25x_std6string;
+    __t8safe_ptr1Z6CActor(o->actor);
+    o->beginWith = m_EmptyData__Q25x_std6string;
+    o->beginMode = m_EmptyData__Q25x_std6string;
+    o->endMode = m_EmptyData__Q25x_std6string;
+    o->abortMode = m_EmptyData__Q25x_std6string;
+    o->field8 = perf_zero;
+    o->field10 = perf_zero;
+    o->field18 = perf_zero;
+    o->field14 = perf_zero;
+    link__t8safe_ptr1Z6CActorP6CActor(o->actor, 0);
+    o->field28 = 0;
+    o->field2C = 0;
+    o->field30 = 0;
+    *(Fn80127D08Sub24**)((char*)self + 0x04) = new Fn80127D08Sub24;
+    *(float*)((char*)self + 0x38) = perf_frame;
+    *(float*)((char*)self + 0x40) = perf_one;
+    o->field3C = perf_rate;
+    o->field44 = o->field40;
+    o->field48 = lbl_8026F22C;
+    o->field50 = o->field40;
+    o->field6C = 0;
+    o->field70 = 0;
+    o->field74 = 0;
+    o->field78 = 0;
+    o->field7C = 1;
+    o->point = __nw__FUi(0x1c);
+    o->previousPoint = __nw__FUi(0x1c);
     return self;
 }
+
+// The constructor reads these as plain floats, so they are declared without
+// const above and defined here, after their only user.
+extern const float lbl_8026F21C = 0.0f;
+extern const float lbl_8026F220 = 0.0333f;
+extern const float lbl_8026F224 = 1.0f;
+extern const float lbl_8026F228 = 1.5f;
+extern const float lbl_8026F22C = 0.01f;
 
 struct Fn80127E18Obj {
     XStrMember s0;
@@ -222,8 +245,6 @@ extern int fn_80129B0C(void*, void*);
 extern void* lbl_802A6504;
 extern void resize__Q25x_std6stringFUic(void*, unsigned int, char);
 extern void append__Q25x_std6stringFPCcUi(void*, const char*, unsigned int);
-extern const char lbl_8026F230[];
-extern const char lbl_8026F250[];
 
 // 0x80127F2C (464 bytes): CPerformance::CreateByParsing — retail :: name via
 // safe-name wrapper + sym_fixups rename.
@@ -235,7 +256,8 @@ void* safe_cperformance_create_by_parsing(void* parser) {
         const char* name = ((const char* (*)(void*))(*(void**)(vt + 0x54)))(p + *(short*)(vt + 0x50));
         __as__Q25x_std6stringFPCc(perf, name);
     }
-    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8026F230, *(void**)perf);
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading performance '%s'...
+", *(void**)perf);
     int depth;
     {
         char* vt = *(char**)p;
@@ -288,7 +310,7 @@ void* safe_cperformance_create_by_parsing(void* parser) {
             } else {
                 {
                     char* vt = *(char**)p;
-                    ((void (*)(void*, const char*))(*(void**)(vt + 0x1d4)))(p + *(short*)(vt + 0x1d0), lbl_8026F250);
+                    ((void (*)(void*, const char*))(*(void**)(vt + 0x1d4)))(p + *(short*)(vt + 0x1d0), "Performance property");
                 }
                 {
                     char* vt = *(char**)p;
@@ -302,16 +324,11 @@ void* safe_cperformance_create_by_parsing(void* parser) {
 extern void* __rf__17safe_ptrCFv(void*);
 extern int fn_800D2358(void*, int);
 extern int fn_800D239C(void*);
-extern const float lbl_8026F298;
 
 static inline bool is_ptr_nonzero_801280fc(void* p) {
     return p != 0;
 }
 
-static inline char* get_20c_field8(void* a) {
-    char* p = *(char**)((char*)a + 0x20C);
-    return p ? *(char**)(p + 8) : 0;
-}
 extern void* __ml__17safe_ptrCFv(void*);
 }
 
@@ -396,6 +413,7 @@ struct PerfSpeeds {
 struct PerfShape {
     char pad0[8];
     PerfSpeeds* speeds;
+    PerfSpeeds* GetSpeeds() const { return speeds; }
 };
 
 struct PerfActor {
@@ -454,13 +472,16 @@ struct PerfActor {
         return HasAnim() && anim->field20 != 0 && fn_800D239C((void*)this) != 0;
     }
     float PhysicsScale() const {
-        return physics ? physics->fieldC : lbl_8026F298;
+        return physics ? physics->fieldC : 0.0f;
     }
     float Gravity() const {
-        return gravity ? gravity->field4 : lbl_8026F298;
+        return gravity ? gravity->field4 : 0.0f;
     }
     PerfSpeeds* Speeds() const {
         return shape ? shape->speeds : 0;
+    }
+    PerfSpeeds* Movement() const {
+        return shape ? shape->GetSpeeds() : 0;
     }
 };
 
@@ -513,6 +534,8 @@ struct PerfResponse {
 };
 
 extern "C" {
+extern const char lbl_8026F268[] = "Unable to find actor matching performance '%s'";
+
 // 0x801280FC (488 bytes): fn_801280FC — snapshot actor state into debug struct.
 void fn_801280FC(void* object) {
     PerfController* self = (PerfController*)object;
@@ -533,7 +556,6 @@ extern void SetRotations__6CActorFRC7radian3(void*, void*);
 extern void fn_800D4588(void*, int);
 extern void SetNeverUpdates__6CActorFi(void*, int);
 extern void SetGravityEffect__6CActorf(void*, float);
-extern const float lbl_8026F29C;
 
 static inline int perf_flags_bit0(char* p) {
     int set = 1;
@@ -553,23 +575,14 @@ static inline void perf_actor_set_mode(char* actor, int mode) {
     ((void (*)(void*, int))*(void**)(vt + 0x26C))(actor + *(short*)(vt + 0x268), mode);
 }
 
-static inline float perf_actor_config_speed(char* sp) {
-    return *(float*)(*(char**)((char*)__rf__17safe_ptrCFv(sp) + 0x1F4) + 0x24);
-}
-
-static inline void perf_actor_reset_speeds(char* sp) {
-    fn_800C2D8C(__rf__17safe_ptrCFv(sp), 1);
-    *(float*)(get_20c_field8(__rf__17safe_ptrCFv(sp)) + 8) = perf_actor_config_speed(sp);
-    *(float*)(get_20c_field8(__rf__17safe_ptrCFv(sp)) + 12) = perf_actor_config_speed(sp);
-}
-
 // 0x801282E4 (724 bytes): fn_801282E4 — attach actor to track/spline controller.
 void fn_801282E4(void* self, void* actor) {
     char* s = (char*)self;
+    PerfController* c = (PerfController*)self;
     link_safe_ptr_actor_801282e4(s + 0x1C, actor);
     *(int*)(*(char**)(s + 4) + 4) = 0;
-    *(float*)(s + 0x14) = lbl_8026F29C;
-    *(float*)(s + 0x4C) = lbl_8026F29C;
+    *(float*)(s + 0x14) = 0.0f;
+    *(float*)(s + 0x4C) = 0.0f;
     *(int*)(s + 0x58) = 0;
     *(float*)(s + 0x0C) = *(float*)(s + 0x08);
     *(int*)(s + 0x30) = 1;
@@ -577,7 +590,7 @@ void fn_801282E4(void* self, void* actor) {
     char* a = (char*)__rf__17safe_ptrCFv(s + 0x1C);
     *(unsigned int*)(a + 0x44) |= 0x00040000u;
     fn_801280FC(self);
-    *(float*)(s + 0x18) = lbl_8026F29C;
+    *(float*)(s + 0x18) = 0.0f;
     *(int*)(s + 0x8C) = 0;
     *(int*)(s + 0x90) = 0;
     if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0) {
@@ -592,9 +605,12 @@ void fn_801282E4(void* self, void* actor) {
             if (*(void**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4) != 0 &&
                 perf_flags_bit0(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4))) {
                 disablePhysics = 0;
-                if (get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) == 0) {
-                    perf_actor_reset_speeds(s + 0x1C);
-                } else if (*(int*)(get_20c_field8(__rf__17safe_ptrCFv(s + 0x1C)) + 4) == 0) {
+                if (c->actor->Speeds() == 0) {
+                    fn_800C2D8C(c->actor.operator->(), 1);
+                    c->actor->Movement()->field8 = c->actor->config->walkSpeed;
+                    c->actor->Movement()->fieldC =
+                        (*(PerfActorPtr*)(s + 0x1C))->config->walkSpeed;
+                } else if (c->actor->Speeds()->field4 == 0) {
                     fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
                 }
             }
@@ -617,7 +633,7 @@ void fn_801282E4(void* self, void* actor) {
         SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
         if (disablePhysics != 0) {
             fn_800C2D8C(__rf__17safe_ptrCFv(sp), 0);
-            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), lbl_8026F29C);
+            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);
             *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
         }
     }
@@ -725,13 +741,14 @@ void fn_801287EC(void* self) {
         }
     }
 }
-extern const float lbl_8026F2A0;
-extern const float lbl_8026F2A8;
 extern float x_MinAngleDiff__Fff(float, float);
 extern int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(void*, void*, void*, void*, void*);
 extern int SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(void*);
 extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 
+}
+static inline float Square(float v) { return v * v; }
+extern "C" {
 // 0x801288DC (1048 bytes): fn_801288DC — interpolate actor toward target state with collision sweep.
 int fn_801288DC(void* object, void* actorObject, float* remaining, float* retry, void* targetState, float dt) {
     PerfController* self = (PerfController*)object;
@@ -739,7 +756,7 @@ int fn_801288DC(void* object, void* actorObject, float* remaining, float* retry,
     PerfPoint* target = (PerfPoint*)targetState;
     int done = 0;
     int move;
-    if (dt <= lbl_8026F2A0 || *remaining >= dt - lbl_8026F2A0) done = 1;
+    if (dt <= 0.001f || *remaining >= dt - 0.001f) done = 1;
     PerfVec dest(0.0f, 0.0f, 0.0f);
     PerfVec start = actor->position;
     if (done) {
@@ -779,7 +796,7 @@ int fn_801288DC(void* object, void* actorObject, float* remaining, float* retry,
             response.count--;
         }
         PerfVec diff = actor->position - dest;
-        if (diff.SquaredLength() <= lbl_8026F2A8 * lbl_8026F2A8 || SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(self) == 1) {
+        if (diff.SquaredLength() <= Square(0.01f) || SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv(self) == 1) {
             SetPosition__6CActorFRC7vector3(actor, &dest);
             if (done) perf_actor_set_state((char*)actor, target->state);
         } else {
@@ -793,7 +810,6 @@ int fn_801288DC(void* object, void* actorObject, float* remaining, float* retry,
     *remaining = *max__H1Zf_5x_stdRCX01T1_RCX01(&left, &zero);
     return done;
 }
-extern const float lbl_8026F2AC;
 extern int fn_80129114(void*, float);
 extern int fn_801299D4(void*);
 extern void* platform_portal_get_attached_actor(void*);
@@ -842,7 +858,7 @@ int fn_80128CF4(void* self, float dt) {
                 fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
                 SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
                 fn_800C2D8C(__rf__17safe_ptrCFv(sp), 0);
-                SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), lbl_8026F2AC);
+                SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);
                 *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
             }
         } else {
@@ -855,47 +871,47 @@ int fn_80128CF4(void* self, float dt) {
     } else {
         dt *= *(float*)(s + 0x50);
         float wait = *(float*)(s + 0xc);
-        if (wait > lbl_8026F2AC) {
+        if (wait > 0.0f) {
             wait -= dt;
             *(float*)(s + 0xc) = wait;
-            if (*(float*)(s + 8) <= lbl_8026F2AC) {
+            if (*(float*)(s + 8) <= 0.0f) {
                 dt = -wait;
-                *(float*)(s + 0xc) = lbl_8026F2AC;
+                *(float*)(s + 0xc) = 0.0f;
             }
         }
-        if (*(float*)(s + 0xc) <= lbl_8026F2AC) {
+        if (*(float*)(s + 0xc) <= 0.0f) {
             float rem = dt;
-            float retry = lbl_8026F2AC;
+            float retry = 0.0f;
             *(float*)(s + 0x14) += dt;
             *(int*)(s + 0x58) = fn_801288DC(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
             float used = dt - rem;
-            if (*(int*)(s + 0x58) == 0 && retry > lbl_8026F2AC) {
+            if (*(int*)(s + 0x58) == 0 && retry > 0.0f) {
                 retry += rem;
-                rem = lbl_8026F2AC;
+                rem = 0.0f;
             }
             float left;
             float zero;
             *(float*)(s + 0x18) = *(int*)(s + 0x58) == 0
-                ? (left = *(float*)(s + 0x18) - used + retry, zero = lbl_8026F2AC,
+                ? (left = *(float*)(s + 0x18) - used + retry, zero = 0.0f,
                    *max__H1Zf_5x_stdRCX01T1_RCX01(&left, &zero))
-                : lbl_8026F2AC;
-            if (*(float*)(s + 0x18) <= lbl_8026F2AC) {
+                : 0.0f;
+            if (*(float*)(s + 0x18) <= 0.0f) {
                 *(float*)(s + 0x18) = *(float*)(s + 0x38);
             }
             while (*(int*)(s + 0x58) != 0 && !perf_stream_at_end(s)) {
                 *(int*)(s + 0x58) = 0;
                 *(float*)(s + 0x18) = *(float*)(s + 0x38);
-                if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0 && rem > lbl_8026F2AC) {
+                if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0 && rem > 0.0f) {
                     float before = rem;
                     *(int*)(s + 0x58) = fn_801288DC(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
                     float left2 = *(float*)(s + 0x18) - (before - retry - rem);
-                    float zero2 = lbl_8026F2AC;
+                    float zero2 = 0.0f;
                     *(float*)(s + 0x18) = *max__H1Zf_5x_stdRCX01T1_RCX01(&left2, &zero2);
                 }
             }
             *(float*)(s + 0x4c) += retry;
             PerfVec3* v = perf_actor_velocity(actor);
-            v->x = v->y = v->z = lbl_8026F2AC;
+            v->x = v->y = v->z = 0.0f;
             perf_actor_advance(actor, dt);
             float length = *(float*)(s + 0x40);
             if (*(float*)(s + 0x4c) >= length) {
@@ -909,36 +925,33 @@ int fn_80128CF4(void* self, float dt) {
     }
     return result;
 }
-extern const float lbl_8026F2B0;
-extern const float lbl_8026F2B4;
-extern const float lbl_8026F2B8;
-extern const float lbl_8026F2BC;
-extern const float lbl_8026F2C0;
-extern const float lbl_8026F2C4;
-extern const float lbl_8026F2C8;
 extern const float* fn_0x8022DBB4(const float*, const float*);
 extern float fn_800D5678(void*, void*);
 
-static inline float perf_abs(float v) { return v < lbl_8026F2C0 ? -v : v; }
+static inline float perf_abs(float v) { return v < 0.0f ? -v : v; }
 
 static inline float perf_clamp(float v, float lo, float hi) { if (v < lo) return lo; if (v > hi) return hi; return v; }
 
 // 0x80129114 (1148 bytes): fn_80129114 — step actor position & yaw toward target snapshot.
 int fn_80129114(void* object, float dt) {
+    const float defaultSpeed = 10.0f;
+    const float defaultTurnSpeed = 6.2831855f;
+    const float positionTolerance = 0.02f;
+    const float angleTolerance = 0.017453292f;
     PerfController* self = (PerfController*)object;
     PerfActor& actor = *self->actor;
     if (self->moved == 0) {
         PerfVec delta = self->points->position - actor.position;
         float distance = delta.Length();
-        if (distance <= lbl_8026F2B8) {
+        if (distance <= positionTolerance) {
             self->moved = 1;
         } else {
-            float speed = actor.config != 0 && actor.config->speed != lbl_8026F2C0 ? actor.config->speed : lbl_8026F2B0;
+            float speed = actor.config != 0 && actor.config->speed != 0.0f ? actor.config->speed : defaultSpeed;
             float step = speed * dt;
-            delta *= lbl_8026F2C4 / distance;
+            delta *= 1.0f / distance;
             delta *= *fn_0x8022DBB4(&distance, &step);
             if (self->actor->config != 0 && self->actor->config->Flag()) {
-                self->actor->Physics()->velocity *= lbl_8026F2C8;
+                self->actor->Physics()->velocity *= 0.8f;
                 self->actor->push += delta;
             } else {
                 PerfVec next = actor.position + delta;
@@ -950,10 +963,10 @@ int fn_80129114(void* object, float dt) {
     if (self->turned == 0) {
         float yaw = self->moved ? self->points->rotation.y : fn_800D5678(&actor, &self->points->position);
         float diff = x_MinAngleDiff__Fff(yaw, actor.GetAngles().y);
-        if (self->moved && perf_abs(diff) <= lbl_8026F2BC) {
+        if (self->moved && perf_abs(diff) <= angleTolerance) {
             self->turned = 1;
         } else {
-            float turn = actor.config != 0 && actor.config->turnSpeed != lbl_8026F2C0 ? actor.config->turnSpeed : lbl_8026F2B4;
+            float turn = actor.config != 0 && actor.config->turnSpeed != 0.0f ? actor.config->turnSpeed : defaultTurnSpeed;
             float limit = turn * dt;
             float turnBy = perf_clamp(diff, -limit, limit);
             actor.Angles().y += turnBy;
@@ -966,135 +979,77 @@ int fn_80129114(void* object, float dt) {
 
 static inline void ClearProperty(void* entry, const int& size) { fn_8003C3E8(entry, 0, size); }
 
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, emitted by this file.
+extern const char lbl_8026F2CC[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_8026F2F4[] = "";
+extern const char lbl_8026F2F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026F324[] = "OS HALTED in DebugHalt()\n";
+}
+
 struct PropInitEntry {
     int name;
     int type;
     int offset;
     int extra;
     PropInitEntry() { ClearProperty(this, 16); }
+    PropInitEntry& Set(const int& n, const int& t, const int& o) {
+        name = n;
+        type = t;
+        offset = o;
+        return *this;
+    }
 };
-inline void* operator new(unsigned int, PropInitEntry* at) { return at; }
 
 extern "C" {
-extern int lbl_8030AB48[];
 extern int lbl_802A64F4, lbl_802A64F8, lbl_802A64FC, lbl_802A6524;
 extern int lbl_802A6520, lbl_802A6500, lbl_802A6508, lbl_802A6514;
 extern int lbl_802A650C, lbl_802A6518, lbl_802A6510, lbl_802A651C, lbl_802A6528;
 
-// 0x80129590 (1092 bytes): fn_80129590 — static init of 14-entry property table.
-void fn_80129590(int init, int prio) {
-    if (prio == 0xFFFF && init != 0) {
-        PropInitEntry* p = (PropInitEntry*)lbl_8030AB48;
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A64F4;
-            entry.type = 13;
-            entry.offset = 0x08;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A64F8;
-            entry.type = 13;
-            entry.offset = 0x10;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A64FC;
-            entry.type = 13;
-            entry.offset = 0x38;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6524;
-            entry.type = 13;
-            entry.offset = 0x48;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6520;
-            entry.type = 13;
-            entry.offset = 0x44;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6500;
-            entry.type = 13;
-            entry.offset = 0x50;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6508;
-            entry.type = 14;
-            entry.offset = 0x74;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6514;
-            entry.type = 15;
-            entry.offset = 0x80;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A650C;
-            entry.type = 14;
-            entry.offset = 0x78;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6518;
-            entry.type = 15;
-            entry.offset = 0x84;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6510;
-            entry.type = 14;
-            entry.offset = 0x7C;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A651C;
-            entry.type = 15;
-            entry.offset = 0x88;
-            *p = entry;
-            p++;
-        }
-        {
-            PropInitEntry entry;
-            entry.name = lbl_802A6528;
-            entry.type = 13;
-            entry.offset = 0x40;
-            *p = entry;
-            p++;
-        }
-        new (p) PropInitEntry;
-    }
 }
 
+static inline PropInitEntry StartProperty() { return PropInitEntry().Set(lbl_802A64F4, 13, 0x08); }
+static inline PropInitEntry TimeProperty() { return PropInitEntry().Set(lbl_802A64F8, 13, 0x10); }
+static inline PropInitEntry SampleProperty() { return PropInitEntry().Set(lbl_802A64FC, 13, 0x38); }
+static inline PropInitEntry MetersProperty() { return PropInitEntry().Set(lbl_802A6524, 13, 0x48); }
+static inline PropInitEntry DegreesProperty() { return PropInitEntry().Set(lbl_802A6520, 13, 0x44); }
+static inline PropInitEntry RateProperty() { return PropInitEntry().Set(lbl_802A6500, 13, 0x50); }
+static inline PropInitEntry BeginWithProperty() { return PropInitEntry().Set(lbl_802A6508, 14, 0x74); }
+static inline PropInitEntry BeginModeProperty() { return PropInitEntry().Set(lbl_802A6514, 15, 0x80); }
+static inline PropInitEntry EndWithProperty() { return PropInitEntry().Set(lbl_802A650C, 14, 0x78); }
+static inline PropInitEntry EndModeProperty() { return PropInitEntry().Set(lbl_802A6518, 15, 0x84); }
+static inline PropInitEntry AbortWithProperty() { return PropInitEntry().Set(lbl_802A6510, 14, 0x7C); }
+static inline PropInitEntry AbortModeProperty() { return PropInitEntry().Set(lbl_802A651C, 15, 0x88); }
+static inline PropInitEntry FallProperty() { return PropInitEntry().Set(lbl_802A6528, 13, 0x40); }
+
+// The performance property table (0xE0 bytes of .bss). Its constructor calls are
+// 0x80129590 (1092 bytes), __static_initialization_and_destruction_0, and
+// 0x80129BA4 (44 bytes), the _GLOBAL_.I stub at the end of the file.
+PropInitEntry lbl_8030AB48[14] = {
+    StartProperty(),
+    TimeProperty(),
+    SampleProperty(),
+    MetersProperty(),
+    DegreesProperty(),
+    RateProperty(),
+    BeginWithProperty(),
+    BeginModeProperty(),
+    EndWithProperty(),
+    EndModeProperty(),
+    AbortWithProperty(),
+    AbortModeProperty(),
+    FallProperty(),
+    PropInitEntry()
+};
+
+// The functions from here to the end are inline functions that retail emits
+// between the static initializer and its stub. The pragmas make this file
+// their home, so they are normal globals in .text and not linkonce copies.
+#pragma implementation
+#pragma interface
+extern "C" {
 // 0x801299D4 (16 bytes): fn_801299D4 — lwz r9,4(r3); lwz r11,0(r9); lwz r3,-8(r11)
-int fn_801299D4(void* self) {
+inline int fn_801299D4(void* self) {
     void* field = *(void**)((char*)self + 4);
     void* next = *(void**)field;
     return *(int*)((char*)next - 8);
@@ -1102,13 +1057,13 @@ int fn_801299D4(void* self) {
 
 // 0x801299E4 (12 bytes): retail symbol CPortal::GetAttachedActor —
 // lwz r9, 0x4(r3); lwz r3, 0x4(r9). Safe name renamed by tools/symfix.py.
-void* platform_portal_get_attached_actor(void* self) {
+inline void* platform_portal_get_attached_actor(void* self) {
     return *(void**)((char*)(*(void**)((char*)self + 4)) + 4);
 }
 
 // 0x801299F0 (80 bytes): fn_801299F0 — copy one byte from self[0] +
 // self[4] into a stack byte, bump self[4], return the byte.
-int fn_801299F0(void* self) {
+inline int fn_801299F0(void* self) {
     char* s = (char*)self;
     int offset = *(int*)(s + 4);
     char tmp;
@@ -1118,16 +1073,15 @@ int fn_801299F0(void* self) {
 }
 
 // 0x80129A40 (4 bytes): fn_80129A40
-void fn_80129A40() {
+inline void fn_80129A40() {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
-extern const char lbl_8026F268[];
 extern void* first_actor_by_name_var(void*, void*, void*, ...)
     __asm__("FirstActorByName__10CActorTreeCFPCc");
 
 // 0x80129A44 (124 bytes): fn_80129A44 — lookup actor by name; if null log
 // warning and return 0, else attach via fn_801282E4 and return 1.
-int fn_80129A44(void* self, void* arg2) {
+inline int fn_80129A44(void* self, void* arg2) {
     void* actor;
     int result = 1;
     first_actor_by_name_var(&actor, *(void**)((char*)arg2 + 172), *(void**)self);
@@ -1144,7 +1098,7 @@ int fn_80129A44(void* self, void* arg2) {
 // when self[0x30] == 0, else fn_80128CF4(self, dt). Single-exit shape: the result
 // pseudo is initialised to 0 before the first test (retail: li r9,0 after the
 // first load) and set to 1 only on the self[0x24] == 0 path.
-int fn_80129AC0(void* self, float dt) {
+inline int fn_80129AC0(void* self, float dt) {
     int result = 0;
     if (((int*)self)[9] == 0) {
         result = 1;
@@ -1159,7 +1113,7 @@ extern void reserve__Q25x_std6stringFUi(void*, unsigned int);
 // 0x80129B0C (152 bytes): fn_80129B0C — try GetProperty(parser, self,
 // lbl_8030AB48); else virtual call parser->vt[368/372](lbl_802A64F0, &cap) and
 // reserve string at self[4].
-int fn_80129B0C(void* self, void* parser) {
+inline int fn_80129B0C(void* self, void* parser) {
     int result = 0;
     unsigned int cap = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8030AB48) != 0) {
@@ -1177,8 +1131,4 @@ int fn_80129B0C(void* self, void* parser) {
     return result;
 }
 
-// 0x80129BA4 (44 bytes): fn_80129BA4 — wrapper: fn_80129590(1, 0xFFFF).
-void fn_80129BA4() {
-    fn_80129590(1, 0xFFFF);
-}
 }

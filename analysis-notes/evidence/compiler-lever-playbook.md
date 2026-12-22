@@ -1462,3 +1462,20 @@ templates first: most of this region repeats them. Units: `spatial_partition_tre
 - **The address of a class result is set in both branches** (`addi r9,r1,8; mr r28,r9` against `addi r28,r1,8`): write `T value = test ? stored : call();` in the function itself. An inline helper with two returns gives one address.
 - **C library data through the small-data area** (`R_PPC_EMB_SDA21`) in a `-G0` build: declare it with `__attribute__((section(".sdata")))`.
 - **A fresh register directly after another one died** (retail reuses `r9`, ours takes `r11`): local allocation avoids a register whose life ended one instruction earlier. Look for a block boundary there.
+
+## Performance controller: levers (2026-12-22)
+
+Evidence: [performance](../units/performance/index.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| `cmpwi rA,0; li rS,0; beq; lwz rS,8(rA)` with a saved `rS`, but ours hoists the `li` above an earlier call | Our `if/else` was if-converted before scheduling. Retail's was converted after register allocation | Make the taken arm two instructions: `shape ? shape->GetSpeeds() : 0` with a nested inline accessor, or load into a temporary and copy it. `correctworldandheartcounters` uses the same shape |
+| The same getter appears with both `li` placements in one function | Two accessors in the source | Keep a flat and a nested accessor and choose per use |
+| Fields that hold the same constant are stored late, from the register of the first one | Later fields copy the first field | `o->field44 = o->field40;`, not the constant again |
+| Stores after an allocation are ordered as if the new object cannot alias `this` | GCC knows that the result of the real `operator new` is fresh memory | Plain `new T` plus a `__builtin_new` -> `__nw__FUi` entry in `tools/sym_fixups.json`. A class `operator new` that calls `__nw__FUi` loses this |
+| A static table is filled through one 16-byte stack temporary: clear call, direct stores, then a copy through a pointer | Array initializer whose elements are inline calls that return `T().Set(...)` | One inline helper per entry, so that the name is loaded after the constructor call. `Set` takes `const int&` |
+| Rebuilt `addi r3,rThis,off` where ours reuses a saved copy | The access starts from another copy of the object pointer | Try the untyped and typed pointers (`s`, `c`) per access |
+| `lfs; fmuls f,f,f` of a constant that could be folded | The constant was an argument of an inline function | `Square(0.01f)` |
+
+`tools/diff` scores count shifted instructions, so one missing instruction looks like 100 differences. Rank variants by
+an aligned diff instead: it showed that a variant scored 129 was closer than one scored 28.
