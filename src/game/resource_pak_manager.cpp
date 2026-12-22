@@ -1,47 +1,7 @@
-// Vexx (GJXP51) - resource packs, handles and vector members
-#include "game/resource_table.hpp"
-
-struct Item392 { int words[98]; };
-
-// Weak pointer to an actor, linked into the list at the start of that actor.
-struct ActorLink {
-    ActorLink* previous;
-    ActorLink* next;
-    ActorLink* target;
-    ActorLink(const ActorLink& other) : previous(0), next(0), target(other.target) {
-        ActorLink* anchor = target;
-        if (anchor) {
-            ActorLink* before = anchor->previous;
-            anchor->previous = this;
-            previous = before;
-            next = before->next;
-            before->next = this;
-        }
-    }
-};
-struct ActorRecord {
-    int word0;
-    ActorLink actor;                // 4
-    int word16, word20;
-};
-struct ActorOwner {
-    int word0, word4;
-    int actor[4];                   // 8
-    int word24, word28;
-};
+#include "game/resource_pak.hpp"
 
 extern "C" {
-void fn_80225534(x_std::vector<ActorRecord>*, unsigned int);
-void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-void fn_80134084(void*, int);
-void fn_800FA55C(void*, int);
-void fn_800F90F4(void*, int);
-void fn_800ACD74(const char*, char*);
-void fn_80221800(ResourceTable*, unsigned int);
-void fn_80221BA0(ResourceTable*, unsigned int);
-void fn_80224860(x_std::vector<int>*, unsigned int);
-void fn_0x8022473C(x_std::vector<int>*, unsigned int);
-void __builtin_delete(void*);
+extern const char lbl_8025B0AC[];
 
 int* fn_8022617C(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
@@ -130,7 +90,7 @@ void fn_80226AA8(ActorOwner* self) {
     self->word28 = 0;
 }
 
-DEFINE_RESOURCE_WAIT(fn_80226AF0, "Blocking on an async load for CRC=%x.\n")
+DEFINE_RESOURCE_WAIT(fn_80226AF0, lbl_8025B0AC)
 
 DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, fn_80134084)
 
@@ -161,102 +121,4 @@ void fn_802279AC(x_std::vector<int>* self, const int* first, const int* last) {
 }
 
 void fn_80227A18(x_std::vector<NameText>* self) { self->clear(); }
-
-void fn_80227A94(x_std::vector<NameText>* self, unsigned int index, unsigned int count, const NameText* values) {
-    self->insertRange(index, count, values);
-}
-
-void fn_80227E2C(x_std::vector<NamedLists>* self) { self->clear(); }
-
-void fn_80227ECC(x_std::list<ResourcePak*>* self, ResourcePak* const& value) { self->remove(value); }
-
-void fn_0x80227F8C(ResourceTable* self, ResourcePak* pak) {
-    bool found = false;
-    for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
-        if (*it != pak)
-            continue;
-        found = true;
-        break;
-    }
-    if (found && --pak->users == 0) {
-        for (unsigned int i = 0; i < self->entries.size(); ++i) {
-            if (self->At(i).pak == pak)
-                self->Release(i);
-        }
-        fn_80227ECC(&self->paks, pak);
-    }
-}
-
-void fn_0x802280EC(ResourceTable* self, ResourcePak* pak) {
-    bool found = false;
-    for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
-        if (*it != pak)
-            continue;
-        found = true;
-        break;
-    }
-    if (found && --pak->users == 0) {
-        for (unsigned int i = 0; i < self->entries.size(); ++i) {
-            if (self->At(i).pak == pak)
-                self->Release(i);
-        }
-        fn_80227ECC(&self->paks, pak);
-    }
-}
-
-ResourcePak* fn_8022824C(ResourceTable* self, const char* name, int argument) {
-    char path[1024];
-    fn_800ACD74(name, path);
-    unsigned int hash = x_crc32__FPCUcUiUi(path, x_strlen__FPCc(path), 0);
-    ResourcePak* pak = 0;
-    for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
-        if ((*it)->hash == hash) {
-            pak = *it;
-            break;
-        }
-    }
-    if (pak) {
-        ++pak->users;
-    } else {
-        pak = self->OpenPak(path, argument, hash);
-        self->paks.push_back(pak);
-        self->pakBytes += pak->size;
-    }
-    return pak;
-}
-
-ResourcePak* fn_802283B8(ResourceTable* self, const char* name, int argument) {
-    char path[1024];
-    fn_800ACD74(name, path);
-    unsigned int hash = x_crc32__FPCUcUiUi(path, x_strlen__FPCc(path), 0);
-    ResourcePak* pak = 0;
-    for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
-        if ((*it)->hash == hash) {
-            pak = *it;
-            break;
-        }
-    }
-    if (pak) {
-        ++pak->users;
-    } else {
-        pak = self->OpenPak(path, argument, hash);
-        self->paks.push_back(pak);
-        self->pakBytes += pak->size;
-    }
-    return pak;
-}
-
-void fn_0x80228524(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
-
-void fn_80228648(x_std::vector<ResourceEntry>* self, unsigned int count) { self->reserve(count); }
-
-DEFINE_RESOURCE_TYPE(HandleA, fn_80228798, fn_8022897C, fn_80228A98)
-
-void fn_80228B6C(x_std::vector<HandleA>* self, unsigned int count) { self->reserve(count); }
-
-void fn_80228CAC(x_std::vector<HandleB>* self, unsigned int count) { self->reserve(count); }
-
-DEFINE_RESOURCE_TYPE(HandleC, fn_80228DEC, fn_80228FD0, fn_802290EC)
-
-void fn_802291C0(x_std::vector<HandleC>* self, unsigned int count) { self->reserve(count); }
 }

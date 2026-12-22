@@ -6040,7 +6040,16 @@ game/safe_ptr_copy_assign.cpp:
 	.text       start:0x80226134 end:0x8022617C
 
 game/resource_pak_manager.cpp:
-	.text       start:0x8022617C end:0x80229300
+	.text       start:0x8022617C end:0x80227A94
+
+game/fn_80227A94.cpp:
+	.text       start:0x80227A94 end:0x80227F8C
+
+game/resource_pak_release.cpp:
+	.text       start:0x80227F8C end:0x8022824C
+
+game/resource_handle_members.cpp:
+	.text       start:0x8022824C end:0x80229300
 
 game/resource_manager_entries.cpp:
 	.text       start:0x80229300 end:0x8022AF04

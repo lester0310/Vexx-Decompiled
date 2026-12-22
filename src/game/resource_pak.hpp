@@ -1,0 +1,51 @@
+#ifndef GAME_RESOURCE_PAK_HPP
+#define GAME_RESOURCE_PAK_HPP
+
+// Types and declarations shared by the units cut from resource_pak_manager.
+#include "game/resource_table.hpp"
+
+struct Item392 { int words[98]; };
+
+// Weak pointer to an actor, linked into the list at the start of that actor.
+struct ActorLink {
+    ActorLink* previous;
+    ActorLink* next;
+    ActorLink* target;
+    ActorLink(const ActorLink& other) : previous(0), next(0), target(other.target) {
+        ActorLink* anchor = target;
+        if (anchor) {
+            ActorLink* before = anchor->previous;
+            anchor->previous = this;
+            previous = before;
+            next = before->next;
+            before->next = this;
+        }
+    }
+};
+struct ActorRecord {
+    int word0;
+    ActorLink actor;                // 4
+    int word16, word20;
+};
+struct ActorOwner {
+    int word0, word4;
+    int actor[4];                   // 8
+    int word24, word28;
+};
+
+extern "C" {
+void fn_80225534(x_std::vector<ActorRecord>*, unsigned int);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
+void fn_80134084(void*, int);
+void fn_800FA55C(void*, int);
+void fn_800F90F4(void*, int);
+void fn_800ACD74(const char*, char*);
+void fn_80221800(ResourceTable*, unsigned int);
+void fn_80221BA0(ResourceTable*, unsigned int);
+void fn_80224860(x_std::vector<int>*, unsigned int);
+void fn_0x8022473C(x_std::vector<int>*, unsigned int);
+void __builtin_delete(void*);
+void fn_80227ECC(x_std::list<ResourcePak*>* self, ResourcePak* const& value);
+}
+
+#endif

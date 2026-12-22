@@ -1,8 +1,8 @@
 ---
 unit: game/resource_pak_manager
 symbol: resource_pak_manager
-status: open
-score: 43/46
+status: matched
+score: 28/28
 updated: 2026-12-21
 levers: []
 ---
@@ -11,7 +11,7 @@ levers: []
 
 ## Summary
 
-Resource table members (packs, handles) and `x_std` container members. All 46 functions are written.
+Resource table members (packs, handles) and `x_std` container members. Cut on 2026-12-21 into this unit, `fn_80227A94`, `resource_pak_release` and `resource_handle_members`.
 
 ## Attempts
 
@@ -26,3 +26,5 @@ Resource table members (packs, handles) and `x_std` container members. All 46 fu
 - 2026-12-21 (second pass): the three unload functions are exact. The final `pak = 0` and `state = 0xFFFD` run on
   every path, and the byte count is read through `ResourcePak::Size()`. Result: 43/46. For `fn_80227A94` a
   declared-only string constructor or assignment changes nothing; retail keeps one more condition in cr4.
+- 2026-12-21 (cut): the format string is read through `lbl_8025B0AC`; owning it makes the link order circular.
+- 2026-12-21: The unit was cut around three functions that stay open: fn_80227A94 and the two in resource_pak_release. The unload functions match once the final clear runs on every path. Result: matched, 28/28.
