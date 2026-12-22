@@ -1168,6 +1168,9 @@ Each row is verified in the named unit. See its `units/<unit>/index.md` for the 
 | `li r9,1; andi.; bne; li r9,0; cmpwi` for a flag test | Accessor with `bool set = true; if (!(flags & f)) set = false; return set;` | `fn_801777d0` |
 | `lis` for a constant sits in a saved register across a call, with the `lfs` after it | `const float` local declared before the call; also puts the constants first in `.rodata` | `player_cliff_detection` (open) |
 | Operands of `position - lastPosition` load in the wrong order | Read the subtracted vector through a `const vector3&` accessor | `player_dive_strike` |
+| One flag of a 32-bit bitfield word is tested with `lhz` + `andi.`; ours has `lwz` + `andis.` | The bit is read through an accessor: `bool InWater() const { return inWater; }`. Testing the bitfield directly gives the word load | `enemies_cyabuguarddog` |
+| Code is identical but two floats are swapped in the literal pool | The first constant was expanded before the call or expression it is compared with. Name it first: `const float reach = 20.0f; if (f() > reach)` | `enemies_cyabuguarddog` |
+| Three float loads from a `const Vec3&` sit after stores to a stack vector; retail loads them first | Bind the source reference before the first change to the stack vector | `enemies_cyabuguard` |
 | Table entry read with `lbzx`/`lhzx` | `table[index].member` each time, not a `const T&` to the entry; an `unsigned char` flag, since `bool` normalises | `DeterminePauseMenuHintText` |
 | Constructed points are copied from stack temporaries into an array | `const vector2 points[8] = { vector2(..), .. }`; without `const` the temporaries are elided | `fn_8015d888` |
 | End points of a blend are loaded before the cosine call | Pass them by value to an inline `Ease(from, to, t)` that calls the cosine itself | `fn_8015e43c` |

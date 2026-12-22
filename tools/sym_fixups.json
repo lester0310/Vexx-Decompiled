@@ -2267,5 +2267,25 @@
    "ConstrainXY__15CSnapshotEffectRiT1",
    "ConstrainXY__15CSnapshotEffectFRiRi"
   ]
+ ],
+ "collision_subspace.o": [
+  [
+   "SetActors__18CCollisionSubspaceRC6CLeveli",
+   "SetActors__18CCollisionSubspaceFRC6CLeveli"
+  ]
+ ],
+ "enemies_cyabuguarddog.o": [
+  [
+   "UpdateMode__9CCreaturef",
+   "CCreature::UpdateMode"
+  ],
+  [
+   "HandleEntryIntoWater__9CCreatureFv",
+   "CCreature::HandleEntryIntoWater"
+  ],
+  [
+   "targetIsSet",
+   "CGeneralAi::CTarget::operator()"
+  ]
  ]
 }
