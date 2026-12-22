@@ -1,375 +1,312 @@
-// Vexx (GJXP51) - Span Area 3: lightning_navlink_quaternion
-// Address: 0x8022DBA8 - 0x8022FFB0 (size 0x2408)
-// Functions: 52 functions
+// Vexx (GJXP51) - lightning, nav links and quaternions
+#include "game/x_vector.hpp"
+#include "game/x_list.hpp"
+#include "game/x_text.hpp"
 
-class CNavLink;
-class CNavData {
-public:
-    void AddLink(CNavLink*);
+struct Pair { int first, second; };
+
+struct Item64 { int words[16]; };
+struct Item88 { int words[22]; };
+struct Item60 { int words[15]; };
+struct Link { int word0, word4; int next; };
+struct Handle {
+    int value;
+    Handle(int v) : value(v) {}
+};
+enum {
+    kResourceFailed = 0xFFFD,
+    kResourceNone = 0xFFFE
+};
+struct ResourceEntry {
+    int references;
+    unsigned int state;             // 4: a pointer, or 0xFFFD to 0xFFFF
+    int word8, word12;
+    int loaded;                     // 16
+    bool IsPending() const { return !(state - kResourceFailed > 2); }
+    bool Is(unsigned int value) const { return state == value; }
+};
+struct ResourceLoader {
+    int words[5];
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void* Resolve(unsigned int state);
+};
+struct ResourceRequest {
+    unsigned int index;
+    void (*callback)(void*);
+    void* data;
+};
+extern "C" void ignore_arena_count__FRCUi(const unsigned int&);
+extern "C" void UNREF__FRCUi(const void*);
+struct ResourceTable {
+    int word0;
+    ResourceEntry* entries;         // 4
+    int words8[8];
+    ResourceLoader* loader;         // 40
+    int words44[2];
+    x_std::list<ResourceRequest> requests;  // 52
+    void Check(unsigned int index) const {
+        ignore_arena_count__FRCUi(index);
+        UNREF__FRCUi(this);
+    }
+    ResourceEntry& Peek(const unsigned int& index) { return entries[index]; }
+    ResourceEntry& Entry(unsigned int index) {
+        Check(index);
+        return entries[index];
+    }
+};
+struct ResourceHandle {
+    unsigned int index;
+    ResourceTable* table;
+};
+struct Quat {
+    float x, y, z, w;
+    Quat() {}
+    Quat(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
 };
 
-class quaternion {
-public:
-    void Length() const;
-};
-
 extern "C" {
-// 0x8022DBA8 (12 bytes): fn_0x8022DBA8
-void fn_0x8022DBA8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void ignore_arena_count__FRCUi(const unsigned int&);
+void UNREF__FRCUi(const void*);
+float x_sqrt__Ff(float);
+void fn_80226AF0(ResourceTable*, unsigned int);
+void fn_0x80229BAC(ResourceTable*, unsigned int);
+int fn_800ACD94(const char*, const void*);
+void __builtin_delete(void*);
+void fn_8022E744(x_std::vector<int>*, unsigned int);
+void fn_0x8022F440(x_std::vector<int>*, unsigned int);
+void fn_8022F564(x_std::vector<int>*, unsigned int);
+void fn_80221FC0(x_std::vector<int>*, unsigned int);
+
+int* fn_0x8022DBA8(char* self) { return reinterpret_cast<int*>(*reinterpret_cast<char**>(self + 8) + 8); }
+
+const float& fn_0x8022DBB4(const float& a, const float& b) { return b < a ? b : a; }
+
+Handle fn_8022DBD4(const Link* source) { return Handle(source->next); }
+
+void fn_8022DBE4(int** self, char* list) { *self = reinterpret_cast<int*>(list + 8); }
+
+void fn_0x8022DBF0() {}
+
+void fn_8022DBF4(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022DBB4 (32 bytes): fn_0x8022DBB4
-void fn_0x8022DBB4() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+x_std::vector<int>* fn_8022DC90(x_std::vector<int>* self) { return self->init(); }
+
+void fn_8022DCB8(x_std::vector<int>* self) { self->pop_back(); }
+
+// 0x8022DCC8: resource of an entry, loading it on first use
+void* fn_8022DCC8(ResourceTable* self, unsigned int index) {
+    ResourceEntry& entry = self->Entry(index);
+    if (entry.Is(kResourceFailed))
+        return 0;
+    if (entry.loaded)
+        return reinterpret_cast<void*>(entry.state);
+    if (entry.Is(kResourceNone))
+        return 0;
+    if (entry.IsPending())
+        fn_80226AF0(self, index);
+    return self->loader->Resolve(self->Peek(index).state);
 }
 
-extern "C" {
-// 0x8022DBD4 (16 bytes): fn_8022DBD4
-void fn_8022DBD4() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022DBE4 (12 bytes): fn_8022DBE4
-void fn_8022DBE4() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022DBF0 (4 bytes): fn_0x8022DBF0
-void fn_0x8022DBF0() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+// 0x8022DD98: calls back now, or queues the call until the resource is loaded
+void fn_8022DD98(ResourceTable* self, ResourceHandle* handle, void (*callback)(void*), void* data) {
+    const ResourceEntry& entry = self->entries[handle->index];
+    if (entry.IsPending() && !entry.Is(kResourceFailed)) {
+        ResourceRequest request;
+        request.index = handle->index;
+        request.callback = callback;
+        request.data = data;
+        self->requests.push_back(request);
+    } else
+        callback(data);
+    fn_0x80229BAC(handle->table, handle->index);
 }
 
-extern "C" {
-// 0x8022DBF4 (156 bytes): fn_8022DBF4
-void fn_8022DBF4() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022DC90 (40 bytes): fn_8022DC90
-void fn_8022DC90() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022DE9C(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022DCB8 (16 bytes): fn_8022DCB8
-void fn_8022DCB8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022DF38(x_std::vector<Item64>* self) { self->clear(); }
+
+void fn_8022DF70(x_std::vector<Item88>* self) { self->clear(); }
+
+void fn_8022DFB4(x_std::vector<Item88>* self, unsigned int index, unsigned int count, const Item88& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8022DCC8 (208 bytes): fn_8022DCC8
-void fn_8022DCC8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022DD98 (260 bytes): fn_8022DD98
-void fn_8022DD98() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022E6BC(x_std::vector<Item88>* self, unsigned int count, const Item88& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8022DF70(self);
+    else if (count > length)
+        fn_8022DFB4(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 
-extern "C" {
-// 0x8022DE9C (156 bytes): fn_8022DE9C
-void fn_8022DE9C() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022E744(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_8022E868(x_std::vector<Item64>* self, unsigned int index, unsigned int count, const Item64& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8022DF38 (56 bytes): fn_8022DF38
-void fn_8022DF38() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022DF70 (68 bytes): fn_8022DF70
-void fn_8022DF70() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022EF60(x_std::vector<Item64>* self, unsigned int count, const Item64& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8022DF38(self);
+    else if (count > length)
+        fn_8022E868(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 
-extern "C" {
-// 0x8022DFB4 (1800 bytes): fn_8022DFB4
-void fn_8022DFB4() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+bool fn_8022EFDC(ResourceTable* self, unsigned int index) {
+    return !self->Entry(index).IsPending();
 }
 
-extern "C" {
-// 0x8022E6BC (136 bytes): fn_8022E6BC
-void fn_8022E6BC() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+bool fn_8022F040(const void* self, const char* name) { return fn_800ACD94(name, self) != -1; }
+
+Item60* fn_8022F07C(const Item60* from, const Item60* end, Item60* to) {
+    for (; from != end; ++to, ++from)
+        *to = *from;
+    return to;
 }
 
-extern "C" {
-// 0x8022E744 (292 bytes): fn_8022E744
-void fn_8022E744() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+x_std::vector<int>* fn_8022F100(x_std::vector<int>* self) { return self->init(); }
+
+x_std::vector<int>* fn_8022F128(x_std::vector<int>* self) { return self->init(); }
+
+x_std::vector<int>* fn_8022F150(x_std::vector<int>* self) { return self->init(); }
+
+void fn_8022F178(x_std::vector<int>* self) { self->pop_back(); }
+
+void fn_8022F188(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_8022E744(self, self->size() + 1);
+    self->append(value);
 }
 
-extern "C" {
-// 0x8022E868 (1784 bytes): fn_8022E868
-void fn_8022E868() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+const int& fn_8022F1F8(const int& a, const int& b) { return b < a ? b : a; }
+
+void fn_8022F210(int* from, int* end, const int& value) {
+    for (; from != end; ++from)
+        *from = value;
 }
 
-extern "C" {
-// 0x8022EF60 (124 bytes): fn_8022EF60
-void fn_8022EF60() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022EFDC (100 bytes): fn_8022EFDC
-void fn_8022EFDC() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022F230(x_std::vector<Item64>* self, int flags) {
+    fn_8022DF38(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F040 (60 bytes): fn_8022F040
-void fn_8022F040() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F07C (132 bytes): fn_8022F07C
-void fn_8022F07C() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022F29C(x_std::vector<Item88>* self, int flags) {
+    fn_8022DF70(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F100 (40 bytes): fn_8022F100
-void fn_8022F100() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F128 (40 bytes): fn_8022F128
-void fn_8022F128() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022F308(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F150 (40 bytes): fn_8022F150
-void fn_8022F150() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F178 (16 bytes): fn_8022F178
-void fn_8022F178() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022F3A4(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F188 (112 bytes): fn_8022F188
-void fn_8022F188() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_0x8022F440(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_8022F564(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void AddLink__8CNavDataFP8CNavLink(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_0x8022F440(self, self->size() + 1);
+    self->append(value);
 }
 
-extern "C" {
-// 0x8022F1F8 (24 bytes): fn_8022F1F8
-void fn_8022F1F8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F210 (32 bytes): fn_8022F210
-void fn_8022F210() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022F6F8(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_8022F564(self, self->size() + 1);
+    self->append(value);
 }
 
-extern "C" {
-// 0x8022F230 (108 bytes): fn_8022F230
-void fn_8022F230() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+x_std::vector<int>* fn_8022F768(x_std::vector<int>* self) { return self->init(); }
+
+x_std::vector<int>* fn_8022F790(x_std::vector<int>* self) { return self->init(); }
+
+void fn_8022F7B8(x_std::vector<float>* self) { self->clear(); }
+
+void fn_8022F7F0(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F29C (108 bytes): fn_8022F29C
-void fn_8022F29C() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F308 (156 bytes): fn_8022F308
-void fn_8022F308() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_0x8022F88C(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F3A4 (156 bytes): fn_8022F3A4
-void fn_8022F3A4() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022F928(x_std::vector<float>* self, unsigned int index, unsigned int count, const float& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8022F440 (292 bytes): fn_0x8022F440
-void fn_0x8022F440() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F564 (292 bytes): fn_8022F564
-void fn_8022F564() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022FC70(x_std::vector<float>* self, unsigned int count, float value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->erase(0, length);
+    else if (count > length)
+        fn_8022F928(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 
-// 0x8022F688 (112 bytes): CNavData::AddLink
-void CNavData::AddLink(CNavLink*) {
-    // Add navigation waypoint link
+void fn_0x8022FD14(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8022F6F8 (112 bytes): fn_8022F6F8
-void fn_8022F6F8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F768 (40 bytes): fn_8022F768
-void fn_8022F768() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+void fn_8022FDB0(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_80221FC0(self, self->size() + 1);
+    self->append(value);
 }
 
-extern "C" {
-// 0x8022F790 (40 bytes): fn_8022F790
-void fn_8022F790() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
+x_std::vector<int>* fn_0x8022FE20(x_std::vector<int>* self) { return self->init(); }
+
+x_std::vector<int>* fn_8022FE48(x_std::vector<int>* self) { return self->init(); }
+
+void fn_8022FE70(x_std::vector<int>* self) { self->pop_back(); }
+
+x_std::vector<int>* fn_0x8022FE80(x_std::vector<int>* self) { return self->init(); }
+
+void fn_0x8022FEA8(x_std::vector<int>* self) { self->pop_back(); }
+
+float Length__10quaternionCFv(const Quat* self) {
+    return x_sqrt__Ff(self->x * self->x + self->y * self->y + self->z * self->z + self->w * self->w);
 }
 
-extern "C" {
-// 0x8022F7B8 (56 bytes): fn_8022F7B8
-void fn_8022F7B8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
+Quat fn_8022FEF8(const Quat& a, const Quat& b) {
+    Quat product;
+    product.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
+    product.x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
+    product.y = a.w * b.y + a.y * b.w + a.z * b.x - a.x * b.z;
+    product.z = a.w * b.z + a.z * b.w + a.x * b.y - a.y * b.x;
+    return product;
 }
 }
-
-extern "C" {
-// 0x8022F7F0 (156 bytes): fn_8022F7F0
-void fn_8022F7F0() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F88C (156 bytes): fn_0x8022F88C
-void fn_0x8022F88C() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022F928 (840 bytes): fn_8022F928
-void fn_8022F928() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FC70 (164 bytes): fn_8022FC70
-void fn_8022FC70() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FD14 (156 bytes): fn_0x8022FD14
-void fn_0x8022FD14() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FDB0 (112 bytes): fn_8022FDB0
-void fn_8022FDB0() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FE20 (40 bytes): fn_0x8022FE20
-void fn_0x8022FE20() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FE48 (40 bytes): fn_8022FE48
-void fn_8022FE48() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FE70 (16 bytes): fn_8022FE70
-void fn_8022FE70() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FE80 (40 bytes): fn_0x8022FE80
-void fn_0x8022FE80() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-extern "C" {
-// 0x8022FEA8 (16 bytes): fn_0x8022FEA8
-void fn_0x8022FEA8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-
-// 0x8022FEB8 (64 bytes): quaternion::Length
-void quaternion::Length() const {
-    // Quaternion magnitude/length calculation
-}
-
-extern "C" {
-// 0x8022FEF8 (184 bytes): fn_8022FEF8
-void fn_8022FEF8() {
-    // Lightning branch discharge, navlinks, and quaternion math calculations
-}
-}
-

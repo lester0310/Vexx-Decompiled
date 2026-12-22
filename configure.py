@@ -2281,7 +2281,7 @@ config.libs = [
             Object(NonMatching, "game/fn_8022b8e0.cpp"),
             Object(Matching, "game/link_event_destructors.cpp"),
             Object(Matching, "game/spatial_partition_trees.cpp"),
-            Object(NonMatching, "game/lightning_navlink_quaternion.cpp"),
+            Object(Matching, "game/lightning_navlink_quaternion.cpp"),
             Object(NonMatching, "game/engine_quaternion_spline_trees.cpp"),
             Object(Matching, "game/engine_actor_list_clear_bridge.cpp"),
             Object(Matching, "game/engine_actor_list_begin_bridge.cpp"),

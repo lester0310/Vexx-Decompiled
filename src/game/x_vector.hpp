@@ -107,6 +107,104 @@ template <class T> struct vector {
         deallocate(oldFirst);
     }
 
+    static inline T* allocateItems(unsigned int count) {
+        if (!x_std_allocator_function)
+            return static_cast<T*>(x_std_allocate(count * sizeof(T)));
+        else
+            return static_cast<T*>(x_std_allocator_function(count * sizeof(T)));
+    }
+    static inline void construct(T* to, const T& value) {
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(to)) T(value);
+    }
+    static inline void constructCopies(const T* from, unsigned int count, T* to) {
+        for (; count != 0; --count) {
+            construct(to, *from);
+            ++to;
+            ++from;
+        }
+    }
+    static inline void constructCopiesBackward(const T* from, unsigned int count, T* to) {
+        for (; count != 0; --count) {
+            construct(to, *from);
+            --to;
+            --from;
+        }
+    }
+    static inline void constructFill(T* to, unsigned int count, const T& value) {
+        for (; count != 0; --count) {
+            construct(to, value);
+            ++to;
+        }
+    }
+    static inline void copyItemsBackward(const T* from, unsigned int count, T* to) {
+        for (; count != 0; --count) {
+            *to = *from;
+            --to;
+            --from;
+        }
+    }
+    static inline void fillItems(T* to, unsigned int count, const T& value) {
+        for (; count != 0; --count) {
+            *to = value;
+            ++to;
+        }
+    }
+
+    static inline void fillRange(T* to, T* end, const T& value) {
+        fillItems(to, static_cast<unsigned int>(end - to), value);
+    }
+
+    // Opens a gap of `count` copies of `value` at `index`.
+    inline void insert(unsigned int index, unsigned int count, const T& value) {
+        if (count == 0)
+            return;
+        T* oldFirst = first;
+        T* oldLast = last;
+        unsigned int length = static_cast<unsigned int>(oldLast - oldFirst);
+        unsigned int space = static_cast<unsigned int>(capacity - oldFirst);
+        unsigned int newLength = length + count;
+        unsigned int tail = length - index;
+        if (space < newLength) {
+            unsigned int newSpace = newLength;
+            if (newSpace < 128 / sizeof(T))
+                newSpace = 128 / sizeof(T);
+            unsigned int doubled = space + space;
+            if (newSpace < doubled)
+                newSpace = doubled;
+            T* newFirst = allocateItems(newSpace);
+            capacity = newFirst + newSpace;
+            first = newFirst;
+            last = newFirst;
+            constructCopies(oldFirst, index, first);
+            constructFill(first + index, count, value);
+            constructCopies(oldFirst + index, tail, first + (index + count));
+            for (T* item = oldFirst; item < oldLast; ++item)
+                item->~T();
+            deallocate(oldFirst);
+        } else if (count >= tail) {
+            unsigned int extra = count - tail;
+            constructCopiesBackward(last - 1, tail, first + newLength - 1);
+            constructFill(first + (index + tail), extra, value);
+            fillItems(first + index, tail, value);
+        } else {
+            unsigned int rest = length - index - count;
+            constructCopiesBackward(last - 1, count, first + newLength - 1);
+            copyItemsBackward(last + ~count, rest, last - 1);
+            fillItems(first + index, count, value);
+        }
+        last = first + newLength;
+    }
+
+    inline void resize(unsigned int count, const T& value) {
+        unsigned int length = size();
+        if (count == 0)
+            clear();
+        else if (count > length)
+            insert(length, count - length, value);
+        else if (count < length)
+            erase(count, length - count);
+    }
+
     inline void append(const T& value) {
         ::new (reinterpret_cast<x_std_PlacementNewDummy*>(last)) T(value);
         ++last;
