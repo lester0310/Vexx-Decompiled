@@ -1,4 +1,14 @@
 {
+ "actor_transforms.o": [
+  [
+   "setActorOrientation",
+   "CActor::SetOrientation"
+  ],
+  [
+   "setActorRotation",
+   "CActor::SetRotation"
+  ]
+ ],
  "actor_geometry_resources.o": [
   [
    "setDefaultHistory",

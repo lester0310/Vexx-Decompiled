@@ -401,6 +401,8 @@ config.libs = [
             Object(Matching, "game/actor_component_access.cpp"),
             Object(Matching, "game/actor_geometry_resources.cpp"),
             Object(Matching, "game/actor_children.cpp"),
+            Object(Matching, "game/actor_transforms.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/actor_activation_collision.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/actor_history_orientation.cpp"),
             Object(Matching, "game/actor_world_motion.cpp"),
             Object(NonMatching, "game/actor_collision_placement.cpp"),

@@ -720,8 +720,14 @@ game/actor_geometry_resources.cpp:
 game/actor_children.cpp:
 	.text       start:0x800D28E4 end:0x800D2B60
 
+game/actor_transforms.cpp:
+	.text       start:0x800D2B60 end:0x800D3124
+
+game/actor_activation_collision.cpp:
+	.text       start:0x800D3124 end:0x800D32B8
+
 game/actor_history_orientation.cpp:
-	.text       start:0x800D2B60 end:0x800D3868
+	.text       start:0x800D32B8 end:0x800D3868
 
 game/actor_world_motion.cpp:
 	.text       start:0x800D3868 end:0x800D3B0C
