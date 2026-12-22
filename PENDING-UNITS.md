@@ -11,6 +11,7 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [x] GC_Engine | 100.0% | 30/30 fn | 6.4 KB | blocked: stripped-function-constants | ready to promote
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
@@ -22,7 +23,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
-- [ ] GC_Engine | 92.8% | 28/30 fn | 6.4 KB | next: `fn_800056FC` 76.9% (1.1 KB) | PS2 name: `ENG_FillZBufferArea` (high) | blocked: function-order
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
