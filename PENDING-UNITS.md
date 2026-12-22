@@ -25,7 +25,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
-- [ ] sdk_mtx | 95.0% | 7/8 fn | 800 B | next: `fn_800300A0` 80.4% (204 B) | blocked: multi-function-recovery
 - [ ] fn_80227A94 | 94.5% | 2/3 fn | 1.2 KB | next: `fn_80227A94` 92.3% (920 B)
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
