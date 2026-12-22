@@ -1543,6 +1543,7 @@ game/fn_80177690.cpp:
 
 game/fn_801777d0.cpp:
 	.text       start:0x801777D0 end:0x80177D00
+	.rodata     start:0x8027A52C end:0x8027A550
 
 game/player_swim_surface.cpp:
 	.text       start:0x80177D00 end:0x80177E28
