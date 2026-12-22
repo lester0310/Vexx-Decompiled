@@ -1251,3 +1251,18 @@ constants from the next such address and keep the earlier ones `extern const` (`
 
 One file cannot mix `-mps-float` settings (no pragma or attribute works), so a suite whose functions need both must be
 split. Proof of flag off: the room below the saved registers is smaller than 8 bytes per saved FPR.
+
+## Compiler-generated code written by hand: levers from snapshot_effect (2026-12-21)
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| `f(int, int)` tests one argument against `0xFFFF` and fills globals; a tiny function calls it with `(1, 0xFFFF)` | `__static_initialization_and_destruction_0` and its `_GLOBAL_.I.*` stub | Define the globals as objects with constructors and own their `.bss` |
+| Empty `bdnz` self-loop inside that function | Default constructor of an array member's class, with an empty body | `T value[N]` where `T` has `T() {}` |
+| `li rN,72; addic. rN,rN,-24; bne` copy that no hand loop reproduces (we get `mtctr`/`bdnz`) | GCC's block move | A local array with an initializer: `int modes[18] = {...};` |
+| `lwzx`/`stwx` operand order differs between a getter and the setters of one class | Reference and by-value reads expand differently | `const T& Get()`, and a `Set()` that returns the previous value |
+| Function sits between the static initializer and the `_GLOBAL_.I` stub | Deferred `inline` | `#pragma implementation` + `#pragma interface` before the inline definition: strong symbol in `.text`. Plain `inline` goes to `.gnu.linkonce` |
+| Functions follow the `_GLOBAL_.I` stub | The stub ends a source file | Split the unit there |
+
+Linking: retail's constructor table is `.ctorsdtors`. Add the stub to `tools/sym_fixups.json` with a third element
+`"ctor"`; `symfix.py` makes it global and drops the object's `.ctors`. Do not use `/DISCARD/` in the linker script:
+this `ngcld` exits 99 without a message.

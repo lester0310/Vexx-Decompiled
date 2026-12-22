@@ -103,7 +103,9 @@ def read_section(obj, section):
 
 
 def read_relocs(obj):
-    r = subprocess.run([str(OBJDUMP), "-r", str(obj)],
+    # Only .text: offsets in other sections (.ctors, .data) would be mistaken
+    # for relocations on the instruction at the same offset.
+    r = subprocess.run([str(OBJDUMP), "-r", "-j", ".text", str(obj)],
                        capture_output=True, text=True)
     relocs = {}
     for line in r.stdout.splitlines():

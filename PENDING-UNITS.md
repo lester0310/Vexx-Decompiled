@@ -14,7 +14,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
-- [ ] fog_debug_fonts_spatial_trees_suite | 74.1% | 309/350 fn | 84.6 KB | next: `fn_8012C6D0` 100.0% (500 B) | PS2 name: `CDefraggingMemoryManager::MakeBlockFree` (high)
+- [ ] fog_debug_fonts_spatial_trees_suite | 75.7% | 310/350 fn | 84.6 KB | next: `fn_8012C6D0` 100.0% (500 B) | PS2 name: `CDefraggingMemoryManager::MakeBlockFree` (high)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
@@ -22,7 +22,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
 - [ ] fn_8017383c | 59.0% | 0/1 fn | 1.8 KB | next: `fn_8017383C` 59.0% (1.8 KB)
-- [ ] platform_game_main_loop_suite | 51.4% | 41/233 fn | 59.9 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
+- [ ] platform_game_main_loop_suite | 51.1% | 41/232 fn | 59.6 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
 - [ ] fn_801bb990 | 45.8% | 0/1 fn | 1.6 KB | next: `fn_801BB990` 45.8% (1.6 KB)
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
 - [ ] smem | 31.6% | 0/7 fn | 1.4 KB | next: `SMEM_Toggle__Fv` 79.2% (164 B)
@@ -86,7 +86,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_spatial_grid_morph_suite | 1.2% | 12/286 fn | 86.8 KB | next: `fn_800DCC4C` 50.0% (8 B) | PS2 name: `CActorTypeList::BytesSavedFromAtrFiles` (high)
 - [ ] enemies_world_combat_tail | 1.2% | 20/240 fn | 76.7 KB | next: `fn_801F7760` 50.0% (8 B)
 - [ ] actor_hierarchy_behavior_suite | 1.2% | 13/355 fn | 114.1 KB | next: `fn_800B9FC8` 50.0% (8 B)
-- [ ] snapshot_effect | 1.1% | 1/18 fn | 1.5 KB | next: `ENG_GetBackfaceWinding__Fv` 23.3% (24 B)
 - [ ] hud_ui_overlay_suite | 1.1% | 0/43 fn | 14.6 KB | next: `fn_802086A8` 10.0% (40 B)
 - [ ] camera_behavior_follow | 1.1% | 0/51 fn | 18.6 KB | next: `fn_8021553C` 50.0% (8 B)
 - [ ] collision_channels_actor_physics_suite | 1.0% | 3/267 fn | 100.9 KB | next: `fn_801006A4` 50.0% (8 B) | PS2 name: `CBehaviour::ParseProperty` (high)

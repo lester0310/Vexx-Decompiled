@@ -1,3 +1,49 @@
+// Render-state stacks and their setters.
+//
+// Each StateStack holds ten saved values and the index of the current one.
+// The file-scope stacks below are built by the compiler-generated static
+// initializer (fn_800148DC), which is run through fn_80014A9C.
+struct RGBA {
+    unsigned char r, g, b, a;
+    RGBA() {}
+    RGBA(int v) { r = g = b = a = v; }
+};
+
+template <class T>
+struct StateStack {
+    T value[10];
+    int index;
+    StateStack() : index(0) { value[0] = T(-1); }
+    const T& Get() const { return value[index]; }
+    // Returns the previous value.
+    T Set(const T& v)
+    {
+        T old = value[index];
+        value[index] = v;
+        return old;
+    }
+};
+
+StateStack<int> lbl_802E7B90;
+StateStack<int> lbl_802E7BBC;
+StateStack<int> lbl_802E7BE8;
+StateStack<int> lbl_802E7C14;
+StateStack<int> lbl_802E7C40;
+StateStack<unsigned char> lbl_802E7C6C;
+StateStack<int> lbl_802E7C7C;
+StateStack<int> lbl_802E7CA8;
+StateStack<int> lbl_802E7CD4;
+StateStack<int> lbl_802E7D00;   // backface winding
+StateStack<int> lbl_802E7D2C;
+StateStack<int> lbl_802E7D58;
+StateStack<int> lbl_802E7D84;   // fog enabled
+StateStack<int> lbl_802E7DB0;   // fog mode
+StateStack<RGBA> lbl_802E7DDC;  // fog color
+StateStack<float> lbl_802E7E08; // fog start
+StateStack<float> lbl_802E7E34; // fog end
+StateStack<float> lbl_802E7E60;
+
+extern int lbl_8029CB30; // fog state locked
 
 struct x_bitmap;
 
@@ -11,84 +57,143 @@ void CSnapshotEffect::ConstrainXY(int& x, int& y)
 }
 
 extern "C" {
-    void fn_80013E98(void);
-    void fn_800148DC(void);
+
+void fn_80013E98(void);
+void fn_8002AED4(int);
+void fn_8002E268(int, int);
+void fn_8002E2D4(int, int);
+void fn_8002E9CC(int, int, int, int);
+
+void fn_800144DC(int mode)
+{
+    switch (mode) {
+    case 0:
+        fn_8002E9CC(1, 1, 0, 15);
+        break;
+    case 1:
+        fn_8002E9CC(1, 2, 0, 15);
+        break;
+    case 2:
+        fn_8002E9CC(1, 2, 2, 15);
+        break;
+    case 3:
+        fn_8002E9CC(1, 4, 4, 15);
+        break;
+    }
 }
 
-void fn_800144DC(void)
+void fn_80014570(int mode)
 {
+    switch (mode) {
+    case 0:
+        fn_8002AED4(0);
+        break;
+    case 1:
+        fn_8002AED4(1);
+        break;
+    case 2:
+        fn_8002AED4(2);
+        break;
+    }
 }
 
-void fn_80014570(void)
+void fn_800145D0(int value)
 {
+    lbl_802E7D00.Set(value);
 }
 
-void fn_800145D0(void)
+void fn_800145E8(int value)
 {
+    lbl_8029CB30 = (value != 0);
 }
 
-void fn_800145E8(void)
+void fn_80014604(int value)
 {
+    if (!lbl_8029CB30) {
+        int old = lbl_802E7D84.Set(value);
+        if (old ? !value : value) {
+            fn_80013E98();
+        }
+    }
 }
 
-void fn_80014604(void)
+void fn_80014668(int value)
 {
-    fn_80013E98();
+    if (!lbl_8029CB30) {
+        int old = lbl_802E7DB0.Set(value);
+        if (old != value) {
+            fn_80013E98();
+        }
+    }
 }
 
-void fn_80014668(void)
+void fn_800146B8(RGBA color)
 {
-    fn_80013E98();
+    if (!lbl_8029CB30) {
+        RGBA old = lbl_802E7DDC.Set(color);
+        if (old.r != color.r || old.g != color.g || old.b != color.b) {
+            fn_80013E98();
+        }
+    }
 }
 
-void fn_800146B8(void)
+void fn_80014744(float value)
 {
-    fn_80013E98();
+    if (!lbl_8029CB30) {
+        float old = lbl_802E7E08.Set(value);
+        if (old != value) {
+            fn_80013E98();
+        }
+    }
 }
 
-void fn_80014744(void)
+void fn_80014794(float value)
 {
-    fn_80013E98();
+    if (!lbl_8029CB30) {
+        float old = lbl_802E7E34.Set(value);
+        if (old != value) {
+            fn_80013E98();
+        }
+    }
 }
 
-void fn_80014794(void)
+void fn_800147E4(int arg, int index)
 {
-    fn_80013E98();
+    int modes[18] = {
+        16, 20, 24, 28,
+        17, 21, 25, 29,
+        18, 22, 26, 30,
+        19, 23, 27, 31,
+        0, 0,
+    };
+    fn_8002E268(arg, modes[index]);
 }
 
-void fn_800147E4(void)
+void fn_80014860(int arg, int index)
 {
+    int modes[18] = {
+        16, 20, 24, 28,
+        17, 21, 25, 29,
+        18, 22, 26, 30,
+        19, 23, 27, 31,
+        0, 0,
+    };
+    fn_8002E2D4(arg, modes[index]);
 }
 
-void fn_80014860(void)
-{
+extern const int lbl_80258CF0[7] = { 0, 1, 2, 3, 4, 6, 7 };
+extern const int lbl_80258D0C[3] = { 4, 5, 2 }; // fog mode table, read by fn_80013E98
+// String literals from x_debug.hpp.
+extern const char lbl_80258D18[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+
 }
 
-void fn_800148DC(void)
+// Inline in the original: retail emits it with the deferred inlines, after the
+// static initializer. The pragmas make this file its home, so it is a normal
+// global in .text and not a linkonce copy.
+#pragma implementation
+#pragma interface
+inline int ENG_GetBackfaceWinding(void)
 {
-}
-
-int ENG_GetBackfaceWinding(void)
-{
-    return 0;
-}
-
-void fn_80014A9C(void)
-{
-    fn_800148DC();
-}
-
-struct x_std_PlacementNewDummy {};
-
-void* operator new(unsigned int size, x_std_PlacementNewDummy* p)
-{
-    return p;
-}
-
-void fn_80014AD0(void)
-{
-}
-
-void fn_80014ADC(void)
-{
+    return lbl_802E7D00.Get();
 }

@@ -2236,5 +2236,20 @@
    "UNREF_color",
    "UNREF<5color>__FRC5color"
   ]
+ ],
+ "snapshot_effect.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800148DC"
+  ],
+  [
+   "_GLOBAL_.I.ConstrainXY__15CSnapshotEffectRiT1",
+   "fn_80014A9C",
+   "ctor"
+  ],
+  [
+   "ConstrainXY__15CSnapshotEffectRiT1",
+   "ConstrainXY__15CSnapshotEffectFRiRi"
+  ]
  ]
 }
