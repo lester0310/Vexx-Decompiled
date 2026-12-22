@@ -29,6 +29,7 @@ extern volatile unsigned short DSP_REGS[32] : 0xCC005000;
 #define ARAM_DMA_ARAM (*(volatile unsigned long*)&DSP_REGS[18])
 #define ARAM_DMA_SIZE (*(volatile unsigned long*)&DSP_REGS[20])
 #define AUDIO_DMA_CONTROL DSP_REGS[27]
+#define DSP_READY 0x80544348  // sent by lbl_802A26F0: 0x0054 (the hardware sets the top bit), 0x4348
 #define BOOT_AREA ((void*)0x81000000)
 
 enum {
@@ -88,7 +89,10 @@ void fn_8003153C() {
     high = DSP_MAIL_FROM_HIGH;
     while (!(high & 0x8000))
         high = DSP_MAIL_FROM_HIGH;
-    mail = (high << 16) | DSP_MAIL_FROM_LOW;
+    // The boot program answers DSP_READY. Retail reads the reply but ignores the result of the check, which was
+    // probably an assertion in debug builds.
+    mail = high << 16;
+    (mail | DSP_MAIL_FROM_LOW) != DSP_READY;
     DSP_CONTROL |= DSP_HALT;
     DSP_CONTROL = 0x8AC;
     DSP_CONTROL |= DSP_RESET;

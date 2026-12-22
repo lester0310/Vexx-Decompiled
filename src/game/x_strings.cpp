@@ -37,24 +37,22 @@ BOOL fn_8001726C(void* buffer, long length, u32 write);
 void fn_80016EE0(int interrupt, void* context);
 void fn_80016F20(short interrupt, void* context);
 
-static inline u32 ReadRegister(int index) { return EXI_REGS[index]; }
-static inline void WriteRegister(int index, u32 value) { EXI_REGS[index] = value; }
-
-static inline void Select(u32 device) {
-    device = (device << 4) | 0x80;
+// Every step reports success, and the callers collect the failures.
+static inline BOOL Select(u32 device) {
     u32 value = EXI_REGS[EXI2_STATUS];
     value &= 0x405;
-    value |= device;
-    WriteRegister(EXI2_STATUS, value);
+    value |= 0x80 | (device << 4);
+    EXI_REGS[EXI2_STATUS] = value;
+    return 1;
 }
-static inline void Deselect() {
-    u32 value = ReadRegister(EXI2_STATUS);
-    value &= 0x405;
-    WriteRegister(EXI2_STATUS, value);
+static inline BOOL Deselect() {
+    EXI_REGS[EXI2_STATUS] &= 0x405;
+    return 1;
 }
-static inline void Wait() {
-    while (EXI_REGS[EXI2_CONTROL] & 1) {
-    }
+static inline BOOL Wait() {
+    while (EXI_REGS[EXI2_CONTROL] & 1)
+        ;
+    return 1;
 }
 
 static inline BOOL ReadStatus(u32* status) {
@@ -63,21 +61,26 @@ static inline BOOL ReadStatus(u32* status) {
     Select(4);
     command = 0x40000000;
     failed |= !fn_8001726C(&command, 2, 1);
-    Wait();
+    failed |= !Wait();
     failed |= !fn_8001726C(status, 4, 0);
-    Wait();
-    Deselect();
+    failed |= !Wait();
+    failed |= !Deselect();
     return !failed;
 }
 
+// The two parts of the command have their own stack words in retail.
 static inline BOOL WriteMail(u32 mail) {
     BOOL failed = 0;
+    u32 payload;
     u32 command;
+    u32 header;
+    payload = mail & 0x1FFFFFFF;
+    header = 0xC0000000;
     Select(4);
-    command = (mail & 0x1FFFFFFF) | 0xC0000000;
+    command = payload | header;
     failed |= !fn_8001726C(&command, 4, 1);
-    Wait();
-    Deselect();
+    failed |= !Wait();
+    failed |= !Deselect();
     return !failed;
 }
 
@@ -93,17 +96,17 @@ int fn_80016A8C(u32* source, u32 length) {
     } while (busy & 2);
     lbl_8031FE48++;
     u32 offset = (lbl_8031FE48 & 1) ? 0x1000 : 0;
-    while (!fn_80017008(offset | 0x1C000, source, (length + 3) & ~3)) {
-    }
+    while (!fn_80017008(offset | 0x1C000, source, (length + 3) & ~3))
+        ;
     do {
         ReadStatus(&busy);
     } while (busy & 2);
     u32 mail = (lbl_8031FE48 << 16) | 0x1F000000 | length;
-    while (!WriteMail(mail)) {
-    }
+    while (!WriteMail(mail))
+        ;
     do {
-        while (!ReadStatus(&busy)) {
-        }
+        while (!ReadStatus(&busy))
+            ;
     } while (busy & 2);
     fn_80032A3C(enabled);
     return 0;
@@ -184,16 +187,16 @@ BOOL fn_80017008(u32 address, u32* source, long length) {
     Select(4);
     command = ((address << 8) & 0x01FFFC00) | 0xA0000000;
     failed |= !fn_8001726C(&command, 4, 1);
-    Wait();
+    failed |= !Wait();
     while (length != 0) {
         u32 value = *words++;
         failed |= !fn_8001726C(&value, 4, 1);
-        Wait();
+        failed |= !Wait();
         length -= 4;
         if (length < 0)
             length = 0;
     }
-    Deselect();
+    failed |= !Deselect();
     return !failed;
 }
 
@@ -205,17 +208,17 @@ BOOL fn_800170E4(u32 address, u32* destination, long length) {
     Select(4);
     command = ((address << 8) & 0x01FFFC00) | 0x20000000;
     failed |= !fn_8001726C(&command, 4, 1);
-    Wait();
+    failed |= !Wait();
     while (length != 0) {
         u32 value;
         failed |= !fn_8001726C(&value, 4, 0);
-        Wait();
+        failed |= !Wait();
         *words++ = value;
         length -= 4;
         if (length < 0)
             length = 0;
     }
-    Deselect();
+    failed |= !Deselect();
     return !failed;
 }
 
@@ -226,10 +229,10 @@ BOOL fn_800171C0(u32* mail) {
     Select(4);
     command = 0x60000000;
     failed |= !fn_8001726C(&command, 2, 1);
-    Wait();
+    failed |= !Wait();
     failed |= !fn_8001726C(mail, 4, 0);
-    Wait();
-    Deselect();
+    failed |= !Wait();
+    failed |= !Deselect();
     return !failed;
 }
 

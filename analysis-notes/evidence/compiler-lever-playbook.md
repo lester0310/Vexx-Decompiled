@@ -1327,6 +1327,8 @@ Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions)
 | Schedule around the first `sth` differs with `u16` values | Retail narrows a 32-bit expression at the store | `reg = (u16)(value & 0xFFFF);` (`fn_800398CC`) |
 | Helper inlined one level too deep | The inliner counts statements and depth | Keep the helper's extra statement, or call the public function instead of the helper |
 | A function every caller calls gets inlined | Retail kept it out of line | `#pragma dont_inline on` … `reset`, only if no natural form works |
+| Constant and flag registers in another order around inlined helpers, no source order fixes it | The helpers return success, and callers do `failed \|= !Helper();` even when it is always 1 | Return `BOOL` from every step and collect it in every caller (`x_strings`) |
+| Dead `clrlwi rN,r0,16` in a poll loop, one instruction short | A comparison whose result is unused, probably a disabled assertion | `(mail \| LOW) != EXPECTED;`, only if the expected value has its own evidence (`sdk_os_audio`) |
 | `blt` range test before a `switch` compare | Extra empty cases | `case 1: case 2: default:` |
 | `.text` longer than retail although every function matches | CodeWarrior emits unused copies of `static` helpers and our linker keeps them | `static inline` |
 | `.sbss` order wrong by one variable | Function statics take their place in definition order | Declare the global `extern` and define it after that function |
