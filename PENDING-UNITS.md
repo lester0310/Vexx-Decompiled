@@ -16,11 +16,12 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
+- [ ] GC_Input | 99.5% | 21/22 fn | 5.7 KB | next: `fn_80006DD4` 90.8% (288 B) | blocked: multi-function-recovery
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
-- [ ] GC_Input | 93.8% | 17/22 fn | 5.7 KB | next: `fn_80008018` 94.9% (240 B) | blocked: multi-function-recovery
+- [ ] GC_Engine | 92.8% | 28/30 fn | 6.4 KB | next: `fn_800056FC` 76.9% (1.1 KB) | PS2 name: `ENG_FillZBufferArea` (high) | blocked: function-order
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
@@ -57,13 +58,11 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
-- [ ] GC_Engine | 2.2% | 4/30 fn | 6.4 KB | next: `ENG_GetActiveView__Fv` 33.3% (12 B) | blocked: multi-function-recovery
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
 - [ ] jinxed_game_level_suite | 1.7% | 6/147 fn | 26.8 KB | next: `fn_80155EB4` 50.0% (8 B) | PS2 name: `CJinxedGame::DefaultSoundUpdateDistance` (high)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
-- [ ] GC_Font | 1.5% | 0/10 fn | 2.5 KB | next: `fn_80006D7C` 9.1% (44 B) | blocked: multi-function-recovery
 - [ ] collision_spatial_traversal_suite | 1.5% | 4/106 fn | 25.4 KB | next: `fn_80118368` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.5% | 22/286 fn | 69.5 KB | next: `fn_800F34C8` 50.0% (8 B)
 - [ ] enemies_minigame_ai_camera | 1.5% | 9/64 fn | 16.0 KB | next: `fn_801F0F4C` 20.0% (20 B)
