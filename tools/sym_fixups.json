@@ -3168,5 +3168,11 @@
    "fn_8000637C",
    "dtor"
   ]
+ ],
+ "GC_MemoryCard.o": [
+  [
+   "__19GCMemoryUnitManagerPc",
+   "fn_80008508"
+  ]
  ]
 }
