@@ -1,4 +1,22 @@
 {
+ "actor_time_events.o": [
+  [
+   "UpdateTimeEvents__11CTimeEventsP10EventActorf",
+   "CTimeEvents::UpdateTimeEvents"
+  ],
+  [
+   "UpdateAnimationEvents__11CTimeEventsP10EventActoriff",
+   "CTimeEvents::UpdateAnimationEvents"
+  ],
+  [
+   "TriggerActorTimeLinks__11CTimeEventsP10EventActor",
+   "CTimeEvents::TriggerActorTimeLinks"
+  ],
+  [
+   "TriggerAnimationLinks__11CTimeEventsP10EventActor",
+   "CTimeEvents::TriggerAnimationLinks"
+  ]
+ ],
  "actor_spatial_grid_morph_suite.o": [
   [
    "BytesReadFromAtrFiles__14CActorTypeList",

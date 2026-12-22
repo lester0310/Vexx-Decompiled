@@ -418,6 +418,9 @@ config.libs = [
             Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp"),
             Object(Matching, "game/mesh_animation_defaults.cpp"),
             Object(NonMatching, "game/mesh_resource_time_events.cpp"),
+            # Both update methods reserve eight extra bytes per saved FPR.
+            Object(Matching, "game/actor_time_events.cpp", extra_cflags=["-mps-float"]),
+            Object(NonMatching, "game/animation_cache_lookup.cpp"),
             Object(Matching, "game/uncompressed_animation_cache.cpp"),
                         Object(Matching, "game/player_attack_combo1.cpp"),
             Object(Matching, "game/player_attack_combo2.cpp"),

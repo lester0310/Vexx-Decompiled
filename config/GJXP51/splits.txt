@@ -769,7 +769,13 @@ game/mesh_animation_defaults.cpp:
 	.text       start:0x800FB89C end:0x800FBB90
 
 game/mesh_resource_time_events.cpp:
-	.text       start:0x800FBB90 end:0x800FDA48
+	.text       start:0x800FBB90 end:0x800FD218
+
+game/actor_time_events.cpp:
+	.text       start:0x800FD218 end:0x800FD594
+
+game/animation_cache_lookup.cpp:
+	.text       start:0x800FD594 end:0x800FDA48
 
 game/uncompressed_animation_cache.cpp:
 	.text       start:0x800FDA48 end:0x800FDF70

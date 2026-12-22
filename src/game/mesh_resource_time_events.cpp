@@ -1,4 +1,4 @@
-// Mesh resources, splitting planes and time events (0x800FBB90–0x800FDA48).
+// Mesh resources and splitting planes (0x800FBB90–0x800FD218).
 
 class CMeshResource {
 public:
@@ -8,14 +8,6 @@ public:
 class CSplittingPlanes {
 public:
     void Load();
-};
-
-class CTimeEvents {
-public:
-    void TriggerActorTimeLinks();
-    void TriggerAnimationLinks();
-    void UpdateAnimationEvents();
-    void UpdateTimeEvents();
 };
 
 // 0x800FBB90 (84 bytes): CMeshResource::__ct
@@ -150,57 +142,5 @@ void fn_800FD0CC() {
 extern "C" {
 // 0x800FD150 (200 bytes): fn_800FD150
 void fn_800FD150() {
-}
-}
-
-extern "C" {
-// 0x800FD218 (104 bytes): __ct__11CTimeEventsFP19CAnimationLinksList
-void __ct__11CTimeEventsFP19CAnimationLinksList() {
-}
-}
-
-extern "C" {
-// 0x800FD280 (88 bytes): __dt__11CTimeEventsFv
-void __dt__11CTimeEventsFv() {
-}
-}
-
-// 0x800FD2D8 (160 bytes): CTimeEvents::UpdateTimeEvents
-void CTimeEvents::UpdateTimeEvents() {
-}
-
-// 0x800FD378 (128 bytes): CTimeEvents::UpdateAnimationEvents
-void CTimeEvents::UpdateAnimationEvents() {
-}
-
-extern "C" {
-// 0x800FD3F8 (104 bytes): SetTimeLinksListPtr__11CTimeEventsFv
-void SetTimeLinksListPtr__11CTimeEventsFv() {
-}
-}
-
-extern "C" {
-// 0x800FD460 (100 bytes): fn_800FD460
-void fn_800FD460() {
-}
-}
-
-// 0x800FD4C4 (104 bytes): CTimeEvents::TriggerActorTimeLinks
-void CTimeEvents::TriggerActorTimeLinks() {
-}
-
-// 0x800FD52C (104 bytes): CTimeEvents::TriggerAnimationLinks
-void CTimeEvents::TriggerAnimationLinks() {
-}
-
-extern "C" {
-// 0x800FD594 (708 bytes): fn_800FD594
-void fn_800FD594() {
-}
-}
-
-extern "C" {
-// 0x800FD858 (496 bytes): fn_800FD858
-void fn_800FD858() {
 }
 }
