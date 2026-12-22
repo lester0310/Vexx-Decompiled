@@ -26,7 +26,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
-- [ ] sn_runtime_helpers | 68.0% | 0/10 fn | 456 B | next: `fn_800048A0` 94.4% (72 B) | blocked: toolchain-approval
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
 - [ ] fn_802232CC | 59.7% | 0/1 fn | 208 B | next: `fn_802232CC` 59.7% (208 B)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
