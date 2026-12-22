@@ -342,7 +342,7 @@ config.libs = [
             Object(Matching, "game/snapshot_effect.cpp"),
             Object(Matching, "game/fn_80014ad0.cpp"),
             Object(Matching, "game/x_string_assign.cpp"),
-            Object(NonMatching, "game/x_string_ctors.cpp"),
+            Object(Matching, "game/x_string_ctors.cpp"),
             Object(Matching, "game/x_string_resize_raw.cpp"),
             Object(NonMatching, "game/x_strings.cpp"),
             Object(NonMatching, "game/platform_audio_hardware_driver_suite.cpp"),
