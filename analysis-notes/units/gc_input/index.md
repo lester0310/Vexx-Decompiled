@@ -2,7 +2,7 @@
 unit: game/GC_Input
 symbol: fn_80006DD4 (0x80006DD4-0x800084BC)
 status: open
-score: 8/22 functions
+score: 21/22 functions
 updated: 2026-12-22
 levers: [event-field-order, mps-float]
 ---
@@ -26,3 +26,10 @@ GameCube controllers: polls the pads, queues events, drives the rumble motors.
   - `fn_80007F70`: retail compares the gadget with 0x185 and 0x193 separately; ours folds them into one range test.
   - `fn_80008018`: retail loads the address of 0.07f before the `x_GetTime` call. Try the constant in a local variable.
   - `fn_80007A64`: retail stores the known-zero `RumblePaused` register, ours the zero in `stop`. Try another type for `stop`.
+- 2026-12-22: 21/22, constants identical to retail. Levers: the dead zone copies the value first; the range test on the gadget is a `switch`
+  with consecutive cases; `fn_80007A64` tests the paused flag first and has a named 0.04f; a named 0.07f declared before `x_GetTime()`;
+  0x802580AC-0x802580B8 and 0x802580C0 are constants of functions that the linker dropped.
+- 2026-12-22: `fn_80006DD4` (280/288 bytes) is the only open function. Retail has a separate `mulli` for "any other error". Only a dead write in
+  a third branch (`else { bit = 0; }`) gives that block (0.9722), and it is not honest source, so it is not in the file. With it, one difference
+  stays: in the disconnect message retail has `mr r4,r31` before the `addi r3`. About 46,000 generated forms (index copies, references,
+  switch, nested tests, message pointers, loop-level flags) do not give both.

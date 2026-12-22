@@ -3104,5 +3104,29 @@
    "0x8025C6A8",
    "rodata"
   ]
+ ],
+ "GC_Font.o": [
+  [
+   "safe_x_bitmap_setup_bitmap",
+   "x_bitmap::SetupBitmap"
+  ],
+  [
+   "_._8x_bitmap",
+   "fn_80134084"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80006B2C"
+  ],
+  [
+   "_GLOBAL_.I.fn_800063A8",
+   "fn_80006D7C",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.fn_800063A8",
+   "fn_80006DA8",
+   "dtor"
+  ]
  ]
 }

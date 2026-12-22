@@ -22,3 +22,5 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
   - `cse` adds that note to every constant assignment to a register. Ruled out (about 190 shapes): types u8/s8/u16/s16/
     u32/enum, function scope, inline helper by value, reference or pointer, ternary, switch, if/else, a bool in
     between, a default in another variable. `do { } while (0)` gives refs 5 and r29 (too high), and is not allowed.
+- 2026-12-22: `fn_8000CB58` again, about 15,000 generated forms (types, declaration order, conditional shapes, named arguments, variables shared
+  with the other branch): none changes the three-register rotation to retail's r28/r27/r26.

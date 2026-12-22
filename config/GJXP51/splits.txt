@@ -20,6 +20,8 @@ game/GC_Engine.cpp:
 
 game/GC_Font.cpp:
 	.text       start:0x800063A8 end:0x80006DD4
+	.rodata     start:0x80257F48 end:0x80257FD8
+	.bss        start:0x802D60D0 end:0x802D6168
 
 game/GC_Input.cpp:
 	.text       start:0x80006DD4 end:0x800084BC

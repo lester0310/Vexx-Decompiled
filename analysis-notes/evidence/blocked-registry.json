@@ -1274,12 +1274,12 @@
   },
   {
     "unit": "GC_Input",
-    "matched": 8,
+    "matched": 21,
     "total": 22,
     "class": "multi-function-recovery",
-    "matched_functions": 8,
+    "matched_functions": 21,
     "total_functions": 22,
-    "notes": "NonMatching. Rewritten from retail; 9 more functions differ only in a constant offset. See the unit page."
+    "notes": "NonMatching. Only fn_80006DD4 is open (separate block for other errors, order of two instructions in the disconnect message). See the unit page."
   },
   {
     "unit": "GC_Engine",
@@ -1288,15 +1288,6 @@
     "class": "multi-function-recovery",
     "matched_functions": 5,
     "total_functions": 30,
-    "notes": "NonMatching. Old stubs, not rewritten yet. See the unit page."
-  },
-  {
-    "unit": "GC_Font",
-    "matched": 0,
-    "total": 10,
-    "class": "multi-function-recovery",
-    "matched_functions": 0,
-    "total_functions": 10,
     "notes": "NonMatching. Old stubs, not rewritten yet. See the unit page."
   },
   {

@@ -13,6 +13,7 @@ An optional third element, "ctor", marks a file-local _GLOBAL_.I.* stub. The
 retail constructor table is linked from .ctorsdtors and names the stub from
 another object, so the stub is made global and the object's own .ctors entry is
 dropped (it would add a section to the DOL, and this ngcld crashes on /DISCARD/).
+"dtor" does the same for a _GLOBAL_.D.* stub and the object's .dtors entry.
 
 A pair [".rodata", "<retail address>", "rodata"] is for a shared inline copy whose
 constants sit with an earlier file: its code and constants then need opposite link
@@ -177,6 +178,8 @@ def rename(obj: Path, pairs) -> int:
         if "ctor" in flags:
             # objcopy renames first, so the binding change matches the new name.
             args += ["--globalize-symbol", new, "--remove-section", ".ctors"]
+        if "dtor" in flags:
+            args += ["--globalize-symbol", new, "--remove-section", ".dtors"]
     args.append(str(obj))
 
     # The emulated compiler can still be flushing the object when the wrapper
