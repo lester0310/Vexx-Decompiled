@@ -1,100 +1,288 @@
-// Vexx (GJXP51) - CMascotSavedGame
-// Range: 0x80158588 - 0x801591C4 (3132 bytes, 14 functions)
+// Vexx (GJXP51) - CMascotSavedGame: the saved game and options buffers of the memory card
+// Range: 0x80158588 - 0x801591C4 (3132 bytes, 25 functions)
+#include "game/jinxed_game.hpp"
+
+// The saved game stream is 512 words. The history items that are saved follow a header of 8 words.
+union SavedGameWord {
+    int value;
+    float time;
+};
+enum { STREAM_TIME = 0, STREAM_HEARTS = 1, STREAM_ITEMS = 8 };
+
+struct CMascotSavedGame {
+    SavedGameWord* savedGame;
+    int* options;
+    int itemCount;
+    int savedItemCount;
+    int checkedSlot;  // 16
+    int checking;     // 20
+    int unknown24;
+    int slotHearts[4];  // 28
+    CLinkEvent* loadEvent;  // 44
+};
 
 extern "C" {
-// 0x80158588: fn_80158588
-void fn_80158588() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+void x_memset__FPvii(void*, int, int);
+int x_sprintf__FPcPCce(char*, const char*, ...);
+void* fn_801386E4(unsigned int size, const char* file, int line);
+void __dt__8CPosTypeFv(void*);
+int fn_80043D0C(CGame*);                                                // CGame::TotalSavedHistoryItems
+void fn_80043B9C(CGame*, void* item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
+int fn_80043CC8(CGame*, void* item);                                    // CGame::HistoryItemValue
+CHistory* fn_80046D78(CHistories*, const char*);                        // CHistories::FindHistory
+void* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
+void CMemoryUnitLinkEvent__SetActions(CLinkEvent*, int, const char*);
+void fn_8015682C(CJinxedGame*, int);  // CJinxedGame::SetTotalHeartsCollected
+int fn_801567AC(CJinxedGame*);        // total hearts collected
+void fn_80156AEC(CJinxedGame*);       // CJinxedGame::SetSaveGamesHeartsChecked
+extern const char lbl_80273B0C[];  // ""
+extern const char lbl_80273B10[];  // "game%d"
+extern const char lbl_80273B18[];  // "MemU."
+extern const float lbl_80273B20;   // 0.0
+extern const float lbl_80273B58;   // 0.0
+extern const char lbl_80273C0C[];  // "$\\Data\\History\\Options.hst"
+extern const char lbl_80273C64[];  // "$\\Data\\History\\MemoryUnit.hst"
+extern int lbl_8031D014;
+
+void fn_80158588(CMascotSavedGame*);
+void fn_801586D4(CMascotSavedGame*);
+int fn_8015888C(CMascotSavedGame*);
+int fn_801589C4(CMascotSavedGame*);
+void CMascotSavedGame__Initialize(CMascotSavedGame*);
+float fn_80158F90(CMascotSavedGame*);
+void fn_80158F9C(CMascotSavedGame*, float);
+void CMascotSavedGame__SetSavedHeartsCollected(CMascotSavedGame*, int);
+void fn_80158FB4(CMascotSavedGame*);
+void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame*);
+void fn_801590EC(CMascotSavedGame*, int, int);
+void CMascotSavedGame__RequestLoadForSavedGame(CMascotSavedGame*, int);
+
+// 0x80158588 (332 bytes): CMascotSavedGame::SaveHistory
+void fn_80158588(CMascotSavedGame* self) {
+    if (_g_JinxedGame->HistoriesExist()) {
+        x_memset__FPvii(self->savedGame + STREAM_ITEMS, 0, self->savedItemCount * 4);
+        int hearts = fn_801589C4(self);
+        fn_8015682C(_g_JinxedGame, hearts);
+        int saved = 0;
+        int count = _g_JinxedGame->histories->NumberOfHistories();
+        for (int i = 0; i < count; i++) {
+            int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
+            for (int j = 0; j < items; j++) {
+                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j + 1)) {
+                    self->savedGame[STREAM_ITEMS + saved].value = _g_JinxedGame->histories->histories[i]->values[j].value;
+                    saved++;
+                }
+            }
+        }
+    }
 }
 
-extern "C" {
-// 0x801586D4: fn_801586D4
-void fn_801586D4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x8015888C: fn_8015888C
-void fn_8015888C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x801589C4: fn_801589C4
-void fn_801589C4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158BF4: fn_80158BF4
-void fn_80158BF4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158CA0: fn_80158CA0
-void fn_80158CA0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801586D4 (440 bytes): CMascotSavedGame::LoadHistory
+void fn_801586D4(CMascotSavedGame* self) {
+    if (_g_JinxedGame->HistoriesExist()) {
+        int saved = 0;
+        int count = _g_JinxedGame->histories->NumberOfHistories();
+        for (int i = 0; i < count; i++) {
+            int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
+            for (int j = 1; j <= items; j++) {
+                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j)) {
+                    if (i == 19) {
+                        saved++;
+                    } else {
+                        CHistoryValue& item = _g_JinxedGame->histories->histories[i]->values[j - 1];
+                        item.value = self->savedGame[STREAM_ITEMS + saved].value;
+                        fn_80223C08(&item, item.limit);
+                        saved++;
+                    }
+                }
+            }
+        }
+        int hearts = fn_8015888C(self);
+        fn_8015682C(_g_JinxedGame, hearts);
+        for (int slot = 0; slot < 4; slot++)
+            fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), self->slotHearts[slot], 0, 0, 1, 0);
+    }
 }
 
-extern "C" {
-// 0x80158D24: fn_80158D24
-void fn_80158D24() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158DC8: fn_80158DC8
-void fn_80158DC8() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158E78: fn_80158E78
-void fn_80158E78() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158EE0: fn_80158EE0
-void fn_80158EE0() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x8015888C (312 bytes): CMascotSavedGame::GetHeartsCollectedFromSavedGameStream
+int fn_8015888C(CMascotSavedGame* self) {
+    int hearts = 0;
+    if (_g_JinxedGame->HistoriesExist()) {
+        int saved = 0;
+        int count = _g_JinxedGame->histories->NumberOfHistories();
+        for (int i = 0; i < count; i++) {
+            int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
+            for (int j = 1; j <= items; j++) {
+                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j)) {
+                    if (i == 22 && j > 0 && j <= 81) {
+                        if (self->savedGame[STREAM_ITEMS + saved++].value) hearts++;
+                    } else {
+                        saved++;
+                    }
+                }
+            }
+        }
+    }
+    return hearts;
 }
 
-extern "C" {
-// 0x80158F90: fn_80158F90
-void fn_80158F90() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158F9C: fn_80158F9C
-void fn_80158F9C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
-
-extern "C" {
-// 0x80158FB4: fn_80158FB4
-void fn_80158FB4() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+// 0x801589C4 (308 bytes): CMascotSavedGame::GetHeartsCollectedFromHistories
+int fn_801589C4(CMascotSavedGame*) {
+    int hearts = 0;
+    if (_g_JinxedGame->HistoriesExist()) {
+        int count = _g_JinxedGame->histories->NumberOfHistories();
+        for (int i = 0; i < count; i++) {
+            int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
+            for (int j = 1; j <= items; j++) {
+                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j)) {
+                    if (i == 22 && j > 0 && j <= 81) {
+                        if (_g_JinxedGame->histories->histories[22]->values[j - 1].value) hearts++;
+                    }
+                }
+            }
+        }
+    }
+    return hearts;
 }
 
-extern "C" {
-// 0x801590EC: fn_801590EC
-void fn_801590EC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
+// 0x80158AF8 (252 bytes): CMascotSavedGame::RequestLoadForSavedGame
+void CMascotSavedGame__RequestLoadForSavedGame(CMascotSavedGame* self, int slot) {
+    char name[24];
+    x_sprintf__FPcPCce(name, lbl_80273B10, slot);
+    x_memset__FPvii(self->savedGame, 0, 2048);
+    self->savedGame[STREAM_TIME].time = lbl_80273B20;
+    self->savedGame[STREAM_HEARTS].value = -1;
+    CLinkEvent* event = _g_JinxedGame->CreateLinkEvent(lbl_80273B18);
+    delete self->loadEvent;
+    self->loadEvent = event;
+    CMemoryUnitLinkEvent__SetActions(event, 1, name);
+    self->loadEvent->Apply(0, 0, 0);
+}
+
+// 0x80158BF4 (40 bytes): static initialisation of the event list
+void fn_80158BF4(int initialize, int priority) {
+    if (priority == 0xFFFF && initialize) lbl_8031D014 = 0;
+}
+
+// 0x80158C1C (132 bytes): CMascotSavedGame::CMascotSavedGame
+CMascotSavedGame* CMascotSavedGame____ct(CMascotSavedGame* self) {
+    self->loadEvent = 0;
+    self->savedItemCount = self->itemCount = fn_80043D0C(_g_Game);
+    self->savedGame = static_cast<SavedGameWord*>(fn_801386E4(2048, lbl_80273B0C, 0));
+    self->options = static_cast<int*>(fn_801386E4(2048, lbl_80273B0C, 0));
+    CMascotSavedGame__Initialize(self);
+    fn_80158FB4(self);
+    return self;
+}
+
+// 0x80158CA0 (132 bytes): CMascotSavedGame::~CMascotSavedGame
+void fn_80158CA0(CMascotSavedGame* self, int flags) {
+    CMascotSavedGame__Initialize(self);
+    __dt__8CPosTypeFv(self->savedGame);
+    self->savedGame = 0;
+    __dt__8CPosTypeFv(self->options);
+    self->options = 0;
+    delete self->loadEvent;
+    if (flags & 1) operator delete(self);
+}
+
+// 0x80158D24 (164 bytes): CMascotSavedGame::FillOptionsSaveBuffer
+void fn_80158D24(CMascotSavedGame* self) {
+    x_memset__FPvii(self->options, 0, 2048);
+    CHistory* history = fn_80046D78(_g_Game->histories, lbl_80273C0C);
+    for (int i = 0; i < history->NumberOfItems(); i++) self->options[i] = history->values[i].value;
+}
+
+// 0x80158DC8 (176 bytes): CMascotSavedGame::ProcessOptionsSaveBuffer
+int fn_80158DC8(CMascotSavedGame* self) {
+    CHistory* history = fn_80046D78(_g_Game->histories, lbl_80273C0C);
+    for (int i = 0; i < history->NumberOfItems(); i++) {
+        if (i != 5) {
+            CHistoryValue& item = history->values[i];
+            item.value = self->options[i];
+            fn_80223C08(&item, item.limit);
+        }
+    }
+    return 1;
+}
+
+// 0x80158E78 (104 bytes): CMascotSavedGame::FillSavedGameBuffer
+void fn_80158E78(CMascotSavedGame* self) {
+    x_memset__FPvii(self->savedGame, 0, 2048);
+    fn_80158588(self);
+    fn_80158F9C(self, _g_JinxedGame->playTime);
+    CMascotSavedGame__SetSavedHeartsCollected(self, fn_801567AC(_g_JinxedGame));
+}
+
+// 0x80158EE0 (140 bytes): CMascotSavedGame::ProcessSavedGameBuffer
+int fn_80158EE0(CMascotSavedGame* self) {
+    if (_g_Game->mode->mode == 2 && self->checking) {
+        int hearts = fn_8015888C(self);
+        fn_801590EC(self, self->checkedSlot, hearts);
+        CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(self);
+    } else {
+        fn_801586D4(self);
+        CJinxedGame* game = _g_JinxedGame;
+        game->playTime = fn_80158F90(self);
+    }
+    return 1;
+}
+
+// 0x80158F6C (20 bytes): CMascotSavedGame::Initialize
+void CMascotSavedGame__Initialize(CMascotSavedGame* self) {
+    self->checking = 1;
+    self->unknown24 = 0;
+}
+
+// 0x80158F80 (8 bytes): CMascotSavedGame::SavedGameBuffer
+SavedGameWord* CMascotSavedGame__SavedGameBuffer(CMascotSavedGame* self) { return self->savedGame; }
+
+// 0x80158F88 (8 bytes): CMascotSavedGame::OptionsSaveBuffer
+int* CMascotSavedGame__OptionsSaveBuffer(CMascotSavedGame* self) { return self->options; }
+
+// 0x80158F90 (12 bytes): CMascotSavedGame::GetSavedGameTime
+float fn_80158F90(CMascotSavedGame* self) { return self->savedGame[STREAM_TIME].time; }
+
+// 0x80158F9C (12 bytes): CMascotSavedGame::SetSavedGameTime
+void fn_80158F9C(CMascotSavedGame* self, float time) { self->savedGame[STREAM_TIME].time = time; }
+
+// 0x80158FA8 (12 bytes): CMascotSavedGame::SetSavedHeartsCollected
+void CMascotSavedGame__SetSavedHeartsCollected(CMascotSavedGame* self, int hearts) { self->savedGame[STREAM_HEARTS].value = hearts; }
+
+// 0x80158FB4 (84 bytes): CMascotSavedGame::ClearSavedGameStream
+void fn_80158FB4(CMascotSavedGame* self) {
+    x_memset__FPvii(self->savedGame, 0, 2048);
+    self->savedGame[STREAM_TIME].time = lbl_80273B58;
+    self->savedGame[STREAM_HEARTS].value = -1;
+}
+
+// 0x80159008 (228 bytes): CMascotSavedGame::SetUpNextCheckSaveGameHeartsCollected
+void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame* self) {
+    bool requested = false;
+    self->checkedSlot++;
+    while (self->checkedSlot <= 3 && !requested) {
+        if (fn_80043CC8(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, self->checkedSlot + 2))) {
+            CMascotSavedGame__RequestLoadForSavedGame(self, self->checkedSlot);
+            requested = true;
+        } else {
+            fn_801590EC(self, self->checkedSlot, -1);
+            self->checkedSlot++;
+        }
+    }
+    if (self->checkedSlot == 4) {
+        fn_80156AEC(_g_JinxedGame);
+        self->checking = 0;
+    }
+}
+
+// 0x801590EC (128 bytes): CMascotSavedGame::SetSaveGamesHeartsCollected
+void fn_801590EC(CMascotSavedGame* self, int slot, int hearts) {
+    self->slotHearts[slot] = hearts;
+    fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), hearts, 0, 0, 1, 0);
+}
+
+// 0x8015916C (88 bytes): CMascotSavedGame::GetSaveGamesHeartsCollected
+int CMascotSavedGame__GetSaveGamesHeartsCollected(CMascotSavedGame*, int slot) {
+    return fn_80043CC8(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20));
 }
 }

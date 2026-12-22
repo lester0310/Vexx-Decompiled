@@ -1,30 +1,118 @@
-// Vexx (GJXP51) - CLevelEntryTask and CLevelEntryTasks
-// Range: 0x801582EC - 0x80158588 (668 bytes, 4 functions)
+// Vexx (GJXP51) - CLevelEntryTask and CLevelEntryTasks: actors to spawn when a level is entered
+// Range: 0x801582EC - 0x80158588 (668 bytes, 7 functions)
 
-extern "C" {
-// 0x8015832C: fn_8015832C
-void fn_8015832C() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
+class CActor;
+class CLevel;
 
-extern "C" {
-// 0x80158384: fn_80158384
-void fn_80158384() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
-}
+extern char* m_EmptyData__Q25x_std6string;
+extern "C" void Delete__Q25x_std6stringFv(void*);
+extern "C" void __ct__12CHistoryItemFv(void*);
 
-extern "C" {
-// 0x801583B8: fn_801583B8
-void fn_801583B8() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
-}
+namespace x_std {
+struct string {
+    char* data;
+    string() : data(m_EmptyData__Q25x_std6string) {}
+    ~string() {
+        if (data != m_EmptyData__Q25x_std6string) Delete__Q25x_std6stringFv(this);
+    }
+};
 }
 
+struct CHistoryItem {
+    int id;
+    int unknown4;
+    CHistoryItem() { __ct__12CHistoryItemFv(this); }
+};
+struct vector3 { float x, y, z; };
+struct radian3 { float x, y, z; };
+
+struct CLevelEntryTask {
+    int level;
+    x_std::string actorType;
+    CHistoryItem history;
+    vector3 position;
+    radian3 rotations;
+};
+
+struct TaskAllocator { TaskAllocator() {} };
 extern "C" {
-// 0x801584DC: fn_801584DC
-void fn_801584DC() {
-    // Audio driver AX/SPU hardware interface, sample playback, and Jinxed save state
+CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char*, const char*);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
+void CActor__SetDefaultHistory(CActor*, int);
+void SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
+extern const char lbl_80273A68[];
+}
+
+// x_std::vector<CLevelEntryTask*>. Its members are out of line, in the container unit (tools/sym_fixups.json has their
+// addresses).
+struct TaskVector {
+    TaskAllocator alloc;
+    CLevelEntryTask** first;
+    CLevelEntryTask** last;
+    CLevelEntryTask** capacity;
+    TaskVector(const TaskAllocator& a = TaskAllocator());
+    ~TaskVector();
+    CLevelEntryTask** begin() { return first; }
+    CLevelEntryTask** end() { return last; }
+    CLevelEntryTask*& back() { return *(end() - 1); }
+    void push_back(CLevelEntryTask* const& task);
+    void pop_back();
+    void swap(TaskVector& other);
+};
+struct CLevelEntryTasks : TaskVector {};
+
+struct CLevelFields { char unknown0[48]; int id; };
+
+inline void* operator new(unsigned int, void* place) { return place; }
+
+extern "C" {
+void fn_801584DC(CLevelEntryTasks*);
+
+// 0x801582EC (64 bytes): CLevelEntryTask::CLevelEntryTask
+CLevelEntryTask* __ct__15CLevelEntryTaskFv(CLevelEntryTask* self) { return new (self) CLevelEntryTask; }
+
+// 0x8015832C (88 bytes): CLevelEntryTask::~CLevelEntryTask
+void fn_8015832C(CLevelEntryTask* self, int flags) {
+    self->~CLevelEntryTask();
+    if (flags & 1) operator delete(self);
+}
+
+// 0x80158384 (52 bytes): CLevelEntryTasks::CLevelEntryTasks
+CLevelEntryTasks* fn_80158384(CLevelEntryTasks* self) { return new (self) CLevelEntryTasks; }
+
+// 0x801583B8 (76 bytes): CLevelEntryTasks::~CLevelEntryTasks
+void fn_801583B8(CLevelEntryTasks* self, int flags) {
+    fn_801584DC(self);
+    self->~CLevelEntryTasks();
+    if (flags & 1) operator delete(self);
+}
+
+// 0x80158404 (48 bytes): CLevelEntryTasks::Add
+void Add__15CLevelEntryTasksFP15CLevelEntryTask(CLevelEntryTasks* self, CLevelEntryTask* task) {
+    if (task) self->push_back(task);
+}
+
+// 0x80158434 (168 bytes): CLevelEntryTasks::Execute
+void CLevelEntryTask__Execute(CLevelEntryTasks* self, CLevel* level) {
+    for (CLevelEntryTask** it = self->begin(); it != self->end(); ++it) {
+        CLevelEntryTask* task = *it;
+        if (task->level == reinterpret_cast<CLevelFields*>(level)->id) {
+            CActor* actor = CreateActor__6CLevelCFPCcPCc(level, lbl_80273A68, task->actorType.data);
+            SetPosition__6CActorFRC7vector3(actor, task->position);
+            SetRotations__6CActorFRC7radian3(actor, task->rotations);
+            CActor__SetDefaultHistory(actor, task->history.id);
+            SpawnActor__6CLevelFP6CActorP6CActor(level, actor, 0);
+        }
+    }
+}
+
+// 0x801584DC (172 bytes): CLevelEntryTasks::Clear
+void fn_801584DC(CLevelEntryTasks* self) {
+    while (self->end() > self->begin()) {
+        delete self->back();
+        self->pop_back();
+    }
+    TaskVector().swap(*self);
 }
 }

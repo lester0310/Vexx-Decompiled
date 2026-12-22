@@ -3185,5 +3185,73 @@
    "__19GCMemoryUnitManagerPc",
    "fn_80008508"
   ]
+ ],
+ "level_entry_tasks.o": [
+  [
+   "_._10TaskVector",
+   "fn_8024F35C"
+  ],
+  [
+   "__10TaskVectorRC13TaskAllocator",
+   "fn_8024F51C"
+  ],
+  [
+   "pop_back__10TaskVector",
+   "fn_8024F5B4"
+  ],
+  [
+   "push_back__10TaskVectorRCP15CLevelEntryTask",
+   "fn_8024F544"
+  ],
+  [
+   "swap__10TaskVectorR10TaskVector",
+   "fn_8024F5C4"
+  ],
+  [
+   "CActor__SetDefaultHistory",
+   "CActor::SetDefaultHistory"
+  ],
+  [
+   "CLevelEntryTask__Execute",
+   "CLevelEntryTask::Execute"
+  ]
+ ],
+ "mascot_saved_game.o": [
+  [
+   "CMascotSavedGame____ct",
+   "CMascotSavedGame::__ct"
+  ],
+  [
+   "CMascotSavedGame__RequestLoadForSavedGame",
+   "CMascotSavedGame::RequestLoadForSavedGame"
+  ],
+  [
+   "CMascotSavedGame__Initialize",
+   "CMascotSavedGame::Initialize"
+  ],
+  [
+   "CMascotSavedGame__SavedGameBuffer",
+   "CMascotSavedGame::SavedGameBuffer"
+  ],
+  [
+   "CMascotSavedGame__OptionsSaveBuffer",
+   "CMascotSavedGame::OptionsSaveBuffer"
+  ],
+  [
+   "CMascotSavedGame__SetSavedHeartsCollected",
+   "CMascotSavedGame::SetSavedHeartsCollected"
+  ],
+  [
+   "CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected",
+   "CMascotSavedGame::SetUpNextCheckSaveGameHeartsCollected"
+  ],
+  [
+   "CMascotSavedGame__GetSaveGamesHeartsCollected",
+   "CMascotSavedGame::GetSaveGamesHeartsCollected"
+  ],
+  [
+   "CMemoryUnitLinkEvent__SetActions",
+   "CMemoryUnitLinkEvent::SetActions"
+  ]
  ]
 }
