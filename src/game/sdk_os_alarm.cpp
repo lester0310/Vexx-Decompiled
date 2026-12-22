@@ -1,20 +1,7 @@
 // Vexx (GJXP51) - Dolphin OS startup and alarms
 // Range: 0x80030B14 - 0x8003120C (1784 bytes, 9 functions)
 // Dolphin SDK code, built with CodeWarrior GC/1.2.5n.
-#include "game/platform_game_varargs.hpp"
-extern "C" int x_vsprintf_pointer(char*, const char*, void*);
-extern "C" { extern const unsigned char platform_ctype_offset[]; }
-extern "C" { extern void (*lbl_80256F40[])(); }
-union RecoveryWordPair { unsigned long long value; struct { unsigned int high, low; } words; };
-struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned short flags; short descriptor; char* begin; int limit2; char unused3[68]; char** state; };
-extern "C" { extern int lbl_8031FF80; }
-extern "C" { extern int lbl_8032061C; }
-extern "C" { extern char** lbl_8031FFEC; }
-extern "C" { extern int lbl_80320508; extern int lbl_8031FF88; extern unsigned lbl_803205C8; extern volatile int lbl_80320578; }
-extern "C" { extern const char lbl_802A46E4[]; }
-extern "C" { int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*); }
-extern "C" { extern char lbl_80258EA0[]; }
-extern "C" { void* __nw__FUi(unsigned int); }
+
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 extern "C" {
@@ -123,8 +110,8 @@ void fn_80030BB8(SystemAlarm* alarm, long long fire, AlarmHandler handler) {
     if (alarm->period > 0) {
         long long now = fn_8003552C();
         fire = alarm->start;
-        if (fire < now)
-            fire += alarm->period * ((now - fire) / alarm->period + 1);
+        if (alarm->start < now)
+            fire += alarm->period * ((now - alarm->start) / alarm->period + 1);
     }
     alarm->handler = handler;
     alarm->fire = fire;
@@ -203,20 +190,19 @@ void fn_80034D38();
 void fn_80030F8C(unsigned char, SchedulerContext* interrupted) {
     long long now = fn_8003552C();
     SystemAlarm* alarm = lbl_803204F0.head;
-    if (!alarm) {
+    // fn_8003217C does not return: it resumes the interrupted program.
+    if (!alarm)
         fn_8003217C(interrupted);
-        return;
-    }
     if (now < alarm->fire) {
         programAlarm(alarm);
         fn_8003217C(interrupted);
-        return;
     }
-    lbl_803204F0.head = alarm->next;
-    if (alarm->next)
-        alarm->next->previous = 0;
-    else
+    SystemAlarm* next = alarm->next;
+    lbl_803204F0.head = next;
+    if (next == 0)
         lbl_803204F0.tail = 0;
+    else
+        next->previous = 0;
     AlarmHandler handler = alarm->handler;
     alarm->handler = 0;
     if (alarm->period > 0)

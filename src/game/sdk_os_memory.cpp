@@ -119,10 +119,22 @@ asm void fn_80033440(void (*)()) {
 
 extern ResetFunction lbl_802A3A28;
 
+static inline void* physicalToCached(u32 address) { return (void*)(address + 0x80000000); }
+
+// Memory size that the program may use, and the size that the console has
+static inline u32 getSimulatedSize() {
+    u32 size = *(u32*)physicalToCached(0xF0);
+    return size;
+}
+static inline u32 getPhysicalSize() {
+    u32 size = *(u32*)physicalToCached(0x28);
+    return size;
+}
+
 void fn_80033458() {
     u32 size;
     int enabled;
-    size = simulatedMemory;
+    size = getSimulatedSize();
     enabled = fn_80032A14();
     if (size <= 0x1800000)
         fn_80033440(fn_80033340);
@@ -137,8 +149,7 @@ void fn_80033458() {
     fn_80032A60(3, fn_800332D4);
     fn_80032A60(4, fn_800332D4);
     fn_80033578(&lbl_802A3A28);
-    size = simulatedMemory;
-    if (size < physicalMemory && size == 0x1800000)
+    if (getSimulatedSize() < getPhysicalSize() && getSimulatedSize() == 0x1800000)
         memoryInterface[20] = 2;
     fn_80032E64(0x08000000);
     fn_80032A3C(enabled);

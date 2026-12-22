@@ -92,9 +92,10 @@ void fn_8003366C(u32 code) {
 }
 
 static inline int callReset(int final) {
+    ResetQueue* queue = &lbl_80320538;
     ResetFunction* entry;
     s32 failed;
-    entry = lbl_80320538.head;
+    entry = queue->head;
     failed = 0;
     while (entry) {
         failed |= !entry->function(final);
@@ -107,9 +108,10 @@ static inline int callReset(int final) {
 }
 
 static inline void cancelThreads() {
+    ThreadQueue* queue = &activeThreads;
     Thread* thread;
     Thread* next;
-    for (thread = activeThreads.head; thread; thread = next) {
+    for (thread = queue->head; thread; thread = next) {
         next = thread->nextActive;
         switch (thread->state) {
         case 1:

@@ -2916,6 +2916,12 @@
    "fn_800048A0"
   ]
  ],
+ "sdk_os_alarm.o": [
+  [
+   "__div2i",
+   "thunk_FUN_8003e414"
+  ]
+ ],
  "sdk_gx_pixel.o": [
   [
    "__cvt_fp2unsigned",

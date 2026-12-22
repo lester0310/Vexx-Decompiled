@@ -1,39 +1,12 @@
 [
   {
-    "unit": "sdk_os_alarm",
-    "matched": 496,
-    "total": 1784,
-    "class": "multi-function-recovery",
-    "matched_functions": 7,
-    "total_functions": 9,
-    "notes": "NonMatching. `fn_80030B14` and `fn_800311BC` match. Open: `fn_80030BB8` 145/148 and `fn_80030F8C` (one instruction too many)."
-  },
-  {
     "unit": "sdk_os_audio",
     "matched": 216,
     "total": 660,
     "class": "multi-function-recovery",
     "matched_functions": 1,
     "total_functions": 2,
-    "notes": "NonMatching. `fn_8003153C` is still one instruction short: retail keeps a dead `clrlwi r5,r0,16` in the last mail loop. 42 forms of the loop and of the mail expression (types, inline readers, assignment in the condition, casts, order) did not give it."
-  },
-  {
-    "unit": "sdk_os_memory",
-    "matched": 0,
-    "total": 736,
-    "class": "multi-function-recovery",
-    "matched_functions": 5,
-    "total_functions": 6,
-    "notes": "NonMatching. The BAT functions match. Open: `fn_80033458` 63/72, frame only."
-  },
-  {
-    "unit": "sdk_os_reset",
-    "matched": 180,
-    "total": 996,
-    "class": "multi-function-recovery",
-    "matched_functions": 4,
-    "total_functions": 5,
-    "notes": "NonMatching. `thunk_FUN_80033600` matches. Open: `fn_800336B4` 153/158, frame only."
+    "notes": "NonMatching. `fn_8003153C` is still open. About 3,900 generated forms were tried. With a 64-bit `mail` the missing `clrlwi r5,r0,16` appears (111/111 instructions, 4 differ), but retail also loads the constant 0x8AC later and keeps DSP_CONTROL in r0, not r3. That suggests that `mail` was in use until after scheduling. Empty checks, inline helpers and blocks did not reproduce it."
   },
   {
     "unit": "platform_game_main_loop_suite",
