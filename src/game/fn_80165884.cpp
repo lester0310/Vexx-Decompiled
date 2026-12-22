@@ -1,238 +1,256 @@
-// Vexx (GJXP51) - Span Area 1: fn_80165884
+// Vexx (GJXP51) - fn_80165884
 // Address: 0x80165884 - 0x80165FB0 (size 0x72C)
-// Symbol: fn_80165884 (fn_80165884)
+// Symbol: fn_80165884
+//
+// PS2 name: CPlayerAttack::BounceVictimBack (high). Built with -mps-float.
+// Owns .rodata 0x80276FA8-0x80276FB0, the int-to-float bias. The other constants stay external: owning 0.5,
+// 3.0 and 1e-25 too would leave 0.0 at 0x80276F94 alone in a gap, which the splitter drops as padding.
+// Member names are descriptive.
 
-struct Vec3 {
+struct CActor;
+struct CCreature;
+
+extern "C" {
+extern const float lbl_80276F94; // 0.0
+extern const float lbl_80276F98; // 0.5
+extern const float lbl_80276F9C; // 3.0
+extern const float lbl_80276FA0; // 1e-25
+extern const float lbl_80276FB0; // 1e-07
+extern const float lbl_80276FB4; // 1e+06
+extern const float lbl_80276FB8; // 1.0
+float x_1oversqrt__Ff(float);
+}
+
+struct TypeInfo {
+    const TypeInfo* m_base; // 0
+};
+
+struct vector3 {
     float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+    // Normalises in the ground plane; y must be zero.
+    void NormalizeFlat() {
+        y = lbl_80276F94;
+        float lengthSquared = x * x + z * z;
+        bool valid = lengthSquared >= lbl_80276FA0;
+        if (valid) {
+            float scale = x_1oversqrt__Ff(lengthSquared);
+            x *= scale;
+            z *= scale;
+        }
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    void Clear() { x = y = z = lbl_80276F94; }
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    // Falls back to a scaled copy when the vector is too short to normalise directly.
+    bool Normalize() {
+        float lengthSquared = LengthSquared();
+        if (lengthSquared >= lbl_80276FB0) {
+            lengthSquared = x_1oversqrt__Ff(lengthSquared); // same variable, now the scale
+            *this *= lengthSquared;
+            return true;
+        }
+        float bigX = x * lbl_80276FB4;
+        float bigY = y * lbl_80276FB4;
+        float bigZ = z * lbl_80276FB4;
+        lengthSquared = bigX * bigX + bigY * bigY + bigZ * bigZ;
+        if (lengthSquared >= lbl_80276FB0) {
+            lengthSquared = x_1oversqrt__Ff(lengthSquared);
+            Set(bigX * lengthSquared, bigY * lengthSquared, bigZ * lengthSquared);
+            return true;
+        }
+        return false;
+    }
+};
+
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
+};
+
+struct CState {
+    int m_id; // 0
 };
 
 extern "C" {
-extern void* lbl_802A7D00;
-extern const float lbl_80276F94; // 0.0f
-extern const float lbl_80276F98; // 0.5f
-extern const float lbl_80276F9C; // 3.0f
-extern const float lbl_80276FA0; // 1e-25f
-extern const double lbl_80276FA8; // 4.5036e+15 (176)
-extern const float lbl_80276FB0; // 1e-07f
-extern const float lbl_80276FB4; // 1e+06f
-extern const float lbl_80276FB8; // 1.0f
-extern const Vec3 lbl_8031D0CC;
-
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
-float fn_801CC9CC(void*, int);
-float fn_801CCA40(void*, int);
-void ForwardInWorld__6CActorCFv(Vec3*, void*);
-float x_1oversqrt__Ff(float);
-float* fn_0x8022DBB4(float*, const float*);
-void AddPhysics__6CActorFv(void*);
-void* YAxis__6CLevelFv();
-int fn_800D54B4(void*, void*);
-void fn_80182870(void*);
-
-static inline bool NormalizeVec(Vec3& v) {
-    float lenSq = v.y * v.y + v.x * v.x + v.z * v.z;
-    if (lenSq >= lbl_80276FB0) {
-        float inv = x_1oversqrt__Ff(lenSq);
-        v.x *= inv;
-        v.y *= inv;
-        v.z *= inv;
-        return true;
-    } else {
-        float sx = v.y * lbl_80276FB4;
-        float sy = v.x * lbl_80276FB4;
-        float sz = v.z * lbl_80276FB4;
-        float lenSq2 = sx * sx + sy * sy + sz * sz;
-        if (lenSq2 >= lbl_80276FB0) {
-            float inv = x_1oversqrt__Ff(lenSq2);
-            v.x = sy * inv;
-            v.y = sx * inv;
-            v.z = sz * inv;
-            return true;
-        }
-    }
-    return false;
+extern const TypeInfo lbl_802A7D00; // CCreature
+extern const vector3 lbl_8031D0CC;  // default direction
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
+void AddPhysics__6CActorFv(CActor*);
+const vector3& YAxis__6CLevelFv();
+vector3 ForwardInWorld__6CActorCFv(const CActor*);
+int fn_800D54B4(const CActor*, const vector3&);    // IsFacing
+void fn_80182870(CActor*);                         // HandleKnocked
+float fn_801CC9CC(const CCreature*, int attack);   // push factor
+float fn_801CCA40(const CCreature*, int attack);   // lift factor
+const float& fn_0x8022DBB4(const float&, const float&); // min
 }
 
-void fn_80165884(char* self, char* target, char* attacker, void* r6) {
-    char* r30 = 0;
-    if (target != 0) {
-        char* vtbl = *(char**)(target + 608);
-        char* adj = target + *(short*)(vtbl + 8);
-        void* info = (*(void* (**)(void*))(vtbl + 12))(adj);
-        int isHierarchy = 0;
-        if (info == &lbl_802A7D00) {
-            isHierarchy = 1;
-        } else if (info != 0) {
-            void* baseInfo = *(void**)info;
-            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(&lbl_802A7D00, baseInfo) != 0) {
-                isHierarchy = 1;
-            }
+struct CActor {
+    char pad0[52];
+    int m_flags;         // 52
+    char pad38[72 - 56];
+    vector3 m_position;  // 72
+    char pad54[110 - 84];
+    char m_110;          // 110
+    char pad6F[276 - 111];
+    CPhysics* m_physics; // 276
+    char pad118[324 - 280];
+    CState* m_state;     // 324
+    char pad148[608 - 328];
+
+    virtual const TypeInfo* GetType() const; // +8
+
+    CPhysics& Physics() {
+        if (m_physics == 0) {
+            AddPhysics__6CActorFv(this);
         }
-        if (isHierarchy != 0) {
-            r30 = target;
+        return *m_physics;
+    }
+    void SetVelocity(const vector3& v) { Physics().m_velocity = v; }
+    void SetFlag(bool on) { m_110 = on; }
+    int State() const { return m_state ? m_state->m_id : 0; }
+    bool IsPlayer() const {
+        bool result = true;
+        if (!(m_flags & 8)) {
+            result = false;
         }
+        return result;
     }
+};
 
-    int isPlayer = (r30 != 0) ? 1 : 0;
-    float f0_12 = *(float*)(self + 12);
-    float zero = lbl_80276F94;
-    float f27 = f0_12;
-    if (f0_12 != zero) {
-        f27 = zero;
+struct CCreature : CActor {
+    char pad264[1140 - 612];
+    int m_hits; // 1140
+};
+
+struct CPlayerAttack {
+    char pad0[12];
+    float m_push;     // 12
+    float m_lift;     // 16
+    int m_direction;  // 20
+    char pad18[32 - 24];
+    int m_attack;     // 32
+};
+
+template <const TypeInfo* Type>
+static inline bool IsKindOf(const CActor* actor) {
+    bool result = false;
+    const TypeInfo* type = actor->GetType();
+    const TypeInfo* wanted = Type;
+    if (wanted == type || (type != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(wanted, type->m_base))) {
+        result = true;
     }
-    float f0_16 = *(float*)(self + 16);
-    float f28 = f0_16;
-    if (f0_16 != zero) {
-        f28 = zero;
+    return result;
+}
+
+template <class T, const TypeInfo* Type>
+static inline T* ActorCast(CActor* actor) {
+    return actor && IsKindOf<Type>(actor) ? (T*)actor : 0;
+}
+
+static inline float Min(float a, float b) { return fn_0x8022DBB4(a, b); }
+
+// Throws the victim of an attack back and up. Directions: 0 where the attacker faces, 1 the same but always
+// away from the attacker, 2 from the attacker to the victim, 3 from the given point to the victim.
+extern "C" void fn_80165884(const CPlayerAttack* self, CActor* victim, const CActor* attacker, const vector3& from) {
+    CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(victim);
+    bool isCreature = creature != 0;
+    float push;
+    if (self->m_push == lbl_80276F94) {
+        push = lbl_80276F94;
+    } else {
+        push = self->m_push;
     }
-
-    if (isPlayer != 0) {
-        float mult1 = fn_801CC9CC(r30, *(int*)(self + 32));
-        f27 *= mult1;
-        float mult2 = fn_801CCA40(r30, *(int*)(self + 32));
-        f28 *= mult2;
-
-        char* p324 = *(char**)(r30 + 324);
-        int modeVal = (p324 != 0) ? *(int*)p324 : 0;
-        if (modeVal == 10) {
-            int count = *(int*)(r30 + 1140) + 1;
-            Vec3 fwd;
-            ForwardInWorld__6CActorCFv(&fwd, attacker);
-            fwd.y = zero;
-            float sq = fwd.x * fwd.x + fwd.z * fwd.z;
-            if (sq >= lbl_80276FA0) {
-                float inv = x_1oversqrt__Ff(sq);
-                fwd.x *= inv;
-                fwd.z *= inv;
-            }
-            float mult = (float)count * lbl_80276F98;
-            float limit = lbl_80276F9C;
-            float clamped = *fn_0x8022DBB4(&mult, &limit);
-            fwd.x *= clamped;
-            fwd.y *= clamped;
-            fwd.z *= clamped;
-
-            if (*(void**)(target + 276) == 0) {
-                AddPhysics__6CActorFv(target);
-            }
-            char* phys = *(char**)(target + 276);
-            *(Vec3*)(phys + 28) = fwd;
-
-            if (*(void**)(target + 276) == 0) {
-                AddPhysics__6CActorFv(target);
-            }
-            char* phys2 = *(char**)(target + 276);
-            Vec3* yaxis = (Vec3*)YAxis__6CLevelFv();
-            Vec3 imp;
-            imp.x = yaxis->x * f28;
-            imp.y = yaxis->y * f28;
-            imp.z = yaxis->z * f28;
-            *(float*)(phys2 + 28) += imp.x;
-            *(float*)(phys2 + 32) += imp.y;
-            *(float*)(phys2 + 36) += imp.z;
-            *(char*)(target + 110) = 1;
+    float lift;
+    if (self->m_lift == lbl_80276F94) {
+        lift = lbl_80276F94;
+    } else {
+        lift = self->m_lift;
+    }
+    if (isCreature) {
+        push *= fn_801CC9CC(creature, self->m_attack);
+        lift *= fn_801CCA40(creature, self->m_attack);
+        if (creature->State() == 10) {
+            int hits = creature->m_hits + 1;
+            const float& factor = lbl_80276F98;
+            const float& limit = lbl_80276F9C;
+            vector3 direction = ForwardInWorld__6CActorCFv(attacker);
+            direction.NormalizeFlat();
+            direction *= Min(hits * factor, limit);
+            victim->SetVelocity(direction);
+            victim->Physics().m_velocity += YAxis__6CLevelFv() * lift;
+            victim->SetFlag(true);
             return;
         }
     }
-
-    if (f27 == zero && f28 == zero) {
-        return;
-    }
-
-    if (*(void**)(target + 276) == 0) {
-        AddPhysics__6CActorFv(target);
-    }
-    char* phys = *(char**)(target + 276);
-    *(float*)(phys + 28) = zero;
-    *(float*)(phys + 32) = zero;
-    *(float*)(phys + 36) = zero;
-
-    if (f27 != zero) {
-        int r3_val = *(int*)(self + 20);
-        if (attacker == 0 && r3_val <= 3 && r3_val >= 0) {
-            r3_val = 3;
-        }
-
-        Vec3 dir;
-        switch (r3_val) {
-        case 0: {
-            Vec3 fwd;
-            ForwardInWorld__6CActorCFv(&fwd, attacker);
-            dir = fwd;
-            break;
-        }
-        case 1: {
-            Vec3 fwd;
-            ForwardInWorld__6CActorCFv(&fwd, attacker);
-            dir = fwd;
-            if (fn_800D54B4(attacker, target + 72) == 0) {
-                dir.x = -dir.x;
-                dir.y = -dir.y;
-                dir.z = -dir.z;
+    if (push != lbl_80276F94 || lift != lbl_80276F94) {
+        victim->Physics().m_velocity.Clear();
+        if (push != lbl_80276F94) {
+            int mode = self->m_direction;
+            if (attacker == 0 && mode <= 3 && mode >= 0) {
+                mode = 3;
             }
-            break;
-        }
-        case 2: {
-            Vec3 diff;
-            diff.x = *(float*)(target + 72) - *(float*)(attacker + 72);
-            diff.y = *(float*)(target + 76) - *(float*)(attacker + 76);
-            diff.z = *(float*)(target + 80) - *(float*)(attacker + 80);
-            dir = diff;
-            if (!NormalizeVec(dir)) {
-                dir = lbl_8031D0CC;
+            vector3 direction;
+            switch (mode) {
+            case 0:
+                direction = ForwardInWorld__6CActorCFv(attacker);
+                break;
+            case 1:
+                direction = ForwardInWorld__6CActorCFv(attacker);
+                if (!fn_800D54B4(attacker, victim->m_position)) {
+                    direction.Negate();
+                }
+                break;
+            case 2:
+                direction = victim->m_position - attacker->m_position;
+                if (!direction.Normalize()) {
+                    direction = lbl_8031D0CC;
+                }
+                break;
+            case 3:
+                direction = victim->m_position - from;
+                if (!direction.Normalize()) {
+                    direction = lbl_8031D0CC;
+                }
+                break;
+            default:
+                direction.Set(lbl_80276FB8, lbl_80276F94, lbl_80276F94);
+                break;
             }
-            break;
+            victim->Physics().m_velocity += direction * push;
         }
-        case 3: {
-            Vec3 diff;
-            diff.x = *(float*)(target + 72) - *(float*)r6;
-            diff.y = *(float*)(target + 76) - *((float*)r6 + 1);
-            diff.z = *(float*)(target + 80) - *((float*)r6 + 2);
-            dir = diff;
-            if (!NormalizeVec(dir)) {
-                dir = lbl_8031D0CC;
-            }
-            break;
+        if (lift != lbl_80276F94) {
+            victim->Physics().m_velocity += YAxis__6CLevelFv() * lift;
         }
-        default: {
-            dir.x = lbl_80276FB8;
-            dir.y = zero;
-            dir.z = zero;
-            break;
+        victim->SetFlag(true);
+        if (victim->IsPlayer()) {
+            fn_80182870(victim);
         }
-        }
-
-        if (*(void**)(target + 276) == 0) {
-            AddPhysics__6CActorFv(target);
-        }
-        char* p = *(char**)(target + 276);
-        Vec3 imp;
-        imp.x = dir.x * f27;
-        imp.y = dir.y * f27;
-        imp.z = dir.z * f27;
-        *(float*)(p + 28) += imp.x;
-        *(float*)(p + 32) += imp.y;
-        *(float*)(p + 36) += imp.z;
     }
-
-    if (f28 != zero) {
-        if (*(void**)(target + 276) == 0) {
-            AddPhysics__6CActorFv(target);
-        }
-        char* p = *(char**)(target + 276);
-        Vec3* yaxis = (Vec3*)YAxis__6CLevelFv();
-        Vec3 imp;
-        imp.x = yaxis->x * f28;
-        imp.y = yaxis->y * f28;
-        imp.z = yaxis->z * f28;
-        *(float*)(p + 28) += imp.x;
-        *(float*)(p + 32) += imp.y;
-        *(float*)(p + 36) += imp.z;
-    }
-
-    *(char*)(target + 110) = 1;
-    if ((*(int*)(target + 52) & 8) != 0) {
-        fn_80182870(target);
-    }
-}
 }

@@ -1117,6 +1117,7 @@ game/fn_80165618.cpp:
 
 game/fn_80165884.cpp:
 	.text       start:0x80165884 end:0x80165FB0
+	.rodata     start:0x80276FA8 end:0x80276FB0
 
 game/fn_80165fb0.cpp:
 	.text       start:0x80165FB0 end:0x80166104
