@@ -1,2106 +1,2172 @@
-// Vexx (GJXP51) - Span Area 3: engine_quaternion_spline_trees
-// Address: 0x8022FFB0 - 0x8023EA30 (size 0xEA80)
-// Functions: 298 functions
+// Vexx (GJXP51) - container members, particle maps, swooshes and curves
+#include "game/stl_containers.hpp"
+#include "game/x_tree.hpp"
 
-class CActorModeDetails {
-public:
-    // void operator_delete();
+extern "C" {
+void __dt__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(void*, int);
+void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__(void*, void*);
+void __dt__8CPosTypeFv(void*);
+}
+struct WordEntry {
+    x_std::StringHash key;
+    int value;
+};
+struct ShapeEntry {
+    x_std::StringHash key;
+    double words[24];               // 8
+};
+struct EffectItems : x_std::list<int> {
+    EffectItems(const EffectItems& other) {
+        __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__(this, const_cast<EffectItems*>(&other));
+    }
+    ~EffectItems() { __dt__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(this, 2); }
+};
+struct Effect {
+    int word0, word4;
+    EffectItems items;              // 8
+    float scale;                    // 28
+};
+struct EffectEntry {
+    x_std::StringHash key;
+    Effect effect;
+};
+struct Bytes52 {
+    int words[13];
+};
+struct Bytes120 {
+    int words[30];
+};
+struct Bytes392 {
+    int words[98];
+};
+struct Bytes56 {
+    int words[14];
+};
+struct Bytes64 {
+    int words[16];
+};
+struct TwoNames {
+    NameText first, second;
+};
+// Swoosh point: the buffer is inside the item until it grows.
+struct SwooshPoint {
+    int words[7];
+    void* points;                   // 28
+    int buffer[22];
+    ~SwooshPoint() {
+        if (points != buffer)
+            __dt__8CPosTypeFv(points);
+    }
+};
+template <class T> struct ListStep {
+    typedef x_std::list<T> List;
+    typename List::link* position;
+    ListStep(typename List::link* p) : position(p) {}
+    ListStep& operator=(const ListStep& other) {
+        position = other.position;
+        return *this;
+    }
+    T& operator*() const { return static_cast<typename List::node*>(static_cast<void*>(position))->value; }
+    ListStep& operator++() {
+        *this = ListStep(position->next);
+        return *this;
+    }
+    bool operator!=(const ListStep& other) const { return position != other.position; }
+};
+inline unsigned int larger(unsigned int a, unsigned int b) { return a < b ? b : a; }
+template <class T> inline bool stepDiffers(const ListStep<T>& step, typename x_std::list<T>::link* end) {
+    return step.position != end;
+}
+typedef ListStep<ResourceRequest> RequestIterator;
+inline RequestIterator findRequest(RequestIterator first, RequestIterator last, unsigned int index) {
+    for (; first != last; ++first) {
+        if ((*first).index == index)
+            break;
+    }
+    return first;
+}
+
+// Heap listener lists: a list of blocks with a virtual interface.
+struct BlockList : x_std::list<int> {
+    int table;                      // 20: table of virtual functions
+    int (*retry)(BlockList*, int, int);  // 24
+    int argument;                   // 28
+};
+struct BlockPool : x_std::list<int> {
+    int table;                      // 20
+    BlockList large;                // 24
+};
+struct LinkedNode {
+    int words[7];
+    LinkedNode* previous;           // 28
+    LinkedNode* next;               // 32
+};
+struct LinkedList {
+    int count;
+    LinkedNode* head;
+    LinkedNode* tail;
+};
+struct Slot16 {
+    int word0, word4;
+    int used;                       // 8
+    int word12;
+    ~Slot16() { used = 0; }
+};
+struct SlotOwner {
+    int words[4];
+    char* data;                     // 16
+    int word20;
+    Slot16* slots;                  // 24
+    char* array28;
+    char* array32;
+    int words36[4];
+    const void* table;              // 52
+};
+struct Iff {
+    const char* name;
+    int word4;
+    // 8
+    struct Node {
+        int word0, word4, parent, words[3];
+    }
+    * nodes;
+    int words12[2];
+    int current;                    // 20
+    int stack[256];                 // 24
+    int depth;                      // 1048
+};
+extern "C" void clear__Q25x_std6stringFv(void*);
+struct TaskCounter {
+    int word0, limit4, limit8, word12;
+    int name[1];                    // 16
+    int word20;
+    void Reset() {
+        word0 = 0;
+        word12 = 0;
+        limit4 = 24;
+        limit8 = 24;
+        clear__Q25x_std6stringFv(name);
+        word20 = 0;
+    }
+};
+struct RenderTable {
+    int words[15];
+    Pair* first;                    // 60
+    int word64;
+    int count;                      // 68
 };
 
-class CMainHeapMemMgr {
-public:
-    void Report();
+// A resource table whose table of virtual functions is set by hand: retail repeats the class per resource type.
+// The allocator is an empty class, which this compiler copies as one byte.
+struct EmptyAllocator {
+    EmptyAllocator() {}
+};
+struct RangeStart {
+    EmptyAllocator alloc;
+    void* first;
+    void* last;
+    void* capacity;
+    RangeStart() : alloc(EmptyAllocator()), first(0), last(0), capacity(0) {}
+};
+struct LinkStart {
+    LinkStart* next;
+    LinkStart* previous;
+    LinkStart() : next(0), previous(0) {}
+};
+struct ListStart {
+    int word0;
+    struct Anchor {
+        EmptyAllocator alloc;
+        LinkStart root;
+        Anchor() : alloc(EmptyAllocator()) {}
+    } anchor;                       // 4
+    unsigned int count;             // 16
+    ListStart() {
+        count = 0;
+        anchor.root.next = &anchor.root;
+        anchor.root.previous = &anchor.root;
+    }
+};
+struct TableStart {
+    RangeStart entries;
+    ListStart paks;                 // 16
+    int pakBytes;                   // 36
+    void* loader;                   // 40
+    void* receive;                  // 44
+    int word48;
+    ListStart requests;             // 52
+    TableStart(void* loader_, void* receive_) : loader(loader_), receive(receive_) {}
+};
+struct TableParts {
+    x_std::vector<ResourceEntry> entries;
+    x_std::list<ResourcePak*> paks;  // 16
+    int pakBytes;                   // 36
+    void* loader;                   // 40
+    void* receive;                  // 44
+    int word48;
+    x_std::list<ResourceRequest> requests;  // 52
+    const void* table;              // 72
+    ResourceTable* whole() { return reinterpret_cast<ResourceTable*>(this); }
+};
+template <class T> inline void emptyFront(x_std::list<T>* items) {
+    while (items->count != 0)
+        items->pop_front();
+}
+struct EntryHandle {
+    unsigned int index;
+    ResourceTable* table;
+    EntryHandle(unsigned int index_, ResourceTable* table_) : index(index_), table(table_) {
+        table->AddReference(index);
+    }
+    EntryHandle(const EntryHandle& other) : index(other.index), table(other.table) { table->AddReference(index); }
+};
+struct Row44 {
+    int words[11];
+};
+struct PartShape {
+    int words0[4];
+    NameText name;                  // 16
+    int word20;
+    NameText file;                  // 24
+    int word28, word32;
+    Row44 rows[4];                  // 36
+    int word212, word216, word220, word224, word228;
+    void Assign(const PartShape& other) {
+        words0[0] = other.words0[0];
+        words0[1] = other.words0[1];
+        words0[2] = other.words0[2];
+        words0[3] = other.words0[3];
+        name = other.name;
+        word20 = other.word20;
+        file = other.file;
+        word28 = other.word28;
+        word32 = other.word32;
+        Row44* to = rows;
+        int left = 3;
+        const Row44* from = other.rows;
+        for (; left != -1; --left, ++to, ++from)
+            *to = *from;
+        word212 = other.word212;
+        word216 = other.word216;
+        word220 = other.word220;
+        word224 = other.word224;
+        word228 = other.word228;
+    }
+};
+struct Counters {
+    int word0;
+    int words4[58];
+    TaskCounter tasks;              // 236
+    int word260, word264;
+    char* names;                    // 268
+    int word272, word276, word280, word284;
+};
+// Marks the used slots of a buffer. `highest` is the last slot in use, or -1.
+struct Buffer456 {
+    char bytes[456];
+};
+struct Buffer560 {
+    char bytes[560];
+};
+struct SlotBits {
+    int* first;
+    int* last;
+    int highest;
+    int Highest() const { return highest; }
+    void Shrink() {
+        if (highest == -1)
+            return;
+        int* word = first + (highest >> 5);
+        while (*word == 0 && word >= first)
+            --word;
+        if (word < first) {
+            highest = -1;
+        } else {
+            unsigned int mask = 0x80000000;
+            int bit = 31;
+            while (!(*word & mask)) {
+                mask >>= 1;
+                --bit;
+            }
+            highest = (reinterpret_cast<char*>(word) - reinterpret_cast<char*>(first)) * 8 + bit;
+        }
+    }
+    void Set(int slot, int count) {
+        if (slot > highest)
+            highest = slot;
+        int* word = first + (slot >> 5);
+        int mask = 1 << (slot & 31);
+        do {
+            if (mask == 0) {
+                mask = 1;
+                ++word;
+            }
+            *word |= mask;
+            mask <<= 1;
+        } while (--count > 0);
+    }
+};
+struct MemoryMap {
+    int words0[48];
+    int active;                     // 192
+    Buffer456* bottom;              // 196
+    Buffer560* top;                 // 200
+    int words204[2];
+    SlotBits low;                   // 212
+    SlotBits high;                  // 224
+    bool IsActive() const { return active != 0; }
+    void LowEnd(void*& end) {
+        int slot = low.Highest();
+        if (slot == -1)
+            end = bottom;
+        else
+            end = bottom + slot + 1;
+    }
+    Buffer560* TopAt(int count) { return top - count; }
+};
+struct IntValue {
+    int value;
+    IntValue(const IntValue& other) : value(other.value) {}
+};
+struct Radian3 {
+    float x, y, z;
+};
+struct Quaternion {
+    float x, y, z, w;
+};
+extern "C" {
+void x_sincos__FfRfRf(float, float&, float&);
+Quaternion fn_8022FEF8(const Quaternion&, const Quaternion&);
+}
+// Half-angle rotation about one axis, applied in front of `value`.
+inline void turnBy(Quaternion& value, float x, float y, float z, float w) {
+    Quaternion turn;
+    turn.x = x;
+    turn.y = y;
+    turn.z = z;
+    turn.w = w;
+    value = fn_8022FEF8(turn, value);
+}
+
+typedef x_std::tree<WordEntry> WordTree;
+typedef x_std::tree<ShapeEntry> ShapeTree;
+typedef x_std::tree<EffectEntry> EffectTree;
+struct InsertResult {
+    WordTree::iterator where;
+    bool added;                     // 8
+    InsertResult(const WordTree::iterator& where_, const bool& added_) : where(where_), added(added_) {}
+};
+struct WordVector {
+    int word0;
+    int* first;
+    int* last;
+    int* capacity;
 };
 
-class CPartDef {
-public:
-    void GetPhyRandVelocity();
-    void GetAlign();
-};
-
-class CPrecisePathFollower {
-public:
-    void IsEmpty();
-};
-
-class CRenderParticleTable {
-public:
-    void SearchForAlternateHashPosition();
-};
-
-extern "C" {
-// 0x8022FFB0 (156 bytes): fn_8022FFB0
-void fn_8022FFB0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023004C (292 bytes): fn_8023004C
-void fn_8023004C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230170 (156 bytes): fn_80230170
-void fn_80230170() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023020C (840 bytes): fn_8023020C
-void fn_8023020C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230554 (164 bytes): fn_80230554
-void fn_80230554() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802305F8 (40 bytes): fn_802305F8
-void fn_802305F8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230620 (16 bytes): fn_80230620
-void fn_80230620() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230630 (112 bytes): fn_80230630
-void fn_80230630() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802306A0 (16 bytes): fn_0x802306A0
-void fn_0x802306A0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802306B0 (52 bytes): fn_802306B0
-void fn_802306B0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802306E4 (40 bytes): fn_802306E4
-void fn_802306E4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023070C (148 bytes): fn_8023070C
-void fn_8023070C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802307A0 (156 bytes): fn_802307A0
-void fn_802307A0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023083C (292 bytes): fn_8023083C
-void fn_8023083C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230960 (112 bytes): fn_80230960
-void fn_80230960() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802309D0 (40 bytes): fn_802309D0
-void fn_802309D0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802309F8 (16 bytes): fn_0x802309F8
-void fn_0x802309F8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230A08 (148 bytes): fn_80230A08
-void fn_80230A08() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230A9C (52 bytes): fn_80230A9C
-void fn_80230A9C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230AD0 (52 bytes): fn_80230AD0
-void fn_80230AD0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230B04 (156 bytes): fn_80230B04
-void fn_80230B04() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230BA0 (292 bytes): fn_0x80230BA0
-void fn_0x80230BA0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230CC4 (56 bytes): fn_80230CC4
-void fn_80230CC4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230CFC (40 bytes): fn_80230CFC
-void fn_80230CFC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230D24 (56 bytes): fn_80230D24
-void fn_80230D24() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230D5C (112 bytes): fn_0x80230D5C
-void fn_0x80230D5C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230DCC (148 bytes): fn_80230DCC
-void fn_80230DCC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230E60 (68 bytes): fn_80230E60
-void fn_80230E60() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80230EA4 (384 bytes): fn_80230EA4
-void fn_80230EA4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231024 (272 bytes): fn_80231024
-void fn_80231024() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231134 (196 bytes): fn_80231134
-void fn_80231134() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802311F8 (40 bytes): fn_802311F8
-void fn_802311F8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231220 (108 bytes): fn_80231220
-void fn_80231220() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023128C (156 bytes): fn_8023128C
-void fn_8023128C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231328 (292 bytes): fn_80231328
-void fn_80231328() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023144C (112 bytes): fn_8023144C
-void fn_8023144C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802314BC (32 bytes): fn_802314BC
-void fn_802314BC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802314DC (40 bytes): fn_802314DC
-void fn_802314DC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231504 (16 bytes): fn_80231504
-void fn_80231504() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231514 (48 bytes): fn_80231514
-void fn_80231514() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231544 (116 bytes): fn_80231544
-void fn_80231544() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802315B8 (328 bytes): fn_802315B8
-void fn_802315B8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231700 (76 bytes): fn_80231700
-void fn_80231700() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023174C (128 bytes): fn_8023174C
-void fn_8023174C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802317CC (952 bytes): fn_802317CC
-void fn_802317CC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231B84 (800 bytes): fn_80231B84
-void fn_80231B84() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231EA4 (188 bytes): fn_80231EA4
-void fn_80231EA4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80231F60 (172 bytes): fn_80231F60
-void fn_80231F60() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023200C (952 bytes): fn_8023200C
-void fn_8023200C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802323C4 (800 bytes): fn_802323C4
-void fn_802323C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802326E4 (188 bytes): fn_802326E4
-void fn_802326E4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802327A0 (172 bytes): fn_802327A0
-void fn_802327A0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023284C (952 bytes): fn_8023284C
-void fn_8023284C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80232C04 (800 bytes): fn_80232C04
-void fn_80232C04() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80232F24 (228 bytes): fn_80232F24
-void fn_80232F24() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233008 (172 bytes): fn_80233008
-void fn_80233008() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802330B4 (984 bytes): fn_802330B4
-void fn_802330B4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023348C (984 bytes): fn_8023348C
-void fn_8023348C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233864 (260 bytes): fn_0x80233864
-void fn_0x80233864() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233968 (984 bytes): fn_0x80233968
-void fn_0x80233968() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233D40 (40 bytes): fn_80233D40
-void fn_80233D40() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233D68 (140 bytes): fn_80233D68
-void fn_80233D68() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233DF4 (40 bytes): fn_80233DF4
-void fn_80233DF4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233E1C (140 bytes): fn_80233E1C
-void fn_80233E1C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233EA8 (88 bytes): fn_0x80233EA8
-void fn_0x80233EA8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233F00 (140 bytes): fn_80233F00
-void fn_80233F00() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233F8C (24 bytes): fn_80233F8C
-void fn_80233F8C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233FA4 (24 bytes): fn_0x80233FA4
-void fn_0x80233FA4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233FBC (24 bytes): fn_80233FBC
-void fn_80233FBC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80233FD4 (176 bytes): fn_80233FD4
-void fn_80233FD4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234084 (64 bytes): fn_80234084
-void fn_80234084() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802340C4 (44 bytes): fn_802340C4
-void fn_802340C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802340F0 (32 bytes): fn_802340F0
-void fn_802340F0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234110 (176 bytes): fn_80234110
-void fn_80234110() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802341C0 (64 bytes): fn_802341C0
-void fn_802341C0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234200 (120 bytes): fn_80234200
-void fn_80234200() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234278 (32 bytes): fn_80234278
-void fn_80234278() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234298 (124 bytes): fn_0x80234298
-void fn_0x80234298() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234314 (168 bytes): fn_0x80234314
-void fn_0x80234314() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802343BC (176 bytes): fn_0x802343BC
-void fn_0x802343BC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023446C (64 bytes): fn_0x8023446C
-void fn_0x8023446C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802344AC (120 bytes): fn_0x802344AC
-void fn_0x802344AC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234524 (32 bytes): fn_0x80234524
-void fn_0x80234524() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234544 (152 bytes): fn_80234544
-void fn_80234544() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802345DC (152 bytes): fn_802345DC
-void fn_802345DC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234674 (152 bytes): fn_80234674
-void fn_80234674() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023470C (116 bytes): fn_0x8023470C
-void fn_0x8023470C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234780 (116 bytes): fn_80234780
-void fn_80234780() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802347F4 (116 bytes): fn_0x802347F4
-void fn_0x802347F4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234868 (24 bytes): fn_0x80234868
-void fn_0x80234868() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234880 (24 bytes): fn_80234880
-void fn_80234880() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234898 (952 bytes): fn_80234898
-void fn_80234898() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234C50 (800 bytes): fn_80234C50
-void fn_80234C50() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80234F70 (188 bytes): fn_80234F70
-void fn_80234F70() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023502C (172 bytes): fn_8023502C
-void fn_8023502C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802350D8 (952 bytes): fn_802350D8
-void fn_802350D8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80235490 (800 bytes): fn_80235490
-void fn_80235490() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802357B0 (188 bytes): fn_802357B0
-void fn_802357B0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023586C (172 bytes): fn_8023586C
-void fn_8023586C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80235918 (984 bytes): fn_80235918
-void fn_80235918() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80235CF0 (984 bytes): fn_80235CF0
-void fn_80235CF0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802360C8 (132 bytes): fn_802360C8
-void fn_802360C8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023614C (40 bytes): fn_8023614C
-void fn_8023614C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236174 (40 bytes): fn_80236174
-void fn_80236174() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023619C (40 bytes): fn_8023619C
-void fn_8023619C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802361C4 (40 bytes): fn_802361C4
-void fn_802361C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802361EC (140 bytes): fn_802361EC
-void fn_802361EC() {
-    // Subsystem routine
-}
-}
-
-// 0x80236278 (24 bytes): CPartDef::GetPhyRandVelocity
-void CPartDef::GetPhyRandVelocity() {
-    // Subsystem routine
-}
-
-extern "C" {
-// 0x80236290 (24 bytes): fn_80236290
-void fn_80236290() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802362A8 (176 bytes): fn_802362A8
-void fn_802362A8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236358 (64 bytes): fn_80236358
-void fn_80236358() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236398 (44 bytes): fn_80236398
-void fn_80236398() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802363C4 (32 bytes): fn_802363C4
-void fn_802363C4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802363E4 (116 bytes): fn_802363E4
-void fn_802363E4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236458 (176 bytes): fn_80236458
-void fn_80236458() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236508 (64 bytes): fn_80236508
-void fn_80236508() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236548 (44 bytes): fn_80236548
-void fn_80236548() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236574 (32 bytes): fn_80236574
-void fn_80236574() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236594 (52 bytes): fn_80236594
-void fn_80236594() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802365C8 (152 bytes): fn_802365C8
-void fn_802365C8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236660 (152 bytes): fn_80236660
-void fn_80236660() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802366F8 (168 bytes): fn_0x802366F8
-void fn_0x802366F8() {
-    // Subsystem routine
-}
-}
-
-// 0x802367A0 (8 bytes): CPartDef::GetAlign
-void CPartDef::GetAlign() {
-    // Subsystem routine
-}
-
-extern "C" {
-// 0x802367A8 (116 bytes): fn_802367A8
-void fn_802367A8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023681C (240 bytes): fn_8023681C
-void fn_8023681C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023690C (56 bytes): fn_0x8023690C
-void fn_0x8023690C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236944 (16 bytes): fn_80236944
-void fn_80236944() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236954 (12 bytes): fn_80236954
-void fn_80236954() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236960 (144 bytes): fn_80236960
-void fn_80236960() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802369F0 (16 bytes): fn_0x802369F0
-void fn_0x802369F0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236A00 (476 bytes): UpdateHighestBitUsed__24CParticleSystemMemoryMapFi
-void UpdateHighestBitUsed__24CParticleSystemMemoryMapFi() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236BDC (68 bytes): fn_80236BDC
-void fn_80236BDC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236C20 (156 bytes): fn_80236C20
-void fn_80236C20() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80236CBC (1516 bytes): fn_80236CBC
-void fn_80236CBC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802372A8 (136 bytes): fn_802372A8
-void fn_802372A8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80237330 (300 bytes): fn_80237330
-void fn_80237330() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023745C (912 bytes): fn_8023745C
-void fn_8023745C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802377EC (176 bytes): fn_802377EC
-void fn_802377EC() {
-    // Subsystem routine
-}
-}
-
-// 0x8023789C (104 bytes): CRenderParticleTable::SearchForAlternateHashPosition
-void CRenderParticleTable::SearchForAlternateHashPosition() {
-    // Subsystem routine
-}
-
-extern "C" {
-// 0x80237904 (148 bytes): fn_80237904
-void fn_80237904() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80237998 (16 bytes): fn_80237998
-void fn_80237998() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802379A8 (12 bytes): fn_802379A8
-void fn_802379A8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802379B4 (40 bytes): fn_802379B4
-void fn_802379B4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802379DC (108 bytes): fn_802379DC
-void fn_802379DC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80237A48 (56 bytes): fn_80237A48
-void fn_80237A48() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80237A80 (168 bytes): fn_80237A80
-void fn_80237A80() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80237B28 (40 bytes): fn_80237B28
-void fn_80237B28() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80237B50 (1644 bytes): fn_80237B50
-void fn_80237B50() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802381BC (136 bytes): fn_802381BC
-void fn_802381BC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238244 (952 bytes): fn_80238244
-void fn_80238244() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802385FC (800 bytes): fn_802385FC
-void fn_802385FC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023891C (188 bytes): fn_8023891C
-void fn_8023891C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802389D8 (172 bytes): fn_802389D8
-void fn_802389D8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238A84 (984 bytes): fn_80238A84
-void fn_80238A84() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238E5C (40 bytes): fn_80238E5C
-void fn_80238E5C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238E84 (152 bytes): fn_80238E84
-void fn_80238E84() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238F1C (16 bytes): fn_80238F1C
-void fn_80238F1C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238F2C (12 bytes): fn_80238F2C
-void fn_80238F2C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238F38 (144 bytes): fn_80238F38
-void fn_80238F38() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80238FC8 (116 bytes): fn_80238FC8
-void fn_80238FC8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023903C (24 bytes): fn_8023903C
-void fn_8023903C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239054 (176 bytes): fn_80239054
-void fn_80239054() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239104 (44 bytes): fn_80239104
-void fn_80239104() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239130 (32 bytes): fn_80239130
-void fn_80239130() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239150 (56 bytes): fn_80239150
-void fn_80239150() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239188 (16 bytes): fn_0x80239188
-void fn_0x80239188() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239198 (116 bytes): fn_80239198
-void fn_80239198() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023920C (168 bytes): fn_8023920C
-void fn_8023920C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802392B4 (12 bytes): fn_802392B4
-void fn_802392B4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802392C0 (196 bytes): fn_802392C0
-void fn_802392C0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239384 (16 bytes): fn_0x80239384
-void fn_0x80239384() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239394 (12 bytes): fn_0x80239394
-void fn_0x80239394() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802393A0 (8 bytes): fn_0x802393A0
-void fn_0x802393A0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802393A8 (140 bytes): fn_802393A8
-void fn_802393A8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239434 (56 bytes): fn_80239434
-void fn_80239434() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023946C (12 bytes): fn_8023946C
-void fn_8023946C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239478 (12 bytes): fn_0x80239478
-void fn_0x80239478() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239484 (208 bytes): fn_0x80239484
-void fn_0x80239484() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239554 (16 bytes): fn_80239554
-void fn_80239554() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239564 (168 bytes): fn_80239564
-void fn_80239564() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023960C (4 bytes): UNREF__FRC8CPosType
-void UNREF__FRC8CPosType() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239610 (56 bytes): fn_80239610
-void fn_80239610() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239648 (16 bytes): fn_80239648
-void fn_80239648() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239658 (116 bytes): fn_80239658
-void fn_80239658() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802396CC (168 bytes): fn_802396CC
-void fn_802396CC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239774 (12 bytes): fn_80239774
-void fn_80239774() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239780 (144 bytes): fn_80239780
-void fn_80239780() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239810 (212 bytes): fn_80239810
-void fn_80239810() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802398E4 (68 bytes): fn_802398E4
-void fn_802398E4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239928 (404 bytes): fn_80239928
-void fn_80239928() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239ABC (812 bytes): fn_80239ABC
-void fn_80239ABC() {
-    // Subsystem routine
-}
-}
-
-// 0x80239DE8 (16 bytes): CPrecisePathFollower::IsEmpty
-void CPrecisePathFollower::IsEmpty() {
-    // Subsystem routine
-}
-
-extern "C" {
-// 0x80239DF8 (116 bytes): fn_80239DF8
-void fn_80239DF8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239E6C (144 bytes): fn_80239E6C
-void fn_80239E6C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239EFC (12 bytes): fn_80239EFC
-void fn_80239EFC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239F08 (184 bytes): fn_80239F08
-void fn_80239F08() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239FC0 (4 bytes): fn_80239FC0
-void fn_80239FC0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80239FC4 (272 bytes): fn_80239FC4
-void fn_80239FC4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A0D4 (8 bytes): fn_8023A0D4
-void fn_8023A0D4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A0DC (52 bytes): fn_8023A0DC
-void fn_8023A0DC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A110 (212 bytes): fn_8023A110
-void fn_8023A110() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A1E4 (404 bytes): fn_8023A1E4
-void fn_8023A1E4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A378 (812 bytes): fn_8023A378
-void fn_8023A378() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A6A4 (484 bytes): fn_8023A6A4
-void fn_8023A6A4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A888 (284 bytes): fn_8023A888
-void fn_8023A888() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023A9A4 (184 bytes): fn_8023A9A4
-void fn_8023A9A4() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AA5C (4 bytes): fn_8023AA5C
-void fn_8023AA5C() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AA60 (8 bytes): fn_8023AA60
-void fn_8023AA60() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AA68 (56 bytes): fn_8023AA68
-void fn_8023AA68() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AAA0 (148 bytes): fn_8023AAA0
-void fn_8023AAA0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AB34 (168 bytes): fn_8023AB34
-void fn_8023AB34() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023ABDC (56 bytes): fn_8023ABDC
-void fn_8023ABDC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AC14 (148 bytes): fn_8023AC14
-void fn_8023AC14() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023ACA8 (168 bytes): fn_8023ACA8
-void fn_8023ACA8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x8023AD50 (204 bytes): fn_8023AD50
-void fn_8023AD50() {
-    // Subsystem routine
-}
-}
-
 extern "C" {
-// 0x8023AE1C (16 bytes): fn_8023AE1C
-void fn_8023AE1C() {
-    // Subsystem routine
+void __builtin_delete(void*);
+extern const char lbl_80267218[], lbl_80267238[], lbl_8026644C[];
+extern const char lbl_802AA0F0[], lbl_802AA6B0[], lbl_802AA8E0[], lbl_802AA7B0[], lbl_802AA7F0[], lbl_802AA9C8[];
+extern const float lbl_80262B14, lbl_80262B18, lbl_80267B9C, lbl_80267BA0;
+extern void (*lbl_802A6754)(const char*, int, unsigned int, int, int);
+void __dt__6CActorFv(void*, int);
+int fn_801386E4(int, const char*, int);
+void x_memcpy_pointer(void*, const void*, int);
+void Fatal__FPCce(const char*, ...);
+unsigned int fn_8023DA3C(unsigned int);
+void clear__Q25x_std6stringFv(void*);
+void __dt__8CPosTypeFv(void*);
+void UNREF__FRCi(const int&);
+void UNREF__FRCPCc(const char* const&);
+void fn_802330B4(WordTree*, WordTree::node*, WordTree::node*);
+void fn_8023348C(ShapeTree*, ShapeTree::node*, ShapeTree::node*);
+void fn_0x80233968(EffectTree*, EffectTree::node*, EffectTree::node*);
+void fn_80235918(WordTree*, WordTree::node*, WordTree::node*);
+void fn_80235CF0(WordTree*, WordTree::node*, WordTree::node*);
+void fn_80238A84(WordTree*, WordTree::node*, WordTree::node*);
+void fn_8022696C(x_std::vector<Bytes392>*);
+void fn_0x80226DE0(x_std::vector<Pair>*, unsigned int, unsigned int);
+void fn_0x8022711C(x_std::vector<Pair>*, unsigned int, unsigned int);
+void fn_0x80227458(x_std::vector<Pair>*, unsigned int, unsigned int);
+void fn_0x8022473C(x_std::vector<int>*, unsigned int);
+extern const char lbl_802AA670[];
+extern const char lbl_802AA718[];
+extern const char lbl_802AA988[];
+extern const char lbl_802AAA48[];
+void x_sincos__FfRfRf(float, float&, float&);
+Quaternion fn_8022FEF8(const Quaternion&, const Quaternion&);
+extern const char lbl_80266400[];
+int FindBuffer__24CParticleSystemMemoryMapFi(int*, int*);
+
+void fn_8022FFB0(x_std::vector<int>* self, int flags);
+void fn_8023004C(x_std::vector<int>* self, unsigned int count);
+void fn_80230170(x_std::vector<int>* self, int flags);
+void fn_8023020C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
+void fn_80230554(x_std::vector<int>* self, unsigned int count, int value);
+x_std::vector<int>* fn_802305F8(x_std::vector<int>* self);
+void fn_80230620(x_std::vector<int>* self);
+void fn_80230630(x_std::vector<int>* self, const int& value);
+void fn_0x802306A0(x_std::vector<int>* self);
+int* fn_802306B0(int* first, int* last, const int& value);
+x_std::vector<int>* fn_802306E4(x_std::vector<int>* self);
+int* fn_8023070C(x_std::vector<int>* self, int* position);
+void fn_802307A0(x_std::vector<int>* self, int flags);
+void fn_8023083C(x_std::vector<int>* self, unsigned int count);
+void fn_80230960(x_std::vector<int>* self, const int& value);
+x_std::vector<int>* fn_802309D0(x_std::vector<int>* self);
+void fn_0x802309F8(x_std::vector<int>* self);
+int* fn_80230A08(x_std::vector<int>* self, int* position);
+int* fn_80230A9C(int* first, int* last, const int& value);
+int* fn_80230AD0(int* first, int* last, const int& value);
+void fn_80230B04(x_std::vector<int>* self, int flags);
+void fn_0x80230BA0(x_std::vector<int>* self, unsigned int count);
+void fn_80230CC4(x_std::vector<float>* self);
+x_std::vector<int>* fn_80230CFC(x_std::vector<int>* self);
+void fn_80230D24(x_std::vector<float>* self);
+void fn_0x80230D5C(x_std::vector<int>* self, const int& value);
+int* fn_80230DCC(x_std::vector<int>* self, int* position);
+void fn_80230E60(x_std::vector<Bytes52>* self);
+void fn_80230EA4(x_std::vector<Bytes52>* self, unsigned int count);
+Bytes52* fn_80231024(x_std::vector<Bytes52>* self, Bytes52* position);
+void fn_80231134(x_std::vector<Bytes52>* self, const Bytes52& value);
+x_std::vector<int>* fn_802311F8(x_std::vector<int>* self);
+void fn_80231220(x_std::vector<Bytes52>* self, int flags);
+void fn_8023128C(x_std::vector<int>* self, int flags);
+void fn_80231328(x_std::vector<int>* self, unsigned int count);
+void fn_8023144C(x_std::vector<int>* self, const int& value);
+void fn_802314BC(char* first, char* last, const char& value);
+x_std::vector<int>* fn_802314DC(x_std::vector<int>* self);
+void fn_80231504(x_std::vector<int>* self);
+void fn_80231514(char* self, int flags);
+inline void raise(float& value, float low);
+PartShape* fn_802315B8(PartShape* self, const PartShape& other);
+void fn_80231700(TaskCounter* self);
+void fn_8023174C(Counters* self);
+void fn_802317CC(WordTree* self, WordTree::node* at);
+void fn_8023200C(ShapeTree* self, ShapeTree::node* at);
+void fn_8023284C(EffectTree* self, EffectTree::node* at);
+void fn_0x80233864(x_std::list<Bytes120>* self, x_std::list<Bytes120>::iterator position,
+        x_std::list<Bytes120>::iterator first, x_std::list<Bytes120>::iterator last);
+void fn_80233D40(void* self, int flags);
+void fn_80233DF4(void* self, int flags);
+void fn_0x80233EA8(EffectTree::node* self, int flags);
+WordTree::iterator fn_80233F8C(WordTree* self);
+WordTree::iterator fn_0x80233FA4(WordTree* self);
+ShapeTree::iterator fn_80233FBC(ShapeTree* self);
+WordTree::iterator fn_80233FD4(WordTree* self, const x_std::StringHash& key, bool& exists);
+void* fn_80234084(void*, unsigned int size);
+WordTree::node* fn_802340C4(WordTree::node* self, const WordEntry& value);
+InsertResult* fn_802340F0(InsertResult* self, const WordTree::iterator& where, const bool& added);
+ShapeTree::iterator fn_80234110(ShapeTree* self, const x_std::StringHash& key, bool& exists);
+void* fn_802341C0(void*, unsigned int size);
+ShapeTree::node* fn_80234200(ShapeTree::node* self, const ShapeEntry& value);
+InsertResult* fn_80234278(InsertResult* self, const WordTree::iterator& where, const bool& added);
+void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__(void* data, void* source);
+void __dt__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(void* data, int flags);
+EffectTree::iterator find_nearest__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHashRb(EffectTree* self, const x_std::StringHash& key, bool& exists);
+void* x_allocate_char__Q25x_std19allocator_7CEffect_FUi(void*, unsigned int size);
+EffectTree::node* __ct__Q213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__FRCQ25x_std29pair_C11CStringHash_7CEffect_(EffectTree::node* self, const EffectEntry& value);
+InsertResult* make_pair_Q313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iterator_b___5x_stdFRCQ313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
+WordTree* fn_80234544(WordTree* self, const x_std::tree_allocator& source);
+ShapeTree* fn_802345DC(ShapeTree* self, const x_std::tree_allocator& source);
+EffectTree* fn_80234674(EffectTree* self, const x_std::tree_allocator& source);
+WordTree::iterator find__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHash(WordTree* self, const x_std::StringHash& key);
+ShapeTree::iterator fn_80234780(ShapeTree* self, const x_std::StringHash& key);
+EffectTree::iterator find__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHash(EffectTree* self, const x_std::StringHash& key);
+EffectTree::iterator end__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv(EffectTree* self);
+bool fn_80234880(const int* self, int mask);
+void fn_80234898(WordTree* self, WordTree::node* at);
+void fn_802350D8(WordTree* self, WordTree::node* at);
+WordTree::iterator fn_802360C8(WordTree* self, const x_std::StringHash& key);
+void fn_8023614C(int* self, int mask, int on);
+void fn_80236174(int* self, int mask, int on);
+void fn_8023619C(void* self, int flags);
+void fn_802361C4(void* self, int flags);
+WordTree::iterator CPartDef__GetPhyRandVelocity(WordTree* self);
+WordTree::iterator fn_80236290(WordTree* self);
+WordTree::iterator fn_802362A8(WordTree* self, const x_std::StringHash& key, bool& exists);
+void* fn_80236358(void*, unsigned int size);
+WordTree::node* fn_80236398(WordTree::node* self, const WordEntry& value);
+InsertResult* fn_802363C4(InsertResult* self, const WordTree::iterator& where, const bool& added);
+WordTree::iterator fn_802363E4(WordTree* self, const x_std::StringHash& key);
+WordTree::iterator fn_80236458(WordTree* self, const x_std::StringHash& key, bool& exists);
+void* fn_80236508(void*, unsigned int size);
+WordTree::node* fn_80236548(WordTree::node* self, const WordEntry& value);
+InsertResult* fn_80236574(InsertResult* self, const WordTree::iterator& where, const bool& added);
+WordTree::iterator fn_80236594(WordTree* self);
+WordTree* fn_802365C8(WordTree* self, const x_std::tree_allocator& source);
+WordTree* fn_80236660(WordTree* self, const x_std::tree_allocator& source);
+void __dt__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(void* data, int flags);
+unsigned int CPartDef__GetAlign(const x_std::list<int>* self);
+void fn_802367A8(x_std::list<int>* self);
+void fn_8023681C(x_std::list<Bytes64>* self, const Bytes64& value);
+ListHeader* __ct__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_(ListHeader* self);
+x_std::list<int>::iterator fn_80236944(x_std::list<int>* self);
+x_std::list<int>::iterator fn_80236954(x_std::list<int>* self);
+void fn_80236960(x_std::list<int>* self, const int& value);
+x_std::list<int>::iterator begin__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(x_std::list<int>* self);
+void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(MemoryMap* self);
+void fn_80236BDC(x_std::vector<Bytes120>* self);
+void fn_80236C20(x_std::vector<Pair>* self, int flags);
+void fn_80236CBC(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value);
+void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value);
+void fn_80237330(x_std::vector<Pair>* self, unsigned int count);
+void fn_8023745C(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value);
+void fn_802377EC(x_std::vector<Pair>* self, unsigned int count, const Pair& source);
+Pair* CRenderParticleTable__SearchForAlternateHashPosition(RenderTable* self, Pair* down);
+void fn_80237904(x_std::list<int>* self);
+x_std::list<int>::iterator fn_80237998(x_std::list<int>* self);
+x_std::list<int>::iterator fn_802379A8(x_std::list<int>* self);
+x_std::vector<int>* fn_802379B4(x_std::vector<int>* self);
+void fn_802379DC(x_std::vector<Bytes120>* self, int flags);
+ListHeader* fn_80237A48(ListHeader* self);
+void fn_80237A80(x_std::list<int>* self, int flags);
+x_std::vector<int>* fn_80237B28(x_std::vector<int>* self);
+void fn_80237B50(x_std::vector<Bytes392>* self, unsigned int index, unsigned int count, const Bytes392& value);
+void fn_802381BC(x_std::vector<Bytes392>* self, unsigned int count, const Bytes392& value);
+void fn_80238244(WordTree* self, WordTree::node* at);
+void fn_80238E5C(void* self, int flags);
+WordTree* fn_80238E84(WordTree* self, const x_std::tree_allocator& source);
+x_std::list<int>::iterator fn_80238F1C(x_std::list<int>* self);
+x_std::list<int>::iterator fn_80238F2C(x_std::list<int>* self);
+void fn_80238F38(x_std::list<int>* self, const int& value);
+WordTree::iterator fn_80238FC8(WordTree* self, const x_std::StringHash& key);
+WordTree::iterator fn_8023903C(WordTree* self);
+WordTree::iterator fn_80239054(WordTree* self, const x_std::StringHash& key, bool& exists);
+WordTree::node* fn_80239104(WordTree::node* self, const WordEntry& value);
+InsertResult* fn_80239130(InsertResult* self, const WordTree::iterator& where, const bool& added);
+ListHeader* fn_80239150(ListHeader* self);
+bool empty__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__CFv(const x_std::list<int>* self);
+void fn_80239198(x_std::list<int>* self);
+void fn_8023920C(x_std::list<int>* self, int flags);
+int* fn_802392B4(x_std::list<int>* self);
+void fn_802392C0(x_std::list<SwooshPoint>* self, int flags);
+x_std::list<int>::iterator begin__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
+x_std::list<int>::iterator end__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
+unsigned int size__Q25x_std46list_8CPosType_Q25x_std20allocator_CFv(const x_std::list<int>* self);
+x_std::list<int>::iterator fn_802393A8(x_std::list<int>* self, x_std::list<int>::iterator position);
+ListHeader* fn_80239434(ListHeader* self);
+x_std::list<int>::iterator fn_8023946C(x_std::list<int>* self);
+int* back__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self);
+void PushPoint__7CSwooshFRQ25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__R8CPosType(x_std::list<Bytes120>* self, const Bytes120& value);
+x_std::list<int>::iterator fn_80239554(x_std::list<int>* self);
+x_std::list<SwooshPoint>::iterator fn_80239564(x_std::list<SwooshPoint>* self,
+        x_std::list<SwooshPoint>::iterator position);
+void UNREF__FRC8CPosType();
+ListHeader* fn_80239610(ListHeader* self);
+bool fn_80239648(const x_std::list<int>* self);
+void fn_80239658(x_std::list<int>* self);
+void fn_802396CC(x_std::list<int>* self, int flags);
+int* fn_80239774(x_std::list<int>* self);
+void fn_80239780(x_std::list<int>* self, const int& value);
+bool fn_80239810(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+void fn_802398E4(x_std::vector<ResourceEntry>* self);
+TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive);
+void fn_80239ABC(TableParts* self, int flags);
+bool CPrecisePathFollower__IsEmpty(const x_std::list<int>* self);
+void fn_80239DF8(x_std::list<int>* self);
+void fn_80239E6C(x_std::list<int>* self, const int& value);
+int* fn_80239EFC(x_std::list<int>* self);
+void fn_80239F08(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void fn_80239FC0();
+void fn_80239FC4(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
+int fn_8023A0D4();
+void fn_8023A0DC(const void** self, int flags);
+bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void* receive);
+void fn_8023A378(TableParts* self, int flags);
+void fn_8023A9A4(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void fn_8023AA5C();
+int fn_8023AA60();
+ListHeader* fn_8023AA68(ListHeader* self);
+void fn_8023AAA0(x_std::list<int>* self);
+void fn_8023AB34(x_std::list<int>* self, int flags);
+ListHeader* fn_8023ABDC(ListHeader* self);
+void fn_8023AC14(x_std::list<int>* self);
+void fn_8023ACA8(x_std::list<int>* self, int flags);
+void fn_8023AD50(ResourceTable* self, unsigned int index, const char* source, int async);
+x_std::list<int>::iterator fn_8023AE1C(x_std::list<int>* self);
+x_std::list<int>::iterator fn_8023AE2C(x_std::list<int>* self);
+ListStep<int> fn_8023AE38(ListStep<int> first, ListStep<int> last, IntValue value);
+void fn_8023AE88(x_std::list<ResourceRequest>* self, const ResourceRequest& value);
+x_std::list<int>::iterator fn_8023AF28(x_std::list<int>* self, x_std::list<int>::iterator position);
+void fn_8023AFB4(x_std::vector<Pair>* self, int flags);
+void fn_8023B050(x_std::vector<Pair>* self, unsigned int count);
+void fn_8023B17C(BlockList* self, int flags);
+void fn_8023B1D4(BlockList* self, int flags);
+int fn_8023B238(BlockList* list, int size, const char* name, int line);
+void fn_8023B2BC(void*, void* block);
+int fn_8023B2E0();
+int fn_8023B2E8(void*, int size);
+void CMainHeapMemMgr__Report();
+void fn_8023B31C(BlockList* self, int flags);
+void fn_8023B374(void*, void* to, const void* from, int size);
+void fn_8023B3A0(void*, void* to, const void* from, int size);
+void fn_8023B3CC(BlockPool* self, int flags);
+void fn_8023B468(void*, void* block);
+int fn_8023B48C();
+int fn_8023B494(void*, int size);
+void fn_8023B49C();
+int fn_8023B4C8(char* self, int size, const char* name, int line);
+void fn_8023B54C(ResourceLoader* self);
+void fn_8023B580(x_std::list<int>* self, int flags);
+ListHeader* fn_8023B628(ListHeader* self);
+void fn_8023B660(x_std::list<int>* self);
+x_std::vector<int>* fn_8023B6F4(x_std::vector<int>* self);
+void fn_8023B71C(x_std::vector<Pair>* self);
+void fn_8023B72C(x_std::vector<Pair>* self, const Pair& value);
+LinkedList* fn_8023B7A4(LinkedList* self);
+void fn_8023B7BC(LinkedList* self, LinkedNode* node);
+void fn_8023B7F0(LinkedList* self, LinkedNode* node);
+void UNREF__FRC14CMemoryManager();
+void fn_8023B878();
+bool fn_8023B87C(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+TableParts* fn_8023B950(TableParts* self, void* loader, unsigned int count, void* receive);
+void fn_8023BAE4(TableParts* self, int flags);
+void fn_8023BE10(SlotOwner* self, int flags);
+int* fn_8023BEDC(int* self);
+int* fn_8023BEE8(int* self);
+void fn_8023BEF4(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void fn_8023BFAC();
+int fn_8023BFB0();
+void fn_8023BFB8(char** self, int flags);
+void fn_8023C004(char** self, int flags);
+void UNREF__FRCPc();
+Pair* fn_8023C054(x_std::vector<Pair>* self, Pair* position);
+Pair* fn_8023C094(x_std::vector<Pair>* self, Pair* position);
+Pair* erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FP41TResourceHandle_Q24Anim15CSkeletonStream_(x_std::vector<Pair>* self, Pair* position);
+bool fn_8023C114(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void* receive);
+void fn_8023C37C(TableParts* self, int flags);
+void fn_8023C6A8(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void fn_8023C760();
+void fn_8023C764(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
+int fn_8023C874();
+void fn_8023C87C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
+void resize__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUi(x_std::vector<int>* self, unsigned int count,
+        int value);
+void fn_8023CC68(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values);
+void assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(x_std::vector<int>* self, const int* first,
+        const int* last);
+void fn_8023D040(x_std::vector<float>* self);
+WordVector* __ct__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCQ25x_std34vector_Ui_Q25x_std13allocator_Ui__(WordVector* self, const WordVector& other);
+void swap__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRQ25x_std34vector_Ui_Q25x_std13allocator_Ui__(WordVector* self, WordVector& other);
+void fn_8023D118(x_std::vector<Bytes56>* self);
+void fn_8023D15C(x_std::vector<Bytes56>* self, unsigned int index, unsigned int count, const Bytes56& value);
+void fn_8023D7D4(x_std::vector<Bytes56>* self, unsigned int count, const Bytes56& value);
+x_std::vector<int>* fn_8023D85C(x_std::vector<int>* self);
+void fn_8023D884(x_std::vector<Bytes56>* self, int flags);
+void pushCurrentNode__3IffFv(Iff* self);
+unsigned int stringToU32__3IffFPCc(const char* text);
+void exitForm__3IffFv(Iff* self);
+unsigned int fn_8023DA3C(unsigned int value);
+void fn_8023DA40(x_std::vector<Pair>* self, int flags);
+void reserve__Q25x_std90vector_Q26CActor19CUpdateFunctionInfo_Q25x_std41allocator_Q26CActor19CUpdateFunctionInfo__FUi(x_std::vector<Pair>* self, unsigned int count);
+void insert__Q25x_std90vector_Q26CActor19CUpdateFunctionInfo_Q25x_std41allocator_Q26CActor19CUpdateFunctionInfo__FUiUiRCQ26CActor19CUpdateFunctionInfo(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value);
+void __dt__Q25x_std72vector_Q29CCounters8CCounter_Q25x_std32allocator_Q29CCounters8CCounter__Fv(x_std::vector<Pair>* self, int flags);
+void fn_8023E034(x_std::vector<int>* self, unsigned int count);
+void fn_8023E158(x_std::vector<ActorLink>* self, unsigned int count);
+ActorLink* erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FP17safe_ptr_6CActor_(x_std::vector<ActorLink>* self, ActorLink* position);
+void fn_8023E3D4(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count);
+void fn_8023E4CC(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value);
+void __ct__10quaternionFRC7radian3(Quaternion* self, const Radian3& angles);
+
+void fn_8022FFB0(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_8023004C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80230170(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_8023020C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+    self->insert(index, count, value);
+}
+
+void fn_80230554(x_std::vector<int>* self, unsigned int count, int value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->erase(0, length);
+    else if (count > length)
+        fn_8023020C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
+}
+
+x_std::vector<int>* fn_802305F8(x_std::vector<int>* self) { return self->init(); }
+
+void fn_80230620(x_std::vector<int>* self) { self->pop_back(); }
+
+void fn_80230630(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_8023004C(self, self->size() + 1);
+    self->append(value);
+}
+
+void fn_0x802306A0(x_std::vector<int>* self) { self->pop_back(); }
+
+int* fn_802306B0(int* first, int* last, const int& value) {
+    for (; first != last; ++first) {
+        if (*first == value)
+            break;
+    }
+    return first;
+}
+
+x_std::vector<int>* fn_802306E4(x_std::vector<int>* self) { return self->init(); }
+
+int* fn_8023070C(x_std::vector<int>* self, int* position) { return self->erase(position); }
+
+void fn_802307A0(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_8023083C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80230960(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_8023083C(self, self->size() + 1);
+    self->append(value);
+}
+
+x_std::vector<int>* fn_802309D0(x_std::vector<int>* self) { return self->init(); }
+
+void fn_0x802309F8(x_std::vector<int>* self) { self->pop_back(); }
+
+int* fn_80230A08(x_std::vector<int>* self, int* position) { return self->erase(position); }
+
+int* fn_80230A9C(int* first, int* last, const int& value) {
+    for (; first != last; ++first) {
+        if (*first == value)
+            break;
+    }
+    return first;
+}
+
+int* fn_80230AD0(int* first, int* last, const int& value) {
+    for (; first != last; ++first) {
+        if (*first == value)
+            break;
+    }
+    return first;
+}
+
+void fn_80230B04(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_0x80230BA0(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_80230CC4(x_std::vector<float>* self) { self->clear(); }
+
+x_std::vector<int>* fn_80230CFC(x_std::vector<int>* self) { return self->init(); }
+
+void fn_80230D24(x_std::vector<float>* self) { self->clear(); }
+
+void fn_0x80230D5C(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_0x80230BA0(self, self->size() + 1);
+    self->append(value);
+}
+
+int* fn_80230DCC(x_std::vector<int>* self, int* position) { return self->erase(position); }
+
+void fn_80230E60(x_std::vector<Bytes52>* self) { self->clear(); }
+
+void fn_80230EA4(x_std::vector<Bytes52>* self, unsigned int count) { self->reserve(count); }
+
+Bytes52* fn_80231024(x_std::vector<Bytes52>* self, Bytes52* position) { return self->erase(position); }
+
+void fn_80231134(x_std::vector<Bytes52>* self, const Bytes52& value) {
+    if (self->capacity <= self->last)
+        fn_80230EA4(self, self->size() + 1);
+    self->append(value);
+}
+
+x_std::vector<int>* fn_802311F8(x_std::vector<int>* self) { return self->init(); }
+
+void fn_80231220(x_std::vector<Bytes52>* self, int flags) {
+    fn_80230E60(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_8023128C(x_std::vector<int>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_80231328(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_8023144C(x_std::vector<int>* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_80231328(self, self->size() + 1);
+    self->append(value);
+}
+
+void fn_802314BC(char* first, char* last, const char& value) {
+    for (; first != last; ++first)
+        *first = value;
+}
+
+x_std::vector<int>* fn_802314DC(x_std::vector<int>* self) { return self->init(); }
+
+void fn_80231504(x_std::vector<int>* self) { self->pop_back(); }
+
+void fn_80231514(char* self, int flags) {
+    *reinterpret_cast<const char**>(self + 608) = lbl_802AA0F0;
+    __dt__6CActorFv(self, flags);
+}
+
+inline void raise(float& value, float low) {
+    if (value < low)
+        value = low;
+}
+inline void lower(float& value, float high) {
+    if (value > high)
+        value = high;
+}
+void fn_80231544(Vec3* self) {
+    float low = lbl_80262B14;
+    raise(self->x, low);
+    raise(self->y, low);
+    raise(self->z, low);
+    float high = lbl_80262B18;
+    lower(self->x, high);
+    lower(self->y, high);
+    lower(self->z, high);
+}
+
+PartShape* fn_802315B8(PartShape* self, const PartShape& other) { 
+    self->Assign(other);
+    return self;
+}
+
+void fn_80231700(TaskCounter* self) {
+    self->word0 = 0;
+    self->limit4 = 24;
+    self->limit8 = 24;
+    self->word12 = 0;
+    clear__Q25x_std6stringFv(self->name);
+    self->word20 = 0;
+}
+
+void fn_8023174C(Counters* self) {
+    self->word0 = 0;
+    self->word260 = 0;
+    self->word264 = 0;
+    self->word272 = 0;
+    self->word276 = 0;
+    self->word280 = 0;
+    self->word284 = 0;
+    self->tasks.Reset();
+    if (self->names)
+        delete[] self->names;
+    self->names = 0;
+}
+
+void fn_802317CC(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
+
+DEFINE_TREE_UNLINK(WordTree, fn_80231B84, fn_802317CC)
+
+DEFINE_TREE_ERASE(WordTree, fn_80231EA4, fn_80231B84)
+
+DEFINE_TREE_DESTROY(WordTree, fn_80231F60, fn_80231EA4)
+
+void fn_8023200C(ShapeTree* self, ShapeTree::node* at) { self->balanceErase(at); }
+
+DEFINE_TREE_UNLINK(ShapeTree, fn_802323C4, fn_8023200C)
+
+DEFINE_TREE_ERASE(ShapeTree, fn_802326E4, fn_802323C4)
+
+DEFINE_TREE_DESTROY(ShapeTree, fn_802327A0, fn_802326E4)
+
+void fn_8023284C(EffectTree* self, EffectTree::node* at) { self->balanceErase(at); }
+
+DEFINE_TREE_UNLINK(EffectTree, fn_80232C04, fn_8023284C)
+
+DEFINE_TREE_ERASE(EffectTree, fn_80232F24, fn_80232C04)
+
+DEFINE_TREE_DESTROY(EffectTree, fn_80233008, fn_80232F24)
+
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, fn_802330B4)
+
+DEFINE_TREE_INSERT(ShapeTree, const x_std::StringHash, fn_8023348C)
+
+void fn_0x80233864(x_std::list<Bytes120>* self, x_std::list<Bytes120>::iterator position,
+        x_std::list<Bytes120>::iterator first, x_std::list<Bytes120>::iterator last) {
+    for (; first != last; ++first)
+        self->insert(position, *first);
+}
+
+DEFINE_TREE_INSERT(EffectTree, const x_std::StringHash, fn_0x80233968)
+
+void fn_80233D40(void* self, int flags) {
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+DEFINE_TREE_CLEAR(WordTree, fn_80233D68, fn_80231EA4)
+
+void fn_80233DF4(void* self, int flags) {
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+DEFINE_TREE_CLEAR(ShapeTree, fn_80233E1C, fn_802326E4)
+
+void fn_0x80233EA8(EffectTree::node* self, int flags) {
+    self->~node();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+DEFINE_TREE_CLEAR(EffectTree, fn_80233F00, fn_80232F24)
+
+WordTree::iterator fn_80233F8C(WordTree* self) { return self->begin(); }
+
+WordTree::iterator fn_0x80233FA4(WordTree* self) { return self->end(); }
+
+ShapeTree::iterator fn_80233FBC(ShapeTree* self) { return self->end(); }
+
+WordTree::iterator fn_80233FD4(WordTree* self, const x_std::StringHash& key, bool& exists) {
+    return self->findNearest(key, exists);
+}
+
+void* fn_80234084(void*, unsigned int size) {
+    if (!x_std::x_std_allocator_function)
+        return x_std_allocate(size);
+    return x_std::x_std_allocator_function(size);
+}
+
+WordTree::node* fn_802340C4(WordTree::node* self, const WordEntry& value) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
+}
+
+InsertResult* fn_802340F0(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
-}
 
-extern "C" {
-// 0x8023AE2C (12 bytes): fn_8023AE2C
-void fn_8023AE2C() {
-    // Subsystem routine
+ShapeTree::iterator fn_80234110(ShapeTree* self, const x_std::StringHash& key, bool& exists) {
+    return self->findNearest(key, exists);
 }
-}
 
-extern "C" {
-// 0x8023AE38 (80 bytes): fn_8023AE38
-void fn_8023AE38() {
-    // Subsystem routine
+void* fn_802341C0(void*, unsigned int size) {
+    if (!x_std::x_std_allocator_function)
+        return x_std_allocate(size);
+    return x_std::x_std_allocator_function(size);
 }
-}
 
-extern "C" {
-// 0x8023AE88 (160 bytes): fn_8023AE88
-void fn_8023AE88() {
-    // Subsystem routine
+ShapeTree::node* fn_80234200(ShapeTree::node* self, const ShapeEntry& value) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) ShapeTree::node(value);
 }
-}
 
-extern "C" {
-// 0x8023AF28 (140 bytes): fn_8023AF28
-void fn_8023AF28() {
-    // Subsystem routine
+InsertResult* fn_80234278(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
-}
 
-extern "C" {
-// 0x8023AFB4 (156 bytes): fn_8023AFB4
-void fn_8023AFB4() {
-    // Subsystem routine
+void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__(void* data, void* source) {
+    ListHeader* self = static_cast<ListHeader*>(data);
+    x_std::list<Bytes120>* other = static_cast<x_std::list<Bytes120>*>(source);
+    self->init();
+    fn_0x80233864(reinterpret_cast<x_std::list<Bytes120>*>(self),
+            reinterpret_cast<x_std::list<Bytes120>*>(self)->end(), other->begin(), other->end());
+    return self;
 }
-}
 
-extern "C" {
-// 0x8023B050 (300 bytes): fn_8023B050
-void fn_8023B050() {
-    // Subsystem routine
+void __dt__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(void* data, int flags) {
+    x_std::list<int>* self = static_cast<x_std::list<int>*>(data);
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
-}
 
-extern "C" {
-// 0x8023B17C (88 bytes): fn_8023B17C
-void fn_8023B17C() {
-    // Subsystem routine
+EffectTree::iterator find_nearest__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHashRb(EffectTree* self, const x_std::StringHash& key, bool& exists) {
+    return self->findNearest(key, exists);
 }
-}
 
-extern "C" {
-// 0x8023B1D4 (100 bytes): fn_8023B1D4
-void fn_8023B1D4() {
-    // Subsystem routine
+void* x_allocate_char__Q25x_std19allocator_7CEffect_FUi(void*, unsigned int size) {
+    if (!x_std::x_std_allocator_function)
+        return x_std_allocate(size);
+    return x_std::x_std_allocator_function(size);
 }
-}
 
-extern "C" {
-// 0x8023B238 (132 bytes): fn_8023B238
-void fn_8023B238() {
-    // Subsystem routine
+EffectTree::node* __ct__Q213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__FRCQ25x_std29pair_C11CStringHash_7CEffect_(EffectTree::node* self, const EffectEntry& value) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) EffectTree::node(value);
 }
-}
 
-extern "C" {
-// 0x8023B2BC (36 bytes): fn_8023B2BC
-void fn_8023B2BC() {
-    // Subsystem routine
+InsertResult* make_pair_Q313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iterator_b___5x_stdFRCQ313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
-}
 
-extern "C" {
-// 0x8023B2E0 (8 bytes): fn_8023B2E0
-void fn_8023B2E0() {
-    // Subsystem routine
+WordTree* fn_80234544(WordTree* self, const x_std::tree_allocator& source) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
-}
 
-extern "C" {
-// 0x8023B2E8 (8 bytes): fn_8023B2E8
-void fn_8023B2E8() {
-    // Subsystem routine
+ShapeTree* fn_802345DC(ShapeTree* self, const x_std::tree_allocator& source) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) ShapeTree(source);
 }
-}
 
-// 0x8023B2F0 (44 bytes): CMainHeapMemMgr::Report
-void CMainHeapMemMgr::Report() {
-    // Subsystem routine
+EffectTree* fn_80234674(EffectTree* self, const x_std::tree_allocator& source) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) EffectTree(source);
 }
 
-extern "C" {
-// 0x8023B31C (88 bytes): fn_8023B31C
-void fn_8023B31C() {
-    // Subsystem routine
+WordTree::iterator find__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHash(WordTree* self, const x_std::StringHash& key) {
+    return self->find(key);
 }
-}
 
-extern "C" {
-// 0x8023B374 (44 bytes): fn_8023B374
-void fn_8023B374() {
-    // Subsystem routine
-}
-}
+ShapeTree::iterator fn_80234780(ShapeTree* self, const x_std::StringHash& key) { return self->find(key); }
 
-extern "C" {
-// 0x8023B3A0 (44 bytes): fn_8023B3A0
-void fn_8023B3A0() {
-    // Subsystem routine
-}
+EffectTree::iterator find__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHash(EffectTree* self, const x_std::StringHash& key) {
+    return self->find(key);
 }
 
-extern "C" {
-// 0x8023B3CC (156 bytes): fn_8023B3CC
-void fn_8023B3CC() {
-    // Subsystem routine
-}
+EffectTree::iterator end__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv(EffectTree* self) {
+    return self->end();
 }
 
-extern "C" {
-// 0x8023B468 (36 bytes): fn_8023B468
-void fn_8023B468() {
-    // Subsystem routine
-}
-}
+bool fn_80234880(const int* self, int mask) { return (self[2] & mask) != 0; }
 
-extern "C" {
-// 0x8023B48C (8 bytes): fn_8023B48C
-void fn_8023B48C() {
-    // Subsystem routine
-}
-}
+void fn_80234898(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
 
-extern "C" {
-// 0x8023B494 (8 bytes): fn_8023B494
-void fn_8023B494() {
-    // Subsystem routine
-}
-}
+DEFINE_TREE_UNLINK(WordTree, fn_80234C50, fn_80234898)
 
-extern "C" {
-// 0x8023B49C (44 bytes): fn_8023B49C
-void fn_8023B49C() {
-    // Subsystem routine
-}
-}
+DEFINE_TREE_ERASE(WordTree, fn_80234F70, fn_80234C50)
 
-extern "C" {
-// 0x8023B4C8 (132 bytes): fn_8023B4C8
-void fn_8023B4C8() {
-    // Subsystem routine
-}
-}
+DEFINE_TREE_DESTROY(WordTree, fn_8023502C, fn_80234F70)
 
-extern "C" {
-// 0x8023B54C (52 bytes): fn_8023B54C
-void fn_8023B54C() {
-    // Subsystem routine
-}
-}
+void fn_802350D8(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
 
-extern "C" {
-// 0x8023B580 (168 bytes): fn_8023B580
-void fn_8023B580() {
-    // Subsystem routine
-}
-}
+DEFINE_TREE_UNLINK(WordTree, fn_80235490, fn_802350D8)
 
-extern "C" {
-// 0x8023B628 (56 bytes): fn_8023B628
-void fn_8023B628() {
-    // Subsystem routine
+DEFINE_TREE_ERASE(WordTree, fn_802357B0, fn_80235490)
+
+DEFINE_TREE_DESTROY(WordTree, fn_8023586C, fn_802357B0)
+
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, fn_80235918)
+
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, fn_80235CF0)
+
+WordTree::iterator fn_802360C8(WordTree* self, const x_std::StringHash& key) {
+    WordTree::outer_iterator found(self->lookUp(key));
+    return found;
 }
+
+void fn_8023614C(int* self, int mask, int on) {
+    if (on)
+        self[0] |= mask;
+    else
+        self[0] &= ~mask;
 }
 
-extern "C" {
-// 0x8023B660 (148 bytes): fn_8023B660
-void fn_8023B660() {
-    // Subsystem routine
+void fn_80236174(int* self, int mask, int on) {
+    if (on)
+        self[2] |= mask;
+    else
+        self[2] &= ~mask;
 }
+
+void fn_8023619C(void* self, int flags) {
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023B6F4 (40 bytes): fn_8023B6F4
-void fn_8023B6F4() {
-    // Subsystem routine
+void fn_802361C4(void* self, int flags) {
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+DEFINE_TREE_CLEAR(WordTree, fn_802361EC, fn_802357B0)
+
+WordTree::iterator CPartDef__GetPhyRandVelocity(WordTree* self) { return self->begin(); }
+
+WordTree::iterator fn_80236290(WordTree* self) { return self->end(); }
+
+WordTree::iterator fn_802362A8(WordTree* self, const x_std::StringHash& key, bool& exists) {
+    return self->findNearest(key, exists);
 }
 
-extern "C" {
-// 0x8023B71C (16 bytes): fn_8023B71C
-void fn_8023B71C() {
-    // Subsystem routine
+void* fn_80236358(void*, unsigned int size) {
+    if (!x_std::x_std_allocator_function)
+        return x_std_allocate(size);
+    return x_std::x_std_allocator_function(size);
 }
+
+WordTree::node* fn_80236398(WordTree::node* self, const WordEntry& value) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-extern "C" {
-// 0x8023B72C (120 bytes): fn_8023B72C
-void fn_8023B72C() {
-    // Subsystem routine
+InsertResult* fn_802363C4(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
+
+WordTree::iterator fn_802363E4(WordTree* self, const x_std::StringHash& key) { return self->find(key); }
+
+WordTree::iterator fn_80236458(WordTree* self, const x_std::StringHash& key, bool& exists) {
+    return self->findNearest(key, exists);
 }
 
-extern "C" {
-// 0x8023B7A4 (24 bytes): fn_8023B7A4
-void fn_8023B7A4() {
-    // Subsystem routine
+void* fn_80236508(void*, unsigned int size) {
+    if (!x_std::x_std_allocator_function)
+        return x_std_allocate(size);
+    return x_std::x_std_allocator_function(size);
 }
+
+WordTree::node* fn_80236548(WordTree::node* self, const WordEntry& value) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-extern "C" {
-// 0x8023B7BC (52 bytes): fn_8023B7BC
-void fn_8023B7BC() {
-    // Subsystem routine
+InsertResult* fn_80236574(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
+
+WordTree::iterator fn_80236594(WordTree* self) {
+    WordTree::outer_iterator found = WordTree::iterator(self->past);
+    return found;
 }
 
-extern "C" {
-// 0x8023B7F0 (132 bytes): fn_8023B7F0
-void fn_8023B7F0() {
-    // Subsystem routine
+WordTree* fn_802365C8(WordTree* self, const x_std::tree_allocator& source) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
+
+WordTree* fn_80236660(WordTree* self, const x_std::tree_allocator& source) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
 
-extern "C" {
-// 0x8023B874 (4 bytes): UNREF__FRC14CMemoryManager
-void UNREF__FRC14CMemoryManager() {
-    // Subsystem routine
+void __dt__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(void* data, int flags) {
+    x_std::list<int>* self = static_cast<x_std::list<int>*>(data);
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
+
+unsigned int CPartDef__GetAlign(const x_std::list<int>* self) { return self->count; }
+
+void fn_802367A8(x_std::list<int>* self) { self->pop_back(); }
+
+void fn_8023681C(x_std::list<Bytes64>* self, const Bytes64& value) { self->push_front(value); }
+
+ListHeader* __ct__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_(ListHeader* self) {
+    return self->init();
 }
 
-extern "C" {
-// 0x8023B878 (4 bytes): fn_8023B878
-void fn_8023B878() {
-    // Subsystem routine
+x_std::list<int>::iterator fn_80236944(x_std::list<int>* self) { return self->begin(); }
+
+x_std::list<int>::iterator fn_80236954(x_std::list<int>* self) { return self->end(); }
+
+void fn_80236960(x_std::list<int>* self, const int& value) { self->push_back(value); }
+
+x_std::list<int>::iterator begin__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(x_std::list<int>* self) {
+    return self->begin();
 }
+
+void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(MemoryMap* self) {
+    if (!self->IsActive())
+        return 0;
+    SlotBits& high = self->high;
+    int slot = FindBuffer__24CParticleSystemMemoryMapFi(high.first, high.last);
+    if (slot < 0)
+        return 0;
+    if (slot > high.highest) {
+        void* end;
+        self->LowEnd(end);
+        void* limit = self->TopAt(slot + 1);
+        if (end > limit) {
+            self->low.Shrink();
+            self->LowEnd(end);
+            if (end > limit)
+                return 0;
+        }
+    }
+    self->high.Set(slot, 1);
+    return self->TopAt(slot + 1);
 }
 
-extern "C" {
-// 0x8023B87C (212 bytes): fn_8023B87C
-void fn_8023B87C() {
-    // Subsystem routine
+void fn_80236BDC(x_std::vector<Bytes120>* self) { self->clear(); }
+
+void fn_80236C20(x_std::vector<Pair>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void fn_80236CBC(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8023B950 (404 bytes): fn_8023B950
-void fn_8023B950() {
-    // Subsystem routine
+void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_80236BDC(self);
+    else if (count > length)
+        fn_80236CBC(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
+
+void fn_80237330(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
+
+void fn_8023745C(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8023BAE4 (812 bytes): fn_8023BAE4
-void fn_8023BAE4() {
-    // Subsystem routine
+void fn_802377EC(x_std::vector<Pair>* self, unsigned int count, const Pair& source) {
+    Pair value = source;
+    unsigned int length = self->size();
+    if (count == 0)
+        self->erase(0, length);
+    else if (count > length)
+        fn_8023745C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
+
+Pair* CRenderParticleTable__SearchForAlternateHashPosition(RenderTable* self, Pair* down) {
+    Pair* last = self->first + self->count - 1;
+    Pair* up = down;
+    for (;;) {
+        if (down != self->first)
+            --down;
+        if (up != last) {
+            ++up;
+        } else if (down == self->first) {
+            down = 0;
+            break;
+        }
+        if (down->first == 0)
+            break;
+        if (up->first == 0) {
+            down = up;
+            break;
+        }
+    }
+    return down;
 }
 
-extern "C" {
-// 0x8023BE10 (204 bytes): fn_8023BE10
-void fn_8023BE10() {
-    // Subsystem routine
+void fn_80237904(x_std::list<int>* self) { self->clear(); }
+
+x_std::list<int>::iterator fn_80237998(x_std::list<int>* self) { return self->begin(); }
+
+x_std::list<int>::iterator fn_802379A8(x_std::list<int>* self) { return self->end(); }
+
+x_std::vector<int>* fn_802379B4(x_std::vector<int>* self) { return self->init(); }
+
+void fn_802379DC(x_std::vector<Bytes120>* self, int flags) {
+    fn_80236BDC(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+ListHeader* fn_80237A48(ListHeader* self) { return self->init(); }
+
+void fn_80237A80(x_std::list<int>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
 
-extern "C" {
-// 0x8023BEDC (12 bytes): fn_8023BEDC
-void fn_8023BEDC() {
-    // Subsystem routine
+x_std::vector<int>* fn_80237B28(x_std::vector<int>* self) { return self->init(); }
+
+void fn_80237B50(x_std::vector<Bytes392>* self, unsigned int index, unsigned int count, const Bytes392& value) {
+    self->insert(index, count, value);
 }
+
+void fn_802381BC(x_std::vector<Bytes392>* self, unsigned int count, const Bytes392& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8022696C(self);
+    else if (count > length)
+        fn_80237B50(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 
-extern "C" {
-// 0x8023BEE8 (12 bytes): fn_8023BEE8
-void fn_8023BEE8() {
-    // Subsystem routine
+void fn_80238244(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
+
+DEFINE_TREE_UNLINK(WordTree, fn_802385FC, fn_80238244)
+
+DEFINE_TREE_ERASE(WordTree, fn_8023891C, fn_802385FC)
+
+DEFINE_TREE_DESTROY(WordTree, fn_802389D8, fn_8023891C)
+
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash&, fn_80238A84)
+
+void fn_80238E5C(void* self, int flags) {
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+WordTree* fn_80238E84(WordTree* self, const x_std::tree_allocator& source) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
 
-extern "C" {
-// 0x8023BEF4 (184 bytes): fn_8023BEF4
-void fn_8023BEF4() {
-    // Subsystem routine
+x_std::list<int>::iterator fn_80238F1C(x_std::list<int>* self) { return self->begin(); }
+
+x_std::list<int>::iterator fn_80238F2C(x_std::list<int>* self) { return self->end(); }
+
+void fn_80238F38(x_std::list<int>* self, const int& value) { self->push_front(value); }
+
+WordTree::iterator fn_80238FC8(WordTree* self, const x_std::StringHash& key) { return self->find(key); }
+
+WordTree::iterator fn_8023903C(WordTree* self) { return self->end(); }
+
+WordTree::iterator fn_80239054(WordTree* self, const x_std::StringHash& key, bool& exists) {
+    return self->findNearest(key, exists);
 }
+
+WordTree::node* fn_80239104(WordTree::node* self, const WordEntry& value) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-extern "C" {
-// 0x8023BFAC (4 bytes): fn_8023BFAC
-void fn_8023BFAC() {
-    // Subsystem routine
+InsertResult* fn_80239130(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+    return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
+
+ListHeader* fn_80239150(ListHeader* self) { return self->init(); }
+
+bool empty__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__CFv(const x_std::list<int>* self) {
+    return self->count == 0;
 }
 
-extern "C" {
-// 0x8023BFB0 (8 bytes): fn_8023BFB0
-void fn_8023BFB0() {
-    // Subsystem routine
+void fn_80239198(x_std::list<int>* self) { self->pop_front(); }
+
+void fn_8023920C(x_std::list<int>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
+
+int* fn_802392B4(x_std::list<int>* self) {
+    return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.next))->value;
 }
 
-extern "C" {
-// 0x8023BFB8 (76 bytes): fn_8023BFB8
-void fn_8023BFB8() {
-    // Subsystem routine
+void fn_802392C0(x_std::list<SwooshPoint>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
+
+x_std::list<int>::iterator begin__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self) {
+    return self->begin();
 }
 
-extern "C" {
-// 0x8023C004 (76 bytes): fn_8023C004
-void fn_8023C004() {
-    // Subsystem routine
+x_std::list<int>::iterator end__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self) {
+    return self->end();
 }
+
+unsigned int size__Q25x_std46list_8CPosType_Q25x_std20allocator_CFv(const x_std::list<int>* self) {
+    return self->count;
 }
 
-extern "C" {
-// 0x8023C050 (4 bytes): UNREF__FRCPc
-void UNREF__FRCPc() {
-    // Subsystem routine
+x_std::list<int>::iterator fn_802393A8(x_std::list<int>* self, x_std::list<int>::iterator position) {
+    return self->eraseLink(position.position);
 }
+
+ListHeader* fn_80239434(ListHeader* self) { return self->init(); }
+
+x_std::list<int>::iterator fn_8023946C(x_std::list<int>* self) { return self->end(); }
+
+int* back__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self) {
+    return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.previous))->value;
 }
 
-extern "C" {
-// 0x8023C054 (64 bytes): fn_8023C054
-void fn_8023C054() {
-    // Subsystem routine
+void PushPoint__7CSwooshFRQ25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__R8CPosType(x_std::list<Bytes120>* self, const Bytes120& value) {
+    self->push_back(value);
 }
+
+x_std::list<int>::iterator fn_80239554(x_std::list<int>* self) { return self->begin(); }
+
+x_std::list<SwooshPoint>::iterator fn_80239564(x_std::list<SwooshPoint>* self,
+        x_std::list<SwooshPoint>::iterator position) {
+    return self->eraseLink(position.position);
 }
 
-extern "C" {
-// 0x8023C094 (64 bytes): fn_8023C094
-void fn_8023C094() {
-    // Subsystem routine
+void UNREF__FRC8CPosType() {}
+
+ListHeader* fn_80239610(ListHeader* self) { return self->init(); }
+
+bool fn_80239648(const x_std::list<int>* self) { return self->count == 0; }
+
+void fn_80239658(x_std::list<int>* self) { self->pop_front(); }
+
+void fn_802396CC(x_std::list<int>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
+
+int* fn_80239774(x_std::list<int>* self) {
+    return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.next))->value;
 }
 
-extern "C" {
-// 0x8023C0D4 (64 bytes): fn_0x8023C0D4
-void fn_0x8023C0D4() {
-    // Subsystem routine
+void fn_80239780(x_std::list<int>* self, const int& value) { self->push_back(value); }
+
+bool fn_80239810(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+    RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
+    if (it.position == self->requests.end().position)
+        return false;
+    *callback = (*it).callback;
+    *data = (*it).data;
+    self->requests.erase(it.position);
+    return true;
 }
+
+void fn_802398E4(x_std::vector<ResourceEntry>* self) { self->clear(); }
+
+TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive) {
+    self->table = lbl_802AA670;
+    new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
+    fn_80228648(&self->entries, count);
+    emptyFront(&self->requests);
+    self->word48 = 0;
+    emptyFront(&self->paks);
+    self->pakBytes = 0;
+    return self;
 }
 
-extern "C" {
-// 0x8023C114 (212 bytes): fn_8023C114
-void fn_8023C114() {
-    // Subsystem routine
+void fn_80239ABC(TableParts* self, int flags) {
+    self->table = lbl_802AA670;
+    for (unsigned int i = 0; i < self->entries.size(); ++i) {
+        ResourceEntry& entry = self->entries.first[i];
+        if (!entry.Is(kResourceFailed)) {
+            while (entry.references != 0)
+                self->whole()->Release(i);
+        }
+    }
+    emptyFront(&self->requests);
+    x_std::list<ResourcePak*>* paks = &self->paks;
+    while (paks->count != 0) {
+        delete paks->back();
+        self->paks.pop_back();
+    }
+    self->requests.clear();
+    self->paks.clear();
+    fn_802398E4(&self->entries);
+    x_std::deallocate(self->entries.first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+bool CPrecisePathFollower__IsEmpty(const x_std::list<int>* self) { return self->count == 0; }
+
+void fn_80239DF8(x_std::list<int>* self) { self->pop_back(); }
+
+void fn_80239E6C(x_std::list<int>* self, const int& value) { self->push_back(value); }
+
+int* fn_80239EFC(x_std::list<int>* self) {
+    return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.previous))->value;
 }
 
-extern "C" {
-// 0x8023C1E8 (404 bytes): fn_8023C1E8
-void fn_8023C1E8() {
-    // Subsystem routine
+void fn_80239F08(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+    ResourceEntry& entry = self->Entry(index);
+    entry.state = state;
+    entry.word8 = word8;
+    if (self->words44[1])
+        reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
+    void (*callback)(void*) = 0;
+    void* data = 0;
+    while (fn_80239810(self, index, &callback, &data))
+        callback(data);
 }
+
+void fn_80239FC0() {}
+
+void fn_80239FC4(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak) {
+    ResourceEntry local;
+    ResourceEntry& entry = local;
+    entry.references = 0;
+    entry.state = state;
+    entry.word8 = 0;
+    entry.hash = hash;
+    entry.pak = 0;
+    ++entry.references;
+    int index = fn_800ACE48(self);
+    entry.pak = pak;
+    if (index == -1) {
+        if (self->entries.capacity <= self->entries.last)
+            fn_80228648(&self->entries, self->entries.size() + 1);
+        self->entries.append(entry);
+    } else {
+        self->At(index) = entry;
+    }
 }
 
-extern "C" {
-// 0x8023C37C (812 bytes): fn_8023C37C
-void fn_8023C37C() {
-    // Subsystem routine
+int fn_8023A0D4() { return 0; }
+
+void fn_8023A0DC(const void** self, int flags) {
+    self[5] = lbl_802AA6B0;
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+    RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
+    if (it.position == self->requests.end().position)
+        return false;
+    *callback = (*it).callback;
+    *data = (*it).data;
+    self->requests.erase(it.position);
+    return true;
 }
 
-extern "C" {
-// 0x8023C6A8 (184 bytes): fn_8023C6A8
-void fn_8023C6A8() {
-    // Subsystem routine
+TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void* receive) {
+    self->table = lbl_802AA718;
+    new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
+    fn_80228648(&self->entries, count);
+    emptyFront(&self->requests);
+    self->word48 = 0;
+    emptyFront(&self->paks);
+    self->pakBytes = 0;
+    return self;
 }
+
+void fn_8023A378(TableParts* self, int flags) {
+    self->table = lbl_802AA718;
+    for (unsigned int i = 0; i < self->entries.size(); ++i) {
+        ResourceEntry& entry = self->entries.first[i];
+        if (!entry.Is(kResourceFailed)) {
+            while (entry.references != 0)
+                self->whole()->Release(i);
+        }
+    }
+    emptyFront(&self->requests);
+    x_std::list<ResourcePak*>* paks = &self->paks;
+    while (paks->count != 0) {
+        delete paks->back();
+        self->paks.pop_back();
+    }
+    self->requests.clear();
+    self->paks.clear();
+    fn_802398E4(&self->entries);
+    x_std::deallocate(self->entries.first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023C760 (4 bytes): fn_8023C760
-void fn_8023C760() {
-    // Subsystem routine
+DEFINE_RESOURCE_NAMED(EntryHandle, fn_8023A6A4)
+
+DEFINE_RESOURCE_READ(fn_8023A888, lbl_80266400)
+
+void fn_8023A9A4(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+    ResourceEntry& entry = self->Entry(index);
+    entry.state = state;
+    entry.word8 = word8;
+    if (self->words44[1])
+        reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
+    void (*callback)(void*) = 0;
+    void* data = 0;
+    while (fn_8023A110(self, index, &callback, &data))
+        callback(data);
 }
+
+void fn_8023AA5C() {}
+
+int fn_8023AA60() { return 0; }
+
+ListHeader* fn_8023AA68(ListHeader* self) { return self->init(); }
+
+void fn_8023AAA0(x_std::list<int>* self) { self->clear(); }
+
+void fn_8023AB34(x_std::list<int>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
 
-extern "C" {
-// 0x8023C764 (272 bytes): fn_8023C764
-void fn_8023C764() {
-    // Subsystem routine
+ListHeader* fn_8023ABDC(ListHeader* self) { return self->init(); }
+
+void fn_8023AC14(x_std::list<int>* self) { self->clear(); }
+
+void fn_8023ACA8(x_std::list<int>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
+
+void fn_8023AD50(ResourceTable* self, unsigned int index, const char* source, int async) {
+    ResourceEntry& entry = self->Entry(index);
+    if (entry.Is(kResourceUnloaded) || !entry.IsPending())
+        return;
+    entry.state = kResourceUnloaded;
+    if (!async)
+        self->Load(index, source);
+    else
+        lbl_802A6754(source, self->words44[0], index, 0, -1);
 }
 
-extern "C" {
-// 0x8023C874 (8 bytes): fn_8023C874
-void fn_8023C874() {
-    // Subsystem routine
+x_std::list<int>::iterator fn_8023AE1C(x_std::list<int>* self) { return self->begin(); }
+
+x_std::list<int>::iterator fn_8023AE2C(x_std::list<int>* self) { return self->end(); }
+
+ListStep<int> fn_8023AE38(ListStep<int> first, ListStep<int> last, IntValue value) {
+    x_std::list<int>::link* end = last.position;
+    const int wanted = value.value;
+    for (; stepDiffers(first, end); ++first) {
+        if (*first == wanted)
+            break;
+    }
+    return first;
 }
+
+void fn_8023AE88(x_std::list<ResourceRequest>* self, const ResourceRequest& value) {
+    typedef x_std::list<ResourceRequest> List;
+    List::node* entry = self->newNode();
+    ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) ResourceRequest(value);
+    List::link* position = &self->root;
+    List::link* previous = position->previous;
+    previous->next = &entry->links;
+    entry->links.previous = previous;
+    position->previous = &entry->links;
+    entry->links.next = position;
+    ++self->count;
 }
 
-extern "C" {
-// 0x8023C87C (840 bytes): fn_8023C87C
-void fn_8023C87C() {
-    // Subsystem routine
+x_std::list<int>::iterator fn_8023AF28(x_std::list<int>* self, x_std::list<int>::iterator position) {
+    return self->eraseLink(position.position);
 }
+
+void fn_8023AFB4(x_std::vector<Pair>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023CBC4 (164 bytes): fn_0x8023CBC4
-void fn_0x8023CBC4() {
-    // Subsystem routine
+void fn_8023B050(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
+
+void fn_8023B17C(BlockList* self, int flags) {
+    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void fn_8023B1D4(BlockList* self, int flags) {
+    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+    self->retry = 0;
+    self->argument = 0;
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023CC68 (876 bytes): fn_8023CC68
-void fn_8023CC68() {
-    // Subsystem routine
+int fn_8023B238(BlockList* list, int size, const char* name, int line) {
+    UNREF__FRCi(line);
+    UNREF__FRCPCc(name);
+    for (;;) {
+        int block = fn_801386E4(size, name, line);
+        if (block)
+            return block;
+        if (!list->retry)
+            return 0;
+        list->retry(list, list->argument, size);
+    }
 }
+
+void fn_8023B2BC(void*, void* block) { __dt__8CPosTypeFv(block); }
+
+int fn_8023B2E0() { return 0; }
+
+int fn_8023B2E8(void*, int size) { return size; }
+
+void CMainHeapMemMgr__Report() { x_printf__FPCce(lbl_8026644C); }
+
+void fn_8023B31C(BlockList* self, int flags) {
+    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023CFD4 (108 bytes): fn_0x8023CFD4
-void fn_0x8023CFD4() {
-    // Subsystem routine
+void fn_8023B374(void*, void* to, const void* from, int size) { x_memcpy_pointer(to, from, size); }
+
+void fn_8023B3A0(void*, void* to, const void* from, int size) { x_memcpy_pointer(to, from, size); }
+
+void fn_8023B3CC(BlockPool* self, int flags) {
+    self->large.table = reinterpret_cast<int>(lbl_802AA7B0);
+    self->table = reinterpret_cast<int>(lbl_802AA7F0);
+    BlockList* large = &self->large;
+    large->table = reinterpret_cast<int>(lbl_802AA8E0);
+    large->retry = 0;
+    large->argument = 0;
+    fn_8023B660(large);
+    fn_8023B580(large, 2);
+    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void fn_8023B468(void*, void* block) { __dt__8CPosTypeFv(block); }
+
+int fn_8023B48C() { return 0; }
+
+int fn_8023B494(void*, int size) { return size; }
+
+void fn_8023B49C() { x_printf__FPCce(lbl_8026644C); }
+
+int fn_8023B4C8(char* self, int size, const char* name, int line) {
+    BlockList* list = reinterpret_cast<BlockList*>(self + 24);
+    UNREF__FRCi(line);
+    UNREF__FRCPCc(name);
+    for (;;) {
+        int block = fn_801386E4(size, name, line);
+        if (block)
+            return block;
+        if (!list->retry)
+            return 0;
+        list->retry(list, list->argument, size);
+    }
 }
 
-extern "C" {
-// 0x8023D040 (56 bytes): fn_8023D040
-void fn_8023D040() {
-    // Subsystem routine
+void fn_8023B54C(ResourceLoader* self) { self->Slot2(); }
+
+void fn_8023B580(x_std::list<int>* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
+
+ListHeader* fn_8023B628(ListHeader* self) { return self->init(); }
+
+void fn_8023B660(x_std::list<int>* self) {
+    while (self->count != 0)
+        self->pop_back();
 }
 
-extern "C" {
-// 0x8023D078 (108 bytes): fn_0x8023D078
-void fn_0x8023D078() {
-    // Subsystem routine
+x_std::vector<int>* fn_8023B6F4(x_std::vector<int>* self) { return self->init(); }
+
+void fn_8023B71C(x_std::vector<Pair>* self) { self->pop_back(); }
+
+void fn_8023B72C(x_std::vector<Pair>* self, const Pair& value) {
+    if (self->capacity <= self->last)
+        fn_8023B050(self, self->size() + 1);
+    self->append(value);
 }
+
+LinkedList* fn_8023B7A4(LinkedList* self) {
+    self->count = 0;
+    self->head = 0;
+    self->tail = 0;
+    return self;
 }
 
-extern "C" {
-// 0x8023D0E4 (52 bytes): fn_0x8023D0E4
-void fn_0x8023D0E4() {
-    // Subsystem routine
+void fn_8023B7BC(LinkedList* self, LinkedNode* node) {
+    node->next = self->head;
+    if (self->head)
+        self->head->previous = node;
+    else
+        self->tail = node;
+    self->head = node;
+    ++self->count;
 }
+
+void fn_8023B7F0(LinkedList* self, LinkedNode* node) {
+    if (node == self->head) {
+        self->head = node->next;
+        if (self->head)
+            self->head->previous = 0;
+        else
+            self->tail = 0;
+    } else if (node == self->tail) {
+        self->tail = node->previous;
+        self->tail->next = 0;
+    } else {
+        node->previous->next = node->next;
+        node->next->previous = node->previous;
+    }
+    node->next = 0;
+    node->previous = 0;
+    --self->count;
 }
 
-extern "C" {
-// 0x8023D118 (68 bytes): fn_8023D118
-void fn_8023D118() {
-    // Subsystem routine
+void UNREF__FRC14CMemoryManager() {}
+
+void fn_8023B878() {}
+
+bool fn_8023B87C(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+    RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
+    if (it.position == self->requests.end().position)
+        return false;
+    *callback = (*it).callback;
+    *data = (*it).data;
+    self->requests.erase(it.position);
+    return true;
 }
+
+TableParts* fn_8023B950(TableParts* self, void* loader, unsigned int count, void* receive) {
+    self->table = lbl_802AA988;
+    new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
+    fn_80228648(&self->entries, count);
+    emptyFront(&self->requests);
+    self->word48 = 0;
+    emptyFront(&self->paks);
+    self->pakBytes = 0;
+    return self;
 }
 
-extern "C" {
-// 0x8023D15C (1656 bytes): fn_8023D15C
-void fn_8023D15C() {
-    // Subsystem routine
+void fn_8023BAE4(TableParts* self, int flags) {
+    self->table = lbl_802AA988;
+    for (unsigned int i = 0; i < self->entries.size(); ++i) {
+        ResourceEntry& entry = self->entries.first[i];
+        if (!entry.Is(kResourceFailed)) {
+            while (entry.references != 0)
+                self->whole()->Release(i);
+        }
+    }
+    emptyFront(&self->requests);
+    x_std::list<ResourcePak*>* paks = &self->paks;
+    while (paks->count != 0) {
+        delete paks->back();
+        self->paks.pop_back();
+    }
+    self->requests.clear();
+    self->paks.clear();
+    fn_802398E4(&self->entries);
+    x_std::deallocate(self->entries.first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void fn_8023BE10(SlotOwner* self, int flags) {
+    self->table = lbl_802AA9C8;
+    delete[] self->data;
+    self->data = 0;
+    delete[] self->slots;
+    self->slots = 0;
+    fn_8023C004(&self->array32, 2);
+    fn_8023BFB8(&self->array28, 2);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023D7D4 (136 bytes): fn_8023D7D4
-void fn_8023D7D4() {
-    // Subsystem routine
+int* fn_8023BEDC(int* self) {
+    *self = 0;
+    return self;
 }
+
+int* fn_8023BEE8(int* self) {
+    *self = 0;
+    return self;
 }
 
-extern "C" {
-// 0x8023D85C (40 bytes): fn_8023D85C
-void fn_8023D85C() {
-    // Subsystem routine
+void fn_8023BEF4(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+    ResourceEntry& entry = self->Entry(index);
+    entry.state = state;
+    entry.word8 = word8;
+    if (self->words44[1])
+        reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
+    void (*callback)(void*) = 0;
+    void* data = 0;
+    while (fn_8023B87C(self, index, &callback, &data))
+        callback(data);
 }
+
+void fn_8023BFAC() {}
+
+int fn_8023BFB0() { return 0; }
+
+void fn_8023BFB8(char** self, int flags) {
+    delete[] *self;
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023D884 (108 bytes): fn_8023D884
-void fn_8023D884() {
-    // Subsystem routine
+void fn_8023C004(char** self, int flags) {
+    delete[] *self;
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void UNREF__FRCPc() {}
+
+Pair* fn_8023C054(x_std::vector<Pair>* self, Pair* position) {
+    fn_0x80226DE0(self, position - self->first, 1);
+    return position;
 }
 
-extern "C" {
-// 0x8023D8F0 (92 bytes): pushCurrentNode__3IffFv
-void pushCurrentNode__3IffFv() {
-    // Subsystem routine
+Pair* fn_8023C094(x_std::vector<Pair>* self, Pair* position) {
+    fn_0x8022711C(self, position - self->first, 1);
+    return position;
 }
+
+Pair* erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FP41TResourceHandle_Q24Anim15CSkeletonStream_(x_std::vector<Pair>* self, Pair* position) {
+    fn_0x80227458(self, position - self->first, 1);
+    return position;
 }
 
-extern "C" {
-// 0x8023D94C (132 bytes): stringToU32__3IffFPCc
-void stringToU32__3IffFPCc() {
-    // Subsystem routine
+bool fn_8023C114(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+    RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
+    if (it.position == self->requests.end().position)
+        return false;
+    *callback = (*it).callback;
+    *data = (*it).data;
+    self->requests.erase(it.position);
+    return true;
 }
+
+TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void* receive) {
+    self->table = lbl_802AAA48;
+    new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
+    fn_80228648(&self->entries, count);
+    emptyFront(&self->requests);
+    self->word48 = 0;
+    emptyFront(&self->paks);
+    self->pakBytes = 0;
+    return self;
 }
 
-extern "C" {
-// 0x8023D9D0 (108 bytes): exitForm__3IffFv
-void exitForm__3IffFv() {
-    // Subsystem routine
+void fn_8023C37C(TableParts* self, int flags) {
+    self->table = lbl_802AAA48;
+    for (unsigned int i = 0; i < self->entries.size(); ++i) {
+        ResourceEntry& entry = self->entries.first[i];
+        if (!entry.Is(kResourceFailed)) {
+            while (entry.references != 0)
+                self->whole()->Release(i);
+        }
+    }
+    emptyFront(&self->requests);
+    x_std::list<ResourcePak*>* paks = &self->paks;
+    while (paks->count != 0) {
+        delete paks->back();
+        self->paks.pop_back();
+    }
+    self->requests.clear();
+    self->paks.clear();
+    fn_802398E4(&self->entries);
+    x_std::deallocate(self->entries.first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void fn_8023C6A8(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+    ResourceEntry& entry = self->Entry(index);
+    entry.state = state;
+    entry.word8 = word8;
+    if (self->words44[1])
+        reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
+    void (*callback)(void*) = 0;
+    void* data = 0;
+    while (fn_8023C114(self, index, &callback, &data))
+        callback(data);
 }
 
-extern "C" {
-// 0x8023DA3C (4 bytes): fn_8023DA3C
-void fn_8023DA3C() {
-    // Subsystem routine
+void fn_8023C760() {}
+
+void fn_8023C764(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak) {
+    ResourceEntry local;
+    ResourceEntry& entry = local;
+    entry.references = 0;
+    entry.state = state;
+    entry.word8 = 0;
+    entry.hash = hash;
+    entry.pak = 0;
+    ++entry.references;
+    int index = fn_800ACE48(self);
+    entry.pak = pak;
+    if (index == -1) {
+        if (self->entries.capacity <= self->entries.last)
+            fn_80228648(&self->entries, self->entries.size() + 1);
+        self->entries.append(entry);
+    } else {
+        self->At(index) = entry;
+    }
 }
+
+int fn_8023C874() { return 0; }
+
+void fn_8023C87C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8023DA40 (156 bytes): fn_8023DA40
-void fn_8023DA40() {
-    // Subsystem routine
+void resize__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUi(x_std::vector<int>* self, unsigned int count,
+        int value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->erase(0, length);
+    else if (count > length)
+        fn_8023C87C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
+
+void fn_8023CC68(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values) {
+    self->insertRange(index, count, values);
 }
 
-extern "C" {
-// 0x8023DADC (300 bytes): fn_0x8023DADC
-void fn_0x8023DADC() {
-    // Subsystem routine
+void assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(x_std::vector<int>* self, const int* first,
+        const int* last) {
+    self->clear();
+    if (last > first)
+        fn_8023CC68(self, 0, last - first, first);
 }
+
+void fn_8023D040(x_std::vector<float>* self) { self->clear(); }
+
+WordVector* __ct__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCQ25x_std34vector_Ui_Q25x_std13allocator_Ui__(WordVector* self, const WordVector& other) {
+    self->word0 = other.word0;
+    self->first = 0;
+    self->last = 0;
+    self->capacity = 0;
+    fn_0x8022473C(reinterpret_cast<x_std::vector<int>*>(self), other.last - other.first);
+    assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(reinterpret_cast<x_std::vector<int>*>(self),
+            other.first, other.last);
+    return self;
 }
 
-extern "C" {
-// 0x8023DC08 (912 bytes): fn_0x8023DC08
-void fn_0x8023DC08() {
-    // Subsystem routine
+void swap__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRQ25x_std34vector_Ui_Q25x_std13allocator_Ui__(WordVector* self, WordVector& other) {
+    int* held = self->first;
+    self->first = other.first;
+    other.first = held;
+    held = self->last;
+    self->last = other.last;
+    other.last = held;
+    held = self->capacity;
+    self->capacity = other.capacity;
+    other.capacity = held;
 }
+
+void fn_8023D118(x_std::vector<Bytes56>* self) { self->clear(); }
+
+void fn_8023D15C(x_std::vector<Bytes56>* self, unsigned int index, unsigned int count, const Bytes56& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8023DF98 (156 bytes): fn_0x8023DF98
-void fn_0x8023DF98() {
-    // Subsystem routine
+void fn_8023D7D4(x_std::vector<Bytes56>* self, unsigned int count, const Bytes56& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8023D118(self);
+    else if (count > length)
+        fn_8023D15C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
+
+x_std::vector<int>* fn_8023D85C(x_std::vector<int>* self) { return self->init(); }
+
+void fn_8023D884(x_std::vector<Bytes56>* self, int flags) {
+    fn_8023D118(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023E034 (292 bytes): fn_8023E034
-void fn_8023E034() {
-    // Subsystem routine
+void pushCurrentNode__3IffFv(Iff* self) {
+    self->stack[self->depth] = self->current;
+    ++self->depth;
+    if (self->depth > 255)
+        Fatal__FPCce(lbl_80267218, self->depth, 256, self->name);
 }
+
+unsigned int stringToU32__3IffFPCc(const char* text) {
+    unsigned int value = 0;
+    if (text[0]) {
+        value = text[0] << 24;
+        if (text[1]) {
+            value |= (text[1] << 16) & 0xFF0000;
+            if (text[2]) {
+                value |= (text[2] << 8) & 0xFF00;
+                if (text[3])
+                    value |= text[3] & 0xFF;
+            }
+        }
+    }
+    return fn_8023DA3C(value);
 }
 
-extern "C" {
-// 0x8023E158 (376 bytes): fn_8023E158
-void fn_8023E158() {
-    // Subsystem routine
+void exitForm__3IffFv(Iff* self) {
+    --self->depth;
+    if (self->depth >= 0)
+        self->current = self->nodes[self->stack[self->depth]].parent;
+    else
+        Fatal__FPCce(lbl_80267238, self->depth, 256, self->name);
 }
+
+unsigned int fn_8023DA3C(unsigned int value) { return value; }
+
+void fn_8023DA40(x_std::vector<Pair>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x8023E2D0 (260 bytes): fn_0x8023E2D0
-void fn_0x8023E2D0() {
-    // Subsystem routine
+void reserve__Q25x_std90vector_Q26CActor19CUpdateFunctionInfo_Q25x_std41allocator_Q26CActor19CUpdateFunctionInfo__FUi(x_std::vector<Pair>* self, unsigned int count) {
+    self->reserve(count);
 }
+
+void insert__Q25x_std90vector_Q26CActor19CUpdateFunctionInfo_Q25x_std41allocator_Q26CActor19CUpdateFunctionInfo__FUiUiRCQ26CActor19CUpdateFunctionInfo(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8023E3D4 (248 bytes): fn_8023E3D4
-void fn_8023E3D4() {
-    // Subsystem routine
+void __dt__Q25x_std72vector_Q29CCounters8CCounter_Q25x_std32allocator_Q29CCounters8CCounter__Fv(x_std::vector<Pair>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
+
+void fn_8023E034(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+
+void fn_8023E158(x_std::vector<ActorLink>* self, unsigned int count) {
+    ActorLink* oldFirst = self->first;
+    unsigned int space = static_cast<unsigned int>(self->capacity - oldFirst);
+    if (space >= count)
+        return;
+    ActorLink* oldLast = self->last;
+    unsigned int size = count;
+    if (size < 10)
+        size = 10;
+    count = size;
+    count = larger(count, space + space);
+    ActorLink* newFirst = self->allocateItems(count);
+    ActorLink* newLast = newFirst + (oldLast - oldFirst);
+    self->capacity = newFirst + count;
+    self->first = newFirst;
+    self->last = newLast;
+    for (ActorLink *to = newFirst, *from = oldFirst; to < newLast; ++to, ++from)
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(to)) ActorLink(*from);
+    for (ActorLink* item = oldFirst; item < oldLast; ++item)
+        item->~ActorLink();
+    x_std::deallocate(oldFirst);
 }
 
-extern "C" {
-// 0x8023E4CC (1028 bytes): fn_8023E4CC
-void fn_8023E4CC() {
-    // Subsystem routine
+ActorLink* erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FP17safe_ptr_6CActor_(x_std::vector<ActorLink>* self, ActorLink* position) {
+    return self->erase(position);
 }
+
+void fn_8023E3D4(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+
+void fn_8023E4CC(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value) {
+    self->insert(index, count, value);
 }
 
-extern "C" {
-// 0x8023E8D0 (352 bytes): __ct__10quaternionFRC7radian3
-void __ct__10quaternionFRC7radian3() {
-    // Subsystem routine
+// Turns about z, then x, then y. The constants belong to an earlier file.
+void __ct__10quaternionFRC7radian3(Quaternion* self, const Radian3& angles) {
+    const float half = lbl_80267B9C;
+    float sineZ, cosineZ;
+    x_sincos__FfRfRf(angles.z * half, sineZ, cosineZ);
+    const float zero = lbl_80267BA0;
+    turnBy(*self, zero, zero, sineZ, cosineZ);
+    float sineX, cosineX;
+    x_sincos__FfRfRf(angles.x * half, sineX, cosineX);
+    turnBy(*self, sineX, zero, zero, cosineX);
+    float sineY, cosineY;
+    x_sincos__FfRfRf(angles.y * half, sineY, cosineY);
+    turnBy(*self, zero, sineY, zero, cosineY);
 }
 }
-

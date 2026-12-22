@@ -45,7 +45,7 @@ template <class T> struct vector {
 
     T& operator[](unsigned int index) { return first[index]; }
 
-    static inline void copyItems(const T* from, unsigned int count, T* to) {
+    static inline void copyItems(T* to, const T* from, unsigned int count) {
         for (; count != 0; --count) {
             *to = *from;
             ++to;
@@ -65,7 +65,7 @@ template <class T> struct vector {
             unsigned int tail = length - index;
             if (index + count > length)
                 count = tail;
-            copyItems(first + (index + count), tail - count, first + index);
+            copyItems(first + index, first + (index + count), tail - count);
             T* item = last - count;
             last = item;
             destroyItems(item, count);
@@ -228,12 +228,12 @@ template <class T> struct vector {
             unsigned int extra = count - tail;
             constructCopiesBackward(last - 1, tail, first + newLength - 1);
             constructCopies(values + tail, extra, first + (index + tail));
-            copyItems(values, tail, first + index);
+            copyItems(first + index, values, tail);
         } else {
             unsigned int rest = length - index - count;
             constructCopiesBackward(last - 1, count, first + newLength - 1);
             copyItemsBackward(last + ~count, rest, last - 1);
-            copyItems(values, count, first + index);
+            copyItems(first + index, values, count);
         }
         last = first + newLength;
     }

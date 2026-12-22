@@ -1425,3 +1425,30 @@ templates first: most of this region repeats them. Units: `spatial_partition_tre
 - `li r3,1; blr; li r3,0; blr` with the store in the first arm: assign a `bool` local in both arms and return it.
 - Extra registers holding `index * 20`: check the branch targets first. In the resource unload functions the final
   two stores run on every path, not only in the last arm.
+
+### More container levers (engine_quaternion_spline_trees, 298/298, 2026-12-22)
+
+- **Wrapper or real member?** An inline member called from a one-line `fn_…` wrapper copies any parameter it modifies
+  (`mr r7,r4` at entry, wrong registers later). When retail modifies the parameter in place, put the body in the
+  function itself (`DEFINE_TREE_INSERT` in `x_tree.hpp`).
+- `addi rN,r1,16` computed in both arms of a branch and then `lwz r9,4(rN)` after the join: bind the returned
+  temporary to a named reference (`const iterator& nearest = lookUpNearest(...); where = nearest;`) and declare
+  `where` before `exists`. PRE then keeps both slot addresses in registers.
+- `lbz rX,0(this); stb rX,8(r1)` with no matching initialisation: the allocator is an **empty class** copied by value.
+  Give it `EmptyAllocator() {}` and initialise with `alloc(EmptyAllocator())`. When the byte is loaded as `20(r31)`
+  and not `4(r11)`, group allocator and root node in one inner struct with its own constructor.
+- Parameter order of an inline copy helper decides the operand order of `add` for its pointer arguments and whether
+  the old pointers survive as copies: `copyItems(T* to, const T* from, unsigned int count)`.
+- `cmplwi rX,9; bgt` for a minimum of 10: keep `if (size < 10) size = 10;` on a separate local. A `larger()` helper
+  gives `cmplwi rX,10; bge`. Use the helper only for the step where retail compares two registers.
+- A second copy of a member pointer (`mr r10,r9` after `lwz r9,60(r3)`): read `self->first` directly in the loop and
+  let the optimiser hoist it, without a `first` local.
+- Order of the two loads in a key comparison: copy the other key by value (`const StringHash aboveKey = …`) to load it
+  first, or bind it by reference to load it second. Retail has both, one per tree type.
+- A class with a user-written copy constructor lives in memory and takes low stack slots first. One without becomes a
+  register pair and takes a late, high slot. Retail iterators mix both kinds.
+- Out-of-line helpers are template **arguments** (`unlink<fn>`), not function-pointer parameters.
+- A list step through a stack temporary (`stw r0,8(r1); lwz r3,8(r1)`) is an iterator class with a user-written
+  `operator=` and an `operator++` that assigns a new object.
+- Constants owned by an earlier file: name them with `extern const float` and load each into a local where retail
+  loads it. The local is then held across calls like a literal, without owning `.rodata`.

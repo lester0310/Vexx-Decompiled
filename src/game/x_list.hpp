@@ -33,6 +33,7 @@ template <class T> struct list {
 
     iterator begin() { return iterator(root.next); }
     iterator end() { return iterator(&root); }
+    T& back() { return static_cast<node*>(static_cast<void*>(root.previous))->value; }
 
     inline iterator erase(iterator position) {
         link* entry = position.position;
@@ -75,6 +76,18 @@ template <class T> struct list {
             deallocate(entry);
         }
     }
+    inline void pop_back() {
+        link* entry = root.previous;
+        if (entry != &root) {
+            link* next = entry->next;
+            link* previous = entry->previous;
+            next->previous = previous;
+            previous->next = next;
+            --count;
+            static_cast<node*>(static_cast<void*>(entry))->value.~T();
+            deallocate(entry);
+        }
+    }
     inline void remove(const T& value) {
         for (iterator it = begin(); it != end();) {
             if (*it == value)
@@ -89,12 +102,24 @@ template <class T> struct list {
             pop_front();
     }
 
+    static inline node* newNode() {
+        if (!x_std_allocator_function)
+            return static_cast<node*>(x_std_allocate(sizeof(node)));
+        return static_cast<node*>(x_std_allocator_function(sizeof(node)));
+    }
     static inline void insertBefore(link* position, link* entry) {
         link* previous = position->previous;
         previous->next = entry;
         entry->previous = previous;
         position->previous = entry;
         entry->next = position;
+    }
+    static inline void insertAfter(link* position, link* entry) {
+        link* next = position->next;
+        position->next = entry;
+        entry->previous = position;
+        next->previous = entry;
+        entry->next = next;
     }
     inline void push_back(const T& value) {
         node* entry;
@@ -104,6 +129,16 @@ template <class T> struct list {
             entry = static_cast<node*>(x_std_allocator_function(sizeof(node)));
         ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) T(value);
         insertBefore(&root, &entry->links);
+        ++count;
+    }
+    inline void push_front(const T& value) {
+        node* entry;
+        if (!x_std_allocator_function)
+            entry = static_cast<node*>(x_std_allocate(sizeof(node)));
+        else
+            entry = static_cast<node*>(x_std_allocator_function(sizeof(node)));
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) T(value);
+        insertAfter(&root, &entry->links);
         ++count;
     }
     inline iterator insert(iterator position, const T& value) {

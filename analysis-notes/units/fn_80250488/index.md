@@ -23,3 +23,4 @@ that the other 59 functions could be promoted.
   items with their own `operator=`, end pointers). Best is 0.865 similarity with `nextTo` and `nextFrom` locals:
   the size is right, but `from` and `count` get r7/r6 instead of r0/r7. That form was not kept because it does not
   match the smaller items.
+- 2026-12-22: Solved by the parameter order of copyItems(to, from, count) in x_vector.hpp, found on the 52-byte copy fn_80231024. Result: matched, 1/1.

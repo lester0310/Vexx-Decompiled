@@ -233,6 +233,11 @@ void fn_80228648(x_std::vector<ResourceEntry>*, unsigned int);
 //   readFile:   reads a file into the shared buffer when it fits, then hands it to the receiver
 //   loadHandle: handle of a named resource; an unloaded entry is loaded from the source
 #define DEFINE_RESOURCE_TYPE(Handle, makeHandle, readFile, loadHandle) \
+DEFINE_RESOURCE_NAMED(Handle, makeHandle) \
+DEFINE_RESOURCE_READ(readFile, lbl_8025B0D4) \
+DEFINE_RESOURCE_LOAD(Handle, makeHandle, loadHandle)
+
+#define DEFINE_RESOURCE_NAMED(Handle, makeHandle) \
 Handle makeHandle(ResourceTable* table, const char* name) { \
     int found = fn_800ACD94(name, table); \
     if (found != -1) \
@@ -254,10 +259,12 @@ Handle makeHandle(ResourceTable* table, const char* name) { \
     ResourceEntry& target = table->entries.first[slot]; \
     target = entry; \
     return Handle(slot, table); \
-} \
+}
+
+#define DEFINE_RESOURCE_READ(readFile, mode) \
 void readFile(ResourceReceiver* self, void* data, const char* name) { \
     int read = 0; \
-    void* file = _STDIO_Open(name, lbl_8025B0D4); \
+    void* file = _STDIO_Open(name, mode); \
     int length = _STDIO_FileLength(file); \
     const char* buffer = LoadBuffer::Data(); \
     if (LoadBuffer::Size() - 0x4000 >= length) \
@@ -266,7 +273,9 @@ void readFile(ResourceReceiver* self, void* data, const char* name) { \
         buffer = name; \
     _STDIO_Close(file); \
     self->receive(buffer, read, data); \
-} \
+}
+
+#define DEFINE_RESOURCE_LOAD(Handle, makeHandle, loadHandle) \
 Handle loadHandle(ResourceTable* table, const char* source) { \
     Handle handle = makeHandle(table, source); \
     unsigned int index = handle.index; \
