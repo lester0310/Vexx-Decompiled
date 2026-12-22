@@ -6050,6 +6050,7 @@ game/enemies_cyabuguarddog.cpp:
 
 game/enemies_ccreature_core.cpp:
 	.text       start:0x801CE084 end:0x801CF960
+	.rodata     start:0x802842FC end:0x802843A8
 
 game/enemies_path_navigation.cpp:
 	.text       start:0x801CF960 end:0x801D11C0

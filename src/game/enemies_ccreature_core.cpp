@@ -217,12 +217,12 @@ int fn_801CE608(Creature* self, int kind) {
     return immune;
 }
 
-void fn_801C9EF0(Creature*, int);
+void fn_801C9EF0(Creature*, int, ActorBase*);
 void fn_800C2F34(Creature*, int, ActorBase*, int);
 
 void CCreature_HandleFailedStep(Creature* self, int step, ActorBase* actor, int flags) {
     if (self->reportsFailedSteps)
-        fn_801C9EF0(self, actor->kinds);
+        fn_801C9EF0(self, actor->kinds, actor);
     fn_800C2F34(self, step, actor, flags);
 }
 
@@ -413,17 +413,17 @@ void fn_801CF13C(Creature* self) {
 void fn_801CF1B8(Creature*) {}
 void fn_801CF1BC(Creature*) {}
 
-inline void finishMode(Creature* self) {
+inline void setModeFinished(Creature* self, int finished) {
     bool hasMode = true;
     if (!self->mode)
         hasMode = false;
     if (hasMode)
-        self->mode->finished = 1;
+        self->mode->finished = finished;
 }
 
 void CCreature_EnterReturnMode(Creature* self) {
     if (self->hasHome) {
-        finishMode(self);
+        setModeFinished(self, 1);
         fn_801D3550(&self->target, &self->home);
         fn_801D3550(&self->target1368, &self->home);
     } else {
@@ -442,7 +442,7 @@ void fn_801CF280(Creature* self) {
     self->word828 = 0;
     self->speedScale = 0.0f;
     self->speedRate = 0.0f;
-    finishMode(self);
+    setModeFinished(self, 1);
 }
 
 void fn_801CF2EC(Creature* self) {

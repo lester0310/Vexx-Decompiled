@@ -2285,7 +2285,7 @@ config.libs = [
         Object(Matching, "game/enemies_cwhisper_snicker.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/enemies_cyabuguard.cpp"),
         Object(Matching, "game/enemies_cyabuguarddog.cpp"),
-        Object(NonMatching, "game/enemies_ccreature_core.cpp"),
+        Object(Matching, "game/enemies_ccreature_core.cpp", extra_cflags=["-mps-float"]),
         Object(NonMatching, "game/enemies_path_navigation.cpp"),
         Object(NonMatching, "game/enemies_cflymbee.cpp"),
         Object(NonMatching, "game/enemies_cgoobeast.cpp"),

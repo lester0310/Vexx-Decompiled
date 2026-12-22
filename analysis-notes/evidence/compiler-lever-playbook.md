@@ -1462,6 +1462,8 @@ templates first: most of this region repeats them. Units: `spatial_partition_tre
 - **The address of a class result is set in both branches** (`addi r9,r1,8; mr r28,r9` against `addi r28,r1,8`): write `T value = test ? stored : call();` in the function itself. An inline helper with two returns gives one address.
 - **C library data through the small-data area** (`R_PPC_EMB_SDA21`) in a `-G0` build: declare it with `__attribute__((section(".sdata")))`.
 - **A fresh register directly after another one died** (retail reuses `r9`, ours takes `r11`): local allocation avoids a register whose life ended one instruction earlier. Look for a block boundary there.
+- **Two callee-saved registers are swapped, all else equal:** a call may lack an argument that is already in its register. Read which argument registers the *callee* uses; one more use of a variable raises its allocation priority (`CCreature::HandleFailedStep`).
+- **`li rN,1` comes before unrelated stores, ours after:** the constant is an argument of an inline helper, not a literal in its body (`fn_801CF280`).
 
 ## Performance controller: levers (2026-12-22)
 
