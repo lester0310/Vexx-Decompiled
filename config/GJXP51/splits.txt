@@ -165,10 +165,61 @@ game/x_strings.cpp:
 	.text       start:0x80016A84 end:0x80017560
 
 game/platform_audio_hardware_driver_suite.cpp:
-	.text       start:0x80017560 end:0x8001C070
+	.text       start:0x80017560 end:0x8001A30C
+
+game/sdk_card_bios.cpp:
+	.text       start:0x8001A30C end:0x8001B5D4
+	.data       start:0x802A05C0 end:0x802A05D0
+	.bss        start:0x80300F00 end:0x80301140
+
+game/sdk_card_block.cpp:
+	.text       start:0x8001B5D4 end:0x8001B9D8
+
+game/sdk_card_dir.cpp:
+	.text       start:0x8001B9D8 end:0x8001BC3C
+
+game/sdk_card_check.cpp:
+	.text       start:0x8001BC3C end:0x8001CB78
+
+game/sdk_card_mount.cpp:
+	.text       start:0x8001CB78 end:0x8001D5C0
+	.data       start:0x802A05D0 end:0x802A0610
+	.sdata      start:0x8031FE60 end:0x8031FE68
+
+game/sdk_card_format.cpp:
+	.text       start:0x8001D5C0 end:0x8001DDA4
+
+game/sdk_card_open.cpp:
+	.text       start:0x8001DDA4 end:0x8001E1F8
+
+game/sdk_card_create.cpp:
+	.text       start:0x8001E1F8 end:0x8001E590
+
+game/sdk_card_read.cpp:
+	.text       start:0x8001E590 end:0x8001E9C0
+
+game/sdk_card_write.cpp:
+	.text       start:0x8001E9C0 end:0x8001ECF4
+
+game/sdk_card_delete.cpp:
+	.text       start:0x8001ECF4 end:0x8001EEA8
+
+game/sdk_card_stat.cpp:
+	.text       start:0x8001EEA8 end:0x8001F388
+
+game/sdk_card_net.cpp:
+	.text       start:0x8001F388 end:0x8001F44C
+
+game/sdk_card_unlock.cpp:
+	.text       start:0x8001F44C end:0x800206AC
+	.data       start:0x802A0620 end:0x802A0780
+	.sdata      start:0x8031FE68 end:0x8031FE70
+
+game/sdk_card_rdwr.cpp:
+	.text       start:0x800206AC end:0x8002092C
 
 game/platform_gx_pipeline_hal_suite.cpp:
-	.text       start:0x8001C070 end:0x80030B14
+	.text       start:0x8002092C end:0x80030B14
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C

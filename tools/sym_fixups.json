@@ -2931,5 +2931,35 @@
    "__shr2u",
    "fn_800048E8"
   ]
+ ],
+ "sdk_card_check.o": [
+  [
+   "__shr2i",
+   "thunk_FUN_8003e3d4"
+  ]
+ ],
+ "sdk_card_format.o": [
+  [
+   "__shr2i",
+   "thunk_FUN_8003e3d4"
+  ]
+ ],
+ "sdk_card_create.o": [
+  [
+   "__div2i",
+   "thunk_FUN_8003e414"
+  ]
+ ],
+ "sdk_card_write.o": [
+  [
+   "__div2i",
+   "thunk_FUN_8003e414"
+  ]
+ ],
+ "sdk_card_stat.o": [
+  [
+   "__div2i",
+   "thunk_FUN_8003e414"
+  ]
  ]
 }

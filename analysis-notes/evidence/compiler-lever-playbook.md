@@ -1321,6 +1321,10 @@ Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions)
 | Interrupt mask code swaps callee-saved registers | The effective mask is a separate local, and declaration order counts | `u32 user; u32 current; int enabled; u32 previous; u32 pending;` (`fn_80032DDC`) |
 | `lwzx r31` straight into the saved register, frame 8 bytes larger | Retail inlined a small getter | Read the table through a `static inline` getter (`fn_80032EEC`) |
 | A stand-in for an asm function gets inlined into its caller | Retail could not inline asm | `#pragma auto_inline off` around the stand-ins only, `reset` after |
+| Retail stores a variable and loads it straight back after an inlined setter | The parameter and the variable have different types (`unsigned int` against `unsigned long`), so the value is not forwarded | Give the setter the other type (`fn_8001F6FC`) |
+| Byte-extraction instructions in another order | `(x & 0x180000) >> 19` and `(x >> 19) & 3` schedule differently | Try shift then mask (`fn_8001F5B8`) |
+| Code equal, stack buffer offset and saved registers differ | Declaration order sets both | Shuffle the declarations in a grid first, then name missing values above the buffer (`fn_8001F7C0`) |
+| 64-bit reads through `addi rN,base,8` + `lwz 4(rN)` | Loop counts bytes | `for (i = 0; i < 32; i += 8) *(unsigned long long*)&bytes[i]` (`fn_8001F388`) |
 
 `tools/verify_unit.py` compares pooled references (`...bss.0`, `@12`, `name$34`) by section offset, only when the whole section matches.
 
