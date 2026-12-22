@@ -767,7 +767,21 @@ void* fn_801380B8(int size, int alignShift, const char* file, int line) {
     s_mem_block_hdr* block;
     unsigned char* ptr;
     FindHighAlignedMemory((void**)&block, &ptr, size, alignShift);
-    if (block == 0) return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
+    if (block == 0) {
+        return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
+        // Unreachable: the out-of-memory retry of x_fn_hmalloc, left behind the return.
+        // Retail keeps its two stack slots and reloads the block because of it.
+        while (block == 0) {
+            if (fn_800AD304() != 0) {
+                unsigned int count = lbl_8030AEDC;
+                ignore_arena_count__FRCUi(&count);
+                continue;
+            }
+            unsigned int count = lbl_8030AEDC;
+            ignore_arena_count__FRCUi(&count);
+            return 0;
+        }
+    }
     block = fn_801375D8(block, ptr, size, file, line);
     block->isHigh = 1;
     unsigned int countAfter = lbl_8030AEDC;

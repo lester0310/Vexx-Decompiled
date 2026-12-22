@@ -2,9 +2,9 @@
 unit: game/x_memory_heap
 symbol: x_memory_heap
 status: in-progress
-score: 28/30
-updated: 2026-12-21
-levers: []
+score: 29/30
+updated: 2026-12-22
+levers: [unreachable-code]
 ---
 
 # x_memory_heap
@@ -17,10 +17,14 @@ levers: []
 
 - 2026-12-21: split into its own unit. `verify_unit.py` -> `28/30`. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
+- 2026-12-22: `fn_801380B8` matched (`29/30`). Retail has the out-of-memory retry loop of `x_fn_hmalloc` after
+  `return x_fn_hmalloc(...)`. It can never run and leaves no instructions, but its two counters keep their stack slots
+  (frame 72, not 64) and its loop notes stop the compiler from reusing the null-tested `block`.
 
 ## Blockers
 
-- `x_MemoryInit` contains a raw `.long 0x1` in its code, so this file cannot be promoted under the no-asm rule. `fn_801380B8` (11): retail has 8 more bytes of stack and reloads the block after its null check.
+- `x_MemoryInit` (12 to 13 instructions, order of the first eight stores). It also needs its approved `.long 1`
+  ([assembly exceptions](../../../docs/asm-exceptions.md)).
 
 ## Sources
 

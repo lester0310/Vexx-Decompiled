@@ -54,7 +54,7 @@ edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim
 | `x_bitmap` | 0x80131610-0x801347B0 | 29/34 | open |
 | `x_init` | 0x801347B0-0x80134800 | 2/2 | Matching |
 | `x_math` | 0x80134800-0x801368EC | 21/31 | open |
-| `x_memory_heap` | 0x801368EC-0x8013890C | 28/30 | open |
+| `x_memory_heap` | 0x801368EC-0x8013890C | 29/30 | open |
 
 Files own only the constants their functions use; the shared header strings stay in the auto-generated data.
 Three oversized auto-detected symbols (`lbl_8026EA20`, `lbl_8026FDB4`, `lbl_8026FF14`) were cut to their real size in `symbols.txt`.
