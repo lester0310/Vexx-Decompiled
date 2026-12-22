@@ -111,7 +111,12 @@ def read_relocs(obj):
     for line in r.stdout.splitlines():
         m = re.match(r"^([0-9a-fA-F]{8})\s+(R_PPC_\w+)\s+(\S+)$", line.strip())
         if m:
-            relocs[int(m.group(1), 16)] = (m.group(2), m.group(3))
+            offset = int(m.group(1), 16)
+            # CodeWarrior puts EMB_SDA21 on the low half of the instruction,
+            # ProDG and the split objects on the instruction itself.
+            if m.group(2) == "R_PPC_EMB_SDA21":
+                offset &= ~3
+            relocs[offset] = (m.group(2), m.group(3))
     return relocs
 
 

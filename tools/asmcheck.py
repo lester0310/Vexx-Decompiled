@@ -8,6 +8,8 @@ Method:
 Identifies asm("...") statements in C++ code (register pins `register ... asm("rN")` and symbol
 aliases `extern ... __asm__("sym")` never emit code and are ignored).
 Compiles the unit with -S to assembly and checks if any asm markers emit actual machine instructions.
+CodeWarrior units (Dolphin SDK code) have no -S marker route, so every asm function, asm block
+or asm statement in their source is counted instead; there are no pins or aliases to exempt.
 Exit status 1 when any listed unit emits an instruction from asm.
 """
 import os
@@ -21,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MARK = "@ASMCHECK@"
 NOARG = {"blr", "nop", "sync", "isync", "eieio", "sc", "rfi"}
 ASM_STMT = re.compile(r'(\b(?:__asm__|asm)\s*(?:volatile\s*|__volatile__\s*)?\(\s*)((?:"(?:[^"\\]|\\.)*"\s*)+)')
+CW_ASM = re.compile(r"\b(?:asm|__asm__|__asm)\b")
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 # Units that are known to be whole-function asm bodies
@@ -57,6 +60,10 @@ def get_compile_commands():
             m = re.search(r"-c\s+-o\s+(build/\S+\.o)\s+(src/\S+)", line)
             if m:
                 _COMMANDS[m.group(2)] = line.split("&&")[0].strip()
+                continue
+            m = re.search(r"mwcceppc\.exe .*-c\s+(src/\S+)\s+-o\s", line)
+            if m:
+                _COMMANDS[m.group(1)] = line.split("&&")[0].strip()
     return _COMMANDS
 
 
@@ -67,12 +74,24 @@ def compile_cmd(src_path: str) -> str:
     return cmd
 
 
+def count_cw_asm(src: str) -> list:
+    """Lines of a CodeWarrior source that use asm, ignoring comments and strings."""
+    src = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), src, flags=re.S)
+    src = LITERAL.sub('""', re.sub(r"//[^\n]*", "", src))
+    return [src.count("\n", 0, m.start()) + 1 for m in CW_ASM.finditer(src)]
+
+
 def check(src_rel: str) -> int:
     cmd = compile_cmd(src_rel)
     src_file = ROOT / src_rel
     if not src_file.exists():
         print(f"{src_rel} NOT-FOUND")
         return 1
+
+    if "mwcceppc.exe" in cmd:
+        lines = count_cw_asm(src_file.read_text(errors="replace"))
+        print(f"{src_rel} {len(lines)}" + "".join(f"\n    line {n}: asm" for n in lines))
+        return len(lines)
 
     tmp_src = src_file.with_name(".asmcheck_" + src_file.name)
     tmp_src.write_text(mark_source(src_file.read_text(errors="replace")))

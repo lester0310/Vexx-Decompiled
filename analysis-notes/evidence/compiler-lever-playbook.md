@@ -1266,3 +1266,16 @@ split. Proof of flag off: the room below the saved registers is smaller than 8 b
 Linking: retail's constructor table is `.ctorsdtors`. Add the stub to `tools/sym_fixups.json` with a third element
 `"ctor"`; `symfix.py` makes it global and drops the object's `.ctors`. Do not use `/DISCARD/` in the linker script:
 this `ngcld` exits 99 without a message.
+
+## CodeWarrior SDK units (2026-12-21)
+
+Dolphin SDK code is built with CodeWarrior GC/1.2.5n, not ProDG. Recognise it by `stw r0,4(r1)` before `stwu r1`.
+Evidence: [`sessions/2026-12-21-codewarrior-sdk-code.md`](../sessions/2026-12-21-codewarrior-sdk-code.md).
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Retail keeps a register block base (`addi r3,r3,20480`, `lhzu`), ours folds each address | Cast pointer to registers | `extern volatile unsigned short REGS[32] : 0xCC005000;` |
+| Extra `clrlwi rN,rN,24` or `rlwinm ...,27,24,31` on a comparison result | C++ `bool`; the retail file is C | `-bool off` (already in `cflags_sdk`) |
+| Unfolded `addi` + `lwz 36(r3)`, `b` to a lone `blr` | The file holds an earlier `asm` function, which stops the peephole pass | `#pragma peephole off` over that file's range |
+| Helpers from another SDK file appear inlined | Our unit merges several retail files | `#pragma auto_inline off`, or split the file out |
+| Two zero stores swapped | Chained assignment stores right to left | `q->head = q->tail = 0` |

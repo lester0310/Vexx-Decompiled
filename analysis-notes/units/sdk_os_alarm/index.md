@@ -1,0 +1,16 @@
+---
+unit: game/sdk_os_alarm
+symbol: fn_80030B14
+status: open
+score: 5/9
+updated: 2026-12-21
+levers: [early return]
+---
+
+# sdk_os_alarm
+
+CodeWarrior GC/1.2.5n unit. Background: [the SDK note](../../sessions/2026-12-21-codewarrior-sdk-code.md).
+
+## Attempts
+
+- 2026-12-21: split out and built with CodeWarrior, 5/9. `fn_80030BB8` is 145/148 (the 64-bit value stays in r7/r8 in retail, plus the `__div2i` name). `fn_800311BC` is an asm function in the SDK.

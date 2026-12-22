@@ -1,0 +1,45 @@
+"""CodeWarrior (Dolphin SDK) support in the asm gates and the unit verifier."""
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+import asmcheck
+import lint_fakes
+import verify_unit
+
+
+class CodeWarriorAsmGates(unittest.TestCase):
+    def test_asmcheck_counts_asm_functions_and_blocks(self):
+        src = "asm void f() {\n nofralloc\n blr\n}\nvoid g() {\n asm { sync }\n}\n"
+        self.assertEqual(asmcheck.count_cw_asm(src), [1, 6])
+
+    def test_asmcheck_ignores_comments_and_strings(self):
+        src = '// asm here\n/* asm\n asm */\nconst char* s = "asm";\nint asmCount;\n'
+        self.assertEqual(asmcheck.count_cw_asm(src), [])
+
+    def test_lint_flags_asm_function_but_not_gcc_alias(self):
+        rule = next(r for r in lint_fakes.RULES if r[0] == "cw-asm-function")[2]
+        self.assertTrue(rule.search("asm void f() {"))
+        self.assertTrue(rule.search("  asm { sync }"))
+        self.assertFalse(rule.search('extern int x __asm__("lbl_80000000");'))
+        self.assertFalse(rule.search('extern int x asm("lbl_80000000");'))
+
+
+class CodeWarriorRelocations(unittest.TestCase):
+    def test_small_data_offset_is_normalised_and_others_are_kept(self):
+        listing = ("000000b2 R_PPC_EMB_SDA21   lbl_a\n"
+                   "00000010 R_PPC_EMB_SDA21   lbl_b\n"
+                   "00000022 R_PPC_ADDR16_HA   lbl_c\n")
+        with mock.patch.object(verify_unit.subprocess, "run",
+                               return_value=mock.Mock(stdout=listing)):
+            relocs = verify_unit.read_relocs(Path("x.o"))
+        self.assertEqual(relocs, {0xB0: ("R_PPC_EMB_SDA21", "lbl_a"),
+                                  0x10: ("R_PPC_EMB_SDA21", "lbl_b"),
+                                  0x22: ("R_PPC_ADDR16_HA", "lbl_c")})
+
+
+if __name__ == "__main__":
+    unittest.main()

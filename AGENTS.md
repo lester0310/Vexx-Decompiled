@@ -21,7 +21,8 @@ A *unit* is the path under `src/` without `.cpp`, e.g. `game/fn_801ae710`.
 | Splits / symbols | `config/GJXP51/splits.txt`, `config/GJXP51/symbols.txt` |
 | Work queue | `PENDING-UNITS.md` (regenerate: `python3 tools/gen_pending_units.py`) |
 | PowerPC binutils | `build/binutils/powerpc-eabi-*` |
-| ProDG toolchain | `build/compilers/ProDG/3.9.3/` |
+| ProDG toolchain (game, runtime) | `build/compilers/ProDG/3.9.3/` |
+| CodeWarrior toolchain (Dolphin SDK units only) | `build/compilers/GC/1.2.5n/` |
 | Build chain and gates | `tools/` root (`project.py`, `wibo`, `symfix.py`, `verify_unit.py`, `asmcheck.py`, `generate_dashboard.py`, `gen_pending_units.py`) |
 | Diff and dump tools | `tools/diff/` |
 | Shape search (prober, permuter, near-match kit) | `tools/search/`, `tools/decomp-permuter/` |
@@ -74,6 +75,14 @@ apply the same bar here.
     pins first. Any other unit with a pin is a violation.
 - Compile with the stock SN ProDG 3.9.3 toolchain (`ngccc.exe` through
   `tools/wibo`, as `ninja` does; `-O2 -G0 -lang=c++`). Do not change the build flags to force a match.
+  - Exception, by decision on 2026-12-21: **Dolphin SDK code** was built by CodeWarrior in
+    retail, so those units use `toolchain_version=sdk_toolchain, cflags=cflags_sdk`
+    (GC/1.2.5n) in `configure.py`. Use it only where the retail prologue proves it
+    (`stw r0,4(r1)` before `stwu r1`). The no-asm rule still applies, so SDK functions
+    that were asm in the original stay open.
+  - Write SDK source from the retail disassembly. Do not copy it from `tools/ref/`: RE4's
+    license excludes its SDK source and `dolsdk2001` has none
+    (see [`docs/reference-projects.md`](docs/reference-projects.md)).
 - A unit is matched only when all gates pass:
   - `python3 tools/verify_unit.py <unit> --all` → `OK <SYMBOL> N/N`
   - `ninja build/GJXP51/main.dol && shasum -a 1 -c config/GJXP51/build.sha1`

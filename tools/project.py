@@ -998,6 +998,8 @@ def generate_build_ninja(
 
             cflags = obj.options["cflags"]
             extra_cflags = obj.options["extra_cflags"]
+            # CodeWarrior compiles the Dolphin SDK units; ProDG everything else
+            is_mwcc = not str(obj.options["toolchain_version"]).startswith("ProDG/")
 
             # Add appropriate language flag if it doesn't exist already
             # Added directly to the source so it flows to other generation tasks
@@ -1007,30 +1009,38 @@ def generate_build_ninja(
                 # Ensure extra_cflags is a unique instance,
                 # and insert into there to avoid modifying shared sets of flags
                 extra_cflags = obj.options["extra_cflags"] = list(extra_cflags)
-                extra_cflags.insert(0, "-x")
-                if file_is_cpp(src_path):
+                if is_mwcc:
+                    extra_cflags.insert(
+                        0, "-lang=c++" if file_is_cpp(src_path) else "-lang=c"
+                    )
+                elif file_is_cpp(src_path):
+                    extra_cflags.insert(0, "-x")
                     extra_cflags.insert(1, "c++")
                 else:
+                    extra_cflags.insert(0, "-x")
                     extra_cflags.insert(1, "c")
 
             all_cflags = cflags + extra_cflags
             cflags_str = make_flags_str(all_cflags)
             used_compiler_versions.add(obj.options["toolchain_version"])
 
-            # Add ProDG build rule
+            # Add compiler build rule
             lib_name = obj.options["lib"]
             n.comment(f"{obj.name}: {lib_name} (linked {obj.completed})")
             n.build(
                 outputs=obj.src_obj_path,
-                rule="prodg",
+                rule="mwcc" if is_mwcc else "prodg",
                 inputs=src_path,
                 variables={
                     "toolchain_version": Path(obj.options["toolchain_version"]),
                     "cflags": cflags_str,
-                    "basedir": str(obj.src_obj_path),
+                    # mwcceppc writes its .d next to the object only when -o is a directory
+                    "basedir": str(
+                        obj.src_obj_path.parent if is_mwcc else obj.src_obj_path
+                    ),
                     "basefile": obj.src_obj_path.with_suffix(""),
                 },
-                implicit=ngccc_implicit,
+                implicit=mwcc_implicit if is_mwcc else ngccc_implicit,
                 order_only="pre-compile",
             )
 

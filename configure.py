@@ -249,6 +249,24 @@ config.extra_clang_flags = [
 ]
 config.linker_version = "ProDG/3.9.3"
 
+# The Dolphin SDK objects in retail were built by CodeWarrior, not ProDG.
+# Use these for SDK units only.
+sdk_toolchain = "GC/1.2.5n"
+cflags_sdk = [
+    "-nodefaults",
+    "-proc gekko",
+    "-fp hard",
+    "-O4,p",
+    "-enum int",
+    "-char signed",
+    "-inline auto",
+    "-Cpp_exceptions off",
+    "-RTTI off",
+    "-bool off",  # the retail files are C: comparisons yield int
+    "-nosyspath",
+    "-i src",
+]
+
 
 # Helper function for Dolphin libraries
 def DolphinLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
@@ -499,6 +517,11 @@ config.libs = [
             Object(Matching, "game/safe_ptr_link.cpp"),
             Object(Matching, "game/safe_ptr_copy_assign.cpp"),
             Object(NonMatching, "game/platform_gx_pipeline_hal_suite.cpp"),
+            Object(NonMatching, "game/sdk_os_alarm.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_os_alloc.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_os_arena.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(NonMatching, "game/sdk_os_audio.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(NonMatching, "game/platform_dolphin_sdk_suite.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/platform_game_main_loop_suite.cpp"),
             Object(Matching, "game/splash_screen.cpp"),
             Object(Matching, "game/game_main_loop.cpp", extra_cflags=["-mps-float"]),

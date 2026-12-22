@@ -36,6 +36,9 @@ RULES = [
      # A register name ("r30") is a register pin, not a symbol, and is flagged here and by register-asm.
      re.compile(r"\b(__asm__|asm)\s*(volatile\s*)?\(\s*\"(?!(?![rf]\d+\")[A-Za-z_][\w.@$]*\"\s*\))"),
      "inline assembly: forbidden by AGENTS.md (symbol aliases like __asm__(\"sym\") are allowed)"),
+    ("cw-asm-function", True,
+     re.compile(r"\b(?:asm|__asm)\s+(?:volatile\s+)?[A-Za-z_{]|\basm\s*\{"),
+     "CodeWarrior asm function or block: forbidden by AGENTS.md"),
     ("register-asm", True,
      re.compile(r"\bregister\b[^;]*\b(__asm__|asm)\s*\("),
      "register pinned with asm(\"rN\"): forbidden by AGENTS.md"),

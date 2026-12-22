@@ -1,12 +1,39 @@
 [
   {
-    "unit": "platform_game_main_loop_suite",
-    "matched": 4024,
-    "total": 61008,
+    "unit": "sdk_os_alarm",
+    "matched": 496,
+    "total": 1784,
     "class": "multi-function-recovery",
-    "matched_functions": 41,
-    "total_functions": 232,
-    "notes": "NonMatching. 0x80030B14-0x8003A638 is Dolphin SDK code compiled with CodeWarrior GC/1.2.5n and cannot match with ProDG. The rest is SN runtime, fdlibm and libgcc."
+    "matched_functions": 5,
+    "total_functions": 9,
+    "notes": "NonMatching. fn_800311BC is asm in the SDK."
+  },
+  {
+    "unit": "sdk_os_audio",
+    "matched": 216,
+    "total": 660,
+    "class": "multi-function-recovery",
+    "matched_functions": 1,
+    "total_functions": 2,
+    "notes": "NonMatching. fn_8003153C is 110/111 (one dead clrlwi)."
+  },
+  {
+    "unit": "platform_dolphin_sdk_suite",
+    "matched": 2832,
+    "total": 36456,
+    "class": "multi-function-recovery",
+    "matched_functions": 38,
+    "total_functions": 165,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Split it along the SDK source files; asm primitives stay open."
+  },
+  {
+    "unit": "platform_game_main_loop_suite",
+    "matched": 3920,
+    "total": 21292,
+    "class": "multi-function-recovery",
+    "matched_functions": 31,
+    "total_functions": 46,
+    "notes": "NonMatching. SN runtime, fdlibm and libgcc, built with ProDG."
   },
   {
     "unit": "scene_particles_link_events_suite",
