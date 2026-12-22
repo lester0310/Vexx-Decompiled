@@ -119,7 +119,7 @@ struct GxState {
     u32 perfSelect;                     // 1260
     u8 inDisplayList;                   // 1264
     u8 saveContext;                     // 1265
-    u8 flushNeeded;                     // 1266
+    u8 dirtyFormats;                    // 1266
     u8 unknown1267;                     // 1267
     u32 dirty;                          // 1268
 };
