@@ -218,8 +218,35 @@ game/sdk_card_unlock.cpp:
 game/sdk_card_rdwr.cpp:
 	.text       start:0x800206AC end:0x8002092C
 
+game/sdk_db.cpp:
+	.text       start:0x8002092C end:0x80020A18
+	.data       start:0x802A0780 end:0x802A0798
+
+game/sdk_dsp.cpp:
+	.text       start:0x80020A18 end:0x80020CF4
+	.data       start:0x802A0798 end:0x802A07D0
+
+game/sdk_dsp_debug.cpp:
+	.text       start:0x80020CF4 end:0x80020D44
+
+game/sdk_dsp_task.cpp:
+	.text       start:0x80020D44 end:0x800215C8
+	.data       start:0x802A07D0 end:0x802A08E0
+
+game/sdk_dvd_fs.cpp:
+	.text       start:0x800215C8 end:0x80021CF4
+	.data       start:0x802A0910 end:0x802A0A44
+	.sdata      start:0x8031FE78 end:0x8031FE80
+
+game/platform_dvd_drive_suite.cpp:
+	.text       start:0x80021CF4 end:0x80025550
+
+game/sdk_exi.cpp:
+	.text       start:0x80025550 end:0x80026E1C
+	.bss        start:0x80302378 end:0x80302438
+
 game/platform_gx_pipeline_hal_suite.cpp:
-	.text       start:0x8002092C end:0x80030B14
+	.text       start:0x80026E1C end:0x80030B14
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C

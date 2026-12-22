@@ -2961,5 +2961,11 @@
    "__div2i",
    "thunk_FUN_8003e414"
   ]
+ ],
+ "sdk_exi.o": [
+  [
+   "__div2i",
+   "thunk_FUN_8003e414"
+  ]
  ]
 }

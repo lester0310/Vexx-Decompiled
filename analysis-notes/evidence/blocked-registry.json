@@ -1,5 +1,14 @@
 [
   {
+    "unit": "sdk_db",
+    "matched": 208,
+    "total": 224,
+    "class": "multi-function-recovery",
+    "matched_functions": 4,
+    "total_functions": 5,
+    "notes": "NonMatching. fn_8002099C is hand-written asm in retail."
+  },
+  {
     "unit": "sdk_os_alarm",
     "matched": 496,
     "total": 1784,
