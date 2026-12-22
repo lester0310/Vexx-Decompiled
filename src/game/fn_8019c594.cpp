@@ -106,3 +106,6 @@ void fn_8019C594(Self* self) {
     }
 }
 }
+
+// Per-TU copy of a shared header string (223 copies in retail); owning it keeps the unit's .rodata contiguous.
+extern const char lbl_8027D670[] = "Blocking on an async load for CRC=%x.\n";
