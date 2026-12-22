@@ -419,8 +419,120 @@ game/collision_cylinder_damage_bridge.cpp:
 game/CDamageInfo.cpp:
 	.text       start:0x80123678 end:0x801236B8
 
-game/fog_debug_fonts_spatial_trees_suite.cpp:
-	.text       start:0x801236B8 end:0x8013890C
+game/debug_stat_counters.cpp:
+	.text       start:0x801236B8 end:0x80123B10
+
+game/game_language_settings.cpp:
+	.text       start:0x80123B10 end:0x80124038
+
+game/engine_static_init_80124038.cpp:
+	.text       start:0x80124038 end:0x801240EC
+
+game/vertex_format_setup.cpp:
+	.text       start:0x801240EC end:0x80124384
+	.rodata     start:0x8026E8A8 end:0x8026E8E0
+
+game/text_fonts.cpp:
+	.text       start:0x80124384 end:0x80124704
+
+game/debug_line_segments.cpp:
+	.text       start:0x80124704 end:0x80125B3C
+	.rodata     start:0x8026E9E8 end:0x8026EA28
+
+game/fog.cpp:
+	.text       start:0x80125B3C end:0x8012658C
+
+game/actor_instance_values.cpp:
+	.text       start:0x8012658C end:0x80126960
+
+game/tree_file.cpp:
+	.text       start:0x80126960 end:0x80126BEC
+
+game/actor_tree.cpp:
+	.text       start:0x80126BEC end:0x80127114
+
+game/hot_points.cpp:
+	.text       start:0x80127114 end:0x8012757C
+
+game/material_changes.cpp:
+	.text       start:0x8012757C end:0x801275B8
+
+game/material_list.cpp:
+	.text       start:0x801275B8 end:0x80127848
+
+game/performance.cpp:
+	.text       start:0x80127848 end:0x80129BD0
+
+game/tumbling_physics.cpp:
+	.text       start:0x80129BD0 end:0x8012A600
+
+game/floating_physics.cpp:
+	.text       start:0x8012A600 end:0x8012A6E8
+
+game/effect.cpp:
+	.text       start:0x8012A6E8 end:0x8012AEDC
+
+game/particle_emitter_base.cpp:
+	.text       start:0x8012AEDC end:0x8012B0B4
+
+game/emit_simple.cpp:
+	.text       start:0x8012B0B4 end:0x8012BD28
+
+game/particle_stat_buffer.cpp:
+	.text       start:0x8012BD28 end:0x8012BD70
+
+game/spawn_particle_params.cpp:
+	.text       start:0x8012BD70 end:0x8012BDEC
+
+game/defragging_memory_manager.cpp:
+	.text       start:0x8012BDEC end:0x8012CC34
+	.rodata     start:0x8026FCF8 end:0x8026FDB8
+
+game/aux_defragging_memory_manager.cpp:
+	.text       start:0x8012CC34 end:0x8012D97C
+	.rodata     start:0x8026FE58 end:0x8026FF18
+
+game/aux_memory_test.cpp:
+	.text       start:0x8012D97C end:0x8012D9A4
+
+game/compiled_text_part.cpp:
+	.text       start:0x8012D9A4 end:0x8012E68C
+
+game/text_file_properties.cpp:
+	.text       start:0x8012E68C end:0x8012E87C
+
+game/text_value_parsing.cpp:
+	.text       start:0x8012E87C end:0x8012ECCC
+
+game/render_counter.cpp:
+	.text       start:0x8012ECCC end:0x8012ECDC
+
+game/sphere_zero.cpp:
+	.text       start:0x8012ECDC end:0x8012ECF8
+
+game/named_item_search_tree.cpp:
+	.text       start:0x8012ECF8 end:0x8012F758
+
+game/screen_sprite.cpp:
+	.text       start:0x8012F758 end:0x8013031C
+
+game/random_pick_anim_link.cpp:
+	.text       start:0x8013031C end:0x80130958
+
+game/box_collision_part.cpp:
+	.text       start:0x80130958 end:0x80131610
+
+game/x_bitmap.cpp:
+	.text       start:0x80131610 end:0x801347B0
+
+game/x_init.cpp:
+	.text       start:0x801347B0 end:0x80134800
+
+game/x_math.cpp:
+	.text       start:0x80134800 end:0x801368EC
+
+game/x_memory_heap.cpp:
+	.text       start:0x801368EC end:0x8013890C
 
 game/allocator_debug_dispatch.cpp:
 	.text       start:0x8013890C end:0x80138938

@@ -1,0 +1,444 @@
+// Vexx (GJXP51) - aux_defragging_memory_manager
+// Address: 0x8012CC34 - 0x8012D97C, 18 functions.
+
+// Empty allocation tag. Retail emits it ahead of the heap report strings.
+extern const char lbl_8026FE58[] = "";
+
+extern "C" {
+extern void* __nw__FUi(unsigned int);
+extern void __builtin_delete(void*);
+extern void* x_memcpy_pointer(void*, void*, int);
+extern int x_memcpy__FPvPCvi(void*, const void*, int);
+
+static inline int list_iter_neq(void* a, void* b) {
+    return a != b;
+}
+extern void __builtin_vec_delete(void*);
+extern void fn_8024AD00(void*, int);
+extern void fn_8023B580(void*, int);
+extern void fn_8024ADA8(void*, void*, ...);
+extern void fn_8024ADB8(void*, void*, ...);
+extern void fn_8023B660(void*);
+extern int lbl_802AA8E0[];
+struct DefragIter;
+extern void ignore_arena_count__FRCUi(const unsigned int*);
+
+struct DefragIter {
+    void* node;
+};
+
+struct DefragBlockInfo {
+    unsigned int size;
+    void* ptr;
+    void* fn;
+    void* user1;
+    void* user2;
+    int inUse;
+    DefragBlockInfo(unsigned int sz, void* p, void* f = 0, void* u1 = 0, void* u2 = 0, int iu = 0)
+        : size(sz), ptr(p), fn(f), user1(u1), user2(u2), inUse(iu) {}
+    DefragBlockInfo(void* p, void* f, void* u1, void* u2, int iu)
+        : ptr(p), fn(f), user1(u1), user2(u2), inUse(iu) {}
+    static inline void* operator new(unsigned int sz) {
+        return __nw__FUi(sz);
+    }
+};
+static inline DefragBlockInfo* block_at(void* it) { return *(DefragBlockInfo**)((char*)it + 8); }
+extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("fn_8024ADC4");
+extern void fn_8024ACFC(void*);
+extern void fn_8024AEEC(void*, void*, ...);
+extern void fn_8024AEFC(void*, void*, ...);
+extern void x_printf__FPCce(const char*, ...);
+
+struct DefragUsage {
+    char pad[48];
+    unsigned int total;
+    void* callback;
+    void* userData;
+    unsigned int used;
+};
+// printf returns int. A void declaration changes the argument schedule.
+extern int print_defrag_usage(const char*, ...) __asm__("x_printf__FPCce");
+}
+
+struct DefragAddress {
+    unsigned int value;
+    DefragAddress(unsigned int v) : value(v) {}
+};
+
+struct DefragBlock {
+    unsigned int size;
+    DefragAddress address;
+    void (*move)(unsigned int, unsigned int, unsigned int);
+    void* user1;
+    void* user2;
+    int inUse;
+    DefragBlock(unsigned int s, unsigned int a) : size(s), address(a), move(0), user1(0), user2(0), inUse(0) {}
+};
+
+struct DefragNode {
+    DefragNode* next;
+    DefragNode* prev;
+    DefragBlock* block;
+};
+
+struct DefragListIter {
+    DefragNode* node;
+    DefragBlock*& operator*() const {
+        return node->block;
+    }
+    DefragListIter& operator++() {
+        node = node->next;
+        return *this;
+    }
+    DefragListIter& operator--() {
+        node = node->prev;
+        return *this;
+    }
+    bool operator==(const DefragListIter& o) const {
+        return node == o.node;
+    }
+    bool operator!=(const DefragListIter& o) const {
+        return node != o.node;
+    }
+};
+
+struct DefragManager {
+    int base[5];
+    void* vtable;
+    char list[12];
+    char pad24[8];
+    void* pool;
+    unsigned int size;
+    void* callback;
+    void* userData;
+    int field3C;
+    int field40;
+};
+
+extern "C" {
+    extern DefragListIter defrag_begin(void*, ...) __asm__("fn_8024ADA8");
+    extern DefragListIter defrag_end(void*, ...) __asm__("fn_8024ADB8");
+    extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("fn_8024AE60");
+    extern void defrag_push(void*, DefragBlock* const&) __asm__("fn_8024AF40");
+    extern void defrag_check(void*) __asm__("fn_8024ACFC");
+    extern DefragListIter defrag_merge_b(void*, DefragListIter, ...) __asm__("fn_8012D0B0");
+    extern void* defrag_alloc_pool(int, int, const char*, int) __asm__("fn_80143708");
+}
+
+// Grow `into` by the size of `from`, then delete `from`.
+static inline void DefragAbsorb(void* list, DefragListIter into, DefragListIter from) {
+    **into = DefragBlock((*into)->size + (*from)->size, (*into)->address.value);
+    __builtin_delete(*from);
+    defrag_erase(list, from);
+}
+
+extern "C" {
+extern void fn_8023B628(void*, void*);
+extern void fn_8024AF08(void*, void*);
+extern void fn_8012CF3C(void*);
+extern int lbl_802B1688[];
+
+// 0x8012CC34 (244 bytes): fn_8012CC34 — identical to fn_8012BDEC with
+// vtable lbl_802B1688 and fn_8012CF3C.
+void fn_8012CC34(void* self, int flags) {
+    *(void**)((char*)self + 20) = lbl_802B1688;
+    fn_8012CF3C(self);
+    void* it;
+    void* end;
+    fn_8024ADA8(&it, (char*)self + 24);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        __builtin_delete(*(void**)((char*)it + 8));
+        it = *(void**)it;
+    }
+    if (*(void**)((char*)self + 44) != 0) {
+        __builtin_vec_delete(*(void**)((char*)self + 44));
+    }
+    *(int*)((char*)self + 52) = 0;
+    *(int*)((char*)self + 56) = 0;
+    *(void**)((char*)self + 44) = 0;
+    fn_8024AD00((char*)self + 24, 2);
+    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    fn_8023B660(self);
+    fn_8023B580(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
+}
+
+// 0x8012CD28 (364 bytes): fn_8012CD28 — identical to fn_8012C0B4.
+void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
+    void* node = *iterPtr;
+    DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)node + 8);
+    if (size == blk->size) {
+        *blk = DefragBlockInfo(size, blk->ptr, (void*)x_memcpy__FPvPCvi, user1, user2, 1);
+        *(void**)out = node;
+    } else {
+        void* nextNode = *(void**)node;
+        DefragBlockInfo* newBlk = new DefragBlockInfo((char*)blk->ptr + (blk->size - size), (void*)x_memcpy__FPvPCvi, user1, user2, 1);
+        DefragIter insertPos;
+        insertPos.node = nextNode;
+        DefragIter inserted = fn_8024ADC4_sret((char*)self + 24, insertPos, (newBlk->size = size, &newBlk));
+        *blk = DefragBlockInfo(blk->size - size, blk->ptr, 0, 0, 0, 0);
+        fn_8024ACFC(blk);
+        *(void**)out = inserted.node;
+    }
+    return out;
+}
+
+// 0x8012CE94 (168 bytes): fn_8012CE94 — identical to fn_8012C220.
+void fn_8012CE94(void* self) {
+    char* list = (char*)self + 24;
+    void* tmp;
+    void* it;
+    void* end;
+    fn_8024AEEC(&tmp, list);
+    fn_8024AEEC(&it, list);
+    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        char* item = *(char**)((char*)it + 8);
+        if (*(int*)(item + 20) == 0) {
+            fn_8024ACFC(item);
+        }
+        it = *(void**)it;
+    }
+}
+
+// 0x8012CF3C (372 bytes): fn_8012CF3C — identical to fn_8012C2C8.
+void fn_8012CF3C(void* self) {
+    fn_8012CE94(self);
+    x_printf__FPCce("-----HEAP DUMP BEGIN-----\n");
+    DefragUsage* usage = (DefragUsage*)self;
+    print_defrag_usage("Heap status: %d/%d or %5.3f full.\n", usage->total - usage->used, usage->total,
+                       (1.0f - (float)(usage->total - usage->used) / (float)usage->total) * 100.0f);
+    void* it;
+    void* end;
+    fn_8024AEEC(&it, (char*)self + 24);
+    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        x_printf__FPCce("[%4s]-Addr(%8X)-Size(%10d)-Fn(%8X)-Line(%4d)-File(%s)\n",
+                        block_at(it)->inUse ? "USED" : "FREE", block_at(it)->ptr, block_at(it)->size,
+                        block_at(it)->fn, block_at(it)->user2,
+                        block_at(it)->user1 ? (const char*)block_at(it)->user1 : "(null)");
+        it = *(void**)it;
+    }
+    x_printf__FPCce("------HEAP DUMP END------\n");
+}
+
+// 0x8012D0B0 (500 bytes): fn_8012D0B0 — identical to fn_8012C6D0.
+DefragListIter fn_8012D0B0(DefragManager* self, DefragListIter cur) {
+    defrag_check(*cur);
+    if (cur != defrag_begin(self->list)) {
+        DefragListIter prev = cur;
+        --prev;
+        if ((*prev)->inUse == 0) {
+            DefragAbsorb(self->list, prev, cur);
+
+            cur = prev;
+            defrag_check(*cur);
+        }
+    }
+    DefragListIter next = cur;
+    ++next;
+    if (next != defrag_end(self->list) && (*next)->inUse == 0) {
+        DefragAbsorb(self->list, cur, next);
+
+        defrag_check(*cur);
+    }
+    return cur;
+}
+
+// 0x8012D2A4 (148 bytes): fn_8012D2A4 — ctor initializing base/list members
+// and aligning arg2 up to 32 bytes.
+void* fn_8012D2A4(void* self, int a2, int a3, int a4, int a5) {
+    char s1;
+    char s2;
+    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    fn_8023B628(self, &s1);
+    fn_8023B660(self);
+    *(void**)((char*)self + 20) = lbl_802B1688;
+    fn_8024AF08((char*)self + 24, &s2);
+    int aligned = (a2 + 31) & ~31;
+    int* p = (int*)self;
+    p[12] = aligned;
+    p[13] = a3;
+    p[14] = a4;
+    p[11] = 0;
+    p[15] = 0;
+    p[16] = a5;
+    return self;
+}
+
+// 0x8012D338 (192 bytes): fn_8012D338 — allocate aligned pool via fn_80143708,
+// create 24-byte free-block descriptor, push to list at +24, and call fn_8012D0B0.
+void fn_8012D338(DefragManager* self) {
+    void* pool = defrag_alloc_pool((self->size + 31) & ~31, 0, lbl_8026FE58, 0);
+    self->pool = pool;
+    defrag_push(self->list, new DefragBlock((self->size + 31) & ~31, (unsigned int)pool));
+    defrag_merge_b(self, defrag_begin(self->list));
+}
+extern void fn_8012D754_var(void*, void*, int, ...) __asm__("fn_8012D754");
+extern void fn_8012CD28_val(void*, void*, DefragIter, int, void*, void*, ...) __asm__("fn_8012CD28");
+extern void* fn_8012D838_val(void*, DefragIter) __asm__("fn_8012D838");
+
+// 0x8012D3F8 (260 bytes): fn_8012D3F8 — allocate aligned size from free list,
+// looping with callback at self+52 until a fit is found, then split and return.
+void* fn_8012D3F8(void* self, int size, void* a3, void* a4) {
+    int aligned = (size + 31) & ~31;
+    DefragIter it;
+    DefragIter found;
+    DefragIter end;
+    unsigned int used;
+    DefragIter split;
+    fn_8024ADB8(&it, (char*)self + 24);
+retry:
+    fn_8012D754_var(&found, self, aligned);
+    it = found;
+    fn_8024ADB8(&end, (char*)self + 24);
+    if (it.node == end.node) {
+        used = *(unsigned int*)((char*)self + 60);
+        ignore_arena_count__FRCUi(&used);
+        typedef void (*DefragCb)(void*, void*, int);
+        DefragCb cb = *(DefragCb*)((char*)self + 52);
+        cb(self, *(void**)((char*)self + 56), aligned);
+        goto retry;
+    }
+    DefragIter itCopy;
+    itCopy.node = *(void* volatile*)&it.node;
+    fn_8012CD28_val(&split, self, itCopy, aligned, a3, a4);
+    *(int*)((char*)self + 60) += aligned;
+    return fn_8012D838_val(self, split);
+}
+extern void* fn_8012D838(void*, void*);
+
+// 0x8012D4FC (212 bytes): fn_8012D4FC — allocate aligned size from free list:
+// find fit via fn_8012D754, split via fn_8012CD28, add to used bytes at +60,
+// return block pointer via fn_8012D838 (or 0 if not found).
+void* fn_8012D4FC(void* self, int size, void* a3, void* a4) {
+    int aligned = (size + 31) & ~31;
+    char* list = (char*)self + 24;
+    DefragIter it;
+    DefragIter found;
+    DefragIter end;
+    DefragIter split;
+    fn_8024ADB8(&it, list);
+    fn_8012D754_var(&found, self, aligned);
+    it = found;
+    fn_8024ADB8(&end, list);
+    if (it.node == end.node) {
+        return 0;
+    }
+    fn_8012CD28_val(&split, self, it, aligned, a3, a4);
+    *(int*)((char*)self + 60) += aligned;
+    return fn_8012D838_val(self, split);
+}
+extern void* fn_8012D690(void*, void*);
+extern DefragIter fn_8012D6A0_sret(void*, void*, ...) __asm__("fn_8012D6A0");
+extern DefragIter fn_8012D0B0_sret(void*, DefragIter, ...) __asm__("fn_8012D0B0");
+
+// 0x8012D5D0 (192 bytes): fn_8012D5D0 — identical to fn_8012C9C0.
+void fn_8012D5D0(void* self, void* handle) {
+    DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012D690(self, handle);
+    *(unsigned int*)((char*)self + 60) -= blk->size;
+    *blk = DefragBlockInfo(blk->size, blk->ptr, 0, 0, 0, 0);
+    fn_8012D0B0_sret(self, fn_8012D6A0_sret(self, handle));
+}
+
+// 0x8012D690 (8 bytes): fn_8012D690 — mr r3, r4: returns the second argument
+void* fn_8012D690(void* first, void* second) {
+    return second;
+}
+
+// 0x8012D698 (8 bytes): fn_8012D698 — lwz r3, 0x4(r4): reads offset 4 of the second argument
+int fn_8012D698(void* first, void* second) {
+    return *(int*)((char*)second + 4);
+}
+
+// 0x8012D6A0 (180 bytes): fn_8012D6A0 — identical to fn_8012CA90.
+void* fn_8012D6A0(void* out, void* self, void* key) {
+    void* it;
+    void* end;
+    void* end2;
+    fn_8024ADA8(&it, (char*)self + 24);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        if (*(void**)((char*)it + 8) == key) {
+            *(void**)out = it;
+            goto done;
+        }
+        it = *(void**)it;
+    }
+    fn_8024ADB8(&end2, (char*)self + 24);
+    *(void**)out = end2;
+done:
+    return out;
+}
+
+// 0x8012D754 (228 bytes): fn_8012D754 — identical to CDefraggingMemoryManager::FindBestFit.
+void* fn_8012D754(void* out, void* self, unsigned int reqSize) {
+    char* list = (char*)self + 24;
+    void* best;
+    void* it;
+    void* end;
+    fn_8024ADB8(&best, list);
+    unsigned int bestSize = 1000000000u;
+    fn_8024ADA8(&it, list);
+    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+        char* blk = *(char**)((char*)it + 8);
+        if (*(int*)(blk + 20) == 0) {
+            fn_8024ACFC(blk);
+            unsigned int sz = **(unsigned int**)((char*)it + 8);
+            if (sz >= reqSize && bestSize > sz) {
+                best = it;
+                bestSize = sz;
+            }
+        }
+        it = *(void**)it;
+    }
+    *(void**)out = best;
+    return out;
+}
+
+// 0x8012D838 (12 bytes): fn_8012D838 — lwz r9, 0(r4); lwz r3, 0x8(r9)
+void* fn_8012D838(void* first, void* second) {
+    void* node = *(void**)second;
+    return *(void**)((char*)node + 8);
+}
+
+// 0x8012D844 (8 bytes): fn_8012D844 — li r3, 0: returns null/zero
+void* fn_8012D844(void) {
+    return 0;
+}
+extern void SMEM_StackPushMarker__Fv();
+extern void* SMEM_StackAlloc__Fi(int);
+extern void SMEM_StackPopToMarker__Fv();
+extern void fn_801439DC(void*, void*, int, int);
+
+// 0x8012D84C (156 bytes): fn_8012D84C — aligned write helper: if src or size
+// is not 32-byte aligned, copy into aligned SMEM buffer and write via
+// fn_801439DC; else write directly.
+void fn_8012D84C(void* self, void* dst, void* src, int size) {
+    if (((unsigned int)src & 31) != 0 || (size & 31) != 0) {
+        SMEM_StackPushMarker__Fv();
+        unsigned int raw = (unsigned int)SMEM_StackAlloc__Fi((size + 63) & ~31);
+        void* aligned = (void*)((raw + 31) & ~31);
+        x_memcpy_pointer(aligned, src, size);
+        fn_801439DC(aligned, dst, (size + 31) & ~31, 0);
+        SMEM_StackPopToMarker__Fv();
+    } else {
+        fn_801439DC(src, dst, size, 0);
+    }
+}
+extern void fn_80143AA4(void*, void*, int);
+
+// 0x8012D8E8 (148 bytes): fn_8012D8E8 — if dst or size is not 32-byte aligned,
+// read into aligned SMEM temp buffer and memcpy; else read directly.
+void fn_8012D8E8(void* self, void* dst, void* src, int size) {
+    if (((unsigned int)dst & 31) != 0 || (size & 31) != 0) {
+        SMEM_StackPushMarker__Fv();
+        int allocSize = (size + 63) & ~31;
+        void* aligned = (void*)(((unsigned int)SMEM_StackAlloc__Fi(allocSize) + 31) & ~31);
+        fn_80143AA4(aligned, src, (size + 31) & ~31);
+        x_memcpy_pointer(dst, aligned, size);
+        SMEM_StackPopToMarker__Fv();
+    } else {
+        fn_80143AA4(dst, src, size);
+    }
+}
+}

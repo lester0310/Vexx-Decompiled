@@ -13,7 +13,7 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Units](https://img.shields.io/badge/Game%20units-1895%20%2F%201978%20(95.8%25)-2ea44f?style=flat-square)
+![Units](https://img.shields.io/badge/Game%20units-1920%20%2F%202014%20(95.3%25)-2ea44f?style=flat-square)
 ![Functions](https://img.shields.io/badge/Game%20functions-4503%20%2F%2010260%20(43.9%25)-3fb950?style=flat-square)
 ![Code](https://img.shields.io/badge/Game%20code-30.2%25-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
@@ -177,13 +177,13 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 1,895 | 1,978 | 95.8% |
+| Units configured `Matching` | 1,920 | 2,014 | 95.3% |
 | Functions | 4,503 | 10,260 | 43.9% |
 | Code bytes (ObjDiff matched) | 715,516 | 2,366,308 | 30.2% |
 | `main.dol` SHA-1 | — | — | OK |
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 2,147 units, 10,715 functions and 2,440,192 code bytes.
+libraries, the report has 2,186 units, 10,715 functions and 2,440,192 code bytes.
 <!-- progress:end -->
 
 Many early units are small single-function splits, which is why units run well ahead of

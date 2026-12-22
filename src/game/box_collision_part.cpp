@@ -1,0 +1,384 @@
+// Vexx (GJXP51) - box_collision_part
+// Address: 0x80130958 - 0x80131610, 9 functions.
+
+// Vexx (GJXP51) - Span 9: fog_debug_fonts_spatial_trees_suite
+// Address: 0x801236B8 - 0x8013890C (size 0x15254, 86,612 bytes)
+// Functions: 350 functions
+
+namespace Rendering {
+class CBufferedLineSegmentVertexes {
+public:
+    void Render();
+};
+}
+
+extern "C" {
+extern void __builtin_delete(void*);
+ extern int fn_80125ACC(int, void*, void*, int);
+extern float x_sqrt__Ff(float);
+
+void* fn_8012595C(void* self);
+
+void fn_80125990(void* self, unsigned int flags);
+
+void fn_80125A1C(void* self, float x, float y, float z, const int* color);
+extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
+extern const float* fn_0x8022DBB4(const float*, const float*);
+
+// 0x80130958 (764 bytes): fn_80130958
+void fn_80130958(void* centerArg, void* sizeArg, void* color) {
+    const float* center = (const float*)centerArg;
+    const float* size = (const float*)sizeArg;
+    int c = *(const int*)color;
+    char buffer[808];
+    fn_8012595C(buffer);
+    float corner[3];
+    corner[0] = center[0] - size[0] * 0.5f;
+    corner[1] = center[1] - size[1] * 0.5f;
+    corner[2] = center[2] - size[2] * 0.5f;
+    float x = corner[0], y = corner[1], z = corner[2];
+    int tmp;
+    for (int i = 0; i < 2; i++) {
+        float px = i * size[0] + x;
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z, &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z, &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z, &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y + size[1], z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z + size[2], &tmp);
+        tmp = c;
+        fn_80125A1C(buffer, px, y, z, &tmp);
+    }
+    tmp = c;
+    fn_80125A1C(buffer, x, y, z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y, z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x, y + size[1], z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y + size[1], z, &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x, y + size[1], z + size[2], &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y + size[1], z + size[2], &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x, y, z + size[2], &tmp);
+    tmp = c;
+    fn_80125A1C(buffer, x + size[0], y, z + size[2], &tmp);
+    fn_80125990(buffer, 2);
+}
+extern int fn_800B5E50(void*, const void*, const void*, const void*, float);
+extern int fn_800B59F4(void*, const void*, const void*, const void*, float);
+extern int fn_800B5540(void*, const void*, const void*, const void*, float);
+extern void fn_8011B008(void*, void*, int);
+
+struct SweepVec {
+    float x, y, z;
+    SweepVec() {}
+    SweepVec(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Set(float a, float b, float c) {
+        x = a;
+        y = b;
+        z = c;
+    }
+};
+
+struct SweepHit {
+    float t;
+    SweepVec point;
+    int pad[4];
+    void SetPoint(const SweepVec& p) { point = p; }
+};
+
+struct SweepBox {
+    char pad0[0x38];
+    SweepVec size;
+};
+
+struct SweepCollision {
+    char pad0[0x24];
+    SweepVec normal;
+};
+
+// 0x80130C54 (1148 bytes): fn_80130C54 — 3-axis AABB sphere sweep collision test.
+int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const SweepVec* vel, float radius) {
+    if (radius == 0.0f) radius = 0.01f;
+    float reach = radius + 0.01f;
+    int found = 0;
+    SweepHit hit;
+    SweepVec normal(0.0f, 0.0f, 0.0f);
+    if (vel->x < 0.0f) {
+        if (pos->x + vel->x - reach <= self->size.x) {
+            if (fn_800B5E50(&hit, pos, vel, &self->size, radius)) {
+                found = 1;
+                normal.Set(1.0f, 0.0f, 0.0f);
+            }
+        }
+    } else if (vel->x > 0.0f) {
+        if (pos->x + vel->x + reach >= -self->size.x) {
+            SweepVec start(-pos->x, pos->y, pos->z);
+            SweepVec move(-vel->x, vel->y, vel->z);
+            if (fn_800B5E50(&hit, &start, &move, &self->size, radius)) {
+                found = 1;
+                SweepVec p = hit.point;
+                p.x = -p.x;
+                hit.SetPoint(p);
+                normal.Set(-1.0f, 0.0f, 0.0f);
+            }
+        }
+    }
+    if (!found) {
+        if (vel->y < 0.0f) {
+            if (pos->y + vel->y - reach <= self->size.y) {
+                if (fn_800B59F4(&hit, pos, vel, &self->size, radius)) {
+                    found = 1;
+                    normal.Set(0.0f, 1.0f, 0.0f);
+                }
+            }
+        } else if (vel->y > 0.0f) {
+            if (pos->y + vel->y + reach >= -self->size.y) {
+                SweepVec start(pos->x, -pos->y, pos->z);
+                SweepVec move(vel->x, -vel->y, vel->z);
+                if (fn_800B59F4(&hit, &start, &move, &self->size, radius)) {
+                    found = 1;
+                    SweepVec p = hit.point;
+                    p.y = -p.y;
+                    hit.SetPoint(p);
+                    normal.Set(0.0f, -1.0f, 0.0f);
+                }
+            }
+        }
+    }
+    if (!found) {
+        if (vel->z < 0.0f) {
+            if (pos->z + vel->z - reach <= self->size.z) {
+                if (fn_800B5540(&hit, pos, vel, &self->size, radius)) {
+                    found = 1;
+                    normal.Set(0.0f, 0.0f, 1.0f);
+                }
+            }
+        } else if (vel->z > 0.0f) {
+            if (pos->z + vel->z + reach >= -self->size.z) {
+                SweepVec start(pos->x, pos->y, -pos->z);
+                SweepVec move(vel->x, vel->y, -vel->z);
+                if (fn_800B5540(&hit, &start, &move, &self->size, radius)) {
+                    found = 1;
+                    SweepVec p = hit.point;
+                    p.z = -p.z;
+                    hit.SetPoint(p);
+                    normal.Set(0.0f, 0.0f, -1.0f);
+                }
+            }
+        }
+    }
+    if (found) {
+        fn_8011B008(col, &hit, 0);
+        col->normal = normal;
+    }
+    return found;
+}
+extern const float lbl_802703C0;
+
+// 0x801310D0 (468 bytes): fn_801310D0 — signed distance from point to box.
+float fn_801310D0(const void* box, const float* pt) {
+    float dx = (pt[0] <= lbl_802703C0) ? (-pt[0] - *(const float*)((const char*)box + 0x38)) : (pt[0] - *(const float*)((const char*)box + 0x38));
+    float dy = (pt[1] <= lbl_802703C0) ? (-pt[1] - *(const float*)((const char*)box + 0x3C)) : (pt[1] - *(const float*)((const char*)box + 0x3C));
+    float dz = (pt[2] <= lbl_802703C0) ? (-pt[2] - *(const float*)((const char*)box + 0x40)) : (pt[2] - *(const float*)((const char*)box + 0x40));
+    float res;
+    if (dx <= lbl_802703C0 && dy <= lbl_802703C0 && dz <= lbl_802703C0) {
+        res = *max__H1Zf_5x_stdRCX01T1_RCX01(&dx, fn_0x8022DBB4(&dy, &dz));
+    } else if (dx <= lbl_802703C0) {
+        if (dy <= lbl_802703C0) {
+            res = dz;
+        } else if (dz <= lbl_802703C0) {
+            res = dy;
+        } else {
+            res = x_sqrt__Ff(dy * dy + dz * dz);
+        }
+    } else if (dy <= lbl_802703C0) {
+        if (dx <= lbl_802703C0) {
+            res = dz;
+        } else if (dz <= lbl_802703C0) {
+            res = dx;
+        } else {
+            res = x_sqrt__Ff(dx * dx + dz * dz);
+        }
+    } else if (dz <= lbl_802703C0) {
+        if (dx <= lbl_802703C0) {
+            res = dy;
+        } else if (dy <= lbl_802703C0) {
+            res = dx;
+        } else {
+            res = x_sqrt__Ff(dx * dx + dy * dy);
+        }
+    } else {
+        res = x_sqrt__Ff(dx * dx + dy * dy + dz * dz);
+    }
+    return res;
+}
+
+// 0x801312A4 (252 bytes): fn_801312A4 — AABB vs sphere intersection with
+// closest-point output to *out.
+int fn_801312A4(void* self, float* out, const float* pt, float r) {
+    float ex = *(float*)((char*)self + 56);
+    float px = pt[0];
+    int hit = 0;
+    float py = pt[1];
+    float pz = pt[2];
+    float distSq = 0.0f;
+    float dx, dy, dz;
+    if (px < -ex) {
+        dx = px + ex;
+        distSq += dx * dx;
+    } else if (px > ex) {
+        dx = px - ex;
+        distSq += dx * dx;
+    } else {
+        dx = distSq;
+    }
+    float ey = *(float*)((char*)self + 60);
+    if (py < -ey) {
+        dy = py + ey;
+        distSq += dy * dy;
+    } else if (py > ey) {
+        dy = py - ey;
+        distSq += dy * dy;
+    } else {
+        dy = 0.0f;
+    }
+    float ez = *(float*)((char*)self + 64);
+    if (pz < -ez) {
+        dz = pz + ez;
+        distSq += dz * dz;
+    } else if (pz > ez) {
+        dz = pz - ez;
+        distSq += dz * dz;
+    } else {
+        dz = 0.0f;
+    }
+    if (distSq <= r * r) {
+        hit = 1;
+        out[0] = pt[0] - dx;
+        out[1] = pt[1] - dy;
+        out[2] = pt[2] - dz;
+    }
+    return hit;
+}
+extern void* __ct__14CCollisionPartFQ214CCollisionPart8KindType(void*, int);
+extern char lbl_802B1758[];
+extern float lbl_802703CC;
+
+// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv — base ctor with
+// kind 2, install lbl_802B1758 at +52, set the three floats at +56..64
+// from lbl_802703CC; return self.
+void* __ct__17CBoxCollisionPartFv(void* self) {
+    __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 2);
+    *(void**)((char*)self + 52) = lbl_802B1758;
+    float v = lbl_802703CC;
+    volatile float* p = (volatile float*)((char*)self + 56);
+    p[1] = v;
+    p[2] = v;
+    *(volatile float*)((char*)self + 56) = v;
+    return self;
+}
+
+// 0x801313F8 (80 bytes): fn_801313F8 — store 2 * length of the vector
+// at +56/+60/+64 into +44.
+void fn_801313F8(void* self) {
+    float y = *(float*)((char*)self + 56);
+    char* base = (char*)self + 56;
+    float x = *(float*)(base + 4);
+    float z = *(float*)(base + 8);
+    float len = y * y + x * x + z * z;
+    *(float*)((char*)self + 44) = x_sqrt__Ff(len) * 2.0f;
+}
+
+static inline bool aabb_axis_in(float v, float e) {
+    return v >= -e && v <= e;
+}
+
+// 0x80131448 (172 bytes): fn_80131448 — point-in-AABB test on X/Y/Z.
+int fn_80131448(void* self, const float* pt) {
+    int res = 0;
+    if (aabb_axis_in(pt[0], *(float*)((char*)self + 56)) &&
+        aabb_axis_in(pt[1], *(float*)((char*)self + 60)) &&
+        aabb_axis_in(pt[2], *(float*)((char*)self + 64))) {
+        res = 1;
+    }
+    return res;
+}
+extern float lbl_802703D0;
+
+// 0x801314F4 (120 bytes): fn_801314F4 — build three stack buffers
+// (global-filled, doubled vector, arg field) and call fn_80130958.
+void fn_801314F4(void* self, void* arg) {
+    struct Vec {
+        volatile float x, y, z, w;
+    };
+    // Keep the color and both vectors together at offsets 0, 8 and 24.
+    struct Box {
+        int color;
+        int pad;
+        Vec origin;
+        float size[4];
+    } box;
+    box.color = *(int*)arg;
+    Vec* origin = &box.origin;
+    origin->x = lbl_802703D0;
+    origin->z = lbl_802703D0;
+    origin->y = lbl_802703D0;
+    struct Extents {
+        float x;
+        volatile float y;
+        float z;
+    };
+    Extents* ext = (Extents*)((char*)self + 56);
+    box.size[0] = ext->x * 2.0f;
+    box.size[1] = ext->y * 2.0f;
+    box.size[2] = ext->z * 2.0f;
+    fn_80130958(origin, &box.size, &box.color);
+}
+
+// 0x8013156C (164 bytes): fn_8013156C — AABB vs sphere intersection test:
+// sum squared distance outside [-ext, +ext] on X/Y/Z and compare <= r*r.
+int fn_8013156C(void* self, float* pt, float r) {
+    // Literal zero: a named extern constant changes the f11/f12 allocation.
+    float distSq = 0.0f;
+    float ex = *(float*)((char*)self + 56);
+    float px = pt[0];
+    float py = pt[1];
+    float pz = pt[2];
+    if (px < -ex) {
+        float d = px + ex;
+        distSq += d * d;
+    } else if (px > ex) {
+        float d = px - ex;
+        distSq += d * d;
+    }
+    float ey = *(float*)((char*)self + 60);
+    if (py < -ey) {
+        float d = py + ey;
+        distSq += d * d;
+    } else if (py > ey) {
+        float d = py - ey;
+        distSq += d * d;
+    }
+    float ez = *(float*)((char*)self + 64);
+    if (pz < -ez) {
+        float d = pz + ez;
+        distSq += d * d;
+    } else if (pz > ez) {
+        float d = pz - ez;
+        distSq += d * d;
+    }
+    return distSq <= r * r;
+}
+}

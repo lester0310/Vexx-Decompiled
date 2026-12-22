@@ -12,16 +12,27 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] fn_8022b8e0 | 100.0% | 1/1 fn | 152 B | ready to promote
+- [x] box_collision_part | 100.0% | 9/9 fn | 3.2 KB | ready to promote
+- [ ] x_bitmap | 100.0% | 33/34 fn | 12.4 KB | next: `fn_801319D8` 100.0% (808 B)
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
+- [ ] actor_tree | 99.8% | 10/11 fn | 1.3 KB | next: `__pp__Q210CActorTree18CConstDeepIteratorFv` 98.4% (152 B)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] enemies_ccreature_core | 99.8% | 77/84 fn | 6.2 KB | next: `fn_801CF50C` 99.9% (224 B) | PS2 name: `CCreature::PlayAnimationOverlay` (high)
 - [ ] resource_pak_release | 99.8% | 0/2 fn | 704 B | next: `fn_0x80227F8C` 99.8% (352 B)
+- [ ] random_pick_anim_link | 99.7% | 13/14 fn | 1.6 KB | next: `fn_8013031C` 98.8% (336 B) | PS2 name: `CAnimLink::GetNext` (high)
 - [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B)
+- [ ] x_memory_heap | 99.7% | 28/30 fn | 8.0 KB | next: `fn_801380B8` 99.0% (484 B) | PS2 name: `x_fn_hmalloc_top` (high)
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
-- [ ] fog_debug_fonts_spatial_trees_suite | 99.3% | 332/350 fn | 84.6 KB | next: `fn_801319D8` 100.0% (808 B)
+- [ ] tumbling_physics | 99.0% | 6/7 fn | 2.5 KB | next: `fn_80129C90` 98.6% (1.8 KB) | PS2 name: `CAngularPhysics::Update` (high)
+- [ ] performance | 99.0% | 18/21 fn | 8.9 KB | next: `fn_80129590` 98.3% (1.1 KB)
+- [ ] fog | 98.6% | 21/22 fn | 2.6 KB | next: `fn_80125E54` 95.3% (796 B)
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
+- [ ] x_math | 97.6% | 27/31 fn | 8.2 KB | next: `x_sincos__FfRfRf` 99.5% (328 B)
+- [ ] game_language_settings | 97.4% | 5/6 fn | 1.3 KB | next: `fn_80123C10` 96.1% (884 B)
+- [ ] effect | 97.3% | 3/4 fn | 2.0 KB | next: `Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars` 97.0% (1.7 KB)
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
+- [ ] screen_sprite | 95.2% | 13/15 fn | 2.9 KB | next: `fn_8012F884` 95.8% (1.7 KB)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] fn_80227A94 | 94.5% | 2/3 fn | 1.2 KB | next: `fn_80227A94` 92.3% (920 B)
 - [ ] sdk_os_alarm | 92.7% | 5/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery

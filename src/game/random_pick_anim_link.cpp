@@ -1,0 +1,272 @@
+// Vexx (GJXP51) - random_pick_anim_link
+// Address: 0x8013031C - 0x80130958, 14 functions.
+
+extern "C" {
+extern void* __nw__FUi(unsigned int);
+extern void __builtin_delete(void*);
+extern int x_rand__Fv();
+extern const float lbl_80270340;
+
+struct PickVector {
+    void* alloc;
+    void** first;
+    void** last;
+
+    unsigned int size() const { return (unsigned int)(last - first); }
+    void*& operator[](unsigned int i) { return first[i]; }
+};
+
+struct RandomPick {
+    int mode; // 0: fixed index, 1: random, 2: cycle
+    unsigned int index;
+    int field8;
+    PickVector items;
+};
+
+// 0x8013031C (336 bytes): fn_8013031C — select element from vector at self+0xc
+// according to mode at self+0 (0=fixed, 1=random, 2=sequential wrap).
+void* fn_8013031C(void* self) {
+    RandomPick* s = (RandomPick*)self;
+    void* result = 0;
+    if (s->mode == 0) {
+        result = s->items[s->index];
+    } else if (s->mode == 1) {
+        PickVector& v = s->items;
+        if (v.last > v.first) {
+            s->index = (int)((float)x_rand__Fv() * lbl_80270340 * (float)v.size()) % v.size();
+            result = v[s->index];
+        }
+    } else if (s->mode == 2) {
+        PickVector& v = s->items;
+        result = v[s->index];
+        if (v.last > v.first) {
+            s->index = (s->index + 1) % v.size();
+        } else {
+            s->index = 0;
+        }
+    }
+    return result;
+}
+// 0x8013046C (28 bytes): fn_8013046C — self-return keeps the destination
+// pseudo live so ProDG emits retail's mr r11,r3 base copy; stores go through
+// r11 in retail order [4] (lbl_802B1730) then [0].
+extern const char lbl_802B1730[];
+
+void* fn_8013046C(void* self) {
+    char* base = (char*)self;
+    *(void**)(base + 4) = (void*)lbl_802B1730;
+    *(int*)base = 0;
+    return self;
+}
+extern void fn_801305D4(void*, int);
+
+// 0x80130488 (92 bytes): fn_80130488 — install lbl_802B1730 at +4,
+// release the link at +0 via fn_801305D4(link, 3), then delete self
+// when flag & 1.
+void fn_80130488(void* self, unsigned int flag) {
+    *(void**)((char*)self + 4) = (void*)lbl_802B1730;
+    void* link = *(void**)self;
+    if (link != 0) {
+        fn_801305D4(link, 3);
+    }
+    if (flag & 1) {
+        __builtin_delete(self);
+    }
+}
+
+// 0x801304E4 (12 bytes): fn_801304E4 — li r0, 0; stw r0, 0(r3)
+void fn_801304E4(void* self) {
+    *(int*)self = 0;
+}
+extern void* fn_8013058C(void*);
+extern int fn_801306B4(void*, void*, int);
+
+// 0x801304F0 (88 bytes): fn_801304F0 — lazily allocate/construct the
+// object at self[0] (28 bytes, fn_8013058C), then fn_801306B4(obj,
+// arg, 100).
+void fn_801304F0(void* self, void* arg) {
+    if (*(void**)self == 0) {
+        *(void**)self = fn_8013058C(__nw__FUi(28));
+    }
+    fn_801306B4(*(void**)self, arg, 100);
+}
+
+// 0x80130548 (68 bytes): fn_80130548 — when the link at self[0] is non-null,
+// release it via fn_801305D4(link, 3) (which deletes it), then zero self[0].
+// The loaded link doubles as the compare value and the call's first argument
+// (retail: lwz r3,0(r31); cmpwi r3,0; bl with r3 still holding the link).
+void fn_80130548(void* self) {
+    void* link = *(void**)self;
+    if (link != 0) {
+        fn_801305D4(link, 3);
+    }
+    *(void**)self = 0;
+}
+extern void fn_8024B72C(void*, void*);
+
+// 0x8013058C (72 bytes): fn_8013058C — CAnimLink ctor (suggested name): zero
+// self[0], self[4] and self[8], then init the container at self+12 via
+// fn_8024B72C(self+12, &slot); returns self.
+void* fn_8013058C(void* self) {
+    volatile int* p = (volatile int*)self;
+    char a;
+    char* pa = &a;
+    p[2] = 0;
+    char* container = (char*)self + 12;
+    p[0] = 0;
+    p[1] = 0;
+    fn_8024B72C(container, pa);
+    return self;
+}
+extern void fn_8024B56C(void*, int);
+extern void fn_80130620(void*);
+
+// 0x801305D4 (76 bytes): fn_801305D4 — CAnimLink dtor (suggested name):
+// fn_80130620(self), release the container at self+12 via fn_8024B56C(self+12,
+// 2), then delete self when the low bit of the flag argument is set.
+void fn_801305D4(void* self, int flags) {
+    fn_80130620(self);
+    fn_8024B56C((char*)self + 12, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
+}
+extern void fn_80130790(void*);
+extern void fn_8024B754(void*);
+
+struct VecHdr {
+    int dummy;
+    void*** start;
+    void*** end;
+
+    void*** Begin() const { return start; }
+    void*** End() const { return end; }
+};
+
+struct GraphNodeHeader {
+    int pad[3];
+    VecHdr edges;
+};
+
+// 0x80130620 (148 bytes): fn_80130620 — if bit 1 of self[8] is set call
+// fn_80130790, then virtual-delete and pop every item in vector at self+12.
+void fn_80130620(void* self) {
+    if (*(int*)((char*)self + 8) & 2) {
+        fn_80130790(self);
+    }
+    while (((GraphNodeHeader*)self)->edges.End() > ((GraphNodeHeader*)self)->edges.Begin()) {
+        void*** end = ((GraphNodeHeader*)self)->edges.End();
+        char* item = (char*)end[-1];
+        if (item != 0) {
+            char* vt = *(char**)(item + 4);
+            short delta = *(short*)(vt + 8);
+            void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
+            fn(item + delta, 3);
+        }
+        fn_8024B754(&((GraphNodeHeader*)self)->edges);
+    }
+}
+extern void fn_80130710(void*);
+extern void fn_8024B764(void*, void*);
+
+// 0x801306B4 (92 bytes): fn_801306B4 — when arg is non-null, insert it
+// into the vector at self+12 via fn_8024B764, then fn_80130710 and
+// return (end - start) >> 2.
+int fn_801306B4(void* self, void* arg, int count) {
+    void* tmp = arg;
+    if (arg != 0) {
+        fn_8024B764((char*)self + 12, &tmp);
+    }
+    fn_80130710(self);
+    char* base = (char*)self + 12;
+    return (*(int*)(base + 8) - *(int*)(base + 4)) >> 2;
+}
+extern int fn_80130810(void*, void*);
+
+// 0x80130710 (128 bytes): fn_80130710 — clear bit 1 at +8, scan the
+// word vector at +12; set bit 1 and stop at the first entry whose
+// field 0 is self or for which fn_80130810 returns non-zero.
+void fn_80130710(void* self) {
+    *(int*)((char*)self + 8) &= ~2;
+    VecHdr* vec = &((GraphNodeHeader*)self)->edges;
+    void*** p = vec->Begin();
+    while (p != ((GraphNodeHeader*)self)->edges.End()) {
+        void** entry = *p;
+        void* node = *entry;
+        if (node == self || fn_80130810(node, self) != 0) {
+            *(int*)((char*)self + 8) |= 2;
+            break;
+        }
+        p++;
+    }
+}
+extern void fn_801308C0(void*, void*);
+
+// 0x80130790 (128 bytes): fn_80130790 — walk the word vector at +12,
+// zeroing entries whose field 0 is self and calling fn_801308C0 on
+// the rest, then clear bit 1 at +8.
+void fn_80130790(void* self) {
+    VecHdr* vec = &((GraphNodeHeader*)self)->edges;
+    void*** p = vec->Begin();
+    while (p != ((GraphNodeHeader*)self)->edges.End()) {
+        void** entry = *p;
+        void* node = *entry;
+        if (node == self) {
+            *entry = 0;
+        } else {
+            fn_801308C0(node, self);
+        }
+        p++;
+    }
+    *(int*)((char*)self + 8) &= ~2;
+}
+
+// 0x80130810 (176 bytes): fn_80130810 — recursive reachability test for target
+// guarded by visited bit 0 in self[8].
+int fn_80130810(void* self, void* target) {
+    unsigned int flags = *(unsigned int*)((char*)self + 8);
+    int result = 0;
+    if (flags & 1) {
+        return target == self;
+    }
+    *(unsigned int*)((char*)self + 8) = flags | 1;
+    if (target == self) {
+        result = 1;
+    } else {
+        VecHdr* vec = &((GraphNodeHeader*)self)->edges;
+        void*** it = vec->Begin();
+        if (it != ((GraphNodeHeader*)self)->edges.End()) {
+            do {
+                void** entry = *it++;
+                result = fn_80130810(*entry, target);
+                if (result != 0) {
+                    break;
+                }
+            } while (it != ((GraphNodeHeader*)self)->edges.End());
+        }
+    }
+    *(unsigned int*)((char*)self + 8) &= ~1u;
+    return result;
+}
+
+// 0x801308C0 (152 bytes): fn_801308C0 — recursive unlink of target from graph
+// nodes guarded by visited bit 0 in self[8].
+void fn_801308C0(void* self, void* target) {
+    unsigned int flags = *(unsigned int*)((char*)self + 8);
+    if ((flags & 1) == 0) {
+        *(unsigned int*)((char*)self + 8) = flags | 1;
+        VecHdr* vec = &((GraphNodeHeader*)target)->edges;
+        void*** it = vec->Begin();
+        while (it != ((GraphNodeHeader*)target)->edges.End()) {
+            void** entry = *it;
+            if (*entry == target) {
+                *entry = 0;
+            } else {
+                fn_801308C0(*entry, target);
+            }
+            it++;
+        }
+        *(unsigned int*)((char*)self + 8) &= ~1u;
+    }
+}
+}

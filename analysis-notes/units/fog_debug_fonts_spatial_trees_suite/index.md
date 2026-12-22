@@ -1,13 +1,16 @@
 ---
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
-status: in-progress
-score: 308/350
+status: split
+score: 314/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
 
 # fog_debug_fonts_spatial_trees_suite
+
+**Split into 37 units on 2026-12-21.** This page is the history up to that point; new attempts go in the new
+units' own pages. List and boundaries: [session note](../../sessions/2026-12-21-fog-suite-file-boundaries.md).
 
 Span 9 monolith: 0x801236B8 – 0x8013890C (0x15254, 86,612 B), 350 functions.
 Fog effects, debug fonts/render counters, buffered line segments, spatial
@@ -563,3 +566,8 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
 
 - build/GJXP51/asm/auto_01_801236B8_text.s (retail disassembly)
 - analysis-notes/evidence/compiler-lever-playbook.md
+- 2026-12-21: split into 37 units: 314/350 strict (none lost), 25 units promoted. Six more functions pass because four units
+  now own their constants (`vertex_format_setup`, `debug_line_segments` and the two memory managers).
+  **Correction:** the "lint 0 blocking" results reported here and in this day's commit messages were wrong. The path was
+  passed as `src/game/...`, so `lint_fakes.py` printed `MISSING` and checked nothing. The old file had 1,112 blocking
+  findings, nearly all byte-offset casts. Pass `game/<unit>.cpp`.

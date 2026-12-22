@@ -1,31 +1,60 @@
-# Real file boundaries inside fog_debug_fonts_spatial_trees_suite
+# Splitting fog_debug_fonts_spatial_trees_suite into its source files
 
-**Finding.** Retail `.rodata` for this unit's address range holds 11 copies of the header string
-"Blocking on an async load for CRC=%x." (one copy per including source file, see the playbook). The first
-copy sits before the first constant the unit uses, so it probably belongs to the previous file. The unit therefore covers about ten or more original source files.
+`fog_debug_fonts_spatial_trees_suite` (0x801236B8-0x8013890C, 350 functions) was 37 files' worth of code in one unit.
+It is now 37 units, 25 of them promoted, 314/350 functions strict.
 
-Function numbers are the order in the retail object, from 0. The exact edges between groups are not proven:
-functions that use no constants could belong to either neighbour. "Code-identical" means only pooled literals fail.
+## How the boundaries were found
 
-| Functions | First .. last function that uses constants | Strict | Code-identical | Open |
-|---|---|---|---|---|
-| 0-4 | `fn_801236B8` .. `fn_80123C10` | 4 | 0 | `fn_80123C10` |
-| 11 | `fn_801240EC` | 0 | 1 | none |
-| 12-50 | `fn_80124208` .. `fn_8012658C` | 33 | 5 | `fn_80125E54` |
-| 58-61 | `fn_80126960` .. `fn_80126BEC` | 4 | 0 | none |
-| 72-104 | `CreateByParsing__9CHotPoint...` .. `fn_80129A44` | 28 | 1 | `fn_80127D08`, `fn_801282E4`, `fn_801288DC`, `fn_80129590` |
-| 108-118 | `fn_80129BD0` .. `Spawn__7CEffect...` | 9 | 0 | `fn_80129C90`, `Spawn__7CEffect...` |
-| 121-122 | `Clear__7CEffectFv` .. `fn_8012AEDC` | 2 | 0 | none |
-| 124-131 | `fn_8012B010` .. `fn_8012B6A8` | 8 | 0 | none |
-| 140-216 | `Clear__14CSpawnParticleFf` .. `fn_8012F884` | 74 | 2 | `fn_8012F884` |
-| 219-337 | `fn_801300AC` .. `x_DumpHeapInfo2` | 96 | 13 | ten, including all four assembly functions |
+- Every original file in this range has one copy of the `x_debug.hpp` path string and "OS HALTED in DebugHalt()"
+  near the start of its `.rodata`. Counting those pairs gives the number of files in each stretch.
+- Files that include the resource header also carry "Blocking on an async load for CRC=%x." later in their constants.
+- `.ctors` entries point at each file's static constructor, which sits at the end of its `.text`. They end files after
+  `fn_80123AB8`/`fn_80123AE4`, `fn_8012400C`, `fn_801240C0`, `fn_80129BA4` and `fn_801368C0`.
 
-The last group has no header strings between its functions, so it may be several files too (bitmap, math, memory).
-Open but outside the table: `__pp__Q210CActorTree18CConstDeepIteratorFv`.
-`fn_801288DC` became code-identical later the same day (308 strict, 23 code-identical, 19 open).
+**What is inferred.** The number of files comes from the constants. Where neighbouring functions use no constants, the exact
+edge was chosen by class (for example `CAnimLink` was put with `random_pick_anim_link`). File names are descriptive, not original.
 
-**Why it matters.** `verify_unit.py` accepts a literal only when the unit's whole `.rodata` is byte-identical. As one unit,
-that needs every constant, string and table of all these files in order. Split along these lines, each file only needs its own.
+## Files
 
-**Not done.** No split was made. It changes `config/GJXP51/splits.txt` and `configure.py`, and it redefines the unit.
-The four assembly functions stay open in whichever file holds them.
+| File | Functions | Strict | State |
+|---|---|---|---|
+| `debug_stat_counters` | 0x801236B8-0x80123B10 | 3/3 | Matching |
+| `game_language_settings` | 0x80123B10-0x80124038 | 5/6 | open |
+| `engine_static_init_80124038` | 0x80124038-0x801240EC | 2/2 | Matching |
+| `vertex_format_setup` | 0x801240EC-0x80124384 | 4/4 | Matching |
+| `text_fonts` | 0x80124384-0x80124704 | 5/5 | Matching |
+| `debug_line_segments` | 0x80124704-0x80125B3C | 8/8 | Matching |
+| `fog` | 0x80125B3C-0x8012658C | 19/22 | open |
+| `actor_instance_values` | 0x8012658C-0x80126960 | 8/8 | Matching |
+| `tree_file` | 0x80126960-0x80126BEC | 3/3 | Matching |
+| `actor_tree` | 0x80126BEC-0x80127114 | 10/11 | open |
+| `hot_points` | 0x80127114-0x8012757C | 9/9 | Matching |
+| `material_changes` | 0x8012757C-0x801275B8 | 1/1 | Matching |
+| `material_list` | 0x801275B8-0x80127848 | 5/5 | Matching |
+| `performance` | 0x80127848-0x80129BD0 | 16/21 | open |
+| `tumbling_physics` | 0x80129BD0-0x8012A600 | 6/7 | open |
+| `floating_physics` | 0x8012A600-0x8012A6E8 | 3/3 | Matching |
+| `effect` | 0x8012A6E8-0x8012AEDC | 3/4 | open |
+| `particle_emitter_base` | 0x8012AEDC-0x8012B0B4 | 4/4 | Matching |
+| `emit_simple` | 0x8012B0B4-0x8012BD28 | 13/13 | Matching |
+| `particle_stat_buffer` | 0x8012BD28-0x8012BD70 | 1/1 | Matching |
+| `spawn_particle_params` | 0x8012BD70-0x8012BDEC | 1/1 | Matching |
+| `defragging_memory_manager` | 0x8012BDEC-0x8012CC34 | 14/14 | Matching |
+| `aux_defragging_memory_manager` | 0x8012CC34-0x8012D97C | 18/18 | Matching |
+| `aux_memory_test` | 0x8012D97C-0x8012D9A4 | 1/1 | Matching |
+| `compiled_text_part` | 0x8012D9A4-0x8012E68C | 18/18 | Matching |
+| `text_file_properties` | 0x8012E68C-0x8012E87C | 6/6 | Matching |
+| `text_value_parsing` | 0x8012E87C-0x8012ECCC | 3/3 | Matching |
+| `render_counter` | 0x8012ECCC-0x8012ECDC | 1/1 | Matching |
+| `sphere_zero` | 0x8012ECDC-0x8012ECF8 | 1/1 | Matching |
+| `named_item_search_tree` | 0x8012ECF8-0x8012F758 | 12/12 | Matching |
+| `screen_sprite` | 0x8012F758-0x8013031C | 13/15 | open |
+| `random_pick_anim_link` | 0x8013031C-0x80130958 | 13/14 | open |
+| `box_collision_part` | 0x80130958-0x80131610 | 5/9 | open |
+| `x_bitmap` | 0x80131610-0x801347B0 | 29/34 | open |
+| `x_init` | 0x801347B0-0x80134800 | 2/2 | Matching |
+| `x_math` | 0x80134800-0x801368EC | 21/31 | open |
+| `x_memory_heap` | 0x801368EC-0x8013890C | 28/30 | open |
+
+Files own only the constants their functions use; the shared header strings stay in the auto-generated data.
+Three oversized auto-detected symbols (`lbl_8026EA20`, `lbl_8026FDB4`, `lbl_8026FF14`) were cut to their real size in `symbols.txt`.

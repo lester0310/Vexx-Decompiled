@@ -1,0 +1,199 @@
+// Vexx (GJXP51) - hot_points
+// Address: 0x80127114 - 0x8012757C, 9 functions.
+
+extern "C" {
+void fn_80248E4C(void*, void*);
+extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
+extern int m_EmptyData__Q25x_std6string;
+extern void Delete__Q25x_std6stringFv(void*);
+extern void __builtin_delete(void*);
+extern int x_stricmp__FPCcT0(const char*, const char*);
+
+struct PointerEntries {
+    int pad;
+    char** first;
+    char** last;
+
+    int Count() const { return last - first; }
+    char*& At(int i) { return first[i]; }
+};
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
+extern void* __nw__19CGameClassAllocatorUi(unsigned int);
+extern void __as__Q25x_std6stringFPCc(void*, const char*);
+extern char lbl_8026EFC8[];
+extern const char lbl_8026EFF8[];
+extern const char lbl_8026F014[];
+extern const float lbl_8026F028;
+extern char lbl_80309C16[];
+
+struct CHotPointInit {
+    int pad;
+    int name;
+    int id;
+    float position[3];
+    CHotPointInit() {
+        int* str = &name;
+        *str = m_EmptyData__Q25x_std6string;
+        float* v = position;
+        float z0 = lbl_8026F028;
+        v[2] = z0;
+        v[1] = z0;
+        v[0] = z0;
+    }
+    static inline void* operator new(unsigned int sz) {
+        return __nw__19CGameClassAllocatorUi(sz);
+    }
+};
+
+// 0x80127114 (384 bytes): CreateByParsing__9CHotPointFR15CTextFileParser
+void* CreateByParsing__9CHotPointFR15CTextFileParser(void* parser) {
+    char* p = (char*)parser;
+    CHotPointInit* hpObj = new CHotPointInit();
+    char* hp = (char*)hpObj;
+    char* vt = *(char**)p;
+    const char* name = ((const char* (*)(void*))(*(void**)(vt + 0x54)))(p + *(short*)(vt + 0x50));
+    __as__Q25x_std6stringFPCc(&hpObj->name, name);
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8026EFF8, *(void**)(hp + 4));
+    vt = *(char**)p;
+    int depth = ((int (*)(void*))(*(void**)(vt + 0x34)))(p + *(short*)(vt + 0x30)) + 1;
+    vt = *(char**)p;
+    ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+    while (1) {
+        vt = *(char**)p;
+        if (((int (*)(void*))(*(void**)(vt + 0x24)))(p + *(short*)(vt + 0x20)) != 0) {
+            break;
+        }
+        vt = *(char**)p;
+        if (((int (*)(void*))(*(void**)(vt + 0x34)))(p + *(short*)(vt + 0x30)) < depth) {
+            break;
+        }
+        int handled = 0;
+        if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, hp, lbl_8026EFC8) != 0) {
+            handled = 1;
+        }
+        if (!handled) {
+            vt = *(char**)p;
+            ((void (*)(void*, const char*))(*(void**)(vt + 0x1d4)))(p + *(short*)(vt + 0x1d0), lbl_8026F014);
+        }
+        vt = *(char**)p;
+        ((void (*)(void*))(*(void**)(vt + 0x2c)))(p + *(short*)(vt + 0x28));
+    }
+    return hp;
+}
+
+// 0x80127294 (52 bytes): fn_80127294 — CHotPoint ctor: init string to empty,
+// store arg2 at +8, copy 3-word vector from arg3 to +12..+20; return self.
+void* fn_80127294(void* self, int arg2, int* vec) {
+    int* p = (int*)self;
+    int* dst = p + 3;
+    p[2] = arg2;
+    p[1] = m_EmptyData__Q25x_std6string;
+
+    int x = vec[0];
+    int y = vec[1];
+    int z = vec[2];
+    p[3] = x;
+    dst[1] = y;
+    dst[2] = z;
+    return self;
+}
+
+// 0x801272C8 (52 bytes): fn_801272C8 — call fn_80248E4C(self, &stack slot)
+// with an uninitialized local; ProDG keeps self in r30 and returns it.
+void* fn_801272C8(void* self) {
+    char slot[8];
+    fn_80248E4C(self, slot);
+    return self;
+}
+extern void fn_80248C8C(void*, int);
+extern void fn_80127348(void*);
+
+// 0x801272FC (76 bytes): fn_801272FC — init via fn_80127348(self), attach via
+// fn_80248C8C(self, 2), then delete self if the low bit of flags is set.
+void fn_801272FC(void* self, int flags) {
+    fn_80127348(self);
+    fn_80248C8C(self, 2);
+    if (flags & 1) {
+        __builtin_delete(self);
+    }
+}
+extern void __dl__19CGameClassAllocatorPv(void*);
+extern void fn_80248E74(void*);
+
+// 0x80127348 (132 bytes): fn_80127348 — clear vector of CHotPoint*: delete
+// each item's string at +4 if != m_EmptyData, free item via CGameClassAllocator,
+// and pop via fn_80248E74.
+void fn_80127348(void* self) {
+    while (*(volatile unsigned int*)((char*)self + 8) > *(unsigned int*)((char*)self + 4)) {
+        void** end = (void**)*(unsigned int*)((char*)self + 8);
+        void* item = end[-1];
+        if (item != 0) {
+            int* str = (int*)((char*)item + 4);
+            if (*str != m_EmptyData__Q25x_std6string) {
+                Delete__Q25x_std6stringFv(str);
+            }
+            __dl__19CGameClassAllocatorPv(item);
+        }
+        fn_80248E74(self);
+    }
+}
+// 0x801273CC (32 bytes): fn_801273CC
+extern "C" int fn_80248D28();
+
+int fn_801273CC() {
+    return fn_80248D28();
+}
+extern void fn_80248E84(void*, void*);
+
+// 0x801273EC (40 bytes): fn_801273EC — CHotPoints::Add: store the point in a
+// stack slot and pass its address (retail: stw r4,8(r1); addi r4,r1,8; bl).
+void fn_801273EC(void* self, void* point) {
+    void* tmp = point;
+    fn_80248E84(self, &tmp);
+}
+
+// 0x80127414 (168 bytes): FindIndex__10CHotPointsCFPCc — linear scan of
+// hot-point vector using x_stricmp; returns index or -1.
+int FindIndex__10CHotPointsCFPCc(void* self, const char* name) {
+    // The early return leaves the loop guard clear. ProDG keeps its test in cr4.
+    int found = 0;
+    int i;
+    for (i = 0; !found && i < ((PointerEntries*)self)->Count(); i++) {
+        char* item = ((PointerEntries*)self)->At(i);
+        if (x_stricmp__FPCcT0(*(const char**)(item + 4), name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+extern void* CreateByParsing__9CHotPointFR15CTextFileParser(void*);
+extern const char lbl_8026F02C[];
+
+// 0x801274BC (192 bytes): AddByParsing__10CHotPointsFR15CTextFileParser —
+// loop reading hot points at the same parser depth via virtual parser calls.
+int AddByParsing__10CHotPointsFR15CTextFileParser(void* self, void* parser) {
+    int count = 0;
+    char* vt = *(char**)parser;
+    int (*getDepth)(void*) = *(int (**)(void*))(vt + 52);
+    int depth = getDepth((char*)parser + *(short*)(vt + 48));
+    for (;;) {
+        char* vt1 = *(char**)parser;
+        int (*next)(void*, const char*) = *(int (**)(void*, const char*))(vt1 + 92);
+        if (next((char*)parser + *(short*)(vt1 + 88), lbl_8026F02C) == 0) {
+            break;
+        }
+        char* vt2 = *(char**)parser;
+        int (*getDepth2)(void*) = *(int (**)(void*))(vt2 + 52);
+        if (getDepth2((char*)parser + *(short*)(vt2 + 48)) != depth) {
+            break;
+        }
+        void* hp = CreateByParsing__9CHotPointFR15CTextFileParser(parser);
+        if (hp != 0) {
+            void* slot = hp;
+            fn_80248E84(self, &slot);
+            count++;
+        }
+    }
+    return count;
+}
+}

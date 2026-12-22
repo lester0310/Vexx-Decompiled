@@ -1,29 +1,21 @@
 {
- "fog_debug_fonts_spatial_trees_suite.o": [
+ "text_fonts.o": [
   [
-   "__builtin_new",
-   "__nw__FUi"
+   "safe_cfonts_ctor",
+   "CFonts::__ct"
   ],
   [
-   "platform_portal_get_attached_actor",
-   "CPortal::GetAttachedActor"
-  ],
-  [
-   "platform_render_counter_plus_equal",
-   "CRenderCounter::operatorplusequal"
-  ],
-  [
-   "safe_inline_list_push_back_actor",
-   "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
-  ],
-  [
-   "safe_remove_particle_references",
-   "CParticle::RemoveParticleReferences"
-  ],
+   "safe_cfont_ctor",
+   "CFont::__ct"
+  ]
+ ],
+ "debug_line_segments.o": [
   [
    "Render__Q29Rendering28CBufferedLineSegmentVertexes",
    "Rendering::CBufferedLineSegmentVertexes::Render"
-  ],
+  ]
+ ],
+ "actor_instance_values.o": [
   [
    "safe_actor_instance_values_ctor",
    "CActorInstanceValues::__ct"
@@ -33,52 +25,62 @@
    "CActorInstanceValues::ResetValues"
   ],
   [
+   "safe_actor_instance_values_set_value",
+   "CActorInstanceValues::SetValue"
+  ]
+ ],
+ "actor_tree.o": [
+  [
+   "safe_inline_list_push_back_actor",
+   "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
+  ]
+ ],
+ "material_list.o": [
+  [
    "safe_material_list_ctor",
    "CMaterialList::__ct"
   ],
   [
-   "safe_cfonts_ctor",
-   "CFonts::__ct"
-  ],
-  [
-   "safe_compiled_text_part_get",
-   "CCompiledTextPart::Get"
-  ],
-  [
-   "safe_actor_instance_values_set_value",
-   "CActorInstanceValues::SetValue"
-  ],
-  [
    "safe_delete_material",
    "CMaterialManager::DeleteMaterial"
-  ],
+  ]
+ ],
+ "performance.o": [
   [
-   "safe_list_effect_item_begin",
-   "begin__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
-  ],
-  [
-   "safe_bmask_218",
-   "bmask$218"
-  ],
-  [
-   "safe_find_best_fit",
-   "CDefraggingMemoryManager::FindBestFit"
-  ],
-  [
-   "safe_x_bitmap_setup_bitmap",
-   "x_bitmap::SetupBitmap"
-  ],
-  [
-   "safe_cfont_ctor",
-   "CFont::__ct"
+   "platform_portal_get_attached_actor",
+   "CPortal::GetAttachedActor"
   ],
   [
    "safe_cperformance_create_by_parsing",
    "CPerformance::CreateByParsing"
   ],
   [
-   "safe_small_block_allocator_dtor",
-   "_._20CSmallBlockAllocator"
+   "safe_safe_ptr_actor_dtor",
+   "_._t8safe_ptr1Z6CActor"
+  ],
+  [
+   "SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv",
+   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
+  ]
+ ],
+ "effect.o": [
+  [
+   "safe_list_effect_item_begin",
+   "begin__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
+  ],
+  [
+   "safe_safe_ptr_actor_dtor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "emit_simple.o": [
+  [
+   "safe_remove_particle_references",
+   "CParticle::RemoveParticleReferences"
+  ],
+  [
+   "safe_list_effect_item_begin",
+   "begin__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
   ],
   [
    "safe_cemit_simple_render",
@@ -91,6 +93,44 @@
   [
    "safe_safe_ptr_actor_dtor",
    "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "defragging_memory_manager.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "safe_find_best_fit",
+   "CDefraggingMemoryManager::FindBestFit"
+  ]
+ ],
+ "aux_defragging_memory_manager.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "compiled_text_part.o": [
+  [
+   "safe_compiled_text_part_get",
+   "CCompiledTextPart::Get"
+  ]
+ ],
+ "render_counter.o": [
+  [
+   "platform_render_counter_plus_equal",
+   "CRenderCounter::operatorplusequal"
+  ]
+ ],
+ "screen_sprite.o": [
+  [
+   "platform_render_counter_plus_equal",
+   "CRenderCounter::operatorplusequal"
+  ],
+  [
+   "safe_delete_material",
+   "CMaterialManager::DeleteMaterial"
   ],
   [
    "safe_cgame_screen_width",
@@ -99,10 +139,24 @@
   [
    "safe_cgame_screen_height",
    "CGame::ScreenHeight"
-  ],
+  ]
+ ],
+ "x_bitmap.o": [
   [
-   "SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv",
-   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
+   "safe_x_bitmap_setup_bitmap",
+   "x_bitmap::SetupBitmap"
+  ]
+ ],
+ "x_math.o": [
+  [
+   "safe_bmask_218",
+   "bmask$218"
+  ]
+ ],
+ "x_memory_heap.o": [
+  [
+   "safe_small_block_allocator_dtor",
+   "_._20CSmallBlockAllocator"
   ]
  ],
  "platform_game_main_loop_suite.o": [

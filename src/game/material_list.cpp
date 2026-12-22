@@ -1,0 +1,124 @@
+// Vexx (GJXP51) - material_list
+// Address: 0x801275B8 - 0x80127848, 5 functions.
+
+extern "C" {
+void fn_80248F2C(void*, void*);
+void fn_0x802215B8(void*, void*);
+extern void* __nw__FUi(unsigned int);
+extern void __builtin_delete(void*);
+extern const char lbl_8026F0F8[];
+extern float lbl_8026F100;
+extern int fn_8013B008(void*, const char*, int);
+extern void push_back__Q25x_std7stringsFPQ25x_std6string(void*, void*);
+extern void fn_80249068(void*, void*);
+
+struct MaterialSlot {
+    float value;
+    int id;
+    int unused;
+    int next;
+};
+
+struct MaterialSlots {
+    int pad;
+    MaterialSlot* first;
+    MaterialSlot* last;
+    MaterialSlot* limit;
+
+    int Count() const { return last - first; }
+    MaterialSlot& operator[](int i) { return first[i]; }
+};
+
+struct MaterialNameTable {
+    char names[16];
+    MaterialSlots slots;
+};
+extern void* construct_string(void*, const char*) __asm__("__ct__Q25x_std6stringFPCc");
+
+// 0x801275B8 (284 bytes): fn_801275B8 — CMaterialList::Add: default empty
+// name to lbl_8026F0F8, link duplicate chain via +12, push name and entry,
+// return new index.
+int fn_801275B8(void* self, const char* name, int arg3) {
+    MaterialNameTable* table = (MaterialNameTable*)self;
+    const char* str;
+    if (name != 0 && name[0] != 0) {
+        str = name;
+    } else {
+        str = lbl_8026F0F8;
+    }
+    MaterialSlot entry;
+    entry.value = lbl_8026F100;
+    entry.id = arg3;
+    entry.unused = 0;
+    entry.next = -1;
+    int idx = fn_8013B008(self, str, 0);
+    if (idx != -1) {
+        while (table->slots[idx].next != -1) {
+            idx = table->slots[idx].next;
+        }
+        table->slots[idx].next = table->slots.Count();
+    }
+    push_back__Q25x_std7stringsFPQ25x_std6string(self, construct_string(__nw__FUi(4), str));
+    fn_80249068(&table->slots, &entry);
+    return table->slots.Count() - 1;
+}
+extern void fn_0x80223C28(void*, void*);
+extern void fn_802490F0(void*, void*);
+
+// 0x801276D4 (64 bytes): CMaterialList::__ct — same two-call shape as
+// CActorInstanceValues::__ct (fn_0x80223C28 at +0, fn_802490F0 at +0x10,
+// stack allocator refs at r1+8/r1+9); returns this.
+void* safe_material_list_ctor(void* self) {
+    char a;
+    char b;
+    fn_0x80223C28(self, &a);
+    fn_802490F0((char*)self + 0x10, &b);
+    return self;
+}
+ extern void fn_80249118(void*, int);
+ extern void __dt__Q25x_std7stringsFv(void*, int);
+
+// 0x80127714 (84 bytes): fn_80127714 — tear down sub-objects, delete if flag&1.
+void fn_80127714(void* self, int flag) {
+    fn_80249118((char*)self + 16, 2);
+    __dt__Q25x_std7stringsFv(self, 2);
+    if (flag & 1) {
+        __builtin_delete(self);
+    }
+}
+
+// 0x80127768 (60 bytes): fn_80127768 — two-call wrapper: fn_0x802215B8(this,
+// arg2) then fn_80248F2C(this+0x10, arg2). Same stmw r29-r31 shape as
+// fn_80126744.
+void fn_80127768(void* self, void* arg2) {
+    fn_0x802215B8(self, arg2);
+    fn_80248F2C((char*)self + 0x10, arg2);
+}
+extern void* _g_pMaterialManager;
+extern void safe_delete_material(void*, void*);
+extern void clear__Q25x_std7stringsFv(void*);
+extern void fn_80248EF4(void*);
+
+struct MaterialEntries {
+    int pad;
+    char* first;
+    char* last;
+
+    int Count() const { return (last - first) >> 4; }
+    char* Begin() const { return first; }
+};
+
+// 0x801277A4 (164 bytes): fn_801277A4 — delete all materials in vector at +16
+// if _g_pMaterialManager != 0, then clear strings and vector.
+void fn_801277A4(void* self) {
+    if (_g_pMaterialManager != 0) {
+        unsigned int i;
+        for (i = 0; i < (unsigned int)((MaterialEntries*)((char*)self + 16))->Count(); i++) {
+            char* entry = ((MaterialEntries*)((char*)self + 16))->Begin() + i * 16;
+            safe_delete_material(_g_pMaterialManager, *(void**)(entry + 4));
+        }
+    }
+    clear__Q25x_std7stringsFv(self);
+    fn_80248EF4((char*)self + 16);
+}
+}

@@ -1,0 +1,117 @@
+// Vexx (GJXP51) - vertex_format_setup
+// Address: 0x801240EC - 0x80124384, 4 functions.
+
+extern "C" {
+extern void fn_800F054C(void*);
+extern void* lbl_802A64E0;
+
+// Retail re-evaluates size() in the loop condition.
+struct FogPtrVector {
+    void* alloc;
+    char** first;
+    char** last;
+
+    unsigned int size() const { return (unsigned int)(last - first); }
+    char*& operator[](unsigned int i) { return first[i]; }
+};
+
+// 0x801240EC (284 bytes): fn_801240EC — advance timer at +0x2e0/+0x2e4,
+// accumulate heights of matching entries in lbl_802A64E0 vector into +0x2a0/+0x2a4,
+// and call fn_800F054C(self).
+void fn_801240EC(void* self, float dt) {
+    char* s = (char*)self;
+    float limit = 1.0f;
+    if (*(float*)(s + 0x2e0) < limit) {
+        float next = *(float*)(s + 0x2e0) + (dt + dt);
+        float v = next <= limit ? next : limit;
+        *(float*)(s + 0x2e0) = v;
+        *(float*)(s + 0x2e4) = v;
+    }
+    char* mgr = (char*)lbl_802A64E0;
+    if (mgr != 0) {
+        const float heightScale = 0.05f;
+        FogPtrVector* items = (FogPtrVector*)mgr;
+        float before = 0.0f;
+        float total = before;
+        int found = 0;
+        for (unsigned int i = 0; i < items->size(); i++) {
+            char* elem = (*items)[i];
+            if (*(int*)(elem + 0x58) == *(int*)(s + 0x58)) {
+                float h = *(float*)(elem + 0x98) * heightScale;
+                total += h;
+                found = (found || elem == s);
+                if (!found) {
+                    before += h;
+                }
+            }
+        }
+        float* pos = (float*)(s + 0x2a0);
+        pos[0] = (0.9f - total) + before;
+        pos[1] = 0.0f;
+    }
+    fn_800F054C(self);
+}
+extern void fn_800EF9AC(void*, int, void*);
+extern void fn_800D3F98(void*, float);
+extern int lbl_802B11A0[];
+extern const float lbl_8026E8E0;
+extern const float lbl_8026E8E4;
+extern const float lbl_8026E8E8;
+extern const float lbl_8026E8EC;
+extern const float lbl_8026E8F0;
+
+// 0x80124208 (156 bytes): fn_80124208 — ctor calling base fn_800EF9AC +
+// fn_800D3F98, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
+void* fn_80124208(void* self, void* a2, float f) {
+    fn_800EF9AC(self, 0x400000, a2);
+    *(void**)((char*)self + 608) = lbl_802B11A0;
+    fn_800D3F98(self, f);
+    *(float*)((char*)self + 664) = lbl_8026E8E0;
+    *(float*)((char*)self + 668) = lbl_8026E8E4;
+    *(float*)((char*)self + 672) = lbl_8026E8E8;
+    *(float*)((char*)self + 676) = lbl_8026E8EC;
+    *(float*)((char*)self + 736) = lbl_8026E8F0;
+    *(float*)((char*)self + 740) = lbl_8026E8F0;
+    return self;
+}
+extern void* fn_80247A4C(void*, void*, void*);
+extern void fn_80245294(void*, void*);
+extern void fn_802451C4(void*, int);
+extern void fn_800F31B4(void*, int);
+
+// 0x801242A4 (172 bytes): fn_801242A4 — dtor: restore vtable lbl_802B11A0,
+// remove self from lbl_802A64E0 vector (deleting vector if empty), chain base
+// dtor fn_800F31B4.
+void fn_801242A4(void* self, int flags) {
+    char* vec = (char*)lbl_802A64E0;
+    *(void**)((char*)self + 608) = lbl_802B11A0;
+    if (vec != 0) {
+        void* begin = *(void**)(vec + 4);
+        void* end = *(void**)(vec + 8);
+        void* selfCopy = self;
+        void* it = fn_80247A4C(begin, end, &selfCopy);
+        if (it != *(void**)((char*)lbl_802A64E0 + 8)) {
+            fn_80245294(lbl_802A64E0, it);
+        }
+        char* vec2 = (char*)lbl_802A64E0;
+        if (*(unsigned int*)(vec2 + 8) <= *(unsigned int*)(vec2 + 4)) {
+            if (vec2 != 0) {
+                fn_802451C4(vec2, 3);
+            }
+            lbl_802A64E0 = 0;
+        }
+    }
+    fn_800F31B4(self, flags);
+}
+
+// 0x80124350 (52 bytes): fn_80124350 — virtual-call thunk through vtable at +0x260
+void fn_80124350(void* self) {
+    char* vt = *(char**)((char*)self + 608);
+    short delta = *(short*)(vt + 440);
+    void (*fn)(void*) = *(void (**)(void*))(vt + 444);
+    fn((char*)self + delta);
+}
+}
+
+// Per-file copy of an async-load header string; retail keeps it after the pool.
+extern const char lbl_8026E8B8[] = "Blocking on an async load for CRC=%x.\n";
