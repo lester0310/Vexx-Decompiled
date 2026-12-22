@@ -1,13 +1,8 @@
-// Mesh resources and splitting planes (0x800FBB90–0x800FD218).
+// Mesh resources and frame decoding (0x800FBB90–0x800FCBC4).
 
 class CMeshResource {
 public:
     void __ct();
-};
-
-class CSplittingPlanes {
-public:
-    void Load();
 };
 
 // 0x800FBB90 (84 bytes): CMeshResource::__ct
@@ -89,58 +84,5 @@ void fn_800FCA10() {
 extern "C" {
 // 0x800FCB20 (164 bytes): fn_800FCB20
 void fn_800FCB20() {
-}
-}
-
-extern "C" {
-// 0x800FCBC4 (32 bytes): fn_800FCBC4
-void fn_800FCBC4() {
-}
-}
-
-extern "C" {
-// 0x800FCBE4 (152 bytes): fn_800FCBE4
-void fn_800FCBE4() {
-}
-}
-
-extern "C" {
-// 0x800FCC7C (116 bytes): fn_800FCC7C
-void fn_800FCC7C() {
-}
-}
-
-extern "C" {
-// 0x800FCCF0 (8 bytes): fn_800FCCF0
-int fn_800FCCF0(const int* self) {
-    return self[12];
-}
-}
-
-extern "C" {
-// 0x800FCCF8 (64 bytes): fn_800FCCF8
-void fn_800FCCF8() {
-}
-}
-
-// 0x800FCD38 (884 bytes): CSplittingPlanes::Load
-void CSplittingPlanes::Load() {
-}
-
-extern "C" {
-// 0x800FD0AC (32 bytes): fn_800FD0AC
-void fn_800FD0AC() {
-}
-}
-
-extern "C" {
-// 0x800FD0CC (132 bytes): fn_800FD0CC
-void fn_800FD0CC() {
-}
-}
-
-extern "C" {
-// 0x800FD150 (200 bytes): fn_800FD150
-void fn_800FD150() {
 }
 }
