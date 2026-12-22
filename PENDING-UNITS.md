@@ -12,14 +12,11 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
+- [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
-- [ ] setup_13cplayerobjectfv | 80.0% | 0/1 fn | 1.4 KB | next: `Setup__13CPlayerObjectFv` 80.0% (1.4 KB)
-- [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 79.5% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 79.5% (2.9 KB)
-- [ ] fn_801766c0 | 77.4% | 0/1 fn | 2.3 KB | next: `fn_801766C0` 77.4% (2.3 KB) | PS2 name: `CPlayerObject::HandleCollisionToActor` (high)
 - [ ] fog_debug_fonts_spatial_trees_suite | 74.1% | 309/350 fn | 84.6 KB | next: `fn_8012C6D0` 100.0% (500 B) | PS2 name: `CDefraggingMemoryManager::MakeBlockFree` (high)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
-- [ ] checkforgroundjustbelowfeet_13cplayerobjectfr10ccollision | 71.7% | 0/1 fn | 1.4 KB | next: `CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision` 71.7% (1.4 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
 - [ ] platform_game_main_loop_suite | 62.2% | 156/359 fn | 78.4 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
