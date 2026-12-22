@@ -1658,6 +1658,7 @@ game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp:
 
 game/calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf.cpp:
 	.text       start:0x8017C138 end:0x8017C5CC
+	.rodata     start:0x8027A6B4 end:0x8027A6C4
 
 game/fn_8017c5cc.cpp:
 	.text       start:0x8017C5CC end:0x8017C76C
