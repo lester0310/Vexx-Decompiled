@@ -1352,3 +1352,19 @@ Function-scope `char` variables shift the slots instead.
 **Lever:** write to the global inside the loop (`while (p != 0 && g == 0) { if (...) g = p->start; p = p->next; }`).
 The loop pass keeps it in a register. It stops doing so if the loop reads memory through a cast of the same type as the
 global, so test two adjacent `short` fields as fields, not as `*(int*)&field`. Verified on `fn_801378C4`.
+
+## Output values sit in the registers of an earlier loop's temporaries (2026-12-21)
+
+**Lever:** the original reused one set of variables (`a = px >> 24` in the loop, `a = aSum / area` after it). Declare them once
+outside the loop. The order of the accumulator declarations then sets the callee-saved registers. On `fn_80133EB8` a search
+over declaration orders found it (b, g, r).
+
+## Several calls each get their own 4-byte result slot, but retail shares one (2026-12-21)
+
+**Lever:** one function-scope object filled through its address by each call. If its slot must come before a later temporary,
+give the class an empty destructor, which keeps the object in memory from its declaration. Verified on `fn_80133140`.
+
+## Two floating-point registers are swapped and the constant is a named extern (2026-12-21)
+
+**Lever:** write the literal. A pooled constant gets a different allocation priority from an `extern const`.
+Verified on `fn_801357B8`; no effect on seven other functions that still use named constants.

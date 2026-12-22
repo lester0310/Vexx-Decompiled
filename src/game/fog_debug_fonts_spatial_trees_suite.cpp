@@ -823,11 +823,17 @@ extern "C" { extern int fn_80125ACC(int, void*, void*, int); }
 struct LineVec {
     float x, y, z;
     LineVec() {}
+    void Set(float a, float b, float c) {
+        x = a;
+        y = b;
+        z = c;
+    }
 };
 
 struct LineColor {
     int value;
     LineColor() {}
+    LineColor(int v) : value(v) {}
 };
 
 // Inline view of Rendering::CBufferedLineSegmentVertexes: up to 50 vertices,
@@ -855,12 +861,9 @@ struct LineBuffer {
         if (count > 49) {
             Flush();
         }
-        float* v = (float*)(count * 12 + (int)this + 4);
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-        *(int*)((char*)this + count * 4 + 604) = color;
-        count = count + 1;
+        verts[count].Set(x, y, z);
+        colors[count] = LineColor(color);
+        count++;
     }
 };
 
@@ -876,9 +879,9 @@ void fn_80124704(const float* center, const int* color, float radius, float segm
     float step = 6.2831855f / segments;
     int c = *color;
     LineBuffer lines;
-    float x, y, z;
     float count = segments * 2.0f;
     {
+        float x, y, z;
         float angle = 0.0f;
         x = center[0];
         y = center[1] + radius;
@@ -899,11 +902,11 @@ void fn_80124704(const float* center, const int* color, float radius, float segm
         lines.Add(x, y, z, c);
     }
     {
+        float x, y, z;
         float angle = 0.0f;
         x = center[0];
         y = center[1];
-        z = center[2];
-        z += radius;
+        z = center[2] + radius;
         lines.Add(x, y, z, c);
         angle += step;
         for (int i = 1; (float)i < count; i += 2) {
@@ -920,11 +923,11 @@ void fn_80124704(const float* center, const int* color, float radius, float segm
         lines.Add(x, y, z, c);
     }
     {
+        float x, y, z;
         float angle = 0.0f;
         x = center[0];
         y = center[1];
-        z = center[2];
-        z += radius;
+        z = center[2] + radius;
         lines.Add(x, y, z, c);
         angle += step;
         for (int i = 1; (float)i < count; i += 2) {
@@ -9050,6 +9053,12 @@ struct MipColor {
     MipColor() {}
 };
 
+// Pixel read back from the current bitmap; the empty destructor keeps it in memory.
+struct MipPixel : MipColor {
+    MipPixel() {}
+    ~MipPixel() {}
+};
+
 struct MipHsv {
     float h, s, v;
     MipHsv() {}
@@ -9072,6 +9081,7 @@ extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__(
 extern int mip_find_color(const void*, const void*, const void*, int) __asm__("fn_80132E74");
 extern MipColor mip_clut_color(int) __asm__("fn_80132900");
 extern MipColor mip_get_pixel(int, int, int) __asm__("fn_80132AD8");
+extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("fn_80132AD8");
 extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
 extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("fn_80133140");
 extern unsigned int lbl_802A6610[];
@@ -9161,8 +9171,8 @@ static inline int FindColor(const MipColor& color, const void* palette, const vo
 }
 
 static inline void PutColorIndex(int x, int y, int index, int mip) {
-    PixelBitmap* bitmap = (PixelBitmap*)lbl_8030AD20;
     int* texel = &lbl_8030AC58;
+    PixelBitmap* bitmap = (PixelBitmap*)lbl_8030AD20;
     int stride;
     if (bitmap->hasMipTable) {
         stride = ((MipLevel*)bitmap->pixels)[mip].width;
@@ -9186,6 +9196,7 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
     int offsets[16];
     MipColor palette[256];
     MipHsv hsv[256];
+    MipPixel pixel;
     if (self->width <= 8 || self->height <= 8) return;
     int last;
     int total;
@@ -9213,9 +9224,13 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
             size[i] = ((w[i] * h[i] * lbl_80270420[self->format].indexBits) / 8 + 31) & ~31;
         }
         total += size[i];
-        if (w[i] == 8 || h[i] == 8) { last = i; break; }
+        if (w[i] == 8 || h[i] == 8) {
+            last = i;
+            break;
+        }
     }
-    int tableSize = ((last + 1) * 8 + 31) & ~31;
+    int tableSize = (last + 1) * sizeof(MipLevel);
+    tableSize = (tableSize + 31) & ~31;
     total += tableSize;
     data = (char*)mip_alloc(total, mip_source_name, 0);
     if (hasClut) {
@@ -9226,14 +9241,14 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
         }
     }
     int offset = tableSize;
-    char* full = (char*)mip_alloc(h0 * 4 * w0, mip_source_name, 0);
+    char* full = (char*)mip_alloc(w0 * 4 * h0, mip_source_name, 0);
     PixelBitmap* rgba = NewBitmap();
     fn_8024B818(rgba, 42, w0, h0, 0, full, 0, 0, 0);
     fn_80132284(rgba, self, 0, 0, 0);
-    int x, y;
-    for (y = 0; y < h0; y++) {
-        for (x = 0; x < w0; x++) {
-            PutColor(x, y, mip_get_pixel(x, y, 0));
+    for (int y = 0; y < h0; y++) {
+        for (int x = 0; x < w0; x++) {
+            mip_read_pixel(&pixel, x, y, 0);
+            PutColor(x, y, pixel);
         }
     }
     PixelBitmap* from = NewBitmap();
@@ -9251,8 +9266,8 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
             if (tints != 0) x_memcpy_pointer(lbl_802A6610, tints, 32);
             unsigned int tintColor = lbl_802A6610[i];
             int tr = tintColor >> 24, tg = (tintColor >> 16) & 0xff, tb = (tintColor >> 8) & 0xff;
-            for (y = 0; y < h[i]; y++) {
-                for (x = 0; x < w[i]; x++) {
+            for (int y = 0; y < h[i]; y++) {
+                for (int x = 0; x < w[i]; x++) {
                     unsigned int texel = buf[y * w[i] + x];
                     int r = texel >> 24, g = (texel >> 16) & 0xff, b = (texel >> 8) & 0xff;
                     unsigned int a = texel & 0xffff;
@@ -9273,18 +9288,20 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
             SetupPalettedBitmap(from, 42, w[i], h[i], w[i], h[i], (char*)buf, w[i] * 4 * h[i], self->clut, self->clutSize, (unsigned char)self->mipCount + 1, 0);
             SetupPalettedBitmap(to, self->format, w[i], h[i], w[i], h[i], data + offsets[i], size[i], self->clut, self->clutSize, (unsigned char)self->mipCount + 1, 0);
             fn_80132284(to, from, 0, 0, 0);
-            for (y = 0; y < h[i]; y++) {
-                for (x = 0; x < w[i]; x++) {
-                    PutColorIndex(x, y, FindColor(mip_get_pixel(x, y, 0), palette, hsv, (unsigned char)self->mipCount + 1), 0);
+            for (int y = 0; y < h[i]; y++) {
+                for (int x = 0; x < w[i]; x++) {
+                    mip_read_pixel(&pixel, x, y, 0);
+                    PutColorIndex(x, y, FindColor(pixel, palette, hsv, (unsigned char)self->mipCount + 1), 0);
                 }
             }
         } else {
             fn_8024B818(from, 42, w[i], h[i], 0, buf, 0, 0, hasClut);
             fn_8024B818(to, self->format, w[i], h[i], 0, data + offsets[i], 0, 0, hasClut);
             fn_80132284(to, from, 0, 0, 0);
-            for (y = 0; y < h[i]; y++) {
-                for (x = 0; x < w[i]; x++) {
-                    PutColor(x, y, mip_get_pixel(x, y, 0));
+            for (int y = 0; y < h[i]; y++) {
+                for (int x = 0; x < w[i]; x++) {
+                    mip_read_pixel(&pixel, x, y, 0);
+                    PutColor(x, y, pixel);
                 }
             }
         }
@@ -9318,19 +9335,27 @@ void fn_80133EB8(void* self, const unsigned int* src, int srcW, int srcH, unsign
     int scaleX = srcW / dstW;
     int blockArea = scaleX * scaleY;
     for (int y = 0; y < dstH; y++) {
+        int srcY = y * scaleY;
+        int a, b, g, r;
         for (int x = 0; x < dstW; x++) {
-            const unsigned int* block = src + (y * scaleY) * srcW + x * scaleX;
-            int rSum = 0, gSum = 0, bSum = 0, aSum = 0;
-            int rZero = 0, gZero = 0, bZero = 0;
-            int nOpaque = 0, nZero = 0;
+            const unsigned int* block = src + (srcW * srcY + x * scaleX);
             int punchThrough = 1;
+            int nOpaque = 0;
+            int bSum = 0;
+            int gSum = 0;
+            int rSum = 0;
+            int nZero = 0;
+            int bZero = 0;
+            int gZero = 0;
+            int rZero = 0;
+            int aSum = 0;
             for (int sy = 0; sy < scaleY; sy++) {
                 for (int sx = 0; sx < scaleX; sx++) {
                     unsigned int px = block[sy * srcW + sx];
-                    unsigned int a = px >> 24;
-                    unsigned int r = (px >> 16) & 0xFF;
-                    unsigned int g = (px >> 8) & 0xFF;
-                    unsigned int b = px & 0xFF;
+                    a = px >> 24;
+                    r = (px >> 16) & 0xFF;
+                    g = (px >> 8) & 0xFF;
+                    b = px & 0xFF;
                     aSum += a;
                     if (a > 0 && a < 255) {
                         punchThrough = 0;
@@ -9348,26 +9373,25 @@ void fn_80133EB8(void* self, const unsigned int* src, int srcW, int srcH, unsign
                     }
                 }
             }
-            int outA = aSum / blockArea;
-            int outR, outG, outB;
+            a = aSum / blockArea;
             if (punchThrough) {
-                if (outA > 127) {
-                    outA = 255;
-                    outR = rSum / nOpaque;
-                    outG = gSum / nOpaque;
-                    outB = bSum / nOpaque;
+                if (a > 127) {
+                    a = 255;
+                    r = rSum / nOpaque;
+                    g = gSum / nOpaque;
+                    b = bSum / nOpaque;
                 } else {
-                    outA = 0;
-                    outR = rZero / nZero;
-                    outG = gZero / nZero;
-                    outB = bZero / nZero;
+                    a = 0;
+                    r = rZero / nZero;
+                    g = gZero / nZero;
+                    b = bZero / nZero;
                 }
             } else {
-                outR = rSum / nOpaque;
-                outG = gSum / nOpaque;
-                outB = bSum / nOpaque;
+                r = rSum / nOpaque;
+                g = gSum / nOpaque;
+                b = bSum / nOpaque;
             }
-            dst[y * dstW + x] = (outA << 24) | (outR << 16) | (outG << 8) | outB;
+            dst[y * dstW + x] = (a << 24) | (r << 16) | (g << 8) | b;
         }
     }
 }
@@ -10219,57 +10243,58 @@ double fn_80135674(double x, double y) {
 }
 
 extern "C" {
-extern const double lbl_80271358;
-extern const double lbl_80271360;
-extern const double lbl_80271368;
 
 static inline double modf_floor_pos(double x) {
-    if (x != x || x >= lbl_80271360) {
+    if (x != x || x >= 4503599627370496.0) {
         return x;
     }
-    if (x < lbl_80271358) {
+    if (x < 0.0) {
         double y = -x;
-        if (y != y || y >= lbl_80271360) {
+        if (y != y || y >= 4503599627370496.0) {
             return x;
         }
-        double t = (y + lbl_80271360) - lbl_80271360;
+        double t = y + 4503599627370496.0;
+        t -= 4503599627370496.0;
         if (y > t) {
-            return -(t + lbl_80271368);
+            return -(t + 1.0);
         }
         return -t;
     }
-    double t = (x + lbl_80271360) - lbl_80271360;
+    double t = x + 4503599627370496.0;
+    t -= 4503599627370496.0;
     if (x < t) {
-        return t - lbl_80271368;
+        return t - 1.0;
     }
     return t;
 }
 
 static inline double modf_ceil_neg(double x) {
-    if (x != x || x >= lbl_80271360) {
+    if (x != x || x >= 4503599627370496.0) {
         return x;
     }
-    if (x < lbl_80271358) {
+    if (x < 0.0) {
         double y = -x;
-        if (y != y || y >= lbl_80271360) {
+        if (y != y || y >= 4503599627370496.0) {
             return x;
         }
-        double t = (y + lbl_80271360) - lbl_80271360;
+        double t = y + 4503599627370496.0;
+        t -= 4503599627370496.0;
         if (y < t) {
-            return -(t - lbl_80271368);
+            return -(t - 1.0);
         }
         return -t;
     }
-    double t = (x + lbl_80271360) - lbl_80271360;
+    double t = x + 4503599627370496.0;
+    t -= 4503599627370496.0;
     if (x > t) {
-        return t + lbl_80271368;
+        return t + 1.0;
     }
     return t;
 }
 
 // 0x801357B8 (304 bytes): fn_801357B8 — double modf(x, iptr).
 double fn_801357B8(double x, double* iptr) {
-    if (x > lbl_80271358) {
+    if (x > 0.0) {
         *iptr = modf_floor_pos(x);
     } else {
         *iptr = modf_ceil_neg(x);
@@ -11718,22 +11743,19 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
 
 // 0x801380B8 (484 bytes): fn_801380B8 — high-memory aligned allocator.
 void* fn_801380B8(int size, int alignShift, const char* file, int line) {
-    if (size == 0) {
-        return (void*)-16;
-    }
-    unsigned int cnt1 = lbl_8030AEDC;
-    ignore_arena_count__FRCUi(&cnt1);
-    void* outBlock;
-    unsigned char* outPtr;
-    FindHighAlignedMemory(&outBlock, &outPtr, size, alignShift);
-    if (outBlock == 0) {
-        return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
-    }
-    outBlock = fn_801375D8((s_mem_block_hdr*)outBlock, outPtr, size, file, line);
-    *(unsigned short*)((char*)outBlock + 0x1E) = 1;
-    unsigned int cnt2 = lbl_8030AEDC;
-    ignore_arena_count__FRCUi(&cnt2);
-    return outBlock ? ((char*)outBlock + 32) : 0;
+    if (size == 0) return (void*)-16;
+    unsigned int countBefore = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&countBefore);
+    s_mem_block_hdr* block;
+    unsigned char* ptr;
+    FindHighAlignedMemory((void**)&block, &ptr, size, alignShift);
+    if (block == 0) return x_fn_hmalloc__FiPCci(size, alignShift, file, line);
+    block = fn_801375D8(block, ptr, size, file, line);
+    block->isHigh = 1;
+    unsigned int countAfter = lbl_8030AEDC;
+    ignore_arena_count__FRCUi(&countAfter);
+    if (!block) return 0;
+    return block + 1;
 }
 }
 

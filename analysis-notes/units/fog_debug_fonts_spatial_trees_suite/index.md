@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 307/350
+score: 308/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -533,6 +533,16 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   - `fn_801375D8` 46 -> 0: `s_mem_block_hdr` methods (`Unlink`, `Push`, `ResetLinked`), size argument before start, and
     the tail pointer computed before the block pointer.
   - `fn_80124704` 18 -> 8: `z = center[2]; z += radius;` at the start of circles 2 and 3 (not yet exact).
+- 2026-12-21: 307 -> 308 strict (42 fail), 22 literal-only. Code differences left in 14 matchable functions and the 4 assembly ones.
+  - `fn_80133EB8` 92 -> 0 (strict): one set of `a, b, g, r` variables holds the texel and then the average; sums declared in
+    b, g, r order; `srcY` named in the outer loop.
+  - `fn_80133140` 249 -> 1: a function-scope pixel with an empty destructor, loop counters declared in each `for`,
+    `tableSize` rounded in a second statement. The one left is `lbl_80270428` against `lbl_80270420+8`, the same address.
+  - `fn_80125598` 12 -> 0 and `fn_80124704` 8 -> 0 (literal-only): `LineBuffer::Add` writes `verts[count].Set(x, y, z)` and
+    `colors[count] = LineColor(color)`; coordinates scoped per circle.
+  - `fn_801357B8` 31 -> 0 (literal-only): `t = x + C; t -= C;` and real literals instead of named externs.
+  - `fn_801380B8` 25 -> 11: typed block pointer. Retail has 8 more bytes of stack and reloads the block after its null
+    check. An `if (0)` block with two address-taken locals explains both, but that is a fakematch and was not used.
 
 ## Blockers
 
