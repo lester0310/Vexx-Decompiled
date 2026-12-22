@@ -1,137 +1,113 @@
-#define MAX_MARKERS 16
-#define ALIGN_16(x) (((x) + 15) & ~15)
-#define ALIGN_32(x) (((x) + 31) & ~31)
+// Vexx (GJXP51) - SMEM: per-frame scratch memory, two buffers with a marker stack
+// Range: 0x8000D6E4 - 0x8000DC6C (1416 bytes, 7 functions)
+
+// A statistic shown in the debug overlay: current value and the range it has had.
+struct Statistic {
+    float value, lowest, highest;
+
+    void Set(float amount) {
+        value = amount;
+        if (value < -100000000.0f)
+            value = -100000000.0f;
+        if (value > 100000000.0f)
+            value = 100000000.0f;
+        if (value < lowest)
+            lowest = value;
+        if (value > highest)
+            highest = value;
+    }
+    void Add(float amount) { Set(value + amount); }
+};
+
+extern int lbl_8029CAF8;            // set once the module is ready
+extern char* lbl_8029CAFC[2];       // the two buffers
+extern Statistic StatSMemAvailable;
+extern Statistic StatSMemStackUsed;
+extern Statistic lbl_8029CB1C;
+extern int _s_ActiveSection;
+extern int lbl_802E7928;            // size of each buffer
+extern int lbl_802E792C;            // size wanted from the next toggle on
+extern char* s_Marker[16];
+extern int _s_TopMarker;
+extern char* s_BufferPoint;         // end of the active buffer
+extern char* _s_StackTop;
 
 extern "C" {
-    void ENG_WaitForGraphicsSynch(void);
+void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
+void __dt__8CPosTypeFv(void* memory);                              // operator delete[]
+void ENG_BeginRenderMode();
 }
 
-static int s_SMEMInitialized = 0;
-static void* s_pSMEMBuffers[2] = { 0, 0 };
-static float StatSMemAvailable[3];
-static float StatSMemStackUsed[3];
-
-static int s_SMEMCurrentBufferIndex = 0;
-static int s_SMEMBufferSize = 0;
-static int s_SMEMTotalSize = 0;
-static void* s_SMEMMarkers[MAX_MARKERS];
-static int s_SMEMTopMarker = 0;
-static char* s_pSMEMStackTop = 0;
-static char* s_pSMEMStackCur = 0;
-
-void InitializeSection(void)
-{
-    s_pSMEMStackCur = (char*)s_pSMEMBuffers[s_SMEMCurrentBufferIndex];
-    s_pSMEMStackTop = s_pSMEMStackCur + s_SMEMBufferSize;
-
-    s_SMEMTopMarker = 0;
-    s_SMEMMarkers[0] = s_pSMEMStackCur;
-
-    StatSMemAvailable[0] = (float)s_SMEMBufferSize;
-    StatSMemStackUsed[0] = 0.0f;
+void InitializeSection() {
+    _s_StackTop = lbl_8029CAFC[_s_ActiveSection];
+    s_BufferPoint = _s_StackTop + lbl_802E7928;
+    _s_TopMarker = 0;
+    s_Marker[0] = _s_StackTop;
+    StatSMemAvailable.Set(lbl_802E7928);
+    StatSMemStackUsed.Set(0.0f);
+    lbl_8029CB1C.Set(0.0f);
 }
 
-void* SMEM_StackAlloc(int nBytes)
-{
-    if (nBytes <= 0) {
+static inline char* allocate(int size) { return static_cast<char*>(fn_801386E4(size, "", 0)); }
+
+void* SMEM_StackAlloc(int size) {
+    size = (size + 31) & ~31;
+    char* block = _s_StackTop;
+    _s_StackTop += size;
+    if (_s_StackTop >= s_BufferPoint)
         return 0;
-    }
-
-    nBytes = ALIGN_32(nBytes);
-
-    char* result = s_pSMEMStackCur;
-    char* next = s_pSMEMStackCur + nBytes;
-
-    if (next >= s_pSMEMStackTop) {
-        return 0;
-    }
-
-    s_pSMEMStackCur = next;
-
-    StatSMemStackUsed[0] += (float)nBytes;
-    StatSMemAvailable[0] -= (float)nBytes;
-
-    return result;
+    StatSMemStackUsed.Add(size);
+    StatSMemAvailable.Add(-size);
+    return block;
 }
 
-void SMEM_StackPopToMarker(void)
-{
-    if (s_SMEMTopMarker <= 0) {
-        return;
-    }
-
-    char* target = (char*)s_SMEMMarkers[s_SMEMTopMarker];
-    int delta = (int)(s_pSMEMStackCur - target);
-
-    s_pSMEMStackCur = target;
-    s_SMEMTopMarker--;
-
-    StatSMemStackUsed[0] -= (float)delta;
-    StatSMemAvailable[0] += (float)delta;
+void SMEM_StackPopToMarker() {
+    char* marker = s_Marker[_s_TopMarker];
+    int released = marker - _s_StackTop;
+    _s_StackTop = marker;
+    _s_TopMarker--;
+    StatSMemStackUsed.Add(-released);
+    StatSMemAvailable.Add(released);
 }
 
-void SMEM_InitModule(int totalBytes)
-{
-    if (s_SMEMInitialized) {
-        return;
-    }
-
-    totalBytes = ALIGN_16(totalBytes);
-
-    s_pSMEMBuffers[0] = operator new[](totalBytes);
-    s_pSMEMBuffers[1] = operator new[](totalBytes);
-
-    s_SMEMBufferSize = totalBytes;
-    s_SMEMTotalSize = totalBytes;
-    s_SMEMCurrentBufferIndex = 0;
-
+void SMEM_InitModule(int size) {
+    size = (size + 15) & ~15;
+    lbl_8029CAFC[0] = allocate(size);
+    lbl_8029CAFC[1] = allocate(size);
+    lbl_802E7928 = size;
+    lbl_802E792C = size;
+    _s_ActiveSection = 0;
     InitializeSection();
-    s_SMEMInitialized = 1;
+    lbl_8029CAF8 = 1;
 }
 
-void fn_8000DB34(void)
-{
-    if (!s_SMEMInitialized) {
-        return;
+extern "C" void fn_8000DB34() {
+    if (lbl_8029CAF8) {
+        __dt__8CPosTypeFv(lbl_8029CAFC[0]);
+        __dt__8CPosTypeFv(lbl_8029CAFC[1]);
+        lbl_8029CAFC[0] = 0;
+        lbl_8029CAFC[1] = 0;
+        lbl_8029CAF8 = 0;
     }
-
-    if (s_pSMEMBuffers[0]) {
-        operator delete(s_pSMEMBuffers[0]);
-        s_pSMEMBuffers[0] = 0;
-    }
-    if (s_pSMEMBuffers[1]) {
-        operator delete(s_pSMEMBuffers[1]);
-        s_pSMEMBuffers[1] = 0;
-    }
-
-    s_SMEMInitialized = 0;
 }
 
-void SMEM_Toggle(void)
-{
-    if (s_SMEMTotalSize != s_SMEMBufferSize) {
-        ENG_WaitForGraphicsSynch();
-        ENG_WaitForGraphicsSynch();
-
-        if (s_pSMEMBuffers[0]) operator delete(s_pSMEMBuffers[0]);
-        if (s_pSMEMBuffers[1]) operator delete(s_pSMEMBuffers[1]);
-
-        s_pSMEMBuffers[0] = operator new[](s_SMEMTotalSize);
-        s_pSMEMBuffers[1] = operator new[](s_SMEMTotalSize);
-        s_SMEMBufferSize = s_SMEMTotalSize;
+void SMEM_Toggle() {
+    if (lbl_802E792C != lbl_802E7928) {
+        ENG_BeginRenderMode();
+        ENG_BeginRenderMode();
+        __dt__8CPosTypeFv(lbl_8029CAFC[0]);
+        __dt__8CPosTypeFv(lbl_8029CAFC[1]);
+        lbl_8029CAFC[0] = allocate(lbl_802E792C);
+        lbl_8029CAFC[1] = allocate(lbl_802E792C);
+        lbl_802E7928 = lbl_802E792C;
     }
-
-    s_SMEMCurrentBufferIndex = 1 - s_SMEMCurrentBufferIndex;
+    _s_ActiveSection = 1 - _s_ActiveSection;
     InitializeSection();
 }
 
-int SMEM_StackPushMarker(void)
-{
-    if (s_SMEMTopMarker + 1 >= MAX_MARKERS) {
-        return 0;
-    }
-
-    s_SMEMTopMarker++;
-    s_SMEMMarkers[s_SMEMTopMarker] = s_pSMEMStackCur;
-    return (int)(s_pSMEMStackTop - s_pSMEMStackCur);
+int SMEM_StackPushMarker() {
+    int left = s_BufferPoint - _s_StackTop;
+    _s_TopMarker++;
+    s_Marker[_s_TopMarker] = _s_StackTop;
+    return left;
 }

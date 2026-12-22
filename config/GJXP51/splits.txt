@@ -43,9 +43,11 @@ game/INPUTQ.cpp:
 
 game/smem.cpp:
 	.text       start:0x8000D6E4 end:0x8000DC6C
+	.rodata     start:0x802588A0 end:0x802588D8
 
 game/text_console.cpp:
 	.text       start:0x8000DC6C end:0x8000E384
+	.rodata     start:0x80258930 end:0x80258934
 
 game/view_core.cpp:
 	.text       start:0x8000E384 end:0x8000E7FC
