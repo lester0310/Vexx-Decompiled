@@ -1,189 +1,258 @@
+// Vexx (GJXP51) - CSpecialCaseLinkEvent::DeterminePauseMenuHintText
+// Address: 0x801611E4 - 0x8016169C (size 0x4B8)
+// Symbol: CSpecialCaseLinkEvent::DeterminePauseMenuHintText
+//
+// Built with -mps-float. Owns .rodata 0x802763E8-0x802763F0, the int-to-float bias. The other constants
+// stay external: the section is padded to 8 bytes, and the next unit starts at 0x802763F4.
+// The menu holds three counters: world, zone and heart. Member names are descriptive.
 
-// Vexx (GJXP51) - Span Area 1: cspecialcaselinkevent_determinepausemenuhinttext
-// Address: 0x80160F5C - 0x80161414 (size 0x4B8)
+struct CActor;
+struct CActorTree;
+struct CJinxedGame;
+struct CLevel;
+struct CTextGroups;
 
-class CActor;
+struct TypeInfo {
+    const TypeInfo* m_base; // 0
+};
+
+struct CActorIterator {
+    CActor* m_actor;
+};
+
+struct safe_ptr {
+    CActor* m_actor;
+};
+
+struct CTextId {
+    int m_0;
+};
+
+struct CTextGroup {
+    short m_id; // 0
+};
+
+// Text shown for one heart.
+struct CHeartHint {
+    unsigned char m_isAddendum; // 0
+    unsigned short m_number;    // 2
+};
 
 extern "C" {
-extern void* _g_JinxedGame;
-extern void* lbl_802A633C;
-extern const char lbl_802762E4[];
-extern const char lbl_80276328[];
-extern const char lbl_802762DC[];
-extern const char lbl_802763D4[];
-extern const char lbl_80276A64[];
-extern const char lbl_80273DDC[];
-extern const char lbl_80273DF8[];
-extern const char lbl_80276388[];
-extern const char lbl_80276390[];
-extern const float lbl_802763DC;
-extern const float lbl_802763E0;
-extern const float lbl_802763E4;
-extern const double lbl_802763E8;
-extern const float lbl_802763F0;
-extern const char lbl_80276398[];
-extern const char lbl_80276280[];
+extern const TypeInfo lbl_802A633C; // text widget
+extern CJinxedGame* _g_JinxedGame;
+extern const CHeartHint lbl_80276A64[];
+extern const char lbl_80273DDC[]; // "$\Data\Text\Addendum.txm"
+extern const char lbl_80273DF8[]; // "$\Data\Text\HeartHints.txm"
+extern const char lbl_80276280[]; // "Could not find actor named '%s'"
+extern const char lbl_802762DC[]; // "Heart%i"
+extern const char lbl_802762E4[]; // "Event to figure out pause menu hint text: target is not a widget."
+extern const char lbl_80276328[]; // "Event to figure out pause menu hint text: Source should have 3 counters (world#,zone#,heart#)."
+extern const char lbl_80276388[]; // "Heart1"
+extern const char lbl_80276390[]; // "Heart10"
+extern const char lbl_80276398[]; // "Could not find Heart1 or Heart10 to space hearts correctly."
+extern const char lbl_802763D4[]; // "Black%i"
+extern const float lbl_802763DC;  // 1.0
+extern const float lbl_802763E0;  // 0.0
+extern const float lbl_802763E4;  // 9.0, gaps between ten hearts
+extern const float lbl_802763F0;  // 0.5
 
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
-void LogWarning__5CGameFPCce(void*, const char*, ...);
-int HeartsInWorld__10CJinxedGameFi(int);
-int AbsoluteHeartNumber__10CJinxedGameFii(int, int);
-void* fn_800830D0(void*, const char*);
-void fn_80082E68(void*, int);
-void fn_80082E50(void*, int);
-CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
-void FirstActorByName__10CActorTreeCFPCc(void*, void*, const char*);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
+void LogWarning__5CGameFPCce(CJinxedGame*, const char*, ...);
+int HeartsInWorld(int world);
+int AbsoluteHeartNumber(int world, int heart);
+int HeartWasPickedUp(CJinxedGame*, int world, int heart);
 int x_sprintf__FPcPCce(char*, const char*, ...);
-int HeartWasPickedUp__10CJinxedGameFi(void*, int, int);
-void fn_80161050(void*, const char*, const char*, int, int, float);
-void fn_80052204(void*, int, void*);
-
-static inline char* CastToA633C(char* actor) {
-    if (actor != 0) {
-        char* vt = *(char**)(actor + 608);
-        short off = *(short*)(vt + 8);
-        typedef void* (*InfoFn)(void*);
-        InfoFn fn = *(InfoFn*)(vt + 12);
-        void* info = fn(actor + off);
-        void* r9 = &lbl_802A633C;
-        if (info == r9) {
-            return actor;
-        }
-        if (info != 0) {
-            if (dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(r9, *(void**)info) != 0) {
-                return actor;
-            }
-        }
-    }
-    return 0;
+CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
+CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
+const CTextGroup* fn_800830D0(const CTextGroups*, const char*);       // Find
+void fn_80082E68(CTextId*, unsigned short);                           // SetNumber
+void fn_80082E50(CTextId*, short);                                    // SetGroupId
+void fn_80161050(CLevel*, const char*, const char*, int, int, float); // NotifyHeartActors
+void fn_80052204(CLevel*, int, CActor*);                              // SetFingeredActor
 }
 
-void DeterminePauseMenuHintText(char* self, char* a1, char* a2) {
-    void* jinx = *(void**)&_g_JinxedGame;
-    char* r27 = CastToA633C(a2);
+struct CJinxedGame {
+    char pad0[196];
+    CTextGroups* m_textGroups; // 196
+};
 
-    char* r4 = *(char**)(a1 + 524);
-    int r4_val = 0;
-    if (r4 != 0) {
-        r4_val = *(int*)(r4 + 68);
+struct CLevel {
+    char pad0[172];
+    CActorTree* m_actors; // 172
+};
+
+// x_std::vector
+template <class T>
+struct vector {
+    int m_0;
+    T* m_start;  // 4
+    T* m_finish; // 8
+
+    int size() const { return m_finish - m_start; }
+    T& operator[](int i) { return m_start[i]; }
+};
+
+struct CMenuItem {
+    int m_0;
+    int m_value; // 4
+};
+
+struct CMenu {
+    int m_0;
+    vector<CMenuItem> m_items; // 4
+};
+
+struct CMenuOwner {
+    char pad0[68];
+    CMenu* m_menu; // 68
+};
+
+struct CLinkedWidget {
+    char pad0[36];
+    safe_ptr m_actor; // 36
+
+    CActor* Actor() const { return __opP6CActor__Ct8safe_ptr1Z6CActor(&m_actor); }
+};
+
+struct CActor {
+    char pad0[88];
+    CLevel* m_level;         // 88
+    char pad5C[168 - 92];
+    float m_startX;          // 168
+    char padAC[520 - 172];
+    CLinkedWidget* m_linked; // 520
+    CMenuOwner* m_owner;     // 524
+    char pad210[608 - 528];
+
+    virtual const TypeInfo* GetType() const; // +8
+
+    CActor* LinkedActor() const { return m_linked ? m_linked->Actor() : 0; }
+};
+
+struct CTextWidget : CActor {
+    char pad264[684 - 612];
+    CTextId m_text; // 684
+
+    void SetNumber(int number) { fn_80082E68(&m_text, number); }
+};
+
+template <const TypeInfo* Type>
+static inline bool IsKindOf(const CActor* actor) {
+    bool result = false;
+    const TypeInfo* type = actor->GetType();
+    const TypeInfo* wanted = Type;
+    if (wanted == type || (type != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(wanted, type->m_base))) {
+        result = true;
     }
+    return result;
+}
 
-    if (r27 == 0) {
-        LogWarning__5CGameFPCce(jinx, lbl_802762E4, r4_val, a1 + 104);
+template <class T, const TypeInfo* Type>
+static inline T* ActorCast(CActor* actor) {
+    return actor && IsKindOf<Type>(actor) ? (T*)actor : 0;
+}
+
+// Wraps the world into 0-8, then the heart into the hearts of that world.
+static inline void Normalize(int& world, int& heart) {
+    while (world < 0) {
+        world += 9;
+    }
+    while (world > 8) {
+        world -= 9;
+    }
+    int hearts = HeartsInWorld(world + 1);
+    while (heart < 0) {
+        heart += hearts;
+    }
+    while (heart >= hearts) {
+        heart -= hearts;
+    }
+}
+
+struct CName {
+    char m_text[24];
+
+    CName(const char* format, int number) { x_sprintf__FPcPCce(m_text, format, number); }
+    const char* Text() const { return m_text; }
+};
+
+static inline void PointAt(CLevel* level, int number) {
+    if (number > 0) {
+        CName name(lbl_802762DC, number);
+        CActorIterator it = FirstActorByName__10CActorTreeCFPCc(level->m_actors, name.Text());
+        CActor* actor = it.m_actor;
+        if (actor == 0) {
+            LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80276280, name.Text());
+        } else {
+            fn_80052204(level, 1, actor);
+        }
+    }
+}
+
+// The menu of an owner, or null without one.
+struct CMenuRef {
+    CMenu* m_menu;
+
+    CMenuRef(CMenuOwner* owner) : m_menu(owner ? owner->m_menu : 0) {}
+};
+
+// Shows the hint of the heart chosen in the pause menu, spreads the hearts of its world between the first
+// and the last one, and points the finger at the chosen heart.
+extern "C" void DeterminePauseMenuHintText(void*, CActor* player, CActor* target) {
+    CJinxedGame* game = _g_JinxedGame;
+    CTextWidget* widget = ActorCast<CTextWidget, &lbl_802A633C>(target);
+    CMenuRef ref(player->m_owner);
+    CMenu* menu = ref.m_menu;
+    if (widget == 0) {
+        LogWarning__5CGameFPCce(game, lbl_802762E4);
         return;
     }
-
-    if (r4_val == 0) {
-        LogWarning__5CGameFPCce(jinx, lbl_80276328, a1 + 104);
+    if (menu == 0 || menu->m_items.size() <= 2) {
+        LogWarning__5CGameFPCce(game, lbl_80276328);
         return;
     }
-
-    int* p_arr = (int*)(r4_val + 4);
-    int* p_begin = *(int**)(p_arr + 1);
-    int* p_end = *(int**)(p_arr + 2);
-    int count = (int)(p_end - p_begin);
-    if (count <= 2) {
-        LogWarning__5CGameFPCce(jinx, lbl_80276328, a1 + 104);
-        return;
+    int& world = menu->m_items[0].m_value;
+    int& heart = menu->m_items[2].m_value;
+    Normalize(world, heart);
+    int index = AbsoluteHeartNumber(world + 1, heart + 1);
+    unsigned short number = lbl_80276A64[index].m_number;
+    const CTextGroup* group = fn_800830D0(game->m_textGroups, lbl_80276A64[index].m_isAddendum ? lbl_80273DDC : lbl_80273DF8);
+    if (group) {
+        fn_80082E68(&widget->m_text, number);
+        fn_80082E50(&widget->m_text, group->m_id);
     }
-
-    int* r31 = p_begin;
-    int* r26 = p_begin + 5;
-    r31++;
-
-    int val0 = *r31;
-    while (val0 < 0) {
-        val0 += 9;
+    CTextWidget* title = ActorCast<CTextWidget, &lbl_802A633C>(widget->LinkedActor());
+    if (title) {
+        title->SetNumber(world + 25);
     }
-    while (val0 > 8) {
-        val0 -= 9;
-    }
-    *r31 = val0;
-
-    int heartsInWorld = HeartsInWorld__10CJinxedGameFi(*r31 + 1);
-    int val1 = *r26;
-    while (val1 < 0) {
-        val1 += heartsInWorld;
-    }
-    while (val1 >= heartsInWorld) {
-        val1 -= heartsInWorld;
-    }
-    *r26 = val1;
-
-    int absHeart = AbsoluteHeartNumber__10CJinxedGameFii(*r31 + 1, *r26 + 1);
-    char* r9 = (char*)&lbl_80276A64 + (absHeart << 2);
-    unsigned char flag0 = *(unsigned char*)(r9);
-    unsigned short r28 = *(unsigned short*)(r9 + 2);
-    void* r11 = *(void**)((char*)jinx + 196);
-    const char* str_name = (flag0 != 0) ? lbl_80273DDC : lbl_80273DF8;
-    void* entry = fn_800830D0(r11, str_name);
-    if (entry != 0) {
-        char* str_obj = r27 + 684;
-        fn_80082E68(str_obj, r28);
-        fn_80082E50(str_obj, *(short*)entry);
-    }
-
-    char* ptr520 = *(char**)(r27 + 520);
-    CActor* r30 = 0;
-    if (ptr520 != 0) {
-        r30 = __opP6CActor__Ct8safe_ptr1Z6CActor(ptr520 + 36);
-    }
-
-    char* casted_r30 = CastToA633C((char*)r30);
-    if (casted_r30 != 0) {
-        int v = *r31 + 25;
-        fn_80082E68(casted_r30 + 684, (unsigned short)v);
-    }
-
-    int r28_world = *r31 + 1;
-    char* level_r27 = *(char**)(a2 + 88);
-    int heartsTotal = HeartsInWorld__10CJinxedGameFi(r28_world);
-
-    void* actorTree = *(void**)(level_r27 + 172);
-    void* actorPtr1 = 0;
-    FirstActorByName__10CActorTreeCFPCc(&actorPtr1, actorTree, lbl_80276388);
-    void* actorPtr2 = 0;
-    FirstActorByName__10CActorTreeCFPCc(&actorPtr2, actorTree, lbl_80276390);
-
-    float f30 = lbl_802763DC;
-    float f31 = lbl_802763E0;
-    if (actorPtr1 != 0 && actorPtr2 != 0) {
-        if (heartsTotal > 1) {
-            float pos1 = *(float*)((char*)actorPtr1 + 168);
-            float pos2 = *(float*)((char*)actorPtr2 + 168);
-            f30 = (pos2 - pos1) / lbl_802763E4;
-            f31 = (pos2 - f30 * (float)(heartsTotal - 1)) * lbl_802763F0 + pos1;
+    CLevel* level = target->m_level;
+    int worldNumber = world + 1;
+    int hearts = HeartsInWorld(worldNumber);
+    CActorIterator firstIt = FirstActorByName__10CActorTreeCFPCc(level->m_actors, lbl_80276388);
+    CActor* first = firstIt.m_actor;
+    CActorIterator lastIt = FirstActorByName__10CActorTreeCFPCc(level->m_actors, lbl_80276390);
+    CActor* last = lastIt.m_actor;
+    float step = lbl_802763DC;
+    float x = lbl_802763E0;
+    if (first && last) {
+        if (hearts > 1) {
+            float width = last->m_startX - first->m_startX;
+            step = width / lbl_802763E4;
+            x = first->m_startX + (width - step * (hearts - 1)) * lbl_802763F0;
         }
     } else {
-        LogWarning__5CGameFPCce(jinx, lbl_80276398, a1 + 104);
+        LogWarning__5CGameFPCce(game, lbl_80276398);
     }
-
-    char nameBuf[32];
-    char hintBuf[32];
     for (int i = 1; i <= 10; i++) {
-        x_sprintf__FPcPCce(nameBuf, lbl_802762DC, i);
-        x_sprintf__FPcPCce(hintBuf, lbl_802763D4, i);
-        int inWorld = (i <= heartsTotal);
-        int pickedUp = 0;
-        if (inWorld) {
-            if (HeartWasPickedUp__10CJinxedGameFi(jinx, r28_world, i)) {
-                pickedUp = 1;
-            }
-        }
-        fn_80161050(r27, nameBuf, hintBuf, inWorld, pickedUp, f31);
-        f31 += f30;
+        char name[24];
+        x_sprintf__FPcPCce(name, lbl_802762DC, i);
+        char black[24];
+        x_sprintf__FPcPCce(black, lbl_802763D4, i);
+        bool exists = i <= HeartsInWorld(worldNumber);
+        bool collected = exists && HeartWasPickedUp(game, worldNumber, i);
+        fn_80161050(level, name, black, exists, collected, x);
+        x += step;
     }
-
-    int v0 = *r26;
-    if (v0 + 1 > 0) {
-        x_sprintf__FPcPCce(nameBuf, lbl_802762DC, v0 + 1);
-        void* foundActor = 0;
-        FirstActorByName__10CActorTreeCFPCc(&foundActor, *(void**)(level_r27 + 172), nameBuf);
-        if (foundActor == 0) {
-            LogWarning__5CGameFPCce(jinx, lbl_80276280, nameBuf);
-        } else {
-            fn_80052204(r27, 1, foundActor);
-        }
-    }
-}
+    PointAt(level, heart + 1);
 }

@@ -902,6 +902,7 @@ game/fn_80161050.cpp:
 
 game/cspecialcaselinkevent_determinepausemenuhinttext.cpp:
 	.text       start:0x801611E4 end:0x8016169C
+	.rodata     start:0x802763E8 end:0x802763F0
 
 game/correctworldandheartcounters.cpp:
 	.text       start:0x8016169C end:0x80161888

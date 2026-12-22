@@ -1197,6 +1197,18 @@
   [
    "DeterminePauseMenuHintText",
    "CSpecialCaseLinkEvent::DeterminePauseMenuHintText"
+  ],
+  [
+   "HeartsInWorld",
+   "CJinxedGame::HeartsInWorld"
+  ],
+  [
+   "AbsoluteHeartNumber",
+   "CJinxedGame::AbsoluteHeartNumber"
+  ],
+  [
+   "HeartWasPickedUp",
+   "CJinxedGame::HeartWasPickedUp"
   ]
  ],
  "cvexxcountdownlinkevent_starttimer.o": [
