@@ -20,7 +20,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
-- [ ] audio_platform | 92.2% | 60/80 fn | 25.0 KB | next: `fn_8014831C` 99.9% (388 B)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)

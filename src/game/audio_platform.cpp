@@ -52,45 +52,6 @@ struct Reverb {
 };
 
 extern "C" {
-extern const char lbl_802728E8[];  // ""
-extern const char lbl_802728EC[];  // "\n*** Stereo stream overflow trying to play sound: %i! ***"
-extern const char lbl_80272928[];  // "*** Stereo stream 1: %s ***"
-extern const char lbl_80272944[];  // "Used"
-extern const char lbl_8027294C[];  // "Empty"
-extern const char lbl_80272954[];  // "*** Stereo stream 2: %s ***"
-extern const char lbl_80272970[];  // "*** Stereo stream 1 IID: %i ***"
-extern const char lbl_80272990[];  // "*** Stereo stream 2 IID: %i ***\n"
-extern const char lbl_802729B4[];  // "\n*** Mono stream overflow trying to play sound: %i! ***"
-extern const char lbl_802729EC[];  // "*** Mono stream 1: %s ***"
-extern const char lbl_80272A08[];  // "*** Mono stream 2: %s ***"
-extern const char lbl_80272A24[];  // "*** Mono stream 3: %s ***"
-extern const char lbl_80272A40[];  // "*** Mono stream 1 IID: %i ***"
-extern const char lbl_80272A60[];  // "*** Mono stream 2 IID: %i ***"
-extern const char lbl_80272A80[];  // "*** Mono stream 3 IID: %i ***\n"
-extern const float lbl_80272B1C;   // 0.00001
-extern const float lbl_80272B20;   // 1.0
-extern const float lbl_80272B24;   // 20.0
-extern const float lbl_80272B28;   // 10.0
-extern const float lbl_80272B38;   // 0.0
-extern const float lbl_80272BAC;   // 0.0
-extern const float lbl_80272BB0;   // 0.0
-extern const float lbl_80272BB4;   // 0.00001
-extern const float lbl_80272BB8;   // 1.0
-extern const float lbl_80272BBC;   // 20.0
-extern const float lbl_80272BC0;   // 10.0
-extern const double lbl_80272BD0;  // 0.0
-extern const float lbl_80272BD8;   // 0.3
-extern const float lbl_80272BDC;   // 0.7
-extern const float lbl_80272BE0;   // 64.0
-extern const float lbl_80272BE4;   // 1200.0
-extern const float lbl_80272BE8;   // 2.0
-extern const float lbl_80272BF8;   // 32000.0
-extern const float lbl_80272BFC;   // 65535.0
-extern const float lbl_80272C00;   // 0.0
-extern const float lbl_80272C04;   // 1.0
-extern const float lbl_80272C08;   // 1.0
-extern const float lbl_80272C24;   // 6.0
-extern const float lbl_80272C30;   // 1000.0
 
 extern void* _g_Game;
 extern char* lbl_802A68A0;         // buffers of the stereo streams
@@ -103,7 +64,7 @@ extern int lbl_802A68B8;           // is the sound hardware started?
 extern int lbl_802A68C0;           // largest pan value of the hardware
 extern int lbl_802A68C4;           // smallest pan value
 extern int lbl_8030B500[5];        // the objects that own the stream buffers
-extern unsigned int lbl_8030B5A4;  // a silent block of sound memory
+extern int lbl_8030B5A4;  // a silent block of sound memory
 extern Reverb lbl_8030B5C0;
 extern char lbl_8030B720[0x8000];  // the data of the even channels of a stream
 extern char lbl_80313740[0x8000];  // the data of the odd channels
@@ -144,7 +105,7 @@ void fn_80151AA0(HardwareVoice*, int);  // MIXSetFader
 void fn_8014358C(int);
 unsigned int fn_80143708(unsigned int size, int, const char* file, int line);
 void fn_801439DC(const void* source, unsigned int address, unsigned int size, int wait);  // copies to sound memory
-void fn_80143B34(unsigned int address, int value, unsigned int size);                     // fills sound memory
+void* fn_80143B34(unsigned int address, int value, unsigned int size);                     // fills sound memory
 void GCNFreeSPUMemory__FP6VAGMEM(unsigned int);
 
 int PS2_GetWritePointers(ChannelData*, unsigned int offset, unsigned int size, unsigned int* first, unsigned int* firstSize, unsigned int* second,
@@ -165,16 +126,16 @@ void fn_8014E0F0(AudioInstance*);
 int fn_8014E0F4(AudioInstance*);  // the first auxiliary channel
 void fn_8014E174(AudioInstance*);
 
-int fn_801486CC(StreamInterface*);
+int fn_801486CC(void*);
 int fn_80149028(AudioInstance*, int);
 void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance*, AAA_PARM_NAME, float, bool);
 int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance*);
 
 // A volume in tenths of a decibel.
 inline int VolumeToDecibels(float volume) {
-    if (volume < lbl_80272B1C) return SILENCE;
-    if (volume >= lbl_80272B20) return 0;
-    int decibels = static_cast<int>(x_log10__Ff(volume) * lbl_80272B24 * lbl_80272B28);
+    if (volume < 0.00001f) return SILENCE;
+    if (volume >= 1.0f) return 0;
+    int decibels = static_cast<int>(x_log10__Ff(volume) * 20.0f * 10.0f);
     if (decibels > 0) decibels = 0;
     if (decibels < SILENCE) decibels = SILENCE;
     return decibels;
@@ -182,47 +143,13 @@ inline int VolumeToDecibels(float volume) {
 
 inline unsigned int RoundUp32(unsigned int size) { return (size + 31) & ~31; }
 
-// The history of the decoder is empty when a stream begins again at the start of its buffer.
-inline void SetStreamLoop(HardwareVoice* hardware, unsigned char predictorScale) {
-    VoiceAdpcmLoop loop;
-    loop.predictorScale = predictorScale;
-    loop.history1 = 0;
-    loop.history2 = 0;
-    if (hardware) fn_8001A1AC(hardware, &loop);
-}
-
-
-inline float VoiceVolumeToDecibels(float volume) {
-    if (volume < lbl_80272BB4) return SILENCE;
-    if (volume >= lbl_80272BB8) return 0;
-    int decibels = static_cast<int>(x_log10__Ff(volume) * lbl_80272BBC * lbl_80272BC0);
-    if (decibels > 0) decibels = 0;
-    if (decibels < SILENCE) decibels = SILENCE;
-    return decibels;
-}
 
 // The pan of the hardware for a pan value from -1 to 1.
 inline int HardwarePan(float pan) {
-    int position = static_cast<int>(pan * lbl_80272BE0 + lbl_80272BE0);
+    int position = static_cast<int>(pan * 64.0f + 64.0f);
     if (position < lbl_802A68C4) position = lbl_802A68C4;
     if (position > lbl_802A68C0) position = lbl_802A68C0;
     return position;
-}
-
-// The volumes of the left and the right channel of a stereo sound.
-inline void PanVolume(float volume, float* pan, float* left, float* right) {
-    if (*pan > lbl_80272BD0) {
-        *pan = lbl_80272BB8 - *pan;
-        *right = volume * (lbl_80272BB8 - *pan * lbl_80272BD8);
-        *left = volume * *pan;
-    } else if (*pan < lbl_80272BD0) {
-        *pan = *pan + lbl_80272BB8;
-        *left = volume * (lbl_80272BB8 - *pan * lbl_80272BD8);
-        *right = volume * *pan;
-    } else {
-        *right = volume * lbl_80272BDC;
-        *left = *right;
-    }
 }
 
 inline HardwareVoice* AcquireVoice(AudioInstance* instance, Voice* voice) {
@@ -243,10 +170,17 @@ inline void ResumeVoice(HardwareVoice* hardware) {
         fn_80019E20(hardware, 1);
 }
 
+inline void SetToFrameTime(AudioTime* time) {
+    AudioTime* now = &AudioDriver::m_FrameTime;
+    time->seconds = now->seconds;
+    int milliseconds = now->milliseconds;
+    time->milliseconds = milliseconds;
+}
+
 inline void RequestStreamData(AudioInstance* instance) {
     StreamInterface* stream = instance->stream;
-    stream->status = STREAM_NEEDS_DATA;
     stream->buffered = 0;
+    stream->status = STREAM_NEEDS_DATA;
     stream->chunkReady = 0;
 }
 
@@ -257,1107 +191,6 @@ struct StreamHeader {
     unsigned short field6;
     SampleHeader headers[1];
 };
-
-// 0x80147D84 (828 bytes): takes a free stream buffer for an object
-char* fn_80147D84(int size, int channels, int id) {
-    char* buffer = 0;
-    if (size > LARGEST_STREAM_HALF) return 0;
-    if (channels == 2) {
-        for (unsigned int i = 0; i < lbl_802A68B0 && !buffer; i++) {
-            if (!(lbl_802A68A8 & (1 << i))) {
-                lbl_8030B500[i] = id;
-                lbl_802A68A8 |= 1 << i;
-                buffer = lbl_802A68A0 + i * STEREO_BUFFER_SIZE;
-            }
-        }
-        if (!buffer) {
-            LogWarning__5CGameFPCce(_g_Game, lbl_802728EC);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272928, lbl_802A68A8 & 1 ? lbl_80272944 : lbl_8027294C);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272954, lbl_802A68A8 & 2 ? lbl_80272944 : lbl_8027294C);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272970, lbl_8030B500[0]);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272990, lbl_8030B500[1]);
-        }
-    } else if (channels == 1) {
-        for (unsigned int i = 0; i < lbl_802A68B4 && !buffer; i++) {
-            if (!(lbl_802A68AC & (1 << i))) {
-                lbl_8030B500[lbl_802A68B0 + i] = id;
-                lbl_802A68AC |= 1 << i;
-                buffer = lbl_802A68A4 + i * MONO_BUFFER_SIZE;
-            }
-        }
-        if (!buffer) {
-            LogWarning__5CGameFPCce(_g_Game, lbl_802729B4);
-            LogWarning__5CGameFPCce(_g_Game, lbl_802729EC, lbl_802A68AC & 1 ? lbl_80272944 : lbl_8027294C);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272A08, lbl_802A68AC & 2 ? lbl_80272944 : lbl_8027294C);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272A24, lbl_802A68AC & 4 ? lbl_80272944 : lbl_8027294C);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272A40, lbl_8030B500[2]);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272A60, lbl_8030B500[3]);
-            LogWarning__5CGameFPCce(_g_Game, lbl_80272A80, lbl_8030B500[4]);
-        }
-    }
-    return buffer;
-}
-
-// 0x801480C0 (332 bytes): gives a stream buffer back
-void fn_801480C0(char* buffer) {
-    if (buffer >= lbl_802A68A0 && buffer < lbl_802A68A0 + lbl_802A68B0 * STEREO_BUFFER_SIZE) {
-        for (unsigned int i = 0; i < lbl_802A68B0; i++) {
-            if (buffer >= lbl_802A68A0 + i * STEREO_BUFFER_SIZE && buffer < lbl_802A68A0 + (i + 1) * STEREO_BUFFER_SIZE) {
-                lbl_802A68A8 &= ~(1 << i);
-                lbl_8030B500[i] = -1;
-            }
-        }
-    } else if (buffer >= lbl_802A68A4 && buffer < lbl_802A68A4 + lbl_802A68B4 * MONO_BUFFER_SIZE) {
-        for (unsigned int i = 0; i < lbl_802A68B4; i++) {
-            if (buffer >= lbl_802A68A4 + i * MONO_BUFFER_SIZE && buffer < lbl_802A68A4 + (i + 1) * MONO_BUFFER_SIZE) {
-                lbl_802A68AC &= ~(1 << i);
-                lbl_8030B500[lbl_802A68B0 + i] = -1;
-            }
-        }
-    }
-}
-
-// 0x8014820C (272 bytes): the first copy of an instance that does not play, or else the oldest one
-int fn_8014820C(AudioInstance* instance) {
-    int found = -1;
-    int copies = instance->copies;
-    ItemHeader* header = &instance->object->header;
-    int channels = header->NumberOfChannels();
-    Voice* voices = instance->voices->voices;
-    if (copies == 0 || copies == 1 || header->type != ITEM_SAMPLE) return 0;
-    for (int i = 0; i < copies && found == -1; i++) {
-        bool free = true;
-        for (int j = 0; j < channels; j++) {
-            if (voices[i * channels + j].state) free = false;
-        }
-        if (free) found = i;
-    }
-    if (found == -1) {
-        found = 0;
-        unsigned int seconds = voices->time.seconds;
-        short milliseconds = voices->time.milliseconds;
-        for (int i = 0; i < copies; i++) {
-            Voice* voice = &voices[i * channels];
-            if (voice->time.seconds < seconds || (voice->time.seconds == seconds && voice->time.milliseconds < milliseconds)) {
-                milliseconds = voice->time.milliseconds;
-                seconds = voice->time.seconds;
-                found = i;
-            }
-        }
-    }
-    return found;
-}
-
-// 0x8014831C (388 bytes): sets the volume of the voices of a sound
-void fn_8014831C(AudioInstance* instance, Voice* voice, VoiceInterface* voices, int, float volume) {
-    ItemHeader* header = &instance->object->header;
-    int channels = header->NumberOfChannels();
-    if (voice->state) {
-        float categoryVolume;
-        AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_VOLUME, &categoryVolume);
-        volume = instance->volume * categoryVolume * volume;
-        if (instance->object->header.Is3D()) volume *= voices->pan->volume;
-        float decibels = VolumeToDecibels(volume);
-        bool enabled = fn_80032A14();
-        for (int i = 0; i < channels; i++) {
-            if (voice[i].hardware) fn_80151AA0(voice[i].hardware, static_cast<int>(decibels));
-        }
-        fn_80032A3C(enabled);
-    }
-}
-
-// 0x801484A0 (556 bytes): finds the half of the buffer of a stream that needs new data, or -1
-int fn_801484A0(StreamInterface* stream) {
-    bool inside = false;
-    int result = -1;
-    int segment = stream->segment;
-    if (!stream->voices->voices) return -1;
-    ChannelData* channel = stream->instance->object->channels;
-    if (!channel) return -1;
-    if (segment == -1) return 0;
-    if (stream->instance->playState == PLAY_STATE_3) return -1;
-    int next = (segment + 1) % 2;
-    if (stream->segments[next].state == SEGMENT_EMPTY) return next;
-    if (stream->segments[next].state == SEGMENT_PLAYED) {
-        result = next;
-        if (stream->mode != STREAM_ENDED) return result;
-        next = (result + 1) % 2;
-    }
-    int enabled = fn_80032A28();
-    HardwareVoice* hardware = stream->voices->voices->hardware;
-    if (!hardware) return -1;
-    unsigned int position = *reinterpret_cast<unsigned int*>(&hardware->currentAddressHigh);
-    position -= channel->nibbleAddress;
-    fn_80032A3C(enabled);
-    position /= 2;
-    stream->position = position;
-    if (stream->segments[next].start < stream->segments[next].end) {
-        if (position >= stream->segments[next].start && position <= stream->segments[next].end) inside = true;
-    } else {
-        if (position >= stream->segments[next].start || position <= stream->segments[next].end) inside = true;
-    }
-    if (inside) {
-        if (stream->segments[next].state == SEGMENT_FILLED) stream->segments[next].state = SEGMENT_PLAYING;
-        if (stream->mode == STREAM_ENDED && stream->lastPosition < stream->segments[next].end && position < stream->lastPosition)
-            stream->segments[next].state = SEGMENT_PLAYED;
-    } else {
-        if (stream->segments[next].state == SEGMENT_PLAYING) {
-            stream->segments[next].state = SEGMENT_PLAYED;
-            position = stream->segments[next].end;
-        } else if (stream->segments[next].state == SEGMENT_FILLED) {
-            if (stream->lastPosition < position) {
-                if (stream->lastPosition <= stream->segments[next].start && position >= stream->segments[next].end)
-                    stream->segments[next].state = SEGMENT_PLAYED;
-            } else {
-                if ((stream->segments[next].start < stream->segments[next].end || stream->lastPosition <= stream->segments[next].start) &&
-                    position >= stream->segments[next].end)
-                    stream->segments[next].state = SEGMENT_PLAYED;
-            }
-        }
-        if (stream->segments[next].state == SEGMENT_PLAYED && result == -1) result = next;
-    }
-    stream->lastPosition = position;
-    return result;
-}
-
-// 0x801486CC (2036 bytes): copies the data of a stream to a half of its buffer in sound memory
-int fn_801486CC(StreamInterface* stream) {
-    int result = 1;
-    stream->time.Set(AudioDriver::m_FrameTime.seconds, AudioDriver::m_FrameTime.milliseconds);
-    int segment = stream->segment;
-    int next = (segment + 1) % 2;
-    ItemObject* object = stream->instance->object;
-    ChannelData* channels = object->channels;
-    int count = object->header.NumberOfChannels();
-    unsigned int first;
-    unsigned int firstSize;
-    unsigned int second;
-    unsigned int secondSize;
-    if (stream->segments[next].state == SEGMENT_EMPTY) {
-        for (int i = 0; i < count; i++) {
-            unsigned int size = stream->mode == STREAM_ENDING ? stream->halfSize / (count * 2) : stream->buffered / count;
-            PS2_GetWritePointers(&channels[i], 0, size, &first, &firstSize, &second, &secondSize);
-            if (!second) {
-                if (count == 1) {
-                    unsigned int length = RoundUp32(stream->buffered);
-                    unsigned int filled = length;
-                    if (length < stream->halfSize / 4) filled = RoundUp32(stream->halfSize / 4);
-                    if (filled > stream->buffered) x_memset__FPvii(stream->buffer + stream->buffered, 0, filled - stream->buffered);
-                    fn_801439DC(stream->buffer, first, filled, 1);
-                    stream->chunkReady = 0;
-                    bool enabled = fn_80032A14();
-                    SetStreamLoop(stream->voices->voices[0].hardware, stream->buffer[0]);
-                    fn_80032A3C(enabled);
-                    stream->segments[segment].start = 0;
-                    stream->segments[segment].end = length;
-                    stream->segments[segment].state = SEGMENT_FILLED;
-                    stream->segments[segment].offset = stream->readPosition - stream->buffered;
-                    stream->segment = segment;
-                    stream->mode = STREAM_PLAYING;
-                } else {
-                    unsigned int interleave = stream->instance->object->parms->InterleaveSize();
-                    int blocks = stream->buffered / count / interleave;
-                    char* source = stream->buffer + interleave * i;
-                    char* data = i & 1 ? lbl_80313740 : lbl_8030B720;
-                    for (int j = 0; j < blocks; j++) {
-                        x_memcpy_pointer(data, source, interleave);
-                        data += interleave;
-                        source += interleave * count;
-                    }
-                    data = i & 1 ? lbl_80313740 : lbl_8030B720;
-                    unsigned int length = RoundUp32(firstSize);
-                    if (length > stream->buffered / count) x_memset__FPvii(data + stream->buffered / count, 0, length - stream->buffered / count);
-                    fn_801439DC(data, first, length, 1);
-                    stream->chunkReady = 0;
-                    bool enabled = fn_80032A14();
-                    SetStreamLoop(stream->voices->voices[i].hardware, data[0]);
-                    fn_80032A3C(enabled);
-                    stream->segments[segment].start = 0;
-                    stream->segments[segment].end = length;
-                    stream->segments[segment].state = SEGMENT_FILLED;
-                    stream->segments[segment].offset = stream->readPosition - stream->buffered;
-                    stream->segment = segment;
-                    stream->mode = STREAM_PLAYING;
-                }
-            } else {
-                result = 0;
-            }
-        }
-    } else {
-        unsigned int start = stream->segments[next].end;
-        if (start >= stream->halfSize * 2) start = 0;
-        stream->segments[segment].start = start;
-        stream->segments[segment].state = SEGMENT_FILLED;
-        for (int i = 0; i < count; i++) {
-            unsigned int size = stream->mode == STREAM_ENDING ? stream->halfSize / (count * 2) : stream->buffered / count;
-            PS2_GetWritePointers(&channels[i], start, size, &first, &firstSize, &second, &secondSize);
-            if (stream->mode == STREAM_ENDING) {
-                unsigned int length = RoundUp32(firstSize);
-                fn_80143B34(first, 0, length);
-                if (!second) {
-                    stream->segments[segment].end = start + length;
-                } else {
-                    length = RoundUp32(secondSize);
-                    fn_80143B34(second, 0, length);
-                    stream->segments[segment].end = length;
-                }
-                stream->mode = STREAM_ENDED;
-                stream->segment = segment;
-            } else if (count == 1) {
-                unsigned int length = RoundUp32(firstSize);
-                if (length > firstSize) x_memset__FPvii(stream->buffer + firstSize, 0, length - firstSize);
-                fn_801439DC(stream->buffer, first, length, 1);
-                stream->chunkReady = 0;
-                stream->segments[segment].offset = stream->readPosition - stream->buffered;
-                if (!second) {
-                    stream->segments[segment].end = start + length;
-                    if (first == channels->address) {
-                        bool enabled = fn_80032A14();
-                        SetStreamLoop(stream->voices->voices[0].hardware, stream->buffer[0]);
-                        fn_80032A3C(enabled);
-                    }
-                } else {
-                    char* data = stream->buffer + firstSize;
-                    length = RoundUp32(secondSize);
-                    if (length > secondSize) x_memset__FPvii(data + secondSize, 0, length - secondSize);
-                    fn_801439DC(data, second, length, 1);
-                    bool enabled = fn_80032A14();
-                    SetStreamLoop(stream->voices->voices[0].hardware, data[0]);
-                    fn_80032A3C(enabled);
-                }
-            } else {
-                unsigned int interleave = stream->instance->object->parms->InterleaveSize();
-                int blocks = stream->buffered / count / interleave;
-                char* source = stream->buffer + interleave * i;
-                char* data = i & 1 ? lbl_80313740 : lbl_8030B720;
-                for (int j = 0; j < blocks; j++) {
-                    x_memcpy_pointer(data, source, interleave);
-                    data += interleave;
-                    source += interleave * count;
-                }
-                data = i & 1 ? lbl_80313740 : lbl_8030B720;
-                unsigned int length = RoundUp32(firstSize);
-                if (length > stream->buffered / count) x_memset__FPvii(data + stream->buffered / count, 0, length - stream->buffered / count);
-                fn_801439DC(data, first, length, 1);
-                stream->chunkReady = 0;
-                stream->segments[segment].offset = stream->readPosition - stream->buffered;
-                if (!second) {
-                    stream->segments[segment].end = start + length;
-                    if (first == channels->address) {
-                        bool enabled = fn_80032A14();
-                        SetStreamLoop(stream->voices->voices[i].hardware, data[0]);
-                        fn_80032A3C(enabled);
-                    }
-                } else {
-                    data += firstSize;
-                    length = RoundUp32(secondSize);
-                    stream->segments[segment].end = length;
-                    if (length > secondSize) x_memset__FPvii(data + secondSize, 0, length - secondSize);
-                    fn_801439DC(data, second, length, 1);
-                    bool enabled = fn_80032A14();
-                    SetStreamLoop(stream->voices->voices[i].hardware, data[0]);
-                    fn_80032A3C(enabled);
-                }
-            }
-        }
-        stream->segment = segment;
-    }
-    return result;
-}
-
-// 0x80148EC0 (360 bytes): starts the sound hardware
-int fn_80148EC0(int, const char*) {
-    if (!lbl_802A68B8) {
-        lbl_802A68B8 = 1;
-        for (unsigned int i = 0; i < lbl_802A68B0 + lbl_802A68B4; i++) lbl_8030B500[i] = -1;
-        lbl_802A68A8 = 0;
-        lbl_802A68AC = 0;
-        lbl_802A68A0 = static_cast<char*>(fn_801386E4(lbl_802A68B0 * STEREO_BUFFER_SIZE, lbl_802728E8, 0));
-        lbl_802A68A4 = static_cast<char*>(fn_801386E4(lbl_802A68B4 * MONO_BUFFER_SIZE, lbl_802728E8, 0));
-        fn_8014E89C(0);
-        fn_8001752C();
-        fn_8015097C();
-        fn_8014358C(0);
-        fn_80143B34(lbl_8030B5A4 = fn_80143708(1280, 0, lbl_802728E8, 0), 0, 1280);
-        fn_801508B4(fn_8014D284, fn_8014D2EC);
-        fn_80018CD8(fn_8014D36C);
-        lbl_8030B5C0.disabled = 0;
-        lbl_8030B5C0.coloration = lbl_80272B38;
-        lbl_8030B5C0.mix = lbl_80272B38;
-        lbl_8030B5C0.time = lbl_80272B38;
-        lbl_8030B5C0.damping = lbl_80272B38;
-        lbl_8030B5C0.preDelay = lbl_80272B38;
-        fn_8014E078(2);
-    }
-    return -1;
-}
-
-// 0x80149028 (2144 bytes): starts the voices of one copy of a sound. PLAY_ANY_COPY uses the best copy.
-int fn_80149028(AudioInstance* instance, int copy) {
-    int index = copy;
-    if (!instance->voices) return AUDIO_FAILED;
-    if (instance->object->parms->slot34() && instance->object->users >= instance->object->parms->slot34() + 1) return AUDIO_TOO_MANY_USERS;
-    if (index == PLAY_ANY_COPY) index = fn_8014820C(instance);
-    ItemHeader* header = &instance->object->header;
-    ChannelData* channels = instance->object->channels;
-    int count = header->NumberOfChannels();
-    if (!channels) return AUDIO_FAILED;
-    switch (header->type) {
-    case ITEM_SAMPLE: {
-        if (!instance->voices) return AUDIO_FAILED;
-        Voice* voices = &instance->voices->voices[index * count];
-        if (!voices) return AUDIO_FAILED;
-        if (voices->state) {
-            if (voices->state == VOICE_PLAYING) voices->state = VOICE_RESTART;
-            return AUDIO_OK;
-        }
-        bool enabled = fn_80032A14();
-        for (int i = 0; i < count; i++) {
-            Voice* voice = &voices[i];
-            if (!voice->hardware) {
-                voice->hardware = AcquireVoice(instance, voice);
-                if (!voice->hardware) {
-                    if (i > 0) {
-                        fn_801518C4(voices->hardware);
-                        fn_80017868(voices->hardware);
-                        AudioDriver::DriverPointer->voicesUsed--;
-                        voices->hardware = 0;
-                    }
-                    fn_80032A3C(enabled);
-                    return AUDIO_FAILED;
-                }
-                AudioDriver::DriverPointer->voicesUsed++;
-            }
-            fn_80019E7C(voice->hardware, 0);
-            if (voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
-            fn_80150A50(voice->hardware, 0, 0, fn_8014E0F4(instance), SILENCE, fn_8014CC9C(instance), fn_8014CD38(instance), fn_8014CB94(instance));
-            fn_8015190C(voice->hardware);
-            fn_80151964(voice->hardware);
-        }
-        fn_80032A3C(enabled);
-        for (int i = 0; i < count; i++) {
-            VoiceAddress address;
-            x_memset__FPvii(&address, 0, sizeof(address));
-            address.format = 0;
-            if (instance->loops == 0) {
-                address.loopFlag = 1;
-                address.loopAddressHigh = (channels[i].nibbleAddress + 2) >> 16;
-                address.loopAddressLow = channels[i].nibbleAddress + 2;
-            } else {
-                address.loopFlag = 0;
-                address.loopAddressHigh = (lbl_8030B5A4 * 2 + 2) >> 16;
-                address.loopAddressLow = lbl_8030B5A4 * 2 + 2;
-            }
-            address.endAddressHigh = (channels[i].nibbleAddress + channels[i].header.loopEnd) >> 16;
-            address.endAddressLow = channels[i].nibbleAddress + channels[i].header.loopEnd;
-            address.currentAddressHigh = (channels[i].nibbleAddress + 2) >> 16;
-            address.currentAddressLow = channels[i].nibbleAddress + 2;
-            VoiceAdpcm adpcm;
-            x_memcpy_pointer(&adpcm, channels[i].header.coefficients, sizeof(adpcm));
-            VoiceAdpcmLoop loop;
-            loop.predictorScale = channels[i].header.predictorScale;
-            loop.history1 = channels[i].header.loopHistory1;
-            loop.history2 = channels[i].header.loopHistory2;
-            bool enabled = fn_80032A14();
-            if (voices[i].hardware) {
-                fn_80019EC8(voices[i].hardware, &address);
-                fn_80019FD8(voices[i].hardware, &adpcm);
-                fn_8001A1AC(voices[i].hardware, &loop);
-            }
-            fn_80032A3C(enabled);
-            voices[i].state = VOICE_PLAYING;
-        }
-        if (instance->playState == PLAY_FADING) instance->SetModulatorValue(PARM_VOLUME, instance->startVolume, true);
-        instance->playState = PLAY_PLAYING;
-        PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PITCH, instance->pitch, false);
-        if (instance->object->header.Is3D()) {
-            PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(instance, 7, instance->parms3D);
-            Platform_Cheap3DUpdate__FP13AudioInstance(instance);
-        } else {
-            if (instance->object->header.flags & ITEM_HAS_PAN)
-                PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_2, lbl_80272BAC, false);
-            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_VOLUME, instance->volume, false);
-            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PAN, instance->pan, false);
-        }
-        enabled = fn_80032A14();
-        for (int i = 0; i < count; i++) {
-            if (voices[i].hardware) fn_80019E20(voices[i].hardware, 1);
-        }
-        fn_80032A3C(enabled);
-        voices->time = AudioDriver::m_FrameTime;
-        break;
-    }
-    case ITEM_STREAM: {
-        StreamInterface* stream = instance->stream;
-        Voice* voices = stream->voices->voices;
-        if (!stream->voices || !voices) return AUDIO_FAILED;
-        bool enabled = fn_80032A14();
-        for (int i = 0; i < count; i++) {
-            if (!voices[i].hardware) {
-                voices[i].hardware = AcquireVoice(instance, &voices[i]);
-                if (!voices[i].hardware) {
-                    while (i) {
-                        i--;
-                        fn_80017868(voices[i].hardware);
-                        AudioDriver::DriverPointer->voicesUsed--;
-                    }
-                    fn_80032A3C(enabled);
-                    return AUDIO_FAILED;
-                }
-                AudioDriver::DriverPointer->voicesUsed++;
-            }
-            if (voices[i].hardware->state == 1) fn_80019E20(voices[i].hardware, 0);
-            fn_80019E7C(voices[i].hardware, 1);
-            VoiceAddress address;
-            x_memset__FPvii(&address, 0, sizeof(address));
-            address.loopFlag = 1;
-            address.format = 0;
-            address.loopAddressHigh = (channels[i].nibbleAddress + 2) >> 16;
-            address.loopAddressLow = channels[i].nibbleAddress + 2;
-            address.endAddressHigh = (channels[i].nibbleAddress + stream->halfSize * 4 - 1) >> 16;
-            address.endAddressLow = channels[i].nibbleAddress + stream->halfSize * 4 - 1;
-            address.currentAddressHigh = (channels[i].nibbleAddress + 2) >> 16;
-            address.currentAddressLow = channels[i].nibbleAddress + 2;
-            VoiceAdpcm adpcm;
-            x_memcpy_pointer(&adpcm, channels[i].header.coefficients, sizeof(adpcm));
-            fn_80019EC8(voices[i].hardware, &address);
-            fn_80019FD8(voices[i].hardware, &adpcm);
-            fn_80150A50(voices[i].hardware, 0, 0, fn_8014E0F4(instance), SILENCE, fn_8014CC9C(instance), fn_8014CD38(instance), fn_8014CB94(instance));
-            fn_8015190C(voices[i].hardware);
-            fn_80151964(voices[i].hardware);
-            voices[i].state = VOICE_PLAYING;
-        }
-        fn_80032A3C(enabled);
-        PlatformPumpStreamingSound__FP13AudioInstance(instance);
-        instance->playState = PLAY_PLAYING;
-        PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PITCH, instance->pitch, false);
-        if (instance->object->header.flags & ITEM_HAS_PAN)
-            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PITCH, instance->parms3D->position.y, false);
-        if (instance->object->header.Is3D()) {
-            PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(instance, 7, instance->parms3D);
-            Platform_Cheap3DUpdate__FP13AudioInstance(instance);
-        } else {
-            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_VOLUME, instance->volume, false);
-            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PAN, instance->pan, false);
-        }
-        enabled = fn_80032A14();
-        for (int i = 0; i < count; i++) {
-            if (voices[i].hardware) {
-                fn_80019E20(voices[i].hardware, 1);
-                voices[i].time = AudioDriver::m_FrameTime;
-            }
-        }
-        fn_80032A3C(enabled);
-        break;
-    }
-    }
-    return AUDIO_OK;
-}
-
-// 0x80149888 (2504 bytes): changes the volume, the pan or the pitch of the voices of a sound
-void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance* instance, AAA_PARM_NAME parm, float value, bool) {
-    VoiceInterface* voices = 0;
-    ItemHeader* header = &instance->object->header;
-    int count = header->NumberOfChannels();
-    switch (header->type) {
-    case ITEM_SAMPLE: voices = instance->voices; break;
-    case ITEM_STREAM: voices = instance->stream->voices; break;
-    }
-    int copies = instance->NumberOfCopies();
-    if (!voices) return;
-    float pan = lbl_80272BB0;
-    float categoryVolume;
-    for (int i = 0; i < copies; i++) {
-        Voice* voice = &voices->voices[i];
-        if (!voice) return;
-        ItemHeader* header = &instance->object->header;
-        if (header->type != ITEM_SAMPLE && header->type != ITEM_STREAM) continue;
-        if (!voice->hardware) continue;
-        switch (parm) {
-        case PARM_VOLUME:
-            if (voice->state == VOICE_PLAYING) {
-                AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_VOLUME, &categoryVolume);
-                float volume = instance->volume * categoryVolume;
-                if (instance->object->header.Is3D()) volume *= voices->pan->volume;
-                if (count == 1) {
-                    float decibels = VoiceVolumeToDecibels(volume);
-                    bool enabled = fn_80032A14();
-                    if (voice->hardware) fn_80151AA0(voice->hardware, static_cast<int>(decibels));
-                    fn_80032A3C(enabled);
-                } else {
-                    float left;
-                    float right;
-                    instance->GetModulatorValue(PARM_PAN, &pan);
-                    PanVolume(volume, &pan, &left, &right);
-                    bool enabled = fn_80032A14();
-                    for (int j = 0; j < count; j += 2) {
-                        if (voice[j].hardware) {
-                            float decibels = VoiceVolumeToDecibels(left);
-                            fn_80151AA0(voice[j].hardware, static_cast<int>(decibels));
-                            decibels = VoiceVolumeToDecibels(right);
-                            fn_80151AA0(voice[j + 1].hardware, static_cast<int>(decibels));
-                        }
-                    }
-                    fn_80032A3C(enabled);
-                }
-            }
-            break;
-        case PARM_PAN:
-            if (voice->state == VOICE_PLAYING) {
-                value = instance->pan;
-                if (count == 1) {
-                    if (header->Is3D()) value += voices->pan->side;
-                    int position = HardwarePan(value);
-                    bool enabled = fn_80032A14();
-                    if (voice->hardware) fn_801519C8(voice->hardware, position);
-                    fn_80032A3C(enabled);
-                } else {
-                    float left;
-                    float right;
-                    pan = value;
-                    AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_VOLUME, &categoryVolume);
-                    float volume = instance->volume * categoryVolume;
-                    PanVolume(volume, &pan, &left, &right);
-                    bool enabled = fn_80032A14();
-                    for (int j = 0; j < count; j += 2) {
-                        if (voice[j].hardware) {
-                            fn_801519C8(voice[j].hardware, 0);
-                            float decibels = VoiceVolumeToDecibels(left);
-                            fn_80151AA0(voice[j].hardware, static_cast<int>(decibels));
-                        }
-                        if (voice[j + 1].hardware) {
-                            fn_801519C8(voice[j + 1].hardware, 127);
-                            float decibels = VoiceVolumeToDecibels(right);
-                            fn_80151AA0(voice[j + 1].hardware, static_cast<int>(decibels));
-                        }
-                    }
-                    fn_80032A3C(enabled);
-                }
-            }
-            break;
-        case PARM_2:
-            if (voice->state == VOICE_PLAYING) {
-                value = lbl_80272BB8;
-                if (header->flags & ITEM_HAS_PAN) value = instance->parms3D->position.y;
-                if (header->Is3D()) value = voices->pan->front;
-                int position = HardwarePan(value);
-                if (AudioDriver::DriverPointer->speakers <= 1) position = lbl_802A68C0;
-                bool enabled = fn_80032A14();
-                for (int j = 0; j < count; j++) {
-                    if (voice[j].hardware) fn_80151A34(voice[j].hardware, position);
-                }
-                fn_80032A3C(enabled);
-            }
-            break;
-        case PARM_PITCH:
-            if (voice->state == VOICE_PLAYING) {
-                float categoryPitch;
-                float rate = value;
-                AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_PITCH, &categoryPitch);
-                rate += categoryPitch;
-                rate = x_pow__Fff(lbl_80272BE8, rate / lbl_80272BE4);
-                rate *= static_cast<unsigned int>(instance->object->parms->SampleRate());
-                VoiceRate source;
-                source.ratioHigh = static_cast<int>(rate / lbl_80272BF8);
-                source.ratioLow = static_cast<int>((rate / lbl_80272BF8 - source.ratioHigh) * lbl_80272BFC);
-                source.fraction = 0;
-                source.lastSamples[0] = 0;
-                source.lastSamples[1] = 0;
-                source.lastSamples[2] = 0;
-                source.lastSamples[3] = 0;
-                bool enabled = fn_80032A14();
-                for (int j = 0; j < count; j++) {
-                    if (voice[j].hardware) {
-                        if (voice[j].hardware->state != 1) {
-                            fn_80019D5C(voice[j].hardware, 1);
-                            fn_8001A07C(voice[j].hardware, &source);
-                        } else {
-                            fn_8001A114(voice[j].hardware, rate / lbl_80272BF8);
-                        }
-                    }
-                }
-                fn_80032A3C(enabled);
-            }
-            break;
-        }
-    }
-}
-
-// 0x8014A250 (700 bytes): does a sound play? Starts the copies again that ended while they must play.
-int fn_8014A250(AudioInstance* instance) {
-    int result = 0;
-    int copies = instance->NumberOfCopies();
-    StreamInterface* stream = 0;
-    VoiceInterface* voices = 0;
-    if (instance->object->state == ITEM_NOT_LOADED) return 0;
-    ItemHeader* header = &instance->object->header;
-    int count = header->NumberOfChannels();
-    if (instance->playState == PLAY_PAUSED) {
-        result = 1;
-    } else if (instance->flags & INSTANCE_PAUSED) {
-        instance->flags &= ~INSTANCE_PAUSED;
-        result = 1;
-    } else {
-        switch (header->type) {
-        case ITEM_SAMPLE: voices = instance->voices; break;
-        case ITEM_STREAM:
-            stream = instance->stream;
-            voices = stream->voices;
-            break;
-        }
-        for (int i = 0; i < copies; i++) {
-            Voice* voice = &voices->voices[i * count];
-            if (voice->state) {
-                switch (instance->object->header.type) {
-                case ITEM_SAMPLE: {
-                    bool enabled = fn_80032A14();
-                    if (voice->hardware && voice->hardware->state == 1) {
-                        result = 1;
-                    } else if (voice->state == VOICE_PLAYING) {
-                        voice->state = VOICE_FREE;
-                    } else {
-                        for (int j = 0; j < count; j++) voice[j].state = VOICE_FREE;
-                        fn_80149028(instance, i);
-                        result = 1;
-                    }
-                    fn_80032A3C(enabled);
-                    break;
-                }
-                case ITEM_STREAM: {
-                    bool enabled = fn_80032A14();
-                    if (voice->hardware && voice->hardware->state == 1) {
-                        if (stream->mode == STREAM_ENDED && stream->segments[(stream->segment + 1) % 2].state == SEGMENT_PLAYED) {
-                            for (int j = 0; j < count; j++) {
-                                if (voice[j].hardware) {
-                                    fn_80151AA0(voice[j].hardware, SILENCE);
-                                    fn_801518E4(voice[j].hardware, SILENCE);
-                                    fn_8015193C(voice[j].hardware, SILENCE);
-                                    fn_80151994(voice[j].hardware, SILENCE);
-                                }
-                                voice[j].state = VOICE_FREE;
-                            }
-                        } else {
-                            result = 1;
-                        }
-                    }
-                    fn_80032A3C(enabled);
-                    break;
-                }
-                }
-            }
-            if (voice->state == VOICE_RESTART) {
-                fn_8014831C(instance, voice, voices, 0, lbl_80272C00);
-                voice->state = VOICE_FADED;
-            } else if (voice->state == VOICE_FADED) {
-                voice->state = VOICE_FREE;
-                fn_80149028(instance, i);
-            }
-        }
-    }
-    return result;
-}
-
-// 0x8014A50C (404 bytes): makes the voices of a sample
-int fn_8014A50C(AudioInstance* instance) {
-    int copies = instance->NumberOfCopies();
-    ItemHeader* header = &instance->object->header;
-    int count = header->NumberOfChannels();
-    if (!(header->format & 0x3000000) && !instance->voices) {
-        if (count < 1 || count > LARGEST_NUMBER_OF_CHANNELS) {
-            count = 1;
-            header->format = (header->format & ~0xFF) | 1;
-        }
-        VoiceInterface* voices = static_cast<VoiceInterface*>(GAME_NEW_BYTES(sizeof(VoiceInterface)));
-        x_memset__FPvii(voices, 0, sizeof(VoiceInterface));
-        if (header->Is3D()) {
-            voices->pan = static_cast<PAN3D*>(GAME_NEW_BYTES(sizeof(PAN3D)));
-            x_memset__FPvii(voices->pan, 0, sizeof(PAN3D));
-            voices->pan->volume = lbl_80272C04;
-        }
-        voices->voices = static_cast<Voice*>(GAME_NEW_BYTES(copies * (count * sizeof(Voice))));
-        x_memset__FPvii(voices->voices, 0, copies * (count * sizeof(Voice)));
-        instance->voices = voices;
-    }
-    return 0;
-}
-
-// 0x8014A6A0 (1416 bytes): makes a stream and its buffers from the header of its file
-int fn_8014A6A0(AudioInstance* instance, const void* data, int) {
-    const StreamHeader* file = static_cast<const StreamHeader*>(data);
-    int count = instance->object->header.NumberOfChannels();
-    AudioInstance* proxy = instance->GetProxyInstance();
-    if (count < 1 || count > LARGEST_NUMBER_OF_CHANNELS) {
-        count = 1;
-        ItemHeader* header = &instance->object->header;
-        header->format = (header->format & ~0xFF) | 1;
-    }
-    VoiceInterface* voices = static_cast<VoiceInterface*>(GAME_NEW_BYTES(sizeof(VoiceInterface)));
-    x_memset__FPvii(voices, 0, sizeof(VoiceInterface));
-    if (instance->object->header.Is3D()) {
-        voices->pan = static_cast<PAN3D*>(GAME_NEW_BYTES(sizeof(PAN3D)));
-        x_memset__FPvii(voices->pan, 0, sizeof(PAN3D));
-        voices->pan->volume = lbl_80272C08;
-    }
-    int halfSize = LARGEST_STREAM_HALF;
-    if (count > 1) {
-        instance->object->parms->SetInterleaveSize(file->interleave);
-        unsigned int interleave = instance->object->parms->InterleaveSize();
-        if (interleave <= LARGEST_STREAM_HALF) {
-            if (interleave * 2 > LARGEST_STREAM_HALF) {
-                halfSize = interleave;
-            } else {
-                halfSize = LARGEST_STREAM_HALF / interleave * interleave;
-                while (halfSize > 0 && (halfSize & 31)) halfSize -= interleave;
-            }
-        }
-    }
-    StreamInterface* stream = static_cast<StreamInterface*>(GAME_NEW_BYTES(sizeof(StreamInterface)));
-    x_memset__FPvii(stream, 0, sizeof(StreamInterface));
-    stream->segment = -1;
-    stream->mode = STREAM_START;
-    stream->voices = voices;
-    stream->halfSize = halfSize;
-    if (!proxy || proxy == instance) {
-        stream->buffer = fn_80147D84(halfSize, count, instance->object->id);
-        if (!stream->buffer) {
-            GAME_DELETE_BYTES(stream);
-            instance->stream = 0;
-            return 0;
-        }
-        x_memset__FPvii(stream->buffer, 0, stream->halfSize * count);
-        AudioDriver::DriverPointer->soundMemoryUsed += stream->halfSize * count;
-    }
-    stream->bufferSize = halfSize * count;
-    instance->stream = stream;
-    stream->instance = instance;
-    voices->voices = static_cast<Voice*>(GAME_NEW_BYTES(count * sizeof(Voice)));
-    x_memset__FPvii(voices->voices, 0, count * sizeof(Voice));
-    if (instance->object->channels) GAME_DELETE_BYTES(instance->object->channels);
-    ChannelData* channels = static_cast<ChannelData*>(GAME_NEW_BYTES(count * sizeof(ChannelData)));
-    if (count == 1) x_memcpy_pointer(&channels->header, data, sizeof(SampleHeader));
-    for (int i = 0; i < count; i++) {
-        unsigned int size = stream->halfSize * 2;
-        channels[i].size = size;
-        if (count > 1) x_memcpy_pointer(&channels[i].header, &file->headers[i], sizeof(SampleHeader));
-        channels[i].address = fn_8014DF40(size + 128, 0);
-        if (!channels[i].address) {
-            if (i > 0) PlatformStreamFreeBuffer__FPv(channels->address);
-            GAME_DELETE_BYTES(channels);
-            GAME_DELETE_BYTES(voices->voices);
-            fn_801480C0(stream->buffer);
-            GAME_DELETE_BYTES(stream);
-            instance->stream = 0;
-            return 0;
-        }
-        channels[i].nibbleAddress = channels[i].address * 2;
-    }
-    instance->object->parms->SetSampleRate(channels->header.sampleRate);
-    instance->object->channels = channels;
-    return 1;
-}
-
-// 0x8014AC28 (172 bytes): the stream begins again with an empty buffer
-void PlatformResetStreamState__FP13AudioInstance(AudioInstance* instance) {
-    StreamInterface* stream = instance->stream;
-    stream->buffered = 0;
-    stream->readPosition = 0;
-    RequestStreamData(instance);
-    x_memset__FPvii(&stream->segments[0], 0, sizeof(stream->segments[0]));
-    x_memset__FPvii(&stream->segments[1], 0, sizeof(stream->segments[1]));
-    stream->segment = -1;
-    stream->status = STREAM_NEEDS_DATA;
-    stream->time.Set(0, 0);
-    stream->position = 0;
-    stream->lastPosition = 0;
-    stream->mode = STREAM_START;
-    AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(DiskRequest(instance));
-}
-
-// 0x8014ACD4 (660 bytes): gives new data to a playing stream. Returns true while it plays.
-int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance* instance) {
-    int result = 1;
-    StreamInterface* stream = instance->stream;
-    if (!stream) return 1;
-    int segment = fn_801484A0(stream);
-    if (stream->mode == STREAM_ENDED) {
-        stream->time.Set(AudioDriver::m_FrameTime.seconds, AudioDriver::m_FrameTime.milliseconds);
-        return 1;
-    }
-    if (segment != -1) {
-        if (stream->chunkReady || stream->mode == STREAM_ENDING) {
-            stream->segment = segment;
-            fn_801486CC(stream);
-        }
-    } else if (instance->playState == PLAY_STATE_5) {
-        if (AudioDriver::m_FrameTime - stream->time > 6.0f) {
-            stream->time.Set(AudioDriver::m_FrameTime.seconds, AudioDriver::m_FrameTime.milliseconds);
-            fn_8014E0F0(instance);
-            return 1;
-        }
-    }
-    if (stream->status != STREAM_NEEDS_DATA && !stream->chunkReady) {
-        if (instance->stream->readPosition < instance->stream->voices->size) {
-            RequestStreamData(instance);
-            AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(DiskRequest(instance));
-        } else {
-            result = 0;
-        }
-    }
-    return result;
-}
-
-// 0x8014AF68 (584 bytes): the last data of a stream is in its buffer: goes on with the next stream of its list, or ends it
-void PlatformEndStream__FP13AudioInstance(AudioInstance* instance) {
-    StreamInterface* stream = instance->stream;
-    if (stream->mode == STREAM_ENDING || stream->mode == STREAM_ENDED) return;
-    unsigned int buffered = 0;
-    unsigned int halfSize = 0;
-    AudioInstance* list = instance->list;
-    if (list) {
-        SequencePosition* position = list->sequence;
-        SequenceEntry* entry = reinterpret_cast<SequenceEntry*>(list->list);
-        int size = list->object->parms->NumberOfVariances();
-        entry = reinterpret_cast<SequenceEntry*>(reinterpret_cast<char*>(entry) + size * 8 + (size + 2) * 4 * position->next);
-        AudioInstance* next = entry->instance;
-        position->instance = next;
-        next->loopsLeft = next->loops;
-        position->next = entry->next;
-        if (next != instance) {
-            PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, next);
-        } else {
-            StreamInterface* own = instance->stream;
-            fn_8014E174(own->instance);
-            own->readPosition = 0;
-        }
-        RequestStreamData(next);
-        AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(DiskRequest(entry->instance));
-        return;
-    }
-    if (instance->flags & INSTANCE_IN_STREAM_LIST) {
-        InstanceList* children = instance->BaseParentInstance()->children;
-        if (children->size() > 1) {
-            children->erase(children->begin());
-            if (!children->empty()) {
-                InstanceList::iterator first = children->begin();
-                AudioInstance* next = *first;
-                halfSize = stream->halfSize;
-                buffered = stream->buffered;
-                PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, next);
-                instance = next;
-                instance->flags |= INSTANCE_FLAG_8;
-                RequestStreamData(instance);
-                AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(DiskRequest(instance));
-            }
-        }
-    }
-    stream = instance->stream;
-    if (stream->mode != STREAM_ENDED && !stream->chunkReady) {
-        if (!halfSize) {
-            buffered = stream->buffered;
-            halfSize = stream->halfSize;
-        }
-        stream->mode = STREAM_ENDING;
-        if (buffered < halfSize / 4) {
-            stream->segment = (stream->segment + 1) % 2;
-            fn_801486CC(stream);
-        }
-    }
-}
-
-// 0x8014B1B0 (324 bytes): stops the voices of a sound, but keeps their positions
-int fn_8014B1B0(AudioInstance* instance) {
-    int copies = instance->NumberOfCopies();
-    ItemHeader* header = &instance->object->header;
-    int count = header->NumberOfChannels();
-    switch (header->type) {
-    case ITEM_SAMPLE: {
-        Voice* voice = instance->voices->voices;
-        bool enabled = fn_80032A14();
-        for (int i = 0; i < copies; i++) {
-            for (int j = 0; j < count; j++, voice++) {
-                if (voice->state && voice->hardware && voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
-            }
-        }
-        fn_80032A3C(enabled);
-        break;
-    }
-    case ITEM_STREAM: {
-        Voice* voice = instance->stream->voices->voices;
-        bool enabled = fn_80032A14();
-        for (int j = 0; j < count; j++, voice++) {
-            if (voice->hardware && voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
-        }
-        fn_80032A3C(enabled);
-        break;
-    }
-    }
-    return 0;
-}
-
-// 0x8014B2F4 (456 bytes): starts the voices of a stopped sound again
-int fn_8014B2F4(AudioInstance* instance) {
-    int copies = instance->NumberOfCopies();
-    ItemHeader* header = &instance->object->header;
-    int count = header->NumberOfChannels();
-    switch (header->type) {
-    case ITEM_SAMPLE: {
-        Voice* voice = instance->voices->voices;
-        bool enabled = fn_80032A14();
-        for (int i = 0; i < copies; i++) {
-            for (int j = 0; j < count; j++, voice++) {
-                if (voice->state && voice->hardware) ResumeVoice(voice->hardware);
-            }
-        }
-        fn_80032A3C(enabled);
-        break;
-    }
-    case ITEM_STREAM: {
-        StreamInterface* stream = instance->stream;
-        Voice* voice = stream->voices->voices;
-        bool enabled = fn_80032A14();
-        for (int j = 0; j < count; j++, voice++) {
-            if (voice->hardware) ResumeVoice(voice->hardware);
-        }
-        fn_80032A3C(enabled);
-        stream->time.Set(AudioDriver::m_FrameTime.seconds, AudioDriver::m_FrameTime.milliseconds);
-        break;
-    }
-    }
-    instance->flags |= INSTANCE_PAUSED;
-    return 0;
-}
-
-// 0x8014B4BC (696 bytes): stops a sound and gives its voices back
-int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance* instance) {
-    int copies = instance->NumberOfCopies();
-    int count = instance->object->header.NumberOfChannels();
-    switch (instance->object->header.type) {
-    case ITEM_SAMPLE:
-        if (instance->voices) {
-            Voice* voice = instance->voices->voices;
-            if (voice) {
-                bool enabled = fn_80032A14();
-                for (int i = 0; i < copies; i++) {
-                    for (int j = 0; j < count; j++, voice++) {
-                        if (voice->hardware) {
-                            if (voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
-                            ReleaseVoice(voice);
-                        }
-                        voice->state = VOICE_FREE;
-                    }
-                }
-                fn_80032A3C(enabled);
-            }
-        }
-        break;
-    case ITEM_STREAM:
-        if (instance->stream->voices) {
-            Voice* voice = instance->stream->voices->voices;
-            if (voice) {
-                bool enabled = fn_80032A14();
-                for (int j = 0; j < count; j++, voice++) {
-                    if (voice->hardware) {
-                        if (voice->hardware->state == 1) {
-                            fn_80151AA0(voice->hardware, SILENCE);
-                            fn_80019E20(voice->hardware, 0);
-                        }
-                        ReleaseVoice(voice);
-                    }
-                    voice->state = VOICE_FREE;
-                }
-                fn_80032A3C(enabled);
-                if (!(instance->flags & INSTANCE_IN_STREAM_LIST)) {
-                    AudioDriver::DriverPointer->AudioInstance_CancelPendingDiskTransactions(instance);
-                    if (!(instance->flags & INSTANCE_DESTROY_AT_END) && !(instance->object->header.flags & ITEM_FLAG_2))
-                        PlatformResetStreamState__FP13AudioInstance(instance);
-                }
-            }
-        }
-        break;
-    }
-    if (instance->object->header.type == ITEM_STREAM && (instance->object->header.flags & ITEM_FLAG_2)) {
-        PlatformFreeStreamCaches__FP13AudioInstance(instance);
-        PlatformReleaseInstanceInterface__FP13AudioInstance(instance, 1);
-        PlatformReleaseSoundMemory__FP10ItemObject(instance->object);
-        delete[] instance->object->data;
-        instance->object->data = 0;
-        GAME_DELETE_BYTES(instance->stream);
-        instance->stream = 0;
-        instance->object->state = ITEM_NOT_LOADED;
-    }
-    return 0;
-}
-
-// 0x8014B774 (556 bytes): releases the voices and the stream buffer of an instance
-int PlatformReleaseInstanceInterface__FP13AudioInstance(AudioInstance* instance, int stopped) {
-    switch (instance->object->header.type) {
-    case ITEM_SAMPLE: {
-        VoiceInterface* voices = instance->voices;
-        if (voices) {
-            Voice* items = voices->voices;
-            if (items) {
-                if (!stopped) PlatformAbortPlayBack__FP13AudioInstance(instance);
-                GAME_DELETE_BYTES(items);
-                voices->voices = 0;
-            }
-            if (voices->pan) {
-                GAME_DELETE_BYTES(voices->pan);
-                voices->pan = 0;
-            }
-        }
-        break;
-    }
-    case ITEM_STREAM: {
-        StreamInterface* stream = instance->stream;
-        if (stream) {
-            VoiceInterface* voices = stream->voices;
-            if (voices) {
-                Voice* items = voices->voices;
-                if (items) {
-                    if (!stopped) {
-                        PlatformAbortPlayBack__FP13AudioInstance(instance);
-                        if (!instance->stream) break;
-                    }
-                    GAME_DELETE_BYTES(items);
-                    voices->voices = 0;
-                }
-                if (voices->pan) {
-                    GAME_DELETE_BYTES(voices->pan);
-                    voices->pan = 0;
-                }
-                GAME_DELETE_BYTES(voices);
-                stream->voices = 0;
-            }
-            if (stream->buffer) fn_801480C0(stream->buffer);
-            stream->buffer = 0;
-        }
-        break;
-    }
-    }
-    return 0;
-}
-
-// 0x8014B9A0 (288 bytes): releases the sound memory of an object when no other object uses it
-void PlatformReleaseSoundMemory__FP10ItemObject(ItemObject* object) {
-    ChannelData* channels = object->channels;
-    int release = 1;
-    if (channels) {
-        if (object->Info()->type == ITEM_SAMPLE) release = AudioDriver::DriverPointer->samples.UnlockSample(object->header.linkedID);
-        if (release) {
-            int count = object->Info()->NumberOfChannels();
-            for (int i = 0; i < count; i++) {
-                if (object->Info()->type == ITEM_STREAM)
-                    PlatformStreamFreeBuffer__FPv(channels[i].address);
-                else
-                    GCNFreeSPUMemory__FP6VAGMEM(channels[i].address);
-            }
-            GAME_DELETE_BYTES(channels);
-            if (release) AudioDriver::DriverPointer->soundMemoryUsed -= object->soundMemorySize;
-        }
-        object->channels = 0;
-        object->soundMemorySize = 0;
-    }
-}
 }
 
 enum StreamStatus { STREAM_STATUS_10 = 10, STREAM_STATUS_12 = 12, STREAM_NOT_READY = 14 };
@@ -1474,7 +307,1393 @@ static inline void ShareStream(AudioInstance* instance) {
     if (owner && owner != instance) fn_8014CF08(owner, instance);
 }
 
+// The functions marked inline are small functions that retail emits after all
+// others, but with their strings in the order of the source. The pragmas make
+// this file their home, so they are normal globals in .text.
+#pragma implementation
+#pragma interface
+
 extern "C" {
+
+// String literals from x_debug.hpp.
+extern const char lbl_802728A0[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+
+static inline void* SystemAllocate(int size) { return fn_801386E4(size, "", 0); }
+
+// 0x80147D84 (828 bytes): takes a free stream buffer for an object
+char* fn_80147D84(int size, int channels, int id) {
+    char* buffer = 0;
+    unsigned int i;
+    if (size > LARGEST_STREAM_HALF) return 0;
+    if (channels == 2) {
+        for (i = 0; i < lbl_802A68B0 && !buffer; i++) {
+            if (!(lbl_802A68A8 & (1 << i))) {
+                lbl_802A68A8 |= 1 << i;
+                buffer = lbl_802A68A0 + i * STEREO_BUFFER_SIZE;
+                lbl_8030B500[i] = id;
+            }
+        }
+        if (!buffer) {
+            LogWarning__5CGameFPCce(_g_Game, "\n*** Stereo stream overflow trying to play sound: %i! ***");
+            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 1: %s ***", lbl_802A68A8 & 1 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 2: %s ***", lbl_802A68A8 & 2 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 1 IID: %i ***", lbl_8030B500[0]);
+            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 2 IID: %i ***\n", lbl_8030B500[1]);
+        }
+    } else if (channels == 1) {
+        for (i = 0; i < lbl_802A68B4 && !buffer; i++) {
+            if (!(lbl_802A68AC & (1 << i))) {
+                lbl_802A68AC |= 1 << i;
+                buffer = lbl_802A68A4 + i * MONO_BUFFER_SIZE;
+                lbl_8030B500[lbl_802A68B0 + i] = id;
+            }
+        }
+        if (!buffer) {
+            LogWarning__5CGameFPCce(_g_Game, "\n*** Mono stream overflow trying to play sound: %i! ***");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 1: %s ***", lbl_802A68AC & 1 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 2: %s ***", lbl_802A68AC & 2 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 3: %s ***", lbl_802A68AC & 4 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 1 IID: %i ***", lbl_8030B500[2]);
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 2 IID: %i ***", lbl_8030B500[3]);
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 3 IID: %i ***\n", lbl_8030B500[4]);
+        }
+    }
+    return buffer;
+}
+
+// 0x801480C0 (332 bytes): gives a stream buffer back
+void fn_801480C0(char* buffer) {
+    if (buffer >= lbl_802A68A0 && buffer < lbl_802A68A0 + lbl_802A68B0 * STEREO_BUFFER_SIZE) {
+        for (unsigned int i = 0; i < lbl_802A68B0; i++) {
+            if (buffer >= lbl_802A68A0 + i * STEREO_BUFFER_SIZE && buffer < lbl_802A68A0 + (i + 1) * STEREO_BUFFER_SIZE) {
+                lbl_802A68A8 &= ~(1 << i);
+                lbl_8030B500[i] = -1;
+            }
+        }
+    } else if (buffer >= lbl_802A68A4 && buffer < lbl_802A68A4 + lbl_802A68B4 * MONO_BUFFER_SIZE) {
+        for (unsigned int i = 0; i < lbl_802A68B4; i++) {
+            if (buffer >= lbl_802A68A4 + i * MONO_BUFFER_SIZE && buffer < lbl_802A68A4 + (i + 1) * MONO_BUFFER_SIZE) {
+                lbl_802A68AC &= ~(1 << i);
+                lbl_8030B500[lbl_802A68B0 + i] = -1;
+            }
+        }
+    }
+}
+
+// 0x8014820C (272 bytes): the first copy of an instance that does not play, or else the oldest one
+int fn_8014820C(AudioInstance* instance) {
+    int found = -1;
+    int copies = instance->copies;
+    ItemHeader* header = &instance->object->header;
+    int channels = header->NumberOfChannels();
+    Voice* voices = instance->voices->voices;
+    if (copies == 0 || copies == 1) return 0;
+    if (header->type != ITEM_SAMPLE) return 0;
+    int i;
+    for (i = 0; i < copies && found == -1; i++) {
+        bool free = true;
+        for (int j = 0; j < channels; j++) {
+            if (voices[i * channels + j].state) free = false;
+        }
+        if (free) found = i;
+    }
+    if (found == -1) {
+        found = 0;
+        unsigned int seconds = voices->time.seconds;
+        short milliseconds = voices->time.milliseconds;
+        for (i = 0; i < copies; i++) {
+            if (voices[i * channels].time.seconds < seconds || (voices[i * channels].time.seconds == seconds && voices[i * channels].time.milliseconds < milliseconds)) {
+                milliseconds = voices[i * channels].time.milliseconds;
+                seconds = voices[i * channels].time.seconds;
+                found = i;
+            }
+        }
+    }
+    return found;
+}
+
+// 0x8014D284: memory of the operating system heap for the reverb
+inline void* fn_8014D284(int size) {
+    void* memory = fn_800312B8(lbl_8031FF80, size);
+    if (!memory) {
+        x_printf__FPCce("Sound memory overrun on alloc of %i bytes. Please shrink the size of x_memory's heap.\n", size);
+        memory = SystemAllocate(size);
+    }
+    return memory;
+}
+
+// 0x8014D2EC
+inline void fn_8014D2EC(void* memory) { fn_800313B4(lbl_8031FF80, memory); }
+
+// 0x8014D318: the hardware took the voice away
+inline void fn_8014D318(HardwareVoice* hardware) {
+    Voice* voice = hardware->owner;
+    if (voice) {
+        fn_801518C4(voice->hardware);
+        voice->hardware = 0;
+    }
+    AudioDriver::DriverPointer->voicesUsed--;
+}
+
+// 0x8014D36C
+inline void fn_8014D36C() {
+    int enabled = fn_80032A28();
+    fn_80151AC8();
+    fn_80032A3C(enabled);
+}
+
+// 0x8014D3A4: the end of an asynchronous read
+inline int fn_8014D3A4(void* data, int size, int number) {
+    if (lbl_802A6890 == number) {
+        AudioDriver::DriverPointer->reply.done = 1;
+        AudioDriver::DriverPointer->reply.size = size;
+        x_memcpy_pointer(AudioDriver::DriverPointer->reply.data, data, size);
+    } else {
+        x_printf__FPCce("AudioAsync Collision Avoided...\n");
+    }
+    return 0;
+}
+
+// 0x8014831C (388 bytes): sets the volume of the voices of a sound
+void fn_8014831C(AudioInstance* instance, Voice* voice, VoiceInterface* voices, int, float volume) {
+    ItemHeader* header = &instance->object->header;
+    int channels = header->NumberOfChannels();
+    if (voice->state) {
+        float categoryVolume;
+        AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_VOLUME, &categoryVolume);
+        float level = instance->volume * categoryVolume * volume;
+        volume = level;
+        if (instance->object->header.Is3D()) volume *= voices->pan->volume;
+        float decibels = VolumeToDecibels(volume);
+        bool enabled = fn_80032A14();
+        for (int i = 0; i < channels; i++) {
+            if (voice[i].hardware) fn_80151AA0(voice[i].hardware, static_cast<int>(decibels));
+        }
+        fn_80032A3C(enabled);
+    }
+}
+
+// 0x801484A0 (556 bytes): finds the half of the buffer of a stream that needs new data, or -1
+int fn_801484A0(StreamInterface* stream) {
+    bool inside = false;
+    int result = -1;
+    int segment = stream->segment;
+    if (!stream->voices->voices) return -1;
+    ChannelData* channel = stream->instance->object->channels;
+    if (!channel) return -1;
+    if (segment == -1) return 0;
+    if (stream->instance->playState == PLAY_STATE_3) return -1;
+    int next = (segment + 1) % 2;
+    if (stream->segments[next].state == SEGMENT_EMPTY) return next;
+    if (stream->segments[next].state == SEGMENT_PLAYED) {
+        result = next;
+        if (stream->mode != STREAM_ENDED) return result;
+        next = (result + 1) % 2;
+    }
+    int enabled = fn_80032A28();
+    HardwareVoice* hardware = stream->voices->voices->hardware;
+    if (!hardware) return -1;
+    unsigned int position = *reinterpret_cast<unsigned int*>(&hardware->currentAddressHigh);
+    position -= channel->nibbleAddress;
+    fn_80032A3C(enabled);
+    position /= 2;
+    stream->position = position;
+    if (stream->segments[next].start < stream->segments[next].end) {
+        if (position >= stream->segments[next].start && position <= stream->segments[next].end) inside = true;
+    } else {
+        if (position < stream->segments[next].start) {
+            if (position <= stream->segments[next].end) inside = true;
+        } else {
+            inside = true;
+        }
+    }
+    if (inside) {
+        if (stream->segments[next].state == SEGMENT_FILLED) stream->segments[next].state = SEGMENT_PLAYING;
+        if (stream->mode == STREAM_ENDED && stream->lastPosition < stream->segments[next].end && position < stream->lastPosition)
+            stream->segments[next].state = SEGMENT_PLAYED;
+    } else {
+        if (stream->segments[next].state == SEGMENT_PLAYING) {
+            stream->segments[next].state = SEGMENT_PLAYED;
+            position = stream->segments[next].end;
+        } else if (stream->segments[next].state == SEGMENT_FILLED) {
+            if (stream->lastPosition < position) {
+                if (stream->lastPosition <= stream->segments[next].start && position >= stream->segments[next].end)
+                    stream->segments[next].state = SEGMENT_PLAYED;
+            } else {
+                if ((stream->segments[next].start < stream->segments[next].end || stream->lastPosition <= stream->segments[next].start) &&
+                    position >= stream->segments[next].end)
+                    stream->segments[next].state = SEGMENT_PLAYED;
+            }
+        }
+        if (stream->segments[next].state == SEGMENT_PLAYED && result == -1) result = next;
+    }
+    stream->lastPosition = position;
+    return result;
+}
+
+// The Dolphin SDK macro: a size in whole cache lines.
+#define OSRoundUp32B(x) (((unsigned int)(x) + 32 - 1) & ~(32 - 1))
+
+// The history of the decoder is empty when a stream begins again at the start of its buffer.
+static inline void RestartDecoder(StreamInterface* stream, int channel, unsigned char predictorScale) {
+    VoiceAdpcmLoop loop;
+    loop.predictorScale = predictorScale;
+    loop.history1 = 0;
+    loop.history2 = 0;
+    HardwareVoice* hardware = stream->voices->voices[channel].hardware;
+    if (hardware) fn_8001A1AC(hardware, &loop);
+}
+
+// 0x801486CC (2036 bytes): copies the data of a stream to a half of its buffer in sound memory
+int fn_801486CC(void* streamInterface) {
+    int result = 1;
+    StreamInterface* stream = static_cast<StreamInterface*>(streamInterface);
+    int i;
+    unsigned int length;
+    SetToFrameTime(&stream->time);
+    int segment = stream->segment;
+    int next = (segment + 1) % 2;
+    ItemObject* object = stream->instance->object;
+    int count = object->Info()->NumberOfChannels();
+    ChannelData* channels = object->channels;
+    unsigned int first;
+    unsigned int firstSize;
+    unsigned int second;
+    unsigned int secondSize;
+    if (stream->segments[next].state == SEGMENT_EMPTY) {
+        for (i = 0; i < count; i++) {
+            unsigned int size = stream->mode != STREAM_ENDING ? stream->buffered / count : stream->halfSize / (count * 2);
+            PS2_GetWritePointers(&channels[i], 0, size, &first, &firstSize, &second, &secondSize);
+            if (!second) {
+                if (count == 1) {
+                    length = OSRoundUp32B(stream->buffered);
+                    unsigned int filled = length;
+                    if (length < stream->halfSize / 4) filled = OSRoundUp32B(stream->halfSize / 4);
+                    if (filled > stream->buffered) x_memset__FPvii(stream->buffer + stream->buffered, 0, filled - stream->buffered);
+                    fn_801439DC(stream->buffer, first, filled, 1);
+                    stream->chunkReady = 0;
+                    bool enabled = fn_80032A14();
+                    RestartDecoder(stream, 0, stream->buffer[0]);
+                    fn_80032A3C(enabled);
+                    stream->segments[segment].start = 0;
+                    stream->segments[segment].end = length;
+                    stream->segments[segment].state = SEGMENT_FILLED;
+                    stream->segments[segment].offset = stream->readPosition - stream->buffered;
+                    stream->segment = segment;
+                    stream->mode = STREAM_PLAYING;
+                } else {
+                    unsigned int interleave = stream->instance->object->parms->InterleaveSize();
+                    unsigned int stride = interleave * count;
+                    int blocks = stream->buffered / count / interleave;
+                    char* source = stream->buffer + interleave * i;
+                    char* data = i & 1 ? lbl_80313740 : lbl_8030B720;
+                    for (int j = 0; j < blocks; j++) {
+                        x_memcpy_pointer(data, source, interleave);
+                        data += interleave;
+                        source += stride;
+                    }
+                    data = i & 1 ? lbl_80313740 : lbl_8030B720;
+                    length = OSRoundUp32B(firstSize);
+                    if (length > stream->buffered / count) x_memset__FPvii(data + stream->buffered / count, 0, length - stream->buffered / count);
+                    fn_801439DC(data, first, length, 1);
+                    stream->chunkReady = 0;
+                    bool enabled = fn_80032A14();
+                    RestartDecoder(stream, i, data[0]);
+                    fn_80032A3C(enabled);
+                    stream->segments[segment].start = 0;
+                    stream->segments[segment].end = length;
+                    stream->segments[segment].state = SEGMENT_FILLED;
+                    stream->segments[segment].offset = stream->readPosition - stream->buffered;
+                    stream->segment = segment;
+                    stream->mode = STREAM_PLAYING;
+                }
+            } else {
+                result = 0;
+            }
+        }
+    } else {
+        unsigned int start = stream->segments[next].end;
+        if (start >= stream->halfSize * 2) start = 0;
+        stream->segments[segment].start = start;
+        stream->segments[segment].state = SEGMENT_FILLED;
+        for (i = 0; i < count; i++) {
+            unsigned int size = stream->mode != STREAM_ENDING ? stream->buffered / count : stream->halfSize / (count * 2);
+            PS2_GetWritePointers(&channels[i], start, size, &first, &firstSize, &second, &secondSize);
+            if (stream->mode == STREAM_ENDING) {
+                length = OSRoundUp32B(firstSize);
+                fn_80143B34(first, 0, length);
+                if (!second) {
+                    stream->segments[segment].end = start + length;
+                } else {
+                    length = OSRoundUp32B(secondSize);
+                    fn_80143B34(second, 0, length);
+                    stream->segments[segment].end = length;
+                }
+                stream->mode = STREAM_ENDED;
+                stream->segment = segment;
+            } else if (count == 1) {
+                length = OSRoundUp32B(firstSize);
+                if (length > firstSize) x_memset__FPvii(stream->buffer + firstSize, 0, length - firstSize);
+                fn_801439DC(stream->buffer, first, length, 1);
+                stream->chunkReady = 0;
+                stream->segments[segment].offset = stream->readPosition - stream->buffered;
+                if (!second) {
+                    stream->segments[segment].end = start + length;
+                    if (first == channels->address) {
+                        bool enabled = fn_80032A14();
+                        RestartDecoder(stream, 0, stream->buffer[0]);
+                        fn_80032A3C(enabled);
+                    }
+                } else {
+                    char* buffer = stream->buffer;
+                    length = OSRoundUp32B(secondSize);
+                    unsigned int offset = firstSize;
+                    char* data = buffer + offset;
+                    if (length > secondSize) x_memset__FPvii(data + secondSize, 0, length - secondSize);
+                    fn_801439DC(data, second, length, 1);
+                    bool enabled = fn_80032A14();
+                    RestartDecoder(stream, 0, buffer[offset]);
+                    fn_80032A3C(enabled);
+                }
+            } else {
+                unsigned int interleave = stream->instance->object->parms->InterleaveSize();
+                unsigned int stride = interleave * count;
+                int blocks = stream->buffered / count / interleave;
+                char* source = stream->buffer + interleave * i;
+                char* data = i & 1 ? lbl_80313740 : lbl_8030B720;
+                for (int j = 0; j < blocks; j++) {
+                    x_memcpy_pointer(data, source, interleave);
+                    data += interleave;
+                    source += stride;
+                }
+                data = i & 1 ? lbl_80313740 : lbl_8030B720;
+                length = OSRoundUp32B(firstSize);
+                if (length > stream->buffered / count) x_memset__FPvii(data + stream->buffered / count, 0, length - stream->buffered / count);
+                fn_801439DC(data, first, length, 1);
+                stream->chunkReady = 0;
+                stream->segments[segment].offset = stream->readPosition - stream->buffered;
+                if (!second) {
+                    stream->segments[segment].end = start + length;
+                    if (first == channels->address) {
+                        bool enabled = fn_80032A14();
+                        RestartDecoder(stream, i, data[0]);
+                        fn_80032A3C(enabled);
+                    }
+                } else {
+                    unsigned int offset = firstSize;
+                    char* rest = data + offset;
+                    length = OSRoundUp32B(secondSize);
+                    stream->segments[segment].end = length;
+                    if (length > secondSize) x_memset__FPvii(rest + secondSize, 0, length - secondSize);
+                    fn_801439DC(rest, second, length, 1);
+                    bool enabled = fn_80032A14();
+                    RestartDecoder(stream, i, data[offset]);
+                    fn_80032A3C(enabled);
+                }
+            }
+        }
+        stream->segment = segment;
+    }
+    return result;
+}
+
+// 0x80148EC0 (360 bytes): starts the sound hardware
+int fn_80148EC0(int, const char*) {
+    if (lbl_802A68B8) return -1;
+    lbl_802A68B8 = 1;
+    for (unsigned int i = 0; i < lbl_802A68B0 + lbl_802A68B4; i++) lbl_8030B500[i] = -1;
+    lbl_802A68A8 = 0;
+    lbl_802A68AC = 0;
+    lbl_802A68A0 = static_cast<char*>(SystemAllocate(lbl_802A68B0 * STEREO_BUFFER_SIZE));
+    lbl_802A68A4 = static_cast<char*>(SystemAllocate(lbl_802A68B4 * MONO_BUFFER_SIZE));
+    fn_8014E89C(0);
+    fn_8001752C();
+    fn_8015097C();
+    fn_8014358C(0);
+    lbl_8030B5A4 = fn_80143708(1280, 0, "", 0);
+    fn_80143B34(lbl_8030B5A4, 0, 1280);
+    fn_801508B4(fn_8014D284, fn_8014D2EC);
+    fn_80018CD8(fn_8014D36C);
+    lbl_8030B5C0.disabled = 0;
+    lbl_8030B5C0.coloration = 0.0f;
+    lbl_8030B5C0.mix = 0.0f;
+    lbl_8030B5C0.time = 0.0f;
+    lbl_8030B5C0.damping = 0.0f;
+    lbl_8030B5C0.preDelay = 0.0f;
+    fn_8014E078(2);
+    return -1;
+}
+
+// 0x8014D410: stops the sound hardware
+inline int fn_8014D410(int) {
+    int result = 0;
+    if (lbl_802A68B8) {
+        lbl_802A68B8 = 0;
+        if (lbl_802A68A0) __dt__8CPosTypeFv(lbl_802A68A0);
+        lbl_802A68A0 = 0;
+        if (lbl_802A68A4) __dt__8CPosTypeFv(lbl_802A68A4);
+        lbl_802A68A4 = 0;
+        if (lbl_802A68C8) {
+            fn_80150778(&lbl_8030B5C0);
+            fn_80017EE4(0, 0);
+            lbl_802A68C8 = 0;
+        }
+        fn_80150A44();
+        _InitSys();
+    }
+    return result;
+}
+
+// 0x8014D4B4
+inline void PlatformPumpSoundHardware__Fv() {
+    gbListenerChanged = 0;
+    lbl_802A6758();
+    if (lbl_8030AA00 > 0) {
+        fn_8013A210(1, 19, "Stereo Stream [1]: %i", lbl_8030B500[0]);
+        fn_8013A210(1, 20, "Stereo Stream [2]: %i", lbl_8030B500[1]);
+        fn_8013A210(1, 21, "Mono Stream [1]: %i", lbl_8030B500[2]);
+        fn_8013A210(1, 22, "Mono Stream [2]: %i", lbl_8030B500[3]);
+        fn_8013A210(1, 23, "Mono Stream [3]: %i", lbl_8030B500[4]);
+    }
+}
+
+// Opens a file of the game for reading.
+static inline void* OpenForReading(const char* name) { return _STDIO_Open(name, "rb"); }
+
+// PLAY_ANY_COPY asks for a copy that is free.
+static inline void SelectCopy(AudioInstance* instance, int* copy) {
+    if (*copy == PLAY_ANY_COPY) *copy = fn_8014820C(instance);
+}
+
+// 0x80149028 (2144 bytes): starts the voices of one copy of a sound. PLAY_ANY_COPY uses the best copy.
+int fn_80149028(AudioInstance* instance, int copy) {
+    int index = copy;
+    int i;
+    if (!instance->voices) return AUDIO_FAILED;
+    if (instance->object->parms->slot34()) {
+        int users = instance->object->users;
+        if (users >= instance->object->parms->slot34() + 1) return AUDIO_TOO_MANY_USERS;
+    }
+    SelectCopy(instance, &index);
+    ItemHeader* header = &instance->object->header;
+    ChannelData* channels = instance->object->channels;
+    int count = header->NumberOfChannels();
+    if (!channels) return AUDIO_FAILED;
+    ChannelData* channel = channels;
+    switch (header->type) {
+    case ITEM_SAMPLE: {
+        if (!instance->voices) return AUDIO_FAILED;
+        Voice* voices = &instance->voices->voices[index * count];
+        if (!voices) return AUDIO_FAILED;
+        if (voices->state) {
+            if (voices->state == VOICE_PLAYING) voices->state = VOICE_RESTART;
+            return AUDIO_OK;
+        }
+        bool enabled = fn_80032A14();
+        for (i = 0; i < count; i++) {
+            Voice* voice = &voices[i];
+            if (!voice->hardware) {
+                voice->hardware = AcquireVoice(instance, voice);
+                if (!voice->hardware) {
+                    if (i > 0) {
+                        fn_801518C4(voices->hardware);
+                        fn_80017868(voices->hardware);
+                        AudioDriver::DriverPointer->voicesUsed--;
+                        voices->hardware = 0;
+                    }
+                    fn_80032A3C(enabled);
+                    return AUDIO_FAILED;
+                }
+                AudioDriver::DriverPointer->voicesUsed++;
+            }
+            fn_80019E7C(voice->hardware, 0);
+            if (voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
+            fn_80150A50(voice->hardware, 0, 0, fn_8014E0F4(instance), SILENCE, fn_8014CC9C(instance), fn_8014CD38(instance), fn_8014CB94(instance));
+            fn_8015190C(voice->hardware);
+            fn_80151964(voice->hardware);
+        }
+        fn_80032A3C(enabled);
+        for (i = 0; i < count; i++) {
+            VoiceAddress address;
+            x_memset__FPvii(&address, 0, sizeof(address));
+            address.format = 0;
+            if (instance->loops == 0) {
+                address.loopFlag = 1;
+                address.loopAddressHigh = (channels[i].nibbleAddress + 2) >> 16;
+                address.loopAddressLow = channels[i].nibbleAddress + 2;
+            } else {
+                address.loopFlag = 0;
+                address.loopAddressHigh = static_cast<unsigned int>(lbl_8030B5A4 * 2 + 2) >> 16;
+                address.loopAddressLow = lbl_8030B5A4 * 2 + 2;
+            }
+            address.endAddressHigh = (channels[i].nibbleAddress + channels[i].header.loopEnd) >> 16;
+            address.endAddressLow = channels[i].nibbleAddress + channels[i].header.loopEnd;
+            address.currentAddressHigh = (channels[i].nibbleAddress + 2) >> 16;
+            address.currentAddressLow = channels[i].nibbleAddress + 2;
+            VoiceAdpcm adpcm;
+            x_memcpy_pointer(&adpcm, channels[i].header.coefficients, sizeof(adpcm));
+            VoiceAdpcmLoop loop;
+            loop.predictorScale = channels[i].header.predictorScale;
+            loop.history1 = channels[i].header.loopHistory1;
+            loop.history2 = channels[i].header.loopHistory2;
+            enabled = fn_80032A14();
+            if (voices[i].hardware) {
+                fn_80019EC8(voices[i].hardware, &address);
+                fn_80019FD8(voices[i].hardware, &adpcm);
+                fn_8001A1AC(voices[i].hardware, &loop);
+            }
+            fn_80032A3C(enabled);
+            voices[i].state = VOICE_PLAYING;
+        }
+        if (instance->playState == PLAY_FADING) instance->SetModulatorValue(PARM_VOLUME, instance->startVolume, true);
+        instance->playState = PLAY_PLAYING;
+        PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PITCH, instance->pitch, false);
+        if (instance->object->header.flags & ITEM_IS_3D) {
+            PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(instance, 7, instance->parms3D);
+            Platform_Cheap3DUpdate__FP13AudioInstance(instance);
+        } else {
+            if (instance->object->header.flags & ITEM_HAS_PAN)
+                PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_2, 0.0f, false);
+            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_VOLUME, instance->volume, false);
+            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PAN, instance->pan, false);
+        }
+        enabled = fn_80032A14();
+        for (i = 0; i < count; i++) {
+            if (voices[i].hardware) fn_80019E20(voices[i].hardware, 1);
+        }
+        fn_80032A3C(enabled);
+        voices->time.milliseconds = AudioDriver::m_FrameTime.milliseconds;
+        voices->time.seconds = AudioDriver::m_FrameTime.seconds;
+        break;
+    }
+    case ITEM_STREAM: {
+        StreamInterface* stream = instance->stream;
+        Voice* voices = stream->voices->voices;
+        if (!stream->voices || !voices) return AUDIO_FAILED;
+        bool enabled = fn_80032A14();
+        for (i = 0; i < count; i++) {
+            if (!voices[i].hardware) {
+                voices[i].hardware = AcquireVoice(instance, &voices[i]);
+                if (!voices[i].hardware) {
+                    while (i) {
+                        i--;
+                        fn_80017868(voices[i].hardware);
+                        AudioDriver::DriverPointer->voicesUsed--;
+                    }
+                    fn_80032A3C(enabled);
+                    return AUDIO_FAILED;
+                }
+                AudioDriver::DriverPointer->voicesUsed++;
+            }
+            if (voices[i].hardware->state == 1) fn_80019E20(voices[i].hardware, 0);
+            fn_80019E7C(voices[i].hardware, 1);
+            VoiceAddress address;
+            x_memset__FPvii(&address, 0, sizeof(address));
+            address.loopFlag = 1;
+            address.format = 0;
+            address.loopAddressHigh = address.currentAddressHigh = (channel->nibbleAddress + 2) >> 16;
+            address.loopAddressLow = address.currentAddressLow = channel->nibbleAddress + 2;
+            address.endAddressHigh = (channel->nibbleAddress + stream->halfSize * 4 - 1) >> 16;
+            address.endAddressLow = channel->nibbleAddress + stream->halfSize * 4 - 1;
+            VoiceAdpcm adpcm;
+            x_memcpy_pointer(&adpcm, channel->header.coefficients, sizeof(adpcm));
+            channel++;
+            fn_80019EC8(voices[i].hardware, &address);
+            fn_80019FD8(voices[i].hardware, &adpcm);
+            fn_80150A50(voices[i].hardware, 0, 0, fn_8014E0F4(instance), SILENCE, fn_8014CC9C(instance), fn_8014CD38(instance), fn_8014CB94(instance));
+            fn_8015190C(voices[i].hardware);
+            fn_80151964(voices[i].hardware);
+            voices[i].state = VOICE_PLAYING;
+        }
+        fn_80032A3C(enabled);
+        PlatformPumpStreamingSound__FP13AudioInstance(instance);
+        instance->playState = PLAY_PLAYING;
+        PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PITCH, instance->pitch, false);
+        if (instance->object->header.flags & ITEM_HAS_PAN)
+            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PITCH, instance->parms3D->position.y, false);
+        if (instance->object->header.Is3D()) {
+            PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(instance, 7, instance->parms3D);
+            Platform_Cheap3DUpdate__FP13AudioInstance(instance);
+        } else {
+            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_VOLUME, instance->volume, false);
+            PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(instance, PARM_PAN, instance->pan, false);
+        }
+        enabled = fn_80032A14();
+        for (i = 0; i < count; i++) {
+            if (voices[i].hardware) {
+                fn_80019E20(voices[i].hardware, 1);
+                voices[i].time.milliseconds = AudioDriver::m_FrameTime.milliseconds;
+                voices[i].time.seconds = AudioDriver::m_FrameTime.seconds;
+            }
+        }
+        fn_80032A3C(enabled);
+        break;
+    }
+    }
+    return AUDIO_OK;
+}
+
+// The volumes of the left and the right channel of a stereo sound.
+static inline void StereoVolumes(float volume, float* pan, float* left, float* right) {
+    if (*pan > 0.0) {
+        *pan = 1.0f - *pan;
+        *left = volume * *pan;
+        *right = volume * (1.0f - *pan * 0.3f);
+    } else if (*pan < 0.0) {
+        *pan = *pan + 1.0f;
+        *right = volume * *pan;
+        *left = volume * (1.0f - *pan * 0.3f);
+    } else {
+        *right = volume * 0.7f;
+        *left = *right;
+    }
+}
+
+// 0x80149888 (2504 bytes): changes the volume, the pan or the pitch of the voices of a sound
+void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance* instance, AAA_PARM_NAME parm, float value, bool) {
+    VoiceInterface* voices = 0;
+    ItemHeader* header = &instance->object->header;
+    int count = header->NumberOfChannels();
+    switch (header->type) {
+    case ITEM_SAMPLE: voices = instance->voices; break;
+    case ITEM_STREAM: voices = instance->stream->voices; break;
+    }
+    int copies = instance->NumberOfCopies();
+    if (!voices) return;
+    float pan = 0.0f;
+    float categoryVolume;
+    float volume;
+    float decibels;
+    int j;
+    for (int i = 0; i < copies; i++) {
+        Voice* voice = &voices->voices[i];
+        if (!voice) return;
+        ItemHeader* header = &instance->object->header;
+        if (header->type != ITEM_SAMPLE && header->type != ITEM_STREAM) continue;
+        if (!voice->hardware) continue;
+        switch (parm) {
+        case PARM_VOLUME:
+            if (voice->state == VOICE_PLAYING) {
+                AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_VOLUME, &categoryVolume);
+                volume = instance->volume * categoryVolume;
+                if (instance->object->header.Is3D()) volume *= voices->pan->volume;
+                if (count == 1) {
+                    decibels = VolumeToDecibels(volume);
+                    bool enabled = fn_80032A14();
+                    if (voice->hardware) fn_80151AA0(voice->hardware, static_cast<int>(decibels));
+                    fn_80032A3C(enabled);
+                } else {
+                    float left;
+                    float right;
+                    instance->GetModulatorValue(PARM_PAN, &pan);
+                    StereoVolumes(volume, &pan, &left, &right);
+                    bool enabled = fn_80032A14();
+                    for (j = 0; j < count; j += 2) {
+                        if (voice[j].hardware) {
+                            decibels = VolumeToDecibels(left);
+                            fn_80151AA0(voice[j].hardware, static_cast<int>(decibels));
+                            decibels = VolumeToDecibels(right);
+                            fn_80151AA0(voice[j + 1].hardware, static_cast<int>(decibels));
+                        }
+                    }
+                    fn_80032A3C(enabled);
+                }
+            }
+            break;
+        case PARM_PAN:
+            if (voice->state == VOICE_PLAYING) {
+                value = instance->pan;
+                if (count == 1) {
+                    if (header->Is3D()) value += voices->pan->side;
+                    int position = HardwarePan(value);
+                    bool enabled = fn_80032A14();
+                    if (voice->hardware) fn_801519C8(voice->hardware, position);
+                    fn_80032A3C(enabled);
+                } else {
+                    float left;
+                    float right;
+                    pan = value;
+                    AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_VOLUME, &categoryVolume);
+                    volume = instance->volume * categoryVolume;
+                    StereoVolumes(volume, &pan, &left, &right);
+                    bool enabled = fn_80032A14();
+                    for (j = 0; j < count; j += 2) {
+                        if (voice[j].hardware) {
+                            fn_801519C8(voice[j].hardware, 0);
+                            decibels = VolumeToDecibels(left);
+                            fn_80151AA0(voice[j].hardware, static_cast<int>(decibels));
+                        }
+                        if (voice[j + 1].hardware) {
+                            fn_801519C8(voice[j + 1].hardware, 127);
+                            decibels = VolumeToDecibels(right);
+                            fn_80151AA0(voice[j + 1].hardware, static_cast<int>(decibels));
+                        }
+                    }
+                    fn_80032A3C(enabled);
+                }
+            }
+            break;
+        case PARM_2:
+            if (voice->state == VOICE_PLAYING) {
+                value = 1.0f;
+                if (header->flags & ITEM_HAS_PAN) value = instance->parms3D->position.y;
+                if (header->Is3D()) value = voices->pan->front;
+                int position = static_cast<int>(value * 64.0f + 64.0f);
+                if (position < lbl_802A68C4) position = lbl_802A68C4;
+                if (position > lbl_802A68C0) position = lbl_802A68C0;
+                if (AudioDriver::DriverPointer->speakers <= 1) position = lbl_802A68C0;
+                bool enabled = fn_80032A14();
+                for (j = 0; j < count; j++) {
+                    if (voice[j].hardware) fn_80151A34(voice[j].hardware, position);
+                }
+                fn_80032A3C(enabled);
+            }
+            break;
+        case PARM_PITCH:
+            if (voice->state == VOICE_PLAYING) {
+                float categoryPitch;
+                float rate = value;
+                AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_PITCH, &categoryPitch);
+                rate += categoryPitch;
+                rate = x_pow__Fff(2.0f, rate / 1200.0f);
+                rate *= static_cast<unsigned int>(instance->object->parms->SampleRate());
+                VoiceRate source;
+                source.ratioHigh = static_cast<int>(rate / 32000.0f);
+                source.ratioLow = static_cast<int>((rate / 32000.0f - static_cast<unsigned int>(source.ratioHigh)) * 65535.0f);
+                source.fraction = 0;
+                source.lastSamples[0] = 0;
+                source.lastSamples[1] = 0;
+                source.lastSamples[2] = 0;
+                source.lastSamples[3] = 0;
+                bool enabled = fn_80032A14();
+                for (j = 0; j < count; j++) {
+                    if (voice[j].hardware) {
+                        if (voice[j].hardware->state != 1) {
+                            fn_80019D5C(voice[j].hardware, 1);
+                            fn_8001A07C(voice[j].hardware, &source);
+                        } else {
+                            fn_8001A114(voice[j].hardware, rate / 32000.0f);
+                        }
+                    }
+                }
+                fn_80032A3C(enabled);
+            }
+            break;
+        }
+    }
+}
+
+// 0x8014A250 (700 bytes): does a sound play? Starts the copies again that ended while they must play.
+int fn_8014A250(AudioInstance* instance) {
+    int j;
+    int result = 0;
+    StreamInterface* stream = 0;
+    VoiceInterface* voices = 0;
+    int copies = instance->NumberOfCopies();
+    if (instance->object->state == ITEM_NOT_LOADED) return 0;
+    ItemHeader* header = &instance->object->header;
+    int count = header->NumberOfChannels();
+    if (instance->playState == PLAY_PAUSED) {
+        result = 1;
+    } else if (instance->flags & INSTANCE_PAUSED) {
+        instance->flags &= ~INSTANCE_PAUSED;
+        result = 1;
+    } else {
+        switch (header->type) {
+        case ITEM_SAMPLE: voices = instance->voices; break;
+        case ITEM_STREAM:
+            stream = instance->stream;
+            voices = stream->voices;
+            break;
+        }
+        for (int i = 0; i < copies; i++) {
+            Voice* voice = &voices->voices[i * count];
+            if (voice->state) {
+                switch (instance->object->header.type) {
+                case ITEM_SAMPLE: {
+                    bool enabled = fn_80032A14();
+                    if (voice->hardware && voice->hardware->state == 1) {
+                        result = 1;
+                    } else if (voice->state == VOICE_PLAYING) {
+                        voice->state = VOICE_FREE;
+                    } else {
+                        for (j = 0; j < count; j++) voice[j].state = VOICE_FREE;
+                        fn_80149028(instance, i);
+                        result = 1;
+                    }
+                    fn_80032A3C(enabled);
+                    break;
+                }
+                case ITEM_STREAM: {
+                    bool enabled = fn_80032A14();
+                    if (voice->hardware && voice->hardware->state == 1) {
+                        if (stream->mode != STREAM_ENDED) {
+                            result = 1;
+                        } else if (stream->segments[(stream->segment + 1) % 2].state == SEGMENT_PLAYED) {
+                            for (j = 0; j < count; j++) {
+                                if (voice[j].hardware) {
+                                    fn_80151AA0(voice[j].hardware, SILENCE);
+                                    fn_801518E4(voice[j].hardware, SILENCE);
+                                    fn_8015193C(voice[j].hardware, SILENCE);
+                                    fn_80151994(voice[j].hardware, SILENCE);
+                                }
+                                voice[j].state = VOICE_FREE;
+                            }
+                        } else {
+                            result = 1;
+                        }
+                    }
+                    fn_80032A3C(enabled);
+                    break;
+                }
+                }
+            }
+            if (voice->state == VOICE_RESTART) {
+                fn_8014831C(instance, voice, voices, 0, 0.0f);
+                voice->state = VOICE_FADED;
+            } else if (voice->state == VOICE_FADED) {
+                voice->state = VOICE_FREE;
+                fn_80149028(instance, i);
+            }
+        }
+    }
+    return result;
+}
+
+static inline unsigned int VoiceBytes(int count) {
+    return count * sizeof(Voice);
+}
+
+// 0x8014A50C (404 bytes): makes the voices of a sample
+int fn_8014A50C(AudioInstance* instance) {
+    ItemObject* object = instance->object;
+    int copies = instance->NumberOfCopies();
+    int count = object->Info()->NumberOfChannels();
+    if (!(object->Info()->format & 0x3000000) && !instance->voices) {
+        if (count < 1 || count > LARGEST_NUMBER_OF_CHANNELS) {
+            count = 1;
+            object->Info()->format = (object->Info()->format & ~0xFF) | 1;
+        }
+        VoiceInterface* voices = static_cast<VoiceInterface*>(GAME_NEW_BYTES(sizeof(VoiceInterface)));
+        x_memset__FPvii(voices, 0, sizeof(VoiceInterface));
+        if (object->Info()->Is3D()) {
+            voices->pan = static_cast<PAN3D*>(GAME_NEW_BYTES(sizeof(PAN3D)));
+            x_memset__FPvii(voices->pan, 0, sizeof(PAN3D));
+            voices->pan->volume = 1.0f;
+        }
+        voices->voices = static_cast<Voice*>(GAME_NEW_BYTES(copies * VoiceBytes(count)));
+        x_memset__FPvii(voices->voices, 0, copies * VoiceBytes(count));
+        instance->voices = voices;
+    }
+    return 0;
+}
+
+static inline void SetStream(AudioInstance* instance, StreamInterface* stream) { instance->stream = stream; }
+
+// 0x8014A6A0 (1416 bytes): makes a stream and its buffers from the header of its file
+int fn_8014A6A0(AudioInstance* instance, const void* data, int) {
+    const StreamHeader* file = static_cast<const StreamHeader*>(data);
+    int count = instance->object->header.NumberOfChannels();
+    AudioInstance* proxy = instance->GetProxyInstance();
+    if (count < 1 || count > LARGEST_NUMBER_OF_CHANNELS) {
+        count = 1;
+        ItemHeader* header = &instance->object->header;
+        header->format = (header->format & ~0xFF) | 1;
+    }
+    VoiceInterface* voices = static_cast<VoiceInterface*>(GAME_NEW_BYTES(sizeof(VoiceInterface)));
+    x_memset__FPvii(voices, 0, sizeof(VoiceInterface));
+    if (instance->object->header.Is3D()) {
+        voices->pan = static_cast<PAN3D*>(GAME_NEW_BYTES(sizeof(PAN3D)));
+        x_memset__FPvii(voices->pan, 0, sizeof(PAN3D));
+        voices->pan->volume = 1.0f;
+    }
+    int halfSize;
+    if (count > 1) {
+        instance->object->parms->SetInterleaveSize(file->interleave);
+        unsigned int interleave = instance->object->parms->InterleaveSize();
+        unsigned int limit = LARGEST_STREAM_HALF;
+        if (interleave > limit) {
+            halfSize = LARGEST_STREAM_HALF;
+        } else if (interleave * 2 > LARGEST_STREAM_HALF) {
+            halfSize = interleave;
+        } else {
+            halfSize = limit / interleave * interleave;
+            while (halfSize > 0 && (halfSize & 31)) halfSize -= interleave;
+        }
+    } else {
+        halfSize = LARGEST_STREAM_HALF;
+    }
+    StreamInterface* stream = static_cast<StreamInterface*>(GAME_NEW_BYTES(sizeof(StreamInterface)));
+    x_memset__FPvii(stream, 0, sizeof(StreamInterface));
+    stream->segment = -1;
+    stream->mode = STREAM_START;
+    stream->voices = voices;
+    stream->halfSize = halfSize;
+    if (!proxy || proxy == instance) {
+        stream->buffer = fn_80147D84(halfSize, count, instance->object->id);
+        if (!stream->buffer) {
+            GAME_DELETE_BYTES(stream);
+            SetStream(instance, 0);
+            return 0;
+        }
+        x_memset__FPvii(stream->buffer, 0, stream->halfSize * count);
+        AudioDriver::DriverPointer->soundMemoryUsed += stream->halfSize * count;
+    }
+    stream->bufferSize = halfSize * count;
+    instance->stream = stream;
+    stream->instance = instance;
+    voices->voices = static_cast<Voice*>(GAME_NEW_BYTES(count * sizeof(Voice)));
+    x_memset__FPvii(voices->voices, 0, count * sizeof(Voice));
+    if (instance->object->channels) GAME_DELETE_BYTES(instance->object->channels);
+    ChannelData* channels = static_cast<ChannelData*>(GAME_NEW_BYTES(count * sizeof(ChannelData)));
+    if (count == 1) x_memcpy_pointer(&channels->header, data, sizeof(SampleHeader));
+    for (int i = 0; i < count; i++) {
+        unsigned int size = stream->halfSize * 2;
+        channels[i].size = size;
+        if (count > 1) x_memcpy_pointer(&channels[i].header, &file->headers[i], sizeof(SampleHeader));
+        channels[i].address = fn_8014DF40(size + 128, 0);
+        if (!channels[i].address) {
+            if (i > 0) PlatformStreamFreeBuffer__FPv(channels->address);
+            GAME_DELETE_BYTES(channels);
+            GAME_DELETE_BYTES(voices->voices);
+            fn_801480C0(stream->buffer);
+            GAME_DELETE_BYTES(stream);
+            SetStream(instance, 0);
+            return 0;
+        }
+        channels[i].nibbleAddress = channels[i].address << 1;
+    }
+    instance->object->parms->SetSampleRate(channels->header.sampleRate);
+    instance->object->channels = channels;
+    return 1;
+}
+
+// 0x8014D598: a blocking read
+inline void fn_8014D598(void* file, AAAIOP_ReadReply* reply, unsigned int size, unsigned int offset, int origin) {
+    reply->done = 1;
+    _STDIO_Seek(file, offset, origin);
+    reply->size = lbl_802A6738(file, reply->data, size);
+}
+
+// 0x8014D608
+inline int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int id, const char* name, ItemObject* object, AAAIOP_ReadReply* reply,
+                                                                         unsigned int size, unsigned int offset, unsigned int origin) {
+    const char* fileName = BuildFileName__FiPc(id, name);
+    if (fileName) {
+        int (*callback)(void*, int, int) = fn_8014D3A4;
+        reply->done = 0;
+        reply->size = 0;
+        lbl_802A6754(fileName, callback, ++lbl_802A6890, offset, size);
+        return 0;
+    }
+    void* file = object->file;
+    int base = 0;
+    PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(id, &file, &base, name);
+    object->file = file;
+    object->fileOffset = base;
+    _STDIO_Seek(file, offset + base, origin);
+    int read = lbl_802A6738(file, reply->data, size);
+    reply->done = 1;
+    reply->size = read;
+    return read;
+}
+
+// 0x8014D714: is the read done?
+inline int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
+    lbl_802A6758();
+    return reply->done;
+}
+
+// 0x8014D750
+inline void fn_8014D750() {}
+
+// 0x8014D754
+inline void fn_8014D754(AudioInstance* instance) { fn_8014A250(instance); }
+
+// 0x8014D774
+inline int PlatformGetNumberOfChannels__Fv() { return 48; }
+
+// 0x8014D77C: are there free voices for this instance?
+inline int fn_8014D77C(AudioInstance* instance) {
+    return instance->object->header.NumberOfChannels() < 48 - AudioDriver::DriverPointer->voicesUsed;
+}
+
+// 0x8014D7A4
+inline int PlatformProcessMessageQueue__Fv() { return 0; }
+
+// 0x8014D7AC
+inline int fn_8014D7AC(ItemObject*, const void*, int) { return 1; }
+
+// 0x8014D7B4
+inline void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short) {}
+
+// 0x8014D7B8: finds the data of a stream, after the sample headers
+inline int fn_8014D7B8(AudioInstance* instance, const void*, int) {
+    StreamInterface* stream = instance->stream;
+    int channels = instance->object->header.NumberOfChannels();
+    if (channels == 1) {
+        stream->fileOffset = instance->object->fileOffset + 96;
+        stream->voices->size = instance->object->header.size - 96;
+    } else {
+        stream->fileOffset = instance->object->fileOffset + (8 + channels * 96);
+        stream->voices->size = instance->object->header.size - (8 + channels * 96);
+    }
+    return 1;
+}
+
+// 0x8014D820
+inline void fn_8014D820(AudioInstance* instance) {
+    StreamInterface* stream = instance->stream;
+    stream->status = STREAM_STATUS_12;
+    stream->buffered = 0;
+    stream->chunkReady = 0;
+}
+
+// 0x8014D83C: the place and size of the next read of a stream
+inline void fn_8014D83C(AudioInstance* instance, int* offset, int* size) {
+    StreamInterface* stream = instance->stream;
+    VoiceInterface* header = stream->voices;
+    *offset = stream->readPosition + stream->fileOffset;
+    *size = 65536;
+    if (stream->readPosition >= header->size) {
+        stream->readPosition = 0;
+        *offset = stream->fileOffset;
+    }
+    if (*size + stream->readPosition > header->size) *size = header->size - stream->readPosition;
+    unsigned int total = stream->halfSize * instance->object->header.NumberOfChannels();
+    if (*size + stream->buffered > total) *size = total - stream->buffered;
+    stream->readPosition += *size;
+}
+
+// 0x8014D8DC: PlatformLoadStreamBuffer: returns 1 when the buffer is full
+inline int fn_8014D8DC(AudioInstance* instance, const void* data, int size) {
+    StreamInterface* stream = instance->stream;
+    VoiceInterface* header = stream->voices;
+    int result = 0;
+    if (stream->buffered + size > stream->halfSize * instance->object->header.NumberOfChannels()) x_printf__FPCce("Stream Stuff Error!!!\n");
+    x_memcpy_pointer(stream->buffer + stream->buffered, data, size);
+    stream->buffered += size;
+    if (stream->buffered >= stream->halfSize * instance->object->header.NumberOfChannels()) {
+        result = 1;
+        stream->chunkReady = 1;
+    } else if (stream->readPosition >= header->size) {
+        result = 1;
+        stream->chunkReady = 1;
+    }
+    return result;
+}
+
+// 0x8014AC28 (172 bytes): the stream begins again with an empty buffer
+void PlatformResetStreamState__FP13AudioInstance(AudioInstance* instance) {
+    StreamInterface* stream = instance->stream;
+    stream->buffered = 0;
+    stream->readPosition = 0;
+    RequestStreamData(instance);
+    x_memset__FPvii(&stream->segments[0], 0, sizeof(stream->segments[0]));
+    x_memset__FPvii(&stream->segments[1], 0, sizeof(stream->segments[1]));
+    stream->segment = -1;
+    stream->status = STREAM_NEEDS_DATA;
+    stream->position = 0;
+    stream->lastPosition = 0;
+    stream->mode = STREAM_START;
+    stream->time.Set(0, 0);
+    DiskRequest request(instance);
+    AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(request);
+}
+
+// 0x8014ACD4 (660 bytes): gives new data to a playing stream. Returns true while it plays.
+int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance* instance) {
+    int result = 1;
+    StreamInterface* stream = instance->stream;
+    if (!stream) return 1;
+    int segment = fn_801484A0(stream);
+    if (stream->mode == STREAM_ENDED) {
+        SetToFrameTime(&stream->time);
+        return 1;
+    }
+    if (segment != -1) {
+        if (stream->chunkReady || stream->mode == STREAM_ENDING) {
+            stream->segment = segment;
+            fn_801486CC(stream);
+        }
+    } else if (instance->playState == PLAY_STATE_5) {
+        AudioTime elapsed = AudioDriver::m_FrameTime - stream->time;
+        if (elapsed > 6.0f) {
+            SetToFrameTime(&stream->time);
+            fn_8014E0F0(instance);
+            return 1;
+        }
+    }
+    if (stream->status != STREAM_NEEDS_DATA && !stream->chunkReady) {
+        bool ended = instance->stream->readPosition >= instance->stream->voices->size;
+        if (!ended) {
+            RequestStreamData(instance);
+            DiskRequest request(instance);
+            AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(request);
+        } else {
+            result = !ended;
+        }
+    }
+    return result;
+}
+
+// 0x8014AF68 (584 bytes): the last data of a stream is in its buffer: goes on with the next stream of its list, or ends it
+void PlatformEndStream__FP13AudioInstance(AudioInstance* instance) {
+    StreamInterface* stream = instance->stream;
+    if (stream->mode == STREAM_ENDING || stream->mode == STREAM_ENDED) return;
+    unsigned int buffered = 0;
+    unsigned int halfSize = 0;
+    AudioInstance* list = instance->list;
+    if (list) {
+        SequencePosition* position = list->sequence;
+        char* base = reinterpret_cast<char*>(list->list);
+        int variances = list->object->parms->NumberOfVariances();
+        int stride = (variances + 2) * sizeof(int);
+        SequenceEntry* entry = reinterpret_cast<SequenceEntry*>(base + (variances * sizeof(ItemModulation) + stride * position->next));
+        AudioInstance* next = entry->instance;
+        position->instance = next;
+        next->loopsLeft = next->loops;
+        position->next = entry->next;
+        if (next != instance) {
+            PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, next);
+        } else {
+            StreamInterface* own = instance->stream;
+            fn_8014E174(own->instance);
+            own->readPosition = 0;
+        }
+        RequestStreamData(next);
+        { DiskRequest request(entry->instance);
+ AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(request); }
+        return;
+    }
+    if (instance->flags & INSTANCE_IN_STREAM_LIST) {
+        InstanceList* children = instance->BaseParentInstance()->children;
+        if (children->size() > 1) {
+            InstanceList::iterator first = children->begin();
+            children->erase(first);
+            if (!children->empty()) {
+                first = children->begin();
+                AudioInstance* next = *first;
+                buffered = stream->buffered;
+                halfSize = stream->halfSize;
+                PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, next);
+                next->flags |= INSTANCE_FLAG_8;
+                instance = next;
+                RequestStreamData(instance);
+                { DiskRequest request(instance);
+ AudioDriver::DriverPointer->AudioInstance_RequestPriorityService(request); }
+            }
+        }
+    }
+    stream = instance->stream;
+    if (stream->mode != STREAM_ENDED && !stream->chunkReady) {
+        if (!halfSize) {
+            buffered = stream->buffered;
+            halfSize = stream->halfSize;
+        }
+        stream->mode = STREAM_ENDING;
+        if (buffered < halfSize / 4) {
+            stream->segment = (stream->segment + 1) % 2;
+            fn_801486CC(stream);
+        }
+    }
+}
+
+// 0x8014B1B0 (324 bytes): stops the voices of a sound, but keeps their positions
+int fn_8014B1B0(AudioInstance* instance) {
+    int copies = instance->NumberOfCopies();
+    ItemHeader* header = &instance->object->header;
+    int count = header->NumberOfChannels();
+    switch (header->type) {
+    case ITEM_SAMPLE: {
+        Voice* voice = instance->voices->voices;
+        bool enabled = fn_80032A14();
+        for (int i = 0; i < copies; i++) {
+            for (int j = 0; j < count; j++, voice++) {
+                if (voice->state && voice->hardware && voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
+            }
+        }
+        fn_80032A3C(enabled);
+        break;
+    }
+    case ITEM_STREAM: {
+        Voice* voice = instance->stream->voices->voices;
+        bool enabled = fn_80032A14();
+        for (int j = 0; j < count; j++, voice++) {
+            if (voice->hardware && voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
+        }
+        fn_80032A3C(enabled);
+        break;
+    }
+    }
+    return 0;
+}
+
+// 0x8014B2F4 (456 bytes): starts the voices of a stopped sound again
+int fn_8014B2F4(AudioInstance* instance) {
+    int copies = instance->NumberOfCopies();
+    ItemHeader* header = &instance->object->header;
+    int count = header->NumberOfChannels();
+    switch (header->type) {
+    case ITEM_SAMPLE: {
+        Voice* voice = instance->voices->voices;
+        bool enabled = fn_80032A14();
+        for (int i = 0; i < copies; i++) {
+            for (int j = 0; j < count; j++, voice++) {
+                if (voice->state && voice->hardware) ResumeVoice(voice->hardware);
+            }
+        }
+        fn_80032A3C(enabled);
+        break;
+    }
+    case ITEM_STREAM: {
+        StreamInterface* stream = instance->stream;
+        Voice* voice = stream->voices->voices;
+        bool enabled = fn_80032A14();
+        for (int j = 0; j < count; j++, voice++) {
+            if (voice->hardware) ResumeVoice(voice->hardware);
+        }
+        fn_80032A3C(enabled);
+        SetToFrameTime(&stream->time);
+        break;
+    }
+    }
+    instance->flags |= INSTANCE_PAUSED;
+    return 0;
+}
+
+// 0x8014B4BC (696 bytes): stops a sound and gives its voices back
+int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance* instance) {
+    int copies = instance->NumberOfCopies();
+    int count = instance->object->Info()->NumberOfChannels();
+    switch (instance->object->Info()->type) {
+    case ITEM_SAMPLE:
+        if (instance->voices) {
+            Voice* voice = instance->voices->voices;
+            if (voice) {
+                bool enabled = fn_80032A14();
+                for (int i = 0; i < copies; i++) {
+                    for (int j = 0; j < count; j++, voice++) {
+                        if (voice->hardware) {
+                            if (voice->hardware->state == 1) fn_80019E20(voice->hardware, 0);
+                            ReleaseVoice(voice);
+                        }
+                        voice->state = VOICE_FREE;
+                    }
+                }
+                fn_80032A3C(enabled);
+            }
+        }
+        break;
+    case ITEM_STREAM:
+        if (instance->stream->voices) {
+            Voice* voice = instance->stream->voices->voices;
+            if (voice) {
+                bool enabled = fn_80032A14();
+                for (int j = 0; j < count; j++, voice++) {
+                    if (voice->hardware) {
+                        if (voice->hardware->state == 1) {
+                            fn_80151AA0(voice->hardware, SILENCE);
+                            fn_80019E20(voice->hardware, 0);
+                        }
+                        ReleaseVoice(voice);
+                    }
+                    voice->state = VOICE_FREE;
+                }
+                fn_80032A3C(enabled);
+                if (!(instance->flags & INSTANCE_IN_STREAM_LIST)) {
+                    AudioDriver::DriverPointer->AudioInstance_CancelPendingDiskTransactions(instance);
+                    if (!(instance->flags & INSTANCE_DESTROY_AT_END) && !(instance->object->Info()->flags & ITEM_FLAG_2))
+                        PlatformResetStreamState__FP13AudioInstance(instance);
+                }
+            }
+        }
+        break;
+    }
+    if (instance->object->Info()->type == ITEM_STREAM && (instance->object->Info()->flags & ITEM_FLAG_2)) {
+        PlatformFreeStreamCaches__FP13AudioInstance(instance);
+        PlatformReleaseInstanceInterface__FP13AudioInstance(instance, 1);
+        PlatformReleaseSoundMemory__FP10ItemObject(instance->object);
+        delete[] instance->object->data;
+        instance->object->data = 0;
+        GAME_DELETE_BYTES(instance->stream);
+        instance->stream = 0;
+        instance->object->state = ITEM_NOT_LOADED;
+    }
+    return 0;
+}
+
+// 0x8014B774 (556 bytes): releases the voices and the stream buffer of an instance
+int PlatformReleaseInstanceInterface__FP13AudioInstance(AudioInstance* instance, int stopped) {
+    switch (instance->object->Info()->type) {
+    case ITEM_SAMPLE: {
+        VoiceInterface* voices = instance->voices;
+        if (voices) {
+            Voice* items = voices->voices;
+            if (items) {
+                if (!stopped) PlatformAbortPlayBack__FP13AudioInstance(instance);
+                GAME_DELETE_BYTES(items);
+                voices->voices = 0;
+            }
+            if (voices->pan) {
+                GAME_DELETE_BYTES(voices->pan);
+                voices->pan = 0;
+            }
+        }
+        break;
+    }
+    case ITEM_STREAM: {
+        StreamInterface* stream = instance->stream;
+        if (stream) {
+            VoiceInterface* voices = stream->voices;
+            if (voices) {
+                Voice* items = voices->voices;
+                if (items) {
+                    if (!stopped) {
+                        PlatformAbortPlayBack__FP13AudioInstance(instance);
+                        if (!instance->stream) return 0;
+                    }
+                    GAME_DELETE_BYTES(items);
+                    voices->voices = 0;
+                }
+                if (voices->pan) {
+                    GAME_DELETE_BYTES(voices->pan);
+                    voices->pan = 0;
+                }
+                GAME_DELETE_BYTES(voices);
+                stream->voices = 0;
+            }
+            if (stream->buffer) fn_801480C0(stream->buffer);
+            stream->buffer = 0;
+        }
+        break;
+    }
+    case ITEM_TYPE_64: break;
+    }
+    return 0;
+}
+
+// 0x8014B9A0 (288 bytes): releases the sound memory of an object when no other object uses it
+void PlatformReleaseSoundMemory__FP10ItemObject(ItemObject* object) {
+    ChannelData* channels = object->channels;
+    int release = 1;
+    if (channels) {
+        if (object->Info()->type == ITEM_SAMPLE) release = AudioDriver::DriverPointer->samples.UnlockSample(object->header.linkedID);
+        if (release) {
+            int count = object->Info()->NumberOfChannels();
+            for (int i = 0; i < count; i++) {
+                if (object->Info()->type == ITEM_STREAM)
+                    PlatformStreamFreeBuffer__FPv(channels[i].address);
+                else
+                    GCNFreeSPUMemory__FP6VAGMEM(channels[i].address);
+            }
+            GAME_DELETE_BYTES(channels);
+            if (release) AudioDriver::DriverPointer->soundMemoryUsed -= object->soundMemorySize;
+        }
+        object->channels = 0;
+        object->soundMemorySize = 0;
+    }
+}
 
 // 0x8014BAC0: PlatformGetSoundMemHeader: moves the data of a sample to sound memory
 int fn_8014BAC0(ItemObject* object) {
@@ -1634,7 +1853,7 @@ void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(Aud
         if (copies <= 0) copies = 1;
         for (int i = 0; i < copies; ++i) {
             Voice* voice = &voices->voices[i];
-            switch (instance->object->header.type) {
+            switch (instance->object->Info()->type) {
             case ITEM_SAMPLE:
             case ITEM_STREAM:
                 if (voice->hardware) {
@@ -1822,7 +2041,7 @@ int fn_8014C984(int streams) {
     }
     if (count > 0) {
         int bytes = sizeof(StreamPool) + (count - 1) * sizeof(StreamBuffer);
-        _gStreamPool = static_cast<StreamPool*>(fn_801386E4(bytes, "", 0));
+        _gStreamPool = static_cast<StreamPool*>(SystemAllocate(bytes));
         x_memset__FPvii(_gStreamPool, 0, bytes);
         _gStreamPool->bufferSize = size;
         _gStreamPool->count = count;
@@ -1859,6 +2078,227 @@ void SetListenerProperties(ListenerSource* source) {
     listener.reverb[11] = preset->reverb[11];
     AudioDriver::DriverPointer->Set3dListenerValue(240, &listener);
 }
+
+// 0x8014D9A0
+inline void fn_8014D9A0(AudioInstance* instance) {
+    StreamInterface* stream = instance->stream;
+    x_memset__FPvii(&stream->segments[0], 0, sizeof(StreamSegment));
+    x_memset__FPvii(&stream->segments[1], 0, sizeof(StreamSegment));
+    stream->segment = -1;
+    stream->mode = 0;
+    stream->position = 0;
+    stream->lastPosition = 0;
+}
+
+// 0x8014DA00: PlatformGetStreamStatus
+inline int fn_8014DA00(AudioInstance* instance) {
+    if (instance->object->header.type == ITEM_STREAM) {
+        if (instance->stream) return instance->stream->status;
+        if (instance->flags & INSTANCE_IN_STREAM_LIST) ShareStream(instance);
+    }
+    return STREAM_NOT_READY;
+}
+
+// 0x8014DA88: PlatformSetStreamStatus
+inline void fn_8014DA88(AudioInstance* instance, int status) {
+    if (instance->object->header.type == ITEM_STREAM) instance->stream->status = status;
+}
+
+// 0x8014DAA4
+inline void PlatformUpdateTime__FP11AudioDriver(AudioDriver*) {
+    float time = x_GetTime__Fv();
+    int seconds = int(time);
+    short milliseconds = short((time - float(seconds)) * 1000.0f);
+    AudioTime* now = &AudioDriver::m_FrameTime;
+    fn_8024E544(now, seconds);
+    fn_8024E54C(now, milliseconds);
+}
+
+// 0x8014DB44
+inline void PlatformFreeStreamCaches__FP13AudioInstance(AudioInstance*) {}
+
+// 0x8014DB48
+inline void fn_8014DB48() { x_srand(static_cast<unsigned int>(x_GetTime__Fv())); }
+
+// 0x8014DBA4: the one or two parts of a ring buffer that a write covers
+inline int PS2_GetWritePointers(ChannelData* ring, unsigned int position, unsigned int size, unsigned int* start1, unsigned int* size1,
+                         unsigned int* start2, unsigned int* size2) {
+    *start2 = 0;
+    *size2 = 0;
+    *start1 = ring->address + position;
+    *size1 = size;
+    if (position + size > ring->size) {
+        *size1 = ring->size - position;
+        *start2 = ring->address;
+        *size2 = size - *size1;
+    }
+    return 0;
+}
+
+// 0x8014DBF8
+inline int PlatformCheckRoom__FUi(unsigned int size) {
+    unsigned int room = PlatformReturnFreeAudioMem__Fv(0);
+    int result;
+    if (int(room) == -4)
+        result = 1;
+    else
+        result = size < room;
+    return result;
+}
+
+// 0x8014DC44: the right direction of the listener
+inline void Cheap3DCalcMicMatrix() {
+    lbl_8030B580.right.x = lbl_8030B580.top.y * lbl_8030B580.front.z - lbl_8030B580.top.z * lbl_8030B580.front.y;
+    lbl_8030B580.right.y = lbl_8030B580.top.z * lbl_8030B580.front.x - lbl_8030B580.top.x * lbl_8030B580.front.z;
+    lbl_8030B580.right.z = lbl_8030B580.top.x * lbl_8030B580.front.y - lbl_8030B580.top.y * lbl_8030B580.front.x;
+}
+
+// 0x8014DC8C: MyExtractPath: the part of a file name before the last separator
+inline void fn_8014DC8C(const char* name, char* path) {
+    int length = 0;
+    int end = 0;
+    for (const unsigned char* text = reinterpret_cast<const unsigned char*>(name); *text; ++text) {
+        ++length;
+        if (*text == ':' || *text == '\\' || *text == '/') end = length;
+    }
+    x_strncpy__FPcPCcUi(path, name, end);
+    path[end] = 0;
+}
+
+// 0x8014DD14
+inline int fn_8014DD14(AudioInstance* instance) {
+    StreamInterface* stream = instance->stream;
+    if (instance->object->header.type != ITEM_STREAM) return 0;
+    if (!stream) return 0;
+    return stream->segments[0].state == 1;
+}
+
+// 0x8014DD54
+inline int fn_8014DD54(AudioInstance* instance) {
+    if (instance->object->header.type != ITEM_STREAM) return 0;
+    return instance->stream->chunkReady;
+}
+
+// 0x8014DD78
+inline int PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(int id, void** file, int* base, const char* name) {
+    return PlatformGetFileHandleAndBaseOffsetByName__FPcPPvPi(BuildFileName__FiPc(id, name), file, base);
+}
+
+// 0x8014DDB8
+inline int PlatformGetFileHandleAndBaseOffsetByName__FPcPPvPi(const char* name, void** file, int* base) {
+    int found = 1;
+    *base = 0;
+    *file = OpenForReading(name);
+    if (!*file) found = 0;
+    return found;
+}
+
+// 0x8014DE18
+inline void PlatformReleaseFileHandleAsNeeded__FPv(void* file) {
+    if (file) _STDIO_Close(file);
+}
+
+static char fName[256];  // the last name that BuildFileName made
+
+// 0x8014DE4C
+inline char* BuildFileName__FiPc(int id, const char* name) {
+    x_strcpy__FPcPCc(fName, AudioDriver::DriverPointer->path);
+    x_sprintf__FPcPCce(fName + x_strlen__FPCc(fName), "%07d%s", id, name);
+    return fName;
+}
+
+// 0x8014DEBC: PlatformResolveHWInterface: uses the sample that is already in sound memory
+inline int fn_8014DEBC(ItemObject* object) {
+    SampleManager& samples = AudioDriver::DriverPointer->samples;
+    ChannelData* channels = static_cast<ChannelData*>(samples.FindSamplePointer(object->header.linkedID));
+    int result;
+    if (channels) {
+        object->channels = channels;
+        object->parms->SetSampleRate(channels->header.sampleRate);
+        samples.LockSample(object->header.linkedID);
+        result = 1;
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
+// 0x8014DF40: a buffer of the pool, or new sound memory
+inline unsigned int fn_8014DF40(int size, int) {
+    unsigned int address = 0;
+    if (_gStreamPool && size <= _gStreamPool->bufferSize) {
+        for (int i = 0; i < _gStreamPool->count && !address; ++i) {
+            if (!_gStreamPool->buffers[i].used) {
+                address = _gStreamPool->buffers[i].address;
+                _gStreamPool->buffers[i].used = 1;
+            }
+        }
+    }
+    if (!address) address = fn_80143708(size, 0, "", 0);
+    return address;
+}
+
+// 0x8014DFEC
+inline void PlatformStreamFreeBuffer__FPv(unsigned int address) {
+    int found = 0;
+    if (_gStreamPool) {
+        for (int i = 0; i < _gStreamPool->count && !found; ++i) {
+            if (_gStreamPool->buffers[i].address == address) {
+                _gStreamPool->buffers[i].used = 0;
+                found = 1;
+            }
+        }
+    }
+    if (!found) GCNFreeSPUMemory__FP6VAGMEM(address);
+}
+
+// 0x8014E074
+inline void PlatformSetHeadPhoneState__Fb(bool) {}
+
+// 0x8014E078: sets the speaker configuration
+inline void fn_8014E078(int configuration) {
+    switch (configuration) {
+    case 0:
+        fn_8001860C(0);
+        fn_80150A48(0);
+        break;
+    case 1:
+        fn_8001860C(0);
+        fn_80150A48(1);
+        break;
+    case 2:
+        fn_8001860C(2);
+        fn_80150A48(3);
+        break;
+    }
+}
+
+// 0x8014E0F0
+inline void fn_8014E0F0(AudioInstance*) {}
+
+// 0x8014E0F4: the volume of an instance that has one of the volume controllers
+inline int fn_8014E0F4(AudioInstance* instance) {
+    int volume = -960;
+    ItemModulations* modulations = instance->object->modulations;
+    if (modulations) {
+        int count = modulations->count;
+        for (int i = 0; i < count; ++i) {
+            switch (modulations->items[i].id) {
+            case 11:
+            case 12:
+            case 13:
+            case 16: volume = fn_8014CB94(instance); break;
+            }
+        }
+    }
+    return volume;
+}
+
+// 0x8014E174
+inline void fn_8014E174(AudioInstance*) {}
+
+// Constant of a function that the original linker dropped as unused.
+extern const float lbl_80272C88 = 32767.0f;
 
 // 0x8014CB94: the volume of an instance in tenths of a decibel
 int fn_8014CB94(AudioInstance* instance) {
@@ -1902,7 +2342,7 @@ int fn_8014CD38(AudioInstance* instance) {
 // 0x8014CDFC: PlatformReadFile: the contents of a file, or null
 char* fn_8014CDFC(const char* name) {
     char* data = 0;
-    void* file = _STDIO_Open(name, "rb");
+    void* file = OpenForReading(name);
     if (file) {
         _STDIO_Seek(file, 0, 2);
         int size = lbl_802A6748(file);
@@ -1972,409 +2412,6 @@ int fn_8014D05C(AudioInstance* instance, StreamPosition* result) {
     return 0;
 }
 
-// 0x8014D284: memory of the operating system heap for the reverb
-void* fn_8014D284(int size) {
-    void* memory = fn_800312B8(lbl_8031FF80, size);
-    if (!memory) {
-        x_printf__FPCce("Sound memory overrun on alloc of %i bytes. Please shrink the size of x_memory's heap.\n", size);
-        memory = fn_801386E4(size, "", 0);
-    }
-    return memory;
-}
-
-// 0x8014D2EC
-void fn_8014D2EC(void* memory) { fn_800313B4(lbl_8031FF80, memory); }
-
-// 0x8014D318: the hardware took the voice away
-void fn_8014D318(HardwareVoice* hardware) {
-    Voice* voice = hardware->owner;
-    if (voice) {
-        fn_801518C4(voice->hardware);
-        voice->hardware = 0;
-    }
-    AudioDriver::DriverPointer->voicesUsed--;
-}
-
-// 0x8014D36C
-void fn_8014D36C() {
-    int enabled = fn_80032A28();
-    fn_80151AC8();
-    fn_80032A3C(enabled);
-}
-
-// 0x8014D3A4: the end of an asynchronous read
-int fn_8014D3A4(void* data, int size, int number) {
-    if (lbl_802A6890 == number) {
-        AudioDriver::DriverPointer->reply.done = 1;
-        AudioDriver::DriverPointer->reply.size = size;
-        x_memcpy_pointer(AudioDriver::DriverPointer->reply.data, data, size);
-    } else {
-        x_printf__FPCce("AudioAsync Collision Avoided...\n");
-    }
-    return 0;
-}
-
-// 0x8014D410: stops the sound hardware
-int fn_8014D410(int) {
-    int result = 0;
-    if (lbl_802A68B8) {
-        lbl_802A68B8 = 0;
-        if (lbl_802A68A0) __dt__8CPosTypeFv(lbl_802A68A0);
-        lbl_802A68A0 = 0;
-        if (lbl_802A68A4) __dt__8CPosTypeFv(lbl_802A68A4);
-        lbl_802A68A4 = 0;
-        if (lbl_802A68C8) {
-            fn_80150778(&lbl_8030B5C0);
-            fn_80017EE4(0, 0);
-            lbl_802A68C8 = 0;
-        }
-        fn_80150A44();
-        _InitSys();
-    }
-    return result;
-}
-
-// 0x8014D4B4
-void PlatformPumpSoundHardware__Fv() {
-    gbListenerChanged = 0;
-    lbl_802A6758();
-    if (lbl_8030AA00 > 0) {
-        fn_8013A210(1, 19, "Stereo Stream [1]: %i", lbl_8030B500[0]);
-        fn_8013A210(1, 20, "Stereo Stream [2]: %i", lbl_8030B500[1]);
-        fn_8013A210(1, 21, "Mono Stream [1]: %i", lbl_8030B500[2]);
-        fn_8013A210(1, 22, "Mono Stream [2]: %i", lbl_8030B500[3]);
-        fn_8013A210(1, 23, "Mono Stream [3]: %i", lbl_8030B500[4]);
-    }
-}
-
-// 0x8014D598: a blocking read
-void fn_8014D598(void* file, AAAIOP_ReadReply* reply, unsigned int size, unsigned int offset, int origin) {
-    reply->done = 1;
-    _STDIO_Seek(file, offset, origin);
-    reply->size = lbl_802A6738(file, reply->data, size);
-}
-
-// 0x8014D608
-int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int id, const char* name, ItemObject* object, AAAIOP_ReadReply* reply,
-                                                                         unsigned int size, unsigned int offset, unsigned int origin) {
-    const char* fileName = BuildFileName__FiPc(id, name);
-    int result;
-    if (!fileName) {
-        void* file = object->file;
-        int base = 0;
-        PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(id, &file, &base, name);
-        object->file = file;
-        object->fileOffset = base;
-        _STDIO_Seek(file, offset + base, origin);
-        int read = lbl_802A6738(file, reply->data, size);
-        reply->done = 1;
-        reply->size = read;
-        result = read;
-    } else {
-        reply->done = 0;
-        reply->size = 0;
-        lbl_802A6754(fileName, fn_8014D3A4, ++lbl_802A6890, offset, size);
-        result = 0;
-    }
-    return result;
-}
-
-// 0x8014D714: is the read done?
-int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
-    lbl_802A6758();
-    return reply->done;
-}
-
-// 0x8014D750
-void fn_8014D750() {}
-
-// 0x8014D754
-void fn_8014D754(AudioInstance* instance) { fn_8014A250(instance); }
-
-// 0x8014D774
-int PlatformGetNumberOfChannels__Fv() { return 48; }
-
-// 0x8014D77C: are there free voices for this instance?
-int fn_8014D77C(AudioInstance* instance) {
-    return instance->object->header.NumberOfChannels() < 48 - AudioDriver::DriverPointer->voicesUsed;
-}
-
-// 0x8014D7A4
-int PlatformProcessMessageQueue__Fv() { return 0; }
-
-// 0x8014D7AC
-int fn_8014D7AC(ItemObject*, const void*, int) { return 1; }
-
-// 0x8014D7B4
-void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short) {}
-
-// 0x8014D7B8: finds the data of a stream, after the sample headers
-int fn_8014D7B8(AudioInstance* instance, const void*, int) {
-    StreamInterface* stream = instance->stream;
-    int channels = instance->object->header.NumberOfChannels();
-    if (channels == 1) {
-        stream->fileOffset = instance->object->fileOffset + 96;
-        stream->voices->size = instance->object->header.size - 96;
-    } else {
-        stream->fileOffset = instance->object->fileOffset + (8 + channels * 96);
-        stream->voices->size = instance->object->header.size - (8 + channels * 96);
-    }
-    return 1;
-}
-
-// 0x8014D820
-void fn_8014D820(AudioInstance* instance) {
-    StreamInterface* stream = instance->stream;
-    stream->status = STREAM_STATUS_12;
-    stream->buffered = 0;
-    stream->chunkReady = 0;
-}
-
-// 0x8014D83C: the place and size of the next read of a stream
-void fn_8014D83C(AudioInstance* instance, int* offset, int* size) {
-    StreamInterface* stream = instance->stream;
-    VoiceInterface* header = stream->voices;
-    *offset = stream->readPosition + stream->fileOffset;
-    *size = 65536;
-    if (stream->readPosition >= header->size) {
-        stream->readPosition = 0;
-        *offset = stream->fileOffset;
-    }
-    if (*size + stream->readPosition > header->size) *size = header->size - stream->readPosition;
-    unsigned int total = stream->halfSize * instance->object->header.NumberOfChannels();
-    if (*size + stream->buffered > total) *size = total - stream->buffered;
-    stream->readPosition += *size;
-}
-
-// 0x8014D8DC: PlatformLoadStreamBuffer: returns 1 when the buffer is full
-int fn_8014D8DC(AudioInstance* instance, const void* data, int size) {
-    StreamInterface* stream = instance->stream;
-    VoiceInterface* header = stream->voices;
-    int result = 0;
-    if (stream->buffered + size > stream->halfSize * instance->object->header.NumberOfChannels()) x_printf__FPCce("Stream Stuff Error!!!\n");
-    x_memcpy_pointer(stream->buffer + stream->buffered, data, size);
-    stream->buffered += size;
-    if (stream->buffered >= stream->halfSize * instance->object->header.NumberOfChannels() || stream->readPosition >= header->size) {
-        result = 1;
-        stream->chunkReady = 1;
-    }
-    return result;
-}
-
-// 0x8014D9A0
-void fn_8014D9A0(AudioInstance* instance) {
-    StreamInterface* stream = instance->stream;
-    x_memset__FPvii(&stream->segments[0], 0, sizeof(StreamSegment));
-    x_memset__FPvii(&stream->segments[1], 0, sizeof(StreamSegment));
-    stream->segment = -1;
-    stream->mode = 0;
-    stream->position = 0;
-    stream->lastPosition = 0;
-}
-
-// 0x8014DA00: PlatformGetStreamStatus
-int fn_8014DA00(AudioInstance* instance) {
-    if (instance->object->header.type == ITEM_STREAM) {
-        if (instance->stream) return instance->stream->status;
-        if (instance->flags & INSTANCE_IN_STREAM_LIST) ShareStream(instance);
-    }
-    return STREAM_NOT_READY;
-}
-
-// 0x8014DA88: PlatformSetStreamStatus
-void fn_8014DA88(AudioInstance* instance, int status) {
-    if (instance->object->header.type == ITEM_STREAM) instance->stream->status = status;
-}
-
-// 0x8014DAA4
-void PlatformUpdateTime__FP11AudioDriver(AudioDriver*) {
-    float time = x_GetTime__Fv();
-    int seconds = int(time);
-    short milliseconds = short((time - float(seconds)) * 1000.0f);
-    AudioTime* now = &AudioDriver::m_FrameTime;
-    fn_8024E544(now, seconds);
-    fn_8024E54C(now, milliseconds);
-}
-
-// 0x8014DB44
-void PlatformFreeStreamCaches__FP13AudioInstance(AudioInstance*) {}
-
-// 0x8014DB48
-void fn_8014DB48() { x_srand(static_cast<unsigned int>(x_GetTime__Fv())); }
-
-// 0x8014DBA4: the one or two parts of a ring buffer that a write covers
-int PS2_GetWritePointers(ChannelData* ring, unsigned int position, unsigned int size, unsigned int* start1, unsigned int* size1,
-                         unsigned int* start2, unsigned int* size2) {
-    *start2 = 0;
-    *size2 = 0;
-    *start1 = ring->address + position;
-    *size1 = size;
-    if (position + size > ring->size) {
-        *size1 = ring->size - position;
-        *start2 = ring->address;
-        *size2 = size - *size1;
-    }
-    return 0;
-}
-
-// 0x8014DBF8
-int PlatformCheckRoom__FUi(unsigned int size) {
-    unsigned int room = PlatformReturnFreeAudioMem__Fv(0);
-    int result;
-    if (int(room) == -4)
-        result = 1;
-    else
-        result = size < room;
-    return result;
-}
-
-// 0x8014DC44: the right direction of the listener
-void Cheap3DCalcMicMatrix() {
-    lbl_8030B580.right.x = lbl_8030B580.top.y * lbl_8030B580.front.z - lbl_8030B580.top.z * lbl_8030B580.front.y;
-    lbl_8030B580.right.y = lbl_8030B580.top.z * lbl_8030B580.front.x - lbl_8030B580.top.x * lbl_8030B580.front.z;
-    lbl_8030B580.right.z = lbl_8030B580.top.x * lbl_8030B580.front.y - lbl_8030B580.top.y * lbl_8030B580.front.x;
-}
-
-// 0x8014DC8C: MyExtractPath: the part of a file name before the last separator
-void fn_8014DC8C(const char* name, char* path) {
-    int length = 0;
-    int end = 0;
-    for (const unsigned char* text = reinterpret_cast<const unsigned char*>(name); *text; ++text) {
-        ++length;
-        if (*text == ':' || *text == '\\' || *text == '/') end = length;
-    }
-    x_strncpy__FPcPCcUi(path, name, end);
-    path[end] = 0;
-}
-
-// 0x8014DD14
-int fn_8014DD14(AudioInstance* instance) {
-    StreamInterface* stream = instance->stream;
-    if (instance->object->header.type != ITEM_STREAM) return 0;
-    if (!stream) return 0;
-    return stream->segments[0].state == 1;
-}
-
-// 0x8014DD54
-int fn_8014DD54(AudioInstance* instance) {
-    if (instance->object->header.type != ITEM_STREAM) return 0;
-    return instance->stream->chunkReady;
-}
-
-// 0x8014DD78
-int PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(int id, void** file, int* base, const char* name) {
-    return PlatformGetFileHandleAndBaseOffsetByName__FPcPPvPi(BuildFileName__FiPc(id, name), file, base);
-}
-
-// 0x8014DDB8
-int PlatformGetFileHandleAndBaseOffsetByName__FPcPPvPi(const char* name, void** file, int* base) {
-    int found = 1;
-    *base = 0;
-    *file = _STDIO_Open(name, "rb");
-    if (!*file) found = 0;
-    return found;
-}
-
-// 0x8014DE18
-void PlatformReleaseFileHandleAsNeeded__FPv(void* file) {
-    if (file) _STDIO_Close(file);
-}
-
-// 0x8014DE4C
-char* BuildFileName__FiPc(int id, const char* name) {
-    static char fName[256];
-    x_strcpy__FPcPCc(fName, AudioDriver::DriverPointer->path);
-    x_sprintf__FPcPCce(fName + x_strlen__FPCc(fName), "%07d%s", id, name);
-    return fName;
-}
-
-// 0x8014DEBC: PlatformResolveHWInterface: uses the sample that is already in sound memory
-int fn_8014DEBC(ItemObject* object) {
-    SampleManager& samples = AudioDriver::DriverPointer->samples;
-    ChannelData* channels = static_cast<ChannelData*>(samples.FindSamplePointer(object->header.linkedID));
-    int result;
-    if (channels) {
-        object->channels = channels;
-        object->parms->SetSampleRate(channels->header.sampleRate);
-        samples.LockSample(object->header.linkedID);
-        result = 1;
-    } else {
-        result = 0;
-    }
-    return result;
-}
-
-// 0x8014DF40: a buffer of the pool, or new sound memory
-unsigned int fn_8014DF40(int size, int) {
-    unsigned int address = 0;
-    if (_gStreamPool && size <= _gStreamPool->bufferSize) {
-        for (int i = 0; i < _gStreamPool->count && !address; ++i) {
-            if (!_gStreamPool->buffers[i].used) {
-                address = _gStreamPool->buffers[i].address;
-                _gStreamPool->buffers[i].used = 1;
-            }
-        }
-    }
-    if (!address) address = fn_80143708(size, 0, "", 0);
-    return address;
-}
-
-// 0x8014DFEC
-void PlatformStreamFreeBuffer__FPv(unsigned int address) {
-    int found = 0;
-    if (_gStreamPool) {
-        for (int i = 0; i < _gStreamPool->count && !found; ++i) {
-            if (_gStreamPool->buffers[i].address == address) {
-                _gStreamPool->buffers[i].used = 0;
-                found = 1;
-            }
-        }
-    }
-    if (!found) GCNFreeSPUMemory__FP6VAGMEM(address);
-}
-
-// 0x8014E074
-void PlatformSetHeadPhoneState__Fb(bool) {}
-
-// 0x8014E078: sets the speaker configuration
-void fn_8014E078(int configuration) {
-    switch (configuration) {
-    case 0:
-        fn_8001860C(0);
-        fn_80150A48(0);
-        break;
-    case 1:
-        fn_8001860C(0);
-        fn_80150A48(1);
-        break;
-    case 2:
-        fn_8001860C(2);
-        fn_80150A48(3);
-        break;
-    }
-}
-
-// 0x8014E0F0
-void fn_8014E0F0(AudioInstance*) {}
-
-// 0x8014E0F4: the volume of an instance that has one of the volume controllers
-int fn_8014E0F4(AudioInstance* instance) {
-    int volume = -960;
-    ItemModulations* modulations = instance->object->modulations;
-    if (modulations) {
-        int count = modulations->count;
-        for (int i = 0; i < count; ++i) {
-            switch (modulations->items[i].id) {
-            case 11:
-            case 12:
-            case 13:
-            case 16: volume = fn_8014CB94(instance); break;
-            }
-        }
-    }
-    return volume;
-}
-
-// 0x8014E174
-void fn_8014E174(AudioInstance*) {}
+// Constants of a function that the original linker dropped as unused: a volume in decibels, as in fn_8014CB94.
+extern const float lbl_80272CB8[4] = { 0.00001f, 1.0f, 20.0f, 10.0f };
 }

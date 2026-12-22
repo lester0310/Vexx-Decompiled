@@ -414,6 +414,7 @@ struct AudioTime {
     unsigned int seconds;
     short milliseconds;
     AudioTime() : seconds(0), milliseconds(0) {}
+    ~AudioTime() {}
     void Set(unsigned int newSeconds, int newMilliseconds) {
         seconds = newSeconds;
         milliseconds = newMilliseconds;
@@ -432,7 +433,7 @@ inline AudioTime operator-(const AudioTime& left, const AudioTime& right) {
 inline bool operator>(const AudioTime& time, const float& seconds) {
     if (time.seconds < static_cast<unsigned int>(seconds)) return false;
     if (time.seconds > static_cast<unsigned int>(seconds)) return true;
-    return time.milliseconds > static_cast<short>(static_cast<int>(seconds * 1000.0f) % 1000);
+    return time.milliseconds > static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000);
 }
 
 struct vector3 {
