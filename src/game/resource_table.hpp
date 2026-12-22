@@ -62,7 +62,7 @@ struct ResourceTable {
     virtual void Slot1();                   // 72: table of virtual functions
     virtual void Dispose(unsigned int index);
     virtual ResourcePak* OpenPak(const char* path, int argument, unsigned int hash);
-    virtual void Slot4();
+    virtual void* Data(unsigned int index);
     virtual void Unload(unsigned int index);
     virtual void Load(unsigned int index, const char* source);
 

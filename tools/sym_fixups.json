@@ -2793,6 +2793,44 @@
    "fn_8007114C"
   ]
  ],
+ "engine_actors_animations.o": [
+  [
+   "SetAnimation__5CMeshRC16AnimationRequest",
+   "CMesh::SetAnimation"
+  ],
+  [
+   "__16CSimpleAnimation",
+   "fn_8020C94C"
+  ],
+  [
+   "Update__16CSimpleAnimationR7vector3R10quaternionf",
+   "CSimpleAnimation::Update"
+  ],
+  [
+   "__17CSimpleAnimations",
+   "fn_8020D034"
+  ],
+  [
+   "__17AnimationInfoListRCQ25x_std9allocator",
+   "fn_802565D4"
+  ],
+  [
+   "fn_8020C804",
+   "CLevel::AddActorInstancesFromType"
+  ],
+  [
+   "fn_8020D248",
+   "CSimpleAnimations::Reserve"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
  "collision_octree_load_nodes.o": [
   [
    "_._11COctreeNode",

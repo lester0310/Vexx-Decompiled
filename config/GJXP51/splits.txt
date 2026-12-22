@@ -6679,6 +6679,7 @@ game/hud_ui_overlay_suite.cpp:
 
 game/engine_actors_animations.cpp:
 	.text       start:0x8020C050 end:0x8020D7F0
+	.rodata     start:0x80289EF0 end:0x8028A518
 
 game/water_mesh_simulation.cpp:
 	.text       start:0x8020D7F0 end:0x80213BB0
