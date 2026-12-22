@@ -27,6 +27,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] sdk_db | 93.9% | 4/5 fn | 236 B | next: `fn_8002099C` 10.0% (16 B) | blocked: multi-function-recovery
 - [ ] sdk_os_interrupt | 92.8% | 7/11 fn | 2.1 KB | next: `fn_80032A14` 0.0% (20 B) | blocked: multi-function-recovery
 - [ ] sdk_os_alarm | 92.7% | 5/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery
+- [ ] sdk_gx_transform | 90.8% | 12/15 fn | 1.5 KB | next: `fn_8002F018` 0.0% (36 B)
 - [ ] sdk_os_reset | 88.7% | 3/5 fn | 996 B | next: `fn_800336B4` 100.0% (632 B) | blocked: multi-function-recovery
 - [ ] sdk_os_time | 85.5% | 1/3 fn | 132 B | next: `fn_80035524` 70.0% (8 B) | blocked: multi-function-recovery
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
@@ -71,9 +72,9 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
+- [ ] platform_gx_pipeline_hal_suite | 2.2% | 1/20 fn | 3.2 KB | next: `fn_800309EC` 40.0% (4 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
-- [ ] platform_gx_pipeline_hal_suite | 1.9% | 1/189 fn | 39.2 KB | next: `GXGetCPUFifo` 50.0% (8 B)
 - [ ] platform_boot_hardware_init_suite | 1.7% | 7/116 fn | 25.9 KB | next: `fn_800035B4` 40.0% (4 B)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
