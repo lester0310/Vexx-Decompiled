@@ -13,11 +13,9 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
-- [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
 - [ ] GC_Input | 99.5% | 21/22 fn | 5.7 KB | next: `fn_80006DD4` 90.8% (288 B) | blocked: multi-function-recovery
-- [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
@@ -26,7 +24,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
-- [ ] fn_802232CC | 59.7% | 0/1 fn | 208 B | next: `fn_802232CC` 59.7% (208 B)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
 - [ ] fn_8017383c | 59.0% | 0/1 fn | 1.8 KB | next: `fn_8017383C` 59.0% (1.8 KB)
 - [ ] fn_801bb990 | 45.8% | 0/1 fn | 1.6 KB | next: `fn_801BB990` 45.8% (1.6 KB)
@@ -61,7 +58,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] jinxed_game | 2.2% | 4/77 fn | 11.6 KB | next: `fn_80155EB4` 50.0% (8 B) | PS2 name: `CJinxedGame::DefaultSoundUpdateDistance` (high)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
-- [ ] jinxed_world_actor | 2.0% | 0/7 fn | 1.1 KB | next: `fn_8015936C` 12.5% (32 B)
 - [ ] audio_spu_memory | 2.0% | 0/9 fn | 1.7 KB | next: `fn_80143C4C` 20.0% (20 B)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
@@ -76,7 +72,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_world_combat_tail | 1.2% | 20/240 fn | 76.7 KB | next: `fn_801F7760` 50.0% (8 B)
 - [ ] actor_hierarchy_behavior_suite | 1.2% | 13/355 fn | 114.1 KB | next: `fn_800B9FC8` 50.0% (8 B)
 - [ ] hud_ui_overlay_suite | 1.1% | 0/43 fn | 14.6 KB | next: `fn_802086A8` 10.0% (40 B)
-- [ ] jinxed_level | 1.1% | 0/18 fn | 5.1 KB | next: `fn_80157D98` 10.0% (40 B)
 - [ ] camera_behavior_follow | 1.1% | 0/51 fn | 18.6 KB | next: `fn_8021553C` 50.0% (8 B)
 - [ ] collision_channels_actor_physics_suite | 1.0% | 3/267 fn | 100.9 KB | next: `fn_801006A4` 50.0% (8 B) | PS2 name: `CBehaviour::ParseProperty` (high)
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
@@ -87,6 +82,4 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
 - [ ] particle_effects_simulation | 0.4% | 1/29 fn | 31.2 KB | next: `fn_80221080` 33.3% (12 B)
-- [ ] fn_8021929C | 0.0% | 0/2 fn | 168 B | next: `fn_8021929C` 0.0% (84 B)
-- [ ] fn_802213BC | 0.0% | 0/1 fn | 256 B | next: `fn_802213BC` 0.0% (256 B)
 - [ ] AudioInstance | 0.0% | 0/35 fn | 31.0 KB | next: `BaseParentInstance__13AudioInstanceFv` 0.0% (20 B)
