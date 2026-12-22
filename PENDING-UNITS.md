@@ -26,6 +26,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
 - [ ] fn_8015b634 | 70.3% | 0/1 fn | 1.5 KB | next: `fn_8015B634` 70.3% (1.5 KB)
+- [ ] sn_runtime_helpers | 68.0% | 0/10 fn | 456 B | next: `fn_800048A0` 94.4% (72 B) | blocked: toolchain-approval
 - [ ] cvexxtextmessage_render | 61.1% | 0/1 fn | 1.6 KB | next: `CVexxTextMessage::Render` 61.1% (1.6 KB)
 - [ ] fn_802232CC | 59.7% | 0/1 fn | 208 B | next: `fn_802232CC` 59.7% (208 B)
 - [ ] fn_801b8fd4 | 59.6% | 0/1 fn | 2.5 KB | next: `fn_801B8FD4` 59.6% (2.5 KB) | PS2 name: `Bosses::CMonsterYabu::HeadTrackCallBack` (low)
@@ -44,7 +45,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_effects_swoosh_runtime_suite | 5.7% | 104/287 fn | 123.7 KB | next: `fn_800A981C` 99.1% (100 B) | PS2 name: `CSwooshSystem::CSwooshSystem` (high)
 - [ ] collision_octree_ray_collision | 5.2% | 0/1 fn | 4.3 KB | next: `fn_80120284` 5.2% (4.3 KB) | PS2 name: `CollisionOctree::CFace::FindCollisionWithRay` (high)
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
-- [ ] sn_runtime_helpers | 5.1% | 0/10 fn | 456 B | next: `fn_800048E8` 40.0% (4 B) | blocked: multi-function-recovery
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)
