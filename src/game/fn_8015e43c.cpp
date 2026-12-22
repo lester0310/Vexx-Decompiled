@@ -1,167 +1,140 @@
+// Vexx (GJXP51) - fn_8015e43c
+// Address: 0x8015E43C - 0x8015E98C (size 0x550)
+// Symbol: fn_8015E43C
+//
+// PS2 name: CPowerBar::Render (high). Built with -mps-float.
+// Owns .rodata 0x802757D0-0x80275848, so the constants must stay literals. "+%i" at 0x802757CC stays
+// external because the section needs 8-byte alignment. Member names are descriptive.
+
+struct CCamera;
+
+struct CGame {
+    CCamera* m_camera; // 0
+};
+
+struct CPowerBar;
+
 extern "C" {
-extern void* _g_Game;
+extern CGame* _g_Game;
+extern const char lbl_802757CC[]; // "+%i"
 
-extern const float lbl_802757D4;
-extern const float lbl_802757D8;
-extern const float lbl_802757DC;
-extern const float lbl_802757E0;
-extern const float lbl_802757E4;
-extern const float lbl_802757E8;
-extern const float lbl_802757EC;
-extern const float lbl_802757F0;
-extern const double lbl_802757F8;
-extern const float lbl_80275800;
-extern const float lbl_80275804;
-extern const float lbl_80275808;
-extern const float lbl_8027580C;
-extern const float lbl_80275810;
-extern const float lbl_80275814;
-extern const float lbl_80275818;
-extern const float lbl_8027581C;
-extern const float lbl_80275820;
-extern const float lbl_80275824;
-extern const float lbl_80275828;
-extern const float lbl_8027582C;
-extern const float lbl_80275830;
-extern const float lbl_80275834;
-extern const float lbl_80275838;
-extern const float lbl_8027583C;
-extern const float lbl_80275840;
-extern const float lbl_80275844;
-
-extern const char lbl_802757CC[];
-extern const char lbl_802757D0[];
-
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int FollowBehavior__13CJinxedCameraCFv(const CCamera*); // flags
 float x_cos__Ff(float);
 float x_sin__Ff(float);
-const int& fn_8022F1F8(const int&, const int&);
-void fn_80130224(void*, float);
 int x_sprintf__FPcPCce(char*, const char*, ...);
-void fn_8015E98C(char*, const char*, void*, float, float, float, float, float);
-
-void fn_8015E43C(char* self) {
-    void* game = *(void**)_g_Game;
-    int isFollow = 0;
-    if (game != 0) {
-        void* cam = *(void**)game;
-        if (cam != 0 && (FollowBehavior__13CJinxedCameraCFv(cam) & 1)) {
-            isFollow = 1;
-        }
-    }
-    if (!isFollow) return;
-    if (*(int*)(self + 112) == 0) return;
-
-    float f116 = *(float*)(self + 116);
-    float cos1 = x_cos__Ff(f116 * lbl_802757D4);
-    float t1 = (lbl_802757D8 - cos1) * lbl_802757DC;
-    float posX = t1 * (*(float*)(self + 88) - *(float*)(self + 80)) + *(float*)(self + 80);
-
-    float cos2 = x_cos__Ff(f116 * lbl_802757D4);
-    float t2 = (lbl_802757D8 - cos2) * lbl_802757DC;
-    float posY = t2 * (*(float*)(self + 92) - *(float*)(self + 84)) + *(float*)(self + 84);
-
-    int maxCount = 6;
-    int curMaxVal = *(int*)(self + 144) / 100;
-    int limit = fn_8022F1F8(curMaxVal, maxCount);
-
-    float f124 = *(float*)(self + 124);
-    float alphaFactor = lbl_802757D8;
-    if (f124 > lbl_802757E0) {
-        float f0 = x_cos__Ff((f124 / lbl_802757E4) * lbl_802757E8);
-        float f13 = f0 * lbl_802757EC + lbl_802757F0;
-        if (f13 <= lbl_802757E0) {
-            f13 = lbl_802757E0;
-        } else if (f13 > lbl_802757D8) {
-            f13 = lbl_802757D8;
-        }
-        alphaFactor = lbl_802757D8 * f13;
-    }
-
-    float curY = posY;
-    for (int i = 0; i < limit; ++i) {
-        char* node76 = *(char**)(self + 76);
-        short adj0 = *(short*)(node76 + 40);
-        void (*fn0)(char*, float, float) = *(void (**)(char*, float, float))(node76 + 44);
-        float itemX = (float)i * lbl_80275800 + posX;
-        fn0(self + adj0, itemX, curY);
-
-        int diff = *(int*)(self + 140) - i * 100;
-        int clampedVal;
-        if (diff <= 0) {
-            clampedVal = 0;
-        } else if (diff >= 100) {
-            clampedVal = 100;
-        } else {
-            clampedVal = diff;
-        }
-
-        float fillRatio = (float)clampedVal / lbl_80275804;
-        float p152 = *(float*)(self + 152 + i * 4);
-        float scaleVal = lbl_802757D8;
-        if (p152 < lbl_802757D8) {
-            scaleVal = p152 + x_sin__Ff(p152 * lbl_802757D4);
-        }
-
-        short adj1 = *(short*)(node76 + 48);
-        void (*fn1)(char*, float, float) = *(void (**)(char*, float, float))(node76 + 52);
-        fn1(self + adj1, scaleVal, scaleVal);
-        fn_80130224(self, lbl_802757D8);
-
-        if (clampedVal > 0) {
-            char* subNode = *(char**)(self + 204);
-            char* subNode76 = *(char**)(subNode + 76);
-            void (*subFn1)(char*, float, float) = *(void (**)(char*, float, float))(subNode76 + 52);
-            short subAdj1 = *(short*)(subNode76 + 48);
-            subFn1(subNode + subAdj1, fillRatio * lbl_80275808 * scaleVal, scaleVal * lbl_8027580C);
-
-            void (*subFn0)(char*, float, float) = *(void (**)(char*, float, float))(subNode76 + 44);
-            short subAdj0 = *(short*)(subNode76 + 40);
-            subFn0(subNode + subAdj0, itemX + lbl_80275810, curY + lbl_80275814);
-            fn_80130224(subNode, alphaFactor);
-        }
-
-        curY += lbl_802757E0;
-    }
-
-    struct ItemPair { int count; float time; };
-    ItemPair* it = (ItemPair*)(self + 176);
-    ItemPair* endIt = it + *(int*)(self + 200);
-    while (it != endIt) {
-        float cosT1 = x_cos__Ff(it->time * lbl_802757D4);
-        float scaleX = (lbl_802757D8 - cosT1) * lbl_802757DC * lbl_80275840 + lbl_80275818;
-
-        float cosT2 = x_cos__Ff(it->time * lbl_802757D4);
-        float scaleY = (lbl_802757D8 - cosT2) * lbl_802757DC * lbl_80275844 + lbl_80275820;
-
-        float tVal = it->time;
-        float alpha = lbl_802757D8 - tVal;
-        float posXText = tVal * lbl_80275828 + lbl_8027582C;
-        float posYText = tVal * lbl_80275830 + lbl_80275834;
-
-        char buf[64];
-        x_sprintf__FPcPCce(buf, lbl_802757CC, it->count);
-        void* viewData = *(void**)*(void**)_g_Game;
-        fn_8015E98C(self, buf, viewData, posXText, posYText, scaleX, scaleY, alpha);
-
-        it++;
-    }
-
-    if (*(float*)(self + 136) > lbl_802757E0 && *(int*)(self + 132) > 0) {
-        float f0 = *(float*)(self + 136);
-        float alpha = lbl_802757E0;
-        if (f0 <= lbl_802757E0) {
-            alpha = lbl_802757E0;
-        } else {
-            alpha = f0;
-            if (f0 > lbl_802757D8) {
-                alpha = lbl_802757D8;
-            }
-        }
-        char buf[64];
-        x_sprintf__FPcPCce(buf, lbl_802757D0, *(int*)(self + 132));
-        void* viewData = *(void**)*(void**)_g_Game;
-        fn_8015E98C(self, buf, viewData, lbl_80275838, lbl_8027583C, lbl_8027581C, lbl_80275824, alpha);
-    }
+const int& fn_8022F1F8(const int&, const int&); // min
+void fn_8015E98C(CPowerBar*, const char* text, CCamera*, float x, float y, float scaleX, float scaleY, float alpha);
 }
+
+struct CScreenSprite {
+    char pad0[76];
+
+    virtual void slot01();
+    virtual void slot02();
+    virtual void slot03();
+    virtual void slot04();
+    virtual void SetPosition(float x, float y); // +40
+    virtual void SetScale(float x, float y);    // +48
+};
+extern "C" void fn_80130224(CScreenSprite*, float alpha); // DrawTexture
+
+struct CGain {
+    int m_amount; // 0
+    float m_time; // 4, 0 to 1
+};
+
+struct CPowerBar : CScreenSprite {
+    float m_hiddenX;       // 80
+    float m_hiddenY;       // 84
+    float m_shownX;        // 88
+    float m_shownY;        // 92
+    char pad60[112 - 96];
+    int m_isActive;        // 112
+    float m_slide;         // 116, 0 hidden to 1 shown
+    int m_120;
+    float m_flashTime;     // 124
+    int m_128;
+    int m_total;           // 132
+    float m_totalAlpha;    // 136
+    int m_power;           // 140
+    int m_maximum;         // 144
+    int m_148;
+    float m_pulses[6];     // 152
+    CGain m_gains[3];      // 176
+    int m_gainCount;       // 200
+    CScreenSprite* m_fill; // 204
+};
+
+static inline float Clamp(float value, float low, float high) {
+    return value <= low ? low : value >= high ? high : value;
+}
+
+static inline int Clamp(int value, int low, int high) {
+    return value <= low ? low : value >= high ? high : value;
+}
+
+// Turns 0-1 into an eased 0-1.
+static inline float Smooth(float t) {
+    return (1.0f - x_cos__Ff(t * 3.1415927f)) * 0.5f;
+}
+
+static inline float Ease(float from, float to, float t) {
+    return Smooth(t) * (to - from) + from;
+}
+
+static inline bool IsVisible() {
+    bool visible = false;
+    if (_g_Game->m_camera && (FollowBehavior__13CJinxedCameraCFv(_g_Game->m_camera) & 1)) {
+        visible = true;
+    }
+    return visible;
+}
+
+// Draws the power bars, the gains that float up from them, and the total. Each bar holds 100 points.
+extern "C" void fn_8015E43C(CPowerBar* self) {
+    if (!IsVisible() || !self->m_isActive) {
+        return;
+    }
+    float x = Ease(self->m_hiddenX, self->m_shownX, self->m_slide);
+    float y = Ease(self->m_hiddenY, self->m_shownY, self->m_slide);
+    int bars = fn_8022F1F8(self->m_maximum / 100, 6);
+    float alpha = 1.0f;
+    if (self->m_flashTime > 0.0f) {
+        alpha *= Clamp(x_cos__Ff(self->m_flashTime / 0.9f * 6.2831855f) * 0.4f + 0.6f, 0.0f, 1.0f);
+    }
+    for (int i = 0; i < bars; i++) {
+        float barX = x + i * -0.06f;
+        self->SetPosition(barX, y);
+        int power = Clamp(self->m_power - i * 100, 0, 100);
+        float fill = power / 100.0f;
+        float pulse = self->m_pulses[i];
+        float scale = 1.0f;
+        if (pulse < 1.0f) {
+            scale = pulse + x_sin__Ff(pulse * 3.1415927f);
+        }
+        self->SetScale(scale, scale);
+        fn_80130224(self, 1.0f);
+        if (power > 0) {
+            self->m_fill->SetScale(fill * 2.21f * scale, scale * 0.8f);
+            self->m_fill->SetPosition(barX + 0.04f, y + -0.001f);
+            fn_80130224(self->m_fill, alpha);
+        }
+        y += 0.0f;
+    }
+    for (CGain* it = self->m_gains; it != self->m_gains + self->m_gainCount; ++it) {
+        float scaleX = Ease(0.7f, 0.88f, it->m_time);
+        float scaleY = Ease(0.3f, 0.12f, it->m_time);
+        float gainX = it->m_time * -2.9f + 3.0f;
+        float gainY = it->m_time * -3.05f + 3.2f;
+        float gainAlpha = 1.0f - it->m_time;
+        char text[24];
+        x_sprintf__FPcPCce(text, lbl_802757CC, it->m_amount);
+        fn_8015E98C(self, text, _g_Game->m_camera, gainX, gainY, scaleX, scaleY, gainAlpha);
+    }
+    if (self->m_totalAlpha > 0.0f && self->m_total > 0) {
+        float totalAlpha = Clamp(self->m_totalAlpha, 0.0f, 1.0f);
+        char text[24];
+        x_sprintf__FPcPCce(text, "%i", self->m_total);
+        fn_8015E98C(self, text, _g_Game->m_camera, 1.7f, 1.5f, 0.88f, 0.12f, totalAlpha);
+    }
 }
