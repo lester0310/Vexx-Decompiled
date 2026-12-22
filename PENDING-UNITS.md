@@ -15,12 +15,14 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
+- [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
 - [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B) | blocked: multi-function-recovery
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
+- [ ] GC_Input | 93.8% | 17/22 fn | 5.7 KB | next: `fn_80008018` 94.9% (240 B) | blocked: multi-function-recovery
 - [ ] platform_game_main_loop_suite | 82.2% | 12/25 fn | 12.6 KB | next: `fn_8003C6E0` 89.0% (908 B) | blocked: toolchain
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
@@ -33,7 +35,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_801bb990 | 45.8% | 0/1 fn | 1.6 KB | next: `fn_801BB990` 45.8% (1.6 KB)
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
 - [ ] fn_80164168 | 29.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 29.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
-- [ ] platform_gc_video_vram_suite | 26.6% | 12/31 fn | 4.5 KB | next: `fn_8000C14C` 50.7% (844 B)
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] fn_80162cdc | 15.8% | 0/1 fn | 612 B | next: `fn_80162CDC` 15.8% (612 B) | PS2 name: `CCommandLinkEvent::Apply` (high)
@@ -45,6 +46,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_effects_swoosh_runtime_suite | 5.7% | 104/287 fn | 123.7 KB | next: `fn_800A981C` 99.1% (100 B) | PS2 name: `CSwooshSystem::CSwooshSystem` (high)
 - [ ] collision_octree_ray_collision | 5.2% | 0/1 fn | 4.3 KB | next: `fn_80120284` 5.2% (4.3 KB) | PS2 name: `CollisionOctree::CFace::FindCollisionWithRay` (high)
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
+- [ ] sn_runtime_helpers | 5.1% | 0/10 fn | 456 B | next: `fn_800048E8` 40.0% (4 B) | blocked: multi-function-recovery
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)
@@ -58,12 +60,13 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] engine_actors_animations | 2.4% | 1/40 fn | 5.9 KB | next: `fn_8020C7F4` 25.0% (16 B)
+- [ ] GC_Engine | 2.2% | 4/30 fn | 6.4 KB | next: `ENG_GetActiveView__Fv` 33.3% (12 B) | blocked: multi-function-recovery
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
 - [ ] jinxed_game_level_suite | 1.7% | 6/147 fn | 26.8 KB | next: `fn_80155EB4` 50.0% (8 B) | PS2 name: `CJinxedGame::DefaultSoundUpdateDistance` (high)
 - [ ] enemies_cgoobeast | 1.7% | 2/44 fn | 9.0 KB | next: `fn_801D41F8` 33.3% (12 B)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
-- [ ] platform_boot_hardware_init_suite | 1.6% | 4/87 fn | 21.8 KB | next: `fn_800048E8` 40.0% (4 B)
+- [ ] GC_Font | 1.5% | 0/10 fn | 2.5 KB | next: `fn_80006D7C` 9.1% (44 B) | blocked: multi-function-recovery
 - [ ] collision_spatial_traversal_suite | 1.5% | 4/106 fn | 25.4 KB | next: `fn_80118368` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.5% | 22/286 fn | 69.5 KB | next: `fn_800F34C8` 50.0% (8 B)
 - [ ] enemies_minigame_ai_camera | 1.5% | 9/64 fn | 16.0 KB | next: `fn_801F0F4C` 20.0% (20 B)
@@ -79,6 +82,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
 - [ ] water_mesh_simulation | 0.9% | 0/59 fn | 24.9 KB | next: `fn_8020E6BC` 20.0% (20 B)
 - [ ] enemies_cghost | 0.9% | 0/28 fn | 12.1 KB | next: `fn_801C9B84` 3.1% (128 B) | PS2 name: `CShadowCreep::ShouldHide` (high)
+- [ ] GC_MemoryCard | 0.9% | 0/15 fn | 6.7 KB | next: `MC_PRINT__FUcPce` 5.3% (76 B) | blocked: multi-function-recovery
 - [ ] enemies_wallclimber_dialog_countdown | 0.8% | 0/42 fn | 18.7 KB | next: `fn_801E86C4` 50.0% (8 B) | PS2 name: `CCountdownDisplay::SetStartTime` (high)
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
