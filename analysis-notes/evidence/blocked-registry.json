@@ -1271,5 +1271,14 @@
     "total": 2948,
     "class": "register-matrix",
     "notes": "NonMatching. Same 737 instructions except one swapped pair; frame 8 bytes too large and three saved registers rotated. Exact only with fake code (unused vector, impossible flag test), so not promoted. See units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md."
+  },
+  {
+    "unit": "x_strings",
+    "matched": 643,
+    "total": 695,
+    "class": "multi-function-recovery",
+    "matched_functions": 21,
+    "total_functions": 22,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. fn_80016A8C 100/152, register numbers and stack slots only."
   }
 ]
