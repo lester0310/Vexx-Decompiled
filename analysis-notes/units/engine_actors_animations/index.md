@@ -27,8 +27,8 @@ The water file goes on in `water_mesh_simulation`, which owns the constants from
 
 ## Attempts
 
-- 2026-12-22: written from the disassembly, with class names from the PS2 list. 37/40 with `extern const` constants or close to it. `verify_unit.py` -> 40/40 after
-  the changes below; `.rodata` is identical, `main.dol` SHA-1 OK.
+- 2026-12-22: written from the disassembly, with class names from the PS2 list. `verify_unit.py` -> 40/40 with
+  the choices below; `.rodata` is identical, `main.dol` SHA-1 OK.
   - `fn_8020C3A4` (`f0`/`f13` swapped) and the `CSimpleAnimation` constructor (order of the constant loads) match only with literals, so the unit owns its `.rodata`.
   - `fn_8020D034` matches only as a real constructor with members that have constructors. The same stores in a free function move one `addi`.
   - `fn_8020D0B0`: an inline `IsEmpty(list)` on the member itself gives the second load of `last`. A local reference to the list removes it.
