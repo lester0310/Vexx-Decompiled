@@ -3582,12 +3582,20 @@ int fn_80129114(void* object, float dt) {
 
 extern "C" {
 extern void* fn_8003C3E8(void*, int, int, ...);
+}
+
+static inline void ClearProperty(void* entry, const int& size) { fn_8003C3E8(entry, 0, size); }
+
 struct PropInitEntry {
     int name;
     int type;
     int offset;
     int extra;
+    PropInitEntry() { ClearProperty(this, 16); }
 };
+inline void* operator new(unsigned int, PropInitEntry* at) { return at; }
+
+extern "C" {
 extern int lbl_8030AB48[];
 extern int lbl_802A64F4, lbl_802A64F8, lbl_802A64FC, lbl_802A6524;
 extern int lbl_802A6520, lbl_802A6500, lbl_802A6508, lbl_802A6514;
@@ -3595,25 +3603,114 @@ extern int lbl_802A650C, lbl_802A6518, lbl_802A6510, lbl_802A651C, lbl_802A6528;
 
 // 0x80129590 (1092 bytes): fn_80129590 — static init of 14-entry property table.
 void fn_80129590(int init, int prio) {
-    if ((unsigned int)prio != 0xFFFFu || init == 0) {
-        return;
+    if (prio == 0xFFFF && init != 0) {
+        PropInitEntry* p = (PropInitEntry*)lbl_8030AB48;
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A64F4;
+            entry.type = 13;
+            entry.offset = 0x08;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A64F8;
+            entry.type = 13;
+            entry.offset = 0x10;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A64FC;
+            entry.type = 13;
+            entry.offset = 0x38;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6524;
+            entry.type = 13;
+            entry.offset = 0x48;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6520;
+            entry.type = 13;
+            entry.offset = 0x44;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6500;
+            entry.type = 13;
+            entry.offset = 0x50;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6508;
+            entry.type = 14;
+            entry.offset = 0x74;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6514;
+            entry.type = 15;
+            entry.offset = 0x80;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A650C;
+            entry.type = 14;
+            entry.offset = 0x78;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6518;
+            entry.type = 15;
+            entry.offset = 0x84;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6510;
+            entry.type = 14;
+            entry.offset = 0x7C;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A651C;
+            entry.type = 15;
+            entry.offset = 0x88;
+            *p = entry;
+            p++;
+        }
+        {
+            PropInitEntry entry;
+            entry.name = lbl_802A6528;
+            entry.type = 13;
+            entry.offset = 0x40;
+            *p = entry;
+            p++;
+        }
+        new (p) PropInitEntry;
     }
-    PropInitEntry* p = (PropInitEntry*)lbl_8030AB48;
-    PropInitEntry tmp;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A64F4; tmp.type = 13; tmp.offset = 0x08; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A64F8; tmp.type = 13; tmp.offset = 0x10; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A64FC; tmp.type = 13; tmp.offset = 0x38; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6524; tmp.type = 13; tmp.offset = 0x48; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6520; tmp.type = 13; tmp.offset = 0x44; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6500; tmp.type = 13; tmp.offset = 0x50; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6508; tmp.type = 14; tmp.offset = 0x74; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6514; tmp.type = 15; tmp.offset = 0x80; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A650C; tmp.type = 14; tmp.offset = 0x78; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6518; tmp.type = 15; tmp.offset = 0x84; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6510; tmp.type = 14; tmp.offset = 0x7C; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A651C; tmp.type = 15; tmp.offset = 0x88; *p = tmp; p++;
-    fn_8003C3E8(&tmp, 0, 16); tmp.name = lbl_802A6528; tmp.type = 13; tmp.offset = 0x40; *p = tmp; p++;
-    fn_8003C3E8(p, 0, 16);
 }
 }
 

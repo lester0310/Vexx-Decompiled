@@ -99,6 +99,10 @@
   [
    "safe_cgame_screen_height",
    "CGame::ScreenHeight"
+  ],
+  [
+   "SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv",
+   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
   ]
  ],
  "platform_game_main_loop_suite.o": [

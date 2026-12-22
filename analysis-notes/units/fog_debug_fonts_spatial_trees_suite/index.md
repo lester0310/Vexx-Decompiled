@@ -543,6 +543,13 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   - `fn_801357B8` 31 -> 0 (literal-only): `t = x + C; t -= C;` and real literals instead of named externs.
   - `fn_801380B8` 25 -> 11: typed block pointer. Retail has 8 more bytes of stack and reloads the block after its null
     check. An `if (0)` block with two address-taken locals explains both, but that is a fakematch and was not used.
+- 2026-12-21: `fn_80129590` 237 -> 15 differences: an entry class whose constructor clears it, one entry object per row.
+  `fn_801288DC` had identical code and differed only in the call name; mapped `SpeedUsedToDetermineWalkingMode` in
+  `sym_fixups.json`. `fn_80133140` still names `lbl_80270420+8` where retail names `lbl_80270428` (same address).
+  Ruled out: `fn_801319D8` 60+ ways to combine alpha and colour (1 left, operand order of one `or`);
+  `fn_8013031C` 140+ forms of the random index (register names only); `fn_8012F884` view declared as struct, array or
+  wrapper (43 -> 40 at best, not installed). File boundaries:
+  [note](../../sessions/2026-12-21-fog-suite-file-boundaries.md).
 
 ## Blockers
 
