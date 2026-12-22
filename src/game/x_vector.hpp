@@ -23,6 +23,8 @@ inline void deallocate(void* block) {
         delete[] static_cast<char*>(block);
 }
 
+inline unsigned int larger(unsigned int a, unsigned int b) { return a < b ? b : a; }
+
 template <class T> struct vector {
     struct iterator {
         T* position;
@@ -121,9 +123,7 @@ template <class T> struct vector {
         T* oldLast = last;
         if (count < 128 / sizeof(T))
             count = 128 / sizeof(T);
-        unsigned int doubled = space + space;
-        if (count < doubled)
-            count = doubled;
+        count = larger(count, space + space);
         T* newFirst;
         if (!x_std_allocator_function)
             newFirst = static_cast<T*>(x_std_allocate(count * sizeof(T)));

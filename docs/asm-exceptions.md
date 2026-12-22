@@ -41,6 +41,8 @@ Game code still needs approval function by function.
 
 | File | Function | Asm instructions | Evidence in the retail code |
 |---|---|---:|---|
+| `fn_8021929C` | `fn_8021929C` | 21 of 21 | `psq_l`, `ps_madd`, `ps_sum0`, `psq_st` |
+| `fn_8021929C` | `fn_802192F0` | 21 of 21 | `psq_l`, `ps_mul`, `ps_sum0`, `ps_madd`, `psq_st` |
 | `sdk_ai` | `fn_8014EB0C` | 22 of 22 | saves `r1` and loads another stack pointer into it |
 | `sdk_axfx_reverb` | `fn_8015025C` | 237 of 237 | `stfiwx`; saves `f14`-`f20` upwards below the saved GPRs' normal place; one compare result kept in `cr7` across the loop |
 | `sdk_db` | `fn_8002099C` | 4 of 4 | `mfmsr`, `mtmsr` |

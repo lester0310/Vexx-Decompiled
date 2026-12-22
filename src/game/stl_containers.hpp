@@ -109,28 +109,6 @@ struct ActorRecord {
     int word16, word20;
 };
 struct Item16 { int words[4]; };
-// Item that hands its first word over when it is copied.
-struct Transfer {
-    mutable int owned;
-    int words[7];
-    Transfer(const Transfer& other) : owned(other.Take()) {
-        for_words(other);
-    }
-    int Take() const {
-        int value = owned;
-        owned = 0;
-        return value;
-    }
-    void for_words(const Transfer& other) {
-        words[0] = other.words[0];
-        words[1] = other.words[1];
-        words[2] = other.words[2];
-        words[3] = other.words[3];
-        words[4] = other.words[4];
-        words[5] = other.words[5];
-        words[6] = other.words[6];
-    }
-};
 struct Row { float x, y, z, w; };
 struct Vec3 { float x, y, z; };
 struct State {

@@ -56,6 +56,10 @@ ASM_EXCEPTIONS = {
         "fn_8002EFE4": 13,
         "fn_8002F018": 9,
     },
+    "src/game/fn_8021929C.cpp": {
+        "fn_8021929C": 21,
+        "fn_802192F0": 21,
+    },
     "src/game/sdk_mtx.cpp": {
         "fn_8002FE50": 8,
         "fn_8002FE7C": 13,
