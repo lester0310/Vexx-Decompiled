@@ -2349,5 +2349,11 @@
    "setAnimationMultiplier",
    "CActor::SetAnimationMultiplier"
   ]
+ ],
+ "collision_cylinder_damage_bridge.o": [
+  [
+   "COctreeCollisionPart_SetRadius",
+   "COctreeCollisionPart::SetRadius"
+  ]
  ]
 }

@@ -1,161 +1,345 @@
-// Vexx (GJXP51) - Span 5: collision_cylinder_damage_bridge
-// Address: 0x80122B8C - 0x80123678 (size 0xAEC, 2,796 bytes)
-// Functions: 22 functions
+// Vexx (GJXP51) - ground info, and the octree and sphere collision parts
+// Range: 0x80122B8C - 0x80123678 (2796 bytes, 22 functions)
 
-class COctreeCollisionPart {
-public:
-    void SetRadius();
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+    float SquaredLength() const { return x * x + y * y + z * z; }
+};
+inline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline float dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+struct Color { unsigned char r, g, b, a; };
+
+struct Actor {
+    char pad0[52];
+    int kinds;                      // 52
+    bool IsAny(int mask) const {
+        bool any = true;
+        if (!(kinds & mask))
+            any = false;
+        return any;
+    }
+};
+struct ActorPtr { void* links[3]; };
+
+struct Collision {
+    int material;                   // 0
+    char pad4[16];
+    int source[1];                  // 20
+    Vec3 point;                     // 24
+    Vec3 normal;                    // 36
+    int word48;
+    Actor* actor;                   // 52
+    char pad56[28];
+    int surface;                    // 84
+    char pad88[16];
 };
 
-extern "C" {
-// 0x80122B8C (316 bytes): Consider__11CGroundInfoFRC10CCollision
-void Consider__11CGroundInfoFRC10CCollision() {
-    // Collision detection, physics and spatial traversal routine
-}
+struct GroundInfo {
+    int word0;
+    int word4;
+    float lowestNormal;             // 8
+    int kinds;                      // 12
+    int ignoredKinds;               // 16
+    int valid;                      // 20
+    Vec3 normal;                    // 24
+    Vec3 point;                     // 36
+    int surface;                    // 48
+    ActorPtr actor;                 // 52
+    float height;                   // 64
+    int word68;
+};
+
+struct Octree {
+    char pad0[40];
+    Vec3 low, high;                 // 40, 52
+};
+
+struct CollisionPart {
+    char pad0[44];
+    float radius;                   // 44
+    int word48;
+    const void* table;              // 52
+};
+struct OctreePart : CollisionPart {
+    Octree* octree;                 // 56
+};
+struct SpherePart : CollisionPart {
+    int isSphere;                   // 56
+    Vec3 radii;                     // 60
+};
+// The same object seen with its virtual functions.
+struct VirtualPart {
+    char pad0[52];
+    virtual void V1();
+    virtual void V2();
+    virtual void SetRadius();
+};
+
+struct MovingSphere {
+    Vec3 center;
+    float radius;
+    Vec3 motion;
+    MovingSphere(const Vec3& center_, float radius_, const Vec3& motion_)
+        : center(center_), radius(radius_), motion(motion_) {}
+};
+struct SphereHit { int words[10]; };
+
+inline float maxFloat(float a, float b) { return a >= b ? a : b; }
+inline float absFloat(float value) { return value < 0.0f ? -value : value; }
+
+inline bool isBetween(float value, float low, float high) {
+    bool between = false;
+    if (value >= low && value <= high)
+        between = true;
+    return between;
 }
 
 extern "C" {
-// 0x80122CC8 (144 bytes): __ct__11CGroundInfoFv
-void __ct__11CGroundInfoFv() {
-    // Collision detection, physics and spatial traversal routine
-}
+extern const void* const lbl_802B10F0[];
+extern const void* const lbl_802B1148[];
+
+Vec3 SourcePosition__10CCollisionCFv(const Collision*);
+void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, Actor*);
+void __t8safe_ptr1Z6CActor(ActorPtr*);
+void destroyActorPtr(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
+void __dl__19CGameClassAllocatorPv(void*);
+void __ct__14CCollisionPartFQ214CCollisionPart8KindType(CollisionPart*, int kind);
+void fn_80122740(CollisionPart*, int flags);
+int FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(Octree*, Collision*, const Vec3*, const Vec3*);
+int fn_8011F39C(Octree*, Collision*, const MovingSphere&);
+void SetMaterial__C16CCollisionOctreeR10CCollision(Octree*, Collision*);
+float Radius__C16CCollisionOctree(Octree*);
+float SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(Octree*, const Vec3*);
+void Render__C16CCollisionOctreeG5color(Octree*, Color);
+int fn_800B5188(SphereHit*, const Vec3*, const Vec3*, const Vec3*, float);
+void fn_8011B008(Collision*, const void*, int);
+void fn_80124E74(const Vec3&, const Vec3&, Color, float);
+float x_sqrt__Ff(float);
+
+static inline float sourceHeight(const Collision* collision) { return SourcePosition__10CCollisionCFv(collision).y; }
+
+// 0x80122B8C: remember a collision if it is better ground than the last one
+void Consider__11CGroundInfoFRC10CCollision(GroundInfo* self, const Collision* collision) {
+    Actor* actor = collision->actor;
+    if (actor && actor->IsAny(self->kinds) && !actor->IsAny(self->ignoredKinds)) {
+        const Vec3& normal = collision->normal;
+        if (normal.y >= self->lowestNormal) {
+            bool better = false;
+            if (!self->valid) {
+                better = true;
+            } else {
+                Vec3 position = SourcePosition__10CCollisionCFv(collision);
+                if (position.y < self->height)
+                    better = true;
+            }
+            if (better) {
+                self->valid = 1;
+                self->normal = collision->normal;
+                self->point = collision->point;
+                self->surface = collision->surface;
+                link__t8safe_ptr1Z6CActorP6CActor(&self->actor, collision->actor);
+                self->height = sourceHeight(collision);
+                self->word68 = 0;
+            }
+        }
+    }
 }
 
-extern "C" {
-// 0x80122D58 (72 bytes): __dt__11CGroundInfoFv
-void __dt__11CGroundInfoFv() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80122DA0 (416 bytes): fn_80122DA0
-void fn_80122DA0() {
-    // Collision detection, physics and spatial traversal routine
-}
+static inline void reset(GroundInfo* self) {
+    self->lowestNormal = 0.0f;
+    self->kinds = 3;
+    self->ignoredKinds = 0;
+    self->valid = 0;
+    link__t8safe_ptr1Z6CActorP6CActor(&self->actor, 0);
 }
 
-extern "C" {
-// 0x80122F40 (72 bytes): __ct__20COctreeCollisionPartFPC16CCollisionOctree
-void __ct__20COctreeCollisionPartFPC16CCollisionOctree() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80122F88 (80 bytes): fn_80122F88
-void fn_80122F88() {
-    // Collision detection, physics and spatial traversal routine
-}
+GroundInfo* __ct__11CGroundInfoFv(GroundInfo* self) {
+    __t8safe_ptr1Z6CActor(&self->actor);
+    self->word4 = 1;
+    reset(self);
+    self->word68 = 0;
+    self->normal.Set(0.0f, 0.0f, 0.0f);
+    self->surface = 0;
+    self->height = 0.0f;
+    return self;
 }
 
-extern "C" {
-// 0x80122FD8 (188 bytes): fn_80122FD8
-void fn_80122FD8() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-// 0x80123094 (52 bytes): COctreeCollisionPart::SetRadius
-void COctreeCollisionPart::SetRadius() {
-    // Collision routine
+void __dt__11CGroundInfoFv(GroundInfo* self, int flags) {
+    destroyActorPtr(&self->actor, 2);
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
 
-extern "C" {
-// 0x801230C8 (36 bytes): fn_801230C8
-void fn_801230C8() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x801230EC (48 bytes): fn_801230EC
-void fn_801230EC() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x8012311C (60 bytes): fn_8012311C
-void fn_8012311C() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80123158 (160 bytes): fn_80123158
-void fn_80123158() {
-    // Collision detection, physics and spatial traversal routine
-}
+// 0x80122DA0: is the point between a floor and a ceiling of the octree?
+bool fn_80122DA0(OctreePart* self, const Vec3& point) {
+    Octree* octree = self->octree;
+    bool inside = false;
+    const Vec3& low = octree->low;
+    const Vec3& high = octree->high;
+    if (isBetween(point.x, low.x, high.x) && isBetween(point.y, low.y, high.y) && isBetween(point.z, low.z, high.z)) {
+        float top = high.y + 1.0f;
+        float drop = top - point.y;
+        Vec3 above(point.x, top, point.z);
+        Vec3 down(0.0f, -drop, 0.0f);
+        Collision collision;
+        if (FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(octree, &collision, &above, &down)) {
+            float bottom = low.y - 1.0f;
+            float rise = point.y - bottom;
+            Vec3 below(point.x, bottom, point.z);
+            Vec3 up(0.0f, rise, 0.0f);
+            if (FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(octree, &collision, &below, &up))
+                inside = true;
+        }
+    }
+    return inside;
 }
 
-extern "C" {
-// 0x801231F8 (284 bytes): fn_801231F8
-void fn_801231F8() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80123314 (96 bytes): __ct__20CSphereCollisionPartFv
-void __ct__20CSphereCollisionPartFv() {
-    // Collision detection, physics and spatial traversal routine
-}
+OctreePart* __ct__20COctreeCollisionPartFPC16CCollisionOctree(OctreePart* self, Octree* octree) {
+    __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 4);
+    self->octree = octree;
+    self->table = lbl_802B10F0;
+    return self;
 }
 
-extern "C" {
-// 0x80123374 (88 bytes): fn_80123374
-void fn_80123374() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x801233CC (24 bytes): fn_801233CC
-void fn_801233CC() {
-    // Collision detection, physics and spatial traversal routine
-}
+void fn_80122F88(OctreePart* self, int flags) {
+    self->table = lbl_802B10F0;
+    fn_80122740(self, 0);
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
 
-extern "C" {
-// 0x801233E4 (80 bytes): fn_801233E4
-void fn_801233E4() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80123434 (100 bytes): fn_80123434
-void fn_80123434() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80123498 (140 bytes): fn_80123498
-void fn_80123498() {
-    // Collision detection, physics and spatial traversal routine
-}
+// 0x80122FD8: collide a moving point or sphere with the octree
+int fn_80122FD8(OctreePart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
+    int hit;
+    if (radius == 0.0f) {
+        hit = FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(self->octree, collision, start, motion);
+    } else {
+        hit = fn_8011F39C(self->octree, collision, MovingSphere(*start, radius, *motion));
+    }
+    if (hit && collision->material)
+        SetMaterial__C16CCollisionOctreeR10CCollision(self->octree, collision);
+    return hit;
 }
 
-extern "C" {
-// 0x80123524 (84 bytes): fn_80123524
-void fn_80123524() {
-    // Collision detection, physics and spatial traversal routine
-}
+void COctreeCollisionPart_SetRadius(OctreePart* self) { self->radius = Radius__C16CCollisionOctree(self->octree); }
+
+float fn_801230C8(OctreePart* self, const Vec3* point) {
+    return SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point);
 }
 
-extern "C" {
-// 0x80123578 (56 bytes): fn_80123578
-void fn_80123578() {
-    // Collision detection, physics and spatial traversal routine
-}
+void fn_801230EC(OctreePart* self, Color color) { Render__C16CCollisionOctreeG5color(self->octree, color); }
+
+bool fn_8012311C(OctreePart* self, const Vec3* point, float distance) {
+    return SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point) < distance;
 }
 
-extern "C" {
-// 0x801235B0 (200 bytes): fn_801235B0
-void fn_801235B0() {
-    // Collision detection, physics and spatial traversal routine
-}
+// 0x80123158: nearest point of the octree within a distance
+bool fn_80123158(OctreePart* self, Vec3* nearest, const Vec3* point, float distance) {
+    bool found = false;
+    float boundary = SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point);
+    if (boundary < distance) {
+        if (distance > 1.0f || absFloat(boundary) <= 1.0f) {
+            *nearest = *point;
+            found = true;
+        }
+    }
+    return found;
 }
 
+// 0x801231F8: collide a moving sphere with this sphere
+int fn_801231F8(CollisionPart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
+    SphereHit hitStorage;
+    SphereHit& hit = hitStorage;
+    Vec3 center(0.0f, 0.0f, 0.0f);
+    int found = fn_800B5188(&hit, start, motion, &center, self->radius + radius);
+    if (found) {
+        fn_8011B008(collision, &hit, 0);
+        bool blocked = true;
+        if (motion->SquaredLength() > 0.0f) {
+            if (dot(*motion, *start - center) >= -0.0001f)
+                blocked = false;
+        }
+        if (blocked)
+            fn_8011B008(collision, collision->source, 0);
+        found = blocked;
+    }
+    return found;
+}
+
+SpherePart* __ct__20CSphereCollisionPartFv(SpherePart* self) {
+    __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 1);
+    self->table = lbl_802B1148;
+    self->isSphere = 1;
+    self->radii.Set(1.0f, 1.0f, 1.0f);
+    return self;
+}
+
+void fn_80123374(SpherePart* self) {
+    self->radius = maxFloat(self->radii.x, maxFloat(self->radii.y, self->radii.z));
+    self->isSphere = self->radii.x == self->radii.y && self->radii.x == self->radii.z;
+}
+
+void fn_801233CC(SpherePart* self, float radius) {
+    self->radii.Set(radius, radius, radius);
+    self->radius = radius;
+}
+
+void fn_801233E4(SpherePart* self, const Vec3* radii) {
+    self->radii = *radii;
+    reinterpret_cast<VirtualPart*>(self)->SetRadius();
+}
+
+float fn_80123434(SpherePart* self, const Vec3* point) {
+    float distance;
+    if (self->isSphere)
+        distance = x_sqrt__Ff(point->SquaredLength()) - self->radius;
+    else
+        distance = 0.0f;
+    return distance;
+}
+
+bool fn_80123498(SpherePart* self, const Vec3* point) {
+    bool inside;
+    if (self->isSphere) {
+        inside = point->SquaredLength() <= self->radius * self->radius;
+    } else {
+        float x = point->x / self->radii.x;
+        float y = point->y / self->radii.y;
+        float z = point->z / self->radii.z;
+        inside = x * x + y * y + z * z <= 1.0f;
+    }
+    return inside;
+}
+
+void fn_80123524(SpherePart* self, Color color) {
+    fn_80124E74(Vec3(0.0f, 0.0f, 0.0f), self->radii, color, 12.0f);
+}
+
+bool fn_80123578(SpherePart* self, const Vec3* point, float distance) {
+    float reach = distance + self->radius;
+    return point->SquaredLength() <= reach * reach;
+}
+
+// 0x801235B0: nearest point of the sphere within a distance
+bool fn_801235B0(SpherePart* self, Vec3* nearest, const Vec3* point, float distance) {
+    bool found = false;
+    float squared = point->SquaredLength();
+    float reach = distance + self->radius;
+    if (squared <= reach * reach) {
+        found = true;
+        if (squared <= self->radius * self->radius) {
+            nearest->Set(0.0f, 0.0f, 0.0f);
+        } else {
+            float scale = self->radius / x_sqrt__Ff(squared);
+            nearest->x = point->x * scale;
+            nearest->y = point->y * scale;
+            nearest->z = point->z * scale;
+        }
+    }
+    return found;
+}
+}
