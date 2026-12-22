@@ -13,9 +13,9 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Units](https://img.shields.io/badge/Units-1790%20%2F%202060%20(86.9%25)-2ea44f?style=flat-square)
-![Functions](https://img.shields.io/badge/Functions-3437%20%2F%2010715%20(32.1%25)-3fb950?style=flat-square)
-![Code](https://img.shields.io/badge/Matched%20code-19.4%25-d29922?style=flat-square)
+![Units](https://img.shields.io/badge/Units-1866%20%2F%202115%20(88.2%25)-2ea44f?style=flat-square)
+![Functions](https://img.shields.io/badge/Functions-3686%20%2F%2010715%20(34.4%25)-3fb950?style=flat-square)
+![Code](https://img.shields.io/badge/Matched%20code-19.6%25-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
 ![Host](https://img.shields.io/badge/Host-macOS%20(Apple%20Silicon)-000?style=flat-square&logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/License-CC0%201.0-lightgrey?style=flat-square)](LICENSE)
@@ -170,13 +170,13 @@ Stuck on a near-match? Start with the
 
 ## Progress
 
-Figures from `build/GJXP51/report.json` (2026-12-20):
+Figures from `build/GJXP51/report.json` (2026-12-21):
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units complete | 1,790 | 2,060 | 86.9% |
-| Functions | 3,437 | 10,715 | 32.1% |
-| Code bytes | 473,412 | 2,440,192 | 19.4% |
+| Units complete | 1,866 | 2,115 | 88.2% |
+| Functions | 3,686 | 10,715 | 34.4% |
+| Code bytes | 477,104 | 2,440,192 | 19.6% |
 | `main.dol` SHA-1 | — | — | OK |
 
 Many early units are small single-function splits, which is why units run well ahead of
