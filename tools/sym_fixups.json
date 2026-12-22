@@ -1,4 +1,26 @@
 {
+ "actor_geometry_resources.o": [
+  [
+   "setDefaultHistory",
+   "CActor::SetDefaultHistory"
+  ]
+ ],
+ "actor_children.o": [
+  [
+   "pushChild",
+   "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
+  ],
+  [
+   "eraseChild",
+   "erase__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActorb"
+  ]
+ ],
+ "morph_targets.o": [
+  [
+   "CPrecisePathFollower__IsEmpty",
+   "CPrecisePathFollower::IsEmpty"
+  ]
+ ],
  "mesh_resource_time_events.o": [
   [
    "__ct__13CMeshResource",

@@ -1,0 +1,152 @@
+// Actor creation and geometry resource lifecycle
+struct GeometryPart {
+    char state[32];
+    unsigned char type;
+};
+struct GeometryParts {
+    int allocator;
+    GeometryPart** begin;
+    GeometryPart** end;
+    GeometryPart* const& at(unsigned i) const { return begin[i]; }
+    int size() const { return end - begin; }
+};
+struct CollisionGeometry {
+    char state[8];
+    GeometryParts parts;
+};
+struct ActorGeometry {
+    char state[36];
+    int loaded;
+};
+struct GeometryActor {
+    char state[50];
+    unsigned char dirty;
+    char field33[17];
+    unsigned flags;
+    char field48[72];
+    ActorGeometry* geometry;
+    char field94[16];
+    CollisionGeometry* collision;
+    char fieldA8[340];
+    char* type;
+    char field200[8];
+    char* associates;
+    char* specialties;
+    int field210;
+    char* following;
+};
+
+extern "C" {
+void AddSpecialties__6CActor(GeometryActor*);
+void fn_8004699C(void*, void*);
+void* __nw__FUi(unsigned);
+void* __nw__19CGameClassAllocatorUi(unsigned);
+void* __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
+void clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*);
+void EndFollowingParticles__6CActorFv(GeometryActor*);
+void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
+extern void (*lbl_802A6758)();
+void fn_800D26A0(GeometryActor*);
+void fn_800D2724(GeometryActor*);
+ActorGeometry* fn_800FA6AC(void*, GeometryActor*, const char*, void*);
+void fn_800D18A0(GeometryActor*, ActorGeometry*);
+int ResourcesAreLoaded__6CActorCFv(GeometryActor*);
+const char* GeometryFileName__6CActorCFv(GeometryActor*);
+void fn_8011D194(CollisionGeometry*, int);
+void fn_800D11F8(GeometryActor*);
+void RefreshWorldSphere__6CActorFv(GeometryActor*);
+void* fn_800D2ACC(GeometryActor*);
+void* fn_800D680C(GeometryActor*);
+void fn_800FB380(void*, void*);
+void fn_800BAA78(GeometryActor*);
+int fn_800BA978(GeometryActor*);
+void fn_800D5340(GeometryActor*);
+void fn_800CF758(GeometryActor*);
+void fn_800CF90C(GeometryActor*);
+void fn_800D6524(GeometryActor*);
+void SetGridPlacements__6CActorFv(GeometryActor*);
+
+void setDefaultHistory(GeometryActor* self, void* history) {
+    if (!self->specialties) AddSpecialties__6CActor(self);
+    fn_8004699C(self->specialties + 24, history);
+}
+
+void* fn_800D2518(const char* a, const char* b, const char* c) {
+    return __ct__6CActorFPCcPCcPCc_800BA2D4(__nw__FUi(616), a, b, c);
+}
+
+void HandlePortalCrossed__6CActorFP7CPortalP6CActor(GeometryActor* self, void*, void*) {
+    int hasAssociates = self->associates ? 1 : 0;
+    if (hasAssociates)
+        clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(self->associates + 60);
+}
+
+void fn_800D25A0(GeometryActor* self) {
+    EndFollowingParticles__6CActorFv(self);
+}
+
+void* fn_800D25C0(GeometryActor* self) {
+    if (self->following) return __opP6CActor__Ct8safe_ptr1Z6CActor(self->following + 4);
+    return 0;
+}
+
+void fn_800D25F8(GeometryActor* self, const char* name, int wait) {
+    if (!name || !*name) return;
+    fn_800D26A0(self);
+    char* options = self->type ? self->type + 76 : 0;
+    fn_800D18A0(self, fn_800FA6AC(__nw__19CGameClassAllocatorUi(56), self, name, options));
+    if (wait)
+        while (!ResourcesAreLoaded__6CActorCFv(self)) lbl_802A6758();
+}
+
+void fn_800D26A0(GeometryActor* self) {
+    if (self->geometry) {
+        fn_800D2724(self);
+        fn_800D18A0(self, 0);
+    }
+}
+
+int ResourcesAreLoaded__6CActorCFv(GeometryActor* self) {
+    if (self->geometry) return self->geometry->loaded;
+    return !*GeometryFileName__6CActorCFv(self);
+}
+
+void fn_800D2724(GeometryActor* self) {
+    int hasCollision = self->collision ? 1 : 0;
+    if (hasCollision) {
+        for (int i = self->collision->parts.size() - 1; i >= 0; --i)
+            if (self->collision->parts.at(i)->type == 4) fn_8011D194(self->collision, i);
+        fn_800D11F8(self);
+        RefreshWorldSphere__6CActorFv(self);
+    }
+}
+
+void fn_800D27C4(GeometryActor* self, ActorGeometry* geometry) {
+    fn_800D18A0(self, geometry);
+    if (fn_800D2ACC(self)) {
+        void* resource = fn_800D680C(self);
+        if (resource) fn_800FB380(fn_800D2ACC(self), resource);
+    }
+    fn_800BAA78(self);
+    if (fn_800BA978(self)) self->flags |= 4;
+    fn_800D5340(self);
+}
+
+void fn_800D284C(GeometryActor* self, ActorGeometry* geometry) {
+    fn_800D18A0(self, geometry);
+    fn_800CF758(self);
+    fn_800CF90C(self);
+}
+
+void fn_800D2888(GeometryActor* self, ActorGeometry* geometry) {
+    fn_800D18A0(self, geometry);
+    fn_800D6524(self);
+    fn_800D11F8(self);
+    RefreshWorldSphere__6CActorFv(self);
+    SetGridPlacements__6CActorFv(self);
+}
+
+void ForceRefresh__6CActorFv(GeometryActor* self) {
+    self->dirty |= 15;
+}
+}

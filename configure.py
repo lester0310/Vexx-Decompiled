@@ -399,6 +399,8 @@ config.libs = [
             Object(Matching, "game/compiled_text_parser_position.cpp"),
             Object(NonMatching, "game/actor_hierarchy_behavior_suite.cpp"),
             Object(Matching, "game/actor_component_access.cpp"),
+            Object(Matching, "game/actor_geometry_resources.cpp"),
+            Object(Matching, "game/actor_children.cpp"),
             Object(NonMatching, "game/actor_history_orientation.cpp"),
             Object(Matching, "game/actor_world_motion.cpp"),
             Object(NonMatching, "game/actor_collision_placement.cpp"),
