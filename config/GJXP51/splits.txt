@@ -772,7 +772,15 @@ game/mesh_resource_time_events.cpp:
 	.text       start:0x800FBB90 end:0x800FBDA0
 
 game/morph_stream.cpp:
-	.text       start:0x800FBDA0 end:0x800FCBC4
+	.text       start:0x800FBDA0 end:0x800FC658
+
+game/morph_decode.cpp:
+	.text       start:0x800FC658 end:0x800FC780
+	.rodata     start:0x8026AFD8 end:0x8026AFE0
+
+game/morph_evaluate.cpp:
+	.text       start:0x800FC780 end:0x800FCBC4
+	.rodata     start:0x8026B010 end:0x8026B018
 
 game/animation_frame_blocks.cpp:
 	.text       start:0x800FCBC4 end:0x800FCD38

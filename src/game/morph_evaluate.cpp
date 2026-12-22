@@ -1,0 +1,100 @@
+#include "morph_stream.hpp"
+
+extern "C" {
+extern MorphSystem* lbl_802A6280;
+extern char lbl_802AF5D8[];
+extern const float lbl_8026B008, lbl_8026B00C, lbl_8026B018, lbl_8026B01C, lbl_8026B020;
+void __builtin_vec_delete(void*);
+void __builtin_delete(void*);
+
+void fn_800FC780(MorphLayer* layer, float delta) {
+    layer->time += delta;
+    if (layer->time <= lbl_8026B008 || layer->time > layer->fadeIn + layer->hold + layer->fadeOut) {
+        layer->weight = lbl_8026B008;
+        layer->active = 0;
+        return;
+    }
+    if (layer->time < layer->fadeIn)
+        layer->weight = layer->time / layer->fadeIn;
+    else if (layer->time > layer->fadeIn + layer->hold)
+        layer->weight = lbl_8026B00C - (layer->time - layer->fadeIn - layer->hold) / layer->fadeOut;
+    else
+        layer->weight = lbl_8026B00C;
+    layer->weight *= layer->scale;
+}
+
+void fn_800FC824(MorphTargets* self, int flags) {
+    self->table = lbl_802AF5D8;
+    if (self->first) __builtin_vec_delete(self->first);
+    self->first = 0;
+    if (self->second) __builtin_vec_delete(self->second);
+    self->second = 0;
+    CacheManager* manager = lbl_802A6280->manager;
+    void* handle = self->handle;
+    unsigned count = self->count;
+    if (handle) {
+        struct Target {};
+        Target* targets = reinterpret_cast<Target*>(manager->resolve(handle));
+        while (count) targets[--count].~Target();
+        manager->freeBlock(handle);
+    }
+    self->handle = 0;
+    if (flags & 1) __builtin_delete(self);
+}
+
+void fn_800FC904(MorphTable* table) {
+    for (int i = 0; i < table->count; ++i) {
+        table->entries[i].count = 0;
+        for (int j = 0; j < 4; ++j)
+            table->entries[i].ids[j] = -1;
+    }
+}
+
+void fn_800FC968(MorphStream* stream, StreamData* data, float time) {
+    data->time = time;
+    if (stream->frameCount > 1) {
+        float key = time * stream->rate;
+        int index = (int)key;
+        data->first = index;
+        data->second = index + 1;
+        data->fraction = key - index;
+    } else {
+        data->second = 0;
+        data->first = 0;
+        data->fraction = lbl_8026B018;
+    }
+}
+
+void fn_800FCA10(MorphStream* stream, MorphTable* table, MorphTargets* targets, StreamData* data, int layer) {
+    float* first = 0;
+    float* second = 0;
+    MorphSubstream* sub = stream->streams;
+    if (stream->compressed) {
+        first = fn_800FCC7C(stream, data->first);
+        second = fn_800FCC7C(stream, data->second);
+    }
+    for (int i = 0; i < stream->count; ++sub, ++i) {
+        float a, b;
+        if (stream->compressed) {
+            a = first[i];
+            b = second[i];
+        } else {
+            a = sub->keys[data->first];
+            b = sub->keys[data->second];
+        }
+        a += (b - a) * data->fraction;
+        a *= data->weight;
+        float weight = a;
+        if (weight >= lbl_8026B01C)
+            fn_800FBF80(table, sub, targets, weight, layer);
+    }
+}
+
+void fn_800FCB20(MorphStream* stream, MorphTable* table, MorphTargets* targets, float weight, int layer) {
+    MorphSubstream* sub = stream->streams;
+    for (int i = 0; i < stream->count; ++i, ++sub) {
+        if (weight >= lbl_8026B020)
+            fn_800FBF80(table, sub, targets, weight, layer);
+    }
+}
+}

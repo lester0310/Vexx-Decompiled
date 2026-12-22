@@ -1,0 +1,30 @@
+#include "morph_stream.hpp"
+
+extern "C" {
+struct BitReader { char state[24]; };
+void fn_8012D97C(BitReader*, char*, int);
+void fn_800F94A4(BitReader*, int, short*);
+
+void fn_800FC658(MorphStream* stream, int block, float* out) {
+    BitReader reader;
+    short values[64];
+    int* offsets = stream->offsets;
+    int start = offsets[block];
+    int frames;
+    if ((block + 1) * stream->blockFrames - 1 < stream->frameCount)
+        frames = stream->blockFrames;
+    else
+        frames = stream->frameCount - block * stream->blockFrames;
+    int bits = (offsets[block + 1] - offsets[block]) << 3;
+    fn_8012D97C(&reader, stream->bytes + start, bits);
+    for (int i = 0; i < stream->count; ++i) {
+        fn_800F94A4(&reader, frames, values);
+        float* dst = out + i;
+        short* src = values;
+        for (int j = 0; j < frames; ++j) {
+            *dst = *src++ * stream->scale;
+            dst += stream->count;
+        }
+    }
+}
+}

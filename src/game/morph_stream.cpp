@@ -1,4 +1,4 @@
-// Morph targets, layer updates and stream decoding (0x800FBDA0–0x800FCBC4).
+// Morph targets, layer updates and stream decoding (0x800FBDA0–0x800FC658).
 
 extern "C" {
 // 0x800FBDA0 (480 bytes): fn_800FBDA0
@@ -15,47 +15,5 @@ void fn_800FBF80() {
 extern "C" {
 // 0x800FC198 (1216 bytes): fn_800FC198
 void fn_800FC198() {
-}
-}
-
-extern "C" {
-// 0x800FC658 (296 bytes): fn_800FC658
-void fn_800FC658() {
-}
-}
-
-extern "C" {
-// 0x800FC780 (164 bytes): fn_800FC780
-void fn_800FC780() {
-}
-}
-
-extern "C" {
-// 0x800FC824 (224 bytes): fn_800FC824
-void fn_800FC824() {
-}
-}
-
-extern "C" {
-// 0x800FC904 (100 bytes): fn_800FC904
-void fn_800FC904() {
-}
-}
-
-extern "C" {
-// 0x800FC968 (168 bytes): fn_800FC968
-void fn_800FC968() {
-}
-}
-
-extern "C" {
-// 0x800FCA10 (272 bytes): fn_800FCA10
-void fn_800FCA10() {
-}
-}
-
-extern "C" {
-// 0x800FCB20 (164 bytes): fn_800FCB20
-void fn_800FCB20() {
 }
 }
