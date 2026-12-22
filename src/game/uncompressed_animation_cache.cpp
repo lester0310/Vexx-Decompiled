@@ -1,49 +1,6 @@
-// Uncompressed animation cache
-struct CacheEntry {
-    void* key;
-    unsigned index, stamp;
-    void* first;
-    unsigned firstSize;
-    void* second;
-    unsigned secondSize;
-
-    CacheEntry() : key(0), index(0), stamp(0), first(0), firstSize(0), second(0), secondSize(0) {}
-};
-
-struct CacheManagerTable {
-    char pad[8];
-    short destroyOffset, reserved;
-    void (*destroy)(void*, int);
-    char unused[8];
-    short releaseOffset, reserved2;
-    void (*release)(void*, void*);
-};
-
-struct CacheManager {
-    char pad[20];
-    CacheManagerTable* table;
-    void freeBlock(void* block) {
-        table->release(reinterpret_cast<char*>(this) + table->releaseOffset, block);
-    }
-};
-
-struct AnimationCache {
-    unsigned hits, misses, capacity, count;
-    CacheEntry* entries;
-    CacheEntry* next;
-    CacheManager* manager;
-    unsigned stamp;
-
-    void releaseBlocks() {
-        for (unsigned i = 0; i < count; ++i) {
-            if (entries[i].first) manager->freeBlock(entries[i].first);
-            if (entries[i].second) manager->freeBlock(entries[i].second);
-        }
-    }
-};
+#include "uncompressed_animation_cache.hpp"
 
 extern "C" {
-extern AnimationCache* lbl_802A6348;
 void* __nw__FUi(unsigned);
 void* __nwa__FUiPCci(unsigned);
 void __builtin_delete(void*);
@@ -76,8 +33,8 @@ void fn_800FDB70(AnimationCache* cache) {
     cache->releaseBlocks();
     for (unsigned i = 0; i < cache->capacity; ++i)
         cache->entries[i] = CacheEntry();
-    cache->misses = cache->hits = 0;
-    cache->next = cache->entries;
+    cache->misses = cache->requests = 0;
+    cache->recent = cache->entries;
     cache->count = 0;
 }
 
@@ -103,11 +60,11 @@ void fn_800FDD6C(void*, AnimationCache* cache, unsigned) {
 AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(
     AnimationCache* cache, unsigned capacity, unsigned bytes) {
     cache->capacity = capacity;
-    cache->hits = 0;
+    cache->requests = 0;
     cache->misses = 0;
     cache->count = 0;
     cache->entries = 0;
-    cache->next = 0;
+    cache->recent = 0;
     cache->manager = 0;
     cache->stamp = 0;
     CacheEntry* entries = static_cast<CacheEntry*>(__nwa__FUiPCci(capacity * sizeof(CacheEntry)));
@@ -122,7 +79,7 @@ AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(
         cursor->secondSize = 0;
     }
     cache->entries = entries;
-    cache->next = entries;
+    cache->recent = entries;
     cache->manager = __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
         __nw__FUi(68), bytes, fn_800FDD6C, cache, false);
     return cache;
