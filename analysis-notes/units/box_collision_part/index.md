@@ -1,10 +1,10 @@
 ---
 unit: game/box_collision_part
 symbol: box_collision_part
-status: in-progress
-score: 5/9
+status: matched
+score: 9/9
 updated: 2026-12-21
-levers: []
+levers: [rodata-ownership]
 ---
 
 # box_collision_part
@@ -17,10 +17,11 @@ levers: []
 
 - 2026-12-21: split into its own unit. `verify_unit.py` -> `5/9`. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
+- 2026-12-21: **matched**, `9/9`. The constructor clears its half size through an inline `Zero()` member (`x = y = z = 0.0f`). The three named zeros are plain literals; the earlier claim that literals break `fn_801310D0`, `fn_801314F4` and the constructor was wrong (they only failed because `.rodata` was not owned yet). `extern const float lbl_802703C8 = 0.5f;`, placed before the constructor, supplies the constant that no code uses. What the original source did with it is unknown. Owns `.rodata` 0x802703A0-0x802703D8; `lbl_802703D4` was cut to 4 bytes.
 
 ## Blockers
 
-- Code of the four failures is identical; needs `.rodata` 0x802703A0-0x802703D8. Retail has an unused 0.5 at 0x802703C8, just before the constructor's 0.0. A half-size helper creates the 0.5 but one slot late, and changing the named zeros in `fn_801310D0`, `fn_801314F4` and the constructor to literals breaks their code.
+None.
 
 ## Sources
 

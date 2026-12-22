@@ -521,9 +521,11 @@ game/random_pick_anim_link.cpp:
 
 game/box_collision_part.cpp:
 	.text       start:0x80130958 end:0x80131610
+	.rodata     start:0x802703A0 end:0x802703D8
 
 game/x_bitmap.cpp:
 	.text       start:0x80131610 end:0x801347B0
+	.rodata     start:0x80270420 end:0x80270FD8
 
 game/x_init.cpp:
 	.text       start:0x801347B0 end:0x80134800

@@ -1,6 +1,75 @@
 // Vexx (GJXP51) - x_bitmap
 // Address: 0x80131610 - 0x801347B0, 34 functions.
 
+struct PixelFormatInfo {
+    int id;
+    int hasClut;
+    int indexBits;
+    int entryBits;
+    int colorBits;
+    unsigned int mask[4];
+    int shift[4];
+};
+
+// Indexed by x_bitmap::format.
+extern const PixelFormatInfo lbl_80270420[] = {
+    {0, 0, 0, 0, 0, {0x00000000, 0x00000000, 0x00000000, 0x00000000}, {-8, -8, -8, -8}},
+    {1, 1, 4, 16, 16, {0x0000F800, 0x000007E0, 0x0000001F, 0x00000000}, {8, 3, -3, -8}},
+    {2, 1, 4, 24, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, -8}},
+    {3, 1, 4, 32, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, 16}},
+    {4, 1, 4, 32, 24, {0xFF000000, 0x00FF0000, 0x0000FF00, 0x00000000}, {24, 16, 8, -8}},
+    {5, 1, 4, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {6, 1, 4, 32, 32, {0xFF000000, 0x00FF0000, 0x0000FF00, 0x000000FF}, {24, 16, 8, 0}},
+    {7, 1, 4, 32, 32, {0x000000FF, 0x0000FF00, 0x00FF0000, 0xFF000000}, {0, 8, 16, 24}},
+    {8, 1, 4, 32, 24, {0x000000FF, 0x0000FF00, 0x00FF0000, 0x00000000}, {0, 8, 16, 16}},
+    {9, 1, 4, 16, 16, {0x0000F800, 0x000007C0, 0x0000003E, 0x00000001}, {8, 3, -2, -7}},
+    {10, 1, 4, 16, 16, {0x00007C00, 0x000003E0, 0x0000001F, 0x00008000}, {7, 2, -3, 8}},
+    {11, 1, 4, 16, 15, {0x0000F800, 0x000007C0, 0x0000003E, 0x00000000}, {8, 3, -2, -8}},
+    {12, 1, 4, 16, 15, {0x00007C00, 0x000003E0, 0x0000001F, 0x00000000}, {7, 2, -3, 7}},
+    {13, 1, 4, 16, 16, {0x0000001F, 0x000003E0, 0x00007C00, 0x00008000}, {-3, 2, 7, 8}},
+    {14, 1, 4, 16, 15, {0x0000001F, 0x000003E0, 0x00007C00, 0x00000000}, {-3, 2, 7, 7}},
+    {15, 1, 8, 16, 16, {0x0000F800, 0x000007E0, 0x0000001F, 0x00000000}, {8, 3, -3, -8}},
+    {16, 1, 8, 24, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, -8}},
+    {17, 1, 8, 32, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, 16}},
+    {18, 1, 8, 32, 24, {0xFF000000, 0x00FF0000, 0x0000FF00, 0x00000000}, {24, 16, 8, -8}},
+    {19, 1, 8, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {20, 1, 8, 32, 32, {0xFF000000, 0x00FF0000, 0x0000FF00, 0x000000FF}, {24, 16, 8, 0}},
+    {21, 1, 8, 32, 32, {0x000000FF, 0x0000FF00, 0x00FF0000, 0xFF000000}, {0, 8, 16, 24}},
+    {22, 1, 8, 32, 24, {0x000000FF, 0x0000FF00, 0x00FF0000, 0x00000000}, {0, 8, 16, 16}},
+    {23, 1, 8, 16, 16, {0x0000F800, 0x000007C0, 0x0000003E, 0x00000001}, {8, 3, -2, -7}},
+    {24, 1, 8, 16, 16, {0x00007C00, 0x000003E0, 0x0000001F, 0x00008000}, {7, 2, -3, 8}},
+    {25, 1, 8, 16, 15, {0x0000F800, 0x000007C0, 0x0000003E, 0x00000000}, {8, 3, -2, -8}},
+    {26, 1, 8, 16, 15, {0x00007C00, 0x000003E0, 0x0000001F, 0x00000000}, {7, 2, -3, 7}},
+    {27, 1, 8, 16, 16, {0x0000001F, 0x000003E0, 0x00007C00, 0x00008000}, {-3, 2, 7, 8}},
+    {28, 1, 8, 16, 15, {0x0000001F, 0x000003E0, 0x00007C00, 0x00000000}, {-3, 2, 7, 7}},
+    {29, 0, 16, 16, 16, {0x0000F800, 0x000007E0, 0x0000001F, 0x00000000}, {8, 3, -3, -8}},
+    {30, 0, 16, 16, 16, {0x00000F00, 0x000000F0, 0x0000000F, 0x0000F000}, {4, 0, -4, 8}},
+    {31, 0, 16, 16, 16, {0x0000F000, 0x00000F00, 0x000000F0, 0x0000000F}, {8, 4, 0, -4}},
+    {32, 0, 16, 16, 16, {0x00007C00, 0x000003E0, 0x0000001F, 0x00008000}, {7, 2, -3, 8}},
+    {33, 0, 16, 16, 16, {0x0000F800, 0x000007C0, 0x0000003E, 0x00000001}, {8, 3, -2, -7}},
+    {34, 0, 16, 16, 15, {0x00007C00, 0x000003E0, 0x0000001F, 0x00000000}, {7, 2, -3, 7}},
+    {35, 0, 16, 16, 15, {0x0000F800, 0x000007C0, 0x0000003E, 0x00000000}, {8, 3, -2, -8}},
+    {36, 0, 16, 16, 16, {0x0000001F, 0x000003E0, 0x00007C00, 0x00008000}, {-3, 2, 7, 8}},
+    {37, 0, 16, 16, 15, {0x0000001F, 0x000003E0, 0x00007C00, 0x00000000}, {-3, 2, 7, 7}},
+    {38, 0, 24, 24, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, -8}},
+    {39, 0, 24, 24, 24, {0x0000F800, 0x000007E0, 0x0000001F, 0x00FF0000}, {8, 3, -3, 16}},
+    {40, 0, 32, 32, 24, {0xFF000000, 0x00FF0000, 0x0000FF00, 0x00000000}, {24, 16, 8, -8}},
+    {41, 0, 32, 32, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, 16}},
+    {42, 0, 32, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {43, 0, 32, 32, 32, {0xFF000000, 0x00FF0000, 0x0000FF00, 0x000000FF}, {24, 16, 8, 0}},
+    {44, 0, 32, 32, 32, {0x000000FF, 0x0000FF00, 0x00FF0000, 0xFF000000}, {0, 8, 16, 24}},
+    {45, 0, 32, 32, 32, {0x0000FF00, 0x00FF0000, 0xFF000000, 0x000000FF}, {8, 16, 24, 0}},
+    {46, 0, 4, 4, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, -8}},
+    {47, 0, 8, 8, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, -8}},
+    {48, 0, 8, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {49, 0, 8, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {50, 0, 8, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {51, 0, 8, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {52, 0, 8, 32, 32, {0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000}, {16, 8, 0, 24}},
+    {53, 0, 16, 16, 16, {0x0000FF00, 0x000000FF, 0x00000000, 0x00000000}, {8, 0, 0, 0}},
+    {54, 0, 32, 32, 16, {0x0000FF00, 0x000000FF, 0x00000000, 0x00000000}, {8, 0, -8, 8}},
+};
+
 extern "C" {
 extern void __builtin_delete(void*);
 extern int (*lbl_802A6738)(void*, void*, int);
@@ -92,12 +161,11 @@ void fn_801319D8() {
     q[3] = (q[0] + q[1] * 2.0f) / 3.0f;
     block += 2;
     const unsigned char* rows = (const unsigned char*)block;
-    int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
-    int alpha = alphaRows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 4);
-    alpha <<= 28;
-    alpha |= ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
-             (unsigned short)(int)q[k].z;
-    lbl_8030AC3C = alpha;
+    unsigned int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
+    lbl_8030AC3C = ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+                   (unsigned short)(int)q[k].z;
+    unsigned int alpha = alphaRows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 4);
+    lbl_8030AC3C |= alpha << 28;
 }
 
 // 0x80131D00 (1412 bytes): fn_80131D00
@@ -161,16 +229,6 @@ void fn_80131D00() {
 }
 }
 
-struct PixelFormatInfo {
-    int id;
-    int hasClut;
-    int indexBits;
-    int entryBits;
-    int colorBits;
-    unsigned int mask[4];
-    int shift[4];
-};
-
 struct MipEntry {
     int offset;
     int field4;
@@ -201,8 +259,10 @@ static inline char* GetMipPixels(const PixelBitmap* bitmap, int mip) {
     return bitmap->pixels;
 }
 
+// Empty allocation tag. Retail emits it ahead of the later constants.
+extern const char lbl_80270F88[] = "";
+
 extern "C" {
-extern const PixelFormatInfo lbl_80270420[];
 extern PixelFormatInfo lbl_8030ACB4;
 extern PixelFormatInfo lbl_8030ACE8;
 extern char* lbl_8030AD1C;
@@ -547,7 +607,6 @@ struct MipLevel {
 };
 
 extern "C" {
-extern char mip_source_name[] __asm__("lbl_80270F88");
 extern void* mip_alloc(int, const char*, int) __asm__("fn_801386E4");
 extern void mip_free(void*) __asm__("__dt__8CPosTypeFv");
 extern void fn_8024B818(void*, int, int, int, int, void*, int, int, int);
@@ -586,7 +645,7 @@ static inline void KillBitmap(PixelBitmap* bitmap) {
 }
 
 static inline PixelBitmap* NewBitmap() {
-    PixelBitmap* bitmap = (PixelBitmap*)mip_alloc(32, mip_source_name, 0);
+    PixelBitmap* bitmap = (PixelBitmap*)mip_alloc(32, lbl_80270F88, 0);
     x_memset__FPvii(bitmap, 0, 32);
     return bitmap;
 }
@@ -706,7 +765,7 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
     int tableSize = (last + 1) * sizeof(MipLevel);
     tableSize = (tableSize + 31) & ~31;
     total += tableSize;
-    data = (char*)mip_alloc(total, mip_source_name, 0);
+    data = (char*)mip_alloc(total, lbl_80270F88, 0);
     if (hasClut) {
         fn_80132284(self, self, 0, 0, 0);
         for (i = 0; i <= (unsigned char)self->mipCount; i++) {
@@ -715,7 +774,7 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
         }
     }
     int offset = tableSize;
-    char* full = (char*)mip_alloc(w0 * 4 * h0, mip_source_name, 0);
+    char* full = (char*)mip_alloc(w0 * 4 * h0, lbl_80270F88, 0);
     PixelBitmap* rgba = NewBitmap();
     fn_8024B818(rgba, 42, w0, h0, 0, full, 0, 0, 0);
     fn_80132284(rgba, self, 0, 0, 0);
@@ -734,7 +793,7 @@ void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* t
             offset += size[i];
             continue;
         }
-        unsigned int* buf = (unsigned int*)mip_alloc(w[i] * 4 * h[i], mip_source_name, 0);
+        unsigned int* buf = (unsigned int*)mip_alloc(w[i] * 4 * h[i], lbl_80270F88, 0);
         mip_resample(self, full, w[0], h[0], buf, w[i], h[i]);
         if (tint) {
             if (tints != 0) x_memcpy_pointer(lbl_802A6610, tints, 32);
@@ -1156,7 +1215,6 @@ int fn_8013468C(void* self, char* arg) {
     *(unsigned short*)((char*)self + 26) &= 0x1FC;
     return 1;
 }
-extern char lbl_80270F88[];
 extern void* fn_801386E4(void*, void*, void*);
 
 struct BitmapFile {

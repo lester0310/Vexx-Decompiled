@@ -185,36 +185,35 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
     }
     return found;
 }
-extern const float lbl_802703C0;
 
 // 0x801310D0 (468 bytes): fn_801310D0 — signed distance from point to box.
 float fn_801310D0(const void* box, const float* pt) {
-    float dx = (pt[0] <= lbl_802703C0) ? (-pt[0] - *(const float*)((const char*)box + 0x38)) : (pt[0] - *(const float*)((const char*)box + 0x38));
-    float dy = (pt[1] <= lbl_802703C0) ? (-pt[1] - *(const float*)((const char*)box + 0x3C)) : (pt[1] - *(const float*)((const char*)box + 0x3C));
-    float dz = (pt[2] <= lbl_802703C0) ? (-pt[2] - *(const float*)((const char*)box + 0x40)) : (pt[2] - *(const float*)((const char*)box + 0x40));
+    float dx = (pt[0] <= 0.0f) ? (-pt[0] - *(const float*)((const char*)box + 0x38)) : (pt[0] - *(const float*)((const char*)box + 0x38));
+    float dy = (pt[1] <= 0.0f) ? (-pt[1] - *(const float*)((const char*)box + 0x3C)) : (pt[1] - *(const float*)((const char*)box + 0x3C));
+    float dz = (pt[2] <= 0.0f) ? (-pt[2] - *(const float*)((const char*)box + 0x40)) : (pt[2] - *(const float*)((const char*)box + 0x40));
     float res;
-    if (dx <= lbl_802703C0 && dy <= lbl_802703C0 && dz <= lbl_802703C0) {
+    if (dx <= 0.0f && dy <= 0.0f && dz <= 0.0f) {
         res = *max__H1Zf_5x_stdRCX01T1_RCX01(&dx, fn_0x8022DBB4(&dy, &dz));
-    } else if (dx <= lbl_802703C0) {
-        if (dy <= lbl_802703C0) {
+    } else if (dx <= 0.0f) {
+        if (dy <= 0.0f) {
             res = dz;
-        } else if (dz <= lbl_802703C0) {
+        } else if (dz <= 0.0f) {
             res = dy;
         } else {
             res = x_sqrt__Ff(dy * dy + dz * dz);
         }
-    } else if (dy <= lbl_802703C0) {
-        if (dx <= lbl_802703C0) {
+    } else if (dy <= 0.0f) {
+        if (dx <= 0.0f) {
             res = dz;
-        } else if (dz <= lbl_802703C0) {
+        } else if (dz <= 0.0f) {
             res = dx;
         } else {
             res = x_sqrt__Ff(dx * dx + dz * dz);
         }
-    } else if (dz <= lbl_802703C0) {
-        if (dx <= lbl_802703C0) {
+    } else if (dz <= 0.0f) {
+        if (dx <= 0.0f) {
             res = dy;
-        } else if (dy <= lbl_802703C0) {
+        } else if (dy <= 0.0f) {
             res = dx;
         } else {
             res = x_sqrt__Ff(dx * dx + dy * dy);
@@ -274,19 +273,31 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
 }
 extern void* __ct__14CCollisionPartFQ214CCollisionPart8KindType(void*, int);
 extern char lbl_802B1758[];
-extern float lbl_802703CC;
 
-// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv — base ctor with
-// kind 2, install lbl_802B1758 at +52, set the three floats at +56..64
-// from lbl_802703CC; return self.
-void* __ct__17CBoxCollisionPartFv(void* self) {
+}
+
+// Unused in this file, but retail emits it between the constants of
+// fn_801312A4 and the constructor.
+extern const float lbl_802703C8 = 0.5f;
+
+struct BoxVector {
+    float x, y, z;
+    void Zero() { x = y = z = 0.0f; }
+};
+
+struct BoxCollisionPart {
+    char base[52];
+    void* vtable;
+    BoxVector halfSize;
+};
+
+extern "C" {
+// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv - base ctor with kind 2,
+// install the vtable and clear the half size.
+void* __ct__17CBoxCollisionPartFv(BoxCollisionPart* self) {
     __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 2);
-    *(void**)((char*)self + 52) = lbl_802B1758;
-    float v = lbl_802703CC;
-    volatile float* p = (volatile float*)((char*)self + 56);
-    p[1] = v;
-    p[2] = v;
-    *(volatile float*)((char*)self + 56) = v;
+    self->vtable = lbl_802B1758;
+    self->halfSize.Zero();
     return self;
 }
 
@@ -315,7 +326,6 @@ int fn_80131448(void* self, const float* pt) {
     }
     return res;
 }
-extern float lbl_802703D0;
 
 // 0x801314F4 (120 bytes): fn_801314F4 — build three stack buffers
 // (global-filled, doubled vector, arg field) and call fn_80130958.
@@ -332,9 +342,9 @@ void fn_801314F4(void* self, void* arg) {
     } box;
     box.color = *(int*)arg;
     Vec* origin = &box.origin;
-    origin->x = lbl_802703D0;
-    origin->z = lbl_802703D0;
-    origin->y = lbl_802703D0;
+    origin->x = 0.0f;
+    origin->z = 0.0f;
+    origin->y = 0.0f;
     struct Extents {
         float x;
         volatile float y;
