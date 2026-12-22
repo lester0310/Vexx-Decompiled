@@ -1326,6 +1326,7 @@ Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions)
 | Code equal, stack buffer offset and saved registers differ | Declaration order sets both | Shuffle the declarations in a grid first, then name missing values above the buffer (`fn_8001F7C0`) |
 | 64-bit reads through `addi rN,base,8` + `lwz 4(rN)` | Loop counts bytes | `for (i = 0; i < 32; i += 8) *(unsigned long long*)&bytes[i]` (`fn_8001F388`) |
 | Retail merges `x == 4 \|\| x == 5` into `addi`/`cmplwi`/`ble` after a load in `r3`; ours compares one by one from `r0` | The field is read through a volatile pointer, so the load is not folded into the first compare | Only where an interrupt really changes the field: read it through a `volatile` view (`fn_80023E54`) |
+| Frame of a caller 8 to 16 bytes too small, the inlined callee itself already exact | Parameters and named locals of an inlined function count in the caller's frame; the callee's own frame can hide a missing one through rounding | Name the value the callee computes (`count`), or read a member through a small getter (`fn_800288CC`) |
 
 `tools/verify_unit.py` compares pooled references (`...bss.0`, `@12`, `name$34`) by section offset, only when the whole section matches.
 

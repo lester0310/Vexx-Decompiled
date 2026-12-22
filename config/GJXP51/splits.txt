@@ -267,8 +267,26 @@ game/sdk_exi.cpp:
 	.text       start:0x80025550 end:0x80026E1C
 	.bss        start:0x80302378 end:0x80302438
 
+game/sdk_uart.cpp:
+	.text       start:0x80026E1C end:0x8002708C
+
+game/sdk_gx_init.cpp:
+	.text       start:0x8002708C end:0x8002817C
+
+game/sdk_gx_fifo.cpp:
+	.text       start:0x8002817C end:0x80028C90
+
+game/sdk_gx_attr.cpp:
+	.text       start:0x80028C90 end:0x8002A5B4
+
+game/sdk_gx_misc.cpp:
+	.text       start:0x8002A5B4 end:0x8002ABAC
+
+game/sdk_gx_geometry.cpp:
+	.text       start:0x8002ABAC end:0x8002AF8C
+
 game/platform_gx_pipeline_hal_suite.cpp:
-	.text       start:0x80026E1C end:0x80030B14
+	.text       start:0x8002AF8C end:0x80030B14
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C
