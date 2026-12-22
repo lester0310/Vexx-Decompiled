@@ -47,8 +47,9 @@ RULES = [
     ("empty-asm-constraint", True,
      re.compile(r"asm\s*\(\s*\"\"\s*:"),
      "empty asm constraint: forbidden by AGENTS.md"),
+    # Indented only: a file-scope variable shared with an interrupt handler really is volatile.
     ("volatile-local", True,
-     re.compile(r"^\s*(register\s+)?volatile\b[^;(]*\b[A-Za-z_]\w*\s*(=[^;]*)?;", re.M),
+     re.compile(r"^[ \t]+(register\s+)?volatile\b[^;(]*\b[A-Za-z_]\w*\s*(=[^;]*)?;", re.M),
      "volatile local: a carrier to force a copy, not the original's type or call"),
     ("self-assign", True,
      re.compile(r"(?<![\w.>])([A-Za-z_][\w.\->\[\]]*)\s*=\s*\1\s*;"),

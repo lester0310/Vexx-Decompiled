@@ -186,8 +186,79 @@ game/sdk_os_arena.cpp:
 game/sdk_os_audio.cpp:
 	.text       start:0x8003153C end:0x800317D0
 
-game/platform_dolphin_sdk_suite.cpp:
-	.text       start:0x800317D0 end:0x8003A638
+game/sdk_os_cache.cpp:
+	.text       start:0x800317D0 end:0x80031E38
+
+game/sdk_os_context.cpp:
+	.text       start:0x80031E38 end:0x800325F4
+
+game/sdk_os_error.cpp:
+	.text       start:0x800325F4 end:0x800329BC
+	.data       start:0x802A2B78 end:0x802A2E94
+	.bss        start:0x80302A10 end:0x80302A60
+	.sdata      start:0x8031FF90 end:0x8031FF98
+
+game/sdk_os_font.cpp:
+	.text       start:0x800329BC end:0x80032A14
+	.sdata      start:0x8031FF98 end:0x8031FFA0
+
+game/sdk_os_interrupt.cpp:
+	.text       start:0x80032A14 end:0x80033280
+
+game/sdk_os_link.cpp:
+	.text       start:0x80033280 end:0x80033298
+
+game/sdk_os_memory.cpp:
+	.text       start:0x80033298 end:0x80033578
+
+game/sdk_os_reset.cpp:
+	.text       start:0x80033578 end:0x8003395C
+
+game/sdk_os_reset_switch.cpp:
+	.text       start:0x8003395C end:0x80033D08
+	.sbss       start:0x80320540 end:0x80320560
+
+game/sdk_os_rtc.cpp:
+	.text       start:0x80033D08 end:0x8003468C
+	.bss        start:0x80302A60 end:0x80302AB8
+
+game/sdk_os_sync.cpp:
+	.text       start:0x8003468C end:0x80034710
+
+game/sdk_os_thread.cpp:
+	.text       start:0x80034710 end:0x8003550C
+	.bss        start:0x80302AB8 end:0x803034A0
+	.sbss       start:0x80320560 end:0x80320570
+
+game/sdk_os_time.cpp:
+	.text       start:0x8003550C end:0x80035590
+
+game/sdk_os_reboot.cpp:
+	.text       start:0x80035590 end:0x800358A0
+
+game/sdk_pad.cpp:
+	.text       start:0x800358A0 end:0x80037494
+	.data       start:0x802A42A8 end:0x802A42B8
+	.bss        start:0x803034C0 end:0x80303510
+	.sdata      start:0x8031FFA8 end:0x8031FFC8
+	.sbss       start:0x80320580 end:0x803205B0
+
+game/sdk_si.cpp:
+	.text       start:0x80037494 end:0x80038B74
+	.data       start:0x802A42B8 end:0x802A42DC
+	.bss        start:0x80303510 end:0x80303710
+	.sbss       start:0x803205B0 end:0x803205C0
+
+game/sdk_si_sampling_rate.cpp:
+	.text       start:0x80038B74 end:0x80038C7C
+	.data       start:0x802A4388 end:0x802A4420
+	.sbss       start:0x803205C0 end:0x803205C8
+
+game/sdk_vi.cpp:
+	.text       start:0x80038C7C end:0x8003A638
+	.data       start:0x802A4420 end:0x802A46E4
+	.bss        start:0x80303710 end:0x80303858
+	.sbss       start:0x803205C8 end:0x80320618
 
 game/platform_game_main_loop_suite.cpp:
 	.text       start:0x8003A638 end:0x8003F964

@@ -18,13 +18,76 @@
     "notes": "NonMatching. fn_8003153C is 110/111 (one dead clrlwi)."
   },
   {
-    "unit": "platform_dolphin_sdk_suite",
-    "matched": 2832,
-    "total": 36456,
+    "unit": "sdk_os_cache",
+    "matched": 56,
+    "total": 1640,
     "class": "multi-function-recovery",
-    "matched_functions": 38,
-    "total_functions": 165,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Split it along the SDK source files; asm primitives stay open."
+    "matched_functions": 1,
+    "total_functions": 18,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Nearly all functions are cache and register instructions, which need asm."
+  },
+  {
+    "unit": "sdk_os_context",
+    "matched": 84,
+    "total": 1980,
+    "class": "multi-function-recovery",
+    "matched_functions": 2,
+    "total_functions": 13,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. Register saves and restores need asm; `fn_80032280` (context dump) is plain C."
+  },
+  {
+    "unit": "sdk_os_interrupt",
+    "matched": 164,
+    "total": 2156,
+    "class": "multi-function-recovery",
+    "matched_functions": 3,
+    "total_functions": 11,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The three interrupt switches and `fn_80033230` need asm; `fn_80032B04`, `fn_80032DDC`, `fn_80032E64` and `fn_80032EEC` look like plain C."
+  },
+  {
+    "unit": "sdk_os_memory",
+    "matched": 0,
+    "total": 736,
+    "class": "multi-function-recovery",
+    "matched_functions": 0,
+    "total_functions": 6,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_80033340` and `fn_800333C0` need asm."
+  },
+  {
+    "unit": "sdk_os_reset",
+    "matched": 180,
+    "total": 996,
+    "class": "multi-function-recovery",
+    "matched_functions": 2,
+    "total_functions": 5,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `thunk_FUN_80033600` needs asm."
+  },
+  {
+    "unit": "sdk_os_sync",
+    "matched": 0,
+    "total": 132,
+    "class": "multi-function-recovery",
+    "matched_functions": 0,
+    "total_functions": 2,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_8003468C` needs asm."
+  },
+  {
+    "unit": "sdk_os_time",
+    "matched": 0,
+    "total": 132,
+    "class": "multi-function-recovery",
+    "matched_functions": 0,
+    "total_functions": 3,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. The time-base reads need asm."
+  },
+  {
+    "unit": "sdk_os_reboot",
+    "matched": 76,
+    "total": 784,
+    "class": "multi-function-recovery",
+    "matched_functions": 3,
+    "total_functions": 8,
+    "notes": "NonMatching. CodeWarrior GC/1.2.5n. `fn_80035694` needs asm. The range probably holds more than one original file."
   },
   {
     "unit": "platform_game_main_loop_suite",

@@ -1,0 +1,656 @@
+// Vexx (GJXP51) - Dolphin controller library
+// Range: 0x800358A0 - 0x80037494
+// Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
+
+typedef long s32;
+typedef unsigned long u32;
+
+struct Context {
+    unsigned char data[712];
+};
+struct PadStatus {
+    unsigned short buttons;             // 0
+    signed char stickX, stickY;         // 2
+    signed char subStickX, subStickY;   // 4
+    unsigned char triggerL, triggerR;   // 6
+    unsigned char analogA, analogB;     // 8
+    signed char error;                  // 10
+};
+struct ResetFunction {
+    int (*function)(int final);
+    u32 priority;
+    ResetFunction* next;
+    ResetFunction* previous;
+};
+typedef void (*SerialCallback)(s32 channel, u32 status, Context* context);
+typedef void (*TypeCallback)(s32 channel, u32 type);
+typedef void (*InterruptHandler)(short interrupt, Context* context);
+typedef void (*MakeStatus)(s32 channel, PadStatus* status, u32 data[2]);
+typedef void (*SamplingCallback)();
+
+enum { CHANNELS = 4, NO_CHANNEL = 32 };
+const u32 ALL_CHANNELS = 0xF0000000;
+const u32 FIRST_CHANNEL = 0x80000000;
+enum { ERROR_NONE = 0, ERROR_NO_CONTROLLER = -1, ERROR_NOT_READY = -2, ERROR_TRANSFER = -3 };
+enum { NO_RECALIBRATION = 0x40 };
+enum {
+    BUTTON_R = 0x20,
+    BUTTON_L = 0x40,
+    USE_ORIGIN = 0x80,
+    BUTTON_A = 0x100,
+    BUTTON_B = 0x200,
+    BUTTON_X = 0x400,
+    BUTTON_Y = 0x800,
+    BUTTON_START = 0x1000,
+    BUTTON_ORIGIN = 0x2000
+};
+
+extern "C" {
+extern unsigned short wirelessFixMode : 0x800030E0;
+extern unsigned char resetSetting : 0x800030E3;
+
+int fn_80032A14();
+int fn_80032A3C(int);
+void fn_80033578(ResetFunction* function);
+long long x_GetTimerTicks__Fv();
+void fn_800345E0(s32 channel, unsigned short id);
+void fn_80032094(Context*);
+void fn_8003225C(Context*);
+void* fn_8003C3E8(void* destination, int value, u32 size);
+int fn_80037494();
+int fn_800374B4(s32 channel);
+int fn_80037BC8(InterruptHandler handler);
+int fn_80037C94(InterruptHandler handler);
+u32 fn_80038038(s32 channel);
+void fn_800380B4(s32 channel, u32 command);
+void fn_800380C8();
+u32 fn_80038144(u32 poll);
+u32 fn_800381E0(u32 poll);
+int fn_80038320(s32 channel, void* data);
+int fn_80038470(s32 channel, void* output, u32 outputBytes, void* input, u32 inputBytes,
+                SerialCallback callback, long long delay);
+u32 fn_80038874(s32 channel);
+u32 fn_80038A38(s32 channel, TypeCallback callback);
+void fn_80038C58();
+extern u32 lbl_803205B8;                       // wireless pads to pair again
+
+static void fn_80036A7C(s32 channel, PadStatus* status, u32 data[2]);
+static void fn_80036BF0(s32 channel, PadStatus* status, u32 data[2]);
+static void fn_80036D64(s32 channel, PadStatus* status, u32 data[2]);
+static int fn_800371D0(int final);
+static void fn_80035CA0(s32 channel, u32 type);
+SamplingCallback fn_800373C4(SamplingCallback callback);
+void fn_80036A1C(u32 spec);
+
+int lbl_80320580;                                   // started
+u32 lbl_80320584;                              // one bit for each channel in use
+u32 lbl_80320588;                              // channels that wait for a reset
+u32 lbl_8032058C;                              // channels to calibrate
+u32 lbl_80320590;                              // channels that wait for a wireless pad
+u32 lbl_80320594;                              // channels being checked
+u32 lbl_80320598;                              // channels to reset later
+s32 lbl_8031FFA8 = NO_CHANNEL;                      // channel being reset
+u32 lbl_8031FFAC = ALL_CHANNELS;               // channels whose stick origin may be wrong
+u32 lbl_8031FFB0 = 0x300;                      // analog mode
+u32 lbl_8031FFB4 = 5;                          // controller specification
+MakeStatus lbl_8031FFB8 = fn_80036D64;
+u32 lbl_8031FFBC = 0x41000000;                 // command: read origin
+u32 lbl_8031FFC0 = 0x42000000;                 // command: calibrate
+u32 lbl_803034C0[CHANNELS];                    // device types
+PadStatus lbl_803034D0[CHANNELS];                   // origins
+u32 probeCommand[CHANNELS];
+ResetFunction lbl_802A42A8 = {fn_800371D0, 127, 0, 0};
+
+static inline void enableChannel(s32 channel) {
+    u32 bit;
+    u32 data[2];
+    bit = FIRST_CHANNEL >> channel;
+    lbl_80320584 |= bit;
+    fn_80038320(channel, data);
+    fn_800380B4(channel, 0x400000 | lbl_8031FFB0);
+    fn_80038144(lbl_80320584);
+}
+
+static inline void disableChannel(s32 channel) {
+    int enabled;
+    u32 bit;
+    enabled = fn_80032A14();
+    bit = FIRST_CHANNEL >> channel;
+    fn_800381E0(bit);
+    lbl_80320584 &= ~bit;
+    lbl_80320590 &= ~bit;
+    lbl_80320594 &= ~bit;
+    lbl_80320598 &= ~bit;
+    fn_800345E0(channel, 0);
+    fn_80032A3C(enabled);
+}
+
+static inline void resetNext() {
+    u32 bit;
+    lbl_8031FFA8 = __cntlzw(lbl_80320588);
+    if (lbl_8031FFA8 == NO_CHANNEL)
+        return;
+    bit = FIRST_CHANNEL >> lbl_8031FFA8;
+    lbl_80320588 &= ~bit;
+    fn_8003C3E8(&lbl_803034D0[lbl_8031FFA8], 0, sizeof(PadStatus));
+    fn_80038A38(lbl_8031FFA8, fn_80035CA0);
+}
+
+static void fn_800358A0(s32 channel) {
+    PadStatus* origin;
+    u32 bit = FIRST_CHANNEL >> channel;
+    origin = &lbl_803034D0[channel];
+    switch (lbl_8031FFB0 & 0x700) {
+    case 0x000:
+    case 0x500:
+    case 0x600:
+    case 0x700:
+        origin->triggerL &= ~15;
+        origin->triggerR &= ~15;
+        origin->analogA &= ~15;
+        origin->analogB &= ~15;
+        break;
+    case 0x100:
+        origin->subStickX &= ~15;
+        origin->subStickY &= ~15;
+        origin->analogA &= ~15;
+        origin->analogB &= ~15;
+        break;
+    case 0x200:
+        origin->subStickX &= ~15;
+        origin->subStickY &= ~15;
+        origin->triggerL &= ~15;
+        origin->triggerR &= ~15;
+        break;
+    case 0x300:
+        break;
+    case 0x400:
+        break;
+    }
+    origin->stickX -= 128;
+    origin->stickY -= 128;
+    origin->subStickX -= 128;
+    origin->subStickY -= 128;
+    if (lbl_8031FFAC & bit) {
+        if (origin->stickX > 64 && (fn_80038874(channel) & 0xFFFF0000) == 0x09000000)
+            origin->stickX = 0;
+    }
+}
+
+static void fn_80035A44(s32, u32 error, Context*) {
+    if (!(error & 15)) {
+        fn_800358A0(lbl_8031FFA8);
+        enableChannel(lbl_8031FFA8);
+    }
+    resetNext();
+}
+
+static void fn_80035B08(s32 channel, u32 error, Context*) {
+    if (!(lbl_80320584 & (FIRST_CHANNEL >> channel)))
+        return;
+    if (!(error & 15))
+        fn_800358A0(channel);
+    if (error & 8)
+        disableChannel(channel);
+}
+
+static void fn_80035BC8(s32, u32 error, Context*) {
+    if (!(error & 15)) {
+        enableChannel(lbl_8031FFA8);
+        lbl_80320590 |= FIRST_CHANNEL >> lbl_8031FFA8;
+    }
+    resetNext();
+}
+
+static void fn_80035CA0(s32, u32 type) {
+    u32 bit;
+    u32 calibrate;
+    int started = 1;
+    u32 error;
+    bit = FIRST_CHANNEL >> lbl_8031FFA8;
+    error = type & 255;
+    calibrate = lbl_8032058C & bit;
+    lbl_8032058C &= ~bit;
+    if (error & 15) {
+        resetNext();
+        return;
+    }
+    type &= ~255;
+    lbl_803034C0[lbl_8031FFA8] = type;
+    if ((type & 0x18000000) != 0x08000000 || !(type & 0x01000000)) {
+        resetNext();
+        return;
+    }
+    if (lbl_8031FFB4 < 2) {
+        enableChannel(lbl_8031FFA8);
+        resetNext();
+        return;
+    }
+    if (!(type & 0x80000000) || type & 0x04000000) {
+        if (calibrate)
+            started = fn_80038470(lbl_8031FFA8, &lbl_8031FFC0, 3, &lbl_803034D0[lbl_8031FFA8], 10, fn_80035A44, 0);
+        else
+            started = fn_80038470(lbl_8031FFA8, &lbl_8031FFBC, 1, &lbl_803034D0[lbl_8031FFA8], 10, fn_80035A44, 0);
+    } else if (type & 0x00100000 && !(type & 0x00080000) && !(type & 0x00040000)) {
+        if (type & 0x40000000)
+            started = fn_80038470(lbl_8031FFA8, &lbl_8031FFBC, 1, &lbl_803034D0[lbl_8031FFA8], 10, fn_80035A44, 0);
+        else
+            started = fn_80038470(lbl_8031FFA8, &probeCommand[lbl_8031FFA8], 3, &lbl_803034D0[lbl_8031FFA8], 8, fn_80035BC8, 0);
+    }
+    if (!started) {
+        lbl_80320598 |= bit;
+        resetNext();
+        return;
+    }
+}
+
+static void fn_80035FCC(s32 channel, u32 type) {
+    u32 error;
+    u32 bit;
+    bit = FIRST_CHANNEL >> channel;
+    if (!(lbl_80320584 & bit))
+        return;
+    error = type & 255;
+    type &= ~255;
+    lbl_80320590 &= ~bit;
+    lbl_80320594 &= ~bit;
+    if (!(error & 15) && type & 0x80000000 && type & 0x00100000 && type & 0x40000000 && !(type & 0x04000000) &&
+        !(type & 0x00080000) && !(type & 0x00040000))
+        fn_80038470(channel, &lbl_8031FFBC, 1, &lbl_803034D0[channel], 10, fn_80035B08, 0);
+    else
+        disableChannel(channel);
+}
+
+int fn_80036100(u32 mask) {
+    int enabled;
+    u32 disabled;
+    enabled = fn_80032A14();
+    mask |= lbl_80320598;
+    lbl_80320598 = 0;
+    mask &= ~(lbl_80320590 | lbl_80320594);
+    lbl_80320588 |= mask;
+    disabled = lbl_80320588 & lbl_80320584;
+    lbl_80320584 &= ~mask;
+    if (lbl_8031FFB4 == 4)
+        lbl_8032058C |= mask;
+    fn_800381E0(disabled);
+    if (lbl_8031FFA8 == NO_CHANNEL)
+        resetNext();
+    fn_80032A3C(enabled);
+    return 1;
+}
+
+int fn_80036200(u32 mask) {
+    int enabled;
+    u32 disabled;
+    enabled = fn_80032A14();
+    mask |= lbl_80320598;
+    lbl_80320598 = 0;
+    mask &= ~(lbl_80320590 | lbl_80320594);
+    lbl_80320588 |= mask;
+    disabled = lbl_80320588 & lbl_80320584;
+    lbl_80320584 &= ~mask;
+    if (!(resetSetting & NO_RECALIBRATION))
+        lbl_8032058C |= mask;
+    fn_800381E0(disabled);
+    if (lbl_8031FFA8 == NO_CHANNEL)
+        resetNext();
+    fn_80032A3C(enabled);
+    return 1;
+}
+
+extern u32 lbl_803205A8;
+
+int fn_80036304() {
+    s32 channel;
+    if (lbl_80320580)
+        return 1;
+    if (lbl_803205A8)
+        fn_80036A1C(lbl_803205A8);
+    lbl_80320580 = 1;
+    if (lbl_803205B8) {
+        long long time = x_GetTimerTicks__Fv();
+        wirelessFixMode = ((time & 0xFFFF) + (time >> 16 & 0xFFFF) + (time >> 32 & 0xFFFF) + (time >> 48 & 0xFFFF)) & 0x3FFF;
+        lbl_8032058C = ALL_CHANNELS;
+    }
+    for (channel = 0; channel < CHANNELS; channel++)
+        probeCommand[channel] = 0x4D000000 | channel << 22 | (wirelessFixMode & 0x3FFF) << 8;
+    fn_80038C58();
+    fn_80033578(&lbl_802A42A8);
+    return fn_80036100(ALL_CHANNELS);
+}
+
+u32 fn_80036514(PadStatus* status) {
+    int enabled;
+    s32 channel;
+    u32 data[2];
+    u32 bit;
+    u32 motors;
+    u32 response;
+    enabled = fn_80032A14();
+    motors = 0;
+    for (channel = 0; channel < CHANNELS; channel++, status++) {
+        bit = FIRST_CHANNEL >> channel;
+        if (lbl_80320598 & bit) {
+            fn_80036100(0);
+            status->error = ERROR_NOT_READY;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        if (lbl_80320588 & bit || lbl_8031FFA8 == channel) {
+            status->error = ERROR_NOT_READY;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        if (!(lbl_80320584 & bit)) {
+            status->error = ERROR_NO_CONTROLLER;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        if (fn_800374B4(channel)) {
+            status->error = ERROR_TRANSFER;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        if (fn_80038038(channel) & 8) {
+            fn_80038320(channel, data);
+            if (lbl_80320590 & bit) {
+                status->error = ERROR_NONE;
+                fn_8003C3E8(status, 0, 10);
+                if (!(lbl_80320594 & bit)) {
+                    lbl_80320594 |= bit;
+                    fn_80038A38(channel, fn_80035FCC);
+                }
+                continue;
+            }
+            disableChannel(channel);
+            status->error = ERROR_NO_CONTROLLER;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        if (!(fn_80038874(channel) & 0x20000000))
+            motors |= bit;
+        if (!fn_80038320(channel, data)) {
+            status->error = ERROR_TRANSFER;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        response = data[0];
+        if (response & 0x80000000) {
+            status->error = ERROR_TRANSFER;
+            fn_8003C3E8(status, 0, 10);
+            continue;
+        }
+        lbl_8031FFB8(channel, status, data);
+        if (status->buttons & BUTTON_ORIGIN) {
+            status->error = ERROR_TRANSFER;
+            fn_8003C3E8(status, 0, 10);
+            fn_80038470(channel, &lbl_8031FFBC, 1, &lbl_803034D0[channel], 10, fn_80035B08, 0);
+            continue;
+        }
+        status->error = ERROR_NONE;
+        status->buttons &= ~USE_ORIGIN;
+    }
+    fn_80032A3C(enabled);
+    return motors;
+}
+
+void fn_800368C0(const u32* commands) {
+    int enabled;
+    s32 channel;
+    u32 command;
+    int changed;
+    u32 bit;
+    enabled = fn_80032A14();
+    changed = 0;
+    for (channel = 0; channel < CHANNELS; channel++, commands++) {
+        bit = FIRST_CHANNEL >> channel;
+        if (lbl_80320584 & bit && !(fn_80038874(channel) & 0x20000000)) {
+            command = *commands;
+            if (lbl_8031FFB4 < 2 && command == 2)
+                command = 0;
+            fn_800380B4(channel, 0x400000 | lbl_8031FFB0 | (command & 3));
+            changed = 1;
+        }
+    }
+    if (changed)
+        fn_800380C8();
+    fn_80032A3C(enabled);
+}
+
+void fn_80036978(s32 channel, u32 command) {
+    int enabled;
+    u32 bit;
+    enabled = fn_80032A14();
+    bit = FIRST_CHANNEL >> channel;
+    if (lbl_80320584 & bit && !(fn_80038874(channel) & 0x20000000)) {
+        if (lbl_8031FFB4 < 2 && command == 2)
+            command = 0;
+        fn_800380B4(channel, 0x400000 | lbl_8031FFB0 | (command & 3));
+        fn_800380C8();
+    }
+    fn_80032A3C(enabled);
+}
+
+void fn_80036A1C(u32 spec) {
+    lbl_803205A8 = 0;
+    switch (spec) {
+    case 0:
+        lbl_8031FFB8 = fn_80036A7C;
+        break;
+    case 1:
+        lbl_8031FFB8 = fn_80036BF0;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        lbl_8031FFB8 = fn_80036D64;
+        break;
+    }
+    lbl_8031FFB4 = spec;
+}
+
+static void fn_80036A7C(s32, PadStatus* status, u32 data[2]) {
+    status->buttons = 0;
+    status->buttons |= (data[0] >> 16) & 0x0008 ? BUTTON_A : 0;
+    status->buttons |= (data[0] >> 16) & 0x0020 ? BUTTON_B : 0;
+    status->buttons |= (data[0] >> 16) & 0x0100 ? BUTTON_X : 0;
+    status->buttons |= (data[0] >> 16) & 0x0001 ? BUTTON_Y : 0;
+    status->buttons |= (data[0] >> 16) & 0x0010 ? BUTTON_START : 0;
+    status->stickX = (signed char)(data[1] >> 16);
+    status->stickY = (signed char)(data[1] >> 24);
+    status->subStickX = (signed char)data[1];
+    status->subStickY = (signed char)(data[1] >> 8);
+    status->triggerL = (unsigned char)(data[0] >> 8);
+    status->triggerR = (unsigned char)data[0];
+    status->analogA = 0;
+    status->analogB = 0;
+    if (status->triggerL >= 170)
+        status->buttons |= BUTTON_L;
+    if (status->triggerR >= 170)
+        status->buttons |= BUTTON_R;
+    status->stickX -= 128;
+    status->stickY -= 128;
+    status->subStickX -= 128;
+    status->subStickY -= 128;
+}
+
+static void fn_80036BF0(s32, PadStatus* status, u32 data[2]) {
+    status->buttons = 0;
+    status->buttons |= (data[0] >> 16) & 0x0080 ? BUTTON_A : 0;
+    status->buttons |= (data[0] >> 16) & 0x0100 ? BUTTON_B : 0;
+    status->buttons |= (data[0] >> 16) & 0x0020 ? BUTTON_X : 0;
+    status->buttons |= (data[0] >> 16) & 0x0010 ? BUTTON_Y : 0;
+    status->buttons |= (data[0] >> 16) & 0x0200 ? BUTTON_START : 0;
+    status->stickX = (signed char)(data[1] >> 16);
+    status->stickY = (signed char)(data[1] >> 24);
+    status->subStickX = (signed char)data[1];
+    status->subStickY = (signed char)(data[1] >> 8);
+    status->triggerL = (unsigned char)(data[0] >> 8);
+    status->triggerR = (unsigned char)data[0];
+    status->analogA = 0;
+    status->analogB = 0;
+    if (status->triggerL >= 170)
+        status->buttons |= BUTTON_L;
+    if (status->triggerR >= 170)
+        status->buttons |= BUTTON_R;
+    status->stickX -= 128;
+    status->stickY -= 128;
+    status->subStickX -= 128;
+    status->subStickY -= 128;
+}
+
+static inline signed char fromOrigin(signed char value, signed char origin) {
+    if (origin > 0) {
+        signed char least = origin - 128;
+        if (value < least)
+            value = least;
+    } else if (origin < 0) {
+        signed char most = origin + 127;
+        if (most < value)
+            value = most;
+    }
+    return value -= origin;
+}
+
+static inline unsigned char triggerFromOrigin(unsigned char value, unsigned char origin) {
+    if (value < origin)
+        value = origin;
+    return value -= origin;
+}
+
+static void fn_80036D64(s32 channel, PadStatus* status, u32 data[2]) {
+    PadStatus* origin;
+    status->buttons = (unsigned short)((data[0] >> 16) & 0x3FFF);
+    status->stickX = (signed char)(data[0] >> 8);
+    status->stickY = (signed char)data[0];
+    switch (lbl_8031FFB0 & 0x700) {
+    case 0x000:
+    case 0x500:
+    case 0x600:
+    case 0x700:
+        status->subStickX = (signed char)(data[1] >> 24);
+        status->subStickY = (signed char)(data[1] >> 16);
+        status->triggerL = (unsigned char)((data[1] >> 12 & 15) << 4);
+        status->triggerR = (unsigned char)((data[1] >> 8 & 15) << 4);
+        status->analogA = (unsigned char)((data[1] >> 4 & 15) << 4);
+        status->analogB = (unsigned char)((data[1] >> 0 & 15) << 4);
+        break;
+    case 0x100:
+        status->subStickX = (signed char)((data[1] >> 28 & 15) << 4);
+        status->subStickY = (signed char)((data[1] >> 24 & 15) << 4);
+        status->triggerL = (unsigned char)(data[1] >> 16);
+        status->triggerR = (unsigned char)(data[1] >> 8);
+        status->analogA = (unsigned char)((data[1] >> 4 & 15) << 4);
+        status->analogB = (unsigned char)((data[1] >> 0 & 15) << 4);
+        break;
+    case 0x200:
+        status->subStickX = (signed char)((data[1] >> 28 & 15) << 4);
+        status->subStickY = (signed char)((data[1] >> 24 & 15) << 4);
+        status->triggerL = (unsigned char)((data[1] >> 20 & 15) << 4);
+        status->triggerR = (unsigned char)((data[1] >> 16 & 15) << 4);
+        status->analogA = (unsigned char)(data[1] >> 8);
+        status->analogB = (unsigned char)data[1];
+        break;
+    case 0x300:
+        status->subStickX = (signed char)(data[1] >> 24);
+        status->subStickY = (signed char)(data[1] >> 16);
+        status->triggerL = (unsigned char)(data[1] >> 8);
+        status->triggerR = (unsigned char)data[1];
+        status->analogA = 0;
+        status->analogB = 0;
+        break;
+    case 0x400:
+        status->subStickX = (signed char)(data[1] >> 24);
+        status->subStickY = (signed char)(data[1] >> 16);
+        status->triggerL = 0;
+        status->triggerR = 0;
+        status->analogA = (unsigned char)(data[1] >> 8);
+        status->analogB = (unsigned char)data[1];
+        break;
+    }
+    status->stickX -= 128;
+    status->stickY -= 128;
+    status->subStickX -= 128;
+    status->subStickY -= 128;
+    origin = &lbl_803034D0[channel];
+    status->stickX = fromOrigin(status->stickX, origin->stickX);
+    status->stickY = fromOrigin(status->stickY, origin->stickY);
+    status->subStickX = fromOrigin(status->subStickX, origin->subStickX);
+    status->subStickY = fromOrigin(status->subStickY, origin->subStickY);
+    status->triggerL = triggerFromOrigin(status->triggerL, origin->triggerL);
+    status->triggerR = triggerFromOrigin(status->triggerR, origin->triggerR);
+}
+
+void fn_8003715C(u32 mode) {
+    int enabled;
+    u32 mask;
+    enabled = fn_80032A14();
+    lbl_8031FFB0 = mode << 8;
+    mask = lbl_80320584;
+    lbl_80320584 &= ~mask;
+    lbl_80320590 &= ~mask;
+    lbl_80320594 &= ~mask;
+    fn_800381E0(mask);
+    fn_80032A3C(enabled);
+}
+
+static inline int idle() { return lbl_80320588 == 0 && lbl_8031FFA8 == NO_CHANNEL && !fn_80037494(); }
+
+u32 lbl_8032059C;                              // only used by a function the linker removed
+SamplingCallback lbl_803205A0;
+
+static int fn_800371D0(int final) {
+    static int lbl_803205A4;                        // calibration asked for
+    int ready;
+    if (lbl_803205A0)
+        fn_800373C4(0);
+    if (!final) {
+        ready = idle();
+        if (!lbl_803205A4 && ready) {
+            lbl_803205A4 = fn_80036200(ALL_CHANNELS);
+            return 0;
+        }
+        return ready;
+    }
+    lbl_803205A4 = 0;
+    return 1;
+}
+
+u32 lbl_803205A8;                              // specification asked for before the start
+
+static void fn_80037364(short, Context* context) {
+    Context temporary;
+    if (lbl_803205A0) {
+        fn_8003225C(&temporary);
+        fn_80032094(&temporary);
+        lbl_803205A0();
+        fn_8003225C(&temporary);
+        fn_80032094(context);
+    }
+}
+
+SamplingCallback fn_800373C4(SamplingCallback callback) {
+    SamplingCallback previous;
+    previous = lbl_803205A0;
+    lbl_803205A0 = callback;
+    if (callback)
+        fn_80037BC8(fn_80037364);
+    else
+        fn_80037C94(fn_80037364);
+    return previous;
+}
+
+int fn_80037418(int disable) {
+    int enabled;
+    int previous;
+    enabled = fn_80032A14();
+    previous = resetSetting & NO_RECALIBRATION ? 1 : 0;
+    resetSetting &= (unsigned char)~NO_RECALIBRATION;
+    if (disable)
+        resetSetting |= NO_RECALIBRATION;
+    fn_80032A3C(enabled);
+    return previous;
+}
+}

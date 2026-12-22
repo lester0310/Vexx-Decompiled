@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - C runtime: formatting, maths and 64-bit division
 // Range: 0x8003A638 - 0x8003F964 (21292 bytes, 46 functions)
-// The Dolphin SDK code before it is in platform_dolphin_sdk_suite.cpp; splash_screen.cpp follows.
+// The Dolphin SDK code before it is in the sdk_*.cpp files; splash_screen.cpp follows.
 #include "game/platform_game_varargs.hpp"
 extern "C" int x_vsprintf_pointer(char*, const char*, void*);
 extern "C" { extern const unsigned char platform_ctype_offset[]; }

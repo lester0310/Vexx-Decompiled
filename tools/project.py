@@ -718,12 +718,14 @@ def generate_build_ninja(
         mwcc_sjis_implicit.append(transform_dep)
         ngccc_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
         ngccc_implicit.append(transform_dep)
-        # Rebuild every ProDG object when the class-5 symbol table changes.
+        # Rebuild every object when the class-5 symbol table changes.
         sym_fixups = config.tools_dir / "sym_fixups.json"
         if sym_fixups.exists():
             ngccc_implicit.append(sym_fixups)
+            mwcc_implicit.append(sym_fixups)
         if tracked_wrapper.exists():
             ngccc_implicit.append(tracked_wrapper)
+            mwcc_implicit.append(tracked_wrapper)
 
     n.comment("Link ELF file")
     n.rule(

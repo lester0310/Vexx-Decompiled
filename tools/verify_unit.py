@@ -226,8 +226,82 @@ def owned_rodata_matches(target_name, candidate_name, owned):
     return bool(match and target_name in owned and owned[target_name] == int(match.group(1) or '0', 16))
 
 
+DATA_SECTIONS = ('.rodata', '.sdata2', '.data', '.sdata', '.bss', '.sbss', '.sbss2')
+
+
+def parse_data_symbols(listing):
+    """Map every symbol defined in a data section to (section, offset).
+
+    A name defined at two places (CodeWarrior numbers its locals, so this is
+    not expected) is dropped rather than guessed.
+    """
+    found, repeated = {}, set()
+    for line in listing.splitlines():
+        match = re.match(r'^([0-9a-fA-F]{8}) .{7} (\.\w+)\t[0-9a-fA-F]{8} (?:0x\w+ )?(\S+)$', line)
+        if not match or match.group(2) not in DATA_SECTIONS:
+            continue
+        place = (match.group(2), int(match.group(1), 16))
+        if found.setdefault(match.group(3), place) != place:
+            repeated.add(match.group(3))
+    return {name: place for name, place in found.items() if name not in repeated}
+
+
+def padded_data(target_size, target_data, candidate_size, candidate_data):
+    """Pad the candidate to the split size, or None if more than alignment is missing."""
+    missing = target_size - candidate_size
+    if not 0 <= missing < 8 or any(target_data[len(candidate_data):]):
+        return None
+    return candidate_data + bytes(len(target_data) - len(candidate_data))
+
+
+def matching_data_places(target, compiled):
+    """Symbol places in the data sections both objects define completely and equally.
+
+    CodeWarrior addresses pooled variables through `...bss.0`, strings through
+    `@12` and function statics through `name$34`. The names cannot equal the
+    retail labels, but in a section that matches as a whole the offsets can.
+    """
+    places = []
+    sizes = []
+    try:
+        for path in (target, compiled):
+            listing = subprocess.run([str(OBJDUMP), '-t', str(path)], capture_output=True, text=True, check=True).stdout
+            places.append(parse_data_symbols(listing))
+            headers = subprocess.run([str(OBJDUMP), '-h', str(path)], capture_output=True, text=True, check=True).stdout
+            sizes.append({name: int(size, 16) for name, size in
+                          re.findall(r'^\s*\d+ (\.\w+)\s+([0-9a-fA-F]{8})', headers, re.M)})
+        good = set()
+        for section in DATA_SECTIONS:
+            if not sizes[0].get(section) or not sizes[1].get(section):
+                continue
+            target_data = read_section(target, section)
+            data = padded_data(sizes[0][section], target_data, sizes[1][section], read_section(compiled, section))
+            if data is not None and same_data(target_data, data, section_pointers(target, section),
+                                              section_pointers(compiled, section)):
+                good.add(section)
+    except (subprocess.CalledProcessError, OSError):
+        return {}, {}
+    return tuple({name: place for name, place in found.items() if place[0] in good} for found in places)
+
+
+def split_addend(name):
+    base, _, addend = name.partition('+0x')
+    return base, int(addend or '0', 16)
+
+
+def same_place(target_name, candidate_name, places):
+    """The same offset of the same matching data section, or the same retail address."""
+    (tname, tadd), (cname, cadd) = split_addend(target_name), split_addend(candidate_name)
+    if tname in places[0] and cname in places[1]:
+        (tsec, toff), (csec, coff) = places[0][tname], places[1][cname]
+        return tsec == csec and toff + tadd == coff + cadd
+    addresses = get_global_symbols()
+    return (tname != cname and tname in addresses and cname in addresses
+            and addresses[tname] + tadd == addresses[cname] + cadd)
+
+
 def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
-                     tsym_off=None, owned_rodata=None):
+                     tsym_off=None, owned_rodata=None, data_places=({}, {})):
     matched = 0
     diffs = []
     for i in range(size // 4):
@@ -290,7 +364,8 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
                 for (to2, tr), (co2, cr) in zip(tinside, cinside):
                     same_ref = symbol_matches(tr[1], cr[1]) or (
                         tr[0] in ('R_PPC_ADDR16_HA', 'R_PPC_ADDR16_LO')
-                        and owned_rodata_matches(tr[1], cr[1], owned_rodata or {}))
+                        and owned_rodata_matches(tr[1], cr[1], owned_rodata or {})) or (
+                        same_place(tr[1], cr[1], data_places))
                     if tr[0] != cr[0] or (to2 - to) != (co2 - co) or not same_ref:
                         ok = False
                         break
@@ -332,6 +407,7 @@ def verify(target, compiled, all_symbols=False, symbol=None):
     trel = read_relocs(target)
     crel = read_relocs(compiled)
     owned_rodata = matching_owned_rodata(target, compiled)
+    data_places = matching_data_places(target, compiled)
     csym_off = {n: v for v, n in text_symbols(compiled)}
     tsym_off = {n: v for v, n in text_symbols(target)}
     tsyms = text_symbols(target)
@@ -358,7 +434,7 @@ def verify(target, compiled, all_symbols=False, symbol=None):
             all_ok = False
             continue
         matched, diffs = compare_function(tb, cb, trel, crel, tv, cv, tsize,
-                                          csym_off, tsym_off, owned_rodata)
+                                          csym_off, tsym_off, owned_rodata, data_places)
         if matched == tsize // 4:
             results.append(("OK", "%s %d/%d" % (tn, matched, tsize // 4)))
         else:

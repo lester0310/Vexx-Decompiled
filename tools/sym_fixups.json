@@ -2903,5 +2903,27 @@
    "view_SetMatrixLocked",
    "view::SetMatrixLocked"
   ]
+ ],
+ "sdk_os_reset_switch.o": [
+  [
+   "__div2i",
+   "thunk_FUN_8003e414"
+  ]
+ ],
+ "sdk_pad.o": [
+  [
+   "__shr2i",
+   "thunk_FUN_8003e3d4"
+  ]
+ ],
+ "sdk_vi.o": [
+  [
+   "__shl2i",
+   "thunk_FUN_8003e394"
+  ],
+  [
+   "__shr2u",
+   "fn_800048E8"
+  ]
  ]
 }

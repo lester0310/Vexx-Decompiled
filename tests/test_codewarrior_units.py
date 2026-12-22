@@ -27,6 +27,12 @@ class CodeWarriorAsmGates(unittest.TestCase):
         self.assertFalse(rule.search('extern int x __asm__("lbl_80000000");'))
         self.assertFalse(rule.search('extern int x asm("lbl_80000000");'))
 
+    def test_lint_flags_volatile_locals_but_not_file_scope_variables(self):
+        rule = next(r for r in lint_fakes.RULES if r[0] == "volatile-local")[2]
+        self.assertTrue(rule.search("void f() {\n    volatile int copy = x;\n}"))
+        self.assertFalse(rule.search("volatile unsigned pendingRegisters;\n"))
+        self.assertFalse(rule.search("\n\nvolatile unsigned pendingRegisters;\n"))
+
 
 class CodeWarriorRelocations(unittest.TestCase):
     def test_small_data_offset_is_normalised_and_others_are_kept(self):
@@ -39,6 +45,43 @@ class CodeWarriorRelocations(unittest.TestCase):
         self.assertEqual(relocs, {0xB0: ("R_PPC_EMB_SDA21", "lbl_a"),
                                   0x10: ("R_PPC_EMB_SDA21", "lbl_b"),
                                   0x22: ("R_PPC_ADDR16_HA", "lbl_c")})
+
+
+class CodeWarriorPooledData(unittest.TestCase):
+    """References through pooled names compare by position in a matching section."""
+    target = verify_unit.parse_data_symbols(
+        "00000000 g     O .bss\t00000010 lbl_a\n00000010 g     O .bss\t00000010 lbl_b\n"
+        "00000000 g     F .text\t00000010 fn\n")
+    compiled = verify_unit.parse_data_symbols(
+        "00000000 l       .bss\t00000000 ...bss.0\n00000010 l     O .bss\t00000004 value$12\n"
+        "00000000 l     O .data\t00000004 @3\n00000004 l     O .data\t00000004 @3\n")
+
+    def same(self, a, b):
+        with mock.patch.object(verify_unit, "GLOBAL_SYMBOLS", {"lbl_x": 0x100, "lbl_y": 0x104}):
+            return verify_unit.same_place(a, b, (self.target, self.compiled))
+
+    def test_only_unambiguous_data_symbols_are_kept(self):
+        self.assertEqual(self.target, {"lbl_a": (".bss", 0), "lbl_b": (".bss", 16)})
+        self.assertNotIn("@3", self.compiled)
+
+    def test_same_offset_matches_and_other_offset_fails(self):
+        self.assertTrue(self.same("lbl_a", "...bss.0"))
+        self.assertTrue(self.same("lbl_b", "...bss.0+0x00000010"))
+        self.assertTrue(self.same("lbl_b", "value$12"))
+        self.assertFalse(self.same("lbl_b", "...bss.0"))
+        self.assertFalse(self.same("lbl_a", "value$12"))
+
+    def test_external_references_compare_by_address(self):
+        self.assertTrue(self.same("lbl_y", "lbl_x+0x00000004"))
+        self.assertFalse(self.same("lbl_y", "lbl_x"))
+        self.assertFalse(self.same("lbl_y", "unknown"))
+
+    def test_only_alignment_padding_may_be_missing(self):
+        self.assertEqual(verify_unit.padded_data(8, b"ab" + bytes(6), 2, b"ab"), b"ab" + bytes(6))
+        self.assertIsNone(verify_unit.padded_data(8, b"abc" + bytes(5), 2, b"ab"))
+        self.assertIsNone(verify_unit.padded_data(16, b"ab" + bytes(14), 2, b"ab"))
+        self.assertIsNone(verify_unit.padded_data(2, b"ab", 4, b"abcd"))
+        self.assertEqual(verify_unit.padded_data(0x58, b"", 0x54, b""), b"")
 
 
 if __name__ == "__main__":

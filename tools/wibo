@@ -53,8 +53,19 @@ for a in "$@"; do
 done
 [ -n "$out" ] || exit 0
 
-case "$*" in
+case "$1" in
     *ngccc*) ;;
+    *mwcceppc*)
+        # CodeWarrior's -o names the output directory; the object takes the source's name.
+        src=""
+        prev=""
+        for a in "$@"; do
+            if [ "$prev" = "-c" ]; then src="$a"; fi
+            prev="$a"
+        done
+        src="$(basename "$src")"
+        [ -d "$out" ] && out="$out/${src%.*}.o"
+        ;;
     *) exit 0 ;;
 esac
 

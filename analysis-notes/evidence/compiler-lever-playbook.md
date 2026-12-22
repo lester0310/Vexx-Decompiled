@@ -1300,6 +1300,26 @@ Evidence: [`sessions/2026-12-21-codewarrior-sdk-code.md`](../sessions/2026-12-21
 | Helpers from another SDK file appear inlined | Our unit merges several retail files | `#pragma auto_inline off`, or split the file out |
 | Two zero stores swapped | Chained assignment stores right to left | `q->head = q->tail = 0` |
 
+Added 2026-12-22, from ten SDK files (`sdk_os_error` … `sdk_vi`, 99 functions):
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Many functions wrong in a merged SDK suite, variables addressed one by one | One retail file is one inlining and data-pooling scope | One unit per original file, with its own `.data`/`.bss`/`.sbss` variables defined in address order. This alone made most functions exact |
+| Registers allocated in another order, code otherwise equal | SDK `s32`/`u32` are `long`, not `int` | Use `long`/`unsigned long`, including loop indexes and return types |
+| Fixed low-memory word reloaded or scheduled differently | Cast pointer instead of a variable | `extern unsigned long busClock : 0x800000F8;` |
+| Frame 8 bytes too small, or a stack buffer 4 bytes too low | A missing named local: every named local counts, even one kept in a register | Name the value the code already computes (call result, register image). Do not add a dummy |
+| Frame 8 bytes too large | A parameter or local is wider than in retail | Narrow it to `u16`/`u8` |
+| Pair of `lwz`/`or`/`stw` on two adjacent words | One 64-bit variable (`mask \|= 1ull << (63 - n)`) | Declare it `unsigned long long` and merge the two labels in symbols.txt |
+| Schedule around the first `sth` differs with `u16` values | Retail narrows a 32-bit expression at the store | `reg = (u16)(value & 0xFFFF);` (`fn_800398CC`) |
+| Helper inlined one level too deep | The inliner counts statements and depth | Keep the helper's extra statement, or call the public function instead of the helper |
+| A function every caller calls gets inlined | Retail kept it out of line | `#pragma dont_inline on` … `reset`, only if no natural form works |
+| `blt` range test before a `switch` compare | Extra empty cases | `case 1: case 2: default:` |
+| `.text` longer than retail although every function matches | CodeWarrior emits unused copies of `static` helpers and our linker keeps them | `static inline` |
+| `.sbss` order wrong by one variable | Function statics take their place in definition order | Declare the global `extern` and define it after that function |
+| `ngcld` exits 99, undefined `__shl2i`, `__shr2i`, `__shr2u`, `__div2i` | 64-bit runtime helpers have other labels in retail | An entry in `tools/sym_fixups.json` (applied to CodeWarrior objects since 2026-12-22) |
+
+`tools/verify_unit.py` compares pooled references (`...bss.0`, `@12`, `name$34`) by section offset, only when the whole section matches.
+
 ## Constants, pointers and scopes in long float functions (2026-12-21)
 
 Verified in `game/fog_debug_fonts_spatial_trees_suite`.
