@@ -17,6 +17,9 @@ game/sn_runtime_helpers.cpp:
 
 game/GC_Engine.cpp:
 	.text       start:0x800049F8 end:0x800063A8
+	.rodata     start:0x80257158 end:0x80257F00
+	.data       start:0x8028B3E0 end:0x8028B4D8
+	.bss        start:0x802D5BB8 end:0x802D60D0
 
 game/GC_Font.cpp:
 	.text       start:0x800063A8 end:0x80006DD4

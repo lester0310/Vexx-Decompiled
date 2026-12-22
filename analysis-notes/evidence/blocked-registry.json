@@ -1283,12 +1283,12 @@
   },
   {
     "unit": "GC_Engine",
-    "matched": 5,
+    "matched": 3,
     "total": 30,
-    "class": "multi-function-recovery",
-    "matched_functions": 5,
+    "class": "function-order",
+    "matched_functions": 3,
     "total_functions": 30,
-    "notes": "NonMatching. Old stubs, not rewritten yet. See the unit page."
+    "notes": "NonMatching. All code recovered. Function order needs -finline-functions (not approved) and 12 constant bytes of a dropped function have no known source form. Counts are from verify_unit, which pairs by position. See the unit page."
   },
   {
     "unit": "GC_MemoryCard",

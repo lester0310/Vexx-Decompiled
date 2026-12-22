@@ -3128,5 +3128,45 @@
    "fn_80006DA8",
    "dtor"
   ]
+ ],
+ "GC_Engine.o": [
+  [
+   "safe_eng_set_render_mode",
+   "CLevel::UpdateLevelLoad"
+  ],
+  [
+   "_._8x_bitmap",
+   "fn_80134084"
+  ],
+  [
+   "_._11accum_timer",
+   "fn_8000D3C0"
+  ],
+  [
+   "__11accum_timer",
+   "fn_8000D390"
+  ],
+  [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
+   "__main",
+   "fn_8003E360"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80005B7C"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8028B4C4",
+   "fn_80006350",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_8028B4C4",
+   "fn_8000637C",
+   "dtor"
+  ]
  ]
 }
