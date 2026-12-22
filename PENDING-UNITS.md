@@ -14,10 +14,10 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
+- [ ] fog_debug_fonts_spatial_trees_suite | 97.4% | 314/350 fn | 84.6 KB | next: `fn_8012C6D0` 100.0% (500 B) | PS2 name: `CDefraggingMemoryManager::MakeBlockFree` (high)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] sdk_os_alarm | 92.7% | 5/9 fn | 1.7 KB | next: `fn_80030BB8` 99.9% (592 B) | blocked: multi-function-recovery
 - [ ] platform_game_main_loop_suite | 79.8% | 31/46 fn | 20.8 KB | next: `fn_8003A850` 97.6% (1.1 KB) | blocked: multi-function-recovery
-- [ ] fog_debug_fonts_spatial_trees_suite | 75.7% | 310/350 fn | 84.6 KB | next: `fn_8012C6D0` 100.0% (500 B) | PS2 name: `CDefraggingMemoryManager::MakeBlockFree` (high)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
