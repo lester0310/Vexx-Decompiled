@@ -1,67 +1,12 @@
 // Vexx (GJXP51) - timed test for a collision between two points
 // Range: 0x80218D2C - 0x8021914C
-#include "game/effect_timer.hpp"
-
-class CActor;
-class CLevel;
+#include "game/blocking_timer.hpp"
 
 extern "C" float lbl_8028AF1C[];  // 0.0f
-
-struct Vec3 {
-    float x, y, z;
-    Vec3() {}
-    void Set(float x_, float y_, float z_) {
-        z = z_;
-        y = y_;
-        x = x_;
-    }
-    Vec3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-};
-inline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline Vec3 operator*(const Vec3& a, float scale) { return Vec3(a.x * scale, a.y * scale, a.z * scale); }
-
-struct CCollision;
-struct ActorPtr {
-    int words[2];
-    CActor* target;
-    ActorPtr();
-    int IsNull() const { return !target; }
-    CActor* Link(CActor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
-    CActor* Get() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
-    CActor* operator->() const __asm__("__rf__17safe_ptrCFv");
-};
-
-// A point, on an actor or fixed in the world.
-struct Anchor {
-    ActorPtr actor;                 // 0
-    int followsActor;               // 12
-    Vec3 offset;                    // 16
-    void Set(CActor* actor_, const Vec3& offset_) {
-        actor.Link(actor_);
-        offset = offset_;
-    }
-};
 
 struct Color {
     unsigned char r, g, b, a;
     Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) { a = a_; r = r_; g = g_; b = b_; }
-};
-
-struct BlockingTimer : Timer {
-    CLevel* level;                  // 20
-    Anchor from;                    // 24
-    Anchor to;                      // 52
-    float radius;                   // 80
-    char unknown84[20];
-    float hitTime;                  // 104
-    char unknown108[80];
-    CCollision* hit;                // 188
-    int flags;                      // 192
-    BlockingTimer();
-    void Reset();
-    void Advance(float elapsed);
-    ~BlockingTimer();
 };
 
 struct DebugLines {
@@ -93,21 +38,21 @@ BlockingTimer::BlockingTimer() {
     flags = 0;
 }
 
-// 0x80218DE8
+// 0x80218DE8: runs the test once, then stops the timer
 void BlockingTimer::Advance(float) {
     if ((from.followsActor && from.actor.IsNull()) || (to.followsActor && to.actor.IsNull())) {
         hit = 0;
-        return;
+    } else {
+        Vec3 start = from.actor.IsNull() ? from.offset : WorldPosition__6CActorCFRC7vector3(from.actor.operator->(), from.offset);
+        Vec3 finish = to.actor.IsNull() ? to.offset : WorldPosition__6CActorCFRC7vector3(to.actor.operator->(), to.offset);
+        hit = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+            level, unknown84, from.actor.Get(), flags, start, finish - start, radius);
+        if (lbl_8030A908.Active()) {
+            Vec3 end = hit ? start + (finish - start) * hitTime : finish;
+            Color white(255, 255, 255, 255);
+        }
     }
-    Vec3 start = from.actor.IsNull() ? from.offset : WorldPosition__6CActorCFRC7vector3(from.actor.operator->(), from.offset);
-    Vec3 finish = to.actor.IsNull() ? to.offset : WorldPosition__6CActorCFRC7vector3(to.actor.operator->(), to.offset);
-    hit = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-        level, unknown84, from.actor.Get(), flags, start, finish - start, radius);
-    if (lbl_8030A908.Active()) {
-        Vec3 end = hit ? start + (finish - start) * hitTime : finish;
-        Color white(255, 255, 255, 255);
-        Stop();
-    }
+    Stop();
 }
 
 extern "C" {

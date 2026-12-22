@@ -1,8 +1,8 @@
 ---
 unit: game/blocking_collision_timer
 symbol: fn_80218D2C
-status: pending
-score: 3/4
+status: matched
+score: 4/4
 updated: 2026-12-22
 levers: []
 ---
@@ -16,10 +16,7 @@ Timed test for a blocking collision between two points, each on an actor or fixe
 ## Attempts
 
 - 2026-12-22: written from the disassembly. 3/4 match; `fn_80218DE8` is 150/155.
-
-## Blockers
-
-- `fn_80218DE8` (150/155): the table pointer of the closing virtual call is in `r11`; retail has it in `r9`. Everything else is equal.
-  - Local register allocation does not reuse a register whose life ended just before (`r9` holds the address of the debug colour). Retail reuses it, so a basic-block boundary, or one more instruction that a later pass removes, stands between the colour stores and the call.
-  - Saving the debug flag and testing it a second time around the colour gives `r9`, but leaves the second `cmpwi`/`beq` in the code.
-  - Ruled out: every order of the four colour stores (also with one repeated store), five colour constructors, 16 forms of the call, inline debug-draw helpers, colour destructor, `do`/`for`/`switch` around the colour, and the draw repeated in both arms of `hit`.
+- 2026-12-22: matched, 4/4. `Advance` always ends with `Stop()`: both the early "actor is gone" case and the case without debug drawing jump to that call, so it stands after
+  the `if`/`else`. The call was inside the debug block before, which also explained the `r9`/`r11` difference: retail has a block boundary there.
+- 2026-12-22: the class is in `blocking_timer.hpp` with `#pragma interface`. In the `.cpp`, the compiler emits a second virtual table (56 bytes) once the unit is linked.
+  `verify_unit` does not see this; only the `main.dol` checksum does.

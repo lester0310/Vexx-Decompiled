@@ -2455,7 +2455,7 @@ config.libs = [
             Object(NonMatching, "game/water_mesh_simulation.cpp"),
             Object(NonMatching, "game/camera_behavior_follow.cpp"),
             Object(Matching, "game/post_processing_effects.cpp"),
-            Object(NonMatching, "game/blocking_collision_timer.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/blocking_collision_timer.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/effect_timer.cpp"),
             Object(Matching, "game/fn_8021922C.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/fn_8021929C.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
