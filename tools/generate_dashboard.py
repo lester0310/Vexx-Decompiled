@@ -9,6 +9,10 @@ Adds (2026-12-19):
   - Recommended next-targets queue in the pending section
   - Drill-down links to analysis-notes/units/<name>/ note folders
   - --check mode for CI (fails on stale report or DOL mismatch)
+
+Adds (2026-12-22):
+  - Rewrites the README.md progress badges and table with the same figures
+    (see tools/readme_progress.py)
 """
 import argparse
 import datetime
@@ -18,6 +22,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from readme_progress import update_readme_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "build/GJXP51/report.json"
@@ -886,6 +893,20 @@ def main():
                            + "window.DASHBOARD_SPAN_TRENDS=" + json.dumps(span_trends, separators=(",", ":")) + ";\n",
                            encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))
+    readme_stats = {
+        "units_matched": completed_units, "units_total": len(units),
+        "fn_matched": functions_matched, "fn_total": functions_total,
+        "code_matched": game_matched, "code_total": game_total,
+        "dol_ok": dol_ok, "report_date": timestamp(REPORT).split(" ")[0],
+        "dol_units": integer(totals, "total_units"),
+        "dol_functions": integer(totals, "total_functions"),
+        "dol_code": integer(totals, "total_code"),
+    }
+    try:
+        changed = update_readme_file(readme_stats)
+        print("README.md progress {}".format("updated" if changed else "already current"))
+    except ValueError as error:
+        print("WARNING: README.md progress not updated: {}".format(error), file=sys.stderr)
     for span in spans:
         if span["excluded_edge_bytes"] or span["missing_sources"]:
             print("Span {}: {} edge bytes excluded, {} report/source entries unavailable".format(
