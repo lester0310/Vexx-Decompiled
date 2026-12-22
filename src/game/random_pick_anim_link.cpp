@@ -107,20 +107,25 @@ void fn_80130548(void* self) {
     }
     *(void**)self = 0;
 }
-extern void fn_8024B72C(void*, void*);
+extern void* fn_8024B72C(void*, void*);
+
+struct AnimLink {
+    int field0;
+    int field4;
+    int field8;
+    int list[4];
+};
 
 // 0x8013058C (72 bytes): fn_8013058C — CAnimLink ctor (suggested name): zero
-// self[0], self[4] and self[8], then init the container at self+12 via
-// fn_8024B72C(self+12, &slot); returns self.
+// self[0], self[4] and self[8], then construct the container at self+12 with
+// fn_8024B72C (a constructor, so it returns its object); returns self.
 void* fn_8013058C(void* self) {
-    volatile int* p = (volatile int*)self;
-    char a;
-    char* pa = &a;
-    p[2] = 0;
-    char* container = (char*)self + 12;
-    p[0] = 0;
-    p[1] = 0;
-    fn_8024B72C(container, pa);
+    AnimLink* link = (AnimLink*)self;
+    char allocator;
+    link->field0 = 0;
+    link->field4 = 0;
+    link->field8 = 0;
+    fn_8024B72C(link->list, &allocator);
     return self;
 }
 extern void fn_8024B56C(void*, int);

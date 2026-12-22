@@ -61,7 +61,10 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Square-root return copied to f13 before clamping | FPR allocation | Initialize the distance variable from the lower bound before assigning the call result | [Distance](../sessions/2026-12-16-player-recovery-and-distance.md) |
 | `lbzx` byte copy uses retail's base/index reversed (`lbzx r10,r11,r9` vs retail `lbzx r9,r11,r10`) | GCC's indexed-address expansion picks the pointer-typed operand as the base | Write the address as integer arithmetic with the offset first: `*(unsigned char*)(char*)((int)index * 4 + (int)base)` — the offset becomes the base register and the loaded base the index (`fn_8012E2C8`/`fn_8012E310` 18/18) | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
 | Byte-pack reads share a base address but the shared `add` flips operand order vs retail (ours `add r10,r8,r9` base+off, retail `add r10,r9,r8` off+base) | CSE of repeated `(off+k)+base` address expressions picks the base-first order | Hoist one base pointer `unsigned char* p = (unsigned char*)((int)off + (int)base);` and read `p[0]/p[1]/p[2]` instead of three separate `(off+k)+base` expressions; the single computation keeps retail's off+base `add` and the `lbzx`/`lbz` schedule (`fn_8013429C` 17/17) | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
-| Ctor zeroing stores all hoist above the `addi r3`/`addi r4` argument setup, breaking retail's store/addi interleave (14/18) | sched1 moves independent address computations above plain stores | Declare the field pointer `volatile int* p` and zero through it; the volatile stores pin the interleave (`fn_8013058C`, `fn_8012BD28` 18/18). A volatile store on a single field alone does not pin it | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
+| Ctor zeroing stores all hoist above the `addi r3`/`addi r4` argument setup, breaking retail's store/addi interleave (14/18) | The callee returns a pointer (a constructor returns `this`; `memset` returns its argument), which changes how the call is scheduled | Declare the callee as returning `void*` and write plain stores in field order. **Do not zero through `volatile int*`**: that older advice was a fake and has been removed from `fn_8013058C` and `fn_8012BD28` (2026-12-22) | [random_pick_anim_link](../units/random_pick_anim_link/index.md) |
+| Member-initialiser stores come out in an odd fixed order (for example 0x18, 4, 0xC, 8) | sched2 rotates plain stores; the last one often moves first | Try every order of plain stores before anything else; put all orders in one file as separate functions, one compile. `x = y = z = 0` stores right to left | [floating_physics](../units/floating_physics/index.md) |
+| Fields copied after an `operator=` call go through a register base; retail reads them straight from the stack | An inline wrapper around the external `operator=` ends constant folding in the inliner | Declare the real member: `T& operator=(const T&) __asm__("symbol");` | [effect](../units/effect/index.md) |
+| A 4-byte class local gets the first stack slot in retail and the last in ours, or the reverse | Without a user copy constructor it starts in a register and gets a slot last; with one it is in memory from the start | Add or remove the copy constructor (`effect` iterator: remove; `box_collision_part` color: add) | [effect](../units/effect/index.md) |
 | Two equal field loads in separate branches collapse to one | Late cross-jumping | Write the result inside each branch before a common exit | [Cliff orientation](../sessions/2026-12-16-player-mode-and-cliff.md) |
 | Indexed actor load and loop size use different base registers | Loop invariant motion | Recompute the list address independently for inline access and size, then derive the byte offset from the incremented index | [Actor lists](../sessions/2026-12-16-actor-list-loops.md) |
 | Initializer argument move precedes the mask load | Return register lifetime | Check whether the initializer returns its input pointer | [fn_80179684](../sessions/2026-12-16-vector-and-iterator.md) |
@@ -1084,11 +1087,9 @@ natural `base + index*4` form emits `lbzx r10,r11,r9` (base = loaded value,
 index = scaled), while retail has `lbzx r9,r11,r10`. Writing the load address
 as integer arithmetic, `(char*)((int)index * 4 + (int)base)`, flips the
 indexed-address expansion so the scaled offset is the base register and the
-loaded value the index (18/18). (2) *Volatile field pointer*: `fn_8013058C`
-and `fn_8012BD28` zero fields and then call a helper with `self+12`/`self+8`;
-plain stores let sched1 hoist both `addi` setups above the stores (14/18).
-Zeroing through a `volatile int* p` pins retail's store/addi interleave
-(`18/18`); making only one field volatile did not. Related batch-8 levers:
+loaded value the index (18/18). (2) *Volatile field
+pointer*: **withdrawn on 2026-12-22**. `fn_8013058C` and `fn_8012BD28` match with
+plain stores once the callee is declared as returning a pointer. Related batch-8 levers:
 a *single-exit null guard* for `Find*` searches, *per-branch volatile table
 reloads* plus splitting a mask/shift into two statements to keep a shared
 `slwi` tail (nibble functions), and a *precomputed `int* out`* to land a

@@ -1,17 +1,21 @@
 // Vexx (GJXP51) - sphere_zero
 // Address: 0x8012ECDC - 0x8012ECF8, 1 function.
 
-extern "C" {
-// 0x8012ECDC (28 bytes): Zero__6sphereFv — zero four floats loaded once from
-// the rodata label (retail store order descending); volatile pins the order.
-extern float lbl_8027018C;
+struct Vector {
+    float x, y, z;
+};
 
-void Zero__6sphereFv(void* self) {
-    float zero = lbl_8027018C;
-    volatile float* s = (volatile float*)self;
-    s[3] = zero;
-    s[2] = zero;
-    s[1] = zero;
-    s[0] = zero;
+struct Sphere {
+    Vector center;
+    float radius;
+};
+
+extern "C" {
+extern float lbl_8027018C; // 0.0f
+
+// 0x8012ECDC (28 bytes): Zero__6sphereFv — center and radius to zero.
+void Zero__6sphereFv(Sphere* self) {
+    self->center.x = self->center.y = self->center.z = lbl_8027018C;
+    self->radius = lbl_8027018C;
 }
 }

@@ -6,17 +6,25 @@ extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
 extern int fn_800B8098(void*, void*);
 extern float lbl_8026F68C;
 
+struct FloatingPhysics {
+    void* owner;
+    float field4;
+    float field8;
+    float fieldC;
+    float field10;
+    float field14;
+    float field18;
+};
+
 // 0x8012A600 (40 bytes): fn_8012A600 — CFloatingPhysics ctor: zero six floats
-// at offsets 4..0x18 from lbl_8026F68C (0.0); field 0 untouched. Self-return
-// keeps the base copy (mr r11,r3); retail store order 0x18,4,0xc,8,0x10,0x14.
-void* fn_8012A600(void* self) {
-    volatile float* p = (volatile float*)self;
-    p[6] = lbl_8026F68C;
-    p[1] = lbl_8026F68C;
-    p[3] = lbl_8026F68C;
-    p[2] = lbl_8026F68C;
-    p[4] = lbl_8026F68C;
-    p[5] = lbl_8026F68C;
+// at offsets 4..0x18 from lbl_8026F68C (0.0); field 0 untouched.
+void* fn_8012A600(FloatingPhysics* self) {
+    self->field4 = lbl_8026F68C;
+    self->fieldC = lbl_8026F68C;
+    self->field8 = lbl_8026F68C;
+    self->field10 = lbl_8026F68C;
+    self->field14 = lbl_8026F68C;
+    self->field18 = lbl_8026F68C;
     return self;
 }
 extern int lbl_8026F62C[];

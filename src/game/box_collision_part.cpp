@@ -327,34 +327,21 @@ int fn_80131448(void* self, const float* pt) {
     return res;
 }
 
-// 0x801314F4 (120 bytes): fn_801314F4 — build three stack buffers
-// (global-filled, doubled vector, arg field) and call fn_80130958.
-void fn_801314F4(void* self, void* arg) {
-    struct Vec {
-        volatile float x, y, z, w;
-    };
-    // Keep the color and both vectors together at offsets 0, 8 and 24.
-    struct Box {
-        int color;
-        int pad;
-        Vec origin;
-        float size[4];
-    } box;
-    box.color = *(int*)arg;
-    Vec* origin = &box.origin;
-    origin->x = 0.0f;
-    origin->z = 0.0f;
-    origin->y = 0.0f;
-    struct Extents {
-        float x;
-        volatile float y;
-        float z;
-    };
-    Extents* ext = (Extents*)((char*)self + 56);
-    box.size[0] = ext->x * 2.0f;
-    box.size[1] = ext->y * 2.0f;
-    box.size[2] = ext->z * 2.0f;
-    fn_80130958(origin, &box.size, &box.color);
+static inline SweepVec operator*(const SweepVec& v, float s) {
+    return SweepVec(v.x * s, v.y * s, v.z * s);
+}
+
+struct BoxColor {
+    int rgba;
+    BoxColor(const BoxColor& other) : rgba(other.rgba) {}
+};
+
+extern void draw_box(const SweepVec&, const SweepVec&, BoxColor) __asm__("fn_80130958");
+
+// 0x801314F4 (120 bytes): fn_801314F4 — draw the box, centered on the origin
+// and twice its half size, in the given color.
+void fn_801314F4(SweepBox* self, const BoxColor* color) {
+    draw_box(SweepVec(0.0f, 0.0f, 0.0f), self->size * 2.0f, *color);
 }
 
 // 0x8013156C (164 bytes): fn_8013156C — AABB vs sphere intersection test:

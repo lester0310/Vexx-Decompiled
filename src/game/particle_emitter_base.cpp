@@ -51,14 +51,19 @@ void fn_8012AEDC(void* self) {
     fn_80236174(self, 8, 1);
 }
 
+struct EmitterBase {
+    int field0;
+    int fields4[12];
+    int field34;
+    int field38;
+};
+
 // 0x8012AFD0 (64 bytes): fn_8012AFD0 — zero three fields, call the unit-local
-// helper fn_8012AEDC, return self. ProDG keeps self live across the call in a
-// callee-saved register (stmw/lmw frame); retail store order 0x38, 0x0, 0x34.
-void* fn_8012AFD0(void* self) {
-    volatile int* p = (volatile int*)self;
-    p[14] = 0;
-    p[0] = 0;
-    p[13] = 0;
+// helper fn_8012AEDC, return self.
+void* fn_8012AFD0(EmitterBase* self) {
+    self->field0 = 0;
+    self->field34 = 0;
+    self->field38 = 0;
     fn_8012AEDC(self);
     return self;
 }

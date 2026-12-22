@@ -18,6 +18,7 @@ levers: [named-literal-pool-order, rodata-ownership]
 - 2026-12-21: split into its own unit. `verify_unit.py` -> `13/14`. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
 - 2026-12-22: **matched**, `14/14`. `fn_8013031C`: the random scale is `const float scale = 1.0f / 32767.0f;` inside an inline `RandomUnit()`. Retail has that constant before the integer-conversion constants in the pool, which showed that it is named before the conversion; a literal in the expression swaps `f12` and `f13`. Owns `.rodata` 0x80270340-0x80270358.
+- 2026-12-22: `fn_8013058C`: removed the `volatile` pointer that pinned the store order; the list constructor returns its object, and the stores are plain and in field order. Still `14/14`.
 
 ## Blockers
 
