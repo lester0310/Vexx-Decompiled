@@ -1,4 +1,24 @@
 {
+ "actor_spatial_grid_morph_suite.o": [
+  [
+   "BytesReadFromAtrFiles__14CActorTypeList",
+   "CActorTypeList::BytesReadFromAtrFiles"
+  ],
+  [
+   "SetSpawnedBranchNumSegmentRange__10CLightningii",
+   "CLightning::SetSpawnedBranchNumSegmentRange"
+  ],
+  [
+   "SetBrowserTitleText__18CMemoryUnitManager",
+   "CMemoryUnitManager::SetBrowserTitleText"
+  ]
+ ],
+ "actor_skeletal_anim_tail_suite.o": [
+  [
+   "SetBlinkingStatus__13CAlphaManageri",
+   "CAlphaManager::SetBlinkingStatus"
+  ]
+ ],
  "mesh_animation_defaults.o": [
   [
    "SetAnimation__5CMeshRCi",

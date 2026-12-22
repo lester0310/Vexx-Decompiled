@@ -1,4 +1,4 @@
-// Mesh resources, splitting planes and time events (0x800FBB90–0x800FDF70).
+// Mesh resources, splitting planes and time events (0x800FBB90–0x800FDA48).
 
 class CMeshResource {
 public:
@@ -202,59 +202,5 @@ void fn_800FD594() {
 extern "C" {
 // 0x800FD858 (496 bytes): fn_800FD858
 void fn_800FD858() {
-}
-}
-
-extern "C" {
-// 0x800FDA48 (296 bytes): fn_800FDA48
-void fn_800FDA48() {
-}
-}
-
-extern "C" {
-// 0x800FDB70 (328 bytes): fn_800FDB70
-void fn_800FDB70() {
-}
-}
-
-extern "C" {
-// 0x800FDCB8 (72 bytes): Install__21UncompressedAnimationFUiUi
-void Install__21UncompressedAnimationFUiUi() {
-}
-}
-
-extern "C" {
-// 0x800FDD00 (40 bytes): fn_800FDD00
-void fn_800FDD00() {
-}
-}
-
-extern "C" {
-// 0x800FDD28 (68 bytes): fn_800FDD28
-void fn_800FDD28() {
-}
-}
-
-extern "C" {
-// 0x800FDD6C (36 bytes): fn_800FDD6C
-void fn_800FDD6C() {
-}
-}
-
-extern "C" {
-// 0x800FDD90 (208 bytes): __ct__Q221UncompressedAnimation6CCacheFUiUi
-void __ct__Q221UncompressedAnimation6CCacheFUiUi() {
-}
-}
-
-extern "C" {
-// 0x800FDE60 (252 bytes): fn_800FDE60
-void fn_800FDE60() {
-}
-}
-
-extern "C" {
-// 0x800FDF5C (20 bytes): fn_800FDF5C
-void fn_800FDF5C() {
 }
 }
