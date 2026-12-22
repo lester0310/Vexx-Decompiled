@@ -417,7 +417,8 @@ config.libs = [
             Object(NonMatching, "game/actor_spatial_grid_morph_suite.cpp"),
             Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp"),
             Object(Matching, "game/mesh_animation_defaults.cpp"),
-            Object(NonMatching, "game/mesh_resource_time_events.cpp"),
+            Object(Matching, "game/mesh_resource_time_events.cpp"),
+            Object(NonMatching, "game/morph_stream.cpp"),
             Object(Matching, "game/animation_frame_blocks.cpp"),
             Object(Matching, "game/splitting_planes.cpp"),
             # Both update methods reserve eight extra bytes per saved FPR.

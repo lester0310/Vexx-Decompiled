@@ -1,4 +1,14 @@
 {
+ "mesh_resource_time_events.o": [
+  [
+   "__ct__13CMeshResource",
+   "CMeshResource::__ct"
+  ],
+  [
+   "safe_material_list_ctor",
+   "CMaterialList::__ct"
+  ]
+ ],
  "splitting_planes.o": [
   [
    "Load__16CSplittingPlanesPv",
