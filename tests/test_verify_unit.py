@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from verify_unit import compare_function  # noqa: E402
+from verify_unit import compare_function, parse_section_pointers, same_data  # noqa: E402
 
 
 class ShiftedBranchTests(unittest.TestCase):
@@ -73,6 +73,26 @@ class ShiftedCalleeTests(unittest.TestCase):
 
     def test_unresolved_call_addend_is_not_a_self_call(self):
         self.assertEqual(self.compare('unresolved', '.text+0x0'), 1)
+
+
+class PointerDataTests(unittest.TestCase):
+    """Tables of pointers: compare where each word leads, not its placeholder bytes."""
+    symbols = '00000000 l    d  .rodata\t00000000 .rodata\n00000008 g     O .rodata\t00000004 lbl_name\n'
+    target = parse_section_pointers('00000000 R_PPC_ADDR32      lbl_name\n', symbols, '.rodata')
+
+    def pointers(self, value):
+        return parse_section_pointers('00000000 R_PPC_ADDR32      %s\n' % value, self.symbols, '.rodata')
+
+    def test_label_and_section_offset_are_the_same_place(self):
+        self.assertTrue(same_data(bytes(12), bytes([0, 0, 0, 8]) + bytes(8), self.target, self.pointers('.rodata+0x00000008')))
+
+    def test_other_place_or_symbol_fails(self):
+        for value in ('.rodata+0x00000004', 'lbl_other', 'lbl_name+0x00000004'):
+            self.assertFalse(same_data(bytes(12), bytes(12), self.target, self.pointers(value)))
+
+    def test_plain_bytes_must_still_match(self):
+        self.assertFalse(same_data(bytes(12), bytes(11) + b'\1', self.target, self.target))
+        self.assertFalse(same_data(bytes(12), bytes(12), self.target, {}))
 
 
 if __name__ == '__main__':

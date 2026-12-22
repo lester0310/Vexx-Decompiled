@@ -465,6 +465,7 @@ game/performance.cpp:
 
 game/tumbling_physics.cpp:
 	.text       start:0x80129BD0 end:0x8012A600
+	.rodata     start:0x8026F344 end:0x8026F5B8
 
 game/floating_physics.cpp:
 	.text       start:0x8012A600 end:0x8012A6E8

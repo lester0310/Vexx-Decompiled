@@ -156,14 +156,59 @@ def local_target(name):
     return int(m.group(1), 16) if (m and m.group(1)) else (0 if m else None)
 
 
+def section_pointers(path, section):
+    """Map the offset of each ADDR32 word in a section to where it points.
+
+    A target inside the section is ("", offset), so a local label and a section-relative
+    reference to the same place compare equal. Any other target is (symbol, addend).
+    """
+    relocs = subprocess.run([str(OBJDUMP), '-r', '-j', section, str(path)], capture_output=True, text=True, check=True).stdout
+    symbols = subprocess.run([str(OBJDUMP), '-t', str(path)], capture_output=True, text=True, check=True).stdout
+    return parse_section_pointers(relocs, symbols, section)
+
+
+def parse_section_pointers(relocs, symbols, section):
+    local = {section: 0}
+    for line in symbols.splitlines():
+        fields = line.split()
+        if len(fields) >= 4 and section in fields[1:-1] and re.fullmatch(r'[0-9a-fA-F]{8}', fields[0]):
+            local[fields[-1]] = int(fields[0], 16)
+    pointers = {}
+    for line in relocs.splitlines():
+        match = re.match(r'^([0-9a-fA-F]{8})\s+(\S+)\s+([^\s+]+)(?:\+0x([0-9a-fA-F]+))?$', line.strip())
+        if not match:
+            continue
+        name, addend = match.group(3), int(match.group(4) or '0', 16)
+        target = ('', local[name] + addend) if name in local else (name, addend)
+        pointers[int(match.group(1), 16)] = (match.group(2),) + target
+    return pointers
+
+
+def same_data(target_data, candidate_data, target_pointers, candidate_pointers):
+    """Equal bytes outside pointer words, and pointer words that lead to the same place."""
+    if len(target_data) != len(candidate_data) or target_pointers != candidate_pointers:
+        return False
+    if any(kind != 'R_PPC_ADDR32' for kind, _, _ in target_pointers.values()):
+        return target_data == candidate_data
+    a, b = bytearray(target_data), bytearray(candidate_data)
+    for offset in target_pointers:
+        a[offset:offset + 4] = b[offset:offset + 4] = bytes(4)
+    return a == b
+
+
 def matching_owned_rodata(target, compiled):
     """Map defined retail rodata symbols to offsets only if both full sections match."""
     try:
         target_data = read_section(target, '.rodata')
         candidate_data = read_section(compiled, '.rodata')
+        if not target_data:
+            return {}
+        # Pointer words hold unresolved addends, so compare where they lead instead.
+        if target_data != candidate_data and not same_data(
+                target_data, candidate_data,
+                section_pointers(target, '.rodata'), section_pointers(compiled, '.rodata')):
+            return {}
     except (subprocess.CalledProcessError, OSError):
-        return {}
-    if not target_data or target_data != candidate_data:
         return {}
     output = subprocess.run([str(OBJDUMP), '-t', str(target)], capture_output=True, text=True, check=True).stdout
     owned = {}

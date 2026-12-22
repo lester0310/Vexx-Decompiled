@@ -1,33 +1,9 @@
 // Vexx (GJXP51) - tumbling_physics
 // Address: 0x80129BD0 - 0x8012A600, 7 functions.
 
-extern "C" {
-extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
-extern const float lbl_8026F344;
-
-// 0x80129BD0 (192 bytes): fn_80129BD0 — initialize 10 vec3 members at
-// self+0x4..0x70 to lbl_8026F344 and return self.
-void* fn_80129BD0(void* self) {
-    float z = lbl_8026F344;
-    char* p = (char*)self;
-    float* v0 = (float*)(p + 0x04); v0[2] = z; v0[1] = z; v0[0] = z;
-    float* v1 = (float*)(p + 0x10); v1[2] = z; v1[1] = z; v1[0] = z;
-    float* v2 = (float*)(p + 0x1c); v2[2] = z; v2[1] = z; v2[0] = z;
-    float* v3 = (float*)(p + 0x28); v3[2] = z; v3[1] = z; v3[0] = z;
-    float* v4 = (float*)(p + 0x34); v4[2] = z; v4[1] = z; v4[0] = z;
-    float* v5 = (float*)(p + 0x40); v5[2] = z; v5[1] = z; v5[0] = z;
-    float* v6 = (float*)(p + 0x4c); v6[2] = z; v6[1] = z; v6[0] = z;
-    float* v7 = (float*)(p + 0x58); v7[2] = z; v7[1] = z; v7[0] = z;
-    float* v8 = (float*)(p + 0x64); v8[2] = z; v8[1] = z; v8[0] = z;
-    float* v9 = (float*)(p + 0x70); v9[2] = z; v9[1] = z; v9[0] = z;
-    return self;
-}
-extern float x_ModAngle2__Ff(float);
-extern void fn_8012A390(void*);
-}
-
 struct AngularVec {
     float x, y, z;
+    void Zero() { x = y = z = 0.0f; }
 };
 
 struct AngularPhysics {
@@ -36,16 +12,56 @@ struct AngularPhysics {
     AngularVec velocity, force, minAngle, maxAngle, bounce;
 };
 
+struct CProperty {
+    const char* name;
+    int type;
+    int offset;
+    const float* scale;
+};
+
+extern "C" {
+extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const CProperty*);
+extern int fn_800B8098(void*, const CProperty*);
+extern float x_ModAngle2__Ff(float);
+extern void fn_8012A390(AngularPhysics*);
+
+// 0x80129BD0 (192 bytes): fn_80129BD0 — CAngularPhysics constructor: clear the vectors.
+AngularPhysics* fn_80129BD0(AngularPhysics* self) {
+    self->inertia.Zero();
+    self->maxVelocity.Zero();
+    self->friction.Zero();
+    self->spring.Zero();
+    self->field34.Zero();
+    self->velocity.Zero();
+    self->force.Zero();
+    self->minAngle.Zero();
+    self->maxAngle.Zero();
+    self->bounce.Zero();
+    return self;
+}
+}
+
 static inline int IsMovable(float inertia) { return inertia > 0.0f && inertia < 1e+30f; }
 
 static inline float AngleMin(float a, float b) { return a <= b ? a : b; }
 
 static inline float AngleMax(float a, float b) { return a >= b ? a : b; }
 
+static inline void BounceAxis(float& velocity, const float& bounce, float past, float inside) {
+    if (!(past >= 0.0f)) {
+        float depth = -past;
+        if (inside < 0.0f) inside = -inside;
+        if (!(depth >= inside)) velocity = -velocity * bounce;
+    }
+}
+
+static inline bool IsMovableAxis(float inertia) { return inertia > 0.0f && inertia < 1e+30f; }
+
 extern "C" {
 // 0x80129C90 (1792 bytes): fn_80129C90 — CAngularPhysics::Update: apply spring force,
 // friction and angle limits to each axis, then clear the forces and clamp.
 void fn_80129C90(AngularPhysics* self, const AngularVec* angles, float dt) {
+    const float springDamping = 0.8f, velocityDamping = 0.98f;
     if (IsMovable(self->inertia.x)) {
         float angle = angles->x;
         while (angle >= 3.1415927f) angle -= 6.2831855f;
@@ -55,8 +71,8 @@ void fn_80129C90(AngularPhysics* self, const AngularVec* angles, float dt) {
             float push = self->spring.x * angle;
             self->force.x += push * dt;
             if (push * self->velocity.x <= 0.0f) {
-                self->force.x *= 0.8f;
-                self->velocity.x *= 0.98f;
+                self->force.x *= springDamping;
+                self->velocity.x *= velocityDamping;
             }
         }
         float inverse = 1.0f / self->inertia.x;
@@ -68,23 +84,11 @@ void fn_80129C90(AngularPhysics* self, const AngularVec* angles, float dt) {
         }
         float zero = 0.0f;
         if (self->minAngle.x != zero || self->maxAngle.x != zero) {
-            float past, inside;
             if (self->velocity.x < zero) {
-                past = x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.x));
-                inside = angle - x_ModAngle2__Ff(self->maxAngle.x);
+            BounceAxis(self->velocity.x, self->bounce.x, x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.x)), x_ModAngle2__Ff(angle - x_ModAngle2__Ff(self->maxAngle.x)));
             } else if (self->velocity.x > zero) {
-                past = x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.x) - angle);
-                inside = x_ModAngle2__Ff(-self->minAngle.x) - angle;
-            } else {
-                goto next_x;
+            BounceAxis(self->velocity.x, self->bounce.x, x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.x) - angle), x_ModAngle2__Ff(x_ModAngle2__Ff(-self->minAngle.x) - angle));
             }
-            inside = x_ModAngle2__Ff(inside);
-            if (!(past >= zero)) {
-                float depth = -past;
-                if (inside < zero) inside = -inside;
-                if (!(depth >= inside)) self->velocity.x = -self->velocity.x * self->bounce.x;
-            }
-next_x:;
         }
     }
     if (IsMovable(self->inertia.y)) {
@@ -96,8 +100,8 @@ next_x:;
             float push = self->spring.y * angle;
             self->force.y += push * dt;
             if (push * self->velocity.y <= 0.0f) {
-                self->force.y *= 0.8f;
-                self->velocity.y *= 0.98f;
+                self->force.y *= springDamping;
+                self->velocity.y *= velocityDamping;
             }
         }
         float inverse = 1.0f / self->inertia.y;
@@ -109,23 +113,11 @@ next_x:;
         }
         float zero = 0.0f;
         if (self->minAngle.y != zero || self->maxAngle.y != zero) {
-            float past, inside;
             if (self->velocity.y < zero) {
-                past = x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.y));
-                inside = angle - x_ModAngle2__Ff(self->maxAngle.y);
+            BounceAxis(self->velocity.y, self->bounce.y, x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.y)), x_ModAngle2__Ff(angle - x_ModAngle2__Ff(self->maxAngle.y)));
             } else if (self->velocity.y > zero) {
-                past = x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.y) - angle);
-                inside = x_ModAngle2__Ff(-self->minAngle.y) - angle;
-            } else {
-                goto next_y;
+            BounceAxis(self->velocity.y, self->bounce.y, x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.y) - angle), x_ModAngle2__Ff(x_ModAngle2__Ff(-self->minAngle.y) - angle));
             }
-            inside = x_ModAngle2__Ff(inside);
-            if (!(past >= zero)) {
-                float depth = -past;
-                if (inside < zero) inside = -inside;
-                if (!(depth >= inside)) self->velocity.y = -self->velocity.y * self->bounce.y;
-            }
-next_y:;
         }
     }
     if (IsMovable(self->inertia.z)) {
@@ -137,8 +129,8 @@ next_y:;
             float push = self->spring.z * angle;
             self->force.z += push * dt;
             if (push * self->velocity.z <= 0.0f) {
-                self->force.z *= 0.8f;
-                self->velocity.z *= 0.98f;
+                self->force.z *= springDamping;
+                self->velocity.z *= velocityDamping;
             }
         }
         float inverse = 1.0f / self->inertia.z;
@@ -150,115 +142,115 @@ next_y:;
         }
         float zero = 0.0f;
         if (self->minAngle.z != zero || self->maxAngle.z != zero) {
-            float past, inside;
             if (self->velocity.z < zero) {
-                past = x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.z));
-                inside = angle - x_ModAngle2__Ff(self->maxAngle.z);
+            BounceAxis(self->velocity.z, self->bounce.z, x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.z)), x_ModAngle2__Ff(angle - x_ModAngle2__Ff(self->maxAngle.z)));
             } else if (self->velocity.z > zero) {
-                past = x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.z) - angle);
-                inside = x_ModAngle2__Ff(-self->minAngle.z) - angle;
-            } else {
-                goto next_z;
+            BounceAxis(self->velocity.z, self->bounce.z, x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.z) - angle), x_ModAngle2__Ff(x_ModAngle2__Ff(-self->minAngle.z) - angle));
             }
-            inside = x_ModAngle2__Ff(inside);
-            if (!(past >= zero)) {
-                float depth = -past;
-                if (inside < zero) inside = -inside;
-                if (!(depth >= inside)) self->velocity.z = -self->velocity.z * self->bounce.z;
-            }
-next_z:;
         }
     }
     AngularVec& force = self->force;
     force.x = force.y = force.z = 0.0f;
     fn_8012A390(self);
 }
-extern float lbl_8026F590;
+}
 
-// 0x8012A390 (184 bytes): fn_8012A390 — clamp self->f[16..18] to [-lim, +lim]
-// Skip an axis when its limit at self->f[4..6] compares <= lbl_8026F590.
-void fn_8012A390(void* self) {
-    float* f = (float*)self;
-    if (!(f[4] <= *(volatile float*)&lbl_8026F590)) {
-        if (f[16] > f[4]) {
-            f[16] = f[4];
-        } else if (f[16] < -f[4]) {
-            f[16] = -f[4];
+static const float degreesToRadians = 0.017453292f;
+static const float springScale = 636.61975f;
+static const float inertiaScale = 1e+03f;
+
+// Property names, type (13 = float), field offset and unit scale.
+extern const CProperty lbl_8026F430[] = {
+    {"SpinIX", 13, 0x4, &inertiaScale},  // inertia.x
+    {"SpinMaxSX", 13, 0x10, &degreesToRadians},  // maxVelocity.x
+    {"SpinFTX", 13, 0x1c, &inertiaScale},  // friction.x
+    {"SpinSTX", 13, 0x28, &springScale},  // spring.x
+    {"SpinMinX", 13, 0x58, &degreesToRadians},  // minAngle.x
+    {"SpinMaxX", 13, 0x64, &degreesToRadians},  // maxAngle.x
+    {"SpinCEX", 13, 0x70, 0},  // bounce.x
+    {"SpinIY", 13, 0x8, &inertiaScale},  // inertia.y
+    {"SpinMaxSY", 13, 0x14, &degreesToRadians},  // maxVelocity.y
+    {"SpinFTY", 13, 0x20, &inertiaScale},  // friction.y
+    {"SpinSTY", 13, 0x2c, &springScale},  // spring.y
+    {"SpinMinY", 13, 0x5c, &degreesToRadians},  // minAngle.y
+    {"SpinMaxY", 13, 0x68, &degreesToRadians},  // maxAngle.y
+    {"SpinCEY", 13, 0x74, 0},  // bounce.y
+    {"SpinIZ", 13, 0xc, &inertiaScale},  // inertia.z
+    {"SpinMaxSZ", 13, 0x18, &degreesToRadians},  // maxVelocity.z
+    {"SpinFTZ", 13, 0x24, &inertiaScale},  // friction.z
+    {"SpinSTZ", 13, 0x30, &springScale},  // spring.z
+    {"SpinMinZ", 13, 0x60, &degreesToRadians},  // minAngle.z
+    {"SpinMaxZ", 13, 0x6c, &degreesToRadians},  // maxAngle.z
+    {"SpinCEZ", 13, 0x78, 0},  // bounce.z
+    {0, 0, 0, 0},
+};
+
+extern "C" {
+// 0x8012A390 (184 bytes): fn_8012A390 — limit each velocity to its maximum; an axis
+// without a positive maximum is not limited.
+void fn_8012A390(AngularPhysics* self) {
+    if (!(self->maxVelocity.x <= 0.0f)) {
+        if (self->velocity.x > self->maxVelocity.x) {
+            self->velocity.x = self->maxVelocity.x;
+        } else if (self->velocity.x < -self->maxVelocity.x) {
+            self->velocity.x = -self->maxVelocity.x;
         }
     }
-    if (!(f[5] <= *(volatile float*)&lbl_8026F590)) {
-        if (f[17] > f[5]) {
-            f[17] = f[5];
-        } else if (f[17] < -f[5]) {
-            f[17] = -f[5];
+    if (!(self->maxVelocity.y <= 0.0f)) {
+        if (self->velocity.y > self->maxVelocity.y) {
+            self->velocity.y = self->maxVelocity.y;
+        } else if (self->velocity.y < -self->maxVelocity.y) {
+            self->velocity.y = -self->maxVelocity.y;
         }
     }
-    if (!(f[6] <= *(volatile float*)&lbl_8026F590)) {
-        if (f[18] > f[6]) {
-            f[18] = f[6];
-        } else if (f[18] < -f[6]) {
-            f[18] = -f[6];
+    if (!(self->maxVelocity.z <= 0.0f)) {
+        if (self->velocity.z > self->maxVelocity.z) {
+            self->velocity.z = self->maxVelocity.z;
+        } else if (self->velocity.z < -self->maxVelocity.z) {
+            self->velocity.z = -self->maxVelocity.z;
         }
     }
 }
-extern int fn_800B8098(void*, void*);
-extern int lbl_8026F430[];
 
-// 0x8012A448 (56 bytes): fn_8012A448 — IsProperty: dispatches through
-// fn_800B8098 with the AngularPhysics property-table label; bool result via
-// cmpwi/li/bne/li.
+// 0x8012A448 (56 bytes): fn_8012A448 — IsProperty: is this one of the angular
+// physics properties?
 int fn_8012A448(void* self, void* parser) {
     return fn_800B8098(self, lbl_8026F430) != 0;
 }
-extern float lbl_8026F594;
-extern float lbl_8026F598;
-extern float lbl_8026F59C;
-extern float lbl_8026F5A0;
 
-static inline bool angular_in_range(float v) {
-    return v > lbl_8026F594 && v < lbl_8026F598;
-}
-
-// 0x8012A480 (172 bytes): fn_8012A480 — return 1 if none of self->f[1..3] are
-// strictly inside (lbl_8026F594, lbl_8026F598).
-int fn_8012A480(void* self) {
-    float* f = (float*)self;
+// 0x8012A480 (172 bytes): fn_8012A480 — true if no axis can move.
+int fn_8012A480(AngularPhysics* self) {
     int any = 0;
-    if (angular_in_range(f[1]) || angular_in_range(f[2]) || angular_in_range(f[3])) {
+    if (IsMovableAxis(self->inertia.x) || IsMovableAxis(self->inertia.y) || IsMovableAxis(self->inertia.z)) {
         any = 1;
     }
     return any ^ 1;
 }
 
-// 0x8012A52C (172 bytes): fn_8012A52C — parse AngularPhysics property; if
-// matched, clamp self->f[4..6] <= lbl_8026F59C to lbl_8026F5A0.
-int fn_8012A52C(void* self, void* parser) {
+// 0x8012A52C (172 bytes): fn_8012A52C — parse one property; a maximum velocity that
+// is not positive becomes one full turn.
+int fn_8012A52C(AngularPhysics* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026F430) != 0) {
-        float thresh = lbl_8026F59C;
         result = 1;
-        if (*(float*)((char*)self + 16) <= thresh) {
-            *(float*)((char*)self + 16) = lbl_8026F5A0;
-        }
-        if (*(float*)((char*)self + 20) <= thresh) {
-            *(float*)((char*)self + 20) = lbl_8026F5A0;
-        }
-        if (*(float*)((char*)self + 24) <= thresh) {
-            *(float*)((char*)self + 24) = lbl_8026F5A0;
-        }
+        if (self->maxVelocity.x <= 0.0f) self->maxVelocity.x = 6.2831855f;
+        if (self->maxVelocity.y <= 0.0f) self->maxVelocity.y = 6.2831855f;
+        if (self->maxVelocity.z <= 0.0f) self->maxVelocity.z = 6.2831855f;
     }
     return result;
 }
-extern const float lbl_8026F5A4;
-extern const float lbl_8026F5A8;
 
-// 0x8012A5D8 (40 bytes): __ct__16CTumblingPhysicsFv
-void* __ct__16CTumblingPhysicsFv(void* self) {
-    float* f = (float*)self;
-    f[0] = lbl_8026F5A4;
-    f[1] = lbl_8026F5A8;
-    f[2] = lbl_8026F5A8;
-    f[3] = lbl_8026F5A8;
+struct TumblingPhysics {
+    float w;
+    float x, y, z;
+};
+
+// 0x8012A5D8 (40 bytes): __ct__16CTumblingPhysicsFv — identity rotation.
+void* __ct__16CTumblingPhysicsFv(TumblingPhysics* self) {
+    self->w = 1.0f;
+    self->x = 0.0f;
+    self->y = 0.0f;
+    self->z = 0.0f;
     return self;
 }
 }
