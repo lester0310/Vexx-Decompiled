@@ -7904,7 +7904,62 @@ void fn_801319D8() {
 extern "C" {
 // 0x80131D00 (1412 bytes): fn_80131D00
 void fn_80131D00() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    // S3TC block with interpolated 8-bit alpha (16 bytes): two end points and
+    // sixteen 3-bit codes, then the colour block.
+    unsigned int stride = 0;
+    if (lbl_8030AC30 != 0) {
+        stride = (lbl_8030AC34 - lbl_8030AC2C) / lbl_8030AC30;
+    }
+    int offset = (lbl_8030AC30 / 4) * (stride >> 2) * 16 + (lbl_8030AC2C / 4) * 16;
+    int colorOffset = offset + 8;
+    int base = lbl_8030AC38;
+    const unsigned short* alphaBlock = (const unsigned short*)(base + offset);
+    const unsigned short* block = (const unsigned short*)(base + colorOffset);
+    TexelVec q[4];
+    unsigned char a[8];
+    a[0] = ((const unsigned char*)alphaBlock)[0];
+    a[1] = ((const unsigned char*)alphaBlock)[1];
+    unsigned short c0 = block[0], c1 = block[1];
+    q[0].x = (c0 >> 8) & 0xf8;
+    q[0].y = (c0 >> 3) & 0xfc;
+    q[0].z = (c0 << 3) & 0xf8;
+    q[1].x = (c1 >> 8) & 0xf8;
+    q[1].y = (c1 >> 3) & 0xfc;
+    q[1].z = (c1 << 3) & 0xf8;
+    q[2] = (q[0] * 2.0f + q[1]) / 3.0f;
+    q[3] = (q[0] + q[1] * 2.0f) / 3.0f;
+    if (a[0] > a[1]) {
+        a[2] = (6 * a[0] + a[1] + 3) / 7;
+        a[3] = (5 * a[0] + 2 * a[1] + 3) / 7;
+        a[4] = (4 * a[0] + 3 * a[1] + 3) / 7;
+        a[5] = (3 * a[0] + 4 * a[1] + 3) / 7;
+        a[6] = (2 * a[0] + 5 * a[1] + 3) / 7;
+        a[7] = (a[0] + 6 * a[1] + 3) / 7;
+    } else {
+        a[2] = (4 * a[0] + a[1] + 2) / 5;
+        a[3] = (3 * a[0] + 2 * a[1] + 2) / 5;
+        a[4] = (2 * a[0] + 3 * a[1] + 2) / 5;
+        a[5] = (a[0] + 4 * a[1] + 2) / 5;
+        a[6] = 0;
+        a[7] = 255;
+    }
+    block += 2;
+    alphaBlock++;
+    const unsigned char* rows = (const unsigned char*)block;
+    unsigned int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
+    unsigned int bit = ((lbl_8030AC30 & 3) * 4 + (lbl_8030AC2C & 3)) * 3;
+    lbl_8030AC3C = ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+                   (unsigned short)(int)q[k].z;
+    // The 3-bit code can cross a halfword, so read 32 bits around it.
+    if (bit <= 15) {
+        k = alphaBlock[0] | (alphaBlock[1] << 16);
+    } else {
+        bit -= 16;
+        k = alphaBlock[1] | (alphaBlock[2] << 16);
+    }
+    k >>= bit;
+    k &= 7;
+    lbl_8030AC3C |= a[k] << 24;
 }
 }
 

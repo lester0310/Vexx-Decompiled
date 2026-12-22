@@ -472,6 +472,17 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
     `f(self, begin(list))`, with `begin` returning a 4-byte iterator by value, gives
     retail's stack slots. The order of the node field stores is left.
 
+- 2026-12-21 — Wrote the empty stub **fn_80131D00** (353 instructions): exact code on all
+  353, literal-only because the unit does not own its `.rodata` yet. Strict stays
+  **296/350**, literal-only 13 → 14, 0 asm, DOL SHA-1 OK. 13 empty stubs are left.
+  - It decodes one pixel of an S3TC block with interpolated 8-bit alpha (DXT5 layout).
+  - Levers (60 → 0): one `const unsigned short*` for the alpha block, advanced with `++`
+    (a second `codes` pointer gives a new register); the colour index `k` is reused for
+    the 3-bit alpha code and is `unsigned int`.
+  - **fn_801319D8** stays at 1 (`or r10,r7,r10` in retail, `or r10,r10,r7` in ours). About
+    70 spellings of the final OR (operand order, types, an inline helper, storing the
+    global twice) did not swap it.
+
 ## Blockers
 
 - x_sqrt__Ff / x_1oversqrt__Ff: square root and reciprocal square root
