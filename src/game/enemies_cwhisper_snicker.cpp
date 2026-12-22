@@ -52,7 +52,6 @@ void addToCounter(Counter*, int);
 }
 
 struct Whisper : Creature {
-    int word1368[8];
     int glowing;                    // 1400
 };
 

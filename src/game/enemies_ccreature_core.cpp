@@ -1,588 +1,610 @@
-// Vexx (GJXP51) - Span Area 2: enemies_ccreature_core
-// Address: 0x801CE084 - 0x801CF960 (size 0x18DC)
-// Functions: 84 functions
+// Vexx (GJXP51) - Enemies: creature core, shared by every enemy class
+// Range: 0x801CE084 - 0x801CF960 (6364 bytes, 84 functions)
+#include "game/creature.hpp"
 
-class CCreature {
-public:
-    void CopyStateFrom();
-    void HandleFailedStep();
-    void ExitApproachMode();
-    void ExitRecoverMode();
-    void EnterReturnMode();
-    void SetAnimationOverlayPlayListBegin();
-    void SetNumberOfReincarnationsLeft();
-    void SetOriginatingActorId();
+extern "C" {
+int fn_801CE084(Creature*) { return 1; }
+
+void fn_801CE08C(Creature* self, const Vec3* home) {
+    self->hasHome = true;
+    self->home = *home;
+    self->V76(15);
+}
+
+float fn_801CE0EC(Creature* self) {
+    Animation* animation = self->animation;
+    float value;
+    if (animation) {
+        float scale = self->bodyScale;
+        float base = animation->speed;
+        value = base + self->moveFactor * scale;
+    } else {
+        value = 0.0f;
+    }
+    return value;
+}
+
+float fn_801CE118(Creature* self) {
+    Animation* animation = self->animation;
+    float value;
+    if (animation) {
+        float scale = self->bodyScale;
+        float base = animation->weight;
+        value = base + self->liftFactor * scale;
+    } else {
+        value = 0.0f;
+    }
+    return value;
+}
+
+float fn_801CE144(Creature* self) {
+    Animation* animation = self->animation;
+    float value;
+    if (animation) {
+        float scale = self->bodyScale;
+        float base = animation->turn;
+        value = base + self->turnFactor * scale;
+    } else {
+        value = 0.0f;
+    }
+    return value;
+}
+
+void fn_801CE170(Creature* self) { self->V143(&self->position); }
+
+extern const float lbl_80284308;
+const float lbl_80284308 = 0.0f;
+
+float fn_801CC9C4(Creature*);
+int ContainsPoint__7CRegionCFRC7vector3(Region*, const Vec3*);
+
+inline float squaredGap(const Vec3& a, const Vec3& b) {
+    float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+    return x * x + y * y + z * z;
+}
+
+// 0x801CE1A8: is the point outside this creature's home range or region?
+bool fn_801CE1A8(Creature* self, const Vec3& target) {
+    Vec3 point = target;
+    const Vec3& origin = self->origin;
+    float squared = squaredGap(point, origin);
+    float reach = self->range.reachScale * fn_801CC9C4(self) + self->range.reach;
+    bool outside = false;
+    if (squared >= reach * reach || (self->range.region && !ContainsPoint__7CRegionCFRC7vector3(self->range.region, &point)))
+        outside = true;
+    return outside;
+}
+
+void fn_801CE270(Creature* self, Creature* copy) { copy->copies = self->copies + 1; }
+
+struct AttackHit { int words[25]; int force; };
+struct AttackSource { void* word0; void* attack; };
+struct PlayerActor : ActorBase {
+    char pad608[1384];
+    int attacks;                    // 1992
 };
+int fn_800C0D70(Creature*, ActorBase*, Collision*);
+Vec3 SourcePosition__10CCollisionCFv(Collision*);
+AttackSource* fn_80167288(int*, AttackHit&, PlayerActor*, const Vec3&, Creature*);
+void fn_8016527C(void*, Creature*, int*, int, PlayerActor*);
+
+inline bool isPlayer(ActorBase* actor) {
+    bool player = true;
+    if (!(actor->kinds & 8))
+        player = false;
+    return player;
+}
+
+int fn_801CE280(Creature* self, PlayerActor* actor, Collision* collision) {
+    int result = fn_800C0D70(self, actor, collision);
+    if (isPlayer(actor)) {
+        AttackHit hit;
+        AttackHit& found = hit;
+        AttackSource* attack = fn_80167288(&actor->attacks, found, actor, SourcePosition__10CCollisionCFv(collision), self);
+        if (!attack)
+            self->V114(actor, collision);
+        else
+            fn_8016527C(attack->attack, self, &hit.words[6], found.force, actor);
+    }
+    return result;
+}
+
+void CCreature_SetOriginatingActorId(Creature*, int);
+ActorBase* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+Associates* AddAssociatesIntermediate(Creature*);
+void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, ActorBase*);
+void fn_800D6C58(Creature*, float);
+void fn_800D6D0C(Creature*, float);
+
+void CCreature_CopyStateFrom(Creature* self, const Creature* other) {
+    CCreature_SetOriginatingActorId(self, other->actorId);
+    self->point488 = other->point488;
+    ActorBase* associate = other->associates ? __opP6CActor__Ct8safe_ptr1Z6CActor(&other->associates->actor) : 0;
+    link__t8safe_ptr1Z6CActorP6CActor(&AddAssociatesIntermediate(self)->actor, associate);
+    self->value1120 = other->value1120;
+    fn_800D6C58(self, other->fadeIn);
+    fn_800D6D0C(self, other->fadeOut);
+    self->settings620 = other->settings620;
+    self->value920 = other->value920;
+}
+
+void CCreature_HandleEntryIntoWater(Creature*);
+void fn_800D3870(Creature*, ActorBase*);
+
+void fn_801CE400(Creature* self, ActorBase* water) {
+    if (!self->InWater() && water->FloatingDepth() > 0.0f)
+        CCreature_HandleEntryIntoWater(self);
+    fn_800D3870(self, water);
+}
+
+extern int lbl_802A7A00;
+void fn_801C9414(Creature*, Creature*);
+void fn_801CE4FC(Creature*, Creature*, int);
+
+void fn_801CE478(Creature* self, Creature* other) {
+    if (other->InvulnerableTime() == 0.0f && !lbl_802A7A00) {
+        fn_801C9414(self, other);
+        fn_801CE4FC(self, other, 0);
+    }
+}
+
+struct DamageInfo {
+    float amount;
+    int kind;
+    ActorBase* source;
+    int words[2];
+};
+DamageInfo* __11CDamageInfofi(DamageInfo*, float, int);
+
+void fn_801CE4FC(Creature* self, Creature* other, int kind) {
+    if (self->contactDamage > 0.0f) {
+        DamageInfo info;
+        __11CDamageInfofi(&info, self->contactDamage, kind);
+        DamageInfo* damage = &info;
+        damage->source = self;
+        other->V59(damage, 1);
+        self->contactTimer = self->contactInterval;
+    }
+}
+
+void fn_801CE574(Creature* self, int, int value) { self->word916 = value; }
+
+void fn_801CE57C(Creature* self) {
+    if (!self->dying)
+        self->V107();
+}
+
+void fn_801CE5C0(Creature* self) {
+    self->collisionKinds |= 8;
+    self->collisionMask &= ~8;
+    self->value928 = 0.0f;
+}
+
+void fn_801CE5E8(Creature* self, float value) {
+    self->value928 = value;
+    self->collisionKinds &= ~8;
+    self->collisionMask |= 8;
+}
 
-extern "C" {
-// 0x801CE084 (8 bytes): fn_801CE084
-void fn_801CE084() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE08C (96 bytes): fn_801CE08C
-void fn_801CE08C() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE0EC (44 bytes): fn_801CE0EC
-void fn_801CE0EC() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE118 (44 bytes): fn_801CE118
-void fn_801CE118() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE144 (44 bytes): fn_801CE144
-void fn_801CE144() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE170 (56 bytes): fn_801CE170
-void fn_801CE170() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE1A8 (200 bytes): fn_801CE1A8
-void fn_801CE1A8() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE270 (16 bytes): fn_801CE270
-void fn_801CE270() {
-    // CCreature core behavior routine
-}
-}
-
-extern "C" {
-// 0x801CE280 (200 bytes): fn_801CE280
-void fn_801CE280() {
-    // CCreature core behavior routine
-}
-}
+int fn_801983CC(Creature* player);
 
-// 0x801CE348 (184 bytes): CCreature::CopyStateFrom
-void CCreature::CopyStateFrom() {
-    // CCreature core behavior state machine
+// 0x801CE608: is this creature immune to a kind of damage right now?
+int fn_801CE608(Creature* self, int kind) {
+    switch (self->ModeId()) {
+    case 9:
+    case 10:
+        return 1;
+    }
+    int immune;
+    switch (kind) {
+    case 4:
+    case 7:
+    case 10:
+        immune = self->immuneToFire;
+        break;
+    case 3:
+    case 5:
+    case 8:
+        immune = self->immuneToImpact;
+        break;
+    case 1:
+        immune = fn_801983CC(Player__6CLevelCFi(self->level, 0));
+        break;
+    default:
+        immune = 0;
+        break;
+    }
+    return immune;
 }
 
-extern "C" {
-// 0x801CE400 (120 bytes): fn_801CE400
-void fn_801CE400() {
-    // CCreature core behavior routine
-}
-}
+void fn_801C9EF0(Creature*, int);
+void fn_800C2F34(Creature*, int, ActorBase*, int);
 
-extern "C" {
-// 0x801CE478 (132 bytes): fn_801CE478
-void fn_801CE478() {
-    // CCreature core behavior routine
+void CCreature_HandleFailedStep(Creature* self, int step, ActorBase* actor, int flags) {
+    if (self->reportsFailedSteps)
+        fn_801C9EF0(self, actor->kinds);
+    fn_800C2F34(self, step, actor, flags);
 }
-}
 
-extern "C" {
-// 0x801CE4FC (120 bytes): fn_801CE4FC
-void fn_801CE4FC() {
-    // CCreature core behavior routine
-}
-}
+int fn_801CE720(Creature*) { return 0; }
 
-extern "C" {
-// 0x801CE574 (8 bytes): fn_801CE574
-void fn_801CE574() {
-    // CCreature core behavior routine
-}
+bool fn_801CE728(Creature* self, int mode) {
+    bool result = false;
+    if ((mode >= 9 && mode <= 11) || (mode == 16 && self->dying))
+        result = true;
+    return result;
 }
 
-extern "C" {
-// 0x801CE57C (68 bytes): fn_801CE57C
-void fn_801CE57C() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF960(Creature*);
 
-extern "C" {
-// 0x801CE5C0 (40 bytes): fn_801CE5C0
-void fn_801CE5C0() {
-    // CCreature core behavior routine
+void fn_801CE758(Creature* self) {
+    self->StartCountdown(self->waitTime.Pick());
+    fn_801CF960(self);
+    self->word824 = 0;
+    self->word828 = 0;
 }
-}
 
-extern "C" {
-// 0x801CE5E8 (32 bytes): fn_801CE5E8
-void fn_801CE5E8() {
-    // CCreature core behavior routine
-}
-}
+ActorBase* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+int fn_801C80E4(Creature*, ActorBase*);
 
-extern "C" {
-// 0x801CE608 (188 bytes): fn_801CE608
-void fn_801CE608() {
-    // CCreature core behavior routine
-}
+inline ActorBase* targetActor(const ActorTarget& target) {
+    return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
 }
 
-// 0x801CE6C4 (92 bytes): CCreature::HandleFailedStep
-void CCreature::HandleFailedStep() {
-    // CCreature core behavior state machine
+void fn_801CE820(Creature* self) {
+    ActorBase* actor = targetActor(self->target1312);
+    if (actor && !fn_801C80E4(self, actor)) {
+        self->V102();
+    } else if (self->countdown.expired || (self->waitTime.IsUnlimited() && self->animationDone)) {
+        self->V101();
+    }
 }
 
-extern "C" {
-// 0x801CE720 (8 bytes): fn_801CE720
-void fn_801CE720() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CE8EC(Creature*) {}
 
-extern "C" {
-// 0x801CE728 (48 bytes): fn_801CE728
-void fn_801CE728() {
-    // CCreature core behavior routine
+void fn_801CE8F0(Creature* self) {
+    if (self->countdown.expired || (self->searchTime.IsUnlimited() && self->animationDone))
+        self->V103();
 }
-}
 
-extern "C" {
-// 0x801CE758 (200 bytes): fn_801CE758
-void fn_801CE758() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CE960(Creature*) {}
+void fn_801CE964(Creature*) {}
 
-extern "C" {
-// 0x801CE820 (204 bytes): fn_801CE820
-void fn_801CE820() {
-    // CCreature core behavior routine
-}
+void fn_801CE968(Creature* self) {
+    ActorBase* actor = targetActor(self->target1312);
+    if (!actor || fn_801C80E4(self, actor)) {
+        self->V111();
+    } else {
+        self->bodyScale = 1.0f;
+        if (self->V144(1.0f))
+            self->V105();
+    }
 }
 
-extern "C" {
-// 0x801CE8EC (4 bytes): fn_801CE8EC
-void fn_801CE8EC() {
-    // CCreature core behavior routine
-}
-}
+void CCreature_ExitApproachMode(Creature*) {}
+void fn_801CEA2C(Creature*) {}
+void fn_801CEA30(Creature*) {}
 
-extern "C" {
-// 0x801CE8F0 (112 bytes): fn_801CE8F0
-void fn_801CE8F0() {
-    // CCreature core behavior routine
+void fn_801CEA34(Creature* self) {
+    self->scale908 = 1.0f;
+    self->scale904 = 1.0f;
 }
-}
 
-extern "C" {
-// 0x801CE960 (4 bytes): fn_801CE960
-void fn_801CE960() {
-    // CCreature core behavior routine
-}
-}
+extern const float lbl_80284334, lbl_80284338;
+const float lbl_80284334 = 1.0f;
+const float lbl_80284338 = 0.0f;
 
-extern "C" {
-// 0x801CE964 (4 bytes): fn_801CE964
-void fn_801CE964() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CB6F0(Creature*);
+float fn_800D5650(Creature*, Creature*);
 
-extern "C" {
-// 0x801CE968 (192 bytes): fn_801CE968
-void fn_801CE968() {
-    // CCreature core behavior routine
-}
+inline void facePlayer(Creature* self) {
+    self->flags50 |= 2;
+    self->rotation.Angles().y += fn_800D5650(self, Player__6CLevelCFi(self->level, 0));
 }
 
-// 0x801CEA28 (4 bytes): CCreature::ExitApproachMode
-void CCreature::ExitApproachMode() {
-    // CCreature core behavior state machine
+void fn_801CEA48(Creature* self) {
+    fn_801CB6F0(self);
+    facePlayer(self);
+    self->stunCount++;
 }
 
-extern "C" {
-// 0x801CEA2C (4 bytes): fn_801CEA2C
-void fn_801CEA2C() {
-    // CCreature core behavior routine
+void fn_801CEAF0(Creature* self) {
+    if (self->countdown.expired || (self->stunTime.IsUnlimited() && self->animationDone)) {
+        if (self->IsDead()) {
+            self->dying = true;
+            self->V60();
+        } else {
+            self->V108();
+        }
+    }
 }
-}
 
-extern "C" {
-// 0x801CEA30 (4 bytes): fn_801CEA30
-void fn_801CEA30() {
-    // CCreature core behavior routine
-}
-}
+void fn_802551F8(ActorList*, Creature*);
 
-extern "C" {
-// 0x801CEA34 (20 bytes): fn_801CEA34
-void fn_801CEA34() {
-    // CCreature core behavior routine
-}
+inline void resumeChase(Creature* self) {
+    self->V116();
+    self->bodyScale = 1.0f;
+    self->value1308 = 0.0f;
+    fn_802551F8(&self->level->targets, self);
 }
 
-extern "C" {
-// 0x801CEA48 (168 bytes): fn_801CEA48
-void fn_801CEA48() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CEBB8(Creature* self) { resumeChase(self); }
 
-extern "C" {
-// 0x801CEAF0 (200 bytes): fn_801CEAF0
-void fn_801CEAF0() {
-    // CCreature core behavior routine
+void fn_801CEC20(Creature* self) {
+    fn_801CB6F0(self);
+    self->savedFriction = self->physics->friction;
+    self->physics->friction = 1.5f;
+    self->value1136 = -1.0f;
+    facePlayer(self);
 }
-}
 
-extern "C" {
-// 0x801CEBB8 (104 bytes): fn_801CEBB8
-void fn_801CEBB8() {
-    // CCreature core behavior routine
-}
-}
+void AddPhysics__6CActorFv(ActorBase*);
+void SetGravityEffect__6CActorf(ActorBase*, float);
 
-extern "C" {
-// 0x801CEC20 (192 bytes): fn_801CEC20
-void fn_801CEC20() {
-    // CCreature core behavior routine
-}
+inline Physics* physics(Creature* self) {
+    if (!self->physics)
+        AddPhysics__6CActorFv(self);
+    return self->physics;
 }
 
-extern "C" {
-// 0x801CECE0 (168 bytes): fn_801CECE0
-void fn_801CECE0() {
-    // CCreature core behavior routine
+void fn_801CECE0(Creature* self) {
+    resumeChase(self);
+    physics(self)->velocity.Zero();
+    self->physics->friction = self->savedFriction;
+    self->savedFriction = 0.0f;
 }
-}
 
-extern "C" {
-// 0x801CED88 (184 bytes): fn_801CED88
-void fn_801CED88() {
-    // CCreature core behavior routine
-}
+void fn_801CED88(Creature* self) {
+    resumeChase(self);
+    physics(self)->velocity.Zero();
+    SetGravityEffect__6CActorf(self, self->savedGravity);
+    self->physics->friction = self->savedFriction;
+    self->savedGravity = 0.0f;
+    self->savedFriction = 0.0f;
 }
 
-extern "C" {
-// 0x801CEE40 (100 bytes): fn_801CEE40
-void fn_801CEE40() {
-    // CCreature core behavior routine
-}
-}
+int fn_800D5944(Creature*, int);
+float fn_800D65D8(Creature*);
+void setAnimationMultiplier(ActorBase*, int, float);
 
-extern "C" {
-// 0x801CEEA4 (120 bytes): fn_801CEEA4
-void fn_801CEEA4() {
-    // CCreature core behavior routine
+void fn_801CEE40(Creature* self) {
+    const float fast = 2.0f;
+    fn_801CB6F0(self);
+    fn_800D5944(self, 8);
+    self->savedAnimationSpeed = fn_800D65D8(self);
+    setAnimationMultiplier(self, 1, fast);
+    self->timer776 = -1.0f;
 }
-}
 
-extern "C" {
-// 0x801CEF1C (208 bytes): fn_801CEF1C
-void fn_801CEF1C() {
-    // CCreature core behavior routine
-}
+void fn_801CEEA4(Creature* self) {
+    resumeChase(self);
+    setAnimationMultiplier(self, 1, self->savedAnimationSpeed);
 }
 
-extern "C" {
-// 0x801CEFEC (124 bytes): fn_801CEFEC
-void fn_801CEFEC() {
-    // CCreature core behavior routine
-}
-}
+void fn_801D3518(ActorTarget*, ActorBase*);
+void fn_801D3550(ActorTarget*, const Vec3*);
 
-// 0x801CF068 (4 bytes): CCreature::ExitRecoverMode
-void CCreature::ExitRecoverMode() {
-    // CCreature core behavior state machine
+void fn_801CEF1C(Creature* self) {
+    self->StartCountdown(self->recoverTime.Pick());
+    fn_801D3518(&self->target, 0);
+    self->bodyScale = 1.0f;
 }
 
-extern "C" {
-// 0x801CF06C (208 bytes): fn_801CF06C
-void fn_801CF06C() {
-    // CCreature core behavior routine
+void fn_801CEFEC(Creature* self) {
+    self->bodyScale = 1.0f;
+    if (self->countdown.expired || (self->recoverTime.IsUnlimited() && self->animationDone))
+        self->V110();
 }
-}
 
-extern "C" {
-// 0x801CF13C (124 bytes): fn_801CF13C
-void fn_801CF13C() {
-    // CCreature core behavior routine
-}
-}
+void CCreature_ExitRecoverMode(Creature*) {}
 
-extern "C" {
-// 0x801CF1B8 (4 bytes): fn_801CF1B8
-void fn_801CF1B8() {
-    // CCreature core behavior routine
-}
+void fn_801CF06C(Creature* self) {
+    self->StartCountdown(self->returnTime.Pick());
+    fn_801D3518(&self->target, 0);
+    self->word828++;
 }
 
-extern "C" {
-// 0x801CF1BC (4 bytes): fn_801CF1BC
-void fn_801CF1BC() {
-    // CCreature core behavior routine
+void fn_801CF13C(Creature* self) {
+    self->bodyScale = 1.0f;
+    if (self->countdown.expired || (self->returnTime.IsUnlimited() && self->animationDone))
+        self->V103();
 }
-}
 
-// 0x801CF1C0 (160 bytes): CCreature::EnterReturnMode
-void CCreature::EnterReturnMode() {
-    // CCreature core behavior state machine
-}
+void fn_801CF1B8(Creature*) {}
+void fn_801CF1BC(Creature*) {}
 
-extern "C" {
-// 0x801CF260 (32 bytes): fn_801CF260
-void fn_801CF260() {
-    // CCreature core behavior routine
+inline void finishMode(Creature* self) {
+    bool hasMode = true;
+    if (!self->mode)
+        hasMode = false;
+    if (hasMode)
+        self->mode->finished = 1;
 }
-}
 
-extern "C" {
-// 0x801CF280 (108 bytes): fn_801CF280
-void fn_801CF280() {
-    // CCreature core behavior routine
-}
+void CCreature_EnterReturnMode(Creature* self) {
+    if (self->hasHome) {
+        finishMode(self);
+        fn_801D3550(&self->target, &self->home);
+        fn_801D3550(&self->target1368, &self->home);
+    } else {
+        fn_801D3550(&self->target, &self->origin);
+        fn_801D3550(&self->target1368, &self->origin);
+    }
+    self->word824 = 0;
+    self->word828 = 0;
 }
 
-extern "C" {
-// 0x801CF2EC (80 bytes): fn_801CF2EC
-void fn_801CF2EC() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF260(Creature* self) { fn_801CF960(self); }
 
-extern "C" {
-// 0x801CF33C (4 bytes): fn_801CF33C
-void fn_801CF33C() {
-    // CCreature core behavior routine
+void fn_801CF280(Creature* self) {
+    fn_801CF960(self);
+    self->word824 = 0;
+    self->word828 = 0;
+    self->speedScale = 0.0f;
+    self->speedRate = 0.0f;
+    finishMode(self);
 }
-}
 
-extern "C" {
-// 0x801CF340 (52 bytes): fn_801CF340
-void fn_801CF340() {
-    // CCreature core behavior routine
-}
+void fn_801CF2EC(Creature* self) {
+    fn_801CF960(self);
+    if (self->animationDone)
+        self->V55();
 }
 
-extern "C" {
-// 0x801CF374 (52 bytes): fn_801CF374
-void fn_801CF374() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF33C(Creature*) {}
+void fn_801CF340(Creature* self) { self->V183(); }
+void fn_801CF374(Creature* self) { self->V184(); }
+void fn_801CF3A8(Creature* self) { self->V185(); }
+void fn_801CF3DC(Creature*) {}
 
-extern "C" {
-// 0x801CF3A8 (52 bytes): fn_801CF3A8
-void fn_801CF3A8() {
-    // CCreature core behavior routine
+void fn_801CF3E0(Creature* self) {
+    const Vec3* point = &self->point1228;
+    fn_801D3550(&self->target1368, point);
+    fn_801D3550(&self->target, point);
+    if (self->ModeTime() > 0.5f) {
+        Level* level = self->level;
+        ActorTarget* target = &self->target1312;
+        fn_801D3518(target, Player__6CLevelCFi(level, 0));
+        self->V103();
+    }
 }
-}
 
-extern "C" {
-// 0x801CF3DC (4 bytes): fn_801CF3DC
-void fn_801CF3DC() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF484(Creature*) {}
+int fn_801CF488(Creature*) { return 0; }
+int fn_801CF490(Creature*) { return 0; }
+int fn_801CF498(Creature*) { return 0; }
 
-extern "C" {
-// 0x801CF3E0 (164 bytes): fn_801CF3E0
-void fn_801CF3E0() {
-    // CCreature core behavior routine
-}
-}
+void fn_8020D00C(Overlay*, int);
 
-extern "C" {
-// 0x801CF484 (4 bytes): fn_801CF484
-void fn_801CF484() {
-    // CCreature core behavior routine
-}
+inline void setOverlay(Creature* self, Overlay* overlay) {
+    if (self->overlay)
+        fn_8020D00C(self->overlay, 3);
+    self->overlay = overlay;
 }
 
-extern "C" {
-// 0x801CF488 (8 bytes): fn_801CF488
-void fn_801CF488() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF4A0(Creature* self) { setOverlay(self, 0); }
 
-extern "C" {
-// 0x801CF490 (8 bytes): fn_801CF490
-void fn_801CF490() {
-    // CCreature core behavior routine
+void CCreature_SetAnimationOverlayPlayListBegin(Creature* self, int* list) {
+    self->overlayListBegin = list;
+    self->overlayList = list;
 }
-}
 
-extern "C" {
-// 0x801CF498 (8 bytes): fn_801CF498
-void fn_801CF498() {
-    // CCreature core behavior routine
-}
+void fn_801CF4F0(Creature* self, int* list) {
+    if (!list)
+        self->overlayList = self->overlayListBegin;
+    else
+        self->overlayList = list;
 }
 
-extern "C" {
-// 0x801CF4A0 (68 bytes): fn_801CF4A0
-void fn_801CF4A0() {
-    // CCreature core behavior routine
-}
-}
+void* __nw__FUi(unsigned int size);
+Overlay* fn_8020C94C(void*);
+Overlay* fn_801CFAA4(int, Overlay*, int, float, int);
+extern int lbl_802A7D08;
 
-// 0x801CF4E4 (12 bytes): CCreature::SetAnimationOverlayPlayListBegin
-void CCreature::SetAnimationOverlayPlayListBegin() {
-    // CCreature core behavior state machine
+bool fn_801CF50C(Creature* self, int animation, float blend, int flags) {
+    bool playing = false;
+    if (!animation) {
+        setOverlay(self, 0);
+        playing = true;
+    } else {
+        if (!self->overlay)
+            setOverlay(self, fn_8020C94C(__nw__FUi(100)));
+        Overlay* overlay = fn_801CFAA4(lbl_802A7D08, self->overlay, animation, blend, flags);
+        if (overlay)
+            playing = true;
+        else
+            setOverlay(self, overlay);
+    }
+    return playing;
 }
 
-extern "C" {
-// 0x801CF4F0 (28 bytes): fn_801CF4F0
-void fn_801CF4F0() {
-    // CCreature core behavior routine
-}
-}
+int fn_801CF5EC(Creature*) { return 1; }
 
-extern "C" {
-// 0x801CF50C (224 bytes): fn_801CF50C
-void fn_801CF50C() {
-    // CCreature core behavior routine
-}
-}
+void fn_800D09F8(Creature*, const Vec3*);
 
-extern "C" {
-// 0x801CF5EC (8 bytes): fn_801CF5EC
-void fn_801CF5EC() {
-    // CCreature core behavior routine
+void fn_801CF5F4(Creature* self, const Vec3& push) {
+    Vec3 scaled = push;
+    scaled *= self->pushScale;
+    fn_800D09F8(self, &scaled);
 }
-}
 
-extern "C" {
-// 0x801CF5F4 (108 bytes): fn_801CF5F4
-void fn_801CF5F4() {
-    // CCreature core behavior routine
-}
+void fn_801CF660(Creature* self, float time) {
+    if (time <= 0.0f) {
+        self->pushScale = 1.0f;
+        self->pushRate = 0.0f;
+    } else {
+        self->pushScale = minFloat(self->pushScale, 1.0f);
+        self->pushRate = (1.0f - self->pushScale) / time;
+    }
 }
 
-extern "C" {
-// 0x801CF660 (144 bytes): fn_801CF660
-void fn_801CF660() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF6F0(Creature* self, const Creature* other) { self->range = other->range; }
 
-extern "C" {
-// 0x801CF6F0 (96 bytes): fn_801CF6F0
-void fn_801CF6F0() {
-    // CCreature core behavior routine
-}
-}
+extern unsigned char lbl_802A7D18;
 
-extern "C" {
-// 0x801CF750 (24 bytes): fn_801CF750
-void fn_801CF750() {
-    // CCreature core behavior routine
-}
-}
+int fn_801CF750() { return lbl_802A7D18++ & 31; }
 
-extern "C" {
-// 0x801CF768 (8 bytes): fn_801CF768
-void fn_801CF768() {
-    // CCreature core behavior routine
-}
-}
+int fn_801CF768(const Creature* self) { return self->reincarnationsLeft; }
+void CCreature_SetNumberOfReincarnationsLeft(Creature* self, int count) { self->reincarnationsLeft = count; }
+int Next__6CActorCFv(const Creature* self) { return self->originatingActorId; }
+void CCreature_SetOriginatingActorId(Creature* self, int id) { self->originatingActorId = id; }
 
-// 0x801CF770 (8 bytes): CCreature::SetNumberOfReincarnationsLeft
-void CCreature::SetNumberOfReincarnationsLeft() {
-    // CCreature core behavior state machine
-}
+extern const char lbl_802841B0[], lbl_802841A8[];
 
-extern "C" {
-// 0x801CF778 (8 bytes): Next__6CActorCFv
-void Next__6CActorCFv() {
-    // CCreature core behavior routine
-}
-}
+const char* fn_801CF788() { return lbl_802841B0; }
 
-// 0x801CF780 (8 bytes): CCreature::SetOriginatingActorId
-void CCreature::SetOriginatingActorId() {
-    // CCreature core behavior state machine
-}
+const char* fn_801CF794() { return lbl_802841A8; }
 
-extern "C" {
-// 0x801CF788 (12 bytes): fn_801CF788
-void fn_801CF788() {
-    // CCreature core behavior routine
-}
-}
+// The two creature classes built here, seen without their virtual functions so
+// that the table pointer can be set.
+struct PlainCreature : ActorBase {
+    const void* modes;              // 608
+    int words612[197];
+    int word1400;
+};
+extern const void* const lbl_802C2188[];
+extern const void* const lbl_802C1AE0[];
+void fn_801C3840(PlainCreature*, const char*, const char*, const char*);
+void fn_801C3900(PlainCreature*, int);
 
-extern "C" {
-// 0x801CF794 (12 bytes): fn_801CF794
-void fn_801CF794() {
-    // CCreature core behavior routine
+PlainCreature* fn_801CF7A0(PlainCreature* self, const char* name, const char* geometry, const char* animation) {
+    fn_801C3840(self, name, geometry, animation);
+    self->modes = lbl_802C2188;
+    return self;
 }
-}
 
-extern "C" {
-// 0x801CF7A0 (60 bytes): fn_801CF7A0
-void fn_801CF7A0() {
-    // CCreature core behavior routine
-}
+void fn_801CF7DC(PlainCreature* self, int flags) {
+    self->modes = lbl_802C2188;
+    fn_801C3900(self, flags);
 }
 
-extern "C" {
-// 0x801CF7DC (48 bytes): fn_801CF7DC
-void fn_801CF7DC() {
-    // CCreature core behavior routine
+PlainCreature* fn_801CF80C(PlainCreature* self, const char* name, const char* geometry, const char* animation) {
+    fn_801C3840(self, name, geometry, animation);
+    self->word1400 = 1;
+    self->modes = lbl_802C1AE0;
+    return self;
 }
-}
 
-extern "C" {
-// 0x801CF80C (68 bytes): fn_801CF80C
-void fn_801CF80C() {
-    // CCreature core behavior routine
-}
+void fn_801CF850(PlainCreature* self, int flags) {
+    self->modes = lbl_802C1AE0;
+    fn_801C3900(self, flags);
 }
 
-extern "C" {
-// 0x801CF850 (48 bytes): fn_801CF850
-void fn_801CF850() {
-    // CCreature core behavior routine
-}
-}
+ActorBase* get__17safe_ptrCFv(const ActorPtr*);
 
-extern "C" {
-// 0x801CF880 (36 bytes): fn_801CF880
-void fn_801CF880() {
-    // CCreature core behavior routine
-}
-}
+ActorBase* fn_801CF880(const Creature* self) { return get__17safe_ptrCFv(&self->actor1196); }
 
-extern "C" {
-// 0x801CF8A4 (36 bytes): fn_801CF8A4
-void fn_801CF8A4() {
-    // CCreature core behavior routine
-}
-}
+void fn_801CF8A4(Creature* self, ActorBase* actor) { link__t8safe_ptr1Z6CActorP6CActor(&self->actor1196, actor); }
 
-extern "C" {
-// 0x801CF8C8 (76 bytes): fn_801CF8C8
-void fn_801CF8C8() {
-    // CCreature core behavior routine
+void fn_801CF8C8(Creature* self, const Vec3* point) {
+    fn_801D3550(&self->target1312, point);
+    fn_801D3550(&self->target1368, point);
+    fn_801D3550(&self->target, point);
 }
-}
 
-extern "C" {
-// 0x801CF914 (76 bytes): fn_801CF914
-void fn_801CF914() {
-    // CCreature core behavior routine
+void fn_801CF914(Creature* self, ActorBase* actor) {
+    fn_801D3518(&self->target1312, actor);
+    fn_801D3518(&self->target1368, actor);
+    fn_801D3518(&self->target, actor);
 }
 }
-

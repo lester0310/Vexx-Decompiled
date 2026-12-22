@@ -2307,5 +2307,47 @@
    "addToCounter",
    "CRenderCounter::operatorplusequal"
   ]
+ ],
+ "enemies_ccreature_core.o": [
+  [
+   "CCreature_CopyStateFrom",
+   "CCreature::CopyStateFrom"
+  ],
+  [
+   "CCreature_HandleFailedStep",
+   "CCreature::HandleFailedStep"
+  ],
+  [
+   "CCreature_ExitApproachMode",
+   "CCreature::ExitApproachMode"
+  ],
+  [
+   "CCreature_ExitRecoverMode",
+   "CCreature::ExitRecoverMode"
+  ],
+  [
+   "CCreature_EnterReturnMode",
+   "CCreature::EnterReturnMode"
+  ],
+  [
+   "CCreature_SetAnimationOverlayPlayListBegin",
+   "CCreature::SetAnimationOverlayPlayListBegin"
+  ],
+  [
+   "CCreature_SetNumberOfReincarnationsLeft",
+   "CCreature::SetNumberOfReincarnationsLeft"
+  ],
+  [
+   "CCreature_SetOriginatingActorId",
+   "CCreature::SetOriginatingActorId"
+  ],
+  [
+   "CCreature_HandleEntryIntoWater",
+   "CCreature::HandleEntryIntoWater"
+  ],
+  [
+   "setAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ]
  ]
 }

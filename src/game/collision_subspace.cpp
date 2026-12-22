@@ -5,7 +5,15 @@ class CActor;
 
 extern "C" {
 void fn_8004FE84(const void* level, void* actors, const void* box, int mask);
+const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
 }
+
+struct ActorArray
+{
+    void* begin;
+    void* end;
+    void Clear() { end = begin; }
+};
 
 class CCollisionSubspace
 {
@@ -13,19 +21,49 @@ public:
     void SetActors(const CLevel& level, int mask);
 
     char pad[0x18];
-    void* m_pBegin; // 0x18
-    void* m_pEnd;   // 0x1C
+    ActorArray m_Actors; // 0x18
 };
 
 void CCollisionSubspace::SetActors(const CLevel& level, int mask)
 {
-    m_pEnd = m_pBegin;
-    fn_8004FE84(&level, &m_pBegin, this, mask);
+    m_Actors.Clear();
+    fn_8004FE84(&level, &m_Actors, this, mask);
 }
 
-extern "C" bool fn_80122884(void* self, const vector3* pt)
+struct CylinderShape
 {
-    (void)self;
-    (void)pt;
-    return true;
+    char pad[56];
+    vector3 size; // 56: full width, height and depth
+};
+
+// Signed distance from a local point to an upright cylinder (negative inside).
+// Shapes whose width and depth differ are not cylinders and give 0.
+extern "C" float fn_80122884(const CylinderShape* self, const vector3& point)
+{
+    float distance;
+    const vector3& size = self->size;
+    if (size.X == size.Z) {
+        float radius = size.X * 0.5f;
+        float halfHeight = size.Y * 0.5f;
+        float above = point.Y - halfHeight;
+        float below = -point.Y - halfHeight;
+        float outside = x_sqrt(point.X * point.X + point.Z * point.Z) - radius;
+        if (outside <= 0.0f) {
+            if (above >= 0.0f)
+                distance = minFloat(above, -outside);
+            else if (below >= 0.0f)
+                distance = minFloat(below, -outside);
+            else
+                distance = -minFloat(minFloat(-above, -below), -outside);
+        } else if (above >= 0.0f) {
+            distance = x_sqrt(above * above + outside * outside);
+        } else if (below >= 0.0f) {
+            distance = x_sqrt(below * below + outside * outside);
+        } else {
+            distance = outside;
+        }
+    } else {
+        distance = 0.0f;
+    }
+    return distance;
 }

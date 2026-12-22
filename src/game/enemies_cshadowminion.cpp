@@ -3,8 +3,6 @@
 #include "game/creature.hpp"
 
 extern "C" {
-float x_frand__Fff(float low, float high);
-const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 void* __nw__FUi(unsigned int size);
 void setAnimationMultiplier(ActorBase*, int, float);
 void UseGroundInfo__6CActorFi(ActorBase*, int);
@@ -30,8 +28,7 @@ template <int N> struct HealthTable {
 };
 
 struct ShadowMinion : Creature {
-    ActorTarget prey;               // 1368
-    int word1396[63];
+    int word1400[62];
     RandomDelay attackDelay;        // 1648
     int word1664[8];
     int hitCount;                   // 1696
@@ -48,7 +45,7 @@ extern "C" {
 void fn_801C0004(ShadowMinion* self) {
     const float chaseTime = 0.2f;
     if (self->ModeTime() > chaseTime)
-        fn_801D3518(&self->prey, 0);
+        fn_801D3518(&self->target1368, 0);
     if (self->animationDone)
         self->V76(4);
 }
@@ -61,7 +58,7 @@ void fn_801C008C(ShadowMinion* self) {
 
 void fn_801C00F8(ShadowMinion* self) {
     Level* level = self->level;
-    ActorTarget* prey = &self->prey;
+    ActorTarget* prey = &self->target1368;
     fn_801D3518(prey, Player__6CLevelCFi(level, 0));
 }
 
@@ -149,7 +146,6 @@ void fn_801C0578(ShadowMinion*) {}
 extern const float lbl_80282DF8;
 const float lbl_80282DF8 = 0.0f;
 
-struct ActorPtr { void* words[3]; };
 void __dt_t8safe_ptr1Z6CActor(ActorPtr*, int);
 void fn_8023F044(ActorPtr*, void*);
 Creature* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
@@ -212,7 +208,7 @@ struct Slots {
 };
 
 struct Owner : Creature {
-    int word1368[46];
+    int word1400[38];
     Slots slots;                    // 1552
 };
 

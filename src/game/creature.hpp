@@ -9,6 +9,7 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    void Zero() { x = y = z = 0.0f; }
     float SquaredLength() const { return x * x + y * y + z * z; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
@@ -34,45 +35,141 @@ inline float flatDistanceSquared(const Vec3& a, const Vec3& b) {
 
 struct Creature;
 
+struct ActorPtr { void* words[3]; };
+struct ActorTarget {
+    int kind;                       // 1: follows an actor
+    ActorPtr actor;
+    Vec3 point;
+};
 struct ActorList { int words[5]; };
 
 struct Level {
-    char head[900];
-    ActorList chasers;      // 900
-    ActorList targets;      // 920
+    char pad0[900];
+    ActorList chasers;              // 900
+    ActorList targets;              // 920
 };
 
 struct CreatureMode {
     int id;
     int words[3];
-    float time;             // 16
+    float time;                     // 16
+    int words20[4];
+    int finished;                   // 36
 };
-struct Health { int kind; float points; };
+struct Health {
+    int kind;
+    float points;
+    int words[4];
+    float invulnerable;             // 24
+};
 struct Visibility { int words[10]; int visible; };
-struct Animation { int word0; int flags; int words[4]; float weight; float speed; };
+struct Physics {
+    int words[6];
+    float friction;                 // 24
+    Vec3 velocity;                  // 28
+};
+struct Floating { int words[6]; float depth; };
+struct Associates { int words[9]; ActorPtr actor; };
+struct Region;
+struct Overlay;
+struct Collision;
+struct DamageInfo;
+struct Animation {
+    int word0;
+    int flags;
+    float turn;                     // 8
+    int words[3];
+    float weight;                   // 24
+    float speed;
+};
+
+extern "C" {
+Vec3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
+float x_frand__Fff(float low, float high);
+const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
+const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+}
+
+// Holds a quaternion or angles; reading the angles converts it.
+struct Rotation {
+    int isQuaternion;
+    float quaternion[4];
+    Vec3 angles;
+    Vec3& Angles() {
+        if (isQuaternion) {
+            isQuaternion = 0;
+            angles = BuildAngles__15CSchizoRotationFRC10quaternion(quaternion);
+        }
+        return angles;
+    }
+};
+
+// A time picked at random around a base value; negative means no limit.
+struct RandomRange {
+    float base, spread;
+    float Pick() const {
+        float value = base;
+        if (value > 0.0f && spread > 0.0f) {
+            value += x_frand__Fff(-spread, spread);
+            value = maxFloat(value, 0.01f);
+        }
+        return value;
+    }
+    bool IsUnlimited() const { return base < 0.0f; }
+};
+
+struct Countdown {
+    float left;
+    int expired;
+};
+
+struct HomeRange {
+    float reach, reachScale;
+    int words8[5];
+    Region* region;                 // 28
+};
 
 struct ActorBase {
-    int word0[16];
+    char pad0[50];
+    unsigned char flags50;      // 50
+    char pad51[1];
+    int kinds;                  // 52
+    char pad56[8];
     unsigned flags;             // 64
     int flags68;                // 68
     Vec3 position;              // 72
-    int word84;
+    char pad84[4];
     Level* level;               // 88
-    int word92[4];
-    unsigned char animationDone;        // 108
-    char byte109[215];
+    char pad92[4];
+    float fadeIn;               // 96
+    float fadeOut;              // 100
+    char pad104[4];
+    unsigned char animationDone;// 108
+    char pad109[59];
+    Vec3 origin;                // 168
+    char pad180[64];
+    Rotation rotation;          // 244
+    Physics* physics;           // 276
+    Floating* floating;         // 280
+    char pad284[40];
     CreatureMode* mode;         // 324
-    int word328[43];
+    char pad328[140];
+    int actorId;                // 468
+    char pad472[16];
+    Vec3 point488;              // 488
     Animation* animation;       // 500
-    int word504[2];
+    char pad504[8];
     Health* health;             // 512
-    int word516[2];
+    char pad516[4];
+    Associates* associates;     // 520
     Visibility* visibility;     // 524
-    int word528[3];
+    char pad528[12];
     int collisionKinds;         // 540
-    int word544;
+    int collisionMask;          // 544
     int settings548;            // 548
-    int word552[14];
+    char pad552[56];
+
+    float FloatingDepth() const { return floating ? floating->depth : 0.0f; }
 };
 
 // The table pointer follows the actor fields, at offset 608.
@@ -135,7 +232,7 @@ struct CreatureModes : ActorBase {
     virtual void V56();
     virtual void V57();
     virtual void V58();
-    virtual void V59();
+    virtual void V59(struct DamageInfo*, int);
     virtual void V60();
     virtual void V61();
     virtual void V62();
@@ -190,7 +287,7 @@ struct CreatureModes : ActorBase {
     virtual void V111();
     virtual void V112();
     virtual void V113();
-    virtual void V114();
+    virtual void V114(ActorBase*, Collision*);
     virtual void V115();
     virtual void V116();
     virtual void V117();
@@ -219,8 +316,8 @@ struct CreatureModes : ActorBase {
     virtual void V140();
     virtual void V141();
     virtual void V142();
-    virtual void V143();
-    virtual void V144();
+    virtual void V143(const Vec3*);
+    virtual int V144(float);
     virtual void V145();
     virtual void V146();
     virtual void V147(int);
@@ -309,35 +406,97 @@ struct CreatureModes : ActorBase {
     virtual void V230();
 };
 
-struct ActorTarget { int words[7]; };
-
 struct Creature : CreatureModes {
-    unsigned word612;
-    unsigned stateHigh : 15;    // 616
+    char pad612[4];
+    unsigned stateHigh : 15;        // 616
     unsigned inWater : 1;
-    unsigned stateLow : 11;
+    unsigned stateMiddle : 5;
+    unsigned immuneToFire : 1;
+    unsigned immuneToImpact : 1;
+    unsigned stateLow : 4;
     unsigned surrendered : 1;
     unsigned stateRest : 4;
     int settings620;            // 620
-    int word624[4];
+    char pad624[4];
+    float turnFactor;           // 628
+    float moveFactor;           // 632
+    float liftFactor;           // 636
     int property640[2];         // 640
-    int property648[8];         // 648
-    int property680[55];        // 680
+    HomeRange range;            // 648
+    RandomRange waitTime;       // 680
+    char pad688[8];
+    RandomRange searchTime;     // 696
+    char pad704[32];
+    RandomRange stunTime;       // 736
+    RandomRange recoverTime;    // 744
+    RandomRange returnTime;     // 752
+    char pad760[16];
+    float timer776;             // 776
+    char pad780[4];
+    int reincarnationsLeft;     // 784
+    char pad788[36];
+    int word824;                // 824
+    int word828;                // 828
+    float contactDamage;        // 832
+    float contactInterval;      // 836
+    float contactTimer;         // 840
+    char pad844[56];
     float speed;                // 900
-    int word904[7];
+    float scale904;             // 904
+    float scale908;             // 908
+    char pad912[4];
+    int word916;                // 916
+    float value920;             // 920
+    char pad924[4];
+    float value928;             // 928
     int lastAnimation;          // 932
-    int word936[2];
-    char byte944[3];
+    char pad936[5];
+    unsigned char dying;        // 941
+    char pad942[4];
+    unsigned char reportsFailedSteps;// 946
     unsigned char fixedSpeeds;  // 947
-    int word948[17];
+    char pad948[4];
+    unsigned char hasHome;      // 952
+    char pad953[3];
+    Vec3 home;                  // 956
+    char pad968[48];
     float moveSpeeds[11];       // 1016
     float turnSpeeds[11];       // 1060
     float speedScale;           // 1104
-    int word1108[47];
+    float speedRate;            // 1108
+    float pushScale;            // 1112
+    float pushRate;             // 1116
+    float value1120;            // 1120
+    float savedAnimationSpeed;  // 1124
+    float savedGravity;         // 1128
+    float savedFriction;        // 1132
+    float value1136;            // 1136
+    int stunCount;              // 1140
+    int copies;                 // 1144
+    int originatingActorId;     // 1148
+    char pad1152[44];
+    ActorPtr actor1196;         // 1196
+    char pad1208[8];
+    Overlay* overlay;           // 1216
+    int* overlayListBegin;      // 1220
+    int* overlayList;           // 1224
+    Vec3 point1228;             // 1228
+    char pad1240[56];
     float bodyScale;            // 1296
-    int word1300[10];
+    Countdown countdown;        // 1300
+    float value1308;            // 1308
+    ActorTarget target1312;     // 1312
     ActorTarget target;         // 1340
+    ActorTarget target1368;     // 1368
+    int word1396;               // 1396
 
+    bool ImmuneToFire() const { return immuneToFire; }
+    bool ImmuneToImpact() const { return immuneToImpact; }
+    void StartCountdown(float value) {
+        countdown.left = maxFloat(value, 0.0f);
+        countdown.expired = 0;
+    }
+    float InvulnerableTime() const { return health ? health->invulnerable : 0.0f; }
     int IsVisible() const { return visibility ? visibility->visible : 0; }
     bool AnimationHas(int mask) const {
         bool set = true;
@@ -409,8 +568,8 @@ inline bool parseProperty(TextFileParser* parser, void* value, const Property* p
 inline bool parseCreature(Creature* self, TextFileParser* parser) {
     return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80283B54)
         || parseProperty(parser, self->property640, &lbl_802831B8)
-        || parseProperty(parser, self->property648, &lbl_80283218)
-        || parseProperty(parser, self->property680, &lbl_80283354)
+        || parseProperty(parser, &self->range, &lbl_80283218)
+        || parseProperty(parser, &self->waitTime, &lbl_80283354)
         || fn_800C9194(self, parser);
 }
 
