@@ -10,7 +10,9 @@ aliases `extern ... __asm__("sym")` never emit code and are ignored).
 Compiles the unit with -S to assembly and checks if any asm markers emit actual machine instructions.
 CodeWarrior units (Dolphin SDK code) have no -S marker route, so every asm function, asm block
 or asm statement in their source is counted instead; there are no pins or aliases to exempt.
-Exit status 1 when any listed unit emits an instruction from asm.
+Functions listed in ASM_EXCEPTIONS (docs/asm-exceptions.md) may contain exactly the number of asm
+instructions recorded there; a different count, or asm in any other function, still fails.
+Exit status 1 when any listed unit emits an instruction from asm that is not a recorded exception.
 """
 import os
 import re
@@ -32,6 +34,26 @@ ASM_BODIED = {
     "src/game/bucket_core.cpp",
     "src/game/x_memcpy.cpp",
 }
+
+# Hand-written assembly in the original, approved per function: unit -> {function symbol: asm
+# instructions in the compiled function}. Evidence and rules: docs/asm-exceptions.md.
+ASM_EXCEPTIONS = {
+    "src/game/x_math.cpp": {"x_asin__Ff": 11, "x_sqrt__Ff": 11, "x_1oversqrt__Ff": 6},
+    "src/game/x_memory_heap.cpp": {"x_MemoryInit": 1},
+}
+# Directives that place raw words in the code, so they count as instructions.
+DATA_IN_CODE = re.compile(r"\.(?:long|word|4byte|int)\b")
+LABEL = re.compile(r"([A-Za-z_][\w$]*):")
+
+
+def split_exceptions(src_rel, hits):
+    """Return (hits that are not covered by a recorded exception, number that are)."""
+    allowed = ASM_EXCEPTIONS.get(src_rel, {})
+    counts = {}
+    for _, _, fn in hits:
+        counts[fn] = counts.get(fn, 0) + 1
+    ok = {fn for fn, n in counts.items() if allowed.get(fn) == n}
+    return [h for h in hits if h[2] not in ok], sum(counts[fn] for fn in ok)
 
 
 def mark_source(src: str) -> str:
@@ -113,23 +135,29 @@ def check(src_rel: str) -> int:
         tmp_src.unlink(missing_ok=True)
 
     hits = []
+    function = None
     for ln in lines:
         if MARK not in ln:
+            label = LABEL.match(ln)
+            if label:
+                function = label.group(1)
             continue
         line_num, text = ln.split(MARK, 1)[1].split("@", 1)
         for part in re.split(r"\s*;\s*|\\n", text.strip()):
             part = part.strip()
-            if not part or part.startswith(".") or part.startswith("#") or re.fullmatch(r"[\w.$]+:", part):
+            if not part or (part.startswith(".") and not DATA_IN_CODE.match(part)) or part.startswith("#") or re.fullmatch(r"[\w.$]+:", part):
                 continue
-            hits.append((int(line_num), part))
+            hits.append((int(line_num), part, function))
 
     if src_rel in ASM_BODIED:
         print(f"{src_rel} {len(hits)} asm-bodied")
         return len(hits)
 
-    print(f"{src_rel} {len(hits)} asm instructions")
-    for line_num, h in hits:
-        print(f"    line {line_num:5d}: {h}")
+    hits, excepted = split_exceptions(src_rel, hits)
+    note = f" ({excepted} more allowed by docs/asm-exceptions.md)" if excepted else ""
+    print(f"{src_rel} {len(hits)} asm instructions{note}")
+    for line_num, h, function in hits:
+        print(f"    line {line_num:5d}: {h}  [{function}]")
     return len(hits)
 
 

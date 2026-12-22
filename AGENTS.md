@@ -73,6 +73,10 @@ apply the same bar here.
     `tools/lint_fakes.py`, each with an "Exception" section in its
     `analysis-notes/units/<unit>/index.md`). Editing one of them means removing its
     pins first. Any other unit with a pin is a violation.
+  - Approved assembly exceptions, by decision on 2026-12-21: functions that were hand-written
+    assembly in the original are listed, with evidence, in
+    [`docs/asm-exceptions.md`](docs/asm-exceptions.md). Read it before you add asm anywhere:
+    each new exception needs the project owner's approval and an entry there.
 - Compile with the stock SN ProDG 3.9.3 toolchain (`ngccc.exe` through
   `tools/wibo`, as `ninja` does; `-O2 -G0 -lang=c++`). Do not change the build flags to force a match.
   - Exception, by decision on 2026-12-21: **Dolphin SDK code** was built by CodeWarrior in

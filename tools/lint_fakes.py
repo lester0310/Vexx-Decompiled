@@ -19,6 +19,8 @@ import re
 import sys
 from pathlib import Path
 
+from asmcheck import ASM_EXCEPTIONS
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 CONFIGURE = ROOT / "configure.py"
@@ -105,6 +107,9 @@ def lint_file(path):
     legacy = path.stem in LEGACY_PIN_EXCEPTIONS
     for name, blocking, rx, message in RULES:
         if legacy and name in ASM_RULES:
+            continue
+        # asmcheck.py limits these units to the approved functions and instruction counts.
+        if name == "inline-asm" and f"src/game/{path.name}" in ASM_EXCEPTIONS:
             continue
         for m in rx.finditer(text):
             line = text.count("\n", 0, m.start()) + 1

@@ -532,6 +532,7 @@ game/x_init.cpp:
 
 game/x_math.cpp:
 	.text       start:0x80134800 end:0x801368EC
+	.rodata     start:0x80271090 end:0x802715A8
 
 game/x_memory_heap.cpp:
 	.text       start:0x801368EC end:0x8013890C
