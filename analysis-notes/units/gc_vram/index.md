@@ -24,3 +24,11 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
     between, a default in another variable. `do { } while (0)` gives refs 5 and r29 (too high), and is not allowed.
 - 2026-12-22: `fn_8000CB58` again, about 15,000 generated forms (types, declaration order, conditional shapes, named arguments, variables shared
   with the other branch): none changes the three-register rotation to retail's r28/r27/r26.
+- 2026-12-22: `fn_8000CB58` again, about 4,700 forms, none exact. New facts:
+  - `update_equiv_regs` in `local-alloc.c` doubles the length at the first assignment (in instruction order) with a constant note. An
+    assignment without a note, or with another kind of target, marks the register first and prevents it.
+  - A `switch` with its own `colors = 1` for each format and no initial value gives retail's registers (r28/r27/r26), because the variable
+    then has four references. But the `li r28,1` moves into the case, so the function is 262 instructions (0.9790).
+  - Of 1,008 forms of the two tests, only an initial `colors = 1` gives retail's instructions, and always with r26/r28/r27. `cse` removes a
+    repeated `colors = 1`, so the fourth reference is lost.
+  - Ruled out: both formats in one struct (register pair: r30/r31), a one-member struct, helper functions with early returns or a switch.

@@ -33,3 +33,8 @@ GameCube controllers: polls the pads, queues events, drives the rumble motors.
   a third branch (`else { bit = 0; }`) gives that block (0.9722), and it is not honest source, so it is not in the file. With it, one difference
   stays: in the disconnect message retail has `mr r4,r31` before the `addi r3`. About 46,000 generated forms (index copies, references,
   switch, nested tests, message pointers, loop-level flags) do not give both.
+- 2026-12-22: `fn_80006DD4` again, 42 more forms, none exact. The two differences are independent:
+  - The extra block: `gcse` puts the `mulli` at the end of the block before the branch unless another block exists at that point. So the
+    original had something in "any other error" that a later pass removed. Storing `Error` in each branch does not give it (12 forms).
+  - The `mr r4` before `addi r3` in the disconnect message: 30 forms (inline helpers by index, pointer and type, argument order, message
+    wrapper, local copies), tested with the dead write as a probe only. None changes it.
