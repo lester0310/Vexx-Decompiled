@@ -3056,6 +3056,8 @@ game/fn_8019af9c.cpp:
 
 game/fn_8019b070.cpp:
 	.text       start:0x8019B070 end:0x8019B570
+	.rodata     start:0x8027D538 end:0x8027D550
+	.bss        start:0x8031E758 end:0x8031E760
 
 game/fn_8019b570.cpp:
 	.text       start:0x8019B570 end:0x8019B648
