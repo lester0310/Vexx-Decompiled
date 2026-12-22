@@ -344,7 +344,7 @@ config.libs = [
             Object(Matching, "game/x_string_assign.cpp"),
             Object(Matching, "game/x_string_ctors.cpp"),
             Object(Matching, "game/x_string_resize_raw.cpp"),
-            Object(NonMatching, "game/x_strings.cpp"),
+            Object(NonMatching, "game/x_strings.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(NonMatching, "game/platform_audio_hardware_driver_suite.cpp"),
             Object(Matching, "game/platform_dvd_memory_bridge.cpp"),
             Object(Matching, "game/platform_gc_dvd_subsystem_suite.cpp"),
