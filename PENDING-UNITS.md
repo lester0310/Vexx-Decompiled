@@ -16,9 +16,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] blocking_collision_timer | 99.9% | 3/4 fn | 1.0 KB | next: `fn_80218DE8` 99.8% (620 B) | PS2 name: `CCollisionTestTask::Update` (medium)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
-- [ ] x_strings | 99.7% | 21/22 fn | 2.7 KB | next: `fn_80016A8C` 98.4% (608 B) | blocked: multi-function-recovery
 - [ ] fn_80222684 | 99.3% | 0/1 fn | 372 B | next: `fn_80222684` 99.3% (372 B)
-- [ ] sdk_os_audio | 97.7% | 1/2 fn | 660 B | next: `fn_8003153C` 96.6% (444 B) | blocked: multi-function-recovery
 - [ ] sdk_ai | 97.5% | 19/20 fn | 2.2 KB | next: `fn_8014E89C` 84.2% (356 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
