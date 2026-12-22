@@ -1374,3 +1374,23 @@ give the class an empty destructor, which keeps the object in memory from its de
 
 **Lever:** write the literal. A pooled constant gets a different allocation priority from an `extern const`.
 Verified on `fn_801357B8`; no effect on seven other functions that still use named constants.
+
+## Container and resource code (0x80200000–0x8022C000), 2026-12-21
+
+Shared bodies are in `src/game/x_vector.hpp`, `x_list.hpp`, `x_text.hpp` and `resource_table.hpp`. Try those
+templates first: most of this region repeats them. Units: `spatial_partition_trees`, `nav_data_traversal`,
+`lightning_navlink_quaternion`, `resource_manager_entries`, `resource_pak_manager`.
+
+| Symptom in the diff | Source lever |
+| --- | --- |
+| Loop over a vector is not strength reduced to one pointer, or retail has `add r9,r9,rI` (base first) and ours index first | Read items through an accessor that returns a pointer (`T* EntryAt(i) { return first + i; }`) and dereference its result; call it for each member read |
+| `found = true` block is out of line after the loop | `if (...) { found = true; break; }` in a loop whose test calls `size()` each time |
+| List walk stores the next link to the stack and tests `li r0,1; cmpw; li r0,0; cmpwi r0,0` | One-member iterator class with `operator!=` written as `position != other.position` (not `!(a == b)`) and `end()` called in the loop test |
+| `mr. r3,r3` after a call | Keep the call result in a variable and return it |
+| Copy loop has the two `addi` in the other order | Swap `++to` and `++from` |
+| Two saved-register loads of `first`/`last` in the other order | Swap the declarations of the two locals |
+| `stwx` with base, index for a whole-item assignment | `Entry& target = first[slot]; target = entry;` |
+| A template body matches as a macro but not as an inline template function | The extra inlining level changes the copies; generate each function's body directly |
+| Global counter is reloaded after an earlier member store | Wrap the global in a one-field struct with an inline member function |
+| Struct result pointer has an extra `mr` | Return the struct by value from the function |
+| `.rodata` words that nothing reads, between two pools | Constants of dead-stripped functions: define them as named constants and fix the symbol sizes |
