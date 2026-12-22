@@ -2,7 +2,7 @@
 unit: game/fog_debug_fonts_spatial_trees_suite
 symbol: fog_debug_fonts_spatial_trees_suite
 status: in-progress
-score: 296/350
+score: 298/350
 updated: 2026-12-21
 levers: [volatile-word-indexed-stores, unsigned-base-indexed-reads, extern-hoisting, symfix, unsigned-16bit-const-li-ori, volatile-store-order-pinning, self-return-base-copy, cross-unit-helper-symfix, stack-slot-self-return, two-call-callee-saved, offset-plus-base-address, volatile-field-pointer-store-order, single-exit-guard-search, per-branch-volatile-table-reload, deferred-advance-walk, precomputed-output-address, blkmode-frame-padding, extern-const-float-rodata, inline-ctor-struct-copy, sret-pass-by-value-iter]
 ---
@@ -482,6 +482,24 @@ empty stub bodies for 347/350 functions; real reconstruction starts here.
   - **fn_801319D8** stays at 1 (`or r10,r7,r10` in retail, `or r10,r10,r7` in ours). About
     70 spellings of the final OR (operand order, types, an inline helper, storing the
     global twice) did not swap it.
+- 2026-12-21: wrote 12 of the 13 remaining empty stubs (only `Spawn__7CEffect…` is
+  still empty). Strict 296 → **298/350**, literal-only 14 → 16, nothing lost.
+  `python3 tools/verify_unit.py game/fog_debug_fonts_spatial_trees_suite --all`,
+  asmcheck 0, lint 0 findings for this file, `main.dol` SHA-1 OK (the unit is
+  NonMatching, so the DOL check does not cover it).
+  - Strict: `fn_80132284` (x_bitmap copy setup, 415), `fn_80136CD0` (heap dump, 578).
+  - Literal-only (code exact, constants pooled): `x_pow__Fff` (513), `fn_80124E74`
+    (wire ellipsoid, 457).
+  - Near: `fn_80129C90` 9 of 448 (one load register per axis), `fn_80124704` 18 of 476
+    (centre reload scheduled earlier than retail at 0x28c and 0x4b8), `x_MemoryInit`
+    26 of 101 (retail has a raw `.long 1` trap, so it cannot be exact in pure C++),
+    `fn_8012F884` 43 of 440 (retail keeps `&saved` in a register and rebuilds
+    `&screen`; ours does the opposite), `fn_80133140` 249 of 862 raw but 3 when
+    register names and stack offsets are ignored (our frame is 8 bytes larger: retail
+    shares one colour slot between the pixel loops).
+  - Functional only: `x_sqrt__Ff`, `x_1oversqrt__Ff`, `x_asin__Ff`. Retail is
+    hand-written paired-single assembly with fixed registers; ours uses the
+    `__builtin_ps_*` builtins and spills at each float/PS conversion.
 
 ## Blockers
 

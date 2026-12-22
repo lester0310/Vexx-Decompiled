@@ -87,6 +87,14 @@
   [
    "safe_safe_ptr_actor_dtor",
    "_._t8safe_ptr1Z6CActor"
+  ],
+  [
+   "safe_cgame_screen_width",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "safe_cgame_screen_height",
+   "CGame::ScreenHeight"
   ]
  ],
  "platform_game_main_loop_suite.o": [

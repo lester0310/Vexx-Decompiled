@@ -818,23 +818,6 @@ int fn_80124654(void* self, const char* name) {
 }
 }
 
-extern "C" {
-// 0x80124704 (1904 bytes): fn_80124704
-void fn_80124704() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-// 0x80124E74 (1828 bytes): fn_80124E74
-void fn_80124E74() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
-}
-}
-
-extern "C" {
-}
-
 extern "C" { extern int fn_80125ACC(int, void*, void*, int); }
 
 struct LineVec {
@@ -885,6 +868,170 @@ extern "C" {
 extern float x_sin__Ff(float);
 extern float x_cos__Ff(float);
 extern float x_sqrt__Ff(float);
+}
+
+extern "C" {
+// 0x80124704 (1904 bytes): fn_80124704 — draw a wire sphere as three axis circles.
+void fn_80124704(const float* center, const int* color, float radius, float segments) {
+    float step = 6.2831855f / segments;
+    int c = *color;
+    LineBuffer lines;
+    float x, y, z;
+    float count = segments * 2.0f;
+    {
+        float angle = 0.0f;
+        x = center[0];
+        y = center[1] + radius;
+        z = center[2];
+        lines.Add(x, y, z, c);
+        angle += step;
+        for (int i = 1; (float)i < (segments - 1) * 2.0f; i += 2) {
+            x = radius * x_sin__Ff(angle) + center[0];
+            y = radius * x_cos__Ff(angle) + center[1];
+            z = center[2];
+            lines.Add(x, y, z, c);
+            lines.Add(x, y, z, c);
+            angle += step;
+        }
+        x = center[0];
+        y = center[1] + radius;
+        z = center[2];
+        lines.Add(x, y, z, c);
+    }
+    {
+        float angle = 0.0f;
+        x = center[0];
+        y = center[1];
+        z = center[2] + radius;
+        lines.Add(x, y, z, c);
+        angle += step;
+        for (int i = 1; (float)i < count; i += 2) {
+            x = center[0];
+            y = radius * x_sin__Ff(angle) + center[1];
+            z = radius * x_cos__Ff(angle) + center[2];
+            lines.Add(x, y, z, c);
+            lines.Add(x, y, z, c);
+            angle += step;
+        }
+        x = center[0];
+        y = center[1];
+        z = center[2] + radius;
+        lines.Add(x, y, z, c);
+    }
+    {
+        float angle = 0.0f;
+        x = center[0];
+        y = center[1];
+        z = center[2] + radius;
+        lines.Add(x, y, z, c);
+        angle += step;
+        for (int i = 1; (float)i < count; i += 2) {
+            x = radius * x_sin__Ff(angle) + center[0];
+            y = center[1];
+            z = radius * x_cos__Ff(angle) + center[2];
+            lines.Add(x, y, z, c);
+            lines.Add(x, y, z, c);
+            angle += step;
+        }
+        x = center[0];
+        y = center[1];
+        z = center[2] + radius;
+        lines.Add(x, y, z, c);
+    }
+    lines.Flush();
+}
+}
+
+struct RingPoint {
+    float x, y, z;
+    RingPoint() {}
+    void Set(float px, float py, float pz) {
+        x = px;
+        y = py;
+        z = pz;
+    }
+};
+
+static inline float RingMax(float a, float b) { return a >= b ? a : b; }
+
+extern "C" {
+// 0x80124E74 (1828 bytes): fn_80124E74 — draw a wire ellipsoid as three axis rings.
+void fn_80124E74(const float* center, const float* size, const int* color, float segments) {
+    float step = 6.2831855f / segments;
+    int c = *color;
+    LineBuffer lines;
+    RingPoint first;
+    float angle = 0.0f;
+    float rx = size[0];
+    float ry = size[1];
+    float rz = size[2];
+    first.Set(0.0f, 0.0f, 0.0f);
+    for (int i = 0; (float)i < segments; i++) {
+        float x = rx * x_cos__Ff(angle);
+        float y = ry * x_sqrt__Ff(RingMax(1.0f - (x / rx) * (x / rx), 0.0f));
+        float z = 0.0f;
+        if (angle >= 3.1415927f) y = -y;
+        x += center[0];
+        y += center[1];
+        z += center[2];
+        lines.Add(x, y, z, c);
+        if (i == 0) {
+            first.x = x;
+            first.y = y;
+            first.z = z;
+        } else {
+            lines.Add(x, y, z, c);
+        }
+        angle += step;
+    }
+    lines.Add(first.x, first.y, first.z, c);
+    angle = 0.0f;
+    first.Set(0.0f, 0.0f, 0.0f);
+    for (int i = 0; (float)i < segments; i++) {
+        float x = 0.0f;
+        float y = ry * x_cos__Ff(angle);
+        float z = rz * x_sqrt__Ff(RingMax(0.0f, 1.0f - (y / ry) * (y / ry)));
+        if (angle >= 3.1415927f) z = -z;
+        x += center[0];
+        y += center[1];
+        z += center[2];
+        lines.Add(x, y, z, c);
+        if (i == 0) {
+            first.x = x;
+            first.y = y;
+            first.z = z;
+        } else {
+            lines.Add(x, y, z, c);
+        }
+        angle += step;
+    }
+    lines.Add(first.x, first.y, first.z, c);
+    angle = 0.0f;
+    first.Set(0.0f, 0.0f, 0.0f);
+    for (int i = 0; (float)i < segments; i++) {
+        float x = rx * x_cos__Ff(angle);
+        float y = 0.0f;
+        float z = rz * x_sqrt__Ff(RingMax(0.0f, 1.0f - (x / rx) * (x / rx)));
+        if (angle >= 3.1415927f) z = -z;
+        x += center[0];
+        y += center[1];
+        z += center[2];
+        lines.Add(x, y, z, c);
+        if (i == 0) {
+            first.x = x;
+            first.y = y;
+            first.z = z;
+        } else {
+            lines.Add(x, y, z, c);
+        }
+        angle += step;
+    }
+    lines.Add(first.x, first.y, first.z, c);
+    lines.Flush();
+}
+}
+
+extern "C" {
 }
 
 extern "C" {
@@ -3580,9 +3727,154 @@ void* fn_80129BD0(void* self) {
 }
 
 extern "C" {
-// 0x80129C90 (1792 bytes): fn_80129C90
-void fn_80129C90() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern float x_ModAngle2__Ff(float);
+extern void fn_8012A390(void*);
+}
+
+struct AngularVec {
+    float x, y, z;
+};
+
+struct AngularPhysics {
+    float field0;
+    AngularVec inertia, maxVelocity, friction, spring, field34;
+    AngularVec velocity, force, minAngle, maxAngle, bounce;
+};
+
+static inline int IsMovable(float inertia) { return inertia > 0.0f && inertia < 1e+30f; }
+static inline float AngleMin(float a, float b) { return a <= b ? a : b; }
+static inline float AngleMax(float a, float b) { return a >= b ? a : b; }
+
+extern "C" {
+// 0x80129C90 (1792 bytes): fn_80129C90 — CAngularPhysics::Update: apply spring force,
+// friction and angle limits to each axis, then clear the forces and clamp.
+void fn_80129C90(AngularPhysics* self, const AngularVec* angles, float dt) {
+    if (IsMovable(self->inertia.x)) {
+        float angle = angles->x;
+        while (angle >= 3.1415927f) angle -= 6.2831855f;
+        if (self->spring.x > 0.0f && angle != 0.0f) {
+            self->force.x += -self->spring.x * angle * dt;
+        } else if (self->force.x == 0.0f && self->spring.x < 0.0f && angle != 0.0f) {
+            float push = self->spring.x * angle;
+            self->force.x += push * dt;
+            if (push * self->velocity.x <= 0.0f) {
+                self->force.x *= 0.8f;
+                self->velocity.x *= 0.98f;
+            }
+        }
+        float inverse = 1.0f / self->inertia.x;
+        self->velocity.x += self->force.x * inverse;
+        if (self->friction.x > 0.0f) {
+            float drag = self->friction.x * dt * inverse;
+            if (self->velocity.x < 0.0f) self->velocity.x = AngleMin(self->velocity.x + drag, 0.0f);
+            else self->velocity.x = AngleMax(self->velocity.x - drag, 0.0f);
+        }
+        float zero = 0.0f;
+        if (self->minAngle.x != zero || self->maxAngle.x != zero) {
+            float past, inside;
+            if (self->velocity.x < zero) {
+                past = x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.x));
+                inside = angle - x_ModAngle2__Ff(self->maxAngle.x);
+            } else if (self->velocity.x > zero) {
+                past = x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.x) - angle);
+                inside = x_ModAngle2__Ff(-self->minAngle.x) - angle;
+            } else {
+                goto next_x;
+            }
+            inside = x_ModAngle2__Ff(inside);
+            if (!(past >= zero)) {
+                float depth = -past;
+                if (inside < zero) inside = -inside;
+                if (!(depth >= inside)) self->velocity.x = -self->velocity.x * self->bounce.x;
+            }
+next_x:;
+        }
+    }
+    if (IsMovable(self->inertia.y)) {
+        float angle = angles->y;
+        while (angle >= 3.1415927f) angle -= 6.2831855f;
+        if (self->spring.y > 0.0f && angle != 0.0f) {
+            self->force.y += -self->spring.y * angle * dt;
+        } else if (self->force.y == 0.0f && self->spring.y < 0.0f && angle != 0.0f) {
+            float push = self->spring.y * angle;
+            self->force.y += push * dt;
+            if (push * self->velocity.y <= 0.0f) {
+                self->force.y *= 0.8f;
+                self->velocity.y *= 0.98f;
+            }
+        }
+        float inverse = 1.0f / self->inertia.y;
+        self->velocity.y += self->force.y * inverse;
+        if (self->friction.y > 0.0f) {
+            float drag = self->friction.y * dt * inverse;
+            if (self->velocity.y < 0.0f) self->velocity.y = AngleMin(self->velocity.y + drag, 0.0f);
+            else self->velocity.y = AngleMax(self->velocity.y - drag, 0.0f);
+        }
+        float zero = 0.0f;
+        if (self->minAngle.y != zero || self->maxAngle.y != zero) {
+            float past, inside;
+            if (self->velocity.y < zero) {
+                past = x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.y));
+                inside = angle - x_ModAngle2__Ff(self->maxAngle.y);
+            } else if (self->velocity.y > zero) {
+                past = x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.y) - angle);
+                inside = x_ModAngle2__Ff(-self->minAngle.y) - angle;
+            } else {
+                goto next_y;
+            }
+            inside = x_ModAngle2__Ff(inside);
+            if (!(past >= zero)) {
+                float depth = -past;
+                if (inside < zero) inside = -inside;
+                if (!(depth >= inside)) self->velocity.y = -self->velocity.y * self->bounce.y;
+            }
+next_y:;
+        }
+    }
+    if (IsMovable(self->inertia.z)) {
+        float angle = angles->z;
+        while (angle >= 3.1415927f) angle -= 6.2831855f;
+        if (self->spring.z > 0.0f && angle != 0.0f) {
+            self->force.z += -self->spring.z * angle * dt;
+        } else if (self->force.z == 0.0f && self->spring.z < 0.0f && angle != 0.0f) {
+            float push = self->spring.z * angle;
+            self->force.z += push * dt;
+            if (push * self->velocity.z <= 0.0f) {
+                self->force.z *= 0.8f;
+                self->velocity.z *= 0.98f;
+            }
+        }
+        float inverse = 1.0f / self->inertia.z;
+        self->velocity.z += self->force.z * inverse;
+        if (self->friction.z > 0.0f) {
+            float drag = self->friction.z * dt * inverse;
+            if (self->velocity.z < 0.0f) self->velocity.z = AngleMin(self->velocity.z + drag, 0.0f);
+            else self->velocity.z = AngleMax(self->velocity.z - drag, 0.0f);
+        }
+        float zero = 0.0f;
+        if (self->minAngle.z != zero || self->maxAngle.z != zero) {
+            float past, inside;
+            if (self->velocity.z < zero) {
+                past = x_ModAngle2__Ff(angle - x_ModAngle2__Ff(-self->minAngle.z));
+                inside = angle - x_ModAngle2__Ff(self->maxAngle.z);
+            } else if (self->velocity.z > zero) {
+                past = x_ModAngle2__Ff(x_ModAngle2__Ff(self->maxAngle.z) - angle);
+                inside = x_ModAngle2__Ff(-self->minAngle.z) - angle;
+            } else {
+                goto next_z;
+            }
+            inside = x_ModAngle2__Ff(inside);
+            if (!(past >= zero)) {
+                float depth = -past;
+                if (inside < zero) inside = -inside;
+                if (!(depth >= inside)) self->velocity.z = -self->velocity.z * self->bounce.z;
+            }
+next_z:;
+        }
+    }
+    AngularVec& force = self->force;
+    force.x = force.y = force.z = 0.0f;
+    fn_8012A390(self);
 }
 }
 
@@ -6860,10 +7152,166 @@ void fn_8012F758(void* self, int align, float* out) {
 }
 
 extern "C" {
-// 0x8012F884 (1760 bytes): fn_8012F884 — 9-arg signature for the fn_8013011C
-// call site; body still a stub.
-void fn_8012F884(void*, int, float, float, int, float, float, float, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    extern void* __ct__4viewFv(void*);
+    extern void fn_8001166C(void*, int);
+}
+
+struct SpriteColor {
+    unsigned char r, g, b, a;
+};
+struct SpriteView {
+    int words[110];
+    SpriteView() {
+        __ct__4viewFv(this);
+    }
+    ~SpriteView() {
+        fn_8001166C(this, 2);
+    }
+    void SetViewport(int left, int top, int width, int height) __asm__("SetViewport__4viewiiii");
+    void GetViewport(int& left, int& top, int& right, int& bottom) const __asm__("GetViewport__C4viewRiN31");
+    void Post() __asm__("fn_80005388");
+};
+struct SpriteCameraCall {
+    short delta;
+    short pad;
+    void (*fn)(void*, void*);
+};
+struct SpriteCamera {
+    char pad0[50];
+    unsigned char dirty;
+    char pad1[73];
+    void* actor;
+    char pad2[480];
+    char* vtable;
+    int pad3;
+    SpriteView viewData;
+};
+struct SpriteLevel {
+    char pad[364];
+    SpriteCamera* camera;
+};
+struct SpriteGame {
+    SpriteLevel* level;
+    char pad[136];
+    float time;
+    int ScreenWidth() __asm__("safe_cgame_screen_width");
+    int ScreenHeight() __asm__("safe_cgame_screen_height");
+};
+struct SpriteEntry {
+    int handle;
+    int width;
+    int height;
+};
+struct SpriteMaterialCall {
+    short delta;
+    short pad;
+    void (*fn)(void*, int, float, int, int);
+};
+struct SpriteManager {
+    char pad[12620];
+    char* vtable;
+};
+struct SpriteAnchor {
+    float x, y;
+    SpriteAnchor() {} };
+struct Sprite {
+    int f0;
+    SpriteEntry* entries;
+    char pad8[36];
+    float u0, v0, u1, v1;
+    int f60;
+    int inCamera;
+    SpriteColor color;
+    int opaque;
+};
+extern "C" {
+    extern const SpriteView* active_view() __asm__("ENG_GetActiveView__Fv");
+    extern SpriteGame* sprite_game __asm__("_g_Game");
+    extern SpriteManager* sprite_materials __asm__("_g_pMaterialManager");
+    extern void* Refresh__6CActorCFv(void*);
+    extern int CameraCount(void*) __asm__("fn_80050A00");
+    extern SpriteCamera* LevelCamera(void*, int) __asm__("Camera__6CLevelCFi");
+    extern void sprite_anchor(void*, int, SpriteAnchor&) __asm__("fn_8012F758");
+    extern void count_render(void*, int) __asm__("platform_render_counter_plus_equal");
+    extern char sprite_render_counter[] __asm__("lbl_8030AB0C");
+    extern void fn_8000D2D0(int, int);
+    extern void draw_sprite_quad(SpriteColor, float, float, float, float, float, float, float, float, float) __asm__("fn_80012AD8");
+    static inline void CameraRefresh(SpriteCamera* cam) {
+        if (cam->dirty) {
+            SpriteCameraCall* call = (SpriteCameraCall*)(cam->vtable + 776);
+            call->fn((char*)cam + call->delta, cam->actor != 0 ? Refresh__6CActorCFv(cam->actor) : 0);
+            cam->dirty = 0;
+        }
+    }
+}
+
+extern "C" {
+// 0x8012F884 (1760 bytes): fn_8012F884 — CMaterialList::Draw: draw one material as a
+// screen-space sprite at (x, y) in the active, camera or full-screen viewport.
+void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float alpha, float scaleX, float scaleY, int useActive) {
+    Sprite* self = (Sprite*)selfPtr;
+    if (index == -1) return;
+    int top = 0, left = 0, right = 0, bottom = 0;
+    SpriteCamera* camera = 0;
+    int width, height;
+    SpriteView screen;
+    SpriteView saved;
+    SpriteView& current = saved;
+    if (sprite_game->level != 0) camera = sprite_game->level->camera;
+    current = *active_view();
+    if (useActive) {
+        current = *active_view();
+        current.GetViewport(left, top, right, bottom);
+        width = right - left;
+        height = bottom - top;
+    } else if (camera == 0) {
+        current = *active_view();
+        width = sprite_game->ScreenWidth();
+        height = sprite_game->ScreenHeight();
+        screen = current;
+        screen.SetViewport(0, 0, width, height);
+        screen.Post();
+    } else if (self->inCamera) {
+        SpriteCamera* active = sprite_game->level->camera;
+        CameraRefresh(active);
+        current = active->viewData;
+        current.GetViewport(left, top, right, bottom);
+        width = right - left;
+        height = bottom - top;
+    } else {
+        SpriteLevel* level = sprite_game->level;
+        SpriteCamera* last = LevelCamera(level, CameraCount(level) - 1);
+        if (sprite_game->level->camera != last) return;
+        width = sprite_game->ScreenWidth();
+        height = sprite_game->ScreenHeight();
+        screen = current;
+        screen.SetViewport(0, 0, width, height);
+        screen.Post();
+    }
+    x *= (float)width;
+    y *= (float)height;
+    x += (float)left;
+    y += (float)top;
+    float w = (float)self->entries[index].width * scaleX;
+    float h = (float)self->entries[index].height * scaleY;
+    SpriteAnchor anchor;
+    sprite_anchor(self, align, anchor);
+    x += anchor.x * w;
+    y += anchor.y * h;
+    count_render(sprite_render_counter, 2);
+    SpriteMaterialCall* call = (SpriteMaterialCall*)(sprite_materials->vtable + 80);
+    call->fn((char*)sprite_materials + call->delta, self->entries[index].handle, sprite_game->time, 0, 0);
+    fn_80011F2C(useActive ? 0x05353333 : 0x05553333);
+    if (self->opaque) {
+        fn_8000D2D0(0, 0);
+    } else {
+        fn_8000D2D0(1, 1);
+    }
+    self->color.a = (unsigned char)(alpha * 255.0f);
+    draw_sprite_quad(self->color, x, y, -1.0f, w, h, self->u0, self->v0, self->u1, self->v1);
+    fn_80011F2C(0x05335335);
+    fn_8000D2D0(1, 1);
+    current.Post();
 }
 }
 
@@ -7963,10 +8411,206 @@ void fn_80131D00() {
 }
 }
 
+struct PixelFormatInfo {
+    int id;
+    int hasClut;
+    int indexBits;
+    int entryBits;
+    int colorBits;
+    unsigned int mask[4];
+    int shift[4];
+};
+
+struct MipEntry {
+    int offset;
+    int field4;
+};
+
+struct PixelBitmap {
+    char* clut;
+    char* pixels;
+    void* field8;
+    int clutSize;
+    short width;
+    short height;
+    short physWidth;
+    short physHeight;
+    short field18;
+    unsigned short flags;
+    signed char mipCount;
+    signed char format;
+    unsigned char field1E;
+    unsigned char hasMipTable;
+};
+
+static inline char* GetMipPixels(const PixelBitmap* bitmap, int mip) {
+    if (bitmap->hasMipTable) {
+        MipEntry* table = (MipEntry*)bitmap->pixels;
+        return (char*)table + table[mip].offset;
+    }
+    return bitmap->pixels;
+}
+
 extern "C" {
-// 0x80132284 (1660 bytes): fn_80132284
-void fn_80132284() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const PixelFormatInfo lbl_80270420[];
+extern PixelFormatInfo lbl_8030ACB4;
+extern PixelFormatInfo lbl_8030ACE8;
+extern char* lbl_8030AD1C;
+extern char* lbl_8030AD20;
+extern int lbl_8030AC34;
+extern int lbl_8030AC38;
+extern int lbl_8030AC40;
+extern int lbl_8030AC44;
+extern int lbl_8030AC4C;
+extern int lbl_8030AC50;
+extern int lbl_8030AC58;
+extern int lbl_8030AC5C;
+extern int lbl_8030AC84;
+extern int lbl_8030AC88;
+extern int lbl_8030AC8C;
+extern int lbl_8030AC90;
+extern int lbl_8030AC94;
+extern int lbl_8030AC98;
+extern int lbl_8030AC9C;
+extern int lbl_8030ACA0;
+extern unsigned int lbl_8030AC64;
+extern unsigned int lbl_8030AC68;
+extern unsigned int lbl_8030AC6C;
+extern unsigned int lbl_8030AC70;
+extern unsigned int lbl_8030AC74;
+extern unsigned int lbl_8030AC78;
+extern unsigned int lbl_8030AC7C;
+extern unsigned int lbl_8030AC80;
+extern void (*lbl_8030ACA4)();
+extern void (*lbl_8030ACA8)();
+extern void (*lbl_8030ACAC)();
+extern void (*lbl_8030ACB0)();
+extern void fn_80134234();
+extern void fn_80134254();
+extern void fn_80134278();
+extern void fn_8013429C();
+extern void fn_801342E0();
+extern void fn_8013433C();
+extern void fn_8013436C();
+extern void fn_80134390();
+extern void fn_801343B4();
+extern void fn_80134420();
+extern void fn_80134448();
+extern void fn_801344A4();
+extern void fn_801344C0();
+extern void fn_801344DC();
+extern void fn_801344F8();
+extern void fn_80134518();
+// Second name for lbl_8030AC38: the order of the address loads depends on the
+// symbol, and this one gives retail's order.
+extern int texel_base __asm__("lbl_8030AC38");
+
+// 0x80132284 (1660 bytes): fn_80132284 — select the source and destination
+// bitmaps and the pixel access functions for a conversion.
+void fn_80132284(PixelBitmap* dst, PixelBitmap* src, int dstPalette, int srcPalette, int mip) {
+    *(int*)&lbl_8030ACA4 = *(int*)&lbl_8030ACA8 = *(int*)&lbl_8030ACAC = *(int*)&lbl_8030ACB0 = 0;
+    texel_base = lbl_8030AC44 = lbl_8030AC50 = lbl_8030AC5C = 0;
+    lbl_8030AC34 = lbl_8030AC40 = lbl_8030AC4C = lbl_8030AC58 = 0;
+    *(int*)&lbl_8030AD1C = 0;
+
+    *(PixelBitmap**)&lbl_8030AD20 = dst;
+    PixelFormatInfo dstFormat = lbl_80270420[dst->format];
+    lbl_8030ACE8 = dstFormat;
+    if (dstFormat.hasClut) {
+        lbl_8030AC44 = (int)(dst->clut + (dst->clutSize * lbl_80270420[dst->format].entryBits * dstPalette) / 8);
+    } else {
+        char* pixels = GetMipPixels(dst, mip);
+        lbl_8030AC44 = (int)pixels;
+    }
+    if (dstFormat.hasClut) {
+        char* pixels = GetMipPixels(dst, mip);
+        lbl_8030AC5C = (int)pixels;
+    } else {
+        char* pixels = GetMipPixels(dst, mip);
+        lbl_8030AC5C = (int)pixels;
+    }
+    if (dstFormat.entryBits == 16) {
+        lbl_8030ACA8 = fn_8013436C;
+    } else if (dstFormat.entryBits == 24) {
+        lbl_8030ACA8 = fn_801343B4;
+    } else if (dstFormat.entryBits == 32) {
+        lbl_8030ACA8 = fn_80134390;
+    }
+    if (dstFormat.indexBits == 4) {
+        lbl_8030ACB0 = fn_80134518;
+    } else if (dstFormat.indexBits == 8) {
+        lbl_8030ACB0 = fn_801344F8;
+    }
+    lbl_8030AC74 = dstFormat.mask[0];
+    lbl_8030AC78 = dstFormat.mask[1];
+    lbl_8030AC7C = dstFormat.mask[2];
+    lbl_8030AC80 = dstFormat.mask[3];
+    lbl_8030AC94 = dstFormat.shift[0];
+    lbl_8030AC98 = dstFormat.shift[1];
+    lbl_8030AC9C = dstFormat.shift[2];
+    lbl_8030ACA0 = dstFormat.shift[3];
+
+    *(PixelBitmap**)&lbl_8030AD1C = src;
+    PixelFormatInfo srcFormat = lbl_80270420[src->format];
+    lbl_8030ACB4 = srcFormat;
+    if (srcFormat.hasClut) {
+        lbl_8030AC38 = (int)(src->clut + (src->clutSize * lbl_80270420[src->format].entryBits * srcPalette) / 8);
+    } else {
+        char* pixels = GetMipPixels(src, mip);
+        lbl_8030AC38 = (int)pixels;
+    }
+    if (srcFormat.hasClut) {
+        char* pixels = GetMipPixels(src, mip);
+        lbl_8030AC50 = (int)pixels;
+    } else {
+        lbl_8030AC50 = 0;
+    }
+    if (srcFormat.entryBits == 8) {
+        lbl_8030ACA4 = fn_80134234;
+    } else if (srcFormat.entryBits == 16) {
+        lbl_8030ACA4 = fn_80134254;
+    } else if (srcFormat.entryBits == 24) {
+        lbl_8030ACA4 = fn_8013429C;
+    } else if (srcFormat.entryBits == 32) {
+        lbl_8030ACA4 = fn_80134278;
+    }
+    if (srcFormat.indexBits == 4) {
+        lbl_8030ACAC = fn_80134448;
+    } else if (srcFormat.indexBits == 8) {
+        lbl_8030ACAC = fn_80134420;
+    } else if (srcFormat.indexBits == 16) {
+        lbl_8030ACAC = fn_801344A4;
+    } else if (srcFormat.indexBits == 24) {
+        lbl_8030ACAC = fn_801344C0;
+    } else if (srcFormat.indexBits == 32) {
+        lbl_8030ACAC = fn_801344DC;
+    }
+    if (srcFormat.id == 46) {
+        lbl_8030ACAC = fn_801344DC;
+        lbl_8030ACA4 = fn_801342E0;
+    } else if (srcFormat.id == 47) {
+        lbl_8030ACAC = fn_801344DC;
+        lbl_8030ACA4 = fn_8013433C;
+    }
+    // Formats 48 to 52 are S3TC: no alpha or 1-bit, 4-bit alpha, 8-bit alpha.
+    if (srcFormat.id == 48) {
+        lbl_8030ACAC = fn_801344DC;
+        lbl_8030ACA4 = fn_80131610;
+    } else if (srcFormat.id == 49 || srcFormat.id == 50) {
+        lbl_8030ACAC = fn_801344DC;
+        lbl_8030ACA4 = fn_801319D8;
+    } else if (srcFormat.id == 51 || srcFormat.id == 52) {
+        lbl_8030ACAC = fn_801344DC;
+        lbl_8030ACA4 = fn_80131D00;
+    }
+    lbl_8030AC64 = srcFormat.mask[0];
+    lbl_8030AC68 = srcFormat.mask[1];
+    lbl_8030AC6C = srcFormat.mask[2];
+    lbl_8030AC70 = srcFormat.mask[3];
+    lbl_8030AC84 = srcFormat.shift[0];
+    lbl_8030AC88 = srcFormat.shift[1];
+    lbl_8030AC8C = srcFormat.shift[2];
+    lbl_8030AC90 = srcFormat.shift[3];
 }
 }
 
@@ -8167,10 +8811,268 @@ int fn_80132E74(const unsigned int* color, const void* clutArg, void*, int count
 }
 }
 
+struct MipColor {
+    unsigned char r, g, b, a;
+    MipColor() {}
+};
+
+struct MipHsv {
+    float h, s, v;
+    MipHsv() {}
+};
+
+struct MipLevel {
+    int offset;
+    short width;
+    short height;
+};
+
 extern "C" {
-// 0x80133140 (3448 bytes): fn_80133140
-void fn_80133140(void*, int, int, int, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern char mip_source_name[] __asm__("lbl_80270F88");
+extern void* mip_alloc(int, const char*, int) __asm__("fn_801386E4");
+extern void mip_free(void*) __asm__("__dt__8CPosTypeFv");
+extern void x_memset__FPvii(void*, int, int);
+extern void* x_memcpy_pointer(void*, void*, int);
+extern void fn_8024B818(void*, int, int, int, int, void*, int, int, int);
+extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__("fn_80133EB8");
+extern int mip_find_color(const void*, const void*, const void*, int) __asm__("fn_80132E74");
+extern MipColor mip_clut_color(int) __asm__("fn_80132900");
+extern MipColor mip_get_pixel(int, int, int) __asm__("fn_80132AD8");
+extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
+extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("fn_80133140");
+extern unsigned int lbl_802A6610[];
+extern int lbl_8030AC60, lbl_8030AC58;
+extern void (*lbl_8030ACB0)();
+}
+
+static inline void ResetBitmap(PixelBitmap* bitmap) {
+    bitmap->clut = 0;
+    bitmap->pixels = 0;
+    bitmap->field8 = 0;
+    bitmap->clutSize = 0;
+    bitmap->width = 0;
+    bitmap->height = 0;
+    bitmap->physWidth = 0;
+    bitmap->physHeight = 0;
+    bitmap->field18 = -1;
+    bitmap->flags = 0;
+    bitmap->mipCount = 0;
+    bitmap->format = -1;
+    bitmap->field1E = 0;
+    bitmap->hasMipTable = 0;
+}
+
+static inline void KillBitmap(PixelBitmap* bitmap) {
+    if ((bitmap->flags & 1) && bitmap->pixels != 0) mip_free(bitmap->pixels);
+    bitmap->pixels = 0;
+    if ((bitmap->flags & 2) && bitmap->clut != 0) mip_free(bitmap->clut);
+    ResetBitmap(bitmap);
+}
+
+static inline PixelBitmap* NewBitmap() {
+    PixelBitmap* bitmap = (PixelBitmap*)mip_alloc(32, mip_source_name, 0);
+    x_memset__FPvii(bitmap, 0, 32);
+    return bitmap;
+}
+
+static inline void SetupPalettedBitmap(PixelBitmap* bitmap, int format, int width, int height, int physWidth, int physHeight, char* pixels, int size, char* clut, int clutSize, int clutCount, int mips) {
+    bitmap->format = (unsigned char)format;
+    if (clut != 0) {
+        bitmap->mipCount = clutCount - 1;
+    } else {
+        bitmap->mipCount = 0;
+    }
+    bitmap->width = width;
+    bitmap->height = height;
+    bitmap->physWidth = physWidth;
+    bitmap->physHeight = physHeight;
+    bitmap->pixels = pixels;
+    bitmap->field8 = (void*)size;
+    bitmap->clut = clut;
+    bitmap->clutSize = clutSize;
+    bitmap->field1E = 1;
+    bitmap->flags |= 0x10;
+    bitmap->hasMipTable = 0;
+    if (bitmap->width <= 8 || bitmap->height <= 8) mips = 0;
+    if (mips != 0) build_mips(bitmap, 0, 0, 0, 0);
+}
+
+static inline float MaxOf(float a, float b) { return a > b ? a : b; }
+static inline float MinOf(float a, float b) { return a < b ? a : b; }
+
+static inline void ColorToHsv(float r, float g, float b, float& h, float& s, float& v) {
+    float high = MaxOf(MaxOf(r, g), b);
+    float low = MinOf(MinOf(r, g), b);
+    v = high;
+    s = high != 0.0f ? (high - low) / high : 0.0f;
+    if (s == 0.0f) {
+        h = 0.0f;
+    } else {
+        float scale = 1.0f / (high - low);
+        if (r == high) {
+            h = (g - b) * scale;
+        } else if (g == high) {
+            h = 2.0f + (b - r) * scale;
+        } else if (b == high) {
+            h = 4.0f + (r - g) * scale;
+        }
+        h *= 1.0471976f;
+        if (h < 0.0f) h += 6.2831855f;
+    }
+}
+
+static inline void PutColor(int x, int y, const MipColor& color) { mip_put_pixel(x, y, &color, 0); }
+static inline int FindColor(const MipColor& color, const void* palette, const void* hsv, int count) {
+    return mip_find_color(&color, palette, hsv, count);
+}
+
+static inline void PutColorIndex(int x, int y, int index, int mip) {
+    PixelBitmap* bitmap = (PixelBitmap*)lbl_8030AD20;
+    int* texel = &lbl_8030AC58;
+    int stride;
+    if (bitmap->hasMipTable) {
+        stride = ((MipLevel*)bitmap->pixels)[mip].width;
+    } else {
+        stride = bitmap->physWidth;
+    }
+    lbl_8030AC60 = index;
+    *texel = x + y * stride;
+    lbl_8030ACB0();
+}
+
+extern "C" {
+// 0x80133140 (3448 bytes): fn_80133140 — x_bitmap::BuildMips: allocate a level table plus
+// levels 1..mips, resample each from the RGBA copy, optionally tint it, and write
+// it back in the bitmap format (palette search when the format has a CLUT).
+void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* tints) {
+    PixelBitmap* self = (PixelBitmap*)selfPtr;
+    int w[16];
+    int h[16];
+    int size[16];
+    int offsets[16];
+    MipColor palette[256];
+    MipHsv hsv[256];
+    if (self->width <= 8 || self->height <= 8) return;
+    int last;
+    int total;
+    char* data;
+    int hasClut = 1;
+    if (self->clut == 0) hasClut = 0;
+    int w0 = self->physWidth;
+    int h0 = self->physHeight;
+    w[0] = w0;
+    h[0] = h0;
+    if (align32 == 0) {
+        size[0] = ((w0 * h0 * lbl_80270420[self->format].indexBits) / 8 + 15) & ~15;
+    } else {
+        size[0] = ((w0 * h0 * lbl_80270420[self->format].indexBits) / 8 + 31) & ~31;
+    }
+    last = mips;
+    total = size[0];
+    int i;
+    for (i = 1; i <= mips; i++) {
+        w[i] = w[i - 1] >> 1;
+        h[i] = h[i - 1] >> 1;
+        if (align32 == 0) {
+            size[i] = ((w[i] * h[i] * lbl_80270420[self->format].indexBits) / 8 + 15) & ~15;
+        } else {
+            size[i] = ((w[i] * h[i] * lbl_80270420[self->format].indexBits) / 8 + 31) & ~31;
+        }
+        total += size[i];
+        if (w[i] == 8 || h[i] == 8) { last = i; break; }
+    }
+    int tableSize = ((last + 1) * 8 + 31) & ~31;
+    total += tableSize;
+    data = (char*)mip_alloc(total, mip_source_name, 0);
+    if (hasClut) {
+        fn_80132284(self, self, 0, 0, 0);
+        for (i = 0; i <= (unsigned char)self->mipCount; i++) {
+            palette[i] = mip_clut_color(i);
+            ColorToHsv((float)palette[i].r, (float)palette[i].g, (float)palette[i].b, hsv[i].h, hsv[i].s, hsv[i].v);
+        }
+    }
+    int offset = tableSize;
+    char* full = (char*)mip_alloc(h0 * 4 * w0, mip_source_name, 0);
+    PixelBitmap* rgba = NewBitmap();
+    fn_8024B818(rgba, 42, w0, h0, 0, full, 0, 0, 0);
+    fn_80132284(rgba, self, 0, 0, 0);
+    int x, y;
+    for (y = 0; y < h0; y++) {
+        for (x = 0; x < w0; x++) {
+            PutColor(x, y, mip_get_pixel(x, y, 0));
+        }
+    }
+    PixelBitmap* from = NewBitmap();
+    PixelBitmap* to = NewBitmap();
+    for (i = 0; i <= last; i++) {
+        offsets[i] = offset;
+        if (i == 0) {
+            x_memcpy_pointer(data + offset, self->pixels, size[i]);
+            offset += size[i];
+            continue;
+        }
+        unsigned int* buf = (unsigned int*)mip_alloc(w[i] * 4 * h[i], mip_source_name, 0);
+        mip_resample(self, full, w[0], h[0], buf, w[i], h[i]);
+        if (tint) {
+            if (tints != 0) x_memcpy_pointer(lbl_802A6610, tints, 32);
+            unsigned int tintColor = lbl_802A6610[i];
+            int tr = tintColor >> 24, tg = (tintColor >> 16) & 0xff, tb = (tintColor >> 8) & 0xff;
+            for (y = 0; y < h[i]; y++) {
+                for (x = 0; x < w[i]; x++) {
+                    unsigned int texel = buf[y * w[i] + x];
+                    int r = texel >> 24, g = (texel >> 16) & 0xff, b = (texel >> 8) & 0xff;
+                    unsigned int a = texel & 0xffff;
+                    if (tints == 0) {
+                        if (i <= 7) {
+                            r = (r + tr * 7) / 8;
+                            g = (g + tg * 7) / 8;
+                            b = (b + tb * 7) / 8;
+                            buf[y * w[i] + x] = (r << 24) | (g << 16) | (b << 8) | a;
+                        }
+                    } else if ((unsigned int)(i - 1) <= 6) {
+                        buf[y * w[i] + x] = (tr << 24) | (tg << 16) | (tb << 8) | a;
+                    }
+                }
+            }
+        }
+        if (hasClut) {
+            SetupPalettedBitmap(from, 42, w[i], h[i], w[i], h[i], (char*)buf, w[i] * 4 * h[i], self->clut, self->clutSize, (unsigned char)self->mipCount + 1, 0);
+            SetupPalettedBitmap(to, self->format, w[i], h[i], w[i], h[i], data + offsets[i], size[i], self->clut, self->clutSize, (unsigned char)self->mipCount + 1, 0);
+            fn_80132284(to, from, 0, 0, 0);
+            for (y = 0; y < h[i]; y++) {
+                for (x = 0; x < w[i]; x++) {
+                    PutColorIndex(x, y, FindColor(mip_get_pixel(x, y, 0), palette, hsv, (unsigned char)self->mipCount + 1), 0);
+                }
+            }
+        } else {
+            fn_8024B818(from, 42, w[i], h[i], 0, buf, 0, 0, hasClut);
+            fn_8024B818(to, self->format, w[i], h[i], 0, data + offsets[i], 0, 0, hasClut);
+            fn_80132284(to, from, 0, 0, 0);
+            for (y = 0; y < h[i]; y++) {
+                for (x = 0; x < w[i]; x++) {
+                    PutColor(x, y, mip_get_pixel(x, y, 0));
+                }
+            }
+        }
+        mip_free(buf);
+        KillBitmap(from);
+        KillBitmap(to);
+        offset += size[i];
+    }
+    KillBitmap(rgba);
+    mip_free(rgba);
+    mip_free(from);
+    mip_free(to);
+    mip_free(full);
+    if (self->flags & 1) mip_free(self->pixels);
+    self->field8 = (void*)total;
+    self->pixels = data;
+    self->hasMipTable = last;
+    for (i = 0; i <= last; i++) {
+        ((MipLevel*)data)[i].offset = offsets[i];
+        ((MipLevel*)data)[i].width = w[i];
+        ((MipLevel*)data)[i].height = h[i];
+    }
 }
 }
 
@@ -8846,9 +9748,119 @@ float x_ldexp__Ffi(float x, int exp) {
 }
 
 extern "C" {
-// 0x80134C24 (2052 bytes): x_pow__Fff
-void x_pow__Fff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+extern const float lbl_80271140[], lbl_80271184[], lbl_802711A8[];
+extern float x_ldexp__Ffi(float, int);
+}
+
+static inline float PowFloor(float x) {
+    union {
+        float f;
+        unsigned short h[2];
+    } u;
+    u.f = x;
+    unsigned short* p = u.h;
+    p++;
+    int bits = ((u.h[0] >> 7) & 0xff) - 0x7f;
+    if (bits < 0) {
+        if (x < 0.0f) return -1.0f;
+        return 0.0f;
+    }
+    bits = 23 - bits;
+    while (bits > 15) {
+        *p-- = 0;
+        bits -= 16;
+    }
+    if (bits > 0) *p &= safe_bmask_218[bits];
+    if (x < 0.0f && u.f != x) u.f = (float)((double)u.f - 1.0);
+    return u.f;
+}
+static inline float PowFrexp(float x, int& e) {
+    if (x != 0.0f) {
+        union {
+            float f;
+            struct {
+                unsigned int sign : 1;
+                unsigned int exp : 8;
+                unsigned int mant : 23;
+            } b;
+        } u;
+        u.f = x;
+        e = (int)u.b.exp - 0x7E;
+        u.b.exp = 0x7E;
+        return u.f;
+    }
+    e = 0;
+    return 0.0f;
+}
+static inline float PowReduce(float x) {
+    return PowFloor(x * 16.0f) * 0.0625f;
+}
+
+extern "C" {
+// 0x80134C24 (2052 bytes): x_pow__Fff — Cephes powf: table-driven log2, then exp2.
+float x_pow__Fff(float x, float y) {
+    int negative = 0;
+    int e;
+    float w = PowFloor(y);
+    if (x <= 0.0f) {
+        if (x == 0.0f) {
+            if (y == 0.0f) return 1.0f;
+            return 0.0f;
+        }
+        if (w != y) return 0.0f;
+        negative = 1;
+        if (x < 0.0f) x = -x;
+    }
+    x = PowFrexp(x, e);
+    int i = 1;
+    if (x <= lbl_80271140[9]) i = 9;
+    if (x <= lbl_80271140[i + 4]) i += 4;
+    if (x <= lbl_80271140[i + 2]) i += 2;
+    if (x >= lbl_80271140[1]) i = -1;
+    i += 1;
+    x -= lbl_80271140[i];
+    x -= lbl_80271184[i >> 1];
+    x *= lbl_802711A8[i];
+    float z = x * x;
+    w = (((x * -0.1663883f + 0.20037703f) * x - 0.25000063f) * x + 0.3333331f) * x * z;
+    w -= 0.5f * z;
+    w = w + w * 0.44269505f;
+    z = w + x * 0.44269505f;
+    z = z + x;
+    w = (float)-i;
+    w = (float)(w * 0.0625);
+    w += (float)e;
+    float ya = PowReduce(y);
+    float yb = y - ya;
+    float W = z * y + w * yb;
+    float Wa = PowReduce(W);
+    float Wb = W - Wa;
+    W = Wa + w * ya;
+    Wa = PowReduce(W);
+    float u = W - Wa;
+    W = Wb + u;
+    Wb = PowReduce(W);
+    w = (Wa + Wb) * 16.0f;
+    if (w > 2048.0f) return lbl_8030AD30;
+    if (w < -2.4e+03f) return -lbl_8030AD30;
+    e = (int)w;
+    Wb = W - Wb;
+    if (Wb > 0.0f) {
+        e += 1;
+        Wb -= 0.0625f;
+    }
+    z = (((Wb * 0.009416994f + 0.055493563f) * Wb + 0.24022628f) * Wb + 0.6931472f) * Wb;
+    if (e < 0) i = -(-e >> 4);
+    else i = (e >> 4) + 1;
+    e = (i << 4) - e;
+    w = lbl_80271140[e];
+    z = w + w * z;
+    z = x_ldexp__Ffi(z, i);
+    if (negative) {
+        w = 2.0f * PowFloor(w * 0.5f);
+        if (w != y) z = -z;
+    }
+    return z;
 }
 }
 
@@ -9125,10 +10137,46 @@ float x_sin__Ff(float x) {
 }
 }
 
+// Reciprocal square root: Gekko estimate plus one Newton step. Retail does this
+// (and the square root below) with hand-written paired-single assembly.
+typedef float PairedFloat __attribute__((mode(PS)));
+
+static inline PairedFloat PairedInvSqrt(float x) {
+    PairedFloat value = (PairedFloat)x;
+    PairedFloat estimate = __builtin_ps_rsqrte(value);
+    PairedFloat square = __builtin_ps_mul(estimate, estimate);
+    PairedFloat half = __builtin_ps_mul(estimate, (PairedFloat)0.5f);
+    square = __builtin_ps_mul(value, square);
+    square = __builtin_ps_sub((PairedFloat)3.0f, square);
+    return __builtin_ps_mul(square, half);
+}
+
+static inline float PairedSqrt(float x) {
+    if (x <= 0.0f) return 0.0f;
+    PairedFloat inverse = PairedInvSqrt(x);
+    PairedFloat root = __builtin_ps_res(inverse);
+    PairedFloat twice = __builtin_ps_mul(root, (PairedFloat)2.0f);
+    root = __builtin_ps_mul(root, root);
+    root = __builtin_ps_mul(root, inverse);
+    return (float)__builtin_ps_sub(twice, root);
+}
+
 extern "C" {
-// 0x80135B40 (236 bytes): x_asin__Ff
-float x_asin__Ff(float) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x80135B40 (236 bytes): x_asin__Ff — polynomial arcsine:
+// sign * (PI/2 - sqrt(1 - |x|) * p(|x|)), |x| clamped to 1.
+float x_asin__Ff(float x) {
+    float sign = 1.0f;
+    if (x < 0.0f) {
+        sign = -1.0f;
+        x = -x;
+    }
+    if (x > 1.0f) x = 1.0f;
+    float p = x * -0.011680528f + 0.03089188f;
+    p = p * x - 0.050174303f;
+    p = p * x + 0.08897899f;
+    p = p * x - 0.2145988f;
+    p = p * x + 1.5707963f;
+    return sign * (1.5707964f - PairedSqrt(1.0f - x) * p);
 }
 }
 
@@ -9379,8 +10427,8 @@ void fn_8013624C(int a1, int a2) {
 
 extern "C" {
 // 0x80136288 (100 bytes): x_sqrt__Ff
-float x_sqrt__Ff(float) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+float x_sqrt__Ff(float x) {
+    return PairedSqrt(x);
 }
 }
 
@@ -9495,9 +10543,10 @@ double fn_80136470(double x, int* exp) {
 }
 
 extern "C" {
-// 0x801364CC (76 bytes): x_1oversqrt__Ff
-void x_1oversqrt__Ff() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+// 0x801364CC (76 bytes): x_1oversqrt__Ff — zero is replaced by 0.001.
+float x_1oversqrt__Ff(float x) {
+    if (x == 0.0f) x = 0.001f;
+    return (float)PairedInvSqrt(x);
 }
 }
 
@@ -9651,9 +10700,65 @@ void fn_801368C0() {
 }
 
 extern "C" {
-// 0x801368EC (404 bytes): x_MemoryInit
+// Free-list heads and end markers: [0] = next, [1] = previous.
+extern void* active_head[2] __asm__("lbl_8030AEA8");
+extern void* active_tail[2] __asm__("lbl_8030AEB0");
+extern void* bucket_heads[21][2] __asm__("lbl_8030AD58");
+extern void* bucket_tails[21][2] __asm__("lbl_8030AE00");
+extern void* global_head __asm__("_GlobalHead");
+extern void* arena_blocks[] __asm__("lbl_802A6694");
+extern void* main_heap __asm__("lbl_8031FF80");
+extern int arena_free __asm__("lbl_8030AEB8");
+extern int init_done __asm__("lbl_8030AEDC");
+extern int lbl_8030AEBC, lbl_8030AEC4, lbl_8030AEC8;
+extern int high_mem_head __asm__("lbl_8030AD50");
+extern int low_mem_tail __asm__("lbl_8030AD54");
+extern int _NumAllocs;
+extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _LargeBlockOverflows;
+extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
+extern char* arena_high() __asm__("fn_8003151C");
+extern char* arena_low() __asm__("fn_80031524");
+extern void* heap_alloc(void*, int) __asm__("fn_800312B8");
+extern void fn_80136A80(unsigned int, int);
+
+// 0x801368EC (404 bytes): x_MemoryInit — reset the free lists and counters, then
+// claim the largest block the system heap can give (minus 102 KB) as the arena.
+// Retail traps with an illegal instruction (.long 1) when nothing fits.
 void x_MemoryInit() {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    lbl_8030AEBC = 0;
+    active_head[1] = 0;
+    active_tail[0] = 0;
+    active_head[0] = active_tail;
+    active_tail[1] = active_head;
+    arena_free = 0x7FFFFFFF;
+    for (int i = 0; i <= 20; i++) {
+        bucket_heads[i][0] = bucket_tails[i];
+        bucket_tails[i][0] = 0;
+        bucket_heads[i][1] = 0;
+        bucket_tails[i][1] = bucket_heads[i];
+    }
+    lbl_8030AEC8 = 32;
+    global_head = 0;
+    high_mem_head = 0;
+    low_mem_tail = 0;
+    _NumAllocs = 0;
+    lbl_8030AEC4 = 0;
+    _TinyBlockOverflows = 0;
+    _SmallBlockOverflows = 0;
+    _MediumBlockOverflows = 0;
+    _LargeBlockOverflows = 0;
+    lbl_802A667C = 1;
+    lbl_802A6678 = 1;
+    int size = arena_high() - arena_low();
+    size -= 102 * 1024;
+    while ((arena_blocks[0] = heap_alloc(main_heap, size)) == 0) {
+        size -= 1024;
+        if (size == 0) *(volatile int*)0 = 0;
+    }
+    arena_free = size;
+    fn_80136A80((unsigned int)arena_blocks[0], size);
+    lbl_802A6690 = 1;
+    init_done = 1;
 }
 }
 
@@ -9770,10 +10875,186 @@ void x_SmallBlockKill() {
 }
 }
 
+struct HeapBlock {
+    HeapBlock* nextFree;
+    HeapBlock* prevFree;
+    HeapBlock* nextGlobal;
+    HeapBlock* prevGlobal;
+    unsigned char* start;
+    int size;
+    int reqSize;
+    unsigned short isFree;
+    short isHigh;
+};
+
+struct BlockAlloc {
+    int fields[4];
+    int count;
+};
+
 extern "C" {
-// 0x80136CD0 (2312 bytes): fn_80136CD0
+extern const char lbl_80271614[];
+extern const char lbl_80271618[];
+extern const char lbl_80271660[];
+extern const char lbl_802716C0[];
+extern const char lbl_802716E0[];
+extern const char lbl_80271700[];
+extern const char lbl_80271720[];
+extern const char lbl_80271760[];
+extern const char lbl_802717A0[];
+extern const char lbl_80271800[];
+extern const char lbl_80271854[];
+extern const char lbl_80271858[];
+extern const char lbl_8027185C[];
+extern const char lbl_80271860[];
+extern const char lbl_80271868[];
+extern const char lbl_8027186C[];
+extern const char lbl_80271870[];
+extern const char lbl_80271874[];
+extern const char lbl_8027188C[];
+extern const char lbl_802718A0[];
+extern const char lbl_802718B4[];
+extern const char lbl_802718D8[];
+extern const char lbl_802718EC[];
+extern const char lbl_80271900[];
+extern const char lbl_80271944[];
+extern const char lbl_80271988[];
+extern const char lbl_802719CC[];
+extern const char lbl_80271A10[];
+extern const char lbl_80271A38[];
+extern const char lbl_80271A60[];
+extern const char lbl_80271A88[];
+
+extern const char* x_format(const char*, ...) __asm__("fn_8013A098");
+extern void x_printf__FPCce(const char*, ...);
+extern void x_fprintf__FPUiPCce(void*, const char*, ...);
+extern void (*lbl_802A6670)(void (*)(const char*));
+extern void* lbl_802A6714;
+extern void PrintDumpInfo__FPCc(const char*);
+extern HeapBlock* heapHead __asm__("_GlobalHead");
+extern unsigned int lbl_8030AD50, lbl_8030AD54;
+extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _LargeBlockOverflows;
+extern BlockAlloc* tinyBlocks __asm__("_gkTinyBlockAllocator");
+extern BlockAlloc* smallBlocks __asm__("_gkSmallBlockAllocator");
+extern BlockAlloc* mediumBlocks __asm__("_gkMediumBlockAllocator");
+extern BlockAlloc* largeBlocks __asm__("_gkLargeBlockAllocator");
+extern void (*_STDIO_Close)(void*);
+
+// Prints to the dump file when one is open, else to the console.
+static inline void PrintLine(void* file, const char* text) {
+    if (file != 0) {
+        x_fprintf__FPUiPCce(file, text);
+    } else {
+        x_printf__FPCce(text);
+    }
+}
+static inline int TotalAllocated() {
+    int total = 0;
+    for (HeapBlock* block = heapHead; block != 0; block = block->nextGlobal) {
+        if (block->isFree == 0) total += block->size;
+    }
+    return total;
+}
+static inline int TotalFree() {
+    int total = 0;
+    for (HeapBlock* block = heapHead; block != 0; block = block->nextGlobal) {
+        if (block->isFree == 1) total += block->size;
+    }
+    return total;
+}
+static inline int LargestFree() {
+    int largest = 0;
+    for (HeapBlock* block = heapHead; block != 0; block = block->nextGlobal) {
+        if (block->isFree == 1 && block->size > largest) largest = block->size;
+    }
+    return largest;
+}
+static inline int SizeBin(int size) {
+    int bin = 0;
+    while ((size >>= 1) > 0 && bin < 20) bin++;
+    return bin;
+}
+static inline int BlocksInUse(BlockAlloc* allocator) {
+    int count = 0;
+    if (allocator != 0) count = allocator->count;
+    return count;
+}
+
+// 0x80136CD0 (2312 bytes): fn_80136CD0 — x_DumpHeapInfo: print every heap block
+// and the block-allocator statistics. H: high memory, B: break in the address
+// range, F/R: front/rear waste.
 void fn_80136CD0(const char*, int) {
-    // Rendering fog effects, debug fonts, buffered lines, and named item trees
+    unsigned char* blockEnd = 0;
+    int wasted = 0;
+    void* file = 0;
+    if (lbl_802A6670 != 0) {
+        lbl_802A6714 = file;
+        lbl_802A6670(PrintDumpInfo__FPCc);
+        lbl_802A6714 = 0;
+    }
+    HeapBlock* block = heapHead;
+    PrintLine(file, x_format(lbl_80271614));
+    PrintLine(file, x_format(lbl_80271618));
+    PrintLine(file, x_format(lbl_80271660));
+    PrintLine(file, x_format(lbl_80271614));
+    PrintLine(file, x_format(lbl_802716C0, TotalAllocated()));
+    PrintLine(file, x_format(lbl_802716E0, TotalFree()));
+    PrintLine(file, x_format(lbl_80271700, LargestFree()));
+    PrintLine(file, x_format(lbl_80271614));
+    PrintLine(file, x_format(lbl_80271720));
+    PrintLine(file, x_format(lbl_80271760));
+    PrintLine(file, x_format(lbl_802717A0));
+    PrintLine(file, x_format(lbl_80271800));
+    PrintLine(file, x_format(lbl_802717A0));
+    while (block != 0) {
+        if (block->isFree == 0 && block->isHigh == 1) {
+            PrintLine(file, x_format(lbl_80271854));
+        } else {
+            PrintLine(file, x_format(lbl_80271858));
+        }
+        if (blockEnd != block->start) {
+            PrintLine(file, x_format(lbl_8027185C));
+        } else {
+            PrintLine(file, x_format(lbl_80271858));
+        }
+        if (block->isFree != 0) {
+            PrintLine(file, x_format(lbl_80271860));
+        } else {
+            if (block->start != (unsigned char*)block) {
+                PrintLine(file, x_format(lbl_80271868));
+            } else {
+                PrintLine(file, x_format(lbl_80271858));
+            }
+            if (block->start + block->size != (unsigned char*)block + (((block->reqSize + 31) & ~31) + 32)) {
+                PrintLine(file, x_format(lbl_8027186C));
+            } else {
+                PrintLine(file, x_format(lbl_80271870));
+            }
+        }
+        PrintLine(file, x_format(lbl_80271874, block->start, block->size, block->reqSize));
+        if (block->isFree == 0) wasted += block->size - block->reqSize;
+        blockEnd = block->start + block->size;
+        if (block->isFree != 0) {
+            PrintLine(file, x_format(lbl_8027188C, SizeBin(block->size)));
+        } else {
+            PrintLine(file, x_format(lbl_802718A0, block->isHigh));
+        }
+        PrintLine(file, x_format(lbl_80271614));
+        block = block->nextGlobal;
+    }
+    PrintLine(file, x_format(lbl_80271660));
+    PrintLine(file, x_format(lbl_802718B4, wasted));
+    PrintLine(file, x_format(lbl_802718D8, lbl_8030AD50));
+    PrintLine(file, x_format(lbl_802718EC, lbl_8030AD54));
+    PrintLine(file, x_format(lbl_80271900, _TinyBlockOverflows));
+    PrintLine(file, x_format(lbl_80271944, _SmallBlockOverflows));
+    PrintLine(file, x_format(lbl_80271988, _MediumBlockOverflows));
+    PrintLine(file, x_format(lbl_802719CC, _LargeBlockOverflows));
+    PrintLine(file, x_format(lbl_80271A10, BlocksInUse(tinyBlocks)));
+    PrintLine(file, x_format(lbl_80271A38, BlocksInUse(smallBlocks)));
+    PrintLine(file, x_format(lbl_80271A60, BlocksInUse(mediumBlocks)));
+    PrintLine(file, x_format(lbl_80271A88, BlocksInUse(largeBlocks)));
+    if (file != 0) _STDIO_Close(file);
 }
 }
 

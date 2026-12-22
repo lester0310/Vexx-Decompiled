@@ -1279,3 +1279,25 @@ Evidence: [`sessions/2026-12-21-codewarrior-sdk-code.md`](../sessions/2026-12-21
 | Unfolded `addi` + `lwz 36(r3)`, `b` to a lone `blr` | The file holds an earlier `asm` function, which stops the peephole pass | `#pragma peephole off` over that file's range |
 | Helpers from another SDK file appear inlined | Our unit merges several retail files | `#pragma auto_inline off`, or split the file out |
 | Two zero stores swapped | Chained assignment stores right to left | `q->head = q->tail = 0` |
+
+## Constants, pointers and scopes in long float functions (2026-12-21)
+
+Verified in `game/fog_debug_fonts_spatial_trees_suite`.
+
+- **Use float literals, not `extern const float lbl_…`, when a constant survives a
+  call.** Retail keeping `0.0f` in f29 across `bl` means a literal: the compiler
+  reloads an `extern const` after every call. `x_pow__Fff` went from 58 to 7
+  differences from this change alone. The function then becomes literal-only until
+  the unit owns `.rodata`.
+- **`ori rX,rY,2` for the low halfword of a float:** write
+  `unsigned short* p = u.h; p++;`. `&u.h[1]` and `u.h + 1` give `addi`.
+- **Counter and angle registers per loop:** declare `for (int i = …)` and the loop's
+  running float inside each block. One function-scope variable reused by three
+  loops swaps the callee-saved registers (`fn_80124E74` 22 → 0, `fn_80124704` 40 → 18).
+- **Addresses loaded in a different order:** `lis` loads are ordered by a hash of the
+  symbol name, so an alias declaration (`extern T name __asm__("symbol")`) can fix it.
+- **One zero register for many stores:** chain them, `a = b = c = 0`.
+- **`cror so,eq,gt` + `bso` around a "less than" body:** the source condition is
+  `!(a >= b)`; `a < b` gives a plain `bge`.
+- **Compiler rejects `~T() __asm__("fn_…")`** unless the name starts with `_._`. Use
+  an inline destructor that calls the function with `(this, 2)`.
