@@ -1,187 +1,188 @@
-// Vexx (GJXP51) - Span Area 1: fn_8015b634
-// Address: 0x8015B634 - 0x8015BC3C (size 0x608)
-// Symbol: fn_8015B634 (fn_8015B634)
+// Vexx (GJXP51) - 0x8015B634 - 0x8015BC3C (size 0x608)
+// CHealthMeter::Render() (name suggested by the PS2 build)
+//
+// Draws the health meter: the backdrop, up to six health wedges, the number of lives and, while
+// the marker is active, the orbiting marker with its trail.
+// Owns .rodata 0x802752B8-0x80275300, so the float constants must stay literals. "%i" at 0x802752B4 stays
+// external because the section needs 8-byte alignment.
+// Build note: retail needs -mps-float (frame 304 = 13 saved FPRs x 16 bytes).
+
+struct vector2 {
+    float x, y;
+};
+struct color {
+    unsigned char r, g, b, a;
+    color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) {
+        a = a_;
+        r = r_;
+        g = g_;
+        b = b_;
+    }
+};
+
+struct CPlayerObject;
+struct CLevel;
+struct CJinxedGame {
+    CLevel* m_level;
+};
+struct CScreenSprite {
+    char pad0[76];
+
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void SetPosition(float x, float y); // +40
+    virtual void SetScale(float x, float y);    // +48
+};
+struct CSlot {
+    float m_scale;
+    vector2 m_offset;
+};
+struct CTrailItem {
+    vector2 m_offset;
+    float m_scale;
+    float m_12, m_16, m_20;
+    float m_alpha;
+    float m_28;
+};
+struct CHealthMeter : CScreenSprite {
+    int m_80;
+    float m_84;
+    float m_flashAlpha; // 88
+    float m_92;
+    float m_health; // 96
+    int m_lives;    // 100
+    float m_livesTime;  // 104
+    float m_livesAlpha; // 108
+    int m_markerActive; // 112
+    float m_markerTime; // 116
+    float m_120, m_124;
+    int m_128, m_132;
+    float m_markerAngle; // 136
+    float m_140;
+    vector2 m_shake;            // 144
+    CScreenSprite* m_wedge;     // 152
+    CSlot m_slots[6];           // 156
+    CTrailItem m_trail[15];     // 228
+    int m_trailCount;           // 708
+    vector2 m_markerOffset;     // 712
+    int m_720;
+    float m_724;
+    CScreenSprite* m_marker;    // 728
+    vector2 m_hidden, m_shown;  // 732, 740
+    float m_748, m_752, m_756, m_760;
+    int m_state; // 764
+    float m_slide; // 768
+    vector2 m_livesOffset; // 772
+
+    bool HasMarker() const {
+        bool has = true;
+        if (!m_marker)
+            has = false;
+        return has;
+    }
+};
+
+extern CJinxedGame* _g_JinxedGame;
 
 extern "C" {
-extern void* _g_JinxedGame;
-
-extern const float lbl_802752B8; // 3.14159f
-extern const float lbl_802752BC; // 1.0f
-extern const float lbl_802752C0; // 0.5f
-extern const float lbl_802752C4; // 0.79f
-extern const float lbl_802752C8; // 0.0f
-extern const float lbl_802752CC; // 0.25f
-extern const float lbl_802752D0; // 0.45f
-extern const float lbl_802752D4; // 8.0f
-extern const float lbl_802752D8; // 0.9f
-extern const float lbl_802752DC; // 0.0711f
-extern const float lbl_802752E0; // 0.0948f
-extern const float lbl_802752E4; // -6.28319f
-extern const float lbl_802752E8; // 0.98f
-extern const float lbl_802752EC; // 0.96f
-extern const float lbl_802752F0; // 1.2f
-extern const float lbl_802752F4; // 0.6f
-extern const float lbl_802752F8; // 0.75f
-extern const float lbl_802752FC; // 0.8f
-
 extern const char lbl_802752B4[]; // "%i"
 
 float x_cos__Ff(float);
 float x_sin__Ff(float);
-void fn_80130224(void*, float);
-const int& fn_8022F1F8(const int&, const int&);
-void fn_80130310(void*, void*);
-int fn_80154B88(void*);
-void* Player__11CJinxedGameCFv(void*);
-int LivesLeft__13CPlayerObject(void*);
 int x_sprintf__FPcPCce(char*, const char*, ...);
-void fn_8015C108(char*, const char*, void*, float, float, float, float, float);
+void fn_80130224(CScreenSprite*, float alpha);  // CScreenSprite::DrawTexture
+void fn_80130310(CScreenSprite*, color);        // CScreenSprite::SetColor
+const int& fn_8022F1F8(const int&, const int&); // x_std::min<int>
+int fn_80154B88(CJinxedGame*);                  // CJinxedGame::AnyTextMessagesPending
+CPlayerObject* Player__11CJinxedGameCFv(const CJinxedGame*);
+int LivesLeft__13CPlayerObject(CPlayerObject*);
+// CHealthMeter::RenderNumber
+void fn_8015C108(const CHealthMeter*, const char*, const CLevel*, float scaleX, float scaleY, float x, float y, float alpha);
 
-void fn_8015B634(char* self) {
-    if (*(int*)(self + 764) == 0) {
+// Turns 0-1 into an eased 0-1.
+static inline float Smooth(float t) {
+    return (1.0f - x_cos__Ff(t * 3.1415927f)) * 0.5f;
+}
+
+static inline float Ease(float from, float to, float t) {
+    return Smooth(t) * (to - from) + from;
+}
+
+void fn_8015B634(CHealthMeter* self) {
+    if (self->m_state == 0)
         return;
+
+    float x = Ease(self->m_hidden.x, self->m_shown.x, self->m_slide) + self->m_shake.x;
+    float y = Ease(self->m_hidden.y, self->m_shown.y, self->m_slide) + self->m_shake.y;
+    self->SetPosition(x, y);
+    fn_80130224(self, 1.0f);
+
+    int count = fn_8022F1F8((int)self->m_health, 6);
+    for (int i = 0; i < count; i++) {
+        const CSlot& slot = self->m_slots[i];
+        self->m_wedge->SetPosition(x + slot.m_offset.x, y + slot.m_offset.y);
+        float scale = slot.m_scale * 0.79f;
+        self->m_wedge->SetScale(scale, scale);
+        color tint(255, (i + 1) * 255 / 6, 0, 255);
+        fn_80130310(self->m_wedge, tint);
+        bool flash = self->m_health == 1.0f && i == 0;
+        fn_80130224(self->m_wedge, flash ? self->m_flashAlpha : 1.0f);
     }
 
-    float cos1 = x_cos__Ff(*(float*)(self + 768) * lbl_802752B8);
-    float t1 = (lbl_802752BC - cos1) * lbl_802752C0;
-    float posX = t1 * (*(float*)(self + 740) - *(float*)(self + 732)) + *(float*)(self + 732) + *(float*)(self + 144);
+    if (self->m_livesAlpha > 0.0f && !fn_80154B88(_g_JinxedGame)) {
+        CJinxedGame* game = _g_JinxedGame;
+        CPlayerObject* player = Player__11CJinxedGameCFv(game);
+        int lives = player ? LivesLeft__13CPlayerObject(player) : 0;
 
-    float cos2 = x_cos__Ff(*(float*)(self + 768) * lbl_802752B8);
-    float t2 = (lbl_802752BC - cos2) * lbl_802752C0;
-    float posY = t2 * (*(float*)(self + 744) - *(float*)(self + 736)) + *(float*)(self + 736) + *(float*)(self + 148);
-
-    char* node76 = *(char**)(self + 76);
-    void (*fn0)(char*, float, float) = *(void (**)(char*, float, float))(node76 + 44);
-    short adj0 = *(short*)(node76 + 40);
-    fn0(self + adj0, posX, posY);
-
-    fn_80130224(self, lbl_802752BC);
-
-    int maxCount = 6;
-    int curVal = (int)*(float*)(self + 96);
-    int limit = fn_8022F1F8(curVal, maxCount);
-
-    for (int i = 0; i < limit; ++i) {
-        char* subNode = *(char**)(self + 152);
-        char* subNode76 = *(char**)(subNode + 76);
-        void (*subFn0)(char*, float, float) = *(void (**)(char*, float, float))(subNode76 + 44);
-        short subAdj0 = *(short*)(subNode76 + 40);
-
-        float itemX = posX + *(float*)(self + 156 + i * 12 + 4);
-        float itemY = posY + *(float*)(self + 156 + i * 12 + 8);
-        subFn0(subNode + subAdj0, itemX, itemY);
-
-        char* subNode2 = *(char**)(self + 152);
-        char* subNode76_2 = *(char**)(subNode2 + 76);
-        void (*subFn1)(char*, float, float) = *(void (**)(char*, float, float))(subNode76_2 + 52);
-        short subAdj1 = *(short*)(subNode76_2 + 48);
-        float scale = *(float*)(self + 156 + i * 12) * lbl_802752C4;
-        subFn1(subNode2 + subAdj1, scale, scale);
-
-        unsigned char color[4];
-        color[0] = 0xFF;
-        color[1] = ((i + 1) * 255) / 6;
-        color[2] = 0;
-        color[3] = 0xFF;
-        unsigned int colorVal = *(unsigned int*)color;
-        fn_80130310(self + 152, &colorVal);
-
-        float alpha = lbl_802752BC;
-        if (*(float*)(self + 96) == lbl_802752BC && i != 0) {
-            alpha = *(float*)(self + 88);
-        }
-        fn_80130224(*(void**)(self + 152), alpha);
-    }
-
-    if (*(float*)(self + 108) > lbl_802752C8 && fn_80154B88(_g_JinxedGame) == 0) {
-        void* player = Player__11CJinxedGameCFv(_g_JinxedGame);
-        int lives = player != 0 ? LivesLeft__13CPlayerObject(player) : 0;
-
-        float c1 = x_cos__Ff(*(float*)(self + 104) * lbl_802752B8);
-        float f22 = (lbl_802752BC - c1) * lbl_802752C0 * (*(float*)(self + 772) + posX - lbl_802752CC) + lbl_802752CC;
-
-        float c2 = x_cos__Ff(*(float*)(self + 104) * lbl_802752B8);
-        float f27 = (lbl_802752BC - c2) * lbl_802752C0 * (*(float*)(self + 776) + posY - lbl_802752D0) + lbl_802752D0;
-
-        float c3 = x_cos__Ff(*(float*)(self + 104) * lbl_802752B8);
-        float f31 = (lbl_802752BC - c3) * lbl_802752C0 * (lbl_802752D8 - lbl_802752D4) + lbl_802752D4;
-
-        float c4 = x_cos__Ff(*(float*)(self + 104) * lbl_802752B8);
-        float alpha = (lbl_802752BC - c4) * lbl_802752C0 * lbl_802752C8 + lbl_802752C8;
-        alpha *= *(float*)(self + 108);
-
-        if (alpha > lbl_802752C8) {
-            char buf[16];
-            x_sprintf__FPcPCce(buf, lbl_802752B4, lives);
-            fn_8015C108(self, buf, *(void**)_g_JinxedGame, f31, f31, f22, f27, alpha);
+        const float fromX = 0.25f;
+        const float fromY = 0.45f;
+        float targetX = self->m_livesOffset.x + x;
+        float targetY = self->m_livesOffset.y + y;
+        float livesX = Ease(fromX, targetX, self->m_livesTime);
+        float livesY = Ease(fromY, targetY, self->m_livesTime);
+        float scale = Ease(8.0f, 0.9f, self->m_livesTime);
+        float alpha = Ease(0.0f, 1.0f, self->m_livesTime) * self->m_livesAlpha;
+        if (alpha > 0.0f) {
+            char text[16];
+            x_sprintf__FPcPCce(text, lbl_802752B4, lives);
+            fn_8015C108(self, text, game->m_level, scale, scale, livesX, livesY, alpha);
         }
     } else {
-        *(float*)(self + 108) = lbl_802752C8;
+        self->m_livesAlpha = 0.0f;
     }
 
-    if (*(int*)(self + 728) != 0 && *(int*)(self + 112) != 0) {
-        float f31 = *(float*)(self + 136) * lbl_802752E4;
-        float cosF = x_cos__Ff(f31);
-        float f20 = cosF * lbl_802752DC;
-        float sinF = x_sin__Ff(f31);
-        float f25 = posX + f20;
-        float f22 = sinF * lbl_802752E0;
-        float f27 = lbl_802752BC;
-        float f13 = *(float*)(self + 116);
-        float f21 = lbl_802752E8;
-        float f26 = posY + f22;
-
-        if (f13 < lbl_802752BC) {
-            float cosA = x_cos__Ff(f13 * lbl_802752B8);
-            f25 += (lbl_802752BC - cosA) * lbl_802752C0 * lbl_802752C8 + lbl_802752C8;
-
-            float cosB = x_cos__Ff(*(float*)(self + 116) * lbl_802752B8);
-            f26 += (lbl_802752BC - cosB) * lbl_802752C0 * lbl_802752C8 + lbl_802752C8;
-
-            float cosC = x_cos__Ff(*(float*)(self + 116) * lbl_802752B8);
-            f27 = (lbl_802752BC - cosC) * lbl_802752C0 * (lbl_802752BC - lbl_802752D4) + lbl_802752D4;
-
-            float cosD = x_cos__Ff(*(float*)(self + 116) * lbl_802752B8);
-            f21 = (lbl_802752BC - cosD) * lbl_802752C0 * lbl_802752E8 + lbl_802752C8;
+    if (self->HasMarker() && self->m_markerActive) {
+        // 0.09 by 0.12 at the 0.79 scale of the meter (0.0711f alone is one bit below the retail constant).
+        const float radiusX = 0.79f * 0.09f;
+        const float radiusY = 0.79f * 0.12f;
+        float angle = self->m_markerAngle * -6.2831855f;
+        float offsetX = x_cos__Ff(angle) * radiusX;
+        float offsetY = x_sin__Ff(angle) * radiusY;
+        float markerX = x + offsetX;
+        float markerY = y + offsetY;
+        float scale = 1.0f;
+        float alpha = 0.98f;
+        if (self->m_markerTime < 1.0f) {
+            markerX += Ease(0.0f, 0.0f, self->m_markerTime);
+            markerY += Ease(0.0f, 0.0f, self->m_markerTime);
+            scale = Ease(8.0f, 1.0f, self->m_markerTime);
+            alpha = Ease(0.0f, 0.98f, self->m_markerTime);
         }
+        self->m_markerOffset.x = offsetX;
+        self->m_markerOffset.y = offsetY;
+        self->m_marker->SetPosition(markerX, markerY);
+        self->m_marker->SetScale(scale * 0.96f, scale * 1.2f);
+        fn_80130224(self->m_marker, alpha);
 
-        *(float*)(self + 712) = f20;
-        *(float*)(self + 716) = f22;
-
-        char* node728 = *(char**)(self + 728);
-        char* node728_76 = *(char**)(node728 + 76);
-        void (*fn0_728)(char*, float, float) = *(void (**)(char*, float, float))(node728_76 + 44);
-        short adj0_728 = *(short*)(node728_76 + 40);
-        fn0_728(node728 + adj0_728, f25, f26);
-
-        char* node728_b = *(char**)(self + 728);
-        char* node728_b_76 = *(char**)(node728_b + 76);
-        void (*fn1_728)(char*, float, float) = *(void (**)(char*, float, float))(node728_b_76 + 52);
-        short adj1_728 = *(short*)(node728_b_76 + 48);
-        fn1_728(node728_b + adj1_728, f27 * lbl_802752EC, f27 * lbl_802752F0);
-
-        fn_80130224(*(void**)(self + 728), f21);
-
-        int count = *(int*)(self + 708);
-        for (int i = 0; i < count; ++i) {
-            char* pItem = self + 228 + i * 32;
-            char* n = *(char**)(self + 728);
-            char* n76 = *(char**)(n + 76);
-            void (*itemFn0)(char*, float, float) = *(void (**)(char*, float, float))(n76 + 44);
-            short itemAdj0 = *(short*)(n76 + 40);
-            itemFn0(n + itemAdj0, posX + *(float*)(pItem + 0), posY + *(float*)(pItem + 4));
-
-            char* n2 = *(char**)(self + 728);
-            char* n2_76 = *(char**)(n2 + 76);
-            void (*itemFn1)(char*, float, float) = *(void (**)(char*, float, float))(n2_76 + 52);
-            short itemAdj1 = *(short*)(n2_76 + 48);
-            float scaleItem = *(float*)(pItem + 8);
-            itemFn1(n2 + itemAdj1, scaleItem * lbl_802752F4, scaleItem * lbl_802752F8 * lbl_802752FC);
-
-            fn_80130224(*(void**)(self + 728), *(float*)(pItem + 24) * lbl_802752E8);
+        for (int i = 0; i < self->m_trailCount; i++) {
+            CTrailItem& item = self->m_trail[i];
+            self->m_marker->SetPosition(x + item.m_offset.x, y + item.m_offset.y);
+            self->m_marker->SetScale(item.m_scale * 0.6f, item.m_scale * 0.75f * 0.8f);
+            fn_80130224(self->m_marker, item.m_alpha * 0.98f);
         }
-
-        *(int*)(self + 720) = 1;
+        self->m_720 = 1;
     }
 }
 }
