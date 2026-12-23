@@ -11,7 +11,11 @@ struct fcolor3 {
 
     fcolor3() {}
     fcolor3(const fcolor3& c) : r(c.r), g(c.g), b(c.b) {}
-    void SetAll(float value) { r = g = b = value; }
+    void SetAll(float value) {
+        r = value;
+        g = value;
+        b = value;
+    }
 };
 
 template <class T>
@@ -103,9 +107,10 @@ public:
 
 // Nine numbers of a level that channels change
 struct CLevelTuning {
-    float m_values0[3];  // 0
-    float m_values12[3]; // 12
-    float m_values24[3]; // 24
+    vector3& Vector24() { return m_vector24; }
+
+    float m_values[6];  // 0
+    vector3 m_vector24; // 24
 };
 
 class CLevel {
@@ -141,6 +146,27 @@ struct matrix4 {
 };
 struct CCollisionSubspace;
 class CMachineConnection;
+struct CCollision {
+    char pad0[20];
+    float m_fraction; // 20: of the step, before the collision
+    char pad24[80];
+};
+// What to do at a collision
+struct CCollisionResponse {
+    CCollisionResponse(int word4 = 0, int handled = 0) {
+        m_kind = 1;
+        m_flags = 4;
+        m_word24 = handled;
+        m_word4 = word4;
+    }
+
+    int m_kind;  // 0
+    int m_word4;
+    int m_flags; // 8
+    int words12[3];
+    int m_word24;
+    int m_word28;
+};
 
 class CActorTypeInfo {
 public:
@@ -165,9 +191,11 @@ public:
     vector3 WorldDirection(const vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
     void GetHotPoint(int number, matrix4& matrix) const __asm__("GetHotPoint__6CActorCFiR7matrix4");
     quaternion NetRotation() const __asm__("fn_800D0E24");
-    void SetRotation(const quaternion& rotation) __asm__("CActor::SetRotation");
+    void SetRotation(const quaternion& rotation) __asm__("SetRotation__6CActorFRC10quaternion");
     void TurnTo(const quaternion& rotation) __asm__("fn_800D1634");
     void Move(CCollisionSubspace& space) __asm__("Move__6CActorFR18CCollisionSubspace");
+    int Move(const vector3& step, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space)
+        __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
     CActor* DrivingMachinePart() const __asm__("fn_800D25C0");
     void SetDrivingMachinePart(CActor* actor) __asm__("fn_800CD5C8");
     void AddDrivenMachinePart(CMachineConnection* connection) __asm__("fn_800D4D5C");
@@ -196,19 +224,36 @@ public:
     const vector3& Scale() const { return m_scale; }
     radian3 Angles() const { return m_rotation.Angles(); }
     const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector; }
-    void AddMovementTowards(const vector3& position) { m_movement += position - m_position; }
+    radian3& EditAngles() {
+        m_isMatrixOld |= 2;
+        if (m_rotation.m_isQuaternion) {
+            m_rotation.m_isQuaternion = 0;
+            m_rotation.m_angles = CSchizoRotation::BuildAngles(m_rotation.m_quaternion);
+        }
+        return m_rotation.m_angles;
+    }
+    vector3& Movement() { return m_movement; }
+    void AddMovementTowards(const vector3& position) { Movement() += position - m_position; }
+    // Moves `position`, which starts at the place of the actor, and then the actor towards it.
+    void AddMovementAlong(vector3& position, const vector3& direction, float distance) {
+        position += direction * distance;
+        Movement() += position - m_position;
+    }
     vector3& EditVelocity() {
         if (!m_physics)
             AddPhysics();
         return m_physics->m_velocity;
     }
+    vector3& AngularVelocity() { return m_angularPhysics->m_velocity; }
     CSpinPeriods* SpinPeriods() const { return m_specialties.IsNull() ? 0 : m_specialties->m_spinPeriods; }
     float SpinPeriodX() const { return SpinPeriods() ? SpinPeriods()->x : 0.0f; }
     float SpinPeriodY() const { return SpinPeriods() ? SpinPeriods()->y : 0.0f; }
     float SpinPeriodZ() const { return SpinPeriods() ? SpinPeriods()->z : 0.0f; }
     float Health() const { return m_health ? m_health->m_health : 0.0f; }
 
-    char pad0[72];
+    char pad0[50];
+    unsigned char m_isMatrixOld;              // 50
+    char pad51[21];
     vector3 m_position;                       // 72
     char pad84[4];
     CLevel* m_level;                          // 88

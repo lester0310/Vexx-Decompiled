@@ -223,6 +223,57 @@ void CMachineConnection::ConnectMachineParts(CActor& source, CActor& target, int
     }
 }
 
+void CMachineConnection::ApplyWeldConnection() {
+    CActor* source = m_source;
+    CActor* target = m_target;
+    vector3 position;
+    if (m_targetPoint < 0 && m_sourcePoint < 0) {
+        position = source->WorldPosition(m_offset);
+        target->SetRotation(m_rotation * RotationOf(*source));
+    } else if (m_targetPoint >= 0 && m_sourcePoint >= 0) {
+        matrix4 targetMatrix;
+        matrix4 sourceMatrix;
+        target->GetHotPoint(m_targetPoint, targetMatrix);
+        source->GetHotPoint(m_sourcePoint, sourceMatrix);
+        if (source->m_typeInfo->HasHotPoints()) {
+            CRotation rotation;
+            if (source->m_typeInfo->HotPoint(m_sourcePoint)->m_bone > 0) {
+                CRotation pointRotation(sourceMatrix);
+                rotation = m_rotation * pointRotation;
+            } else
+                rotation = RotationOf(*source);
+            target->SetRotation(rotation);
+            vector3 local = target->LocalPosition(targetMatrix.Position());
+            vector3 point = sourceMatrix.Position();
+            position = point - target->WorldDirection(local);
+        }
+    } else if (m_targetPoint >= 0) {
+        matrix4 matrix;
+        target->GetHotPoint(m_targetPoint, matrix);
+        vector3 local = target->LocalPosition(matrix.Position());
+        position = source->Position() - target->WorldDirection(local);
+        target->TurnTo(source->Angles());
+    } else {
+        matrix4 matrix;
+        source->GetHotPoint(m_sourcePoint, matrix);
+        if (source->m_typeInfo->HasHotPoints()) {
+            CRotation rotation;
+            if (source->m_typeInfo->HotPoint(m_sourcePoint)->m_bone > 0) {
+                CRotation pointRotation(matrix);
+                rotation = m_rotation * pointRotation;
+            } else
+                rotation = RotationOf(*source);
+            target->TurnTo(rotation);
+            Clear(target->EditAngles());
+        }
+        position = matrix.Position();
+    }
+    vector3 step = position - target->Position();
+    CCollisionResponse response(1);
+    CCollision collision;
+    target->Move(step, collision, response, 0);
+}
+
 void CMachineConnection::Update() {
     if (m_source && m_target) {
         CActor* source = m_source;
