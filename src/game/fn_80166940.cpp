@@ -9,6 +9,8 @@ static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 struct vector3 {
     float x, y, z;
 
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     float LengthSquared() const { return x * x + y * y + z * z; }
     vector3& operator+=(const vector3& v) {
         x += v.x;
@@ -30,16 +32,22 @@ struct vector3 {
     }
 };
 
-static inline vector3 Scale(const vector3& v, float s) {
-    vector3 r;
-    r.x = v.x * s;
-    r.y = v.y * s;
-    r.z = v.z * s;
-    return r;
-}
+inline vector3 operator*(const vector3& a, float scale) { return vector3(a.x * scale, a.y * scale, a.z * scale); }
 
 struct quaternion {
     float x, y, z, w;
+};
+
+struct bbox {
+    vector3 low, high;
+    void Set(const vector3& center, float radius) {
+        low.x = center.x - radius;
+        low.y = center.y - radius;
+        low.z = center.z - radius;
+        high.x = center.x + radius;
+        high.y = center.y + radius;
+        high.z = center.z + radius;
+    }
 };
 
 struct CLevel;
@@ -92,7 +100,28 @@ struct CActor {
     }
 };
 
-struct CTarget {
+// Array with room for a fixed number of items.
+template <class T, int kSize> struct FixedVector {
+    T* first;
+    T* last;
+    T* capacity;
+    T items[kSize];
+    FixedVector() {
+        first = items;
+        last = first;
+        capacity = first + kSize;
+    }
+    T* begin() { return first; }
+    T* end() { return last; }
+};
+
+struct CCollisionSubspace {
+    bbox box;                          // 0
+    FixedVector<CActor*, 1000> actors; // 24
+    bbox& Box() { return box; }
+};
+
+struct CTargetData {
     CActor* m_actor;    // 0
     float m_angle;      // 4
     float m_distanceSq; // 8
@@ -104,50 +133,35 @@ struct CTarget {
     }
 };
 
-struct CCollisionSubspace {
-    vector3 m_min;           // 0
-    vector3 m_max;           // 12
-    CActor** m_begin;        // 24
-    CActor** m_end;          // 28
-    CActor** m_limit;        // 32
-    CActor* m_storage[1000]; // 36
+struct CVexxFireBallMode;
 
-    CCollisionSubspace() {
-        m_begin = m_storage;
-        m_end = m_storage;
-        m_limit = m_begin + 1000;
-    }
-    void SetBox(const vector3& c, float r) {
-        m_min.x = c.x - r;
-        m_min.y = c.y - r;
-        m_min.z = c.z - r;
-        m_max.x = c.x + r;
-        m_max.y = c.y + r;
-        m_max.z = c.z + r;
-    }
+struct CFireballTargetSearchPolicy {
+    CTargetData m_recent;      // 0: best target among the recent ones
+    CVexxFireBallMode* m_mode; // 24
+
+    void Reset() { m_recent.Reset(); }
+    CActor* Target() const { return m_recent.m_actor; }
 };
-
-struct CTargeter;
 
 extern "C" {
 float x_atan2__Fff(float, float);
 float x_MinAngleDiff__Fff(float, float);
-int fn_80167510(CTargeter*, CActor*, const CTarget*, const CTarget*);
+// CFireballTargetSearchPolicy::EvaluateTarget
+int fn_80167510(CFireballTargetSearchPolicy*, CActor*, const CTargetData*, const CTargetData*);
 }
 
-struct CTargeter {
-    CTarget m_locked;      // 0
-    int m_18;
+struct CTargetSearch : public CFireballTargetSearchPolicy {
     CActor* m_player;      // 28
     float m_maxAngle;      // 32
     float m_maxDistanceSq; // 36
-    CTarget m_best;        // 40
+    CTargetData m_best;    // 40
 
     void Reset() {
         m_best.Reset();
-        m_locked.Reset();
+        CFireballTargetSearchPolicy::Reset();
     }
     void Search(CActor** begin, CActor** end) {
+        Reset();
         m_best.Reset();
         for (CActor** it = begin; it != end; ++it) {
             CActor* actor = *it;
@@ -159,7 +173,7 @@ struct CTargeter {
                     float heading = x_atan2__Fff(offset.x, offset.z) + 3.1415927f;
                     float angle = x_MinAngleDiff__Fff(heading, m_player->Rotations().y);
                     if (Abs(angle) < m_maxAngle) {
-                        CTarget target;
+                        CTargetData target;
                         target.m_actor = actor;
                         target.m_angle = angle;
                         target.m_distanceSq = distanceSq;
@@ -172,11 +186,16 @@ struct CTargeter {
             }
         }
     }
-    CActor* Target() const { return m_best.m_actor ? m_best.m_actor : (m_locked.m_actor ? m_locked.m_actor : 0); }
+    CActor* Target() const {
+        if (m_best.m_actor) {
+            return m_best.m_actor;
+        } else {
+            return m_recent.m_actor ? m_recent.m_actor : 0;
+        }
+    }
 };
 
 struct CGame;
-struct CSafeActorPtr;
 
 struct CActorAssociates {
     char pad0[36];
@@ -190,7 +209,7 @@ extern const char lbl_802740E4[];
 
 int fn_8015664C(CGame*);
 void fn_80156708(CGame*, int);
-void SetActors__18CCollisionSubspaceFRC6CLeveli(CCollisionSubspace*, const CLevel*, int);
+void SetActors__18CCollisionSubspaceFRC6CLeveli(CCollisionSubspace*, const CLevel&, int);
 CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char*, const char*);
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 vector3 RightwardInWorld__6CActorCFv(const CActor*);
@@ -201,15 +220,15 @@ CActorAssociates* AddAssociatesIntermediate(CActor*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, CActor*);
 }
 
-struct CFireBallMode {
+struct CVexxFireBallMode {
     int m_0;
-    float m_cooldown;     // 4
-    float m_aimTime;      // 8
-    CActor* m_history[10];// 12
-    int m_historyCount;   // 52
-    int m_leftHand;       // 56
-    CActor* m_player;     // 60
-    CTargeter m_targeter; // 64
+    float m_cooldown;       // 4
+    float m_aimTime;        // 8
+    CActor* m_history[10];  // 12
+    int m_historyCount;     // 52
+    int m_leftHand;         // 56
+    CActor* m_player;       // 60
+    CTargetSearch m_search; // 64
 
     void AddHistory(CActor* actor) {
         if (m_historyCount > 9) {
@@ -221,28 +240,27 @@ struct CFireBallMode {
     }
 };
 
-extern "C" void fn_80166940(CFireBallMode* self) {
+extern "C" void fn_80166940(CVexxFireBallMode* self) {
     CGame* game = _g_JinxedGame;
     CLevel* level = self->m_player->m_level;
     int power = fn_8015664C(game);
     if (self->m_cooldown <= 0.0f && power > 24) {
         fn_80156708(game, power - 25);
         CCollisionSubspace space;
-        space.SetBox(self->m_player->Position(), 40.0f);
-        SetActors__18CCollisionSubspaceFRC6CLeveli(&space, level, 32);
-        self->m_targeter.Reset();
-        self->m_targeter.Search(space.m_begin, space.m_end);
+        space.Box().Set(self->m_player->Position(), 40.0f);
+        SetActors__18CCollisionSubspaceFRC6CLeveli(&space, *level, 32);
+        self->m_search.Search(space.actors.begin(), space.actors.end());
         CActor* fireball = CreateActor__6CLevelCFPCcPCc(level, "Fireball", lbl_802740E4);
         if (fireball) {
             vector3 forward = ForwardInWorld__6CActorCFv(self->m_player);
             vector3 right = RightwardInWorld__6CActorCFv(self->m_player);
             fireball->Velocity() = forward;
             fireball->Velocity() *= 20.0f;
-            CActor* target = self->m_targeter.Target();
+            CActor* target = self->m_search.Target();
             vector3 aim;
             if (target) {
                 aim = target->Position();
-                if (target == self->m_targeter.m_best.m_actor) {
+                if (target == self->m_search.m_best.m_actor) {
                     self->AddHistory(target);
                 }
             } else {
@@ -256,7 +274,7 @@ extern "C" void fn_80166940(CFireBallMode* self) {
             self->m_player->m_aimPoint = aim;
             vector3 position = self->m_player->Position();
             position.y += 0.3f;
-            position += Scale(right, self->m_leftHand ? -0.3f : 0.3f);
+            position += right * (self->m_leftHand ? -0.3f : 0.3f);
             SetPosition__6CActorFRC7vector3(fireball, position);
             SpawnActor__6CLevelFP6CActorP6CActor(level, fireball, 0);
             link__t8safe_ptr1Z6CActorP6CActor(AddAssociatesIntermediate(fireball)->m_owner, target);
