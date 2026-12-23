@@ -5161,5 +5161,61 @@
    "CCameraPointAttractBehavior_Initialize",
    "CCameraPointAttractBehavior::Initialize"
   ]
+ ],
+ "camera_behavior_circle.o": [
+  [
+   "SuggestedPosition__C15CCameraBehavior",
+   "CCameraBehavior::SuggestedPosition"
+  ],
+  [
+   "CircleSetStartPosition",
+   "fn_80117748"
+  ],
+  [
+   "CirclePositionAt",
+   "fn_80117864"
+  ],
+  [
+   "CircleMaxYawDifference",
+   "fn_80117A20"
+  ],
+  [
+   "CircleTargetYaw",
+   "fn_80117B8C"
+  ],
+  [
+   "CircleNextPosition",
+   "fn_80117D7C"
+  ],
+  [
+   "CCameraCircleBehavior_Update",
+   "CCameraCircleBehavior::Update"
+  ],
+  [
+   "CircleRadius",
+   "fn_801181D4"
+  ],
+  [
+   "CCameraCircleBehavior_Setup",
+   "CCameraCircleBehavior::Setup"
+  ],
+  [
+   "CircleYawTo",
+   "fn_8011843C"
+  ]
+ ],
+ "camera_behavior_path.o": [
+  [
+   "SuggestedPosition__C15CCameraBehavior",
+   "CCameraBehavior::SuggestedPosition"
+  ],
+  [
+   "CCameraPathBehavior_UpdateFOLLOW_ACTOR",
+   "CCameraPathBehavior::UpdateFOLLOW_ACTOR"
+  ],
+  [
+   "fn_print_to_screen",
+   "CDebugI::PrintToScreen_802269B0"
+  ]
  ]
 }

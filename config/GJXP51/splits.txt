@@ -887,8 +887,17 @@ game/collision_channels_actor_physics_suite.cpp:
 game/player_angle_smoothing.cpp:
 	.text       start:0x80117414 end:0x8011750C
 
-game/collision_spatial_traversal_suite.cpp:
-	.text       start:0x8011750C end:0x80118D9C
+game/interpolation.cpp:
+	.text       start:0x8011750C end:0x801175EC
+	.rodata     start:0x8026D7A4 end:0x8026D7B4
+
+game/camera_behavior_circle.cpp:
+	.text       start:0x801175EC end:0x8011852C
+	.rodata     start:0x8026D910 end:0x8026D950
+
+game/camera_behavior_path.cpp:
+	.text       start:0x8011852C end:0x80118D9C
+	.rodata     start:0x8026DA1C end:0x8026DA48
 
 game/camera_behavior_point_attract.cpp:
 	.text       start:0x80118D9C end:0x80119140

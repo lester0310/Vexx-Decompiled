@@ -1,0 +1,180 @@
+// Vexx (GJXP51) - CCameraPathBehavior: a camera on a path
+// Range: 0x8011852C - 0x80118D9C (2160 bytes, 13 functions). Built with -mps-float.
+//
+// Owns .rodata 0x8026DA1C-0x8026DA48, so the constants of those functions must stay literals.
+#include "game/camera_behaviors.hpp"
+
+struct FollowSpeed {
+    int word0;
+    float m_nearest;  // 4
+    float m_near;     // 8
+    float m_far;      // 12
+};
+
+extern "C" {
+extern const TypeInfo lbl_802A6450;
+extern const void* const lbl_802B02C0[]; // virtual functions
+extern const char lbl_8026D9FC[];        // properties
+extern const float lbl_8026DA70;         // 0.0
+extern FollowSpeed lbl_8030A0DC;
+extern char lbl_80309C0C[];              // CDebugI
+void PrintToScreen(void* debug, const char* format, float x, float y, ...) __asm__("fn_print_to_screen");
+int fn_80116B10(void* self, int, int property, const void* value);
+void fn_80116C40(void* self);
+}
+
+enum { BEHAVIOR_PATH, BEHAVIOR_MOVE, BEHAVIOR_FOLLOW_ACTOR };
+
+class CCameraPathBehavior : public CCameraBehavior {
+public:
+    int m_behavior;             // 720
+    CPathFollower* m_path;      // 724
+    float m_time;               // 728
+};
+
+extern "C" {
+void Setup__19CCameraPathBehaviorFv(CCameraPathBehavior* self) {
+    self->Setup();
+    if (self->CheckedPathFollower()) {
+        self->m_path = reinterpret_cast<CPathFollower*>(self->CheckedPathFollower()->m_path);
+        if (self->m_behavior == BEHAVIOR_PATH) {
+            self->m_path->Unitize();
+            self->Slot26(0);
+        }
+    }
+    if (self->CheckedPathFollower())
+        self->CheckedPathFollower()->Start();
+}
+
+// Moves towards the focus of the camera: away from it when near, faster when far.
+void CCameraPathBehavior_UpdateFOLLOW_ACTOR(CCameraPathBehavior* self, float) {
+    vector3 velocity = self->Camera()->LookAtPosition();
+    velocity -= self->Position();
+    velocity.y = 0.0f;
+    float speed = 0.0f;
+    float distance = velocity.Length();
+    const float backwards = -7.5f;
+    const float fastest = 10.0f;
+    if (distance < lbl_8030A0DC.m_nearest)
+        speed = backwards;
+    else if (distance < lbl_8030A0DC.m_near)
+        ; // near enough: stay
+    else if (distance < lbl_8030A0DC.m_far)
+        speed = (distance - lbl_8030A0DC.m_near) / (lbl_8030A0DC.m_far - lbl_8030A0DC.m_near) * fastest;
+    else
+        speed = fastest;
+    velocity.SetLength(speed);
+    PrintToScreen(lbl_80309C0C, "Vel:%6.3f", 10.0f, 300.0f, speed);
+    if (!self->m_physics)
+        self->AddPhysics();
+    self->m_physics->m_velocity = velocity;
+}
+
+void fn_801187D8(CCameraPathBehavior* self, float dt) {
+    self->Update(dt);
+    if (self->Weight() > 0.0f) {
+        if (self->m_path) {
+            switch (self->m_behavior) {
+            case BEHAVIOR_PATH: {
+                vector3 position;
+                self->m_path->GetNextPosition(self->m_time, &position, 0, 0);
+                self->SetPosition(position);
+                break;
+            }
+            case BEHAVIOR_MOVE:
+                if (self->PathFollower()->m_isActive)
+                    self->Slot67();
+                break;
+            case BEHAVIOR_FOLLOW_ACTOR:
+                CCameraPathBehavior_UpdateFOLLOW_ACTOR(self, dt);
+                break;
+            }
+        }
+        float rest = 1.0f - self->Weight();
+        if (self->Camera()) {
+            if (self->m_followsFocus) {
+                self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_isUrgent ? 3 : 2, 1, "Path");
+                self->Camera()->BlendLookAt(1, rest);
+                if (self->m_isUrgent)
+                    self->Camera()->BlendLookAt(2, rest);
+                if (self->HasSuggestedPosition()) {
+                    self->SuggestPosition(self->SuggestedPosition(), self->m_isUrgent ? 3 : 2, 1, "Path");
+                    self->Camera()->BlendPosition(1, rest);
+                    if (self->m_isUrgent)
+                        self->Camera()->BlendPosition(2, rest);
+                }
+            } else {
+                self->SuggestPosition(self->Position(), self->m_isUrgent ? 4 : 3, 1, "Path");
+                if (self->m_isUrgent)
+                    self->Camera()->BlendPosition(3, rest);
+                self->Camera()->BlendPosition(2, rest);
+                self->Camera()->BlendPosition(1, rest);
+            }
+            if (!self->m_keepsControl && !self->Slot100())
+                self->Camera()->m_flags |= 4;
+        }
+    }
+}
+
+const TypeInfo* fn_80118AE8() { return &lbl_802A6450; }
+
+void fn_80118AF4(CCameraPathBehavior* self, int flags) {
+    SetVirtualFunctions(self, lbl_802AFC40);
+    __dt__6CActorFv(self, flags);
+}
+
+void* fn_80118B74(CCameraPathBehavior* self, const char* a, const char* b, const char* c);
+
+void* fn_80118B24(const char* a, const char* b, const char* c) {
+    return fn_80118B74(static_cast<CCameraPathBehavior*>(__nw__FUi(736)), a, b, c);
+}
+
+int fn_80118B6C() { return 1; }
+
+void fn_80118BB8(CCameraPathBehavior* self);
+
+void* fn_80118B74(CCameraPathBehavior* self, const char* a, const char* b, const char* c) {
+    fn_80116A0C(self, a, b, c);
+    SetVirtualFunctions(self, lbl_802B02C0);
+    fn_80118BB8(self);
+    return self;
+}
+
+void fn_80118BB8(CCameraPathBehavior* self) {
+    self->m_time = lbl_8026DA70;
+    self->m_path = 0;
+    self->m_behavior = 0;
+    self->m_kind = 1;
+}
+
+int fn_80118BDC(CCameraPathBehavior* self, int kind, int property, const float* value) {
+    if (property == 1)
+        self->m_time = *value;
+    else
+        fn_80116B10(self, kind, property, value);
+    return 0;
+}
+
+int fn_80118C14(CCameraPathBehavior* self, CTextFileParser* parser) {
+    int found = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026D9FC))
+        found = 1;
+    else if (fn_80116B48(self, parser))
+        found = 1;
+    return found;
+}
+
+void fn_80118C7C(CCameraPathBehavior* self) {
+    self->Activate();
+    if (self->m_behavior == BEHAVIOR_MOVE)
+        self->NestedPathFollower()->Slot7();
+    if (self->m_path && self->m_behavior == BEHAVIOR_MOVE)
+        self->NestedPathFollower()->Slot19();
+}
+
+void fn_80118D24(CCameraPathBehavior* self) {
+    if (self->CheckedPathFollower())
+        self->NestedCheckedPathFollower()->Start();
+    fn_80116C40(self);
+}
+}

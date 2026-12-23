@@ -4,6 +4,11 @@
 // Shared by the small camera behaviors of span 5. Class and function names are from the PS2 build; member names are
 // descriptive, and a function without a PS2 name keeps its address.
 
+extern "C" {
+float x_sqrt__Ff(float);
+float x_atan2__Fff(float, float);
+}
+
 struct vector3 {
     float x, y, z;
 
@@ -14,6 +19,33 @@ struct vector3 {
         y = y_;
         z = z_;
     }
+    void SetAll(float value) { x = y = z = value; }
+    float Heading() const { return x_atan2__Fff(x, z); }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    float Length() const { return x_sqrt__Ff(LengthSquared()); }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    // Scales to a given length; a zero vector stays zero.
+    vector3& SetLength(float length) {
+        float current = Length();
+        float scale = current > 0.0f ? length / current : 0.0f;
+        return *this *= scale;
+    }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    void RotateY(float sine, float cosine) {
+        float oldX = x, oldZ = z;
+        x = cosine * oldX + sine * oldZ;
+        z = cosine * oldZ - sine * oldX;
+    }
     vector3& operator+=(const vector3& v) {
         x += v.x;
         y += v.y;
@@ -23,11 +55,19 @@ struct vector3 {
 };
 
 struct TypeInfo {
-    int words[4];
+    const TypeInfo* m_base;
+    int words[3];
 };
 
 class CActor;
 class CTextFileParser;
+class CPathFollower;
+
+extern "C" {
+extern const TypeInfo lbl_802A6460; // CThirdPersonCamera
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+    const TypeInfo* wanted, const TypeInfo* base);
+}
 
 struct ActorPtr {
     void* links[3];
@@ -42,14 +82,36 @@ public:
     const vector3& Position() const { return m_position; }
     vector3 CopyOfPosition() const { return m_position; }
 
-    char pad0[72];
-    vector3 m_position; // 72
-    char pad84[524];
+    vector3 ForwardInWorld() const __asm__("ForwardInWorld__6CActorCFv");
+    void AddPhysics() __asm__("AddPhysics__6CActorFv");
+    bool HasNoMotion() const;
+    CPathFollower* PathFollower() const;
+    CPathFollower* NestedPathFollower() const;
+    // Four spellings of one accessor; the compiled code tells them apart.
+    CPathFollower* CheckedPathFollower() const;
+    CPathFollower* NestedCheckedPathFollower() const;
+
+    char pad0[41];
+    unsigned char m_kindByte;    // 41
+    char pad42[30];
+    vector3 m_position;          // 72
+    char pad84[64];
+    float m_radius;              // 148
+    char pad152[124];
+    struct CPhysics* m_physics;  // 276
+    char pad280[244];
+    struct CMotion* m_motion;    // 524
+    char pad528[80];
     // 608: table of virtual functions
 #define SLOT(n) virtual void Slot##n();
 #define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
-    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
-    SLOTS(1) SLOTS(2) SLOTS(3) SLOTS(4) SLOTS(5)
+    virtual const TypeInfo* Type() const;
+    SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
+    SLOTS(1)
+    SLOT(20) SLOT(21) SLOT(22) SLOT(23) SLOT(24) SLOT(25)
+    virtual void Slot26(int);
+    SLOT(27) SLOT(28) SLOT(29)
+    SLOTS(3) SLOTS(4) SLOTS(5)
     SLOT(60)
     virtual float Slot61() const;
     SLOT(62) SLOT(63) SLOT(64) SLOT(65) SLOT(66) SLOT(67) SLOT(68) SLOT(69)
@@ -58,6 +120,54 @@ public:
 #undef SLOTS
 #undef SLOT
 };
+
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
+};
+
+class CBasePath;
+class CPathFollower {
+public:
+    void GetNextPosition(float dt, vector3* position, void* rotation, vector3* velocity)
+        __asm__("GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3");
+    void Unitize() __asm__("Unitize__9CBasePathFv");
+
+    CBasePath* m_path;  // 0
+    char pad4[31];
+    unsigned char m_isActive; // 35
+    char pad36[16];
+    // 52: table of virtual functions
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Start();                  // 3
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+};
+struct CMotion {
+    char pad0[36];
+    CPathFollower* m_follower; // 36
+    CPathFollower* Follower() const { return m_follower; }
+};
+inline bool CActor::HasNoMotion() const { return m_motion == 0; }
+inline CPathFollower* CActor::PathFollower() const { return m_motion ? m_motion->m_follower : 0; }
+inline CPathFollower* CActor::NestedPathFollower() const { return m_motion ? m_motion->Follower() : 0; }
+inline CPathFollower* CActor::CheckedPathFollower() const { return HasNoMotion() ? 0 : m_motion->m_follower; }
+inline CPathFollower* CActor::NestedCheckedPathFollower() const { return HasNoMotion() ? 0 : m_motion->Follower(); }
 
 class CBlendedCamera : public CActor {
 public:
