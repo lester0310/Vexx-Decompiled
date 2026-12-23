@@ -51,6 +51,7 @@ int x_strlen__FPCc(const char*);
 char* x_strcpy__FPcPCc(char*, const char*);
 int x_strcmp__FPCcT0(const char*, const char*);
 void* __nw__FUi(unsigned int);
+void __builtin_delete(void*);
 }
 
 struct x_bitmap;
@@ -73,8 +74,6 @@ struct UserVector {
     void clear();
     int empty() const { return last <= first; }
 };
-
-namespace CPostProcessingTypes {}
 
 // CPostProcessing::CEffect
 struct CEffect {
@@ -146,13 +145,18 @@ struct CPostProcessing {
     FullscreenVector newFullscreen;     // 16
     EffectVector effects;               // 32
     EffectVector newEffects;            // 48
-    struct Slot {
-        ScreenCamera* camera;
-        int a, b;
-    };
     ScreenCamera* camera;               // 64
-    int unknown68[19];                  // 68
+    int unknown68;                      // 68
+    int unknown72;                      // 72
+    struct Item {
+        int words[4];
+        Item() {}
+    };
+    Item unknown76[4];                  // 76
+    int unknown140;
     int enabled;                        // 144
+    CPostProcessing();
+    ~CPostProcessing();
 };
 extern CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 
