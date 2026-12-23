@@ -40,8 +40,11 @@ transformations and breath attacks" is wrong. Matched, DOL gate pending.
 - **Frame 8 bytes too small for each saved FPR, but the saves are plain `stfd`.** Mechanism: `-mps-float` reserves the extra bytes even where
   the saves stay `stfd`, so a missing `psq_st` does not rule the flag out. Template: `extra_cflags=["-mps-float"]`. Before: frame 136, 27 lines
   differ. After: frame 152, only constant addresses and labels differ.
-- **A shared 0.0 sits in a GPR (`lwz r29`; `stw r29`), retail keeps it in f30.** It went away together with the change of the distance helper from
-  `const vector3&` to `const CActor*` arguments and of two `bool` fields to `unsigned char`; the two changes were not measured apart.
+- **A shared 0.0 sits in a GPR (`lwz r29`; `stw r29`), retail keeps it in f30, and a distance test before it loads its fields in another order.**
+  Cause: the inline distance helper takes `const vector3&`. Template: `static inline float FlatDistanceSquared(const CActor* a, const CActor* b)`
+  that reads `a->m_position.x`. Measured alone on the final source: with references 91 lines differ and 416 instructions; with actor pointers
+  only the 15 lines with constant addresses and labels differ, and 418 instructions. The allocator reason was not looked up in the dumps.
+- `bool` members are 4 bytes here: measured alone, two `bool` flags give two `stw` where retail has `stb`.
 
 ## Blockers
 
