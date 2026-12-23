@@ -11,7 +11,11 @@ struct fcolor3 {
 
     fcolor3() {}
     fcolor3(const fcolor3& c) : r(c.r), g(c.g), b(c.b) {}
-    void SetAll(float value) { r = g = b = value; }
+    void SetAll(float value) {
+        r = value;
+        g = value;
+        b = value;
+    }
 };
 
 template <class T>
@@ -103,9 +107,10 @@ public:
 
 // Nine numbers of a level that channels change
 struct CLevelTuning {
-    float m_values0[3];  // 0
-    float m_values12[3]; // 12
-    float m_values24[3]; // 24
+    vector3& Vector24() { return m_vector24; }
+
+    float m_values[6];  // 0
+    vector3 m_vector24; // 24
 };
 
 class CLevel {
@@ -158,11 +163,19 @@ public:
     const vector3& Scale() const { return m_scale; }
     radian3 Angles() const { return m_rotation.Angles(); }
     const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector; }
+    vector3& Movement() { return m_movement; }
+    void AddMovementTowards(const vector3& position) { Movement() += position - m_position; }
+    // Moves `position`, which starts at the place of the actor, and then the actor towards it.
+    void AddMovementAlong(vector3& position, const vector3& direction, float distance) {
+        position += direction * distance;
+        Movement() += position - m_position;
+    }
     vector3& EditVelocity() {
         if (!m_physics)
             AddPhysics();
         return m_physics->m_velocity;
     }
+    vector3& AngularVelocity() { return m_angularPhysics->m_velocity; }
     CSpinPeriods* SpinPeriods() const { return m_specialties.IsNull() ? 0 : m_specialties->m_spinPeriods; }
     float SpinPeriodX() const { return SpinPeriods() ? SpinPeriods()->x : 0.0f; }
     float SpinPeriodY() const { return SpinPeriods() ? SpinPeriods()->y : 0.0f; }
