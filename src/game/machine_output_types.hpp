@@ -136,6 +136,8 @@ public:
 };
 class CGame {
 public:
+    void LogWarning(const char* format, ...) __asm__("LogWarning__5CGameFPCce");
+
     char pad0[212];
     CGameControllers* m_controllers; // 212
 };
@@ -196,6 +198,11 @@ public:
     void Move(CCollisionSubspace& space) __asm__("Move__6CActorFR18CCollisionSubspace");
     int Move(const vector3& step, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space)
         __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
+    int Move(const vector3& step, CCollisionSubspace* space, int isRelative) __asm__("Move__6CActorFRC7vector3P18CCollisionSubspacei");
+    int Turn(const quaternion* rotation, const radian3* angles, CCollisionSubspace* space, int isRelative, CCollision* collision, int*)
+        __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
+    vector3 UnscaledLocalPosition(const vector3& position) const __asm__("UnscaledLocalPosition__6CActorCFRC7vector3");
+    vector3 UnscaledLocalDirection(const vector3& direction) const __asm__("UnscaledLocalDirection__6CActorCFRC7vector3");
     CActor* DrivingMachinePart() const __asm__("fn_800D25C0");
     void SetDrivingMachinePart(CActor* actor) __asm__("fn_800CD5C8");
     void AddDrivenMachinePart(CMachineConnection* connection) __asm__("fn_800D4D5C");

@@ -29,6 +29,9 @@ inline void Clear(radian3& v) {
     v.z = 0.0f;
 }
 
+inline void RemoveAlong(vector3& v, const vector3& axis) { v -= axis * Dot(v, axis); }
+inline bool IsBetween(float value, float low, float high) { return value >= low && value <= high; }
+
 inline void SetIdentity(quaternion& q) {
     q.x = q.y = q.z = 0.0f;
     q.w = 1.0f;
@@ -44,7 +47,7 @@ CMachineConnection::CMachineConnection() {
     m_source = 0;
     m_sourcePoint = -1;
     m_targetPoint = -1;
-    m_value252 = 0.0f;
+    m_rodLength = 0.0f;
     Clear(m_connectPoint);
 }
 
@@ -274,6 +277,142 @@ void CMachineConnection::ApplyWeldConnection() {
     target->Move(step, collision, response, 0);
 }
 
+// The rod turns on a pin of the first wheel, and its other end moves a point of the second wheel around.
+void CMachineConnection::ApplyWheelToRodToWheelConnection() {
+    CActor* rod = m_source;
+    CActor* wheel = m_target;
+    CActor* drivingWheel = rod->DrivingMachinePart();
+    CMachineConnection* toWheel = rod->FindMachineConnection(wheel);
+    CMachineConnection* toRod;
+    if (drivingWheel) {
+        toRod = drivingWheel->FindMachineConnection(rod);
+        if (toRod && toRod->m_type != kWheelToRod)
+            toRod = 0;
+    }
+    if (!drivingWheel || !toRod || !toWheel) {
+        static int hasWarned;
+        if (!hasWarned) {
+            _g_Game->LogWarning("Wheel->rod->wheel connection is not set up correctly");
+            hasWarned = 1;
+        }
+        return;
+    }
+    matrix4 matrix;
+    vector3 start = toRod->SourceConnectPoint();
+    vector3 end = toWheel->TargetConnectPoint();
+    if (m_rodLength == 0.0f) {
+        rod->GetHotPoint(toWheel->m_sourcePoint, matrix);
+        vector3 rodEnd = matrix.Position();
+        rod->GetHotPoint(toRod->m_targetPoint, matrix);
+        vector3 rodStart = matrix.Position();
+        vector3 local = wheel->UnscaledLocalDirection(rodStart - rodEnd);
+        m_rodLength = x_sqrt__Ff(local.x * local.x + local.z * local.z);
+    }
+    vector3 direction = wheel->Position() - drivingWheel->Position();
+    vector3 localDirection = wheel->UnscaledLocalDirection(direction);
+    int isParallel = 0;
+    float square = localDirection.x * localDirection.x + localDirection.z * localDirection.z;
+    float rodSquare = Square(m_rodLength);
+    if (rodSquare <= 0.01f || IsBetween(square / rodSquare, Square(0.99f), Square(1.01f)))
+        isParallel = 1;
+    vector3 localEnd = wheel->UnscaledLocalPosition(end);
+    localEnd.y = 0.0f;
+    vector3 localStart = wheel->UnscaledLocalPosition(start);
+    localStart.y = 0.0f;
+    vector3 center;
+    center.Set(0.0f, 0.0f, 0.0f);
+    float rodLength = m_rodLength;
+    float radius = x_sqrt__Ff(localEnd.x * localEnd.x + localEnd.z * localEnd.z);
+    float distance = (center - localStart).Length();
+    if (rodLength != 0.0f && distance != 0.0f) {
+        float ratio = (Square(radius) + Square(distance) - Square(rodLength)) / (2.0f * radius * distance);
+        vector3 along = (center - localStart) * (1.0f / distance);
+        vector3 across(-along.z, 0.0f, along.x);
+        float cosine = Clamp(ratio, -1.0f, 1.0f);
+        float sine = x_sqrt__Ff(1.0f - Square(cosine));
+        vector3 first = center - along * (radius * cosine) + across * (radius * sine);
+        vector3 second = center - along * (radius * cosine) - across * (radius * sine);
+        float firstSquare = (first - localEnd).LengthSquared();
+        float secondSquare = (second - localEnd).LengthSquared();
+        vector3 target;
+        if (isParallel) {
+            RemoveAlong(direction, wheel->YAxisInWorld());
+            direction.Normalize();
+            vector3 point = start;
+            point += direction * m_rodLength;
+            target = wheel->UnscaledLocalPosition(point);
+        } else if (firstSquare <= secondSquare) {
+            target = first;
+        } else {
+            target = second;
+        }
+        radian3 turn;
+        turn.Set(0.0f, x_MinAngleDiff__Fff(target.Heading(), localEnd.Heading()), 0.0f);
+        wheel->Turn(0, &turn, 0, 1, 0, 0);
+        vector3 local = rod->LocalDirection(toWheel->TargetConnectPoint() - start);
+        turn.Set(x_ModAngle2__Ff(3.1415927f - x_atan2__Fff(local.y, local.z)), 0.0f, 0.0f);
+        rod->Turn(0, &turn, 0, 1, 0, 0);
+        rod->GetHotPoint(toRod->m_targetPoint, matrix);
+        vector3 rodStart = matrix.Position();
+        rod->Move(start - rodStart, 0, 0);
+    }
+}
+
+// The rod turns on a pin of the wheel, and its other end moves the piston along the Y axis of the piston.
+void CMachineConnection::ApplyWheelToRodToPistonConnection() {
+    CActor* rod = m_source;
+    CActor* piston = m_target;
+    CActor* wheel = rod->DrivingMachinePart();
+    CMachineConnection* toPiston = rod->FindMachineConnection(piston);
+    CMachineConnection* toRod;
+    if (wheel) {
+        toRod = wheel->FindMachineConnection(rod);
+        if (toRod && toRod->m_type != kWheelToRod)
+            toRod = 0;
+    }
+    if (!wheel || !toRod || !toPiston) {
+        static int hasWarned;
+        if (!hasWarned) {
+            _g_Game->LogWarning("Wheel->rod->piston connection is not set up correctly");
+            hasWarned = 1;
+        }
+        return;
+    }
+    matrix4 matrix;
+    vector3 start = toRod->SourceConnectPoint();
+    vector3 end = toPiston->TargetConnectPoint();
+    if (m_rodLength == 0.0f) {
+        rod->GetHotPoint(toPiston->m_sourcePoint, matrix);
+        vector3 rodEnd = matrix.Position();
+        rod->GetHotPoint(toRod->m_targetPoint, matrix);
+        vector3 rodStart = matrix.Position();
+        m_rodLength = piston->UnscaledLocalDirection(rodStart - rodEnd).Length();
+    }
+    vector3 localStart = piston->UnscaledLocalPosition(start);
+    vector3 localEnd = piston->UnscaledLocalPosition(end);
+    vector3 across = localStart - localEnd;
+    across.y = 0.0f;
+    float distance = across.Length();
+    float square = Square(m_rodLength) - Square(distance);
+    if (square >= 0.0f) {
+        float middle = localStart.y;
+        float height = x_sqrt__Ff(square);
+        float low = middle - height;
+        float high = middle + height;
+        float y = Absolute(localEnd.y - low) <= Absolute(localEnd.y - high) ? low : high;
+        y -= localEnd.y;
+        vector3 step = piston->YAxisInWorld() * y;
+        piston->Move(step, 0, 1);
+        vector3 local = rod->LocalDirection(toPiston->TargetConnectPoint() - start);
+        radian3 turn;
+        turn.Set(3.1415927f - x_atan2__Fff(local.y, local.z), 0.0f, 0.0f);
+        rod->Turn(0, &turn, 0, 1, 0, 0);
+        rod->GetHotPoint(toRod->m_targetPoint, matrix);
+        vector3 rodStart = matrix.Position();
+        rod->Move(start - rodStart, 0, 0);
+    }
+}
+
 void CMachineConnection::Update() {
     if (m_source && m_target) {
         CActor* source = m_source;
@@ -298,7 +437,7 @@ void CMachineConnection::Update() {
             break;
         case kChannel:
         case kType3:
-        case kType4:
+        case kWheelToRod:
             break;
         }
         m_targetPosition = target->Position();

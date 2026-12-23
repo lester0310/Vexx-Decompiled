@@ -168,7 +168,7 @@ public:
         kWeld,
         kFollow,
         kType3,
-        kType4,
+        kWheelToRod,
         kWheelToRodToWheel,
         kWheelToRodToPiston
     };
@@ -198,7 +198,7 @@ private:
     int m_sourcePoint;             // 232: hot point, or -1
     int m_targetPoint;             // 236: hot point, or -1
     vector3 m_connectPoint;        // 240: in the space of the actor without a hot point
-    float m_value252;              // 252
+    float m_rodLength;              // 252
 };
 
 #endif
