@@ -17,6 +17,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
 - [ ] GC_Input | 99.7% | 21/22 fn | 5.7 KB | next: `fn_80006DD4` 93.7% (288 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
+- [ ] actor_health_events | 95.7% | 2/3 fn | 188 B | next: `fn_800D416C` 93.3% (120 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
@@ -33,6 +34,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] fn_80162cdc | 15.8% | 0/1 fn | 612 B | next: `fn_80162CDC` 15.8% (612 B) | PS2 name: `CCommandLinkEvent::Apply` (high)
 - [ ] fn_8019fbc0 | 14.9% | 0/1 fn | 576 B | next: `fn_8019FBC0` 14.9% (576 B) | PS2 name: `MiniGame::CRingsGameReferee::CalculateRingsClosestToPlayers` (high)
+- [ ] actor_collision_queries | 9.7% | 1/6 fn | 1.0 KB | next: `fn_800D3EE8` 76.1% (72 B)
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] collision_octree_sphere_collision | 6.9% | 0/1 fn | 2.5 KB | next: `fn_801213C0` 6.9% (2.5 KB) | PS2 name: `CollisionOctree::CFace::FindCollisionFromSphere` (high)
 - [ ] player_ground_pound | 6.2% | 0/1 fn | 1.6 KB | next: `fn_80180F88` 6.2% (1.6 KB) | PS2 name: `CPlayerObject::AttemptToHandleJumpButtonPress` (high)
@@ -42,7 +44,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
-- [ ] actor_collision_placement | 4.8% | 15/132 fn | 11.3 KB | next: `fn_800D6784` 33.3% (12 B) | PS2 name: `CActor::Strength` (high)
+- [ ] actor_collision_placement | 4.6% | 10/99 fn | 8.8 KB | next: `fn_800D6784` 33.3% (12 B) | PS2 name: `CActor::Strength` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)
 - [ ] player_portal_teleport | 4.1% | 0/1 fn | 2.5 KB | next: `fn_80182988` 4.1% (2.5 KB) | PS2 name: `CPlayerObject::Initialize` (high)
 - [ ] enemies_cflymbee | 3.9% | 3/89 fn | 8.8 KB | next: `fn_801D1730` 50.0% (8 B)
