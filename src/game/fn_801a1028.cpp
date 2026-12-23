@@ -7,17 +7,17 @@ class CActor;
 class CLevel;
 
 struct CController {
-    char pad0[8];
+    char unknown0[8];
     int m_port; // 8
 };
 
 struct CPadState {
     int m_held;
-    char pad4[80];
+    char unknown4[80];
 };
 
 struct CPads {
-    char pad0[24];
+    char unknown0[24];
     CPadState m_pads[4]; // 24
 };
 
@@ -58,11 +58,11 @@ float x_cos__Ff(float);
 
 class CActor {
 public:
-    char pad0[88];
+    char unknown0[88];
     CLevel* m_level;            // 88
-    char pad5C[552 - 92];
+    char unknown5C[552 - 92];
     CController* m_controller;  // 552
-    char pad22C[608 - 556];
+    char unknown22C[608 - 556];
     // 608: virtual table
     virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4(); virtual void slot5();
     virtual void slot6(); virtual void slot7(); virtual void slot8(); virtual void slot9(); virtual void slot10();
@@ -91,19 +91,25 @@ public:
     bool Held(int button) const { return (lbl_8031FB30.m_pads[m_controller->m_port].m_held & button) != 0; }
 };
 
+// Data of event 50: what the text message did.
+struct CTextMessageEvent {
+    int m_code;
+    CTextMessageEvent(int code) : m_code(code) {}
+};
+
 class CVexxTextMessage : public CActor {
 public:
-    char pad264[616 - 612];
+    char unknown264[616 - 612];
     CActorLink m_listener;  // 616
-    char pad274[676 - 628];
+    char unknown274[676 - 628];
     int m_done;             // 676
     int m_silent;           // 680
-    char pad2AC[716 - 684];
+    char unknown2AC[716 - 684];
     float m_duration;       // 716
-    char pad2D0[728 - 720];
+    char unknown2D0[728 - 720];
     int m_needsButton;      // 728
     int m_restoresJoystick; // 732
-    char pad2E0[740 - 736];
+    char unknown2E0[740 - 736];
     int m_canBeSkipped;     // 740
 
     bool IsTimed() const { return m_needsButton == 0 || m_duration > 0.0f; }
@@ -125,11 +131,11 @@ struct CMessages {
 
 class CTextMessageHandler : public CActor {
 public:
-    char pad264[616 - 612];
+    char unknown264[616 - 612];
     int m_buttonReleased;        // 616
     float m_width;               // 620
     float m_height;              // 624
-    char pad274[636 - 628];
+    char unknown274[636 - 628];
     CVexxTextMessage* m_message; // 636
     float m_startX;              // 640
     float m_startY;              // 644
@@ -148,8 +154,8 @@ public:
 
 class CGame {
 public:
-    int ScreenWidth();
-    int ScreenHeight();
+    int ScreenWidth() const;
+    int ScreenHeight() const;
 };
 
 extern CGame* _g_JinxedGame;
@@ -164,6 +170,7 @@ void fn_80253484(CMessages*, CVexxTextMessage**);         // erase
 CVexxTextMessage** fn_80253518(CVexxTextMessage** first, CVexxTextMessage** last, CVexxTextMessage* const& value); // find
 }
 
+// CTextMessageHandler::m_Messages, the queue of messages that wait to be shown
 #define m_Messages m_Messages__19CTextMessageHandler
 
 inline float CosineInterpolate(float from, float to, float t) {
@@ -210,7 +217,7 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
             }
             if (self->m_message->m_done) {
                 if (self->m_message->m_listener.Exists() && !self->m_message->m_silent) {
-                    int event = 0;
+                    CTextMessageEvent event(0);
                     __rf__17safe_ptrCFv(&self->m_message->m_listener)->OnEvent(50, 0, &event);
                 }
                 if (self->m_message->m_needsButton && self->m_message->m_restoresJoystick && self->m_level
