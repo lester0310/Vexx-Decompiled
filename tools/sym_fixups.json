@@ -3306,6 +3306,16 @@
    "fn_800048E8"
   ]
  ],
+ "sdk_thp_audio.o": [
+  [
+   "__shl2i",
+   "thunk_FUN_8003e394"
+  ],
+  [
+   "__shr2i",
+   "thunk_FUN_8003e3d4"
+  ]
+ ],
  "sdk_card_check.o": [
   [
    "__shr2i",
