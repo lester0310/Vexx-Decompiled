@@ -1,59 +1,121 @@
-// Vexx (GJXP51) - Span Area 1: fn_80162cdc
-// Address: 0x80162CDC - 0x80162F40 (size 0x264)
-// Symbol: fn_80162CDC
+// CCommandLinkEvent::Apply (0x80162CDC - 0x80162F40)
+
+struct vector3 {
+    float x, y, z;
+};
+
+struct CActor;
+
+struct safe_ptr {
+    int m_links[2];
+    CActor* m_actor; // 8
+};
+
+struct TypeInfo {
+    const TypeInfo* m_base; // 0
+};
+
+struct CPlatform {
+    char pad0[36];
+    safe_ptr m_actor; // 36
+};
+
+struct CActor {
+    char pad0[72];
+    vector3 m_position;    // 72
+    char pad54[520 - 84];
+    CPlatform* m_link;     // 520
+    char pad20C[608 - 524];
+
+    virtual const TypeInfo* GetType() const; // +8
+
+    const vector3& Position() const { return m_position; }
+    CActor* LinkedActor() const;
+};
+
+struct CCreature : CActor {};
+struct CPlayerObject : CActor {};
+
+struct CGame;
 
 extern "C" {
-extern void* lbl_802A7D00;
-extern void* lbl_802A7A0C;
-extern void* _g_Game;
+extern CGame* _g_Game;
+extern const TypeInfo lbl_802A7D00;
+extern const TypeInfo lbl_802A7A0C;
 extern const char lbl_802769E0[]; // "Command event with empty source finger"
 
-void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
-void fn_801CE08C(void*, void*);
-void fn_8019BC60(void*, void*);
-void fn_8019BCE4(void*, void*);
-void LogWarning__5CGameFPCce(void*, const char*, ...);
-
-static inline bool IsInstanceOf(void* actor, void* targetType) {
-    if (actor == 0) return false;
-    char* vtbl = *(char**)((char*)actor + 608);
-    short adj = *(short*)(vtbl + 8);
-    void* (*getInfo)(void*) = *(void* (**)(void*))(vtbl + 12);
-    void* info = getInfo((char*)actor + adj);
-    if (info == targetType) return true;
-    if (info == 0) return false;
-    return dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-        targetType, *(void**)info
-    ) != 0;
+CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+void fn_801CE08C(CCreature*, const vector3&);
+void fn_8019BC60(CPlayerObject*, CActor*);
+void fn_8019BCE4(CPlayerObject*, const vector3&);
 }
 
-void fn_80162CDC(char* arg1, int a2, char* r5, char* r6) {
-    int type = *(int*)(arg1 + 44);
-    if (type == 0) {
-        char* target = *(char**)(r5 + 520);
-        char* actor = 0;
-        if (target != 0) {
-            actor = (char*)__opP6CActor__Ct8safe_ptr1Z6CActor(target + 36);
-        }
-        if (actor == 0) {
-            LogWarning__5CGameFPCce(_g_Game, lbl_802769E0);
-            return;
-        }
+inline CActor* CActor::LinkedActor() const { return m_link != 0 ? __opP6CActor__Ct8safe_ptr1Z6CActor(&m_link->m_actor) : 0; }
 
-        char* pos = actor + 72;
-        if (IsInstanceOf(r6, &lbl_802A7D00)) {
-            fn_801CE08C(r6, pos);
-        } else if (IsInstanceOf(r6, &lbl_802A7A0C)) {
-            fn_8019BC60(r6, r5);
-        }
-    } else if (type == 1) {
-        char* pos = arg1 + 52;
-        if (IsInstanceOf(r6, &lbl_802A7D00)) {
-            fn_801CE08C(r6, pos);
-        } else if (IsInstanceOf(r6, &lbl_802A7A0C)) {
-            fn_8019BCE4(r6, pos);
-        }
+struct CCommandLinkEvent {
+    char pad0[44];
+    int m_target;       // 44
+    int m_30;
+    vector3 m_position; // 52
+};
+
+template <const TypeInfo* Type>
+static inline bool IsKindOf(const CActor* actor) {
+    bool result = false;
+    const TypeInfo* type = actor->GetType();
+    const TypeInfo* wanted = Type;
+    if (wanted == type || (type != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(wanted, type->m_base))) {
+        result = true;
+    }
+    return result;
+}
+
+template <class T, const TypeInfo* Type>
+static inline T* ActorCast(CActor* actor) { return actor && IsKindOf<Type>(actor) ? (T*)actor : 0; }
+template <class T, const TypeInfo* Type>
+static inline T* Cast2(CActor* actor) {
+    return actor && IsKindOf<Type>(actor) ? (T*)actor : 0;
+}
+static inline void Command(CPlayerObject* player, CActor* source) {
+    if (player) {
+        fn_8019BC60(player, source);
     }
 }
+
+extern "C" void fn_80162CDC(const CCommandLinkEvent* self, CActor*, CActor* source, CActor* target) {
+    switch (self->m_target) {
+    case 0: {
+        CActor* linked = source->LinkedActor();
+        if (linked) {
+            const vector3& position = linked->Position();
+            CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(target);
+            if (creature) {
+                fn_801CE08C(creature, position);
+            } else {
+                CPlayerObject* player = Cast2<CPlayerObject, &lbl_802A7A0C>(target);
+                if (player) {
+                    fn_8019BC60(player, source);
+                }
+            }
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, lbl_802769E0);
+        }
+        break;
+    }
+    case 1: {
+        const vector3& position = self->m_position;
+        CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(target);
+        if (creature) {
+            fn_801CE08C(creature, position);
+        } else {
+            CPlayerObject* player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
+            if (player) {
+                fn_8019BCE4(player, position);
+            }
+        }
+        break;
+    }
+    }
 }
