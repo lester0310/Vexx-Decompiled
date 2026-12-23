@@ -5679,6 +5679,32 @@
    "fn_80101604"
   ]
  ],
+ "machine_output_channels.o": [
+  [
+   "SetAnimationMultiplier__6CActorfi",
+   "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "ChannelValue__19CMachinePartFormulaRC6CActorQ219CMachinePartFormula17OutputChannelType",
+   "fn_80102B1C"
+  ],
+  [
+   "ApplyValue__C19CMachinePartFormulafR6CActorRC7vector3",
+   "fn_80105714"
+  ],
+  [
+   "SetChannel__19CMachinePartFormulaR6CActorQ219CMachinePartFormula17OutputChannelTypef",
+   "fn_8010831C"
+  ],
+  [
+   "AddToChannel__19CMachinePartFormulaR6CActorQ219CMachinePartFormula17OutputChannelTypef",
+   "fn_80108FE8"
+  ],
+  [
+   "AddToChannel__19CMachinePartFormulaR6CActorQ219CMachinePartFormula17OutputChannelTypefff",
+   "fn_8010A25C"
+  ]
+ ],
  "channel_change_behaviour.o": [
   [
    "__23CChannelChangeBehaviourRC11CChangeInfo",
