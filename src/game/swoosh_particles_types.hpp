@@ -154,8 +154,8 @@ struct ParticleMemory {
     int emittersFree;               // 184
     int size;                       // 188
     char* buffer;                   // 192
-    ParticleBuffer* bottom;         // 196
-    EmitterBuffer* top;             // 200
+    char* bottom;                   // 196
+    char* top;                      // 200
     char* bottom2;                  // 204
     char* top2;                     // 208
     SlotBits low;                   // 212
@@ -174,9 +174,9 @@ struct ParticleMemory {
         if (slot == -1)
             end = bottom;
         else
-            end = bottom + slot + 1;
+            end = reinterpret_cast<ParticleBuffer*>(bottom) + slot + 1;
     }
-    EmitterBuffer* TopAt(int count) { return top - count; }
+    EmitterBuffer* TopAt(int count) { return reinterpret_cast<EmitterBuffer*>(top) - count; }
     void HighStart(void*& start) {
         int slot = high.Highest();
         if (slot == -1)
@@ -185,10 +185,10 @@ struct ParticleMemory {
             start = TopAt(slot + 1);
     }
     int LowSlot(void* place) {
-        return static_cast<unsigned int>(static_cast<char*>(place) - reinterpret_cast<char*>(bottom)) / sizeof(ParticleBuffer);
+        return static_cast<unsigned int>(static_cast<char*>(place) - bottom) / sizeof(ParticleBuffer);
     }
     int HighSlot(void* place) {
-        return static_cast<unsigned int>(reinterpret_cast<char*>(top) - static_cast<char*>(place)) / sizeof(EmitterBuffer) - 1;
+        return static_cast<unsigned int>(top - static_cast<char*>(place)) / sizeof(EmitterBuffer) - 1;
     }
 };
 

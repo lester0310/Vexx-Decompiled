@@ -27,42 +27,47 @@ inline void destroyParticle(Particle* particle) {
     reinterpret_cast<void (*)(void*, int)>(slot.function)(reinterpret_cast<char*>(particle) + slot.adjust, 3);
 }
 
-inline int wholeWords(int count) { return (count + 31) / 32 * 32; }
-
 inline void setMemoryMap(SlotBits* map, char* memory, int count) {
+    int words = count / 32;
     map->first = reinterpret_cast<int*>(memory);
-    map->last = map->first + count / 32;
+    map->last = reinterpret_cast<int*>(memory) + words;
     fn_800A4538(map);
 }
 
 // SetMemoryBuffer
 void fn_800A35FC(ParticleMemory* self, char* buffer, int size, float share) {
     int room = size - 8;
-    int bytes = static_cast<int>(static_cast<float>(room) * share);
+    share *= static_cast<float>(room);
+    int bytes = static_cast<int>(share);
     if (bytes & 3)
-        bytes = bytes + 4 - bytes % 4;
+        bytes += 4 - bytes % 4;
     self->size = size;
+    self->top = buffer + (room + 4);
     self->buffer = buffer;
-    self->top = reinterpret_cast<EmitterBuffer*>(buffer + (room + 4));
     self->bottom2 = buffer + 4;
-    self->top2 = reinterpret_cast<char*>(self->top) - bytes;
-    self->bottom = reinterpret_cast<ParticleBuffer*>(self->top2);
-    int count = wholeWords(static_cast<unsigned int>(self->top2 - self->bottom2) / 632);
-    setMemoryMap(&self->low2, self->bottom2, count);
-    self->bottom2 += count / 8;
-    count = wholeWords(static_cast<unsigned int>(self->top2 - self->bottom2) / 192);
-    self->top2 -= count / 8;
-    setMemoryMap(&self->high2, self->top2, count);
-    count = wholeWords(static_cast<unsigned int>(reinterpret_cast<char*>(self->top) - reinterpret_cast<char*>(self->bottom)) / 456);
-    setMemoryMap(&self->low, reinterpret_cast<char*>(self->bottom), count);
-    self->bottom = reinterpret_cast<ParticleBuffer*>(reinterpret_cast<char*>(self->bottom) + count / 8);
-    count = wholeWords(static_cast<unsigned int>(reinterpret_cast<char*>(self->top) - reinterpret_cast<char*>(self->bottom)) / 560);
-    self->top = reinterpret_cast<EmitterBuffer*>(reinterpret_cast<char*>(self->top) - count / 8);
-    setMemoryMap(&self->high, reinterpret_cast<char*>(self->top), count);
+    self->top2 = self->top - bytes;
+    self->bottom = self->top2;
+    int simpleSlots = static_cast<unsigned int>(self->top2 - self->bottom2) / 632;
+    simpleSlots = (simpleSlots + 31) / 32 * 32;
+    setMemoryMap(&self->low2, self->bottom2, simpleSlots);
+    self->bottom2 += simpleSlots / 8;
+    int trailsSlots = static_cast<unsigned int>(self->top2 - self->bottom2) / 192;
+    trailsSlots = (trailsSlots + 31) / 32 * 32;
+    self->top2 -= trailsSlots / 8;
+    setMemoryMap(&self->high2, self->top2, trailsSlots);
+    int particlesSlots = static_cast<unsigned int>(self->top - self->bottom) / 456;
+    particlesSlots = (particlesSlots + 31) / 32 * 32;
+    setMemoryMap(&self->low, self->bottom, particlesSlots);
+    self->bottom += particlesSlots / 8;
+    int emittersSlots = static_cast<unsigned int>(self->top - self->bottom) / 560;
+    emittersSlots = (emittersSlots + 31) / 32 * 32;
+    self->top -= emittersSlots / 8;
+    SlotBits* high = &self->high;
+    setMemoryMap(high, self->top, emittersSlots);
     self->guard0 = 0xBEEFCACE;
     self->guard288 = 0xBEEFCACE;
     *reinterpret_cast<unsigned int*>(self->buffer) = 0xBEEFCACE;
-    *self->high.last = 0xBEEFCACE;
+    *high->last = 0xBEEFCACE;
 }
 
 // NewBuffer
@@ -74,7 +79,7 @@ void* fn_800A3898(ParticleMemory* self) {
     if (slot < 0)
         return 0;
     if (slot > low.highest) {
-        void* end = self->bottom + slot + 1;
+        void* end = reinterpret_cast<ParticleBuffer*>(self->bottom) + slot + 1;
         void* limit;
         self->HighStart(limit);
         if (end > limit) {
@@ -86,12 +91,13 @@ void* fn_800A3898(ParticleMemory* self) {
     }
     self->low.Set(slot, 1);
     ++self->particleCount;
-    return self->bottom + slot;
+    return reinterpret_cast<ParticleBuffer*>(self->bottom) + slot;
 }
 
 void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useTop) {
     if (!self->IsActive() || !self->particlesFree)
         return 0;
+    void* memory;
     SlotBits& low = self->low;
     int slot = FindBuffer__24CParticleSystemMemoryMapFi(low.first, low.last);
     if (slot < 0) {
@@ -101,7 +107,7 @@ void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useT
         return 0;
     }
     if (slot > low.highest) {
-        void* end = self->bottom + slot + 1;
+        void* end = reinterpret_cast<ParticleBuffer*>(self->bottom) + slot + 1;
         void* limit;
         self->HighStart(limit);
         if (end > limit) {
@@ -109,7 +115,7 @@ void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useT
             self->HighStart(limit);
             if (end > limit) {
                 if (useTop) {
-                    void* memory = UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(self);
+                    memory = UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(self);
                     if (memory) {
                         ++self->emitterCount;
                         __ct__9CParticleFv(__nw__FUiP23x_std_PlacementNewDummy(456, memory));
@@ -123,9 +129,8 @@ void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useT
         }
     }
     self->low.Set(slot, 1);
+    memory = reinterpret_cast<ParticleBuffer*>(self->bottom) + slot;
     ++self->particleCount;
-    ParticleBuffer* bottom = self->bottom;
-    void* memory = bottom + slot;
     __ct__9CParticleFv(__nw__FUiP23x_std_PlacementNewDummy(456, memory));
     return memory;
 }
