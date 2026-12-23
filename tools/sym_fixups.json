@@ -7257,8 +7257,20 @@
    "erase__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FPP6CLight"
   ],
   [
-   "SortWeight__13CLightManagerfiii",
+   "SortWeight__13CLightManagerfUiUiUi",
    "CLightManager::SortWeight"
+  ],
+  [
+   "GetPointLightsNearPoint__13CLightManagerUiRC7Vector3P7Vector4N23",
+   "fn_800DE324"
+  ],
+  [
+   "GetBlendedLightsNearPoint__13CLightManagerUiRC7Vector3P7Vector4N23",
+   "fn_800DFE60"
+  ],
+  [
+   "GetLightsNearPoint__13CLightManagerUiRC7Vector3P7Vector4N23",
+   "fn_800E0CF4"
   ],
   [
    "lightManagerConstruct",

@@ -1280,5 +1280,14 @@
     "matched_functions": 22,
     "total_functions": 22,
     "notes": "Matched 2026-12-22. fn_80006DD4 has an approved stand-in debug call. See units/gc_input/index.md."
+  },
+  {
+    "unit": "light_manager",
+    "matched": 24,
+    "total": 25,
+    "class": "owner-decision",
+    "matched_functions": 24,
+    "total_functions": 25,
+    "notes": "fn_800DE324 is exact only with a counter that nothing reads. Request in units/light_manager/index.md."
   }
 ]

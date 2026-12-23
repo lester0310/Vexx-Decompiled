@@ -1882,3 +1882,22 @@ useful because it lets you read the original statement order from the retail cod
 
 Read from the `-dR` dump: both loads have the same priority after reload, and `rank_for_schedule` then prefers the one with more dependents in the block. A
 diff that hides branch targets does not show the missing call, so compare the targets too.
+
+## Deleted statements leave a trace, vector operators, and constructor stores (2026-12-23)
+
+Evidence: [light_manager](../units/light_manager/index.md).
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| Two address registers (`addi r21,r1,120` / `addi r23,r1,136`) are swapped, nothing else | Their priorities in `global.c` are equal after rounding to an integer (`refs * log2(refs) * 10000 / live length`), so pseudo numbers decide. One more or one less instruction in their live range breaks the tie. See "Find the missing instruction" below | `fn_800DE324`, 5 differences to 0 |
+| Retail loads `li r0,0` twice, ours keeps one zero in a saved register | A variable with more than one assignment is set to 0 between the two uses, so cse makes it the owner of the constant. A variable that is set once does not do it | `fn_800DE324`, 14 to 5 |
+| Stack temporaries of a vector sum are in other slots | Write the sum with operators: `positions[slot] += Vector4(away * weight);`, not named locals and members | `fn_800DFE60`, 23 stack differences to 541/541 |
+| Address of a local vector is kept in a register for its `y` and `z` stores | A constant passed to an inline constructor makes `integrate.c` store through `this`. `Vector3 v(0.0f, 0.0f, 0.0f)` gives the register; a constructor that sets `w(1.0f)` itself, `Vector4(const Vector3&)`, gives plain stack addresses | `fn_800DE324` |
+| Float registers of a "smallest so far" loop are rotated | The variable is used again later in the function for another value (`length`) | `fn_800DE324`, 6 differences |
+| A constant of a pool is before another one, code equal | Order of the declarations: the first use in the source makes the constant | `fn_800DF968` |
+| `add r3,r3,delta; mtlr; blrl` through two loaded words, without a test of the index | Call of a pointer to member function of a class without virtual functions: `(this->*search)(...)`. Put the constant pointers in an array; a named single constant is folded and appears twice in `.rodata` | `fn_800E0CF4` |
+
+**Find the missing instruction.** Dump with `-dl -dg`. The `.lreg` file gives the references and the live length of each register, so you can
+compute which lengths give retail's order. `flow.c` adds `(use (const_int 0))` when a call is the last instruction of a block. It counts in the
+live length and prints nothing. If a statement follows the call and is deleted later, the marker is not there. So a length that is wrong by
+one can mean a deleted statement after a call. Changes in a function that is inlined twice always change the length by two and cannot be the cause.
