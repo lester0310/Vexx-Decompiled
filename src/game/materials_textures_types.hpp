@@ -1,0 +1,650 @@
+#ifndef GAME_MATERIALS_TEXTURES_TYPES_HPP
+#define GAME_MATERIALS_TEXTURES_TYPES_HPP
+// Types shared by material.cpp and material_manager.cpp. The class and method names come from the PS2 build.
+// Offsets are in bytes. The labels bind declared functions to their retail symbols.
+
+typedef unsigned int uint;
+typedef unsigned long long uint64;
+
+class CActor;
+class CGame;
+class CMeshResource;
+class CMaterial;
+class CMaterialManager;
+class CTextFileParser;
+struct CProperty;
+
+extern CGame* _g_Game;
+extern CMaterialManager* _g_pMaterialManager;
+extern "C" int (*_STDIO_FileExists)(const char* path);
+
+float x_fmod(float, float) __asm__("x_fmod__Fff");
+float x_sin(float) __asm__("x_sin__Ff");
+float x_ceil(float) __asm__("x_ceil__Ff");
+const int& x_max(const int&, const int&) __asm__("fn_80225DFC");
+const int& x_min(const int&, const int&) __asm__("fn_8022F1F8");
+uint x_strlen(const char* text) __asm__("x_strlen__FPCc");
+char* x_strcpy(char* to, const char* from) __asm__("x_strcpy__FPcPCc");
+char* x_strcat(char* to, const char* from) __asm__("x_strcat__FPcPCc");
+char* x_strstr(char* text, const char* part) __asm__("x_strstr__FPCcT0");
+int x_strcmp(const char* a, const char* b) __asm__("x_strcmp__FPCcT0");
+void x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");
+void* x_memcpy(void* to, const void* from, int size) __asm__("x_memcpy_pointer");
+int SMEM_StackPushMarker() __asm__("SMEM_StackPushMarker__Fv");
+void* SMEM_StackAlloc(int size) __asm__("SMEM_StackAlloc__Fi");
+void SMEM_StackPopToMarker() __asm__("SMEM_StackPopToMarker__Fv");
+int GetFrameCounter() __asm__("APP_Quitting");
+extern "C" void* fn_8003C3E8(void* to, int value, int size, ...);     // memset
+void* operator new[](uint size);
+
+namespace x_std {
+extern "C" char* m_EmptyData__Q25x_std6string;
+class string {
+public:
+    string() : data(m_EmptyData__Q25x_std6string) {}
+    string(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
+    ~string() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete();
+    }
+    string& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+    int compare(const char* text) const __asm__("compare__Q25x_std6stringCFPCc");
+    void resize(uint count) __asm__("x_resize__Q25x_std6stringFUi");
+    char* begin() __asm__("x_data__Q25x_std6stringFv");
+    const char* c_str() const { return data; }
+private:
+    char* data;
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+};
+
+struct allocator {
+    allocator() {}
+};
+// The larger members are calls to the copies in x_std; each instance binds them to its retail symbols.
+template <class T> class vector_base {
+public:
+    allocator alloc;
+    T* first;                               // 4
+    T* last;                                // 8
+    T* capacity;                            // 12
+
+    int size() const { return last - first; }
+    bool empty() const { return !(last > first); }
+    T& back() { return *(last - 1); }
+    T& operator[](int i) { return first[i]; }
+    const T& operator[](int i) const { return first[i]; }
+};
+class strings : public vector_base<string*> {};
+}
+
+class CGameClassAllocator {
+public:
+    void* operator new(uint size);
+    void* operator new[](uint size);
+    void operator delete(void* memory);
+    void operator delete[](void* memory);
+};
+
+struct vector2 {
+    float x, y;
+    void Set(float x_, float y_) {
+        x = x_;
+        y = y_;
+    }
+    bool operator==(const vector2& other) const { return x == other.x && y == other.y; }
+};
+struct matrix4 {
+    float m[4][4];
+};
+
+class CDamageInfo {
+public:
+    CDamageInfo(int amount) __asm__("__11CDamageInfofi");
+private:
+    char unknown0[28];
+};
+
+// Reads a file of nested forms and chunks.
+class Iff {
+public:
+    Iff(int mode) __asm__("__ct__3IffFi");
+    ~Iff();
+    int open(const char* path, int mode) __asm__("open__3IffFPCci");
+    void close() __asm__("fn_800B3CE8");
+    int seekForm(const char* id, int flags) __asm__("seekForm__3IffFPCci");
+    int seekChunk(const char* id, int flags) __asm__("seekChunk__3IffFPCci");
+    int seekFirstChunk(const char* id, int flags) __asm__("fn_800B383C");
+    int seekNextChunk(const char* id, int flags) __asm__("fn_800B396C");
+    void exitForm() __asm__("exitForm__3IffPointer");
+    void exitChunk() __asm__("exitChunk__3IffFv");
+    int chunkLength() __asm__("chunkLength__3IffFv");
+    int read(int* values, int count) __asm__("readS32_pointer");
+    int read(uint* values, int count) __asm__("fn_800B402C");
+    int read(float* values, int count) __asm__("readF32_pointer");
+    int read(uint64* values, int count) __asm__("fn_800B4050");
+    int read(char* text, int count) __asm__("fn_800B4098");
+
+    int countChunks(const char* id) {
+        int count = 0;
+        int found = seekFirstChunk(id, 0);
+        while (found) {
+            ++count;
+            exitChunk();
+            found = seekNextChunk(id, 0);
+        }
+        return count;
+    }
+    // Goes to the chunk `index` with this id.
+    int seekChunkIndex(const char* id, int index) {
+        int found = seekFirstChunk(id, 0);
+        for (int i = 0; i < index && found; ++i) {
+            exitChunk();
+            found = seekNextChunk(id, 0);
+        }
+        return found;
+    }
+private:
+    char unknown0[1064];
+};
+
+class x_bitmap {
+public:
+    struct Header {
+        int unknown0;
+        short width, height;                // 4
+    };
+    enum format { format0 };
+    int unknown0;
+    Header* header;                         // 4
+    int unknown8[2];
+    short width, height;                    // 16
+    int unknown20;
+    short textureId;                        // 24
+    char unknown26[5];
+    unsigned char hasHeader;                // 31
+
+    ~x_bitmap();
+    void KillBitmap() __asm__("fn_801345E0");
+    void SetupRenderTargetBitmap(format, int width, int height) __asm__("SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii");
+    int Width() const { return hasHeader ? header->width : width; }
+    int Height() const { return hasHeader ? header->height : height; }
+};
+extern "C" {
+extern int lbl_802A4AD4;                    // set while bitmaps must not be sent to video memory
+void fn_8000D15C(x_bitmap*);                // registers the bitmap in video memory
+void fn_8000D198(x_bitmap*);                // removes it
+void fn_8000D1FC(x_bitmap*, int stage);     // activates it
+void fn_8000D244(int stage);                // clears a stage
+}
+x_bitmap::format VRAM_GetRenderTargetBitmapFormat() __asm__("VRAM_GetRenderTargetBitmapFormat__Fv");
+void VRAM_RegisterRenderTarget(x_bitmap&, int) __asm__("VRAM_RegisterRenderTarget__FR8x_bitmapi");
+void VRAM_UnRegisterRenderTarget(x_bitmap&);
+
+template <class T> class TResourceHandle;
+class CTextureResourceManager {
+public:
+    char unknown0[72];
+    // 72: table of virtual functions
+    virtual void unused1();
+    virtual void unused2();
+    virtual void unused3();
+    virtual x_bitmap* GetResource(uint id);         // 4
+
+    TResourceHandle<x_bitmap> LoadResource(const char* path) __asm__("fn_80228A98");
+    int FindResource(const char* path) const __asm__("fn_8022F040");
+    int IsLoaded(uint id) const __asm__("fn_8022EFDC");
+    void AddReference(uint id) __asm__("fn_80229C24");
+    void RemoveReference(uint id) __asm__("fn_0x80229BAC");
+    void SetResourceCallback(TResourceHandle<x_bitmap> handle, void (*callback)(void*), void* data) __asm__("fn_8022DD98");
+};
+extern "C" CTextureResourceManager* _gTextureResourceManager;
+
+template <class T> class TResourceHandle {
+public:
+    uint id;
+    CTextureResourceManager* manager;       // 4
+
+    TResourceHandle(const TResourceHandle& other) : id(other.id), manager(other.manager) { manager->AddReference(id); }
+    ~TResourceHandle() { manager->RemoveReference(id); }
+    TResourceHandle& operator=(const TResourceHandle& other) {
+        if (this != &other) {
+            manager->RemoveReference(id);
+            manager = other.manager;
+            id = other.id;
+            manager->AddReference(id);
+        }
+        return *this;
+    }
+    T* Get() const { return manager->GetResource(id); }
+    int IsLoaded() const { return manager->IsLoaded(id); }
+};
+typedef TResourceHandle<x_bitmap> BitmapHandle;
+class BitmapHandles : public x_std::vector_base<BitmapHandle> {
+public:
+    BitmapHandles(const x_std::allocator& a = x_std::allocator()) __asm__("fn_0x8022A45C");
+    ~BitmapHandles();
+    void reserve(uint count) __asm__("fn_80228B6C");
+    void push_back(const BitmapHandle&) __asm__("fn_8022A604");
+};
+
+class CAnimTimerBase : public CGameClassAllocator {
+public:
+    // 4: table of virtual functions
+    virtual ~CAnimTimerBase();
+};
+class CAnimTimer : public CAnimTimerBase {
+public:
+    int unknown8;
+    int flags;                              // 12
+    float rate;                             // 16
+    float duration;                         // 20
+    int frameCount;                         // 24
+    char unknown28[36];
+
+    CAnimTimer() __asm__("fn_800F9F5C");
+    CAnimTimer(const CAnimTimer& other) __asm__("fn_800F9FE8");
+    float GetFrame(float time) const __asm__("fn_800F9D24");
+    float GetNextFrame(float time) const __asm__("fn_800FA2F0");
+    void UpdateDuration() __asm__("fn_800FA260");
+    void SetFrameCount(int count) {
+        frameCount = count;
+        UpdateDuration();
+    }
+    void SetRate(float value) {
+        rate = value;
+        UpdateDuration();
+    }
+};
+
+enum mesh_type { mesh_type0 };
+
+class CBaseTexture : public CGameClassAllocator {
+public:
+    x_std::string name;                     // 4
+    CAnimTimer* timer;                      // 8
+    int bitmapCount : 10;                   // 12
+    uint format : 3;
+    uint unowned : 1;                       // the bitmap belongs to somebody else
+    int references : 18;
+    BitmapHandles handles;                  // 16
+    x_bitmap* bitmaps;                      // 32
+    CMeshResource* meshResource;            // 36
+    // 40: table of virtual functions
+
+    CBaseTexture(CMeshResource* resource);
+    CBaseTexture(x_bitmap* bitmap);
+    virtual ~CBaseTexture();                                                // 1
+    virtual int Load(const char* path, int mode);                           // 2
+    virtual void Activate(int stage, float time, const CAnimTimer*, int);   // 3
+
+    int Load(const char** paths, int count);
+    x_bitmap* Bitmap(int index);
+    int GetFrameInfo(float time, const CAnimTimer*, int& blend, int& next, float& fraction) const;
+    void CreateTimer(float rate, int flags);
+    static void LoadedCallback(void* data);
+
+    x_bitmap* BitmapPointer(int index) {
+        x_bitmap* bitmap = 0;
+        if (index >= 0 && index < bitmapCount) {
+            if (bitmaps)
+                bitmap = &bitmaps[index];
+            else
+                bitmap = handles[index].Get();
+        }
+        return bitmap;
+    }
+    // The bitmap, after it is registered in video memory.
+    x_bitmap* ReadyBitmap(int index) {
+        x_bitmap* bitmap = BitmapPointer(index);
+        if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
+            fn_8000D15C(bitmap);
+        return bitmap;
+    }
+    bool IsLoaded() const {
+        if (bitmaps)
+            return true;
+        for (int i = 0; i < bitmapCount; ++i) {
+            if (i >= handles.size() || handles[i].IsLoaded() != 1)
+                return false;
+        }
+        return true;
+    }
+    void AddReference() { ++references; }
+};
+class CRenderTargetTexture : public CBaseTexture {
+public:
+    CRenderTargetTexture() : CBaseTexture((CMeshResource*)0) {}
+    virtual ~CRenderTargetTexture();
+};
+// What LoadedCallback needs to know.
+struct BitmapRequest {
+    CBaseTexture* texture;
+    int index;                              // 4
+    BitmapRequest(CBaseTexture* texture_, int index_) : texture(texture_), index(index_) {}
+};
+
+// Moves or scales the texture coordinates over time.
+class CUVModifier {
+public:
+    unsigned short type;
+    unsigned short function;                // 2
+    vector2 speed;                          // 4
+    vector2 frequency;                      // 12
+    float amplitude;                        // 20
+    float offset;                           // 24
+    vector2 value;                          // 28
+
+    CUVModifier() {
+        type = 0;
+        function = 0;
+        speed.Set(0.0f, 0.0f);
+        frequency.Set(0.0f, 0.0f);
+        value.y = 0.0f;
+        amplitude = 1.0f;
+        offset = 0.0f;
+        value.x = 0.0f;
+    }
+    void Update();
+    void Load(Iff& iff);
+    bool operator==(const CUVModifier& other) const {
+        return *reinterpret_cast<const int*>(this) == *reinterpret_cast<const int*>(&other) && speed == other.speed &&
+               frequency == other.frequency && amplitude == other.amplitude && offset == other.offset &&
+               value.x == other.value.x && value.y == other.value.y;
+    }
+};
+
+class CBaseTextureStage : public CGameClassAllocator {
+public:
+    int texture;                            // 4: index in CMaterialManager, or -1
+    float bias;                             // 8
+    vector2 scale;                          // 12
+    CUVModifier uv;                         // 20
+    union {
+        struct {
+            uint unknownA : 6;
+            uint unknownB : 2;
+            uint unknownC : 4;
+            uint unknownD : 4;
+            uint wrapU : 4;
+            uint wrapV : 4;
+            uint index : 4;
+            uint type : 4;
+        };
+        int flags;                          // 56
+    };
+
+    CBaseTextureStage();
+    bool operator==(const CBaseTextureStage& other) const;
+    void Load(Iff& iff, int index, int textureCount, const int* textures);
+    void InitializeFlags() {
+        unknownA = 0;
+        unknownB = 0;
+        unknownC = 0;
+        unknownD = 0;
+        wrapU = 2;
+        wrapV = 2;
+        index = 0;
+        type = 0;
+    }
+    void Initialize() {
+        texture = -1;
+        InitializeFlags();
+        bias = 1.0f;
+        scale.Set(1.0f, 1.0f);
+    }
+};
+
+class CBaseRenderStage : public CGameClassAllocator {
+public:
+    short shader;                           // 2
+    short casterShader;                     // 4
+    short shadowedShader;                   // 6
+    short stageCount;                       // 8
+    CBaseTextureStage* stages;              // 12
+    // 16: table of virtual functions
+
+    CBaseRenderStage();
+    virtual ~CBaseRenderStage();                                            // 1
+    virtual bool operator==(const CBaseRenderStage& other) const;           // 2
+    virtual void Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type);  // 3
+    virtual void unused4() = 0;                                             // 4
+
+    int GetTextureIndex(int i) const {
+        if (i >= 0 && i < stageCount && stages)
+            return stages[i].texture;
+        return -1;
+    }
+    inline void SetTextureIndex(int i, int texture);
+};
+
+class CBaseMaterial : public CGameClassAllocator {
+public:
+    int sortKey;                            // 4
+    int killTime;                           // 8: -1 while the material is used
+    short id;                               // 12
+    short references;                       // 14
+    short type;                             // 16
+    short blendMode;                        // 18
+    uint flags;                             // 20
+    float alpha;                            // 24
+    int stageCount;                         // 28
+    CBaseRenderStage* stages[4];            // 32
+    CBaseMaterial* nextOpaque;              // 48
+    int opaqueClients;                      // 52
+    CBaseMaterial* nextTransparent;         // 56
+    int transparentClients;                 // 60
+    // 64: table of virtual functions
+
+    CBaseMaterial(int id);
+    virtual ~CBaseMaterial();                                               // 1
+    virtual void Activate(int stage, float time, const CAnimTimer*) = 0;    // 2
+    virtual void ComputeSortKey();                                          // 3
+    virtual void Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type);  // 4
+    virtual bool operator==(const CBaseMaterial& other) const;              // 5
+    virtual CBaseRenderStage* CreateRenderStage() = 0;                      // 6
+
+    void Initialize();
+    void SetDefault();
+    void SetTextureIndex(int stage, int i, int texture);
+    bool HasFlag(uint mask) const { return (flags & mask) != 0; }
+};
+
+class CBaseShader : public CGameClassAllocator {
+public:
+    int references;                         // 4
+    char unknown8[16];
+    // 24: table of virtual functions
+    virtual ~CBaseShader();
+};
+class CShaders : public x_std::vector_base<CBaseShader*> {
+public:
+    CShaders(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F100");
+    ~CShaders();
+    void pop_back() __asm__("fn_8022F178");
+};
+class CMatrices : public x_std::vector_base<matrix4> {
+public:
+    CMatrices(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F128");
+    ~CMatrices();
+    void resize(uint count, const matrix4& value) __asm__("fn_8022EF60");
+};
+
+class CDeferredRenderBase;
+// One renderer that waits for the sorted render pass.
+class CDeferredClient {
+public:
+    CDeferredClient* next;
+    int flags;                              // 4
+    int unknown8;
+    int unknown12;
+    int unknown16;
+    short unknown20;
+    short order;                            // 22
+    const CDeferredRenderBase* renderer;    // 24
+    float unknown28;
+    int unknown32;
+    float alpha;                            // 36
+    int unknown40[7];
+    int unknown68;
+    short unknown72;
+    signed char unknown74;
+    signed char unknown75;
+    int unknown76[3];
+};
+class CDeferredClients : public x_std::vector_base<CDeferredClient> {
+public:
+    CDeferredClients(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F150");
+    ~CDeferredClients();
+    void resize(uint count, const CDeferredClient& value) __asm__("fn_8022E6BC");
+};
+
+class CAnimTimers : public x_std::vector_base<CAnimTimer*> {
+public:
+    void reserve(uint count) __asm__("fn_8022E744");
+    void push_back(CAnimTimer* const&) __asm__("fn_8022F188");
+};
+
+// Names and material numbers of a mesh.
+class CMaterialList {
+public:
+    struct Implementation {
+        float unknown0;
+        int material;                       // 4
+        int flags;                          // 8
+        int next;                           // 12
+    };
+    x_std::strings names;
+    x_std::vector_base<Implementation> entries;     // 16
+
+    int GetMaterial(int i) const { return i >= 0 ? entries[i].material : -1; }
+    void SetMaterial(int i, int material) {
+        if (i >= 0)
+            entries[i].material = material;
+    }
+    void SetFlag(int i, int flag) {
+        if (i >= 0)
+            entries[i].flags |= flag;
+    }
+    void Reserve(int count) __asm__("fn_80127768");
+    int AddMaterial(const char* name, int material) __asm__("fn_801275B8");
+};
+
+struct RenderSettings {
+    int unknown0, unknown4, unknown8;
+    RenderSettings() : unknown0(4), unknown4(4), unknown8(4) {}
+};
+
+class CMaterialManager {
+public:
+    int unknown0[4];
+    CBaseTexture* textures[1280];           // 16
+    CBaseMaterial* materials[1824];         // 5136
+    CShaders shaders;                       // 12432
+    CShaders shadowedShaders;               // 12448
+    CShaders casterShaders;                 // 12464
+    int textureCount;                       // 12480
+    int materialCount;                      // 12484
+    int firstKilled;                        // 12488
+    int activeStageCount;                   // 12492
+    int defaultMaterial;                    // 12496
+    int defaultTexture;                     // 12500
+    float unknown12504;
+    CBaseMaterial* opaqueMaterials;         // 12508
+    CBaseMaterial* transparentMaterials;    // 12512
+    int minimumOrder;                       // 12516
+    CMatrices matrices;                     // 12520
+    int matrixCount;                        // 12536
+    CDeferredClients clients;               // 12540
+    int clientCount;                        // 12556
+    CDeferredClient* client;                // 12560
+    int clientMaterial;                     // 12564
+    int unknown12568[2];
+    uint64 staticDistortion;                // 12576
+    int unknown12584[6];
+    RenderSettings settings;                // 12608
+    // 12620: table of virtual functions
+
+    CMaterialManager();
+    virtual ~CMaterialManager();                                            // 1
+    virtual void Load(Iff& iff, int** materials, int* count, const x_std::strings* names, CMeshResource*, mesh_type);   // 2
+    virtual void Load(Iff& iff, CMaterialList* list, const x_std::strings* names, CMeshResource*, mesh_type, CAnimTimers* timers);  // 3
+    virtual void unused4() = 0;                                             // 4
+    virtual int LoadShader(uint64 id, mesh_type);                           // 5
+    virtual int LoadCasterShader(uint64 id, mesh_type);                     // 6
+    virtual int LoadShadowedShader(uint64 id, mesh_type);                   // 7
+    virtual void OverrideShaderOnSkybox(int);                               // 8
+    virtual void PreActivate();                                             // 9
+    virtual void ActivateMaterial(int material, int stage, float time, const CAnimTimer*);  // 10
+    virtual void UpdateMaterial(int material, int stage, float time, const CAnimTimer*);    // 11
+    virtual void PostActivate();                                            // 12
+    virtual void DeferredRender();                                          // 13
+    virtual int Light(const matrix4*, mesh_type);                           // 14
+    virtual int AllocRenderTargetTexture();                                 // 15
+    virtual void HandleEndOfFrame();                                        // 16
+    virtual int CreateNewMaterial() = 0;                                    // 17
+    virtual CBaseTexture* CreateNewTexture(CMeshResource*);                 // 18
+    virtual uint64 GetStaticDistortionWaterSUID();                          // 19
+
+    void FinishInitialization();
+    void SetupDefaultMaterial();
+    void Update();
+    void FlushMaterialsMarkedAsKilled(int age);
+    int LoadImageFile(const char* path, int* width, int* height);
+    int LoadImageFile(const char* path, int blendMode, int* width, int* height);
+    void DeferredPreRender();
+    void DeferredBegin(const CDeferredRenderBase* renderer, int material);
+    int DeferredAllocMatrices(int count);
+    void DeferredEnd();
+    x_bitmap* GetTextureFromMaterial(int material, int stage, int i) const;
+    CBaseTexture* GetBaseTextureFromMaterial(int material, int stage, int i) const;
+    CBaseTextureStage* GetBaseTextureStageFromMaterial(int material, int stage, int i) const;
+    CBaseRenderStage* GetBaseRenderStageFromMaterial(int material, int stage) const;
+    int LoadTexture(const char* path, CMeshResource* resource, int mode);
+    int FindTextureSlot(const char* path);
+    int FindTextureSlot();
+    void ActivateTexture(int texture, int stage, float time, const CAnimTimer*, int);
+    void DeleteMaterial(int material);
+    void DeleteTexture(int texture);
+    void ReferenceTexture(int texture);
+    void DeleteShader(int shader);
+    void DeleteShadowedShader(int shader);
+    void DeleteCasterShader(int shader);
+    int AllTexturesLoaded(CMaterialList* list);
+
+    void KillMaterial(int material) {
+        delete materials[material];
+        materials[material] = 0;
+        while (materialCount > 0 && !materials[materialCount - 1])
+            --materialCount;
+    }
+    void KillTexture(int texture) {
+        delete textures[texture];
+        textures[texture] = 0;
+        while (textureCount > 0 && !textures[textureCount - 1])
+            --textureCount;
+    }
+    static void KillShader(int shader, CShaders& list) {
+        if (shader >= 0 && list[shader]) {
+            if (--list[shader]->references <= 0) {
+                delete list[shader];
+                list[shader] = 0;
+                while (!list.empty() && !list.back())
+                    list.pop_back();
+            }
+        }
+    }
+};
+
+inline void CBaseRenderStage::SetTextureIndex(int i, int texture) {
+    if (!stages) {
+        stageCount = 1;
+        stages = new CBaseTextureStage[1];
+    } else if (i >= stageCount)
+        return;
+    if (i >= 0 && i < stageCount && stages) {
+        if (stages[i].texture != -1)
+            _g_pMaterialManager->DeleteTexture(stages[i].texture);
+        stages[i].texture = texture;
+    }
+}
+#endif
