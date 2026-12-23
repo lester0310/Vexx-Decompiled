@@ -343,7 +343,7 @@ struct ItemHeader {
     bool Valid() const { return type != ITEM_INVALID; }
     ItemHeader() : linkedID(-1), type(0), format(0), size(0), category(0), flags(0) {}
     bool Is3D() const { return (flags & ITEM_IS_3D) != 0; }
-    bool Flag1() const { return (flags & ITEM_FLAG_1) != 0; }
+    bool NoFlag1() const { return (flags & ITEM_FLAG_1) == 0; }
     bool Flag2() const { return (flags & ITEM_FLAG_2) != 0; }
     int NumberOfChannels() const { return format & 0xFF; }
     bool HasChildren() const {
@@ -411,9 +411,6 @@ public:
           loadedSize(0), file(0), soundMemorySize(0), modulations(0) {}
     ~ItemObject();
     ItemHeader* Info() { return &header; }
-    void SetFlag2(bool value) {
-        if (Info()->type != ITEM_INVALID && state == ITEM_LOADED) Info()->flags = (Info()->flags & ~ITEM_FLAG_2) | (value << 1);
-    }
     inline void CheckHeader();
     void LoadItemInfo(const char* buffer, int id);
     int LoadDigitalParms(const char* buffer);
@@ -434,6 +431,10 @@ struct AudioTime {
     void Set(unsigned int newSeconds, int newMilliseconds) {
         seconds = newSeconds;
         milliseconds = newMilliseconds;
+    }
+    void SetSeconds(float newSeconds) {
+        seconds = static_cast<unsigned int>(newSeconds);
+        milliseconds = static_cast<short>(newSeconds * 1000.0f) % 1000;
     }
 };
 inline AudioTime operator-(const AudioTime& left, const AudioTime& right) {
@@ -729,9 +730,6 @@ public:
     bool IsPlaying() const {
         return State() == PLAY_STATE_5 || State() == PLAY_PLAYING || State() == PLAY_PAUSED || State() == PLAY_FADING ||
                State() == PLAY_STATE_8;
-    }
-    bool IsActive() const {
-        return playState == PLAY_PLAYING || playState == PLAY_STATE_5 || playState == PLAY_FADING || playState == PLAY_PAUSED;
     }
     void SetLoops(int newLoops) {
         if (object->Info()->type != ITEM_INVALID && object->state == ITEM_LOADED) loops = newLoops;
