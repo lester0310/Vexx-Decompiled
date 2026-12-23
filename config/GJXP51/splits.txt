@@ -733,8 +733,21 @@ game/actor_update_callbacks.cpp:
 game/actor_world_motion.cpp:
 	.text       start:0x800D3868 end:0x800D3B0C
 
+game/actor_collision_queries.cpp:
+	.text       start:0x800D3B0C end:0x800D3F30
+
+game/actor_lifecycle.cpp:
+	.text       start:0x800D3F30 end:0x800D4128
+
+game/actor_health_events.cpp:
+	.text       start:0x800D4128 end:0x800D41E4
+	.rodata     start:0x80267C9C end:0x80267CA0
+
+game/actor_interactions.cpp:
+	.text       start:0x800D41E4 end:0x800D44DC
+
 game/actor_collision_placement.cpp:
-	.text       start:0x800D3B0C end:0x800D6824
+	.text       start:0x800D44DC end:0x800D6824
 
 game/actor_physics_tumbling.cpp:
 	.text       start:0x800D6824 end:0x800D689C

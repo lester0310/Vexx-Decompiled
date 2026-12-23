@@ -1,0 +1,45 @@
+#include "actor_lifecycle.hpp"
+
+extern "C" {
+void fn_800D41E4(LifeActor* a) { a->notify(26, 0); }
+void HandleRelease__6CActorFv(LifeActor* a) { a->notify(37, 0); }
+
+int fn_800D4264(const LifeActor* a, const LifeActor* other) {
+    return a->has(512) && other->has(8);
+}
+int fn_800D42A8(const LifeActor* a, const LifeActor* other) {
+    return a->has(8) && other->has(512);
+}
+
+void fn_800D42EC(LifeActor* a, LifeActor* other) {
+    other->methods->send.invoke(reinterpret_cast<char*>(other) + other->methods->send.offset, a);
+    a->methods->receive.invoke(reinterpret_cast<char*>(a) + a->methods->receive.offset, other);
+}
+void fn_800D4350(LifeActor* a, LifeActor* other) { a->notify(34, other); }
+void fn_800D4390(LifeActor* a, LifeActor* other) { a->notify(33, other); }
+void fn_800D43D0(LifeActor* a, LifeActor* other) { a->notify(30, other); }
+
+extern int lbl_8030A96C[];
+void* fn_80080D24(void*);
+void fn_80080D74(void*, int);
+int fn_8007F2B4(void*, int, int, int);
+int fn_800D4410(LifeActor* a, int sound, int option) {
+    int result = 0;
+    if (!lbl_8030A96C[1]) {
+        if (!a->sounds) {
+            void* sounds = fn_80080D24(__nw__19CGameClassAllocatorUi(24));
+            if (a->sounds) fn_80080D74(a->sounds, 3);
+            a->sounds = sounds;
+        }
+        result = fn_8007F2B4(a->sounds, sound, option, 1);
+    }
+    return result;
+}
+void fn_800D449C(LifeActor* a, int, int, int count, int enabled) {
+    if (enabled && count > 0) a->options |= 0x200000;
+}
+int fn_800D44BC(LifeActor* a) {
+    return a->component ? a->component->value : 0;
+}
+int fn_800D44D4() { return 0; }
+}

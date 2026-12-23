@@ -1,0 +1,60 @@
+#include "actor_lifecycle.hpp"
+
+extern "C" {
+int fn_800D3F30() { return 0; }
+
+void EndFollowingParticles__6CActorFv(LifeActor*);
+void EndActor__6CLevelFP6CActor(void*, LifeActor*);
+void fn_800D6524(LifeActor*);
+void End__6CActorFv(LifeActor* a) {
+    EndFollowingParticles__6CActorFv(a);
+    if (!a->ended) {
+        a->active = 0;
+        a->ended = 1;
+        if (a->level) EndActor__6CLevelFP6CActor(a->level, a);
+        fn_800D6524(a);
+    }
+}
+
+void AddTimers__6CActorFv(LifeActor*);
+void fn_800D3F98(LifeActor* a, float value) {
+    if (!a->timers) AddTimers__6CActorFv(a);
+    a->timers->timer = value;
+}
+
+// Both retail hooks return immediately.
+void fn_800D3FE4() {}
+void fn_800D3FE8() {}
+
+void* __ct__6CLinksFv(void*);
+void __dt__6CLinksFv(void*, int);
+void AddLinks__6CActorFv(LifeActor* a) {
+    if (!a->links) {
+        void* links = __ct__6CLinksFv(__nw__19CGameClassAllocatorUi(24));
+        if (a->links) __dt__6CLinksFv(a->links, 3);
+        a->links = links;
+    }
+}
+
+void* fn_800FBA24(void*);
+void* fn_800D4048(LifeActor* a) {
+    return fn_800FBA24(a->mesh());
+}
+
+extern const float lbl_80267C8C, lbl_80267C90, lbl_80267C94, lbl_80267C98;
+float fn_800D4080(const LifeActor* a) {
+    return a->events ? a->events->animationStart : lbl_80267C8C;
+}
+float fn_800D40A0(const LifeActor* a) {
+    return a->events ? a->events->animationEnd : lbl_80267C90;
+}
+float fn_800D40C0(const LifeActor* a) {
+    return a->events ? a->events->previous : lbl_80267C94;
+}
+float fn_800D40E0(const LifeActor* a) {
+    return a->events ? a->events->current : lbl_80267C98;
+}
+int fn_800D4100(const LifeActor* a) {
+    return a->events ? a->events->mode == 2 : 0;
+}
+}
