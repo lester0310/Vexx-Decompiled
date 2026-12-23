@@ -1,0 +1,797 @@
+// Vexx (GJXP51) - post_effect_link_events
+// Range: 0x8005A3BC - 0x8005B6F0
+#include "game/particles_front_types.hpp"
+
+struct EffectColor {
+    unsigned char bytes[4];
+    void Set(unsigned int value) {
+        unsigned int d = value >> 24;
+        unsigned int c = (value >> 16) & 0xFF;
+        unsigned int b = (value >> 8) & 0xFF;
+        bytes[3] = d;
+        bytes[2] = c;
+        bytes[1] = b;
+        bytes[0] = value;
+    }
+};
+struct EffectVector {
+    float x, y, z;
+};
+struct EffectWord {
+    unsigned int value;
+};
+struct FullScreenEffect {
+    int words00[8];
+    void* functions;                // 0x20
+    int words24[2];
+    float red, green, blue;         // 0x2C
+    int words38[11];
+    unsigned char warpRed, warpGreen, warpBlue, warpAlpha;  // 0x64
+    float warpAmount;               // 0x68
+    float warpSpeed;                // 0x6C
+    int words70[6];
+    int positioned;                 // 0x88
+    void SetWarpColor(unsigned char red_, unsigned char green_, unsigned char blue_) {
+        warpRed = red_;
+        warpGreen = green_;
+        warpBlue = blue_;
+    }
+    void SetTint(float red_, float green_, float blue_) {
+        red = red_;
+        green = green_;
+        blue = blue_;
+    }
+};
+struct BlurEffect {
+    int words00[11];
+    float amount;                   // 0x2C
+};
+struct PostEffectLevel {
+    int words000[124];
+    void* postEffects;              // 0x1F0
+};
+class CPostEffectParser {
+public:
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual int GetNamedColor(const char* name, unsigned int* color);
+};
+
+// The link events that start and stop a full screen effect.
+class CLinkEventBase {
+public:
+    int words00[10];
+    virtual void Slot01();          // 0x28: table of virtual functions
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual const char* EffectClassName();
+};
+class CFullScreenPostEffectLinkEvent : public CLinkEventBase {
+public:
+    unsigned int actions;           // 0x2C
+    unsigned char behind;           // 0x30
+};
+class CColorPostEffectLinkEvent : public CFullScreenPostEffectLinkEvent {
+public:
+    EffectColor color;              // 0x34
+    float amount;                   // 0x38
+    float speed;                    // 0x3C
+};
+class CMotionBlurPostEffectLinkEvent : public CFullScreenPostEffectLinkEvent {
+public:
+    float amount;                   // 0x34
+};
+class CSuckHolePostEffectLinkEvent : public CFullScreenPostEffectLinkEvent {
+public:
+    float x;                        // 0x34
+    float y;                        // 0x38
+    int inward;                     // 0x3C
+    float strength;                 // 0x40
+};
+class CPostProcessing {
+public:
+    void AddFullscreenEffect(FullScreenEffect* effect);
+};
+class CGame {
+public:
+    int ScreenWidth();
+    int ScreenHeight();
+};
+
+extern "C" {
+extern const char lbl_8025C4A4[];
+extern const char lbl_8025C4D8[];
+extern const char lbl_8025C5C8[];
+extern const char lbl_8025C520[];
+extern const char lbl_8025C64C[];
+extern const float lbl_8025C5E8;
+extern const float lbl_8025C66C;
+extern const float lbl_8025C670;
+extern const CProperty lbl_8025C494;
+extern const CProperty lbl_8025C4C8;
+extern const CProperty lbl_8025C598;
+extern const char lbl_8025C4C4[];
+FullScreenEffect* fn_801F30B4();
+FullScreenEffect* fn_801F2440();
+FullScreenEffect* fn_801F57DC();
+FullScreenEffect* fn_801F188C();
+FullScreenEffect* fn_801F47A8(float, float);
+void fn_8007DDB0(FullScreenEffect*, int, float, float);
+void fn_8007B340(void*, FullScreenEffect*);
+void fn_8007B568(void*, FullScreenEffect*);
+EffectVector fn_8022B8E0(EffectColor);
+const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
+}
+
+static inline FullScreenEffect* SuckHoleEffect(const float& strength) {
+    float least = lbl_8025C66C;
+    return fn_801F47A8(max__H1Zf_5x_stdRCX01T1_RCX01(strength, least), lbl_8025C670);
+}
+static inline CPostProcessing* PostProcessing() {
+    return static_cast<CPostProcessing*>(_s_pPostProcessing__15CPostProcessing);
+}
+static inline FullScreenEffect* ExistingFullScreenEffect(const char* name) {
+    return reinterpret_cast<FullScreenEffect*>(
+        fn_8007C340(_s_pPostProcessing__15CPostProcessing, reinterpret_cast<int>(name), -1));
+}
+
+extern "C" {
+// 0x8005A3BC (228 bytes): fn_8005A3BC
+void fn_8005A3BC(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C4A4);
+    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    if (!effect) {
+        effect = fn_801F30B4();
+        PostProcessing()->AddFullscreenEffect(effect);
+    }
+    EffectVector tint = fn_8022B8E0(self->color);
+    effect->SetTint(tint.x, tint.y, tint.z);
+    if (self->behind & 1)
+        fn_8007B340(level->postEffects, effect);
+    else
+        fn_8007B568(level->postEffects, effect);
+}
+}
+
+extern "C" {
+// 0x8005A4A0 (228 bytes): fn_8005A4A0
+void fn_8005A4A0(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C4D8);
+    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    if (!effect) {
+        effect = fn_801F2440();
+        PostProcessing()->AddFullscreenEffect(effect);
+    }
+    EffectVector tint = fn_8022B8E0(self->color);
+    effect->SetTint(tint.x, tint.y, tint.z);
+    if (self->behind & 1)
+        fn_8007B340(level->postEffects, effect);
+    else
+        fn_8007B568(level->postEffects, effect);
+}
+}
+
+extern "C" {
+// 0x8005A584 (304 bytes): fn_8005A584
+void fn_8005A584(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C5C8);
+    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    if (!effect) {
+        effect = fn_801F57DC();
+        PostProcessing()->AddFullscreenEffect(effect);
+    }
+    EffectVector tint = fn_8022B8E0(self->color);
+    effect->SetWarpColor(static_cast<unsigned char>(tint.x * lbl_8025C5E8),
+                              static_cast<unsigned char>(tint.y * lbl_8025C5E8),
+                              static_cast<unsigned char>(tint.z * lbl_8025C5E8));
+    effect->warpAmount = self->amount;
+    effect->warpSpeed = self->speed;
+    if (self->behind & 1)
+        fn_8007B340(level->postEffects, effect);
+    else
+        fn_8007B568(level->postEffects, effect);
+}
+}
+
+extern "C" {
+// 0x8005A6B4 (360 bytes): fn_8005A6B4
+void fn_8005A6B4(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C64C);
+    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    if (!effect) {
+        effect = SuckHoleEffect(self->strength);
+        PostProcessing()->AddFullscreenEffect(effect);
+    }
+    float x = self->x * _g_Game->ScreenWidth();
+    float y = self->y * _g_Game->ScreenHeight();
+    fn_8007DDB0(effect, self->inward == 0, x, y);
+    effect->positioned = 1;
+    if (self->behind & 1)
+        fn_8007B340(level->postEffects, effect);
+    else
+        fn_8007B568(level->postEffects, effect);
+}
+}
+
+extern "C" {
+// 0x8005A81C (40 bytes): fn_8005A81C
+void* fn_8005A81C() {
+    return fn_8005AC08(__nw__19CGameClassAllocatorUi(0x38));
+}
+}
+
+extern "C" {
+// 0x8005A844 (40 bytes): fn_8005A844
+void* fn_8005A844() {
+    return fn_8005ADE8(__nw__19CGameClassAllocatorUi(0x38));
+}
+}
+
+extern "C" {
+// 0x8005A86C (40 bytes): fn_8005A86C
+void* fn_8005A86C() {
+    return fn_8005AFC8(__nw__19CGameClassAllocatorUi(0x38));
+}
+}
+
+extern "C" {
+// 0x8005A894 (40 bytes): fn_8005A894
+void* fn_8005A894() {
+    return fn_8005B1FC(__nw__19CGameClassAllocatorUi(0x40));
+}
+}
+
+extern "C" {
+// 0x8005A8BC (40 bytes): fn_8005A8BC
+void* fn_8005A8BC() {
+    return fn_8005B380(__nw__19CGameClassAllocatorUi(0x40));
+}
+}
+
+extern "C" {
+// 0x8005A8E4 (40 bytes): fn_8005A8E4
+void* fn_8005A8E4() {
+    return fn_8005B570(__nw__19CGameClassAllocatorUi(0x44));
+}
+}
+
+extern "C" {
+// 0x8005A90C (56 bytes): fn_8005A90C
+void fn_8005A90C(char* self, void*, void*, const char* particle) {
+    const SceneVirtualEntryArg& entry =
+        (*reinterpret_cast<const SceneVirtualEntryArg**>(self + 0x28))[5];
+    entry.call(self + entry.adjustment, *reinterpret_cast<void* const*>(particle + 0x58));
+}
+}
+
+extern "C" {
+// 0x8005A944 (76 bytes): fn_8005A944
+void* Level__9CParticle(void* particle);
+
+void fn_8005A944(char* self, void* particle) {
+    void* level = Level__9CParticle(particle);
+    const SceneVirtualEntryArg& entry =
+        (*reinterpret_cast<const SceneVirtualEntryArg**>(self + 0x28))[5];
+    entry.call(self + entry.adjustment, level);
+}
+}
+
+extern "C" {
+// 0x8005A990 (92 bytes): fn_8005A990
+int fn_8005A990(void* self, void* parser) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}
+
+extern "C" {
+// 0x8005A9EC (152 bytes): fn_8005A9EC
+void fn_8005A9EC(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005AA84 (136 bytes): fn_8005AA84
+void fn_8005AA84(char* self, char* level) {
+    void* processing = _s_pPostProcessing__15CPostProcessing;
+    const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
+    int effectId = getId.call(self + getId.adjustment);
+    char* effect = fn_8007C340(processing, effectId, -1);
+    if (effect != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
+        entry.call(effect + entry.adjustment, 0);
+        fn_8007B6E4(*reinterpret_cast<void**>(level + 0x1F0), effect);
+    }
+}
+}
+
+extern "C" {
+// 0x8005AB0C (120 bytes): fn_8005AB0C
+void fn_8005AB0C(char* self) {
+    void* processing = _s_pPostProcessing__15CPostProcessing;
+    const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
+    int effectId = getId.call(self + getId.adjustment);
+    char* effect = fn_8007C430(processing, effectId, -1);
+    if (effect != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
+        entry.call(effect + entry.adjustment, 2);
+    }
+}
+}
+
+extern "C" {
+// 0x8005AB84 (120 bytes): fn_8005AB84
+void fn_8005AB84(char* self) {
+    void* processing = _s_pPostProcessing__15CPostProcessing;
+    const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
+    int effectId = getId.call(self + getId.adjustment);
+    char* effect = fn_8007C430(processing, effectId, -1);
+    if (effect != 0) {
+        const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
+        entry.call(effect + entry.adjustment, 1);
+    }
+}
+}
+
+extern "C" {
+// 0x8005ABFC (12 bytes): fn_8005ABFC
+extern int lbl_802A4B10[2];
+int fn_8005ABFC() {
+    return lbl_802A4B10[0];
+}
+}
+
+extern "C" {
+// 0x8005AC08 (100 bytes): fn_8005AC08
+extern const char lbl_802A86D8[];
+
+static inline void SceneClearFlagBytes(char* flags, char value) {
+    flags[3] = value;
+    flags[2] = value;
+    flags[1] = value;
+    flags[0] = value;
+}
+
+void* fn_8005AC08(void* memory) {
+    char* object = static_cast<char*>(memory);
+    fn_80059CCC(object);
+    *reinterpret_cast<int*>(object + 0x2C) = 1;
+    object[0x30] = 0;
+    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A86D8;
+    SceneClearFlagBytes(object + 0x34, 0);
+    return memory;
+}
+}
+
+extern "C" {
+// 0x8005AC6C (152 bytes): fn_8005AC6C
+void fn_8005AC6C(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005AD04 (216 bytes): fn_8005AD04
+int fn_8005AD04(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
+    int result = 0;
+    unsigned int color = result;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C494)) {
+        result = 1;
+    } else if (parser->GetNamedColor(lbl_8025C4C4, &color)) {
+        self->color.Set(color);
+        result = 1;
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464)) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}
+
+extern "C" {
+// 0x8005ADDC (12 bytes): fn_8005ADDC
+extern const char* lbl_802A4B00;
+const char* fn_8005ADDC() {
+    return lbl_802A4B00;
+}
+}
+
+extern "C" {
+// 0x8005ADE8 (100 bytes): fn_8005ADE8
+extern const char lbl_802A8678[];
+
+void* fn_8005ADE8(void* memory) {
+    char* object = static_cast<char*>(memory);
+    fn_80059CCC(object);
+    *reinterpret_cast<int*>(object + 0x2C) = 1;
+    object[0x30] = 0;
+    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8678;
+    SceneClearFlagBytes(object + 0x34, 0);
+    return memory;
+}
+}
+
+extern "C" {
+// 0x8005AE4C (152 bytes): fn_8005AE4C
+void fn_8005AE4C(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005AEE4 (216 bytes): fn_8005AEE4
+int fn_8005AEE4(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
+    int result = 0;
+    unsigned int color = result;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C4C8)) {
+        result = 1;
+    } else if (parser->GetNamedColor(lbl_8025C4C4, &color)) {
+        self->color.Set(color);
+        result = 1;
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464)) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}
+
+extern "C" {
+// 0x8005AFBC (12 bytes): fn_8005AFBC
+extern int lbl_802A4AE8[2];
+int fn_8005AFBC() {
+    return lbl_802A4AE8[0];
+}
+}
+
+extern "C" {
+// 0x8005AFC8 (88 bytes): fn_8005AFC8
+void* fn_8005AFC8(void* memory) {
+    char* object = static_cast<char*>(memory);
+    fn_80059CCC(object);
+    float defaultValue1 = lbl_8025C6B4;
+    *reinterpret_cast<int*>(object + 0x2C) = 1;
+    *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
+    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8618;
+    *reinterpret_cast<float*>(object + 0x34) = defaultValue1;
+    return memory;
+}
+}
+
+extern "C" {
+// 0x8005B020 (192 bytes): fn_8005B020
+void fn_8005B020(CMotionBlurPostEffectLinkEvent* self, PostEffectLevel* level) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C520);
+    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    if (!effect) {
+        effect = fn_801F188C();
+        PostProcessing()->AddFullscreenEffect(effect);
+    }
+    reinterpret_cast<BlurEffect*>(effect)->amount = self->amount;
+    if (self->behind & 1)
+        fn_8007B340(level->postEffects, effect);
+    else
+        fn_8007B568(level->postEffects, effect);
+}
+}
+
+extern "C" {
+// 0x8005B0E0 (152 bytes): fn_8005B0E0
+void fn_8005B0E0(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005B178 (120 bytes): fn_8005B178
+int fn_8005B178(void* self, void* parser) {
+    int result;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C500) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}
+
+extern "C" {
+// 0x8005B1F0 (12 bytes): fn_8005B1F0
+extern const char lbl_8025C540[];
+const char* fn_8005B1F0() {
+    return lbl_8025C540;
+}
+}
+
+extern "C" {
+// 0x8005B1FC (100 bytes): fn_8005B1FC
+void* fn_8005B1FC(void* memory) {
+    char* object = static_cast<char*>(memory);
+    fn_80059CCC(object);
+    float defaultValue1 = lbl_8025C6B8;
+    *reinterpret_cast<int*>(object + 0x38) = 0x40;
+    *reinterpret_cast<int*>(object + 0x2C) = 1;
+    *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
+    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A85B8;
+    *reinterpret_cast<float*>(object + 0x34) = defaultValue1;
+    *reinterpret_cast<int*>(object + 0x3C) = 0x40;
+    return memory;
+}
+}
+
+extern "C" {
+// 0x8005B260 (4 bytes): fn_8005B260
+void fn_8005B260() {
+}
+}
+
+extern "C" {
+// 0x8005B264 (152 bytes): fn_8005B264
+void fn_8005B264(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005B2FC (120 bytes): fn_8005B2FC
+int fn_8005B2FC(void* self, void* parser) {
+    int result;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C550) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}
+
+extern "C" {
+// 0x8005B374 (12 bytes): fn_8005B374
+extern int lbl_802A4B20[2];
+int fn_8005B374() {
+    return lbl_802A4B20[0];
+}
+}
+
+extern "C" {
+// 0x8005B380 (116 bytes): fn_8005B380
+extern const char lbl_802A8558[];
+extern const float lbl_8025C6BC;
+
+void* fn_8005B380(void* memory) {
+    char* object = static_cast<char*>(memory);
+    fn_80059CCC(object);
+    *reinterpret_cast<int*>(object + 0x2C) = 1;
+    object[0x30] = 0;
+    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8558;
+    SceneClearFlagBytes(object + 0x34, 0);
+    *reinterpret_cast<float*>(object + 0x38) = lbl_8025C6BC;
+    *reinterpret_cast<float*>(object + 0x3C) = lbl_8025C6BC;
+    return memory;
+}
+}
+
+extern "C" {
+// 0x8005B3F4 (152 bytes): fn_8005B3F4
+void fn_8005B3F4(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005B48C (216 bytes): fn_8005B48C
+int fn_8005B48C(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
+    int result = 0;
+    unsigned int color = result;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C598)) {
+        result = 1;
+    } else if (parser->GetNamedColor(lbl_8025C4C4, &color)) {
+        self->color.Set(color);
+        result = 1;
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464)) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}
+
+extern "C" {
+// 0x8005B564 (12 bytes): fn_8005B564
+extern int lbl_802A4B18[2];
+int fn_8005B564() {
+    return lbl_802A4B18[0];
+}
+}
+
+extern "C" {
+// 0x8005B570 (112 bytes): fn_8005B570
+extern const char lbl_802A84F8[];
+extern const float lbl_8025C6C0;
+extern const float lbl_8025C6C4;
+
+void* fn_8005B570(void* memory) {
+    char* object = static_cast<char*>(memory);
+    fn_80059CCC(object);
+    *reinterpret_cast<int*>(object + 0x2C) = 1;
+    object[0x30] = 0;
+    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A84F8;
+    *reinterpret_cast<int*>(object + 0x3C) = 0;
+    *reinterpret_cast<float*>(object + 0x40) = lbl_8025C6C0;
+    *reinterpret_cast<float*>(object + 0x34) = lbl_8025C6C4;
+    *reinterpret_cast<float*>(object + 0x38) = lbl_8025C6C4;
+    return memory;
+}
+}
+
+extern "C" {
+// 0x8005B5E0 (152 bytes): fn_8005B5E0
+void fn_8005B5E0(char* self) {
+    const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
+    if (mask & 1) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 2) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[7];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 4) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[8];
+        entry.call(self + entry.adjustment);
+    } else if (mask & 8) {
+        const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[9];
+        entry.call(self + entry.adjustment);
+    }
+}
+}
+
+extern "C" {
+// 0x8005B678 (120 bytes): fn_8005B678
+int fn_8005B678(void* self, void* parser) {
+    int result;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C5FC) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+        result = 1;
+    } else {
+        result = fn_800588B4(self, parser);
+    }
+    return result;
+}
+}

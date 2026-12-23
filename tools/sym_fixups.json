@@ -1137,6 +1137,68 @@
    "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
   ]
  ],
+ "particle_container.o": [
+  [
+   "CEffectSys_Create",
+   "CEffectSys::__ct"
+  ],
+  [
+   "CRenderParticleTable_Create",
+   "CRenderParticleTable::__ct"
+  ],
+  [
+   "Initialise__13CSwooshSystem",
+   "CSwooshSystem::Initialise"
+  ],
+  [
+   "Advance__13CSwooshSystem",
+   "CSwooshSystem::Advance"
+  ],
+  [
+   "CLevel_GetCurrentCameraMatrix",
+   "CLevel::GetCurrentCameraMatrix"
+  ],
+  [
+   "CParticleSystem_Render",
+   "CParticleSystem::Render"
+  ],
+  [
+   "CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
+  ],
+  [
+   "EnableParticleSystem__18CParticleContainer",
+   "CParticleContainer::EnableParticleSystem"
+  ],
+  [
+   "Render__18CParticleContaineri",
+   "CParticleContainer::Render"
+  ],
+  [
+   "Update__18CParticleContainer",
+   "CParticleContainer::Update"
+  ]
+ ],
+ "link_conditional.o": [
+  [
+   "IsTrue__16CLinkConditional",
+   "CLinkConditional::IsTrue"
+  ]
+ ],
+ "post_effect_link_events.o": [
+  [
+   "AddFullscreenEffect__15CPostProcessingP16FullScreenEffect",
+   "CPostProcessing::AddFullscreenEffect"
+  ],
+  [
+   "ScreenWidth__5CGame",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGame",
+   "CGame::ScreenHeight"
+  ]
+ ],
  "scene_particles_link_events_suite.o": [
   [
    "CEffectSys_Create",
