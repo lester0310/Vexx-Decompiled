@@ -586,7 +586,7 @@ config.libs = [
             Object(Matching, "game/ground_stepper.cpp"),
             Object(Matching, "game/interest.cpp"),
             Object(Matching, "game/inventory.cpp"),
-            Object(NonMatching, "game/collision_channels_actor_physics_suite.cpp"),
+            Object(Matching, "game/machine_connection.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/move_behaviour.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/path_followers.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/platform_behaviour.cpp", extra_cflags=["-mps-float"]),

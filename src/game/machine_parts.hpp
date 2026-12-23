@@ -130,10 +130,11 @@ public:
         kRumble,                                        // 53
         kMoveX, kMoveY, kMoveZ,                         // 54: like 1 to 3, for an actor that collides
         kSoundCategory0, kSoundCategory1, kSoundCategory2, kSoundCategory3, kSoundCategory4, kSoundCategory5, // 57
-        kTuning0, kTuning4, kTuning8, kTuning12, kTuning16, kTuning20 // 63
+        kTuning0, kTuning4, kTuning8, kTuning12, kTuning16, kTuning20, // 63
+        kChannelCount
     };
-    // How to use the value on the target
-    enum ApplyType { kSet, kAdd, kAddWithin, kOnlyPositive, kOnlyNegative };
+    // How to use the value on the target. kSet replaces the value of the channel, all others add to it.
+    enum ApplyType { kApplyType0, kAdd, kSet, kOnlyPositive, kOnlyNegative };
 
     // One of the two parts of the sum
     struct CTerm {
@@ -188,6 +189,11 @@ public:
     static float ChannelValue(const CActor& actor, InputChannelType channel);
     float Value(const CActor& actor, const vector3& position, const radian3& angles, float dt) const;
     void ApplyValue(float value, CActor& actor, const vector3& position) const;
+    // Output channels
+    static float ChannelValue(const CActor& actor, OutputChannelType channel);
+    static void SetChannel(CActor& actor, OutputChannelType channel, float value);
+    static void AddToChannel(CActor& actor, OutputChannelType channel, float value);
+    static void AddToChannel(CActor& actor, OutputChannelType channel, float value, float minimum, float maximum);
     int ParseProperty(CTextFileParser& parser);
     void StartEnvelopes() {
         for (int i = 0; i < 3; i++)
@@ -201,6 +207,33 @@ public:
                 value = m_envelopes[1].Value(value, dt);
             if (envelopes & 4)
                 value = m_envelopes[2].Value(value, dt);
+        }
+    }
+
+    static const int s_isAngle[kChannelCount]; // for each output channel
+
+    // The new value of a channel, like Applied() below, but these two read the limits only when they need them.
+    float AppliedTo(float number, float value, bool isSet) const {
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                return Clamp(value, m_minimum, m_maximum);
+            return value;
+        }
+        if (m_minimum < m_maximum)
+            return Clamp(number + value, m_minimum, m_maximum);
+        return number + value;
+    }
+    void ApplyTo(float& number, float value, bool isSet) const {
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                number = Clamp(value, m_minimum, m_maximum);
+            else
+                number = value;
+        } else {
+            if (m_minimum < m_maximum)
+                number = Clamp(number + value, m_minimum, m_maximum);
+            else
+                number = number + value;
         }
     }
 

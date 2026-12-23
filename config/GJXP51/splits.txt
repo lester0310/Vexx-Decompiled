@@ -1098,8 +1098,10 @@ game/interest.cpp:
 game/inventory.cpp:
 	.text       start:0x80102474 end:0x80102664
 
-game/collision_channels_actor_physics_suite.cpp:
+game/machine_connection.cpp:
 	.text       start:0x80102664 end:0x8010E164
+	.rodata     start:0x8026C390 end:0x8026C8E8
+	.data       start:0x802A6380 end:0x802A6388
 
 game/move_behaviour.cpp:
 	.text       start:0x8010E164 end:0x8010F3C0
@@ -1438,7 +1440,6 @@ game/x_SetPrintHandlers.cpp:
 
 game/AudioInstance.cpp:
 	.text       start:0x8013B9A8 end:0x8014358C
-	.data       start:0x802A4A20 end:0x802A678C
 	.bss        start:0x8030B3DC end:0x8030B400
 
 game/audio_spu_memory.cpp:
