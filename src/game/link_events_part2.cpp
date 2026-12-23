@@ -515,14 +515,14 @@ int fn_8006D350(CLinkEventToChangeChannel* self, CTextFileParser* parser) {
 CLinkEventToSpawnActor* fn_8006D3C0(CLinkEventToSpawnActor* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A96C8;
-    self->name.Construct();
-    self->actor.Construct();
+    self->name.data = m_EmptyData__Q25x_std6string;
+    self->actor.data = m_EmptyData__Q25x_std6string;
     self->positionKind = 0;
-    self->offset.Set(lbl_802606D4);
+    self->offset.Zero();
     self->rotationKind = 0;
-    self->rotation.Set(lbl_802606D4);
+    self->rotation.ZeroRotation();
     self->velocityKind = 0;
-    self->velocity.Set(lbl_802606D4);
+    self->velocity.Zero();
     self->option = 0;
     return self;
 }
@@ -1800,18 +1800,15 @@ int fn_800705A8(CLinkEventToSetSoundMode* self, CTextFileParser* parser) {
 CLinkEventMorphExpression* fn_80070604(CLinkEventMorphExpression* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A8EE8;
-    self->name.Construct();
-    self->expression.target = -1;
-    self->expression.source = 0;
-    self->expression.weights[0] = self->expression.weights[1] = self->expression.weights[2] =
-        self->expression.weights[3] = lbl_80260738;
+    self->name.data = m_EmptyData__Q25x_std6string;
+    self->expression.Clear();
     self->action = 0;
     self->expression.target = -1;
     self->expression.source = 1;
-    self->expression.weights[0] = lbl_80260738;
-    self->expression.weights[1] = lbl_80260738;
-    self->expression.weights[2] = lbl_80260738;
-    self->expression.weights[3] = lbl_80260738;
+    self->expression.weights[0] = 0.0f;
+    self->expression.weights[1] = 0.0f;
+    self->expression.weights[2] = 0.0f;
+    self->expression.weights[3] = 0.0f;
     return self;
 }
 
