@@ -2,6 +2,13 @@
 struct Vector3 { float x, y, z; };
 // Centre and radius.
 struct Sphere { float x, y, z, radius; };
+struct GridActor;
+extern "C" int fn_800D2358(const GridActor*, unsigned);
+struct ActorTimer { char field0[8]; float remaining; };
+struct Flags {
+    unsigned bits;
+    bool test(unsigned mask) const { return (bits & mask) != 0; }
+};
 struct GridActor {
     char field0[8];
     GridActor* nextCollision;
@@ -11,26 +18,57 @@ struct GridActor {
     GridActor* nextRender;
     int field1C;
     char field20[8];
-    unsigned char type;
+    signed char type;
     char field29[5];
     unsigned char active;
     char field2F[2];
     unsigned char trigger;
     char field32[2];
-    unsigned flags;
+    Flags flags;
     char field38[8];
-    unsigned state;
+    Flags state;
     unsigned options;
     Sphere bounds;
-    char field58[12];
+    char field58[4];
+    float updateRadius;
+    char field60[4];
     float drawRadius;
     char field68[60];
     void* collision;
+    char fieldA8[348];
+    ActorTimer* timer;
 
+    int is(unsigned mask) const { return flags.test(mask); }
+    int inState(unsigned mask) const { return state.test(mask); }
+    GridActor** updateLink() { return this ? &nextUpdate : 0; }
+    bool isLive() const { return !fn_800D2358(this, 0x4000) && active; }
+    float timeLeft() const {
+        return !timer ? (active ? 0.0f : -1.0f) : timer->remaining;
+    }
+    bool inUpdateRange(const Vector3& p) const {
+        bool near = false;
+        if (!inState(0x4000)) {
+            if (inState(0x80000)) near = true;
+            else {
+                const Sphere& c = bounds;
+                float limit = updateRadius * updateRadius;
+                float sum = (c.x - p.x) * (c.x - p.x);
+                if (sum <= limit) {
+                    sum += (c.z - p.z) * (c.z - p.z);
+                    if (sum <= limit) {
+                        sum += (c.y - p.y) * (c.y - p.y);
+                        if (sum <= limit) near = true;
+                    }
+                }
+            }
+        }
+        return near;
+    }
     GridActor** collisionLink() { return this ? &nextCollision : 0; }
-    int is(unsigned mask) const { if (!(flags & mask)) return 0; return 1; }
-    int inState(unsigned mask) const { if (!(state & mask)) return 0; return 1; }
     int has(unsigned mask) const { if (!(options & mask)) return 0; return 1; }
+    const Sphere& position() const { return bounds; }
+    signed char order() const { return type; }
+
     int hasCollision() const { if (!collision) return 0; return 1; }
     bool isSolid() const { return inState(0x80) && active && hasCollision(); }
 };
@@ -151,11 +189,82 @@ void fn_800D739C(const ActorGrid* grid, GridResults* results, const Vector3* poi
     }
 }
 
-// Not written yet.
 // CActorGrid::ListUpdatingActors
-void fn_800D7630() {}
+struct ActorStatistics { char field0[24]; int updateChecks; };
+extern ActorStatistics lbl_8030A5F8;
+extern void* _g_Game;
+void LogWarning__5CGameFPCce(void*, const char*, ...);
+void fn_800D7630(const ActorGrid* grid, GridResults* results, const Vector3* point) {
+    int left, top, right, bottom;
+    grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
+    grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
+    int span = right - left;
+    int width = grid->x.count;
+    GridActor** row = grid->cell(left, top);
+    GridActor** end = grid->cell(left, bottom);
+    for (; row <= end; row += width) {
+        GridActor** stop = row + span;
+        for (GridActor** it = row; it <= stop; ++it) {
+            for (GridActor* actor = *it; actor; actor = *actor->updateLink()) {
+                ++lbl_8030A5F8.updateChecks;
+                if ((actor->isLive() || actor->timeLeft() > 0.0f) && actor->inUpdateRange(*point)) {
+                    if (results->last < results->limit) {
+                        *results->last = actor;
+                        ++results->last;
+                    } else LogWarning__5CGameFPCce(_g_Game, "Too many updating actors. Was expecting at most: %i", results->limit - results->first);
+                }
+            }
+        }
+    }
+}
 // InsertByRenderOrder
-void fn_800D79A0() {}
+void x_memcpy__FPvPCvi(void*, const void*, int);
+static inline bool isSpecial(signed char type) { return type >= 112 && type <= 118; }
+static inline void insertAt(GridResults* results, GridActor** at, GridActor* actor) {
+    x_memcpy__FPvPCvi(at + 1, at, (int)((unsigned)(results->last - at) * sizeof(GridActor*)));
+    *at = actor;
+    ++results->last;
+}
+static inline void append(GridResults* results, GridActor* actor) {
+    *results->last = actor;
+    ++results->last;
+}
+static inline bool sortsBefore(const GridActor* a, const GridActor* b) {
+    return a->order() < b->order()
+        || (a->order() == b->order() && a->position().z <= b->position().z);
+}
+// Keeps the list sorted by type; types 112 to 118 are also sorted by depth.
+void fn_800D79A0(GridResults* results, GridActor* actor) {
+    signed char order = actor->order();
+    bool done = false;
+    GridActor** it = results->first;
+    while (it != results->last) {
+        GridActor* other = *it;
+        signed char otherOrder = other->order();
+        if (order < otherOrder) {
+            insertAt(results, it, actor);
+            done = true;
+        } else if (order == otherOrder) {
+            if (isSpecial(order)) {
+                GridActor** at = it;
+                while (it != results->last && isSpecial((*it)->order()) && !done) {
+                    if (sortsBefore(actor, *it)) {
+                        at = it;
+                        done = true;
+                    }
+                    ++it;
+                }
+                if (done) insertAt(results, at, actor);
+                else append(results, actor);
+            } else insertAt(results, it, actor);
+            done = true;
+        }
+        ++it;
+        if (done) break;
+    }
+    if (!done) append(results, actor);
+}
+// Not written yet: the next three functions.
 // CActorGrid::ListNearPortalRenderingActors
 void fn_800D7B8C() {}
 // CActorGrid::ListFarPortalRenderingActors
@@ -201,7 +310,7 @@ void AddActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor
     const int overflowKey = 0x7fffffff;
     int old = entry;
     int key;
-    if (actor->type >= 112 && actor->type <= 118) {
+    if ((unsigned char)actor->type >= 112 && (unsigned char)actor->type <= 118) {
         if (old == overflowKey) return;
         if (old) eraseRender(grids->cell(old), actor);
         pushRender(&grids->overflow, actor);
@@ -209,7 +318,7 @@ void AddActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor
     } else {
         if (!(grids->last > grids->first)) return;
         float radius;
-        if (actor->has(0x2000)) radius = 0.0f;
+        if (actor->has(0x2000)) radius = 1e28f;
         else radius = actor->drawRadius;
         ActorGrid* grid = GridForRadius__13CActorGridSetFf(grids, radius);
         key = keyFor(grid, actor->bounds);
