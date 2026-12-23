@@ -70,6 +70,7 @@ void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, 
             if (entry.ids[j] != -1 && entry.weights[j] < 0.05f)
                 entry.ids[j] = -1;
         }
+        int* ids = entry.ids;
         int slot;
         for (slot = 0; slot < 4; ++slot)
             if (entry.ids[slot] == id) break;
@@ -79,7 +80,7 @@ void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, 
             int weakest = -1;
             float minimum = 9999.0f;
             for (slot = 0; slot < 4; ++slot) {
-                if (entry.ids[slot] == -1) break;
+                if (ids[slot] == -1) break;
                 if (entry.weights[slot] < minimum) {
                     minimum = entry.weights[slot];
                     weakest = slot;
@@ -87,7 +88,7 @@ void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, 
             }
             if (slot < 4) ++entry.count;
             else slot = weakest;
-            entry.ids[slot] = id;
+            ids[slot] = id;
             entry.weights[slot] = weight;
         }
         unsigned pos = slot;

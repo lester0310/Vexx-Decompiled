@@ -471,7 +471,7 @@ config.libs = [
             Object(Matching, "game/mesh.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/mesh_animation_defaults.cpp"),
             Object(Matching, "game/mesh_resource_time_events.cpp"),
-            Object(NonMatching, "game/morph_targets.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/morph_targets.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/morph_stream.cpp"),
             Object(Matching, "game/morph_decode.cpp"),
             Object(Matching, "game/morph_evaluate.cpp", extra_cflags=["-mps-float"]),
