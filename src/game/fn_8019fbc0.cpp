@@ -169,10 +169,15 @@ extern "C" void fn_8019FBC0(CRingsGameReferee* self) {
         float best = range * range;
         for (CActorIterator it(player->m_level); it.IsValid(); ++it) {
             CActor* ring = *it;
-            if (ring->HasCategory(512) && !ring->m_hidden && ring->m_position.y < 3.0f && !self->IsCollected(ring) && ring != self->m_goldRing) {
+            if (ring->HasCategory(512) && !ring->m_hidden && ring->Position().y < 3.0f && !self->IsCollected(ring) && ring != self->m_goldRing) {
                 float distance = DistanceSquared(player->Position(), ring->Position());
                 if (distance < best) {
-                    if (!player->IsPlaying() || IsFree(self, player, ring, i, count)) {
+                    if (player->IsPlaying()) {
+                        if (IsFree(self, player, ring, i, count)) {
+                            closest = ring;
+                            best = distance;
+                        }
+                    } else {
                         closest = ring;
                         best = distance;
                     }
