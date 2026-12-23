@@ -2793,6 +2793,48 @@
    "fn_8007114C"
   ]
  ],
+ "hud_ui_overlay_suite.o": [
+  [
+   "__9BlockPoolii",
+   "fn_8020860C"
+  ],
+  [
+   "__16CDynamicMeshBaseP12MeshResource",
+   "fn_80209018"
+  ],
+  [
+   "Update__4CHUDf",
+   "Update__4CHUD"
+  ],
+  [
+   "__5CMeshP12MeshResource",
+   "fn_800FB14C"
+  ],
+  [
+   "_vt.16CDynamicMeshBase",
+   "lbl_802D2A80"
+  ],
+  [
+   "SetAnimation__5CMeshRC16AnimationRequest",
+   "CMesh::SetAnimation"
+  ],
+  [
+   "__3Iffi",
+   "__ct__3IffFi"
+  ],
+  [
+   "_._3Iff",
+   "fn_800B3C48"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
  "engine_actors_animations.o": [
   [
    "SetAnimation__5CMeshRC16AnimationRequest",

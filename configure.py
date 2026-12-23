@@ -2471,7 +2471,7 @@ config.libs = [
             Object(Matching, "game/bucket_core.cpp"),
             Object(Matching, "game/bucket_available.cpp"),
             Object(Matching, "game/bucket_reset.cpp"),
-            Object(NonMatching, "game/hud_ui_overlay_suite.cpp"),
+            Object(Matching, "game/hud_ui_overlay_suite.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/engine_actors_animations.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/water_mesh_simulation.cpp"),
             Object(NonMatching, "game/camera_behavior_follow.cpp"),

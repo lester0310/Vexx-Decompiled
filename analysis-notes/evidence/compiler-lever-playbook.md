@@ -1663,3 +1663,17 @@ Evidence: [audio_driver](../units/audio_driver/index.md), [audio_platform](../un
 | `subfc; adde.; xori` for a comparison that is used twice | A `bool` local that is tested and then stored inverted | `bool ended = a >= b; if (!ended) {...} else result = !ended;` |
 | Two exits of an `if` chain set the same result | Retail tests in another nesting | `if (mode != ENDED) r = 1; else if (...) ... else r = 1;` instead of a combined condition (`fn_8014A250`) |
 | CodeWarrior: a `volatile` register is read before the write of another one, and no expression form gives it | 1.2.5n reorders accesses to different `volatile` registers, so the disassembly's order is not the source's | Permute the statements first, before any change of expression (`fn_8014E89C`: the volumes are set before the control register) |
+
+## Animated mesh base: levers (2026-12-22)
+
+From `hud_ui_overlay_suite` (43/43). See its [`index.md`](../units/hud_ui_overlay_suite/index.md).
+
+| Symptom | Cause | Source lever |
+|---|---|---|
+| In a long initializer, the last store of each constant (-1, 0, 1.0) comes too early in ours | `sched1` prefers an instruction where a register dies. In retail the register was still in use at that point | The original writes some members twice. Read the PS2 code of the function: it keeps those stores and their order. Do not guess them (`fn_802092D4`) |
+| Callee-saved registers and `cr3`/`cr4` differ around `new[]`/`delete[]` | Stores to the pointer after `delete[]` were removed late, but counted for the allocator | `delete[] list; list = 0;` also for local pointers (`fn_8020ABB4`) |
+| Only two hoisted stack addresses are swapped (`addi r23,r1,384` / `addi r24,r1,388`), with equal refs and live lengths in the `.lreg` dump | Equal priority goes by pseudo number. GCSE numbers hoisted expressions in hash order, and the size of the hash table depends on the number of instructions | Change nothing near the addresses. Try natural rewrites elsewhere in the function that add or remove an early instruction, such as a `short` variable or a second conversion |
+| The operands of the `add` for `&list[index]` as a call argument are swapped | The address is computed as an inline parameter | Put the call in an inline function that takes `list[index]` as a `const T&` (`fn_802097B8`) |
+| The argument slot of a by-value iterator is before the result slot in the frame | The callee takes the iterator by value, not by `const&` | Declare it as in the PS2 name (`fn_80208D58`) |
+| A second vector reuses the stack slot of the first and is stored without a pointer | Two variables in separate scopes | Put the first one in its own block (`fn_8020B668`) |
+| An `mr` copy of a data pointer in `data ? data->count : 0` | The two forms of the test give different copies | `int count = 0; if (data) count = data->count; return count;` (`fn_8020B34C`) |
