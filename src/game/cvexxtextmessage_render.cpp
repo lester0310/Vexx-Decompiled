@@ -2,7 +2,8 @@
 // CVexxTextMessage::Render()
 //
 // Draws the characters that are already shown, button icons inside the text included, and the blinking
-// "press a button" icon. Owns .rodata 0x8027DEC0-0x8027DEF8, so those constants must stay literals.
+// "press a button" icon. Built with -mps-float.
+// Owns .rodata 0x8027DEC0-0x8027DEF8, so those constants must stay literals.
 
 struct color {
     unsigned char r, g, b, a;
@@ -130,7 +131,8 @@ struct CVexxTextMessage {
     void Render();
 };
 
-static inline bool IsButtonIcon(char c) { return (c & ~0xF) == -16; }
+// Characters -16 to -1 stand for button icons.
+static inline bool IsIcon(char c) { return (c & ~0xF) == -16; }
 
 void CVexxTextMessage::Render() {
     int left = lbl_8032085C;
@@ -160,7 +162,7 @@ void CVexxTextMessage::Render() {
             int font = lbl_80320854;
             int visible = 1;
             int original = 1;
-            if ((c & ~0xF) != -16) {
+            if (!IsIcon(c)) {
                 if (y < originY - m_lineHeight) {
                     visible = 0;
                 } else if (m_charTimes[i] + 0.2f > m_clock) {
@@ -178,16 +180,16 @@ void CVexxTextMessage::Render() {
             }
             char normal;
             float width;
-            if ((c & ~0xF) == -16) {
+            if (IsIcon(c)) {
                 normal = c;
-                width = 38.399998f;
+                width = 38.399998f;  // retail has 0x42199999, one step below 38.4f
             } else {
                 normal = fn_80082E80(c);
                 width = _g_Game->m_fonts->Font(font)->CharacterWidth(normal);
             }
             column += (int)(width * 0.75f);
             if (visible) {
-                if ((c & ~0xF) == -16) {
+                if (IsIcon(c)) {
                     int icon = c + 15;
                     if (icon <= 11) {
                         CScreenSprite* sprite = lbl_8031FDE0[icon];

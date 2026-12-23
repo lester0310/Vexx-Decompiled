@@ -1678,7 +1678,7 @@ config.libs = [
         Object(Matching, "game/fn_801a049c.cpp"),
         Object(NonMatching, "game/fn_801a1028.cpp"),
         Object(Matching, "game/fn_801a18cc.cpp", extra_cflags=["-mps-float"]),
-        Object(NonMatching, "game/cvexxtextmessage_render.cpp", extra_cflags=["-mps-float"]),
+        Object(Matching, "game/cvexxtextmessage_render.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/cvexxtextmessage_assignandformattext.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_801a2bbc.cpp"),
         Object(Matching, "game/fn_801a2c04.cpp"),
