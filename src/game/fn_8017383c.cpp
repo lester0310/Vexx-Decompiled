@@ -65,6 +65,11 @@ radian3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
 }
 
+// The angle between two unit vectors is larger than `angle`.
+static inline bool IsAngleLarger(const vector3& a, const vector3& b, const float& angle) {
+    return x_acos__Ff(a.Dot(b)) > angle;
+}
+static inline float Yaw(const vector3& v) { return x_atan2__Fff(v.x, v.z); }
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 // Reserves ten vtable slots.
@@ -186,7 +191,7 @@ extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
     backward.SetLength(0.5f);
     CCollision hit;
     if (fn_80197160(self, ahead, backward, hit)) {
-        if (x_acos__Ff(self->m_wall.m_normal.Dot(hit.m_normal)) > 0.7853982f) {
+        if (IsAngleLarger(self->m_wall.m_normal, hit.m_normal, 0.7853982f)) {
             self->SetMode(230);
             return;
         }
@@ -206,7 +211,7 @@ extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
             return;
         }
     }
-    float yaw = x_atan2__Fff(self->m_wall.m_normal.x, self->m_wall.m_normal.z) + 3.1415927f;
+    float yaw = Yaw(self->m_wall.m_normal) + 3.1415927f;
     self->m_yawChange = x_ModAngle2__Ff(yaw - self->Rotations().y);
     self->TurnToDesiredYaw(self->m_turnRate * 0.017453292f * elapsed);
     int mode = fn_801733D8(self, self->m_wall);
