@@ -273,7 +273,9 @@ void fn_800ECABC(ScreenFlash* self) {
         float level = self->level;
         if (self->field298 > 0.0f) {
             float range = self->field298 * self->field298;
-            float distance = distanceBetween(camera->position, ((Actor*)self)->position);
+            const Vector3& from = camera->position;
+            const Vector3& to = ((Actor*)self)->position;
+            float distance = distanceBetween(to, from);
             if (!(distance <= range)) return;
             level *= (range - distance) / range;
         }
@@ -291,7 +293,7 @@ void fn_800ECABC(ScreenFlash* self) {
         }
         float width = right - left;
         float height = bottom - top;
-                ByteColor color(self->red * 255.0f, self->green * 255.0f, self->blue * 255.0f, level * 255.0f, 0);
+        ByteColor color(self->red * 255.0f, self->green * 255.0f, self->blue * 255.0f, level * 255.0f, 0);
         float depth = 0.0f;
         ((DrawMethods*)_g_pMaterialManager)->begin(((DrawManager*)_g_pMaterialManager)->state, depth, 0, 0);
         fn_80011F2C(0x05553533);

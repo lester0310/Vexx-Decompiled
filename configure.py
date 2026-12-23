@@ -440,7 +440,7 @@ config.libs = [
             Object(NonMatching, "game/actor_grid_setup.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_grid_traversal.cpp"),
             Object(NonMatching, "game/actor_spatial_grid_morph_suite.cpp"),
-            Object(NonMatching, "game/screen_flash.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/screen_flash.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/screen_shake.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/spring_manager.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/spring_system.cpp", extra_cflags=["-mps-float"]),
