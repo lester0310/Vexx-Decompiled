@@ -1,8 +1,8 @@
 ---
 unit: game/scene_effects_swoosh_runtime_suite
 symbol: scene_effects_swoosh_runtime_suite
-status: pending
-score: 97/267
+status: split
+score: 254/267
 updated: 2026-12-23
 levers: []
 ---
@@ -11,21 +11,28 @@ levers: []
 
 ## Summary
 
-Particles, swooshes and resource managers (0x8008CBE8-0x800AADB0). Built with `-mps-float`. The suite holds many original files, so splitting by file is the route to promotion. The score above is the suite
-source in the build. The sources below are written but not split and not in `configure.py`, so they do not count yet.
+Particles, swooshes and resource managers (0x8008CBE8-0x800AADB0). On 2026-12-23 the suite was split into its 12 original files and its placeholder source was removed. Work on a file goes in that file's own folder.
+Function counts come from the project report, which ignores constants that a unit does not own yet; the strict score is in each unit's index.
 
-## New sources, compared with the retail suite object (2026-12-23)
+| Unit | Range | Functions | State |
+|---|---|---|---|
+| [`emit_shape_tri`](../emit_shape_tri/index.md) | 0x8008CBE8-0x8008E0C0 | 25/27 | NonMatching |
+| [`load_particle`](../load_particle/index.md) | 0x8008E0C0-0x800946F4 | 18/19 | NonMatching |
+| [`part_def`](../part_def/index.md) | 0x800946F4-0x800955A4 | 16/17 | NonMatching |
+| [`particle`](../particle/index.md) | 0x800955A4-0x8009FFDC | 66/72 | NonMatching |
+| [`particle_formula`](../particle_formula/index.md) | 0x8009FFDC-0x800A12AC | 5/5 | Matching |
+| [`particle_system`](../particle_system/index.md) | 0x800A12AC-0x800A35FC | 26/26 | NonMatching |
+| [`particle_system_memory`](../particle_system_memory/index.md) | 0x800A35FC-0x800A49EC | 18/18 | Matching |
+| [`render_particle_table`](../render_particle_table/index.md) | 0x800A49EC-0x800A57D0 | 15/16 | NonMatching |
+| [`swoosh_definition`](../swoosh_definition/index.md) | 0x800A57D0-0x800A6174 | 15/15 | Matching |
+| [`swoosh`](../swoosh/index.md) | 0x800A6174-0x800A9EDC | 27/29 | NonMatching |
+| [`animation_resource_manager`](../animation_resource_manager/index.md) | 0x800A9EDC-0x800AA664 | 11/11 | Matching |
+| [`geometry_resource_manager`](../geometry_resource_manager/index.md) | 0x800AA664-0x800AADB0 | 12/12 | Matching |
 
-CONST means equal except that constants are addressed through the new file's own `.rodata`, which a split should fix.
-Measure again with `python3 tools/diff/range_check.py <suite> src/game/<source>.cpp -mps-float`. It also compares the constants' values. The notes call an earlier copy of it `rangecheck.py`.
-
-| Source in `src/game/` | Exact | CONST | Not exact | Details |
-|---|---|---|---|---|
-| particle_system_memory, render_particle_table | 24 | 2 | 8 | [note](2026-12-23-swoosh_particles.md) |
-| animation_resource_manager | 10 | 0 | 1 | [note](2026-12-23-swoosh_tail.md) |
-
-`memory_hierarchy` (0x800AADB0-0x800ABACC) was split out and matches 20/20. Not written: `CParticleSystem`, the swoosh code and the geometry manager; `CLoadParticle` and `CParticle` were not looked at.
+Notes: [load_particle](2026-12-23-load_particle.md), [particle](2026-12-23-particle.md), [particle_system](2026-12-23-particle_system.md), [swoosh](2026-12-23-swoosh.md), and the earlier
+[swoosh_particles](2026-12-23-swoosh_particles.md) and [swoosh_tail](2026-12-23-swoosh_tail.md). `range_check.py` commands in them need the old suite object; use `verify_unit.py game/<unit> --all` now.
 
 ## Attempts
 
-- 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 97/267.
+- 2026-12-23: ten agents wrote the first sources, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 97/267.
+- 2026-12-23: four agents wrote the rest, one original class each. Split into 12 units, 5 of them Matching (61 functions). DOL SHA-1 OK.

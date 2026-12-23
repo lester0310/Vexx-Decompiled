@@ -1974,3 +1974,22 @@ Evidence: [morph_targets](../units/morph_targets/index.md), [skeleton_stream](..
 | A member is copied to a second register (`mr r7,r0`) after a test, before it is used again | There was a label between the two reads when cse ran. Look for code that is compiled away: a loop or a test on a constant argument | `fn_800F94A4` 170 instructions, not 171 |
 
 `range_check.py` and `d.py` write their object to `build/GJXP51/range/<source stem>.o`. Give each source its own file name when you run several at once, or they read each other's object.
+
+## Particles and swooshes (2026-12-23)
+
+Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../units/scene_effects_swoosh_runtime_suite/index.md).
+
+| Symptom | Lever | Measured |
+|---|---|---|
+| Retail keeps the address of a returned iterator in a register for the next call; ours is 4 bytes short | Take the key through an inline accessor: `findNearest(KeyOf(entry), exists)` | `LoadMesh` 656 to 660 bytes, `fn_800A59DC` 372 to 376 bytes and exact |
+| Vector floats load before the copy of a position, or a vector result is stored late | Read the member through a const-reference accessor (`Velocity()`) | `Render` 407 to 431/431, `fn_80096CF0` 929 to 989/1023 |
+| Float registers rotated in an inlined vector helper | Use the accessor for one operand only | `fn_8009829C` 619 to 647/653 |
+| `-max` computed again for the second clamp | Test the member, then copy it to a local inside the `if` | `fn_80096CF0` 989 to 1012 |
+| Retail reads a list link, copies it and tests it again; ours keeps one variable | No local: repeat an inline getter in every condition | `fn_800A2130` 102 to 119/121 |
+| Test of a flag that is always 0 stays in the code | Declare the flag at the top of the function | `Spawn__15CParticleSystem` 497 to 502/502 |
+| Inline member is a call in ours, inlined in retail, and its own copy comes last in the file | `inline` definitions with `#pragma interface` and `#pragma implementation`, in the order of the original | `Spawn__15CParticleSystem` size 1740 to 455/502 |
+| Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
+| `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |
+| `lis` of a string comes before the `mr` of the arguments | Local `const char* mode = "rb"` | `fn_800AA02C` 146 to 152/152 |
+| Exit code 99, and a label inside another file's array is undefined | A table with a first index above 0: dtk takes the shifted base for an object. Add `ha` and `l` entries with a negative `addend` to `add_relocations` | `lbl_803093D4-0x120` in `RotateShape` |
+| `range_check` or `verify_unit` differs only at a `lis` without relocation | dtk missed the high half. Add a `ha` entry to `add_relocations` | five places in this suite |

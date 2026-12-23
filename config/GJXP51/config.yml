@@ -98,3 +98,46 @@ add_relocations:
   - source: .text:0x80104A74
     type: ha
     target: lbl_8026C738
+  # High halves that dtk misses, and array bases that it takes for objects (the arrays start at index 3 or 1).
+  - source: .text:0x8008F788
+    type: ha
+    target: m_EmptyData__Q25x_std6string
+  - source: .text:0x8008F8BC
+    type: ha
+    target: m_EmptyData__Q25x_std6string
+  - source: .text:0x8008FAAC
+    type: ha
+    target: m_EmptyData__Q25x_std6string
+  - source: .text:0x80096DCC
+    type: ha
+    target: lbl_80265184
+  - source: .text:0x80096EC0
+    type: ha
+    target: lbl_80265184
+  - source: .text:0x800A0E6C
+    type: ha
+    target: _current_val
+  - source: .text:0x800A82B0
+    type: ha
+    target: lbl_803093D4
+    addend: -0x120
+  - source: .text:0x800A82B8
+    type: l
+    target: lbl_803093D4
+    addend: -0x120
+  - source: .text:0x800A82D4
+    type: ha
+    target: lbl_80309794
+    addend: -0x30
+  - source: .text:0x800A82D8
+    type: l
+    target: lbl_80309794
+    addend: -0x30
+  - source: .text:0x800A82E8
+    type: ha
+    target: lbl_80309614
+    addend: -0x60
+  - source: .text:0x800A82EC
+    type: l
+    target: lbl_80309614
+    addend: -0x60

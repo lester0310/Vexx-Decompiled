@@ -736,8 +736,48 @@ game/emit_shape_box_sphere.cpp:
 	.text       start:0x8008BBE0 end:0x8008CBE8
 	.rodata     start:0x802632C8 end:0x80263328
 
-game/scene_effects_swoosh_runtime_suite.cpp:
-	.text       start:0x8008CBE8 end:0x800AADB0
+game/emit_shape_tri.cpp:
+	.text       start:0x8008CBE8 end:0x8008E0C0
+
+game/load_particle.cpp:
+	.text       start:0x8008E0C0 end:0x800946F4
+
+game/part_def.cpp:
+	.text       start:0x800946F4 end:0x800955A4
+
+game/particle.cpp:
+	.text       start:0x800955A4 end:0x8009FFDC
+
+game/particle_formula.cpp:
+	.text       start:0x8009FFDC end:0x800A12AC
+	.rodata     start:0x80265520 end:0x80265680
+	.data       start:0x802A6268 end:0x802A626C
+	.bss        start:0x80308264 end:0x80309374
+
+game/particle_system.cpp:
+	.text       start:0x800A12AC end:0x800A35FC
+
+game/particle_system_memory.cpp:
+	.text       start:0x800A35FC end:0x800A49EC
+	.rodata     start:0x80265918 end:0x80265A28
+
+game/render_particle_table.cpp:
+	.text       start:0x800A49EC end:0x800A57D0
+
+game/swoosh_definition.cpp:
+	.text       start:0x800A57D0 end:0x800A6174
+	.rodata     start:0x80265C68 end:0x80266020
+
+game/swoosh.cpp:
+	.text       start:0x800A6174 end:0x800A9EDC
+
+game/animation_resource_manager.cpp:
+	.text       start:0x800A9EDC end:0x800AA664
+	.rodata     start:0x80266298 end:0x802662B8
+
+game/geometry_resource_manager.cpp:
+	.text       start:0x800AA664 end:0x800AADB0
+	.rodata     start:0x802663AC end:0x802663D8
 
 game/memory_hierarchy.cpp:
 	.text       start:0x800AADB0 end:0x800ABACC

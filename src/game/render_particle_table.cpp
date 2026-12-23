@@ -1,14 +1,6 @@
 // CRenderParticleTable: sorts the sprites and models of a particle system and draws the models (0x800A49EC - 0x800A57D0).
 #include "game/swoosh_particles_types.hpp"
 
-struct CGame {
-    char bytes0[184];
-    unsigned int renderFlags;       // 184
-    float alpha;                    // 188
-    unsigned int color;             // 192
-};
-extern CGame* _g_Game;
-
 struct StringHash {
     unsigned int value;
     StringHash() {}
@@ -22,10 +14,7 @@ struct GeometryIterator {
     void* owner;
     GeometryIterator(const GeometryIterator& other) : position(other.position), owner(other.owner) {}
     bool operator!=(const GeometryIterator& other) const {
-        bool different = true;
-        if (position == other.position)
-            different = false;
-        return different;
+        return !(position == other.position);
     }
 };
 
@@ -34,8 +23,8 @@ float x_sqrt(float value);
 extern "C" {
 void fn_802377EC(x_std::vector<IndexEntry>* self, unsigned int count, const IndexEntry& value);
 void fn_80237904(IntList* self);
-ListIterator fn_80237998(IntList* self, ...);
-ListIterator fn_802379A8(IntList* self, ...);
+ListIterator fn_80237998(IntList* self);
+ListIterator fn_802379A8(IntList* self);
 void fn_802379B4(x_std::vector<RenderEntry>* self, const x_std::allocator& source);
 void fn_80237A48(IntList* self, const x_std::allocator& source);
 void fn_80237B28(x_std::vector<IndexEntry>* self, const x_std::allocator& source);
@@ -55,27 +44,30 @@ void* fn_801386E4(int size, const char* name, int line);
 void fn_80138964(void* items, unsigned int count, int size, int (*compare)(const void*, const void*));
 extern const char lbl_80265A98[];
 extern const float lbl_80265ADC, lbl_80265AE0;
-SortEntry* SearchForAlternateHashPosition(RenderParticleTable* self, SortEntry* place);
+SortEntry* SearchForAlternateHashPosition(CRenderParticleTable* self, SortEntry* place);
 
 int fn_800A57A8(const void* left, const void* right);
-void fn_800A5668(RenderParticleTable* self);
-void fn_800A56AC(RenderParticleTable* self, int count);
+void fn_800A5668(CRenderParticleTable* self);
+void fn_800A56AC(CRenderParticleTable* self, int count);
 
 // Clear
-void fn_800A49EC(RenderParticleTable* self) {
-    ParticleSystem* system = self->system;
+void fn_800A49EC(CRenderParticleTable* self) {
+    IndexEntry* item;
+    IndexEntry* last;
+    CParticleSystem* system = self->system;
     if (system) {
         if (self->index.size() < system->loader->textures.size()) {
-            fn_802377EC(&self->index, system->loader->textures.size() + 10, IndexEntry(0, 0));
-            IndexEntry* item = &self->index[0];
-            IndexEntry* last = &self->index[self->index.size() - 1];
+            IndexEntry empty = {0, 0};
+            fn_802377EC(&self->index, system->loader->textures.size() + 10, empty);
+            item = &self->index[0];
+            last = &self->index[self->index.size() - 1];
             for (; item <= last; ++item)
                 item->head = 0;
         }
     }
     if (self->firstIndex <= self->lastIndex) {
-        IndexEntry* last = &self->index[self->lastIndex];
-        IndexEntry* item = &self->index[self->firstIndex];
+        item = &self->index[self->firstIndex];
+        last = &self->index[self->lastIndex];
         for (; item <= last; ++item)
             item->head = 0;
     }
@@ -86,7 +78,7 @@ void fn_800A49EC(RenderParticleTable* self) {
     self->lastIndex = -1;
 }
 
-void AttachEntry(RenderParticleTable* self, int entry, int bucket) {
+void AttachEntry(CRenderParticleTable* self, int entry, int bucket) {
     IndexEntry& slot = self->index[bucket];
     if (!slot.head) {
         slot.head = &self->entries[entry];
@@ -125,15 +117,17 @@ void AttachEntry(RenderParticleTable* self, int entry, int bucket) {
     }
 }
 
-void HashSort(RenderParticleTable* self, const Vector3& view) {
+void HashSort(CRenderParticleTable* self, const Vector3& view) {
     RenderEntry* entry = &self->entries[0];
     RenderEntry* end = entry + self->count;
     SortEntry* last = self->sortArray + self->sortCount;
     for (; entry < end; ++entry) {
         if (entry->flags & 16)
             continue;
-        Vector3 away = view - entry->particle->GetPosition();
-        int bucket = static_cast<int>((x_sqrt(away.LengthSquared()) - self->nearest) * self->scale);
+        float nearest = self->nearest;
+        float scale = self->scale;
+        float square = DistanceSquared(view, entry->particle->GetPosition());
+        int bucket = static_cast<int>((x_sqrt(square) - nearest) * scale);
         SortEntry* place = self->sortArray + bucket;
         if (place < last && place >= self->sortArray) {
             if (place->entry)
@@ -146,7 +140,7 @@ void HashSort(RenderParticleTable* self, const Vector3& view) {
 }
 
 // QuickSort
-void fn_800A4DD8(RenderParticleTable* self, const Vector3& view) {
+void fn_800A4DD8(CRenderParticleTable* self, const Vector3& view) {
     SortEntry* place = self->sortArray;
     RenderEntry* entry = &self->entries[0];
     RenderEntry* end = entry + self->count;
@@ -159,11 +153,11 @@ void fn_800A4DD8(RenderParticleTable* self, const Vector3& view) {
         ++place;
     }
     self->sortEnd = place;
-    fn_80138964(self->sortArray, self->sortEnd - self->sortArray, sizeof(SortEntry), fn_800A57A8);
+    fn_80138964(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
 }
 
 // QuickSortWithinTexture
-void fn_800A4EC4(RenderParticleTable* self, const Vector3& view) {
+void fn_800A4EC4(CRenderParticleTable* self, const Vector3& view) {
     if (!self->count)
         return;
     IndexEntry* item = &self->index[self->firstIndex];
@@ -180,7 +174,7 @@ void fn_800A4EC4(RenderParticleTable* self, const Vector3& view) {
             ++place;
         }
         self->sortEnd = place;
-        fn_80138964(self->sortArray, self->sortEnd - self->sortArray, sizeof(SortEntry), fn_800A57A8);
+        fn_80138964(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
         entry = self->sortArray->entry;
         item->head = entry;
         for (place = self->sortArray + 1; place < self->sortEnd; ++place) {
@@ -192,7 +186,7 @@ void fn_800A4EC4(RenderParticleTable* self, const Vector3& view) {
 }
 
 // QuickSortWithinTextureAndBlendMode
-void fn_800A5030(RenderParticleTable* self, const Vector3& view) {
+void fn_800A5030(CRenderParticleTable* self, const Vector3& view) {
     if (!self->count)
         return;
     IndexEntry* item = &self->index[self->firstIndex];
@@ -217,15 +211,16 @@ void fn_800A5030(RenderParticleTable* self, const Vector3& view) {
                     mode = entry->flags & 7;
             }
             self->sortEnd = place;
-            fn_80138964(self->sortArray, self->sortEnd - self->sortArray, sizeof(SortEntry), fn_800A57A8);
+            fn_80138964(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
             RenderEntry* sorted = self->sortArray->entry;
             if (previous)
                 previous->next = sorted;
             else
                 item->head = sorted;
             for (place = self->sortArray + 1; place < self->sortEnd; ++place) {
-                sorted->next = place->entry;
-                sorted = place->entry;
+                RenderEntry* next = place->entry;
+                sorted->next = next;
+                sorted = next;
             }
             sorted->next = 0;
             previous = sorted;
@@ -233,12 +228,14 @@ void fn_800A5030(RenderParticleTable* self, const Vector3& view) {
     }
 }
 
-int fn_800A5310(RenderParticleTable* self, RenderEntry& entry, Geometry*& geometry);
-void fn_800A53B0(RenderParticleTable* self, RenderEntry& entry, Geometry* geometry);
+int fn_800A5310(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry);
+void fn_800A53B0(CRenderParticleTable* self, RenderEntry& entry, Geometry* geometry);
 
 // Render3DParticles
-void fn_800A5220(RenderParticleTable* self) {
-    for (ListIterator it = fn_80237998(&self->models); it != fn_802379A8(&self->models); ++it) {
+void fn_800A5220(CRenderParticleTable* self) {
+    ListIterator it;
+    it = fn_80237998(&self->models);
+    for (; it != fn_802379A8(&self->models); ++it) {
         RenderEntry& entry = self->entries[*it];
         Geometry* geometry = entry.particle->definition->geometry;
         if (!geometry) {
@@ -252,21 +249,21 @@ void fn_800A5220(RenderParticleTable* self) {
 }
 
 // Render3DLoad
-int fn_800A5310(RenderParticleTable* self, RenderEntry& entry, Geometry*& geometry) {
+int fn_800A5310(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry) {
     void* geometries = &self->system->loader->geometries;
     StringHash key;
     __as__11CStringHashFPCc(&key, entry.particle->definition->geometryName);
     GeometryIterator it = fn_802363E4(geometries, key);
-    if (!(it != fn_80236290(geometries))) {
-        geometry = 0;
-        return 0;
+    if (fn_80236290(geometries) != it) {
+        geometry = it.position->geometry;
+        return 1;
     }
-    geometry = it.position->geometry;
-    return 1;
+    geometry = 0;
+    return 0;
 }
 
 // Render3DDisplay
-void fn_800A53B0(RenderParticleTable*, RenderEntry& entry, Geometry* geometry) {
+void fn_800A53B0(CRenderParticleTable*, RenderEntry& entry, Geometry* geometry) {
     unsigned int flags = _g_Game->renderFlags;
     float globalAlpha = _g_Game->alpha;
     float alpha = entry.rgba[3] == 255 ? 1.0f : static_cast<float>(entry.rgba[3]) * (1.0f / 255.0f);
@@ -294,7 +291,7 @@ void fn_800A53B0(RenderParticleTable*, RenderEntry& entry, Geometry* geometry) {
         _g_Game->color = color;
 }
 
-RenderParticleTable* RenderParticleTable_ctor(RenderParticleTable* self) {
+CRenderParticleTable* RenderParticleTable_ctor(CRenderParticleTable* self) {
     fn_802379B4(&self->entries, x_std::allocator());
     fn_80237A48(&self->models, x_std::allocator());
     fn_80237B28(&self->index, x_std::allocator());
@@ -306,7 +303,7 @@ RenderParticleTable* RenderParticleTable_ctor(RenderParticleTable* self) {
     return self;
 }
 
-void fn_800A5584(RenderParticleTable* self, int flags) {
+void fn_800A5584(CRenderParticleTable* self, int flags) {
     fn_800A5668(self);
     fn_80236C20(&self->index, 2);
     fn_80237A80(&self->models, 2);
@@ -316,9 +313,10 @@ void fn_800A5584(RenderParticleTable* self, int flags) {
 }
 
 // Initialise
-void fn_800A55E8(RenderParticleTable* self, ParticleSystem* system, int count) {
+void fn_800A55E8(CRenderParticleTable* self, CParticleSystem* system, int count) {
     fn_800A49EC(self);
-    fn_802372A8(&self->entries, count, RenderEntry());
+    RenderEntry blank;
+    fn_802372A8(&self->entries, count, blank);
     fn_80237330(&self->index, 128);
     fn_800A5668(self);
     fn_800A56AC(self, count);
@@ -327,7 +325,7 @@ void fn_800A55E8(RenderParticleTable* self, ParticleSystem* system, int count) {
 }
 
 // FreeSortArray
-void fn_800A5668(RenderParticleTable* self) {
+void fn_800A5668(CRenderParticleTable* self) {
     if (self->sortArray)
         __dt__8CPosTypeFv(self->sortArray);
     self->sortArray = 0;
@@ -335,7 +333,7 @@ void fn_800A5668(RenderParticleTable* self) {
 }
 
 // CreateSortArray
-void fn_800A56AC(RenderParticleTable* self, int count) {
+void fn_800A56AC(CRenderParticleTable* self, int count) {
     int size = count * sizeof(SortEntry);
     SortEntry* items = static_cast<SortEntry*>(fn_801386E4(size, lbl_80265A98, 0));
     self->sortArray = items;
@@ -349,7 +347,7 @@ void fn_800A56AC(RenderParticleTable* self, int count) {
 }
 
 // SortParticleRenderTable
-void fn_800A5728(RenderParticleTable* self, const Vector3& view, int method) {
+void fn_800A5728(CRenderParticleTable* self, const Vector3& view, int method) {
     if (!self->sortArray || self->firstIndex > self->lastIndex)
         return;
     switch (method) {

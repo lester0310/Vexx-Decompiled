@@ -13,18 +13,12 @@ void __dt_t8safe_ptr1Z6CActor(void* self, int flags);
 void* fn_8008D96C(void* self);
 void fn_8009DC18(void* self, int flags);
 void fn_8012B0B4(void* self, int flags);
-void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(ParticleMemory* self);
+void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(CParticleSystemMemory* self);
 extern const float lbl_80265A24;
 extern char _5CEmit_virtual_table[];
 
 void fn_800A4538(SlotBits* self);
 int FindBuffer__24CParticleSystemMemoryMapFi(int* first, int* last);
-
-// Destroys an object that did not come from the buffer.
-inline void destroyParticle(Particle* particle) {
-    VirtualSlot& slot = particle->table->slots[1];
-    reinterpret_cast<void (*)(void*, int)>(slot.function)(reinterpret_cast<char*>(particle) + slot.adjust, 3);
-}
 
 inline void setMemoryMap(SlotBits* map, char* memory, int count) {
     int words = count / 32;
@@ -33,8 +27,15 @@ inline void setMemoryMap(SlotBits* map, char* memory, int count) {
     fn_800A4538(map);
 }
 
+// Constants that no function here reads: they belong to the inline functions in x_debug.hpp and to debug functions
+// that the original linker removed (they printed the memory map). The same holds for the ones after fn_800A35FC.
+extern const char lbl_80265918[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80265944[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80265960[] = "Filename not saved in release builds.";
+extern const char lbl_80265988[] = "%d:%s\n";
+
 // SetMemoryBuffer
-void fn_800A35FC(ParticleMemory* self, char* buffer, int size, float share) {
+void fn_800A35FC(CParticleSystemMemory* self, char* buffer, int size, float share) {
     int room = size - 8;
     share *= static_cast<float>(room);
     int bytes = static_cast<int>(share);
@@ -69,8 +70,18 @@ void fn_800A35FC(ParticleMemory* self, char* buffer, int size, float share) {
     *high->last = 0xBEEFCACE;
 }
 
+extern const double lbl_80265998 = 4503599627370496.0;
+extern const float lbl_802659A0 = 58.0f;
+extern const char lbl_802659A4[] = "Particle memory map: ";
+extern const char lbl_802659BC[] = "Emitter memory map : ";
+extern const char lbl_802659D4[] = "MemoryGraph      : %s\n";
+extern const char lbl_802659EC[] = "\n";
+extern const double lbl_802659F0 = 4503599627370496.0;
+extern const float lbl_802659F8 = 100.0f;
+extern const char lbl_802659FC[] = "Blocking on an async load for CRC=%x.\n";
+
 // NewBuffer
-void* fn_800A3898(ParticleMemory* self) {
+void* fn_800A3898(CParticleSystemMemory* self) {
     if (!self->IsActive() || !self->particlesFree)
         return 0;
     SlotBits& low = self->low;
@@ -93,7 +104,7 @@ void* fn_800A3898(ParticleMemory* self) {
     return reinterpret_cast<ParticleBuffer*>(self->bottom) + slot;
 }
 
-void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useTop) {
+void* NewEmitterSimple__21CParticleSystemMemoryFv(CParticleSystemMemory* self, int useTop) {
     if (!self->IsActive() || !self->particlesFree)
         return 0;
     void* memory;
@@ -134,7 +145,7 @@ void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useT
     return memory;
 }
 
-inline void* newTopBuffer(ParticleMemory* self) {
+inline void* newTopBuffer(CParticleSystemMemory* self) {
     if (!self->IsActive())
         return 0;
     SlotBits& high = self->high;
@@ -157,7 +168,7 @@ inline void* newTopBuffer(ParticleMemory* self) {
 }
 
 // NewEmitter
-void* fn_800A3CE4(ParticleMemory* self) {
+void* fn_800A3CE4(CParticleSystemMemory* self) {
     if (!self->IsActive() || !self->emittersFree)
         return 0;
     void* memory = newTopBuffer(self);
@@ -172,7 +183,7 @@ void* fn_800A3CE4(ParticleMemory* self) {
     return memory;
 }
 
-void* NewEmitter__21CParticleSystemMemoryFv(ParticleMemory* self) {
+void* NewEmitter__21CParticleSystemMemoryFv(CParticleSystemMemory* self) {
     if (!self->IsActive() || !self->emittersFree)
         return 0;
     void* memory = newTopBuffer(self);
@@ -188,7 +199,7 @@ void* NewEmitter__21CParticleSystemMemoryFv(ParticleMemory* self) {
 }
 
 // DeleteBuffer
-void fn_800A4184(ParticleMemory* self, void* buffer) {
+void fn_800A4184(CParticleSystemMemory* self, void* buffer) {
     self->particlesFree = 1;
     self->emittersFree = 1;
     if (buffer < self->bottom || buffer > self->top) {
@@ -206,12 +217,11 @@ void fn_800A4184(ParticleMemory* self, void* buffer) {
 }
 
 // Delete(CParticle*)
-void fn_800A42B4(ParticleMemory* self, Particle* particle) {
+void fn_800A42B4(CParticleSystemMemory* self, CParticle* particle) {
     self->particlesFree = 1;
     self->emittersFree = 1;
     if (static_cast<void*>(particle) < self->bottom || static_cast<void*>(particle) > self->top) {
-        if (particle)
-            destroyParticle(particle);
+        delete particle;
         return;
     }
     fn_8009DC18(particle, 2);
@@ -226,15 +236,14 @@ void fn_800A42B4(ParticleMemory* self, Particle* particle) {
 }
 
 // Delete(CEmit*)
-void fn_800A4420(ParticleMemory* self, Particle* particle) {
+void fn_800A4420(CParticleSystemMemory* self, CParticle* particle) {
     self->particlesFree = 1;
     self->emittersFree = 1;
     if (static_cast<void*>(particle) < self->bottom || static_cast<void*>(particle) > self->top) {
-        if (particle)
-            destroyParticle(particle);
+        delete particle;
         return;
     }
-    particle->table = reinterpret_cast<VirtualTable*>(_5CEmit_virtual_table);
+    *reinterpret_cast<const char**>(reinterpret_cast<char*>(particle) + 452) = _5CEmit_virtual_table;
     __dl__19CGameClassAllocatorPv(fn_8008D96C(particle));
     __dt_t8safe_ptr1Z6CActor(reinterpret_cast<char*>(particle) + 464, 2);
     fn_8009DC18(particle, 2);
@@ -265,7 +274,7 @@ int FindBuffer__24CParticleSystemMemoryMapFi(int* first, int* last) {
     return (reinterpret_cast<char*>(word) - reinterpret_cast<char*>(first)) * 8 + bit;
 }
 
-ParticleMemory* __ct__21CParticleSystemMemoryFv(ParticleMemory* self) {
+CParticleSystemMemory* __ct__21CParticleSystemMemoryFv(CParticleSystemMemory* self) {
     self->allowHeap = 0;
     self->ownsBuffer = 0;
     self->bufferSize = 0;
@@ -288,12 +297,12 @@ ParticleMemory* __ct__21CParticleSystemMemoryFv(ParticleMemory* self) {
     return self;
 }
 
-void fn_800A4638(ParticleMemory* self, int flags) {
+void fn_800A4638(CParticleSystemMemory* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
 
-char* fn_800A4660(ParticleMemory* self) { return self->buffer; }
+char* fn_800A4660(CParticleSystemMemory* self) { return self->buffer; }
 
 // GetMemoryBufferRequirement
 int fn_800A4668(int particles, int emitters, int simple, int trails) {
@@ -307,7 +316,7 @@ int fn_800A4668(int particles, int emitters, int simple, int trails) {
            ((simpleBits + 31) >> 5) * 4 + ((trailBits + 31) >> 5) * 4 + 8;
 }
 
-void fn_800A470C(ParticleMemory* self, int size) {
+void fn_800A470C(CParticleSystemMemory* self, int size) {
     if (size > 0) {
         self->bufferSize = size;
         self->ownsBuffer = 1;
@@ -317,7 +326,7 @@ void fn_800A470C(ParticleMemory* self, int size) {
     }
 }
 
-int fn_800A4734(ParticleMemory* self, ParticleSystem* system) {
+int fn_800A4734(CParticleSystemMemory* self, CParticleSystem* system) {
     int first = 0;
     int found = 0;
     int i;
@@ -342,7 +351,7 @@ int fn_800A4734(ParticleMemory* self, ParticleSystem* system) {
     return 1;
 }
 
-void fn_800A4824(ParticleMemory* self, ParticleSystem* system) {
+void fn_800A4824(CParticleSystemMemory* self, CParticleSystem* system) {
     int last = 0;
     int found = 0;
     int i;
@@ -367,11 +376,10 @@ void fn_800A4824(ParticleMemory* self, ParticleSystem* system) {
 }
 
 // Delete(CEmitSimple*)
-void fn_800A48FC(ParticleMemory* self, Particle* particle) {
+void fn_800A48FC(CParticleSystemMemory* self, CParticle* particle) {
     self->emittersFree = 1;
     if (static_cast<void*>(particle) < self->bottom || static_cast<void*>(particle) > self->top) {
-        if (particle)
-            destroyParticle(particle);
+        delete particle;
         return;
     }
     fn_8012B0B4(particle, 2);
@@ -379,3 +387,6 @@ void fn_800A48FC(ParticleMemory* self, Particle* particle) {
     --self->simpleEmitterCount;
 }
 }
+
+// Defined last, where retail has it. fn_800A4734 reads it.
+extern const float lbl_80265A24 = 1.0f;

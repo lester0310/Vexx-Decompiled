@@ -11,6 +11,13 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [!] particle_system | 100.0% | 26/26 fn | 8.8 KB | blocked: rodata-ownership | ready to promote
+- [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
+- [ ] swoosh | 99.6% | 27/29 fn | 15.4 KB | next: `fn_800A9158` 99.6% (724 B) | PS2 name: `CSwoosh::TexturePick` (high) | blocked: flag-decision
+- [ ] emit_shape_tri | 99.5% | 25/27 fn | 5.2 KB | next: `fn_8008CBE8` 99.5% (2.1 KB) | PS2 name: `CEmit::ShapeSphereEdge` (high) | blocked: register-schedule
+- [ ] part_def | 99.3% | 16/17 fn | 3.7 KB | next: `fn_800946F4` 97.7% (1.1 KB) | PS2 name: `CPartDef::CPartDef` (high) | blocked: cse-address
+- [ ] render_particle_table | 99.2% | 15/16 fn | 3.5 KB | next: `fn_800A5220` 88.8% (240 B) | PS2 name: `CRenderParticleTable::Render3DParticles` (high) | blocked: register-schedule
+- [ ] particle | 98.1% | 66/72 fn | 42.6 KB | next: `fn_8009829C` 100.0% (2.6 KB) | PS2 name: `CParticle::BouncePhysics` (high) | blocked: register-schedule
 - [ ] widget | 91.4% | 42/52 fn | 16.3 KB | next: `fn_800EF804` 98.8% (424 B) | PS2 name: `CWidget::Initialize` (high)
 - [ ] actor_grid_setup | 63.3% | 9/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] skeleton | 45.0% | 24/27 fn | 20.8 KB | next: `fn_800F6FA8` 0.2% (2.3 KB)
@@ -20,7 +27,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] player_ground_pound | 6.2% | 0/1 fn | 1.6 KB | next: `fn_80180F88` 6.2% (1.6 KB) | PS2 name: `CPlayerObject::AttemptToHandleJumpButtonPress` (high)
 - [ ] player_portal_cross | 6.1% | 0/1 fn | 1.4 KB | next: `HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor` 6.1% (1.4 KB)
-- [ ] scene_effects_swoosh_runtime_suite | 5.7% | 97/267 fn | 120.4 KB | next: `fn_800A981C` 99.1% (100 B) | PS2 name: `CSwooshSystem::CSwooshSystem` (high)
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)

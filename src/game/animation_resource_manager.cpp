@@ -21,10 +21,6 @@ void fn_80239928(void*, CMemoryManager*, int, void (*)(const char*, int, int));
 void fn_80239ABC(void*, int);
 void fn_800AC0FC();
 extern CMemoryManager* lbl_803097F4;
-extern const char lbl_80266298[];   // "Animation File"
-extern const char lbl_802662A8[];   // "rb"
-extern const char lbl_802662AC[];   // "AnimPAK"
-extern const char lbl_802662B4[];   // ""
 extern char lbl_802AA648[];         // virtual table of CAnimationPAKFileData
 extern char lbl_802AA6B0[];         // and of its base class
 extern char lbl_802AA608[];         // virtual table of CAnimationResourceManager
@@ -76,7 +72,7 @@ void fn_800A9EDC(const char* data, int size, int index) {
     Iff iff(0);
     stream = fn_800F9048(stream);
     if (size)
-        fn_800B3400(&iff, lbl_80266298, data);
+        fn_800B3400(&iff, "Animation File", data);
     else
         open__3IffFPCci(&iff, data, 1);
     fn_800F9274(stream, &iff);
@@ -91,7 +87,8 @@ int fn_800AA5E8(CAnimationPAKFileData* self, int count);
 CAnimationPAKFileData* fn_800AA02C(CAnimationResourceManager* self, const char* path, unsigned int argument,
                                    unsigned int hash) {
     CAnimationPAKFileData* pak = 0;
-    void* file = _STDIO_Open(path, lbl_802662A8);
+    const char* mode = "rb";
+    void* file = _STDIO_Open(path, mode);
     if (file) {
         unsigned int headerSize;
         unsigned int count;
@@ -116,7 +113,7 @@ CAnimationPAKFileData* fn_800AA02C(CAnimationResourceManager* self, const char* 
         for (unsigned int i = 0; i < count; ++i) {
             unsigned int name = *entry++;
             Iff iff(0);
-            fn_800B3400(&iff, lbl_802662AC, stream);
+            fn_800B3400(&iff, "AnimPAK", stream);
             fn_800F78C8(&animations[i], &iff);
             int used = fn_800F919C(&animations[i], samples);
             fn_80239FC4(self, name, &animations[i], pak);
@@ -182,7 +179,7 @@ void fn_800AA3E0(AnimationManagerWords* self, int flags) {
 // 0x800AA434 (188 bytes): load one animation file, through the buffer when it fits
 void fn_800AA434(CAnimationResourceManager* self, int index, const char* path) {
     int size = 0;
-    void* file = _STDIO_Open(path, lbl_802662A8);
+    void* file = _STDIO_Open(path, "rb");
     int length = _STDIO_FileLength(file);
     const char* data = path;
     if (length <= 40960) {
@@ -196,7 +193,7 @@ void fn_800AA434(CAnimationResourceManager* self, int index, const char* path) {
 // 0x800AA4F0 (104 bytes): AllocateMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi
 int fn_800AA4F0(CAnimationPAKFileData* self, int size) {
     if (self->data == 0)
-        self->data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, lbl_802662B4, 0));
+        self->data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, "", 0));
     return self->data != 0;
 }
 
