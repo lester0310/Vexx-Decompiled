@@ -468,6 +468,8 @@ struct CSpawnParticle {
     int m_Bounces;              // 104
     int m_Words108[7];
     unsigned int m_GameSpecificData;    // 136
+
+    matrix4 Matrix() const { return m_Matrix; }
 };
 
 // A string that keeps its length in front of the characters.
@@ -956,7 +958,7 @@ public:
     }
     void SetNewPosition(const vector3& position) { m_NewPosition = position; }
     void SetForce(const vector3& force) { m_Force = force; }
-    void SetExtraMatrix(matrix4 matrix) { m_ExtraMatrix = matrix; }
+    void SetExtraMatrix(const matrix4& matrix) { m_ExtraMatrix = matrix; }
     void SetScale(const vector3& scale) { m_Scale = scale; }
     void StopMoving() {
         m_Move.Zero();

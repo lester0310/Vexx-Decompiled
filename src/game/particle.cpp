@@ -910,7 +910,7 @@ void CParticle::Spawn(const CSpawnParticle& spawn) {
         m_Lifetime = 10000000.0f;
     m_Flags.Set(HasExtraMatrix, spawn.m_HasMatrix);
     if (spawn.m_HasMatrix)
-        SetExtraMatrix(spawn.m_Matrix);
+        SetExtraMatrix(spawn.Matrix());
     m_Flags.Set(Bounces, spawn.m_Bounces);
     if (m_pDef->IsSet(0x1000)) {
         m_NewPosition = g_ZeroVector;
