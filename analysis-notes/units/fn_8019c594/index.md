@@ -1,10 +1,10 @@
 ---
 unit: game/fn_8019c594
 symbol: fn_8019C594
-status: near-match
-score: 101/120
-updated: 2026-12-18
-levers: [mps-float, duplicated-tail-for-loop-hoist, inline-container-methods, literal-floats-rodata-split]
+status: matched
+score: 120/120
+updated: 2026-12-22
+levers: [pointer-holder-by-value, mps-float, duplicated-tail-for-loop-hoist, inline-container-methods, literal-floats-rodata-split]
 ---
 
 # fn_8019C594
@@ -77,18 +77,13 @@ nearest-slot branch.
   (93/120). Needs a lever that either makes `slwi` `BASE_REGS` while keeping `stwx r0,r4,r9`,
   or adds a reload-deleted insn separating `slwi` from `stwx`.
 
-## Blockers
-
-- (Resolved by the coordinator 2026-12-18: split 0x8027D660-0x8027D698 plus `lbl_8027D670` string.) Original note: `.rodata` ownership needs the split line
-  `.rodata start:0x8027D660 end:0x8027D670` under `game/fn_8019c594.cpp`. The
-  retail bytes there are 0, -20, 0.25, 100000. 0x8027D670 starts the string
-  "Blocking on an sync load…", which belongs to another unit. symbols.txt gives
-  `lbl_8027D66C` size 0x2C, which is wrong: it should be 0x4. That accounts for
-  3 mismatches (`lfs` offsets 4/8/12).
-- Register allocation in the nearest-slot branch (about 23 instructions). Retail has
-  hit r11, begin r10, end r0, target r9, slots r4, idx r5. Ours has hit r10,
-  begin r11, end r4, target r7, idx r0, slots r3. The instruction sequence is
-  the same apart from that and a lis/lwz order swap at 0x128.
+- 2026-12-22: matched, 120/120. It is `CFallAwayArena::Update` (PS2 `Update__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFf`),
+  not a rings game function, and the inline search is `GetNearestPlatform`. The mechanism described above was right about
+  `slwi`, but the cause is the base register: `record_address_regs` gives the index register `BASE_REGS` when the base
+  is not flagged as a pointer (`REGNO_POINTER_FLAG`). The base here is `referee + 864`, made by PRE, so the referee
+  itself has to come from an unflagged register. `CLevel::Referee()` returns a small holder class by value, and its
+  conversion operator gives the pointer. The holder class is inferred; a holder that is only a member, or is returned
+  by reference, stays at 102.
 
 ## Sources
 

@@ -1,107 +1,135 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019c594
+// Vexx (GJXP51) - CFallAwayGameReferee::CFallAwayArena::Update
 // Address: 0x8019C594 - 0x8019C774 (size 0x1E0)
-// Symbol: fn_8019C594
+// Symbol: fn_8019C594. Built with -mps-float. Owns .rodata 0x8027D660-0x8027D698.
+// Names come from the PS2 build; member names are descriptive.
 
 struct vector3 {
     float x, y, z;
-    vector3() {}
-    vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+struct CActor {
+    char unk0[72];
+    vector3 m_position;  // 72
+    char unk54[116 - 84];
+    const char* m_name;  // 116
+    char unk78[616 - 120];
+    int m_platformIndex; // 616, for the platforms of the arena
+};
+
+struct CPlayerObject : CActor {
+    char unk26C[1468 - 620];
+    int m_playerIndex; // 1468
 };
 
 struct CCollision {
-    char pad[52];
-    char* hitActor;
-    char pad2[48];
+    char unk0[52];
+    CActor* m_actor; // 52
+    char unk38[104 - 56];
 };
 
-struct Slot {
-    char* obj;
-    char* actor;
-    char pad[16];
+struct CMiniGameReferee {
+    char unk0[680];
+    int m_playerCount; // 680
+    char unk2AC[804 - 684];
+    CPlayerObject* m_players[15];
+    int m_playerPlatforms[4]; // 864, the platform under each player, or -1
 };
 
-struct SlotList {
-    int pad;
-    Slot* first;
-    Slot* last;
-    Slot* begin() { return first; }
-    Slot* end() { return last; }
-    Slot& operator[](int i) { return first[i]; }
-    char* Nearest(const vector3& hp) {
-        char* target = 0;
-        float minDist = 100000.0f;
-        Slot* s = begin();
-        Slot* e = end();
-        for (; s != e; ++s) {
-            char* o = s->obj;
-            float dx = *(float*)(o + 72) - hp.x;
-            float dz = *(float*)(o + 80) - hp.z;
-            float d = dx * dx + dz * dz;
-            if (d < minDist) {
-                target = o;
-                minDist = d;
+// Holds the referee of the level and converts to a plain pointer. Inferred: the level returns it by value,
+// so the compiler does not know that the copied word is a pointer, and that decides four registers.
+struct CRefereePtr {
+    CMiniGameReferee* m_referee;
+    operator CMiniGameReferee*() const { return m_referee; }
+};
+
+struct CLevel {
+    char unk0[940];
+    CRefereePtr m_referee; // 940
+
+    CRefereePtr Referee() const { return m_referee; }
+};
+
+struct ArenaPlatform {
+    CActor* m_actor;
+    CPlayerObject* m_player; // the player that stands on it
+    char unk8[24 - 8];
+};
+
+struct ArenaPlatforms {
+    int unk0;
+    ArenaPlatform* m_first;
+    ArenaPlatform* m_last;
+
+    ArenaPlatform* begin() { return m_first; }
+    ArenaPlatform* end() { return m_last; }
+    ArenaPlatform& operator[](int i) { return m_first[i]; }
+};
+
+struct CFallAwayArena {
+    CLevel* m_level;
+    ArenaPlatforms m_platforms;
+
+    CActor* GetNearestPlatform(const vector3& position) {
+        CActor* nearest = 0;
+        float nearestDistance = 100000.0f;
+        ArenaPlatform* platform = m_platforms.begin();
+        ArenaPlatform* end = m_platforms.end();
+        for (; platform != end; ++platform) {
+            CActor* actor = platform->m_actor;
+            float x = actor->m_position.x - position.x;
+            float z = actor->m_position.z - position.z;
+            float distance = x * x + z * z;
+            if (distance < nearestDistance) {
+                nearest = actor;
+                nearestDistance = distance;
             }
         }
-        return target;
+        return nearest;
     }
-};
-
-struct Mgr {
-    char pad[0x2A8];
-    int count;
-    char pad2[804 - 0x2AC];
-    char* actors[15];
-    int slots[1];
-};
-
-struct Self {
-    char* level;
-    SlotList list;
 };
 
 extern "C" {
-extern const char* lbl_802A7B38;
-extern const char* lbl_802A7B3C;
+extern const char* lbl_802A7B38; // "Game2_Fallaways"
+extern const char* lbl_802A7B3C; // "TriggeredPlatform"
 
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-    void* level, CCollision* col, void* actor, int mask, const vector3& start, const vector3& end, float radius
-);
+    const CLevel*, CCollision&, const CActor*, int mask, const vector3& start, const vector3& motion, float radius);
 int x_strcmp__FPCcT0(const char*, const char*);
 
-void fn_8019C594(Self* self) {
-    Mgr* mgr = *(Mgr**)(self->level + 0x3AC);
-    Slot* s = self->list.begin();
-    Slot* e = self->list.end();
-    for (; s != e; ++s) {
-        s->actor = 0;
+// Finds the platform under each player.
+void fn_8019C594(CFallAwayArena* self, float) {
+    CMiniGameReferee* referee = self->m_level->Referee();
+    ArenaPlatform* platform = self->m_platforms.begin();
+    ArenaPlatform* end = self->m_platforms.end();
+    for (; platform != end; ++platform) {
+        platform->m_player = 0;
     }
 
-    int count = mgr->count;
+    int count = referee->m_playerCount;
     for (int i = 0; i < count; ++i) {
-        char* level = self->level;
-        char* actor = mgr->actors[i];
-        CCollision col;
-        vector3 dir;
-        CCollision* pCol = &col;
-        vector3* pDir = &dir;
-        pDir->x = 0.0f;
-        pDir->y = -20.0f;
-        pDir->z = 0.0f;
+        const CLevel* level = self->m_level;
+        CPlayerObject* player = referee->m_players[i];
+        CCollision collision;
+        vector3 motion;
+        CCollision* hit = &collision;
+        vector3* down = &motion;
+        down->x = 0.0f;
+        down->y = -20.0f;
+        down->z = 0.0f;
 
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            level, pCol, actor, 256, *(vector3*)(actor + 0x48), *pDir, 0.25f) != 0)
-        {
-            if (x_strcmp__FPCcT0(*(const char**)(pCol->hitActor + 0x74), lbl_802A7B38) == 0) {
-                int slot = mgr->slots[*(int*)(actor + 0x5BC)] = *(int*)(pCol->hitActor + 0x268);
-                self->list[slot].actor = actor;
-            } else if (x_strcmp__FPCcT0(*(const char**)(pCol->hitActor + 0x74), lbl_802A7B3C) == 0) {
-                mgr->slots[*(int*)(actor + 0x5BC)] =
-                    *(int*)(self->list.Nearest(*(vector3*)(pCol->hitActor + 0x48)) + 0x268);
+                level, *hit, player, 256, player->m_position, *down, 0.25f)) {
+            if (x_strcmp__FPCcT0(hit->m_actor->m_name, lbl_802A7B38) == 0) {
+                int index = referee->m_playerPlatforms[player->m_playerIndex] = hit->m_actor->m_platformIndex;
+                self->m_platforms[index].m_player = player;
+            } else if (x_strcmp__FPCcT0(hit->m_actor->m_name, lbl_802A7B3C) == 0) {
+                referee->m_playerPlatforms[player->m_playerIndex] =
+                    self->GetNearestPlatform(hit->m_actor->m_position)->m_platformIndex;
             } else {
-                mgr->slots[*(int*)(actor + 0x5BC)] = -1;
+                referee->m_playerPlatforms[player->m_playerIndex] = -1;
             }
         } else {
-            mgr->slots[*(int*)(actor + 0x5BC)] = -1;
+            referee->m_playerPlatforms[player->m_playerIndex] = -1;
         }
     }
 }
