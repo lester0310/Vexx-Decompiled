@@ -5,6 +5,14 @@
 
 #include "game/audio_driver.hpp"
 
+// The platform layer (audio_platform.cpp).
+extern "C" {
+int fn_8014B1B0(AudioInstance*);  // PlatformPauseSound
+int fn_8014B2F4(AudioInstance*);  // PlatformResumeSound
+int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance*);
+void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
+}
+
 // TODO 0x8013B9A8 (644 bytes): __ct__13AudioInstanceFiPv
 
 // TODO 0x8013BC2C (940 bytes): Destroy__13AudioInstanceFb
@@ -20,9 +28,94 @@ AudioInstance::~AudioInstance() {
 
 // TODO 0x8013C3DC (4040 bytes): StartPlayback__13AudioInstanceFb
 
-// TODO 0x8013D3A4 (536 bytes): PausePlayback__13AudioInstanceFv
+// 0x8013D3A4 (536 bytes): lets a paused sound go on, with the items of a list.
+// The names of this function and the next one are exchanged in symbols.txt: in the PS2 build this one is ResumePlayback.
+int AudioInstance::PausePlayback() {
+    int result = AUDIO_FAILED;
+    if (playState == PLAY_STOPPED || playState == PLAY_STATE_8 || playState == PLAY_FADING) {
+        result = AUDIO_NOT_PLAYING;
+    } else {
+        switch (object->header.type) {
+        case ITEM_SAMPLE:
+        case ITEM_TYPE_16:
+        case ITEM_STREAM:
+        case ITEM_TYPE_64:
+            if (playState == PLAY_PAUSED) {
+                playState = PLAY_STATE_5;
+                result = AUDIO_OK;
+                fn_8014B2F4(this);
+                AudioDriver::DriverPointer->CallBack_Paused(this);
+            }
+            break;
+        case ITEM_LIST_128:
+        case ITEM_LIST_129:
+        case ITEM_LIST_130:
+        case ITEM_LIST_131: {
+            InstanceList* list = PlayingItems();
+            if (list && !list->empty()) {
+                for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) {
+                    if ((*entry)->PausePlayback() == AUDIO_OK) result = AUDIO_OK;
+                }
+                AudioDriver::DriverPointer->CallBack_Paused(this);
+            }
+            playState = PLAY_STATE_5;
+            break;
+        }
+        case ITEM_LIST_138: {
+            InstanceList* list = children;
+            if (list && !list->empty()) (*list->begin())->PausePlayback();
+            AudioDriver::DriverPointer->CallBack_Paused(this);
+            playState = PLAY_STATE_5;
+            break;
+        }
+        case ITEM_TYPE_135:
+            if (sequence && sequence->instance) sequence->instance->PausePlayback();
+            AudioDriver::DriverPointer->CallBack_Paused(this);
+            playState = PLAY_STATE_5;
+            break;
+        }
+    }
+    return result;
+}
 
-// TODO 0x8013D5BC (496 bytes): ResumePlayback__13AudioInstanceFv
+// 0x8013D5BC (496 bytes): pauses a sound, with the items of a list. In the PS2 build this one is PausePlayback.
+int AudioInstance::ResumePlayback() {
+    int result = AUDIO_OK;
+    if (State() != PLAY_PLAYING && State() != PLAY_STATE_5) {
+        result = AUDIO_NOT_PLAYING;
+    } else {
+        switch (object->header.type) {
+        case ITEM_SAMPLE:
+        case ITEM_TYPE_16:
+        case ITEM_STREAM:
+        case ITEM_TYPE_64: fn_8014B1B0(this); break;
+        case ITEM_LIST_128:
+        case ITEM_LIST_129:
+        case ITEM_LIST_130:
+        case ITEM_LIST_131: {
+            InstanceList* list = PlayingItems();
+            if (list && !list->empty()) {
+                for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) (*entry)->ResumePlayback();
+            }
+            AudioDriver::DriverPointer->CallBack_Resumed(this);
+            break;
+        }
+        case ITEM_LIST_138: {
+            InstanceList* list = children;
+            if (list && !list->empty()) (*list->begin())->ResumePlayback();
+            AudioDriver::DriverPointer->CallBack_Resumed(this);
+            break;
+        }
+        case ITEM_TYPE_135:
+            if (sequence && sequence->instance) sequence->instance->ResumePlayback();
+            AudioDriver::DriverPointer->CallBack_Resumed(this);
+            break;
+        }
+        playState = PLAY_PAUSED;
+        AudioDriver::DriverPointer->CallBack_Resumed(this);
+    }
+    return result;
+}
 
 // TODO 0x8013D7AC (808 bytes): StopPlayback__13AudioInstanceFfb
 
@@ -51,7 +144,68 @@ void AudioInstance::PlayInstancesAtStop() {
     }
 }
 
-// TODO 0x8013DBBC (772 bytes): PurgePlaybackStatus__13AudioInstanceFv
+// 0x8013DBBC (772 bytes): stops a sound at once, with the items of a list, and forgets what was chosen to play
+void AudioInstance::PurgePlaybackStatus() {
+    bool playing = IsPlaying();
+    switch (object->header.type) {
+    case ITEM_TYPE_135:
+        if (sequence) sequence->instance->PurgePlaybackStatus();
+        break;
+    case ITEM_LIST_138: {
+        InstanceList* list = children;
+        AudioInstance* proxy = GetProxyInstance();
+        if (list) {
+            if (!list->empty()) {
+                bool first = true;
+                for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) {
+                    AudioInstance* instance = *entry;
+                    if (first) {
+                        instance->PurgePlaybackStatus();
+                        if (proxy != instance) {
+                            PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, proxy);
+                            proxy->PurgePlaybackStatus();
+                        }
+                        first = false;
+                    }
+                    instance->playState = PLAY_STOPPED;
+                }
+                list->clear();
+            }
+            delete list;
+        }
+        children = 0;
+        break;
+    }
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131: {
+        InstanceList* list = 0;
+        if (object->Info()->type == ITEM_LIST_131) {
+            if (selection) list = selection->playing;
+        } else {
+            list = children;
+        }
+        if (list && !list->empty()) {
+            for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) (*entry)->PurgePlaybackStatus();
+            list->clear();
+        }
+        if (object->header.type != ITEM_LIST_131) {
+            delete list;
+            children = 0;
+        }
+        break;
+    }
+    case ITEM_STREAM: AudioDriver::DriverPointer->AudioInstance_CancelPendingDiskTransactions(this);
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_TYPE_64:
+        if (playing) PlatformAbortPlayBack__FP13AudioInstance(this);
+        break;
+    }
+    if (playing) object->users--;
+    playState = PLAY_STOPPED;
+}
 
 // TODO 0x8013DEC0 (3872 bytes): QueueInstance__13AudioInstanceFibPv
 
@@ -59,7 +213,54 @@ void AudioInstance::PlayInstancesAtStop() {
 
 // TODO 0x8013F3FC (6752 bytes): UpdateInstancePlayStatus__13AudioInstanceFv
 
-// TODO 0x80140E5C (592 bytes): PlayQueuedInstance__13AudioInstanceFv
+// 0x80140E5C (592 bytes): the instance is now the first of its channel: starts it, or loads its data first
+void AudioInstance::PlayQueuedInstance() {
+    switch (object->header.type) {
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_STREAM:
+    case ITEM_TYPE_64:
+        if (parm11 > 0.0f) {
+            int updates = static_cast<int>(AudioDriver::DriverPointer->updateRate * parm11);
+            if (updates) {
+                fadeTarget = volume;
+                fadeStep = volume / updates;
+                volume = 0.0f;
+                ownVolume = 0.0f;
+            }
+        }
+        if (object->state == ITEM_LOADED) {
+            if (StartPlayback(false) == AUDIO_OK && playState != PLAY_STATE_3) playState = PLAY_STATE_8;
+            loopsLeft = loops;
+        } else if (object->state == ITEM_NOT_LOADED) {
+            if (AudioDriver::DriverPointer->RoomForSoundMemory(object->header.size) && PlatformCheckRoom__FUi(object->header.size)) {
+                flags |= INSTANCE_FLAG_8;
+                object->state = ITEM_FIND_DATA;
+                AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+            } else {
+                playState = PLAY_STATE_8;
+            }
+        }
+        break;
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131:
+    case ITEM_LIST_138: {
+        loopsLeft = loops;
+        InstanceList* list = PlayingItems();
+        if (!list) {
+            playState = PLAY_STATE_8;
+        } else if (list->empty()) {
+            playState = PLAY_STATE_8;
+        } else {
+            (*list->begin())->PlayQueuedInstance();
+            playState = PLAY_STATE_5;
+        }
+        break;
+    }
+    }
+}
 
 // TODO 0x801410AC (820 bytes): SetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEfb
 

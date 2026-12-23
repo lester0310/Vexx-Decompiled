@@ -172,11 +172,13 @@ template <class T> struct AudioList : public CGameClassAllocator {
     iterator end();
     void push_back(const T& value);
     iterator erase(iterator position);
+    void clear();
 };
 typedef AudioList<AudioInstance*> InstanceList;
 
 enum ItemType {
     ITEM_SAMPLE = 0,
+    ITEM_TYPE_16 = 16,
     ITEM_STREAM = 32,
     ITEM_TYPE_64 = 64,
     ITEM_LIST_128 = 128,
@@ -539,6 +541,12 @@ struct SequenceEntry {
     int next;
 };
 
+// The items of a list of type 131: the ones that fit its variances, and the ones that play.
+struct SelectedItems {
+    InstanceList* eligible;
+    InstanceList* playing;
+};
+
 // The values that SetModulatorValue changes. The parameters of a category use the first four.
 enum AAA_PARM_NAME {
     PARM_VOLUME = 0,
@@ -630,6 +638,7 @@ public:
         VoiceInterface* voices;      // 20, for a sample
         StreamInterface* stream;     // for a stream
         SequencePosition* sequence;  // for a list of streams that play one after the other
+        SelectedItems* selection;    // for a list of type 131
         InstanceList* children;      // for another list
     };
     // Volume, pan and pitch: the value that was set, and the value that includes the default of the object.
@@ -695,6 +704,7 @@ public:
     bool IsEligible(int count, VARIANCE_IDVAL* variances, unsigned int* values, bool exact);
     AudioInstance* BaseParentInstance();
     int State() const { return playState; }
+    InstanceList* PlayingItems() const { return object->Info()->type == ITEM_LIST_131 ? selection->playing : children; }
     void SetState(int newState) { playState = newState; }
     bool IsPlaying() const {
         return State() == PLAY_STATE_5 || State() == PLAY_PLAYING || State() == PLAY_PAUSED || State() == PLAY_FADING ||

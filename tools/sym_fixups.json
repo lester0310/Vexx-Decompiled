@@ -1289,8 +1289,20 @@
    "AllPartsLoaded__13AudioInstanceFv"
   ],
   [
+   "AudioInstance_CancelPendingDiskTransactions__11AudioDriverP13AudioInstance",
+   "AudioInstance_CancelPendingDiskTransactions__11AudioDriverFP13AudioInstance"
+  ],
+  [
    "BaseParentInstance__13AudioInstance",
    "BaseParentInstance__13AudioInstanceFv"
+  ],
+  [
+   "CallBack_Paused__11AudioDriverP13AudioInstance",
+   "CallBack_Paused__11AudioDriverFP13AudioInstance"
+  ],
+  [
+   "CallBack_Resumed__11AudioDriverP13AudioInstance",
+   "CallBack_Resumed__11AudioDriverFP13AudioInstance"
   ],
   [
    "FindInstancePtrByID__23ItemInstancePairManageri",
@@ -1325,12 +1337,24 @@
    "IsNOTPrecacheCandidate__13AudioInstanceFv"
   ],
   [
+   "PausePlayback__13AudioInstance",
+   "PausePlayback__13AudioInstanceFv"
+  ],
+  [
    "PlayInstancesAtStop__13AudioInstance",
    "PlayInstancesAtStop__13AudioInstanceFv"
   ],
   [
+   "PlayQueuedInstance__13AudioInstance",
+   "PlayQueuedInstance__13AudioInstanceFv"
+  ],
+  [
    "Play__13AudioInstanceib",
    "Play__13AudioInstanceFib"
+  ],
+  [
+   "PurgePlaybackStatus__13AudioInstance",
+   "PurgePlaybackStatus__13AudioInstanceFv"
   ],
   [
    "RampModulatorValue__13AudioInstance13AAA_PARM_NAMEffb",
@@ -1341,12 +1365,44 @@
    "ResetListVariance__13AudioInstanceFv"
   ],
   [
+   "ResumePlayback__13AudioInstance",
+   "ResumePlayback__13AudioInstanceFv"
+  ],
+  [
+   "StartPlayback__13AudioInstanceb",
+   "StartPlayback__13AudioInstanceFb"
+  ],
+  [
    "_._13AudioInstance",
    "__dt__13AudioInstanceFv"
   ],
   [
+   "_._t9AudioList1ZP13AudioInstance",
+   "fn_8024C558"
+  ],
+  [
    "_11AudioDriver.DriverPointer",
    "DriverPointer__11AudioDriver"
+  ],
+  [
+   "begin__t9AudioList1ZP13AudioInstance",
+   "fn_8024C600"
+  ],
+  [
+   "clear__t9AudioList1ZP13AudioInstance",
+   "fn_8024C4C4"
+  ],
+  [
+   "empty__Ct9AudioList1ZP13AudioInstance",
+   "fn_8024C4B4"
+  ],
+  [
+   "end__t9AudioList1ZP13AudioInstance",
+   "fn_8024C610"
+  ],
+  [
+   "push_back__t11AudioVector1Z11DiskRequestRC11DiskRequest",
+   "fn_8024C43C"
   ]
  ],
  "accum_timer.o": [
