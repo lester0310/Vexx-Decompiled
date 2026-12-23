@@ -138,7 +138,7 @@ public:
         for (int i = 0; i < 12; ++i) {
             int number = node->GetConnection(i);
             if (number == -1)
-                break;
+                return count;
             CNavLink* link = LinkAt(number);
             if (link->m_FromNode == index) {
                 nodes[count] = link->m_ToNode;

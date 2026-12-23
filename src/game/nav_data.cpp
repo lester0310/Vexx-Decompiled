@@ -78,7 +78,7 @@ public:
 };
 
 extern "C" {
-void x_memset__FPvii(void* block, int value, int size);
+void* x_memset__FPvii(void* block, int value, int size);
 void fn_8022F7B8(void* list);
 extern float lbl_802A4AD8;
 extern float lbl_803078FC;
@@ -93,6 +93,14 @@ inline float DistanceSquared(const vector3& a, const vector3& b) {
     return x * x + y * y + z * z;
 }
 
+// The cost of the step between two connected nodes.
+inline float StepCost(const CNavNode* from, const CNavNode* to) {
+    float cost = DistanceSquared(to->Position(), from->Position()) + Square(to->m_Penalty);
+    if (cost < 0.0f)
+        cost = 0.0f;
+    return cost;
+}
+
 int CNavData::DoAStarPathfind(int start, CActor* actor) {
     m_Actor = actor;
     CNavNode* node = NodeAt(start);
@@ -103,7 +111,7 @@ int CNavData::DoAStarPathfind(int start, CActor* actor) {
     PushNodeOnOpen(node);
     while (AnyNodesInOpen()) {
         int best = PopNodeFromOpen();
-        node = NodeAt(best);
+        CNavNode* node = NodeAt(best);
         if (node->m_Total < m_ClosestEstimate || m_ClosestEstimate < 0.0f) {
             m_ClosestEstimate = node->m_Total;
             m_ClosestNode = best;
@@ -122,12 +130,7 @@ int CNavData::DoAStarPathfind(int start, CActor* actor) {
             int link = links[i];
             CNavNode* nextNode = NodeAt(next);
             if (CanPathfindThruLink(link, best, next)) {
-                const vector3& from = node->Position();
-                const vector3& to = nextNode->Position();
-                float cost = DistanceSquared(to, from) + nextNode->m_Penalty * nextNode->m_Penalty;
-                if (cost < 0.0f)
-                    cost = 0.0f;
-                cost = node->m_Cost + cost;
+                float cost = node->m_Cost + StepCost(node, nextNode);
                 if (nextNode->IsClosed() || nextNode->IsOpen()) {
                     if (nextNode->m_Cost <= cost)
                         continue;
@@ -173,10 +176,10 @@ int CNavData::CanPathfindThruLink(int index, int from, int to) {
 
 void CNavData::FillPathfindList(int* list, int count) {
     int node = 0;
-    for (; node < count; ++node)
-        list[node] = -1;
+    int i;
+    for (i = 0; i < count; ++i)
+        list[i] = -1;
     int done = 0;
-    node = 0;
     if (m_FoundGoal != -1)
         node = m_FoundGoal;
     else if (m_ClosestNode != -1)
@@ -187,7 +190,7 @@ void CNavData::FillPathfindList(int* list, int count) {
         return;
     }
     while (!done) {
-        for (int i = count - 1; i > 0; --i)
+        for (i = count - 1; i > 0; --i)
             list[i] = list[i - 1];
         list[0] = node;
         node = current->m_Parent;
