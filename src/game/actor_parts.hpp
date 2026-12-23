@@ -20,9 +20,8 @@ public:
     int IsProperty(const CProperty* properties) const __asm__("fn_800B8098");
 
 #define SLOT(n) virtual void Slot##n();
-    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
     virtual int IsName(const char* name);
-    virtual void SkipProperty(const char* name);
 #undef SLOT
 };
 

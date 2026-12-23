@@ -14,7 +14,7 @@ int CActorUpdateInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
     if (parser.GetProperty(this, lbl_8026B864)) {
         found = 1;
-        parser.SkipProperty(lbl_8026B85C);
+        parser.IsName(lbl_8026B85C);
     }
     return found;
 }
