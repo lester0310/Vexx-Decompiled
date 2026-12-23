@@ -74,6 +74,8 @@ public:
     void SetNearest(float nearest) { SetDistances(nearest, m_farthest); }
     void SetFarthest(float farthest) { SetDistances(m_nearest, farthest); }
     void SetColor(float red, float green, float blue) __asm__("fn_80126278");
+    void SetGray(float gray) { SetColor(gray, gray, gray); }
+    float Gray() const { return m_color.r; }
     void SetRed(float red) __asm__("fn_801262E0");
     void SetGreen(float green) __asm__("fn_80126344");
     void SetBlue(float blue) __asm__("fn_801263A0");
@@ -206,6 +208,10 @@ struct CAssociates {
 
 class CActor {
 public:
+    int Turn(const quaternion* rotation, const radian3* angles, CCollisionSubspace* space, int isRelative, CCollision* collision, int*)
+        __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
+    vector3 UnscaledLocalDirection(const vector3& direction) const __asm__("UnscaledLocalDirection__6CActorCFRC7vector3");
+    vector3 UnscaledWorldDirection(const vector3& direction) const __asm__("UnscaledWorldDirection__6CActorCFRC7vector3");
     vector3 WorldPosition(const vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
     vector3 LocalPosition(const vector3& position) const __asm__("LocalPosition__6CActorCFRC7vector3");
     vector3 LocalDirection(const vector3& direction) const __asm__("LocalDirection__6CActorCFRC7vector3");
@@ -218,10 +224,7 @@ public:
     int Move(const vector3& step, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space)
         __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
     int Move(const vector3& step, CCollisionSubspace* space, int isRelative) __asm__("Move__6CActorFRC7vector3P18CCollisionSubspacei");
-    int Turn(const quaternion* rotation, const radian3* angles, CCollisionSubspace* space, int isRelative, CCollision* collision, int*)
-        __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
     vector3 UnscaledLocalPosition(const vector3& position) const __asm__("UnscaledLocalPosition__6CActorCFRC7vector3");
-    vector3 UnscaledLocalDirection(const vector3& direction) const __asm__("UnscaledLocalDirection__6CActorCFRC7vector3");
     CActor* DrivingMachinePart() const __asm__("fn_800D25C0");
     void SetDrivingMachinePart(CActor* actor) __asm__("fn_800CD5C8");
     void AddDrivenMachinePart(CMachineConnection* connection) __asm__("fn_800D4D5C");

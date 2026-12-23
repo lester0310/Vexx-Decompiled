@@ -151,6 +151,36 @@ void CMachinePartFormula::Update(float dt) {
     }
 }
 
+// Property names, type (4 = flags, 8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
+extern const CProperty lbl_8026C54C[] = {
+    {"T", 13, 36, 0},    // m_timeLeft
+    {"PF", 14, 40, 0},   // m_flags
+    {"FE", 4, 32, 0},    // m_envelopes32
+    {"AE", 4, 8, 0},     // m_a.m_envelopes
+    {"BE", 4, 20, 0},    // m_b.m_envelopes
+    {"Min", 13, 60, 0},  // m_minimum
+    {"Max", 13, 64, 0},  // m_maximum
+    {"A", 13, 4, 0},     // m_a.m_scale
+    {"B", 13, 16, 0},    // m_b.m_scale
+    {"S", 13, 24, 0},    // m_sineScale
+    {"ScTi", 8, 28, 0},  // m_scalesByTime
+    {"TaCh", 14, 52, 0}, // m_targetChannel
+    {"App", 14, 56, 0},  // m_applyType
+    {"ChA", 14, 0, 0},   // m_a.m_channel
+    {"ChB", 14, 12, 0},  // m_b.m_channel
+    {"P", 13, 44, 0},    // m_period
+    {"E1", 14, 68, 0},   // m_envelopes[0]
+    {"E1M", 13, 72, 0},
+    {"E1P", 13, 76, 0},
+    {"E2", 14, 92, 0}, // m_envelopes[1]
+    {"E2M", 13, 96, 0},
+    {"E2P", 13, 100, 0},
+    {"E3", 14, 116, 0}, // m_envelopes[2]
+    {"E3M", 13, 120, 0},
+    {"E3P", 13, 124, 0},
+    {0, 0, 0, 0},
+};
+
 inline float ToDegrees(float radians) { return radians * 57.295776f; }
 // Between seconds per turn and degrees per second
 inline float SpeedOfPeriod(float period) { return period == 0.0f ? 0.0f : 360.0f / period; }
@@ -824,6 +854,10 @@ void CMachineConnection::ApplyWeldConnection() {
     target->Move(step, collision, response, 0);
 }
 
+// Each warning is written once.
+static int g_hasWarnedOfWheelRod;
+static int g_hasWarnedOfPistonRod;
+
 // The rod turns on a pin of the first wheel, and its other end moves a point of the second wheel around.
 void CMachineConnection::ApplyWheelToRodToWheelConnection() {
     CActor* rod = m_source;
@@ -837,10 +871,9 @@ void CMachineConnection::ApplyWheelToRodToWheelConnection() {
             toRod = 0;
     }
     if (!drivingWheel || !toRod || !toWheel) {
-        static int hasWarned;
-        if (!hasWarned) {
+        if (!g_hasWarnedOfWheelRod) {
             _g_Game->LogWarning("Wheel->rod->wheel connection is not set up correctly");
-            hasWarned = 1;
+            g_hasWarnedOfWheelRod = 1;
         }
         return;
     }
@@ -918,10 +951,9 @@ void CMachineConnection::ApplyWheelToRodToPistonConnection() {
             toRod = 0;
     }
     if (!wheel || !toRod || !toPiston) {
-        static int hasWarned;
-        if (!hasWarned) {
+        if (!g_hasWarnedOfPistonRod) {
             _g_Game->LogWarning("Wheel->rod->piston connection is not set up correctly");
-            hasWarned = 1;
+            g_hasWarnedOfPistonRod = 1;
         }
         return;
     }
@@ -994,36 +1026,6 @@ void CMachineConnection::Update() {
 }
 
 CMachineConnection::~CMachineConnection() {}
-
-// Property names, type (4 = flags, 8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
-extern const CProperty lbl_8026C54C[] = {
-    {"T", 13, 36, 0},    // m_timeLeft
-    {"PF", 14, 40, 0},   // m_flags
-    {"FE", 4, 32, 0},    // m_envelopes32
-    {"AE", 4, 8, 0},     // m_a.m_envelopes
-    {"BE", 4, 20, 0},    // m_b.m_envelopes
-    {"Min", 13, 60, 0},  // m_minimum
-    {"Max", 13, 64, 0},  // m_maximum
-    {"A", 13, 4, 0},     // m_a.m_scale
-    {"B", 13, 16, 0},    // m_b.m_scale
-    {"S", 13, 24, 0},    // m_sineScale
-    {"ScTi", 8, 28, 0},  // m_scalesByTime
-    {"TaCh", 14, 52, 0}, // m_targetChannel
-    {"App", 14, 56, 0},  // m_applyType
-    {"ChA", 14, 0, 0},   // m_a.m_channel
-    {"ChB", 14, 12, 0},  // m_b.m_channel
-    {"P", 13, 44, 0},    // m_period
-    {"E1", 14, 68, 0},   // m_envelopes[0]
-    {"E1M", 13, 72, 0},
-    {"E1P", 13, 76, 0},
-    {"E2", 14, 92, 0}, // m_envelopes[1]
-    {"E2M", 13, 96, 0},
-    {"E2P", 13, 100, 0},
-    {"E3", 14, 116, 0}, // m_envelopes[2]
-    {"E3M", 13, 120, 0},
-    {"E3P", 13, 124, 0},
-    {0, 0, 0, 0},
-};
 
 int CMachinePartFormula::ParseProperty(CTextFileParser& parser) {
     int found = 0;

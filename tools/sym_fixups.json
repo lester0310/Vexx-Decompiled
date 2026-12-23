@@ -7801,11 +7801,11 @@
    "fn_8010E08C"
   ],
   [
-   "hasWarned.300",
+   "g_hasWarnedOfWheelRod",
    "lbl_802A6380"
   ],
   [
-   "hasWarned.304",
+   "g_hasWarnedOfPistonRod",
    "lbl_802A6384"
   ]
  ]
