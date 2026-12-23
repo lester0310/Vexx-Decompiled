@@ -1864,3 +1864,12 @@ for (item = second.begin(); item != second.end(); ++item) ...
 ```
 
 To see the priorities, add `-dS -fsched-verbose-6` to the compile line (a hyphen before the number, not `=`). The dumps go to `$TMPDIR/<source>.*.TMP.sched`.
+
+## Constructor store order: the last store goes first (2026-12-23)
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| In a run of zero stores through one base register, one store is far too early (`stfs f0,52(r9)` before `stfs f0,4(r9)`) and the rest are in order | That store is the **last** one in the source for this base register or value: move its assignment to the end of the group. For a vector, `z, y, x` (`SetAll`) and `x, y, z` (`Clear`) are told apart the same way | `fn_80111BE0` in [`platform_behaviour`](../units/platform_behaviour/index.md) 56/72 aligned to 72/72 |
+
+The mechanism is inferred from the order, not read in a dump: the scheduler seems to prefer an instruction that ends the life of a register. The lever is
+useful because it lets you read the original statement order from the retail code.

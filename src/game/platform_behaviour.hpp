@@ -65,6 +65,8 @@ public:
     void DoEmbarkationResponse(CActor& actor);
     void DoDisembarkationResponse(CActor& actor);
     int DoesSomething() const;
+    int TipsX() const { return m_tipX.m_type != CSagInfo::kNone; }
+    int TipsZ() const { return m_tipZ.m_type != CSagInfo::kNone; }
     int IsTipping() const { return m_tipX.IsActive() || m_tipZ.IsActive(); }
 
     int m_word0;

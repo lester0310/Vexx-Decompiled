@@ -14,6 +14,10 @@ inline void MultiplyBy(vector3& v, const vector3& scale) {
 }
 
 struct CSphere {
+    void Set(const vector3& center, float radius) {
+        m_center = center;
+        m_radius = radius;
+    }
     vector3 m_center;
     float m_radius; // 12
 };
@@ -22,8 +26,6 @@ struct CBounds {
     vector3 m_size; // 12
 };
 struct CBox {
-    CBox(const CBounds& bounds)
-        : m_low(bounds.m_center - bounds.m_size * 0.5f), m_high(bounds.m_center + bounds.m_size * 0.5f) {}
     vector3 m_low;
     vector3 m_high; // 12
 };
@@ -146,8 +148,8 @@ void CPlatformBehaviour::CTipInfo::Update(float torque, float dt) {
         target = 0.0f;
     }
     if (target != oldTarget) {
-        m_speed = 0.0f;
         int isSameSide = m_position * target >= 0.0f;
+        m_speed = 0.0f;
         if (isSameSide && Absolute(target) >= Absolute(m_position)) {
             m_state = m_over == 0.0f ? kTipped : kOverTipping;
             m_delay = 0.0f;
@@ -163,7 +165,8 @@ void CPlatformBehaviour::CTipInfo::Update(float torque, float dt) {
         goal += m_over;
     else if (m_state == kWaiting)
         goal = m_position;
-    float way = goal - m_position;
+    float oldPosition = m_position;
+    float way = goal - oldPosition;
     if (way != 0.0f) {
         float time = m_state == kReturning && m_returnTime > 0.0f ? m_returnTime : m_time;
         float rate = (LargerOf(m_max1, m_max2) + m_over) / time;
@@ -186,7 +189,7 @@ void CPlatformBehaviour::CTipInfo::Update(float torque, float dt) {
         if (Absolute(step) >= Absolute(way))
             step = way;
         m_position += step;
-        if (target * m_position <= 0.0f)
+        if (oldPosition * m_position <= 0.0f) // passed the level position
             m_state = kTipped;
     } else {
         m_speed = 0.0f;
@@ -199,19 +202,19 @@ void CPlatformBehaviour::CTipInfo::Update(float torque, float dt) {
 
 inline CPlatformBehaviour::CSagInfo::CSagInfo() {
     m_type = kNone;
-    m_dom = 0;
-    m_delay = 0.0f;
     m_max = 0.0f;
     m_mass = 0.0f;
     m_time = 0.0f;
     m_returnTime = 0.0f;
     m_returnDelay = 0.0f;
+    m_dom = 0;
     m_over = 0.0f;
     m_minSpeed = 0.0f;
     m_state = kAtRest;
     m_position = 0.0f;
     m_target = 0.0f;
     m_speed = 0.0f;
+    m_delay = 0.0f;
 }
 
 inline CPlatformBehaviour::CTipInfo::CTipInfo() {
@@ -225,25 +228,25 @@ inline CPlatformBehaviour::CTipInfo::CTipInfo() {
     m_returnDelay = 0.0f;
     m_dom = 0;
     m_state = kAtRest;
-    m_delay = 0.0f;
     m_position = 0.0f;
     m_speed = 0.0f;
     m_target = 0.0f;
+    m_delay = 0.0f;
 }
 
 CPlatformBehaviour::CPlatformBehaviour() {
-    m_isHidden = 0;
     m_word0 = 0;
     m_embarks = kEmbarkNone;
     m_disembarks = kLeaveNone;
     m_embarkTimerFlags = 0;
     m_disembarkTimerFlags = 0;
+    m_isHidden = 0;
     m_embarkDelay = 0.0f;
     m_disembarkDelay = 0.0f;
     m_embarkTimer = 0.0f;
     m_disembarkTimer = 0.0f;
     m_vector8.SetAll(0.0f);
-    m_vector20.SetAll(0.0f);
+    m_vector20.Clear();
     m_vector64.SetAll(0.0f);
 }
 
@@ -283,14 +286,12 @@ extern const CProperty lbl_8026CE7C[] = {
     {0, 0, 0, 0},
 };
 
-const float kDegree = 0.017453292f; // in radians
-
 int CPlatformBehaviour::ParseProperty(CTextFileParser& parser) {
     int found = 0;
     if (parser.GetProperty(this, lbl_8026CE7C)) {
         found = 1;
         if (parser.IsName("MaxTipX1"))
-            m_tipX.m_max1 *= 0.017453292f;
+            m_tipX.m_max1 *= 0.017453292f; // degrees to radians
         else if (parser.IsName("MaxTipX2"))
             m_tipX.m_max2 *= 0.017453292f;
         else if (parser.IsName("MaxTipZ1"))
@@ -327,12 +328,13 @@ void CPlatformBehaviour::Update(CActor& actor, float dt) {
             if (isTipping) {
                 vector3 force = gravity * itsMass;
                 vector3 arm = actor.LocalPosition(passenger->m_position);
-                MultiplyBy(arm, actor.m_scale);
+                const vector3& scale = actor.m_scale;
+                MultiplyBy(arm, scale);
                 float length = arm.Length();
                 if (length > 0.0f) {
-                    vector3 local = arm * (Dot(arm, force) / (length * length));
-                    local = actor.LocalDirection(force - local);
-                    MultiplyBy(local, actor.m_scale);
+                    vector3 across = force - arm * (Dot(force, arm) / (length * length)); // the part that turns the platform
+                    vector3 local = actor.LocalDirection(across);
+                    MultiplyBy(local, scale);
                     torqueX -= local.y * arm.x;
                     torqueZ -= local.y * arm.z;
                 }
@@ -341,9 +343,9 @@ void CPlatformBehaviour::Update(CActor& actor, float dt) {
         if (isSagging)
             m_sag.Update(mass, dt);
         if (isTipping) {
-            if (m_tipX.IsActive())
+            if (TipsX())
                 m_tipX.Update(torqueX, dt);
-            if (m_tipZ.IsActive())
+            if (TipsZ())
                 m_tipZ.Update(torqueZ, dt);
         }
     }
@@ -359,21 +361,27 @@ void CPlatformBehaviour::Update(CActor& actor, float dt) {
     }
 }
 
+inline int HasCollision(const CActor& actor) { return actor.m_collision != 0; }
+inline int CanCollide(const CActor& actor) { return actor.HasPublicSetting(0x80) && actor.m_isSolid && HasCollision(actor); }
+
 // Is there room for the actor, or is a player in its place?
 extern "C" int fn_80112290(CActor& actor) {
     int isFree = 1;
     CLevel* level = actor.m_level;
     const CBounds* bounds = fn_800D680C(actor);
     if (bounds) {
-        CBox box(*bounds);
+        const vector3& center = bounds->m_center;
+        const vector3& size = bounds->m_size;
+        CBox box;
+        box.m_low.Set(center.x - size.x * 0.5f, center.y - size.y * 0.5f, center.z - size.z * 0.5f);
+        box.m_high.Set(center.x + size.x * 0.5f, center.y + size.y * 0.5f, center.z + size.z * 0.5f);
         vector3 oldPosition = actor.m_position;
         actor.SetPosition(actor.m_center);
         for (int i = 0; isFree && i < level->PlayerCount(); i++) {
             const CActor* player = level->Player(i);
-            if (player->m_isSolid && actor.HasPublicSetting(0x80) && actor.m_isSolid && actor.m_collision) {
+            if (player->m_isSolid && CanCollide(actor)) {
                 CSphere sphere = *reinterpret_cast<const CSphere*>(&player->m_position);
-                sphere.m_center = actor.LocalPosition(sphere.m_center);
-                sphere.m_radius /= actor.m_scale.x;
+                sphere.Set(actor.LocalPosition(sphere.m_center), sphere.m_radius / actor.m_scale.x);
                 if (fn_800B6434(box, sphere))
                     isFree = 0;
             }
@@ -429,7 +437,7 @@ void CPlatformBehaviour::DoDisembarkationResponse(CActor& actor) {
         break;
     case kLeaveGoToStart:
         if (actor.CheckedPathFollower())
-            actor.CheckedPathFollower()->SetStopNode(FirstNode__13CPathFollowerCFv(actor.PathFollower()));
+            actor.NestedCheckedPathFollower()->SetStopNode(FirstNode__13CPathFollowerCFv(actor.PathFollower()));
         break;
     case kLeaveDisappear:
         actor.Release();

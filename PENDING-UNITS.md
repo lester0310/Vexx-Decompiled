@@ -14,7 +14,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_type_list | 99.7% | 11/12 fn | 3.0 KB | next: `AddTypeInfo__14CActorTypeListFR15CTextFileParser` 99.5% (1.9 KB)
 - [ ] spring_system | 98.4% | 8/9 fn | 2.0 KB | next: `fn_800EE2F8` 96.3% (896 B) | PS2 name: `CSpringSystem::ApplyForces` (high)
 - [ ] morph_targets | 98.4% | 1/2 fn | 1016 B | next: `fn_800FBF80` 96.9% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
-- [ ] platform_behaviour | 92.5% | 10/15 fn | 5.2 KB | next: `Update__Q218CPlatformBehaviour8CTipInfoFff` 97.3% (792 B)
 - [ ] skeleton_stream | 92.5% | 1/3 fn | 2.2 KB | next: `fn_800F9750` 98.3% (1.5 KB) | PS2 name: `AnimationCompressor::DecompressBlock` (high)
 - [ ] widget | 91.4% | 42/52 fn | 16.3 KB | next: `fn_800EF804` 98.8% (424 B) | PS2 name: `CWidget::Initialize` (high)
 - [ ] actor_grid_setup | 63.3% | 9/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
