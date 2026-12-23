@@ -22,10 +22,6 @@ inline vector3 operator*(const matrix4& t, const vector3& v) {
 inline vector3 operator*(const vector3& v, float scale) { return vector3(v.x * scale, v.y * scale, v.z * scale); }
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 
-struct quaternion {
-    float x, y, z, w;
-};
-
 class CPortal : public CActor {
 public:
     matrix4 ToOtherSide() const { return m_toOtherSide; }

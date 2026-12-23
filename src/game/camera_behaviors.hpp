@@ -24,6 +24,11 @@ struct vector3 {
         z = z_;
     }
     void SetAll(float value) { x = y = z = value; }
+    void Clear() {
+        x = 0.0f;
+        y = 0.0f;
+        z = 0.0f;
+    }
     float Heading() const { return x_atan2__Fff(x, z); }
     float Pitch() const {
         float horizontal = x_sqrt__Ff(x * x + z * z);
@@ -105,6 +110,8 @@ public:
     CLevelActors* m_actors; // 172
     char pad176[216];
     int m_updateNumber; // 392
+
+    CActor* Player(int number) const __asm__("Player__6CLevelCFi");
 };
 
 class CActorList {
@@ -130,6 +137,34 @@ struct ActorPtr {
     operator CActor*() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
 };
 
+struct quaternion {
+    float x, y, z, w;
+};
+// A rotation as angles or as a quaternion
+struct CSchizoRotation {
+    static vector3 BuildAngles(const quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
+    vector3 Angles() const {
+        if (m_isQuaternion)
+            return BuildAngles(m_quaternion);
+        return m_angles;
+    }
+    void MakeAngles() {
+        if (m_isQuaternion) {
+            m_isQuaternion = 0;
+            m_angles = BuildAngles(m_quaternion);
+        }
+    }
+
+    int m_isQuaternion;      // 0
+    quaternion m_quaternion; // 4
+    vector3 m_angles;        // 20
+};
+// Other actors that belong to an actor
+struct CAssociates {
+    char pad0[36];
+    ActorPtr m_owner; // 36
+};
+
 class CActor {
 public:
     vector3 WorldDirection(const vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
@@ -139,6 +174,18 @@ public:
 
     vector3 ForwardInWorld() const __asm__("ForwardInWorld__6CActorCFv");
     void AddPhysics() __asm__("AddPhysics__6CActorFv");
+    vector3 UnscaledWorldDirection(const vector3& direction) const __asm__("UnscaledWorldDirection__6CActorCFRC7vector3");
+    vector3 Angles() const { return m_rotation.Angles(); }
+    vector3& EditAngles() {
+        m_isMatrixOld |= 2;
+        m_rotation.MakeAngles();
+        return m_rotation.m_angles;
+    }
+    void GetHotPoint(int number, struct matrix4& matrix) const __asm__("GetHotPoint__6CActorCFiR7matrix4");
+    void SetGravityEffect(float effect) __asm__("SetGravityEffect__6CActorf");
+    float GravityEffect() const;
+    vector3& EditVelocity();
+    CActor* Owner() const { return m_associates ? static_cast<CActor*>(m_associates->m_owner) : 0; }
     bool HasNoMotion() const;
     CPathFollower* PathFollower() const;
     CPathFollower* NestedPathFollower() const;
@@ -163,11 +210,14 @@ public:
     float m_radius;              // 148
     char pad152[12];
     struct CActorCollision* m_collision; // 164
-    char pad168[108];
+    vector3 m_center;            // 168
+    char pad180[64];
+    CSchizoRotation m_rotation;  // 244
     struct CPhysics* m_physics;  // 276
     char pad280[196];
     CActorList* m_children;      // 476
-    char pad480[44];
+    char pad480[40];
+    CAssociates* m_associates;   // 520
     struct CMotion* m_motion;    // 524
     char pad528[12];
     int m_collisionMask;         // 540
@@ -205,6 +255,13 @@ struct CPhysics {
     float m_value24;    // 24
     vector3 m_velocity; // 28
 };
+
+inline float CActor::GravityEffect() const { return m_physics ? m_physics->m_value12 : 0.0f; }
+inline vector3& CActor::EditVelocity() {
+    if (!m_physics)
+        AddPhysics();
+    return m_physics->m_velocity;
+}
 
 class CBasePath;
 class CPathFollower {
