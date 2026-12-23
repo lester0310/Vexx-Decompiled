@@ -44,9 +44,15 @@ struct CFont {
 struct CFontManager;
 extern "C" CFont* fn_802454E8(CFontManager*);
 
+struct CFontVector {
+    int m_allocator;
+    CFont** m_begin;
+
+    CFont*& operator[](int i) const { return m_begin[i]; }
+};
+
 struct CFontManager {
-    int m_0;
-    CFont** m_fonts;    // 4
+    CFontVector m_fonts;
 
     CFont* Font(int id) {
         if (id == 0) {
@@ -150,9 +156,9 @@ void CVexxTextMessage::Render() {
         case 7:
             break;
         default: {
-            int visible = 1;
-            int font = lbl_80320854;
             float scale = 0.75f;
+            int font = lbl_80320854;
+            int visible = 1;
             int original = 1;
             if ((c & ~0xF) != -16) {
                 if (y < originY - m_lineHeight) {
@@ -174,7 +180,7 @@ void CVexxTextMessage::Render() {
             float width;
             if ((c & ~0xF) == -16) {
                 normal = c;
-                width = 38.4f;
+                width = 38.399998f;
             } else {
                 normal = fn_80082E80(c);
                 width = _g_Game->m_fonts->Font(font)->CharacterWidth(normal);
