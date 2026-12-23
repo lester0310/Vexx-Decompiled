@@ -73,13 +73,72 @@ inline CRotation RotationOf(const CActor& actor) {
 // value = envelope(FE, (scale time) * (A * ChannelValue(ChA) + B * ChannelValue(ChB)))
 class CMachinePartFormula {
 public:
+    enum InputChannelType {
+        kInZero, kInOne,
+        kInX, kInY, kInZ,                               // 2: position, relative to where the actor started
+        kInLocalX, kInLocalY, kInLocalZ,                // 5: the same along the actor's own axes
+        kInAngleX, kInAngleY, kInAngleZ,                // 8: degrees, from -180 to 180
+        kInSpinX, kInSpinY, kInSpinZ,                   // 11: degrees per second
+        kInScale, kInScaleY, kInScaleZ, kInScaleX,      // 14
+        kInAnimationMultiplier,                         // 18
+        kInAlpha,                                       // 19
+        kInHasPassenger,                                // 20: 1 or 0
+        kInPhase,                                       // 21: of the formula, from 0 to 1
+        kInVelocityX, kInVelocityY, kInVelocityZ,       // 22
+        kInLocalVelocityX, kInLocalVelocityY, kInLocalVelocityZ, // 25
+        kInAngularVelocityX, kInAngularVelocityY, kInAngularVelocityZ, // 28: degrees per second
+        kInLeftStickX, kInLeftStickY, kInRightStickX, kInRightStickY, // 31
+        kInClockRate,                                   // 35
+        kInFractionOfDay, kInFractionOfHour, kInFractionOfMinute, // 36
+        kInFogThickness, kInFogNearest, kInFogFarthest, // 39
+        kInFogRed, kInFogGreen, kInFogBlue,             // 42
+        kInStrength,                                    // 45
+        kInRed, kInGreen, kInBlue,                      // 46
+        kInVolume1, kInVolume2, kInPitch1, kInPitch2,   // 49
+        kInSpeed,                                       // 53
+        kInSignedAngleX, kInSignedAngleY, kInSignedAngleZ, // 54: like 8 to 10, kept in the range again
+        kInTuning24, kInTuning28, kInTuning32,          // 57
+        kInHealth,                                      // 60
+        kInRumble,                                      // 61
+        kInWorldX, kInWorldY, kInWorldZ,                // 62: position in the level
+        kInSoundCategory0, kInSoundCategory1, kInSoundCategory2, kInSoundCategory3, kInSoundCategory4, kInSoundCategory5, // 65
+        kInTuning0, kInTuning4, kInTuning8, kInTuning12, kInTuning16, kInTuning20 // 71
+    };
+    enum OutputChannelType {
+        kNone,
+        kX, kY, kZ,                                     // 1: position in the level
+        kLocalX, kLocalY, kLocalZ,                      // 4: position along the actor's own axes
+        kAngleX, kAngleY, kAngleZ,                      // 7: degrees
+        kSpinX, kSpinY, kSpinZ,                         // 10: degrees per second
+        kScaleX, kScaleY, kScaleZ, kScale,              // 13
+        kAnimationMultiplier,                           // 17
+        kAlpha,                                         // 18
+        kVelocityX, kVelocityY, kVelocityZ,             // 19
+        kLocalVelocityX, kLocalVelocityY, kLocalVelocityZ, // 22
+        kAngularVelocityX, kAngularVelocityY, kAngularVelocityZ, // 25: degrees per second
+        kClockRate,                                     // 28
+        kFractionOfDay,                                 // 29
+        kChannel30, kChannel31,
+        kFogThickness, kFogNearest, kFogFarthest,       // 32
+        kFogRed, kFogGreen, kFogBlue, kFogGray,         // 35
+        kStrength,                                      // 39
+        kRed, kGreen, kBlue, kGray,                     // 40
+        kVolume1, kVolume2, kPitch1, kPitch2,           // 44
+        kSpeed,                                         // 48
+        kTuning24, kTuning28, kTuning32,                // 49
+        kHealth,                                        // 52
+        kRumble,                                        // 53
+        kMoveX, kMoveY, kMoveZ,                         // 54: like 1 to 3, for an actor that collides
+        kSoundCategory0, kSoundCategory1, kSoundCategory2, kSoundCategory3, kSoundCategory4, kSoundCategory5, // 57
+        kTuning0, kTuning4, kTuning8, kTuning12, kTuning16, kTuning20 // 63
+    };
     // How to use the value on the target
     enum ApplyType { kSet, kAdd, kAddWithin, kOnlyPositive, kOnlyNegative };
 
     // One of the two parts of the sum
     struct CTerm {
-        CTerm() : m_channel(0), m_scale(0.0f), m_envelopes(0) {}
-        int m_channel;   // 0
+        CTerm() : m_channel(kInZero), m_scale(0.0f), m_envelopes(0) {}
+        InputChannelType m_channel; // 0
         float m_scale;   // 4
         int m_envelopes; // 8: flags
     };
@@ -125,8 +184,8 @@ public:
     CMachinePartFormula();
     void Update(float dt);
     // Input channels. The first function gives values relative to a position and to angles.
-    float ChannelValue(const CActor& actor, int channel, const vector3& position, const radian3& angles) const;
-    float ChannelValue(const CActor& actor, int channel) const;
+    float ChannelValue(const CActor& actor, InputChannelType channel, const vector3& position, const radian3& angles) const;
+    static float ChannelValue(const CActor& actor, InputChannelType channel);
     float Value(const CActor& actor, const vector3& position, const radian3& angles, float dt) const;
     void ApplyValue(float value, CActor& actor, const vector3& position) const;
     int ParseProperty(CTextFileParser& parser);

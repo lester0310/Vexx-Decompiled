@@ -151,6 +151,553 @@ void CMachinePartFormula::Update(float dt) {
     }
 }
 
+inline float ToDegrees(float radians) { return radians * 57.295776f; }
+// Between seconds per turn and degrees per second
+inline float SpeedOfPeriod(float period) { return period == 0.0f ? 0.0f : 360.0f / period; }
+inline float ModulatorValue(int category) {
+    float value;
+    AAA_CategoryGetModulatorValue(category, 0, &value);
+    return value;
+}
+// From -pi to pi
+inline float AngleDifference(float angle, float from) {
+    float difference = x_ModAngle__Ff(angle) - x_ModAngle__Ff(from);
+    if (difference > 3.1415927f)
+        difference -= 6.2831855f;
+    else if (difference < -3.1415927f)
+        difference += 6.2831855f;
+    return difference;
+}
+inline float SignedDegrees(float degrees) {
+    while (degrees <= -180.0f)
+        degrees += 360.0f;
+    while (degrees > 180.0f)
+        degrees -= 360.0f;
+    return degrees;
+}
+// A stick's axis without the dead zone in the middle; 0 for an actor that no player controls
+inline float JoystickAxis(const CActor& actor, int axis) {
+    float value = 0.0f;
+    if (actor.HasJoystick()) {
+        const float size = 0.1f;
+        value = actor.Joystick()->Axis(axis);
+        if (value < -size)
+            value = (value + size) / (1.0f - size);
+        else if (value > size)
+            value = (value - size) / (1.0f - size);
+        else
+            value = 0.0f;
+    }
+    return value;
+}
+inline float NotAbove(float value, float limit) {
+    float result;
+    if (value <= limit)
+        result = value;
+    else
+        result = limit;
+    return result;
+}
+inline float NotBelow(float value, float limit) {
+    float result;
+    if (value >= limit)
+        result = value;
+    else
+        result = limit;
+    return result;
+}
+
+float CMachinePartFormula::ChannelValue(const CActor& actor, InputChannelType channel, const vector3& position, const radian3& angles) const {
+    float value = 0.0f;
+    switch (channel) {
+    case kInZero:
+        value = 0.0f;
+        break;
+    case kInOne:
+        value = 1.0f;
+        break;
+    case kInX:
+        value = actor.Position().x - position.x;
+        break;
+    case kInY:
+        value = actor.Position().y - position.y;
+        break;
+    case kInZ:
+        value = actor.Position().z - position.z;
+        break;
+    case kInLocalX:
+        value = Dot(actor.Position() - position, actor.XAxisInWorld());
+        break;
+    case kInLocalY:
+        value = Dot(actor.Position() - position, actor.YAxisInWorld());
+        break;
+    case kInLocalZ:
+        value = Dot(actor.Position() - position, actor.ZAxisInWorld());
+        break;
+    case kInAngleX:
+        value = ToDegrees(AngleDifference(actor.Angles().x, angles.x));
+        break;
+    case kInAngleY:
+        value = ToDegrees(AngleDifference(actor.Angles().y, angles.y));
+        break;
+    case kInAngleZ:
+        value = ToDegrees(AngleDifference(actor.Angles().z, angles.z));
+        break;
+    case kInSpinX:
+        value = SpeedOfPeriod(actor.SpinPeriodX());
+        break;
+    case kInSpinY:
+        value = SpeedOfPeriod(actor.SpinPeriodY());
+        break;
+    case kInSpinZ:
+        value = SpeedOfPeriod(actor.SpinPeriodZ());
+        break;
+    case kInScale:
+        value = actor.Scale().x;
+        break;
+    case kInScaleY:
+        value = actor.Scale().y;
+        break;
+    case kInScaleZ:
+        value = actor.Scale().z;
+        break;
+    case kInScaleX:
+        value = actor.Scale().x;
+        break;
+    case kInAnimationMultiplier:
+        value = actor.AnimationMultiplier();
+        break;
+    case kInAlpha:
+        value = actor.Alpha();
+        break;
+    case kInHasPassenger:
+        value = actor.FirstPassenger() ? 1.0f : 0.0f;
+        break;
+    case kInPhase:
+        value = m_phase;
+        break;
+    case kInVelocityX:
+        value = actor.Velocity().x;
+        break;
+    case kInVelocityY:
+        value = actor.Velocity().y;
+        break;
+    case kInVelocityZ:
+        value = actor.Velocity().z;
+        break;
+    case kInLocalVelocityX:
+        value = Dot(actor.Velocity(), actor.XAxisInWorld());
+        break;
+    case kInLocalVelocityY:
+        value = Dot(actor.Velocity(), actor.YAxisInWorld());
+        break;
+    case kInLocalVelocityZ:
+        value = Dot(actor.Velocity(), actor.ZAxisInWorld());
+        break;
+    case kInAngularVelocityX:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.x);
+        break;
+    case kInAngularVelocityY:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.y);
+        break;
+    case kInAngularVelocityZ:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.z);
+        break;
+    case kInLeftStickX:
+        value = JoystickAxis(actor, 0);
+        break;
+    case kInLeftStickY:
+        value = -JoystickAxis(actor, 1);
+        break;
+    case kInRightStickX:
+        value = JoystickAxis(actor, 2);
+        break;
+    case kInRightStickY:
+        value = -JoystickAxis(actor, 3);
+        break;
+    case kInClockRate:
+        value = actor.m_level->m_clockRate;
+        break;
+    case kInFractionOfDay:
+        value = actor.m_level->m_clock->FractionOfDay();
+        break;
+    case kInFractionOfHour:
+        value = actor.m_level->m_clock->FractionOfHour();
+        break;
+    case kInFractionOfMinute:
+        value = actor.m_level->m_clock->FractionOfMinute();
+        break;
+    case kInFogThickness:
+        value = actor.m_level->m_fog.m_thickness;
+        break;
+    case kInFogNearest:
+        value = actor.m_level->m_fog.m_nearest;
+        break;
+    case kInFogFarthest:
+        value = actor.m_level->m_fog.m_farthest;
+        break;
+    case kInFogRed:
+        value = actor.m_level->m_fog.m_color.r;
+        break;
+    case kInFogGreen:
+        value = actor.m_level->m_fog.m_color.g;
+        break;
+    case kInFogBlue:
+        value = actor.m_level->m_fog.m_color.b;
+        break;
+    case kInStrength:
+        value = actor.Strength();
+        break;
+    case kInRed:
+        value = actor.Color().r;
+        break;
+    case kInGreen:
+        value = actor.Color().g;
+        break;
+    case kInBlue:
+        value = actor.Color().b;
+        break;
+    case kInVolume1:
+        value = actor.m_sounds ? actor.m_sounds->GetVolume(1) : 0.0f;
+        break;
+    case kInVolume2:
+        value = actor.m_sounds ? actor.m_sounds->GetVolume(2) : 0.0f;
+        break;
+    case kInPitch1:
+        value = actor.m_sounds ? actor.m_sounds->GetPitch(1) : 0.0f;
+        break;
+    case kInPitch2:
+        value = actor.m_sounds ? actor.m_sounds->GetPitch(2) : 0.0f;
+        break;
+    case kInSpeed:
+        value = actor.VelocityOutOfLine().Length();
+        break;
+    case kInSignedAngleX:
+        value = SignedDegrees(ToDegrees(AngleDifference(actor.Angles().x, angles.x)));
+        break;
+    case kInSignedAngleY:
+        value = SignedDegrees(ToDegrees(AngleDifference(actor.Angles().y, angles.y)));
+        break;
+    case kInSignedAngleZ:
+        value = SignedDegrees(ToDegrees(AngleDifference(actor.Angles().z, angles.z)));
+        break;
+    case kInTuning24:
+        value = actor.m_level->m_tuning->m_vector24.x;
+        break;
+    case kInTuning28:
+        value = actor.m_level->m_tuning->m_vector24.y;
+        break;
+    case kInTuning32:
+        value = actor.m_level->m_tuning->m_vector24.z;
+        break;
+    case kInHealth:
+        value = actor.Health();
+        break;
+    case kInRumble:
+        value = _g_Game->m_controllers->m_rumbleIntensity;
+        break;
+    case kInWorldX:
+        value = actor.Position().x;
+        break;
+    case kInWorldY:
+        value = actor.Position().y;
+        break;
+    case kInWorldZ:
+        value = actor.Position().z;
+        break;
+    case kInSoundCategory0:
+        value = ModulatorValue(0);
+        break;
+    case kInSoundCategory1:
+        value = ModulatorValue(1);
+        break;
+    case kInSoundCategory2:
+        value = ModulatorValue(2);
+        break;
+    case kInSoundCategory3:
+        value = ModulatorValue(3);
+        break;
+    case kInSoundCategory4:
+        value = ModulatorValue(4);
+        break;
+    case kInSoundCategory5:
+        value = ModulatorValue(5);
+        break;
+    case kInTuning0:
+        value = actor.m_level->m_tuning->m_values[0];
+        break;
+    case kInTuning4:
+        value = actor.m_level->m_tuning->m_values[1];
+        break;
+    case kInTuning8:
+        value = actor.m_level->m_tuning->m_values[2];
+        break;
+    case kInTuning12:
+        value = actor.m_level->m_tuning->m_values[3];
+        break;
+    case kInTuning16:
+        value = actor.m_level->m_tuning->m_values[4];
+        break;
+    case kInTuning20:
+        value = actor.m_level->m_tuning->m_values[5];
+        break;
+    }
+    switch (m_applyType) {
+    case kSet:
+    case kAdd:
+    case kAddWithin:
+        break;
+    case kOnlyPositive:
+        value = NotBelow(value, 0.0f);
+        break;
+    case kOnlyNegative:
+        value = NotAbove(value, 0.0f);
+        break;
+    }
+    return value;
+}
+
+float CMachinePartFormula::ChannelValue(const CActor& actor, InputChannelType channel) {
+    float value;
+    switch (channel) {
+    case kInZero:
+        value = 0.0f;
+        break;
+    case kInOne:
+        value = 1.0f;
+        break;
+    case kInX:
+        value = actor.Position().x - actor.StartPosition().x;
+        break;
+    case kInY:
+        value = actor.Position().y - actor.StartPosition().y;
+        break;
+    case kInZ:
+        value = actor.Position().z - actor.StartPosition().z;
+        break;
+    case kInLocalX:
+        value = Dot(actor.Position() - actor.StartPosition(), actor.XAxisInWorld());
+        break;
+    case kInLocalY:
+        value = Dot(actor.Position() - actor.StartPosition(), actor.YAxisInWorld());
+        break;
+    case kInLocalZ:
+        value = Dot(actor.Position() - actor.StartPosition(), actor.ZAxisInWorld());
+        break;
+    case kInAngleX:
+        value = ToDegrees(AngleDifference(actor.Angles().x, 0.0f));
+        break;
+    case kInAngleY:
+        value = ToDegrees(AngleDifference(actor.Angles().y, 0.0f));
+        break;
+    case kInAngleZ:
+        value = ToDegrees(AngleDifference(actor.Angles().z, 0.0f));
+        break;
+    case kInSpinX:
+        value = SpeedOfPeriod(actor.SpinPeriodX());
+        break;
+    case kInSpinY:
+        value = SpeedOfPeriod(actor.SpinPeriodY());
+        break;
+    case kInSpinZ:
+        value = SpeedOfPeriod(actor.SpinPeriodZ());
+        break;
+    case kInScale:
+        value = actor.Scale().x;
+        break;
+    case kInScaleY:
+        value = actor.Scale().y;
+        break;
+    case kInScaleZ:
+        value = actor.Scale().z;
+        break;
+    case kInScaleX:
+        value = actor.Scale().x;
+        break;
+    case kInAnimationMultiplier:
+        value = actor.AnimationMultiplier();
+        break;
+    case kInAlpha:
+        value = actor.Alpha();
+        break;
+    case kInHasPassenger:
+        value = actor.FirstPassenger() ? 1.0f : 0.0f;
+        break;
+    case kInPhase:
+        value = 0.0f;
+        break;
+    case kInVelocityX:
+        value = actor.Velocity().x;
+        break;
+    case kInVelocityY:
+        value = actor.Velocity().y;
+        break;
+    case kInVelocityZ:
+        value = actor.Velocity().z;
+        break;
+    case kInLocalVelocityX:
+        value = Dot(actor.Velocity(), actor.XAxisInWorld());
+        break;
+    case kInLocalVelocityY:
+        value = Dot(actor.Velocity(), actor.YAxisInWorld());
+        break;
+    case kInLocalVelocityZ:
+        value = Dot(actor.Velocity(), actor.ZAxisInWorld());
+        break;
+    case kInAngularVelocityX:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.x);
+        break;
+    case kInAngularVelocityY:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.y);
+        break;
+    case kInAngularVelocityZ:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.z);
+        break;
+    case kInLeftStickX:
+        value = JoystickAxis(actor, 0);
+        break;
+    case kInLeftStickY:
+        value = -JoystickAxis(actor, 1);
+        break;
+    case kInRightStickX:
+        value = JoystickAxis(actor, 2);
+        break;
+    case kInRightStickY:
+        value = -JoystickAxis(actor, 3);
+        break;
+    case kInClockRate:
+        value = actor.m_level->m_clockRate;
+        break;
+    case kInFractionOfDay:
+        value = actor.m_level->m_clock->FractionOfDay();
+        break;
+    case kInFractionOfHour:
+        value = actor.m_level->m_clock->FractionOfHour();
+        break;
+    case kInFractionOfMinute:
+        value = actor.m_level->m_clock->FractionOfMinute();
+        break;
+    case kInFogThickness:
+        value = actor.m_level->m_fog.m_thickness;
+        break;
+    case kInFogNearest:
+        value = actor.m_level->m_fog.m_nearest;
+        break;
+    case kInFogFarthest:
+        value = actor.m_level->m_fog.m_farthest;
+        break;
+    case kInFogRed:
+        value = actor.m_level->m_fog.m_color.r;
+        break;
+    case kInFogGreen:
+        value = actor.m_level->m_fog.m_color.g;
+        break;
+    case kInFogBlue:
+        value = actor.m_level->m_fog.m_color.b;
+        break;
+    case kInStrength:
+        value = actor.Strength();
+        break;
+    case kInRed:
+        value = actor.Color().r;
+        break;
+    case kInGreen:
+        value = actor.Color().g;
+        break;
+    case kInBlue:
+        value = actor.Color().b;
+        break;
+    case kInVolume1:
+        value = actor.m_sounds ? actor.m_sounds->GetVolume(1) : 0.0f;
+        break;
+    case kInVolume2:
+        value = actor.m_sounds ? actor.m_sounds->GetVolume(2) : 0.0f;
+        break;
+    case kInPitch1:
+        value = actor.m_sounds ? actor.m_sounds->GetPitch(1) : 0.0f;
+        break;
+    case kInPitch2:
+        value = actor.m_sounds ? actor.m_sounds->GetPitch(2) : 0.0f;
+        break;
+    case kInSpeed:
+        value = actor.VelocityOutOfLine().Length();
+        break;
+    case kInSignedAngleX:
+        value = SignedDegrees(ToDegrees(AngleDifference(actor.Angles().x, 0.0f)));
+        break;
+    case kInSignedAngleY:
+        value = SignedDegrees(ToDegrees(AngleDifference(actor.Angles().y, 0.0f)));
+        break;
+    case kInSignedAngleZ:
+        value = SignedDegrees(ToDegrees(AngleDifference(actor.Angles().z, 0.0f)));
+        break;
+    case kInTuning24:
+        value = actor.m_level->m_tuning->m_vector24.x;
+        break;
+    case kInTuning28:
+        value = actor.m_level->m_tuning->m_vector24.y;
+        break;
+    case kInTuning32:
+        value = actor.m_level->m_tuning->m_vector24.z;
+        break;
+    case kInHealth:
+        value = actor.Health();
+        break;
+    case kInRumble:
+        value = _g_Game->m_controllers->m_rumbleIntensity;
+        break;
+    case kInWorldX:
+        value = actor.Position().x;
+        break;
+    case kInWorldY:
+        value = actor.Position().y;
+        break;
+    case kInWorldZ:
+        value = actor.Position().z;
+        break;
+    case kInSoundCategory0:
+        value = ModulatorValue(0);
+        break;
+    case kInSoundCategory1:
+        value = ModulatorValue(1);
+        break;
+    case kInSoundCategory2:
+        value = ModulatorValue(2);
+        break;
+    case kInSoundCategory3:
+        value = ModulatorValue(3);
+        break;
+    case kInSoundCategory4:
+        value = ModulatorValue(4);
+        break;
+    case kInSoundCategory5:
+        value = ModulatorValue(5);
+        break;
+    case kInTuning0:
+        value = actor.m_level->m_tuning->m_values[0];
+        break;
+    case kInTuning4:
+        value = actor.m_level->m_tuning->m_values[1];
+        break;
+    case kInTuning8:
+        value = actor.m_level->m_tuning->m_values[2];
+        break;
+    case kInTuning12:
+        value = actor.m_level->m_tuning->m_values[3];
+        break;
+    case kInTuning16:
+        value = actor.m_level->m_tuning->m_values[4];
+        break;
+    case kInTuning20:
+        value = actor.m_level->m_tuning->m_values[5];
+        break;
+    default:
+        value = 0.0f;
+        break;
+    }
+    return value;
+}
+
 float CMachinePartFormula::Value(const CActor& actor, const vector3& position, const radian3& angles, float dt) const {
     float result = 0.0f;
     float scaleA = m_a.m_scale;
