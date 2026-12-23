@@ -80,15 +80,16 @@ inline vector3 Cross(const Triple& a, const Triple& b) {
 }
 
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
+inline float Square(float value) { return value * value; }
 inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
 
 // Moves from one value to another, by a limited step.
 inline float Approach(float from, float to, float step) {
     float difference = to - from;
     if (difference < -step)
-        to = from - step;
-    else if (difference > step)
-        to = step + from;
+        return from - step;
+    if (difference > step)
+        return step + from;
     return to;
 }
 
@@ -99,6 +100,11 @@ struct radian3 {
     float x, y, z;
     radian3() {}
     radian3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
 };
 
 class CActor;

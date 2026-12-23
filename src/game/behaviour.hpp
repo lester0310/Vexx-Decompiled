@@ -1,5 +1,6 @@
 #ifndef GAME_BEHAVIOUR_HPP
 #define GAME_BEHAVIOUR_HPP
+#pragma interface
 
 // CBehaviour: something that an actor does for some time. CActorSpecialties keeps the behaviours of an actor in a CBehaviours.
 #include "game/actor_parts.hpp"

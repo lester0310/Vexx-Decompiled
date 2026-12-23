@@ -1065,8 +1065,62 @@ game/actor_timers.cpp:
 game/actor_update_info.cpp:
 	.text       start:0x800FF974 end:0x800FFA00
 
+game/auto_spin.cpp:
+	.text       start:0x800FFA00 end:0x80100604
+	.rodata     start:0x8026B9F4 end:0x8026BA5C
+
+game/behaviour.cpp:
+	.text       start:0x80100604 end:0x801006BC
+
+game/behaviours.cpp:
+	.text       start:0x801006BC end:0x801008C4
+
+game/bounce_behaviour.cpp:
+	.text       start:0x801008C4 end:0x8010163C
+	.rodata     start:0x8026BE8C end:0x8026BE9C
+
+game/channel_change_behaviour.cpp:
+	.text       start:0x8010163C end:0x80101EA0
+	.rodata     start:0x8026BF44 end:0x8026C074
+
+game/counters.cpp:
+	.text       start:0x80101EA0 end:0x80102078
+
+game/damage_behaviour.cpp:
+	.text       start:0x80102078 end:0x80102330
+
+game/ground_stepper.cpp:
+	.text       start:0x80102330 end:0x801023BC
+
+game/interest.cpp:
+	.text       start:0x801023BC end:0x80102474
+
+game/inventory.cpp:
+	.text       start:0x80102474 end:0x80102664
+
 game/collision_channels_actor_physics_suite.cpp:
-	.text       start:0x800FFA00 end:0x80117414
+	.text       start:0x80102664 end:0x80112A78
+
+game/turn_behaviour.cpp:
+	.text       start:0x80112A78 end:0x80113518
+	.rodata     start:0x8026D150 end:0x8026D268
+
+game/blended_camera.cpp:
+	.text       start:0x80113518 end:0x80115CAC
+	.rodata     start:0x8026D2E8 end:0x8026D3D0
+
+game/camera_behavior.cpp:
+	.text       start:0x80115CAC end:0x80117064
+	.rodata     start:0x8026D440 end:0x8026D6BC
+
+game/follow_camera_parameters.cpp:
+	.text       start:0x80117064 end:0x801171C0
+	.rodata     start:0x8026D6BC end:0x8026D6F4
+	.bss        start:0x8030A0C4 end:0x8030A114
+
+game/vector_interpolation.cpp:
+	.text       start:0x801171C0 end:0x80117414
+	.rodata     start:0x8026D768 end:0x8026D788
 
 game/player_angle_smoothing.cpp:
 	.text       start:0x80117414 end:0x8011750C

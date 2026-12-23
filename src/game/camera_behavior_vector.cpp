@@ -51,7 +51,7 @@ void CCameraVectorBehavior_Update(CCameraVectorBehavior* self, float dt) {
         if (self->Camera()) {
             self->Camera()->AddPosition(self->Position(), self->Weight(), 2, 1, "Vector");
             self->Camera()->BlendPosition(1, rest);
-            if (!self->m_keepsControl && !self->Slot100())
+            if (!self->m_collidesWhileActive && !self->Slot100())
                 self->Camera()->m_flags |= 4;
         }
     }
@@ -83,14 +83,14 @@ void* fn_8011A7F4(CCameraVectorBehavior* self, const char* a, const char* b, con
 
 void fn_8011A838(CCameraVectorBehavior* self) {
     self->m_offset.Set(lbl_8026DCF8, lbl_8026DCF8, lbl_8026DCFC);
-    self->m_kind = 1;
+    self->m_preventsUserControl = 1;
 }
 
 void fn_8011A864(CCameraVectorBehavior* self) {
     self->Setup();
     vector3 backward = Backward();
     self->SetOffset(self->WorldDirection(backward));
-    if (!self->m_followsFocus)
+    if (!self->m_affectsTarget)
         self->m_flags |= 1;
 }
 

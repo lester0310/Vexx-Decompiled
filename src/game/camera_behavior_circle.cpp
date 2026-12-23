@@ -124,7 +124,7 @@ vector3 CirclePositionAt(const CCameraCircleBehavior* self, float yaw) {
 
 float CircleMaxYawDifference(const CCameraCircleBehavior* self) {
     float result = 0.0f;
-    if (!self->m_followsFocus) {
+    if (!self->m_affectsTarget) {
         vector3 offset = self->Camera()->LookAtPosition();
         offset -= self->Position();
         offset.y = 0.0f;
@@ -186,7 +186,7 @@ vector3 CircleNextPosition(CCameraCircleBehavior* self, float dt) {
             speed = fn_8011750C(0.0f, 1.0f, Absolute(difference), 0.261799388f) * speed;
         float step = speed * dt;
         float next;
-        if (self->m_isUrgent) {
+        if (self->m_hasCinematicPriority) {
             next = target;
             self->Camera()->m_flags |= 8;
         } else if (Absolute(difference) < step) {
@@ -205,7 +205,7 @@ void CCameraCircleBehavior_Update(CCameraCircleBehavior* self, float dt) {
         float rest = 1.0f - self->Weight();
         self->NextPosition(dt);
         if (self->Camera()) {
-            if (self->m_followsFocus) {
+            if (self->m_affectsTarget) {
                 self->Camera()->AddLookAt(self->m_current, self->Weight(), 2, 1, "Circle");
                 self->Camera()->BlendLookAt(1, rest);
                 if (self->HasSuggestedPosition()) {
@@ -213,20 +213,20 @@ void CCameraCircleBehavior_Update(CCameraCircleBehavior* self, float dt) {
                     self->Camera()->BlendPosition(1, rest);
                 }
             } else {
-                self->SuggestPosition(self->m_current, self->m_isUrgent ? 4 : 3, 1, "Circle");
-                if (self->m_isUrgent)
+                self->SuggestPosition(self->m_current, self->m_hasCinematicPriority ? 4 : 3, 1, "Circle");
+                if (self->m_hasCinematicPriority)
                     self->Camera()->BlendPosition(3, rest);
                 self->Camera()->BlendPosition(2, rest);
                 self->Camera()->BlendPosition(1, rest);
             }
-            if (!self->m_keepsControl && !self->Slot100())
+            if (!self->m_collidesWhileActive && !self->Slot100())
                 self->Camera()->m_flags |= 4;
         }
     }
 }
 
 float CircleRadius(const CCameraCircleBehavior* self) {
-    float radius = self->m_radius * 0.5f;
+    float radius = self->m_scale.x * 0.5f;
     if (self->m_additionalRadius > 0.0f) {
         if (self->Camera()) {
             vector3 offset;
@@ -267,7 +267,7 @@ void fn_801183B4(CCameraCircleBehavior* self) {
     self->m_isYLocked = 0;
     self->m_playerVerticalDifference = lbl_8026D978;
     self->m_maxYawDifference = lbl_8026D978;
-    self->m_kind = 1;
+    self->m_preventsUserControl = 1;
     self->m_current.SetAll(lbl_8026D978);
     self->m_additionalRadius = lbl_8026D978;
     self->m_minimumRadius = lbl_8026D978;
@@ -275,7 +275,7 @@ void fn_801183B4(CCameraCircleBehavior* self) {
 
 void CCameraCircleBehavior_Setup(CCameraCircleBehavior* self) {
     self->Setup();
-    if (!self->m_followsFocus)
+    if (!self->m_affectsTarget)
         self->CCameraBehavior::m_flags |= 1;
     self->m_kindByte = 126;
 }

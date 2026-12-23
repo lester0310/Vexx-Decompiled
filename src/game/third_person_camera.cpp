@@ -4,6 +4,7 @@
 // Owns .rodata 0x8026DB98-0x8026DBE8, so the constants of those functions must stay literals. The constants of the later functions are
 // external: a string that no function here reads comes in between.
 #include "game/camera_behaviors.hpp"
+#include "game/follow_camera_parameters.hpp"
 
 struct matrix4 {
     float m[4][4];
@@ -21,10 +22,6 @@ inline vector3 operator*(const matrix4& t, const vector3& v) {
 inline vector3 operator*(const vector3& v, float scale) { return vector3(v.x * scale, v.y * scale, v.z * scale); }
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 
-struct quaternion {
-    float x, y, z, w;
-};
-
 class CPortal : public CActor {
 public:
     matrix4 ToOtherSide() const { return m_toOtherSide; }
@@ -39,7 +36,6 @@ public:
 extern "C" {
 extern const TypeInfo lbl_802A6310;
 extern const void* const lbl_802B0940[]; // virtual functions
-extern float lbl_8030A0E0;               // distance behind a new focus actor
 extern const float lbl_8026DC10;         // 0.0
 extern const float lbl_8026DC14;         // 0.9
 extern const float lbl_8026DC18;         // -1.0
@@ -341,7 +337,7 @@ void fn_8011A0DC(CThirdPersonCamera* self, CActor* actor, int moveNow) {
     link__t8safe_ptr1Z6CActorP6CActor(&self->m_focusActor, actor);
     if (moveNow) {
         vector3 position = BackwardInWorld__6CActorCFv(__rf__17safe_ptrCFv(&self->m_focusActor));
-        position *= lbl_8030A0E0;
+        position *= lbl_8030A0DC.m_radius2;
         position += __rf__17safe_ptrCFv(&self->m_focusActor)->Position();
         self->SetPosition(position);
         self->ResetFollowCoordinates(1);
