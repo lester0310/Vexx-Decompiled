@@ -144,6 +144,13 @@ int INPUT_InitModule(void);
 void INPUT_KillModule(void);
 int INPUT_GetNextEvent(input_event& event);
 
+// Stand-in, approved by the project owner on 2026-12-22. Retail keeps the trace of a removed call for one other
+// pad error in fn_80006DD4. Most likely it was a debug message that the release build emptied. The name, and the
+// choice of -2 (not ready) over -3 (transfer), are guesses: both give the same code.
+static inline void ReportPadError(s32 port, s32 err)
+{
+}
+
 // 0x80006DD4
 void fn_80006DD4(void)
 {
@@ -170,6 +177,10 @@ void fn_80006DD4(void)
                 s_PadState[i].Connected = 0;
                 fn_80008444(i);
             }
+        }
+        else if (s_PadStatus[i].err == -2)
+        {
+            ReportPadError(i, s_PadStatus[i].err);
         }
         s_PadState[i].Error = s_PadStatus[i].err;
     }

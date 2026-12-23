@@ -350,7 +350,7 @@ config.libs = [
             Object(Matching, "game/sn_va_arg.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/GC_Engine.cpp", extra_cflags=["-mps-float", "-finline-functions", "-DMATCHING_BUILD"]),
             Object(Matching, "game/GC_Font.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/GC_Input.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/GC_Input.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_MemoryCard.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_MemoryUnit.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
