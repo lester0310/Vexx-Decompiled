@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - follow camera behavior, terrain avoidance cone, space probe and shadow camera
 // Range: 0x80213BB0 - 0x80218608
 #include "game/x_vector.hpp"
+#include "game/follow_camera_parameters.hpp"
 
 extern "C" {
 float x_sqrt__Ff(float);
@@ -406,7 +407,6 @@ extern int lbl_802A80FC;                            // the dome is made
 extern float lbl_802A63D4;                          // radius of the occlusion test
 extern const char lbl_802D2FD0[];
 extern const char lbl_802AFC40[];
-extern float lbl_8030A0DC, lbl_8030A0E0, lbl_8030A0E4, lbl_8030A0E8, lbl_8030A0F0, lbl_8030A0F4, lbl_8030A108;
 extern const float lbl_8028A8F4;
 }
 
@@ -673,9 +673,9 @@ extern const float lbl_8028A988[] = {0.0f, 0.1f, 0.1f};
 // 0x80215258: -1 selects the default
 void fn_80215258(CFreeFollowCameraBehavior* self, float a, float b) {
     if (a == -1.0f)
-        a = lbl_8030A0F0;
+        a = lbl_8030A0DC.m_distanceBelow;
     if (b == -1.0f)
-        b = lbl_8030A0F4;
+        b = lbl_8030A0DC.m_distanceAbove;
     self->unknown1180 = a;
     self->unknown1184 = b;
 }
@@ -689,7 +689,7 @@ void fn_8021528C(CFreeFollowCameraBehavior* self, float a, float b) {
 // 0x80215298
 void fn_80215298(CFreeFollowCameraBehavior* self, float a) {
     if (a == -1.0f)
-        a = lbl_8030A108;
+        a = lbl_8030A0DC.m_value44;
     self->unknown1196 = a;
 }
 
@@ -698,13 +698,13 @@ extern const float lbl_8028A99C = -1.0f;
 // 0x802152B8
 void fn_802152B8(CFreeFollowCameraBehavior* self, float a, float b, float c, float d) {
     if (a == -1.0f)
-        a = lbl_8030A0DC;
+        a = lbl_8030A0DC.m_radius1;
     if (b == -1.0f)
-        b = lbl_8030A0E0;
+        b = lbl_8030A0DC.m_radius2;
     if (c == -1.0f)
-        c = lbl_8030A0E4;
+        c = lbl_8030A0DC.m_radius3;
     if (d == -1.0f)
-        d = lbl_8030A0E8;
+        d = lbl_8030A0DC.m_radius4;
     self->unknown1156 = a;
     self->unknown1160 = b;
     self->unknown1164 = c;

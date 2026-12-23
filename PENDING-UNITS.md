@@ -45,7 +45,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_world_combat_tail | 1.2% | 20/240 fn | 76.7 KB | next: `fn_801F7760` 50.0% (8 B)
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
 - [ ] enemies_cghost | 0.9% | 0/28 fn | 12.1 KB | next: `fn_801C9B84` 3.1% (128 B) | PS2 name: `CShadowCreep::ShouldHide` (high)
-- [ ] collision_channels_actor_physics_suite | 0.9% | 3/221 fn | 94.5 KB | next: `fn_801006A4` 50.0% (8 B) | PS2 name: `CBehaviour::ParseProperty` (high)
+- [ ] collision_channels_actor_physics_suite | 0.8% | 3/168 fn | 83.4 KB | next: `fn_80110ED8` 50.0% (8 B)
 - [ ] enemies_wallclimber_dialog_countdown | 0.8% | 0/42 fn | 18.7 KB | next: `fn_801E86C4` 50.0% (8 B) | PS2 name: `CCountdownDisplay::SetStartTime` (high)
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)

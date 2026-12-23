@@ -559,6 +559,8 @@ config.libs = [
             Object(Matching, "game/interest.cpp"),
             Object(Matching, "game/inventory.cpp"),
             Object(NonMatching, "game/collision_channels_actor_physics_suite.cpp"),
+            Object(Matching, "game/follow_camera_parameters.cpp"),
+            Object(Matching, "game/vector_interpolation.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_angle_smoothing.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_action_value.cpp"),
             Object(Matching, "game/player_swim_input.cpp", extra_cflags=["-mps-float"]),

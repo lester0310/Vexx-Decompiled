@@ -7144,5 +7144,35 @@
    "IsProperty__9CAutoSpinRC15CTextFileParser",
    "fn_801005CC"
   ]
+ ],
+ "vector_interpolation.o": [
+  [
+   "BlendVectors__FfRC7vector3T1i",
+   "fn_801171C0"
+  ],
+  [
+   "Update__20CCosineInterpolationf",
+   "fn_80117300"
+  ],
+  [
+   "MapLinear__Ffffff",
+   "fn_801173FC"
+  ]
+ ],
+ "follow_camera_parameters.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80117064"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8030A0C4",
+   "fn_80117168",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_8030A0C4",
+   "fn_80117194",
+   "dtor"
+  ]
  ]
 }
