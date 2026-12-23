@@ -29,10 +29,13 @@ struct CFont {
     CFontCharacter* m_characters;   // 16
 
     float CharacterWidth(char c) const {
+        float width;
         if ((unsigned char)c < m_numCharacters) {
-            return m_characters[c].m_width;
+            width = m_characters[c].m_width;
+        } else {
+            width = 0.0f;
         }
-        return 0.0f;
+        return width;
     }
     void PrintString(float x, float y, const char* text, color tint, float scale, float spacing, int left, int top,
                      int right, int bottom, const color* corners) __asm__("fn_800B27B8");
@@ -83,7 +86,7 @@ void ENG_GetResolution__FRiRi(int& width, int& height);
 const view& ENG_GetActiveView__Fv();
 void fn_80005388(const view&);          // ENG_SetActiveView
 void fn_80011F2C(unsigned int mode);    // DRAW_SetMode
-int fn_80082E80(int c);                 // CTextId::NormalCharacter
+char fn_80082E80(char c);                // CTextId::NormalCharacter
 }
 
 struct CVexxTextMessage {
@@ -182,8 +185,6 @@ void CVexxTextMessage::Render() {
                     int icon = c + 15;
                     if (icon <= 11) {
                         CScreenSprite* sprite = lbl_8031FDE0[icon];
-                        int clipWidth = right - left;
-                        int clipHeight = bottom - top;
                         view v;
                         v = ENG_GetActiveView__Fv();
                         if (left || top || right || bottom) {
@@ -193,8 +194,8 @@ void CVexxTextMessage::Render() {
                         } else {
                             fn_80011F2C(0x05553333);
                         }
-                        sprite->DrawTexture(CScreenSprite::TOP_LEFT, (x - left) / clipWidth,
-                                            (y + -4.0f - top) / clipHeight, 0, 1.0f, 1.0f, 1.0f, 1);
+                        sprite->DrawTexture(CScreenSprite::TOP_LEFT, (x - left) / (right - left),
+                                            (y + -4.0f - top) / (bottom - top), 0, 1.0f, 1.0f, 1.0f, 1);
                         v.SetViewport(0, 0, screenWidth, screenHeight);
                         fn_80005388(v);
                     }
@@ -208,7 +209,7 @@ void CVexxTextMessage::Render() {
                             text[0] = normal;
                         }
                         text[1] = 0;
-                        x += (width * 0.75f - width * scale) / 2.0f;
+                        x += (width * 0.75f - scale * width) / 2.0f;
                         face->PrintString(x, y, text, m_color, scale, 0.9f, left, top, right, bottom, &m_corners);
                     }
                 }
