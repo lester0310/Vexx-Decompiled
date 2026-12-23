@@ -4866,6 +4866,26 @@
   [
    "_vt.25CFreeFollowCameraBehavior",
    "lbl_802D2FD0"
+  ],
+  [
+   "NormalizedScreenCoordinates",
+   "CBlendedCamera::NormalizedScreenCoordinates"
+  ],
+  [
+   "PrintToScreen",
+   "CDebugI::PrintToScreen_802269B0"
+  ],
+  [
+   "EnableNoCameraCollisionFaceFlags",
+   "CCameraBehavior::EnableNoCameraCollisionFaceFlags"
+  ],
+  [
+   "down.168",
+   "lbl_8031F494"
+  ],
+  [
+   "_.tmp_0.169",
+   "lbl_8031F4A0"
   ]
  ]
 }
