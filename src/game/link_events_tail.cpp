@@ -1118,7 +1118,7 @@ int fn_8006BF94(CLinkEventToActivate* self, CTextFileParser* parser) {
         parsed = 1;
         if (parser->IsProperty("F") && self->continuePending) {
             LogWarning__5CGameFPCce(_g_Game,
-                "Hide event has 'continue with pending events' flag - this is no longer supported");
+                "Hide event has 'continue with pending events' flag - this is no longer supported.");
         }
     } else {
         parsed = fn_800588B4(self, parser);

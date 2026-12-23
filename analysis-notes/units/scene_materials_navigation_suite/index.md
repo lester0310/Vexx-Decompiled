@@ -17,6 +17,7 @@ source in the build. The sources below are written but not split and not in `con
 ## New sources, compared with the retail suite object (2026-12-23)
 
 CONST means equal except that constants are addressed through the new file's own `.rodata`, which a split should fix.
+Measure again with `python3 tools/diff/range_check.py <suite> src/game/<source>.cpp -mps-float`. It also compares the constants' values. The notes call an earlier copy of it `rangecheck.py`.
 
 | Source in `src/game/` | Exact | CONST | Not exact | Details |
 |---|---|---|---|---|
