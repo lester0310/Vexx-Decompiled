@@ -1,8 +1,8 @@
 ---
 unit: game/GC_Input
 symbol: fn_80006DD4 (0x80006DD4-0x800084BC)
-status: open
-score: 21/22 functions
+status: matched
+score: 22/22 functions
 updated: 2026-12-22
 levers: [event-field-order, mps-float]
 ---
@@ -45,3 +45,5 @@ GameCube controllers: polls the pads, queues events, drives the rumble motors.
     gates (22/22, DOL SHA-1 OK, lint 0 blocking). A plain `else`, or both values in one test, is not exact. So the original very likely had
     a debug call for one of these two errors that the release build emptied. Its name, text and which error are not in the binary, so the
     source does not have it: it needs the project owner's decision (compare the stand-in rule in `AGENTS.md`).
+- 2026-12-22: 22/22, promoted (DOL SHA-1 OK, lint 0 blocking, 0 asm). The project owner accepted the empty debug call as a stand-in:
+  `ReportPadError` in `fn_80006DD4`. Its name and the choice of error -2 over -3 are guesses. Replace it if better evidence appears.

@@ -1274,11 +1274,11 @@
   },
   {
     "unit": "GC_Input",
-    "matched": 21,
+    "matched": 22,
     "total": 22,
-    "class": "multi-function-recovery",
-    "matched_functions": 21,
+    "class": "resolved",
+    "matched_functions": 22,
     "total_functions": 22,
-    "notes": "NonMatching. Only fn_80006DD4 is open (separate block for other errors). An empty debug call for error -2 or -3 is exact, but it is a guess and needs the project owner's decision. See the unit page."
+    "notes": "Matched 2026-12-22. fn_80006DD4 has an approved stand-in debug call. See units/gc_input/index.md."
   }
 ]
