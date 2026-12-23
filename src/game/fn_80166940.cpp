@@ -115,9 +115,11 @@ template <class T, int kSize> struct FixedVector {
     T* end() { return last; }
 };
 
+typedef FixedVector<CActor*, 1000> ActorArray;
+
 struct CCollisionSubspace {
-    bbox box;                          // 0
-    FixedVector<CActor*, 1000> actors; // 24
+    bbox box;          // 0
+    ActorArray actors; // 24
     bbox& Box() { return box; }
 };
 
@@ -160,7 +162,9 @@ struct CTargetSearch : public CFireballTargetSearchPolicy {
         m_best.Reset();
         CFireballTargetSearchPolicy::Reset();
     }
-    void Search(CActor** begin, CActor** end) {
+    void Search(ActorArray& actors) {
+        CActor** begin = actors.begin();
+        CActor** end = actors.end();
         Reset();
         m_best.Reset();
         for (CActor** it = begin; it != end; ++it) {
@@ -249,14 +253,21 @@ extern "C" void fn_80166940(CVexxFireBallMode* self) {
         CCollisionSubspace space;
         space.Box().Set(self->m_player->Position(), 40.0f);
         SetActors__18CCollisionSubspaceFRC6CLeveli(&space, *level, 32);
-        self->m_search.Search(space.actors.begin(), space.actors.end());
+        self->m_search.Search(space.actors);
         CActor* fireball = CreateActor__6CLevelCFPCcPCc(level, "Fireball", lbl_802740E4);
         if (fireball) {
-            vector3 forward = ForwardInWorld__6CActorCFv(self->m_player);
-            vector3 right = RightwardInWorld__6CActorCFv(self->m_player);
+            const vector3& forward = ForwardInWorld__6CActorCFv(self->m_player);
+            const vector3& right = RightwardInWorld__6CActorCFv(self->m_player);
             fireball->Velocity() = forward;
             fireball->Velocity() *= 20.0f;
-            CActor* target = self->m_search.Target();
+            CActor* target;
+            if (self->m_search.m_best.m_actor) {
+                target = self->m_search.m_best.m_actor;
+            } else if (self->m_search.m_recent.m_actor) {
+                target = self->m_search.m_recent.m_actor;
+            } else {
+                target = 0;
+            }
             vector3 aim;
             if (target) {
                 aim = target->Position();
