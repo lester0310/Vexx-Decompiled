@@ -127,7 +127,6 @@ struct CPlayerObject : CActor {
     CCollision m_wall;       // 3256
 
     void TurnToDesiredYaw(float maxTurn);
-    void WallSneakMoveAdvance(float elapsed);
 };
 
 inline void CPlayerObject::TurnToDesiredYaw(float maxTurn) {
@@ -137,13 +136,13 @@ inline void CPlayerObject::TurnToDesiredYaw(float maxTurn) {
         float yaw = rotations.y;
         float change = x_ModAngle2__Ff(m_yawChange);
         m_yawChange = change;
-        if (turn != 0.0f) {
-            if (Abs(change) > turn) {
+        if (maxTurn != 0.0f) {
+            if (Abs(change) > maxTurn) {
                 if (change < 0.0f) {
-                    maxTurn = -turn;
+                    turn = -maxTurn;
                 }
-                m_yawChange = change - maxTurn;
-                yaw += maxTurn;
+                m_yawChange = change - turn;
+                yaw += turn;
             } else {
                 yaw += change;
                 m_yawChange = 0.0f;
