@@ -1770,11 +1770,26 @@
   ]
  ],
  "fn_801b8430.o": [
-  ["__Q26Bosses12CMonsterYabuPCcN21", "fn_801B8430"],
-  ["__9CCreaturePCcN21", "fn_801CF80C"],
-  ["__9CActorPtrP6CActor", "fn_8023F044"],
-  ["_vt.Q26Bosses9CBaseYabu", "lbl_802C06E8"],
-  ["_vt.Q26Bosses12CMonsterYabu", "lbl_802BDA08"]
+  [
+   "__Q26Bosses12CMonsterYabuPCcN21",
+   "fn_801B8430"
+  ],
+  [
+   "__9CCreaturePCcN21",
+   "fn_801CF80C"
+  ],
+  [
+   "__9CActorPtrP6CActor",
+   "fn_8023F044"
+  ],
+  [
+   "_vt.Q26Bosses9CBaseYabu",
+   "lbl_802C06E8"
+  ],
+  [
+   "_vt.Q26Bosses12CMonsterYabu",
+   "lbl_802BDA08"
+  ]
  ],
  "fn_801b7e9c.o": [
   [
@@ -5459,6 +5474,40 @@
   [
    "IsEmptySizes",
    "CPrecisePathFollower::IsEmpty"
+  ]
+ ],
+ "link_events_tail.o": [
+  [
+   "Apply__28CLinkEventToChangeVisibilityPvT1P6CActor",
+   "CLinkEventToChangeVisibility::Apply"
+  ],
+  [
+   "Apply__27CLinkEventToChangeCollisionPvT1P6CActor",
+   "CLinkEventToChangeCollision::Apply"
+  ],
+  [
+   "Apply__C21CLinkEventToChangeFogP6CActorN21",
+   "CLinkEventToChangeFog::Apply"
+  ],
+  [
+   "Apply__C23CInstanceValueLinkEventP6CActorN21",
+   "CInstanceValueLinkEvent::Apply"
+  ],
+  [
+   "AddOpcodesAndConstants",
+   "CCalculator::CCompiledCalculation::AddOpcodesAndConstants"
+  ],
+  [
+   "CActorInstanceValues_SetValue",
+   "CActorInstanceValues::SetValue"
+  ],
+  [
+   "CActorInstanceValues_ResetValues",
+   "CActorInstanceValues::ResetValues"
+  ],
+  [
+   "CShadowManager_IsCollectingShadows",
+   "CShadowManager::IsCollectingShadows"
   ]
  ]
 }
