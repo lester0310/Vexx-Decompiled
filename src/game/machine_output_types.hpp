@@ -140,8 +140,69 @@ public:
     CGameControllers* m_controllers; // 212
 };
 
+struct matrix4 {
+    vector3 Position() const { return vector3(m_values[12], m_values[13], m_values[14]); }
+    float m_values[16];
+};
+struct CCollisionSubspace;
+class CMachineConnection;
+struct CCollision {
+    char pad0[20];
+    float m_fraction; // 20: of the step, before the collision
+    char pad24[80];
+};
+// What to do at a collision
+struct CCollisionResponse {
+    CCollisionResponse() {
+        m_kind = 1;
+        m_flags = 4;
+        m_word4 = 0;
+        m_word24 = 0;
+    }
+
+    int m_kind;  // 0
+    int m_word4;
+    int m_flags; // 8
+    int words12[3];
+    int m_word24;
+    int m_word28;
+};
+
+class CActorTypeInfo {
+public:
+    struct CHotPoint {
+        int word0, word4;
+        int m_bone; // 8: or a negative number
+    };
+    int HasHotPoints() const __asm__("fn_800DBE84");
+    const CHotPoint* HotPoint(int number) const __asm__("HotPoint__14CActorTypeInfoCFi");
+};
+// Other actors that belong to an actor
+struct CAssociates {
+    char pad0[32];
+    CActor* m_firstPassenger; // 32
+};
+
 class CActor {
 public:
+    vector3 WorldPosition(const vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
+    vector3 LocalPosition(const vector3& position) const __asm__("LocalPosition__6CActorCFRC7vector3");
+    vector3 LocalDirection(const vector3& direction) const __asm__("LocalDirection__6CActorCFRC7vector3");
+    vector3 WorldDirection(const vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
+    void GetHotPoint(int number, matrix4& matrix) const __asm__("GetHotPoint__6CActorCFiR7matrix4");
+    quaternion NetRotation() const __asm__("fn_800D0E24");
+    void SetRotation(const quaternion& rotation) __asm__("SetRotation__6CActorFRC10quaternion");
+    void TurnTo(const quaternion& rotation) __asm__("fn_800D1634");
+    void Move(CCollisionSubspace& space) __asm__("Move__6CActorFR18CCollisionSubspace");
+    int Move(const vector3& step, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space)
+        __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
+    CActor* DrivingMachinePart() const __asm__("fn_800D25C0");
+    void SetDrivingMachinePart(CActor* actor) __asm__("fn_800CD5C8");
+    void AddDrivenMachinePart(CMachineConnection* connection) __asm__("fn_800D4D5C");
+    void AddChannelConnection(CMachineConnection* connection) __asm__("fn_800CD740");
+    CMachineConnection* FindMachineConnection(CActor* actor) const __asm__("fn_800D4DD4");
+    int JoystickIsActive() const __asm__("fn_800D2424");
+    const struct CJoystick* Joystick() const __asm__("fn_800D5F80");
     vector3 XAxisInWorld() const __asm__("XAxisInWorld__6CActorCFv");
     vector3 YAxisInWorld() const __asm__("YAxisInWorld__6CActorCFv");
     vector3 ZAxisInWorld() const __asm__("ZAxisInWorld__6CActorCFv");
@@ -163,6 +224,14 @@ public:
     const vector3& Scale() const { return m_scale; }
     radian3 Angles() const { return m_rotation.Angles(); }
     const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector; }
+    radian3& EditAngles() {
+        m_isMatrixOld |= 2;
+        if (m_rotation.m_isQuaternion) {
+            m_rotation.m_isQuaternion = 0;
+            m_rotation.m_angles = CSchizoRotation::BuildAngles(m_rotation.m_quaternion);
+        }
+        return m_rotation.m_angles;
+    }
     vector3& Movement() { return m_movement; }
     void AddMovementTowards(const vector3& position) { Movement() += position - m_position; }
     // Moves `position`, which starts at the place of the actor, and then the actor towards it.
@@ -182,7 +251,9 @@ public:
     float SpinPeriodZ() const { return SpinPeriods() ? SpinPeriods()->z : 0.0f; }
     float Health() const { return m_health ? m_health->m_health : 0.0f; }
 
-    char pad0[72];
+    char pad0[50];
+    unsigned char m_isMatrixOld;              // 50
+    char pad51[21];
     vector3 m_position;                       // 72
     char pad84[4];
     CLevel* m_level;                          // 88
@@ -197,11 +268,14 @@ public:
     CAngularPhysics* m_angularPhysics;        // 320
     char pad324[180];
     CSounds* m_sounds;                        // 504
-    char pad508[4];
+    CActorTypeInfo* m_typeInfo;               // 508
     CActorHealth* m_health;                   // 512
-    char pad516[8];
+    char pad516[4];
+    CAssociates* m_associates;                // 520
     PartPtr<CActorSpecialties> m_specialties; // 524
-    char pad528[80];
+    char pad528[24];
+    void* m_controller;                       // 552
+    char pad556[52];
     // 608: table of virtual functions
 #define SLOT(n) virtual void Slot##n();
 #define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
