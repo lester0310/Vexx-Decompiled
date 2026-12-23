@@ -888,14 +888,29 @@ game/player_angle_smoothing.cpp:
 	.text       start:0x80117414 end:0x8011750C
 
 game/collision_spatial_traversal_suite.cpp:
-	.text       start:0x8011750C end:0x8011A958
+	.text       start:0x8011750C end:0x80118D9C
+
+game/camera_behavior_point_attract.cpp:
+	.text       start:0x80118D9C end:0x80119140
+	.rodata     start:0x8026DAF0 end:0x8026DB00
+
+game/third_person_camera.cpp:
+	.text       start:0x80119140 end:0x8011A498
+
+game/camera_behavior_vector.cpp:
+	.text       start:0x8011A498 end:0x8011A958
+	.rodata     start:0x8026DCC0 end:0x8026DCD0
 
 game/collision.cpp:
 	.text       start:0x8011A958 end:0x8011B3A8
 	.rodata     start:0x8026DD80 end:0x8026DDA4
 
 game/collision_geometry.cpp:
-	.text       start:0x8011B3A8 end:0x8011D718
+	.text       start:0x8011B3A8 end:0x8011CFC0
+
+game/collision_geometry_parts.cpp:
+	.text       start:0x8011CFC0 end:0x8011D718
+	.rodata     start:0x8026DEB8 end:0x8026DEC4
 
 game/collision_octree_records.cpp:
 	.text       start:0x8011D718 end:0x8011DAD4

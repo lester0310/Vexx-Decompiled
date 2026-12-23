@@ -1768,3 +1768,17 @@ Details: [`units/collision`](../units/collision/index.md), [`units/collision_oct
 | Two vector temporaries have each other's stack slot | Name the first one |
 | Byte loads of a packed little-endian field are in another order | Read all 32 bits and mask or shift the result; unused bytes disappear (`fn_8011DA38`) |
 | The compiler writes no object and gives no message (`ngcas` exits with 138) | A function **defined** in the file has an `__asm__("name")` label: the size label gets a `*`. Use labels on declarations only, and `tools/sym_fixups.json` for definitions |
+
+## Small camera behaviors and part lists: levers (2026-12-22)
+
+Details: [`units/camera_behavior_vector`](../units/camera_behavior_vector/index.md),
+[`units/camera_behavior_point_attract`](../units/camera_behavior_point_attract/index.md),
+[`units/collision_geometry_parts`](../units/collision_geometry_parts/index.md).
+
+| Symptom | Source lever |
+|---|---|
+| Retail stores a copied vector straight to `8/12/16(r1)`; ours goes through a pointer | Copy it through an inline accessor that returns by value: `vector3 CopyOfPosition() const { return m_position; }` |
+| The result of a call that returns a vector is read from its stack slot directly, and its slot comes after the one of the argument | Name the argument, copied from an inline function, and pass the result to an inline setter that takes it by value (`fn_8011A864`) |
+| The last use of a pointer is in r3, but nothing follows that needs r3 | The function returns it (`AddPart`) |
+| A float argument is computed before an integer argument that comes first in our prototype | Floats and integers use separate registers, so the prototype can have them in the other order. Swap them (`fn_80118D9C`) |
+| Property parser, `li r31,0` after the first call, saved registers rotated | `int found = 0; if (a) found = 1; else if (b) found = 1; return found;` (`fn_8011A8F0`) |

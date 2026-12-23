@@ -1,0 +1,70 @@
+// Vexx (GJXP51) - CCameraPointAttractBehavior: a point that attracts the camera or its view
+// Range: 0x80118D9C - 0x80119140 (932 bytes, 9 functions). Built with -mps-float.
+//
+// Owns .rodata 0x8026DAF0-0x8026DB00, so the name and the constants of Update() must stay literals.
+#include "game/camera_behaviors.hpp"
+
+class CCameraPointAttractBehavior : public CCameraBehavior {
+};
+
+extern "C" {
+extern const TypeInfo lbl_802A6458;
+extern const void* const lbl_802B0600[]; // virtual functions
+
+void fn_80118D9C(CCameraPointAttractBehavior* self, float dt) {
+    self->Update(dt);
+    if (self->Camera() && self->Weight() > 0.0f) {
+        float rest = 1.0f - self->Weight();
+        if (self->m_followsFocus) {
+            self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_isUrgent ? 3 : 2, 1, "Point");
+            self->Camera()->BlendLookAt(1, rest);
+            if (self->m_isUrgent)
+                self->Camera()->BlendLookAt(2, rest);
+            if (self->HasSuggestedPosition()) {
+                self->SuggestPosition(self->SuggestedPosition(), self->m_isUrgent ? 3 : 2, 1, "Point");
+                self->Camera()->BlendPosition(1, rest);
+                if (self->m_isUrgent)
+                    self->Camera()->BlendPosition(2, rest);
+            }
+        } else {
+            self->SuggestPosition(self->CopyOfPosition(), self->m_isUrgent ? 4 : 3, 1, "Point");
+            if (self->m_isUrgent)
+                self->Camera()->BlendPosition(3, rest);
+            self->Camera()->BlendPosition(2, rest);
+            self->Camera()->BlendPosition(1, rest);
+        }
+        if (!self->m_keepsControl && !self->Slot100())
+            self->Camera()->m_flags |= 4;
+    }
+}
+
+const TypeInfo* fn_80119024() { return &lbl_802A6458; }
+
+void fn_80119030(CCameraPointAttractBehavior* self, int flags) {
+    SetVirtualFunctions(self, lbl_802AFC40);
+    __dt__6CActorFv(self, flags);
+}
+
+void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c);
+
+void* fn_80119060(const char* a, const char* b, const char* c) {
+    return CCameraPointAttractBehavior_ct(static_cast<CCameraPointAttractBehavior*>(__nw__FUi(720)), a, b, c);
+}
+
+int fn_801190A8() { return 1; }
+
+void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self);
+
+void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c) {
+    fn_80116A0C(self, a, b, c);
+    SetVirtualFunctions(self, lbl_802B0600);
+    CCameraPointAttractBehavior_Initialize(self);
+    return self;
+}
+
+void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self) { self->m_kind = 1; }
+
+void fn_80119100(CCameraPointAttractBehavior* self) { self->Setup(); }
+
+void fn_80119120(CCameraPointAttractBehavior* self) { self->Activate(); }
+}

@@ -5079,5 +5079,87 @@
    "FaceNormal__C10CCollision",
    "FaceNormal__10CCollisionCFv"
   ]
+ ],
+ "collision_geometry_parts.o": [
+  [
+   "__18CCollisionGeometry",
+   "__ct__18CCollisionGeometryFv"
+  ],
+  [
+   "_._18CCollisionGeometry",
+   "__dt__18CCollisionGeometryFv"
+  ],
+  [
+   "SetRadius__18CCollisionGeometry",
+   "fn_8011D050"
+  ],
+  [
+   "Clear__18CCollisionGeometry",
+   "Clear__18CCollisionGeometryFv"
+  ],
+  [
+   "RemovePart__18CCollisionGeometryi",
+   "fn_8011D194"
+  ],
+  [
+   "AddPart__18CCollisionGeometryP14CCollisionPart",
+   "AddPart__18CCollisionGeometryFP14CCollisionPart"
+  ],
+  [
+   "AddSpherePart__18CCollisionGeometryf",
+   "AddSpherePart__18CCollisionGeometryFf"
+  ],
+  [
+   "AddSphereParts__18CCollisionGeometryif",
+   "fn_8011D320"
+  ],
+  [
+   "AddEllipsoidPart__18CCollisionGeometryRC7vector3",
+   "fn_8011D410"
+  ],
+  [
+   "AddCylinderPart__18CCollisionGeometryRC7vector3",
+   "fn_8011D4B0"
+  ],
+  [
+   "AddCylinderPart__18CCollisionGeometryRC7vector3T1",
+   "fn_8011D4EC"
+  ],
+  [
+   "ContainsPoint__C18CCollisionGeometryRC7vector3",
+   "ContainsPoint__18CCollisionGeometryCFRC7vector3"
+  ],
+  [
+   "SetAllActive__18CCollisionGeometryi",
+   "fn_8011D6C8"
+  ],
+  [
+   "_._8PartList",
+   "fn_80247550"
+  ]
+ ],
+ "camera_behavior_vector.o": [
+  [
+   "CalculateCurrentPosition",
+   "fn_8011A498"
+  ],
+  [
+   "CCameraVectorBehavior_Update",
+   "CCameraVectorBehavior::Update"
+  ]
+ ],
+ "camera_behavior_point_attract.o": [
+  [
+   "SuggestedPosition__C15CCameraBehavior",
+   "CCameraBehavior::SuggestedPosition"
+  ],
+  [
+   "CCameraPointAttractBehavior_ct",
+   "CCameraPointAttractBehavior::__ct"
+  ],
+  [
+   "CCameraPointAttractBehavior_Initialize",
+   "CCameraPointAttractBehavior::Initialize"
+  ]
  ]
 }
