@@ -186,7 +186,8 @@ CLinkEventToSetShadowParameters* fn_8006C758(CLinkEventToSetShadowParameters* se
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9908;
     self->action = 0;
-    self->upperLimit = self->lowerLimit = lbl_802606B4;
+    self->upperLimit = lbl_802606B4;
+    self->lowerLimit = lbl_802606B4;
     return self;
 }
 
@@ -234,8 +235,10 @@ CLinkEventToDisplayMessage* fn_8006C918(CLinkEventToDisplayMessage* self) {
     self->text.Construct();
     self->time = lbl_802606C0;
     self->scale = lbl_802606C4;
-    self->screenX = self->screenY = lbl_802606C8;
-    self->horizontal = self->vertical = 0;
+    self->screenX = lbl_802606C8;
+    self->screenY = lbl_802606C8;
+    self->horizontal = 0;
+    self->vertical = 0;
     return self;
 }
 
@@ -299,10 +302,13 @@ void fn_8006CBDC(const CLinkEventToChangeMesh* self, CActor*, CActor*, CActor* t
 
 // CLinkEventToChangeMesh::ParseProperty
 int fn_8006CCA4(CLinkEventToChangeMesh* self, CTextFileParser* parser) {
+    int result = 0;
     const VirtualEntry<ParserReadString>& entry = reinterpret_cast<VirtualEntry<ParserReadString>*>(parser->virtualTable)[51];
     if (entry.call(reinterpret_cast<char*>(parser) + entry.adjustment, lbl_8025DD28, &self->fileName))
-        return 1;
-    return fn_800588B4(self, parser);
+        result = 1;
+    else
+        result = fn_800588B4(self, parser);
+    return result;
 }
 
 // CLinkEventToChangeCounter::CLinkEventToChangeCounter
@@ -418,12 +424,15 @@ CLinkEventToDisconnectChannels* fn_8006D140(CLinkEventToDisconnectChannels* self
 
 // CLinkEventToDisconnectChannels::ParseProperty
 int fn_8006D188(CLinkEventToDisconnectChannels* self, CTextFileParser* parser) {
+    int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF1C)) {
+        result = 1;
         if (self->count == 0)
             self->count = 4;
-        return 1;
+    } else {
+        result = fn_800588B4(self, parser);
     }
-    return fn_800588B4(self, parser);
+    return result;
 }
 
 // CLinkEventToAttach::CLinkEventToAttach
@@ -432,23 +441,28 @@ CLinkEventToAttach* fn_8006D1F8(CLinkEventToAttach* self) {
     self->virtualTable = lbl_802A9758;
     self->sourceHotPoint.Construct();
     self->targetHotPoint.Construct();
+    self->action = 0;
     self->type = 0;
     self->option = 0;
-    self->action = 0;
     return self;
 }
 
 // CLinkEventToAttach::ParseProperty
 int fn_8006D254(CLinkEventToAttach* self, CTextFileParser* parser) {
+    int result = 0;
     int type = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF68))
-        return 1;
-    const VirtualEntry<ParserReadInt>& entry = reinterpret_cast<VirtualEntry<ParserReadInt>*>(parser->virtualTable)[46];
-    if (entry.call(reinterpret_cast<char*>(parser) + entry.adjustment, lbl_8025DEE4, &type)) {
-        self->type = type + 1;
-        return 1;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF68)) {
+        result = 1;
+    } else {
+        const VirtualEntry<ParserReadInt>& entry = reinterpret_cast<VirtualEntry<ParserReadInt>*>(parser->virtualTable)[46];
+        if (entry.call(reinterpret_cast<char*>(parser) + entry.adjustment, lbl_8025DEE4, &type)) {
+            result = 1;
+            self->type = type + 1;
+        } else {
+            result = fn_800588B4(self, parser);
+        }
     }
-    return fn_800588B4(self, parser);
+    return result;
 }
 
 // CLinkEventToChangeChannel::CLinkEventToChangeChannel
@@ -509,7 +523,8 @@ int fn_8006D4B4(CLinkEventToSpawnParticle* self, CTextFileParser* parser) {
 CLinkEventToBounceParticle* fn_8006D510(CLinkEventToBounceParticle* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9668;
-    self->normalMultiplier = self->tangentMultiplier = lbl_802606D8;
+    self->normalMultiplier = lbl_802606D8;
+    self->tangentMultiplier = lbl_802606D8;
     return self;
 }
 
@@ -541,7 +556,8 @@ CLinkEventToShakeScreen* fn_8006D610(CLinkEventToShakeScreen* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9638;
     self->time = lbl_802606DC;
-    self->inTime = self->outTime = lbl_802606E0;
+    self->inTime = lbl_802606E0;
+    self->outTime = lbl_802606E0;
     self->magnitude = lbl_802606E4;
     self->radius = lbl_802606E0;
     self->edgeMagnitude = lbl_802606E0;
@@ -660,7 +676,8 @@ CLinkEventToFlashScreen* fn_8006DAD4(CLinkEventToFlashScreen* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9578;
     self->time = lbl_802606F0;
-    self->fadeInTime = self->fadeOutTime = lbl_802606F4;
+    self->fadeInTime = lbl_802606F4;
+    self->fadeOutTime = lbl_802606F4;
     self->radius = lbl_802606F8;
     return self;
 }
@@ -701,10 +718,10 @@ CLinkEventToForceImpulse* fn_8006DCB4(CLinkEventToForceImpulse* self) {
     self->force.x = lbl_802606FC;
     self->force.y = lbl_802606FC;
     self->force.z = lbl_80260700;
-    self->types = 0;
     self->radius = lbl_80260700;
     self->centerScale = lbl_80260704;
     self->edgeScale = lbl_80260700;
+    self->types = 0;
     self->verticalDirection = 0;
     self->nudgeKind = 0;
     self->nudgePower = lbl_80260700;
@@ -902,8 +919,8 @@ CLinkEventToFinger* fn_8006E560(CLinkEventToFinger* self) {
     self->virtualTable = lbl_802A93F8;
     self->name.Construct();
     self->level.Construct();
-    self->kind = 0;
     self->option = 0;
+    self->kind = 0;
     return self;
 }
 
@@ -1119,7 +1136,9 @@ int fn_8006EDC0(CActorGroupLinkEvent* self, CTextFileParser* parser) {
 CTimeWarpLinkEvent* fn_8006EE1C(CTimeWarpLinkEvent* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A92A8;
-    self->duration = self->change = self->offset = lbl_80260714;
+    self->duration = lbl_80260714;
+    self->change = lbl_80260714;
+    self->offset = lbl_80260714;
     return self;
 }
 
@@ -1159,12 +1178,15 @@ CLinkEventToChangeController* fn_8006EF74(CLinkEventToChangeController* self) {
 
 // CLinkEventToChangeController::ParseProperty
 int fn_8006EFC0(CLinkEventToChangeController* self, CTextFileParser* parser) {
+    int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F6D8)) {
+        result = 1;
         if (self->controller > 8)
             self->controller = -1;
-        return 1;
+    } else {
+        result = fn_800588B4(self, parser);
     }
-    return fn_800588B4(self, parser);
+    return result;
 }
 
 // CFocusLinkEvent::CFocusLinkEvent
@@ -1450,9 +1472,9 @@ int fn_8006FAD8(CLinkEventToChangeKeySequence* self, CTextFileParser* parser) {
 CLinkEventRegisterToSpringManager* fn_8006FB34(CLinkEventRegisterToSpringManager* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9098;
-    self->springId = 0;
     self->mass = lbl_8026072C;
     self->damping = lbl_80260730;
+    self->springId = 0;
     return self;
 }
 
