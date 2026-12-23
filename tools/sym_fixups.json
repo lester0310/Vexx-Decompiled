@@ -6357,5 +6357,43 @@
    "CGame__RemoveThreading",
    "CGame::RemoveThreading"
   ]
+ ],
+ "link_events_part2.o": [
+  [
+   "Apply__C26CLinkEventToDisplayMessageP9CParticle",
+   "CLinkEventToDisplayMessage::Apply"
+  ],
+  [
+   "Apply__C24CLinkEventToForceImpulseP6CActorN21",
+   "CLinkEventToForceImpulse::Apply"
+  ],
+  [
+   "Apply__C24CPublicSettingsLinkEventP6CActorN21",
+   "CPublicSettingsLinkEvent::Apply"
+  ],
+  [
+   "SetActions__20CMemoryUnitLinkEventiPCc",
+   "CMemoryUnitLinkEvent::SetActions"
+  ],
+  [
+   "Apply__C28CWidgetSubstitutionLinkEventP6CActorN21",
+   "CWidgetSubstitutionLinkEvent::Apply"
+  ],
+  [
+   "Apply__C18CLanguageLinkEventP6CActorN21",
+   "CLanguageLinkEvent::Apply"
+  ],
+  [
+   "SetLanguage__5CGamei",
+   "CGame::SetLanguage"
+  ],
+  [
+   "AddTextSubstitution__7CWidgetP17CTextSubstitution",
+   "CWidget::AddTextSubstitution"
+  ],
+  [
+   "Unload__10CTextGroup",
+   "CTextGroup::Unload"
+  ]
  ]
 }
