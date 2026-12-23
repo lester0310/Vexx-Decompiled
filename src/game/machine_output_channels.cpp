@@ -51,25 +51,36 @@ inline void SetLength(vector3& v, float length) {
     float scale = current > 0.0f ? length / current : 0.0f;
     v *= scale;
 }
-inline void SetModulatorValue(int category, float value) { AAA_CategorySetModulatorValue(category, 0, Clamp(value, 0.0f, 1.0f)); }
+inline void SetModulatorValue(int category, float value) {
+    value = Clamp(value, 0.0f, 1.0f);
+    AAA_CategorySetModulatorValue(category, 0, value);
+}
 // Keeps an angle in a range that may cross zero. A range without a size does not limit it.
 inline float ClampAngle(float angle, float low, float high) {
     if (low >= high)
         return angle;
-    if (low >= 0.0f) {
-        angle = x_ModAngle__Ff(angle);
-        return Clamp(angle, low, high);
-    }
+    if (low >= 0.0f)
+        return Clamp(x_ModAngle__Ff(angle), low, high);
     if (high <= 0.0f) {
-        angle = x_ModAngle__Ff(angle);
-        if (angle != 0.0f)
-            angle -= 6.2831855f;
-        return Clamp(angle, low, high);
+        float negative = x_ModAngle__Ff(angle);
+        if (negative != 0.0f)
+            negative -= 6.2831855f;
+        return Clamp(negative, low, high);
     }
-    angle = x_ModAngle2__Ff(angle);
-    low = x_ModAngle2__Ff(low);
-    high = x_ModAngle2__Ff(high);
-    return Clamp(angle, low, high);
+    float signedAngle = x_ModAngle2__Ff(angle);
+    float signedLow = x_ModAngle2__Ff(low);
+    float signedHigh = x_ModAngle2__Ff(high);
+    return Clamp(signedAngle, signedLow, signedHigh);
+}
+// Radians for the angle, degrees for the change and the limits
+inline float AddToAngle(float angle, float change, float low, float high) {
+    return ClampAngle(angle + ToRadians(change), ToRadians(low), ToRadians(high));
+}
+inline void AddWithin(float& number, float change, float low, float high) { number = Clamp(number + change, low, high); }
+// Changes the part of a vector that is along a direction
+inline void AddAlong(vector3& v, const vector3& direction, float change, float low, float high) {
+    float along = Dot(v, direction);
+    v += direction * (Clamp(along + change, low, high) - along);
 }
 inline float ModulatorValue(int category) {
     float value;
@@ -437,7 +448,7 @@ void CMachinePartFormula::SetChannel(CActor& actor, OutputChannelType channel, f
         level.m_fog.SetBlue(value);
         break;
     case kFogGray:
-        level.m_fog.SetColor(value, value, value);
+        level.m_fog.SetGray(value);
         break;
     case kStrength:
         actor.SetStrength(value);
@@ -723,12 +734,9 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
         fog.SetBlue(fog.m_color.b + value);
         break;
     }
-    case kFogGray: {
-        CFog& fog = level.m_fog;
-        float gray = fog.m_color.r + value;
-        fog.SetColor(gray, gray, gray);
+    case kFogGray:
+        level.m_fog.SetGray(level.m_fog.Gray() + value);
         break;
-    }
     case kStrength:
         actor.SetStrength(actor.Strength() + value);
         break;
@@ -881,49 +889,37 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
     }
     case kLocalX: {
         vector3 position = actor.Position();
-        {
-            vector3 axis = actor.XAxisInWorld();
-            float along = Dot(position, axis);
-            position += axis * (Clamp(along + value, minimum, maximum) - along);
-        }
+        AddAlong(position, actor.XAxisInWorld(), value, minimum, maximum);
         actor.AddMovementTowards(position);
         break;
     }
     case kLocalY: {
         vector3 position = actor.Position();
-        {
-            vector3 axis = actor.YAxisInWorld();
-            float along = Dot(position, axis);
-            position += axis * (Clamp(along + value, minimum, maximum) - along);
-        }
+        AddAlong(position, actor.YAxisInWorld(), value, minimum, maximum);
         actor.AddMovementTowards(position);
         break;
     }
     case kLocalZ: {
         vector3 position = actor.Position();
-        {
-            vector3 axis = actor.ZAxisInWorld();
-            float along = Dot(position, axis);
-            position += axis * (Clamp(along + value, minimum, maximum) - along);
-        }
+        AddAlong(position, actor.ZAxisInWorld(), value, minimum, maximum);
         actor.AddMovementTowards(position);
         break;
     }
     case kAngleX: {
         radian3 angles = actor.Angles();
-        angles.x = ClampAngle(actor.Angles().x + ToRadians(value), ToRadians(minimum), ToRadians(maximum));
+        angles.x = AddToAngle(actor.Angles().x, value, minimum, maximum);
         actor.TurnTo(angles);
         break;
     }
     case kAngleY: {
         radian3 angles = actor.Angles();
-        angles.y = ClampAngle(actor.Angles().y + ToRadians(value), ToRadians(minimum), ToRadians(maximum));
+        angles.y = AddToAngle(actor.Angles().y, value, minimum, maximum);
         actor.TurnTo(angles);
         break;
     }
     case kAngleZ: {
         radian3 angles = actor.Angles();
-        angles.z = ClampAngle(actor.Angles().z + ToRadians(value), ToRadians(minimum), ToRadians(maximum));
+        angles.z = AddToAngle(actor.Angles().z, value, minimum, maximum);
         actor.TurnTo(angles);
         break;
     }
@@ -975,28 +971,13 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
         actor.EditVelocity().z += value;
         break;
     case kLocalVelocityX:
-        {
-            vector3& velocity = actor.EditVelocity();
-            vector3 axis = actor.XAxisInWorld();
-            float along = Dot(velocity, axis);
-            velocity += axis * (Clamp(along + value, minimum, maximum) - along);
-        }
+        AddAlong(actor.EditVelocity(), actor.XAxisInWorld(), value, minimum, maximum);
         break;
     case kLocalVelocityY:
-        {
-            vector3& velocity = actor.EditVelocity();
-            vector3 axis = actor.YAxisInWorld();
-            float along = Dot(velocity, axis);
-            velocity += axis * (Clamp(along + value, minimum, maximum) - along);
-        }
+        AddAlong(actor.EditVelocity(), actor.YAxisInWorld(), value, minimum, maximum);
         break;
     case kLocalVelocityZ:
-        {
-            vector3& velocity = actor.EditVelocity();
-            vector3 axis = actor.ZAxisInWorld();
-            float along = Dot(velocity, axis);
-            velocity += axis * (Clamp(along + value, minimum, maximum) - along);
-        }
+        AddAlong(actor.EditVelocity(), actor.ZAxisInWorld(), value, minimum, maximum);
         break;
     case kAngularVelocityX:
         actor.AngularVelocity().x = Clamp(actor.AngularVelocity().x + ToRadians(value), minimum, maximum);
@@ -1046,12 +1027,9 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
         fog.SetBlue(Clamp(fog.m_color.b + value, minimum, maximum));
         break;
     }
-    case kFogGray: {
-        CFog& fog = level.m_fog;
-        float gray = Clamp(fog.m_color.r + value, minimum, maximum);
-        fog.SetColor(gray, gray, gray);
+    case kFogGray:
+        level.m_fog.SetGray(Clamp(level.m_fog.Gray() + value, minimum, maximum));
         break;
-    }
     case kStrength:
         actor.SetStrength(Clamp(actor.Strength() + value, minimum, maximum));
         break;
@@ -1159,22 +1137,22 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
         SetModulatorValue(5, Clamp(ModulatorValue(5) + value, minimum, maximum));
         break;
     case kTuning0:
-        level.m_tuning->m_values[0] = Clamp(level.m_tuning->m_values[0] + value, minimum, maximum);
+        AddWithin(level.m_tuning->m_values[0], value, minimum, maximum);
         break;
     case kTuning4:
-        level.m_tuning->m_values[1] = Clamp(level.m_tuning->m_values[1] + value, minimum, maximum);
+        AddWithin(level.m_tuning->m_values[1], value, minimum, maximum);
         break;
     case kTuning8:
-        level.m_tuning->m_values[2] = Clamp(level.m_tuning->m_values[2] + value, minimum, maximum);
+        AddWithin(level.m_tuning->m_values[2], value, minimum, maximum);
         break;
     case kTuning12:
-        level.m_tuning->m_values[3] = Clamp(level.m_tuning->m_values[3] + value, minimum, maximum);
+        AddWithin(level.m_tuning->m_values[3], value, minimum, maximum);
         break;
     case kTuning16:
-        level.m_tuning->m_values[4] = Clamp(level.m_tuning->m_values[4] + value, minimum, maximum);
+        AddWithin(level.m_tuning->m_values[4], value, minimum, maximum);
         break;
     case kTuning20:
-        level.m_tuning->m_values[5] = Clamp(level.m_tuning->m_values[5] + value, minimum, maximum);
+        AddWithin(level.m_tuning->m_values[5], value, minimum, maximum);
         break;
     }
 }

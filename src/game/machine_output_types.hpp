@@ -74,6 +74,8 @@ public:
     void SetNearest(float nearest) { SetDistances(nearest, m_farthest); }
     void SetFarthest(float farthest) { SetDistances(m_nearest, farthest); }
     void SetColor(float red, float green, float blue) __asm__("fn_80126278");
+    void SetGray(float gray) { SetColor(gray, gray, gray); }
+    float Gray() const { return m_color.r; }
     void SetRed(float red) __asm__("fn_801262E0");
     void SetGreen(float green) __asm__("fn_80126344");
     void SetBlue(float blue) __asm__("fn_801263A0");
