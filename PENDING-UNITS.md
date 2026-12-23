@@ -11,11 +11,9 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [!] player_cliff_detection | 100.0% | 0/1 fn | 1.1 KB | next: `fn_8016859C` 100.0% (1.1 KB) | blocked: frame-slot
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] actor_health_events | 99.9% | 2/3 fn | 188 B | next: `fn_800D416C` 99.8% (120 B)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
-- [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] actor_collision_dispatch | 83.5% | 1/2 fn | 104 B | next: `fn_800D3EE8` 76.1% (72 B)
@@ -58,7 +56,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] collision_spatial_traversal_suite | 1.5% | 4/106 fn | 25.4 KB | next: `fn_80118368` 50.0% (8 B)
 - [ ] enemies_minigame_ai_camera | 1.5% | 9/64 fn | 16.0 KB | next: `fn_801F0F4C` 20.0% (20 B)
-- [ ] actor_spatial_grid_morph_suite | 1.5% | 38/280 fn | 86.3 KB | next: `fn_800DDB44` 14.3% (28 B)
+- [ ] actor_spatial_grid_morph_suite | 1.5% | 38/255 fn | 78.2 KB | next: `fn_800DDB44` 14.3% (28 B)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] scene_level_management_suite | 1.4% | 5/227 fn | 55.4 KB | next: `fn_80044D1C` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.4% | 11/195 fn | 59.8 KB | next: `fn_800EED28` 12.5% (32 B)
@@ -67,6 +65,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
 - [ ] water_mesh_simulation | 0.9% | 0/59 fn | 24.9 KB | next: `fn_8020E6BC` 20.0% (20 B)
 - [ ] enemies_cghost | 0.9% | 0/28 fn | 12.1 KB | next: `fn_801C9B84` 3.1% (128 B) | PS2 name: `CShadowCreep::ShouldHide` (high)
+- [ ] actor_grid_setup | 0.8% | 0/15 fn | 7.1 KB | next: `fn_800D8A10` 6.7% (60 B)
 - [ ] enemies_wallclimber_dialog_countdown | 0.8% | 0/42 fn | 18.7 KB | next: `fn_801E86C4` 50.0% (8 B) | PS2 name: `CCountdownDisplay::SetStartTime` (high)
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
