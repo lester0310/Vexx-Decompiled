@@ -53,7 +53,7 @@ extern const int lbl_80268ADC, lbl_80268AE0, lbl_80268AE4, lbl_80268AE8, lbl_802
 void* __nw__FUi(unsigned int size);
 void* __nw__19CGameClassAllocatorUi(unsigned int size);
 void __dl__19CGameClassAllocatorPv(void* memory);
-void __as__Q25x_std6stringFPCc(LinkString* string, const char* text);
+LinkString* __as__Q25x_std6stringFPCc(LinkString* string, const char* text);
 void __ct__Q25x_std6stringFRCQ25x_std6string(LinkString* string, const LinkString* source);
 void fn_80015884(LinkString* result, const char* format, ...);
 void NarrateLink__5CGameFP6CActorPCce(CGame* game, CActor* actor, const char* format, ...);
@@ -87,7 +87,7 @@ void fn_80051B6C(CLevel* level, float red, float green, float blue, float alpha,
                  float fadeOutTime, float radius, const LinkVector3* position, const void* camera);
 void fn_80065FE8(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3* position);
 CActor* fn_80124208(void* memory, const char* text, float time);
-void __ct__12CHistoryItemFv(CHistoryItem* item);
+CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* item);
 int fn_80045EFC(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
 void fn_8004F5E0(CLevel* level, const char* name);
 void fn_80051EB4(CLevel* level, const char* name);
