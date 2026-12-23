@@ -88,6 +88,14 @@ struct CActorSpecialties {
     LinkTimerCounters* counters;
 };
 
+// An owning pointer. The accessors of CActor test it through IsNull().
+struct SpecialtiesPtr {
+    CActorSpecialties* target;
+
+    bool IsNull() const { return target == 0; }
+    CActorSpecialties* operator->() const { return target; }
+};
+
 class CMesh {
 public:
     char unknown00[0x58];
@@ -148,7 +156,7 @@ public:
     char unknown78[0x184];
     void* typeInfo;
     char unknown200[0xC];
-    CActorSpecialties* specialties;
+    SpecialtiesPtr specialties;
     char unknown210[0x50];
 
     bool Has(unsigned int mask) const { return (flags & mask) != 0; }
@@ -178,15 +186,15 @@ public:
 };
 
 inline int CActor::HistoryId() const {
-    return specialties != 0 ? specialties->historyId : 0;
+    return specialties.IsNull() ? 0 : specialties->historyId;
 }
 inline CPathFollower* CActor::PathFollower() const {
-    return specialties != 0 ? specialties->pathFollower : 0;
+    return specialties.IsNull() ? 0 : specialties->pathFollower;
 }
 inline void* CActor::KeySequence() const {
-    return specialties != 0 ? specialties->keySequence : 0;
+    return specialties.IsNull() ? 0 : specialties->keySequence;
 }
-inline LinkTimerCounters* CActor::Counters() const { return specialties != 0 ? specialties->counters : 0; }
+inline LinkTimerCounters* CActor::Counters() const { return specialties.IsNull() ? 0 : specialties->counters; }
 
 // A volume that is a fixed value (channel 0) or follows one of the calculator channels of the level.
 struct LinkVolume {

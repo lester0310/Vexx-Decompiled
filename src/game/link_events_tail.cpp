@@ -290,8 +290,8 @@ void fn_80069708(const CLinkEventToChangeKeySequence* self, CActor* source, CAct
         LogWarning__5CGameFPCce(_g_Game, "Target of 'Key sequence' event was not set up with a key sequence.");
         return;
     }
-    int completed = 0;
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Key sequence");
+    int completed = 0;
     void* keys = target->KeySequence();
     if (self->changes & 2) {
         fn_800FEA58(keys, 0);
@@ -327,7 +327,7 @@ class CStreamingFiles {
 public:
     char unknown00[0x6C];
     virtual void reserved01();
-    virtual int OpenStream(int stream);
+    virtual int OpenStream(int stream, const char* name);
 };
 
 struct CStreamingVideoManager {
@@ -356,7 +356,7 @@ void fn_80069864(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* ta
         if (self->fileName.IsEmpty()) {
             fn_80084544(videos);
         } else {
-            videos->stream = _g_Game->files->OpenStream(_g_Game->videoStream);
+            videos->stream = _g_Game->files->OpenStream(_g_Game->videoStream, self->fileName.data);
             if (fn_80084344(videos, self->fileName.data, volume)) {
                 fn_800520A0(target->level);
             } else {
