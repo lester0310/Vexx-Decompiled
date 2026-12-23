@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - CNavData: the navigation graph of a level and its A* path search
-// Address: 0x800756FC - 0x800769AC. The static initializer (0x800761D0, 0x80076980) is not written yet.
+// Address: 0x800756FC - 0x800769AC, 29 functions with the static initializer (0x800761D0, 0x80076980).
 #include "game/materials_paths_types.hpp"
 #include "game/nav_types.hpp"
 
@@ -81,10 +81,12 @@ extern "C" {
 void* x_memset__FPvii(void* block, int value, int size);
 void fn_8022F7B8(void* list);
 extern float lbl_802A4AD8;
-extern float lbl_803078FC;
 }
 
 inline float Square(float value) { return value * value; }
+
+// Weight of the distance to the goal in the A* estimate, for squared distances.
+float lbl_803078FC = Square(lbl_802A4AD8);
 
 inline float DistanceSquared(const vector3& a, const vector3& b) {
     float x = a.x - b.x;
@@ -270,14 +272,22 @@ void CNavData::SetupNegotiatedLink(CNavLink* link, CLevel* level) const {
         link->m_Actor.link(closestActor);
 }
 
-CNavData::CNavData() { Init(); }
+// This file's copy of a string from an inline function of the resource header. Nothing here uses it.
+extern "C" const char lbl_80260D74[] = "Blocking on an async load for CRC=%x.\n";
 
-CNavData::~CNavData() {
+// Retail emits the functions from here on after the static initializer. They are inline functions, and the pragmas make
+// this file their home (normal globals in .text, not linkonce copies).
+#pragma implementation
+#pragma interface
+
+inline CNavData::CNavData() { Init(); }
+
+inline CNavData::~CNavData() {
     ClearNodesAndLinks();
     ClearGoalNodes();
 }
 
-void CNavData::Init() {
+inline void CNavData::Init() {
     ClearNodesAndLinks();
     ClearGoalNodes();
     m_FoundGoal = -1;
@@ -285,7 +295,7 @@ void CNavData::Init() {
     m_TestLink = -1;
 }
 
-void CNavData::Setup(CLevel* level) {
+inline void CNavData::Setup(CLevel* level) {
     for (int i = 0; i < GetLinkCount(); ++i) {
         CNavLink* link = GetLink(i);
         if (link->Slot4())
@@ -295,7 +305,7 @@ void CNavData::Setup(CLevel* level) {
     }
 }
 
-void CNavData::Update(float elapsed, CLevel* level) {
+inline void CNavData::Update(float elapsed, CLevel* level) {
     m_TestTime += elapsed;
     if (m_TestTime > 2.0f) {
         m_TestTime = 0.0f;
@@ -312,7 +322,7 @@ void CNavData::Update(float elapsed, CLevel* level) {
     }
 }
 
-void CNavData::ClearNodesAndLinks() {
+inline void CNavData::ClearNodesAndLinks() {
     int i = 0;
     int count = GetNodeCount();
     for (; i < count; ++i)
@@ -323,22 +333,22 @@ void CNavData::ClearNodesAndLinks() {
         delete GetLink(i);
 }
 
-void CNavData::ClearGoalNodes() { fn_8022F7B8(&m_Goals); }
+inline void CNavData::ClearGoalNodes() { fn_8022F7B8(&m_Goals); }
 
-int CNavData::GetNodeCount() const { return NodeTotal(); }
+inline int CNavData::GetNodeCount() const { return NodeTotal(); }
 
-int CNavData::GetLinkCount() const { return m_Links.size(); }
+inline int CNavData::GetLinkCount() const { return m_Links.size(); }
 
-CNavNode* CNavData::GetNode(int index) const { return NodeAt(index); }
+inline CNavNode* CNavData::GetNode(int index) const { return NodeAt(index); }
 
-CNavLink* CNavData::GetLink(int index) const { return LinkAt(index); }
+inline CNavLink* CNavData::GetLink(int index) const { return LinkAt(index); }
 
-void CNavData::AddGoalNode(int node) {
+inline void CNavData::AddGoalNode(int node) {
     m_Goals.push_back(node);
     NodeAt(node)->SetGoal(1);
 }
 
-void CNavData::ClearPathfindData() {
+inline void CNavData::ClearPathfindData() {
     for (int i = 0; i < NodeTotal(); ++i)
         NodeAt(i)->ClearPathfindData();
     fn_8022F7B8(&m_Goals);
@@ -347,9 +357,9 @@ void CNavData::ClearPathfindData() {
     m_ClosestNode = -1;
 }
 
-void CNavData::PushNodeOnOpen(CNavNode* node) { node->m_State = 1; }
+inline void CNavData::PushNodeOnOpen(CNavNode* node) { node->m_State = 1; }
 
-int CNavData::PopNodeFromOpen() {
+inline int CNavData::PopNodeFromOpen() {
     CNavNode* foundNode = 0;
     float lowest = -1.0f;
     int found = -1;
@@ -368,11 +378,11 @@ int CNavData::PopNodeFromOpen() {
     return found;
 }
 
-void CNavData::PushNodeOnClosed(CNavNode* node) { node->m_State = 2; }
+inline void CNavData::PushNodeOnClosed(CNavNode* node) { node->m_State = 2; }
 
-void CNavData::RemoveNodeFromClosed(CNavNode* node) { node->m_State = 0; }
+inline void CNavData::RemoveNodeFromClosed(CNavNode* node) { node->m_State = 0; }
 
-int CNavData::AnyNodesInOpen() {
+inline int CNavData::AnyNodesInOpen() {
     for (int i = 0; i < NodeTotal(); ++i) {
         if (NodeAt(i)->IsOpen())
             return 1;
@@ -380,7 +390,7 @@ int CNavData::AnyNodesInOpen() {
     return 0;
 }
 
-int CNavData::GetClosestNode(const vector3& position) const {
+inline int CNavData::GetClosestNode(const vector3& position) const {
     float closest = 9999999.0f;
     int found = -1;
     for (int i = 0; i < NodeTotal(); ++i) {
@@ -394,7 +404,7 @@ int CNavData::GetClosestNode(const vector3& position) const {
     return found;
 }
 
-int CNavData::GetClosest2DNode(const vector3& position) const {
+inline int CNavData::GetClosest2DNode(const vector3& position) const {
     float closest = 9999999.0f;
     int found = -1;
     for (int i = 0; i < NodeTotal(); ++i) {

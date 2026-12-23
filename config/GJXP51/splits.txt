@@ -645,7 +645,12 @@ game/link_events_part2.cpp:
 	.rodata     start:0x802606B4 end:0x8026073C
 
 game/scene_materials_navigation_suite.cpp:
-	.text       start:0x800708D8 end:0x800769AC
+	.text       start:0x800708D8 end:0x800756FC
+
+game/nav_data.cpp:
+	.text       start:0x800756FC end:0x800769AC
+	.rodata     start:0x80260D04 end:0x80260DB8
+	.bss        start:0x803078FC end:0x80307900
 
 game/nav_link.cpp:
 	.text       start:0x800769AC end:0x80076C80

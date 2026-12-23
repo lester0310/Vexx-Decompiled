@@ -6367,6 +6367,15 @@
   [
    "_vt.8CNavData",
    "lbl_802A9DE8"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800761D0"
+  ],
+  [
+   "_GLOBAL_.I.DoAStarPathfind__8CNavDataiP6CActor",
+   "fn_80076980",
+   "ctor"
   ]
  ],
  "nav_link.o": [
