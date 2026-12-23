@@ -27,14 +27,10 @@ struct vector3 {
     float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
     vector3 Cross(const vector3& v) const { return vector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x); }
     float Length() const { return x_sqrt__Ff(x * x + y * y + z * z); }
-    void SetLength(float length) {
-        float current = Length();
-        float scale;
-        if (current > 0.0f)
-            scale = length / current;
-        else
-            scale = 0.0f;
-        *this *= scale;
+    bool SetLength(float newLength) {
+        float length = Length();
+        *this *= length > 0.0f ? newLength / length : 0.0f;
+        return length > 0.0f;
     }
 };
 
@@ -134,21 +130,25 @@ struct CPlayerObject : CActor {
 };
 
 inline void CPlayerObject::TurnToDesiredYaw(float maxTurn) {
+    float turn = maxTurn;
     if (m_yawChange != 0.0f) {
         radian3 rotations = Rotations();
         float yaw = rotations.y;
-        m_yawChange = x_ModAngle2__Ff(m_yawChange);
-        if (maxTurn != 0.0f) {
-            if (Abs(m_yawChange) > maxTurn) {
-                float turn = m_yawChange < 0.0f ? -maxTurn : maxTurn;
-                m_yawChange -= turn;
-                yaw += turn;
+        float change = x_ModAngle2__Ff(m_yawChange);
+        m_yawChange = change;
+        if (turn != 0.0f) {
+            if (Abs(change) > turn) {
+                if (change < 0.0f) {
+                    maxTurn = -turn;
+                }
+                m_yawChange = change - maxTurn;
+                yaw += maxTurn;
             } else {
-                yaw += m_yawChange;
+                yaw += change;
                 m_yawChange = 0.0f;
             }
         } else {
-            yaw += m_yawChange;
+            yaw += change;
         }
         rotations.y = yaw;
         SetRotations__6CActorFRC7radian3(this, rotations);
