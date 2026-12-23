@@ -18,6 +18,7 @@ class string {
 public:
     string(const char* text);
     void reserve(uint count);
+    void resize(uint count, char value);
 private:
     struct Header {
         uint length;

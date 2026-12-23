@@ -11,19 +11,14 @@ levers: []
 
 ## Summary
 
-Matched (31/31) with a documented asm-pin exception.
+Matched (31/31) with no asm pins.
 
 ## Attempts
 
 - 2026-12-18: pin-removal probes (see Exception). Kept the pins by decision.
 - 2026-12-22: recheck: about 300 more forms with the real class, all 1 pair off at best (`subf r5` and `mr r4`, 31 instructions). Signedness and return type of `x_memset`, helpers, named and reassigned counts do not change it. The pin stays.
+- 2026-12-22: **pin and constraint removed, 31/31.** `uint extra = count - length;` stands before `reserve(count)`. combine never moves an insn across a call, so the subtraction keeps its own register and its longer dependency chain puts it before `mr r4`. After the call, about 300 forms gave the swapped pair. All gates pass (DOL SHA-1 OK).
 
-## Exception: asm pins kept (2026-12-18)
+## Exception: removed (2026-12-22)
 
-Decision: keep the source-level asm pins; no source change. AGENTS.md's no-pin rule
-covers new and edited source, so this unit stays as it is until it is edited.
-
-Empty constraint `"+r"(count)` and pin `r30` on `old_length`. Without the constraint: 29/31 at 0x34 (`subf` vs `mr r4,r28` order); eight statement and argument orders and an int alias all fail.
-
-Tracked in `tools/lint_fakes.py` (`LEGACY_PIN_EXCEPTIONS`). Session note:
-`analysis-notes/sessions/2026-12-18-lint-fakes-first-run.md`.
+The unit had asm pins or constraints, kept by decision on 2026-12-18. They are gone, and the `LEGACY_PIN_EXCEPTIONS` list is empty.

@@ -14,6 +14,8 @@ Every exception that the project owner had approved was checked against the rule
 | `fn_801b2c84` | pins `r9`, `r11`, statement expressions | An inline accessor `Kind()` that tests for null |
 | `x_string_cstr_ctor` | pin `r3` | `x_std::string` with an inline `New()` (`x_std_string.hpp`) |
 | `x_string_reserve` | pins, five empty constraints | The same class; see the unit page |
+| `x_string_resize` | pin, empty constraint | The same class, with the difference computed before `reserve()` |
+| `collision_octree_load_faces` | seven empty constraints, two pins | Real classes, a 13-byte packed face and an indexed loop; see the unit page |
 | `sn_debugger_stub`, `fn_80003910` | assembly | An empty C++ function: it is one `blr` |
 
 ## Kept
@@ -28,8 +30,6 @@ Every exception that the project owner had approved was checked against the rule
 | `sn_heap_grow` | `-G8` | 29 of 28 instructions. `__attribute__((section(".sbss")))` on `lbl_8031FF80` matches without the flag. The flag stays: it is how the library was built, and the attribute would be a GNU extension in the source | Replace the function: it uses the console's memory |
 | `sn_va_arg` | CodeWarrior | 57 of 61 instructions with ProDG | Replace with `<stdarg.h>` |
 | `sdk_mtx` | GC/1.2.5 | `fn_800300A0` fails with 1.2.5n, the other seven match | Rewrite the matrix functions |
-| `collision_octree_load_faces` | empty constraints | Best clean form: 49 instructions differ. Open | None, but the constraints must go: other compilers may reject the register names |
-| `x_string_resize` | pin, empty constraint | One pair of instructions swapped (`subf r5` / `mr r4`) after about 300 forms. Open | The same |
 
 ## Reviewed, not compiled again
 

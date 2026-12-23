@@ -1,79 +1,123 @@
-// Face loading candidate; retained as NonMatching until object comparison passes.
-struct Init1 { volatile int a; Init1():a(0) {} };
-struct FaceLoaderState;
-struct InitBlock {
-    long long u64; char gap[8]; int z30; char tail[12];
-    InitBlock(FaceLoaderState* s) {
-        register long long z __asm__("r9") = 0;
-        __asm__("" : "+r"(z) : "r"(s));
-        u64 = z;
-        register int r30 __asm__("r30") = 0;
-        z30 = r30;
+// 0x8011E4E4 (0x1F4 bytes): reads the faces of a collision octree from an IFF file.
+// The names of the types and members are ours, except CGame.
+typedef unsigned int uint;
+
+class Vertex;
+
+class IffFile {
+public:
+    int name;                               // 0
+    int chunkLength();
+    void readS32(int* values, int count);
+    void readBytes(void* destination, int count);
+};
+
+class CGame {
+public:
+    void LogWarning(const char* format, ...);
+};
+
+void* operator new[](uint size);
+
+extern "C" {
+extern int lbl_802A64B8;                    // number of warnings about the faces
+extern CGame* _g_Game;
+extern const char lbl_8026DF70[];           // text of the warning
+void* x_memcpy_pointer(void* destination, const void* source, int count);
+void x_DumpHeapInfo2();
+const int& fn_8022F1F8(const int& a, const int& b);     // x_min
+}
+
+template <class T> void fill(T* first, T* last, const T& value);
+
+// Not read here. Only its constructor leaves instructions; the layout looks like a timer.
+struct Timer {
+    long long total;                        // 0
+    long long start;                        // 8
+    int running;                            // 16
+    int samples;                            // 20
+    int unknown24[2];
+
+    Timer() {
+        total = 0;
+        running = 0;
     }
 };
-struct LoadedFace { char bytes[28]; LoadedFace() {} };
-struct FaceLoaderState {
-    int vertexCount, faceCount, nodeCount, faceListCount;
-    void* vertices;
-    LoadedFace** faceBlocks;
-    int faceBlockCount;
-    char unknown1c[0x40];
-    int faceUsageCount, faceUsageBytes;
+
+// A face as it is in the file, without padding. Touch() is an empty function in the retail game.
+struct PackedFace {
+    char bytes[13];
+
+    PackedFace() { Touch(); }
+    void Touch();
+    void Set(const PackedFace* source) { x_memcpy_pointer(this, source, sizeof(PackedFace)); }
 };
-extern int chunkLength(void*) __asm__("chunkLength__3IffFv");
-extern void readCount(void*, int*, int) __asm__("readS32_pointer");
-extern void readBytes(void*, void*, int) __asm__("readS32__3IffFPii");
-extern void* allocateArray(unsigned) __asm__("__nwa__FUiPCci");
-extern void fillPointers(LoadedFace**, LoadedFace**, LoadedFace* const*) __asm__("fn_802477C8");
-extern const int& minimum(const int&, const int&) __asm__("fn_8022F1F8");
-extern void emptyHelper(void*) __asm__("fn_80247728");
-struct Packed { char bytes[16]; Packed(){ emptyHelper(this); } };
-struct Scratch { char bytes[16]; Scratch() { emptyHelper(this); } ~Scratch() { emptyHelper(this); } };
-extern void copyBytes(void*, const void*, unsigned) __asm__("x_memcpy_pointer");
-extern void loadFace(LoadedFace*, const void*, const void*) __asm__("fn_8011D854");
-extern void dumpHeap() __asm__("x_DumpHeapInfo2");
-extern int warningCount __asm__("lbl_802A64B8");
-extern void* game __asm__("_g_Game");
-extern char warningText[] __asm__("lbl_8026DF70");
-extern void logWarning(void*, const char*, ...) __asm__("LogWarning__5CGameFPCce");
-extern "C" void fn_8011E4E4(FaceLoaderState* self, void* iff)
+struct ScopedFace : PackedFace {
+    ~ScopedFace() { Touch(); }
+};
+
+struct Face {
+    char bytes[28];
+
+    Face() {}
+    void Load(const PackedFace& packed, const Vertex* vertices);
+};
+
+class CollisionOctree {
+public:
+    void LoadFaces(IffFile& iff);
+private:
+    enum { FACES_PER_BLOCK = 5357 };        // 28 bytes each: just under 150,000 bytes
+
+    int vertexCount;                        // 0
+    int faceCount;                          // 4
+    int nodeCount;                          // 8
+    int faceListCount;                      // 12
+    Vertex* vertices;                       // 16
+    Face** faceBlocks;                      // 20
+    int faceBlockCount;                     // 24
+    char unknown28[64];
+    int facesInUse;                         // 92
+    int faceBytesInUse;                     // 96
+};
+
+void CollisionOctree::LoadFaces(IffFile& iff)
 {
-    InitBlock init(self);
-    __asm__("" : "+r"(iff) : "r"(init.u64));
-    chunkLength(iff);
-    __asm__ volatile("");
-    int block = 0;
-    __asm__ volatile("" : "+r"(block));
+    Timer timer;
+    iff.chunkLength();
     int count;
-    readCount(iff, &count, 1);
-    self->faceCount = count;
-    self->faceBlockCount = (count + 5356) / 5357;
-    self->faceBlocks = (LoadedFace**)allocateArray(self->faceBlockCount * 4);
-    LoadedFace* zero = 0;
-    fillPointers(self->faceBlocks, self->faceBlocks + self->faceBlockCount, &zero);
-    int remaining = self->faceCount;
-    self->faceUsageBytes += remaining * 28;
-    self->faceUsageCount += remaining;
-    while (remaining > 0) {
-        int n = minimum(remaining, 5357);
-        LoadedFace* faces = (LoadedFace*)allocateArray(n * 28);
-        __asm__("" : "+r"(faces)); for (unsigned k = n - 1; k != (unsigned)-1; --k) {}
-        __asm__("" : "+r"(faces)); __asm__("" : : "r"(block)); self->faceBlocks[block] = faces;
-        remaining -= n;
-        if (!faces) dumpHeap();
-        Packed packed;
-        char* input = (char*)(faces + n) - n * 13;
-        readBytes(iff, input, n * 13);
-        if (n > 0) do {
-            Scratch temporary;
-            __asm__("" : : "m"(packed)); copyBytes(&packed, input, 13);
-            input += 13;
-            __asm__("" : : "m"(packed)); loadFace(faces++, &packed, self->vertices);
-        } while (--n);
+    iff.readS32(&count, 1);
+    faceCount = count;
+    faceBlockCount = (count + FACES_PER_BLOCK - 1) / FACES_PER_BLOCK;
+    faceBlocks = new Face*[faceBlockCount];
+    fill(faceBlocks, faceBlocks + faceBlockCount, (Face*)0);
+
+    int left = faceCount;
+    faceBytesInUse += left * sizeof(Face);
+    facesInUse += left;
+    int block = 0;
+    while (left > 0) {
+        int n = fn_8022F1F8(left, FACES_PER_BLOCK);
+        Face* faces = new Face[n];
+        faceBlocks[block] = faces;
+        left -= n;
+        if (!faces)
+            x_DumpHeapInfo2();
+
+        // Read the packed faces into the end of the block, then expand them from the start.
+        PackedFace packed;
+        PackedFace* in = reinterpret_cast<PackedFace*>(faces + n) - n;
+        iff.readBytes(in, n * sizeof(PackedFace));
+        for (int i = 0; i < n; ++i, ++in) {
+            ScopedFace unused;
+            packed.Set(in);
+            faces[i].Load(packed, vertices);
+        }
         ++block;
     }
-    if (warningCount > 0) {
-        logWarning(game, warningText, warningCount, *(void**)iff);
-        warningCount = 0;
+
+    if (lbl_802A64B8 > 0) {
+        _g_Game->LogWarning(lbl_8026DF70, lbl_802A64B8, iff.name);
+        lbl_802A64B8 = 0;
     }
 }

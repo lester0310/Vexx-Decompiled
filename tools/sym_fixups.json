@@ -4967,5 +4967,53 @@
    "__builtin_vec_new",
    "__nwa__FUiPCci"
   ]
+ ],
+ "x_string_resize.o": [
+  [
+   "resize__Q25x_std6stringUic",
+   "resize__Q25x_std6stringFUic"
+  ],
+  [
+   "reserve__Q25x_std6stringUi",
+   "reserve__Q25x_std6stringFUi"
+  ]
+ ],
+ "collision_octree_load_faces.o": [
+  [
+   "LoadFaces__15CollisionOctreeR7IffFile",
+   "fn_8011E4E4"
+  ],
+  [
+   "chunkLength__7IffFile",
+   "chunkLength__3IffFv"
+  ],
+  [
+   "readS32__7IffFilePii",
+   "readS32_pointer"
+  ],
+  [
+   "readBytes__7IffFilePvi",
+   "readS32__3IffFPii"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "fill__H1ZP4Face_PX01T0RCX01_v",
+   "fn_802477C8"
+  ],
+  [
+   "Touch__10PackedFace",
+   "fn_80247728"
+  ],
+  [
+   "Load__4FaceRC10PackedFacePC6Vertex",
+   "fn_8011D854"
+  ],
+  [
+   "LogWarning__5CGamePCce",
+   "LogWarning__5CGameFPCce"
+  ]
  ]
 }

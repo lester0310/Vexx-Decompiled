@@ -84,11 +84,10 @@ RULES = [
 ]
 
 
-# Units whose asm pins or empty constraints are kept by decision (2026-12-18). They are
-# not edited, so AGENTS.md's no-pin rule (new or edited source) does not require a change.
-# Any other unit that gains a pin or constraint is still reported as BLOCK.
-# Records: analysis-notes/units/<unit>/index.md, "Exception" sections.
-LEGACY_PIN_EXCEPTIONS = {"collision_octree_load_faces", "x_string_resize"}
+# Units whose asm pins or empty constraints are kept by decision. Empty since 2026-12-22,
+# when the last of the nine units of 2026-12-18 was rewritten in pure C++. A unit that
+# gains a pin or constraint is reported as BLOCK.
+LEGACY_PIN_EXCEPTIONS = set()
 ASM_RULES = {"inline-asm", "register-asm", "empty-asm-constraint"}
 
 

@@ -1726,7 +1726,7 @@ From `water_mesh_simulation` (59/59). See its [`index.md`](../units/water_mesh_s
 
 ## Pins and barriers replaced by real classes (2026-12-22)
 
-Seven units that needed `register ... asm("rN")` or empty constraints match without them. In each, the pin replaced something real that was
+All nine units that needed `register ... asm("rN")` or empty constraints match without them. In each, the pin replaced something real that was
 missing. Full list, with the exceptions that stay: [`2026-12-22-exception-recheck.md`](../sessions/2026-12-22-exception-recheck.md).
 
 | Symptom | What was missing | Source lever |
@@ -1738,3 +1738,9 @@ missing. Full list, with the exceptions that stay: [`2026-12-22-exception-rechec
 | The same null test is repeated, with `li r0,0` each time, and one pointer copy | An inline accessor | `int Kind() const { return IsNull() ? 0 : mode->kind; }` in every comparison (`fn_801b2c84`) |
 | `addi rA,rB,10; addi r3,rA,9` where ours gives `addi r3,rB,19` | The variable was changed in place | `count += 10;` on the parameter of an inline helper (`x_string_reserve`) |
 | A global is loaded before two stores that come first in the source | It was read earlier | Read it into a local before the stores (`x_string_reserve`) |
+| An argument computed in place comes one instruction too early (`subf r5` before `mr r4`), and every form after the call gives the other order | The value was computed **before** an earlier call. combine does not move an insn across a call (`can_combine_p`, `last_call_cuid`), so it stays separate, gets a higher priority, and the scheduler still places it after the call | Move the computation above the call: `uint extra = count - length; reserve(count); fill(data + length, value, extra);` (`x_string_resize`) |
+| Retail repeats `addi rN,r1,40` for each use of a local object; ours keeps its address in a callee-saved register | The address went through a pseudo that the loop pass hoisted | Use the object through its own inline methods (`packed.Set(in)`), not `f(&packed, ...)` (`collision_octree_load_faces`) |
+| A pointer from `new T[n]` is copied to its register before the constructor loop in retail, after it in ours | Ours changes the pointer itself (`p++`), so the result of `new` is a second variable | Index it: `faces[i]`. The loop pass makes the walking pointer after the guard of the loop, and it can share the register |
+| `mr r4; addi r3; li r5` against `mr r4; li r5; addi r3`, with an increment after them | The increment was in the loop body or in the argument (`in++`) | Put it in the loop header: `for (...; ++i, ++in)` |
+| A zero has its own callee-saved register, while a counter that starts at 0 has another one | The counter is set later in the source, so cse did not merge them; the scheduler moves its `li` up | Declare `int block = 0;` right before its loop |
+| Object with a member size that is not its stack size (`mulli rN,13`, but 16 bytes apart on the stack) | A packed file record | `struct { char bytes[13]; }` and pointer arithmetic on it |

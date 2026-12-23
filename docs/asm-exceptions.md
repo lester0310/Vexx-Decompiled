@@ -225,5 +225,4 @@ Then:
 5. Run every gate in `AGENTS.md`. `asmcheck.py` must report `0 asm instructions`
    plus the allowed count.
 
-Older asm pins in two units are a separate decision; see `LEGACY_PIN_EXCEPTIONS`
-in [`tools/lint_fakes.py`](../tools/lint_fakes.py).
+Register pins and empty constraints are not in this list: no unit has them since 2026-12-22.
