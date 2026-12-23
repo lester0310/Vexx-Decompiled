@@ -1,0 +1,288 @@
+// Vexx (GJXP51) - CMachinePartFormula and CMachineConnection: machine parts that drive other actors
+#pragma interface
+#include "game/machine_parts.hpp"
+
+extern "C" {
+float x_sin__Ff(float);
+float x_cos__Ff(float);
+float x_frand__Fff(float low, float high);
+}
+
+struct CActorTypeInfo {
+    struct CHotPoint {
+        int m_name;
+        int m_word4;
+        int m_bone; // 8
+    };
+    int HasHotPoints() const __asm__("fn_800DBE84");
+    const CHotPoint* HotPoint(int number) const __asm__("HotPoint__14CActorTypeInfoCFi");
+};
+
+// Room for the collisions that a movement finds
+struct CCollisionSubspace {
+    struct CActors {
+        CActors() {
+            m_first = m_items;
+            m_last = m_first;
+            m_end = m_first + 1000;
+        }
+        CActor** m_first;
+        CActor** m_last;
+        CActor** m_end;
+        CActor* m_items[1000];
+    };
+    vector3 m_low;    // 0
+    vector3 m_high;   // 12
+    CActors m_actors; // 24
+};
+
+inline float Absolute(float value) {
+    if (value < 0.0f)
+        value = -value;
+    return value;
+}
+inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+
+CMachineConnection::CMachineConnection() {
+    m_type = 0;
+    m_sourcePosition.SetAll(0.0f);
+    m_targetPosition.SetAll(0.0f);
+    m_sourceAngles.Set(0.0f, 0.0f, 0.0f);
+    m_offset.SetAll(0.0f);
+    m_target = 0;
+    m_source = 0;
+    m_sourcePoint = -1;
+    m_targetPoint = -1;
+    m_value252 = 0.0f;
+    m_connectPoint.SetAll(0.0f);
+}
+
+CMachinePartFormula::CMachinePartFormula() {
+    m_timeLeft = 0.0f;
+    m_sineScale = 0.0f;
+    m_scalesByTime = 0;
+    m_flags = 0;
+    m_envelopes32 = 0;
+    m_period = 0.0f;
+    m_phase = 0.0f;
+    m_targetChannel = 0;
+    m_applyType = 0;
+    m_minimum = 0.0f;
+    m_maximum = 0.0f;
+}
+
+float CMachinePartFormula::CEnvelope::Value(float value, float dt) const {
+    float result;
+    switch (m_type) {
+    case kScale:
+        result = m_size * value * dt;
+        break;
+    case kRampUp:
+        result = m_size * value;
+        if (m_count == 0)
+            result *= m_time / m_period;
+        break;
+    case kSawtooth: {
+        float part = m_time / m_period;
+        result = m_size * value * part;
+        break;
+    }
+    case kEaseUp:
+        result = m_size * value;
+        if (m_count == 0) {
+            float part = m_time / m_period;
+            result *= part * (2.0f - part);
+        }
+        break;
+    case kSineOfValue:
+        result = m_size * x_sin__Ff(value * 0.017453292f);
+        break;
+    case kSineOfTime:
+        result = m_size * value * x_sin__Ff(m_time * 6.2831855f / m_period);
+        break;
+    case kCosineOfValue:
+        result = m_size * x_cos__Ff(value * 0.017453292f);
+        break;
+    case kCosineOfTime:
+        result = m_size * value * x_cos__Ff(m_time * 6.2831855f / m_period);
+        break;
+    case kGrow:
+        result = m_growth * value;
+        break;
+    case kAbsolute:
+        result = m_size * Absolute(value);
+        break;
+    case kRandom:
+        result = m_size * value * x_frand__Fff(0.0f, 1.0f);
+        break;
+    case kNone:
+    default:
+        result = value;
+        break;
+    }
+    return result;
+}
+
+void CMachinePartFormula::Update(float dt) {
+    if (m_timeLeft > 0.0f) {
+        float before = m_timeLeft;
+        m_timeLeft -= dt;
+        if (m_timeLeft <= 0.0f) {
+            dt = before;
+            m_timeLeft = -1.0f;
+        }
+    }
+    if (m_period != 0.0f) {
+        m_phase += dt / m_period;
+        while (m_phase >= 1.0f)
+            m_phase -= 1.0f;
+    }
+    for (int i = 0; i < 3; i++) {
+        CEnvelope& envelope = m_envelopes[i];
+        if (envelope.m_type) {
+            bool isOver = false;
+            envelope.m_time += dt;
+            if (envelope.m_period > 0.0f) {
+                while (envelope.m_time > envelope.m_period) {
+                    envelope.m_count++;
+                    envelope.m_time -= envelope.m_period;
+                    isOver = true;
+                }
+            }
+            if (isOver)
+                envelope.Restart();
+            if (envelope.m_type == CEnvelope::kGrow)
+                envelope.m_growth *= envelope.m_size;
+        }
+    }
+}
+
+float CMachinePartFormula::Value(const CActor& actor, const vector3& position, const radian3& angles, float dt) const {
+    float result = 0.0f;
+    float scaleA = m_a.m_scale;
+    if (scaleA != 0.0f) {
+        float value = scaleA * ChannelValue(actor, m_a.m_channel, position, angles);
+        float sineScale = m_sineScale;
+        if (sineScale != 0.0f)
+            value = sineScale * x_sin__Ff(value * 0.017453292f);
+        ApplyEnvelopes(value, m_a.m_envelopes, dt);
+        result += value;
+    }
+    float scaleB = m_b.m_scale;
+    if (scaleB != 0.0f) {
+        float value = scaleB * ChannelValue(actor, m_b.m_channel, position, angles);
+        ApplyEnvelopes(value, m_b.m_envelopes, dt);
+        result += value;
+    }
+    if (m_scalesByTime)
+        result *= dt;
+    if (m_envelopes32) {
+            if (m_envelopes32 & 1)
+                result = m_envelopes[0].Value(result, dt);
+            if (m_envelopes32 & 2)
+                result = m_envelopes[1].Value(result, dt);
+            if (m_envelopes32 & 4)
+                result = m_envelopes[2].Value(result, dt);
+        }
+    return result;
+}
+
+void CMachineConnection::Update() {
+    if (m_source && m_target) {
+        CActor* source = m_source;
+        CActor* target = m_target;
+        switch (m_type) {
+        case kWeld:
+            ApplyWeldConnection();
+            break;
+        case kFollow: {
+            vector3 position = WorldPosition(*source, m_offset);
+            target->m_move = position - target->Position();
+            CCollisionSubspace space;
+            Move(*target, space);
+            break;
+        }
+        case kWheelToRodToWheel:
+            ApplyWheelToRodToWheelConnection();
+            break;
+        case kWheelToRodToPiston:
+            ApplyWheelToRodToPistonConnection();
+            break;
+        case kChannel:
+        case kType3:
+        case kType4:
+            break;
+        }
+        m_targetPosition = target->Position();
+        m_sourcePosition = source->Position();
+        m_sourceAngles = source->Angles();
+    }
+}
+
+CMachineConnection::~CMachineConnection() {}
+
+// Property names, type (4 = flags, 8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
+extern const CProperty lbl_8026C54C[] = {
+    {"T", 13, 36, 0},    // m_timeLeft
+    {"PF", 14, 40, 0},   // m_flags
+    {"FE", 4, 32, 0},    // m_envelopes32
+    {"AE", 4, 8, 0},     // m_a.m_envelopes
+    {"BE", 4, 20, 0},    // m_b.m_envelopes
+    {"Min", 13, 60, 0},  // m_minimum
+    {"Max", 13, 64, 0},  // m_maximum
+    {"A", 13, 4, 0},     // m_a.m_scale
+    {"B", 13, 16, 0},    // m_b.m_scale
+    {"S", 13, 24, 0},    // m_sineScale
+    {"ScTi", 8, 28, 0},  // m_scalesByTime
+    {"TaCh", 14, 52, 0}, // m_targetChannel
+    {"App", 14, 56, 0},  // m_applyType
+    {"ChA", 14, 0, 0},   // m_a.m_channel
+    {"ChB", 14, 12, 0},  // m_b.m_channel
+    {"P", 13, 44, 0},    // m_period
+    {"E1", 14, 68, 0},   // m_envelopes[0]
+    {"E1M", 13, 72, 0},
+    {"E1P", 13, 76, 0},
+    {"E2", 14, 92, 0}, // m_envelopes[1]
+    {"E2M", 13, 96, 0},
+    {"E2P", 13, 100, 0},
+    {"E3", 14, 116, 0}, // m_envelopes[2]
+    {"E3M", 13, 120, 0},
+    {"E3P", 13, 124, 0},
+    {0, 0, 0, 0},
+};
+
+int CMachinePartFormula::ParseProperty(CTextFileParser& parser) {
+    int found = 0;
+    if (parser.GetProperty(this, lbl_8026C54C)) {
+        found = 1;
+        if (parser.IsName("TaCh"))
+            m_targetChannel++;
+        else if (parser.IsName("App"))
+            m_applyType++;
+    }
+    return found;
+}
+
+vector3 CMachineConnection::SourceConnectPoint() const {
+    vector3 point;
+    if (m_sourcePoint >= 0) {
+        matrix4 matrix;
+        m_source->GetHotPoint(m_sourcePoint, matrix);
+        point = matrix.Position();
+    } else {
+        point = WorldPosition(*m_source.operator->(), m_connectPoint);
+    }
+    return point;
+}
+
+vector3 CMachineConnection::TargetConnectPoint() const {
+    vector3 point;
+    if (m_targetPoint >= 0) {
+        matrix4 matrix;
+        m_target->GetHotPoint(m_targetPoint, matrix);
+        point = matrix.Position();
+    } else {
+        point = WorldPosition(*m_target.operator->(), m_connectPoint);
+    }
+    return point;
+}
