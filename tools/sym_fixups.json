@@ -233,6 +233,18 @@
   [
    "CPrecisePathFollower__IsEmpty",
    "CPrecisePathFollower::IsEmpty"
+  ],
+  [
+   "__10MeshObjectPC12MeshResource",
+   "fn_800FB14C"
+  ],
+  [
+   "_._10MeshObject",
+   "fn_800FB4DC"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ],
  "mesh_animation_defaults.o": [
