@@ -700,7 +700,10 @@ game/emit_shape_box_sphere.cpp:
 	.rodata     start:0x802632C8 end:0x80263328
 
 game/scene_effects_swoosh_runtime_suite.cpp:
-	.text       start:0x8008CBE8 end:0x800ABACC
+	.text       start:0x8008CBE8 end:0x800AADB0
+
+game/memory_hierarchy.cpp:
+	.text       start:0x800AADB0 end:0x800ABACC
 
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
@@ -1381,6 +1384,7 @@ game/fn_8015af68.cpp:
 
 game/fn_8015b634.cpp:
 	.text       start:0x8015B634 end:0x8015BC3C
+	.rodata     start:0x802752B8 end:0x80275300
 
 game/fn_8015bc3c.cpp:
 	.text       start:0x8015BC3C end:0x8015BE34
@@ -1885,6 +1889,7 @@ game/fn_80164148.cpp:
 
 game/fn_80164168.cpp:
 	.text       start:0x80164168 end:0x8016527C
+	.rodata     start:0x80276F7C end:0x80276F88
 
 game/fn_8016527c.cpp:
 	.text       start:0x8016527C end:0x80165618
@@ -1916,6 +1921,7 @@ game/fn_801667e0.cpp:
 
 game/fn_80166940.cpp:
 	.text       start:0x80166940 end:0x80166F18
+	.rodata     start:0x80276FF4 end:0x80277028
 
 game/fn_80166f18.cpp:
 	.text       start:0x80166F18 end:0x80166F64
@@ -2258,6 +2264,7 @@ game/fn_80173618.cpp:
 
 game/fn_8017383c.cpp:
 	.text       start:0x8017383C end:0x80173F94
+	.rodata     start:0x8027A420 end:0x8027A440
 
 game/fn_80173f94.cpp:
 	.text       start:0x80173F94 end:0x8017416C
@@ -4249,6 +4256,7 @@ game/text_iterator_render.cpp:
 
 game/fn_801a1028.cpp:
 	.text       start:0x801A1028 end:0x801A18CC
+	.rodata     start:0x8027DE80 end:0x8027DEA0
 
 game/fn_801a18cc.cpp:
 	.text       start:0x801A18CC end:0x801A20C0
@@ -4256,6 +4264,7 @@ game/fn_801a18cc.cpp:
 
 game/cvexxtextmessage_render.cpp:
 	.text       start:0x801A20C0 end:0x801A2724
+	.rodata     start:0x8027DEC0 end:0x8027DEF8
 
 game/cvexxtextmessage_assignandformattext.cpp:
 	.text       start:0x801A2724 end:0x801A2BBC
@@ -6383,6 +6392,7 @@ game/fn_801b8354.cpp:
 
 game/fn_801b8430.cpp:
 	.text       start:0x801B8430 end:0x801B8A18
+	.rodata     start:0x802828B8 end:0x80282928
 
 game/fn_801b8a18.cpp:
 	.text       start:0x801B8A18 end:0x801B8BB4
@@ -6393,6 +6403,7 @@ game/fn_801b8bb4.cpp:
 
 game/fn_801b8fd4.cpp:
 	.text       start:0x801B8FD4 end:0x801B99A4
+	.rodata     start:0x80282944 end:0x8028295C
 
 game/fn_801b99a4.cpp:
 	.text       start:0x801B99A4 end:0x801B9D48
@@ -6445,6 +6456,8 @@ game/fn_801bb820.cpp:
 
 game/fn_801bb990.cpp:
 	.text       start:0x801BB990 end:0x801BC018
+	.rodata     start:0x80282AB0 end:0x80282AD8
+	.bss        start:0x8031EB28 end:0x8031EB38
 
 game/fn_801bc018.cpp:
 	.text       start:0x801BC018 end:0x801BC134

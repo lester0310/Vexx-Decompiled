@@ -1625,6 +1625,13 @@
    "CActor::SetAnimationMultiplier"
   ]
  ],
+ "fn_801b8430.o": [
+  ["__Q26Bosses12CMonsterYabuPCcN21", "fn_801B8430"],
+  ["__9CCreaturePCcN21", "fn_801CF80C"],
+  ["__9CActorPtrP6CActor", "fn_8023F044"],
+  ["_vt.Q26Bosses9CBaseYabu", "lbl_802C06E8"],
+  ["_vt.Q26Bosses12CMonsterYabu", "lbl_802BDA08"]
+ ],
  "fn_801b7e9c.o": [
   [
    "Update__Q26Bosses15CBaseNormalYabuf",
@@ -2005,8 +2012,20 @@
  ],
  "cvexxtextmessage_render.o": [
   [
-   "Render__16CVexxTextMessageFv",
+   "Render__16CVexxTextMessage",
    "CVexxTextMessage::Render"
+  ],
+  [
+   "ScreenWidth__5CGame",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGame",
+   "CGame::ScreenHeight"
+  ],
+  [
+   "_._4view",
+   "fn_8001166C"
   ]
  ],
  "cvexxtextmessage_assignandformattext.o": [
@@ -2937,11 +2956,11 @@
  ],
  "fn_801a1028.o": [
   [
-   "ScreenWidth__5CGameCFv",
+   "ScreenWidth__C5CGame",
    "CGame::ScreenWidth"
   ],
   [
-   "ScreenHeight__5CGameCFv",
+   "ScreenHeight__C5CGame",
    "CGame::ScreenHeight"
   ]
  ],
@@ -3169,6 +3188,24 @@
   [
    "_.tmp_5.38",
    "lbl_8031D134"
+  ]
+ ],
+ "fn_801bb990.o": [
+  [
+   "betweenCosine.39",
+   "lbl_8031EB28"
+  ],
+  [
+   "_.tmp_0.40",
+   "lbl_8031EB2C"
+  ],
+  [
+   "facingCosine.41",
+   "lbl_8031EB30"
+  ],
+  [
+   "_.tmp_1.42",
+   "lbl_8031EB34"
   ]
  ],
  "fn_8019b070.o": [
@@ -5094,6 +5131,34 @@
   [
    "LogWarning__5CGamePCce",
    "LogWarning__5CGameFPCce"
+  ]
+ ],
+ "memory_hierarchy.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "animation_resource_manager.o": [
+  [
+   "_vt.21CAnimationPAKFileData",
+   "lbl_802AA648"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__3Iffi",
+   "__ct__3IffFi"
+  ],
+  [
+   "_._3Iff",
+   "fn_800B3C48"
+  ],
+  [
+   "IsEmptySizes",
+   "CPrecisePathFollower::IsEmpty"
   ]
  ]
 }
