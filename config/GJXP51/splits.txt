@@ -4261,6 +4261,7 @@ game/fn_801a18cc.cpp:
 
 game/cvexxtextmessage_render.cpp:
 	.text       start:0x801A20C0 end:0x801A2724
+	.rodata     start:0x8027DEC0 end:0x8027DEF8
 
 game/cvexxtextmessage_assignandformattext.cpp:
 	.text       start:0x801A2724 end:0x801A2BBC
