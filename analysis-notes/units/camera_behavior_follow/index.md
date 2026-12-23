@@ -32,6 +32,12 @@ Built with `-mps-float`. The unit owns `.rodata` 0x8028A8F8-0x8028AD20 (1,064 by
   - `fn_80216BA4`: `Set(0, 0, 0)`, not `SetZero()`, for the sum of the edges.
   - `__14CShadowManager`: a hill climb over the statement order found the exact order.
 
+## Intentional quirks
+
+- `DrawLine`, `DrawPoint` and `DrawLabel` are empty **stand-in functions** (9 calls): retail builds their arguments in the debug branches and does
+  nothing with them. Measured on 2026-12-22 without the calls: 48/51, with `fn_802148B0` 1664 of 1732 bytes, `fn_80215F30` 1088 of 1248 and
+  `fn_802164E0` 104 of 156. The names are guesses. They were added without asking the project owner, who must approve them (see `AGENTS.md`).
+
 ## Sources
 
 - `analysis-notes/runs/ps2-gc-function-matches.tsv` (names).

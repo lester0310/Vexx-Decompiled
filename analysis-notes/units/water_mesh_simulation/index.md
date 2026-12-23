@@ -24,6 +24,7 @@ Method names in the comments come from the PS2 build. They were checked against 
 - 2026-12-22: first 42 functions. `verify_unit.py` -> `22/59`; functions that use constants stay FAIL
   until the whole `.rodata` section is right. Commit `0bff0a5e`.
 - 2026-12-22: all 59 functions written, `.rodata` byte-identical. `verify_unit.py` -> `55/59`. Commit `fbe6f940`.
+- 2026-12-22: rebased on `911fbb4b` and checked again: 59/59, fresh link SHA-1 OK, all other matched units unchanged.
 - 2026-12-22: the last four, by the levers below. `verify_unit.py` -> `59/59`. DOL SHA-1 OK after a
   fresh link, `asmcheck.py` 0, `lint_fakes.py` 0 blocking and 0 review, unit tests OK.
 
@@ -49,7 +50,9 @@ Method names in the comments come from the PS2 build. They were checked against 
 - `fn_802111F4` and `fn_8020FB00` format a text and drop it, and `fn_80212A38` drops the result of
   `fn_8013A098`. The PS2 build passes the text of `fn_802111F4` to `DisplaySW__5CGame`, so the
   output calls were probably removed for GameCube.
-- `DrawLine` and `DrawPoint` are empty: retail keeps the arguments that were built for them.
+- `DrawLine` and `DrawPoint` in `fn_80213590` are empty **stand-in functions**: retail builds their vector and colour arguments and does nothing
+  with them. Without the two calls the function is 1520 bytes instead of 1568. The names are guesses; the PS2 version has no such calls.
+  Needs the project owner's approval, like `ReportPadError` in `GC_Input` (see `AGENTS.md`).
 - Constants that no code reads (0x8028A6C0, 0x8028A760, 0x8028A85C, 0x8028A8F4 and the `x_debug.hpp` strings)
   are named `extern const`, in retail order.
 

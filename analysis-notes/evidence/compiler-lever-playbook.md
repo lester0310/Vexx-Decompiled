@@ -1696,3 +1696,28 @@ From `camera_behavior_follow` (51/51). See its [`index.md`](../units/camera_beha
 | Two vectors are in slots that a branch does not use | They are declared at function scope | Move the declarations out of the branch; the same holds for a `float` that has one register in both branches |
 | All orders of the argument loads for one call give the same wrong schedule | The parameter order of the callee is wrong. The registers do not show it, because float, int and pointer arguments are numbered apart | Use the PS2 name of the callee: `FloatBlend__FffRffi` is `(float, float, float&, float, int)`, not `(float*, int, float, float, float)` (`fn_80215500`) |
 | `addi r4,r1,N` right before a call, ours has `mr r4,rN` and two swapped callee-saved registers | The call is in an inline function with a `const T&` parameter | Wrap the call (`Place(self, best)`, `fn_802148B0`) |
+
+## Water mesh and follow camera: addresses, signatures and constant order (2026-12-22)
+
+From `water_mesh_simulation` (59/59). See its [`index.md`](../units/water_mesh_simulation/index.md).
+
+| Symptom | Cause | Source lever |
+|---|---|---|
+| Retail has `add r9,w,w; lhzux r0,r9,base` (or `add r9,r9,base; stw; lha`), ours has `lhax` and a separate `add` | The address is taken through a by-reference parameter, so the offset and the sum share one pseudo and cse cannot fold the sum into the load (read from the RTL dumps) | Pass the element to an inline function as `const T&` and take its address there: `MoveTo(*(center + w))`. For the row above, `*(center - w)` matches and `center[-w]` does not (`IsRealVertex`, `fn_8020D980`). An integer cast also gives the bytes, but it is a fakematch |
+| `li r4,0` and `mr r3,rN` are swapped before a call | The callee was declared `void`, but it returns the object | Give it its real return type; `operator=` returns `*this` (`fn_8020EB00`) |
+| Two FPRs are swapped around a division, and no reordering of the expression helps | The divisor was computed before the dividend | Name them in that order: `range = b - a; over = v - a; 1.0f - over / range` (`fn_8020F628`; about 630 other forms failed) |
+| The constant pool order is wrong, or a `lis` comes too late | A constant enters the pool, and its address is loaded, where the source first uses it | Name it earlier: `const float push = 0.1f;` before the test or call (`fn_802111F4`, `fn_80212A38`) |
+| 0.0 is in the pool before the first constant that the code needs | A variable is initialised at its declaration and assigned again on every path | `float speed = 0.0f;` (`fn_802126EC`). Use it only for a variable that the function really has, never for an added one |
+| Load and store of `member += v` are scheduled differently | The original worked on a reference | `vector3& total = self->movement; total += v;` (`fn_802111F4`) |
+| Fields of a stack object are stored through a pointer, retail uses `r1` offsets | The constructor writes through `this` | Leave out the constructor and set the fields on the local (`CCollisionSubspace`, `fn_802111F4`) |
+
+- **`verify_unit.py` and constants:** functions that use the unit's own constants stay FAIL until the whole `.rodata` section matches (22/59 rose
+  with no code change). Compare the section bytes before you change their code.
+- **Compiler-numbered `.bss` symbols:** a function-local static and its guard are `name.N` and `_.tmp_0.N`. N changes when a declaration is added
+  before the function, so read the new numbers with `objdump -t` and update `tools/sym_fixups.json`.
+- **Removed debug drawing:** a debug branch that builds a vector and a colour and does nothing with them is the trace of a call to an empty inline
+  function. Without the calls, `fn_80213590` is 48 bytes short, and `fn_802148B0`, `fn_80215F30` and `fn_802164E0` in `camera_behavior_follow` are 68,
+  160 and 52 bytes short. The names are guesses: the PS2 versions have no such calls either. An empty stand-in function needs the project owner's
+  approval (`AGENTS.md`).
+- **Test without a call:** after you restore a source file, `touch` it. A restored timestamp leaves the old object in place, and `verify_unit.py`
+  then scores the wrong code. Check also that the test version compiled.
