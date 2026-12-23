@@ -40,10 +40,12 @@ inline void releaseSharedTarget() {
     }
 }
 
+inline int nextEffectId() { return lbl_802A4AF0++; }
+
 inline CEffect::CEffect(const char* name_) : state(0), unknown28(0) {
     name = new char[x_strlen__FPCc(name_) + 1];
     x_strcpy__FPcPCc(name, name_);
-    id = lbl_802A4AF0++;
+    id = nextEffectId();
 }
 inline CEffect::~CEffect() {
     if (name) {
