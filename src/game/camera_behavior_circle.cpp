@@ -226,7 +226,7 @@ void CCameraCircleBehavior_Update(CCameraCircleBehavior* self, float dt) {
 }
 
 float CircleRadius(const CCameraCircleBehavior* self) {
-    float radius = self->m_radius * 0.5f;
+    float radius = self->m_scale.x * 0.5f;
     if (self->m_additionalRadius > 0.0f) {
         if (self->Camera()) {
             vector3 offset;

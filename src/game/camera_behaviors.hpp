@@ -108,7 +108,9 @@ class CLevel {
 public:
     char pad0[172];
     CLevelActors* m_actors; // 172
-    char pad176[216];
+    char pad176[32];
+    void* m_paths;           // 208
+    char pad212[180];
     int m_updateNumber; // 392
 
     CActor* Player(int number) const __asm__("Player__6CLevelCFi");
@@ -139,6 +141,16 @@ struct ActorPtr {
 
 struct quaternion {
     float x, y, z, w;
+
+    quaternion() {}
+    quaternion(const vector3& angles) {
+        x = 0.0f;
+        y = 0.0f;
+        z = 0.0f;
+        w = 1.0f;
+        SetAngles(angles);
+    }
+    void SetAngles(const vector3& angles) __asm__("__ct__10quaternionFRC7radian3");
 };
 // A rotation as angles or as a quaternion
 struct CSchizoRotation {
@@ -147,6 +159,11 @@ struct CSchizoRotation {
         if (m_isQuaternion)
             return BuildAngles(m_quaternion);
         return m_angles;
+    }
+    quaternion Quaternion() const {
+        if (m_isQuaternion)
+            return m_quaternion;
+        return quaternion(m_angles);
     }
     void MakeAngles() {
         if (m_isQuaternion) {
@@ -184,6 +201,14 @@ public:
     void GetHotPoint(int number, struct matrix4& matrix) const __asm__("GetHotPoint__6CActorCFiR7matrix4");
     void SetGravityEffect(float effect) __asm__("SetGravityEffect__6CActorf");
     float GravityEffect() const;
+    const vector3& Velocity() const;
+    quaternion Rotation() const { return m_rotation.Quaternion(); }
+    void SetRotation(const quaternion& rotation) __asm__("SetRotation__6CActorFRC10quaternion");
+    int Move(const vector3& step, struct CCollision& collision, struct CCollisionResponse& response, void* space)
+        __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
+    void Turn(const quaternion* rotation, const vector3* angles, void* space, int, struct CCollision* collision, int*)
+        __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
+    void Scale(const vector3& scale, int, struct CCollision* collision) __asm__("Scale__6CActorFRC7vector3iP10CCollision");
     vector3& EditVelocity();
     CActor* Owner() const { return m_associates ? static_cast<CActor*>(m_associates->m_owner) : 0; }
     bool HasNoMotion() const;
@@ -207,14 +232,16 @@ public:
     char pad92[32];
     CActor* m_parent;            // 124
     char pad128[20];
-    float m_radius;              // 148
-    char pad152[12];
+    vector3 m_scale;             // 148
+    char pad160[4];
     struct CActorCollision* m_collision; // 164
     vector3 m_center;            // 168
     char pad180[64];
     CSchizoRotation m_rotation;  // 244
     struct CPhysics* m_physics;  // 276
-    char pad280[196];
+    char pad280[4];
+    vector3 m_move;              // 284: for the next update
+    char pad296[180];
     CActorList* m_children;      // 476
     char pad480[40];
     CAssociates* m_associates;   // 520
@@ -228,7 +255,8 @@ public:
     virtual const TypeInfo* Type() const;
     SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
     SLOTS(1)
-    SLOT(20) SLOT(21) SLOT(22) SLOT(23) SLOT(24) SLOT(25)
+    SLOT(20) SLOT(21) SLOT(22) SLOT(23) SLOT(24)
+    virtual void Slot25(void*);
     virtual void Slot26(int);
     SLOT(27) SLOT(28) SLOT(29)
     SLOTS(3) SLOTS(4) SLOTS(5)
@@ -254,47 +282,18 @@ struct CPhysics {
     float m_value20;    // 20
     float m_value24;    // 24
     vector3 m_velocity; // 28
+    vector3 m_vector40; // 40
 };
 
 inline float CActor::GravityEffect() const { return m_physics ? m_physics->m_value12 : 0.0f; }
+extern "C" const vector3 m_ZeroVector__6CActor;
+inline const vector3& CActor::Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector__6CActor; }
 inline vector3& CActor::EditVelocity() {
     if (!m_physics)
         AddPhysics();
     return m_physics->m_velocity;
 }
 
-class CBasePath;
-class CPathFollower {
-public:
-    void GetNextPosition(float dt, vector3* position, void* rotation, vector3* velocity)
-        __asm__("GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3");
-    void Unitize() __asm__("Unitize__9CBasePathFv");
-
-    CBasePath* m_path;  // 0
-    char pad4[31];
-    unsigned char m_isActive; // 35
-    char pad36[16];
-    // 52: table of virtual functions
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Start();                  // 3
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-};
 struct CMotion {
     char pad0[36];
     CPathFollower* m_follower; // 36
