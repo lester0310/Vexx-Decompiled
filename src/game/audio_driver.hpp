@@ -228,13 +228,14 @@ class DigitalParms : public CGameClassAllocator {
 public:
     int priority;  // 4
     float volume;  // 8, a factor
-    int field12;
+    float volumeVariance;  // 12, the largest random change of the volume
     float pitch;  // 16, this one and the next two are added to the value of the instance
-    int fields20[2];
+    float pitchVariance;   // 20
+    float pitchStep;       // 24
     float pan;  // 28
-    int field32;
+    float panVariance;     // 32
     float panPosition;  // 36, for PARM_2
-    int field40;
+    float panPositionVariance;  // 40
     float parm11;  // 44
     float parm12;  // 48
     int field52;
@@ -343,7 +344,7 @@ struct ItemHeader {
     bool Valid() const { return type != ITEM_INVALID; }
     ItemHeader() : linkedID(-1), type(0), format(0), size(0), category(0), flags(0) {}
     bool Is3D() const { return (flags & ITEM_IS_3D) != 0; }
-    bool Flag1() const { return (flags & ITEM_FLAG_1) != 0; }
+    bool NoFlag1() const { return (flags & ITEM_FLAG_1) == 0; }
     bool Flag2() const { return (flags & ITEM_FLAG_2) != 0; }
     int NumberOfChannels() const { return format & 0xFF; }
     bool HasChildren() const {
@@ -412,9 +413,6 @@ public:
     ~ItemObject();
     ItemHeader* Info() { return &header; }
     int Users() const { return users; }
-    void SetFlag2(bool value) {
-        if (Info()->type != ITEM_INVALID && state == ITEM_LOADED) Info()->flags = (Info()->flags & ~ITEM_FLAG_2) | (value << 1);
-    }
     inline void CheckHeader();
     void LoadItemInfo(const char* buffer, int id);
     int LoadDigitalParms(const char* buffer);
@@ -432,9 +430,18 @@ struct AudioTime {
     short milliseconds;
     AudioTime() : seconds(0), milliseconds(0) {}
     ~AudioTime() {}
+    AudioTime& operator=(const AudioTime& other) {
+        seconds = other.seconds;
+        milliseconds = other.milliseconds;
+        return *this;
+    }
     void Set(unsigned int newSeconds, int newMilliseconds) {
         seconds = newSeconds;
         milliseconds = newMilliseconds;
+    }
+    void SetSeconds(float newSeconds) {
+        seconds = static_cast<unsigned int>(newSeconds);
+        milliseconds = static_cast<short>(newSeconds * 1000.0f) % 1000;
     }
 };
 inline AudioTime operator-(const AudioTime& left, const AudioTime& right) {
@@ -445,6 +452,16 @@ inline AudioTime operator-(const AudioTime& left, const AudioTime& right) {
         result.seconds--;
     }
     result.seconds += left.seconds - right.seconds;
+    return result;
+}
+inline AudioTime operator+(const AudioTime& time, const float& seconds) {
+    AudioTime result;
+    result.milliseconds = time.milliseconds + static_cast<int>(seconds * 1000.0f) % 1000;
+    while (result.milliseconds > 1000) {
+        result.milliseconds -= 1000;
+        result.seconds++;
+    }
+    result.seconds += time.seconds + static_cast<int>(seconds);
     return result;
 }
 inline bool operator>(const AudioTime& time, const float& seconds) {

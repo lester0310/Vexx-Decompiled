@@ -10,8 +10,15 @@ extern "C" {
 int fn_8014B1B0(AudioInstance*);  // PlatformPauseSound
 int fn_8014B2F4(AudioInstance*);  // PlatformResumeSound
 int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance*);
+int x_rand__Fv();
+int fn_80149028(AudioInstance*, int copy);  // PlatformPlaySound
+int fn_8014DD14(AudioInstance*);            // PlatformStreamIsReadyToPlay
+void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
+void SetListenerProperties(ItemObject*);
 void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 }
+
+enum { PLAY_ANY_COPY = -200 };
 
 // TODO 0x8013B9A8 (644 bytes): __ct__13AudioInstanceFiPv
 
@@ -84,7 +91,242 @@ int AudioInstance::Play(int newChannel, bool force) {
     return newChannel;
 }
 
-// TODO 0x8013C3DC (4040 bytes): StartPlayback__13AudioInstanceFb
+// A random value in value +- variance (steps of 0.01) that stays between lowest and highest.
+inline float RandomValue(float value, float variance, float highest, float lowest) {
+    if (variance < 0.01f) return value;
+    int range = static_cast<int>(variance * 100.0f);
+    float result = 0.0f;
+    value *= 100.0f;
+    int random = x_rand__Fv();
+    float top = value + range;
+    float bottom = value - range;
+    if (top <= highest && bottom >= lowest) {
+        if (x_rand__Fv() & 1)
+            result = value - random % range;
+        else
+            result = value + random % range;
+    } else if (top > highest) {
+        if (x_rand__Fv() & 1) {
+            if (random & 1) {
+                if (highest != value) result = value + random % static_cast<int>(highest - value);
+            } else {
+                result = value - random % range;
+            }
+        } else {
+            result = lowest + random % static_cast<int>(top - highest);
+        }
+    } else {
+        if (x_rand__Fv() & 1) {
+            if (random & 1) {
+                if (lowest != value) result = value + random % static_cast<int>(lowest - value);
+            } else {
+                result = value + random % range;
+            }
+        } else {
+            result = highest - random % static_cast<int>(bottom - lowest);
+        }
+    }
+    return result / 100.0f;
+}
+
+// A random value in middle +- half of spread.
+inline float RandomAround(float middle, float spread) { return x_rand__Fv() * 4.656613e-10f * spread - spread * 0.5f + middle; }
+
+// 0x8013C3DC (4040 bytes): starts the voices of a sound, or the items of a list. The volume, pitch and pan can have a random part.
+// Returns 1 when the sound, or an item of the list, is started or will start.
+int AudioInstance::StartPlayback(bool force) {
+    int result = 0;
+    if (object->state != ITEM_LOADED || object->header.type == ITEM_INVALID) return 0;
+    if (object->header.type != ITEM_TYPE_136) {
+        {
+        DigitalParms* parms = object->parms;
+        if (parms->volumeVariance != 0.0f) {
+            float value = parms->volume;
+            if (parms->volumeVariance >= 0.02f) {
+                float change = x_rand__Fv() % (static_cast<int>(parms->volumeVariance * 100.0f) / 2) / 100.0f;
+                if (x_rand__Fv() & 1) {
+                    value = parms->volume - change;
+                } else {
+                    value = parms->volume + change >= 1.0f ? 1.0f : parms->volume + change;
+                }
+            }
+            SetModulatorValue(PARM_VOLUME, value, true);
+        }
+        }
+        {
+        DigitalParms* parms = object->parms;
+        if (parms->pitchVariance != 0.0f) {
+            float value = parms->pitch;
+            if (parms->pitchVariance >= 2.0f && parms->pitchStep > 1.0f) {
+                int random = x_rand__Fv();
+                int steps = static_cast<int>(parms->pitchVariance / parms->pitchStep + 1.875);
+                value = (random % steps) * parms->pitchStep + (parms->pitch - (steps / 2) * parms->pitchStep);
+            }
+            SetModulatorValue(PARM_PITCH, value, true);
+        }
+        }
+        {
+        DigitalParms* parms = object->parms;
+        if (parms->panVariance != 0.0f) SetModulatorValue(PARM_PAN, RandomValue(parms->pan, parms->panVariance, 100.0f, -100.0f), true);
+        }
+        {
+        DigitalParms* parms = object->parms;
+        if (parms->panPositionVariance != 0.0f) {
+            SetModulatorValue(PARM_2, RandomValue(parms->panPosition, parms->panPositionVariance, 100.0f, -100.0f), true);
+        }
+        }
+    }
+    bool isNew = State() == PLAY_STOPPED || State() == PLAY_STATE_1;
+    switch (object->header.type) {
+    case ITEM_TYPE_136: SetListenerProperties(object); break;
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_TYPE_64:
+        loopsLeft = loops;
+        if (parm8 <= 0.001f) {
+            time.SetSeconds(0.0f);
+            if (isNew || playState > PLAY_PAUSED) {
+                float start = 0.0f;
+                if (playState > PLAY_PAUSED) start = ownVolume;
+                if (isNew) object->users++;
+                fadeStep = 0.0f;
+                if (parm11 > 0.0f) {
+                    int updates = static_cast<int>(AudioDriver::DriverPointer->updateRate * parm11);
+                    if (updates) {
+                        if (playState <= PLAY_PAUSED)
+                            fadeTarget = fadeStep = ownVolume;
+                        else
+                            fadeTarget = fadeStep = startVolume;
+                        SetModulatorValue(PARM_VOLUME, start, true);
+                        fadeStep /= updates;
+                    }
+                } else if (playState > PLAY_PAUSED) {
+                    SetModulatorValue(PARM_VOLUME, startVolume, true);
+                }
+            }
+            if (fn_80149028(this, PLAY_ANY_COPY) == 0) {
+                playState = PLAY_PLAYING;
+                AudioDriver::DriverPointer->CallBack_Started(this);
+            } else {
+                playState = PLAY_STATE_8;
+            }
+        } else {
+            float delay = RandomAround(parm8, parm9);
+            time = AudioDriver::m_FrameTime + delay;
+            if (isNew) object->users++;
+            playState = PLAY_STATE_3;
+        }
+        result = 1;
+        break;
+    case ITEM_STREAM:
+        if (State() != PLAY_STATE_3 && State() != PLAY_PLAYING && State() != PLAY_STATE_5) {
+            if (fn_8014DD14(this) && fn_80149028(this, PLAY_ANY_COPY) == 0) {
+                playState = PLAY_PLAYING;
+                AudioDriver::DriverPointer->CallBack_Started(this);
+                if (isNew) object->users++;
+            } else {
+                playState = PLAY_STATE_3;
+            }
+            loopsLeft = loops;
+        }
+        result = 1;
+        break;
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130: {
+        InstanceList* list = children;
+        loopsLeft = loops;
+        if (list && !list->empty()) {
+            InstanceList::iterator entry = list->begin();
+            do {
+                AudioInstance* instance = *entry;
+                ItemHeader* header = instance->object->Info();
+                if (!(header->flags & ITEM_FLAG_16)) {
+                    if (instance->object->state == ITEM_NOT_LOADED) {
+                        if (AudioDriver::DriverPointer->RoomForSoundMemory(header->size) &&
+                            PlatformCheckRoom__FUi(instance->object->header.size)) {
+                            instance->object->state = ITEM_FIND_DATA;
+                            DiskRequest request(instance);
+                            AudioDriver::DriverPointer->AddRequest(request);
+                            result = 1;
+                        } else {
+                            result = 0;
+                        }
+                    } else if (instance->object->state != ITEM_LOADED) {
+                        result = 1;
+                    } else if (instance->State() == PLAY_STATE_1 || instance->State() == PLAY_STATE_2) {
+                        result = instance->StartPlayback(force);
+                    }
+                }
+                ++entry;
+            } while (entry != list->end());
+        }
+        if (isNew) object->users++;
+        playState = PLAY_STATE_5;
+        AudioDriver::DriverPointer->CallBack_Started(this);
+        break;
+    }
+    case ITEM_LIST_131: {
+        InstanceList* list = selection->playing;
+        loopsLeft = loops;
+        if (list && !list->empty()) {
+            InstanceList::iterator entry = list->begin();
+            do {
+                AudioInstance* instance = *entry;
+                ItemHeader* header = instance->object->Info();
+                if (!(header->flags & ITEM_FLAG_16)) {
+                    if (instance->object->state == ITEM_NOT_LOADED) {
+                        if (AudioDriver::DriverPointer->RoomForSoundMemory(header->size) &&
+                            PlatformCheckRoom__FUi(instance->object->header.size)) {
+                            instance->object->state = ITEM_FIND_DATA;
+                            DiskRequest request(instance);
+                            AudioDriver::DriverPointer->AddRequest(request);
+                            result = 1;
+                        } else {
+                            result = 0;
+                        }
+                    } else if (instance->object->state != ITEM_LOADED) {
+                        result = 1;
+                    } else if (instance->State() == PLAY_STATE_1 || instance->State() == PLAY_STATE_2) {
+                        result = instance->StartPlayback(force);
+                    }
+                }
+                ++entry;
+            } while (!result && entry != list->end());
+        }
+        if (isNew) object->users++;
+        playState = PLAY_STATE_5;
+        AudioDriver::DriverPointer->CallBack_Started(this);
+        break;
+    }
+    case ITEM_LIST_138:
+        if (AllPartsLoaded()) {
+            InstanceList* list = children;
+            if (list && !list->empty()) {
+                AudioInstance* instance = *list->begin();
+                PlatformResetStreamState__FP13AudioInstance(instance);
+                instance->StartPlayback(false);
+            }
+            playState = PLAY_STATE_5;
+            AudioDriver::DriverPointer->CallBack_Started(this);
+            if (isNew) object->users++;
+        } else {
+            playState = PLAY_STATE_3;
+        }
+        break;
+    case ITEM_TYPE_135:
+        if (AllPartsLoaded()) {
+            sequence->instance->StartPlayback(false);
+            if (isNew) object->users++;
+            playState = PLAY_STATE_5;
+            AudioDriver::DriverPointer->CallBack_Started(this);
+        } else {
+            playState = PLAY_STATE_3;
+        }
+        break;
+    }
+    return result;
+}
 
 // 0x8013D3A4 (536 bytes): lets a paused sound go on, with the items of a list.
 // The names of this function and the next one are exchanged in symbols.txt: in the PS2 build this one is ResumePlayback.

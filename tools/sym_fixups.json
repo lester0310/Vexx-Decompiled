@@ -1309,6 +1309,10 @@
    "CallBack_Resumed__11AudioDriverFP13AudioInstance"
   ],
   [
+   "CallBack_Started__11AudioDriverP13AudioInstance",
+   "fn_80147904"
+  ],
+  [
    "FindInstancePtrByID__23ItemInstancePairManageri",
    "FindInstancePtrByID__23ItemInstancePairManagerFi"
   ],
@@ -1393,6 +1397,10 @@
    "ResumePlayback__13AudioInstanceFv"
   ],
   [
+   "SetModulatorValue__13AudioInstance13AAA_PARM_NAMEfb",
+   "SetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEfb"
+  ],
+  [
    "StartPlayback__13AudioInstanceb",
    "StartPlayback__13AudioInstanceFb"
   ],
@@ -1411,6 +1419,10 @@
   [
    "_11AudioDriver.DriverPointer",
    "DriverPointer__11AudioDriver"
+  ],
+  [
+   "_11AudioDriver.m_FrameTime",
+   "_m_FrameTime__11AudioDriver"
   ],
   [
    "begin__t9AudioList1ZP13AudioInstance",
