@@ -1,0 +1,233 @@
+// Vexx (GJXP51) - animation_resource_manager
+// Range: 0x800A9EDC - 0x800AA664. CAnimationResourceManager.
+#include "game/swoosh_tail_types.hpp"
+
+struct CSkeletonStream { int words[22]; };
+struct VAGMEM;
+void GCNFreeSPUMemory(VAGMEM*);
+
+extern "C" {
+void* __nw__FUi(unsigned int);
+void* __nwa__FUiPCci(unsigned int);
+void __builtin_vec_delete(void*);
+CSkeletonStream* fn_800F9048(CSkeletonStream*);
+void fn_800F90F4(CSkeletonStream*, int);
+void fn_800F9274(CSkeletonStream*, Iff*);
+void fn_800F78C8(CSkeletonStream*, Iff*);
+int fn_800F919C(CSkeletonStream*, char* data);
+void fn_801439DC(const void* from, char* to, int size, int);
+void* fn_80143708(int, int, const char*, int);
+void fn_80239928(void*, CMemoryManager*, int, void (*)(const char*, int, int));
+void fn_80239ABC(void*, int);
+void fn_800AC0FC();
+extern CMemoryManager* lbl_803097F4;
+extern const char lbl_80266298[];   // "Animation File"
+extern const char lbl_802662A8[];   // "rb"
+extern const char lbl_802662AC[];   // "AnimPAK"
+extern const char lbl_802662B4[];   // ""
+extern char lbl_802AA648[];         // virtual table of CAnimationPAKFileData
+extern char lbl_802AA6B0[];         // and of its base class
+extern char lbl_802AA608[];         // virtual table of CAnimationResourceManager
+}
+
+class CAnimationResourceManager : public CResourceManager {
+public:
+    char* buffer;                   // 76
+};
+
+// Contents of an animation PAK file: the sample data and the streams that refer to it.
+class CPAKFileData {
+public:
+    char* data;
+    int size;                       // 4
+    unsigned int argument;          // 8
+    unsigned int hash;              // 12
+    int users;                      // 16
+    CPAKFileData(unsigned int argument_, unsigned int hash_)
+        : data(0), size(0), argument(argument_), hash(hash_), users(1) {}
+    virtual ~CPAKFileData();        // 20: table of virtual functions
+    virtual bool AllocateMemory(unsigned int size) = 0;
+    virtual void FreeMemory() = 0;
+};
+class CAnimationPAKFileData : public CPAKFileData {
+public:
+    CSkeletonStream* animations;    // 24
+    CAnimationPAKFileData(unsigned int argument_, unsigned int hash_)
+        : CPAKFileData(argument_, hash_), animations(0) {}
+    virtual ~CAnimationPAKFileData();
+    virtual bool AllocateMemory(unsigned int size);
+    virtual void FreeMemory();
+};
+struct PakWords {
+    int words[5];
+    void* table;                    // 20
+};
+extern "C" {
+extern CAnimationResourceManager* _gAnimResourceManager;
+void fn_80239F08(CAnimationResourceManager*, unsigned int index, void* handle, int bytes);
+void fn_80239FC4(CAnimationResourceManager*, unsigned int hash, CSkeletonStream*, CAnimationPAKFileData*);
+
+// 0x800A9EDC (336 bytes): AsyncCallback__25CAnimationResourceManagerFPCvUiPv
+void fn_800A9EDC(const char* data, int size, int index) {
+    CMemoryManager* memory = _gAnimResourceManager->memory;
+    memory->BeginCount();
+    void* handle = memory->Allocate(sizeof(CSkeletonStream));
+    CSkeletonStream* stream = static_cast<CSkeletonStream*>(memory->LookUp(handle));
+    Iff iff(0);
+    stream = fn_800F9048(stream);
+    if (size)
+        fn_800B3400(&iff, lbl_80266298, data);
+    else
+        open__3IffFPCci(&iff, data, 1);
+    fn_800F9274(stream, &iff);
+    fn_800B3CE8(&iff);
+    int bytes = memory->EndCount();
+    fn_80239F08(_gAnimResourceManager, index, handle, bytes);
+}
+
+int fn_800AA5E8(CAnimationPAKFileData* self, int count);
+
+// 0x800AA02C (608 bytes): LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi
+CAnimationPAKFileData* fn_800AA02C(CAnimationResourceManager* self, const char* path, unsigned int argument,
+                                   unsigned int hash) {
+    CAnimationPAKFileData* pak = 0;
+    void* file = _STDIO_Open(path, lbl_802662A8);
+    if (file) {
+        unsigned int headerSize;
+        unsigned int count;
+        lbl_802A6738(file, &headerSize, 4);
+        lbl_802A6738(file, &count, 4);
+        int size = _STDIO_FileLength(file) - headerSize;
+        pak = new CAnimationPAKFileData(argument, hash);
+        pak->AllocateMemory(size);
+        fn_800AA5E8(pak, count);
+        unsigned int* header = static_cast<unsigned int*>(__nwa__FUiPCci(headerSize));
+        lbl_802A6738(file, header, headerSize - 8);
+        char* data = static_cast<char*>(__nwa__FUiPCci(size));
+        lbl_802A6738(file, data, size);
+        fn_801439DC(data, pak->data, (size + 31) & ~31, 0);
+        if (data)
+            __builtin_vec_delete(data);
+        _STDIO_Close(file);
+        const unsigned int* entry = header;
+        const char* stream = reinterpret_cast<const char*>(header + count);
+        CSkeletonStream* animations = pak->animations;
+        char* samples = pak->data;
+        for (unsigned int i = 0; i < count; ++i) {
+            unsigned int name = *entry++;
+            Iff iff(0);
+            fn_800B3400(&iff, lbl_802662AC, stream);
+            fn_800F78C8(&animations[i], &iff);
+            int used = fn_800F919C(&animations[i], samples);
+            samples += used;
+            fn_80239FC4(self, name, &animations[i], pak);
+            stream += fn_800B3D08(&iff);
+        }
+        if (header)
+            __builtin_vec_delete(header);
+    }
+    return pak;
+}
+
+void fn_800AA558(CAnimationPAKFileData* self);
+
+// 0x800AA28C (88 bytes): __dt__Q225CAnimationResourceManager21CAnimationPAKFileDataFv
+void fn_800AA28C(CAnimationPAKFileData* self, int flags) {
+    reinterpret_cast<PakWords*>(self)->table = lbl_802AA648;
+    fn_800AA558(self);
+    reinterpret_cast<PakWords*>(self)->table = lbl_802AA6B0;
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+CAnimationResourceManager* fn_800AA388(void* self, CMemoryManager* memory);
+
+// 0x800AA2E4 (76 bytes): Install__25CAnimationResourceManagerFv
+void fn_800AA2E4() {
+    CAnimationResourceManager** slot = &_gAnimResourceManager;
+    CAnimationResourceManager* manager = fn_800AA388(__nw__FUi(80), lbl_803097F4);
+    *slot = manager;
+    manager->release = fn_800AC0FC;
+}
+
+// 0x800AA330 (88 bytes): Remove__25CAnimationResourceManagerFv
+void fn_800AA330() {
+    delete _gAnimResourceManager;
+    _gAnimResourceManager = 0;
+}
+
+struct AnimationManagerWords {
+    int words[18];
+    void* table;                    // 72
+    void* buffer;                   // 76
+};
+
+// 0x800AA388 (88 bytes): __ct__25CAnimationResourceManagerFR14CMemoryManager
+CAnimationResourceManager* fn_800AA388(void* storage, CMemoryManager* memory) {
+    AnimationManagerWords* self = static_cast<AnimationManagerWords*>(storage);
+    fn_80239928(self, memory, 1000, fn_800A9EDC);
+    self->table = lbl_802AA608;
+    self->buffer = __nwa__FUiPCci(40960);
+    return reinterpret_cast<CAnimationResourceManager*>(self);
+}
+
+// 0x800AA3E0 (84 bytes): __dt__25CAnimationResourceManagerFv
+void fn_800AA3E0(AnimationManagerWords* self, int flags) {
+    self->table = lbl_802AA608;
+    if (self->buffer)
+        __builtin_vec_delete(self->buffer);
+    fn_80239ABC(self, flags);
+}
+
+// 0x800AA434 (188 bytes): load one animation file, through the buffer when it fits
+void fn_800AA434(CAnimationResourceManager* self, int index, const char* path) {
+    int size = 0;
+    void* file = _STDIO_Open(path, lbl_802662A8);
+    int length = _STDIO_FileLength(file);
+    const char* data = path;
+    if (length <= 40960) {
+        data = self->buffer;
+        size = lbl_802A6738(file, data, length);
+    }
+    _STDIO_Close(file);
+    fn_800A9EDC(data, size, index);
+}
+
+// 0x800AA4F0 (104 bytes): AllocateMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi
+int fn_800AA4F0(CAnimationPAKFileData* self, int size) {
+    if (self->data == 0)
+        self->data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, lbl_802662B4, 0));
+    return self->data != 0;
+}
+
+// 0x800AA558 (144 bytes): FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFv
+void fn_800AA558(CAnimationPAKFileData* self) {
+    if (self->data) {
+        GCNFreeSPUMemory(reinterpret_cast<VAGMEM*>(self->data));
+        self->data = 0;
+    }
+    if (self->animations) {
+        CSkeletonStream* animation = self->animations + reinterpret_cast<int*>(self->animations)[-2];
+        while (self->animations != animation) {
+            --animation;
+            fn_800F90F4(animation, 0);
+        }
+        __builtin_vec_delete(reinterpret_cast<char*>(self->animations) - 8);
+        self->animations = 0;
+    }
+}
+
+// 0x800AA5E8 (124 bytes): AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi
+int fn_800AA5E8(CAnimationPAKFileData* self, int count) {
+    char* block = static_cast<char*>(__nwa__FUiPCci(count * sizeof(CSkeletonStream) + 8)) + 8;
+    reinterpret_cast<int*>(block)[-2] = count;
+    CSkeletonStream* animation = reinterpret_cast<CSkeletonStream*>(block);
+    int left = count;
+    while (left--) {
+        fn_800F9048(animation);
+        ++animation;
+    }
+    self->animations = reinterpret_cast<CSkeletonStream*>(block);
+    return self->animations != 0;
+}
+}
