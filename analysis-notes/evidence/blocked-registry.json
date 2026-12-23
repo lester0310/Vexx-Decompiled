@@ -1345,15 +1345,6 @@
     "notes": "Open: fn_80095FD0 (one missing mr) and fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render). See units/particle/index.md"
   },
   {
-    "unit": "particle_system",
-    "matched": 9040,
-    "total": 9040,
-    "class": "awaiting-decision",
-    "matched_functions": 26,
-    "total_functions": 26,
-    "notes": "26/26 and DOL SHA-1 OK in a test build with the unit linked. The separate copy of the inline member MaxParticles is removed through .stripped, which needs the owner's approval. See units/particle_system/index.md"
-  },
-  {
     "unit": "render_particle_table",
     "matched": 3316,
     "total": 3556,

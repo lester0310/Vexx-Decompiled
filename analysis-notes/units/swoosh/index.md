@@ -27,4 +27,5 @@ levers: []
 ## Blockers
 
 - `fn_800A8834` 103/136 and `fn_800A9158` 155/181 (registers only).
-- Then `.rodata`: retail keeps two constants of `GetCurrentHotpoint`, whose separate copy the linker removed. That needs the same decision as `particle_system` (`.stripped`).
+- Then `.rodata`: retail keeps two constants of `GetCurrentHotpoint`, whose separate copy the linker removed (0x802661B8-0x802661D0). First try the lever that solved `particle_system`: own
+  the range up to them and read the later constants through their labels. Not measured yet; the constants made by the compiler itself (bias) after them are the difficult part.
