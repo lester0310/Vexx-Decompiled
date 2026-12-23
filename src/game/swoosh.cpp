@@ -1117,8 +1117,12 @@ void fn_800A942C(CSwoosh* self) {
 }
 }
 
+// The inline functions after this point belong to this file: normal globals in .text after the static initializer, not linkonce copies.
+#pragma implementation
+#pragma interface
+
 // 0x800A981C (100 bytes)
-CSwooshSystem::CSwooshSystem(unsigned int maxPoints_, CSwooshManager* manager_, CLoadParticle* loader_, float time) {
+inline CSwooshSystem::CSwooshSystem(unsigned int maxPoints_, CSwooshManager* manager_, CLoadParticle* loader_, float time) {
     fn_800A8018();
     maxPoints = maxPoints_;
     manager = manager_;
@@ -1127,14 +1131,14 @@ CSwooshSystem::CSwooshSystem(unsigned int maxPoints_, CSwooshManager* manager_, 
 }
 
 // 0x800A9880 (76 bytes)
-CSwooshSystem::~CSwooshSystem() { fn_800A98D4(this); }
+inline CSwooshSystem::~CSwooshSystem() { fn_800A98D4(this); }
 
 // 0x800A98CC (8 bytes)
-void CSwooshSystem::Initialise(CRenderSwooshTable* table_) { table = table_; }
+inline void CSwooshSystem::Initialise(CRenderSwooshTable* table_) { table = table_; }
 
 extern "C" {
 // 0x800A98D4 (148 bytes): KillAll__13CSwooshSystemFv
-void fn_800A98D4(CSwooshSystem* self) {
+inline void fn_800A98D4(CSwooshSystem* self) {
     while (!self->swooshes.empty()) {
         CSwoosh* swoosh = self->swooshes.front();
         self->swooshes.pop_front();
@@ -1143,7 +1147,7 @@ void fn_800A98D4(CSwooshSystem* self) {
 }
 
 // 0x800A9968 (140 bytes): NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor
-CSwoosh* fn_800A9968(CSwooshSystem* self, const char* name, vector3* position, float* angle, vector3* scale, float time,
+inline CSwoosh* fn_800A9968(CSwooshSystem* self, const char* name, vector3* position, float* angle, vector3* scale, float time,
                      CActor* actor) {
     CSwoosh* swoosh = new CSwoosh(self, name, position, angle, scale, time, actor);
     if (swoosh != 0)
@@ -1152,7 +1156,7 @@ CSwoosh* fn_800A9968(CSwooshSystem* self, const char* name, vector3* position, f
 }
 
 // 0x800A99F4 (148 bytes)
-void ObDied__13CSwooshSystemFP7CSwoosh(CSwooshSystem* self, CSwoosh* swoosh) {
+inline void ObDied__13CSwooshSystemFP7CSwoosh(CSwooshSystem* self, CSwoosh* swoosh) {
     for (x_std::list<CSwoosh*>::iterator it = self->swooshes.begin(); it != self->swooshes.end(); ++it) {
         if (swoosh == *it) {
             swoosh->position = 0;
@@ -1162,7 +1166,7 @@ void ObDied__13CSwooshSystemFP7CSwoosh(CSwooshSystem* self, CSwoosh* swoosh) {
 }
 
 // 0x800A9A88 (272 bytes): RenderSwooshes__13CSwooshSystemFR7matrix4
-void fn_800A9A88(CSwooshSystem* self, const matrix4& camera) {
+inline void fn_800A9A88(CSwooshSystem* self, const matrix4& camera) {
     self->camera = camera;
     self->table->Clear();
     for (x_std::list<CSwoosh*>::iterator it = self->swooshes.begin(); it != self->swooshes.end(); ++it) {
@@ -1174,7 +1178,7 @@ void fn_800A9A88(CSwooshSystem* self, const matrix4& camera) {
 }
 
 // 0x800A9B98 (340 bytes): RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi
-void fn_800A9B98(CSwoosh* self, int first, CPosType& from, CPosType& to, float distance, unsigned int index) {
+inline void fn_800A9B98(CSwoosh* self, int first, CPosType& from, CPosType& to, float distance, unsigned int index) {
     CRenderSwooshTable* table = self->system->table;
     CRenderSwooshPoint& point = table->points[table->count];
     point.swoosh = self;
@@ -1197,7 +1201,7 @@ void fn_800A9B98(CSwoosh* self, int first, CPosType& from, CPosType& to, float d
 }
 
 // 0x800A9CEC (452 bytes): GetSegUV__7CSwooshFiRfRfffUi
-void fn_800A9CEC(CSwoosh* self, int first, float& u0, float& u1, float distance, float length, unsigned int index) {
+inline void fn_800A9CEC(CSwoosh* self, int first, float& u0, float& u1, float distance, float length, unsigned int index) {
     switch (self->definition->type) {
     case 0:
         // Over the whole trail.
