@@ -1952,3 +1952,10 @@ Evidence: [AudioInstance](../units/audioinstance/index.md).
 | A pointer is in a saved register although no call follows its last use | A statement after the call used it and was deleted. Write the full computation, also the part that has no effect (here the item size, for item 0) | `GetProxyInstance` 29 instructions, not 30 |
 | A member is read again in both branches of `if (!allocator) ... else ...` | A macro instead of an inline function, so that the argument is evaluated in each branch | destructor 49/63 |
 | `andi.; mfcr; rlwinm` for one flag bit, ours is a shift and `xori` | Put the test in an `&&`: `status = state == 0 && !(flags & 8);` | `GetObjectStauts` 20 instructions, not 21 |
+| Two constants for stores are hoisted out of a loop (`li r23,2; li r24,0`), ours are inside | Pass each constant through an inline function or constructor: `object->SetState(2)`. As a parameter it lives longer, and `loop.c` moves it | `StartPlayback` 866/1010 |
+| Several 8-byte objects share one stack slot, ours have a slot each at the end of the frame | A named object: `DiskRequest request(this); AddRequest(request);`, not a temporary in the call | `UpdateInstancePlayStatus` 1401/1688 |
+| An object is copied member by member (`lhz; sth`), ours 8 bytes at once | `operator=` written out in the class | registers move in four functions |
+| `li r8,0` of an inline test is in its second block | `if (a) return true; if (b) return true; return false;`, not `return a \|\| b;` | 2 words for each use |
+| `bl; cmpwi; li 0; beq; li 1`, ours has `li` before the call | `flag \|= f() != 0;` | `Set3DParameterModulatorValue`: 34 other forms gave at most 194/220 |
+| A constant is in the pool before others, although it is stored after them or not at all | An inline function whose arithmetic was folded: `time.SetSeconds(0.0f)` with `* 1000.0f` in it. The pool keeps the place of the first use | constructor: pool 0, 1000, 1 |
+| A `switch` tree has another root | Cases that do the same as `default` still count: write them | `Play` 165/194 |

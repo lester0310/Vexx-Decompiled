@@ -4906,11 +4906,11 @@
    "fn_8003C3E8"
   ],
   [
-   "PauseAll__11AudioDriver",
+   "ResumeAll__11AudioDriver",
    "fn_8014744C"
   ],
   [
-   "ResumeAll__11AudioDriver",
+   "PauseAll__11AudioDriver",
    "fn_801473E8"
   ],
   [

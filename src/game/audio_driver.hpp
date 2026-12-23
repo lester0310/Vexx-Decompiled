@@ -665,7 +665,7 @@ enum AudioResult {
 };
 
 // What the callback of the user reports.
-enum AudioEvent { EVENT_STARTED = 1, EVENT_STOPPED = 2, EVENT_ENDED = 4, EVENT_RESUMED = 8, EVENT_PAUSED = 16 };
+enum AudioEvent { EVENT_STARTED = 1, EVENT_STOPPED = 2, EVENT_ENDED = 4, EVENT_PAUSED = 8, EVENT_RESUMED = 16 };
 
 enum InstanceFlags {
     INSTANCE_VALID = 1,
@@ -736,8 +736,8 @@ public:
     ~AudioInstance();
     int Play(int channel, bool);
     int StartPlayback(bool);
-    int PausePlayback();
     int ResumePlayback();
+    int PausePlayback();
     int StopPlayback(float fadeTime, bool now);
     void PlayInstancesAtStop();
     void PurgePlaybackStatus();
@@ -966,8 +966,8 @@ public:
     void AudioInstance_CancelPendingDiskTransactions(AudioInstance* instance);
     int Set3dListenerValue(unsigned int mask, AAA_THREE_D_LISTENER* values);
     void AudioInstance_RequestPriorityService(const DiskRequest& request);
-    void ResumeAll();
     void PauseAll();
+    void ResumeAll();
     void AbortAtOnce();
     int CategoryGetModulatorValue(int category, AAA_PARM_NAME parm, float* value);
     void PurgeAudioDriver(bool keepPrecached);
@@ -981,8 +981,8 @@ public:
     void CallBack_Started(AudioInstance* instance);
     void CallBack_Stopped(AudioInstance* instance);
     void CallBack_Ended(AudioInstance* instance);
-    void CallBack_Resumed(AudioInstance* instance);
     void CallBack_Paused(AudioInstance* instance);
+    void CallBack_Resumed(AudioInstance* instance);
     void SetFileName(const char* name);
     void DebugValidateObject(void* object);
     int ReserveStreamBuffers(int count);

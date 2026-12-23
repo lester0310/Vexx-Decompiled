@@ -906,21 +906,21 @@ void fn_801473B8(int initialize, int priority) {
 }
 
 // 0x801473E8 (100 bytes)
-void AudioDriver::ResumeAll() {
-    AudioInstance** entry = instances.begin();
-    if (!instances.empty()) {
-        for (; entry != instances.end(); ++entry) {
-            if (*entry) (*entry)->ResumePlayback();
-        }
-    }
-}
-
-// 0x8014744C (100 bytes)
 void AudioDriver::PauseAll() {
     AudioInstance** entry = instances.begin();
     if (!instances.empty()) {
         for (; entry != instances.end(); ++entry) {
             if (*entry) (*entry)->PausePlayback();
+        }
+    }
+}
+
+// 0x8014744C (100 bytes)
+void AudioDriver::ResumeAll() {
+    AudioInstance** entry = instances.begin();
+    if (!instances.empty()) {
+        for (; entry != instances.end(); ++entry) {
+            if (*entry) (*entry)->ResumePlayback();
         }
     }
 }
@@ -1045,13 +1045,13 @@ void AudioDriver::CallBack_Ended(AudioInstance* instance) {
 }
 
 // 0x801479E8 (76 bytes)
-void AudioDriver::CallBack_Resumed(AudioInstance* instance) {
-    if ((callbackEvents & EVENT_RESUMED) && callback) callback(instance, instance->object->id, EVENT_RESUMED);
+void AudioDriver::CallBack_Paused(AudioInstance* instance) {
+    if ((callbackEvents & EVENT_PAUSED) && callback) callback(instance, instance->object->id, EVENT_PAUSED);
 }
 
 // 0x80147A34 (76 bytes)
-void AudioDriver::CallBack_Paused(AudioInstance* instance) {
-    if ((callbackEvents & EVENT_PAUSED) && callback) callback(instance, instance->object->id, EVENT_PAUSED);
+void AudioDriver::CallBack_Resumed(AudioInstance* instance) {
+    if ((callbackEvents & EVENT_RESUMED) && callback) callback(instance, instance->object->id, EVENT_RESUMED);
 }
 
 // 0x80147A80 (200 bytes)

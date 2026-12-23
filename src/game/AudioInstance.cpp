@@ -453,8 +453,7 @@ int AudioInstance::StartPlayback(bool force) {
 }
 
 // 0x8013D3A4 (536 bytes): lets a paused sound go on, with the items of a list.
-// The names of this function and the next one are exchanged in symbols.txt: in the PS2 build this one is ResumePlayback.
-int AudioInstance::PausePlayback() {
+int AudioInstance::ResumePlayback() {
     int result = AUDIO_FAILED;
     if (playState == PLAY_STOPPED || playState == PLAY_STATE_8 || playState == PLAY_FADING) {
         result = AUDIO_NOT_PLAYING;
@@ -468,7 +467,7 @@ int AudioInstance::PausePlayback() {
                 playState = PLAY_STATE_5;
                 result = AUDIO_OK;
                 fn_8014B2F4(this);
-                AudioDriver::DriverPointer->CallBack_Paused(this);
+                AudioDriver::DriverPointer->CallBack_Resumed(this);
             }
             break;
         case ITEM_LIST_128:
@@ -478,23 +477,23 @@ int AudioInstance::PausePlayback() {
             InstanceList* list = PlayingItems();
             if (list && !list->empty()) {
                 for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) {
-                    if ((*entry)->PausePlayback() == AUDIO_OK) result = AUDIO_OK;
+                    if ((*entry)->ResumePlayback() == AUDIO_OK) result = AUDIO_OK;
                 }
-                AudioDriver::DriverPointer->CallBack_Paused(this);
+                AudioDriver::DriverPointer->CallBack_Resumed(this);
             }
             playState = PLAY_STATE_5;
             break;
         }
         case ITEM_LIST_138: {
             InstanceList* list = children;
-            if (list && !list->empty()) (*list->begin())->PausePlayback();
-            AudioDriver::DriverPointer->CallBack_Paused(this);
+            if (list && !list->empty()) (*list->begin())->ResumePlayback();
+            AudioDriver::DriverPointer->CallBack_Resumed(this);
             playState = PLAY_STATE_5;
             break;
         }
         case ITEM_TYPE_135:
-            if (sequence && sequence->instance) sequence->instance->PausePlayback();
-            AudioDriver::DriverPointer->CallBack_Paused(this);
+            if (sequence && sequence->instance) sequence->instance->ResumePlayback();
+            AudioDriver::DriverPointer->CallBack_Resumed(this);
             playState = PLAY_STATE_5;
             break;
         }
@@ -502,8 +501,8 @@ int AudioInstance::PausePlayback() {
     return result;
 }
 
-// 0x8013D5BC (496 bytes): pauses a sound, with the items of a list. In the PS2 build this one is PausePlayback.
-int AudioInstance::ResumePlayback() {
+// 0x8013D5BC (496 bytes): pauses a sound, with the items of a list.
+int AudioInstance::PausePlayback() {
     int result = AUDIO_OK;
     if (State() != PLAY_PLAYING && State() != PLAY_STATE_5) {
         result = AUDIO_NOT_PLAYING;
@@ -519,24 +518,24 @@ int AudioInstance::ResumePlayback() {
         case ITEM_LIST_131: {
             InstanceList* list = PlayingItems();
             if (list && !list->empty()) {
-                for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) (*entry)->ResumePlayback();
+                for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) (*entry)->PausePlayback();
             }
-            AudioDriver::DriverPointer->CallBack_Resumed(this);
+            AudioDriver::DriverPointer->CallBack_Paused(this);
             break;
         }
         case ITEM_LIST_138: {
             InstanceList* list = children;
-            if (list && !list->empty()) (*list->begin())->ResumePlayback();
-            AudioDriver::DriverPointer->CallBack_Resumed(this);
+            if (list && !list->empty()) (*list->begin())->PausePlayback();
+            AudioDriver::DriverPointer->CallBack_Paused(this);
             break;
         }
         case ITEM_TYPE_135:
-            if (sequence && sequence->instance) sequence->instance->ResumePlayback();
-            AudioDriver::DriverPointer->CallBack_Resumed(this);
+            if (sequence && sequence->instance) sequence->instance->PausePlayback();
+            AudioDriver::DriverPointer->CallBack_Paused(this);
             break;
         }
         playState = PLAY_PAUSED;
-        AudioDriver::DriverPointer->CallBack_Resumed(this);
+        AudioDriver::DriverPointer->CallBack_Paused(this);
     }
     return result;
 }
@@ -2029,6 +2028,7 @@ int AudioInstance::RestoreDefaultModulatorValue(AAA_PARM_NAME parm) {
         case PARM_6: SetItemFlag2(object, object->Info()->flags & ITEM_FLAG_2); break;
         case PARM_7: SetModulatorValue(PARM_7, object->parms->Parm7(), false); break;
         case PARM_8: SetModulatorValue(PARM_8, object->parms->Parm8(), false); break;
+        // The original sets parameter 8 here, not 9.
         case PARM_9: SetModulatorValue(PARM_8, object->parms->Parm9(), false); break;
         case PARM_11: SetModulatorValue(PARM_11, object->parms->parm11, false); break;
         case PARM_ALL:
@@ -2201,6 +2201,7 @@ int AudioInstance::FillPlayingList(int channel, void* started) {
     if (!lists) {
         selection = new ListSelection;
         x_memset__FPvii(selection, 0, sizeof(ListSelection));
+        // The original sets the pointer back to null and writes through it, so FillEligibleList must have run before.
         selection = lists;
         lists->eligible = new InstanceList;
     }
