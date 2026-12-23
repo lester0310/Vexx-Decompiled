@@ -1,4 +1,5 @@
-// CCommandLinkEvent::Apply (0x80162CDC - 0x80162F40)
+// CCommandLinkEvent::Apply (0x80162CDC - 0x80162F40), name suggested by the PS2 build.
+// Sends the target (a creature or the player) to the source's linked actor, or to a fixed position.
 
 struct vector3 {
     float x, y, z;
@@ -48,8 +49,8 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void fn_801CE08C(CCreature*, const vector3&);
-void fn_8019BC60(CPlayerObject*, CActor*);
-void fn_8019BCE4(CPlayerObject*, const vector3&);
+void fn_8019BC60(CPlayerObject*, CActor*);         // CVexxCinemaAI::MakeAI
+void fn_8019BCE4(CPlayerObject*, const vector3&); // CVexxCinemaAI::MakeAI
 }
 
 inline CActor* CActor::LinkedActor() const { return m_link != 0 ? __opP6CActor__Ct8safe_ptr1Z6CActor(&m_link->m_actor) : 0; }
@@ -57,7 +58,7 @@ inline CActor* CActor::LinkedActor() const { return m_link != 0 ? __opP6CActor__
 struct CCommandLinkEvent {
     char pad0[44];
     int m_target;       // 44
-    int m_30;
+    int m_unknown30;
     vector3 m_position; // 52
 };
 
@@ -76,7 +77,8 @@ template <class T, const TypeInfo* Type>
 static inline T* ActorCast(CActor* actor) { return actor && IsKindOf<Type>(actor) ? (T*)actor : 0; }
 
 extern "C" void fn_80162CDC(const CCommandLinkEvent* self, CActor*, CActor* source, CActor* target) {
-    CPlayerObject* player;
+    CPlayerObject* player; // shared by both cases
+
     switch (self->m_target) {
     case 0: {
         CActor* linked = source->LinkedActor();
