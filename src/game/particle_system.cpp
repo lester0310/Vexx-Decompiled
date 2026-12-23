@@ -99,6 +99,10 @@ inline void CParticleSystem::SpawnPrioritySetDeclineRange(int priority, float st
                                  static_cast<int>(end * static_cast<float>(maxParticles)));
 }
 
+// INFERRED: the name, and that UpdateFrameRateCulling uses it. Retail keeps the constant of a function that stood here and that the linker removed, because
+// every call was inlined. In the matching build tools/symfix.py removes the separate copy; a port keeps this as a normal inline function.
+inline float CParticleSystem::MaxParticles() const { return static_cast<float>(maxParticles); }
+
 inline int CParticleSystem::CheckPriorityBlockSpawning(int priority, int wanted) {
     int start = declineStart[priority];
     int total = count + reserved + wanted;
@@ -578,7 +582,7 @@ void CParticleSystem::UpdateFrameRateCulling() {
     }
     for (int i = 0; i < PRIORITIES; ++i) {
         if (declineStartShare[i] < 100.0f) {
-            float most = static_cast<float>(maxParticles);
+            float most = MaxParticles();
             SpawnPrioritySetDeclineRange(i, static_cast<int>(declineStartShare[i] * frameRateScale * most),
                                          static_cast<int>(declineEndShare[i] * endScale * most));
         }

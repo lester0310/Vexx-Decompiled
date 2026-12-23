@@ -8,6 +8,14 @@
 
 #include "game/x_vector.hpp"
 
+// An inline function whose separate copy is not in the retail game, because the original linker removed unused functions. This linker does not, so
+// tools/symfix.py removes the section after compiling. Only particle_system.cpp is built with MATCHING_BUILD here.
+#ifdef MATCHING_BUILD
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+#else
+#define STRIPPED_BY_LINKER
+#endif
+
 namespace x_std {
 struct string {
     char* data;
@@ -669,6 +677,7 @@ public:
     void RemoveListOne(CParticle* particle);
     void SetCullingMode(CullMode mode, float x, float y, float nearZ, float farZ);
     float DetermineFrameRateCullDistance();
+    float MaxParticles() const STRIPPED_BY_LINKER;
     void RenderOneTable();
     void SortParticleRenderTable(int method);
 
