@@ -1300,15 +1300,6 @@
     "notes": "Matched 2026-12-23: pointers instead of references in the springs loop. See units/spring_system/index.md."
   },
   {
-    "unit": "skeleton_stream",
-    "matched": 3,
-    "total": 3,
-    "class": "awaiting-decision",
-    "matched_functions": 3,
-    "total_functions": 3,
-    "notes": "All 3 functions exact and the DOL SHA-1 is OK with the unit linked (test build, 2026-12-23). Not promoted: one inferred piece in fn_800F94A4 needs the decision of the project owner. See units/skeleton_stream/index.md."
-  },
-  {
     "unit": "machine_connection",
     "matched": 21,
     "total": 21,

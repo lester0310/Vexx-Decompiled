@@ -43,6 +43,16 @@ struct BitInStream {
         remaining -= bits;
         position &= 7;
     }
+    // Skips any number of bits. The step over whole bytes is INFERRED (exception approved on 2026-12-23): in fn_800F94A4 retail shows
+    // that something was compiled away before the skip, but not what. With 4 bits the loop does nothing, so a port can call skip().
+    void skipAny(int bits) {
+        while (bits >= 8) {
+            ++at;
+            remaining -= 8;
+            bits -= 8;
+        }
+        skip(bits);
+    }
     int read(int bits) {
         int value = peek(bits);
         int shift = position;
@@ -115,8 +125,7 @@ int fn_800F94A4(BitInStream& stream, int count, short* out) {
     int i;
     short change;
     if ((stream.peek4() >> stream.position & 15) == 0) {
-        stream.peek4(); // result ignored. Inferred: see "Open decision" in analysis-notes/units/skeleton_stream/index.md
-        stream.skip(4);
+        stream.skipAny(4);
         for (i = 0; i < count; ++i) {
             change = fn_80245BF4(&stream, 16);
             delta += change;

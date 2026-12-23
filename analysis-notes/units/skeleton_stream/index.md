@@ -1,8 +1,8 @@
 ---
 unit: game/skeleton_stream
 symbol: fn_800F94A4
-status: open
-score: 3/3 (not promoted: decision open)
+status: matched
+score: 3/3
 updated: 2026-12-23
 levers: [variables-shared-between-switch-cases, save-position-then-skip, one-variable-for-two-loops, order-of-two-masks]
 ---
@@ -12,7 +12,7 @@ levers: [variables-shared-between-switch-cases, save-position-then-skip, one-var
 ## Summary
 
 Decompression of animation blocks: `fn_800F9464` (GetBlockRotationBufferSize), `fn_800F94A4` (AnimationCompressor::DecompressS16) and `fn_800F9750` (AnimationCompressor::DecompressBlock).
-All three are exact, and a test build with the unit linked gives the right DOL. It is not promoted, because `fn_800F94A4` needs one inferred piece: see "Open decision".
+All three are exact and the unit is `Matching`. `fn_800F94A4` has one inferred piece, approved by the project owner: see "Exception".
 
 ## Attempts
 
@@ -33,13 +33,17 @@ All three are exact, and a test build with the unit linked gives the right DOL. 
     Check: the same text as a separate function gives all 50 instructions of retail `fn_80245BF4` (`short Read(int bits)`, a stub in `engine_camera_mesh_transform_suite`).
   - `.rodata` is 0x8026AA48-0x8026AA58. The tags from 0x8026AA58 on are read by `skeleton`, and nothing reads 0x8026AA30-0x8026AA48.
 
-## Open decision: the piece between the test and the skip
+- 2026-12-23: `skipAny` in place of the ignored peek, promoted to `Matching`. `verify_unit.py` 3/3, `asmcheck.py` 0, `lint_fakes.py` 0, DOL SHA-1 OK.
+
+## Exception: the piece between the test and the skip
+
+**Decision, 2026-12-23: the project owner approved form 1**, for this unit only. It is also listed in `AGENTS.md`.
 
 After the test "are the next 4 bits 0?", the function skips these 4 bits. Retail copies the position to another register there (`mr r7,r0`). This needs a label between the test and the skip that is gone
 later, so the original had something there that left no other instruction. The PS2 code does not show it. Two forms are exact (all three functions):
 
 1. **A skip function that first steps over whole bytes**, used here only: `void skipAny(int bits) { while (bits >= 8) { ++at; remaining -= 8; bits -= 8; } skip(bits); }`. It is correct for any number of bits. For 4 the loop does nothing.
-2. **A peek with an ignored result** before `skip(4)` (in the source now). It does nothing.
+2. **A peek with an ignored result** before `skip(4)`. It does nothing. It was in the source before the decision.
 
 Measured without them, in the same source: only `skip(4)` 170 instructions; `read4()` ignored 175; `read(4)` ignored 180; result of `read4()` or `peek4()` in an unused variable 175; `skip` with a test for 0 bits 170,
 with a test of the remaining bits 172; test by an inline `bool` function 170 (or 174 when negated); `switch` on the 4 bits 170; test for `<= 0` or `< 1` 170; two tests of one variable 170.
