@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 2: Effects, Swoosh System and Runtime Tail
-// Range: 0x8008CBE8 - 0x800ABACC (126692 bytes, 287 functions)
+// Range: 0x8008CBE8 - 0x800AADB0 (123332 bytes)
 
 struct Vec3 {
     float x, y, z;
@@ -263,7 +263,6 @@ void fn_80239150(void*, void*);
 void fn_800A9968(void*);
 void ObDied__13CSwooshSystemFP7CSwoosh(void*, void*);
 void fn_8023A9A4(void*, void*, int, void*);
-void fn_800AB820(void*, int, int);
 void fn_800A97A0(int, unsigned int);
 void __builtin_delete(void*);
 void __dt__8CPosTypeFv(void*);
@@ -2310,136 +2309,5 @@ void fn_800AAD5C(void* a, void* b, int c, int* out) {
     char* sub = *(char**)(obj + 40);
     VT2* vt = *(VT2**)(sub + 20);
     vt->fn(sub + vt->adj, r);
-}
-}
-
-extern "C" {
-// 0x800AADB0 (260 bytes): fn_800AADB0
-void fn_800AADB0() {
-}
-}
-
-extern "C" {
-// 0x800AAEB4 (204 bytes): fn_800AAEB4
-void fn_800AAEB4() {
-}
-}
-
-extern "C" {
-// 0x800AAF80 (268 bytes): fn_800AAF80
-void fn_800AAF80() {
-}
-}
-
-extern "C" {
-// 0x800AB08C (312 bytes): fn_800AB08C
-void fn_800AB08C() {
-}
-}
-
-extern "C" {
-// 0x800AB1C4 (512 bytes): fn_800AB1C4
-void fn_800AB1C4() {
-}
-}
-
-extern "C" {
-// 0x800AB3C4 (8 bytes): fn_800AB3C4
-int fn_800AB3C4(int* self) {
-    return self[14];
-}
-}
-
-extern "C" {
-// 0x800AB3CC (8 bytes): fn_800AB3CC
-int fn_800AB3CC(int* self) {
-    return self[15];
-}
-}
-
-extern "C" {
-// 0x800AB3D4 (176 bytes): fn_800AB3D4
-void fn_800AB3D4() {
-}
-}
-
-extern "C" {
-// 0x800AB484 (184 bytes): fn_800AB484
-void fn_800AB484() {
-}
-}
-
-extern "C" {
-// 0x800AB53C (180 bytes): fn_800AB53C
-void fn_800AB53C() {
-}
-}
-
-extern "C" {
-// 0x800AB5F0 (256 bytes): fn_800AB5F0
-void fn_800AB5F0() {
-}
-}
-
-extern "C" {
-// 0x800AB6F0 (128 bytes): fn_800AB6F0
-void fn_800AB6F0() {
-}
-}
-
-extern "C" {
-// 0x800AB770 (136 bytes): fn_800AB770
-void fn_800AB770() {
-}
-}
-
-extern "C" {
-// 0x800AB7F8 (40 bytes): fn_800AB7F8
-void fn_800AB7F8(void* self, int arg) {
-    fn_800AB820(self, 0, arg);
-}
-}
-
-extern "C" {
-// 0x800AB820 (288 bytes): fn_800AB820
-void fn_800AB820() {
-}
-}
-
-extern "C" {
-// 0x800AB940 (260 bytes): fn_800AB940
-void fn_800AB940() {
-}
-}
-
-extern "C" {
-// 0x800ABA44 (8 bytes): fn_800ABA44
-int fn_800ABA44(int unused, int value) {
-    return value;
-}
-}
-
-extern "C" {
-// 0x800ABA4C (8 bytes): fn_800ABA4C
-int fn_800ABA4C(int unused, int value) {
-    return value;
-}
-}
-
-extern "C" {
-// 0x800ABA54 (60 bytes): fn_800ABA54
-void fn_800ABA54(void* self, void* arg) {
-    char* p = *(char**)((char*)self + 32);
-    VT4* vt = *(VT4**)(p + 20);
-    vt->fn(p + vt->adj, *(void**)((char*)arg + 8));
-}
-}
-
-extern "C" {
-// 0x800ABA90 (60 bytes): fn_800ABA90
-void fn_800ABA90(void* self, void* arg) {
-    char* p = *(char**)((char*)self + 36);
-    VT4* vt = *(VT4**)(p + 20);
-    vt->fn(p + vt->adj, *(void**)((char*)arg + 8));
 }
 }
