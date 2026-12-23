@@ -109,6 +109,8 @@ Game code still needs approval function by function.
 | `sdk_ppc` | `fn_8001A2C4` | 3 of 3 | `sync`, `mfspr` |
 | `sdk_ppc` | `PPCMtwpar` | 2 of 2 | `mtspr` |
 | `sdk_ppc` | `fn_8001A300` | 2 of 2 | `mtfsb1` |
+| `sdk_thp_dec` | `fn_8021A420` | 10 of 67 | `mfspr`, `mtspr` (graphics quantization registers) |
+| `sdk_thp_dec` | `fn_802208B8` | 12 of 30 | `mtspr` (graphics quantization registers) |
 
 ## SN Systems debugger stub
 

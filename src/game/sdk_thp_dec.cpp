@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Dolphin SDK: THP video decoder (JPEG frames to YUV420 textures)
 // Range: 0x802193F0 - 0x80220930
-// Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
+// Built with CodeWarrior GC/1.2.5. Written from the retail disassembly.
 #include "game/platform_dolphin_sdk_types.hpp"
 
 typedef float f32;
@@ -198,10 +198,10 @@ notInitialized:
 }
 
 void fn_80219634() {
-    u8* buffer = (u8*)(((u32)workArea + 31) & ~31);
-    u32 i;
+    u8 i;
+    THPCoeff* buffer = (THPCoeff*)(((u32)workArea + 31) & ~31);
     for (i = 0; i < 6; i++)
-        mcuBuffer[i] = (THPCoeff*)(buffer + i * 128);
+        mcuBuffer[i] = &buffer[i * 64];
 }
 
 u8 fn_80219678() {
@@ -406,30 +406,29 @@ void fn_8021A1D4() {
 
 void fn_8021A420(void* tileY, void* tileU, void* tileV) {
     u16 line, height;
+    register u32 gqr6, gqr5;
 
     fileInfo->dLC[0] = (u8*)tileY;
     fileInfo->dLC[1] = (u8*)tileU;
     fileInfo->dLC[2] = (u8*)tileV;
     line = fileInfo->startLine;
     height = fileInfo->yPixelSize;
-    {
-        register u32 gqr5, gqr6;
-        // ASM EXCEPTION (docs/asm-exceptions.md): graphics quantization registers
-        asm {
-            mfspr gqr5, GQR5
-            mfspr gqr6, GQR6
-        }
-        oldGQR5 = gqr5;
-        oldGQR6 = gqr6;
-        // GQR5: s16 without scale. GQR6: u8, divided by 8 when stored
-        asm {
-            li r3, 7
-            oris r3, r3, 7
-            mtspr GQR5, r3
-            li r3, 0x3D04
-            oris r3, r3, 0x3D04
-            mtspr GQR6, r3
-        }
+
+    // ASM EXCEPTION (docs/asm-exceptions.md): graphics quantization registers
+    asm {
+        mfspr gqr5, GQR5
+        mfspr gqr6, GQR6
+    }
+    oldGQR5 = gqr5;
+    oldGQR6 = gqr6;
+    // GQR5: s16 without scale. GQR6: u8, scaled when stored
+    asm {
+        li r3, 7
+        oris r3, r3, 7
+        mtspr GQR5, r3
+        li r3, 0x3D04
+        oris r3, r3, 0x3D04
+        mtspr GQR6, r3
     }
 
     fn_8021A1D4();
@@ -451,14 +450,12 @@ void fn_8021A420(void* tileY, void* tileU, void* tileV) {
         }
     }
 
-    {
-        register u32 gqr5 = oldGQR5;
-        register u32 gqr6 = oldGQR6;
-        // ASM EXCEPTION (docs/asm-exceptions.md): graphics quantization registers
-        asm {
-            mtspr GQR5, gqr5
-            mtspr GQR6, gqr6
-        }
+    gqr5 = oldGQR5;
+    gqr6 = oldGQR6;
+    // ASM EXCEPTION (docs/asm-exceptions.md): graphics quantization registers
+    asm {
+        mtspr GQR5, gqr5
+        mtspr GQR6, gqr6
     }
 }
 

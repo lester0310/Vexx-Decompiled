@@ -197,6 +197,10 @@ ASM_EXCEPTIONS = {
         "fn_80004748": 11,
         "fn_80004774": 47,
     },
+    "src/game/sdk_thp_dec.cpp": {
+        "fn_8021A420": 10,
+        "fn_802208B8": 12,
+    },
 }
 # Directives that place raw words in the code, so they count as instructions.
 DATA_IN_CODE = re.compile(r"\.(?:long|word|4byte|int)\b")

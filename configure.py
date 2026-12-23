@@ -253,7 +253,8 @@ config.linker_version = "ProDG/3.9.3"
 # Use these for SDK units only.
 sdk_toolchain = "GC/1.2.5n"
 # The matrix library schedules `mtlr r0` between the register loads of an epilogue, which 1.2.5n
-# does not do (approved for sdk_mtx on 2026-12-22, see AGENTS.md).
+# does not do (approved for sdk_mtx on 2026-12-22, see AGENTS.md). sdk_thp_dec is approved too, on
+# the same day, because of the `mtlr r0` between the register loads of fn_80219C8C.
 sdk_mtx_toolchain = "GC/1.2.5"
 cflags_sdk = [
     "-nodefaults",
@@ -2497,7 +2498,7 @@ config.libs = [
             Object(Matching, "game/fn_8021922C.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/fn_8021929C.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/fn_80219344.cpp"),
-            Object(NonMatching, "game/sdk_thp_dec.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(NonMatching, "game/sdk_thp_dec.cpp", toolchain_version=sdk_mtx_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_thp_audio.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/particle_effects_simulation.cpp"),
             Object(Matching, "game/stl_containers_debug_tail.cpp"),
