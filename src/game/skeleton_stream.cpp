@@ -43,16 +43,17 @@ struct BitInStream {
         remaining -= bits;
         position &= 7;
     }
-    int read(int bits, int mask) {
+    int read(int bits) {
         int value = peek(bits);
-        value = value >> position & mask;
+        int shift = position;
         skip(bits);
-        return value;
+        return value >> shift & ~(-1 << bits);
     }
     int read4() {
-        int value = peek4() >> position & 15;
+        int value = peek4();
+        int shift = position;
         skip(4);
-        return value;
+        return value >> shift & 15;
     }
     int read3() {
         int value = peek(3) >> position & 7;
@@ -111,33 +112,35 @@ int fn_800F9464(const SkeletonStream* self, int block) {
 int fn_800F94A4(BitInStream& stream, int count, short* out) {
     short value = fn_80245BF4(&stream, 16);
     short delta = 0;
+    int i;
+    short change;
     if ((stream.peek4() >> stream.position & 15) == 0) {
-        stream.peek4(); // result ignored: inferred from the copy of the position in retail
+        stream.peek4(); // result ignored. Inferred: see "Open decision" in analysis-notes/units/skeleton_stream/index.md
         stream.skip(4);
-        if (count > 0) do {
-            short change = fn_80245BF4(&stream, 16);
-            delta = delta + change;
+        for (i = 0; i < count; ++i) {
+            change = fn_80245BF4(&stream, 16);
+            delta += change;
             value += delta;
             *out++ = value;
-        } while (--count);
+        }
     } else {
-        if (count > 0) do {
+        i = 0;
+        while (i < count) {
             short bits = stream.read4();
-            unsigned short sign = 1 << (bits - 1);
             unsigned short low = ~(0xFFFF << (bits - 1));
-            int mask = ~(-1 << bits);
+            unsigned short sign = 1 << (bits - 1);
             while (true) {
-                short change = stream.read(bits, mask);
+                change = stream.read(bits);
                 if (change & sign) {
                     if (change == sign) break;
                     change = -(low & change);
                 }
                 delta += change;
-                --count;
+                ++i;
                 value += delta;
                 *out++ = value;
             }
-        } while (count != 0);
+        }
     }
     return 1;
 }

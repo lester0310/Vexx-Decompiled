@@ -1301,21 +1301,12 @@
   },
   {
     "unit": "skeleton_stream",
-    "matched": 1,
+    "matched": 3,
     "total": 3,
-    "class": "register-matrix",
-    "matched_functions": 1,
+    "class": "awaiting-decision",
+    "matched_functions": 3,
     "total_functions": 3,
-    "notes": "fn_800F9750 has all 373 instructions; 6 references to its constants differ because the .rodata split starts 0x18 bytes early (367/373). fn_800F94A4 158/171, registers only. See units/skeleton_stream/index.md."
-  },
-  {
-    "unit": "morph_targets",
-    "matched": 1,
-    "total": 2,
-    "class": "scheduling",
-    "matched_functions": 1,
-    "total_functions": 2,
-    "notes": "fn_800FBF80 has 134/134 instructions, 2 differ: lwz r0,0(r7) before li r10,0 in the free-slot search. See units/morph_targets/index.md."
+    "notes": "All 3 functions exact and the DOL SHA-1 is OK with the unit linked (test build, 2026-12-23). Not promoted: one inferred piece in fn_800F94A4 needs the decision of the project owner. See units/skeleton_stream/index.md."
   },
   {
     "unit": "machine_connection",

@@ -2,18 +2,17 @@
 unit: game/skeleton_stream
 symbol: fn_800F94A4
 status: open
-score: 1/3
+score: 3/3 (not promoted: decision open)
 updated: 2026-12-23
-levers: [variables-shared-between-switch-cases, discarded-peek]
+levers: [variables-shared-between-switch-cases, save-position-then-skip, one-variable-for-two-loops, order-of-two-masks]
 ---
 
 # skeleton_stream
 
 ## Summary
 
-Decompression of animation blocks. `fn_800F9464` (GetBlockRotationBufferSize) and `fn_800F9750` (AnimationCompressor::DecompressBlock) have the
-retail instructions, but the gate fails the second one (367/373) because its two float constants are at another place in `.rodata`.
-`fn_800F94A4` (AnimationCompressor::DecompressS16) has the right 171 instructions, with 13 different (158/171).
+Decompression of animation blocks: `fn_800F9464` (GetBlockRotationBufferSize), `fn_800F94A4` (AnimationCompressor::DecompressS16) and `fn_800F9750` (AnimationCompressor::DecompressBlock).
+All three are exact, and a test build with the unit linked gives the right DOL. It is not promoted, because `fn_800F94A4` needs one inferred piece: see "Open decision".
 
 ## Attempts
 
@@ -27,22 +26,27 @@ retail instructions, but the gate fails the second one (367/373) because its two
   - Retail copies the position (`mr r7,r0`) after the first peek. We get this only when the 4 bits are **peeked again and ignored** before
     `skip(4)`. This call is inferred. It has no other trace, and the PS2 code does not show it.
   - `BitInStream::read` changes its value in two steps (`value = peek(bits); value = value >> position & mask;`). In one step `change` gets r0.
+- 2026-12-23: `fn_800F94A4` 171/171, `fn_800F9750` 373/373, `fn_800F9464` 16/16 (`verify_unit.py`), `asmcheck.py` 0, `lint_fakes.py` 0, DOL SHA-1 OK in a test build with `Matching`. Then set back to `NonMatching`.
+  - Loops with one index that counts up, as in the PS2 code: same result as the countdown by hand. The compiler turns the loop round.
+  - `low` before `sign`: 158 → 165. `change` declared once for both loops: the first loop is right.
+  - `read` keeps the position, skips, and only then shifts and masks: `int value = peek(bits); int shift = position; skip(bits); return value >> shift & ~(-1 << bits);` → 171.
+    Check: the same text as a separate function gives all 50 instructions of retail `fn_80245BF4` (`short Read(int bits)`, a stub in `engine_camera_mesh_transform_suite`).
+  - `.rodata` is 0x8026AA48-0x8026AA58. The tags from 0x8026AA58 on are read by `skeleton`, and nothing reads 0x8026AA30-0x8026AA48.
 
-## Blockers
+## Open decision: the piece between the test and the skip
 
-- `.rodata`: retail uses the bias at 0x8026AA48 and 1.0f at 0x8026AA50. The unit starts at 0x8026AA30, so 0x18 bytes come first: 8 zero bytes, then
-  another copy of the same two constants. Ours starts with the bias. After them come the tags `ANIM`, `TYPE`, `VERS`, `DATE`, `HDR`, `SKEL`,
-  `BONE`, `STRM`, `BKBY`, `DOF`, 2.0f and 3. So the split takes in constants of code that is not in this unit yet, or of another file.
-  `skeleton` and `actor_skeletal_anim_tail_suite` also refer to this range. Settle the owner first, then the start of the split.
+After the test "are the next 4 bits 0?", the function skips these 4 bits. Retail copies the position to another register there (`mr r7,r0`). This needs a label between the test and the skip that is gone
+later, so the original had something there that left no other instruction. The PS2 code does not show it. Two forms are exact (all three functions):
 
-- `fn_800F94A4`: retail has `add r0,r27,r3; extsh r27,r0; add r9,r29,r27` in the first loop, ours has `add r3,r27,r3`. The other differences are
-  r10 and r11 swapped where the mask is made. The registers of `change` (r3) and of the value from `read` (r9) are right.
-- Other forms that came close, all measured in the same way:
-  - `change` declared once for both loops, with this `read`: 14 different (`sraw r9,r3,r7`), but the first loop is right.
-  - `read` as `int value = mask; value &= peek(bits) >> position;` with one `change`: 172 instructions, 9 different.
-  - One function-scope `raw` for the first peek and the inner read: 171 instructions, 11 different (`sraw r3,r9,r0`).
-- Next idea: find a body for `read` that keeps `and r9,r9,r4; extsh r3,r9` as two registers with one shared `change`. Print the allocation order
-  with `-dg -dl`: `change` must not take r0, and `low` must come after it (retail r12).
+1. **A skip function that first steps over whole bytes**, used here only: `void skipAny(int bits) { while (bits >= 8) { ++at; remaining -= 8; bits -= 8; } skip(bits); }`. It is correct for any number of bits. For 4 the loop does nothing.
+2. **A peek with an ignored result** before `skip(4)` (in the source now). It does nothing.
+
+Measured without them, in the same source: only `skip(4)` 170 instructions; `read4()` ignored 175; `read(4)` ignored 180; result of `read4()` or `peek4()` in an unused variable 175; `skip` with a test for 0 bits 170,
+with a test of the remaining bits 172; test by an inline `bool` function 170 (or 174 when negated); `switch` on the 4 bits 170; test for `<= 0` or `< 1` 170; two tests of one variable 170.
+
+Effect on a port: none. Both forms can be replaced by `skip(4)`.
+
+Earlier approvals of the same kind: `GC_Input` (`ReportPadError`, an empty call), `HandleFootSphereCollision` (a block that never runs, behind `MATCHING_BUILD`), `light_manager` (an unused counter), `GC_Engine` (two stand-in functions).
 
 ## Sources
 

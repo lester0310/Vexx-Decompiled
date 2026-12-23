@@ -980,7 +980,7 @@ game/skeleton.cpp:
 
 game/skeleton_stream.cpp:
 	.text       start:0x800F9464 end:0x800F9D24
-	.rodata     start:0x8026AA30 end:0x8026AAA8
+	.rodata     start:0x8026AA48 end:0x8026AA58
 
 game/anim_timer.cpp:
 	.text       start:0x800F9D24 end:0x800FA318

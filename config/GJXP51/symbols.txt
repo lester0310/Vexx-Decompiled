@@ -14328,6 +14328,7 @@ g_kBonesId__4Anim = .rodata:0x8026AA84; // type:object size:0x5 data:string
 lbl_8026AA8C = .rodata:0x8026AA8C; // type:object size:0x5 data:string
 g_kBlockByteIndex__4Anim = .rodata:0x8026AA94; // type:object size:0x5 data:string
 lbl_8026AA9C = .rodata:0x8026AA9C; // type:object size:0xC
+lbl_8026AAA8 = .rodata:0x8026AAA8; // type:object size:0x48
 lbl_8026AAF0 = .rodata:0x8026AAF0; // type:object size:0x4 align:4 data:float
 lbl_8026AAF4 = .rodata:0x8026AAF4; // type:object size:0x4 align:4 data:float
 lbl_8026AAF8 = .rodata:0x8026AAF8; // type:object size:0x8 align:8 data:double

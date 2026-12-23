@@ -1959,3 +1959,18 @@ Evidence: [AudioInstance](../units/audioinstance/index.md).
 | `bl; cmpwi; li 0; beq; li 1`, ours has `li` before the call | `flag \|= f() != 0;` | `Set3DParameterModulatorValue`: 34 other forms gave at most 194/220 |
 | A constant is in the pool before others, although it is stored after them or not at all | An inline function whose arithmetic was folded: `time.SetSeconds(0.0f)` with `* 1000.0f` in it. The pool keeps the place of the first use | constructor: pool 0, 1000, 1 |
 | A `switch` tree has another root | Cases that do the same as `default` still count: write them | `Play` 165/194 |
+
+## Which pass sees a value: levers from morph_targets and skeleton_stream (2026-12-23)
+
+Evidence: [morph_targets](../units/morph_targets/index.md), [skeleton_stream](../units/skeleton_stream/index.md).
+
+| Symptom | Verified source lever | Without it |
+| --- | --- | --- |
+| First pass of a search loop: `lwz r0,0(base)` before `li index,0`, ours is `li index,0; lwzx` | Index a pointer (`ids[slot]`), not the array member (`entry.ids[slot]`). cse does not simplify a sum inside a load, only one that is computed first | `fn_800FBF80` 131/134 (about 300 other forms) |
+| The same load is `lwz r0,4(entry)`, not `lwz r0,0(pointer)` | Set the pointer in an earlier block, so that cse does not know what it is equal to. gcse then joins it with the other copies of the address | 126/134 |
+| `and; subf; extsh`, ours `and; extsh; subf`, and the raw value has the register of the result | In a bit reader: keep the position, skip, then shift and mask in the `return` | `fn_800F94A4` 165/171 |
+| `add r0,delta,change` in a small loop, ours writes the sum into the register of `change` | Declare `change` once for two loops. A variable of one block shares its register with the sum | 167/171 |
+| Two scratch registers are swapped in a block that makes two masks | Exchange the two statements (`low` before `sign`) | 158/171 |
+| A member is copied to a second register (`mr r7,r0`) after a test, before it is used again | There was a label between the two reads when cse ran. Look for code that is compiled away: a loop or a test on a constant argument | `fn_800F94A4` 170 instructions, not 171 |
+
+`range_check.py` and `d.py` write their object to `build/GJXP51/range/<source stem>.o`. Give each source its own file name when you run several at once, or they read each other's object.

@@ -11,8 +11,7 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [ ] skeleton_stream | 99.5% | 2/3 fn | 2.2 KB | next: `fn_800F94A4` 98.5% (684 B) | PS2 name: `AnimationCompressor::DecompressS16` (high) | blocked: register-matrix
-- [ ] morph_targets | 98.4% | 1/2 fn | 1016 B | next: `fn_800FBF80` 96.9% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high) | blocked: scheduling
+- [x] skeleton_stream | 100.0% | 3/3 fn | 2.2 KB | blocked: awaiting-decision | ready to promote
 - [ ] widget | 91.4% | 42/52 fn | 16.3 KB | next: `fn_800EF804` 98.8% (424 B) | PS2 name: `CWidget::Initialize` (high)
 - [ ] actor_grid_setup | 63.3% | 9/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] skeleton | 45.0% | 24/27 fn | 20.8 KB | next: `fn_800F6FA8` 0.2% (2.3 KB)
