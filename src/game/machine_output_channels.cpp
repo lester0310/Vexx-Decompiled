@@ -317,14 +317,17 @@ float CMachinePartFormula::ChannelValue(const CActor& actor, OutputChannelType c
 
 // The new value of a channel: `value` itself or added to the old one, within limits
 inline float Applied(float old, float value, float low, float high, bool isSet) {
+    float result;
     if (isSet) {
+        result = value;
         if (low < high)
-            value = Clamp(value, low, high);
-        return value;
+            result = Clamp(value, low, high);
+    } else if (low < high) {
+        result = Clamp(old + value, low, high);
+    } else {
+        result = old + value;
     }
-    if (low < high)
-        return Clamp(old + value, low, high);
-    return old + value;
+    return result;
 }
 
 void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& position) const {
@@ -376,7 +379,7 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
                 break;
             }
         }
-        actor.AddMovementTowards(target);
+        actor.Movement() += target - actor.Position();
         break;
     }
     case kLocalX:
@@ -400,10 +403,13 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
         if (isSet) {
             if (m_minimum < m_maximum)
                 value = Clamp(value, m_minimum, m_maximum);
-            actor.Movement() += axis * (value - Dot(actor.Position() - position, axis));
+            float along = Dot(actor.Position() - position, axis);
+            actor.Movement() += axis * (value - along);
         } else if (m_minimum < m_maximum) {
-            float along = Dot(actor.Position() - actor.m_startPosition, axis);
-            actor.Movement() += axis * (Clamp(along + value, m_minimum, m_maximum) - along);
+            const vector3& start = actor.m_startPosition;
+            float along = Dot(actor.Position() - start, axis);
+            float step = Clamp(along + value, m_minimum, m_maximum) - along;
+            actor.Movement() += axis * step;
         } else {
             actor.Movement() += axis * value;
         }
@@ -413,19 +419,21 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     case kAngleY:
     case kAngleZ: {
         radian3 turn(0.0f, 0.0f, 0.0f);
-        value = ToRadians(value);
+        value *= 0.017453292f;
         if (isSet) {
             radian3 angles = actor.Angles();
             if (m_minimum < m_maximum) {
+                float low = ToRadians(m_minimum);
+                float high = ToRadians(m_maximum);
                 switch (m_targetChannel) {
                 case kAngleX:
-                    angles.x = ClampAngle(value, ToRadians(m_minimum), ToRadians(m_maximum));
+                    angles.x = ClampAngle(value, low, high);
                     break;
                 case kAngleY:
-                    angles.y = ClampAngle(value, ToRadians(m_minimum), ToRadians(m_maximum));
+                    angles.y = ClampAngle(value, low, high);
                     break;
                 case kAngleZ:
-                    angles.z = ClampAngle(value, ToRadians(m_minimum), ToRadians(m_maximum));
+                    angles.z = ClampAngle(value, low, high);
                     break;
                 }
             } else {
@@ -481,7 +489,7 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     case kAngularVelocityX:
     case kAngularVelocityY:
     case kAngularVelocityZ: {
-        value = ToRadians(value);
+        value *= 0.017453292f;
         float& speed = m_targetChannel == kAngularVelocityX   ? actor.AngularVelocity().x
                        : m_targetChannel == kAngularVelocityY ? actor.AngularVelocity().y
                                                               : actor.AngularVelocity().z;
@@ -537,7 +545,7 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
                 part = part + value;
         }
         if (m_targetChannel == kScale)
-            scale.y = scale.z = part;
+            scale.Set(part, part, part);
         actor.SetScale(scale);
         break;
     }
@@ -586,7 +594,8 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
         break;
     }
     case kClockRate: {
-        float rate = actor.m_level->m_clockRate;
+        CLevel& level = *actor.m_level;
+        float rate = level.m_clockRate;
         if (isSet) {
             if (m_minimum < m_maximum)
                 rate = Clamp(value, m_minimum, m_maximum);
@@ -598,11 +607,12 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
             else
                 rate = rate + value;
         }
-        actor.m_level->m_clockRate = rate;
+        level.m_clockRate = rate;
         break;
     }
     case kFractionOfDay: {
-        float fraction = actor.m_level->m_clock->FractionOfDay();
+        CLevel& level = *actor.m_level;
+        float fraction = level.m_clock->FractionOfDay();
         if (isSet) {
             if (m_minimum < m_maximum)
                 fraction = Clamp(value, m_minimum, m_maximum);
@@ -614,33 +624,56 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
             else
                 fraction = fraction + value;
         }
-        actor.m_level->SetClockFractionOfDay(fraction);
+        level.SetClockFractionOfDay(fraction);
         break;
     }
-    case kFogThickness:
-        actor.m_level->m_fog.SetThickness(Applied(actor.m_level->m_fog.m_thickness, value, m_minimum, m_maximum, isSet));
+    case kFogThickness: {
+        CLevel& level = *actor.m_level;
+        float thickness = Applied(level.m_fog.m_thickness, value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetThickness(thickness);
         break;
-    case kFogNearest:
-        actor.m_level->m_fog.SetNearest(Applied(actor.m_level->m_fog.m_nearest, value, m_minimum, m_maximum, isSet));
+    }
+    case kFogNearest: {
+        CLevel& level = *actor.m_level;
+        float nearest = Applied(level.m_fog.m_nearest, value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetNearest(nearest);
         break;
-    case kFogFarthest:
-        actor.m_level->m_fog.SetFarthest(Applied(actor.m_level->m_fog.m_farthest, value, m_minimum, m_maximum, isSet));
+    }
+    case kFogFarthest: {
+        CLevel& level = *actor.m_level;
+        float farthest = Applied(level.m_fog.m_farthest, value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetFarthest(farthest);
         break;
-    case kFogRed:
-        actor.m_level->m_fog.SetRed(Applied(actor.m_level->m_fog.m_color.r, value, m_minimum, m_maximum, isSet));
+    }
+    case kFogRed: {
+        CLevel& level = *actor.m_level;
+        float red = Applied(level.m_fog.m_color.r, value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetRed(red);
         break;
-    case kFogGreen:
-        actor.m_level->m_fog.SetGreen(Applied(actor.m_level->m_fog.m_color.g, value, m_minimum, m_maximum, isSet));
+    }
+    case kFogGreen: {
+        CLevel& level = *actor.m_level;
+        float green = Applied(level.m_fog.m_color.g, value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetGreen(green);
         break;
-    case kFogBlue:
-        actor.m_level->m_fog.SetBlue(Applied(actor.m_level->m_fog.m_color.b, value, m_minimum, m_maximum, isSet));
+    }
+    case kFogBlue: {
+        CLevel& level = *actor.m_level;
+        float blue = Applied(level.m_fog.m_color.b, value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetBlue(blue);
         break;
-    case kFogGray:
-        actor.m_level->m_fog.SetGray(Applied(actor.m_level->m_fog.Gray(), value, m_minimum, m_maximum, isSet));
+    }
+    case kFogGray: {
+        CLevel& level = *actor.m_level;
+        float gray = Applied(level.m_fog.Gray(), value, m_minimum, m_maximum, isSet);
+        level.m_fog.SetGray(gray);
         break;
-    case kStrength:
-        actor.SetStrength(Applied(actor.Strength(), value, m_minimum, m_maximum, isSet));
+    }
+    case kStrength: {
+        float strength = Applied(actor.Strength(), value, m_minimum, m_maximum, isSet);
+        actor.SetStrength(strength);
         break;
+    }
     case kRed: {
         fcolor3 color = actor.Color();
         color.r = Applied(color.r, value, m_minimum, m_maximum, isSet);
@@ -688,43 +721,54 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
         }
         break;
     case kTuning24: {
-        float& number = actor.m_level->m_tuning->Vector24().x;
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        vector3& numbers = actor.m_level->m_tuning->Vector24();
+        numbers.x = Applied(numbers.x, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning28: {
-        float& number = actor.m_level->m_tuning->Vector24().y;
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        vector3& numbers = actor.m_level->m_tuning->Vector24();
+        numbers.y = Applied(numbers.y, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning32: {
-        float& number = actor.m_level->m_tuning->Vector24().z;
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        vector3& numbers = actor.m_level->m_tuning->Vector24();
+        numbers.z = Applied(numbers.z, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kHealth:
         actor.SetHealth(Applied(actor.Health(), value, m_minimum, m_maximum, isSet), 1, 1);
         break;
-    case kRumble:
-        _g_Game->m_controllers->SetRumbleIntensity(Applied(_g_Game->m_controllers->m_rumbleIntensity, value, m_minimum, m_maximum, isSet));
+    case kRumble: {
+        float intensity = Applied(_g_Game->m_controllers->m_rumbleIntensity, value, m_minimum, m_maximum, isSet);
+        _g_Game->m_controllers->SetRumbleIntensity(intensity);
         break;
-    case kMoveX:
-        actor.Movement().x += Applied(actor.Position().x, value, m_minimum, m_maximum, isSet) - actor.Position().x;
+    }
+    case kMoveX: {
+        float old = actor.Position().x;
+        float step = Applied(old, value, m_minimum, m_maximum, isSet) - old;
+        actor.Movement().x += step;
         break;
-    case kMoveY:
-        actor.Movement().y += Applied(actor.Position().y, value, m_minimum, m_maximum, isSet) - actor.Position().y;
+    }
+    case kMoveY: {
+        float old = actor.Position().y;
+        float step = Applied(old, value, m_minimum, m_maximum, isSet) - old;
+        actor.Movement().y += step;
         break;
-    case kMoveZ:
-        actor.Movement().z += Applied(actor.Position().z, value, m_minimum, m_maximum, isSet) - actor.Position().z;
+    }
+    case kMoveZ: {
+        float old = actor.Position().z;
+        float step = Applied(old, value, m_minimum, m_maximum, isSet) - old;
+        actor.Movement().z += step;
         break;
+    }
     case kSoundCategory0:
     case kSoundCategory1:
     case kSoundCategory2:
     case kSoundCategory3:
     case kSoundCategory4:
     case kSoundCategory5: {
-        int category = m_targetChannel - kSoundCategory0;
-        SetModulatorValue(category, Applied(ModulatorValue(category), value, m_minimum, m_maximum, isSet));
+        int category = m_targetChannel - kSoundCategory0 + 1;
+        SetModulatorValue(category - 1, Applied(ModulatorValue(category - 1), value, m_minimum, m_maximum, isSet));
         break;
     }
     case kTuning0: {
