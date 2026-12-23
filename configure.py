@@ -711,6 +711,7 @@ config.libs = [
             Object(Matching, "game/emit_shape_prism_box.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/emit_shape_box_sphere.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/scene_effects_swoosh_runtime_suite.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/memory_hierarchy.cpp"),
             Object(Matching, "game/actor_list.cpp"),
             Object(Matching, "game/actor_list_init.cpp"),
             Object(Matching, "game/actor_list_clear.cpp"),

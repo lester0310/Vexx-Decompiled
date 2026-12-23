@@ -5132,5 +5132,33 @@
    "LogWarning__5CGamePCce",
    "LogWarning__5CGameFPCce"
   ]
+ ],
+ "memory_hierarchy.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "animation_resource_manager.o": [
+  [
+   "_vt.21CAnimationPAKFileData",
+   "lbl_802AA648"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__3Iffi",
+   "__ct__3IffFi"
+  ],
+  [
+   "_._3Iff",
+   "fn_800B3C48"
+  ],
+  [
+   "IsEmptySizes",
+   "CPrecisePathFollower::IsEmpty"
+  ]
  ]
 }
