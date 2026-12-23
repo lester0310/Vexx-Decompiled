@@ -245,6 +245,15 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800F30F4"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8030A0A8",
+   "fn_800F392C",
+   "ctor"
   ]
  ],
  "mesh_animation_defaults.o": [

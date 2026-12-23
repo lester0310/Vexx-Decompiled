@@ -295,7 +295,7 @@ inline void* SpringPoint::operator new[](unsigned size) { return __nwa__FUiPCci(
 struct Layer;
 struct Widget;
 struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first() const { return count ? firstChild : 0; } Widget* last() const { return count ? lastChild : 0; } };
-struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
+struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
 struct Vector2 { float x, y; Vector2() {} inline Vector2(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
 struct Widget;
 extern "C" {
@@ -1198,6 +1198,9 @@ void fn_8022A79C(MorphVector* self, const MorphToken& token);
 void fn_80245CBC(IndexVector* self, const short& index);
 void fn_80245FC0(int manager, MorphToken token, void (*loaded)(FileToken*), void* context);
 }
+struct DepthEntry { int depth, index; };
+struct AlphaSource { char field0[136]; Vector3 center; };
+extern "C" void fn_800F3A08(AlphaState* self, SortEntry* entries, int count);
 
 extern "C" {
 void fn_800EC998(ScreenFlash* self, float seconds);
@@ -2878,8 +2881,13 @@ void fn_800F2E98(Widget* self) {
     }
 }
 
-// 0x800F30F4 fn_800F30F4
-void fn_800F30F4() {}
+// 0x800F30F4 static initialization
+}
+typedef unsigned char Byte;
+ByteColor lbl_8030A0A8(Byte(255), Byte(255), Byte(0), Byte(255));
+ByteColor lbl_8030A0AC(Byte(255), Byte(255), Byte(255), Byte(255));
+ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
+extern "C" {
 
 // 0x800F3160 fn_800F3160
 char* fn_800F3160() { return lbl_802A633C; }
@@ -3064,8 +3072,7 @@ void fn_800F388C(Widget* self) {
     }
 }
 
-// 0x800F392C fn_800F392C
-void fn_800F392C() {}
+// 0x800F392C static constructor of the three colors above
 
 }
 // 0x800F3958 CAlphaManager::CAlphaManager
@@ -3101,8 +3108,33 @@ void fn_800F3A08(AlphaState* self, SortEntry* entries, int count) {
     }
 }
 
-// 0x800F3B58 fn_800F3B58
-void fn_800F3B58(AlphaManager* self, const MatrixData& view) {}
+// 0x800F3B58 CAlphaManager::Sort
+static inline void multiply(MatrixData& out, const MatrixData& a, const MatrixData& b) {
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j)
+            out.rows[i][j] = b.rows[0][j] * a.rows[i][0] + b.rows[1][j] * a.rows[i][1] + b.rows[2][j] * a.rows[i][2] + b.rows[3][j] * a.rows[i][3];
+}
+static inline void multiplyRows(MatrixData& out, const MatrixData& a, const MatrixData& b) {
+    for (int i = 0; i < 4; ++i) {
+        out.rows[i][0] = b.rows[0][0] * a.rows[i][0] + b.rows[1][0] * a.rows[i][1] + b.rows[2][0] * a.rows[i][2] + b.rows[3][0] * a.rows[i][3];
+        out.rows[i][1] = b.rows[0][1] * a.rows[i][0] + b.rows[1][1] * a.rows[i][1] + b.rows[2][1] * a.rows[i][2] + b.rows[3][1] * a.rows[i][3];
+        out.rows[i][2] = b.rows[0][2] * a.rows[i][0] + b.rows[1][2] * a.rows[i][1] + b.rows[2][2] * a.rows[i][2] + b.rows[3][2] * a.rows[i][3];
+        out.rows[i][3] = b.rows[0][3] * a.rows[i][0] + b.rows[1][3] * a.rows[i][1] + b.rows[2][3] * a.rows[i][2] + b.rows[3][3] * a.rows[i][3];
+    }
+}
+void fn_800F3B58(AlphaManager* self, const MatrixData& view) {
+    SMEM_StackPushMarker__Fv();
+    MatrixData* matrices = (MatrixData*)SMEM_StackAlloc__Fi(self->matrixCount * sizeof(MatrixData));
+    for (int i = self->savedMatrixCount[self->level]; i < self->matrixCount; ++i) multiplyRows(matrices[i], self->matrices[i], view);
+    for (int i = self->savedCount[self->level]; i < self->count; ++i) {
+        ((DepthEntry*)self->order)[i - self->savedCount[self->level]].index = i;
+        const Vector3& center = ((AlphaSource*)self->entries[i].tri)->center;
+        const MatrixData& matrix = matrices[self->entries[i].fields[0]];
+        ((DepthEntry*)self->order)[i - self->savedCount[self->level]].depth = (int)((matrix.rows[0][2] * center.x + matrix.rows[1][2] * center.y + matrix.rows[2][2] * center.z + matrix.rows[3][2]) * 10000.0f + 1.0e7f);
+    }
+    SMEM_StackPopToMarker__Fv();
+    fn_800F3A08((AlphaState*)self, (SortEntry*)self->order, self->count - self->savedCount[self->level]);
+}
 
 // 0x800F3DD0 fn_800F3DD0
 void fn_800F3DD0(AlphaState* self) {
