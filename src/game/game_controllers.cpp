@@ -1,0 +1,196 @@
+// Vexx (GJXP51) - CGameControllers: which controllers are connected, used, disabled and allowed to rumble
+// Range: 0x80044618 - 0x80044A4C
+#include "game/x_vector.hpp"
+
+// One entry of the joystick table, filled in by the platform code.
+struct JoystickState {
+    int connected;                  // 0
+    int unknown4[5];
+    int held;                       // 24
+    int unknown28[14];
+};
+
+class CPs2Joystick {
+public:
+    enum Number { kCount = 8 };
+    int unknown0;
+    int index;                      // 4
+    void Select(int number) { index = number; }
+    static int Mask(int number) { return 1 << number; }
+};
+
+class CCamera;
+struct CGame {
+    int unknown0[2];
+    x_std::vector<CCamera*> levels; // 8
+};
+
+extern "C" {
+extern JoystickState lbl_8031FB30[];
+extern CGame* _g_Game;
+int FollowBehavior__13CJinxedCameraCFv(CCamera*);
+void fn_80086518(int number);       // KillRumble
+void fn_80086554(int number);       // PauseRumble
+void fn_80086590(int number);       // ResumeRumble
+}
+
+static inline float Clamp(float value, float low, float high) {
+    if (value <= low)
+        return low;
+    if (value >= high)
+        return high;
+    return value;
+}
+
+class CGameControllers {
+public:
+    int connected;                  // 0
+    int used;                       // 4
+    int disabled;                   // 8
+    int rumbleDisabled;             // 12
+    float rumbleIntensity;          // 16
+    float idleTime;                 // 20: seconds without input
+    float activity;                 // 24: 1 until the controllers are idle for two seconds, then down to 0
+
+    bool IsUsed(int number) const {
+        bool result = true;
+        if (!(used & CPs2Joystick::Mask(number)))
+            result = false;
+        return result;
+    }
+    void EnableAllRumbles();
+    void DisableAllRumbles();
+};
+
+extern "C" {
+// CGameControllers::Update
+void fn_80044618(CGameControllers* self, float elapsed) {
+    int otherInput = 0;
+    int usedInput = 0;
+    self->connected = 0;
+    self->idleTime += elapsed;
+    for (int i = 0; i < CPs2Joystick::kCount; i++) {
+        if (lbl_8031FB30[i].connected) {
+            CPs2Joystick joystick;
+            self->connected |= CPs2Joystick::Mask(i);
+            joystick.Select(i);
+            if (lbl_8031FB30[i].held) {
+                if (self->IsUsed(i))
+                    usedInput = 1;
+                else
+                    otherInput = 1;
+            }
+        }
+    }
+    if (usedInput || (otherInput && (int)_g_Game->levels.size() > 0 && (FollowBehavior__13CJinxedCameraCFv(_g_Game->levels[_g_Game->levels.size() - 1]) & 2)))
+        self->idleTime = 0.0f;
+    if (self->idleTime < 2.0f)
+        self->activity = 1.0f;
+    else if (self->idleTime > 5.0f)
+        self->activity = 0.0f;
+    else
+        self->activity = (5.0f - self->idleTime) / 3.0f;
+}
+
+// CGameControllers::CGameControllers
+CGameControllers* fn_80044778(CGameControllers* self) {
+    self->connected = 0;
+    self->used = 0;
+    self->disabled = 0;
+    self->rumbleDisabled = 0;
+    self->rumbleIntensity = 1.0f;
+    self->idleTime = 0.0f;
+    self->activity = 1.0f;
+    return self;
+}
+
+// CGameControllers::NumberOfConnectedControllers
+int fn_800447B0(const CGameControllers* self) {
+    int count = 0;
+    for (unsigned int bits = self->connected; bits; bits >>= 1)
+        if (bits & 1)
+            count++;
+    return count;
+}
+
+// CGameControllers::SetUsed
+void fn_800447DC(CGameControllers* self, int number, int use) {
+    if (use)
+        self->used |= 1 << number;
+    else
+        self->used &= ~(1 << number);
+}
+
+// CGameControllers::SetAllNotUsed
+void fn_80044814(CGameControllers* self) { self->used = 0; }
+
+// CGameControllers::SetAllUsed
+void fn_80044820(CGameControllers* self) { self->used = 0x7FFFFFFF; }
+
+// CGameControllers::Disable
+void fn_80044830(CGameControllers* self, int number, int disable) {
+    if (disable)
+        self->disabled |= 1 << number;
+    else
+        self->disabled &= ~(1 << number);
+}
+
+// CGameControllers::Enable
+void fn_80044868(CGameControllers* self, int number, int enable) {
+    if (enable)
+        self->disabled &= ~(1 << number);
+    else
+        self->disabled |= 1 << number;
+}
+
+// CGameControllers::EnableAll
+void fn_800448A0(CGameControllers* self) { self->disabled = 0; }
+
+// CGameControllers::DisableAll
+void fn_800448AC(CGameControllers* self) { self->disabled = 0x7FFFFFFF; }
+}
+
+void CGameControllers::EnableAllRumbles() { rumbleDisabled = 0; }
+
+void CGameControllers::DisableAllRumbles() { rumbleDisabled = 0x7FFFFFFF; }
+
+extern "C" {
+// CGameControllers::PauseAllRumbles
+void fn_800448D8(CGameControllers*) {
+    for (int i = 0; i < CPs2Joystick::kCount; i++)
+        if (lbl_8031FB30[i].connected)
+            fn_80086554(i);
+}
+
+// CGameControllers::ResumeAllRumbles
+void fn_8004492C(CGameControllers*) {
+    for (int i = 0; i < CPs2Joystick::kCount; i++)
+        if (lbl_8031FB30[i].connected)
+            fn_80086590(i);
+}
+
+// CGameControllers::KillAllRumbles
+void fn_80044980(CGameControllers*) {
+    for (int i = 0; i < CPs2Joystick::kCount; i++)
+        if (lbl_8031FB30[i].connected)
+            fn_80086518(i);
+}
+
+// CGameControllers::FindController: the first controller in use
+int fn_800449D4(const CGameControllers* self) {
+    int result = CPs2Joystick::kCount;
+    int found = 0;
+    for (int i = 0; !found && i < CPs2Joystick::kCount; i++) {
+        if (self->used & CPs2Joystick::Mask(i)) {
+            found = 1;
+            result = i;
+        }
+    }
+    return result;
+}
+
+// CGameControllers::SetRumbleIntensity
+void fn_80044A14(CGameControllers* self, float intensity) {
+    self->rumbleIntensity = Clamp(intensity, 0.0f, 1.0f);
+}
+}

@@ -1,210 +1,238 @@
-// Vexx (GJXP51) - Span Area 1: cvexxtextmessage_render
-// Address: 0x801A20C0 - 0x801A2724 (size 0x664)
-// Symbol: CVexxTextMessage::Render (Render)
+// Vexx (GJXP51) - 0x801A20C0 - 0x801A2724 (size 0x664)
+// CVexxTextMessage::Render()
+//
+// Draws the characters that are already shown, button icons inside the text included, and the blinking
+// "press a button" icon. Built with -mps-float.
+// Owns .rodata 0x8027DEC0-0x8027DEF8, so those constants must stay literals.
 
-class CVexxTextMessage;
+struct color {
+    unsigned char r, g, b, a;
+};
+
+struct view {
+    int m_words[110];
+
+    view() __asm__("__ct__4viewFv");
+    ~view();
+    void SetViewport(int left, int top, int right, int bottom) __asm__("SetViewport__4viewiiii");
+};
+
+struct CFontCharacter {
+    float m_width;
+    float m_height;
+};
+
+struct CFont {
+    int m_0;
+    int m_4;
+    int m_numCharacters;            // 8
+    int m_C;
+    CFontCharacter* m_characters;   // 16
+
+    float CharacterWidth(char c) const {
+        float width;
+        if ((unsigned char)c < m_numCharacters) {
+            width = m_characters[c].m_width;
+        } else {
+            width = 0.0f;
+        }
+        return width;
+    }
+    void PrintString(float x, float y, const char* text, color tint, float scale, float spacing, int left, int top,
+                     int right, int bottom, const color* corners) __asm__("fn_800B27B8");
+};
+
+struct CFontManager;
+extern "C" CFont* fn_802454E8(CFontManager*);
+
+struct CFontVector {
+    int m_allocator;
+    CFont** m_begin;
+
+    CFont*& operator[](int i) const { return m_begin[i]; }
+};
+
+struct CFontManager {
+    CFontVector m_fonts;
+
+    CFont* Font(int id) {
+        if (id == 0) {
+            return fn_802454E8(this);
+        }
+        return m_fonts[id];
+    }
+};
+
+struct CGame {
+    char pad0[164];
+    CFontManager* m_fonts;  // 164
+
+    int ScreenWidth() __asm__("ScreenWidth__5CGame");
+    int ScreenHeight() __asm__("ScreenHeight__5CGame");
+};
+
+struct CScreenSprite {
+    enum HotPoint { TOP_LEFT, TOP_CENTER, TOP_RIGHT, CENTER_LEFT };
+
+    void DrawTexture(HotPoint hotPoint, float x, float y, int index, float alpha, float scaleX, float scaleY,
+                     int useActiveView) __asm__("fn_8012F884");
+};
 
 extern "C" {
-extern void* lbl_8032085C;
-extern void* lbl_80320858;
-extern void* lbl_80320864;
-extern void* lbl_80320860;
-extern void* lbl_80320854;
-extern void* lbl_80320850;
-extern void* lbl_8031FDE0[];
-extern void* lbl_8031FDE8;
-extern void* _g_Game;
-extern void* _g_JinxedGame;
+extern CGame* _g_Game;
+extern CGame* _g_JinxedGame;
+extern int lbl_80320850;                // font of characters that were just added
+extern int lbl_80320854;                // normal font
+extern int lbl_80320858;                // clip rectangle: top
+extern int lbl_8032085C;                // left
+extern int lbl_80320860;                // bottom
+extern int lbl_80320864;                // right
+extern CScreenSprite* lbl_8031FDE0[];   // button icons
 
-extern const double lbl_8027DEC0; // 4.5036e+15
-extern const float lbl_8027DEC8; // 0.75f
-extern const float lbl_8027DECC; // 0.2f
-extern const float lbl_8027DED0; // 0.4f
-extern const float lbl_8027DED4; // 3.75f
-extern const float lbl_8027DED8; // 38.4f
-extern const float lbl_8027DEDC; // 0.0f
-extern const float lbl_8027DEE0; // -4.0f
-extern const float lbl_8027DEE4; // 1.0f
-extern const float lbl_8027DEE8; // 0.5f
-extern const float lbl_8027DEEC; // 0.9f
-extern const float lbl_8027DEF0; // 360.0f
-extern const float lbl_8027DEF4; // 36.0f
+void ENG_GetResolution__FRiRi(int& width, int& height);
+const view& ENG_GetActiveView__Fv();
+void fn_80005388(const view&);          // ENG_SetActiveView
+void fn_80011F2C(unsigned int mode);    // DRAW_SetMode
+char fn_80082E80(char c);                // CTextId::NormalCharacter
+}
 
-void ENG_GetResolution__FRiRi(int& w, int& h);
-int fn_80082E80(int);
-void* fn_802454E8(void*);
-void __ct__4viewFv(void*);
-void* ENG_GetActiveView__Fv(void);
-void SetViewport__4viewiiii(void*, int, int, int, int);
-void fn_80005388(void*);
-void fn_80011F2C(int);
-void fn_8012F884(void*, int, int, int, float, float, float, float, float);
-void fn_8001166C(void*, int);
-void fn_800B27B8(void*, void*, void*, int, int, int, int, void*);
-int ScreenWidth__5CGame(void*);
-int ScreenHeight__5CGame(void*);
+struct CVexxTextMessage {
+    char pad0[628];
+    float m_x;              // 628
+    float m_y;              // 632
+    float m_age;            // 636
+    float m_heldTime;       // 640
+    int m_length;           // 644
+    int m_shown;            // 648
+    float m_charTime;       // 652
+    int m_lineCount;        // 656
+    int m_visibleLines;     // 660
+    int m_topLine;          // 664
+    float m_lineHeight;     // 668
+    int m_2A0;
+    int m_done;             // 676
+    int m_2A8;
+    int m_waiting;          // 684
+    float m_promptScroll;   // 688
+    float* m_charTimes;     // 692
+    float m_clock;          // 696
+    char* m_text;           // 700
+    int m_scrolling;        // 704
+    float m_scroll;         // 708
+    int m_line;             // 712
+    float m_duration;       // 716
+    color m_color;          // 720
+    color m_corners;        // 724
+    int m_needsButton;      // 728
+    char pad2DC[748 - 732];
+    int m_isMenu;           // 748
 
-void Render__16CVexxTextMessageFv(char* self) {
-    int r24 = *(int*)&lbl_8032085C;
-    int r25 = *(int*)&lbl_80320858;
-    int r22 = *(int*)&lbl_80320864;
-    int r23 = *(int*)&lbl_80320860;
+    bool IsTimed() const { return m_needsButton == 0 || m_duration > 0.0f; }
+    void Render();
+};
 
-    int resW, resH;
-    ENG_GetResolution__FRiRi(resW, resH);
+// Characters -16 to -1 stand for button icons.
+static inline bool IsIcon(char c) { return (c & ~0xF) == -16; }
 
-    float f25 = *(float*)(self + 628);
-    float f26 = *(float*)(self + 632);
+void CVexxTextMessage::Render() {
+    int left = lbl_8032085C;
+    int top = lbl_80320858;
+    int right = lbl_80320864;
+    int bottom = lbl_80320860;
+    float originX = m_x;
+    float originY = m_y;
+    int screenWidth, screenHeight;
+    ENG_GetResolution__FRiRi(screenWidth, screenHeight);
 
-    int r17 = 0;
-    int r18 = 0;
-
-    int totalChars = *(int*)(self + 648);
-    for (int i = 0; i < totalChars; ++i) {
-        signed char c = *(signed char*)(*(char**)(self + 700) + i);
-        float charX = (float)r17 + f25;
-        float charY = (float)r18 + f26 - *(float*)(self + 708);
-
-        if (c == 7) {
-            continue;
-        }
-
-        if (c == 10) {
-            r17 = 0;
-            r18 += (int)*(float*)(self + 668);
-            continue;
-        }
-
-        int fontIdx = *(int*)&lbl_80320854;
-        float scale = lbl_8027DEC8;
-        int r27_flag = 1;
-        int r20_flag = 1;
-
-        if ((c & ~0xF) != -16) {
-            if (charY < f26 - *(float*)(self + 668)) {
-                r27_flag = 0;
-            } else {
-                float f12 = *(float*)(self + 696);
-                float f10 = *(float*)(*(char**)(self + 692) + i * 4);
-                float f13 = f10 + lbl_8027DECC;
-                if (f13 > f12) {
-                    r20_flag = 0;
-                    fontIdx = *(int*)&lbl_80320850;
-                } else if (f13 + lbl_8027DED0 > f12) {
-                    float diff = f12 - f10 - lbl_8027DECC;
-                    if (diff < lbl_8027DECC) {
-                        scale = (lbl_8027DECC - diff) * lbl_8027DED4;
-                        fontIdx = *(int*)&lbl_80320850;
+    int column = 0;
+    int row = 0;
+    for (int i = 0; i < m_shown; i++) {
+        float x = column + originX;
+        float y = row + originY - m_scroll;
+        char c = m_text[i];
+        switch (c) {
+        case 10:
+            column = 0;
+            row += (int)m_lineHeight;
+            break;
+        case 7:
+            break;
+        default: {
+            float scale = 0.75f;
+            int font = lbl_80320854;
+            int visible = 1;
+            int original = 1;
+            if (!IsIcon(c)) {
+                if (y < originY - m_lineHeight) {
+                    visible = 0;
+                } else if (m_charTimes[i] + 0.2f > m_clock) {
+                    font = lbl_80320850;
+                    original = 0;
+                } else if (m_charTimes[i] + 0.2f + 0.4f > m_clock) {
+                    float t = m_clock - m_charTimes[i] - 0.2f;
+                    if (t < 0.2f) {
+                        font = lbl_80320850;
+                        scale = (0.2f - t) * 3.75f;
                     } else {
-                        scale = (diff - lbl_8027DECC) * lbl_8027DED4;
+                        scale = (t - 0.2f) * 3.75f;
+                    }
+                }
+            }
+            char normal;
+            float width;
+            if (IsIcon(c)) {
+                normal = c;
+                width = 38.399998f;  // retail has 0x42199999, one step below 38.4f
+            } else {
+                normal = fn_80082E80(c);
+                width = _g_Game->m_fonts->Font(font)->CharacterWidth(normal);
+            }
+            column += (int)(width * 0.75f);
+            if (visible) {
+                if (IsIcon(c)) {
+                    int icon = c + 15;
+                    if (icon <= 11) {
+                        CScreenSprite* sprite = lbl_8031FDE0[icon];
+                        view v;
+                        v = ENG_GetActiveView__Fv();
+                        if (left || top || right || bottom) {
+                            v.SetViewport(left, top, right, bottom);
+                            fn_80005388(v);
+                            fn_80011F2C(0x05353333);
+                        } else {
+                            fn_80011F2C(0x05553333);
+                        }
+                        sprite->DrawTexture(CScreenSprite::TOP_LEFT, (x - left) / (right - left),
+                                            (y + -4.0f - top) / (bottom - top), 0, 1.0f, 1.0f, 1.0f, 1);
+                        v.SetViewport(0, 0, screenWidth, screenHeight);
+                        fn_80005388(v);
+                    }
+                } else {
+                    CFont* face = _g_Game->m_fonts->Font(font);
+                    if (scale * width >= 1.0f) {
+                        char text[2];
+                        if (original) {
+                            text[0] = c;
+                        } else {
+                            text[0] = normal;
+                        }
+                        text[1] = 0;
+                        x += (width * 0.75f - scale * width) / 2.0f;
+                        face->PrintString(x, y, text, m_color, scale, 0.9f, left, top, right, bottom, &m_corners);
                     }
                 }
             }
         }
-
-        float charWidth;
-        int cVal;
-        if ((c & ~0xF) == -16) {
-            cVal = c;
-            charWidth = lbl_8027DED8;
-        } else {
-            cVal = fn_80082E80(c);
-            void* game = *(void**)_g_Game;
-            void* fontMgr = *(void**)((char*)game + 164);
-            void* font;
-            if (fontIdx == 0) {
-                font = fn_802454E8(fontMgr);
-            } else {
-                font = *(void**)(*(char**)((char*)fontMgr + 4) + fontIdx * 4);
-            }
-            if ((unsigned int)cVal < *(unsigned int*)((char*)font + 8)) {
-                charWidth = *(float*)(*(char**)((char*)font + 16) + cVal * 8);
-            } else {
-                charWidth = lbl_8027DEDC;
-            }
-        }
-
-        r17 += (int)(charWidth * lbl_8027DEC8);
-
-        if (r27_flag == 0) {
-            continue;
-        }
-
-        if ((c & ~0xF) == -16) {
-            int iconIdx = c + 15;
-            if (iconIdx <= 11) {
-                void* icon = lbl_8031FDE0[iconIdx];
-                int vpW = r22 - r24;
-                int vpH = r23 - r25;
-
-                char viewMem[432];
-                __ct__4viewFv(viewMem);
-                void* activeView = ENG_GetActiveView__Fv();
-                for (int b = 0; b < 432; b += 24) {
-                    *(int*)(viewMem + b + 0) = *(int*)((char*)activeView + b + 0);
-                    *(int*)(viewMem + b + 4) = *(int*)((char*)activeView + b + 4);
-                    *(int*)(viewMem + b + 8) = *(int*)((char*)activeView + b + 8);
-                    *(int*)(viewMem + b + 12) = *(int*)((char*)activeView + b + 12);
-                    *(int*)(viewMem + b + 16) = *(int*)((char*)activeView + b + 16);
-                    *(int*)(viewMem + b + 20) = *(int*)((char*)activeView + b + 20);
-                }
-
-                if (r24 != 0 || r25 != 0 || r22 != 0 || r23 != 0) {
-                    SetViewport__4viewiiii(viewMem, r24, r25, r22, r23);
-                    fn_80005388(viewMem);
-                    fn_80011F2C(0x05353333);
-                } else {
-                    fn_80011F2C(0x05553333);
-                }
-
-                float f1 = (charX - (float)r24) / (float)vpW;
-                float f2 = (charY + lbl_8027DEE0 - (float)r25) / (float)vpH;
-                fn_8012F884(icon, 0, 0, 1, f1, f2, lbl_8027DEE4, lbl_8027DEE4, lbl_8027DEE4);
-
-                SetViewport__4viewiiii(viewMem, 0, 0, resW, resH);
-                fn_80005388(viewMem);
-                fn_8001166C(viewMem, 2);
-            }
-        } else {
-            void* game = *(void**)_g_Game;
-            void* fontMgr = *(void**)((char*)game + 164);
-            void* font;
-            if (fontIdx == 0) {
-                font = fn_802454E8(fontMgr);
-            } else {
-                font = *(void**)(*(char**)((char*)fontMgr + 4) + fontIdx * 4);
-            }
-
-            float finalScale = scale * charWidth;
-            if (finalScale < lbl_8027DEE4) {
-                unsigned short charCode;
-                if (r20_flag != 0) {
-                    charCode = (c & 0xFF) << 8;
-                } else {
-                    charCode = (cVal & 0xFF) << 8;
-                }
-                float fX = charX + (charWidth * lbl_8027DEC8 - finalScale) * lbl_8027DEE8;
-                int colorVal = *(int*)(self + 720);
-                fn_800B27B8(font, &charCode, &colorVal, r24, r25, r22, r23, self + 724);
-            }
         }
     }
 
-    if (*(int*)(self + 684) != 0 ||
-        (*(int*)(self + 648) == *(int*)(self + 644) &&
-         (*(int*)(self + 728) == 0 || *(float*)(self + 716) <= lbl_8027DEDC) &&
-         *(int*)(self + 748) == 0))
-    {
-        if (((int)(*(float*)(self + 688) * 2.0f) & 1) != 0) {
-            void* jinxed = *(void**)_g_JinxedGame;
-            void* icon = *(void**)&lbl_8031FDE8;
-            int screenW = ScreenWidth__5CGame(jinxed);
-            int screenH = ScreenHeight__5CGame(jinxed);
-            float fX = (f25 + lbl_8027DEF0) / (float)screenW;
-            float fY = (f26 + lbl_8027DEF4) / (float)screenH;
+    if (m_waiting || (m_shown == m_length && !IsTimed() && !m_isMenu)) {
+        if ((int)(m_promptScroll * 2.0f) & 1) {
+            CScreenSprite* sprite = lbl_8031FDE0[2];
+            float x = (originX + 360.0f) / _g_JinxedGame->ScreenWidth();
+            float y = (originY + 36.0f) / _g_JinxedGame->ScreenHeight();
             fn_80011F2C(0x05553333);
-            fn_8012F884(icon, 3, 0, 0, fX, fY, lbl_8027DEE4, lbl_8027DEE4, lbl_8027DEE4);
+            sprite->DrawTexture(CScreenSprite::CENTER_LEFT, x, y, 0, 1.0f, 1.0f, 1.0f, 0);
         }
     }
-}
 }

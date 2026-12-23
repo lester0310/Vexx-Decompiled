@@ -111,7 +111,19 @@ Game code still needs approval function by function.
 | `sdk_ppc` | `fn_8001A300` | 2 of 2 | `mtfsb1` |
 | `sdk_thp_dec` | `fn_8021A420` | 10 of 67 | `mfspr`, `mtspr` (graphics quantization registers) |
 | `sdk_thp_dec` | `fn_802208B8` | 12 of 30 | `mtspr` (graphics quantization registers) |
-| `sdk_thp_dec` | `InverseDCTTop`, `InverseDCTBottom` (inline helpers in `fn_8021A52C`, `fn_8021BFB4` and `fn_8021DA40`) | 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... Also 57 and 58 ordinary instructions (`lwz`, `lhz`, `addi`, `add`, `or`, `cmpwi`, `bne`, `mtctr`, `bdnz`): the row and column loops, their pointers and the tests for empty rows. They stand between the paired-single instructions, whose values stay in registers over the whole loop, so they cannot move to C. The rest of the three functions is C. |
+| `sdk_thp_dec` | `InverseDCTTopLuma`, `InverseDCTTopChroma`, `InverseDCTBottom` (inline helpers in `fn_8021A52C`, `fn_8021BFB4` and `fn_8021DA40`) | 253, 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... Also 57, 57 and 58 ordinary instructions (`lwz`, `lhz`, `addi`, `add`, `or`, `cmpwi`, `bne`, `mtctr`, `bdnz`): the row and column loops, their pointers and the tests for empty rows. They stand between the paired-single instructions, whose values stay in registers over the whole loop, so they cannot move to C. The rest of the three functions is C. |
+
+### THP Huffman decoder: approved one by one, double check open
+
+These three functions are almost all ordinary integer code, so the group approval does not cover them. The project owner approved them as whole
+assembly functions on 2026-12-23, to be **double-checked later**. That the original was assembly from start to end is not proven. Evidence, tests,
+block map and checklist: [review note](../analysis-notes/units/sdk_thp_dec/2026-12-23-huffman-asm-review.md).
+
+| File | Function | Asm instructions | Evidence in the retail code |
+|---|---|---:|---|
+| `sdk_thp_dec` | `fn_8021F4EC` | 415 of 415 | dead `li r0,20` and three more dead loads of 20; `subfc.` with an unused carry; `andi.` where the compiler gives `clrlwi.` |
+| `sdk_thp_dec` | `fn_8021FB68` | 426 of 426 | the same dead loads; `subfc.` with an unused carry |
+| `sdk_thp_dec` | `fn_80220210` | 426 of 426 | the same dead loads; otherwise the code of `fn_8021FB68` |
 
 ## SN Systems debugger stub
 

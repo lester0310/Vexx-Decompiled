@@ -1,8 +1,8 @@
 ---
 unit: game/morph_targets
-symbol: fn_800FBDA0
-status: pending
-score: 0/2
+symbol: fn_800FBF80
+status: partial
+score: 1/2
 updated: 2026-12-22
 levers: [-mps-float]
 ---
@@ -15,3 +15,5 @@ Target indices are unsigned shorts. Each range consists of a signed count and st
 
 - 2026-12-22: With the paired-single frame setting used by morph_evaluate, fn_800FBF80 matches 125/134. An unsigned final slot prevented sharing of scaled offsets across the branch. Still differs in a slot load and f0/f13 in the clamp. fn_800FBDA0 emits 484/480 bytes. The material manager check needs a symbol mapping from CPrecisePathFollower__IsEmpty to CPrecisePathFollower::IsEmpty before promotion. Neither function linked into the DOL.
 - 2026-12-22: Added the IsEmpty symbol mapping. Literal constant probe reached 131/134 before relocation checks. Search loop load order remains unresolved. Unit remains 0/2.
+- 2026-12-22: fn_800FBDA0 (Morph::CMorphTargetsBase::Load) 120/120. `readS32__3IffFPii` must return int: a void call leaves the r3 argument with an extra scheduler dependence and changes the order before the call. The fill loop must index the array (`offsets[i] = -1`), which adds one early copy and swaps r27/r28.
+- 2026-12-22: fn_800FBF80 (Morph::CMorphTable::Add) 131/134 with literal constants, which fixed the f0/f13 clamp. Added .rodata 0x8026AE34-0x8026AE44. Left: in the search for a free slot retail loads `lwz r0,0(r7)` before `li r10,0`; ours is `li r10,0; lwzx r0,r7,r10`. About 300 loop, pointer and helper forms did not change it (best 131/134).

@@ -1763,6 +1763,9 @@ Each made its function exact in `sdk_thp_dec` (GC/1.2.5). Details: [`units/sdk_t
 | Fields of one byte, such as a table class and number, differ (`fn_80219C8C`) | Two `u8` locals, and the index built in two steps |
 | The additions of an address are in another order, and no pointer form gives it (`fn_8021A1D4`) | Add as integers: `*(u8*)(code + valPtr + (s32)values)` |
 | Registers differ in a function that inlines an asm helper (`fn_8021A52C`, `fn_8021BFB4`) | The number and order of locals, parameters and parameter copies in helper and caller decide them. Try copies such as `in = source` |
+| A loop-invariant value and an address are in each other's saved register | A plain expression in the loop (`idctWidth = width / 2`) ranks before the address, a named local after it (`fn_8021DA40`) |
+| Pointer registers in short code after the inlined blocks are one too high (`fn_8021DA40`) | Read the count into a variable that already exists (`x`), and re-read the global into one named pointer for the next statements |
+| One inlined copy of an asm helper has a wrong pointer register, and each fix breaks another copy (`fn_8021DA40`) | Two helpers with the same code: change the declaration order, or pass an index instead of the pointer, for only some of the calls. Test every assignment |
 | In code partly in asm, a "temporary" is always in the register of an asm variable | That code was probably in the same asm, with that variable. Assembly still needs its own approval |
 
 ## Collision results and packed records: levers (2026-12-22)
@@ -1789,3 +1792,37 @@ Details: [`units/camera_behavior_vector`](../units/camera_behavior_vector/index.
 | The last use of a pointer is in r3, but nothing follows that needs r3 | The function returns it (`AddPart`) |
 | A float argument is computed before an integer argument that comes first in our prototype | Floats and integers use separate registers, so the prototype can have them in the other order. Swap them (`fn_80118D9C`) |
 | Property parser, `li r31,0` after the first call, saved registers rotated | `int found = 0; if (a) found = 1; else if (b) found = 1; return found;` (`fn_8011A8F0`) |
+
+## Gameplay and scene code: levers (2026-12-23)
+
+From eleven span 1 units and ten span 2 ranges. The scores were measured by the agents that found the levers. Where the text
+does not name a pass or a dump, the mechanism is inferred. The linked notes have the templates and more levers.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| Two `switch` cases have the same cast-and-test code; in the earlier one retail ends with `mr. r3,rX`, ours tests `r3` with `cmpwi` | One variable declared before the `switch` and assigned in each case. Its last use is after the first case, so cse keeps the copy (read in the `-ds` and `-dg` dumps; section 2.1 for a named variable) | [`fn_80162cdc`](../units/fn_80162cdc/index.md) 150 → 153/153 |
+| Same code, but saved registers are permuted, and a branch jumps straight into a short tail that another path falls into | Write the assignment in both branches (`if (a) { if (b()) x = y; } else x = y;`). `REG_N_REFS` is counted before `jump2` merges the tails | [`fn_8019fbc0`](../units/fn_8019fbc0/index.md) 118 → 140/144 |
+| One address is computed, tested and overwritten, with the test on the other arm in ours | The second arm of `?:` is computed first: `!p ? a : b` gives `b` first | [`fn_80164168`](../units/fn_80164168/index.md) 1089 → 1093/1093 |
+| A box or vector is filled through a second register, and the source is read again for each field | An inline member function that takes the centre by reference | [`fn_80164168`](../units/fn_80164168/index.md) |
+| A returned vector is read as `0(r31)`, `4(r31)`, `8(r31)` | Bind the result to a reference: `const vector3& forward = ForwardInWorld(actor);` | [`fn_80166940`](../units/fn_80166940/index.md) |
+| A local object's member is read as `4(rN)` after a call, ours as `N(r1)` | Pass a named reference to the inline (`ActorArray& actors = space.actors; Search(actors);`). For the reverse, copy in an inline setter | [`fn_80166940`](../units/fn_80166940/index.md) |
+| A global float is loaded before stores to stack vectors | It is a member of a global vector. Declare the whole object and use `.y`: a scalar at a fixed address does not depend on struct stores (`alias.c`) | [`fn_8017383c`](../units/fn_8017383c/index.md) 5 different → 0 |
+| `lis rX` of a constant is before a call and its `lfs` after it | `const float limit = K;` before the call or just before the `if`. A plain `float` loads the value at once | [`fn_8017383c`](../units/fn_8017383c/index.md), [`fn_8015b634`](../units/fn_8015b634/index.md) 382 → 384 of 386 |
+| The array offset is added to the index first (`addi rN,rN,156`), ours hoists `self+160` out of the loop | Use a reference to the element: `const CSlot& slot = self->m_slots[i];` | [`fn_8015b634`](../units/fn_8015b634/index.md) 357 → 382 of 386 |
+| A float constant is one bit away from the short decimal | It was a product of two literals (`0.79f * 0.09f`), folded in single precision | [`fn_8015b634`](../units/fn_8015b634/index.md) |
+| The address of an event local comes first in the argument setup of a virtual call | Give the event struct an inline constructor (mechanism inferred). `fn_801a18cc` has the other order without a constructor | [`fn_801a1028`](../units/fn_801a1028/index.md) 550 → 553/553 |
+| `crclr` before a call that returns an 8-byte object through `r3` | The class has no copy constructor of its own. Use a real return type; no `(T* out, ...)` declaration is needed | [`fn_801b8430`](../units/fn_801b8430/index.md) |
+| Hoisted `addi rN,rBase,off` instructions are in another order | GCSE inserts them in the order of first use. Bind the member reference where retail's order puts it | [`fn_801b8fd4`](../units/fn_801b8fd4/index.md) 534 → 545 of 628 |
+| A shared 0.0 sits in a general register, and a distance test loads its fields in another order | The inline distance helper takes the two actors, not two `const vector3&` (reason not looked up) | [`fn_801bb990`](../units/fn_801bb990/index.md) |
+| Retail keeps an `fmr` copy of a product before a test | The same operand order in both places: `gcse` treats `a * b` and `b * a` as different | [`cvexxtextmessage_render`](../units/cvexxtextmessage_render/index.md) |
+| No object, no message, exit code 0 (or `ngcas` crashes); or error 42 with labelled destructors | Do not put an `__asm__` label on a function that the file defines, or on a destructor. Rename it in `tools/sym_fixups.json` | [`cvexxtextmessage_render`](../units/cvexxtextmessage_render/index.md), [materials_paths](../units/scene_materials_navigation_suite/2026-12-23-materials_paths.md), [materials_textures](../units/scene_materials_navigation_suite/2026-12-23-materials_textures.md) |
+| Frame 8 bytes too small per saved FPR, but the saves are plain `stfd` | `-mps-float` can still be the reason. Test it again after a rewrite: a sweep on an old draft gave the wrong answer | [`fn_80164168`](../units/fn_80164168/index.md), [`fn_801bb990`](../units/fn_801bb990/index.md) |
+| `lwzx rD,base,index` has its operands swapped | Index through an inline `operator[]` that returns a reference | [level_front](../units/scene_level_management_suite/2026-12-23-level_front.md), [materials_paths](../units/scene_materials_navigation_suite/2026-12-23-materials_paths.md) |
+| `used & (1 << i)` becomes `sraw; andi.` | `static int Mask(int n) { return 1 << n; }` keeps `slw; and.` | [level_front](../units/scene_level_management_suite/2026-12-23-level_front.md) |
+| A member's address stays in a register (`addi r9,r3,212`, then `4(r9)`) | Reach its fields through its inline methods, not `level->list.first[i]` | [level_tail](../units/scene_level_management_suite/2026-12-23-level_tail.md) |
+| `if (A) return 1; return B();` is 4 bytes short | `int result = 0; if (A) result = 1; else result = B(); return result;` | [materials_links](../units/scene_materials_navigation_suite/2026-12-23-materials_links.md) 34 functions |
+| `srwi; mulhwu; srwi` where ours has `mullw; srawi` | Unsigned division: `static_cast<unsigned int>(bytes) / sizeof(T)`, not a pointer difference | [swoosh_particles](../units/scene_effects_swoosh_runtime_suite/2026-12-23-swoosh_particles.md) |
+| A division copies its operand first (`mr r9,r31`) | One variable per section instead of one `count` that four sections share | [swoosh_particles](../units/scene_effects_swoosh_runtime_suite/2026-12-23-swoosh_particles.md) |
+| Range test `cmpwi 0; beq; blt; cmpwi 5; bgt` | A `switch` with `case 0` and `case 1` to `case 5`, not a comparison pair | [particles_tail](../units/scene_particles_link_events_suite/2026-12-23-particles_tail.md) |
+| A member function pointer call is too short | The class must be polymorphic | [particles_tail](../units/scene_particles_link_events_suite/2026-12-23-particles_tail.md) |
+| Three floats of a returned vector go straight into an object | Pass them to an inline setter of the object that owns the fields, not of a nested struct | [particles_front](../units/scene_particles_link_events_suite/2026-12-23-particles_front.md) |
