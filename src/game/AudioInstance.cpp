@@ -24,7 +24,65 @@ AudioInstance::~AudioInstance() {
     GAME_DELETE_BYTES(voices);
 }
 
-// TODO 0x8013C0D4 (776 bytes): Play__13AudioInstanceFib
+// 0x8013C0D4 (776 bytes): plays the sound on a channel, or on a free one. When its data is not in memory, it starts after the load.
+// Returns the channel, or an error.
+int AudioInstance::Play(int newChannel, bool force) {
+    ItemHeader* header = object->Info();
+    if (header->type == ITEM_INVALID) return AUDIO_INVALID_OBJECT;
+    if (object->state != ITEM_LOADED) {
+        if (object->state == ITEM_NOT_LOADED) {
+            if (header->type == ITEM_SAMPLE) {
+                if (!AudioDriver::DriverPointer->RoomForSoundMemory(header->size) || !PlatformCheckRoom__FUi(object->header.size)) {
+                    return AUDIO_NO_SOUND_MEMORY;
+                }
+            }
+            object->state = ITEM_FIND_DATA;
+            AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+        }
+        flags |= INSTANCE_FLAG_8;
+        channel = newChannel;
+        return AUDIO_LOADING;
+    }
+    if (header->type != ITEM_TYPE_136 && object->parms->slot34() && object->Users() >= object->parms->slot34()) return AUDIO_TOO_MANY_USERS;
+    switch (object->header.type) {
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_STREAM:
+    case ITEM_TYPE_64:
+        if (!voices) return AUDIO_NOT_LOADED;
+    }
+    if (playState != PLAY_STOPPED) {
+        switch (object->header.type) {
+        case ITEM_SAMPLE:
+            if (!object->parms->slot31()) return AUDIO_STILL_PLAYING;
+            StartPlayback(false);
+            return channel;
+        case ITEM_LIST_128:
+        case ITEM_LIST_129:
+        case ITEM_LIST_130:
+        case ITEM_LIST_131:
+            if (!object->parms->slot31()) return AUDIO_STILL_PLAYING;
+            QueueInstance(channel, false, 0);
+            StartPlayback(true);
+            return channel;
+        case ITEM_STREAM:
+        case ITEM_TYPE_135:
+        case ITEM_LIST_138:
+        default: return AUDIO_STILL_PLAYING;
+        }
+    }
+    if (newChannel != AUDIO_NO_CHANNEL) {
+        if (!force && !AudioDriver::DriverPointer->IsChannelOpen(newChannel)) return AUDIO_CHANNEL_IN_USE;
+    } else {
+        newChannel = AudioDriver::DriverPointer->FindOpenChannel(this);
+    }
+    if (newChannel == AUDIO_NO_CHANNEL) return AUDIO_NO_FREE_CHANNEL;
+    bool open = AudioDriver::DriverPointer->IsChannelOpen(newChannel);
+    QueueInstance(newChannel, false, 0);
+    AudioDriver::DriverPointer->AddInstanceToChannelQueue(this, newChannel);
+    if (open) AudioDriver::DriverPointer->KickStartQueue(newChannel);
+    return newChannel;
+}
 
 // TODO 0x8013C3DC (4040 bytes): StartPlayback__13AudioInstanceFb
 
@@ -117,7 +175,67 @@ int AudioInstance::ResumePlayback() {
     return result;
 }
 
-// TODO 0x8013D7AC (808 bytes): StopPlayback__13AudioInstanceFfb
+// 0x8013D7AC (808 bytes): lets the sound fade out and stop. A time below 0 is the time of the object.
+int AudioInstance::StopPlayback(float fadeTime, bool now) {
+    int result;
+    bool fading = true;
+    if (playState == PLAY_STOPPED || playState == PLAY_STATE_8 || playState == PLAY_FADING) {
+        result = AUDIO_NOT_PLAYING;
+        fading = false;
+    } else if (State() == PLAY_STATE_1 || State() == PLAY_STATE_2 || State() == PLAY_STATE_3) {
+        startVolume = ownVolume;
+        fading = false;
+        result = AUDIO_NOT_PLAYING;
+        playState = PLAY_STOPPED;
+    } else {
+        if (fadeStep == 0.0f)
+            startVolume = ownVolume;
+        else
+            startVolume = fadeTarget;
+        result = AudioDriver::DriverPointer->QueueClearPastInstance(channel, this);
+        if (!now) PlayInstancesAtStop();
+        switch (object->header.type) {
+        case ITEM_SAMPLE:
+        case ITEM_TYPE_16:
+        case ITEM_STREAM:
+        case ITEM_TYPE_64:
+            if (State() == PLAY_PLAYING || State() == PLAY_STATE_5 || State() == PLAY_PAUSED) {
+                if (fadeTime < 0.0f) fadeTime = parm12;
+                fadeStep = -ownVolume;
+                if (fadeTime > 0.0f) {
+                    int updates = static_cast<int>(AudioDriver::DriverPointer->updateRate * fadeTime);
+                    if (updates) fadeStep = -ownVolume / updates;
+                }
+                fadeTarget = 0.0f;
+            } else {
+                playState = PLAY_STOPPED;
+                result = AUDIO_NOT_PLAYING;
+                fading = false;
+            }
+            break;
+        case ITEM_LIST_128:
+        case ITEM_LIST_129:
+        case ITEM_LIST_130:
+        case ITEM_LIST_131: {
+            InstanceList* list = PlayingItems();
+            if (list && !list->empty()) {
+                for (InstanceList::iterator entry = list->begin(); entry != list->end(); ++entry) (*entry)->StopPlayback(fadeTime, false);
+            }
+            break;
+        }
+        case ITEM_LIST_138: {
+            InstanceList* list = children;
+            if (list && !list->empty()) (*list->begin())->StopPlayback(fadeTime, false);
+            break;
+        }
+        case ITEM_TYPE_135:
+            if (sequence && sequence->instance) sequence->instance->StopPlayback(fadeTime, false);
+            break;
+        }
+    }
+    if (fading) playState = PLAY_FADING;
+    return result;
+}
 
 // 0x8013DAD4 (232 bytes): starts the items of a list that must play when the list stops
 void AudioInstance::PlayInstancesAtStop() {
