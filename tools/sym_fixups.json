@@ -3171,6 +3171,24 @@
    "lbl_8031D134"
   ]
  ],
+ "fn_801bb990.o": [
+  [
+   "betweenCosine.39",
+   "lbl_8031EB28"
+  ],
+  [
+   "_.tmp_0.40",
+   "lbl_8031EB2C"
+  ],
+  [
+   "facingCosine.41",
+   "lbl_8031EB30"
+  ],
+  [
+   "_.tmp_1.42",
+   "lbl_8031EB34"
+  ]
+ ],
  "fn_8019b070.o": [
   [
    "arrivalDistance.51",
