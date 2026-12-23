@@ -964,9 +964,11 @@ game/collision_octree_query.cpp:
 
 game/collision_octree_ray_collision.cpp:
 	.text       start:0x80120284 end:0x801213C0
+	.rodata     start:0x8026E0E4 end:0x8026E0F0
 
 game/collision_octree_sphere_collision.cpp:
 	.text       start:0x801213C0 end:0x80121D98
+	.rodata     start:0x8026E0FC end:0x8026E108
 
 game/collision_octree.cpp:
 	.text       start:0x80121D98 end:0x8012223C

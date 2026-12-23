@@ -1,47 +1,79 @@
-#include "game/Q_CollisionOctree.hpp"
+// Vexx (GJXP51) - CollisionOctree::CFace: the test of one face against a ray
+// Range: 0x80120284 - 0x801213C0 (4412 bytes, 1 function). Owns .rodata 0x8026E0E4-0x8026E0F0.
+//
+// Member names are descriptive.
+
+#include "game/collision_octree_face.hpp"
 
 extern "C" {
-float fn_802256B8(const CCollision* pCollision);
+extern int lbl_802A6488; // number of ray tests
+extern int lbl_802A648C; // number of ray tests that ended at the plane
+
+bool fn_80120284(const Face* self, Collision& collision, const vector3& start, const vector3& movement) {
+    vector3 projected;
+    bool found = false;
+    float fraction = 0.0f;
+    ++lbl_802A6488;
+    vector3 vertex = *self->m_vertices[0];
+    vector3 offset = start - vertex;
+    float startDistance = offset.Dot(self->m_normal);
+    float change = movement.Dot(self->m_normal);
+    float endDistance = startDistance + change;
+    if (endDistance >= 0.01f || change >= 0.0f) {
+        ++lbl_802A648C;
+        return false;
+    }
+    if (lbl_802A6478 && (self->m_flagBytes[1] & lbl_802A6478))
+        return false;
+
+    bool isAtPlane = false;
+    bool reachesFront = false;
+    bool reachesPlane = false;
+    if (startDistance >= 0.01f) {
+        reachesFront = true;
+        reachesPlane = endDistance < 0.0f;
+    } else if (startDistance >= 0.0f) {
+        isAtPlane = true;
+        reachesPlane = endDistance < 0.0f;
+    } else if (startDistance >= -0.01f) {
+        isAtPlane = true;
+    } else {
+        ++lbl_802A648C;
+        return false;
+    }
+
+    const vector3& a = *self->m_vertices[0];
+    const vector3& b = *self->m_vertices[1];
+    const vector3& c = *self->m_vertices[2];
+    vector3 point(0.0f, 0.0f, 0.0f);
+    if (!found && isAtPlane) {
+        point = start;
+        projected = point - self->m_normal * point.Dot(self->m_normal);
+        if (self->IsInside(projected, a, b, c, 0.01f)) {
+            found = true;
+            fraction = 0.0f;
+        }
+    }
+    if (!found && reachesFront) {
+        fraction = (0.01f - startDistance) / change;
+        point = movement * fraction + start;
+        projected = point - self->m_normal * point.Dot(self->m_normal);
+        if (self->IsInside(projected, a, b, c, 0.01f))
+            found = true;
+    }
+    if (!found && reachesPlane) {
+        fraction = -startDistance / change;
+        point = movement * fraction + start;
+        projected = point;
+        if (self->IsInside(projected, a, b, c, 0.01f))
+            found = true;
+    }
+    if (found) {
+        collision.Reset(0, self);
+        collision.m_normal = self->m_normal;
+        collision.m_fraction = fraction;
+        collision.m_touchPoint = point;
+    }
+    return found;
 }
-
-/**
- * @brief Ray vs Face Collision Test (0x80120284, 4412 B)
- *
- * Tests intersection between a ray segment and a triangular collision face,
- * calculating barycentric hit coordinates and surface normal.
- */
-extern "C" bool fn_80120284(const CollisionOctree::CFace* pFace,
-                             CCollision* pCollision,
-                             const vector3* pStart,
-                             const vector3* pEnd)
-{
-    if (pFace == 0 || pCollision == 0 || pStart == 0 || pEnd == 0)
-        return false;
-
-    // Check non-colliding face flags
-    if ((pFace->m_Flags & CollisionOctree::m_NonCollidingFaceFlags) != 0)
-        return false;
-
-    vector3 dir;
-    dir.X = pEnd->X - pStart->X;
-    dir.Y = pEnd->Y - pStart->Y;
-    dir.Z = pEnd->Z - pStart->Z;
-
-    float denom = pFace->m_Normal.X * dir.X +
-                  pFace->m_Normal.Y * dir.Y +
-                  pFace->m_Normal.Z * dir.Z;
-
-    if (denom >= -0.00001f && denom <= 0.00001f)
-        return false;
-
-    const vector3* v0 = pFace->m_Vertices[0];
-    float numer = pFace->m_Normal.X * (v0->X - pStart->X) +
-                  pFace->m_Normal.Y * (v0->Y - pStart->Y) +
-                  pFace->m_Normal.Z * (v0->Z - pStart->Z);
-
-    float t = numer / denom;
-    if (t < 0.0f || t > 1.0f)
-        return false;
-
-    return true;
 }
