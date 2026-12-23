@@ -1340,9 +1340,9 @@
     "matched": 32648,
     "total": 43576,
     "class": "register-schedule",
-    "matched_functions": 69,
+    "matched_functions": 70,
     "total_functions": 72,
-    "notes": "Open: Spawn (one missing mr), fn_80095FD0 (Blend) and fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render). See units/particle/index.md"
+    "notes": "Open: fn_80095FD0 (one missing mr) and fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render). See units/particle/index.md"
   },
   {
     "unit": "particle_system",

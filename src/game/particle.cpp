@@ -185,11 +185,13 @@ void CParticle::UpdateColor() {
         (m_pDef->ColorPickType() == 2 || m_pDef->ColorPickType() == 3 || m_pDef->ColorPickType() == 4)) {
         if (m_pDef->ColorPickType() == 4) {
             float fraction = x_frand(0.0f, 1.0f);
-            x_color start = Blend(m_pDef->m_Colors[0], m_pDef->m_Colors[1], fraction);
+            x_color start;
+            BlendTo(start, m_pDef->m_Colors[0], m_pDef->m_Colors[1], fraction);
             m_StartRed = start.r;
             m_StartGreen = start.g;
             m_StartBlue = start.b;
-            x_color end = Blend(m_pDef->m_Colors[2], m_pDef->m_Colors[3], fraction);
+            x_color end;
+            BlendTo(end, m_pDef->m_Colors[2], m_pDef->m_Colors[3], fraction);
             m_EndRed = end.r;
             m_EndGreen = end.g;
             m_EndBlue = end.b;
@@ -215,8 +217,8 @@ void CParticle::UpdateColor() {
         else
             time = m_Age;
         int red, green, blue;
+        int red1, green1, blue1, red2, green2, blue2;
         if (m_pDef->ColorPickType() == 2 || m_pDef->ColorPickType() == 4) {
-            int red1, green1, blue1, red2, green2, blue2;
             if (m_pDef->ColorPickType() == 2) {
                 x_color first = m_pDef->m_Colors[0];
                 x_color second = m_pDef->m_Colors[1];
@@ -241,8 +243,12 @@ void CParticle::UpdateColor() {
             x_color first = m_pDef->m_Colors[0];
             x_color second = m_pDef->m_Colors[1];
             x_color third = m_pDef->m_Colors[2];
-            int red1 = first.r, green1 = first.g, blue1 = first.b;
-            int red2 = second.r, green2 = second.g, blue2 = second.b;
+            red1 = first.r;
+            green1 = first.g;
+            blue1 = first.b;
+            red2 = second.r;
+            green2 = second.g;
+            blue2 = second.b;
             int red3 = third.r, green3 = third.g, blue3 = third.b;
             red = AdvanceColorSingle(time, red1, red2, red3);
             green = AdvanceColorSingle(time, green1, green2, green3);

@@ -31,7 +31,11 @@ levers: []
     (ApplyFormulas) also stands before Advance, which calls it. `SetIsAlive` and `SetEmitIndex` are expanded in later functions, so both kinds exist in this file.
   - `-finline-functions` on the present source: no gain, and it moves other functions out of order.
   - Next idea: find what makes a function late but not expandable (`DECL_DEFER_OUTPUT` with `inlinable == 0`: see `start_function` in `cp/decl.c`).
+- 2026-12-23: `Spawn` 725/725: the matrix comes from an accessor by value (`spawn.Matrix()`) and goes to a setter by const reference. `range_check.py` 39 EXACT, 31 CONST, 2 FAIL.
+- 2026-12-23: `fn_80095FD0` (UpdateColor) from 82 to 16 different lines, 381 of 382 instructions. `BlendTo` fills the colour in place, alpha first and through a byte parameter (`li r17,-1`), and the
+  colour parts of both branches share their variables. Left: retail copies the definition pointer (`mr r11,r9`) and uses r11 in the two-colour branch, r9 in the three-colour branch. 19 forms
+  of the two branches gave no better result. With the inner `if` turned round (start and end colours first) the size is right, but the blocks change places (28 lines).
 
 ## Blockers
 
-- `Spawn` (one missing `mr r11,r8`), `fn_80095FD0` (building of the colours from `Blend`) and `fn_8009F5E8` (order in the file: 576/579 CONST when defined after `Render`).
+- `fn_80095FD0` (one missing `mr r11,r9`) and `fn_8009F5E8` (order in the file: 576/579 CONST when defined after `Render`).

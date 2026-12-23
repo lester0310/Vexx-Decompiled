@@ -1993,6 +1993,8 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | Two float registers swapped, all priorities known | Count the references. A condition with `?:` that selects between two results can be four branches with two equal pairs: merged code, but more references | `fn_800965C8` 176 to 215/215 |
 | `lis` of a constant and the `lwz` after a stored quotient are swapped | Store in each branch: `if (a) x = b / c; else x = b / d;`, not `x = b / (a ? c : d)` | `fn_80099A58` 177 to 178/178 |
 | An inlined helper's result is in a later stack slot than ours, with the same frame size | The helper has locals before it that it never writes | `fn_8009829C` 647 to 653/653 |
+| A matrix copy through a local lacks one `mr` of the target address | Accessor by value into a setter by const reference: `SetExtraMatrix(spawn.Matrix())`, not a setter by value | `Spawn__9CParticle` 687 to 725/725 |
+| Alpha of a new colour is stored before red is computed | Fill the colour in place (`BlendTo(color, a, b, t)`), alpha first; no constructor with four arguments | `fn_80095FD0` 82 to 55 different lines |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |
 | `lis` of a string comes before the `mr` of the arguments | Local `const char* mode = "rb"` | `fn_800AA02C` 146 to 152/152 |

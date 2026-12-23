@@ -298,6 +298,7 @@ struct matrix4 {
 struct x_color {
     unsigned char r, g, b, a;
     x_color() {}
+    void SetAlpha(unsigned char alpha) { a = alpha; }
     x_color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_ = 255) : r(r_), g(g_), b(b_), a(a_) {}
 };
 
@@ -305,8 +306,11 @@ inline unsigned char Blend(unsigned char a, unsigned char b, float t) {
     float from = static_cast<float>(a);
     return static_cast<int>(from + t * (static_cast<float>(b) - from));
 }
-inline x_color Blend(x_color a, x_color b, float t) {
-    return x_color(Blend(a.r, b.r, t), Blend(a.g, b.g, t), Blend(a.b, b.b, t));
+inline void BlendTo(x_color& c, x_color a, x_color b, float t) {
+    c.SetAlpha(255);
+    c.r = Blend(a.r, b.r, t);
+    c.g = Blend(a.g, b.g, t);
+    c.b = Blend(a.b, b.b, t);
 }
 
 struct x_flags {
