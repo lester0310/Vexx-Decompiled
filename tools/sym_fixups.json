@@ -1,4 +1,10 @@
 {
+ "actor_spawn.o": [
+  [
+   "actorIdText",
+   "CActor::IdText"
+  ]
+ ],
  "actor_carriers.o": [
   [
    "addBehaviour",

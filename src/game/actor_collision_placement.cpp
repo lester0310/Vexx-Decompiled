@@ -1,180 +1,5 @@
-// Span 3: 0x800D5184 - 0x800D6824
+// Span 3: 0x800D5BB0 - 0x800D6824
 #include "actor_behavior.hpp"
-
-extern "C" {
-// 0x800D5184 (8 bytes): fn_800D5184
-int fn_800D5184(void*, int value) {
-    return value;
-}
-}
-
-// 0x800D518C (12 bytes): CActor::IdText
-void CActor::IdText() {
-}
-
-extern "C" {
-// 0x800D5198 (8 bytes): fn_800D5198
-int fn_800D5198() {
-    return 1;
-}
-}
-
-extern "C" {
-// 0x800D51A0 (288 bytes): SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3
-void SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3() {
-}
-}
-
-extern "C" {
-// 0x800D52C0 (124 bytes): fn_800D52C0
-void fn_800D52C0() {
-}
-}
-
-extern "C" {
-// 0x800D533C (4 bytes): fn_800D533C
-void fn_800D533C() {
-}
-}
-
-extern "C" {
-// 0x800D5340 (164 bytes): fn_800D5340
-void fn_800D5340() {
-}
-}
-
-extern "C" {
-// 0x800D53E4 (64 bytes): fn_800D53E4
-void fn_800D53E4() {
-}
-}
-
-extern "C" {
-// 0x800D5424 (4 bytes): fn_800D5424
-void fn_800D5424() {
-}
-}
-
-extern "C" {
-// 0x800D5428 (32 bytes): fn_800D5428
-void fn_800D5428() {
-}
-}
-
-extern "C" {
-// 0x800D5448 (64 bytes): fn_800D5448
-void fn_800D5448() {
-}
-}
-
-extern "C" {
-// 0x800D5488 (8 bytes): fn_800D5488
-int fn_800D5488() {
-    return 0;
-}
-}
-
-extern "C" {
-// 0x800D5490 (36 bytes): fn_800D5490
-void fn_800D5490() {
-}
-}
-
-extern "C" {
-// 0x800D54B4 (68 bytes): fn_800D54B4
-void fn_800D54B4() {
-}
-}
-
-extern "C" {
-// 0x800D54F8 (168 bytes): fn_800D54F8
-void fn_800D54F8() {
-}
-}
-
-extern "C" {
-// 0x800D55A0 (40 bytes): fn_800D55A0
-void fn_800D55A0() {
-}
-}
-
-extern "C" {
-// 0x800D55C8 (136 bytes): fn_800D55C8
-void fn_800D55C8() {
-}
-}
-
-extern "C" {
-// 0x800D5650 (40 bytes): fn_800D5650
-void fn_800D5650() {
-}
-}
-
-extern "C" {
-// 0x800D5678 (40 bytes): fn_800D5678
-void fn_800D5678() {
-}
-}
-
-extern "C" {
-// 0x800D56A0 (48 bytes): fn_800D56A0
-void fn_800D56A0() {
-}
-}
-
-extern "C" {
-// 0x800D56D0 (124 bytes): fn_800D56D0
-void fn_800D56D0() {
-}
-}
-
-extern "C" {
-// 0x800D574C (128 bytes): fn_800D574C
-void fn_800D574C() {
-}
-}
-
-extern "C" {
-// 0x800D57CC (100 bytes): fn_800D57CC
-void fn_800D57CC() {
-}
-}
-
-extern "C" {
-// 0x800D5830 (72 bytes): fn_800D5830
-void fn_800D5830() {
-}
-}
-
-extern "C" {
-// 0x800D5878 (148 bytes): fn_800D5878
-void fn_800D5878() {
-}
-}
-
-extern "C" {
-// 0x800D590C (56 bytes): fn_800D590C
-void fn_800D590C() {
-}
-}
-
-extern "C" {
-// 0x800D5944 (176 bytes): fn_800D5944
-void fn_800D5944() {
-}
-}
-
-extern "C" {
-// 0x800D59F4 (312 bytes): fn_800D59F4
-void fn_800D59F4() {
-}
-}
-
-extern "C" {
-// 0x800D5B2C (132 bytes): fn_800D5B2C
-void fn_800D5B2C() {
-}
-}
 
 extern "C" {
 // 0x800D5BB0 (204 bytes): fn_800D5BB0
@@ -228,83 +53,152 @@ void RemoveFollowingParticle__6CActorFP5CEmit() {
 void CActor::ParticleFollowingRemove() {
 }
 
-extern "C" {
-// 0x800D5F80 (12 bytes): fn_800D5F80
-void* fn_800D5F80(char* self) {
-    return *reinterpret_cast<char**>(self + 0x228) + 4;
-}
-}
+// Actor state notifications, link traversal and geometry dispatch.
+struct LinkValue { int type, data; };
+struct ActorLinkState { unsigned char enabled; LinkValue value; int stamp; };
+struct LinkLevel { char field0[392]; int stamp; };
+struct LinkType { char field0[248]; void* links; };
+struct LinkEventMethods {
+    char field0[104];
+    short offset, reserved;
+    void (*event)(void*, int, int, LinkValue*);
+};
+struct GeometryQuery {
+    short offset, reserved;
+    int (*call)(void*);
+};
+struct LinkGeometryMethods {
+    char field0[80];
+    GeometryQuery first, second, third;
+};
+struct LinkGeometry {
+    int field0;
+    void* mesh;
+    char field8[44];
+    LinkGeometryMethods* methods;
+    void* getMesh() { return mesh; }
+};
+struct LinkActor {
+    char field0[88];
+    LinkLevel* level;
+    char field5C[52];
+    LinkGeometry* geometry;
+    char field94[324];
+    void* links;
+    char field1DC[32];
+    LinkType* type;
+    char field200[16];
+    void* data;
+    char field214[20];
+    ActorLinkState* state;
+    char field22C[52];
+    LinkEventMethods* methods;
+    void* typeLinks() const {
+        if (type) return type->links;
+        return 0;
+    }
+    void* mesh() const {
+        if (geometry) return geometry->getMesh();
+        return 0;
+    }
+    void notify(LinkValue* value) {
+        methods->event(reinterpret_cast<char*>(this) + methods->offset, 19, 0, value);
+    }
+};
+struct LinkIterator {
+    void* links;
+    short cause;
+    char field6[6];
+    void* current;
+    int valid() const { return current ? 1 : 0; }
+};
 
 extern "C" {
-// 0x800D5F8C (12 bytes): fn_800D5F8C
-void* fn_800D5F8C(char* self) {
-    return *reinterpret_cast<char**>(self + 0x228) + 4;
+void fn_800D0570(LinkActor*, const LinkValue&);
+void fn_8005E3B4(LinkValue*, int);
+void fn_800D5FD4(LinkActor*);
+LinkValue* fn_800D5F80(LinkActor* a) { return &a->state->value; }
+const LinkValue* fn_800D5F8C(const LinkActor* a) { return &a->state->value; }
+void fn_800D5F98(LinkActor* a, int id) {
+    if (!id) fn_800D5FD4(a);
+    else {
+        LinkValue value;
+        value.data = id - 1;
+        fn_800D0570(a, value);
+    }
 }
+void fn_800D5FD4(LinkActor* a) {
+    if (a->state) {
+        a->state->enabled = 0;
+        LinkValue value;
+        fn_8005E3B4(&value, 0);
+        a->notify(&value);
+    }
 }
-
-extern "C" {
-// 0x800D5F98 (60 bytes): fn_800D5F98
-void fn_800D5F98() {
-}
-}
-
-extern "C" {
-// 0x800D5FD4 (112 bytes): fn_800D5FD4
-void fn_800D5FD4() {
-}
-}
-
-extern "C" {
-// 0x800D6044 (156 bytes): fn_800D6044
-void fn_800D6044() {
-}
-}
-
-extern "C" {
-// 0x800D60E0 (80 bytes): fn_800D60E0
-void fn_800D60E0() {
-}
-}
-
-extern "C" {
-// 0x800D6130 (80 bytes): fn_800D6130
-void fn_800D6130() {
-}
-}
-
-extern "C" {
-// 0x800D6180 (44 bytes): fn_800D6180
-void fn_800D6180() {
-}
+void fn_800D6044(LinkActor* a) {
+    if (!a->state) {
+        LinkValue value;
+        value.data = 0;
+        fn_800D0570(a, value);
+    } else {
+        a->state->enabled = 1;
+        a->state->stamp = a->level ? a->level->stamp : 0;
+        LinkValue value;
+        fn_8005E3B4(&value, 1);
+        a->notify(&value);
+    }
 }
 
-extern "C" {
-// 0x800D61AC (124 bytes): fn_800D61AC
-void fn_800D61AC() {
+extern void* _g_Game;
+extern const char lbl_80267AE0[], lbl_80267B08[];
+void LogWarning__5CGameFPCce(void*, const char*, ...);
+const char* fn_800D60E0(void*, const char* name) {
+    if (name && name[0] == '<') {
+        LogWarning__5CGameFPCce(_g_Game, lbl_80267AE0, name);
+        name = 0;
+    }
+    return name;
 }
+const char* fn_800D6130(void*, const char* name) {
+    if (name && name[0] == '<') {
+        LogWarning__5CGameFPCce(_g_Game, lbl_80267B08, name);
+        name = 0;
+    }
+    return name;
+}
+void* fn_800D6180(const LinkActor* a) {
+    void* result = 0;
+    if (a->mesh()) result = a->data;
+    return result;
 }
 
-extern "C" {
-// 0x800D6228 (144 bytes): FindNextCause__6CActorCFR18CLinkCauseIterator
-void FindNextCause__6CActorCFR18CLinkCauseIterator() {
+int Begin__18CLinkCauseIteratorFPC6CLinkss(LinkIterator*, void*, short);
+void __pp__18CLinkCauseIteratorFv(LinkIterator*);
+int fn_800D61AC(const LinkActor* a, short cause, LinkIterator& it) {
+    void* fallback = a->typeLinks();
+    if (!Begin__18CLinkCauseIteratorFPC6CLinkss(&it, a->links, cause))
+        Begin__18CLinkCauseIteratorFPC6CLinkss(&it, fallback, cause);
+    return it.valid();
 }
+int FindNextCause__6CActorCFR18CLinkCauseIterator(const LinkActor* a, LinkIterator& it) {
+    if (it.current) {
+        __pp__18CLinkCauseIteratorFv(&it);
+        if (!it.current && it.links == a->links)
+            Begin__18CLinkCauseIteratorFPC6CLinkss(&it, a->typeLinks(), it.cause);
+    }
+    return it.valid();
 }
-
-extern "C" {
-// 0x800D62B8 (56 bytes): fn_800D62B8
-void fn_800D62B8() {
+int fn_800D62B8(LinkActor* a) {
+    LinkGeometry* g = a->geometry;
+    return g->methods->first.call(reinterpret_cast<char*>(g) + g->methods->first.offset);
 }
+int fn_800D62F0(LinkActor* a) {
+    LinkGeometry* g = a->geometry;
+    return g->methods->second.call(reinterpret_cast<char*>(g) + g->methods->second.offset);
 }
-
-extern "C" {
-// 0x800D62F0 (56 bytes): fn_800D62F0
-void fn_800D62F0() {
-}
-}
-
-extern "C" {
-// 0x800D6328 (56 bytes): fn_800D6328
-void fn_800D6328() {
+int fn_800D6328(LinkActor* a) {
+    LinkGeometry* g = a->geometry;
+    return g->methods->third.call(reinterpret_cast<char*>(g) + g->methods->third.offset);
 }
 }
 
