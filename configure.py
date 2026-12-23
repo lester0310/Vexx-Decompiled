@@ -409,6 +409,7 @@ config.libs = [
             Object(Matching, "game/actor_lifecycle.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/actor_health_events.cpp"),
             Object(Matching, "game/actor_interactions.cpp"),
+            Object(Matching, "game/actor_modes.cpp"),
             Object(NonMatching, "game/actor_collision_placement.cpp"),
             Object(Matching, "game/actor_physics_tumbling.cpp"),
             Object(Matching, "game/actor_physics.cpp"),
