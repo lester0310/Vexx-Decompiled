@@ -717,6 +717,7 @@ config.libs = [
             Object(Matching, "game/nav_link.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/nav_node.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/scene_paths_physics_suite.cpp"),
+            Object(Matching, "game/basic_physics.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/motion_blur_fullscreen_effect.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/post_effects.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/scene_post_processing_sounds_suite.cpp"),

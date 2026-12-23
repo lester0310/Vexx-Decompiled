@@ -1,11 +1,12 @@
 // Vexx (GJXP51) - CBasicPhysics: 0x8007A734 - 0x8007B214
 #include "game/materials_effects_types.hpp"
 
+// One row of a property table. The table ends with a row of zeros.
 struct CProperty {
     const char* name;
-    int type;
-    int offset;
-    int extra;
+    int type;               // 13 float
+    int offset;             // of the field in the object
+    const float* scale;
 };
 
 struct VirtualEntry {
@@ -28,21 +29,29 @@ struct CBasicPhysics {
     int unknown0;
     float mass;             // 4
     float inverseMass;      // 8
-    float unknown12;        // 12
+    float gravity;          // 12
     float maxSpeed;         // 16
-    float unknown20;        // 20
-    float unknown24;        // 24
+    float friction;         // 20
+    float elasticity;       // 24
     Vec3 velocity;          // 28
     Vec3 unknown40;         // 40
     Vec3 force;             // 52
     CBasicPhysics();
     void SetMass(float value);
+    void SetInfiniteMass() {
+        mass = 1e30f;
+        inverseMass = 0.0f;
+    }
+    void ResetMass() {
+        mass = 1e30f;
+        gravity = 0.0f;
+        inverseMass = 0.0f;
+    }
     int hasMass() const { return mass > 0.0f; }
     void CorrectSpeed();
 };
 
 extern "C" {
-extern const CProperty lbl_80261704[];
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 int fn_800B8098(CTextFileParser*, const CProperty*);
 float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce);
@@ -62,6 +71,14 @@ inline void CBasicPhysics::SetMass(float value) {
 }
 
 extern "C" {
+extern const CProperty lbl_80261704[] = {
+    {"Friction", 13, 20, 0},
+    {"Elasticity", 13, 24, 0},
+    {"Mass", 13, 4, 0},
+    {"Gravity", 13, 12, 0},
+    {0, 0, 0, 0},
+};
+
 // 0x8007A734: ParseProperty
 int fn_8007A734(CBasicPhysics* self, CTextFileParser* parser) {
     int found = 0;
@@ -69,13 +86,12 @@ int fn_8007A734(CBasicPhysics* self, CTextFileParser* parser) {
         found = 1;
         if (parser->table[11].function(reinterpret_cast<char*>(parser) + parser->table[11].adjust, "Mass")) {
             float mass = self->mass;
-            if (mass == 0.0f) {
-                self->SetMass(1e30f);
-            } else if (mass < 0.0f) {
+            if (mass == 0.0f)
+                self->SetInfiniteMass();
+            else if (mass < 0.0f)
                 self->SetMass(0.0f);
-            } else {
+            else
                 self->SetMass(mass);
-            }
         }
     }
     return found;
@@ -120,7 +136,7 @@ float fn_8007AB2C(CBasicPhysics* self, CBasicPhysics* other, const Vec3& normal,
             result = bounce;
         }
     } else if (self->inverseMass == 0.0f) {
-        fn_8007A82C(other, self, -normal, friction, 1.0f);
+        fn_8007A82C(other, self, normal * -1.0f, friction, 1.0f);
     } else {
         float speed = self->velocity.dot(normal);
         float push = self->force.dot(normal);
@@ -167,11 +183,9 @@ float fn_8007AB2C(CBasicPhysics* self, CBasicPhysics* other, const Vec3& normal,
 
 // 0x8007B08C
 CBasicPhysics::CBasicPhysics() {
-    unknown20 = 0.0f;
-    unknown24 = 0.0f;
-    mass = 1e30f;
-    unknown12 = 0.0f;
-    inverseMass = 0.0f;
+    friction = 0.0f;
+    elasticity = 0.0f;
+    ResetMass();
     maxSpeed = 100.0f;
     velocity.Zero();
     unknown40.Zero();

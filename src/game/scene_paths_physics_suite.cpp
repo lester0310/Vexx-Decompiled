@@ -1,5 +1,5 @@
-// Vexx (GJXP51) - Span 2: Paths, Performance groups and Basic physics
-// Range: 0x8007709C - 0x8007B214 (16760 bytes, 60 functions)
+// Vexx (GJXP51) - Span 2: Paths and Performance groups
+// Range: 0x8007709C - 0x8007A734 (13976 bytes, 53 functions)
 
 class CBasePath {
 public:
@@ -328,47 +328,5 @@ void fn_8007A600() {
 extern "C" {
 // 0x8007A690 (164 bytes): fn_8007A690
 void fn_8007A690() {
-}
-}
-
-extern "C" {
-// 0x8007A734 (248 bytes): fn_8007A734
-void fn_8007A734() {
-}
-}
-
-extern "C" {
-// 0x8007A82C (768 bytes): fn_8007A82C
-void fn_8007A82C() {
-}
-}
-
-extern "C" {
-// 0x8007AB2C (1376 bytes): fn_8007AB2C
-void fn_8007AB2C() {
-}
-}
-
-extern "C" {
-// 0x8007B08C (104 bytes): __ct__13CBasicPhysicsFv
-void __ct__13CBasicPhysicsFv() {
-}
-}
-
-extern "C" {
-// 0x8007B0F4 (96 bytes): SetMass__13CBasicPhysicsFf
-void SetMass__13CBasicPhysicsFf() {
-}
-}
-
-extern "C" {
-// 0x8007B154 (56 bytes): fn_8007B154
-void fn_8007B154() {
-}
-}
-
-extern "C" {
-// 0x8007B18C (136 bytes): CorrectSpeed__13CBasicPhysicsFv
-void CorrectSpeed__13CBasicPhysicsFv() {
 }
 }
