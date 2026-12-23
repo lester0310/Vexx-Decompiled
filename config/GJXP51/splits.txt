@@ -726,8 +726,9 @@ game/actor_transforms.cpp:
 game/actor_activation_collision.cpp:
 	.text       start:0x800D3124 end:0x800D32B8
 
-game/actor_history_orientation.cpp:
+game/actor_update_callbacks.cpp:
 	.text       start:0x800D32B8 end:0x800D3868
+	.rodata     start:0x80267C60 end:0x80267C6C
 
 game/actor_world_motion.cpp:
 	.text       start:0x800D3868 end:0x800D3B0C

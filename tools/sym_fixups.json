@@ -1,4 +1,26 @@
 {
+ "actor_update_callbacks.o": [
+  [
+   "actorTimeUpdate",
+   "CActor::UpdateTimeEvents"
+  ],
+  [
+   "updateEvents",
+   "CTimeEvents::UpdateTimeEvents"
+  ],
+  [
+   "unsuppressSound",
+   "CSounds::UnSuppressSound"
+  ],
+  [
+   "appendUpdate",
+   "push_back__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FRCQ26CActor19CUpdateFunctionInfo"
+  ],
+  [
+   "insertUpdate",
+   "insert__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FPQ26CActor19CUpdateFunctionInfoRCQ26CActor19CUpdateFunctionInfo"
+  ]
+ ],
  "actor_transforms.o": [
   [
    "setActorOrientation",
