@@ -184,7 +184,382 @@ void AudioInstance::PlayInstancesAtStop() {
 
 // TODO 0x8013DBBC (772 bytes): PurgePlaybackStatus__13AudioInstanceFv
 
-// TODO 0x8013DEC0 (3872 bytes): QueueInstance__13AudioInstanceFibPv
+// 0x8013DEC0 (3872 bytes): makes the instance ready to play. A list chooses the items that play now; they go to `started`, or to its own list.
+void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
+    channel = newChannel;
+    switch (object->Info()->type) {
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_STREAM:
+    case ITEM_TYPE_64:
+        if (again)
+            playState = PLAY_QUEUED_AGAIN;
+        else
+            playState = PLAY_QUEUED;
+        break;
+    case ITEM_TYPE_135: {
+        DigitalParms* parms = object->parms;
+        SequencePosition* current = 0;
+        char* numbers = reinterpret_cast<char*>(table);
+        int items = parms->NumberOfItems();
+        int variances = parms->NumberOfVariances();
+        VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
+        int stride = (variances + 2) * sizeof(int);
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        if (AllPartsLoaded()) {
+            bool fits = false;
+            for (int i = 0; i < items && !fits; i++) {
+                fits = true;
+                int* item = reinterpret_cast<int*>(numbers + offset);
+                for (int j = 0; j < variances && fits; j++) {
+                    int number = item[j + 2];
+                    if (number && wanted[j].value && wanted[j].value != number) fits = false;
+                }
+                if (fits) {
+                    SequenceEntry* entry = reinterpret_cast<SequenceEntry*>(item);
+                    current = sequence;
+                    if (!current) {
+                        current = static_cast<SequencePosition*>(GAME_NEW_BYTES(sizeof(SequencePosition)));
+                        sequence = current;
+                        current->instance = entry->instance;
+                        current->next = entry->next;
+                    }
+                    if (current->instance != entry->instance) {
+                        PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(current->instance, entry->instance);
+                        current->next = entry->next;
+                        current->instance = entry->instance;
+                    }
+                }
+                offset += stride;
+            }
+        }
+        if (current) {
+            current->instance->loopsLeft = current->instance->loops;
+            current->instance->QueueInstance(newChannel, false, 0);
+            playState = PLAY_QUEUED;
+        } else if (!AllPartsLoaded()) {
+            playState = PLAY_QUEUED;
+        }
+        break;
+    }
+    case ITEM_LIST_138: {
+        InstanceList* list = new InstanceList;
+        children = list;
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        int items = parms->NumberOfItems();
+        int variances = parms->NumberOfVariances();
+        int stride = (variances + 1) * sizeof(int);
+        if (items > 0) {
+            int offset = variances * sizeof(VARIANCE_IDVAL);
+            for (int i = 0; i < items; i++) {
+                AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
+                if (instance) {
+                    instance->loopsLeft = instance->loops;
+                    instance->field104 = field104 + 1;
+                    list->push_back(instance);
+                    instance->QueueInstance(AUDIO_NO_CHANNEL, false, list);
+                }
+                offset += stride;
+            }
+            bool onlyStreams = false;
+            while (!list->empty() && !onlyStreams) {
+                InstanceList::iterator entry = list->begin();
+                onlyStreams = true;
+                while (entry != list->end() && onlyStreams) {
+                    AudioInstance* instance = *entry;
+                    if (instance->object->Info()->type != ITEM_STREAM) {
+                        instance->playState = PLAY_STOPPED;
+                        onlyStreams = false;
+                        list->erase(entry);
+                    } else {
+                        instance->flags |= INSTANCE_IN_STREAM_LIST;
+                        ++entry;
+                    }
+                }
+            }
+            if (list->empty()) {
+                delete list;
+                children = 0;
+            }
+            playState = playState != PLAY_STOPPED ? PLAY_QUEUED_AGAIN : PLAY_QUEUED;
+            playState = PLAY_QUEUED;
+        }
+        break;
+    }
+    case ITEM_LIST_131:
+        FillPlayingList(newChannel, started);
+        if (playState != PLAY_STOPPED)
+            playState = PLAY_QUEUED_AGAIN;
+        else
+            playState = PLAY_QUEUED;
+        break;
+    case ITEM_LIST_128: {
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        if (parms) {
+            int items = parms->NumberOfItems();
+            int variances = parms->NumberOfVariances();
+            int stride = (variances + 1) * sizeof(int);
+            if (items > 0) {
+                VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(numbers);
+                int offset = variances * sizeof(VARIANCE_IDVAL);
+                InstanceList* list;
+                if (!started) {
+                    if (!children) {
+                        list = new InstanceList;
+                        children = list;
+                    } else {
+                        list = children;
+                    }
+                } else {
+                    list = static_cast<InstanceList*>(started);
+                }
+                int position = offset;
+                AudioInstance* instance;
+                for (int i = 0; i < items; i++) {
+                    bool fits = true;
+                    int* item = reinterpret_cast<int*>(numbers + position);
+                    instance = *reinterpret_cast<AudioInstance**>(numbers + position);
+                    if (!instance || (instance->object->Info()->flags & ITEM_FLAG_16)) {
+                        fits = false;
+                    } else {
+                        for (int j = 0; j < variances && fits; j++) {
+                            int number = item[j + 1];
+                            if (number && wanted[j].value && wanted[j].value != number) fits = false;
+                        }
+                    }
+                    if (fits) {
+                        float chance = x_rand__Fv() * 4.656613e-10f;
+                        instance = *reinterpret_cast<AudioInstance**>(item);
+                        instance->field104 = field104 + 1;
+                        if (chance <= instance->parm7 && !(instance->object->Info()->flags & ITEM_FLAG_16)) {
+                            instance->loopsLeft = instance->loops;
+                            if (instance->playState == PLAY_STOPPED) {
+                                list->push_back(instance);
+                                instance->QueueInstance(AUDIO_NO_CHANNEL, false, started);
+                            } else if (instance->copies && instance->playState != PLAY_QUEUED) {
+                                instance->QueueInstance(AUDIO_NO_CHANNEL, true, started);
+                            }
+                        }
+                    }
+                    position += stride;
+                }
+                if (playState != PLAY_STOPPED)
+                    playState = PLAY_QUEUED_AGAIN;
+                else
+                    playState = PLAY_QUEUED;
+            }
+        }
+        break;
+    }
+    case ITEM_LIST_130: {
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        if (parms) {
+            bool weighted = false;
+            int items = parms->NumberOfItems();
+            int variances = parms->NumberOfVariances();
+            VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
+            int offset = variances * sizeof(VARIANCE_IDVAL);
+            int stride = (variances + 2) * sizeof(int);
+            AudioInstance** candidates = static_cast<AudioInstance**>(GAME_NEW_BYTES(items * sizeof(AudioInstance*)));
+            int* weights = static_cast<int*>(GAME_NEW_BYTES(items * sizeof(int)));
+            int count = 0;
+            int total = 0;
+            int firstWeight = -1;
+            if (items > 0) {
+                int position = offset;
+                int i;
+                for (i = 0; i < items; i++) {
+                    bool fits = true;
+                    int* item = reinterpret_cast<int*>(numbers + position);
+                    AudioInstance* candidate = *reinterpret_cast<AudioInstance**>(numbers + position);
+                    if (!candidate || (candidate->object->Info()->flags & ITEM_FLAG_16)) {
+                        fits = false;
+                    } else {
+                        for (int j = 0; j < variances && fits; j++) {
+                            int number = item[j + 2];
+                            if (number && wanted[j].value && wanted[j].value != number) fits = false;
+                        }
+                    }
+                    if (fits) {
+                        weights[count] = item[1];
+                        candidates[count] = *reinterpret_cast<AudioInstance**>(item);
+                        count++;
+                    }
+                    position += stride;
+                }
+                if (count > 0) {
+                    int unused = count;
+                    for (i = 0; i < count; i++) {
+                        if (candidates[i]->field104) {
+                            unused--;
+                        } else {
+                            if (firstWeight < 0) firstWeight = weights[i];
+                            if (firstWeight != weights[i]) weighted = true;
+                            total += weights[i];
+                        }
+                    }
+                    if (unused == 0) {
+                        for (i = 0; i < count; i++) {
+                            candidates[i]->field104 = 0;
+                            if (firstWeight < 0) firstWeight = weights[i];
+                            if (firstWeight != weights[i]) weighted = true;
+                            total += weights[i];
+                        }
+                        unused = count;
+                    }
+                    InstanceList* list;
+                    if (!started) {
+                        if (!children) {
+                            list = new InstanceList;
+                            children = list;
+                        } else {
+                            list = children;
+                        }
+                    } else {
+                        list = static_cast<InstanceList*>(started);
+                    }
+                    if (weighted) {
+                        // The original chooses an item here and then does not play it.
+                        int pick = x_rand__Fv() % total;
+                        bool found = false;
+                        int index = -1;
+                        while (!found) {
+                            index++;
+                            if (!candidates[index]->field104) {
+                                pick -= weights[index];
+                                if (pick <= 0) {
+                                    found = true;
+                                    pick = index;
+                                }
+                            }
+                        }
+                    } else {
+                        int pick = x_rand__Fv() % unused;
+                        if (unused != count) {
+                            int index = -1;
+                            int seen = -1;
+                            while (seen != pick) {
+                                index++;
+                                if (!candidates[index]->field104) seen++;
+                            }
+                            pick = index;
+                        }
+                        float chance = x_rand__Fv() * 4.656613e-10f;
+                        AudioInstance* instance = candidates[pick];
+                        instance->field104 = field104 + 1;
+                        if (chance <= instance->parm7) {
+                            instance->loopsLeft = instance->loops;
+                            if (instance->playState == PLAY_STOPPED) {
+                                instance->QueueInstance(newChannel, false, started);
+                                list->push_back(instance);
+                            } else if (instance->copies && instance->playState != PLAY_QUEUED) {
+                                instance->QueueInstance(newChannel, true, started);
+                            }
+                        }
+                    }
+                }
+                GAME_DELETE_BYTES(weights);
+                GAME_DELETE_BYTES(candidates);
+                if (playState != PLAY_STOPPED)
+                    playState = PLAY_QUEUED_AGAIN;
+                else
+                    playState = PLAY_QUEUED;
+            }
+        }
+        break;
+    }
+    case ITEM_LIST_129: {
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        if (parms) {
+            bool weighted = false;
+            int items = parms->NumberOfItems();
+            int variances = parms->NumberOfVariances();
+            VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
+            int stride = (variances + 2) * sizeof(int);
+            int offset = variances * sizeof(VARIANCE_IDVAL);
+            AudioInstance** candidates = static_cast<AudioInstance**>(GAME_NEW_BYTES(items * sizeof(AudioInstance*)));
+            int* weights = static_cast<int*>(GAME_NEW_BYTES(items * sizeof(int)));
+            int count = 0;
+            int total = 0;
+            int firstWeight = -1;
+            if (items > 0) {
+                AudioInstance* instance;
+                for (int i = 0; i < items; i++) {
+                    bool fits = true;
+                    int* item = reinterpret_cast<int*>(numbers + offset);
+                    instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
+                    if (!instance || (instance->object->Info()->flags & ITEM_FLAG_16)) {
+                        fits = false;
+                    } else {
+                        for (int j = 0; j < variances && fits; j++) {
+                            int number = item[j + 2];
+                            if (number && wanted[j].value && wanted[j].value != number) fits = false;
+                        }
+                    }
+                    if (fits) {
+                        weights[count] = item[1];
+                        if (firstWeight < 0) firstWeight = weights[count];
+                        if (firstWeight != weights[count]) weighted = true;
+                        total += weights[count];
+                        candidates[count] = *reinterpret_cast<AudioInstance**>(item);
+                        count++;
+                    }
+                    offset += stride;
+                }
+                if (count) {
+                    if (weighted) {
+                        // The original chooses an item here and then does not play it.
+                        int pick = x_rand__Fv() % total;
+                        bool found = false;
+                        int index = -1;
+                        while (!found) {
+                            index++;
+                            pick -= weights[index];
+                            if (pick <= 0) {
+                                found = true;
+                                pick = index;
+                            }
+                        }
+                    } else {
+                        int pick = x_rand__Fv() % count;
+                        float chance = x_rand__Fv() * 4.656613e-10f;
+                        instance = candidates[pick];
+                        instance->field104 = field104 + 1;
+                        if (chance <= instance->parm7) {
+                            InstanceList* list;
+                            if (!started) {
+                                if (!children) {
+                                    list = new InstanceList;
+                                    children = list;
+                                } else {
+                                    list = children;
+                                }
+                            } else {
+                                list = static_cast<InstanceList*>(started);
+                            }
+                            instance->loopsLeft = instance->loops;
+                            if (instance->playState == PLAY_STOPPED) {
+                                instance->QueueInstance(newChannel, false, started);
+                                list->push_back(instance);
+                            } else if (instance->copies && instance->playState != PLAY_QUEUED) {
+                                instance->QueueInstance(newChannel, true, started);
+                            }
+                        }
+                    }
+                    playState = playState != PLAY_STOPPED ? PLAY_QUEUED_AGAIN : PLAY_QUEUED;
+                }
+                GAME_DELETE_BYTES(weights);
+                GAME_DELETE_BYTES(candidates);
+            }
+        }
+        break;
+    }
+    }
+}
 
 // 0x8013EDE0 (1564 bytes): the object is loaded: makes the table of a list and loads its items, or prepares the playback of a sound
 void AudioInstance::PostLoadOperations(bool reloaded) {

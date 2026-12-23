@@ -1485,6 +1485,14 @@
    "fn_8024C4B4"
   ],
   [
+   "end__t9AudioList1ZP13AudioInstance",
+   "fn_8024C610"
+  ],
+  [
+   "erase__t9AudioList1ZP13AudioInstanceGQ2t9AudioList1ZP13AudioInstance8iterator",
+   "fn_8024C6E4"
+  ],
+  [
    "fn_80143180__13AudioInstancePv",
    "fn_80143180"
   ],
