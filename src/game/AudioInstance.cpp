@@ -448,8 +448,8 @@ int AudioInstance::SetVariance(int id, int value, int* occurrence, bool) {
             }
         }
         if (changed) ResetListContentsBasedOnVariance();
-        bool foundInItem = false;
         int position = offset;
+        bool foundInItem = false;
         for (i = 0; i < items; i++) {
             if (*reinterpret_cast<AudioInstance**>(numbers + position)) {
                 if ((*reinterpret_cast<AudioInstance**>(numbers + position))->SetVariance(id, value, occurrence, false) == AUDIO_OK) foundInItem = true;
@@ -465,8 +465,8 @@ int AudioInstance::SetVariance(int id, int value, int* occurrence, bool) {
                 bool fits = false;
                 position = offset;
                 for (i = 0; i < items && !fits; i++) {
-                    int* item = reinterpret_cast<int*>(numbers + position);
                     fits = true;
+                    int* item = reinterpret_cast<int*>(numbers + position);
                     for (int j = 0; j < variances && fits; j++) {
                         int number = item[j + 2];
                         if (number && variance[j].value && variance[j].value != number) fits = false;
@@ -489,7 +489,7 @@ int AudioInstance::SetVariance(int id, int value, int* occurrence, bool) {
         if (object->Info()->type == ITEM_LIST_131) FillEligibleList();
         if (changed && playing && result == AUDIO_OK && object->Info()->type != ITEM_TYPE_135) {
             bool restart = false;
-            char* numbers = reinterpret_cast<char*>(table);
+            numbers = reinterpret_cast<char*>(table);
             position = offset;
             for (i = 0; i < items && !restart; i++) {
                 if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) {
