@@ -2,14 +2,22 @@
 #define GAME_SWOOSH_PARTICLES_TYPES_HPP
 // Types shared by particle_system.cpp, particle_system_memory.cpp and render_particle_table.cpp.
 
+#include "game/x_vector.hpp"
+
 struct Vector3 {
     float x, y, z;
+    Vector3() {}
+    Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    float LengthSquared() const { return x * x + y * y + z * z; }
 };
+inline Vector3 operator-(const Vector3& a, const Vector3& b) { return Vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct Vector4 {
     float x, y, z, w;
+    Vector4() {}
 };
 struct Matrix4 {
     Vector4 rows[4];
+    Matrix4() {}
 };
 
 // Members are called through the virtual table by slot.
@@ -22,8 +30,7 @@ struct VirtualTable {
     VirtualSlot slots[20];
 };
 
-struct Geometry;
-struct GeometryTable {
+struct Geometry {
     int words0[13];
     VirtualTable* table;            // 52
 };
@@ -36,7 +43,7 @@ struct ParticleDefinition {
     char bytes296[88];
     int renderPriority;             // 384
     char bytes388[60];
-    GeometryTable* geometry;        // 448
+    Geometry* geometry;             // 448
 };
 struct ParticleActor {
     char bytes0[46];
@@ -62,6 +69,7 @@ struct Particle {
     Particle* nextRender;           // 440
     char bytes444[8];
     VirtualTable* table;            // 452
+    Vector3 GetPosition() const { return position; }
     bool IsSimple() const { return (flags & 1) != 0; }
     bool IsEmitter() const { return (flags & 2) != 0; }
     bool IsDead() const { return (flags & 0x40000000) != 0; }
@@ -190,6 +198,102 @@ struct ParticleMemory {
     int HighSlot(void* place) {
         return static_cast<unsigned int>(top - static_cast<char*>(place)) / sizeof(EmitterBuffer) - 1;
     }
+};
+
+// One sprite or model of a frame, sorted by depth and texture before it is drawn.
+struct RenderEntry {
+    RenderEntry* next;
+    int word4;
+    Matrix4 matrix;                 // 8
+    union {
+        unsigned int color;         // 72
+        unsigned char rgba[4];
+    };
+    int words76[8];
+    Particle* particle;             // 108
+    int flags;                      // 112
+    int word116;
+    int BlendMode() const { return flags & 7; }
+    bool IsModel() const { return (flags & 16) != 0; }
+};
+struct SortEntry {
+    RenderEntry* entry;
+    float distance;
+};
+struct IndexEntry {
+    RenderEntry* head;
+    RenderEntry* tail;
+    IndexEntry() {}
+    IndexEntry(RenderEntry* head_, RenderEntry* tail_) : head(head_), tail(tail_) {}
+};
+struct ListLink {
+    ListLink* next;
+    ListLink* previous;
+    int value;                      // 8
+};
+struct ListIterator {
+    ListLink* position;
+    ~ListIterator() {}
+    int operator*() const { return position->value; }
+    ListIterator& operator++() {
+        position = position->next;
+        return *this;
+    }
+    bool operator!=(const ListIterator& other) const {
+        bool different = true;
+        if (position == other.position)
+            different = false;
+        return different;
+    }
+};
+struct IntList {
+    int words[5];
+};
+struct LoadParticle {
+    char bytes0[140];
+    x_std::vector<void*> textures;  // 140
+    int geometries;                 // 156
+};
+
+struct RenderParticleTable {
+    int count;
+    x_std::vector<RenderEntry> entries;     // 4
+    IntList models;                 // 20
+    x_std::vector<IndexEntry> index; // 40
+    ParticleSystem* system;         // 56
+    SortEntry* sortArray;           // 60
+    SortEntry* sortEnd;             // 64
+    int sortCount;                  // 68
+    float nearest;                  // 72
+    float scale;                    // 76
+    int firstIndex;                 // 80
+    int lastIndex;                  // 84
+};
+
+struct ParticleSystem {
+    void* effects;                  // 0
+    float timeStep;                 // 4
+    float time;                     // 8
+    float frameTime;                // 12
+    float float16;
+    int limit;                      // 20
+    int word24, word28;
+    int count;                      // 32
+    int word36;
+    int reserved;                   // 40
+    int word44, word48;
+    float float52;
+    int warningAge;                 // 56
+    float float60, float64;
+    int word68, word72;
+    int frameRateCulling;           // 76
+    float float80, float84;
+    float frameRateScale;           // 88
+    int word92, word96, word100;
+    void* swooshes;                 // 104
+    LoadParticle* loader;           // 108
+    RenderParticleTable* renderTable;       // 112
+    int word116;
 };
 
 #endif

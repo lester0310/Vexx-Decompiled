@@ -2535,6 +2535,24 @@
    "fn_80245A34"
   ]
  ],
+ "render_particle_table.o": [
+  [
+   "AttachEntry",
+   "CRenderParticleTable::AttachEntry"
+  ],
+  [
+   "HashSort",
+   "CRenderParticleTable::HashSort"
+  ],
+  [
+   "SearchForAlternateHashPosition",
+   "CRenderParticleTable::SearchForAlternateHashPosition"
+  ],
+  [
+   "RenderParticleTable_ctor",
+   "CRenderParticleTable::__ct"
+  ]
+ ],
  "scene_effects_swoosh_runtime_suite.o": [
   [
    "TellActorWeDied__5CEmit",
