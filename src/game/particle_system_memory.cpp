@@ -3,7 +3,6 @@
 
 extern "C" {
 void* __nw__FUi(unsigned int size);
-void* __nw__FUiP23x_std_PlacementNewDummy(unsigned int size, void* where);
 void* __nwa__FUiPCci(unsigned int size);
 void __builtin_delete(void* memory);
 void* __ct__9CParticleFv(void* self);
@@ -118,7 +117,7 @@ void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useT
                     memory = UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(self);
                     if (memory) {
                         ++self->emitterCount;
-                        __ct__9CParticleFv(__nw__FUiP23x_std_PlacementNewDummy(456, memory));
+                        __ct__9CParticleFv(operator new(456, static_cast<x_std_PlacementNewDummy*>(memory)));
                     }
                     return memory;
                 }
@@ -131,7 +130,7 @@ void* NewEmitterSimple__21CParticleSystemMemoryFv(ParticleMemory* self, int useT
     self->low.Set(slot, 1);
     memory = reinterpret_cast<ParticleBuffer*>(self->bottom) + slot;
     ++self->particleCount;
-    __ct__9CParticleFv(__nw__FUiP23x_std_PlacementNewDummy(456, memory));
+    __ct__9CParticleFv(operator new(456, static_cast<x_std_PlacementNewDummy*>(memory)));
     return memory;
 }
 
@@ -169,7 +168,7 @@ void* fn_800A3CE4(ParticleMemory* self) {
         return 0;
     }
     ++self->emitterCount;
-    __ct__5CEmitFv(__nw__FUiP23x_std_PlacementNewDummy(536, memory));
+    __ct__5CEmitFv(operator new(536, static_cast<x_std_PlacementNewDummy*>(memory)));
     return memory;
 }
 
@@ -184,7 +183,7 @@ void* NewEmitter__21CParticleSystemMemoryFv(ParticleMemory* self) {
         return 0;
     }
     ++self->simpleEmitterCount;
-    __ct__11CEmitSimpleFv(__nw__FUiP23x_std_PlacementNewDummy(560, memory));
+    __ct__11CEmitSimpleFv(operator new(560, static_cast<x_std_PlacementNewDummy*>(memory)));
     return memory;
 }
 
