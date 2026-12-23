@@ -565,6 +565,11 @@ struct CMaterialManager {
         char unknown00[0x42C];
         float upperLimit;                // 0x42C
         float lowerLimit;                // 0x430
+
+        void ResetLimits() {
+            upperLimit = 100000000.0f;
+            lowerLimit = -100000000.0f;
+        }
     }* shadows;                          // 0x04
 };
 

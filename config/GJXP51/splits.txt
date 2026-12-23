@@ -640,8 +640,12 @@ game/level_fragments_suite.cpp:
 game/scene_particles_link_events_suite.cpp:
 	.text       start:0x80052C50 end:0x8006C578
 
+game/link_events_part2.cpp:
+	.text       start:0x8006C578 end:0x800708D8
+	.rodata     start:0x802606B4 end:0x8026073C
+
 game/scene_materials_navigation_suite.cpp:
-	.text       start:0x8006C578 end:0x800769AC
+	.text       start:0x800708D8 end:0x800769AC
 
 game/nav_link.cpp:
 	.text       start:0x800769AC end:0x80076C80

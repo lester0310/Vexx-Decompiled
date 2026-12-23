@@ -42,11 +42,6 @@ extern const char lbl_8025D4E0[], lbl_8025D5F4[], lbl_8025D7A4[], lbl_8025DB18[]
     lbl_8025EE98[], lbl_8025F5AC[], lbl_8025F66C[], lbl_8025FA64[], lbl_8025FB30[], lbl_8025FB48[],
     lbl_8025FBE0[], lbl_8025FBEC[], lbl_8025FCC0[], lbl_8025FDE0[], lbl_8025FF14[], lbl_8025FF18[],
     lbl_8025FFF4[], lbl_8025FFFC[], lbl_802600A4[], lbl_802600DC[], lbl_80260290[];
-extern const float lbl_802606B4, lbl_802606B8, lbl_802606BC, lbl_802606C0, lbl_802606C4, lbl_802606C8,
-    lbl_802606CC, lbl_802606D0, lbl_802606D4, lbl_802606D8, lbl_802606DC, lbl_802606E0, lbl_802606E4,
-    lbl_802606E8, lbl_802606EC, lbl_802606F0, lbl_802606F4, lbl_802606F8, lbl_802606FC, lbl_80260700,
-    lbl_80260704, lbl_80260708, lbl_8026070C, lbl_80260710, lbl_80260714, lbl_80260718, lbl_8026071C,
-    lbl_80260720, lbl_80260724, lbl_80260728, lbl_8026072C, lbl_80260730, lbl_80260734, lbl_80260738;
 extern const float lbl_80268ACC, lbl_80268AD0, lbl_80268AD4, lbl_80268AD8;
 extern const int lbl_80268ADC, lbl_80268AE0, lbl_80268AE4, lbl_80268AE8, lbl_80268AEC;
 
@@ -186,18 +181,13 @@ CLinkEventToSetShadowParameters* fn_8006C758(CLinkEventToSetShadowParameters* se
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9908;
     self->action = 0;
-    self->upperLimit = lbl_802606B4;
-    self->lowerLimit = lbl_802606B4;
+    self->upperLimit = 0.0f;
+    self->lowerLimit = 0.0f;
     return self;
 }
 
 // CLinkEventToSetShadowParameters::Apply
-static inline void SetLimitsTo(CMaterialManager::ShadowState* shadows, float upper, float lower) {
-    shadows->upperLimit = upper;
-    shadows->lowerLimit = lower;
-}
-
-static inline void SetLimits(CMaterialManager::ShadowState* shadows, const float& upper, const float& lower) {
+static inline void SetLimits(CMaterialManager::ShadowState* shadows, float upper, float lower) {
     shadows->upperLimit = upper;
     shadows->lowerLimit = lower;
 }
@@ -208,11 +198,11 @@ void fn_8006C7AC(const CLinkEventToSetShadowParameters* self, CActor*, CActor*, 
         return;
     switch (self->action) {
     case 0:
-        SetLimitsTo(shadows, self->upperLimit, self->lowerLimit);
+        SetLimits(shadows, self->upperLimit, self->lowerLimit);
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB4C);
         break;
     case 1:
-        SetLimits(shadows, lbl_802606B8, lbl_802606BC);
+        shadows->ResetLimits();
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB60);
         break;
     case 2:
@@ -241,10 +231,10 @@ CLinkEventToDisplayMessage* fn_8006C918(CLinkEventToDisplayMessage* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A98D8;
     self->text.Construct();
-    self->time = lbl_802606C0;
-    self->scale = lbl_802606C4;
-    self->screenX = lbl_802606C8;
-    self->screenY = lbl_802606C8;
+    self->time = 5.0f;
+    self->scale = 1.0f;
+    self->screenX = 0.0f;
+    self->screenY = 0.0f;
     self->horizontal = 0;
     self->vertical = 0;
     return self;
@@ -364,7 +354,7 @@ CLinkEventToChangeTimeOfDay* fn_8006CDF4(CLinkEventToChangeTimeOfDay* self) {
     self->day = 0;
     self->hour = 0;
     self->minute = 0;
-    self->second = lbl_802606CC;
+    self->second = 0.0f;
     return self;
 }
 
@@ -498,7 +488,7 @@ CLinkEventToChangeChannel* fn_8006D2F8(CLinkEventToChangeChannel* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A96F8;
     fn_80101CFC(self->channel);
-    self->value = lbl_802606D0;
+    self->value = 0.0f;
     self->mode = 0;
     return self;
 }
@@ -551,8 +541,8 @@ int fn_8006D4B4(CLinkEventToSpawnParticle* self, CTextFileParser* parser) {
 CLinkEventToBounceParticle* fn_8006D510(CLinkEventToBounceParticle* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9668;
-    self->normalMultiplier = lbl_802606D8;
-    self->tangentMultiplier = lbl_802606D8;
+    self->normalMultiplier = 0.0f;
+    self->tangentMultiplier = 0.0f;
     return self;
 }
 
@@ -583,13 +573,13 @@ int fn_8006D5B4(CLinkEventToBounceParticle* self, CTextFileParser* parser) {
 CLinkEventToShakeScreen* fn_8006D610(CLinkEventToShakeScreen* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9638;
-    self->time = lbl_802606DC;
-    self->inTime = lbl_802606E0;
-    self->outTime = lbl_802606E0;
-    self->magnitude = lbl_802606E4;
-    self->radius = lbl_802606E0;
-    self->edgeMagnitude = lbl_802606E0;
-    self->frequency = lbl_802606DC;
+    self->time = 1.0f;
+    self->inTime = 0.0f;
+    self->outTime = 0.0f;
+    self->magnitude = 0.5f;
+    self->radius = 0.0f;
+    self->edgeMagnitude = 0.0f;
+    self->frequency = 1.0f;
     return self;
 }
 
@@ -625,7 +615,7 @@ int fn_8006D7A0(CLinkEventToShakeScreen* self, CTextFileParser* parser) {
 CLinkEventToRumble* fn_8006D7FC(CLinkEventToRumble* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9608;
-    self->time = lbl_802606E8;
+    self->time = 1.0f;
     self->who = 0;
     return self;
 }
@@ -682,7 +672,7 @@ CLinkEventToDamage* fn_8006DA18(CLinkEventToDamage* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A95A8;
     self->hotPointName.Construct();
-    self->damage = lbl_802606EC;
+    self->damage = 1.0f;
     self->who = 0;
     self->kind = 0;
     return self;
@@ -702,10 +692,10 @@ int fn_8006DA78(CLinkEventToDamage* self, CTextFileParser* parser) {
 CLinkEventToFlashScreen* fn_8006DAD4(CLinkEventToFlashScreen* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9578;
-    self->time = lbl_802606F0;
-    self->fadeInTime = lbl_802606F4;
-    self->fadeOutTime = lbl_802606F4;
-    self->radius = lbl_802606F8;
+    self->time = 1.0f;
+    self->fadeInTime = 0.1f;
+    self->fadeOutTime = 0.1f;
+    self->radius = 0.0f;
     return self;
 }
 
@@ -741,16 +731,16 @@ int fn_8006DC58(CLinkEventToFlashScreen* self, CTextFileParser* parser) {
 CLinkEventToForceImpulse* fn_8006DCB4(CLinkEventToForceImpulse* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9548;
-    self->force.x = lbl_802606FC;
-    self->force.y = lbl_802606FC;
-    self->force.z = lbl_80260700;
-    self->radius = lbl_80260700;
-    self->centerScale = lbl_80260704;
-    self->edgeScale = lbl_80260700;
+    self->force.x = 10.0f;
+    self->force.y = 10.0f;
+    self->force.z = 0.0f;
+    self->radius = 0.0f;
+    self->centerScale = 1.0f;
+    self->edgeScale = 0.0f;
     self->types = 0;
     self->verticalDirection = 0;
     self->nudgeKind = 0;
-    self->nudgePower = lbl_80260700;
+    self->nudgePower = 0.0f;
     return self;
 }
 }
@@ -803,7 +793,7 @@ void fn_8006DEC4(const CLinkEventToSetHotPoint* self, CActor*, CActor*, CActor* 
                                      self->state ? lbl_8025E9D0 : lbl_8025E9D4);
     LocalString message;
     fn_80015884(reinterpret_cast<LinkString*>(&message), lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
-    SpawnActor__6CLevelFP6CActorP6CActor(target->level, fn_80124208(__nw__FUi(0x340), message.Text(), lbl_80260708), 0);
+    SpawnActor__6CLevelFP6CActorP6CActor(target->level, fn_80124208(__nw__FUi(0x340), message.Text(), 2.0f), 0);
 }
 
 // CLinkEventToSetHotPoint::ParseProperty
@@ -881,7 +871,7 @@ int fn_8006E230(CCopyHistoryLinkEvent* self, CTextFileParser* parser) {
 CLinkEventToGotoAnimationFrame* fn_8006E2D4(CLinkEventToGotoAnimationFrame* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9458;
-    self->time = lbl_8026070C;
+    self->time = 0.0f;
     return self;
 }
 
@@ -985,7 +975,7 @@ CLinkEventToNotify* fn_8006E6DC(CLinkEventToNotify* self) {
     self->virtualTable = lbl_802A93C8;
     self->message.Construct();
     self->kind = 0;
-    self->value = lbl_80260710;
+    self->value = 0.0f;
     return self;
 }
 
@@ -1173,9 +1163,9 @@ int fn_8006EDC0(CActorGroupLinkEvent* self, CTextFileParser* parser) {
 CTimeWarpLinkEvent* fn_8006EE1C(CTimeWarpLinkEvent* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A92A8;
-    self->duration = lbl_80260714;
-    self->change = lbl_80260714;
-    self->offset = lbl_80260714;
+    self->duration = 0.0f;
+    self->change = 0.0f;
+    self->offset = 0.0f;
     return self;
 }
 
@@ -1232,7 +1222,7 @@ CFocusLinkEvent* fn_8006F030(CFocusLinkEvent* self) {
     self->virtualTable = lbl_802A9248;
     self->action = 0;
     self->option = 0;
-    self->time = lbl_80260718;
+    self->time = 0.0f;
     self->controller = 0;
     return self;
 }
@@ -1280,10 +1270,10 @@ CVelocityLinkEvent* fn_8006F210(CVelocityLinkEvent* self) {
     self->action = 0;
     self->to = 0;
     self->parameter = 0;
-    self->time = lbl_8026071C;
-    self->speed = lbl_8026071C;
+    self->time = 0.0f;
+    self->speed = 0.0f;
     self->ok = 0;
-    self->velocity.Set(lbl_8026071C);
+    self->velocity.Set(0.0f);
     self->option = 0;
     return self;
 }
@@ -1333,7 +1323,7 @@ void fn_8006F400(const CLinkEventToTurn* self, CActor* sender, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025FB30);
     fn_80112BD8(&self->turn, &actor, &towards, sender, source, target);
     if (actor) {
-        if (self->turn.time <= lbl_80260720) {
+        if (self->turn.time <= 0.0f) {
             fn_80113324(&self->turn, actor, towards);
         } else {
             CBehaviour* behaviour = fn_80112D7C(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards);
@@ -1393,7 +1383,7 @@ CMaterialLinkEvent* fn_8006F698(CMaterialLinkEvent* self) {
     self->virtualTable = lbl_802A9188;
     self->materialName.Construct();
     self->actions = 0;
-    self->alpha = lbl_80260724;
+    self->alpha = 0.0f;
     self->frame = 0;
     return self;
 }
@@ -1444,7 +1434,7 @@ CLinkEventToProcessSound* fn_8006F8C4(CLinkEventToProcessSound* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9128;
     self->channel = 2;
-    self->volume = lbl_80260728;
+    self->volume = 0.0f;
     self->function = 0;
     return self;
 }
@@ -1510,8 +1500,8 @@ int fn_8006FAD8(CLinkEventToChangeKeySequence* self, CTextFileParser* parser) {
 CLinkEventRegisterToSpringManager* fn_8006FB34(CLinkEventRegisterToSpringManager* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9098;
-    self->mass = lbl_8026072C;
-    self->damping = lbl_80260730;
+    self->mass = 1.0f;
+    self->damping = 0.4f;
     self->springId = 0;
     return self;
 }
@@ -1538,7 +1528,7 @@ CVideoStreamLinkEvent* fn_8006FC50(CVideoStreamLinkEvent* self) {
     self->virtualTable = lbl_802A9068;
     self->videoName.Construct();
     self->action = 0;
-    self->volume = lbl_80260734;
+    self->volume = 1.0f;
     self->function = 0;
     return self;
 }

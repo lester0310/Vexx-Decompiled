@@ -711,6 +711,7 @@ config.libs = [
             Object(NonMatching, "game/scene_level_management_suite.cpp"),
             Object(Matching, "game/level_fragments_suite.cpp"),
             Object(NonMatching, "game/scene_particles_link_events_suite.cpp"),
+            Object(Matching, "game/link_events_part2.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/scene_materials_navigation_suite.cpp"),
             Object(Matching, "game/nav_link.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/nav_node.cpp", extra_cflags=["-mps-float"]),
