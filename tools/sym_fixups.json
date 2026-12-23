@@ -227,6 +227,26 @@
   [
    "_vt.10MeshObject",
    "lbl_802AF430"
+  ],
+  [
+   "empty__Q25x_std102list",
+   "empty__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
+  ],
+  [
+   "__4TextRC6String",
+   "__ct__Q25x_std6stringFRCQ25x_std6string"
+  ],
+  [
+   "__4TextPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "__apl__4Textc",
+   "__apl__Q25x_std6stringFc"
   ]
  ],
  "mesh_animation_defaults.o": [

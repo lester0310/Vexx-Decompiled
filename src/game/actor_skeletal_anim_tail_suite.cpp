@@ -7,7 +7,9 @@ struct Mesh {
     virtual void update(float seconds, float* from, float* to);
     virtual void render(const Matrix4& matrix, float alpha);
 #define UNUSED4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-    UNUSED4(a) UNUSED4(b) UNUSED4(c) UNUSED4(d) UNUSED4(e) UNUSED4(f)
+    virtual void a0(); virtual void a1(); virtual void a2();
+    virtual int materialIndex(int part);
+    UNUSED4(b) UNUSED4(c) UNUSED4(d) UNUSED4(e) UNUSED4(f)
     virtual void hotPoint(int index, Matrix4& result) const;
     virtual void collisionHotPoint(int index, Matrix4& result) const;
     virtual void bindMatrix(int index, Matrix4& result) const;
@@ -72,9 +74,10 @@ extern const char lbl_802AF3B8[], lbl_802AF430[], lbl_802AF390[], lbl_802B1730[]
 extern void* lbl_802A6280;
 extern int lbl_802A6348;
 class CAlphaManager { public: void SetBlinkingStatus(int status); };
-class CVideoActor { public: void Initialize(); void ParseProperty(); void Render(); };
+struct Parser;
+class CVideoActor { public: void Initialize(); bool ParseProperty(Parser*); void Render(); };
 struct Substitution;
-class CWidget { public: void AddTextSubstitution(Substitution*); void End(); void ParseProperty(); };
+class CWidget { public: void AddTextSubstitution(Substitution*); void End(); bool ParseProperty(Parser*); };
 extern "C" {
 void __dl__19CGameClassAllocatorPv(void*);
 void* __nw__19CGameClassAllocatorUi(unsigned);
@@ -161,7 +164,9 @@ struct Actor {
     signed char order;
     char field2A[10];
     unsigned options;
-    char field38[88];
+    char field38[60];
+    const char* name;
+    char field78[24];
     GeometryHolder* geometry;
     char field94[460];
     const void* methods;
@@ -195,7 +200,7 @@ struct SpringManager : Actor {
     int list[2];
 };
 struct VideoActor : Actor {
-    int field264, field268;
+    int field264, priority;
     String fileName;
     int field270, field274;
 };
@@ -217,7 +222,7 @@ struct VideoPlayer {
     struct Methods;
 };
 struct Material { char field0[20]; unsigned flags; };
-struct MaterialManager { char field0[5136]; Material* materials[1]; };
+struct MaterialManager { char field0[5136]; Material* materials[1]; Material* get(int i) const { return materials[i]; } void mark(int i, unsigned flag) { if (i >= 0) { Material* material = materials[i]; if (material) material->flags |= flag; } } };
 extern "C" {
 Actor* __ct__6CActorFv_800BA1C4(Actor*);
 Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
@@ -370,8 +375,8 @@ struct WidgetMethods {
     virtual void cancel();
     virtual int buttonsPressed(unsigned pressed, unsigned held);
     virtual int buttonsReleased(unsigned released, unsigned held);
-    virtual void v109();
-    virtual void v110();
+    virtual int gotFocus();
+    virtual int losingFocus();
     virtual void finalize();
 };
 struct AutoRepeat { unsigned field0; float delay, factor, least; int count; float time, next; };
@@ -389,7 +394,23 @@ struct SubstitutionList {
     Substitution*& back() { return end()[-1]; }
     void pop();
 };
-struct DeletableSprite { char field0[76]; virtual void destroy(int flags); };
+struct SpriteImage { int id, width, height; };
+struct DeletableSprite {
+    int field0; SpriteImage* images; int field8, fieldC, image, field14; char field18[40]; int field40; char field44[8];
+    virtual void destroy(int flags); virtual void s2(); virtual void s3();
+    virtual int load(int flags, const char* name);
+    virtual void move(float x, float y);
+    virtual void resize(float x, float y);
+    const SpriteImage& at(int i) const { return images[i]; }
+    const SpriteImage& current() const { return at(image); }
+    bool valid() const { bool ok = false; if (image >= 0 && current().id != -1) ok = true; return ok; }
+    void size(int* w, int* h) const {
+        bool ok = valid();
+        *w = 1;
+        *h = 1;
+        if (ok) { *w = current().width; *h = current().height; }
+    }
+};
 struct Widget {
     char field0[32];
     Widget *next, *previous;
@@ -447,6 +468,7 @@ struct Widget {
     int accepts(int player) const { int r = 0; if (!player || !players || ((players >> (player - 1)) & 1)) r = 1; return r; }
     const Point3& Scale() const { return size3; }
     Widget* after() const { return next; }
+    int hasSprite() const { int has = 1; if (!sprite) has = 0; return has; }
     Widget* before() const { return previous; }
     WidgetMethods* call() { return (WidgetMethods*)this; }
 };
@@ -505,11 +527,12 @@ struct ScreenFlash {
     float red, green, blue, strength, level, elapsed, field298;
     const void* camera;
 };
-struct RegisteredActor { Actor* actor; int point; float field8, fieldC;
+struct RegisteredActor { void* operator new(unsigned size) { return __nw__FUi(size); }
+    Actor* actor; int point; float field8, fieldC;
     RegisteredActor(Actor* a, int p, float x, float y) : actor(a), point(p), field8(x), fieldC(y) {} };
 struct RegisteredNode { RegisteredNode *next, *previous; RegisteredActor* value; };
 struct RegisteredIterator { RegisteredNode* node; RegisteredIterator() {} };
-struct Spring { int first, second; float length, strength, damping; int type; };
+struct Spring { void* operator new[](unsigned size); int first, second; float length, strength, damping; int type; };
 struct JoystickState { char field0[24]; unsigned held; char field1C[4]; unsigned pressed, released; char field28[44]; };
 struct Joystick { int field0, index; Joystick() {} Joystick(int i) : index(i) {}
     unsigned held() const; unsigned pressed() const; unsigned released() const; };
@@ -540,6 +563,7 @@ extern const char lbl_802ADCE8[], lbl_802AE630[], lbl_8026A0B4[], lbl_8026A0BC[]
 inline unsigned Joystick::held() const { return lbl_8031FB30[index].held; }
 inline unsigned Joystick::pressed() const { return lbl_8031FB30[index].pressed; }
 inline unsigned Joystick::released() const { return lbl_8031FB30[index].released; }
+inline void* Spring::operator new[](unsigned size) { return __nwa__FUiPCci(size); }
 static inline float larger(float a, float b) { return b >= a ? b : a; }
 // The object as its constructors build it.
 extern "C" void fn_800F35A8();
@@ -583,9 +607,12 @@ struct MeshObject { char field0[32]; Vector3 points[3]; MeshBuilder list; int fi
 struct TextMessage { char field0[608]; const void* methods; };
 struct FontMetrics { char field0[524]; float lineHeight; };
 struct Font { char field0[16]; FontMetrics* metrics; };
-struct FontManager { int field0; Font** fonts; Font*& get(int i) const { return fonts[i]; } };
-struct LevelStack { int field0; Layer **first, **last; Layer* top() const { return last > first ? last[-1] : 0; } };
-struct Game { char field0[8]; LevelStack levels; char field14[144]; FontManager* fontManager; char fieldA8[8]; void* histories; char fieldB4[16]; void* texts; };
+struct FontManager { int field0; Font** fonts; Font*& get(int i) const { return fonts[i]; } inline Font* find(int i); };
+struct LevelStack { int field0; Layer **first, **last; Layer* top() const { return last > first ? last[-1] : 0; }
+    int isTop(const Layer* layer) const {
+        return layer == top();
+    } };
+struct Game { char field0[8]; LevelStack levels; char field14[144]; FontManager* fontManager; char fieldA8[8]; void* histories; char fieldB4[16]; void* texts; char fieldC8[16]; void* language; };
 struct TypeInfo { const TypeInfo* parent; };
 struct ActorMethods { char field0[8]; short adjust; TypeInfo* (*type)(void*); };
 struct DeepIterator { Widget* node; DeepIterator(Widget* widget) : node(widget) {} DeepIterator(const WidgetChildren& list) : node(list.first()) {}
@@ -597,6 +624,8 @@ static inline DeepIterator beginOf(const WidgetChildren* list) { return DeepIter
 static inline DeepIterator endOf(const WidgetChildren* list) { return DeepIterator((Widget*)0); }
 struct ListIterator { Widget* node; ListIterator(Widget* widget) : node(widget) {} void next() { node = node->next; } void previous() { node = node->previous; } bool more() const { return node != 0; } Widget* get() const { return node; } };
 union TextNumber { unsigned id; struct { unsigned short group, index; } part; };
+extern "C" struct Font* fn_802454E8(FontManager*);
+inline Font* FontManager::find(int i) { if (!i) return fn_802454E8(this); return get(i); }
 #define GAME (*(Game**)&_g_Game)
 struct Class_CGame;
 class CGame { public: int ScreenWidth(); int ScreenHeight(); };
@@ -628,6 +657,95 @@ static inline int isWidget(Widget* actor) {
     return result;
 }
 static inline Widget* asWidget(Widget* actor) { if (actor && isWidget(actor)) return actor; return 0; }
+struct ActorList;
+struct RegisteredList { int fields[2]; };
+struct SortEntry { int depth, index; };
+inline Vector3 operator+(const Vector3& a, const Vector3& b) { return Vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline Vector3 operator-(const Vector3& a, const Vector3& b) { return Vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline Vector3 operator*(const Vector3& a, float b) { return Vector3(a.x * b, a.y * b, a.z * b); }
+struct RegisteredIt { RegisteredNode* node;
+    bool operator!=(const RegisteredIt& other) const { return node != other.node; }
+    RegisteredActor*& operator*() const { return node->value; }
+    RegisteredIt& operator++() { node = node->next; return *this; } };
+struct TextMessageList { int allocator; Widget **first, **last, **capacity; };
+extern "C" {
+void fn_80245098(void*, RegisteredActor* const*);
+RegisteredIt fn_80244F84(void*, ...);
+RegisteredIt fn_80244F94(void*, ...);
+RegisteredIt fn_80245128(void*, RegisteredIt, RegisteredActor* const*, ...);
+void fn_80244FF0(void*, int);
+void fn_800EEA08(SpringSystem*, int);
+Widget** fn_80245260(Widget**, Widget**, Widget* const*);
+void fn_80245294(void*, Widget**);
+void fn_802451C4(void*, int);
+extern TextMessageList* lbl_802A6328;
+void fn_800FADD8(Geometry*, Mesh*);
+const MatrixData* Refresh__6CActorCFv(void*);
+void fn_80011F2C(int);
+void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
+void fn_800F01C4(Widget*);
+void fn_800F0EC0(Widget*, int);
+void fn_800F08A0(Widget*, const char*, ByteColor, float, float, ByteColor);
+void fn_800C9084(Widget*);
+Font* fn_802454E8(FontManager*);
+void fn_800B26CC(Font*, const char*, int, int, int, int, float, float, float, float);
+void fn_80130224(DeletableSprite*, float);
+void fn_801302F4(DeletableSprite*, float, float, float, float);
+void* fn_8012FF64(void*, int);
+void __ct__Q25x_std6stringFRCQ25x_std6string(String*, const String*);
+void __ct__Q25x_std6stringFPCc(String*, const char*);
+void __apl__Q25x_std6stringFc(String*, char);
+unsigned find_last_of__Q25x_std6stringCFPCcUi(const String*, const char*, unsigned);
+void insert__Q25x_std6stringFUiPCc(String*, unsigned, const char*);
+void insert__Q25x_std6stringFUiUic(String*, unsigned, unsigned, char);
+extern unsigned npos__Q25x_std6string;
+struct Language { char field0[8]; const char* name; };
+const Language* fn_80126BEC(void*);
+const char* DataFileName__5CGameCFPCc(void*, const char*);
+extern int (*_STDIO_FileExists)(const char*);
+extern int lbl_8030A908, lbl_802A6338;
+void SMEM_StackPopToMarker__Fv();
+}
+struct PrintParameters {
+    int flags; float x, y; int count; ByteColor color; float scaleX, scaleY; int field1C[5]; const void* layer; ByteColor shade; int field38[2];
+};
+struct ColorText {
+    ByteColor color;
+};
+struct Parser {
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual const char* value(); virtual int is(const char* name);
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void read(float* value); virtual void read(unsigned* value);
+    void read(ByteColor& color);
+};
+struct Substitution;
+extern "C" {
+void fn_800B2334(Font*, const char*, const PrintParameters*);
+void fn_800825F8(String*);
+int fn_800827C4(void*, Parser*, const char*, const char*);
+int fn_80083B38(Parser*);
+int fn_80083AB0(Parser*);
+Substitution* fn_80083A3C(void*);
+void fn_80083A60(Substitution*, Parser*);
+int fn_80124384(FontManager*, const char*);
+int fn_80045EFC(void*, Parser*, const char*, const char*);
+int x_strlen__FPCc(const char*);
+const char* ClassName__6CActorCFv(const void*);
+void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
+extern const char lbl_8026A44C[], lbl_8026A478[], lbl_8026A4B8[], lbl_8026A5A8[], lbl_8026A5B0[], lbl_8026A5B8[], lbl_8026A5C0[], lbl_8026A5C8[], lbl_8026A5D0[], lbl_8026A5D8[], lbl_8026A5E0[], lbl_8026A5E8[], lbl_8026A5F0[];
+}
+// A color in one word, red in the low byte.
+struct PackedColor : ByteColor {
+    PackedColor(unsigned v) { r = v; g = v >> 8; b = v >> 16; a = v >> 24; }
+};
+inline void Parser::read(ByteColor& color) {
+    unsigned packed;
+    read(&packed);
+    color = PackedColor(packed);
+}
 
 extern "C" {
 void fn_800EC998(ScreenFlash* self, float seconds);
@@ -642,21 +760,26 @@ void fn_800ED738(SpringManager*);
 void fn_800EDB64(SpringManager*);
 Actor* fn_800EDE3C(const char* name, const char* a, const char* b);
 Actor* fn_800EDE84(SpringManager* self, const char* name, const char* a, const char* b);
+void fn_800EDEDC(SpringManager* self, int flags);
 void fn_800EDFA0(SpringManager* self);
 bool fn_800EE030(SpringManager* self, Parser* parser);
 void fn_800EE098(SpringManager* self);
+void fn_800EE0E0(SpringManager* self, Actor* actor, int point, float x, float y);
 void fn_800EE210(SpringManager* self, float seconds);
 void fn_800EE2F8(SpringSystem* self, SpringPoint* points);
-void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* at, SpringPoint* to);
+void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* rate, SpringPoint* to);
 void fn_800EE790(SpringSystem* self, int count);
+void fn_800EE864(SpringSystem* self);
 SpringSystem* fn_800EE9B4(SpringSystem* self);
 void fn_800EEA08(SpringSystem* self, int flags);
 void fn_800EEA74(SpringSystem* self);
 void fn_800EEABC(SpringSystem* self, float seconds);
 Widget* fn_800EEB20(Widget* self, const char* text, float seconds, float scale, int color, float x, int horizontal, float y, int vertical);
+void fn_800EEC48(Widget* self, int flags);
 void fn_800EECF4(Widget* self);
 void fn_800EED28(Widget* self, float seconds);
-void fn_800EED48(void* self);
+void fn_800EED48(Widget* self);
+void fn_800EEEC4(VideoActor* self);
 void fn_800EEF94(VideoActor* self, int stop);
 Actor* fn_800EF094(const char* name, const char* a, const char* b);
 Actor* fn_800EF0DC(VideoActor* self, const char* name, const char* a, const char* b);
@@ -676,10 +799,13 @@ int fn_800EFD64(Widget* self);
 int fn_800EFE54(Widget* self);
 int fn_800EFF44(Widget* self, unsigned pressed, unsigned held);
 void fn_800F00BC(Widget* self);
-void fn_800F02DC(void* self);
+void fn_800F01C4(Widget* self);
+void fn_800F02DC(Widget* self);
 void fn_800F054C(Widget* self, float seconds);
 void fn_800F0698(Widget* self, float seconds, Joystick joystick);
 char* fn_800F07F0(const Widget* self);
+void fn_800F08A0(Widget* self, const char* text, ByteColor color, float shiftX, float shiftY, ByteColor shade);
+void fn_800F0EC0(Widget* self, int hasText);
 void fn_800F11B8(Widget* self);
 void fn_800F1674(Widget* self);
 void fn_800F19EC(Widget* self);
@@ -690,7 +816,7 @@ Widget* fn_800F1FF4(Widget* self, float tolerance, int wrap, int player);
 Widget* fn_800F2268(Widget* self, float tolerance, int wrap, int player);
 Widget* fn_800F24EC(Widget* self, float tolerance, int wrap, int player);
 Widget* fn_800F2770(Widget* self, float tolerance, int wrap, int player);
-void fn_800F2E98(Widget*);
+void fn_800F2E98(Widget* self);
 char* fn_800F3160();
 void* fn_800F316C(const char* name, const char* a, const char* b);
 void fn_800F31B4(Widget* self, int flags);
@@ -705,12 +831,13 @@ bool fn_800F34D0(Widget* self);
 int fn_800F3534();
 void fn_800F353C(Widget* self);
 Widget* fn_800F35E0(const Widget* self);
-void fn_800F3618(Widget*, Widget*);
+void fn_800F3618(Widget* self, Widget* target);
 void fn_800F3708(Widget* self);
 Widget* fn_800F3798(const Widget* self, unsigned skip);
 void fn_800F37F0(Widget* self);
 void fn_800F3820(Widget* self, const char* name);
 void fn_800F388C(Widget* self);
+void fn_800F3A08(AlphaState* self, SortEntry* entries, int count);
 void fn_800F3B58(AlphaManager* self, const MatrixData& view);
 void fn_800F3DD0(AlphaState* self);
 void fn_800F3E14(AlphaState* self);
@@ -911,7 +1038,14 @@ Actor* fn_800EDE84(SpringManager* self, const char* name, const char* a, const c
 }
 
 // 0x800EDEDC CSpringManager::~CSpringManager
-void fn_800EDEDC() {}
+void fn_800EDEDC(SpringManager* self, int flags) {
+    self->methods = lbl_802AE318;
+    RegisteredIt it;
+    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) __builtin_delete(*it);
+    fn_80244FF0(self->list, 2);
+    fn_800EEA08(&self->system, 2);
+    __dt__6CActorFv(self, flags);
+}
 
 // 0x800EDFA0 CSpringManager::Initialize
 void fn_800EDFA0(SpringManager* self) {
@@ -951,7 +1085,18 @@ void fn_800EE098(SpringManager* self) {
 }
 
 // 0x800EE0E0 CSpringManager::RegisterActor
-void fn_800EE0E0() {}
+void fn_800EE0E0(SpringManager* self, Actor* actor, int point, float x, float y) {
+    if (self->field2AC) {
+        RegisteredActor* added = new RegisteredActor(actor, point, x, y);
+        if (empty__Q25x_std102list(self->list)) fn_80245098(self->list, &added);
+        else {
+            RegisteredIt it;
+            for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it)
+                if ((*it)->point > added->point) break;
+            fn_80245128(self->list, it, &added);
+        }
+    }
+}
 
 // 0x800EE210 CSpringManager::Update
 void fn_800ED4F4(SpringManager*);
@@ -979,7 +1124,13 @@ void fn_800EE2F4() {}
 void fn_800EE2F8(SpringSystem* self, SpringPoint* points) {}
 
 // 0x800EE678 CSpringSystem::Integrate
-void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* at, SpringPoint* to) {}
+void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* rate, SpringPoint* to) {
+    for (int i = 0; i < self->count; ++i) {
+        to[i].velocity = from[i].velocity + rate[i].force * (seconds * from[i].mass);
+        to[i].mass = from[i].mass;
+        to[i].position = from[i].position + rate[i].velocity * seconds;
+    }
+}
 
 // 0x800EE790 CSpringSystem::BuildChain
 void fn_800EE790(SpringSystem* self, int count) {
@@ -995,7 +1146,27 @@ void fn_800EE790(SpringSystem* self, int count) {
 }
 
 // 0x800EE864 fn_800EE864
-void fn_800EE864() {}
+static inline void addSpring(SpringSystem* self, int first, int second, float strength, float damping, int type) {
+    Spring* spring = ::new Spring[self->springCount + 1];
+    if (self->springs) {
+        x_memcpy_pointer(spring, self->springs, self->springCount * sizeof(Spring));
+        if (self->springs) __builtin_vec_delete(self->springs);
+    }
+    self->springs = spring;
+    spring += self->springCount++;
+    spring->type = type;
+    spring->strength = strength;
+    spring->damping = damping;
+    spring->first = first;
+    spring->second = second;
+    Vector3 away = self->current[first].position - self->current[second].position;
+    spring->length = x_sqrt__Ff(away.x * away.x + away.y * away.y + away.z * away.z);
+}
+void fn_800EE864(SpringSystem* self) {
+    self->current = self->first;
+    self->next = self->second;
+    for (int i = 0; i < self->count - 1; ++i) addSpring(self, i, i + 1, 8.4f, *(float*)&self->first[i].field28, 1);
+}
 
 // 0x800EE9B4 CSpringSystem::CSpringSystem
 SpringSystem* fn_800EE9B4(SpringSystem* self) {
@@ -1066,7 +1237,19 @@ Widget* fn_800EEB20(Widget* self, const char* text, float seconds, float scale, 
 }
 
 // 0x800EEC48 CTextMessage::~CTextMessage
-void fn_800EEC48() {}
+void fn_800EEC48(Widget* self, int flags) {
+    self->methods = lbl_802AE630;
+    if (lbl_802A6328) {
+        Widget* message = self;
+        Widget** found = fn_80245260(lbl_802A6328->first, lbl_802A6328->last, &message);
+        if (found != lbl_802A6328->last) fn_80245294(lbl_802A6328, found);
+        if (lbl_802A6328->last <= lbl_802A6328->first) {
+            if (lbl_802A6328) fn_802451C4(lbl_802A6328, 3);
+            lbl_802A6328 = 0;
+        }
+    }
+    fn_800F31B4(self, flags);
+}
 
 // 0x800EECF4 fn_800EECF4
 void fn_800EECF4(Widget* self) { self->call()->refresh(); }
@@ -1076,17 +1259,44 @@ void fn_800F054C(Widget* self, float seconds);
 void fn_800EED28(Widget* self, float seconds) { fn_800F054C(self, seconds); }
 
 // 0x800EED48 fn_800EED48
-void fn_800F02DC(void* self);
-void fn_800EED48(void* self) { fn_800F02DC(self); }
+void fn_800F02DC(Widget* self);
+void fn_800EED48(Widget* self) { fn_800F02DC(self); }
 
 }
 // 0x800EED68 CVideoActor::ParseProperty
-struct ParserMethods { char field0[88]; };
-void CVideoActor::ParseProperty() {}
+bool CVideoActor::ParseProperty(Parser* parser) {
+    VideoActor* self = (VideoActor*)this;
+    bool parsed = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A0D4);
+    if (!parsed) parsed = fn_800C9194(self, parser);
+    else if (parser->is(lbl_8026A0B4)) {
+        int priority = self->priority;
+        if (priority < -128 || priority > 126) {
+            if (priority < -128) self->priority = -128;
+            else if (priority > 126) self->priority = 127;
+            LogWarning__5CGameFPCce(_g_Game, lbl_8026A124, self->name, ClassName__6CActorCFv(self), priority, self->priority);
+        }
+        fn_800D6450((Widget*)self, (signed char)self->priority);
+    } else if (parser->is(lbl_8026A0BC)) {
+        if (self->fileName.length()) {
+            char name[512];
+            GetDataFileName__5CGameCFPCcPc(_g_Game, self->fileName.data, name);
+            __as__Q25x_std6stringFPCc(&self->fileName, name);
+        }
+    }
+    return parsed;
+}
 extern "C" {
 
 // 0x800EEEC4 CVideoActor::Setup
-void fn_800EEEC4() {}
+struct PlayerMethods { char field0[300]; virtual void p1(); virtual void prepare(int on); };
+void fn_800EEEC4(VideoActor* self) {
+    Setup__6CActorFv(self);
+    if (lbl_802A4B48 && _g_pMaterialManager && self->geometry && self->geometry->mesh) {
+        ((PlayerMethods*)lbl_802A4B48)->prepare(1);
+        int index = self->geometry->mesh->materialIndex(0);
+        _g_pMaterialManager->mark(index, 0x1000);
+    }
+}
 
 // 0x800EEF94 CVideoActor::Begin
 void fn_800EF274(Actor*);
@@ -1133,7 +1343,7 @@ void fn_800EF12C(VideoActor* self, int flags) {
 // 0x800EF19C CVideoActor::Initialize
 void CVideoActor::Initialize() {
     VideoActor* self = (VideoActor*)this;
-    self->field268 = 0;
+    self->priority = 0;
     __as__Q25x_std6stringFPCc(&self->fileName, lbl_8026A0B0);
     self->field274 = 0;
     self->field270 = 0;
@@ -1401,10 +1611,40 @@ void fn_800F00BC(Widget* self) {
 }
 
 // 0x800F01C4 CWidget::RenderBackgroundFill
-void fn_800F01C4() {}
+static inline float clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+void fn_800F01C4(Widget* self) {
+    ByteColor color = self->background;
+    color.a = (int)clamp((int)color.a * fn_800D6A94(self), 0.0f, 255.0f);
+    if (color.a) {
+        fn_80011F2C(color.a == 255 ? 0x05555533 : 0x05553533);
+        fn_80013184(color, color, color, color, self->x, self->y, 0.0f, self->width, self->height);
+    }
+}
 
 // 0x800F02DC CWidget::Render
-void fn_800F02DC(void* self) {}
+void fn_800F02DC(Widget* self) {
+    if (self->active) {
+        if (!self->finalized) self->call()->finalize();
+        if (self->background.a) fn_800F01C4(self);
+        char* text = fn_800F07F0(self);
+        fn_800F0EC0(self, text != 0);
+        if (self->shadowX != 0.0f || self->shadowY != 0.0f) fn_800F08A0(self, text, self->shadow, self->shadowX, self->shadowY, lbl_8030A0B0);
+        fn_800F08A0(self, text, self->textColor, 0.0f, 0.0f, self->shadeColor);
+        if (self->children.count) fn_800C9084(self);
+        if (!self->parent && self->focus && GAME->levels.isTop(self->layer)) {
+            Widget* leaf = fn_800F35E0(self);
+            if (leaf) {
+                float x = leaf->x - leaf->scale.x * 10.0f;
+                float y = leaf->y;
+                fn_800B26CC(GAME->fontManager->find(leaf->font), ">", 0, 0, 0, 0, x, y, leaf->scale.x, leaf->scale.y);
+            }
+        }
+        if (lbl_8030A908 && lbl_802A6338) {
+            fn_80011F2C(0x05555553);
+            fn_80013184(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, self->x, self->y, 0.0f, self->width, self->height);
+        }
+    }
+}
 
 // 0x800F054C fn_800F054C
 void fn_800F054C(Widget* self, float seconds) {
@@ -1462,10 +1702,125 @@ char* fn_800F07F0(const Widget* self) {
 }
 
 // 0x800F08A0 CWidget::RenderText
-void fn_800F08A0() {}
+static inline float textPositionX(float x, int align, const char* text, int count, float scale, float width, int font) {
+    if (count < 0) count = x_strlen__FPCc(text);
+    Font* face = GAME->fontManager->get(font);
+    float position = x;
+    if (face) {
+        int extra = (int)(width - fn_800B2B70(face, text, count) * scale);
+        switch (align) {
+        case 0: break;
+        case 1: position += extra / 2; break;
+        case 2: break;
+        case 3: position += extra; break;
+        }
+    }
+    return position;
+}
+void fn_800F08A0(Widget* self, const char* text, ByteColor color, float shiftX, float shiftY, ByteColor shade) {
+    Font* font = GAME->fontManager->find(self->font);
+    if (text && *text && font) {
+        float scaleX = self->scale.x * self->letterX;
+        float scaleY = self->scale.y * self->letterY;
+        float x = self->x + shiftX * scaleX;
+        float y = self->y + shiftY * scaleY;
+        bool alignsX = self->alignX != 0 && self->alignX != 2;
+        bool alignsY = self->alignY != 0 && self->alignY != 2;
+        float lineHeight = font->metrics->lineHeight;
+        ByteColor face = color;
+        ByteColor edge = shade;
+        face.a = (int)(fn_800D6A94(self) * 255.99f);
+        edge.a = (int)(fn_800D6A94(self) * 255.99f);
+        if (alignsY) {
+            int lines = 1;
+            if (self->in(0x100000)) {
+                const char* end = x_strchr__FPCcc(text, '\n');
+                while (end) {
+                    end = x_strchr__FPCcc(end + 1, '\n');
+                    ++lines;
+                }
+            }
+            int extra = (int)(self->height - lines * lineHeight * scaleY);
+            switch (self->alignY) {
+            case 0: break;
+            case 1: y += extra / 2; break;
+            case 2: break;
+            case 3: y += extra; break;
+            }
+        }
+        PrintParameters parameters;
+        parameters.flags = 37;
+        parameters.layer = self->layer;
+        parameters.color = face;
+        parameters.scaleX = scaleX;
+        parameters.scaleY = scaleY;
+        if (!unset(edge)) {
+            parameters.flags |= 64;
+            parameters.shade = edge;
+        }
+        if (self->in(0x100000)) {
+            float step = font->metrics->lineHeight * scaleY;
+            const char* line = text;
+            const char* end = x_strchr__FPCcc(line, '\n');
+            parameters.flags |= 2;
+            while (end) {
+                int count = end - line;
+#define COUNT count
+                
+                float left = alignsX ? textPositionX(x, self->alignX, line, end - line, scaleX, self->width, self->font) : x;
+                parameters.x = left;
+
+                parameters.y = y;
+                parameters.count = COUNT;
+                fn_800B2334(font, line, &parameters);
+                y += step;
+                line = end + 1;
+                end = x_strchr__FPCcc(line, '\n');
+            }
+            
+                float left = alignsX ? textPositionX(x, self->alignX, line, -1, scaleX, self->width, self->font) : x;
+                parameters.x = left;
+
+            parameters.y = y;
+            parameters.flags &= ~2;
+            fn_800B2334(font, line, &parameters);
+        } else {
+            
+                float left = alignsX ? textPositionX(x, self->alignX, text, -1, scaleX, self->width, self->font) : x;
+                parameters.x = left;
+
+            parameters.y = y;
+            fn_800B2334(font, text, &parameters);
+        }
+    }
+}
 
 // 0x800F0EC0 CWidget::RenderSprite
-void fn_800F0EC0() {}
+void fn_800F0EC0(Widget* self, int hasText) {
+    if (self->hasSprite()) {
+        int screenWidth = ((CGame*)_g_Game)->ScreenWidth();
+        int screenHeight = ((CGame*)_g_Game)->ScreenHeight();
+        float x = self->x, y = self->y;
+        int w = 1, h = 1;
+        self->sprite->size(&w, &h);
+        float width = w * self->scale.x, height = h * self->scale.y;
+        switch (hasText ? 0 : self->alignX) {
+        case 1: x += (self->width - width) * 0.5f; break;
+        case 2: break;
+        case 3: x += self->width - width; break;
+        case 0: width = self->width; break;
+        }
+        switch (hasText ? 0 : self->alignY) {
+        case 1: y += (self->height - height) * 0.5f; break;
+        case 2: break;
+        case 3: y += self->height - height; break;
+        case 0: height = self->height; break;
+        }
+        self->sprite->move(x / screenWidth, y / screenHeight);
+        self->sprite->resize(width / w, height / h);
+        fn_80130224(self->sprite, self->alpha);
+    }
+}
 
 // 0x800F11B8 CWidget::FinalizeX
 void fn_800F11B8(Widget* self) {
@@ -1726,11 +2081,97 @@ Widget* fn_800F2770(Widget* self, float tolerance, int wrap, int player) {
 
 }
 // 0x800F29F4 CWidget::ParseProperty
-void CWidget::ParseProperty() {}
+bool CWidget::ParseProperty(Parser* parser) {
+    Widget* self = (Widget*)this;
+    bool parsed = false;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A4B8)) {
+        parsed = true;
+        if (parser->is(lbl_8026A44C)) fn_800825F8(&self->text);
+        else if (parser->is(lbl_8026A478)) {
+            if (self->field27C & 1) self->state |= 1;
+            else self->state &= ~1;
+            if (self->field27C & 2) self->state |= 0x800000;
+            else self->state &= ~0x800000;
+        }
+    } else if (fn_800C9194((Actor*)self, parser)) parsed = true;
+    else if (fn_800827C4(&self->textId, parser, lbl_8026A5A8, lbl_8026A5B0)) parsed = true;
+    else if (fn_80083B38(parser)) {
+        if (fn_80083AB0(parser)) {
+            Substitution* substitution = fn_80083A3C(__nw__FUi(16));
+            fn_80245528(&self->substitutions, &substitution);
+            fn_80083A60(self->substitutions.last[-1], parser);
+        } else if (self->substitutions.filled()) fn_80083A60(self->substitutions.last[-1], parser);
+        parsed = true;
+    } else if (parser->is(lbl_8026A5B8)) {
+        self->style = fn_80124384(GAME->fontManager, parser->value());
+    } else if (parser->is(lbl_8026A5C0)) {
+        parser->read(self->color);
+        self->color.a = 255;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5C8)) {
+        parser->read(self->shade);
+        self->shade.a = 255;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5D0)) {
+        parser->read(self->shadow);
+        self->shadow.a = 255;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5D8)) {
+        unsigned char alpha = self->background.a;
+        parser->read(self->background);
+        self->background.a = alpha;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5E0)) {
+        float alpha;
+        parser->read(&alpha);
+        self->background.a = (int)(alpha * 255.99f);
+        parsed = true;
+    } else if (fn_80045EFC(&self->history, parser, lbl_8026A5E8, lbl_8026A5F0)) parsed = true;
+    return parsed;
+}
 extern "C" {
 
 // 0x800F2E98 CWidget::LoadSprite
-void fn_800F2E98(Widget*) {}
+static inline void setSprite(Widget* self, DeletableSprite* sprite) {
+    if (self->sprite) self->sprite->destroy(3);
+    self->sprite = sprite;
+}
+struct Text : String {
+    Text(const Text&);
+    Text(const String& other);
+    Text(const char* other);
+    ~Text() { destroy(); }
+    String& operator+=(char c);
+};
+static inline void localize(void* language, String& name) {
+    if (language) {
+        unsigned slash = find_last_of__Q25x_std6stringCFPCcUi(&name, "\\/", npos__Q25x_std6string);
+        if (slash != npos__Q25x_std6string) {
+            insert__Q25x_std6stringFUiPCc(&name, slash, fn_80126BEC(language)->name);
+            insert__Q25x_std6stringFUiUic(&name, slash, 1, '\\');
+        }
+    }
+}
+void fn_800F2E98(Widget* self) {
+    setSprite(self, 0);
+    if (self->spriteName.length()) {
+        setSprite(self, (DeletableSprite*)fn_8012FF64(__nw__FUi(80), 1));
+        int loaded = 0;
+        if ((self->field27C & 4) && GAME->language) {
+            Text name(self->spriteName);
+            localize(GAME->language, name);
+            Text file(DataFileName__5CGameCFPCc(_g_Game, name.data));
+            file += 'x';
+            if (_STDIO_FileExists(file.data)) loaded = self->sprite->load(0, name.data);
+        }
+        if (loaded || self->sprite->load(0, self->spriteName.data)) {
+            self->sprite->image = 0;
+            self->sprite->field14 = 0;
+            self->sprite->field40 = 0;
+            if (self->margins[0] != self->margins[2]) fn_801302F4(self->sprite, self->margins[0], self->margins[1], self->margins[2], self->margins[3]);
+        }
+    }
+}
 
 // 0x800F30F4 fn_800F30F4
 void fn_800F30F4() {}
@@ -1841,7 +2282,26 @@ Widget* fn_800F35E0(const Widget* self) {
 }
 
 // 0x800F3618 CWidget::ChangeFocus
-void fn_800F3618(Widget*, Widget*) {}
+void fn_800F3618(Widget* self, Widget* target) {
+    if (self->focus != target) {
+        if (!target) {
+            if (self->focus) {
+                self->focus->call()->losingFocus();
+                self->focus = target;
+            }
+        } else {
+            Widget* child = target;
+            while (child && child->parent != self) child = child->parent;
+            if (self->focus && self->focus != child) {
+                self->focus->call()->losingFocus();
+                self->focus = 0;
+            }
+            self->focus = child;
+            child->call()->gotFocus();
+            if (child != target) fn_800F3618(child, target);
+        }
+    }
+}
 
 // 0x800F3708 CWidget::Finalize
 void fn_800F3708(Widget* self) {
@@ -1916,7 +2376,25 @@ AlphaObject::AlphaObject() : count(0), matrixCount(0), blinking(0), highest(0) {
 extern "C" {
 
 // 0x800F3A08 fn_800F3A08
-void fn_800F3A08() {}
+void fn_800F3A08(AlphaState* self, SortEntry* entries, int count) {
+    int counts[8];
+    int i, next, shift = 0;
+    for (i = 0; i < count; ++i) ((SortEntry**)self->scratch)[i] = entries++;
+    int digit;
+    for (int pass = 0; pass <= 7; ++pass) {
+        for (digit = 0; digit < 8; ++digit) counts[digit] = 0;
+        for (i = 0; i < count; ++i) {
+            SortEntry* entry = ((SortEntry**)self->scratch)[i];
+            digit = (entry->depth >> shift) & 7;
+            ((SortEntry**)self->depths)[digit * 2048 + counts[digit]] = entry;
+            ++counts[digit];
+        }
+        next = 0;
+        for (digit = 7; digit >= 0; --digit)
+            for (i = 0; i < counts[digit]; ++i) ((SortEntry**)self->scratch)[next++] = ((SortEntry**)self->depths)[digit * 2048 + i];
+        shift += 3;
+    }
+}
 
 // 0x800F3B58 fn_800F3B58
 void fn_800F3B58(AlphaManager* self, const MatrixData& view) {}
