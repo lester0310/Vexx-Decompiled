@@ -1756,4 +1756,7 @@ Each made its function exact in `sdk_thp_dec` (GC/1.2.5). Details: [`units/sdk_t
 | Fields of one byte, such as a table class and number, differ (`fn_80219C8C`) | Two `u8` locals, and the index built in two steps |
 | The additions of an address are in another order, and no pointer form gives it (`fn_8021A1D4`) | Add as integers: `*(u8*)(code + valPtr + (s32)values)` |
 | Registers differ in a function that inlines an asm helper (`fn_8021A52C`, `fn_8021BFB4`) | The number and order of locals, parameters and parameter copies in helper and caller decide them. Try copies such as `in = source` |
+| A loop-invariant value and an address are in each other's saved register | A plain expression in the loop (`idctWidth = width / 2`) ranks before the address, a named local after it (`fn_8021DA40`) |
+| Pointer registers in short code after the inlined blocks are one too high (`fn_8021DA40`) | Read the count into a variable that already exists (`x`), and re-read the global into one named pointer for the next statements |
+| One inlined copy of an asm helper has a wrong pointer register, and each fix breaks another copy (`fn_8021DA40`) | Two helpers with the same code: change the declaration order, or pass an index instead of the pointer, for only some of the calls. Test every assignment |
 | In code partly in asm, a "temporary" is always in the register of an asm variable | That code was probably in the same asm, with that variable. Assembly still needs its own approval |

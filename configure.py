@@ -2498,7 +2498,7 @@ config.libs = [
             Object(Matching, "game/fn_8021922C.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/fn_8021929C.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/fn_80219344.cpp"),
-            Object(NonMatching, "game/sdk_thp_dec.cpp", toolchain_version=sdk_mtx_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_thp_dec.cpp", toolchain_version=sdk_mtx_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_thp_audio.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/particle_effects_simulation.cpp"),
             Object(Matching, "game/stl_containers_debug_tail.cpp"),

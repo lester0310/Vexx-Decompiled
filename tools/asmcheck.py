@@ -200,8 +200,12 @@ ASM_EXCEPTIONS = {
     "src/game/sdk_thp_dec.cpp": {
         "fn_8021A420": 10,
         "fn_802208B8": 12,
-        "InverseDCTTop": 253,
+        "InverseDCTTopLuma": 253,
+        "InverseDCTTopChroma": 253,
         "InverseDCTBottom": 254,
+        "fn_8021F4EC": 415,
+        "fn_8021FB68": 426,
+        "fn_80220210": 426,
     },
 }
 # Directives that place raw words in the code, so they count as instructions.

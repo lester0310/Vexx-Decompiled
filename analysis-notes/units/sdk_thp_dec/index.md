@@ -1,9 +1,9 @@
 ---
 unit: game/sdk_thp_dec
 symbol: fn_802193F0
-status: open
-score: 15/19
-updated: 2026-12-22
+status: matched
+score: 19/19
+updated: 2026-12-23
 levers: []
 ---
 
@@ -69,10 +69,31 @@ both compilers give retail's epilogue, so they do not contradict 1.2.5.
   - Stand-in check: this unit, `sdk_thp_audio` and `particle_effects_simulation` have no stand-in functions. `fn_80220E60` is empty in retail.
   - Lint: 2 blocking to fix before promotion (empty `else if (status == 0xD8)` branch in `fn_802193F0`; `(u16*)(workArea + 257)`), 13 `goto`
     reviews in `fn_802193F0`, 965 placeholder-name reviews.
+- 2026-12-22 (second session): **16/19, `fn_8021DA40` exact** (1707/1707), `fn_8021A52C` and `fn_8021BFB4` still exact. DOL SHA-1 OK.
+  - The luma and chroma blocks use **separate helpers**, `InverseDCTTopLuma` and `InverseDCTTopChroma`. The code is the same; luma takes the block
+    index and declares `work` before `in`. A wrapper does not work (the compiler does not inline the second level). That the original
+    had two copies is inferred from the registers.
+  - The rest: base, width, `x`, table in that order; `fileInfo` used directly for the tables; plain `width / 2` and `width / 16`;
+    `currMCU` read into `x`; one `info` pointer re-read for the test and again for the `cnt` line. No block-local `cnt` in the siblings.
+  - **Two older data errors fixed**, which opcode comparison alone did not show: `idctQuant` lacked `aligned(32)` (every later variable was 0x1C
+    too low), and the `aanScaleFactor` constants need an `f` suffix (retail holds doubles rounded to float). `verify_unit` failed on both.
+  - `verify_unit --symbol` is OK for all 16 functions. Lint: `(u16*)&workArea[257]` fixes one finding; the empty `0xD8` branch now
+    has `status = 0;` (exact, leaves no instruction, so it is a guess); `status != 0xD8` differs in 2 instructions, `continue` in 1. Lint: 0 blocking.
+- 2026-12-22 (second session), Huffman functions, all in scratch files:
+  - **No asm at all** (`fn_8021F4EC`, one inline decoder and one inline receive helper, `__rlwnm`, `__cntlzw`, `__dcbz`): 438 instructions
+    for retail's 415, 4 in the right place, 124 opcodes align. With shifts for `__rlwnm`: 471 and 174. Not tested for correct decoding.
+  - `lwzu`, `rlwimi`, `rlwnm`, `cntlzw`, `dcbz` do come from C++, so they prove nothing. These do not: the dead `li r0,20` (5 forms, never
+    kept), `subfc.` (9 forms: `subf.` or a compare; only a cut-off 64-bit subtraction gives it), `andi.` with 15 (10 forms, always `clrlwi`).
+  - `fn_8021FB68` has `subfc.` in its first receive block and `subf.` in its second; `fn_80220210` has `subf.` in both.
+  - Written as three whole `asm` functions (415, 426, 426 instructions) all three are exact, with the same relocations as retail.
+    Requested on 2026-12-22, approved on 2026-12-23 (next bullet). A scratch build with them passes `verify_unit --all`, 19/19
+    (`analysis-notes/runs/2026-12-22-huffman-asm-unapproved.cpp`, git-ignored).
+- 2026-12-23: **19/19, promoted.** The owner approved the three Huffman functions as whole `asm` functions ("Approved, but document them to double
+  check them later"). The double check is **open**: [`2026-12-23-huffman-asm-review.md`](2026-12-23-huffman-asm-review.md).
 
 ## Huffman functions
 
-**Signs of assembly in retail:** a dead `li r0,20` and `li r11,20; li r11,5`; `lwzu` steps through the file; `andi. r29,r30,15` in
+**Signs of assembly in retail:** a dead `li r0,20` and `li r11,20; li r11,5`; `andi. r29,r30,15` in
 `fn_8021F4EC` where our compiles give `clrlwi.`; `subfc.` in U against `subf.` in V for the same step. These prove some asm, not that the
 whole function was asm.
 
