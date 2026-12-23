@@ -1,0 +1,132 @@
+// Vexx (GJXP51) - CPostEffects: 0x8007B340 - 0x8007B84C
+#include "game/materials_effects_types.hpp"
+
+struct CPostEffects;
+
+struct CScene {
+    char unknown0[496];
+    CPostEffects* effects;      // 496
+};
+
+struct SceneVector {
+    allocator alloc;
+    CScene** first;
+    CScene** last;
+    CScene** capacity;
+    int size() const { return last - first; }
+    CScene*& operator[](int index) { return first[index]; }
+};
+
+struct CGame {
+    char unknown0[8];
+    SceneVector levels;         // 8
+    SceneVector hiddenLevels;   // 24
+};
+extern CGame* _g_Game;
+
+struct CPostEffects {
+    FullscreenVector effects;
+    CPostEffects();
+    ~CPostEffects();
+    void DeleteAllEffects();
+};
+
+extern "C" {
+CFullscreenEffect** fn_80230A9C(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
+CFullscreenEffect** fn_80230AD0(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
+int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect);
+int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect);
+
+// 0x8007B340: adds an effect here and takes it from every other level
+void fn_8007B340(CPostEffects* self, CFullscreenEffect* effect) {
+    if (effect) {
+        CGame* game = _g_Game;
+        for (int i = 0; i < game->levels.size(); ++i) {
+            CPostEffects* other = game->levels[i]->effects;
+            if (other != self)
+                fn_8007B67C(other, effect);
+        }
+        for (int j = 0; j < game->hiddenLevels.size(); ++j) {
+            CPostEffects* other = game->hiddenLevels[j]->effects;
+            if (other != self)
+                fn_8007B67C(other, effect);
+        }
+        if (!fn_8007B628(self, effect))
+            self->effects.push_back(effect);
+    }
+}
+}
+
+// 0x8007B45C
+CPostEffects::CPostEffects() {}
+
+// 0x8007B490
+CPostEffects::~CPostEffects() { DeleteAllEffects(); }
+
+// 0x8007B4DC
+void CPostEffects::DeleteAllEffects() {
+    while (!effects.empty()) {
+        CFullscreenEffect* effect = effects.back();
+        effects.pop_back();
+        fn_8007BF58(_s_pPostProcessing__15CPostProcessing, effect);
+        delete effect;
+    }
+}
+
+extern "C" {
+// 0x8007B568: DeleteAllEffectsExcept
+void fn_8007B568(CPostEffects* self, CFullscreenEffect* kept) {
+    CFullscreenEffect** item = self->effects.begin();
+    while (item != self->effects.end()) {
+        CFullscreenEffect* effect = *item;
+        if (effect == kept) {
+            ++item;
+        } else {
+            item = self->effects.erase(item);
+            fn_8007BF58(_s_pPostProcessing__15CPostProcessing, effect);
+            delete effect;
+        }
+    }
+    if (!fn_8007B628(self, kept))
+        fn_8007B340(self, kept);
+}
+
+// 0x8007B628: whether the effect is in the list
+int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect) {
+    return fn_80230A9C(self->effects.begin(), self->effects.end(), effect) != self->effects.end();
+}
+
+// 0x8007B67C: takes an effect from the list without deleting it
+int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect) {
+    CFullscreenEffect** item = fn_80230AD0(self->effects.begin(), self->effects.end(), effect);
+    int found = item != self->effects.end();
+    if (found)
+        self->effects.erase(item);
+    return found;
+}
+
+// 0x8007B6E4: DeleteEffect
+int fn_8007B6E4(CPostEffects* self, CFullscreenEffect* effect) {
+    CFullscreenEffect** item = fn_80230AD0(self->effects.begin(), self->effects.end(), effect);
+    int found = item != self->effects.end();
+    if (found) {
+        self->effects.erase(item);
+        fn_8007BF58(_s_pPostProcessing__15CPostProcessing, effect);
+        delete effect;
+        effect = 0;
+    }
+    return found;
+}
+
+// 0x8007B78C: TurnOnAllEffects
+void fn_8007B78C(CPostEffects* self) {
+    for (CFullscreenEffect** item = self->effects.begin(); item != self->effects.end(); ++item)
+        (*item)->Set(1);
+}
+
+// 0x8007B7EC: TurnOffAllEffects
+void fn_8007B7EC(CPostEffects* self) {
+    for (CFullscreenEffect** item = self->effects.begin(); item != self->effects.end(); ++item)
+        (*item)->Set(0);
+}
+}

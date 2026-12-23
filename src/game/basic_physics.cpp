@@ -1,0 +1,207 @@
+// Vexx (GJXP51) - CBasicPhysics: 0x8007A734 - 0x8007B214
+#include "game/materials_effects_types.hpp"
+
+struct CProperty {
+    const char* name;
+    int type;
+    int offset;
+    int extra;
+};
+
+struct VirtualEntry {
+    short adjust;
+    short index;
+    int (*function)(void*, const char*);
+};
+
+struct CTextFileParser {
+    VirtualEntry* table;
+};
+
+struct CGame {
+    char unknown0[132];
+    float frameTime;        // 132
+};
+extern CGame* _g_Game;
+
+struct CBasicPhysics {
+    int unknown0;
+    float mass;             // 4
+    float inverseMass;      // 8
+    float unknown12;        // 12
+    float maxSpeed;         // 16
+    float unknown20;        // 20
+    float unknown24;        // 24
+    Vec3 velocity;          // 28
+    Vec3 unknown40;         // 40
+    Vec3 force;             // 52
+    CBasicPhysics();
+    void SetMass(float value);
+    int hasMass() const { return mass > 0.0f; }
+    void CorrectSpeed();
+};
+
+extern "C" {
+extern const CProperty lbl_80261704[];
+int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
+int fn_800B8098(CTextFileParser*, const CProperty*);
+float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce);
+}
+
+inline void CBasicPhysics::SetMass(float value) {
+    if (value >= 1e30f) {
+        mass = 1e30f;
+        inverseMass = 0.0f;
+    } else if (value <= 0.0f) {
+        mass = 0.0f;
+        inverseMass = 1e30f;
+    } else {
+        mass = value;
+        inverseMass = 1.0f / value;
+    }
+}
+
+extern "C" {
+// 0x8007A734: ParseProperty
+int fn_8007A734(CBasicPhysics* self, CTextFileParser* parser) {
+    int found = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261704)) {
+        found = 1;
+        if (parser->table[11].function(reinterpret_cast<char*>(parser) + parser->table[11].adjust, "Mass")) {
+            float mass = self->mass;
+            if (mass == 0.0f) {
+                self->SetMass(1e30f);
+            } else if (mass < 0.0f) {
+                self->SetMass(0.0f);
+            } else {
+                self->SetMass(mass);
+            }
+        }
+    }
+    return found;
+}
+
+// 0x8007A82C: BounceBack
+float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce) {
+    float speed = self->velocity.dot(normal);
+    float push = self->force.dot(normal);
+    Vec3 along = normal * speed;
+    float otherSpeed;
+    if (other)
+        otherSpeed = other->velocity.dot(normal);
+    else
+        otherSpeed = 0.0f;
+    Vec3 otherAlong = normal * otherSpeed;
+    if (push < 0.0f) {
+        Vec3 side = self->velocity - along;
+        if (friction != 0.0f) {
+            float length = x_sqrt__Ff(side.x * side.x + side.y * side.y + side.z * side.z);
+            if (length > 0.0f) {
+                Vec3 direction = side * (1.0f / length);
+                float drop = -friction * push * self->inverseMass * _g_Game->frameTime;
+                self->velocity -= side;
+                if (drop < length)
+                    self->velocity += direction * (length - drop);
+            }
+        }
+    }
+    if (speed < 0.0f)
+        self->velocity -= along * (bounce + 1.0f);
+    self->velocity += otherAlong * bounce;
+    return bounce;
+}
+
+// 0x8007AB2C: Nudge
+float fn_8007AB2C(CBasicPhysics* self, CBasicPhysics* other, const Vec3& normal, float friction, float bounce) {
+    float result = 0.0f;
+    if (!self->hasMass() || other->inverseMass == 0.0f) {
+        if (self->inverseMass != 0.0f) {
+            fn_8007A82C(self, other, normal, friction, bounce);
+            result = bounce;
+        }
+    } else if (self->inverseMass == 0.0f) {
+        fn_8007A82C(other, self, -normal, friction, 1.0f);
+    } else {
+        float speed = self->velocity.dot(normal);
+        float push = self->force.dot(normal);
+        Vec3 along = normal * speed;
+        float otherSpeed = other->velocity.dot(normal);
+        if (!(speed >= 0.0f || otherSpeed < speed)) {
+            Vec3 otherAlong = normal * otherSpeed;
+            Vec3 side = self->velocity - along;
+            Vec3 otherSide = other->velocity - otherAlong;
+            float difference = otherSpeed - speed;
+            difference += difference;
+            float newSpeed = speed + difference / (self->mass / other->mass + 1.0f);
+            float newOther = otherSpeed - difference / (other->mass / self->mass + 1.0f);
+            self->velocity -= along;
+            self->velocity += normal * (newSpeed * bounce);
+            other->velocity -= normal * otherSpeed;
+            other->velocity += normal * newOther;
+            result = newSpeed >= 0.0f ? bounce : -1.0f;
+            if (friction != 0.0f) {
+                float length = x_sqrt__Ff(side.x * side.x + side.y * side.y + side.z * side.z);
+                if (length > 0.0f) {
+                    Vec3 direction = side * (1.0f / length);
+                    float drop = -friction * push * self->inverseMass * _g_Game->frameTime;
+                    self->velocity -= side;
+                    if (drop < length)
+                        self->velocity += direction * (length - drop);
+                }
+                float otherPush = other->force.dot(normal);
+                float otherLength = x_sqrt__Ff(otherSide.x * otherSide.x + otherSide.y * otherSide.y + otherSide.z * otherSide.z);
+                if (otherLength > 0.0f) {
+                    Vec3 direction = otherSide * (1.0f / otherLength);
+                    float drop = -friction * otherPush * other->inverseMass * _g_Game->frameTime;
+                    other->velocity -= otherSide;
+                    if (drop < otherLength)
+                        other->velocity += direction * (otherLength - drop);
+                }
+            }
+        }
+    }
+    return result;
+}
+
+}
+
+// 0x8007B08C
+CBasicPhysics::CBasicPhysics() {
+    unknown20 = 0.0f;
+    unknown24 = 0.0f;
+    mass = 1e30f;
+    unknown12 = 0.0f;
+    inverseMass = 0.0f;
+    maxSpeed = 100.0f;
+    velocity.Zero();
+    unknown40.Zero();
+    force.Zero();
+}
+
+extern "C" {
+// 0x8007B0F4
+void SetMass__13CBasicPhysicsFf(CBasicPhysics* self, float value) {
+    if (value >= 1e30f) {
+        self->mass = 1e30f;
+        self->inverseMass = 0.0f;
+    } else if (value <= 0.0f) {
+        self->mass = 0.0f;
+        self->inverseMass = 1e30f;
+    } else {
+        self->mass = value;
+        self->inverseMass = 1.0f / value;
+    }
+}
+
+// 0x8007B154: IsProperty
+int fn_8007B154(CTextFileParser* parser) { return fn_800B8098(parser, lbl_80261704) != 0; }
+
+// 0x8007B18C
+void CorrectSpeed__13CBasicPhysicsFv(CBasicPhysics* self) {
+    Vec3& velocity = self->velocity;
+    float limit = self->maxSpeed;
+    float squared = velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z;
+    if (squared > limit * limit)
+        velocity *= limit / x_sqrt__Ff(squared);
+}
+}
