@@ -6741,6 +6741,8 @@ game/engine_actors_animations.cpp:
 
 game/water_mesh_simulation.cpp:
 	.text       start:0x8020D7F0 end:0x80213BB0
+	.rodata     start:0x8028A518 end:0x8028A8F8
+	.bss        start:0x8031F494 end:0x8031F4A4
 
 game/camera_behavior_follow.cpp:
 	.text       start:0x80213BB0 end:0x80218608
