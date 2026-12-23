@@ -1,16 +1,11 @@
 // Vexx (GJXP51) - CChannelChangeBehaviour: changes one channel (a number such as an angle or a size) of an actor over time
 // Range: 0x8010163C - 0x80101EA0 (2148 bytes, 9 functions)
 //
-// Owns .rodata 0x8026C014-0x8026C044, so the constants of Update must stay literals.
+// Owns .rodata 0x8026BF44-0x8026C074, so its constants must stay literals.
 #pragma interface
 #include "game/behaviour.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026BF74[]; // TaCh, App, V, T, Min, Max, Time, C, CvM
-extern const char lbl_8026BF48[];      // "TaCh"
-extern const float lbl_8026BF44;       // 0.0
-extern const float lbl_8026C06C;       // 0.0
-extern const float lbl_8026C070;       // 0.0
 extern const int lbl_8026C3AC[];       // for each channel: is it an angle?
 float x_sin__Ff(float);
 float x_cos__Ff(float);
@@ -29,9 +24,10 @@ public:
     enum Curve { kLinear, kCosine, kSquare, kInverseSquare, kBounce };
 
     CChangeInfo();
-    CChangeInfo(float zero)
-        : m_kind(0), m_channel(0), m_target(0), m_value(zero), m_minimum(zero), m_maximum(zero), m_duration(zero), m_curve(0),
-          m_bounce(zero) {}
+    // The same values, for an object that gets others at once
+    CChangeInfo(int)
+        : m_kind(0), m_channel(0), m_target(0), m_value(0.0f), m_minimum(0.0f), m_maximum(0.0f), m_duration(0.0f), m_curve(0),
+          m_bounce(0.0f) {}
     virtual int ParseProperty(CTextFileParser& parser);
 
     int m_kind;       // 0
@@ -90,10 +86,24 @@ inline float Bounce(float time, float duration, float strength) {
     return value;
 }
 
-CChannelChangeBehaviour::CChannelChangeBehaviour(const CChangeInfo& info) : CBehaviour(0, 0), m_info(lbl_8026BF44) {
+CChannelChangeBehaviour::CChannelChangeBehaviour(const CChangeInfo& info) : CBehaviour(0, 0), m_info(0) {
     m_info = info;
-    m_start = lbl_8026BF44;
+    m_start = 0.0f;
 }
+
+// Property names, type (8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
+extern const CProperty lbl_8026BF74[] = {
+    {"TaCh", 14, 4, 0},  // m_channel
+    {"App", 14, 0, 0},   // m_kind
+    {"V", 13, 12, 0},    // m_value
+    {"T", 8, 8, 0},      // m_target
+    {"Min", 13, 16, 0},  // m_minimum
+    {"Max", 13, 20, 0},  // m_maximum
+    {"Time", 13, 24, 0}, // m_duration
+    {"C", 14, 28, 0},    // m_curve
+    {"CvM", 13, 32, 0},  // m_bounce
+    {0, 0, 0, 0},
+};
 
 void CChannelChangeBehaviour::Update(float dt) {
     CBehaviour::Update(dt);
@@ -183,16 +193,19 @@ void CChannelChangeBehaviour::Update(float dt) {
         End();
 }
 
+// A message of an inline function, not used in this build.
+extern const char lbl_8026C044[] = "Blocking on an async load for CRC=%x.\n";
+
 CChangeInfo::CChangeInfo()
-    : m_kind(0), m_channel(0), m_target(0), m_value(lbl_8026C06C), m_minimum(lbl_8026C06C), m_maximum(lbl_8026C06C),
-      m_duration(lbl_8026C06C), m_curve(0), m_bounce(lbl_8026C06C) {}
+    : m_kind(0), m_channel(0), m_target(0), m_value(0.0f), m_minimum(0.0f), m_maximum(0.0f),
+      m_duration(0.0f), m_curve(0), m_bounce(0.0f) {}
 
 CChannelChangeBehaviour::~CChannelChangeBehaviour() {}
 
 void CChannelChangeBehaviour::Start() {
     CBehaviour::Start();
     m_start = GetChannel(m_actor, m_info.m_channel);
-    m_info.m_applied = lbl_8026C070;
+    m_info.m_applied = 0.0f;
 }
 
 void CChannelChangeBehaviour::Stop() { CBehaviour::Stop(); }
@@ -203,7 +216,7 @@ int CChangeInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
     if (parser.GetProperty(this, lbl_8026BF74)) {
         found = 1;
-        if (parser.IsName(lbl_8026BF48))
+        if (parser.IsName("TaCh"))
             m_channel++;
     }
     return found;

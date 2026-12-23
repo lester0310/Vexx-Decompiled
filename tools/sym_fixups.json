@@ -5605,6 +5605,10 @@
   [
    "ItemId__C10CInventoryPCc",
    "fn_801025BC"
+  ],
+  [
+   "_vt.10CInventory",
+   "lbl_802AF690"
   ]
  ],
  "behaviour.o": [
@@ -5635,6 +5639,10 @@
   [
    "Update__10CBehaviourf",
    "fn_801006AC"
+  ],
+  [
+   "_vt.10CBehaviour",
+   "lbl_802AF5F8"
   ]
  ],
  "counters.o": [
@@ -5795,6 +5803,14 @@
   [
    "Update__10CBehaviourf",
    "fn_801006AC"
+  ],
+  [
+   "_vt.23CChannelChangeBehaviour",
+   "lbl_802AF638"
+  ],
+  [
+   "_vt.11CChangeInfo",
+   "lbl_802AF678"
   ]
  ],
  "material_manager.o": [

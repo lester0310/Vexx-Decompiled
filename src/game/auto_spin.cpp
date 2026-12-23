@@ -246,6 +246,8 @@ void CAutoSpin::Update(CActor& actor, float dt, const vector3& movement) {
 
 // A message of an inline function, not used in this build.
 extern const char lbl_8026BA28[] = "Blocking on an async load for CRC=%x.\n";
+// No function here reads this one: it belongs to a function that the original linker removed.
+extern const float lbl_8026BA50 = 0.0f;
 
 CAutoSpin::CAutoSpin() {}
 
