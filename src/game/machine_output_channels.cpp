@@ -1,0 +1,540 @@
+// Vexx (GJXP51) - CMachinePartFormula: reads and changes the output channels of an actor
+// Five functions of 0x80102B1C - 0x8010C100. A channel is one number of an actor, such as an angle, a volume or a color part.
+#pragma interface
+#include "game/machine_output_types.hpp"
+
+class CMachinePartFormula {
+public:
+    enum OutputChannelType {
+        kNone,
+        kX, kY, kZ,                                     // 1: position in the level
+        kLocalX, kLocalY, kLocalZ,                      // 4: position along the actor's own axes
+        kAngleX, kAngleY, kAngleZ,                      // 7: degrees
+        kSpinX, kSpinY, kSpinZ,                         // 10: degrees per second
+        kScaleX, kScaleY, kScaleZ, kScale,              // 13
+        kAnimationMultiplier,                           // 17
+        kAlpha,                                         // 18
+        kVelocityX, kVelocityY, kVelocityZ,             // 19
+        kLocalVelocityX, kLocalVelocityY, kLocalVelocityZ, // 22
+        kAngularVelocityX, kAngularVelocityY, kAngularVelocityZ, // 25: degrees per second
+        kClockRate,                                     // 28
+        kFractionOfDay,                                 // 29
+        kChannel30, kChannel31,
+        kFogThickness, kFogNearest, kFogFarthest,       // 32
+        kFogRed, kFogGreen, kFogBlue, kFogGray,         // 35
+        kStrength,                                      // 39
+        kRed, kGreen, kBlue, kGray,                     // 40
+        kVolume1, kVolume2, kPitch1, kPitch2,           // 44
+        kSpeed,                                         // 48
+        kTuning24, kTuning28, kTuning32,                // 49
+        kHealth,                                        // 52
+        kRumble,                                        // 53
+        kMoveX, kMoveY, kMoveZ,                         // 54: like 1 to 3, for an actor that collides
+        kSoundCategory0, kSoundCategory1, kSoundCategory2, kSoundCategory3, kSoundCategory4, kSoundCategory5, // 57
+        kTuning0, kTuning4, kTuning8, kTuning12, kTuning16, kTuning20 // 63
+    };
+
+    static float ChannelValue(const CActor& actor, OutputChannelType channel);
+    static void SetChannel(CActor& actor, OutputChannelType channel, float value);
+};
+
+inline float ToDegrees(float radians) { return radians * 57.295776f; }
+inline float ToRadians(float degrees) { return degrees * 0.017453292f; }
+// Between seconds per turn and degrees per second
+inline float SpeedOfPeriod(float period) { return period == 0.0f ? 0.0f : 360.0f / period; }
+
+// A zero vector stays zero.
+inline void SetLength(vector3& v, float length) {
+    float current = v.Length();
+    float scale = current > 0.0f ? length / current : 0.0f;
+    v *= scale;
+}
+inline void SetModulatorValue(int category, float value) { AAA_CategorySetModulatorValue(category, 0, Clamp(value, 0.0f, 1.0f)); }
+inline float ModulatorValue(int category) {
+    float value;
+    AAA_CategoryGetModulatorValue(category, 0, &value);
+    return value;
+}
+
+float CMachinePartFormula::ChannelValue(const CActor& actor, OutputChannelType channel) {
+    float value = 0.0f;
+    switch (channel) {
+    case kNone:
+        break;
+    case kX:
+        value = actor.Position().x;
+        break;
+    case kY:
+        value = actor.Position().y;
+        break;
+    case kZ:
+        value = actor.Position().z;
+        break;
+    case kLocalX:
+        value = 0.0f;
+        break;
+    case kLocalY:
+        value = 0.0f;
+        break;
+    case kLocalZ:
+        value = 0.0f;
+        break;
+    case kAngleX:
+        value = ToDegrees(actor.Angles().x);
+        break;
+    case kAngleY:
+        value = ToDegrees(actor.Angles().y);
+        break;
+    case kAngleZ:
+        value = ToDegrees(actor.Angles().z);
+        break;
+    case kSpinX:
+        value = SpeedOfPeriod(actor.SpinPeriodX());
+        break;
+    case kSpinY:
+        value = SpeedOfPeriod(actor.SpinPeriodY());
+        break;
+    case kSpinZ:
+        value = SpeedOfPeriod(actor.SpinPeriodZ());
+        break;
+    case kScaleX:
+        value = actor.Scale().x;
+        break;
+    case kScaleY:
+        value = actor.Scale().y;
+        break;
+    case kScaleZ:
+        value = actor.Scale().z;
+        break;
+    case kScale:
+        value = actor.Scale().x;
+        break;
+    case kAnimationMultiplier:
+        value = actor.AnimationMultiplier();
+        break;
+    case kAlpha:
+        value = actor.Alpha();
+        break;
+    case kVelocityX:
+        value = actor.Velocity().x;
+        break;
+    case kVelocityY:
+        value = actor.Velocity().y;
+        break;
+    case kVelocityZ:
+        value = actor.Velocity().z;
+        break;
+    case kLocalVelocityX:
+        value = Dot(actor.Velocity(), actor.XAxisInWorld());
+        break;
+    case kLocalVelocityY:
+        value = Dot(actor.Velocity(), actor.YAxisInWorld());
+        break;
+    case kLocalVelocityZ:
+        value = Dot(actor.Velocity(), actor.ZAxisInWorld());
+        break;
+    case kAngularVelocityX:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.x);
+        break;
+    case kAngularVelocityY:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.y);
+        break;
+    case kAngularVelocityZ:
+        value = ToDegrees(actor.m_angularPhysics->m_velocity.z);
+        break;
+    case kClockRate:
+        value = actor.m_level->m_clockRate;
+        break;
+    case kFractionOfDay:
+        value = actor.m_level->m_clock->FractionOfDay();
+        break;
+    case kChannel30:
+        value = 0.0f;
+        break;
+    case kChannel31:
+        value = 0.0f;
+        break;
+    case kFogThickness:
+        value = actor.m_level->m_fog.m_thickness;
+        break;
+    case kFogNearest:
+        value = actor.m_level->m_fog.m_nearest;
+        break;
+    case kFogFarthest:
+        value = actor.m_level->m_fog.m_farthest;
+        break;
+    case kFogRed:
+        value = actor.m_level->m_fog.m_color.r;
+        break;
+    case kFogGreen:
+        value = actor.m_level->m_fog.m_color.g;
+        break;
+    case kFogBlue:
+        value = actor.m_level->m_fog.m_color.b;
+        break;
+    case kFogGray:
+        value = actor.m_level->m_fog.m_color.r;
+        break;
+    case kStrength:
+        value = actor.Strength();
+        break;
+    case kRed:
+        value = actor.Color().r;
+        break;
+    case kGreen:
+        value = actor.Color().g;
+        break;
+    case kBlue:
+        value = actor.Color().b;
+        break;
+    case kGray:
+        value = actor.Color().r;
+        break;
+    case kVolume1:
+        value = actor.m_sounds ? actor.m_sounds->GetVolume(1) : 0.0f;
+        break;
+    case kVolume2:
+        value = actor.m_sounds ? actor.m_sounds->GetVolume(2) : 0.0f;
+        break;
+    case kPitch1:
+        value = actor.m_sounds ? actor.m_sounds->GetPitch(1) : 0.0f;
+        break;
+    case kPitch2:
+        value = actor.m_sounds ? actor.m_sounds->GetPitch(2) : 0.0f;
+        break;
+    case kSpeed:
+        value = actor.VelocityOutOfLine().Length();
+        break;
+    case kTuning24:
+        value = actor.m_level->m_tuning->m_values24[0];
+        break;
+    case kTuning28:
+        value = actor.m_level->m_tuning->m_values24[1];
+        break;
+    case kTuning32:
+        value = actor.m_level->m_tuning->m_values24[2];
+        break;
+    case kHealth:
+        value = actor.Health();
+        break;
+    case kRumble:
+        value = _g_Game->m_controllers->m_rumbleIntensity;
+        break;
+    case kMoveX:
+        value = actor.Position().x;
+        break;
+    case kMoveY:
+        value = actor.Position().y;
+        break;
+    case kMoveZ:
+        value = actor.Position().z;
+        break;
+    case kSoundCategory0:
+        value = ModulatorValue(0);
+        break;
+    case kSoundCategory1:
+        value = ModulatorValue(1);
+        break;
+    case kSoundCategory2:
+        value = ModulatorValue(2);
+        break;
+    case kSoundCategory3:
+        value = ModulatorValue(3);
+        break;
+    case kSoundCategory4:
+        value = ModulatorValue(4);
+        break;
+    case kSoundCategory5:
+        value = ModulatorValue(5);
+        break;
+    case kTuning0:
+        value = actor.m_level->m_tuning->m_values0[0];
+        break;
+    case kTuning4:
+        value = actor.m_level->m_tuning->m_values0[1];
+        break;
+    case kTuning8:
+        value = actor.m_level->m_tuning->m_values0[2];
+        break;
+    case kTuning12:
+        value = actor.m_level->m_tuning->m_values12[0];
+        break;
+    case kTuning16:
+        value = actor.m_level->m_tuning->m_values12[1];
+        break;
+    case kTuning20:
+        value = actor.m_level->m_tuning->m_values12[2];
+        break;
+    default:
+        value = 0.0f;
+        break;
+    }
+    return value;
+}
+
+void CMachinePartFormula::SetChannel(CActor& actor, OutputChannelType channel, float value) {
+    CLevel& level = *actor.m_level;
+    switch (channel) {
+    case kNone:
+        break;
+    case kLocalX: {
+        vector3 position = actor.Position();
+        vector3 axis = actor.XAxisInWorld();
+        position += axis * (value - Dot(position, axis));
+        actor.SetMovementTowards(position);
+        break;
+    }
+    case kLocalY: {
+        vector3 position = actor.Position();
+        vector3 axis = actor.YAxisInWorld();
+        position += axis * (value - Dot(position, axis));
+        actor.SetMovementTowards(position);
+        break;
+    }
+    case kLocalZ: {
+        vector3 position = actor.Position();
+        vector3 axis = actor.ZAxisInWorld();
+        position += axis * (value - Dot(position, axis));
+        actor.SetMovementTowards(position);
+        break;
+    }
+    case kAngleX: {
+        radian3 angles = actor.Angles();
+        angles.x = ToRadians(value);
+        actor.TurnTo(angles);
+        break;
+    }
+    case kAngleY: {
+        radian3 angles = actor.Angles();
+        angles.y = ToRadians(value);
+        actor.TurnTo(angles);
+        break;
+    }
+    case kAngleZ: {
+        radian3 angles = actor.Angles();
+        angles.z = ToRadians(value);
+        actor.TurnTo(angles);
+        break;
+    }
+    case kSpinX:
+        actor.Specialties().EditSpinPeriods().x = SpeedOfPeriod(value);
+        break;
+    case kSpinY:
+        actor.Specialties().EditSpinPeriods().y = SpeedOfPeriod(value);
+        break;
+    case kSpinZ:
+        actor.Specialties().EditSpinPeriods().z = SpeedOfPeriod(value);
+        break;
+    case kScaleX: {
+        vector3 scale = actor.Scale();
+        scale.x = value;
+        actor.SetScale(scale);
+        break;
+    }
+    case kScaleY: {
+        vector3 scale = actor.Scale();
+        scale.y = value;
+        actor.SetScale(scale);
+        break;
+    }
+    case kScaleZ: {
+        vector3 scale = actor.Scale();
+        scale.z = value;
+        actor.SetScale(scale);
+        break;
+    }
+    case kScale:
+        actor.SetScale(value, value, value);
+        break;
+    case kAnimationMultiplier:
+        actor.SetAnimationMultiplier(value, 0);
+        break;
+    case kAlpha:
+        actor.SetAlpha(value);
+        break;
+    case kVelocityX:
+        actor.EditVelocity().x = value;
+        break;
+    case kVelocityY:
+        actor.EditVelocity().y = value;
+        break;
+    case kVelocityZ:
+        actor.EditVelocity().z = value;
+        break;
+    case kLocalVelocityX: {
+        vector3& velocity = actor.EditVelocity();
+        vector3 axis = actor.XAxisInWorld();
+        velocity += axis * (value - Dot(velocity, axis));
+        break;
+    }
+    case kLocalVelocityY: {
+        vector3& velocity = actor.EditVelocity();
+        vector3 axis = actor.YAxisInWorld();
+        velocity += axis * (value - Dot(velocity, axis));
+        break;
+    }
+    case kLocalVelocityZ: {
+        vector3& velocity = actor.EditVelocity();
+        vector3 axis = actor.ZAxisInWorld();
+        velocity += axis * (value - Dot(velocity, axis));
+        break;
+    }
+    case kAngularVelocityX:
+        actor.m_angularPhysics->m_velocity.x = ToRadians(value);
+        break;
+    case kAngularVelocityY:
+        actor.m_angularPhysics->m_velocity.y = ToRadians(value);
+        break;
+    case kAngularVelocityZ:
+        actor.m_angularPhysics->m_velocity.z = ToRadians(value);
+        break;
+    case kClockRate:
+        level.m_clockRate = value;
+        break;
+    case kFractionOfDay:
+        level.SetClockFractionOfDay(value);
+        break;
+    case kChannel30:
+    case kChannel31:
+        break;
+    case kFogThickness:
+        level.m_fog.SetThickness(value);
+        break;
+    case kFogNearest:
+        level.m_fog.SetNearest(value);
+        break;
+    case kFogFarthest:
+        level.m_fog.SetFarthest(value);
+        break;
+    case kFogRed:
+        level.m_fog.SetRed(value);
+        break;
+    case kFogGreen:
+        level.m_fog.SetGreen(value);
+        break;
+    case kFogBlue:
+        level.m_fog.SetBlue(value);
+        break;
+    case kFogGray:
+        level.m_fog.SetColor(value, value, value);
+        break;
+    case kStrength:
+        actor.SetStrength(value);
+        break;
+    case kRed: {
+        fcolor3 color = actor.Color();
+        color.r = value;
+        actor.SetColor(color);
+        break;
+    }
+    case kGreen: {
+        fcolor3 color = actor.Color();
+        color.g = value;
+        actor.SetColor(color);
+        break;
+    }
+    case kBlue: {
+        fcolor3 color = actor.Color();
+        color.b = value;
+        actor.SetColor(color);
+        break;
+    }
+    case kGray: {
+        fcolor3 color = actor.Color();
+        color.r = value;
+        actor.SetColor(color);
+        break;
+    }
+    case kVolume1:
+        if (actor.m_sounds)
+            actor.m_sounds->ChangeVolume(1, value, 0.0f, 0);
+        break;
+    case kVolume2:
+        if (actor.m_sounds)
+            actor.m_sounds->ChangeVolume(2, value, 0.0f, 0);
+        break;
+    case kPitch1:
+        if (actor.m_sounds)
+            actor.m_sounds->ChangePitch(1, value, 0.0f, 0);
+        break;
+    case kPitch2:
+        if (actor.m_sounds)
+            actor.m_sounds->ChangePitch(2, value, 0.0f, 0);
+        break;
+    case kSpeed:
+        SetLength(actor.EditVelocity(), value);
+        break;
+    case kTuning24:
+        actor.m_level->m_tuning->m_values24[0] = value;
+        break;
+    case kTuning28:
+        actor.m_level->m_tuning->m_values24[1] = value;
+        break;
+    case kTuning32:
+        actor.m_level->m_tuning->m_values24[2] = value;
+        break;
+    case kHealth:
+        actor.SetHealth(value, 1, 1);
+        break;
+    case kRumble:
+        _g_Game->m_controllers->SetRumbleIntensity(value);
+        break;
+    case kX:
+    case kMoveX: {
+        vector3 position = actor.Position();
+        position.x = value;
+        actor.SetMovementTowards(position);
+        break;
+    }
+    case kY:
+    case kMoveY: {
+        vector3 position = actor.Position();
+        position.y = value;
+        actor.SetMovementTowards(position);
+        break;
+    }
+    case kZ:
+    case kMoveZ: {
+        vector3 position = actor.Position();
+        position.z = value;
+        actor.SetMovementTowards(position);
+        break;
+    }
+    case kSoundCategory0:
+        SetModulatorValue(0, value);
+        break;
+    case kSoundCategory1:
+        SetModulatorValue(1, value);
+        break;
+    case kSoundCategory2:
+        SetModulatorValue(2, value);
+        break;
+    case kSoundCategory3:
+        SetModulatorValue(3, value);
+        break;
+    case kSoundCategory4:
+        SetModulatorValue(4, value);
+        break;
+    case kSoundCategory5:
+        SetModulatorValue(5, value);
+        break;
+    case kTuning0:
+        actor.m_level->m_tuning->m_values0[0] = value;
+        break;
+    case kTuning4:
+        actor.m_level->m_tuning->m_values0[1] = value;
+        break;
+    case kTuning8:
+        actor.m_level->m_tuning->m_values0[2] = value;
+        break;
+    case kTuning12:
+        actor.m_level->m_tuning->m_values12[0] = value;
+        break;
+    case kTuning16:
+        actor.m_level->m_tuning->m_values12[1] = value;
+        break;
+    case kTuning20:
+        actor.m_level->m_tuning->m_values12[2] = value;
+        break;
+    }
+}

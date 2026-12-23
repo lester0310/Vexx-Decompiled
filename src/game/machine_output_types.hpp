@@ -1,0 +1,212 @@
+#ifndef GAME_MACHINE_OUTPUT_TYPES_HPP
+#define GAME_MACHINE_OUTPUT_TYPES_HPP
+
+// What the output channels of a machine part read and write: parts of an actor, of its level and of the game.
+// Class and function names are from the PS2 build; member names are descriptive.
+#include "game/actor_motion_math.hpp"
+#include "game/game_allocator.hpp"
+
+struct fcolor3 {
+    float r, g, b;
+
+    fcolor3() {}
+    fcolor3(const fcolor3& c) : r(c.r), g(c.g), b(c.b) {}
+    void SetAll(float value) { r = g = b = value; }
+};
+
+template <class T>
+class PartPtr {
+public:
+    bool IsNull() const { return m_object == 0; }
+    T* Get() const { return m_object; }
+    T* operator->() const { return m_object; }
+
+private:
+    T* m_object;
+};
+
+// The movement of an actor under forces
+struct CPhysics {
+    char pad0[28];
+    vector3 m_velocity; // 28
+};
+struct CAngularPhysics {
+    char pad0[64];
+    vector3 m_velocity; // 64: radians per second
+};
+struct CActorHealth {
+    int word0;
+    float m_health; // 4
+};
+
+// How long an actor takes to turn once around each axis, in seconds; 0 when it does not spin
+struct CSpinPeriods {
+    float x, y, z;
+};
+struct CActorSpecialties {
+    CSpinPeriods* AddSpinPeriods() __asm__("fn_800FEF78");
+    CSpinPeriods& EditSpinPeriods() {
+        if (!m_spinPeriods)
+            AddSpinPeriods();
+        return *m_spinPeriods;
+    }
+
+    int word0;
+    CSpinPeriods* m_spinPeriods; // 4
+};
+
+class CSounds {
+public:
+    float GetVolume(int sound) const __asm__("fn_80081A88");
+    float GetPitch(int sound) const __asm__("fn_80081B44");
+    int ChangeVolume(int sound, float volume, float time, int) __asm__("fn_800817C0");
+    int ChangePitch(int sound, float pitch, float time, int) __asm__("fn_80081A08");
+};
+
+class CFog {
+public:
+    void SetThickness(float thickness) __asm__("fn_80126244");
+    void SetDistances(float nearest, float farthest) __asm__("fn_80126258");
+    void SetNearest(float nearest) { SetDistances(nearest, m_farthest); }
+    void SetFarthest(float farthest) { SetDistances(m_nearest, farthest); }
+    void SetColor(float red, float green, float blue) __asm__("fn_80126278");
+    void SetRed(float red) __asm__("fn_801262E0");
+    void SetGreen(float green) __asm__("fn_80126344");
+    void SetBlue(float blue) __asm__("fn_801263A0");
+
+    int m_flags;       // 0
+    float m_thickness; // 4
+    float m_nearest;   // 8
+    float m_farthest;  // 12
+    int word16;
+    fcolor3 m_color;   // 20
+};
+
+struct CGeneralClockTime {
+    float m_seconds;
+    int m_minutes, m_hours, m_days;
+};
+class CGeneralClock {
+public:
+    float SecondsOfDay(const CGeneralClockTime& time) const {
+        return time.m_seconds + m_secondsPerMinute * (time.m_minutes + m_minutesPerHour * time.m_hours);
+    }
+    int SecondsPerDay() const { return m_secondsPerMinute * m_minutesPerHour * m_hoursPerDay; }
+    float FractionOfDay() const { return SecondsOfDay(m_time) / SecondsPerDay(); }
+
+    int m_hoursPerDay;        // 0
+    int m_minutesPerHour;     // 4
+    int m_secondsPerMinute;   // 8
+    int word12;
+    CGeneralClockTime m_time; // 16
+};
+
+// Nine numbers of a level that channels change
+struct CLevelTuning {
+    float m_values0[3];  // 0
+    float m_values12[3]; // 12
+    float m_values24[3]; // 24
+};
+
+class CLevel {
+public:
+    void SetClockFractionOfDay(float fraction) __asm__("fn_8004F6CC");
+
+    char pad0[100];
+    CFog m_fog;              // 100
+    char pad132[288];
+    CGeneralClock* m_clock;  // 420
+    char pad424[4];
+    float m_clockRate;       // 428
+    char pad432[40];
+    CLevelTuning* m_tuning;  // 472
+};
+
+class CGameControllers {
+public:
+    void SetRumbleIntensity(float intensity) __asm__("fn_80044A14");
+
+    char pad0[16];
+    float m_rumbleIntensity; // 16
+};
+class CGame {
+public:
+    char pad0[212];
+    CGameControllers* m_controllers; // 212
+};
+
+class CActor {
+public:
+    vector3 XAxisInWorld() const __asm__("XAxisInWorld__6CActorCFv");
+    vector3 YAxisInWorld() const __asm__("YAxisInWorld__6CActorCFv");
+    vector3 ZAxisInWorld() const __asm__("ZAxisInWorld__6CActorCFv");
+    void AddPhysics() __asm__("AddPhysics__6CActorFv");
+    float AnimationMultiplier() const __asm__("fn_800D65D8");
+    void SetAnimationMultiplier(float multiplier, int);
+    float Alpha() const __asm__("fn_800D6A94");
+    void SetAlpha(float alpha) __asm__("fn_800D6AB4");
+    void SetHealth(float health, int, int) __asm__("fn_800CB864");
+    void SetScale(const vector3& scale) __asm__("SetScale__6CActorFRC7vector3");
+    void SetScale(float x, float y, float z) __asm__("fn_800D2FEC");
+    void SetMovementTowards(const vector3& position) __asm__("fn_800D12E8");
+    void TurnTo(const radian3& angles) __asm__("fn_800D1444");
+    const vector3& VelocityOutOfLine() const __asm__("fn_800D22FC");
+    CActorSpecialties& Specialties() __asm__("fn_800D23E8");
+    static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");
+
+    const vector3& Position() const { return m_position; }
+    const vector3& Scale() const { return m_scale; }
+    radian3 Angles() const { return m_rotation.Angles(); }
+    const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector; }
+    vector3& EditVelocity() {
+        if (!m_physics)
+            AddPhysics();
+        return m_physics->m_velocity;
+    }
+    CSpinPeriods* SpinPeriods() const { return m_specialties.IsNull() ? 0 : m_specialties->m_spinPeriods; }
+    float SpinPeriodX() const { return SpinPeriods() ? SpinPeriods()->x : 0.0f; }
+    float SpinPeriodY() const { return SpinPeriods() ? SpinPeriods()->y : 0.0f; }
+    float SpinPeriodZ() const { return SpinPeriods() ? SpinPeriods()->z : 0.0f; }
+    float Health() const { return m_health ? m_health->m_health : 0.0f; }
+
+    char pad0[72];
+    vector3 m_position;                       // 72
+    char pad84[4];
+    CLevel* m_level;                          // 88
+    char pad92[56];
+    vector3 m_scale;                          // 148
+    char pad160[84];
+    CSchizoRotation m_rotation;               // 244
+    CPhysics* m_physics;                      // 276
+    char pad280[4];
+    vector3 m_movement;                       // 284: for the next update
+    char pad296[24];
+    CAngularPhysics* m_angularPhysics;        // 320
+    char pad324[180];
+    CSounds* m_sounds;                        // 504
+    char pad508[4];
+    CActorHealth* m_health;                   // 512
+    char pad516[8];
+    PartPtr<CActorSpecialties> m_specialties; // 524
+    char pad528[80];
+    // 608: table of virtual functions
+#define SLOT(n) virtual void Slot##n();
+#define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
+    SLOTS(1) SLOTS(2) SLOTS(3) SLOTS(4) SLOTS(5)
+    SLOT(60)
+    virtual float Strength() const;              // 61
+    virtual void SetStrength(float strength);    // 62
+    virtual fcolor3 Color() const;               // 63
+    virtual void SetColor(const fcolor3& color); // 64
+#undef SLOTS
+#undef SLOT
+};
+
+extern "C" {
+extern CGame* _g_Game;
+int AAA_CategoryGetModulatorValue(int category, int modulator, float* value) __asm__("fn_8013B630");
+int AAA_CategorySetModulatorValue(int category, int modulator, float value) __asm__("fn_8013B5DC");
+}
+
+#endif
