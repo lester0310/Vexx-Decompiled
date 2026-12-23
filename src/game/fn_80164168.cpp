@@ -305,8 +305,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
             CRecentAttack* last = fn_801673D4(&player->m_RecentAttacks);
             if (level->m_pWorldActor)
                 actors.push_back(level->m_pWorldActor);
-            const vector3& from = last ? last->m_Position : player->m_Position;
-            vector3 start = from;
+            vector3 start = !last ? player->m_Position : last->m_Position;
             vector3 delta = point - start;
             if (IsDebugOn()) {
                 xcolor startColor(255, 255, 255, 255);
