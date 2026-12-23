@@ -734,7 +734,10 @@ game/actor_world_motion.cpp:
 	.text       start:0x800D3868 end:0x800D3B0C
 
 game/actor_collision_queries.cpp:
-	.text       start:0x800D3B0C end:0x800D3F30
+	.text       start:0x800D3B0C end:0x800D3EC8
+
+game/actor_collision_dispatch.cpp:
+	.text       start:0x800D3EC8 end:0x800D3F30
 
 game/actor_lifecycle.cpp:
 	.text       start:0x800D3F30 end:0x800D4128
