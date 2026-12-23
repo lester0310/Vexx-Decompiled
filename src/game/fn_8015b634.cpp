@@ -121,8 +121,9 @@ void fn_8015B634(CHealthMeter* self) {
 
     int count = fn_8022F1F8((int)self->m_health, 6);
     for (int i = 0; i < count; i++) {
-        self->m_wedge->SetPosition(x + self->m_slots[i].m_offset.x, y + self->m_slots[i].m_offset.y);
-        float scale = self->m_slots[i].m_scale * 0.79f;
+        const CSlot& slot = self->m_slots[i];
+        self->m_wedge->SetPosition(x + slot.m_offset.x, y + slot.m_offset.y);
+        float scale = slot.m_scale * 0.79f;
         self->m_wedge->SetScale(scale, scale);
         color tint(255, (i + 1) * 255 / 6, 0, 255);
         fn_80130310(self->m_wedge, tint);
@@ -135,10 +136,12 @@ void fn_8015B634(CHealthMeter* self) {
         CPlayerObject* player = Player__11CJinxedGameCFv(game);
         int lives = player ? LivesLeft__13CPlayerObject(player) : 0;
 
+        const float fromX = 0.25f;
+        const float fromY = 0.45f;
         float targetX = self->m_livesOffset.x + x;
         float targetY = self->m_livesOffset.y + y;
-        float livesX = Ease(0.25f, targetX, self->m_livesTime);
-        float livesY = Ease(0.45f, targetY, self->m_livesTime);
+        float livesX = Ease(fromX, targetX, self->m_livesTime);
+        float livesY = Ease(fromY, targetY, self->m_livesTime);
         float scale = Ease(8.0f, 0.9f, self->m_livesTime);
         float alpha = Ease(0.0f, 1.0f, self->m_livesTime) * self->m_livesAlpha;
         if (alpha > 0.0f) {
@@ -151,8 +154,9 @@ void fn_8015B634(CHealthMeter* self) {
     }
 
     if (self->HasMarker() && self->m_markerActive) {
-        const float radiusX = 0.07110001f;
-        const float radiusY = 0.0948f;
+        // 0.09 by 0.12 at the 0.79 scale of the meter (0.0711f alone is one bit below the retail constant).
+        const float radiusX = 0.79f * 0.09f;
+        const float radiusY = 0.79f * 0.12f;
         float angle = self->m_markerAngle * -6.2831855f;
         float offsetX = x_cos__Ff(angle) * radiusX;
         float offsetY = x_sin__Ff(angle) * radiusY;
