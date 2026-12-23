@@ -2,7 +2,7 @@
 unit: game/actor_skeletal_anim_tail_suite
 symbol: fn_800FA248
 status: pending
-score: 83/195
+score: 95/195
 updated: 2026-12-22
 levers: []
 ---
@@ -20,3 +20,5 @@ After the mesh split, recovered the mesh part setter, zero initializer, address 
 - 2026-12-22: The PS2 build gives the store order of constructors and Initialize functions, including stores that a later store makes dead. Writing those dead stores too gave exact matches (CSpringManager::Initialize): flow.c removes them, but they change the order of the rest.
 - 2026-12-22: Resource handles are counted classes passed by value; the callee destroys the argument, so the caller shows only the copy (fn_800FA5FC, fn_800FA6AC, fn_800FB650).
 - 2026-12-22: Near: fn_800F3798 (one extra copy of the next sibling), fn_800F388C (retail keeps the vector address and does not fold +700 into the loads), fn_800F9464 (operand order of the last mullw), fn_800FB484 (needs a real constructor for the array loop).
+- 2026-12-22: 95/195 by verify_unit (124 match in every instruction, the other 29 only address their floats through this object's `.rodata`). CWidget is now mostly written. Levers: `bool in(mask) { return (state & mask) != 0; }` keeps the flag word in a register across two tests where the int form does not; an iterator with `get()` and `operator!=` methods keeps its stack address in a register over the loop (FindFocus*); an iterator struct with `node` gives the extra copy of the next pointer (fn_800F3798); real constructors with trivial array members give the empty countdown loops (CWidget, CAlphaManager, CMesh), renamed through `tools/sym_fixups.json`.
+- 2026-12-22: Open near misses: fn_800F1DD0/fn_800F1EDC (retail tests `found` again before the wrap-around loop), fn_800F07F0 (one register for the text id), fn_800F11B8 (the root scale keeps its own address register), fn_800F1674 (self and parent swap r30/r31), fn_800F388C.

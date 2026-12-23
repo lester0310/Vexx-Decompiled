@@ -205,8 +205,28 @@
  ],
  "actor_skeletal_anim_tail_suite.o": [
   [
-   "SetBlinkingStatus__13CAlphaManageri",
-   "CAlphaManager::SetBlinkingStatus"
+   "__12WidgetObjectUiPCc",
+   "fn_800EF9AC"
+  ],
+  [
+   "__12WidgetObjectPCcN21",
+   "fn_800EFAD4"
+  ],
+  [
+   "__11AlphaObject",
+   "fn_800F3958"
+  ],
+  [
+   "__10MeshObject",
+   "fn_800FB484"
+  ],
+  [
+   "_vt.11AlphaObject",
+   "lbl_802AF370"
+  ],
+  [
+   "_vt.10MeshObject",
+   "lbl_802AF430"
   ]
  ],
  "mesh_animation_defaults.o": [
