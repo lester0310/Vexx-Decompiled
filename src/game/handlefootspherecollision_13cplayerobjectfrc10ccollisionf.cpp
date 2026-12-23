@@ -3,8 +3,8 @@
 // Symbol: HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf
 //
 // Built with -mps-float.
-// NonMatching: same instructions as retail, but the frame is 8 bytes larger and three saved registers are
-// rotated, because a block of the original left no code behind. See analysis-notes/units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md.
+// Owns .rodata 0x8027A690-0x8027A6B4.
+// EXCEPTION: has one stand-in block behind MATCHING_BUILD, near the end of the function. The comment there says why.
 // Class and member names are descriptive.
 
 extern "C" float x_1oversqrt__Ff(float);
@@ -450,6 +450,25 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
         self->SetGround();
         self->m_onGround = 1;
     }
+#ifdef MATCHING_BUILD
+    // STAND-IN, NOT RECOVERED CODE. A port does not need it: leave MATCHING_BUILD undefined.
+    //
+    // Why it is here: the original had a block at this point that left no instructions in the game, only traces of it:
+    //  - `collision` stays in use after the call to fn_8017AD40. That puts it in r29 instead of r30, moves two other
+    //    variables with it, and swaps the two register copies before that call.
+    //  - two vectors shared the stack here. CDamageInfo below reuses their space, so the stack frame is 8 bytes smaller.
+    // Without this block the function has the same 737 instructions, but with other registers and stack offsets.
+    //
+    // What it does: nothing. An unsigned byte is never negative, so the block never runs. The compiler finds that out
+    // only after it has counted the variables, and then removes the test, the load and the block.
+    // The condition, the byte at 96 and the contents are guesses. The PS2 version of this function has no such block.
+    int unknown = reinterpret_cast<const unsigned char*>(&collision)[96];
+    if (unknown < 0) {
+        vector3 first;
+        vector3 second;
+        stops = 0;
+    }
+#endif
     if (self->m_onGround && self->m_heat > 0.0f && self->IsVulnerable() && self->m_14448 < self->m_812 && self->m_heat >= 1.0f) {
         self->TakeHeat(Overheat(self->m_heat));
     }

@@ -1,10 +1,10 @@
 ---
 unit: game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf
 symbol: HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf
-status: near-match
-score: 649/737
+status: matched
+score: 737/737
 updated: 2026-12-22
-levers: [real classes, Normal() reference accessor, empty case 129, SetGround after the copy, -mps-float]
+levers: [real classes, Normal() reference accessor, empty case 129, SetGround after the copy, -mps-float, stand-in block]
 ---
 
 # HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf
@@ -12,8 +12,8 @@ levers: [real classes, Normal() reference accessor, empty case 129, SetGround af
 ## Summary
 
 Handles the sphere at the player's feet touching something: finds walkable ground, stores it, lands the player
-and applies heat damage. All 737 instructions are there in the right order except one swapped pair of moves.
-The frame is 8 bytes larger than retail and three saved registers are rotated.
+and applies heat damage.
+It is exact with one stand-in block, see Exception.
 
 ## Attempts
 
@@ -33,16 +33,21 @@ The frame is 8 bytes larger than retail and three saved registers are rotated.
   with `m_kind` an `unsigned char` at 96. The block can also hold real vector maths, for example
   `(collision.m_position - ground.m_position * 2.0f).LengthSquared()`; both are exact.
 
-## Blockers
+- 2026-12-22: matched, 737/737, with the stand-in block, approved by the project owner. The block is behind `MATCHING_BUILD`
+  (defined for this unit in `configure.py`) and reads the byte at 96 through a cast, so `CCollision` has no guessed field.
+  Without the define, the unit compiles to the same 737 opcodes in the same order; only registers and stack offsets differ.
 
-- Something after the last `if (update)` block (or at its end) uses `collision` and has two vectors in scope, and leaves no
-  code. Proof in retail: at 0x8EC `r3` is loaded before `r4`, the order for a register that is still needed after the call
-  to `fn_8017AD40`; `collision` is in r29 because r30 is taken by `&m_groundNormal`, so both live at the same time; and
-  `CDamageInfo` sits in a merged 32-byte slot.
-- The condition must be one that only the combiner folds, such as a sign test on an unsigned narrow field. A local
-  `false` flag is not folded and leaves `li r0,0; cmpwi r0,0`.
-- The contents of the block are unknown. The PS2 function has no such block and copies `CCollision` 80-103 as whole words,
-  so the narrow field is not confirmed. Promotion needs the project owner's approval of a stand-in.
+## Exception
+
+The stand-in is not recovered code. What retail proves:
+
+- `collision` is used after the last `if (update)` block. At 0x8EC `r3` is loaded before `r4`, the order for a register that is still
+  needed after the call to `fn_8017AD40`; and `collision` is in r29 because r30 is taken by `&m_groundNormal`, so both live together.
+- Two vectors were in scope there: `CDamageInfo` sits in their merged 32-byte stack slot.
+- The condition was one that only the combiner folds, such as a sign test on an unsigned narrow value. A local `false` flag is not
+  folded and leaves `li r0,0; cmpwi r0,0`.
+
+What is unknown: the condition, the field and what the block did. The PS2 function has no such block.
 
 ## Sources
 

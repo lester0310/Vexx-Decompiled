@@ -2442,6 +2442,7 @@ game/wallinfrontofplayer_13cplayerobjectcfrc10ccollision.cpp:
 
 game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp:
 	.text       start:0x8017B5B4 end:0x8017C138
+	.rodata     start:0x8027A690 end:0x8027A6B4
 
 game/calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf.cpp:
 	.text       start:0x8017C138 end:0x8017C5CC
