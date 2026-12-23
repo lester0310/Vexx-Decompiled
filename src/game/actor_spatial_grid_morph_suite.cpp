@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Span 3: Actor Collision Grids and Morph Targets
-// Range: 0x800D6E6C - 0x800EC998 (88876 bytes, 286 functions)
+// Range: 0x800D7084 - 0x800EC998 (88340 bytes, 280 functions)
 
 class CActorTypeInfo {
 public:
@@ -49,42 +49,6 @@ public:
     void SetupPath();
     void __ct();
 };
-
-extern "C" {
-// 0x800D6E6C (180 bytes): fn_800D6E6C
-void fn_800D6E6C() {
-}
-}
-
-extern "C" {
-// 0x800D6F20 (32 bytes): fn_800D6F20
-void fn_800D6F20() {
-}
-}
-
-extern "C" {
-// 0x800D6F40 (64 bytes): SetNeverUpdates__6CActorFi
-void SetNeverUpdates__6CActorFi() {
-}
-}
-
-extern "C" {
-// 0x800D6F80 (68 bytes): fn_800D6F80
-void fn_800D6F80() {
-}
-}
-
-extern "C" {
-// 0x800D6FC4 (44 bytes): fn_800D6FC4
-void fn_800D6FC4() {
-}
-}
-
-extern "C" {
-// 0x800D6FF0 (148 bytes): FindCreationInfo__13ActorCreationFPCcPCQ213ActorCreation13CCreationInfoi
-void FindCreationInfo__13ActorCreationFPCcPCQ213ActorCreation13CCreationInfoi() {
-}
-}
 
 extern "C" {
 // 0x800D7084 (792 bytes): fn_800D7084

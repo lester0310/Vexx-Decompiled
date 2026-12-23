@@ -435,6 +435,7 @@ config.libs = [
             Object(Matching, "game/actor_max_draw_dist.cpp"),
             Object(Matching, "game/actor_type_info.cpp"),
             Object(Matching, "game/actor_class_name.cpp"),
+            Object(Matching, "game/actor_creation_lookup.cpp"),
             Object(NonMatching, "game/actor_spatial_grid_morph_suite.cpp"),
             Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp"),
             Object(Matching, "game/mesh_animation_defaults.cpp"),
