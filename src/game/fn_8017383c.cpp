@@ -65,10 +65,6 @@ radian3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
 }
 
-// The angle between two unit vectors is larger than `angle`.
-static inline bool IsAngleLarger(const vector3& a, const vector3& b, const float& angle) {
-    return x_acos__Ff(a.Dot(b)) > angle;
-}
 static inline float Yaw(const vector3& v) { return x_atan2__Fff(v.x, v.z); }
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
@@ -191,7 +187,9 @@ extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
     backward.SetLength(0.5f);
     CCollision hit;
     if (fn_80197160(self, ahead, backward, hit)) {
-        if (IsAngleLarger(self->m_wall.m_normal, hit.m_normal, 0.7853982f)) {
+        const vector3& aheadNormal = hit.m_normal;
+        const float limit = 0.7853982f;
+        if (x_acos__Ff(self->m_wall.m_normal.Dot(aheadNormal)) > limit) {
             self->SetMode(230);
             return;
         }
