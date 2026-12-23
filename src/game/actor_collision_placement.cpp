@@ -1,94 +1,162 @@
-// Span 3: 0x800D6360 - 0x800D6824
-#include "actor_behavior.hpp"
-
-// 0x800D6360 (60 bytes): CActor::RemoveUpdateGridPlacement
-void CActor::RemoveUpdateGridPlacement() {
-}
-
-extern "C" {
-// 0x800D639C (60 bytes): RemoveRenderGridPlacement__6CActorFv
-void RemoveRenderGridPlacement__6CActorFv() {
-}
-}
-
-extern "C" {
-// 0x800D63D8 (120 bytes): SetCollisionGridPlacement__6CActorFv
-void SetCollisionGridPlacement__6CActorFv() {
-}
-}
-
-extern "C" {
-// 0x800D6450 (36 bytes): fn_800D6450
-void fn_800D6450() {
-}
-}
-
-extern "C" {
-// 0x800D6474 (176 bytes): SetRenderGridPlacement__6CActorFv
-void SetRenderGridPlacement__6CActorFv() {
-}
-}
-
-extern "C" {
-// 0x800D6524 (136 bytes): fn_800D6524
-void fn_800D6524() {
-}
-}
-
-// 0x800D65AC (44 bytes): CActor::SetAnimationMultiplier
-void CActor::SetAnimationMultiplier() {
-}
-
-extern "C" {
-// 0x800D65D8 (56 bytes): fn_800D65D8
-void fn_800D65D8() {
-}
-}
-
-extern "C" {
-// 0x800D6610 (88 bytes): fn_800D6610
-void fn_800D6610() {
-}
-}
-
-extern "C" {
-// 0x800D6668 (200 bytes): fn_800D6668
-void fn_800D6668() {
-}
-}
-
-extern "C" {
-// 0x800D6730 (84 bytes): fn_800D6730
-void fn_800D6730() {
-}
-}
-
-extern "C" {
-// 0x800D6784 (12 bytes): fn_800D6784
-void fn_800D6784() {
-}
-}
+// Actor grid registration, animation and material access.
+struct PlacementLevel {
+    char field0[28];
+    void *collision, *update, *render;
+};
+struct PlacementMeshMethods {
+    char field0[96];
+    short offset, reserved;
+    int (*query)(void*);
+};
+struct PlacementMesh {
+    char field0[88];
+    PlacementMeshMethods* methods;
+};
+struct PlacementGeometry {
+    int field0;
+    PlacementMesh* mesh;
+    PlacementMesh* getMesh() { return mesh; }
+};
+struct PlacementDrawInfo { char field0[12]; void* changes; };
+extern "C" const float lbl_80267CB0;
+struct MaterialChange {
+    int index;
+    float value;
+    MaterialChange() : index(0), value(lbl_80267CB0) {}
+};
+struct PlacementActor {
+    char field0[40];
+    unsigned char field28;
+    char field29[5];
+    unsigned char active;
+    char field2F[17];
+    unsigned flags;
+    char field44[20];
+    PlacementLevel* level;
+    char field5C[32];
+    void *parent, *field80;
+    char field84[12];
+    PlacementGeometry* geometry;
+    char field94[16];
+    void* collision;
+    char fieldA8[316];
+    PlacementDrawInfo* draw;
+    char field1E8[20];
+    char* type;
+    char field200[44];
+    void *collisionEntry, *renderEntry, *updateEntry;
+    int hasCollision() const { return collision ? 1 : 0; }
+    int hasDrawInfo() const { return draw ? 1 : 0; }
+    int renderFlag() const {
+        if (!(flags & 64)) return 0;
+        return 1;
+    }
+    int renderable() const {
+        int result = 0;
+        if (renderFlag() && active) result = 1;
+        return result;
+    }
+    PlacementMesh* mesh() const {
+        if (geometry) return geometry->getMesh();
+        return 0;
+    }
+};
 
 extern "C" {
-// 0x800D6790 (4 bytes): fn_800D6790
-void fn_800D6790() {
+void RemoveActor__17CActorUpdateGridsFR6CActorRPCv(void*, PlacementActor*, void*&);
+void RemoveActor__17CActorRenderGridsFR6CActorRPCv(void*, PlacementActor*, void*&);
+void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(void*, PlacementActor*, void*&);
+void AddActor__17CActorRenderGridsFR6CActorRPCv(void*, PlacementActor*, void*&);
+void AddActor__20CActorCollisionGridsFR6CActorRPCv(void*, PlacementActor*, void*&);
+void SetRenderGridPlacement__6CActorFv(PlacementActor*);
+
+void removeUpdateGrid(PlacementActor* a) {
+    if (a->updateEntry) RemoveActor__17CActorUpdateGridsFR6CActorRPCv(a->level->update, a, a->updateEntry);
 }
+void RemoveRenderGridPlacement__6CActorFv(PlacementActor* a) {
+    if (a->renderEntry) RemoveActor__17CActorRenderGridsFR6CActorRPCv(a->level->render, a, a->renderEntry);
+}
+void SetCollisionGridPlacement__6CActorFv(PlacementActor* a) {
+    if (a->level && a->hasCollision())
+        AddActor__20CActorCollisionGridsFR6CActorRPCv(a->level->collision, a, a->collisionEntry);
+    else if (a->collisionEntry)
+        RemoveActor__20CActorCollisionGridsFR6CActorRPCv(a->level->collision, a, a->collisionEntry);
+}
+void fn_800D6450(PlacementActor* a, int value) {
+    a->field28 = value;
+    SetRenderGridPlacement__6CActorFv(a);
+}
+void SetRenderGridPlacement__6CActorFv(PlacementActor* a) {
+    if (a->level && a->renderable() && !a->parent && !a->field80)
+        AddActor__17CActorRenderGridsFR6CActorRPCv(a->level->render, a, a->renderEntry);
+    else if (a->renderEntry)
+        RemoveActor__17CActorRenderGridsFR6CActorRPCv(a->level->render, a, a->renderEntry);
+}
+void fn_800D6524(PlacementActor* a) {
+    if (a->collisionEntry) RemoveActor__20CActorCollisionGridsFR6CActorRPCv(a->level->collision, a, a->collisionEntry);
+    if (a->renderEntry) RemoveActor__17CActorRenderGridsFR6CActorRPCv(a->level->render, a, a->renderEntry);
+    if (a->updateEntry) RemoveActor__17CActorUpdateGridsFR6CActorRPCv(a->level->update, a, a->updateEntry);
 }
 
-extern "C" {
-// 0x800D6794 (116 bytes): fn_800D6794
-void fn_800D6794() {
+extern const float lbl_80267CAC, lbl_80267CB8;
+void fn_800FACCC(PlacementGeometry*, float);
+float fn_800FAD20(PlacementGeometry*);
+void setAnimationMultiplier(PlacementActor* a, float rate) {
+    if (a->geometry) fn_800FACCC(a->geometry, rate);
 }
+float fn_800D65D8(const PlacementActor* a) {
+    if (a->geometry) return fn_800FAD20(a->geometry);
+    return lbl_80267CAC;
+}
+int fn_800D6610(const PlacementActor* a) {
+    PlacementMesh* mesh = a->geometry ? a->geometry->mesh : 0;
+    if (!mesh) return -1;
+    return mesh->methods->query(reinterpret_cast<char*>(mesh) + mesh->methods->offset);
 }
 
-extern "C" {
-// 0x800D6808 (4 bytes): fn_800D6808
-void fn_800D6808() {
+MaterialChange* fn_8012757C(void*, int);
+void AddDrawInfo__6CActor(PlacementActor*);
+void fn_800FE2D0(PlacementDrawInfo*, const MaterialChange&);
+void fn_800D6668(PlacementActor* a, int index, float value) {
+    if (index < 0) return;
+    int add = 1;
+    if (a->hasDrawInfo() && a->draw->changes) {
+        MaterialChange* change = fn_8012757C(a->draw->changes, index);
+        if (change) {
+            change->value = value;
+            add = 0;
+        }
+    }
+    if (add) {
+        if (!a->draw) AddDrawInfo__6CActor(a);
+        MaterialChange change;
+        change.index = index;
+        change.value = value;
+        fn_800FE2D0(a->draw, change);
+    }
 }
+void fn_800FBB38(PlacementMesh*, int, void*);
+void fn_800D6730(PlacementActor* a, int index, void* value) {
+    if (a->mesh()) fn_800FBB38(a->mesh(), index, value);
 }
+float fn_800D6784() { return lbl_80267CB8; }
+void fn_800D6790() {}
 
-extern "C" {
-// 0x800D680C (24 bytes): fn_800D680C
-void fn_800D680C() {
+struct PlacementValue { int fields[3]; };
+extern PlacementValue lbl_80309F78;
+extern int lbl_80309F84;
+void fn_8023F274(PlacementValue*, int);
+PlacementValue fn_800D6794() {
+    if (!lbl_80309F84) {
+        fn_8023F274(&lbl_80309F78, 0);
+        lbl_80309F84 = 1;
+    }
+    return lbl_80309F78;
+}
+void fn_800D6808() {}
+void* fn_800D680C(PlacementActor* a) {
+    void* result = 0;
+    if (a->type) result = a->type + 188;
+    return result;
 }
 }

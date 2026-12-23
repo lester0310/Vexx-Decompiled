@@ -1,54 +1,138 @@
-// Span 3: 0x800D5BB0 - 0x800D5F80
-#include "actor_behavior.hpp"
-
+// Actor associates, specialty properties and owned emitters.
+struct OwnedParticle {
+    void* emitter;
+    int first, second;
+    OwnedParticle(void* e) : emitter(e), first(0), second(0) {}
+};
+struct ParticleNode {
+    ParticleNode *next, *previous;
+    OwnedParticle particle;
+};
+struct ParticleIterator {
+    ParticleNode* node;
+    int operator!=(const ParticleIterator& other) const {
+        if (node == other.node) return 0;
+        return 1;
+    }
+    void operator++() { node = node->next; }
+};
+struct ParticleProperties { char field0[16]; int values[4]; };
+struct ParticleSpecialties { char field0[36]; ParticleProperties* properties; };
+struct ParticleActor {
+    char field0[68];
+    unsigned flags;
+    char field48[16];
+    void* level;
+    char field5C[428];
+    char* associates;
+    ParticleSpecialties* specialties;
+    char field210[60];
+    char particles[12];
+    int hasParticles() const {
+        if (!(flags & 0x400000)) return 0;
+        return 1;
+    }
+    int missing() const { return specialties == 0; }
+    ParticleProperties* properties() const {
+        if (!missing()) return specialties->properties;
+        return 0;
+    }
+};
 extern "C" {
-// 0x800D5BB0 (204 bytes): fn_800D5BB0
-void fn_800D5BB0() {
+ParticleIterator beginRegions(const void*, ...);
+ParticleIterator endRegions(const void*, ...);
+ParticleActor* regionActor(const ParticleIterator&);
+ParticleActor* fn_800D5BB0(const ParticleActor* a, int index) {
+    ParticleActor* result = 0;
+    const void* regions = a->associates ? a->associates + 60 : 0;
+    if (regions) {
+        for (ParticleIterator it = beginRegions(regions); !result && it != endRegions(regions); ++it) {
+            ParticleActor* actor = regionActor(it);
+            if (actor) {
+                if (!index) result = actor;
+                else --index;
+            }
+        }
+    }
+    return result;
 }
+char* AddAssociatesIntermediate(ParticleActor*);
+int link__t8safe_ptr1Z6CActorP6CActor(void*, ParticleActor*);
+void fn_800D5C7C(ParticleActor* a, ParticleActor* other) {
+    link__t8safe_ptr1Z6CActorP6CActor(AddAssociatesIntermediate(a) + 36, other);
 }
 
+int fn_800D5CB4(const ParticleActor* a) {
+    int missing = a->missing();
+    ParticleProperties* p = missing ? 0 : a->specialties->properties;
+    if (p) return a->properties()->values[0];
+    return -1;
+}
+
+int fn_800D5CF4(const ParticleActor* a) {
+    int missing = a->missing();
+    ParticleProperties* p = missing ? 0 : a->specialties->properties;
+    if (p) return a->properties()->values[1];
+    return -1;
+}
+
+int fn_800D5D34(const ParticleActor* a) {
+    int missing = a->missing();
+    ParticleProperties* p = missing ? 0 : a->specialties->properties;
+    if (p) return a->properties()->values[2];
+    return -1;
+}
+
+int fn_800D5D74(const ParticleActor* a) {
+    int missing = a->missing();
+    ParticleProperties* p = missing ? 0 : a->specialties->properties;
+    if (p) return a->properties()->values[3];
+    return -1;
+}
+
+void appendParticle(void*, const OwnedParticle&);
+void RemoveFromRenderList__6CLevelFR6CActor(void*, ParticleActor*);
+void AddFollowingParticle__6CActorFP5CEmit(ParticleActor* a, void* emitter) {
+    OwnedParticle item(emitter);
+    appendParticle(a->particles, item);
+    if (!a->hasParticles()) {
+        RemoveFromRenderList__6CLevelFR6CActor(a->level, a);
+        a->flags |= 0x400000;
+    }
+}
+
+}
+struct OwnedIterator : ParticleIterator {
+    ~OwnedIterator() {}
+};
+// The second removal path uses a separately copied erase position.
+// Its copy constructor keeps the iterator slots distinct in ProDG.
+struct ErasePosition : OwnedIterator {
+    ErasePosition() {}
+    ErasePosition(const ErasePosition& other) { node = other.node; }
+};
 extern "C" {
-// 0x800D5C7C (56 bytes): fn_800D5C7C
-void fn_800D5C7C() {
+OwnedIterator beginParticles(void*, ...);
+OwnedIterator endParticles(void*, ...);
+OwnedIterator eraseParticle(void*, const OwnedIterator&, ...);
+void RemoveFollowingParticle__6CActorFP5CEmit(ParticleActor* a, void* emitter) {
+    OwnedIterator pos;
+    for (OwnedIterator it = beginParticles(a->particles); it != endParticles(a->particles); ++it) {
+        if (it.node->particle.emitter == emitter) {
+            pos = it;
+            eraseParticle(a->particles, pos);
+            return;
+        }
+    }
 }
+void removeFollowing(ParticleActor* a, void* emitter) {
+    ErasePosition pos;
+    for (OwnedIterator it = beginParticles(a->particles); it != endParticles(a->particles); ++it) {
+        if (it.node->particle.emitter == emitter) {
+            pos.node = it.node;
+            eraseParticle(a->particles, pos);
+            return;
+        }
+    }
 }
-
-extern "C" {
-// 0x800D5CB4 (64 bytes): fn_800D5CB4
-void fn_800D5CB4() {
-}
-}
-
-extern "C" {
-// 0x800D5CF4 (64 bytes): fn_800D5CF4
-void fn_800D5CF4() {
-}
-}
-
-extern "C" {
-// 0x800D5D34 (64 bytes): fn_800D5D34
-void fn_800D5D34() {
-}
-}
-
-extern "C" {
-// 0x800D5D74 (64 bytes): fn_800D5D74
-void fn_800D5D74() {
-}
-}
-
-extern "C" {
-// 0x800D5DB4 (124 bytes): AddFollowingParticle__6CActorFP5CEmit
-void AddFollowingParticle__6CActorFP5CEmit() {
-}
-}
-
-extern "C" {
-// 0x800D5E30 (168 bytes): RemoveFollowingParticle__6CActorFP5CEmit
-void RemoveFollowingParticle__6CActorFP5CEmit() {
-}
-}
-
-// 0x800D5ED8 (168 bytes): CActor::ParticleFollowingRemove
-void CActor::ParticleFollowingRemove() {
 }

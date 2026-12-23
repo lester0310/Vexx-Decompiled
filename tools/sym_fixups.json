@@ -1,4 +1,48 @@
 {
+ "actor_collision_placement.o": [
+  [
+   "removeUpdateGrid",
+   "CActor::RemoveUpdateGridPlacement"
+  ],
+  [
+   "setAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ]
+ ],
+ "actor_particle_following.o": [
+  [
+   "removeFollowing",
+   "CActor::ParticleFollowingRemove"
+  ],
+  [
+   "regionActor",
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>14const_iterator"
+  ],
+  [
+   "beginParticles",
+   "begin__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "endParticles",
+   "end__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "appendParticle",
+   "push_back__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FRCQ26CActor21CParticleOwnedByActor"
+  ],
+  [
+   "eraseParticle",
+   "erase__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FQ35x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>8iterator"
+  ],
+  [
+   "beginRegions",
+   "begin__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor"
+  ],
+  [
+   "endRegions",
+   "end__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor"
+  ]
+ ],
  "actor_spawn.o": [
   [
    "actorIdText",
