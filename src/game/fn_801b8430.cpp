@@ -123,7 +123,9 @@ private:
 
 CMonsterYabu::CMonsterYabu(const char* name, const char* type, const char* geometry)
     : CBaseYabu(name, type, geometry),
-      m_1552(vector3(-0.349066f, -1.0472f, 0.0f), vector3(0.349066f, 1.0472f, 0.0f)),
+      m_1552(
+        vector3(-20.0f * 0.0174532924f, -60.0f * 0.0174532924f, 0.0f),
+        vector3(20.0f * 0.0174532924f, 60.0f * 0.0174532924f, 0.0f)),
       m_1600(7.0f, 2.0f),
       m_1632(10.0f, 5.0f),
       m_1680(0.0f),
@@ -145,11 +147,11 @@ CMonsterYabu::CMonsterYabu(const char* name, const char* type, const char* geome
     m_1716 = 1.5f;
     m_1720 = 1.25f;
     m_1724 = 1.0f;
-    m_1728[0] = 3.83972f;
-    m_1728[1] = 3.49066f;
-    m_1728[2] = 3.14159f;
-    m_1728[3] = 2.79253f;
-    m_1728[4] = 2.44346f;
+    m_1728[0] = 220.0f * 0.0174532924f;
+    m_1728[1] = 200.0f * 0.0174532924f;
+    m_1728[2] = 180.0f * 0.0174532924f;
+    m_1728[3] = 160.0f * 0.0174532924f;
+    m_1728[4] = 140.0f * 0.0174532924f;
     m_1748 = 1.5f;
     m_1752 = 1.75f;
     m_1756 = 2.25f;
