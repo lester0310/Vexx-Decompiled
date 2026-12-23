@@ -58,7 +58,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] collision_spatial_traversal_suite | 1.5% | 4/106 fn | 25.4 KB | next: `fn_80118368` 50.0% (8 B)
 - [ ] enemies_minigame_ai_camera | 1.5% | 9/64 fn | 16.0 KB | next: `fn_801F0F4C` 20.0% (20 B)
-- [ ] actor_spatial_grid_morph_suite | 1.5% | 38/286 fn | 86.8 KB | next: `fn_800DDB44` 14.3% (28 B)
+- [ ] actor_spatial_grid_morph_suite | 1.5% | 38/280 fn | 86.3 KB | next: `fn_800DDB44` 14.3% (28 B)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] scene_level_management_suite | 1.4% | 5/227 fn | 55.4 KB | next: `fn_80044D1C` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.4% | 11/195 fn | 59.8 KB | next: `fn_800EED28` 12.5% (32 B)
