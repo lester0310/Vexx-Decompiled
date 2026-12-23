@@ -32,3 +32,11 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
   - Of 1,008 forms of the two tests, only an initial `colors = 1` gives retail's instructions, and always with r26/r28/r27. `cse` removes a
     repeated `colors = 1`, so the fourth reference is lost.
   - Ruled out: both formats in one struct (register pair: r30/r31), a one-member struct, helper functions with early returns or a switch.
+- 2026-12-22: `fn_8000CB58` again, about 450 forms, none exact. New facts:
+  - Compiler flags are not the cause: 18 single flags tried in a scratch build (`-mps-float` included), none changes the rotation.
+  - A palette format narrowed from an `int` (`u8`, `u16`, `s8`) gives retail's registers, because the copy has no constant note, but it leaves a
+    `clrlwi` or `mr` that retail does not have. A `bool`-sized copy folds away and the rotation is back.
+  - The priorities fit retail in three cases only: a fourth reference that disappears after global allocation, no constant note on the first
+    assignment, or about 9-13 more instructions between `format = 9` and `colors = 1` when `flow` measures lengths. For the third, 40 lookup
+    forms (reference, pointer, copy, bool, named value) leave the lengths at 138/116/82 or make them worse.
+  - Out-parameter helpers (312 forms: pointer or reference, both formats or one) do not help either.

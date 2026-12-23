@@ -15,7 +15,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
 - [ ] GC_VRAM | 99.8% | 15/17 fn | 2.2 KB | next: `fn_8000CB58` 99.8% (1.0 KB) | blocked: register-allocation
-- [ ] GC_Input | 99.5% | 21/22 fn | 5.7 KB | next: `fn_80006DD4` 90.8% (288 B) | blocked: multi-function-recovery
+- [ ] GC_Input | 99.7% | 21/22 fn | 5.7 KB | next: `fn_80006DD4` 93.7% (288 B) | blocked: multi-function-recovery
 - [ ] collision_subspace | 97.3% | 1/2 fn | 404 B | next: `fn_80122884` 96.8% (344 B)
 - [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)

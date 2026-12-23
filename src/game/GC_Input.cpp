@@ -138,7 +138,7 @@ void fn_80008444(s16 port);                             // QueueDisconnect
 }
 
 f64 x_GetTime(void);
-void x_printf(const char* format, ...);
+int x_printf(const char* format, ...);
 void* x_memset(void*, int, int);
 int INPUT_InitModule(void);
 void INPUT_KillModule(void);

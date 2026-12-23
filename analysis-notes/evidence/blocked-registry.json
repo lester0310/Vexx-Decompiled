@@ -1279,6 +1279,6 @@
     "class": "multi-function-recovery",
     "matched_functions": 21,
     "total_functions": 22,
-    "notes": "NonMatching. Only fn_80006DD4 is open (separate block for other errors, order of two instructions in the disconnect message). See the unit page."
+    "notes": "NonMatching. Only fn_80006DD4 is open (separate block for other errors). An empty debug call for error -2 or -3 is exact, but it is a guess and needs the project owner's decision. See the unit page."
   }
 ]

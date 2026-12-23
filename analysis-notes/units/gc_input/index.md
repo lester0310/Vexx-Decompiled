@@ -38,3 +38,10 @@ GameCube controllers: polls the pads, queues events, drives the rumble motors.
     original had something in "any other error" that a later pass removed. Storing `Error` in each branch does not give it (12 forms).
   - The `mr r4` before `addi r3` in the disconnect message: 30 forms (inline helpers by index, pointer and type, argument order, message
     wrapper, local copies), tested with the dead write as a probe only. None changes it.
+- 2026-12-22: the message order in `fn_80006DD4` is solved: `x_printf` returns `int`, not `void` (the DVD unit already had it so). The other callers
+  (`GC_Engine`, `GC_Font`, `GC_Video`) stay exact with the `int` prototype, so all four now use it. Only the extra block is open (still 21/22).
+  - 360 plain forms with the `int` prototype (`if` chains, `switch`, empty cases, error in a local, reference or pointer) do not give the block.
+  - One form is exact: `else if (err == -2)` (or `-3`) that calls an empty inline function with the error as argument. As a probe it passed all
+    gates (22/22, DOL SHA-1 OK, lint 0 blocking). A plain `else`, or both values in one test, is not exact. So the original very likely had
+    a debug call for one of these two errors that the release build emptied. Its name, text and which error are not in the binary, so the
+    source does not have it: it needs the project owner's decision (compare the stand-in rule in `AGENTS.md`).

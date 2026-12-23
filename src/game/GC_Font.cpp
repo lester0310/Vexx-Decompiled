@@ -119,7 +119,7 @@ void C_MTXOrtho(matrix4*, f32 top, f32 bottom, f32 left, f32 right, f32 nearZ, f
 }
 
 void ENG_GetResolution(s32& width, s32& height) __asm__("ENG_GetResolution__FRiRi");
-void x_printf(const char* format, ...);
+int x_printf(const char* format, ...);
 
 // Hardware write-gather pipe at 0xCC008000 (provided by ldscript.ld).
 union PPCWGPipe {

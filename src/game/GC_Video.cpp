@@ -22,7 +22,7 @@ void ENG_GetResolution(int& width, int& height) __asm__("ENG_GetResolution__FRiR
 int VRAM_GetRenderTargetBitmapFormat(void);
 void VRAM_UnRegisterRenderTarget(x_bitmap& bitmap);
 double x_GetTime(void);
-void x_printf(const char* format, ...);
+int x_printf(const char* format, ...);
 
 extern "C" {
 x_bitmap* ENG_GetRenderTarget(void) __asm__("fn_8000630C");

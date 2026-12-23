@@ -197,7 +197,7 @@ void ENG_SetRenderFlags(s32 flags, s32 mask);
 void safe_eng_set_render_mode(s32 mode);                        // ENG_SetRenderMode
 }
 
-void x_printf(const char* format, ...);
+int x_printf(const char* format, ...);
 s32 x_sprintf(char* buffer, const char* format, ...);
 s32 x_strlen(const char*);
 void* x_memset(void*, int, int);
