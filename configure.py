@@ -2489,7 +2489,7 @@ config.libs = [
             Object(Matching, "game/bucket_reset.cpp"),
             Object(Matching, "game/hud_ui_overlay_suite.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/engine_actors_animations.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/water_mesh_simulation.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/water_mesh_simulation.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/camera_behavior_follow.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/post_processing_effects.cpp"),
             Object(Matching, "game/blocking_collision_timer.cpp", extra_cflags=["-mps-float"]),

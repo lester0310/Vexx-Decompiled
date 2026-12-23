@@ -54,10 +54,9 @@ public:
     operator T*() const;
     T* operator->() const;
     safe_ptr& operator=(const safe_ptr&);
-    void link(T*);
+    safe_ptr& link(T*);
     safe_ptr& operator=(T* actor) {
-        link(actor);
-        return *this;
+        return link(actor);
     }
     bool operator!=(const safe_ptr& other) const { return target != other.target; }
 private:
@@ -313,7 +312,6 @@ void fn_800FB484(void*);                                    // __ct__5CMeshFv
 void fn_800FB4DC(void*, int);                               // __dt__5CMeshFv
 const int& fn_80225DFC(const int&, const int&);             // x_max
 extern const char lbl_802D2D90[];                           // table of virtual functions of CWaterMeshBase
-extern const char lbl_802D2F48[];                           // table of virtual functions of CWaterMeshBaseResource
 extern const char lbl_802D2FD0[];                           // table of virtual functions of CFreeFollowCameraBehavior
 }
 
@@ -381,7 +379,9 @@ public:
     struct CBasicPhysics* physics;          // 276
     int unknown280;
     vector3 movement;                       // 284
-    char unknown296[228];
+    char unknown296[32];
+    matrix4 world;                          // 328
+    char unknown392[132];
     const ActorType* type;                  // 524
     char unknown528[12];
     int collisionMask;                      // 540
@@ -447,7 +447,7 @@ public:
     int detail;                             // 632
     const matrix4& World() {
         UpdateView();
-        return *reinterpret_cast<const matrix4*>(reinterpret_cast<const char*>(this) + 328);
+        return world;
     }
 };
 
@@ -482,7 +482,7 @@ public:
     virtual void CreateWaterSurfaces(const CLevel& level, const matrix4& world, int detail, float scale);   // 3
     SLOT(4)
     virtual void Render(const matrix4& world, const TimerList& timers, float alpha);    // 5
-    virtual void Destroy(int);              // 6
+    virtual ~CWaterMeshBaseResource();      // 6
     virtual void SetProperties(float, float, float, int, int);  // 7
     SLOT(8) SLOT(9)
     virtual int CollideVertex(int& vertex, Contact&, const vector3&, const vector3&, float);  // 10
@@ -504,6 +504,7 @@ public:
 
 // Tells which vertices around one vertex belong to the surface.
 struct RealVertex {
+    void MoveTo(const short& vertex_) { vertex = &vertex_; }
     const short* vertex;
     bool operator()(int offset) const {
         bool real = true;
@@ -521,16 +522,16 @@ bool CWaterMeshBaseResource::IsRealVertex(const short* grid, int x, int z) const
     const short* center = &grid[x + z * w];
     bool left = x > 0;
     bool right = x < w - 1;
-    real.vertex = center;
+    real.MoveTo(*center);
     if (real(0) || (left && real(-1)) || (right && real(1)))
         return true;
     if (z > 0) {
-        real.vertex = center - w;
+        real.MoveTo(*(center - w));
         if (real(0) || (left && real(-1)) || (right && real(1)))
             return true;
     }
     if (z < h - 1) {
-        real.vertex = w + center;
+        real.MoveTo(*(center + w));
         if (real(0) || (left && real(-1)) || (right && real(1)))
             return true;
     }
@@ -538,6 +539,7 @@ bool CWaterMeshBaseResource::IsRealVertex(const short* grid, int x, int z) const
 }
 
 struct RenderedVertex {
+    void MoveTo(const short& vertex_) { vertex = &vertex_; }
     const short* vertex;
     int limit;
     bool operator()(int offset) const { return vertex[offset] != -1 && vertex[offset] < limit; }
@@ -553,16 +555,16 @@ bool fn_8020D980(const CWaterMeshBaseResource* self, const short* grid, int x, i
     const short* center = &grid[x + z * w];
     bool left = x > 0;
     bool right = x < w - 1;
-    rendered.vertex = center;
+    rendered.MoveTo(*center);
     if (rendered(0) || (left && rendered(-1)) || (right && rendered(1)))
         return true;
     if (z > 0) {
-        rendered.vertex = center - w;
+        rendered.MoveTo(*(center - w));
         if (rendered(0) || (left && rendered(-1)) || (right && rendered(1)))
             return true;
     }
     if (z < h - 1) {
-        rendered.vertex = w + center;
+        rendered.MoveTo(*(center + w));
         if (rendered(0) || (left && rendered(-1)) || (right && rendered(1)))
             return true;
     }
@@ -716,10 +718,8 @@ CWaterMeshBase* fn_8020E47C(CWaterMeshBase* self) {
 void fn_8020E4C0(CWaterMeshBase* self, int inCharge) {
     self->functions = lbl_802D2D90;
     if (self->resource) {
-        if (--self->resource->references == 0) {
-            if (self->resource)
-                self->resource->Destroy(3);
-        }
+        if (--self->resource->references == 0)
+            delete self->resource;
         self->resource = 0;
     }
     fn_800FB4DC(self, inCharge);
@@ -786,10 +786,6 @@ CWaterMeshBaseResource::CWaterMeshBaseResource(void* mesh_)
     material = -1;
 }
 
-inline void SetFunctionTable(CWaterMeshBaseResource* self, const char* table) {
-    *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 312) = table;
-}
-
 extern "C" {
 void fn_8020E984(CWaterMeshBaseResource*);
 
@@ -798,14 +794,12 @@ extern const char lbl_8028A578[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_8028A5A4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028A5C0[] = "Filename not saved in release builds.";
 
-// 0x8020E8A0: destructor of CWaterMeshBaseResource
-void fn_8020E8A0(CWaterMeshBaseResource* self, int inCharge) {
-    SetFunctionTable(self, lbl_802D2F48);
-    fn_8020E984(self);
-    if (inCharge & 1)
-        __builtin_delete(self);
 }
 
+// 0x8020E8A0
+CWaterMeshBaseResource::~CWaterMeshBaseResource() { fn_8020E984(this); }
+
+extern "C" {
 // 0x8020E8EC: SetProperties
 void fn_8020E8EC(CWaterMeshBaseResource* self, float a, float b, float c, int width, int height) {
     self->unknown288 = a;
@@ -850,8 +844,8 @@ public:
     vector3 position;                       // 24
     int found;                              // 36
     CActor* actor;                          // 40
-    safe_ptr<CActor> current;                       // 44
-    safe_ptr<CActor> previous;                      // 56
+    safe_ptr<CActor> current;               // 44
+    safe_ptr<CActor> previous;              // 56
     int unknown68;
     vector2 limits;                         // 72
     float limitScale;                       // 80
@@ -1090,7 +1084,7 @@ public:
     float unknown748;
     float unknown752;
     float unknown756;
-    float yawSpeed;  
+    float yawSpeed;
     float unknown764;
     float unknown768;
     float heightOffset;                     // 772
@@ -1103,7 +1097,7 @@ public:
     vector3 lastMovement;                   // 952
     int unknown964;
     CCollision lastCollision;               // 968
-    float lookatBlend; 
+    float lookatBlend;                      // 1072
     float desiredLookatBlend;
     float lookatBlendTime;
     int maintainingRelativeVector;          // 1084
@@ -1223,7 +1217,7 @@ public:
     char unknown612[744];
     vector3 lookatPoint;                    // 1356
     char unknown1368[108];
-    unsigned int cameraFlags;                     // 1476
+    unsigned int cameraFlags;               // 1476
     char unknown1480[240];
     int unknown1720;
     char unknown1724[60];
@@ -1411,10 +1405,13 @@ float fn_8020F628(const CFreeFollowCameraBehavior* self, const CActor* actor) {
         float full = self->followDistance * 0.4f;
         float distance = offset.Length();
         if (distance < self->followDistance) {
-            if (distance < full)
+            if (distance < full) {
                 weight = 1.0f;
-            else
-                weight = 1.0f - (distance - full) / (self->followDistance - full);
+            } else {
+                float range = self->followDistance - full;
+                float over = distance - full;
+                weight = 1.0f - over / range;
+            }
         }
     }
     return weight;
@@ -1849,7 +1846,7 @@ void fn_802111F4(CFreeFollowCameraBehavior* self, float time) {
     self->collisionCount = 0;
     vector3& total = self->movement;
     total += movement;
-    vector3 before = self->position;
+    vector3 before = self->position;                    // the original keeps this copy, nothing reads it
     self->lastMovement = movement;
     CCollisionSubspace subspace;
     subspace.begin = subspace.data;
