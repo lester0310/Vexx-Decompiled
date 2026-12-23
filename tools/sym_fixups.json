@@ -7192,5 +7192,19 @@
    "EnableNoCameraCollisionFaceFlags",
    "CCameraBehavior::EnableNoCameraCollisionFaceFlags"
   ]
+ ],
+ "blended_camera.o": [
+  [
+   "Update__20CCosineInterpolationf",
+   "fn_80117300"
+  ],
+  [
+   "NormalizedScreenCoordinates",
+   "CBlendedCamera::NormalizedScreenCoordinates"
+  ],
+  [
+   "EnableNoCameraCollisionFaceFlags__FP14CBlendedCamera",
+   "CBlendedCamera::EnableNoCameraCollisionFaceFlags"
+  ]
  ]
 }

@@ -947,7 +947,15 @@ game/inventory.cpp:
 	.text       start:0x80102474 end:0x80102664
 
 game/collision_channels_actor_physics_suite.cpp:
-	.text       start:0x80102664 end:0x80117064
+	.text       start:0x80102664 end:0x80113518
+
+game/blended_camera.cpp:
+	.text       start:0x80113518 end:0x80115CAC
+	.rodata     start:0x8026D2E8 end:0x8026D3D0
+
+game/camera_behavior.cpp:
+	.text       start:0x80115CAC end:0x80117064
+	.rodata     start:0x8026D440 end:0x8026D6BC
 
 game/follow_camera_parameters.cpp:
 	.text       start:0x80117064 end:0x801171C0

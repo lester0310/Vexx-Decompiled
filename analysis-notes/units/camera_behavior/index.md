@@ -1,8 +1,8 @@
 ---
 unit: game/camera_behavior
 symbol: fn_80115CAC
-status: near-match
-score: 28/29
+status: matched
+score: 29/29
 updated: 2026-12-23
 ---
 
@@ -10,14 +10,13 @@ updated: 2026-12-23
 
 ## Summary
 
-CCameraBehavior, the base of the camera behaviors (0x80115CAC-0x80117064, needs `-mps-float`). The source is
-`src/game/camera_behavior.cpp`; it is not split from `collision_channels_actor_physics_suite` yet.
+The base class of the camera behaviors (`CCameraBehavior`): strength that blends in and out, countdown to turn on again, and the
+wanted position behind the focus actor. 0x80115CAC-0x80117064, `-mps-float`, .rodata 0x8026D440-0x8026D6BC with the property
+table. Split from `collision_channels_actor_physics_suite`.
 
 ## Attempts
 
-- 2026-12-23: 28 of 29 functions exact. `CCameraBehavior::SuggestedPosition` is one instruction out of order: retail loads the 0.0 of
-  the up vector (`lfs f30`) after the reads of `position`, ours before them. In ours the load fills a stall in `sched1` (t=13), so in
-  retail it was not ready or the reads were. Ruled out, all at the same 2 lines or worse: 700 combinations of statement forms, 108
-  combinations of `+=`, `SetLength` and `Cross` forms, helper functions around the up vector, named constants, and an inline function.
-- 2026-12-23: levers of the exact functions. The limits 0 and 1 of the strength come from an inline helper (literals in an inlined body
-  load after the store). The color constructor stores alpha first. A zero local is shared by two color parts in `fn_8011657C`.
+- 2026-12-23: matched, 29/29 (DOL SHA-1 OK). 29 of 29 exact. The last one, `SuggestedPosition`, needs the x of its up vector from
+  an inline function (`Zero()`): a literal in an inlined body is not `mem/u`, so its load waits for the stores before it. About
+  1000 other forms failed. Other levers: the limits 0 and 1 of the strength come from an inline helper, and the color constructor
+  stores alpha first.

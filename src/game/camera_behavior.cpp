@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CCameraBehavior: the base of the behaviors that move the camera or its view while they are on
 // Range: 0x80115CAC - 0x80117064 (5048 bytes, 28 functions). Built with -mps-float.
-#include "game/camera_behaviors.hpp"
+#include "game/camera_core.hpp"
 
 class CCollision {
 public:
@@ -31,42 +31,15 @@ struct CColor {
     }
 };
 
-struct CCameraSettings {
-    char pad0[16];
-    unsigned char m_noCollisionFaceFlags; // 16
-};
-struct CGame {
-    char pad0[156];
-    CCameraSettings* m_cameraSettings; // 156
-};
-
-struct CProperty {
-    const char* m_name;
-    int m_kind;
-    int m_offset;
-    const float* m_scale;
-};
-
 extern "C" {
-extern const TypeInfo lbl_802A6388; // CBlendedCamera
-extern const TypeInfo lbl_802A63C0; // CCameraBehavior
 extern unsigned char lbl_802A63C4;  // face flags of the octree before EnableNoCameraCollisionFaceFlags()
-extern CGame* _g_Game;
-extern const CProperty lbl_8026D514[];
 
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 CActor* Camera__6CLevelCFi(CLevel* level, int number);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     CLevel* level, CCollision& collision, const CActor* actor, int mask, const vector3& start, const vector3& motion, float radius);
-unsigned char NonCollidingFaceFlags__15CollisionOctreev();
-void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char flags);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* a, const char* b, const char* c);
-void Setup__6CActorFv(CActor* self);
 void End__6CActorFv(CActor* self);
-void Update__6CActorFf(CActor* self, float dt);
-void SetRendered__6CActorFi(CActor* self, int rendered);
-void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor* self, int setting);
-void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor* self, int setting);
 int fn_800C9194(CActor* self, CTextFileParser* parser);                       // CActor::ParseProperty
 int fn_800D3F30(CActor* self, CActor* sender, int message, const float* value); // CActor: receives a message
 void fn_800CBFD4(CActor* self);                                               // CActor::TurnOn
@@ -80,8 +53,6 @@ void fn_8011701C(CCameraBehavior* self);
 void EnableNoCameraCollisionFaceFlags(CCameraBehavior* self);
 }
 
-inline float Smallest(float a, float b) { return a <= b ? a : b; }
-inline float Largest(float a, float b) { return a >= b ? a : b; }
 
 // Keeps a value between 0 and 1.
 inline void LimitToOne(float& value) {
@@ -93,21 +64,6 @@ inline vector3 Cross(const vector3& a, const vector3& b) {
     return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-template <const TypeInfo* Type>
-inline bool IsKindOf(const CActor* actor) {
-    bool result = false;
-    const TypeInfo* type = actor->Type();
-    const TypeInfo* wanted = Type;
-    if (wanted == type ||
-        (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-                     wanted, type->m_base)))
-        result = true;
-    return result;
-}
-template <class T, const TypeInfo* Type>
-inline T* ActorCast(CActor* actor) {
-    return actor && IsKindOf<Type>(actor) ? static_cast<T*>(actor) : 0;
-}
 
 inline CBlendedCamera* BlendedCamera(const CCameraBehavior* self) {
     CBlendedCamera* camera = 0;
@@ -117,6 +73,23 @@ inline CBlendedCamera* BlendedCamera(const CCameraBehavior* self) {
 }
 
 extern "C" {
+// Not read by any code
+extern const float lbl_8026D440 = 0.0f;
+
+extern const CProperty lbl_8026D514[] = {
+    {"MaxStrength", 13, 616, 0},
+    {"TimeToReachMaxStrength", 13, 620, 0},
+    {"TimeToTurnOff", 13, 624, 0},
+    {"AffectsTarget", 8, 656, 0},
+    {"PlayerCameraHorzOffset", 13, 700, 0},
+    {"PlayerCameraVertOffset", 13, 704, 0},
+    {"PreventUserCameraControl", 8, 708, 0},
+    {"TurnBackOnCountdown", 13, 696, 0},
+    {"CinematicPriority", 8, 712, 0},
+    {"CamCollisionWhileActive", 8, 716, 0},
+    {0, 0, 0, 0},
+};
+
 // Starts to turn off. The strength goes down in the time of TimeToTurnOff.
 void fn_80115CAC(CCameraBehavior* self) {
     self->m_flags &= ~2;
@@ -152,6 +125,8 @@ CBlendedCamera* fn_80115E50(const CCameraBehavior* self) {
 }
 }
 
+inline float Zero() { return 0.0f; }
+
 // A position behind the focus actor, on the line from this behavior, that the properties PlayerCameraHorzOffset and
 // PlayerCameraVertOffset set.
 vector3 CCameraBehavior::SuggestedPosition() const {
@@ -162,7 +137,7 @@ vector3 CCameraBehavior::SuggestedPosition() const {
     away.SetLength(m_horizontalOffset);
     vector3 position = away;
     position += focus;
-    vector3 up(0.0f, 1.0f, 0.0f);
+    vector3 up(Zero(), 1.0f, 0.0f);
     vector3 side = Cross(away, up);
     vector3 above = Cross(side, away);
     above.SetLength(m_verticalOffset);
@@ -189,6 +164,9 @@ void fn_801162D0(CCameraBehavior* self, const vector3& wanted, int priority, int
     BlendedCamera(self)->AddPosition(position, self->Weight(), priority, a, name);
 }
 
+// Not read by any code
+extern const float lbl_8026D5D8 = 0.0f;
+
 // Turns a point around a centre, at the same distance.
 vector3 fn_80116400(const CCameraBehavior*, const vector3& point, const vector3& centre, const float& angle) {
     vector3 position = point;
@@ -201,6 +179,14 @@ vector3 fn_80116400(const CCameraBehavior*, const vector3& point, const vector3&
     position += centre;
     return position;
 }
+
+// Not read by any code
+extern const float lbl_8026D5E0 = 57.295776f;
+extern const float lbl_8026D5E4 = -60.0f;
+extern const float lbl_8026D5E8 = 0.0f;
+extern const float lbl_8026D5EC = 80.0f;
+extern const float lbl_8026D5F0 = 1.0f;
+extern const float lbl_8026D5F4 = 0.5f;
 
 void fn_8011657C(CCameraBehavior* self, float dt) {
     if (self->m_flags & 2)
@@ -244,6 +230,11 @@ void fn_801169CC(CCameraBehavior* self, int flags) {
 float fn_801169FC(const CCameraBehavior* self) { return self->m_strength; }
 
 int fn_80116A04() { return 0; }
+
+// Not read by any code
+extern const char lbl_8026D600[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8026D628 = 0.0f;
+extern const float lbl_8026D62C = 0.0f;
 
 void* fn_80116A0C(void* object, const char* a, const char* b, const char* c) {
     CCameraBehavior* self = static_cast<CCameraBehavior*>(object);
@@ -300,6 +291,10 @@ int fn_80116B48(void* object, CTextFileParser* parser) {
     return found;
 }
 
+// Not read by any code
+extern const float lbl_8026D63C = 1.0f;
+extern const float lbl_8026D640 = 0.0f;
+
 // Turns on
 void fn_80116BB0(CCameraBehavior* self) {
     fn_801175B0(&self->m_blend, 0.0f, self->m_maxStrength, self->m_timeToReachMaxStrength);
@@ -320,6 +315,9 @@ void fn_80116C40(CCameraBehavior* self) {
     }
     fn_80116FC0(self);
 }
+
+// Not read by any code
+extern const float lbl_8026D648 = 0.0f;
 
 // Is off, and does not turn on
 int fn_80116C8C(const CCameraBehavior* self) {
@@ -393,4 +391,10 @@ void EnableNoCameraCollisionFaceFlags(CCameraBehavior*) {
 void fn_8011701C(CCameraBehavior*) { SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4); }
 
 void fn_80117044(CCameraBehavior* self) { End__6CActorFv(self); }
+
+// Not read by any code
+extern const char lbl_8026D66C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026D698[] = "OS HALTED in DebugHalt()\n";
+extern const int lbl_8026D6B4 = 60;
+extern const float lbl_8026D6B8 = 1.0f / 60.0f;
 }

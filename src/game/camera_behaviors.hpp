@@ -11,6 +11,8 @@ float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
 }
 
+extern "C" float x_1oversqrt__Ff(float);
+
 struct vector3 {
     float x, y, z;
 
@@ -23,6 +25,10 @@ struct vector3 {
     }
     void SetAll(float value) { x = y = z = value; }
     float Heading() const { return x_atan2__Fff(x, z); }
+    float Pitch() const {
+        float horizontal = x_sqrt__Ff(x * x + z * z);
+        return x_atan2__Fff(y, horizontal);
+    }
     float LengthSquared() const { return x * x + y * y + z * z; }
     float Length() const { return x_sqrt__Ff(LengthSquared()); }
     vector3& operator*=(float s) {
@@ -31,12 +37,33 @@ struct vector3 {
         z *= s;
         return *this;
     }
+    // Scales a very short vector up before the second try. Returns 0 when there is no direction.
+    int Normalize() {
+        float square = LengthSquared();
+        float scale;
+        if (square >= 1e-7f) {
+            scale = x_1oversqrt__Ff(square);
+            *this *= scale;
+            return 1;
+        }
+        float bigX = x * 1e6f;
+        float bigY = y * 1e6f;
+        float bigZ = z * 1e6f;
+        square = bigX * bigX + bigY * bigY + bigZ * bigZ;
+        if (square >= 1e-7f) {
+            scale = x_1oversqrt__Ff(square);
+            Set(bigX * scale, bigY * scale, bigZ * scale);
+            return 1;
+        }
+        return 0;
+    }
     // Scales to a given length; a zero vector stays zero.
     vector3& SetLength(float length) {
         float current = Length();
         float scale = current > 0.0f ? length / current : 0.0f;
         return *this *= scale;
     }
+    vector3& operator/=(float divisor) { return *this *= 1.0f / divisor; }
     vector3& operator-=(const vector3& v) {
         x -= v.x;
         y -= v.y;
@@ -65,9 +92,18 @@ class CActor;
 class CTextFileParser;
 class CPathFollower;
 
+// The actors of a level, linked
+struct CLevelActors {
+    CActor* m_first; // 0
+    int m_word4;
+    int m_count; // 8
+};
+
 class CLevel {
 public:
-    char pad0[392];
+    char pad0[172];
+    CLevelActors* m_actors; // 172
+    char pad176[216];
     int m_updateNumber; // 392
 };
 
@@ -85,6 +121,8 @@ extern const TypeInfo lbl_802A6460; // CThirdPersonCamera
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const TypeInfo* wanted, const TypeInfo* base);
 }
+
+extern "C" const void* Refresh__6CActorCFv(const CActor* self);
 
 struct ActorPtr {
     void* links[3];
@@ -112,20 +150,28 @@ public:
     unsigned char m_kindByte;    // 41
     char pad42[7];
     unsigned char m_isOn;        // 49
-    char pad50[18];
+    unsigned char m_isMatrixOld; // 50
+    char pad51[13];
+    unsigned int m_viewFlags;    // 64
     int m_actorFlags;            // 68
     vector3 m_position;          // 72
     char pad84[4];
     CLevel* m_level;             // 88
-    char pad92[56];
+    char pad92[32];
+    CActor* m_parent;            // 124
+    char pad128[20];
     float m_radius;              // 148
-    char pad152[124];
+    char pad152[12];
+    struct CActorCollision* m_collision; // 164
+    char pad168[108];
     struct CPhysics* m_physics;  // 276
     char pad280[196];
     CActorList* m_children;      // 476
     char pad480[44];
     struct CMotion* m_motion;    // 524
-    char pad528[80];
+    char pad528[12];
+    int m_collisionMask;         // 540
+    char pad544[64];
     // 608: table of virtual functions
 #define SLOT(n) virtual void Slot##n();
 #define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
@@ -142,7 +188,9 @@ public:
     SLOTS(7) SLOTS(8)
     SLOT(90) SLOT(91)
     virtual vector3 FollowPosition() const;
-    SLOT(93) SLOT(94) SLOT(95) SLOT(96) SLOT(97) SLOT(98)
+    SLOT(93) SLOT(94) SLOT(95) SLOT(96)
+    virtual void UpdateMatrix(const void* parentMatrix); // 97
+    SLOT(98)
     virtual int Slot99() const;
     virtual int Slot100() const;
 #undef SLOTS
@@ -150,7 +198,11 @@ public:
 };
 
 struct CPhysics {
-    char pad0[28];
+    char pad0[12];
+    float m_value12;    // 12
+    float m_value16;    // 16
+    float m_value20;    // 20
+    float m_value24;    // 24
     vector3 m_velocity; // 28
 };
 
@@ -197,28 +249,118 @@ inline CPathFollower* CActor::NestedPathFollower() const { return m_motion ? m_m
 inline CPathFollower* CActor::CheckedPathFollower() const { return HasNoMotion() ? 0 : m_motion->m_follower; }
 inline CPathFollower* CActor::NestedCheckedPathFollower() const { return HasNoMotion() ? 0 : m_motion->Follower(); }
 
+// A wanted position or look-at point of the camera
+struct CCameraPoint {
+    CCameraPoint(vector3 position, float weight, int priority) {
+        m_position = position;
+        m_weight = weight;
+        m_priority = priority;
+    }
+
+    vector3 m_position; // 0
+    int m_priority;     // 12
+    float m_weight;     // 16
+    float m_total;      // 20: weight for this update
+    char m_name[12];    // 24
+};
+
+struct CCameraPoints {
+    struct Allocator {
+        Allocator() {}
+    };
+    CCameraPoints() {}
+    CCameraPoints(const Allocator& allocator) __asm__("fn_802473E8");
+    void reserve(int size) __asm__("fn_80247258");
+    void clear() __asm__("fn_80247214");
+    void push_back(const CCameraPoint& point) __asm__("fn_8024747C");
+    int size() const { return m_last - m_first; }
+    CCameraPoint& operator[](unsigned int i) { return m_first[i]; }
+    const CCameraPoint& operator[](unsigned int i) const { return m_first[i]; }
+
+    Allocator m_allocator;
+    CCameraPoint* m_first; // 4
+    CCameraPoint* m_last;  // 8
+    CCameraPoint* m_end;   // 12
+};
+
 class CBlendedCamera : public CActor {
 public:
+    virtual void Slot101();
+
     void AddPosition(const vector3& position, float weight, int priority, int, const char* name) __asm__("fn_80115514");
     void BlendPosition(int priority, float weight) __asm__("fn_8011575C");
     void AddLookAt(const vector3& position, float weight, int priority, int, const char* name) __asm__("fn_801155F8");
     void BlendLookAt(int priority, float weight) __asm__("fn_801157D4");
     vector3 LookAtPosition() const { return m_lookAt; }
 
-    char pad612[744];
-    vector3 m_lookAt;       // 1356
-    char pad1368[52];
-    int m_userControl;      // 1420
-    char pad1424[52];
-    int m_flags;            // 1476
+    // The view, with a current matrix
+    void* View() {
+        if (m_isMatrixOld) {
+            UpdateMatrix(m_parent ? Refresh__6CActorCFv(m_parent) : 0);
+            m_isMatrixOld = 0;
+        }
+        return m_view;
+    }
+    int HasFlag(int flag) const { return m_flags & flag; }
+    bool IsLookAtFrozen() const {
+        bool result = false;
+        if ((m_flags & 1) && m_isLookAtFrozen)
+            result = true;
+        return result;
+    }
+    // Only a firm wish can be ignored.
+    bool Ignores(int isFirm) const {
+        bool result = false;
+        if ((m_flags & 32) && isFirm)
+            result = true;
+        return result;
+    }
+
+    char pad612[4];
+    char m_view[616];                 // 616
+    vector3 m_previousPosition;       // 1232
+    vector3 m_previousLookAt;         // 1244
+    vector3 m_lookAtVelocity;         // 1256
+    float m_updateTime;               // 1268: length of the last update
+    vector3 m_lookAtSteps[3];         // 1272: the last steps of the look-at point
+    vector3 m_lastLookAt;             // 1308: before smoothing
+    float m_softLookAtTime;           // 1320
+    CCameraPoints m_positions;        // 1324
+    CCameraPoints m_lookAts;          // 1340
+    vector3 m_lookAt;                 // 1356
+    int m_isLookAtFrozen;             // 1368: together with flag 1
+    float m_positionWeights[3];       // 1372: by priority
+    float m_lookAtWeights[3];         // 1384: by priority
+    int m_hasNewPosition;             // 1396
+    int m_hadNewPosition;             // 1400
+    int m_hasNewLookAt;               // 1404
+    int m_hadNewLookAt;               // 1408
+    int m_hasForcedPosition;          // 1412
+    int m_hasForcedLookAt;            // 1416
+    int m_userControl;                // 1420
+    int m_value1424;                  // 1424
+    float m_yaw;                      // 1428
+    CCosineInterpolation m_yawBlend;  // 1432
+    CCosineInterpolation m_fovBlend;  // 1452
+    float m_defaultFov;               // 1472
+    int m_flags;                      // 1476
     char pad1480[240];
-    int m_controlTime;      // 1720
-    char pad1724[60];
+    int m_controlTime;                // 1720
+    vector3 m_velocity;               // 1724: of the spring
+    float m_stiffness;                // 1736
+    float m_damping;                  // 1740
+    int m_value1744;                  // 1744
+    vector3 m_motion;                 // 1748: of the last update
+    char pad1760[12];
+    vector3 m_lastTarget;             // 1772
     ActorPtr m_focusActor;  // 1784
 };
 
 class CCameraBehavior : public CActor {
 public:
+    virtual int Slot101() const;
+    virtual int Slot102() const;
+
     void Update(float dt) __asm__("fn_8011657C");
     void Setup() __asm__("Setup__15CCameraBehaviorFv");
     void Activate() __asm__("fn_80116BB0");
