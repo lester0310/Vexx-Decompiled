@@ -176,7 +176,7 @@ int AudioInstance::StartPlayback(bool force) {
             SetModulatorValue(PARM_2, RandomValue(positionParms->panPosition, positionParms->panPositionVariance, 100.0f, -100.0f), true);
         }
     }
-    bool isNew = State() == PLAY_STOPPED || State() == PLAY_STATE_1;
+    bool isNew = State() == PLAY_STOPPED || State() == PLAY_QUEUED;
     switch (object->header.type) {
     case ITEM_TYPE_136: SetListenerProperties(object); break;
     case ITEM_SAMPLE:
@@ -254,7 +254,7 @@ int AudioInstance::StartPlayback(bool force) {
                         }
                     } else if (instance->object->state != ITEM_LOADED) {
                         result = 1;
-                    } else if (instance->State() == PLAY_STATE_1 || instance->State() == PLAY_STATE_2) {
+                    } else if (instance->State() == PLAY_QUEUED || instance->State() == PLAY_QUEUED_AGAIN) {
                         result = instance->StartPlayback(force);
                     }
                 }
@@ -287,7 +287,7 @@ int AudioInstance::StartPlayback(bool force) {
                         }
                     } else if (instance->object->state != ITEM_LOADED) {
                         result = 1;
-                    } else if (instance->State() == PLAY_STATE_1 || instance->State() == PLAY_STATE_2) {
+                    } else if (instance->State() == PLAY_QUEUED || instance->State() == PLAY_QUEUED_AGAIN) {
                         result = instance->StartPlayback(force);
                     }
                 }
@@ -424,7 +424,7 @@ int AudioInstance::StopPlayback(float fadeTime, bool now) {
     if (playState == PLAY_STOPPED || playState == PLAY_STATE_8 || playState == PLAY_FADING) {
         result = AUDIO_NOT_PLAYING;
         fading = false;
-    } else if (State() == PLAY_STATE_1 || State() == PLAY_STATE_2 || State() == PLAY_STATE_3) {
+    } else if (State() == PLAY_QUEUED || State() == PLAY_QUEUED_AGAIN || State() == PLAY_STATE_3) {
         startVolume = ownVolume;
         fading = false;
         result = AUDIO_NOT_PLAYING;
@@ -647,7 +647,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
         switch (playState) {
         case PLAY_STATE_3:
             if (fn_8014DD54(this)) {
-                bool isNew = State() == PLAY_STOPPED || State() == PLAY_STATE_1;
+                bool isNew = State() == PLAY_STOPPED || State() == PLAY_QUEUED;
                 if (fn_80149028(this, PLAY_ANY_COPY) == 0) {
                     playState = PLAY_PLAYING;
                     if (isNew) object->users++;
@@ -783,7 +783,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
         case PLAY_STATE_5: {
             SequencePosition* position = sequence;
             UpdateFade(volume);
-            if (position->instance->playState == PLAY_STATE_1)
+            if (position->instance->playState == PLAY_QUEUED)
                 position->instance->PlayQueuedInstance();
             else
                 position->instance->UpdateInstancePlayStatus();
@@ -856,7 +856,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                 bool active = false;
                 while (!list->empty() && entry != list->end()) {
                     AudioInstance* instance = *entry;
-                    if (instance->State() != PLAY_STATE_1 && instance->State() != PLAY_STATE_2) {
+                    if (instance->State() != PLAY_QUEUED && instance->State() != PLAY_QUEUED_AGAIN) {
                         int plays = instance->UpdateInstancePlayStatus();
                         if (!plays) {
                             instance->object->users--;

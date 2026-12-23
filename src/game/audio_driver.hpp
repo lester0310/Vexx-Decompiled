@@ -680,8 +680,6 @@ enum InstanceFlags {
 };
 enum PlayState {
     PLAY_STOPPED = 0,
-    PLAY_STATE_1 = 1,
-    PLAY_STATE_2 = 2,
     PLAY_QUEUED = 1,
     PLAY_QUEUED_AGAIN = 2,  // it already played, so it starts again
     PLAY_STATE_3 = 3,
