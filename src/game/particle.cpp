@@ -807,7 +807,10 @@ void CParticle::SetupAnimation() {
         start += static_cast<float>(frame);
     if (m_pDef->PlayType() == 9 || m_pDef->PlayType() == 10) {
         float frames = static_cast<float>(m_pDef->m_TextureCount) - start;
-        m_FrameRate = frames / (m_Lifetime >= 0.0001f ? m_Lifetime : 0.0001f);
+        if (m_Lifetime >= 0.0001f)
+            m_FrameRate = frames / m_Lifetime;
+        else
+            m_FrameRate = frames / 0.0001f;
         m_Flags.Set(PlaysBackwards, m_pDef->FrameRate() < 0.0f);
     } else {
         m_FrameRate = m_pDef->FrameRate() + x_frand(-m_pDef->m_FrameRateRandom, m_pDef->m_FrameRateRandom);

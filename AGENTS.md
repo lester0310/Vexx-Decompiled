@@ -199,6 +199,7 @@ request, the test results and the decision in the unit's `index.md`.
   no `timeout` (use `gtimeout` from coreutils if installed).
 - Scratch files go in a temp dir (`$TMPDIR` or `mktemp -d`), never in the repo
   root.
+- **Never search from `/` or the home folder** (`find`, `grep -r`, `rg`, `ls -R`): only inside this project, your worktree or `$TMPDIR`.
 
 ## Diagnostic commands & triage tools
 
@@ -223,7 +224,8 @@ python3 tools/diff/dump_stub_bundle.py <output_bundle.md> <unit1> [unit2 ...]
 ```
 
 RTL / allocator dumps: take the compile line from `ninja -t commands` and add
-`-dg -dl -df -dS -dc -dr` (global, local, flow, sched1, combine, raw). Useful
+`-dg -dl -df -dS -dc -dr` (global, local, flow, sched1, combine, raw). The files land
+in `$TMPDIR` as `<first 3 letters of the source>*.TMP.greg`, `.lreg` and so on. Useful
 dump reads: `x.i.greg` (`;; N regs to allocate`, dispositions,
 conflicts), `x.i.lreg` (`Register N used R times across L insns` =
 `REG_N_REFS`/`REG_LIVE_LENGTH`, plus RTL birth/death), `x.i.flow` (pre-combine
