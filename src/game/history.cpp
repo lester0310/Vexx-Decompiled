@@ -24,7 +24,7 @@ int fn_80045EFC(CHistoryItem* self, CTextFileParser* parser, const char* history
             else
                 self->history = 0;
             if (self->history == 0) {
-                LogWarning__5CGameFPCce(_g_Game, "History property - history file not found:%s", parser->Value());
+                LogWarning__5CGameFPCce(_g_Game, "History property - history file not found: %s", parser->Value());
                 self->id = self->item;
             } else {
                 self->id = (history->id << 16) | self->item;

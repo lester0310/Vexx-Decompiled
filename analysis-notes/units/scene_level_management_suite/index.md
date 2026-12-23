@@ -17,10 +17,11 @@ source in the build. The sources below are written but not split and not in `con
 ## New sources, compared with the retail suite object (2026-12-23)
 
 CONST means equal except that constants are addressed through the new file's own `.rodata`, which a split should fix.
+Measure again with `python3 tools/diff/range_check.py <suite> src/game/<source>.cpp -mps-float`. It also compares the constants' values. The notes call an earlier copy of it `rangecheck.py`.
 
 | Source in `src/game/` | Exact | CONST | Not exact | Details |
 |---|---|---|---|---|
-| game_controllers, history | 30 | 7 | 4 | [note](2026-12-23-level_front.md) |
+| game_controllers, history | 30 | 8 | 3 | [note](2026-12-23-level_front.md) |
 | level_tail | 80 | 0 | 4 | [note](2026-12-23-level_tail.md) |
 
 Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
