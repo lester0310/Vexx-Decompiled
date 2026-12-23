@@ -5095,5 +5095,11 @@
    "LogWarning__5CGamePCce",
    "LogWarning__5CGameFPCce"
   ]
+ ],
+ "basic_physics.o": [
+  [
+   "__13CBasicPhysics",
+   "__ct__13CBasicPhysicsFv"
+  ]
  ]
 }
