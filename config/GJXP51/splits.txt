@@ -764,8 +764,14 @@ game/actor_direction.cpp:
 game/actor_transitions.cpp:
 	.text       start:0x800D5830 end:0x800D5BB0
 
+game/actor_particle_following.cpp:
+	.text       start:0x800D5BB0 end:0x800D5F80
+
+game/actor_link_state.cpp:
+	.text       start:0x800D5F80 end:0x800D6360
+
 game/actor_collision_placement.cpp:
-	.text       start:0x800D5BB0 end:0x800D6824
+	.text       start:0x800D6360 end:0x800D6824
 
 game/actor_physics_tumbling.cpp:
 	.text       start:0x800D6824 end:0x800D689C
