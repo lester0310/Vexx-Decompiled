@@ -1289,5 +1289,32 @@
     "matched_functions": 25,
     "total_functions": 25,
     "notes": "Matched 2026-12-23. fn_800DE324 has an approved inferred counter. See units/light_manager/index.md."
+  },
+  {
+    "unit": "spring_system",
+    "matched": 9,
+    "total": 9,
+    "class": "resolved",
+    "matched_functions": 9,
+    "total_functions": 9,
+    "notes": "Matched 2026-12-23: pointers instead of references in the springs loop. See units/spring_system/index.md."
+  },
+  {
+    "unit": "skeleton_stream",
+    "matched": 1,
+    "total": 3,
+    "class": "register-matrix",
+    "matched_functions": 1,
+    "total_functions": 3,
+    "notes": "fn_800F9750 has all 373 instructions; 6 references to its constants differ because the .rodata split starts 0x18 bytes early (367/373). fn_800F94A4 158/171, registers only. See units/skeleton_stream/index.md."
+  },
+  {
+    "unit": "morph_targets",
+    "matched": 1,
+    "total": 2,
+    "class": "scheduling",
+    "matched_functions": 1,
+    "total_functions": 2,
+    "notes": "fn_800FBF80 has 134/134 instructions, 2 differ: lwz r0,0(r7) before li r10,0 in the free-slot search. See units/morph_targets/index.md."
   }
 ]

@@ -3,7 +3,7 @@ unit: game/morph_targets
 symbol: fn_800FBF80
 status: partial
 score: 1/2
-updated: 2026-12-22
+updated: 2026-12-23
 levers: [-mps-float]
 ---
 
@@ -17,3 +17,4 @@ Target indices are unsigned shorts. Each range consists of a signed count and st
 - 2026-12-22: Added the IsEmpty symbol mapping. Literal constant probe reached 131/134 before relocation checks. Search loop load order remains unresolved. Unit remains 0/2.
 - 2026-12-22: fn_800FBDA0 (Morph::CMorphTargetsBase::Load) 120/120. `readS32__3IffFPii` must return int: a void call leaves the r3 argument with an extra scheduler dependence and changes the order before the call. The fill loop must index the array (`offsets[i] = -1`), which adds one early copy and swaps r27/r28.
 - 2026-12-22: fn_800FBF80 (Morph::CMorphTable::Add) 131/134 with literal constants, which fixed the f0/f13 clamp. Added .rodata 0x8026AE34-0x8026AE44. Left: in the search for a free slot retail loads `lwz r0,0(r7)` before `li r10,0`; ours is `li r10,0; lwzx r0,r7,r10`. About 300 loop, pointer and helper forms did not change it (best 131/134).
+- 2026-12-23: Measured again: fn_800FBF80 has 134/134 instructions and 2 different, the same place as before. No new source form was tried. The PS2 code (`Add__Q25Morph11CMorphTable`) has a plain `for (slot = 0; slot < 4; ++slot)` that stops at `ids[slot] == -1` and keeps the smallest weight, so it does not explain the early `lwz r0,0(r7)`.

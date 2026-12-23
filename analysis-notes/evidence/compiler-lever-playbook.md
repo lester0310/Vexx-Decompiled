@@ -1901,3 +1901,18 @@ Evidence: [light_manager](../units/light_manager/index.md).
 compute which lengths give retail's order. `flow.c` adds `(use (const_int 0))` when a call is the last instruction of a block. It counts in the
 live length and prints nothing. If a statement follows the call and is deleted later, the marker is not there. So a length that is wrong by
 one can mean a deleted statement after a call. Changes in a function that is inlined twice always change the length by two and cannot be the cause.
+
+## Variables shared between the cases of a switch, and pointers instead of references (2026-12-23)
+
+Evidence: [skeleton_stream](../units/skeleton_stream/index.md), [spring_system](../units/spring_system/index.md).
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| Similar `switch` cases: retail loads a value in one register and converts it in another (`lhax r7; xoris r0,r7`), ours uses one register. A scratch such as `andi. r7,r6,4` is also different | The values are variables declared before the `switch` and used in more than one case. Read the names from the registers: a variable has the same register in the cases that share it | `fn_800F9750`, 36 differences to 0 |
+| A parameter is copied to its saved register too early (`mr r22,r7`), and the function walks through it | Walk with a second pointer: `const unsigned char* next = tracks;` | `fn_800F9750` |
+| Only float registers and load order differ in a loop that changes two array elements | `T* a = &items[i]` instead of `T& a = items[i]` | `fn_800EE2F8`, 41 differences to 0 |
+| The block that ends in `continue` or `break` is at the head of an endless loop | `while (true)` instead of `for (;;)` | `fn_800F94A4` |
+
+**Why the shared variables matter.** `local-alloc.c` handles a register that lives in one basic block, and ties it to the result of the instruction where
+it dies, so both get the same register. A variable set in more than one case is not local. `global.c` allocates it later and separately. The
+values that stay local then take the first registers, and a scratch that `reload1.c` needs gets the first register that is free at that point.

@@ -44,7 +44,8 @@ struct BitInStream {
         position &= 7;
     }
     int read(int bits, int mask) {
-        int value = peek(bits) >> position & mask;
+        int value = peek(bits);
+        value = value >> position & mask;
         skip(bits);
         return value;
     }
@@ -111,6 +112,7 @@ int fn_800F94A4(BitInStream& stream, int count, short* out) {
     short value = fn_80245BF4(&stream, 16);
     short delta = 0;
     if ((stream.peek4() >> stream.position & 15) == 0) {
+        stream.peek4(); // result ignored: inferred from the copy of the position in retail
         stream.skip(4);
         if (count > 0) do {
             short change = fn_80245BF4(&stream, 16);
@@ -124,7 +126,7 @@ int fn_800F94A4(BitInStream& stream, int count, short* out) {
             unsigned short sign = 1 << (bits - 1);
             unsigned short low = ~(0xFFFF << (bits - 1));
             int mask = ~(-1 << bits);
-            for (;;) {
+            while (true) {
                 short change = stream.read(bits, mask);
                 if (change & sign) {
                     if (change == sign) break;
@@ -142,60 +144,70 @@ int fn_800F94A4(BitInStream& stream, int count, short* out) {
 
 // 0x800F9750 AnimationCompressor::DecompressBlock
 int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, float rotationScale, float translationScale, const unsigned char* tracks, Quaternion* rotations, Vector3* translations) {
-    short x[64], y[64], z[64];
+    short first[64], second[64], third[64];
     short flags[64];
     int track = 0;
+    const unsigned char* next = tracks;
     for (int i = 0; i < bones; ++i) {
         short* to = flags;
         for (int j = 0; j < frames; ++j) *to++ = stream.read3();
-        fn_800F94A4(stream, frames, x);
-        fn_800F94A4(stream, frames, y);
-        fn_800F94A4(stream, frames, z);
+        fn_800F94A4(stream, frames, first);
+        fn_800F94A4(stream, frames, second);
+        fn_800F94A4(stream, frames, third);
         Quaternion* q = &rotations[i];
         int j;
         for (j = 0; j < frames; ++j) {
             short flag = flags[j];
+            short x, y, z, w;
             switch (flags[j] & 3)
             {
             case 0:
-                q->y = rotationScale * x[j];
-                q->z = rotationScale * y[j];
-                q->w = rotationScale * z[j];
+                y = first[j];
+                z = second[j];
+                w = third[j];
+                q->y = rotationScale * y;
+                q->z = rotationScale * z;
+                q->w = rotationScale * w;
                 {
-                    
                     float square = 1.0f - q->w * q->w - q->y * q->y - q->z * q->z;
                     if (flag & 4) q->x = -x_sqrt__Ff(square);
                     else q->x = x_sqrt__Ff(square);
                 }
                 break;
             case 1:
-                q->x = rotationScale * x[j];
-                q->z = rotationScale * y[j];
-                q->w = rotationScale * z[j];
+                x = first[j];
+                z = second[j];
+                w = third[j];
+                q->x = rotationScale * x;
+                q->z = rotationScale * z;
+                q->w = rotationScale * w;
                 {
-                    
                     float square = 1.0f - q->w * q->w - q->x * q->x - q->z * q->z;
                     if (flag & 4) q->y = -x_sqrt__Ff(square);
                     else q->y = x_sqrt__Ff(square);
                 }
                 break;
             case 2:
-                q->x = rotationScale * x[j];
-                q->y = rotationScale * y[j];
-                q->w = rotationScale * z[j];
+                x = first[j];
+                y = second[j];
+                w = third[j];
+                q->x = rotationScale * x;
+                q->y = rotationScale * y;
+                q->w = rotationScale * w;
                 {
-                    
                     float square = 1.0f - q->x * q->x - q->y * q->y - q->w * q->w;
                     if (flag & 4) q->z = -x_sqrt__Ff(square);
                     else q->z = x_sqrt__Ff(square);
                 }
                 break;
             case 3:
-                q->x = rotationScale * x[j];
-                q->y = rotationScale * y[j];
-                q->z = rotationScale * z[j];
+                x = first[j];
+                y = second[j];
+                z = third[j];
+                q->x = rotationScale * x;
+                q->y = rotationScale * y;
+                q->z = rotationScale * z;
                 {
-                    
                     float square = 1.0f - q->x * q->x - q->y * q->y - q->z * q->z;
                     if (flag & 4) q->w = -x_sqrt__Ff(square);
                     else q->w = x_sqrt__Ff(square);
@@ -204,11 +216,11 @@ int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, floa
             }
             q += bones;
         }
-        if (*tracks & 4) {
-            fn_800F94A4(stream, frames, x);
-            fn_800F94A4(stream, frames, y);
-            fn_800F94A4(stream, frames, z);
-            const short *nextX = x, *nextY = y, *nextZ = z;
+        if (*next & 4) {
+            fn_800F94A4(stream, frames, first);
+            fn_800F94A4(stream, frames, second);
+            fn_800F94A4(stream, frames, third);
+            const short *nextX = first, *nextY = second, *nextZ = third;
             Vector3* v = &translations[track];
             for (j = 0; j < frames; ++j) {
                 v->x = *nextX * translationScale;
@@ -219,7 +231,7 @@ int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, floa
             }
             ++track;
         }
-        ++tracks;
+        ++next;
     }
 }
 }

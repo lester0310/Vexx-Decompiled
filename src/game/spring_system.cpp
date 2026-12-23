@@ -11,12 +11,13 @@ struct SpringPoint {
     void* operator new[](unsigned size);
     void addForce(const Vector3& v) { force.add(v); }
 };
+struct Spring;
 struct SpringSystem {
     Vector3 pull;
     float fieldC, field10;
     SpringPoint *first, *second, *current, *next;
     int count;
-    void* springs;
+    struct Spring* springs;
     int springCount;
     const Vector3& position(int i) const { return current[i].position; }
     inline void connect();
@@ -57,19 +58,18 @@ void fn_800EE2F8(SpringSystem* self, SpringPoint* points) {
         points[i].force += points[i].velocity * -self->fieldC;
     }
     for (i = 0; i < self->springCount; ++i) {
-#define SPRING ((Spring*)self->springs)[i]
-        SpringPoint& first = points[SPRING.first];
-        SpringPoint& second = points[SPRING.second];
-        along = first.position - second.position;
+        SpringPoint* first = &points[self->springs[i].first];
+        SpringPoint* second = &points[self->springs[i].second];
+        along = first->position - second->position;
         float distance = length(along);
-        float strength = distance - SPRING.length;
-        velocity = first.velocity - second.velocity;
-        strength = -(strength * SPRING.strength + dot(velocity, along) * SPRING.damping / distance);
+        float spring = (distance - self->springs[i].length) * self->springs[i].strength;
+        velocity = first->velocity - second->velocity;
+        float drag = dot(velocity, along) * self->springs[i].damping / distance;
         force = along / distance;
-        force = force * strength;
+        force = force * -(spring + drag);
         force *= self->field10;
-        first.force = first.force + force;
-        second.force = second.force - force;
+        first->force = first->force + force;
+        second->force = second->force - force;
     }
 }
 
