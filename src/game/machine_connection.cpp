@@ -54,7 +54,7 @@ CMachineConnection::CMachineConnection() {
     Clear(m_connectPoint);
 }
 
-// A connection has no properties of its own.
+// The property table of CMachineConnection, which is empty. Nothing reads it.
 extern const CProperty lbl_8026C398[] = {{0, 0, 0, 0}};
 
 CMachinePartFormula::CMachinePartFormula() {
@@ -2316,13 +2316,13 @@ float CMachinePartFormula::Value(const CActor& actor, const vector3& position, c
     if (m_scalesByTime)
         result *= dt;
     if (m_envelopes32) {
-            if (m_envelopes32 & 1)
-                result = m_envelopes[0].Value(result, dt);
-            if (m_envelopes32 & 2)
-                result = m_envelopes[1].Value(result, dt);
-            if (m_envelopes32 & 4)
-                result = m_envelopes[2].Value(result, dt);
-        }
+        if (m_envelopes32 & 1)
+            result = m_envelopes[0].Value(result, dt);
+        if (m_envelopes32 & 2)
+            result = m_envelopes[1].Value(result, dt);
+        if (m_envelopes32 & 4)
+            result = m_envelopes[2].Value(result, dt);
+    }
     return result;
 }
 

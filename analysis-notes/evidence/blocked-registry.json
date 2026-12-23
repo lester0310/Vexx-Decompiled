@@ -1316,5 +1316,14 @@
     "matched_functions": 1,
     "total_functions": 2,
     "notes": "fn_800FBF80 has 134/134 instructions, 2 differ: lwz r0,0(r7) before li r10,0 in the free-slot search. See units/morph_targets/index.md."
+  },
+  {
+    "unit": "machine_connection",
+    "matched": 21,
+    "total": 21,
+    "class": "resolved",
+    "matched_functions": 21,
+    "total_functions": 21,
+    "notes": "Matched 2026-12-23. Last part of collision_channels_actor_physics_suite. See units/machine_connection/index.md."
   }
 ]

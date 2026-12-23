@@ -1916,3 +1916,26 @@ Evidence: [skeleton_stream](../units/skeleton_stream/index.md), [spring_system](
 **Why the shared variables matter.** `local-alloc.c` handles a register that lives in one basic block, and ties it to the result of the instruction where
 it dies, so both get the same register. A variable set in more than one case is not local. `global.c` allocates it later and separately. The
 values that stay local then take the first registers, and a scratch that `reload1.c` needs gets the first register that is free at that point.
+
+## Large channel switches: levers from machine_connection (2026-12-23)
+
+Evidence: [machine_connection](../units/machine_connection/index.md). For the rows with a count, the lever was undone in the matched source and measured again.
+
+| Symptom | Verified source lever | Without it |
+| --- | --- | --- |
+| Two limits are loaded before the old value in some cases of a `switch` | Pass the number by reference to an inline function that calls a second one: `Apply(color.r, ...)` with `number = Applied(number, ...)`. `color.r = Applied(color.r, ...)` reads the number first | `fn_80105714` 2812/2818 |
+| The result is in one register in all branches | One `result` variable and one `return` in the inline function. A `return` in every branch adds copies | `fn_80105714` 11,324 bytes, not 11,272 |
+| Two integer registers swapped before a call with a clamped argument | Assign the clamp to the parameter first, then call | `fn_80105714` 2805/2818, `fn_8010A25C` 1937/1961 |
+| The address of an object is made before the value for its setter | Put the value in a variable, then call the setter: `float red = Applied(...); fog.SetRed(red);` | `fn_80105714` 2731/2818 |
+| `fmr` copy of an argument after a product | `x = ToRadians(value)`, an inline function that returns the product. `value *= k` stays in one register | `fn_8010831C` 813/819 |
+| A constant appears earlier in the pool than its first use, and its address is made before a call | A local `const float size = 0.1f;` before the call. The front end folds its uses, but the declaration makes the constant | `fn_80103418` and `fn_801045CC` 8 bytes too long |
+| A flags member is not read again before each test, or the result takes a second register | Choose per call: by reference (`ApplyEnvelopes(value, flags)`) reads the flags again; written out keeps `result` in one register | `fn_8010C100` 536 bytes, not 524 |
+| `compare` tree of a large `switch` has another pivot | Empty cases count. Give every channel its case, also those that do nothing | not measured again |
+
+**A constant that dtk does not relocate.** `range_check.py` prints FAIL, and the only different word is a `lis`: its `lfs` is in code that another case shares, so
+dtk does not pair them. Add the `lis` to `add_relocations` in `config/GJXP51/config.yml` (type `ha`). This is a gap in the retail object, not in the source.
+
+**A zero variable in `.data`.** Retail has `static int flag;` in `.data`, ours is in `.bss`: write `= 0`.
+
+**A `.data` claim that is too large.** `Split ... overlaps` or a cyclic link order for `.data` can come from another unit's claim. List which code reads the range:
+data follows the order of the code, so the readers show the true owner.

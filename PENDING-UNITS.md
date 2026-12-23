@@ -52,7 +52,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
 - [ ] actor_hierarchy_behavior_suite | 0.5% | 0/134 fn | 96.5 KB | next: `fn_800BA160` 4.0% (100 B) | PS2 name: `Trajectory::FindLaunchForTime` (high)
-- [ ] collision_channels_actor_physics_suite | 0.2% | 0/21 fn | 46.8 KB | next: `__dt__18CMachineConnectionFv` 4.8% (84 B)
 - [ ] render_grids | 0.0% | 0/6 fn | 2.8 KB | next: `fn_800EC828` 0.0% (128 B) | PS2 name: `CActorGridSet::GridForRadius` (medium)
 - [ ] camera | 0.0% | 0/14 fn | 3.5 KB | next: `fn_800DD8D4` 0.0% (4 B)
 - [ ] lightning | 0.0% | 0/19 fn | 4.7 KB | next: `fn_800E1EDC` 0.0% (12 B) | PS2 name: `CLightning::SetSpawnedBranchLifetimeRange` (high)
