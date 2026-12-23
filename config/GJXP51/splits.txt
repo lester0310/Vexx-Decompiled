@@ -827,8 +827,14 @@ game/actor_class_name.cpp:
 game/actor_creation_lookup.cpp:
 	.text       start:0x800D6E6C end:0x800D7084
 
+game/actor_grid_setup.cpp:
+	.text       start:0x800D7084 end:0x800D8CD0
+
+game/actor_grid_traversal.cpp:
+	.text       start:0x800D8CD0 end:0x800D90D4
+
 game/actor_spatial_grid_morph_suite.cpp:
-	.text       start:0x800D7084 end:0x800EC998
+	.text       start:0x800D90D4 end:0x800EC998
 
 game/actor_skeletal_anim_tail_suite.cpp:
 	.text       start:0x800EC998 end:0x800FB89C

@@ -1,4 +1,14 @@
 {
+ "actor_grid_traversal.o": [
+  [
+   "eraseCollision",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameOctreeNodeLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "eraseRender",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameRenderGridLinks>FRP6CActorP6CActor"
+  ]
+ ],
  "actor_collision_placement.o": [
   [
    "removeUpdateGrid",
