@@ -221,7 +221,7 @@ vector3 ForwardInWorld__6CActorCFv(const CActor*);
 vector3 RightwardInWorld__6CActorCFv(const CActor*);
 void x_memcpy__FPvPCvi(void*, const void*, int);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
-void SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
+int SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
 CActorAssociates* AddAssociatesIntermediate(CActor*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, CActor*);
 }
