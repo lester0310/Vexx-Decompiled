@@ -247,6 +247,10 @@
   [
    "__apl__4Textc",
    "__apl__Q25x_std6stringFc"
+  ],
+  [
+   "size__Q25x_std102list",
+   "size__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
   ]
  ],
  "mesh_animation_defaults.o": [

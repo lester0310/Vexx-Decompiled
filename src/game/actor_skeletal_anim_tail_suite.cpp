@@ -121,7 +121,7 @@ struct GeometryResources;
 struct DeletableMesh { char field0[76]; virtual void destroy(int flags); };
 struct DeletableModel { char field0[128]; virtual void destroy(int flags); };
 struct GeometryResources { DeletableMesh* mesh; DeletableModel* model; void* streams; };
-struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } };
+struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
 struct MeshState {
     int field0, field4, field8;
     float fieldC;
@@ -147,7 +147,6 @@ void fn_801FC040(const char*, ...);
 void fn_800FD150(void*, int);
 extern const char lbl_8026A814[];
 }
-// ADD
 struct Parser;
 struct Allocator { Allocator() {} };
 extern "C" const char* m_EmptyData__Q25x_std6string;
@@ -159,36 +158,69 @@ struct String {
     void destroy() { if (data != m_EmptyData__Q25x_std6string) Delete__Q25x_std6stringFv(this); }
 };
 struct GeometryHolder { void* field0; Mesh* mesh; };
+struct ActorPhysics { char field0[28]; Vector3 velocity;  void setVelocity(const Vector3& value) { velocity = value; } };
+struct ActorPassengers { char field0[32]; int count; };
 struct Actor {
     char field0[41];
     signed char order;
-    char field2A[10];
+    char field2A[8];
+    unsigned char matrixDirty;
     unsigned options;
-    char field38[60];
+    char field38[16];
+    Vector3 position;
+    int field54;
+    struct ActorLevel* level;
+    char field5C[24];
     const char* name;
-    char field78[24];
+    int field78;
+    Actor* parent;
+    char field80[16];
     GeometryHolder* geometry;
-    char field94[460];
+    Vector3 size;
+    char fieldA0[116];
+    ActorPhysics* physics;
+    int field118;
+    Vector3 delta;
+    char field128[96];
+    float world[16];
+    char field1C8[64];
+    ActorPassengers* passengers;
+    char field20C[84];
     const void* methods;
+    inline void setVelocity(const Vector3& value);
+    void setDelta(const Vector3& value) { delta = value; }
+    int passengerCount() const { int count = 0; if (passengers) count = passengers->count; return count; }
+    inline void refreshMatrix();
 };
+struct ActorCamera : Actor { int field264; int view[1]; };
+struct ActorLevel { char field0[52]; Vector3 gravity; char field40[300]; ActorCamera* camera; };
 #define VIRTUALS8(n) UNUSED4(n##x) UNUSED4(n##y)
 struct ScreenShake : Actor {
     int field264;
-    int kind, field26C;
-    float field270, field274, field278, field27C, field280, field284, field288, field28C, field290, field294, field298, field29C, field2A0, field2A4, field2A8, field2AC, field2B0;
+    int kind, axes;
+    float field270, shiftX, shiftY, currentX, currentY, limitX, limitY, speedX, speedY, duration, field298, field29C, elapsed, field2A4, nearScale, farScale, range;
 };
 struct SpringPoint {
     Vector3 position, velocity, force;
     float mass;
     int field28;
     void* operator new[](unsigned size);
+    void addForce(const Vector3& v) { force.add(v); }
 };
 struct SpringSystem {
-    float field0, field4, field8, fieldC, field10;
+    Vector3 pull;
+    float fieldC, field10;
     SpringPoint *first, *second, *current, *next;
     int count;
     void* springs;
     int springCount;
+    const Vector3& position(int i) const { return current[i].position; }
+    inline void connect();
+    void setMass(int i, float mass) { if (mass < 0.0001f) first[i].mass = 0.0f; else first[i].mass = 1.0f / mass; }
+    float mass(int i) const { return current[i].mass == 0.0f ? 0.0f : 1.0f / current[i].mass; }
+    void setDamping(int i, float damping) { *(float*)&first[i].field28 = damping; }
+    void setPosition(int i, Vector3 position) { first[i].position = position; }
+    void setForce(int i, const Vector3& force) { current[i].force = force; }
 };
 struct SpringManager : Actor {
     int field264;
@@ -208,7 +240,8 @@ struct WaterActor : Actor {
     int field264;
     Mesh* mesh;
     float field26C, field270, field274;
-    int field278, field27C;
+    int field278;
+    unsigned field27C;
 };
 struct VideoPlayer {
     char field0[8];
@@ -253,7 +286,7 @@ inline void* SpringPoint::operator new[](unsigned size) { return __nwa__FUiPCci(
 struct Layer;
 struct Widget;
 struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first() const { return count ? firstChild : 0; } Widget* last() const { return count ? lastChild : 0; } };
-struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } };
+struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
 struct Vector2 { float x, y; Vector2() {} inline Vector2(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
 struct Widget;
 extern "C" {
@@ -746,18 +779,70 @@ inline void Parser::read(ByteColor& color) {
     read(&packed);
     color = PackedColor(packed);
 }
+struct ActorMethodsAt608 {
+    char field0[608];
+#define UNUSED16(a) UNUSED4(a##w) UNUSED4(a##x) UNUSED4(a##y) UNUSED4(a##z)
+    UNUSED16(a) UNUSED16(b) UNUSED16(c) UNUSED4(d) virtual void d4(); virtual void d5();
+    virtual void finish();
+    UNUSED16(e) UNUSED16(f) UNUSED4(g) UNUSED4(h) virtual void h4();
+    virtual void refresh(const MatrixData* parent);
+};
+struct DrawManager { char field0[12496]; int state; };
+struct DrawMethods { char field0[12620]; UNUSED4(a) UNUSED4(b) virtual void c1(); virtual void begin(int state, float value, int, int); };
+struct WaterMesh { char field0[88]; UNUSED16(a) UNUSED16(b) UNUSED16(c) virtual void create(Actor* owner, int columns, int rows); virtual void setMaterial(int material);
+    virtual void c1(); virtual void c2(); virtual void disturb(const Vector3& point, float strength); };
+struct Contact { char field0[24]; Vector3 point; };
+extern "C" {
+void GetViewport__C4viewRiN31(const void*, int&, int&, int&, int&);
+void ENG_GetResolution__FRiRi(int&, int&);
+float x_sin__Ff(float);
+float x_cos__Ff(float);
+float x_atan2__Fff(float, float);
+float x_frand__Fff(float, float);
+ActorCamera* Camera__6CLevelCFi(const ActorLevel*, int);
+int fn_80050A00(const ActorLevel*);
+void fn_800EE864(SpringSystem*);
+void fn_800DDAAC(ActorCamera*, float, float);
+int size__Q25x_std102list(const void*);
+void SetRotations__6CActorFRC7radian3(Actor*, const Vector3&);
+void AddPhysics__6CActorFv(Actor*);
+}
+inline void Actor::refreshMatrix() {
+    if (matrixDirty) {
+        ((ActorMethodsAt608*)this)->refresh(parent ? Refresh__6CActorCFv(parent) : 0);
+        matrixDirty = 0;
+    }
+}
+inline float dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline float distanceSquared(const Vector3& a, const Vector3& b) { Vector3 away = b - a; return dot(away, away); }
+inline float squareLength(const Vector3& a) { return dot(a, a); }
+inline float square(float a) { return a * a; }
+inline float distanceBetween(const Vector3& a, const Vector3& b) { Vector3 away(a.x - b.x, a.y - b.y, a.z - b.z); return away.x * away.x + away.y * away.y + away.z * away.z; }
+inline float length(const Vector3& a) { return x_sqrt__Ff(dot(a, a)); }
+inline Vector3 operator/(const Vector3& a, float b) { return a * (1.0f / b); }
+inline Vector3& operator+=(Vector3& a, const Vector3& b) { a.set(a.x + b.x, a.y + b.y, a.z + b.z); return a; }
+inline Vector3& operator-=(Vector3& a, const Vector3& b) { a.set(a.x - b.x, a.y - b.y, a.z - b.z); return a; }
+inline Vector3 operator-(const Vector3& a) { return Vector3(-a.x, -a.y, -a.z); }
+inline Vector3& operator*=(Vector3& a, float b) { a.x *= b; a.y *= b; a.z *= b; return a; }
+inline void Actor::setVelocity(const Vector3& value) { if (!physics) AddPhysics__6CActorFv(this); physics->setVelocity(value); }
+inline void SpringSystem::connect() {
+    fn_800EE864(this);
+    x_memcpy_pointer(second, first, count * sizeof(SpringPoint));
+}
 
 extern "C" {
 void fn_800EC998(ScreenFlash* self, float seconds);
+void fn_800ECABC(ScreenFlash* self);
 ScreenFlash* fn_800ECDD8(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h, const void* camera);
 void fn_800ECEA4(ScreenFlash* self, int flags);
 void fn_800ECED4(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h);
+void fn_800ECF78(ScreenShake* self, float seconds);
 Actor* fn_800ED340(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h);
 void fn_800ED404(ScreenShake* self, int flags);
 void fn_800ED434(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h);
-void fn_800ED4F4(SpringManager*);
-void fn_800ED738(SpringManager*);
-void fn_800EDB64(SpringManager*);
+void fn_800ED4F4(SpringManager* self);
+void fn_800ED738(SpringManager* self);
+void fn_800EDB64(SpringManager* self);
 Actor* fn_800EDE3C(const char* name, const char* a, const char* b);
 Actor* fn_800EDE84(SpringManager* self, const char* name, const char* a, const char* b);
 void fn_800EDEDC(SpringManager* self, int flags);
@@ -787,6 +872,8 @@ void fn_800EF12C(VideoActor* self, int flags);
 void fn_800EF1E4(VideoActor* self);
 void fn_800EF274(Actor* self);
 bool fn_800EF2A0(const VideoActor* self);
+void fn_800EF35C(WaterActor* self);
+int fn_800EF4FC(WaterActor* self, int, const Contact* contact);
 char* fn_800EF664();
 Actor* fn_800EF670(const char* name, const char* a, const char* b);
 Actor* fn_800EF6B8(WaterActor* self, const char* name, const char* a, const char* b);
@@ -928,7 +1015,38 @@ void fn_800EC998(ScreenFlash* self, float seconds) {
 }
 
 // 0x800ECABC fn_800ECABC
-void fn_800ECABC() {}
+void fn_800ECABC(ScreenFlash* self) {
+    ActorCamera* camera = ((Actor*)self)->level->camera;
+    if ((camera || !self->camera) && self->phase && (!self->camera || camera == self->camera)) {
+        float level = self->level;
+        if (self->field298 > 0.0f) {
+            float range = self->field298 * self->field298;
+            float distance = distanceBetween(camera->position, ((Actor*)self)->position);
+            if (!(distance <= range)) return;
+            level *= (range - distance) / range;
+        }
+        int left, top, right, bottom;
+        if (camera) {
+            camera->refreshMatrix();
+            GetViewport__C4viewRiN31(camera->view, left, top, right, bottom);
+        } else {
+            int width, height;
+            ENG_GetResolution__FRiRi(width, height);
+            left = 0;
+            right = width;
+            top = 0;
+            bottom = height;
+        }
+        float width = right - left;
+        float height = bottom - top;
+                ByteColor color(self->red * 255.0f, self->green * 255.0f, self->blue * 255.0f, level * 255.0f, 0);
+        float depth = 0.0f;
+        ((DrawMethods*)_g_pMaterialManager)->begin(((DrawManager*)_g_pMaterialManager)->state, depth, 0, 0);
+        fn_80011F2C(0x05553533);
+        fn_80013184(color, color, color, color, left, top, depth, width, height);
+        fn_80011F2C(0x05335335);
+    }
+}
 
 // 0x800ECDD8 CScreenFlash::CScreenFlash
 ScreenFlash* fn_800ECDD8(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h, const void* camera) {
@@ -971,7 +1089,68 @@ void fn_800ECED4(ScreenFlash* self, float red, float green, float blue, float st
 }
 
 // 0x800ECF78 CScreenShake::Update
-void fn_800ECF78() {}
+void fn_800ECF78(ScreenShake* self, float seconds) {
+    if (self->duration >= 0.0f && self->elapsed >= self->duration) {
+        ((WidgetMethods*)self)->refresh();
+        return;
+    }
+    float scale = self->duration > 0.0f ? (self->duration - self->elapsed) / self->duration : 1.0f;
+    switch (self->kind) {
+    case 0: {
+        float step = seconds / (1.0f / 60.0f) * self->field270;
+        if (self->axes & 1) {
+            self->currentX += self->speedX * step;
+            if ((self->currentX > self->limitX && self->speedX > 0.0f) || (self->currentX < -self->limitX && self->speedX < 0.0f)) {
+                self->speedX = -self->speedX;
+                self->limitX = x_frand__Fff(0.0f, 0.5f);
+            }
+            self->shiftX = self->currentX;
+        }
+        if (self->axes & 2) {
+            self->currentY += self->speedY * step;
+            if ((self->currentY > self->limitY && self->speedY > 0.0f) || (self->currentY < -self->limitY && self->speedY < 0.0f)) {
+                self->speedY = -self->speedY;
+                self->limitY = x_frand__Fff(0.0f, 0.5f);
+            }
+            self->shiftY = self->currentY;
+        }
+        break;
+    }
+    case 1: {
+        float angle = self->elapsed * self->field270;
+        angle = (angle - (int)angle) * 3.14159265f * 4.0f;
+        if (self->axes & 1) self->shiftX = x_sin__Ff(angle) / 4.0f;
+        if (self->axes & 2) self->shiftY = x_cos__Ff(angle) / 4.0f;
+        break;
+    }
+    }
+    self->elapsed += seconds;
+    if (self->duration >= 0.0f && self->elapsed >= self->duration) {
+        self->shiftX = 0.0f;
+        self->shiftY = 0.0f;
+    }
+    for (int i = 0; i < fn_80050A00(self->level); ++i) {
+        ActorCamera* camera = Camera__6CLevelCFi(self->level, i);
+        bool reached = true;
+        if (self->range != 0.0f) {
+            float range = self->range * self->range;
+            float distance = distanceSquared(camera->position, self->position);
+            if (distance <= range) {
+                float value = self->nearScale;
+                if (self->farScale != value) {
+                    if (self->farScale < value) value = self->farScale + (value - self->farScale) * ((range - distance) / range);
+                    else value = value + (self->farScale - value) * (distance / range);
+                }
+                scale *= value;
+            } else reached = false;
+        } else scale *= self->nearScale;
+        if (reached) {
+            self->shiftX *= scale;
+            self->shiftY *= scale;
+            fn_800DDAAC(camera, self->shiftX, self->shiftY);
+        }
+    }
+}
 
 // 0x800ED340 CScreenShake::CScreenShake
 Actor* fn_800ED340(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
@@ -990,37 +1169,120 @@ void fn_800ED404(ScreenShake* self, int flags) {
 // 0x800ED434 CScreenShake::Initialize
 void fn_800ED434(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
     self->kind = kind;
-    self->field26C = b;
-    self->field274 = 0.0f;
-    self->field278 = 0.0f;
+    self->axes = b;
+    self->shiftX = 0.0f;
+    self->shiftY = 0.0f;
     self->field270 = f;
-    self->field28C = 0.1f;
-    self->field290 = 0.1f;
-    self->field294 = a;
-    self->field2A0 = 0.0f;
+    self->speedX = 0.1f;
+    self->speedY = 0.1f;
+    self->duration = a;
+    self->elapsed = 0.0f;
     self->field298 = 0.0f;
     self->field29C = 0.0f;
-    self->field2A8 = c;
-    self->field2AC = d;
-    self->field2B0 = e;
+    self->nearScale = c;
+    self->farScale = d;
+    self->range = e;
     if (self->kind == 0) {
-        self->field284 = x_frand__Fff(0.0f, 0.5f);
-        self->field288 = x_frand__Fff(0.0f, 0.5f);
-        self->field27C = 0.0f;
-        self->field280 = 0.0f;
+        self->limitX = x_frand__Fff(0.0f, 0.5f);
+        self->limitY = x_frand__Fff(0.0f, 0.5f);
+        self->currentX = 0.0f;
+        self->currentY = 0.0f;
     }
     self->order = -128;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
 // 0x800ED4F4 CSpringManager::SetupSprings
-void fn_800ED4F4(SpringManager*) {}
+void fn_800ED4F4(SpringManager* self) {
+    self->field2AC = 0;
+    fn_800EE790(&self->system, size__Q25x_std102list(self->list));
+    RegisteredIt it;
+    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) {
+        RegisteredActor* registered = *it;
+        float mass = registered->fieldC;
+        if (mass == -1.0f) mass = self->field2A4;
+        self->system.setMass(registered->point, mass);
+        float damping = (*it)->field8;
+        if (damping == -1.0f) damping = self->field2A0;
+        self->system.setDamping((*it)->point, damping);
+        self->system.setPosition((*it)->point, (*it)->actor->position);
+    }
+    self->system.connect();
+    self->system.fieldC = self->field298;
+    self->system.pull = self->level->gravity * self->field29C / 60.0f;
+    self->system.field10 = self->field2B4;
+}
 
 // 0x800ED738 CSpringManager::ApplyForcesToActors
-void fn_800ED738(SpringManager*) {}
+static inline float pitchOf(const Vector3& v) { float flat = x_sqrt__Ff(v.x * v.x + v.z * v.z); return -x_atan2__Fff(v.y, flat); }
+void fn_800ED738(SpringManager* self) {
+    RegisteredIt it;
+    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) {
+        Vector3 before, position, after, along;
+        float pitch = 0.0f, yaw = 0.0f, flat;
+        int neighbours = 0;
+        unsigned point = (*it)->point;
+        Actor* actor = (*it)->actor;
+        position = self->system.position(point);
+        actor->setDelta(position - actor->position);
+        if (point) {
+            before = self->system.position(point - 1);
+            neighbours |= 1;
+        }
+        if (point + 1 < (unsigned)size__Q25x_std102list(self->list)) {
+            after = self->system.position(point + 1);
+            neighbours |= 2;
+        }
+        switch (neighbours) {
+        case 1:
+            along = position - before;
+            pitch = pitchOf(along);
+            yaw = -x_atan2__Fff(along.x, along.z);
+            break;
+        case 2:
+            along = after - position;
+            pitch = pitchOf(along);
+            yaw = -x_atan2__Fff(along.x, along.z);
+            break;
+        case 3: {
+            along = position - before;
+            float pitchBefore = pitchOf(along);
+            float yawBefore = x_atan2__Fff(along.x, along.z);
+            along = after - position;
+            float pitchAfter = pitchOf(along);
+            float yawAfter = x_atan2__Fff(along.x, along.z);
+            pitch = (pitchBefore + pitchAfter) / 2.0f;
+            yaw = (-yawBefore - yawAfter) / 2.0f;
+            break;
+        }
+        }
+        Vector3 rotations(pitch, -yaw, 0.0f);
+        SetRotations__6CActorFRC7radian3(actor, rotations);
+        actor->setVelocity(Vector3(0.0f, 0.0f, 0.0f));
+    }
+}
 
 // 0x800EDB64 CSpringManager::ApplyPassengerForcesToSprings
-void fn_800EDB64(SpringManager*) {}
+void fn_800EDB64(SpringManager* self) {
+    RegisteredIt it;
+    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) {
+        Actor* actor = (*it)->actor;
+        Vector3 force;
+        force.clear();
+        unsigned point = (*it)->point;
+        if (actor->passengerCount()) {
+            float mass = self->system.mass(point);
+            if (mass != 0.0f) {
+                force.set(0.0f, -self->field2B8, 0.0f);
+                if (point > 1) self->system.setForce(point - 2, force * 0.3f);
+                if (point) self->system.setForce(point - 1, force * 0.7f);
+                self->system.setForce(point, force);
+                if (point < (unsigned)size__Q25x_std102list(self->list) - 1) self->system.setForce(point + 1, force * 0.7f);
+                if (point < (unsigned)size__Q25x_std102list(self->list) - 2) self->system.setForce(point + 2, force * 0.3f);
+            }
+        }
+    }
+}
 
 // 0x800EDE3C fn_800EDE3C
 Actor* fn_800EDE3C(const char* name, const char* a, const char* b) {
@@ -1121,7 +1383,29 @@ void fn_800EE210(SpringManager* self, float seconds) {
 void fn_800EE2F4() {}
 
 // 0x800EE2F8 CSpringSystem::ApplyForces
-void fn_800EE2F8(SpringSystem* self, SpringPoint* points) {}
+void fn_800EE2F8(SpringSystem* self, SpringPoint* points) {
+    Vector3 force, velocity, along;
+    int i;
+    for (i = 0; i < self->count; ++i) {
+        if (points[i].mass != 0.0f) points[i].force.add(self->pull, 1.0f / points[i].mass);
+        points[i].force += points[i].velocity * -self->fieldC;
+    }
+    for (i = 0; i < self->springCount; ++i) {
+#define SPRING ((Spring*)self->springs)[i]
+        SpringPoint& first = points[SPRING.first];
+        SpringPoint& second = points[SPRING.second];
+        along = first.position - second.position;
+        float distance = length(along);
+        float strength = distance - SPRING.length;
+        velocity = first.velocity - second.velocity;
+        strength = -(strength * SPRING.strength + dot(velocity, along) * SPRING.damping / distance);
+        force = along / distance;
+        force = force * strength;
+        force *= self->field10;
+        first.force = first.force + force;
+        second.force = second.force - force;
+    }
+}
 
 // 0x800EE678 CSpringSystem::Integrate
 void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* rate, SpringPoint* to) {
@@ -1176,9 +1460,9 @@ SpringSystem* fn_800EE9B4(SpringSystem* self) {
     self->count = 0;
     self->springCount = 0;
     self->fieldC = 0.4f;
-    self->field0 = 0.0f;
-    self->field4 = -0.02f;
-    self->field8 = 0.0f;
+    self->pull.x = 0.0f;
+    self->pull.y = -0.02f;
+    self->pull.z = 0.0f;
     self->field10 = 5.0f;
     return self;
 }
@@ -1386,10 +1670,42 @@ void CVideoActor::Render() {
 extern "C" {
 
 // 0x800EF35C CWaterActor::Setup
-void fn_800EF35C() {}
+void fn_800EF35C(WaterActor* self) {
+    Setup__6CActorFv(self);
+    if (fn_800D2ACC(self)) {
+        Mesh* water = fn_801F7AA8();
+        if (water) {
+            if (self->size.z > self->size.x) ((WaterMesh*)water)->create(self, (int)(self->field27C * self->size.x / self->size.z + 0.5f), self->field27C);
+            else ((WaterMesh*)water)->create(self, self->field27C, (int)(self->field27C * self->size.z / self->size.x + 0.5f));
+            self->mesh = fn_800D2ACC(self);
+            ((WaterMesh*)water)->setMaterial(self->mesh->materialIndex(0));
+            fn_800FADD8((Geometry*)self->geometry, water);
+        }
+        SetCollides__6CActorFi(self, 0);
+    } else SetCollides__6CActorFi(self, 0);
+}
 
 // 0x800EF4FC fn_800EF4FC
-void fn_800EF4FC() {}
+static inline void transform(const float* m, const Vector3* from, Vector3* to, int count) {
+    float m00 = m[0], m10 = m[4], m20 = m[8], m30 = m[12];
+    float m01 = m[1], m11 = m[5], m21 = m[9], m31 = m[13];
+    float m02 = m[2], m12 = m[6], m22 = m[10], m32 = m[14];
+    int i = 0;
+    do {
+        float x = from[i].x, y = from[i].y, z = from[i].z;
+        to[i].set(m00 * x + m10 * y + m20 * z + m30, m01 * x + m11 * y + m21 * z + m31, m02 * x + m12 * y + m22 * z + m32);
+    } while (++i < count);
+}
+int fn_800EF4FC(WaterActor* self, int, const Contact* contact) {
+    Mesh* mesh = fn_800D2ACC(self);
+    if (mesh && *(int*)mesh->field0 == 3) {
+        Vector3 point;
+        self->refreshMatrix();
+        transform(self->world, &contact->point, &point, 1);
+        ((WaterMesh*)mesh)->disturb(point, self->field274);
+    }
+    return 0;
+}
 
 // 0x800EF664 fn_800EF664
 char* fn_800EF664() { return lbl_802A6330; }
