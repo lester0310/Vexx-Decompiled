@@ -20,7 +20,8 @@ class CCollisionSubspace
 public:
     void SetActors(const CLevel& level, int mask);
 
-    char pad[0x18];
+    vector3 m_Min; // 0x00
+    vector3 m_Max; // 0x0C
     ActorArray m_Actors; // 0x18
 };
 
@@ -32,22 +33,22 @@ void CCollisionSubspace::SetActors(const CLevel& level, int mask)
 
 struct CylinderShape
 {
-    char pad[56];
+    char part[56]; // CCollisionPart
     vector3 size; // 56: full width, height and depth
 };
 
-// Signed distance from a local point to an upright cylinder (negative inside).
-// Shapes whose width and depth differ are not cylinders and give 0.
+// CCylinderCollisionPart::SignedDistanceToBoundary: distance from a local point to an upright
+// cylinder (negative inside). Shapes whose width and depth differ are not cylinders and give 0.
 extern "C" float fn_80122884(const CylinderShape* self, const vector3& point)
 {
     float distance;
     const vector3& size = self->size;
     if (size.X == size.Z) {
         float radius = size.X * 0.5f;
-        float halfHeight = size.Y * 0.5f;
-        float above = point.Y - halfHeight;
-        float below = -point.Y - halfHeight;
-        float outside = x_sqrt(point.X * point.X + point.Z * point.Z) - radius;
+        distance = point.X * point.X + point.Z * point.Z;
+        float above = point.Y - size.Y * 0.5f;
+        float below = -point.Y - size.Y * 0.5f;
+        float outside = x_sqrt(distance) - radius;
         if (outside <= 0.0f) {
             if (above >= 0.0f)
                 distance = minFloat(above, -outside);

@@ -1641,6 +1641,7 @@ Evidence: [audio_driver](../units/audio_driver/index.md), [audio_platform](../un
 
 | Symptom | Cause | Lever |
 |---|---|---|
+| A value that is loaded, compared and then scaled before a call keeps its FPR (`fmuls f31,f31,f11`), ours scales into the register of the constant | The constant has its last use in that product, because the product is scheduled last | Compute another sum before the values that share the constant, and hold it in a variable that is set again later (`distance = x * x + z * z;` ... `distance = result`): its extra move raises the priority of its loads (`collision_subspace`) |
 | One function with a saved FPR has a frame 8 bytes too small, its neighbours match | `-mps-float` is missing, and a wrong buffer size in a neighbour hides it | Test the flag before any shape. Suspect odd buffer sizes (260 instead of 256) |
 | `ori rX,rX,8` where ours has `addi rX,rX,8`, in the size of a header plus an array | The size was written with `count - 1` | `sizeof(Pool) + (count - 1) * sizeof(Item)` for a struct that ends in `Item items[1]` |
 | The size of an allocation is computed in both branches of the allocator test | The size is an expression in each branch, not an inline parameter | Write the conditional out: `!allocator ? new char[n * size] : allocator->allocate(n * size)` |

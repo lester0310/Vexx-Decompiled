@@ -950,6 +950,7 @@ game/collision_part_test.cpp:
 
 game/collision_subspace.cpp:
 	.text       start:0x80122848 end:0x801229DC
+	.rodata     start:0x8026E304 end:0x8026E30C
 
 game/cylinder_collision_part.cpp:
 	.text       start:0x801229DC end:0x80122B8C
