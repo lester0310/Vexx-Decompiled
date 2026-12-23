@@ -192,10 +192,10 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
     case ITEM_TYPE_16:
     case ITEM_STREAM:
     case ITEM_TYPE_64:
-        if (again)
-            playState = PLAY_QUEUED_AGAIN;
-        else
+        if (!again)
             playState = PLAY_QUEUED;
+        else
+            playState = PLAY_QUEUED_AGAIN;
         break;
     case ITEM_TYPE_135: {
         DigitalParms* parms = object->parms;
@@ -252,11 +252,12 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
         int stride = (variances + 1) * sizeof(int);
         if (items > 0) {
             int offset = variances * sizeof(VARIANCE_IDVAL);
+            AudioInstance* instance;
             for (int i = 0; i < items; i++) {
-                AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
+                instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
                 if (instance) {
-                    instance->loopsLeft = instance->loops;
                     instance->field104 = field104 + 1;
+                    instance->loopsLeft = instance->loops;
                     list->push_back(instance);
                     instance->QueueInstance(AUDIO_NO_CHANNEL, false, list);
                 }
@@ -264,14 +265,15 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
             }
             bool onlyStreams = false;
             while (!list->empty() && !onlyStreams) {
-                InstanceList::iterator entry = list->begin();
+                InstanceList::iterator entry;
+                entry = list->begin();
                 onlyStreams = true;
                 while (entry != list->end() && onlyStreams) {
-                    AudioInstance* instance = *entry;
+                    instance = *entry;
                     if (instance->object->Info()->type != ITEM_STREAM) {
                         instance->playState = PLAY_STOPPED;
-                        onlyStreams = false;
                         list->erase(entry);
+                        onlyStreams = false;
                     } else {
                         instance->flags |= INSTANCE_IN_STREAM_LIST;
                         ++entry;
@@ -282,7 +284,10 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
                 delete list;
                 children = 0;
             }
-            playState = playState != PLAY_STOPPED ? PLAY_QUEUED_AGAIN : PLAY_QUEUED;
+            if (playState != PLAY_STOPPED)
+                playState = PLAY_QUEUED_AGAIN;
+            else
+                playState = PLAY_QUEUED;
             playState = PLAY_QUEUED;
         }
         break;
@@ -371,8 +376,9 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
             if (items > 0) {
                 int position = offset;
                 int i;
+                bool fits;
                 for (i = 0; i < items; i++) {
-                    bool fits = true;
+                    fits = true;
                     int* item = reinterpret_cast<int*>(numbers + position);
                     AudioInstance* candidate = *reinterpret_cast<AudioInstance**>(numbers + position);
                     if (!candidate || (candidate->object->Info()->flags & ITEM_FLAG_16)) {
@@ -421,30 +427,31 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
                     } else {
                         list = static_cast<InstanceList*>(started);
                     }
+                    int pick;
                     if (weighted) {
                         // The original chooses an item here and then does not play it.
-                        int pick = x_rand__Fv() % total;
-                        bool found = false;
-                        int index = -1;
-                        while (!found) {
-                            index++;
-                            if (!candidates[index]->field104) {
-                                pick -= weights[index];
+                        pick = x_rand__Fv() % total;
+                        fits = false;
+                        i = -1;
+                        while (!fits) {
+                            i++;
+                            if (!candidates[i]->field104) {
+                                pick -= weights[i];
                                 if (pick <= 0) {
-                                    found = true;
-                                    pick = index;
+                                    fits = true;
+                                    pick = i;
                                 }
                             }
                         }
                     } else {
-                        int pick = x_rand__Fv() % unused;
+                        pick = x_rand__Fv() % unused;
                         if (unused != count) {
                             int index = -1;
-                            int seen = -1;
-                            while (seen != pick) {
+                            i = -1;
+                            do {
                                 index++;
-                                if (!candidates[index]->field104) seen++;
-                            }
+                                if (!candidates[index]->field104) i++;
+                            } while (i != pick);
                             pick = index;
                         }
                         float chance = x_rand__Fv() * 4.656613e-10f;
@@ -488,8 +495,10 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
             int firstWeight = -1;
             if (items > 0) {
                 AudioInstance* instance;
-                for (int i = 0; i < items; i++) {
-                    bool fits = true;
+                int i;
+                bool fits;
+                for (i = 0; i < items; i++) {
+                    fits = true;
                     int* item = reinterpret_cast<int*>(numbers + offset);
                     instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
                     if (!instance || (instance->object->Info()->flags & ITEM_FLAG_16)) {
@@ -511,21 +520,22 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
                     offset += stride;
                 }
                 if (count) {
+                    int pick;
                     if (weighted) {
                         // The original chooses an item here and then does not play it.
-                        int pick = x_rand__Fv() % total;
-                        bool found = false;
-                        int index = -1;
-                        while (!found) {
-                            index++;
-                            pick -= weights[index];
+                        pick = x_rand__Fv() % total;
+                        fits = false;
+                        i = -1;
+                        while (!fits) {
+                            i++;
+                            pick -= weights[i];
                             if (pick <= 0) {
-                                found = true;
-                                pick = index;
+                                fits = true;
+                                pick = i;
                             }
                         }
                     } else {
-                        int pick = x_rand__Fv() % count;
+                        pick = x_rand__Fv() % count;
                         float chance = x_rand__Fv() * 4.656613e-10f;
                         instance = candidates[pick];
                         instance->field104 = field104 + 1;
@@ -550,7 +560,10 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
                             }
                         }
                     }
-                    playState = playState != PLAY_STOPPED ? PLAY_QUEUED_AGAIN : PLAY_QUEUED;
+                    if (playState != PLAY_STOPPED)
+                        playState = PLAY_QUEUED_AGAIN;
+                    else
+                        playState = PLAY_QUEUED;
                 }
                 GAME_DELETE_BYTES(weights);
                 GAME_DELETE_BYTES(candidates);
