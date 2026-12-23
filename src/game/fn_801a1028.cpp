@@ -3,8 +3,6 @@
 //
 // Owns .rodata 0x8027DE80-0x8027DEA0, so those constants must stay literals.
 
-#include "game/x_vector.hpp"
-
 class CActor;
 class CLevel;
 
@@ -93,10 +91,6 @@ public:
     bool Held(int button) const { return (lbl_8031FB30.m_pads[m_controller->m_port].m_held & button) != 0; }
 };
 
-struct CTextMessageEvent {
-    int m_code;
-};
-
 class CVexxTextMessage : public CActor {
 public:
     char pad264[616 - 612];
@@ -115,7 +109,19 @@ public:
     bool IsTimed() const { return m_needsButton == 0 || m_duration > 0.0f; }
 };
 
-typedef x_std::vector<CVexxTextMessage*> CMessages;
+// x_std::vector<CVexxTextMessage*>
+struct CMessages {
+    int m_allocator;
+    CVexxTextMessage** m_first;
+    CVexxTextMessage** m_last;
+    CVexxTextMessage** m_capacity;
+
+    CVexxTextMessage** begin() const { return m_first; }
+    CVexxTextMessage** end() const { return m_last; }
+    unsigned int size() const { return m_last - m_first; }
+    bool empty() const { return !(m_last > m_first); }
+    CVexxTextMessage* front() const { return *m_first; }
+};
 
 class CTextMessageHandler : public CActor {
 public:
@@ -184,9 +190,9 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
 
     if (m_Messages) {
         if (!self->m_message) {
-            if (m_Messages->begin() < m_Messages->end()) {
+            if (!m_Messages->empty()) {
+                self->m_message = m_Messages->front();
                 self->m_buttonReleased = 1;
-                self->m_message = *m_Messages->begin();
                 fn_800D29A0(self, self->m_message);
                 if (self->m_message->m_needsButton && self->m_level && Player__6CLevelCFi(self->m_level, 0)
                     && Player__6CLevelCFi(self->m_level, 0)->CanReleaseControl()) {
@@ -204,8 +210,7 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
             }
             if (self->m_message->m_done) {
                 if (self->m_message->m_listener.Exists() && !self->m_message->m_silent) {
-                    CTextMessageEvent event;
-                    event.m_code = 0;
+                    int event = 0;
                     __rf__17safe_ptrCFv(&self->m_message->m_listener)->OnEvent(50, 0, &event);
                 }
                 if (self->m_message->m_needsButton && self->m_message->m_restoresJoystick && self->m_level
@@ -220,15 +225,15 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
                     fn_80253484(m_Messages, found);
                 }
                 self->m_message = 0;
-                if (m_Messages->begin() < m_Messages->end()) {
+                if (!m_Messages->empty()) {
+                    self->m_message = m_Messages->front();
                     self->m_buttonReleased = 1;
-                    self->m_message = *m_Messages->begin();
                     while (self->m_message && self->m_message->m_canBeSkipped && m_Messages->size() > 1) {
                         fn_80253484(m_Messages, m_Messages->begin());
-                        if (m_Messages->begin() < m_Messages->end()) {
-                            self->m_message = *m_Messages->begin();
-                        } else {
+                        if (m_Messages->empty()) {
                             self->m_message = 0;
+                        } else {
+                            self->m_message = m_Messages->front();
                         }
                     }
                     if (self->m_message) {
@@ -258,8 +263,8 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
     case 0:
         if (self->m_message) {
             self->m_state = 1;
-            self->m_stateTime = 0.0f;
             self->m_slide = 0.0f;
+            self->m_stateTime = 0.0f;
         }
         break;
     case 1:
@@ -286,8 +291,8 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
             self->m_stateTime = self->m_slide * self->m_slideInTime;
         } else if (self->m_stateTime >= self->m_slideOutTime) {
             self->m_state = 0;
-            self->m_stateTime = 0.0f;
             self->m_slide = 0.0f;
+            self->m_stateTime = 0.0f;
         } else {
             self->m_slide = 1.0f - self->m_stateTime / self->m_slideOutTime;
         }
