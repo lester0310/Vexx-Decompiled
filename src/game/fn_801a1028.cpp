@@ -300,15 +300,17 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
     }
 
     if (self->m_state) {
-        float x = CosineInterpolate(self->m_startX, self->m_endX, self->m_slide);
-        float y = CosineInterpolate(self->m_startY, self->m_endY, self->m_slide);
-        x *= _g_JinxedGame->ScreenWidth();
-        y *= _g_JinxedGame->ScreenHeight();
+        float slideX = CosineInterpolate(self->m_startX, self->m_endX, self->m_slide);
+        float slideY = CosineInterpolate(self->m_startY, self->m_endY, self->m_slide);
+        float x = _g_JinxedGame->ScreenWidth() * slideX;
+        float y = _g_JinxedGame->ScreenHeight() * slideY;
         fn_801A2EEC(self, x, y);
+        float bottom = y + self->m_height - 1.0f;
+        float right = x + self->m_width - 1.0f;
         lbl_80320858 = (int)y;
-        lbl_80320860 = (int)(y + self->m_height - 1.0f);
+        lbl_80320860 = (int)bottom;
         lbl_8032085C = (int)x;
-        lbl_80320864 = (int)(x + self->m_width - 1.0f);
+        lbl_80320864 = (int)right;
         if (lbl_80320860 < 0) lbl_80320860 = 0;
         if (lbl_80320864 < 0) lbl_80320864 = 0;
         if (lbl_80320858 > _g_JinxedGame->ScreenHeight() - 1) lbl_80320858 = _g_JinxedGame->ScreenHeight() - 1;
