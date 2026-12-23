@@ -1249,10 +1249,10 @@
   },
   {
     "unit": "handlefootspherecollision_13cplayerobjectfrc10ccollisionf",
-    "matched": 2596,
+    "matched": 2948,
     "total": 2948,
-    "class": "register-matrix",
-    "notes": "NonMatching. Same 737 instructions except one swapped pair; frame 8 bytes too large and three saved registers rotated. Exact only with fake code (unused vector, impossible flag test), so not promoted. See units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md."
+    "class": "resolved",
+    "notes": "Matched 737/737 on 2026-12-22 with a stand-in block behind MATCHING_BUILD, approved by the project owner. See the unit page, section Exception."
   },
   {
     "unit": "sdk_ai",
