@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [ ] light_manager | 99.8% | 24/25 fn | 12.1 KB | next: `fn_800DE324` 99.7% (5.6 KB) | PS2 name: `CLightManager::GetPointLightsNearPoint` (high) | blocked: owner-decision
 - [ ] spring_system | 98.4% | 8/9 fn | 2.0 KB | next: `fn_800EE2F8` 96.3% (896 B) | PS2 name: `CSpringSystem::ApplyForces` (high)
 - [ ] morph_targets | 98.4% | 1/2 fn | 1016 B | next: `fn_800FBF80` 96.9% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] skeleton_stream | 92.5% | 1/3 fn | 2.2 KB | next: `fn_800F9750` 98.3% (1.5 KB) | PS2 name: `AnimationCompressor::DecompressBlock` (high)

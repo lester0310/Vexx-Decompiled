@@ -1283,11 +1283,11 @@
   },
   {
     "unit": "light_manager",
-    "matched": 24,
+    "matched": 25,
     "total": 25,
-    "class": "owner-decision",
-    "matched_functions": 24,
+    "class": "resolved",
+    "matched_functions": 25,
     "total_functions": 25,
-    "notes": "fn_800DE324 is exact only with a counter that nothing reads. Request in units/light_manager/index.md."
+    "notes": "Matched 2026-12-23. fn_800DE324 has an approved inferred counter. See units/light_manager/index.md."
   }
 ]

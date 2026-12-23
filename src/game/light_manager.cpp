@@ -406,6 +406,9 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
     }
     fn_802428C4(field18.first(), field18.last(), false);
     fn_80242820(&field18, count, false);
+    // INFERRED, NOT RECOVERED CODE: nothing reads this counter, and a port can drop it. Retail keeps two traces of a deleted
+    // variable: a zero of its own before `count = 0`, and the registers of `weighted` and `sum`. Its name and purpose are guesses.
+    int pairs = 0;
     if ((unsigned)nearest.size() > 4) {
         unsigned extra = found - 4;
         fn_802239A4(&tree, capacity * 4, 0);
@@ -426,6 +429,7 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
                     weight *= nearest[n].w / shown[n].w;
                     weight *= nearest[b].w / shown[b].w;
                     SortWeight(weight, n, b, 0);
+                    ++pairs;
                 }
             }
         }

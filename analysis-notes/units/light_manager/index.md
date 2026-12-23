@@ -1,8 +1,8 @@
 ---
 unit: game/light_manager
 symbol: light_manager
-status: open, waits for a decision of the project owner
-score: 24/25
+status: matched
+score: 25/25
 ---
 
 # light_manager
@@ -12,12 +12,11 @@ score: 24/25
 `CLight` and `CLightManager`: the light actors, the list of lights, and the choice of the (at most four) lights for a point.
 Range 0x800DDCA0-0x800E0D24, .rodata 0x80268800-0x80268A58. The .rodata has the bytes of retail.
 
-24 of 25 functions are exact. `fn_800DE324` (`CLightManager::GetPointLightsNearPoint` in the PS2 build, 1425 instructions) is
-1424/1425 with 20 differences. With the counter below it is exact, and then the whole unit is.
+All 25 functions are exact. `fn_800DE324` (`CLightManager::GetPointLightsNearPoint` in the PS2 build) needs the counter below.
 
 ## Request: a counter that nothing reads
 
-Status: **not decided**. The two lines are not in the source.
+Status: **approved by the project owner on 2026-12-23**, for this unit only. A comment in the source says that it is inferred.
 
 ```cpp
 fn_80242820(&field18, count, false);
@@ -56,10 +55,11 @@ its type and its purpose are guesses. The PS2 build shows no trace of it, but it
 
 - 2026-12-23: 24/25. `fn_800DE324` written from nothing to 1424/1425. `fn_800DFE60` is exact with vector operators, `fn_800DF968` has its constants in
   order, the .rodata is complete, and the choice of lights is a real pointer to member function. A trial with the counter was 25/25 with DOL SHA-1 OK.
+- 2026-12-23: matched, 25/25 (DOL SHA-1 OK, lint 0, 0 asm), with the approved counter.
 
 ## Blockers
 
-The decision above.
+None.
 
 ## Sources
 
