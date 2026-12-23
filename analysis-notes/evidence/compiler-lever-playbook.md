@@ -1744,3 +1744,16 @@ missing. Full list, with the exceptions that stay: [`2026-12-22-exception-rechec
 | `mr r4; addi r3; li r5` against `mr r4; li r5; addi r3`, with an increment after them | The increment was in the loop body or in the argument (`in++`) | Put it in the loop header: `for (...; ++i, ++in)` |
 | A zero has its own callee-saved register, while a counter that starts at 0 has another one | The counter is set later in the source, so cse did not merge them; the scheduler moves its `li` up | Declare `int block = 0;` right before its loop |
 | Object with a member size that is not its stack size (`mulli rN,13`, but 16 bytes apart on the stack) | A packed file record | `struct { char bytes[13]; }` and pointer arithmetic on it |
+
+## CodeWarrior: levers from the THP decoder (2026-12-22)
+
+Each made its function exact in `sdk_thp_dec` (GC/1.2.5). Details: [`units/sdk_thp_dec`](../units/sdk_thp_dec/index.md).
+
+| Symptom | Source lever |
+|---|---|
+| A loop over blocks differs in the index arithmetic (`fn_80219634`) | A `u8` loop index and `&buffer[i * 64]` |
+| Two saved special registers are in the wrong order (`fn_8021A420`) | Declare both in one declaration at function scope |
+| Fields of one byte, such as a table class and number, differ (`fn_80219C8C`) | Two `u8` locals, and the index built in two steps |
+| The additions of an address are in another order, and no pointer form gives it (`fn_8021A1D4`) | Add as integers: `*(u8*)(code + valPtr + (s32)values)` |
+| Registers differ in a function that inlines an asm helper (`fn_8021A52C`, `fn_8021BFB4`) | The number and order of locals, parameters and parameter copies in helper and caller decide them. Try copies such as `in = source` |
+| In code partly in asm, a "temporary" is always in the register of an asm variable | That code was probably in the same asm, with that variable. Assembly still needs its own approval |

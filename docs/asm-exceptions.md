@@ -111,7 +111,7 @@ Game code still needs approval function by function.
 | `sdk_ppc` | `fn_8001A300` | 2 of 2 | `mtfsb1` |
 | `sdk_thp_dec` | `fn_8021A420` | 10 of 67 | `mfspr`, `mtspr` (graphics quantization registers) |
 | `sdk_thp_dec` | `fn_802208B8` | 12 of 30 | `mtspr` (graphics quantization registers) |
-| `sdk_thp_dec` | `InverseDCTTop`, `InverseDCTBottom` (inline helpers in `fn_8021A52C`, `fn_8021BFB4` and `fn_8021DA40`) | 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... The rest of the three functions is C. |
+| `sdk_thp_dec` | `InverseDCTTop`, `InverseDCTBottom` (inline helpers in `fn_8021A52C`, `fn_8021BFB4` and `fn_8021DA40`) | 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... Also 57 and 58 ordinary instructions (`lwz`, `lhz`, `addi`, `add`, `or`, `cmpwi`, `bne`, `mtctr`, `bdnz`): the row and column loops, their pointers and the tests for empty rows. They stand between the paired-single instructions, whose values stay in registers over the whole loop, so they cannot move to C. The rest of the three functions is C. |
 
 ## SN Systems debugger stub
 
