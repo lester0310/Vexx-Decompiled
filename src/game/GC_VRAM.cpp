@@ -144,6 +144,15 @@ s32 fn_8000CAA4(x_bitmap* pBitmap)
 }
 
 // 0x8000CB58: fill in the GX texture and palette objects of a bitmap
+//
+// The two do { } while (0) blocks below are inferred, and the project owner approved them on 2026-12-22. They do not
+// change what the code does. They are here because retail's register order needs them:
+// - The compiler counts each use of a variable inside a loop twice when it decides which variable gets a register
+//   first, and a do { } while (0) is a loop to it, although it runs once.
+// - Retail has pTexture in r29, colors in r28, format in r27 and pTlut in r26. Without the blocks, colors comes last and
+//   the last three registers rotate. The first block moves colors up, the second keeps pTexture ahead of it.
+// The original most likely had macros here. Their names and exact extent are not in the binary: the second block could
+// also hold only the last GXInitTexObj or GXInitTexObjLOD call. Replace the blocks if the real macros are found.
 void fn_8000CB58(x_bitmap* pBitmap, s32 stage, GXTexObj* pTexture, GXTlutObj* pTlut, xbool* pUseTlut)
 {
     int minFilter;
@@ -155,8 +164,12 @@ void fn_8000CB58(x_bitmap* pBitmap, s32 stage, GXTexObj* pTexture, GXTlutObj* pT
         int colors = 1;
         if (s_FormatInfo[pBitmap->m_Format].BPP == 4)
             format = 8;
-        if (pBitmap->m_Format != x_bitmap::FMT_1 && pBitmap->m_Format != x_bitmap::FMT_15)
-            colors = 2;
+        // First inferred wrapper: see the comment above this function.
+        do
+        {
+            if (pBitmap->m_Format != x_bitmap::FMT_1 && pBitmap->m_Format != x_bitmap::FMT_15)
+                colors = 2;
+        } while (0);
         *pUseTlut = 1;
         GXInitTexObjCI(pTexture, pBitmap->GetPixelData(), pBitmap->GetWidth(), pBitmap->GetHeight(), format,
                        s_pVRAM->Stages[stage].WrapU, s_pVRAM->Stages[stage].WrapV, pBitmap->GetNMips() > 1,
@@ -207,22 +220,26 @@ void fn_8000CB58(x_bitmap* pBitmap, s32 stage, GXTexObj* pTexture, GXTlutObj* pT
         sharp = 0;
     }
 
-    if (pBitmap->GetNMips() > 1)
+    // Second inferred wrapper: see the comment above this function.
+    do
     {
-        u8 clampBias;
-        u8 edgeLOD;
-        if (!sharp)
+        if (pBitmap->GetNMips() > 1)
         {
-            clampBias = s_LODBias != 0.0f;
-            edgeLOD = 0;
+            u8 clampBias;
+            u8 edgeLOD;
+            if (!sharp)
+            {
+                clampBias = s_LODBias != 0.0f;
+                edgeLOD = 0;
+            }
+            else
+            {
+                clampBias = 1;
+                edgeLOD = 1;
+            }
+            GXInitTexObjLOD(pTexture, minFilter, 1, 0.0f, pBitmap->GetNMips() - 1, s_LODBias, clampBias, edgeLOD, 0);
         }
-        else
-        {
-            clampBias = 1;
-            edgeLOD = 1;
-        }
-        GXInitTexObjLOD(pTexture, minFilter, 1, 0.0f, pBitmap->GetNMips() - 1, s_LODBias, clampBias, edgeLOD, 0);
-    }
+    } while (0);
 }
 
 // 0x8000CF6C: load a registered bitmap as the texture of a stage

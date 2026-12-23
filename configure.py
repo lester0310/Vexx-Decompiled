@@ -388,7 +388,7 @@ config.libs = [
             Object(Matching, "game/platform_dvd_memory_bridge.cpp"),
             Object(Matching, "game/platform_gc_dvd_subsystem_suite.cpp"),
             Object(Matching, "game/GC_Video.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/GC_VRAM.cpp"),
+            Object(Matching, "game/GC_VRAM.cpp"),
             Object(Matching, "game/VRAM_GetRenderTargetSuggestedWidth.cpp"),
             Object(Matching, "game/VRAM_UnRegisterRenderTarget.cpp"),
             Object(Matching, "game/accum_timer.cpp"),

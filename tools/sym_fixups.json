@@ -3474,6 +3474,12 @@
    "fn_80008508"
   ]
  ],
+ "GC_VRAM.o": [
+  [
+   "UNREF__FRCQ25x_std84vector_",
+   "UNREF<>__FRCQ25x_std84vector<>"
+  ]
+ ],
  "level_entry_tasks.o": [
   [
    "_._10TaskVector",
