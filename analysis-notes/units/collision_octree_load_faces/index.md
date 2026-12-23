@@ -3,7 +3,7 @@ unit: game/collision_octree_load_faces
 symbol: fn_8011E4E4
 status: matched
 score: 125/125
-updated: 2026-12-18
+updated: 2026-12-22
 levers: []
 ---
 
@@ -16,6 +16,7 @@ Matched (125/125) with a documented asm-pin exception.
 ## Attempts
 
 - 2026-12-18: pin-removal probes (see Exception). Kept the pins by decision.
+- 2026-12-22: recheck: first forms with real classes, 49 of 125 instructions differ at best. Retail clears three words of a 32-byte local at the start and calls `fn_80247728` twice per face, on a second 16-byte local. The constraints stay.
 
 ## Exception: asm pins kept (2026-12-18)
 

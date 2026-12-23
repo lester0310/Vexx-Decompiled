@@ -4891,5 +4891,81 @@
    "_.tmp_0.175",
    "lbl_8031F4A0"
   ]
+ ],
+ "fn_8019b670.o": [
+  [
+   "_._9ItemOwner",
+   "fn_8019B670"
+  ],
+  [
+   "_vt.9ItemOwner",
+   "lbl_802B5510"
+  ],
+  [
+   "for_each__H2Z4ItemZQ25x_stdt9Destroyer1Z4Item_5x_stdPX01T1RCX11_X11",
+   "fn_802525E8"
+  ],
+  [
+   "_._Q25x_stdt11vector_base1Z4Item",
+   "fn_80252244"
+  ],
+  [
+   "_._6CActor",
+   "__dt__6CActorFv"
+  ]
+ ],
+ "fn_801a001c.o": [
+  [
+   "_._5Arena",
+   "fn_801A001C"
+  ],
+  [
+   "_vt.5Arena",
+   "lbl_802B7348"
+  ],
+  [
+   "_Q25x_std6string.m_EmptyData",
+   "m_EmptyData__Q25x_std6string"
+  ],
+  [
+   "Delete__Q25x_std6string",
+   "Delete__Q25x_std6stringFv"
+  ],
+  [
+   "_._9ArenaBase",
+   "fn_8019E768"
+  ]
+ ],
+ "x_string_cstr_ctor.o": [
+  [
+   "__Q25x_std6stringPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "_Q25x_std6string.m_EmptyData",
+   "m_EmptyData__Q25x_std6string"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ]
+ ],
+ "x_string_reserve.o": [
+  [
+   "reserve__Q25x_std6stringUi",
+   "reserve__Q25x_std6stringFUi"
+  ],
+  [
+   "_Q25x_std6string.m_EmptyData",
+   "m_EmptyData__Q25x_std6string"
+  ],
+  [
+   "Delete__Q25x_std6string",
+   "Delete__Q25x_std6stringFv"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ]
  ]
 }

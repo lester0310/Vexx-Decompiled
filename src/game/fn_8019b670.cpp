@@ -1,28 +1,42 @@
-// Vexx (GJXP51) - Span Area 1: fn_8019b670
-// Address: 0x8019B670 - 0x8019B6E4 (size 0x74)
-// Symbol: fn_8019B670 (fn_8019B670)
+// 0x8019B670 (0x74 bytes): destructor. The compiler destroys the vector and calls the base class.
+struct Item;
 
-extern "C" {
-extern void* lbl_802B5510;
-void fn_802525E8(void* allocator, void* begin, void* end, ...);
-void fn_80252244(void* vector, unsigned int flags);
-void __dt__6CActorFv(void* object, unsigned int flags);
+namespace x_std {
+template <class T> struct Destroyer {
+    void operator()(T& item);
+};
+template <class T, class Function> Function for_each(T* first, T* last, const Function& function);
+template <class T, class Function> inline void destroy(T* first, T* last, const Function& function) {
+    for_each(first, last, function);
+}
+template <class T> class vector_base {
+public:
+    ~vector_base();
+protected:
+    int allocator;
+    T* first;                               // 4
+    T* last;                                // 8
+    T* capacity;                            // 12
+};
+template <class T> class vector : public vector_base<T> {
+public:
+    ~vector() { destroy(first, last, Destroyer<T>()); }
+};
+}
 
-struct AllocData {
-    char alloc_byte;
-    char pad_alloc[7];
+class CActor {
+    char unknown0[608];
+public:
+    // 608: table of virtual functions
+    virtual ~CActor();
+};
+class ItemOwner : public CActor {
+public:
+    virtual void Update();                  // keeps the table of virtual functions in another file
+    virtual ~ItemOwner();
+private:
+    int unknown612[4];
+    x_std::vector<Item> items;              // 628
 };
 
-void fn_8019B670(void* object, unsigned int flags) {
-    AllocData alloc;
-    register void* obj asm("r29") = object;
-    *(void**)((char*)obj + 0x260) = &lbl_802B5510;
-    register void* vector asm("r30") = (char*)obj + 0x274;
-    alloc.alloc_byte = 0;
-    register unsigned int f asm("r28") = flags;
-    fn_802525E8(alloc.pad_alloc, *(void**)((char*)vector + 0x4),
-                *(void**)((char*)vector + 0x8), &alloc.alloc_byte);
-    fn_80252244(vector, 2);
-    __dt__6CActorFv(obj, f);
-}
-}
+ItemOwner::~ItemOwner() {}

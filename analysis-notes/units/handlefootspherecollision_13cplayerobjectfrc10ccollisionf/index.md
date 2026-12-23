@@ -36,6 +36,7 @@ It is exact with one stand-in block, see Exception.
 - 2026-12-22: matched, 737/737, with the stand-in block, approved by the project owner. The block is behind `MATCHING_BUILD`
   (defined for this unit in `configure.py`) and reads the byte at 96 through a cast, so `CCollision` has no guessed field.
   Without the define, the unit compiles to the same 737 opcodes in the same order; only registers and stack offsets differ.
+- 2026-12-22: recheck of the stand-in block: 39 differences without it. A plain block with two vectors, a range test on the byte (23 each), an unused reference (39) and unused copies (55) are not exact.
 
 ## Exception
 

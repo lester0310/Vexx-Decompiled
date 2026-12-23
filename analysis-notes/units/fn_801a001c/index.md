@@ -3,7 +3,7 @@ unit: game/fn_801a001c
 symbol: fn_801A001C
 status: matched
 score: 36/36
-updated: 2026-12-18
+updated: 2026-12-22
 levers: []
 ---
 
@@ -11,18 +11,13 @@ levers: []
 
 ## Summary
 
-Matched (36/36) with a documented asm-pin exception.
+Matched (36/36) with no asm pins.
 
 ## Attempts
 
 - 2026-12-18: pin-removal probes (see Exception). Kept the pins by decision.
+- 2026-12-22: **pins removed, 36/36.** A compiler-generated destructor: `safe_ptr<CActor>[4]` at 984, `x_std::string` at 912, base class. Exact at the first try. All gates pass (DOL SHA-1 OK).
 
-## Exception: asm pins kept (2026-12-18)
+## Exception: removed (2026-12-22)
 
-Decision: keep the source-level asm pins; no source change. AGENTS.md's no-pin rule
-covers new and edited source, so this unit stays as it is until it is edited.
-
-Pin `r0` on `start`. Retail uses record-form `addic. r0,r30,984`; no local form (six tried) reproduces it (140/144).
-
-Tracked in `tools/lint_fakes.py` (`LEGACY_PIN_EXCEPTIONS`). Session note:
-`analysis-notes/sessions/2026-12-18-lint-fakes-first-run.md`.
+The unit had asm pins, kept by decision on 2026-12-18. They are gone, and it is off the `LEGACY_PIN_EXCEPTIONS` list.

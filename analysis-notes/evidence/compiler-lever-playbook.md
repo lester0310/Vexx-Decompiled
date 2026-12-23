@@ -1723,3 +1723,18 @@ From `water_mesh_simulation` (59/59). See its [`index.md`](../units/water_mesh_s
   then scores the wrong code. Check also that the test version compiled.
 - **Comparing disassembly text:** make branch targets relative to the function's own start on both sides. Otherwise a size change in an earlier
   function shows up as false differences in the later ones.
+
+## Pins and barriers replaced by real classes (2026-12-22)
+
+Seven units that needed `register ... asm("rN")` or empty constraints match without them. In each, the pin replaced something real that was
+missing. Full list, with the exceptions that stay: [`2026-12-22-exception-recheck.md`](../sessions/2026-12-22-exception-recheck.md).
+
+| Symptom | What was missing | Source lever |
+|---|---|---|
+| A function stores a table address at 608, then destroys things and passes its second argument to another function | It is a destructor that the compiler wrote | Declare the members and the base class, and write `Arena::~Arena() {}`. Declare another virtual function first, so that the table stays in its own file (`fn_801a001c`, `fn_8019b670`) |
+| `addic. r0,rN,984` and a loop that counts down over 12-byte objects | An array member with a destructor | `safe_ptr<CActor> actors[4];` |
+| A zero byte is stored on the stack and its address passed, with a second byte for the result | An empty function object, built with `Destroyer<T>()` and returned by value from `for_each` | A class **without** a constructor, passed on by an inline function that takes `const Function&` (`fn_8019b670`) |
+| A value is loaded into an argument register before a null test, then a call follows that seems not to use it | The callee has one more parameter | Look at other callers of the function, and pass it (`fn_80193748`) |
+| The same null test is repeated, with `li r0,0` each time, and one pointer copy | An inline accessor | `int Kind() const { return IsNull() ? 0 : mode->kind; }` in every comparison (`fn_801b2c84`) |
+| `addi rA,rB,10; addi r3,rA,9` where ours gives `addi r3,rB,19` | The variable was changed in place | `count += 10;` on the parameter of an inline helper (`x_string_reserve`) |
+| A global is loaded before two stores that come first in the source | It was read earlier | Read it into a local before the stores (`x_string_reserve`) |

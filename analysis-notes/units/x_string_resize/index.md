@@ -3,7 +3,7 @@ unit: game/x_string_resize
 symbol: resize__Q25x_std6stringFUic
 status: matched
 score: 31/31
-updated: 2026-12-18
+updated: 2026-12-22
 levers: []
 ---
 
@@ -16,6 +16,7 @@ Matched (31/31) with a documented asm-pin exception.
 ## Attempts
 
 - 2026-12-18: pin-removal probes (see Exception). Kept the pins by decision.
+- 2026-12-22: recheck: about 300 more forms with the real class, all 1 pair off at best (`subf r5` and `mr r4`, 31 instructions). Signedness and return type of `x_memset`, helpers, named and reassigned counts do not change it. The pin stays.
 
 ## Exception: asm pins kept (2026-12-18)
 

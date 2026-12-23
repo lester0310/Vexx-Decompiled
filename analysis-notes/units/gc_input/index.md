@@ -47,3 +47,4 @@ GameCube controllers: polls the pads, queues events, drives the rumble motors.
     source does not have it: it needs the project owner's decision (compare the stand-in rule in `AGENTS.md`).
 - 2026-12-22: 22/22, promoted (DOL SHA-1 OK, lint 0 blocking, 0 asm). The project owner accepted the empty debug call as a stand-in:
   `ReportPadError` in `fn_80006DD4`. Its name and the choice of error -2 over -3 are guesses. Replace it if better evidence appears.
+- 2026-12-22: recheck of the stand-in: 70 of 72 without it. An unread local that reads the error (four forms) is exact too. It is no better evidence, so the approved stand-in stays.

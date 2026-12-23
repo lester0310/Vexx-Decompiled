@@ -3,7 +3,7 @@ unit: game/fn_8019e804
 symbol: fn_8019E804
 status: matched
 score: 26/26
-updated: 2026-12-18
+updated: 2026-12-22
 levers: []
 ---
 
@@ -11,18 +11,13 @@ levers: []
 
 ## Summary
 
-Matched (26/26) with a documented asm-pin exception.
+Matched (26/26) with no asm pins.
 
 ## Attempts
 
 - 2026-12-18: pin-removal probes (see Exception). Kept the pins by decision.
+- 2026-12-22: **pins removed, 26/26** with the parse-wrapper lever of the playbook. `a || b` in any form gives 9 or more differences. All gates pass (DOL SHA-1 OK).
 
-## Exception: asm pins kept (2026-12-18)
+## Exception: removed (2026-12-22)
 
-Decision: keep the source-level asm pins; no source change. AGENTS.md's no-pin rule
-covers new and edited source, so this unit stays as it is until it is edited.
-
-Pins `r30`, `r29`, `r31` on `s`, `p`, `res`. Without them 17/26; plain-parameter form also 17/26.
-
-Tracked in `tools/lint_fakes.py` (`LEGACY_PIN_EXCEPTIONS`). Session note:
-`analysis-notes/sessions/2026-12-18-lint-fakes-first-run.md`.
+The unit had asm pins, kept by decision on 2026-12-18. They are gone, and it is off the `LEGACY_PIN_EXCEPTIONS` list.

@@ -70,10 +70,9 @@ apply the same bar here.
 
 - New or edited game source is pure C++98: **no inline asm, no register pins
   (`register ... asm("rN")`), no empty asm constraints.**
-  - Legacy exceptions, kept by decision on 2026-12-18: nine matched units keep their
-    asm pins and constraints (listed in `LEGACY_PIN_EXCEPTIONS` in
-    `tools/lint_fakes.py`, each with an "Exception" section in its
-    `analysis-notes/units/<unit>/index.md`). Editing one of them means removing its
+  - Legacy exceptions, kept by decision on 2026-12-18: two matched units, `collision_octree_load_faces` and `x_string_resize`, keep their
+    asm pins and constraints (listed in `LEGACY_PIN_EXCEPTIONS` in `tools/lint_fakes.py`, each with an "Exception" section in its
+    `analysis-notes/units/<unit>/index.md`). Seven others were rewritten without pins on 2026-12-22. Editing one of them means removing its
     pins first. Any other unit with a pin is a violation.
   - Approved assembly exceptions, by decision on 2026-12-21: functions that were hand-written
     assembly in the original are listed, with evidence, in

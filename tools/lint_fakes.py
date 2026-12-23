@@ -88,11 +88,7 @@ RULES = [
 # not edited, so AGENTS.md's no-pin rule (new or edited source) does not require a change.
 # Any other unit that gains a pin or constraint is still reported as BLOCK.
 # Records: analysis-notes/units/<unit>/index.md, "Exception" sections.
-LEGACY_PIN_EXCEPTIONS = {
-    "collision_octree_load_faces", "fn_80193748", "fn_8019b670", "fn_8019e804",
-    "fn_801a001c", "fn_801b2c84", "x_string_cstr_ctor", "x_string_reserve",
-    "x_string_resize",
-}
+LEGACY_PIN_EXCEPTIONS = {"collision_octree_load_faces", "x_string_resize"}
 ASM_RULES = {"inline-asm", "register-asm", "empty-asm-constraint"}
 
 

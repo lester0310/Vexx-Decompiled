@@ -628,11 +628,7 @@ asm(
 );
 
 // 0x80003910: command without an action
-asm(
-    ".globl fn_80003910\n"
-    "fn_80003910:\n"
-    "    blr\n"
-);
+extern "C" void fn_80003910() {}
 
 // 0x80003914: command 6: acknowledge, report the stop and stay in the loop
 asm(

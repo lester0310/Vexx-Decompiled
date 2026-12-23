@@ -3,7 +3,7 @@ unit: game/fn_8019b670
 symbol: fn_8019B670
 status: matched
 score: 29/29
-updated: 2026-12-18
+updated: 2026-12-22
 levers: []
 ---
 
@@ -11,18 +11,13 @@ levers: []
 
 ## Summary
 
-Matched (29/29) with a documented asm-pin exception.
+Matched (29/29) with no asm pins.
 
 ## Attempts
 
 - 2026-12-18: pin-removal probes (see Exception). Kept the pins by decision.
+- 2026-12-22: **pins removed, 29/29.** A compiler-generated destructor. `~vector()` calls an inline `destroy(first, last, const Function&)`, which calls `for_each`. The function object is an empty class without a constructor, so `Destroyer<T>()` stores a zero byte. A constructor, or passing it by value, gives 3 to 7 differences. All gates pass (DOL SHA-1 OK).
 
-## Exception: asm pins kept (2026-12-18)
+## Exception: removed (2026-12-22)
 
-Decision: keep the source-level asm pins; no source change. AGENTS.md's no-pin rule
-covers new and edited source, so this unit stays as it is until it is edited.
-
-Pins `r29`, `r30`, `r28` on `obj`, `vector`, `f`. Without them 22/29; all 24 statement orders give 22/29.
-
-Tracked in `tools/lint_fakes.py` (`LEGACY_PIN_EXCEPTIONS`). Session note:
-`analysis-notes/sessions/2026-12-18-lint-fakes-first-run.md`.
+The unit had asm pins, kept by decision on 2026-12-18. They are gone, and it is off the `LEGACY_PIN_EXCEPTIONS` list.

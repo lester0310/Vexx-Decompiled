@@ -116,7 +116,7 @@ Game code still needs approval function by function.
 runs on the console. The original is one hand-written assembly file. The project owner approved
 0x800035C0 - 0x80004830 on 2026-12-22, and 0x80003380 - 0x800035C0 on the same day where assembly
 is the only way to match. For that part, C++ versions were compiled with ProDG and CodeWarrior first:
-neither gives these instructions. The seven functions that are a lone `blr` are C++. The approval does
+neither gives these instructions. The eight functions that are a lone `blr` are C++. The approval does
 not cover other SN library code (the next section has its own). Every function in the table is assembly in full. It is file-scope `asm`, because ProDG cannot compile a function
 without a prologue.
 
@@ -140,7 +140,6 @@ without a prologue.
 | `fn_800036EC` | 82 | two different epilogues, `r31` saved after the first exit |
 | `fn_80003834` | 49 | loads `r1`, never returns, branches to itself as a loop |
 | `fn_800038F8` | 6 | returns through `r30` without saving it |
-| `fn_80003910` | 1 | command table entry |
 | `fn_80003914` | 17 | returns through `r30`, reads `r31` unset |
 | `fn_80003958` | 17 | returns through `r30`, reads `r31` unset |
 | `fn_8000399C` | 21 | returns through `r30`, reads `r31` unset |
@@ -226,5 +225,5 @@ Then:
 5. Run every gate in `AGENTS.md`. `asmcheck.py` must report `0 asm instructions`
    plus the allowed count.
 
-Older asm pins in nine units are a separate decision; see `LEGACY_PIN_EXCEPTIONS`
+Older asm pins in two units are a separate decision; see `LEGACY_PIN_EXCEPTIONS`
 in [`tools/lint_fakes.py`](../tools/lint_fakes.py).

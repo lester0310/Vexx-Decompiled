@@ -57,3 +57,4 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
   r26/r28/r27 rotation, so the exception stays. Reason: that lever moves the load of a pooled float inside one block, which
   changes a live range by one instruction in `local-alloc`. Here the values are small integers without a load, they live across calls, so
   `global-alloc` orders them, and `colors` needs about twice its priority (217, and it must pass 258).
+- 2026-12-22: recheck: plain blocks instead of the loops give 8 differences of 261. The exception stays.
