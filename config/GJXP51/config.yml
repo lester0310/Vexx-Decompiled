@@ -91,3 +91,10 @@ add_relocations:
   - source: .text:0x8014BC0C
     type: ha
     target: DriverPointer__11AudioDriver
+  # CMachinePartFormula::ChannelValue (two overloads): the lfs is in code that another case shares, so dtk does not pair them.
+  - source: .text:0x80102DD0
+    type: ha
+    target: lbl_8026C6F0
+  - source: .text:0x80104A74
+    type: ha
+    target: lbl_8026C738
