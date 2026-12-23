@@ -14,6 +14,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_health_events | 99.9% | 2/3 fn | 188 B | next: `fn_800D416C` 99.8% (120 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] actor_collision_dispatch | 83.5% | 1/2 fn | 104 B | next: `fn_800D3EE8` 76.1% (72 B)
+- [ ] sdk_thp_dec | 82.9% | 15/19 fn | 29.3 KB | next: `fn_8021DA40` 99.0% (6.7 KB)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
 - [ ] fn_801b8430 | 71.8% | 0/1 fn | 1.5 KB | next: `fn_801B8430` 71.8% (1.5 KB)
 - [ ] fn_80166940 | 71.4% | 0/1 fn | 1.5 KB | next: `fn_80166940` 71.4% (1.5 KB) | PS2 name: `CVexxFireBallMode::LaunchFireBall` (high)
@@ -66,5 +67,4 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
 - [ ] actor_hierarchy_behavior_suite | 0.5% | 0/134 fn | 96.5 KB | next: `fn_800BA160` 4.0% (100 B) | PS2 name: `Trajectory::FindLaunchForTime` (high)
-- [ ] particle_effects_simulation | 0.4% | 1/29 fn | 31.2 KB | next: `fn_80221080` 33.3% (12 B)
 - [ ] AudioInstance | 0.0% | 0/35 fn | 31.0 KB | next: `BaseParentInstance__13AudioInstanceFv` 0.0% (20 B)
