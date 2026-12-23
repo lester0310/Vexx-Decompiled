@@ -251,6 +251,10 @@
   [
    "size__Q25x_std102list",
    "size__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
+  ],
+  [
+   "CPrecisePathFollower__IsEmpty",
+   "CPrecisePathFollower::IsEmpty"
   ]
  ],
  "mesh_animation_defaults.o": [

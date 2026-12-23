@@ -32,3 +32,9 @@ After the mesh split, recovered the mesh part setter, zero initializer, address 
     instead of `ctr` (`fn_800F3A08`).
   - `const char* line = text;` for a loop that advances: two variables that share one register raise the priority of that register (`fn_800F08A0`).
   - The PS2 name of an inlined helper gives its argument order (`DetermineTextPositionX__FfQ27CWidget17ContentLayoutTypePCciffi`).
+- 2026-12-22: wrote the screen flash, screen shake, spring simulation, water, skeleton and skeleton stream functions: 108/195 by `verify_unit.py`,
+  153/195 when the addresses of float `.rodata` constants are ignored. Still not exact: `fn_800ECABC`, `fn_800EE2F8`, `fn_800EF4FC`, `fn_800F413C`,
+  `fn_800F873C`, `fn_800F8950`, `fn_800F8BA8` and the older near misses. Not written: `fn_800F4B08`, `fn_800F5454`, `fn_800F6FA8`, `fn_800F94A4`, `fn_800F9750` and others.
+  - A block-local first value (`float pitchBefore`) instead of the outer variable ties the sum to the first operand's register (`fn_800ED738`).
+  - A non-`void` return type on `seekForm`/`seekChunk` and on a constructor helper restores the retail argument load order (`fn_800F452C`, `fn_800F7AF0`).
+  - Index through an inline `at(i)` that adds inside both branches, not `get()[i]` (`fn_800F8BA8`).
