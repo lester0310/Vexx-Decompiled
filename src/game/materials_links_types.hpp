@@ -15,7 +15,7 @@ struct LinkVector3 {
     float z;
 
     void Set(float value) { x = y = z = value; }
-    void Zero();
+    void SetAll(const float& value);
 };
 
 // Entry of a compiler-generated virtual table: the adjustment of `this`, and the function.
@@ -496,7 +496,7 @@ struct MorphExpression {
     int source;                          // 0x04
     float weights[4];                    // 0x08
 
-    void Clear();
+    void Clear(const float& weight);
 };
 
 struct CLinkEventMorphExpression : CLinkEvent {

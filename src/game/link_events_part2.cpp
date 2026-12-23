@@ -192,19 +192,27 @@ CLinkEventToSetShadowParameters* fn_8006C758(CLinkEventToSetShadowParameters* se
 }
 
 // CLinkEventToSetShadowParameters::Apply
+static inline void SetLimitsTo(CMaterialManager::ShadowState* shadows, float upper, float lower) {
+    shadows->upperLimit = upper;
+    shadows->lowerLimit = lower;
+}
+
+static inline void SetLimits(CMaterialManager::ShadowState* shadows, const float& upper, const float& lower) {
+    shadows->upperLimit = upper;
+    shadows->lowerLimit = lower;
+}
+
 void fn_8006C7AC(const CLinkEventToSetShadowParameters* self, CActor*, CActor*, CActor* target) {
     CMaterialManager::ShadowState* shadows = _g_pMaterialManager->shadows;
     if (!shadows)
         return;
     switch (self->action) {
     case 0:
-        shadows->upperLimit = self->upperLimit;
-        shadows->lowerLimit = self->lowerLimit;
+        SetLimitsTo(shadows, self->upperLimit, self->lowerLimit);
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB4C);
         break;
     case 1:
-        shadows->upperLimit = lbl_802606B8;
-        shadows->lowerLimit = lbl_802606BC;
+        SetLimits(shadows, lbl_802606B8, lbl_802606BC);
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB60);
         break;
     case 2:
