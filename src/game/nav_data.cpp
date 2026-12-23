@@ -240,18 +240,26 @@ void CNavData::TestLinkObstruction(CNavLink* link, CLevel* level) const {
         link->m_Blocked = 0;
 }
 
+inline vector3 operator/(const vector3& v, float divisor) { return v * (1.0f / divisor); }
+
+inline float LengthSquared(const vector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+
+inline float OffsetSquared(const vector3& a, const vector3& b) {
+    vector3 offset = a - b;
+    return LengthSquared(offset);
+}
+
 void CNavData::SetupNegotiatedLink(CNavLink* link, CLevel* level) const {
     int to = link->m_ToNode;
     CActor* closestActor = 0;
     vector3 start = NodeAt(link->m_FromNode)->Position();
     vector3 end = NodeAt(to)->Position();
-    vector3 center = (start + end) * 0.5f;
+    vector3 center = (start + end) / 2.0f;
     float closest = -1.0f;
-    for (ActorIterator it(level->m_Actors->begin()); it != ActorIterator(0); ++it) {
+    for (ActorIterator it(level->m_Actors->begin()); it.node; ++it) {
         CActor* actor = *it;
         if (actor->m_Collides && actor->HasPublicSetting(4)) {
-            vector3 offset = actor->m_Position - center;
-            float distance = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
+            float distance = OffsetSquared(actor->m_Position, center);
             if (distance < closest || closest < 0.0f) {
                 closestActor = actor;
                 closest = distance;
