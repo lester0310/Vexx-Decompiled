@@ -440,7 +440,7 @@ config.libs = [
             Object(NonMatching, "game/actor_grid_setup.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_grid_traversal.cpp"),
             Object(NonMatching, "game/actor_spatial_grid_morph_suite.cpp"),
-            Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp"),
+            Object(NonMatching, "game/actor_skeletal_anim_tail_suite.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/mesh_animation_defaults.cpp"),
             Object(Matching, "game/mesh_resource_time_events.cpp"),
             Object(NonMatching, "game/morph_targets.cpp", extra_cflags=["-mps-float"]),

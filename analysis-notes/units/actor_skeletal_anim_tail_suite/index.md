@@ -2,7 +2,7 @@
 unit: game/actor_skeletal_anim_tail_suite
 symbol: fn_800FA248
 status: pending
-score: 11/195
+score: 83/195
 updated: 2026-12-22
 levers: []
 ---
@@ -16,3 +16,7 @@ After the mesh split, recovered the mesh part setter, zero initializer, address 
 ## Attempts
 
 - 2026-12-22: Stock ProDG verify_unit.py --all 11/195 exact.
+- 2026-12-22: 83/195 by verify_unit, built with -mps-float (retail reserves 8 extra bytes per saved FPR). About 14 more match in every instruction but address their floats through this object's `.rodata`; they need the unit to own the retail constants. The range holds about a dozen original files (screen flash and shake, spring manager and system, text message, video actor, water actor, widget, alpha manager, skeleton stream, animation timer, geometry, mesh), so splitting by file is the route to promotion.
+- 2026-12-22: The PS2 build gives the store order of constructors and Initialize functions, including stores that a later store makes dead. Writing those dead stores too gave exact matches (CSpringManager::Initialize): flow.c removes them, but they change the order of the rest.
+- 2026-12-22: Resource handles are counted classes passed by value; the callee destroys the argument, so the caller shows only the copy (fn_800FA5FC, fn_800FA6AC, fn_800FB650).
+- 2026-12-22: Near: fn_800F3798 (one extra copy of the next sibling), fn_800F388C (retail keeps the vector address and does not fold +700 into the loads), fn_800F9464 (operand order of the last mullw), fn_800FB484 (needs a real constructor for the array loop).
