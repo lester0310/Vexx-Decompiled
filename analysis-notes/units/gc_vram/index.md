@@ -52,3 +52,8 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
     `UNREF<>__FRCQ25x_std84vector<>`. Without it the link fails with code 99 and no message, and the old `main.dol` stays.
 - 2026-12-22: 17/17, promoted (DOL SHA-1 OK, 0 asm). The project owner accepted the two `do { } while (0)` blocks in `fn_8000CB58`; a comment in the
   source explains them. `lint_fakes.py` still reports `do-while-0` for this unit, on purpose. Replace the blocks if the real macros are found.
+- 2026-12-22: tried the lever that matched `fn_801231F8` (`collision_cylinder_damage_bridge`) on `fn_8000CB58` without the two loops: named
+  constants for 1, 2, 9, 8 and 0.0f, const or not, at function or block scope, and named compared values. 44 forms, none changes the
+  r26/r28/r27 rotation, so the exception stays. Reason: that lever moves the load of a pooled float inside one block, which
+  changes a live range by one instruction in `local-alloc`. Here the values are small integers without a load, they live across calls, so
+  `global-alloc` orders them, and `colors` needs about twice its priority (217, and it must pass 258).
