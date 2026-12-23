@@ -14,7 +14,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] actor_health_events | 99.9% | 2/3 fn | 188 B | next: `fn_800D416C` 99.8% (120 B)
 - [ ] handlefootspherecollision_13cplayerobjectfrc10ccollisionf | 99.8% | 0/1 fn | 2.9 KB | next: `HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf` 99.8% (2.9 KB) | blocked: register-matrix
-- [ ] fn_8019c594 | 95.2% | 0/1 fn | 480 B | next: `fn_8019C594` 95.2% (480 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] actor_collision_dispatch | 83.5% | 1/2 fn | 104 B | next: `fn_800D3EE8` 76.1% (72 B)
 - [ ] fn_801a1028 | 71.9% | 0/1 fn | 2.2 KB | next: `fn_801A1028` 71.9% (2.2 KB) | PS2 name: `CTextMessageHandler::Update` (medium)
