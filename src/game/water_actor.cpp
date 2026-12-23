@@ -170,7 +170,8 @@ int fn_800EF4FC(WaterActor* self, int, const Contact* contact) {
     if (mesh && *(int*)mesh->field0 == 3) {
         Vector3 point;
         self->refreshMatrix();
-        transform(self->world, &contact->point, &point, 1);
+        const Vector3* from = &contact->point;
+        transform(self->world, from, &point, 1);
         ((WaterMesh*)mesh)->disturb(point, self->field274);
     }
     return 0;
