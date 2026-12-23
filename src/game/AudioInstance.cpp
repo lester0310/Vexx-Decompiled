@@ -1,9 +1,13 @@
 // AudioInstance: one playing (or ready to play) sound of the AAA audio library.
 //
 // The class is in audio_driver.hpp, with the other classes of the library. The functions are in the order of the retail code.
-// Not written yet: see analysis-notes/units/audioinstance/index.md.
+// A TODO line stands for each function that is not written yet. See analysis-notes/units/audioinstance/index.md.
 
 #include "game/audio_driver.hpp"
+
+// TODO 0x8013B9A8 (644 bytes): __ct__13AudioInstanceFiPv
+
+// TODO 0x8013BC2C (940 bytes): Destroy__13AudioInstanceFb
 
 // 0x8013BFD8 (252 bytes)
 AudioInstance::~AudioInstance() {
@@ -11,6 +15,16 @@ AudioInstance::~AudioInstance() {
     GAME_DELETE_BYTES(table);
     GAME_DELETE_BYTES(voices);
 }
+
+// TODO 0x8013C0D4 (776 bytes): Play__13AudioInstanceFib
+
+// TODO 0x8013C3DC (4040 bytes): StartPlayback__13AudioInstanceFb
+
+// TODO 0x8013D3A4 (536 bytes): PausePlayback__13AudioInstanceFv
+
+// TODO 0x8013D5BC (496 bytes): ResumePlayback__13AudioInstanceFv
+
+// TODO 0x8013D7AC (808 bytes): StopPlayback__13AudioInstanceFfb
 
 // 0x8013DAD4 (232 bytes): starts the items of a list that must play when the list stops
 void AudioInstance::PlayInstancesAtStop() {
@@ -37,6 +51,28 @@ void AudioInstance::PlayInstancesAtStop() {
     }
 }
 
+// TODO 0x8013DBBC (772 bytes): PurgePlaybackStatus__13AudioInstanceFv
+
+// TODO 0x8013DEC0 (3872 bytes): QueueInstance__13AudioInstanceFibPv
+
+// TODO 0x8013EDE0 (1564 bytes): PostLoadOperations__13AudioInstanceFb
+
+// TODO 0x8013F3FC (6752 bytes): UpdateInstancePlayStatus__13AudioInstanceFv
+
+// TODO 0x80140E5C (592 bytes): PlayQueuedInstance__13AudioInstanceFv
+
+// TODO 0x801410AC (820 bytes): SetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEfb
+
+// TODO 0x801413E0 (1200 bytes): SetVariance__13AudioInstanceFiiPib
+
+// TODO 0x80141890 (448 bytes): GetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEPf
+
+// TODO 0x80141A50 (824 bytes): Restore3DDefaultModulatorValue__13AudioInstanceF15AAA_3DPARM_NAME
+
+// TODO 0x80141D88 (1276 bytes): RestoreDefaultModulatorValue__13AudioInstanceF13AAA_PARM_NAME
+
+// TODO 0x80142284 (880 bytes): Set3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPvb
+
 // 0x801425F4 (272 bytes): copies one part of the 3D parameters, or all of them
 int AudioInstance::Get3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* values) {
     int result = AUDIO_OK;
@@ -55,6 +91,12 @@ int AudioInstance::Get3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* valu
     }
     return result;
 }
+
+// TODO 0x80142704 (468 bytes): FillEligibleList__13AudioInstanceFv
+
+// TODO 0x801428D8 (712 bytes): FillPlayingList__13AudioInstanceFiPv
+
+// TODO 0x80142BA0 (584 bytes): ResetListContentsBasedOnVariance__13AudioInstanceFv
 
 // 0x80142DE8 (284 bytes): are the object and all items of a list loaded?
 bool AudioInstance::AllPartsLoaded() {
@@ -152,6 +194,8 @@ AudioInstance* AudioInstance::GetProxyInstance() {
     }
     return reinterpret_cast<AudioInstance*>(numbers[variances * 2 + 0 * stride]);
 }
+
+// TODO 0x80143180 (420 bytes): fn_80143180
 
 // 0x80143324 (76 bytes)
 AudioInstance* ItemInstancePairManager::FindInstancePtrByID(int id) {
