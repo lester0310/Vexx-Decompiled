@@ -6447,6 +6447,8 @@ game/fn_801bb820.cpp:
 
 game/fn_801bb990.cpp:
 	.text       start:0x801BB990 end:0x801BC018
+	.rodata     start:0x80282AB0 end:0x80282AD8
+	.bss        start:0x8031EB28 end:0x8031EB38
 
 game/fn_801bc018.cpp:
 	.text       start:0x801BC018 end:0x801BC134
