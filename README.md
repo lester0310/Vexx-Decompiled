@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.jpg" alt="Vexxed banner: a raised clawed gauntlet crackling with lightning, framed in gold between Yabu's glowing eyes" width="100%">
+  <img src="docs/images/hero.jpg" alt="Vexx reaches forward with the Astani War Talons as Dark Yabu’s glowing eyes loom behind him." width="100%">
 </p>
 
 # Vexxed
