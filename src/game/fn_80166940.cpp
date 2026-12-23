@@ -84,6 +84,8 @@ struct CActor {
     vector3 m_aimPoint;      // 14388 (player only)
     int m_isAiming;          // 14400
 
+    void SetAimPoint(const vector3& point) { m_aimPoint = point; }
+
     const vector3& Position() const { return m_position; }
     bool IsDead() const { return m_health == 0 || m_health->m_health <= 0.0f; }
     vector3 Rotations() const {
@@ -253,7 +255,8 @@ extern "C" void fn_80166940(CVexxFireBallMode* self) {
         CCollisionSubspace space;
         space.Box().Set(self->m_player->Position(), 40.0f);
         SetActors__18CCollisionSubspaceFRC6CLeveli(&space, *level, 32);
-        self->m_search.Search(space.actors);
+        ActorArray& actors = space.actors;
+        self->m_search.Search(actors);
         CActor* fireball = CreateActor__6CLevelCFPCcPCc(level, "Fireball", lbl_802740E4);
         if (fireball) {
             const vector3& forward = ForwardInWorld__6CActorCFv(self->m_player);
@@ -282,7 +285,7 @@ extern "C" void fn_80166940(CVexxFireBallMode* self) {
             self->m_leftHand = 1;
             self->m_player->m_isAiming = 1;
             self->m_aimTime = 0.5f;
-            self->m_player->m_aimPoint = aim;
+            self->m_player->SetAimPoint(aim);
             vector3 position = self->m_player->Position();
             position.y += 0.3f;
             position += right * (self->m_leftHand ? -0.3f : 0.3f);
