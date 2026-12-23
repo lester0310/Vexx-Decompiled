@@ -193,15 +193,16 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
     case ITEM_LIST_138:
         if (!reloaded) {
             DigitalParms* parms = object->parms;
-            char* data = object->data;
+            char* numbers = object->data;
             int items = parms->NumberOfItems();
             int variances = parms->NumberOfVariances();
-            int stride = (variances + 1) * sizeof(int);
+            int stride = variances + 1;
             int offset = variances * sizeof(VARIANCE_IDVAL);
+            stride *= sizeof(int);
             volume = parms->volume;
             table = static_cast<int*>(GAME_NEW_BYTES(object->loadedSize));
-            x_memcpy_pointer(table, data, object->loadedSize);
-            char* numbers = reinterpret_cast<char*>(table);
+            x_memcpy_pointer(table, numbers, object->loadedSize);
+            numbers = reinterpret_cast<char*>(table);
             numbers += offset;
             for (int i = 0; i < items; i++) {
                 AudioInstance* instance;
@@ -219,15 +220,16 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
     case ITEM_TYPE_135: {
         DigitalParms* parms = object->parms;
         AudioInstance* first = 0;
-        char* data = object->data;
+        char* numbers = object->data;
         int items = parms->NumberOfItems();
         int variances = parms->NumberOfVariances();
-        int stride = (variances + 2) * sizeof(int);
+        int stride = variances + 2;
         int offset = variances * sizeof(VARIANCE_IDVAL);
+        stride *= sizeof(int);
         volume = parms->volume;
         table = static_cast<int*>(GAME_NEW_BYTES(object->loadedSize));
-        x_memcpy_pointer(table, data, object->loadedSize);
-        char* numbers = reinterpret_cast<char*>(table);
+        x_memcpy_pointer(table, numbers, object->loadedSize);
+        numbers = reinterpret_cast<char*>(table);
         numbers += offset;
         for (int i = 0; i < items; i++) {
             int id;
@@ -238,10 +240,10 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
             x_memcpy_pointer(numbers, &instance, 4);
             instance->list = this;
             if (instance->object->state == ITEM_LOADED && !first) {
+                SequencePosition* current = sequence = static_cast<SequencePosition*>(GAME_NEW_BYTES(sizeof(SequencePosition)));
                 first = instance;
-                sequence = static_cast<SequencePosition*>(GAME_NEW_BYTES(sizeof(SequencePosition)));
-                sequence->instance = first;
-                sequence->next = reinterpret_cast<SequenceEntry*>(numbers)->next;
+                current->instance = first;
+                current->next = reinterpret_cast<SequenceEntry*>(numbers)->next;
             }
             numbers += stride;
         }
@@ -254,7 +256,7 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
     case ITEM_LIST_131:
         if (!reloaded) {
             DigitalParms* parms = object->parms;
-            char* data = object->data;
+            char* numbers = object->data;
             int items = parms->NumberOfItems();
             int variances = parms->NumberOfVariances();
             int offset = variances * sizeof(VARIANCE_IDVAL);
@@ -263,20 +265,21 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
             stride *= sizeof(int);
             volume = parms->volume;
             table = static_cast<int*>(GAME_NEW_BYTES(object->loadedSize));
-            x_memcpy_pointer(table, data, object->loadedSize);
-            VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
-            char* numbers = reinterpret_cast<char*>(table);
-            int position = offset;
+            x_memcpy_pointer(table, numbers, object->loadedSize);
+            numbers = reinterpret_cast<char*>(table);
             numbers += offset;
+            VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
+            int position = offset;
             for (int i = 0; i < items; i++) {
                 int id = *reinterpret_cast<int*>(numbers);
                 bool fits = true;
                 ItemHeader* header = object->Info();
                 if (header->flags & ITEM_FLAG_1) {
-                    if (header->type == ITEM_LIST_130 || header->type == ITEM_LIST_129)
-                        fits = IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(table) + position + 8), header->Flag2());
+                    char* start = reinterpret_cast<char*>(table);
+                    if (object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_LIST_129)
+                        fits = IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(start + position + 8), header->Flag2());
                     else
-                        fits = IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(table) + position + 4), header->Flag2());
+                        fits = IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(start + position + 4), header->Flag2());
                 }
                 if (fits) {
                     AudioInstance* instance;
