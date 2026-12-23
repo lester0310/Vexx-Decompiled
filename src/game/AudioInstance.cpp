@@ -673,10 +673,12 @@ int AudioInstance::UpdateInstancePlayStatus() {
                 if (!PlatformPumpStreamingSound__FP13AudioInstance(this)) {
                     if (loops == 0) {
                         fn_8014D820(this);
-                        AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+                        DiskRequest request(this);
+                        AudioDriver::DriverPointer->AddRequest(request);
                     } else if (loopsLeft && --loopsLeft) {
                         fn_8014D820(this);
-                        AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+                        DiskRequest request(this);
+                        AudioDriver::DriverPointer->AddRequest(request);
                     } else {
                         PlatformEndStream__FP13AudioInstance(this);
                     }
@@ -774,7 +776,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
         case PLAY_STATE_3:
             if (AudioDriver::m_FrameTime >= time && AllPartsLoaded()) {
                 QueueInstance(channel, false, 0);
-                time.SetSeconds(0.0f);
+                time.Set(0, 0);
                 playState = PLAY_STATE_5;
             }
             break;
@@ -812,7 +814,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                     QueueInstance(AUDIO_NO_CHANNEL, false, 0);
                 else
                     QueueInstance(channel, false, 0);
-                if (copies == 1) time.SetSeconds(0.0f);
+                if (copies == 1) time.Set(0, 0);
                 playState = PLAY_STATE_5;
             }
             break;
@@ -823,7 +825,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                     if (loopsLeft > 1 || loops == 0)
                         SetNextStart();
                     else
-                        time.SetSeconds(0.0f);
+                        time.Set(0, 0);
                     playState = PLAY_STATE_5;
                 } else if (time == 0.0f) {
                     if (loopsLeft > 1 || loops == 0) SetNextStart();
@@ -842,7 +844,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                         playState = PLAY_STATE_3;
                     }
                 } else {
-                    if ((object->header.flags & ITEM_FLAG_2) && (object->header.flags & ITEM_FLAG_1)) {
+                    if ((object->Info()->flags & ITEM_FLAG_2) && (object->Info()->flags & ITEM_FLAG_1)) {
                         ResetListVariance();
                         ResetListContentsBasedOnVariance();
                     }
@@ -854,16 +856,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                 bool active = false;
                 while (!list->empty() && entry != list->end()) {
                     AudioInstance* instance = *entry;
-                    if (instance->State() == PLAY_STATE_1 || instance->State() == PLAY_STATE_2) {
-                        if (instance->object->state != ITEM_LOADED && instance->object->state != ITEM_NOT_LOADED) {
-                            active = true;
-                        } else if (object->header.type != ITEM_LIST_131) {
-                            active = true;
-                            instance->PlayQueuedInstance();
-                        }
-                        waiting = true;
-                        ++entry;
-                    } else {
+                    if (instance->State() != PLAY_STATE_1 && instance->State() != PLAY_STATE_2) {
                         int plays = instance->UpdateInstancePlayStatus();
                         if (!plays) {
                             instance->object->users--;
@@ -878,6 +871,15 @@ int AudioInstance::UpdateInstancePlayStatus() {
                             active = true;
                             ++entry;
                         }
+                    } else {
+                        if (instance->object->State() != ITEM_LOADED && instance->object->State() != ITEM_NOT_LOADED) {
+                            active = true;
+                        } else if (object->header.type != ITEM_LIST_131) {
+                            active = true;
+                            instance->PlayQueuedInstance();
+                        }
+                        waiting = true;
+                        ++entry;
                     }
                 }
                 if (list->empty()) {
@@ -895,7 +897,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                         } else {
                             playState = PLAY_STATE_8;
                             AudioDriver::DriverPointer->CallBack_Ended(this);
-                            if ((object->header.flags & ITEM_FLAG_2) && (object->header.flags & ITEM_FLAG_1)) {
+                            if ((object->Info()->flags & ITEM_FLAG_2) && (object->Info()->flags & ITEM_FLAG_1)) {
                                 ResetListVariance();
                                 ResetListContentsBasedOnVariance();
                             }
@@ -913,7 +915,8 @@ int AudioInstance::UpdateInstancePlayStatus() {
                         if (AudioDriver::DriverPointer->RoomForSoundMemory(instance->object->header.size) &&
                             PlatformCheckRoom__FUi(instance->object->header.size)) {
                             instance->object->state = ITEM_FIND_DATA;
-                            AudioDriver::DriverPointer->AddRequest(DiskRequest(instance));
+                            DiskRequest request(instance);
+                            AudioDriver::DriverPointer->AddRequest(request);
                         } else {
                             instance->PlayQueuedInstance();
                         }
@@ -932,13 +935,13 @@ int AudioInstance::UpdateInstancePlayStatus() {
                 if (playState != PLAY_STOPPED) playState = PLAY_STATE_8;
                 AudioDriver::DriverPointer->CallBack_Stopped(this);
                 SetModulatorValue(PARM_VOLUME, startVolume, true);
-                if ((object->header.flags & ITEM_FLAG_2) && (object->header.flags & ITEM_FLAG_1)) {
+                if ((object->Info()->flags & ITEM_FLAG_2) && (object->Info()->flags & ITEM_FLAG_1)) {
                     ResetListVariance();
                     ResetListContentsBasedOnVariance();
                 }
             } else {
-                InstanceList::iterator entry;
-                for (entry = list->begin(); entry != list->end(); ++entry) (*entry)->UpdateInstancePlayStatus();
+                InstanceList::iterator entry = list->begin();
+                for (; entry != list->end(); ++entry) (*entry)->UpdateInstancePlayStatus();
                 entry = list->begin();
                 while (!list->empty() && entry != list->end()) {
                     AudioInstance* instance = *entry;
@@ -983,7 +986,8 @@ void AudioInstance::PlayQueuedInstance() {
             if (AudioDriver::DriverPointer->RoomForSoundMemory(object->header.size) && PlatformCheckRoom__FUi(object->header.size)) {
                 flags |= INSTANCE_FLAG_8;
                 object->state = ITEM_FIND_DATA;
-                AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+                DiskRequest request(this);
+                AudioDriver::DriverPointer->AddRequest(request);
             } else {
                 playState = PLAY_STATE_8;
             }

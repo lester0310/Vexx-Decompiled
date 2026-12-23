@@ -413,6 +413,7 @@ public:
     ~ItemObject();
     ItemHeader* Info() { return &header; }
     int Users() const { return users; }
+    int State() const { return state; }
     void SetState(int newState) { state = newState; }
     inline void CheckHeader();
     void LoadItemInfo(const char* buffer, int id);
@@ -474,8 +475,9 @@ inline bool operator==(const AudioTime& time, const float& seconds) {
            time.milliseconds == static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000);
 }
 inline bool operator!=(const AudioTime& time, const float& seconds) {
-    return time.seconds != static_cast<unsigned int>(seconds) ||
-           time.milliseconds != static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000);
+    if (time.seconds != static_cast<unsigned int>(seconds)) return true;
+    if (time.milliseconds != static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000)) return true;
+    return false;
 }
 inline bool operator>(const AudioTime& time, const float& seconds) {
     if (time.seconds < static_cast<unsigned int>(seconds)) return false;
