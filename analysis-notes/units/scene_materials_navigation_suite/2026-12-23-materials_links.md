@@ -5,13 +5,13 @@ and the DOL gate were not run. Nothing is split or promoted: the suite source, `
 
 | Source | Range | Exact | Const | Total | State |
 |---|---|---|---|---|---|
-| `src/game/link_events_tail.cpp` | 0x8006C578-0x800708D8 | 130 | 0 | 162 | 32 open, see below |
+| `src/game/link_events_part2.cpp` | 0x8006C578-0x800708D8 | 130 | 0 | 162 | 32 open, see below |
 | `cambientvolumemanager.cpp` (not written) | 0x800708D8-0x80070C98 | 0 | 0 | 11 | not started |
 
 Types: `src/game/materials_links_types.hpp`. Field names follow the property tables in `.rodata`; class names are the PS2 suggestions.
-Symbol renames: `link_events_tail.o` in `tools/sym_fixups.json`.
+Symbol renames: `link_events_part2.o` in `tools/sym_fixups.json`.
 
-- `link_events_tail` continues the original file that starts in `scene_particles_link_events_suite.cpp`: `fn_800708AC` runs the static
+- `link_events_part2` continues the original file that starts in `scene_particles_link_events_suite.cpp`: `fn_800708AC` runs the static
   initializer `fn_8006AFA8`, which is in that suite. Floats and tables are `extern const`, so the file owns no `.rodata`.
 - PS2 order corrects the match list: `fn_8006D0D0` is ParseProperty of ConnectChannels, `fn_8006D140`/`fn_8006D188` are DisconnectChannels,
   `fn_8006D1F8`/`fn_8006D254` Attach, `fn_8006D2F8`/`fn_8006D350` ChangeChannel, `fn_8006D3C0`/`fn_8006D458` SpawnActor, `fn_80070604`
@@ -42,7 +42,7 @@ Symbol renames: `link_events_tail.o` in `tools/sym_fixups.json`.
 | `fn_80070604` | 120/148 B | the first expression stores are dropped; use an inline constructor that stores through `this` |
 | `fn_8006C7AC` | 276/272 B | case 0 loads both limits before it stores them, case 1 does not; no clear idea yet |
 
-Next step: apply these ideas, write `cambientvolumemanager.cpp`, then split `link_events_tail` off the front of the suite when it is 162/162.
+Next step: apply these ideas, write `cambientvolumemanager.cpp`, then split `link_events_part2` off the front of the suite when it is 162/162.
 
 ## New levers
 

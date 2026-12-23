@@ -1,5 +1,5 @@
 // Link events, second part (CLinkEventToChangeMode to the last event).
-// The first part of the original file is at the end of scene_particles_link_events_suite.cpp.
+// The first part of the original file is link_events_tail.cpp (end of scene_particles_link_events_suite).
 // Retail address range: 0x8006C578 - 0x800708D8.
 #include "game/materials_links_types.hpp"
 

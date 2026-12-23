@@ -5096,7 +5096,7 @@
    "LogWarning__5CGameFPCce"
   ]
  ],
- "link_events_tail.o": [
+ "link_events_part2.o": [
   [
    "Apply__C26CLinkEventToDisplayMessageP9CParticle",
    "CLinkEventToDisplayMessage::Apply"
