@@ -5095,5 +5095,11 @@
    "LogWarning__5CGamePCce",
    "LogWarning__5CGameFPCce"
   ]
+ ],
+ "memory_hierarchy.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
  ]
 }
