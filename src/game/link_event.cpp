@@ -2,6 +2,12 @@
 // Range: 0x80058134 - 0x8005A3BC
 #include "game/particles_front_types.hpp"
 
+struct SceneParseEntry {
+    short adjustment;
+    short unused;
+    int (*read)(char*, const char*, void*);
+};
+
 extern "C" {
 // 0x80058134 (284 bytes): fn_80058134
 void fn_80058134() {
