@@ -788,15 +788,22 @@ CLinkEventToSetHotPoint* fn_8006DE7C(CLinkEventToSetHotPoint* self) {
 }
 
 // CLinkEventToSetHotPoint::Apply
+struct LocalString {
+    char* data;
+    LocalString() : data(m_EmptyData__Q25x_std6string) {}
+    const char* Text() const { return data; }
+    ~LocalString() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete__Q25x_std6stringFv(this);
+    }
+};
+
 void fn_8006DEC4(const CLinkEventToSetHotPoint* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E9BC, self->name.data,
                                      self->state ? lbl_8025E9D0 : lbl_8025E9D4);
-    LinkString message;
-    message.Construct();
-    fn_80015884(&message, lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
-    CLevel* level = target->level;
-    SpawnActor__6CLevelFP6CActorP6CActor(level, fn_80124208(__nw__FUi(0x340), message.data, lbl_80260708), 0);
-    message.Destroy();
+    LocalString message;
+    fn_80015884(reinterpret_cast<LinkString*>(&message), lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
+    SpawnActor__6CLevelFP6CActorP6CActor(target->level, fn_80124208(__nw__FUi(0x340), message.Text(), lbl_80260708), 0);
 }
 
 // CLinkEventToSetHotPoint::ParseProperty
@@ -1606,10 +1613,11 @@ static inline bool IsWidget(CActor* actor) {
     typedef const int* (*TypeInfo)(char*);
     const VirtualEntry<TypeInfo>& entry = reinterpret_cast<VirtualEntry<TypeInfo>*>(actor->virtualTable)[1];
     const int* type = entry.call(reinterpret_cast<char*>(actor) + entry.adjustment);
-    return type == lbl_802A633C
+    const int* wanted = lbl_802A633C;
+    return wanted == type
         || (type
             && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-                lbl_802A633C, *type));
+                wanted, *type));
 }
 
 void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
@@ -1622,11 +1630,7 @@ void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const
     if (actions & 2)
         fn_800F388C(reinterpret_cast<CActor*>(widget));
     if (actions & 1) {
-        CTextSubstitution* copy = static_cast<CTextSubstitution*>(__nw__FUi(sizeof(CTextSubstitution)));
-        copy->kind = substitution.kind;
-        __ct__Q25x_std6stringFRCQ25x_std6string(&copy->from, &substitution.from);
-        __ct__Q25x_std6stringFRCQ25x_std6string(&copy->to, &substitution.to);
-        copy->value = substitution.value;
+        CTextSubstitution* copy = new CTextSubstitution(substitution);
         widget->AddTextSubstitution(copy);
     }
 }

@@ -38,6 +38,8 @@ void Delete__Q25x_std6stringFv(void* string);
 struct LinkString {
     char* data;
 
+    LinkString() {}
+    LinkString(const LinkString& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
     int Length() const { return reinterpret_cast<const int*>(data)[-2]; }
     void Construct() { data = m_EmptyData__Q25x_std6string; }
     void Destroy() {
@@ -442,6 +444,10 @@ struct CTextSubstitution {
     LinkString from;                     // 0x04
     LinkString to;                       // 0x08
     int value;                           // 0x0C
+
+    CTextSubstitution() {}
+    CTextSubstitution(const CTextSubstitution& other)
+        : kind(other.kind), from(other.from), to(other.to), value(other.value) {}
 };
 
 struct CWidget {

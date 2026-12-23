@@ -7105,6 +7105,10 @@
   [
    "Unload__10CTextGroup",
    "CTextGroup::Unload"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ]
 }
