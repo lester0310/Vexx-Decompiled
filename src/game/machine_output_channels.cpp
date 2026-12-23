@@ -34,10 +34,21 @@ public:
         kTuning0, kTuning4, kTuning8, kTuning12, kTuning16, kTuning20 // 63
     };
 
+    // How to use the value on the target
+    enum ApplyType { kType0, kAdd, kSet, kOnlyPositive, kOnlyNegative };
+
+    void ApplyValue(float value, CActor& actor, const vector3& position) const;
     static float ChannelValue(const CActor& actor, OutputChannelType channel);
     static void SetChannel(CActor& actor, OutputChannelType channel, float value);
     static void AddToChannel(CActor& actor, OutputChannelType channel, float value);
     static void AddToChannel(CActor& actor, OutputChannelType channel, float value, float minimum, float maximum);
+
+private:
+    char pad0[52];
+    int m_targetChannel; // 52
+    int m_applyType;     // 56
+    float m_minimum;     // 60
+    float m_maximum;     // 64: no limits when it is not above the minimum
 };
 
 inline float ToDegrees(float radians) { return radians * 57.295776f; }
@@ -302,6 +313,454 @@ float CMachinePartFormula::ChannelValue(const CActor& actor, OutputChannelType c
         break;
     }
     return value;
+}
+
+// The new value of a channel: `value` itself or added to the old one, within limits
+inline float Applied(float old, float value, float low, float high, bool isSet) {
+    if (isSet) {
+        if (low < high)
+            value = Clamp(value, low, high);
+        return value;
+    }
+    if (low < high)
+        return Clamp(old + value, low, high);
+    return old + value;
+}
+
+void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& position) const {
+    bool isSet = m_applyType == kSet;
+    switch (m_targetChannel) {
+    case kNone:
+        break;
+    case kX:
+    case kY:
+    case kZ: {
+        vector3 target = actor.Position();
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                value = Clamp(value, m_minimum, m_maximum);
+            switch (m_targetChannel) {
+            case kX:
+                target.x = position.x + value;
+                break;
+            case kY:
+                target.y = position.y + value;
+                break;
+            case kZ:
+                target.z = position.z + value;
+                break;
+            }
+        } else if (m_minimum < m_maximum) {
+            const vector3& start = actor.m_startPosition;
+            switch (m_targetChannel) {
+            case kX:
+                target.x = Clamp(target.x + value, start.x + m_minimum, start.x + m_maximum);
+                break;
+            case kY:
+                target.y = Clamp(target.y + value, start.y + m_minimum, start.y + m_maximum);
+                break;
+            case kZ:
+                target.z = Clamp(target.z + value, start.z + m_minimum, start.z + m_maximum);
+                break;
+            }
+        } else {
+            switch (m_targetChannel) {
+            case kX:
+                target.x += value;
+                break;
+            case kY:
+                target.y += value;
+                break;
+            case kZ:
+                target.z += value;
+                break;
+            }
+        }
+        actor.AddMovementTowards(target);
+        break;
+    }
+    case kLocalX:
+    case kLocalY:
+    case kLocalZ: {
+        vector3 axis;
+        switch (m_targetChannel) {
+        case kLocalX:
+            axis = actor.XAxisInWorld();
+            break;
+        case kLocalY:
+            axis = actor.YAxisInWorld();
+            break;
+        case kLocalZ:
+            axis = actor.ZAxisInWorld();
+            break;
+        default:
+            axis.Set(0.0f, 0.0f, 0.0f);
+            break;
+        }
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                value = Clamp(value, m_minimum, m_maximum);
+            actor.Movement() += axis * (value - Dot(actor.Position() - position, axis));
+        } else if (m_minimum < m_maximum) {
+            float along = Dot(actor.Position() - actor.m_startPosition, axis);
+            actor.Movement() += axis * (Clamp(along + value, m_minimum, m_maximum) - along);
+        } else {
+            actor.Movement() += axis * value;
+        }
+        break;
+    }
+    case kAngleX:
+    case kAngleY:
+    case kAngleZ: {
+        radian3 turn(0.0f, 0.0f, 0.0f);
+        value = ToRadians(value);
+        if (isSet) {
+            radian3 angles = actor.Angles();
+            if (m_minimum < m_maximum) {
+                switch (m_targetChannel) {
+                case kAngleX:
+                    angles.x = ClampAngle(value, ToRadians(m_minimum), ToRadians(m_maximum));
+                    break;
+                case kAngleY:
+                    angles.y = ClampAngle(value, ToRadians(m_minimum), ToRadians(m_maximum));
+                    break;
+                case kAngleZ:
+                    angles.z = ClampAngle(value, ToRadians(m_minimum), ToRadians(m_maximum));
+                    break;
+                }
+            } else {
+                switch (m_targetChannel) {
+                case kAngleX:
+                    angles.x = value;
+                    break;
+                case kAngleY:
+                    angles.y = value;
+                    break;
+                case kAngleZ:
+                    angles.z = value;
+                    break;
+                }
+            }
+            turn.x = x_MinAngleDiff__Fff(angles.x, actor.Angles().x);
+            turn.y = x_MinAngleDiff__Fff(angles.y, actor.Angles().y);
+            turn.z = x_MinAngleDiff__Fff(angles.z, actor.Angles().z);
+        } else if (m_minimum < m_maximum) {
+            radian3 angles = actor.Angles();
+            float low = ToRadians(m_minimum);
+            float high = ToRadians(m_maximum);
+            switch (m_targetChannel) {
+            case kAngleX:
+                angles.x = ClampAngle(x_ModAngle2__Ff(angles.x) + value, low, high);
+                break;
+            case kAngleY:
+                angles.y = ClampAngle(x_ModAngle2__Ff(angles.y) + value, low, high);
+                break;
+            case kAngleZ:
+                angles.z = ClampAngle(x_ModAngle2__Ff(angles.z) + value, low, high);
+                break;
+            }
+            turn.x = x_MinAngleDiff__Fff(angles.x, actor.Angles().x);
+            turn.y = x_MinAngleDiff__Fff(angles.y, actor.Angles().y);
+            turn.z = x_MinAngleDiff__Fff(angles.z, actor.Angles().z);
+        } else {
+            switch (m_targetChannel) {
+            case kAngleX:
+                turn.x = value;
+                break;
+            case kAngleY:
+                turn.y = value;
+                break;
+            case kAngleZ:
+                turn.z = value;
+                break;
+            }
+        }
+        actor.Turn(0, &turn, 0, 1, 0, 0);
+        break;
+    }
+    case kAngularVelocityX:
+    case kAngularVelocityY:
+    case kAngularVelocityZ: {
+        value = ToRadians(value);
+        float& speed = m_targetChannel == kAngularVelocityX   ? actor.AngularVelocity().x
+                       : m_targetChannel == kAngularVelocityY ? actor.AngularVelocity().y
+                                                              : actor.AngularVelocity().z;
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                speed = Clamp(value, ToRadians(m_minimum), ToRadians(m_maximum));
+            else
+                speed = value;
+        } else {
+            if (m_minimum < m_maximum)
+                speed = Clamp(speed + value, ToRadians(m_minimum), ToRadians(m_maximum));
+            else
+                speed = speed + value;
+        }
+        break;
+    }
+    case kSpinX:
+        {
+            float speed = Applied(SpeedOfPeriod(actor.SpinPeriodX()), value, m_minimum, m_maximum, isSet);
+            actor.Specialties().EditSpinPeriods().x = SpeedOfPeriod(speed);
+        }
+        break;
+    case kSpinY:
+        {
+            float speed = Applied(SpeedOfPeriod(actor.SpinPeriodY()), value, m_minimum, m_maximum, isSet);
+            actor.Specialties().EditSpinPeriods().y = SpeedOfPeriod(speed);
+        }
+        break;
+    case kSpinZ:
+        {
+            float speed = Applied(SpeedOfPeriod(actor.SpinPeriodZ()), value, m_minimum, m_maximum, isSet);
+            actor.Specialties().EditSpinPeriods().z = SpeedOfPeriod(speed);
+        }
+        break;
+    case kScaleX:
+    case kScaleY:
+    case kScaleZ:
+    case kScale: {
+        vector3 scale = actor.Scale();
+        float& part = m_targetChannel == kScaleX   ? scale.x
+                      : m_targetChannel == kScaleY ? scale.y
+                      : m_targetChannel == kScaleZ ? scale.z
+                                                   : scale.x;
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                part = Clamp(value, m_minimum, m_maximum);
+            else
+                part = value;
+        } else {
+            if (m_minimum < m_maximum)
+                part = Clamp(part + value, m_minimum, m_maximum);
+            else
+                part = part + value;
+        }
+        if (m_targetChannel == kScale)
+            scale.y = scale.z = part;
+        actor.SetScale(scale);
+        break;
+    }
+    case kAnimationMultiplier:
+        actor.SetAnimationMultiplier(Applied(actor.AnimationMultiplier(), value, m_minimum, m_maximum, isSet), 0);
+        break;
+    case kAlpha:
+        actor.SetAlpha(Applied(actor.Alpha(), value, m_minimum, m_maximum, isSet));
+        break;
+    case kVelocityX:
+    case kVelocityY:
+    case kVelocityZ: {
+        vector3 velocity = actor.Velocity();
+        float& part = m_targetChannel == kVelocityX ? velocity.x : m_targetChannel == kVelocityY ? velocity.y : velocity.z;
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                part = Clamp(value, m_minimum, m_maximum);
+            else
+                part = value;
+        } else {
+            if (m_minimum < m_maximum)
+                part = Clamp(part + value, m_minimum, m_maximum);
+            else
+                part = part + value;
+        }
+        actor.EditVelocity() = velocity;
+        break;
+    }
+    case kLocalVelocityX:
+    case kLocalVelocityY:
+    case kLocalVelocityZ: {
+        vector3 velocity = actor.UnscaledLocalDirection(actor.Velocity());
+        float& part = m_targetChannel == kLocalVelocityX ? velocity.x : m_targetChannel == kLocalVelocityY ? velocity.y : velocity.z;
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                part = Clamp(value, m_minimum, m_maximum);
+            else
+                part = value;
+        } else {
+            if (m_minimum < m_maximum)
+                part = Clamp(part + value, m_minimum, m_maximum);
+            else
+                part = part + value;
+        }
+        actor.EditVelocity() = actor.UnscaledWorldDirection(velocity);
+        break;
+    }
+    case kClockRate: {
+        float rate = actor.m_level->m_clockRate;
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                rate = Clamp(value, m_minimum, m_maximum);
+            else
+                rate = value;
+        } else {
+            if (m_minimum < m_maximum)
+                rate = Clamp(rate + value, m_minimum, m_maximum);
+            else
+                rate = rate + value;
+        }
+        actor.m_level->m_clockRate = rate;
+        break;
+    }
+    case kFractionOfDay: {
+        float fraction = actor.m_level->m_clock->FractionOfDay();
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                fraction = Clamp(value, m_minimum, m_maximum);
+            else
+                fraction = value;
+        } else {
+            if (m_minimum < m_maximum)
+                fraction = Clamp(fraction + value, m_minimum, m_maximum);
+            else
+                fraction = fraction + value;
+        }
+        actor.m_level->SetClockFractionOfDay(fraction);
+        break;
+    }
+    case kFogThickness:
+        actor.m_level->m_fog.SetThickness(Applied(actor.m_level->m_fog.m_thickness, value, m_minimum, m_maximum, isSet));
+        break;
+    case kFogNearest:
+        actor.m_level->m_fog.SetNearest(Applied(actor.m_level->m_fog.m_nearest, value, m_minimum, m_maximum, isSet));
+        break;
+    case kFogFarthest:
+        actor.m_level->m_fog.SetFarthest(Applied(actor.m_level->m_fog.m_farthest, value, m_minimum, m_maximum, isSet));
+        break;
+    case kFogRed:
+        actor.m_level->m_fog.SetRed(Applied(actor.m_level->m_fog.m_color.r, value, m_minimum, m_maximum, isSet));
+        break;
+    case kFogGreen:
+        actor.m_level->m_fog.SetGreen(Applied(actor.m_level->m_fog.m_color.g, value, m_minimum, m_maximum, isSet));
+        break;
+    case kFogBlue:
+        actor.m_level->m_fog.SetBlue(Applied(actor.m_level->m_fog.m_color.b, value, m_minimum, m_maximum, isSet));
+        break;
+    case kFogGray:
+        actor.m_level->m_fog.SetGray(Applied(actor.m_level->m_fog.Gray(), value, m_minimum, m_maximum, isSet));
+        break;
+    case kStrength:
+        actor.SetStrength(Applied(actor.Strength(), value, m_minimum, m_maximum, isSet));
+        break;
+    case kRed: {
+        fcolor3 color = actor.Color();
+        color.r = Applied(color.r, value, m_minimum, m_maximum, isSet);
+        actor.SetColor(color);
+        break;
+    }
+    case kGreen: {
+        fcolor3 color = actor.Color();
+        color.g = Applied(color.g, value, m_minimum, m_maximum, isSet);
+        actor.SetColor(color);
+        break;
+    }
+    case kBlue: {
+        fcolor3 color = actor.Color();
+        color.b = Applied(color.b, value, m_minimum, m_maximum, isSet);
+        actor.SetColor(color);
+        break;
+    }
+    case kGray: {
+        fcolor3 color = actor.Color();
+        color.SetAll(Applied(color.r, value, m_minimum, m_maximum, isSet));
+        actor.SetColor(color);
+        break;
+    }
+    case kVolume1:
+    case kVolume2: {
+        CSounds* sounds = actor.m_sounds;
+        int sound = m_targetChannel == kVolume1 ? 1 : 2;
+        if (sounds)
+            sounds->ChangeVolume(sound, Applied(sounds->GetVolume(sound), value, m_minimum, m_maximum, isSet), 0.0f, 0);
+        break;
+    }
+    case kPitch1:
+    case kPitch2: {
+        CSounds* sounds = actor.m_sounds;
+        int sound = m_targetChannel == kPitch1 ? 1 : 2;
+        if (sounds)
+            sounds->ChangePitch(sound, Applied(sounds->GetPitch(sound), value, m_minimum, m_maximum, isSet), 0.0f, 0);
+        break;
+    }
+    case kSpeed:
+        {
+            float speed = Applied(actor.VelocityOutOfLine().Length(), value, m_minimum, m_maximum, isSet);
+            SetLength(actor.EditVelocity(), speed);
+        }
+        break;
+    case kTuning24: {
+        float& number = actor.m_level->m_tuning->Vector24().x;
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning28: {
+        float& number = actor.m_level->m_tuning->Vector24().y;
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning32: {
+        float& number = actor.m_level->m_tuning->Vector24().z;
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kHealth:
+        actor.SetHealth(Applied(actor.Health(), value, m_minimum, m_maximum, isSet), 1, 1);
+        break;
+    case kRumble:
+        _g_Game->m_controllers->SetRumbleIntensity(Applied(_g_Game->m_controllers->m_rumbleIntensity, value, m_minimum, m_maximum, isSet));
+        break;
+    case kMoveX:
+        actor.Movement().x += Applied(actor.Position().x, value, m_minimum, m_maximum, isSet) - actor.Position().x;
+        break;
+    case kMoveY:
+        actor.Movement().y += Applied(actor.Position().y, value, m_minimum, m_maximum, isSet) - actor.Position().y;
+        break;
+    case kMoveZ:
+        actor.Movement().z += Applied(actor.Position().z, value, m_minimum, m_maximum, isSet) - actor.Position().z;
+        break;
+    case kSoundCategory0:
+    case kSoundCategory1:
+    case kSoundCategory2:
+    case kSoundCategory3:
+    case kSoundCategory4:
+    case kSoundCategory5: {
+        int category = m_targetChannel - kSoundCategory0;
+        SetModulatorValue(category, Applied(ModulatorValue(category), value, m_minimum, m_maximum, isSet));
+        break;
+    }
+    case kTuning0: {
+        float& number = actor.m_level->m_tuning->m_values[0];
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning4: {
+        float& number = actor.m_level->m_tuning->m_values[1];
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning8: {
+        float& number = actor.m_level->m_tuning->m_values[2];
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning12: {
+        float& number = actor.m_level->m_tuning->m_values[3];
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning16: {
+        float& number = actor.m_level->m_tuning->m_values[4];
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kTuning20: {
+        float& number = actor.m_level->m_tuning->m_values[5];
+        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        break;
+    }
+    case kChannel30:
+    case kChannel31:
+        break;
+    }
 }
 
 void CMachinePartFormula::SetChannel(CActor& actor, OutputChannelType channel, float value) {

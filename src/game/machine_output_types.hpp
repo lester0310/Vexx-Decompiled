@@ -187,6 +187,10 @@ struct CAssociates {
 
 class CActor {
 public:
+    int Turn(const quaternion* rotation, const radian3* angles, CCollisionSubspace* space, int isRelative, CCollision* collision, int*)
+        __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
+    vector3 UnscaledLocalDirection(const vector3& direction) const __asm__("UnscaledLocalDirection__6CActorCFRC7vector3");
+    vector3 UnscaledWorldDirection(const vector3& direction) const __asm__("UnscaledWorldDirection__6CActorCFRC7vector3");
     vector3 WorldPosition(const vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
     vector3 LocalPosition(const vector3& position) const __asm__("LocalPosition__6CActorCFRC7vector3");
     vector3 LocalDirection(const vector3& direction) const __asm__("LocalDirection__6CActorCFRC7vector3");
@@ -261,7 +265,9 @@ public:
     CLevel* m_level;                          // 88
     char pad92[56];
     vector3 m_scale;                          // 148
-    char pad160[84];
+    char pad160[8];
+    vector3 m_startPosition;                  // 168
+    char pad180[64];
     CSchizoRotation m_rotation;               // 244
     CPhysics* m_physics;                      // 276
     char pad280[4];
