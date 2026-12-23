@@ -8451,11 +8451,6 @@
  ],
  "particle_system.o": [
   [
-   ".stripped",
-   "",
-   "stripped"
-  ],
-  [
    "__9CParticle",
    "__ct__9CParticleFv"
   ],

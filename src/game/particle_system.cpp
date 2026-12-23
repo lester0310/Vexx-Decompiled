@@ -19,6 +19,9 @@ extern ParticleCounters g_Counters __asm__("lbl_8030A738");
 
 // Constants that no function here reads: they belong to the inline functions in x_debug.hpp and to functions that the
 // original linker removed. The same holds for the other unused lbl_ constants below.
+// The linker of the original removed a function here but kept its constant, the double at 0x80265908. So this file owns .rodata only up to it, and
+// the 0.0 after it is read through its label.
+extern const float lbl_80265910; // 0.0
 extern const char lbl_80265680[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_802656AC[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802656C8[] = "Filename not saved in release builds.";
@@ -98,10 +101,6 @@ inline void CParticleSystem::SpawnPrioritySetDeclineRange(int priority, float st
     SpawnPrioritySetDeclineRange(priority, static_cast<int>(start * static_cast<float>(maxParticles)),
                                  static_cast<int>(end * static_cast<float>(maxParticles)));
 }
-
-// INFERRED: the name, and that UpdateFrameRateCulling uses it. Retail keeps the constant of a function that stood here and that the linker removed, because
-// every call was inlined. In the matching build tools/symfix.py removes the separate copy; a port keeps this as a normal inline function.
-inline float CParticleSystem::MaxParticles() const { return static_cast<float>(maxParticles); }
 
 inline int CParticleSystem::CheckPriorityBlockSpawning(int priority, int wanted) {
     int start = declineStart[priority];
@@ -554,7 +553,7 @@ void CParticleSystem::SetCullingPlaneToCurrentCamera() {
     }
 }
 
-inline float CParticleSystem::DetermineFrameRateCullDistance() { return 0.0f; }
+inline float CParticleSystem::DetermineFrameRateCullDistance() { return lbl_80265910; }
 
 // Draws and spawns fewer particles when the last frame was slow.
 void CParticleSystem::UpdateFrameRateCulling() {
@@ -582,7 +581,7 @@ void CParticleSystem::UpdateFrameRateCulling() {
     }
     for (int i = 0; i < PRIORITIES; ++i) {
         if (declineStartShare[i] < 100.0f) {
-            float most = MaxParticles();
+            float most = static_cast<float>(maxParticles);
             SpawnPrioritySetDeclineRange(i, static_cast<int>(declineStartShare[i] * frameRateScale * most),
                                          static_cast<int>(declineEndShare[i] * endScale * most));
         }
