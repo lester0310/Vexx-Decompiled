@@ -1050,9 +1050,11 @@ asm(
     "    rfi\n"
 );
 
-// 0x80003E4C: handlers of the 13 commands
+// 0x80003E4C: handlers of the 13 commands. Marked as data, as in retail: objdiff gives an unmarked symbol here no score.
 asm(
     ".globl lbl_80003E4C\n"
+    ".type lbl_80003E4C,@object\n"
+    ".size lbl_80003E4C,52\n"
     "lbl_80003E4C:\n"
     "    .long fn_80003910\n"
     "    .long fn_80003958\n"
