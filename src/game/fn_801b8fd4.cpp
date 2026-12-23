@@ -252,8 +252,9 @@ extern "C" const matrix4* fn_801B8FD4(const matrix4* m1, const matrix4* m2, cons
     yaw = Clamp(x_ModAngle2__Ff(targetYaw - yaw), look.m_min.m_yaw, look.m_max.m_yaw);
     pitch = Clamp(x_ModAngle2__Ff(targetPitch - pitch), look.m_min.m_pitch, look.m_max.m_pitch);
 
-    look.m_current.m_pitch += 0.1f * x_MinAngleDiff__Fff(pitch, look.m_current.m_pitch);
-    look.m_current.m_yaw += 0.1f * x_MinAngleDiff__Fff(yaw, look.m_current.m_yaw);
+    const float turnRate = 0.1f;
+    look.m_current.m_pitch += turnRate * x_MinAngleDiff__Fff(pitch, look.m_current.m_pitch);
+    look.m_current.m_yaw += turnRate * x_MinAngleDiff__Fff(yaw, look.m_current.m_yaw);
 
     matrix4 local;
     self->m_skeleton->GetBoneMatrix(bone, local);
