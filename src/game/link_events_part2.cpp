@@ -78,14 +78,14 @@ void fn_80101CFC(char* channel);
 int fn_80101E18(char* channel, CTextFileParser* parser);
 void fn_8009819C(CParticle* particle, void* collision, float normalMultiplier, float tangentMultiplier);
 void fn_80051A44(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
-                 float edgeMagnitude, float radius, const LinkVector3* position, float frequency, float inTime,
+                 float edgeMagnitude, float radius, const LinkVector3& position, float frequency, float inTime,
                  float outTime);
 void fn_80051CA0(CLevel* level, CActor* source, float intensity, float time, float radius, float edgeMultiplier);
 void fn_800D0B50(CActor* actor, float intensity, float time);
 void fn_80051CC4(CLevel* level, int player, float intensity, float time);
 void fn_80051B6C(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
-                 float fadeOutTime, float radius, const LinkVector3* position, const void* camera);
-void fn_80065FE8(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3* position);
+                 float fadeOutTime, float radius, const LinkVector3& position, const void* camera);
+void fn_80065FE8(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3& position);
 CActor* fn_80124208(void* memory, const char* text, float time);
 CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* item);
 int fn_80045EFC(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
@@ -268,10 +268,10 @@ int fn_8006CABC(CLinkEventToDisplayMessage* self, CTextFileParser* parser) {
     } else {
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025DCDC)) {
+            result = 1;
             void* fonts = _g_Game->fonts;
             const VirtualEntry<ParserText>& text = reinterpret_cast<VirtualEntry<ParserText>*>(parser->virtualTable)[10];
             self->font = fn_80124384(fonts, text.call(reinterpret_cast<char*>(parser) + text.adjustment));
-            result = 1;
         } else {
             result = fn_800588B4(self, parser);
         }
@@ -289,8 +289,21 @@ CLinkEventToChangeMesh* fn_8006CB84(CLinkEventToChangeMesh* self, const char* fi
 }
 
 // CLinkEventToChangeMesh::Apply
+static inline bool HasMode(const CActor* actor) {
+    bool has = true;
+    if (!actor->mode)
+        has = false;
+    return has;
+}
+static inline bool IsModeLocked(const CActor* actor) {
+    bool locked = false;
+    if (HasMode(actor) && actor->mode->locked)
+        locked = true;
+    return locked;
+}
+
 void fn_8006CBDC(const CLinkEventToChangeMesh* self, CActor*, CActor*, CActor* target) {
-    if (!(target->mode != 0 && target->mode->locked)) {
+    if (!IsModeLocked(target)) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DCE4, self->fileName.data);
         typedef void (*ChangeMesh)(char*, const char*, int);
         const VirtualEntry<ChangeMesh>& entry = reinterpret_cast<VirtualEntry<ChangeMesh>*>(target->virtualTable)[45];
@@ -570,7 +583,7 @@ void fn_8006D680(const CLinkEventToShakeScreen* self, CActor*, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E548);
     if (source)
         fn_80051A44(source->level, self->time, self->shakeType, self->shakeDirections, self->magnitude,
-                    self->edgeMagnitude, self->radius, &source->position, self->frequency, self->inTime, self->outTime);
+                    self->edgeMagnitude, self->radius, source->position, self->frequency, self->inTime, self->outTime);
 }
 
 // CLinkEventToShakeScreen::Apply
@@ -578,9 +591,8 @@ void fn_8006D700(const CLinkEventToShakeScreen* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E558);
     if (particle) {
         CLevel* level = Level__9CParticle(particle);
-        LinkVector3 position = particle->position;
         fn_80051A44(level, self->time, self->shakeType, self->shakeDirections, self->magnitude, self->edgeMagnitude,
-                    self->radius, &position, self->frequency, self->inTime, self->outTime);
+                    self->radius, particle->Position(), self->frequency, self->inTime, self->outTime);
     }
 }
 
@@ -687,7 +699,7 @@ void fn_8006DB38(const CLinkEventToFlashScreen* self, CActor*, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E830);
     if (source)
         fn_80051B6C(source->level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
-                    self->fadeOutTime, self->radius, &source->position, 0);
+                    self->fadeOutTime, self->radius, source->position, 0);
 }
 
 // CLinkEventToFlashScreen::Apply
@@ -695,9 +707,8 @@ void fn_8006DBB8(const CLinkEventToFlashScreen* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E840);
     if (particle) {
         CLevel* level = Level__9CParticle(particle);
-        LinkVector3 position = particle->position;
         fn_80051B6C(level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
-                    self->fadeOutTime, self->radius, &position, 0);
+                    self->fadeOutTime, self->radius, particle->Position(), 0);
     }
 }
 
@@ -732,18 +743,15 @@ CLinkEventToForceImpulse* fn_8006DCB4(CLinkEventToForceImpulse* self) {
 void CLinkEventToForceImpulse::Apply(CActor*, CActor* source, CActor* target) const {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E968);
     if (source)
-        fn_80065FE8(this, source, source->level, &source->position);
+        fn_80065FE8(this, source, source->level, source->position);
 }
 
 extern "C" {
 // CLinkEventToForceImpulse::Apply
 void fn_8006DD98(const CLinkEventToForceImpulse* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E970);
-    if (particle) {
-        CLevel* level = Level__9CParticle(particle);
-        LinkVector3 position = particle->position;
-        fn_80065FE8(self, 0, level, &position);
-    }
+    if (particle)
+        fn_80065FE8(self, 0, Level__9CParticle(particle), particle->Position());
 }
 
 // CLinkEventToForceImpulse::ParseProperty
@@ -891,13 +899,14 @@ void fn_8006E400(CPerformanceGroupLinkEvent* self, int flags) {
 // CPerformanceGroupLinkEvent::Apply
 void fn_8006E470(const CPerformanceGroupLinkEvent* self, CActor*, CActor*, CActor* target) {
     CLevel* level = target->level;
+    CGame* game = _g_Game;
     switch (self->action) {
     case 0:
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025ED18, self->name.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8025ED18, self->name.data);
         fn_8004F5E0(level, self->name.data);
         break;
     case 1:
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025ED30, self->name.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8025ED30, self->name.data);
         fn_80051EB4(level, self->name.data);
         break;
     }
@@ -1296,11 +1305,12 @@ void fn_8006F400(const CLinkEventToTurn* self, CActor* sender, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025FB30);
     fn_80112BD8(&self->turn, &actor, &towards, sender, source, target);
     if (actor) {
-        if (self->turn.time <= lbl_80260720)
+        if (self->turn.time <= lbl_80260720) {
             fn_80113324(&self->turn, actor, towards);
-        else
-            AddBehaviour__6CActorFP10CBehaviouri(actor,
-                fn_80112D7C(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards), 1);
+        } else {
+            CBehaviour* behaviour = fn_80112D7C(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards);
+            AddBehaviour__6CActorFP10CBehaviouri(actor, behaviour, 1);
+        }
     }
 }
 
@@ -1575,7 +1585,7 @@ static inline bool IsWidget(CActor* actor) {
     typedef const int* (*TypeInfo)(char*);
     const VirtualEntry<TypeInfo>& entry = reinterpret_cast<VirtualEntry<TypeInfo>*>(actor->virtualTable)[1];
     const int* type = entry.call(reinterpret_cast<char*>(actor) + entry.adjustment);
-    return lbl_802A633C == type
+    return type == lbl_802A633C
         || (type
             && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
                 lbl_802A633C, *type));

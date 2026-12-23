@@ -74,6 +74,8 @@ struct CActor {
 struct CParticle {
     char unknown00[0x10];
     LinkVector3 position;                // 0x10
+
+    LinkVector3 Position() const { return position; }
 };
 
 struct CTextFileParser {
