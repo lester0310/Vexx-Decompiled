@@ -749,8 +749,14 @@ game/actor_interactions.cpp:
 game/actor_modes.cpp:
 	.text       start:0x800D44DC end:0x800D4900
 
+game/actor_carriers.cpp:
+	.text       start:0x800D4900 end:0x800D4CFC
+
+game/actor_channels.cpp:
+	.text       start:0x800D4CFC end:0x800D5184
+
 game/actor_collision_placement.cpp:
-	.text       start:0x800D4900 end:0x800D6824
+	.text       start:0x800D5184 end:0x800D6824
 
 game/actor_physics_tumbling.cpp:
 	.text       start:0x800D6824 end:0x800D689C

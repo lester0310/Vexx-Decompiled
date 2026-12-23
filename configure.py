@@ -410,6 +410,8 @@ config.libs = [
             Object(NonMatching, "game/actor_health_events.cpp"),
             Object(Matching, "game/actor_interactions.cpp"),
             Object(Matching, "game/actor_modes.cpp"),
+            Object(Matching, "game/actor_carriers.cpp"),
+            Object(Matching, "game/actor_channels.cpp"),
             Object(NonMatching, "game/actor_collision_placement.cpp"),
             Object(Matching, "game/actor_physics_tumbling.cpp"),
             Object(Matching, "game/actor_physics.cpp"),

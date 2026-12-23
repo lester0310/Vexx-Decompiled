@@ -1,4 +1,24 @@
 {
+ "actor_carriers.o": [
+  [
+   "addBehaviour",
+   "CBehaviours::Add"
+  ]
+ ],
+ "actor_channels.o": [
+  [
+   "eraseConnection",
+   "erase__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FPP18CMachineConnection"
+  ],
+  [
+   "findDriver",
+   "find<P17safe_ptr<6CActor>,PC6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCPC6CActor"
+  ],
+  [
+   "eraseDriver",
+   "erase__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FP17safe_ptr<6CActor>"
+  ]
+ ],
  "actor_update_callbacks.o": [
   [
    "actorTimeUpdate",
