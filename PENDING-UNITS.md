@@ -52,7 +52,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_audio_render_context_suite | 3.1% | 22/294 fn | 36.9 KB | next: `__ml__17safe_ptrCFv` 50.0% (8 B)
 - [ ] enemies_brutes_hobbletrod_hulk | 3.0% | 1/45 fn | 5.7 KB | next: `fn_801D5ED8` 50.0% (8 B)
 - [ ] engine_level_runtime_tail | 2.8% | 4/158 fn | 20.3 KB | next: `fn_80252B6C` 50.0% (8 B)
-- [ ] actor_history_orientation | 2.7% | 0/11 fn | 1.4 KB | next: `UpdateHealth__6CActorFR6CActorf` 8.3% (48 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
 - [ ] scene_materials_navigation_suite | 2.1% | 21/467 fn | 80.1 KB | next: `fn_80070B84` 50.0% (8 B)
