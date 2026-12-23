@@ -12,6 +12,10 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
 void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(AudioInstance*, int, void*);
 void fn_8014D750(AudioInstance*, AAA_PARM_NAME, float*);  // PlatformGetSampleModulatorValue
 int fn_8014D05C(AudioInstance*, void*);
+int fn_8014A50C(AudioInstance*);
+void fn_8014C6D0(AudioInstance*, AudioInstance*);
+void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
+void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
 }
 
 // 0x8013B9A8 (644 bytes)
@@ -182,7 +186,146 @@ void AudioInstance::PlayInstancesAtStop() {
 
 // TODO 0x8013DEC0 (3872 bytes): QueueInstance__13AudioInstanceFibPv
 
-// TODO 0x8013EDE0 (1564 bytes): PostLoadOperations__13AudioInstanceFb
+// 0x8013EDE0 (1564 bytes): the object is loaded: makes the table of a list and loads its items, or prepares the playback of a sound
+void AudioInstance::PostLoadOperations(bool reloaded) {
+    if (object->Info()->type != ITEM_TYPE_136) copies = object->parms->slot31();
+    switch (object->Info()->type) {
+    case ITEM_LIST_138:
+        if (!reloaded) {
+            DigitalParms* parms = object->parms;
+            char* data = object->data;
+            int items = parms->NumberOfItems();
+            int variances = parms->NumberOfVariances();
+            int stride = (variances + 1) * sizeof(int);
+            int offset = variances * sizeof(VARIANCE_IDVAL);
+            volume = parms->volume;
+            table = static_cast<int*>(GAME_NEW_BYTES(object->loadedSize));
+            x_memcpy_pointer(table, data, object->loadedSize);
+            char* numbers = reinterpret_cast<char*>(table);
+            numbers += offset;
+            for (int i = 0; i < items; i++) {
+                AudioInstance* instance;
+                int id = *reinterpret_cast<int*>(numbers);
+                *reinterpret_cast<int*>(numbers) = 0;
+                AudioDriver::DriverPointer->LoadAudioObject(id, &instance, this);
+                *reinterpret_cast<AudioInstance**>(numbers) = instance;
+                if (instance) instance->flags |= INSTANCE_IN_STREAM_LIST;
+                numbers += stride;
+            }
+            if (object->Info()->type == ITEM_LIST_131) FillEligibleList();
+            flags |= INSTANCE_LOADED;
+        }
+        break;
+    case ITEM_TYPE_135: {
+        DigitalParms* parms = object->parms;
+        AudioInstance* first = 0;
+        char* data = object->data;
+        int items = parms->NumberOfItems();
+        int variances = parms->NumberOfVariances();
+        int stride = (variances + 2) * sizeof(int);
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        volume = parms->volume;
+        table = static_cast<int*>(GAME_NEW_BYTES(object->loadedSize));
+        x_memcpy_pointer(table, data, object->loadedSize);
+        char* numbers = reinterpret_cast<char*>(table);
+        numbers += offset;
+        for (int i = 0; i < items; i++) {
+            int id;
+            AudioInstance* instance;
+            x_memcpy_pointer(&id, numbers, 4);
+            *reinterpret_cast<int*>(numbers) = 0;
+            AudioDriver::DriverPointer->LoadAudioObject(id, &instance, this);
+            x_memcpy_pointer(numbers, &instance, 4);
+            instance->list = this;
+            if (instance->object->state == ITEM_LOADED && !first) {
+                first = instance;
+                sequence = static_cast<SequencePosition*>(GAME_NEW_BYTES(sizeof(SequencePosition)));
+                sequence->instance = first;
+                sequence->next = reinterpret_cast<SequenceEntry*>(numbers)->next;
+            }
+            numbers += stride;
+        }
+        flags |= INSTANCE_LOADED;
+        break;
+    }
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131:
+        if (!reloaded) {
+            DigitalParms* parms = object->parms;
+            char* data = object->data;
+            int items = parms->NumberOfItems();
+            int variances = parms->NumberOfVariances();
+            int offset = variances * sizeof(VARIANCE_IDVAL);
+            int stride = variances + 1;
+            if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
+            stride *= sizeof(int);
+            volume = parms->volume;
+            table = static_cast<int*>(GAME_NEW_BYTES(object->loadedSize));
+            x_memcpy_pointer(table, data, object->loadedSize);
+            VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
+            char* numbers = reinterpret_cast<char*>(table);
+            int position = offset;
+            numbers += offset;
+            for (int i = 0; i < items; i++) {
+                int id = *reinterpret_cast<int*>(numbers);
+                bool fits = true;
+                ItemHeader* header = object->Info();
+                if (header->flags & ITEM_FLAG_1) {
+                    if (header->type == ITEM_LIST_130 || header->type == ITEM_LIST_129)
+                        fits = IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(table) + position + 8), header->Flag2());
+                    else
+                        fits = IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(table) + position + 4), header->Flag2());
+                }
+                if (fits) {
+                    AudioInstance* instance;
+                    AudioDriver::DriverPointer->LoadAudioObject(id, &instance, this);
+                    *reinterpret_cast<AudioInstance**>(numbers) = instance;
+                } else {
+                    *reinterpret_cast<AudioInstance**>(numbers) = 0;
+                }
+                numbers += stride;
+                position += stride;
+            }
+            if (object->Info()->type == ITEM_LIST_131) FillEligibleList();
+            flags |= INSTANCE_LOADED;
+        }
+        break;
+    case ITEM_LIST_137:
+        object->QueueChildrenForObjectLoad(!object->Info()->Flag2());
+        flags &= ~INSTANCE_LOADED;
+        break;
+    case ITEM_SAMPLE:
+        fn_8014A50C(this);
+        volume = object->parms->volume;
+        flags |= INSTANCE_LOADED;
+        break;
+    case ITEM_STREAM: {
+        AudioInstance* proxy = GetProxyInstance();
+        if (proxy) {
+            if (proxy != this) fn_8014C6D0(proxy, this);
+            flags |= INSTANCE_IN_STREAM_LIST;
+        }
+        volume = object->parms->volume;
+        flags |= INSTANCE_LOADED;
+        break;
+    }
+    case ITEM_TYPE_64:
+        volume = object->parms->volume;
+        flags |= INSTANCE_LOADED;
+        break;
+    }
+    RestoreDefaultModulatorValue(PARM_ALL);
+    Restore3DDefaultModulatorValue(PARM_3D_ALL);
+    if (flags & INSTANCE_FLAG_8) {
+        flags &= ~INSTANCE_FLAG_8;
+        if (channel == AUDIO_NO_CHANNEL)
+            Play(AUDIO_NO_CHANNEL, false);
+        else
+            StartPlayback(false);
+    }
+}
 
 // TODO 0x8013F3FC (6752 bytes): UpdateInstancePlayStatus__13AudioInstanceFv
 
@@ -269,7 +412,118 @@ int AudioInstance::SetModulatorValue(AAA_PARM_NAME parm, float value, bool now) 
     return result;
 }
 
-// TODO 0x801413E0 (1200 bytes): SetVariance__13AudioInstanceFiiPib
+// 0x801413E0 (1200 bytes): sets a variance of this list and of the lists in it, then changes the items that are loaded and the sound that plays.
+// With `occurrence`, only that occurrence of the id changes.
+int AudioInstance::SetVariance(int id, int value, int* occurrence, bool) {
+    int result = AUDIO_OK;
+    bool playing = false;
+    if (playState != PLAY_STOPPED && playState != PLAY_FADING && playState != PLAY_STATE_8) playing = true;
+    if (object->state != ITEM_LOADED) return AUDIO_NOT_LOADED;
+    switch (object->Info()->type) {
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131:
+    case ITEM_TYPE_135:
+    case ITEM_LIST_138: {
+        DigitalParms* parms = object->parms;
+        bool changed = false;
+        char* numbers = reinterpret_cast<char*>(table);
+        int variances = parms->NumberOfVariances();
+        int stride = variances + 1;
+        int items = parms->NumberOfItems();
+        bool found = false;
+        if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
+        stride *= sizeof(int);
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
+        int i;
+        for (i = 0; i < variances && !found; i++) {
+            if (wanted[i].id == id) {
+                if (!occurrence || --*occurrence == 0) {
+                    found = true;
+                    if (wanted[i].value != value) changed = true;
+                    wanted[i].value = value;
+                }
+            }
+        }
+        if (changed) ResetListContentsBasedOnVariance();
+        bool foundInItem = false;
+        int position = offset;
+        for (i = 0; i < items; i++) {
+            if (*reinterpret_cast<AudioInstance**>(numbers + position)) {
+                if ((*reinterpret_cast<AudioInstance**>(numbers + position))->SetVariance(id, value, occurrence, false) == AUDIO_OK) foundInItem = true;
+                if (found) (*reinterpret_cast<AudioInstance**>(numbers + position))->field104 = 0;
+            }
+            position += stride;
+        }
+        if (!found && !foundInItem) result = AUDIO_NO_VARIANCE;
+        if (result == AUDIO_OK && object->Info()->type == ITEM_TYPE_135) {
+            SequencePosition* current = sequence;
+            if (current && changed) {
+                VARIANCE_IDVAL* variance = reinterpret_cast<VARIANCE_IDVAL*>(table);
+                bool fits = false;
+                position = offset;
+                for (i = 0; i < items && !fits; i++) {
+                    int* item = reinterpret_cast<int*>(numbers + position);
+                    fits = true;
+                    for (int j = 0; j < variances && fits; j++) {
+                        int number = item[j + 2];
+                        if (number && variance[j].value && variance[j].value != number) fits = false;
+                    }
+                    if (fits) {
+                        SequenceEntry* entry = reinterpret_cast<SequenceEntry*>(item);
+                        if (current->instance->playState != PLAY_STOPPED) {
+                            current->next = i;
+                        } else if (entry->instance != current->instance) {
+                            PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(current->instance, entry->instance);
+                            current->instance = entry->instance;
+                            current->next = entry->next;
+                            PlatformResetStreamState__FP13AudioInstance(current->instance);
+                        }
+                    }
+                    position += stride;
+                }
+            }
+        }
+        if (object->Info()->type == ITEM_LIST_131) FillEligibleList();
+        if (changed && playing && result == AUDIO_OK && object->Info()->type != ITEM_TYPE_135) {
+            bool restart = false;
+            char* numbers = reinterpret_cast<char*>(table);
+            position = offset;
+            for (i = 0; i < items && !restart; i++) {
+                if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) {
+                    if (*reinterpret_cast<AudioInstance**>(numbers + position) &&
+                        !IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(numbers + position + 8), false) &&
+                        (*reinterpret_cast<AudioInstance**>(numbers + position))->InstanceWillLoopForever()) {
+                        StopPlayback(0.0f, true);
+                        restart = true;
+                    }
+                } else {
+                    if (*reinterpret_cast<AudioInstance**>(numbers + position) &&
+                        !IsEligible(variances, wanted, reinterpret_cast<unsigned int*>(numbers + position + 4), false) &&
+                        (*reinterpret_cast<AudioInstance**>(numbers + position))->InstanceWillLoopForever()) {
+                        StopPlayback(-0.5f, true);
+                        restart = true;
+                    }
+                }
+                position += stride;
+            }
+            if (restart == true) {
+                QueueInstance(AUDIO_NO_CHANNEL, false, 0);
+                StartPlayback(true);
+            }
+        }
+        break;
+    }
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_STREAM:
+    case ITEM_TYPE_64:
+    default: result = AUDIO_UNKNOWN_PARM; break;
+    }
+    return result;
+}
 
 // 0x80141890 (448 bytes)
 int AudioInstance::GetModulatorValue(AAA_PARM_NAME parm, float* value) {
@@ -322,23 +576,23 @@ int AudioInstance::Restore3DDefaultModulatorValue(AAA_3DPARM_NAME parm) {
     case ITEM_SAMPLE:
     case ITEM_STREAM:
         switch (parm) {
-        case PARM_3D_2: {
+        case PARM_3D_DISTANCE: {
             float values[4];
             x_memset__FPvii(values, 0, sizeof(values));
             values[0] = object->parms->parms3D->parms[3];
             values[1] = object->parms->parms3D->parms[4];
             values[2] = object->parms->parms3D->parms[5];
             values[3] = object->parms->parms3D->parms[6];
-            Set3DParameterModulatorValue(PARM_3D_2, values, false);
+            Set3DParameterModulatorValue(PARM_3D_DISTANCE, values, false);
             break;
         }
-        case PARM_3D_DISTANCE: {
+        case PARM_3D_CONE: {
             float values[6];
             x_memset__FPvii(values, 0, sizeof(values));
             values[0] = object->parms->parms3D->parms[0];
             values[1] = object->parms->parms3D->parms[1];
             values[5] = object->parms->parms3D->parms[2];
-            Set3DParameterModulatorValue(PARM_3D_DISTANCE, values, false);
+            Set3DParameterModulatorValue(PARM_3D_CONE, values, false);
             break;
         }
         case PARM_3D_4: {
@@ -359,8 +613,8 @@ int AudioInstance::Restore3DDefaultModulatorValue(AAA_3DPARM_NAME parm) {
             break;
         }
         case PARM_3D_ALL:
-            Restore3DDefaultModulatorValue(PARM_3D_2);
             Restore3DDefaultModulatorValue(PARM_3D_DISTANCE);
+            Restore3DDefaultModulatorValue(PARM_3D_CONE);
             Restore3DDefaultModulatorValue(PARM_3D_4);
             Restore3DDefaultModulatorValue(PARM_3D_REVERB);
             break;
@@ -468,45 +722,45 @@ int AudioInstance::Set3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* valu
     if (header->type == ITEM_INVALID) return AUDIO_INVALID_OBJECT;
     if (header->type == ITEM_TYPE_136 || !(header->flags & ITEM_IS_3D) || !parms3D) return AUDIO_NOT_3D;
     switch (parm) {
-    case PARM_3D_2: {
+    case PARM_3D_CONE: {
         float* target = parms3D->fields40;
-        if (!now) changed = x_memcmp__FPCvT0i(target, values, 24) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(target, values, 24) != 0;
         x_memcpy_pointer(target, values, 24);
         break;
     }
     case PARM_3D_4: {
         float* target = &parms3D->field64;
-        if (!now) changed = x_memcmp__FPCvT0i(values, target, 4) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(values, target, 4) != 0;
         x_memcpy_pointer(target, values, 4);
         break;
     }
     case PARM_3D_REVERB: {
         float* target = &parms3D->reverb;
-        if (!now) changed = x_memcmp__FPCvT0i(values, target, 36) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(values, target, 36) != 0;
         x_memcpy_pointer(target, values, 36);
         break;
     }
     case PARM_3D_DISTANCE: {
         float* target = &parms3D->minimumDistance;
-        if (!now) changed = x_memcmp__FPCvT0i(target, values, 16) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(target, values, 16) != 0;
         x_memcpy_pointer(target, values, 16);
         break;
     }
     case PARM_3D_VELOCITY: {
         vector3* target = &parms3D->velocity;
-        if (!now) changed = x_memcmp__FPCvT0i(target, values, 12) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(target, values, 12) != 0;
         x_memcpy_pointer(target, values, 12);
         break;
     }
     case PARM_3D_POSITION: {
         vector3* target = &parms3D->position;
-        if (!now) changed = x_memcmp__FPCvT0i(target, values, 12) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(target, values, 12) != 0;
         x_memcpy_pointer(target, values, 12);
         break;
     }
     case PARM_3D_ALL: {
         Instance3DParms* target = parms3D;
-        if (!now) changed = x_memcmp__FPCvT0i(target, values, 104) ? true : false;
+        if (!now) changed |= x_memcmp__FPCvT0i(target, values, 104) != 0;
         x_memcpy_pointer(target, values, 104);
         break;
     }
@@ -551,10 +805,11 @@ int AudioInstance::Get3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* valu
     if (header->type == ITEM_INVALID) return AUDIO_INVALID_OBJECT;
     if (!header->Is3D() || !parms3D) return AUDIO_NOT_3D;
     switch (parm) {
-    case PARM_3D_2: x_memcpy_pointer(values, parms3D->fields40, 24); break;
+    // The original exchanges the two parts, compared with Set3DParameterModulatorValue.
+    case PARM_3D_DISTANCE: x_memcpy_pointer(values, parms3D->fields40, 24); break;
     case PARM_3D_REVERB: x_memcpy_pointer(values, &parms3D->reverb, 36); break;
     case PARM_3D_4: x_memcpy_pointer(values, &parms3D->field64, 4); break;
-    case PARM_3D_DISTANCE: x_memcpy_pointer(values, &parms3D->minimumDistance, 16); break;
+    case PARM_3D_CONE: x_memcpy_pointer(values, &parms3D->minimumDistance, 16); break;
     case PARM_3D_VELOCITY: x_memcpy_pointer(values, &parms3D->velocity, 12); break;
     case PARM_3D_POSITION: x_memcpy_pointer(values, &parms3D->position, 12); break;
     case PARM_3D_ALL: x_memcpy_pointer(values, parms3D, 104); break;

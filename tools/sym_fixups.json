@@ -1381,6 +1381,10 @@
    "PurgePlaybackStatus__13AudioInstanceFv"
   ],
   [
+   "QueueChildrenForObjectLoad__10ItemObjectb",
+   "fn_80144F0C"
+  ],
+  [
    "QueueInstance__13AudioInstanceibPv",
    "QueueInstance__13AudioInstanceFibPv"
   ],
@@ -1419,6 +1423,14 @@
   [
    "SetModulatorValue__13AudioInstance13AAA_PARM_NAMEfb",
    "SetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEfb"
+  ],
+  [
+   "SetVariance__13AudioInstanceiiPib",
+   "SetVariance__13AudioInstanceFiiPib"
+  ],
+  [
+   "StartPlayback__13AudioInstanceb",
+   "StartPlayback__13AudioInstanceFb"
   ],
   [
    "StopPlayback__13AudioInstancefb",
