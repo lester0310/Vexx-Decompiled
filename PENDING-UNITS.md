@@ -65,7 +65,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_level_management_suite | 1.4% | 5/227 fn | 55.4 KB | next: `fn_80044D1C` 50.0% (8 B)
 - [ ] actor_skeletal_anim_tail_suite | 1.4% | 11/195 fn | 59.8 KB | next: `fn_800EED28` 12.5% (32 B)
 - [ ] enemies_world_combat_tail | 1.2% | 20/240 fn | 76.7 KB | next: `fn_801F7760` 50.0% (8 B)
-- [ ] camera_behavior_follow | 1.1% | 0/51 fn | 18.6 KB | next: `fn_8021553C` 50.0% (8 B)
 - [ ] collision_channels_actor_physics_suite | 1.0% | 3/267 fn | 100.9 KB | next: `fn_801006A4` 50.0% (8 B) | PS2 name: `CBehaviour::ParseProperty` (high)
 - [ ] enemies_mascot_player_climb | 0.9% | 1/50 fn | 19.4 KB | next: `fn_801F04F8` 20.0% (20 B)
 - [ ] water_mesh_simulation | 0.9% | 0/59 fn | 24.9 KB | next: `fn_8020E6BC` 20.0% (20 B)
