@@ -2,21 +2,7 @@
 #pragma interface
 #include "game/machine_parts.hpp"
 
-extern "C" {
-float x_sin__Ff(float);
-float x_cos__Ff(float);
-float x_frand__Fff(float low, float high);
-}
-
-struct CActorTypeInfo {
-    struct CHotPoint {
-        int m_name;
-        int m_word4;
-        int m_bone; // 8
-    };
-    int HasHotPoints() const __asm__("fn_800DBE84");
-    const CHotPoint* HotPoint(int number) const __asm__("HotPoint__14CActorTypeInfoCFi");
-};
+extern "C" float x_frand__Fff(float low, float high);
 
 // Room for the collisions that a movement finds
 struct CCollisionSubspace {
@@ -36,25 +22,30 @@ struct CCollisionSubspace {
     CActors m_actors; // 24
 };
 
-inline float Absolute(float value) {
-    if (value < 0.0f)
-        value = -value;
-    return value;
+inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
+inline void Clear(radian3& v) {
+    v.x = 0.0f;
+    v.y = 0.0f;
+    v.z = 0.0f;
 }
-inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+
+inline void SetIdentity(quaternion& q) {
+    q.x = q.y = q.z = 0.0f;
+    q.w = 1.0f;
+}
 
 CMachineConnection::CMachineConnection() {
     m_type = 0;
-    m_sourcePosition.SetAll(0.0f);
-    m_targetPosition.SetAll(0.0f);
-    m_sourceAngles.Set(0.0f, 0.0f, 0.0f);
-    m_offset.SetAll(0.0f);
+    Clear(m_sourcePosition);
+    Clear(m_targetPosition);
+    Clear(m_sourceAngles);
+    Clear(m_offset);
     m_target = 0;
     m_source = 0;
     m_sourcePoint = -1;
     m_targetPoint = -1;
     m_value252 = 0.0f;
-    m_connectPoint.SetAll(0.0f);
+    Clear(m_connectPoint);
 }
 
 CMachinePartFormula::CMachinePartFormula() {
@@ -187,6 +178,51 @@ float CMachinePartFormula::Value(const CActor& actor, const vector3& position, c
     return result;
 }
 
+void CMachineConnection::ConnectMachineParts(CActor& source, CActor& target, int sourcePoint, int targetPoint, int type,
+                                             const CMachinePartFormula& formula) {
+    bool isChannel = type == kChannel;
+    if (!target.DrivingMachinePart() || isChannel) {
+        CMachineConnection* connection = new CMachineConnection;
+        connection->m_type = type;
+        connection->m_sourcePosition = source.Position();
+        connection->m_targetPosition = target.Position();
+        connection->m_sourceAngles = source.Angles();
+        connection->m_offset = source.LocalPosition(target.Position());
+        connection->m_sourcePoint = sourcePoint;
+        connection->m_targetPoint = targetPoint;
+        SetIdentity(connection->m_rotation);
+        if (connection->m_sourcePoint >= 0) {
+            if (source.m_typeInfo->HasHotPoints() && source.m_typeInfo->HotPoint(connection->m_sourcePoint)->m_bone >= 0) {
+                matrix4 matrix;
+                source.GetHotPoint(connection->m_sourcePoint, matrix);
+                CRotation pointRotation(matrix);
+                CRotation rotation = pointRotation;
+                rotation.Conjugate();
+                connection->m_rotation = rotation * target.NetRotation();
+            }
+        } else if (connection->m_targetPoint < 0) {
+            CRotation rotation = RotationOf(source);
+            rotation.Conjugate();
+            connection->m_rotation = target.NetRotation() * rotation;
+        }
+        CMachinePartFormula& ownFormula = connection->m_formula;
+        connection->m_target = &target;
+        connection->m_source = &source;
+        ownFormula = formula;
+        ownFormula.StartEnvelopes();
+        if (isChannel) {
+            source.AddChannelConnection(connection);
+        } else {
+            source.AddDrivenMachinePart(connection);
+            target.SetDrivingMachinePart(&source);
+        }
+        if (connection->m_sourcePoint < 0)
+            connection->m_connectPoint = source.LocalPosition(connection->TargetConnectPoint());
+        if (connection->m_targetPoint < 0)
+            connection->m_connectPoint = target.LocalPosition(connection->SourceConnectPoint());
+    }
+}
+
 void CMachineConnection::Update() {
     if (m_source && m_target) {
         CActor* source = m_source;
@@ -196,10 +232,11 @@ void CMachineConnection::Update() {
             ApplyWeldConnection();
             break;
         case kFollow: {
-            vector3 position = WorldPosition(*source, m_offset);
-            target->m_move = position - target->Position();
+            vector3 position = source->WorldPosition(m_offset);
+            vector3 step = position - target->Position();
             CCollisionSubspace space;
-            Move(*target, space);
+            target->m_movement = step;
+            target->Move(space);
             break;
         }
         case kWheelToRodToWheel:
@@ -270,7 +307,7 @@ vector3 CMachineConnection::SourceConnectPoint() const {
         m_source->GetHotPoint(m_sourcePoint, matrix);
         point = matrix.Position();
     } else {
-        point = WorldPosition(*m_source.operator->(), m_connectPoint);
+        point = m_source->WorldPosition(m_connectPoint);
     }
     return point;
 }
@@ -282,7 +319,7 @@ vector3 CMachineConnection::TargetConnectPoint() const {
         m_target->GetHotPoint(m_targetPoint, matrix);
         point = matrix.Position();
     } else {
-        point = WorldPosition(*m_target.operator->(), m_connectPoint);
+        point = m_target->WorldPosition(m_connectPoint);
     }
     return point;
 }

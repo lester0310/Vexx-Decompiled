@@ -7729,6 +7729,10 @@
  ],
  "machine_connection.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
    "__18CMachineConnection",
    "fn_80102664"
   ],
@@ -7745,11 +7749,11 @@
    "fn_801029DC"
   ],
   [
-   "ChannelValue__C19CMachinePartFormulaRC6CActoriRC7vector3T3",
+   "ChannelValue__C19CMachinePartFormulaRC6CActoriRC7vector3RC7radian3",
    "fn_80103418"
   ],
   [
-   "Value__C19CMachinePartFormulaRC6CActorRC7vector3T2f",
+   "Value__C19CMachinePartFormulaRC6CActorRC7vector3RC7radian3f",
    "fn_8010C100"
   ],
   [

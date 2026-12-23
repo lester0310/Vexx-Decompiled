@@ -3,20 +3,72 @@
 
 // Machine parts: an actor that moves, turns or changes with the values ("channels") of another actor.
 // Class, function and enum names are from the PS2 build; member names are descriptive or come from the property names in the level files.
-#include "game/actor_parts.hpp"
-#include "game/actor_ref.hpp"
+#include "game/machine_output_types.hpp"
 
-typedef vector3 radian3; // three angles in radians
-struct CCollisionSubspace;
-
-// Member functions of CActor that other units do not declare
-vector3 WorldPosition(const CActor& actor, const vector3& position) __asm__("WorldPosition__6CActorCFRC7vector3");
-void Move(CActor& actor, CCollisionSubspace& space) __asm__("Move__6CActorFR18CCollisionSubspace");
-
-struct matrix4 {
-    vector3 Position() const { return vector3(m_values[12], m_values[13], m_values[14]); }
-    float m_values[16];
+struct CProperty {
+    const char* m_name;
+    int m_kind;
+    int m_offset;
+    const float* m_scale;
 };
+
+class CTextFileParser {
+public:
+    int GetProperty(void* object, const CProperty* properties) __asm__("GetProperty__15CTextFileParserFPvPC9CProperty");
+
+#define SLOT(n) virtual void Slot##n();
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
+    virtual int IsName(const char* name);
+#undef SLOT
+};
+
+// x_std::safe_ptr<CActor>: a pointer that becomes 0 when the actor is deleted. The library has its functions.
+class ActorRef {
+public:
+    ActorRef() __asm__("__t8safe_ptr1Z6CActor");
+    ~ActorRef() __asm__("_._t8safe_ptr1Z6CActor");
+    CActor* Link(CActor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
+    ActorRef& operator=(CActor* actor) {
+        Link(actor);
+        return *this;
+    }
+    CActor* operator->() const __asm__("__rf__17safe_ptrCFv");
+    operator CActor*() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
+
+private:
+    void* m_links[2];
+    void* m_target; // 8
+};
+
+// A quaternion that can be made from angles or from a matrix
+struct CRotation : quaternion {
+    CRotation() {}
+    CRotation(const quaternion& other) : quaternion(other) {}
+    CRotation(const radian3& angles) {
+        x = 0.0f;
+        y = 0.0f;
+        z = 0.0f;
+        w = 1.0f;
+        SetAngles(angles);
+    }
+    CRotation(const matrix4& matrix) { SetMatrix(matrix); }
+    void Conjugate() { w = -w; }
+    void SetAngles(const radian3& angles) __asm__("__ct__10quaternionFRC7radian3");
+    void SetMatrix(const matrix4& matrix) __asm__("fn_802455A8");
+};
+inline CRotation operator*(const quaternion& a, const quaternion& b) {
+    CRotation product;
+    product.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
+    product.x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
+    product.y = a.w * b.y + a.y * b.w + a.z * b.x - a.x * b.z;
+    product.z = a.w * b.z + a.z * b.w + a.x * b.y - a.y * b.x;
+    return product;
+}
+inline CRotation RotationOf(const CActor& actor) {
+    if (actor.m_rotation.m_isQuaternion)
+        return actor.m_rotation.m_quaternion;
+    return CRotation(actor.m_rotation.m_angles);
+}
 
 // value = envelope(FE, (scale time) * (A * ChannelValue(ChA) + B * ChannelValue(ChB)))
 class CMachinePartFormula {
@@ -57,6 +109,10 @@ public:
             if (m_type == kGrow)
                 m_growth = 1.0f;
         }
+        void Start() {
+            if (m_type != kNone)
+                Restart();
+        }
 
         int m_type;     // 0
         float m_size;   // 4
@@ -74,6 +130,10 @@ public:
     float Value(const CActor& actor, const vector3& position, const radian3& angles, float dt) const;
     void ApplyValue(float value, CActor& actor, const vector3& position) const;
     int ParseProperty(CTextFileParser& parser);
+    void StartEnvelopes() {
+        for (int i = 0; i < 3; i++)
+            m_envelopes[i].Start();
+    }
     void ApplyEnvelopes(float& value, const int& envelopes, float dt) const {
         if (envelopes) {
             if (envelopes & 1)
