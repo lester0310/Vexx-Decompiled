@@ -6,6 +6,8 @@ void fn_80006328(int, int, int);
 extern const char* lbl_802A4AE8;    // the name of the effect
 }
 
+// The class table is linked from the retail data section, not emitted here.
+#pragma interface
 struct CMotionBlurFullscreenEffect : CFullscreenEffect {
     int depth;              // 36
     int unknown40;          // 40

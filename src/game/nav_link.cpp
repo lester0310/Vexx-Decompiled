@@ -5,7 +5,6 @@
 
 extern "C" {
 extern const char lbl_80260E28[];
-extern const CProperty lbl_80260E70[];
 }
 
 CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
@@ -46,6 +45,13 @@ void CNavLink::SetNodes(int from, int to) {
     m_FromNode = from;
     m_ToNode = to;
 }
+
+extern "C" const CProperty lbl_80260E70[] = {
+    {"StartNode", 4, 8, 0}, // m_FromNode
+    {"EndNode", 4, 12, 0},  // m_ToNode
+    {"Type", 4, 4, 0},      // m_Type
+    {0, 0, 0, 0},
+};
 
 int CNavLink::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;

@@ -38,7 +38,13 @@ struct quaternion {
     float Length() const __asm__("Length__10quaternionCFv");
 };
 
-struct CProperty;
+// One row of a property table. The table ends with a row of zeros.
+struct CProperty {
+    const char* name;
+    int type;            // 1 flag word, 4 integer, 13 float
+    int offset;          // of the field in the object
+    const float* scale;
+};
 
 class CTextFileParser {
 public:

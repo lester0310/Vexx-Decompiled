@@ -641,7 +641,28 @@ game/scene_particles_link_events_suite.cpp:
 	.text       start:0x80052C50 end:0x8006C578
 
 game/scene_materials_navigation_suite.cpp:
-	.text       start:0x8006C578 end:0x80080610
+	.text       start:0x8006C578 end:0x800769AC
+
+game/nav_link.cpp:
+	.text       start:0x800769AC end:0x80076C80
+	.rodata     start:0x80260E2C end:0x80260EB0
+
+game/nav_node.cpp:
+	.text       start:0x80076C80 end:0x8007709C
+	.rodata     start:0x80260F24 end:0x80260FB0
+
+game/scene_paths_physics_suite.cpp:
+	.text       start:0x8007709C end:0x8007B214
+
+game/motion_blur_fullscreen_effect.cpp:
+	.text       start:0x8007B214 end:0x8007B340
+	.rodata     start:0x80261840 end:0x80261844
+
+game/post_effects.cpp:
+	.text       start:0x8007B340 end:0x8007B84C
+
+game/scene_post_processing_sounds_suite.cpp:
+	.text       start:0x8007B84C end:0x80080610
 
 game/sounds_tail.cpp:
 	.text       start:0x80080610 end:0x80082434
