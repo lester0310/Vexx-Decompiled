@@ -881,8 +881,36 @@ game/CActorAssociates.cpp:
 game/CActorAssociates_destroy.cpp:
 	.text       start:0x800FDFD4 end:0x800FE04C
 
+game/actor_channel_connections.cpp:
+	.text       start:0x800FE04C end:0x800FE158
+
+game/actor_draw_info_part.cpp:
+	.text       start:0x800FE158 end:0x800FE340
+
+game/actor_health.cpp:
+	.text       start:0x800FE340 end:0x800FE3F4
+
+game/actor_key_sequence.cpp:
+	.text       start:0x800FE3F4 end:0x800FEAEC
+
+game/actor_motion.cpp:
+	.text       start:0x800FEAEC end:0x800FEBC0
+
+game/actor_shadow.cpp:
+	.text       start:0x800FEBC0 end:0x800FECCC
+
+game/actor_specialties_part.cpp:
+	.text       start:0x800FECCC end:0x800FF850
+	.bss        start:0x8030A0B8 end:0x8030A0C4
+
+game/actor_timers.cpp:
+	.text       start:0x800FF850 end:0x800FF974
+
+game/actor_update_info.cpp:
+	.text       start:0x800FF974 end:0x800FFA00
+
 game/collision_channels_actor_physics_suite.cpp:
-	.text       start:0x800FE04C end:0x80117414
+	.text       start:0x800FFA00 end:0x80117414
 
 game/player_angle_smoothing.cpp:
 	.text       start:0x80117414 end:0x8011750C
