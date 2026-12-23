@@ -1,197 +1,266 @@
-struct vector3 {
-    float x, y, z;
-};
+// Vexx (GJXP51): fn_801B8FD4, 0x801B8FD4..0x801B99A4 (2512 bytes).
+// PS2 name: Bosses::CMonsterYabu::HeadTrackCallBack.
+//
+// Bone callback that turns Yabu's head toward the player. It builds the head bone's world matrix without
+// the animated translation, measures the yaw and pitch from its forward axis to the player, clamps them to
+// the look limits, moves the current look angles by a tenth of the way and returns the turned bone matrix.
+// Member names are descriptive. Owns .rodata 0x80282944..0x8028295C.
 
-struct matrix4 {
-    float m[4][4];
-};
+typedef float radian;
 
 extern "C" {
-extern const float lbl_80282944; // 0.0f
-extern const float lbl_80282948; // 0.0001f
-extern const float lbl_8028294C; // 1.0f
-extern const float lbl_80282950; // -1.0f
-extern const float lbl_80282954; // 3.14159f
-extern const float lbl_80282958; // 0.1f
-
-void* Player__6CLevelCFi(void*, int);
-void fn_802213BC(matrix4*, const matrix4*, const matrix4*);
 float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
-float x_ModAngle2__Ff(float);
-float x_MinAngleDiff__Fff(float, float);
-void x_sincos__FfRfRf(float, float&, float&);
-void fn_80244798(matrix4*, const matrix4*);
-
-static inline void InvertMat(matrix4& out, const matrix4& in) {
-    float c0 = in.m[1][1] * in.m[2][2] - in.m[1][2] * in.m[2][1];
-    float c1 = in.m[1][0] * in.m[2][2] - in.m[1][2] * in.m[2][0];
-    float c2 = in.m[1][0] * in.m[2][1] - in.m[1][1] * in.m[2][0];
-    float det = in.m[0][0] * c0 - in.m[0][1] * c1 + in.m[0][2] * c2;
-    float mag = (det < lbl_80282944) ? -det : det;
-    if (mag < lbl_80282948) return;
-    float invDet = lbl_8028294C / det;
-    out.m[0][0] = invDet * c0;
-    out.m[1][0] = -invDet * c1;
-    out.m[2][0] = invDet * c2;
-    out.m[0][1] = -invDet * (in.m[0][1] * in.m[2][2] - in.m[0][2] * in.m[2][1]);
-    out.m[1][1] = invDet * (in.m[0][0] * in.m[2][2] - in.m[0][2] * in.m[2][0]);
-    out.m[2][1] = -invDet * (in.m[0][0] * in.m[2][1] - in.m[0][1] * in.m[2][0]);
-    out.m[0][2] = invDet * (in.m[0][1] * in.m[1][2] - in.m[0][2] * in.m[1][1]);
-    out.m[1][2] = -invDet * (in.m[0][0] * in.m[1][2] - in.m[0][2] * in.m[1][0]);
-    out.m[2][2] = invDet * (in.m[0][0] * in.m[1][1] - in.m[0][1] * in.m[1][0]);
-    out.m[0][3] = lbl_80282944;
-    out.m[1][3] = lbl_80282944;
-    out.m[2][3] = lbl_80282944;
-    out.m[3][0] = -(in.m[3][0] * out.m[0][0] + in.m[3][1] * out.m[1][0] + in.m[3][2] * out.m[2][0]);
-    out.m[3][1] = -(in.m[3][0] * out.m[0][1] + in.m[3][1] * out.m[1][1] + in.m[3][2] * out.m[2][1]);
-    out.m[3][2] = -(in.m[3][0] * out.m[0][2] + in.m[3][1] * out.m[1][2] + in.m[3][2] * out.m[2][2]);
-    out.m[3][3] = lbl_8028294C;
+radian x_ModAngle2__Ff(radian);
+radian x_MinAngleDiff__Fff(radian, radian);
+void x_sincos__FfRfRf(radian, float&, float&);
 }
 
-matrix4* fn_801B8FD4(matrix4* out, matrix4* m1, void* unused, int boneIdx, char* self) {
-    void* player = Player__6CLevelCFi(*(void**)(self + 88), 0);
-    void* p512 = *(void**)((char*)player + 512);
-    int dead = 0;
-    if (p512 == 0 || *(float*)((char*)p512 + 4) <= lbl_80282944) {
-        dead = 1;
+inline float x_abs(float a) { return (a < 0 ? (float)-a : a); }
+
+struct vector3 {
+    float X, Y, Z;
+
+    inline vector3() {}
+    inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
+
+    inline radian Pitch() const {
+        float L = x_sqrt__Ff(X * X + Z * Z);
+        return -x_atan2__Fff(Y, L);
     }
-    if (dead != 0) {
-        return m1;
+    inline radian Yaw() const { return x_atan2__Fff(X, Z); }
+    inline vector3& operator-=(const vector3& V) {
+        X -= V.X; Y -= V.Y; Z -= V.Z;
+        return *this;
     }
+};
 
-    matrix4 worldMat;
-    worldMat = *(matrix4*)(self + 328);
+struct matrix4;
+extern "C" matrix4 fn_802213BC(const matrix4&, const matrix4&);  // operator*
+extern "C" matrix4& fn_80244798(matrix4*, const matrix4&);       // operator*=
 
-    matrix4 boneMat;
-    fn_802213BC(&boneMat, &worldMat, m1);
-    *m1 = boneMat;
+struct matrix4 {
+    float M[4][4];
 
-    vector3 trans;
-    trans.x = lbl_80282944;
-    trans.y = *(float*)(self + 192);
-    trans.z = lbl_80282944;
+    inline matrix4() {}
 
-    vector3 p;
-    p.x = worldMat.m[0][0] * trans.x + worldMat.m[1][0] * trans.y + worldMat.m[2][0] * trans.z + m1->m[3][0];
-    p.y = worldMat.m[0][1] * trans.x + worldMat.m[1][1] * trans.y + worldMat.m[2][1] * trans.z + m1->m[3][1];
-    p.z = worldMat.m[0][2] * trans.x + worldMat.m[1][2] * trans.y + worldMat.m[2][2] * trans.z + m1->m[3][2];
+    inline void Identity() {
+        M[0][1] = M[0][2] = M[0][3] =
+        M[1][0] = M[1][2] = M[1][3] =
+        M[2][0] = M[2][1] = M[2][3] =
+        M[3][0] = M[3][1] = M[3][2] = 0.0f;
 
-    m1->m[3][0] = p.x;
-    m1->m[3][1] = p.y;
-    m1->m[3][2] = p.z;
-
-    *(vector3*)(self + 1588) = p;
-
-    char* p144 = *(char**)(self + 144);
-    char* vtbl = *(char**)(p144 + 52);
-    short off = *(short*)(vtbl + 56);
-    void (*fn)(void*, int, matrix4*) = *(void (**)(void*, int, matrix4*))(vtbl + 60);
-    fn(p144 + off, boneIdx - 1, &boneMat);
-
-    matrix4 invMat;
-    InvertMat(invMat, boneMat);
-    invMat.m[3][0] = lbl_80282944;
-    invMat.m[3][1] = lbl_80282944;
-    invMat.m[3][2] = lbl_80282944;
-
-    matrix4 tempMat;
-    fn_802213BC(&tempMat, &invMat, &boneMat);
-    *m1 = tempMat;
-
-    void* player2 = Player__6CLevelCFi(*(void**)(self + 88), 0);
-    vector3 playerPos = *(vector3*)((char*)player2 + 72);
-
-    vector3 dir;
-    dir.x = playerPos.x - *(float*)(self + 1588);
-    dir.y = playerPos.y - *(float*)(self + 1592);
-    dir.z = playerPos.z - *(float*)(self + 1596);
-
-    vector3 localDir;
-    localDir.x = lbl_80282944;
-    localDir.y = lbl_80282944;
-    localDir.z = lbl_80282950;
-
-    vector3 transDir;
-    transDir.x = m1->m[0][0] * localDir.x + m1->m[1][0] * localDir.y + m1->m[2][0] * localDir.z + m1->m[3][0];
-    transDir.y = m1->m[0][1] * localDir.x + m1->m[1][1] * localDir.y + m1->m[2][1] * localDir.z + m1->m[3][1];
-    transDir.z = m1->m[0][2] * localDir.x + m1->m[1][2] * localDir.y + m1->m[2][2] * localDir.z + m1->m[3][2];
-
-    float dHoriz = x_sqrt__Ff(transDir.x * transDir.x + transDir.z * transDir.z);
-    float pitch1 = x_atan2__Fff(transDir.y, dHoriz);
-    float yaw1 = x_atan2__Fff(transDir.x, transDir.z);
-
-    float dirHoriz = x_sqrt__Ff(dir.x * dir.x + dir.z * dir.z);
-    float pitch2 = x_atan2__Fff(dir.y, dirHoriz);
-    float yaw2 = x_atan2__Fff(dir.x, dir.z);
-
-    float diffYaw = x_ModAngle2__Ff((yaw2 + lbl_80282954) - (yaw1 + lbl_80282954));
-    float minYaw = *(float*)(self + 1556);
-    float maxYaw = *(float*)(self + 1568);
-    if (diffYaw < minYaw) {
-        diffYaw = minYaw;
-    } else if (diffYaw > maxYaw) {
-        diffYaw = maxYaw;
+        M[0][0] =
+        M[1][1] =
+        M[2][2] =
+        M[3][3] = 1.0f;
     }
 
-    float diffPitch = x_ModAngle2__Ff(pitch2 - pitch1);
-    float minPitch = *(float*)(self + 1552);
-    float maxPitch = *(float*)(self + 1564);
-    if (diffPitch < minPitch) {
-        diffPitch = minPitch;
-    } else if (diffPitch > maxPitch) {
-        diffPitch = maxPitch;
+    inline void ClearTranslation() {
+        M[3][0] = 0.0f;
+        M[3][1] = 0.0f;
+        M[3][2] = 0.0f;
     }
 
-    float curYaw = *(float*)(self + 1576);
-    float yawDelta = x_MinAngleDiff__Fff(diffYaw, curYaw);
-    *(float*)(self + 1576) = curYaw + yawDelta * lbl_80282958;
-
-    float curPitch = *(float*)(self + 1580);
-    float pitchDelta = x_MinAngleDiff__Fff(diffPitch, curPitch);
-    *(float*)(self + 1580) = curPitch + pitchDelta * lbl_80282958;
-
-    matrix4 currentBoneMat;
-    p144 = *(char**)(self + 144);
-    vtbl = *(char**)(p144 + 52);
-    off = *(short*)(vtbl + 56);
-    fn = *(void (**)(void*, int, matrix4*))(vtbl + 60);
-    fn(p144 + off, boneIdx, &currentBoneMat);
-
-    matrix4 rotMat;
-    matrix4 temp2;
-    fn_802213BC(&temp2, &currentBoneMat, &currentBoneMat);
-    *(matrix4*)(self + 1488) = temp2;
-
-    float negYaw = -*(float*)(self + 1576);
-    if (negYaw != lbl_80282944) {
-        float s, c;
-        x_sincos__FfRfRf(negYaw, s, c);
-        matrix4 yRot;
-        yRot.m[0][0] = c;  yRot.m[0][1] = lbl_80282944; yRot.m[0][2] = -s; yRot.m[0][3] = lbl_80282944;
-        yRot.m[1][0] = lbl_80282944; yRot.m[1][1] = lbl_8028294C; yRot.m[1][2] = lbl_80282944; yRot.m[1][3] = lbl_80282944;
-        yRot.m[2][0] = s;  yRot.m[2][1] = lbl_80282944; yRot.m[2][2] = c;  yRot.m[2][3] = lbl_80282944;
-        yRot.m[3][0] = lbl_80282944; yRot.m[3][1] = lbl_80282944; yRot.m[3][2] = lbl_80282944; yRot.m[3][3] = lbl_8028294C;
-        matrix4 combined;
-        fn_802213BC(&combined, &yRot, (matrix4*)(self + 1488));
-        *(matrix4*)(self + 1488) = combined;
+    inline void Translate(const vector3& T) {
+        M[3][0] += T.X;
+        M[3][1] += T.Y;
+        M[3][2] += T.Z;
     }
 
-    float pitchVal = *(float*)(self + 1580);
-    if (pitchVal != lbl_80282944) {
-        float s, c;
-        x_sincos__FfRfRf(pitchVal, s, c);
-        matrix4 xRot;
-        xRot.m[0][0] = lbl_8028294C; xRot.m[0][1] = lbl_80282944; xRot.m[0][2] = lbl_80282944; xRot.m[0][3] = lbl_80282944;
-        xRot.m[1][0] = lbl_80282944; xRot.m[1][1] = c;  xRot.m[1][2] = s;  xRot.m[1][3] = lbl_80282944;
-        xRot.m[2][0] = lbl_80282944; xRot.m[2][1] = -s; xRot.m[2][2] = c;  xRot.m[2][3] = lbl_80282944;
-        xRot.m[3][0] = lbl_80282944; xRot.m[3][1] = lbl_80282944; xRot.m[3][2] = lbl_80282944; xRot.m[3][3] = lbl_8028294C;
-        matrix4 combined;
-        fn_802213BC(&combined, &xRot, (matrix4*)(self + 1488));
-        *(matrix4*)(self + 1488) = combined;
+    inline vector3 GetTranslation() const { return vector3(M[3][0], M[3][1], M[3][2]); }
+
+    inline bool InvertSRT() {
+        matrix4 Src(*this);
+        float Determinant;
+        float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+        float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+
+        Determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+
+        if (x_abs(Determinant) < 0.0001f)
+            return false;
+
+        Determinant = 1.0f / Determinant;
+
+        M[0][0] =  Determinant * c1;
+        M[0][1] = -Determinant * (Src.M[0][1] * Src.M[2][2] - Src.M[0][2] * Src.M[2][1]);
+        M[0][2] =  Determinant * (Src.M[0][1] * Src.M[1][2] - Src.M[0][2] * Src.M[1][1]);
+        M[0][3] = 0.0f;
+
+        M[1][0] = -Determinant * c0;
+        M[1][1] =  Determinant * (Src.M[0][0] * Src.M[2][2] - Src.M[0][2] * Src.M[2][0]);
+        M[1][2] = -Determinant * (Src.M[0][0] * Src.M[1][2] - Src.M[0][2] * Src.M[1][0]);
+        M[1][3] = 0.0f;
+
+        M[2][0] =  Determinant * c2;
+        M[2][1] = -Determinant * (Src.M[0][0] * Src.M[2][1] - Src.M[0][1] * Src.M[2][0]);
+        M[2][2] =  Determinant * (Src.M[0][0] * Src.M[1][1] - Src.M[0][1] * Src.M[1][0]);
+        M[2][3] = 0.0f;
+
+        M[3][0] = -(Src.M[3][0] * M[0][0] + Src.M[3][1] * M[1][0] + Src.M[3][2] * M[2][0]);
+        M[3][1] = -(Src.M[3][0] * M[0][1] + Src.M[3][1] * M[1][1] + Src.M[3][2] * M[2][1]);
+        M[3][2] = -(Src.M[3][0] * M[0][2] + Src.M[3][1] * M[1][2] + Src.M[3][2] * M[2][2]);
+        M[3][3] = 1.0f;
+
+        return true;
     }
 
-    fn_80244798(m1, (matrix4*)(self + 1488));
-    return m1;
+    inline vector3 operator*(const vector3& V) const {
+        return vector3(M[0][0] * V.X + M[1][0] * V.Y + M[2][0] * V.Z + M[3][0],
+                       M[0][1] * V.X + M[1][1] * V.Y + M[2][1] * V.Z + M[3][1],
+                       M[0][2] * V.X + M[1][2] * V.Y + M[2][2] * V.Z + M[3][2]);
+    }
+
+    inline vector3 TransformNoTranslate(const vector3& V) const {
+        return vector3(M[0][0] * V.X + M[1][0] * V.Y + M[2][0] * V.Z,
+                       M[0][1] * V.X + M[1][1] * V.Y + M[2][1] * V.Z,
+                       M[0][2] * V.X + M[1][2] * V.Y + M[2][2] * V.Z);
+    }
+
+    inline void RotateY(radian Ry) {
+        matrix4 T;
+        float S, C;
+
+        if (Ry == 0.0f) return;
+
+        x_sincos__FfRfRf(Ry, S, C);
+
+        T.Identity();
+
+        T.M[0][0] =  C;
+        T.M[2][0] =  S;
+        T.M[0][2] = -S;
+        T.M[2][2] =  C;
+
+        *this = fn_802213BC(T, *this);
+    }
+
+    inline void PreRotateZ(radian Rz) {
+        matrix4 T;
+        float S, C;
+
+        if (Rz == 0.0f) return;
+
+        x_sincos__FfRfRf(Rz, S, C);
+
+        T.Identity();
+
+        T.M[0][0] =  C;
+        T.M[1][0] = -S;
+        T.M[0][1] =  S;
+        T.M[1][1] =  C;
+
+        fn_80244798(this, T);
+    }
+};
+
+inline matrix4 operator*(const matrix4& M1, const matrix4& M2) { return fn_802213BC(M1, M2); }
+
+struct CHealth {
+    int m_0;
+    float m_value; // 4
+};
+
+struct CActor;
+struct CLevel;
+extern "C" CActor* Player__6CLevelCFi(const CLevel*, int);
+
+// Animated skeleton of an actor.
+struct CSkeleton {
+    char pad0[52];
+
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void GetBoneMatrix(int bone, matrix4& out); // +56
+};
+
+struct CActor {
+    char pad0[72];
+    vector3 m_position;     // 72
+    char pad54[88 - 84];
+    CLevel* m_level;        // 88
+    char pad5C[144 - 92];
+    CSkeleton* m_skeleton;  // 144
+    char pad94[192 - 148];
+    float m_height;         // 192
+    char padC4[328 - 196];
+    matrix4 m_objectToWorld; // 328
+    char pad188[512 - 392];
+    CHealth* m_health;      // 512
+
+    bool IsDead() const { return m_health == 0 || m_health->m_value <= 0.0f; }
+};
+
+struct CLookAngles {
+    radian m_pitch;
+    radian m_yaw;
+    radian m_roll;
+};
+
+struct CLook {
+    CLookAngles m_min;     // 0
+    CLookAngles m_max;     // 12
+    CLookAngles m_current; // 24
+};
+
+struct CMonsterYabu : CActor {
+    char pad204[1488 - 516];
+    matrix4 m_headMatrix;   // 1488
+    CLook m_look;           // 1552
+    vector3 m_headPosition; // 1588
+};
+
+inline float Clamp(float value, float low, float high) {
+    return value <= low ? low : (value >= high ? high : value);
 }
+
+extern "C" const matrix4* fn_801B8FD4(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* data) {
+    CMonsterYabu* self = (CMonsterYabu*)data;
+    if (Player__6CLevelCFi(self->m_level, 0)->IsDead())
+        return m2;
+
+    matrix4 world = self->m_objectToWorld;
+    world = world * *m1;
+    world.Translate(self->m_objectToWorld.TransformNoTranslate(vector3(0.0f, self->m_height, 0.0f)));
+    self->m_headPosition = world.GetTranslation();
+
+    matrix4 parent;
+    self->m_skeleton->GetBoneMatrix(bone - 1, parent);
+    parent.ClearTranslation();
+    parent.InvertSRT();
+    world.ClearTranslation();
+    world = world * parent;
+
+    vector3 target = Player__6CLevelCFi(self->m_level, 0)->m_position;
+    target -= self->m_headPosition;
+
+    vector3 forward(0.0f, 0.0f, -1.0f);
+    forward = world * forward;
+
+    radian pitch = -forward.Pitch();
+    radian yaw = forward.Yaw() + 3.14159f;
+    radian targetPitch = -target.Pitch();
+    radian targetYaw = target.Yaw() + 3.14159f;
+
+    CLook& look = self->m_look;
+    yaw = Clamp(x_ModAngle2__Ff(targetYaw - yaw), look.m_min.m_yaw, look.m_max.m_yaw);
+    pitch = Clamp(x_ModAngle2__Ff(targetPitch - pitch), look.m_min.m_pitch, look.m_max.m_pitch);
+
+    look.m_current.m_pitch += x_MinAngleDiff__Fff(pitch, look.m_current.m_pitch) * 0.1f;
+    look.m_current.m_yaw += x_MinAngleDiff__Fff(yaw, look.m_current.m_yaw) * 0.1f;
+
+    matrix4 local;
+    self->m_skeleton->GetBoneMatrix(bone, local);
+    local.ClearTranslation();
+    self->m_headMatrix = parent;
+    self->m_headMatrix = self->m_headMatrix * local;
+    self->m_headMatrix.RotateY(-look.m_current.m_pitch);
+    self->m_headMatrix.PreRotateZ(-look.m_current.m_yaw);
+    return &self->m_headMatrix;
 }
