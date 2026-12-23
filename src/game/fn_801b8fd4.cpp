@@ -229,6 +229,7 @@ extern "C" const matrix4* fn_801B8FD4(const matrix4* m1, const matrix4* m2, cons
     world = world * *m1;
     world.Translate(self->m_objectToWorld.TransformNoTranslate(vector3(0.0f, self->m_height, 0.0f)));
     self->m_headPosition = world.GetTranslation();
+    CLook& look = self->m_look;
 
     matrix4 parent;
     self->m_skeleton->GetBoneMatrix(bone - 1, parent);
@@ -248,12 +249,11 @@ extern "C" const matrix4* fn_801B8FD4(const matrix4* m1, const matrix4* m2, cons
     radian targetPitch = -target.Pitch();
     radian targetYaw = target.Yaw() + 3.14159f;
 
-    CLook& look = self->m_look;
     yaw = Clamp(x_ModAngle2__Ff(targetYaw - yaw), look.m_min.m_yaw, look.m_max.m_yaw);
     pitch = Clamp(x_ModAngle2__Ff(targetPitch - pitch), look.m_min.m_pitch, look.m_max.m_pitch);
 
-    look.m_current.m_pitch += x_MinAngleDiff__Fff(pitch, look.m_current.m_pitch) * 0.1f;
-    look.m_current.m_yaw += x_MinAngleDiff__Fff(yaw, look.m_current.m_yaw) * 0.1f;
+    look.m_current.m_pitch += 0.1f * x_MinAngleDiff__Fff(pitch, look.m_current.m_pitch);
+    look.m_current.m_yaw += 0.1f * x_MinAngleDiff__Fff(yaw, look.m_current.m_yaw);
 
     matrix4 local;
     self->m_skeleton->GetBoneMatrix(bone, local);
