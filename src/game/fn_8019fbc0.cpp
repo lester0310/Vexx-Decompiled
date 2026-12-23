@@ -8,23 +8,6 @@ struct vector3 {
 
     vector3() {}
     vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
-    void Set(float x_, float y_, float z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-    void Subtract(const vector3& a, const vector3& b) {
-        x = a.x - b.x;
-        y = a.y - b.y;
-        z = a.z - b.z;
-    }
-    vector3& operator-=(const vector3& v) {
-        x -= v.x;
-        y -= v.y;
-        z -= v.z;
-        return *this;
-    }
     float LengthSquared() const { return x * x + y * y + z * z; }
 };
 
@@ -39,10 +22,6 @@ struct safe_ptr {
     CActor* Get() const { return m_actor; }
 };
 
-struct CActorNode {
-    CActor* m_actor; // 0
-};
-
 struct CActorList {
     CActor* m_first; // 0
     int m_4;
@@ -50,6 +29,8 @@ struct CActorList {
 };
 
 extern "C" {
+extern const float lbl_8027DBBC; // 5000.0, how far a player looks for a ring
+extern const float lbl_8027DBC0; // 3.0, rings at or above this height are out of reach
 CActor* Player__6CLevelCFi(const CLevel*, int);
 void fn_802256C0(CActorIterator*); // advance
 void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
@@ -114,7 +95,8 @@ struct CActor {
     virtual void slot96();
     virtual void slot97();
     virtual void slot98();
-    virtual int IsCollected(CActor* ring); // +792
+    // PS2 vtable offset 400; CheckOutOfBoundRings calls the same slot in both builds.
+    virtual int HasActorFallenOutOfArena(CActor* actor); // +792
 
     const vector3& Position() const { return m_position; }
     bool HasCategory(unsigned int mask) const { return (m_categories & mask) != 0; }
@@ -134,12 +116,9 @@ struct CRingsGameReferee : CActor {
     int m_lastPlayer;      // 684
     char pad2B0[984 - 688];
     safe_ptr m_closest[4]; // 984
-    CActor* m_goldRing;    // 1032
+    CActor* m_wraithheart; // 1032, the actor named "wraithheart" (set in Setup)
 
     int PlayerCount() const { return m_lastPlayer + 1; }
-    CActor* Closest(int i) const { return m_closest[i].m_actor; }
-    CActor* Closest(const CPlayerObject* player) const { return m_closest[player->m_index].m_actor; }
-    const safe_ptr& ClosestRing(const CPlayerObject* player) const { return m_closest[player->m_index]; }
     CPlayerObject* Player(int i) const { return (CPlayerObject*)Player__6CLevelCFi(m_level, i); }
 };
 
@@ -148,6 +127,8 @@ static inline float DistanceSquared(const vector3& a, const vector3& b) {
     return delta.LengthSquared();
 }
 
+// True if no other player has the ring as its closest one. The original asks for player i
+// again instead of player j, so the loop never sees another player.
 static inline bool IsFree(CRingsGameReferee* self, CPlayerObject* player, CActor* ring, int i, int count) {
     bool free = true;
     for (int j = 0; j < count; j++) {
@@ -160,18 +141,23 @@ static inline bool IsFree(CRingsGameReferee* self, CPlayerObject* player, CActor
     return free;
 }
 
+// Finds the closest ring for each player. A ring that another player already goes for is left
+// to that player, but only if this player is playing.
 extern "C" void fn_8019FBC0(CRingsGameReferee* self) {
     int count = self->PlayerCount();
     for (int i = 0; i < count; i++) {
-        float range = 5000.0f;
+        float range = lbl_8027DBBC;
         CPlayerObject* player = self->Player(i);
         CActor* closest = 0;
         float best = range * range;
         for (CActorIterator it(player->m_level); it.IsValid(); ++it) {
             CActor* ring = *it;
-            if (ring->HasCategory(512) && !ring->m_hidden && ring->Position().y < 3.0f && !self->IsCollected(ring) && ring != self->m_goldRing) {
+            if (ring->HasCategory(512) && !ring->m_hidden && ring->Position().y < lbl_8027DBC0
+                && !self->HasActorFallenOutOfArena(ring) && ring != self->m_wraithheart) {
                 float distance = DistanceSquared(player->Position(), ring->Position());
                 if (distance < best) {
+                    // Both branches need the update written out: the compiler merges the two copies
+                    // late, and until then they count for register allocation.
                     if (player->IsPlaying()) {
                         if (IsFree(self, player, ring, i, count)) {
                             closest = ring;
