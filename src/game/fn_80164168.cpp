@@ -162,6 +162,14 @@ struct CQuickVector {
 
 struct CBox {
     vector3 Min, Max;
+    inline void SetSphere(const vector3& center, float radius) {
+        Min.X = center.X - radius;
+        Min.Y = center.Y - radius;
+        Min.Z = center.Z - radius;
+        Max.X = center.X + radius;
+        Max.Y = center.Y + radius;
+        Max.Z = center.Z + radius;
+    }
 };
 
 struct CPlayerAttack {
@@ -264,12 +272,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
 
     if (self->m_UsePoint) {
         vector3 point = WorldPosition__6CActorCFRC7vector3(player, self->m_Point);
-        box.Min.X = point.X - radius;
-        box.Min.Y = point.Y - radius;
-        box.Min.Z = point.Z - radius;
-        box.Max.X = point.X + radius;
-        box.Max.Y = point.Y + radius;
-        box.Max.Z = point.Z + radius;
+        box.SetSphere(point, radius);
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
         }
@@ -302,7 +305,8 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
             CRecentAttack* last = fn_801673D4(&player->m_RecentAttacks);
             if (level->m_pWorldActor)
                 actors.push_back(level->m_pWorldActor);
-            vector3 start = last ? last->m_Position : player->m_Position;
+            const vector3& from = last ? last->m_Position : player->m_Position;
+            vector3 start = from;
             vector3 delta = point - start;
             if (IsDebugOn()) {
                 xcolor startColor(255, 255, 255, 255);
@@ -344,12 +348,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
         }
-        box.Min.X = position.X - radius;
-        box.Min.Y = position.Y - radius;
-        box.Min.Z = position.Z - radius;
-        box.Max.X = position.X + radius;
-        box.Max.Y = position.Y + radius;
-        box.Max.Z = position.Z + radius;
+        box.SetSphere(position, radius);
         fn_8004FE84(level, actors, box, 0x401);
         for (CActor** p = actors.m_pBegin; p != actors.m_pEnd; p++) {
             CActor* actor = *p;
