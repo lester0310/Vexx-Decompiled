@@ -52,7 +52,7 @@ struct CCollision {
 };
 
 extern "C" {
-extern float lbl_8031E3C4; // height of the wall probe
+extern vector3 lbl_8031E3C0; // eye offset
 
 void fn_8017A820(CPlayerObject*, int); // Fall
 vector3 BackwardInWorld__6CActorCFv(const CActor*);
@@ -171,7 +171,7 @@ extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
         direction = normal.Cross(up);
     }
     vector3 start = self->Position();
-    start.y += lbl_8031E3C4;
+    start.y += lbl_8031E3C0.y;
     vector3 backward = BackwardInWorld__6CActorCFv(self);
     backward.SetLength(2.0f);
     vector3 step = direction;
@@ -182,7 +182,7 @@ extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
         return;
     }
     vector3 ahead = self->Position();
-    ahead.y += lbl_8031E3C4;
+    ahead.y += lbl_8031E3C0.y;
     backward = direction;
     backward.SetLength(0.5f);
     CCollision hit;
