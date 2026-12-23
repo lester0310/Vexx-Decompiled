@@ -17,7 +17,21 @@ levers: []
 
 - 2026-12-23: written and split. `verify_unit.py --all` → `39/72`. The project report counts 66/72, because it ignores constants that the unit does not own yet.
   Details and levers: [note](../scene_effects_swoosh_runtime_suite/2026-12-23-particle.md).
+- 2026-12-23: three more functions equal, found from the allocator's priorities and the stack slots. `range_check.py` 39 EXACT, 30 CONST, 3 FAIL (was 26 CONST, 7 FAIL).
+  - `fn_80099A58` (SetupAnimation) 178/178: the frame rate is stored in each branch of an `if`, not through one `?:`.
+  - `fn_800965C8` (AdvanceColorSingle) 215/215: the midpoint is read inside its branch, and the ramp has four branches, two equal pairs that the compiler merges. The two extra
+    references put `fraction` (priority 5470) above `middle` (5000). A `?:` for the condition gives 3750 and swaps f10 and f11. All 72 statement orders gave no change.
+  - `fn_8009829C` (BouncePhysics) 653/653: `BounceFast` declares `along` and `across`, the vectors of `Bounce`, and does not use them. **Inferred**: retail reserves their two stack slots
+    and never writes them. Six forms without unused vectors keep the 6 different words. The same kind of unused local is in `fn_80172058` and `fn_80196f8c`.
+- 2026-12-23: order of `RenderOne` (`fn_8009F5E8`), not solved. Facts:
+  - It is the only late function that calls late functions placed before it (`fn_8009E4A0` Rotate2D, `fn_8009E4C0` Align, `fn_8009F3A0` CameraPosition).
+  - Compiler source: late functions are written in the order in which their bodies end (`mark_inline_for_output`, `finish_file`), and a call is expanded when the body is known and
+    `RTX_INTEGRATED_P` is set. So with plain `inline` functions the body cannot come after Rotate2D and still call it.
+  - PS2 has the late functions spread through the file in the same order (SetEmitIndex, AddVelocity, SetIsAlive, ... GetRoot, Render, LoadSound, SetSounds). By that order `fn_8009DDA4`
+    (ApplyFormulas) also stands before Advance, which calls it. `SetIsAlive` and `SetEmitIndex` are expanded in later functions, so both kinds exist in this file.
+  - `-finline-functions` on the present source: no gain, and it moves other functions out of order.
+  - Next idea: find what makes a function late but not expandable (`DECL_DEFER_OUTPUT` with `inlinable == 0`: see `start_function` in `cp/decl.c`).
 
 ## Blockers
 
-- `Spawn`, `fn_80095FD0`, `fn_800965C8`, `fn_8009829C`, `fn_80099A58` and `fn_8009F5E8` (its helpers are inlined at the retail position; 576/579 CONST when defined after `Render`).
+- `Spawn` (one missing `mr r11,r8`), `fn_80095FD0` (building of the colours from `Blend`) and `fn_8009F5E8` (order in the file: 576/579 CONST when defined after `Render`).

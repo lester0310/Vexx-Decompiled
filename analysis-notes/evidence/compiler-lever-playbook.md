@@ -1988,6 +1988,11 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | Retail reads a list link, copies it and tests it again; ours keeps one variable | No local: repeat an inline getter in every condition | `fn_800A2130` 102 to 119/121 |
 | Test of a flag that is always 0 stays in the code | Declare the flag at the top of the function | `Spawn__15CParticleSystem` 497 to 502/502 |
 | Inline member is a call in ours, inlined in retail, and its own copy comes last in the file | `inline` definitions with `#pragma interface` and `#pragma implementation`, in the order of the original | `Spawn__15CParticleSystem` size 1740 to 455/502 |
+| Functions follow the static initializer in retail, as with `-finline-functions` | First try `inline` definitions after `#pragma implementation` and `#pragma interface`, placed after the types of the file. No flag needed | `swoosh`: nine functions in order |
+| A constant that nothing reads, between the constants of two late inline functions | An inline member that real code uses. Its separate copy was removed by the linker, its constant was not (removal needs approval) | `particle_system` .rodata 656 to 664/664 |
+| Two float registers swapped, all priorities known | Count the references. A condition with `?:` that selects between two results can be four branches with two equal pairs: merged code, but more references | `fn_800965C8` 176 to 215/215 |
+| `lis` of a constant and the `lwz` after a stored quotient are swapped | Store in each branch: `if (a) x = b / c; else x = b / d;`, not `x = b / (a ? c : d)` | `fn_80099A58` 177 to 178/178 |
+| An inlined helper's result is in a later stack slot than ours, with the same frame size | The helper has locals before it that it never writes | `fn_8009829C` 647 to 653/653 |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |
 | `lis` of a string comes before the `mr` of the arguments | Local `const char* mode = "rb"` | `fn_800AA02C` 146 to 152/152 |

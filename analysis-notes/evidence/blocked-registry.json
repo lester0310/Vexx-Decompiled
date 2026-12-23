@@ -1340,18 +1340,18 @@
     "matched": 32648,
     "total": 43576,
     "class": "register-schedule",
-    "matched_functions": 66,
+    "matched_functions": 69,
     "total_functions": 72,
-    "notes": "Spawn, fn_80095FD0, fn_800965C8, fn_8009829C, fn_80099A58 and fn_8009F5E8 (its helpers are inlined at the retail position; 576/579 CONST when defined after Render). See units/scene_effects_swoosh_runtime_suite/2026-12-23-particle.md"
+    "notes": "Open: Spawn (one missing mr), fn_80095FD0 (Blend) and fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render). See units/particle/index.md"
   },
   {
     "unit": "particle_system",
     "matched": 9040,
     "total": 9040,
-    "class": "rodata-ownership",
+    "class": "awaiting-decision",
     "matched_functions": 26,
     "total_functions": 26,
-    "notes": "All functions are EXACT or CONST. Its .rodata 0x80265680-0x80265918 is equal except the double at 0x80265908, probably from an inline member that the linker removed. A stand-in needs the owner's approval. See units/scene_effects_swoosh_runtime_suite/2026-12-23-particle_system.md"
+    "notes": "26/26 and DOL SHA-1 OK in a test build with the unit linked. The separate copy of the inline member MaxParticles is removed through .stripped, which needs the owner's approval. See units/particle_system/index.md"
   },
   {
     "unit": "render_particle_table",
@@ -1366,9 +1366,9 @@
     "unit": "swoosh",
     "matched": 14452,
     "total": 15720,
-    "class": "flag-decision",
+    "class": "register-matrix",
     "matched_functions": 27,
     "total_functions": 29,
-    "notes": "fn_800A8834 103/136 and fn_800A9158 155/181. Nine functions follow the static initializer in retail; -finline-functions gives that order but needs the owner's approval, and the request is not complete. verify_unit.py counts by position, so it fails everything after the initializer; range_check.py gave 11 EXACT, 16 CONST, 2 FAIL. See units/scene_effects_swoosh_runtime_suite/2026-12-23-swoosh.md"
+    "notes": "fn_800A8834 103/136 and fn_800A9158 155/181, registers only. The function order is solved without -finline-functions. See units/swoosh/index.md"
   }
 ]
