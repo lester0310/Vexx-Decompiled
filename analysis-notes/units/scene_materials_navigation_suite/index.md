@@ -2,7 +2,7 @@
 unit: game/scene_materials_navigation_suite
 symbol: scene_materials_navigation_suite
 status: pending
-score: 22/467
+score: 10/89
 updated: 2026-12-23
 levers: []
 ---
@@ -11,23 +11,25 @@ levers: []
 
 ## Summary
 
-Link events (second part), materials, navigation, post effects and sounds (0x8006C578-0x80080610). The suite holds many original files, so splitting by file is the route to promotion. The score above is the suite
-source in the build. The sources below are written but not split and not in `configure.py`, so they do not count yet.
+Ambient volumes and the material manager (0x800708D8-0x800756FC, 89 functions). The suite had 467 functions in many original files until 2026-12-23, when it was split by file.
+The score above is the old draft that is in the build. The new sources do not count until they are split.
 
-## New sources, compared with the retail suite object (2026-12-23)
+## Files of the original suite (0x8006C578-0x80080610)
 
-CONST means equal except that constants are addressed through the new file's own `.rodata`, which a split should fix.
-Measure again with `python3 tools/diff/range_check.py <suite> src/game/<source>.cpp -mps-float`. It also compares the constants' values. The notes call an earlier copy of it `rangecheck.py`.
+| Range | Unit or source | Functions | State |
+|---|---|---|---|
+| 0x8006C578-0x800708D8 | [link_events_part2](../link_events_part2/index.md) | 162 | matched |
+| 0x800708D8-0x80070C98 | `cambientvolumemanager.cpp` (not written) | 11 | in this suite |
+| 0x80070C98-0x800756FC | `src/game/material_manager.cpp`, [note](2026-12-23-materials_textures.md) | 78 | in this suite: 33 exact, 30 not exact, 15 not written |
+| 0x800756FC-0x8007709C | [nav_data](../nav_data/index.md), [nav_link](../nav_link/index.md), [nav_node](../nav_node/index.md) | 52 | matched |
+| 0x8007709C-0x8007A734 | [scene_paths_physics_suite](../scene_paths_physics_suite/index.md) | 53 | not written |
+| 0x8007A734-0x8007B214 | [basic_physics](../basic_physics/index.md) | 7 | matched |
+| 0x8007B214-0x8007C52C | [motion_blur_fullscreen_effect](../motion_blur_fullscreen_effect/index.md), [post_effects](../post_effects/index.md), [post_processing](../post_processing/index.md) | 46 | matched |
+| 0x8007C52C-0x80080610 | [scene_post_processing_sounds_suite](../scene_post_processing_sounds_suite/index.md) | 58 | not written |
 
-| Source in `src/game/` | Exact | CONST | Not exact | Details |
-|---|---|---|---|---|
-| link_events_part2 | 130 | 0 | 32 | [note](2026-12-23-materials_links.md) |
-| material_manager | 33 | 0 | 30 | [note](2026-12-23-materials_textures.md) |
-| nav_data, nav_link, nav_node | 33 | 14 | 3 | [note](2026-12-23-materials_paths.md) |
-| basic_physics, motion_blur_fullscreen_effect, post_effects, post_processing | 42 | 4 | 7 | [note](2026-12-23-materials_effects.md) |
-
-`link_events_part2` is the second part of the file that starts in the suite before this one. Not written: 0x8007709C-0x8007A734 and 0x8007C52C-0x80080610, and the gaps listed in the notes.
+Measure a source that is not split yet with `python3 tools/diff/range_check.py scene_materials_navigation_suite src/game/<source>.cpp -mps-float`.
 
 ## Attempts
 
 - 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 22/467.
+- 2026-12-23: eight files (267 functions) were finished and split into matching units, and two more suites were made for the ranges behind them. What is left here: `verify_unit.py --all` → 10/89.
