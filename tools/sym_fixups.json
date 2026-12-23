@@ -7194,8 +7194,44 @@
    "CActorTypeInfo::RemoveReference"
   ],
   [
-   "BytesReadFromAtrFiles__14CActorTypeList",
+   "AddTypeInfoFromFile__14CActorTypeListPCc",
+   "AddTypeInfoFromFile__14CActorTypeListFPCc"
+  ],
+  [
+   "AddTypeInfo__14CActorTypeListR6Parser",
+   "AddTypeInfo__14CActorTypeListFR15CTextFileParser"
+  ],
+  [
+   "__14CActorTypeListPCc",
+   "fn_800DCAC4"
+  ],
+  [
+   "_._14CActorTypeList",
+   "fn_800DCB2C"
+  ],
+  [
+   "FindType__C14CActorTypeListPCc",
+   "FindType__14CActorTypeListCFPCc"
+  ],
+  [
+   "BytesReadFromAtrFiles__C14CActorTypeList",
    "CActorTypeList::BytesReadFromAtrFiles"
+  ],
+  [
+   "BytesSavedFromAtrFiles__C14CActorTypeList",
+   "fn_800DCC4C"
+  ],
+  [
+   "Update__14CActorTypeList",
+   "fn_800DCC54"
+  ],
+  [
+   "DeleteUnusedTypes__14CActorTypeList",
+   "fn_800DCC58"
+  ],
+  [
+   "RemoveReferences__14CActorTypeListPC5Level",
+   "fn_800DCCFC"
   ],
   [
    "__static_initialization_and_destruction_0",

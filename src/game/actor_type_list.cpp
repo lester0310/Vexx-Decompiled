@@ -1,4 +1,5 @@
 // List of actor types, 0x800DC15C - 0x800DCD78.
+struct Level;
 struct String { const char* data; int length() const { return ((const int*)data)[-2]; } };
 struct Parser {
     virtual void v1();
@@ -57,7 +58,7 @@ class CActorTypeInfo {
 public:
     void Setup();
     void ParseVariables(Parser* parser);
-    void RemoveReference(const struct Level* level);
+    void RemoveReference(const Level* level);
     char field0[12];
     int fileName;
     String name, meshName, codeName;
@@ -88,7 +89,17 @@ struct TypeArray {
 };
 class CActorTypeList {
 public:
-    int BytesReadFromAtrFiles();
+    CActorTypeList(const char* fileName);
+    ~CActorTypeList();
+    CActorTypeInfo* AddTypeInfoFromFile(const char* name);
+    CActorTypeInfo* AddTypeInfo(Parser& parser);
+    CActorTypeInfo* FindType(const char* name) const;
+    int BytesReadFromAtrFiles() const;
+    int BytesSavedFromAtrFiles() const;
+    void Update();
+    void DeleteUnusedTypes();
+    void RemoveReferences(const Level* level);
+
     TypeArray types;
     int bytesRead, bytesSaved, field18;
 };
@@ -146,6 +157,8 @@ CActorTypeInfo** fn_8024214C(TypeArray*, CActorTypeInfo**);
 extern void* _g_Game;
 extern const char lbl_80309C00[], lbl_80309C16[];
 extern const char* CompiledPrefix;
+}
+
 struct PrefixLength {
     int value;
     PrefixLength(const char* text) : value(x_strlen__FPCc(text)) {}
@@ -153,9 +166,8 @@ struct PrefixLength {
 };
 PrefixLength CompiledPrefixLength(CompiledPrefix);
 
-CActorTypeInfo* AddTypeInfo__14CActorTypeListFR15CTextFileParser(CActorTypeList* self, Parser* parser);
 
-CActorTypeInfo* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList* self, const char* name) {
+CActorTypeInfo* CActorTypeList::AddTypeInfoFromFile(const char* name) {
     char fileName[264];
     GetDataFileName__5CGameCFPCcPc(_g_Game, name, fileName);
     CActorTypeInfo* first = 0;
@@ -170,10 +182,10 @@ CActorTypeInfo* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList* self, 
             CompiledTextFileParser compiled;
             __ct__23CCompiledTextFileParserFv(&compiled);
             if (OpenStream__23CCompiledTextFileParserFPCvi(&compiled, data + prefixLength, length - prefixLength))
-                first = AddTypeInfo__14CActorTypeListFR15CTextFileParser(self, (Parser*)&compiled);
+                first = AddTypeInfo((Parser&)compiled);
             else LogWarning__5CGameFPCce(_g_Game, "Unable to open compiled .atr file: %s", fileName);
             __dt__23CCompiledTextFileParserFv(&compiled, 2);
-        } else first = AddTypeInfo__14CActorTypeListFR15CTextFileParser(self, (Parser*)&file);
+        } else first = AddTypeInfo((Parser&)file);
     } else LogWarning__5CGameFPCce(_g_Game, "** ERROR ** Unable to read actor types from \"%s\"", fileName);
     __dt__20CPlainTextFileParserFv(&file, 2);
     return first;
@@ -182,126 +194,127 @@ CActorTypeInfo* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList* self, 
 // Message of a function that the original linker removed; nothing reads it.
 extern const char lbl_802684C0[] = "Unable to open compiled .atr file";
 
-CActorTypeInfo* AddTypeInfo__14CActorTypeListFR15CTextFileParser(CActorTypeList* self, Parser* parser) {
+CActorTypeInfo* CActorTypeList::AddTypeInfo(Parser& parser) {
     CActorTypeInfo* first = 0;
-    Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading actor types from '%s'\n", parser->fileName());
-    while (!parser->atEnd()) {
-        if (parser->isNot("Actor")) {
-            const char* clause = parser->name();
-            Print__7CDebugIFiPCce(lbl_80309C00, 0, "Error: Unrecognized clause '%s' in file %s.\n", clause, parser->fileName());
-            parser->next();
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading actor types from '%s'\n", parser.fileName());
+    parser.next();
+    while (!parser.atEnd()) {
+        if (parser.isNot("Actor")) {
+            const char* clause = parser.name();
+            Print__7CDebugIFiPCce(lbl_80309C00, 0, "Error: Unrecognized clause '%s' in file %s.\n", clause, parser.fileName());
+            parser.next();
             continue;
         }
         CActorTypeInfo* info = fn_800D94D0(__nw__19CGameClassAllocatorUi(sizeof(CActorTypeInfo)));
         char fileName[264];
-        GetDataFileName__5CGameCFPCcPc(_g_Game, parser->value(), fileName);
+        GetDataFileName__5CGameCFPCcPc(_g_Game, parser.value(), fileName);
         fn_800AD76C(&info->fileName, fileName);
-        self->bytesRead += parser->length();
+        bytesRead += parser.length();
         if (!info->name.length()) Fatal__FPCce("Actor type is missing name, expecting *Type = \"name\"");
         if (!first) first = info;
-        int depth = parser->depth();
-        parser->next();
-        while (!parser->atEnd() && parser->depth() > depth) {
-            if (fn_800DBDE0(info, parser)) parser->next();
-            else if (parser->is("Actor_Mesh")) {
-                __as__Q25x_std6stringFPCc(&info->meshName, parser->value());
-                parser->next();
-            } else if (parser->read("SplitRegion", &info->splitRegion)) parser->next();
-            else if (parser->is("Actor_Code")) {
-                __as__Q25x_std6stringFPCc(&info->codeName, parser->value());
-                parser->next();
-            } else if (parser->read("Grnd_Y", &info->groundOffset)) parser->next();
-            else if (parser->is("ActorInstances")) {
-                const char* value = parser->value();
+        int depth = parser.depth();
+        parser.next();
+        while (!parser.atEnd() && parser.depth() > depth) {
+            if (fn_800DBDE0(info, &parser)) parser.next();
+            else if (parser.is("Actor_Mesh")) {
+                __as__Q25x_std6stringFPCc(&info->meshName, parser.value());
+                parser.next();
+            } else if (parser.read("SplitRegion", &info->splitRegion)) parser.next();
+            else if (parser.is("Actor_Code")) {
+                __as__Q25x_std6stringFPCc(&info->codeName, parser.value());
+                parser.next();
+            } else if (parser.read("Grnd_Y", &info->groundOffset)) parser.next();
+            else if (parser.is("ActorInstances")) {
+                const char* value = parser.value();
                 push_back__Q25x_std7stringsFPQ25x_std6string(info->actorInstances, __ct__Q25x_std6stringFPCc(__nw__FUi(4), value));
-                parser->next();
-            } else if (parser->is("PreCacheFile")) {
-                const char* value = parser->value();
+                parser.next();
+            } else if (parser.is("PreCacheFile")) {
+                const char* value = parser.value();
                 push_back__Q25x_std7stringsFPQ25x_std6string(info->cacheFiles, __ct__Q25x_std6stringFPCc(__nw__FUi(4), value));
-                parser->next();
-            } else if (parser->is("Actor_Variables")) {
-                info->ParseVariables(parser);
-                self->bytesSaved += info->variables.length();
-            } else if (parser->is("Cols")) ParseCollisionParts__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("Modes")) ParseAnimations__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("UserModes")) ParseUserModes__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("Deft")) ParseDefaultAnimationBlendValues__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("Trns")) ParseTransitions__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("MMDS")) ParseMorphs__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("Link_Lists")) ParseEventList__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else if (parser->is("Links")) {
-                parser->next();
-                ParseGeneralLinks__14CActorTypeInfoFR15CTextFileParser(info, parser);
+                parser.next();
+            } else if (parser.is("Actor_Variables")) {
+                info->ParseVariables(&parser);
+                bytesSaved += info->variables.length();
+            } else if (parser.is("Cols")) ParseCollisionParts__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("Modes")) ParseAnimations__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("UserModes")) ParseUserModes__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("Deft")) ParseDefaultAnimationBlendValues__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("Trns")) ParseTransitions__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("MMDS")) ParseMorphs__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("Link_Lists")) ParseEventList__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else if (parser.is("Links")) {
+                parser.next();
+                ParseGeneralLinks__14CActorTypeInfoFR15CTextFileParser(info, &parser);
             }
-            else if (parser->is("HotPs")) {
-                parser->next();
-                AddHotPoints__14CActorTypeInfoFR15CTextFileParser(info, parser);
+            else if (parser.is("HotPs")) {
+                parser.next();
+                AddHotPoints__14CActorTypeInfoFR15CTextFileParser(info, &parser);
             }
-            else if (parser->is("Actor_Mesh_Bounds")) ParseBounds__14CActorTypeInfoFR15CTextFileParser(info, parser);
-            else parser->next();
+            else if (parser.is("Actor_Mesh_Bounds")) ParseBounds__14CActorTypeInfoFR15CTextFileParser(info, &parser);
+            else parser.next();
         }
         info->Setup();
-        bool fits = self->types.capacity() <= 1000;
-        fn_802420A4(&self->types, info);
-        bool exceeded = self->types.capacity() > 1000;
+        bool fits = types.capacity() <= 1000;
+        fn_802420A4(&types, info);
+        bool exceeded = types.capacity() > 1000;
         if (fits && exceeded) LogWarning__5CGameFPCce(_g_Game, "Actor type list exceeded expected limit of %i", 1000);
         Print__7CDebugIFiPCce(lbl_80309C16, 0, "Added actor type: '%s'\n", info->name.data);
     }
     return first;
 }
 
-CActorTypeList* fn_800DCAC4(CActorTypeList* self, const char* fileName) {
-    fn_80242114(&self->types, Allocator());
-    self->bytesRead = 0;
-    self->bytesSaved = 0;
-    self->field18 = 0;
-    fn_80241F80(&self->types, 1000);
-    if (fileName) AddTypeInfoFromFile__14CActorTypeListFPCc(self, fileName);
-    return self;
+// Retail emits the functions from here on after the static initializer. They are inline functions, and the pragmas make
+// this file their home (normal globals in .text, not linkonce copies).
+#pragma implementation
+#pragma interface
+
+inline CActorTypeList::CActorTypeList(const char* fileName) {
+    fn_80242114(&types, Allocator());
+    bytesRead = 0;
+    bytesSaved = 0;
+    field18 = 0;
+    fn_80241F80(&types, 1000);
+    if (fileName) AddTypeInfoFromFile(fileName);
 }
 
-void fn_800DCB2C(CActorTypeList* self, int flags) {
-    while (self->types.end() > self->types.begin()) {
-        CActorTypeInfo* info = self->types.back();
-        fn_8024213C(&self->types);
+inline CActorTypeList::~CActorTypeList() {
+    while (types.end() > types.begin()) {
+        CActorTypeInfo* info = types.back();
+        fn_8024213C(&types);
         if (info) fn_800D9878(info, 3);
     }
-    fn_80241EE4(&self->types, 2);
-    if (flags & 1) __builtin_delete(self);
+    fn_80241EE4(&types, 2);
 }
 
-CActorTypeInfo* FindType__14CActorTypeListCFPCc(const CActorTypeList* self, const char* name) {
+inline CActorTypeInfo* CActorTypeList::FindType(const char* name) const {
     CActorTypeInfo* found = 0;
-    for (unsigned i = 0; !found && i < self->types.size(); ++i) {
-        CActorTypeInfo* info = self->types.at(i);
+    for (unsigned i = 0; !found && i < types.size(); ++i) {
+        CActorTypeInfo* info = types.at(i);
         if (!x_stricmp__FPCcT0(info->name.data, name)) found = info;
     }
     return found;
 }
-}
 
-int CActorTypeList::BytesReadFromAtrFiles() { return bytesRead; }
+inline int CActorTypeList::BytesReadFromAtrFiles() const { return bytesRead; }
 
-extern "C" {
-int fn_800DCC4C(const CActorTypeList* self) { return self->bytesSaved; }
+inline int CActorTypeList::BytesSavedFromAtrFiles() const { return bytesSaved; }
 
-void fn_800DCC54() {}
+inline void CActorTypeList::Update() {}
 
-void fn_800DCC58(CActorTypeList* self) {
-    CActorTypeInfo** it = self->types.begin();
-    while (it != self->types.end()) {
+inline void CActorTypeList::DeleteUnusedTypes() {
+    CActorTypeInfo** it = types.begin();
+    while (it != types.end()) {
         CActorTypeInfo* info = *it;
         if (info->unused()) {
-            it = fn_8024214C(&self->types, it);
+            it = fn_8024214C(&types, it);
             if (info) fn_800D9878(info, 3);
         } else ++it;
     }
 }
 
-void fn_800DCCFC(CActorTypeList* self, const Level* level) {
-    for (CActorTypeInfo** it = self->types.begin(); it != self->types.end(); ++it) (*it)->RemoveReference(level);
+inline void CActorTypeList::RemoveReferences(const Level* level) {
+    for (CActorTypeInfo** it = types.begin(); it != types.end(); ++it) (*it)->RemoveReference(level);
 }
 
 // Message of a function that the original linker removed; nothing reads it.
 extern const char lbl_8026865C[] = "Blocking on an async load for CRC=%x.\n";
-}

@@ -1873,3 +1873,12 @@ To see the priorities, add `-dS -fsched-verbose-6` to the compile line (a hyphen
 
 The mechanism is inferred from the order, not read in a dump: the scheduler seems to prefer an instruction that ends the life of a register. The lever is
 useful because it lets you read the original statement order from the retail code.
+
+## Order of the two loads of a virtual call (2026-12-23)
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| Retail has `lwz r0,N+4(r9); lha r3,N(r9); mtlr; add`, ours has `lha; lwz; add; mtlr` (or the reverse) | The block of the call has more (or less) code after it. `lwz` goes first when `r0` is set again later in the same block. Look for a call or load that retail merged with another copy after scheduling, and check the target of the branch that ends the block | `AddTypeInfo` in [`actor_type_list`](../units/actor_type_list/index.md): a missing `parser.next()`, 5 instructions off to 491/491 |
+
+Read from the `-dR` dump: both loads have the same priority after reload, and `rank_for_schedule` then prefers the one with more dependents in the block. A
+diff that hides branch targets does not show the missing call, so compare the targets too.
