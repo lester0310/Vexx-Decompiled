@@ -1,0 +1,55 @@
+// Vexx (GJXP51) - CNavLink: a connection between two navigation nodes
+// Address: 0x800769AC - 0x80076C80, 12 functions.
+#include "game/materials_paths_types.hpp"
+#include "game/nav_types.hpp"
+
+extern "C" {
+extern const char lbl_80260E28[];
+extern const CProperty lbl_80260E70[];
+}
+
+CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
+    CNavLink* link = _g_Game->CreateNavigationLink();
+    lbl_80309C16.Print(0, "Loading NavLink...\n");
+    int depth = parser.Depth();
+    parser.GetNext();
+    while (!parser.AtEnd() && parser.Depth() >= depth + 1) {
+        if (link->ParseProperty(parser)) {
+            parser.PropertyUsed(lbl_80260E28);
+            parser.GetNext();
+        } else {
+            parser.UnknownProperty("NavLink property");
+            parser.GetNext();
+        }
+    }
+    return link;
+}
+
+int CNavLink::Slot2() { return 0; }
+int CNavLink::Slot3() { return 1; }
+int CNavLink::Slot4() { return 0; }
+int CNavLink::Slot5() { return 0; }
+int CNavLink::Slot6() { return 0; }
+
+CNavLink::CNavLink() { Initialize(); }
+
+CNavLink::~CNavLink() {}
+
+void CNavLink::Initialize() {
+    SetType(0);
+    SetNodes(-1, -1);
+}
+
+void CNavLink::SetType(int type) { m_Type = type; }
+
+void CNavLink::SetNodes(int from, int to) {
+    m_FromNode = from;
+    m_ToNode = to;
+}
+
+int CNavLink::ParseProperty(CTextFileParser& parser) {
+    int parsed = 0;
+    if (parser.GetProperty(this, lbl_80260E70))
+        parsed = 1;
+    return parsed;
+}
