@@ -119,8 +119,8 @@ CAnimationPAKFileData* fn_800AA02C(CAnimationResourceManager* self, const char* 
             fn_800B3400(&iff, lbl_802662AC, stream);
             fn_800F78C8(&animations[i], &iff);
             int used = fn_800F919C(&animations[i], samples);
-            samples += used;
             fn_80239FC4(self, name, &animations[i], pak);
+            samples += used;
             stream += fn_800B3D08(&iff);
         }
         if (header)
