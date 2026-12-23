@@ -170,9 +170,9 @@ void fn_8014E89C(u8* stack) {
     lbl_80320648 = NANOSECONDS_TO_TICKS(42000);
     lbl_80320650 = NANOSECONDS_TO_TICKS(63000);
     lbl_80320658 = NANOSECONDS_TO_TICKS(3000);
-    audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
     WriteRightVolume(0);
     WriteLeftVolume(0);
+    audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
     audioInterface[3] = 0;
     fn_8014E760(1);
     fn_8014E66C(0);

@@ -743,7 +743,7 @@ config.libs = [
             Object(Matching, "game/audio_driver.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/audio_platform.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/audio_sample_manager.cpp"),
-            Object(NonMatching, "game/sdk_ai.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
+            Object(Matching, "game/sdk_ai.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_ar.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_arq.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_axfx_reverb.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
