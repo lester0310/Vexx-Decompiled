@@ -412,7 +412,9 @@ inline void Bounce(vector3& result, const vector3& velocity, const vector3& norm
     result.Copy(along + across);
 }
 
+// The same as Bounce, by component. INFERRED: the two unused vectors. In BouncePhysics retail keeps their two slots on the stack and never writes them.
 inline void BounceFast(vector3& result, const vector3& velocity, const vector3& normal, float restitution, float friction) {
+    vector3 along, across;
     float dot = velocity.Dot(normal);
     float x = normal.x * dot;
     float y = normal.y * dot;
