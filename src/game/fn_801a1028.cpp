@@ -1,296 +1,312 @@
-// Vexx (GJXP51) - Span Area 1: fn_801a1028
-// Address: 0x801A1028 - 0x801A18CC (size 0x8A4)
-// Symbol: fn_801A1028 (fn_801A1028)
+// Vexx (GJXP51) - 0x801A1028 - 0x801A18CC (size 0x8A4)
+// CTextMessageHandler::Update(float) (name suggested by the PS2 build)
+//
+// Owns .rodata 0x8027DE80-0x8027DEA0, so those constants must stay literals.
+
+#include "game/x_vector.hpp"
+
+class CActor;
+class CLevel;
+
+struct CController {
+    char pad0[8];
+    int m_port; // 8
+};
+
+struct CPadState {
+    int m_held;
+    char pad4[80];
+};
+
+struct CPads {
+    char pad0[24];
+    CPadState m_pads[4]; // 24
+};
+
+// A link to an actor that is cleared when the actor is destroyed.
+struct CActorLink {
+    CActorLink* m_previous;
+    CActorLink* m_next;
+    CActor* m_target;
+
+    bool Exists() const {
+        bool exists = true;
+        if (!m_target) exists = false;
+        return exists;
+    }
+};
 
 extern "C" {
-extern const float lbl_8027DE80; // 0.0f
-extern const float lbl_8027DE84; // 20.0f
-extern const float lbl_8027DE88; // 1.0f
-extern const float lbl_8027DE8C; // 3.14159f
-extern const float lbl_8027DE90; // 0.5f
-extern const double lbl_8027DE98; // 176
-extern char lbl_8031FB30[];
-extern void* m_Messages__19CTextMessageHandler;
-extern void* _g_JinxedGame;
-extern float lbl_80320858;
-extern float lbl_8032085C;
-extern int lbl_80320860;
-extern int lbl_80320864;
+extern CPads lbl_8031FB30;
+extern int lbl_80320858; // top of the message box
+extern int lbl_8032085C; // left
+extern int lbl_80320860; // bottom
+extern int lbl_80320864; // right
 
-void* Player__6CLevelCFi(void*, int);
-void fn_800D6044(void*);
-void fn_801A2EF8(void*);
-int fn_800D2424(void*);
-int fn_800D247C(void*);
-void Update__6CActorFf(void*, float);
-void fn_800D29A0(void*, void*);
-void fn_800D5FD4(void*);
-void* fn_80253484(void*, void*);
-void* __rf__17safe_ptrCFv(void*);
-void fn_801A2F10(void*);
-void DetachChild__6CActorFP6CActor(void*, void*);
-void fn_800D29F4(void*, void*);
-void* fn_80253518(void*, void*, void*);
-void fn_801E68BC(void*);
-void fn_801E6E48(void*);
+void Update__6CActorFf(CActor*, float);
+void DetachChild__6CActorFP6CActor(CActor*, CActor*);
+void fn_800D29A0(CActor*, CActor*);         // CActor::AddChild
+void fn_800D29F4(CActor*, CActor*);         // CActor::RemoveChild
+int fn_800D2424(CActor*);                   // CActor::JoystickIsActive
+int fn_800D247C(CActor*);
+void fn_800D5FD4(CActor*);                  // CActor::ReleaseJoystick
+void fn_800D6044(CActor*);                  // CActor::RestoreJoystick
+CActor* Player__6CLevelCFi(const CLevel*, int);
+CActor* __rf__17safe_ptrCFv(const CActorLink*);
+void* fn_801E68BC(CLevel*);                 // CDialogBackground::DialogBackground
+void fn_801E6E48(void*);                    // CDialogBackground::SlideOut
 float x_cos__Ff(float);
-int fn_801A2EEC(void*, float, float);
-
-namespace CGame {
-    int ScreenWidth();
-    int ScreenHeight();
 }
 
-void fn_801A1028(char* self, float dt) {
-    *(float*)(self + 680) = dt;
+class CActor {
+public:
+    char pad0[88];
+    CLevel* m_level;            // 88
+    char pad5C[552 - 92];
+    CController* m_controller;  // 552
+    char pad22C[608 - 556];
+    // 608: virtual table
+    virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4(); virtual void slot5();
+    virtual void slot6(); virtual void slot7(); virtual void slot8(); virtual void slot9(); virtual void slot10();
+    virtual void slot11(); virtual void slot12();
+    virtual void OnEvent(int code, CActor* sender, const void* data);  // 13
+    virtual void slot14(); virtual void slot15();
+    virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19(); virtual void slot20();
+    virtual void slot21(); virtual void slot22(); virtual void slot23(); virtual void slot24(); virtual void slot25();
+    virtual void slot26(); virtual void slot27(); virtual void slot28(); virtual void slot29(); virtual void slot30();
+    virtual void slot31(); virtual void slot32(); virtual void slot33(); virtual void slot34(); virtual void slot35();
+    virtual void slot36(); virtual void slot37(); virtual void slot38(); virtual void slot39(); virtual void slot40();
+    virtual void slot41(); virtual void slot42(); virtual void slot43(); virtual void slot44(); virtual void slot45();
+    virtual void slot46(); virtual void slot47(); virtual void slot48(); virtual void slot49(); virtual void slot50();
+    virtual void slot51(); virtual void slot52(); virtual void slot53(); virtual void slot54(); virtual void slot55();
+    virtual void slot56(); virtual void slot57(); virtual void slot58(); virtual void slot59(); virtual void slot60();
+    virtual void slot61(); virtual void slot62(); virtual void slot63(); virtual void slot64(); virtual void slot65();
+    virtual void slot66(); virtual void slot67(); virtual void slot68(); virtual void slot69(); virtual void slot70();
+    virtual void slot71(); virtual void slot72(); virtual void slot73(); virtual void slot74(); virtual void slot75();
+    virtual void slot76(); virtual void slot77(); virtual void slot78(); virtual void slot79(); virtual void slot80();
+    virtual void slot81(); virtual void slot82(); virtual void slot83(); virtual void slot84(); virtual void slot85();
+    virtual void slot86(); virtual void slot87(); virtual void slot88(); virtual void slot89(); virtual void slot90();
+    virtual ~CActor();  // 91
 
-    if (*(int*)(self + 688) != 0) {
-        float f0 = *(float*)(self + 684) - dt;
-        *(float*)(self + 684) = f0;
-        if (f0 <= lbl_8027DE80) {
-            void* level = *(void**)(self + 88);
-            void* player = Player__6CLevelCFi(level, 0);
-            fn_800D6044(player);
+    bool HasControl() { return m_controller != 0 && fn_800D2424(this); }
+    bool CanReleaseControl() { return m_controller != 0 && fn_800D247C(this); }
+    bool Held(int button) const { return (lbl_8031FB30.m_pads[m_controller->m_port].m_held & button) != 0; }
+};
+
+struct CTextMessageEvent {
+    int m_code;
+};
+
+class CVexxTextMessage : public CActor {
+public:
+    char pad264[616 - 612];
+    CActorLink m_listener;  // 616
+    char pad274[676 - 628];
+    int m_done;             // 676
+    int m_silent;           // 680
+    char pad2AC[716 - 684];
+    float m_duration;       // 716
+    char pad2D0[728 - 720];
+    int m_needsButton;      // 728
+    int m_restoresJoystick; // 732
+    char pad2E0[740 - 736];
+    int m_canBeSkipped;     // 740
+
+    bool IsTimed() const { return m_needsButton == 0 || m_duration > 0.0f; }
+};
+
+typedef x_std::vector<CVexxTextMessage*> CMessages;
+
+class CTextMessageHandler : public CActor {
+public:
+    char pad264[616 - 612];
+    int m_buttonReleased;        // 616
+    float m_width;               // 620
+    float m_height;              // 624
+    char pad274[636 - 628];
+    CVexxTextMessage* m_message; // 636
+    float m_startX;              // 640
+    float m_startY;              // 644
+    float m_endX;                // 648
+    float m_endY;                // 652
+    float m_slideInTime;         // 656
+    float m_slideOutTime;        // 660
+    float m_holdTime;            // 664
+    float m_stateTime;           // 668
+    int m_state;                 // 672
+    float m_slide;               // 676
+    float m_elapsed;             // 680
+    float m_restoreTimer;        // 684
+    int m_joystickNeedsRestored; // 688
+};
+
+class CGame {
+public:
+    int ScreenWidth();
+    int ScreenHeight();
+};
+
+extern CGame* _g_JinxedGame;
+
+extern "C" {
+extern CMessages* m_Messages__19CTextMessageHandler;
+
+void fn_801A2EEC(CTextMessageHandler*, float x, float y); // CTextMessageHandler::SetPosition
+void fn_801A2EF8(CTextMessageHandler*);                   // CTextMessageHandler::SetJoystickDoesNotNeedRestored
+void fn_801A2F10(CTextMessageHandler*);                   // CTextMessageHandler::SetJoystickNeedsRestored
+void fn_80253484(CMessages*, CVexxTextMessage**);         // erase
+CVexxTextMessage** fn_80253518(CVexxTextMessage** first, CVexxTextMessage** last, CVexxTextMessage* const& value); // find
+}
+
+#define m_Messages m_Messages__19CTextMessageHandler
+
+inline float CosineInterpolate(float from, float to, float t) {
+    return from + (1.0f - x_cos__Ff(t * 3.14159265f)) * 0.5f * (to - from);
+}
+
+extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
+    self->m_elapsed = elapsed;
+    if (self->m_joystickNeedsRestored) {
+        self->m_restoreTimer -= elapsed;
+        if (self->m_restoreTimer <= 0.0f) {
+            fn_800D6044(Player__6CLevelCFi(self->m_level, 0));
             fn_801A2EF8(self);
         }
     }
-
-    int canControl = 0;
-    if (*(void**)(self + 552) != 0 && fn_800D2424(self) != 0) {
-        canControl = 1;
-    }
-
-    if (canControl != 0) {
-        char* p636 = *(char**)(self + 636);
-        if (p636 != 0) {
-            int r10 = 0;
-            if (*(int*)(p636 + 728) == 0 || *(float*)(p636 + 716) > lbl_8027DE80) {
-                r10 = 1;
-            }
-            if (r10 == 0) {
-                char* p552 = *(char**)(self + 552);
-                int padIdx = *(int*)(p552 + 8);
-                int btn = *(int*)(lbl_8031FB30 + 24 + padIdx * 84);
-                if ((btn & 4096) != 0) {
-                    if (*(int*)(self + 616) != 0) {
-                        dt *= lbl_8027DE84;
-                    }
-                } else {
-                    *(int*)(self + 616) = 1;
-                }
-            }
+    if (self->HasControl() && self->m_message && !self->m_message->IsTimed()) {
+        if (self->Held(0x1000)) {
+            if (self->m_buttonReleased) elapsed *= 20.0f;
+        } else {
+            self->m_buttonReleased = 1;
         }
     }
+    Update__6CActorFf(self, elapsed);
 
-    Update__6CActorFf(self, dt);
-
-    char* msgs = (char*)m_Messages__19CTextMessageHandler;
-    if (msgs != 0) {
-        char* curMsg = *(char**)(self + 636);
-        if (curMsg == 0) {
-            char** finish = *(char***)(msgs + 8);
-            char** start = *(char***)(msgs + 4);
-            if (finish > start) {
-                char* nextMsg = *start;
-                *(int*)(self + 616) = 1;
-                *(char**)(self + 636) = nextMsg;
-                fn_800D29A0(self, nextMsg);
-
-                if (*(int*)(nextMsg + 728) != 0) {
-                    void* level = *(void**)(self + 88);
-                    if (level != 0 && Player__6CLevelCFi(level, 0) != 0) {
-                        void* plyr = Player__6CLevelCFi(level, 0);
-                        if (*(void**)((char*)plyr + 552) != 0 && fn_800D247C(plyr) != 0) {
-                            if (fn_800D2424(plyr) != 0) {
-                                *(int*)(nextMsg + 732) = 1;
+    if (m_Messages) {
+        if (!self->m_message) {
+            if (m_Messages->begin() < m_Messages->end()) {
+                self->m_buttonReleased = 1;
+                self->m_message = *m_Messages->begin();
+                fn_800D29A0(self, self->m_message);
+                if (self->m_message->m_needsButton && self->m_level && Player__6CLevelCFi(self->m_level, 0)
+                    && Player__6CLevelCFi(self->m_level, 0)->CanReleaseControl()) {
+                    if (Player__6CLevelCFi(self->m_level, 0)->HasControl()) {
+                        self->m_message->m_restoresJoystick = 1;
+                    }
+                    fn_800D5FD4(Player__6CLevelCFi(self->m_level, 0));
+                    fn_801A2EF8(self);
+                }
+                fn_80253484(m_Messages, m_Messages->begin());
+            }
+        } else {
+            if (self->m_message->m_canBeSkipped && m_Messages->size() > 1) {
+                self->m_message->m_done = 1;
+            }
+            if (self->m_message->m_done) {
+                if (self->m_message->m_listener.Exists() && !self->m_message->m_silent) {
+                    CTextMessageEvent event;
+                    event.m_code = 0;
+                    __rf__17safe_ptrCFv(&self->m_message->m_listener)->OnEvent(50, 0, &event);
+                }
+                if (self->m_message->m_needsButton && self->m_message->m_restoresJoystick && self->m_level
+                    && Player__6CLevelCFi(self->m_level, 0)) {
+                    fn_801A2F10(self);
+                }
+                DetachChild__6CActorFP6CActor(self, self->m_message);
+                fn_800D29F4(self, self->m_message);
+                delete self->m_message;
+                CVexxTextMessage** found = fn_80253518(m_Messages->begin(), m_Messages->end(), self->m_message);
+                if (found != m_Messages->end()) {
+                    fn_80253484(m_Messages, found);
+                }
+                self->m_message = 0;
+                if (m_Messages->begin() < m_Messages->end()) {
+                    self->m_buttonReleased = 1;
+                    self->m_message = *m_Messages->begin();
+                    while (self->m_message && self->m_message->m_canBeSkipped && m_Messages->size() > 1) {
+                        fn_80253484(m_Messages, m_Messages->begin());
+                        if (m_Messages->begin() < m_Messages->end()) {
+                            self->m_message = *m_Messages->begin();
+                        } else {
+                            self->m_message = 0;
+                        }
+                    }
+                    if (self->m_message) {
+                        fn_800D29A0(self, self->m_message);
+                        fn_80253484(m_Messages, m_Messages->begin());
+                        if (self->m_level && Player__6CLevelCFi(self->m_level, 0) && self->m_message->m_needsButton
+                            && Player__6CLevelCFi(self->m_level, 0)->CanReleaseControl()) {
+                            if (Player__6CLevelCFi(self->m_level, 0)->HasControl()) {
+                                self->m_message->m_restoresJoystick = 1;
                             }
-                            fn_800D5FD4(Player__6CLevelCFi(level, 0));
+                            fn_800D5FD4(Player__6CLevelCFi(self->m_level, 0));
                             fn_801A2EF8(self);
                         }
                     }
                 }
-                fn_80253484(m_Messages__19CTextMessageHandler, *(char***)((char*)m_Messages__19CTextMessageHandler + 4));
-            }
-        } else {
-            if (*(int*)(curMsg + 740) != 0) {
-                int count = (int)(*(char**)(msgs + 8) - *(char**)(msgs + 4)) >> 2;
-                if (count > 1) {
-                    *(int*)(curMsg + 676) = 1;
-                }
-            }
-
-            char* msg636 = *(char**)(self + 636);
-            if (*(int*)(msg636 + 676) != 0) {
-                if (*(void**)(msg636 + 624) != 0 && *(int*)(msg636 + 680) == 0) {
-                    void* target = __rf__17safe_ptrCFv((char*)msg636 + 616);
-                    char* vtbl = *(char**)((char*)target + 608);
-                    short offset = *(short*)(vtbl + 104);
-                    typedef void (*VFn)(void*, int, void*, void*);
-                    VFn fn = *(VFn*)(vtbl + 108);
-                    int unused = 0;
-                    fn((char*)target + offset, 50, 0, &unused);
-                }
-
-                if (*(int*)(msg636 + 728) != 0 && *(int*)(msg636 + 732) != 0) {
-                    void* level = *(void**)(self + 88);
-                    if (level != 0 && Player__6CLevelCFi(level, 0) != 0) {
-                        fn_801A2F10(self);
-                    }
-                }
-
-                DetachChild__6CActorFP6CActor(self, msg636);
-                fn_800D29F4(self, msg636);
-
-                if (msg636 != 0) {
-                    char* vtbl = *(char**)(msg636 + 608);
-                    short delta = *(short*)(vtbl + 728);
-                    void (*fn)(void*, int) = *(void (**)(void*, int))(vtbl + 732);
-                    fn(msg636 + delta, 3);
-                }
-
-                void* pos = fn_80253518(m_Messages__19CTextMessageHandler, *(char***)((char*)m_Messages__19CTextMessageHandler + 8), self + 636);
-                if (pos != *(void**)((char*)m_Messages__19CTextMessageHandler + 8)) {
-                    fn_80253484(m_Messages__19CTextMessageHandler, pos);
-                }
-
-                *(int*)(self + 636) = 0;
-                char* m2 = (char*)m_Messages__19CTextMessageHandler;
-                if (*(char***)(m2 + 8) > *(char***)(m2 + 4)) {
-                    char* nextM = **(char***)(m2 + 4);
-                    *(int*)(self + 616) = 1;
-                    *(char**)(self + 636) = nextM;
-
-                    if (nextM != 0) {
-                        if (*(int*)(nextM + 740) != 0) {
-                            int cnt = (int)(*(char**)(m2 + 8) - *(char**)(m2 + 4)) >> 2;
-                            while (cnt > 1) {
-                                fn_80253484(m_Messages__19CTextMessageHandler, *(char***)((char*)m_Messages__19CTextMessageHandler + 4));
-                                char* m3 = (char*)m_Messages__19CTextMessageHandler;
-                                if (*(char***)(m3 + 8) > *(char***)(m3 + 4)) {
-                                    *(char**)(self + 636) = **(char***)(m3 + 4);
-                                } else {
-                                    *(int*)(self + 636) = 0;
-                                }
-                                char* chk = *(char**)(self + 636);
-                                if (chk == 0 || *(int*)(chk + 740) == 0) break;
-                                cnt = (int)(*(char**)((char*)m_Messages__19CTextMessageHandler + 8) - *(char**)((char*)m_Messages__19CTextMessageHandler + 4)) >> 2;
-                            }
-                        }
-
-                        char* finalM = *(char**)(self + 636);
-                        if (finalM != 0) {
-                            fn_800D29A0(self, finalM);
-                            fn_80253484(m_Messages__19CTextMessageHandler, *(char***)((char*)m_Messages__19CTextMessageHandler + 4));
-                            void* level = *(void**)(self + 88);
-                            if (level != 0 && Player__6CLevelCFi(level, 0) != 0 && *(int*)(finalM + 728) != 0) {
-                                void* plyr = Player__6CLevelCFi(level, 0);
-                                if (*(void**)((char*)plyr + 552) != 0 && fn_800D247C(plyr) != 0) {
-                                    if (fn_800D2424(plyr) != 0) {
-                                        *(int*)(finalM + 732) = 1;
-                                    }
-                                    fn_800D5FD4(Player__6CLevelCFi(level, 0));
-                                    fn_801A2EF8(self);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (*(void**)(self + 636) == 0) {
-                    *(int*)(self + 636) = 0;
-                    *(int*)(self + 672) = 3;
-                    fn_801E68BC(*(void**)(self + 88));
-                    fn_801E6E48(*(void**)(self + 88));
+                if (!self->m_message) {
+                    self->m_message = 0;
+                    self->m_state = 3;
+                    fn_801E6E48(fn_801E68BC(self->m_level));
                 }
             }
         }
     }
 
-    float f1 = *(float*)(self + 668) + dt;
-    int state = *(int*)(self + 672);
-    *(float*)(self + 668) = f1;
-
-    switch (state) {
+    self->m_stateTime += elapsed;
+    switch (self->m_state) {
     case 0:
-        if (*(void**)(self + 636) != 0) {
-            *(int*)(self + 672) = 1;
-            *(float*)(self + 668) = lbl_8027DE80;
-            *(float*)(self + 676) = lbl_8027DE80;
+        if (self->m_message) {
+            self->m_state = 1;
+            self->m_stateTime = 0.0f;
+            self->m_slide = 0.0f;
         }
         break;
     case 1:
-        if (f1 >= *(float*)(self + 656)) {
-            *(int*)(self + 672) = 2;
-            *(float*)(self + 676) = lbl_8027DE88;
-            *(float*)(self + 668) = lbl_8027DE80;
+        if (self->m_stateTime >= self->m_slideInTime) {
+            self->m_state = 2;
+            self->m_slide = 1.0f;
+            self->m_stateTime = 0.0f;
         } else {
-            *(float*)(self + 676) = f1 / *(float*)(self + 656);
+            self->m_slide = self->m_stateTime / self->m_slideInTime;
         }
         break;
     case 2:
-        if (*(void**)(self + 636) != 0) {
-            *(float*)(self + 668) = lbl_8027DE80;
-        } else if (f1 >= *(float*)(self + 664)) {
-            *(int*)(self + 672) = 3;
-            *(float*)(self + 676) = lbl_8027DE88;
-            *(float*)(self + 668) = lbl_8027DE80;
+        if (self->m_message) {
+            self->m_stateTime = 0.0f;
+        } else if (self->m_stateTime >= self->m_holdTime) {
+            self->m_state = 3;
+            self->m_slide = 1.0f;
+            self->m_stateTime = 0.0f;
         }
         break;
     case 3:
-        if (*(void**)(self + 636) != 0) {
-            *(int*)(self + 672) = 1;
-            *(float*)(self + 668) = *(float*)(self + 676) * *(float*)(self + 656);
-        } else if (f1 >= *(float*)(self + 660)) {
-            *(int*)(self + 672) = 0;
-            *(float*)(self + 668) = lbl_8027DE80;
-            *(float*)(self + 676) = lbl_8027DE80;
+        if (self->m_message) {
+            self->m_state = 1;
+            self->m_stateTime = self->m_slide * self->m_slideInTime;
+        } else if (self->m_stateTime >= self->m_slideOutTime) {
+            self->m_state = 0;
+            self->m_stateTime = 0.0f;
+            self->m_slide = 0.0f;
         } else {
-            *(float*)(self + 676) = lbl_8027DE88 - (f1 / *(float*)(self + 660));
+            self->m_slide = 1.0f - self->m_stateTime / self->m_slideOutTime;
         }
         break;
     }
 
-    if (*(int*)(self + 672) != 0) {
-        float f1_val = *(float*)(self + 676) * lbl_8027DE8C;
-        float cos1 = x_cos__Ff(f1_val);
-        float t1 = (lbl_8027DE88 - cos1) * lbl_8027DE90;
-        float interpX = t1 * (*(float*)(self + 648) - *(float*)(self + 640)) + *(float*)(self + 640);
-
-        float f2_val = *(float*)(self + 676) * lbl_8027DE8C;
-        float cos2 = x_cos__Ff(f2_val);
-        float t2 = (lbl_8027DE88 - cos2) * lbl_8027DE90;
-        float interpY = t2 * (*(float*)(self + 652) - *(float*)(self + 644)) + *(float*)(self + 644);
-
-        float screenW = (float)CGame::ScreenWidth();
-        float posX = screenW * interpX;
-
-        float screenH = (float)CGame::ScreenHeight();
-        float posY = screenH * interpY;
-
-        fn_801A2EEC(self, posX, posY);
-
-        float r31_x = posY + *(float*)(self + 624) - lbl_8027DE88;
-        float r30_y = posX + *(float*)(self + 620) - lbl_8027DE88;
-
-        int r8 = (int)posY;
-        int r9 = (int)posX;
-        int r10 = (int)r31_x;
-        int r11 = (int)r30_y;
-
-        lbl_80320858 = (float)r8;
-        lbl_8032085C = (float)r9;
-        lbl_80320860 = (r10 >= 0) ? r10 : 0;
-        lbl_80320864 = (r11 >= 0) ? r11 : 0;
-
-        int maxH = CGame::ScreenHeight() - 1;
-        if (lbl_80320858 > (float)maxH) {
-            lbl_80320858 = (float)maxH;
-        }
-
-        int maxW = CGame::ScreenWidth() - 1;
-        if (lbl_8032085C > (float)maxW) {
-            lbl_8032085C = (float)maxW;
-        }
+    if (self->m_state) {
+        float x = CosineInterpolate(self->m_startX, self->m_endX, self->m_slide);
+        float y = CosineInterpolate(self->m_startY, self->m_endY, self->m_slide);
+        x *= _g_JinxedGame->ScreenWidth();
+        y *= _g_JinxedGame->ScreenHeight();
+        fn_801A2EEC(self, x, y);
+        lbl_80320858 = (int)y;
+        lbl_80320860 = (int)(y + self->m_height - 1.0f);
+        lbl_8032085C = (int)x;
+        lbl_80320864 = (int)(x + self->m_width - 1.0f);
+        if (lbl_80320860 < 0) lbl_80320860 = 0;
+        if (lbl_80320864 < 0) lbl_80320864 = 0;
+        if (lbl_80320858 > _g_JinxedGame->ScreenHeight() - 1) lbl_80320858 = _g_JinxedGame->ScreenHeight() - 1;
+        if (lbl_8032085C > _g_JinxedGame->ScreenWidth() - 1) lbl_8032085C = _g_JinxedGame->ScreenWidth() - 1;
     }
-}
 }
