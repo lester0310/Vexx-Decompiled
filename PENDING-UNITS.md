@@ -28,6 +28,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] fn_8017383c | 59.0% | 0/1 fn | 1.8 KB | next: `fn_8017383C` 59.0% (1.8 KB)
 - [ ] fn_801bb990 | 45.8% | 0/1 fn | 1.6 KB | next: `fn_801BB990` 45.8% (1.6 KB)
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
+- [ ] actor_collision_placement | 32.8% | 11/38 fn | 3.1 KB | next: `FindNextCause__6CActorCFR18CLinkCauseIterator` 99.4% (144 B)
 - [ ] fn_80164168 | 29.3% | 0/1 fn | 4.3 KB | next: `fn_80164168` 29.3% (4.3 KB) | PS2 name: `CPlayerAttack::ApplyPlayerAttack` (high)
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
@@ -43,7 +44,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
-- [ ] actor_collision_placement | 4.8% | 9/67 fn | 5.7 KB | next: `fn_800D6784` 33.3% (12 B) | PS2 name: `CActor::Strength` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)
 - [ ] player_portal_teleport | 4.1% | 0/1 fn | 2.5 KB | next: `fn_80182988` 4.1% (2.5 KB) | PS2 name: `CPlayerObject::Initialize` (high)
 - [ ] enemies_cflymbee | 3.9% | 3/89 fn | 8.8 KB | next: `fn_801D1730` 50.0% (8 B)
