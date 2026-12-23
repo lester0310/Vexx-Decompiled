@@ -576,7 +576,7 @@ config.libs = [
             Object(Matching, "game/third_person_camera.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/camera_behavior_vector.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/collision_geometry.cpp"),
+            Object(Matching, "game/collision_geometry.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision_geometry_parts.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision_octree_records.cpp"),
             Object(Matching, "game/collision_octree_might_touch.cpp"),

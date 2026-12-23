@@ -5080,6 +5080,28 @@
    "FaceNormal__10CCollisionCFv"
   ]
  ],
+ "collision_geometry.o": [
+  [
+   "AddBoxPart__18CCollisionGeometryRC7vector3",
+   "fn_8011B3A8"
+  ],
+  [
+   "FindClosestBlockingCollisionFromSphere__C18CCollisionGeometryR10CCollisionRC6CActorRC7vector3T3fUi",
+   "fn_8011BE30"
+  ],
+  [
+   "FindClosestBlockingCollisionFromSphere__C18CCollisionGeometryR10CCollisionRC6CActorRC7vector3T3f",
+   "FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3f"
+  ],
+  [
+   "SignedDistanceToBoundary__C18CCollisionGeometryRC7vector3",
+   "fn_8011C7CC"
+  ],
+  [
+   "ClosestPartWhichIntersectsSphere__C18CCollisionGeometryR7vector3RC7vector3fRC6CActorUi",
+   "fn_8011C8E4"
+  ]
+ ],
  "collision_geometry_parts.o": [
   [
    "__18CCollisionGeometry",

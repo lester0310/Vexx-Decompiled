@@ -917,6 +917,7 @@ game/collision.cpp:
 
 game/collision_geometry.cpp:
 	.text       start:0x8011B3A8 end:0x8011CFC0
+	.rodata     start:0x8026DE5C end:0x8026DE90
 
 game/collision_geometry_parts.cpp:
 	.text       start:0x8011CFC0 end:0x8011D718
