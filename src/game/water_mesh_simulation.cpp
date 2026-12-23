@@ -225,9 +225,6 @@ struct xcolor {
         b = b_;
     }
 };
-// The drawing of the debug build is not in this version.
-inline void DrawLine(const vector3&, const vector3&, xcolor) {}
-inline void DrawPoint(const vector3&, xcolor) {}
 
 class CCollisionOctree;
 struct CollisionFace {
@@ -2239,11 +2236,12 @@ vector3 fn_80213590(CFreeFollowCameraBehavior* self) {
     offset -= focus->position;
     vector3 wanted = WorldDirection__6CActorCFRC7vector3(focus, self->relativeVector);
     wanted.RotateY(self->relativeTurn);
+    // The game builds the end point and both colours, but the drawing itself is not in this version.
     if (self->debug) {
         vector3 end = focus->position;
         end += wanted;
-        DrawLine(focus->position, end, xcolor(255, 0, 0));
-        DrawPoint(end, xcolor(255, 0, 0));
+        xcolor lineColor(255, 0, 0);
+        xcolor pointColor(255, 0, 0);
     }
     vector3 current = offset;
     if (!current.Normalize())

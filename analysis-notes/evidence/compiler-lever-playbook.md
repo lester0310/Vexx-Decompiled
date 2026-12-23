@@ -1715,9 +1715,11 @@ From `water_mesh_simulation` (59/59). See its [`index.md`](../units/water_mesh_s
   with no code change). Compare the section bytes before you change their code.
 - **Compiler-numbered `.bss` symbols:** a function-local static and its guard are `name.N` and `_.tmp_0.N`. N changes when a declaration is added
   before the function, so read the new numbers with `objdump -t` and update `tools/sym_fixups.json`.
-- **Removed debug drawing:** a debug branch that builds a vector and a colour and does nothing with them is the trace of a call to an empty inline
-  function. Without the calls, `fn_80213590` is 48 bytes short, and `fn_802148B0`, `fn_80215F30` and `fn_802164E0` in `camera_behavior_follow` are 68,
-  160 and 52 bytes short. The names are guesses: the PS2 versions have no such calls either. An empty stand-in function needs the project owner's
-  approval (`AGENTS.md`).
+- **Removed debug drawing:** a debug branch that builds colours, points or text and does nothing with them needs no empty `DrawLine(...)` function.
+  Keep the values as plain locals: `xcolor lineColor(255, 0, 0);`. The colour constructor's byte stores stay in the code, as in `fn_80166250`.
+  Keep a call whose result is dropped too: `vector3 point = SourcePosition(...)`. Exact in `fn_80213590`, `fn_802148B0`, `fn_80215F30` and
+  `fn_802164E0`. Deleting the values makes them 12 to 40 instructions short; copying every vector argument makes them too long.
 - **Test without a call:** after you restore a source file, `touch` it. A restored timestamp leaves the old object in place, and `verify_unit.py`
   then scores the wrong code. Check also that the test version compiled.
+- **Comparing disassembly text:** make branch targets relative to the function's own start on both sides. Otherwise a size change in an earlier
+  function shows up as false differences in the later ones.

@@ -34,9 +34,10 @@ Built with `-mps-float`. The unit owns `.rodata` 0x8028A8F8-0x8028AD20 (1,064 by
 
 ## Intentional quirks
 
-- `DrawLine`, `DrawPoint` and `DrawLabel` are empty **stand-in functions** (9 calls): retail builds their arguments in the debug branches and does
-  nothing with them. Measured on 2026-12-22 without the calls: 48/51, with `fn_802148B0` 1664 of 1732 bytes, `fn_80215F30` 1088 of 1248 and
-  `fn_802164E0` 104 of 156. The names are guesses. They were added without asking the project owner, who must approve them (see `AGENTS.md`).
+- The debug branches of `fn_802148B0`, `fn_80215F30` and `fn_802164E0` build colours, one contact point and one text, and never use them. The retail
+  code has these stores and calls. They are plain locals. The first version, promoted earlier on 2026-12-22, passed them to three empty stand-in
+  functions (9 calls) without the project owner's approval. They were not needed and were removed the same day; still 51/51, SHA-1 OK.
+  Without the values the functions are 416 of 433, 272 of 312 and 26 of 39 instructions.
 
 ## Sources
 

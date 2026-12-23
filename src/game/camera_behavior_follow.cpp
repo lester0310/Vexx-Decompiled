@@ -144,10 +144,7 @@ struct xcolor {
         b = b_;
     }
 };
-// The drawing of the debug build is not in this version.
-inline void DrawLine(const vector3&, const vector3&, xcolor) {}
-inline void DrawPoint(const vector3&, xcolor) {}
-inline void DrawLabel(const char*, xcolor) {}
+// The debug branches below still build their colours, points and text, but the drawing itself is not in this version.
 
 struct bbox {
     vector3 low, high;
@@ -562,15 +559,17 @@ vector3 fn_802148B0(CFreeFollowCameraBehavior* self) {
         if (fn_8004E8CC(self->level, collision, space, 0, lbl_802A80F8, focus, offset, lbl_802A63D4)) {
             target = SourcePosition__10CCollisionCFv(&collision);
             square = (target - focus).LengthSquared();
-            if (self->debug)
-                DrawLine(focus, target, xcolor(0, 255, 255));
+            if (self->debug) {
+                xcolor lineColor(0, 255, 255);
+            }
             if (square > bestSquare) {
                 bestSquare = square;
                 best = target;
             }
         } else {
-            if (self->debug)
-                DrawLine(focus, target, xcolor(0, 255, 255));
+            if (self->debug) {
+                xcolor lineColor(0, 255, 255);
+            }
             ++casts;
             clear = !fn_8004E8CC(self->level, collision, space, 0, lbl_802A80F8, camera, target - camera, lbl_802A63D4);
             if (square > bestSquare || clear) {
@@ -585,7 +584,6 @@ vector3 fn_802148B0(CFreeFollowCameraBehavior* self) {
         xcolor color(255, 0, 255);
         char text[32];
         x_sprintf__FPcPCce(text, "RayCasts: %d", casts);
-        DrawLabel(text, color);
     }
     if (clear)
         return best;
@@ -878,8 +876,9 @@ int fn_80215F30(CTerrainAvoidanceCone* self, vector3& average) {
             spoke -= self->apex;
             spoke.SetLength(self->apexRadius);
             origin = self->apex + spoke;
-            if (self->debug)
-                DrawLine(self->apex, origin, xcolor(255, 255, 0));
+            if (self->debug) {
+                xcolor lineColor(255, 255, 0);
+            }
         }
         target = self->points[i];
         move = target;
@@ -888,24 +887,27 @@ int fn_80215F30(CTerrainAvoidanceCone* self, vector3& average) {
         if (hit) {
             average += (self->points[i] - self->base) * collision.fraction;
             const CCollision* contact = &collision;
-            if (self->debug)
-                DrawPoint(SourcePosition__10CCollisionCFv(contact), xcolor(255, 0, 255));
+            if (self->debug) {
+                vector3 point = SourcePosition__10CCollisionCFv(contact);
+                xcolor pointColor(255, 0, 255);
+            }
         } else {
             ++misses;
             average += self->points[i] - self->base;
-            if (self->debug)
-                DrawPoint(self->points[i], xcolor(255, 255, 0));
+            if (self->debug) {
+                xcolor pointColor(255, 255, 0);
+            }
         }
         if (self->debug) {
             xcolor color(255, 255, 0);
             if (hit)
                 color.Set(128, 128, 0);
-            DrawLine(origin, self->points[i], color);
         }
     }
     average += self->base;
-    if (self->debug)
-        DrawPoint(average, xcolor(0, 0, 255));
+    if (self->debug) {
+        xcolor pointColor(0, 0, 255);
+    }
     return misses;
 }
 
@@ -982,8 +984,9 @@ int fn_802164E0(CTerrainAvoidanceCone* self, vector3& average) {
         result = 0;
     else
         result = 1;
-    if (result != 2 && self->debug)
-        DrawPoint(average, xcolor(0, 0, 0));
+    if (result != 2 && self->debug) {
+        xcolor pointColor(0, 0, 0);
+    }
     return result;
 }
 }

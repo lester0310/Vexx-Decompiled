@@ -136,6 +136,23 @@ apply the same bar here.
   intended hunks, and **commit a verified promotion immediately** — see
   [`analysis-notes/sessions/2026-11-20-matching-regression-configure-checkout.md`](analysis-notes/sessions/2026-11-20-matching-regression-configure-checkout.md).
 
+## Before you ask for an exception
+
+The project owner requires this for **every** request to approve something that these rules forbid: stand-in code, assembly, another
+compiler or flag, `do { } while (0)` blocks, or any new kind. A request without all three parts is not ready to send.
+
+1. **Levers reviewed and tested.** Search the [playbook](analysis-notes/evidence/compiler-lever-playbook.md), `docs/matching-method.md` and the
+   sources that already match for the same retail pattern. Compile every lever that could apply and give the measured result of each
+   (`N/N`, or how many instructions differ), and also the result with the exception removed. If a form without the exception matches, use it and do not ask.
+2. **Earlier approvals.** List every function and unit where the owner approved the same kind of exception, and say how this case is like or
+   unlike them. Look in this file, `docs/asm-exceptions.md`, `LEGACY_PIN_EXCEPTIONS` in `tools/lint_fakes.py`, and with
+   `grep -rn MATCHING_BUILD src configure.py`. If there are none, say so.
+3. **What the code does, and the effect on a port.** Say in plain words what the function does in the game, what the exception adds or changes,
+   which parts are guesses, whether it runs, and whether a port to another platform must keep, replace or drop it.
+
+An agent that works for another agent sends all three parts with its request, and the agent that relays it checks them first. Record the
+request, the test results and the decision in the unit's `index.md`.
+
 ## Stuck on a near-match? Read these first
 
 1. **[`analysis-notes/evidence/compiler-lever-playbook.md`](analysis-notes/evidence/compiler-lever-playbook.md)**
