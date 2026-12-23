@@ -573,7 +573,7 @@ config.libs = [
             Object(Matching, "game/camera_behavior_circle.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/camera_behavior_path.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/camera_behavior_point_attract.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/third_person_camera.cpp"),
+            Object(Matching, "game/third_person_camera.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/camera_behavior_vector.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/collision_geometry.cpp"),

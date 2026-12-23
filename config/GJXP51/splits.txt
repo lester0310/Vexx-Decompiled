@@ -905,6 +905,7 @@ game/camera_behavior_point_attract.cpp:
 
 game/third_person_camera.cpp:
 	.text       start:0x80119140 end:0x8011A498
+	.rodata     start:0x8026DB98 end:0x8026DBE8
 
 game/camera_behavior_vector.cpp:
 	.text       start:0x8011A498 end:0x8011A958

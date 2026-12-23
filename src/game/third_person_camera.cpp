@@ -1,157 +1,398 @@
-// Vexx (GJXP51) - Span 5: third_person_camera (CThirdPersonCamera)
-// Address: 0x80119140 - 0x8011A498 (size 0x1358, 4,952 bytes)
-// Functions: 22 functions
+// Vexx (GJXP51) - CThirdPersonCamera: the camera behind the player, with its passage through portals
+// Range: 0x80119140 - 0x8011A498 (4952 bytes, 22 functions). Built with -mps-float.
+//
+// Owns .rodata 0x8026DB98-0x8026DBE8, so the constants of those functions must stay literals. The constants of the later functions are
+// external: a string that no function here reads comes in between.
+#include "game/camera_behaviors.hpp"
+
+struct matrix4 {
+    float m[4][4];
+
+    void SetIdentity() {
+        m[0][1] = m[0][2] = m[0][3] = m[1][0] = m[1][2] = m[1][3] = m[2][0] = m[2][1] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;
+        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
+    }
+};
+inline vector3 operator*(const matrix4& t, const vector3& v) {
+    return vector3(t.m[0][0] * v.x + t.m[1][0] * v.y + t.m[2][0] * v.z + t.m[3][0],
+                   t.m[0][1] * v.x + t.m[1][1] * v.y + t.m[2][1] * v.z + t.m[3][1],
+                   t.m[0][2] * v.x + t.m[1][2] * v.y + t.m[2][2] * v.z + t.m[3][2]);
+}
+inline vector3 operator*(const vector3& v, float scale) { return vector3(v.x * scale, v.y * scale, v.z * scale); }
+inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+
+struct quaternion {
+    float x, y, z, w;
+};
+
+class CPortal : public CActor {
+public:
+    matrix4 ToOtherSide() const { return m_toOtherSide; }
+    matrix4 FromOtherSide() const { return m_fromOtherSide; }
+
+    char pad612[124];
+    matrix4 m_toOtherSide;   // 736
+    matrix4 m_fromOtherSide; // 800
+    float m_yawChange;       // 864
+};
 
 extern "C" {
-// 0x80119140 (1000 bytes): fn_80119140
-void fn_80119140() {
-    // Collision detection, physics and spatial traversal routine
+extern const TypeInfo lbl_802A6310;
+extern const void* const lbl_802B0940[]; // virtual functions
+extern float lbl_8030A0E0;               // distance behind a new focus actor
+extern const float lbl_8026DC10;         // 0.0
+extern const float lbl_8026DC14;         // 0.9
+extern const float lbl_8026DC18;         // -1.0
+extern const float lbl_8026DC1C;         // 0.0
+extern const float lbl_8026DC24;         // 1.0
+extern const float lbl_8026DC28;         // -1.0
+extern const float lbl_8026DC2C;         // 0.7
+extern const float lbl_8026DC30;         // 0.0
+extern const float lbl_8026DC34;         // 0.8
+int x_rand2__Fii(int low, int high);
+float fn_8011750C(float from, float to, float time, float duration);
+const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+vector3 BackwardInWorld__6CActorCFv(const CActor*);
+vector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+void __t8safe_ptr1Z6CActor(ActorPtr*);
+void safe_ptr_dtor(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
+void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, CActor*);
+CActor* __rf__17safe_ptrCFv(const ActorPtr*);
+void SetLookAtPosition__14CBlendedCameraFRC7vector3(void*, const vector3&);
+void ClearLookAtPositions__14CBlendedCameraFv(void*);
+void fn_800E77EC(CActor* portal, CActor* camera);
+void fn_80113518(void* self, const char*, const char*, const char*);
+void fn_8011390C(void* self);
+void fn_80114C88(void* self, float dt);
+void fn_80115214(void* self);
+void fn_80115498(void* self, int flags);
+void fn_801155D4(void* self);
 }
+
+template <const TypeInfo* Type>
+inline bool IsKindOf(const CActor* actor) {
+    bool result = false;
+    const TypeInfo* type = actor->Type();
+    const TypeInfo* wanted = Type;
+    if (wanted == type ||
+        (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+                     wanted, type->m_base)))
+        result = true;
+    return result;
+}
+
+template <class T, const TypeInfo* Type>
+inline T* ActorCast(CActor* actor) {
+    return actor && IsKindOf<Type>(actor) ? static_cast<T*>(actor) : 0;
+}
+
+struct CRotation {
+    int word0;
+    int m_isQuaternion;       // 4
+    quaternion m_quaternion;  // 8
+    vector3 m_angles;         // 24
+
+    vector3 Angles() const {
+        if (m_isQuaternion)
+            return BuildAngles__15CSchizoRotationFRC10quaternion(m_quaternion);
+        return m_angles;
+    }
+};
+inline const CRotation& Rotation(const CActor* actor) {
+    return *reinterpret_cast<const CRotation*>(reinterpret_cast<const char*>(actor) + 240);
+}
+
+class CThirdPersonCamera : public CBlendedCamera {
+public:
+    vector3 FocusPosition() const __asm__("fn_80119A34");
+    matrix4 PortalMatrix() const __asm__("fn_80119CF4");
+    void SetPositionWhenFocusActorThroughPortal(float dt) __asm__("fn_80119140");
+    void AdvancePortalSettlingState(float dt) __asm__("fn_801196A4");
+    void SetupAdjustingForPortalSettlingState(const CActor& portal)
+        __asm__("SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor");
+    void ResetFollowCoordinates(int now) __asm__("fn_8011A308");
+    float PortalYaw() const {
+        float yaw = 0.0f;
+        if (m_portal)
+            yaw += m_portal->m_yawChange;
+        return yaw;
+    }
+
+    bool CanTakeControl() const {
+        bool result = false;
+        if (m_controlTime <= 0 || (m_flags & 32))
+            result = true;
+        return result;
+    }
+
+    float m_height;           // 1796
+    vector3 m_focusPosition;  // 1800
+    int m_followFlags;        // 1812
+    CPortal* m_portal;        // 1816
+    int m_portalState;        // 1820
+    float m_stateTime;        // 1824
+    float m_settleDuration;   // 1828
+    float m_settleTime;       // 1832
+    vector3 m_settleTo;       // 1836
+    vector3 m_settleFrom;     // 1848
+    float m_portalDistance;   // 1860
+    float m_portalTime;       // 1864
+    CActor* m_yawActor;       // 1868
+
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void ResetFollow();   // 111
+    virtual void PortalPassed();  // 112
+};
+
+// Moves `position` along `offset` so that it gets there in `time` seconds, but not slower than 3 units per second
+inline bool MoveBy(vector3& position, const vector3& offset, float time, float dt) {
+    float distance = offset.Length();
+    bool arrived = distance <= dt * 3.0f;
+    if (!arrived)
+        position += offset * (1.0f / distance * max__H1Zf_5x_stdRCX01T1_RCX01(3.0f, distance / time) * dt);
+    return arrived;
 }
 
 extern "C" {
-// 0x80119528 (380 bytes): HandlePortalCrossed__18CThirdPersonCameraFP7CPortalP6CActor
-void HandlePortalCrossed__18CThirdPersonCameraFP7CPortalP6CActor() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x801196A4 (416 bytes): fn_801196A4
-void fn_801196A4() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119844 (496 bytes): fn_80119844
-void fn_80119844() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119A34 (328 bytes): fn_80119A34
-void fn_80119A34() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119B7C (376 bytes): fn_80119B7C
-void fn_80119B7C() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119CF4 (436 bytes): fn_80119CF4
-void fn_80119CF4() {
-    // Collision detection, physics and spatial traversal routine
-}
+// Moves the camera to the portal while the focus actor is on the other side: first to 5 units in front of it, then to 0.4 units
+void fn_80119140(CThirdPersonCamera* self, float dt) {
+    float height = 0.0f;
+    self->m_stateTime += dt;
+    vector3 position = self->Position();
+    switch (self->m_portalState) {
+    case 0: {
+        float time = 0.7f - self->m_stateTime;
+        const float slowest = 3.0f; // the limit in MoveBy; retail's constants show that it was named here
+        vector3 target = UnscaledWorldPosition__6CActorCFRC7vector3(self->m_portal, vector3(0.0f, 0.0f, 5.0f));
+        target.y += height;
+        target.y = self->FocusPosition().y + 1.0f;
+        if (time <= 0.001f || MoveBy(position, target - self->Position(), time, dt)) {
+            position = target;
+            self->m_portalState = 1;
+            self->m_stateTime = 0.0f;
+        }
+        break;
+    }
+    case 1: {
+        float time = 0.6f - self->m_stateTime;
+        const float slowest = 3.0f; // the limit in MoveBy; retail's constants show that it was named here
+        vector3 target = UnscaledWorldPosition__6CActorCFRC7vector3(self->m_portal, vector3(0.0f, 0.0f, 0.4f));
+        target.y += height;
+        target.y = self->FocusPosition().y + 1.0f;
+        if (time <= 0.001f || MoveBy(position, target - self->Position(), time, dt)) {
+            position = target;
+            self->m_portalState = 1;
+        }
+        break;
+    }
+    }
+    self->m_flags |= 12;
+    self->AddPosition(position, 1.0f, 2, 1, "Portal");
+    self->BlendPosition(1, 0.0f);
 }
 
-extern "C" {
-// 0x80119EA8 (244 bytes): fn_80119EA8
-void fn_80119EA8() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119F9C (12 bytes): fn_80119F9C
-void fn_80119F9C() {
-    // Collision detection, physics and spatial traversal routine
-}
+void HandlePortalCrossed__18CThirdPersonCameraFP7CPortalP6CActor(CThirdPersonCamera* self, CPortal* portal, CActor* other) {
+    SetLookAtPosition__14CBlendedCameraFRC7vector3(self, portal->ToOtherSide() * self->LookAtPosition());
+    ClearLookAtPositions__14CBlendedCameraFv(self);
+    self->m_portal = 0;
+    self->m_flags |= 28;
+    fn_801155D4(self);
+    self->ResetFollow();
+    self->SetupAdjustingForPortalSettlingState(*other);
 }
 
-extern "C" {
-// 0x80119FA8 (4 bytes): fn_80119FA8
-void fn_80119FA8() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119FAC (4 bytes): fn_80119FAC
-void fn_80119FAC() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119FB0 (4 bytes): fn_80119FB0
-void fn_80119FB0() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x80119FB4 (4 bytes): fn_80119FB4
-void fn_80119FB4() {
-    // Collision detection, physics and spatial traversal routine
-}
+void fn_801196A4(CThirdPersonCamera* self, float dt) {
+    if (self->m_settleTime > 0.0f) {
+        self->m_settleTime -= dt;
+        if (self->m_settleTime < 0.0f) {
+            self->ResetFollow();
+        } else {
+            float part = fn_8011750C(0.0f, 1.0f, self->m_settleDuration - self->m_settleTime, self->m_settleDuration);
+            vector3 movement = self->m_settleTo;
+            movement -= self->m_settleFrom;
+            movement *= part;
+            vector3 position = self->m_settleFrom;
+            position += movement;
+            self->AddPosition(position, 1.0f, 2, 1, "Portal");
+            self->BlendPosition(1, 0.0f);
+            self->ResetFollow();
+            self->m_flags |= 4;
+        }
+    }
 }
 
-extern "C" {
-// 0x80119FB8 (76 bytes): fn_80119FB8
-void fn_80119FB8() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x8011A004 (80 bytes): fn_8011A004
-void fn_8011A004() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x8011A054 (136 bytes): fn_8011A054
-void fn_8011A054() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x8011A0DC (300 bytes): fn_8011A0DC
-void fn_8011A0DC() {
-    // Collision detection, physics and spatial traversal routine
-}
+void fn_80119844(CThirdPersonCamera* self, CActor* actor, CPortal* portal, CActor* other) {
+    if (actor != self && self->m_focusActor == actor) {
+        if (!self->m_portal) {
+            self->m_portal = portal;
+            vector3 offset = UnscaledLocalPosition__6CActorCFRC7vector3(portal, self->Position());
+            if (offset.z <= 0.1f)
+                self->SetPosition(UnscaledWorldPosition__6CActorCFRC7vector3(portal, vector3(0.0f, 0.0f, 4.0f)));
+            offset = self->Position();
+            offset -= self->m_portal->Position();
+            self->m_portalDistance = offset.Length();
+            self->m_portalState = 0;
+            self->m_stateTime = 0.0f;
+            self->m_portalTime = 0.0f;
+            self->m_flags |= 4;
+        } else {
+            self->m_portal = 0;
+            fn_800E77EC(portal, self);
+            CPortal* otherPortal = ActorCast<CPortal, &lbl_802A6310>(other);
+            if (otherPortal)
+                fn_800E77EC(otherPortal, self);
+            self->PortalPassed();
+        }
+    }
 }
 
-extern "C" {
-// 0x8011A208 (32 bytes): fn_8011A208
-void fn_8011A208() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x8011A228 (224 bytes): fn_8011A228
-void fn_8011A228() {
-    // Collision detection, physics and spatial traversal routine
-}
+// The position of the focus actor, seen from this side of the portal
+vector3 fn_80119A34(const CThirdPersonCamera* self) {
+    vector3 position(0.0f, 0.0f, 0.0f);
+    if (self->m_focusActor) {
+        position = static_cast<CActor*>(self->m_focusActor)->Position();
+        if (self->m_portal)
+            position = self->PortalMatrix() * position;
+    }
+    return position;
 }
 
-extern "C" {
-// 0x8011A308 (80 bytes): fn_8011A308
-void fn_8011A308() {
-    // Collision detection, physics and spatial traversal routine
-}
-}
-
-extern "C" {
-// 0x8011A358 (224 bytes): SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor
-void SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor() {
-    // Collision detection, physics and spatial traversal routine
-}
+vector3 fn_80119B7C(const CThirdPersonCamera* self) {
+    vector3 position = self->LookAtPosition();
+    if (self->m_focusActor) {
+        position = static_cast<CActor*>(self->m_focusActor)->FollowPosition();
+        if (self->m_portal)
+            position = self->PortalMatrix() * position;
+    }
+    position.y += self->m_height;
+    return position;
 }
 
-extern "C" {
-// 0x8011A438 (96 bytes): fn_8011A438
-void fn_8011A438() {
-    // Collision detection, physics and spatial traversal routine
+matrix4 fn_80119CF4(const CThirdPersonCamera* self) {
+    matrix4 result;
+    result.SetIdentity();
+    if (self->m_portal)
+        result = self->m_portal->FromOtherSide();
+    return result;
+}
+
+float fn_80119EA8(const CThirdPersonCamera* self) {
+    float yaw = 0.0f;
+    if (self->m_yawActor) {
+        yaw += Rotation(self->m_yawActor).Angles().y;
+        yaw += 3.14159265f;
+    } else {
+        yaw += Rotation(self).Angles().y;
+    }
+    return yaw + self->PortalYaw();
+}
+
+const TypeInfo* fn_80119F9C() { return &lbl_802A6460; }
+
+void fn_80119FA8() {}
+
+void fn_80119FAC() {}
+
+void fn_80119FB0() {}
+
+void fn_80119FB4() {}
+
+void fn_8011A054(CThirdPersonCamera* self);
+
+void* fn_80119FB8(CThirdPersonCamera* self, const char* a, const char* b, const char* c) {
+    fn_80113518(self, a, b, c);
+    SetVirtualFunctions(self, lbl_802B0940);
+    __t8safe_ptr1Z6CActor(&self->m_focusActor);
+    fn_8011A054(self);
+    return self;
+}
+
+void fn_8011A004(CThirdPersonCamera* self, int flags) {
+    SetVirtualFunctions(self, lbl_802B0940);
+    safe_ptr_dtor(&self->m_focusActor, 2);
+    fn_80115498(self, flags);
+}
+
+void fn_8011A054(CThirdPersonCamera* self) {
+    link__t8safe_ptr1Z6CActorP6CActor(&self->m_focusActor, 0);
+    self->m_height = lbl_8026DC10;
+    self->m_portal = 0;
+    self->m_focusPosition.SetAll(lbl_8026DC10);
+    self->m_followFlags |= 2;
+    self->m_settleDuration = lbl_8026DC14;
+    self->m_yawActor = 0;
+    self->m_portalState = 0;
+    self->m_stateTime = lbl_8026DC10;
+    self->m_settleTime = lbl_8026DC18;
+}
+
+void fn_8011A0DC(CThirdPersonCamera* self, CActor* actor, int moveNow) {
+    link__t8safe_ptr1Z6CActorP6CActor(&self->m_focusActor, actor);
+    if (moveNow) {
+        vector3 position = BackwardInWorld__6CActorCFv(__rf__17safe_ptrCFv(&self->m_focusActor));
+        position *= lbl_8030A0E0;
+        position += __rf__17safe_ptrCFv(&self->m_focusActor)->Position();
+        self->SetPosition(position);
+        self->ResetFollowCoordinates(1);
+        SetLookAtPosition__14CBlendedCameraFRC7vector3(self, __rf__17safe_ptrCFv(&self->m_focusActor)->FollowPosition());
+        self->m_flags |= 16;
+    }
+    self->m_height = lbl_8026DC1C;
+}
+
+void fn_8011A208(CThirdPersonCamera* self) { fn_8011390C(self); }
+
+void fn_8011A228(CThirdPersonCamera* self, float dt) {
+    if (self->m_portal) {
+        fn_801155D4(self);
+        self->m_portalTime += dt;
+        self->SetPositionWhenFocusActorThroughPortal(dt);
+    }
+    self->AdvancePortalSettlingState(dt);
+    fn_80114C88(self, dt);
+    if (self->m_followFlags & 1) {
+        self->ResetFollow();
+        self->m_followFlags &= ~1;
+    }
+    if (self->m_focusActor)
+        self->m_focusPosition = self->FocusPosition();
+}
+
+void fn_8011A308(CThirdPersonCamera* self, int now) {
+    if (now)
+        self->ResetFollow();
+    else
+        self->m_followFlags |= 1;
+}
+
+void SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor(CThirdPersonCamera* self, const CActor& portal) {
+    self->m_flags |= 4;
+    self->m_settleFrom = self->Position();
+    self->m_settleTime = self->m_settleDuration;
+    float side;
+    if (x_rand2__Fii(0, 1) == 0)
+        side = lbl_8026DC24;
+    else
+        side = lbl_8026DC28;
+    vector3 offset(side * lbl_8026DC2C, lbl_8026DC30, lbl_8026DC34);
+    self->m_settleTo = UnscaledWorldPosition__6CActorCFRC7vector3(&portal, offset);
+}
+
+void fn_8011A438(CThirdPersonCamera* self) {
+    if (self->CanTakeControl()) {
+        fn_80115214(self);
+        self->m_userControl = 1;
+    }
 }
 }

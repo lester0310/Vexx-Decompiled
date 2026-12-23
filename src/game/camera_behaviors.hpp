@@ -115,7 +115,10 @@ public:
     SLOT(60)
     virtual float Slot61() const;
     SLOT(62) SLOT(63) SLOT(64) SLOT(65) SLOT(66) SLOT(67) SLOT(68) SLOT(69)
-    SLOTS(7) SLOTS(8) SLOTS(9)
+    SLOTS(7) SLOTS(8)
+    SLOT(90) SLOT(91)
+    virtual vector3 FollowPosition() const;
+    SLOT(93) SLOT(94) SLOT(95) SLOT(96) SLOT(97) SLOT(98) SLOT(99)
     virtual int Slot100() const;
 #undef SLOTS
 #undef SLOT
@@ -179,9 +182,13 @@ public:
 
     char pad612[744];
     vector3 m_lookAt;       // 1356
-    char pad1368[108];
+    char pad1368[52];
+    int m_userControl;      // 1420
+    char pad1424[52];
     int m_flags;            // 1476
-    char pad1480[304];
+    char pad1480[240];
+    int m_controlTime;      // 1720
+    char pad1724[60];
     ActorPtr m_focusActor;  // 1784
 };
 
