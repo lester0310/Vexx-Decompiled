@@ -1285,6 +1285,10 @@
  ],
  "AudioInstance.o": [
   [
+   "AddInstanceToChannelQueue__11AudioDriverP13AudioInstancei",
+   "fn_80147818"
+  ],
+  [
    "AllPartsLoaded__13AudioInstance",
    "AllPartsLoaded__13AudioInstanceFv"
   ],
@@ -1295,6 +1299,26 @@
   [
    "BaseParentInstance__13AudioInstance",
    "BaseParentInstance__13AudioInstanceFv"
+  ],
+  [
+   "CallBack_Ended__11AudioDriverP13AudioInstance",
+   "CallBack_Ended__11AudioDriverFP13AudioInstance"
+  ],
+  [
+   "CallBack_Paused__11AudioDriverP13AudioInstance",
+   "CallBack_Paused__11AudioDriverFP13AudioInstance"
+  ],
+  [
+   "CallBack_Resumed__11AudioDriverP13AudioInstance",
+   "CallBack_Resumed__11AudioDriverFP13AudioInstance"
+  ],
+  [
+   "CallBack_Started__11AudioDriverP13AudioInstance",
+   "fn_80147904"
+  ],
+  [
+   "CallBack_Stopped__11AudioDriverP13AudioInstance",
+   "fn_80147950"
   ],
   [
    "Destroy__13AudioInstanceb",
@@ -1319,6 +1343,10 @@
   [
    "FindItemOccurrenceIndex__23ItemInstancePairManageri",
    "fn_80143F6C"
+  ],
+  [
+   "FindOpenChannel__11AudioDriverP13AudioInstance",
+   "FindOpenChannel__11AudioDriverFP13AudioInstance"
   ],
   [
    "Get3DParameterModulatorValue__13AudioInstance15AAA_3DPARM_NAMEPv",
@@ -1349,6 +1377,10 @@
    "InstanceWillLoopForever__13AudioInstanceFv"
   ],
   [
+   "IsChannelOpen__11AudioDriveri",
+   "fn_80147878"
+  ],
+  [
    "IsEligible__13AudioInstanceiP14VARIANCE_IDVALPUib",
    "IsEligible__13AudioInstanceFiP14VARIANCE_IDVALPUib"
   ],
@@ -1361,12 +1393,24 @@
    "ItemObjectDestroyer__10ItemObjectFb"
   ],
   [
+   "KickStartQueue__11AudioDriveri",
+   "fn_80147648"
+  ],
+  [
    "LoadAudioObject__11AudioDriverUiPP13AudioInstanceP13AudioInstance",
    "LoadAudioObject__11AudioDriverFUiPP13AudioInstanceP13AudioInstance"
   ],
   [
+   "PausePlayback__13AudioInstance",
+   "PausePlayback__13AudioInstanceFv"
+  ],
+  [
    "PlayInstancesAtStop__13AudioInstance",
    "PlayInstancesAtStop__13AudioInstanceFv"
+  ],
+  [
+   "PlayQueuedInstance__13AudioInstance",
+   "PlayQueuedInstance__13AudioInstanceFv"
   ],
   [
    "Play__13AudioInstanceib",
@@ -1383,6 +1427,10 @@
   [
    "QueueChildrenForObjectLoad__10ItemObjectb",
    "fn_80144F0C"
+  ],
+  [
+   "QueueClearPastInstance__11AudioDriveriP13AudioInstance",
+   "QueueClearPastInstance__11AudioDriverFiP13AudioInstance"
   ],
   [
    "QueueInstance__13AudioInstanceibPv",
@@ -1417,6 +1465,10 @@
    "RestoreDefaultModulatorValue__13AudioInstanceF13AAA_PARM_NAME"
   ],
   [
+   "ResumePlayback__13AudioInstance",
+   "ResumePlayback__13AudioInstanceFv"
+  ],
+  [
    "Set3DParameterModulatorValue__13AudioInstance15AAA_3DPARM_NAMEPvb",
    "Set3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPvb"
   ],
@@ -1441,6 +1493,10 @@
    "UnloadChildObjects__10ItemObjectFbb"
   ],
   [
+   "UpdateInstancePlayStatus__13AudioInstance",
+   "UpdateInstancePlayStatus__13AudioInstanceFv"
+  ],
+  [
    "ValidateObject__23ItemInstancePairManagerP10ItemObject",
    "ValidateObject__23ItemInstancePairManagerFP10ItemObject"
   ],
@@ -1455,6 +1511,10 @@
   [
    "_11AudioDriver.DriverPointer",
    "DriverPointer__11AudioDriver"
+  ],
+  [
+   "_11AudioDriver.m_FrameTime",
+   "_m_FrameTime__11AudioDriver"
   ],
   [
    "__13AudioInstanceiPv",
@@ -1495,6 +1555,10 @@
   [
    "fn_80143180__13AudioInstancePv",
    "fn_80143180"
+  ],
+  [
+   "push_back__t11AudioVector1Z11DiskRequestRC11DiskRequest",
+   "fn_8024C43C"
   ],
   [
    "push_back__t9AudioList1ZP13AudioInstanceRCP13AudioInstance",

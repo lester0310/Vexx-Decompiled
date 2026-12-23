@@ -228,13 +228,14 @@ class DigitalParms : public CGameClassAllocator {
 public:
     int priority;  // 4
     float volume;  // 8, a factor
-    int field12;
+    float volumeVariance;  // 12, the largest random change of the volume
     float pitch;  // 16, this one and the next two are added to the value of the instance
-    int fields20[2];
+    float pitchVariance;   // 20
+    float pitchStep;       // 24
     float pan;  // 28
-    int field32;
+    float panVariance;     // 32
     float panPosition;  // 36, for PARM_2
-    int field40;
+    float panPositionVariance;  // 40
     float parm11;  // 44
     float parm12;  // 48
     int field52;
@@ -411,6 +412,9 @@ public:
           loadedSize(0), file(0), soundMemorySize(0), modulations(0) {}
     ~ItemObject();
     ItemHeader* Info() { return &header; }
+    int Users() const { return users; }
+    int State() const { return state; }
+    void SetState(int newState) { state = newState; }
     inline void CheckHeader();
     void LoadItemInfo(const char* buffer, int id);
     int LoadDigitalParms(const char* buffer);
@@ -428,6 +432,11 @@ struct AudioTime {
     short milliseconds;
     AudioTime() : seconds(0), milliseconds(0) {}
     ~AudioTime() {}
+    AudioTime& operator=(const AudioTime& other) {
+        seconds = other.seconds;
+        milliseconds = other.milliseconds;
+        return *this;
+    }
     void Set(unsigned int newSeconds, int newMilliseconds) {
         seconds = newSeconds;
         milliseconds = newMilliseconds;
@@ -446,6 +455,29 @@ inline AudioTime operator-(const AudioTime& left, const AudioTime& right) {
     }
     result.seconds += left.seconds - right.seconds;
     return result;
+}
+inline AudioTime operator+(const AudioTime& time, const float& seconds) {
+    AudioTime result;
+    result.milliseconds = time.milliseconds + static_cast<int>(seconds * 1000.0f) % 1000;
+    while (result.milliseconds > 1000) {
+        result.milliseconds -= 1000;
+        result.seconds++;
+    }
+    result.seconds += time.seconds + static_cast<int>(seconds);
+    return result;
+}
+inline bool operator>=(const AudioTime& left, const AudioTime& right) {
+    if (left.seconds == right.seconds) return left.milliseconds >= right.milliseconds;
+    return left.seconds > right.seconds;
+}
+inline bool operator==(const AudioTime& time, const float& seconds) {
+    return time.seconds == static_cast<unsigned int>(seconds) &&
+           time.milliseconds == static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000);
+}
+inline bool operator!=(const AudioTime& time, const float& seconds) {
+    if (time.seconds != static_cast<unsigned int>(seconds)) return true;
+    if (time.milliseconds != static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000)) return true;
+    return false;
 }
 inline bool operator>(const AudioTime& time, const float& seconds) {
     if (time.seconds < static_cast<unsigned int>(seconds)) return false;
@@ -613,17 +645,21 @@ enum AudioResult {
     AUDIO_NOT_FOUND = -102,
     AUDIO_NO_CHANNEL = -200,
     AUDIO_STILL_PLAYING = -201,
+    AUDIO_NO_FREE_CHANNEL = -202,
+    AUDIO_CHANNEL_IN_USE = -203,
     AUDIO_HAS_PARENT = -205,
     AUDIO_NOT_PLAYING = -206,
     AUDIO_NOT_IN_QUEUE = -207,
     AUDIO_NOT_LOADED = -208,
     AUDIO_TOO_MANY_USERS = -209,
+    AUDIO_LOADING = -211,
     AUDIO_NOT_VALID = -302,
     AUDIO_NO_VARIANCE = -303,
     AUDIO_BAD_PARM = -304,
     AUDIO_BAD_CATEGORY = -306,
     AUDIO_ALREADY_LOADED = -307,
     AUDIO_NOT_3D = -320,
+    AUDIO_NO_SOUND_MEMORY = -500,
     AUDIO_NOT_SUPPORTED = -600,
     AUDIO_IS_STREAM = -603
 };
@@ -708,6 +744,8 @@ public:
     void QueueInstance(int channel, bool, void*);
     void PostLoadOperations(bool);
     int UpdateInstancePlayStatus();
+    inline void UpdateFade(const float& current);
+    inline void SetNextStart();
     void PlayQueuedInstance();
     int SetModulatorValue(AAA_PARM_NAME parm, float value, bool now);
     int SetVariance(int, int, int*, bool);
@@ -730,6 +768,7 @@ public:
     bool IsEligible(int count, VARIANCE_IDVAL* variances, unsigned int* values, bool exact);
     AudioInstance* BaseParentInstance();
     int State() const { return playState; }
+    InstanceList* PlayingItems() const { return object->Info()->type == ITEM_LIST_131 ? selection->playing : children; }
     void SetState(int newState) { playState = newState; }
     bool IsPlaying() const {
         return State() == PLAY_STATE_5 || State() == PLAY_PLAYING || State() == PLAY_PAUSED || State() == PLAY_FADING ||
@@ -850,6 +889,7 @@ struct DiskRequest {
         type = newType;
         object = newObject;
     }
+    DiskRequest(int newType, AudioInstance* newInstance) : type(newType), instance(newInstance) {}
     DiskRequest(AudioInstance* newInstance) : type(REQUEST_INSTANCE), instance(newInstance) {}
 };
 

@@ -1440,7 +1440,7 @@ game/x_SetPrintHandlers.cpp:
 
 game/AudioInstance.cpp:
 	.text       start:0x8013B9A8 end:0x8014358C
-	.bss        start:0x8030B3DC end:0x8030B400
+	.rodata     start:0x802723C8 end:0x802724A0
 
 game/audio_spu_memory.cpp:
 	.text       start:0x8014358C end:0x80143C74
