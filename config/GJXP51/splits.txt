@@ -6766,8 +6766,18 @@ game/fn_8021929C.cpp:
 game/fn_80219344.cpp:
 	.text       start:0x80219344 end:0x802193F0
 
+game/sdk_thp_dec.cpp:
+	.text       start:0x802193F0 end:0x80220930
+	.rodata     start:0x8028B0F8 end:0x8028B188
+	.bss        start:0x8031FA00 end:0x8031FB30
+	.sbss       start:0x803206E0 end:0x803207F8
+	.sdata2     start:0x80321548 end:0x80321564
+
+game/sdk_thp_audio.cpp:
+	.text       start:0x80220930 end:0x80220E60
+
 game/particle_effects_simulation.cpp:
-	.text       start:0x802193F0 end:0x8022108C
+	.text       start:0x80220E60 end:0x8022108C
 
 game/stl_containers_debug_tail.cpp:
 	.text       start:0x8022108C end:0x802213BC
