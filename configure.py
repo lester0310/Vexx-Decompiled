@@ -970,7 +970,7 @@ config.libs = [
         Object(Matching, "game/fn_801624f8.cpp"),
         Object(Matching, "game/chudlinkevent_apply.cpp"),
         Object(Matching, "game/cspawnonlevelreloadlinkevent_apply.cpp"),
-        Object(NonMatching, "game/fn_80162cdc.cpp"),
+        Object(Matching, "game/fn_80162cdc.cpp"),
         Object(Matching, "game/fn_80162f40.cpp"),
         Object(Matching, "game/fn_80162f68.cpp"),
         Object(Matching, "game/fn_80162fac.cpp"),

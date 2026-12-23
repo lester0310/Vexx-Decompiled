@@ -74,17 +74,9 @@ static inline bool IsKindOf(const CActor* actor) {
 
 template <class T, const TypeInfo* Type>
 static inline T* ActorCast(CActor* actor) { return actor && IsKindOf<Type>(actor) ? (T*)actor : 0; }
-template <class T, const TypeInfo* Type>
-static inline T* Cast2(CActor* actor) {
-    return actor && IsKindOf<Type>(actor) ? (T*)actor : 0;
-}
-static inline void Command(CPlayerObject* player, CActor* source) {
-    if (player) {
-        fn_8019BC60(player, source);
-    }
-}
 
 extern "C" void fn_80162CDC(const CCommandLinkEvent* self, CActor*, CActor* source, CActor* target) {
+    CPlayerObject* player;
     switch (self->m_target) {
     case 0: {
         CActor* linked = source->LinkedActor();
@@ -94,7 +86,7 @@ extern "C" void fn_80162CDC(const CCommandLinkEvent* self, CActor*, CActor* sour
             if (creature) {
                 fn_801CE08C(creature, position);
             } else {
-                CPlayerObject* player = Cast2<CPlayerObject, &lbl_802A7A0C>(target);
+                player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
                 if (player) {
                     fn_8019BC60(player, source);
                 }
@@ -110,7 +102,7 @@ extern "C" void fn_80162CDC(const CCommandLinkEvent* self, CActor*, CActor* sour
         if (creature) {
             fn_801CE08C(creature, position);
         } else {
-            CPlayerObject* player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
+            player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
             if (player) {
                 fn_8019BCE4(player, position);
             }
