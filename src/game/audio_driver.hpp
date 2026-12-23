@@ -413,6 +413,7 @@ public:
     ~ItemObject();
     ItemHeader* Info() { return &header; }
     int Users() const { return users; }
+    void SetState(int newState) { state = newState; }
     inline void CheckHeader();
     void LoadItemInfo(const char* buffer, int id);
     int LoadDigitalParms(const char* buffer);
@@ -599,8 +600,8 @@ enum AAA_PARM_NAME {
 enum AAA_3DPARM_NAME {
     PARM_3D_POSITION = 0,
     PARM_3D_VELOCITY = 1,
-    PARM_3D_2 = 2,         // fields40
-    PARM_3D_DISTANCE = 3,  // the four floats from minimumDistance
+    PARM_3D_DISTANCE = 2,  // the four floats from minimumDistance
+    PARM_3D_CONE = 3,      // fields40
     PARM_3D_4 = 4,         // field64
     PARM_3D_REVERB = 5,    // the nine floats from reverb
     PARM_3D_6 = 6,
@@ -639,6 +640,7 @@ enum AudioResult {
     AUDIO_TOO_MANY_USERS = -209,
     AUDIO_LOADING = -211,
     AUDIO_NOT_VALID = -302,
+    AUDIO_NO_VARIANCE = -303,
     AUDIO_BAD_PARM = -304,
     AUDIO_BAD_CATEGORY = -306,
     AUDIO_ALREADY_LOADED = -307,
@@ -654,6 +656,7 @@ enum AudioEvent { EVENT_STARTED = 1, EVENT_STOPPED = 2, EVENT_ENDED = 4, EVENT_R
 enum InstanceFlags {
     INSTANCE_VALID = 1,
     INSTANCE_PRECACHED = 2,
+    INSTANCE_LOADED = 4,
     INSTANCE_FLAG_8 = 8,
     INSTANCE_DESTROY_AT_END = 16,
     INSTANCE_3D_CHANGED = 64,
@@ -870,6 +873,7 @@ struct DiskRequest {
         type = newType;
         object = newObject;
     }
+    DiskRequest(int newType, AudioInstance* newInstance) : type(newType), instance(newInstance) {}
     DiskRequest(AudioInstance* newInstance) : type(REQUEST_INSTANCE), instance(newInstance) {}
 };
 

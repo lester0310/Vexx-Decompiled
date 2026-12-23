@@ -138,42 +138,36 @@ int AudioInstance::StartPlayback(bool force) {
     int result = 0;
     if (object->state != ITEM_LOADED || object->header.type == ITEM_INVALID) return 0;
     if (object->header.type != ITEM_TYPE_136) {
-        {
-        DigitalParms* parms = object->parms;
-        if (parms->volumeVariance != 0.0f) {
-            float value = parms->volume;
-            if (parms->volumeVariance >= 0.02f) {
-                float change = x_rand__Fv() % (static_cast<int>(parms->volumeVariance * 100.0f) / 2) / 100.0f;
+        DigitalParms* volumeParms = object->parms;
+        if (volumeParms->volumeVariance != 0.0f) {
+            float value = volumeParms->volume;
+            if (volumeParms->volumeVariance >= 0.02f) {
+                float change = x_rand__Fv() % (static_cast<int>(volumeParms->volumeVariance * 100.0f) / 2) / 100.0f;
                 if (x_rand__Fv() & 1) {
-                    value = parms->volume - change;
+                    value = volumeParms->volume - change;
                 } else {
-                    value = parms->volume + change >= 1.0f ? 1.0f : parms->volume + change;
+                    value = volumeParms->volume + change >= 1.0f ? 1.0f : volumeParms->volume + change;
                 }
             }
             SetModulatorValue(PARM_VOLUME, value, true);
         }
-        }
-        {
-        DigitalParms* parms = object->parms;
-        if (parms->pitchVariance != 0.0f) {
-            float value = parms->pitch;
-            if (parms->pitchVariance >= 2.0f && parms->pitchStep > 1.0f) {
+        DigitalParms* pitchParms = object->parms;
+        if (pitchParms->pitchVariance != 0.0f) {
+            float value = pitchParms->pitch;
+            if (pitchParms->pitchVariance >= 2.0f && pitchParms->pitchStep > 1.0f) {
                 int random = x_rand__Fv();
-                int steps = static_cast<int>(parms->pitchVariance / parms->pitchStep + 1.875);
-                value = (random % steps) * parms->pitchStep + (parms->pitch - (steps / 2) * parms->pitchStep);
+                int steps = static_cast<int>(pitchParms->pitchVariance / pitchParms->pitchStep + 1.0);
+                value = (random % steps) * pitchParms->pitchStep + (pitchParms->pitch - (steps / 2) * pitchParms->pitchStep);
             }
             SetModulatorValue(PARM_PITCH, value, true);
         }
+        DigitalParms* panParms = object->parms;
+        if (panParms->panVariance != 0.0f) {
+            SetModulatorValue(PARM_PAN, RandomValue(panParms->pan, panParms->panVariance, 100.0f, -100.0f), true);
         }
-        {
-        DigitalParms* parms = object->parms;
-        if (parms->panVariance != 0.0f) SetModulatorValue(PARM_PAN, RandomValue(parms->pan, parms->panVariance, 100.0f, -100.0f), true);
-        }
-        {
-        DigitalParms* parms = object->parms;
-        if (parms->panPositionVariance != 0.0f) {
-            SetModulatorValue(PARM_2, RandomValue(parms->panPosition, parms->panPositionVariance, 100.0f, -100.0f), true);
-        }
+        DigitalParms* positionParms = object->parms;
+        if (positionParms->panPositionVariance != 0.0f) {
+            SetModulatorValue(PARM_2, RandomValue(positionParms->panPosition, positionParms->panPositionVariance, 100.0f, -100.0f), true);
         }
     }
     bool isNew = State() == PLAY_STOPPED || State() == PLAY_STATE_1;
@@ -245,8 +239,8 @@ int AudioInstance::StartPlayback(bool force) {
                     if (instance->object->state == ITEM_NOT_LOADED) {
                         if (AudioDriver::DriverPointer->RoomForSoundMemory(header->size) &&
                             PlatformCheckRoom__FUi(instance->object->header.size)) {
-                            instance->object->state = ITEM_FIND_DATA;
-                            DiskRequest request(instance);
+                            instance->object->SetState(ITEM_FIND_DATA);
+                            DiskRequest request(REQUEST_INSTANCE, instance);
                             AudioDriver::DriverPointer->AddRequest(request);
                             result = 1;
                         } else {
@@ -278,8 +272,8 @@ int AudioInstance::StartPlayback(bool force) {
                     if (instance->object->state == ITEM_NOT_LOADED) {
                         if (AudioDriver::DriverPointer->RoomForSoundMemory(header->size) &&
                             PlatformCheckRoom__FUi(instance->object->header.size)) {
-                            instance->object->state = ITEM_FIND_DATA;
-                            DiskRequest request(instance);
+                            instance->object->SetState(ITEM_FIND_DATA);
+                            DiskRequest request(REQUEST_INSTANCE, instance);
                             AudioDriver::DriverPointer->AddRequest(request);
                             result = 1;
                         } else {
@@ -641,10 +635,11 @@ int AudioInstance::Get3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* valu
     if (header->type == ITEM_INVALID) return AUDIO_INVALID_OBJECT;
     if (!header->Is3D() || !parms3D) return AUDIO_NOT_3D;
     switch (parm) {
-    case PARM_3D_2: x_memcpy_pointer(values, parms3D->fields40, 24); break;
+    // The original exchanges the two parts, compared with Set3DParameterModulatorValue.
+    case PARM_3D_DISTANCE: x_memcpy_pointer(values, parms3D->fields40, 24); break;
     case PARM_3D_REVERB: x_memcpy_pointer(values, &parms3D->reverb, 36); break;
     case PARM_3D_4: x_memcpy_pointer(values, &parms3D->field64, 4); break;
-    case PARM_3D_DISTANCE: x_memcpy_pointer(values, &parms3D->minimumDistance, 16); break;
+    case PARM_3D_CONE: x_memcpy_pointer(values, &parms3D->minimumDistance, 16); break;
     case PARM_3D_VELOCITY: x_memcpy_pointer(values, &parms3D->velocity, 12); break;
     case PARM_3D_POSITION: x_memcpy_pointer(values, &parms3D->position, 12); break;
     case PARM_3D_ALL: x_memcpy_pointer(values, parms3D, 104); break;
