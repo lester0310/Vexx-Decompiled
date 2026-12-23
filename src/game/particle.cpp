@@ -287,7 +287,6 @@ int CParticle::AdvanceColorSingle(float time, int first, int second, int third) 
             return -1;
         fraction = m_PulseStart;
     }
-    float middle = m_pDef->m_PulseMiddle;
     float from = 0.0f;
     float to = 0.0f;
     int inSecondHalf = 0;
@@ -295,6 +294,7 @@ int CParticle::AdvanceColorSingle(float time, int first, int second, int third) 
         from = static_cast<float>(first);
         to = static_cast<float>(second);
     } else if (m_pDef->ColorPickType() == 3) {
+        float middle = m_pDef->m_PulseMiddle;
         if (fraction < middle) {
             fraction /= middle;
             from = static_cast<float>(first);
@@ -309,10 +309,17 @@ int CParticle::AdvanceColorSingle(float time, int first, int second, int third) 
     float value;
     if (m_pDef->ColorRampType() == 0)
         value = from + fraction * (to - from);
-    else if (m_pDef->ColorRampType() == 1 ? !inSecondHalf : inSecondHalf)
-        value = from + (1.0f - x_cos(fraction * 1.5707964f)) * (to - from);
-    else
-        value = from + x_sin(fraction * 1.5707964f) * (to - from);
+    else if (m_pDef->ColorRampType() == 1) {
+        if (inSecondHalf)
+            value = from + x_sin(fraction * 1.5707964f) * (to - from);
+        else
+            value = from + (1.0f - x_cos(fraction * 1.5707964f)) * (to - from);
+    } else {
+        if (inSecondHalf)
+            value = from + (1.0f - x_cos(fraction * 1.5707964f)) * (to - from);
+        else
+            value = from + x_sin(fraction * 1.5707964f) * (to - from);
+    }
     return static_cast<int>(Clamp(0.0f, value, 255.0f));
 }
 
