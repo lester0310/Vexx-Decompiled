@@ -1757,3 +1757,14 @@ Each made its function exact in `sdk_thp_dec` (GC/1.2.5). Details: [`units/sdk_t
 | The additions of an address are in another order, and no pointer form gives it (`fn_8021A1D4`) | Add as integers: `*(u8*)(code + valPtr + (s32)values)` |
 | Registers differ in a function that inlines an asm helper (`fn_8021A52C`, `fn_8021BFB4`) | The number and order of locals, parameters and parameter copies in helper and caller decide them. Try copies such as `in = source` |
 | In code partly in asm, a "temporary" is always in the register of an asm variable | That code was probably in the same asm, with that variable. Assembly still needs its own approval |
+
+## Collision results and packed records: levers (2026-12-22)
+
+Details: [`units/collision`](../units/collision/index.md), [`units/collision_octree_records`](../units/collision_octree_records/index.md).
+
+| Symptom | Source lever |
+|---|---|
+| A constant stays in a callee-saved FPR and is used again after an `if`/`else`; ours loads it a second time after the join | Write the second use in **both** branches (`if (a) { v = x; v.Normalize(); } else { v = y; v.Normalize(); }`). cse follows a path into each branch but stops at the join, and jump optimization merges the equal tails later (`CalculateUnitTangent`, 156/156) |
+| Two vector temporaries have each other's stack slot | Name the first one |
+| Byte loads of a packed little-endian field are in another order | Read all 32 bits and mask or shift the result; unused bytes disappear (`fn_8011DA38`) |
+| The compiler writes no object and gives no message (`ngcas` exits with 138) | A function **defined** in the file has an `__asm__("name")` label: the size label gets a `*`. Use labels on declarations only, and `tools/sym_fixups.json` for definitions |

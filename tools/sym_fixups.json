@@ -5025,5 +5025,59 @@
    "LogWarning__5CGamePCce",
    "LogWarning__5CGameFPCce"
   ]
+ ],
+ "collision.o": [
+  [
+   "GetBouncedMovement__C10CCollisionR7vector3",
+   "GetBouncedMovement__10CCollisionCFR7vector3"
+  ],
+  [
+   "BouncedMovement__C10CCollision",
+   "fn_8011A9FC"
+  ],
+  [
+   "CalculateUnitTangent__C10CCollisionR7vector3",
+   "CalculateUnitTangent__10CCollisionCFR7vector3"
+  ],
+  [
+   "SetSourceAndTargetInfo__10CCollisionPC6CActorT1RC7vector3T3",
+   "SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3"
+  ],
+  [
+   "Reverse__10CCollisionRC7vector3",
+   "CCollision::Reverse"
+  ],
+  [
+   "Reverse__Q212Intersection8CContact",
+   "Intersection::CContact::Reverse"
+  ],
+  [
+   "Reset__10CCollisionPCQ212Intersection8CContactPCQ210CCollision5CFace",
+   "fn_8011B008"
+  ],
+  [
+   "SourcePosition__C10CCollision",
+   "SourcePosition__10CCollisionCFv"
+  ],
+  [
+   "TargetEdge__C10CCollisioni",
+   "fn_8011B180"
+  ],
+  [
+   "LeftOverMovement__C10CCollision",
+   "LeftOverMovement__10CCollisionCFv"
+  ],
+  [
+   "GetLeftOverMovement__C10CCollisionR7vector3",
+   "GetLeftOverMovement__10CCollisionCFR7vector3"
+  ],
+  [
+   "UnitTangent__C10CCollision",
+   "UnitTangent__10CCollisionCFv"
+  ],
+  [
+   "FaceNormal__C10CCollision",
+   "FaceNormal__10CCollisionCFv"
+  ]
  ]
 }
