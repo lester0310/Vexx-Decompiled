@@ -43,7 +43,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
 - [ ] enemies_csliph_ctiktok_combat | 4.9% | 25/85 fn | 6.6 KB | next: `fn_801E0D1C` 33.3% (12 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
-- [ ] actor_collision_placement | 4.6% | 10/99 fn | 8.8 KB | next: `fn_800D6784` 33.3% (12 B) | PS2 name: `CActor::Strength` (high)
+- [ ] actor_collision_placement | 4.8% | 9/67 fn | 5.7 KB | next: `fn_800D6784` 33.3% (12 B) | PS2 name: `CActor::Strength` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)
 - [ ] player_portal_teleport | 4.1% | 0/1 fn | 2.5 KB | next: `fn_80182988` 4.1% (2.5 KB) | PS2 name: `CPlayerObject::Initialize` (high)
 - [ ] enemies_cflymbee | 3.9% | 3/89 fn | 8.8 KB | next: `fn_801D1730` 50.0% (8 B)
