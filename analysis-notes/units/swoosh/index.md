@@ -28,6 +28,8 @@ levers: []
   DOL SHA-1 OK. The symbol sizes at 0x8026618C and 0x802661C8 are corrected.
 - 2026-12-23: `fn_800A9158`, 19 more forms with the lever of `fn_80095FD0` (type first, pointer assigned again at five places): no gain. 169/181 now that the constants are equal. In
   retail the play type is in r6, the register of the definition pointer, although r0 is free: both act as one value. Next: find what makes one pseudo of them.
+- 2026-12-23: `fn_800A8834`, 7 wrapper and helper forms (playbook: wrapper over an inline helper): all worse than 105/136, and the size changes. Retail makes a second value of the two things
+  that the loop uses (`mr r27,r4` for the address of `otherPoints`, `mr r28,r10` for `useHotpoint`). Not tested: `useHotpoint` as a `const` member, which needs a constructor that sets it.
 
 ## Blockers
 
