@@ -10,7 +10,7 @@ extern const CProperty lbl_80260E70[];
 
 CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
     CNavLink* link = _g_Game->CreateNavigationLink();
-    lbl_80309C16.Print(0, "Reading NavLink\n");
+    lbl_80309C16.Print(0, "Loading NavLink...\n");
     int depth = parser.Depth();
     parser.GetNext();
     while (!parser.AtEnd() && parser.Depth() >= depth + 1) {
@@ -18,7 +18,7 @@ CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
             parser.PropertyUsed(lbl_80260E28);
             parser.GetNext();
         } else {
-            parser.UnknownProperty("Unknown CNavLink Property");
+            parser.UnknownProperty("NavLink property");
             parser.GetNext();
         }
     }

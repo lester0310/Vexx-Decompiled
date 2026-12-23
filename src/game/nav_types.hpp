@@ -16,8 +16,8 @@ public:
     float m_72;
     float m_Penalty;           // 76
     float m_Cost;              // 80: cost from the start
-    float m_84;                // 84: estimate to the nearest goal
-    float m_Estimate;          // 88: total
+    float m_Estimate;          // 84: to the nearest goal
+    float m_Total;             // 88: cost and estimate
     int m_State;               // 92: 1 open, 2 closed
     int m_96;
     int m_Parent;              // 100
@@ -36,6 +36,8 @@ public:
     int GetConnection(int index) const;
     int ParseProperty(CTextFileParser& parser);
 
+    int IsOpen() const { return m_State == 1; }
+    int IsClosed() const { return m_State == 2; }
     void AddConnection(int link) {
         int i = 0;
         while (m_Connections[i] != -1) {
@@ -71,13 +73,13 @@ public:
 
 struct NodeList : List<CNavNode*> {
     NodeList(const ListAllocator& a = ListAllocator()) __asm__("fn_8022F768");
-    ~NodeList() __asm__("fn_8022F308");
+    ~NodeList();
     void push_back(CNavNode* const& node) __asm__("fn_8022F6F8");
 };
 
 struct LinkList : List<CNavLink*> {
     LinkList(const ListAllocator& a = ListAllocator()) __asm__("fn_8022F790");
-    ~LinkList() __asm__("fn_8022F3A4");
+    ~LinkList();
     void push_back(CNavLink* const& link) __asm__("AddLink__8CNavDataFP8CNavLink");
 };
 
@@ -124,6 +126,33 @@ public:
     int GetClosestNode(const vector3& position) const;
     int GetClosest2DNode(const vector3& position) const;
 
+    // Inline copies of the accessors above.
+    CNavNode* NodeAt(int index) const { return m_Nodes[index]; }
+    CNavLink* LinkAt(int index) const { return m_Links[index]; }
+    int NodeTotal() const { return m_Nodes.size(); }
+    int GoalTotal() const { return m_Goals.size(); }
+    int GoalAt(int index) const { return m_Goals[index]; }
+    int GetConnectedNodes(int index, int* nodes, int* links) const {
+        CNavNode* node = NodeAt(index);
+        int count = 0;
+        for (int i = 0; i < 12; ++i) {
+            int number = node->GetConnection(i);
+            if (number == -1)
+                break;
+            CNavLink* link = LinkAt(number);
+            if (link->m_FromNode == index) {
+                nodes[count] = link->m_ToNode;
+                links[count] = number;
+                ++count;
+            }
+            if (link->m_ToNode == index) {
+                nodes[count] = link->m_FromNode;
+                links[count] = number;
+                ++count;
+            }
+        }
+        return count;
+    }
     void AddNode(CNavNode* node) { m_Nodes.push_back(node); }
     void AddLink(CNavLink* link) { m_Links.push_back(link); }
 };

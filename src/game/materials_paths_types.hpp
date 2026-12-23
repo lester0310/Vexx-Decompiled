@@ -202,6 +202,7 @@ template <class T> struct List {
     T* capacity;
 
     int size() const { return last - first; }
+    bool empty() const { return static_cast<unsigned int>(last - first) == 0; }
     T& operator[](int index) { return first[index]; }
     const T& operator[](int index) const { return first[index]; }
     T* begin() { return first; }
@@ -211,7 +212,7 @@ template <class T> struct List {
 
 struct IntList : List<int> {
     IntList(const ListAllocator& a = ListAllocator()) __asm__("fn_0x80223C50");
-    ~IntList() __asm__("fn_0x802235C0");
+    ~IntList();
     void push_back(const int& value) __asm__("fn_0x8022A3EC");
 };
 

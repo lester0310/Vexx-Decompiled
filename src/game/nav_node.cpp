@@ -11,7 +11,7 @@ extern const CProperty lbl_80260F6C[];
 
 CNavNode* CNavNode::CreateByParsing(CTextFileParser& parser) {
     CNavNode* node = _g_Game->CreateNavigationNode();
-    lbl_80309C16.Print(0, "Reading NavNode\n");
+    lbl_80309C16.Print(0, "Loading NavNode...\n");
     int depth = parser.Depth();
     parser.GetNext();
     while (!parser.AtEnd() && parser.Depth() >= depth + 1) {
@@ -27,7 +27,7 @@ CNavNode* CNavNode::CreateByParsing(CTextFileParser& parser) {
             parser.PropertyUsed(lbl_80260F20);
             parser.GetNext();
         } else {
-            parser.UnknownProperty("Unknown CNavNode Property");
+            parser.UnknownProperty("NavNode property");
             parser.GetNext();
         }
     }
@@ -56,8 +56,8 @@ void CNavNode::ClearPathfindData() {
     m_96 = -1;
     m_Penalty = 0.0f;
     m_Cost = 0.0f;
-    m_84 = 0.0f;
     m_Estimate = 0.0f;
+    m_Total = 0.0f;
     m_State = 0;
     m_Goal = 0;
     m_Parent = -1;
