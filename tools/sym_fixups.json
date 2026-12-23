@@ -167,20 +167,6 @@
    "CTimeEvents::TriggerAnimationLinks"
   ]
  ],
- "actor_spatial_grid_morph_suite.o": [
-  [
-   "BytesReadFromAtrFiles__14CActorTypeList",
-   "CActorTypeList::BytesReadFromAtrFiles"
-  ],
-  [
-   "SetSpawnedBranchNumSegmentRange__10CLightningii",
-   "CLightning::SetSpawnedBranchNumSegmentRange"
-  ],
-  [
-   "SetBrowserTitleText__18CMemoryUnitManager",
-   "CMemoryUnitManager::SetBrowserTitleText"
-  ]
- ],
  "mesh_animation_defaults.o": [
   [
    "SetAnimation__5CMeshRCi",
@@ -7176,6 +7162,69 @@
   [
    "Render__11CVideoActor",
    "CVideoActor::Render"
+  ]
+ ],
+ "actor_type_list.o": [
+  [
+   "Setup__14CActorTypeInfo",
+   "CActorTypeInfo::Setup"
+  ],
+  [
+   "ParseVariables__14CActorTypeInfoP6Parser",
+   "CActorTypeInfo::ParseVariables"
+  ],
+  [
+   "RemoveReference__14CActorTypeInfoPC5Level",
+   "CActorTypeInfo::RemoveReference"
+  ],
+  [
+   "BytesReadFromAtrFiles__14CActorTypeList",
+   "CActorTypeList::BytesReadFromAtrFiles"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800DCA74"
+  ],
+  [
+   "_GLOBAL_.I.lbl_802683C8",
+   "fn_800DCD4C",
+   "ctor"
+  ]
+ ],
+ "light_manager.o": [
+  [
+   "find_light",
+   "find<PP6CLight,P6CLight>__5x_stdFPP6CLightPP6CLightRCP6CLight"
+  ],
+  [
+   "push_back_light",
+   "push_back__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FRCP6CLight"
+  ],
+  [
+   "erase_light",
+   "erase__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FPP6CLight"
+  ],
+  [
+   "SortWeight__13CLightManagerfiii",
+   "CLightManager::SortWeight"
+  ],
+  [
+   "lightManagerConstruct",
+   "CLightManager::__ct"
+  ]
+ ],
+ "prop.o": [
+  [
+   "Setup__5CProp",
+   "CProp::Setup"
+  ],
+  [
+   "RemoveRenderPlacement__5CPropP11RenderLevel",
+   "CProp::RemoveRenderPlacement"
+  ],
+  [
+   "SetRenderPlacement__5CPropP11RenderLevel",
+   "CProp::SetRenderPlacement"
   ]
  ]
 }

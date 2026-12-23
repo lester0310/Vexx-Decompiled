@@ -873,8 +873,70 @@ game/actor_grid_setup.cpp:
 game/actor_grid_traversal.cpp:
 	.text       start:0x800D8CD0 end:0x800D90D4
 
-game/actor_spatial_grid_morph_suite.cpp:
-	.text       start:0x800D90D4 end:0x800EC998
+game/joystick_info.cpp:
+	.text       start:0x800D90D4 end:0x800D9174
+	.rodata     start:0x80267F18 end:0x80267F60
+
+game/actor_mode.cpp:
+	.text       start:0x800D9174 end:0x800D94D0
+	.rodata     start:0x80267F60 end:0x8026801C
+
+game/actor_type_data.cpp:
+	.text       start:0x800D94D0 end:0x800DC15C
+	.rodata     start:0x8026801C end:0x802683C8
+
+game/actor_type_list.cpp:
+	.text       start:0x800DC15C end:0x800DCD78
+	.rodata     start:0x802683C8 end:0x80268684
+	.bss        start:0x8030A054 end:0x8030A058
+
+game/camera.cpp:
+	.text       start:0x800DCD78 end:0x800DDBA4
+	.rodata     start:0x80268684 end:0x80268764
+
+game/deity.cpp:
+	.text       start:0x800DDBA4 end:0x800DDCA0
+	.rodata     start:0x80268764 end:0x80268800
+
+game/light_manager.cpp:
+	.text       start:0x800DDCA0 end:0x800E0D24
+	.rodata     start:0x80268800 end:0x80268A58
+
+game/lightning.cpp:
+	.text       start:0x800E0D24 end:0x800E2014
+	.rodata     start:0x80268A58 end:0x80268B88
+
+game/microphone.cpp:
+	.text       start:0x800E2014 end:0x800E2220
+	.rodata     start:0x80268B88 end:0x80268C20
+
+game/particle_glue.cpp:
+	.text       start:0x800E2220 end:0x800E24D8
+	.rodata     start:0x80268C20 end:0x80268CB8
+
+game/pickup.cpp:
+	.text       start:0x800E24D8 end:0x800E25E4
+	.rodata     start:0x80268CB8 end:0x80268D64
+
+game/portal.cpp:
+	.text       start:0x800E25E4 end:0x800E80A4
+	.rodata     start:0x80268D64 end:0x80269264
+
+game/prop.cpp:
+	.text       start:0x800E80A4 end:0x800E8A5C
+	.rodata     start:0x80269264 end:0x80269390
+
+game/region.cpp:
+	.text       start:0x800E8A5C end:0x800EBD7C
+	.rodata     start:0x80269390 end:0x80269AB0
+
+game/render_grids.cpp:
+	.text       start:0x800EBD7C end:0x800EC8A8
+	.rodata     start:0x80269AB0 end:0x80269BB8
+
+game/render_optimizer.cpp:
+	.text       start:0x800EC8A8 end:0x800EC998
+	.rodata     start:0x80269BB8 end:0x80269C28
 
 game/screen_flash.cpp:
 	.text       start:0x800EC998 end:0x800ECF78

@@ -1,0 +1,46 @@
+// Deity, 0x800DDBA4 - 0x800DDCA0.
+struct Level;
+struct Actor { char field0[88]; Level* level; char field5C[516]; const void* methods; int field264; };
+struct Deity : Actor { int state[1]; };
+struct Parser;
+extern "C" {
+// Strings of the inline functions in x_debug.hpp.
+extern const char lbl_80268764[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80268790[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802687AC[] = "Filename not saved in release builds.";
+
+Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
+void fn_80052EBC(int*);
+int fn_80052F54(int*, Parser*);
+int fn_800C9194(Actor*, Parser*);
+void SetRendered__6CActorFi(Actor*, int);
+void SetDeity__6CLevelFP6CDeity(Level*, Deity*);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor*, int);
+extern const char lbl_802AB6D8[], lbl_802A6300[];
+
+const char* fn_800DDBA4() { return lbl_802A6300; }
+
+Deity* fn_800DDBB0(Deity* self, const char* name, const char* type) {
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, 0);
+    self->methods = lbl_802AB6D8;
+    fn_80052EBC(self->state);
+    SetRendered__6CActorFi(self, 0);
+    return self;
+}
+
+int fn_800DDC04(Deity* self, Parser* parser) {
+    int found = 0;
+    if (fn_80052F54(self->state, parser) || fn_800C9194(self, parser)) found = 1;
+    return found;
+}
+
+void fn_800DDC60(Deity* self) {
+    SetDeity__6CLevelFP6CDeity(self->level, self);
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+}
+
+// A constant that no function here reads: it belongs to a function that the original linker removed.
+extern const float lbl_802687D4[] = {0.0f};
+// String of the inline functions that wait for a resource.
+extern const char lbl_802687D8[] = "Blocking on an async load for CRC=%x.\n";
+}
