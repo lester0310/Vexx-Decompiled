@@ -1340,9 +1340,9 @@
     "matched": 32648,
     "total": 43576,
     "class": "register-schedule",
-    "matched_functions": 70,
+    "matched_functions": 71,
     "total_functions": 72,
-    "notes": "Open: fn_80095FD0 (one missing mr) and fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render). See units/particle/index.md"
+    "notes": "Open: fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render), then the split of the constants. See units/particle/index.md"
   },
   {
     "unit": "render_particle_table",
@@ -1360,6 +1360,6 @@
     "class": "register-matrix",
     "matched_functions": 27,
     "total_functions": 29,
-    "notes": "fn_800A8834 103/136 and fn_800A9158 155/181, registers only. The function order is solved without -finline-functions. See units/swoosh/index.md"
+    "notes": "fn_800A8834 105/136 and fn_800A9158 169/181, registers only. Order and constants are equal, 27/29 verify_unit. See units/swoosh/index.md"
   }
 ]

@@ -771,6 +771,7 @@ game/swoosh_definition.cpp:
 
 game/swoosh.cpp:
 	.text       start:0x800A6174 end:0x800A9EDC
+	.rodata     start:0x80266090 end:0x802661D0
 
 game/animation_resource_manager.cpp:
 	.text       start:0x800A9EDC end:0x800AA664

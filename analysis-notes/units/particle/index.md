@@ -35,7 +35,11 @@ levers: []
 - 2026-12-23: `fn_80095FD0` (UpdateColor) from 82 to 16 different lines, 381 of 382 instructions. `BlendTo` fills the colour in place, alpha first and through a byte parameter (`li r17,-1`), and the
   colour parts of both branches share their variables. Left: retail copies the definition pointer (`mr r11,r9`) and uses r11 in the two-colour branch, r9 in the three-colour branch. 19 forms
   of the two branches gave no better result. With the inner `if` turned round (start and end colours first) the size is right, but the blocks change places (28 lines).
+- 2026-12-23: `fn_80095FD0` (UpdateColor) 382/382. `range_check.py` 39 EXACT, 32 CONST, 1 FAIL. The type is read into a local, then the definition pointer; the two-colour branch reads
+  through the pointer, and the three-colour branch assigns it again before its last read. **Inferred**: that repeated assignment (`def = m_pDef;`) changes nothing in the program. Without it
+  (4 forms) one instruction is missing. Why it works: `make_regs_eqv` in `cse.c` prefers the copy only when its last use is after the path and after the last use of the original.
+  - No effect: 126 combinations of accessor or local pointer at the six reads, 15 inline condition helpers, a folded loop at three places, shared colour variables.
 
 ## Blockers
 
-- `fn_80095FD0` (one missing `mr r11,r9`) and `fn_8009F5E8` (order in the file: 576/579 CONST when defined after `Render`).
+- `fn_8009F5E8` (RenderOne; order in the file: 576/579 CONST when defined after `Render`). Then the split of the constants.

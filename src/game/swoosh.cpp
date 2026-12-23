@@ -1229,3 +1229,8 @@ inline void fn_800A9CEC(CSwoosh* self, int first, float& u0, float& u1, float di
     }
 }
 }
+
+// String of the inline functions that wait for a resource.
+extern const char lbl_80266190[] = "Blocking on an async load for CRC=%x.\n";
+// Constants that no function here reads: they belong to a function that the original linker removed (probably the separate copy of GetCurrentHotpoint).
+extern const float lbl_802661B8[] = {0.0f, 1.0f};

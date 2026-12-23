@@ -2,7 +2,7 @@
 unit: game/swoosh
 symbol: swoosh
 status: pending
-score: 11/29
+score: 27/29
 updated: 2026-12-23
 levers: []
 ---
@@ -23,9 +23,12 @@ levers: []
 - 2026-12-23: `fn_800A8834`, 8 forms (member read again in the loop, place of the local, reference to the second list): best 105/136 with the local set after `end()`. Not solved.
 - 2026-12-23: `fn_800A9158`, 11 forms (shared or local play type, local definition pointer, place of `current`): none better than 155/181. Retail loads the play type of the first
   `switch` into the register of the definition pointer (r6), ours into r0. Next: `-dg` dump, why r0 is not free there.
+- 2026-12-23: **constants equal, no exception needed.** `.rodata` 0x80266090-0x802661D0 is split and equal (320 bytes). The string of the resource wait and the unread pair 0.0, 1.0
+  (0x802661B8) are named constants at the end of the file: named data is written before the constants of the late inline functions, which is retail's order. `verify_unit.py` 27/29,
+  DOL SHA-1 OK. The symbol sizes at 0x8026618C and 0x802661C8 are corrected.
+- 2026-12-23: `fn_800A9158`, 19 more forms with the lever of `fn_80095FD0` (type first, pointer assigned again at five places): no gain. 169/181 now that the constants are equal. In
+  retail the play type is in r6, the register of the definition pointer, although r0 is free: both act as one value. Next: find what makes one pseudo of them.
 
 ## Blockers
 
-- `fn_800A8834` 103/136 and `fn_800A9158` 155/181 (registers only).
-- Then `.rodata`: retail keeps two constants of `GetCurrentHotpoint`, whose separate copy the linker removed (0x802661B8-0x802661D0). First try the lever that solved `particle_system`: own
-  the range up to them and read the later constants through their labels. Not measured yet; the constants made by the compiler itself (bias) after them are the difficult part.
+- `fn_800A8834` 105/136 and `fn_800A9158` 169/181 (registers only).
