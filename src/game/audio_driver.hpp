@@ -172,11 +172,13 @@ template <class T> struct AudioList : public CGameClassAllocator {
     iterator end();
     void push_back(const T& value);
     iterator erase(iterator position);
+    void clear();
 };
 typedef AudioList<AudioInstance*> InstanceList;
 
 enum ItemType {
     ITEM_SAMPLE = 0,
+    ITEM_TYPE_16 = 16,
     ITEM_STREAM = 32,
     ITEM_TYPE_64 = 64,
     ITEM_LIST_128 = 128,
@@ -214,7 +216,7 @@ enum ItemFlags {
 // The 3D parameters of an object, 52 bytes in the file.
 class SL_3DParms {
 public:
-    int parms[13];
+    float parms[13];
     // 52: virtual table
     void Load3DParmsFromBuffer(const char* buffer);
     virtual ~SL_3DParms();
@@ -225,15 +227,24 @@ public:
 class DigitalParms : public CGameClassAllocator {
 public:
     int priority;  // 4
-    int parms8[11];
+    float volume;  // 8, a factor
+    int field12;
+    float pitch;  // 16, this one and the next two are added to the value of the instance
+    int fields20[2];
+    float pan;  // 28
+    int field32;
+    float panPosition;  // 36, for PARM_2
+    int field40;
+    float parm11;  // 44
+    float parm12;  // 48
     int field52;
     SL_3DParms* parms3D;  // 56
     // 60: virtual table
     inline DigitalParms(const char* buffer);
     virtual ~DigitalParms();
     virtual int BufferSize();
-    virtual int Get52();
-    virtual void Set52(int);
+    virtual int Loops();
+    virtual void SetLoops(int);
     virtual int slot5();
     virtual void slot6(int);
     virtual int slot7();
@@ -254,11 +265,11 @@ public:
     virtual void slot22(float);
     virtual float slot23();
     virtual void slot24(float);
-    virtual float slot25();
+    virtual float Parm7();
     virtual void slot26(float);
-    virtual float slot27();
+    virtual float Parm8();
     virtual void slot28(float);
-    virtual float slot29();
+    virtual float Parm9();
     virtual void slot30(float);
     virtual int slot31();
     virtual void slot32(int);
@@ -332,6 +343,8 @@ struct ItemHeader {
     bool Valid() const { return type != ITEM_INVALID; }
     ItemHeader() : linkedID(-1), type(0), format(0), size(0), category(0), flags(0) {}
     bool Is3D() const { return (flags & ITEM_IS_3D) != 0; }
+    bool Flag1() const { return (flags & ITEM_FLAG_1) != 0; }
+    bool Flag2() const { return (flags & ITEM_FLAG_2) != 0; }
     int NumberOfChannels() const { return format & 0xFF; }
     bool HasChildren() const {
         switch (type) {
@@ -398,6 +411,9 @@ public:
           loadedSize(0), file(0), soundMemorySize(0), modulations(0) {}
     ~ItemObject();
     ItemHeader* Info() { return &header; }
+    void SetFlag2(bool value) {
+        if (Info()->type != ITEM_INVALID && state == ITEM_LOADED) Info()->flags = (Info()->flags & ~ITEM_FLAG_2) | (value << 1);
+    }
     inline void CheckHeader();
     void LoadItemInfo(const char* buffer, int id);
     int LoadDigitalParms(const char* buffer);
@@ -539,6 +555,12 @@ struct SequenceEntry {
     int next;
 };
 
+// The items of a list of type 131 that can play now, and the ones that play.
+struct ListSelection {
+    InstanceList* eligible;
+    InstanceList* playing;
+};
+
 // The values that SetModulatorValue changes. The parameters of a category use the first four.
 enum AAA_PARM_NAME {
     PARM_VOLUME = 0,
@@ -547,6 +569,7 @@ enum AAA_PARM_NAME {
     PARM_PITCH = 3,
     PARM_LOOPS = 4,
     PARM_5 = 5,
+    PARM_6 = 6,
     PARM_7 = 7,
     PARM_8 = 8,
     PARM_9 = 9,
@@ -562,6 +585,7 @@ enum AAA_3DPARM_NAME {
     PARM_3D_DISTANCE = 3,  // the four floats from minimumDistance
     PARM_3D_4 = 4,         // field64
     PARM_3D_REVERB = 5,    // the nine floats from reverb
+    PARM_3D_6 = 6,
     PARM_3D_ALL = 7
 };
 struct AAA_OBJECTSTATUS {
@@ -585,11 +609,15 @@ enum AudioResult {
     AUDIO_NO_ROOM = -6,
     AUDIO_READING_STOPPED = -100,
     AUDIO_BAD_ID = -101,
+    AUDIO_NOT_FOUND = -102,
     AUDIO_NO_CHANNEL = -200,
+    AUDIO_STILL_PLAYING = -201,
+    AUDIO_HAS_PARENT = -205,
     AUDIO_NOT_PLAYING = -206,
     AUDIO_NOT_IN_QUEUE = -207,
     AUDIO_NOT_LOADED = -208,
     AUDIO_TOO_MANY_USERS = -209,
+    AUDIO_NOT_VALID = -302,
     AUDIO_BAD_PARM = -304,
     AUDIO_BAD_CATEGORY = -306,
     AUDIO_ALREADY_LOADED = -307,
@@ -602,6 +630,7 @@ enum AudioResult {
 enum AudioEvent { EVENT_STARTED = 1, EVENT_STOPPED = 2, EVENT_ENDED = 4, EVENT_RESUMED = 8, EVENT_PAUSED = 16 };
 
 enum InstanceFlags {
+    INSTANCE_VALID = 1,
     INSTANCE_PRECACHED = 2,
     INSTANCE_FLAG_8 = 8,
     INSTANCE_DESTROY_AT_END = 16,
@@ -631,6 +660,7 @@ public:
         StreamInterface* stream;     // for a stream
         SequencePosition* sequence;  // for a list of streams that play one after the other
         InstanceList* children;      // for another list
+        ListSelection* selection;    // for a list of type 131
     };
     // Volume, pan and pitch: the value that was set, and the value that includes the default of the object.
     float ownVolume;    // 24
@@ -699,6 +729,12 @@ public:
     bool IsPlaying() const {
         return State() == PLAY_STATE_5 || State() == PLAY_PLAYING || State() == PLAY_PAUSED || State() == PLAY_FADING ||
                State() == PLAY_STATE_8;
+    }
+    bool IsActive() const {
+        return playState == PLAY_PLAYING || playState == PLAY_STATE_5 || playState == PLAY_FADING || playState == PLAY_PAUSED;
+    }
+    void SetLoops(int newLoops) {
+        if (object->Info()->type != ITEM_INVALID && object->state == ITEM_LOADED) loops = newLoops;
     }
     int NumberOfCopies() const {
         int count = copies;
