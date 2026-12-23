@@ -1256,12 +1256,12 @@
   },
   {
     "unit": "sdk_ai",
-    "matched": 19,
+    "matched": 20,
     "total": 20,
-    "class": "multi-function-recovery",
-    "matched_functions": 19,
+    "class": "resolved",
+    "matched_functions": 20,
     "total_functions": 20,
-    "notes": "NonMatching. CodeWarrior GC/1.2.5n. fn_8014E89C: order of two volatile accesses."
+    "notes": "Matched 2026-12-22. fn_8014E89C sets the volumes before it resets the control register. See units/sdk_ai/index.md."
   },
   {
     "unit": "GC_VRAM",
