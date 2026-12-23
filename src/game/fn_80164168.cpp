@@ -1,257 +1,427 @@
-// Vexx (GJXP51), 0x80164168-0x8016527C.
-// Player attack collision: stationary and swept spheres, recent attack history.
-// Recovered from retail instructions; remains NonMatching pending strict verification.
+// CPlayerAttack::ApplyPlayerAttack (0x80164168 - 0x8016527C), name suggested by the PS2 build.
+//
+// Tests one frame of a player attack against the level and hits every actor that it touches. The attack
+// is a sphere at a point fixed to the player, or a sphere that sweeps from its position of the last frame.
+// It can also bounce the player back when an obstacle blocks the sphere.
+// Built with -mps-float, like its neighbours.
+// Owns .rodata 0x80276F7C-0x80276F88 (0, 0.5, -1), so those constants must stay literals.
 
-struct AttackVector { float x, y, z; };
-struct AttackBox { AttackVector low, high; };
-struct AttackCandidates {
-    char** begin;
-    char** end;
-    char** capacity;
-    char* storage[300];
-    AttackCandidates() : begin(storage), end(storage), capacity(storage + 300) {}
-};
-struct AttackCollision {
-    char beforePosition[24];
-    AttackVector position;
-    char beforeIndex[64];
-    int index;
-};
-struct AttackEvent { int attack, zero0, zero1, one; };
-struct AttackColour {
-    char r, g, b, a;
-    void White() { a = -1; r = -1; b = -1; g = -1; }
-};
-struct AttackPredicateEntry {
-    short delta, unused;
-    int (*call)(char*, char*);
-};
-struct AttackTypeEntry {
-    short delta, unused;
-    char* (*call)(char*);
-};
-struct AttackEventEntry {
-    short delta, unused;
-    void (*call)(char*, int, char*, AttackEvent*);
+typedef int xbool;
+typedef unsigned int u32;
+
+struct vector3 {
+    float X, Y, Z;
+    inline vector3() {}
+    inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
+    inline float SquaredLength() const { return (X * X) + (Y * Y) + (Z * Z); }
 };
 
-extern "C" {
-extern const float lbl_80276F7C, lbl_80276F80, lbl_80276F84;
-extern char lbl_802A7D00;
-extern int lbl_8030A908[];  // options object, 10 fields
-void fn_8004FE84(char*, AttackCandidates*, AttackBox*, int);
-int fn_800D3DC0(char*, AttackVector*, const AttackVector*, float, int);
-int fn_800D3C0C(char*, AttackCollision*, const AttackVector*, const AttackVector*, float, int);
-void WorldPosition__6CActorCFRC7vector3(AttackVector*, char*, const AttackVector*);
-void LocalPosition__6CActorCFRC7vector3(AttackVector*, char*, const AttackVector*);
-int HasRecentVictim__20CRecentPlayerAttacksP6CActor(char*, char*);
-char* fn_80167398(char*, int);
-char* fn_801673D4(char*);
-void fn_8016527C(char*, char*, AttackVector*, int, char*);
-void fn_80165FB0(char*, char*, AttackVector*);
-void fn_801671CC(char*, char*, char*, int, const AttackVector*, const AttackVector*);
-unsigned char NonCollidingFaceFlags__15CollisionOctreev();
-void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char);
-int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
-    char*, AttackCollision*, const AttackVector*, const AttackVector*, float);
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(char*, char*);
-void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(AttackBox*, const AttackVector*, float, const AttackVector*);
+inline vector3 operator-(const vector3& V1, const vector3& V2) {
+    return vector3(V1.X - V2.X, V1.Y - V2.Y, V1.Z - V2.Z);
 }
 
-static inline int AttackFlags(char* actor, int offset, unsigned int mask) {
-    int result = 1;
-    if (!(*(unsigned int*)(actor + offset) & mask)) result = 0;
-    return result;
-}
-static inline int AttackDebug() {
-    int enabled = 0;
-    if (lbl_8030A908[2] && lbl_8030A908[0]) enabled = 1;
-    return enabled;
-}
-static inline int AttackPointer(void* pointer) {
-    int result = 1;
-    if (!pointer) result = 0;
-    return result;
-}
-static inline int AttackCollidable(char* actor) {
-    int result = 0;
-    if (AttackFlags(actor, 0x40, 0x80) && actor[0x2e] != 0 &&
-        AttackPointer(*(void**)(actor + 0xa4))) result = 1;
-    return result;
-}
-static inline int AttackPredicate(char* actor, char* other) {
-    AttackPredicateEntry* entry = (AttackPredicateEntry*)(*(char**)(actor + 0x260) + 0xf0);
-    return entry->call(actor + entry->delta, other);
-}
-static inline int AttackAllowed(char* actor, char* player) {
-    int result = 0;
-    if (AttackCollidable(actor) && AttackCollidable(player) &&
-        !AttackFlags(player, 0x34, *(unsigned int*)(actor + 0x224)) &&
-        AttackFlags(player, 0x34, *(unsigned int*)(actor + 0x21c) | *(unsigned int*)(actor + 0x220)) &&
-        !AttackFlags(actor, 0x34, *(unsigned int*)(player + 0x224)) &&
-        (!AttackFlags(actor, 0x44, 2) || AttackPredicate(actor, player)) &&
-        (!AttackFlags(player, 0x44, 2) || AttackPredicate(player, actor))) result = 1;
-    return result;
-}
-static inline char* AttackExcludedType(char* actor) {
-    char* result = 0;
-    if (actor) {
-        AttackTypeEntry* entry = (AttackTypeEntry*)(*(char**)(actor + 0x260) + 8);
-        char* type = entry->call(actor + entry->delta);
-        int matches = 0;
-        if (type == &lbl_802A7D00 || (type &&
-            dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-                &lbl_802A7D00, *(char**)type))) matches = 1;
-        if (matches) result = actor;
+inline float x_sqr(float x) { return x * x; }
+
+struct xcolor {
+    unsigned char R, G, B, A;
+    inline xcolor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+        A = a;
+        R = r;
+        G = g;
+        B = b;
+    }
+};
+
+struct CActor;
+struct CPlayerObject;
+
+struct CFlags {
+    u32 v;
+    inline bool Has(u32 m) const { return (v & m) != 0; }
+};
+
+static inline bool HasPtr(const void* p) { return p != 0; }
+
+struct TypeInfo {
+    const TypeInfo* m_pBase;          // 0x00
+};
+
+struct CCollision {
+    char pad00[0x18];
+    vector3 m_Position;               // 0x18
+    char pad24[0x64 - 0x24];
+    int m_Bone;                       // 0x64
+};
+
+struct CLevel {
+    char pad000[0x198];
+    CActor* m_pWorldActor;            // 0x198
+    char pad19C[0x1B4 - 0x19C];
+    CCollision* m_pCollision;         // 0x1B4
+};
+
+struct CHealth {
+    int pad00;
+    float m_Health;                   // 0x04
+};
+
+struct HitEvent {
+    int m_Id;
+    int m_Damaged;
+    int m_Creature;
+    int m_Blocked;
+    inline HitEvent(int id, int damaged, int creature, int blocked) {
+        m_Id = id;
+        m_Damaged = damaged;
+        m_Creature = creature;
+        m_Blocked = blocked;
+    }
+};
+
+// Reserves ten vtable slots.
+#define SLOTS10(n) \
+    virtual void slot##n##0(); \
+    virtual void slot##n##1(); \
+    virtual void slot##n##2(); \
+    virtual void slot##n##3(); \
+    virtual void slot##n##4(); \
+    virtual void slot##n##5(); \
+    virtual void slot##n##6(); \
+    virtual void slot##n##7(); \
+    virtual void slot##n##8(); \
+    virtual void slot##n##9();
+
+struct CActor {
+    char pad00[0x2E];
+    unsigned char m_Enabled;          // 0x2E
+    char pad2F[0x34 - 0x2F];
+    CFlags m_Groups;                  // 0x34
+    char pad38[0x40 - 0x38];
+    CFlags m_Flags;                   // 0x40
+    CFlags m_Flags2;                  // 0x44
+    vector3 m_Position;               // 0x48
+    float m_Radius;                   // 0x54
+    CLevel* m_pLevel;                 // 0x58
+    char pad5C[0xA4 - 0x5C];
+    void* m_pRender;                  // 0xA4
+    char padA8[0x200 - 0xA8];
+    CHealth* m_pHealth;               // 0x200
+    char pad204[0x21C - 0x204];
+    u32 m_HitGroups;                  // 0x21C
+    u32 m_HitGroups2;                 // 0x220
+    u32 m_IgnoreGroups;               // 0x224
+    char pad228[0x260 - 0x228];
+
+    virtual const TypeInfo* GetType() const;                    // +0x08
+    SLOTS10(2_)
+    virtual void slot12();
+    virtual void OnEvent(int code, CActor* other, HitEvent* e); // +0x68
+    SLOTS10(14_)
+    virtual void slot24();
+    virtual void slot25();
+    virtual void slot26();
+    virtual void slot27();
+    virtual void slot28();
+    virtual void slot29();
+    virtual xbool CanBeHitBy(CActor* other);                    // +0xF0
+
+    inline bool IsVisible() const { return m_Flags.Has(0x80); }
+    inline bool HasRender() const { return HasPtr(m_pRender); }
+    inline bool IsActive() const { return IsVisible() && m_Enabled && HasRender(); }
+    inline bool IsGroup(u32 g) const { return m_Groups.Has(g); }
+    inline bool HasFilter() const { return m_Flags2.Has(2); }
+    inline const vector3& GetPosition() const { return m_Position; }
+    inline float Health() const { return m_pHealth ? m_pHealth->m_Health : 0.0f; }
+};
+
+struct CCreature : CActor {};
+
+inline bool CanCollide(CActor* a, CActor* b) {
+    bool result = false;
+    if (a->IsActive() && b->IsActive()) {
+        if (!b->IsGroup(a->m_IgnoreGroups) &&
+            b->IsGroup(a->m_HitGroups | a->m_HitGroups2) &&
+            !a->IsGroup(b->m_IgnoreGroups) &&
+            (!a->HasFilter() || a->CanBeHitBy(b)) &&
+            (!b->HasFilter() || b->CanBeHitBy(a)))
+            result = true;
     }
     return result;
 }
-static inline void AttackBounds(AttackBox* box, const AttackVector* p, float radius) {
-    box->low.x = p->x - radius;
-    box->low.y = p->y - radius;
-    box->low.z = p->z - radius;
-    box->high.x = p->x + radius;
-    box->high.y = p->y + radius;
-    box->high.z = p->z + radius;
-}
-static inline void AttackDifference(AttackVector* result, const AttackVector& a, const AttackVector& b) {
-    result->x = a.x - b.x; result->y = a.y - b.y; result->z = a.z - b.z;
-}
-static inline float AttackDistanceSquared(const AttackVector& a) {
-    return a.z * a.z + (a.x * a.x + a.y * a.y);
+
+struct CQuickVector {
+    CActor** m_pBegin;
+    CActor** m_pEnd;
+    CActor** m_pCapacity;
+    CActor* m_Data[300];
+    inline void push_back(CActor* actor) {
+        *m_pEnd = actor;
+        m_pEnd++;
+    }
+};
+
+struct CBox {
+    vector3 Min, Max;
+};
+
+struct CPlayerAttack {
+    float m_Damage;                   // 0x00
+    float m_Radius;                   // 0x04
+    float m_ObstacleRadius;           // 0x08
+    char pad0C[0x20 - 0x0C];
+    int m_Id;                         // 0x20
+    int pad24;
+    xbool m_UsePoint;                 // 0x28
+    vector3 m_Point;                  // 0x2C
+    float m_Time;                     // 0x38
+};
+
+struct CRecentAttack {
+    CPlayerObject* m_pOwner;          // 0x00
+    const CPlayerAttack* m_pAttack;   // 0x04
+    int m_Index;                      // 0x08
+    vector3 m_LocalPosition;          // 0x0C
+    vector3 m_Position;               // 0x18
+    float m_Time;                     // 0x24
+};
+
+struct CRecentPlayerAttacks {
+    int pad00;
+    CRecentAttack* m_pFirst;          // 0x04
+    CRecentAttack* m_pLast;           // 0x08
+};
+
+struct CPlayerObject : CActor {
+    char pad264[0x7C8 - 0x264];
+    CRecentPlayerAttacks m_RecentAttacks; // 0x7C8
+};
+
+struct CDebugFlags {
+    int On;
+    int pad;
+    int Enabled;
+};
+
+extern "C" {
+extern const TypeInfo lbl_802A7D00; // CCreature
+extern CDebugFlags lbl_8030A908;
+
+vector3 WorldPosition__6CActorCFRC7vector3(const CActor* self, const vector3& local);
+vector3 LocalPosition__6CActorCFRC7vector3(const CActor* self, const vector3& world);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
+int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
+    const CActor*, CCollision&, const vector3& start, const vector3& delta, float radius);
+unsigned char NonCollidingFaceFlags__15CollisionOctreev();
+void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char);
+int HasRecentVictim__20CRecentPlayerAttacksP6CActor(const CRecentPlayerAttacks*, const CActor*);
+void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(CBox*, const vector3& start, float radius, const vector3& delta);
+
+// CLevel::ListCollidingActors
+void fn_8004FE84(const CLevel*, CQuickVector&, const CBox&, int groups);
+// CActor::ClosestPartWhichIntersectsSphere
+int fn_800D3DC0(const CActor*, vector3& hit, const vector3& center, float radius, u32 mask);
+// CActor::FindClosestBlockingCollisionFromSphere, with a mask
+int fn_800D3C0C(const CActor*, CCollision&, const vector3& start, const vector3& delta, float radius, u32 mask);
+// CPlayerAttack::ApplyPlayerAttack for one actor
+void fn_8016527C(const CPlayerAttack*, CActor*, const vector3& hit, int bone, CPlayerObject*);
+// CPlayerAttack::BouncePlayerBack
+void fn_80165FB0(const CPlayerAttack*, CPlayerObject*, const vector3&);
+// CRecentPlayerAttacks::Add, Find and FindLastObstacleCheck
+void fn_801671CC(CRecentPlayerAttacks*, CPlayerObject*, const CPlayerAttack*, int index, const vector3& local, const vector3& world);
+CRecentAttack* fn_80167398(CRecentPlayerAttacks*, int index);
+CRecentAttack* fn_801673D4(const CRecentPlayerAttacks*);
 }
 
-extern "C" void fn_80164168(char* attack, const AttackVector* position, char* player, int attackIndex) {
-    char* level = *(char**)(player + 0x58);
-    float radius;
-    if (*(float*)(attack + 4) != lbl_80276F7C) radius = *(float*)(attack + 4);
-    else radius = lbl_80276F80;
-    AttackBox bounds;
-    AttackCandidates candidates;
-    char* recent = attackIndex >= 0 ? fn_80167398(player + 0x7c8, attackIndex) : 0;
-    if (*(int*)(attack + 0x28)) {
-        AttackVector point, delta, sweep;
-        AttackCollision collision;
-        union Response { AttackVector world; AttackEvent event; } response;
-        AttackVector forward;
-        const AttackVector* localPoint = (AttackVector*)(attack + 0x2c);
-        WorldPosition__6CActorCFRC7vector3(&point, player, localPoint);
-        AttackBounds(&bounds, &point, radius);
-        AttackColour colour;
-        if (AttackDebug()) colour.White();
-        fn_8004FE84(level, &candidates, &bounds, 0x401);
-        for (char** it = candidates.begin; it != candidates.end; ++it) {
-            char* actor = *it;
-            if (!AttackCollidable(actor) || actor == player || !AttackAllowed(actor, player) ||
-                AttackFlags(actor, 0x34, 2)) continue;
-            AttackDifference(&delta, *(AttackVector*)(actor + 0x48), point);
-            float distance = *(float*)(actor + 0x54) + radius;
-            if (!(AttackDistanceSquared(delta) < distance * distance)) continue;
-            int index = fn_800D3DC0(actor, &delta, &point, radius, 0x40);
-            if (index < 0 || HasRecentVictim__20CRecentPlayerAttacksP6CActor(player + 0x7c8, actor)) continue;
-            AttackColour hitColour;
-            if (AttackDebug()) hitColour.White();
-            fn_8016527C(attack, actor, &delta, index, player);
+inline bool IsDebugOn() { return lbl_8030A908.Enabled && lbl_8030A908.On; }
+
+template <const TypeInfo* Type>
+static inline bool IsKindOf(const CActor* actor) {
+    bool result = false;
+    const TypeInfo* info = actor->GetType();
+    const TypeInfo* type = Type;
+    if (type == info ||
+        (info != 0 &&
+         dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+             type, info->m_pBase) != 0)) {
+        result = true;
+    }
+    return result;
+}
+
+static inline CCreature* CreatureCast(CActor* actor) {
+    return actor && IsKindOf<&lbl_802A7D00>(actor) ? (CCreature*)actor : 0;
+}
+
+extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, CPlayerObject* player, int index) {
+    CLevel* level = player->m_pLevel;
+    float radius = self->m_Radius != 0.0f ? self->m_Radius : 0.5f;
+    CBox box;
+    CQuickVector actors;
+    actors.m_pBegin = actors.m_Data;
+    actors.m_pEnd = actors.m_Data;
+    actors.m_pCapacity = actors.m_Data + 300;
+    CRecentAttack* recent = index >= 0 ? fn_80167398(&player->m_RecentAttacks, index) : 0;
+
+    if (self->m_UsePoint) {
+        vector3 point = WorldPosition__6CActorCFRC7vector3(player, self->m_Point);
+        box.Min.X = point.X - radius;
+        box.Min.Y = point.Y - radius;
+        box.Min.Z = point.Z - radius;
+        box.Max.X = point.X + radius;
+        box.Max.Y = point.Y + radius;
+        box.Max.Z = point.Z + radius;
+        if (IsDebugOn()) {
+            xcolor color(255, 255, 255, 255);
         }
-        if (*(float*)(attack + 8) > lbl_80276F7C) {
-            char* latest = fn_801673D4(player + 0x7c8);
-            if (*(char**)(level + 0x198)) *candidates.end++ = *(char**)(level + 0x198);
-            delta = *(AttackVector*)(latest ? latest + 0x18 : player + 0x48);
-            AttackDifference(&sweep, point, delta);
-            AttackColour startColour, endColour;
-            if (AttackDebug()) { startColour.White(); endColour.White(); }
-            int found = 0;
-            for (char** it = candidates.begin; it != candidates.end && !found; ++it) {
-                char* actor = *it;
-                if (AttackExcludedType(actor) || actor == player) continue;
-                if (!AttackFlags(actor, 0x34, 1) && !AttackFlags(actor, 0x34, 2) && !AttackFlags(actor, 0x34, 0x100)) continue;
-                char* movement = *(char**)(actor + 0x200);
-                if ((movement ? *(float*)(movement + 4) : lbl_80276F7C) != lbl_80276F7C) continue;
-                unsigned char oldFlags = NonCollidingFaceFlags__15CollisionOctreev();
-                SetNonCollidingFaceFlags__15CollisionOctreeUc(oldFlags | 0x20);
-                found = FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
-                    actor, &collision, &delta, &sweep, *(float*)(attack + 8));
-                SetNonCollidingFaceFlags__15CollisionOctreeUc(oldFlags);
-                if (found) {
-                    AttackColour blockColour;
-                    if (AttackDebug()) blockColour.White();
-                    forward.x = lbl_80276F7C; forward.y = lbl_80276F7C; forward.z = lbl_80276F84;
-                    WorldPosition__6CActorCFRC7vector3(&response.world, player, &forward);
-                    fn_80165FB0(attack, player, &response.world);
-                    response.event.attack = *(int*)(attack + 0x20); response.event.zero0 = 0; response.event.zero1 = 0; response.event.one = 1;
-                    AttackCollision* previous = *(AttackCollision**)(level + 0x1b4);
-                    *(AttackCollision**)(level + 0x1b4) = &collision;
-                    AttackEventEntry* entry = (AttackEventEntry*)(*(char**)(player + 0x260) + 0x68);
-                    entry->call(player + entry->delta, 0x2f, actor, &response.event);
-                    *(AttackCollision**)(level + 0x1b4) = previous;
+        fn_8004FE84(level, actors, box, 0x401);
+        for (CActor** p = actors.m_pBegin; p != actors.m_pEnd; p++) {
+            CActor* actor = *p;
+            if (!actor->IsActive())
+                continue;
+            if (actor == player)
+                continue;
+            if (!CanCollide(actor, player))
+                continue;
+            if (actor->IsGroup(2))
+                continue;
+            vector3 hit = actor->GetPosition() - point;
+            if (!(hit.SquaredLength() < x_sqr(actor->m_Radius + radius)))
+                continue;
+            int bone = fn_800D3DC0(actor, hit, point, radius, 0x40);
+            if (bone < 0)
+                continue;
+            if (HasRecentVictim__20CRecentPlayerAttacksP6CActor(&player->m_RecentAttacks, actor))
+                continue;
+            if (IsDebugOn()) {
+                xcolor color(255, 255, 255, 255);
+            }
+            fn_8016527C(self, actor, hit, bone, player);
+        }
+
+        if (self->m_ObstacleRadius > 0.0f) {
+            CRecentAttack* last = fn_801673D4(&player->m_RecentAttacks);
+            if (level->m_pWorldActor)
+                actors.push_back(level->m_pWorldActor);
+            vector3 start = last ? last->m_Position : player->m_Position;
+            vector3 delta = point - start;
+            if (IsDebugOn()) {
+                xcolor startColor(255, 255, 255, 255);
+                xcolor endColor(255, 255, 255, 255);
+            }
+            xbool blocked = 0;
+            for (CActor** p = actors.m_pBegin; p != actors.m_pEnd && !blocked; p++) {
+                CActor* actor = *p;
+                if (CreatureCast(actor))
+                    continue;
+                if (actor == player)
+                    continue;
+                if (!actor->IsGroup(1) && !actor->IsGroup(2) && !actor->IsGroup(0x100))
+                    continue;
+                if (actor->Health() != 0.0f)
+                    continue;
+                CCollision collision;
+                unsigned char flags = NonCollidingFaceFlags__15CollisionOctreev();
+                SetNonCollidingFaceFlags__15CollisionOctreeUc(flags | 0x20);
+                blocked = FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
+                    actor, collision, start, delta, self->m_ObstacleRadius);
+                SetNonCollidingFaceFlags__15CollisionOctreeUc(flags);
+                if (blocked) {
+                    if (IsDebugOn()) {
+                        xcolor color(255, 255, 255, 255);
+                    }
+                    fn_80165FB0(self, player, WorldPosition__6CActorCFRC7vector3(player, vector3(0.0f, 0.0f, -1.0f)));
+                    HitEvent event(self->m_Id, 0, 0, 1);
+                    CCollision* previous = level->m_pCollision;
+                    level->m_pCollision = &collision;
+                    player->OnEvent(47, actor, &event);
+                    level->m_pCollision = previous;
                 }
             }
         }
-        if (*(float*)(attack + 0x38) > lbl_80276F7C)
-            fn_801671CC(player + 0x7c8, player, attack, -1, localPoint, &point);
+        if (self->m_Time > 0.0f)
+            fn_801671CC(&player->m_RecentAttacks, player, self, -1, self->m_Point, point);
     } else if (!recent) {
-        AttackVector point;
-        AttackColour colour;
-        if (AttackDebug()) colour.White();
-        AttackBounds(&bounds, position, radius);
-        fn_8004FE84(level, &candidates, &bounds, 0x401);
-        for (char** it = candidates.begin; it != candidates.end; ++it) {
-            char* actor = *it;
-            if (!AttackCollidable(actor) || actor == player || !AttackAllowed(actor, player) ||
-                AttackFlags(actor, 0x34, 2)) continue;
-            AttackDifference(&point, *(AttackVector*)(actor + 0x48), *position);
-            float distance = *(float*)(actor + 0x54) + radius;
-            if (!(AttackDistanceSquared(point) < distance * distance)) continue;
-            int index = fn_800D3DC0(actor, &point, position, radius, 0x40);
-            if (index < 0) continue;
-            AttackColour hitColour;
-            if (AttackDebug()) hitColour.White();
-            fn_8016527C(attack, actor, &point, index, player);
+        if (IsDebugOn()) {
+            xcolor color(255, 255, 255, 255);
         }
-        if (attackIndex >= 0) {
-            LocalPosition__6CActorCFRC7vector3(&point, player, position);
-            fn_801671CC(player + 0x7c8, player, attack, attackIndex, &point, position);
+        box.Min.X = position.X - radius;
+        box.Min.Y = position.Y - radius;
+        box.Min.Z = position.Z - radius;
+        box.Max.X = position.X + radius;
+        box.Max.Y = position.Y + radius;
+        box.Max.Z = position.Z + radius;
+        fn_8004FE84(level, actors, box, 0x401);
+        for (CActor** p = actors.m_pBegin; p != actors.m_pEnd; p++) {
+            CActor* actor = *p;
+            if (!actor->IsActive())
+                continue;
+            if (actor == player)
+                continue;
+            if (!CanCollide(actor, player))
+                continue;
+            if (actor->IsGroup(2))
+                continue;
+            vector3 hit = actor->GetPosition() - position;
+            if (!(hit.SquaredLength() < x_sqr(actor->m_Radius + radius)))
+                continue;
+            int bone = fn_800D3DC0(actor, hit, position, radius, 0x40);
+            if (bone < 0)
+                continue;
+            if (IsDebugOn()) {
+                xcolor color(255, 255, 255, 255);
+            }
+            fn_8016527C(self, actor, hit, bone, player);
         }
+        if (index >= 0)
+            fn_801671CC(&player->m_RecentAttacks, player, self, index, LocalPosition__6CActorCFRC7vector3(player, position), position);
     } else {
-        AttackVector point, delta;
-        AttackCollision collision;
-        AttackVector local, forward;
-        point = *(AttackVector*)(recent + 0x18);
-        AttackDifference(&delta, *position, point);
-        AttackColour colour;
-        if (AttackDebug()) colour.White();
-        Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(&bounds, &point, radius, &delta);
-        fn_8004FE84(level, &candidates, &bounds, 0x401);
-        AttackColour queryColour;
-        if (AttackDebug()) queryColour.White();
-        for (char** it = candidates.begin; it != candidates.end; ++it) {
-            char* actor = *it;
-            if (AttackFlags(actor, 0x34, 2) || actor == player || !AttackAllowed(actor, player)) continue;
-            if (fn_800D3C0C(actor, &collision, &point, &delta, radius, 0x40)) {
-                AttackColour hitColour;
-                if (AttackDebug()) hitColour.White();
-                fn_8016527C(attack, actor, &collision.position, collision.index, player);
+        vector3 start = recent->m_Position;
+        vector3 delta = position - start;
+        if (IsDebugOn()) {
+            xcolor color(255, 255, 255, 255);
+        }
+        Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(&box, start, radius, delta);
+        fn_8004FE84(level, actors, box, 0x401);
+        if (IsDebugOn()) {
+            xcolor color(255, 255, 255, 255);
+        }
+        CCollision collision;
+        for (CActor** p = actors.m_pBegin; p != actors.m_pEnd; p++) {
+            CActor* actor = *p;
+            if (actor->IsGroup(2))
+                continue;
+            if (actor == player)
+                continue;
+            if (!CanCollide(actor, player))
+                continue;
+            if (fn_800D3C0C(actor, collision, start, delta, radius, 0x40)) {
+                if (IsDebugOn()) {
+                    xcolor color(255, 255, 255, 255);
+                }
+                fn_8016527C(self, actor, collision.m_Position, collision.m_Bone, player);
             }
         }
-        if (*(float*)(attack + 8) > lbl_80276F7C) {
-            AttackColour blockColour;
-            if (AttackDebug()) blockColour.White();
-            if (*(char**)(level + 0x198)) *candidates.end++ = *(char**)(level + 0x198);
-            int found = 0;
-            for (char** it = candidates.begin; it != candidates.end && !found; ++it) {
-                char* actor = *it;
-                if (AttackExcludedType(actor) || actor == player) continue;
+        if (self->m_ObstacleRadius > 0.0f) {
+            if (IsDebugOn()) {
+                xcolor color(255, 255, 255, 255);
+            }
+            if (level->m_pWorldActor)
+                actors.push_back(level->m_pWorldActor);
+            xbool blocked = 0;
+            for (CActor** p = actors.m_pBegin; p != actors.m_pEnd && !blocked; p++) {
+                CActor* actor = *p;
+                if (CreatureCast(actor))
+                    continue;
+                if (actor == player)
+                    continue;
                 if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
-                    actor, &collision, &point, &delta, *(float*)(attack + 8))) {
-                    forward.x = lbl_80276F7C; forward.y = lbl_80276F7C; forward.z = lbl_80276F84;
-                    found = 1;
-                    WorldPosition__6CActorCFRC7vector3(&local, player, &forward);
-                    fn_80165FB0(attack, player, &local);
+                        actor, collision, start, delta, self->m_ObstacleRadius)) {
+                    blocked = 1;
+                    fn_80165FB0(self, player, WorldPosition__6CActorCFRC7vector3(player, vector3(0.0f, 0.0f, -1.0f)));
                 }
             }
         }
-        *(AttackVector*)(recent + 0x18) = *position;
-        LocalPosition__6CActorCFRC7vector3(&local, player, position);
-        *(AttackVector*)(recent + 0x0c) = local;
+        recent->m_Position = position;
+        recent->m_LocalPosition = LocalPosition__6CActorCFRC7vector3(player, position);
     }
 }
