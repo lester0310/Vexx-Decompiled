@@ -2,8 +2,9 @@
 // Address: 0x8017B5B4 - 0x8017C138 (size 0xB84)
 // Symbol: HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf
 //
+// Built with -mps-float.
 // NonMatching: same instructions as retail, but the frame is 8 bytes larger and three saved registers are
-// rotated. See analysis-notes/units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md.
+// rotated, because a block of the original left no code behind. See analysis-notes/units/handlefootspherecollision_13cplayerobjectfrc10ccollisionf/index.md.
 // Class and member names are descriptive.
 
 extern "C" float x_1oversqrt__Ff(float);

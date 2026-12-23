@@ -1158,7 +1158,7 @@ config.libs = [
         Object(Matching, "game/fn_8017ad40.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/checkforgroundjustbelowfeet_13cplayerobjectfr10ccollision.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/wallinfrontofplayer_13cplayerobjectcfrc10ccollision.cpp", extra_cflags=["-mps-float"]),
-        Object(NonMatching, "game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp"),
+        Object(NonMatching, "game/handlefootspherecollision_13cplayerobjectfrc10ccollisionf.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/calculateredirectedstepparalleltowall_13cplayerobjectcfrc10ccollisionf.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8017c5cc.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_8017c76c.cpp", extra_cflags=["-mps-float"]),
