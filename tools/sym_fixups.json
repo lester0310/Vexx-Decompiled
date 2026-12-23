@@ -1055,6 +1055,40 @@
    "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
   ]
  ],
+ "link_events_tail.o": [
+  [
+   "Apply__28CLinkEventToChangeVisibilityPvT1P6CActor",
+   "CLinkEventToChangeVisibility::Apply"
+  ],
+  [
+   "Apply__27CLinkEventToChangeCollisionPvT1P6CActor",
+   "CLinkEventToChangeCollision::Apply"
+  ],
+  [
+   "Apply__C21CLinkEventToChangeFogP6CActorN21",
+   "CLinkEventToChangeFog::Apply"
+  ],
+  [
+   "Apply__C23CInstanceValueLinkEventP6CActorN21",
+   "CInstanceValueLinkEvent::Apply"
+  ],
+  [
+   "AddOpcodesAndConstants",
+   "CCalculator::CCompiledCalculation::AddOpcodesAndConstants"
+  ],
+  [
+   "CActorInstanceValues_SetValue",
+   "CActorInstanceValues::SetValue"
+  ],
+  [
+   "CActorInstanceValues_ResetValues",
+   "CActorInstanceValues::ResetValues"
+  ],
+  [
+   "CShadowManager_IsCollectingShadows",
+   "CShadowManager::IsCollectingShadows"
+  ]
+ ],
  "scene_particles_link_events_suite.o": [
   [
    "CEffectSys_Create",
