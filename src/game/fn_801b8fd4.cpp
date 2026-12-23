@@ -8,6 +8,8 @@
 
 typedef float radian;
 
+const radian R_180 = 3.1415927f;
+
 extern "C" {
 float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
@@ -245,9 +247,9 @@ extern "C" const matrix4* fn_801B8FD4(const matrix4* m1, const matrix4* m2, cons
     forward = world * forward;
 
     radian pitch = -forward.Pitch();
-    radian yaw = forward.Yaw() + 3.14159f;
+    radian yaw = forward.Yaw() + R_180;
     radian targetPitch = -target.Pitch();
-    radian targetYaw = target.Yaw() + 3.14159f;
+    radian targetYaw = target.Yaw() + R_180;
 
     yaw = Clamp(x_ModAngle2__Ff(targetYaw - yaw), look.m_min.m_yaw, look.m_max.m_yaw);
     pitch = Clamp(x_ModAngle2__Ff(targetPitch - pitch), look.m_min.m_pitch, look.m_max.m_pitch);

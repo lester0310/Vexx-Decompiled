@@ -6393,6 +6393,7 @@ game/fn_801b8bb4.cpp:
 
 game/fn_801b8fd4.cpp:
 	.text       start:0x801B8FD4 end:0x801B99A4
+	.rodata     start:0x80282944 end:0x8028295C
 
 game/fn_801b99a4.cpp:
 	.text       start:0x801B99A4 end:0x801B9D48
