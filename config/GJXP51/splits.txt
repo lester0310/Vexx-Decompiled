@@ -4251,6 +4251,7 @@ game/text_iterator_render.cpp:
 
 game/fn_801a1028.cpp:
 	.text       start:0x801A1028 end:0x801A18CC
+	.rodata     start:0x8027DE80 end:0x8027DEA0
 
 game/fn_801a18cc.cpp:
 	.text       start:0x801A18CC end:0x801A20C0

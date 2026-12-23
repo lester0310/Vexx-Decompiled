@@ -2944,11 +2944,11 @@
  ],
  "fn_801a1028.o": [
   [
-   "ScreenWidth__5CGameCFv",
+   "ScreenWidth__C5CGame",
    "CGame::ScreenWidth"
   ],
   [
-   "ScreenHeight__5CGameCFv",
+   "ScreenHeight__C5CGame",
    "CGame::ScreenHeight"
   ]
  ],
