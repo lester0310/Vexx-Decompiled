@@ -1099,7 +1099,18 @@ game/inventory.cpp:
 	.text       start:0x80102474 end:0x80102664
 
 game/collision_channels_actor_physics_suite.cpp:
-	.text       start:0x80102664 end:0x80112A78
+	.text       start:0x80102664 end:0x8010E164
+
+game/move_behaviour.cpp:
+	.text       start:0x8010E164 end:0x8010F3C0
+	.rodata     start:0x8026C958 end:0x8026CA84
+
+game/path_followers.cpp:
+	.text       start:0x8010F3C0 end:0x8011157C
+	.rodata     start:0x8026CAF8 end:0x8026CCC0
+
+game/platform_behaviour.cpp:
+	.text       start:0x8011157C end:0x80112A78
 
 game/turn_behaviour.cpp:
 	.text       start:0x80112A78 end:0x80113518

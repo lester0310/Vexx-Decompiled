@@ -106,13 +106,16 @@ struct CLevelActors {
 
 class CLevel {
 public:
-    char pad0[172];
+    char pad0[52];
+    vector3 m_gravity;      // 52
+    char pad64[108];
     CLevelActors* m_actors; // 172
     char pad176[32];
     void* m_paths;           // 208
     char pad212[180];
     int m_updateNumber; // 392
 
+    int PlayerCount() const __asm__("PlayerCount__6CLevelCFv");
     CActor* Player(int number) const __asm__("Player__6CLevelCFi");
 };
 
@@ -178,7 +181,9 @@ struct CSchizoRotation {
 };
 // Other actors that belong to an actor
 struct CAssociates {
-    char pad0[36];
+    char pad0[28];
+    CActor* m_nextPassenger;  // 28
+    CActor* m_firstPassenger; // 32
     ActorPtr m_owner; // 36
 };
 
@@ -210,6 +215,16 @@ public:
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
     void Scale(const vector3& scale, int, struct CCollision* collision) __asm__("Scale__6CActorFRC7vector3iP10CCollision");
     vector3& EditVelocity();
+    vector3 LocalPosition(const vector3& position) const __asm__("LocalPosition__6CActorCFRC7vector3");
+    vector3 LocalDirection(const vector3& direction) const __asm__("LocalDirection__6CActorCFRC7vector3");
+    void Release() __asm__("Release__6CActorFv");
+    void AddPublicSetting(int setting) __asm__("AddPublicSetting__6CActorFQ26CActor17PublicSettingType");
+    void RemovePublicSetting(int setting) __asm__("RemovePublicSetting__6CActorFQ26CActor17PublicSettingType");
+    int HasKind(unsigned int kind) const { return (m_kinds & kind) != 0; }
+    int HasPublicSetting(int setting) const { return (m_viewFlags & setting) != 0; }
+    float Mass() const;
+    CActor* FirstPassenger() const { return m_associates ? m_associates->m_firstPassenger : 0; }
+    CActor* NextPassenger() const { return m_associates ? m_associates->m_nextPassenger : 0; }
     CActor* Owner() const { return m_associates ? static_cast<CActor*>(m_associates->m_owner) : 0; }
     bool HasNoMotion() const;
     CPathFollower* PathFollower() const;
@@ -220,14 +235,18 @@ public:
 
     char pad0[41];
     unsigned char m_kindByte;    // 41
-    char pad42[7];
+    char pad42[4];
+    unsigned char m_isSolid;     // 46
+    char pad47[2];
     unsigned char m_isOn;        // 49
     unsigned char m_isMatrixOld; // 50
-    char pad51[13];
+    char pad51[1];
+    unsigned int m_kinds;        // 52
+    char pad56[8];
     unsigned int m_viewFlags;    // 64
     int m_actorFlags;            // 68
     vector3 m_position;          // 72
-    char pad84[4];
+    float m_radius;              // 84
     CLevel* m_level;             // 88
     char pad92[32];
     CActor* m_parent;            // 124
@@ -236,7 +255,9 @@ public:
     char pad160[4];
     struct CActorCollision* m_collision; // 164
     vector3 m_center;            // 168
-    char pad180[64];
+    char pad180[28];
+    vector3 m_lastVelocity;      // 208
+    char pad220[24];
     CSchizoRotation m_rotation;  // 244
     struct CPhysics* m_physics;  // 276
     char pad280[4];
@@ -276,7 +297,9 @@ public:
 };
 
 struct CPhysics {
-    char pad0[12];
+    char pad0[4];
+    float m_mass;       // 4
+    char pad8[4];
     float m_value12;    // 12
     float m_value16;    // 16
     float m_value20;    // 20
@@ -285,6 +308,7 @@ struct CPhysics {
     vector3 m_vector40; // 40
 };
 
+inline float CActor::Mass() const { return m_physics ? m_physics->m_mass : 0.0f; }
 inline float CActor::GravityEffect() const { return m_physics ? m_physics->m_value12 : 0.0f; }
 extern "C" const vector3 m_ZeroVector__6CActor;
 inline const vector3& CActor::Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector__6CActor; }

@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - CPathFollower and CPrecisePathFollower: move an actor along a path
-// Range: 0x8010F3C0 - 0x8011157C (8636 bytes, 38 functions). Built with -mps-float.
+// Range: 0x8010F3C0 - 0x8011157C (8636 bytes, 40 functions). Built with -mps-float.
 #include "game/actor_parts.hpp"
 #include "game/path_followers.hpp"
 

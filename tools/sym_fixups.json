@@ -7644,5 +7644,39 @@
    "AdvanceActor__20CPrecisePathFollowerR6CActorfPC7vector3",
    "Advance__20CPrecisePathFollowerFR6CActorfPC7vector3"
   ]
+ ],
+ "platform_behaviour.o": [
+  [
+   "Update__Q218CPlatformBehaviour8CSagInfoff",
+   "Update__Q218CPlatformBehaviour8CSagInfoFff"
+  ],
+  [
+   "Update__Q218CPlatformBehaviour8CTipInfoff",
+   "Update__Q218CPlatformBehaviour8CTipInfoFff"
+  ],
+  [
+   "__18CPlatformBehaviour",
+   "fn_80111BE0"
+  ],
+  [
+   "ParseProperty__18CPlatformBehaviourR15CTextFileParser",
+   "fn_80111D00"
+  ],
+  [
+   "Update__18CPlatformBehaviourR6CActorf",
+   "Update__18CPlatformBehaviourFR6CActorf"
+  ],
+  [
+   "DoEmbarkationResponse__18CPlatformBehaviourR6CActor",
+   "DoEmbarkationResponse__18CPlatformBehaviourFR6CActor"
+  ],
+  [
+   "DoDisembarkationResponse__18CPlatformBehaviourR6CActor",
+   "DoDisembarkationResponse__18CPlatformBehaviourFR6CActor"
+  ],
+  [
+   "DoesSomething__C18CPlatformBehaviour",
+   "fn_80112974"
+  ]
  ]
 }
