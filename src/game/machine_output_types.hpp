@@ -100,6 +100,11 @@ public:
     int SecondsPerDay() const { return m_secondsPerMinute * m_minutesPerHour * m_hoursPerDay; }
     float FractionOfDay() const { return SecondsOfDay(m_time) / SecondsPerDay(); }
 
+    float FractionOfHour() const {
+        return (m_time.m_seconds + m_secondsPerMinute * m_time.m_minutes) / (m_secondsPerMinute * m_minutesPerHour);
+    }
+    float FractionOfMinute() const { return m_time.m_seconds / m_secondsPerMinute; }
+
     int m_hoursPerDay;        // 0
     int m_minutesPerHour;     // 4
     int m_secondsPerMinute;   // 8
@@ -138,6 +143,8 @@ public:
 };
 class CGame {
 public:
+    void LogWarning(const char* format, ...) __asm__("LogWarning__5CGameFPCce");
+
     char pad0[212];
     CGameControllers* m_controllers; // 212
 };
@@ -155,11 +162,11 @@ struct CCollision {
 };
 // What to do at a collision
 struct CCollisionResponse {
-    CCollisionResponse() {
+    CCollisionResponse(int word4 = 0, int handled = 0) {
         m_kind = 1;
         m_flags = 4;
-        m_word4 = 0;
-        m_word24 = 0;
+        m_word24 = handled;
+        m_word4 = word4;
     }
 
     int m_kind;  // 0
@@ -168,6 +175,20 @@ struct CCollisionResponse {
     int words12[3];
     int m_word24;
     int m_word28;
+};
+
+// The state of one controller, filled in by the platform code
+struct CJoystickState {
+    int m_isConnected, word4;
+    float m_axes[4]; // 8: x and y of the left and of the right stick, from -1 to 1
+    int words24[15];
+};
+extern "C" CJoystickState lbl_8031FB30[];
+struct CJoystick {
+    float Axis(int number) const { return lbl_8031FB30[m_number].m_axes[number]; }
+
+    int word0;
+    int m_number; // 4
 };
 
 class CActorTypeInfo {
@@ -202,13 +223,15 @@ public:
     void Move(CCollisionSubspace& space) __asm__("Move__6CActorFR18CCollisionSubspace");
     int Move(const vector3& step, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space)
         __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
+    int Move(const vector3& step, CCollisionSubspace* space, int isRelative) __asm__("Move__6CActorFRC7vector3P18CCollisionSubspacei");
+    vector3 UnscaledLocalPosition(const vector3& position) const __asm__("UnscaledLocalPosition__6CActorCFRC7vector3");
     CActor* DrivingMachinePart() const __asm__("fn_800D25C0");
     void SetDrivingMachinePart(CActor* actor) __asm__("fn_800CD5C8");
     void AddDrivenMachinePart(CMachineConnection* connection) __asm__("fn_800D4D5C");
     void AddChannelConnection(CMachineConnection* connection) __asm__("fn_800CD740");
     CMachineConnection* FindMachineConnection(CActor* actor) const __asm__("fn_800D4DD4");
     int JoystickIsActive() const __asm__("fn_800D2424");
-    const struct CJoystick* Joystick() const __asm__("fn_800D5F80");
+    const CJoystick* Joystick() const __asm__("fn_800D5F80");
     vector3 XAxisInWorld() const __asm__("XAxisInWorld__6CActorCFv");
     vector3 YAxisInWorld() const __asm__("YAxisInWorld__6CActorCFv");
     vector3 ZAxisInWorld() const __asm__("ZAxisInWorld__6CActorCFv");
@@ -226,7 +249,10 @@ public:
     CActorSpecialties& Specialties() __asm__("fn_800D23E8");
     static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");
 
+    bool HasJoystick() const { return m_controller && JoystickIsActive(); }
     const vector3& Position() const { return m_position; }
+    const vector3& StartPosition() const { return m_startPosition; }
+    CActor* FirstPassenger() const { return m_associates ? m_associates->m_firstPassenger : 0; }
     const vector3& Scale() const { return m_scale; }
     radian3 Angles() const { return m_rotation.Angles(); }
     const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector; }

@@ -34,10 +34,34 @@ public:
         kTuning0, kTuning4, kTuning8, kTuning12, kTuning16, kTuning20 // 63
     };
 
-    // How to use the value on the target
-    enum ApplyType { kType0, kAdd, kSet, kOnlyPositive, kOnlyNegative };
+    // How to use the value on the target. Only kSet matters here: all others add the value.
+    enum ApplyType { kApplyType0, kAdd, kSet, kOnlyPositive, kOnlyNegative };
 
     void ApplyValue(float value, CActor& actor, const vector3& position) const;
+    // The new value of a channel, like Applied() below, but these two read the limits only when they need them.
+    float AppliedTo(float number, float value, bool isSet) const {
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                return Clamp(value, m_minimum, m_maximum);
+            return value;
+        }
+        if (m_minimum < m_maximum)
+            return Clamp(number + value, m_minimum, m_maximum);
+        return number + value;
+    }
+    void ApplyTo(float& number, float value, bool isSet) const {
+        if (isSet) {
+            if (m_minimum < m_maximum)
+                number = Clamp(value, m_minimum, m_maximum);
+            else
+                number = value;
+        } else {
+            if (m_minimum < m_maximum)
+                number = Clamp(number + value, m_minimum, m_maximum);
+            else
+                number = number + value;
+        }
+    }
     static float ChannelValue(const CActor& actor, OutputChannelType channel);
     static void SetChannel(CActor& actor, OutputChannelType channel, float value);
     static void AddToChannel(CActor& actor, OutputChannelType channel, float value);
@@ -537,17 +561,7 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
                       : m_targetChannel == kScaleY ? scale.y
                       : m_targetChannel == kScaleZ ? scale.z
                                                    : scale.x;
-        if (isSet) {
-            if (m_minimum < m_maximum)
-                part = Clamp(value, m_minimum, m_maximum);
-            else
-                part = value;
-        } else {
-            if (m_minimum < m_maximum)
-                part = Clamp(part + value, m_minimum, m_maximum);
-            else
-                part = part + value;
-        }
+        ApplyTo(part, value, isSet);
         if (m_targetChannel == kScale)
             scale.Set(part, part, part);
         actor.SetScale(scale);
@@ -564,17 +578,7 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     case kVelocityZ: {
         vector3 velocity = actor.Velocity();
         float& part = m_targetChannel == kVelocityX ? velocity.x : m_targetChannel == kVelocityY ? velocity.y : velocity.z;
-        if (isSet) {
-            if (m_minimum < m_maximum)
-                part = Clamp(value, m_minimum, m_maximum);
-            else
-                part = value;
-        } else {
-            if (m_minimum < m_maximum)
-                part = Clamp(part + value, m_minimum, m_maximum);
-            else
-                part = part + value;
-        }
+        ApplyTo(part, value, isSet);
         actor.EditVelocity() = velocity;
         break;
     }
@@ -583,51 +587,21 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     case kLocalVelocityZ: {
         vector3 velocity = actor.UnscaledLocalDirection(actor.Velocity());
         float& part = m_targetChannel == kLocalVelocityX ? velocity.x : m_targetChannel == kLocalVelocityY ? velocity.y : velocity.z;
-        if (isSet) {
-            if (m_minimum < m_maximum)
-                part = Clamp(value, m_minimum, m_maximum);
-            else
-                part = value;
-        } else {
-            if (m_minimum < m_maximum)
-                part = Clamp(part + value, m_minimum, m_maximum);
-            else
-                part = part + value;
-        }
+        ApplyTo(part, value, isSet);
         actor.EditVelocity() = actor.UnscaledWorldDirection(velocity);
         break;
     }
     case kClockRate: {
         CLevel& level = *actor.m_level;
         float rate = level.m_clockRate;
-        if (isSet) {
-            if (m_minimum < m_maximum)
-                rate = Clamp(value, m_minimum, m_maximum);
-            else
-                rate = value;
-        } else {
-            if (m_minimum < m_maximum)
-                rate = Clamp(rate + value, m_minimum, m_maximum);
-            else
-                rate = rate + value;
-        }
+        rate = AppliedTo(rate, value, isSet);
         level.m_clockRate = rate;
         break;
     }
     case kFractionOfDay: {
         CLevel& level = *actor.m_level;
         float fraction = level.m_clock->FractionOfDay();
-        if (isSet) {
-            if (m_minimum < m_maximum)
-                fraction = Clamp(value, m_minimum, m_maximum);
-            else
-                fraction = value;
-        } else {
-            if (m_minimum < m_maximum)
-                fraction = Clamp(fraction + value, m_minimum, m_maximum);
-            else
-                fraction = fraction + value;
-        }
+        fraction = AppliedTo(fraction, value, isSet);
         level.SetClockFractionOfDay(fraction);
         break;
     }
@@ -777,32 +751,32 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     }
     case kTuning0: {
         float& number = actor.m_level->m_tuning->m_values[0];
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        Apply(number, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning4: {
         float& number = actor.m_level->m_tuning->m_values[1];
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        Apply(number, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning8: {
         float& number = actor.m_level->m_tuning->m_values[2];
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        Apply(number, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning12: {
         float& number = actor.m_level->m_tuning->m_values[3];
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        Apply(number, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning16: {
         float& number = actor.m_level->m_tuning->m_values[4];
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        Apply(number, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kTuning20: {
         float& number = actor.m_level->m_tuning->m_values[5];
-        number = Applied(number, value, m_minimum, m_maximum, isSet);
+        Apply(number, value, m_minimum, m_maximum, isSet);
         break;
     }
     case kChannel30:
