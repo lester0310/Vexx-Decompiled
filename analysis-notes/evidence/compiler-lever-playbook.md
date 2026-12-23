@@ -1826,3 +1826,34 @@ does not name a pass or a dump, the mechanism is inferred. The linked notes have
 | Range test `cmpwi 0; beq; blt; cmpwi 5; bgt` | A `switch` with `case 0` and `case 1` to `case 5`, not a comparison pair | [particles_tail](../units/scene_particles_link_events_suite/2026-12-23-particles_tail.md) |
 | A member function pointer call is too short | The class must be polymorphic | [particles_tail](../units/scene_particles_link_events_suite/2026-12-23-particles_tail.md) |
 | Three floats of a returned vector go straight into an object | Pass them to an inline setter of the object that owns the fields, not of a nested struct | [particles_front](../units/scene_particles_link_events_suite/2026-12-23-particles_front.md) |
+
+## Materials, navigation and post effects: levers (2026-12-23)
+
+From the eight units split out of `scene_materials_navigation_suite`. Each lever made the named function exact. Only the first row was read in a dump; the other mechanisms are inferred.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| After a call, retail has `cmpwi r3,0; lwz rN,0(rM); bne`, ours loads first. Two loops do the same thing to two lists | One iterator variable for both loops, not one per loop (next section) | `fn_8007C340`, `fn_8007C430` in [`post_processing`](../units/post_processing/index.md) |
+| Before a call that takes `r3 = &member`, stores or registers are swapped | Declare the callee's real return type: `x_std::string::operator=` returns the string, a constructor returns its object, `x_memset` returns `void*` | `fn_8006C578`, `fn_8006CB84` in [`link_events_part2`](../units/link_events_part2/index.md) |
+| A float constant is loaded after earlier stores; ours loads all constants first | Put the literal in an inline member (`Zero()`, `ResetLimits()`, `SetInfiniteMass()`), not in the function, an argument or an `extern const` | `fn_8006D3C0` in [`link_events_part2`](../units/link_events_part2/index.md); constructor of [`basic_physics`](../units/basic_physics/index.md) (61 statement orders gave at most 6/26) |
+| Two branches of a clamp share their stores in retail, ours has them twice | The same inline member lets `jump2` merge the tails | `fn_8007A734` in [`basic_physics`](../units/basic_physics/index.md) |
+| `x = counter++` keeps a copy (`mr r0,r9`) and stores the counter first | `inline int nextId() { return counter++; }` | `fn_8007B84C` in [`post_processing`](../units/post_processing/index.md) |
+| Member addresses are formed as `addi r9,rS,16; mr r26,r9` | Use the members directly; named references change the order | `fn_8007BA64` in [`post_processing`](../units/post_processing/index.md) |
+| A second vector does not reuse a free 12-byte slot and lands 16 bytes later | It is the local of an inline function | `fn_80075FF0` in [`nav_data`](../units/nav_data/index.md) |
+| The loop is not rotated around an early exit | `return count;` instead of `break` in the inlined function | `fn_800756FC` in [`nav_data`](../units/nav_data/index.md) |
+| Constants of small functions follow those of later functions | Deferred inlines: `inline` after `#pragma implementation` and `#pragma interface` | [`nav_node`](../units/nav_node/index.md) |
+| The object has its own copy of a virtual table and destructor (`.gnu.linkonce`) that retail has once | Declare the class in a header that has `#pragma interface`, and define the destructor in the source | `CEffectUser` in [`post_processing`](../units/post_processing/index.md) |
+
+### A load that must stay behind the compare
+
+PRE (`gcse`) puts the second `*item` after the compare, where retail has it. Then `sched` can move it up beside the call. Both instructions have priority 2, but `adjust_priority` in `haifa-sched.c`
+raises an instruction that sets a register which is live at the end of the block and has only one set (`birthing_insn_p`, `REG_N_SETS == 1`). With one iterator per loop, each `*item` is a different expression
+with its own register, so the load is raised to 3 and goes first. With a shared iterator, both loops use one expression and one register with more than one set. The priorities stay equal, and the compare wins.
+
+```cpp
+T** item;                                                   // not one per loop
+for (item = first.begin(); item != first.end(); ++item) ...
+for (item = second.begin(); item != second.end(); ++item) ...
+```
+
+To see the priorities, add `-dS -fsched-verbose-6` to the compile line (a hyphen before the number, not `=`). The dumps go to `$TMPDIR/<source>.*.TMP.sched`.

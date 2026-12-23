@@ -42,18 +42,13 @@ extern const char lbl_8025D4E0[], lbl_8025D5F4[], lbl_8025D7A4[], lbl_8025DB18[]
     lbl_8025EE98[], lbl_8025F5AC[], lbl_8025F66C[], lbl_8025FA64[], lbl_8025FB30[], lbl_8025FB48[],
     lbl_8025FBE0[], lbl_8025FBEC[], lbl_8025FCC0[], lbl_8025FDE0[], lbl_8025FF14[], lbl_8025FF18[],
     lbl_8025FFF4[], lbl_8025FFFC[], lbl_802600A4[], lbl_802600DC[], lbl_80260290[];
-extern const float lbl_802606B4, lbl_802606B8, lbl_802606BC, lbl_802606C0, lbl_802606C4, lbl_802606C8,
-    lbl_802606CC, lbl_802606D0, lbl_802606D4, lbl_802606D8, lbl_802606DC, lbl_802606E0, lbl_802606E4,
-    lbl_802606E8, lbl_802606EC, lbl_802606F0, lbl_802606F4, lbl_802606F8, lbl_802606FC, lbl_80260700,
-    lbl_80260704, lbl_80260708, lbl_8026070C, lbl_80260710, lbl_80260714, lbl_80260718, lbl_8026071C,
-    lbl_80260720, lbl_80260724, lbl_80260728, lbl_8026072C, lbl_80260730, lbl_80260734, lbl_80260738;
 extern const float lbl_80268ACC, lbl_80268AD0, lbl_80268AD4, lbl_80268AD8;
 extern const int lbl_80268ADC, lbl_80268AE0, lbl_80268AE4, lbl_80268AE8, lbl_80268AEC;
 
 void* __nw__FUi(unsigned int size);
 void* __nw__19CGameClassAllocatorUi(unsigned int size);
 void __dl__19CGameClassAllocatorPv(void* memory);
-void __as__Q25x_std6stringFPCc(LinkString* string, const char* text);
+LinkString* __as__Q25x_std6stringFPCc(LinkString* string, const char* text);
 void __ct__Q25x_std6stringFRCQ25x_std6string(LinkString* string, const LinkString* source);
 void fn_80015884(LinkString* result, const char* format, ...);
 void NarrateLink__5CGameFP6CActorPCce(CGame* game, CActor* actor, const char* format, ...);
@@ -78,16 +73,16 @@ void fn_80101CFC(char* channel);
 int fn_80101E18(char* channel, CTextFileParser* parser);
 void fn_8009819C(CParticle* particle, void* collision, float normalMultiplier, float tangentMultiplier);
 void fn_80051A44(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
-                 float edgeMagnitude, float radius, const LinkVector3* position, float frequency, float inTime,
+                 float edgeMagnitude, float radius, const LinkVector3& position, float frequency, float inTime,
                  float outTime);
 void fn_80051CA0(CLevel* level, CActor* source, float intensity, float time, float radius, float edgeMultiplier);
 void fn_800D0B50(CActor* actor, float intensity, float time);
 void fn_80051CC4(CLevel* level, int player, float intensity, float time);
 void fn_80051B6C(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
-                 float fadeOutTime, float radius, const LinkVector3* position, const void* camera);
-void fn_80065FE8(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3* position);
+                 float fadeOutTime, float radius, const LinkVector3& position, const void* camera);
+void fn_80065FE8(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3& position);
 CActor* fn_80124208(void* memory, const char* text, float time);
-void __ct__12CHistoryItemFv(CHistoryItem* item);
+CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* item);
 int fn_80045EFC(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
 void fn_8004F5E0(CLevel* level, const char* name);
 void fn_80051EB4(CLevel* level, const char* name);
@@ -186,24 +181,28 @@ CLinkEventToSetShadowParameters* fn_8006C758(CLinkEventToSetShadowParameters* se
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9908;
     self->action = 0;
-    self->upperLimit = self->lowerLimit = lbl_802606B4;
+    self->upperLimit = 0.0f;
+    self->lowerLimit = 0.0f;
     return self;
 }
 
 // CLinkEventToSetShadowParameters::Apply
+static inline void SetLimits(CMaterialManager::ShadowState* shadows, float upper, float lower) {
+    shadows->upperLimit = upper;
+    shadows->lowerLimit = lower;
+}
+
 void fn_8006C7AC(const CLinkEventToSetShadowParameters* self, CActor*, CActor*, CActor* target) {
     CMaterialManager::ShadowState* shadows = _g_pMaterialManager->shadows;
     if (!shadows)
         return;
     switch (self->action) {
     case 0:
-        shadows->upperLimit = self->upperLimit;
-        shadows->lowerLimit = self->lowerLimit;
+        SetLimits(shadows, self->upperLimit, self->lowerLimit);
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB4C);
         break;
     case 1:
-        shadows->upperLimit = lbl_802606B8;
-        shadows->lowerLimit = lbl_802606BC;
+        shadows->ResetLimits();
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB60);
         break;
     case 2:
@@ -232,10 +231,12 @@ CLinkEventToDisplayMessage* fn_8006C918(CLinkEventToDisplayMessage* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A98D8;
     self->text.Construct();
-    self->time = lbl_802606C0;
-    self->scale = lbl_802606C4;
-    self->screenX = self->screenY = lbl_802606C8;
-    self->horizontal = self->vertical = 0;
+    self->time = 5.0f;
+    self->scale = 1.0f;
+    self->screenX = 0.0f;
+    self->screenY = 0.0f;
+    self->horizontal = 0;
+    self->vertical = 0;
     return self;
 }
 
@@ -265,10 +266,10 @@ int fn_8006CABC(CLinkEventToDisplayMessage* self, CTextFileParser* parser) {
     } else {
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025DCDC)) {
+            result = 1;
             void* fonts = _g_Game->fonts;
             const VirtualEntry<ParserText>& text = reinterpret_cast<VirtualEntry<ParserText>*>(parser->virtualTable)[10];
             self->font = fn_80124384(fonts, text.call(reinterpret_cast<char*>(parser) + text.adjustment));
-            result = 1;
         } else {
             result = fn_800588B4(self, parser);
         }
@@ -286,8 +287,21 @@ CLinkEventToChangeMesh* fn_8006CB84(CLinkEventToChangeMesh* self, const char* fi
 }
 
 // CLinkEventToChangeMesh::Apply
+static inline bool HasMode(const CActor* actor) {
+    bool has = true;
+    if (!actor->mode)
+        has = false;
+    return has;
+}
+static inline bool IsModeLocked(const CActor* actor) {
+    bool locked = false;
+    if (HasMode(actor) && actor->mode->locked)
+        locked = true;
+    return locked;
+}
+
 void fn_8006CBDC(const CLinkEventToChangeMesh* self, CActor*, CActor*, CActor* target) {
-    if (!(target->mode != 0 && target->mode->locked)) {
+    if (!IsModeLocked(target)) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DCE4, self->fileName.data);
         typedef void (*ChangeMesh)(char*, const char*, int);
         const VirtualEntry<ChangeMesh>& entry = reinterpret_cast<VirtualEntry<ChangeMesh>*>(target->virtualTable)[45];
@@ -299,10 +313,13 @@ void fn_8006CBDC(const CLinkEventToChangeMesh* self, CActor*, CActor*, CActor* t
 
 // CLinkEventToChangeMesh::ParseProperty
 int fn_8006CCA4(CLinkEventToChangeMesh* self, CTextFileParser* parser) {
+    int result = 0;
     const VirtualEntry<ParserReadString>& entry = reinterpret_cast<VirtualEntry<ParserReadString>*>(parser->virtualTable)[51];
     if (entry.call(reinterpret_cast<char*>(parser) + entry.adjustment, lbl_8025DD28, &self->fileName))
-        return 1;
-    return fn_800588B4(self, parser);
+        result = 1;
+    else
+        result = fn_800588B4(self, parser);
+    return result;
 }
 
 // CLinkEventToChangeCounter::CLinkEventToChangeCounter
@@ -337,7 +354,7 @@ CLinkEventToChangeTimeOfDay* fn_8006CDF4(CLinkEventToChangeTimeOfDay* self) {
     self->day = 0;
     self->hour = 0;
     self->minute = 0;
-    self->second = lbl_802606CC;
+    self->second = 0.0f;
     return self;
 }
 
@@ -360,8 +377,15 @@ CLinkEventToMerge* fn_8006CEAC(CLinkEventToMerge* self) {
 }
 
 // CLinkEventToMerge::Apply
+static inline bool CanMerge(const CActor* actor) {
+    bool can = true;
+    if (!(actor->flags & 0x80))
+        can = false;
+    return can;
+}
+
 void fn_8006CEF0(const CLinkEventToMerge* self, CActor*, CActor* source, CActor* target) {
-    if (source && target && (source->flags & 0x80) != 0) {
+    if (source && target && CanMerge(source)) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DECC, source->name);
         typedef void (*Merge)(char*, CActor*, bool);
         const VirtualEntry<Merge>& entry = reinterpret_cast<VirtualEntry<Merge>*>(source->virtualTable)[98];
@@ -418,12 +442,15 @@ CLinkEventToDisconnectChannels* fn_8006D140(CLinkEventToDisconnectChannels* self
 
 // CLinkEventToDisconnectChannels::ParseProperty
 int fn_8006D188(CLinkEventToDisconnectChannels* self, CTextFileParser* parser) {
+    int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF1C)) {
+        result = 1;
         if (self->count == 0)
             self->count = 4;
-        return 1;
+    } else {
+        result = fn_800588B4(self, parser);
     }
-    return fn_800588B4(self, parser);
+    return result;
 }
 
 // CLinkEventToAttach::CLinkEventToAttach
@@ -432,23 +459,28 @@ CLinkEventToAttach* fn_8006D1F8(CLinkEventToAttach* self) {
     self->virtualTable = lbl_802A9758;
     self->sourceHotPoint.Construct();
     self->targetHotPoint.Construct();
+    self->action = 0;
     self->type = 0;
     self->option = 0;
-    self->action = 0;
     return self;
 }
 
 // CLinkEventToAttach::ParseProperty
 int fn_8006D254(CLinkEventToAttach* self, CTextFileParser* parser) {
+    int result = 0;
     int type = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF68))
-        return 1;
-    const VirtualEntry<ParserReadInt>& entry = reinterpret_cast<VirtualEntry<ParserReadInt>*>(parser->virtualTable)[46];
-    if (entry.call(reinterpret_cast<char*>(parser) + entry.adjustment, lbl_8025DEE4, &type)) {
-        self->type = type + 1;
-        return 1;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF68)) {
+        result = 1;
+    } else {
+        const VirtualEntry<ParserReadInt>& entry = reinterpret_cast<VirtualEntry<ParserReadInt>*>(parser->virtualTable)[46];
+        if (entry.call(reinterpret_cast<char*>(parser) + entry.adjustment, lbl_8025DEE4, &type)) {
+            result = 1;
+            self->type = type + 1;
+        } else {
+            result = fn_800588B4(self, parser);
+        }
     }
-    return fn_800588B4(self, parser);
+    return result;
 }
 
 // CLinkEventToChangeChannel::CLinkEventToChangeChannel
@@ -456,7 +488,7 @@ CLinkEventToChangeChannel* fn_8006D2F8(CLinkEventToChangeChannel* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A96F8;
     fn_80101CFC(self->channel);
-    self->value = lbl_802606D0;
+    self->value = 0.0f;
     self->mode = 0;
     return self;
 }
@@ -473,14 +505,14 @@ int fn_8006D350(CLinkEventToChangeChannel* self, CTextFileParser* parser) {
 CLinkEventToSpawnActor* fn_8006D3C0(CLinkEventToSpawnActor* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A96C8;
-    self->name.Construct();
-    self->actor.Construct();
+    self->name.data = m_EmptyData__Q25x_std6string;
+    self->actor.data = m_EmptyData__Q25x_std6string;
     self->positionKind = 0;
-    self->offset.Set(lbl_802606D4);
+    self->offset.Zero();
     self->rotationKind = 0;
-    self->rotation.Set(lbl_802606D4);
+    self->rotation.ZeroRotation();
     self->velocityKind = 0;
-    self->velocity.Set(lbl_802606D4);
+    self->velocity.Zero();
     self->option = 0;
     return self;
 }
@@ -509,7 +541,8 @@ int fn_8006D4B4(CLinkEventToSpawnParticle* self, CTextFileParser* parser) {
 CLinkEventToBounceParticle* fn_8006D510(CLinkEventToBounceParticle* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9668;
-    self->normalMultiplier = self->tangentMultiplier = lbl_802606D8;
+    self->normalMultiplier = 0.0f;
+    self->tangentMultiplier = 0.0f;
     return self;
 }
 
@@ -540,12 +573,13 @@ int fn_8006D5B4(CLinkEventToBounceParticle* self, CTextFileParser* parser) {
 CLinkEventToShakeScreen* fn_8006D610(CLinkEventToShakeScreen* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9638;
-    self->time = lbl_802606DC;
-    self->inTime = self->outTime = lbl_802606E0;
-    self->magnitude = lbl_802606E4;
-    self->radius = lbl_802606E0;
-    self->edgeMagnitude = lbl_802606E0;
-    self->frequency = lbl_802606DC;
+    self->time = 1.0f;
+    self->inTime = 0.0f;
+    self->outTime = 0.0f;
+    self->magnitude = 0.5f;
+    self->radius = 0.0f;
+    self->edgeMagnitude = 0.0f;
+    self->frequency = 1.0f;
     return self;
 }
 
@@ -554,7 +588,7 @@ void fn_8006D680(const CLinkEventToShakeScreen* self, CActor*, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E548);
     if (source)
         fn_80051A44(source->level, self->time, self->shakeType, self->shakeDirections, self->magnitude,
-                    self->edgeMagnitude, self->radius, &source->position, self->frequency, self->inTime, self->outTime);
+                    self->edgeMagnitude, self->radius, source->position, self->frequency, self->inTime, self->outTime);
 }
 
 // CLinkEventToShakeScreen::Apply
@@ -562,9 +596,8 @@ void fn_8006D700(const CLinkEventToShakeScreen* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E558);
     if (particle) {
         CLevel* level = Level__9CParticle(particle);
-        LinkVector3 position = particle->position;
         fn_80051A44(level, self->time, self->shakeType, self->shakeDirections, self->magnitude, self->edgeMagnitude,
-                    self->radius, &position, self->frequency, self->inTime, self->outTime);
+                    self->radius, particle->Position(), self->frequency, self->inTime, self->outTime);
     }
 }
 
@@ -582,7 +615,7 @@ int fn_8006D7A0(CLinkEventToShakeScreen* self, CTextFileParser* parser) {
 CLinkEventToRumble* fn_8006D7FC(CLinkEventToRumble* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9608;
-    self->time = lbl_802606E8;
+    self->time = 1.0f;
     self->who = 0;
     return self;
 }
@@ -639,7 +672,7 @@ CLinkEventToDamage* fn_8006DA18(CLinkEventToDamage* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A95A8;
     self->hotPointName.Construct();
-    self->damage = lbl_802606EC;
+    self->damage = 1.0f;
     self->who = 0;
     self->kind = 0;
     return self;
@@ -659,9 +692,10 @@ int fn_8006DA78(CLinkEventToDamage* self, CTextFileParser* parser) {
 CLinkEventToFlashScreen* fn_8006DAD4(CLinkEventToFlashScreen* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9578;
-    self->time = lbl_802606F0;
-    self->fadeInTime = self->fadeOutTime = lbl_802606F4;
-    self->radius = lbl_802606F8;
+    self->time = 1.0f;
+    self->fadeInTime = 0.1f;
+    self->fadeOutTime = 0.1f;
+    self->radius = 0.0f;
     return self;
 }
 
@@ -670,7 +704,7 @@ void fn_8006DB38(const CLinkEventToFlashScreen* self, CActor*, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E830);
     if (source)
         fn_80051B6C(source->level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
-                    self->fadeOutTime, self->radius, &source->position, 0);
+                    self->fadeOutTime, self->radius, source->position, 0);
 }
 
 // CLinkEventToFlashScreen::Apply
@@ -678,9 +712,8 @@ void fn_8006DBB8(const CLinkEventToFlashScreen* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E840);
     if (particle) {
         CLevel* level = Level__9CParticle(particle);
-        LinkVector3 position = particle->position;
         fn_80051B6C(level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
-                    self->fadeOutTime, self->radius, &position, 0);
+                    self->fadeOutTime, self->radius, particle->Position(), 0);
     }
 }
 
@@ -698,16 +731,16 @@ int fn_8006DC58(CLinkEventToFlashScreen* self, CTextFileParser* parser) {
 CLinkEventToForceImpulse* fn_8006DCB4(CLinkEventToForceImpulse* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9548;
-    self->force.x = lbl_802606FC;
-    self->force.y = lbl_802606FC;
-    self->force.z = lbl_80260700;
+    self->force.x = 10.0f;
+    self->force.y = 10.0f;
+    self->force.z = 0.0f;
+    self->radius = 0.0f;
+    self->centerScale = 1.0f;
+    self->edgeScale = 0.0f;
     self->types = 0;
-    self->radius = lbl_80260700;
-    self->centerScale = lbl_80260704;
-    self->edgeScale = lbl_80260700;
     self->verticalDirection = 0;
     self->nudgeKind = 0;
-    self->nudgePower = lbl_80260700;
+    self->nudgePower = 0.0f;
     return self;
 }
 }
@@ -715,18 +748,15 @@ CLinkEventToForceImpulse* fn_8006DCB4(CLinkEventToForceImpulse* self) {
 void CLinkEventToForceImpulse::Apply(CActor*, CActor* source, CActor* target) const {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E968);
     if (source)
-        fn_80065FE8(this, source, source->level, &source->position);
+        fn_80065FE8(this, source, source->level, source->position);
 }
 
 extern "C" {
 // CLinkEventToForceImpulse::Apply
 void fn_8006DD98(const CLinkEventToForceImpulse* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E970);
-    if (particle) {
-        CLevel* level = Level__9CParticle(particle);
-        LinkVector3 position = particle->position;
-        fn_80065FE8(self, 0, level, &position);
-    }
+    if (particle)
+        fn_80065FE8(self, 0, Level__9CParticle(particle), particle->Position());
 }
 
 // CLinkEventToForceImpulse::ParseProperty
@@ -748,15 +778,22 @@ CLinkEventToSetHotPoint* fn_8006DE7C(CLinkEventToSetHotPoint* self) {
 }
 
 // CLinkEventToSetHotPoint::Apply
+struct LocalString {
+    char* data;
+    LocalString() : data(m_EmptyData__Q25x_std6string) {}
+    const char* Text() const { return data; }
+    ~LocalString() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete__Q25x_std6stringFv(this);
+    }
+};
+
 void fn_8006DEC4(const CLinkEventToSetHotPoint* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E9BC, self->name.data,
                                      self->state ? lbl_8025E9D0 : lbl_8025E9D4);
-    LinkString message;
-    message.Construct();
-    fn_80015884(&message, lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
-    CLevel* level = target->level;
-    SpawnActor__6CLevelFP6CActorP6CActor(level, fn_80124208(__nw__FUi(0x340), message.data, lbl_80260708), 0);
-    message.Destroy();
+    LocalString message;
+    fn_80015884(reinterpret_cast<LinkString*>(&message), lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
+    SpawnActor__6CLevelFP6CActorP6CActor(target->level, fn_80124208(__nw__FUi(0x340), message.Text(), 2.0f), 0);
 }
 
 // CLinkEventToSetHotPoint::ParseProperty
@@ -834,7 +871,7 @@ int fn_8006E230(CCopyHistoryLinkEvent* self, CTextFileParser* parser) {
 CLinkEventToGotoAnimationFrame* fn_8006E2D4(CLinkEventToGotoAnimationFrame* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9458;
-    self->time = lbl_8026070C;
+    self->time = 0.0f;
     return self;
 }
 
@@ -874,13 +911,14 @@ void fn_8006E400(CPerformanceGroupLinkEvent* self, int flags) {
 // CPerformanceGroupLinkEvent::Apply
 void fn_8006E470(const CPerformanceGroupLinkEvent* self, CActor*, CActor*, CActor* target) {
     CLevel* level = target->level;
+    CGame* game = _g_Game;
     switch (self->action) {
     case 0:
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025ED18, self->name.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8025ED18, self->name.data);
         fn_8004F5E0(level, self->name.data);
         break;
     case 1:
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025ED30, self->name.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8025ED30, self->name.data);
         fn_80051EB4(level, self->name.data);
         break;
     }
@@ -902,8 +940,8 @@ CLinkEventToFinger* fn_8006E560(CLinkEventToFinger* self) {
     self->virtualTable = lbl_802A93F8;
     self->name.Construct();
     self->level.Construct();
-    self->kind = 0;
     self->option = 0;
+    self->kind = 0;
     return self;
 }
 
@@ -937,7 +975,7 @@ CLinkEventToNotify* fn_8006E6DC(CLinkEventToNotify* self) {
     self->virtualTable = lbl_802A93C8;
     self->message.Construct();
     self->kind = 0;
-    self->value = lbl_80260710;
+    self->value = 0.0f;
     return self;
 }
 
@@ -951,6 +989,12 @@ void fn_8006E738(CLinkEventToNotify* self, int flags) {
 }
 
 // CLinkEventToNotify::Apply
+static inline const char* TextOrNull(const LinkString& string) {
+    if (string.Length() == 0)
+        return 0;
+    return string.data;
+}
+
 void fn_8006E7A8(const CLinkEventToNotify* self, CActor* sender, CActor* source, CActor* target) {
     CActor* subject = 0;
     switch (self->kind) {
@@ -963,7 +1007,7 @@ void fn_8006E7A8(const CLinkEventToNotify* self, CActor* sender, CActor* source,
         break;
     }
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025EE98);
-    const char* message = self->message.Length() ? self->message.data : 0;
+    const char* message = TextOrNull(self->message);
     typedef void (*Notify)(char*, CActor*, CActor*, const char*, float);
     const VirtualEntry<Notify>& entry = reinterpret_cast<VirtualEntry<Notify>*>(target->virtualTable)[43];
     entry.call(reinterpret_cast<char*>(target) + entry.adjustment, source, subject, message, self->value);
@@ -1119,7 +1163,9 @@ int fn_8006EDC0(CActorGroupLinkEvent* self, CTextFileParser* parser) {
 CTimeWarpLinkEvent* fn_8006EE1C(CTimeWarpLinkEvent* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A92A8;
-    self->duration = self->change = self->offset = lbl_80260714;
+    self->duration = 0.0f;
+    self->change = 0.0f;
+    self->offset = 0.0f;
     return self;
 }
 
@@ -1159,12 +1205,15 @@ CLinkEventToChangeController* fn_8006EF74(CLinkEventToChangeController* self) {
 
 // CLinkEventToChangeController::ParseProperty
 int fn_8006EFC0(CLinkEventToChangeController* self, CTextFileParser* parser) {
+    int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F6D8)) {
+        result = 1;
         if (self->controller > 8)
             self->controller = -1;
-        return 1;
+    } else {
+        result = fn_800588B4(self, parser);
     }
-    return fn_800588B4(self, parser);
+    return result;
 }
 
 // CFocusLinkEvent::CFocusLinkEvent
@@ -1173,7 +1222,7 @@ CFocusLinkEvent* fn_8006F030(CFocusLinkEvent* self) {
     self->virtualTable = lbl_802A9248;
     self->action = 0;
     self->option = 0;
-    self->time = lbl_80260718;
+    self->time = 0.0f;
     self->controller = 0;
     return self;
 }
@@ -1221,10 +1270,10 @@ CVelocityLinkEvent* fn_8006F210(CVelocityLinkEvent* self) {
     self->action = 0;
     self->to = 0;
     self->parameter = 0;
-    self->time = lbl_8026071C;
-    self->speed = lbl_8026071C;
+    self->time = 0.0f;
+    self->speed = 0.0f;
     self->ok = 0;
-    self->velocity.Set(lbl_8026071C);
+    self->velocity.Set(0.0f);
     self->option = 0;
     return self;
 }
@@ -1274,11 +1323,12 @@ void fn_8006F400(const CLinkEventToTurn* self, CActor* sender, CActor* source, C
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025FB30);
     fn_80112BD8(&self->turn, &actor, &towards, sender, source, target);
     if (actor) {
-        if (self->turn.time <= lbl_80260720)
+        if (self->turn.time <= 0.0f) {
             fn_80113324(&self->turn, actor, towards);
-        else
-            AddBehaviour__6CActorFP10CBehaviouri(actor,
-                fn_80112D7C(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards), 1);
+        } else {
+            CBehaviour* behaviour = fn_80112D7C(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards);
+            AddBehaviour__6CActorFP10CBehaviouri(actor, behaviour, 1);
+        }
     }
 }
 
@@ -1333,7 +1383,7 @@ CMaterialLinkEvent* fn_8006F698(CMaterialLinkEvent* self) {
     self->virtualTable = lbl_802A9188;
     self->materialName.Construct();
     self->actions = 0;
-    self->alpha = lbl_80260724;
+    self->alpha = 0.0f;
     self->frame = 0;
     return self;
 }
@@ -1384,7 +1434,7 @@ CLinkEventToProcessSound* fn_8006F8C4(CLinkEventToProcessSound* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9128;
     self->channel = 2;
-    self->volume = lbl_80260728;
+    self->volume = 0.0f;
     self->function = 0;
     return self;
 }
@@ -1450,9 +1500,9 @@ int fn_8006FAD8(CLinkEventToChangeKeySequence* self, CTextFileParser* parser) {
 CLinkEventRegisterToSpringManager* fn_8006FB34(CLinkEventRegisterToSpringManager* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A9098;
+    self->mass = 1.0f;
+    self->damping = 0.4f;
     self->springId = 0;
-    self->mass = lbl_8026072C;
-    self->damping = lbl_80260730;
     return self;
 }
 
@@ -1478,7 +1528,7 @@ CVideoStreamLinkEvent* fn_8006FC50(CVideoStreamLinkEvent* self) {
     self->virtualTable = lbl_802A9068;
     self->videoName.Construct();
     self->action = 0;
-    self->volume = lbl_80260734;
+    self->volume = 1.0f;
     self->function = 0;
     return self;
 }
@@ -1553,10 +1603,11 @@ static inline bool IsWidget(CActor* actor) {
     typedef const int* (*TypeInfo)(char*);
     const VirtualEntry<TypeInfo>& entry = reinterpret_cast<VirtualEntry<TypeInfo>*>(actor->virtualTable)[1];
     const int* type = entry.call(reinterpret_cast<char*>(actor) + entry.adjustment);
-    return lbl_802A633C == type
+    const int* wanted = lbl_802A633C;
+    return wanted == type
         || (type
             && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-                lbl_802A633C, *type));
+                wanted, *type));
 }
 
 void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
@@ -1569,11 +1620,7 @@ void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const
     if (actions & 2)
         fn_800F388C(reinterpret_cast<CActor*>(widget));
     if (actions & 1) {
-        CTextSubstitution* copy = static_cast<CTextSubstitution*>(__nw__FUi(sizeof(CTextSubstitution)));
-        copy->kind = substitution.kind;
-        __ct__Q25x_std6stringFRCQ25x_std6string(&copy->from, &substitution.from);
-        __ct__Q25x_std6stringFRCQ25x_std6string(&copy->to, &substitution.to);
-        copy->value = substitution.value;
+        CTextSubstitution* copy = new CTextSubstitution(substitution);
         widget->AddTextSubstitution(copy);
     }
 }
@@ -1698,6 +1745,8 @@ CLinkEventToSetSoundMode* fn_80070438(CLinkEventToSetSoundMode* self) {
 }
 
 // CLinkEventToSetSoundMode::Apply
+static inline const float& InstanceValue(const CLevel* level, int index) { return level->instanceValues[index]; }
+
 void fn_80070488(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor* target) {
     if (!target)
         return;
@@ -1707,8 +1756,10 @@ void fn_80070488(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor*
     int mode = 2;
     if (self->function == 0)
         mode = self->mode;
-    else if (self->function >= 1 && self->function <= 5)
-        mode = (int)level->instanceValues[self->function];
+    else if (self->function >= 0) {
+        if (self->function <= 5)
+            mode = (int)InstanceValue(level, self->function);
+    }
     switch (mode) {
     case 0:
         fn_8013B870(0, self->headphonesActive != 0);
@@ -1743,18 +1794,15 @@ int fn_800705A8(CLinkEventToSetSoundMode* self, CTextFileParser* parser) {
 CLinkEventMorphExpression* fn_80070604(CLinkEventMorphExpression* self) {
     fn_80059CCC(self);
     self->virtualTable = lbl_802A8EE8;
-    self->name.Construct();
-    self->expression.target = -1;
-    self->expression.source = 0;
-    self->expression.weights[0] = self->expression.weights[1] = self->expression.weights[2] =
-        self->expression.weights[3] = lbl_80260738;
+    self->name.data = m_EmptyData__Q25x_std6string;
+    self->expression.Clear();
     self->action = 0;
     self->expression.target = -1;
     self->expression.source = 1;
-    self->expression.weights[0] = lbl_80260738;
-    self->expression.weights[1] = lbl_80260738;
-    self->expression.weights[2] = lbl_80260738;
-    self->expression.weights[3] = lbl_80260738;
+    self->expression.weights[0] = 0.0f;
+    self->expression.weights[1] = 0.0f;
+    self->expression.weights[2] = 0.0f;
+    self->expression.weights[3] = 0.0f;
     return self;
 }
 

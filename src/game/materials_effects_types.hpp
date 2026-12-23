@@ -62,7 +62,12 @@ struct allocator {
     allocator() {}
 };
 
-struct CEffectUser;
+// The interface of an object that uses an effect
+struct CEffectUser {
+    virtual ~CEffectUser();
+    virtual void unknown1() = 0;
+    virtual void unknown2() = 0;
+};
 
 struct UserVector {
     allocator alloc;

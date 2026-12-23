@@ -6,7 +6,6 @@
 
 extern "C" {
 extern const char lbl_80260F20[];
-extern const CProperty lbl_80260F6C[];
 }
 
 CNavNode* CNavNode::CreateByParsing(CTextFileParser& parser) {
@@ -34,11 +33,16 @@ CNavNode* CNavNode::CreateByParsing(CTextFileParser& parser) {
     return node;
 }
 
-CNavNode::CNavNode() { Init(); }
+// Retail emits the functions from here on after all others are parsed: their floats follow the last string. They are
+// inline functions, and the pragmas make this file their home (normal globals in .text, not linkonce copies).
+#pragma implementation
+#pragma interface
 
-CNavNode::~CNavNode() {}
+inline CNavNode::CNavNode() { Init(); }
 
-void CNavNode::Init() {
+inline CNavNode::~CNavNode() {}
+
+inline void CNavNode::Init() {
     SetPosition(0.0f, 0.0f, 0.0f);
     m_Flags = 0;
     m_Radius = 2.0f;
@@ -47,11 +51,11 @@ void CNavNode::Init() {
     ClearPathfindData();
 }
 
-void CNavNode::SetPosition(float x, float y, float z) { m_Position.Set(x, y, z); }
+inline void CNavNode::SetPosition(float x, float y, float z) { m_Position.Set(x, y, z); }
 
-const vector3& CNavNode::Position() const { return m_Position; }
+inline const vector3& CNavNode::Position() const { return m_Position; }
 
-void CNavNode::ClearPathfindData() {
+inline void CNavNode::ClearPathfindData() {
     m_72 = -1.0f;
     m_96 = -1;
     m_Penalty = 0.0f;
@@ -63,13 +67,19 @@ void CNavNode::ClearPathfindData() {
     m_Parent = -1;
 }
 
-void CNavNode::SetGoal(int goal) { m_Goal = goal; }
+inline void CNavNode::SetGoal(int goal) { m_Goal = goal; }
 
-int CNavNode::IsGoal() const { return m_Goal; }
+inline int CNavNode::IsGoal() const { return m_Goal; }
 
-int CNavNode::GetConnection(int index) const { return m_Connections[index]; }
+inline int CNavNode::GetConnection(int index) const { return m_Connections[index]; }
 
-int CNavNode::ParseProperty(CTextFileParser& parser) {
+extern "C" const CProperty lbl_80260F6C[] = {
+    {"Type", 1, 16, 0},        // m_Flags
+    {"Tolerance", 13, 104, 0}, // m_Radius
+    {0, 0, 0, 0},
+};
+
+inline int CNavNode::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, lbl_80260F6C)) {
         parsed = 1;

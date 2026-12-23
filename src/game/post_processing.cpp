@@ -40,10 +40,12 @@ inline void releaseSharedTarget() {
     }
 }
 
+inline int nextEffectId() { return lbl_802A4AF0++; }
+
 inline CEffect::CEffect(const char* name_) : state(0), unknown28(0) {
     name = new char[x_strlen__FPCc(name_) + 1];
     x_strcpy__FPcPCc(name, name_);
-    id = lbl_802A4AF0++;
+    id = nextEffectId();
 }
 inline CEffect::~CEffect() {
     if (name) {
@@ -54,13 +56,6 @@ inline CEffect::~CEffect() {
 }
 inline CFullscreenEffect::CFullscreenEffect(const char* name_) : CEffect(name_) { useSharedTarget(); }
 inline CFullscreenEffect::~CFullscreenEffect() { releaseSharedTarget(); }
-
-struct CEffectUser {
-    virtual ~CEffectUser();
-    virtual void unknown1() = 0;
-    virtual void unknown2() = 0;
-};
-inline CEffectUser::~CEffectUser() {}
 
 inline CPostProcessing::CPostProcessing() : camera(0), unknown68(0), unknown72(0) {
     effects.reserve(16);
@@ -92,29 +87,26 @@ CPostProcessing* fn_8007B94C(CPostProcessing* place) {
 // 0x8007BA64: StartRender
 void fn_8007BA64(CPostProcessing* self) {
     if (self->enabled) {
-        FullscreenVector& added = self->newFullscreen;
-        EffectVector& addedEffects = self->newEffects;
-        EffectVector& effects = self->effects;
-        if (added.size() != 0) {
-            CFullscreenEffect** end = added.end();
-            for (CFullscreenEffect** item = added.begin(); item != end; ++item)
+        if (self->newFullscreen.size() != 0) {
+            CFullscreenEffect** end = self->newFullscreen.end();
+            for (CFullscreenEffect** item = self->newFullscreen.begin(); item != end; ++item)
                 self->fullscreen.push_back(*item);
-            added.clear();
+            self->newFullscreen.clear();
         }
         {
             CFullscreenEffect** end = self->fullscreen.end();
             for (CFullscreenEffect** item = self->fullscreen.begin(); item != end; ++item)
                 (*item)->PreRender();
         }
-        if (addedEffects.size() != 0) {
-            CEffect** end = addedEffects.end();
-            for (CEffect** item = addedEffects.begin(); item != end; ++item)
-                effects.push_back(*item);
-            addedEffects.clear();
+        if (self->newEffects.size() != 0) {
+            CEffect** end = self->newEffects.end();
+            for (CEffect** item = self->newEffects.begin(); item != end; ++item)
+                self->effects.push_back(*item);
+            self->newEffects.clear();
         }
         {
-            CEffect** end = effects.end();
-            for (CEffect** item = effects.begin(); item != end; ++item)
+            CEffect** end = self->effects.end();
+            for (CEffect** item = self->effects.begin(); item != end; ++item)
                 (*item)->PreRender();
         }
     }
@@ -147,14 +139,10 @@ void CEffect::PostRender() {}
 // 0x8007BCAC
 void CEffect::PostRenderAfterOverlays() {}
 
-extern "C" {
 // 0x8007BCB0
-void fn_8007BCB0(CEffectUser* self, int flags) {
-    self->CEffectUser::~CEffectUser();
-    if (flags & 1)
-        __builtin_delete(self);
-}
+CEffectUser::~CEffectUser() {}
 
+extern "C" {
 // 0x8007BCE4
 void fn_8007BCE4(CFullscreenEffect* self, int flags) {
     self->CFullscreenEffect::~CFullscreenEffect();
@@ -289,14 +277,15 @@ void fn_8007C2D8(CPostProcessing* self) {
 // 0x8007C340: GetFullscreenEffect
 CFullscreenEffect* fn_8007C340(CPostProcessing* self, const char* name, int id) {
     CFullscreenEffect* found = 0;
-    for (CFullscreenEffect** item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item) {
+    CFullscreenEffect** item;
+    for (item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item) {
         if (x_strcmp__FPCcT0(name, (*item)->name) == 0 && (id == -1 || (*item)->id == id)) {
             found = *item;
             break;
         }
     }
     if (!found) {
-        for (CFullscreenEffect** item = self->newFullscreen.begin(); item != self->newFullscreen.end(); ++item) {
+        for (item = self->newFullscreen.begin(); item != self->newFullscreen.end(); ++item) {
             if (x_strcmp__FPCcT0(name, (*item)->name) == 0 && (id == -1 || (*item)->id == id)) {
                 found = *item;
                 break;
@@ -309,14 +298,15 @@ CFullscreenEffect* fn_8007C340(CPostProcessing* self, const char* name, int id) 
 // 0x8007C430: GetEffect
 CEffect* fn_8007C430(CPostProcessing* self, const char* name, int id) {
     CEffect* found = 0;
-    for (CEffect** item = self->effects.begin(); item != self->effects.end(); ++item) {
+    CEffect** item;
+    for (item = self->effects.begin(); item != self->effects.end(); ++item) {
         if (x_strcmp__FPCcT0(name, (*item)->name) == 0 && (id == -1 || (*item)->id == id)) {
             found = *item;
             break;
         }
     }
     if (!found) {
-        for (CEffect** item = self->newEffects.begin(); item != self->newEffects.end(); ++item) {
+        for (item = self->newEffects.begin(); item != self->newEffects.end(); ++item) {
             if (x_strcmp__FPCcT0(name, (*item)->name) == 0 && (id == -1 || (*item)->id == id)) {
                 found = *item;
                 break;

@@ -15,6 +15,12 @@ struct LinkVector3 {
     float z;
 
     void Set(float value) { x = y = z = value; }
+    void Zero() { x = y = z = 0.0f; }
+    void ZeroRotation() {
+        x = 0.0f;
+        y = 0.0f;
+        z = 0.0f;
+    }
 };
 
 // Entry of a compiler-generated virtual table: the adjustment of `this`, and the function.
@@ -32,6 +38,8 @@ void Delete__Q25x_std6stringFv(void* string);
 struct LinkString {
     char* data;
 
+    LinkString() {}
+    LinkString(const LinkString& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
     int Length() const { return reinterpret_cast<const int*>(data)[-2]; }
     void Construct() { data = m_EmptyData__Q25x_std6string; }
     void Destroy() {
@@ -74,6 +82,8 @@ struct CActor {
 struct CParticle {
     char unknown00[0x10];
     LinkVector3 position;                // 0x10
+
+    LinkVector3 Position() const { return position; }
 };
 
 struct CTextFileParser {
@@ -434,6 +444,10 @@ struct CTextSubstitution {
     LinkString from;                     // 0x04
     LinkString to;                       // 0x08
     int value;                           // 0x0C
+
+    CTextSubstitution() {}
+    CTextSubstitution(const CTextSubstitution& other)
+        : kind(other.kind), from(other.from), to(other.to), value(other.value) {}
 };
 
 struct CWidget {
@@ -492,6 +506,15 @@ struct MorphExpression {
     int target;                          // 0x00
     int source;                          // 0x04
     float weights[4];                    // 0x08
+
+    void Clear() {
+        target = -1;
+        source = 0;
+        weights[0] = 0.0f;
+        weights[1] = 0.0f;
+        weights[2] = 0.0f;
+        weights[3] = 0.0f;
+    }
 };
 
 struct CLinkEventMorphExpression : CLinkEvent {
@@ -542,6 +565,11 @@ struct CMaterialManager {
         char unknown00[0x42C];
         float upperLimit;                // 0x42C
         float lowerLimit;                // 0x430
+
+        void ResetLimits() {
+            upperLimit = 100000000.0f;
+            lowerLimit = -100000000.0f;
+        }
     }* shadows;                          // 0x04
 };
 

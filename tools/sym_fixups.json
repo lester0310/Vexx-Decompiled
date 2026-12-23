@@ -6313,6 +6313,15 @@
   [
    "_vt.8CNavData",
    "lbl_802A9DE8"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800761D0"
+  ],
+  [
+   "_GLOBAL_.I.DoAStarPathfind__8CNavDataiP6CActor",
+   "fn_80076980",
+   "ctor"
   ]
  ],
  "nav_link.o": [
@@ -6971,10 +6980,6 @@
    "lbl_802A9F00"
   ],
   [
-   "_vt.11CEffectUser",
-   "lbl_802A9F88"
-  ],
-  [
    "Set__7CEffecti",
    "fn_8007BB98"
   ],
@@ -7013,6 +7018,14 @@
   [
    "CGame__RemoveThreading",
    "CGame::RemoveThreading"
+  ],
+  [
+   "_vt.11CEffectUser",
+   "lbl_802A9F88"
+  ],
+  [
+   "_._11CEffectUser",
+   "fn_8007BCB0"
   ]
  ],
  "link_events_part2.o": [
@@ -7051,6 +7064,10 @@
   [
    "Unload__10CTextGroup",
    "CTextGroup::Unload"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ],
  "spring_manager.o": [
