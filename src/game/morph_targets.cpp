@@ -7,14 +7,13 @@ struct TargetTable {
 };
 extern "C" {
 extern const char g_kTargetsId__5Morph[], g_kTargetsDataId__5Morph[], lbl_8026AE00[];
-extern const float lbl_8026AE34, lbl_8026AE38, lbl_8026AE3C, lbl_8026AE40;
 extern MorphSystem* lbl_802A6280;
 void* __nwa__FUiPCci(unsigned);
 int seekChunk__3IffFPCci(void*, const char*, int);
 void exitChunk__3IffFv(void*);
 void readS32_pointer(void*, int*, int);
 void fn_800B3FE4(void*, void*, int);
-void readS32__3IffFPii(void*, void*, int);
+int readS32__3IffFPii(void*, void*, int);
 int CPrecisePathFollower__IsEmpty(CacheManager*);
 unsigned* fn_80239EFC(CacheManager*);
 
@@ -25,11 +24,12 @@ static inline void* allocateTargets(unsigned count) {
     void* handle = table->allocate(reinterpret_cast<char*>(manager) + table->allocateOffset,
                                    size, lbl_8026AE00, 157);
     if (!CPrecisePathFollower__IsEmpty(manager)) *fn_80239EFC(manager) += size;
-    short* cursor = reinterpret_cast<short*>(manager->resolve(handle));
-    for (unsigned i = 0; i < count; ++i) *cursor++ = -1;
+    short* offsets = reinterpret_cast<short*>(manager->resolve(handle));
+    for (unsigned i = 0; i < count; ++i) offsets[i] = -1;
     return handle;
 }
 
+// Morph::CMorphTargetsBase::Load
 int fn_800FBDA0(MorphTargets* targets, void* iff) {
     int indices, ranges;
     seekChunk__3IffFPCci(iff, g_kTargetsId__5Morph, 0);
@@ -52,6 +52,7 @@ int fn_800FBDA0(MorphTargets* targets, void* iff) {
     return 1;
 }
 
+// Morph::CMorphTable::Add
 void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, float weight, int layer) {
     int target = sub->target;
     short* base;
@@ -66,7 +67,7 @@ void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, 
     for (int i = 0; i < count; ++i, ++id) {
         MorphEntry& entry = table->entries[indices[id]];
         for (int j = 0; j < 4; ++j) {
-            if (entry.ids[j] != -1 && entry.weights[j] < lbl_8026AE34)
+            if (entry.ids[j] != -1 && entry.weights[j] < 0.05f)
                 entry.ids[j] = -1;
         }
         int slot;
@@ -76,7 +77,7 @@ void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, 
             entry.weights[slot] += weight;
         } else {
             int weakest = -1;
-            float minimum = lbl_8026AE38;
+            float minimum = 9999.0f;
             for (slot = 0; slot < 4; ++slot) {
                 if (entry.ids[slot] == -1) break;
                 if (entry.weights[slot] < minimum) {
@@ -90,8 +91,8 @@ void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, 
             entry.weights[slot] = weight;
         }
         unsigned pos = slot;
-        if (entry.weights[pos] < lbl_8026AE3C) entry.weights[pos] = lbl_8026AE3C;
-        else if (entry.weights[pos] > lbl_8026AE40) entry.weights[pos] = lbl_8026AE40;
+        if (entry.weights[pos] < 0.0f) entry.weights[pos] = 0.0f;
+        else if (entry.weights[pos] > 1.0f) entry.weights[pos] = 1.0f;
     }
 }
 }

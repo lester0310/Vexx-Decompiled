@@ -7,12 +7,16 @@ struct Interaction {
     short offset, reserved;
     int (*invoke)(void*, LifeActor*);
 };
+struct MessageHandler {
+    short offset, reserved;
+    int (*invoke)(void*, LifeActor*, int, const void*, const void*);
+};
 struct LifeMethods {
     char field0[104];
     short eventOffset, reserved;
     void (*event)(void*, int, LifeActor*, void*);
     char field70[320];
-    Interaction query;
+    MessageHandler message;
     char field1B8[128];
     Interaction receive, send;
 };
@@ -60,8 +64,8 @@ struct LifeActor {
         return 1;
     }
     LifeHealth* getHealth() { if (!health) return 0; return health; }
-    int query(LifeActor* a) {
-        return methods->query.invoke(reinterpret_cast<char*>(this) + methods->query.offset, a);
+    int handleMessage(LifeActor* from, int id, const void* first, const void* second) {
+        return methods->message.invoke(reinterpret_cast<char*>(this) + methods->message.offset, from, id, first, second);
     }
     void* mesh() {
         if (geometry) return geometry->getMesh();

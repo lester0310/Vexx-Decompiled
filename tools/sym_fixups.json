@@ -1,4 +1,26 @@
 {
+ "actor_grid_setup.o": [
+  [
+   "eraseCollision",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameOctreeNodeLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "pushCollision",
+   "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameOctreeNodeLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "eraseRender",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameRenderGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "pushRender",
+   "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameRenderGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "getWorldLimits",
+   "CLevel::GetWorldLimits"
+  ]
+ ],
  "actor_grid_traversal.o": [
   [
    "eraseCollision",

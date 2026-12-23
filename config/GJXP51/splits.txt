@@ -847,6 +847,7 @@ game/mesh_resource_time_events.cpp:
 
 game/morph_targets.cpp:
 	.text       start:0x800FBDA0 end:0x800FC198
+	.rodata     start:0x8026AE34 end:0x8026AE44
 
 game/morph_stream.cpp:
 	.text       start:0x800FC198 end:0x800FC658
