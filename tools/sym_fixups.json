@@ -1625,6 +1625,13 @@
    "CActor::SetAnimationMultiplier"
   ]
  ],
+ "fn_801b8430.o": [
+  ["__Q26Bosses12CMonsterYabuPCcN21", "fn_801B8430"],
+  ["__9CCreaturePCcN21", "fn_801CF80C"],
+  ["__9CActorPtrP6CActor", "fn_8023F044"],
+  ["_vt.Q26Bosses9CBaseYabu", "lbl_802C06E8"],
+  ["_vt.Q26Bosses12CMonsterYabu", "lbl_802BDA08"]
+ ],
  "fn_801b7e9c.o": [
   [
    "Update__Q26Bosses15CBaseNormalYabuf",
