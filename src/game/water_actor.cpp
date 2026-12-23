@@ -156,11 +156,14 @@ static inline void transform(const float* m, const Vector3* from, Vector3* to, i
     float m00 = m[0], m10 = m[4], m20 = m[8], m30 = m[12];
     float m01 = m[1], m11 = m[5], m21 = m[9], m31 = m[13];
     float m02 = m[2], m12 = m[6], m22 = m[10], m32 = m[14];
-    int i = 0;
-    do {
-        float x = from[i].x, y = from[i].y, z = from[i].z;
-        to[i].set(m00 * x + m10 * y + m20 * z + m30, m01 * x + m11 * y + m21 * z + m31, m02 * x + m12 * y + m22 * z + m32);
-    } while (++i < count);
+    for (int i = 0; i < count; ++i) {
+        const Vector3& v = from[i];
+        float x = v.x, y = v.y, z = v.z;
+        float a = m00 * x + m10 * y + m20 * z + m30;
+        float b = m01 * x + m11 * y + m21 * z + m31;
+        float c = m02 * x + m12 * y + m22 * z + m32;
+        to[i].set(a, b, c);
+    }
 }
 int fn_800EF4FC(WaterActor* self, int, const Contact* contact) {
     Mesh* mesh = fn_800D2ACC(self);
