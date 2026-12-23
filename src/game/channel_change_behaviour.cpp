@@ -68,18 +68,26 @@ inline float InverseSquareBlend(float from, float to, float fraction) {
     return from + (to - from) * (1.0f - (fraction - 1.0f) * (fraction - 1.0f));
 }
 // Falls from 1 to 0 in the first tenth of the time, then swings around 0 until the time is over.
-inline float Bounce(float time, float duration, float fall, float swing, float count) {
-    float fallTime = duration * fall;
+inline float Bounce(float time, float duration, float strength) {
+    const float fallPart = 0.1f;
+    float swing = strength <= 0.0f ? 5.0f : strength * 5.0f;
+    float fallTime = duration * fallPart;
+    float value;
     if (time <= fallTime) {
         if (time <= 0.0f)
-            return 1.0f;
-        return x_cos__Ff(time * 1.5707964f / fallTime);
+            value = 1.0f;
+        else
+            value = x_cos__Ff(time * 1.5707964f / fallTime);
+    } else if (time >= duration) {
+        value = 0.0f;
+    } else {
+        float swingTime = duration - fallTime;
+        float speed = 6.2831855f / (2.0f * swingTime / 5.0f);
+        float size = -1.0f / speed;
+        value = size * x_sin__Ff(speed * (time - fallTime));
+        value *= (swing * (duration - time) / swingTime);
     }
-    if (time >= duration)
-        return 0.0f;
-    float swingTime = duration - fallTime;
-    float speed = 6.2831855f / (2.0f * swingTime / count);
-    return -1.0f / speed * x_sin__Ff(speed * (time - fallTime)) * (swing * (duration - time) / swingTime);
+    return value;
 }
 
 CChannelChangeBehaviour::CChannelChangeBehaviour(const CChangeInfo& info) : CBehaviour(0, 0), m_info(lbl_8026BF44) {
@@ -118,7 +126,7 @@ void CChannelChangeBehaviour::Update(float dt) {
                 value = m_start + InverseSquareBlend(0.0f, change, fraction);
                 break;
             case CChangeInfo::kBounce:
-                value = m_start + change * (1.0f - Bounce(m_time, m_info.m_duration, 0.1f, m_info.m_bounce <= 0.0f ? 5.0f : m_info.m_bounce * 5.0f, 5.0f));
+                value = m_start + change * (1.0f - Bounce(m_time, m_info.m_duration, m_info.m_bounce));
                 break;
             default:
                 value = 0.0f;
@@ -147,7 +155,7 @@ void CChannelChangeBehaviour::Update(float dt) {
                 value = InverseSquareBlend(0.0f, m_info.m_value, fraction);
                 break;
             case CChangeInfo::kBounce:
-                value = m_info.m_value * (1.0f - Bounce(m_time, m_info.m_duration, 0.1f, m_info.m_bounce <= 0.0f ? 5.0f : m_info.m_bounce * 5.0f, 5.0f));
+                value = m_info.m_value * (1.0f - Bounce(m_time, m_info.m_duration, m_info.m_bounce));
                 break;
             default:
                 value = 0.0f;

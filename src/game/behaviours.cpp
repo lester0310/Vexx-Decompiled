@@ -16,11 +16,6 @@ public:
     void pop_back() __asm__("fn_8024685C");
     bool empty() const { return !(m_last > m_first); }
     CBehaviour*& back() { return m_last[-1]; }
-    struct iterator {
-        CBehaviour** m_position;
-        iterator() {}
-        iterator(const iterator& other) : m_position(other.m_position) {}
-    };
     CBehaviour** begin() { return m_first; }
     CBehaviour** end() { return m_last; }
 
@@ -60,8 +55,6 @@ void CBehaviours::Clear() {
 }
 
 void CBehaviours::Update(float dt) {
-    // Retail keeps room on the stack for one more object that nothing uses; an iterator is a guess.
-    BehaviourList::iterator unused;
     CBehaviour** position = m_behaviours.begin();
     while (position != m_behaviours.end()) {
         CBehaviour* behaviour = *position;

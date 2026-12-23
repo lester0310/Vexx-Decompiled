@@ -7106,5 +7106,27 @@
    "Unload__10CTextGroup",
    "CTextGroup::Unload"
   ]
+ ],
+ "auto_spin.o": [
+  [
+   "Update__9CAutoSpinR6CActorfRC7vector3",
+   "Update__9CAutoSpinFR6CActorfRC7vector3"
+  ],
+  [
+   "__9CAutoSpin",
+   "fn_801004C0"
+  ],
+  [
+   "_._9CAutoSpin",
+   "fn_80100510"
+  ],
+  [
+   "ParseProperty__9CAutoSpinR15CTextFileParser",
+   "fn_80100538"
+  ],
+  [
+   "IsProperty__9CAutoSpinRC15CTextFileParser",
+   "fn_801005CC"
+  ]
  ]
 }
