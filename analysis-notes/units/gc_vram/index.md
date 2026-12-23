@@ -1,10 +1,10 @@
 ---
 unit: game/GC_VRAM
 symbol: fn_8000CAA4 (0x8000CAA4-0x8000D37C)
-status: open
-score: 16/17 functions; fn_8000CB58 253/261
+status: matched
+score: 17/17 functions
 updated: 2026-12-22
-levers: []
+levers: [loop-weighted-refs]
 ---
 
 # GC_VRAM
@@ -50,3 +50,5 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
     confirms the diagnosis, but nothing in retail points to asm here. Register pins and empty constraints do not match.
   - Any promotion of this unit also needs a `GC_VRAM.o` entry in `tools/sym_fixups.json`: `UNREF__FRCQ25x_std84vector_` ->
     `UNREF<>__FRCQ25x_std84vector<>`. Without it the link fails with code 99 and no message, and the old `main.dol` stays.
+- 2026-12-22: 17/17, promoted (DOL SHA-1 OK, 0 asm). The project owner accepted the two `do { } while (0)` blocks in `fn_8000CB58`; a comment in the
+  source explains them. `lint_fakes.py` still reports `do-while-0` for this unit, on purpose. Replace the blocks if the real macros are found.

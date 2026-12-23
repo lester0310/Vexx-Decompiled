@@ -103,6 +103,8 @@ apply the same bar here.
     comment that says why, and `symfix.py` removes their code (`"stripped"` entry). Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Input` alone has a **stand-in debug call** (`ReportPadError`, an empty inline function). Retail keeps the
     trace of a removed call there, but not its name or which of two errors it handled. Another unit needs the project owner's approval.
+  - Exception, by decision on 2026-12-22: `GC_VRAM` alone keeps two **inferred `do { } while (0)` blocks** in `fn_8000CB58`. Only they give retail's register
+    order in pure C++; the comment in the source explains them. `lint_fakes.py` still reports them. Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only
