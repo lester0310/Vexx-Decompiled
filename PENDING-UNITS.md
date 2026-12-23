@@ -11,9 +11,12 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [ ] spring_system | 98.4% | 8/9 fn | 2.0 KB | next: `fn_800EE2F8` 96.3% (896 B) | PS2 name: `CSpringSystem::ApplyForces` (high)
 - [ ] morph_targets | 98.4% | 1/2 fn | 1016 B | next: `fn_800FBF80` 96.9% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
-- [ ] actor_skeletal_anim_tail_suite | 77.3% | 171/195 fn | 59.8 KB | next: `fn_800ECABC` 99.6% (796 B)
+- [ ] skeleton_stream | 92.5% | 1/3 fn | 2.2 KB | next: `fn_800F9750` 98.3% (1.5 KB) | PS2 name: `AnimationCompressor::DecompressBlock` (high)
+- [ ] widget | 91.4% | 42/52 fn | 16.3 KB | next: `fn_800EF804` 98.8% (424 B) | PS2 name: `CWidget::Initialize` (high)
 - [ ] actor_grid_setup | 63.3% | 9/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
+- [ ] skeleton | 45.0% | 24/27 fn | 20.8 KB | next: `fn_800F6FA8` 0.2% (2.3 KB)
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
