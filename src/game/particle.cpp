@@ -218,10 +218,12 @@ void CParticle::UpdateColor() {
             time = m_Age;
         int red, green, blue;
         int red1, green1, blue1, red2, green2, blue2;
-        if (m_pDef->ColorPickType() == 2 || m_pDef->ColorPickType() == 4) {
+        int type = m_pDef->ColorPickType();
+        const CPartDef* def = m_pDef;
+        if (type == 2 || type == 4) {
             if (m_pDef->ColorPickType() == 2) {
-                x_color first = m_pDef->m_Colors[0];
-                x_color second = m_pDef->m_Colors[1];
+                x_color first = def->m_Colors[0];
+                x_color second = def->m_Colors[1];
                 red1 = first.r;
                 green1 = first.g;
                 blue1 = first.b;
@@ -242,7 +244,9 @@ void CParticle::UpdateColor() {
         } else if (m_pDef->ColorPickType() == 3) {
             x_color first = m_pDef->m_Colors[0];
             x_color second = m_pDef->m_Colors[1];
-            x_color third = m_pDef->m_Colors[2];
+            // INFERRED: this repeated assignment changes nothing. Without it the compiler keeps the pointer in one register, and retail uses two.
+            def = m_pDef;
+            x_color third = def->m_Colors[2];
             red1 = first.r;
             green1 = first.g;
             blue1 = first.b;
