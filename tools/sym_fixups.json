@@ -7034,10 +7034,6 @@
    "lbl_802A9F00"
   ],
   [
-   "_vt.11CEffectUser",
-   "lbl_802A9F88"
-  ],
-  [
    "Set__7CEffecti",
    "fn_8007BB98"
   ],
@@ -7076,6 +7072,14 @@
   [
    "CGame__RemoveThreading",
    "CGame::RemoveThreading"
+  ],
+  [
+   "_vt.11CEffectUser",
+   "lbl_802A9F88"
+  ],
+  [
+   "_._11CEffectUser",
+   "fn_8007BCB0"
   ]
  ],
  "link_events_part2.o": [

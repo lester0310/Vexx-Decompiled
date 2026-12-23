@@ -674,8 +674,11 @@ game/motion_blur_fullscreen_effect.cpp:
 game/post_effects.cpp:
 	.text       start:0x8007B340 end:0x8007B84C
 
+game/post_processing.cpp:
+	.text       start:0x8007B84C end:0x8007C52C
+
 game/scene_post_processing_sounds_suite.cpp:
-	.text       start:0x8007B84C end:0x80080610
+	.text       start:0x8007C52C end:0x80080610
 
 game/sounds_tail.cpp:
 	.text       start:0x80080610 end:0x80082434

@@ -57,13 +57,6 @@ inline CEffect::~CEffect() {
 inline CFullscreenEffect::CFullscreenEffect(const char* name_) : CEffect(name_) { useSharedTarget(); }
 inline CFullscreenEffect::~CFullscreenEffect() { releaseSharedTarget(); }
 
-struct CEffectUser {
-    virtual ~CEffectUser();
-    virtual void unknown1() = 0;
-    virtual void unknown2() = 0;
-};
-inline CEffectUser::~CEffectUser() {}
-
 inline CPostProcessing::CPostProcessing() : camera(0), unknown68(0), unknown72(0) {
     effects.reserve(16);
     newEffects.reserve(16);
@@ -146,14 +139,10 @@ void CEffect::PostRender() {}
 // 0x8007BCAC
 void CEffect::PostRenderAfterOverlays() {}
 
-extern "C" {
 // 0x8007BCB0
-void fn_8007BCB0(CEffectUser* self, int flags) {
-    self->CEffectUser::~CEffectUser();
-    if (flags & 1)
-        __builtin_delete(self);
-}
+CEffectUser::~CEffectUser() {}
 
+extern "C" {
 // 0x8007BCE4
 void fn_8007BCE4(CFullscreenEffect* self, int flags) {
     self->CFullscreenEffect::~CFullscreenEffect();
