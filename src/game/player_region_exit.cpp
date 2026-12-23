@@ -1,7 +1,6 @@
 extern "C" void ExitWater__13CPlayerObjectFv(void*);
 extern "C" void AddPhysics__6CActorFv(void*);
 extern "C" void HandleExitFromRegion__6CActorFR7CRegion(void*, void*);
-extern "C" float lbl_80279EF4;
 
 // 0x80168A24: HandleExitFromRegion__13CPlayerObjectFR7CRegion
 extern "C" void HandleExitFromRegion__13CPlayerObjectFR7CRegion(void* player, void* region)
@@ -15,9 +14,9 @@ extern "C" void HandleExitFromRegion__13CPlayerObjectFR7CRegion(void* player, vo
         return;
 
     char* regData = *reinterpret_cast<char**>(static_cast<char*>(region) + 0x118);
-    float waterHeight = regData != 0 ? *reinterpret_cast<float*>(regData + 0x18) : lbl_80279EF4;
+    float waterHeight = regData != 0 ? *reinterpret_cast<float*>(regData + 0x18) : 0.0f;
 
-    if (waterHeight > lbl_80279EF4 && (p[0x69] & 0x20) == 0)
+    if (waterHeight > 0.0f && (p[0x69] & 0x20) == 0)
     {
         ExitWater__13CPlayerObjectFv(player);
         return;
@@ -27,7 +26,7 @@ extern "C" void HandleExitFromRegion__13CPlayerObjectFR7CRegion(void* player, vo
     int resetPhysics = 0;
     if (pPhysVel == 0)
         resetPhysics = 1;
-    else if (pPhysVel[1] <= lbl_80279EF4)
+    else if (pPhysVel[1] <= 0.0f)
         resetPhysics = 1;
 
     if (resetPhysics != 0)
@@ -37,9 +36,9 @@ extern "C" void HandleExitFromRegion__13CPlayerObjectFR7CRegion(void* player, vo
 
         float* phys = *reinterpret_cast<float**>(p + 0x114);
         float* physOffset = phys + 7;
-        physOffset[2] = lbl_80279EF4;
-        physOffset[1] = lbl_80279EF4;
-        phys[7] = lbl_80279EF4;
+        physOffset[2] = 0.0f;
+        physOffset[1] = 0.0f;
+        phys[7] = 0.0f;
         return;
     }
 

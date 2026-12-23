@@ -2,8 +2,7 @@
 // Address: 0x8016859C - 0x80168A24 (size 0x488)
 // Symbol: fn_8016859C
 //
-// Not matched yet: instructions agree, but the retail frame has one more 4-byte slot before sin/cos.
-// The unit name is historical; the callees show this is the player's Render. Built with -mps-float.
+// CPlayerObject::Render (the unit name is historical). Built with -mps-float.
 // Owns .rodata 0x80279ED8-0x80279EF4. Member names are descriptive.
 
 extern "C" void x_sincos__FfRfRf(float angle, float& s, float& c);
@@ -140,6 +139,12 @@ struct CModelHolder {
     CModel* m_model; // 4
 };
 
+// Restores the default local-to-world matrices when it goes out of scope. Inferred: retail reserves a
+// stack slot for an object that no instruction uses, which a plain call at the end does not give.
+struct CDrawScope {
+    ~CDrawScope() { fn_80011B20(0, 0); }
+};
+
 struct CActor {
     char pad0[144];
     CModelHolder* m_models; // 144
@@ -215,6 +220,6 @@ extern "C" void fn_8016859C(CPlayerObject* self) {
             self->m_flashOn = 0;
         }
     }
+    CDrawScope scope;
     fn_800C812C(self);
-    fn_80011B20(0, 0);
 }

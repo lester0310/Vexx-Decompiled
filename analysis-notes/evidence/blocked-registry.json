@@ -1242,10 +1242,10 @@
   },
   {
     "unit": "player_cliff_detection",
-    "matched": 1008,
+    "matched": 1160,
     "total": 1160,
-    "class": "frame-slot",
-    "notes": "NonMatching. 290/290 instructions agree; retail has one unused 4-byte slot at 152(r1) before sin/cos. A volatile local closes it but is a lint-blocked fake. See units/fn_8016859c/index.md."
+    "class": "resolved",
+    "notes": "Matched 2026-12-22. The unused slot belongs to a scope object whose destructor calls DRAW_SetL2W(0, 0). See units/fn_8016859c/index.md."
   },
   {
     "unit": "handlefootspherecollision_13cplayerobjectfrc10ccollisionf",

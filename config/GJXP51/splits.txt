@@ -1995,9 +1995,11 @@ game/player_vtable_dispatch.cpp:
 
 game/player_cliff_detection.cpp:
 	.text       start:0x8016859C end:0x80168A24
+	.rodata     start:0x80279ED8 end:0x80279EF4
 
 game/player_region_exit.cpp:
 	.text       start:0x80168A24 end:0x80168B1C
+	.rodata     start:0x80279EF4 end:0x80279EF8
 
 game/player_cliff_shimmy.cpp:
 	.text       start:0x80168B1C end:0x80168DB8

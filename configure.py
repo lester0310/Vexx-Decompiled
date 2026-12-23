@@ -524,7 +524,7 @@ config.libs = [
             Object(Matching, "game/player_actor_query.cpp"),
             Object(Matching, "game/player_target_search.cpp"),
             Object(Matching, "game/player_vtable_dispatch.cpp"),
-            Object(NonMatching, "game/player_cliff_detection.cpp"),
+            Object(Matching, "game/player_cliff_detection.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_region_exit.cpp"),
             Object(Matching, "game/player_cliff_shimmy.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_camera_check.cpp"),

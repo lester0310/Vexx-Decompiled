@@ -1,10 +1,10 @@
 ---
 unit: game/player_cliff_detection
 symbol: fn_8016859C
-status: open
-score: 252/290
-updated: 2026-12-21
-levers: [const float locals, tagged matrix constructor, -mps-float]
+status: matched
+score: 290/290
+updated: 2026-12-22
+levers: [const float locals, tagged matrix constructor, -mps-float, scope guard]
 ---
 
 # fn_8016859C
@@ -17,10 +17,9 @@ levers: [const float locals, tagged matrix constructor, -mps-float]
   Levers that worked: `const float side/drop/angle` locals give the `.rodata` order and the `lis r29` held
   across the scale call; the Z rotation is a matrix constructor that stores zeros first.
 
-## Blockers
-
-- Retail frame is 216 bytes, ours 208: one unused 4-byte slot sits at 152(r1), before sin/cos at 156/160.
-  A `volatile float` local after the rotation gives zero masked differences, but `tools/lint_fakes.py`
-  blocks volatile locals, so it was not used. Ruled out: tag, enum and by-reference constructor
-  arguments, angle wrapper classes, axis switch, by-reference helpers for the link, hot point and actor.
-- When promoted: `.rodata` 0x80279ED8-0x80279EF4.
+- 2026-12-22: matched, 290/290. The unused 4-byte slot at 152(r1) belongs to an object with a destructor that lives
+  in the outer scope. `CDrawScope` calls `DRAW_SetL2W(0, 0)` when it goes out of scope, so the last call of the
+  function is its destructor. This class is inferred: an object around the second half of the function gives the same
+  code, and the PS2 build has only the call. `-mps-float` was missing in `configure.py`. The unit owns .rodata
+  0x80279ED8-0x80279EF4. The next float belongs to `player_region_exit`, which now has it as a literal: `dtk` drops a
+  4-byte gap between two owned ranges, and the link then fails without a message.
