@@ -40,3 +40,13 @@ GameCube texture memory: registers bitmaps and loads them as GX textures.
     assignment, or about 9-13 more instructions between `format = 9` and `colors = 1` when `flow` measures lengths. For the third, 40 lookup
     forms (reference, pointer, copy, bool, named value) leave the lengths at 138/116/82 or make them worse.
   - Out-parameter helpers (312 forms: pointer or reference, both formats or one) do not help either.
+- 2026-12-22: `fn_8000CB58` solved as a trial, outside the project rules (the source is unchanged; the project owner decides). Two forms are exact,
+  17/17 and DOL SHA-1 OK:
+  - No asm: `do { ... } while (0)` around the test that sets `colors = 2`, and a second one around the last mipmap block
+    (`if (pBitmap->GetNMips() > 1) { ... }`). References inside a loop count twice, so `colors` gets 4 (579) and `pTexture` 7 (585), and the order is
+    retail's r29/r28/r27/r26. The second wrapper can also hold only the last `GXInitTexObjLOD` or the last `GXInitTexObj`. One wrapper alone is
+    not enough. It suggests macros in the original, but their names and exact extent are unknown. `lint_fakes.py` blocks this form.
+  - Asm: `__asm__("li %0,1" : "=r"(colors))` for the first assignment. The value is then not a known constant, so its length is not doubled. It
+    confirms the diagnosis, but nothing in retail points to asm here. Register pins and empty constraints do not match.
+  - Any promotion of this unit also needs a `GC_VRAM.o` entry in `tools/sym_fixups.json`: `UNREF__FRCQ25x_std84vector_` ->
+    `UNREF<>__FRCQ25x_std84vector<>`. Without it the link fails with code 99 and no message, and the old `main.dol` stays.
