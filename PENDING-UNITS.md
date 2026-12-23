@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [ ] collision_cylinder_damage_bridge | 99.9% | 21/22 fn | 2.7 KB | next: `fn_801231F8` 99.3% (284 B)
 - [ ] actor_health_events | 99.9% | 2/3 fn | 188 B | next: `fn_800D416C` 99.8% (120 B)
 - [ ] morph_targets | 95.2% | 0/2 fn | 1016 B | next: `fn_800FBF80` 96.6% (536 B) | PS2 name: `Morph::CMorphTable::Add` (high)
 - [ ] actor_collision_dispatch | 83.5% | 1/2 fn | 104 B | next: `fn_800D3EE8` 76.1% (72 B)
