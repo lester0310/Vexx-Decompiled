@@ -1,6 +1,8 @@
 // Skeletal animation streams, animation timers, widgets and geometry, 0x800EC998 - 0x800FB89C.
 struct Matrix4;
 struct AnimLinkToken;
+struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
+struct Geometry;
 struct Mesh {
     char field0[88];
     virtual void destroy();
@@ -9,7 +11,13 @@ struct Mesh {
 #define UNUSED4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
     virtual void a0(); virtual void a1(); virtual void a2();
     virtual int materialIndex(int part);
-    UNUSED4(b) UNUSED4(c) UNUSED4(d) UNUSED4(e) UNUSED4(f)
+    UNUSED4(b) UNUSED4(c)
+    virtual void setAnimation(const AnimationData& data);
+    virtual void d1(); virtual void d2(); virtual void d3();
+    UNUSED4(e)
+    virtual void f0(); virtual void f1();
+    virtual void loadAnimations(const void* streams);
+    virtual void f3();
     virtual void hotPoint(int index, Matrix4& result) const;
     virtual void collisionHotPoint(int index, Matrix4& result) const;
     virtual void bindMatrix(int index, Matrix4& result) const;
@@ -35,6 +43,8 @@ struct FileToken {
     int file, reference;
     FileToken(const FileToken& other) : file(other.file), reference(other.reference) { fn_80229D70(reference, file); }
     void release() { fn_0x80229CF8(reference, file); }
+    inline int isLoaded() const;
+    inline void* get() const;
     ~FileToken() { release(); }
 };
 struct StreamToken {
@@ -44,8 +54,14 @@ struct StreamToken {
     ~StreamToken() { fn_0x80229E44(reference, file); }
 };
 struct StreamRequest { void* owner; StreamToken token; };
-struct GeometryActor { char field0[40]; signed char type; char field29[11]; unsigned flags;
-    int has(unsigned mask) const { if (!(flags & mask)) return 0; return 1; } };
+struct GeometryActor { char field0[40]; signed char type; char field29[11]; unsigned flags; char field38[552];
+    int has(unsigned mask) const { if (!(flags & mask)) return 0; return 1; }
+#define UNUSED10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
+    UNUSED10(a) UNUSED10(b) UNUSED10(c) UNUSED10(d) UNUSED10(e)
+    virtual void geometryLoaded(Geometry* geometry);
+    virtual void animationsLoaded(Geometry* geometry);
+    virtual void geometryReady(Geometry* geometry);
+};
 struct Geometry {
     void* field0;
     Mesh* mesh;
@@ -55,7 +71,10 @@ struct Geometry {
     GeometryActor* actor;
     float multiplier;
     int multiplierMode;
-    int field24, field28, field2C, field30;
+    int finished;
+    AnimationData* animation;
+    void (*callback)(void*);
+    void* context;
     const void* methods;
 };
 // The animation timer.
@@ -107,13 +126,18 @@ struct DeletableMesh { char field0[76]; virtual void destroy(int flags); };
 struct DeletableModel { char field0[128]; virtual void destroy(int flags); };
 struct GeometryResources { DeletableMesh* mesh; DeletableModel* model; void* streams; };
 struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
+struct MeshAnimations;
+struct AnimTimerList { int field0; AnimTimer **first, **last; int limit; };
 struct MeshState {
-    int field0, field4, field8;
+    int field0;
+    MeshAnimations* animations;
+    int field8;
     float fieldC;
     Vector3 field10, field1C, field28;
     float field34;
-    int field38, field3C, field40;
-    int field44[4];
+    int ready, field3C;
+    Geometry* geometry;
+    AnimTimerList timers;
     int field54;
     const void* methods;
 };
@@ -271,7 +295,7 @@ inline void* SpringPoint::operator new[](unsigned size) { return __nwa__FUiPCci(
 struct Layer;
 struct Widget;
 struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first() const { return count ? firstChild : 0; } Widget* last() const { return count ? lastChild : 0; } };
-struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
+struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
 struct Vector2 { float x, y; Vector2() {} inline Vector2(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
 struct Widget;
 extern "C" {
@@ -620,8 +644,17 @@ struct AlphaObject {
     virtual void systemDraw(const MatrixData& view);
     AlphaObject();
 };
-struct MeshBuilder { int fields[4]; MeshBuilder() { fn_80246200(this, Allocator()); } };
-struct MeshObject { char field0[32]; Vector3 points[3]; MeshBuilder list; int field54; virtual void destroy(int flags); MeshObject(); };
+struct AnimTimer;
+struct MeshBuilder { int field0; AnimTimer **first, **last; int limit; MeshBuilder() { fn_80246200(this, Allocator()); } inline ~MeshBuilder();
+    AnimTimer** begin() const { return first; }
+    AnimTimer** end() const { return last; }
+    AnimTimer* back() const { return last[-1]; }
+    inline void popBack();
+    inline void reserve(unsigned count);
+    inline void pushBack(AnimTimer* const& timer);
+};
+struct MeshResource;
+struct MeshObject { char field0[16]; Vector3 points[3]; char field34[16]; MeshBuilder list; int field54; virtual void destroy(int flags); MeshObject(); MeshObject(const MeshResource* resource); ~MeshObject(); };
 struct TextMessage { char field0[608]; const void* methods; };
 struct FontMetrics { char field0[524]; float lineHeight; };
 struct Font { char field0[16]; FontMetrics* metrics; };
@@ -1073,6 +1106,101 @@ float x_fmod__Fff(float, float);
 int x_rand__Fv();
 extern const float lbl_8026AB04;
 }
+struct FileManager { char field0[72]; virtual void a(); virtual void b(); virtual void c(); virtual void** resource(int file); };
+struct DestroyedTimer { int field0; virtual void destroy(int flags); };
+struct TimerVector { int field0; AnimTimer **first, **last; int limit; int size() const { return last - first; } AnimTimer* at(unsigned i) const { return first[i]; } AnimTimer* const& operator[](unsigned i) const { return first[i]; } AnimTimer* const& operator()(unsigned i) const { return *(i + first); } };
+struct MeshResource { char field0[32]; int skeleton; char field24[20]; TimerVector timers; };
+extern "C" {
+int fn_80245E58(int manager, int file);
+int fn_80246160(int manager, int file);
+Mesh* fn_801F7B18(void* model);
+void fn_800FA840(Geometry* self);
+void fn_800FB7F0(MeshState* self, Geometry* geometry);
+void fn_800FB5E4(MeshState* self);
+void fn_800FB45C(int* self);
+void fn_0x80229F10(void* vector, int flags);
+void fn_0x8022A05C(void* vector, int flags);
+void fn_80245B58(void* vector, int flags);
+void fn_802460C4(void* vector, int flags);
+void fn_0x8022A4AC(void* vector, const Allocator&);
+void fn_0x8022A4D4(void* vector, const Allocator&);
+void fn_80245D2C(void* vector, const Allocator&);
+void fn_80246260(void* vector);
+void fn_8022E744(void* vector, unsigned count);
+void fn_8022F188(void* vector, AnimTimer* const& timer);
+AnimTimer* fn_800F9FE8(AnimTimer* self, const AnimTimer* other);
+}
+inline MeshBuilder::~MeshBuilder() { fn_802460C4(this, 2); }
+inline void MeshBuilder::popBack() { fn_80246260(this); }
+inline void MeshBuilder::reserve(unsigned count) { fn_8022E744(this, count); }
+inline void MeshBuilder::pushBack(AnimTimer* const& timer) { fn_8022F188(this, timer); }
+inline int FileToken::isLoaded() const { return fn_80245E58(reference, file); }
+inline void* FileToken::get() const { return *((FileManager*)reference)->resource(file); }
+struct StreamHandle { int file, reference; int isLoaded() const { return fn_80246160(reference, file); } };
+struct StreamVector {
+    int field0;
+    StreamToken *first, *last;
+    int limit;
+    StreamVector() { fn_0x8022A4AC(this, Allocator()); }
+    ~StreamVector() { fn_0x80229F10(this, 2); }
+    int size() const { return last - first; }
+    const StreamToken& operator[](unsigned i) const { return first[i]; }
+    const StreamHandle& at(int i) const { return ((const StreamHandle*)first)[i]; }
+};
+struct MorphToken;
+struct MorphVector { int field0; MorphToken *first, *last; int limit; inline int size() const; inline const MorphToken& back() const; MorphVector() { fn_0x8022A4D4(this, Allocator()); } ~MorphVector() { fn_0x8022A05C(this, 2); } };
+struct IndexVector { int fields[4]; IndexVector() { fn_80245D2C(this, Allocator()); } ~IndexVector() { fn_80245B58(this, 2); } };
+struct MeshAnimations {
+    StreamVector streams;
+    MorphVector morphs;
+    IndexVector morphIndex;
+    int count, field34, field38;
+    MeshAnimations() { fn_800FB45C((int*)this); }
+    ~MeshAnimations() { count = 0; fn_800FB45C((int*)this); }
+    int loaded() const {
+        for (int i = 0; i < count; ++i)
+            if (i >= streams.size() || streams.at(i).isLoaded() != 1) return 0;
+        return 1;
+    }
+};
+struct StreamName { const char* skeleton; const char* morph; int hasMorph() const { return ((const int*)morph)[-2]; } const char* morphName() const { return *morph ? morph : 0; } };
+struct StreamNames { int field0; const StreamName *first, *last; int size() const { return last - first; } const StreamName& operator[](unsigned i) const { return first[i]; } };
+extern "C" {
+void fn_0x80229F90(int, int);
+void fn_8022A008(int, int);
+}
+struct MorphToken {
+    int file, reference;
+    MorphToken(const MorphToken& other) : file(other.file), reference(other.reference) { fn_8022A008(reference, file); }
+    ~MorphToken() { fn_0x80229F90(reference, file); }
+};
+struct AnimationRequest {
+    MeshState* mesh;
+    StreamToken token;
+    AnimationRequest(MeshState* m, StreamToken t) : mesh(m), token(t) {}
+};
+struct MorphRequest { MeshState* mesh; int index; MorphRequest(MeshState* m, int i) : mesh(m), index(i) {} };
+extern "C" {
+int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh);
+void fn_800FB650(StreamRequest* self);
+void fn_800FB78C(FileToken* self);
+extern int lbl_802A6288;
+extern int (*_STDIO_FileExists)(const char*);
+extern const char lbl_8026AC94[];
+void fn_802291C0(StreamVector* self, int count);
+void fn_80245A34(IndexVector* self, int count);
+StreamToken fn_802290EC(AnimResourceManager* manager, const char* name);
+void fn_8022A714(StreamVector* self, const StreamToken& token);
+void fn_80245EBC(AnimResourceManager* manager, StreamToken token, void (*loaded)(StreamRequest*), void* context);
+int fn_802461C4(int manager, const char* name);
+MorphToken fn_80229600(int manager, const char* name);
+void fn_8022A79C(MorphVector* self, const MorphToken& token);
+void fn_80245CBC(IndexVector* self, const short& index);
+void fn_80245FC0(int manager, MorphToken token, void (*loaded)(FileToken*), void* context);
+}
+struct DepthEntry { int depth, index; };
+struct AlphaSource { char field0[136]; Vector3 center; };
+extern "C" void fn_800F3A08(AlphaState* self, SortEntry* entries, int count);
 
 extern "C" {
 void fn_800EC998(ScreenFlash* self, float seconds);
@@ -1214,7 +1342,7 @@ void fn_800FA194(AnimTimer* self, AnimLinkToken* link);
 void fn_800FA248(void* part, void* value);
 void fn_800FA260(AnimTimer* self);
 float fn_800FA2F0(const AnimTimer* self, float time);
-void fn_800FA318(void*);
+void fn_800FA318(void* geometry);
 int* fn_800FA544(int* self);
 void fn_800FA55C(GeometryResources* self, int flags);
 Geometry* fn_800FA5FC(Geometry* self, const char* name, int flags, signed char type, const void* streams);
@@ -1222,6 +1350,7 @@ Geometry* fn_800FA6AC(Geometry* self, GeometryActor* actor, const char* name, co
 void fn_800FA784(Geometry* self, int flags);
 void fn_800FA7E8(Geometry* self);
 void fn_800FA820(void* geometry);
+void fn_800FA840(Geometry* self);
 void fn_800FA918(Geometry* self, float seconds);
 void fn_800FA960(Geometry* self, float seconds, float* from, float* to);
 void fn_800FA9AC(Geometry* self, const Matrix4& matrix, float alpha);
@@ -1238,13 +1367,17 @@ void fn_800FAC34(Geometry* self, int material);
 int fn_800FAC78(Geometry* self);
 void fn_800FACCC(Geometry* self, float multiplier, int mode);
 float fn_800FAD20(const float* self);
+void fn_800FAD28(Geometry* self, const AnimationData& data);
 void fn_800FADD8(Geometry* self, Mesh* mesh);
+void fn_800FB240(MeshState* self, const StreamNames* streams);
+void fn_800FB380(MeshState* self, const Vector3* bounds);
 void fn_800FB45C(int* self);
 void fn_800FB5E4(MeshState* self);
 void fn_800FB650(StreamRequest* self);
 void fn_800FB6C4(void* owner, StreamToken token);
 void fn_800FB78C(FileToken* self);
 void fn_800FB7C8(int, int reference);
+void fn_800FB7F0(MeshState* self, Geometry* geometry);
 
 // 0x800EC998 fn_800EC998
 void fn_800EC998(ScreenFlash* self, float seconds) {
@@ -2748,8 +2881,13 @@ void fn_800F2E98(Widget* self) {
     }
 }
 
-// 0x800F30F4 fn_800F30F4
-void fn_800F30F4() {}
+// 0x800F30F4 static initialization
+}
+typedef unsigned char Byte;
+ByteColor lbl_8030A0A8(Byte(255), Byte(255), Byte(0), Byte(255));
+ByteColor lbl_8030A0AC(Byte(255), Byte(255), Byte(255), Byte(255));
+ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
+extern "C" {
 
 // 0x800F3160 fn_800F3160
 char* fn_800F3160() { return lbl_802A633C; }
@@ -2934,8 +3072,7 @@ void fn_800F388C(Widget* self) {
     }
 }
 
-// 0x800F392C fn_800F392C
-void fn_800F392C() {}
+// 0x800F392C static constructor of the three colors above
 
 }
 // 0x800F3958 CAlphaManager::CAlphaManager
@@ -2971,8 +3108,33 @@ void fn_800F3A08(AlphaState* self, SortEntry* entries, int count) {
     }
 }
 
-// 0x800F3B58 fn_800F3B58
-void fn_800F3B58(AlphaManager* self, const MatrixData& view) {}
+// 0x800F3B58 CAlphaManager::Sort
+static inline void multiply(MatrixData& out, const MatrixData& a, const MatrixData& b) {
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j)
+            out.rows[i][j] = b.rows[0][j] * a.rows[i][0] + b.rows[1][j] * a.rows[i][1] + b.rows[2][j] * a.rows[i][2] + b.rows[3][j] * a.rows[i][3];
+}
+static inline void multiplyRows(MatrixData& out, const MatrixData& a, const MatrixData& b) {
+    for (int i = 0; i < 4; ++i) {
+        out.rows[i][0] = b.rows[0][0] * a.rows[i][0] + b.rows[1][0] * a.rows[i][1] + b.rows[2][0] * a.rows[i][2] + b.rows[3][0] * a.rows[i][3];
+        out.rows[i][1] = b.rows[0][1] * a.rows[i][0] + b.rows[1][1] * a.rows[i][1] + b.rows[2][1] * a.rows[i][2] + b.rows[3][1] * a.rows[i][3];
+        out.rows[i][2] = b.rows[0][2] * a.rows[i][0] + b.rows[1][2] * a.rows[i][1] + b.rows[2][2] * a.rows[i][2] + b.rows[3][2] * a.rows[i][3];
+        out.rows[i][3] = b.rows[0][3] * a.rows[i][0] + b.rows[1][3] * a.rows[i][1] + b.rows[2][3] * a.rows[i][2] + b.rows[3][3] * a.rows[i][3];
+    }
+}
+void fn_800F3B58(AlphaManager* self, const MatrixData& view) {
+    SMEM_StackPushMarker__Fv();
+    MatrixData* matrices = (MatrixData*)SMEM_StackAlloc__Fi(self->matrixCount * sizeof(MatrixData));
+    for (int i = self->savedMatrixCount[self->level]; i < self->matrixCount; ++i) multiplyRows(matrices[i], self->matrices[i], view);
+    for (int i = self->savedCount[self->level]; i < self->count; ++i) {
+        ((DepthEntry*)self->order)[i - self->savedCount[self->level]].index = i;
+        const Vector3& center = ((AlphaSource*)self->entries[i].tri)->center;
+        const MatrixData& matrix = matrices[self->entries[i].fields[0]];
+        ((DepthEntry*)self->order)[i - self->savedCount[self->level]].depth = (int)((matrix.rows[0][2] * center.x + matrix.rows[1][2] * center.y + matrix.rows[2][2] * center.z + matrix.rows[3][2]) * 10000.0f + 1.0e7f);
+    }
+    SMEM_StackPopToMarker__Fv();
+    fn_800F3A08((AlphaState*)self, (SortEntry*)self->order, self->count - self->savedCount[self->level]);
+}
 
 // 0x800F3DD0 fn_800F3DD0
 void fn_800F3DD0(AlphaState* self) {
@@ -3853,7 +4015,30 @@ void fn_800FA260(AnimTimer* self) {
 float fn_800FA2F0(const AnimTimer* self, float time) { return fn_800F9D24(self, time - self->time); }
 
 // 0x800FA318 fn_800FA318
-void fn_800FA318(void*) {}
+static inline void finish(Geometry* self) {
+    self->finished = 1;
+    if (self->actor) self->actor->geometryReady(self);
+    if (self->callback) {
+        self->callback(self->context);
+        self->callback = 0;
+    }
+    if (self->animation) {
+        if (self->mesh) self->mesh->setAnimation(*self->animation);
+        delete self->animation;
+    }
+}
+void fn_800FA318(void* geometry) {
+    Geometry* self = (Geometry*)geometry;
+    if (self->file.isLoaded() && self->file.get() && !self->mesh) {
+        self->mesh = fn_801F7B18(self->file.get());
+        if (self->actor) self->actor->geometryLoaded(self);
+        const StreamNames* names = (const StreamNames*)self->streamFiles;
+        if (names && names->size()) {
+            self->mesh->loadAnimations(names);
+            fn_800FB7F0((MeshState*)self->mesh, self);
+        } else finish(self);
+    } else finish(self);
+}
 
 // 0x800FA544 CGeometryResources::CGeometryResources
 int* fn_800FA544(int* self) {
@@ -3910,10 +4095,10 @@ void fn_800FA7E8(Geometry* self) {
     self->multiplier = 1.0f;
     self->multiplierMode = 1;
     self->mesh = 0;
-    self->field24 = 0;
-    self->field28 = 0;
-    self->field2C = 0;
-    self->field30 = 0;
+    self->finished = 0;
+    self->animation = 0;
+    self->callback = 0;
+    self->context = 0;
 }
 
 // 0x800FA820 CGeometry::FileLoaded
@@ -3921,7 +4106,10 @@ void fn_800FA318(void*);
 void fn_800FA820(void* geometry) { fn_800FA318(geometry); }
 
 // 0x800FA840 fn_800FA840
-void fn_800FA840() {}
+void fn_800FA840(Geometry* self) {
+    if (self->actor) self->actor->animationsLoaded(self);
+    finish(self);
+}
 
 // 0x800FA918 CGeometry::Update
 void fn_800FA918(Geometry* self, float seconds) {
@@ -4007,22 +4195,101 @@ float fn_800FAD20(const float* self) {
 }
 
 // 0x800FAD28 CGeometry::SetAnimation
-void fn_800FAD28() {}
+void fn_800FAD28(Geometry* self, const AnimationData& data) {
+    if (self->mesh) self->mesh->setAnimation(data);
+    else self->animation = new AnimationData(data);
+    if (self->multiplierMode) self->multiplier = 1.0f;
+}
 
 // 0x800FADD8 CGeometry::ReplaceMesh
 void fn_800FADD8(Geometry* self, Mesh* mesh) { self->mesh = mesh; }
 
+}
 // 0x800FADE0 CMesh::CAnimations::Load
-void fn_800FADE0() {}
+inline int MorphVector::size() const { return last - first; }
+inline const MorphToken& MorphVector::back() const { return last[-1]; }
+static inline int fileExists(const char* name) { return _STDIO_FileExists(name); }
+static inline bool same(const StreamToken& a, const StreamToken& b) { return a.reference == b.reference && a.file == b.file; }
+int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh) {
+    if (names && names->size()) {
+        self->count = names->size();
+        fn_802291C0(&self->streams, self->count);
+        fn_80245A34(&self->morphIndex, self->count);
+        int i;
+        for (i = 0; i < self->count; ++i) {}
+        fn_802291C0(&self->streams, self->count);
+        for (i = 0; i < self->count; ++i) {
+            char path[264];
+            const char* file = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].skeleton);
+            fn_8022A714(&self->streams, fn_802290EC(_gAnimResourceManager, file));
+            bool found = false;
+            for (unsigned j = 0; j < (unsigned)(self->streams.size() - 1); ++j) {
+                if (same(self->streams[j], self->streams[self->streams.size() - 1])) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                AnimationRequest* request = new AnimationRequest(mesh, self->streams.last[-1]);
+                fn_80245EBC(_gAnimResourceManager, self->streams.last[-1], fn_800FB650, request);
+            }
+            if ((*names)[i].hasMorph()) {
+                const char* morph = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].morphName());
+                GetDataFileName__5CGameCFPCcPc(_g_Game, morph, path);
+                if (fn_802461C4(lbl_802A6288, path) || fileExists(path)) {
+                    fn_8022A79C(&self->morphs, fn_80229600(lbl_802A6288, path));
+                    fn_80245CBC(&self->morphIndex, self->morphs.size() - 1);
+                    MorphRequest* request = new MorphRequest(mesh, i);
+                    fn_80245FC0(lbl_802A6288, self->morphs.back(), fn_800FB78C, request);
+                } else {
+                    LogWarning__5CGameFPCce(_g_Game, lbl_8026AC94, path, i);
+                    fn_80245CBC(&self->morphIndex, -1);
+                }
+            } else fn_80245CBC(&self->morphIndex, -1);
+        }
+    }
+    return 1;
+}
+extern "C" {
 
+}
 // 0x800FB14C CMesh::CMesh
-void fn_800FB14C() {}
+MeshObject::MeshObject(const MeshResource* resource) {
+    fn_800FB5E4((MeshState*)this);
+    ((MeshState*)this)->field0 = resource->skeleton;
+    unsigned count = resource->timers.size();
+    list.reserve(count);
+    for (unsigned i = 0; i < count; ++i) {
+        AnimTimer* timer = resource->timers[i];
+        if (timer) list.pushBack(fn_800F9FE8((AnimTimer*)__nw__19CGameClassAllocatorUi(64), timer));
+        else list.pushBack((AnimTimer*)timer);
+    }
+}
+extern "C" {
 
 // 0x800FB240 fn_800FB240
-void fn_800FB240() {}
+static inline void clearAnimations(MeshState* self) {
+    delete self->animations;
+    self->animations = 0;
+}
+void fn_800FB240(MeshState* self, const StreamNames* streams) {
+    clearAnimations(self);
+    self->animations = new MeshAnimations;
+    fn_800FADE0(self->animations, streams, self);
+    if (self->animations && !self->animations->loaded()) self->ready = 0;
+}
 
 // 0x800FB380 CMesh::SetBounds
-void fn_800FB380() {}
+void fn_800FB380(MeshState* self, const Vector3* bounds) {
+    float width = absolute(bounds[0].x);
+    float height = bounds[1].x;
+    if (absolute(bounds[0].y) > width) width = absolute(bounds[0].y);
+    if (absolute(bounds[0].z) > width) width = absolute(bounds[0].z);
+    if (bounds[1].y > height) height = bounds[1].y;
+    if (bounds[1].z > height) height = bounds[1].z;
+    self->field34 = width + height;
+    for (int i = 0; i < 3; ++i) (&self->field10)[i] = bounds[i];
+}
 
 // 0x800FB45C fn_800FB45C
 void fn_800FB45C(int* self) {
@@ -4035,17 +4302,27 @@ void fn_800FB45C(int* self) {
 MeshObject::MeshObject() { fn_800FB5E4((MeshState*)this); }
 extern "C" {
 
+}
 // 0x800FB4DC CMesh::~CMesh
-void fn_800FB4DC() {}
+MeshObject::~MeshObject() {
+    clearAnimations((MeshState*)this);
+    while (list.end() > list.begin()) {
+        DestroyedTimer* timer = (DestroyedTimer*)list.back();
+        if (timer) timer->destroy(3);
+        list.popBack();
+    }
+    fn_800FB5E4((MeshState*)this);
+}
+extern "C" {
 
 // 0x800FB5E4 CMesh::Initialize
 void fn_800FB5E4(MeshState* self) {
     self->field0 = 0;
-    self->field4 = 0;
+    self->animations = 0;
     self->field8 = 0;
-    self->field40 = 0;
+    self->geometry = 0;
     self->fieldC = 0.0f;
-    self->field38 = 1;
+    self->ready = 1;
     self->field54 = -1;
     self->field10.clear();
     self->field1C.clear();
@@ -4063,7 +4340,13 @@ void fn_800FB650(StreamRequest* self) {
 }
 
 // 0x800FB6C4 fn_800FB6C4
-void fn_800FB6C4(void* owner, StreamToken token) {}
+void fn_800FB6C4(void* owner, StreamToken token) {
+    MeshState* self = (MeshState*)owner;
+    if (self->animations && self->animations->loaded()) {
+        self->ready = 1;
+        if (self->geometry) fn_800FA840(self->geometry);
+    }
+}
 
 // 0x800FB78C fn_800FB78C
 void fn_800FB78C(FileToken* self) {
@@ -4075,5 +4358,8 @@ void fn_800FB78C(FileToken* self) {
 void fn_800FB7C8(int, int reference) { UNREF__FRCi(reference); }
 
 // 0x800FB7F0 fn_800FB7F0
-void fn_800FB7F0() {}
+void fn_800FB7F0(MeshState* self, Geometry* geometry) {
+    self->geometry = geometry;
+    if (self->animations && self->animations->loaded()) fn_800FA840(self->geometry);
+}
 }
