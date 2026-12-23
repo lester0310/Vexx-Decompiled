@@ -2020,8 +2020,8 @@ void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance
     target->object->users++;
     target->volume = source->volume;
     if (target->playState == PLAY_FADING) {
-        target->fade84 = source->fade84;
-        target->fade88 = source->fade88;
+        target->fadeTarget = source->fadeTarget;
+        target->fadeStep = source->fadeStep;
     }
 }
 
@@ -2372,8 +2372,8 @@ void fn_8014CF08(AudioInstance* source, AudioInstance* target) {
     stream->voices = header;
     stream->instance = target;
     target->stream = stream;
-    target->Restore3DDefaultModulatorValue(13);
-    target->RestoreDefaultModulatorValue(7);
+    target->RestoreDefaultModulatorValue(PARM_ALL);
+    target->Restore3DDefaultModulatorValue(PARM_3D_ALL);
 }
 
 // 0x8014D05C: the size, position and sample rate of a stream

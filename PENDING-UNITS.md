@@ -19,6 +19,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
+- [ ] AudioInstance | 7.2% | 13/35 fn | 31.0 KB | next: `fn_80143180` 0.0% (420 B)
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] player_ground_pound | 6.2% | 0/1 fn | 1.6 KB | next: `fn_80180F88` 6.2% (1.6 KB) | PS2 name: `CPlayerObject::AttemptToHandleJumpButtonPress` (high)
 - [ ] player_portal_cross | 6.1% | 0/1 fn | 1.4 KB | next: `HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor` 6.1% (1.4 KB)
@@ -58,4 +59,3 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_type_data | 0.0% | 0/29 fn | 11.1 KB | next: `fn_800DBE84` 0.0% (24 B) | PS2 name: `CActorTypeInfo::HasHotPoints` (high)
 - [ ] region | 0.0% | 0/33 fn | 12.8 KB | next: `fn_800EB310` 0.0% (8 B)
 - [ ] portal | 0.0% | 0/71 fn | 22.7 KB | next: `fn_800E73A4` 0.0% (4 B)
-- [ ] AudioInstance | 0.0% | 0/35 fn | 31.0 KB | next: `BaseParentInstance__13AudioInstanceFv` 0.0% (20 B)

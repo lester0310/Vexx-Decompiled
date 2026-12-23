@@ -1,325 +1,216 @@
-#include <game/AudioInstance.hpp>
-// check all of these properly
-const char* at613 = "(save";
-int *_g_GameAllocator[4] = {};
-int _g_pMaterialManager[1] = {};
-int lbl_802A4A38[1] = {};
-int lbl_802A4A3C[1] = {};
-int lbl_802A4A40[1] = {};
-int lbl_802A4A44[1] = {};
-int *lbl_802A4A50 = 0;
-int lbl_802A4A54[1] = {};
-int lbl_802A4A58 = 0;
-int lbl_802A4A5C[1] = {};
-int lbl_802A4A60[1] = {};
-int lbl_802A4A64[1] = {};
-int lbl_802A4A68[2] = {};
-int lbl_802A4A70[1] = {};
-int lbl_802A4A74[1] = {};
-int lbl_802A4A78[1] = {5};
-int lbl_802A4A7C[1] = {5};
-int lbl_802A4A80[12] = {10};
-int lbl_802A4AB0[1] = {};
-int lbl_802A4AB4[3] = {0,16777215,0};
-int lbl_802A4AC0[1] = {2};
-int lbl_802A4AC4[1] = {2};
-int lbl_802A4AC8[2] = {2};
-int lbl_802A4AD4[1] = {};
-int lbl_802A4AD8[2] = {1069547520};
-int lbl_802A4AE0[2] = {2};
-int lbl_802A4AE8[2] = {};
-int lbl_802A4AF0[1] = {1};
-int lbl_802A4AF4[1] = {};
-int lbl_802A4AF8[1] = {};
-const char* lbl_802A4B00 = at613;
-float lbl_802A4B04[1] = {0.95f};
-int lbl_802A4B08[2] = {};
-int lbl_802A4B10[2] = {};
-int lbl_802A4B18[2] = {};
-int lbl_802A4B20[2] = {};
-int lbl_802A4B28[2] = {3};
-int lbl_802A4B30[3] = {};
-int lbl_802A4B3C[3] = {};
-int lbl_802A4B48[2] = {};
-int lbl_802A4B50[1] = {};
-int lbl_802A4B54[18] = {0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9};
-int lbl_802A4BA0[1] = {};
-int lbl_802A4BA4[20] = {0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10};
-int lbl_802A4BF8[1] = {};
-int lbl_802A4BFC[16] = {0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8};
-int lbl_802A4C40[1] = {};
-int lbl_802A4C44[8] = {0,1,0,2,0,3,0,4};
-int lbl_802A4C68[1] = {};
-int lbl_802A4C6C[10] = {0,1,0,2,0,3,0,4,0,5};
-int lbl_802A4C98[1] = {};
-int lbl_802A4C9C[4] = {0,1,0,2};
-int lbl_802A4CB0[1] = {};
-int lbl_802A4CB4[10] = {0,1,0,2,0,3,0,4,0,5};
-int lbl_802A4CE0[1] = {};
-int lbl_802A4CE4[8] = {0,1,0,2,0,3,0,4};
-int lbl_802A4D08[4] = {0,0,1065353216,1065353216};
-int lbl_802A4D18[16] = {0,0,1056964608,1056964608,1056964608,0,1065353216,1056964608,0,1056964608,1056964608,1065353216,1056964608,1056964608,1065353216,1065353216};
-int lbl_802A4D58[] = {0,0,1048576000,1048576000,1048576000,0,1056964608,1048576000,1056964608,0,1061158912,1048576000,1061158912,0,1065353216,1048576000};
-int lbl_802A4E58[1] = {};
-int lbl_802A5258[1] = {};
-int lbl_802A6260[1] = {};
+// AudioInstance: one playing (or ready to play) sound of the AAA audio library.
+//
+// The class is in audio_driver.hpp, with the other classes of the library. The functions are in the order of the retail code.
+// Not written yet: see analysis-notes/units/audioinstance/index.md.
 
-AudioDriver * _m_FrameTime;
-AudioDriver * DriverPointer__11AudioDriver = 0;
-extern int DAT_802723D0;
-void *x_memcpy(void *param_1,void *param_2,int param_3) {
-  return param_1;
-};
+#include "game/audio_driver.hpp"
 
-
-void x_memcpy_pointer(void * param_1,void *param_2,int param_3) {
-  x_memcpy(param_1,param_2,param_3);
-  return;
-};
-char FUN_80147c84(AudioDriver *param_1, int param_2){
-  int local_8 [2];
-  
-  //x_memcpy_pointer(local_8,void *(param_1 + 0x18),6)
-  return local_8[0];
-};
-
-void* __nwa(char, void*, int){
-  int * p = new int(1);
-  return p;
-};
-
-void x_memset(void *,char,char){
-  return;
-};
-
-void PostLoadOperations(AudioInstance *, bool){
-  return;
-};
-
-
-//__ct__13AudioInstanceFiPv 
-AudioInstance::AudioInstance(int param_1,void *param_2)
-{
-  ItemObject *var1;
-  int var2;
-  AudioDriver *var3;
-  void *var4;
-  this->m_int_0x0 = 0;
-  this->m_ItemObjectptr_0x8 = 0;
-  this->m_short_0x4 = 0;
-  this->m_int_0x0 = DAT_802723D0;
-  this->m_uint_0xc = 1;
-  this->m_intptr_0x10 = (int *)0x1;
-  this->m_float_0x14 = 0.0f;
-  this->m_float_0x20 = 0.0f;
-  this->m_float_0x28 = 0.0f;
-  this->m_float_0x30 = 0.0f;
-  this->m_float_0x34 = 0.0f;
-  this->m_int_0x40 = -200;
-  this->m_voidptr_0x44 = (void *)0x0;
-  this->m_int_0x48 = 0;
-  void *mParentAudioInstance = param_2;
-  this->m_intptr_0x50 = 0;
-  this->m_unk_0x54 = 0;
-  this->m_float_0x58 = 1.0f;
-  this->m_unk_0x5c = 0;
-  this->m_unk_0x60 = 0;
-  this->m_unk_0x64 = 0;
-  this->m_unk_0x68 = 0;
-  this->m_float_0x6c =0.0f;
-  var1 = (ItemObject *)ItemInstancePairManager::FindItemObjectPtrByID((ItemInstancePairManager *)&DriverPointer__11AudioDriver->field_0x58,param_1);
-  if (var1 == (ItemObject *)0x0) {
-    var1 = new ItemObject(this);
-    var2 = AudioDriver::GetTypeFromCache(var3,param_1);
-    this->m_uint_0xc = var2;
-    AudioDriver *var3;
-    var1->m_itemobject_field_0x40 = var1->m_itemobject_field_0x40 + 1;
-    FUN_80147c84(var3,param_1);
-  }
-  else 
-    var1->m_itemobject_field_0x40 = var1->m_itemobject_field_0x40 + 1;
-  if (var1->m_itemobject_field_0x20 == 0x0 && var1->m_itemobject_field_0x40 != 0) 
-    if (_g_GameAllocator[0] == 0)
-      var4 = new int[4];
-    //else
-    //  var4 = void *_g_GameAllocator[4](int _g_GameAllocator[0] + int _g_GameAllocator[3],8);
-  
-  //else 
-  if (var1->m_itemobject_field_0x1c == 0x4) 
-    AudioInstance::PostLoadOperations(false);
-  return;
-};
-/*
-AudioInstance::AudioInstance(int param_1,void *param_2)
-{
-  
-  uint uVar2;
-  void *pvVar3;
-  char uVar4;
-  char *pcVar5;
-  int iVar6;
-  char uVar7;
-  AudioDriver *pAVar1;
-
-  int field_0x4 = 0;
-  float field_0x8 = 0.0;
-  pAVar1 = _DriverPointer__11AudioDriver;
-  float field_0x10 = 1;
-  int field_0x44 = 0xffffff38;
-  float field_0xa = 1.0f;
-  float field_0x14 = 0;
-  int field_0x18 = 0x3f800000;
-  float field_0x24 = 0.0f;
-  float field_0x2c = 0.0f;
-  float field_0x34 = 0.0f;
-  float field_0x38 = 0.0f;
-  float field_0x48 = 0.0f;
-  float field_0x4c = 0.0f;
-  uVar7 = ItemInstancePairManager::FindItemObjectPtrByID
-                    ((ItemInstancePairManager *)&pAVar1->field_0x68);
-  iVar6 = (int)((ulonglong)uVar7 >> 0x20);
-  pcVar5 = (char *)uVar7;
-  *(int *)&this->field_0xc = iVar6;
-  this->unk_item_object = new ItemObject(this);
-  else {
-    *(int *)(iVar6 + 0x34) = *(int *)(iVar6 + 0x34) + 1;
-  }
-  uVar2 = *(uint *)(*(int *)&this->field_0xc + 0x2c);
-  if ((uVar2 & 0x20) == 0) {
-    if ((uVar2 & 0x40) != 0) {
-      if (_g_GameAllocator == (uint *)0x0) {
-        pvVar3 = (void *)__nwa(8,pcVar5,(int)param_2);
-      }
-      else {
-        pvVar3 = _g_GameAllocator;
-      }
-      *(void **)&this[1].field_0x1c = pvVar3;
-      x_memset(pvVar3,0,8);
-    }
-  }
-  else {
-    if (_g_GameAllocator == (uint *)0x0) {
-      pvVar3 = (void *)__nwa(0x68,pcVar5,(int)param_2);
-    }
-    else {
-      pvVar3 = _g_GameAllocator;
-    }
-    *(void **)&this[1].field_0x1c = pvVar3;
-    x_memset(pvVar3,0,0x68);
-    *(int *)((int)pvVar3 + 0x1c) = 0x447a0000;
-    *(int *)((int)pvVar3 + 0x18) = 0x3f800000;
-  }
-  iVar6 = *(int *)&this->field_0xc;
-  if (*(int *)(iVar6 + 0x1c) == 0xff) {
-    *(char *)(iVar6 + 4) = 10;
-  }
-  else if (*(int *)(iVar6 + 4) == 10) {
-    PostLoadOperations(this,false);
-  }
-  return;
+// 0x8013BFD8 (252 bytes)
+AudioInstance::~AudioInstance() {
+    GAME_DELETE_BYTES(parms3D);
+    GAME_DELETE_BYTES(table);
+    GAME_DELETE_BYTES(voices);
 }
-  */
-//Destroy__13AudioInstanceFb
-//__dt__13AudioInstanceFv 
-//Play__13AudioInstanceFib 
-//StartPlayback__13AudioInstanceFb
-//PausePlayback__13AudioInstanceFv 
-//ResumePlayback__13AudioInstanceFv 
-//StopPlayback__13AudioInstanceFfb 
-//PlayInstancesAtStop__13AudioInstanceFv 
-void AudioInstance::PlayInstancesAtStop()
 
-{
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  AudioInstance *this_00;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  
-  uVar1 = m_uint_0xc + 28;
-  if ((uVar1 < 0x84) && (0x7f < uVar1)) {
-    iVar7 = m_uint_0xc + 0x30;
-    iVar5 = m_int_0x48;
-    iVar2 = iVar7 + 292;
-    iVar3 = iVar7 + 308;
-    iVar7 = iVar3 << 3;
-    iVar6 = iVar3 + 1;
-    iVar4 = m_uint_0xc + 0x1c;
-    if ((iVar4 == 0x81) || (iVar4 == 0x82)) {
-      iVar6 = iVar3 + 2;
-    }
-    if (0 < iVar2) {
-      do {
-        this_00 = *(AudioInstance **)(iVar5 + iVar7);
-        if ((this_00 != (AudioInstance *)0x0) &&
-           ((m_uint_0xc + 0x2c) & 0x10) != 0) {
-          AudioInstance::Play(-200,false);
+// 0x8013DAD4 (232 bytes): starts the items of a list that must play when the list stops
+void AudioInstance::PlayInstancesAtStop() {
+    switch (object->header.type) {
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131: {
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        int items = parms->NumberOfItems();
+        int variances = parms->NumberOfVariances();
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        int stride = variances + 1;
+        if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
+        stride *= sizeof(int);
+        int position = offset;
+        for (int i = 0; i < items; i++) {
+            AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + position);
+            if (instance && (instance->object->header.flags & ITEM_FLAG_16)) instance->Play(AUDIO_NO_CHANNEL, false);
+            position += stride;
         }
-        iVar7 = iVar7 + iVar6 * 4;
-        iVar2 = iVar2 + -1;
-      } while (iVar2 != 0);
     }
-  }
-  return;
+    }
 }
-//PurgePlaybackStatus__13AudioInstanceFv 
-//QueueInstance__13AudioInstanceFibPv 
-//PostLoadOperations__13AudioInstanceFb 
-//UpdateInstancePlayStatus__13AudioInstanceFv
-//PlayQueuedInstance__13AudioInstanceFv 
-//SetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEfb
-//SetVariance__13AudioInstanceFiiPib
-//fn_80141890 
-//RestoreDefaultModulatorValue__13AudioInstanceF13AAA_PARM_NAME 
-//fn_80141D88 
-//Set3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPvb
-//Get3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPv 
-//FillEligibleList__13AudioInstanceFv
-//FillPlayingList__13AudioInstanceFiPv 
-//ResetListContentsBasedOnVariance__13AudioInstanceFv 
-//InstanceWillLoopForever__13AudioInstanceFv 
-//IsNOTPrecacheCandidate__13AudioInstanceFv
-//AllPartsLoaded__13AudioInstanceFv 
-//GetProxyInstance__13AudioInstanceFv
-//fn_80143180
-//fn_80143324
-//fn_80143370
-//GetObjectStauts__13AudioInstanceFP16AAA_OBJECTSTATUS
-/* AudioInstance::GetObjectStauts(AAA_OBJECTSTATUS *) */
 
-char AudioInstance::GetObjectStauts(AAA_OBJECTSTATUS* param_1)
-
-{
-  unsigned int uVar1;
-  typedef char byte;
-  
-  uVar1 = 0;
-  if (this->mParentAudioInstance == 0) {
-    uVar1 = ((unsigned int)(byte)(((*(unsigned int *)&this->m_intptr_0x10 & 8) == 0) << 1) << 0x1c) >> 0x1d;
-    //uVar1 = (this->field_0x10 & 0x8) == 0;
-  }
-  param_1->field_0x0 = uVar1;
-  param_1->field_0x4 = (*(int *)&this->m_uint_0xc + 0x2c);
-  param_1->field_0x8 = (*(int *)&this->m_uint_0xc + 0x1c);
-  param_1->field_0xc = (*(int *)&this->m_uint_0xc + 0x28);
-  return 0;
+// 0x801425F4 (272 bytes): copies one part of the 3D parameters, or all of them
+int AudioInstance::Get3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* values) {
+    int result = AUDIO_OK;
+    ItemHeader* header = object->Info();
+    if (header->type == ITEM_INVALID) return AUDIO_INVALID_OBJECT;
+    if (!header->Is3D() || !parms3D) return AUDIO_NOT_3D;
+    switch (parm) {
+    case PARM_3D_2: x_memcpy_pointer(values, parms3D->fields40, 24); break;
+    case PARM_3D_REVERB: x_memcpy_pointer(values, &parms3D->reverb, 36); break;
+    case PARM_3D_4: x_memcpy_pointer(values, &parms3D->field64, 4); break;
+    case PARM_3D_DISTANCE: x_memcpy_pointer(values, &parms3D->minimumDistance, 16); break;
+    case PARM_3D_VELOCITY: x_memcpy_pointer(values, &parms3D->velocity, 12); break;
+    case PARM_3D_POSITION: x_memcpy_pointer(values, &parms3D->position, 12); break;
+    case PARM_3D_ALL: x_memcpy_pointer(values, parms3D, 104); break;
+    default: result = AUDIO_UNKNOWN_PARM; break;
+    }
+    return result;
 }
-//ResetListVariance__13AudioInstanceFv
-//IsEligible__13AudioInstanceFiP14VARIANCE_IDVALPUib 
-//BaseParentInstance__13AudioInstanceFv
 
-
-/* AudioInstance::BaseParentInstance(void)
-void AudioInstance::BaseParentInstance(void)
-
-{
-  AudioInstance *instance;
-  do {
-    instance = instance->field_0x50;
-  } while (instance != 0);
+// 0x80142DE8 (284 bytes): are the object and all items of a list loaded?
+bool AudioInstance::AllPartsLoaded() {
+    if (object->state != ITEM_LOADED) return false;
+    switch (object->header.type) {
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131:
+    case ITEM_TYPE_135:
+    case ITEM_LIST_138: {
+        char* numbers = reinterpret_cast<char*>(table);
+        DigitalParms* parms = object->parms;
+        int variances = parms->NumberOfVariances();
+        int stride = variances + 1;
+        int items = parms->NumberOfItems();
+        if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        stride *= sizeof(int);
+        for (int i = 0; i < items; i++) {
+            AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
+            if (instance && !instance->AllPartsLoaded()) return false;
+            offset += stride;
+        }
+    }
+    }
+    return true;
 }
- */
 
+// 0x80142F04 (260 bytes)
+bool AudioInstance::InstanceWillLoopForever() {
+    if (loops == 0) return true;
+    switch (object->header.type) {
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131:
+    case ITEM_TYPE_135: {
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        int variances = parms->NumberOfVariances();
+        int stride = variances + 1;
+        int items = parms->NumberOfItems();
+        if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        stride *= sizeof(int);
+        for (int i = 0; i < items; i++) {
+            AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
+            if (instance && instance->InstanceWillLoopForever()) return true;
+            offset += stride;
+        }
+    }
+    }
+    return false;
+}
+
+// 0x80143008 (256 bytes): a stream, or a list with a stream, cannot be loaded before it plays
+int AudioInstance::IsNOTPrecacheCandidate() {
+    switch (object->header.type) {
+    case ITEM_STREAM: return AUDIO_IS_STREAM;
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131: {
+        DigitalParms* parms = object->parms;
+        char* numbers = reinterpret_cast<char*>(table);
+        int variances = parms->NumberOfVariances();
+        int stride = variances + 1;
+        int items = parms->NumberOfItems();
+        if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
+        int offset = variances * sizeof(VARIANCE_IDVAL);
+        stride *= sizeof(int);
+        for (int i = 0; i < items; i++) {
+            AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
+            if (instance && instance->IsNOTPrecacheCandidate()) return AUDIO_IS_STREAM;
+            offset += stride;
+        }
+    }
+    }
+    return AUDIO_OK;
+}
+
+// 0x80143108 (120 bytes): the first item of the list at the top, for a list that plays its items one after the other
+AudioInstance* AudioInstance::GetProxyInstance() {
+    AudioInstance* base = BaseParentInstance();
+    if (base->object->header.type != ITEM_LIST_138 && base->object->header.type != ITEM_TYPE_135) return 0;
+    int* numbers = base->table;
+    DigitalParms* parms = base->object->parms;
+    int variances = parms->NumberOfVariances();
+    int stride = variances + 1;
+    switch (base->object->header.type) {
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_TYPE_135: stride++;
+    }
+    return reinterpret_cast<AudioInstance*>(numbers[variances * 2 + 0 * stride]);
+}
+
+// 0x80143324 (76 bytes)
+AudioInstance* ItemInstancePairManager::FindInstancePtrByID(int id) {
+    AudioInstance* instance = 0;
+    int index = FindItemOccurrenceIndex(id);
+    if (index >= 0) instance = pairs[index].Instance();
+    return instance;
+}
+
+// 0x80143370 (196 bytes): changes the volume to `value` in `time` seconds
+int AudioInstance::RampModulatorValue(AAA_PARM_NAME parm, float value, float time, bool) {
+    int result = AUDIO_OK;
+    if (time < 0.0f) time = 0.0f;
+    if (object->header.type == ITEM_INVALID) {
+        result = AUDIO_INVALID_OBJECT;
+    } else if (object->state != ITEM_LOADED) {
+        result = AUDIO_NOT_LOADED;
+    } else if (parm == PARM_VOLUME) {
+        fadeTarget = value;
+        fadeStep = value - ownVolume;
+        int updates = static_cast<int>(AudioDriver::DriverPointer->updateRate * time);
+        if (updates) fadeStep = (value - ownVolume) / updates;
+    } else {
+        result = AUDIO_BAD_PARM;
+    }
+    return result;
+}
+
+// 0x80143434 (84 bytes)
+int AudioInstance::GetObjectStauts(AAA_OBJECTSTATUS* status) {
+    status->isStopped = playState == PLAY_STOPPED && !(flags & INSTANCE_FLAG_8);
+    status->flags = object->header.flags;
+    status->type = object->header.type;
+    status->category = object->header.category;
+    return AUDIO_OK;
+}
+
+// 0x80143488 (108 bytes): after this, all items of the list fit
+void AudioInstance::ResetListVariance() {
+    int variances = object->parms->NumberOfVariances();
+    VARIANCE_IDVAL* variance = reinterpret_cast<VARIANCE_IDVAL*>(table);
+    for (int i = 0; i < variances; i++) variance[i].value = 0;
+}
+
+// 0x801434F4 (132 bytes): does an item with these values fit the variances? 0 fits every value, but not when `exact` is set.
+bool AudioInstance::IsEligible(int count, VARIANCE_IDVAL* variances, unsigned int* values, bool exact) {
+    if (count == 0 && exact) return false;
+    for (int i = 0; i < count; i++) {
+        if (!exact) {
+            if (variances[i].value != 0 && values[i] != 0 && variances[i].value != values[i]) return false;
+        } else {
+            if (variances[i].value == 0 || variances[i].value != values[i]) return false;
+        }
+    }
+    return true;
+}
+
+// 0x80143578 (20 bytes): the instance at the top
+AudioInstance* AudioInstance::BaseParentInstance() {
+    if (parent) return parent->BaseParentInstance();
+    return this;
+}

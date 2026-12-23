@@ -1939,3 +1939,16 @@ dtk does not pair them. Add the `lis` to `add_relocations` in `config/GJXP51/con
 
 **A `.data` claim that is too large.** `Split ... overlaps` or a cyclic link order for `.data` can come from another unit's claim. List which code reads the range:
 data follows the order of the code, so the readers show the true owner.
+
+## Walks over packed lists: levers from AudioInstance (2026-12-23)
+
+Evidence: [AudioInstance](../units/audioinstance/index.md).
+
+| Symptom | Verified source lever | Without it |
+| --- | --- | --- |
+| Tests for neighbouring values stay separate (`cmpwi 129; beq; cmpwi 130; beq`), ours is a range test | Read the value through an inline function in each test: `object->Info()->type == 129 \|\| object->Info()->type == 130`. The front end merges two direct member reads | `AllPartsLoaded` 47/71 |
+| `lwzx r3,base,offset`, and the offset grows by a saved step | A separate `offset` variable: `*(T**)(numbers + offset); offset += stride;`, with `stride *= sizeof(int)` as its own statement. An index expression becomes a pointer that is moved | `AllPartsLoaded` 4 bytes too long |
+| The offset is computed early and copied (`slwi r0; ... mr r31,r0`) | A second variable for the loop: `int position = offset;` | `PlayInstancesAtStop` 228 bytes, not 232 |
+| A pointer is in a saved register although no call follows its last use | A statement after the call used it and was deleted. Write the full computation, also the part that has no effect (here the item size, for item 0) | `GetProxyInstance` 29 instructions, not 30 |
+| A member is read again in both branches of `if (!allocator) ... else ...` | A macro instead of an inline function, so that the argument is evaluated in each branch | destructor 49/63 |
+| `andi.; mfcr; rlwinm` for one flag bit, ours is a shift and `xori` | Put the test in an `&&`: `status = state == 0 && !(flags & 8);` | `GetObjectStauts` 20 instructions, not 21 |

@@ -540,21 +540,60 @@ struct SequenceEntry {
 };
 
 // The values that SetModulatorValue changes. The parameters of a category use the first four.
-enum AAA_PARM_NAME { PARM_VOLUME = 0, PARM_PAN = 1, PARM_2 = 2, PARM_PITCH = 3 };
+enum AAA_PARM_NAME {
+    PARM_VOLUME = 0,
+    PARM_PAN = 1,
+    PARM_2 = 2,  // the pan position of a sound that has one
+    PARM_PITCH = 3,
+    PARM_LOOPS = 4,
+    PARM_5 = 5,
+    PARM_7 = 7,
+    PARM_8 = 8,
+    PARM_9 = 9,
+    PARM_11 = 11,
+    PARM_12 = 12,
+    PARM_ALL = 13
+};
+// The parts of Instance3DParms.
+enum AAA_3DPARM_NAME {
+    PARM_3D_POSITION = 0,
+    PARM_3D_VELOCITY = 1,
+    PARM_3D_2 = 2,         // fields40
+    PARM_3D_DISTANCE = 3,  // the four floats from minimumDistance
+    PARM_3D_4 = 4,         // field64
+    PARM_3D_REVERB = 5,    // the nine floats from reverb
+    PARM_3D_ALL = 7
+};
+struct AAA_OBJECTSTATUS {
+    int isStopped;
+    int flags;
+    int type;
+    int category;
+};
+// One value that selects the items of a list. id is what it means, 0 fits every value.
+struct VARIANCE_IDVAL {
+    int id;
+    int value;
+};
 
 // Results of the driver functions.
 enum AudioResult {
     AUDIO_OK = 0,
     AUDIO_FAILED = -1,
+    AUDIO_UNKNOWN_PARM = -4,
+    AUDIO_INVALID_OBJECT = -5,
     AUDIO_NO_ROOM = -6,
     AUDIO_READING_STOPPED = -100,
     AUDIO_BAD_ID = -101,
     AUDIO_NO_CHANNEL = -200,
+    AUDIO_NOT_PLAYING = -206,
     AUDIO_NOT_IN_QUEUE = -207,
+    AUDIO_NOT_LOADED = -208,
     AUDIO_TOO_MANY_USERS = -209,
     AUDIO_BAD_PARM = -304,
     AUDIO_BAD_CATEGORY = -306,
     AUDIO_ALREADY_LOADED = -307,
+    AUDIO_NOT_3D = -320,
     AUDIO_NOT_SUPPORTED = -600,
     AUDIO_IS_STREAM = -603
 };
@@ -584,8 +623,7 @@ enum PlayState {
 // One playing (or ready to play) sound.
 class AudioInstance : public CGameClassAllocator {
 public:
-    int field4;
-    int field8;
+    AudioTime time;      // 4
     ItemObject* object;  // 12
     unsigned int flags;  // 16
     union {
@@ -594,44 +632,68 @@ public:
         SequencePosition* sequence;  // for a list of streams that play one after the other
         InstanceList* children;      // for another list
     };
-    float field24;
+    // Volume, pan and pitch: the value that was set, and the value that includes the default of the object.
+    float ownVolume;    // 24
     float startVolume;  // 28
     float volume;       // 32
-    float field36;
-    float pan;  // 40
-    float field44;
-    float pitch;  // 48
-    float field52;
-    float field56;
-    int loops;  // 60
+    float ownPan;       // 36
+    float pan;          // 40
+    float ownPitch;     // 44
+    float pitch;        // 48
+    float parm11;       // 52
+    float parm12;       // 56
+    int loops;          // 60, 0 plays without end
     int loopsLeft;
-    int field68;
-    AudioInstance* list;  // 72
-    int playState;        // 76
-    AudioInstance* parent;
-    float fade84;
-    float fade88;
-    int fields92[4];
-    int copies;  // 108
-    Instance3DParms* parms3D;
+    int channel;  // 68, or AUDIO_NO_CHANNEL
+    union {
+        AudioInstance* list;  // 72, for a stream of a sequence: the list that owns it
+        int* table;           // for a list: the numbers from its file, first the variances (VARIANCE_IDVAL), then the items
+    };
+    int playState;          // 76
+    AudioInstance* parent;  // 80
+    float fadeTarget;       // 84, the volume at the end of a ramp
+    float fadeStep;         // 88, for each update of the driver
+    float parm7;            // 92
+    float parm8;            // 96
+    float parm9;            // 100
+    int field104;
+    int copies;                // 108
+    Instance3DParms* parms3D;  // 112
 
     AudioInstance(int id, void* parent);
-    void Destroy(bool deleteThis);
-    void StopPlayback(float fadeTime, bool now);
-    void SetModulatorValue(AAA_PARM_NAME parm, float value, bool now);
-    int GetModulatorValue(AAA_PARM_NAME parm, float* value);
-    int Restore3DDefaultModulatorValue(int parm);
-    void RestoreDefaultModulatorValue(int parm);
+    int Destroy(bool deleteThis);
+    ~AudioInstance();
+    int Play(int channel, bool);
+    int StartPlayback(bool);
+    int PausePlayback();
+    int ResumePlayback();
+    int StopPlayback(float fadeTime, bool now);
+    void PlayInstancesAtStop();
     void PurgePlaybackStatus();
-    AudioInstance* BaseParentInstance();
-    AudioInstance* GetProxyInstance();
+    void QueueInstance(int channel, bool, void*);
+    void PostLoadOperations(bool);
     int UpdateInstancePlayStatus();
     void PlayQueuedInstance();
-    void PostLoadOperations(bool);
-    void ResumePlayback();
-    void PausePlayback();
-    void StartPlayback(bool);
+    int SetModulatorValue(AAA_PARM_NAME parm, float value, bool now);
+    int SetVariance(int, int, int*, bool);
+    int GetModulatorValue(AAA_PARM_NAME parm, float* value);
+    int Restore3DDefaultModulatorValue(AAA_3DPARM_NAME parm);
+    int RestoreDefaultModulatorValue(AAA_PARM_NAME parm);
+    int Set3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* values, bool now);
+    int Get3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* values);
+    int FillEligibleList();
+    int FillPlayingList(int, void*);
+    void ResetListContentsBasedOnVariance();
+    bool AllPartsLoaded();
+    bool InstanceWillLoopForever();
     int IsNOTPrecacheCandidate();
+    AudioInstance* GetProxyInstance();
+    int fn_80143180(void* status);
+    int RampModulatorValue(AAA_PARM_NAME parm, float value, float time, bool now);
+    int GetObjectStauts(AAA_OBJECTSTATUS* status);
+    void ResetListVariance();
+    bool IsEligible(int count, VARIANCE_IDVAL* variances, unsigned int* values, bool exact);
+    AudioInstance* BaseParentInstance();
     int State() const { return playState; }
     void SetState(int newState) { playState = newState; }
     bool IsPlaying() const {
