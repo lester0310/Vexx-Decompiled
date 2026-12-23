@@ -15,6 +15,12 @@ int fn_80149028(AudioInstance*, int copy);  // PlatformPlaySound
 int fn_8014DD14(AudioInstance*);            // PlatformStreamIsReadyToPlay
 void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
 void SetListenerProperties(ItemObject*);
+int fn_8014A250(AudioInstance*);  // does the sound play?
+int fn_8014D754(AudioInstance*);
+int fn_8014DD54(AudioInstance*);
+void fn_8014D9A0(AudioInstance*);
+int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance*);
+void PlatformEndStream__FP13AudioInstance(AudioInstance*);
 void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 }
 
@@ -565,7 +571,394 @@ void AudioInstance::PurgePlaybackStatus() {
 
 // TODO 0x8013EDE0 (1564 bytes): PostLoadOperations__13AudioInstanceFb
 
-// TODO 0x8013F3FC (6752 bytes): UpdateInstancePlayStatus__13AudioInstanceFv
+// The next step of a volume ramp. `current` is the volume that the ramp changes.
+inline void AudioInstance::UpdateFade(const float& current) {
+    if (fadeStep != 0.0f) {
+        float rest = current - fadeTarget;
+        if (rest < 0.0f) rest = -rest;
+        float step = fadeStep;
+        if (step < 0.0f) step = -step;
+        if (rest < step) {
+            SetModulatorValue(PARM_VOLUME, fadeTarget, true);
+            fadeStep = 0.0f;
+        } else {
+            SetModulatorValue(PARM_VOLUME, current + fadeStep, true);
+        }
+    }
+}
+
+// Sets the time of the next start: now, and a delay with a random part.
+inline void AudioInstance::SetNextStart() {
+    float delay = RandomAround(parm8, parm9);
+    time = AudioDriver::m_FrameTime + delay;
+}
+
+// 0x8013F3FC (6752 bytes): moves the playback on, one call for each update of the driver. Returns 0 when the instance has stopped.
+int AudioInstance::UpdateInstancePlayStatus() {
+    switch (object->header.type) {
+    case ITEM_SAMPLE:
+    case ITEM_TYPE_16:
+    case ITEM_TYPE_64:
+        switch (playState) {
+        case PLAY_STATE_3:
+            if (AudioDriver::m_FrameTime >= time) {
+                if (fn_80149028(this, PLAY_ANY_COPY) == 0)
+                    playState = PLAY_PLAYING;
+                else
+                    playState = PLAY_STATE_8;
+            }
+            break;
+        case PLAY_PLAYING:
+            if (fn_8014D754(this)) playState = PLAY_STATE_5;
+            break;
+        case PLAY_STATE_5:
+            if (!fn_8014A250(this)) {
+                playState = PLAY_STATE_8;
+                PlatformAbortPlayBack__FP13AudioInstance(this);
+                AudioDriver::DriverPointer->CallBack_Ended(this);
+                if (fadeStep != 0.0f) {
+                    fadeStep = 0.0f;
+                    SetModulatorValue(PARM_VOLUME, fadeTarget, true);
+                }
+            } else {
+                UpdateFade(ownVolume);
+            }
+            break;
+        case PLAY_FADING:
+            if (fn_8014A250(this)) {
+                UpdateFade(ownVolume);
+                if (fadeStep == 0.0f) {
+                    playState = PLAY_STATE_8;
+                    PlatformAbortPlayBack__FP13AudioInstance(this);
+                    AudioDriver::DriverPointer->CallBack_Stopped(this);
+                    SetModulatorValue(PARM_VOLUME, startVolume, true);
+                }
+            } else {
+                playState = PLAY_STATE_8;
+                PlatformAbortPlayBack__FP13AudioInstance(this);
+                AudioDriver::DriverPointer->CallBack_Stopped(this);
+                fadeStep = 0.0f;
+                SetModulatorValue(PARM_VOLUME, startVolume, true);
+            }
+            break;
+        }
+        break;
+    case ITEM_STREAM:
+        switch (playState) {
+        case PLAY_STATE_3:
+            if (fn_8014DD54(this)) {
+                bool isNew = State() == PLAY_STOPPED || State() == PLAY_STATE_1;
+                if (fn_80149028(this, PLAY_ANY_COPY) == 0) {
+                    playState = PLAY_PLAYING;
+                    if (isNew) object->users++;
+                }
+            } else {
+                PlatformPumpStreamingSound__FP13AudioInstance(this);
+            }
+            break;
+        case PLAY_PLAYING:
+            if (fn_8014A250(this)) playState = PLAY_STATE_5;
+            break;
+        case PLAY_STATE_5:
+            if (!fn_8014A250(this)) {
+                playState = PLAY_STATE_8;
+                PlatformAbortPlayBack__FP13AudioInstance(this);
+                if (fadeStep != 0.0f) {
+                    fadeStep = 0.0f;
+                    SetModulatorValue(PARM_VOLUME, fadeTarget, true);
+                }
+                AudioDriver::DriverPointer->CallBack_Ended(this);
+            } else {
+                UpdateFade(ownVolume);
+                if (!PlatformPumpStreamingSound__FP13AudioInstance(this)) {
+                    if (loops == 0) {
+                        fn_8014D820(this);
+                        AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+                    } else if (loopsLeft && --loopsLeft) {
+                        fn_8014D820(this);
+                        AudioDriver::DriverPointer->AddRequest(DiskRequest(this));
+                    } else {
+                        PlatformEndStream__FP13AudioInstance(this);
+                    }
+                }
+            }
+            break;
+        case PLAY_FADING:
+            if (fn_8014A250(this)) {
+                UpdateFade(ownVolume);
+                if (fadeStep == 0.0f) {
+                    playState = PLAY_STATE_8;
+                    PlatformAbortPlayBack__FP13AudioInstance(this);
+                    SetModulatorValue(PARM_VOLUME, startVolume, true);
+                }
+                if (playState != PLAY_STATE_8) PlatformPumpStreamingSound__FP13AudioInstance(this);
+            } else {
+                playState = PLAY_STATE_8;
+                PlatformAbortPlayBack__FP13AudioInstance(this);
+                AudioDriver::DriverPointer->CallBack_Stopped(this);
+                SetModulatorValue(PARM_VOLUME, startVolume, true);
+                AudioDriver::DriverPointer->AudioInstance_CancelPendingDiskTransactions(this);
+                fadeStep = 0.0f;
+            }
+            break;
+        }
+        break;
+    case ITEM_LIST_138:
+        switch (playState) {
+        case PLAY_STATE_3:
+            if (AllPartsLoaded()) StartPlayback(false);
+            break;
+        case PLAY_STATE_5: {
+            UpdateFade(volume);
+            InstanceList* list = children;
+            if (!list || list->empty()) {
+                playState = PLAY_STATE_8;
+                AudioDriver::DriverPointer->CallBack_Ended(this);
+                if (list) {
+                    delete list;
+                    children = 0;
+                }
+            } else {
+                InstanceList::iterator entry = list->begin();
+                AudioInstance* instance = *entry;
+                if (!instance->UpdateInstancePlayStatus()) {
+                    if (instance->flags & INSTANCE_FLAG_8) {
+                        fn_8014D9A0(instance);
+                        instance->StartPlayback(false);
+                        instance->flags &= ~INSTANCE_FLAG_8;
+                    } else {
+                        list = children;
+                        if (list->size() == 1) {
+                            entry = list->begin();
+                            instance = *entry;
+                            if (instance->State() == PLAY_STOPPED || instance->State() == PLAY_STATE_8) list->clear();
+                        }
+                        if (list->empty()) {
+                            AudioInstance* proxy = GetProxyInstance();
+                            if (proxy != instance) PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, proxy);
+                            instance->PurgePlaybackStatus();
+                            PlatformAbortPlayBack__FP13AudioInstance(proxy);
+                            PlatformResetStreamState__FP13AudioInstance(proxy);
+                            playState = PLAY_STOPPED;
+                            delete list;
+                            children = 0;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case PLAY_FADING: {
+            InstanceList* list = children;
+            InstanceList::iterator entry = list->begin();
+            if (!(*entry)->UpdateInstancePlayStatus()) {
+                AudioInstance* proxy = GetProxyInstance();
+                entry = list->begin();
+                AudioInstance* instance = *entry;
+                AudioDriver::DriverPointer->AudioInstance_CancelPendingDiskTransactions(instance);
+                if (proxy != instance) PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, proxy);
+                instance->PurgePlaybackStatus();
+                PlatformAbortPlayBack__FP13AudioInstance(proxy);
+                PlatformResetStreamState__FP13AudioInstance(proxy);
+                playState = PLAY_STOPPED;
+                list->clear();
+                delete list;
+                children = 0;
+            }
+            break;
+        }
+        }
+        break;
+    case ITEM_TYPE_135:
+        switch (playState) {
+        case PLAY_STATE_3:
+            if (AudioDriver::m_FrameTime >= time && AllPartsLoaded()) {
+                QueueInstance(channel, false, 0);
+                time.SetSeconds(0.0f);
+                playState = PLAY_STATE_5;
+            }
+            break;
+        case PLAY_STATE_5: {
+            SequencePosition* position = sequence;
+            UpdateFade(volume);
+            if (position->instance->playState == PLAY_STATE_1)
+                position->instance->PlayQueuedInstance();
+            else
+                position->instance->UpdateInstancePlayStatus();
+            break;
+        }
+        case PLAY_FADING: {
+            AudioInstance* instance = sequence->instance;
+            if (!instance->UpdateInstancePlayStatus()) {
+                instance->playState = PLAY_STOPPED;
+                PurgePlaybackStatus();
+                PlatformAbortPlayBack__FP13AudioInstance(instance);
+                fadeStep = 0.0f;
+                SetModulatorValue(PARM_VOLUME, startVolume, true);
+                AudioDriver::DriverPointer->CallBack_Stopped(this);
+            }
+            break;
+        }
+        }
+        break;
+    case ITEM_LIST_128:
+    case ITEM_LIST_129:
+    case ITEM_LIST_130:
+    case ITEM_LIST_131:
+        switch (playState) {
+        case PLAY_STATE_3:
+            if (AudioDriver::m_FrameTime >= time) {
+                if (object->header.type == ITEM_LIST_128)
+                    QueueInstance(AUDIO_NO_CHANNEL, false, 0);
+                else
+                    QueueInstance(channel, false, 0);
+                if (copies == 1) time.SetSeconds(0.0f);
+                playState = PLAY_STATE_5;
+            }
+            break;
+        case PLAY_STATE_5: {
+            if (copies != 1 && parm8 != 0.0f) {
+                if (time != 0.0f && AudioDriver::m_FrameTime >= time) {
+                    QueueInstance(AUDIO_NO_CHANNEL, false, 0);
+                    if (loopsLeft > 1 || loops == 0)
+                        SetNextStart();
+                    else
+                        time.SetSeconds(0.0f);
+                    playState = PLAY_STATE_5;
+                } else if (time == 0.0f) {
+                    if (loopsLeft > 1 || loops == 0) SetNextStart();
+                }
+            }
+            InstanceList* list = PlayingItems();
+            UpdateFade(volume);
+            if (!list || list->empty()) {
+                if (object->header.type != ITEM_LIST_131) {
+                    delete list;
+                    children = 0;
+                }
+                if (loops > 1 || loops == 0) {
+                    if (time == 0.0f) {
+                        SetNextStart();
+                        playState = PLAY_STATE_3;
+                    }
+                } else {
+                    if ((object->header.flags & ITEM_FLAG_2) && (object->header.flags & ITEM_FLAG_1)) {
+                        ResetListVariance();
+                        ResetListContentsBasedOnVariance();
+                    }
+                    playState = PLAY_STATE_8;
+                }
+            } else {
+                InstanceList::iterator entry = list->begin();
+                bool waiting = false;
+                bool active = false;
+                while (!list->empty() && entry != list->end()) {
+                    AudioInstance* instance = *entry;
+                    if (instance->State() == PLAY_STATE_1 || instance->State() == PLAY_STATE_2) {
+                        if (instance->object->state != ITEM_LOADED && instance->object->state != ITEM_NOT_LOADED) {
+                            active = true;
+                        } else if (object->header.type != ITEM_LIST_131) {
+                            active = true;
+                            instance->PlayQueuedInstance();
+                        }
+                        waiting = true;
+                        ++entry;
+                    } else {
+                        int plays = instance->UpdateInstancePlayStatus();
+                        if (!plays) {
+                            instance->object->users--;
+                            list->erase(entry);
+                            entry = list->begin();
+                            instance->playState = PLAY_STOPPED;
+                            if (instance->flags & INSTANCE_DESTROY_AT_END) {
+                                instance->parent = 0;
+                                instance->Destroy(true);
+                            }
+                        } else {
+                            active = true;
+                            ++entry;
+                        }
+                    }
+                }
+                if (list->empty()) {
+                    if (object->header.type != ITEM_LIST_131) {
+                        delete list;
+                        children = 0;
+                    }
+                    if (loops) {
+                        loopsLeft--;
+                        if (loopsLeft > 0) {
+                            if (time == 0.0f) {
+                                SetNextStart();
+                                playState = PLAY_STATE_3;
+                            }
+                        } else {
+                            playState = PLAY_STATE_8;
+                            AudioDriver::DriverPointer->CallBack_Ended(this);
+                            if ((object->header.flags & ITEM_FLAG_2) && (object->header.flags & ITEM_FLAG_1)) {
+                                ResetListVariance();
+                                ResetListContentsBasedOnVariance();
+                            }
+                        }
+                    } else if (time == 0.0f) {
+                        SetNextStart();
+                        playState = PLAY_STATE_3;
+                    }
+                } else if (!active && waiting) {
+                    entry = list->begin();
+                    AudioInstance* instance = *entry;
+                    if (instance->object->state == ITEM_LOADED) {
+                        instance->PlayQueuedInstance();
+                    } else if (instance->object->state == ITEM_NOT_LOADED) {
+                        if (AudioDriver::DriverPointer->RoomForSoundMemory(instance->object->header.size) &&
+                            PlatformCheckRoom__FUi(instance->object->header.size)) {
+                            instance->object->state = ITEM_FIND_DATA;
+                            AudioDriver::DriverPointer->AddRequest(DiskRequest(instance));
+                        } else {
+                            instance->PlayQueuedInstance();
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case PLAY_FADING: {
+            InstanceList* list = PlayingItems();
+            if (!list || list->empty()) {
+                if (list && object->header.type != ITEM_LIST_131) {
+                    delete list;
+                    children = 0;
+                }
+                if (playState != PLAY_STOPPED) playState = PLAY_STATE_8;
+                AudioDriver::DriverPointer->CallBack_Stopped(this);
+                SetModulatorValue(PARM_VOLUME, startVolume, true);
+                if ((object->header.flags & ITEM_FLAG_2) && (object->header.flags & ITEM_FLAG_1)) {
+                    ResetListVariance();
+                    ResetListContentsBasedOnVariance();
+                }
+            } else {
+                InstanceList::iterator entry;
+                for (entry = list->begin(); entry != list->end(); ++entry) (*entry)->UpdateInstancePlayStatus();
+                entry = list->begin();
+                while (!list->empty() && entry != list->end()) {
+                    AudioInstance* instance = *entry;
+                    if (instance->playState == PLAY_STATE_8 || instance->playState == PLAY_STOPPED) {
+                        instance->object->users--;
+                        list->erase(entry);
+                        entry = list->begin();
+                        instance->playState = PLAY_STOPPED;
+                    } else {
+                        ++entry;
+                    }
+                }
+            }
+            break;
+        }
+        }
+        break;
+    }
+    return playState != PLAY_STOPPED && playState != PLAY_STATE_8;
+}
 
 // 0x80140E5C (592 bytes): the instance is now the first of its channel: starts it, or loads its data first
 void AudioInstance::PlayQueuedInstance() {

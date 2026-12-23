@@ -1301,6 +1301,10 @@
    "BaseParentInstance__13AudioInstanceFv"
   ],
   [
+   "CallBack_Ended__11AudioDriverP13AudioInstance",
+   "CallBack_Ended__11AudioDriverFP13AudioInstance"
+  ],
+  [
    "CallBack_Paused__11AudioDriverP13AudioInstance",
    "CallBack_Paused__11AudioDriverFP13AudioInstance"
   ],
@@ -1311,6 +1315,14 @@
   [
    "CallBack_Started__11AudioDriverP13AudioInstance",
    "fn_80147904"
+  ],
+  [
+   "CallBack_Stopped__11AudioDriverP13AudioInstance",
+   "fn_80147950"
+  ],
+  [
+   "Destroy__13AudioInstanceb",
+   "Destroy__13AudioInstanceFb"
   ],
   [
    "FindInstancePtrByID__23ItemInstancePairManageri",
@@ -1389,6 +1401,10 @@
    "RampModulatorValue__13AudioInstanceF13AAA_PARM_NAMEffb"
   ],
   [
+   "ResetListContentsBasedOnVariance__13AudioInstance",
+   "ResetListContentsBasedOnVariance__13AudioInstanceFv"
+  ],
+  [
    "ResetListVariance__13AudioInstance",
    "ResetListVariance__13AudioInstanceFv"
   ],
@@ -1407,6 +1423,10 @@
   [
    "StopPlayback__13AudioInstancefb",
    "StopPlayback__13AudioInstanceFfb"
+  ],
+  [
+   "UpdateInstancePlayStatus__13AudioInstance",
+   "UpdateInstancePlayStatus__13AudioInstanceFv"
   ],
   [
    "_._13AudioInstance",
@@ -1441,8 +1461,16 @@
    "fn_8024C610"
   ],
   [
+   "erase__t9AudioList1ZP13AudioInstanceGQ2t9AudioList1ZP13AudioInstance8iterator",
+   "fn_8024C6E4"
+  ],
+  [
    "push_back__t11AudioVector1Z11DiskRequestRC11DiskRequest",
    "fn_8024C43C"
+  ],
+  [
+   "size__Ct9AudioList1ZP13AudioInstance",
+   "fn_8024C770"
   ]
  ],
  "accum_timer.o": [

@@ -465,6 +465,18 @@ inline AudioTime operator+(const AudioTime& time, const float& seconds) {
     result.seconds += time.seconds + static_cast<int>(seconds);
     return result;
 }
+inline bool operator>=(const AudioTime& left, const AudioTime& right) {
+    if (left.seconds == right.seconds) return left.milliseconds >= right.milliseconds;
+    return left.seconds > right.seconds;
+}
+inline bool operator==(const AudioTime& time, const float& seconds) {
+    return time.seconds == static_cast<unsigned int>(seconds) &&
+           time.milliseconds == static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000);
+}
+inline bool operator!=(const AudioTime& time, const float& seconds) {
+    return time.seconds != static_cast<unsigned int>(seconds) ||
+           time.milliseconds != static_cast<short>(static_cast<short>(seconds * 1000.0f) % 1000);
+}
 inline bool operator>(const AudioTime& time, const float& seconds) {
     if (time.seconds < static_cast<unsigned int>(seconds)) return false;
     if (time.seconds > static_cast<unsigned int>(seconds)) return true;
@@ -668,6 +680,8 @@ enum PlayState {
     PLAY_STOPPED = 0,
     PLAY_STATE_1 = 1,
     PLAY_STATE_2 = 2,
+    PLAY_QUEUED = 1,
+    PLAY_QUEUED_AGAIN = 2,  // it already played, so it starts again
     PLAY_STATE_3 = 3,
     PLAY_PLAYING = 4,
     PLAY_STATE_5 = 5,
@@ -730,6 +744,8 @@ public:
     void QueueInstance(int channel, bool, void*);
     void PostLoadOperations(bool);
     int UpdateInstancePlayStatus();
+    inline void UpdateFade(const float& current);
+    inline void SetNextStart();
     void PlayQueuedInstance();
     int SetModulatorValue(AAA_PARM_NAME parm, float value, bool now);
     int SetVariance(int, int, int*, bool);
