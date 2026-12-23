@@ -1,10 +1,10 @@
 ---
 unit: game/collision_cylinder_damage_bridge
 symbol: collision_cylinder_damage_bridge
-status: near-match
-score: 21/22
+status: matched
+score: 22/22
 updated: 2026-12-22
-levers: []
+levers: [local const float declared one block earlier, named dot product]
 ---
 
 # collision_cylinder_damage_bridge
@@ -21,10 +21,10 @@ Ground info, octree collision part and sphere collision part.
   inline here. Written in that shape, with 241 combinations of vector subtraction, dot product, result test and early return: none
   changes the swap, best 62/71.
 
-## Blockers
-
-- `fn_801231F8`, f9/f10. The local allocator gives f10 to the shorter live range. After the first scheduling pass
-  `center.x` lives 5 instructions and `center.z` lives 4, so `center.z` goes first. A tie is enough for retail's choice, because
-  the lower number (`center.x`) wins it. Either of these gives a tie: the `start.y - center.y` subtraction is
-  scheduled before the load of `center.x` (now it has one cycle less priority), or one more instruction stands between the load of
-  `center.z` and its subtraction, such as the store of the x difference before the load of -0.0001f.
+- 2026-12-22: matched, 22/22, from playbook row "Two FPR quantities swap" (`fn_801ae710`). `const float limit = -0.0001f;` is declared
+  before the `if`, one block above its only use. The first scheduling pass then does not see the `lis` of the constant in the hot block, and
+  `local-alloc.c` (`update_equiv_regs`) puts it back just before the use. That is the one more instruction that `center.z` needed: the tie
+  gives f10 to `center.x`. The dot product also has to be a named variable, or the branch that clears the result becomes
+  `mfcr`/`rlwinm`. Not enough: single-pass loops around any part of the calculation (12 forms, none fixes the swap), or the limit as a
+  non-const local or a by-value parameter. The unit owns .rodata 0x8026E3C0-0x8026E48C, with two copies of the x_debug.hpp strings, so the
+  original most likely had three source files here.

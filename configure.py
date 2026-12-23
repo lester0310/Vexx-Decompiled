@@ -566,7 +566,7 @@ config.libs = [
             Object(Matching, "game/player_attack_end.cpp"),
             Object(Matching, "game/CActorAssociates.cpp"),
             Object(Matching, "game/CActorAssociates_destroy.cpp"),
-            Object(NonMatching, "game/collision_cylinder_damage_bridge.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/collision_cylinder_damage_bridge.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/CDamageInfo.cpp"),
             Object(NonMatching, "game/collision_spatial_traversal_suite.cpp"),
             Object(Matching, "game/collision_octree_might_touch.cpp"),

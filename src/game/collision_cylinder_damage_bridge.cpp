@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - ground info, and the octree and sphere collision parts
 // Range: 0x80122B8C - 0x80123678 (2796 bytes, 22 functions)
+// Built with -mps-float. Owns .rodata 0x8026E3C0-0x8026E48C.
 
 struct Vec3 {
     float x, y, z;
@@ -174,6 +175,10 @@ void __dt__11CGroundInfoFv(GroundInfo* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
+// String literals from x_debug.hpp. No function here reads them. Retail has a copy before the octree part and another
+// before the sphere part, so the original most likely had three source files here.
+extern const char lbl_8026E3C4[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+
 // 0x80122DA0: is the point between a floor and a ceiling of the octree?
 bool fn_80122DA0(OctreePart* self, const Vec3& point) {
     Octree* octree = self->octree;
@@ -250,7 +255,22 @@ bool fn_80123158(OctreePart* self, Vec3* nearest, const Vec3* point, float dista
     return found;
 }
 
-// 0x801231F8: collide a moving sphere with this sphere
+extern const char lbl_8026E420[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
+
+// Does the ray move into the sphere? A ray that does not move always counts.
+static inline bool isMovingInto(const Vec3& start, const Vec3& motion, const Vec3& center) {
+    bool into = true;
+    const float limit = -0.0001f;
+    if (motion.SquaredLength() > 0.0f) {
+        float approach = dot(motion, start - center);
+        if (approach >= limit)
+            into = false;
+    }
+    return into;
+}
+
+// 0x801231F8: CSphereCollisionPart::FindCollision, collide a moving sphere with this sphere.
+// The PS2 build has the second half as a function of its own, FinalizeRayCollisionWithSphere.
 int fn_801231F8(CollisionPart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
     SphereHit hitStorage;
     SphereHit& hit = hitStorage;
@@ -258,14 +278,10 @@ int fn_801231F8(CollisionPart* self, Collision* collision, const Vec3* start, co
     int found = fn_800B5188(&hit, start, motion, &center, self->radius + radius);
     if (found) {
         fn_8011B008(collision, &hit, 0);
-        bool blocked = true;
-        if (motion->SquaredLength() > 0.0f) {
-            if (dot(*motion, *start - center) >= -0.0001f)
-                blocked = false;
-        }
-        if (blocked)
+        bool into = isMovingInto(*start, *motion, center);
+        if (into)
             fn_8011B008(collision, collision->source, 0);
-        found = blocked;
+        found = into;
     }
     return found;
 }
@@ -342,4 +358,7 @@ bool fn_801235B0(SpherePart* self, Vec3* nearest, const Vec3* point, float dista
     }
     return found;
 }
+
+// No function here reads this constant: it belongs to a function that the original linker removed.
+extern const float lbl_8026E488 = 0.0f;
 }
