@@ -15,8 +15,9 @@ template <class T> struct Vector {
     T* capacity;
     int Size() const { return last - first; }
     unsigned int Count() const { return last - first; }
-    T* Begin() const { return first; }
-    T* End() const { return last; }
+    bool IsEmpty() const { return last <= first; }
+    T& operator[](int index) const { return first[index]; }
+    T& Back() const { return *(last - 1); }
 };
 
 // A link to an actor that is cleared when the actor is destroyed. Its members are out of line, in the container units.
@@ -65,6 +66,7 @@ struct ActorBase {
     char pad508[100];
 
     CActor* FirstChild() const { return childCount ? children : 0; }
+    bool IsInPortal() const { return order < 0; }
     bool IsAlive() const { return !(options & 0x2000); }
     bool IsDamagedBy(unsigned int kinds) const {
         bool damaged = true;
@@ -129,7 +131,8 @@ struct ActorTree {
 
 struct DeepIterator;
 extern "C" void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator*);
-extern "C" void fn_802256C0(DeepIterator*);     // CActorTree::CDeepIterator::operator++
+struct DeepIteratorAll;
+extern "C" void fn_802256C0(DeepIteratorAll*);     // CActorTree::CDeepIterator::operator++
 // Walks over all actors of a level, children included.
 struct DeepIterator {
     CActor* actor;
@@ -143,9 +146,17 @@ struct DeepIterator {
     void operator++() { __pp__Q210CActorTree18CConstDeepIteratorFv(this); }
 };
 
-struct DeepIteratorAll : DeepIterator {
-    DeepIteratorAll(CActor* first) : DeepIterator(first) {}
+struct DeepIteratorAll {
+    CActor* actor;
+    DeepIteratorAll(CActor* first) : actor(first) {}
+    bool HasMore() const {
+        bool more = true;
+        if (!actor)
+            more = false;
+        return more;
+    }
     void operator++() { fn_802256C0(this); }
+    CActor* operator*() const { return actor; }
 };
 
 struct PropBase { char pad0[100]; };
@@ -209,6 +220,12 @@ struct FragmentList {
     CActor** first;
     CActor** last;
     int Size() const { return last - first; }
+    CActor* operator[](int index) const { return first[index]; }
+    CActor* Get(int number) const {
+        if (number > Size())
+            return 0;
+        return (*this)[number - 1];
+    }
 };
 struct Particles;
 struct PostEffects;
@@ -299,7 +316,7 @@ struct FogManager : FogManagerBase {
 
 extern "C" {
 extern Game* _g_Game;
-void AddActor__6CLevelFP6CActorP6CActor(Level*, CActor*, CActor* parent);
+int AddActor__6CLevelFP6CActorP6CActor(Level*, CActor*, CActor* parent);
 void RemoveActor__6CLevelFP6CActor(Level*, CActor*);
 void Load__6CLevelFPCc(Level*, const char*);
 int LogWarning__5CGameFPCce(Game*, const char*, ...);

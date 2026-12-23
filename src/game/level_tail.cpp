@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Level.cpp, back part: the small CLevel functions that retail emits after the static initializer
-// Range: 0x80050620 - 0x80052340 (7456 bytes, 95 functions)
+// Range: 0x80050620 - 0x80052340 (7456 bytes, 84 functions)
 
 #include "game/level_tail_types.hpp"
 
@@ -54,7 +54,8 @@ struct ExpensiveTask {
     safe_ptr<CActor> owner;
     int priority;
     int hasOwner;
-    ExpensiveTask(SimpleTask* newTask, int newPriority, CActor* newOwner) : task(newTask) {
+    ExpensiveTask(SimpleTask* newTask, int newPriority, CActor* newOwner) {
+        task = newTask;
         owner.link(newOwner);
         priority = newPriority;
         hasOwner = newOwner != 0;
@@ -207,6 +208,11 @@ template <class T> inline bool Exists(T* pointer) {
     return exists;
 }
 
+inline void SendEvent(const ActorPtr& to, int event, const void* sender, const int& data) {
+    __rf__17safe_ptrCFv(&to)->HandleEvent(event, sender, &data);
+}
+inline void SendFocus(const ActorPtr& to, int focused) { SendEvent(to, 25, 0, focused); }
+
 extern "C" {
 void fn_80050620() {}
 
@@ -222,9 +228,9 @@ Vector3* ZAxis__6CLevelFv() { return &ZAxis; }
 void fn_80050654(Level* level) {
     fn_0x80224618(&level->endingActors, 15);
     fn_0x8022473C(&level->standbyChildren, 10);
-    level->particlesInitialized = 0;
     level->noParticles = 0;
     level->particlesEnabled = 0;
+    level->particlesInitialized = 0;
     Sounds* sounds = fn_80080D24(__nw__19CGameClassAllocatorUi(24));
     if (level->sounds)
         fn_80080D74(level->sounds, 3);
@@ -237,9 +243,9 @@ void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level* level, const char* t
     if (type) {
         Vector<const char**>& files = type->files;
         for (int i = 0; i < files.Size(); ++i) {
-            AddActorInstances__6CLevelFPCcPC6CActor(level, *files.first[i], parent);
+            AddActorInstances__6CLevelFPCcPC6CActor(level, *files[i], parent);
             if (level->loadState == 10)
-                break;
+                return;
         }
     }
 }
@@ -277,10 +283,9 @@ void CLevel_SetupActor() {}
 
 // CLevel::DeleteProps
 void fn_800508B0(Level* level) {
-    Vector<Prop*>& props = level->props;
-    while (props.last > props.first) {
-        Prop* prop = *(props.last - 1);
-        popProp(&props);
+    while (!level->props.IsEmpty()) {
+        Prop* prop = level->props.Back();
+        popProp(&level->props);
         CProp_RemoveRenderPlacement(prop, level);
         delete prop;
     }
@@ -307,9 +312,7 @@ void fn_80050998(Level* level, const char* fileName) {
 int fn_80050A00(const Level* level) { return level->cameras.Size(); }
 
 Camera* Camera__6CLevelCFi(const Level* level, int index) {
-    if (index >= 0 && index < level->cameras.Size())
-        return level->cameras.first[index];
-    return 0;
+    return index >= 0 && index < level->cameras.Size() ? level->cameras[index] : 0;
 }
 
 void CLevel_AddCamera(Level* level, Camera* camera) { AddOneCamera(level, camera); }
@@ -336,9 +339,7 @@ void CLevel_AddMicrophone(Level* level, Camera* camera) {
 int MicrophoneCount__6CLevelCFv(const Level* level) { return level->microphones.Size(); }
 
 Microphone* Microphone__6CLevelCFi(const Level* level, int index) {
-    if (index >= 0 && index < level->microphones.Size())
-        return level->microphones.first[index];
-    return 0;
+    return index >= 0 && index < level->microphones.Size() ? level->microphones[index] : 0;
 }
 
 // CLevel::RemoveMicrophone
@@ -378,8 +379,8 @@ void SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(Level* level, const void* i
     if (actor) {
         SetPosition__6CActorFRC7vector3(actor, position);
         SetTrackingId__6CActorFPCv(actor, id);
-        SpawnActor__6CLevelFP6CActorP6CActor(level, actor, parent);
     }
+    SpawnActor__6CLevelFP6CActorP6CActor(level, actor, parent);
 }
 
 CActor* SpawnActor__6CLevelFP6CActorP6CActor(Level* level, CActor* actor, CActor* parent) {
@@ -388,7 +389,7 @@ CActor* SpawnActor__6CLevelFP6CActorP6CActor(Level* level, CActor* actor, CActor
 }
 
 Prop* CreateProp__6CLevelCFPCc(const Level* level, const char* fileName) {
-    char path[256];
+    char path[260];
     Prop* prop = 0;
     GetDataFileName__5CGameCFPCcPc(_g_Game, fileName, path);
     ActorTypeInfo* type = (ActorTypeInfo*)FindType__14CActorTypeListCFPCc(_g_Game->actorTypes, path);
@@ -451,7 +452,7 @@ void fn_800510C0(Level* level, float seconds) {
 // CLevel::CleanUp
 void fn_80051134(Level* level) {
     for (unsigned int i = 0; i < level->endingActors.Count(); ++i) {
-        CActor* actor = level->endingActors.first[i];
+        CActor* actor = level->endingActors[i];
         RemoveActor__6CLevelFP6CActor(level, actor);
         delete actor;
     }
@@ -462,7 +463,7 @@ void fn_80051134(Level* level) {
 // CLevel::RenderProps
 int fn_800511E8(Level* level, Camera* camera) {
     int rendered = 0;
-    if (level->props.last > level->props.first && camera && lbl_8030A8BC.renderProps) {
+    if (!level->props.IsEmpty() && camera && lbl_8030A8BC.renderProps) {
         rendered = 1;
         fn_800EC928(level->propTree);
     }
@@ -479,7 +480,9 @@ void fn_8005124C(Level*, CActor* actor) {
 int fn_80051290(Level*, CActor**& it, QuickVector<CActor*>& actors) {
     int rendered = 0;
     CActor** end = actors.last;
-    while (it != end && (*it)->order < 0) {
+    while (it != end) {
+        if (!((*it)->order < 0))
+            break;
         rendered = 1;
         (*it)->Render();
         ++it;
@@ -559,9 +562,7 @@ void fn_800515DC(Level* level, Camera* camera) {
 
 // CLevel::RenderParticlesIfAppropriate
 void fn_8005163C(Level* level, Camera* camera) {
-    int pass = 0;
-    if (camera)
-        pass = camera->portalPass;
+    int pass = camera ? camera->portalPass : 0;
     if (pass == 0 || pass == 3) {
         CMaterialManager_DeferredPreRender(_g_pMaterialManager);
         CParticleContainer_Render(level->particles, 1);
@@ -579,15 +580,15 @@ void CLevel_SetupPostRenderSpecialEffects(Level* level, Camera* camera) {
 
 void CLevel_FinishPostRenderSpecialEffects() {
     fn_8007C0B0(_s_pPostProcessing__15CPostProcessing);
-    _s_pPostProcessing__15CPostProcessing->level = 0;
     _s_pPostProcessing__15CPostProcessing->camera = 0;
+    _s_pPostProcessing__15CPostProcessing->level = 0;
     fn_8007C208(_s_pPostProcessing__15CPostProcessing);
 }
 
 void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(Level* level) {
     fn_8007C15C(_s_pPostProcessing__15CPostProcessing);
-    _s_pPostProcessing__15CPostProcessing->level = 0;
     _s_pPostProcessing__15CPostProcessing->camera = 0;
+    _s_pPostProcessing__15CPostProcessing->level = 0;
     fn_8007C270(_s_pPostProcessing__15CPostProcessing);
     fn_8007B7EC(level->postEffects);
 }
@@ -627,8 +628,8 @@ int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const
                 int damageAttacker, int damageKind, const CActor* except) {
     int damaged = 0;
     for (DeepIteratorAll it(level->actors->First()); it.HasMore(); ++it) {
-        CActor* actor = it.actor;
-        if (actor != except && actor->IsAlive() && (actor != attacker ? damageOthers : damageAttacker) &&
+        CActor* actor = *it;
+        if (actor != except && actor->IsAlive() && ((actor != attacker && damageOthers) || (actor == attacker && damageAttacker)) &&
             (kinds == 0 || actor->IsDamagedBy(kinds))) {
             damaged = 1;
             DamageInfo damage;
@@ -678,7 +679,7 @@ int PlayerCount__6CLevelCFv(const Level* level) { return level->players.Size(); 
 CActor* Player__6CLevelCFi(const Level* level, int index) {
     CActor* player = 0;
     if (index >= 0 && index < level->players.Size())
-        player = level->players.first[index];
+        player = level->players[index];
     return player;
 }
 
@@ -711,7 +712,7 @@ void fn_80051EB4(Level* level, const char* fileName) {
 
 // CLevel::IsEmpty
 bool fn_80051F54(const Level* level) {
-    return level->actors->count == 0 && level->children.last <= level->children.first;
+    return level->actors->count == 0 && level->children.IsEmpty();
 }
 
 // CLevel::ActivateTimeWarp
@@ -749,10 +750,7 @@ void fn_800520A0(Level* level) {
 // CLevel::SetCurrentFragmentNumber
 void fn_800520CC(Level* level, int number) {
     level->fragmentNumber = number;
-    CActor* fragment = 0;
-    if (number)
-        fragment = number > level->fragments->Size() ? 0 : level->fragments->first[number - 1];
-    level->fragment = fragment;
+    level->fragment = number ? level->fragments->Get(number) : 0;
 }
 
 int AddFragment__6CLevelFP6CActorPCcPCci(Level* level, CActor* actor, const char* nickName, const char* name, int active) {
@@ -785,14 +783,10 @@ void fn_80052234(Level* level, CActor* actor, int notify) {
     previous = focus;
     focus.link(actor);
     if (notify) {
-        if (previous.Exists()) {
-            int gained = 0;
-            __rf__17safe_ptrCFv(&previous)->HandleEvent(25, 0, &gained);
-        }
-        if (focus.Exists() && actor == focus) {
-            int gained = 1;
-            __rf__17safe_ptrCFv(&focus)->HandleEvent(25, 0, &gained);
-        }
+        if (previous.Exists())
+            SendFocus(previous, 0);
+        if (focus.Exists() && actor == focus)
+            SendFocus(focus, 1);
     }
 }
 }
