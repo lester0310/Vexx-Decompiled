@@ -181,81 +181,6 @@
    "CMemoryUnitManager::SetBrowserTitleText"
   ]
  ],
- "actor_skeletal_anim_tail_suite.o": [
-  [
-   "__12WidgetObjectUiPCc",
-   "fn_800EF9AC"
-  ],
-  [
-   "__12WidgetObjectPCcN21",
-   "fn_800EFAD4"
-  ],
-  [
-   "__11AlphaObject",
-   "fn_800F3958"
-  ],
-  [
-   "__10MeshObject",
-   "fn_800FB484"
-  ],
-  [
-   "_vt.11AlphaObject",
-   "lbl_802AF370"
-  ],
-  [
-   "_vt.10MeshObject",
-   "lbl_802AF430"
-  ],
-  [
-   "empty__Q25x_std102list",
-   "empty__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
-  ],
-  [
-   "__4TextRC6String",
-   "__ct__Q25x_std6stringFRCQ25x_std6string"
-  ],
-  [
-   "__4TextPCc",
-   "__ct__Q25x_std6stringFPCc"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "__apl__4Textc",
-   "__apl__Q25x_std6stringFc"
-  ],
-  [
-   "size__Q25x_std102list",
-   "size__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
-  ],
-  [
-   "CPrecisePathFollower__IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
-  ],
-  [
-   "__10MeshObjectPC12MeshResource",
-   "fn_800FB14C"
-  ],
-  [
-   "_._10MeshObject",
-   "fn_800FB4DC"
-  ],
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "__static_initialization_and_destruction_0",
-   "fn_800F30F4"
-  ],
-  [
-   "_GLOBAL_.I.lbl_8030A0A8",
-   "fn_800F392C",
-   "ctor"
-  ]
- ],
  "mesh_animation_defaults.o": [
   [
    "SetAnimation__5CMeshRCi",
@@ -7126,6 +7051,114 @@
   [
    "Unload__10CTextGroup",
    "CTextGroup::Unload"
+  ]
+ ],
+ "spring_manager.o": [
+  [
+   "empty__Q25x_std102list",
+   "empty__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
+  ],
+  [
+   "size__Q25x_std102list",
+   "size__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
+  ]
+ ],
+ "spring_system.o": [
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ]
+ ],
+ "widget.o": [
+  [
+   "__12WidgetObjectUiPCc",
+   "fn_800EF9AC"
+  ],
+  [
+   "__12WidgetObjectPCcN21",
+   "fn_800EFAD4"
+  ],
+  [
+   "__4TextRC6String",
+   "__ct__Q25x_std6stringFRCQ25x_std6string"
+  ],
+  [
+   "__4TextPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "__apl__4Textc",
+   "__apl__Q25x_std6stringFc"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800F30F4"
+  ]
+ ],
+ "alpha_manager.o": [
+  [
+   "__11AlphaObject",
+   "fn_800F3958"
+  ],
+  [
+   "_vt.11AlphaObject",
+   "lbl_802AF370"
+  ],
+  [
+   "SetBlinkingStatus__13CAlphaManageri",
+   "CAlphaManager::SetBlinkingStatus"
+  ]
+ ],
+ "skeleton.o": [
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "CPrecisePathFollower__IsEmpty",
+   "CPrecisePathFollower::IsEmpty"
+  ]
+ ],
+ "anim_geometry.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "mesh.o": [
+  [
+   "__10MeshObject",
+   "fn_800FB484"
+  ],
+  [
+   "_vt.10MeshObject",
+   "lbl_802AF430"
+  ],
+  [
+   "__10MeshObjectPC12MeshResource",
+   "fn_800FB14C"
+  ],
+  [
+   "_._10MeshObject",
+   "fn_800FB4DC"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "video_actor.o": [
+  [
+   "ParseProperty__11CVideoActorP6Parser",
+   "CVideoActor::ParseProperty"
+  ],
+  [
+   "Initialize__11CVideoActor",
+   "CVideoActor::Initialize"
+  ],
+  [
+   "Render__11CVideoActor",
+   "CVideoActor::Render"
   ]
  ]
 }

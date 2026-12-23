@@ -1,0 +1,1416 @@
+// Skeletal animation streams, animation timers, widgets and geometry, 0x800EC998 - 0x800FB89C.
+struct Matrix4;
+struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
+struct Mesh {
+    char field0[88];
+    virtual void destroy();
+    virtual void update(float seconds, float* from, float* to);
+    virtual void render(const Matrix4& matrix, float alpha);
+#define UNUSED4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+    virtual void a0(); virtual void a1(); virtual void a2();
+    virtual int materialIndex(int part);
+    UNUSED4(b) UNUSED4(c)
+    virtual void setAnimation(const AnimationData& data);
+    virtual void d1(); virtual void d2(); virtual void d3();
+    UNUSED4(e)
+    virtual void f0(); virtual void f1();
+    virtual void loadAnimations(const void* streams);
+    virtual void f3();
+    virtual void hotPoint(int index, Matrix4& result) const;
+    virtual void collisionHotPoint(int index, Matrix4& result) const;
+    virtual void bindMatrix(int index, Matrix4& result) const;
+    virtual void boneMatrixAtTime(Matrix4& result, int bone, float time, int flags) const;
+    UNUSED4(g) UNUSED4(h)
+    virtual void g8();
+    virtual void initializeOverrideTable() const;
+    virtual void initializeOverride(int bone, void* callback, const Matrix4& matrix, void* context, int flags) const;
+    virtual void deactivateOverride(int bone) const;
+    virtual void activateOverride(int bone) const;
+    virtual int isOverrideActive(int bone) const;
+    virtual void forceMaterial(int material);
+    virtual int material();
+};
+struct Parser;
+struct Substitution;
+class CWidget { public: void AddTextSubstitution(Substitution*); void End(); bool ParseProperty(Parser*); };
+extern "C" {
+void __builtin_delete(void*);
+const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
+}
+struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
+struct Allocator { Allocator() {} };
+extern "C" const char* m_EmptyData__Q25x_std6string;
+struct String;
+extern "C" void Delete__Q25x_std6stringFv(String*);
+struct String {
+    const char* data;
+    int length() const { return ((const int*)data)[-2]; }
+    void destroy() { if (data != m_EmptyData__Q25x_std6string) Delete__Q25x_std6stringFv(this); }
+};
+struct GeometryHolder { void* field0; Mesh* mesh; };
+struct ActorPhysics { char field0[28]; Vector3 velocity;  void setVelocity(const Vector3& value) { velocity = value; } };
+struct ActorPassengers { char field0[32]; int count; };
+struct Actor {
+    char field0[41];
+    signed char order;
+    char field2A[8];
+    unsigned char matrixDirty;
+    unsigned options;
+    char field38[16];
+    Vector3 position;
+    int field54;
+    struct ActorLevel* level;
+    char field5C[24];
+    const char* name;
+    int field78;
+    Actor* parent;
+    char field80[16];
+    GeometryHolder* geometry;
+    Vector3 size;
+    char fieldA0[116];
+    ActorPhysics* physics;
+    int field118;
+    Vector3 delta;
+    char field128[96];
+    float world[16];
+    char field1C8[64];
+    ActorPassengers* passengers;
+    char field20C[84];
+    const void* methods;
+    inline void setVelocity(const Vector3& value);
+    void setDelta(const Vector3& value) { delta = value; }
+    int passengerCount() const { int count = 0; if (passengers) count = passengers->count; return count; }
+    inline void refreshMatrix();
+};
+extern "C" {
+Actor* __ct__6CActorFv_800BA1C4(Actor*);
+Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
+void __dt__6CActorFv(Actor*, int);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor*, int);
+void Setup__6CActorFv(Actor*);
+int fn_800C9194(Actor*, Parser*);
+int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
+void* __nw__FUi(unsigned);
+void __as__Q25x_std6stringFPCc(String*, const char*);
+extern void* _g_Game;
+}
+struct Layer;
+struct Widget;
+struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first() const { return count ? firstChild : 0; } Widget* last() const { return count ? lastChild : 0; } };
+struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
+struct Vector2 { float x, y; Vector2() {} inline Vector2(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
+extern "C" {
+int fn_800D2424(void*);
+int fn_800D2454(void*);
+void* fn_802454F4(void*, float, float);
+}
+inline Vector2::Vector2(float a, float b) { fn_802454F4(this, a, b); }
+struct Point3 { float x, y, z; };
+struct WidgetMethods {
+    char field0[608];
+    virtual const void* type();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void refresh();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    virtual void v70();
+    virtual void v71();
+    virtual void v72();
+    virtual void v73();
+    virtual void v74();
+    virtual void v75();
+    virtual void v76();
+    virtual void v77();
+    virtual void v78();
+    virtual void v79();
+    virtual void v80();
+    virtual void v81();
+    virtual void v82();
+    virtual void v83();
+    virtual void v84();
+    virtual void v85();
+    virtual void v86();
+    virtual void v87();
+    virtual void v88();
+    virtual void v89();
+    virtual void v90();
+    virtual void v91();
+    virtual void v92();
+    virtual void v93();
+    virtual void v94();
+    virtual void v95();
+    virtual void v96();
+    virtual void v97();
+    virtual int up();
+    virtual int down();
+    virtual int left();
+    virtual int right();
+    virtual int activate();
+    virtual int moveNext();
+    virtual int movePrevious();
+    virtual int accept();
+    virtual void cancel();
+    virtual int buttonsPressed(unsigned pressed, unsigned held);
+    virtual int buttonsReleased(unsigned released, unsigned held);
+    virtual int gotFocus();
+    virtual int losingFocus();
+    virtual void finalize();
+};
+struct AutoRepeat { unsigned field0; float delay, factor, least; int count; float time, next; };
+struct Substitution { int field0; String from, to; };
+struct SubstitutionList {
+    int allocator;
+    Substitution **first, **last, **capacity;
+    Substitution** const& begin() const { return first; }
+    Substitution** const& end() const { return last; }
+    bool empty() const { return !(end() > begin()); }
+    bool any() const { return last > first; }
+    bool none() const { return last <= first; }
+    int filled() const { return last > first; }
+    int size() const { return last - first; }
+    Substitution*& back() { return last[-1]; }
+    void pop();
+};
+struct SpriteImage { int id, width, height; };
+struct DeletableSprite {
+    int field0; SpriteImage* images; int field8, fieldC, image, field14; char field18[40]; int field40; char field44[8];
+    virtual void destroy(int flags); virtual void s2(); virtual void s3();
+    virtual int load(int flags, const char* name);
+    virtual void move(float x, float y);
+    virtual void resize(float x, float y);
+    const SpriteImage& at(int i) const { return images[i]; }
+    const SpriteImage& current() const { return at(image); }
+    bool valid() const { bool ok = false; if (image >= 0 && current().id != -1) ok = true; return ok; }
+    void size(int* w, int* h) const {
+        bool ok = valid();
+        *w = 1;
+        *h = 1;
+        if (ok) { *w = current().width; *h = current().height; }
+    }
+};
+struct Widget {
+    char field0[32];
+    Widget *next, *previous;
+    char field28[4];
+    signed char field2C, field2D;
+    unsigned char active;
+    char field2F[21];
+    unsigned options;
+    float left, top, front; char field54[4];
+    Layer* layer;
+    char field5C[23];
+    signed char drawOrder;
+    char field74[8];
+    Widget* parent;
+    char field80[4];
+    WidgetChildren children;
+    char field90[4];
+    union { struct { float scaleX, scaleY, scaleZ; }; Point3 size3; };
+    char fieldA0[392];
+    int inputMode;
+    char field22C[52];
+    const void* methods;
+    int field264, field268;
+    int finalized, field270;
+    float age;
+    unsigned state;
+    int field27C; unsigned char players; char field281[3]; int alignX, alignY;
+    int (*callback)(Widget*);
+    Vector2 size;
+    Vector2 position, anchor;
+    String text;
+    unsigned textId;
+    int field2B0;
+    int history;
+    int field2B8;
+    SubstitutionList substitutions;
+    DeletableSprite* sprite;
+    float letterX, letterY, shadowX, shadowY; Vector2 shown;
+    float margins[4];
+    int style;
+    ByteColor background, color, shade, shadow;
+    AutoRepeat* repeat;
+    float x, y, width, height, alpha; Vector2 scale;
+    int font;
+    ByteColor textColor, shadeColor;
+    Widget* focus;
+    String spriteName;
+    bool in(unsigned mask) const { return (state & mask) != 0; }
+    bool isB(unsigned mask) const { return (state & mask) != 0; }
+    int isC(unsigned mask) const { int r = 0; if (state & mask) r = 1; return r; }
+    Widget* first() const { return children.first(); }
+    int focusable() const { int can = 0; if (active && in(1)) can = 1; return can; }
+    int usesInput1() { int uses = 0; if (inputMode && fn_800D2424(this)) uses = 1; return uses; }
+    int usesInput2() { int uses = 0; if (inputMode && fn_800D2454(this)) uses = 1; return uses; }
+    int accepts(int player) const { int r = 0; if (!player || !players || ((players >> (player - 1)) & 1)) r = 1; return r; }
+    const Point3& Scale() const { return size3; }
+    Widget* after() const { return next; }
+    int hasSprite() const { int has = 1; if (!sprite) has = 0; return has; }
+    Widget* before() const { return previous; }
+    WidgetMethods* call() { return (WidgetMethods*)this; }
+};
+extern "C" {
+void fn_80245328(void*, int);
+int fn_80245528(void*, Substitution* const*);
+void fn_80245598(SubstitutionList*);
+void fn_800D6450(Widget*, int);
+void End__6CActorFv(Widget*);
+void fn_800F3618(Widget*, Widget*);
+Widget* fn_800F1DD0(Widget*, Widget*, int);
+extern const char lbl_802AEFE8[], lbl_802AF370[], lbl_8026A6D8[];
+extern char lbl_802A633C[];
+}
+// A color counts as unset while its red, green and blue are zero.
+inline int unset(ByteColor color) { return color.r == 0 && color.g == 0 && color.b == 0; }
+inline void SubstitutionList::pop() { fn_80245598(this); }
+struct Layer { char field0[172]; WidgetChildren* actors; char fieldB0[256]; float brightness; char field1B4[8]; Widget* root; };
+struct JoystickState { char field0[24]; unsigned held; char field1C[4]; unsigned pressed, released; char field28[44]; };
+struct Joystick { int field0, index; Joystick() {} Joystick(int i) : index(i) {}
+    unsigned held() const; unsigned pressed() const; unsigned released() const; };
+extern "C" {
+void* fn_80082E20(void*);
+void* __ct__12CHistoryItemFv(void*);
+void* fn_80245500(void*, const Allocator&);
+void fn_800D2FEC(void*, float, float, float);
+void fn_800BCCFC(void*);
+void Update__6CActorFf(void*, float);
+const Joystick& fn_800D5F8C(void*);
+void fn_800F0698(Widget*, float, Joystick);
+Widget* fn_800F1EDC(Widget*, Widget*, int);
+extern JoystickState lbl_8031FB30[];
+}
+inline unsigned Joystick::held() const { return lbl_8031FB30[index].held; }
+inline unsigned Joystick::pressed() const { return lbl_8031FB30[index].pressed; }
+inline unsigned Joystick::released() const { return lbl_8031FB30[index].released; }
+static inline float larger(float a, float b) { return b >= a ? b : a; }
+struct ActorPart { char field0[608];
+    ActorPart() { __ct__6CActorFv_800BA1C4((Actor*)this); }
+    ActorPart(const char* a, const char* b, const char* c) { __ct__6CActorFPCcPCcPCc_800BA2D4((Actor*)this, a, b, c); } };
+struct OwnedString { const char* data; OwnedString() : data(m_EmptyData__Q25x_std6string) {} };
+struct TextId { int fields[2]; TextId() { fn_80082E20(this); } };
+struct HistoryItem { int fields[2]; HistoryItem() { __ct__12CHistoryItemFv(this); } };
+struct OwnedList { int fields[4]; OwnedList() { fn_80245500(this, Allocator()); } };
+struct OwnedSprite { void* sprite; OwnedSprite() : sprite(0) {} };
+struct WidgetObject : ActorPart {
+    const void* methods;
+    char field264[68];
+    OwnedString text;
+    TextId textId;
+    HistoryItem history;
+    OwnedList substitutions;
+    OwnedSprite sprite;
+    char field2D0[24];
+    Vector2 margins[2];
+    char field2F8[68];
+    OwnedString spriteName;
+    WidgetObject(unsigned state, const char* text);
+    WidgetObject(const char* a, const char* b, const char* c);
+    Widget* self() { return (Widget*)this; }
+};
+struct FontMetrics { char field0[524]; float lineHeight; };
+struct Font { char field0[16]; FontMetrics* metrics; };
+struct FontManager { int field0; Font** fonts; Font*& get(int i) const { return fonts[i]; } inline Font* find(int i); };
+struct LevelStack { int field0; Layer **first, **last; Layer* top() const { return last > first ? last[-1] : 0; }
+    int isTop(const Layer* layer) const {
+        return layer == top();
+    } };
+struct Game { char field0[8]; LevelStack levels; char field14[144]; FontManager* fontManager; char fieldA8[8]; void* histories; char fieldB4[16]; void* texts; char fieldC8[16]; void* language; };
+struct TypeInfo { const TypeInfo* parent; };
+struct DeepIterator { Widget* node; DeepIterator(Widget* widget) : node(widget) {} DeepIterator(const WidgetChildren& list) : node(list.first()) {}
+    bool operator!=(const DeepIterator& other) const { return node != other.node; }
+    bool more() const { return node != 0; } Widget* get() const { return node; }
+    DeepIterator& operator++();
+    void next(); };
+struct ListIterator { Widget* node; ListIterator(Widget* widget) : node(widget) {} void next() { node = node->next; } void previous() { node = node->previous; } bool more() const { return node != 0; } Widget* get() const { return node; } };
+extern "C" struct Font* fn_802454E8(FontManager*);
+inline Font* FontManager::find(int i) { if (!i) return fn_802454E8(this); return get(i); }
+#define GAME (*(Game**)&_g_Game)
+class CGame { public: int ScreenWidth(); int ScreenHeight(); };
+extern "C" {
+char* x_strchr__FPCcc(const char*, int);
+float fn_800B2B70(Font*, const char*, int);
+float fn_800B2A1C(Font*, const char*);
+float fn_800D6A94(void*);
+char* fn_800F07F0(const Widget*);
+Vector2 fn_800F1C08(const Widget*, int);
+Widget* fn_800F3798(const Widget*, unsigned);
+int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
+void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator*);
+int fn_8004671C(void*, int);
+char* fn_80082BD8(void*, unsigned);
+char* fn_80083B70(const void*, const char*);
+extern ByteColor lbl_8030A0A8, lbl_8030A0AC, lbl_8030A0B0;
+}
+inline void DeepIterator::next() { __pp__Q210CActorTree18CConstDeepIteratorFv(this); }
+static inline int isWidget(Widget* actor) {
+    int result = 0;
+    const TypeInfo* own = (const TypeInfo*)actor->call()->type();
+    const TypeInfo* type = (const TypeInfo*)lbl_802A633C;
+    if (type == own || (own && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(type, own->parent))) result = 1;
+    return result;
+}
+static inline Widget* asWidget(Widget* actor) { if (actor && isWidget(actor)) return actor; return 0; }
+extern "C" {
+void fn_80011F2C(int);
+void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
+void fn_800F0EC0(Widget*, int);
+void fn_800F08A0(Widget*, const char*, ByteColor, float, float, ByteColor);
+void fn_800C9084(Widget*);
+void fn_800B26CC(Font*, const char*, int, int, int, int, float, float, float, float);
+void fn_80130224(DeletableSprite*, float);
+void fn_801302F4(DeletableSprite*, float, float, float, float);
+void* fn_8012FF64(void*, int);
+unsigned find_last_of__Q25x_std6stringCFPCcUi(const String*, const char*, unsigned);
+void insert__Q25x_std6stringFUiPCc(String*, unsigned, const char*);
+void insert__Q25x_std6stringFUiUic(String*, unsigned, unsigned, char);
+extern unsigned npos__Q25x_std6string;
+struct Language { char field0[8]; const char* name; };
+const Language* fn_80126BEC(void*);
+const char* DataFileName__5CGameCFPCc(void*, const char*);
+extern int (*_STDIO_FileExists)(const char*);
+extern int lbl_8030A908, lbl_802A6338;
+}
+struct PrintParameters {
+    int flags; float x, y; int count; ByteColor color; float scaleX, scaleY; int field1C[5]; const void* layer; ByteColor shade; int field38[2];
+};
+struct Parser {
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual const char* value(); virtual int is(const char* name);
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void read(float* value); virtual void read(unsigned* value);
+    void read(ByteColor& color);
+};
+extern "C" {
+void fn_800B2334(Font*, const char*, const PrintParameters*);
+void fn_800825F8(String*);
+int fn_800827C4(void*, Parser*, const char*, const char*);
+int fn_80083B38(Parser*);
+int fn_80083AB0(Parser*);
+Substitution* fn_80083A3C(void*);
+void fn_80083A60(Substitution*, Parser*);
+int fn_80124384(FontManager*, const char*);
+int fn_80045EFC(void*, Parser*, const char*, const char*);
+int x_strlen__FPCc(const char*);
+extern const char lbl_8026A44C[], lbl_8026A478[], lbl_8026A4B8[], lbl_8026A5A8[], lbl_8026A5B0[], lbl_8026A5B8[], lbl_8026A5C0[], lbl_8026A5C8[], lbl_8026A5D0[], lbl_8026A5D8[], lbl_8026A5E0[], lbl_8026A5E8[], lbl_8026A5F0[];
+}
+// A color in one word, red in the low byte.
+struct PackedColor : ByteColor {
+    PackedColor(unsigned v) { r = v; g = v >> 8; b = v >> 16; a = v >> 24; }
+};
+inline void Parser::read(ByteColor& color) {
+    unsigned packed;
+    read(&packed);
+    color = PackedColor(packed);
+}
+extern "C" {
+void fn_800F3494(Widget* self);
+Widget* fn_800F35E0(const Widget* self);
+void fn_800F388C(Widget* self);
+
+// 0x800EF804 CWidget::Initialize
+void SuppressParticles__6CActorFi(void*, int);
+void fn_800EF804(Widget* self) {
+    self->field268 = 0;
+    self->field270 = 0;
+    self->finalized = 0;
+    self->age = 0.0f;
+    self->state = 0;
+    self->alignX = 0;
+    self->alignY = 0;
+    self->letterX = 1.0f;
+    self->letterY = 1.0f;
+    self->focus = 0;
+    self->style = 0;
+    self->repeat = 0;
+    self->callback = 0;
+    self->size.x = 0.0f;
+    self->size.y = 0.0f;
+    self->shown.x = 1.0f;
+    self->shown.y = 1.0f;
+    self->position = Vector2(0.0f, 0.0f);
+    self->anchor = Vector2(0.0f, 0.0f);
+    self->field27C = 0;
+    self->players = 0;
+    self->shadowY = 0.0f;
+    self->shadowX = 0.0f;
+    self->margins[0] = 0.0f;
+    self->margins[1] = 0.0f;
+    self->margins[2] = 0.0f;
+    self->margins[3] = 0.0f;
+    self->y = 0.0f;
+    self->x = 0.0f;
+    self->height = 0.0f;
+    self->width = 0.0f;
+    self->alpha = 0.0f;
+    self->scale.y = 0.0f;
+    self->scale.x = 0.0f;
+    self->font = 0;
+    self->textColor = ByteColor(0, 0, 0, 255);
+    self->shadeColor = ByteColor(0, 0, 0, 255);
+    self->color.set(0, 0, 0, 0);
+    self->shade.set(0, 0, 0, 0);
+    self->shadow.set(0, 0, 0, 255);
+    self->background.set(0, 0, 0, 0);
+    self->drawOrder = 2;
+    SuppressParticles__6CActorFi(self, 0);
+}
+}
+
+// 0x800EF9AC CWidget::CWidget
+WidgetObject::WidgetObject(unsigned state, const char* text) : ActorPart(0, 0, 0), methods(lbl_802AEFE8) {
+    Widget* widget = self();
+    fn_800EF804(widget);
+    widget->state = state;
+    __as__Q25x_std6stringFPCc(&widget->text, text);
+    if (state & 2) {
+        widget->size.x = 0.84f;
+        widget->size.y = 0.8f;
+        widget->position.x = 0.08f;
+        widget->position.y = 0.0f;
+        widget->anchor.x = 0.1f;
+        widget->anchor.y = 0.0f;
+    }
+    if (state & 8) {
+        widget->size.x = 0.9f;
+        widget->position.x = 0.05f;
+        widget->position.y = 0.0f;
+    }
+}
+
+// 0x800EFAD4 CWidget::CWidget
+WidgetObject::WidgetObject(const char* a, const char* b, const char* c) : ActorPart(a, b, c), methods(lbl_802AEFE8) {
+    fn_800EF804(self());
+}
+extern "C" {
+
+// 0x800EFB64 CWidget::HandleUp
+int fn_800EFB64(Widget* self) {
+    int handled = 0;
+    if (self->in(1) && self->in(0xA000)) {
+        if (self->focus) handled = self->focus->call()->up();
+        if (!handled && self->finalized) {
+            int wrap = self->in(0x8000);
+            Widget* next = fn_800F1EDC(self, self->focus, wrap);
+            if (next) {
+                handled = 1;
+                fn_800F3618(self, next);
+            }
+        }
+    } else if (self->focus) handled = self->focus->call()->up();
+    return handled;
+}
+
+// 0x800EFC64 CWidget::HandleDown
+int fn_800EFC64(Widget* self) {
+    int handled = 0;
+    if (self->in(1) && self->in(0xA000)) {
+        if (self->focus) handled = self->focus->call()->down();
+        if (!handled && self->finalized) {
+            int wrap = self->in(0x8000);
+            Widget* next = fn_800F1DD0(self, self->focus, wrap);
+            if (next) {
+                handled = 1;
+                fn_800F3618(self, next);
+            }
+        }
+    } else if (self->focus) handled = self->focus->call()->down();
+    return handled;
+}
+
+// 0x800EFD64 CWidget::HandleLeft
+int fn_800EFD64(Widget* self) {
+    int handled = 0;
+    if (self->in(0x14000)) {
+        if (self->focus) handled = self->focus->call()->left();
+        if (!handled && self->finalized) {
+            int wrap = self->in(0x10000);
+            Widget* next = fn_800F1EDC(self, self->focus, wrap);
+            if (next) {
+                handled = 1;
+                fn_800F3618(self, next);
+            }
+        }
+    } else if (self->focus) handled = self->focus->call()->left();
+    return handled;
+}
+
+// 0x800EFE54 fn_800EFE54
+int fn_800EFE54(Widget* self) {
+    int handled = 0;
+    if (self->in(0x14000)) {
+        if (self->focus) handled = self->focus->call()->right();
+        if (!handled && self->finalized) {
+            int wrap = self->in(0x10000);
+            Widget* next = fn_800F1DD0(self, self->focus, wrap);
+            if (next) {
+                handled = 1;
+                fn_800F3618(self, next);
+            }
+        }
+    } else if (self->focus) handled = self->focus->call()->right();
+    return handled;
+}
+
+// 0x800EFF44 fn_800EFF44
+static inline int test(unsigned value, unsigned mask) { if (!(value & mask)) return 0; return 1; }
+int fn_800EFF44(Widget* self, unsigned pressed, unsigned held) {
+    int handled = 0;
+    if (pressed & 0x100) handled = self->call()->moveNext();
+    else if (pressed & 0x1000) handled = self->call()->activate();
+    else if (pressed & 0x200) handled = self->call()->movePrevious();
+    else if (pressed & 0x400) handled = self->call()->accept();
+    else {
+        int up = test(pressed, 0x440001), down = test(pressed, 0x880004), left = test(pressed, 0x110038), right = test(pressed, 0x2200C2);
+        if (up) handled = self->call()->up();
+        if (down) handled = self->call()->down();
+        if (left) handled = self->call()->left();
+        if (right) handled = self->call()->right();
+    }
+    return handled;
+}
+
+// 0x800F00BC fn_800F00BC
+void fn_800F00BC(Widget* self) {
+    Widget* root = self->layer->root;
+    if (self->isB(0x800000)) {
+        self->size.copy(self->scaleX, self->scaleY);
+        self->size.x /= 64.0f;
+        self->size.y /= 48.0f;
+        fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
+    } else if (root && !self->isB(0x400000)) {
+        self->size.copy(self->scaleX, self->scaleY);
+        self->size.x /= root->scaleX;
+        self->size.y /= root->scaleY;
+        fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
+    }
+    fn_800BCCFC(self);
+}
+
+// 0x800F01C4 CWidget::RenderBackgroundFill
+static inline float clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+void fn_800F01C4(Widget* self) {
+    ByteColor color = self->background;
+    color.a = (int)clamp((int)color.a * fn_800D6A94(self), 0.0f, 255.0f);
+    if (color.a) {
+        fn_80011F2C(color.a == 255 ? 0x05555533 : 0x05553533);
+        fn_80013184(color, color, color, color, self->x, self->y, 0.0f, self->width, self->height);
+    }
+}
+
+// 0x800F02DC CWidget::Render
+void fn_800F02DC(Widget* self) {
+    if (self->active) {
+        if (!self->finalized) self->call()->finalize();
+        if (self->background.a) fn_800F01C4(self);
+        char* text = fn_800F07F0(self);
+        fn_800F0EC0(self, text != 0);
+        if (self->shadowX != 0.0f || self->shadowY != 0.0f) fn_800F08A0(self, text, self->shadow, self->shadowX, self->shadowY, lbl_8030A0B0);
+        fn_800F08A0(self, text, self->textColor, 0.0f, 0.0f, self->shadeColor);
+        if (self->children.count) fn_800C9084(self);
+        if (!self->parent && self->focus && GAME->levels.isTop(self->layer)) {
+            Widget* leaf = fn_800F35E0(self);
+            if (leaf) {
+                float x = leaf->x - leaf->scale.x * 10.0f;
+                float y = leaf->y;
+                fn_800B26CC(GAME->fontManager->find(leaf->font), ">", 0, 0, 0, 0, x, y, leaf->scale.x, leaf->scale.y);
+            }
+        }
+        if (lbl_8030A908 && lbl_802A6338) {
+            fn_80011F2C(0x05555553);
+            fn_80013184(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, self->x, self->y, 0.0f, self->width, self->height);
+        }
+    }
+}
+
+// 0x800F054C fn_800F054C
+void fn_800F054C(Widget* self, float seconds) {
+    if (self->active) {
+        self->shown.x = self->scaleX;
+        self->shown.y = self->scaleY;
+        self->age += seconds;
+        if (self->usesInput1() && !self->parent) fn_800F0698(self, seconds, fn_800D5F8C(self));
+        else if (self->usesInput2() && !self->parent) {
+            for (int i = 0; i <= 7; ++i) fn_800F0698(self, seconds, Joystick(i));
+        }
+        Update__6CActorFf(self, seconds);
+        if (!self->parent) self->call()->finalize();
+    }
+}
+
+// 0x800F0698 fn_800F0698
+void fn_800F37F0(Widget*);
+void fn_800F0698(Widget* self, float seconds, Joystick joystick) {
+    unsigned pressed = joystick.pressed();
+    unsigned released = joystick.released();
+    unsigned held = joystick.held();
+    if (self->repeat) {
+        if (self->repeat->count != held) {
+            fn_800F37F0(self);
+            self->repeat->count = held;
+        } else if (self->repeat->time > 0.0f) {
+            self->repeat->next -= seconds;
+            if (self->repeat->next <= 0.0f) {
+                self->repeat->time = larger(self->repeat->factor * self->repeat->time, self->repeat->least);
+                self->repeat->next = self->repeat->time;
+                pressed |= self->repeat->field0 & held;
+            }
+        } else self->repeat->time = 0.0f;
+    }
+    if (pressed) self->call()->buttonsPressed(pressed, held);
+    if (released) self->call()->buttonsReleased(released, held);
+}
+
+// 0x800F07F0 CWidget::FinalText
+static inline const char* findText(unsigned id, int history) {
+    if (history) id = (id & 0xFFFF0000) | (((id & 0xFFFF) + fn_8004671C(GAME->histories, history)) & 0xFFFF);
+    return fn_80082BD8(GAME->texts, id);
+}
+static inline const char* textOf(const Widget* self) {
+    if (self->text.length()) return self->text.data;
+    if (!self->textId) return 0;
+    return findText(self->textId, self->history);
+}
+static inline const char* textOf3(const Widget* self) {
+    if (self->text.length()) return self->text.data;
+    if (self->textId) return findText(self->textId, self->history);
+    return 0;
+}
+static inline const char* textOf4(const Widget* self) {
+    if (self->text.length()) return self->text.data;
+    const char* text = 0;
+    if (self->textId) text = findText(self->textId, self->history);
+    return text;
+}
+char* fn_800F07F0(const Widget* self) {
+    const char* text = textOf(self);
+    if (self->substitutions.filled()) text = fn_80083B70(&self->substitutions, text);
+    return (char*)text;
+}
+
+// 0x800F08A0 CWidget::RenderText
+static inline float textPositionX(float x, int align, const char* text, int count, float scale, float width, int font) {
+    if (count < 0) count = x_strlen__FPCc(text);
+    Font* face = GAME->fontManager->get(font);
+    float position = x;
+    if (face) {
+        int extra = (int)(width - fn_800B2B70(face, text, count) * scale);
+        switch (align) {
+        case 0: break;
+        case 1: position += extra / 2; break;
+        case 2: break;
+        case 3: position += extra; break;
+        }
+    }
+    return position;
+}
+void fn_800F08A0(Widget* self, const char* text, ByteColor color, float shiftX, float shiftY, ByteColor shade) {
+    Font* font = GAME->fontManager->find(self->font);
+    if (text && *text && font) {
+        float scaleX = self->scale.x * self->letterX;
+        float scaleY = self->scale.y * self->letterY;
+        float x = self->x + shiftX * scaleX;
+        float y = self->y + shiftY * scaleY;
+        bool alignsX = self->alignX != 0 && self->alignX != 2;
+        bool alignsY = self->alignY != 0 && self->alignY != 2;
+        float lineHeight = font->metrics->lineHeight;
+        ByteColor face = color;
+        ByteColor edge = shade;
+        face.a = (int)(fn_800D6A94(self) * 255.99f);
+        edge.a = (int)(fn_800D6A94(self) * 255.99f);
+        if (alignsY) {
+            int lines = 1;
+            if (self->in(0x100000)) {
+                const char* end = x_strchr__FPCcc(text, '\n');
+                while (end) {
+                    end = x_strchr__FPCcc(end + 1, '\n');
+                    ++lines;
+                }
+            }
+            int extra = (int)(self->height - lines * lineHeight * scaleY);
+            switch (self->alignY) {
+            case 0: break;
+            case 1: y += extra / 2; break;
+            case 2: break;
+            case 3: y += extra; break;
+            }
+        }
+        PrintParameters parameters;
+        parameters.flags = 37;
+        parameters.layer = self->layer;
+        parameters.color = face;
+        parameters.scaleX = scaleX;
+        parameters.scaleY = scaleY;
+        if (!unset(edge)) {
+            parameters.flags |= 64;
+            parameters.shade = edge;
+        }
+        if (self->in(0x100000)) {
+            float step = font->metrics->lineHeight * scaleY;
+            const char* line = text;
+            const char* end = x_strchr__FPCcc(line, '\n');
+            parameters.flags |= 2;
+            while (end) {
+                int count = end - line;
+#define COUNT count
+                
+                float left = alignsX ? textPositionX(x, self->alignX, line, end - line, scaleX, self->width, self->font) : x;
+                parameters.x = left;
+
+                parameters.y = y;
+                parameters.count = COUNT;
+                fn_800B2334(font, line, &parameters);
+                y += step;
+                line = end + 1;
+                end = x_strchr__FPCcc(line, '\n');
+            }
+            
+                float left = alignsX ? textPositionX(x, self->alignX, line, -1, scaleX, self->width, self->font) : x;
+                parameters.x = left;
+
+            parameters.y = y;
+            parameters.flags &= ~2;
+            fn_800B2334(font, line, &parameters);
+        } else {
+            
+                float left = alignsX ? textPositionX(x, self->alignX, text, -1, scaleX, self->width, self->font) : x;
+                parameters.x = left;
+
+            parameters.y = y;
+            fn_800B2334(font, text, &parameters);
+        }
+    }
+}
+
+// 0x800F0EC0 CWidget::RenderSprite
+void fn_800F0EC0(Widget* self, int hasText) {
+    if (self->hasSprite()) {
+        int screenWidth = ((CGame*)_g_Game)->ScreenWidth();
+        int screenHeight = ((CGame*)_g_Game)->ScreenHeight();
+        float x = self->x, y = self->y;
+        int w = 1, h = 1;
+        self->sprite->size(&w, &h);
+        float width = w * self->scale.x, height = h * self->scale.y;
+        switch (hasText ? 0 : self->alignX) {
+        case 1: x += (self->width - width) * 0.5f; break;
+        case 2: break;
+        case 3: x += self->width - width; break;
+        case 0: width = self->width; break;
+        }
+        switch (hasText ? 0 : self->alignY) {
+        case 1: y += (self->height - height) * 0.5f; break;
+        case 2: break;
+        case 3: y += self->height - height; break;
+        case 0: height = self->height; break;
+        }
+        self->sprite->move(x / screenWidth, y / screenHeight);
+        self->sprite->resize(width / w, height / h);
+        fn_80130224(self->sprite, self->alpha);
+    }
+}
+
+// 0x800F11B8 CWidget::FinalizeX
+void fn_800F11B8(Widget* self) {
+    int screen = ((CGame*)_g_Game)->ScreenWidth();
+    Widget* parent = self->parent;
+    Widget* root = self->layer->root;
+    if (self->in(0x800000)) {
+        self->position.x = (self->left + 32.0f) * 0.015625f;
+        self->anchor.x = (24.0f - self->top) / 48.0f;
+        self->position.y = -0.5f;
+        self->anchor.y = -0.5f;
+    } else if (root && !self->in(0x400000)) {
+        self->position.x = (root->Scale().x * 0.5f + (self->left - root->left)) / root->Scale().x;
+        self->position.y = -0.5f;
+        self->anchor.x = (root->Scale().y * 0.5f + (-self->top - root->top)) / root->Scale().y;
+        self->anchor.y = -0.5f;
+    }
+    self->width = 0.0f;
+    bool fixed = self->size.x != 0.0f;
+    Widget* sizeBase = self->in(0x100) ? fn_800F3798(self, 0x1000) : parent;
+    Widget* base = self->in(0x10) ? fn_800F3798(self, 0x1000) : parent;
+    float x = base ? base->x : 0.0f;
+    if (self->in(0x40)) {
+        x = self->position.x;
+        self->x = x;
+    } else if (!base && self->in(0x10) && parent) {
+        x = fn_800F1C08(parent, parent->font).x * parent->scale.x + parent->x;
+    } else if (self->in(4)) {
+        Widget* before = fn_800F3798(self, 0x1000);
+        if (before) x = before->x + before->width;
+    }
+    float extent = parent && !base ? 0.0f : !base ? (float)screen : base->width;
+    if (!self->in(0x40)) self->x = self->width * self->position.y + (extent * self->position.x + x);
+    if (fixed) {
+        float size = self->size.x * (!sizeBase ? (float)screen : sizeBase->width);
+        self->width = size * self->shown.x;
+    }
+    else {
+        float right = self->x + fn_800F1C08(self, self->font).x;
+        for (Widget* child = self->first(); child; child = child->next) {
+            if (child->active && !child->in(0x1000)) {
+                child->call()->finalize();
+                if (self->in(0x400)) right = *max__H1Zf_5x_stdRCX01T1_RCX01(right, self->x + child->width);
+                else right = *max__H1Zf_5x_stdRCX01T1_RCX01(right, child->x + child->width);
+            }
+        }
+        self->width = right - self->x;
+        if (!self->in(0x200000)) self->width *= self->scale.x;
+    }
+    if (!self->in(0x40)) self->x = self->width * self->position.y + (extent * self->position.x + x);
+}
+
+// 0x800F1674 CWidget::FinalizeY
+void fn_800F1674(Widget* self) {
+    int screen = ((CGame*)_g_Game)->ScreenHeight();
+    Widget* parent = self->parent;
+    self->height = 0.0f;
+    bool fixed = self->size.y != 0.0f;
+    Widget* sizeBase = self->in(0x200) ? fn_800F3798(self, 0x1000) : parent;
+    Widget* base = self->in(0x20) ? fn_800F3798(self, 0x1000) : parent;
+    float y = base ? base->y : 0.0f;
+    if (self->in(0x80)) {
+        y = self->anchor.x;
+        self->y = y;
+    } else if (!base && self->in(0x20) && parent) {
+        y = fn_800F1C08(parent, parent->font).y * parent->scale.y + parent->y;
+    } else if (self->in(8)) {
+        Widget* before = fn_800F3798(self, 0x1000);
+        if (before) y = before->y + before->height;
+    }
+    float extent = parent && !base ? 0.0f : !base ? (float)screen : base->height;
+    if (!self->in(0x80)) self->y = self->height * self->anchor.y + (extent * self->anchor.x + y);
+    if (fixed) {
+        float size = self->size.y * (!sizeBase ? (float)screen : sizeBase->height);
+        self->height = size * self->shown.y;
+    }
+    else {
+        float bottom = self->y + fn_800F1C08(self, self->font).y;
+        for (Widget* child = self->first(); child; child = child->next) {
+            if (child->active && !child->in(0x1000)) {
+                child->call()->finalize();
+                bottom = *max__H1Zf_5x_stdRCX01T1_RCX01(bottom, child->y + child->height);
+            }
+        }
+        self->height = (bottom - self->y) * self->scale.y;
+    }
+    if (!self->in(0x80)) self->y = self->height * self->anchor.y + (extent * self->anchor.x + y);
+}
+
+// 0x800F19EC CWidget::FinalizeMiscellaneous
+void fn_800F19EC(Widget* self) {
+    Widget* parent = self->parent;
+    self->scale = self->shown;
+    self->font = self->style;
+    self->alpha = fn_800D6A94(self);
+    self->textColor = self->color;
+    self->shadeColor = self->shade;
+    if (!parent) {
+        if (self->children.count > 0) {
+            self->size.x = self->size.x == 0.0f && !self->in(0x400) ? 1.0f : self->size.x;
+            self->size.y = self->size.y == 0.0f ? 1.0f : self->size.y;
+        }
+        if (unset(self->textColor)) self->textColor = lbl_8030A0AC;
+        if (unset(self->shadeColor)) self->textColor = lbl_8030A0AC;
+    } else {
+        if (!self->font) self->font = parent->font;
+        self->alpha *= parent->alpha;
+        self->scale.x *= parent->scale.x;
+        self->scale.y *= parent->scale.y;
+        if (unset(self->textColor)) self->textColor = parent->textColor;
+        if (unset(self->shadeColor)) self->shadeColor = parent->shadeColor;
+    }
+    if (!self->font) self->font = 1;
+}
+
+// 0x800F1C08 CWidget::ContentNaturalSize
+Vector2 fn_800F1C08(const Widget* self, int font) {
+    Vector2 size;
+    size.x = 0.0f;
+    size.y = 0.0f;
+    const char* text = fn_800F07F0(self);
+    if (font && text && *text) {
+        if (self->in(0x100000)) {
+            Font* face = GAME->fontManager->get(font);
+            const char* line = text;
+            float width = 0.0f;
+            for (const char* end = x_strchr__FPCcc(line, 10); end; end = x_strchr__FPCcc(line, 10)) {
+                width = larger(fn_800B2B70(face, line, end - line), width);
+                size.y += face->metrics->lineHeight;
+                line = end + 1;
+            }
+            size.x = larger(fn_800B2A1C(face, line), width);
+            size.y += face->metrics->lineHeight;
+        } else {
+            Font* face = GAME->fontManager->get(font);
+            size.x += fn_800B2A1C(face, text);
+            size.y += face->metrics->lineHeight;
+        }
+    }
+    size.x *= self->letterX;
+    size.y *= self->letterY;
+    return size;
+}
+
+// 0x800F1DD0 CWidget::FindFocusAfter
+Widget* fn_800F1DD0(Widget* self, Widget* from, int wrap) {
+    Widget* found = 0;
+    Widget* widget = !from ? self->children.first() : from->next;
+    for (; !found && widget; widget = widget->next)
+        if (widget->focusable()) found = widget;
+    if (found) return found;
+    if (wrap && from)
+        for (ListIterator it(self->children.first()); !found && it.node; it.next())
+            if (it.node->focusable()) found = it.node;
+    return found;
+}
+
+// 0x800F1EDC CWidget::FindFocusBefore
+Widget* fn_800F1EDC(Widget* self, Widget* from, int wrap) {
+    Widget* found = 0;
+    Widget* widget = !from ? self->children.last() : from->previous;
+    for (; !found && widget; widget = widget->previous)
+        if (widget->focusable()) found = widget;
+    if (!found && wrap && from) {
+        ListIterator it(self->children.last());
+        for (; it.node && !found; it.previous())
+            if (it.node->focusable()) found = it.node;
+    }
+    return found;
+}
+
+// 0x800F1FF4 CWidget::FindFocusRight
+static inline float gap(float low, float size, float from, float to) {
+    float high = low + size;
+    if (low > to) return low - to;
+    if (high < from) return from - high;
+    return 0.0f;
+}
+Widget* fn_800F1FF4(Widget* self, float tolerance, int wrap, int player) {
+    Layer* layer = self->layer;
+    if (!self->finalized) self->call()->finalize();
+    float from = self->y, size = self->height, to = from + size, edge = self->x;
+    Widget *wrapped = 0, *found = 0;
+    float nearest = 1e30f;
+    for (DeepIterator it(*layer->actors); it != DeepIterator((Widget*)0); it.next()) {
+        Widget* widget = asWidget(it.get());
+        if (widget && widget != self && widget->focusable() && widget->accepts(player)) {
+            if (!widget->finalized) widget->call()->finalize();
+            if (gap(widget->y, widget->height, from, to) <= tolerance * size) {
+                if (widget->x < edge) {
+                    if (wrap && widget->x < nearest) { wrapped = widget; nearest = widget->x; }
+                } else if (widget->x < nearest) found = widget;
+            }
+        }
+    }
+    return found ? found : wrapped;
+}
+
+// 0x800F2268 CWidget::FindFocusLeft
+Widget* fn_800F2268(Widget* self, float tolerance, int wrap, int player) {
+    Layer* layer = self->layer;
+    if (!self->finalized) self->call()->finalize();
+    float from = self->y, size = self->height, to = from + size, edge = self->x;
+    Widget* wrapped = 0; float farthest = -1e30f; Widget* found = 0; float nearest = -1e30f;
+    for (DeepIterator it(*layer->actors); it != DeepIterator((Widget*)0); it.next()) {
+        Widget* widget = asWidget(it.get());
+        if (widget && widget != self && widget->focusable() && widget->accepts(player)) {
+            if (!widget->finalized) widget->call()->finalize();
+            if (gap(widget->y, widget->height, from, to) <= tolerance * size) {
+                if (widget->x > edge) {
+                    if (wrap && widget->x > farthest) { wrapped = widget; farthest = widget->x; }
+                } else if (widget->x > nearest) { found = widget; nearest = widget->x; }
+            }
+        }
+    }
+    return found ? found : wrapped;
+}
+
+// 0x800F24EC CWidget::FindFocusAbove
+Widget* fn_800F24EC(Widget* self, float tolerance, int wrap, int player) {
+    Layer* layer = self->layer;
+    if (!self->finalized) self->call()->finalize();
+    float from = self->x, size = self->width, to = from + size, edge = self->y;
+    Widget* wrapped = 0; float farthest = -1e30f; Widget* found = 0; float nearest = -1e30f;
+    for (DeepIterator it(*layer->actors); it != DeepIterator((Widget*)0); it.next()) {
+        Widget* widget = asWidget(it.get());
+        if (widget && widget != self && widget->focusable() && widget->accepts(player)) {
+            if (!widget->finalized) widget->call()->finalize();
+            if (gap(widget->x, widget->width, from, to) <= tolerance * size) {
+                if (widget->y > edge) {
+                    if (wrap && widget->y > farthest) { wrapped = widget; farthest = widget->y; }
+                } else if (widget->y > nearest) { found = widget; nearest = widget->y; }
+            }
+        }
+    }
+    return found ? found : wrapped;
+}
+
+// 0x800F2770 CWidget::FindFocusBelow
+Widget* fn_800F2770(Widget* self, float tolerance, int wrap, int player) {
+    Layer* layer = self->layer;
+    if (!self->finalized) self->call()->finalize();
+    float from = self->x, size = self->width, to = from + size, edge = self->y;
+    Widget* wrapped = 0; float farthest = 1e30f; Widget* found = 0; float nearest = 1e30f;
+    for (DeepIterator it(*layer->actors); it != DeepIterator((Widget*)0); it.next()) {
+        Widget* widget = asWidget(it.get());
+        if (widget && widget != self && widget->focusable() && widget->accepts(player)) {
+            if (!widget->finalized) widget->call()->finalize();
+            if (gap(widget->x, widget->width, from, to) <= tolerance * size) {
+                if (widget->y < edge) {
+                    if (wrap && widget->y < farthest) { wrapped = widget; farthest = widget->y; }
+                } else if (widget->y < nearest) { found = widget; nearest = widget->y; }
+            }
+        }
+    }
+    return found ? found : wrapped;
+}
+}
+
+// 0x800F29F4 CWidget::ParseProperty
+bool CWidget::ParseProperty(Parser* parser) {
+    Widget* self = (Widget*)this;
+    bool parsed = false;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A4B8)) {
+        parsed = true;
+        if (parser->is(lbl_8026A44C)) fn_800825F8(&self->text);
+        else if (parser->is(lbl_8026A478)) {
+            if (self->field27C & 1) self->state |= 1;
+            else self->state &= ~1;
+            if (self->field27C & 2) self->state |= 0x800000;
+            else self->state &= ~0x800000;
+        }
+    } else if (fn_800C9194((Actor*)self, parser)) parsed = true;
+    else if (fn_800827C4(&self->textId, parser, lbl_8026A5A8, lbl_8026A5B0)) parsed = true;
+    else if (fn_80083B38(parser)) {
+        if (fn_80083AB0(parser)) {
+            Substitution* substitution = fn_80083A3C(__nw__FUi(16));
+            fn_80245528(&self->substitutions, &substitution);
+            fn_80083A60(self->substitutions.last[-1], parser);
+        } else if (self->substitutions.filled()) fn_80083A60(self->substitutions.last[-1], parser);
+        parsed = true;
+    } else if (parser->is(lbl_8026A5B8)) {
+        self->style = fn_80124384(GAME->fontManager, parser->value());
+    } else if (parser->is(lbl_8026A5C0)) {
+        parser->read(self->color);
+        self->color.a = 255;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5C8)) {
+        parser->read(self->shade);
+        self->shade.a = 255;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5D0)) {
+        parser->read(self->shadow);
+        self->shadow.a = 255;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5D8)) {
+        unsigned char alpha = self->background.a;
+        parser->read(self->background);
+        self->background.a = alpha;
+        parsed = true;
+    } else if (parser->is(lbl_8026A5E0)) {
+        float alpha;
+        parser->read(&alpha);
+        self->background.a = (int)(alpha * 255.99f);
+        parsed = true;
+    } else if (fn_80045EFC(&self->history, parser, lbl_8026A5E8, lbl_8026A5F0)) parsed = true;
+    return parsed;
+}
+extern "C" {
+
+// 0x800F2E98 CWidget::LoadSprite
+static inline void setSprite(Widget* self, DeletableSprite* sprite) {
+    if (self->sprite) self->sprite->destroy(3);
+    self->sprite = sprite;
+}
+struct Text : String {
+    Text(const Text&);
+    Text(const String& other);
+    Text(const char* other);
+    ~Text() { destroy(); }
+    String& operator+=(char c);
+};
+static inline void localize(void* language, String& name) {
+    if (language) {
+        unsigned slash = find_last_of__Q25x_std6stringCFPCcUi(&name, "\\/", npos__Q25x_std6string);
+        if (slash != npos__Q25x_std6string) {
+            insert__Q25x_std6stringFUiPCc(&name, slash, fn_80126BEC(language)->name);
+            insert__Q25x_std6stringFUiUic(&name, slash, 1, '\\');
+        }
+    }
+}
+void fn_800F2E98(Widget* self) {
+    setSprite(self, 0);
+    if (self->spriteName.length()) {
+        setSprite(self, (DeletableSprite*)fn_8012FF64(__nw__FUi(80), 1));
+        int loaded = 0;
+        if ((self->field27C & 4) && GAME->language) {
+            Text name(self->spriteName);
+            localize(GAME->language, name);
+            Text file(DataFileName__5CGameCFPCc(_g_Game, name.data));
+            file += 'x';
+            if (_STDIO_FileExists(file.data)) loaded = self->sprite->load(0, name.data);
+        }
+        if (loaded || self->sprite->load(0, self->spriteName.data)) {
+            self->sprite->image = 0;
+            self->sprite->field14 = 0;
+            self->sprite->field40 = 0;
+            if (self->margins[0] != self->margins[2]) fn_801302F4(self->sprite, self->margins[0], self->margins[1], self->margins[2], self->margins[3]);
+        }
+    }
+}
+}
+typedef unsigned char Byte;
+ByteColor lbl_8030A0A8(Byte(255), Byte(255), Byte(0), Byte(255));
+ByteColor lbl_8030A0AC(Byte(255), Byte(255), Byte(255), Byte(255));
+ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
+extern "C" {
+
+// 0x800F3160 fn_800F3160
+char* fn_800F3160() { return lbl_802A633C; }
+
+// 0x800F316C CWidget::Make
+void* fn_800EFAD4(void* self, const char* name, const char* a, const char* b);
+void* fn_800F316C(const char* name, const char* a, const char* b) {
+    return fn_800EFAD4(__nw__FUi(832), name, a, b);
+}
+
+// 0x800F31B4 CWidget::~CWidget
+void fn_800F31B4(Widget* self, int flags) {
+    self->methods = lbl_802AEFE8;
+    __builtin_delete(self->repeat);
+    self->repeat = 0;
+    fn_800F388C(self);
+    self->spriteName.destroy();
+    if (self->sprite) self->sprite->destroy(3);
+    fn_80245328(&self->substitutions, 2);
+    self->text.destroy();
+    __dt__6CActorFv((Actor*)self, flags);
+}
+
+// 0x800F3278 CWidget::Activate
+int fn_800F3278(Widget* self) {
+    int handled = 0;
+    if (self->callback) self->callback(self);
+    else if (self->focus) handled = self->focus->call()->activate();
+    if (self->in(0x40000)) fn_800F3494(self);
+    return handled;
+}
+
+// 0x800F330C fn_800F330C
+int fn_800F330C(Widget* self) {
+    int handled = 0;
+    if (self->focus) handled = self->focus->call()->moveNext();
+    return handled;
+}
+
+// 0x800F3350 fn_800F3350
+int fn_800F3350(Widget* self) {
+    int handled = 0;
+    if (self->focus) handled = self->focus->call()->movePrevious();
+    return handled;
+}
+
+// 0x800F3394 fn_800F3394
+int fn_800F3394(Widget* self) {
+    int handled = 0;
+    if (self->focus) handled = self->focus->call()->accept();
+    if (self->in(0x20000)) fn_800F3494(self);
+    return handled;
+}
+
+// 0x800F3410 fn_800F3410
+int fn_800F3410(Widget* self) {
+    if (self->parent) self->parent->call()->cancel();
+    if (self->in(0x80000)) self->call()->refresh();
+    return 1;
+}
+
+// 0x800F3494 fn_800F3494
+void fn_800F3494(Widget* self) { self->call()->cancel(); }
+
+// 0x800F34C8 fn_800F34C8
+int fn_800F34C8() { return 0; }
+
+// 0x800F34D0 CWidget::HandleGotFocus
+bool fn_800F34D0(Widget* self) {
+    bool handled = false;
+    if (fn_800F1DD0(self, 0, 0)) {
+        fn_800F3618(self, fn_800F1DD0(self, 0, 0));
+        handled = true;
+    }
+    return handled;
+}
+
+// 0x800F3534 CWidget::HandleLosingFocus
+int fn_800F3534() { return 0; }
+
+// 0x800F353C CWidget::Setup
+void fn_800F353C(Widget* self) {
+    Setup__6CActorFv((Actor*)self);
+    fn_800D6450(self, 114);
+    self->options |= 0x2000;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType((Actor*)self, 0x80000);
+    self->state |= 0x100000;
+    fn_800F2E98(self);
+}
+}
+
+// 0x800F35A0 CWidget::End
+void CWidget::End() {
+    Widget* self = (Widget*)this;
+    if (self->parent && self->parent->focus == self) self->parent->focus = 0;
+    End__6CActorFv(self);
+}
+extern "C" {
+
+// 0x800F35E0 CWidget::FocusedLeaf
+Widget* fn_800F35E0(const Widget* self) {
+    Widget* leaf = self->focus;
+    while (leaf && leaf->focus) leaf = leaf->focus;
+    return leaf;
+}
+
+// 0x800F3618 CWidget::ChangeFocus
+void fn_800F3618(Widget* self, Widget* target) {
+    if (self->focus != target) {
+        if (!target) {
+            if (self->focus) {
+                self->focus->call()->losingFocus();
+                self->focus = target;
+            }
+        } else {
+            Widget* child = target;
+            while (child && child->parent != self) child = child->parent;
+            if (self->focus && self->focus != child) {
+                self->focus->call()->losingFocus();
+                self->focus = 0;
+            }
+            self->focus = child;
+            child->call()->gotFocus();
+            if (child != target) fn_800F3618(child, target);
+        }
+    }
+}
+
+// 0x800F3708 CWidget::Finalize
+void fn_800F3708(Widget* self) {
+    if (self->active) {
+        fn_800F19EC(self);
+        fn_800F11B8(self);
+        fn_800F1674(self);
+        self->finalized = 1;
+        for (Widget* child = self->first(); child; child = child->next) child->call()->finalize();
+    }
+}
+
+// 0x800F3798 CWidget::PreviousActiveSibling
+Widget* fn_800F3798(const Widget* self, unsigned skip) {
+    Widget* found = 0;
+    for (ListIterator it(self->previous); !found && it.node; it.previous())
+        if (it.node->active && !it.node->in(skip)) found = it.node;
+    return found;
+}
+
+// 0x800F37F0 CWidget::RestartAutoRepeat
+void fn_800F37F0(Widget* self) {
+    if (self->repeat) {
+        self->repeat->count = 0;
+        self->repeat->time = self->repeat->delay;
+        self->repeat->next = self->repeat->time;
+    }
+}
+
+// 0x800F3820 CWidget::SetSprite
+void fn_800F3820(Widget* self, const char* name) {
+    __as__Q25x_std6stringFPCc(&self->spriteName, name);
+    fn_800F2E98(self);
+}
+}
+
+// 0x800F3858 CWidget::AddTextSubstitution
+void CWidget::AddTextSubstitution(Substitution* substitution) {
+    if (substitution) fn_80245528(&((Widget*)this)->substitutions, &substitution);
+}
+extern "C" {
+
+// 0x800F388C CWidget::ClearSubstitutions
+static inline void destroy(Substitution* substitution) {
+    if (substitution) {
+        substitution->to.destroy();
+        substitution->from.destroy();
+        __builtin_delete(substitution);
+    }
+}
+void fn_800F388C(Widget* self) {
+    while (self->substitutions.any()) {
+        destroy(self->substitutions.back());
+        self->substitutions.pop();
+    }
+}
+}

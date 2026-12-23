@@ -1,0 +1,225 @@
+struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
+extern "C" {
+float x_sqrt__Ff(float);
+}
+struct Quaternion {
+    float x, y, z, w;
+    Quaternion() {}
+    Quaternion(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    inline void normalize();
+};
+struct MemoryPool {
+    char field0[20];
+    virtual void method8();
+    virtual void* allocate(unsigned size, const char* file, int line);
+    virtual void release(void* handle);
+    virtual void method32();
+    virtual void* resolve(void* handle);
+};
+struct BitInStream {
+    int position, remaining, field8;
+    unsigned char* at;
+    int field10[2];
+    int peek(int bits) const {
+        switch ((unsigned)(bits + position) / 8) {
+        case 0: return at[0];
+        case 1: return at[0] | at[1] << 8;
+        case 2: return at[0] | at[1] << 8 | at[2] << 16;
+        default: return 0;
+        }
+    }
+    int peek4() const {
+        switch ((unsigned)(position + 4) / 8) {
+        case 0: return at[0];
+        case 1: return at[0] | at[1] << 8;
+        default: return 0;
+        }
+    }
+    void skip(int bits) {
+        int end = bits + position;
+        at += end >> 3;
+        position = end & 7;
+        remaining -= bits;
+        position &= 7;
+    }
+    int read(int bits, int mask) {
+        int value = peek(bits) >> position & mask;
+        skip(bits);
+        return value;
+    }
+    int read4() {
+        int value = peek4() >> position & 15;
+        skip(4);
+        return value;
+    }
+    int read3() {
+        int value = peek(3) >> position & 7;
+        skip(3);
+        return value;
+    }
+};
+template<class T> inline void* createArray(MemoryPool* pool, unsigned count, const char* file, int line) {
+    unsigned size = count * sizeof(T);
+    void* handle = pool->allocate(size, file, line);
+    if (!CPrecisePathFollower__IsEmpty(pool)) *fn_80239EFC(pool) += size;
+    T* items = (T*)pool->resolve(handle);
+    for (unsigned i = 0; i < count; ++i) new (&items[i]) T;
+    return handle;
+}
+template<class T> struct CacheArray {
+    void* handle;
+    int count;
+    void allocate(unsigned size) {
+        void* items = createArray<T>(_gAnimResourceManager->pool, size, lbl_8026A8AC, 98);
+        handle = items;
+        count = size;
+    }
+    T* at(int i) const { if (count == -1) return (T*)handle + i; return (T*)_gAnimResourceManager->pool->resolve(handle) + i; }
+    T* get() const { if (count == -1) return (T*)handle; return (T*)_gAnimResourceManager->pool->resolve(handle); }
+};
+struct SkeletonStream {
+    int flags, bones, field8, frames;
+    void* rotations;
+    void* blocks;
+    unsigned char ownsData;
+    void* translations;
+    CacheArray<short> translationIndex;
+    short translated;
+    CacheArray<int> blockOffsets;
+    unsigned char* tracks;
+    float rotationScale, translationScale;
+    short blockFrames, compressed;
+    int blockSize, id;
+    float duration;
+    int rate, format;
+};
+extern "C" {
+int fn_80245BF4(BitInStream* stream, int bits);
+
+// 0x800F9464 Anim::CSkeletonStream::GetBlockRotationBufferSize
+int fn_800F9464(const SkeletonStream* self, int block) {
+    int frames = (block + 1) * self->blockFrames - 1 < self->frames ? self->blockFrames : self->frames - block * self->blockFrames;
+    int row = frames * sizeof(Quaternion);
+    int size = self->bones;
+    size *= row;
+    return size;
+}
+
+// 0x800F94A4 AnimationCompressor::DecompressS16
+int fn_800F94A4(BitInStream& stream, int count, short* out) {
+    short value = fn_80245BF4(&stream, 16);
+    short delta = 0;
+    if ((stream.peek4() >> stream.position & 15) == 0) {
+        stream.skip(4);
+        if (count > 0) do {
+            short change = fn_80245BF4(&stream, 16);
+            delta = delta + change;
+            value += delta;
+            *out++ = value;
+        } while (--count);
+    } else {
+        if (count > 0) do {
+            short bits = stream.read4();
+            unsigned short sign = 1 << (bits - 1);
+            unsigned short low = ~(0xFFFF << (bits - 1));
+            int mask = ~(-1 << bits);
+            for (;;) {
+                short change = stream.read(bits, mask);
+                if (change & sign) {
+                    if (change == sign) break;
+                    change = -(low & change);
+                }
+                delta += change;
+                --count;
+                value += delta;
+                *out++ = value;
+            }
+        } while (count != 0);
+    }
+    return 1;
+}
+
+// 0x800F9750 AnimationCompressor::DecompressBlock
+int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, float rotationScale, float translationScale, const unsigned char* tracks, Quaternion* rotations, Vector3* translations) {
+    short x[64], y[64], z[64];
+    short flags[64];
+    int track = 0;
+    for (int i = 0; i < bones; ++i) {
+        short* to = flags;
+        for (int j = 0; j < frames; ++j) *to++ = stream.read3();
+        fn_800F94A4(stream, frames, x);
+        fn_800F94A4(stream, frames, y);
+        fn_800F94A4(stream, frames, z);
+        Quaternion* q = &rotations[i];
+        int j;
+        for (j = 0; j < frames; ++j) {
+            short flag = flags[j];
+            switch (flags[j] & 3)
+            {
+            case 0:
+                q->y = rotationScale * x[j];
+                q->z = rotationScale * y[j];
+                q->w = rotationScale * z[j];
+                {
+                    
+                    float square = 1.0f - q->w * q->w - q->y * q->y - q->z * q->z;
+                    if (flag & 4) q->x = -x_sqrt__Ff(square);
+                    else q->x = x_sqrt__Ff(square);
+                }
+                break;
+            case 1:
+                q->x = rotationScale * x[j];
+                q->z = rotationScale * y[j];
+                q->w = rotationScale * z[j];
+                {
+                    
+                    float square = 1.0f - q->w * q->w - q->x * q->x - q->z * q->z;
+                    if (flag & 4) q->y = -x_sqrt__Ff(square);
+                    else q->y = x_sqrt__Ff(square);
+                }
+                break;
+            case 2:
+                q->x = rotationScale * x[j];
+                q->y = rotationScale * y[j];
+                q->w = rotationScale * z[j];
+                {
+                    
+                    float square = 1.0f - q->x * q->x - q->y * q->y - q->w * q->w;
+                    if (flag & 4) q->z = -x_sqrt__Ff(square);
+                    else q->z = x_sqrt__Ff(square);
+                }
+                break;
+            case 3:
+                q->x = rotationScale * x[j];
+                q->y = rotationScale * y[j];
+                q->z = rotationScale * z[j];
+                {
+                    
+                    float square = 1.0f - q->x * q->x - q->y * q->y - q->z * q->z;
+                    if (flag & 4) q->w = -x_sqrt__Ff(square);
+                    else q->w = x_sqrt__Ff(square);
+                }
+                break;
+            }
+            q += bones;
+        }
+        if (*tracks & 4) {
+            fn_800F94A4(stream, frames, x);
+            fn_800F94A4(stream, frames, y);
+            fn_800F94A4(stream, frames, z);
+            const short *nextX = x, *nextY = y, *nextZ = z;
+            Vector3* v = &translations[track];
+            for (j = 0; j < frames; ++j) {
+                v->x = *nextX * translationScale;
+                v->y = *nextY * translationScale;
+                v->z = *nextZ * translationScale;
+                ++nextZ; ++nextY; ++nextX;
+                v += translated;
+            }
+            ++track;
+        }
+        ++tracks;
+    }
+}
+}

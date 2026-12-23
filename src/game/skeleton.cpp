@@ -1,0 +1,779 @@
+extern int lbl_802A6348;
+extern "C" {
+void __builtin_delete(void*);
+void __builtin_vec_delete(void*);
+}
+struct IffChunk { const char* name; };
+struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
+extern "C" {
+void fn_802458B4(void*);
+void fn_80245974(void*);
+void fn_80245988(void*, int);
+void fn_802458C8(void*, int);
+int fn_800FDF5C(int);
+void GCNFreeSPUMemory__FP6VAGMEM(void*);
+void SMEM_StackPushMarker__Fv();
+void* SMEM_StackAlloc__Fi(int);
+void SMEM_StackPopToMarker__Fv();
+void fn_80143AA4(void*, const void*, int);
+void fn_801FC040(const char*, ...);
+extern const char lbl_8026A814[];
+int x_printf__FPCce(const char*, ...);
+void x_memcpy_pointer(void*, const void*, int);
+}
+struct Quaternion {
+    float x, y, z, w;
+    Quaternion() {}
+    Quaternion(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    inline void normalize();
+};
+struct ShortQuaternion { short x, y, z, w; ShortQuaternion() {} };
+struct Matrix16 {
+    float m[16];
+    inline void setRotation(const Quaternion& q);
+    inline void translate(const Vector3& v);
+    inline void invert();
+    inline Vector3 transform(const Vector3& v) const;
+};
+struct Bone {
+    unsigned name;
+    short parent, flags, sibling, child;
+    int pad;
+    Vector3 offset;
+    int pad2;
+    Matrix16 inverseBind;
+    ~Bone() {}
+    const Matrix16& getInverseBind() const { return inverseBind; }
+    Bone() { name = 0; parent = -1; flags = 0; sibling = -1; child = -1; }
+};
+struct MemoryPool {
+    char field0[20];
+    virtual void method8();
+    virtual void* allocate(unsigned size, const char* file, int line);
+    virtual void release(void* handle);
+    virtual void method32();
+    virtual void* resolve(void* handle);
+};
+struct AnimResourceManager { char field0[40]; MemoryPool* pool; };
+struct Skeleton { int count; void* bones; int streams; void* handles; };
+struct StreamData {
+    int field0;
+    float time, speed, rate;
+    int mode;
+    short field20, first, second, field26;
+    float fraction, blend;
+};
+struct UncompressedFrame { Quaternion* rotations; Vector3* translations; UncompressedFrame() : rotations(0), translations(0) {} };
+struct PoolBlock { void* handle; int size; PoolBlock() {} PoolBlock(void* h, int n) : handle(h), size(n) {} };
+struct CacheMissInfo { PoolBlock rotations, translations; };
+struct BitInStream {
+    int position, remaining, field8;
+    unsigned char* at;
+    int field10[2];
+    int peek(int bits) const {
+        switch ((unsigned)(bits + position) / 8) {
+        case 0: return at[0];
+        case 1: return at[0] | at[1] << 8;
+        case 2: return at[0] | at[1] << 8 | at[2] << 16;
+        default: return 0;
+        }
+    }
+    int peek4() const {
+        switch ((unsigned)(position + 4) / 8) {
+        case 0: return at[0];
+        case 1: return at[0] | at[1] << 8;
+        default: return 0;
+        }
+    }
+    void skip(int bits) {
+        int end = bits + position;
+        at += end >> 3;
+        position = end & 7;
+        remaining -= bits;
+        position &= 7;
+    }
+    int read(int bits, int mask) {
+        int value = peek(bits) >> position & mask;
+        skip(bits);
+        return value;
+    }
+    int read4() {
+        int value = peek4() >> position & 15;
+        skip(4);
+        return value;
+    }
+    int read3() {
+        int value = peek(3) >> position & 7;
+        skip(3);
+        return value;
+    }
+};
+extern "C" {
+extern MemoryPool* lbl_802A7E48;
+extern AnimResourceManager* _gAnimResourceManager;
+extern int lbl_802A6340;
+extern const char g_kSkelId__4Anim[], g_kBonesId__4Anim[], g_kBlockByteIndex__4Anim[];
+extern const char lbl_8026AA58[], lbl_8026AA60[], lbl_8026AA68[], lbl_8026AA70[], lbl_8026AA78[], lbl_8026AA8C[], lbl_8026AA9C[];
+extern const char lbl_8026A7A4[], lbl_8026A8AC[], lbl_8026A8D4[], lbl_8026A858[], lbl_8026A8D8[], lbl_8026A904[], lbl_8026A934[];
+int seekForm__3IffFPCci(IffChunk&, const char*, int);
+int seekChunk__3IffFPCci(IffChunk&, const char*, int);
+void exitChunk__3IffFv(IffChunk&);
+void exitForm__3IffPointer(IffChunk&);
+void readF32_pointer(IffChunk&, float*, int);
+void readS32_pointer(IffChunk&, int*, int);
+void readU8_pointer(IffChunk&, void*, int);
+void readS32__3IffFPii(IffChunk&, void*, int);
+void fn_800B402C(IffChunk&, unsigned*, int);
+void fn_800B3FC0(IffChunk&, short*, int);
+int CPrecisePathFollower__IsEmpty(const MemoryPool*);
+unsigned* fn_80239EFC(MemoryPool*);
+void* fn_80143708(int size, int, const char* name, int);
+void fn_801439DC(const void* from, void* to, int size, int);
+BitInStream* fn_8012D97C(BitInStream*, const void*, int bits);
+}
+inline void* operator new(unsigned, void* at) { return at; }
+struct OwnedPointer { void* pointer; ~OwnedPointer() { if (pointer) __builtin_vec_delete(pointer); pointer = 0; } };
+template<class T> inline void destroyArray(MemoryPool* pool, void* handle, unsigned count) {
+    if (handle) {
+        T* items = (T*)pool->resolve(handle);
+        for (; count > 0; --count) items[count - 1].~T();
+        pool->release(handle);
+    }
+}
+inline void destroyPointers(MemoryPool* pool, void* handle, unsigned count) {
+    if (handle) {
+        OwnedPointer* items = (OwnedPointer*)pool->resolve(handle);
+        for (; count > 0; --count) { OwnedPointer& it = items[count - 1]; if (it.pointer) __builtin_vec_delete(it.pointer); it.pointer = 0; }
+        pool->release(handle);
+    }
+}
+template<class T> inline void* createArray(MemoryPool* pool, unsigned count, const char* file, int line) {
+    unsigned size = count * sizeof(T);
+    void* handle = pool->allocate(size, file, line);
+    if (!CPrecisePathFollower__IsEmpty(pool)) *fn_80239EFC(pool) += size;
+    T* items = (T*)pool->resolve(handle);
+    for (unsigned i = 0; i < count; ++i) new (&items[i]) T;
+    return handle;
+}
+template<class T> struct CacheArray {
+    void* handle;
+    int count;
+    void allocate(unsigned size) {
+        void* items = createArray<T>(_gAnimResourceManager->pool, size, lbl_8026A8AC, 98);
+        handle = items;
+        count = size;
+    }
+    T* at(int i) const { if (count == -1) return (T*)handle + i; return (T*)_gAnimResourceManager->pool->resolve(handle) + i; }
+    T* get() const { if (count == -1) return (T*)handle; return (T*)_gAnimResourceManager->pool->resolve(handle); }
+};
+struct SkeletonStream {
+    int flags, bones, field8, frames;
+    void* rotations;
+    void* blocks;
+    unsigned char ownsData;
+    void* translations;
+    CacheArray<short> translationIndex;
+    short translated;
+    CacheArray<int> blockOffsets;
+    unsigned char* tracks;
+    float rotationScale, translationScale;
+    short blockFrames, compressed;
+    int blockSize, id;
+    float duration;
+    int rate, format;
+};
+inline void* alignDown(const void* p) { return (void*)((unsigned)p & ~31); }
+inline void* alignUp(const void* p) { return (void*)(((unsigned)p + 31) & ~31); }
+inline int alignUp(int size) { return (size + 31) & ~31; }
+inline const char* alignedSource(const char* p) { if (p != alignUp(p)) return (const char*)alignDown(p - 1); return p; }
+inline float absolute(float a) { if (a < 0.0f) a = -a; return a; }
+inline void Quaternion::normalize() {
+    float square = x * x + y * y + z * z + w * w;
+    float scale = 2.043719f - square * 1.611413f + square * 0.5683513f * square;
+    set(x * scale, y * scale, z * scale, w * scale);
+}
+struct AlignedVector3 : Vector3 { float w; AlignedVector3() {} AlignedVector3(float a, float b, float c) : Vector3(a, b, c) {} };
+inline AlignedVector3 lerp(const Vector3& a, const Vector3& b, float t) { return AlignedVector3(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z)); }
+inline void blend(Quaternion& out, const Quaternion& a, const Quaternion& b, float t) {
+    if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0.0f)
+        out.set(a.x + t * (-b.x - a.x), a.y + t * (-b.y - a.y), a.z + t * (-b.z - a.z), a.w + t * (-b.w - a.w));
+    else out.set(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z), a.w + t * (b.w - a.w));
+}
+inline void Matrix16::setRotation(const Quaternion& q) {
+    float x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
+    float wx = x2 * q.w, wy = y2 * q.w, wz = z2 * q.w;
+    float xx = x2 * q.x, xy = y2 * q.x, xz = z2 * q.x;
+    float yy = y2 * q.y, yz = z2 * q.y, zz = z2 * q.z;
+    m[0] = 1.0f - (yy + zz);
+    m[4] = xy - wz;
+    m[8] = xz + wy;
+    m[1] = xy + wz;
+    m[5] = 1.0f - (xx + zz);
+    m[9] = yz - wx;
+    m[2] = xz - wy;
+    m[6] = yz + wx;
+    m[10] = 1.0f - (xx + yy);
+    m[3] = m[7] = m[11] = 0.0f;
+    m[12] = m[13] = m[14] = 0.0f;
+    m[15] = 1.0f;
+}
+inline void Matrix16::translate(const Vector3& v) {
+    m[12] = m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12];
+    m[13] = m[1] * v.x + m[5] * v.y + m[9] * v.z + m[13];
+    m[14] = m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14];
+    m[15] = m[3] * v.x + m[7] * v.y + m[11] * v.z + m[15];
+}
+inline Vector3 Matrix16::transform(const Vector3& v) const {
+    return Vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12], m[1] * v.x + m[5] * v.y + m[9] * v.z + m[13], m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14]);
+}
+inline void Matrix16::invert() {
+    Matrix16 c = *this;
+    float xx = m[5] * m[10] - m[6] * m[9];
+    float xy = m[4] * m[10] - m[6] * m[8];
+    float xz = m[4] * m[9] - m[5] * m[8];
+    float determinant = m[0] * xx - m[1] * xy + m[2] * xz;
+    if (!(absolute(determinant) < 0.0001f)) {
+        determinant = 1.0f / determinant;
+        m[0] = determinant * xx;
+        m[1] = -determinant * (c.m[1] * c.m[10] - c.m[2] * c.m[9]);
+        m[2] = determinant * (c.m[1] * c.m[6] - c.m[2] * c.m[5]);
+        m[3] = 0.0f;
+        m[4] = -determinant * xy;
+        m[5] = determinant * (c.m[0] * c.m[10] - c.m[2] * c.m[8]);
+        m[6] = -determinant * (c.m[0] * c.m[6] - c.m[2] * c.m[4]);
+        m[7] = 0.0f;
+        m[8] = determinant * xz;
+        m[9] = -determinant * (c.m[0] * c.m[9] - c.m[1] * c.m[8]);
+        m[10] = determinant * (c.m[0] * c.m[5] - c.m[1] * c.m[4]);
+        m[11] = 0.0f;
+        m[12] = -(c.m[12] * m[0] + c.m[13] * m[4] + c.m[14] * m[8]);
+        m[13] = -(c.m[12] * m[1] + c.m[13] * m[5] + c.m[14] * m[9]);
+        m[14] = -(c.m[12] * m[2] + c.m[13] * m[6] + c.m[14] * m[10]);
+        m[15] = 1.0f;
+    }
+}
+inline void readCompressed(void* const to, const char* from, const int size) {
+    const char* aligned = alignedSource(from);
+    int offset = from - aligned;
+    char* buffer = new char[alignUp(size + offset)];
+    fn_80143AA4(buffer, aligned, 32);
+    x_memcpy_pointer(to, buffer + offset, size);
+    delete[] buffer;
+}
+extern "C" {
+int fn_800F7AF0(SkeletonStream* self, IffChunk& file);
+int fn_800F7EE4(SkeletonStream* self, IffChunk& file);
+int fn_800F9750(BitInStream&, int bones, int translated, int frames, float, float, const unsigned char* tracks, Quaternion*, Vector3*);
+void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
+void fn_800FD594(int manager, int id, int block, int frame, int bones, int translated, void (*miss)(SkeletonStream*, int, MemoryPool&, CacheMissInfo&), const SkeletonStream*, UncompressedFrame&);
+int fn_800F9428(const SkeletonStream* self);
+int fn_800F9430(const SkeletonStream* self, int block);
+int fn_800F9464(const SkeletonStream* self, int block);
+
+// 0x800F413C Anim::CSkeleton::~CSkeleton
+void fn_800F413C(Skeleton* self, int flags) {
+    destroyArray<Bone>(lbl_802A7E48, self->bones, self->count);
+    destroyPointers(lbl_802A7E48, self->handles, self->streams);
+    if (flags & 1) __builtin_delete(self);
+}
+
+// 0x800F4260 Anim::CSkeleton::GetBindMatrix
+void fn_800F4260(const Skeleton* self, int bone, Matrix16& result) {
+    const Bone* at = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    at += bone;
+    result = at->getInverseBind();
+    result.invert();
+}
+
+// 0x800F452C Anim::CSkeleton::Load
+int fn_800F452C(Skeleton* self, IffChunk& file) {
+    float version;
+    seekForm__3IffFPCci(file, g_kSkelId__4Anim, 0);
+    seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
+    exitChunk__3IffFv(file);
+    seekChunk__3IffFPCci(file, lbl_8026AA68, 0);
+    readF32_pointer(file, &version, 1);
+    exitChunk__3IffFv(file);
+    seekChunk__3IffFPCci(file, lbl_8026AA70, 0);
+    exitChunk__3IffFv(file);
+    seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
+    readS32_pointer(file, &self->count, 1);
+    exitChunk__3IffFv(file);
+    self->bones = createArray<Bone>(lbl_802A7E48, self->count, lbl_8026A7A4, 1682);
+    Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
+    seekChunk__3IffFPCci(file, g_kBonesId__4Anim, 0);
+    for (int i = 0; i < self->count; ++i) {
+        Vector3 position;
+        Quaternion rotation;
+        fn_800B402C(file, &bones[i].name, 1);
+        readF32_pointer(file, &position.x, 3);
+        readF32_pointer(file, &bones[i].offset.x, 3);
+        readF32_pointer(file, &rotation.x, 4);
+        bones[i].inverseBind.setRotation(rotation);
+        bones[i].inverseBind.translate(position);
+        fn_800B3FC0(file, &bones[i].parent, 1);
+        fn_800B3FC0(file, &bones[i].flags, 1);
+        fn_800B3FC0(file, &bones[i].sibling, 1);
+        fn_800B3FC0(file, &bones[i].child, 1);
+    }
+    exitChunk__3IffFv(file);
+    exitForm__3IffPointer(file);
+    return 1;
+}
+
+// 0x800F4938 Anim::CSkeleton::BuildDummySkeleton
+void fn_800F4938(Skeleton* self, const Quaternion& rotation) {
+    self->count = 1;
+    self->bones = createArray<Bone>(lbl_802A7E48, self->count, lbl_8026A7A4, 1763);
+    Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
+    bones->offset.clear();
+    bones->inverseBind.setRotation(rotation);
+}
+
+// 0x800F4B08 Anim::CSkeleton::EvaluateLocalRoot
+void fn_800F4B08() {}
+
+// 0x800F5454 Anim::CSkeleton::Evaluate
+void fn_800F5454() {}
+
+// 0x800F6FA8 fn_800F6FA8
+void fn_800F6FA8() {}
+
+// 0x800F78C8 Anim::CSkeletonStream::LoadHeaderInformation
+int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
+    float version;
+    int format;
+    ++lbl_802A6340;
+    seekForm__3IffFPCci(file, lbl_8026AA58, 0);
+    seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
+    exitChunk__3IffFv(file);
+    seekChunk__3IffFPCci(file, lbl_8026AA68, 0);
+    readF32_pointer(file, &version, 1);
+    exitChunk__3IffFv(file);
+    seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
+    readS32_pointer(file, &self->bones, 1);
+    readF32_pointer(file, &self->duration, 1);
+    readS32_pointer(file, &self->frames, 1);
+    readS32_pointer(file, &self->rate, 1);
+    readS32_pointer(file, &format, 1);
+    self->format = format;
+    exitChunk__3IffFv(file);
+    self->tracks = new unsigned char[self->bones];
+    switch (self->format) {
+    case 0:
+        if (!fn_800F7EE4(self, file)) return 0;
+        break;
+    case 1:
+        if (!fn_800F7AF0(self, file)) return 0;
+        break;
+    default:
+        fn_801FC040(lbl_8026A814, file.name, self->format);
+        return 0;
+    }
+    self->duration = (float)(self->frames - 1) / (float)self->rate;
+    int i;
+    for (i = 1; i < self->bones; ++i)
+        if (self->tracks[i] & 4) break;
+    if (i == self->bones) self->flags |= 1;
+    return 1;
+}
+
+// 0x800F7AF0 Anim::CSkeletonStream::LoadPackedDOF
+static inline void indexTranslations(SkeletonStream* self) {
+    self->translationIndex.allocate(self->bones);
+    short* index = self->translationIndex.get();
+    self->translated = 0;
+    for (int i = 0; i < self->bones; ++i) {
+        if (self->tracks[i] & 4) index[i] = self->translated++;
+        else index[i] = -1;
+    }
+}
+int fn_800F7AF0(SkeletonStream* self, IffChunk& file) {
+    SMEM_StackPushMarker__Fv();
+    int bits = self->bones * 3;
+    int size = (bits + 7) >> 3;
+    void* buffer = SMEM_StackAlloc__Fi(size);
+    seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
+    readU8_pointer(file, buffer, size);
+    BitInStream stream;
+    fn_8012D97C(&stream, buffer, bits);
+    for (int i = 0; i < self->bones; ++i) self->tracks[i] = stream.read3();
+    exitChunk__3IffFv(file);
+    SMEM_StackPopToMarker__Fv();
+    int count;
+    seekChunk__3IffFPCci(file, g_kBlockByteIndex__4Anim, 0);
+    readS32_pointer(file, &count, 1);
+    if ((unsigned)count > 8192) {
+        x_printf__FPCce(lbl_8026A858, file.name);
+        return 0;
+    }
+    self->blockOffsets.allocate(count + 4);
+    readS32_pointer(file, self->blockOffsets.get(), count);
+    exitChunk__3IffFv(file);
+    indexTranslations(self);
+    return 1;
+}
+
+// 0x800F7EE4 Anim::CSkeletonStream::LoadUnpackedDOF
+int fn_800F7EE4(SkeletonStream* self, IffChunk& file) {
+    seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
+    readU8_pointer(file, self->tracks, self->bones);
+    exitChunk__3IffFv(file);
+    indexTranslations(self);
+    return 1;
+}
+
+// 0x800F807C Anim::CSkeletonStream::LoadUncompressed
+int fn_800F807C(SkeletonStream* self, IffChunk& file) {
+    seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
+    int row = self->frames * sizeof(ShortQuaternion);
+    int size = self->bones * row;
+    self->rotations = fn_80143708(alignUp(size), 0, lbl_8026A8D4, 0);
+    ShortQuaternion* rotations = new ShortQuaternion[self->bones * self->frames + 2];
+    ShortQuaternion* rotation = rotations;
+    for (int i = 0; i < self->frames; ++i) {
+        readS32__3IffFPii(file, rotation, self->bones * sizeof(ShortQuaternion));
+        rotation += self->bones;
+    }
+    fn_801439DC(rotations, self->rotations, alignUp(size), 0);
+    delete[] rotations;
+    size = self->frames * self->translated * sizeof(Vector3);
+    self->translations = fn_80143708(alignUp(size), 0, lbl_8026A8D4, 0);
+    Vector3* translations = new Vector3[self->frames * self->translated + 2];
+    Vector3* translation = translations;
+    for (int i = 0; i < self->bones; ++i) {
+        if (self->tracks[i] & 4) {
+            readS32__3IffFPii(file, translation, self->frames * sizeof(Vector3));
+            translation += self->frames;
+        }
+    }
+    fn_801439DC(translations, self->translations, alignUp(size), 0);
+    delete[] translations;
+    exitChunk__3IffFv(file);
+    return 1;
+}
+
+// 0x800F8288 Anim::CSkeletonStream::LoadDeltaCompressed
+int fn_800F8288(SkeletonStream* self, IffChunk& file) {
+    seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
+    fn_800B3FC0(file, &self->blockFrames, 1);
+    fn_800B3FC0(file, &self->compressed, 1);
+    readF32_pointer(file, &self->rotationScale, 1);
+    readF32_pointer(file, &self->translationScale, 1);
+    if (self->rotationScale <= 0.0f) {
+        x_printf__FPCce(lbl_8026A8D8, file.name);
+        return 0;
+    }
+    if (self->translationScale <= 0.0f) {
+        x_printf__FPCce(lbl_8026A904, file.name);
+        return 0;
+    }
+    readS32_pointer(file, &self->blockSize, 1);
+    if (self->blockSize < 0) {
+        x_printf__FPCce(lbl_8026A934, file.name);
+        return 0;
+    }
+    SMEM_StackPushMarker__Fv();
+    self->blocks = fn_80143708(alignUp(self->blockSize), 0, lbl_8026A8D4, 0);
+    void* buffer = SMEM_StackAlloc__Fi(alignUp(self->blockSize));
+    readU8_pointer(file, buffer, self->blockSize);
+    fn_801439DC(buffer, self->blocks, alignUp(self->blockSize), 0);
+    SMEM_StackPopToMarker__Fv();
+    exitChunk__3IffFv(file);
+    return 1;
+}
+
+// 0x800F8400 Anim::CSkeletonStream::UncompressBlock
+void fn_800F8400(const SkeletonStream* self, int block, Quaternion* rotations, Vector3* translations) {
+    const int* offsets = self->blockOffsets.get();
+    int start = offsets[block];
+    int frames = (block + 1) * self->blockFrames - 1 < self->frames ? self->blockFrames : self->frames - block * self->blockFrames;
+    int size = offsets[block + 1] - offsets[block];
+    SMEM_StackPushMarker__Fv();
+    int bits = size * 8;
+    const char* source = (const char*)self->blocks + start;
+    const char* aligned = source;
+    int offset = 0;
+    if (source != alignUp(source)) aligned = (const char*)alignDown(source - 1);
+    offset = source - aligned;
+    int bytes = alignUp(size + offset);
+    char* buffer = (char*)SMEM_StackAlloc__Fi(bytes);
+    fn_80143AA4(buffer, aligned, bytes);
+    BitInStream stream;
+    fn_8012D97C(&stream, buffer + offset, bits);
+    fn_800F9750(stream, self->bones, self->translated, frames, self->rotationScale, self->translationScale, self->tracks, rotations, translations);
+    SMEM_StackPopToMarker__Fv();
+}
+
+// 0x800F8548 Anim::CSkeletonStream::UpdateTime
+int fn_800F8548(const SkeletonStream* self, StreamData& data, float seconds) {
+    int event = 0;
+    if (self->frames > 1) {
+        seconds *= data.speed;
+        seconds *= data.rate;
+        switch (data.mode) {
+        case 0:
+            data.time += seconds;
+            if (data.time >= self->duration) {
+                while (data.time >= self->duration) data.time -= self->duration;
+                event = 1;
+            }
+            break;
+        case 1: {
+            data.time += seconds;
+            float last = self->duration - 1.0f / (float)self->rate;
+            if (data.time >= last) {
+                data.time = last;
+                event = 3;
+            }
+            break;
+        }
+        case 2:
+            data.time -= seconds;
+            if (data.time < 0.0f) {
+                while (data.time < 0.0f) data.time += self->duration;
+                event = 2;
+            }
+            break;
+        case 3:
+            data.time -= seconds;
+            if (data.time <= 0.0f) {
+                data.time = 0.0f;
+                event = 4;
+            }
+            break;
+        }
+        float frame = data.time * (float)self->rate;
+        int first = (int)frame;
+        data.first = first;
+        data.second = first + 1;
+        data.fraction = frame - (float)first;
+    } else {
+        data.first = data.second = 0;
+        data.fraction = 0.0f;
+    }
+    return event;
+}
+
+// 0x800F873C Anim::CSkeletonStream::GetRotateKey
+void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& result) {
+    if (self->compressed) {
+        UncompressedFrame keys;
+        int frames = self->blockFrames;
+        int block = frame / frames;
+        int index = frame - block * frames;
+        fn_800FD594(lbl_802A6348, fn_800F9428(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        result = keys.rotations[bone];
+    } else {
+        const char* from = (const char*)self->rotations + (frame * self->bones * 8 + bone);
+        ShortQuaternion key;
+        const char* aligned = alignedSource(from);
+        int offset = from - aligned;
+        char* buffer = new char[alignUp(sizeof(key) + offset)];
+        fn_80143AA4(buffer, aligned, 32);
+        x_memcpy_pointer(&key, buffer + offset, sizeof(key));
+        delete[] buffer;
+        float x = key.x * 0.00003051851f, y = key.y * 0.00003051851f, z = key.z * 0.00003051851f, w = key.w * 0.00003051851f;
+        Quaternion value; value.x = x; value.y = y; value.z = z; value.w = w;
+        result = value;
+    }
+}
+
+// 0x800F8950 Anim::CSkeletonStream::GetRotateKeysPtr
+Quaternion* fn_800F8950(const SkeletonStream* self, int frame) {
+    if (self->compressed) {
+        UncompressedFrame keys;
+        int frames = self->blockFrames;
+        int block = frame / frames;
+        int index = frame - block * frames;
+        fn_800FD594(lbl_802A6348, fn_800F9428(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        return keys.rotations;
+    }
+    SMEM_StackPushMarker__Fv();
+    ShortQuaternion* keys = new ShortQuaternion[self->bones + 4];
+    int bones = self->bones;
+    int size = bones * 8;
+    const char* source = (const char*)self->rotations + bones * frame * 8;
+    const char* aligned = (const char*)alignDown(source - 1);
+    char* buffer = (char*)alignUp(SMEM_StackAlloc__Fi((bones + 8) * 8));
+    int offset = source - aligned;
+    fn_80143AA4(buffer, aligned, alignUp(size + offset));
+    x_memcpy_pointer(keys, buffer + offset, self->bones * 8);
+    SMEM_StackPopToMarker__Fv();
+    Quaternion* result = (Quaternion*)SMEM_StackAlloc__Fi(self->bones * sizeof(Quaternion));
+    Quaternion* to = result;
+    const ShortQuaternion* key = keys;
+    for (int i = 0; i < self->bones; ++i) {
+        const ShortQuaternion& from = *key++;
+        Quaternion value;
+        Quaternion& out = *to++;
+        value.x = from.x * 0.00003051851f; value.y = from.y * 0.00003051851f; value.z = from.z * 0.00003051851f; value.w = from.w * 0.00003051851f;
+        out = value;
+    }
+    delete[] keys;
+    return result;
+}
+
+// 0x800F8BA8 Anim::CSkeletonStream::GetTranslateKey
+void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& result) {
+    if (self->compressed) {
+        UncompressedFrame keys;
+        int frames = self->blockFrames;
+        int block = frame / frames;
+        int index = frame - block * frames;
+        fn_800FD594(lbl_802A6348, fn_800F9428(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        const Vector3& key = keys.translations[*self->translationIndex.at(bone)];
+        result = Vector3(key.x, key.y, key.z);
+    } else {
+        int index = (*self->translationIndex.at(bone) * self->frames + frame) * 12;
+        readCompressed(&result, (const char*)self->translations + index, sizeof(Vector3));
+    }
+}
+
+// 0x800F8DA0 Anim::CSkeletonStream::EvaluateRoot
+void fn_800F8DA0(const SkeletonStream* self, Quaternion& rotation, Vector3& position, const StreamData& data) {
+    Quaternion a, b;
+    fn_800F873C(self, 0, data.first, a);
+    fn_800F873C(self, 0, data.second, b);
+    blend(rotation, a, b, data.fraction);
+    rotation.normalize();
+    AlignedVector3 from, to;
+    fn_800F8BA8(self, 0, data.first, from);
+    fn_800F8BA8(self, 0, data.second, to);
+    AlignedVector3 between = lerp(from, to, data.fraction);
+    position = Vector3(between.x, between.y, between.z);
+}
+
+// 0x800F8F8C Anim::CSkeleton::TransformByBindMatrix
+Vector3 fn_800F8F8C(const Skeleton* self, int bone, const Vector3& position) {
+    Matrix16 matrix;
+    fn_800F4260(self, bone, matrix);
+    return matrix.transform(position);
+}
+
+// 0x800F9048 Anim::CSkeletonStream::CSkeletonStream
+SkeletonStream* fn_800F9048(SkeletonStream* self) {
+    self->flags = 0;
+    self->bones = 0;
+    self->field8 = -1;
+    self->frames = 0;
+    self->rotations = 0;
+    self->blocks = 0;
+    self->ownsData = 1;
+    self->translations = 0;
+    fn_802458B4(&self->translationIndex);
+    self->translated = 0;
+    fn_80245974(&self->blockOffsets);
+    self->tracks = 0;
+    self->rotationScale = 0.0f;
+    self->translationScale = 0.0f;
+    self->blockFrames = 0;
+    self->compressed = 0;
+    self->blockSize = 0;
+    self->id = 0;
+    self->duration = 0.0f;
+    self->rate = 0;
+    self->format = 0;
+    self->id = fn_800FDF5C(lbl_802A6348);
+    return self;
+}
+
+// 0x800F90F4 Anim::CSkeletonStream::~CSkeletonStream
+void fn_800F90F4(SkeletonStream* self, int flags) {
+    if (self->tracks) __builtin_vec_delete(self->tracks);
+    self->tracks = 0;
+    if (self->ownsData == 1) {
+        if (self->rotations) GCNFreeSPUMemory__FP6VAGMEM(self->rotations);
+        if (self->translations) GCNFreeSPUMemory__FP6VAGMEM(self->translations);
+        if (self->blocks) GCNFreeSPUMemory__FP6VAGMEM(self->blocks);
+    }
+    fn_80245988(&self->blockOffsets, 2);
+    fn_802458C8(&self->translationIndex, 2);
+    if (flags & 1) __builtin_delete(self);
+}
+
+// 0x800F919C Anim::CSkeletonStream::SetData
+int fn_800F919C(SkeletonStream* self, char* data) {
+    char* at = data;
+    self->ownsData = 0;
+    switch (self->format) {
+    case 0:
+        self->rotations = data;
+        at += self->frames * self->bones * 8;
+        self->translations = at;
+        at += self->frames * self->translated * 12;
+        break;
+    case 1:
+        SMEM_StackPushMarker__Fv();
+        at = (char*)SMEM_StackAlloc__Fi(32);
+        fn_80143AA4(at, data, 32);
+        self->blockFrames = *(short*)at;
+        at += 2;
+        self->compressed = *(short*)at;
+        at += 2;
+        self->rotationScale = *(float*)at;
+        at += 4;
+        self->translationScale = *(float*)at;
+        at += 4;
+        self->blockSize = *(int*)at;
+        at = data + 16;
+        SMEM_StackPopToMarker__Fv();
+        self->blocks = at;
+        at += self->blockSize;
+        break;
+    }
+    return at - data;
+}
+
+// 0x800F9274 Anim::CSkeletonStream::Load
+int fn_800F78C8(SkeletonStream* self, IffChunk& file);
+int fn_800F807C(SkeletonStream* self, IffChunk& file);
+int fn_800F8288(SkeletonStream* self, IffChunk& file);
+int fn_800F9274(SkeletonStream* self, IffChunk& file) {
+    int result = fn_800F78C8(self, file);
+    if (result == 1) {
+        switch (self->format) {
+        case 0: return fn_800F807C(self, file);
+        case 1: return fn_800F8288(self, file);
+        default:
+            fn_801FC040(lbl_8026A814, file.name, self->format);
+            return 0;
+        }
+    }
+    return result;
+}
+
+// 0x800F9300 fn_800F9300
+void fn_800F9320(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
+void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) { fn_800F9320(self, block, pool, info); }
+
+// 0x800F9320 Anim::CSkeletonStream::UncompressedCacheMiss
+void fn_800F9320(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) {
+    int size = fn_800F9464(self, block);
+    void* handle = pool.allocate(size, lbl_8026A7A4, 3307);
+    info.rotations.handle = handle;
+    info.rotations.size = size;
+    Quaternion* rotations = (Quaternion*)pool.resolve(handle);
+    Vector3* translations = 0;
+    if (self->translated > 0) {
+        int bytes = fn_800F9430(self, block);
+        void* handle = pool.allocate(bytes, lbl_8026A7A4, 3323);
+        info.translations.handle = handle;
+        info.translations.size = bytes;
+        translations = (Vector3*)pool.resolve(handle);
+    }
+    fn_800F8400(self, block, rotations, translations);
+}
+
+// 0x800F9428 fn_800F9428
+int fn_800F9428(const SkeletonStream* self) { return self->id; }
+
+// 0x800F9430 Anim::CSkeletonStream::GetBlockTranslationBufferSize
+int fn_800F9430(const SkeletonStream* self, int block) {
+    int frames = self->blockFrames;
+    if ((block + 1) * frames - 1 >= self->frames) frames = self->frames - block * frames;
+    int size = frames * 12;
+    return self->translated * size;
+}
+}

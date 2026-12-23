@@ -839,8 +839,61 @@ game/actor_grid_traversal.cpp:
 game/actor_spatial_grid_morph_suite.cpp:
 	.text       start:0x800D90D4 end:0x800EC998
 
-game/actor_skeletal_anim_tail_suite.cpp:
-	.text       start:0x800EC998 end:0x800FB89C
+game/screen_flash.cpp:
+	.text       start:0x800EC998 end:0x800ECF78
+	.rodata     start:0x80269C28 end:0x80269C80
+
+game/screen_shake.cpp:
+	.text       start:0x800ECF78 end:0x800ED4F4
+	.rodata     start:0x80269CF8 end:0x80269D50
+
+game/spring_manager.cpp:
+	.text       start:0x800ED4F4 end:0x800EE2F4
+	.rodata     start:0x80269D50 end:0x80269F18
+
+game/spring_system.cpp:
+	.text       start:0x800EE2F4 end:0x800EEB20
+	.rodata     start:0x80269F60 end:0x80269F90
+
+game/text_message.cpp:
+	.text       start:0x800EEB20 end:0x800EED68
+	.rodata     start:0x8026A028 end:0x8026A040
+
+game/video_actor.cpp:
+	.text       start:0x800EED68 end:0x800EF35C
+	.rodata     start:0x8026A0B0 end:0x8026A1B8
+
+game/water_actor.cpp:
+	.text       start:0x800EF35C end:0x800EF804
+	.rodata     start:0x8026A1B8 end:0x8026A308
+
+game/widget.cpp:
+	.text       start:0x800EF804 end:0x800F3958
+	.rodata     start:0x8026A37C end:0x8026A690
+
+game/alpha_manager.cpp:
+	.text       start:0x800F3958 end:0x800F413C
+	.rodata     start:0x8026A6D8 end:0x8026A728
+
+game/skeleton.cpp:
+	.text       start:0x800F413C end:0x800F9464
+	.rodata     start:0x8026A798 end:0x8026A9E8
+
+game/skeleton_stream.cpp:
+	.text       start:0x800F9464 end:0x800F9D24
+	.rodata     start:0x8026AA30 end:0x8026AAA8
+
+game/anim_timer.cpp:
+	.text       start:0x800F9D24 end:0x800FA318
+	.rodata     start:0x8026AAF0 end:0x8026AB80
+
+game/anim_geometry.cpp:
+	.text       start:0x800FA318 end:0x800FADE0
+	.rodata     start:0x8026ABF0 end:0x8026AC24
+
+game/mesh.cpp:
+	.text       start:0x800FADE0 end:0x800FB89C
+	.rodata     start:0x8026AC94 end:0x8026ACF0
 
 game/mesh_animation_defaults.cpp:
 	.text       start:0x800FB89C end:0x800FBB90
