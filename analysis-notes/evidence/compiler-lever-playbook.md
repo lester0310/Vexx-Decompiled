@@ -1678,3 +1678,17 @@ From `hud_ui_overlay_suite` (43/43). See its [`index.md`](../units/hud_ui_overla
 | The argument slot of a by-value iterator is before the result slot in the frame | The callee takes the iterator by value, not by `const&` | Declare it as in the PS2 name (`fn_80208D58`) |
 | A second vector reuses the stack slot of the first and is stored without a pointer | Two variables in separate scopes | Put the first one in its own block (`fn_8020B668`) |
 | An `mr` copy of a data pointer in `data ? data->count : 0` | The two forms of the test give different copies | `int count = 0; if (data) count = data->count; return count;` (`fn_8020B34C`) |
+
+## Camera behavior: stack slots and references (2026-12-22)
+
+From `camera_behavior_follow` (51/51). See its [`index.md`](../units/camera_behavior_follow/index.md).
+
+| Symptom | Cause | Source lever |
+|---|---|---|
+| Members of a large stack object are stored through a register (`stfs f0,4(r30)`), ours use `r1` offsets | The code works on a reference to the member | An accessor that returns a reference: `space.Box().Set(center, radius)`. A constructor or a direct `space.box.Set` uses `r1` |
+| The reverse: an int copy of a vector uses `r1` offsets, ours goes through a register | The copy is in an inline function, where the address of the argument is substituted | `inline void Reverse(vector3& out, const vector3& a) { out = -a; }` (`fn_802176C8`) |
+| A buffer has its own slot, but in retail it overlaps earlier vectors | `combine_temp_slots` joins free neighbours, but the joined size is the sum of the real sizes (12 bytes per `vector3`, not 16) | Make the buffer smaller than that sum (`char text[32]`, `fn_802148B0`) |
+| A free slot is skipped and a later vector gets a new one | The first user of a joined slot takes 16 of its bytes, and a rest of 8 is too small for a vector | Do not add dummy variables. Declare the vectors that are used in both branches before the `if` (`fn_80216BA4`) |
+| Two vectors are in slots that a branch does not use | They are declared at function scope | Move the declarations out of the branch; the same holds for a `float` that has one register in both branches |
+| All orders of the argument loads for one call give the same wrong schedule | The parameter order of the callee is wrong. The registers do not show it, because float, int and pointer arguments are numbered apart | Use the PS2 name of the callee: `FloatBlend__FffRffi` is `(float, float, float&, float, int)`, not `(float*, int, float, float, float)` (`fn_80215500`) |
+| `addi r4,r1,N` right before a call, ours has `mr r4,rN` and two swapped callee-saved registers | The call is in an inline function with a `const T&` parameter | Wrap the call (`Place(self, best)`, `fn_802148B0`) |

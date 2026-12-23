@@ -2835,6 +2835,56 @@
    "fn_8007114C"
   ]
  ],
+ "camera_behavior_follow.o": [
+  [
+   "__21CTerrainAvoidanceCone",
+   "fn_80216410"
+  ],
+  [
+   "__11CSpaceProbePC6CLevelfiRC7vector3N24",
+   "fn_80216924"
+  ],
+  [
+   "__11ShadowLight",
+   "fn_80216ABC"
+  ],
+  [
+   "__14CShadowManager",
+   "fn_80216AD0"
+  ],
+  [
+   "_vt.14CShadowManager",
+   "lbl_802D3318"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ],
+  [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
+   "__14LocalPointListRCQ25x_std9allocator",
+   "fn_8024F2C8"
+  ],
+  [
+   "_._14LocalPointList",
+   "fn_8024F2F0"
+  ],
+  [
+   "CFreeFollowCameraBehavior__ZeroPreviousMovementsArray",
+   "CFreeFollowCameraBehavior::ZeroPreviousMovementsArray"
+  ],
+  [
+   "CMaterialManager__DeferredPreRender",
+   "CMaterialManager::DeferredPreRender"
+  ],
+  [
+   "FollowMap_size",
+   "size__Q25x_std196list<Q25x_std74pair<17safe_ptr,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>CFv"
+  ]
+ ],
  "hud_ui_overlay_suite.o": [
   [
    "__9BlockPoolii",

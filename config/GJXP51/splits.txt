@@ -6712,6 +6712,7 @@ game/water_mesh_simulation.cpp:
 
 game/camera_behavior_follow.cpp:
 	.text       start:0x80213BB0 end:0x80218608
+	.rodata     start:0x8028A8F8 end:0x8028AD20
 
 game/post_processing_effects.cpp:
 	.text       start:0x80218608 end:0x80218D2C
