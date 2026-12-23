@@ -62,9 +62,10 @@ inline void SetLength(vector3& v, float length) {
     float scale = current > 0.0f ? length / current : 0.0f;
     v *= scale;
 }
+// Sound categories count from 1 here and from 0 in the library.
 inline void SetModulatorValue(int category, float value) {
     value = Clamp(value, 0.0f, 1.0f);
-    AAA_CategorySetModulatorValue(category, 0, value);
+    AAA_CategorySetModulatorValue(category - 1, 0, value);
 }
 // Keeps an angle in a range that may cross zero. A range without a size does not limit it.
 inline float ClampAngle(float angle, float low, float high) {
@@ -95,7 +96,7 @@ inline void AddAlong(vector3& v, const vector3& direction, float change, float l
 }
 inline float ModulatorValue(int category) {
     float value;
-    AAA_CategoryGetModulatorValue(category, 0, &value);
+    AAA_CategoryGetModulatorValue(category - 1, 0, &value);
     return value;
 }
 
@@ -273,22 +274,22 @@ float CMachinePartFormula::ChannelValue(const CActor& actor, OutputChannelType c
         value = actor.Position().z;
         break;
     case kSoundCategory0:
-        value = ModulatorValue(0);
-        break;
-    case kSoundCategory1:
         value = ModulatorValue(1);
         break;
-    case kSoundCategory2:
+    case kSoundCategory1:
         value = ModulatorValue(2);
         break;
-    case kSoundCategory3:
+    case kSoundCategory2:
         value = ModulatorValue(3);
         break;
-    case kSoundCategory4:
+    case kSoundCategory3:
         value = ModulatorValue(4);
         break;
-    case kSoundCategory5:
+    case kSoundCategory4:
         value = ModulatorValue(5);
+        break;
+    case kSoundCategory5:
+        value = ModulatorValue(6);
         break;
     case kTuning0:
         value = actor.m_level->m_tuning->m_values[0];
@@ -328,6 +329,9 @@ inline float Applied(float old, float value, float low, float high, bool isSet) 
         result = old + value;
     }
     return result;
+}
+inline void Apply(float& number, float value, float low, float high, bool isSet) {
+    number = Applied(number, value, low, high, isSet);
 }
 
 void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& position) const {
@@ -676,19 +680,19 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     }
     case kRed: {
         fcolor3 color = actor.Color();
-        color.r = Applied(color.r, value, m_minimum, m_maximum, isSet);
+        Apply(color.r, value, m_minimum, m_maximum, isSet);
         actor.SetColor(color);
         break;
     }
     case kGreen: {
         fcolor3 color = actor.Color();
-        color.g = Applied(color.g, value, m_minimum, m_maximum, isSet);
+        Apply(color.g, value, m_minimum, m_maximum, isSet);
         actor.SetColor(color);
         break;
     }
     case kBlue: {
         fcolor3 color = actor.Color();
-        color.b = Applied(color.b, value, m_minimum, m_maximum, isSet);
+        Apply(color.b, value, m_minimum, m_maximum, isSet);
         actor.SetColor(color);
         break;
     }
@@ -768,7 +772,7 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     case kSoundCategory4:
     case kSoundCategory5: {
         int category = m_targetChannel - kSoundCategory0 + 1;
-        SetModulatorValue(category - 1, Applied(ModulatorValue(category - 1), value, m_minimum, m_maximum, isSet));
+        SetModulatorValue(category, Applied(ModulatorValue(category), value, m_minimum, m_maximum, isSet));
         break;
     }
     case kTuning0: {
@@ -1036,22 +1040,22 @@ void CMachinePartFormula::SetChannel(CActor& actor, OutputChannelType channel, f
         break;
     }
     case kSoundCategory0:
-        SetModulatorValue(0, value);
-        break;
-    case kSoundCategory1:
         SetModulatorValue(1, value);
         break;
-    case kSoundCategory2:
+    case kSoundCategory1:
         SetModulatorValue(2, value);
         break;
-    case kSoundCategory3:
+    case kSoundCategory2:
         SetModulatorValue(3, value);
         break;
-    case kSoundCategory4:
+    case kSoundCategory3:
         SetModulatorValue(4, value);
         break;
-    case kSoundCategory5:
+    case kSoundCategory4:
         SetModulatorValue(5, value);
+        break;
+    case kSoundCategory5:
+        SetModulatorValue(6, value);
         break;
     case kTuning0:
         actor.m_level->m_tuning->m_values[0] = value;
@@ -1329,22 +1333,22 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
         break;
     }
     case kSoundCategory0:
-        SetModulatorValue(0, ModulatorValue(0) + value);
-        break;
-    case kSoundCategory1:
         SetModulatorValue(1, ModulatorValue(1) + value);
         break;
-    case kSoundCategory2:
+    case kSoundCategory1:
         SetModulatorValue(2, ModulatorValue(2) + value);
         break;
-    case kSoundCategory3:
+    case kSoundCategory2:
         SetModulatorValue(3, ModulatorValue(3) + value);
         break;
-    case kSoundCategory4:
+    case kSoundCategory3:
         SetModulatorValue(4, ModulatorValue(4) + value);
         break;
-    case kSoundCategory5:
+    case kSoundCategory4:
         SetModulatorValue(5, ModulatorValue(5) + value);
+        break;
+    case kSoundCategory5:
+        SetModulatorValue(6, ModulatorValue(6) + value);
         break;
     case kTuning0:
         level.m_tuning->m_values[0] += value;
@@ -1622,22 +1626,22 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
         break;
     }
     case kSoundCategory0:
-        SetModulatorValue(0, Clamp(ModulatorValue(0) + value, minimum, maximum));
-        break;
-    case kSoundCategory1:
         SetModulatorValue(1, Clamp(ModulatorValue(1) + value, minimum, maximum));
         break;
-    case kSoundCategory2:
+    case kSoundCategory1:
         SetModulatorValue(2, Clamp(ModulatorValue(2) + value, minimum, maximum));
         break;
-    case kSoundCategory3:
+    case kSoundCategory2:
         SetModulatorValue(3, Clamp(ModulatorValue(3) + value, minimum, maximum));
         break;
-    case kSoundCategory4:
+    case kSoundCategory3:
         SetModulatorValue(4, Clamp(ModulatorValue(4) + value, minimum, maximum));
         break;
-    case kSoundCategory5:
+    case kSoundCategory4:
         SetModulatorValue(5, Clamp(ModulatorValue(5) + value, minimum, maximum));
+        break;
+    case kSoundCategory5:
+        SetModulatorValue(6, Clamp(ModulatorValue(6) + value, minimum, maximum));
         break;
     case kTuning0:
         AddWithin(level.m_tuning->m_values[0], value, minimum, maximum);
