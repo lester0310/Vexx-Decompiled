@@ -3,6 +3,7 @@
 //
 // Owns .rodata 0x8026D768-0x8026D788, so the constants must stay literals.
 #include "game/actor_motion_math.hpp"
+#include "game/cosine_interpolation.hpp"
 
 inline int Largest(int a, int b) { return a < b ? b : a; }
 inline float Smallest(float a, float b) { return a <= b ? a : b; }
@@ -27,18 +28,6 @@ vector3 BlendVectors(float part, const vector3& from, const vector3& to, int ste
     result += from;
     return result;
 }
-
-// Goes from one value to another along a cosine curve.
-class CCosineInterpolation {
-public:
-    float Update(float dt);
-
-    float m_value;    // 0
-    float m_from;     // 4
-    float m_to;       // 8
-    float m_duration; // 12
-    float m_time;     // 16
-};
 
 // Part of the way (0 to 1) for a part of the time (0 to 1)
 inline float CosineEase(float part, float to) {

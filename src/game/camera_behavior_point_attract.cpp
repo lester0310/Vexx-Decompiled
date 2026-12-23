@@ -15,25 +15,25 @@ void fn_80118D9C(CCameraPointAttractBehavior* self, float dt) {
     self->Update(dt);
     if (self->Camera() && self->Weight() > 0.0f) {
         float rest = 1.0f - self->Weight();
-        if (self->m_followsFocus) {
-            self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_isUrgent ? 3 : 2, 1, "Point");
+        if (self->m_affectsTarget) {
+            self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_hasCinematicPriority ? 3 : 2, 1, "Point");
             self->Camera()->BlendLookAt(1, rest);
-            if (self->m_isUrgent)
+            if (self->m_hasCinematicPriority)
                 self->Camera()->BlendLookAt(2, rest);
             if (self->HasSuggestedPosition()) {
-                self->SuggestPosition(self->SuggestedPosition(), self->m_isUrgent ? 3 : 2, 1, "Point");
+                self->SuggestPosition(self->SuggestedPosition(), self->m_hasCinematicPriority ? 3 : 2, 1, "Point");
                 self->Camera()->BlendPosition(1, rest);
-                if (self->m_isUrgent)
+                if (self->m_hasCinematicPriority)
                     self->Camera()->BlendPosition(2, rest);
             }
         } else {
-            self->SuggestPosition(self->CopyOfPosition(), self->m_isUrgent ? 4 : 3, 1, "Point");
-            if (self->m_isUrgent)
+            self->SuggestPosition(self->CopyOfPosition(), self->m_hasCinematicPriority ? 4 : 3, 1, "Point");
+            if (self->m_hasCinematicPriority)
                 self->Camera()->BlendPosition(3, rest);
             self->Camera()->BlendPosition(2, rest);
             self->Camera()->BlendPosition(1, rest);
         }
-        if (!self->m_keepsControl && !self->Slot100())
+        if (!self->m_collidesWhileActive && !self->Slot100())
             self->Camera()->m_flags |= 4;
     }
 }
@@ -62,7 +62,7 @@ void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const ch
     return self;
 }
 
-void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self) { self->m_kind = 1; }
+void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self) { self->m_preventsUserControl = 1; }
 
 void fn_80119100(CCameraPointAttractBehavior* self) { self->Setup(); }
 

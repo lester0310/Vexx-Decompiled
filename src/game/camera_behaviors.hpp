@@ -1,6 +1,8 @@
 #ifndef GAME_CAMERA_BEHAVIORS_HPP
 #define GAME_CAMERA_BEHAVIORS_HPP
 
+#include "game/cosine_interpolation.hpp"
+
 // Shared by the small camera behaviors of span 5. Class and function names are from the PS2 build; member names are
 // descriptive, and a function without a PS2 name keeps its address.
 
@@ -63,6 +65,21 @@ class CActor;
 class CTextFileParser;
 class CPathFollower;
 
+class CLevel {
+public:
+    char pad0[392];
+    int m_updateNumber; // 392
+};
+
+class CActorList {
+public:
+    bool IsEmpty() const { return m_last <= m_first; }
+
+    int m_allocator;
+    CActor** m_first; // 4
+    CActor** m_last;  // 8
+};
+
 extern "C" {
 extern const TypeInfo lbl_802A6460; // CThirdPersonCamera
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
@@ -93,13 +110,20 @@ public:
 
     char pad0[41];
     unsigned char m_kindByte;    // 41
-    char pad42[30];
+    char pad42[7];
+    unsigned char m_isOn;        // 49
+    char pad50[18];
+    int m_actorFlags;            // 68
     vector3 m_position;          // 72
-    char pad84[64];
+    char pad84[4];
+    CLevel* m_level;             // 88
+    char pad92[56];
     float m_radius;              // 148
     char pad152[124];
     struct CPhysics* m_physics;  // 276
-    char pad280[244];
+    char pad280[196];
+    CActorList* m_children;      // 476
+    char pad480[44];
     struct CMotion* m_motion;    // 524
     char pad528[80];
     // 608: table of virtual functions
@@ -118,7 +142,8 @@ public:
     SLOTS(7) SLOTS(8)
     SLOT(90) SLOT(91)
     virtual vector3 FollowPosition() const;
-    SLOT(93) SLOT(94) SLOT(95) SLOT(96) SLOT(97) SLOT(98) SLOT(99)
+    SLOT(93) SLOT(94) SLOT(95) SLOT(96) SLOT(97) SLOT(98)
+    virtual int Slot99() const;
     virtual int Slot100() const;
 #undef SLOTS
 #undef SLOT
@@ -205,22 +230,37 @@ public:
 
     float Weight() const { return Slot61() * m_weight; }
 
-    char pad612[40];
-    float m_weight;         // 652
-    int m_followsFocus;     // 656
-    char pad660[24];
-    int m_flags;            // 684
-    char pad688[20];
-    int m_kind;             // 708
-    int m_isUrgent;         // 712
-    int m_keepsControl;     // 716
+    // The countdown to turn on again runs or starts soon.
+    bool IsWaiting() const { return m_startsCountdown || m_countdown > 0.0f; }
+
+    char pad612[4];
+    float m_maxStrength;            // 616
+    float m_timeToReachMaxStrength; // 620
+    float m_timeToTurnOff;          // 624
+    CCosineInterpolation m_blend;   // 628: of the strength
+    float m_strength;               // 648
+    float m_weight;                 // 652
+    int m_affectsTarget;            // 656
+    int m_updateNumber;             // 660
+    int m_isShown;                  // 664
+    float m_value668;               // 668
+    vector3 m_lastPosition;         // 672: of the camera
+    int m_flags;                    // 684
+    int m_startsCountdown;          // 688
+    float m_countdown;              // 692
+    float m_turnBackOnTime;         // 696
+    float m_horizontalOffset;       // 700
+    float m_verticalOffset;         // 704
+    int m_preventsUserControl;      // 708
+    int m_hasCinematicPriority;     // 712
+    int m_collidesWhileActive;      // 716
 };
 
 extern "C" {
 extern const void* const lbl_802AFC40[]; // virtual functions of CCameraBehavior
 void* __nw__FUi(unsigned int size);
 void __dt__6CActorFv(void* self, int flags);
-void fn_80116A0C(void* self, const char* a, const char* b, const char* c); // CCameraBehavior::CCameraBehavior
+void* fn_80116A0C(void* self, const char* a, const char* b, const char* c); // CCameraBehavior::CCameraBehavior
 int fn_80116B48(void* self, CTextFileParser* parser);                      // CCameraBehavior::ParseProperty
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const void* properties);
 }

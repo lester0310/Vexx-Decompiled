@@ -92,25 +92,25 @@ void fn_801187D8(CCameraPathBehavior* self, float dt) {
         }
         float rest = 1.0f - self->Weight();
         if (self->Camera()) {
-            if (self->m_followsFocus) {
-                self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_isUrgent ? 3 : 2, 1, "Path");
+            if (self->m_affectsTarget) {
+                self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_hasCinematicPriority ? 3 : 2, 1, "Path");
                 self->Camera()->BlendLookAt(1, rest);
-                if (self->m_isUrgent)
+                if (self->m_hasCinematicPriority)
                     self->Camera()->BlendLookAt(2, rest);
                 if (self->HasSuggestedPosition()) {
-                    self->SuggestPosition(self->SuggestedPosition(), self->m_isUrgent ? 3 : 2, 1, "Path");
+                    self->SuggestPosition(self->SuggestedPosition(), self->m_hasCinematicPriority ? 3 : 2, 1, "Path");
                     self->Camera()->BlendPosition(1, rest);
-                    if (self->m_isUrgent)
+                    if (self->m_hasCinematicPriority)
                         self->Camera()->BlendPosition(2, rest);
                 }
             } else {
-                self->SuggestPosition(self->Position(), self->m_isUrgent ? 4 : 3, 1, "Path");
-                if (self->m_isUrgent)
+                self->SuggestPosition(self->Position(), self->m_hasCinematicPriority ? 4 : 3, 1, "Path");
+                if (self->m_hasCinematicPriority)
                     self->Camera()->BlendPosition(3, rest);
                 self->Camera()->BlendPosition(2, rest);
                 self->Camera()->BlendPosition(1, rest);
             }
-            if (!self->m_keepsControl && !self->Slot100())
+            if (!self->m_collidesWhileActive && !self->Slot100())
                 self->Camera()->m_flags |= 4;
         }
     }
@@ -144,7 +144,7 @@ void fn_80118BB8(CCameraPathBehavior* self) {
     self->m_time = lbl_8026DA70;
     self->m_path = 0;
     self->m_behavior = 0;
-    self->m_kind = 1;
+    self->m_preventsUserControl = 1;
 }
 
 int fn_80118BDC(CCameraPathBehavior* self, int kind, int property, const float* value) {
