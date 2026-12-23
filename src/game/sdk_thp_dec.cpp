@@ -279,7 +279,7 @@ u8 fn_802198D0() {
 }
 
 u8 fn_80219C8C() {
-    u8 i, index;
+    u8 i, index, type;
     u16 length, count;
 
     huffmanSizeTab = workArea;
@@ -290,9 +290,10 @@ u8 fn_80219C8C() {
 
     do {
         i = *(fileInfo->file)++;
-        index = i >> 4;
-        index += (i & 15) * 2;
         huffmanBits = fileInfo->file;
+        type = (u8)(i >> 4);
+        index = (u8)((i & 15) * 2);
+        index = (u8)(index + type);
         count = 0;
         for (i = 0; i < 16; i++)
             count += *(fileInfo->file)++;
@@ -382,7 +383,7 @@ void fn_8021A1D4() {
                     code = (s32)(j >> (4 - k));
                     if (code <= fileInfo->huffmanTabs[i].maxCode[k + 1]) {
                         fileInfo->huffmanTabs[i].quick[j] =
-                            fileInfo->huffmanTabs[i].values[fileInfo->huffmanTabs[i].valPtr[k + 1] + code];
+                            *(u8*)(code + fileInfo->huffmanTabs[i].valPtr[k + 1] + (s32)fileInfo->huffmanTabs[i].values);
                         fileInfo->huffmanTabs[i].increment[j] = (u8)(k + 1);
                         k = 99;
                     }
@@ -392,12 +393,15 @@ void fn_8021A1D4() {
     }
 
     {
-        u32 yAC = (fileInfo->components[0].acTable << 1) + 1;
-        u32 uAC = (fileInfo->components[1].acTable << 1) + 1;
-        u32 vAC = (fileInfo->components[2].acTable << 1) + 1;
-        yDCTab = &fileInfo->huffmanTabs[fileInfo->components[0].dcTable << 1];
-        uDCTab = &fileInfo->huffmanTabs[fileInfo->components[1].dcTable << 1];
-        vDCTab = &fileInfo->huffmanTabs[fileInfo->components[2].dcTable << 1];
+        u32 yDC = (u32)(fileInfo->components[0].dcTable << 1);
+        u32 uDC = (u32)(fileInfo->components[1].dcTable << 1);
+        u32 vDC = (u32)(fileInfo->components[2].dcTable << 1);
+        u32 yAC = (u32)((fileInfo->components[0].acTable << 1) + 1);
+        u32 uAC = (u32)((fileInfo->components[1].acTable << 1) + 1);
+        u32 vAC = (u32)((fileInfo->components[2].acTable << 1) + 1);
+        yDCTab = &fileInfo->huffmanTabs[yDC];
+        uDCTab = &fileInfo->huffmanTabs[uDC];
+        vDCTab = &fileInfo->huffmanTabs[vDC];
         yACTab = &fileInfo->huffmanTabs[yAC];
         uACTab = &fileInfo->huffmanTabs[uAC];
         vACTab = &fileInfo->huffmanTabs[vAC];
@@ -457,6 +461,767 @@ void fn_8021A420(void* tileY, void* tileU, void* tileV) {
         mtspr GQR5, gqr5
         mtspr GQR6, gqr6
     }
+}
+
+static inline f32* QuantTable(THPFileInfo* info, u32 component) {
+    return info->quantTabs[info->components[component].quantizationTable];
+}
+
+// Inverse DCT of one block into the upper half of a tile row. xPos: first pixel of the block.
+static inline void InverseDCTTop(THPCoeff* source, register u32 xPos) {
+    register THPCoeff* in = source;
+    register f32* work;
+    register f32* quant;
+    register u32 ac47;
+    register u32 ac23;
+    register u32 ac1;
+    register u8* base;
+    register u32 offset0;
+    register u32 offset1;
+    register u8* out0;
+    register u8* out1;
+    register u32 temp;
+    register f32 t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
+    register f32 c4 = 1.4142135f;
+    register f32 c2 = 1.8477590f;
+    register f32 c6 = 1.0823922f;
+    register f32 c26 = -2.6131260f;
+    register f32 bias = 1024.0f; // 128 as a sample level, before the final scale of 1/8
+
+    quant = idctQuant;
+    work = idctWorkspace - 2;
+    // ASM EXCEPTION (docs/asm-exceptions.md): paired-single inverse DCT, rows
+    asm {
+        li ac1, 8
+        mtctr ac1
+    nextRow:
+        psq_l t7, 0(in), 0, 5
+        psq_l t6, 0(quant), 0, 0
+        lwz ac47, 12(in)
+        lwz temp, 8(in)
+        ps_mul t7, t7, t6
+        lwz ac23, 4(in)
+        lhz ac1, 2(in)
+        or. ac47, ac47, temp
+    testRow:
+        cmpwi ac47, 0
+        bne fullRow
+        ps_merge00 t4, t7, t7
+        cmpwi ac23, 0
+        psq_st t4, 8(work), 0, 0
+        bne twoPairs
+        psq_st t4, 16(work), 0, 0
+        cmpwi ac1, 0
+        psq_st t4, 24(work), 0, 0
+        bne onePair
+        addi quant, quant, 32
+        psq_stu t4, 32(work), 0, 0
+        addi in, in, 16
+        bdnz nextRow
+        b rowsDone
+    onePair:
+        addi in, in, 16
+        ps_msub t13, t7, c2, t7
+        addi quant, quant, 32
+        ps_merge00 t2, t7, t7
+        lwz ac23, 4(in)
+        ps_sub t1, c2, c6
+        ps_msub t12, t7, c4, t13
+        lhz ac1, 2(in)
+        ps_merge11 t10, t7, t13
+        psq_l t6, 0(quant), 0, 0
+        ps_nmsub t11, t7, t1, t12
+        ps_add t8, t2, t10
+        psq_l t7, 0(in), 0, 5
+        ps_merge11 t9, t12, t11
+        ps_sub t10, t2, t10
+        lwz ac47, 12(in)
+        ps_add t3, t2, t9
+        lwz temp, 8(in)
+        ps_sub t9, t2, t9
+        psq_stu t8, 8(work), 0, 0
+        ps_merge10 t9, t9, t9
+        psq_stu t3, 8(work), 0, 0
+        ps_merge10 t10, t10, t10
+        or ac47, ac47, temp
+        psq_stu t9, 8(work), 0, 0
+        ps_mul t7, t7, t6
+        psq_stu t10, 8(work), 0, 0
+        bdnz testRow
+        b rowsDone
+    twoPairs:
+        psq_l t1, 4(in), 0, 5
+        psq_l t2, 8(quant), 0, 0
+        addi in, in, 16
+        ps_mul t1, t1, t2
+        addi quant, quant, 32
+        ps_sub t12, t7, t1
+        ps_add t13, t7, t1
+        lwz ac47, 12(in)
+        ps_madd t11, t1, c4, t12
+        ps_nmsub t10, t1, c4, t13
+        ps_mul t3, t12, c2
+        ps_merge00 t11, t13, t11
+        lwz temp, 8(in)
+        ps_nmsub t9, t1, c26, t3
+        ps_merge00 t10, t10, t12
+        lwz ac23, 4(in)
+        ps_sub t9, t9, t13
+        ps_nmsub t8, t7, c6, t3
+        lhz ac1, 2(in)
+        ps_merge11 t13, t13, t9
+        ps_msub t3, t12, c4, t9
+        psq_l t7, 0(in), 0, 5
+        ps_add t2, t11, t13
+        ps_sub t8, t8, t3
+        psq_l t6, 0(quant), 0, 0
+        ps_merge11 t12, t3, t8
+        ps_sub t11, t11, t13
+        psq_stu t2, 8(work), 0, 0
+        ps_add t4, t10, t12
+        ps_sub t1, t10, t12
+        or ac47, ac47, temp
+        psq_stu t4, 8(work), 0, 0
+        ps_merge10 t1, t1, t1
+        ps_merge10 t11, t11, t11
+        psq_stu t1, 8(work), 0, 0
+        ps_mul t7, t7, t6
+        psq_stu t11, 8(work), 0, 0
+        bdnz testRow
+        b rowsDone
+    fullRow:
+        psq_l t2, 4(in), 0, 5
+        psq_l t10, 8(quant), 0, 0
+        ps_mul t2, t2, t10
+        psq_l t13, 8(in), 0, 5
+        psq_l t9, 16(quant), 0, 0
+        ps_merge01 t4, t7, t2
+        psq_l t12, 12(in), 0, 5
+        ps_merge01 t1, t2, t7
+        psq_l t8, 24(quant), 0, 0
+        addi in, in, 16
+        ps_madd t11, t13, t9, t4
+        ps_nmsub t10, t13, t9, t4
+        ps_madd t9, t12, t8, t1
+        ps_nmsub t8, t12, t8, t1
+        addi quant, quant, 32
+        ps_add t4, t11, t9
+        ps_sub t12, t11, t9
+        ps_msub t13, t8, c4, t9
+        lwz ac47, 12(in)
+        ps_sub t3, t8, t10
+        ps_add t1, t10, t13
+        ps_sub t13, t10, t13
+        ps_mul t3, t3, c2
+        lwz temp, 8(in)
+        ps_merge00 t1, t4, t1
+        ps_nmsub t9, t10, c26, t3
+        ps_msub t11, t8, c6, t3
+        lwz ac23, 4(in)
+        ps_sub t9, t9, t4
+        ps_merge00 t13, t13, t12
+        lhz ac1, 2(in)
+        ps_madd t10, t12, c4, t9
+        ps_merge11 t8, t4, t9
+        psq_l t7, 0(in), 0, 5
+        ps_sub t11, t11, t10
+        ps_add t12, t1, t8
+        psq_l t6, 0(quant), 0, 0
+        ps_merge11 t11, t10, t11
+        ps_sub t4, t1, t8
+        ps_mul t7, t7, t6
+        ps_add t10, t13, t11
+        ps_sub t9, t13, t11
+        ps_merge10 t10, t10, t10
+        psq_stu t12, 8(work), 0, 0
+        ps_merge10 t4, t4, t4
+        psq_stu t9, 8(work), 0, 0
+        psq_stu t10, 8(work), 0, 0
+        or ac47, ac47, temp
+        psq_stu t4, 8(work), 0, 0
+        bdnz testRow
+    rowsDone:
+    }
+    base = idctBase;
+    work = idctWorkspace;
+    temp = idctWidth;
+    // ASM EXCEPTION (docs/asm-exceptions.md): paired-single inverse DCT, two columns at a time
+    asm {
+        psq_l t7, 0(work), 0, 0
+        slwi xPos, xPos, 2
+        psq_l t6, 128(work), 0, 0
+        slwi offset1, temp, 2
+        psq_l t5, 64(work), 0, 0
+        mr offset0, xPos
+        ps_add t9, t7, t6
+        psq_l t4, 192(work), 0, 0
+        ps_sub t3, t7, t6
+        add offset1, offset0, offset1
+        ps_add t9, t9, bias
+        li temp, 3
+        ps_add t8, t5, t4
+        add out0, base, offset0
+        ps_sub t2, t5, t4
+        ps_add t4, t9, t8
+        add out1, base, offset1
+        ps_add t3, t3, bias
+        mtctr temp
+    nextColumns:
+        psq_l t11, 32(work), 0, 0
+        ps_msub t2, t2, c4, t8
+        psq_l t10, 96(work), 0, 0
+        ps_sub t12, t9, t8
+        ps_add t1, t3, t2
+        psq_l t9, 160(work), 0, 0
+        ps_sub t13, t3, t2
+        psq_l t8, 224(work), 0, 0
+        ps_add t3, t9, t10
+        ps_sub t9, t9, t10
+        addi work, work, 8
+        ps_add t2, t11, t8
+        ps_sub t11, t11, t8
+        psq_l t7, 0(work), 0, 0
+        ps_add t8, t2, t3
+        ps_sub t10, t2, t3
+        ps_add t3, t9, t11
+        psq_l t6, 128(work), 0, 0
+        ps_add t2, t4, t8
+        ps_mul t3, t3, c2
+        psq_l t5, 64(work), 0, 0
+        ps_sub t0, t4, t8
+        ps_madd t9, t9, c26, t3
+        psq_l t4, 192(work), 0, 0
+        ps_sub t9, t9, t8
+        addi offset0, offset0, 2
+        psq_st t2, 0(out0), 0, 6
+        ps_msub t11, t11, c6, t3
+        ps_add t2, t1, t9
+        ps_msub t10, t10, c4, t9
+        ps_sub t1, t1, t9
+        psq_st t2, 8(out0), 0, 6
+        ps_add t3, t13, t10
+        ps_add t11, t11, t10
+        psq_st t3, 16(out0), 0, 6
+        addi offset1, offset1, 2
+        ps_sub t2, t12, t11
+        ps_add t3, t12, t11
+        psq_st t2, 24(out0), 0, 6
+        ps_sub t2, t13, t10
+        ps_add t9, t7, t6
+        psq_st t3, 0(out1), 0, 6
+        ps_sub t3, t7, t6
+        ps_add t9, t9, bias
+        psq_st t2, 8(out1), 0, 6
+        ps_add t8, t5, t4
+        ps_sub t2, t5, t4
+        psq_st t1, 16(out1), 0, 6
+        add out0, base, offset0
+        ps_add t4, t9, t8
+        psq_st t0, 24(out1), 0, 6
+        ps_add t3, t3, bias
+        add out1, base, offset1
+        bdnz nextColumns
+        psq_l t11, 32(work), 0, 0
+        ps_msub t2, t2, c4, t8
+        psq_l t10, 96(work), 0, 0
+        ps_sub t12, t9, t8
+        ps_add t1, t3, t2
+        psq_l t9, 160(work), 0, 0
+        ps_sub t13, t3, t2
+        psq_l t8, 224(work), 0, 0
+        ps_add t3, t9, t10
+        ps_sub t9, t9, t10
+        ps_add t2, t11, t8
+        ps_sub t11, t11, t8
+        ps_add t8, t2, t3
+        ps_sub t10, t2, t3
+        ps_add t3, t9, t11
+        ps_add t2, t4, t8
+        ps_mul t3, t3, c2
+        ps_sub t0, t4, t8
+        ps_madd t9, t9, c26, t3
+        psq_st t2, 0(out0), 0, 6
+        ps_sub t9, t9, t8
+        ps_msub t11, t11, c6, t3
+        psq_st t0, 24(out1), 0, 6
+        ps_add t2, t1, t9
+        ps_msub t10, t10, c4, t9
+        ps_sub t1, t1, t9
+        psq_st t2, 8(out0), 0, 6
+        ps_add t3, t13, t10
+        ps_add t11, t11, t10
+        psq_st t1, 16(out1), 0, 6
+        psq_st t3, 16(out0), 0, 6
+        ps_sub t2, t12, t11
+        ps_add t3, t12, t11
+        psq_st t2, 24(out0), 0, 6
+        ps_sub t2, t13, t10
+        psq_st t3, 0(out1), 0, 6
+        psq_st t2, 8(out1), 0, 6
+    }
+}
+
+// The same for the lower half: eight lines, so one row of tiles, further down.
+static inline void InverseDCTBottom(THPCoeff* source, u32 column) {
+    register THPCoeff* in = source;
+    register f32* work;
+    register f32* quant;
+    register u32 ac47;
+    register u32 xPos = column;
+    register u32 ac23;
+    register u32 ac1;
+    register u8* base;
+    register u32 offset0;
+    register u32 offset1;
+    register u8* out0;
+    register u8* out1;
+    register u32 temp;
+    register f32 t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
+    register f32 c4 = 1.4142135f;
+    register f32 c2 = 1.8477590f;
+    register f32 c6 = 1.0823922f;
+    register f32 c26 = -2.6131260f;
+    register f32 bias = 1024.0f; // 128 as a sample level, before the final scale of 1/8
+
+    quant = idctQuant;
+    work = idctWorkspace - 2;
+    // ASM EXCEPTION (docs/asm-exceptions.md): paired-single inverse DCT, rows
+    asm {
+        li ac1, 8
+        mtctr ac1
+    nextRow:
+        psq_l t7, 0(in), 0, 5
+        psq_l t6, 0(quant), 0, 0
+        lwz ac47, 12(in)
+        lwz temp, 8(in)
+        ps_mul t7, t7, t6
+        lwz ac23, 4(in)
+        lhz ac1, 2(in)
+        or ac47, ac47, temp
+    testRow:
+        cmpwi ac47, 0
+        bne fullRow
+        ps_merge00 t4, t7, t7
+        cmpwi ac23, 0
+        psq_st t4, 8(work), 0, 0
+        bne twoPairs
+        psq_st t4, 16(work), 0, 0
+        cmpwi ac1, 0
+        psq_st t4, 24(work), 0, 0
+        bne onePair
+        addi quant, quant, 32
+        psq_stu t4, 32(work), 0, 0
+        addi in, in, 16
+        bdnz nextRow
+        b rowsDone
+    onePair:
+        ps_msub t13, t7, c2, t7
+        addi in, in, 16
+        ps_merge00 t2, t7, t7
+        addi quant, quant, 32
+        ps_sub t1, c2, c6
+        lwz ac23, 4(in)
+        ps_msub t12, t7, c4, t13
+        lhz ac1, 2(in)
+        ps_merge11 t10, t7, t13
+        psq_l t6, 0(quant), 0, 0
+        ps_nmsub t11, t7, t1, t12
+        ps_add t8, t2, t10
+        psq_l t7, 0(in), 0, 5
+        ps_merge11 t9, t12, t11
+        ps_sub t10, t2, t10
+        lwz ac47, 12(in)
+        ps_add t3, t2, t9
+        lwz temp, 8(in)
+        ps_sub t9, t2, t9
+        psq_stu t8, 8(work), 0, 0
+        ps_merge10 t9, t9, t9
+        psq_stu t3, 8(work), 0, 0
+        ps_merge10 t10, t10, t10
+        or ac47, ac47, temp
+        psq_stu t9, 8(work), 0, 0
+        ps_mul t7, t7, t6
+        psq_stu t10, 8(work), 0, 0
+        bdnz testRow
+        b rowsDone
+    twoPairs:
+        psq_l t1, 4(in), 0, 5
+        psq_l t2, 8(quant), 0, 0
+        addi in, in, 16
+        ps_mul t1, t1, t2
+        addi quant, quant, 32
+        ps_sub t12, t7, t1
+        ps_add t13, t7, t1
+        lwz ac47, 12(in)
+        ps_madd t11, t1, c4, t12
+        ps_nmsub t10, t1, c4, t13
+        ps_mul t3, t12, c2
+        ps_merge00 t11, t13, t11
+        lwz temp, 8(in)
+        ps_nmsub t9, t1, c26, t3
+        ps_merge00 t10, t10, t12
+        lwz ac23, 4(in)
+        ps_sub t9, t9, t13
+        ps_nmsub t8, t7, c6, t3
+        lhz ac1, 2(in)
+        ps_merge11 t13, t13, t9
+        ps_msub t3, t12, c4, t9
+        psq_l t7, 0(in), 0, 5
+        ps_add t2, t11, t13
+        ps_sub t8, t8, t3
+        psq_l t6, 0(quant), 0, 0
+        ps_merge11 t12, t3, t8
+        ps_sub t11, t11, t13
+        psq_stu t2, 8(work), 0, 0
+        ps_add t4, t10, t12
+        ps_sub t1, t10, t12
+        or ac47, ac47, temp
+        psq_stu t4, 8(work), 0, 0
+        ps_merge10 t1, t1, t1
+        ps_merge10 t11, t11, t11
+        psq_stu t1, 8(work), 0, 0
+        ps_mul t7, t7, t6
+        psq_stu t11, 8(work), 0, 0
+        bdnz testRow
+        b rowsDone
+    fullRow:
+        psq_l t2, 4(in), 0, 5
+        psq_l t10, 8(quant), 0, 0
+        ps_mul t2, t2, t10
+        psq_l t13, 8(in), 0, 5
+        psq_l t9, 16(quant), 0, 0
+        ps_merge01 t4, t7, t2
+        psq_l t12, 12(in), 0, 5
+        ps_merge01 t1, t2, t7
+        psq_l t8, 24(quant), 0, 0
+        addi in, in, 16
+        ps_madd t11, t13, t9, t4
+        ps_nmsub t10, t13, t9, t4
+        ps_madd t9, t12, t8, t1
+        ps_nmsub t8, t12, t8, t1
+        addi quant, quant, 32
+        ps_add t4, t11, t9
+        ps_sub t12, t11, t9
+        ps_msub t13, t8, c4, t9
+        lwz ac47, 12(in)
+        ps_sub t3, t8, t10
+        ps_add t1, t10, t13
+        ps_sub t13, t10, t13
+        ps_mul t3, t3, c2
+        lwz temp, 8(in)
+        ps_merge00 t1, t4, t1
+        ps_nmsub t9, t10, c26, t3
+        ps_msub t11, t8, c6, t3
+        lwz ac23, 4(in)
+        ps_sub t9, t9, t4
+        ps_merge00 t13, t13, t12
+        lhz ac1, 2(in)
+        ps_madd t10, t12, c4, t9
+        ps_merge11 t8, t4, t9
+        psq_l t7, 0(in), 0, 5
+        ps_sub t11, t11, t10
+        ps_add t12, t1, t8
+        psq_l t6, 0(quant), 0, 0
+        ps_merge11 t11, t10, t11
+        ps_sub t4, t1, t8
+        ps_mul t7, t7, t6
+        ps_add t10, t13, t11
+        ps_sub t9, t13, t11
+        ps_merge10 t10, t10, t10
+        psq_stu t12, 8(work), 0, 0
+        ps_merge10 t4, t4, t4
+        psq_stu t9, 8(work), 0, 0
+        psq_stu t10, 8(work), 0, 0
+        or ac47, ac47, temp
+        psq_stu t4, 8(work), 0, 0
+        bdnz testRow
+    rowsDone:
+    }
+    base = idctBase;
+    work = idctWorkspace;
+    temp = idctWidth;
+    // ASM EXCEPTION (docs/asm-exceptions.md): paired-single inverse DCT, two columns at a time
+    asm {
+        psq_l t7, 0(work), 0, 0
+        slwi offset0, temp, 3
+        psq_l t6, 128(work), 0, 0
+        slwi xPos, xPos, 2
+        psq_l t5, 64(work), 0, 0
+        slwi offset1, temp, 2
+        ps_add t9, t7, t6
+        add offset0, offset0, xPos
+        psq_l t4, 192(work), 0, 0
+        ps_sub t3, t7, t6
+        add offset1, offset0, offset1
+        ps_add t9, t9, bias
+        li temp, 3
+        ps_add t8, t5, t4
+        add out0, base, offset0
+        ps_sub t2, t5, t4
+        ps_add t4, t9, t8
+        add out1, base, offset1
+        ps_add t3, t3, bias
+        mtctr temp
+    nextColumns:
+        psq_l t11, 32(work), 0, 0
+        ps_msub t2, t2, c4, t8
+        psq_l t10, 96(work), 0, 0
+        ps_sub t12, t9, t8
+        ps_add t1, t3, t2
+        psq_l t9, 160(work), 0, 0
+        ps_sub t13, t3, t2
+        psq_l t8, 224(work), 0, 0
+        ps_add t3, t9, t10
+        ps_sub t9, t9, t10
+        addi work, work, 8
+        ps_add t2, t11, t8
+        ps_sub t11, t11, t8
+        psq_l t7, 0(work), 0, 0
+        ps_add t8, t2, t3
+        ps_sub t10, t2, t3
+        ps_add t3, t9, t11
+        psq_l t6, 128(work), 0, 0
+        ps_add t2, t4, t8
+        ps_mul t3, t3, c2
+        psq_l t5, 64(work), 0, 0
+        ps_sub t0, t4, t8
+        ps_madd t9, t9, c26, t3
+        psq_l t4, 192(work), 0, 0
+        ps_sub t9, t9, t8
+        addi offset0, offset0, 2
+        psq_st t2, 0(out0), 0, 6
+        ps_msub t11, t11, c6, t3
+        ps_add t2, t1, t9
+        ps_msub t10, t10, c4, t9
+        ps_sub t1, t1, t9
+        psq_st t2, 8(out0), 0, 6
+        ps_add t3, t13, t10
+        ps_add t11, t11, t10
+        psq_st t3, 16(out0), 0, 6
+        addi offset1, offset1, 2
+        ps_sub t2, t12, t11
+        ps_add t3, t12, t11
+        psq_st t2, 24(out0), 0, 6
+        ps_sub t2, t13, t10
+        ps_add t9, t7, t6
+        psq_st t3, 0(out1), 0, 6
+        ps_sub t3, t7, t6
+        ps_add t9, t9, bias
+        psq_st t2, 8(out1), 0, 6
+        ps_add t8, t5, t4
+        ps_sub t2, t5, t4
+        psq_st t1, 16(out1), 0, 6
+        add out0, base, offset0
+        ps_add t4, t9, t8
+        psq_st t0, 24(out1), 0, 6
+        ps_add t3, t3, bias
+        add out1, base, offset1
+        bdnz nextColumns
+        psq_l t11, 32(work), 0, 0
+        ps_msub t2, t2, c4, t8
+        psq_l t10, 96(work), 0, 0
+        ps_sub t12, t9, t8
+        ps_add t1, t3, t2
+        psq_l t9, 160(work), 0, 0
+        ps_sub t13, t3, t2
+        psq_l t8, 224(work), 0, 0
+        ps_add t3, t9, t10
+        ps_sub t9, t9, t10
+        ps_add t2, t11, t8
+        ps_sub t11, t11, t8
+        ps_add t8, t2, t3
+        ps_sub t10, t2, t3
+        ps_add t3, t9, t11
+        ps_add t2, t4, t8
+        ps_mul t3, t3, c2
+        ps_sub t0, t4, t8
+        ps_madd t9, t9, c26, t3
+        psq_st t2, 0(out0), 0, 6
+        ps_sub t9, t9, t8
+        ps_msub t11, t11, c6, t3
+        psq_st t0, 24(out1), 0, 6
+        ps_add t2, t1, t9
+        ps_msub t10, t10, c4, t9
+        ps_sub t1, t1, t9
+        psq_st t2, 8(out0), 0, 6
+        ps_add t3, t13, t10
+        ps_add t11, t11, t10
+        psq_st t3, 16(out0), 0, 6
+        ps_sub t2, t12, t11
+        psq_st t1, 16(out1), 0, 6
+        ps_add t3, t12, t11
+        psq_st t2, 24(out0), 0, 6
+        ps_sub t2, t13, t10
+        psq_st t3, 0(out1), 0, 6
+        psq_st t2, 8(out1), 0, 6
+    }
+}
+
+void fn_8021A52C() {
+    u8 mcu;
+    u32 x;
+
+    fn_80031B34(3);
+    for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
+        fn_8021F4EC(fileInfo, mcuBuffer[0]);
+        fn_8021F4EC(fileInfo, mcuBuffer[1]);
+        fn_8021F4EC(fileInfo, mcuBuffer[2]);
+        fn_8021F4EC(fileInfo, mcuBuffer[3]);
+        fn_8021FB68(fileInfo, mcuBuffer[4]);
+        fn_80220210(fileInfo, mcuBuffer[5]);
+
+        idctBase = lcWork512[0];
+        x = (u32)(mcu * 16);
+        idctWidth = 512;
+        idctQuant = QuantTable(fileInfo, 0);
+        InverseDCTTop(mcuBuffer[0], x);
+        InverseDCTTop(mcuBuffer[1], x + 8);
+        InverseDCTBottom(mcuBuffer[2], x);
+        InverseDCTBottom(mcuBuffer[3], x + 8);
+
+        idctBase = lcWork512[1];
+        idctWidth = 256;
+        x /= 2;
+        idctQuant = QuantTable(fileInfo, 1);
+        InverseDCTTop(mcuBuffer[4], x);
+
+        idctBase = lcWork512[2];
+        idctQuant = QuantTable(fileInfo, 2);
+        InverseDCTTop(mcuBuffer[5], x);
+
+        if (fileInfo->hasRestart) {
+            if (--fileInfo->currMCU == 0) {
+                fileInfo->currMCU = fileInfo->nMCU;
+                u32 cnt = fileInfo->cnt;
+                fileInfo->cnt = 1 + ((cnt + 6) & ~7);
+                if (fileInfo->cnt > 33)
+                    fileInfo->cnt = 33;
+                fileInfo->components[0].predDC = 0;
+                fileInfo->components[1].predDC = 0;
+                fileInfo->components[2].predDC = 0;
+            }
+        }
+    }
+
+    fn_80031A88(fileInfo->dLC[0], lcWork512[0], 0x2000);
+    fn_80031A88(fileInfo->dLC[1], lcWork512[1], 0x800);
+    fn_80031A88(fileInfo->dLC[2], lcWork512[2], 0x800);
+    fileInfo->dLC[0] += 0x2000;
+    fileInfo->dLC[1] += 0x800;
+    fileInfo->dLC[2] += 0x800;
+}
+
+void fn_8021BFB4() {
+    u8 mcu;
+    u32 x;
+
+    fn_80031B34(3);
+    for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
+        fn_8021F4EC(fileInfo, mcuBuffer[0]);
+        fn_8021F4EC(fileInfo, mcuBuffer[1]);
+        fn_8021F4EC(fileInfo, mcuBuffer[2]);
+        fn_8021F4EC(fileInfo, mcuBuffer[3]);
+        fn_8021FB68(fileInfo, mcuBuffer[4]);
+        fn_80220210(fileInfo, mcuBuffer[5]);
+
+        idctBase = lcWork640[0];
+        x = (u32)(mcu * 16);
+        idctWidth = 640;
+        idctQuant = QuantTable(fileInfo, 0);
+        InverseDCTTop(mcuBuffer[0], x);
+        InverseDCTTop(mcuBuffer[1], x + 8);
+        InverseDCTBottom(mcuBuffer[2], x);
+        InverseDCTBottom(mcuBuffer[3], x + 8);
+
+        idctBase = lcWork640[1];
+        idctWidth = 320;
+        x /= 2;
+        idctQuant = QuantTable(fileInfo, 1);
+        InverseDCTTop(mcuBuffer[4], x);
+
+        idctBase = lcWork640[2];
+        idctQuant = QuantTable(fileInfo, 2);
+        InverseDCTTop(mcuBuffer[5], x);
+
+        if (fileInfo->hasRestart) {
+            fileInfo->currMCU--;
+            if (fileInfo->currMCU == 0) {
+                fileInfo->currMCU = fileInfo->nMCU;
+                u32 cnt = fileInfo->cnt;
+                fileInfo->cnt = 1 + ((cnt + 6) & ~7);
+                if (fileInfo->cnt > 32)
+                    fileInfo->cnt = 33;
+                fileInfo->components[0].predDC = 0;
+                fileInfo->components[1].predDC = 0;
+                fileInfo->components[2].predDC = 0;
+            }
+        }
+    }
+
+    fn_80031A88(fileInfo->dLC[0], lcWork640[0], 0x2800);
+    fn_80031A88(fileInfo->dLC[1], lcWork640[1], 0xA00);
+    fn_80031A88(fileInfo->dLC[2], lcWork640[2], 0xA00);
+    fileInfo->dLC[0] += 0x2800;
+    fileInfo->dLC[1] += 0xA00;
+    fileInfo->dLC[2] += 0xA00;
+}
+
+void fn_8021DA40() {
+    u8 mcu;
+    u32 x;
+    u32 rows;
+    u32 width = fileInfo->xPixelSize;
+
+    fn_80031B34(3);
+    for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
+        fn_8021F4EC(fileInfo, mcuBuffer[0]);
+        fn_8021F4EC(fileInfo, mcuBuffer[1]);
+        fn_8021F4EC(fileInfo, mcuBuffer[2]);
+        fn_8021F4EC(fileInfo, mcuBuffer[3]);
+        fn_8021FB68(fileInfo, mcuBuffer[4]);
+        fn_80220210(fileInfo, mcuBuffer[5]);
+
+        idctBase = lcWork640[0];
+        x = (u32)(mcu * 16);
+        idctWidth = width;
+        idctQuant = QuantTable(fileInfo, 0);
+        InverseDCTTop(mcuBuffer[0], x);
+        InverseDCTTop(mcuBuffer[1], x + 8);
+        InverseDCTBottom(mcuBuffer[2], x);
+        InverseDCTBottom(mcuBuffer[3], x + 8);
+
+        idctBase = lcWork640[1];
+        idctWidth = width / 2;
+        x /= 2;
+        idctQuant = QuantTable(fileInfo, 1);
+        InverseDCTTop(mcuBuffer[4], x);
+
+        idctBase = lcWork640[2];
+        idctQuant = QuantTable(fileInfo, 2);
+        InverseDCTTop(mcuBuffer[5], x);
+
+        if (fileInfo->hasRestart) {
+            fileInfo->currMCU--;
+            if (fileInfo->currMCU == 0) {
+                fileInfo->currMCU = fileInfo->nMCU;
+                u32 cnt = fileInfo->cnt;
+                fileInfo->cnt = 1 + ((cnt + 6) & ~7);
+                if (fileInfo->cnt > 32)
+                    fileInfo->cnt = 33;
+                fileInfo->components[0].predDC = 0;
+                fileInfo->components[1].predDC = 0;
+                fileInfo->components[2].predDC = 0;
+            }
+        }
+    }
+
+    rows = width / 16;
+    fn_80031A88(fileInfo->dLC[0], lcWork640[0], rows * 256);
+    fn_80031A88(fileInfo->dLC[1], lcWork640[1], rows * 64);
+    fn_80031A88(fileInfo->dLC[2], lcWork640[2], rows * 64);
+    fileInfo->dLC[0] += rows * 256;
+    fileInfo->dLC[1] += rows * 64;
+    fileInfo->dLC[2] += rows * 64;
 }
 
 BOOL fn_802208B8() {

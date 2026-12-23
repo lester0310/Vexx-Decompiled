@@ -2,7 +2,7 @@
 unit: game/sdk_thp_dec
 symbol: fn_802193F0
 status: open
-score: 11/19
+score: 15/19
 updated: 2026-12-22
 levers: []
 ---
@@ -48,3 +48,15 @@ both compilers give retail's epilogue, so they do not contradict 1.2.5.
 
 - 2026-12-22: 11/19 exact. `fn_80219634` needs a `u8` loop index with `&buffer[i * 64]`; `fn_8021A420` needs both saved
   quantization registers in one declaration at function scope.
+- 2026-12-22: 15/19 exact (`fn_80219C8C`, `fn_8021A1D4`, `fn_8021A52C`, `fn_8021BFB4`).
+  - `fn_80219C8C` 18 -> 0 differing instructions: table class and number in two `u8` locals, `index` built in two steps.
+  - `fn_8021A1D4` 48 -> 0: `*(u8*)(code + valPtr + (s32)values)`. Every pointer form (`values[valPtr + code]`, a local pointer,
+    an inline helper) gives another order of the additions. The six table numbers are locals.
+  - `fn_8021A52C`, `fn_8021BFB4` 1455 -> 0: the inverse DCT is two inline helpers with asm blocks and `register` operands. The
+    register that CodeWarrior gives an operand of an inlined helper depends on declaration order and on the **number** of locals,
+    parameters and parameter copies in helper and caller. Decisive: parameter copies (`in = source`, `xPos = column`), the
+    `QuantTable(info, component)` helper, and a block-local `cnt`.
+  - `fn_8021DA40` open, all register numbers. `width / 2` has to be written in the loop: retail hoists it with the loop constants.
+    With the shared helpers it differs in 287 instructions. Without `QuantTable` the best is 44 (one work pointer `r10` for `r9`, and
+    `r4`/`r3` for `r5`/`r4` in the restart code), but then the other two functions are not exact. Tried without success: more locals,
+    other declaration and statement orders, a restart helper, other forms of the size and restart arithmetic.
