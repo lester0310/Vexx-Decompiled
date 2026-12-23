@@ -379,8 +379,15 @@ CLinkEventToMerge* fn_8006CEAC(CLinkEventToMerge* self) {
 }
 
 // CLinkEventToMerge::Apply
+static inline bool CanMerge(const CActor* actor) {
+    bool can = true;
+    if (!(actor->flags & 0x80))
+        can = false;
+    return can;
+}
+
 void fn_8006CEF0(const CLinkEventToMerge* self, CActor*, CActor* source, CActor* target) {
-    if (source && target && (source->flags & 0x80) != 0) {
+    if (source && target && CanMerge(source)) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DECC, source->name);
         typedef void (*Merge)(char*, CActor*, bool);
         const VirtualEntry<Merge>& entry = reinterpret_cast<VirtualEntry<Merge>*>(source->virtualTable)[98];
@@ -977,6 +984,12 @@ void fn_8006E738(CLinkEventToNotify* self, int flags) {
 }
 
 // CLinkEventToNotify::Apply
+static inline const char* TextOrNull(const LinkString& string) {
+    if (string.Length() == 0)
+        return 0;
+    return string.data;
+}
+
 void fn_8006E7A8(const CLinkEventToNotify* self, CActor* sender, CActor* source, CActor* target) {
     CActor* subject = 0;
     switch (self->kind) {
@@ -989,7 +1002,7 @@ void fn_8006E7A8(const CLinkEventToNotify* self, CActor* sender, CActor* source,
         break;
     }
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025EE98);
-    const char* message = self->message.Length() ? self->message.data : 0;
+    const char* message = TextOrNull(self->message);
     typedef void (*Notify)(char*, CActor*, CActor*, const char*, float);
     const VirtualEntry<Notify>& entry = reinterpret_cast<VirtualEntry<Notify>*>(target->virtualTable)[43];
     entry.call(reinterpret_cast<char*>(target) + entry.adjustment, source, subject, message, self->value);
@@ -1730,6 +1743,8 @@ CLinkEventToSetSoundMode* fn_80070438(CLinkEventToSetSoundMode* self) {
 }
 
 // CLinkEventToSetSoundMode::Apply
+static inline const float& InstanceValue(const CLevel* level, int index) { return level->instanceValues[index]; }
+
 void fn_80070488(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor* target) {
     if (!target)
         return;
@@ -1739,8 +1754,10 @@ void fn_80070488(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor*
     int mode = 2;
     if (self->function == 0)
         mode = self->mode;
-    else if (self->function >= 1 && self->function <= 5)
-        mode = (int)level->instanceValues[self->function];
+    else if (self->function >= 0) {
+        if (self->function <= 5)
+            mode = (int)InstanceValue(level, self->function);
+    }
     switch (mode) {
     case 0:
         fn_8013B870(0, self->headphonesActive != 0);
