@@ -2005,8 +2005,20 @@
  ],
  "cvexxtextmessage_render.o": [
   [
-   "Render__16CVexxTextMessageFv",
+   "Render__16CVexxTextMessage",
    "CVexxTextMessage::Render"
+  ],
+  [
+   "ScreenWidth__5CGame",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGame",
+   "CGame::ScreenHeight"
+  ],
+  [
+   "_._4view",
+   "fn_8001166C"
   ]
  ],
  "cvexxtextmessage_assignandformattext.o": [
