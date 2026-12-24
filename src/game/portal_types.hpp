@@ -24,6 +24,9 @@ struct matrix4 {
         rows[0][1] = rows[0][2] = rows[0][3] = rows[1][0] = rows[1][2] = rows[1][3] = rows[2][0] = rows[2][1] = rows[2][3] = rows[3][0] = rows[3][1] = rows[3][2] = 0.0f;
         rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
     }
+    void RotateY(float angle);
+    bool Invert();
+    void operator*=(const matrix4& other);
 };
 struct Allocator { Allocator() {} };                                            // an empty x_std::allocator
 
@@ -127,7 +130,7 @@ struct CActorBase {
     vector3 vector284;                                          // INFERRED: a direction, it turns with the actor
     char pad296[32];
     matrix4 inverse;                                            // 328, INFERRED
-    char pad392[64];
+    matrix4 matrix392;                                          // INFERRED: belongs to the matrix at 328, updated with it
     CActor* nextOfName;                                         // 456, INFERRED
     char pad460[52];
     CHealth* health;                                            // 512
@@ -191,6 +194,10 @@ struct CActor : CActorBase {                                    // the pointer t
             inverseIsOld = 0;
         }
         return inverse;
+    }
+    const matrix4& Matrix392() {
+        Inverse();
+        return matrix392;
     }
 };
 

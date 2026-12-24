@@ -132,6 +132,9 @@ void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
 int InterLevelPortal__7CPortalCFv(const CPortal*);
 void fn_80051D20(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
 void x_sincos__FfRfRf(float, float&, float&);
+matrix4 fn_802213BC(const matrix4&, const matrix4&);           // the product
+void fn_800D2FEC(CActor*, float, float, float);                // SetScale
+void SetScale__6CActorFRC7vector3(CActor*, const vector3&);
 int IsInHierarchy(const CTypeInfo*, const CTypeInfo*) __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");
 void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
 int AddActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor* parent);
@@ -162,6 +165,121 @@ extern const char lbl_80268DD4[] = "";
 inline float Abs(float value) { return value < 0.0f ? -value : value; }
 inline bool IsWithin(float value, float limit) { return Abs(value) <= limit; }
 inline bool IsNearPortalPlane(float distance) { return Abs(distance) <= 0.5f; }
+
+inline void matrix4::operator*=(const matrix4& other) { *this = fn_802213BC(*this, other); }
+inline void matrix4::RotateY(float angle) {
+    if (angle != 0.0f) {
+        float sine, cosine;
+        x_sincos__FfRfRf(angle, sine, cosine);
+        matrix4 rotation;
+        rotation.rows[0][1] = rotation.rows[0][3] = rotation.rows[1][0] = rotation.rows[1][2] = rotation.rows[1][3] = rotation.rows[2][1] = rotation.rows[2][3] = rotation.rows[3][0] = rotation.rows[3][1] = rotation.rows[3][2] = 0.0f;
+        rotation.rows[1][1] = rotation.rows[3][3] = 1.0f;
+        rotation.rows[0][0] = cosine;
+        rotation.rows[2][0] = sine;
+        rotation.rows[0][2] = -sine;
+        rotation.rows[2][2] = cosine;
+        *this = fn_802213BC(rotation, *this);
+    }
+}
+// Gauss-Jordan elimination with row pivots, as in fn_8018d5ec.
+inline bool matrix4::Invert() {
+    float work_space[4][8];
+    float a;
+    int j, jr, k, pivot;
+    int i, row[4];
+
+    for (j = 0; j < 4; j++) {
+        float* w = work_space[j];
+        const float* m = rows[j];
+        w[0] = m[0];
+        w[1] = m[1];
+        w[2] = m[2];
+        w[3] = m[3];
+        w[4] = 0.0f;
+        w[5] = 0.0f;
+        w[6] = 0.0f;
+        w[7] = 0.0f;
+        w[4 + j] = 1.0f;
+        row[j] = j;
+    }
+
+    for (i = 0; i < 4; i++) {
+        k = i;
+        a = Abs(work_space[row[k]][k]);
+        for (j = i + 1; j < 4; j++) {
+            jr = row[j];
+            if (a < Abs(work_space[jr][i])) {
+                k = j;
+                a = Abs(work_space[jr][i]);
+            }
+        }
+
+        pivot = row[k];
+        row[k] = row[i];
+        row[i] = pivot;
+
+        a = work_space[pivot][i];
+        if (a == 0.0f)
+            return false;
+
+        work_space[pivot][i] = 1.0f;
+        switch (i + 1) {
+        case 1: work_space[pivot][1] /= a;
+        case 2: work_space[pivot][2] /= a;
+        case 3: work_space[pivot][3] /= a;
+        case 4: work_space[pivot][4] /= a;
+        case 5: work_space[pivot][5] /= a;
+        case 6: work_space[pivot][6] /= a;
+        case 7: work_space[pivot][7] /= a;
+        }
+
+        for (j = i + 1; j < 4; j++) {
+            jr = row[j];
+            a = -work_space[jr][i];
+            if (a == 0.0f)
+                continue;
+            work_space[jr][i] = 0.0f;
+            switch (i + 1) {
+            case 1: work_space[jr][1] += (a * work_space[pivot][1]);
+            case 2: work_space[jr][2] += (a * work_space[pivot][2]);
+            case 3: work_space[jr][3] += (a * work_space[pivot][3]);
+            case 4: work_space[jr][4] += (a * work_space[pivot][4]);
+            case 5: work_space[jr][5] += (a * work_space[pivot][5]);
+            case 6: work_space[jr][6] += (a * work_space[pivot][6]);
+            case 7: work_space[jr][7] += (a * work_space[pivot][7]);
+            }
+        }
+    }
+
+    for (i = 3; i > 0; --i) {
+        pivot = row[i];
+        for (j = i - 1; j >= 0; --j) {
+            jr = row[j];
+            a = work_space[jr][i];
+            switch (i) {
+            case 0: work_space[jr][0] -= (a * work_space[pivot][0]);
+            case 1: work_space[jr][1] -= (a * work_space[pivot][1]);
+            case 2: work_space[jr][2] -= (a * work_space[pivot][2]);
+            case 3: work_space[jr][3] -= (a * work_space[pivot][3]);
+            case 4: work_space[jr][4] -= (a * work_space[pivot][4]);
+            case 5: work_space[jr][5] -= (a * work_space[pivot][5]);
+            case 6: work_space[jr][6] -= (a * work_space[pivot][6]);
+            case 7: work_space[jr][7] -= (a * work_space[pivot][7]);
+            }
+        }
+    }
+
+    for (j = 0; j < 4; j++) {
+        jr = row[j];
+        rows[j][0] = work_space[jr][4];
+        rows[j][1] = work_space[jr][5];
+        rows[j][2] = work_space[jr][6];
+        rows[j][3] = work_space[jr][7];
+    }
+
+    return true;
+}
+
 inline bool InRange(float value, float low, float high) {
     bool in = false;
     if (value >= low && value <= high)
@@ -571,6 +689,28 @@ inline vector3 operator-(const vector3& a, const vector3& b) {
 inline float DotProduct(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 extern "C" {
+// CPortal::BuildThroughMatrices: the matrices that take a point through the portal and back.
+extern "C" void fn_800E56F4(CPortal* self) {
+    CActor* target = self->Target();
+    matrix4 turn;
+    turn.Identity();
+    turn.RotateY(3.1415927f);
+    self->through.Identity();
+    vector3 scale = self->scale;
+    vector3 targetScale = target->scale;
+    fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
+    fn_800D2FEC(target, 1.0f, 1.0f, 1.0f);
+    const matrix4& targetMatrix = target->Inverse();
+    self->through *= targetMatrix;
+    self->through *= turn;
+    self->through *= self->Matrix392();
+    self->throughBack.Identity();
+    self->throughBack = self->through;
+    self->throughBack.Invert();
+    SetScale__6CActorFRC7vector3(self, scale);
+    SetScale__6CActorFRC7vector3(target, targetScale);
+}
+
 int InFrontOfPortal__7CPortalFRC7vector3f(const CPortal* self, const vector3& point, float distance) {
     vector3 origin(0.0f, 0.0f, 0.0f);
     if (distance != 0.0f)

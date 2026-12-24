@@ -52,9 +52,14 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   What was needed: `matrix` and `position` declared together and assigned later (declared at the assignment: 300 to 321 instructions); one counter `i` for both loops (two counters: 52 lines differ);
   the index of the sort object stored before its key (after it: 20 lines differ). `Render` and `fn_800E56F4` can use the same `Product` and `Transform`.
 
+- 2026-12-23: `fn_800E56F4` (PS2 name `BuildThroughMatrices`) written, 680/680. `Invert` comes from `fn_8018d5ec`, `RotateY` from `emit_shape_box_sphere`; both fitted at once.
+  The products are `operator*=` (written out as `a = a * b`: 218 lines differ). `target->Inverse()` is read into a reference before `through *= ...`; inside the expression 112 lines differ, because the
+  address of `through` is then taken before the branch. A reference to `through` at the top: 16.
+  The matrix at 328 works as local to world here and the one at 392 as world to local, so the inferred name `inverse` for 328 is probably wrong. Not renamed.
+
 ## Blockers
 
-- Not written: `Render__7CPortalFR7CCamera` (7.2 KB), `fn_800E56F4` (2.7 KB, probably `BuildThroughMatrices`).
+- Not written: `Render__7CPortalFR7CCamera` (7.2 KB).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.
 
