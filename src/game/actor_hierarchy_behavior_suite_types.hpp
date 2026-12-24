@@ -52,6 +52,7 @@ inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.
 inline vector3 operator*(const vector3& a, float s) { return vector3(a.x * s, a.y * s, a.z * s); }
 template <class T> inline T Max(T a, T b) { return a >= b ? a : b; }
 
+inline bool operator==(const vector3& a, const vector3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
 struct vector2 {
     float x, y;
     vector2() {}
@@ -244,6 +245,7 @@ struct CCollisionSubspace {
 };
 
 // The game uses this value for "infinite", for example the mass of an actor that nothing moves.
+static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 static inline float Infinity() { return 1e30f; }
 
 struct CActorPhysics {
@@ -416,6 +418,23 @@ struct ParticleList {
 
 struct CollisionLevel;
 struct CLevel;
+struct CActorLink {
+    char field0[208];
+    char target[16];  // 208: safe_ptr
+};
+// Actors that this one never collides with. INFERRED from the only use, in CActor::Move
+struct CActorLinks {
+    char field0[16];
+    struct List {
+        int allocator;
+        CActorLink** first;
+        CActorLink** last;
+        CActorLink** begin() const { return first; }
+        CActorLink** end() const { return last; }
+        int size() const { return last > first ? last - first : 0; }
+        bool empty() const { return last <= first; }
+    } list;  // 16
+};
 struct CActorChildren;
 struct ChildLinks {
     CActor* next;
@@ -493,7 +512,9 @@ struct CActorData : CActorPrefix, ChildLinks {
     CActorTimers* timers;       // 516
     CActorAssociates* associates;    // 520
     CActorSpecialties* specialties;  // 524
-    char field528[12];
+    int field528;
+    CActorLinks* links;         // 532
+    int field536;
     unsigned collideMask1;      // 540
     unsigned collideMask2;      // 544
     char field548[40];
@@ -532,6 +553,7 @@ struct CActor : CActorData {
     bool IsImmovable() const { return !physics || physics->inverseMass == 0.0f; }
     int HasDrawInfo() const { return drawInfo ? 1 : 0; }
     bool HasBody() const { return body != 0; }
+    bool HasLinks() const { return links != 0; }
 
     float Friction() const { return physics ? physics->Friction() : 0.0f; }
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
@@ -647,7 +669,9 @@ struct CShadowMesh : CShadowMeshData {
     virtual void Render(const matrix4&, float);  // 4
 };
 struct CGameData {
-    char field0[156];
+    char field0[132];
+    float field132;          // INFERRED: length of a step
+    char field136[20];
     CGameSettings* drawing;  // 156
     char field160[24];
     int renderFlags;         // 184
