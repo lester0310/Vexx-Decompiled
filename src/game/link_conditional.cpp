@@ -1,129 +1,200 @@
 // Vexx (GJXP51) - link_conditional
 // Range: 0x800578E8 - 0x80058134
-#include "game/particles_front_types.hpp"
+#include "game/link_types.hpp"
+
+#pragma implementation
+#pragma interface
+// 0x80057E68 (84 bytes): fn_80057E68
+inline CLinkConditional::CLinkConditional() {
+    type = 0;
+    target = 0;
+    source = 0;
+    targetNumber = 0;
+    lbl_803078E4.Add();
+}
+#pragma interface
 
 extern "C" {
-// 0x800578E8 (272 bytes): fn_800578E8
-void fn_800578E8() {
+typedef CPredefined<CLinkConditional, int> PredefinedConditional;
+extern const PredefinedConditional lbl_8025B8D4[12];
+extern const char lbl_8025B7F0[], lbl_8025B7F4[], lbl_8025B818[], lbl_8025B770[], lbl_8025B830[];
+extern const CProperty lbl_8025B7B0;
+
+// 0x800578E8 (272 bytes): CreatePredefinedConditional__16CLinkConditionalFPCc
+CLinkConditional* fn_800578E8(const char* name) {
+    const PredefinedConditional* found = 0;
+    int low = 0;
+    int high = 11;
+    while (low <= high) {
+        int middle = (low + high) / 2;
+        int order = x_stricmp(name, lbl_8025B8D4[middle].name);
+        if (order < 0)
+            high = middle - 1;
+        else if (order > 0)
+            low = middle + 1;
+        else {
+            found = &lbl_8025B8D4[middle];
+            low = high + 1;
+        }
+    }
+    CLinkConditional* result = 0;
+    if (found) {
+        if (found->create == 0)
+            result = new CLinkConditional;
+        else
+            result = found->create();
+        result->type = found->value;
+    }
+    return result;
 }
 }
 
-extern "C" {
-// 0x800579F8 (520 bytes): fn_800579F8
-void fn_800579F8() {
-}
+// 0x800579F8 (520 bytes): CreateByParsing__16CLinkConditionalFR15CTextFileParser
+CLinkConditional* CLinkConditional::CreateByParsing(CTextFileParser& parser) {
+    CLinkConditional* result = 0;
+    if (x_strnicmp__FPCcT0i(lbl_8025B7F0, parser.Value(), 3) == 0) {
+        result = _g_Game->CreateLinkConditional(parser.Value());
+        if (result == 0)
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025B7F4, parser.Value());
+    }
+    if (result) {
+        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B818);
+        int indentation = parser.Indentation();
+        parser.GetNext();
+        while (!parser.IsDone() && parser.Indentation() >= indentation + 1) {
+            if (result->ParseProperty(parser)) {
+                parser.NoteSuccess(lbl_8025B770);
+                parser.GetNext();
+            } else {
+                parser.NoteFailure(lbl_8025B830);
+                parser.GetNext();
+            }
+        }
+    }
+    return result;
 }
 
-extern "C" {
-// 0x80057C00 (568 bytes): fn_80057C00
-int fn_80057C00(void*, void*, int, int, int, int) {
-    return 0;
-}
+// 0x80057C00 (568 bytes): IsTrue for the conditions with one kind of source, or for all if it is 0
+int CLinkConditionals::IsTrue(CLevel& level, int formula, int source, CActor* first, CActor* second) const {
+    int result = 1;
+    switch (formula) {
+    case CLinkCause::kAll:
+        for (x_std::vector<CLinkConditional*>::const_iterator it = items.begin(); it != items.end();) {
+            const CLinkConditional* conditional = *it;
+            if (source == 0 || conditional->source == source) {
+                CActor* target =
+                    CLinkEvent::FindTarget(conditional->target, conditional->targetNumber, level, first, second);
+                if (target)
+                    result = conditional->IsTrue(target, first, second);
+                else
+                    result = 0;
+            }
+            ++it;
+            if (!result)
+                break;
+        }
+        break;
+    case CLinkCause::kAny:
+        result = 0;
+        for (x_std::vector<CLinkConditional*>::const_iterator it = items.begin(); it != items.end();) {
+            const CLinkConditional* conditional = *it;
+            if (source == 0 || conditional->source == source) {
+                CActor* target =
+                    CLinkEvent::FindTarget(conditional->target, conditional->targetNumber, level, first, second);
+                if (target)
+                    result = conditional->IsTrue(target, first, second);
+            }
+            ++it;
+            if (result)
+                break;
+        }
+        break;
+    case CLinkCause::kNone:
+        for (x_std::vector<CLinkConditional*>::const_iterator it = items.begin(); it != items.end();) {
+            const CLinkConditional* conditional = *it;
+            if (source == 0 || conditional->source == source) {
+                CActor* target =
+                    CLinkEvent::FindTarget(conditional->target, conditional->targetNumber, level, first, second);
+                if (target)
+                    result = !conditional->IsTrue(target, first, second);
+            }
+            ++it;
+            if (!result)
+                break;
+        }
+        break;
+    }
+    return result;
 }
 
 extern "C" {
 // 0x80057E38 (48 bytes): fn_80057E38
-extern int lbl_803078E4[2];
-
 void fn_80057E38(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078E4[0] = 0;
-        lbl_803078E4[1] = 0;
+        lbl_803078E4.active = 0;
+        lbl_803078E4.highest = 0;
     }
 }
 }
 
-extern "C" {
-// 0x80057E68 (84 bytes): fn_80057E68
-void fn_80057E68(char* object) {
-    char* emptyName = m_EmptyData__Q25x_std6string;
-    const void* vtable = lbl_802A84A0;
-    *reinterpret_cast<int*>(object + 0x14) = 0;
-    *reinterpret_cast<char**>(object + 4) = emptyName;
-    *reinterpret_cast<const void**>(object + 0x18) = vtable;
-    *reinterpret_cast<int*>(object + 8) = 0;
-    *reinterpret_cast<int*>(object + 0xC) = 0;
-    *reinterpret_cast<int*>(object + 0x10) = 0;
-    int activeCount = lbl_803078E4[0] + 1;
-    lbl_803078E4[0] = activeCount;
-    if (activeCount > lbl_803078E4[1]) {
-        lbl_803078E4[1] = activeCount;
-    }
-}
-}
 
-extern "C" {
 // 0x80057EBC (116 bytes): fn_80057EBC
-void fn_80057EBC() {
-}
+inline CLinkConditional::~CLinkConditional() {
+    lbl_803078E4.Remove();
 }
 
-extern "C" {
 // 0x80057F30 (80 bytes): fn_80057F30
-int fn_80057F30(void* self, void* parser) {
+inline int CLinkConditional::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025B7B0) != 0) {
+    if (parser.GetProperty(this, &lbl_8025B7B0))
         result = 1;
-    }
     return result;
 }
-}
 
-// 0x80057F80 (8 bytes): CLinkConditional::IsTrue
-int CLinkConditional::IsTrue() {
+// 0x80057F80 (8 bytes)
+inline int CLinkConditional::IsTrue(CActor*, CActor*, CActor*) const {
     return 1;
 }
 
-extern "C" {
 // 0x80057F88 (56 bytes): fn_80057F88
-void* fn_80057F88(char* self) {
-    struct Allocator {};
-    Allocator allocator;
-    fn_8022B364(self + 4, &allocator);
-    return self;
-}
-}
+inline CLinkConditionals::CLinkConditionals() {}
 
-extern "C" {
 // 0x80057FC0 (164 bytes): __dt__17CLinkConditionalsFv
-void __dt__17CLinkConditionalsFv() {
-}
+inline CLinkConditionals::~CLinkConditionals() {
+    while (!items.empty()) {
+        delete items.back();
+        items.pop_back();
+    }
 }
 
-extern "C" {
 // 0x80058064 (44 bytes): fn_80058064
-void fn_8022B39C(void*, void* const*);
-
-void fn_80058064(char* self, void* value) {
-    fn_8022B39C(self + 4, &value);
-}
+inline void CLinkConditionals::Add(CLinkConditional* conditional) {
+    items.push_back(conditional);
 }
 
-extern "C" {
 // 0x80058090 (120 bytes): fn_80058090
-int fn_80058090(void* self, void* parser, int mode, int value, int extra) {
+inline int CLinkConditionals::IsTrue(CLevel& level, int formula, CActor* first, CActor* second) const {
     int result = 1;
-    switch (mode) {
-    case 0:
-        result = fn_80057C00(self, parser, 0, 0, value, extra);
+    switch (formula) {
+    case CLinkCause::kAll:
+        result = IsTrue(level, CLinkCause::kAll, 0, first, second);
         break;
-    case 1:
-        result = fn_80057C00(self, parser, 1, 0, value, extra);
+    case CLinkCause::kAny:
+        result = IsTrue(level, CLinkCause::kAny, 0, first, second);
         break;
-    case 2:
-        result = fn_80057C00(self, parser, 2, 0, value, extra);
+    case CLinkCause::kNone:
+        result = IsTrue(level, CLinkCause::kNone, 0, first, second);
         break;
     }
     return result;
-}
 }
 
 extern "C" {
 // 0x80058108 (44 bytes): fn_80058108
-void fn_80058108() {
+inline void fn_80058108() {
     fn_80057E38(1, 0xFFFF);
 }
 }

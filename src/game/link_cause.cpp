@@ -1,168 +1,135 @@
 // Vexx (GJXP51) - link_cause
 // Range: 0x80057438 - 0x800578E8
-#include "game/particles_front_types.hpp"
+#include "game/link_types.hpp"
 
 extern "C" {
-// 0x80057438 (300 bytes): fn_80057438
-void fn_80057438() {
-}
+typedef CPredefined<CLinkCause, short> PredefinedCause;
+extern const PredefinedCause lbl_8025B50C[45];
+extern const char lbl_8025B304[];
+extern const char lbl_8025B308[];
+extern const char lbl_8025B30C[];
+extern const char lbl_8025B310[];
+const char* fn_800D4518(const CActor* actor);
 }
 
+#pragma implementation
+#pragma interface
+// 0x80057594 (96 bytes): fn_80057594
+inline CLinkCause::CLinkCause() {
+    hosts = 0;
+    type = 0;
+    rechargeTime = 0.0f;
+    formula = 0;
+    lbl_803078DC.Add();
+}
+
+
 extern "C" {
+// 0x80057438 (300 bytes): CreatePredefinedCause__10CLinkCauseFPCc
+CLinkCause* fn_80057438(const char* name) {
+    const PredefinedCause* found = 0;
+    int low = 0;
+    int high = 44;
+    while (low <= high) {
+        int middle = (low + high) / 2;
+        int order = x_stricmp(name, lbl_8025B50C[middle].name);
+        if (order < 0)
+            high = middle - 1;
+        else if (order > 0)
+            low = middle + 1;
+        else {
+            found = &lbl_8025B50C[middle];
+            low = high + 1;
+        }
+    }
+    CLinkCause* result = 0;
+    if (found) {
+        if (found->create == 0)
+            result = new CSimpleLinkCause;
+        else
+            result = found->create();
+        result->SetType(found->value);
+    }
+    return result;
+}
+
 // 0x80057564 (48 bytes): fn_80057564
-extern int lbl_803078DC[2];
-
 void fn_80057564(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078DC[0] = 0;
-        lbl_803078DC[1] = 0;
+        lbl_803078DC.active = 0;
+        lbl_803078DC.highest = 0;
     }
 }
 }
 
-extern "C" {
-// 0x80057594 (96 bytes): fn_80057594
-void fn_80057594(char* object) {
-    char* emptyName = m_EmptyData__Q25x_std6string;
-    float defaultTime = lbl_8025B340;
-    const void* vtable = lbl_802A8470;
-    *reinterpret_cast<char**>(object + 4) = emptyName;
-    *reinterpret_cast<const void**>(object + 0x10) = vtable;
-    object[0xE] = 0;
-    *reinterpret_cast<float*>(object + 8) = defaultTime;
-    object[0xF] = 0;
-    *reinterpret_cast<short*>(object + 0xC) = 0;
-    int activeCount = lbl_803078DC[0] + 1;
-    lbl_803078DC[0] = activeCount;
-    if (activeCount > lbl_803078DC[1]) {
-        lbl_803078DC[1] = activeCount;
-    }
-}
-}
-
-extern "C" {
 // 0x800575F4 (116 bytes): fn_800575F4
-void fn_800575F4() {
-}
+inline CLinkCause::~CLinkCause() {
+    lbl_803078DC.Remove();
 }
 
-extern "C" {
 // 0x80057668 (48 bytes): fn_80057668
-struct SceneGameFlags {
-    char unknown[4];
-    unsigned char flags;
-};
-
-struct SceneGameView {
-    char unknown[0x98];
-    SceneGameFlags* flags;
-};
-
-int fn_80057668(const char* self) {
-    int mask = static_cast<unsigned char>(self[0xE]);
-    return mask == 0 || (mask & reinterpret_cast<SceneGameView*>(_g_Game)->flags->flags) != 0;
-}
+inline int CLinkCause::IsTriggeredOnThisHost() const {
+    int mask = hosts;
+    return mask == 0 || (mask & _g_Game->host->mask) != 0;
 }
 
-extern "C" {
 // 0x80057698 (272 bytes): fn_80057698
-struct SceneParseEntry {
-    short adjustment;
-    short unused;
-    int (*read)(char*, const char*, void*);
-};
-
-extern const char lbl_8025B304[];
-extern const char lbl_8025B308[];
-extern const char lbl_8025B30C[];
-extern const char lbl_8025B310[];
-
-int fn_80057698(void* object, void* parserObject) {
-    char* self = static_cast<char*>(object);
-    char* parser = static_cast<char*>(parserObject);
+inline int CLinkCause::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     int value = result;
-    SceneParseEntry* table = *reinterpret_cast<SceneParseEntry**>(parser);
-    if (table[0x198 / 8].read(parser + table[0x198 / 8].adjustment, lbl_8025B304, self + 4) ||
-        ((table = *reinterpret_cast<SceneParseEntry**>(parser)),
-         table[0x168 / 8].read(parser + table[0x168 / 8].adjustment, lbl_8025B308, self + 8))) {
+    if (parser.Get(lbl_8025B304, &mode) || parser.Get(lbl_8025B308, &rechargeTime)) {
         result = 1;
-    } else {
-        table = *reinterpret_cast<SceneParseEntry**>(parser);
-        if (table[0x170 / 8].read(parser + table[0x170 / 8].adjustment, lbl_8025B30C, &value)) {
-            result = 1;
-            self[0xE] = static_cast<char>(value);
-        } else {
-            table = *reinterpret_cast<SceneParseEntry**>(parser);
-            if (table[0x170 / 8].read(parser + table[0x170 / 8].adjustment, lbl_8025B310, &value)) {
-                result = 1;
-                self[0xF] = static_cast<char>(value);
-            }
-        }
+    } else if (parser.Get(lbl_8025B30C, &value)) {
+        result = 1;
+        hosts = value;
+    } else if (parser.Get(lbl_8025B310, &value)) {
+        result = 1;
+        formula = value;
     }
     return result;
 }
-}
 
-extern "C" {
 // 0x800577A8 (64 bytes): fn_800577A8
-int fn_800577A8(const char* self, void* actor) {
-    const char* name = fn_800D4518(actor);
-    return x_stricmp__FPCcT0(name, *reinterpret_cast<const char* const*>(self + 4)) == 0;
-}
+inline int CLinkCause::ModeMatches(const CActor& actor) const {
+    return x_stricmp(fn_800D4518(&actor), mode.data) == 0;
 }
 
-extern "C" {
 // 0x800577E8 (8 bytes): fn_800577E8
-int fn_800577E8() {
+inline int CLinkCause::ConditionIsTrue(const CParticle*, const void*) const {
     return 1;
 }
-}
 
-extern "C" {
 // 0x800577F0 (148 bytes): fn_800577F0
-void fn_800577F0() {
-}
+inline void CRechargingLinkCauses::Update(float time) {
+    for (iterator it = begin(); it != end();) {
+        if (!(it->time < 0.0f)) {
+            if (time >= it->time) {
+                it = erase(it);
+                continue;
+            }
+            it->time -= time;
+        }
+        ++it;
+    }
 }
 
-extern "C" {
 // 0x80057884 (56 bytes): fn_80057884
-struct ScenePairEntry {
-    int key;
-    int value;
-};
-
-struct ScenePairList {
-    char unknown[4];
-    ScenePairEntry* begin;
-    ScenePairEntry* end;
-};
-
-int fn_80057884(const ScenePairList* self, int value) {
-    const ScenePairEntry* entry = self->begin;
+inline int CRechargingLinkCauses::HasCause(const CLinkCause* cause) const {
     int found = 0;
-    goto checkEnd;
-    for (;;) {
-        found = entry->value == value;
-        ++entry;
-        if (found) {
-            break;
-        }
-checkEnd:
-        if (entry == self->end) {
-            break;
-        }
+    const_iterator it = begin();
+    while (!found && it != end()) {
+        found = it->cause == cause;
+        ++it;
     }
     return found;
-}
 }
 
 extern "C" {
 // 0x800578BC (44 bytes): fn_800578BC
-void fn_800578BC() {
+inline void fn_800578BC() {
     fn_80057564(1, 0xFFFF);
 }
 }
