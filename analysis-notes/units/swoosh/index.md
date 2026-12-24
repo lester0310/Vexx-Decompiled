@@ -30,6 +30,9 @@ levers: []
   retail the play type is in r6, the register of the definition pointer, although r0 is free: both act as one value. Next: find what makes one pseudo of them.
 - 2026-12-23: `fn_800A8834`, 7 wrapper and helper forms (playbook: wrapper over an inline helper): all worse than 105/136, and the size changes. Retail makes a second value of the two things
   that the loop uses (`mr r27,r4` for the address of `otherPoints`, `mr r28,r10` for `useHotpoint`). Not tested: `useHotpoint` as a `const` member, which needs a constructor that sets it.
+- 2026-12-23: **`fn_800A9158` 181/181 EXACT, first form.** The debug print has `%s` in its format but our call passed no name. With `self->definition->name` (offset 0 of the definition) the pointer
+  itself is the fourth argument. That gives it a preference for r6, the copy `mr r6,...` disappears, and the play type takes over the preference where the pointer dies (`expand_preferences` in `global.c`).
+  The missing argument was an error in our source, so no form of the `switch` could have solved it.
 
 ## Blockers
 

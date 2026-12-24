@@ -1034,7 +1034,8 @@ int fn_800A9158(CSwoosh* self, float time) {
     int current = self->currentTexture;
     unsigned int count = self->definition->textureCount;
     if (count == 0 || count > lbl_80264DC8) {
-        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Swoosh [%s] has invalid texture count");
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Swoosh [%s] has invalid texture count",
+                              self->definition->name);
         return -1;
     }
     if (!self->started) {
