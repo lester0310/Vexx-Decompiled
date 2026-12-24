@@ -414,29 +414,32 @@ int CControllerLinkCause_ConditionIsTrue(const CControllerLinkCauseData* self, v
     case 0: {
         const ControllerState* controllers = Game()->controllers;
         unsigned int previous = change->previous;
-        unsigned int players = controllers->players;
         unsigned int connected = controllers->connected;
+        unsigned int players = controllers->players;
         unsigned int added = connected & ~previous;
         unsigned int removed = previous & ~connected;
+        unsigned int plugged = added;
+        unsigned int unplugged = removed;
+        unsigned int ports = players;
         if (added && (self->changes & 1)) {
             if (HasAny(self->options, 1) || (HasAny(self->options, 4) && (added & players)) ||
                 (HasAny(self->options, 8) && (added & players) && (connected & players) == players) ||
-                (HasAny(self->options, 0x10) && (added & ~players)) || (HasAny(self->options, 0x100) && HasAny(added, 1)) ||
-                (HasAny(self->options, 0x200) && HasAny(added, 2)) || (HasAny(self->options, 0x400) && HasAny(added, 4)) ||
-                (HasAny(self->options, 0x800) && HasAny(added, 8)) || (HasAny(self->options, 0x1000) && HasAny(added, 0x10)) ||
-                (HasAny(self->options, 0x2000) && HasAny(added, 0x20)) || (HasAny(self->options, 0x4000) && HasAny(added, 0x40)) ||
-                (HasAny(self->options, 0x8000) && HasAny(added, 0x80)))
+                (HasAny(self->options, 0x10) && (plugged & ~players)) || (HasAny(self->options, 0x100) && HasAny(plugged, 1)) ||
+                (HasAny(self->options, 0x200) && HasAny(plugged, 2)) || (HasAny(self->options, 0x400) && HasAny(plugged, 4)) ||
+                (HasAny(self->options, 0x800) && HasAny(plugged, 8)) || (HasAny(self->options, 0x1000) && HasAny(plugged, 0x10)) ||
+                (HasAny(self->options, 0x2000) && HasAny(plugged, 0x20)) || (HasAny(self->options, 0x4000) && HasAny(plugged, 0x40)) ||
+                (HasAny(self->options, 0x8000) && HasAny(plugged, 0x80)))
                 result = 1;
         }
         if (removed && (self->changes & 2)) {
             if (result || HasAny(self->options, 1) || (HasAny(self->options, 2) && previous && !added) ||
-                (HasAny(self->options, 4) && (removed & players)) ||
-                (HasAny(self->options, 8) && (removed & players) && (connected & players) == 0) ||
-                (HasAny(self->options, 0x10) && (removed & ~players)) || (HasAny(self->options, 0x100) && HasAny(removed, 1)) ||
-                (HasAny(self->options, 0x200) && HasAny(removed, 2)) || (HasAny(self->options, 0x400) && HasAny(removed, 4)) ||
-                (HasAny(self->options, 0x800) && HasAny(removed, 8)) || (HasAny(self->options, 0x1000) && HasAny(removed, 0x10)) ||
-                (HasAny(self->options, 0x2000) && HasAny(removed, 0x20)) || (HasAny(self->options, 0x4000) && HasAny(removed, 0x40)) ||
-                (HasAny(self->options, 0x8000) && HasAny(removed, 0x80)))
+                (HasAny(self->options, 4) && (unplugged & ports)) ||
+                (HasAny(self->options, 8) && (unplugged & ports) && (connected & ports) == 0) ||
+                (HasAny(self->options, 0x10) && (unplugged & ~players)) || (HasAny(self->options, 0x100) && HasAny(unplugged, 1)) ||
+                (HasAny(self->options, 0x200) && HasAny(unplugged, 2)) || (HasAny(self->options, 0x400) && HasAny(unplugged, 4)) ||
+                (HasAny(self->options, 0x800) && HasAny(unplugged, 8)) || (HasAny(self->options, 0x1000) && HasAny(unplugged, 0x10)) ||
+                (HasAny(self->options, 0x2000) && HasAny(unplugged, 0x20)) || (HasAny(self->options, 0x4000) && HasAny(unplugged, 0x40)) ||
+                (HasAny(self->options, 0x8000) && HasAny(unplugged, 0x80)))
                 result = 1;
         }
         break;
