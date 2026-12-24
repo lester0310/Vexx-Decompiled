@@ -1,0 +1,91 @@
+#ifndef GAME_ENEMIES_PROJECTILE_ENEMIES_HPP
+#define GAME_ENEMIES_PROJECTILE_ENEMIES_HPP
+// Shared by the units of the spitting, jumping and flying enemies (0x801CF960 - 0x801D11C0).
+//
+// INFERRED: the names of the types and fields come from what the code does with them.
+#include "game/enemies_ghost_guard.hpp"
+
+// Attacks when it faces the player well enough.
+struct FacingEnemy : Creature {
+    float maximumAngle;             // 1400
+    int attacks;                    // 1404
+};
+
+// Flies along a curve and leans into it.
+struct FlyingEnemy : Creature {
+    Vec3 lastVelocity;              // 1400
+    Vec3 velocity;                  // 1412
+};
+
+struct FacingTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[335];
+    unsigned char fixedSpeeds;      // 947
+    char pad948[452];
+    float maximumAngle;             // 1400
+    int attacks;                    // 1404
+};
+
+typedef Creature Projectile;
+
+struct Contact {
+    int words[5];
+    int touching;                   // 20
+    int words24[7];
+    ActorPtr actor;                 // 52
+};
+struct Contacts { int words[3]; Contact* last; };
+
+struct CSimpleAnimations;
+struct AnimationPair { int id, animation; };
+
+extern "C" {
+extern const Vec3 m_ZeroVector__6CActor;
+extern const int lbl_802C2ED8[], lbl_802C3580[];
+extern char lbl_80284514[], lbl_8028451C[], lbl_80284578[], lbl_80284580[];
+extern const Property lbl_8028453C, lbl_802845B0;
+extern const AnimationPair lbl_802A7D20[20];
+extern void* lbl_802A7DC0;
+
+int x_strcmp__FPCcT0(const char*, const char*);
+void* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+void AddPhysics__6CActorFv(ActorBase*);
+int fn_800BA00C(Vec3* velocity, const Vec3& way, float, float, float gravity);     // did it find one?
+void fn_800BA160(Vec3* velocity, const Vec3& way, float time, float gravity);
+void fn_800D52C0(ActorBase*, ActorBase*);
+float fn_800D56A0(const ActorBase*, float x, float z);
+void fn_801CB4E0(Creature*, float);
+void fn_801CC948(int, unsigned short);
+void fn_801CF280(Creature*);
+CSimpleAnimations* fn_8020D034(void*);
+void fn_8020D0B0(CSimpleAnimations*, int);
+void fn_8020D174(CSimpleAnimations*, int, int);
+int fn_8020CEB0(CSimpleAnimations*, int, int, float, int);
+void sym_CSimpleAnimations_Reserve(CSimpleAnimations*, int);
+CreatureTable* fn_801D00A8(CreatureTable*, int, int, int);
+}
+
+inline const Vec3& Velocity(const ActorBase* actor) { return actor->physics ? actor->physics->velocity : m_ZeroVector__6CActor; }
+inline float Gravity(const ActorBase* actor) { return actor->physics ? actor->physics->gravity : 0.0f; }
+inline void SetVelocity(ActorBase* actor, const Vec3& velocity) {
+    if (!actor->physics)
+        AddPhysics__6CActorFv(actor);
+    actor->physics->velocity = velocity;
+}
+
+inline const Contacts* ContactsOf(const Creature* self) { return reinterpret_cast<const Contacts*>(self->visibility); }
+inline bool HasNoContacts(const Creature* self) { return ContactsOf(self) == 0; }
+inline Contact* LastContact(const Creature* self) { return HasNoContacts(self) ? 0 : ContactsOf(self)->last; }
+// Like HasNoMode() and Mode(), with an int as the result of the test.
+inline int LacksMode(const Creature* self) { return self->mode == 0; }
+inline int ModeNumber(const Creature* self) { return LacksMode(self) ? 0 : self->mode->id; }
+inline float ModeAge(const Creature* self) { return LacksMode(self) ? 0.0f : self->mode->time; }
+
+// Up and down angle of a direction.
+inline float Pitch(const Vec3& v) {
+    float flat = x_sqrt__Ff(v.x * v.x + v.z * v.z);
+    return -x_atan2__Fff(v.y, flat);
+}
+
+#endif

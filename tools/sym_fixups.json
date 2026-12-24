@@ -293,12 +293,6 @@
  ],
  "enemies_world_creatures_predators.o": [],
  "enemies_subterranean_stalkers.o": [],
- "enemies_path_navigation.o": [
-  [
-   "sym_CTestPathFollower_Stop",
-   "CTestPathFollower::Stop"
-  ]
- ],
  "enemies_minigame_ai_camera.o": [
   [
    "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
@@ -11879,6 +11873,32 @@
   ]
  ],
  "enemies_respawner_update.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_projectile_throw.o": [
+  [
+   "sym_CTestPathFollower_Stop",
+   "CTestPathFollower::Stop"
+  ],
+  [
+   "sym_CSimpleAnimations_Reserve",
+   "CSimpleAnimations::Reserve"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_projectile_step.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_facing_modes.o": [
   [
    "__builtin_new",
    "__nw__FUi"

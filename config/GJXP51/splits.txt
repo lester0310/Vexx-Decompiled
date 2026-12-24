@@ -7109,8 +7109,30 @@ game/enemies_ccreature_core.cpp:
 	.text       start:0x801CE084 end:0x801CF960
 	.rodata     start:0x802842FC end:0x802843A8
 
-game/enemies_path_navigation.cpp:
-	.text       start:0x801CF960 end:0x801D11C0
+game/enemies_projectile_throw.cpp:
+	.text       start:0x801CF960 end:0x801CFDD4
+	.rodata     start:0x8028454C end:0x80284578
+
+game/enemies_facing_attack.cpp:
+	.text       start:0x801CFDD4 end:0x801CFEC8
+	.rodata     start:0x802845A0 end:0x802845A8
+
+game/enemies_straight_projectile.cpp:
+	.text       start:0x801CFEC8 end:0x801D0048
+	.rodata     start:0x802845D0 end:0x802845E0
+
+game/enemies_projectile_step.cpp:
+	.text       start:0x801D0048 end:0x801D0268
+	.rodata     start:0x80284608 end:0x80284610
+
+game/enemies_facing_modes.cpp:
+	.text       start:0x801D0268 end:0x801D05E8
+	.rodata     start:0x80284614 end:0x8028462C
+
+game/enemies_flying_modes.cpp:
+	.text       start:0x801D05E8 end:0x801D11C0
+	.rodata     start:0x802847C8 end:0x80284820
+	.bss        start:0x8031EBB4 end:0x8031EBCC
 
 game/enemies_cflymbee.cpp:
 	.text       start:0x801D11C0 end:0x801D34C0

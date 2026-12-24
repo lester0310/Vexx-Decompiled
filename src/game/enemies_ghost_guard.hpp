@@ -198,8 +198,7 @@ inline void AimBeyondPlayer(Creature* self, float factor) {
 }
 
 // Makes the direction one unit long in the X-Z plane; false when it is too short.
-inline bool NormalizeFlat(Vec3& v) {
-    v.y = 0.0f;
+inline bool NormalizeOnly(Vec3& v) {
     float lengthSquared = v.x * v.x + v.z * v.z;
     bool valid = lengthSquared >= 1e-25f;
     if (valid) {
@@ -208,6 +207,10 @@ inline bool NormalizeFlat(Vec3& v) {
         v.z *= scale;
     }
     return valid;
+}
+inline bool NormalizeFlat(Vec3& v) {
+    v.y = 0.0f;
+    return NormalizeOnly(v);
 }
 
 inline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }

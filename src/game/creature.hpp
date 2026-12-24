@@ -57,7 +57,9 @@ struct ActorTarget {
 struct ActorList { int words[5]; };
 
 struct Level {
-    char pad0[900];
+    char pad0[56];
+    float gravity;                  // 56
+    char pad60[840];
     ActorList chasers;              // 900
     ActorList targets;              // 920
 };
@@ -77,7 +79,9 @@ struct Health {
 };
 struct Visibility { int words[10]; int visible; };
 struct Physics {
-    int words[6];
+    int words[3];
+    float gravity;                  // 12
+    int words16[2];
     float friction;                 // 24
     Vec3 velocity;                  // 28
 };
@@ -94,6 +98,9 @@ struct Animation {
     int words[3];
     float weight;                   // 24
     float speed;
+    int words32[4];
+    float attackHeight;             // 48
+    float attackReach;              // 52
 };
 
 extern "C" {
@@ -161,11 +168,16 @@ struct ActorBase {
     char pad104[4];
     unsigned char animationDone;// 108
     unsigned char byte109;      // 109
-    char pad110[14];
+    unsigned char byte110;      // 110
+    char pad111[5];
+    const char* name;           // 116
+    char pad120[4];
     ActorBase* parent;          // 124
     char pad128[40];
     Vec3 origin;                // 168
-    char pad180[64];
+    char pad180[4];
+    float value184;             // 184
+    char pad188[56];
     Rotation rotation;          // 244
     Physics* physics;           // 276
     Floating* floating;         // 280
@@ -300,7 +312,7 @@ struct CreatureModes : ActorBase {
     virtual void V103();
     virtual void V104();
     virtual void V105();
-    virtual void V106();
+    virtual int V106();
     virtual void V107();
     virtual void V108();
     virtual void V109();
@@ -326,7 +338,7 @@ struct CreatureModes : ActorBase {
     virtual void V129();
     virtual void V130();
     virtual void V131();
-    virtual void V132();
+    virtual int V132();
     virtual void V133();
     virtual void V134();
     virtual void V135();
@@ -339,7 +351,7 @@ struct CreatureModes : ActorBase {
     virtual void V142();
     virtual void V143(const Vec3*);
     virtual int V144(float);
-    virtual void V145();
+    virtual int V145(Creature*);
     virtual void V146();
     virtual void V147(int);
     virtual void V148(int);
@@ -459,7 +471,9 @@ struct Creature : CreatureModes {
     float timer776;             // 776
     char pad780[4];
     int reincarnationsLeft;     // 784
-    char pad788[32];
+    char pad788[8];
+    float value796, value800;   // 796
+    char pad804[16];
     int targetKinds;            // 820: one bit for each kind of target, 0 for all
     int word824;                // 824
     int word828;                // 828
@@ -480,7 +494,8 @@ struct Creature : CreatureModes {
     int lastAnimation;          // 932
     char pad936[5];
     unsigned char dying;        // 941
-    char pad942[2];
+    char pad942[1];
+    unsigned char byte943;      // 943
     unsigned char byte944;      // 944
     char pad945[1];
     unsigned char reportsFailedSteps;// 946
@@ -504,7 +519,8 @@ struct Creature : CreatureModes {
     int stunCount;              // 1140
     int copies;                 // 1144
     int originatingActorId;     // 1148
-    char pad1152[44];
+    char pad1152[40];
+    float value1192;            // 1192
     ActorPtr actor1196;         // 1196
     char pad1208[8];
     Overlay* overlay;           // 1216

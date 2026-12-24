@@ -13,9 +13,9 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Units](https://img.shields.io/badge/Game%20units-2266%20%2F%202301%20(98.5%25)-2ea44f?style=flat-square)
-![Functions](https://img.shields.io/badge/Game%20functions-9507%20%2F%2010708%20(88.8%25)-3fb950?style=flat-square)
-![Code](https://img.shields.io/badge/Game%20code-75.7%25-d29922?style=flat-square)
+![Units](https://img.shields.io/badge/Game%20units-2272%20%2F%202306%20(98.5%25)-2ea44f?style=flat-square)
+![Functions](https://img.shields.io/badge/Game%20functions-9524%20%2F%2010708%20(88.9%25)-3fb950?style=flat-square)
+![Code](https://img.shields.io/badge/Game%20code-75.9%25-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
 ![Host](https://img.shields.io/badge/Host-macOS%20(Apple%20Silicon)-000?style=flat-square&logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/License-CC0%201.0-lightgrey?style=flat-square)](LICENSE)
@@ -179,13 +179,13 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 2,266 | 2,301 | 98.5% |
-| Functions | 9,507 | 10,708 | 88.8% |
-| Code bytes (ObjDiff matched) | 1,846,448 | 2,440,072 | 75.7% |
+| Units configured `Matching` | 2,272 | 2,306 | 98.5% |
+| Functions | 9,524 | 10,708 | 88.9% |
+| Code bytes (ObjDiff matched) | 1,851,120 | 2,440,072 | 75.9% |
 | `main.dol` SHA-1 | — | — | OK |
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 2,630 units, 10,717 functions and 2,440,732 code bytes.
+libraries, the report has 2,642 units, 10,717 functions and 2,440,732 code bytes.
 <!-- progress:end -->
 
 Many early units are small single-function splits, which is why units run well ahead of
