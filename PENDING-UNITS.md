@@ -15,7 +15,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] emit_shape_tri | 99.5% | 25/27 fn | 5.2 KB | next: `fn_8008CBE8` 99.5% (2.1 KB) | PS2 name: `CEmit::ShapeSphereEdge` (high) | blocked: register-schedule
 - [ ] widget | 98.9% | 48/52 fn | 16.3 KB | next: `fn_800F1674` 98.0% (888 B) | PS2 name: `CWidget::FinalizeY` (medium)
-- [ ] actor_type_data | 97.8% | 24/29 fn | 11.1 KB | next: `fn_800D9878` 99.9% (1.0 KB) | PS2 name: `CActorTypeInfo::~CActorTypeInfo` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] portal | 51.3% | 65/71 fn | 22.7 KB | next: `fn_800E276C` 95.2% (260 B) | PS2 name: `CPortal::FindTargetActor` (high)
 - [ ] engine_camera_mesh_transform_suite | 43.3% | 90/198 fn | 28.9 KB | next: `fn_802418D8` 100.0% (108 B) | PS2 name: `CActorTypeInfo::CModeInformation::~CModeInformation` (low)

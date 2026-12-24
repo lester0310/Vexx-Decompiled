@@ -1,8 +1,8 @@
 ---
 unit: game/actor_type_data
 symbol: actor_type_data
-status: in progress
-score: 13/29 exact, 11 more equal except for constant addressing
+status: matched
+score: 29/29
 updated: 2026-12-23
 levers: [empty base class takes 4 bytes, late inline functions, named locals before new]
 ---
@@ -21,17 +21,15 @@ levers: [empty base class takes 4 bytes, late inline functions, named locals bef
   - The functions from 0x800DBD40 on are inline functions, in the order of their definitions (`#pragma implementation` / `#pragma interface`,
     as in `actor_type_list`). The order of the strings shows where each one is defined.
   - `fn_800DA540`: locals for the mesh name and `animationFiles` before the `new` (size 212/216 without them).
+- 2026-12-23: **Matched, 29/29, DOL SHA-1 OK.** What closed each function (differing lines, relocated operands masked):
+  - `ParseTransitions` and `ParseAnimations`: `++index` after the inner loop, not before it (25 to 0, and 117 to 54). Before it, the compiler turns the index into a byte offset.
+  - `ParseAnimations`: the empty entry in its own block before `push_back`, a reference for the list (16 to 2), and `field4 = 0` in the body of the `CModeInformation` constructor (2 to 0).
+  - `ParseVariables`: `string& line = text` after the first `append`; the later calls go through it (4 to 0).
+  - `ParseBounds`: half sizes as three floats, `size` and `center` as references, `low` and `high` through the constructor (0). Reading `bounds[1].x` directly: 60.
+  - Destructor: `while (!list.empty())` in place of `end() > begin()` for the three lists (22 to 0).
+  - `.rodata`: the unused format string is a local `static const char[]` where the print was; the message and four floats at the end are named data, as in `actor_type_list`. No stand-in code, no exception.
+    `target.animation = &lbl_8026808C[0]`: with the plain name the compiler writes a second empty literal.
 
 ## Blockers
 
-- `fn_800D9878` (destructor) 256/260: r20 and r21 are exchanged between the addresses of `morphs` (156) and `animationFiles` (76). No variant tried.
-- `ParseVariables` 185/189: retail has `addi r3,r1,8` for the first `append` in the loop and `mr r3,r30` for the later ones.
-  Inline `+=` for all: 184. `append(1, '*')` for the first: 185. `+=` that returns `*this`: 184 and 185. A local for the name: 185.
-- `ParseBounds` 620/596 bytes: the eight corner sums must be locals, computed before the first `max` (708 bytes as arguments). Retail keeps
-  the half size in registers (frame 144, ours 160). Next: scalar half sizes, and `low` through a `Set` member (retail stores y and z through r24).
-- `ParseTransitions` 1456/1460 and `ParseAnimations` 1616/1620: retail keeps the index (`slwi` by 2), ours reduces it to a byte offset.
-  Read the `-dL` dump: the test compares the benefit with the number of instructions in the loop. Moving `++index` after the inner loop is not tried.
-  In `ParseAnimations` retail also has the temporary `CAnimationStreamFileNames` first in the frame (r1+8), ours at r1+32: try a named local.
-- `.rodata` is not equal to retail. Missing: the string "  Collision part: type=%i pos=[...] size=[...]\n" (0x802680FC, inside
-  `ParseCollisionParts`, no code uses it; perhaps a removed debug print, which could need an exception), and after the 0.0f of `ParseEventList`
-  the unread "Blocking on an async load for CRC=%x.\n" with the floats 0, 1, 0, 0. The 0.0f and 1.0f of `CModeAnimation` need a check too.
+- None.
