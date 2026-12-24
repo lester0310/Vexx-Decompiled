@@ -384,7 +384,9 @@ void fn_801F6594(FrameStore* self) {
 void fn_801F66C8(FrameStore* self, void* color, void* depth, void* alphaMask, int useColor, int useDepth, int useAlphaMask, int width, int height, int isCleared, int isHalf) {
     fn_8002B76C(0, 0, 0, 0);
     if (useColor == 1) {
-        if (color == (self->auxColor ? self->auxColor->pixels : 0)) {
+        void* auxPixels = 0;
+        if (self->auxColor) auxPixels = self->auxColor->pixels;
+        if (color == auxPixels) {
             if (self->auxOpaque == 0) {
                 int clear = isCleared;
                 if (useDepth == 1 || useAlphaMask == 1) clear = 0;
@@ -433,9 +435,10 @@ void fn_801F66C8(FrameStore* self, void* color, void* depth, void* alphaMask, in
 }
 
 int fn_801F6988(FrameStore* self, int useColor, int useDepth, int useAlphaMask, int isCleared, int isHalf) {
-    if (self->isColorValid || (useColor == 1 && !GetColorPixels(self)) || (useDepth == 1 && !GetDepthPixels(self)) || (useAlphaMask == 1 && !GetAlphaMaskPixels(self))) {
-        return 0;
-    }
+    if (self->isColorValid) return 0;
+    if (useColor == 1 && !GetColorPixels(self)) return 0;
+    if (useDepth == 1 && !GetDepthPixels(self)) return 0;
+    if (useAlphaMask == 1 && !GetAlphaMaskPixels(self)) return 0;
     void* color = useColor == 1 ? GetColorPixels(self) : 0;
     void* depth = useDepth == 1 ? GetDepthPixels(self) : 0;
     void* alphaMask = useAlphaMask == 1 ? GetAlphaMaskPixels(self) : 0;
@@ -444,9 +447,9 @@ int fn_801F6988(FrameStore* self, int useColor, int useDepth, int useAlphaMask, 
 }
 
 int fn_801F6B88(FrameStore* self, int useColor, int useDepth, int argument3, int argument4) {
-    if (self->isAuxBusy || (useColor == 1 && !GetAuxColorPixels(self)) || (useDepth == 1 && !GetAuxDepthPixels(self))) {
-        return 0;
-    }
+    if (self->isAuxBusy) return 0;
+    if (useColor == 1 && !GetAuxColorPixels(self)) return 0;
+    if (useDepth == 1 && !GetAuxDepthPixels(self)) return 0;
     void* color = useColor == 1 ? GetAuxColorPixels(self) : 0;
     void* depth = useDepth == 1 ? GetAuxDepthPixels(self) : 0;
     fn_801F66C8(self, color, depth, 0, useColor, useDepth, 0, self->auxWidth, self->auxHeight, argument3, argument4);
@@ -585,26 +588,31 @@ int fn_801F780C(Argument0_fn_801F780C* argument0, int argument1, int argument2, 
 
 void* fn_801F787C(Iff* iff, int argument1, int argument2, int* sizeOut) {
     int type = -1;
+    CacheManager* manager;
+    StaticMeshResource* resource = 0;
     int size = 0;
     void* handle = 0;
-    StaticMeshResource* resource = 0;
     seekChunk__3IffFPCci(iff, "TYPE", 1);
     readS32_pointer(iff, &type, 1);
     exitChunk__3IffFv(iff);
     switch (type) {
         case 1:
             size = 200;
-            handle = lbl_802A7E48->AllocateCounted(200, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 67);
-            fn_801FA5A4(static_cast<Argument0_fn_801FA5A4*>(lbl_802A7E48->Resolve(handle)));
+            manager = lbl_802A7E48;
+            handle = manager->AllocateCounted(200, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 67);
+            fn_801FA5A4(static_cast<Argument0_fn_801FA5A4*>(manager->Resolve(handle)));
             resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
             resource->Slot2(iff, argument1, argument2);
             break;
         case 2:
             size = 164;
-            handle = lbl_802A7E48->AllocateCounted(164, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 75);
-            fn_80203DF0(lbl_802A7E48->Resolve(handle));
+            manager = lbl_802A7E48;
+            handle = manager->AllocateCounted(164, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 75);
+            fn_80203DF0(manager->Resolve(handle));
             resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
             resource->Slot2(iff, argument1, argument2);
+            break;
+        case 3:
             break;
     }
     resource->type = type;
@@ -655,12 +663,17 @@ void fn_801F7DBC() {
 }
 
 void fn_801F8138(PortalQuad* first) {
-    Vector2 unusedCorners[4];
     int count = 0;
+    int blend = -1;
+    struct {
+        Vector3 position;
+        Vector2 uv;
+        unsigned int color;
+        int unknown24;
+    } vertices[4];
     PortalQuad* quad;
     for (quad = first; quad; quad = quad->next) count++;
     if (count) {
-        int blend = -1;
         for (quad = first; quad; quad = quad->next) {
             lbl_802A7E50++;
             if (blend != (quad->flags & 7)) blend = quad->flags & 7;
@@ -671,12 +684,7 @@ void fn_801F8138(PortalQuad* first) {
                 fn_8002AC4C(128, 7, 4);
                 QuadTexture* texture = static_cast<QuadTexture*>(quad->texture);
                 FrameSheet* sheet = texture->sheet;
-                if (!(texture->flags & 0x100000)) fn_80099D20(texture);
-                struct {
-                    Vector3 position;
-                    Vector2 uv;
-                    unsigned int color;
-                } vertices[4];
+                if (!texture->IsSet(0x100000)) fn_80099D20(texture);
                 FrameRect& rect = sheet->frames[texture->frame & (sheet->size * sheet->size - 1)];
                 Vector2 topLeft, bottomRight;
                 topLeft.Set(rect.left, rect.top);
@@ -705,21 +713,29 @@ void fn_801F8138(PortalQuad* first) {
 void fn_801F8364(const WorldMatrix& matrix, const unsigned int& color, const Vector2& a, const Vector2& b, const Vector2& c, const Vector2& d, const Vector2& uvMin, const Vector2& uvMax) {
     Vector3 positions[4];
     Vector2 uvs[4];
-    positions[0].Set(a.x, a.y, 0.0f);
-    positions[1].Set(b.x, b.y, 0.0f);
-    positions[2].Set(c.x, c.y, 0.0f);
-    positions[3].Set(d.x, d.y, 0.0f);
-    uvs[0].Set(uvMin.x, uvMax.y);
+    positions[0].x = a.x;
+    positions[0].y = a.y;
+    positions[0].z = 0.0f;
+    uvs[0].x = uvMin.x;
+    uvs[0].y = uvMax.y;
+    positions[1].x = b.x;
+    positions[1].y = b.y;
+    positions[1].z = 0.0f;
     uvs[1] = uvMax;
-    uvs[2].Set(uvMax.x, uvMin.y);
+    positions[2].x = c.x;
+    positions[2].y = c.y;
+    positions[2].z = 0.0f;
+    uvs[2].x = uvMax.x;
+    uvs[2].y = uvMin.y;
+    positions[3].x = d.x;
+    positions[3].y = d.y;
+    positions[3].z = 0.0f;
     uvs[3] = uvMin;
     unsigned int value = color;
     fn_801F7BA0(matrix, 0);
     fn_8002AC4C(128, 7, 4);
     for (int i = 0; i < 4; i++) {
-        WRITE_PIPE.f32 = positions[i].x;
-        WRITE_PIPE.f32 = positions[i].y;
-        WRITE_PIPE.f32 = positions[i].z;
+        WritePosition(positions[i].x, positions[i].y, positions[i].z);
         WRITE_PIPE.u32 = value;
         WRITE_PIPE.f32 = uvs[i].x;
         WRITE_PIPE.f32 = uvs[i].y;
@@ -838,15 +854,16 @@ void fn_801F9B74() {
     // not written yet
 }
 
-void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, const AnimTimers* timers, int isShadowed, float alpha) {
+void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, float alpha, const AnimTimers* timers, int isShadowed) {
     if (bucket && bucket->hidden >= 0) {
+        int material = self->MaterialAt(bucket->materialIndex);
         int index = bucket->materialIndex;
-        int material = self->materials.GetMaterial(index);
         void* timer = 0;
-        if (index < timers->Count() && index >= 0) timer = timers->first[index];
-        int flags = 0;
-        if (!_g_Game->HasAll(0x50000)) flags = 4;
-        if (_g_Game->HasAll(0x50000) && _g_Game->HasAll(0x50000000)) flags |= 32;
+        if (index < timers->Count() && index >= 0) timer = timers->At(index);
+        int flags = GetFadeFlags();
+        if ((_g_Game->renderFlags & 0x50000) == 0x50000) {
+            if ((_g_Game->renderFlags & 0x50000000) == 0x50000000) flags |= 32;
+        }
         if (sym_CMesh_GetShadowType(self->mesh) && isShadowed) flags |= 8;
         if (self->mesh->material >= 0)
             fn_80073B48(MATERIALS, &bucket->field36, self->mesh->material);
@@ -854,20 +871,17 @@ void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix
             fn_80073B48(MATERIALS, &bucket->field36, material);
         MATERIALS->SetDeferredLight(&self->mesh->field96, 0, 0, 0);
         MATERIALS->client->alpha = alpha;
-        MATERIALS->client->flags = flags;
-        MATERIALS->client->unknown8 = 0;
-        MATERIALS->client->isFogged = FOG->isActive != 0;
-        MATERIALS->client->unknown16 = MATERIALS->unknown12568;
+        MATERIALS->SetDeferredState(flags, 0, FOG->isActive != 0, MATERIALS->unknown12568);
         MATERIALS->client->timer = timer;
         MATERIALS->client->time = _g_Game->time;
-        MATERIALS->client->mesh = self->mesh;
-        MATERIALS->client->matrix = self->matrix;
-        MATERIALS->client->matrixCount = 2;
+        void* mesh = self->mesh;
+        MATERIALS->client->mesh = mesh;
+        MATERIALS->SetDeferredMatrix(self->matrix, 2);
         fn_80073C78(MATERIALS);
     }
 }
 
-void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
+void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& world, float alpha, const AnimTimers* timers) {
     view* active = ENG_GetActiveView__Fv();
     Vector3 low(node->box[0], node->box[1], node->box[2]);
     Vector3 high(node->box[3], node->box[4], node->box[5]);
@@ -875,16 +889,13 @@ void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& wo
     if (IsBoxVisible(active, low, high)) {
         int isShadowed = fn_80010FAC(MATERIALS->shadowView + 16, low, high);
         for (unsigned int i = 0; i < node->numBuckets; i++) {
-            fn_801F9E04(self, &node->buckets[i], world, timers, isShadowed, alpha);
+            fn_801F9E04(self, &node->buckets[i], world, alpha, timers, isShadowed);
         }
         for (unsigned int i = 0; i < node->numSubsets; i++) {
-            MeshSubset* subset = &node->subsets[i];
-            if (subset && subset->hidden >= 0) {
-                fn_800F3EC0(lbl_8030A0B4, subset->triangles, self->shadow, subset->numTriangles, self->materials.GetMaterial(subset->materialIndex), _g_Game->time);
-            }
+            RenderSubset(self, &node->subsets[i]);
         }
         for (unsigned int i = 0; i < 8; i++) {
-            if (node->children[i]) fn_801F9FFC(self, node->children[i], world, timers, alpha);
+            if (node->children[i]) fn_801F9FFC(self, node->children[i], world, alpha, timers);
         }
     }
 }
@@ -900,10 +911,10 @@ void fn_801FA1DC(StaticMeshResource* self, const WorldMatrix& world, const AnimT
     float size = self->sizeScale * x_tan__Ff(angle * 0.5f);
     if (self->numDetails && self->details[0].size < size) {
         int i = 0;
-        while (i + 1 < self->numDetails && self->details[i + 1].size < size) i++;
-        fn_801F9FFC(self, self->details[i].node, world, timers, alpha);
+        while (i + 2 <= self->numDetails && self->details[i + 1].size < size) i++;
+        fn_801F9FFC(self, self->details[i].node, world, alpha, timers);
     } else {
-        fn_801F9FFC(self, self->root, world, timers, alpha);
+        fn_801F9FFC(self, self->root, world, alpha, timers);
     }
 }
 
@@ -1099,8 +1110,8 @@ void fn_801FAAC8(RibbonBatches* self) {
     fn_80011F2C(0x5333335);
     lbl_8031ED70 = 0;
     for (unsigned int i = 0; i < self->count; i++) {
-        fn_801FAFF0(&self->first[i]);
-        lbl_8031ED70 = self->first[i].source;
+        fn_801FAFF0(&self->entries.At(i));
+        lbl_8031ED70 = self->entries.At(i).source;
     }
     FOG->SetColor(saved);
     fn_80011F2C(0x5335335);
@@ -1108,13 +1119,17 @@ void fn_801FAAC8(RibbonBatches* self) {
 }
 
 int fn_801FAC5C(RibbonBatch* self) {
-    if (self->source->settings->kind >= 0 && self->source->settings->kind <= 1) {
+    switch (self->source->settings->kind) {
+        case 2:
+            break;
+        case 0:
+        case 1:
         if (self->source->material == -1) {
             x_std::string path;
             x_std::string base(self->source->settings->texture);
             path.format("%s%03d%s", base.Left(base.length() - 4).c_str(), self->source->frame + 1, base.Right(4).c_str());
             int index = sym_CLoadParticle_FindTexSetNumList(self->source->owner->textures, path);
-            if (index >= 0) self->source->material = self->source->owner->textures->materials[index];
+            if (index >= 0) self->source->material = self->source->owner->textures->At(index);
         }
         if (self->source->material != -1) {
             MATERIALS->ActivateMaterial(self->source->material, 0, 0, 0.0f);
@@ -1141,18 +1156,12 @@ void fn_801FAE14(RibbonBatch* self) {
         const RibbonVertex& vertex = self->vertices[i];
         unsigned int color0 = vertex.color0;
         unsigned int color1 = vertex.color1;
-        WRITE_PIPE.f32 = vertex.position0.x;
-        WRITE_PIPE.f32 = vertex.position0.y;
-        WRITE_PIPE.f32 = vertex.position0.z;
-        WRITE_PIPE.u16 = PackColor(color0);
-        WRITE_PIPE.s8 = static_cast<int>(vertex.u0 * 64.0f);
-        WRITE_PIPE.s8 = static_cast<int>(vertex.v * 64.0f);
-        WRITE_PIPE.f32 = vertex.position1.x;
-        WRITE_PIPE.f32 = vertex.position1.y;
-        WRITE_PIPE.f32 = vertex.position1.z;
-        WRITE_PIPE.u16 = PackColor(color1);
-        WRITE_PIPE.s8 = static_cast<int>(vertex.u1 * 64.0f);
-        WRITE_PIPE.s8 = static_cast<int>(vertex.v * 64.0f);
+        WritePosition(vertex.position0.x, vertex.position0.y, vertex.position0.z);
+        WriteColor(PackColor(color0));
+        WriteTexCoord(static_cast<int>(vertex.u0 * 64.0f), static_cast<int>(vertex.v * 64.0f));
+        WritePosition(vertex.position1.x, vertex.position1.y, vertex.position1.z);
+        WriteColor(PackColor(color1));
+        WriteTexCoord(static_cast<int>(vertex.u1 * 64.0f), static_cast<int>(vertex.v * 64.0f));
     }
 }
 
@@ -1181,19 +1190,19 @@ void fn_801FB080(WaterResource* self) {
     int i = 0;
     for (float v = 0.0f; v <= 1.0f; v += 0.0625f) {
         for (float u = 0.0f; u <= 1.0f; u += 0.0625f) {
-            self->vertices[i].left = u * stepU;
-            self->vertices[i].height = 0.0f;
-            self->vertices[i].top = v * stepV;
-            self->vertices[i].u = u;
-            self->vertices[i].v = v;
-            self->vertices[i].x = 0.0f;
-            self->vertices[i].y = 1.0f;
-            self->vertices[i].z = 0.0f;
-            self->vertices[i].r = 255;
-            self->vertices[i].g = 128;
-            self->vertices[i].b = 0;
-            self->vertices[i].a = 200;
-            i++;
+            WaterVertex* vertex = &self->vertices[i++];
+            vertex->left = u * stepU;
+            vertex->u = u;
+            vertex->height = 0.0f;
+            vertex->top = v * stepV;
+            vertex->x = 0.0f;
+            vertex->y = 1.0f;
+            vertex->z = 0.0f;
+            vertex->r = 255;
+            vertex->g = 128;
+            vertex->b = 0;
+            vertex->a = 200;
+            vertex->v = v;
         }
     }
 }
@@ -1206,7 +1215,7 @@ int fn_801FB5A4(WaterResource* self, Vector3* point) {
     float stepX = lbl_8028A100 / (self->width - 1);
     float stepZ = lbl_8028A100 / (self->height - 1);
     int row = static_cast<int>((point->z + lbl_8028A104 - stepZ) * self->height);
-    for (int i = self->rows[row]; i < self->rows[row + 1]; i++) {
+    for (unsigned int i = self->rows[row]; i < self->rows[row + 1]; i++) {
         float x = point->x - self->cells[i].x;
         float z = point->z - self->cells[i].z;
         if (x >= 0.0f && x < stepX && z >= 0.0f && z < stepZ) {

@@ -536,6 +536,7 @@ public:
     char* data;
 
     string() : data(m_EmptyData__Q25x_std6string) {}
+    string(const string& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
     string(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
     ~string() {
         if (data != m_EmptyData__Q25x_std6string)
@@ -557,7 +558,21 @@ union WritePipe {
     volatile unsigned int u32;
     volatile float f32;
 };
-#define WRITE_PIPE (*reinterpret_cast<WritePipe*>(0xCC008000))
+extern "C" WritePipe GXWGFifo;
+#define WRITE_PIPE GXWGFifo
+
+inline void WritePosition(float x, float y, float z) {
+    WRITE_PIPE.f32 = x;
+    WRITE_PIPE.f32 = y;
+    WRITE_PIPE.f32 = z;
+}
+
+inline void WriteColor(unsigned short color) { WRITE_PIPE.u16 = color; }
+
+inline void WriteTexCoord(signed char u, signed char v) {
+    WRITE_PIPE.s8 = u;
+    WRITE_PIPE.s8 = v;
+}
 
 
 // One texture of the frame store: its size in bytes, the texture objects and the pixels.
@@ -604,7 +619,7 @@ struct FogManager {
     virtual void Slot6();
     virtual void Slot7();
     virtual void Slot8();
-    virtual void SetColor(const Color&);
+    virtual void SetColor(Color);
 };
 
 struct AnimTimers {
@@ -612,6 +627,7 @@ struct AnimTimers {
     void** first;
     void** last;
     int Count() const { return last - first; }
+    void* const& At(int i) const { return first[i]; }
 };
 
 // A client of the deferred renderer, as in material_manager.cpp.
@@ -663,6 +679,16 @@ struct MaterialManagerBase {
     virtual void Slot11();
     virtual void Slot12();
     virtual void DeferredRender(int, int);
+    void SetDeferredState(int flags, int a, int isFogged, int b) {
+        client->flags = flags;
+        client->unknown8 = a;
+        client->isFogged = isFogged;
+        client->unknown16 = b;
+    }
+    void SetDeferredMatrix(int matrix, int count) {
+        client->matrix = matrix;
+        client->matrixCount = count;
+    }
     void SetDeferredLight(const void* a, int b, int c, int d) {
         client->unknown75 = d;
         client->unknown76 = a;
@@ -677,7 +703,6 @@ struct GameState {
     char unknown0[184];
     unsigned int renderFlags;
     float time;
-    bool HasAll(unsigned int flags) const { return (renderFlags & flags) == flags; }
 };
 
 // Memory for resources that can move: a handle first, then the address.
@@ -761,7 +786,7 @@ struct MeshMaterials {
     MeshMaterial* first;
     MeshMaterial* last;
     MeshMaterial& At(int index) { return first[index]; }
-    int GetMaterial(int index) { return index >= 0 ? first[index].id : -1; }
+    int GetMaterial(int index) { return index >= 0 ? At(index).id : -1; }
 };
 
 struct StaticMeshResourceBase {
@@ -778,6 +803,14 @@ struct StaticMeshResourceBase {
 };
 
 struct StaticMeshResource : StaticMeshResourceBase {
+    int MaterialAt(int index) {
+        int material;
+        if (index < 0)
+            material = -1;
+        else
+            material = materials.At(index).id;
+        return material;
+    }
     int numLods;
     MeshLod* lods;
     int matrix;
@@ -883,6 +916,11 @@ struct QuadTexture {
     int flags;
     char unknown12[56];
     FrameSheet* sheet;
+    bool IsSet(int flag) const {
+        bool set = true;
+        if (!(flags & flag)) set = false;
+        return set;
+    }
 };
 
 // Lines with two textures, in batches of one material.
@@ -902,6 +940,7 @@ struct RibbonSettings {
 struct RibbonTextures {
     char unknown0[144];
     int* materials;
+    int& At(int i) { return materials[i]; }
 };
 struct RibbonOwner {
     char unknown0[20];
@@ -922,8 +961,11 @@ struct RibbonBatch {
 };
 struct RibbonBatches {
     unsigned int count;
-    int allocator;
-    RibbonBatch* first;
+    struct Entries {
+        int allocator;
+        RibbonBatch* first;
+        RibbonBatch& At(unsigned int i) { return first[i]; }
+    } entries;
 };
 
 extern "C" {
@@ -1002,8 +1044,8 @@ void fn_8012BC80(void*);
 void fn_80099D20(void*);
 void fn_801F7BA0(const WorldMatrix&, int);
 void fn_801F8138(struct PortalQuad*);
-void fn_801F9E04(StaticMeshResource*, MeshBucket*, const WorldMatrix&, const AnimTimers*, int, float);
-void fn_801F9FFC(StaticMeshResource*, MeshNode*, const WorldMatrix&, const AnimTimers*, float);
+void fn_801F9E04(StaticMeshResource*, MeshBucket*, const WorldMatrix&, float, const AnimTimers*, int);
+void fn_801F9FFC(StaticMeshResource*, MeshNode*, const WorldMatrix&, float, const AnimTimers*);
 void fn_801FA9A0();
 void* fn_80203DF0(void*);
 int fn_801FA5A4(Argument0_fn_801FA5A4*);
@@ -1083,6 +1125,19 @@ inline void MakeViewRotation(float* out, const WorldMatrix& m) {
 }
 
 inline bool IsBoxVisible(const view* v, const Vector3& low, const Vector3& high) { return fn_80010FAC(v, low, high) != 0; }
+
+inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {
+    MeshMaterials& materials = self->materials;
+    if (subset && subset->hidden >= 0) {
+        int material = materials.GetMaterial(subset->materialIndex);
+        fn_800F3EC0(lbl_8030A0B4, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
+    }
+}
+
+inline int GetFadeFlags() {
+    if ((_g_Game->renderFlags & 0x50000) != 0x50000) return 4;
+    return 0;
+}
 
 // Four bits for each of red, green, blue and alpha.
 inline unsigned short PackColor(unsigned int color) {
