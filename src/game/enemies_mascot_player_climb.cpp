@@ -128,8 +128,155 @@ void fn_801EBF80(CPlayerClimb* self, Vec3& move) {
 }
 
 // 0x801EC214 (5996 bytes)
-void fn_801EC214() {
-    // not written yet
+// Places the bones of an arm: the hand goes to its hold, and the elbow follows. Returns the matrix of the bone.
+Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int hand) {
+    if (!self->isActive) {
+        self->bone.Identity();
+        return &self->bone;
+    }
+    int upperArm, elbow, foreArm, wrist;
+    if (hand == 1) {
+        upperArm = 16;
+        elbow = 17;
+        foreArm = 18;
+        wrist = 19;
+    } else {
+        upperArm = 29;
+        elbow = 30;
+        foreArm = 31;
+        wrist = 32;
+    }
+    Matrix44 local = matrix;
+    Vec3 place = local.Translation();
+    if (bone == upperArm) {
+        if (fn_801EBBF4(self, hand)) {
+            Vec3 hold = fn_801EBA34(self, hand);
+            self->hands[hand] = hold;
+            if (self->player->ModeId() != kClimbIdle) {
+                fn_801EF5C4(self, hold, hand);
+                Vec3 difference = hold - self->player->ToLocal() * self->hands[hand];
+                float time = self->player->mesh->mesh->AnimationTime();
+                float length = self->player->mesh->mesh->AnimationLength();
+                float start = 0.0f, end = 0.0f;
+                switch (self->player->ModeId()) {
+                    case kClimbUp:
+                        if (hand == 1) {
+                            start = 0.75f;
+                            end = 0.25f;
+                        } else {
+                            start = 0.25f;
+                            end = 0.75f;
+                        }
+                        break;
+                    case kHang39:
+                    case kClimbLeft:
+                        if (hand == 1) {
+                            start = 0.48f;
+                            end = 0.79f;
+                        } else {
+                            start = 0.01f;
+                            end = 0.47f;
+                        }
+                        difference.y *= 0.2f;
+                        break;
+                    case kHang40:
+                    case kClimbRight:
+                        if (hand == 1) {
+                            start = 0.01f;
+                            end = 0.47f;
+                        } else {
+                            start = 0.48f;
+                            end = 0.79f;
+                        }
+                        difference.y *= 0.2f;
+                        break;
+                    case kMonkeyBarMove:
+                    case kMonkeyBarIdleRight:
+                    case kMonkeyBarIdleLeft:
+                        if (hand == 1) {
+                            start = 0.25f;
+                            end = 0.93f;
+                        } else {
+                            start = 0.94f;
+                            end = 0.25f;
+                        }
+                        difference.y *= 1.2f;
+                        break;
+                }
+                float weight = 0.0f;
+                if (start > end) {
+                    float shift = length - start;
+                    time += shift;
+                    start = 0.0f;
+                    end += shift;
+                    if (time > length)
+                        time -= length;
+                }
+                if (time >= start && time <= end) {
+                    float half = (end - start) * 0.5f;
+                    weight = Magnitude(time - start - half) / half;
+                    weight *= weight;
+                    weight *= weight;
+                    weight = 1.0f - weight;
+                }
+                difference *= weight;
+                difference = self->player->ToWorld().Turned(difference);
+                if (self->player->movingHand == hand)
+                    self->hands[hand] += difference;
+            }
+        } else {
+            self->bone.Identity();
+            return &self->bone;
+        }
+        self->shoulders[hand] = place;
+        Vec3 reach = self->hands[hand] - self->shoulders[hand];
+        self->elbows[hand] = place + reach * 0.5f;
+        float length = Length(reach);
+        if (length < 0.7f) {
+            if (hand == 1)
+                reach.RotateY(-1.5708f);
+            else
+                reach.RotateY(1.5708f);
+            NormalizeOrGrow(reach);
+            float missing = 0.7f - length;
+            reach.Set(reach.x * missing * 0.2f, reach.y * missing * 0.2f, reach.z * missing * 0.2f);
+        } else {
+            reach.Set(0.0f, 0.0f, 0.0f);
+        }
+        self->elbows[hand] += reach;
+    }
+    Vec3 reach;
+    if (bone == upperArm) {
+        reach = self->elbows[hand] - self->shoulders[hand];
+    } else if (bone == elbow) {
+        reach = self->elbows[hand] - self->shoulders[hand];
+        place = self->shoulders[hand] + reach * 0.2f;
+    } else if (bone == foreArm) {
+        reach = self->hands[hand] - self->elbows[hand];
+        place = self->elbows[hand];
+    } else if (bone == wrist) {
+        reach = self->hands[hand] - self->elbows[hand];
+        place = self->elbows[hand] + reach * 0.4f;
+    }
+    Matrix44 rest;
+    rest.Identity();
+    Matrix44 turn;
+    turn.Identity();
+    if (hand == 1) {
+        rest.Rotate(Vec3(1.5708f, 1.5708f, 0.0f));
+        turn.RotateZ(-x_atan2__Fff(reach.x, reach.z));
+        turn.PreRotateY(-x_atan2__Fff(reach.y, x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z)));
+    } else {
+        rest.Rotate(Vec3(-1.5708f, -1.5708f, 0.0f));
+        turn.RotateZ(x_atan2__Fff(reach.x, reach.z));
+        turn.PreRotateY(-x_atan2__Fff(reach.y, x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z)));
+    }
+    turn = rest * turn;
+    turn.SetTranslation(place);
+    self->bone = local;
+    self->bone.Invert();
+    self->bone = self->bone * turn;
+    return &self->bone;
 }
 
 // 0x801ED980 (772 bytes)

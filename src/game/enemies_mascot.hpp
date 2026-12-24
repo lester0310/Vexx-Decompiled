@@ -46,7 +46,108 @@ struct Matrix44 {
                     M[0][1] * v.x + M[1][1] * v.y + M[2][1] * v.z,
                     M[0][2] * v.x + M[1][2] * v.y + M[2][2] * v.z);
     }
+    void SetAngles(const Vec3& angles) {
+        float sx, cx, sy, cy, sz, cz;
+        x_sincos__FfRfRf(angles.x, sx, cx);
+        x_sincos__FfRfRf(angles.y, sy, cy);
+        x_sincos__FfRfRf(angles.z, sz, cz);
+        float sxsz = sx * sz;
+        float sxcz = sx * cz;
+        M[0][0] = cy * cz + sy * sxsz;
+        M[0][1] = cx * sz;
+        M[0][2] = cy * sxsz - sy * cz;
+        M[1][0] = sy * sxcz - sz * cy;
+        M[1][1] = cx * cz;
+        M[1][2] = sy * sz + sxcz * cy;
+        M[2][0] = cx * sy;
+        M[2][1] = -sx;
+        M[2][2] = cx * cy;
+    }
+    void Rotate(const Vec3& angles);
+    void RotateZ(float angle);
+    void PreRotateY(float angle);
+    void Invert();
 };
+extern "C" {
+Matrix44 multiply(const Matrix44& a, const Matrix44& b) __asm__("fn_802213BC");
+void multiplyBy(Matrix44* a, const Matrix44& b) __asm__("fn_80244798");
+}
+inline void Matrix44::Rotate(const Vec3& angles) {
+    Matrix44 turn;
+    turn.Identity();
+    turn.SetAngles(angles);
+    *this = multiply(turn, *this);
+}
+inline void Matrix44::RotateZ(float angle) {
+    Matrix44 turn;
+    float sine, cosine;
+    if (angle == 0.0f)
+        return;
+    x_sincos__FfRfRf(angle, sine, cosine);
+    turn.Identity();
+    turn.M[0][0] = cosine;
+    turn.M[1][0] = -sine;
+    turn.M[0][1] = sine;
+    turn.M[1][1] = cosine;
+    *this = multiply(turn, *this);
+}
+inline void Matrix44::PreRotateY(float angle) {
+    Matrix44 turn;
+    float sine, cosine;
+    if (angle == 0.0f)
+        return;
+    x_sincos__FfRfRf(angle, sine, cosine);
+    turn.Identity();
+    turn.M[0][0] = cosine;
+    turn.M[2][0] = sine;
+    turn.M[0][2] = -sine;
+    turn.M[2][2] = cosine;
+    multiplyBy(this, turn);
+}
+// The product of two matrices without a projection part, computed with paired singles.
+inline Matrix44 operator*(const Matrix44& a, const Matrix44& b) {
+    return Matrix44(
+        __builtin_ps_madds0(a.pairs[4], b.pairs[1], __builtin_ps_madds1(a.pairs[2], b.pairs[0], __builtin_ps_muls0(a.pairs[0], b.pairs[0]))),
+        __builtin_ps_madds0(a.pairs[5], b.pairs[1], __builtin_ps_madds1(a.pairs[3], b.pairs[0], __builtin_ps_muls0(a.pairs[1], b.pairs[0]))),
+        __builtin_ps_madds0(a.pairs[4], b.pairs[3], __builtin_ps_madds1(a.pairs[2], b.pairs[2], __builtin_ps_muls0(a.pairs[0], b.pairs[2]))),
+        __builtin_ps_madds0(a.pairs[5], b.pairs[3], __builtin_ps_madds1(a.pairs[3], b.pairs[2], __builtin_ps_muls0(a.pairs[1], b.pairs[2]))),
+        __builtin_ps_madds0(a.pairs[4], b.pairs[5], __builtin_ps_madds1(a.pairs[2], b.pairs[4], __builtin_ps_muls0(a.pairs[0], b.pairs[4]))),
+        __builtin_ps_madds0(a.pairs[5], b.pairs[5], __builtin_ps_madds1(a.pairs[3], b.pairs[4], __builtin_ps_muls0(a.pairs[1], b.pairs[4]))),
+        __builtin_ps_madds0(a.pairs[4], b.pairs[7], __builtin_ps_madds1(a.pairs[2], b.pairs[6], __builtin_ps_madds0(a.pairs[0], b.pairs[6], a.pairs[6]))),
+        __builtin_ps_madds0(a.pairs[5], b.pairs[7], __builtin_ps_madds1(a.pairs[3], b.pairs[6], __builtin_ps_madds0(a.pairs[1], b.pairs[6], a.pairs[7]))));
+}
+inline float Magnitude(float value) {
+    if (value < 0.0f)
+        value = -value;
+    return value;
+}
+// Inverse of a matrix with rotation, scale and translation.
+inline void Matrix44::Invert() {
+    Matrix44 from(*this);
+    float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+    float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+    float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+    float determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+    if (Magnitude(determinant) < 0.0001f)
+        return;
+    determinant = 1.0f / determinant;
+    M[0][0] = determinant * c1;
+    M[0][1] = -determinant * (from.M[0][1] * from.M[2][2] - from.M[0][2] * from.M[2][1]);
+    M[0][2] = determinant * (from.M[0][1] * from.M[1][2] - from.M[0][2] * from.M[1][1]);
+    M[0][3] = 0.0f;
+    M[1][0] = -determinant * c0;
+    M[1][1] = determinant * (from.M[0][0] * from.M[2][2] - from.M[0][2] * from.M[2][0]);
+    M[1][2] = -determinant * (from.M[0][0] * from.M[1][2] - from.M[0][2] * from.M[1][0]);
+    M[1][3] = 0.0f;
+    M[2][0] = determinant * c2;
+    M[2][1] = -determinant * (from.M[0][0] * from.M[2][1] - from.M[0][1] * from.M[2][0]);
+    M[2][2] = determinant * (from.M[0][0] * from.M[1][1] - from.M[0][1] * from.M[1][0]);
+    M[2][3] = 0.0f;
+    M[3][0] = -(from.M[3][0] * M[0][0] + from.M[3][1] * M[1][0] + from.M[3][2] * M[2][0]);
+    M[3][1] = -(from.M[3][0] * M[0][1] + from.M[3][1] * M[1][1] + from.M[3][2] * M[2][1]);
+    M[3][2] = -(from.M[3][0] * M[0][2] + from.M[3][1] * M[1][2] + from.M[3][2] * M[2][2]);
+    M[3][3] = 1.0f;
+}
 
 // The modes of the player that matter here.
 enum PlayerMode {
