@@ -18,10 +18,11 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] text_file | 99.7% | 28/29 fn | 7.4 KB | next: `fn_800B0C98` 96.7% (724 B) | PS2 name: `CTextFile::ZS_GetString` (high)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] intersection | 98.6% | 14/15 fn | 9.6 KB | next: `fn_800B5188` 85.1% (952 B) | PS2 name: `Intersection::MovingPointCollidesWithSphere` (high)
+- [ ] enemies_electricute_discharge | 97.7% | 0/1 fn | 400 B | next: `fn_801C1AE8` 97.7% (400 B) | PS2 name: `CBlastBug::LightningCollidedWithPlayer` (high)
+- [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] bosses_yabu_final_encounter | 60.0% | 154/184 fn | 10.3 KB | next: `Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode` 9.1% (44 B)
-- [ ] enemies_csliph | 36.9% | 67/92 fn | 10.0 KB | next: `fn_801C2D08` 8.3% (48 B)
 - [ ] engine_audio_render_context_suite | 36.8% | 245/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] enemies_subterranean_stalkers | 30.3% | 98/125 fn | 15.2 KB | next: `fn_801DCC10` 8.3% (48 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery

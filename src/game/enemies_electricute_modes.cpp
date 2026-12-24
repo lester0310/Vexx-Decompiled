@@ -1,0 +1,167 @@
+// Vexx (GJXP51) - Electricute: creation and modes
+// Range: 0x801C20CC - 0x801C27C8 (1788 bytes, 18 functions)
+// Built with -mps-float. Owns .rodata 0x80282F54-0x80282F7C, so the constants must stay literals.
+#include "game/enemies_electricute.hpp"
+
+extern "C" {
+// 0x801C20CC (104 bytes)
+void fn_801C20CC(ElectricuteTable* self, int flags) {
+    self->table = lbl_802C0D90;
+    destroyPointer(&self->lightning, 2);
+    destroyPointer(&self->partner, 2);
+    destroyPointer(&self->view.actor, 2);
+    destroyCreature(self, flags);
+}
+
+// 0x801C2134 (172 bytes)
+ElectricuteTable* fn_801C2134(int type, int name, int file) {
+    ElectricuteTable* self = static_cast<ElectricuteTable*>(operator new(1456));
+    fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
+    self->table = lbl_802C0D90;
+    PlayerAngle& view = self->view;
+    constructPointer(&view.actor, 0);
+    view.angle = -1.0f;
+    constructPointer(&self->partner, 0);
+    constructPointer(&self->lightning, 0);
+    self->chargeAnimation = -1;
+    self->chargeTime = -1.0f;
+    self->leads = 0;
+    return self;
+}
+
+// 0x801C21E0 (72 bytes)
+void fn_801C21E0(Electricute* self) {
+    fn_801C3A0C(self);
+    PlayerAngle& view = self->view;
+    link__t8safe_ptr1Z6CActorP6CActor(&view.actor, self);
+    view.angle = -1.0f;
+}
+
+// 0x801C2228 (124 bytes)
+void fn_801C2228(Electricute* self, int entering) {
+    fn_801CD790(self, entering);
+    Level* level = self->level;
+    if (!entering) {
+        removeActor(Electricutes(level), self);
+        if (IsSet(self->partner))
+            fn_801C2638(self);
+    } else {
+        addActor(Electricutes(level), self);
+    }
+}
+
+// 0x801C22A4 (100 bytes)
+void fn_801C22A4(Electricute* self) {
+    if (IsSet(self->partner))
+        fn_801C2638(self);
+    removeActor(Electricutes(self->level), self);
+    End__6CActorFv(self);
+}
+
+// 0x801C2308 (104 bytes)
+int fn_801C2308(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282ED4) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801C2370 (12 bytes)
+const char* fn_801C2370() {
+    return lbl_80282EA4;
+}
+
+// 0x801C237C (12 bytes)
+const char* fn_801C237C() {
+    return lbl_80282E9C;
+}
+
+// 0x801C2388 (156 bytes)
+int fn_801C2388(Electricute* self) {
+    if (fn_801CE170(self)) {
+        const ActorPtr& partner = self->partner;
+        if (IsSet(partner))
+            return static_cast<Creature*>(__cl__Ct8safe_ptr1Z6CActor(&partner))->V143(&__rf__17safe_ptrCFv(&partner)->Position());
+        return 1;
+    }
+    return 0;
+}
+
+// 0x801C2424 (176 bytes)
+void fn_801C2424(Electricute* self) {
+    if (self->ModeId() == 7) {
+        if (self->chargeTime > 0.5f) {
+            StopOverlay(self);
+        } else {
+            self->V76(0);
+            self->V76(7);
+        }
+    }
+}
+
+// 0x801C24D4 (136 bytes)
+void fn_801C24D4(Electricute* self, int a, int kind, float* value) {
+    if (kind != 8 && AngleOf(self->view) < 1.5707964f)
+        *value = 0.0f;
+    fn_801CE574(self, a, kind, value);
+}
+
+// 0x801C255C (148 bytes)
+int fn_801C255C(Electricute* self) {
+    int ahead = 0;
+    if (ModeNumber(self) != 8 && ModeNumber(self) != 10 && AngleOf(self->view) < 1.5707964f)
+        ahead = 1;
+    return ahead;
+}
+
+// 0x801C25F0 (72 bytes)
+int fn_801C25F0(Electricute* self) {
+    int charging = 0;
+    if (self->ModeId() == 7 && IsSet(self->partner))
+        charging = 1;
+    return charging;
+}
+
+// 0x801C2638 (140 bytes)
+void fn_801C2638(Electricute* self) {
+    __rf__17safe_ptrCFv(&self->lightning)->V55();
+    Electricute* partner = PartnerOf(self);
+    linkPointer(&partner->lightning, 0);
+    linkPointer(&partner->partner, 0);
+    linkPointer(&self->lightning, 0);
+    linkPointer(&self->partner, 0);
+}
+
+// 0x801C26C4 (8 bytes)
+int fn_801C26C4() {
+    return 0;
+}
+
+// 0x801C26CC (72 bytes)
+int fn_801C26CC(Electricute* self) {
+    int paired = IsSet(self->partner);
+    int result = 0;
+    if (!paired)
+        result = fn_801C5EF8(self);
+    return result;
+}
+
+// 0x801C2714 (120 bytes)
+void fn_801C2714(Electricute* self, float time) {
+    self->bodyScale = 1.0f;
+    self->chargeTime += time;
+    if (self->chargeTime > 0.5f) {
+        self->chargeAnimation = -1;
+        self->chargeTime = -1.0f;
+        self->V76(4);
+    }
+}
+
+// 0x801C278C (60 bytes)
+void fn_801C278C(Creature* self) {
+    fn_801CF280(self);
+    removeActor(Electricutes(self->level), self);
+}
+}

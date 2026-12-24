@@ -329,7 +329,6 @@
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
   ]
  ],
- "enemies_csliph.o": [],
  "enemies_cgoobeast.o": [
   [
    "sym_CGeneralAi_CTarget_operator",
@@ -11957,6 +11956,30 @@
   ]
  ],
  "enemies_rex_hidden.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_electricute_update.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ]
+ ],
+ "enemies_electricute_attack.o": [
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ]
+ ],
+ "enemies_electricute_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_leaper_modes.o": [
   [
    "__builtin_new",
    "__nw__FUi"

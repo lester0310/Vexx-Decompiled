@@ -330,7 +330,7 @@ struct CreatureModes : ActorBase {
     virtual void V118();
     virtual void V119();
     virtual int V120();
-    virtual void V121();
+    virtual void V121(int);
     virtual void V122(float);
     virtual void V123();
     virtual float V124();
@@ -352,7 +352,7 @@ struct CreatureModes : ActorBase {
     virtual void V140();
     virtual void V141();
     virtual void V142();
-    virtual void V143(const Vec3*);
+    virtual int V143(const Vec3*);
     virtual int V144(float);
     virtual int V145(Creature*);
     virtual void V146();
@@ -440,6 +440,14 @@ struct CreatureModes : ActorBase {
     virtual void V228();
     virtual void V229();
     virtual void V230();
+    virtual void V231();
+    virtual void V232();
+    virtual void V233();
+    virtual void V234();
+    virtual void V235();
+    virtual void V236();
+    virtual void V237();
+    virtual void V238();
 };
 
 struct Creature : CreatureModes {

@@ -1,0 +1,84 @@
+// Vexx (GJXP51) - Enemy that hides in the ground: modes
+// Range: 0x801C0B5C - 0x801C0E5C (768 bytes, 10 functions)
+// Built with -mps-float. Owns .rodata 0x80282E10-0x80282E20, so the constants must stay literals.
+#include "game/enemies_electricute.hpp"
+
+extern "C" {
+// 0x801C0B5C (4 bytes)
+void fn_801C0B5C() {
+}
+
+// 0x801C0B60 (108 bytes)
+int fn_801C0B60(Burrower* self) {
+    int ready = 0;
+    if (self->word1600) {
+        bool done = false;
+        if (fn_80254E8C(&self->followers) && self->followers.words[5] <= 0)
+            done = true;
+        if (done)
+            ready = 1;
+    }
+    return ready;
+}
+
+// 0x801C0BCC (4 bytes)
+void fn_801C0BCC() {
+}
+
+// 0x801C0BD0 (72 bytes)
+void fn_801C0BD0(Creature* self) {
+    if (self->animationDone)
+        self->V76(1);
+}
+
+// 0x801C0C18 (4 bytes)
+void fn_801C0C18() {
+}
+
+// 0x801C0C1C (72 bytes)
+void fn_801C0C1C(Creature* self) {
+    if (self->animationDone)
+        self->V76(29);
+}
+
+// 0x801C0C64 (72 bytes)
+void fn_801C0C64(Creature* self) {
+    if (self->animationDone)
+        self->V76(23);
+}
+
+// 0x801C0CAC (160 bytes)
+void fn_801C0CAC(Burrower* self) {
+    const float shortest = 2.0f;
+    if (!self->word1588 && self->ModeTime() > shortest) {
+        if (self->word1592)
+            self->V76(21);
+        else
+            self->V76(28);
+    }
+}
+
+// 0x801C0D4C (104 bytes)
+void fn_801C0D4C(Creature* self) {
+    if (self->animationDone) {
+        self->V238();
+        self->V76(28);
+    }
+}
+
+// 0x801C0DB4 (168 bytes)
+void fn_801C0DB4(Burrower* self) {
+    if (!self->word1600 && self->word1604) {
+        PointerRange& places = self->places;
+        if (HasMore(places)) {
+            fn_80254F64(&places, self->placesEnd);
+            self->placesEnd = places.words[2];
+        }
+    }
+    self->collisionKinds &= ~2;
+    fn_801D3518(&self->target1368, 0);
+    if (self->hiddenTime < 0.0f)
+        self->hiddenTime = 0.5f;
+    self->lowered = 0;
+}
+}

@@ -1,0 +1,123 @@
+// Vexx (GJXP51) - Leaping enemy: leap at the player
+// Range: 0x801C27C8 - 0x801C2D94 (1484 bytes, 18 functions)
+// Built with -mps-float. Owns .rodata 0x802830AC-0x802830C4 and .bss 0x8031EB9C-0x8031EBA4, so the constants must stay literals.
+#include "game/enemies_electricute.hpp"
+
+extern "C" {
+// 0x801C27C8 (44 bytes)
+void fn_801C27C8() {
+    fn_801C204C(1, 0xFFFF);
+}
+
+// 0x801C27F4 (272 bytes)
+void fn_801C27F4(Creature* self, int a, int kind, float* value) {
+    bool jumping = ModeNumber(self) == 21 || ModeNumber(self) == 8;
+    if (!jumping || kind != 8) {
+        *value = 0.0f;
+        if (ModeNumber(self) == 2 || ModeNumber(self) == 15 || ModeNumber(self) == 1)
+            self->V76(4);
+    }
+    fn_801CE574(self, a, kind, value);
+}
+
+// 0x801C2904 (204 bytes)
+void fn_801C2904(Creature* self) {
+    static float nearest = Square(self->reach864);
+    if (ActorDistanceSquared(self, Player(self)) < nearest)
+        self->V76(19);
+}
+
+// 0x801C29D0 (336 bytes)
+void fn_801C29D0(Creature* self) {
+    fn_801CB394(self);
+    const Vec3& to = Player(self)->Position();
+    fn_801CF960(self);
+    fn_801D3550(&self->target1368, to);
+    self->speed = 4.0f;
+    self->byte943 = 0;
+    float gravity = -Gravity(self) * self->level->gravity;
+    Vec3 way(to.x, self->Position().y, to.z);
+    way -= self->Position();
+    Vec3 velocity;
+    fn_800BA00C(&velocity, way, 0.5f, self->animation->attackHeight, gravity);
+    SetVelocity(self, velocity);
+    self->settings548 |= 0x20;
+    self->collisionKinds &= ~8;
+    self->collisionMask |= 8;
+}
+
+// 0x801C2B20 (232 bytes)
+void fn_801C2B20(Creature* self) {
+    fn_801D3518(&self->target, 0);
+    if (self->ModeTime() > 0.1f && LastContact(self) && LastContact(self)->touching
+        && __opP6CActor__Ct8safe_ptr1Z6CActor(&LastContact(self)->actor) != Player(self))
+        self->V76(20);
+}
+
+// 0x801C2C08 (12 bytes)
+const char* fn_801C2C08() {
+    return lbl_8028301C;
+}
+
+// 0x801C2C14 (12 bytes)
+const char* fn_801C2C14() {
+    return lbl_80282FF0;
+}
+
+// 0x801C2C20 (32 bytes)
+void fn_801C2C20(Creature* self) {
+    fn_801C30E8(self);
+}
+
+// 0x801C2C40 (32 bytes)
+void fn_801C2C40(Creature* self) {
+    fn_801C3108(self);
+}
+
+// 0x801C2C60 (32 bytes)
+void fn_801C2C60() {
+    fn_801C3150();
+}
+
+// 0x801C2C80 (32 bytes)
+void fn_801C2C80() {
+    fn_801C3184();
+}
+
+// 0x801C2CA0 (32 bytes)
+void fn_801C2CA0(Creature* self) {
+    fn_801C3188(self);
+}
+
+// 0x801C2CC0 (32 bytes)
+void fn_801C2CC0(Creature* self) {
+    fn_801C31FC(self);
+}
+
+// 0x801C2CE0 (4 bytes)
+void fn_801C2CE0() {
+}
+
+// 0x801C2CE4 (32 bytes)
+void fn_801C2CE4(Creature* self) {
+    fn_801C3224(self);
+}
+
+// 0x801C2D04 (4 bytes)
+void fn_801C2D04() {
+}
+
+// 0x801C2D08 (48 bytes)
+void fn_801C2D08(CreatureTable* self) {
+    self->table = lbl_802C1438;
+    fn_801C3900(self);
+}
+
+// 0x801C2D38 (92 bytes)
+JumperTable* fn_801C2D38(int type, int name, int file) {
+    JumperTable* self = static_cast<JumperTable*>(operator new(1400));
+    fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
+    self->table = lbl_802C1438;
+    return self;
+}
+}

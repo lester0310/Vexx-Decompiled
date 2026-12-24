@@ -7082,8 +7082,50 @@ game/enemies_cshadowminion.cpp:
 game/enemies_cshark.cpp:
 	.text       start:0x801C07A8 end:0x801C0B5C
 
-game/enemies_csliph.cpp:
-	.text       start:0x801C0B5C end:0x801C3378
+game/enemies_burrower_modes.cpp:
+	.text       start:0x801C0B5C end:0x801C0E5C
+	.rodata     start:0x80282E10 end:0x80282E20
+
+game/enemies_burrower_hide.cpp:
+	.text       start:0x801C0E5C end:0x801C0F74
+	.rodata     start:0x80282E20 end:0x80282E28
+
+game/enemies_burrower_return.cpp:
+	.text       start:0x801C0F74 end:0x801C11B0
+
+game/enemies_electricute_update.cpp:
+	.text       start:0x801C11B0 end:0x801C1720
+	.rodata     start:0x80282EC4 end:0x80282ED4
+	.bss        start:0x8031EB78 end:0x8031EB80
+
+game/enemies_electricute_join.cpp:
+	.text       start:0x801C1720 end:0x801C1AE8
+	.rodata     start:0x80282EF0 end:0x80282EF4
+
+game/enemies_electricute_discharge.cpp:
+	.text       start:0x801C1AE8 end:0x801C1C78
+	.rodata     start:0x80282EF4 end:0x80282EF8
+
+game/enemies_electricute_attack.cpp:
+	.text       start:0x801C1C78 end:0x801C204C
+	.rodata     start:0x80282EF8 end:0x80282F18
+
+game/enemies_electricute_constants.cpp:
+	.text       start:0x801C204C end:0x801C20CC
+	.rodata     start:0x80282F40 end:0x80282F50
+
+game/enemies_electricute_modes.cpp:
+	.text       start:0x801C20CC end:0x801C27C8
+	.rodata     start:0x80282F54 end:0x80282F7C
+
+game/enemies_leaper_modes.cpp:
+	.text       start:0x801C27C8 end:0x801C2D94
+	.rodata     start:0x802830AC end:0x802830C4
+	.bss        start:0x8031EB9C end:0x8031EBA4
+
+game/enemies_leaper_update.cpp:
+	.text       start:0x801C2D94 end:0x801C3378
+	.rodata     start:0x802830EC end:0x802830FC
 
 game/enemies_csnuffle.cpp:
 	.text       start:0x801C3378 end:0x801C63F4

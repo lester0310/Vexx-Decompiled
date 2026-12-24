@@ -1,0 +1,166 @@
+#ifndef GAME_ENEMIES_ELECTRICUTE_HPP
+#define GAME_ENEMIES_ELECTRICUTE_HPP
+// Shared by the units of an enemy that hides in the ground, the Electricute and a jumping enemy (0x801C0B5C - 0x801C3378).
+//
+// INFERRED: the names of the types and fields come from what the code does with them. "Electricute" is the name of the particles that the
+// second enemy starts.
+#include "game/enemies_flymbee.hpp"
+
+struct PointerRange { int words[3]; };      // unused, begin, end
+struct WordList { int words[6]; };
+
+// Hides in the ground and comes out again.
+struct Burrower : Creature {
+    char pad1400[88];
+    float hiddenTime;               // 1488
+    WordList followers;             // 1492
+    char pad1516[32];
+    int lowered;                    // 1548
+    PointerRange places;            // 1552
+    char pad1564[4];
+    int placesEnd;                  // 1568
+    char pad1572[4];
+    ActorPtr actor1576;             // 1576
+    int word1588;                   // 1588
+    int word1592;                   // 1592
+    int word1596;                   // 1596
+    int word1600;                   // 1600
+    int word1604;                   // 1604
+};
+
+struct Lightning;
+
+// Joins another one of its kind; the two attack the player together.
+struct Electricute : Creature {
+    PlayerAngle view;               // 1400
+    ActorPtr partner;               // 1416
+    ActorPtr lightning;             // 1428: between the two
+    int chargeAnimation;            // 1440
+    float chargeTime;               // 1444: negative when it does not count
+    int leads;                      // 1448: this one started the pair
+};
+
+// The table pointer as a plain field, for the functions that set it.
+struct ElectricuteTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[788];
+    PlayerAngle view;
+    ActorPtr partner, lightning;
+    int chargeAnimation;
+    float chargeTime;
+    int leads;
+    int word1452;
+};
+struct JumperTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[788];
+};
+
+struct ActorNode {
+    ActorNode* next;
+    ActorNode* previous;
+    ActorPtr actor;                 // 8
+};
+struct ActorIterator {
+    ActorNode* node;
+    ActorPtr& operator*() const { return node->actor; }
+    ActorIterator& operator++() { node = node->next; return *this; }
+    bool operator!=(const ActorIterator& other) const { return node != other.node; }
+};
+struct AssociatedActors { int words[9]; ActorPtr last; };
+struct Collision { int words[26]; };
+struct PlayerTimes {
+    char pad0[1288];
+    float time1288;                 // 1288
+};
+
+extern "C" {
+extern const int lbl_802C0D90[], lbl_802C1438[];
+extern char lbl_80282E9C[], lbl_80282EA4[], lbl_80282FF0[], lbl_8028301C[];
+extern const Property lbl_80282ED4, lbl_8028309C;
+extern int lbl_802A7A00, lbl_802A7D04;
+extern void* lbl_802A7CF0;
+extern int lbl_8031EB84;
+extern const float lbl_8031EB88, lbl_8031EB8C, lbl_8031EB90, lbl_8031EB94, lbl_8031EB98;    // squares of 5, 9, 9, 7 and 1.5
+
+int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const ActorList*);
+ActorIterator begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(ActorList*, ...);
+ActorIterator SetThickness__4CFogPc(ActorList*, ...);      // list::end()
+Creature& __ml__17safe_ptrCFv(const ActorPtr*);
+// Returns a value; the order of the instructions around the calls depends on it.
+ActorPtr* linkPointer(ActorPtr*, ActorBase*) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
+ActorPtr* copyPointer(ActorPtr*, const ActorPtr*) __asm__("__as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor");
+void* constructPointer(ActorPtr*, ActorBase*) __asm__("fn_8023F044");
+void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
+void destroyCreature(void*, int) __asm__("fn_801C3900");
+AssociatedActors* AddAssociatesIntermediate(ActorBase*);
+void End__6CActorFv(ActorBase*);
+void fn_801BC54C(Creature*);
+void fn_801BCA50(int, int);
+ActorBase* fn_800E1DFC(ActorBase*);
+int fn_801C5EF8(Creature*);
+void fn_801CB6F0(Creature*);
+void fn_801CD790(Creature*, int);
+int fn_801CE170(Creature*);
+bool fn_801CF50C(Creature*, int animation, float blend, int flags);
+float fn_801D3288(PlayerAngle*);
+void fn_8020D00C(Overlay*, int);
+int fn_80254E8C(WordList*);
+void fn_80254F64(PointerRange*, int);
+void removeActor(ActorList*, ActorBase*) __asm__("fn_80255000");
+void addActor(ActorList*, ActorBase*) __asm__("fn_802550EC");
+
+void fn_801C1864(Electricute*);
+int fn_801C1AE8(Electricute*);
+void fn_801C204C(int, int);
+void fn_801C2638(Electricute*);
+void fn_801C30E8(Creature*);
+void fn_801C3108(Creature*);
+void fn_801C3150();
+void fn_801C3184();
+void fn_801C3188(Creature*);
+void fn_801C31FC(Creature*);
+void fn_801C3224(Creature*);
+}
+
+// The list of the Electricutes in the level.
+inline ActorList* Electricutes(Level* level) { return reinterpret_cast<ActorList*>(reinterpret_cast<char*>(level) + 880); }
+
+inline Electricute* PartnerOf(const Electricute* self) { return static_cast<Electricute*>(__cl__Ct8safe_ptr1Z6CActor(&self->partner)); }
+inline bool IsEmpty(const ActorPtr& actor) { return actor.words[2] == 0; }
+inline bool HasMore(const PointerRange& range) { return static_cast<unsigned>(range.words[2]) > static_cast<unsigned>(range.words[1]); }
+
+inline Vec3 CopyOf(const Vec3& v) { return v; }
+
+// The angle is worked out only when it is needed.
+inline float AngleOf(PlayerAngle& view) { return view.angle < 0.0f ? fn_801D3288(&view) : view.angle; }
+
+inline void StopOverlay(Creature* self) {
+    if (self->overlay)
+        fn_8020D00C(self->overlay, 3);
+    self->overlay = 0;
+}
+
+// INFERRED: what the flag in settings620 means.
+inline bool HasTurnSetting(const Creature* self) {
+    bool set = true;
+    if (!(self->settings620 & 0x40))
+        set = false;
+    return set;
+}
+inline bool HasSetting8(const Creature* self) {
+    bool set = true;
+    if (!(self->settings620 & 8))
+        set = false;
+    return set;
+}
+inline bool HasKind8(const ActorBase* actor) {
+    bool has = true;
+    if (!(actor->kinds & 8))
+        has = false;
+    return has;
+}
+
+#endif
