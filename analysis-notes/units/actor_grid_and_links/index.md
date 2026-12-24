@@ -25,8 +25,8 @@ levers: [branch-targets, register-priority, named-member-reference, copy-constru
   effect: `operator=`, one to three inline levels, a method of the list entry, reference and pointer to the member, named 0 (pointer, `int`,
   `const int`), the switch value as argument, a conditional 0, a free function.
 - `.rodata`: the constants have the order and values of retail from 0x80267A70 to 0x80267ADF. Retail then has two strings that no function here uses
-  ("Actor placeholder not recognized: %s", 0x80267AE0, and "Particle placeholder not recognized: %s", 0x80267B08), and a third one with a 1.0 at
-  0x80267B5C-0x80267B87 ("Blocking on an async load for CRC=%x."): traces of functions that the original linker removed. A promotion needs a decision about them.
+  ("Actor placeholder not recognized: %s", 0x80267AE0, and "Particle placeholder not recognized: %s", 0x80267B08), and a third one at
+  0x80267B60 ("Blocking on an async load for CRC=%x."): traces of functions that the original linker removed. A promotion needs a decision about them.
 
 ## Sources
 
