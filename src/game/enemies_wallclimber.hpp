@@ -24,6 +24,12 @@ struct vector3 {
         y = y_;
         z = z_;
     }
+    void SetScaled(const vector3& v, float s) {
+        x = v.x * s;
+        y = v.y * s;
+        z = v.z * s;
+    }
+    float Heading() const { return x_atan2__Fff(x, z); }
     vector3& operator+=(const vector3& v) {
         x += v.x;
         y += v.y;
@@ -224,9 +230,10 @@ struct CCollision {
     int words96[2];
 
     vector3 FaceNormal() const __asm__("FaceNormal__10CCollisionCFv");
-    bool IsKind(int materialKind, int faceKind) const {
-        return (material && (material->kinds & materialKind)) || (face && (face->kinds & faceKind));
-    }
+    const CMaterial* Material() const { return material; }
+    CActor* Target() const { return target; }
+    int Part() const { return part; }
+    const vector3& TouchPoint() const { return touchPoint; }
 };
 
 // A sphere that moves along its own axes until it touches something.
@@ -285,10 +292,26 @@ struct CWallClimber {
             actor->GetUnscaledWorldDirection(v);
         return v;
     }
-    bool CanHold(const CMaterial* material) const { return materialKinds == 0 || (material && material->Is(materialKinds)); }
+    bool CanHold(const CMaterial* material) const {
+        bool can = true;
+        if (materialKinds) {
+            can = false;
+            if (material)
+                can = material->Is(materialKinds);
+        }
+        return can;
+    }
     bool CanHold(const CFace* face) const {
         bool can = true;
-        if (faceKinds && (!face || !(faceKinds & face->kinds)))
+        if (faceKinds && (!face || !(face->kinds & faceKinds)))
+            can = false;
+        return can;
+    }
+    bool CanHold(const CCollision& hit) const {
+        bool can;
+        if (CanHold(hit.material) || CanHold(hit.face))
+            can = true;
+        else
             can = false;
         return can;
     }
@@ -333,7 +356,7 @@ int fn_801E87E0(const CWallClimber*, const CCollision&, const vector3* normal, c
 int fn_801E894C(const CWallClimber*, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction);
 void fn_801E92B8(int, int);
 int fn_801E9984(LedgeHands*, int side);
-int fn_801E9B04(LedgeHands*, int side, vector3& start, vector3& step);
+int fn_801E9B04(LedgeHands*, int side, vector3 start, vector3 step);
 void fn_801EB87C(int, int);
 int fn_801EB168(LedgeHands*, int side);
 }

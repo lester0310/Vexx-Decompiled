@@ -273,9 +273,9 @@ void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char* format, ...);
 int ScreenWidth__5CGameCFv(const CGame*);
 int ScreenHeight__5CGameCFv(const CGame*);
 void fn_80130224(CScreenSprite*, float alpha);
-void fn_800D4410(void*, CSoundInfo*, int);
-void fn_80082190(void* sounds, CSoundInfo*, int, int);
-void fn_80080E28(void* sounds, CSoundInfo*, int);
+int fn_800D4410(void*, CSoundInfo*, int);
+int fn_80082190(void* sounds, CSoundInfo*, int, int);
+int fn_80080E28(void* sounds, CSoundInfo*, int);
 
 void fn_801E6E58(CSlide*, float dt);
 void fn_801E7350(CCountdownDisplay*, float dt);
