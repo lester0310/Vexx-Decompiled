@@ -841,13 +841,13 @@ void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
     unsigned char green = static_cast<unsigned char>(self->green * 255.0f);
     unsigned char blue = static_cast<unsigned char>(self->blue * 255.0f);
     float strength = 1.0f;
+    float drawnWidth = width;
+    float drawnHeight = height;
     float inset = 0.1f;
     float left = u0;
     float top = v0;
     float right = u1;
     float bottom = v1;
-    float drawnWidth = width;
-    float drawnHeight = height;
     float lastWidth = drawnWidth * 0.6f;
     float lastHeight = drawnHeight * 0.6f;
     ScreenCamera* camera = self->camera;
@@ -897,7 +897,7 @@ void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
         color.g = green;
         color.b = blue;
         color.a = static_cast<int>(strength * 255.0f);
-fn_80012AD8(color, x + width * 0.5f - drawnWidth * 0.5f, y + height * 0.5f - drawnHeight * 0.5f, 1.0f, drawnWidth, drawnHeight,
+        fn_80012AD8(color, x + width * 0.5f - drawnWidth * 0.5f, y + height * 0.5f - drawnHeight * 0.5f, 1.0f, drawnWidth, drawnHeight,
             left, top, right, bottom);
         drawnWidth += stepWidth;
         drawnHeight += stepHeight;
