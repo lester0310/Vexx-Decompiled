@@ -306,7 +306,7 @@ struct CreatureModes : ActorBase {
     virtual void V97(void*);
     virtual void V98();
     virtual int V99();
-    virtual void V100();
+    virtual int V100();
     virtual void V101();
     virtual void V102();
     virtual void V103();
@@ -314,7 +314,7 @@ struct CreatureModes : ActorBase {
     virtual void V105();
     virtual int V106();
     virtual void V107();
-    virtual void V108();
+    virtual int V108();
     virtual void V109();
     virtual void V110();
     virtual void V111();
@@ -326,7 +326,7 @@ struct CreatureModes : ActorBase {
     virtual void V117(float);
     virtual void V118();
     virtual void V119();
-    virtual void V120();
+    virtual int V120();
     virtual void V121();
     virtual void V122(float);
     virtual void V123();
@@ -489,7 +489,7 @@ struct Creature : CreatureModes {
     int seenAttack;             // 912: number of the last attack that this creature reacted to
     int word916;                // 916
     float value920;             // 920
-    char pad924[4];
+    float value924;             // 924
     float value928;             // 928
     int lastAnimation;          // 932
     char pad936[5];

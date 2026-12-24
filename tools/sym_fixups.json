@@ -384,28 +384,6 @@
    "CCreature::SetMode"
   ]
  ],
- "enemies_brutes_hobbletrod_hulk.o": [
-  [
-   "sym_CHobbleTrod_EnterApproachMode",
-   "CHobbleTrod::EnterApproachMode"
-  ],
-  [
-   "sym_CHulk_ExitApproachMode",
-   "CHulk::ExitApproachMode"
-  ],
-  [
-   "sym_CGeneralAi_CTarget_operator",
-   "CGeneralAi::CTarget::operator()"
-  ],
-  [
-   "sym_CActor_SetAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
-  ],
-  [
-   "sym_CCreature_ExitApproachMode",
-   "CCreature::ExitApproachMode"
-  ]
- ],
  "bosses_yabu_final_encounter.o": [
   [
    "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
@@ -11899,6 +11877,46 @@
   ]
  ],
  "enemies_facing_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_chobbletrod.o": [
+  [
+   "sym_CHobbleTrod_EnterApproachMode",
+   "CHobbleTrod::EnterApproachMode"
+  ]
+ ],
+ "enemies_brute_walk.o": [
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ]
+ ],
+ "enemies_chulk_modes.o": [
+  [
+   "sym_CHulk_ExitApproachMode",
+   "CHulk::ExitApproachMode"
+  ],
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "sym_CCreature_ExitApproachMode",
+   "CCreature::ExitApproachMode"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_brute_modes.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ],
   [
    "__builtin_new",
    "__nw__FUi"

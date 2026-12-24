@@ -7140,8 +7140,35 @@ game/enemies_cflymbee.cpp:
 game/enemies_cgoobeast.cpp:
 	.text       start:0x801D34C0 end:0x801D58DC
 
-game/enemies_brutes_hobbletrod_hulk.cpp:
-	.text       start:0x801D58DC end:0x801D6F94
+game/enemies_chobbletrod.cpp:
+	.text       start:0x801D58DC end:0x801D59EC
+	.rodata     start:0x80284E64 end:0x80284E6C
+
+game/enemies_brute_walk.cpp:
+	.text       start:0x801D59EC end:0x801D5CC8
+	.rodata     start:0x80284F18 end:0x80284F38
+	.bss        start:0x8031EC14 end:0x8031EC1C
+
+game/enemies_chulk_modes.cpp:
+	.text       start:0x801D5CC8 end:0x801D603C
+	.rodata     start:0x80284F60 end:0x80284F74
+
+game/enemies_brute_update.cpp:
+	.text       start:0x801D603C end:0x801D6128
+	.rodata     start:0x8028501C end:0x80285020
+
+game/enemies_brute_charge.cpp:
+	.text       start:0x801D6128 end:0x801D68E8
+	.rodata     start:0x80285030 end:0x80285070
+	.bss        start:0x8031EC1C end:0x8031EC24
+
+game/enemies_brute_modes.cpp:
+	.text       start:0x801D68E8 end:0x801D6DAC
+	.rodata     start:0x80285098 end:0x802850A8
+
+game/enemies_brute_follow.cpp:
+	.text       start:0x801D6DAC end:0x801D6F94
+	.rodata     start:0x80285154 end:0x8028515C
 
 game/enemies_world_creatures_predators.cpp:
 	.text       start:0x801D6F94 end:0x801DA23C

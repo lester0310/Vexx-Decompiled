@@ -27,7 +27,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_subterranean_stalkers | 30.3% | 98/125 fn | 15.2 KB | next: `fn_801DCC10` 8.3% (48 B)
 - [ ] enemies_crex_apex | 28.7% | 50/80 fn | 8.5 KB | next: `fn_801DB500` 8.3% (48 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
-- [ ] enemies_brutes_hobbletrod_hulk | 20.9% | 23/45 fn | 5.7 KB | next: `fn_801D5D70` 8.3% (48 B)
 - [ ] enemies_cgoobeast | 18.6% | 21/44 fn | 9.0 KB | next: `fn_801D4210` 8.3% (48 B)
 - [ ] enemies_world_creatures_predators | 15.9% | 49/82 fn | 12.7 KB | next: `fn_801D7438` 8.3% (48 B)
 - [ ] enemies_minigame_ai_camera | 15.5% | 47/64 fn | 16.0 KB | next: `fn_801F43CC` 9.1% (44 B)
