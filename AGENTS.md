@@ -162,6 +162,10 @@ compiler or flag, `do { } while (0)` blocks, or any new kind. A request without 
 3. **What the code does, and the effect on a port.** Say in plain words what the function does in the game, what the exception adds or changes,
    which parts are guesses, whether it runs, and whether a port to another platform must keep, replace or drop it.
 
+By decision on 2026-12-23, the project owner delegated these approvals to the **coordinating session** (the one that the owner talks to), for the kinds of exception that the
+owner has approved before. The three parts are still required, a known lever still comes first, and every approval is recorded in this file and reported to the owner. A subagent
+never approves its own request. A kind that has no earlier approval still goes to the owner.
+
 An agent that works for another agent sends all three parts with its request, and the agent that relays it checks them first. Record the
 request, the test results and the decision in the unit's `index.md`.
 
