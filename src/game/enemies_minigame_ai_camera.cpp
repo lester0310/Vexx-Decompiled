@@ -405,7 +405,7 @@ int fn_801F08D8(AiChaseMode* self, MinigameAi* ai) {
                     AiBody* rival = game->rival;
                     if (rival) {
                         float angle = aiAbs(fn_800D5650(body, rival));
-                        if (angle > 1.5271631f && angle < 1.6144296f) {
+                        if (angle > 1.527163f && angle < 1.6144296f) {
                             fn_8019BA54(ai, &target->position);
                             ai->speed = lbl_8027D4E4;
                             AiSteps_Add(&ai->steps, AiStep(7, 0.1f));
@@ -862,7 +862,7 @@ void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
         if (x_sqrt__Ff(moved.SquaredLength()) > 0.25f) {
             lbl_802A7E34 = 1;
             if (lbl_802A7E30 > 0.1f)
-                lbl_802A7E30 -= 0.02666667f;
+                lbl_802A7E30 -= 0.026666667f;
             lastPosition = position;
             lastRotation = rotation;
         } else if (lbl_802A7E34 == 1) {
@@ -1078,7 +1078,9 @@ void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
         positions[i * 6 + 5].z = 0.0f;
         corners[i * 6 + 5].x = leftU;
         corners[i * 6 + 5].y = topV;
-        float angle = along(scaled(i, 0.125f), -3.0f, 6.0f);
+        float amount = scaled(i, 0.125f);
+        const float range = 6.0f;
+        float angle = along(amount, -3.0f, range);
         for (int j = 0; j < 6; ++j) {
             int index = i * 6 + j;
             positions[index].x += halfWidth + x;
