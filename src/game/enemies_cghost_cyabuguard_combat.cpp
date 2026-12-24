@@ -3,6 +3,8 @@
 // Functions: 96 functions
 
 
+struct Enemy;
+
 extern "C" {
 extern char lbl_802864A8[];
 extern char lbl_80286494[];
@@ -49,47 +51,16 @@ extern char lbl_80286738[];
 void fn_801CF960(void*);
 void fn_801C9754(void*);
 void fn_801CEF1C(void*);
-void fn_801E30A4(char*);
-void fn_801E30E4(char*);
-void fn_801E312C(void*);
-void fn_801E3C94(void*);
-void fn_801E3D08(void*, float);
-void fn_801E3DD4(void*);
-void fn_801E3DD8(void*);
-void fn_801E3DDC(void*);
-void fn_801E3EB0(void*);
-void fn_801E25F4(char*, unsigned short);
-}
-
-static inline void VCall0(char* self, int entry) {
-    char* t = *(char**)(self + 608);
-    void (*fn)(char*) = *(void (**)(char*))(t + entry + 4);
-    fn(self + *(short*)(t + entry));
-}
-static inline void VCall1(char* self, int entry, int arg) {
-    char* t = *(char**)(self + 608);
-    void (*fn)(char*, int) = *(void (**)(char*, int))(t + entry + 4);
-    fn(self + *(short*)(t + entry), arg);
-}
-static inline void VCallF(char* self, int entry, float arg) {
-    char* t = *(char**)(self + 608);
-    void (*fn)(char*, float) = *(void (**)(char*, float))(t + entry + 4);
-    fn(self + *(short*)(t + entry), arg);
-}
-static inline void VCall3(char* self, int entry, int a, int b, void* c) {
-    char* t = *(char**)(self + 608);
-    void (*fn)(char*, int, int, void*) = *(void (**)(char*, int, int, void*))(t + entry + 4);
-    fn(self + *(short*)(t + entry), a, b, c);
-}
-static inline void VCall4(char* self, int entry, int a, int b, void* c, void* d) {
-    char* t = *(char**)(self + 608);
-    void (*fn)(char*, int, int, void*, void*) = *(void (**)(char*, int, int, void*, void*))(t + entry + 4);
-    fn(self + *(short*)(t + entry), a, b, c, d);
-}
-static inline int VCall1R(char* self, int entry, int arg) {
-    char* t = *(char**)(self + 608);
-    int (*fn)(char*, int) = *(int (**)(char*, int))(t + entry + 4);
-    return fn(self + *(short*)(t + entry), arg);
+void fn_801E30A4(Enemy*);
+void fn_801E30E4(Enemy*);
+void fn_801E312C(Enemy*);
+void fn_801E3C94(Enemy*);
+void fn_801E3D08(Enemy*, float);
+void fn_801E3DD4(Enemy*);
+void fn_801E3DD8(Enemy*);
+void fn_801E3DDC(Enemy*);
+void fn_801E3EB0(Enemy*);
+void fn_801E25F4(int, unsigned short);
 }
 
 class CGhost {
@@ -122,6 +93,8 @@ struct EnemyIn1356;
 
 struct Enemy324 {
     int field0;
+    char unknown4[12];
+    float field16;
 };
 
 struct Data_lbl_802CDC48 {
@@ -176,7 +149,9 @@ struct EnemyIn1356 {
 };
 
 struct Result_Player__6CLevelCFi {
-    char unknown0[324];
+    char unknown0[64];
+    int field64;
+    char unknown68[256];
     Result_Player__6CLevelCFi_324* field324;
     int Get324_0Of() const;
 };
@@ -195,9 +170,9 @@ struct Result___nw__FUi {
     char unknown612[335];
     char field947;
     char unknown948[452];
-    float field1400;
+    union { float field1400; int field1400i; };
     float field1404;
-    float field1408;
+    union { float field1408; int field1408i; };
 };
 
 struct EnemyBase {
@@ -205,9 +180,13 @@ struct EnemyBase {
     int field88;
     char unknown92[16];
     unsigned char field108;
-    char unknown109[215];
+    char field109;
+    char unknown110[214];
     Enemy324* field324;
-    char unknown328[280];
+    char unknown328[216];
+    int field544;
+    int field548;
+    char unknown552[56];
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
@@ -220,7 +199,7 @@ struct EnemyBase {
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
-    virtual void Slot13();
+    virtual void Slot13(int, Enemy*, void*);
     virtual void Slot14();
     virtual void Slot15();
     virtual void Slot16();
@@ -325,6 +304,103 @@ struct EnemyBase {
     virtual void Slot115();
     virtual void Slot116();
     virtual void Slot117(float);
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122(float);
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+    virtual void Slot133();
+    virtual void Slot134();
+    virtual void Slot135();
+    virtual void Slot136();
+    virtual void Slot137();
+    virtual void Slot138();
+    virtual void Slot139();
+    virtual void Slot140();
+    virtual void Slot141();
+    virtual void Slot142();
+    virtual void Slot143();
+    virtual void Slot144();
+    virtual void Slot145();
+    virtual void Slot146();
+    virtual void Slot147();
+    virtual void Slot148();
+    virtual void Slot149();
+    virtual void Slot150();
+    virtual void Slot151();
+    virtual void Slot152();
+    virtual void Slot153();
+    virtual void Slot154();
+    virtual void Slot155();
+    virtual void Slot156();
+    virtual void Slot157();
+    virtual void Slot158();
+    virtual void Slot159();
+    virtual void Slot160();
+    virtual void Slot161();
+    virtual void Slot162();
+    virtual void Slot163();
+    virtual void Slot164();
+    virtual void Slot165();
+    virtual void Slot166();
+    virtual void Slot167();
+    virtual void Slot168();
+    virtual void Slot169();
+    virtual void Slot170();
+    virtual void Slot171();
+    virtual void Slot172();
+    virtual void Slot173();
+    virtual void Slot174();
+    virtual void Slot175();
+    virtual void Slot176();
+    virtual void Slot177();
+    virtual void Slot178();
+    virtual void Slot179();
+    virtual void Slot180();
+    virtual void Slot181();
+    virtual void Slot182();
+    virtual void Slot183();
+    virtual void Slot184();
+    virtual void Slot185();
+    virtual void Slot186();
+    virtual void Slot187();
+    virtual void Slot188();
+    virtual void Slot189();
+    virtual void Slot190();
+    virtual void Slot191();
+    virtual void Slot192();
+    virtual void Slot193();
+    virtual void Slot194();
+    virtual void Slot195();
+    virtual void Slot196();
+    virtual void Slot197();
+    virtual void Slot198();
+    virtual void Slot199();
+    virtual void Slot200();
+    virtual void Slot201();
+    virtual void Slot202();
+    virtual void Slot203();
+    virtual void Slot204();
+    virtual void Slot205();
+    virtual void Slot206();
+    virtual void Slot207();
+    virtual void Slot208();
+    virtual void Slot209();
+    virtual void Slot210();
+    virtual void Slot211();
+    virtual void Slot212();
+    virtual void Slot213();
+    virtual void Slot214();
 };
 struct Enemy : EnemyBase {
     char unknown612[288];
@@ -333,7 +409,11 @@ struct Enemy : EnemyBase {
     float field908;
     char unknown912[29];
     char field941;
-    char unknown942[354];
+    char unknown942[2];
+    char field944;
+    char unknown945[2];
+    char field947;
+    char unknown948[348];
     float field1296;
     char unknown1300[4];
     int field1304;
@@ -346,7 +426,8 @@ struct Enemy : EnemyBase {
     char field1344[4];
     char unknown1348[8];
     EnemyIn1356 field1356;
-    char unknown1368[32];
+    char field1368[4];
+    char unknown1372[28];
     union { float field1400; int field1400i; };
     float field1404;
     float field1408;
@@ -433,8 +514,8 @@ void fn_801E250C() {
 
 extern "C" {
 // 0x801E25F4 (40 bytes): fn_801E25F4
-extern "C" void fn_801E25F4(char* self, unsigned short arg) {
-    if (arg == 0xFFFF && self != 0) {
+extern "C" void fn_801E25F4(int initialize, unsigned short priority) {
+    if (priority == 0xFFFF && initialize != 0) {
         lbl_8031ECC8 = 0;
     }
 }
@@ -456,40 +537,40 @@ extern "C" const char* fn_801E2628() {
 
 extern "C" {
 // 0x801E2634 (52 bytes): fn_801E2634
-extern "C" void fn_801E2634(char* self) {
-    VCall0(self, 1696);
+extern "C" void fn_801E2634(Enemy* self) {
+    self->Slot212();
 }
 }
 
 extern "C" {
 // 0x801E2668 (52 bytes): fn_801E2668
-extern "C" void fn_801E2668(char* self) {
-    VCall0(self, 1704);
+extern "C" void fn_801E2668(Enemy* self) {
+    self->Slot213();
 }
 }
 
 extern "C" {
 // 0x801E269C (52 bytes): fn_801E269C
-extern "C" void fn_801E269C(char* self) {
-    VCall0(self, 1712);
+extern "C" void fn_801E269C(Enemy* self) {
+    self->Slot214();
 }
 }
 
 extern "C" {
 // 0x801E26D0 (72 bytes): fn_801E26D0
-extern "C" void fn_801E26D0(char* self) {
+extern "C" void fn_801E26D0(Enemy* self) {
     fn_801C3A0C(self);
-    self[944] = 1;
-    self[947] = 1;
+    self->field944 = 1;
+    self->field947 = 1;
     fn_800D6AB4(self, lbl_80286604);
 }
 }
 
 extern "C" {
 // 0x801E2718 (96 bytes): fn_801E2718
-extern "C" void fn_801E2718(char* self, float dt) {
+extern "C" void fn_801E2718(Enemy* self, float dt) {
     fn_801C7148(self, dt);
-    VCallF(self, 976, dt);
+    self->Slot122(dt);
     fn_801C4A18(self, dt);
 }
 }
@@ -564,25 +645,25 @@ void fn_801E29B4() {
 
 extern "C" {
 // 0x801E29B8 (28 bytes): fn_801E29B8
-extern "C" void fn_801E29B8(char* self) {
-    *(int*)(self + 548) &= 0xFFFFFFF7;
-    *(int*)(self + 544) |= 10;
+extern "C" void fn_801E29B8(Enemy* self) {
+    self->field548 &= 0xFFFFFFF7;
+    self->field544 |= 10;
 }
 }
 
 extern "C" {
 // 0x801E29D4 (32 bytes): fn_801E29D4
-extern "C" void fn_801E29D4(char* self) {
-    *(int*)(self + 544) &= ~8;
-    *(int*)(self + 544) &= ~2;
-    *(int*)(self + 548) |= 8;
+extern "C" void fn_801E29D4(Enemy* self) {
+    self->field544 &= ~8;
+    self->field544 &= ~2;
+    self->field548 |= 8;
 }
 }
 
 extern "C" {
 // 0x801E29F4 (68 bytes): fn_801E29F4
-extern "C" void fn_801E29F4(char* self) {
-    VCall3(self, 104, 6, (int)self, lbl_802A7E1C);
+extern "C" void fn_801E29F4(Enemy* self) {
+    self->Slot13(6, self, lbl_802A7E1C);
 }
 }
 
@@ -621,18 +702,18 @@ void fn_801E2B7C() {
 
 extern "C" {
 // 0x801E2C10 (120 bytes): fn_801E2C10
-extern "C" void fn_801E2C10(char* self) {
-    VCall3(self, 104, 6, (int)self, lbl_802A7E18);
-    VCallF(self, 936, lbl_8028662C);
+extern "C" void fn_801E2C10(Enemy* self) {
+    self->Slot13(6, self, lbl_802A7E18);
+    self->Slot117(lbl_8028662C);
     fn_801CF960(self);
 }
 }
 
 extern "C" {
 // 0x801E2C88 (68 bytes): fn_801E2C88
-extern "C" void fn_801E2C88(char* self) {
-    if (self[108]) {
-        VCall0(self, 440);
+extern "C" void fn_801E2C88(Enemy* self) {
+    if (self->field108) {
+        self->Slot55();
     }
 }
 }
@@ -653,26 +734,26 @@ extern "C" const char* fn_801E2CD8() {
 
 extern "C" {
 // 0x801E2CE4 (48 bytes): fn_801E2CE4
-extern "C" void fn_801E2CE4(char* self) {
-    *(void**)(self + 608) = lbl_802CD588;
+extern "C" void fn_801E2CE4(Result___nw__FUi* self) {
+    self->field608 = reinterpret_cast<int>(lbl_802CD588);
     fn_801C3900(self);
 }
 }
 
 extern "C" {
 // 0x801E2D14 (100 bytes): fn_801E2D14
-extern "C" char* fn_801E2D14(char* a, char* b, char* c) {
-    char* mem = (char*)__nw__FUi(1408);
+extern "C" Result___nw__FUi* fn_801E2D14(char* a, char* b, char* c) {
+    Result___nw__FUi* mem = static_cast<Result___nw__FUi*>(__nw__FUi(1408));
     fn_801C3840(mem, a, b, c);
-    *(int*)(mem + 1400) = 0;
-    *(void**)(mem + 608) = lbl_802CCEC8;
+    mem->field1400i = 0;
+    mem->field608 = reinterpret_cast<int>(lbl_802CCEC8);
     return mem;
 }
 }
 
 extern "C" {
 // 0x801E2D78 (104 bytes): fn_801E2D78
-extern "C" int fn_801E2D78(char* self, char* parser) {
+extern "C" int fn_801E2D78(Enemy* self, char* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286528) != 0) {
         result = 1;
@@ -692,21 +773,21 @@ void fn_801E2DE0() {
 
 extern "C" {
 // 0x801E2E54 (56 bytes): fn_801E2E54
-extern "C" void fn_801E2E54(char* self) {
-    VCall1(self, 608, 5);
+extern "C" void fn_801E2E54(Enemy* self) {
+    self->Slot76(5);
 }
 }
 
 extern "C" {
 // 0x801E2E8C (104 bytes): fn_801E2E8C
-extern "C" void fn_801E2E8C(char* self) {
-    if (!self[108]) {
-        void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
-        if (*(int*)((char*)player + 64) & 0x40000) {
+extern "C" void fn_801E2E8C(Enemy* self) {
+    if (!self->field108) {
+        Result_Player__6CLevelCFi* player = static_cast<Result_Player__6CLevelCFi*>(Player__6CLevelCFi(self->field88, 0));
+        if (player->field64 & 0x40000) {
             return;
         }
     }
-    VCall1(self, 608, 19);
+    self->Slot76(19);
 }
 }
 
@@ -726,48 +807,48 @@ extern "C" const char* fn_801E2F00() {
 
 extern "C" {
 // 0x801E2F0C (32 bytes): fn_801E2F0C
-extern "C" void fn_801E2F0C(char* self) {
+extern "C" void fn_801E2F0C(Enemy* self) {
     fn_801E30A4(self);
 }
 }
 
 extern "C" {
 // 0x801E2F2C (32 bytes): fn_801E2F2C
-extern "C" void fn_801E2F2C(char* self) {
+extern "C" void fn_801E2F2C(Enemy* self) {
     fn_801E30E4(self);
 }
 }
 
 extern "C" {
 // 0x801E2F4C (32 bytes): fn_801E2F4C
-extern "C" void fn_801E2F4C(char* self) {
+extern "C" void fn_801E2F4C(Enemy* self) {
     fn_801E312C(self);
 }
 }
 
 extern "C" {
 // 0x801E2F6C (48 bytes): fn_801E2F6C
-extern "C" void fn_801E2F6C(char* self) {
-    *(void**)(self + 608) = lbl_802CD588;
+extern "C" void fn_801E2F6C(Result___nw__FUi* self) {
+    self->field608 = reinterpret_cast<int>(lbl_802CD588);
     fn_801C3900(self);
 }
 }
 
 extern "C" {
 // 0x801E2F9C (104 bytes): fn_801E2F9C
-extern "C" char* fn_801E2F9C(char* a, char* b, char* c) {
-    char* mem = (char*)__nw__FUi(1416);
+extern "C" Result___nw__FUi* fn_801E2F9C(char* a, char* b, char* c) {
+    Result___nw__FUi* mem = static_cast<Result___nw__FUi*>(__nw__FUi(1416));
     fn_801C3840(mem, a, b, c);
-    *(int*)(mem + 1400) = 0;
-    *(int*)(mem + 1408) = 0;
-    *(void**)(mem + 608) = lbl_802CC808;
+    mem->field1400i = 0;
+    mem->field1408i = 0;
+    mem->field608 = reinterpret_cast<int>(lbl_802CC808);
     return mem;
 }
 }
 
 extern "C" {
 // 0x801E3004 (104 bytes): fn_801E3004
-extern "C" int fn_801E3004(char* self, char* parser) {
+extern "C" int fn_801E3004(Enemy* self, char* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286590) != 0) {
         result = 1;
@@ -780,24 +861,24 @@ extern "C" int fn_801E3004(char* self, char* parser) {
 
 extern "C" {
 // 0x801E306C (56 bytes): fn_801E306C
-extern "C" void fn_801E306C(char* self) {
-    VCall1(self, 608, 20);
+extern "C" void fn_801E306C(Enemy* self) {
+    self->Slot76(20);
 }
 }
 
 extern "C" {
 // 0x801E30A4 (64 bytes): fn_801E30A4
-extern "C" void fn_801E30A4(char* self) {
-    void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
+extern "C" void fn_801E30A4(Enemy* self) {
+    void* player = Player__6CLevelCFi(self->field88, 0);
     fn_801CF914(self, player);
 }
 }
 
 extern "C" {
 // 0x801E30E4 (72 bytes): fn_801E30E4
-extern "C" void fn_801E30E4(char* self) {
-    if (self[108]) {
-        VCall1(self, 608, 5);
+extern "C" void fn_801E30E4(Enemy* self) {
+    if (self->field108) {
+        self->Slot76(5);
     }
 }
 }
@@ -818,8 +899,8 @@ void fn_801E3130() {
 
 extern "C" {
 // 0x801E31EC (44 bytes): fn_801E31EC
-extern "C" void fn_801E31EC(char* self) {
-    fn_801E25F4((char*)1, 0xFFFF);
+extern "C" void fn_801E31EC(Enemy* self) {
+    fn_801E25F4(1, 0xFFFF);
 }
 }
 
@@ -876,50 +957,50 @@ extern "C" const char* fn_801E37C8() {
 
 extern "C" {
 // 0x801E37D4 (32 bytes): fn_801E37D4
-extern "C" void fn_801E37D4(char* self) {
+extern "C" void fn_801E37D4(Enemy* self) {
     fn_801E3C94(self);
 }
 }
 
 extern "C" {
 // 0x801E37F4 (32 bytes): fn_801E37F4
-extern "C" void fn_801E37F4(char* self, float number1) {
+extern "C" void fn_801E37F4(Enemy* self, float number1) {
     fn_801E3D08(self, number1);
 }
 }
 
 extern "C" {
 // 0x801E3814 (32 bytes): fn_801E3814
-extern "C" void fn_801E3814(char* self) {
+extern "C" void fn_801E3814(Enemy* self) {
     fn_801E3DD4(self);
 }
 }
 
 extern "C" {
 // 0x801E3834 (32 bytes): fn_801E3834
-extern "C" void fn_801E3834(char* self) {
+extern "C" void fn_801E3834(Enemy* self) {
     fn_801E3DD8(self);
 }
 }
 
 extern "C" {
 // 0x801E3854 (32 bytes): fn_801E3854
-extern "C" void fn_801E3854(char* self) {
+extern "C" void fn_801E3854(Enemy* self) {
     fn_801E3DDC(self);
 }
 }
 
 extern "C" {
 // 0x801E3874 (32 bytes): fn_801E3874
-extern "C" void fn_801E3874(char* self) {
+extern "C" void fn_801E3874(Enemy* self) {
     fn_801E3EB0(self);
 }
 }
 
 extern "C" {
 // 0x801E3894 (48 bytes): fn_801E3894
-extern "C" void fn_801E3894(char* self) {
-    *(void**)(self + 608) = lbl_802CDC48;
+extern "C" void fn_801E3894(Result___nw__FUi* self) {
+    self->field608 = reinterpret_cast<int>(lbl_802CDC48);
     fn_801C3900(self);
 }
 }
@@ -928,7 +1009,7 @@ extern "C" {
 // 0x801E38C4 (120 bytes): fn_801E38C4
 int fn_801E38C4(int argument0, int argument1, int argument2) {
     Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1416));
-    fn_801C3840(reinterpret_cast<void*>(value20), reinterpret_cast<void*>(argument0), reinterpret_cast<void*>(argument1), reinterpret_cast<void*>(argument2));
+    fn_801C3840(value20, reinterpret_cast<void*>(argument0), reinterpret_cast<void*>(argument1), reinterpret_cast<void*>(argument2));
     value20->field608 = reinterpret_cast<int>(&lbl_802CDC48);
     value20->field1404 = 0.0f;
     value20->field1400 = 0.0f;
@@ -940,15 +1021,15 @@ int fn_801E38C4(int argument0, int argument1, int argument2) {
 
 extern "C" {
 // 0x801E393C (52 bytes): fn_801E393C
-void fn_801E393C(char* self) {
+void fn_801E393C(Enemy* self) {
     fn_801C3A0C(self);
-    self[109] = 0;
+    self->field109 = 0;
 }
 }
 
 extern "C" {
 // 0x801E3970 (104 bytes): fn_801E3970
-int fn_801E3970(char* self, char* arg) {
+int fn_801E3970(Enemy* self, char* arg) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(arg, self, lbl_80286738) != 0) result = 1;
     else if (fn_801CDF4C(self, arg) != 0) result = 1;
@@ -973,22 +1054,17 @@ int fn_801E3A18(Enemy* self) {
 
 extern "C" {
 // 0x801E3A5C (44 bytes): fn_801E3A5C
-extern "C" int fn_801E3A5C(char* self, int mode) {
+extern "C" int fn_801E3A5C(Enemy* self, int mode) {
     int result = 0;
-    if (mode == 6 || (mode == 16 && self[941] != 0)) result = 1;
+    if (mode == 6 || (mode == 16 && self->field941 != 0)) result = 1;
     return result;
 }
 }
 
 extern "C" {
 // 0x801E3A88 (60 bytes): fn_801E3A88
-extern "C" void fn_801E3A88(char* self) {
-    int* pMode = *(int**)(self + 324);
-    int mode = 0;
-    if (pMode != 0) {
-        mode = *pMode;
-    }
-    if (mode != 6) {
+extern "C" void fn_801E3A88(Enemy* self) {
+    if (self->Get324_0Of() != 6) {
         fn_801C9754(self);
     }
 }
@@ -1040,15 +1116,14 @@ void fn_801E3BB4() {
 
 extern "C" {
 // 0x801E3C5C (56 bytes): fn_801E3C5C
-extern "C" void fn_801E3C5C(char* self) {
-    VCall1(self, 608, 1);
+extern "C" void fn_801E3C5C(Enemy* self) {
+    self->Slot76(1);
 }
 }
 
 extern "C" {
 // 0x801E3C94 (116 bytes): fn_801E3C94
-void fn_801E3C94(void* object0) {
-    Enemy* self = reinterpret_cast<Enemy*>(object0);
+void fn_801E3C94(Enemy* self) {
     self->field1404 = 0.0f;
     self->field1340 = self->field1312;
     self->field1296 = 1.0f;
@@ -1059,8 +1134,7 @@ void fn_801E3C94(void* object0) {
 
 extern "C" {
 // 0x801E3D08 (204 bytes): fn_801E3D08
-void fn_801E3D08(void* object0, float number1) {
-    Enemy* self = reinterpret_cast<Enemy*>(object0);
+void fn_801E3D08(Enemy* self, float number1) {
     int value38r3;
     if (self->field1312 == 1) {
         value38r3 = __cl__Ct8safe_ptr1Z6CActor(&self->field1316);
@@ -1135,18 +1209,18 @@ void fn_801E3F34() {
 
 extern "C" {
 // 0x801E3FD8 (56 bytes): fn_801E3FD8
-extern "C" void fn_801E3FD8(char* self) {
+extern "C" void fn_801E3FD8(Enemy* self) {
     fn_801CEF1C(self);
-    *(float*)(self + 900) = lbl_802867E4;
+    self->field900 = lbl_802867E4;
 }
 }
 
 extern "C" {
 // 0x801E4010 (72 bytes): fn_801E4010
-void fn_801E4010(char* self) {
-    char* sub = self + 1368;
+void fn_801E4010(Enemy* self) {
+    char* sub = self->field1368;
     fn_801CEFEC(self);
-    void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
+    void* player = Player__6CLevelCFi(self->field88, 0);
     fn_801D3518(sub, player);
 }
 }
@@ -1165,7 +1239,7 @@ extern "C" {
 void fn_801E409C(Argument0_fn_801E409C* argument0, float number1) {
     if (fn_801C7760(argument0) > 0.0f) {
         int value30 = argument0->field88;
-        fn_801D3518(&argument0->field1368, reinterpret_cast<void*>(reinterpret_cast<Result_Player__6CLevelCFi*>(Player__6CLevelCFi(value30, 0))));
+        fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value30, 0));
     }
     fn_801CE820(argument0, number1);
 }
@@ -1173,11 +1247,10 @@ void fn_801E409C(Argument0_fn_801E409C* argument0, float number1) {
 
 extern "C" {
 // 0x801E410C (104 bytes): fn_801E410C
-void fn_801E410C(char* self) {
-    float v = *(int*)(self + 324) != 0 ? *(float*)(*(int*)(self + 324) + 16) : 0.0f;
-    if (v > 0.5f) {
-        char* vec = *(char**)(self + 608);
-        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 6);
+void fn_801E410C(Enemy* self) {
+    float value = self->field324 != 0 ? self->field324->field16 : 0.0f;
+    if (value > 0.5f) {
+        self->Slot76(6);
     }
 }
 }
@@ -1207,10 +1280,10 @@ void fn_801E41A0(int argument0) {
 
 extern "C" {
 // 0x801E4220 (92 bytes): fn_801E4220
-char* fn_801E4220(char* a, char* b, char* c) {
-    char* mem = (char*)__nw__FUi(616);
+Result___nw__FUi* fn_801E4220(char* a, char* b, char* c) {
+    Result___nw__FUi* mem = static_cast<Result___nw__FUi*>(__nw__FUi(616));
     __ct__6CActorFPCcPCcPCc_800BA2D4(mem, a, b, c);
-    *(void**)(mem + 608) = &lbl_802CE2F0;
+    mem->field608 = reinterpret_cast<int>(&lbl_802CE2F0);
     return mem;
 }
 }

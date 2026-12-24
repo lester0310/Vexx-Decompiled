@@ -2,32 +2,33 @@
 // Address: 0x801E0134 - 0x801E1B98 (size 0x1A64)
 // Functions: 85 functions
 
+struct Enemy;
 extern char lbl_80286184[];
 extern "C" void fn_801DF92C(int, int);
 extern "C" void fn_801E13B0(int, int);
 extern int lbl_8031ECC0;
 extern int lbl_802CBAB8;
 extern int lbl_802CC160;
-extern "C" void fn_801C3900(char*);
+extern "C" void fn_801C3900(void*);
 extern char lbl_8028616C[];
 extern char lbl_80286358[];
 extern char lbl_80286348[];
 
-extern "C" void fn_801E0FC4(char*);
-extern "C" void fn_801E0FD4(char*);
-extern "C" void fn_801E1048(char*);
-extern "C" void fn_801E104C(char*);
-extern "C" void fn_801E1058(char*);
-extern "C" void fn_801E10CC(char*);
-extern "C" void fn_801E166C(char*);
-extern "C" void fn_801E16D4(char*);
-extern "C" void fn_801CF960(char*);
-extern "C" void fn_801CEF1C(char*);
-extern "C" int fn_801C7FD0(char*);
-extern "C" void fn_801CE574(char*);
-extern "C" void SetRendered__6CActorFi(char*, int);
-extern "C" void EndFollowingParticles__6CActorFv(char*);
-extern "C" void fn_801E168C(char*);
+extern "C" void fn_801E0FC4(Enemy*);
+extern "C" void fn_801E0FD4(Enemy*);
+extern "C" void fn_801E1048(Enemy*);
+extern "C" void fn_801E104C(Enemy*);
+extern "C" void fn_801E1058(Enemy*);
+extern "C" void fn_801E10CC(Enemy*);
+extern "C" void fn_801E166C(Enemy*);
+extern "C" void fn_801E16D4(Enemy*);
+extern "C" void fn_801CF960(Enemy*);
+extern "C" void fn_801CEF1C(Enemy*);
+extern "C" int fn_801C7FD0(Enemy*);
+extern "C" void fn_801CE574(Enemy*);
+extern "C" void SetRendered__6CActorFi(Enemy*, int);
+extern "C" void EndFollowingParticles__6CActorFv(Enemy*);
+extern "C" void fn_801E168C(Enemy*);
 
 class CSliph {
 public:
@@ -68,8 +69,10 @@ struct Result___nw__FUi {
     float field1192;
 };
 
-struct EnemyBaseView {
-    char unknown0[324];
+struct EnemyBase {
+    char unknown0[108];
+    unsigned char field108;
+    char unknown109[215];
     Enemy324* field324;
     char unknown328[280];
     virtual void Slot1();
@@ -180,9 +183,12 @@ struct EnemyBaseView {
     virtual void Slot106();
     virtual void Slot107();
 };
-struct Enemy : EnemyBaseView {
+struct Enemy : EnemyBase {
     char unknown612[788];
     float field1400;
+    char unknown1404[12];
+    float field1416;
+    float field1420;
     int HasNo324() const;
     int Get324_0() const;
     int Get324_0Of() const;
@@ -204,90 +210,6 @@ void CSliph::EnterAttackMode() {
 }
 
 // The part of an enemy that the behavior tests below use. Slot numbers are places in the virtual table.
-struct EnemyState { int id; };
-struct EnemyBase {
-    char fields0[324];
-    const EnemyState* state;  // 324
-    char fields328[280];
-    int hasNoState() const { return state == 0; }
-    int stateId() const { return hasNoState() ? 0 : state->id; }
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
-    virtual void Slot60();
-    virtual void Slot61();
-    virtual void Slot62();
-    virtual void Slot63();
-    virtual void Slot64();
-    virtual void Slot65();
-    virtual void Slot66();
-    virtual void Slot67();
-    virtual void Slot68();
-    virtual void Slot69();
-    virtual void Slot70();
-    virtual void Slot71();
-    virtual void Slot72();
-    virtual void Slot73();
-    virtual void Slot74();
-    virtual void Slot75();
-    virtual void SetState(int state);  // place 76
-};
 int x_rand2(int low, int high);
 
 extern "C" {
@@ -320,11 +242,10 @@ void fn_801E0384() {
 
 extern "C" {
 // 0x801E0388 (88 bytes): fn_801E0388
-void fn_801E0388(char* self) {
+void fn_801E0388(Enemy* self) {
     SetRendered__6CActorFi(self, 1);
-    if (self[108] != 0) {
-        char* vec = *(char**)(self + 608);
-        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 21);
+    if (self->field108 != 0) {
+        self->Slot76(21);
     }
 }
 }
@@ -345,10 +266,9 @@ void fn_801E03E4() {
 
 extern "C" {
 // 0x801E03E8 (72 bytes): fn_801E03E8
-void fn_801E03E8(char* self) {
-    if (self[108] != 0) {
-        char* vec = *(char**)(self + 608);
-        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 19);
+void fn_801E03E8(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(19);
     }
 }
 }
@@ -369,11 +289,10 @@ void fn_801E0434() {
 
 extern "C" {
 // 0x801E0438 (88 bytes): fn_801E0438
-void fn_801E0438(char* self) {
+void fn_801E0438(Enemy* self) {
     SetRendered__6CActorFi(self, 1);
-    if (self[108] != 0) {
-        char* vec = *(char**)(self + 608);
-        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 1);
+    if (self->field108 != 0) {
+        self->Slot76(1);
     }
 }
 }
@@ -400,10 +319,9 @@ int fn_801E0494(Enemy* self) {
 
 extern "C" {
 // 0x801E04F4 (72 bytes): fn_801E04F4
-void fn_801E04F4(char* self) {
-    if (self[108] != 0) {
-        char* vec = *(char**)(self + 608);
-        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 1);
+void fn_801E04F4(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(1);
     }
 }
 }
@@ -669,50 +587,50 @@ char* fn_801E0D28() {
 
 extern "C" {
 // 0x801E0D34 (32 bytes): fn_801E0D34
-void fn_801E0D34(char* self) {
+void fn_801E0D34(Enemy* self) {
     fn_801E0FC4(self);
 }
 }
 
 extern "C" {
 // 0x801E0D54 (32 bytes): fn_801E0D54
-void fn_801E0D54(char* self) {
+void fn_801E0D54(Enemy* self) {
     fn_801E0FD4(self);
 }
 }
 
 extern "C" {
 // 0x801E0D74 (32 bytes): fn_801E0D74
-void fn_801E0D74(char* self) {
+void fn_801E0D74(Enemy* self) {
     fn_801E1048(self);
 }
 }
 
 extern "C" {
 // 0x801E0D94 (32 bytes): fn_801E0D94
-void fn_801E0D94(char* self) {
+void fn_801E0D94(Enemy* self) {
     fn_801E104C(self);
 }
 }
 
 extern "C" {
 // 0x801E0DB4 (32 bytes): fn_801E0DB4
-void fn_801E0DB4(char* self) {
+void fn_801E0DB4(Enemy* self) {
     fn_801E1058(self);
 }
 }
 
 extern "C" {
 // 0x801E0DD4 (32 bytes): fn_801E0DD4
-void fn_801E0DD4(char* self) {
+void fn_801E0DD4(Enemy* self) {
     fn_801E10CC(self);
 }
 }
 
 extern "C" {
 // 0x801E0DF4 (48 bytes): fn_801E0DF4
-void fn_801E0DF4(char* self) {
-    *(void**)(self + 608) = &lbl_802CBAB8;
+void fn_801E0DF4(Result___nw__FUi* self) {
+    self->field608 = reinterpret_cast<int>(&lbl_802CBAB8);
     fn_801C3900(self);
 }
 }
@@ -733,30 +651,29 @@ void fn_801E0EA4() {
 
 extern "C" {
 // 0x801E0F0C (92 bytes): fn_801E0F0C
-int fn_801E0F0C(const EnemyBase* self) {
-    return self->stateId() == 5 || self->stateId() == 20 || self->stateId() == 19;
+int fn_801E0F0C(const Enemy* self) {
+    return self->Get324_0() == 5 || self->Get324_0() == 20 || self->Get324_0() == 19;
 }
 }
 
 extern "C" {
 // 0x801E0F68 (92 bytes): fn_801E0F68
-void fn_801E0F68(EnemyBase* self) {
+void fn_801E0F68(Enemy* self) {
     int state = x_rand2(0, 1) == 0 ? 20 : 19;
-    self->SetState(state);
+    self->Slot76(state);
 }
 }
 
 extern "C" {
 // 0x801E0FC4 (16 bytes): fn_801E0FC4
-void fn_801E0FC4(char* self) {
-    *(float*)(self + 1420) = -*(float*)(self + 1416);
+void fn_801E0FC4(Enemy* self) {
+    self->field1420 = -self->field1416;
 }
 }
 
 extern "C" {
 // 0x801E0FD4 (116 bytes): fn_801E0FD4
-void fn_801E0FD4(char* object0) {
-    Enemy* self = reinterpret_cast<Enemy*>(object0);
+void fn_801E0FD4(Enemy* self) {
     fn_801E0A08(self);
     float value34f13;
     if (self->field324 != 0) {
@@ -779,15 +696,14 @@ void fn_801E1048() {
 
 extern "C" {
 // 0x801E104C (12 bytes): fn_801E104C
-void fn_801E104C(char* self) {
-    *(float*)(self + 1420) = *(float*)(self + 1416);
+void fn_801E104C(Enemy* self) {
+    self->field1420 = self->field1416;
 }
 }
 
 extern "C" {
 // 0x801E1058 (116 bytes): fn_801E1058
-void fn_801E1058(char* object0) {
-    Enemy* self = reinterpret_cast<Enemy*>(object0);
+void fn_801E1058(Enemy* self) {
     fn_801E0A08(self);
     float value34f13;
     if (self->field324 != 0) {
@@ -860,29 +776,29 @@ char* fn_801E13E4() {
 
 extern "C" {
 // 0x801E13F0 (32 bytes): fn_801E13F0
-void fn_801E13F0(char* self) {
+void fn_801E13F0(Enemy* self) {
     fn_801E166C(self);
 }
 }
 
 extern "C" {
 // 0x801E1410 (32 bytes): fn_801E1410
-void fn_801E1410(char* self) {
+void fn_801E1410(Enemy* self) {
     fn_801E168C(self);
 }
 }
 
 extern "C" {
 // 0x801E1430 (32 bytes): fn_801E1430
-void fn_801E1430(char* self) {
+void fn_801E1430(Enemy* self) {
     fn_801E16D4(self);
 }
 }
 
 extern "C" {
 // 0x801E1450 (48 bytes): fn_801E1450
-void fn_801E1450(char* self) {
-    *(void**)(self + 608) = &lbl_802CC160;
+void fn_801E1450(Result___nw__FUi* self) {
+    self->field608 = reinterpret_cast<int>(&lbl_802CC160);
     fn_801C3900(self);
 }
 }
@@ -921,35 +837,32 @@ void fn_801E1568(Enemy* self) {
 
 extern "C" {
 // 0x801E15DC (72 bytes): fn_801E15DC
-void fn_801E15DC(char* self, char*, char*, char* dest) {
-    int v = *(int*)(self + 324) != 0 ? *(int*)*(int*)(self + 324) : 0;
-    if (v != 12) *(float*)dest = 0.0f;
+void fn_801E15DC(Enemy* self, char*, char*, float* dest) {
+    if (self->Get324_0Of() != 12) *dest = 0.0f;
     fn_801CE574(self);
 }
 }
 
 extern "C" {
 // 0x801E1624 (72 bytes): fn_801E1624
-int fn_801E1624(char* self) {
-    int v = *(int*)(self + 324) != 0 ? *(int*)*(int*)(self + 324) : 0;
-    if (v != 5) return fn_801C7FD0(self);
+int fn_801E1624(Enemy* self) {
+    if (self->Get324_0Of() != 5) return fn_801C7FD0(self);
     return 0;
 }
 }
 
 extern "C" {
 // 0x801E166C (32 bytes): fn_801E166C
-void fn_801E166C(char* self) {
+void fn_801E166C(Enemy* self) {
     fn_801CF960(self);
 }
 }
 
 extern "C" {
 // 0x801E168C (72 bytes): fn_801E168C
-void fn_801E168C(char* self) {
-    if (self[108] != 0) {
-        char* vec = *(char**)(self + 608);
-        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 5);
+void fn_801E168C(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(5);
     }
 }
 }
@@ -963,22 +876,21 @@ void fn_801E16D4() {
 
 extern "C" {
 // 0x801E16D8 (56 bytes): fn_801E16D8
-void fn_801E16D8(char* self) {
-    char* vec = *(char**)(self + 608);
-    ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 19);
+void fn_801E16D8(Enemy* self) {
+    self->Slot76(19);
 }
 }
 
 extern "C" {
 // 0x801E1710 (32 bytes): fn_801E1710
-void fn_801E1710(char* self) {
+void fn_801E1710(Enemy* self) {
     EndFollowingParticles__6CActorFv(self);
 }
 }
 
 extern "C" {
 // 0x801E1730 (52 bytes): fn_801E1730
-void fn_801E1730(char* self) {
+void fn_801E1730(Enemy* self) {
     fn_801CEF1C(self);
     fn_801CF960(self);
 }
@@ -986,9 +898,9 @@ void fn_801E1730(char* self) {
 
 // 0x801E1764 (52 bytes): CTikTok::ExitRecoverMode
 extern "C" {
-void sym_CTikTok_ExitRecoverMode(int argument0) {
+void sym_CTikTok_ExitRecoverMode(Enemy* self) {
     sym_CCreature_ExitRecoverMode();
-    fn_801CF960(reinterpret_cast<char*>(argument0));
+    fn_801CF960(self);
 }
 }
 

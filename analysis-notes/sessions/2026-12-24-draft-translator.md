@@ -37,3 +37,6 @@ All units stay `NonMatching`; functions that are not written yet are empty stubs
 Merged on 2026-12-24: `enemies_cghost_cyabuguard_combat` 63 to 77, `enemies_csliph_ctiktok_combat` 58 to 72, `engine_audio_render_context_suite` 230 to 245.
 Two changes by hand came first: `fn_801E3D08` takes a float as its second argument (its caller `fn_801E37F4` passes it on), and the old attempt at `fn_801E3A18`, which did
 not match, was emptied. Run it once per file: a second run would add a second block of types.
+
+After the merge, the 59 raw offsets that older code by hand still had in `enemies_cghost_cyabuguard_combat` (31) and `enemies_csliph_ctiktok_combat` (28) became fields and virtual calls
+of the same `Enemy` struct. All functions stayed equal, and lint reports 0 blocking in both files. A virtual call through the table at entry N is `Slot<N / 8>` (entry 608 is `Slot76`).
