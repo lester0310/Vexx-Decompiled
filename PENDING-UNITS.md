@@ -11,6 +11,8 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [x] countdown_slide_update | 100.0% | 1/1 fn | 216 B | ready to promote
+- [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] portal | 99.9% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.6% (7.0 KB)
@@ -20,6 +22,8 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_creature_free_way | 99.5% | 0/1 fn | 1.2 KB | next: `fn_801CA1F4` 99.5% (1.2 KB) | PS2 name: `CCreature::FindBestDirectionToMove` (high)
 - [ ] intersection | 98.6% | 14/15 fn | 9.6 KB | next: `fn_800B5188` 85.1% (952 B) | PS2 name: `Intersection::MovingPointCollidesWithSphere` (high)
 - [ ] enemies_electricute_discharge | 97.7% | 0/1 fn | 400 B | next: `fn_801C1AE8` 97.7% (400 B) | PS2 name: `CBlastBug::LightningCollidedWithPlayer` (high)
+- [ ] wall_climber_move | 96.6% | 0/3 fn | 2.7 KB | next: `fn_801E8C94` 99.6% (1.5 KB) | PS2 name: `CWallClimber::Move` (high)
+- [ ] countdown_display_create | 96.0% | 0/1 fn | 1.0 KB | next: `fn_801E6F30` 96.0% (1.0 KB) | PS2 name: `CCountdownDisplay::CCountdownDisplay` (high)
 - [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
@@ -34,7 +38,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_paths_physics_suite | 6.0% | 15/53 fn | 13.6 KB | next: `CBasePath::GetPoint` 25.0% (16 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
 - [ ] scene_materials_navigation_suite | 4.6% | 24/89 fn | 19.5 KB | next: `fn_800756EC` 33.3% (12 B)
-- [ ] enemies_wallclimber_dialog_countdown | 3.3% | 11/42 fn | 18.7 KB | next: `fn_801E8468` 4.5% (88 B) | PS2 name: `CCountdownDisplay::AddToGlobalList` (high)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] actor_hierarchy_behavior_suite | 0.6% | 1/134 fn | 96.5 KB | next: `RefreshWorldSphere__6CActorFv` 2.7% (148 B)

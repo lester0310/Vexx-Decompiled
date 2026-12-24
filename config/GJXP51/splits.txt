@@ -7463,8 +7463,48 @@ game/enemies_respawner_update.cpp:
 game/enemies_respawner_tracker_proxy.cpp:
 	.text       start:0x801E4414 end:0x801E6E30
 
-game/enemies_wallclimber_dialog_countdown.cpp:
-	.text       start:0x801E6E30 end:0x801EB928
+game/dialog_background_slide.cpp:
+	.text       start:0x801E6E30 end:0x801E6E58
+	.rodata     start:0x80287290 end:0x80287298
+
+game/countdown_slide_update.cpp:
+	.text       start:0x801E6E58 end:0x801E6F30
+	.rodata     start:0x80287308 end:0x80287310
+
+game/countdown_display_create.cpp:
+	.text       start:0x801E6F30 end:0x801E7350
+	.rodata     start:0x80287310 end:0x80287368
+
+game/countdown_display.cpp:
+	.text       start:0x801E7350 end:0x801E7E7C
+	.rodata     start:0x80287368 end:0x80287428
+
+game/countdown_display_end.cpp:
+	.text       start:0x801E7E7C end:0x801E8140
+	.rodata     start:0x80287428 end:0x8028745C
+
+game/countdown_display_render.cpp:
+	.text       start:0x801E8140 end:0x801E8308
+	.rodata     start:0x802874A8 end:0x802874B4
+
+game/wall_climber_collision.cpp:
+	.text       start:0x801E8308 end:0x801E87E0
+
+game/wall_climber_move.cpp:
+	.text       start:0x801E87E0 end:0x801E92B8
+	.rodata     start:0x80287528 end:0x80287564
+
+game/wall_climber_vectors.cpp:
+	.text       start:0x801E92B8 end:0x801E94B4
+	.rodata     start:0x8028758C end:0x80287594
+
+game/wall_climber_attach.cpp:
+	.text       start:0x801E94B4 end:0x801E9718
+	.rodata     start:0x80287594 end:0x802875AC
+
+game/enemies_wallclimber.cpp:
+	.text       start:0x801E9718 end:0x801EB928
+	.rodata     start:0x80287620 end:0x8028768C
 
 game/enemies_mascot_player_climb.cpp:
 	.text       start:0x801EB928 end:0x801F06C4

@@ -349,32 +349,6 @@
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
   ]
  ],
- "enemies_wallclimber_dialog_countdown.o": [
-  [
-   "sym_CCountdownDisplay_BuildText",
-   "CCountdownDisplay::BuildText"
-  ],
-  [
-   "sym_CCountdownDisplay_Render",
-   "CCountdownDisplay::Render"
-  ],
-  [
-   "sym_CWallClimber_SetCollision",
-   "CWallClimber::SetCollision"
-  ],
-  [
-   "sym_CWallClimber_Normal",
-   "CWallClimber::Normal"
-  ],
-  [
-   "sym_CWallClimber_FaceNormal",
-   "CWallClimber::FaceNormal"
-  ],
-  [
-   "sym_CWallClimber_Position",
-   "CWallClimber::Position"
-  ]
- ],
  "schizo_rotation.o": [
   [
    "ProfilerInstall",
@@ -12144,6 +12118,62 @@
   [
    "sym_CCreature_HandleEntryIntoWater",
    "CCreature::HandleEntryIntoWater"
+  ]
+ ],
+ "countdown_display.o": [
+  [
+   "sym_CCountdownDisplay_BuildText",
+   "CCountdownDisplay::BuildText"
+  ],
+  [
+   "ScreenWidth__5CGameCFv",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGameCFv",
+   "CGame::ScreenHeight"
+  ]
+ ],
+ "countdown_display_render.o": [
+  [
+   "sym_CCountdownDisplay_BuildText",
+   "CCountdownDisplay::BuildText"
+  ],
+  [
+   "sym_CCountdownDisplay_Render",
+   "CCountdownDisplay::Render"
+  ]
+ ],
+ "wall_climber_collision.o": [
+  [
+   "sym_CWallClimber_SetCollision",
+   "CWallClimber::SetCollision"
+  ]
+ ],
+ "wall_climber_move.o": [
+  [
+   "sym_CWallClimber_SetCollision",
+   "CWallClimber::SetCollision"
+  ]
+ ],
+ "wall_climber_vectors.o": [
+  [
+   "sym_CWallClimber_Normal",
+   "CWallClimber::Normal"
+  ],
+  [
+   "sym_CWallClimber_FaceNormal",
+   "CWallClimber::FaceNormal"
+  ],
+  [
+   "sym_CWallClimber_Position",
+   "CWallClimber::Position"
+  ]
+ ],
+ "wall_climber_attach.o": [
+  [
+   "sym_CWallClimber_SetCollision",
+   "CWallClimber::SetCollision"
   ]
  ]
 }

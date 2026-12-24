@@ -2137,3 +2137,8 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | `x += y * s` on a member: registers and an extra reload of the temporary | A named reference to the member first (`Vec3& push = self->push; push += ...`) | `fn_801CAC00` 167/167 |
 | `mr r3,rN` that nothing uses, after the last call of a branch | The function returns that pointer | `fn_801CC2F4` 106/106 |
 | A virtual call shares its ending with another one in retail, or the reverse | Both slots must have the same kind of result; test the slots in pairs, not one by one | slots 101 and 102, `fn_801DE1EC` and `fn_801CA94C` |
+| Order of the first register copies in the prologue differs | Move the float parameters among the integer ones: their position changes the order | `enemies_wallclimber_dialog_countdown` |
+| Two calls of a condition use separate stack slots in retail (or share one) | `c ? f() : g()` gives separate slots, `if`/`else` shares one | `enemies_wallclimber_dialog_countdown` |
+| The z of a new vector is read back from the stack | The vector was filled in the order z, x, y | `enemies_wallclimber_dialog_countdown` |
+| Only `lis` of a constant is early, the load is late | A `const float` local before the `switch` or call | `enemies_csnuffle` |
+| A string literal is used by two units of one original file | Define it in the first unit as `extern const char lbl_X[] = "..."` at its place in the order, declare it in the second | `countdown_display_end`, `wall_climber_collision` |

@@ -39,3 +39,10 @@ The score counts functions with equal instructions, relocations masked. Every co
   but then 16 instructions differ (`mr r25,r7` and the arguments of the name). Tried: other signatures, inline functions for name and time, other orders of the slide.
 - 2026-12-24: `fn_801E894C` (`CanGrabNearby`), 53 instructions, mostly registers; ours is 12 bytes short. Retail keeps two copies of the address of the probe (`r30`, `r24`), sets the result to 0 after the place is copied,
   and sets it to 0 again after the second move. Constant 4 comes before -1 in retail. Tried without effect: other places of the result, `bool`, early `return`, an inline for the whole test, a named reach.
+- 2026-12-24 (integration): split by constant runs into eleven units, `main.dol` SHA-1 OK. Matched: `dialog_background_slide`, `countdown_display`,
+  `countdown_display_end`, `countdown_display_render`, `wall_climber_collision`, `wall_climber_vectors`, `enemies_wallclimber`.
+  Open: `countdown_slide_update` (`fn_801E6E58`), `countdown_display_create` (`fn_801E6F30`), `wall_climber_move` (`fn_801E87E0`, `fn_801E894C`, `fn_801E8C94`),
+  and `wall_climber_attach`: its three functions match, but its `double` needs an 8-aligned section and its constants start at 0x80287594.
+- 2026-12-24: more forms without gain. `fn_801E6E58`: the constant 0 must be created before 1. Every store order, `const float` at four places with all
+  uses, and a "set state" function (five forms in six orders): best stays 1. `fn_801E6F30`: 96 places and types of `countsDown`; compared after the slide
+  is initialised 30 differ. `fn_801E87E0`: 60 forms of the two material tests and nine of the last comparison: best stays 11.
