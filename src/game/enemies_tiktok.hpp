@@ -135,4 +135,344 @@ struct PlayerActor : CreatureTables {
     int held3376;                   // 3376
 };
 
+struct DebugFlag {
+    int allowed, unused, wanted;
+    bool IsOn() const {
+        bool on = false;
+        if (wanted && allowed)
+            on = true;
+        return on;
+    }
+};
+struct Color {
+    unsigned char r, g, b, a;
+    Color(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) { a = alpha; r = red; g = green; b = blue; }
+};
+struct NavData;
+struct NavNode {
+    char pad0[104];
+    float radius;                   // 104
+};
+
+extern "C" {
+extern int lbl_802A7D04;            // stops the thinking of all creatures
+extern int lbl_802A7D10;            // depth of nested mode changes
+extern void* lbl_802A7D14;
+extern DebugFlag lbl_8030A908;
+
+PlayerActor* FindPlayer(Level*, int) __asm__("Player__6CLevelCFi");
+ActorBase* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+ActorBase* __rf__17safe_ptrCFv(const ActorPtr*);
+int FindsTarget(const ActorTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
+const Vec3& fn_801D345C(ActorTarget*);
+void fn_801D3518(ActorTarget*, ActorBase*);
+void fn_801D3550(ActorTarget*, const Vec3&);
+int fn_801CC82C(CreatureCore*, float);
+float fn_801CC9C4(CreatureCore*);
+float fn_801CE118(CreatureCore*);
+void fn_801CF8C8(CreatureCore*, const Vec3&);
+int fn_801CF9AC(CreatureCore*, float);
+float fn_800D55A0(const ActorBase*, const Vec3&);
+float fn_800D56D0(const ActorBase*, const Vec3&);
+float fn_800D5650(const ActorBase*, const ActorBase*);
+float fn_800D574C(const ActorBase*, const ActorBase*);
+Vec3 fn_800D2BEC(const ActorBase*);
+int fn_800D2424(const ActorBase*);
+int fn_80196A84(PlayerActor*);
+int fn_80196720(PlayerActor*);
+int fn_8019837C(PlayerActor*);
+float x_1oversqrt__Ff(float);
+float x_ModAngle2__Ff(float);
+void AddPhysics__6CActorFv(ActorBase*);
+void NoHeightTuningOnJump__13CPlayerObject(PlayerActor*);
+const Vec3& XAxis__6CLevelFv();
+int ContainsPoint__7CRegionCFRC7vector3(Region*, const Vec3&);
+int fn_800767E4(NavData*, const Vec3&);
+NavNode* GetNode(NavData*, int) __asm__("sym_CNavData_GetNode");
+const Vec3& NodePosition(NavNode*) __asm__("sym_CNavNode_Position");
+void fn_80076654(NavData*);
+void fn_80076604(NavData*, int);
+int fn_800756FC(NavData*, int, CreatureCore*);
+void fn_80075C0C(NavData*, int*, int);
+
+void fn_800CB864(ActorBase*, int, int, float);
+float fn_80196D34(PlayerActor*);
+void fn_801CE478(CreatureCore*, PlayerActor*);
+void fn_8019945C(PlayerActor*, const Vec3&, int, float);
+extern const int lbl_802A7D00;      // type of CCreature
+extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
+float x_sqrt__Ff(float);
+int IsDerived(const void*, const void*)
+    __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");
+void HandleCollision(ActorBase*, ActorBase*, Contact*, void*)
+    __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
+int fn_80167288(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
+int fn_801C9B84(CreatureCore*);
+int fn_801C9C04(CreatureCore*, Vec3&, int, int, Contact*, int);
+void fn_801C9D88(CreatureCore*, const Vec3&, Vec3&);
+Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
+void fn_801C75D8(CreatureCore*);
+float fn_801C7760(CreatureCore*);
+int fn_801C7A98(CreatureCore*, const Vec3&);
+int fn_801C80E4(CreatureCore*, ActorBase*);
+}
+
+inline ActorBase* TargetActor(const ActorTarget& target) {
+    return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
+}
+
+
+inline bool IsPlayer(const ActorBase* actor) {
+    bool player = true;
+    if (!(actor->kinds & 8))
+        player = false;
+    return player;
+}
+
+inline bool HasTarget(const ActorTarget* target) {
+    return FindsTarget(target) != 0;
+}
+
+inline float FlatDistance(const ActorBase* self, const Vec3& point) {
+    float x = self->position.x - point.x, z = self->position.z - point.z;
+    return x * x + z * z;
+}
+
+inline float ActorDistanceSquared(const ActorBase* a, const ActorBase* b) { return distanceSquared(a->Position(), b->Position()); }
+
+inline float FirstSet(float first, float second, float fallback) {
+    if (first == 0.0f)
+        first = second != 0.0f ? second : fallback;
+    return first;
+}
+
+inline int KindBit(int kind) { return 1 << (kind - 1); }
+
+inline bool IsSet(const ActorPtr& pointer) {
+    bool set = true;
+    if (!pointer.words[2])
+        set = false;
+    return set;
+}
+
+inline bool PointsToPlayer(const ActorPtr& pointer) {
+    bool player = false;
+    if (IsSet(pointer) && IsPlayer(__rf__17safe_ptrCFv(&pointer)))
+        player = true;
+    return player;
+}
+
+// Keeps a value within a distance of a center.
+inline float ClampAround(float value, float center, float limit) {
+    if (value - center < -limit)
+        return center - limit;
+    if (value - center > limit)
+        return limit + center;
+    return value;
+}
+
+inline Vec3& EditAngles(ActorBase* self) {
+    self->flags50 |= 2;
+    return self->rotation.Angles();
+}
+
+inline Vec3 CopyAngles(const ActorBase* self) {
+    if (self->rotation.isQuaternion)
+        return BuildAngles__15CSchizoRotationFRC10quaternion(self->rotation.quaternion);
+    return self->rotation.angles;
+}
+
+inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+
+inline bool Normalize(Vec3& v) {
+    float lengthSquared = v.SquaredLength();
+    bool valid = lengthSquared >= 1e-25f;
+    if (valid)
+        v *= x_1oversqrt__Ff(lengthSquared);
+    return valid;
+}
+
+inline bool NormalizeOnly(Vec3& v) {
+    float lengthSquared = v.x * v.x + v.z * v.z;
+    bool valid = lengthSquared >= 1e-25f;
+    if (valid) {
+        float scale = x_1oversqrt__Ff(lengthSquared);
+        v.x *= scale;
+        v.z *= scale;
+    }
+    return valid;
+}
+
+struct Shape {
+    int word0;
+    float height;                   // 4
+};
+struct ShapedActor {
+    char pad0[46];
+    unsigned char solid;            // 46
+    char pad47[117];
+    Shape* shape;                   // 164
+};
+inline const ShapedActor* ShapeOf(const ActorBase* actor) { return reinterpret_cast<const ShapedActor*>(actor); }
+
+inline bool IsKind(const ActorBase* actor, int mask) {
+    bool set = true;
+    if (!(actor->kinds & mask))
+        set = false;
+    return set;
+}
+inline bool HasFlag(const ActorBase* actor, int mask) {
+    bool set = true;
+    if (!(actor->flags & mask))
+        set = false;
+    return set;
+}
+inline bool HasFlag68(const ActorBase* actor, int mask) {
+    bool set = true;
+    if (!(actor->flags68 & mask))
+        set = false;
+    return set;
+}
+inline bool Collides(const ActorBase* actor, const ActorBase* other) {
+    bool set = true;
+    int kinds = actor->collisionKinds;
+    if (!(other->kinds & kinds))
+        set = false;
+    return set;
+}
+inline bool Avoids(const ActorBase* actor, int kinds) {
+    bool set = true;
+    if (!(kinds & (actor->collisionMask | actor->settings548)))
+        set = false;
+    return set;
+}
+inline bool HasShape(const ActorBase* actor) {
+    bool set = true;
+    if (!ShapeOf(actor)->shape)
+        set = false;
+    return set;
+}
+inline bool IsSolid(const ActorBase* actor) {
+    bool solid = false;
+    if (HasFlag(actor, 128) && ShapeOf(actor)->solid && HasShape(actor))
+        solid = true;
+    return solid;
+}
+inline bool CanCollide(CreatureTables* a, CreatureTables* b) {
+    bool can = false;
+    if (IsSolid(a) && IsSolid(b) && Collides(a, b) && !Avoids(b, a->kinds) && !Avoids(a, b->kinds)
+        && (!HasFlag68(a, 2) || a->V30(b)) && (!HasFlag68(b, 2) || b->V30(a)))
+        can = true;
+    return can;
+}
+
+inline Vec3 operator*(const Vec3& v, float s) { return Vec3(v.x * s, v.y * s, v.z * s); }
+inline bool AnimationHas(const Animation* animation, int mask) {
+    bool set = true;
+    if (!(animation->flags & mask))
+        set = false;
+    return set;
+}
+
+inline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+// The mode as a test in two steps: is there a mode, then which one.
+inline bool HasNoMode(const ActorBase* self) { return self->mode == 0; }
+inline int Mode(const ActorBase* self) { return HasNoMode(self) ? 0 : self->mode->id; }
+
+inline void Add(Vec3& v, const Vec3& offset) {
+    float x = offset.x, y = offset.y, z = offset.z;
+    v.x += x;
+    v.y += y;
+    v.z += z;
+}
+inline void Subtract(Vec3& v, const Vec3& offset) {
+    float x = offset.x, y = offset.y, z = offset.z;
+    v.x -= x;
+    v.y -= y;
+    v.z -= z;
+}
+inline float Square(float value) { return value * value; }
+inline float Absolute(float value) { return value < 0.0f ? -value : value; }
+
+inline int ModeOf(const ActorBase* self) { return self->mode ? self->mode->id : 0; }
+
+inline float ActorDistanceSquared(const ActorBase* a, const Vec3& b) { return distanceSquared(a->Position(), b); }
+inline float TargetDistanceSquared(CreatureCore* self) {
+    float away;
+    if (self->InWater())
+        away = ActorDistanceSquared(self, fn_801D345C(&self->target1312));
+    else
+        away = FlatDistance(self, fn_801D345C(&self->target1312));
+    return away;
+}
+inline float TargetHeight(CreatureCore* self, const ActorBase* actor, float height) {
+    if (!actor)
+        return fn_801D345C(&self->target1312).y + height;
+    return fn_800D2BEC(actor).y + height;
+}
+
+extern "C" {
+inline float HomeReach(CreatureCore* self) { return self->range.scale660 * fn_801CC9C4(self) + self->range.reach656; }
+inline float HomeHeight(CreatureCore* self) { return self->range.heightScale * fn_801CC9C4(self) + self->range.height; }
+inline bool IsBetween(float value, float low, float high) { return value >= low && value <= high; }
+inline float SquaredDistance(const Vec3& a, const Vec3& b) {
+    float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+    return x * x + y * y + z * z;
+}
+inline float Larger(float a, float b) { return maxFloat(a, b); }
+inline bool Within(float squared, float reach) { return squared <= reach * reach; }
+inline bool IsDead(const ActorBase* actor) {
+    bool dead = false;
+    if (!actor->health || actor->health->points <= 0.0f)
+        dead = true;
+    return dead;
+}
+inline bool IsHeld(PlayerActor* player) {
+    bool held = false;
+    if (player->hold && fn_800D2424(player))
+        held = true;
+    return held;
+}
+struct ActorState {
+    char pad0[104];
+    unsigned char now, before;      // 104
+};
+inline int AnimationState(const ActorBase* self) {
+    const ActorState* state = reinterpret_cast<const ActorState*>(self);
+    return state->before | state->now;
+}
+inline float ModeTime(const ActorBase* self) { return self->mode ? self->mode->time : 0.0f; }
+inline Vec3& Velocity(ActorBase* self) {
+    if (!self->physics)
+        AddPhysics__6CActorFv(self);
+    return self->physics->velocity;
+}
+inline const Vec3& CurrentVelocity(const ActorBase* self) { return self->physics ? self->physics->velocity : m_ZeroVector__6CActor; }
+inline void SetLength(Vec3& v, float length) {
+    float old = x_sqrt__Ff(v.SquaredLength());
+    v *= old > 0.0f ? length / old : 0.0f;
+}
+inline bool IsA(const void* type, const void* base) {
+    return base == type || (type && IsDerived(base, *(const void* const*)type));
+}
+inline bool IsCreature(CreatureTables* actor) { return IsA(actor->V1(), &lbl_802A7D00); }
+inline CreatureTables* AsCreature(CreatureTables* actor) { return actor && IsCreature(actor) ? actor : 0; }
+// Turns the part of the speed along a normal around, and keeps 0.3 of it.
+inline void SlowAlong(Vec3& velocity, const Vec3& normal) {
+    float speed = Dot(velocity, normal);
+    velocity += normal * (speed * 0.3f - speed);
+}
+inline bool IsAbove(const ActorBase* actor, const ActorBase* other) {
+    Vec3 top = fn_800D2BEC(actor);
+    Vec3 otherTop = fn_800D2BEC(other);
+    return top.y - otherTop.y >= 0.7f;
+}
+inline bool NormalizeFlat(Vec3& v) {
+    v.y = 0.0f;
+    return NormalizeOnly(v);
+}
+inline bool MovesOnlyAhead(const CreatureCore* self) { return self->movesOnlyAhead; }
+}
+
 #endif

@@ -1,0 +1,156 @@
+// Vexx (GJXP51) - World creatures: update, names and properties
+// Range: 0x801D6F94 - 0x801D763C (1704 bytes, 20 functions)
+// Built with -mps-float. Owns .rodata 0x8028525C-0x80285270, so the constants must stay literals.
+#include "game/enemies_predators.hpp"
+
+extern "C" {
+// 0x801D6F94 (104 bytes)
+int fn_801D6F94(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285144) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801D6FFC (4 bytes)
+void fn_801D6FFC() {
+}
+
+// 0x801D7000 (8 bytes)
+int fn_801D7000() {
+    return 0;
+}
+
+// 0x801D7008 (92 bytes)
+CreatureTable* fn_801D7008(int type, int name, int file) {
+    CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
+    fn_801C3840(enemy, type, name, file);
+    enemy->table = lbl_802C7810;
+    return enemy;
+}
+
+// 0x801D7064 (268 bytes)
+// Attacks only a target that it looks at.
+int fn_801D7064(Creature* self, float time) {
+    if (HasTarget(self->target1312)) {
+        const ActorPtr& actor = self->target1312.actor;
+        bool isCreature = false;
+        if (IsSet(actor) && HasActorKind8(__rf__17safe_ptrCFv(&actor)))
+            isCreature = true;
+        if (isCreature) {
+            if (distance(fn_800D5650(self, static_cast<ActorBase*>(TargetActor(self->target1312)))) >= 0.34906584f)
+                return 0;
+        }
+    }
+    return fn_801C78E4(self, time);
+}
+
+// 0x801D7170 (244 bytes)
+void fn_801D7170(Creature* self, float time) {
+    ActorBase* prey = static_cast<ActorBase*>(TargetActor(self->target1312));
+    if (!prey || self->ModeTime() < 2.0f || fn_801C80E4(self, prey) || FlatDistanceSquared(self, prey) > 1.0f)
+        fn_801CE968(self, time);
+    else
+        self->V104();
+}
+
+// 0x801D7264 (176 bytes)
+int fn_801D7264(Creature* self) {
+    int changed = 0;
+    if (ModeNumber(self) != 19) {
+        if (ModeNumber(self) == 8 || ModeNumber(self) == 9 || ModeNumber(self) == 10)
+            changed = self->V76(19);
+        else
+            changed = fn_801C64B8(self);
+    }
+    return changed;
+}
+
+// 0x801D7314 (40 bytes)
+void fn_801D7314(int construct, int priority) {
+    if (priority != 65535)
+        return;
+    if (construct == 0)
+        return;
+    lbl_8031EC30 = 0;
+}
+
+// 0x801D733C (72 bytes)
+CreatureTable* fn_801D733C(int type, int name, int file) {
+    return fn_801D73FC(static_cast<CreatureTable*>(operator new(1400)), type, name, file);
+}
+
+// 0x801D7384 (12 bytes)
+const char* fn_801D7384() {
+    return lbl_8028520C;
+}
+
+// 0x801D7390 (12 bytes)
+const char* fn_801D7390() {
+    return lbl_802851F8;
+}
+
+// 0x801D739C (32 bytes)
+void fn_801D739C() {
+    fn_801D76D4();
+}
+
+// 0x801D73BC (32 bytes)
+void fn_801D73BC(Creature* self) {
+    fn_801D76D8(self);
+}
+
+// 0x801D73DC (32 bytes)
+void fn_801D73DC() {
+    fn_801D771C();
+}
+
+// 0x801D73FC (60 bytes)
+CreatureTable* fn_801D73FC(CreatureTable* self, int type, int name, int file) {
+    fn_801C3840(self, type, name, file);
+    self->table = lbl_802C7EB8;
+    return self;
+}
+
+// 0x801D7438 (48 bytes)
+void fn_801D7438(CreatureTable* self) {
+    self->table = lbl_802C7EB8;
+    fn_801C3900(self);
+}
+
+// 0x801D7468 (64 bytes)
+int fn_801D7468() {
+    return lbl_802852A0[x_rand2(0, 0)];
+}
+
+// 0x801D74A8 (64 bytes)
+int fn_801D74A8() {
+    return lbl_8028529C[x_rand2(0, 0)];
+}
+
+// 0x801D74E8 (236 bytes)
+void fn_801D74E8(Creature* self, float time) {
+    if (lbl_802A7D04 != 0) {
+        self->V76(1);
+        Update__6CActorFf(self, time);
+    } else if (fn_801CD7E8(self)) {
+        if (HasTurnSetting(self))
+            fn_801C7148(self, time);
+        if (self->ModeId() != 5)
+            self->V122(time);
+        fn_801C4A18(self, time);
+    }
+}
+
+// 0x801D75D4 (104 bytes)
+int fn_801D75D4(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028524C) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+}

@@ -216,4 +216,30 @@ inline bool HasActorKind8(const ActorBase* actor) {
     return has;
 }
 
+inline int EndOf(const NavLink* link) { return link->to; }
+// The other end of a link picked by chance; not the way back, unless there is no other.
+inline int NodeByChance(const Predator* self, const LinkList& links, int count) {
+    while (true) {
+        NavLink* link = CNavData_GetLink(self->nav, links.items[x_rand2(0, count - 1)]);
+        if (((self->lastNode == link->from && self->nextNode == EndOf(link))
+             || (self->nextNode == link->from && self->lastNode == link->to)) && count != 1)
+            continue;
+        if (self->nextNode == link->from)
+            return link->to;
+        return link->from;
+    }
+}
+
+extern "C" {
+inline const ModeSettings* SettingsOf(const Creature* self) {
+    return LacksMode(self) ? 0 : reinterpret_cast<const ModeSettings*>(self->mode->words[2]);
+}
+inline bool UsesChain(const ModeSettings* settings) {
+    bool uses = true;
+    if (!(settings->flags & 8))
+        uses = false;
+    return uses;
+}
+}
+
 #endif

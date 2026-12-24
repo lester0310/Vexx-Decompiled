@@ -1,0 +1,144 @@
+// Vexx (GJXP51) - World creatures: movement on a path
+// Range: 0x801D774C - 0x801D80F0 (2468 bytes, 18 functions)
+// Built with -mps-float. Owns .rodata 0x802853A0-0x802853D0 and .bss 0x8031EC34-0x8031EC4C, so the constants must stay literals.
+#include "game/enemies_predators.hpp"
+
+extern "C" {
+// 0x801D774C (544 bytes)
+void fn_801D774C(Creature* self, float time) {
+    if (FlatDistanceSquared(self, Player(self)) < Square(1.5f)) {
+        static float minimumCosine = x_cos__Ff(0.2617994f);
+        Vec3 forward = ForwardInWorld__6CActorCFv(self);
+        Vec3 way = Player(self)->position;
+        way -= self->Position();
+        NormalizeFlat(forward);
+        NormalizeFlat(way);
+        if (Dot(forward, way) > minimumCosine) {
+            self->V76(19);
+            return;
+        }
+    }
+    fn_801CB4E0(self, time);
+}
+
+// 0x801D796C (236 bytes)
+// Aims beyond the player.
+void fn_801D796C(Creature* self) {
+    const float beyond = 1.5f;
+    Vec3 way = Player(self)->Position() - self->Position();
+    Vec3 point(way.x * beyond + Player(self)->position.x, Player(self)->Position().y, way.z * beyond + Player(self)->position.z);
+    AimAt(self, point);
+}
+
+// 0x801D7A58 (576 bytes)
+void fn_801D7A58(Creature* self) {
+    if (!IsAttackable(Player(self))) {
+        self->V76(1);
+        return;
+    }
+    if (fn_801CC82C(self, lbl_802831A4) || self->ModeTime() > 5.0f) {
+        static float minimumCosine = x_cos__Ff(0.87266463f);
+        Vec3 forward = ForwardInWorld__6CActorCFv(self);
+        Vec3 way = Player(self)->position;
+        way -= self->Position();
+        NormalizeFlat(forward);
+        NormalizeFlat(way);
+        if (Dot(forward, way) < minimumCosine)
+            self->V76(20);
+    }
+}
+
+// 0x801D7C98 (452 bytes)
+void fn_801D7C98(Creature* self) {
+    static float minimumCosine = x_cos__Ff(0.2617994f);
+    Vec3 forward = ForwardInWorld__6CActorCFv(self);
+    Vec3 way = Player(self)->position;
+    way -= self->Position();
+    NormalizeFlat(forward);
+    NormalizeFlat(way);
+    if (Dot(forward, way) > minimumCosine)
+        self->V76(2);
+}
+
+// 0x801D7E5C (12 bytes)
+const char* fn_801D7E5C() {
+    return lbl_80285330;
+}
+
+// 0x801D7E68 (12 bytes)
+const char* fn_801D7E68() {
+    return lbl_80285318;
+}
+
+// 0x801D7E74 (32 bytes)
+void fn_801D7E74(Creature* self) {
+    fn_801D80A8(self);
+}
+
+// 0x801D7E94 (32 bytes)
+void fn_801D7E94(Creature* self) {
+    fn_801D7C98(self);
+}
+
+// 0x801D7EB4 (4 bytes)
+void fn_801D7EB4() {
+}
+
+// 0x801D7EB8 (32 bytes)
+void fn_801D7EB8(Creature* self) {
+    fn_801D796C(self);
+}
+
+// 0x801D7ED8 (32 bytes)
+void fn_801D7ED8(Creature* self) {
+    fn_801D7A58(self);
+}
+
+// 0x801D7EF8 (4 bytes)
+void fn_801D7EF8() {
+}
+
+// 0x801D7EFC (48 bytes)
+void fn_801D7EFC(CreatureTable* self) {
+    self->table = lbl_802C8560;
+    fn_801C3900(self);
+}
+
+// 0x801D7F2C (116 bytes)
+void fn_801D7F2C(Creature* self, float time) {
+    if (fn_801CD7E8(self)) {
+        fn_801C7148(self, time);
+        self->V122(time);
+        fn_801C4A18(self, time);
+    }
+}
+
+// 0x801D7FA0 (104 bytes)
+int fn_801D7FA0(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285390) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801D8008 (68 bytes)
+int fn_801D8008(Creature* self) {
+    return ModeNumber(self) == 19 || ModeNumber(self) == 5;
+}
+
+// 0x801D804C (92 bytes)
+CreatureTable* fn_801D804C(int type, int name, int file) {
+    CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
+    fn_801C3840(enemy, type, name, file);
+    enemy->table = lbl_802C8560;
+    return enemy;
+}
+
+// 0x801D80A8 (72 bytes)
+void fn_801D80A8(Creature* self) {
+    fn_801CF960(self);
+    fn_801D3518(&self->target1368, Player(self));
+}
+}

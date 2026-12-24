@@ -291,7 +291,6 @@
    "CMaterialManager::DeleteMaterial"
   ]
  ],
- "enemies_world_creatures_predators.o": [],
  "enemies_minigame_ai_camera.o": [
   [
    "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
@@ -374,16 +373,6 @@
   [
    "sym_CWallClimber_Position",
    "CWallClimber::Position"
-  ]
- ],
- "enemies_ctiktok.o": [
-  [
-   "sym_CCreature_PickNewRetreatTarget",
-   "CCreature::PickNewRetreatTarget"
-  ],
-  [
-   "sym_CCreature_PlayerBounceOffOfHeadEffect",
-   "CCreature::PlayerBounceOffOfHeadEffect"
   ]
  ],
  "enemies_cghost.o": [],
@@ -12044,6 +12033,60 @@
   [
    "sym_CCreature_SetNumberOfReincarnationsLeft",
    "CCreature::SetNumberOfReincarnationsLeft"
+  ]
+ ],
+ "enemies_creature_turning.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ]
+ ],
+ "enemies_creature_movement.o": [
+  [
+   "sym_CCreature_PickNewRetreatTarget",
+   "CCreature::PickNewRetreatTarget"
+  ],
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ],
+  [
+   "sym_CNavData_GetNode",
+   "CNavData::GetNode"
+  ],
+  [
+   "sym_CNavNode_Position",
+   "CNavNode::Position"
+  ]
+ ],
+ "enemies_creature_head_bounce.o": [
+  [
+   "sym_CCreature_PlayerBounceOffOfHeadEffect",
+   "CCreature::PlayerBounceOffOfHeadEffect"
+  ]
+ ],
+ "enemies_creature_contact.o": [
+  [
+   "sym_CCreature_PlayerBounceOffOfHeadEffect",
+   "CCreature::PlayerBounceOffOfHeadEffect"
+  ]
+ ],
+ "enemies_predator_types.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_predator_path.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_predator_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ]
 }

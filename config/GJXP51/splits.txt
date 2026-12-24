@@ -7130,8 +7130,25 @@ game/enemies_leaper_update.cpp:
 game/enemies_csnuffle.cpp:
 	.text       start:0x801C3378 end:0x801C63F4
 
-game/enemies_ctiktok.cpp:
-	.text       start:0x801C63F4 end:0x801C9414
+game/enemies_creature_mode_choice.cpp:
+	.text       start:0x801C63F4 end:0x801C6828
+	.rodata     start:0x8028393C end:0x80283944
+
+game/enemies_creature_turning.cpp:
+	.text       start:0x801C6828 end:0x801C7020
+	.rodata     start:0x80283F74 end:0x80283F98
+
+game/enemies_creature_movement.cpp:
+	.text       start:0x801C7020 end:0x801C8368
+	.rodata     start:0x80283FAC end:0x80284014
+
+game/enemies_creature_head_bounce.cpp:
+	.text       start:0x801C8368 end:0x801C84A0
+	.rodata     start:0x80284020 end:0x8028402C
+
+game/enemies_creature_contact.cpp:
+	.text       start:0x801C84A0 end:0x801C9414
+	.rodata     start:0x8028402C end:0x8028406C
 
 game/enemies_cghost.cpp:
 	.text       start:0x801C9414 end:0x801CC49C
@@ -7268,8 +7285,35 @@ game/enemies_brute_follow.cpp:
 	.text       start:0x801D6DAC end:0x801D6F94
 	.rodata     start:0x80285154 end:0x8028515C
 
-game/enemies_world_creatures_predators.cpp:
-	.text       start:0x801D6F94 end:0x801DA23C
+game/enemies_predator_types.cpp:
+	.text       start:0x801D6F94 end:0x801D763C
+	.rodata     start:0x8028525C end:0x80285270
+
+game/enemies_predator_path_start.cpp:
+	.text       start:0x801D763C end:0x801D774C
+	.rodata     start:0x80285298 end:0x8028529C
+
+game/enemies_predator_path.cpp:
+	.text       start:0x801D774C end:0x801D80F0
+	.rodata     start:0x802853A0 end:0x802853D0
+	.bss        start:0x8031EC34 end:0x8031EC4C
+
+game/enemies_predator_create.cpp:
+	.text       start:0x801D80F0 end:0x801D82E0
+	.rodata     start:0x80285560 end:0x80285584
+
+game/enemies_predator_update.cpp:
+	.text       start:0x801D82E0 end:0x801D8648
+	.rodata     start:0x80285584 end:0x80285598
+
+game/enemies_predator_modes.cpp:
+	.text       start:0x801D8648 end:0x801D9DF8
+	.rodata     start:0x8028561C end:0x8028566C
+	.bss        start:0x8031EC4C end:0x8031EC54
+
+game/enemies_predator_path_choice.cpp:
+	.text       start:0x801D9DF8 end:0x801DA23C
+	.rodata     start:0x80285698 end:0x802856B0
 
 game/enemies_watcher_update.cpp:
 	.text       start:0x801DA23C end:0x801DA364

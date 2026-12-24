@@ -1,0 +1,101 @@
+// Vexx (GJXP51) - Creatures: choice of the next mode and turning
+// Range: 0x801C6828 - 0x801C7020 (2040 bytes, 5 functions)
+// Built with -mps-float. Owns .rodata 0x80283F74-0x80283F98, so the constants must stay literals.
+#include "game/enemies_tiktok.hpp"
+
+extern "C" {
+// 0x801C6828 (276 bytes)
+// Does the creature see the player? If not, it can go home.
+int fn_801C6828(CreatureCore* self) {
+    int seen = 0;
+    if (!lbl_802A7D04) {
+        ActorBase* player = FindPlayer(self->level, 0);
+        if (player && !fn_801C80E4(self, player))
+            seen = fn_801C7760(self) > 0.0f;
+    }
+    if (!seen && self->Setting(8) && self->ModeId() != 15) {
+        fn_801D3550(&self->target, self->origin);
+        if (!fn_801CC82C(self, 0.5f))
+            self->V140();
+        else
+            fn_801D3518(&self->target, 0);
+    }
+    return seen;
+}
+
+// 0x801C693C (212 bytes)
+void fn_801C693C(CreatureCore* self) {
+    if (!lbl_802A7D04) {
+        if (self->V120())
+            self->V121(0);
+        else if (PointsToPlayer(self->target1312.actor))
+            fn_801D3518(&self->target1312, 0);
+    }
+}
+
+// 0x801C6A10 (412 bytes)
+// A new attack of the player near this creature: it can dodge.
+void fn_801C6A10(CreatureCore* self) {
+    if (self->dodgeChance > 0.0f && self->ModeId() != 6) {
+        PlayerActor* player = FindPlayer(self->level, 0);
+        if (player && player->attack) {
+            int attack = player->attack;
+            int number = player->attackNumber;
+            float reach = FirstSet(self->dodgeReach, self->reach864, 2.0f);
+            float reachSquared = reach * reach;
+            if (attack && number != self->lastAttack && (!self->targetKinds || (KindBit(attack) & self->targetKinds))
+                && flatDistanceSquared(self->position, player->position) <= reachSquared
+                && Absolute(fn_800D5650(self, player)) <= 1.39626336f) {
+                self->lastAttack = number;
+                if (x_frand__Fff(0.0f, 1.0f) <= self->dodgeChance) {
+                    self->V121((int)player);
+                    self->V129();
+                }
+            }
+        }
+    }
+}
+
+// 0x801C6BAC (512 bytes)
+// Turns toward the look point or the target.
+int fn_801C6BAC(CreatureCore* self, float time) {
+    if (!lbl_802A7D04) {
+        if (HasTarget(&self->target1368) && self->turnScale > 0.0f) {
+            bool direct = true;
+            Vec3 point;
+            if (self->Setting(64) && self->path[0] != -1 && HasTarget(&self->target) && *(NavData**)((char*)self->level + 260)) {
+                direct = false;
+                point = self->pathPoint;
+            }
+            if (direct)
+                point = !self->hasLookPoint ? fn_801D345C(&self->target1368) : self->lookPoint;
+            float angle = fn_800D55A0(self, point);
+            float turn = ClampAround(angle, 0.0f, self->V125() * self->speed * time);
+            EditAngles(self).y += turn * self->turnScale;
+        }
+    }
+    return 1;
+}
+
+// 0x801C6DAC (628 bytes)
+// Turns up or down toward the target.
+int fn_801C6DAC(CreatureCore* self, float time) {
+    ActorTarget* target = &self->target1368;
+    if (!lbl_802A7D04 && FindsTarget(target) && fn_801CE118(self) != 0.0f && self->turnScale > 0.0f) {
+        Vec3 point = fn_801D345C(target);
+        if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target))) {
+            float above = 0.7f;
+            Vec3 top = fn_800D2BEC(TargetActor(*target));
+            point.y = top.y + above;
+        }
+        float angle = fn_800D56D0(self, point);
+        float scale = self->turnScale;
+        float turn = scale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
+        if (turn != 0.0f) {
+            Vec3& angles = EditAngles(self);
+            angles.x = Clamp(x_ModAngle2__Ff(CopyAngles(self).x) + turn, -self->lowestPitch, self->highestPitch);
+        }
+    }
+    return 1;
+}
+}
