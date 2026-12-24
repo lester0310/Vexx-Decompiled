@@ -1,0 +1,219 @@
+#ifndef GAME_ENEMIES_PREDATORS_HPP
+#define GAME_ENEMIES_PREDATORS_HPP
+// Shared types of the predators (0x801D6F94 - 0x801DA23C): two enemies that lunge at the player, and the watcher, which follows the
+// navigation graph and takes the player with its tentacle or tongue.
+//
+// INFERRED: the names of the types and fields come from what the code does with them.
+#include "game/enemies_stalkers.hpp"
+
+// Runs out after a time picked at random around a base value.
+struct RandomTimer {
+    float base, spread;
+    float limit;                    // 8
+    float elapsed;                  // 12
+    void Clear() {
+        base = -1.0f;
+        spread = -1.0f;
+        limit = -1.0f;
+        elapsed = -1.0f;
+    }
+    void Restart() {
+        limit = base + x_frand__Fff(-spread, spread);
+        limit = maxFloat(limit, 0.0f);
+        elapsed = 0.0f;
+    }
+    void Advance(float time) { elapsed += time; }
+    bool IsOver() const { return elapsed > limit; }
+};
+
+struct NavNode {
+    char pad0[104];
+    float radius;                   // 104
+};
+struct NavLink {
+    int words[2];
+    int from, to;                   // 8: node numbers
+};
+struct LinkList { int items[12]; };
+struct NavData;
+struct Reach { float nearest, farthest; };
+struct BoneChain { int words[23]; };
+
+// The third enemy: it waits, follows the player from node to node, and reacts to messages of the level.
+struct Predator : Creature {
+    int word1400, word1404;
+    float value1408;                // 1408
+    float messageTime;              // 1412: negative when it does not count
+    Matrix4 head;                   // 1416
+    Vec3 mouth;                     // 1480
+    Look look;                      // 1492
+    BoneChain chain;                // 1528
+    NavData* nav;                   // 1620
+    int nextNode;                   // 1624
+    int lastNode;                   // 1628
+    int playerNode;                 // 1632: -1 when not known
+    int ownNode;                    // 1636: -1 when not known
+    int path[4];                    // 1640
+    RandomTimer callTimer;          // 1656
+    RandomTimer idleTimer;          // 1672
+    unsigned char chasing;          // 1688
+    unsigned char resting;          // 1689
+    unsigned char chaseAsked;       // 1690
+    unsigned char restAsked;        // 1691
+    unsigned char active;           // 1692
+    unsigned char waiting;          // 1693
+    unsigned char mustTurn;         // 1694
+    unsigned char asleep;           // 1695
+    unsigned char forced;           // 1696
+    unsigned char held;             // 1697
+    unsigned char toggled;          // 1698
+    unsigned char noticed;          // 1699
+
+    int OwnNode() const;
+    int PlayerNode() const;
+};
+// The table pointer as a plain field, for the functions that set it.
+struct PredatorTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[796];
+    float value1408, messageTime;
+    Matrix4 head;
+    Vec3 mouth;
+    Look look;
+    BoneChain chain;
+    NavData* nav;
+    int nextNode, lastNode, playerNode, ownNode;
+    int path[4];
+    RandomTimer callTimer, idleTimer;
+    unsigned char chasing, resting, chaseAsked, restAsked, active, waiting, mustTurn, asleep, forced, held, toggled, noticed;
+};
+
+// What hit the creature.
+struct Hit {
+    float damage;
+    int words[3];
+    struct HitPart* part;           // 16
+};
+struct HitPart { char pad0[100]; int bone; };
+struct Bone { char pad0[40]; const char* name; };
+struct BoneList {
+    int words[3];
+    Bone** first;                   // 12
+    Bone** begin() const { return first; }
+    Bone* const& operator[](unsigned index) const { return *(begin() + index); }
+};
+struct BodyParts { char pad0[164]; BoneList* bones; };
+struct NavLevel { char pad0[260]; NavData* nav; };
+struct ModeSettings { int words[3]; int flags; };
+
+extern "C" {
+extern const int lbl_802C7EB8[], lbl_802C8560[], lbl_802C8C08[];
+extern char lbl_802851F8[], lbl_8028520C[], lbl_80285318[], lbl_80285330[], lbl_8028549C[], lbl_802854C0[];
+extern const Property lbl_80285144, lbl_8028524C, lbl_80285390, lbl_8028547C;
+extern const int lbl_802852A0[1], lbl_8028529C[1];
+extern const char *lbl_802A7DD8, *lbl_802A7DDC, *lbl_802A7DE0, *lbl_802A7DE4, *lbl_802A7DE8, *lbl_802A7DEC, *lbl_802A7DF0, *lbl_802A7DF4,
+    *lbl_802A7DF8, *lbl_802A7DFC;
+extern int lbl_802A7D04, lbl_8031EC30, lbl_8031EC58;
+
+void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
+NavNode* CNavData_GetNode(NavData*, int);
+NavLink* CNavData_GetLink(NavData*, int);
+const Vec3* CNavNode_Position(NavNode*);
+int CNavNode_GetConnection(NavNode*, int);
+int fn_800756FC(NavData*, int start, Creature*);
+void fn_80075C0C(NavData*, int* path, int count);
+void fn_80076604(NavData*, int goal);
+void fn_80076654(NavData*);
+int fn_800768B0(NavData*, const Vec3&);
+int fn_801C64B8(Creature*);
+void fn_801C7020(Creature*, float);
+int fn_801C8264(Creature*, Creature*);
+void takeHit(Creature*, Creature*, int) __asm__("fn_801C84A0");
+void takeDamage(Creature*, Hit*, int) __asm__("fn_801C9754");
+PredatorTable* fn_801CF80C(PredatorTable*, int, int, int);
+void fn_801CF850(PredatorTable*, int);
+void fn_8020EA20(BoneChain*, Creature*, int, Reach, int);
+void fn_8020EB00(BoneChain*, float);
+void fn_8020F000(BoneChain*);
+void fn_8020F08C(BoneChain*, int);
+void fn_801DA270(Predator*, float);
+
+void fn_801D7314(int, int);
+CreatureTable* fn_801D73FC(CreatureTable*, int, int, int);
+void fn_801D76D4();
+void fn_801D76D8(Creature*);
+void fn_801D771C();
+void fn_801D796C(Creature*);
+void fn_801D7A58(Creature*);
+void fn_801D7C98(Creature*);
+void fn_801D80A8(Creature*);
+PredatorTable* fn_801D80F0(PredatorTable*, int, int, int);
+const Matrix4* fn_801D883C(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
+void fn_801D9224(Predator*, float);
+void fn_801D9364(Predator*, float);
+void fn_801D957C(Predator*, float);
+void fn_801D96C4(Predator*);
+void fn_801D9C6C(Creature*, float x, float z);
+}
+
+inline void RotateZ(Matrix4& matrix, float angle) {
+    Matrix4 T;
+    float S, C;
+    if (angle == 0.0f)
+        return;
+    x_sincos__FfRfRf(angle, S, C);
+    T.Identity();
+    T.M[0][0] = C;
+    T.M[1][0] = -S;
+    T.M[0][1] = S;
+    T.M[1][1] = C;
+    matrix = multiply(T, matrix);
+}
+inline void PreRotateY(Matrix4& matrix, float angle) {
+    Matrix4 T;
+    float S, C;
+    if (angle == 0.0f)
+        return;
+    x_sincos__FfRfRf(angle, S, C);
+    T.Identity();
+    T.M[0][0] = C;
+    T.M[2][0] = S;
+    T.M[0][2] = -S;
+    T.M[2][2] = C;
+    multiplyBy(&matrix, T);
+}
+
+inline int Predator::OwnNode() const { return ownNode != -1 ? ownNode : fn_800768B0(nav, position); }
+inline int Predator::PlayerNode() const {
+    return playerNode != -1 ? playerNode : fn_800768B0(nav, Player__6CLevelCFi(level, 0)->position);
+}
+
+inline float FlatDistanceSquared(const ActorBase* a, const Vec3& point) {
+    float x = a->position.x - point.x, z = a->position.z - point.z;
+    return x * x + z * z;
+}
+inline void TurnTo(Creature* self, NavNode* node) { fn_801D9C6C(self, CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
+
+// INFERRED: what the flag in settings620 means.
+inline bool HasTurnSetting(const Creature* self) {
+    bool set = true;
+    if (!(self->settings620 & 0x40))
+        set = false;
+    return set;
+}
+inline bool HasTarget(const ActorTarget& target) {
+    int found = sym_CGeneralAi_CTarget_operator(&target);
+    bool has = true;
+    if (!found)
+        has = false;
+    return has;
+}
+inline bool HasActorKind8(const ActorBase* actor) {
+    bool has = true;
+    if (!(actor->kinds & 8))
+        has = false;
+    return has;
+}
+
+#endif
