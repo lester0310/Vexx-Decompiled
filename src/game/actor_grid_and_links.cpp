@@ -651,8 +651,10 @@ void fn_800CD740(Actor* self, CMachineConnection* connection) {
         Actor* other = connection->other;
         if (other) {
             ActorRefVector& sources = other->EditConnections()->sources;
+            ActorRef* first = sources.begin();
+            ActorRef* last = sources.end();
             Actor* actor = self;
-            int found = fn_8023F010(sources.begin(), sources.end(), actor) != other->connections->sources.end() ? 1 : 0;
+            int found = fn_8023F010(first, last, actor) != other->connections->sources.end() ? 1 : 0;
             if (!found) other->connections->sources.push_back(ActorRef(self));
         }
     }
