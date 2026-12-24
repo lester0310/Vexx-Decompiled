@@ -45,103 +45,6 @@ inline CBaseTexture::CBaseTexture(CMeshResource* resource)
 inline CBaseTexture::CBaseTexture(x_bitmap* bitmap)
     : name("<unowned>"), timer(0), bitmapCount(1), format(0), unowned(1), references(0), bitmaps(bitmap), meshResource(0) {}
 
-// 0x80074678 (184 bytes)
-inline x_bitmap* CBaseTexture::Bitmap(int index) { return ReadyBitmap(index); }
-
-// 0x80074730 (112 bytes)
-inline void CBaseTexture::CreateTimer(float rate, int flags) {
-    timer = new CAnimTimer;
-    timer->SetFrameCount(bitmapCount);
-    timer->SetRate(rate);
-    timer->flags = flags;
-}
-
-// 0x800747A0 (100 bytes)
-inline CRenderTargetTexture::~CRenderTargetTexture() {
-    if (bitmaps)
-        VRAM_UnRegisterRenderTarget(*bitmaps);
-}
-
-// 0x80074804 (52 bytes)
-inline CBaseRenderStage::CBaseRenderStage() {
-    shader = -1;
-    casterShader = -1;
-    shadowedShader = -1;
-    stageCount = 0;
-    stages = 0;
-}
-
-// 0x80074838 (192 bytes)
-inline CBaseRenderStage::~CBaseRenderStage() {
-    for (int i = 0; i < stageCount; ++i)
-        _g_pMaterialManager->DeleteTexture(stages[i].texture);
-    delete[] stages;
-    _g_pMaterialManager->DeleteShader(shader);
-    _g_pMaterialManager->DeleteShadowedShader(casterShader);
-    _g_pMaterialManager->DeleteCasterShader(shadowedShader);
-}
-
-// 0x800748F8 (168 bytes)
-inline bool CBaseRenderStage::operator==(const CBaseRenderStage& other) const {
-    if (shader != other.shader || *(int*)&casterShader != *(int*)&other.casterShader || stageCount != other.stageCount)
-        return false;
-    for (int i = 0; i < stageCount; ++i) {
-        if (!(stages[i] == other.stages[i]))
-            return false;
-    }
-    return true;
-}
-
-// 0x800749A0 (128 bytes)
-extern "C" void fn_8022F210(CBaseRenderStage** first, CBaseRenderStage** last, CBaseRenderStage* const& value);   // x_std::fill
-inline CBaseMaterial::CBaseMaterial(int id_) {
-    sortKey = 0;
-    killTime = -1;
-    id = id_;
-    references = 1;
-    nextOpaque = 0;
-    opaqueClients = 0;
-    nextTransparent = 0;
-    transparentClients = 0;
-    fn_8022F210(stages, stages + 4, 0);
-    Initialize();
-}
-
-// 0x80074A20 (152 bytes)
-inline CBaseMaterial::~CBaseMaterial() {
-    DeleteAll(stages, stages + stageCount);
-}
-
-// 0x80074AB8 (60 bytes)
-inline void CBaseMaterial::Initialize() {
-    stageCount = 0;
-    type = 1;
-    blendMode = 0;
-    flags = 2048;
-    alpha = 1.0f;
-    nextOpaque = 0;
-    opaqueClients = 0;
-    nextTransparent = 0;
-    transparentClients = 0;
-}
-
-// 0x80074AF4 (200 bytes)
-inline bool CBaseMaterial::operator==(const CBaseMaterial& other) const {
-    if (*(const int*)&type != *(const int*)&other.type || flags != other.flags || alpha != other.alpha || stageCount != other.stageCount)
-        return false;
-    for (int i = 0; i < stageCount; ++i) {
-        if (!(*stages[i] == *other.stages[i]))
-            return false;
-    }
-    return true;
-}
-
-// 0x80074BBC (216 bytes)
-inline void CBaseMaterial::SetTextureIndex(int stage, int i, int texture) { stages[stage]->SetTextureIndex(i, texture); }
-
-// 0x80074C94 (12 bytes)
-inline void CBaseMaterial::ComputeSortKey() { sortKey = 0; }
-
 // The functions of the source file.
 
 // 0x800711DC (648 bytes)
@@ -350,9 +253,12 @@ void CBaseTexture::Activate(int stage, float time, const CAnimTimer* animation, 
         if (frame >= 0) {
             fn_8000D1FC(ReadyBitmap(frame), stage);
             if (blend) {
-                if (next < 0 || next >= bitmapCount)
-                    next = 0;
-                fn_8000D1FC(ReadyBitmap(next), stage + 1);
+                x_bitmap* bitmap;
+                if (next >= 0 && next < bitmapCount)
+                    bitmap = BitmapPointer(next);
+                else
+                    bitmap = BitmapPointer(0);
+                fn_8000D1FC(Ready(bitmap), stage + 1);
             }
         }
     } else if (bitmapCount == 1) {
@@ -371,21 +277,6 @@ CBaseTextureStage::CBaseTextureStage() {
 // 0x80072040 (336 bytes)
 bool CBaseTextureStage::operator==(const CBaseTextureStage& other) const {
     return texture == other.texture && bias == other.bias && scale == other.scale && uv == other.uv && flags == other.flags;
-}
-
-inline void CUVModifier::Load(Iff& iff) {
-    int number;
-    float unused;
-    iff.read(&number, 1);
-    type = number;
-    iff.read(&number, 1);
-    function = number;
-    iff.read(&speed.x, 2);
-    iff.read(&frequency.x, 2);
-    iff.read(&unused, 1);
-    iff.read(&amplitude, 1);
-    iff.read(&offset, 1);
-    value.Set(0.0f, 0.0f);
 }
 
 // 0x80072190 (700 bytes)
@@ -409,13 +300,13 @@ void CBaseTextureStage::Load(Iff& iff, int index_, int textureCount, const int* 
         iff.read(&unused, 1);
         iff.read(&bias, 1);
         iff.read(&number, 1);
-        unknownA = number;
+        unknownA = (unsigned char)number;
         iff.read(&number, 1);
-        unknownB = number;
+        unknownB = (unsigned char)number;
         iff.read(&number, 1);
-        unknownC = number;
+        unknownC = (unsigned char)number;
         iff.read(&number, 1);
-        unknownD = number;
+        unknownD = (unsigned char)number;
         iff.read(&scale.x, 2);
         uv.Load(iff);
         if (textures && texture != -1 && texture < textureCount) {
@@ -568,6 +459,105 @@ int CMaterialManager::AllTexturesLoaded(CMaterialList* list) {
     }
     return 1;
 }
+
+// The inline functions that the source file only calls.
+
+// 0x80074678 (184 bytes)
+inline x_bitmap* CBaseTexture::Bitmap(int index) { return ReadyBitmap(index); }
+
+// 0x80074730 (112 bytes)
+inline void CBaseTexture::CreateTimer(float rate, int flags) {
+    timer = new CAnimTimer;
+    timer->SetFrameCount(bitmapCount);
+    timer->SetRate(rate);
+    timer->flags = flags;
+}
+
+// 0x800747A0 (100 bytes)
+inline CRenderTargetTexture::~CRenderTargetTexture() {
+    if (bitmaps)
+        VRAM_UnRegisterRenderTarget(*bitmaps);
+}
+
+// 0x80074804 (52 bytes)
+inline CBaseRenderStage::CBaseRenderStage() {
+    shader = -1;
+    casterShader = -1;
+    shadowedShader = -1;
+    stageCount = 0;
+    stages = 0;
+}
+
+// 0x80074838 (192 bytes)
+inline CBaseRenderStage::~CBaseRenderStage() {
+    for (int i = 0; i < stageCount; ++i)
+        _g_pMaterialManager->DeleteTexture(stages[i].texture);
+    delete[] stages;
+    _g_pMaterialManager->DeleteShader(shader);
+    _g_pMaterialManager->DeleteShadowedShader(casterShader);
+    _g_pMaterialManager->DeleteCasterShader(shadowedShader);
+}
+
+// 0x800748F8 (168 bytes)
+inline bool CBaseRenderStage::operator==(const CBaseRenderStage& other) const {
+    if (shader != other.shader || *(int*)&casterShader != *(int*)&other.casterShader || stageCount != other.stageCount)
+        return false;
+    for (int i = 0; i < stageCount; ++i) {
+        if (!(stages[i] == other.stages[i]))
+            return false;
+    }
+    return true;
+}
+
+// 0x800749A0 (128 bytes)
+extern "C" void fn_8022F210(CBaseRenderStage** first, CBaseRenderStage** last, CBaseRenderStage* const& value);   // x_std::fill
+inline CBaseMaterial::CBaseMaterial(int id_) {
+    sortKey = 0;
+    killTime = -1;
+    id = id_;
+    references = 1;
+    nextOpaque = 0;
+    opaqueClients = 0;
+    nextTransparent = 0;
+    transparentClients = 0;
+    fn_8022F210(stages, stages + 4, 0);
+    Initialize();
+}
+
+// 0x80074A20 (152 bytes)
+inline CBaseMaterial::~CBaseMaterial() {
+    DeleteAll(stages, stages + stageCount);
+}
+
+// 0x80074AB8 (60 bytes)
+inline void CBaseMaterial::Initialize() {
+    stageCount = 0;
+    type = 1;
+    blendMode = 0;
+    flags = 2048;
+    alpha = 1.0f;
+    nextOpaque = 0;
+    opaqueClients = 0;
+    nextTransparent = 0;
+    transparentClients = 0;
+}
+
+// 0x80074AF4 (200 bytes)
+inline bool CBaseMaterial::operator==(const CBaseMaterial& other) const {
+    if (*(const int*)&type != *(const int*)&other.type || flags != other.flags || alpha != other.alpha || stageCount != other.stageCount)
+        return false;
+    for (int i = 0; i < stageCount; ++i) {
+        if (!(*stages[i] == *other.stages[i]))
+            return false;
+    }
+    return true;
+}
+
+// 0x80074BBC (216 bytes)
+inline void CBaseMaterial::SetTextureIndex(int stage, int i, int texture) { stages[stage]->SetTextureIndex(i, texture); }
+
+// 0x80074C94 (12 bytes)
+inline void CBaseMaterial::ComputeSortKey() { sortKey = 0; }
 
 // The manager's inline functions.
 

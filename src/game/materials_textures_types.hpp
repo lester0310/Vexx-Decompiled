@@ -123,11 +123,11 @@ public:
     void exitForm() __asm__("exitForm__3IffPointer");
     void exitChunk() __asm__("exitChunk__3IffFv");
     int chunkLength() __asm__("chunkLength__3IffFv");
-    int read(int* values, int count) __asm__("readS32_pointer");
-    int read(uint* values, int count) __asm__("fn_800B402C");
-    int read(float* values, int count) __asm__("readF32_pointer");
-    int read(uint64* values, int count) __asm__("fn_800B4050");
-    int read(char* text, int count) __asm__("fn_800B4098");
+    void read(int* values, int count) __asm__("readS32_pointer");
+    void read(uint* values, int count) __asm__("fn_800B402C");
+    void read(float* values, int count) __asm__("readF32_pointer");
+    void read(uint64* values, int count) __asm__("fn_800B4050");
+    void read(char* text, int count) __asm__("fn_800B4098");
 
     int countChunks(const char* id) {
         int count = 0;
@@ -299,12 +299,12 @@ public:
         return bitmap;
     }
     // The bitmap, after it is registered in video memory.
-    x_bitmap* ReadyBitmap(int index) {
-        x_bitmap* bitmap = BitmapPointer(index);
+    static x_bitmap* Ready(x_bitmap* bitmap) {
         if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
             fn_8000D15C(bitmap);
         return bitmap;
     }
+    x_bitmap* ReadyBitmap(int index) { return Ready(BitmapPointer(index)); }
     bool IsLoaded() const {
         if (bitmaps)
             return true;
@@ -350,7 +350,21 @@ public:
         value.x = 0.0f;
     }
     void Update();
-    void Load(Iff& iff);
+    void Load(Iff& iff) {
+        int number;
+        float unused;
+        iff.read(&number, 1);
+        type = number;
+        iff.read(&number, 1);
+        function = number;
+        iff.read(&speed.x, 2);
+        iff.read(&frequency.x, 2);
+        iff.read(&unused, 1);
+        iff.read(&amplitude, 1);
+        iff.read(&offset, 1);
+        value.y = 0.0f;
+        value.x = 0.0f;
+    }
     bool operator==(const CUVModifier& other) const {
         return *reinterpret_cast<const int*>(this) == *reinterpret_cast<const int*>(&other) && speed == other.speed &&
                frequency == other.frequency && amplitude == other.amplitude && offset == other.offset &&
