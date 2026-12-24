@@ -76,7 +76,7 @@ CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
 void fn_80244584(CNearbyActors*);                               // clear
-void fn_80243C80(CNearbyActors*, CActor*);                      // INFERRED: a removal
+void fn_80243C80(CNearbyActors*, CActor*);                      // INFERRED: Erase
 void infoListReduce(CNearbyActors*);                            // Reduce
 
 // x_std::vector<CPortal*>
@@ -394,8 +394,8 @@ extern "C" void DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CA
                     CLevelCreationInfo info;
                     info.fileName = level->name;
                     info.word8 = 0;
-                    info.word24 = 1;
                     info.word4 = 0;
+                    info.word24 = 1;
                     PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
                 }
             }
@@ -409,7 +409,6 @@ extern "C" void fn_800E3290(CPortal* self) {
     self->YFOV = self->XFOV = 60.0f;
     self->through.Identity();
     self->throughBack.Identity();
-    self->automaticHigh = 0.0f;
     self->automaticFlags = 0;
     self->rotationThroughPortal = 0.0f;
     self->Status = 0;
@@ -417,10 +416,11 @@ extern "C" void fn_800E3290(CPortal* self) {
     self->Snapshot = 0;
     self->XFOV = 0.0f;
     self->YFOV = 0.0f;
-    self->XResolution = 0;
     self->YResolution = 0;
+    self->XResolution = 0;
     self->automaticDistance = 0.0f;
     self->automaticLow = 0.0f;
+    self->automaticHigh = 0.0f;
 }
 
 extern "C" void fn_800E337C(CPortal* self) {
@@ -655,7 +655,7 @@ inline CPortalManager::CPortalManager(CLevel* newLevel) : crossActors(Allocator(
     setupManager(this);
     level = newLevel;
     x_printf__FPCce("PORTAL: Creating GameCube Portal Manager\n");
-    helper = fn_801F7660(__nw__19CGameClassAllocatorUi(144), this, level);
+    helper = fn_801F7660(__nw__19CGameClassAllocatorUi(144), this, newLevel);
 }
 
 inline CPortalManager::~CPortalManager() {
