@@ -10,6 +10,8 @@ struct Actor;
 
 struct Vector3 {
     float x, y, z;
+    Vector3() {}
+    Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     void Set(float newX, float newY, float newZ) {
         x = newX;
         y = newY;
@@ -30,25 +32,13 @@ struct Vector3 {
     }
 };
 inline Vector3 operator+(const Vector3& a, const Vector3& b) {
-    Vector3 sum;
-    sum.x = a.x + b.x;
-    sum.y = a.y + b.y;
-    sum.z = a.z + b.z;
-    return sum;
+    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 inline Vector3 operator-(const Vector3& a, const Vector3& b) {
-    Vector3 difference;
-    difference.x = a.x - b.x;
-    difference.y = a.y - b.y;
-    difference.z = a.z - b.z;
-    return difference;
+    return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 inline Vector3 operator*(const Vector3& a, float scale) {
-    Vector3 product;
-    product.x = a.x * scale;
-    product.y = a.y * scale;
-    product.z = a.z * scale;
-    return product;
+    return Vector3(a.x * scale, a.y * scale, a.z * scale);
 }
 
 struct Quaternion {
@@ -562,7 +552,8 @@ struct JoystickState {
 // The data of event 19.
 struct JoystickChange {
     int kind, data;
-    JoystickChange(int active) __asm__("fn_8005E3B4");
+    JoystickChange() {}
+    void Set(int active) __asm__("fn_8005E3B4");
 };
 
 struct ChildList;
@@ -867,6 +858,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         else result = 0;
         return result;
     }
+    Vector3& EditVelocity() { return EditPhysics()->velocity; }
     void SetNextPassenger(Actor* actor) { EditAssociates()->nextPassenger = actor; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {

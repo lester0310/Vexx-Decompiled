@@ -54,10 +54,11 @@ inline void Actor::DriveByMachine() {
     }
 }
 inline void Actor::ShowJoystickChange() {
-    joystick->active = 1;
+    JoystickChange change;
     int frame = level ? level->frame : 0;
     joystick->frame = frame;
-    JoystickChange change(1);
+    joystick->active = 1;
+    change.Set(1);
     HandleEvent(19, 0, &change);
 }
 
@@ -919,12 +920,11 @@ void SetActorTypeInfo__6CActorFPC14CActorTypeInfo(Actor* self, const ActorTypeIn
 }
 
 // 0x800D1C28 (476 bytes): CActor::HandleForceEvent(int, CActor*, const vector3&)
+inline const Vector3& Velocity(const Actor* actor) { return actor->physics ? actor->physics->velocity : m_ZeroVector__6CActor; }
 void fn_800D1C28(Actor* self, int kind, Actor*, const Vector3& force) {
     switch (kind) {
     case 0: {
-        Physics* physics = self->EditPhysics();
-        const Vector3& velocity = physics ? physics->velocity : m_ZeroVector__6CActor;
-        physics->velocity = velocity + force;
+        self->EditVelocity() = Velocity(self) + force;
         break;
     }
     case 1:
@@ -932,9 +932,7 @@ void fn_800D1C28(Actor* self, int kind, Actor*, const Vector3& force) {
         break;
     case 2:
         if (self->Mass() > 0.0f) {
-            Physics* physics = self->EditPhysics();
-            const Vector3& velocity = physics ? physics->velocity : m_ZeroVector__6CActor;
-            physics->velocity = velocity + force * (1.0f / self->Mass());
+            self->EditVelocity() = Velocity(self) + force * (1.0f / self->Mass());
         }
         break;
     }
@@ -951,8 +949,8 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor* self, int mas
 void fn_800D1EE8(Actor* self, int settings) {
     int before = self->settings;
     self->settings = settings;
-    if ((before & 0x84000) != (self->settings & 0x84000)) self->SetUpdateGridPlacement();
-    if ((before & 0x40) != (self->settings & 0x40)) self->PlaceInRenderGrid();
+    if (((before ^ self->settings) & 0x84000) != 0) self->SetUpdateGridPlacement();
+    if (((before ^ self->settings) & 0x40) != 0) self->PlaceInRenderGrid();
 }
 
 // 0x800D1FCC (228 bytes): RemovePublicSetting__6CActorFQ26CActor17PublicSettingType
