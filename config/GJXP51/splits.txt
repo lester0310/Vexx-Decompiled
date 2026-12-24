@@ -767,6 +767,7 @@ game/particle_system_memory.cpp:
 
 game/render_particle_table.cpp:
 	.text       start:0x800A49EC end:0x800A57D0
+	.rodata     start:0x80265A28 end:0x80265AF0
 
 game/swoosh_definition.cpp:
 	.text       start:0x800A57D0 end:0x800A6174

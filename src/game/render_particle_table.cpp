@@ -42,8 +42,11 @@ void __builtin_delete(void* memory);
 void __dt__8CPosTypeFv(void* memory);
 void* fn_801386E4(int size, const char* name, int line);
 void fn_80138964(void* items, unsigned int count, int size, int (*compare)(const void*, const void*));
-extern const char lbl_80265A98[];
-extern const float lbl_80265ADC, lbl_80265AE0;
+// Strings of the inline functions in x_debug.hpp.
+extern const char lbl_80265A28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80265A54[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80265A70[] = "Filename not saved in release builds.";
+extern const char lbl_80265A98[] = "";
 SortEntry* SearchForAlternateHashPosition(CRenderParticleTable* self, SortEntry* place);
 
 int fn_800A57A8(const void* left, const void* right);
@@ -231,17 +234,25 @@ void fn_800A5030(CRenderParticleTable* self, const Vector3& view) {
 int fn_800A5310(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry);
 void fn_800A53B0(CRenderParticleTable* self, RenderEntry& entry, Geometry* geometry);
 
+// Short accessors of the original classes (INFERRED names). The number of instructions in the loop of Render3DParticles, before the
+// optimizer removes the copies of these calls, decides how the compiler schedules it.
+inline RenderEntry& EntryOf(CRenderParticleTable* table, int index) { return table->entries[index]; }
+inline CParticle* ParticleOf(RenderEntry& entry) { return entry.particle; }
+inline CPartDef* DefinitionOf(CParticle* particle) { return particle->definition; }
+inline Geometry* GeometryOf(CPartDef* definition) { return definition->geometry; }
+inline void SetGeometry(CPartDef* definition, Geometry* geometry) { definition->geometry = geometry; }
+
 // Render3DParticles
 void fn_800A5220(CRenderParticleTable* self) {
     ListIterator it;
     it = fn_80237998(&self->models);
     for (; it != fn_802379A8(&self->models); ++it) {
-        RenderEntry& entry = self->entries[*it];
-        Geometry* geometry = entry.particle->definition->geometry;
+        RenderEntry& entry = EntryOf(self, *it);
+        Geometry* geometry = GeometryOf(DefinitionOf(ParticleOf(entry)));
         if (!geometry) {
             fn_800A5310(self, entry, geometry);
             if (geometry)
-                entry.particle->definition->geometry = geometry;
+                SetGeometry(DefinitionOf(ParticleOf(entry)), geometry);
         }
         if (geometry)
             fn_800A53B0(self, entry, geometry);
@@ -291,13 +302,16 @@ void fn_800A53B0(CRenderParticleTable*, RenderEntry& entry, Geometry* geometry) 
         _g_Game->color = color;
 }
 
+// String of the inline functions that wait for a resource.
+extern const char lbl_80265AB4[] = "Blocking on an async load for CRC=%x.\n";
+
 CRenderParticleTable* RenderParticleTable_ctor(CRenderParticleTable* self) {
     fn_802379B4(&self->entries, x_std::allocator());
     fn_80237A48(&self->models, x_std::allocator());
     fn_80237B28(&self->index, x_std::allocator());
     self->system = 0;
     self->sortArray = 0;
-    self->scale = lbl_80265ADC;
+    self->scale = -1.0f;
     self->firstIndex = 1000000;
     self->lastIndex = -1;
     return self;
@@ -321,7 +335,7 @@ void fn_800A55E8(CRenderParticleTable* self, CParticleSystem* system, int count)
     fn_800A5668(self);
     fn_800A56AC(self, count);
     self->system = system;
-    self->scale = lbl_80265AE0;
+    self->scale = -1.0f;
 }
 
 // FreeSortArray
@@ -375,4 +389,8 @@ int fn_800A57A8(const void* left, const void* right) {
         return -1;
     return 0;
 }
+
+// Constants that no function here reads: they belong to a function that the original linker removed. The second turns a signed integer into a float.
+extern const float lbl_80265AE4 = 0.0f;
+extern const double lbl_80265AE8 = 4503601774854144.0;
 }
