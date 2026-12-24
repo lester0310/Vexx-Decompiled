@@ -20,6 +20,12 @@ struct Vector3 {
     }
 };
 
+struct String {
+    const char* data;
+    inline ~String();
+    String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
+};
+
 template <class T> struct Vector {
     int allocator;
     T* first;
@@ -56,11 +62,50 @@ template <class T> struct safe_ptr {
 typedef safe_ptr<CActor> ActorPtr;
 
 struct Sounds;
+struct CActor;
+
+// A sphere; an actor has one around its collision shape.
+struct Sphere { Vector3 center; float radius; };
+struct Box {
+    Vector3 low, high;
+    bool Touches(const Sphere& s) const {
+        return s.center.x - s.radius < high.x && s.center.x + s.radius > low.x && s.center.z - s.radius < high.z &&
+               s.center.z + s.radius > low.z && s.center.y - s.radius < high.y && s.center.y + s.radius > low.y;
+    }
+};
+struct Angles { float pitch, yaw, roll; };
+struct Quaternion { float x, y, z, w; };
+extern "C" void BuildAngles__15CSchizoRotationFRC10quaternion(Angles*, const Quaternion*);
+extern "C" int Refresh__6CActorCFv(CActor*);
+struct View {
+    int words[110];
+    View() __asm__("__ct__4viewFv");
+    ~View();
+    void SetViewport(int left, int top, int right, int bottom) __asm__("SetViewport__4viewiiii");
+    void SetXFOV(float angle) __asm__("SetXFOV__4viewf");
+    void SetZLimits(float nearLimit, float farLimit) __asm__("SetZLimits__4viewff");
+};
 
 struct CActor;
 struct DelayTimer { char unknown0[8]; float remaining; };
 struct Attachment { char unknown0[28]; Vector3 motion; };
 extern "C" int fn_800D2358(const CActor*, int kind);
+
+template <class T> inline bool Exists(T* pointer) {
+    bool exists = true;
+    if (!pointer)
+        exists = false;
+    return exists;
+}
+
+struct WorldLimits;
+struct CollisionNode {
+    char pad0[32];
+    unsigned char kind;             // 32
+    char pad33[23];
+    WorldLimits* octree;            // 56
+};
+struct CollisionFile { int words[3]; CollisionNode** nodes; };
 
 struct ActorBase {
     char pad0[32];
@@ -71,13 +116,16 @@ struct ActorBase {
     unsigned short updateIndex;     // 42
     unsigned short renderIndex;     // 44
     unsigned char active;           // 46
-    char pad47[5];
+    char pad47[2];
+    unsigned char isRegion;         // 49
+    unsigned char viewChanged;      // 50
+    char pad51;
     unsigned int damageKinds;       // 52
     char pad56[8];
     unsigned int options;           // 64
     unsigned int state;             // 68
     Vector3 position;               // 72
-    int word84;
+    float radius;                   // 84
     Level* level;                   // 88
     char pad92[23];
     unsigned char timeKind;         // 115: which of the update times it uses
@@ -87,10 +135,17 @@ struct ActorBase {
     CActor* children;                // 132
     int word136;
     int childCount;                 // 140
-    char pad144[52];
+    int word144;
+    float width;                    // 148
+    char pad152[12];
+    CollisionFile* collisionFile;   // 164: 0 while it loads
+    char pad168[28];
     Vector3 lastPosition;           // 196
     Vector3 motion;                 // 208
-    char pad220[56];
+    char pad220[24];
+    int hasQuaternion;              // 244
+    Quaternion quaternion;          // 248
+    Angles angles;                  // 264
     Attachment* attachment;         // 276
     char pad280[188];
     int id;                         // 468
@@ -98,7 +153,9 @@ struct ActorBase {
     Sounds* sounds;                 // 504
     char pad508[8];
     DelayTimer* delay;              // 516
-    char pad520[88];
+    char pad520[48];
+    int collisionTest;              // 568: the last test that saw this actor
+    char pad572[36];
 
     CActor* FirstChild() const { return childCount ? children : 0; }
     bool IsInPortal() const { return order < 0; }
@@ -108,6 +165,22 @@ struct ActorBase {
         if (!(damageKinds & kinds))
             damaged = false;
         return damaged;
+    }
+    bool IsSolid() const { return HasOption(128) && active && Exists(collisionFile); }
+    bool HasOption(unsigned int mask) const {
+        bool has = true;
+        if (!(options & mask))
+            has = false;
+        return has;
+    }
+    const Sphere& Bounds() const { return *reinterpret_cast<const Sphere*>(&position); }
+    Angles Rotations() const {
+        Angles result;
+        if (hasQuaternion)
+            BuildAngles__15CSchizoRotationFRC10quaternion(&result, &quaternion);
+        else
+            result = angles;
+        return result;
     }
     // The seconds until the actor becomes active, or a negative number.
     float DelayTime() const { return !delay ? (active ? 0.0f : -1.0f) : delay->remaining; }
@@ -156,13 +229,26 @@ struct CActor : ActorBase {
     virtual void V89(); virtual void V90();
     virtual ~CActor();                                                    // 91
     virtual void V92(); virtual void V93(); virtual void V94(); virtual void V95(); virtual void V96();
-    virtual void V97(); virtual void V98();
+    
+    virtual void UpdateView(int parentMatrix);                            // 97
+    virtual void BeginRender();                                           // 98
     virtual void EndRender();                                            // 99
+    Vector3 UnscaledWorldPosition(const Vector3& local) const __asm__("UnscaledWorldPosition__6CActorCFRC7vector3");
 };
 
 struct Camera : CActor {
-    char pad612[460];
+    int word612;
+    View view;                      // 616
+    char pad1056[12];
+    float farDistance;              // 1068
     int portalPass;                 // 1072
+    const View& CurrentView() {
+        if (viewChanged) {
+            UpdateView(parent ? Refresh__6CActorCFv(parent) : 0);
+            viewChanged = 0;
+        }
+        return view;
+    }
 };
 struct Microphone;
 
@@ -307,26 +393,11 @@ struct ExpensiveTask {
         hasOwner = newOwner != 0;
     }
 };
-struct CollisionNode {
-    char pad0[32];
-    unsigned char kind;             // 32
-    char pad33[23];
-    WorldLimits* octree;            // 56
-};
-struct CollisionFile { int words[3]; CollisionNode** nodes; };
-struct CollisionResource {
-    char pad0[164];
-    CollisionFile* file;            // 164: 0 while it loads
-};
-struct String {
-    const char* data;
-    inline ~String();
-    String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
-};
 struct PostEffects;
 struct PerformanceGroups;
 struct Portals;
 struct PropTree;
+struct Visibility;
 struct Deity;
 
 // A list in a buffer of its caller.
@@ -368,9 +439,10 @@ struct LevelBase {
     Vector<ActorMaker> actorMakers;                     // 12
     ActorGrid* collisionGrid;                           // 28
     ActorGrid* updateGrid;                              // 32
-    int word36;
+    ActorGrid* renderGrid;                              // 36
     PropTree* propTree;                                 // 40
-    int word44, word48;
+    String fileName;                                    // 44
+    int word48;
     LevelSettings settings;                             // 52
     int word168;
     ActorTree* actors;                                  // 172
@@ -386,7 +458,8 @@ struct LevelBase {
     Vector<CActor*> updatedActors;                      // 296: in the last frame
     Vector<CActor*> updatingActors;                     // 312
     Vector<CActor*> renderedActors;                     // 328
-    char pad344[20];
+    Vector<CActor*> renderingActors;                    // 344
+    int word360;
     Camera* currentCamera;                              // 364
     Camera* renderCamera;                               // 368
     int word372;
@@ -395,19 +468,21 @@ struct LevelBase {
     float totalTime;                                    // 396
     float updateTime;                                   // 400
     PerformanceGroups* performances;                    // 404
-    CollisionResource* collision;                       // 408
+    CActor* collision;                                  // 408
     WorldLimits* limits;                                // 412
     Deity* deity;                                       // 416
     GeneralClock* clock;                                // 420
     int word424;
     float clockRate;                                    // 428
     float word432;
-    char pad436[12];
+    int word436;
+    int collisionTest;                                  // 440: counts them
+    CActor* screenProxy;                                // 444
     Vector<Level*> childLevels;                         // 448
     void* lights;                                       // 464
     Portals* portals;                                   // 468
     void* word472;
-    int word476;
+    Visibility* visibility;                             // 476
     Sounds* sounds;                                     // 480
     FragmentList* fragments;                            // 484
     int word488;
@@ -444,7 +519,7 @@ struct Level : LevelBase {
     virtual void HandleEndOfVideoStream();                                                                    // 12
 };
 
-struct MaterialManagerBase { char pad0[8]; Level* level; char pad12[12608]; };
+struct MaterialManagerBase { char pad0[8]; Level* level; char pad12[12556]; int word12568; char pad12572[48]; };
 struct MaterialManager : MaterialManagerBase {
     VIRTUALS8(A)
     virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();

@@ -3,13 +3,111 @@
 // Names without a symbol come from the PS2 match list or are inferred.
 #include "game/level_tail_types.hpp"
 
+inline float Absolute(float value) { return value < 0.0f ? -value : value; }
+
 struct Deity : CActor {
     int word612;
     LevelSettings settings;         // 616
 };
-struct Matrix4;
-struct Region;
-struct Collision;
+
+struct Matrix4 {
+    float M[4][4];
+    Vector3 Translation() const { return Vector3(M[3][0], M[3][1], M[3][2]); }
+    // Inverse of a matrix with rotation, scale and translation.
+    bool InvertSRT() {
+        Matrix4 Src(*this);
+        float Determinant;
+        float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+        float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+        Determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+        if (Absolute(Determinant) < 0.0001f)
+            return false;
+        Determinant = 1.0f / Determinant;
+        M[0][0] = Determinant * c1;
+        M[0][1] = -Determinant * (Src.M[0][1] * Src.M[2][2] - Src.M[0][2] * Src.M[2][1]);
+        M[0][2] = Determinant * (Src.M[0][1] * Src.M[1][2] - Src.M[0][2] * Src.M[1][1]);
+        M[0][3] = 0.0f;
+        M[1][0] = -Determinant * c0;
+        M[1][1] = Determinant * (Src.M[0][0] * Src.M[2][2] - Src.M[0][2] * Src.M[2][0]);
+        M[1][2] = -Determinant * (Src.M[0][0] * Src.M[1][2] - Src.M[0][2] * Src.M[1][0]);
+        M[1][3] = 0.0f;
+        M[2][0] = Determinant * c2;
+        M[2][1] = -Determinant * (Src.M[0][0] * Src.M[2][1] - Src.M[0][1] * Src.M[2][0]);
+        M[2][2] = Determinant * (Src.M[0][0] * Src.M[1][1] - Src.M[0][1] * Src.M[1][0]);
+        M[2][3] = 0.0f;
+        M[3][0] = -(Src.M[3][0] * M[0][0] + Src.M[3][1] * M[1][0] + Src.M[3][2] * M[2][0]);
+        M[3][1] = -(Src.M[3][0] * M[0][1] + Src.M[3][1] * M[1][1] + Src.M[3][2] * M[2][1]);
+        M[3][2] = -(Src.M[3][0] * M[0][2] + Src.M[3][1] * M[1][2] + Src.M[3][2] * M[2][2]);
+        M[3][3] = 1.0f;
+        return true;
+    }
+};
+struct Region : CActor {
+    char pad612[8];
+    Region* group;                  // 620: the region that this one is a part of
+};
+struct Collision {
+    int words[26];
+    float Distance() const __asm__("fn_802256B8");
+};
+inline bool operator<(const Collision& a, const Collision& b) { return a.Distance() < b.Distance(); }
+// What a sphere touched in the last frames.
+struct Contacts {
+    char pad0[24];
+    QuickVector<Region*> regions;   // 24
+};
+struct ActorContacts {
+    char pad0[24];
+    QuickVector<CActor*> actors;    // 24
+};
+template <class T, int N> struct FixedVector : QuickVector<T> {
+    T buffer[N];
+    FixedVector() : QuickVector<T>(buffer, N) {}
+};
+struct Counter { char pad0[24]; int count; };
+struct RegionList;
+struct Microphone : CActor { int word612; int word616; };
+
+struct ParticleBase { char pad0[16]; Vector3 position; char pad28[424]; };
+struct Particle : ParticleBase {
+    VIRTUALS8(A) VIRTUALS8(B)
+    virtual CActor* Owner();                                                                                  // 17
+    Vector3 Position() const { return position; }
+};
+struct DamageInfo {
+    float amount;
+    int kind;
+    CActor* attacker;
+    void* particle;
+    int word16, word20;
+    DamageInfo(float amount, int kind, const CActor* attacker, void* particle) __asm__("__11CDamageInfofiP6CActorP9CParticle");
+};
+
+struct AlphaManager {
+    int triangles, next;
+    void Clear() {
+        triangles = 0;
+        next = 0;
+    }
+};
+// The switches of the debug menus that the level reads.
+struct DebugWatch {
+    int enabled;
+    char pad4[16];
+    int sortTriangles;              // 20
+    int blinkTriangles;             // 24
+    char pad28[16];
+    int changeLimits;               // 44
+    float nearLimit, farLimit;      // 48
+    int changeFieldOfView;          // 56
+    float fieldOfView;              // 60: degrees
+};
+// The actors to render: with order 0, and the others in their order.
+struct RenderLists {
+    QuickVector<CActor*>* normal;
+    QuickVector<CActor*>* special;
+};
 
 // The parts of the histories that the level needs (history_types.hpp has them all).
 struct HistoryValue { int value, limit; };
@@ -69,6 +167,9 @@ extern int lbl_80303A34;                    // the length of the string below
 extern const char* lbl_802A4A64;
 extern QuickVector<CActor*> lbl_80303A38;   // the actors that update in this frame
 extern QuickVector<CActor*> lbl_80303A44;
+extern AlphaManager* lbl_8030A0B4;
+extern DebugWatch lbl_8030A8BC;
+extern Counter lbl_8030A4E0, lbl_8030A508, lbl_8030A5D0;    // of the debug statistics
 extern CActor* lbl_80303A50[3000];
 extern CActor* lbl_80306930[1000];
 extern int lbl_802A4A68;                    // set while the actors update
@@ -124,7 +225,7 @@ void fn_800C00D4(CActor*, float seconds);   // CActor::UpdateDelay
 int fn_8007A564(PerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
 int fn_8007A248(PerformanceGroups*, int, Level*);   // CPerformanceGroups::Play
 void fn_8007A0B4(PerformanceGroups*, const char*);
-void fn_80042FBC(Game*, int);
+void fn_80042FBC(Game*, const char*);
 Level* fn_80043970(Game*, int id);          // CGame::FindLevel
 void CGame_MoveLevelToStandby(Game*, Level*);
 void fn_80080BC0(Sounds*, int);             // CSounds::SuppressSound
@@ -175,6 +276,43 @@ void CLevel_SetupPostRenderSpecialEffects(Level*, Camera*);
 void CLevel_FinishPostRenderSpecialEffects(Level*);
 void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(Level*);
 void fn_800517F8(Level*, Camera*);          // CLevel::EndRender
+int fn_800511E8(Level*, Camera*);           // CLevel::RenderProps
+void fn_8005124C(Level*, CActor*);
+int fn_80051290(Level*, CActor**& it, const QuickVector<CActor*>&);
+int fn_80051328(Level*, const QuickVector<CActor*>&);
+int fn_80051390(Level*, CActor**& it, const QuickVector<CActor*>&);
+void fn_80051430(Level*, int& pending);
+void CLevel_GetCurrentCameraMatrix(Level*, Matrix4&);
+void CAlphaManager_SetBlinkingStatus(AlphaManager*, int);
+void fn_800F3F40(AlphaManager*, const Matrix4&);
+void fn_800E7A60(Portals*, Camera*);
+void CMaterialManager_DeferredPreRender(MaterialManager*);
+void CVisibility_DrawPVSStats(Visibility*);
+void fn_80005388(const View*);
+void fn_800D8D38(ActorGrid*, QuickVector<CActor*>&, const Box&, int kinds);
+void fn_800D8D98(ActorGrid*, QuickVector<Region*>*, const Vector3&, int kinds);
+void fn_800D8F80(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
+void fn_800D8FE0(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
+void fn_800D9040(ActorGrid*, QuickVector<CActor*>*);
+int ContainsPoint__7CRegionCFRC7vector3(const Region*, const Vector3&);
+int fn_80226034(RegionList*, Region*);
+void fn_80225428(RegionList*, Region*);
+int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(CActor*, Collision*, const Vector3&, const Vector3&, float);
+int fn_800D3C0C(CActor*, Collision*, const Vector3&, const Vector3&, float, int);
+void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(Box*, const Vector3&, float, const Vector3&);
+void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, Matrix4&);
+Camera* fn_800DD8D8(void*);                 // CMenuCamera::CMenuCamera
+void fn_800DD9C0(Camera*, const Vector3& eye, const Vector3& target);
+float x_atan__Ff(float);
+int CGame_ScreenWidth(Game*);
+int CGame_ScreenHeight(Game*);
+Microphone* __ct__11CMicrophoneFPCcPCcPCc(void*, const char*, const char*, const char*);
+void fn_8022593C(Vector<Microphone*>*);     // clear
+void fn_80225C88(Vector<Microphone*>*, Microphone* const&);     // push_back
+Microphone** fn_80225C54(Microphone** first, Microphone** last, Microphone* const&);    // find
+void SetPosition__6CActorFRC7vector3(CActor*, const Vector3&);
+void SetRotations__6CActorFRC7radian3(CActor*, const Angles&);
+void BuildAngles__15CSchizoRotationFRC10quaternion(Angles*, const Quaternion*);
 void fn_80051D20(Level*, short link, CActor* sender, const void* data);     // CLevel::TriggerLinks
 int PlayerCount__6CLevelCFv(const Level*);
 CActor* Player__6CLevelCFi(const Level*, int);
@@ -202,15 +340,16 @@ void fn_8004F490(Level*);
 void fn_8004F94C(Level*, const ClockTime*);
 void fn_8004FA04(Level*, float);
 Camera* fn_8004FB04(Level*);
-void AddMenuMicrophone__6CLevelFv(Level*);
+Microphone* AddMenuMicrophone__6CLevelFv(Level*);
+int fn_8004A6F0(const Level*, Vector3&, const Camera*);
+void fn_8004A99C(const Level*, QuickVector<CActor*>& normal, QuickVector<CActor*>& special);
+int fn_8004BD08(Level*, CActor**& it, const QuickVector<CActor*>&);
+int fn_8004BE60(Level*, const QuickVector<CActor*>&);
+int fn_8004BF88(Level*, CActor**& it, const QuickVector<CActor*>&);
+int fn_8004C264(Level*, CActor**& it, const QuickVector<CActor*>&);
+void fn_8004FE84(const Level*, QuickVector<CActor*>&, const Box&, int kinds);
 }
 
-template <class T> inline bool Exists(T* pointer) {
-    bool exists = true;
-    if (!pointer)
-        exists = false;
-    return exists;
-}
 // The bodies of two functions of the back part, which retail expands here.
 inline void SpawnNow(Level* level, CActor* actor, CActor* parent) {
     if (actor) {
@@ -234,12 +373,14 @@ inline void RemoveFrom(Vector<CActor*>& actors, CActor* const& actor) {
         fn_80225EB8(&actors, found);
 }
 
+inline bool UpdatesBefore(CActor* const& a, CActor* const& b) { return a->updateOrder < b->updateOrder; }
+
 // Keeps the list in the order of updateOrder.
 inline void InsertByOrder(Vector<CActor*>& actors, CActor* actor) {
     if (actor->active) {
         int inserted = 0;
         for (CActor** it = actors.first; !inserted && it != actors.last; ++it) {
-            if ((*it)->updateOrder > actor->updateOrder) {
+            if (UpdatesBefore(actor, *it)) {
                 inserted = 1;
                 fn_80225FB4(&actors, it, actor);
             }
@@ -313,6 +454,78 @@ inline void SetActorId(Level* level, CActor* actor) {
     }
 }
 
+inline void RenderActor(Level* level, CActor* actor) {
+    if (actor->level == level) {
+        int index = actor->renderIndex;
+        int starts = actor->Has(0x400000) && !index;
+        if (index) {
+            actor->SetRenderIndex(0);
+            level->renderedActors[index] = 0;
+        }
+        actor->Render();
+        if (starts)
+            actor->SetRendering(1);
+        if (actor->Has(0x400000)) {
+            actor->SetRenderIndex(level->renderingActors.Size());
+            Append(level->renderingActors, actor);
+        }
+    }
+}
+
+inline RenderLists ListRendering(Level* level, Camera* camera) {
+    lbl_80303A38.Clear();
+    lbl_80303A44.Clear();
+    Vector3 point;
+    if (Exists(level->renderGrid) && level->renderGrid->cells.Size() > 0 && fn_8004A6F0(level, point, camera))
+        fn_800D8F80(level->renderGrid, &lbl_80303A38, &lbl_80303A44, point);
+    else if (!level->settings.flags)
+        fn_8004A99C(level, lbl_80303A38, lbl_80303A44);
+    RenderLists lists;
+    lists.normal = &lbl_80303A38;
+    lists.special = &lbl_80303A44;
+    return lists;
+}
+inline RenderLists ListRenderingInPortal(Level* level, Camera* camera) {
+    lbl_80303A38.Clear();
+    lbl_80303A44.Clear();
+    Vector3 point;
+    if (Exists(level->renderGrid) && level->renderGrid->cells.Size() > 0 && fn_8004A6F0(level, point, camera))
+        fn_800D8FE0(level->renderGrid, &lbl_80303A38, &lbl_80303A44, point);
+    else if (!level->settings.flags)
+        fn_8004A99C(level, lbl_80303A38, lbl_80303A44);
+    RenderLists lists;
+    lists.normal = &lbl_80303A38;
+    lists.special = &lbl_80303A44;
+    return lists;
+}
+
+inline int Contains(const QuickVector<Region*>& regions, Region* const& region) {
+    Region** it = regions.first;
+    while (it != regions.last && *it != region)
+        ++it;
+    return it != regions.last;
+}
+
+inline CActor* PlayerAt(const Vector<CActor*>& players, int index) {
+    return index >= 0 && index < players.Size() ? players[index] : 0;
+}
+inline void AddPlayers(const Level* level, QuickVector<CActor*>& actors, const Box& box) {
+    for (int i = 0; i < level->players.Size(); ++i) {
+        CActor* player = PlayerAt(level->players, i);
+        if (player->IsSolid() && box.Touches(player->Bounds()))
+            actors.Add(player);
+    }
+}
+
+inline void AddMicrophone(Level* level, Microphone* microphone) {
+    if (microphone) {
+        Vector<Microphone*>& microphones = level->microphones;
+        if (fn_80225C54(microphones.first, microphones.last, microphone) == microphones.last)
+            fn_80225C88(&microphones, microphone);
+        SpawnNow(level, microphone, 0);
+    }
+}
+
 struct CameraReverseIterator {
     Camera** position;
     CameraReverseIterator() : position(0) {}
@@ -353,14 +566,14 @@ void fn_800488C0(Level* level) {
             AddMenuMicrophone__6CLevelFv(level);
     }
     if (FollowBehavior__13CJinxedCameraCFv(level) & 1)
-        fn_80042FBC(_g_Game, level->word44);
+        fn_80042FBC(_g_Game, level->fileName.data);
 }
 
 // CLevel::SetupWorldCollisionOctree
 void fn_800489C0(Level* level) {
     if (level->collision) {
         CollisionFile* file;
-        while (!(file = level->collision->file))
+        while (!(file = level->collision->collisionFile))
             lbl_802A6758();
         CollisionNode* node = file->nodes[0];
         if (node && node->kind == 4)
@@ -494,7 +707,7 @@ void fn_8004A414(Level* level, float seconds) {
     level->updateTime = levelSeconds;
     level->totalTime += levelSeconds;
     fn_800510C0(level, levelSeconds);
-    fn_8004AAF8(level, times);
+    fn_8004AAF8(level, timeKinds);
     fn_8005109C(level, levelSeconds);
     fn_8004FA04(level, levelSeconds);
     CParticleContainer_Update(level->particles);
@@ -622,9 +835,8 @@ void fn_8004AEA4(Level* level, const float* times, const QuickVector<CActor*>& a
         if (actor->DelayTime() > 0.0f) {
             fn_800C00D4(actor, times[actor->timeKind]);
         } else if (actor->active) {
-            int order = actor->updateOrder;
-            if (order != 0) {
-                if (order < 0)
+            if (actor->updateOrder != 0) {
+                if (actor->updateOrder < 0)
                     InsertByOrder(level->earlyActors, actor);
                 else
                     InsertByOrder(level->lateActors, actor);
@@ -734,6 +946,365 @@ void fn_8004B7E8(Level* level, Camera* camera) {
     level->renderCamera = 0;
 }
 
+// CLevel::RenderActors: outside of a portal, or in one
+void fn_8004B92C(Level* level, Camera* camera) {
+    if (!camera || !camera->portalPass) {
+        RenderLists lists = ListRendering(level, camera);
+        fn_8022599C(&level->renderingActors);
+        push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->renderingActors, 0);
+        CActor** next = lists.special->first;
+        int pending = 0;
+        pending = fn_8004BD08(level, next, *lists.special);
+        fn_80051430(level, pending);
+        fn_800E7A60(level->portals, camera);
+        pending = 0;
+        fn_80051430(level, pending);
+        fn_80051430(level, pending);
+        if (fn_8004BE60(level, *lists.normal))
+            pending = 1;
+        if (fn_800511E8(level, camera))
+            pending = 1;
+        _g_pMaterialManager->DeferredRender(1, 0);
+        pending = fn_8004BF88(level, next, *lists.special);
+        fn_80051430(level, pending);
+        pending = fn_8004C264(level, next, *lists.special);
+        CActor** end = level->renderedActors.End();
+        for (CActor** it = level->renderedActors.Begin(); it != end; ++it) {
+            if (*it)
+                fn_8005124C(level, *it);
+        }
+        swapActors(level->renderingActors, level->renderedActors);
+    } else {
+        RenderLists lists = ListRenderingInPortal(level, camera);
+        CActor** next = lists.special->first;
+        int pending = 0;
+        pending = fn_80051290(level, next, *lists.special);
+        fn_80051430(level, pending);
+        fn_800E7A60(level->portals, camera);
+        pending = 0;
+        fn_80051430(level, pending);
+        fn_80051430(level, pending);
+        if (fn_80051328(level, *lists.normal))
+            pending = 1;
+        if (fn_800511E8(level, camera))
+            pending = 1;
+        fn_80051430(level, pending);
+        pending = fn_80051390(level, next, *lists.special);
+    }
+}
+
+// CLevel::RenderInPortalActors by the PS2 list: the actors with an order below 0
+int fn_8004BD08(Level* level, CActor**& it, const QuickVector<CActor*>& actors) {
+    CActor** end = actors.last;
+    int rendered = 0;
+    while (it != end && (*it)->IsInPortal()) {
+        RenderActor(level, *it);
+        ++it;
+        rendered = 1;
+    }
+    return rendered;
+}
+
+// CLevel::RenderNormalActors
+int fn_8004BE60(Level* level, const QuickVector<CActor*>& actors) {
+    CActor** end = actors.last;
+    int rendered = 0;
+    for (CActor** it = actors.first; it != end; ++it) {
+        RenderActor(level, *it);
+        rendered = 1;
+    }
+    return rendered;
+}
+
+// CLevel::Render the actors with an order up to 9; those up to 4 without fog
+int fn_8004BF88(Level* level, CActor**& it, const QuickVector<CActor*>& actors) {
+    int rendered = 0;
+    fn_80051524(level);
+    _g_pMaterialManager->word12568 = 1;
+    CActor** end = actors.last;
+    while (it != end && (*it)->order <= 4) {
+        RenderActor(level, *it);
+        ++it;
+        rendered = 1;
+    }
+    fn_800514E0(level);
+    while (it != end && (*it)->order <= 9) {
+        RenderActor(level, *it);
+        ++it;
+        rendered = 1;
+    }
+    fn_80051430(level, rendered);
+    _g_pMaterialManager->word12568 = 0;
+    return rendered;
+}
+
+// CLevel::Render the rest of the actors
+int fn_8004C264(Level* level, CActor**& it, const QuickVector<CActor*>& actors) {
+    CActor** end = actors.last;
+    int rendered = 0;
+    while (it != end) {
+        RenderActor(level, *it);
+        ++it;
+        rendered = 1;
+    }
+    return rendered;
+}
+
+void CLevel_RenderAlphaTriangles(Level* level) {
+    if (lbl_8030A0B4) {
+        if (lbl_8030A8BC.enabled && lbl_8030A8BC.sortTriangles) {
+            Matrix4 toCamera;
+            CLevel_GetCurrentCameraMatrix(level, toCamera);
+            toCamera.InvertSRT();
+            CAlphaManager_SetBlinkingStatus(lbl_8030A0B4, lbl_8030A8BC.blinkTriangles);
+            fn_800F3F40(lbl_8030A0B4, toCamera);
+        } else {
+            lbl_8030A0B4->Clear();
+        }
+    }
+}
+
+void CLevel_RenderOverlays(Level* level, Camera*) {
+    if (_g_pFogManager)
+        _g_pFogManager->TurnOff();
+    lbl_80303A38.Clear();
+    fn_800D9040(level->renderGrid, &lbl_80303A38);
+    CActor** it = lbl_80303A38.first;
+    CActor** end = lbl_80303A38.last;
+    if (it != end) {
+        CMaterialManager_DeferredPreRender(_g_pMaterialManager);
+        CActor* actor = *it++;
+        actor->Render();
+        int order = actor->order;
+        float depth = actor->position.z;
+        while (it != end) {
+            CActor* next = *it;
+            int nextOrder = next->order;
+            float nextDepth = next->position.z;
+            if (nextOrder != order || nextDepth > depth) {
+                _g_pMaterialManager->DeferredRender(1, 1);
+                order = nextOrder;
+                depth = nextDepth;
+                CMaterialManager_DeferredPreRender(_g_pMaterialManager);
+            }
+            ++it;
+            next->Render();
+        }
+        _g_pMaterialManager->DeferredRender(1, 1);
+    }
+    if (Exists(level->visibility))
+        CVisibility_DrawPVSStats(level->visibility);
+}
+
+// CLevel::BeginRender: makes the camera's view the current one; a debug menu can change its field of view and limits
+void fn_8004C7D0(Level*, Camera* camera) {
+    if (camera) {
+        camera->BeginRender();
+        if (lbl_8030A8BC.changeFieldOfView || lbl_8030A8BC.changeLimits) {
+            View view;
+            view = camera->CurrentView();
+            if (lbl_8030A8BC.changeFieldOfView)
+                view.SetXFOV(lbl_8030A8BC.fieldOfView * 0.01745329f);
+            if (lbl_8030A8BC.changeLimits)
+                view.SetZLimits(lbl_8030A8BC.nearLimit, lbl_8030A8BC.farLimit);
+            fn_80005388(&view);
+        } else {
+            fn_80005388(&camera->CurrentView());
+        }
+    }
+}
+
+// CLevel::FindRegions: adds the regions that hold a point to a list
+int fn_8004D850(const Level* level, QuickVector<Region*>& regions, const Vector3& point, const Contacts* contacts, const Region* except) {
+    int count = 0;
+    if (level->limits) {
+        FixedVector<Region*, 1000> near;
+        const QuickVector<Region*>* candidates;
+        if (contacts) {
+            candidates = &contacts->regions;
+        } else {
+            fn_800D8D98(level->collisionGrid, &near, point, 128);
+            candidates = &near;
+        }
+        for (Region** it = candidates->first; it != candidates->last;) {
+            Region* region = *it++;
+            if (region->IsDamagedBy(128) && region->isRegion && region->active && region != except && region->collisionFile) {
+                ++lbl_8030A5D0.count;
+                Region* parent = region->group;
+                if (!parent) {
+                    if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !Contains(regions, region) && regions.last < regions.limit) {
+                        *regions.last = region;
+                        ++count;
+                        ++regions.last;
+                    }
+                } else if (parent->isRegion && parent->active) {
+                    int add = 0;
+                    if (!Contains(regions, parent) && ContainsPoint__7CRegionCFRC7vector3(parent, point))
+                        add = 1;
+                    if (add) {
+                        ++count;
+                        *regions.last = parent;
+                        ++regions.last;
+                    }
+                }
+            }
+        }
+    }
+    return count;
+}
+
+int fn_8004DA90(const Level* level, RegionList* regions, const Vector3& point, const Contacts* contacts, const Region* except) {
+    int count = 0;
+    if (level->limits) {
+        FixedVector<Region*, 1000> near;
+        const QuickVector<Region*>* candidates;
+        if (contacts) {
+            candidates = &contacts->regions;
+        } else {
+            fn_800D8D98(level->collisionGrid, &near, point, 128);
+            candidates = &near;
+        }
+        for (Region** it = candidates->first; it != candidates->last; ++it) {
+            Region* region = *it;
+            if (region->IsDamagedBy(128) && region->isRegion && region->active && region != except && region->collisionFile) {
+                ++lbl_8030A5D0.count;
+                Region* parent = region->group;
+                if (!parent) {
+                    if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !fn_80226034(regions, region)) {
+                        ++count;
+                        fn_80225428(regions, region);
+                    }
+                } else if (parent->isRegion && parent->active && !fn_80226034(regions, parent) &&
+                           ContainsPoint__7CRegionCFRC7vector3(parent, point)) {
+                    ++count;
+                    fn_80225428(regions, parent);
+                }
+            }
+        }
+    }
+    return count;
+}
+
+// CLevel::FindClosestBlockingCollisionFromSphere among the actors of a contact list
+int fn_8004E8CC(Level* level, Collision& closest, const ActorContacts* contacts, const CActor* except, int kinds, const Vector3& from,
+                const Vector3& to, float radius) {
+    ++level->collisionTest;
+    int found = 0;
+    if (kinds) {
+        const QuickVector<CActor*>& actors = contacts->actors;
+        for (CActor** it = actors.first; it != actors.last; ++it) {
+            CActor* actor = *it;
+            ++lbl_8030A4E0.count;
+            if (actor->collisionTest != level->collisionTest && actor != except && actor->IsSolid() && actor->IsDamagedBy(kinds)) {
+                Collision collision;
+                actor->collisionTest = level->collisionTest;
+                if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(actor, &collision, from, to, radius) &&
+                    (!found || collision < closest)) {
+                    closest = collision;
+                    found = 1;
+                }
+            } else {
+                ++lbl_8030A508.count;
+            }
+        }
+    }
+    return found;
+}
+
+// CLevel::FindClosestCollisionFromSphere among the actors near the path
+int fn_8004EAD8(Level* level, Collision& closest, const CActor* except, int kinds, const Vector3& from, const Vector3& to, float radius,
+                int flags) {
+    ++level->collisionTest;
+    int found = 0;
+    if (kinds) {
+        Box box;
+        Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(&box, from, radius, to);
+        FixedVector<CActor*, 1000> actors;
+        fn_8004FE84(level, actors, box, kinds);
+        for (CActor** it = actors.first; it != actors.last; ++it) {
+            CActor* actor = *it;
+            ++lbl_8030A4E0.count;
+            if (actor->collisionTest != level->collisionTest && actor != except && actor->IsSolid() && actor->IsDamagedBy(kinds) &&
+                box.Touches(actor->Bounds())) {
+                Collision collision;
+                actor->collisionTest = level->collisionTest;
+                if (fn_800D3C0C(actor, &collision, from, to, radius, flags) && (!found || collision < closest)) {
+                    closest = collision;
+                    found = 1;
+                }
+            } else {
+                ++lbl_8030A508.count;
+            }
+        }
+    }
+    return found;
+}
+
+// CLevel::DamageInRadius: around an actor or one of its hot points
+int fn_8004EDAC(Level* level, CActor* attacker, const float& radius, const float& nearDamage, const float& farDamage, const int& kinds,
+                int damageOthers, int damageAttacker, int hotPoint, int damageKind, const CActor* except) {
+    float squaredRadius = radius * radius;
+    int damaged = 0;
+    Vector3 center;
+    if (hotPoint != -1) {
+        Matrix4 matrix;
+        GetHotPoint__6CActorCFiR7matrix4(attacker, hotPoint, matrix);
+        center = matrix.Translation();
+    } else {
+        center = attacker->position;
+    }
+    for (DeepIteratorAll it(level->actors->First()); it.HasMore(); ++it) {
+        CActor* actor = *it;
+        if (actor->active && except != actor && actor->IsAlive() && (actor != attacker ? damageOthers : damageAttacker) &&
+            (kinds == 0 || actor->IsDamagedBy(kinds))) {
+            Vector3 toCenter;
+            toCenter = center - actor->position;
+            float squared = SquaredLength(toCenter);
+            if (squared <= squaredRadius) {
+                float amount = nearDamage;
+                if (farDamage != amount) {
+                    if (farDamage < amount)
+                        amount = (amount - farDamage) * ((squaredRadius - squared) / squaredRadius) + farDamage;
+                    else
+                        amount = (farDamage - amount) * (squared / squaredRadius) + amount;
+                }
+                DamageInfo damage(amount, damageKind, attacker, 0);
+                damaged = 1;
+                actor->TakeDamage(damage, 1);
+            }
+        }
+    }
+    return damaged;
+}
+
+// CLevel::DamageInRadius around a particle
+int fn_8004F024(Level* level, Particle* particle, const float& radius, const float& nearDamage, const float& farDamage, const int& kinds,
+                int, int, int damageKind, const CActor* except) {
+    float squaredRadius = radius * radius;
+    int damaged = 0;
+    for (DeepIteratorAll it(level->actors->First()); it.HasMore(); ++it) {
+        CActor* actor = *it;
+        if (actor->active && except != actor && actor->IsAlive() && (kinds == 0 || actor->IsDamagedBy(kinds))) {
+            Vector3 toCenter;
+            toCenter = particle->Position() - actor->position;
+            float squared = SquaredLength(toCenter);
+            if (squared <= squaredRadius) {
+                float amount = nearDamage;
+                if (farDamage != amount) {
+                    if (farDamage < amount)
+                        amount = (amount - farDamage) * ((squaredRadius - squared) / squaredRadius) + farDamage;
+                    else
+                        amount = (farDamage - amount) * (squared / squaredRadius) + amount;
+                }
+                DamageInfo damage(amount, damageKind, particle->Owner(), particle);
+                damaged = 1;
+                actor->TakeDamage(damage, 1);
+            }
+        }
+    }
+    return damaged;
+}
+
 // CLevel::ActivateRumble: the strength falls with the distance from a point, down to `falloff` at the radius
 void fn_8004F234(Level* level, float strength, float duration, float radius, float falloff, const Vector3& position) {
     float scaled = strength;
@@ -745,7 +1316,8 @@ void fn_8004F234(Level* level, float strength, float duration, float radius, flo
             if (squaredRadius == 0.0f) {
                 isNear = 1;
             } else {
-                Vector3 toPlayer = position - player->position;
+                Vector3 toPlayer;
+                toPlayer = position - player->position;
                 float squared = SquaredLength(toPlayer);
                 if (squared <= squaredRadius) {
                     isNear = 1;
@@ -758,8 +1330,11 @@ void fn_8004F234(Level* level, float strength, float duration, float radius, flo
                     }
                 }
             }
-            if (isNear && !_g_Game->clock->IsStopped(fn_800D24B4(player)))
-                fn_8008646C(fn_800D24B4(player), 0, _g_Game->clock->scale * _g_Game->clock->seconds * scaled, duration);
+            if (isNear) {
+                GameClock* clock = _g_Game->clock;
+                if (!clock->IsStopped(fn_800D24B4(player)))
+                    fn_8008646C(fn_800D24B4(player), 0, _g_Game->clock->scale * _g_Game->clock->seconds * scaled, duration);
+            }
         }
     }
 }
@@ -867,6 +1442,59 @@ void fn_8004FA04(Level* level, float) {
             }
             fn_8022609C(&level->expensiveTasks, level->expensiveTasks.Begin());
         }
+    }
+}
+
+// CLevel::AddMenuCamera: a camera that sees all of the level's screen proxy
+Camera* fn_8004FB04(Level* level) {
+    Camera* camera = fn_800DD8D8(__nw__FUi(1232));
+    SpawnNow(level, camera, 0);
+    if (level->screenProxy) {
+        CActor* proxy = level->screenProxy;
+        float distance = proxy->width * 10.0f;
+        float angle = x_atan__Ff(proxy->width * 0.5f / distance);
+        View view;
+        view.SetViewport(0, 0, CGame_ScreenWidth(_g_Game), CGame_ScreenHeight(_g_Game));
+        view.SetZLimits(1.0f, distance + 30.0f);
+        view.SetXFOV(angle + angle);
+        camera->view = view;
+        Vector3 eye = proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, distance));
+        fn_800DD9C0(camera, eye, proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, 0.0f)));
+    } else {
+        LogWarning__5CGameFPCce(_g_Game, "No screen proxy in menu level: %s", level->fileName.data);
+    }
+    camera->farDistance = 10000.0f;
+    return camera;
+}
+
+Microphone* AddMenuMicrophone__6CLevelFv(Level* level) {
+    Microphone* microphone = __ct__11CMicrophoneFPCcPCcPCc(__nw__FUi(624), "[Microphone]", 0, 0);
+    fn_8022593C(&level->microphones);
+    AddMicrophone(level, microphone);
+    CActor* proxy = level->screenProxy;
+    if (proxy) {
+        SetPosition__6CActorFRC7vector3(microphone, proxy->position);
+        SetRotations__6CActorFRC7radian3(microphone, proxy->Rotations());
+    }
+    return microphone;
+}
+
+// CLevel::FindActorsInBox: players, the level itself or, for other kinds, actors of the collision grid
+void fn_8004FE84(const Level* level, QuickVector<CActor*>& actors, const Box& box, int kinds) {
+    switch (kinds) {
+    case 8:
+        AddPlayers(level, actors, box);
+        break;
+    case 10:
+        AddPlayers(level, actors, box);
+        if (!(kinds & 2))
+            break;
+    case 2:
+        actors.Add(level->collision);
+        break;
+    default:
+        fn_800D8D38(level->collisionGrid, actors, box, kinds);
+        break;
     }
 }
 
