@@ -1030,7 +1030,7 @@ void fn_800D0350(Actor* self, PathFollower* follower) {
 
 // 0x800D0454 (284 bytes): CActor::SetupPath(const CPath*)
 void fn_800D0454(Actor* self, const Path* path) {
-    self->EndPath();
+    self->HandleNewPath(path);
     if (path) {
         if (!self->ReadFollower()) self->EditSpecialties()->follower.Set(new DefaultPathFollower);
         self->GetFollower()->SetPath(path);
