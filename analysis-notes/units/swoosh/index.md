@@ -59,6 +59,10 @@ levers: []
   - What is known: there was a test of the flag after `++next` with a body that compiled to nothing. What is a guess: the body. The likeliest one is the `next` of the second list, which the loop never needs.
   - The PS2 function has no trace of it.
 
+- 2026-12-23: **test build with the requested block and the unit linked: `verify_unit.py` 29/29, DOL SHA-1 OK.** The first link failed (ngcld code 99) for two reasons that have nothing to do with the
+  block: `.bss` 0x803093D4-0x803097F4 was not split, and `fn_800A9EB0` (the static initializer's entry) was local. Both are fixed (`splits.txt`, `"ctor"` in `sym_fixups.json`). The block was
+  taken out again: it waits for the project owner's decision.
+
 ## Blockers
 
 - `fn_800A8834` 107/136 (registers and two copies). Exact with a block that has no effect; waits for the owner's decision.
