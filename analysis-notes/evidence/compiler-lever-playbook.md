@@ -2153,3 +2153,14 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | An open function in a large file looks like library code | Look for a matched twin: compare the instructions without branch targets with all matched functions of the project. 43 open functions had one on 2026-12-24 | `engine_audio_render_context_suite` 245 to 271 of 294 |
 | The code is exact but the frame is 8 bytes too small for each saved float register | `-mps-float` | `fn_8018F87C`, `fn_801690A8` |
 | A constant used early in a function is stored after all others | A named constant (`extern const float k;`) defined after the function | `fn_801E8C94` (constant order) |
+| `check.py` says exact, but `verify_unit.py` reports `R_PPC_REL14` differences | `check.py` does not compare branch targets. Run `python3 tools/match/branches.py UNIT`. Cause found twice: a search loop (`found`, then `if (!found)`) in an inline function; written in the function itself (with the use of the result inside the `if`), its exit jumps to the end | `AddPassenger`, `fn_800CC4C8`, `fn_800CC600` |
+| Two saved registers are swapped | Priority is log2(refs) * refs / length, and counts references before later passes remove them. One more reference: a nested conditional with the default written twice (`a ? (a->b ? a->b->n : D) : D`), or a virtual call that also takes the parameter (still in `r4`, so no instruction) | `fn_800CC758`, `fn_800D0454` |
+| Order of the loads and `fsubs`/`fadds` of a vector sum on a member | Name the member first: `const Vector3& from = self->position; m.Add(target - from);` | `fn_800D12E8`, `FindPartCollisionToActor`, `SpawnParticle` |
+| A parameter from the stack is loaded one place too late | Declare it `const int` | `SpawnParticle` 658/658 |
+| The store of a local passed by `const&` comes too early | Evaluate the other arguments into locals first | `fn_800CD740` |
+| An 8-byte temporary gets a later stack slot than retail and is stored through a pointer | The class has a copy constructor (declare it), so the value never lives in a register. A destructor called through a saved register: the object is the member of a wrapper class | `fn_800CF90C` |
+| `li r0,1; cmpwi r0,0` stays although the value is known | One more conditional: `HasCollision() ? 1 : 0` around the inline test | `RefreshWorldSphere` |
+| `addi rN,r1,8` for an iterator that retail addresses directly | Write the step in the `for` line instead of calling `operator++` | `fn_800CCB48` |
+| Stack addresses of a struct copy: `lwz N(r1)` or through a pointer | One more inline level folds the address; one less keeps the pointer | `fn_800CE2AC`, `fn_800CFA18` |
+| `li 1` before `andi.` | `(settings & mask) ? 1 : 0` instead of two `return` | `fn_800D1EE8` |
+| Address of a global object is taken before the call that computes its constructor argument | Placement construction: `new (&global) Cosine(f())` | `fn_800D20B0` |

@@ -583,16 +583,6 @@ CBehaviours* SetBehaviours__6CActorFv(Actor* self) {
     return self->EditSpecialties()->behaviours;
 }
 
-inline int IsPassenger(const Actor* self, const Actor* actor) {
-    int found = 0;
-    Actor* passenger = self->FindPassenger();
-    while (!found && passenger) {
-        found = passenger == actor;
-        passenger = passenger->FindNextPassenger();
-    }
-    return found;
-}
-
 // 0x800CD3B0 (184 bytes): AddPassenger__6CActorFP6CActor
 void AddPassenger__6CActorFP6CActor(Actor* self, Actor* actor) {
     if (actor) {
@@ -816,7 +806,6 @@ void GetCollisionHotPoint__6CActorCFiR7matrix4(const Actor* self, int number, Ma
 }
 
 extern int lbl_80309C00;
-extern const char lbl_80267AB8[];
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 
 // 0x800CF5B0 (424 bytes): CreateModeTableLookup__6CActorFv
@@ -849,7 +838,7 @@ void CreateModeTableLookup__6CActorFv(Actor* self) {
                             found = 1;
                         }
                     }
-                    if (!found) Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80267AB8, type->geometryName.c_str(), mode->name);
+                    if (!found) Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Actor '%s' Mode '%s' was not found\n", type->geometryName.c_str(), mode->name);
                 }
                 mode = next;
             }
