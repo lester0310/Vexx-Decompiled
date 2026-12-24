@@ -404,19 +404,19 @@ const ModeAnimation* fn_800CC600(const Actor* self, const ModeInfo* info) {
     if (info && info->id && self->type && self->type->modes.IsFilled()) {
         ModeAnimations* animations = self->FindAnimations(info);
         if (animations) {
-            const Range<ModeAnimation>& list = animations->animations;
-            const ModeAnimation* end = list.end();
-            unsigned count = list.Count();
+            const ModeAnimation* end = animations->animations.end();
+            unsigned count = animations->animations.Count();
             if (count > 1) {
+                const ModeAnimation* it;
                 float total = 0.0f;
-                for (const ModeAnimation* it = list.begin(); it != end; ++it) total += it->weight;
+                for (it = animations->animations.begin(); it != end; ++it) total += it->weight;
                 float choice = x_frand__Fff(0.0f, total);
-                for (const ModeAnimation* it = list.begin(); it != end && !result; ++it) {
+                for (it = animations->animations.begin(); it != end && !result; ++it) {
                     choice -= it->weight;
                     if (choice <= 0.0f) result = it;
                 }
             } else if (count == 1) {
-                result = list.begin();
+                result = animations->animations.begin();
             }
         }
     }
