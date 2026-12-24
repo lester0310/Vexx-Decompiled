@@ -16,6 +16,11 @@ struct ListLink { ListLink* next; ListLink* previous; };
 struct Item4 { int a; };
 struct Item8 { int a, b; };
 struct Item12 { int a[3]; };
+// The same item with a copy constructor: the copies then go field by field.
+struct CopiedItem12 {
+    int a, b, c;
+    CopiedItem12(const CopiedItem12& other) : a(other.a), b(other.b), c(other.c) {}
+};
 struct Item24 { int a[6]; };
 struct Item36 { int a[9]; };
 class CGameClassAllocator {
@@ -83,6 +88,20 @@ inline ListPosition ItemList::erase(ListPosition position) {
         unlink(entry);
     }
     return ListPosition(place);
+}
+// The same, for the copies that keep the position in one variable.
+inline ListPosition eraseLink(ItemList* self, ListLink* position) {
+    ListLink* entry = position;
+    if (entry != &self->root) {
+        position = position->next;
+        ListLink* next = entry->next;
+        ListLink* previous = entry->previous;
+        next->previous = previous;
+        previous->next = next;
+        --self->count;
+        x_std::deallocate(entry);
+    }
+    return ListPosition(position);
 }
 struct ListAnchor {
     x_std::allocator alloc;
@@ -263,7 +282,7 @@ void fn_801AA608(void*, int, int, int);
 void fn_801AA670(void*, int, int, int);
 void fn_80208A08(void*, int, int, int);
 void fn_80248C64();
-void fn_8024DEBC(Argument0_fn_8024E4F4*, int, int, int);
+void fn_8024DEBC(x_std::vector<Item8>*, unsigned int index, unsigned int count, const Item8& value);
 void sym_dt__Q220CNamedItemSearchTree5CNodeFv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*, int);
 }
 
@@ -319,6 +338,7 @@ void fn_80246570(x_std::vector<Item4>* self, int flags) {
 extern "C" {
 // 0x8024660C (292 bytes): fn_8024660C
 void fn_8024660C(x_std::vector<Item4>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -350,6 +370,7 @@ void fn_8024685C(IntVector* self) { self->pop_back(); }
 extern "C" {
 // 0x8024686C (912 bytes): fn_8024686C
 void fn_8024686C(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -384,6 +405,7 @@ void fn_80246CD4(x_std::vector<Item8>* self, int flags) {
 extern "C" {
 // 0x80246D70 (912 bytes): fn_80246D70
 void fn_80246D70(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -602,6 +624,7 @@ void fn_80247A80(x_std::vector<Item4>* self, int flags) {
 extern "C" {
 // 0x80247B1C (292 bytes): fn_80247B1C
 void fn_80247B1C(x_std::vector<Item4>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -642,6 +665,7 @@ void fn_80247D2C(x_std::vector<char>* self, int flags) {
 extern "C" {
 // 0x80247DC0 (320 bytes): fn_80247DC0
 void fn_80247DC0(x_std::vector<Item12>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -654,6 +678,7 @@ void fn_80247F00() {
 extern "C" {
 // 0x80248020 (772 bytes): fn_80248020
 void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -732,6 +757,7 @@ Item12* fn_80248568(Item12* first, Item12* last, const int& value) {
 extern "C" {
 // 0x8024859C (1056 bytes): fn_8024859C
 void fn_8024859C(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -822,6 +848,7 @@ void fn_80248C8C(x_std::vector<Item4>* self, int flags) {
 extern "C" {
 // 0x80248D28 (292 bytes): fn_80248D28
 void fn_80248D28(x_std::vector<Item4>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -853,6 +880,7 @@ void fn_80248EF4(x_std::vector<Item16>* self) { self->clear(); }
 extern "C" {
 // 0x80248F2C (316 bytes): fn_80248F2C
 void fn_80248F2C(x_std::vector<Item16>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -971,7 +999,7 @@ ListPosition fn_8024ADC4(ItemList* self, ListPosition position, const int& value
 
 extern "C" {
 // 0x8024AE60 (140 bytes): fn_8024AE60
-ListPosition fn_8024AE60(ItemList* self, ListPosition position) { return self->erase(position); }
+ListPosition fn_8024AE60(ItemList* self, ListPosition position) { return eraseLink(self, position.position); }
 }
 
 extern "C" {
@@ -1017,6 +1045,7 @@ void fn_8024B034(x_std::vector<Item12>* self) { self->clear(); }
 extern "C" {
 // 0x8024B078 (984 bytes): fn_8024B078
 void fn_8024B078(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -1062,6 +1091,7 @@ void fn_8024B56C(x_std::vector<Item4>* self, int flags) {
 extern "C" {
 // 0x8024B608 (292 bytes): fn_8024B608
 void fn_8024B608(x_std::vector<Item4>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -1103,6 +1133,7 @@ void fn_8024B818() {
 extern "C" {
 // 0x8024B8B8 (316 bytes): fn_8024B8B8
 void fn_8024B8B8(x_std::vector<Item16>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -1151,6 +1182,7 @@ void fn_8024BB58() {
 extern "C" {
 // 0x8024BB5C (840 bytes): fn_8024BB5C
 void fn_8024BB5C(x_std::vector<Item4>* self, unsigned int index, unsigned int count, const Item4& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -1192,6 +1224,7 @@ void fn_8024C008(x_std::vector<Item12>* self) { self->clear(); }
 extern "C" {
 // 0x8024C04C (320 bytes): fn_8024C04C
 void fn_8024C04C(x_std::vector<Item12>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -1203,12 +1236,14 @@ void fn_8024C18C(x_std::vector<Item12>* self) { self->clear(); }
 extern "C" {
 // 0x8024C1D0 (320 bytes): fn_8024C1D0
 void fn_8024C1D0(x_std::vector<Item12>* self, unsigned int count) {
+    reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->reserve(count);
 }
 }
 
 extern "C" {
 // 0x8024C310 (300 bytes): fn_8024C310
 void fn_8024C310(x_std::vector<Item8>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -1263,7 +1298,7 @@ void fn_8024C654(ItemList* self, const int& value) { self->pushBack(value); }
 
 extern "C" {
 // 0x8024C6E4 (140 bytes): fn_8024C6E4
-ListPosition fn_8024C6E4(ItemList* self, ListPosition position) { return self->erase(position); }
+ListPosition fn_8024C6E4(ItemList* self, ListPosition position) { return eraseLink(self, position.position); }
 }
 
 extern "C" {
@@ -1274,12 +1309,13 @@ unsigned int fn_8024C770(const ItemList* self) { return self->count; }
 extern "C" {
 // 0x8024C778 (984 bytes): fn_8024C778
 void fn_8024C778(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
+    reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->insert(index, count, reinterpret_cast<const CopiedItem12&>(value));
 }
 }
 
 extern "C" {
 // 0x8024CB50 (180 bytes): fn_8024CB50
-Item12* fn_8024CB50(x_std::vector<Item12>* self, Item12* position) { return self->erase(position); }
+Item12* fn_8024CB50(x_std::vector<Item12>* self, Item12* position) { return reinterpret_cast<Item12*>(reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->erase(reinterpret_cast<CopiedItem12*>(position))); }
 }
 
 extern "C" {
@@ -1872,6 +1908,7 @@ void fn_8024D4F0(x_std::vector<Item8>* self, int flags) {
 extern "C" {
 // 0x8024D58C (1212 bytes): fn_8024D58C
 void fn_8024D58C(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -1892,19 +1929,28 @@ void fn_8024DA48(x_std::vector<Item24>* self, unsigned int count, const Item24& 
 
 extern "C" {
 // 0x8024DAD0 (840 bytes): fn_8024DAD0
-void fn_8024DAD0() {
+void fn_8024DAD0(x_std::vector<Item4>* self, unsigned int index, unsigned int count, const Item4& value) {
+    self->insert(index, count, value);
 }
 }
 
 extern "C" {
 // 0x8024DE18 (164 bytes): fn_8024DE18
-void fn_8024DE18() {
+void fn_8024DE18(x_std::vector<Item4>* self, unsigned int count, int value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->erase(0, length);
+    else if (count > length)
+        fn_8024DAD0(self, length, count - length, reinterpret_cast<const Item4&>(value));
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
 extern "C" {
 // 0x8024DEBC (912 bytes): fn_8024DEBC
-void fn_8024DEBC() {
+void fn_8024DEBC(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -1967,7 +2013,8 @@ IntVector* fn_8024E430(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024E458 (156 bytes): fn_8024E458
-void fn_8024E458() {
+Item8* fn_8024E458(x_std::vector<Item8>* self, Item8* position) {
+    return self->erase(position);
 }
 }
 
@@ -1975,7 +2022,7 @@ extern "C" {
 // 0x8024E4F4 (80 bytes): fn_8024E4F4
 int fn_8024E4F4(Argument0_fn_8024E4F4* argument0, int argument1, int argument2) {
     int value18 = argument0->field4;
-    fn_8024DEBC(argument0, argument1 - value18 >> 3, 1, argument2);
+    fn_8024DEBC(reinterpret_cast<x_std::vector<Item8>*>(argument0), argument1 - value18 >> 3, 1, *reinterpret_cast<const Item8*>(argument2));
     return argument0->field4 + (argument1 - value18 >> 3 << 3);
 }
 }
@@ -1993,12 +2040,13 @@ void fn_8024E54C(Object3* self, unsigned short value) { self->field4 = value; }
 extern "C" {
 // 0x8024E554 (984 bytes): fn_8024E554
 void fn_8024E554(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
+    self->insert(index, count, value);
 }
 }
 
 extern "C" {
 // 0x8024E92C (180 bytes): fn_8024E92C
-Item12* fn_8024E92C(x_std::vector<Item12>* self, Item12* position) { return self->erase(position); }
+Item12* fn_8024E92C(x_std::vector<Item12>* self, Item12* position) { return reinterpret_cast<Item12*>(reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->erase(reinterpret_cast<CopiedItem12*>(position))); }
 }
 
 extern "C" {
@@ -2044,6 +2092,7 @@ void fn_8024EC3C(x_std::vector<Item4>* self, int flags) {
 extern "C" {
 // 0x8024ECD8 (292 bytes): fn_8024ECD8
 void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -2212,6 +2261,7 @@ void fn_8024F35C(x_std::vector<Item4>* self, int flags) {
 extern "C" {
 // 0x8024F3F8 (292 bytes): fn_8024F3F8
 void fn_8024F3F8(x_std::vector<Item4>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 

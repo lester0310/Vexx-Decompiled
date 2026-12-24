@@ -13,3 +13,6 @@ updated: 2026-12-24
 - 2026-12-24: 22 to about 230 of 294 (instructions compared one by one). Most of the unit is separate copies of the members of `x_std::vector` and `x_std::list`
   for elements of different sizes, and accessors of drawing objects. `src/game/x_vector.hpp` gives the vector members directly. Element types and the
   objects behind the accessors are only known by size, offset and kind. Open: `fn_8024CB50` (registers), the copies with reallocation, and the longer functions.
+- 2026-12-24: 245 to 271 of 294. The empty bodies of the vector functions were twins of functions that already match in other units: `reserve`, `insert` and `erase` of `x_vector.hpp`.
+  Other finds: `CopiedItem12` (a copy constructor makes the copies of 12-byte items go field by field), `eraseLink` for the list copies that keep the position in one variable.
+  Still open and close: `fn_80248020` (28 differ), `fn_8024CB50` and `fn_8024E92C` (11, register order in `erase` of 12-byte items). The rest has no body yet.

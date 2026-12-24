@@ -30,10 +30,10 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
 - [ ] countdown_display_create | 96.0% | 0/1 fn | 1.0 KB | next: `fn_801E6F30` 96.0% (1.0 KB) | PS2 name: `CCountdownDisplay::CCountdownDisplay` (high)
 - [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
+- [ ] engine_audio_render_context_suite | 74.6% | 271/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] bosses_yabu_final_encounter | 60.0% | 154/184 fn | 10.3 KB | next: `Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode` 9.1% (44 B)
-- [ ] engine_audio_render_context_suite | 36.8% | 245/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] scene_post_processing_sounds_suite | 10.7% | 20/58 fn | 16.2 KB | next: `fn_8007E9D4` 5.0% (80 B) | PS2 name: `CSoundInfo::CSoundInfo` (high)
 - [ ] scene_level_management_suite | 9.4% | 82/227 fn | 55.4 KB | next: `fn_800445E0` 33.3% (12 B)
