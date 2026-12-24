@@ -24,7 +24,7 @@ def functions(p):
         m = re.match(r'[0-9a-f]+ <(.*)>:', l)
         if m: f = m[1]; out[f] = []; continue
         m = re.match(r'\s*[0-9a-f]+:\t(?:[0-9a-f]{2} ){4}\t(\S+)', l)
-        if m: out[f].append([m[1], None]); continue
+        if m: out[f].append([m[1].rstrip('+-'), None]); continue
         m = re.search(r'R_PPC_ADDR16_LO\s+(\S+)', l)
         if m and f and out[f]: out[f][-1][1] = m[1]
     return out
