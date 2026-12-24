@@ -78,6 +78,10 @@ public:
 class strings : public vector_base<string*> {};
 }
 
+template <class T> inline void DeleteAll(T first, T last) {
+    for (; first != last; ++first)
+        delete *first;
+}
 class CGameClassAllocator {
 public:
     void* operator new(uint size);
@@ -208,7 +212,7 @@ public:
     TResourceHandle(const TResourceHandle& other) : id(other.id), manager(other.manager) { manager->AddReference(id); }
     ~TResourceHandle() { manager->RemoveReference(id); }
     TResourceHandle& operator=(const TResourceHandle& other) {
-        if (this != &other) {
+        if (&other != this) {
             manager->RemoveReference(id);
             manager = other.manager;
             id = other.id;
@@ -321,6 +325,7 @@ public:
 struct BitmapRequest {
     CBaseTexture* texture;
     int index;                              // 4
+    ~BitmapRequest() {}
     BitmapRequest(CBaseTexture* texture_, int index_) : texture(texture_), index(index_) {}
 };
 
@@ -415,6 +420,7 @@ public:
             return stages[i].texture;
         return -1;
     }
+    CBaseTextureStage* TextureStage(int i) const { if (i >= 0 && i < stageCount && stages) return &stages[i]; return 0; }
     inline void SetTextureIndex(int i, int texture);
 };
 
@@ -447,6 +453,9 @@ public:
     void Initialize();
     void SetDefault();
     void SetTextureIndex(int stage, int i, int texture);
+    CBaseRenderStage* Stage(int i) const {
+return i < stageCount ? stages[i] : 0;
+    }
     bool HasFlag(uint mask) const { return (flags & mask) != 0; }
 };
 
@@ -491,6 +500,8 @@ public:
     signed char unknown74;
     signed char unknown75;
     int unknown76[3];
+
+    CDeferredClient() { fn_8003C3E8(this, 0, sizeof(CDeferredClient)); }
 };
 class CDeferredClients : public x_std::vector_base<CDeferredClient> {
 public:
@@ -535,9 +546,13 @@ struct RenderSettings {
     RenderSettings() : unknown0(4), unknown4(4), unknown8(4) {}
 };
 
-class CMaterialManager {
+// The first data of the manager; nothing that is known reads it.
+struct MaterialManagerBase {
+    int unknown0, unknown4, unknown8, unknown12;
+    MaterialManagerBase() : unknown0(0), unknown4(0), unknown8(0), unknown12(0) {}
+};
+class CMaterialManager : public MaterialManagerBase {
 public:
-    int unknown0[4];
     CBaseTexture* textures[1280];           // 16
     CBaseMaterial* materials[1824];         // 5136
     CShaders shaders;                       // 12432
@@ -561,7 +576,12 @@ public:
     int clientMaterial;                     // 12564
     int unknown12568[2];
     uint64 staticDistortion;                // 12576
-    int unknown12584[6];
+    int unknown12584;                       // four shaders or materials, -1: none
+    int unknown12588;
+    int unknown12592;
+    int unknown12596;
+    int unknown12600;
+    int unknown12604;
     RenderSettings settings;                // 12608
     // 12620: table of virtual functions
 

@@ -334,15 +334,18 @@ void CBaseMaterial::SetDefault() {
         stage->stages[0].Initialize();
 }
 
-// 0x80072914 (348 bytes). Incomplete: the lists, tables and later fields are not initialized yet.
-CMaterialManager::CMaterialManager() {
-    textureCount = 0;
-    materialCount = 0;
-    firstKilled = -1;
-    activeStageCount = -1;
-    defaultMaterial = -1;
-    defaultTexture = -1;
-    unknown12504 = 45.0f;
+// 0x80072914 (348 bytes)
+CMaterialManager::CMaterialManager()
+    : textureCount(0), materialCount(0), firstKilled(-1), activeStageCount(-1), defaultMaterial(-1), defaultTexture(-1),
+      unknown12504(45.0f), opaqueMaterials(0), transparentMaterials(0), minimumOrder(0x7FFFFFFF), matrixCount(0), clientCount(0),
+      client(0), clientMaterial(0), staticDistortion(0), unknown12600(-1), unknown12604(-1) {
+    x_memset(textures, 0, sizeof(textures));
+    x_memset(materials, 0, sizeof(materials));
+    clients.resize(2048, CDeferredClient());
+    unknown12584 = -1;
+    unknown12588 = -1;
+    unknown12592 = -1;
+    unknown12596 = -1;
 }
 
 // 0x80072A70 (280 bytes)
@@ -408,24 +411,12 @@ int CMaterialManager::AllTexturesLoaded(CMaterialList* list) {
 #pragma interface
 
 // 0x80074588 (108 bytes)
-inline CBaseTexture::CBaseTexture(CMeshResource* resource) : timer(0) {
-    bitmapCount = 0;
-    format = 0;
-    unowned = 0;
-    references = 0;
-    bitmaps = 0;
-    meshResource = resource;
-}
+inline CBaseTexture::CBaseTexture(CMeshResource* resource)
+    : timer(0), bitmapCount(0), format(0), unowned(0), references(0), bitmaps(0), meshResource(resource) {}
 
 // 0x800745F4 (132 bytes)
-inline CBaseTexture::CBaseTexture(x_bitmap* bitmap) : name("<unowned>"), timer(0) {
-    bitmapCount = 1;
-    format = 0;
-    unowned = 1;
-    references = 0;
-    bitmaps = bitmap;
-    meshResource = 0;
-}
+inline CBaseTexture::CBaseTexture(x_bitmap* bitmap)
+    : name("<unowned>"), timer(0), bitmapCount(1), format(0), unowned(1), references(0), bitmaps(bitmap), meshResource(0) {}
 
 // 0x80074678 (184 bytes)
 inline x_bitmap* CBaseTexture::Bitmap(int index) { return ReadyBitmap(index); }
@@ -491,9 +482,7 @@ inline CBaseMaterial::CBaseMaterial(int id_) {
 
 // 0x80074A20 (152 bytes)
 inline CBaseMaterial::~CBaseMaterial() {
-    CBaseRenderStage** end = stages + stageCount;
-    for (CBaseRenderStage** stage = stages; stage != end; ++stage)
-        delete *stage;
+    DeleteAll(stages, stages + stageCount);
 }
 
 // 0x80074AB8 (60 bytes)
@@ -528,9 +517,7 @@ inline void CBaseMaterial::ComputeSortKey() { sortKey = 0; }
 
 // 0x80074CA0 (212 bytes)
 inline CMaterialManager::~CMaterialManager() {
-    CBaseMaterial** end = materials + materialCount;
-    for (CBaseMaterial** material = materials; material != end; ++material)
-        delete *material;
+    DeleteAll(materials, materials + materialCount);
 }
 
 // 0x80074D74 (84 bytes)
@@ -546,10 +533,7 @@ inline void CMaterialManager::SetupDefaultMaterial() {
     defaultMaterial = -1;
     defaultMaterial = LoadImageFile(path, 0, 0);
     CBaseMaterial* material = materials[defaultMaterial];
-    CBaseRenderStage* stage = 0;
-    if (0 < material->stageCount)
-        stage = material->stages[0];
-    defaultTexture = stage->GetTextureIndex(0);
+    defaultTexture = material->Stage(0)->GetTextureIndex(0);
 }
 
 // 0x80074E70 (36 bytes)
@@ -631,12 +615,10 @@ inline CBaseTexture* CMaterialManager::GetBaseTextureFromMaterial(int material, 
 
 // 0x80075208 (120 bytes)
 inline CBaseTextureStage* CMaterialManager::GetBaseTextureStageFromMaterial(int material, int stage, int i) const {
-    if (material >= 0 && materials[material] && stage >= 0 && stage < materials[material]->stageCount) {
-        CBaseRenderStage* renderStage = materials[material]->stages[stage];
-        if (i >= 0 && i < renderStage->stageCount && renderStage->stages)
-            return &renderStage->stages[i];
-    }
-    return 0;
+    CBaseTextureStage* result = 0;
+    if (material >= 0 && materials[material] && stage >= 0 && stage < materials[material]->stageCount)
+        result = materials[material]->stages[stage]->TextureStage(i);
+    return result;
 }
 
 // 0x80075280 (72 bytes)
