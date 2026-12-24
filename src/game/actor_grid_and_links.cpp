@@ -123,8 +123,8 @@ void fn_800CB534(Actor* self, Actor& other) {
 void fn_800CB61C(Actor* self, short cause, Actor* from, const void* data) {
     if (self->HasLinks() && self->links->Handles(cause))
         fn_80056EB0(self->links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
-    CLinks* links = self->TypeLinks();
-    if (links && links->Handles(cause))
+    CLinks* links;
+    if (self->type && (links = self->type->GetLinks()) != 0 && links->Handles(cause))
         fn_80056EB0(links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
 }
 
@@ -139,8 +139,8 @@ void SetAnimationLinksList__6CActorFP19CAnimationLinksList(Actor* self, Animatio
 // 0x800CB864 (316 bytes): CActor::SetHealth(float, int, int)
 void fn_800CB864(Actor* self, float value, int isLimited, int notify) {
     if (!self->health) self->AddHealthInfo();
-    int wasDead = self->IsDead();
     Health* health = self->health;
+    int wasDead = self->IsDead();
     health->current = Larger(value, 0.0f);
     if (isLimited) health->current = Smaller(health->current, self->MaximumHealth());
     if (self->active && notify && self->IsDead() && !wasDead) self->HandleDeath();
@@ -634,7 +634,7 @@ void fn_800CFB38(Actor* self, float time) {
                 Destroy(*it);
                 it = self->connections->channels.erase(it);
             } else {
-                self->DriveChannel(*it++, time);
+                self->DriveChannel(connection, time), ++it;
             }
         }
     }
@@ -803,8 +803,8 @@ void fn_800D11F8(Actor* self) {
         if (self->IsPrivate(0x100000) && self->type) {
             const Bounds& bounds = self->type->bounds;
             const Vector3& low = bounds.low;
-            float lowSquare = low.x * low.x + low.y * low.y + low.z * low.z;
             float highSquare = (bounds.high.x * bounds.high.x + bounds.high.y * bounds.high.y + bounds.high.z * bounds.high.z) * 0.25f;
+            float lowSquare = low.x * low.x + low.y * low.y + low.z * low.z;
             float lowLength = x_sqrt__Ff(lowSquare);
             float radius = x_sqrt__Ff(highSquare) + lowLength;
             if (radius > self->collision->radius) self->collision->radius = radius;
