@@ -213,7 +213,9 @@ struct CAutomaticPortalState {
 };
 
 struct CNearbyActorInfo { int isInFront; float distance; };     // INFERRED members
+extern "C" void __dl__19CGameClassAllocatorPv(void*);
 struct CNearbyActorList {                                       // x_std::list
+    void operator delete(void* memory) { __dl__19CGameClassAllocatorPv(memory); }
     struct Node { Node* next; };
     struct iterator {
         Node* node;
@@ -235,7 +237,6 @@ struct CNearbyActorList {                                       // x_std::list
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
 struct CNearbyActors : CNearbyActorList {
     CNearbyActors() : CNearbyActorList(Allocator()) {}
-    ~CNearbyActors() {}
 };
 
 struct CSnapshotEffectBase { char pad0[32]; };
