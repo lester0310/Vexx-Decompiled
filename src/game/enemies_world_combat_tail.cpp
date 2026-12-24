@@ -1023,11 +1023,11 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
         fn_801FEF00(g_Materials, lights, &moved, 2);
     }
     for (int i = 0; i < resource->chunkCount; ++i) {
+        const MeshChunk& chunk = resource->chunks[i];
         int flags = 0;
         if ((g_Game->renderFlags & 0x50000) != 0x50000)
             flags = 4;
-        const MeshChunk& chunk = resource->chunks[i];
-        int material = resource->materials.GetMaterial(chunk.material);
+        int material = GetListedMaterial(resource->materials, chunk.material);
         const CAnimTimer* timer = self->timers.Get(chunk.material);
         self->clients[i].type = 2;
         self->clients[i].resource = resource;
@@ -1036,10 +1036,7 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
             fn_80073B48(g_Materials, &self->clients[i], self->unknown84);
         else
             fn_80073B48(g_Materials, &self->clients[i], material);
-        g_Materials->client->unknown75 = 0;
-        g_Materials->client->unknown76[0] = (int)lights;
-        g_Materials->client->unknown76[1] = 0;
-        g_Materials->client->unknown76[2] = 0;
+        g_Materials->SetClientLights(0, lights, 0, 0);
         g_Materials->client->unknown28 = time;
         g_Materials->client->unknown32 = (int)timer;
         g_Materials->client->flags = flags;

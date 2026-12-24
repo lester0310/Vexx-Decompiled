@@ -532,6 +532,12 @@ public:
             overlay = 1;
         return overlay;
     }
+    void SetClientLights(int count, LightSet* lights, int unknown80, int unknown84) {
+        client->unknown75 = count;
+        client->unknown76[0] = (int)lights;
+        client->unknown76[1] = unknown80;
+        client->unknown76[2] = unknown84;
+    }
     int GetBlendMode(int i) const { return i >= 0 && materials[i] ? materials[i]->blendMode : 0; }
     void ApplyAlpha(int material, float value) {
         if (material >= 0 && material <= materialCount) {
@@ -1145,12 +1151,17 @@ struct DynamicMeshClient {
     u8* vertices;                           // 8
     void Render(int chunk) const;
 };
+inline int GetListedMaterial(const CMaterialList& list, int i) {
+    if (i < 0)
+        return -1;
+    return list.entries[i].material;
+}
 class MeshTimers : public CAnimTimers {
 public:
     CAnimTimer* Get(int i) const { 
         CAnimTimer* timer = 0;
         if (i < size() && i >= 0)
-            timer = first[i];
+            timer = (*this)[i];
         return timer;
     }
 };
