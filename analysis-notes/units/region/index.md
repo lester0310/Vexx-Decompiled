@@ -31,3 +31,4 @@ levers: [deferred-inline, accessor-const-reference, float-locals]
 - PS2 listing: `python3 tools/names/ps2_disasm.py --funcs build/GJXP51/tmp/ps2f.tsv ApplyTo__7CRegionFR6CActorfR7vector3f`.
 
 INFERRED: most member names in `region_types.hpp`, the effect type names, `CActorBody::area`, and `CActorMethods::ApplyRank`.
+- 2026-12-23 (night/matching-progress): fn_800EB278 34/38 — .rodata only. .rodata is 1784 vs retail 1824 bytes: tail packing differs (retail pads a 1.0f + 12 zero bytes at 0x6f0-0x720; ours packs two 1.0f at 0x6e4/0x6ec). CProperty records are otherwise identical (string-pointer encoding 0 vs section offset). Not a per-function fix.
