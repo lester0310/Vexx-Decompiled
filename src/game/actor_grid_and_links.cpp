@@ -183,7 +183,7 @@ void fn_800CBBA0(Actor* self, float time) {
     } else {
         self->EditTimers()->hold = time;
         self->DriveByMachine();
-        if (self->GetMover()) self->GetMover()->SetPosition(self->position);
+        if (self->ReadMover()) self->GetMover()->SetPosition(self->position);
         if (!wasHeld) self->HandleHold();
     }
 }
@@ -212,8 +212,8 @@ void fn_800CBEBC(Actor* self) {
 
 // 0x800CBFD4 (232 bytes): CActor::TurnOn()
 void fn_800CBFD4(Actor* self) {
-    if (self->GetCounters()) self->PassCounters()->Enable(0);
-    if (self->Follower()) self->Follower()->TurnOn();
+    if (self->ReadCounters()) self->GetCounters()->Enable(0);
+    if (self->ReadFollower()) self->GetFollower()->TurnOn();
     if (!self->isOn) {
         self->isOn = 1;
         self->HandleEvent(44, 0, 0);
@@ -223,10 +223,10 @@ void fn_800CBFD4(Actor* self) {
 // 0x800CC0BC (804 bytes): CActor::Reset()
 void fn_800CC0BC(Actor* self) {
     if (self->pendingLinks) fn_8023EDA0(self->pendingLinks);
-    if (self->Follower()) self->Follower()->Reset(1);
-    if (self->GetMover()) {
-        self->SetPosition(self->GetMover()->start);
-        if (self->specialties->mover->isHeld) self->Hold(-1.0f);
+    if (self->ReadFollower()) self->GetFollower()->Reset(1);
+    if (self->ReadMover()) {
+        self->SetPosition(self->ReadMover()->start);
+        if (self->GetMover()->isHeld) self->Hold(-1.0f);
     } else {
         self->SetPosition(self->startPosition);
     }
@@ -238,7 +238,7 @@ void fn_800CC0BC(Actor* self) {
     if (self->HasTimers()) self->EditTimers()->remaining = 0.0f;
     self->SetUpdateGridPlacement();
     self->SetRenderGridPlacement();
-    if (self->GetCounters()) self->PassCounters()->Reset(0);
+    if (self->ReadCounters()) self->GetCounters()->Reset(0);
     if (self->tumbling) {
         self->tumbling->spin.SetAll(0.0f);
         self->tumbling->torque.SetAll(0.0f);
@@ -256,10 +256,10 @@ void fn_800CC0BC(Actor* self) {
 void fn_800CC3E0(Actor* self) {
     if (self->isOn) {
         self->isOn = 0;
-        if (self->GetCounters()) self->PassCounters()->Disable(0);
+        if (self->ReadCounters()) self->GetCounters()->Disable(0);
         self->HandleEvent(45, 0, 0);
     }
-    if (self->Follower()) self->Follower()->TurnOff();
+    if (self->ReadFollower()) self->GetFollower()->TurnOff();
 }
 
 // 0x800CC4C8 (312 bytes): fn_800CC4C8
@@ -372,7 +372,7 @@ void fn_800CCDC0(Actor* self, Inventory* inventory) {
 // 0x800CCEB0 (220 bytes): CActor::AddCounters(int)
 void fn_800CCEB0(Actor* self, int count) {
     if (!count) {
-        if (self->GetCounters()) self->EditSpecialties()->counters.Set(0);
+        if (self->ReadCounters()) self->EditSpecialties()->counters.Set(0);
     } else {
         self->EditSpecialties()->counters.Set(new Counters(count));
     }
@@ -380,8 +380,8 @@ void fn_800CCEB0(Actor* self, int count) {
 
 // 0x800CCF8C (224 bytes): CActor::AddToCounter(int, int)
 void fn_800CCF8C(Actor* self, int index, int amount) {
-    if (self->GetCounters() && self->GetCounters()->At(index).kind == 0) {
-        int before = self->GetCounters()->At(index).value;
+    if (self->ReadCounters() && self->ReadCounters()->At(index).kind == 0) {
+        int before = self->ReadCounters()->At(index).value;
         int after = before + amount;
         self->GetCounters()->At(index).value = after;
         CounterChange change(index, before, after);
@@ -391,8 +391,8 @@ void fn_800CCF8C(Actor* self, int index, int amount) {
 
 // 0x800CD06C (232 bytes): CActor::SetCounter(int, int)
 void fn_800CD06C(Actor* self, int index, int value) {
-    if (self->GetCounters() && self->GetCounters()->At(index).kind == 0) {
-        int before = self->GetCounters()->At(index).value;
+    if (self->ReadCounters() && self->ReadCounters()->At(index).kind == 0) {
+        int before = self->ReadCounters()->At(index).value;
         self->GetCounters()->At(index).value = value;
         CounterChange change(index, before, value);
         self->HandleEvent(18, 0, &change);
@@ -401,8 +401,8 @@ void fn_800CD06C(Actor* self, int index, int value) {
 
 // 0x800CD154 (228 bytes): CActor::ToggleCounter(int)
 void fn_800CD154(Actor* self, int index) {
-    if (self->GetCounters() && self->GetCounters()->At(index).kind == 0) {
-        int before = self->GetCounters()->At(index).value;
+    if (self->ReadCounters() && self->ReadCounters()->At(index).kind == 0) {
+        int before = self->ReadCounters()->At(index).value;
         int after = !before;
         self->GetCounters()->At(index).value = after;
         CounterChange change(index, before, after);
@@ -692,7 +692,7 @@ void fn_800D0284(Actor* self, const Path* path) {
     } else {
         self->EditSpecialties()->path = path;
     }
-    if (self->Follower()) self->Follower()->SetPath(path);
+    if (self->ReadFollower()) self->GetFollower()->SetPath(path);
 }
 
 // 0x800D0350 (260 bytes): CActor::SetPathFollower(CPathFollower*)
@@ -702,16 +702,16 @@ void fn_800D0350(Actor* self, PathFollower* follower) {
     } else {
         self->EditSpecialties()->follower.Set(follower);
     }
-    if (self->Follower()) self->Follower()->SetPath(self->specialties ? self->specialties->path : 0);
+    if (self->ReadFollower()) self->GetFollower()->SetPath(self->specialties ? self->specialties->path : 0);
 }
 
 // 0x800D0454 (284 bytes): CActor::SetupPath(const CPath*)
 void fn_800D0454(Actor* self, const Path* path) {
     self->EndPath();
     if (path) {
-        if (!self->Follower()) self->EditSpecialties()->follower.Set(new DefaultPathFollower);
-        self->Follower()->SetPath(path);
-        self->Follower()->Start(self);
+        if (!self->ReadFollower()) self->EditSpecialties()->follower.Set(new DefaultPathFollower);
+        self->GetFollower()->SetPath(path);
+        self->GetFollower()->Start(self);
     }
 }
 

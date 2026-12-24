@@ -330,6 +330,7 @@ struct ActorTypeInfo {
     Bounds bounds;                 // 188
     char fieldD4[36];
     CLinks* links;                  // 248
+    CLinks* GetLinks() const { return links; }
 
     void AddReference() const __asm__("AddReference__14CActorTypeInfoCFv");
     void RemoveReference() const __asm__("fn_800DBF6C");
@@ -343,7 +344,7 @@ struct Counter {
 struct CounterVector {
     int allocator;
     Counter *first, *last, *capacity;
-    Counter& operator[](int index) { return first[index]; }
+    Counter& operator[](int index) const { return first[index]; }
     ~CounterVector();
 };
 struct Counters : GameClass {
@@ -351,6 +352,7 @@ struct Counters : GameClass {
     Counters(int count) __asm__("fn_80101EA0");
     ~Counters() {}
     Counter& At(int index) { return counters[index - 1]; }
+    const Counter& At(int index) const { return counters[index - 1]; }
     void Enable(int index) __asm__("fn_80102008");
     void Disable(int index) __asm__("fn_80101F98");
     void Reset(int index) __asm__("fn_80101F0C");
@@ -414,6 +416,9 @@ struct Specialties {
     Owned<Counters> counters;       // 68
     Mover* mover;                   // 72
     Counters* GetCounters() const { return counters.object; }
+    PathFollower* GetFollower() const { return follower.object; }
+    Mover* GetMover() const { return mover; }
+    const Path* GetPath() const { return path; }
 };
 
 struct Associates {
@@ -746,7 +751,8 @@ struct Actor : ActorPrefix, SiblingLinks {
 
     int HasLinks() const { return links.object ? 1 : 0; }
     CLinks* TypeLinks() const {
-        return type ? type->links : 0;
+        if (type) return type->GetLinks();
+        return 0;
     }
 
     int IsDead() const {
@@ -787,25 +793,32 @@ struct Actor : ActorPrefix, SiblingLinks {
         if (!LacksSpecialties()) return specialties->behaviours.object;
         return 0;
     }
-    PathFollower* Follower() const {
+    const PathFollower* ReadFollower() const {
         if (!LacksSpecialties()) return specialties->follower.object;
+        return 0;
+    }
+    PathFollower* GetFollower() {
+        if (!LacksSpecialties()) return specialties->GetFollower();
         return 0;
     }
     Inventory* GetInventory() const {
         if (!LacksSpecialties()) return specialties->inventory.object;
         return 0;
     }
-    // The same twice: retail expands the pointer that is passed on in another way than the one that is read here.
-    Counters* GetCounters() const {
+    const Counters* ReadCounters() const {
         if (!LacksSpecialties()) return specialties->counters.object;
         return 0;
     }
-    Counters* PassCounters() const {
+    Counters* GetCounters() {
         if (!LacksSpecialties()) return specialties->GetCounters();
         return 0;
     }
-    Mover* GetMover() const {
+    const Mover* ReadMover() const {
         if (!LacksSpecialties()) return specialties->mover;
+        return 0;
+    }
+    Mover* GetMover() {
+        if (!LacksSpecialties()) return specialties->GetMover();
         return 0;
     }
 
