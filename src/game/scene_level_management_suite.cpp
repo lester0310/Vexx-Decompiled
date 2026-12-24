@@ -3,6 +3,11 @@
 // Names without a symbol come from the PS2 match list or are inferred.
 #include "game/level_tail_types.hpp"
 
+// An element of the list of actors by number: a one-word structure, passed by value.
+struct ActorSlot {
+    CActor* actor;
+    ActorSlot() : actor(0) {}
+};
 struct Allocator { Allocator() {} };
 struct Parser {
     virtual void V1(); virtual void V2(); virtual void V3();
@@ -325,7 +330,7 @@ void fn_800BD7D8(CActor*);
 
 void fn_0x80224618(Vector<CActor*>*, int);
 void fn_80224BCC(Vector<CActor*>*, unsigned int);                       // reserve
-void fn_80225038(Vector<CActor*>*, unsigned int, CActor* const&);       // resize
+void fn_80225038(Vector<CActor*>*, unsigned int, ActorSlot);             // resize
 void fn_8022599C(Vector<CActor*>*);                                     // clear
 void fn_80225EB8(Vector<CActor*>*, CActor**);                           // erase
 void fn_80225FB4(Vector<CActor*>*, CActor**, CActor* const&);           // insert
@@ -618,7 +623,7 @@ inline void SetActorId(Level* level, CActor* actor) {
         if (id >= actors.Reserved())
             fn_80224BCC(&actors, fn_80225DFC(id + 1, 1000));
         if (id >= actors.Count())
-            fn_80225038(&actors, id + 1, 0);
+            fn_80225038(&actors, id + 1, ActorSlot());
         actors[id] = actor;
     }
 }
@@ -1098,7 +1103,8 @@ CActor* AddActor__6CLevelFP6CActorP6CActor(Level* level, CActor* actor, CActor* 
         if (actor->fragmentNumber) {
             char name[16];
             x_sprintf__FPcPCce(name, "%i", actor->fragmentNumber);
-            fragment = level->fragments->Get(AddFragment__6CLevelFP6CActorPCcPCci(level, 0, name, "", 1));
+            CActor* loaded = level->fragments->Get(AddFragment__6CLevelFP6CActorPCcPCci(level, 0, name, "", 1));
+            fragment = loaded;
         } else {
             AddActor__10CActorTreeFP6CActor(level->actors, actor);
         }
