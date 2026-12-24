@@ -2,8 +2,8 @@
 unit: game/actor_grid_setup
 symbol: fn_800D739C
 status: partial
-score: 7/15
-updated: 2026-12-22
+score: 13/15
+updated: 2026-12-23
 levers: []
 ---
 
@@ -17,3 +17,9 @@ levers: []
 - 2026-12-22: Not written: fn_800D7B8C, fn_800D7F0C, fn_800D828C.
 - 2026-12-22: fn_800D7630 written: 210/220 in verify_unit; every difference is in how a constant is addressed (retail's own `.rodata`). The lever was `bool test(mask) { return (bits & mask) != 0; }` on the flags words; `if (!(x & m)) return 0; return 1;` gave 211. fn_800D79A0 written: 42/123, 119 of 123 aligned.
 - 2026-12-22: Why fn_800D7084 and fn_800D739C load `flags` twice (read from gcse.c and lcm.c in SN's source): PRE shares the two loads unless the actor pointer is set in the same basic block as the first load, before it. Walking link pointers (`while (*l) { actor = *l; ... }`) does give the reload and retail's registers, 159/165 aligned, but adds one more `lwz` of `*l`, which PRE then keeps as "isolated". A dead `p = 0` after `actor = p` aligns 160/165 with one extra `mr`; it is a diagnosis, not usable source. Still needed: a natural form in which `actor` is copied at the top of the body and the copy later disappears.
+- 2026-12-23: 6/15 -> 13/15 in verify_unit. The unit now owns `.rodata` 0x80267D28-0x80267F18 (byte-identical), including the string of `fn_800D9040`, which retail stores before the constants of Setup. Two high halves that dtk misses in fn_800D7630 were added to `config.yml` (0x800D783C, 0x800D784C).
+  - fn_800D79A0: compare with `(*it)->order()` directly instead of a local, write the depth test inside the loop's `if` (not as an inline function returning bool), and loop on `!done && it != results->last`.
+  - fn_800D7B8C and fn_800D7F0C (they differ only in the state bit, 0x800000 or 0x1000000): `bool near = options.test(0x2000)`. An `int has()` helper was not inlined there.
+  - fn_800D828C: same shape as the constructor of `render_grids`, exact on the first try.
+- 2026-12-23: Open: fn_800D7084 (796 bytes against 792) and fn_800D739C (109/165), only because of the second load of `flags`. Clue: fn_800D7B8C does load `state` twice, since `++checks` stores to memory in the block of the first load, before it, and PRE then does not share the loads. So look for a store, or a set of `actor`, at the top of the loop body that a later pass deletes. Not measured: a table of `is()` definitions crossed with loop forms (for, while, nested if, reference, link pointer).
+- INFERRED: the meaning of `isVisible`, the statistics field names, and the functions behind the unused constants.

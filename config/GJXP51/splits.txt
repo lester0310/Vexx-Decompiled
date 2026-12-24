@@ -919,6 +919,7 @@ game/actor_creation_lookup.cpp:
 
 game/actor_grid_setup.cpp:
 	.text       start:0x800D7084 end:0x800D8CD0
+	.rodata     start:0x80267D28 end:0x80267F18
 
 game/actor_grid_traversal.cpp:
 	.text       start:0x800D8CD0 end:0x800D90D4
