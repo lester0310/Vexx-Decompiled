@@ -778,9 +778,10 @@ extern "C" void fn_801E3FD8(char* self) {
 extern "C" {
 // 0x801E4010 (72 bytes): fn_801E4010
 void fn_801E4010(char* self) {
+    char* sub = self + 1368;
     fn_801CEFEC(self);
     void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
-    fn_801D3518(self + 1368, player);
+    fn_801D3518(sub, player);
 }
 }
 
