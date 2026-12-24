@@ -10,6 +10,9 @@ int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const C
 void fn_80102158(CDamageBehaviour*, CActor&, CActor&);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, CActor*);
 void SetCollides__6CActorFi(CActor*, int);
+vector3 XAxisInWorld__6CActorCFv(const CActor*);
+vector3 YAxisInWorld__6CActorCFv(const CActor*);
+vector3 ZAxisInWorld__6CActorCFv(const CActor*);
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 WorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
 void HandleScaleCollisions__6CActorFRC7vector3iPC6CActor(CActor*, const vector3&, int, const CActor*);
@@ -60,8 +63,58 @@ struct RenderOptions { int field0[9]; int shadows; };
 extern "C" RenderOptions lbl_8030A8BC;
 
 extern "C" {
-// 0x800C23E4 (1976 bytes): ResolveCollisionFromSpinningObject
-void fn_800C23E4() {
+static inline vector3 RealInertia(const vector3* inertia) {
+    vector3 result;
+    result.x = inertia && inertia->x > 0.0f ? inertia->x : Infinity();
+    result.y = inertia && inertia->y > 0.0f ? inertia->y : Infinity();
+    result.z = inertia && inertia->z > 0.0f ? inertia->z : Infinity();
+    return result;
+}
+static inline vector3 Cross(const vector3& a, const vector3& b) {
+    return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+}
+struct SpinResult { int field0, field4, field8; };
+
+// CActor::ResolveCollisionFromSpinningObject: `other` touches `self`, which turns.
+SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const vector3& normal, int) {
+    SpinResult result;
+    result.field0 = result.field4 = 0;
+    vector3 axisX = XAxisInWorld__6CActorCFv(&self);
+    vector3 axisY = YAxisInWorld__6CActorCFv(&self);
+    vector3 axisZ = ZAxisInWorld__6CActorCFv(&self);
+    vector3 offset = point - self.Position();
+    vector3 local(offset.Dot(axisX), offset.Dot(axisY), offset.Dot(axisZ));
+    vector3 radii(x_sqrt__Ff(local.y * local.y + local.z * local.z),
+                  x_sqrt__Ff(local.x * local.x + local.z * local.z),
+                  x_sqrt__Ff(local.x * local.x + local.y * local.y));
+    float mass = other.Mass() == 0.0f ? Infinity() : other.Mass();
+    vector3 inertia = RealInertia(self.spin->Inertia());
+    float speed = other.Velocity().Dot(normal);
+    vector3 spin = self.spin->velocity;
+    // Direction in which the point moves when it turns around each axis.
+    vector3 turnX = radii.x <= 0.0f ? m_ZeroVector__6CActor : Cross(axisX, offset - axisX * offset.Dot(axisX)) * (1.0f / radii.x);
+    vector3 turnY = radii.y <= 0.0f ? m_ZeroVector__6CActor : Cross(axisY, offset - axisY * offset.Dot(axisY)) * (1.0f / radii.y);
+    vector3 turnZ = radii.z <= 0.0f ? m_ZeroVector__6CActor : Cross(axisZ, offset - axisZ * offset.Dot(axisZ)) * (1.0f / radii.z);
+    vector3 along(turnX.Dot(normal), turnY.Dot(normal), turnZ.Dot(normal));
+    vector3 arm(along.x * radii.x, along.y * radii.y, along.z * radii.z);
+    float surface = spin.Dot(arm);
+    float ratio = mass * (arm.x * arm.x / inertia.x + arm.y * arm.y / inertia.y + arm.z * arm.z / inertia.z);
+    float newSpeed = (speed * (ratio - 1.0f) + 2.0f * surface) / (ratio + 1.0f);
+    float change = speed - newSpeed;
+    vector3 newSpin(mass * arm.x / inertia.x * change + spin.x,
+                    mass * arm.y / inertia.y * change + spin.y,
+                    mass * arm.z / inertia.z * change + spin.z);
+    if (speed * surface <= 0.0f || Abs(speed) >= Abs(surface)) {
+        if (mass != Infinity() && other.physics)
+            other.physics->velocity += normal * (newSpeed * other.physics->elasticity - speed);
+        if (!self.HasSettings(4)) {
+            if (inertia.x != Infinity()) self.spin->velocity.x = newSpin.x;
+            if (inertia.y != Infinity()) self.spin->velocity.y = newSpin.y;
+            if (inertia.z != Infinity()) self.spin->velocity.z = newSpin.z;
+        }
+    }
+    result.field8 = 0;
+    return result;
 }
 
 // CActor::BounceBack

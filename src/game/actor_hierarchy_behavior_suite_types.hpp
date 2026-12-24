@@ -262,6 +262,7 @@ struct CActorPhysics {
     vector3 force;      // 52
 
     bool HasFiniteMass() const { return mass > 0.0f && mass < Infinity(); }
+    float Mass() const { return mass; }
     float Friction() const { return friction; }
     float Elasticity() const { return elasticity; }
 };
@@ -443,6 +444,14 @@ struct CActorWave {
     char field0[40];
     float reach;  // 40
 };
+// INFERRED: how an actor turns under forces
+struct CActorSpin {
+    int field0;
+    vector3 inertia;   // 4: 0 stands for an axis that nothing turns
+    char field16[48];
+    vector3 velocity;  // 64: about the three axes of the actor
+    const vector3* Inertia() const { return &inertia; }
+};
 struct CActorLink {
     char field0[208];
     char target[16];  // 208: safe_ptr
@@ -526,7 +535,8 @@ struct CActorData : CActorPrefix, ChildLinks {
     CActorBody* body;           // 280
     vector3 delta;              // 284
     vector3 shove;              // 296
-    char shovedBy[16];          // 308: safe_ptr
+    char shovedBy[12];          // 308: safe_ptr
+    CActorSpin* spin;           // 320
     CActorAnimation* animation;  // 324
     matrix4 world;              // 328
     char field392[72];
@@ -583,6 +593,7 @@ struct CActor : CActorData {
     bool HasBody() const { return body != 0; }
     bool HasLinks() const { return links != 0; }
 
+    float Mass() const { return physics ? physics->Mass() : 0.0f; }
     float Friction() const { return physics ? physics->Friction() : 0.0f; }
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
     float Density() const { return body ? body->density : 0.0f; }
