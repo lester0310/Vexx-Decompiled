@@ -28,6 +28,10 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
 - 2026-12-23: `fn_8023F044` (52 B): LinkNode insert. `FAIL 11/13 first@0174` (store order).
 - 2026-12-23: `fn_8023EF0C` (112 B): vector push_back for ints. `FAIL size 124/112` (reserve form).
 
+- 2026-12-24: 93 to 156 of 198 (instructions compared one by one). One cause blocked 27 functions: `clear()` must call the general
+  `erase(index, count)` body of `x_vector.hpp`, and `insert` needs the body from there too. The blockers below about cleared vectors and two-field
+  structs are solved. Item types are only known by size.
+
 ## Blockers
 
 - Store-order/`mr` allocation on trivial two-field structs (458B4/45974).
