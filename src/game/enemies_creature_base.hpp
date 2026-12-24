@@ -181,6 +181,11 @@ inline Vec3& ChangeVelocity(ActorBase* actor) {
     return actor->physics->velocity;
 }
 
+inline void MarkHurt(Creature* self) {
+    self->value936 = 0.0f;
+    self->byte940 = 1;
+}
+
 inline Fighter* AsFighter(ActorBase* actor) {
     Fighter* player = 0;
     if (IsKind(actor, 8))

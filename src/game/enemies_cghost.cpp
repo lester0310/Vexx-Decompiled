@@ -83,8 +83,7 @@ void fn_801C9754(Creature* self, Hit* hit, int b) {
         hurt = self->HealthPoints() < before;
         if (hurt) {
             self->contactTimer = self->contactInterval;
-            self->byte940 = 1;
-            self->value936 = 0.0f;
+            MarkHurt(self);
         }
     }
     if (player) {
@@ -305,7 +304,8 @@ void fn_801CAC00(Creature* self) {
         away.y *= 0.1f;
         SetLength(away, 2.0f);
         self->velocity1168 += away;
-        self->push += away * 0.2f;
+        Vec3& push = self->push;
+        push += away * 0.2f;
     }
 }
 
@@ -536,7 +536,7 @@ void fn_801CC0F8(Creature* self) {
 
 // 0x801CC2F4 (424 bytes)
 // Stretches the body: it gets lower and wider in a wave.
-void fn_801CC2F4(Creature* self, Matrix4& matrix) {
+const Matrix4& fn_801CC2F4(Creature* self, Matrix4& matrix) {
     if (self->value1284 <= 0.5f) {
         Matrix4 space;
         matrix = fn_800C8F28(self, space);
@@ -544,8 +544,9 @@ void fn_801CC2F4(Creature* self, Matrix4& matrix) {
         float width = 1.0f - height + 1.0f;
         Vec3 scale(width, height, width);
         Stretch(matrix, scale);
+        return matrix;
     } else {
-        fn_800C8F28(self, matrix);
+        return fn_800C8F28(self, matrix);
     }
 }
 }

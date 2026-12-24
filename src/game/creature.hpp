@@ -316,8 +316,8 @@ struct CreatureModes : ActorBase {
     virtual void V98();
     virtual int V99();
     virtual int V100();
-    virtual void V101();
-    virtual void V102();
+    virtual int V101();
+    virtual int V102();
     virtual int V103();
     virtual void V104();
     virtual void V105();
