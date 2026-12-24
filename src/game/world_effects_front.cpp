@@ -997,11 +997,12 @@ void fn_801F9264(StaticMeshResource* self, Iff* iff, MeshNode* node) {
         readF32_pointer(iff, &node->high.y, 1);
         readF32_pointer(iff, &node->high.z, 1);
         exitChunk__3IffFv(iff);
-        Vector3 center((node->low.x + node->high.x) * 0.5f, (node->low.y + node->high.y) * 0.5f, (node->low.z + node->high.z) * 0.5f);
-        float x = node->high.x - center.x;
-        float y = node->high.y - center.y;
-        float z = node->high.z - center.z;
-        float radius = x_sqrt__Ff(x * x + y * y + z * z);
+        Vector3 center;
+        center.x = (node->low.x + node->high.x) * 0.5f;
+        center.y = (node->low.y + node->high.y) * 0.5f;
+        center.z = (node->low.z + node->high.z) * 0.5f;
+        float radius = x_sqrt__Ff((node->high.x - center.x) * (node->high.x - center.x) + (node->high.y - center.y) * (node->high.y - center.y)
+            + (node->high.z - center.z) * (node->high.z - center.z));
         node->sphere.center = center;
         node->sphere.radius = radius;
         if (seekForm__3IffFPCci(iff, "NODE", 0)) {
@@ -1538,8 +1539,11 @@ int fn_801FB1E8(WaterResource* self, unsigned int* index, WaterHit* hit, const V
             float time;
             if (LineDistance(point, start, direction, &time) <= square + reach) {
                 hit->time = time;
-                hit->point = start + direction * time;
-                hit->normal.Set(0.0f, 1.0f, 0.0f);
+                hit->SetPoint(start + direction * time);
+                Vector3& normal = hit->normal;
+                normal.x = 0.0f;
+                normal.y = 1.0f;
+                normal.z = 0.0f;
                 *index = i;
                 return 1;
             }

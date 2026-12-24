@@ -916,6 +916,7 @@ struct WaterHit {
     float time;
     Vector3 point;
     Vector3 normal;
+    void SetPoint(const Vector3& position) { point = position; }
 };
 
 struct WaterMesh;
@@ -1315,10 +1316,14 @@ inline float LineDistance(const Vector3& point, const Vector3& start, const Vect
         float length = direction.Dot(direction);
         if (t >= length) {
             t = 1.0f;
-            offset -= direction;
+            offset.x -= direction.x;
+            offset.y -= direction.y;
+            offset.z -= direction.z;
         } else {
             t /= length;
-            offset -= direction * t;
+            offset.x -= t * direction.x;
+            offset.y -= t * direction.y;
+            offset.z -= t * direction.z;
         }
     }
     *time = t;
