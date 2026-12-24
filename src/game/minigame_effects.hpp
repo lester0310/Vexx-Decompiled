@@ -1,0 +1,284 @@
+#ifndef GAME_MINIGAME_EFFECTS_HPP
+#define GAME_MINIGAME_EFFECTS_HPP
+// Types of the full screen effects (motion blur, prismed edge blur, radial blur, shimmer, snapshot)
+// in enemies_minigame_ai_camera. Names are INFERRED from the code, unless a retail symbol gives them.
+#include "game/minigame_ai.hpp"
+
+struct Matrix4 {
+    float rows[4][4];
+};
+struct TexCoord {
+    float u, v;
+    TexCoord() {}
+    void Set(float u_, float v_) {
+        u = u_;
+        v = v_;
+    }
+};
+struct Vertex {
+    float x, y, z;
+    Vertex() {}
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+};
+struct VertexColor {
+    unsigned char r, g, b, a;
+    // A copy constructor: the compiler then keeps the color in memory.
+    VertexColor(const VertexColor& other) : r(other.r), g(other.g), b(other.b), a(other.a) {}
+    VertexColor() {}
+    VertexColor(int r_, int g_, int b_, int a_) : r(r_), g(g_), b(b_), a(a_) {}
+    void Set(int r_, int g_, int b_, int a_) {
+        r = r_;
+        g = g_;
+        b = b_;
+        a = a_;
+    }
+};
+
+struct BitmapData {
+    int unknown0;
+    short width, height;            // 4
+};
+struct ScreenBitmap {
+    int unknown0;
+    BitmapData* data;               // 4
+    int unknown8[2];
+    short width, height;            // 16
+    char unknown20[11];
+    unsigned char hasData;          // 31
+    int Width() const { return hasData ? data->width : width; }
+    int Height() const { return hasData ? data->height : height; }
+};
+
+struct view {
+    int words[110];
+    view();
+    ~view();                        // link name __dt__4viewFv: fn_8001166C
+    void GetViewport(int& left, int& top, int& right, int& bottom) const;
+};
+
+#define SLOT(n) virtual void Slot##n();
+#define SLOTS8(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7)
+struct ScreenActor;
+extern "C" const void* Refresh__6CActorCFv(const ScreenActor*);
+struct ScreenActor {
+    char unknown0[50];
+    unsigned char viewDirty;        // 50
+    char unknown51[21];
+    AiVec3 position;                // 72
+    char unknown84[40];
+    ScreenActor* parent;            // 124
+    char unknown128[480];
+    // 608: table of virtual functions
+    SLOTS8(1) SLOTS8(2) SLOTS8(3) SLOTS8(4) SLOTS8(5) SLOTS8(6) SLOTS8(7) SLOTS8(8)
+    SLOTS8(9) SLOTS8(10) SLOTS8(11) SLOTS8(12)
+    virtual void PlaceView(const void* parent);     // 97
+};
+struct ScreenCamera : ScreenActor {
+    int unknown612;
+    view world;                     // 616
+    const view& View() {
+        if (viewDirty) {
+            PlaceView(parent ? Refresh__6CActorCFv(parent) : 0);
+            viewDirty = 0;
+        }
+        return world;
+    }
+};
+
+// Virtual table at 12620.
+struct ScreenMaterialManager {
+    char unknown0[12496];
+    int state;                      // 12496
+    char unknown12500[120];
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
+    virtual void Begin(int state, float value, int, int);   // 10
+    SLOT(11) SLOT(12)
+    virtual void RenderDeferred(int, int);          // 13
+};
+struct ScreenFogManager {
+    char unknown0[68];
+    SLOT(1) SLOT(2)
+    virtual void Update();          // 3
+};
+// What a snapshot is drawn onto; table at 860.
+struct ScreenLevel {
+    char unknown0[364];
+    ScreenCamera* camera;           // 364
+    char unknown368[492];
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
+    virtual void Render(ScreenCamera* camera);      // 10
+};
+
+struct WarpValue {
+    float value[4];
+};
+struct PostProcessing {
+    char unknown0[64];
+    ScreenCamera* camera;           // 64
+    ScreenLevel* level;             // 68
+    int warps;                      // 72
+    struct Warp { float x, y, z, w; } warp[4];      // 76
+    int warpCount;                  // 140
+    void SetWarp(int index, float x, float y, float z, float w) {
+        warp[index].x = x;
+        warp[index].y = y;
+        warp[index].z = z;
+        warp[index].w = w;
+        warps = 1;
+    }
+};
+
+// Copies of the screen that the effects draw from.
+struct ScreenTexture {
+    int unknown0[2];
+    int texture[1];                 // 8
+};
+struct ScreenCopies;
+extern "C" {
+extern ScreenCopies* sharedCopies __asm__("lbl_802A7E40");
+void ScreenCopies_Create() __asm__("fn_801F6D08");
+void fn_801F5BC8(ScreenCopies*);
+void fn_801F6370(ScreenCopies*);
+void fn_801F603C(ScreenCopies*, int width, int height, int, int);
+int fn_801F6988(ScreenCopies*, int, int, int, int, int);
+int fn_801F6B88(ScreenCopies*, int, int, int, int);
+}
+struct ScreenCopies {
+    ScreenTexture* screen;          // 0
+    int unknown4[2];
+    ScreenTexture* bumps;           // 12
+    int unknown16[5];
+    int isCurrent;                  // 36
+    static ScreenCopies* Get() {
+        if (sharedCopies == 0)
+            ScreenCopies_Create();
+        return sharedCopies;
+    }
+    int* Screen() {
+        if (screen == 0)
+            fn_801F5BC8(this);
+        return screen ? screen->texture : 0;
+    }
+    int* Bumps() {
+        if (bumps == 0)
+            fn_801F6370(this);
+        return bumps ? bumps->texture : 0;
+    }
+};
+
+// Decides whether an effect is drawn for a camera.
+struct EffectUser {
+    virtual ~EffectUser();
+    virtual int Uses(ScreenCamera* camera);
+};
+struct CameraVector {
+    int unknown0;
+    ScreenCamera** first;
+    ScreenCamera** last;
+    ScreenCamera** capacity;
+    ScreenCamera** begin() const { return first; }
+    ScreenCamera** end() const { return last; }
+    int empty() const { return last <= first; }
+};
+struct ScreenEffect {
+    int unknown0[2];
+    int state;                      // 8
+    CameraVector cameras;           // 12
+    EffectUser* user;               // 28
+    const void* table;              // 32
+    int users;                      // 36
+    int unknown40;
+    int IsActive() const { return static_cast<unsigned int>(state - 1) <= 1; }
+};
+struct MotionBlurEffect : ScreenEffect {
+    float amount;                   // 44
+};
+struct TintedBlurEffect : ScreenEffect {
+    float red, green, blue;         // 44
+    ScreenCamera* camera;           // 56, only in the prismed edge blur
+};
+struct ParticleLayer {
+    char unknown0[32];
+    int count;                      // 32
+};
+struct ShimmerEffect : ScreenEffect {
+    ScreenLevel* level;             // 44
+    int unknown48;
+    ParticleLayer* particles;       // 52
+};
+
+struct SnapshotEffect;
+
+extern "C" {
+extern ScreenMaterialManager* _g_pMaterialManager;
+extern ScreenFogManager* _g_pFogManager;
+extern PostProcessing* screenEffects __asm__("_s_pPostProcessing__15CPostProcessing");
+extern float lbl_802A7E30;          // strength of the edge blur
+extern int lbl_802A7E34;            // whether the camera moved
+ScreenBitmap* getRenderTarget() __asm__("fn_8000630C");
+void GetRotations__6CActorCFP7radian3(const ScreenActor*, AiVec3*);
+float x_sqrt__Ff(float);
+void x_sincos__FfRfRf(float, float&, float&);
+void fn_80011F2C(unsigned int);
+void fn_80012AD8(const VertexColor&, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1);
+void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
+void fn_80013DC0(int, const Vertex*, const VertexColor*, const TexCoord*, int, int);
+void fn_8000601C(int, int, int, int);
+void ENG_Get2DClipArea(int&, int&, int&, int&);
+void ENG_GetResolution__FRiRi(int&, int&);
+void ENG_SetAlphaBlendEnable__Fi(int);
+void fn_8002A29C(int, int, int, int, int, int);
+void fn_8002A56C(int);
+void fn_8002AED4(int);
+void fn_8002CE7C(const void*, int);
+void fn_8002D6B0(int, const float (*)[3], int);
+void fn_8002D810(int, int, int);
+void fn_8002D9E4(int, int, int);
+void fn_8002DB1C(int);
+void fn_8002DB48(int);
+void fn_8002DB90(int, int, int, int, int);
+void fn_8002DCE4(int, int);
+void fn_8002E50C(int, int, int, int);
+void fn_8002E6E8(int);
+void fn_8002E9CC(int, int, int, int);
+void fn_8002EB50(int, int, int);
+void fn_80218A28(SnapshotEffect*);
+int Camera__6CLevelCFi(const ScreenLevel*, int);
+void beginRender(ScreenLevel*, ScreenCamera*) __asm__("fn_8004C7D0");
+void endRender(ScreenLevel*, ScreenCamera*) __asm__("fn_800517F8");
+void getViewMatrix(ScreenCamera*, Matrix4&) __asm__("fn_800DDB60");
+void renderDeferred(ScreenMaterialManager*) __asm__("sym_CMaterialManager_DeferredPreRender");
+int hasSecondStage(ParticleLayer*) __asm__("sym_CParticleSystem_ParticlesIn2ndRenderStage");
+void renderParticles(ParticleLayer*, const Matrix4&, int stage) __asm__("sym_CParticleSystem_Render");
+}
+
+struct SnapshotEffect : ScreenEffect {
+    int hasSource;                  // 44
+    char source[1232];              // 48
+    ScreenLevel* level;             // 1280
+    ScreenCamera* Source() {
+        if (hasSource)
+            return reinterpret_cast<ScreenCamera*>(source);
+        return screenEffects->camera;
+    }
+    ScreenLevel* Onto() {
+        if (level)
+            return level;
+        return screenEffects->level;
+    }
+};
+
+inline void beginMaterials() {
+    float value = 0.0f;
+    _g_pMaterialManager->Begin(_g_pMaterialManager->state, value, 0, 0);
+}
+inline void updateFog() {
+    if (_g_pFogManager)
+        _g_pFogManager->Update();
+}
+
+#endif
