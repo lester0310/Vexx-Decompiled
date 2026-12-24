@@ -2045,6 +2045,8 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | `lwz r3,524(rA); cmpwi r3,0; beq; lwz r3,48(r3); b; li r3,0`, ours loads `li r3,0` first and has one arm | Nested accessor: `return part ? part->Damage() : 0;` instead of `part->damage` | `region` `ApplyTo` 6 lines to 0 |
 | `subfic; adde; cmpwi cr7` for a null test that is used twice | `bool none = part == 0; return none ? 0 : part->damage;` | `region` `ApplyTo` |
 | Both limits of a clamp are loaded before the first compare | Pass them as parameters: `Clamp(value, 0.0f, 1.0f)` | `region` `ApplyTo` |
+| `lwz r11,A(self); stw r0,4(r11)` twice in a row: only the choice of r10/r11 and one load position differ | Setter with a getter argument: `track->SetLevel(actor->Level())` | `player_portal_cross` 6 lines to 0 |
+| Loop bound read through `addi rX,obj,132; lwz r0,8(rX)`, ours reads `140(obj)` | Return the container by const reference: `obj->Children().count` | `player_portal_cross` |
 | Alpha of a new colour is stored before red is computed | Fill the colour in place (`BlendTo(color, a, b, t)`), alpha first; no constructor with four arguments | `fn_80095FD0` 82 to 55 different lines |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |

@@ -500,7 +500,7 @@ config.libs = [
                         Object(Matching, "game/player_portal_enter.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/player_portal_teleport.cpp"),
             Object(Matching, "game/player_portal_check.cpp"),
-            Object(NonMatching, "game/player_portal_cross.cpp"),
+            Object(Matching, "game/player_portal_cross.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_carry_pickup.cpp"),
             Object(Matching, "game/player_carry_attach.cpp"),
             Object(Matching, "game/player_carry_hold.cpp"),

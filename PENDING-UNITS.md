@@ -22,7 +22,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] player_ground_pound | 6.2% | 0/1 fn | 1.6 KB | next: `fn_80180F88` 6.2% (1.6 KB) | PS2 name: `CPlayerObject::AttemptToHandleJumpButtonPress` (high)
-- [ ] player_portal_cross | 6.1% | 0/1 fn | 1.4 KB | next: `HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor` 6.1% (1.4 KB)
 - [ ] player_claw_slash | 5.2% | 0/1 fn | 2.0 KB | next: `fn_80180660` 5.2% (2.0 KB) | PS2 name: `CPlayerObject::AttemptToHandleActionButtonPress` (high)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
 - [ ] player_claw_spin | 4.5% | 0/1 fn | 1.6 KB | next: `fn_8018173C` 4.5% (1.6 KB) | PS2 name: `CPlayerObject::UpdateWalkAnimPair` (high)

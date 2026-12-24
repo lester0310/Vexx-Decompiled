@@ -2950,6 +2950,7 @@ game/player_portal_check.cpp:
 
 game/player_portal_cross.cpp:
 	.text       start:0x8018348C end:0x80183A28
+	.rodata     start:0x8027C144 end:0x8027C190
 
 game/player_carry_pickup.cpp:
 	.text       start:0x80183A28 end:0x80183AE4
