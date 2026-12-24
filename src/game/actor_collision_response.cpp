@@ -710,7 +710,7 @@ void CActor::Update(float time) {
     if (IsUpdated() && AutoSpin()) {
         CAutoSpin* spin = AutoSpin();
         if (spin->HasWord20() || spin->HasWord4() || spin->HasWord36()) {
-            vector3 movement = m_sphere.m_center - s_update.m_start;
+            vector3 movement = Position() - s_update.m_start;
             spin->Update(*this, time, movement);
             if (spin->HasWord4() || spin->HasWord36())
                 isTurned = 1;
@@ -741,8 +741,9 @@ void CActor::Update(float time) {
                 vector3 xAxis = XAxisInWorld();
                 vector3 yAxis = YAxisInWorld();
                 vector3 zAxis = ZAxisInWorld();
-                const vector3& center = passenger->m_sphere.m_center;
-                vector3 arm = center - m_sphere.m_center;
+                const vector3& center = passenger->Position();
+                vector3 arm(center.x - m_sphere.m_center.x, center.y - m_sphere.m_center.y,
+                            center.z - m_sphere.m_center.z);
                 vector3 local(arm.Dot(xAxis), arm.Dot(yAxis), arm.Dot(zAxis));
                 vector3 radii(x_sqrt__Ff(local.y * local.y + local.z * local.z), x_sqrt__Ff(local.x * local.x + local.z * local.z),
                               x_sqrt__Ff(local.x * local.x + local.y * local.y));
@@ -791,7 +792,7 @@ void CActor::Update(float time) {
     if (m_connections.IsSet() && (!m_connections->m_connections.IsEmpty() || !m_connections->m_word16.IsEmpty()))
         UpdateConnections(_g_Game->m_timeStep);
     if (IsOnGround() && !CheckedGroundInfo()->m_item20)
-        CheckedGroundInfo()->m_count68 = CheckedGroundInfo()->m_count68 + 1;
+        FindGroundInfo()->m_count68 = CheckedGroundInfo()->m_count68 + 1;
     if (m_flags & 32)
         UpdateRegions(subspace);
     if (s_update.m_isPushed) {
@@ -927,7 +928,7 @@ void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
         if (self.RegionCount() > 0 && (self.m_flags & 32)) {
             float scale = 1.0f;
             if (self.m_floating.IsSet() && self.m_floating->m_depth > 0.0f)
-                scale = (self.m_floating->m_depth - 0.1f) / 0.2f;
+                scale = (self.m_floating->m_depth - 0.1f) / (0.3f - 0.1f);
             for (ActorList::iterator i = self.m_associates->m_regions.begin(); i != self.m_associates->m_regions.end(); ++i) {
                 CRegion* region = reinterpret_cast<CRegion*>(static_cast<CActor*>(*i));
                 if (region)

@@ -365,7 +365,9 @@ struct CPhysics {
     vector3 m_force;     // 40
     vector3 m_lastForce; // 52
 
-    int HasMass() const { return m_mass > 0.0f && m_mass < 1e30f; }
+    // A larger mass means: cannot be moved
+    static float InfiniteMass() { return 1e30f; }
+    int HasMass() const { return m_mass > 0.0f && m_mass < InfiniteMass(); }
     void Accelerate(float time) {
         m_velocity.x += m_force.x * time * m_inverseMass;
         m_velocity.y += m_force.y * time * m_inverseMass;
@@ -1199,6 +1201,7 @@ public:
     int PathIdentifier() const { return m_specialties.IsNull() ? 0 : m_specialties->m_path; }
     CActorActivity* GroundInfo() const { return m_specialties.Get() ? m_specialties->GroundInfo() : 0; }
     CAutoSpin* AutoSpin() const { return m_specialties.Get() ? m_specialties->AutoSpin() : 0; }
+    CActorActivity* FindGroundInfo() const { return !m_specialties.IsNull() ? m_specialties->GroundInfo() : 0; }
     CActorActivity* CheckedGroundInfo() const { return m_specialties.IsNull() ? 0 : m_specialties->m_groundInfo; }
     CActorActivity* EditItem8() const { return m_specialties.Get() ? m_specialties->Item8() : 0; }
     CPlatformBehaviour* Platform() const { return m_specialties.Get() ? m_specialties->m_platform : 0; }
