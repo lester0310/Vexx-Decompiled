@@ -136,11 +136,12 @@ def main():
     else:
         files = [source_path(u) for u in matching_units()]
 
-    blocking_total = review_total = 0
+    blocking_total = review_total = missing = 0
     units_with_blocking = 0
     for path in files:
         if not path.is_file():
-            print(f"MISSING {path.relative_to(ROOT)}")
+            print(f"MISSING {path.relative_to(ROOT)} (give unit names such as game/particle, not file paths)")
+            missing += 1
             continue
         findings = lint_file(path)
         if not findings:
@@ -159,7 +160,7 @@ def main():
     checked = len(files)
     print(f"\nchecked {checked} files: {blocking_total} blocking, {review_total} review "
           f"({units_with_blocking} files with blocking findings)")
-    return 1 if blocking_total else 0
+    return 1 if blocking_total or missing else 0
 
 
 if __name__ == "__main__":

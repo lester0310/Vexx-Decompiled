@@ -1325,23 +1325,5 @@
     "matched_functions": 18,
     "total_functions": 19,
     "notes": "fn_8008FCF4 2707/3158, size equal: r16-r19 permuted. After that, an unused retail string at 0x80264CF4 has no source; it may need a stand-in and the owner's approval. See units/scene_effects_swoosh_runtime_suite/2026-12-23-load_particle.md"
-  },
-  {
-    "unit": "part_def",
-    "matched": 2632,
-    "total": 3760,
-    "class": "cse-address",
-    "matched_functions": 16,
-    "total_functions": 17,
-    "notes": "fn_800946F4 1136/1128 bytes: our cse keeps two member addresses in registers. A split of its constants also needs .data 0x802A4B50-0x802A6260. See units/scene_effects_swoosh_runtime_suite/2026-12-23-load_particle.md"
-  },
-  {
-    "unit": "render_particle_table",
-    "matched": 3316,
-    "total": 3556,
-    "class": "register-schedule",
-    "matched_functions": 15,
-    "total_functions": 16,
-    "notes": "fn_800A5220 25/60 (54 of 60 instructions in common): our compiler moves the arguments of a call above the branch before it. More than 30 forms tried. See units/scene_effects_swoosh_runtime_suite/2026-12-23-particle_system.md"
   }
 ]

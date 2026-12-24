@@ -2003,6 +2003,24 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | A second copy of a function's constants that nothing reads | The linker removed the separate copy of an inline function. First try the label form (own `.rodata` up to the gap); static arrays and template static members come out too early | `particle_system` (labels work); `particle` 72/72 with an approved `.stripped` exception |
 | A constant read by label reloads or is scheduled differently inside an expanded body | `integrate.c` drops the "unchanging" flag. Pass the label as `const float&` to a small helper called directly from the function | `AlignFlat`, `AlignFlatDown` 88 to 133/133 |
 | All functions are equal but the linked DOL differs | Check the `"ctor"` entry and unread words at the end of `.data` | `particle` |
+| Call arguments move above the branch before them in a small loop; retail does not do this | Above a size of 100 (`too_large` in `haifa-sched.c`) the loop is not one scheduling region. Deleted instructions and notes count, so inline accessors help | `fn_800A5220` 25/60 at size 97, 60/60 at 101 |
+| Our cse keeps one or two more member addresses in registers than retail in a long run of assignments | A cse path ends after 10 branches, and branches that fold away count. Look for inline helpers called with a constant, such as `Abs(0.0f)` | `CPartDef` constructor 1136 to 1128 bytes, exact |
+| Result register and argument saves are rotated in a function that tests `a \|\| b` | `if (a) r = 1; else if (b) r = 1;` | `fn_800EB44C` 17 to 26/26, `fn_800E1CD0` |
+| `lwz` of another argument is scheduled before the last load of a vector | Copy x, y and z to float locals first, then construct the vector | `fn_800EB820`, `fn_800EBB44` |
+| Stores of a derived constructor in an order that no flat source gives | Expand the base constructor inline, then set the derived fields | `fn_800EB414` (48 flat orders failed) |
+| `addi r3,r1,N` is scheduled after the `fmr` argument moves; retail has it before | The callee returns `void` (for example an out-of-line `Set(a, b)` called by a constructor). A callee with a result sets r3 and changes the priority | `fn_800EF804` |
+| Retail tests a found flag again at the entry of a second search loop | Write the list accessor as `if (!count) return 0; return x;` in place of `count ? x : 0`, for that loop only | `fn_800F1DD0`, `fn_800F1EDC` |
+| The two loads of a division are swapped | Divide in an inline function with `const float&` parameters | `lightning` `UpdateBranch` |
+| Two groups of values use the same callee-saved FPRs in retail | Share one set of variables between them | `lightning` `UpdateBranch` 382 to 411/433 |
+| Every field is 4 bytes off and the first word of the object is never set | An empty base class takes 4 bytes. Remove the invented first field | `actor_type_data` |
+| A value is in a saved register before `new`, ours loads it after | Take it into a named local before the `new` expression | `fn_800DA540` |
+| Strings of late inline functions sit between those of normal functions | Define each inline function at the place that its string shows | `actor_type_data`, `particle` |
+| `li 0` and `stb` to the stack before a container constructor | Give the empty allocator struct an inline constructor `Allocator() {}` | `portal` |
+| A stack struct is filled directly by a call or a copy, with no second copy | Return it by value: `cond ? Build(x) : member` | `fn_800E771C` |
+| Float load order differs in a grid lookup | Read both bounds into locals before the two divisions | `render_grids` RenderProps 128 to 132/132 |
+| The address of a member pointer is computed before the null test, and stored late | A small owning pointer class with `reset` | `render_grids` |
+| An extra bool is built inside a loop condition | Write the `\|\|` and `&&` test in the `if`, not in an inline function that returns bool | `fn_800D79A0` |
+| The compile returns 0, or fails without a message, and there is no new object | Avoid `__asm__` labels on constructors, destructors and functions that the file defines. Rename in `sym_fixups.json` | `part_def`, `render_grids` |
 | Alpha of a new colour is stored before red is computed | Fill the colour in place (`BlendTo(color, a, b, t)`), alpha first; no constructor with four arguments | `fn_80095FD0` 82 to 55 different lines |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |
