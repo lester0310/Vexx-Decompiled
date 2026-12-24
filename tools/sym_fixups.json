@@ -328,40 +328,6 @@
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
   ]
  ],
- "enemies_cgoobeast.o": [
-  [
-   "sym_CGeneralAi_CTarget_operator",
-   "CGeneralAi::CTarget::operator()"
-  ],
-  [
-   "sym_CGooBeast_HandleAttackFromPlayer",
-   "CGooBeast::HandleAttackFromPlayer"
-  ],
-  [
-   "sym_CGooBeast_CopyStateFrom",
-   "CGooBeast::CopyStateFrom"
-  ],
-  [
-   "sym_CMiniGooBeast_HandleSpawnedActor",
-   "CMiniGooBeast::HandleSpawnedActor"
-  ],
-  [
-   "sym_CMiniGooBeast_EnterDieMode",
-   "CMiniGooBeast::EnterDieMode"
-  ],
-  [
-   "sym_CJinxedLevel_DecreaseSpawnedGooBeastCount",
-   "CJinxedLevel::DecreaseSpawnedGooBeastCount"
-  ],
-  [
-   "sym_CJinxedLevel_NumberOfSpawnedGooBeasts",
-   "CJinxedLevel::NumberOfSpawnedGooBeasts"
-  ],
-  [
-   "sym_CJinxedLevel_IncreaseSpawnedGooBeastCount",
-   "CJinxedLevel::IncreaseSpawnedGooBeastCount"
-  ]
- ],
  "bosses_yabu_final_encounter.o": [
   [
    "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
@@ -12006,6 +11972,78 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ]
+ ],
+ "enemies_goobeast_head.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ]
+ ],
+ "enemies_goobeast_attacked.o": [
+  [
+   "sym_CGooBeast_HandleAttackFromPlayer",
+   "CGooBeast::HandleAttackFromPlayer"
+  ],
+  [
+   "sym_CJinxedLevel_IncreaseSpawnedGooBeastCount",
+   "CJinxedLevel::IncreaseSpawnedGooBeastCount"
+  ],
+  [
+   "sym_CJinxedLevel_NumberOfSpawnedGooBeasts",
+   "CJinxedLevel::NumberOfSpawnedGooBeasts"
+  ]
+ ],
+ "enemies_goobeast_create.o": [
+  [
+   "sym_CGooBeast_CopyStateFrom",
+   "CGooBeast::CopyStateFrom"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "sym_CCreature_CopyStateFrom",
+   "CCreature::CopyStateFrom"
+  ],
+  [
+   "sym_CCreature_SetNumberOfReincarnationsLeft",
+   "CCreature::SetNumberOfReincarnationsLeft"
+  ]
+ ],
+ "enemies_minigoobeast.o": [
+  [
+   "sym_CMiniGooBeast_HandleSpawnedActor",
+   "CMiniGooBeast::HandleSpawnedActor"
+  ],
+  [
+   "sym_CMiniGooBeast_EnterDieMode",
+   "CMiniGooBeast::EnterDieMode"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "sym_CCreature_SetNumberOfReincarnationsLeft",
+   "CCreature::SetNumberOfReincarnationsLeft"
+  ],
+  [
+   "sym_CJinxedLevel_DecreaseSpawnedGooBeastCount",
+   "CJinxedLevel::DecreaseSpawnedGooBeastCount"
+  ]
+ ],
+ "enemies_clinger_create.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_goobeast_update.o": [
+  [
+   "sym_CCreature_SetNumberOfReincarnationsLeft",
+   "CCreature::SetNumberOfReincarnationsLeft"
   ]
  ]
 }

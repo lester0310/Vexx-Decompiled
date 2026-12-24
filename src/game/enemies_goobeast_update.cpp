@@ -1,0 +1,93 @@
+// Vexx (GJXP51) - GooBeast and MiniGooBeast: update
+// Range: 0x801D40BC - 0x801D4468 (940 bytes, 11 functions)
+// Built with -mps-float. Owns .rodata 0x80284C54-0x80284C58, so the constants must stay literals.
+#include "game/enemies_goobeast.hpp"
+
+extern "C" {
+// 0x801D40BC (316 bytes)
+// The small one lives for a limited time; then a big one takes its place.
+void fn_801D40BC(MiniGooBeast* self, float time) {
+    if (!fn_801CD7E8(self))
+        return;
+    if (Player(self)) {
+        fn_800D6328(self, 9);
+        if (lbl_802A7D04) {
+            Update__6CActorFf(self, time);
+        } else {
+            fn_801C7148(self, time);
+            self->V122(time);
+            fn_801C4A18(self, time);
+        }
+    }
+    self->lifeTime -= time;
+    if (self->lifeTime <= 0.0f && self->ModeId() != 16) {
+        SetTrackingId__6CActorFPCv(self, self->spawnId);
+        self->V13(6, self, lbl_802A7DCC);
+        self->V55();
+    }
+}
+
+// 0x801D41F8 (12 bytes)
+const void* fn_801D41F8() {
+    return lbl_80284BA4;
+}
+
+// 0x801D4204 (12 bytes)
+const void* fn_801D4204() {
+    return lbl_80284B9C;
+}
+
+// 0x801D4210 (48 bytes)
+void fn_801D4210(GooBeastTable* self, int) {
+    self->table = lbl_802C5D70;
+    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+}
+
+// 0x801D4240 (148 bytes)
+void fn_801D4240(GooBeast* self) {
+    PrepareGooBeast(self);
+}
+
+// 0x801D42D4 (168 bytes)
+void fn_801D42D4(Creature* self, float time) {
+    if (!Player(self))
+        return;
+    fn_800D6328(self, 9);
+    if (lbl_802A7D04) {
+        Update__6CActorFf(self, time);
+    } else {
+        fn_801C7148(self, time);
+        self->V122(time);
+        fn_801C4A18(self, time);
+    }
+}
+
+// 0x801D437C (96 bytes)
+void fn_801D437C(Creature* self, int a) {
+    fn_801CD598(self, a);
+    fn_800D62B8(self, 9, fn_801D35AC, self, 0);
+    self->V127();
+}
+
+// 0x801D43DC (68 bytes)
+void fn_801D43DC(Creature* self) {
+    if (self->animationDone)
+        self->V55();
+}
+
+// 0x801D4420 (12 bytes)
+const void* fn_801D4420() {
+    return lbl_80284BE4;
+}
+
+// 0x801D442C (12 bytes)
+const void* fn_801D442C() {
+    return lbl_80284BDC;
+}
+
+// 0x801D4438 (48 bytes)
+void fn_801D4438(GooBeastTable* self, int) {
+    self->table = lbl_802C5D70;
+    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+}
+}

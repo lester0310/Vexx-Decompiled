@@ -1,0 +1,40 @@
+// Vexx (GJXP51) - Enemy that clings to the player: distances and properties
+// Range: 0x801D5494 - 0x801D55D8 (324 bytes, 4 functions)
+// Built with -mps-float. Owns .rodata 0x80284E40-0x80284E50, so the constants must stay literals.
+#include "game/enemies_goobeast.hpp"
+
+extern "C" {
+// 0x801D5494 (128 bytes)
+void fn_801D5494(int start, unsigned short priority) {
+    if (priority != 65535 || !start)
+        return;
+    lbl_8031EBFC = 0;
+    lbl_8031EC00 = Square(4.0f);
+    lbl_8031EC04 = Square(3.0f);
+    lbl_8031EC08 = Square(4.0f);
+    lbl_8031EC0C = Square(5.0f);
+    lbl_8031EC10 = Square(10.0f);
+}
+
+// 0x801D5514 (12 bytes)
+const void* fn_801D5514() {
+    return lbl_80284DB0;
+}
+
+// 0x801D5520 (80 bytes)
+void fn_801D5520(ClingerTable* self, int mode) {
+    self->table = lbl_802C6418;
+    destroyPointer(&self->joint, 2);
+    destroyCreature(self, mode);
+}
+
+// 0x801D5570 (104 bytes)
+int fn_801D5570(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284DEC))
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser))
+        parsed = 1;
+    return parsed;
+}
+}

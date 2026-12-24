@@ -7201,8 +7201,42 @@ game/enemies_player_angle.cpp:
 	.text       start:0x801D325C end:0x801D34C0
 	.rodata     start:0x80284AF8 end:0x80284B00
 
-game/enemies_cgoobeast.cpp:
-	.text       start:0x801D34C0 end:0x801D58DC
+game/enemies_goobeast_head.cpp:
+	.text       start:0x801D34C0 end:0x801D3F34
+	.rodata     start:0x80284BC4 end:0x80284BDC
+
+game/enemies_goobeast_attacked.cpp:
+	.text       start:0x801D3F34 end:0x801D40BC
+	.rodata     start:0x80284C18 end:0x80284C1C
+
+game/enemies_goobeast_update.cpp:
+	.text       start:0x801D40BC end:0x801D4468
+	.rodata     start:0x80284C54 end:0x80284C58
+
+game/enemies_goobeast_create.cpp:
+	.text       start:0x801D4468 end:0x801D469C
+	.rodata     start:0x80284CD8 end:0x80284CF0
+
+game/enemies_minigoobeast.cpp:
+	.text       start:0x801D469C end:0x801D4A14
+	.rodata     start:0x80284D08 end:0x80284D28
+
+game/enemies_clinger_update.cpp:
+	.text       start:0x801D4A14 end:0x801D4E28
+	.rodata     start:0x80284DE0 end:0x80284DEC
+
+game/enemies_clinger_modes.cpp:
+	.text       start:0x801D4E28 end:0x801D5494
+	.rodata     start:0x80284DFC end:0x80284E18
+	.bss        start:0x8031EBE8 end:0x8031EBF8
+
+game/enemies_clinger_limits.cpp:
+	.text       start:0x801D5494 end:0x801D55D8
+	.rodata     start:0x80284E40 end:0x80284E50
+
+game/enemies_clinger_create.cpp:
+	.text       start:0x801D55D8 end:0x801D58DC
+	.rodata     start:0x80284E54 end:0x80284E64
 
 game/enemies_chobbletrod.cpp:
 	.text       start:0x801D58DC end:0x801D59EC

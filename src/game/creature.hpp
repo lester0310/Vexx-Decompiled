@@ -98,7 +98,9 @@ struct Animation {
     int words[3];
     float weight;                   // 24
     float speed;
-    int words32[4];
+    int word32;
+    float value36, value40;         // 36
+    int word44;
     float attackHeight;             // 48
     float attackReach;              // 52
 };
@@ -173,7 +175,9 @@ struct ActorBase {
     const char* name;           // 116
     char pad120[4];
     ActorBase* parent;          // 124
-    char pad128[40];
+    char pad128[20];
+    float value148;             // 148
+    char pad152[16];
     Vec3 origin;                // 168
     char pad180[4];
     float value184;             // 184
