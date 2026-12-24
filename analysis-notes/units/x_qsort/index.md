@@ -12,3 +12,4 @@ Sorting of `x_files`: `operator delete[]`, then the quicksort of 4.2BSD (`fn_801
 ## Attempts
 
 - 2026-12-24: 3/3, promoted. The partition was exact on the first draft; the swap variable is `unsigned char`.
+- 2026-12-24: the empty loop of the partition step is now a `do` loop with a body: still 112/112, lint 0 blocking.

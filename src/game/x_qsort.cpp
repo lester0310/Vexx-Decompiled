@@ -51,7 +51,9 @@ void fn_80138964(void* data, int count, int size, Compare compare) {
         }
     }
     for (min = base; (hi = min += lbl_8030AEE0) < max;) {
-        while (lbl_8030AEEC(hi -= lbl_8030AEE0, min) > 0) {}
+        do {
+            hi -= lbl_8030AEE0;
+        } while (lbl_8030AEEC(hi, min) > 0);
         if ((hi += lbl_8030AEE0) != min) {
             for (lo = min + lbl_8030AEE0; --lo >= min;) {
                 c = *lo;
