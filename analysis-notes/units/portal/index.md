@@ -73,3 +73,4 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 ## Sources
 
 - `prop`, `level_tail` (layouts and idioms), `swoosh` (`#pragma implementation`).
+- 2026-12-23 (night/matching-progress): fn_800E7874 26/28 — code-identical except .rodata address. .rodata dump diff: first divergence 0x120 (float 0.5/0.0 order swapped), 0x170 (source has %s\n, retail %s\0), 0x330 onward ours 3 lines (12 bytes) shorter than retail. Per-function constant emission order; not fixed here.
