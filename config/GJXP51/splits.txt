@@ -796,9 +796,16 @@ game/memory_hierarchy.cpp:
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
+game/string_group.cpp:
+	.text       start:0x800AD6C0 end:0x800ADB3C
+	.rodata     start:0x80266A14 end:0x80266A18
+
 game/calculator.cpp:
 	.text       start:0x800ADB3C end:0x800AF8E0
 	.rodata     start:0x80266A60 end:0x80266AA0
+
+game/bit_array.cpp:
+	.text       start:0x800AF8E0 end:0x800AFA60
 
 game/text_file.cpp:
 	.text       start:0x800AFA60 end:0x800B17C8
