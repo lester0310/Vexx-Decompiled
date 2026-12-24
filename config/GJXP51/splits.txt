@@ -7142,16 +7142,17 @@ game/enemies_creature_movement.cpp:
 	.text       start:0x801C7020 end:0x801C8368
 	.rodata     start:0x80283FAC end:0x80284014
 
-game/enemies_creature_touch.cpp:
-	.text       start:0x801C8368 end:0x801C88B8
-	.rodata     start:0x80284020 end:0x80284044
-
 game/enemies_creature_contact.cpp:
-	.text       start:0x801C88B8 end:0x801C9414
-	.rodata     start:0x80284044 end:0x8028406C
+	.text       start:0x801C8368 end:0x801CA1F4
+	.rodata     start:0x80284020 end:0x802840B0
 
-game/enemies_cghost.cpp:
-	.text       start:0x801C9414 end:0x801CC49C
+game/enemies_creature_free_way.cpp:
+	.text       start:0x801CA1F4 end:0x801CA6A8
+	.rodata     start:0x802840B0 end:0x802840BC
+
+game/enemies_creature_base_modes.cpp:
+	.text       start:0x801CA6A8 end:0x801CC49C
+	.rodata     start:0x802840BC end:0x802841A8
 
 game/enemies_cwhisper_snicker.cpp:
 	.text       start:0x801CC49C end:0x801CCDE0

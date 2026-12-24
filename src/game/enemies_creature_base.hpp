@@ -11,6 +11,10 @@ public:
     float value132;
 };
 
+struct ListeningLevel {
+    char pad0[960];
+    ActorPtr listener;              // 960: INFERRED
+};
 struct Hit {
     float damage;
     int word4;
@@ -36,7 +40,6 @@ extern const void* const lbl_802A7D00[];
 int sym_CGeneralAi_CTarget_operator(const ActorTarget*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(Level*, Collision&, ActorBase*, int, const Vec3&, const Vec3&, float);
 const Vec3& YAxis__6CLevelFv();
-Creature* __opP6CActor(void*);
 const Matrix4& fn_800C8F28(ActorBase*, Matrix4& space);
 Vec3 RightwardInWorld__6CActorCFv(const ActorBase*);
 Vec3 LeftwardInWorld__6CActorCFv(const ActorBase*);

@@ -1,7 +1,7 @@
 ---
 unit: game/enemies_ctiktok
 symbol: enemies_ctiktok
-status: open
+status: matched
 score: 23/23
 updated: 2026-12-24
 levers: []
@@ -34,3 +34,5 @@ Types: `src/game/enemies_tiktok.hpp`. It has its own view of the virtual table, 
   - The unit parts changed: `enemies_creature_touch` (head bounce and `fn_801C84A0`, matched) and `enemies_creature_contact` (`fn_801C88B8`, code exact, unit open).
     Its `double` -0.1 at 0x80284058 needs 8-byte alignment, which holds only for a section that starts at 0x80284020, and the section end is then padded to
     8 bytes, which moves the constants of `enemies_cghost` (0x8028406C). So 0x801C8368-0x801CC49C was one file. Join the three parts when `enemies_cghost` is done.
+- 2026-12-24: done. `enemies_creature_touch` and `enemies_creature_contact` are now one matched unit together with the first functions of `enemies_cghost`
+  (`enemies_creature_contact`, types in `src/game/enemies_contact.hpp`).

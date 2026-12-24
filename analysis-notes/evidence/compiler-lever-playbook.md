@@ -2133,3 +2133,7 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | A three-word struct copy uses other registers (`r11, r0, r8` for `r0, r11, r0`) | A named `const Vec3&` for the member that is used after the copy | `fn_801C88B8` 727/727 |
 | The constant and address loads of a constructor are interleaved with the stores in another way | Put the `Set` calls of one member struct in an inline function that takes the struct by reference | `fn_801D80F0` 124/124 |
 | Constants right, but the image is 4 bytes per section too long | A `double` literal makes the section 8-aligned at both ends: the neighbour units belong to the same original file | `enemies_creature_contact` |
+| The same null test is made twice, retail keeps one compare in `cr6` | Read the pointer in the function itself with a conditional expression, not through an inline getter that returns it: then both tests use one register | `fn_801CB4E0` 132/132 |
+| `x += y * s` on a member: registers and an extra reload of the temporary | A named reference to the member first (`Vec3& push = self->push; push += ...`) | `fn_801CAC00` 167/167 |
+| `mr r3,rN` that nothing uses, after the last call of a branch | The function returns that pointer | `fn_801CC2F4` 106/106 |
+| A virtual call shares its ending with another one in retail, or the reverse | Both slots must have the same kind of result; test the slots in pairs, not one by one | slots 101 and 102, `fn_801DE1EC` and `fn_801CA94C` |

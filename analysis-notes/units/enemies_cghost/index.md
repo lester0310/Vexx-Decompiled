@@ -2,7 +2,7 @@
 unit: game/enemies_cghost
 symbol: enemies_cghost
 status: open
-score: 19/28
+score: 27/28
 updated: 2026-12-24
 levers: []
 ---
@@ -15,14 +15,20 @@ Not ghost code: the modes that all creatures have. One function starts a mode, t
 
 ## Attempts
 
-- 2026-12-24: rewritten on `creature.hpp` with `-mps-float` (not yet set in `configure.py`); 1 to 19 of 28. Open:
-  - `fn_801C9754` (191): takes damage. 191/191, only the registers of the last block differ (f0/f13).
-  - `fn_801C9C04` (99 for 97): retail reads `from` and `way` directly from the stack, ours through a base register.
-  - `fn_801C9D88` (90/90, only the frame is 16 bytes smaller): an unused `Vec3` makes it exact, but it is not known what stood there.
-  - `fn_801CA1F4` (301): retail stores the `blocked` flags through a pointer to the first one. An own array index, a pointer to the structs and an inline
-    function for one direction do not give this.
-  - `fn_801CAC00` (168 for 167): the length of the vector is set through a second pointer. Best form so far: a function that returns the vector (37 away).
-  - `fn_801CB4E0` (133 for 132): retail tests the prey once and keeps the result in cr6. `bool`, `int`, `const` and inline forms do not give this.
-  - `fn_801CC2F4` (105 for 106): one copy of the matrix pointer is missing.
-  - `fn_801CA94C`, `fn_801CC0F8`: both are exact when virtual slot 102 returns `int`, but then `fn_801DE1EC` in `enemies_looker_head` is not (416 for 428
-    bytes): the compiler joins the call with `V76(15)`. The slot stays `void` in `creature.hpp` until a form is found that fits all three.
+- 2026-12-24: rewritten on `creature.hpp` with `-mps-float`; 1 to 27 of 28.
+- 2026-12-24: joined with `enemies_creature_touch` and `enemies_creature_contact` (one original file: a `double` needs `.rodata` from 0x80284020), then cut at the
+  8-aligned addresses into `enemies_creature_contact` (10 functions, matched), `enemies_creature_free_way` (open) and `enemies_creature_base_modes` (20 functions, matched).
+  What the hard functions needed:
+  - `fn_801C9754`: the last two stores after a hit are in an inline function, value first (`MarkHurt`).
+  - `fn_801C9C04`: a vector that an inline function returns (`CopyOf`) is addressed directly on the stack; the fields are then set one by one.
+  - `fn_801C9D88`: an unused `Vec3` after `home` (frame 16 bytes larger in retail). See AGENTS.md. Tried without it: three forms of an inline function that returns
+    the vector, a temporary for the call, copies of the parameters, the angles through an inline function (22 to 53 instructions away).
+  - `fn_801CA94C`, `fn_801CC0F8`: virtual slots 101 **and** 102 return `int`. With only 102, `fn_801DE1EC` in the looker breaks.
+  - `fn_801CAC00`: a named reference to `self->push` before `+=`.
+  - `fn_801CB4E0`: the target is read with a conditional expression in the function itself. Through the inline `Prey(self)`, the two null tests see different registers.
+  - `fn_801CC2F4`: returns the matrix.
+- 2026-12-24: open, `fn_801CA1F4` (301 instructions, same length, 34 differ in registers only). Retail keeps the address of `ways[0].blocked` in a register from before the
+  loop of the constructor and stores all three flags through it (0, 16, 32). Best forms: `int* blocked = &ways[0].blocked` with `blocked[4]`, `blocked[8]` (14: only the
+  first store is direct), and the same pointer set before an explicit clearing loop on a struct without constructor (11: all stores right, but the last loop does
+  not make its own copy `mr r7,r26`). Tried without effect: references per direction, an inline function per direction, seven forms of the normalisation, the last
+  loop as an inline function.

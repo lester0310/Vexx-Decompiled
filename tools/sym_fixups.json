@@ -375,7 +375,6 @@
    "CWallClimber::Position"
   ]
  ],
- "enemies_cghost.o": [],
  "schizo_rotation.o": [
   [
    "ProfilerInstall",
@@ -12097,10 +12096,20 @@
    "CNavNode::Position"
   ]
  ],
- "enemies_creature_touch.o": [
+ "enemies_creature_contact.o": [
   [
    "sym_CCreature_PlayerBounceOffOfHeadEffect",
    "CCreature::PlayerBounceOffOfHeadEffect"
+  ],
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ]
+ ],
+ "enemies_creature_free_way.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
   ]
  ]
 }
