@@ -7127,8 +7127,22 @@ game/enemies_leaper_update.cpp:
 	.text       start:0x801C2D94 end:0x801C3378
 	.rodata     start:0x802830EC end:0x802830FC
 
-game/enemies_csnuffle.cpp:
-	.text       start:0x801C3378 end:0x801C63F4
+game/enemies_creature_attack_time.cpp:
+	.text       start:0x801C3378 end:0x801C3410
+	.rodata     start:0x802830FC end:0x80283104
+
+game/enemies_creature_mode_speeds.cpp:
+	.text       start:0x801C3410 end:0x801C356C
+	.rodata     start:0x8028317C end:0x802831A4
+
+game/enemies_creature_mode_times.cpp:
+	.text       start:0x801C356C end:0x801C35DC
+	.rodata     start:0x80283298 end:0x8028329C
+
+game/enemies_creature_update.cpp:
+	.text       start:0x801C35DC end:0x801C63F4
+	.rodata     start:0x80283804 end:0x8028393C
+	.bss        start:0x8031EBA4 end:0x8031EBAC
 
 game/enemies_creature_mode_choice.cpp:
 	.text       start:0x801C63F4 end:0x801C6828

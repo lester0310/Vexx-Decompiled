@@ -1,100 +1,9 @@
-// Vexx (GJXP51) - The base creature: construction, setup, update, and the choice of a mode
-// Range: 0x801C3378 - 0x801C63F4 (12412 bytes, 23 functions)
-// Built with -mps-float.
+// Vexx (GJXP51) - Base creature: construction, setup, update and events
+// Range: 0x801C35DC - 0x801C63F4 (11800 bytes, 19 functions)
+// Built with -mps-float. Owns .rodata 0x80283804-0x8028393C and .bss 0x8031EBA4-0x8031EBAC, so the constants must stay literals.
 #include "game/enemies_snuffle.hpp"
 
 extern "C" {
-// 0x801C3378 (152 bytes)
-void fn_801C3378(BaseCreature* self) {
-    self->value1308 = self->times.attack.Pick();
-    self->byte943 = 1;
-}
-
-// 0x801C3410 (180 bytes)
-float fn_801C3410(int mode) {
-    const float slow = 0.3f, walk = 0.7f, full = 1.0f, half = 0.5f;
-    switch (mode) {
-    case 1:
-        return slow;
-    case 2:
-        return walk;
-    case 3:
-        return full;
-    case 4:
-        return full;
-    case 5:
-        return half;
-    case 6:
-        return half;
-    case 7:
-        return full;
-    case 8:
-        return full;
-    case 9:
-        return half;
-    case 10:
-        return 0.0f;
-    }
-    return 0.0f;
-}
-
-// 0x801C34C4 (168 bytes)
-float fn_801C34C4(int mode) {
-    const float slow = 0.3f, half = 0.5f, twice = 2.0f, full = 1.0f;
-    switch (mode) {
-    case 1:
-        return slow;
-    case 2:
-        return half;
-    case 3:
-        return twice;
-    case 4:
-        return full;
-    case 5:
-        return full;
-    case 6:
-        return half;
-    case 7:
-        return full;
-    case 8:
-        return full;
-    case 9:
-        return full;
-    case 10:
-        return full;
-    }
-    return 0.0f;
-}
-
-// 0x801C356C (112 bytes)
-ModeTimeRanges* fn_801C356C(ModeTimeRanges* self) {
-    reinterpret_cast<ModeTimes*>(self)->values[0] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[1] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[2] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[3] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[4] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[5] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[6] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[7] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[8] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[9] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[10] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[11] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[12] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[13] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[14] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[15] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[16] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[17] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[18] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[19] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[20] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[21] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[22] = 0.0f;
-    reinterpret_cast<ModeTimes*>(self)->values[23] = 0.0f;
-    return self;
-}
-
 // 0x801C35DC (612 bytes)
 void fn_801C35DC(BaseCreature* self) {
     self->hasHome = 0;
@@ -392,7 +301,8 @@ void fn_801C46DC(BaseCreature* self) {
     }
 }
 
-// 0x801C47C8 (592 bytes): CCreature::SetMode
+// 0x801C47C8 (592 bytes)
+// CCreature::SetMode
 int sym_CCreature_SetMode(BaseCreature* self, int mode) {
     if (mode != ModeOf(self)) {
         fn_801CF4A0(self);
@@ -490,6 +400,8 @@ void fn_801C4A18(BaseCreature* self, float time) {
             Add(self->push, WorldDirection__6CActorCFRC7vector3(self, movement));
     } else if (!self->overlay && self->overlayList)
         self->V149();
+    // INFERRED: nothing uses this. Retail keeps 96 bytes of the stack here for something that left no code; the type is a guess.
+    char unused[96];
     if (self->value1308 > 0.0f)
         self->value1308 -= time;
     if (self->countdown.left > 0.0f) {
@@ -570,7 +482,8 @@ void fn_801C5484(BaseCreature* self, float time) {
     }
 }
 
-// 0x801C578C (424 bytes): CCreature::HandleEntryIntoWater
+// 0x801C578C (424 bytes)
+// CCreature::HandleEntryIntoWater
 void sym_CCreature_HandleEntryIntoWater(BaseCreature* self) {
     if (self->age <= 0.2f) {
         LogWarning__5CGameFPCce(_g_Game, "Removing creature %s which drowned almost immediately", actorIdText(self));

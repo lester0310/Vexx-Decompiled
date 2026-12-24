@@ -12111,5 +12111,39 @@
    "sym_CGeneralAi_CTarget_operator",
    "CGeneralAi::CTarget::operator()"
   ]
+ ],
+ "enemies_creature_update.o": [
+  [
+   "CCreature_SetAnimationOverlayPlayListBegin",
+   "CCreature::SetAnimationOverlayPlayListBegin"
+  ],
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ],
+  [
+   "sym_CSimpleAnimation_Update",
+   "CSimpleAnimation::Update"
+  ],
+  [
+   "sym_CTestPathFollower_Stop",
+   "CTestPathFollower::Stop"
+  ],
+  [
+   "actorIdText",
+   "CActor::IdText"
+  ],
+  [
+   "sym_CCreature_SetMode",
+   "CCreature::SetMode"
+  ],
+  [
+   "sym_CCreature_HandleEntryIntoWater",
+   "CCreature::HandleEntryIntoWater"
+  ]
  ]
 }

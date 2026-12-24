@@ -121,6 +121,8 @@ apply the same bar here.
     left no instructions, but not its purpose. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_contact` alone has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
     instructions. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by delegated decision on 2026-12-24: `enemies_creature_update` alone has an **unused array** (`unused[96]` in `fn_801C4A18`). Retail reserves 96 bytes of the stack there for something
+    that left no instructions (92 to 96 bytes give an exact match, 100 do not). The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
     `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the
     second function was, are guesses. The attribute sits behind `MATCHING_BUILD`, and a port keeps both functions. Another unit needs the project owner's approval.

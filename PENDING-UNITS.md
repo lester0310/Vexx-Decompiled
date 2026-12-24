@@ -36,6 +36,5 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_materials_navigation_suite | 4.6% | 24/89 fn | 19.5 KB | next: `fn_800756EC` 33.3% (12 B)
 - [ ] enemies_wallclimber_dialog_countdown | 3.3% | 11/42 fn | 18.7 KB | next: `fn_801E8468` 4.5% (88 B) | PS2 name: `CCountdownDisplay::AddToGlobalList` (high)
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
-- [ ] enemies_csnuffle | 1.5% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 92.1% (112 B)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] actor_hierarchy_behavior_suite | 0.6% | 1/134 fn | 96.5 KB | next: `RefreshWorldSphere__6CActorFv` 2.7% (148 B)

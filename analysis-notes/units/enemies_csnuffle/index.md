@@ -1,8 +1,8 @@
 ---
 unit: game/enemies_csnuffle
 symbol: enemies_csnuffle
-status: open
-score: 22/23
+status: matched
+score: 23/23
 updated: 2026-12-24
 levers: []
 ---
@@ -37,6 +37,8 @@ Must be built with `-mps-float`.
   `Vec3`, or `float[16]` with `float[8]`, declared after the overlay block, gives an exact match; 100 and 104 bytes do not. What they
   were is not known. Tried without effect on the size: reference parameters in every combination for `Approach`, a wrapper with a fixed
   wanted value, a named step. A function for a whole vector, by reference or by value, gives at most 16 bytes and changes the code.
+- 2026-12-24 (integration): **23 of 23**, split by constant runs into `enemies_creature_attack_time`, `_mode_speeds`, `_mode_times` and `_update`; `main.dol` SHA-1 OK.
+  `fn_801C4A18` keeps an unused `char unused[96]` by delegated decision (see AGENTS.md).
 
 ## Constants
 
