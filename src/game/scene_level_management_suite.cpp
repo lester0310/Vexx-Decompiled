@@ -244,6 +244,12 @@ struct VideoPlayer : VideoPlayerBase {
         finished = callback;
         owner = target;
     }
+    void StopNotifying(void* target, void (*callback)(void*)) {
+        if (finished == callback && owner == target) {
+            finished = 0;
+            owner = 0;
+        }
+    }
 };
 
 inline bool operator==(const Vector3& a, const Vector3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
@@ -251,17 +257,20 @@ inline Vector3 operator-(const Vector3& a, const Vector3& b) { return Vector3(a.
 inline float SquaredLength(const Vector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 
 extern "C" {
-extern Vector3 XAxis, YAxis, ZAxis;
-extern Vector3 lbl_80303A28;                // 0, 0, 0
-extern int lbl_80303A34;                    // the length of the string below
-extern const char* lbl_802A4A64;
-extern QuickVector<CActor*> lbl_80303A38;   // the actors that update in this frame
-extern QuickVector<CActor*> lbl_80303A44;
+Vector3 XAxis(1.0f, 0.0f, 0.0f), YAxis(0.0f, 1.0f, 0.0f), ZAxis(0.0f, 0.0f, 1.0f);
+Vector3 lbl_80303A28(0.0f, 0.0f, 0.0f);
+extern const char* lbl_802A4A64;            // what a compiled text file begins with
+int x_strlen__FPCc(const char*);
+unsigned int lbl_80303A34 = x_strlen__FPCc(lbl_802A4A64);   // the length of the text above
+extern CActor* lbl_80303A50[3000];
+extern CActor* lbl_80306930[1000];
+QuickVector<CActor*> lbl_80303A38(lbl_80303A50, 3000);   // the actors that update in this frame
+QuickVector<CActor*> lbl_80303A44(lbl_80306930, 1000);
+CActor* lbl_80303A50[3000];
+CActor* lbl_80306930[1000];
 extern AlphaManager* lbl_8030A0B4;
 extern DebugWatch lbl_8030A8BC;
 extern Counter lbl_8030A4E0, lbl_8030A508, lbl_8030A5D0;    // of the debug statistics
-extern CActor* lbl_80303A50[3000];
-extern CActor* lbl_80306930[1000];
 extern int lbl_802A4A68;                    // set while the actors update
 extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
@@ -279,7 +288,6 @@ extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void*);
 extern void (*_STDIO_Close)(void*);
 
-int x_strlen__FPCc(const char*);
 char* x_strcpy__FPcPCc(char*, const char*);
 char* x_strcat__FPcPCc(char*, const char*);
 char* x_strrchr__FPCci(const char*, int);
@@ -548,7 +556,7 @@ inline bool FileExists(const char* fileName) {
 
 // A compiled text file begins with the text at lbl_802A4A64.
 inline int IsCompiled(const char* data, int length) {
-    return length >= lbl_80303A34 && !x_memcmp__FPCvT0i(data, lbl_802A4A64, lbl_80303A34);
+    return length >= (int)lbl_80303A34 && !x_memcmp__FPCvT0i(data, lbl_802A4A64, lbl_80303A34);
 }
 
 inline void SetMass(CActor* actor, float mass) {
@@ -729,6 +737,241 @@ struct CameraReverseIterator {
 };
 
 extern "C" {
+}
+
+// The level as its constructor, its destructor and the reset see it: LevelBase with members that own what they point to.
+// The members of these helper classes are out of line in other units; their names come from tools/sym_fixups.json.
+template <class T> struct OwnPointer {
+    T* pointer;
+    OwnPointer() : pointer(0) {}
+    ~OwnPointer() { delete pointer; }
+    void reset(T* newPointer) {
+        delete pointer;
+        pointer = newPointer;
+    }
+};
+template <class T> struct List : Vector<T> {
+    List(const Allocator& allocator = Allocator());
+    ~List();
+    void clear();
+    void pop_back();
+};
+struct GridBase { int words[5]; GridBase(); };
+struct Grid : GridBase { Grid() {} ~Grid(); };
+struct RenderingGrid : Grid { int word20; RenderingGrid(Level* level); };
+struct PropTreeObject { int words[2]; PropTreeObject(); ~PropTreeObject(); };
+struct ActorTreeObject { int words[5]; ActorTreeObject(); ~ActorTreeObject(); };
+struct Paths { int words[4]; Paths(); ~Paths(); };
+struct PerformanceObject { int words[16]; PerformanceObject(); ~PerformanceObject(); };
+struct ClockObject { int words[8]; ClockObject(float rate, int secondsPerMinute, int minutesPerHour, int hoursPerDay); };
+struct ClockEvents { int words[11]; ClockEvents(); ~ClockEvents(); };
+struct LightObject { int words[20]; LightObject(Level* level); ~LightObject(); };
+struct PortalObject { int words[6]; PortalObject(Level* level); ~PortalObject(); };
+struct NavigationMap { int words[9]; NavigationMap(); ~NavigationMap(); };
+struct SoundObject { int word0; ~SoundObject(); };
+struct FragmentObject { int words[4]; FragmentObject(); ~FragmentObject(); };
+struct ParticleObject { int words[8]; ParticleObject(Level* level); ~ParticleObject(); };
+struct PostEffectObject { int words[4]; PostEffectObject(); ~PostEffectObject(); };
+
+struct LevelObject {
+    float timeWarp, timeWarpDuration, timeWarpRamp;     // 0
+    List<ActorMaker> actorMakers;                       // 12
+    OwnPointer<Grid> collisionGrid;                     // 28
+    OwnPointer<Grid> updateGrid;                        // 32
+    OwnPointer<Grid> renderGrid;                        // 36
+    OwnPointer<PropTreeObject> propTree;                // 40
+    String fileName;                                    // 44
+    int nameId;                                         // 48
+    LevelSettings settings;                             // 52
+    String unknown168;
+    OwnPointer<ActorTreeObject> actors;                 // 172
+    List<Prop*> props;                                  // 176
+    List<ActorSlot> actorsById;                         // 192
+    OwnPointer<Paths> paths;                            // 208
+    List<Camera*> cameras;                              // 212
+    List<Microphone*> microphones;                      // 228
+    List<CActor*> endingActors;                         // 244
+    OwnPointer<Navigation> navigation;                  // 260
+    List<CActor*> earlyActors;                          // 264
+    List<CActor*> lateActors;                           // 280
+    List<CActor*> updatedActors;                        // 296
+    List<CActor*> updatingActors;                       // 312
+    List<CActor*> renderedActors;                       // 328
+    List<CActor*> renderingActors;                      // 344
+    int word360;
+    Camera* currentCamera;                              // 364
+    Camera* renderCamera;                               // 368
+    int word372;
+    List<CActor*> players;                              // 376
+    int updateCount;                                    // 392
+    float totalTime;                                    // 396
+    float updateTime;                                   // 400
+    OwnPointer<PerformanceObject> performances;         // 404
+    CActor* collision;                                  // 408
+    WorldLimits* limits;                                // 412
+    Deity* deity;                                       // 416
+    OwnPointer<ClockObject> clock;                      // 420
+    OwnPointer<ClockEvents> clockEvents;                // 424
+    float clockRate;                                    // 428
+    float word432;
+    int word436;
+    int collisionTest;                                  // 440
+    CActor* screenProxy;                                // 444
+    List<Level*> childLevels;                           // 448
+    OwnPointer<LightObject> lights;                     // 464
+    OwnPointer<PortalObject> portals;                   // 468
+    OwnPointer<NavigationMap> navigationMap;            // 472
+    OwnPointer<Visibility> visibility;                  // 476
+    OwnPointer<SoundObject> sounds;                     // 480
+    OwnPointer<FragmentObject> fragments;               // 484
+    OwnPointer<PreCacheManager> preCache;               // 488
+    OwnPointer<ParticleObject> particles;               // 492
+    OwnPointer<PostEffectObject> postEffects;           // 496
+    int fragmentNumber;                                 // 500
+    CActor* fragment;                                   // 504
+    ActorPtr focus[9];                                  // 508
+    ActorPtr previousFocus[9];                          // 616
+    ActorPtr fingered[5];                               // 724
+    int loadState;                                      // 784
+    List<CActor*> timedActors;                          // 788
+    List<int> standbyChildren;                          // 804
+    int word820, word824;
+    List<ExpensiveTask> expensiveTasks;                 // 828
+    unsigned char flag844, flag845, flag846, flag847, flag848, isStandby, flag850, pendingStandby, movedOffStandby, flag853, flag854;
+    unsigned char noParticles, particlesEnabled, particlesInitialized;
+
+    LevelObject(const char* name);
+    virtual void SetStandby(int standby);
+    virtual ~LevelObject();
+};
+extern "C" {
+void fn_80225B54(ActorPtr* first, ActorPtr* last, CActor* const& value);    // x_std::fill
+}
+template <int N> inline void Fill(ActorPtr (&links)[N], CActor* value) { fn_80225B54(links, links + N, value); }
+extern "C" {
+void fn_802256D4(ExpensiveTask*);                                           // CExpensiveTask::Delete
+void fn_80050654(Level*);
+void fn_800508B0(Level*);
+void fn_8006FDF8(Level*);
+int CLevel_Flags(Level*);
+void CLevel_StopPostProcessing(PostProcessing*);
+void fn_80051134(Level*);
+void CLevel_ForgetInMaterials(void*, Level*);
+void CLevel_RemoveProp(Prop*, Level*);
+void fn_80052054(void* owner);
+
+}
+// CLevel::CLevel
+LevelObject::LevelObject(const char* name) {
+    settings.unknown28 = name;
+    fn_80050654(reinterpret_cast<Level*>(this));
+}
+extern "C" {
+
+// CLevel::Reset: empties the level and gives it new managers
+void fn_80047188(Level* object) {
+    LevelObject* level = reinterpret_cast<LevelObject*>(object);
+    ENG_BeginRenderMode();
+    lbl_802A629C->V7();
+
+    level->nameId = 0;
+    level->currentCamera = 0;
+    level->renderCamera = 0;
+    level->word372 = 0;
+    level->updateCount = 0;
+    level->totalTime = 0.0f;
+    level->updateTime = 0.0f;
+    level->collision = 0;
+    level->limits = 0;
+    level->deity = 0;
+    level->word436 = 0;
+    level->timeWarp = 0.0f;
+    level->timeWarpDuration = 0.0f;
+    level->timeWarpRamp = 0.0f;
+    level->clockRate = 1.0f;
+    level->screenProxy = 0;
+    level->collisionTest = 0;
+    level->visibility.reset(0);
+    level->fragment = 0;
+    level->fragmentNumber = 0;
+    level->preCache.reset(0);
+    level->word432 = 1.0f;
+
+    level->flag844 = 1;
+    level->flag845 = 1;
+    level->flag846 = 0;
+    level->flag847 = 0;
+    level->flag848 = 0;
+    level->isStandby = 0;
+    level->flag850 = 0;
+    level->pendingStandby = 0;
+    level->flag853 = 0;
+    level->movedOffStandby = 0;
+    level->flag854 = 0;
+    level->word824 = 0;
+    while (!level->expensiveTasks.IsEmpty()) {
+        fn_802256D4(&level->expensiveTasks.Back());
+        level->expensiveTasks.pop_back();
+    }
+    level->nameId = 0;
+    level->settings = LevelSettings();
+    level->actors.reset(0);
+    level->collisionGrid.reset(0);
+    level->updateGrid.reset(0);
+    level->renderGrid.reset(0);
+    level->actorsById.clear();
+    level->cameras.clear();
+    level->microphones.clear();
+    level->endingActors.clear();
+    level->navigation.reset(0);
+    level->earlyActors.clear();
+    level->lateActors.clear();
+    level->players.clear();
+    level->childLevels.clear();
+    level->visibility.reset(0);
+    level->loadState = 0;
+    level->updatedActors.clear();
+    level->updatingActors.clear();
+    level->renderedActors.clear();
+    level->renderingActors.clear();
+    level->paths.reset(0);
+    level->performances.reset(0);
+    level->clock.reset(0);
+    level->clockEvents.reset(0);
+    level->lights.reset(0);
+    level->portals.reset(0);
+    level->navigationMap.reset(0);
+    level->fragments.reset(0);
+    level->particles.reset(0);
+    level->postEffects.reset(0);
+    {
+        List<CActor*> none;
+        swapActors(level->timedActors, none);
+    }
+    fn_800508B0(object);
+    level->propTree.reset(0);
+    fn_80225B54(level->focus, level->focus + 9, 0);
+    fn_80225B54(level->previousFocus, level->previousFocus + 9, 0);
+    fn_80225B54(level->fingered, level->fingered + 5, 0);
+    level->word360 = 0;
+    level->performances.reset(new PerformanceObject);
+    level->lights.reset(new LightObject(object));
+    level->portals.reset(new PortalObject(object));
+    level->clock.reset(new ClockObject(1.0f, 60, 60, 24));
+    level->clockEvents.reset(new ClockEvents);
+    level->fragments.reset(new FragmentObject);
+    level->postEffects.reset(new PostEffectObject);
+    level->navigationMap.reset(new NavigationMap);
+    level->paths.reset(new Paths);
+    level->preCache.reset(0);
+    level->particles.reset(new ParticleObject(object));
+    level->collisionGrid.reset(new Grid);
+    level->updateGrid.reset(new Grid);
+    level->renderGrid.reset(new RenderingGrid(object));
+    level->propTree.reset(new PropTreeObject);
+    level->actors.reset(new ActorTreeObject);
+}
+
 // CLevel::GetPreCacheFileName: true if the file exists
 int CLevel_GetPreCacheFileName(const Level* level, char* preCacheName) {
     char name[256];
@@ -866,9 +1109,8 @@ void fn_80047F90(Level* level, int load) {
 
 void LoadVisibilityInfo__6CLevelFPCc(Level* level, const char* name) {
     char path[1024];
+    const char* extension = ".pvsx";
     x_memset__FPvii(path, 0, sizeof(path));
-    const char* extension;
-    extension = ".pvsx";
     int length;
     for (length = x_strlen__FPCc(name); length >= 0 && name[length] != '.'; --length) {
     }
@@ -1022,6 +1264,35 @@ void fn_80048A94(Level* level) {
     }
     CLevel_SetupProps(level);
 }
+
+}
+// CLevel::~CLevel
+LevelObject::~LevelObject() {
+    ENG_BeginRenderMode();
+    fn_8006FDF8(reinterpret_cast<Level*>(this));
+    if (!(CLevel_Flags(reinterpret_cast<Level*>(this)) & 2))
+        CLevel_StopPostProcessing(_s_pPostProcessing__15CPostProcessing);
+    fn_80051134(reinterpret_cast<Level*>(this));
+    while (!childLevels.IsEmpty()) {
+        Level* child = childLevels.Back();
+        childLevels.pop_back();
+        delete child;
+    }
+    if (_g_pMaterialManager->ambientVolumes)
+        CLevel_ForgetInMaterials(_g_pMaterialManager->ambientVolumes, reinterpret_cast<Level*>(this));
+    if (lbl_802A4A60 == reinterpret_cast<Level*>(this)) {
+        if (lbl_802A4B48 && lbl_802A4B48->finished == fn_80052054 && lbl_802A4B48->owner == this)
+            lbl_802A4B48->Notify(0, 0);
+        lbl_802A4A60 = 0;
+    }
+    while (!props.IsEmpty()) {
+        Prop* prop = props.Back();
+        props.pop_back();
+        CLevel_RemoveProp(prop, reinterpret_cast<Level*>(this));
+        delete prop;
+    }
+}
+extern "C" {
 
 void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level* level, Parser& parser, const char* parentName, const CActor* origin) {
     int depth = parser.Depth();
@@ -2098,8 +2369,7 @@ void fn_8004F490(Level* level) {
         int count = _g_Game->histories->histories.Size();
         for (int i = 0; i < count; ++i) {
             short history = i + 1;
-            String name;
-            __ct__Q25x_std6stringFPCc(&name, _g_Game->histories->histories[i]->file.data);
+            String name(_g_Game->histories->histories[i]->file.data);
             int items = _g_Game->histories->histories[i]->values.Size();
             for (int j = 0; j < items; ++j) {
                 HistoryEvent event((history << 16) | (unsigned short)(j + 1), _g_Game->histories->histories[i]->values[j].value, 1);
@@ -2112,8 +2382,7 @@ void fn_8004F490(Level* level) {
 // CLevel::PlayPerformanceGroup
 void fn_8004F5E0(Level* level, const char* fileName) {
     PerformanceGroups* performances = level->performances;
-    String path;
-    __ct__Q25x_std6stringFPCc(&path, DataFileName__5CGameCFPCc(_g_Game, fileName));
+    String path(DataFileName__5CGameCFPCc(_g_Game, fileName));
     NormalizePath__5CGameFRQ25x_std6string(&path);
     int index = fn_8007A564(performances, path.data);
     if (index < 0)

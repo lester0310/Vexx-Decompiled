@@ -37,7 +37,8 @@ struct Vector3 {
 
 struct String {
     const char* data;
-    String() {}
+    String() : data(m_EmptyData__Q25x_std6string) {}
+    String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
     String(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
     String(const String& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
     inline ~String();
@@ -576,7 +577,11 @@ template <class T> struct QuickVector {
     }
 };
 
-struct Fog { int words[13]; };
+struct Fog {
+    int words[13];
+    Fog() {}
+    ~Fog();
+};
 // Also the front part of a deity.
 struct LevelSettings {
     Vector3 unknown0;
@@ -589,6 +594,7 @@ struct LevelSettings {
     Fog fog;                        // 48
     float unknown100, unknown104;
     int unknown108, unknown112;
+    LevelSettings() __asm__("fn_80052EBC");
 };
 struct ActorGrid {
     Vector<void*> cells;
@@ -672,7 +678,7 @@ struct LevelBase {
 };
 struct Level : LevelBase {
     virtual void SetStandby(int standby);                                                                     // 1
-    virtual void V2();
+    virtual ~Level();                                                                                         // 2
     virtual void Setup();                                                                                     // 3
     virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9();
     virtual void RenderView(Camera* camera);                                                                  // 10
@@ -680,7 +686,7 @@ struct Level : LevelBase {
     virtual void HandleEndOfVideoStream();                                                                    // 12
 };
 
-struct MaterialManagerBase { char pad0[8]; Level* level; Level* loadingLevel; char pad16[12552]; int word12568; char pad12572[48]; };
+struct MaterialManagerBase { void* ambientVolumes; int word4; Level* level; Level* loadingLevel; char pad16[12552]; int word12568; char pad12572[48]; };
 struct MaterialManager : MaterialManagerBase {
     VIRTUALS8(A)
     virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();
