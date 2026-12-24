@@ -1,145 +1,299 @@
 // Vexx (GJXP51) - link
 // Range: 0x80056184 - 0x80057438
-#include "game/particles_front_types.hpp"
+#include "game/link_types.hpp"
 
 extern "C" {
-// 0x80056184 (2764 bytes): fn_80056184
-void fn_80056184() {
-}
-}
-
-extern "C" {
-// 0x80056C50 (356 bytes): ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType
-void ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType() {
-}
+extern const char lbl_8025B124[], lbl_8025B128[], lbl_8025B130[], lbl_8025B148[], lbl_8025B150[], lbl_8025B16C[],
+    lbl_8025B188[], lbl_8025B1B0[], lbl_8025B1DC[], lbl_8025B1F8[], lbl_8025B208[], lbl_8025B210[], lbl_8025B238[],
+    lbl_8025B240[], lbl_8025B250[];
+int fn_8005605C(x_std::strings& list, const char* text);
 }
 
-extern "C" {
-// 0x80056DB4 (252 bytes): __dt__6CLinksFv
-void __dt__6CLinksFv() {
-}
-}
+enum { kMaxCauses = 10, kMaxEvents = 2000 };
 
-extern "C" {
-// 0x80056EB0 (504 bytes): fn_80056EB0
-void fn_80056EB0() {
-}
-}
-
-extern "C" {
-// 0x800570A8 (160 bytes): __pp__18CLinkCauseIteratorFv
-void __pp__18CLinkCauseIteratorFv(SceneLinkCauseIterator* self) {
-    const SceneLinks* links = self->links;
-    if (links == 0) {
-        return;
-    }
-
-    const SceneLinkVector* entries = &links->entries;
-    int count = entries->end - entries->begin;
-    ++self->index;
-    int found = 0;
-    while (self->index < count) {
-        SceneLink* link = entries->begin[self->index];
-        if (self->type == 0 || link->cause->type == self->type) {
-            self->current = link;
-            found = 1;
-        } else {
-            ++self->index;
+// 0x80056184 (2764 bytes): ParseAndCreateLinks__5CLinkFR21CQuickVector<P5CLink>R15CTextFileParserQ25CLink18ParsingContextType
+int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& parser, int) {
+    int created = 0;
+    if (parser == lbl_8025B128) {
+        CLink* link = new CLink;
+        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B130, parser.Value());
+        int indentation = parser.Indentation();
+        parser.GetNext();
+        CLinkEvent* eventBuffer[kMaxEvents];
+        CLinkCause* causeBuffer[kMaxCauses];
+        x_std::strings names;
+        CQuickVector<CLinkEvent*> events;
+        CQuickVector<CLinkCause*> causes;
+        events.first = eventBuffer;
+        events.last = eventBuffer;
+        events.limit = eventBuffer + kMaxEvents;
+        causes.first = causeBuffer;
+        causes.last = causeBuffer;
+        causes.limit = causeBuffer + kMaxCauses;
+        while (!parser.IsDone() && parser.Indentation() >= indentation + 1) {
+            if (parser == lbl_8025B148) {
+                if (causes.empty()) {
+                    if (fn_8005605C(names, parser.Value())) {
+                        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B150, parser.Value());
+                        for (int i = 0; i < int(names.size()); ++i) {
+                            const char* name = names[i]->data;
+                            CLinkCause* cause = _g_Game->CreateLinkCause(name);
+                            if (cause) {
+                                Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B16C, name);
+                                if (!causes.full())
+                                    causes.push_back(cause);
+                                else
+                                    LogWarning__5CGameFPCce(_g_Game, lbl_8025B188, kMaxCauses);
+                            } else {
+                                LogWarning__5CGameFPCce(_g_Game, lbl_8025B1B0, name);
+                            }
+                        }
+                    } else {
+                        const char* name = parser.Value();
+                        CLinkCause* cause = _g_Game->CreateLinkCause(name);
+                        if (cause) {
+                            Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B16C, name);
+                            if (!causes.full())
+                                causes.push_back(cause);
+                            else
+                                LogWarning__5CGameFPCce(_g_Game, lbl_8025B188, kMaxCauses);
+                        } else {
+                            LogWarning__5CGameFPCce(_g_Game, lbl_8025B1B0, name);
+                        }
+                    }
+                }
+                int causeIndentation = parser.Indentation();
+                parser.GetNext();
+                while (!parser.IsDone() && parser.Indentation() > causeIndentation) {
+                    if (causes.empty()) {
+                        parser.GetNext();
+                    } else if (causes[0]->ParseProperty(parser)) {
+                        parser.NoteSuccess(lbl_8025B124);
+                        for (int i = 1; i < causes.size(); ++i) {
+                            if (!causes[i]->ParseProperty(parser))
+                                parser.NoteFailure(lbl_8025B1DC);
+                        }
+                        parser.GetNext();
+                    } else {
+                        parser.NoteFailure(lbl_8025B1F8);
+                        parser.GetNext();
+                    }
+                }
+            } else if (parser == lbl_8025B208) {
+                if (parser.Count() > kMaxEvents)
+                    LogWarning__5CGameFPCce(_g_Game, lbl_8025B210, kMaxEvents);
+                parser.GetNext();
+            } else if (parser == lbl_8025B238) {
+                CLinkConditional* conditional = CLinkConditional::CreateByParsing(parser);
+                if (conditional) {
+                    link->AddConditionals();
+                    link->conditionals->Add(conditional);
+                } else {
+                    CLinkEvent::ParseEvents(events, parser);
+                }
+            } else {
+                parser.NoteFailure(lbl_8025B240);
+                parser.GetNext();
+            }
         }
-        if (found != 0) {
+
+        int count = causes.size();
+        if (count == 0) {
+            created = 0;
+            delete link;
+        } else if (count == 1) {
+            created = 1;
+            link->cause.set(causes[0]);
+            link->events.items.reserve(events.size());
+            int eventCount = events.size();
+            for (int i = 0; i < eventCount; ++i)
+                link->events.Add(events[i]);
+            links.push_back(link);
+        } else {
+            // One link for each pair of a cause and an event.
+            int pairs = count;
+            if (pairs > events.size())
+                pairs = events.size();
+            created = pairs;
+            for (int i = 0; i < created; ++i) {
+                CLink* pair = i ? new CLink : link;
+                pair->cause.set(causes[i]);
+                pair->events.Add(events[i]);
+                links.push_back(pair);
+            }
+            if (causes.size() != events.size()) {
+                LogWarning__5CGameFPCce(_g_Game, lbl_8025B250, causes.size(), events.size());
+                for (int i = pairs; i < causes.size(); ++i) {
+                    delete causes[i];
+                    causes[i] = 0;
+                }
+                for (int i = pairs; i < events.size(); ++i) {
+                    delete events[i];
+                    events[i] = 0;
+                }
+            }
+        }
+    }
+    return created;
+}
+
+// 0x80056C50 (356 bytes): ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType
+void CLinks::ParseAndAddLinks(CTextFileParser& parser, int context) {
+    while (parser == lbl_8025B128) {
+        CLink* buffer[256];
+        CQuickVector<CLink*> links(buffer, 256);
+        int count = CLink::ParseAndCreateLinks(links, parser, context);
+        for (int i = 0; i < count; ++i) {
+            CLink* link = links[i];
+            link->events.RemoveUnusedEvents();
+            if (int(link->events.items.size()) > 0 && link->cause->IsTriggeredOnThisHost())
+                Add(link);
+            else
+                delete link;
+        }
+    }
+}
+
+// 0x80056DB4 (252 bytes): __dt__6CLinksFv
+CLinks::~CLinks() {
+    while (!items.empty()) {
+        delete items.back();
+        items.pop_back();
+    }
+}
+
+// 0x80056EB0 (504 bytes): Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses
+void CLinks::Trigger(short type, CLevel& level, CActor* first, CActor* second, const void* data,
+                     CPendingLinkEvents** pending, CRechargingLinkCauses** recharging) const {
+    // The links are in the order of their causes.
+    x_std::vector<CLink*>::const_iterator end = items.end();
+    for (x_std::vector<CLink*>::const_iterator it = items.begin(); it != end; ++it) {
+        const CLink* link = *it;
+        const CLinkCause* cause = link->cause.object;
+        if (cause->type == type) {
+            int isRecharging = 0;
+            if (cause->Recharges() && recharging && *recharging && (*recharging)->HasCause(cause))
+                isRecharging = 1;
+            int happens = 0;
+            if (!isRecharging && cause->IsForActor(second) && cause->ConditionIsTrue(first, second, data)) {
+                if (!link->conditionals || link->conditionals->items.empty() ||
+                    link->conditionals->IsTrue(level, cause->formula, first, second))
+                    happens = 1;
+            }
+            if (happens) {
+                if (cause->Recharges() && recharging) {
+                    if (!*recharging)
+                        *recharging = new CRechargingLinkCauses;
+                    (*recharging)->push_back(CRechargingCause(cause, cause->rechargeTime));
+                }
+                link->events.Start(level, first, second, pending);
+            }
+        } else if (cause->type > type) {
             break;
         }
     }
-    if (found == 0) {
-        self->current = 0;
-    }
 }
+
+// 0x800570A8 (160 bytes): __pp__18CLinkCauseIteratorFv
+CLinkCauseIterator& CLinkCauseIterator::operator++() {
+    if (links) {
+        int count = links->items.size();
+        ++index;
+        int found = 0;
+        while (!found && index < count) {
+            CLink* link = links->items[index];
+            if (type == 0 || link->cause->type == type) {
+                current = link;
+                found = 1;
+            } else {
+                ++index;
+            }
+        }
+        if (!found)
+            current = 0;
+    }
+    return *this;
 }
 
 extern "C" {
 // 0x80057148 (48 bytes): fn_80057148
-extern int _m_TotalCount__5CLink[2];
-
 void fn_80057148(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
     if (initialize != 0) {
-        _m_TotalCount__5CLink[0] = 0;
-        _m_TotalCount__5CLink[1] = 0;
+        _m_TotalCount__5CLink.active = 0;
+        _m_TotalCount__5CLink.highest = 0;
     }
 }
 }
 
-extern "C" {
+#pragma implementation
+#pragma interface
 // 0x80057178 (68 bytes): fn_80057178
-void fn_80057178(char* self) {
-    void*& conditions = *reinterpret_cast<void**>(self + 0x20);
-    if (conditions == 0) {
-        conditions = fn_80057F88(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x14)));
-    }
-}
+inline void CLink::AddConditionals() {
+    if (conditionals == 0)
+        conditionals = new CLinkConditionals;
 }
 
-extern "C" {
 // 0x800571BC (64 bytes): __ct__6CLinksFv
-void* __ct__6CLinksFv(char* self) {
-    struct Allocator {};
-    Allocator allocator;
-    fn_0x8022AFA4(self + 8, &allocator);
-    *reinterpret_cast<void**>(self + 4) = 0;
-    return self;
-}
+inline CLinks::CLinks() {
+    causeBits = 0;
 }
 
-extern "C" {
 // 0x800571FC (172 bytes): Trigger__6CLinksFsR6CLevelP9CParticlePCv
-void Trigger__6CLinksFsR6CLevelP9CParticlePCv() {
-}
-}
-
-extern "C" {
-// 0x800572A8 (184 bytes): Add__6CLinksFP5CLink
-void Add__6CLinksFP5CLink() {
-}
-}
-
-extern "C" {
-// 0x80057360 (92 bytes): fn_80057360
-bool fn_80057360(const SceneLinks* self, short type) {
-    const SceneLinkVector* entries = &self->entries;
-    SceneLink** begin = entries->begin;
-    int count = entries->end - begin;
-    bool found = false;
-    int index = 0;
-    SceneLink** entry = begin;
-    while (index < count) {
-        SceneLink* link = *entry;
-        ++index;
-        ++entry;
-        found = link->cause->type == type;
-        if (found) {
+inline void CLinks::Trigger(short type, CLevel& level, CParticle* particle, const void* data) const {
+    x_std::vector<CLink*>::const_iterator end = items.end();
+    for (x_std::vector<CLink*>::const_iterator it = items.begin(); it != end; ++it) {
+        const CLink* link = *it;
+        int current = link->cause->type;
+        if (current == type && link->cause->ConditionIsTrue(particle, data))
+            link->events.Trigger(level, particle);
+        else if (current > type)
             break;
-        }
     }
+}
+
+// 0x800572A8 (184 bytes): Add__6CLinksFP5CLink
+inline void CLinks::Add(CLink* link) {
+    int type = link->cause->type;
+    if (type < 32)
+        causeBits |= 1 << type;
+    int inserted = 0;
+    x_std::vector<CLink*>::iterator it = items.begin();
+    x_std::vector<CLink*>::iterator end = items.end();
+    while (!inserted && it != end) {
+        if ((*it)->cause->type > type) {
+            inserted = 1;
+            items.insert(it, link);
+        }
+        ++it;
+    }
+    if (!inserted)
+        items.push_back(link);
+}
+
+// 0x80057360 (92 bytes): fn_80057360
+inline int CLinks::HasCause(short type) const {
+    int found = 0;
+    int count = items.size();
+    for (int i = 0; !found && i < count; ++i)
+        found = items[i]->cause->type == type;
     return found;
 }
-}
 
-extern "C" {
 // 0x800573BC (80 bytes): Begin__18CLinkCauseIteratorFPC6CLinkss
-bool Begin__18CLinkCauseIteratorFPC6CLinkss(SceneLinkCauseIterator* self, const SceneLinks* links, short type) {
-    self->index = -1;
-    self->links = links;
-    self->type = type;
-    __pp__18CLinkCauseIteratorFv(self);
-    return self->current != 0;
-}
+inline int CLinkCauseIterator::Begin(const CLinks* links_, short type_) {
+    index = -1;
+    links = links_;
+    type = type_;
+    ++*this;
+    return current != 0;
 }
 
 extern "C" {
 // 0x8005740C (44 bytes): fn_8005740C
-void fn_8005740C() {
+inline void fn_8005740C() {
     fn_80057148(1, 0xFFFF);
 }
 }
