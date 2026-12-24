@@ -18,10 +18,15 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [x] link_conditional | 100.0% | 13/13 fn | 2.1 KB | ready to promote
 - [x] radial_blur_draw | 100.0% | 2/2 fn | 2.8 KB | ready to promote
 - [x] history | 100.0% | 24/24 fn | 4.1 KB | ready to promote
+- [x] link | 100.0% | 13/13 fn | 4.7 KB | ready to promote
 - [x] post_effect_link_events | 100.0% | 43/43 fn | 4.8 KB | ready to promote
 - [x] link_events_tail | 100.0% | 92/92 fn | 5.5 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
+- [ ] world_effects_front | 100.0% | 119/120 fn | 42.1 KB | next: `fn_801FD0C8` 100.0% (7.6 KB)
+- [ ] actor_grid_and_links | 100.0% | 66/67 fn | 29.7 KB | next: `EndFollowingParticles__6CActorFv` 98.9% (424 B)
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
+- [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
+- [ ] scene_particles_link_events_suite | 100.0% | 42/44 fn | 30.0 KB | next: `fn_80066DE4` 98.9% (468 B) | PS2 name: `CLinkEventToChangePath::Apply` (high) | blocked: multi-function-recovery
 - [ ] level_tail | 99.9% | 83/84 fn | 7.3 KB | next: `fn_8005191C` 98.4% (296 B) | PS2 name: `CLevel::DamageActors` (high)
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] portal | 99.9% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.6% (7.0 KB)
@@ -43,21 +48,16 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] countdown_display_create | 96.0% | 0/1 fn | 1.0 KB | next: `fn_801E6F30` 96.0% (1.0 KB) | PS2 name: `CCountdownDisplay::CCountdownDisplay` (high)
 - [ ] engine_camera_mesh_transform_suite | 94.8% | 188/198 fn | 28.9 KB | next: `fn_80242AE8` 99.1% (376 B)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
+- [ ] level_fragments | 92.1% | 8/9 fn | 920 B | next: `fn_80052EBC` 52.0% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
+- [ ] scene_level_management_suite | 88.3% | 49/66 fn | 37.7 KB | next: `fn_8004AC54` 100.0% (592 B) | PS2 name: `CLevel::UpdateLastActors` (low)
 - [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
 - [ ] engine_audio_render_context_suite | 82.6% | 286/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
+- [ ] enemies_world_combat_tail | 81.8% | 109/120 fn | 34.6 KB | next: `fn_80200958` 99.6% (220 B) | PS2 name: `CPS2MaterialManager::NewMaterialFromBitmap` (high)
+- [ ] actor_collision_response | 81.0% | 40/42 fn | 33.0 KB | next: `fn_800C13C0` 99.8% (1.8 KB) | PS2 name: `CActor::Nudge` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
-- [ ] level_fragments | 67.0% | 7/9 fn | 920 B | next: `fn_80052EBC` 2.6% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
-- [ ] world_effects_front | 62.2% | 115/120 fn | 42.1 KB | next: `fn_801F6F68` 0.3% (1.6 KB)
-- [ ] actor_grid_and_links | 57.1% | 45/67 fn | 29.7 KB | next: `fn_800CC4C8` 99.9% (312 B)
+- [ ] actor_hierarchy_behavior_suite | 60.7% | 15/25 fn | 33.9 KB | next: `CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor` 100.0% (1.5 KB)
 - [ ] material_manager | 56.9% | 34/70 fn | 17.3 KB | next: `fn_80074EC0` 97.1% (272 B)
-- [ ] actor_collision_response | 56.5% | 37/42 fn | 33.0 KB | next: `UpdateBasicPhysics__6CActorFR6CActorf` 0.2% (1.7 KB)
-- [ ] enemies_world_combat_tail | 51.7% | 91/120 fn | 34.6 KB | next: `fn_80200958` 99.6% (220 B) | PS2 name: `CPS2MaterialManager::NewMaterialFromBitmap` (high)
-- [ ] scene_level_management_suite | 50.3% | 21/66 fn | 37.7 KB | next: `CLevel::RenderAlphaTriangles` 100.0% (676 B)
-- [ ] particle_container | 40.9% | 6/9 fn | 3.1 KB | next: `fn_80053ACC` 1.8% (224 B) | PS2 name: `CParticleContainer::SpawnParticle` (medium)
-- [ ] actor_hierarchy_behavior_suite | 37.8% | 14/25 fn | 33.9 KB | next: `CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor` 100.0% (1.5 KB)
-- [ ] scene_particles_link_events_suite | 23.5% | 13/44 fn | 30.0 KB | next: `fn_800644D0` 98.7% (676 B) | PS2 name: `CLinkEventToSpawnActor::Apply` (high) | blocked: multi-function-recovery
+- [ ] scene_paths_physics_suite | 33.7% | 32/53 fn | 13.6 KB | next: `fn_80079E48` 100.0% (284 B) | PS2 name: `CPerformanceGroup::Update` (high)
 - [ ] scene_materials_navigation_suite | 20.1% | 11/19 fn | 2.3 KB | next: `fn_80070EEC` 3.4% (116 B)
-- [ ] link | 11.6% | 5/13 fn | 4.7 KB | next: `__pp__18CLinkCauseIteratorFv` 96.1% (160 B)
 - [ ] scene_post_processing_sounds_suite | 10.7% | 20/58 fn | 16.2 KB | next: `fn_8007E9D4` 5.0% (80 B) | PS2 name: `CSoundInfo::CSoundInfo` (high)
 - [ ] pre_cache_manager | 6.4% | 5/22 fn | 9.3 KB | next: `__ct__16CPreCacheManagerFP6CLevel` 2.9% (140 B)
-- [ ] scene_paths_physics_suite | 6.0% | 15/53 fn | 13.6 KB | next: `CBasePath::GetPoint` 25.0% (16 B)
