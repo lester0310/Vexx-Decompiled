@@ -22,7 +22,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] engine_audio_render_context_suite | 34.7% | 230/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] enemies_cghost_cyabuguard_combat | 29.1% | 63/96 fn | 10.1 KB | next: `fn_801E3A18` 64.1% (68 B)
-- [ ] enemies_csliph_ctiktok_combat | 22.3% | 56/85 fn | 6.6 KB | next: `fn_801E0F0C` 4.3% (92 B)
+- [ ] enemies_csliph_ctiktok_combat | 24.9% | 58/85 fn | 6.6 KB | next: `fn_801E0494` 4.2% (96 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
