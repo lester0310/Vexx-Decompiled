@@ -45,6 +45,7 @@ void fn_801C7148(void*, float);
 void fn_801C4A18(void*, float);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 int fn_801CDF4C(void*, void*);
+extern char lbl_80286738[];
 void fn_801CF960(void*);
 void fn_801C9754(void*);
 void fn_801CEF1C(void*);
@@ -629,8 +630,11 @@ void fn_801E393C(char* self) {
 
 extern "C" {
 // 0x801E3970 (104 bytes): fn_801E3970
-void fn_801E3970() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E3970(char* self, char* arg) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(arg, self, lbl_80286738) != 0) result = 1;
+    else if (fn_801CDF4C(self, arg) != 0) result = 1;
+    return result;
 }
 }
 
