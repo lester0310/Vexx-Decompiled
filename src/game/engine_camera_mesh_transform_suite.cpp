@@ -172,6 +172,54 @@ template <class T, class A> typename list<T, A>::iterator list<T, A>::erase(iter
     return position;
 }
 
+template <class T> inline void DestroyItems(T* item, unsigned int count) {
+    for (; count != 0; --count) {
+        item->~T();
+        ++item;
+    }
+}
+template <class T> inline void CopyItems(T* to, const T* from, unsigned int count) {
+    for (; count != 0; --count) {
+        *to = *from;
+        ++to;
+        ++from;
+    }
+}
+
+template <class T> inline void constructCopies(const T* from, unsigned int count, T* to) {
+    for (; count != 0; --count) {
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(to)) T(*from);
+        ++to;
+        ++from;
+    }
+}
+template <class T> inline void constructCopiesBackward(const T* from, unsigned int count, T* to) {
+    for (; count != 0; --count) {
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(to)) T(*from);
+        --to;
+        --from;
+    }
+}
+template <class T> inline void constructFill(T* to, unsigned int count, const T& value) {
+    for (; count != 0; --count) {
+        ::new (reinterpret_cast<x_std_PlacementNewDummy*>(to)) T(value);
+        ++to;
+    }
+}
+template <class T> inline void copyItemsBackward(const T* from, unsigned int count, T* to) {
+    for (; count != 0; --count) {
+        *to = *from;
+        --to;
+        --from;
+    }
+}
+template <class T> inline void fillItems(T* to, unsigned int count, const T& value) {
+    for (; count != 0; --count) {
+        *to = value;
+        ++to;
+    }
+}
+
 template <class T, class A> class vector {
 public:
     A alloc;
@@ -180,16 +228,18 @@ public:
     T* capacity;
     vector(const A& a);
     ~vector();
-    void clear() {
-        unsigned int n = static_cast<unsigned int>(last - first);
-        if (n != 0) {
-            T* p = last - n;
-            last = p;
-            unsigned int count = n;
-            for (; count != 0; --count) {
-                p->~T();
-                ++p;
-            }
+    unsigned int size() const { return static_cast<unsigned int>(last - first); }
+    void clear() { eraseItems(0, size()); }
+    void eraseItems(unsigned int index, unsigned int count) {
+        unsigned int length = size();
+        if (index < length) {
+            unsigned int tail = length - index;
+            if (index + count > length)
+                count = tail;
+            CopyItems(first + index, first + (index + count), tail - count);
+            T* item = last - count;
+            last = item;
+            DestroyItems(item, count);
         }
     }
     void reserve(unsigned int n);
@@ -253,119 +303,66 @@ template <class T, class A> void vector<T, A>::push_back(const T& val) {
 }
 
 template <class T, class A> T* vector<T, A>::erase(T* pos) {
-    unsigned int idx = static_cast<unsigned int>(pos - first);
-    unsigned int sz = static_cast<unsigned int>(last - first);
-    if (idx < sz) {
-        unsigned int count = 1;
-        unsigned int tail = sz - idx;
-        if (idx + 1 > sz) {
-            count = tail;
-        }
-        T* dst = first + idx;
-        T* src = first + idx + count;
-        unsigned int move_count = tail - count;
-        for (; move_count != 0; --move_count) {
-            *dst++ = *src++;
-        }
-        T* p = last - count;
-        last = p;
-        unsigned int rem = count;
-        for (; rem != 0; --rem) {
-            p->~T();
-            ++p;
-        }
-    }
+    eraseItems(static_cast<unsigned int>(pos - first), 1);
     return pos;
 }
 
-template <class T, class A> void vector<T, A>::insert(unsigned int pos, unsigned int count, const T& val) {
-    if (count == 0) return;
-    T* old_first = first;
-    T* old_last = last;
-    unsigned int sz = static_cast<unsigned int>(old_last - old_first);
-    unsigned int cap = static_cast<unsigned int>(capacity - old_first);
-    unsigned int new_sz = sz + count;
-    unsigned int tail = sz - pos;
-    if (cap < new_sz) {
-        unsigned int new_cap = new_sz;
-        if (new_sz <= 0x1F) new_cap = 0x20;
-        unsigned int doubled = cap + cap;
-        if (new_cap < doubled) new_cap = doubled;
-        T* new_first;
-        if (!x_std_allocator_function) {
-            new_first = static_cast<T*>(game_allocate_bytes(new_cap * sizeof(T)));
-        } else {
-            new_first = static_cast<T*>(x_std_allocator_function(new_cap * sizeof(T)));
-        }
-        capacity = new_first + new_cap;
-        first = new_first;
-        last = new_first;
-        for (unsigned int i = 0; i < pos; ++i) {
-            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(new_first + i)) T(old_first[i]);
-        }
-        for (unsigned int i = 0; i < count; ++i) {
-            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(new_first + pos + i)) T(val);
-        }
-        for (unsigned int i = 0; i < tail; ++i) {
-            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(new_first + pos + count + i)) T(old_first[pos + i]);
-        }
-        last = new_first + new_sz;
-        for (T* p = old_first; p < old_last; ++p) {
-            p->~T();
-        }
+template <class T, class A> void vector<T, A>::insert(unsigned int index, unsigned int count, const T& value) {
+    if (count == 0)
+        return;
+    T* oldFirst = first;
+    T* oldLast = last;
+    unsigned int length = static_cast<unsigned int>(oldLast - oldFirst);
+    unsigned int space = static_cast<unsigned int>(capacity - oldFirst);
+    unsigned int newLength = length + count;
+    unsigned int tail = length - index;
+    if (space < newLength) {
+        unsigned int newSpace = newLength;
+        if (newSpace < 128 / sizeof(T))
+            newSpace = 128 / sizeof(T);
+        unsigned int doubled = space + space;
+        if (newSpace < doubled)
+            newSpace = doubled;
+        T* newFirst;
+        if (!x_std_allocator_function)
+            newFirst = static_cast<T*>(game_allocate_bytes(newSpace * sizeof(T)));
+        else
+            newFirst = static_cast<T*>(x_std_allocator_function(newSpace * sizeof(T)));
+        capacity = newFirst + newSpace;
+        first = newFirst;
+        last = newFirst;
+        constructCopies(oldFirst, index, first);
+        constructFill(first + index, count, value);
+        constructCopies(oldFirst + index, tail, first + (index + count));
+        for (T* item = oldFirst; item < oldLast; ++item)
+            item->~T();
         if (x_std::x_std_deallocator_function) {
-            x_std_deallocator_function(old_first);
-        } else if (old_first) {
-            delete[] reinterpret_cast<char*>(old_first);
+            x_std_deallocator_function(oldFirst);
+        } else if (oldFirst) {
+            delete[] reinterpret_cast<char*>(oldFirst);
         }
-    } else if (tail > count) {
-        T* p = old_last - count;
-        T* dst = old_last;
-        for (unsigned int i = 0; i < count; ++i) {
-            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(dst + i)) T(p[i]);
-        }
-        for (unsigned int i = tail - count; i != 0; --i) {
-            old_first[pos + count + i - 1] = old_first[pos + i - 1];
-        }
-        for (unsigned int i = 0; i < count; ++i) {
-            old_first[pos + i] = val;
-        }
-        last = old_last + count;
+    } else if (count >= tail) {
+        unsigned int extra = count - tail;
+        constructCopiesBackward(last - 1, tail, first + newLength - 1);
+        constructFill(first + (index + tail), extra, value);
+        fillItems(first + index, tail, value);
     } else {
-        T* p = old_first + pos;
-        for (unsigned int i = 0; i < tail; ++i) {
-            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(p + count + i)) T(p[i]);
-        }
-        for (unsigned int i = 0; i < count - tail; ++i) {
-            ::new (reinterpret_cast<x_std_PlacementNewDummy*>(old_last + i)) T(val);
-        }
-        for (unsigned int i = 0; i < tail; ++i) {
-            p[i] = val;
-        }
-        last = old_last + count;
+        unsigned int rest = length - index - count;
+        constructCopiesBackward(last - 1, count, first + newLength - 1);
+        copyItemsBackward(last + ~count, rest, last - 1);
+        fillItems(first + index, count, value);
     }
+    last = first + newLength;
 }
 
 template <class T, class A> void vector<T, A>::resize(unsigned int n, T val) {
-    unsigned int sz = static_cast<unsigned int>(last - first);
-    if (n == 0) {
-        if (n < sz) {
-            T* p = last - sz;
-            last = p;
-            for (unsigned int i = sz; i != 0; --i, ++p) {
-                p->~T();
-            }
-        }
-    } else if (n > sz) {
-        insert(sz, n - sz, val);
-    } else if (n < sz) {
-        unsigned int diff = sz - n;
-        T* p = last - diff;
-        last = p;
-        for (unsigned int i = diff; i != 0; --i, ++p) {
-            p->~T();
-        }
-    }
+    unsigned int length = size();
+    if (n == 0)
+        clear();
+    else if (n > length)
+        insert(length, n - length, val);
+    else if (n < length)
+        eraseItems(n, length - n);
 }
 
 template <class InputIt, class T>
