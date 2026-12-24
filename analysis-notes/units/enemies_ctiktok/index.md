@@ -23,4 +23,6 @@ Types: `src/game/enemies_tiktok.hpp`. It has its own view of the virtual table, 
   - `fn_801C7FD0`: the result is declared before the distance.
 - 2026-12-24: `fn_801C84A0` (touch of the player) is 10 instructions from exact, all in the order of the last call `fn_8019945C(player, way * 6.0f, 0, 0.1f)`.
   Tried without effect: named push, named factor, `const float` time, scale functions with `Set` and with locals, an inline wrapper, `Vec3` by value, a result type.
-- 2026-12-24: `fn_801C88B8` (collision with an actor, 727 instructions): see the source for its state.
+- 2026-12-24: `fn_801C88B8` (collision with an actor, 727 instructions) has the right length; 21 instructions differ, only in registers and order:
+  the copy of `contact->motion` (0x20C) and the first `SlowAlong` (0x848, `r10`/`r11`/`r9`). Tried without effect: a named step, `const float` factor,
+  the factor as a parameter, a reflection function, a constructor call for the copy, other places for the named normal.
