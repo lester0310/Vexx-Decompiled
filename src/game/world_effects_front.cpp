@@ -93,6 +93,7 @@ void fn_801F4860(WaterWarp* self) {
             fn_8002EB50(1, 7, 1);
             fn_8002E9CC(1, 1, 0, 3);
             fn_8002AED4(0);
+            float u, v;
             if (!self->cameras.empty()) {
                 for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
                     SceneActor* camera = *it;
@@ -109,13 +110,17 @@ void fn_801F4860(WaterWarp* self) {
                         float height = y2 - y;
                         float scaleX = 1.0f / bitmap->Width();
                         float scaleY = 1.0f / bitmap->Height();
-                        fn_801F4F64(self, x * scaleX, y * scaleY, x2 * scaleX, y2 * scaleY, width, height, x, y);
+                        u = x;
+                        v = y;
+                        fn_801F4F64(self, u * scaleX, v * scaleY, x2 * scaleX, y2 * scaleY, width, height, x, y);
                     }
                 }
             } else {
                 float width = bitmap->Width();
                 float height = bitmap->Height();
-                fn_801F4F64(self, 0.0f, 0.0f, 1.0f, 1.0f, width, height, 0.0f, 0.0f);
+                u = 0.0f;
+                v = 0.0f;
+                fn_801F4F64(self, u, v, 1.0f, 1.0f, width, height, 0.0f, 0.0f);
             }
             fn_8002EB50(1, 3, 1);
             fn_8002E9CC(1, 4, 5, 0);
@@ -1982,8 +1987,222 @@ void fn_801FC1FC(AnimatedTexture* self, int stage, float time, const TextureTime
     }
 }
 
-void fn_801FC4FC() {
-    // not written yet
+void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isModulated, int isAlphaFixed, float opacity, int isChained, int isAlphaKept) {
+    if (mode == 7) opacity = *reinterpret_cast<const float*>(reinterpret_cast<const char*>(&lbl_8030AA38) + 88);
+    lbl_802A7E74[stage] = mode;
+    int previous = 3;
+    if (isChained && stage != 0 && lbl_802A7E74[stage - 1] == 12) previous = 2;
+    if (ENG_GetAlphaBlendEnable() == 1) return;
+    int color = 10;
+    int alpha = 5;
+    if (mode != 20 && mode != 21 && static_cast<unsigned int>(stage) <= 10) {
+        fn_80013FC4(stage, opacity);
+        fn_800147E4(stage, stage);
+        if (!isChained && opacity < 1.0f) fn_80014860(stage, stage);
+        else fn_80014860(stage, 17);
+    }
+    if (stage != 0) {
+        color = 0;
+        alpha = 0;
+    }
+    switch (mode) {
+        case 20:
+            fn_80014860(stage, 13);
+            fn_8002DE88(stage, 15, 15, 12, 0);
+            fn_8002DF08(stage, 7, 6, 0, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 21:
+            fn_80014860(stage, 14);
+            fn_8002DE88(stage, 15, 15, 12, 0);
+            fn_8002DF08(stage, 7, 6, 0, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 9:
+            alpha = 5;
+            if (opacity < 1.0f) alpha = 6;
+            if (isDetailed) {
+                fn_8002DE88(stage, 15, 8, 4, isAdded ? 0 : 15);
+                if (isModulated) {
+                    fn_8002DF08(stage, 7, 6, 6, isAdded ? 0 : 7);
+                } else {
+                    fn_8002DF08(stage, 7, 4, isAlphaFixed ? 6 : (isAlphaKept ? 6 : alpha), isAdded ? 0 : 7);
+                }
+            } else {
+                fn_8002DE88(stage, 15, 8, 10, isAdded ? 0 : 15);
+                fn_8002DF08(stage, 7, isModulated ? 6 : 4, isAlphaFixed ? 6 : (isAlphaKept ? 6 : alpha), isAdded ? 0 : 7);
+            }
+            if (isDetailed) {
+                fn_8002DF8C(stage, 0, 0, 1, 1, 0);
+            } else {
+                fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            }
+            fn_8002E04C(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
+            break;
+        case 10:
+            if (isDetailed) {
+                fn_8002DE88(stage, 15, 8, 12, 15);
+                fn_8002DF08(stage, 7, isModulated ? 6 : 4, isAlphaKept ? 6 : 5, 7);
+            } else {
+                fn_8002DE88(stage, 15, 8, 12, 15);
+                fn_8002DF08(stage, 7, isModulated ? 6 : 4, isAlphaKept ? 6 : 5, 7);
+            }
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
+            break;
+        case 11:
+            fn_8002DE88(stage, 8, 0, isChained ? previous : 11, 15);
+            fn_8002DF08(stage, 7, isAlphaKept ? 6 : 5, isAlphaKept ? 6 : 0, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
+            break;
+        case 12:
+            fn_8002DE88(stage, 15, 14, 8, 15);
+            fn_8002DF08(stage, 7, 6, 4, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 1);
+            fn_8002E04C(stage, 0, 0, 0, 1, 1);
+            break;
+        case 13:
+            fn_8002DE88(stage, 15, previous, 8, 0);
+            fn_8002DF08(stage, 7, 7, 7, alpha);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 14:
+            fn_8002DE88(stage, 15, isChained ? previous : 14, 8, 0);
+            fn_8002DF08(stage, 7, 7, 7, isChained ? 5 : alpha);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 15:
+            {
+                int source = isChained ? 5 : 0;
+                fn_8002DE88(stage, 15, 8, 0, 15);
+                fn_8002DF08(stage, 7, 4, source, 7);
+                fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            }
+            break;
+        case 1:
+            if (stage == 0) {
+                fn_8002DE88(stage, 15, 13, 8, 15);
+                fn_8002DF08(stage, 7, 4, 5, 7);
+            } else {
+                fn_8002DE88(stage, 15, isChained ? previous : 14, 8, 0);
+                fn_8002DF08(stage, 7, 6, isChained ? 6 : 4, alpha);
+            }
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 16:
+            fn_8002DE88(stage, 15, 0, 4, 15);
+            fn_8002DF08(stage, 7, 7, 7, 0);
+            fn_8002DF8C(stage, 0, 0, 1, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 17:
+            fn_8002DE88(stage, 15, 0, 10, 15);
+            fn_8002DF08(stage, 7, 7, 7, 6);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 6:
+            fn_8002DE88(stage, 15, 12, 13, 10);
+            fn_8002DF08(stage, 7, 6, 6, 7);
+            fn_8002DF8C(stage, 1, 0, 1, 0, 2);
+            fn_8002E04C(stage, 0, 0, 0, 1, 2);
+            break;
+        case 7:
+            if (lbl_802A7E64) {
+                fn_8002DE88(1, 8, 12, 14, 4);
+                fn_8002DF08(1, 7, 6, 6, 7);
+                fn_8002DF8C(1, 0, 0, 0, 1, 2);
+                fn_8002E04C(1, 0, 0, 0, 1, 0);
+            } else {
+                fn_8002DE88(stage, 15, 8, 10, 15);
+                fn_8002DF08(stage, 7, 6, 6, 7);
+                fn_8002DF8C(stage, 0, 0, 0, 1, 2);
+                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            }
+            break;
+        case 8:
+            if (lbl_802A7E64) {
+                fn_8002DE88(stage, 8, 15, 7, 4);
+                fn_8002DF08(stage, 7, 6, 6, 7);
+                fn_8002DF8C(stage, 0, 0, 0, 1, 2);
+                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            } else {
+                fn_8002DE88(stage, 15, 8, 10, 15);
+                fn_8002DF08(stage, 7, 6, 6, 7);
+                fn_8002DF8C(stage, 0, 0, 0, 1, 2);
+                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            }
+            break;
+        case 0:
+            fn_8002DE88(stage, 15, 0, 8, 15);
+            fn_8002DF08(stage, 7, 4, alpha, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 2:
+            fn_8002DE88(stage, color, 8, 9, 15);
+            fn_8002DF08(stage, 7, 7, 7, alpha);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 3:
+            fn_8002DE88(stage, color, 12, 8, 15);
+            fn_8002DF08(stage, 7, 4, alpha, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 4:
+            fn_8002DE88(stage, 15, 15, 15, 8);
+            fn_8002DF08(stage, 7, 7, 7, 4);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 5:
+            fn_8002DE88(stage, 15, 15, 15, color);
+            fn_8002DF08(stage, 7, 7, 7, alpha);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 18:
+            fn_800147E4(stage, 12);
+            fn_8002DE88(stage, 15, 14, 8, 15);
+            fn_8002DF08(stage, 7, 6, 4, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 19:
+            fn_800147E4(stage, 12);
+            fn_8002DE88(stage, 8, 14, 15, 0);
+            fn_8002DF08(stage, 7, 4, 6, 0);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+        case 22:
+            fn_8002DE88(stage, 15, 15, 15, 15);
+            fn_8002DF08(stage, 7, 5, 4, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 3);
+            fn_8002E04C(stage, 0, 0, 0, 1, 3);
+            break;
+        case 23:
+            fn_8002DE88(stage, 0, 15, 7, 15);
+            fn_8002DF08(stage, 7, 7, 7, 0);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 3);
+            break;
+        case 24:
+            fn_8002DE88(stage, 15, 10, 8, 15);
+            fn_8002DF08(stage, 7, 4, 5, 7);
+            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            break;
+    }
 }
 
 void fn_801FD0C8() {
