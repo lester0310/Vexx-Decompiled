@@ -639,8 +639,81 @@ void fn_800CD740(Actor* self, CMachineConnection* connection) {
     }
 }
 
+void GetHotPoint__6CActorCFiR7matrix4(const Actor* self, int number, Matrix& matrix);
+void RemoveFollowingParticle__6CActorFP5CEmit(Actor* self, Particle* particle);
+
 // 0x800CD864 (2632 bytes): SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi
-void SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi() {
+Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
+    Actor* self, const char* name, int type, int follows, int endsWithMode, int hasOffset, int isInWorld, const Vector3& position,
+    const Vector3& angles, int hotPoint, unsigned seed) {
+    Matrix matrix;
+    matrix.SetIdentity();
+    if (hasOffset) {
+        if (follows) {
+            if (isInWorld) {
+                matrix.SetAngles(angles);
+                matrix.SetPosition(position);
+            } else {
+                matrix.SetAngles(angles);
+                if (hotPoint == -1) {
+                    matrix.SetPosition(position);
+                } else {
+                    Matrix place;
+                    GetHotPoint__6CActorCFiR7matrix4(self, hotPoint, place);
+                    matrix.SetPosition(place.Position());
+                }
+            }
+        } else if (isInWorld) {
+            matrix = self->CurrentMatrix();
+            matrix.Turn(angles);
+            Vector3 start = self->position + self->WorldDirection(position);
+            matrix.SetPosition(start);
+        } else if (hotPoint == -1) {
+            matrix.SetAngles(angles);
+            Vector3 start = self->position + position;
+            matrix.SetPosition(start);
+        } else {
+            GetHotPoint__6CActorCFiR7matrix4(self, hotPoint, matrix);
+        }
+    } else if (!follows) {
+        if (isInWorld) {
+            if (hotPoint == -1) matrix = self->CurrentMatrix();
+            else GetHotPoint__6CActorCFiR7matrix4(self, hotPoint, matrix);
+        } else if (hotPoint == -1) {
+            matrix.Place(self->position);
+        } else {
+            Matrix place;
+            GetHotPoint__6CActorCFiR7matrix4(self, hotPoint, place);
+            matrix.SetPosition(place.Position());
+        }
+    }
+    SpawnVars vars;
+    vars.actor.Link(self);
+    vars.hotPoint = hotPoint;
+    vars.follows = follows;
+    vars.isLocal = isInWorld == 0;
+    vars.colours = self->ParticleColours();
+    vars.seed = seed;
+    Particle* particle = self->level->particles->Spawn(name, 1, matrix, &vars);
+    if (particle) {
+        if (self->field71 && type != 1 && particle->Has(1)) particle->Suppress(1);
+        int found = 0;
+        for (ParticleIterator it = beginParticles(self->particles); !found && it != endParticles(self->particles); ++it) {
+            if ((*it).particle == particle) {
+                (*it).endsWithMode = endsWithMode;
+                found = 1;
+                (*it).whenReleased = type;
+            }
+        }
+        if (type == 1) {
+            particle->followed.Link(0);
+            particle->flags &= ~0x800;
+            if (particle->Has(0x1000)) particle->flags |= 0x400;
+            else particle->flags &= ~0x400;
+            RemoveFollowingParticle__6CActorFP5CEmit(self, particle);
+        }
+    }
+    return particle;
 }
 
 // 0x800CE2AC (284 bytes): ConstrainByFormulaConnection(CActor&, CMachineConnection&, float)

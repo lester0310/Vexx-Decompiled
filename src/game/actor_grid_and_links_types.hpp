@@ -137,6 +137,18 @@ struct Matrix {
         m[13] *= scale.y;
         m[14] *= scale.z;
     }
+    Vector3 Position() const { return Vector3(m[12], m[13], m[14]); }
+    void SetPosition(const Vector3& position) {
+        m[12] = position.x;
+        m[13] = position.y;
+        m[14] = position.z;
+    }
+    void Place(const Vector3& position) {
+        float x = position.x, y = position.y, z = position.z;
+        m[12] = x;
+        m[13] = y;
+        m[14] = z;
+    }
     void Move(const Vector3& step) {
         m[12] += step.x;
         m[13] += step.y;
@@ -230,7 +242,7 @@ inline String EmptyString() {
 // x_std::safe_ptr<CActor>
 struct ActorRef {
     int words[3];
-    ActorRef() {}
+    ActorRef();
     ActorRef(Actor* actor) __asm__("fn_8023F044");
     ~ActorRef();
     void operator=(Actor* actor) { Link(actor); }
@@ -238,12 +250,18 @@ struct ActorRef {
     operator Actor*() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
 };
 
-struct Particle {
+struct ParticleBase {
     int field0, field4;
     int flags;
     char fieldC[24];
     Vector3 velocity;
-    char field30[416];
+    char field30[404];
+    virtual ~ParticleBase();
+    virtual void field2();
+    virtual void Suppress(int isSuppressed);  // 3
+};
+struct Particle : ParticleBase {
+    char field1C8[8];
     ActorRef followed;
 
     int Has(int mask) const {
@@ -550,6 +568,8 @@ struct Specialties {
     Owned<Inventory> inventory;     // 64
     Owned<Counters> counters;       // 68
     Mover* mover;                   // 72
+    int field4C, field50;
+    const void* particleColours;    // 84
     Counters* GetCounters() const { return counters.object; }
     PathFollower* GetFollower() const { return follower.object; }
     Mover* GetMover() const { return mover; }
@@ -722,6 +742,22 @@ struct Game {
     GameClock* clock;
 };
 
+// What a new particle gets from the actor that makes it.
+struct SpawnVars {
+    int isLocal;
+    int follows;
+    ActorRef actor;  // 8
+    int hotPoint;         // 20
+    const void* colours;  // 24
+    unsigned seed;        // 28
+    void Clear() __asm__("fn_80226AA8");
+    SpawnVars() { Clear(); }
+};
+struct ParticleContainer {
+    Particle* Spawn(const char* name, int, const Matrix& matrix, const SpawnVars* vars)
+        __asm__("SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars");
+};
+
 struct Level {
     char field0[28];
     void* collisionGrids;  // 28
@@ -729,6 +765,8 @@ struct Level {
     void* renderGrids;     // 36
     char field28[352];
     int frame;             // 392
+    char field18C[96];
+    ParticleContainer* particles;  // 492
 };
 
 struct Joystick {
@@ -806,7 +844,8 @@ struct Actor : ActorPrefix, SiblingLinks {
     unsigned char restarts;     // 109
     char field6E[2];
     unsigned char field70;      // 112
-    char field71[7];
+    unsigned char field71;      // 113
+    char field72[6];
     String geometryName;   // 120
     Actor* parent;         // 124
     Actor* administrativeParent;  // 128
@@ -1120,6 +1159,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         if (!HasSetting(0x4000) && active) result = 1;
         return result;
     }
+    const void* ParticleColours() const { return specialties ? specialties->particleColours : 0; }
     int IsKind(int mask) const { return (kinds & mask) ? 1 : 0; }
     Vector3 WorldDirection(const Vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
     Vector3 WorldPosition(const Vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
