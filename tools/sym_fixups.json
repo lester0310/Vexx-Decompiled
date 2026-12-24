@@ -1089,6 +1089,22 @@
   [
    "sym_dl__19CGameClassAllocatorPv",
    "__dl__19CGameClassAllocatorPv"
+  ],
+  [
+   "__14CompiledParser",
+   "__ct__23CCompiledTextFileParserFv"
+  ],
+  [
+   "_._14CompiledParser",
+   "__dt__23CCompiledTextFileParserFv"
+  ],
+  [
+   "sym_OpenFile",
+   "CCompiledTextFileParser::OpenFile"
+  ],
+  [
+   "sym_CreatePerformance",
+   "CPerformance::CreateByParsing"
   ]
  ],
  "scene_materials_navigation_suite.o": [
