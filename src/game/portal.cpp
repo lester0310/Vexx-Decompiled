@@ -599,16 +599,20 @@ extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects) 
     int counts[4];
     int count = objects.last - objects.first;
     x_memset__FPvii(counts, 0, 16);
+    int i;
+    int bucket;
     for (int pass = 0; pass < 12; pass++) {
-        for (int i = 0; i < count; i++) {
-            int bucket = (objects[i].key >> shift) & 3;
+        for (i = 0; i < count; i++) {
+            bucket = (objects[i].key >> shift) & 3;
             buckets[bucket * 16 + counts[bucket]] = objects[i];
             counts[bucket]++;
         }
         int next = 0;
-        for (int bucket = 3; bucket >= 0; bucket--) {
-            for (int i = 0; i < counts[bucket]; i++)
-                objects[next++] = buckets[bucket * 16 + i];
+        for (bucket = 3; bucket >= 0; bucket--) {
+            for (i = 0; i < counts[bucket]; i++) {
+                objects[next] = buckets[bucket * 16 + i];
+                next++;
+            }
             counts[bucket] = 0;
         }
         shift += 2;
