@@ -236,7 +236,7 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
         }
         self->shoulders[hand] = place;
         Vec3 reach = self->hands[hand] - self->shoulders[hand];
-        self->elbows[hand] = place + reach * 0.5f;
+        self->elbows[hand] = place + reach * 0.2f;
         float length = Length(reach);
         if (length < 0.7f) {
             if (hand == 1)
