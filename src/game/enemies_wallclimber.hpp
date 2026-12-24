@@ -36,6 +36,13 @@ struct vector3 {
         z += v.z;
         return *this;
     }
+    // Moves by v * s and leaves that step in `step`.
+    void MoveScaled(vector3& step, const vector3& v, float s) {
+        step.z = v.z * s;
+        step.x = v.x * s;
+        step.y = v.y * s;
+        *this += step;
+    }
     vector3& operator-=(const vector3& v) {
         x -= v.x;
         y -= v.y;
@@ -343,6 +350,10 @@ struct LedgeHands {
     void SetWorldPoint(int side, const vector3& point) { points[side] = actors[side]->ToLocal().Move(point); }
     float WorldAngle(int side) const { return angles[side] + actors[side]->Angles().y; }
     void SetWorldAngle(int side, float angle) { angles[side] = angle - actors[side]->Angles().y; }
+    void Place(int side, float angle, const vector3& point) {
+        SetWorldAngle(side, angle);
+        SetWorldPoint(side, point);
+    }
 };
 
 extern "C" {

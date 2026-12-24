@@ -664,14 +664,12 @@ int fn_801E9718(CClimberProbe* self) {
 
 // 0x801E9984 (384 bytes)
 int fn_801E9984(LedgeHands* self, int side) {
+    const float reach = 0.3f;
     vector3 point = self->player->Position();
     vector3 way;
-    if (side == 0)
-        way.SetScaled(self->player->LeftwardInWorld(), 0.3f);
-    else
-        way.SetScaled(self->player->RightwardInWorld(), 0.3f);
-    point += way;
-    point.y += 0.3f;
+    side == 0 ? point.MoveScaled(way, self->player->LeftwardInWorld(), reach)
+              : point.MoveScaled(way, self->player->RightwardInWorld(), reach);
+    point.y += reach;
     way.SetScaled(self->player->ForwardInWorld(), 0.5f);
     return fn_801E9B04(self, side, point, way);
 }
@@ -700,8 +698,7 @@ int fn_801E9B04(LedgeHands* self, int side, vector3 start, vector3 step) {
         if (isLedge) {
             self->actors[side] = hit.Target();
             self->part = hit.Part();
-            self->SetWorldAngle(side, angle);
-            self->SetWorldPoint(side, hit.TouchPoint());
+            self->Place(side, angle, hit.TouchPoint());
             result = 1;
         }
     }
