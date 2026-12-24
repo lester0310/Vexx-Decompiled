@@ -767,7 +767,7 @@ struct ActorState {
 };
 inline int AnimationState(const ActorBase* self) {
     const ActorState* state = reinterpret_cast<const ActorState*>(self);
-    return state->now | state->before;
+    return state->before | state->now;
 }
 inline float ModeTime(const ActorBase* self) { return self->mode ? self->mode->time : 0.0f; }
 inline Vec3& Velocity(ActorBase* self) {
@@ -783,11 +783,22 @@ inline void SetLength(Vec3& v, float length) {
 inline bool IsCreature(CreatureTables* actor) {
     bool creature = false;
     const void* type = actor->V1();
-    if (&lbl_802A7D00 == type || (type && IsDerived(&lbl_802A7D00, *(const void* const*)type)))
+    if (type == &lbl_802A7D00 || (type && IsDerived(&lbl_802A7D00, *(const void* const*)type)))
         creature = true;
     return creature;
 }
 inline CreatureTables* AsCreature(CreatureTables* actor) { return actor && IsCreature(actor) ? actor : 0; }
+
+// Turns the part of the speed along a normal around, and keeps 0.3 of it.
+inline void SlowAlong(Vec3& velocity, const Vec3& normal) {
+    float speed = Dot(velocity, normal);
+    velocity += normal * (speed * 0.3f - speed);
+}
+inline bool IsAbove(const ActorBase* actor, const ActorBase* other) {
+    Vec3 top = fn_800D2BEC(actor);
+    Vec3 otherTop = fn_800D2BEC(other);
+    return top.y - otherTop.y >= 0.7f;
+}
 
 // The creature hits another actor.
 void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, void* response) {
@@ -809,9 +820,11 @@ void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, vo
     if (Mode(self) == 10 || Mode(self) == 9) {
         HandleCollision(self, other, contact, response);
         int state = AnimationState(self);
-        if (!(state & 1) && (state & 2) && (self->bounceTimer < 0.0f || self->bounceTimer > 0.2f) && ModeTime(self) > 0.2f) {
+        bool changed = !(state & 1);
+        if (changed && (state & 2) && (self->bounceTimer < 0.0f || self->bounceTimer > 0.2f) && ModeTime(self) > 0.2f) {
             Vec3 way = contact->motion;
-            way -= contact->normal * Dot(way, contact->normal) * 2.0f;
+            Vec3 along = contact->normal * Dot(way, contact->normal);
+            way -= along * 2.0f;
             Normalize(way);
             way *= 5.0f;
             Velocity(self) = way;
@@ -842,14 +855,9 @@ void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, vo
     if (self->movesOnlyAhead) {
         CreatureTables* creature = AsCreature(other);
         if (creature && CanCollide(self, creature)) {
-            const Vec3& normal = contact->normal;
-            Vec3& otherVelocity = Velocity(other);
-            float speed = Dot(otherVelocity, normal);
-            otherVelocity += normal * (speed * 0.3f - speed);
-            Vec3& velocity = Velocity(self);
-            speed = Dot(velocity, normal);
-            velocity += normal * (speed * 0.3f - speed);
-            if (fn_800D2BEC(self).y - fn_800D2BEC(creature).y >= 0.7f && CurrentVelocity(self).SquaredLength() <= Square(3.0f)) {
+            SlowAlong(Velocity(other), contact->normal);
+            SlowAlong(Velocity(self), contact->normal);
+            if (IsAbove(self, creature) && CurrentVelocity(self).SquaredLength() <= Square(3.0f)) {
                 Velocity(self).y = 0.0f;
                 Vec3 away = self->position;
                 away -= creature->position;

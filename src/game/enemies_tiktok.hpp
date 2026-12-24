@@ -123,7 +123,7 @@ struct Contact {
     int word84;
     int part88, part92;             // 88
 };
-struct AttackHit { int words[29]; };
+struct AttackHit { int words[25]; };
 
 struct PlayerActor : CreatureTables {
     char pad612[1368];
