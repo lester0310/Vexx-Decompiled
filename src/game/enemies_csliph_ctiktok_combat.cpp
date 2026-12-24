@@ -7,6 +7,15 @@ extern char lbl_8028616C[];
 extern char lbl_80286358[];
 extern char lbl_80286348[];
 
+extern "C" void fn_801E0FC4(char*);
+extern "C" void fn_801E0FD4(char*);
+extern "C" void fn_801E1048(char*);
+extern "C" void fn_801E104C(char*);
+extern "C" void fn_801E1058(char*);
+extern "C" void fn_801E10CC(char*);
+extern "C" void fn_801E166C(char*);
+extern "C" void fn_801E168C(char*);
+
 class CSliph {
 public:
     void EnterAttackMode();
@@ -325,43 +334,43 @@ char* fn_801E0D28() {
 
 extern "C" {
 // 0x801E0D34 (32 bytes): fn_801E0D34
-void fn_801E0D34() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0D34(char* self) {
+    fn_801E0FC4(self);
 }
 }
 
 extern "C" {
 // 0x801E0D54 (32 bytes): fn_801E0D54
-void fn_801E0D54() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0D54(char* self) {
+    fn_801E0FD4(self);
 }
 }
 
 extern "C" {
 // 0x801E0D74 (32 bytes): fn_801E0D74
-void fn_801E0D74() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0D74(char* self) {
+    fn_801E1048(self);
 }
 }
 
 extern "C" {
 // 0x801E0D94 (32 bytes): fn_801E0D94
-void fn_801E0D94() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0D94(char* self) {
+    fn_801E104C(self);
 }
 }
 
 extern "C" {
 // 0x801E0DB4 (32 bytes): fn_801E0DB4
-void fn_801E0DB4() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0DB4(char* self) {
+    fn_801E1058(self);
 }
 }
 
 extern "C" {
 // 0x801E0DD4 (32 bytes): fn_801E0DD4
-void fn_801E0DD4() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0DD4(char* self) {
+    fn_801E10CC(self);
 }
 }
 
@@ -486,15 +495,15 @@ char* fn_801E13E4() {
 
 extern "C" {
 // 0x801E13F0 (32 bytes): fn_801E13F0
-void fn_801E13F0() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E13F0(char* self) {
+    fn_801E166C(self);
 }
 }
 
 extern "C" {
 // 0x801E1410 (32 bytes): fn_801E1410
-void fn_801E1410() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1410(char* self) {
+    fn_801E168C(self);
 }
 }
 
