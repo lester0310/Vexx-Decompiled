@@ -1,4 +1,22 @@
 {
+ "texture_resource_manager.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__9CTreeFilePCv",
+   "__ct__9CTreeFileFPCv"
+  ],
+  [
+   "IsEmptySizes",
+   "CPrecisePathFollower::IsEmpty"
+  ],
+  [
+   "_vt.19CTexturePAKFileData",
+   "lbl_802AAA20"
+  ]
+ ],
  "morph_resource_manager.o": [
   [
    "_vt.6CMorph",

@@ -22,6 +22,7 @@ public:
     virtual int CheckHeap();
     virtual void* LookUp(void* handle);
     virtual void Report();
+    virtual void Slot56();          // purpose unknown
     void BeginCount() { fn_80239E6C(this, 0); }
     int EndCount() {
         int bytes = *fn_80239EFC(this);
