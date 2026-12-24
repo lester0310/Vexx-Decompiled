@@ -295,9 +295,7 @@ PredatorTable* fn_801D80F0(PredatorTable* self, int type, int name, int file) {
     self->ownNode = -1;
     self->callTimer.Clear();
     self->idleTimer.Clear();
-    self->noticed = 0;
-    self->asleep = 1;
-    self->value1408 = 0.0f;
+    self->waiting = 1;
     self->chasing = 0;
     self->resting = 0;
     self->chaseAsked = 0;
@@ -307,7 +305,9 @@ PredatorTable* fn_801D80F0(PredatorTable* self, int type, int name, int file) {
     self->forced = 0;
     self->held = 0;
     self->toggled = 0;
-    self->waiting = 1;
+    self->value1408 = 0.0f;
+    self->asleep = 1;
+    self->noticed = 0;
     fillWords(self->path, self->path + 4, -1);
     self->callTimer.base = 3.0f;
     self->callTimer.spread = 2.0f;

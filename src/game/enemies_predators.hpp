@@ -11,7 +11,12 @@ struct RandomTimer {
     float base, spread;
     float limit;                    // 8
     float elapsed;                  // 12
-    void Clear() { base = spread = limit = elapsed = -1.0f; }
+    void Clear() {
+        base = -1.0f;
+        spread = -1.0f;
+        limit = -1.0f;
+        elapsed = -1.0f;
+    }
     void Restart() {
         limit = base + x_frand__Fff(-spread, spread);
         limit = maxFloat(limit, 0.0f);
