@@ -545,7 +545,8 @@ int InFrontOfPortal__7CPortalFRC7vector3f(const CPortal* self, const vector3& po
     vector3 origin(0.0f, 0.0f, 0.0f);
     if (distance != 0.0f)
         origin += BackwardInWorld__6CActorCFv(self) * distance;
-    origin += self->position;
+    const vector3& position = self->position;
+    origin += position;
     vector3 offset;
     offset = point;
     offset -= origin;
@@ -563,7 +564,8 @@ void fn_800E6308(CPortal* self, CActor* actor, float distance) {
 }
 
 void UpdateNearbyActors__7CPortalFf(CPortal* self, float) {
-    CNearbyActorList::iterator i = self->nearbyActors.begin();
+    CNearbyActorList::iterator i;
+    i = self->nearbyActors.begin();
     while (i != self->nearbyActors.end()) {
         bool moved = false;
         CActor* actor = infoListActor(i);
@@ -587,16 +589,16 @@ void UpdateNearbyActors__7CPortalFf(CPortal* self, float) {
 struct SortObject {
     int key;
     CPortal* portal;
-    SortObject() : key(0), portal(0) {}
 };
 
 // Sorts by the low 24 bits of the key, two bits at a time.
 extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects) {
-    Vector<SortObject> buckets(64, SortObject(), Allocator());
+    int shift = 0;
+    SortObject empty = {0, 0};
+    Vector<SortObject> buckets(64, empty, Allocator());
     int counts[4];
     int count = objects.last - objects.first;
     x_memset__FPvii(counts, 0, 16);
-    int shift = 0;
     for (int pass = 0; pass < 12; pass++) {
         for (int i = 0; i < count; i++) {
             int bucket = (objects[i].key >> shift) & 3;
