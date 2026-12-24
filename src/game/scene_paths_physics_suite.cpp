@@ -252,9 +252,7 @@ struct PathNode {
     virtual ~PathNode();  // the virtual table pointer is at 168
     virtual int ParseProperty(struct Parser* parser);
 };
-struct PathNodes : Items<PathNode*> {
-    void DeleteAll();
-};
+typedef Items<PathNode*> PathNodes;
 struct Path {
     int word0;
     int type;         // 4: 1 once, 2 loop, 3 there and back
@@ -461,12 +459,6 @@ void fn_80079E48(PerformanceGroup*, float);
 int fn_80079F64(PerformanceGroups*, int);
 int sym_CPerformanceGroup_Load(PerformanceGroup*, const char*);
 }
-inline void PathNodes::DeleteAll() {
-    while (End() > Begin()) {
-        delete Back();
-        fn_8022FE70(this);
-    }
-}
 inline PerformanceItems::PerformanceItems() {
     Empty empty;
     fn_802305F8(this, empty);
@@ -539,13 +531,6 @@ inline void Clear(PerformanceGroups* self) {
         fn_0x802306A0(self);
     }
 }
-inline float Wrap(float value, float low, float high) {
-    for (; value < low;)
-        value += high;
-    for (; value > high;)
-        value -= high;
-    return value;
-}
 
 extern "C" {
 void CalculateSplineCoefficients__9CBasePathCFv() {
@@ -558,7 +543,8 @@ void CalculateTimes__9CBasePathFv(Path* self) {
     if (count == 0)
         return;
     float time = 0.0f;
-    for (int i = 0; i < count; ++i) {
+    int i;
+    for (i = 0; i < count; ++i) {
         node = self->nodes[i];
         if (i != 0)
             time += node->duration;
@@ -569,10 +555,9 @@ void CalculateTimes__9CBasePathFv(Path* self) {
     }
     if (self->type == 3) {
         time -= node->pause;
-        int last = count - 1;
-        for (int i = last; i >= 0; --i) {
+        for (i = count - 1; i >= 0; --i) {
             node = self->nodes[i];
-            if (i != last)
+            if (i != count - 1)
                 time += self->nodes[i + 1]->duration;
             node->returnArriveTime = time;
             float leave = time + node->pause;
@@ -623,18 +608,18 @@ void Unitize__9CBasePathFv(Path* self) {
 }
 
 float fn_800789B4(const Path* self, int index, int steps) {
+    PathNode* node = self->nodes[index];
     int nextIndex = 0;
     if (index != self->nodes.size() - 1)
         nextIndex = index + 1;
-    PathNode* node = self->nodes[index];
     PathNode* next = self->nodes[nextIndex];
     vector3 position = *Position__9CPathNodeCFv(node);
     float distance = 0.0f;
     float step = next->duration / steps;
     float time = node->leaveTime + step;
-    for (int i = steps; i > 0; --i) {
+    for (; steps > 0; --steps) {
         vector3 place;
-        if (i == 1)
+        if (steps == 1)
             fn_80079BB0(next, &place);
         else
             GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, &place, 0, 0);
@@ -706,7 +691,10 @@ void fn_80079110(Path* self) {
 }
 
 void fn_80079128(Path* self) {
-    self->nodes.DeleteAll();
+    while (self->nodes.End() > self->nodes.Begin()) {
+        delete self->nodes.Back();
+        fn_8022FE70(&self->nodes);
+    }
 }
 
 int fn_800791A8(int argument0) {
@@ -738,7 +726,10 @@ int fn_800791D8(const Path* self, const vector3* position) {
 int IsReturning__9CBasePathCFf(const Path* self, float time) {
     int isReturning = 0;
     if (self->type == 3) {
-        time = Wrap(time, 0.0f, self->length);
+        while (time < 0.0f)
+            time += self->length;
+        while (time > self->length)
+            time -= self->length;
         isReturning = time > self->nodes[self->nodes.size() - 1]->leaveTime;
     }
     return isReturning;
@@ -764,11 +755,11 @@ Path* fn_8007934C(Path* self) {
     PathFields* fields = reinterpret_cast<PathFields*>(self);
     fields->table = lbl_802A9E70;
     fields->name.data = static_cast<char*>(m_EmptyData__Q25x_std6string);
-    fields->isAbsolute = 0;
-    fields->word36 = 0;
     fields->id = 0;
     fields->hasScales = 0;
     fields->hasTurns = 0;
+    fields->isAbsolute = 0;
+    fields->word36 = 0;
     return self;
 }
 
@@ -984,8 +975,8 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
 }
 
 void fn_80079E48(PerformanceGroup* self, float dt) {
-    float time = dt * self->speed;
     self->isDone = 0;
+    float time = dt * self->speed;
     self->isPlaying = 0;
     for (int i = 0; i < self->size(); ++i) {
         Performance* performance = (*self)[i];
