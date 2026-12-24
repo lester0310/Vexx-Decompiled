@@ -687,59 +687,594 @@ void fn_80064AF4() {
 
 extern "C" {
 // 0x80065668 (256 bytes): fn_80065668
-void fn_80065668() {
+struct CShakeLinkEvent : CLinkEvent {
+    float magnitude;                // 0x2C
+    float seconds;                  // 0x30
+    float edgeMagnitude;            // 0x34
+    float radius;                   // 0x38
+    int who;                        // 0x3C: 0 everyone in the radius, 1 the first player, 2 one player
+};
+struct ParticleWorld {
+    char unknown0000[0x4314];
+    CActor* player;                 // 0x4314
+};
+extern int lbl_802A4AB4;
+void fn_8004F234(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
+void fn_80051CC4(CLevel*, int player, float seconds, float magnitude);
+void fn_800D0B50(CActor*, float seconds, float magnitude);
+
+// The rumble event for a particle
+void fn_80065668(const CShakeLinkEvent* self, CParticle* particle) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Rumble");
+    if (!particle)
+        return;
+    switch (self->who) {
+    case 0:
+        fn_8004F234(Level__9CParticle(particle), particle->Position(), self->seconds, self->magnitude, self->edgeMagnitude, self->radius);
+        break;
+    case 1: {
+        CActor* player = reinterpret_cast<const ParticleWorld*>(particle->container)->player;
+        if (player)
+            fn_800D0B50(player, self->seconds, self->magnitude);
+        break;
+    }
+    case 2: {
+        int player = lbl_802A4AB4;
+        if (player > 0)
+            fn_80051CC4(Level__9CParticle(particle), player - 1, self->seconds, self->magnitude);
+        break;
+    }
+    }
 }
 }
 
+extern "C" {
 // 0x80065768 (292 bytes): CLinkEventToActivateRumbles::Apply
-extern "C" void CLinkEventToActivateRumbles_stub() {
+struct CRumbleLinkEvent : CLinkEvent {
+    int action;                     // 0x2C
+};
+struct ControllerGame {
+    char unknown00[0xD4];
+    void* controllers;              // 0xD4
+};
+void CGameControllers_EnableAllRumbles(void*);
+void CGameControllers_DisableAllRumbles(void*);
+void fn_80044980(void*);
+void fn_800448D8(void*);
+void fn_8004492C(void*);
+
+static inline void* Controllers() { return reinterpret_cast<ControllerGame*>(_g_Game)->controllers; }
+
+void CLinkEventToActivateRumbles_Apply(const CRumbleLinkEvent* self, CActor*, CActor*, CActor* target) {
+    switch (self->action) {
+    case 0:
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Activated");
+        CGameControllers_EnableAllRumbles(Controllers());
+        break;
+    case 1:
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Deactivated");
+        CGameControllers_DisableAllRumbles(Controllers());
+        break;
+    case 2:
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Killed");
+        fn_80044980(Controllers());
+        break;
+    case 3:
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Paused");
+        fn_800448D8(Controllers());
+        break;
+    case 4:
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Resumed");
+        fn_8004492C(Controllers());
+        break;
+    }
+}
 }
 
 extern "C" {
 // 0x8006588C (960 bytes): fn_8006588C
-void fn_8006588C() {
+struct CDamageLinkEvent : CLinkEvent {
+    float damage;                   // 0x2C
+    float edgeDamage;               // 0x30
+    float radius;                   // 0x34
+    float edgeMultiplier;           // 0x38
+    int who;                        // 0x3C: see Apply
+    int types;                      // 0x40
+    LinkString hotPointName;        // 0x44
+};
+void fn_8004EDAC(CLevel*, CActor* source, const float* radius, const float* damage, const float* edgeMultiplier, const float* edgeDamage,
+                 int notSource, int notTarget, int hotPoint, int types, CActor* only);
+void fn_8004F024(CLevel*, CParticle* source, const float* radius, const float* damage, const float* edgeMultiplier, const float* edgeDamage,
+                 int notSource, int notTarget, int types, CActor* only);
+void fn_8005191C(CLevel*, CActor* source, const float* damage, const float* edgeDamage, int notSource, int notTarget, int types,
+                 CActor* only);
+
+static inline bool CanBeDamaged(const CActor* actor) { return (actor->state & 0x2000) == 0; }
+static inline bool IsActive(const CActor* actor) { return HasAny(actor->state, 2); }
+
+// The damage event
+void fn_8006588C(const CDamageLinkEvent* self, CActor*, CActor* source, CActor* target) {
+    CActor* attacker = source;
+    if (!attacker)
+        attacker = target;
+    CActor* only = 0;
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Damage");
+    if (!attacker || !IsActive(attacker))
+        return;
+    CLevel* level = source->level;
+    if (self->who == 7) {
+        if (target && CanBeDamaged(target)) {
+            CDamageInfo info(self->damage, self->types, attacker, 0);
+            target->Damage(&info, 1);
+        }
+    } else if (self->who == 6) {
+        if (CanBeDamaged(attacker)) {
+            CDamageInfo info(self->damage, self->types, attacker, 0);
+            attacker->Damage(&info, 1);
+        }
+    } else {
+        if (self->who >= 3 && self->who <= 5) {
+            LinkCamera* camera = level->camera;
+            CActor* player = 0;
+            if (camera)
+                player = camera->target;
+            if (player == target) {
+                player = 0;
+                if (camera)
+                    player = camera->secondTarget;
+            }
+            if (player && CanBeDamaged(player)) {
+                CDamageInfo info(self->damage, self->types, source, 0);
+                info.camera = camera;
+                player->Damage(&info, 1);
+                // The original drew the damage here in debug builds.
+                if (lbl_8030A908.IsOn())
+                    LinkColorValue color(255, 255, 255, 255);
+            }
+            if (self->who == 4 || self->who == 5)
+                only = player;
+        }
+        if (self->who == 3)
+            return;
+        if (self->who == 0)
+            only = attacker;
+        if (self->radius > 0.0f) {
+            int index = -1;
+            if (!self->hotPointName.IsEmpty()) {
+                index = FindHotPointIndex__14CActorTypeInfoCFPCc(target->typeInfo, self->hotPointName.data);
+                if (index == -1)
+                    LogWarning__5CGameFPCce(_g_Game, "Damage event hotpoint '%s' on %s not found!", self->hotPointName.data,
+                                            CActor_IdText(target));
+            }
+            int hotPoint = index == -1 ? self->hotPoint : index;
+            fn_8004EDAC(level, attacker, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
+                        self->who != 0, hotPoint, self->types, only);
+            if (lbl_8030A908.IsOn())
+                LinkColorValue color(255, 255, 255, 255);
+        } else {
+            fn_8005191C(level, attacker, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
+            if (lbl_8030A908.IsOn())
+                LinkColorValue color(255, 255, 255, 255);
+        }
+    }
 }
 }
 
 extern "C" {
 // 0x80065C4C (924 bytes): fn_80065C4C
-void fn_80065C4C() {
+// The damage event for a particle
+void fn_80065C4C(const CDamageLinkEvent* self, CParticle* particle) {
+    CActor* only = 0;
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Damage (particle)");
+    if (!particle)
+        return;
+    CLevel* level = Level__9CParticle(particle);
+    CActor* owner = particle->Owner();
+    if (owner)
+        owner = owner->DamageOwner();
+    if (self->who == 7) {
+        CActor* player = 0;
+        if (level->camera)
+            player = level->camera->target;
+        if (player && CanBeDamaged(player)) {
+            CDamageInfo info(self->damage, self->types, owner, 0);
+            player->Damage(&info, 1);
+        }
+    } else if (self->who == 6) {
+        if (CanBeDamaged(owner)) {
+            CDamageInfo info(self->damage, self->types, owner, 0);
+            owner->Damage(&info, 1);
+        }
+    } else {
+        if (self->who >= 3 && self->who <= 5) {
+            LinkCamera* camera = level->camera;
+            CActor* player = 0;
+            if (camera)
+                player = camera->target;
+            if (player && CanBeDamaged(player)) {
+                CDamageInfo info(self->damage, self->types, owner, particle);
+                info.camera = camera;
+                player->Damage(&info, 1);
+                if (lbl_8030A908.IsOn())
+                    LinkColorValue color(255, 255, 255, 255);
+            }
+            if (self->who == 4 || self->who == 5)
+                only = player;
+        }
+        if (self->who == 3)
+            return;
+        if (self->who == 0)
+            only = owner;
+        if (self->radius > 0.0f) {
+            fn_8004F024(level, particle, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
+                        self->who != 0, self->types, only);
+            if (lbl_8030A908.IsOn()) {
+                LinkVector3 center = particle->Position();
+                LinkColorValue color(255, 255, 255, 255);
+            }
+        } else {
+            fn_8005191C(level, owner, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
+            if (lbl_8030A908.IsOn()) {
+                LinkVector3 center = particle->Position();
+                LinkColorValue color(255, 255, 255, 255);
+            }
+        }
+    }
 }
 }
 
 extern "C" {
 // 0x80065FE8 (1448 bytes): fn_80065FE8
-void fn_80065FE8() {
+struct CForceLinkEvent : CLinkEvent {
+    float forward;                  // 0x2C: along the line from the center
+    float up;                       // 0x30
+    float side;                     // 0x34
+    unsigned int flags;             // 0x38: 0 for every actor
+    float radius;                   // 0x3C: 0 for no limit
+    int kind;                       // 0x40
+    float strength;                 // 0x44
+    float edgeStrength;             // 0x48
+    int direction;                  // 0x4C: 1 for a horizontal direction
+    int nudge;                      // 0x50
+    float nudgeStrength;            // 0x54
+};
+struct LinkActorTree {
+    CActor* first;
+    int unknown04;
+    int count;
+};
+// Walks over all actors of a level, children included.
+struct LinkActorIterator {
+    CActor* actor;
+
+    LinkActorIterator(const CLevel* level) {
+        const LinkActorTree* tree = reinterpret_cast<const LinkActorTree*>(level->actors);
+        CActor* first = 0;
+        if (tree->count)
+            first = tree->first;
+        actor = first;
+    }
+    bool HasMore() const { return actor != 0; }
+    void operator++() { fn_802256C0(&actor); }
+};
+const LinkVector3& YAxis__6CLevelFv();
+
+static inline Vector operator-(const LinkVector3& a, const LinkVector3& b) { return Vector(a.x - b.x, a.y - b.y, a.z - b.z); }
+static inline Vector operator+(const LinkVector3& a, const LinkVector3& b) { return Vector(a.x + b.x, a.y + b.y, a.z + b.z); }
+static inline Vector operator*(const LinkVector3& a, float b) { return Vector(a.x * b, a.y * b, a.z * b); }
+static inline void operator*=(LinkVector3& a, float b) {
+    a.x *= b;
+    a.y *= b;
+    a.z *= b;
+}
+static inline Vector Cross(const LinkVector3& a, const LinkVector3& b) {
+    return Vector(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+}
+static inline float LengthSquared(const LinkVector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+static inline bool Normalize(LinkVector3& v) {
+    float squared = LengthSquared(v);
+    bool valid = squared >= 1e-25f;
+    if (valid) {
+        float scale = x_1oversqrt__Ff(squared);
+        v.x *= scale;
+        v.y *= scale;
+        v.z *= scale;
+    }
+    return valid;
+}
+
+// Pushes the actors around a point. Used by the force events of actors and of particles.
+void fn_80065FE8(const CForceLinkEvent* self, CActor* source, const CLevel* level, const LinkVector3& center) {
+    float limit = self->radius * self->radius;
+    for (LinkActorIterator it(level); it.HasMore(); ++it) {
+        CActor* actor = it.actor;
+        if (actor == source)
+            continue;
+        if (self->flags && !HasAny(actor->flags, self->flags))
+            continue;
+        if (!actor->affected || HasAny(actor->flags, 2) || HasAny(actor->flags, 0x80) || HasAny(actor->flags, 0x1000))
+            continue;
+        LinkVector3 distance = center - actor->position;
+        float squared = LengthSquared(distance);
+        if (self->radius != 0.0f && !(squared <= limit))
+            continue;
+        float strength = self->strength;
+        if (self->radius != 0.0f && self->edgeStrength != strength) {
+            if (self->edgeStrength < strength)
+                strength = (limit - squared) / limit * (strength - self->edgeStrength) + self->edgeStrength;
+            else
+                strength = (self->edgeStrength - strength) * (squared / limit) + strength;
+        }
+        LinkVector3 forward = actor->position - center;
+        if (self->direction == 1)
+            forward.y = 0.0f;
+        if (!Normalize(forward))
+            SetVector(forward, 1.0f, 0.0f, 0.0f);
+        LinkVector3 side = Cross(forward, YAxis__6CLevelFv());
+        if (!Normalize(side))
+            SetVector(side, 1.0f, 0.0f, 0.0f);
+        LinkVector3 up = Cross(side, forward);
+        if (!Normalize(up))
+            SetVector(up, 0.0f, 1.0f, 0.0f);
+        LinkVector3 force = forward * self->forward + up * self->up + side * self->side;
+        force *= strength;
+        if (self->kind == 2)
+            force *= 100.0f;
+        actor->AddForce(self->kind, source, force);
+        if (self->nudge)
+            actor->SetHealth(self->nudgeStrength, self->nudge);
+    }
 }
 }
 
 extern "C" {
 // 0x80066590 (1004 bytes): fn_80066590
-void fn_80066590() {
+struct CHistoryLinkEvent : CLinkEvent {
+    int action;                     // 0x2C: 0 set, 1 add, 2 clear, 3 to 12 copy, 13 set the default item, 14 reset
+    LinkHistoryId history;          // 0x30: 0 for the item of the target
+    int unknown34;
+    int value;                      // 0x38
+    unsigned char options;          // 0x3C: 1 silent, 2 in the level of the target
+};
+void fn_80043B9C(CGame*, unsigned int id, int value, int mode, int, int notify, CLevel*); // CGame::SetHistoryItem
+void fn_80043C28(CGame*, unsigned int id, int value, int notify, CLevel*);                // CGame::AddToHistoryItem
+const char* fn_80046EC0(void* histories, unsigned int id);
+void CActor_SetDefaultHistory(CActor*, unsigned int id);
+
+static inline int RoundToInt(float value) { return static_cast<int>(value < 0.0f ? value - 0.5f : value + 0.5f); }
+
+// The history event
+void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor* target) {
+    unsigned int id = self->history.value;
+    if (id == 0)
+        id = target->HistoryId();
+    CLevel* level = 0;
+    int notify = (self->options & 1) == 0;
+    if (self->options & 2)
+        level = target->level;
+    switch (self->action) {
+    case 0:
+    case 2:
+        if (id) {
+            NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: set #%i[%s] to %i", id & 0xFFFF,
+                                             fn_80046EC0(_g_Game->histories, id), self->value);
+            fn_80043B9C(_g_Game, id, self->value, self->action == 2, 0, notify, level);
+        } else if (self->action == 2) {
+            NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: clear");
+            _g_Game->ResetHistories(0);
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "Set History event triggered by %s with no history file defined.", CActor_IdText(source));
+        }
+        break;
+    case 1:
+        if (id) {
+            NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: Add %i to item #%i [%s]", self->value, id & 0xFFFF,
+                                             fn_80046EC0(_g_Game->histories, id));
+            fn_80043C28(_g_Game, id, self->value, notify, level);
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "Add to History event triggered by %s with no history file defined.", CActor_IdText(source));
+        }
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7: {
+        int channel = self->action - 2;
+        if (id) {
+            int value = fn_8004671C(_g_Game->histories, id);
+            NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy into M%i, value:%i", channel, value);
+            target->level->calculator->channels[channel] = value;
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "History event (copy to calculator memory) with no history file defined");
+        }
+        break;
+    }
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12: {
+        int channel = self->action - 7;
+        int value = RoundToInt(target->level->calculator->channels[channel]);
+        if (id) {
+            fn_80043B9C(_g_Game, id, value, 0, 0, notify, level);
+            NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy from M%i, new value:%i", channel, value);
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "History event (copy from calculator memory) with no history file defined");
+        }
+        break;
+    }
+    case 13:
+        if (id) {
+            NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: change default for target to %08x", id);
+            CActor_SetDefaultHistory(target, id);
+        }
+        break;
+    case 14:
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: reset excluding saved/persistent.");
+        _g_Game->ResetHistories(1);
+        break;
+    }
 }
 }
 
 extern "C" {
 // 0x8006697C (388 bytes): fn_8006697C
-void fn_8006697C() {
+struct ParticleEmitterName {
+    int unknown00;
+    LinkString name;                // 0x04
+};
+static inline LinkString EmitterName(const CParticle* particle) {
+    return reinterpret_cast<const ParticleEmitterName*>(particle->emitter)->name;
+}
+
+// The history event for a particle
+void fn_8006697C(const CHistoryLinkEvent* self, CParticle* particle) {
+    unsigned int id = self->history.value;
+    int notify = (self->options & 1) == 0;
+    CLevel* level = self->options & 2 ? Level__9CParticle(particle) : 0;
+    switch (self->action) {
+    case 0:
+    case 2:
+        if (id)
+            fn_80043B9C(_g_Game, id, self->value, self->action == 2, 0, notify, level);
+        else if (self->action == 2)
+            _g_Game->ResetHistories(0);
+        else
+            LogWarning__5CGameFPCce(_g_Game, "Set History event triggered by %s with no history file defined.", EmitterName(particle));
+        break;
+    case 1:
+        if (id)
+            fn_80043C28(_g_Game, id, self->value, notify, level);
+        else
+            LogWarning__5CGameFPCce(_g_Game, "Add to History event triggered by %s with no history file defined.", EmitterName(particle));
+        break;
+    case 14:
+        _g_Game->ResetHistories(1);
+        break;
+    }
 }
 }
 
 extern "C" {
 // 0x80066B00 (244 bytes): fn_80066B00
-void fn_80066B00() {
+struct CHistoryCopyLinkEvent : CLinkEvent {
+    LinkHistoryId first;            // 0x2C
+    int unknown30;
+    unsigned int last;              // 0x34: a number in the file of `first`
+    LinkHistoryId to;               // 0x38
+};
+
+// Copies a range of history items.
+void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* target) {
+    CGame* game = _g_Game;
+    void* histories = game->histories;
+    LinkHistoryId from = self->first;
+    if (from.value == 0)
+        from.value = target->HistoryId();
+    unsigned int last = self->last;
+    LinkHistoryId to = self->to;
+    if (to.value == 0)
+        to.value = target->HistoryId();
+    NarrateLink__5CGameFP6CActorPCce(game, target, "History copy: [%i..%i] -> [%i]", from.value, last, to.value);
+    while (from.part.number <= last) {
+        fn_80043B9C(game, to.value, fn_8004671C(histories, from.value), 0, 0, 1, 0);
+        from.part.number++;
+        to.part.number++;
+    }
 }
 }
 
 extern "C" {
 // 0x80066BF4 (496 bytes): fn_80066BF4
-void fn_80066BF4() {
+struct CFingerLinkEvent : CLinkEvent {
+    int action;                     // 0x2C: 0 fingers the actor, 1 to 5 make it a special actor of the level
+    unsigned int options;           // 0x30: 1 the other way round
+    LinkString actor;               // 0x34
+    LinkString level;               // 0x38
+};
+struct ActorTreeIterator {
+    CActor* actor;
+};
+ActorTreeIterator FirstActorByName__10CActorTreeCFPCc(void* actors, const char* name, ...);
+void fn_80052204(CLevel*, int which, CActor*);
+
+// Fingers an actor, also one of another level.
+void fn_80066BF4(const CFingerLinkEvent* self, CActor*, CActor* source, CActor* target) {
+    if (!self->actor.IsEmpty() || !self->level.IsEmpty()) {
+        if (self->actor.IsEmpty())
+            LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): missing actor name");
+        if (self->level.IsEmpty())
+            LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): missing level name");
+        target = 0;
+        const char* name = LevelName(self->level.data);
+        CLevel* level = FindLevelByFileName__5CGameCFPCc(_g_Game, name);
+        if (!level) {
+            LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): Could not find level '%s'", name);
+        } else {
+            target = FirstActorByName__10CActorTreeCFPCc(level->actors, self->actor.data).actor;
+            if (!target)
+                LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): Could not find target actor '%s'", self->actor.data);
+        }
+    }
+    if (!target)
+        return;
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Finger");
+    CLevel* level = target->level;
+    switch (self->action) {
+    case 0:
+        if (self->options & 1)
+            target->Finger(source);
+        else
+            source->Finger(target);
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        fn_80052204(level, self->action, target);
+        break;
+    }
 }
 }
 
 extern "C" {
 // 0x80066DE4 (468 bytes): fn_80066DE4
-void fn_80066DE4() {
+struct CPathLinkEvent : CLinkEvent {
+    unsigned int actions;           // 0x2C: 2 changes the path, the rest moves the actor along it
+    int node;                       // 0x30: -1 for the last one
+    LinkString path;                // 0x34
+};
+void* fn_80079078(void* paths, const char* name);
+
+// The path event
+void fn_80066DE4(const CPathLinkEvent* self, CActor*, CActor*, CActor* target) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Path");
+    unsigned int actions = self->actions;
+    if (actions & 2) {
+        if (target->PathFollower()) {
+            CPathFollower* follower = target->PathFollower();
+            follower->SetPath(self->path.data, target->level);
+            target->SetPathPoints(follower->path);
+            follower->Attach(target);
+        } else {
+            void* path = fn_80079078(target->level->paths, self->path.data);
+            if (!path)
+                LogWarning__5CGameFPCce(_g_Game, "Change to path '%s': path not found", self->path.data);
+            else
+                target->SetPath(path);
+        }
+        actions &= ~6;
+    }
+    if (actions && target->PathFollower()) {
+        CPathFollower* follower = target->PathFollower();
+        int node = self->node;
+        if (self->node == -1 && follower->path)
+            node = follower->path->Count();
+        follower->MoveToPoint(actions, node ? node - 1 : -1);
+    }
 }
 }
 
@@ -804,19 +1339,400 @@ CLinkEventToChangeCamera* fn_80066FB8(CLinkEventToChangeCamera* self) {
 
 extern "C" {
 // 0x8006707C (1112 bytes): fn_8006707C
-void fn_8006707C() {
+class CThirdPersonCamera : public CActor {
+public:
+    virtual void reserved91(); virtual void reserved92(); virtual void reserved93(); virtual void reserved94();
+    virtual void reserved95(); virtual void reserved96(); virtual void reserved97(); virtual void reserved98();
+    virtual void reserved99(); virtual void reserved100(); virtual void reserved101(); virtual void reserved102();
+    virtual void reserved103(); virtual void Watch(CActor* target, int); virtual void Follow(CActor* target, int, int, int);
+    virtual void StopFollowing(CActor* target); virtual void reserved107();
+    virtual void SetFollowRadius(float radius1, float radius2, float radius3, float radius4); virtual void reserved109();
+    virtual void SetFieldOfViewLimits(float lower, float upper); virtual void reserved111(); virtual void reserved112();
+    virtual void SetSubject(CActor* target); virtual void LookFrom(LinkVector3 direction, float, float, float);
+    virtual void StopLookingFrom();
+
+    char unknown264[0x330];
+    float turn;                     // 0x594
+    char unknown598[0x16C];
+    float height;                   // 0x704
+    char unknown708[0xC];
+    unsigned int options;           // 0x714
+    char unknown718[0x34];
+    CActor* second;                 // 0x74C
+};
+struct CCameraLinkEvent : CLinkEvent {
+    unsigned int actions;           // 0x2C
+    int unknown30;
+    float unknown34;
+    float radius1, radius2, radius3, radius4; // 0x38
+    float lower, upper;             // 0x48
+    float distance;                 // 0x50
+    float distanceSeconds;          // 0x54
+    float turn;                     // 0x58
+    int turnKind;                   // 0x5C
+    float turnSeconds;              // 0x60
+    float height;                   // 0x64
+    int priority;                   // 0x68
+    LinkVector3 direction;          // 0x6C
+    float values[3];                // 0x78
+};
+CActor* Camera__6CLevelCFi(const CLevel*, int);
+void fn_80115AC8(CThirdPersonCamera*, float distance, float seconds);
+void fn_8011596C(CThirdPersonCamera*, float angle, int kind, float seconds);
+
+static inline CThirdPersonCamera* AsThirdPersonCamera(CActor* actor) {
+    return actor && IsOfType(actor, &lbl_802A6460) ? static_cast<CThirdPersonCamera*>(actor) : 0;
+}
+
+// The camera event
+void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Camera");
+    CThirdPersonCamera* camera = AsThirdPersonCamera(Camera__6CLevelCFi(target->level, 0));
+    if (!camera) {
+        LogWarning__5CGameFPCce(_g_Game, "Camera event can only apply to CThirdPersonCamera");
+        return;
+    }
+    if (self->actions & 1)
+        camera->Follow(target, self->priority, 1, 0);
+    else if (self->actions & 2)
+        camera->StopFollowing(target);
+    if (self->actions & 0x20)
+        camera->Watch(target, 0);
+    else if (self->actions & 0x40)
+        camera->Watch(0, 0);
+    if (self->actions & 4) {
+        bool valid = true;
+        float radius1 = self->radius1;
+        float radius2 = self->radius2;
+        float radius3 = self->radius3;
+        float radius4 = self->radius4;
+        if (radius2 < radius1) {
+            LogWarning__5CGameFPCce(_g_Game, "Radius 2 < Radius 1 in Camera(Set Follow Radius) Event.");
+            valid = false;
+        }
+        if (radius3 < radius2) {
+            LogWarning__5CGameFPCce(_g_Game, "Radius 3 < Radius 2 in Camera(Set Follow Radius) Event.");
+            valid = false;
+        }
+        if (radius4 < radius3) {
+            LogWarning__5CGameFPCce(_g_Game, "Radius 4 < Radius 3 in Camera(Set Follow Radius) Event.");
+            valid = false;
+        }
+        if (valid)
+            camera->SetFollowRadius(self->radius1, self->radius2, self->radius3, self->radius4);
+    }
+    if (self->actions & 8)
+        camera->SetFieldOfViewLimits(self->lower, self->upper);
+    if (self->actions & 0x10)
+        fn_80115AC8(camera, self->distance, self->distanceSeconds);
+    if (self->actions & 0x100)
+        camera->turn = 0.0f;
+    else if (self->actions & 0x80)
+        fn_8011596C(camera, self->turn * 0.017453292f, self->turnKind, self->turnSeconds);
+    if (self->actions & 0x200)
+        camera->height = self->height;
+    if (self->actions & 0x400)
+        camera->second = target;
+    else if (self->actions & 0x800)
+        camera->second = 0;
+    if (self->actions & 0x1000)
+        camera->SetSubject(target);
+    else if (self->actions & 0x2000)
+        camera->SetSubject(0);
+    if (self->actions & 0x4000)
+        camera->options &= ~2;
+    else if (self->actions & 0x8000)
+        camera->options |= 2;
+    if (self->actions & 0x10000) {
+        LinkVector3 direction = self->direction;
+        camera->LookFrom(direction, self->values[0], self->values[1], self->values[2]);
+    } else if (self->actions & 0x20000) {
+        camera->StopLookingFrom();
+    }
 }
 }
 
 extern "C" {
 // 0x800674D4 (396 bytes): fn_800674D4
-void fn_800674D4() {
+struct CPortalLinkEvent : CLinkEvent {
+    unsigned int actions;           // 0x2C
+};
+class CPortal;
+void fn_800E7BF4(void* portals, CActor*);
+void RemoveCrossPortalActor__14CPortalManagerFP6CActor(void* portals, CActor*);
+void fn_800E6308(CPortal*, CActor*, float);
+void fn_800E77EC(CPortal*, CActor*);
+
+static inline CPortal* AsPortal(CActor* actor) {
+    return actor && IsOfType(actor, &lbl_802A6310) ? reinterpret_cast<CPortal*>(actor) : 0;
+}
+
+// The portal event
+void fn_800674D4(const CPortalLinkEvent* self, CActor* actor, CActor*, CActor* target) {
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Portal");
+    if (self->actions & 1)
+        fn_800E7BF4(actor->level->portals, actor);
+    else if (self->actions & 2)
+        RemoveCrossPortalActor__14CPortalManagerFP6CActor(actor->level->portals, actor);
+    if (self->actions & 4) {
+        CPortal* portal = AsPortal(target);
+        if (portal)
+            fn_800E6308(portal, actor, 0.0f);
+    } else if (self->actions & 8) {
+        CPortal* portal = AsPortal(target);
+        if (portal)
+            fn_800E77EC(portal, actor);
+    }
 }
 }
 
 extern "C" {
 // 0x80067660 (3100 bytes): fn_80067660
-void fn_80067660() {
+struct CLevelLinkEvent : CLinkEvent {
+    unsigned int actions;           // 0x2C
+    LinkString level;               // 0x30
+    LinkString entry;               // 0x34
+    unsigned int options;           // 0x38
+    int type;                       // 0x3C
+    int subtype;                    // 0x40
+};
+// CGame::CLevelCreationInfo
+struct LevelCreationInfo {
+    LinkString level;               // 0x00
+    int hidden;                     // 0x04
+    int paused;                     // 0x08
+    int alone;                      // 0x0C
+    int saves;                      // 0x10
+    int unknown14;                  // 0x14
+    int unknown18;                  // 0x18
+    int unknown1C;                  // 0x1C
+    int unknown20;                  // 0x20
+    int unknown24;                  // 0x24
+    LinkString entry;               // 0x28
+
+    LevelCreationInfo() __asm__("__ct__Q25CGame18CLevelCreationInfoFv");
+    ~LevelCreationInfo();
+};
+class LinkLevel : public CLevel {
+public:
+    char unknown1F0[0x16C];
+    virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
+    virtual void reserved05(); virtual void reserved06(); virtual void PrepareForPlayer(int throughPortal);
+};
+void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const LevelCreationInfo&);
+void fn_800442AC(CGame*, const char* level);
+void fn_80044330(CGame*);
+void fn_800440C4(CGame*);
+void fn_80043FEC(CGame*, const char* level, int saves, int alone);
+void fn_80043418(CGame*);
+void CGame_PopLevel(CGame*);
+void fn_800427FC(CGame*, int);
+void fn_80050998(CLevel*, const char* level);
+void fn_80040440(CGame*, const char* level, int, int, CActor*, unsigned int type);
+void fn_80042CB8(CGame*, const char* level);
+void fn_80042BDC(CGame*, int type, int subtype);
+void fn_800405DC(CGame*, const char* level);
+void fn_80042D64(CGame*, int type, int subtype);
+void fn_80042EAC(CGame*, const char* level);
+void fn_800434BC(CGame*, CLevel* except);
+void CLevel_SetDead(CLevel*, int);
+void SetAllowsOthersToUpdate__6CLevelFi(CLevel*, int);
+void CLevel_SetPendingReload(CLevel*, int);
+void SetUpdated__6CLevelFi(CLevel*, int);
+void CLevel_SetRendered(CLevel*, int);
+}
+inline LevelCreationInfo::~LevelCreationInfo() {
+    if (entry.data != m_EmptyData__Q25x_std6string)
+        Delete__Q25x_std6stringFv(&entry);
+    if (level.data != m_EmptyData__Q25x_std6string)
+        Delete__Q25x_std6stringFv(&level);
+}
+extern "C" {
+
+// The level event
+void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) {
+    CGame* game = _g_Game;
+    CLevel* current = target->level;
+    int saves = (self->options & 1) != 0;
+    int alone = (self->options & 2) != 0;
+    int option200 = (self->options & 0x200) == 0;
+    int option2000 = (self->options & 0x2000) != 0;
+    int option400 = (self->options & 0x400) != 0;
+    if (self->actions & 0x8000) {
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: finger %s", self->level.data);
+        if (!self->level.IsEmpty())
+            fn_800442AC(game, self->level.data);
+        else
+            fn_800442AC(game, current->fileName);
+    }
+    if (self->actions & 0x10000) {
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clean", self->level.data);
+        fn_80044330(game);
+    }
+    if (self->actions & 8) {
+        fn_800440C4(game);
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clear stack");
+    }
+    if (self->actions & 4) {
+        fn_80043FEC(game, current->fileName, saves, alone);
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push current");
+    }
+    if (self->actions & 2) {
+        if (self->level.IsEmpty()) {
+            fn_80043FEC(game, current->fileName, saves, alone);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push %s", current->fileName);
+        } else {
+            const char* name = LevelName(self->level.data);
+            fn_80043FEC(game, name, saves, alone);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push %s", name);
+        }
+    }
+    if (self->actions & 0x81) {
+        if (self->actions & 0x80)
+            fn_80043418(game);
+        else
+            CGame_PopLevel(game);
+        if (self->level.IsEmpty()) {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: change pending");
+            fn_800427FC(game, option200);
+        } else {
+            const char* name = LevelName(self->level.data);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: change %s", name);
+            LevelCreationInfo info;
+            __as__Q25x_std6stringFPCc(&info.level, name);
+            info.saves = saves;
+            info.alone = alone;
+            __as__Q25x_std6stringFPCc(&info.entry, self->entry.data);
+            info.unknown20 = option200;
+            info.unknown24 = option2000;
+            info.unknown14 = option400;
+            PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
+        }
+    }
+    if (self->actions & 0x10) {
+        if (self->level.IsEmpty()) {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: run empty");
+            fn_800427FC(game, option200);
+        } else {
+            const char* name = LevelName(self->level.data);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: run %s", name);
+            LevelCreationInfo info;
+            __as__Q25x_std6stringFPCc(&info.level, name);
+            info.hidden = (self->options & 0x40) == 0;
+            info.paused = (self->options & 0x80) == 0;
+            info.saves = saves;
+            info.alone = alone;
+            info.unknown18 = (self->options & 0x100) != 0;
+            info.unknown1C = (self->options & 0x800) != 0;
+            __as__Q25x_std6stringFRCQ25x_std6string(&info.entry, self->entry);
+            info.unknown14 = option400;
+            info.unknown20 = option200;
+            info.unknown24 = option2000;
+            PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
+        }
+    }
+    if ((self->actions & 0x20) && !self->level.IsEmpty()) {
+        const char* name = LevelName(self->level.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: add hud %s", name);
+        fn_80050998(current, name);
+    }
+    if (self->actions & 0x100) {
+        const char* name = LevelName(self->level.data);
+        CLevel* level = *name ? FindLevelByFileName__5CGameCFPCc(game, name) : current;
+        if (level) {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: modify %s", name);
+            if (self->options & 1)
+                CLevel_SetDead(level, 1);
+            if (self->options & 2)
+                SetAllowsOthersToUpdate__6CLevelFi(level, 1);
+            if (self->options & 4)
+                CLevel_SetDead(level, 0);
+            if (self->options & 8)
+                SetAllowsOthersToUpdate__6CLevelFi(level, 0);
+            if (self->options & 0x10)
+                CLevel_SetPendingReload(level, 1);
+            if (self->options & 0x20)
+                SetUpdated__6CLevelFi(level, 1);
+            if (self->options & 0x40)
+                CLevel_SetPendingReload(level, 0);
+            if (self->options & 0x80)
+                SetUpdated__6CLevelFi(level, 0);
+            if (option2000)
+                CLevel_SetRendered(level, 1);
+        } else {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: modify [not found] %s", name);
+        }
+    }
+    if (self->actions & 0x40) {
+        const char* name = LevelName(self->level.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: load stand-by %s", name);
+        if (*name)
+            fn_80040440(game, name, (self->options & 0x1000) != 0, option200, target, target->level->type);
+        else
+            LogWarning__5CGameFPCce(game, "Level: load stand-by with empty name.");
+    }
+    if (self->actions & 0x200) {
+        if (!self->level.IsEmpty()) {
+            const char* name = LevelName(self->level.data);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: unload stand-by %s", name);
+            fn_80042CB8(game, name);
+        } else if (self->type || self->subtype) {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: unload stand-by type=%x subtype=%x", self->type, self->subtype);
+            fn_80042BDC(game, self->type, self->subtype);
+        } else {
+            LogWarning__5CGameFPCce(game, "Unload stand-by levels: no level specified");
+        }
+    }
+    if (self->actions & 0x400) {
+        if (!self->level.IsEmpty()) {
+            const char* name = LevelName(self->level.data);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move to stand-by %s", name);
+            fn_800405DC(game, name);
+        } else if (self->type || self->subtype) {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move to stand-by type=%x subtype=%x", self->type, self->subtype);
+            fn_80042D64(game, self->type, self->subtype);
+        } else {
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move top level to stand-by");
+            fn_800405DC(game, 0);
+        }
+    }
+    if (self->actions & 0x800) {
+        const char* name = LevelName(self->level.data);
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: cancel load %s", name);
+        fn_80042EAC(game, name);
+    }
+    if (self->actions & 0x1000) {
+        NarrateLink__5CGameFP6CActorPCce(game, target, "Level: delete others except current");
+        fn_800434BC(game, current);
+    }
+    if (self->actions & 0x2000) {
+        if (self->actions & ~0x2000) {
+            LogWarning__5CGameFPCce(game, "Level event:PREPARE_FOR_PLAYER_ENTRY flag cannot be set with others.");
+        } else {
+            const char* name = LevelName(self->level.data);
+            CLevel* level = *name ? FindLevelByFileName__5CGameCFPCc(game, name) : current;
+            if (level) {
+                NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry %s", name);
+                static_cast<LinkLevel*>(level)->PrepareForPlayer(0);
+            } else {
+                NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry [not found] %s", name);
+            }
+        }
+    }
+    if (self->actions & 0x4000) {
+        if (self->actions & ~0x4000) {
+            LogWarning__5CGameFPCce(game, "Level event:PREPARE_FOR_PLAYER_ENTRY_THROUGH_PORTAL flag cannot be set with others.");
+        } else {
+            const char* name = LevelName(self->level.data);
+            CLevel* level = *name ? FindLevelByFileName__5CGameCFPCc(game, name) : current;
+            if (level) {
+                NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry %s", name);
+                static_cast<LinkLevel*>(level)->PrepareForPlayer(1);
+            } else {
+                NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry [not found] %s", name);
+            }
+        }
+    }
 }
 }
 

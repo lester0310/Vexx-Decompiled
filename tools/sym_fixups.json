@@ -2761,6 +2761,38 @@
  ],
  "scene_particles_link_events_suite.o": [
   [
+   "CLinkEventToActivateRumbles_Apply",
+   "CLinkEventToActivateRumbles::Apply"
+  ],
+  [
+   "CGameControllers_EnableAllRumbles",
+   "CGameControllers::EnableAllRumbles"
+  ],
+  [
+   "CGameControllers_DisableAllRumbles",
+   "CGameControllers::DisableAllRumbles"
+  ],
+  [
+   "CActor_SetDefaultHistory",
+   "CActor::SetDefaultHistory"
+  ],
+  [
+   "CGame_PopLevel",
+   "CGame::PopLevel"
+  ],
+  [
+   "CLevel_SetDead",
+   "CLevel::SetDead"
+  ],
+  [
+   "CLevel_SetPendingReload",
+   "CLevel::SetPendingReload"
+  ],
+  [
+   "CLevel_SetRendered",
+   "CLevel::SetRendered"
+  ],
+  [
    "Apply__C21CLinkEventToChangeFogP6CActorN21",
    "CLinkEventToChangeFog::Apply"
   ],
