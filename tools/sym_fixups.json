@@ -229,132 +229,116 @@
  ],
  "scene_level_management_suite.o": [
   [
-   "sym_CGameControllers_EnableAllRumbles",
-   "CGameControllers::EnableAllRumbles"
-  ],
-  [
-   "sym_CGameControllers_DisableAllRumbles",
-   "CGameControllers::DisableAllRumbles"
-  ],
-  [
-   "sym_CHostInfo_FileNameForInitialGameLoad",
-   "CHostInfo::FileNameForInitialGameLoad"
-  ],
-  [
-   "sym_CTreeFileManager___ct",
-   "CTreeFileManager::__ct"
-  ],
-  [
-   "sym_CTreeFileManager_Read",
-   "CTreeFileManager::Read"
-  ],
-  [
-   "sym_CTreeFileManager_Close",
-   "CTreeFileManager::Close"
-  ],
-  [
-   "sym_CTreeFileManager_Flush",
-   "CTreeFileManager::Flush"
-  ],
-  [
-   "sym_CLookAheadBuffer_CopyImpression",
-   "CLookAheadBuffer::CopyImpression"
-  ],
-  [
-   "sym_ct__12CHistoryItemFv",
-   "__ct__12CHistoryItemFv"
-  ],
-  [
-   "sym_CHistories_StoreLastChangedHistoryDetails",
-   "CHistories::StoreLastChangedHistoryDetails"
-  ],
-  [
-   "sym_CLevel_GetPreCacheFileName",
+   "CLevel_GetPreCacheFileName",
    "CLevel::GetPreCacheFileName"
   ],
   [
-   "sym_CLevel_Render",
+   "CLevel_Render",
    "CLevel::Render"
   ],
   [
-   "sym_CLevel_RenderAlphaTriangles",
+   "CLevel_RenderAlphaTriangles",
    "CLevel::RenderAlphaTriangles"
   ],
   [
-   "sym_CLevel_RenderOverlays",
+   "CLevel_RenderOverlays",
    "CLevel::RenderOverlays"
   ],
   [
-   "sym_CLevel_SetupProps",
-   "CLevel::SetupProps"
-  ],
-  [
-   "sym_CLevel_SetupActor",
-   "CLevel::SetupActor"
-  ],
-  [
-   "sym_CLevel_GetWorldLimits",
-   "CLevel::GetWorldLimits"
-  ],
-  [
-   "sym_CLevel_AddCamera",
+   "CLevel_AddCamera",
    "CLevel::AddCamera"
   ],
   [
-   "sym_CLevel_AddMicrophone",
-   "CLevel::AddMicrophone"
-  ],
-  [
-   "sym_CLevel_UpdateIncrementalLoad",
+   "CLevel_UpdateIncrementalLoad",
    "CLevel::UpdateIncrementalLoad"
   ],
   [
-   "sym_CLevel_BeginDeferredRender",
+   "CLevel_BeginDeferredRender",
    "CLevel::BeginDeferredRender"
   ],
   [
-   "sym_CLevel_SetupPostRenderSpecialEffects",
+   "CLevel_SetupPostRenderSpecialEffects",
    "CLevel::SetupPostRenderSpecialEffects"
   ],
   [
-   "sym_CLevel_FinishPostRenderSpecialEffects",
+   "CLevel_FinishPostRenderSpecialEffects",
    "CLevel::FinishPostRenderSpecialEffects"
   ],
   [
-   "sym_CLevel_FinishPostRenderSpecialEffectsAfterOverlays",
+   "CLevel_FinishPostRenderSpecialEffectsAfterOverlays",
    "CLevel::FinishPostRenderSpecialEffectsAfterOverlays"
   ],
   [
-   "sym_CLevel_GetCurrentCameraMatrix",
-   "CLevel::GetCurrentCameraMatrix"
+   "CLevel_SetRendered",
+   "CLevel::SetRendered"
   ],
   [
-   "sym_CLevel_SetClock",
-   "CLevel::SetClock"
+   "CLevel_SetWasJustMovedOffStandby",
+   "CLevel::SetWasJustMovedOffStandby"
   ],
   [
-   "sym_CParticleContainer_EnableParticleSystem",
-   "CParticleContainer::EnableParticleSystem"
+   "CGame_StartThreadedLevelLoad",
+   "CGame::StartThreadedLevelLoad"
   ],
   [
-   "sym_CMaterialManager_DeferredPreRender",
-   "CMaterialManager::DeferredPreRender"
+   "CGame_MoveLevelToStandby",
+   "CGame::MoveLevelToStandby"
   ],
   [
-   "sym_CParticleContainer_Render",
+   "CSounds_UnSuppressSound",
+   "CSounds::UnSuppressSound"
+  ],
+  [
+   "CParticleContainer_Update",
+   "CParticleContainer::Update"
+  ],
+  [
+   "CParticleContainer_Render",
    "CParticleContainer::Render"
   ],
   [
-   "sym_CProp_SetRenderPlacement",
-   "CProp::SetRenderPlacement"
+   "CLevel_GetWorldLimits",
+   "CLevel::GetWorldLimits"
   ],
   [
-   "sym_erase__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera_FPP7CCamera",
+   "CLevel_GetCurrentCameraMatrix",
+   "CLevel::GetCurrentCameraMatrix"
+  ],
+  [
+   "CLevel_SetupProps",
+   "CLevel::SetupProps"
+  ],
+  [
+   "CLevel_SetupActor",
+   "CLevel::SetupActor"
+  ],
+  [
+   "popActorMaker",
+   "pop_back__Q25x_std68vector<Q26CLevel9CMenuInfo,Q25x_std30allocator<Q26CLevel9CMenuInfo>>Fv"
+  ],
+  [
+   "swapActors",
+   "CCreature::GetLeashAndPatrolPropertiesFrom"
+  ],
+  [
+   "eraseCamera",
    "erase__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FPP7CCamera"
   ],
   [
-   "sym_nw__19CGameClassAllocatorUi",
-   "__nw__19CGameClassAllocatorUi"
+   "eraseMicrophone",
+   "erase__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FPP11CMicrophone"
+  ],
+  [
+   "findActor",
+   "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
+  ],
+  [
+   "findCamera",
+   "find<PP7CCamera,P6CActor>__5x_stdFPP7CCameraPP7CCameraRCP6CActor"
+  ],
+  [
+   "findMicrophone",
+   "find<PP11CMicrophone,P6CActor>__5x_stdFPP11CMicrophonePP11CMicrophoneRCP6CActor"
   ]
  ],
  "enemies_world_combat_tail.o": [
@@ -12770,22 +12754,6 @@
  ],
  "save_files_front.o": [
   [
-   "sym_CGameControllers_EnableAllRumbles",
-   "CGameControllers::EnableAllRumbles"
-  ],
-  [
-   "sym_CGameControllers_DisableAllRumbles",
-   "CGameControllers::DisableAllRumbles"
-  ],
-  [
-   "sym_CHostInfo_FileNameForInitialGameLoad",
-   "CHostInfo::FileNameForInitialGameLoad"
-  ],
-  [
-   "sym_CTreeFileManager___ct",
-   "CTreeFileManager::__ct"
-  ],
-  [
    "sym_CTreeFileManager_Read",
    "CTreeFileManager::Read"
   ],
@@ -12798,104 +12766,72 @@
    "CTreeFileManager::Flush"
   ],
   [
-   "sym_CLookAheadBuffer_CopyImpression",
+   "__13CGameSettings",
+   "fn_80044A4C"
+  ],
+  [
+   "_._13CGameSettings",
+   "fn_80044B24"
+  ],
+  [
+   "_vt.13CGameSettings",
+   "lbl_802A8378"
+  ],
+  [
+   "__9CHostInfo",
+   "fn_80044B68"
+  ],
+  [
+   "_._9CHostInfo",
+   "fn_80044BD0"
+  ],
+  [
+   "FileNameForInitialGameLoad__9CHostInfo",
+   "CHostInfo::FileNameForInitialGameLoad"
+  ],
+  [
+   "DetermineHostName__9CHostInfo",
+   "fn_80044C64"
+  ],
+  [
+   "DetermineLanguage__9CHostInfo",
+   "fn_80044C7C"
+  ],
+  [
+   "_._16CTreeFileManager",
+   "fn_80044EA0"
+  ],
+  [
+   "sym_CGame_PreviousLevelName",
+   "CGame::PreviousLevelName"
+  ],
+  [
+   "_._9TreeFiles",
+   "fn_80222F10"
+  ],
+  [
+   "_._9OpenFiles",
+   "fn_80222FF0"
+  ],
+  [
+   "_._16LookAheadBuffers",
+   "fn_80223058"
+  ],
+  [
+   "_._15TreeFileEntries",
+   "fn_0x802230F0"
+  ],
+  [
+   "__16CTreeFileManager",
+   "CTreeFileManager::__ct"
+  ],
+  [
+   "UnmountTree__16CTreeFileManagerPCc",
+   "UnmountTree__16CTreeFileManagerFPCc"
+  ],
+  [
+   "CopyImpression__C16CLookAheadBufferUiUiPv",
    "CLookAheadBuffer::CopyImpression"
-  ],
-  [
-   "sym_ct__12CHistoryItemFv",
-   "__ct__12CHistoryItemFv"
-  ],
-  [
-   "sym_CHistories_StoreLastChangedHistoryDetails",
-   "CHistories::StoreLastChangedHistoryDetails"
-  ],
-  [
-   "sym_CLevel_GetPreCacheFileName",
-   "CLevel::GetPreCacheFileName"
-  ],
-  [
-   "sym_CLevel_Render",
-   "CLevel::Render"
-  ],
-  [
-   "sym_CLevel_RenderAlphaTriangles",
-   "CLevel::RenderAlphaTriangles"
-  ],
-  [
-   "sym_CLevel_RenderOverlays",
-   "CLevel::RenderOverlays"
-  ],
-  [
-   "sym_CLevel_SetupProps",
-   "CLevel::SetupProps"
-  ],
-  [
-   "sym_CLevel_SetupActor",
-   "CLevel::SetupActor"
-  ],
-  [
-   "sym_CLevel_GetWorldLimits",
-   "CLevel::GetWorldLimits"
-  ],
-  [
-   "sym_CLevel_AddCamera",
-   "CLevel::AddCamera"
-  ],
-  [
-   "sym_CLevel_AddMicrophone",
-   "CLevel::AddMicrophone"
-  ],
-  [
-   "sym_CLevel_UpdateIncrementalLoad",
-   "CLevel::UpdateIncrementalLoad"
-  ],
-  [
-   "sym_CLevel_BeginDeferredRender",
-   "CLevel::BeginDeferredRender"
-  ],
-  [
-   "sym_CLevel_SetupPostRenderSpecialEffects",
-   "CLevel::SetupPostRenderSpecialEffects"
-  ],
-  [
-   "sym_CLevel_FinishPostRenderSpecialEffects",
-   "CLevel::FinishPostRenderSpecialEffects"
-  ],
-  [
-   "sym_CLevel_FinishPostRenderSpecialEffectsAfterOverlays",
-   "CLevel::FinishPostRenderSpecialEffectsAfterOverlays"
-  ],
-  [
-   "sym_CLevel_GetCurrentCameraMatrix",
-   "CLevel::GetCurrentCameraMatrix"
-  ],
-  [
-   "sym_CLevel_SetClock",
-   "CLevel::SetClock"
-  ],
-  [
-   "sym_CParticleContainer_EnableParticleSystem",
-   "CParticleContainer::EnableParticleSystem"
-  ],
-  [
-   "sym_CMaterialManager_DeferredPreRender",
-   "CMaterialManager::DeferredPreRender"
-  ],
-  [
-   "sym_CParticleContainer_Render",
-   "CParticleContainer::Render"
-  ],
-  [
-   "sym_CProp_SetRenderPlacement",
-   "CProp::SetRenderPlacement"
-  ],
-  [
-   "sym_erase__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera_FPP7CCamera",
-   "erase__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FPP7CCamera"
-  ],
-  [
-   "sym_nw__19CGameClassAllocatorUi",
-   "__nw__19CGameClassAllocatorUi"
   ]
  ],
  "world_effects_front.o": [
