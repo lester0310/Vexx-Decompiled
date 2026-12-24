@@ -881,12 +881,18 @@ int fn_800A8834(CSwoosh* self, float time) {
     it = self->points.begin();
     next = it;
     ++next;
+    // INFERRED, approved exception (see AGENTS.md): retail shows that a condition stood here and left no instructions. The test of useHotpoint is
+    // well supported, the body is a guess. It only moves a local iterator that nothing reads, so a port can drop the block.
+    if (self->useHotpoint) {
+        PointList::iterator otherNext = other;
+        ++otherNext;
+    }
     int useHotpoint = self->useHotpoint;
     time -= self->startTime;
     float rate = 1.0f / self->definition->timeEndSeg;
-    float timeFade = self->definition->timeFadeSeg;
     float sizeStart = self->definition->sizeStart;
     float sizeEnd = self->definition->sizeEnd;
+    float timeFade = self->definition->timeFadeSeg;
     float ended = time - self->definition->timeEndSeg;
     float totalLength = self->totalLength;
     float textureDistance = self->textureDistance;
@@ -895,8 +901,8 @@ int fn_800A8834(CSwoosh* self, float time) {
         CPosType& point = *it;
         point.age = (time - point.birth) * rate;
         if (point.age > 1.0f) {
-            textureDistance += point.length;
             totalLength -= point.length;
+            textureDistance += point.length;
             it = self->points.erase(it);
             ++next;
             if (useHotpoint)
@@ -1034,7 +1040,8 @@ int fn_800A9158(CSwoosh* self, float time) {
     int current = self->currentTexture;
     unsigned int count = self->definition->textureCount;
     if (count == 0 || count > lbl_80264DC8) {
-        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Swoosh [%s] has invalid texture count");
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Swoosh [%s] has invalid texture count",
+                              self->definition->name);
         return -1;
     }
     if (!self->started) {

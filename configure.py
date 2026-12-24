@@ -793,7 +793,7 @@ config.libs = [
             Object(Matching, "game/particle_system_memory.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/render_particle_table.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/swoosh_definition.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/swoosh.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/swoosh.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/animation_resource_manager.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/geometry_resource_manager.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/memory_hierarchy.cpp"),
