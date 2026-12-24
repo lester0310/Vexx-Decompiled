@@ -1,0 +1,403 @@
+// CResourceCacheManager (0x800ABF2C-0x800ACF5C): keeps resources that nobody uses in memory until the space is needed.
+// Method names follow the PS2 release where it has them; field names are guesses.
+#include "game/swoosh_tail_types.hpp"
+
+// Counted reference to a resource. Retail holds one copy of the two calls per type of resource.
+template <ResourceCount add, ResourceCount release> struct CachedHandle {
+    unsigned int index;
+    ResourceTable* table;
+    CachedHandle(unsigned int index_, ResourceTable* table_) : index(index_), table(table_) { add(table, index); }
+    ~CachedHandle() { release(table, index); }
+};
+typedef CachedHandle<fn_80229C24, fn_0x80229BAC> TextureHandle;
+typedef CachedHandle<fn_80229D70, fn_0x80229CF8> MeshHandle;
+typedef CachedHandle<fn_80229EBC, fn_0x80229E44> AnimHandle;
+
+struct EmptyAllocator {
+    EmptyAllocator() {}
+};
+template <class Handle> struct HandleVector;
+extern "C" {
+void fn_0x8022A45C(HandleVector<TextureHandle>*, const EmptyAllocator&);
+void fn_0x8022A484(HandleVector<MeshHandle>*, const EmptyAllocator&);
+void fn_0x8022A4AC(HandleVector<AnimHandle>*, const EmptyAllocator&);
+void fn_0x80229C78(HandleVector<TextureHandle>*, int);
+void fn_0x80229DC4(HandleVector<MeshHandle>*, int);
+void fn_0x80229F10(HandleVector<AnimHandle>*, int);
+void fn_8022A604(HandleVector<TextureHandle>*, const TextureHandle&);
+void fn_8022A68C(HandleVector<MeshHandle>*, const MeshHandle&);
+void fn_8022A714(HandleVector<AnimHandle>*, const AnimHandle&);
+void fn_0x8022A524(HandleVector<TextureHandle>*);
+void fn_0x8022A558(HandleVector<MeshHandle>*);
+void fn_0x8022A58C(HandleVector<AnimHandle>*);
+void fn_8023C054(HandleVector<TextureHandle>*, TextureHandle*);
+void fn_8023C094(HandleVector<MeshHandle>*, MeshHandle*);
+void EraseAnim(HandleVector<AnimHandle>*, AnimHandle*);
+const ResourceEntry& GetTextureEntry(const ResourceTable*, unsigned int);
+const ResourceEntry& GetMeshEntry(const ResourceTable*, unsigned int);
+const ResourceEntry& GetAnimEntry(const ResourceTable*, unsigned int);
+}
+inline void Construct(HandleVector<TextureHandle>* v, const EmptyAllocator& a) { fn_0x8022A45C(v, a); }
+inline void Construct(HandleVector<MeshHandle>* v, const EmptyAllocator& a) { fn_0x8022A484(v, a); }
+inline void Construct(HandleVector<AnimHandle>* v, const EmptyAllocator& a) { fn_0x8022A4AC(v, a); }
+inline void Destroy(HandleVector<TextureHandle>* v) { fn_0x80229C78(v, 2); }
+inline void Destroy(HandleVector<MeshHandle>* v) { fn_0x80229DC4(v, 2); }
+inline void Destroy(HandleVector<AnimHandle>* v) { fn_0x80229F10(v, 2); }
+inline void PopBack(HandleVector<TextureHandle>* v) { fn_0x8022A524(v); }
+inline void PopBack(HandleVector<MeshHandle>* v) { fn_0x8022A558(v); }
+inline void PopBack(HandleVector<AnimHandle>* v) { fn_0x8022A58C(v); }
+
+// The part of x_std::vector that this file uses.
+template <class Handle> struct HandleVector {
+    int memory;
+    Handle* first;
+    Handle* last;
+    Handle* limit;
+    HandleVector(const EmptyAllocator& allocator = EmptyAllocator()) { Construct(this, allocator); }
+    ~HandleVector() { Destroy(this); }
+    unsigned int size() const { return last - first; }
+    Handle* end() { return last; }
+    Handle* begin() { return first; }
+    Handle& operator[](unsigned int i) { return first[i]; }
+    void clear() {
+        while (!empty())
+            PopBack(this);
+    }
+    int empty() const {
+        return !(last > first);
+    }
+};
+
+class CResourceCacheManager {
+public:
+    int enabled;
+    int size;                              // 4
+    HandleVector<TextureHandle> textures;  // 8
+    HandleVector<MeshHandle> meshes;       // 24
+    HandleVector<AnimHandle> animations;   // 40
+    CResourceCacheManager() {}
+};
+
+class CPreCacheManager;
+struct CLevel {
+    char bytes0[488];
+    CPreCacheManager* preCache;  // 488
+};
+// The memory of the game with its counters. INFERRED
+struct MainMemory {
+    int words0[5];
+    void* table;             // 20
+    int words24[6];
+    unsigned int reserved;   // 48
+    int words52[2];
+    unsigned int used;       // 60
+};
+
+extern "C" {
+void* __nw__FUi(unsigned int);
+int DoesFileExistInAPreCacheList__16CPreCacheManagerFUi(CPreCacheManager*, unsigned int hash);
+void Print__7CDebugIFiPCce(void*, int, const char*, ...);
+void CleanFileName__16CTreeFileManagerFPCcPc(const char*, char*);
+void fn_8023B628(void*, const EmptyAllocator&);
+void fn_8023B660(void*);
+int fn_800AB7F8(CMemoryManager*, int);
+extern CResourceCacheManager* _gResourceCacheManager;
+extern ResourceTable* _gTextureResourceManager;
+extern ResourceTable* lbl_802A6280;  // manager of the meshes
+extern ResourceTable* _gAnimResourceManager;
+extern CMemoryManager* lbl_803097F4;
+extern CMemoryManager* lbl_802A629C;  // the memory for textures
+extern CMemoryManager* lbl_802A62A0;
+extern char lbl_802AA8E0[];
+extern char lbl_802AA8A0[];
+extern char lbl_80309C01[];           // the debug output
+}
+void Unused(const CMemoryManager& value) __asm__("UNREF__FRC14CMemoryManager");
+void Unused(const int& value) __asm__("fn_8023B878");
+void Unused(const unsigned int& value) __asm__("ignore_arena_count__FRCUi");
+inline unsigned int MemoryInUse() {
+    const MainMemory* memory = reinterpret_cast<const MainMemory*>(lbl_803097F4);
+    return memory->reserved - memory->used;
+}
+
+// Is this resource in a list of the level?
+inline int IsPreCached(CLevel* level, const ResourceEntry& entry) {
+    return DoesFileExistInAPreCacheList__16CPreCacheManagerFUi(level->preCache, entry.hash);
+}
+
+extern "C" {
+// Called when the last user of a texture is gone.
+void fn_800ABF2C(unsigned int index) {
+    if (_gResourceCacheManager->enabled) {
+        TextureHandle handle(index, _gTextureResourceManager);
+        for (unsigned int i = 0; i < _gResourceCacheManager->textures.size(); i++)
+            if (_gResourceCacheManager->textures[i].index == index)
+                return;
+        fn_8022A604(&_gResourceCacheManager->textures, handle);
+    }
+}
+
+// The same for a mesh.
+void fn_800AC014(unsigned int index) {
+    if (_gResourceCacheManager->enabled) {
+        MeshHandle handle(index, lbl_802A6280);
+        for (unsigned int i = 0; i < _gResourceCacheManager->meshes.size(); i++)
+            if (_gResourceCacheManager->meshes[i].index == index)
+                return;
+        fn_8022A68C(&_gResourceCacheManager->meshes, handle);
+    }
+}
+
+// The same for an animation.
+void fn_800AC0FC(unsigned int index) {
+    if (_gResourceCacheManager->enabled) {
+        AnimHandle handle(index, _gAnimResourceManager);
+        for (unsigned int i = 0; i < _gResourceCacheManager->animations.size(); i++)
+            if (_gResourceCacheManager->animations[i].index == index)
+                return;
+        fn_8022A714(&_gResourceCacheManager->animations, handle);
+    }
+}
+
+void FlushAnyResourcesNotInThePreCacheLists__21CResourceCacheManagerFP6CLevel(CResourceCacheManager* self, CLevel* level) {
+    int flushed = 0;
+    unsigned int i;
+    int total = _gResourceCacheManager->animations.size() + _gResourceCacheManager->meshes.size() + _gResourceCacheManager->textures.size();
+    for (i = 0; i < _gResourceCacheManager->animations.size(); i++) {
+        ResourceEntry entry = GetAnimEntry(_gAnimResourceManager, self->animations[i].index);
+        if (!IsPreCached(level, entry)) {
+            EraseAnim(&self->animations, self->animations.begin() + i);
+            flushed++;
+            i--;
+        }
+    }
+    for (i = 0; i < _gResourceCacheManager->meshes.size(); i++) {
+        ResourceEntry entry = GetMeshEntry(lbl_802A6280, self->meshes[i].index);
+        if (!IsPreCached(level, entry)) {
+            fn_8023C094(&self->meshes, self->meshes.begin() + i);
+            flushed++;
+            i--;
+        }
+    }
+    for (i = 0; i < _gResourceCacheManager->textures.size(); i++) {
+        ResourceEntry entry = GetTextureEntry(_gTextureResourceManager, self->textures[i].index);
+        if (!IsPreCached(level, entry)) {
+            fn_8023C054(&self->textures, self->textures.begin() + i);
+            flushed++;
+            i--;
+        }
+    }
+    Print__7CDebugIFiPCce(lbl_80309C01, 0, "Total Resources Before Flush = %d\n", total);
+    Print__7CDebugIFiPCce(lbl_80309C01, 0, "Flushed resources = %d\n", flushed);
+}
+
+void fn_800AC618(CResourceCacheManager* self);
+void fn_800AC6D0(const CMemoryManager& memory, int line, unsigned int size);
+int fn_800AC784(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800AC808(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800AC8D4(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800AC9A0(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800ACA6C(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int fn_800ACC94(CResourceCacheManager* self, unsigned int size, unsigned int used);
+}
+
+struct CacheMemoryBase {
+    int words0[5];
+    void* table;  // 20
+    CacheMemoryBase() {
+        table = lbl_802AA8E0;
+        fn_8023B628(this, EmptyAllocator());
+        fn_8023B660(this);
+    }
+};
+struct CacheMemory : CacheMemoryBase {
+    void (*release)(const CMemoryManager&, int, unsigned int);  // 24
+    int word28;
+    CacheMemory(void (*release_)(const CMemoryManager&, int, unsigned int), int word28_ = 0) {
+        table = lbl_802AA8A0;
+        release = release_;
+        word28 = word28_;
+    }
+};
+
+extern "C" {
+// Install
+void fn_800AC4C8(int enabled, int size) {
+    _gResourceCacheManager = new CResourceCacheManager;
+    _gResourceCacheManager->enabled = enabled;
+    _gResourceCacheManager->size = size;
+    lbl_803097F4 = reinterpret_cast<CMemoryManager*>(new CacheMemory(fn_800AC6D0));
+}
+
+// Remove
+void fn_800AC584() {
+    fn_800AC618(_gResourceCacheManager);
+    delete _gResourceCacheManager;
+    delete lbl_803097F4;
+}
+
+// Forgets all resources.
+void fn_800AC618(CResourceCacheManager* self) {
+    while (self->textures.end() > self->textures.begin())
+        PopBack(&self->textures);
+    while (self->meshes.end() > self->meshes.begin())
+        PopBack(&self->meshes);
+    while (self->animations.end() > self->animations.begin())
+        PopBack(&self->animations);
+}
+
+// Drops textures until enough bytes are free.
+inline unsigned int FreeTextures(unsigned int size) {
+    unsigned int freed = 0;
+    do {
+        int bytes = fn_800AB7F8(lbl_802A629C, 0);
+        freed += bytes;
+        if (bytes == 0)
+            break;
+    } while (freed < size);
+    return freed;
+}
+
+// The memory manager calls this when it has no room for a block.
+void fn_800AC6D0(const CMemoryManager& memory, int line, unsigned int size) {
+    Unused(memory);
+    Unused(line);
+    Unused(size);
+    unsigned int used = MemoryInUse();
+    unsigned int freed = FreeTextures(size);
+    if (freed < size)
+        if (!fn_800AC784(_gResourceCacheManager, size, used))
+            fn_800ACA6C(_gResourceCacheManager, size, used);
+}
+
+// Drops one resource that is large enough.
+int fn_800AC784(CResourceCacheManager*, unsigned int size, unsigned int used) {
+    if (fn_800AC808(_gResourceCacheManager, size, used))
+        return 1;
+    else if (fn_800AC8D4(_gResourceCacheManager, size, used))
+        return 1;
+    else if (fn_800AC9A0(_gResourceCacheManager, size, used))
+        return 1;
+    else
+        return 0;
+}
+
+int fn_800AC808(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    for (unsigned int i = 0; i < self->textures.size(); i++) {
+        TextureHandle& handle = self->textures[i];
+        if (_gTextureResourceManager->At(handle.index).references == 1)
+            if (GetTextureEntry(handle.table, handle.index).word8 + used > size) {
+                fn_8023C054(&self->textures, self->textures.begin() + i);
+                return 1;
+            }
+    }
+    return 0;
+}
+
+int fn_800AC8D4(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    for (unsigned int i = 0; i < self->meshes.size(); i++) {
+        MeshHandle& handle = self->meshes[i];
+        if (lbl_802A6280->At(handle.index).references == 1)
+            if (GetMeshEntry(handle.table, handle.index).word8 + used > size) {
+                fn_8023C094(&self->meshes, self->meshes.begin() + i);
+                return 1;
+            }
+    }
+    return 0;
+}
+
+int fn_800AC9A0(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    for (unsigned int i = 0; i < self->animations.size(); i++) {
+        AnimHandle& handle = self->animations[i];
+        if (_gAnimResourceManager->At(handle.index).references == 1)
+            if (GetAnimEntry(handle.table, handle.index).word8 + used > size) {
+                EraseAnim(&self->animations, self->animations.begin() + i);
+                return 1;
+            }
+    }
+    return 0;
+}
+
+// Drops resources until there is room.
+int fn_800ACA6C(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    if (fn_800ACAE8(self, size, used))
+        return 1;
+    if (fn_800ACBB4(self, size, used))
+        return 1;
+    if (fn_800ACC94(self, size, used))
+        return 1;
+    return 0;
+}
+
+int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    for (unsigned int i = 0; i < self->textures.size(); i++) {
+        if (_gTextureResourceManager->At(self->textures[i].index).references == 1) {
+            fn_8023C054(&self->textures, self->textures.begin() + i);
+            i--;
+            if (MemoryInUse() - used > size)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    for (unsigned int i = 0; i < self->meshes.size(); i++) {
+        if (lbl_802A6280->At(_gResourceCacheManager->meshes[i].index).references == 1) {
+            fn_8023C094(&self->meshes, self->meshes.begin() + i);
+            i--;
+            if (MemoryInUse() - used > size)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+int fn_800ACC94(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+    for (unsigned int i = 0; i < _gResourceCacheManager->animations.size(); i++) {
+        if (_gAnimResourceManager->At(self->animations[i].index).references == 1) {
+            EraseAnim(&self->animations, self->animations.begin() + i);
+            i--;
+            if (MemoryInUse() - used > size)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+void fn_800ACD74(const char* path, char* name) { CleanFileName__16CTreeFileManagerFPCcPc(path, name); }
+
+// Index of the entry with this name, or -1.
+int fn_800ACD94(const char* path, const ResourceTable* table) {
+    char clean[1024];
+    char* name = clean;
+    CleanFileName__16CTreeFileManagerFPCcPc(path, name);
+    unsigned int hash = x_crc32__FPCUcUiUi(name, x_strlen__FPCc(name), 0);
+    for (int i = 0; i < static_cast<int>(table->entries.size()); i++) {
+        const ResourceEntry& entry = table->entries.first[i];
+        if (entry.state != kResourceFailed && entry.hash == hash)
+            return i;
+    }
+    return -1;
+}
+
+// Index of an entry that is free, or -1.
+int fn_800ACE48(ResourceTable* table) {
+    for (int i = 0; i < static_cast<int>(table->entries.size()); i++)
+        if (table->entries.first[i].state == kResourceFailed)
+            return i;
+    return -1;
+}
+
+// Remove of CTextureResourceManager
+void fn_800ACEA4() {
+    delete reinterpret_cast<CResourceManager*>(_gTextureResourceManager);
+    _gTextureResourceManager = 0;
+    delete lbl_802A629C;
+    lbl_802A629C = 0;
+    delete lbl_802A62A0;
+    lbl_802A62A0 = 0;
+}
+}

@@ -1,4 +1,26 @@
 {
+ "resource_cache_manager.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "EraseAnim",
+   "erase__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FP41TResourceHandle<Q24Anim15CSkeletonStream>"
+  ],
+  [
+   "GetTextureEntry",
+   "GetResourceEntry__42TResourceManagerCFUi"
+  ],
+  [
+   "GetMeshEntry",
+   "GetResourceEntry__38TResourceManagerCFUi"
+  ],
+  [
+   "GetAnimEntry",
+   "GetResourceEntry__27TResourceManagerCFUi"
+  ]
+ ],
  "texture_resource_manager.o": [
   [
    "__builtin_new",
