@@ -1124,6 +1124,11 @@ struct Actor : ActorPrefix, SiblingLinks {
         if (Details() && Details()->Has(mask)) result = 1;
         return result;
     }
+    int IsDetailOrNone(int mask) const {
+        int result = 0;
+        if (!Details() || Details()->Has(mask)) result = 1;
+        return result;
+    }
     int NeedsAnimation(int animation, int playMode) const {
         int result = 0;
         if (geometry) {

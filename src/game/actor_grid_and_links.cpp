@@ -386,8 +386,14 @@ void fn_800CC4C8(Actor* self, const ModeInfo* info) {
         self->mode->info = info;
         self->mode->details = 0;
         self->SetModeDetails(info->details);
-        ModeAnimations* animations = self->FindAnimations(info);
-        if (animations) self->mode->details = animations->details;
+        ModeAnimations* animations = 0;
+        if (self->type) {
+            const Range<ModeAnimations*>& list = self->type->modes;
+            unsigned count = list.Count();
+            for (unsigned i = 0; !animations && i < count; ++i)
+                if (list[i]->mode == info->id) animations = list[i];
+            if (animations) self->mode->details = animations->details;
+        }
     }
     self->mode->previous = self->mode->current == before ? self->mode->previous : before;
 }
@@ -578,10 +584,18 @@ inline int IsPassenger(const Actor* self, const Actor* actor) {
 
 // 0x800CD3B0 (184 bytes): AddPassenger__6CActorFP6CActor
 void AddPassenger__6CActorFP6CActor(Actor* self, Actor* actor) {
-    if (actor && !IsPassenger(self, actor)) {
+    if (actor) {
+        int found = 0;
+        Actor* passenger = self->FindPassenger();
+        while (!found && passenger) {
+            found = passenger == actor;
+            passenger = passenger->FindNextPassenger();
+        }
+        if (!found) {
         Actor* first = self->Passenger();
         actor->EditAssociates()->nextPassenger = first;
         self->EditAssociates()->passenger = actor;
+        }
     }
 }
 
@@ -952,7 +966,7 @@ int fn_800CFCE4(Actor* self, int animation, float rate, int playMode, int blend,
         if (self->IsDetail(64)) flags |= 4;
         if (self->IsDetail(1)) flags |= 8;
         if (self->IsDetail(2)) flags |= 16;
-        if (self->IsDetail(4)) flags |= 32;
+        if (self->IsDetailOrNone(4)) flags |= 32;
         self->geometry->Play(AnimationRequest(animation, playMode, flags, rate, blend, duration, 0));
         self->field6C = 0;
         self->isLooping = playMode == 0;
