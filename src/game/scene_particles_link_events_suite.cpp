@@ -1412,14 +1412,17 @@ static inline unsigned short Next(unsigned short number) { return number + 1; }
 void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* target) {
     CGame* game = _g_Game;
     void* histories = game->histories;
-    LinkHistoryId from = self->first;
-    if (from.value == 0)
-        from.value = target->HistoryId();
+    unsigned int first = self->first.value;
+    if (first == 0)
+        first = target->HistoryId();
     unsigned int last = self->last;
-    LinkHistoryId to = self->to;
-    if (to.value == 0)
-        to.value = target->HistoryId();
-    NarrateLink__5CGameFP6CActorPCce(game, target, "History copy: [%i..%i] -> [%i]", from.value, last, to.value);
+    unsigned int second = self->to.value;
+    if (second == 0)
+        second = target->HistoryId();
+    NarrateLink__5CGameFP6CActorPCce(game, target, "History copy: [%i..%i] -> [%i]", first, last, second);
+    LinkHistoryId from, to;
+    from.value = first;
+    to.value = second;
     while (from.part.number <= last) {
         fn_80043B9C(game, to.value, fn_8004671C(histories, from.value), 0, 0, 1, 0);
         from.part.number = Next(from.part.number);
@@ -2618,13 +2621,24 @@ void fn_800FE9C4(void* keys, const char*); // CActorKeySequence::SetTriggerSeque
 
 // CLinkEventToChangeKeySequence::Apply
 void fn_80069708(const CLinkEventToChangeKeySequence* self, CActor* source, CActor*, CActor* target) {
-    if (target->KeySequence() == 0) {
+    void* found;
+    if (target->specialties.target)
+        found = target->specialties->keySequence;
+    else
+        found = 0;
+    if (found == 0) {
         LogWarning__5CGameFPCce(_g_Game, "Target of 'Key sequence' event was not set up with a key sequence.");
         return;
     }
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Key sequence");
     int completed = 0;
-    void* keys = target->KeySequence();
+    void* keys;
+    if (target->specialties.target) {
+        found = target->specialties->keySequence;
+        keys = found;
+    } else {
+        keys = 0;
+    }
     if (self->changes & 2) {
         fn_800FEA58(keys, 0);
     }
@@ -2744,13 +2758,19 @@ void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* tar
         break;
     }
     case 2: {
-        LinkTimerCounters* counters = target->Counters();
-        int number = self->counter;
-        if (counters == 0 || !counters->Has(number)) {
-            LogWarning__5CGameFPCce(_g_Game, "Calculation uses non-existent counter %i", number);
+        int found;
+        LinkTimerCounters* counters;
+        if (target->specialties.target) {
+            found = reinterpret_cast<int>(target->specialties->counters);
+            counters = reinterpret_cast<LinkTimerCounters*>(found);
+        } else {
+            counters = 0;
+        }
+        if (counters == 0 || (found = self->counter, !counters->Has(found))) {
+            LogWarning__5CGameFPCce(_g_Game, "Calculation uses non-existent counter %i", self->counter);
             input = 0.0f;
         } else {
-            input = counters->Value(number);
+            input = counters->Value(found);
         }
         break;
     }
