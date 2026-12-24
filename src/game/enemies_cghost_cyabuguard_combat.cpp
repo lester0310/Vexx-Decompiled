@@ -27,6 +27,8 @@ extern const float lbl_8028662C;
 extern const float lbl_802867E4;
 extern int lbl_8031ECC8;
 extern int lbl_8031ECD8;
+extern int lbl_802867F8[];
+int x_rand2__Fii(int, int);
 
 void fn_801C3900(void*);
 void* __nw__FUi(unsigned int);
@@ -630,8 +632,8 @@ void fn_801E3970() {
 
 extern "C" {
 // 0x801E39D8 (64 bytes): fn_801E39D8
-void fn_801E39D8() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E39D8() {
+    return lbl_802867F8[x_rand2__Fii(0, 1)];
 }
 }
 
