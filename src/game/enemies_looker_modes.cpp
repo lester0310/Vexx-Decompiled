@@ -4,6 +4,7 @@
 #include "game/enemies_stalkers.hpp"
 
 extern "C" {
+void fn_801C84A0(Creature*, Attacker*);
 // 0x801DE38C (12 bytes)
 const void* fn_801DE38C() {
     return lbl_80285C28;

@@ -1,7 +1,135 @@
 // The modes of all creatures: how each one starts and what it does every frame.
-#include "game/enemies_creature_base.hpp"
+#include "game/enemies_contact.hpp"
 
 extern "C" {
+// 0x801C8368 (312 bytes)
+// The player lands on the head of this creature and jumps off it.
+void sym_CCreature_PlayerBounceOffOfHeadEffect(Creature* self, PlayerActor* player) {
+    if (!fn_80196720(player)) {
+        if (Mode(player) != 56) {
+            int jump = 29;
+            bool held = true;
+            if (!player->held3376)
+                held = false;
+            if (held)
+                jump = 10;
+            player->V76(jump);
+            if (!player->physics)
+                AddPhysics__6CActorFv(player);
+            Vec3& velocity = player->physics->velocity;
+            velocity.y *= 0.75f;
+            NoHeightTuningOnJump__13CPlayerObject(player);
+        }
+        if (self->value1288 < 1.0f)
+            self->value1284 = 0.0f;
+        player->V13(6, self, lbl_802A7D14);
+        self->V13(6, player, lbl_802A7D14);
+    }
+}
+
+// 0x801C84A0 (1048 bytes)
+// The player touches the creature: bounce off its head, be hurt, or be pushed away.
+void fn_801C84A0(Creature* self, PlayerActor* player) {
+    if (player->bounceKind == 2 && !IsKind(self, 64)) {
+        self->dying = 1;
+        fn_800CB864(self, 1, 1, 0.0f);
+        return;
+    }
+    float feet = player->Position().y - fn_80196D34(player);
+    float top = self->Position().y;
+    const Shape* shape = ShapeOf(self)->shape;
+    if (shape)
+        top += shape->height * 0.5f;
+    bool collides = CanCollide(self, player);
+    if (feet > top && !IsKind(self, 64))
+        sym_CCreature_PlayerBounceOffOfHeadEffect(self, player);
+    else if (self->V99() && !fn_801C80E4(self, player)) {
+        fn_801CE478(self, reinterpret_cast<Attacker*>(player));
+        self->V115(player);
+    } else if (collides) {
+        Vec3 way = player->Position();
+        way.SubtractFlat(self->Position());
+        if (!NormalizeOnly(way))
+            way.Set(1.0f, 0.0f, 0.0f);
+        const float speed = 6.0f, time = 0.1f;
+        if (!IsSet(self->settings620, 1) && !fn_80196720(player))
+            fn_8019945C(player, way * speed, 0, time);
+    }
+}
+
+// 0x801C88B8 (2908 bytes)
+// The creature hits another actor.
+void fn_801C88B8(Creature* self, Creature* other, ActorContact* contact, void* response) {
+    if (contact->surface && (contact->surface->flags & 8) && contact->surface->damage > 0.0f && !IsKind(self, 64)) {
+        self->dying = 1;
+        if (!IsDead(self))
+            fn_800CB864(self, 1, 1, 0.0f);
+        else
+            self->V60();
+        return;
+    }
+    if (IsKind(other, 8)) {
+        HandleCollision(self, other, contact, response);
+        AttackHit hit;
+        if (!fn_80167288(&static_cast<PlayerActor*>(other)->attackRecord, hit, other, other->position, self))
+            self->V114(other, reinterpret_cast<Collision*>(contact));
+        return;
+    }
+    if (Mode(self) == 10 || Mode(self) == 9) {
+        HandleCollision(self, other, contact, response);
+        int state = AnimationState(self);
+        bool changed = !(state & 1);
+        if (changed && (state & 2) && (self->value1136 < 0.0f || self->value1136 > 0.2f) && ModeTime(self) > 0.2f) {
+            const float speed = 5.0f;
+            Vec3 way = contact->motion;
+            const Vec3& normal = contact->normal;
+            Vec3 along = normal * Dot(way, normal);
+            way -= along * 2.0f;
+            NormalizeUnit(way);
+            way *= speed;
+            ChangeVelocity(self) = way;
+            self->value1136 = 0.0f;
+        }
+        return;
+    }
+    if (MovesOnlyAhead(self) && (IsKind(other, 2) || IsKind(other, 256)) && (contact->part92 >= 0 || contact->part88 >= 0)) {
+        HandleCollision(self, other, contact, response);
+        if (fn_801C9B84(self)) {
+            Vec3 way = self->position;
+            way.SubtractFlat(self->point196);
+            if (!NormalizeOnly(way)) {
+                way = lbl_80309FAC;
+                NormalizeFlat(way);
+            }
+            Vec3 normal = contact->normal;
+            NormalizeFlat(normal);
+            if (Mode(self) == 7 || Mode(self) == 6 || Dot(normal, way) >= -0.1) {
+                if (fn_801C9C04(self, way, 1, 1, contact, 0))
+                    fn_801C9D88(self, way, way);
+            }
+        }
+        return;
+    }
+    if (self->movesOnlyAhead) {
+        Creature* creature = AsCreature(other);
+        if (creature && CanCollide(self, creature)) {
+            const float kept = 0.3f;
+            SlowAlong(ChangeVelocity(other), contact->normal, kept);
+            SlowAlong(ChangeVelocity(self), contact->normal, kept);
+            if (IsAbove(self, creature) && CurrentVelocity(self).SquaredLength() <= Square(3.0f)) {
+                ChangeVelocity(self).y = 0.0f;
+                Vec3 away = self->position;
+                away -= creature->position;
+                away.y = 0.0f;
+                SetLength(away, 2.0f);
+                ChangeVelocity(self) += away;
+                ChangeVelocity(self).y = 2.0f;
+            }
+        }
+    }
+    HandleCollision(self, other, contact, response);
+}
+
 // 0x801C9414 (832 bytes)
 // Touches the player: pushes both of them away.
 void fn_801C9414(Creature* self, Creature* other) {
@@ -121,7 +249,7 @@ int fn_801C9B84(Creature* self) {
 
 // 0x801C9C04 (388 bytes)
 // Is there no ground in this direction?
-int fn_801C9C04(Creature* self, const Vec3& direction) {
+int fn_801C9C04(Creature* self, const Vec3& direction, int, int, ActorContact*, int) {
     float speed = self->animation ? self->animation->value40 : 0.0f;
     float ahead = 0.3f;
     if (speed != 0.0f)

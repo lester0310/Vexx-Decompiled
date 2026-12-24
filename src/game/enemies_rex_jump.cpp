@@ -4,6 +4,7 @@
 #include "game/enemies_rex.hpp"
 
 extern "C" {
+void fn_801C88B8(Creature*, DamageInfo*, int, int);
 // 0x801DA364 (84 bytes)
 void fn_801DA364(Creature* self) {
     fn_801CEAF0(self);

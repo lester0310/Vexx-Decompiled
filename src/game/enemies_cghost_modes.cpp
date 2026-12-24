@@ -4,6 +4,7 @@
 #include "game/enemies_ghost_guard.hpp"
 
 extern "C" {
+void fn_801C88B8(Creature*, DamageInfo*, int, int);
 // 0x801E25F4 (40 bytes)
 void fn_801E25F4(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)

@@ -4,6 +4,7 @@
 #include "game/enemies_ghost_guard.hpp"
 
 extern "C" {
+void fn_801C84A0(Creature*, Attacker*);
 void fn_801C9754(Creature*);     // INFERRED: takes more parameters; they pass through here
 
 // 0x801E3794 (40 bytes)

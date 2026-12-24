@@ -245,7 +245,7 @@ struct CreatureModes : ActorBase {
     virtual void V27();
     virtual void V28();
     virtual void V29();
-    virtual void V30();
+    virtual int V30(ActorBase*);
     virtual void V31();
     virtual void V32();
     virtual void V33();
@@ -330,7 +330,7 @@ struct CreatureModes : ActorBase {
     virtual void V112(ActorBase*, int, float*);
     virtual void V113();
     virtual void V114(ActorBase*, Collision*);
-    virtual void V115();
+    virtual void V115(ActorBase*);
     virtual void V116();
     virtual void V117(float);
     virtual void V118();
@@ -460,7 +460,8 @@ struct Creature : CreatureModes {
     char pad612[4];
     unsigned stateHigh : 12;        // 616
     unsigned avoidsObstacles : 1;
-    unsigned stateHigh2 : 2;
+    unsigned movesOnlyAhead : 1;    // 0x40000
+    unsigned stateHigh2 : 1;
     unsigned inWater : 1;
     unsigned stateMiddle : 3;
     unsigned state4096 : 1;
