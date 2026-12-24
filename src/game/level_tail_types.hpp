@@ -18,12 +18,21 @@ struct Vector3 {
         y = newY;
         z = newZ;
     }
-    Vector3& operator*=(const Vector3& other) {
-        x *= other.x;
-        y *= other.y;
-        z *= other.z;
+    Vector3 operator+(const Vector3& v) const { return Vector3(x + v.x, y + v.y, z + v.z); }
+    Vector3 operator*(float f) const { return Vector3(x * f, y * f, z * f); }
+    Vector3& operator+=(const Vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
         return *this;
     }
+    Vector3& operator*=(float f) {
+        x *= f;
+        y *= f;
+        z *= f;
+        return *this;
+    }
+    Vector3 Cross(const Vector3& v) const { return Vector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x); }
 };
 
 struct String {
@@ -75,16 +84,58 @@ struct Sounds;
 struct CActor;
 
 // A sphere; an actor has one around its collision shape.
-struct Sphere { Vector3 center; float radius; };
+struct Sphere {
+    Vector3 center;
+    float radius;
+    bool Touches(const Sphere& other) const {
+        float reach = radius + other.radius;
+        float x = center.x - other.center.x;
+        float limit = reach * reach;
+        float distance = x * x;
+        bool touches = false;
+        if (distance < limit) {
+            float z = center.z - other.center.z;
+            distance += z * z;
+            if (distance < limit) {
+                float y = center.y - other.center.y;
+                distance += y * y;
+                touches = distance < limit;
+            }
+        }
+        return touches;
+    }
+};
 struct Box {
     Vector3 low, high;
+    Box() {}
+    Box(const Sphere& s) {
+        low.x = s.center.x - s.radius;
+        low.y = s.center.y - s.radius;
+        low.z = s.center.z - s.radius;
+        high.x = s.center.x + s.radius;
+        high.y = s.center.y + s.radius;
+        high.z = s.center.z + s.radius;
+    }
     bool Touches(const Sphere& s) const {
         return s.center.x - s.radius < high.x && s.center.x + s.radius > low.x && s.center.z - s.radius < high.z &&
                s.center.z + s.radius > low.z && s.center.y - s.radius < high.y && s.center.y + s.radius > low.y;
     }
 };
 struct Angles { float pitch, yaw, roll; };
-struct Quaternion { float x, y, z, w; };
+struct Quaternion {
+    float x, y, z, w;
+    Vector3 Rotate(const Vector3& v) const {
+        Vector3 axis(x, y, z);
+        Vector3 once, twice;
+        once = axis.Cross(v);
+        twice = axis.Cross(once);
+        once *= 2.0f * w;
+        twice *= 2.0f;
+        axis = v + once;
+        axis += twice;
+        return axis;
+    }
+};
 Angles BuildAngles(const Quaternion&) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
 extern "C" int Refresh__6CActorCFv(CActor*);
 struct View {
@@ -115,7 +166,13 @@ struct CollisionNode {
     char pad33[23];
     WorldLimits* octree;            // 56
 };
-struct CollisionFile { int words[3]; CollisionNode** nodes; };
+struct CollisionPart { char pad0[48]; unsigned char active; signed char isSolid; };     // 48, 49
+struct CollisionFile {
+    int words[3];
+    CollisionNode** nodes;
+    // The same list, as the parts that collide.
+    const Vector<CollisionPart*>& Parts() const { return *reinterpret_cast<const Vector<CollisionPart*>*>(&words[2]); }
+};
 
 struct Parser;
 struct Links {
@@ -193,8 +250,13 @@ struct ActorBase {
     int word512;
     DelayTimer* delay;              // 516
     char pad520[20];
-    int word540;
-    char pad544[24];
+    union {
+        unsigned int solidKinds;    // 540: the kinds of actors that stop it
+        int word540;
+    };
+    unsigned int ghostKinds;        // 544: the kinds that it notices but passes through
+    unsigned int ignoredKinds;      // 548
+    char pad552[16];
     int collisionTest;              // 568: the last test that saw this actor
     char pad572[36];
 
@@ -247,6 +309,9 @@ struct ActorBase {
 };
 
 struct DamageInfo;
+struct Collision;
+struct CollisionResponse;
+extern "C" const Vector3 m_ZeroVector__6CActor;
 struct CActor : ActorBase {
 #define VIRTUALS8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); \
                      virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
@@ -260,7 +325,13 @@ struct CActor : ActorBase {
     virtual void V14(); virtual void V15();
     virtual void SetUpdating(int updating);                              // 16
     virtual void SetRendering(int rendering);                            // 17
-    VIRTUALS8(A) VIRTUALS8(B) VIRTUALS8(C)
+    VIRTUALS8(A)
+    virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
+    virtual int AcceptsCollision(const CActor& other) const;             // 30
+    virtual void V31(); virtual void V32();
+    virtual void HandleCollisionWith(CActor& other, const Collision& collision, CollisionResponse& response);   // 33
+    virtual int HandleCollisionBy(CActor& other, const Collision& collision);                                   // 34
+    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39(); virtual void V40(); virtual void V41();
     virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45();
     virtual int ParseProperty(Parser& parser);                           // 46
     virtual void HandleAddition();                                       // 47
@@ -279,6 +350,25 @@ struct CActor : ActorBase {
     virtual void UpdateView(int parentMatrix);                            // 97
     virtual void BeginRender();                                           // 98
     virtual void EndRender();                                            // 99
+    const Vector3& Motion() const { return attachment ? attachment->motion : m_ZeroVector__6CActor; }
+    // Whether another actor stops this one.
+    bool IsStoppedBy(const CActor& other) const {
+        return IsSolid() && other.IsSolid() && other.IsDamagedBy(solidKinds) && !IsDamagedBy(other.ghostKinds | other.ignoredKinds) &&
+               !other.IsDamagedBy(ghostKinds | ignoredKinds) && (!Has(2) || AcceptsCollision(other)) &&
+               (!other.Has(2) || other.AcceptsCollision(*this));
+    }
+    // Whether the two meet without being stopped.
+    bool PassesThrough(const CActor& other) const {
+        return IsSolid() && other.IsSolid() && (IsDamagedBy(other.ghostKinds) || other.IsDamagedBy(ghostKinds)) &&
+               !IsDamagedBy(other.ignoredKinds) && !other.IsDamagedBy(ignoredKinds);
+    }
+    // Whether this actor hears of a collision with another one.
+    bool Notices(const CActor& other) const {
+        return IsSolid() && other.IsSolid() && !other.IsDamagedBy(ignoredKinds) && other.IsDamagedBy(solidKinds | ghostKinds) &&
+               !IsDamagedBy(other.ignoredKinds) && (!Has(2) || AcceptsCollision(other)) && (!other.Has(2) || other.AcceptsCollision(*this));
+    }
+    Vector3 LocalPosition(const Vector3& world) const __asm__("LocalPosition__6CActorCFRC7vector3");
+    Vector3 WorldDirection(const Vector3& local) const __asm__("WorldDirection__6CActorCFRC7vector3");
     Vector3 WorldPosition(const Vector3& local) const __asm__("WorldPosition__6CActorCFRC7vector3");
     Vector3 UnscaledWorldPosition(const Vector3& local) const __asm__("UnscaledWorldPosition__6CActorCFRC7vector3");
 };
