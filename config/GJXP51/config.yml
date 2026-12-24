@@ -141,3 +141,9 @@ add_relocations:
     type: l
     target: lbl_80309614
     addend: -0x60
+  - source: .text:0x800D783C
+    type: ha
+    target: lbl_80267DD8
+  - source: .text:0x800D784C
+    type: ha
+    target: lbl_80267DD8

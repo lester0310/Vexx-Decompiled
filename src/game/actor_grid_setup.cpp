@@ -27,7 +27,7 @@ struct GridActor {
     Flags flags;
     char field38[8];
     Flags state;
-    unsigned options;
+    Flags options;
     Sphere bounds;
     char field58[4];
     float updateRadius;
@@ -64,8 +64,27 @@ struct GridActor {
         }
         return near;
     }
+    GridActor** renderLink() { return this ? &nextRender : 0; }
+    // INFERRED meaning: the actor can be drawn this frame.
+    bool isVisible() const { return inState(0x40) && active; }
+    bool inDrawRange(const Vector3& p) const {
+        bool near = options.test(0x2000);
+        if (!near) {
+            const Sphere& c = bounds;
+            float limit = drawRadius * drawRadius;
+            float sum = (c.x - p.x) * (c.x - p.x);
+            if (sum <= limit) {
+                sum += (c.z - p.z) * (c.z - p.z);
+                if (sum <= limit) {
+                    sum += (c.y - p.y) * (c.y - p.y);
+                    if (sum <= limit) near = true;
+                }
+            }
+        }
+        return near;
+    }
     GridActor** collisionLink() { return this ? &nextCollision : 0; }
-    int has(unsigned mask) const { if (!(options & mask)) return 0; return 1; }
+    int has(unsigned mask) const { if (!(options.bits & mask)) return 0; return 1; }
     const Sphere& position() const { return bounds; }
     signed char order() const { return type; }
 
@@ -89,25 +108,46 @@ struct GridResults {
         }
     }
 };
+extern "C" {
+const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
+const int& fn_80225DFC(const int&, const int&);  // x_max
+void x_printf__FPCce(const char*, ...);
+}
+struct GridSquare { GridActor* first; GridSquare() : first(0) {} };
 struct Axis { int count; float low, high; };
 struct ActorGrid {
     Axis x, z;
-    GridActor** cells;
+    GridSquare* cells;
     float cellSize;
     float radius;
     unsigned char id;
 
+    ActorGrid(const Sphere& low, const Sphere& high, float size, unsigned char number) {
+        cellSize = size;
+        radius = cellSize;
+        x.low = low.x;
+        x.high = high.x;
+        float margin = 0.999f * size;
+        x.count = fn_80225DFC((int)((high.x - low.x + margin) / size), 1);
+        z.low = low.z;
+        z.high = high.z;
+        z.count = fn_80225DFC((int)((high.z - low.z + margin) / size), 1);
+        cells = new GridSquare[x.count * z.count];
+        id = number;
+    }
+
     bool holds(float r) const { return r <= radius; }
     // Column and row of a point, limited to the grid.
     void locate(float px, float pz, int& column, int& row) const {
-        column = (int)((px - x.low) / cellSize);
-        row = (int)((pz - z.low) / cellSize);
+        float lowX = x.low, lowZ = z.low;
+        column = (int)((px - lowX) / cellSize);
+        row = (int)((pz - lowZ) / cellSize);
         if (column < 0) column = 0;
         else if (column >= x.count) column = x.count - 1;
         if (row < 0) row = 0;
         else if (row >= z.count) row = z.count - 1;
     }
-    GridActor** cell(int column, int row) const { return cells + (row * x.count + column); }
+    GridActor** cell(int column, int row) const { return &cells[row * x.count + column].first; }
 };
 struct GridAllocator { GridAllocator() {} };
 struct Level;
@@ -125,18 +165,26 @@ struct GridSet {
     ActorGrid* const& at(unsigned index) const { return first[index]; }
     GridActor** cell(unsigned key) {
         unsigned grid = (key >> 24) - 1;
-        return at(grid)->cells + (key & 0xffffff);
+        return &at(grid)->cells[key & 0xffffff].first;
     }
 };
 
 extern "C" {
+// Constants that only functions removed by the linker used: strings of x_debug.hpp, the bias of an
+// integer conversion (INFERRED) and 0.5f.
+extern const char lbl_80267D28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80267D54[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80267D70[] = "Filename not saved in release builds.";
+extern const double lbl_80267D98 = 4503601774854144.0;
+extern const float lbl_80267DA0 = 0.5f;
+
 void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
 void fn_8023F99C(GridSet*, const GridAllocator&);
 void fn_8023F57C(GridSet*, int);
 void fn_8023F9C4(GridSet*);
+void fn_8023F74C(GridSet*, ActorGrid* const&);  // push_back
 void getWorldLimits(const Level*, Sphere*, Sphere*);
-const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 unsigned fn_8023F73C(const ActorGrid*, int, int);
 void eraseCollision(GridActor**, GridActor*);
 void pushCollision(GridActor**, GridActor*);
@@ -144,7 +192,6 @@ void eraseRender(GridActor**, GridActor*);
 void pushRender(GridActor**, GridActor*);
 void fn_8023F85C(GridActor**, GridActor*);
 void fn_8023F8B8(GridActor**, GridActor*);
-void fn_800D828C(GridSet*, const Sphere*, const Sphere*, float, float);
 ActorGrid* GridForRadius__13CActorGridSetFf(const GridSet*, float);
 void fn_800D8B18(GridSet*);
 
@@ -238,17 +285,15 @@ void fn_800D79A0(GridResults* results, GridActor* actor) {
     signed char order = actor->order();
     bool done = false;
     GridActor** it = results->first;
-    while (it != results->last) {
-        GridActor* other = *it;
-        signed char otherOrder = other->order();
-        if (order < otherOrder) {
+    while (!done && it != results->last) {
+        if (order < (*it)->order()) {
             insertAt(results, it, actor);
             done = true;
-        } else if (order == otherOrder) {
+        } else if (order == (*it)->order()) {
             if (isSpecial(order)) {
                 GridActor** at = it;
                 while (it != results->last && isSpecial((*it)->order()) && !done) {
-                    if (sortsBefore(actor, *it)) {
+                    if (actor->order() < (*it)->order() || (actor->order() == (*it)->order() && actor->position().z <= (*it)->position().z)) {
                         at = it;
                         done = true;
                     }
@@ -260,17 +305,86 @@ void fn_800D79A0(GridResults* results, GridActor* actor) {
             done = true;
         }
         ++it;
-        if (done) break;
     }
     if (!done) append(results, actor);
 }
-// Not written yet: the next three functions.
-// CActorGrid::ListNearPortalRenderingActors
-void fn_800D7B8C() {}
-// CActorGrid::ListFarPortalRenderingActors
-void fn_800D7F0C() {}
-// CActorGridSet::Make
-void fn_800D828C(GridSet*, const Sphere*, const Sphere*, float, float) {}
+struct RenderStatistics { char field0[24]; int checks; };
+extern RenderStatistics lbl_8030A648;
+// CActorGrid::ListNearPortalRenderingActors(CQuickVector<CActor*>&, CQuickVector<CActor*>&, const vector3&) const
+void fn_800D7B8C(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
+    int left, top, right, bottom;
+    grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
+    grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
+    int span = right - left;
+    int width = grid->x.count;
+    GridActor** row = grid->cell(left, top);
+    GridActor** end = grid->cell(left, bottom);
+    for (; row <= end; row += width) {
+        GridActor** stop = row + span;
+        for (GridActor** it = row; it <= stop; ++it) {
+            for (GridActor* actor = *it; actor; actor = *actor->renderLink()) {
+                ++lbl_8030A648.checks;
+                if (actor->isVisible() && actor->inState(0x800000) && actor->inDrawRange(*point)) {
+                    if (actor->type == 0) {
+                        if (normal->last < normal->limit) {
+                            *normal->last = actor;
+                            ++normal->last;
+                        } else LogWarning__5CGameFPCce(_g_Game, "Too many normal-order rendering actors. Was expecting at most: %i", normal->limit - normal->first);
+                    } else {
+                        if (special->last < special->limit) fn_800D79A0(special, actor);
+                        else LogWarning__5CGameFPCce(_g_Game, "Too many special-order rendering actors. Was expecting at most: %i", special->limit - special->first);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// CActorGrid::ListFarPortalRenderingActors(CQuickVector<CActor*>&, CQuickVector<CActor*>&, const vector3&) const
+void fn_800D7F0C(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
+    int left, top, right, bottom;
+    grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
+    grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
+    int span = right - left;
+    int width = grid->x.count;
+    GridActor** row = grid->cell(left, top);
+    GridActor** end = grid->cell(left, bottom);
+    for (; row <= end; row += width) {
+        GridActor** stop = row + span;
+        for (GridActor** it = row; it <= stop; ++it) {
+            for (GridActor* actor = *it; actor; actor = *actor->renderLink()) {
+                ++lbl_8030A648.checks;
+                if (actor->isVisible() && actor->inState(0x1000000) && actor->inDrawRange(*point)) {
+                    if (actor->type == 0) {
+                        if (normal->last < normal->limit) {
+                            *normal->last = actor;
+                            ++normal->last;
+                        } else LogWarning__5CGameFPCce(_g_Game, "Too many normal-order rendering actors. Was expecting at most: %i", normal->limit - normal->first);
+                    } else {
+                        if (special->last < special->limit) fn_800D79A0(special, actor);
+                        else LogWarning__5CGameFPCce(_g_Game, "Too many special-order rendering actors. Was expecting at most: %i", special->limit - special->first);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// CActorGridSet::Make(const vector3&, const vector3&, float, float)
+void fn_800D828C(GridSet* grids, const Sphere* low, const Sphere* high, float size, float growth) {
+    unsigned char number = 1;
+    size = max__H1Zf_5x_stdRCX01T1_RCX01(size, 0.01f);
+    float width = high->x - low->x;
+    float depth = high->z - low->z;
+    float largest = max__H1Zf_5x_stdRCX01T1_RCX01(max__H1Zf_5x_stdRCX01T1_RCX01(width, depth), 100.0f);
+    float limit = 0.3f * largest;
+    x_printf__FPCce("Building collision grids for %7.2fx x %7.2fz\n", width, depth);
+    for (float cell = size; cell <= limit; cell *= growth) {
+        fn_8023F74C(grids, new ActorGrid(*low, *high, cell, number));
+        ++number;
+    }
+    fn_8023F74C(grids, new ActorGrid(*low, *high, largest, number));
+}
 
 static inline unsigned keyFor(const ActorGrid* grid, const Sphere& bounds) {
     int column, row;
@@ -287,7 +401,7 @@ void AddActor__20CActorCollisionGridsFR6CActorRPCv(GridSet* grids, GridActor* ac
         int key = keyFor(grid, bounds);
         if (key != old) {
             if (old) eraseCollision(grids->cell(old), actor);
-            pushCollision(grid->cells + (key & 0xffffff), actor);
+            pushCollision(&grid->cells[key & 0xffffff].first, actor);
             entry = key;
         }
     }
@@ -300,7 +414,7 @@ void AddActor__17CActorUpdateGridsFR6CActorfRPCv(GridSet* grids, GridActor* acto
         int key = keyFor(grid, actor->bounds);
         if (key != old) {
             if (old) fn_8023F85C(grids->cell(old), actor);
-            fn_8023F8B8(grid->cells + (key & 0xffffff), actor);
+            fn_8023F8B8(&grid->cells[key & 0xffffff].first, actor);
             entry = key;
         }
     }
@@ -324,7 +438,7 @@ void AddActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor
         key = keyFor(grid, actor->bounds);
         if (key != old) {
             if (old) eraseRender(grids->cell(old), actor);
-            pushRender(grid->cells + (key & 0xffffff), actor);
+            pushRender(&grid->cells[key & 0xffffff].first, actor);
         }
         entry = key;
     }
@@ -374,6 +488,12 @@ void fn_800D8ACC(GridSet* grids, int flags) {
 // CActorGridSet::Clear
 void fn_800D8B18(GridSet* grids) { clear(grids); }
 
+// Text of fn_800D9040 in actor_grid_traversal.cpp: retail stores it before the constants of Setup.
+extern const char lbl_80267EAC[] = "Too many overlay actors: at most %i were expected";
+// Left by functions that the linker removed.
+extern const char lbl_80267EE0[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80267F08 = 0.999f;
+
 // CActorGridSet::Setup
 void fn_800D8B98(GridSet* grids, Level* level, float radius, float growth, const char*) {
     grids->level = level;
@@ -382,7 +502,7 @@ void fn_800D8B98(GridSet* grids, Level* level, float radius, float growth, const
         Sphere low, high;
         getWorldLimits(grids->level, &low, &high);
         // Retail compares the X size with itself.
-        float size = *max__H1Zf_5x_stdRCX01T1_RCX01(high.x - low.x, high.x - low.x);
+        float size = max__H1Zf_5x_stdRCX01T1_RCX01(high.x - low.x, high.x - low.x);
         fn_800D828C(grids, &low, &high, radius * (float)((int)(size / 1000.0f) + 1), growth);
     }
 }

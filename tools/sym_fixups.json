@@ -6241,6 +6241,14 @@
  ],
  "actor_grid_setup.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
    "eraseCollision",
    "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameOctreeNodeLinks>FRP6CActorP6CActor"
   ],
