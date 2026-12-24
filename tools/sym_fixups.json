@@ -374,16 +374,6 @@
    "CJinxedLevel::IncreaseSpawnedGooBeastCount"
   ]
  ],
- "enemies_cflymbee.o": [
-  [
-   "sym_CFlymbee_ExitApproachMode",
-   "CFlymbee::ExitApproachMode"
-  ],
-  [
-   "sym_CCreature_SetMode",
-   "CCreature::SetMode"
-  ]
- ],
  "bosses_yabu_final_encounter.o": [
   [
    "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
@@ -11916,6 +11906,38 @@
   [
    "sym_CGeneralAi_CTarget_operator",
    "CGeneralAi::CTarget::operator()"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_jumper_modes.o": [
+  [
+   "sym_CCreature_SetMode",
+   "CCreature::SetMode"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_cflymbee_modes.o": [
+  [
+   "sym_CFlymbee_ExitApproachMode",
+   "CFlymbee::ExitApproachMode"
+  ],
+  [
+   "sym_CCreature_SetMode",
+   "CCreature::SetMode"
+  ],
+  [
+   "sym_CCreature_ExitApproachMode",
+   "CCreature::ExitApproachMode"
+  ],
+  [
+   "ApproachAnimationOverlays",
+   "ApproachAnimationOverlays__21@unnamed@Flymbee_cpp@[9]"
   ],
   [
    "__builtin_new",

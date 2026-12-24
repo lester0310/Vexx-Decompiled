@@ -7134,8 +7134,30 @@ game/enemies_flying_modes.cpp:
 	.rodata     start:0x802847C8 end:0x80284820
 	.bss        start:0x8031EBB4 end:0x8031EBCC
 
-game/enemies_cflymbee.cpp:
-	.text       start:0x801D11C0 end:0x801D34C0
+game/enemies_jumper_attack.cpp:
+	.text       start:0x801D11C0 end:0x801D1518
+	.rodata     start:0x80284820 end:0x8028482C
+	.bss        start:0x8031EBCC end:0x8031EBD4
+
+game/enemies_jumper_modes.cpp:
+	.text       start:0x801D1518 end:0x801D1B88
+	.rodata     start:0x80284858 end:0x80284884
+
+game/enemies_cflymbee_approach.cpp:
+	.text       start:0x801D1B88 end:0x801D2384
+	.rodata     start:0x80284930 end:0x80284960
+
+game/enemies_carrier_flight.cpp:
+	.text       start:0x801D2384 end:0x801D2A14
+	.rodata     start:0x80284998 end:0x80284A20
+
+game/enemies_cflymbee_modes.cpp:
+	.text       start:0x801D2A14 end:0x801D325C
+	.rodata     start:0x80284A48 end:0x80284A6C
+
+game/enemies_player_angle.cpp:
+	.text       start:0x801D325C end:0x801D34C0
+	.rodata     start:0x80284AF8 end:0x80284B00
 
 game/enemies_cgoobeast.cpp:
 	.text       start:0x801D34C0 end:0x801D58DC

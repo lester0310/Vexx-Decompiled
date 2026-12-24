@@ -177,7 +177,9 @@ struct ActorBase {
     Vec3 origin;                // 168
     char pad180[4];
     float value184;             // 184
-    char pad188[56];
+    char pad188[8];
+    Vec3 point196;              // 196
+    char pad208[36];
     Rotation rotation;          // 244
     Physics* physics;           // 276
     Floating* floating;         // 280
@@ -199,7 +201,8 @@ struct ActorBase {
     int collisionKinds;         // 540
     int collisionMask;          // 544
     int settings548;            // 548
-    char pad552[56];
+    void* hold;                 // 552
+    char pad556[52];
 
     const Vec3& Position() const { return position; }
     float FloatingDepth() const { return floating ? floating->depth : 0.0f; }
@@ -260,7 +263,7 @@ struct CreatureModes : ActorBase {
     virtual void V51();
     virtual void V52();
     virtual void V53();
-    virtual void V54();
+    virtual void V54(ActorBase*, int, int, int);
     virtual void V55();
     virtual void V56();
     virtual void V57();
@@ -309,15 +312,15 @@ struct CreatureModes : ActorBase {
     virtual int V100();
     virtual void V101();
     virtual void V102();
-    virtual void V103();
+    virtual int V103();
     virtual void V104();
     virtual void V105();
     virtual int V106();
     virtual void V107();
     virtual int V108();
-    virtual void V109();
+    virtual int V109();
     virtual void V110();
-    virtual void V111();
+    virtual int V111();
     virtual void V112();
     virtual void V113();
     virtual void V114(ActorBase*, Collision*);
@@ -330,7 +333,7 @@ struct CreatureModes : ActorBase {
     virtual void V121();
     virtual void V122(float);
     virtual void V123();
-    virtual void V124();
+    virtual float V124();
     virtual void V125();
     virtual void V126();
     virtual void V127();
@@ -443,7 +446,9 @@ struct Creature : CreatureModes {
     char pad612[4];
     unsigned stateHigh : 15;        // 616
     unsigned inWater : 1;
-    unsigned stateMiddle : 5;
+    unsigned stateMiddle : 3;
+    unsigned state4096 : 1;
+    unsigned state2048 : 1;
     unsigned immuneToFire : 1;
     unsigned immuneToImpact : 1;
     unsigned stateLow : 4;

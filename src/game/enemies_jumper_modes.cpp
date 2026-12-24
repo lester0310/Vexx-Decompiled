@@ -1,0 +1,178 @@
+// Vexx (GJXP51) - Jumping enemy: creation and modes
+// Range: 0x801D1518 - 0x801D1B88 (1648 bytes, 25 functions)
+// Built with -mps-float. Owns .rodata 0x80284858-0x80284884, so the constants must stay literals.
+#include "game/enemies_flymbee.hpp"
+
+extern "C" {
+// 0x801D1518 (180 bytes)
+void fn_801D1518(Creature* self) {
+    fn_801C3A0C(self);
+    self->V117(0.0f);
+    self->V76(1);
+    fn_801CF960(self);
+    self->value1192 = -1.0f;
+    self->byte944 = 1;
+    self->speed = 2.0f;
+    self->flags68 |= 4096;
+    SetRendered__6CActorFi(self, 0);
+    UseGroundInfo__6CActorFi(self, 1);
+}
+
+// 0x801D15CC (116 bytes)
+void fn_801D15CC(Creature* self, float time) {
+    if (fn_801CD7E8(self)) {
+        fn_801C7148(self, time);
+        self->V122(time);
+        fn_801C4A18(self, time);
+    }
+}
+
+// 0x801D1640 (104 bytes)
+int fn_801D1640(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802847B8) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801D16A8 (132 bytes)
+TwoVectorTable* fn_801D16A8(int type, int name, int file) {
+    TwoVectorTable* enemy = static_cast<TwoVectorTable*>(operator new(1424));
+    fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
+    enemy->table = lbl_802C3C28;
+    enemy->first.Set(0.0f, 0.0f, 0.0f);
+    enemy->second.Set(0.0f, 0.0f, 0.0f);
+    return enemy;
+}
+
+// 0x801D172C (4 bytes)
+void fn_801D172C() {
+}
+
+// 0x801D1730 (8 bytes)
+int fn_801D1730() {
+    return 1;
+}
+
+// 0x801D1738 (84 bytes)
+void fn_801D1738(Creature* self, int kind, int number, float* damage) {
+    int mode = self->ModeId();
+    if (!(mode >= 19 && mode <= 22) && mode != 10)
+        *damage = 0.0f;
+    fn_801CE574(self, kind, number, damage);
+}
+
+// 0x801D178C (104 bytes)
+int fn_801D178C(Creature* self, int mode) {
+    if (mode != 16 && mode != 10 && mode != 23 && mode != 21 && self->ModeId() == 20)
+        return 0;
+    return sym_CCreature_SetMode(self, mode);
+}
+
+// 0x801D17F4 (16 bytes)
+void fn_801D17F4(Creature* self) {
+    self->settings548 &= ~8;
+}
+
+// 0x801D1804 (16 bytes)
+void fn_801D1804(Creature* self) {
+    self->settings548 |= 8;
+}
+
+// 0x801D1814 (56 bytes)
+void fn_801D1814(Creature* self) {
+    self->V76(1);
+}
+
+// 0x801D184C (56 bytes)
+void fn_801D184C(Creature* self) {
+    fn_801CEA34(self);
+    self->value1192 = -1.0f;
+}
+
+// 0x801D1884 (104 bytes)
+void fn_801D1884(Creature* self) {
+    fn_801CF960(self);
+    self->V116();
+    SetRendered__6CActorFi(self, 1);
+    self->value800 = 1.5f;
+    self->value796 = 0.01f;
+}
+
+// 0x801D18EC (72 bytes)
+void fn_801D18EC(Creature* self) {
+    if (self->animationDone)
+        self->V76(21);
+}
+
+// 0x801D1934 (20 bytes)
+void fn_801D1934(Creature* self) {
+    self->value800 = 1.0f;
+    self->value796 = 1.0f;
+}
+
+// 0x801D1948 (64 bytes)
+void fn_801D1948(Creature* self) {
+    self->collisionKinds |= 8;
+    self->collisionMask &= ~8;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 512);
+}
+
+// 0x801D1988 (72 bytes)
+void fn_801D1988(Creature* self) {
+    if (self->animationDone)
+        self->V76(22);
+}
+
+// 0x801D19D0 (64 bytes)
+void fn_801D19D0(Creature* self) {
+    self->collisionKinds &= ~8;
+    self->collisionMask |= 8;
+    RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 512);
+}
+
+// 0x801D1A10 (12 bytes)
+void fn_801D1A10(Creature* self) {
+    self->byte943 = 0;
+}
+
+// 0x801D1A1C (92 bytes)
+void fn_801D1A1C(Creature* self) {
+    self->V117(0.0f);
+    SetRendered__6CActorFi(self, 0);
+    self->byte943 = 1;
+}
+
+// 0x801D1A78 (32 bytes)
+void fn_801D1A78(Creature* self) {
+    fn_801CF960(self);
+}
+
+// 0x801D1A98 (4 bytes)
+void fn_801D1A98(Creature*) {
+}
+
+// 0x801D1A9C (92 bytes)
+void fn_801D1A9C(Creature* self) {
+    fn_801CB964(self);
+    self->settings548 &= ~8;
+    self->collisionMask |= 8;
+    self->kinds |= 1;
+    SetRendered__6CActorFi(self, 1);
+}
+
+// 0x801D1AF8 (100 bytes)
+void fn_801D1AF8(Creature* self) {
+    fn_801CED88(self);
+    self->V117(0.0f);
+    self->collisionMask &= ~8;
+    SetRendered__6CActorFi(self, 0);
+}
+
+// 0x801D1B5C (44 bytes)
+void fn_801D1B5C() {
+    fn_801D12C8(1, 0xFFFF);
+}
+}

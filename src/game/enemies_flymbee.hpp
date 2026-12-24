@@ -1,0 +1,134 @@
+#ifndef GAME_ENEMIES_FLYMBEE_HPP
+#define GAME_ENEMIES_FLYMBEE_HPP
+// Shared by the units of the jumping enemy, the flymbee and the enemy that carries the player away (0x801D11C0 - 0x801D34C0).
+//
+// INFERRED: the names of the types and fields come from what the code does with them.
+#include "game/enemies_brutes.hpp"
+
+struct Flymbee : Creature {
+    int charges;                    // 1400: charges one after the other
+    float approachTime;             // 1404: negative when it does not count
+    int stopped;                    // 1408
+    int chargesAgain;               // 1412
+};
+// Takes the player to its drop point.
+struct Carrier : Creature {
+    Vec3 offset;                    // 1400: from the carrier to the player
+    Vec3 start;                     // 1412
+    float liftTime;                 // 1424: negative when it does not count
+    float speed;                    // 1428
+};
+
+struct FlymbeeTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[788];
+    int charges;
+    float approachTime;
+    int stopped;
+    int chargesAgain;
+};
+struct TwoVectorTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[788];
+    Vec3 first, second;             // 1400, 1412
+};
+struct CarrierTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[788];
+    Vec3 offset, start;
+    float liftTime, speed;
+};
+
+// The angle between the view of an actor and the direction from it to the player.
+struct PlayerAngle {
+    ActorPtr actor;
+    float angle;                    // 12
+};
+
+class CGame;
+
+extern "C" {
+extern const int lbl_802C3C28[], lbl_802C42D0[], lbl_802C4978[];
+extern char lbl_802846BC[], lbl_802846F8[], lbl_802848F8[], lbl_80284900[], lbl_80284960[], lbl_80284968[];
+extern const Property lbl_802847B8, lbl_80284920, lbl_80284988;
+extern const int lbl_80284A6C[3];
+extern const int ApproachAnimationOverlays[3];
+extern int lbl_8031EBD8, lbl_8031EBE0;
+extern float lbl_8031EBE4;          // cosine of 45 degrees
+extern CGame* _g_JinxedGame;
+
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
+void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
+void UseGroundInfo__6CActorFi(ActorBase*, int);
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+Vec3 BackwardInWorld__6CActorCFv(const ActorBase*);
+Creature* __rf__17safe_ptrCFv(const ActorPtr*);
+void __t8safe_ptr1Z6CActor(ActorPtr*);
+void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, ActorBase*);
+int sym_CCreature_SetMode(Creature*, int);
+int fn_800D2424(const ActorBase*);
+int fn_800D3F30(Creature*, int, int);
+void fn_80195D9C(Creature*, Creature*, int);
+int fn_801C6828(Creature*);
+void fn_801CB964(Creature*);
+float fn_801CE144(Creature*);
+void fn_801CEA2C(Creature*);
+void fn_801CEA30(Creature*);
+void fn_801CEA34(Creature*);
+void fn_801CED88(Creature*);
+void fn_801D0B28(FlyingEnemy*);
+void fn_801D0D08(FlyingEnemy*, float);
+void fn_801D0F24(Creature*);
+void fn_801D1068(Creature*);
+void fn_80208828(Vec3& point, const Vec3& center, float radius, float time);
+
+void fn_801D11C0(Creature*);
+void fn_801D12C8(int, int);
+void fn_801D1884(Creature*);
+void fn_801D18EC(Creature*);
+void fn_801D1934(Creature*);
+void fn_801D1948(Creature*);
+void fn_801D1988(Creature*);
+void fn_801D19D0(Creature*);
+void fn_801D1A10(Creature*);
+void fn_801D1A1C(Creature*);
+void fn_801D1A78(Creature*);
+void fn_801D1A98(Creature*);
+void fn_801D2A14(int, int);
+FlymbeeTable* fn_801D2BA0(FlymbeeTable*, int, int, int);
+CarrierTable* fn_801D2EC0(CarrierTable*, int, int, int);
+void fn_801D319C(Creature*);
+}
+
+inline Creature* DropPoint(const Creature* self) {
+    return self->associates ? static_cast<Creature*>(__opP6CActor__Ct8safe_ptr1Z6CActor(&self->associates->actor)) : 0;
+}
+
+inline bool IsHeld(const Creature* actor) {
+    bool held = false;
+    if (actor->hold && fn_800D2424(actor))
+        held = true;
+    return held;
+}
+inline int IsSet(const ActorPtr& actor) {
+    int set = 1;
+    if (actor.words[2] == 0)
+        set = 0;
+    return set;
+}
+inline float ActorDistanceSquared(const ActorBase* a, const ActorBase* b) { return distanceSquared(a->Position(), b->Position()); }
+inline float SquaredDistance(const Vec3& a, const Vec3& b) {
+    float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+    return x * x + y * y + z * z;
+}
+inline float Mix(float from, float to, float part) { return (to - from) * part + from; }
+// The speed goes a small part of the way to the speed of the current mode.
+inline void EaseSpeed(Carrier* self) {
+    const float rate = 0.1f;
+    self->speed = Mix(self->speed, fn_801CE144(self), Square(rate));
+}
+
+#endif
