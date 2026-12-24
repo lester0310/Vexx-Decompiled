@@ -272,8 +272,8 @@ struct ModeInfo {
     int priority;  // 20
     int flags;     // 24
     int details;   // 28
-    int IsAlias() const {
-        if (!(flags & 1)) return 0;
+    int Has(int mask) const {
+        if (!(flags & mask)) return 0;
         return 1;
     }
 };
@@ -427,6 +427,8 @@ struct Associates {
     char field10[12];
     Actor* nextPassenger;  // 28
     Actor* passenger;      // 32
+    Actor* GetNext() const { return nextPassenger; }
+    Actor* GetPassenger() const { return passenger; }
 };
 
 struct Constraint {
@@ -746,6 +748,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
 
     int LacksSpecialties() const { return specialties == 0; }
+    int LacksAssociates() const { return associates == 0; }
     int LacksTimers() const { return timers.object == 0; }
     int LacksMode() const { return mode.object == 0; }
 
@@ -844,13 +847,19 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
 
     Actor* NextPassenger() const {
-        if (associates) return associates->nextPassenger;
+        if (!LacksAssociates()) return associates->nextPassenger;
         return 0;
     }
     Actor* Passenger() const {
-        if (associates) return associates->passenger;
+        if (!LacksAssociates()) return associates->passenger;
         return 0;
     }
+    Actor* N1() const { if (!LacksAssociates()) return associates->GetNext(); return 0; }
+    Actor* P1() const { if (!LacksAssociates()) return associates->GetPassenger(); return 0; }
+    Actor* N2() const { return associates ? associates->nextPassenger : 0; }
+    Actor* P2() const { return associates ? associates->passenger : 0; }
+    Actor* N3() const { return associates ? associates->GetNext() : 0; }
+    Actor* P3() const { return associates ? associates->GetPassenger() : 0; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {
         if (!connections.object) connections.Set(new CActorChannelConnections);

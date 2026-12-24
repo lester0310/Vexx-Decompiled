@@ -220,24 +220,32 @@ void fn_800CBFD4(Actor* self) {
     }
 }
 
+// CActor::SetActive(int), expanded.
+inline void SetActive(Actor* actor, int active) {
+    int before = actor->active;
+    actor->active = active;
+    if (active != before) {
+        if (active) actor->SuppressParticles(0);
+        else actor->SuppressParticles(1);
+    }
+    if (actor->HasTimers()) actor->EditTimers()->remaining = !active ? -1.0f : 0.0f;
+    actor->SetUpdateGridPlacement();
+    actor->SetRenderGridPlacement();
+}
+
 // 0x800CC0BC (804 bytes): CActor::Reset()
 void fn_800CC0BC(Actor* self) {
     if (self->pendingLinks) fn_8023EDA0(self->pendingLinks);
     if (self->ReadFollower()) self->GetFollower()->Reset(1);
     if (self->ReadMover()) {
         self->SetPosition(self->ReadMover()->start);
-        if (self->GetMover()->isHeld) self->Hold(-1.0f);
+        if (self->ReadMover()->isHeld) self->Hold(-1.0f);
     } else {
         self->SetPosition(self->startPosition);
     }
     self->SetAngles(self->startAngles);
     self->ResetMachineParts();
-    unsigned char wasActive = self->active;
-    self->active = 1;
-    if (wasActive != 1) self->SuppressParticles(0);
-    if (self->HasTimers()) self->EditTimers()->remaining = 0.0f;
-    self->SetUpdateGridPlacement();
-    self->SetRenderGridPlacement();
+    SetActive(self, 1);
     if (self->ReadCounters()) self->GetCounters()->Reset(0);
     if (self->tumbling) {
         self->tumbling->spin.SetAll(0.0f);
@@ -320,45 +328,34 @@ void fn_800CCB48(Actor* self, const void* data) {
     }
 }
 
-// Walks the mode tables of an actor, from its own class to the base classes.
-struct ModeIterator {
-    ModeTable* table;
+// CActor::FindMode, expanded.
+inline ModeInfo* FindModeInfo(const Actor* actor, int id) {
+    ModeInfo* result = 0;
+    ModeTable* table = actor->ModeTables();
     ModeInfo* mode;
-    ModeIterator(const Actor* actor) {
-        table = actor->ModeTables();
-        mode = table ? table->modes : actor->Modes();
-    }
-    int IsValid() const { return mode || table; }
-    // At the end of a table: goes to the next one.
-    int IsAtEnd() const { return mode->id == 0; }
-    void NextTable() {
-        mode = 0;
-        if (table) {
-            table = table->next;
-            if (table) mode = table->modes;
-        }
-    }
-};
-
-inline const ModeInfo* FindModeInfo(const Actor* actor, int id) {
-    const ModeInfo* result = 0;
-    ModeIterator it(actor);
-    while (!result && it.IsValid()) {
-        if (it.IsAtEnd()) {
-            it.NextTable();
+    if (!table) mode = actor->Modes();
+    else mode = table->modes;
+    while (!result && (mode || table)) {
+        if (!mode->id) {
+            mode = 0;
+            if (table) {
+                table = table->next;
+                if (table) mode = table->modes;
+            }
         } else {
-            if (it.mode->id == id) result = it.mode;
-            ++it.mode;
+            if (mode->id == id) result = mode;
+            ++mode;
         }
     }
-    if (result && result->IsAlias()) result = 0;
+    if (result && result->Has(1)) result = 0;
     return result;
 }
 
 // 0x800CCCBC (260 bytes): fn_800CCCBC
 const char* fn_800CCCBC(const Actor* self, int id) {
     const ModeInfo* info = FindModeInfo(self, id);
-    return info ? info->name : lbl_80267608;
+    if (info) return info->name;
+    return lbl_80267608;
 }
 
 // 0x800CCDC0 (240 bytes): CActor::SetInventory(CInventory*)
@@ -421,10 +418,10 @@ CBehaviours* SetBehaviours__6CActorFv(Actor* self) {
 
 inline int IsPassenger(const Actor* self, const Actor* actor) {
     int found = 0;
-    Actor* passenger = self->Passenger();
+    Actor* passenger = self->P2();
     while (!found && passenger) {
         found = passenger == actor;
-        passenger = passenger->NextPassenger();
+        passenger = passenger->N2();
     }
     return found;
 }
@@ -528,29 +525,36 @@ void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 // 0x800CF5B0 (424 bytes): CreateModeTableLookup__6CActorFv
 void CreateModeTableLookup__6CActorFv(Actor* self) {
     ActorTypeInfo* type = const_cast<ActorTypeInfo*>(self->type);
-    ModeIterator it(self);
-    if (it.mode && type && !type->modesAreFound) {
-        while (it.IsValid()) {
-            if (it.IsAtEnd()) {
-                it.NextTable();
-            } else if (it.mode->IsAlias()) {
-                ++it.mode;
+    ModeTable* table = self->ModeTables();
+    ModeInfo* mode;
+    if (!table) mode = self->Modes();
+    else mode = table->modes;
+    if (mode && type && !type->modesAreFound) {
+        while (mode || table) {
+            if (!mode->id) {
+                mode = 0;
+                if (table) {
+                    table = table->next;
+                    if (table) mode = table->modes;
+                }
+            } else if (mode->Has(1)) {
+                ++mode;
             } else {
-                ModeInfo* next = it.mode + 1;
-                if (it.mode->name) {
+                ModeInfo* next = mode + 1;
+                if (mode->name) {
                     Range<ModeAnimations*>& modes = type->modes;
                     int found = 0;
                     unsigned count = modes.Count();
                     for (unsigned i = 0; i < count && !found; ++i) {
                         ModeAnimations* animations = modes[i];
-                        if (x_stricmp__FPCcT0(animations->name, it.mode->name) == 0) {
-                            if (!animations->mode) animations->mode = it.mode->id;
+                        if (x_stricmp__FPCcT0(animations->name, mode->name) == 0) {
+                            if (!animations->mode) animations->mode = mode->id;
                             found = 1;
                         }
                     }
-                    if (!found) Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80267AB8, type->geometryName.c_str(), it.mode->name);
+                    if (!found) Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80267AB8, type->geometryName.c_str(), mode->name);
                 }
-                it.mode = next;
+                mode = next;
             }
         }
         type->modesAreFound = 1;
@@ -560,33 +564,40 @@ void CreateModeTableLookup__6CActorFv(Actor* self) {
 // 0x800CF758 (436 bytes): CActor::CreateAnimationTransitions()
 void fn_800CF758(Actor* self) {
     ActorTypeInfo* type = const_cast<ActorTypeInfo*>(self->type);
-    ModeIterator it(self);
-    if (it.mode && type && !type->transitionsAreFound) {
-        while (it.IsValid()) {
-            if (it.IsAtEnd()) {
-                it.NextTable();
-            } else if (it.mode->IsAlias()) {
-                ++it.mode;
+    ModeTable* table = self->ModeTables();
+    ModeInfo* mode;
+    if (!table) mode = self->Modes();
+    else mode = table->modes;
+    if (mode && type && !type->transitionsAreFound) {
+        while (mode || table) {
+            if (!mode->id) {
+                mode = 0;
+                if (table) {
+                    table = table->next;
+                    if (table) mode = table->modes;
+                }
+            } else if (mode->Has(1)) {
+                ++mode;
             } else {
-                ModeInfo* next = it.mode + 1;
-                if (it.mode->name) {
+                ModeInfo* next = mode + 1;
+                if (mode->name) {
                     Range<ModeTransitions*>& transitions = type->transitions;
                     unsigned count = transitions.Count();
                     for (unsigned i = 0; i < count; ++i) {
                         ModeTransitions* transition = transitions[i];
-                        if (x_stricmp__FPCcT0(transition->name, it.mode->name) == 0) {
-                            if (!transition->source) transition->source = it.mode->id;
+                        if (x_stricmp__FPCcT0(transition->name, mode->name) == 0) {
+                            if (!transition->source) transition->source = mode->id;
                         }
                         Range<TransitionEntry>& entries = transition->entries;
                         TransitionEntry* end = entries.end();
                         for (TransitionEntry* entry = entries.begin(); entry != end; ++entry) {
-                            if (x_stricmp__FPCcT0(entry->name, it.mode->name) == 0) {
-                                if (!entry->target) entry->target = it.mode->id;
+                            if (x_stricmp__FPCcT0(entry->name, mode->name) == 0) {
+                                if (!entry->target) entry->target = mode->id;
                             }
                         }
                     }
                 }
-                it.mode = next;
+                mode = next;
             }
         }
         type->transitionsAreFound = 1;
