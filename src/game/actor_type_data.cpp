@@ -195,7 +195,7 @@ private:
 // Links of one animation: which file, and at what time they start.
 class CAnimationLinks : public CGameClassAllocator {
 public:
-    CAnimationLinks(float t) : crc(0), time(t), links(0) {}
+    CAnimationLinks() : crc(0), time(0.0f), links(0) {}
     ~CAnimationLinks() {
         if (links) {
             delete links;
@@ -206,7 +206,7 @@ public:
     float time;
     CLinks* links;
 };
-typedef x_std::vector<CAnimationLinks*> CAnimationLinksList;
+class CAnimationLinksList : public x_std::vector<CAnimationLinks*> {};
 
 class CHotPoint : public CGameClassAllocator {
 public:
@@ -330,7 +330,6 @@ public:
 extern "C" CGame* _g_Game;
 
 class CGeometry;
-class CGeometryHandle;
 class CGeometryManager {
 public:
     char data[72];
@@ -338,16 +337,17 @@ public:
     virtual void v2();
     virtual void v3();
     virtual CGeometry** Get(void* resource);
-    CGeometryHandle Load(const char* name, int, int, int);
 };
 extern "C" {
 extern CGeometryManager* lbl_802A6280;
+void fn_800AAA80(void* handle, CGeometryManager*, const char* name, int, int, int);
 void fn_0x80229CF8(CGeometryManager*, void*);
 void* fn_801F7B18(CGeometry*);
 void fn_801F7AD8(void*);
 }
 class CGeometryHandle {
 public:
+    CGeometryHandle(const char* name) { fn_800AAA80(this, lbl_802A6280, name, 0, 0, 0); }
     ~CGeometryHandle() { fn_0x80229CF8(manager, resource); }
     CGeometry* Get() const { return *manager->Get(resource); }
 private:
@@ -420,6 +420,7 @@ public:
     class CMorph : public CGameClassAllocator {
     public:
         string name, file;
+        int field0C;                    // INFERRED: nothing here uses it, but the size of a CMorph is 16
     };
 
     CActorTypeInfo();
@@ -729,8 +730,8 @@ inline int CActorTypeInfo::HasHotPoints() const { return hotPoints ? 1 : 0; }
 inline int CActorTypeInfo::HotPointCount() const { return hotPoints ? hotPoints->Count() : 0; }
 
 inline int CActorTypeInfo::FindHotPointIndex(const char* name) const {
-    if (hotPoints) return hotPoints->FindIndex(name);
-    return -1;
+    if (!hotPoints) return -1;
+    return hotPoints->FindIndex(name);
 }
 
 inline CHotPoint* CActorTypeInfo::HotPoint(int index) const {
@@ -802,9 +803,10 @@ int CActorTypeInfo::RemoveReference(const CLevel* level) {
 
 void CActorTypeInfo::LoadGeometry() {
     if (!geometryHandle) {
+        // INFERRED: both locals. Retail reads the name and takes the address of the vector before the handle is made.
         const char* fileName = meshName.c_str();
         const x_std::vector<CAnimationStreamFileNames>& files = animationFiles;
-        geometryHandle = new CGeometryHandle(lbl_802A6280->Load(fileName, 0, 0, 0));
+        geometryHandle = new CGeometryHandle(fileName);
         if (files.end() > files.begin())
             _g_Game->LogWarning("Ignoring animations for prop actor %s", name.c_str());
     }
@@ -849,13 +851,21 @@ void CActorTypeInfo::ParseBounds(CTextFileParser& parser) {
     vector3 half = bounds[1] * 0.5f;
     vector3 low = bounds[0] - half;
     vector3 high = bounds[0] + half;
-    float square = x_std::max(LengthSquared(high.x, high.y, high.z), LengthSquared(high.x, high.y, low.z));
-    square = x_std::max(square, LengthSquared(high.x, low.y, high.z));
-    square = x_std::max(square, LengthSquared(high.x, low.y, low.z));
-    square = x_std::max(square, LengthSquared(low.x, high.y, high.z));
-    square = x_std::max(square, LengthSquared(low.x, high.y, low.z));
-    square = x_std::max(square, LengthSquared(low.x, low.y, high.z));
-    square = x_std::max(square, LengthSquared(low.x, low.y, low.z));
+    float corner0 = LengthSquared(high.x, high.y, high.z);
+    float corner1 = LengthSquared(high.x, high.y, low.z);
+    float corner2 = LengthSquared(high.x, low.y, high.z);
+    float corner3 = LengthSquared(high.x, low.y, low.z);
+    float corner4 = LengthSquared(low.x, high.y, high.z);
+    float corner5 = LengthSquared(low.x, high.y, low.z);
+    float corner6 = LengthSquared(low.x, low.y, high.z);
+    float corner7 = LengthSquared(low.x, low.y, low.z);
+    float square = x_std::max(corner0, corner1);
+    square = x_std::max(square, corner2);
+    square = x_std::max(square, corner3);
+    square = x_std::max(square, corner4);
+    square = x_std::max(square, corner5);
+    square = x_std::max(square, corner6);
+    square = x_std::max(square, corner7);
     radius = x_sqrt__Ff(square);
     parser.GetNext();
 }
@@ -1022,7 +1032,7 @@ void CActorTypeInfo::ParseEventList(CTextFileParser& parser) {
     while (!parser.AtEnd() && parser.Depth() > depth) {
         float time = 0.0f;
         if (parser.Is("LINKS")) {
-            CAnimationLinks* entry = new CAnimationLinks(time);
+            CAnimationLinks* entry = new CAnimationLinks;
             char path[1024];
             CleanFileName__16CTreeFileManagerFPCcPc(_g_Game->DataFileName(parser.Value()), path);
             entry->crc = x_crc32__FPCUcUiUi(path, x_strlen__FPCc(path), 0);

@@ -9094,7 +9094,7 @@
    "SetActorTypeInfo__6CActorFPC14CActorTypeInfo"
   ],
   [
-   "SetAnimationLinksList__6CActorPQ25x_stdt6vector1ZP15CAnimationLinks",
+   "SetAnimationLinksList__6CActorP19CAnimationLinksList",
    "SetAnimationLinksList__6CActorFP19CAnimationLinksList"
   ],
   [
@@ -9140,10 +9140,6 @@
   [
    "__Q25x_std7stringsRCQ25x_std9allocator",
    "fn_0x80223C28"
-  ],
-  [
-   "Load__16CGeometryManagerPCciii",
-   "fn_800AAA80"
   ],
   [
    "__Q214CCollisionPart9CPartInfo",
