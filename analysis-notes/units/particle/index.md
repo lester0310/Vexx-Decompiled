@@ -1,8 +1,8 @@
 ---
 unit: game/particle
 symbol: particle
-status: pending
-score: 40/72
+status: matched
+score: 72/72
 updated: 2026-12-23
 levers: []
 ---
@@ -68,12 +68,13 @@ levers: []
   local static array in `AlignCamera`, or in an inline helper called there: right size, wrong from 0x280; in `SetEmitIndex`: 0x390, and `.text` 0xa968; explicit template static member: right size, wrong
   from 0x2DC (written before all late functions); template static member that is only named: 0x378, not written.
   The exception with a `MATCHING_BUILD` guard and the unit linked: **72/72, DOL SHA-1 OK**. With only `RenderParticle` stripped, or `IsNotOne` itself in place of a second function: 40/72, `.rodata` 0x390.
+- 2026-12-23: **Matched, 72/72, DOL SHA-1 OK.** The project owner approved the exception for this unit only (recorded in `AGENTS.md`). The second function is named `DiffersFromOne` in the source.
 
-## Decision needed: `.stripped`
+## Decision: `.stripped` (approved 2026-12-23)
 
-Test build only, **not applied**. Two functions get `__attribute__((section(".stripped")))` and lose `static`: `RenderParticle` and a copy of `IsNotOne` that `AlignCamera` uses. `sym_fixups.json` gets
+Applied, behind `MATCHING_BUILD`. Two functions get `__attribute__((section(".stripped")))` and lose `static`: `RenderParticle` and a copy of `IsNotOne` that `AlignCamera` uses. `sym_fixups.json` gets
 the `"stripped"` entry. Unlike `GC_Engine`, both bodies are real code that runs as expanded copies. Only the second function is a guess (known: one constant, 1.0). A port drops the attribute.
 
 ## Blockers
 
-- The 28 bytes of constants at 0x8026540C (above). All 72 functions are equal apart from the constants.
+- None.

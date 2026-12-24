@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] particle | 100.0% | 72/72 fn | 42.6 KB | blocked: register-schedule | ready to promote
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
 - [ ] emit_shape_tri | 99.5% | 25/27 fn | 5.2 KB | next: `fn_8008CBE8` 99.5% (2.1 KB) | PS2 name: `CEmit::ShapeSphereEdge` (high) | blocked: register-schedule
 - [ ] part_def | 99.3% | 16/17 fn | 3.7 KB | next: `fn_800946F4` 97.7% (1.1 KB) | PS2 name: `CPartDef::CPartDef` (high) | blocked: cse-address

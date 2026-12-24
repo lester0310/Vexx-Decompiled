@@ -13,7 +13,7 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Units](https://img.shields.io/badge/Game%20units-2216%20%2F%202265%20(97.8%25)-2ea44f?style=flat-square)
+![Units](https://img.shields.io/badge/Game%20units-2217%20%2F%202265%20(97.9%25)-2ea44f?style=flat-square)
 ![Functions](https://img.shields.io/badge/Game%20functions-7587%20%2F%2010277%20(73.8%25)-3fb950?style=flat-square)
 ![Code](https://img.shields.io/badge/Game%20code-67.5%25-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
@@ -179,7 +179,7 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 2,216 | 2,265 | 97.8% |
+| Units configured `Matching` | 2,217 | 2,265 | 97.9% |
 | Functions | 7,587 | 10,277 | 73.8% |
 | Code bytes (ObjDiff matched) | 1,598,244 | 2,367,404 | 67.5% |
 | `main.dol` SHA-1 | — | — | OK |

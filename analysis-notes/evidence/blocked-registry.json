@@ -1336,15 +1336,6 @@
     "notes": "fn_800946F4 1136/1128 bytes: our cse keeps two member addresses in registers. A split of its constants also needs .data 0x802A4B50-0x802A6260. See units/scene_effects_swoosh_runtime_suite/2026-12-23-load_particle.md"
   },
   {
-    "unit": "particle",
-    "matched": 32648,
-    "total": 43576,
-    "class": "register-schedule",
-    "matched_functions": 71,
-    "total_functions": 72,
-    "notes": "Open: fn_8009F5E8 (order in the file; 576/579 CONST when defined after Render), then the split of the constants. See units/particle/index.md"
-  },
-  {
     "unit": "render_particle_table",
     "matched": 3316,
     "total": 3556,
