@@ -36,7 +36,8 @@ void fn_801D7A58(Creature* self) {
         self->V76(1);
         return;
     }
-    if (fn_801CC82C(self, lbl_802831A4) || self->ModeTime() > 5.0f) {
+    const float longest = 5.0f;
+    if (fn_801CC82C(self, lbl_802831A4) || self->ModeTime() > longest) {
         static float minimumCosine = x_cos__Ff(0.87266463f);
         Vec3 forward = ForwardInWorld__6CActorCFv(self);
         Vec3 way = Player(self)->position;

@@ -28,3 +28,7 @@ The unit still has to be split to own its constants. The count ignores constant 
   three angle sets (1480-1524) differs: retail makes the addresses of all four limits before the first store. Tried: `Set`, `Zero`, placement
   construction, assignment of temporaries (adds stack copies), the limits as named locals and as parameters of an inline function, and
   300 orders of the first six statements. The best orders differ less, but would create the constants in the wrong order.
+- 2026-12-24 (integration): split by constant runs into `enemies_predator_types`, `_path_start`, `_path`, `_update`, `_modes`, `_path_choice` (81 functions, all
+  gates passed, `main.dol` SHA-1 OK) and `enemies_predator_create` (open: the constructor `fn_801D80F0`; its last two rounds, an inline `Construct...` function
+  and 400 orders of the single fields, gave nothing better than 21). In `fn_801D7A58`, `const float longest = 5.0f;` before the test puts 5.0 before the 0.0 of
+  `ModeTime()`; `cmpsub.py` does not see this, only the image check does.

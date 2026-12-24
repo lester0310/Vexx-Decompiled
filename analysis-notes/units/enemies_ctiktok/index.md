@@ -26,3 +26,5 @@ Types: `src/game/enemies_tiktok.hpp`. It has its own view of the virtual table, 
 - 2026-12-24: `fn_801C88B8` (collision with an actor, 727 instructions) has the right length; 21 instructions differ, only in registers and order:
   the copy of `contact->motion` (0x20C) and the first `SlowAlong` (0x848, `r10`/`r11`/`r9`). Tried without effect: a named step, `const float` factor,
   the factor as a parameter, a reflection function, a constructor call for the copy, other places for the named normal.
+- 2026-12-24 (integration): split by constant runs into `enemies_creature_mode_choice`, `_turning`, `_movement`, `_head_bounce` (21 functions, all gates
+  passed, `main.dol` SHA-1 OK) and `enemies_creature_contact` (open: `fn_801C84A0`, `fn_801C88B8`). Shared helpers are in `src/game/enemies_tiktok.hpp`.

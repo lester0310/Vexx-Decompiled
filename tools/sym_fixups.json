@@ -12075,6 +12075,10 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
   ]
  ],
  "enemies_predator_path.o": [
@@ -12087,6 +12091,22 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "CNavData_GetLink",
+   "CNavData::GetLink"
+  ],
+  [
+   "CNavData_GetNode",
+   "CNavData::GetNode"
+  ],
+  [
+   "CNavNode_GetConnection",
+   "CNavNode::GetConnection"
+  ],
+  [
+   "CNavNode_Position",
+   "CNavNode::Position"
   ]
  ]
 }

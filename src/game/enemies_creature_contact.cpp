@@ -4,6 +4,8 @@
 #include "game/enemies_tiktok.hpp"
 
 extern "C" {
+void sym_CCreature_PlayerBounceOffOfHeadEffect(CreatureCore* self, PlayerActor* player);
+
 // 0x801C84A0 (1048 bytes)
 // The player touches the creature: bounce off its head, be hurt, or be pushed away.
 void fn_801C84A0(CreatureCore* self, PlayerActor* player) {
