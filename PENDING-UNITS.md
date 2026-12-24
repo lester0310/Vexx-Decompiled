@@ -25,7 +25,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] bosses_yabu_final_encounter | 60.0% | 154/184 fn | 10.3 KB | next: `Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode` 9.1% (44 B)
 - [ ] engine_audio_render_context_suite | 36.8% | 245/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
-- [ ] enemies_cgoobeast | 18.6% | 21/44 fn | 9.0 KB | next: `fn_801D4210` 8.3% (48 B)
 - [ ] enemies_world_creatures_predators | 15.9% | 49/82 fn | 12.7 KB | next: `fn_801D7438` 8.3% (48 B)
 - [ ] enemies_minigame_ai_camera | 15.5% | 47/64 fn | 16.0 KB | next: `fn_801F43CC` 9.1% (44 B)
 - [ ] scene_post_processing_sounds_suite | 10.7% | 20/58 fn | 16.2 KB | next: `fn_8007E9D4` 5.0% (80 B) | PS2 name: `CSoundInfo::CSoundInfo` (high)
@@ -41,4 +40,4 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] enemies_csnuffle | 1.5% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 92.1% (112 B)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
-- [ ] actor_hierarchy_behavior_suite | 0.5% | 0/134 fn | 96.5 KB | next: `fn_800BA160` 4.0% (100 B) | PS2 name: `Trajectory::FindLaunchForTime` (high)
+- [ ] actor_hierarchy_behavior_suite | 0.6% | 1/134 fn | 96.5 KB | next: `RefreshWorldSphere__6CActorFv` 2.7% (148 B)
