@@ -111,6 +111,7 @@ struct String {
 };
 
 extern "C" char* m_EmptyData__Q25x_std6string;
+extern "C" const char lbl_80267608[];  // ""
 inline String EmptyString() {
     String empty;
     empty.text = m_EmptyData__Q25x_std6string;
@@ -280,12 +281,14 @@ struct ModeAnimations {
     Range<ModeAnimation> animations;  // 12
     ModeDetails* details;  // 28
 };
+typedef void (*ModeFunction)(Actor*);
 struct ModeInfo {
     int id;
     const char* name;  // 4
-    void (*enter)(Actor*);   // 8
+    ModeFunction enter;  // 8
+    int Priority() const { return priority; }
     int field12;
-    void (*leave)(Actor*);  // 16
+    ModeFunction leave;  // 16
     int priority;  // 20
     int flags;     // 24
     int details;   // 28
@@ -974,6 +977,19 @@ struct Actor : ActorPrefix, SiblingLinks {
         }
         return result;
     }
+    const char* ModeName() const { return mode.object && mode->info ? mode->info->name : lbl_80267608; }
+    int IsModeLocked() const {
+        int result = 0;
+        if (HasMode() && mode->locked) result = 1;
+        return result;
+    }
+    int CallsModeFunctions() const {
+        int result = 0;
+        if (HasMode() && mode->leaves && IsActive()) result = 1;
+        return result;
+    }
+    ModeFunction Leave() const { return CurrentModeInfo() ? CurrentModeInfo()->leave : 0; }
+    ModeFunction Enter() const { return CurrentModeInfo() ? CurrentModeInfo()->enter : 0; }
     void SetNextPassenger(Actor* actor) { EditAssociates()->nextPassenger = actor; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {

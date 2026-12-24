@@ -360,7 +360,50 @@ const ModeAnimation* fn_800CC600(const Actor* self, const ModeInfo* info) {
 }
 
 // 0x800CC758 (1008 bytes): fn_800CC758
-void fn_800CC758() {
+int fn_800CC758(Actor* self, int mode, int checksPriority) {
+    int isSet = 0;
+    int isSame = 0;
+    const char* previous = self->ModeName();
+    ModeFunction leave = self->Leave();
+    if (mode == self->CurrentMode()) {
+        isSet = 1;
+        isSame = 1;
+    } else if (!self->IsModeLocked()) {
+        if (mode == 0) {
+            if (leave && self->CallsModeFunctions()) leave(self);
+            fn_800CC4C8(self, 0);
+            isSet = 1;
+        } else {
+            const ModeInfo* info = self->FindMode(mode);
+            int isFound = info ? 1 : 0;
+            if (isFound) {
+                if (!checksPriority || !self->CurrentModeInfo() || info->Priority() >= self->CurrentModeInfo()->Priority()) {
+                    isSet = 1;
+                    if (leave && self->CallsModeFunctions()) leave(self);
+                    ParticleIterator it = beginParticles(self->particles);
+                    while (it != endParticles(self->particles)) {
+                        if ((*it).endsWithMode) {
+                            Particle* particle = (*it).particle;
+                            ++it;
+                            particle->SetIsAlive(0);
+                        } else {
+                            ++it;
+                        }
+                    }
+                    fn_800CC4C8(self, info);
+                    self->HandleNewMode();
+                    ModeFunction enter = self->Enter();
+                    if (enter && self->CallsModeFunctions()) enter(self);
+                }
+            }
+        }
+    }
+    if (!isSet && !self->Modes()) {
+        self->EditMode()->current = mode;
+        isSet = 1;
+    }
+    if (isSet && !isSame) self->HandleModeChange(previous);
+    return isSet;
 }
 
 // 0x800CCB48 (372 bytes): fn_800CCB48
