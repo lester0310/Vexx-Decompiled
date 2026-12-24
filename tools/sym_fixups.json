@@ -12329,5 +12329,19 @@
    "__4view",
    "__ct__4viewFv"
   ]
+ ],
+ "player_ledge_grab.o": [
+  [
+   "sym_CPlayerObject_AddNoise",
+   "CPlayerObject::AddNoise"
+  ],
+  [
+   "CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
+  ],
+  [
+   "empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ]
  ]
 }

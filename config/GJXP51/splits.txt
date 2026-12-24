@@ -2437,6 +2437,7 @@ game/player_cliff_recovery.cpp:
 
 game/player_ledge_grab.cpp:
 	.text       start:0x801690A8 end:0x80169B70
+	.rodata     start:0x80279F20 end:0x80279F5C
 
 game/player_cliff_climb_up.cpp:
 	.text       start:0x80169B70 end:0x80169CA0
