@@ -13670,6 +13670,18 @@
  ],
  "world_effects_front.o": [
   [
+   "GetCurrentCameraMatrix",
+   "CLevel::GetCurrentCameraMatrix"
+  ],
+  [
+   "_._4View",
+   "fn_8001166C"
+  ],
+  [
+   "_._11SortObjects",
+   "fn_80243F2C"
+  ],
+  [
    "sym_CPrecisePathFollower_IsEmpty",
    "CPrecisePathFollower::IsEmpty"
   ],
