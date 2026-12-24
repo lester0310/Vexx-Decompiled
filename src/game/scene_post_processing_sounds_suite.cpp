@@ -51,6 +51,7 @@ struct x_bitmap {
     unsigned char hasHeader;    // 31
     int Width() const { return hasHeader ? header->width : width; }
     int Height() const { return hasHeader ? header->height : height; }
+    void GetSize(int& w, int& h) const { w = Width(); h = Height(); }
 };
 
 // Values of AAA_Set3DParameterModulatorValue: 0 is the place of the sound, 1 its velocity.
@@ -417,14 +418,22 @@ struct CWaterWarpFullscreenEffect : CFullscreenEffect {
 };
 
 inline float Length(const Vec3& v) { return x_sqrt__Ff(v.dot(v)); }
+inline void Turn(Vec3& point, const float& sine, const float& cosine) {
+    float x = point.x;
+    float y = point.y;
+    point.x = cosine * x - sine * y;
+    point.y = cosine * y + sine * x;
+}
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
 // 0x8007C52C
 void CPrismEdgedBlurFullscreenEffect::Display() {
     if (!isActive())
         return;
-    int width = oldTarget->Width();
-    int height = oldTarget->Height();
+    int width;
+    if (oldTarget->hasHeader) width = oldTarget->header->width; else width = oldTarget->width;
+    int height;
+    if (oldTarget->hasHeader) height = oldTarget->header->height; else height = oldTarget->height;
     unsigned char r = static_cast<unsigned char>(red * 255.0f);
     unsigned char g = static_cast<unsigned char>(green * 255.0f);
     unsigned char b = static_cast<unsigned char>(blue * 255.0f);
@@ -446,7 +455,8 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
         Vec3 position = camera->position;
         radian3 rotation;
         GetRotations__6CActorCFP7radian3(camera, &rotation);
-        Vec3 move = position - lastPosition;
+        Vec3 move;
+        move = position - lastPosition;
         if (Length(move) > 0.25f) {
             lbl_802A4B08 = 1;
             if (lbl_802A4B04 > 0.1f)
@@ -469,7 +479,17 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     float stepH = (endH - h) / static_cast<float>(steps);
     float stepU = (1.0f - endU) / static_cast<float>(steps);
     for (int i = 0; i < steps; ++i) {
-        float alpha = i > 0 ? (lbl_802A4B08 == 1 ? lbl_802A4B04 : i < steps - 1 ? 0.7f : 0.95f) : 1.0f;
+        float alpha;
+        if (i > 0) {
+            if (lbl_802A4B08 == 1)
+                alpha = lbl_802A4B04;
+            else if (i < steps - 1)
+                alpha = 0.7f;
+            else
+                alpha = 0.95f;
+        } else {
+            alpha = 1.0f;
+        }
         fn_80012AD8(Color(r, g, b, static_cast<unsigned char>(alpha * 255.0f)), static_cast<float>(width) * 0.5f - w * 0.5f,
                     static_cast<float>(height) * 0.5f - h * 0.5f, 1.0f, w, h, u0, v0, u1, v1);
         w += stepW;
@@ -537,52 +557,51 @@ void CRadialBlurFullscreenEffect::Display() {
     Vec3 points[48];
     Color colors[48];
     TexCoord texCoords[48];
+    float step = 0.125f;
+    float first = -3.0f;
+    float range = 6.0f;
     for (int i = 0; i < 8; ++i) {
-        int n = i * 6;
-        points[n].x = -halfWidth;
-        points[n].y = -halfHeight;
-        points[n].z = 0.0f;
-        texCoords[n].u = 0.0f;
-        texCoords[n].v = 0.0f;
-        points[n + 1].x = halfWidth;
-        points[n + 1].y = -halfHeight;
-        points[n + 1].z = 0.0f;
-        texCoords[n + 1].u = 1.0f;
-        texCoords[n + 1].v = 0.0f;
-        points[n + 2].x = halfWidth;
-        points[n + 2].y = halfHeight;
-        points[n + 2].z = 0.0f;
-        texCoords[n + 2].u = 1.0f;
-        texCoords[n + 2].v = 1.0f;
-        points[n + 3].x = halfWidth;
-        points[n + 3].y = halfHeight;
-        points[n + 3].z = 0.0f;
-        texCoords[n + 3].u = 1.0f;
-        texCoords[n + 3].v = 1.0f;
-        points[n + 4].x = -halfWidth;
-        points[n + 4].y = halfHeight;
-        points[n + 4].z = 0.0f;
-        texCoords[n + 4].u = 0.0f;
-        texCoords[n + 4].v = 1.0f;
-        points[n + 5].x = -halfWidth;
-        points[n + 5].y = -halfHeight;
-        points[n + 5].z = 0.0f;
-        texCoords[n + 5].u = 0.0f;
-        texCoords[n + 5].v = 0.0f;
-        float angle = i * 0.125f * 6.0f - 3.0f;
+        points[i * 6].x = -halfWidth;
+        points[i * 6].y = -halfHeight;
+        points[i * 6].z = 0.0f;
+        texCoords[i * 6].u = 0.0f;
+        texCoords[i * 6].v = 0.0f;
+        points[i * 6 + 1].x = halfWidth;
+        points[i * 6 + 1].y = -halfHeight;
+        points[i * 6 + 1].z = 0.0f;
+        texCoords[i * 6 + 1].u = 1.0f;
+        texCoords[i * 6 + 1].v = 0.0f;
+        points[i * 6 + 2].x = halfWidth;
+        points[i * 6 + 2].y = halfHeight;
+        points[i * 6 + 2].z = 0.0f;
+        texCoords[i * 6 + 2].u = 1.0f;
+        texCoords[i * 6 + 2].v = 1.0f;
+        points[i * 6 + 3].x = halfWidth;
+        points[i * 6 + 3].y = halfHeight;
+        points[i * 6 + 3].z = 0.0f;
+        texCoords[i * 6 + 3].u = 1.0f;
+        texCoords[i * 6 + 3].v = 1.0f;
+        points[i * 6 + 4].x = -halfWidth;
+        points[i * 6 + 4].y = halfHeight;
+        points[i * 6 + 4].z = 0.0f;
+        texCoords[i * 6 + 4].u = 0.0f;
+        texCoords[i * 6 + 4].v = 1.0f;
+        points[i * 6 + 5].x = -halfWidth;
+        points[i * 6 + 5].y = -halfHeight;
+        points[i * 6 + 5].z = 0.0f;
+        texCoords[i * 6 + 5].u = 0.0f;
+        texCoords[i * 6 + 5].v = 0.0f;
+        float angle = i * step * range + first;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
             x_sincos__FfRfRf(angle * 0.01745329f, sine, cosine);
-            float x = points[n + j].x;
-            float y = points[n + j].y;
-            points[n + j].x = x * cosine - y * sine;
-            points[n + j].y = y * cosine + x * sine;
-            points[n + j].x += halfWidth;
-            points[n + j].y += halfHeight;
-            colors[n + j].r = r;
-            colors[n + j].g = g;
-            colors[n + j].b = b;
-            colors[n + j].a = 64;
+            Turn(points[i * 6 + j], sine, cosine);
+            points[i * 6 + j].x += halfWidth;
+            points[i * 6 + j].y += halfHeight;
+            colors[i * 6 + j].r = r;
+            colors[i * 6 + j].g = g;
+            colors[i * 6 + j].b = b;
+            colors[i * 6 + j].a = 64;
         }
     }
     fn_80013DC0(48, points, colors, texCoords, 0, 1);
