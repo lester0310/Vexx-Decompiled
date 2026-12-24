@@ -53,7 +53,7 @@ void fn_801E30A4(char*);
 void fn_801E30E4(char*);
 void fn_801E312C(void*);
 void fn_801E3C94(void*);
-void fn_801E3D08(void*);
+void fn_801E3D08(void*, float);
 void fn_801E3DD4(void*);
 void fn_801E3DD8(void*);
 void fn_801E3DDC(void*);
@@ -101,6 +101,295 @@ class CYabuGuard {
 public:
     void ExitRecoverMode();
 };
+
+// INFERRED (from here to the first function): a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset
+// of a field, the number of a virtual function or the position of an argument. The types come from how the code uses the values.
+struct Data_lbl_802CDC48;
+struct Local8_fn_801E41A0;
+struct Argument1_fn_801E2778;
+struct Argument1_fn_801E281C;
+struct Argument3_fn_801E2938;
+struct Argument1_fn_801E3B30;
+struct Argument0_fn_801E409C;
+struct Result_Player__6CLevelCFi;
+struct Result_Player__6CLevelCFi_324;
+struct Result___nw__FUi;
+struct Result_fn_800D4DD4;
+struct Enemy;
+struct Enemy324;
+struct EnemyIn1328;
+struct EnemyIn1356;
+
+struct Enemy324 {
+    int field0;
+};
+
+struct Data_lbl_802CDC48 {
+    int field0;
+};
+
+struct Argument3_fn_801E2938 {
+    float field0;
+};
+
+struct Local8_fn_801E41A0 {
+    char unknown0[64];
+};
+
+struct Result_Player__6CLevelCFi_324 {
+    int field0;
+};
+
+struct Argument1_fn_801E2778 {
+    char unknown0[52];
+    int field52;
+};
+
+struct Argument1_fn_801E281C {
+    char unknown0[2220];
+    int field2220;
+};
+
+struct Argument1_fn_801E3B30 {
+    char unknown0[2220];
+    int field2220;
+};
+
+struct Result_fn_800D4DD4 {
+    char unknown0[232];
+    int field232;
+    int field236;
+};
+
+struct Argument0_fn_801E409C {
+    char unknown0[88];
+    int field88;
+    char unknown92[1276];
+    char field1368[4];
+};
+
+struct EnemyIn1356 {
+    int field0;
+    int field4;
+    int field8;
+    void DoEnemyIn13560(int value0, int value1, int value2);
+};
+
+struct Result_Player__6CLevelCFi {
+    char unknown0[324];
+    Result_Player__6CLevelCFi_324* field324;
+    int Get324_0Of() const;
+};
+
+struct EnemyIn1328 {
+    int field0;
+    int field4;
+    int field8;
+    int DoEnemyIn13280() const;
+    int DoEnemyIn13281() const;
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[335];
+    char field947;
+    char unknown948[452];
+    float field1400;
+    float field1404;
+    float field1408;
+};
+
+struct EnemyBase {
+    char unknown0[88];
+    int field88;
+    char unknown92[16];
+    unsigned char field108;
+    char unknown109[215];
+    Enemy324* field324;
+    char unknown328[280];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76(int);
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual int Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117(float);
+};
+struct Enemy : EnemyBase {
+    char unknown612[288];
+    float field900;
+    float field904;
+    float field908;
+    char unknown912[29];
+    char field941;
+    char unknown942[354];
+    float field1296;
+    char unknown1300[4];
+    int field1304;
+    char unknown1308[4];
+    int field1312;
+    char field1316[4];
+    char unknown1320[8];
+    EnemyIn1328 field1328;
+    int field1340;
+    char field1344[4];
+    char unknown1348[8];
+    EnemyIn1356 field1356;
+    char unknown1368[32];
+    union { float field1400; int field1400i; };
+    float field1404;
+    float field1408;
+    int HasNo324() const;
+    int Get324_0() const;
+    int Get324_0Of() const;
+};
+
+extern "C" {
+void sym_CCreature_ExitRecoverMode();
+void GetHotPoint__6CActorCFiR7matrix4(int, int, Local8_fn_801E41A0*);
+void __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(void*, void*);
+int __cl__Ct8safe_ptr1Z6CActor(void*);
+void fn_800BB824(int, Local8_fn_801E41A0*);
+void fn_800C812C(int);
+void fn_800CB864(Enemy*, int, int, float);
+int fn_800D25C0(int);
+Result_fn_800D4DD4* fn_800D4DD4(int, int);
+float fn_800D6A94(Enemy*);
+float fn_801C7760(Argument0_fn_801E409C*);
+void fn_801C84A0(Enemy*, Argument1_fn_801E3B30*);
+void fn_801C88B8(Enemy*, Argument1_fn_801E2778*, int, int);
+void fn_801CE478(Enemy*, Argument1_fn_801E281C*);
+void fn_801CE574(Enemy*, int, int, Argument3_fn_801E2938*);
+void fn_801CE820(Argument0_fn_801E409C*, float);
+float x_frand__Fff(float, float);
+}
+
+inline void EnemyIn1356::DoEnemyIn13560(int value0, int value1, int value2) {
+    (this)->field0 = value0;
+    (this)->field4 = value1;
+    (this)->field8 = value2;
+}
+inline int Result_Player__6CLevelCFi::Get324_0Of() const { return field324 ? field324->field0 : 0; }
+inline int EnemyIn1328::DoEnemyIn13280() const {
+    return (this)->field4;
+}
+inline int EnemyIn1328::DoEnemyIn13281() const {
+    return (this)->field8;
+}
+inline int Enemy::HasNo324() const { return field324 == 0; }
+inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
+inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
 
 // 0x801E1B98 (252 bytes): CGhost::EnterFadeAwayMode
 void CGhost::EnterFadeAwayMode() {
@@ -207,15 +496,31 @@ extern "C" void fn_801E2718(char* self, float dt) {
 
 extern "C" {
 // 0x801E2778 (164 bytes): fn_801E2778
-void fn_801E2778() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E2778(Enemy* self, Argument1_fn_801E2778* argument1, int argument2, int argument3) {
+    int value34r9 = 1;
+    if ((argument1->field52 & 2) == 0) {
+        value34r9 = 0;
+    }
+    if ((value34r9 != 0) && (self->Get324_0Of() != 19)) {
+        self->field1400i = 1;
+        self->Slot76(19);
+    }
+    fn_801C88B8(self, argument1, argument2, argument3);
 }
 }
 
 extern "C" {
 // 0x801E281C (160 bytes): fn_801E281C
-void fn_801E281C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E281C(Enemy* self, Argument1_fn_801E281C* argument1) {
+    if (argument1->field2220 == 2) {
+        self->field941 = 1;
+        fn_800CB864(self, 1, 1, 0.0f);
+    } else {
+        if (self->Slot99() != 0) {
+            fn_801CE478(self, argument1);
+            self->Slot76(19);
+        }
+    }
 }
 }
 
@@ -228,8 +533,11 @@ void fn_801E28BC() {
 
 extern "C" {
 // 0x801E2938 (116 bytes): fn_801E2938
-void fn_801E2938() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E2938(Enemy* self, int argument1, int argument2, Argument3_fn_801E2938* argument3) {
+    if (self->Slot99() == 0) {
+        argument3->field0 = 0.0f;
+    }
+    fn_801CE574(self, argument1, argument2, argument3);
 }
 }
 
@@ -294,8 +602,13 @@ void fn_801E2AE8() {
 
 extern "C" {
 // 0x801E2AEC (144 bytes): fn_801E2AEC
-void fn_801E2AEC() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E2AEC(Enemy* self) {
+    if (fn_800D6A94(self) < 0.4f) {
+        self->Slot117(0.0f);
+        if (fn_800D6A94(self) < 0.001f) {
+            self->Slot76(2);
+        }
+    }
 }
 }
 
@@ -570,8 +883,8 @@ extern "C" void fn_801E37D4(char* self) {
 
 extern "C" {
 // 0x801E37F4 (32 bytes): fn_801E37F4
-extern "C" void fn_801E37F4(char* self) {
-    fn_801E3D08(self);
+extern "C" void fn_801E37F4(char* self, float number1) {
+    fn_801E3D08(self, number1);
 }
 }
 
@@ -613,8 +926,15 @@ extern "C" void fn_801E3894(char* self) {
 
 extern "C" {
 // 0x801E38C4 (120 bytes): fn_801E38C4
-void fn_801E38C4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E38C4(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1416));
+    fn_801C3840(reinterpret_cast<void*>(value20), reinterpret_cast<void*>(argument0), reinterpret_cast<void*>(argument1), reinterpret_cast<void*>(argument2));
+    value20->field608 = reinterpret_cast<int>(&lbl_802CDC48);
+    value20->field1404 = 0.0f;
+    value20->field1400 = 0.0f;
+    value20->field1408 = 0.0f;
+    value20->field947 = 1;
+    return reinterpret_cast<int>(value20);
 }
 }
 
@@ -646,12 +966,8 @@ int fn_801E39D8() {
 
 extern "C" {
 // 0x801E3A18 (68 bytes): fn_801E3A18
-int fn_801E3A18(char* self) {
-    int* p = *(int**)(self + 324);
-    int result = 0;
-    if ((int)p >= 0 && *p == 19) result = 1;
-    else if ((int)p >= 0 && *p == 20) result = 1;
-    return result;
+int fn_801E3A18(Enemy* self) {
+    return (self->Get324_0() == 19) || (self->Get324_0() == 20);
 }
 }
 
@@ -680,15 +996,24 @@ extern "C" void fn_801E3A88(char* self) {
 
 extern "C" {
 // 0x801E3AC4 (108 bytes): fn_801E3AC4
-void fn_801E3AC4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E3AC4(Enemy* self) {
+    float value24 = x_frand__Fff(0.0f, 1.0f);
+    int choice54r4 = value24 <= self->field1408 ? 19 : 5;
+    self->Slot76(choice54r4);
 }
 }
 
 extern "C" {
 // 0x801E3B30 (116 bytes): fn_801E3B30
-void fn_801E3B30() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E3B30(Enemy* self, Argument1_fn_801E3B30* argument1) {
+    if (self->Get324_0Of() != 6) {
+        fn_801C84A0(self, argument1);
+    } else {
+        if (argument1->field2220 == 2) {
+            self->field941 = 1;
+            fn_800CB864(self, 1, 1, 0.0f);
+        }
+    }
 }
 }
 
@@ -722,15 +1047,40 @@ extern "C" void fn_801E3C5C(char* self) {
 
 extern "C" {
 // 0x801E3C94 (116 bytes): fn_801E3C94
-void fn_801E3C94() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E3C94(void* object0) {
+    Enemy* self = reinterpret_cast<Enemy*>(object0);
+    self->field1404 = 0.0f;
+    self->field1340 = self->field1312;
+    self->field1296 = 1.0f;
+    __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(&self->field1344, &self->field1316);
+    self->field1356.DoEnemyIn13560(self->field1328.field0, self->field1328.DoEnemyIn13280(), self->field1328.DoEnemyIn13281());
 }
 }
 
 extern "C" {
 // 0x801E3D08 (204 bytes): fn_801E3D08
-void fn_801E3D08() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E3D08(void* object0, float number1) {
+    Enemy* self = reinterpret_cast<Enemy*>(object0);
+    int value38r3;
+    if (self->field1312 == 1) {
+        value38r3 = __cl__Ct8safe_ptr1Z6CActor(&self->field1316);
+    } else {
+        value38r3 = 0;
+    }
+    self->field1296 = 1.0f;
+    if (value38r3 == 0) {
+        self->field908 = 1.0f;
+        self->field904 = 1.0f;
+        self->Slot100();
+    } else {
+        if (self->field108 != 0) {
+            float value7c = self->field1404;
+            self->field1404 = value7c + number1;
+            if (value7c + number1 >= self->field1400) {
+                self->Slot76(20);
+            }
+        }
+    }
 }
 }
 
@@ -764,8 +1114,15 @@ void fn_801E3EB0() {
 
 extern "C" {
 // 0x801E3EB4 (128 bytes): fn_801E3EB4
-void fn_801E3EB4() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E3EB4(Enemy* self) {
+    self->field1296 = 1.0f;
+    if (self->field1304 != 0) {
+        int value2c = self->field88;
+        Result_Player__6CLevelCFi* value34 = reinterpret_cast<Result_Player__6CLevelCFi*>(Player__6CLevelCFi(value2c, 0));
+        if (value34->Get324_0Of() != 214) {
+            self->Slot103();
+        }
+    }
 }
 }
 
@@ -795,14 +1152,22 @@ void fn_801E4010(char* self) {
 }
 
 // 0x801E4058 (68 bytes): CYabuGuard::ExitRecoverMode
-void CYabuGuard::ExitRecoverMode() {
-    // CYabuGuard melee stance recovery
+extern "C" {
+void sym_CYabuGuard_ExitRecoverMode(Enemy* self) {
+    self->field1296 = 1.0f;
+    sym_CCreature_ExitRecoverMode();
+    self->field900 = 1.0f;
+}
 }
 
 extern "C" {
 // 0x801E409C (112 bytes): fn_801E409C
-void fn_801E409C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E409C(Argument0_fn_801E409C* argument0, float number1) {
+    if (fn_801C7760(argument0) > 0.0f) {
+        int value30 = argument0->field88;
+        fn_801D3518(&argument0->field1368, reinterpret_cast<void*>(reinterpret_cast<Result_Player__6CLevelCFi*>(Player__6CLevelCFi(value30, 0))));
+    }
+    fn_801CE820(argument0, number1);
 }
 }
 
@@ -826,8 +1191,17 @@ void fn_801E4174() {
 
 extern "C" {
 // 0x801E41A0 (128 bytes): fn_801E41A0
-void fn_801E41A0() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E41A0(int argument0) {
+    Local8_fn_801E41A0 local8;
+    int value14 = fn_800D25C0(argument0);
+    if (value14 != 0) {
+        Result_fn_800D4DD4* value28 = fn_800D4DD4(value14, argument0);
+        if ((value28 != 0) && value28->field236 >= 0 && value28->field232 >= 0) {
+            GetHotPoint__6CActorCFiR7matrix4(value14, value28->field232, &local8);
+            fn_800BB824(argument0, &local8);
+        }
+    }
+    fn_800C812C(argument0);
 }
 }
 

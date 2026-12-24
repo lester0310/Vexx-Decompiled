@@ -164,6 +164,111 @@ public:
     void Load3DParmsFromBuffer();
 };
 
+// INFERRED (from here to the first function): a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset
+// of a field, the number of a virtual function or the position of an argument. The types come from how the code uses the values.
+struct Argument0_CPlayerObjectSpeedUsedToDetermineWalkingMode;
+struct Argument1_KillSimpleParticle;
+struct Argument2_KillSimpleParticle;
+struct Argument3_KillSimpleParticle;
+struct Argument0___dt__Q220CNamedItemSearchTree5CNodeFv;
+struct Argument0___ml__17safe_ptrCFv;
+struct Argument0_fn_80248B94;
+struct Argument0_fn_8024E4F4;
+struct Argument0_fn_8024F5C4;
+struct Argument1_fn_8024F5C4;
+struct Argument0_get__17safe_ptrCFv;
+struct ParticleOwner;
+struct ParticleOwner72;
+
+struct ParticleOwner72 {
+    char unknown0[40];
+    int field40;
+};
+
+struct Argument0_fn_8024E4F4 {
+    char unknown0[4];
+    int field4;
+};
+
+struct Argument0_fn_80248B94 {
+    char unknown0[12];
+    int field12;
+};
+
+struct Argument3_KillSimpleParticle {
+    char unknown0[4];
+    int field4;
+};
+
+struct Argument0_get__17safe_ptrCFv {
+    char unknown0[8];
+    int field8;
+};
+
+struct Argument1_KillSimpleParticle {
+    char unknown0[8];
+    int field8;
+};
+
+struct Argument0___ml__17safe_ptrCFv {
+    char unknown0[8];
+    int field8;
+};
+
+struct Argument2_KillSimpleParticle {
+    char unknown0[244];
+    int field244;
+};
+
+struct Argument1_fn_8024F5C4 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int field12;
+};
+
+struct Argument0_fn_8024F5C4 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int field12;
+};
+
+struct ParticleOwner {
+    char unknown0[72];
+    ParticleOwner72* field72;
+    char unknown76[432];
+    int field508;
+};
+
+struct Argument0_CPlayerObjectSpeedUsedToDetermineWalkingMode {
+    char unknown0[124];
+    int field124;
+};
+
+struct Argument0___dt__Q220CNamedItemSearchTree5CNodeFv {
+    char unknown0[128];
+    int field128;
+    int field132;
+};
+
+extern "C" {
+int Add__20CNamedItemSearchTreeFPCcRb(int, int, int);
+void sym_dl__19CGameClassAllocatorPv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*);
+void fn_8012F590(Argument0_fn_80248B94*, int, void*);
+void fn_801AA3C0(void*, int, int, int);
+void fn_801AA428(void*, int, int, int);
+void fn_801AA490(void*, int, int, int);
+void fn_801AA608(void*, int, int, int);
+void fn_801AA670(void*, int, int, int);
+void fn_80208A08(void*, int, int, int);
+void fn_80248C64();
+void fn_8024DEBC(Argument0_fn_8024E4F4*, int, int, int);
+void sym_dt__Q220CNamedItemSearchTree5CNodeFv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*, int);
+}
+
+
+
 extern "C" {
 // 0x80246370 (156 bytes): fn_80246370
 void fn_80246370(x_std::vector<Item4>* self, int flags) {
@@ -303,7 +408,8 @@ IntVector* fn_802471B0(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x802471D8 (8 bytes): __ml__17safe_ptrCFv
-void __ml__17safe_ptrCFv() {
+int __ml__17safe_ptrCFv(Argument0___ml__17safe_ptrCFv* argument0) {
+    return argument0->field8;
 }
 }
 
@@ -674,7 +780,10 @@ void fn_80248AE8() {
 
 extern "C" {
 // 0x80248B94 (68 bytes): fn_80248B94
-void fn_80248B94() {
+int fn_80248B94(Argument0_fn_80248B94* argument0, int argument1) {
+    fn_8012F590(argument0, reinterpret_cast<int>(fn_80248C64), &argument0->field12);
+    argument0->field12 = argument1;
+    return reinterpret_cast<int>(argument0);
 }
 }
 
@@ -685,7 +794,8 @@ void* fn_80248BD8(void* self, const char* name) { return Find__20CNamedItemSearc
 
 extern "C" {
 // 0x80248BF8 (32 bytes): Add_pointer__20CNamedItemSearchTreeFPCcRb
-void Add_pointer__20CNamedItemSearchTreeFPCcRb() {
+int Add_pointer__20CNamedItemSearchTreeFPCcRb(int argument0, int argument1, int argument2) {
+    return Add__20CNamedItemSearchTreeFPCcRb(argument0, argument1, argument2);
 }
 }
 
@@ -773,7 +883,10 @@ void fn_80249118(x_std::vector<Item16>* self, int flags) {
 }
 
 // 0x80249184 (8 bytes): CPlayerObject::SpeedUsedToDetermineWalkingMode
-void CPlayerObject::SpeedUsedToDetermineWalkingMode() {
+extern "C" {
+int sym_CPlayerObject_SpeedUsedToDetermineWalkingMode(Argument0_CPlayerObjectSpeedUsedToDetermineWalkingMode* argument0) {
+    return argument0->field124;
+}
 }
 
 extern "C" {
@@ -805,7 +918,12 @@ void fn_80249334() {
 
 extern "C" {
 // 0x80249ED4 (68 bytes): KillSimpleParticle
-void KillSimpleParticle() {
+void KillSimpleParticle(ParticleOwner* self, Argument1_KillSimpleParticle* argument1, Argument2_KillSimpleParticle* argument2, Argument3_KillSimpleParticle* argument3) {
+    argument1->field8 = argument1->field8 & -1073741825;
+    argument2->field244 = argument2->field244 - 1;
+    self->field72->field40 = self->field72->field40 - 1;
+    self->field508 = self->field508 - 1;
+    argument3->field4 = argument3->field4 - 1;
 }
 }
 
@@ -878,7 +996,16 @@ void fn_8024AF40(ItemList* self, const int& value) { self->pushBack(value); }
 
 extern "C" {
 // 0x8024AFD0 (100 bytes): __dt__Q220CNamedItemSearchTree5CNodeFv
-void __dt__Q220CNamedItemSearchTree5CNodeFv() {
+void sym_dt__Q220CNamedItemSearchTree5CNodeFv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv* argument0, int argument1) {
+    if (argument0->field128 != 0) {
+        sym_dt__Q220CNamedItemSearchTree5CNodeFv(reinterpret_cast<Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*>(argument0->field128), 3);
+    }
+    if (argument0->field132 != 0) {
+        sym_dt__Q220CNamedItemSearchTree5CNodeFv(reinterpret_cast<Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*>(argument0->field132), 3);
+    }
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
 }
 }
 
@@ -1846,7 +1973,10 @@ void fn_8024E458() {
 
 extern "C" {
 // 0x8024E4F4 (80 bytes): fn_8024E4F4
-void fn_8024E4F4() {
+int fn_8024E4F4(Argument0_fn_8024E4F4* argument0, int argument1, int argument2) {
+    int value18 = argument0->field4;
+    fn_8024DEBC(argument0, argument1 - value18 >> 3, 1, argument2);
+    return argument0->field4 + (argument1 - value18 >> 3 << 3);
 }
 }
 
@@ -1930,7 +2060,8 @@ void fn_8024EE1C() {
 
 extern "C" {
 // 0x8024EED4 (8 bytes): get__17safe_ptrCFv
-void get__17safe_ptrCFv() {
+int get__17safe_ptrCFv(Argument0_get__17safe_ptrCFv* argument0) {
+    return argument0->field8;
 }
 }
 
@@ -1967,37 +2098,43 @@ void fn_8024EF44(x_std::vector<Item4>* self, const Item4& value) {
 
 extern "C" {
 // 0x8024EFB4 (72 bytes): fn_8024EFB4
-void fn_8024EFB4() {
+void fn_8024EFB4(int argument0, int argument1, int argument2) {
+    fn_801AA3C0(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
 // 0x8024EFFC (72 bytes): fn_8024EFFC
-void fn_8024EFFC() {
+void fn_8024EFFC(int argument0, int argument1, int argument2) {
+    fn_801AA428(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
 // 0x8024F044 (72 bytes): fn_8024F044
-void fn_8024F044() {
+void fn_8024F044(int argument0, int argument1, int argument2) {
+    fn_801AA490(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
 // 0x8024F08C (72 bytes): fn_8024F08C
-void fn_8024F08C() {
+void fn_8024F08C(int argument0, int argument1, int argument2) {
+    fn_801AA608(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
 // 0x8024F0D4 (72 bytes): fn_8024F0D4
-void fn_8024F0D4() {
+void fn_8024F0D4(int argument0, int argument1, int argument2) {
+    fn_801AA670(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
 // 0x8024F11C (72 bytes): fn_8024F11C
-void fn_8024F11C() {
+void fn_8024F11C(int argument0, int argument1, int argument2) {
+    fn_80208A08(operator new(616), argument0, argument1, argument2);
 }
 }
 
@@ -2100,7 +2237,16 @@ void fn_8024F5B4(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x8024F5C4 (52 bytes): fn_8024F5C4
-void fn_8024F5C4() {
+void fn_8024F5C4(Argument0_fn_8024F5C4* argument0, Argument1_fn_8024F5C4* argument1) {
+    int value4 = argument0->field4;
+    argument0->field4 = argument1->field4;
+    argument1->field4 = value4;
+    int value14 = argument0->field8;
+    argument0->field8 = argument1->field8;
+    argument1->field8 = value14;
+    int value24 = argument0->field12;
+    argument0->field12 = argument1->field12;
+    argument1->field12 = value24;
 }
 }
 

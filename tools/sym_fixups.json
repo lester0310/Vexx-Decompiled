@@ -1,4 +1,50 @@
 {
+ "enemies_csliph_ctiktok_combat.o": [
+  [
+   "EnterAttackMode__6CSliph",
+   "CSliph::EnterAttackMode"
+  ],
+  [
+   "sym_CTikTok_ExitRecoverMode",
+   "CTikTok::ExitRecoverMode"
+  ],
+  [
+   "sym_CCreature_ExitRecoverMode",
+   "CCreature::ExitRecoverMode"
+  ]
+ ],
+ "engine_audio_render_context_suite.o": [
+  [
+   "sym_CPlayerObject_SpeedUsedToDetermineWalkingMode",
+   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
+  ],
+  [
+   "sym_dt__Q220CNamedItemSearchTree5CNodeFv",
+   "__dt__Q220CNamedItemSearchTree5CNodeFv"
+  ],
+  [
+   "Load3DParmsFromBuffer__10SL_3DParms",
+   "SL_3DParms::Load3DParmsFromBuffer"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ]
+ ],
+ "enemies_cghost_cyabuguard_combat.o": [
+  [
+   "EnterFadeAwayMode__6CGhost",
+   "CGhost::EnterFadeAwayMode"
+  ],
+  [
+   "sym_CYabuGuard_ExitRecoverMode",
+   "CYabuGuard::ExitRecoverMode"
+  ],
+  [
+   "sym_CCreature_ExitRecoverMode",
+   "CCreature::ExitRecoverMode"
+  ]
+ ],
  "scene_level_management_suite.o": [
   [
    "sym_CGameControllers_EnableAllRumbles",

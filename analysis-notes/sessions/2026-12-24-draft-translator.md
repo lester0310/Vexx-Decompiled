@@ -30,3 +30,10 @@ All units stay `NonMatching`; functions that are not written yet are empty stubs
 2. **Order of `mr r3,r31` and the load of a float argument** after a state test (12 functions, for example `fn_801D5DE0`). A local for the state does not solve it.
 3. **Stack slots of 4 bytes** that retail packs without a gap (`LoadAudioObject__13CSoundManagerFi`): one struct for all small locals, or scalars.
 4. Undefined registers at a call: the called function takes fewer arguments than the analysis thinks.
+
+## Files with code by hand: `--merge`
+
+`draft.py UNIT --merge` replaces only the empty stubs of a file and leaves the rest as it is. A declaration that the file already has wins, and the new code casts to it.
+Merged on 2026-12-24: `enemies_cghost_cyabuguard_combat` 63 to 77, `enemies_csliph_ctiktok_combat` 58 to 72, `engine_audio_render_context_suite` 230 to 245.
+Two changes by hand came first: `fn_801E3D08` takes a float as its second argument (its caller `fn_801E37F4` passes it on), and the old attempt at `fn_801E3A18`, which did
+not match, was emptied. Run it once per file: a second run would add a second block of types.

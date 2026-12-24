@@ -39,6 +39,165 @@ public:
     void ExitRecoverMode();
 };
 
+// INFERRED (from here to the first function): a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset
+// of a field, the number of a virtual function or the position of an argument. The types come from how the code uses the values.
+struct Data_lbl_802CC160;
+struct Result___nw__FUi;
+struct Enemy;
+struct Enemy324;
+
+struct Data_lbl_802CC160 {
+    int field0;
+};
+
+struct Enemy324 {
+    int field0;
+    char unknown4[12];
+    float field16;
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[332];
+    char field944;
+    char unknown945[159];
+    float field1104;
+    float field1108;
+    char unknown1112[80];
+    float field1192;
+};
+
+struct EnemyBaseView {
+    char unknown0[324];
+    Enemy324* field324;
+    char unknown328[280];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual int Slot76(int);
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+};
+struct Enemy : EnemyBaseView {
+    char unknown612[788];
+    float field1400;
+    int HasNo324() const;
+    int Get324_0() const;
+    int Get324_0Of() const;
+};
+
+extern "C" {
+void sym_CCreature_ExitRecoverMode();
+void fn_801C3840(Result___nw__FUi*, int, int, int);
+void fn_801E0A08(Enemy*);
+}
+
+inline int Enemy::HasNo324() const { return field324 == 0; }
+inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
+inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
+
 // 0x801E0134 (128 bytes): CSliph::EnterAttackMode
 void CSliph::EnterAttackMode() {
     // CSliph subterranean ambush attack strike
@@ -228,8 +387,14 @@ void fn_801E0490() {
 
 extern "C" {
 // 0x801E0494 (96 bytes): fn_801E0494
-void fn_801E0494() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+int fn_801E0494(Enemy* self) {
+    int value50r3;
+    if (self->Get324_0Of() == 22) {
+        value50r3 = 0;
+    } else {
+        value50r3 = self->Slot76(1);
+    }
+    return value50r3;
 }
 }
 
@@ -252,8 +417,16 @@ void fn_801E053C() {
 
 extern "C" {
 // 0x801E0540 (104 bytes): fn_801E0540
-void fn_801E0540() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0540(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -273,8 +446,16 @@ void fn_801E05AC() {
 
 extern "C" {
 // 0x801E05B0 (104 bytes): fn_801E05B0
-void fn_801E05B0() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E05B0(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -294,8 +475,16 @@ void fn_801E061C() {
 
 extern "C" {
 // 0x801E0620 (104 bytes): fn_801E0620
-void fn_801E0620() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0620(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -315,8 +504,16 @@ void fn_801E068C() {
 
 extern "C" {
 // 0x801E0690 (104 bytes): fn_801E0690
-void fn_801E0690() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0690(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -336,8 +533,16 @@ void fn_801E06FC() {
 
 extern "C" {
 // 0x801E0700 (104 bytes): fn_801E0700
-void fn_801E0700() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0700(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -357,8 +562,16 @@ void fn_801E076C() {
 
 extern "C" {
 // 0x801E0770 (104 bytes): fn_801E0770
-void fn_801E0770() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0770(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -378,8 +591,16 @@ void fn_801E07DC() {
 
 extern "C" {
 // 0x801E07E0 (104 bytes): fn_801E07E0
-void fn_801E07E0() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E07E0(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 0.5f) {
+        self->Slot76(12);
+    }
 }
 }
 
@@ -534,8 +755,18 @@ void fn_801E0FC4(char* self) {
 
 extern "C" {
 // 0x801E0FD4 (116 bytes): fn_801E0FD4
-void fn_801E0FD4() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0FD4(char* object0) {
+    Enemy* self = reinterpret_cast<Enemy*>(object0);
+    fn_801E0A08(self);
+    float value34f13;
+    if (self->field324 != 0) {
+        value34f13 = self->field324->field16;
+    } else {
+        value34f13 = 0.0f;
+    }
+    if (value34f13 >= self->field1400) {
+        self->Slot76(1);
+    }
 }
 }
 
@@ -555,8 +786,18 @@ void fn_801E104C(char* self) {
 
 extern "C" {
 // 0x801E1058 (116 bytes): fn_801E1058
-void fn_801E1058() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1058(char* object0) {
+    Enemy* self = reinterpret_cast<Enemy*>(object0);
+    fn_801E0A08(self);
+    float value34f13;
+    if (self->field324 != 0) {
+        value34f13 = self->field324->field16;
+    } else {
+        value34f13 = 0.0f;
+    }
+    if (value34f13 >= self->field1400) {
+        self->Slot76(1);
+    }
 }
 }
 
@@ -583,8 +824,14 @@ void fn_801E11D0() {
 
 extern "C" {
 // 0x801E1308 (168 bytes): fn_801E1308
-void fn_801E1308() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1308(Enemy* self) {
+    if (self->Get324_0() == 12) {
+        self->Slot107();
+    } else {
+        if ((self->Get324_0() != 5) && (self->Get324_0() != 19)) {
+            self->Slot76(19);
+        }
+    }
 }
 }
 
@@ -642,8 +889,15 @@ void fn_801E1450(char* self) {
 
 extern "C" {
 // 0x801E1480 (128 bytes): fn_801E1480
-void fn_801E1480() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+int fn_801E1480(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1400));
+    fn_801C3840(value20, argument0, argument1, argument2);
+    value20->field608 = reinterpret_cast<int>(&lbl_802CC160);
+    value20->field1192 = -1.0f;
+    value20->field1104 = 0.0f;
+    value20->field944 = 1;
+    value20->field1108 = 0.0f;
+    return reinterpret_cast<int>(value20);
 }
 }
 
@@ -656,8 +910,12 @@ void fn_801E1500() {
 
 extern "C" {
 // 0x801E1568 (116 bytes): fn_801E1568
-void fn_801E1568() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1568(Enemy* self) {
+    if (self->Get324_0Of() != 18) {
+        self->Slot103();
+    } else {
+        self->Slot76(19);
+    }
 }
 }
 
@@ -727,8 +985,11 @@ void fn_801E1730(char* self) {
 }
 
 // 0x801E1764 (52 bytes): CTikTok::ExitRecoverMode
-void CTikTok::ExitRecoverMode() {
-    // CTikTok explosive fuse recovery
+extern "C" {
+void sym_CTikTok_ExitRecoverMode(int argument0) {
+    sym_CCreature_ExitRecoverMode();
+    fn_801CF960(reinterpret_cast<char*>(argument0));
+}
 }
 
 extern "C" {

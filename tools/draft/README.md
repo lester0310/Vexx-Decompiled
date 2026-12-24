@@ -49,3 +49,8 @@ matched functions are never lost, because the write is refused.
   about 40 more functions there, which must be moved by hand from `build/draft/<unit>.json`.
 - Before you write a unit again, delete its table in `tools/sym_fixups.json`, build the object, then make the table from the
   `rename` list in `build/draft/<unit>.write.json`.
+
+## Files with code by hand
+
+`python3 tools/draft/draft.py UNIT --merge` puts new matches into a file that has code by hand (`merge.py`). It replaces only empty stubs, keeps every declaration of the
+file, and stops if a matching function would be lost. Run it once per file: a second run would add a second block of types.

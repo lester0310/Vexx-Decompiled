@@ -14,6 +14,7 @@ A.add_argument('--all', action='store_true', help='every incomplete unit, four a
 A.add_argument('--cls', default='Enemy', help='name for the class that the unit works on')
 A.add_argument('--show', nargs='*', default=[], help='print the draft and the differences of these functions')
 A.add_argument('--write', action='store_true', help='write src/game/UNIT.cpp from the matches, with stubs for the rest')
+A.add_argument('--merge', action='store_true', help='put the new matches into a file with code by hand; replaces only empty stubs')
 A.add_argument('--no-search', action='store_true', help='skip the search over small variations')
 A = A.parse_args()
 if not A.unit and not A.all: sys.exit('give a unit or --all')
@@ -224,3 +225,6 @@ for n in DBG:
 if A.write:
     from write import write
     write(U,CLS,F,RET,DONE,selfs,OPTS,out,TREE,comp,PS)
+if A.merge:
+    from merge import merge
+    merge(U,CLS,F,RET,DONE,selfs,OPTS,out,TREE,comp,PS)
