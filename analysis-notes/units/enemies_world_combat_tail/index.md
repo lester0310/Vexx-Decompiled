@@ -2,7 +2,7 @@
 unit: game/enemies_world_combat_tail
 symbol: enemies_world_combat_tail (0x801FEF00-0x80207978)
 status: pending
-score: 108/120
+score: 112/120
 updated: 2026-12-24
 levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-count-expression]
 ---
@@ -11,14 +11,20 @@ levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-coun
 
 ## Summary
 
-GameCube side of the material manager, shadows, dynamic (skinned) meshes, sorted triangles and THP movies. 108 of 120 functions are
-exact in `check.py`. Three more differ there only in the address of the write-gather pipe (see below), four need assembly, five are near matches.
+GameCube side of the material manager, shadows, dynamic (skinned) meshes, sorted triangles and THP movies. 112 of 120 functions are
+exact in `check.py`. Three more differ there only in the address of the write-gather pipe (see below), five are near matches.
 
 ## Attempts
 
 - 2026-12-24: 43 → 108 of 120 (`check.py`). `verify_unit.py game/enemies_world_combat_tail` gives `OK` for 79 functions. In the four others that
   were compared word by word, only the write-gather pipe and the offsets into our own `.rodata` differ (`splits.txt` gives this unit no `.rodata` yet).
   Nothing was linked. `tools/match/constants.py`: 3 differences left, all the same address written as `lbl_8031ED80` + offset.
+
+- 2026-12-24: 108 → 112. The four skinning functions are exact: C++ with asm blocks, 2 of 15, 70 of 165, 130 of 251 and 205 of 331 asm instructions.
+  Rounds (instructions different for `fn_80203244` / `fn_802034D8` / `fn_802038C4`): all in one function 32 / 55 / 56; inline helpers and `"memory"`
+  left out of the clobbers 43 / 56 / 54; `to = work` as a second variable 13 / 13 / 18; the morph weights as a local reference 11 / 11 / 16; one
+  variable `points` for both asm blocks 0 / 0 / 6; `r19` left out of the last clobber list of `fn_802038C4` 0. SN's assembler does not know `mtgqr`
+  and then fails without a message: write `mtspr 918` and `mtspr 919`.
 
 ## Blockers
 
@@ -40,7 +46,8 @@ Near matches (instructions different, what differs, what was tried, best idea):
   `lastThrough` first the two swap places (25). (2) `lwz r22,32(r29)` (`lastTimer`) comes after the load of the method offset. Tried all orders of
   the four assignments before `ActivateMaterial`, and `client->time` / `client->timer` as arguments. Idea: `lastForce` tested first with other uses.
 
-Assembly (no body yet): `fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`. Exception request, not decided:
+Assembly (exact since 2026-12-24): `fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`. **Decision:** approved on 2026-12-24 by the
+coordinating session under the delegated authority, for exactly these four functions. The request:
 
 1. Levers tested: none can apply. `fn_80203208` is `mtgqr 6` / `mtgqr 7`, a privileged register write that the compiler never makes, and it
    uses `r8` and `r10` without setting them first. The other three have quantized `psq_lu` / `psq_st` with these registers and `ps_madds` over `f0`-`f31`, in blocks
