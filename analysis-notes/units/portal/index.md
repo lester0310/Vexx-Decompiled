@@ -42,11 +42,11 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   - `fn_800E3998`, about 45 forms, not solved: `normal` filled field by field gives 30 different lines (34 with the constructor), a sum built in steps 28. Retail loads y of the eye first and
     subtracts the distance before it stores the copy of the eye. No effect: `plane` assigned twice, vectors by value, order of the factors.
 
+- 2026-12-23: `fn_800E276C` 65/65. One function-scope `text` holds the level name, then the default actor name (`text = self->name; name = text;`). This is the playbook row for "`b` plus an else-arm
+  move": the temporary must also be set in another place. Without that second use: 64 instructions (13 more forms). `range_check.py`: 46 EXACT, 21 CONST, 1 FAIL (`fn_800E3998`).
+
 ## Blockers
 
-- `fn_800E276C` 256/260 bytes: retail has a separate branch for each source of the name. `?:` and `if/else` gave the same code.
-- `fn_800E2870`: 87/97 measured with `(Abs(z) <= 0.5f) == true` and the bounds in the order x, y, left, bottom, right, top. 0.5 is still
-  loaded too early (the other five forms gave 79 or 82, or 376/388 bytes).
 - `fn_800E3998` 63/82: only the last vector block differs. Retail stores each part before it loads the next; ours loads all first.
   Next idea: fill the two vectors part by part in an inline distance function.
 - Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).

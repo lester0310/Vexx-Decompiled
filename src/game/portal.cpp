@@ -190,8 +190,10 @@ extern "C" CActor* fn_800E276C(CPortal* self) {
     CGame* game = _g_Game;
     CActor* found = 0;
     CLevel* level;
+    const char* text;  // INFERRED: one variable for the level name and the default actor name; it keeps the two branches below
     if (self->targetLevel.Length()) {
-        level = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+        text = self->targetLevel.data;
+        level = FindLevelByFileName__5CGameCFPCc(game, text);
         if (!level)
             LogWarning__5CGameFPCce(game, "Could not find automatic portal target level '%s'", self->targetLevel.data);
     } else {
@@ -199,10 +201,12 @@ extern "C" CActor* fn_800E276C(CPortal* self) {
     }
     if (level) {
         const char* name;
-        if (!self->targetName.Length())
-            name = self->name;
-        else
+        if (!self->targetName.Length()) {
+            text = self->name;
+            name = text;
+        } else {
             name = self->targetName.data;
+        }
         for (CActorByName i = FirstActorByName__10CActorTreeCFPCc(level->actors, name); !found && i.actor; i.Next()) {
             if (i.actor != self)
                 found = i.actor;
