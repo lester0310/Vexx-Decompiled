@@ -273,7 +273,7 @@
    "fn_802020CC"
   ],
   [
-   "sym_CDynamicMeshResource_Load",
+   "Load__20CDynamicMeshResourceR3Iff",
    "CDynamicMeshResource::Load"
   ],
   [

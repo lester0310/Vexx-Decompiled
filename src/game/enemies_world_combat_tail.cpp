@@ -16,18 +16,25 @@ static inline void GXPosition3f32(float x, float y, float z) {
     GXWGFifo.f32 = z;
 }
 
+static inline void DrawRectangle(float left, float top, float right, float bottom, float depth) {
+    GXPosition3f32(left, top, depth);
+    GXPosition3f32(right, top, depth);
+    GXPosition3f32(right, bottom, depth);
+    GXPosition3f32(left, bottom, depth);
+}
+
 // ================================================================ CPS2MaterialManager
 
 // Makes the largest part 1 when a part is above 1. The result is the scale.
 static inline float LimitColor(vector4& c) {
     float scale = 1.0f;
-    if (c.x > 1.0f || c.y > 1.0f || c.z > 1.0f) {
-        float largest = c.x;
-        if (c.y > largest)
-            largest = c.y;
-        if (c.z > largest)
-            largest = c.z;
-        scale = 1.0f / largest;
+    if (c.x > scale || c.y > scale || c.z > scale) {
+        scale = c.x;
+        if (c.y > scale)
+            scale = c.y;
+        if (c.z > scale)
+            scale = c.z;
+        scale = 1.0f / scale;
         c.x *= scale;
         c.y *= scale;
         c.z *= scale;
@@ -39,15 +46,15 @@ extern "C" {
 // 0x801FEF00 (1356 bytes): BuildLights
 void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
     vector4 positions[4];
+    vector4 colors[4];
+    LightLevel* level = self->Level();
     float x = world->m[3][0];
     float y = world->m[3][1];
     float z = world->m[3][2];
-    LightLevel* level = self->Level();
-    vector4 colors[4];
     vector4 unknown[4];
+    int scene = level->lights;
     Matrix toView;
     vector3 center(x, y, z);
-    int scene = level->lights;
     toView.Identity();
     fn_801FF7B8(self, &toView, &toView);
     lights->count = 0;
@@ -69,7 +76,7 @@ void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* worl
         case 4:
         case 0x100001: {
             if (g_Materials->Level()->player)
-                center = g_Materials->Level()->player->position;
+                g_Materials->Level()->player->GetPosition(center);
             lights->count = fn_800E0CF4(scene, 1, center, positions, colors, unknown);
             for (int i = 0; i < lights->count; ++i)
                 colors[i] *= lbl_8030AA38.lightScale1;
@@ -118,11 +125,15 @@ void fn_801FF44C(CPS2MaterialManager* self, int, LightSet* lights, int, int type
         self->currentLights = lights;
         for (int i = 0; i < lights->count; ++i)
             GXLoadLightObjImm(&lights->lights[i], masks[i]);
-        int colorSource = type == 2 ? 0 : 1;
         int alphaSource = type == 2 ? 0 : 1;
+        int colorSource = type == 2 ? 0 : 1;
         GXColor white = { 255, 255, 255, 255 };
         vector4 ambient;
-        ambient.Set(self->Lights()->ambient.x, self->Lights()->ambient.y, self->Lights()->ambient.z, 1.0f);
+        const vector3& level = self->Lights()->ambient;
+        ambient.x = level.x;
+        ambient.y = level.y;
+        ambient.z = level.z;
+        ambient.w = 1.0f;
         LimitColor(ambient);
         GXColor c;
         if (type == 4) {
@@ -166,10 +177,15 @@ void fn_801FF44C(CPS2MaterialManager* self, int, LightSet* lights, int, int type
         }
         GXSetChanAmbColor(4, c);
         GXSetChanMatColor(4, white);
-        if (lights->count > 0)
-            GXSetChanCtrl(0, 1, 0, colorSource, lights->mask, 2, 1);
-        else
-            GXSetChanCtrl(0, 1, 0, colorSource, 0, 0, 1);
+        int diffuse, mask;
+        if (lights->count > 0) {
+            mask = lights->mask;
+            diffuse = 2;
+        } else {
+            diffuse = 0;
+            mask = 0;
+        }
+        GXSetChanCtrl(0, 1, 0, colorSource, mask, diffuse, 1);
         GXSetChanCtrl(2, 0, 0, alphaSource, 0, 0, 2);
     }
 }
@@ -214,9 +230,9 @@ void fn_801FF9EC(CPS2MaterialManager* self, int opaque, int transparent) {
     } else {
         self->shadowed = 0;
     }
-    self->deferred = 0;
-    self->vertexFormat = 0;
     self->currentLights = 0;
+    self->vertexFormat = 0;
+    self->deferred = 0;
     for (int pass = 1; pass >= 0; --pass) {
         if (opaque) {
             for (CBaseMaterial* m = self->opaqueMaterials; m; m = m->nextOpaque) {
@@ -408,9 +424,9 @@ extern "C" {
 // 0x80200D58 (680 bytes): clears the bitmap of the shadow with a black and a grey rectangle
 void fn_80200D58(CPS2ShadowManager* self) {
     int left, top, right, bottom;
-    float depth = -0.9999995f;
     self->light.GetViewport(left, top, right, bottom);
     fn_8000601C(left + 4, top + 4, right - 4, bottom - 4);
+    const float depth = -0.9999995f;
     GXSetZMode(1, 7, 1);
     GXSetZCompLoc(1);
     GXSetAlphaCompare(7, 0, 0, 7, 255);
@@ -440,10 +456,7 @@ void fn_80200D58(CPS2ShadowManager* self) {
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
     GXBegin(128, 0, 4);
-    GXPosition3f32(0.0f, 0.0f, depth);
-    GXPosition3f32(4.0f, 0.0f, depth);
-    GXPosition3f32(4.0f, 4.0f, depth);
-    GXPosition3f32(0.0f, 4.0f, depth);
+    DrawRectangle(0.0f, 0.0f, 4.0f, 4.0f, depth);
     GXSetProjection(saved, 0);
     GXColor grey = { 150, 150, 150, 255 };
     GXSetTevColor(1, grey);
@@ -663,11 +676,96 @@ CDynamicMeshResource::~CDynamicMeshResource() {
     ReleaseMaterials();
 }
 
-extern "C" {
-void sym_CDynamicMeshResource_Load() {
-    // not written yet
+// 0x80202224 (1700 bytes)
+void CDynamicMeshResource::Load(Iff& iff) {
+    float version;
+    int target;
+    uint pointCount;
+    uint listSize;
+    u16 count;
+    u16 i;
+    iff.seekChunk("VERS", 0);
+    iff.read(&version, 1);
+    if (version != 1.3f) {
+        ReportSeriousError__5CGameFPCce(_g_Game,
+                                        "CDynamicMeshResource::Load - unsupported version (supports %.1f, attempting %.1f)", 1.3f,
+                                        version);
+        return;
+    }
+    iff.seekChunk("DATE", 0);
+    iff.exitChunk();
+    iff.seekChunk(g_kTargetId, 0);
+    iff.read(&target, 1);
+    iff.exitChunk();
+    skeleton.Load(iff);
+    if (iff.seekForm("MTRL", 0)) {
+        _g_pMaterialManager->Load(iff, &materials, 0, (CMeshResource*)this, (mesh_type)2, &timers);
+        iff.exitForm();
+    }
+    iff.seekChunk("VRTS", 0);
+    readU32(iff, &pointCount, 1);
+    texturePoints = new TexturePoint[pointCount];
+    readS32(iff, texturePoints, pointCount * sizeof(TexturePoint));
+    iff.exitChunk();
+    DCFlushRange(texturePoints, pointCount * sizeof(TexturePoint));
+    iff.seekChunk("OPS", 0);
+    readU16(iff, &vertexShift, 1);
+    readU16(iff, &vertexCount, 1);
+    readU16(iff, &count1, 1);
+    if (count1) {
+        skin1 = new SkinIndex[count1];
+        readS32(iff, skin1, count1 * sizeof(SkinIndex));
+        readU16(iff, &count, 1);
+        vertices1 = new SkinVertex[count];
+        readS32(iff, vertices1, count * sizeof(SkinVertex));
+        for (i = 0; i < count1; ++i)
+            skin1[i].vertices = (int)&vertices1[skin1[i].vertices];
+    }
+    readU16(iff, &count2, 1);
+    if (count2) {
+        skin2 = new SkinIndex2[count2];
+        readS32(iff, skin2, count2 * sizeof(SkinIndex2));
+        readU16(iff, &count, 1);
+        vertices2 = new SkinVertex2[count];
+        readS32(iff, vertices2, count * sizeof(SkinVertex2));
+        for (i = 0; i < count2; ++i)
+            skin2[i].vertices = (int)&vertices2[skin2[i].vertices];
+    }
+    readU16(iff, &count3, 1);
+    if (count3) {
+        skin3 = new SkinIndex3[count3];
+        readS32(iff, skin3, count3 * sizeof(SkinIndex3));
+        readU16(iff, &count, 1);
+        vertices3 = new SkinVertex2[count];
+        readS32(iff, vertices3, count * sizeof(SkinVertex2));
+        for (i = 0; i < count3; ++i)
+            skin3[i].vertices = (int)&vertices3[skin3[i].vertices];
+    }
+    iff.exitChunk();
+    iff.seekChunk("DLST", 0);
+    readU32(iff, &listSize, 1);
+    lists = new char[listSize];
+    readS32(iff, lists, listSize);
+    DCFlushRange(lists, listSize);
+    iff.exitChunk();
+    iff.seekChunk(g_kChunksId, 0);
+    readU16(iff, &chunkCount, 1);
+    chunks = new MeshChunk[chunkCount];
+    readS32(iff, chunks, chunkCount * sizeof(MeshChunk));
+    for (i = 0; i < chunkCount; ++i)
+    {
+        MeshChunk& chunk = chunks[i];
+        chunk.list = (int)&lists[chunk.list];
+    }
+    iff.exitChunk();
+    if (iff.seekForm(g_kMorphId, 0)) {
+        morphTargets = new CMorphTargets;
+        morphTargets->Load(iff);
+        iff.exitForm();
+    }
 }
 
+extern "C" {
 // 0x802028C4 (532 bytes): CDynamicMesh::CDynamicMesh
 CDynamicMesh* fn_802028C4(CDynamicMesh* self) {
     fn_80209018(self);
@@ -731,11 +829,13 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
     DCInvalidateRange(vertices, size);
     fn_80204090(self, vertices);
     int index = g_Materials->DeferredAllocMatrices(1);
-    LightSet* lights = &self->lights;
+    LightSet* lights;
     if (!(self->flags & 4)) {
         fn_801FF7B8(g_Materials, world, (Matrix*)&g_Materials->matrices[index]);
+        lights = &self->lights;
         fn_801FEF00(g_Materials, lights, world, 2);
     } else {
+        lights = &self->lights;
         Matrix moved = *world;
         moved.Translate(self->offset);
         fn_801FF7B8(g_Materials, &moved, (Matrix*)&g_Materials->matrices[index]);
@@ -974,15 +1074,12 @@ void CPS2FogManager::unused6() {}
 void CPS2FogManager::SetVector(int i, const vector4& value) { vectors[i] = value; }
 
 // ================================================================ CMorphTargets
-extern "C" void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
 
 template <class T> inline T* ReadArray(Iff& iff, int count) {
     T* list = new T[count];
     iff.read((int*)list, count * sizeof(T));
     return list;
 }
-int readU16(Iff*, u16*, int) __asm__("fn_800B3FE4");
-int readS32(Iff*, void*, int) __asm__("readS32__3IffFPii");
 
 // 0x802046AC (508 bytes)
 int CMorphTargets::LoadTargetData(Iff& iff) {
@@ -994,16 +1091,16 @@ int CMorphTargets::LoadTargetData(Iff& iff) {
             _g_Game, "CMorphTargets::LoadTargetData - unsupported version (supports %.1f, attempting %.1f)", 1.3f, version);
         return 0;
     }
-    readU16(&iff, &count, 1);
+    readU16(iff, &count, 1);
     points = (MorphPoint*)new char[count * sizeof(MorphPoint)];
-    readS32(&iff, points, count * sizeof(MorphPoint));
-    readU16(&iff, &setCount, 1);
+    readS32(iff, points, count * sizeof(MorphPoint));
+    readU16(iff, &setCount, 1);
     sets = new MorphPoints[setCount];
-    readS32(&iff, sets, setCount * sizeof(MorphPoints));
+    readS32(iff, sets, setCount * sizeof(MorphPoints));
     for (u16 i = 0; i < setCount; ++i)
         sets[i].points = (int)&points[sets[i].points];
     targets = new MorphPoints[targetCount];
-    readS32(&iff, targets, targetCount * sizeof(MorphPoints));
+    readS32(iff, targets, targetCount * sizeof(MorphPoints));
     for (int j = 0; j < targetCount; ++j)
         targets[j].points = (int)&sets[targets[j].points];
     return 1;
@@ -1478,24 +1575,22 @@ int THPPlayerOpen(const char* name) {
         lbl_802A80E4 = 0;
         return 0;
     }
-//{
-    g_Player.rampCount = 0;
     g_Player.currentOffset = g_Player.header.movieDataOffset;
     g_Player.readSize = g_Player.header.firstFrameSize;
-    g_Player.textureFrame = -1;
-    g_Player.open = 1;
-    g_Player.targetVolume = 127.0f;
     g_Player.readIndex = 0;
     g_Player.readFrames = 0;
+    g_Player.rampCount = 0;
     g_Player.dvdError = 0;
     g_Player.decodeIndex = 0;
+    g_Player.textureFrame = -1;
     g_Player.audioDecodeIndex = 0;
-    g_Player.audioOutputIndex = 0;
+    g_Player.volume = 127.0f;
     g_Player.preFetchState = 0;
     g_Player.audioState = 0;
+    g_Player.open = 1;
+    g_Player.targetVolume = 127.0f;
     g_Player.isLoop = 0;
-    g_Player.volume = 127.0f;
-//}
+    g_Player.audioOutputIndex = 0;
     return 1;
 }
 

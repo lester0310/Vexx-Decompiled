@@ -44,6 +44,12 @@ struct vector4 {
         z = c;
         w = d;
     }
+    void Set(const vector3& v, float d) {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        w = d;
+    }
     void Zero() { x = y = z = w = 0.0f; }
     vector4& operator*=(float s) {
         x *= s;
@@ -445,6 +451,7 @@ struct LightSet {
 struct LightActor {
     char unknown0[72];
     vector3 position;                       // 72
+    void GetPosition(vector3& to) const { to = position; }
 };
 struct LightLevel {
     char unknown0[364];
@@ -827,6 +834,15 @@ void MPEG_SetVolume(int volume);
 void MPEG_SetOrigin(int x, int y);
 
 // ---------------------------------------------------------------- Dynamic meshes
+void readU32(Iff&, uint*, int) __asm__("fn_800B402C");
+void readU16(Iff&, u16*, int) __asm__("fn_800B3FE4");
+int readS32(Iff&, void*, int) __asm__("readS32__3IffFPii");
+extern "C" {
+void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
+extern const char g_kTargetId[];
+extern const char g_kChunksId[];
+extern const char g_kMorphId[];
+}
 struct SkinIndex {                          // vertices that one bone moves
     u16 bone;
     u16 count;                              // 2
@@ -838,8 +854,10 @@ struct SkinIndex2 {                         // vertices that two bones move
     u16 count[2];                           // 4
     int vertices;                           // 8
     SkinIndex2() {
-        bones[0] = bones[1] = 0;
-        count[0] = count[1] = 0;
+        bones[0] = 0;
+        bones[1] = 0;
+        count[0] = 0;
+        count[1] = 0;
         vertices = 0;
     }
 };
@@ -848,8 +866,12 @@ struct SkinIndex3 {                         // vertices that three bones move
     u16 count[3];                           // 6
     int vertices;                           // 12
     SkinIndex3() {
-        bones[0] = bones[1] = bones[2] = 0;
-        count[0] = count[1] = count[2] = 0;
+        bones[0] = 0;
+        bones[1] = 0;
+        bones[2] = 0;
+        count[0] = 0;
+        count[1] = 0;
+        count[2] = 0;
         vertices = 0;
     }
 };
