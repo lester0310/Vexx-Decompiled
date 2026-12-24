@@ -130,9 +130,6 @@ int fn_800C2F34(CActor*, int tries, const CCollision& collision, vector3& move) 
     return again;
 }
 
-// 0x800C30B8 (3476 bytes)
-void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&) {
-}
 
 // Collects the solid actors within `reach` of an actor.
 static inline void CollectActors(const CActor* self, CCollisionSubspace& space, float reach) {
@@ -141,6 +138,131 @@ static inline void CollectActors(const CActor* self, CCollisionSubspace& space, 
     int mask = self->collideMask1 | self->collideMask2;
     if (self->flags & 32) mask |= 128;
     SetActors__18CCollisionSubspaceFRC6CLeveli(&space, level, mask);
+}
+
+void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space) {
+    const CStepInfo* info = self->ActiveStep();
+    if (!info) {
+        MoveWithoutStepping__6CActorFR18CCollisionSubspace(self, space);
+        return;
+    }
+    vector3 up(0.0f, 0.0f, 0.0f);
+    vector3 down(0.0f, 0.0f, 0.0f);
+    float distance = self->delta.Length();
+    up.y = info->height;
+    down.y = -info->drop;
+    float reach = distance;
+    reach += max__H1Zf_5x_stdRCX01T1_RCX01(up.LengthSquared(), down.LengthSquared());
+    if (self->field500) {
+        reach += self->field500->reach;
+        if (self->HasBody() && self->body->buoyancy != 1.0f) reach += 0.3f;
+    }
+    if (space.Actors().empty()) CollectActors(self, space, self->radius + reach + 0.2f);
+    vector3 start = self->Position();
+    vector3 raised = start;
+    CCollision collision;
+    vector3 move = self->delta;
+    self->delta.Clear();
+    int climbs = 1;
+    int walks = 1;
+    int steps = 1;
+    if (fn_8004CE00(self->level, collision, *self, move, space.Actors())) {
+        if (!collision.target->HasFlags(256) || collision.fraction >= 0.95f) {
+            CCollisionResponse response;
+            HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
+                self->level, *self, *collision.target, collision, response);
+            if (collision.fraction >= 0.001f) fn_8004DC2C(self->level, self, move * collision.fraction, space.Actors(), collision.target);
+            self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
+            int again = self->HandleFailedStep(1, collision, move);
+            if (move == m_ZeroVector__6CActor) {
+                climbs = 0;
+                walks = 0;
+            } else if (again) {
+                climbs = 1;
+                walks = 1;
+            } else {
+                steps = 0;
+                walks = 0;
+                self->delta = move;
+                MoveWithoutStepping__6CActorFR18CCollisionSubspace(self, space);
+            }
+        }
+    } else {
+        fn_8004DC2C(self->level, self, move, space.Actors(), 0);
+        climbs = 0;
+        walks = 0;
+        self->SetPosition(self->Position() + move);
+    }
+    if (climbs) {
+        up.y += move.y;
+        move.y = 0.0f;
+        float part = 0.98f;
+        if (fn_8004CE00(self->level, collision, *self, up, space.Actors())) part *= collision.fraction;
+        up *= part;
+        raised += up;
+        self->SetPosition(raised);
+    } else up.Clear();
+    int again = 0;
+    int tries = 0;
+    do {
+        if (walks) {
+            vector3 ahead = move;
+            float length = max__H1Zf_5x_stdRCX01T1_RCX01(info->Stride(), distance);
+            if (ahead.SetLength(length) && !(Abs(ahead.x) <= 0.0001f && Abs(ahead.z) <= 0.0001f)) {
+                if (fn_8004CE00(self->level, collision, *self, ahead, space.Actors())) {
+                    self->SetPosition(start);
+                    ++tries;
+                    if (collision.fraction * length <= distance) {
+                        CCollisionResponse response;
+                        HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
+                            self->level, *self, *collision.target, collision, response);
+                    }
+                    again = self->HandleFailedStep(tries, collision, move);
+                    if (move == m_ZeroVector__6CActor) again = 0;
+                    else if (!again) {
+                        steps = 0;
+                        self->delta = move;
+                        MoveWithoutStepping__6CActorFR18CCollisionSubspace(self, space);
+                    }
+                } else {
+                    self->SetPosition(self->Position() + move);
+                    fn_8004DC2C(self->level, self, move, space.Actors(), 0);
+                }
+            }
+        }
+        if (steps && !again) {
+            down -= up;
+            if (fn_8004CE00(self->level, collision, *self, down, space.Actors())) {
+                if (collision.target->HasFlags(256)) {
+                    CCollisionResponse response;
+                    HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
+                        self->level, *self, *collision.target, collision, response);
+                    if (collision.fraction >= 0.001f) fn_8004DC2C(self->level, self, down * collision.fraction, space.Actors(), collision.target);
+                    self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
+                } else {
+                    CCollisionResponse response;
+                    ++tries;
+                    HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
+                        self->level, *self, *collision.target, collision, response);
+                    if (collision.fraction >= 0.001f) fn_8004DC2C(self->level, self, move * collision.fraction, space.Actors(), collision.target);
+                    self->SetPosition(start);
+                    again = self->HandleFailedStep(tries, collision, move);
+                    if (move == m_ZeroVector__6CActor) again = 0;
+                    else if (!again) {
+                        steps = 0;
+                        self->delta = move;
+                        MoveWithoutStepping__6CActorFR18CCollisionSubspace(self, space);
+                    }
+                }
+            } else {
+                down = up;
+                down.Negate();
+                fn_8004DC2C(self->level, self, down, space.Actors(), 0);
+                if (!self->field112) self->SetPosition(self->Position() + down);
+            }
+        }
+        if (again) self->SetPosition(raised);
+    } while (again);
 }
 
 static inline void Bounce(vector3& move, const vector3& normal, float elasticity) {
