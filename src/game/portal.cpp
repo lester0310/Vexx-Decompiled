@@ -123,6 +123,12 @@ void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCr
 int fn_800442D8(CGame*);                                        // INFERRED: the number of levels that still have to load
 void Setup__6CActorFv(CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
+vector3 BackwardInWorld__6CActorCFv(const CActor*);
+vector3 ForwardInWorld__6CActorCFv(const CActor*);
+CNearbyActorInfo* fn_80243AEC(CNearbyActors*, CActor*);         // INFERRED: Add
+CActor* infoListActor(const CNearbyActorList::iterator&);
+CNearbyActorInfo* infoListInfo(const CNearbyActorList::iterator&);
+void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
 const CPlane* fn_800FD0CC(void*, const char* name);
 }
 
@@ -519,6 +525,94 @@ extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
     return 1;
 }
 
+inline void CPortal::CalculateRotationThroughPortal() {
+    CActor* target = Target();
+    rotationThroughPortal = target->Angles().y + 3.1415927f - Angles().y;
+    rotationThroughPortal = x_ModAngle2__Ff(rotationThroughPortal);
+}
+
+inline vector3 operator*(const vector3& v, float f) { return vector3(v.x * f, v.y * f, v.z * f); }
+inline vector3 operator-(const vector3& a, const vector3& b) {
+    vector3 result;
+    result = a;
+    result -= b;
+    return result;
+}
+inline float DotProduct(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+extern "C" {
+int InFrontOfPortal__7CPortalFRC7vector3f(const CPortal* self, const vector3& point, float distance) {
+    vector3 origin(0.0f, 0.0f, 0.0f);
+    if (distance != 0.0f)
+        origin += BackwardInWorld__6CActorCFv(self) * distance;
+    origin += self->position;
+    vector3 offset;
+    offset = point;
+    offset -= origin;
+    return DotProduct(ForwardInWorld__6CActorCFv(self), offset) < 0.0f;
+}
+
+void fn_800E6308(CPortal* self, CActor* actor, float distance) {
+    if (self->targets.size()) {
+        CNearbyActorInfo* info = fn_80243AEC(&self->nearbyActors, actor);
+        info->distance = distance;
+        info->isInFront = InFrontOfPortal__7CPortalFRC7vector3f(self, actor->position, distance);
+        fn_800E56F4(self);
+        self->CalculateRotationThroughPortal();
+    }
+}
+
+void UpdateNearbyActors__7CPortalFf(CPortal* self, float) {
+    CNearbyActorList::iterator i = self->nearbyActors.begin();
+    while (i != self->nearbyActors.end()) {
+        bool moved = false;
+        CActor* actor = infoListActor(i);
+        if (!actor)
+            continue;
+        CNearbyActorInfo* info = infoListInfo(i);
+        int wasInFront = info->isInFront;
+        info->isInFront = InFrontOfPortal__7CPortalFRC7vector3f(self, actor->position, info->distance);
+        if (wasInFront && !info->isInFront) {
+            MoveActorThroughPortal__7CPortalFP6CActor(self, actor);
+            moved = true;
+        }
+        if (moved)
+            i = self->nearbyActors.erase(i);
+        else
+            ++i;
+    }
+}
+}
+
+struct SortObject {
+    int key;
+    CPortal* portal;
+    SortObject() : key(0), portal(0) {}
+};
+
+// Sorts by the low 24 bits of the key, two bits at a time.
+extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects) {
+    Vector<SortObject> buckets(64, SortObject(), Allocator());
+    int counts[4];
+    int count = objects.last - objects.first;
+    x_memset__FPvii(counts, 0, 16);
+    int shift = 0;
+    for (int pass = 0; pass < 12; pass++) {
+        for (int i = 0; i < count; i++) {
+            int bucket = (objects[i].key >> shift) & 3;
+            buckets[bucket * 16 + counts[bucket]] = objects[i];
+            counts[bucket]++;
+        }
+        int next = 0;
+        for (int bucket = 3; bucket >= 0; bucket--) {
+            for (int i = 0; i < counts[bucket]; i++)
+                objects[next++] = buckets[bucket * 16 + i];
+            counts[bucket] = 0;
+        }
+        shift += 2;
+    }
+}
+
 //@NEXT
 extern "C" {
 //@TAIL
@@ -536,8 +630,6 @@ extern const CProperty lbl_80269100[] = {
     {"po_f", 4, 0x2BC, 0},
     {0, 0, 0, 0},
 };
-
-struct SortObject { float key; int order; CPortal* portal; };
 
 #pragma implementation
 #pragma interface
@@ -630,9 +722,7 @@ inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
 }
 
 inline void fn_800E771C(CPortal* self) {
-    CActor* target = self->Target();
-    self->rotationThroughPortal = target->Angles().y + 3.1415927f - self->Angles().y;
-    self->rotationThroughPortal = x_ModAngle2__Ff(self->rotationThroughPortal);
+    self->CalculateRotationThroughPortal();
 }
 
 inline void fn_800E77EC(CPortal* self, CActor* actor) { fn_80243C80(&self->nearbyActors, actor); }

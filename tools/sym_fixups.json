@@ -8903,8 +8903,12 @@
     ["CMaterialManager_DeferredPreRender", "CMaterialManager::DeferredPreRender"],
     ["CPortal_ParseProperty", "CPortal::ParseProperty"],
     ["setupManager", "CMemoryUnitManager::SetBrowserTitleText"],
-    ["infoListBegin", "begin__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"],
-    ["infoListEnd", "end__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"],
-    ["infoListErase", "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"]
+    ["begin__16CNearbyActorList", "begin__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"],
+    ["end__16CNearbyActorList", "end__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"],
+    ["erase__16CNearbyActorListGQ216CNearbyActorList8iterator", "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"],
+    ["infoListActor", "Actor__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>FRCQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"],
+    ["infoListInfo", "Info__52CActorInfoListFRCQ35x_std156list<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>>>8iterator"],
+    ["__t6Vector1Z10SortObjectUiRC10SortObjectRC9Allocator", "fn_802444DC"],
+    ["_._t6Vector1Z10SortObject", "fn_80243F2C"]
   ]
 }

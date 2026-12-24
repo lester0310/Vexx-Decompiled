@@ -12,6 +12,8 @@ struct CCamera;
 struct vector3 {
     float x, y, z;
     vector3() {}
+    vector3& operator+=(const vector3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+    vector3& operator-=(const vector3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     vector3(float a, float b, float c) : x(a), y(b), z(c) {}
     vector3(const vector3& other) : x(other.x), y(other.y), z(other.z) {}
 };
@@ -29,6 +31,7 @@ struct Allocator { Allocator() {} };                                            
 // x_std::vector. Its members that are not inline are in the container units.
 template <class T> struct Vector {
     Vector(const Allocator& allocator);
+    Vector(unsigned int count, const T& value, const Allocator& allocator);
     ~Vector();
     int allocator;
     T* first;
@@ -209,8 +212,23 @@ struct CAutomaticPortalState {
     void Set(int newState) { state = newState; updates = 0; }
 };
 
+struct CNearbyActorInfo { int isInFront; float distance; };     // INFERRED members
 struct CNearbyActorList {                                       // x_std::list
+    struct Node { Node* next; };
+    struct iterator {
+        Node* node;
+        bool operator!=(const iterator& other) const {
+            bool differs = true;
+            if (node == other.node)
+                differs = false;
+            return differs;
+        }
+        iterator& operator++() { node = node->next; return *this; }
+    };
     char pad0[24];
+    iterator begin();
+    iterator end();
+    iterator erase(iterator position);
     CNearbyActorList(const Allocator& allocator);
     ~CNearbyActorList();
 };
@@ -270,6 +288,7 @@ struct CPortal : CActor {
     bool ActorIsNear(const CActor* actor, float factor) const;  // INFERRED
     void OpenAutomaticPortal(CActor* actor);
     void CloseAutomaticPortal();
+    void CalculateRotationThroughPortal();
     bool HasAutomaticFlag(int flag) const { return automaticFlags & flag; }
     // Leaves one target, the given actor.
     void SetTarget(CActor* actor) {
