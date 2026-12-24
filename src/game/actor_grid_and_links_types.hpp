@@ -672,6 +672,7 @@ struct MorphName {
         animation.text = m_EmptyData__Q25x_std6string;
         name.text = m_EmptyData__Q25x_std6string;
     }
+    MorphName(const MorphName& other);
 };
 struct StringAllocator {
     StringAllocator() {}
@@ -689,6 +690,11 @@ struct Strings {
     }
     ~Strings();
     MorphName& operator[](int index) { return first[index]; }
+};
+struct MorphNames {
+    Strings names;
+    MorphNames(unsigned size) : names(size) {}
+    ~MorphNames() {}
 };
 struct Mesh {
     int kind;

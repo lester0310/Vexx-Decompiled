@@ -907,9 +907,9 @@ void fn_800CF90C(Actor* self) {
     if (self->type) {
         int count = self->type->expressions.size();
         if (count && self->geometry && self->geometry->mesh) {
-            Strings names(count);
-            for (int i = 0; i < count; ++i) names[i].name = self->type->expressions[i]->name;
-            self->geometry->mesh->LoadExpressions(names);
+            MorphNames names(count);
+            for (int i = 0; i < count; ++i) names.names[i].name = self->type->expressions[i]->name;
+            self->geometry->mesh->LoadExpressions(names.names);
         }
     }
 }
