@@ -57,8 +57,8 @@ CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const c
     self->name.Init();
     __t8safe_ptr1Z6CActor(&self->owner);
     self->sprite = 0;
-    self->slide.Init();
     bool countsDown = rate > 0.0f;
+    self->slide.Init();
     self->name = name;
     self->startTime = startTime;
     if (countsDown)
@@ -72,8 +72,7 @@ CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const c
     self->state = 0;
     self->isInGhostShip = 0;
     self->shown = -1;
-    self->pulse = 0.0f;
-    self->alpha = 0.0f;
+    self->pulse = self->alpha = 0.0f;
     fn_801E8468(self);
     self->Actor()->pad92[23] = 2;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
@@ -90,10 +89,9 @@ CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const c
             self->sprite->GetSize(width, height);
             float partX = (float)width * 1.25f / 640.0f;
             float partY = (float)height * 1.2f / 480.0f;
-            self->slide.fromX = partX + 1.0f + 0.02f;
-            self->slide.fromY = 0.92f - partY;
-            self->slide.toX = 1.0f - partX;
-            self->slide.toY = self->slide.fromY;
+            self->slide.from.Set(partX + 1.0f + 0.02f, 0.92f - partY);
+            self->slide.to.x = 1.0f - partX;
+            self->slide.to.y = self->slide.from.y;
         }
         self->slide.Show();
     }
@@ -616,14 +614,14 @@ vector3 sym_CWallClimber_Position(const CWallClimber* self) {
 }
 
 // 0x801E94B4 (472 bytes)
-CWallClimber* fn_801E94B4(CWallClimber* self, const CLevel* level, int mask, int materialKinds, int faceKinds, float radius, float a, float b, float forward, float backward) {
+CWallClimber* fn_801E94B4(CWallClimber* self, const CLevel* level, float radius, float a, float b, float forward, float backward, int mask, int materialKinds, int faceKinds) {
     self->level = level;
     __t8safe_ptr1Z6CActor(&self->actor);
+    self->radius = radius;
     self->isActive = 0;
     self->mask = mask;
     self->materialKinds = materialKinds;
     self->faceKinds = faceKinds;
-    self->radius = radius;
     self->value24 = Loosen(a);
     self->value28 = Loosen(b);
     self->forwardLimit = Loosen(forward);

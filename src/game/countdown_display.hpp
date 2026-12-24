@@ -124,14 +124,20 @@ struct CScreenSprite : CScreenSpriteBase {
     CScreenSprite(int count) __asm__("fn_8012FF64");
     void* operator new(unsigned int size) { return __nw__FUi(size); }
 
-    void GetSize(int& width, int& height) const {
+    const CScreenSpriteEntry& Current() const { return entries[index]; }
+    bool IsLoaded() const {
         bool loaded = false;
-        if (index >= 0 && entries[index].material != -1)
+        if (index >= 0 && Current().material != -1)
             loaded = true;
-        width = height = 1;
+        return loaded;
+    }
+    void GetSize(int& width, int& height) const {
+        bool loaded = IsLoaded();
+        width = 1;
+        height = 1;
         if (loaded) {
-            width = entries[index].width;
-            height = entries[index].height;
+            width = Current().width;
+            height = Current().height;
         }
     }
 };
@@ -142,9 +148,18 @@ inline float Blend(float from, float to, float part) {
 }
 
 // A move into the picture, a stay and a move out of it.
+struct ScreenPoint {
+    float x, y;
+    void Set(float x_, float y_) {
+        x = x_;
+        y = y_;
+    }
+    void SetBoth(float value) { y = x = value; }
+};
+
 struct CSlide {
-    float fromX, fromY;             // 0
-    float toX, toY;                 // 8
+    ScreenPoint from;               // 0
+    ScreenPoint to;                 // 8
     float timeIn;                   // 16
     float timeOut;                  // 20
     float timeToStay;               // 24
@@ -153,13 +168,12 @@ struct CSlide {
     float part;                     // 36
 
     void Init() {
-        fromX = 1.5f;
-        fromY = 0.5f;
-        toX = toY = 0.5f;
-        timeIn = timeOut = 0.9f;
+        from.Set(1.5f, 0.5f);
+        to.SetBoth(0.5f);
+        timeOut = timeIn = 0.9f;
         timeToStay = 1e30f;
         state = 0;
-        time = part = 0.0f;
+        part = time = 0.0f;
     }
     void Show() {
         switch (state) {
@@ -194,8 +208,8 @@ struct CSlide {
             break;
         }
     }
-    float X() const { return Blend(fromX, toX, part); }
-    float Y() const { return Blend(fromY, toY, part); }
+    float X() const { return Blend(from.x, to.x, part); }
+    float Y() const { return Blend(from.y, to.y, part); }
 };
 
 struct CCountdownFormat {
