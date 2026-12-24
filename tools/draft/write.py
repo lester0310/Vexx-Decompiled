@@ -33,7 +33,7 @@ def write(U, CLS, F, RET, DONE, selfs, OPTS, out, TREE, comp, PS):
         return False
     choice = {n: OPTS[v['variant']] for n, v in out['functions'].items()}
     dropped = set()
-    for attempt in range(12):
+    for attempt in range(20):
         T = Types(); fns = {}; tree = {}
         for _ in range(3):
             for n in choice:
@@ -80,7 +80,8 @@ def write(U, CLS, F, RET, DONE, selfs, OPTS, out, TREE, comp, PS):
             if not hit: return False
             dropped |= hit
             continue
-        got = score.score(o); good = score.good(RET, got)
+        back = {v: k for k, v in T.ren.items()}
+        got = {back.get(n, n): c for n, c in score.score(o).items()}; good = score.good(RET, got)
         bad = {n for n in text if n not in good}
         if bad:
             print('no longer equal when joined:', len(bad), sorted(bad)[:6])
@@ -88,7 +89,7 @@ def write(U, CLS, F, RET, DONE, selfs, OPTS, out, TREE, comp, PS):
             for n in list(bad):
                 k = tried.setdefault(n, [choice[n]])
                 rest = [q for q in OPTS if q not in k and n not in TREE]
-                if rest and len(k) < 4: choice[n] = rest[0]; k.append(rest[0])
+                if rest and len(k) < (len(OPTS) if n in DONE else 6): choice[n] = rest[0]; k.append(rest[0])
                 else: dropped.add(n)
             continue
         break

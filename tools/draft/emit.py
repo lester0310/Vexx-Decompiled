@@ -15,19 +15,32 @@ def flt(v):
 SZ={'int':4,'uint':4,'float':4,'short':2,'ushort':2,'uchar':1,'char':1,'obj':4}
 class Out:
     """prints functions and the declarations they need"""
-    def __init__(s,T,cls,unitfns): s.T=T;s.cls=cls;s.fns=unitfns;s.need=set();s.lay={};s.needf=set();s.needg=set();s.helpers=set();s.memb=set();s.tests={};s.argt=T.par
+    def __init__(s,T,cls,unitfns): s.T=T;s.cls=cls;s.fns=unitfns;s.need=set();s.lay={};s.needf=set();s.needg=set();s.helpers=set();s.memb=set();s.tests={};s.argt=T.par;s.parts={};s.merge()
+    def merge(s):
+        """moves what is known about the inside of embedded objects into them"""
+        for i in list(s.T.emb):
+            for o in list(s.T.f.get(i,{})):
+                j,q=s.T.canon(i,o)
+                if (j,q)!=(i,o): s.T.f[j][q].update(s.T.f[i].pop(o))
+    def path(s,i,o):
+        p=''
+        while True:
+            for off,size in s.T.emb.get(i,{}).items():
+                if off<=o<off+size: p+=f'field{off}.';i=f'{i}_e{off}';o-=off;break
+            else: return p,i,o
     def name(s,i):
         if i=='S': return s.cls
         if i[0]=='K':
-            m=re.match(r'K@(.+?)@(\d+)((?:_x?-?\d+)*)$',i); return 'Local%s_%s'%(m[2],re.sub(r'\W','',m[1]))+m[3].replace('-','m')
-        m=re.match(r'(S|P_(.+?)_(r\d+)|R_(.+?)|A_(.+?)|G_(.+?))((?:_x?-?\d+)*)$',i)
+            m=re.match(r'K@(.+?)@(\d+)((?:_[xe]?-?\d+)*)$',i); return 'Local%s_%s'%(m[2],re.sub(r'\W','',m[1]))+re.sub(r'_?e(?=\d)','In',m[3].replace('-','m'))
+        m=re.match(r'(S|P_(.+?)_(r\d+)|R_(.+?)|A_(.+?)|G_(.+?))((?:_[xe]?-?\d+)*)$',i)
         if not m: raise Bail('name '+i)
-        t=m[7].strip('_').replace('-','m')
+        t=re.sub(r'_?e(?=\d)','In',m[7].strip('_').replace('-','m'))
         if i[0]=='S': return s.cls+t
         if i[0]=='P': return 'Argument%d_%s'%(int(m[3][1:])-3,re.sub(r'\W','',m[2]))+('_'+t if t else '')
         return {'R':'Result','A':'Data','G':'Data'}[i[0]]+'_'+re.sub(r'\W','',(m[4] or m[5] or m[6])[-24:])+('_'+t if t else '')
     def ftype(s,i,o):
         """declared type of a field: kind name or '*struct'"""
+        i,o=s.T.canon(i,o)
         k=s.T.f[i].get(o)
         if not k: return None
         if 'vtab' in k: return 'vtab'
@@ -41,14 +54,14 @@ class Out:
         return t
     def t(s,t): return 'void*' if t=='*' else (s.name(t[1:])+'*' if t[0]=='*' else CT[t]) if t!='*C' else 'const char*'
     def lv(s,base,off,kind,f):
-        i,o=f.sid(base);o+=off
+        i,o=f.sid(base);s.need.add(i);pp,i,o=s.path(i,o+off)
         ft=s.ftype(i,o)
         if ft is None or ft=='vtab': raise Bail('vtable data')
         s.need.add(i)
         if ft[0]=='*': s.need.add(ft[1:]) if len(ft)>1 else 0
         b=s.ptr(base,f)
-        nm=f'field{o}' if o>=0 else None
-        if nm is None: raise Bail('negative')
+        if o<0: raise Bail('negative')
+        nm=f'{pp}field{o}'
         kt=ft if ft[0]!='*' else 'int'
         if kt!=kind and not({kt,kind}<={'uchar','char'} or {kt,kind}<={'short','ushort'} or {kt,kind}<={'int','uint'}):
             nm+={'float':'f','int':'i','short':'s','ushort':'s','uchar':'b','char':'b'}[kind]; ft=kind
@@ -56,6 +69,10 @@ class Out:
     def ptr(s,base,f):
         """text before the member name"""
         while base.k=='addk': base=base.a[0]
+        if base.k=='part':
+            i,o=f.sid(base.a[0]);s.need.add(i);pp,i2,o2=s.path(i,o)
+            if o2: raise Bail('part')
+            return s.ptr(base.a[0],f)+pp
         if base.k=='saddr': i,_=f.sid(base);s.need.add(i);return 'local'+i.split('@')[2]+'.'
         if base.k=='gaddr': s.needg.add(('A',base.a[0]));s.T.addr.add(base.a[0]); return s.gname(base.a[0])+'.'
         x,t=s.e(base,f); i,_=f.sid(base)
@@ -89,6 +106,11 @@ class Out:
         return x
     def e(s,e,f,p=0):
         k=e.k
+        if k=='part':
+            t=s.ptr(e,f);return '&'+t[:-1],'*'+e.a[1]
+        if k in PREC or k in('ld','neg'):
+            h=s.member(e,f)
+            if h: return h
         if k=='c': return (flt(e.a[0]) if e.t=='float' else str(e.a[0])),e.t
         if k=='param':
             r=e.a[0]
@@ -127,6 +149,14 @@ class Out:
         if k=='ld': x,t=s.lv(e.a[0],e.a[1],e.t,f);return x,t
         if k=='addk':
             b=e.a[0]
+            try:
+                i,o=f.sid(b);pp,i2,o2=s.path(i,o+e.a[1])
+                if pp and b.k!='saddr':
+                    t=s.ptr(b,f)+pp
+                    if o2==0: s.need.add(i);return '&'+t[:-1],'*'+i2
+                    if s.ftype(i2,o2) is None: s.T.f[i2][o2]['obj']+=1
+                    return f'&{t}field{o2}','*O'
+            except Bail: pass
             if b.k=='var':
                 x,t=s.e(b,f)
                 if len(t)>1 and t[0]=='*' and s.T.step.get(t[1:]) and e.a[1]%s.T.step[t[1:]]==0:
@@ -171,6 +201,44 @@ class Out:
             else: x=s.co(x,tx,'int');y=s.co(y,ty,'int')
             r=f'{x} {k} {y}'; return (f'({r})' if p>q or (0<p<9 and q<9) else r),('uint' if 'uint' in(tx,ty) and q>9 else 'int')
         raise Bail('print '+k)
+    def member(s,e,f):
+        """an expression that reads only one embedded object, as an inline member of that object"""
+        root=[]
+        def leaf(x):
+            if x.k=='ld':
+                y=x.a[0]
+                if y.k=='part':
+                    if root and not y.same(root[0]): return False
+                    if not root: root.append(y)
+                    return True
+                return y.k=='ld' and leaf(y)
+            if x.k=='c': return True
+            if x.k in PREC or x.k in('cast','neg'): return all(leaf(z) for z in x.a if isinstance(z,N))
+            return False
+        if not leaf(e) or not root: return None
+        q=root[0];i=q.a[1];this=N('this','int',[i],i)
+        def m(x):
+            if x.k=='part' and x.same(q): return this
+            return N(x.k,x.t,[m(z) if isinstance(z,N) else z for z in x.a],x.key,x.ep)
+        t,ty=s.e(m(e),f)
+        if ty in('*O','*F'): return None
+        return f'{s.ptr(q,f)}{s.addpart(i,ty,"",f"return {t};".replace("this->",""))}()',ty
+    def addpart(s,i,ty,params,body):
+        s.need.add(i)
+        if ty[0]=='*' and len(ty)>1: s.need.add(ty[1:])
+        L=s.parts.setdefault(i,[]);k=(ty,params,body)
+        if k not in L: L.append(k)
+        return f'Do{s.name(i)}{L.index(k)}'
+    def setpart(s,G,f):
+        """stores into one embedded object, as an inline member"""
+        q=G[0][1];i=q.a[1];this=N('this','int',[i],i);B=[];ps=[];av=[]
+        for _,b,off,kind,v in G:
+            l,t=s.lv(this,off,kind,f);x,tv=s.e(v,f);x=s.co(x,tv,t)
+            if v.k!='c':
+                if x in av: x='value%d'%av.index(x)
+                else: av.append(x);ps.append(f'{s.t(t)} value{len(av)-1}');x='value%d'%(len(av)-1)
+            B.append(f'{l} = {x};'.replace('this->',''))
+        return f'{s.ptr(q,f)}{s.addpart(i,"void",", ".join(ps),(chr(10)+"    ").join(B))}({", ".join(av)});'
     def test(s,c,a,b,f):
         if not(a.k==b.k=='c' and {a.a[0],b.a[0]}=={0,1}) : return None
         if a.a[0]==0: c=NEG(c)
@@ -293,8 +361,10 @@ class Out:
                 elif x[0]=='sw':
                     for q in x[2]: r|=assigned(q[1])
             return r
+        if f.o.get('emb')==1: B=grouped(B,f)
         for n,x in enumerate(B):
             k=x[0]
+            if k=='part': L.append(P+s.setpart(x[1],f));continue
             if k=='=':
                 v,t=s.e(x[2],f) if x[2].k!='sel' or True else None
                 ty=f.vt.get(x[1]) or (t if f.vars.get(x[1])!='float' else 'float')
@@ -385,8 +455,12 @@ class Out:
             if i in done or i in('O','F','C') : continue
             done[i]=1;F=s.T.f.get(i,{}); v=s.vt(i); 
             def fields(lo,hi):
-                L=[];p=lo;xs=sorted(o for o in F if lo<=o<hi and 'vtab' not in F[o])
+                E=s.T.emb.get(i,{});L=[];p=lo;xs=sorted({o for o in F if lo<=o<hi and F[o] and 'vtab' not in F[o] and s.T.canon(i,o)==(i,o)}|{o for o in E if lo<=o<hi})
                 for o in xs:
+                    if o in E:
+                        if o<p: L.append(('clash',o));continue
+                        if o>p: L.append(f'    char unknown{p}[{o-p}];')
+                        todo.add(f'{i}_e{o}');s.T.size[f'{i}_e{o}']=E[o];L.append(f'    {s.name(f"{i}_e{o}")} field{o};');p=o+E[o];continue
                     t=s.ftype(i,o); 
                     if o<p: L.append(('clash',o));continue
                     if o>p: L.append(f'    char unknown{p}[{o-p}];')
@@ -403,6 +477,9 @@ class Out:
                     L.append(f'    {d};');p=o+n
                 return [x for x in L if not isinstance(x,tuple)],p
             nm=s.name(i);MB=[]
+            for n_,(t_,p_,b_) in enumerate(s.parts.get(i,[])):
+                c_='' if t_=='void' else ' const'
+                MB.append(f'    {s.t(t_)} Do{nm}{n_}({p_}){c_};');s.inl.append(f'inline {s.t(t_)} {nm}::Do{nm}{n_}({p_}){c_} {{\n    {b_}\n}}')
             for n_,b_ in enumerate(s.tests.get(i,[])): MB.append(f'    bool Test{nm}{n_}() const;');s.inl.append(f'inline bool {nm}::Test{nm}{n_}() const {{\n    {b_}\n}}')
             for q,qo,o2,t2,d2,tg in sorted(s.memb):
                 if q!=i: continue
@@ -427,7 +504,7 @@ class Out:
                     else: M.append(f'    virtual void Slot{k}();')
                 L2,_=fields(v+4,1<<20)
                 out.append(f'struct {nm}Base {{\n'+'\n'.join(L+M)+'\n};\n'+f'struct {nm} : {nm}Base {{\n'+'\n'.join(L2+MB)+'\n};\n')
-        return ''.join(f'struct {s.name(i)};\n' for i in sorted(done))+'\n'+'\n'.join(sorted(out,key=lambda x:('Base {' in x[:80],len(x))))
+        return ''.join(f'struct {s.name(i)};\n' for i in sorted(done))+'\n'+'\n'.join(sorted(out,key=lambda x:(-x[:90].split('{')[0].count('In') if re.search(r'In\d+ \{',x[:90]) else 1,'Base {' in x[:80],len(x))))
     def decls(s):
         L=[]
         for a,g in sorted(s.needg):
@@ -473,3 +550,36 @@ def ptype(f,r,s):
     return P[0] if len(P)==1 and len(Q)==1 else '*'
 Fn.pname=pname;Fn.ptype=ptype
 Fn.rt=lambda f,s:{'i':'int','f':'float','v':'void'}[f.ret]
+
+def grouped(B,f):
+    """gathers the stores into one embedded object, up to the next call or branch"""
+    R=[];seg=[]
+    def flush():
+        parts={x[1].a[1]:x[1] for x in seg if x[0]=='s' and x[1].k=='part'}
+        G=defaultdict(list);out=[]
+        for x in seg:
+            if x[0]=='s' and parts:
+                if x[1].k=='part': k=x[1].a[1]
+                else:
+                    k=None
+                    try: i,o=f.sid(x[1]);k,d=f.T.canon(i,o+x[2])
+                    except Bail: pass
+                    if k in parts: x=('s',parts[k],d)+x[3:]
+                    else: k=None
+                if k:
+                    if G[k]: out[G[k][0]]=None;G[k][0]=len(out)
+                    else: G[k].append(len(out))
+                    G[k].append(x);out.append(('part',G[k]));continue
+            out.append(x)
+        for x in out:
+            if x is None: continue
+            if x[0]=='part':
+                g=x[1][1:];o=f.o.get('ord')
+                if o: g=sorted(g,key=lambda z:z[2],reverse=o==2)
+                x=('part',g)
+            R.append(x)
+        seg.clear()
+    for x in B:
+        if x[0] in('s','g'): seg.append(x)
+        else: flush();R.append(x)
+    flush();return R

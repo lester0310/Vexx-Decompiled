@@ -26,7 +26,7 @@ struct Enemy324 {
     int field0;
 };
 
-struct Data_lbl_802859F4 {
+struct Data_lbl_802CA6C0 {
     int field0;
 };
 
@@ -34,15 +34,7 @@ struct Data_lbl_80285D6C {
     int field0;
 };
 
-struct Data_lbl_802CA6C0 {
-    int field0;
-};
-
-struct Data_lbl_80285C20 {
-    int field0;
-};
-
-struct Data_lbl_80285C28 {
+struct Data_lbl_80285A34 {
     int field0;
 };
 
@@ -50,7 +42,15 @@ struct Data_lbl_80285DD4 {
     int field0;
 };
 
-struct Data_lbl_80285A34 {
+struct Data_lbl_80285C28 {
+    int field0;
+};
+
+struct Data_lbl_80285C20 {
+    int field0;
+};
+
+struct Data_lbl_802859F4 {
     int field0;
 };
 
@@ -343,10 +343,10 @@ void fn_801E0914();
 int x_rand2__Fii(int, int);
 }
 
-inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 inline int Enemy::HasNo324() const { return field324 == 0; }
 inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
+inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 
 extern "C" {
 void fn_801DC458() {

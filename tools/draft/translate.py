@@ -8,7 +8,15 @@ OPP={'<':'>=','>=':'<','>':'<=','<=':'>','==':'!=','!=':'=='}
 IDENT=re.compile(r'[A-Za-z_]\w*$')
 class Types:
     """what is known about the memory of a unit: struct id -> offset -> Counter of kinds"""
-    def __init__(s): s.f=defaultdict(lambda:defaultdict(Counter)); s.ptr={}; s.glob=defaultdict(Counter); s.ext={}; s.slots={}; s.slotn=defaultdict(Counter);s.gsig=defaultdict(set);s.size={};s.step={};s.addr=set();s.ops=set();s.ren={};s.par=defaultdict(lambda:defaultdict(Counter))
+    def __init__(s): s.f=defaultdict(lambda:defaultdict(Counter)); s.ptr={}; s.glob=defaultdict(Counter); s.ext={}; s.slots={}; s.slotn=defaultdict(Counter);s.gsig=defaultdict(set);s.size={};s.step={};s.addr=set();s.emb=defaultdict(dict);s.ops=set();s.ren={};s.par=defaultdict(lambda:defaultdict(Counter))
+    def canon(s,i,o):
+        """struct and offset after the step into embedded objects"""
+        for off,size in sorted(s.emb.get(i,{}).items()):
+            if off<=o<off+size: return s.canon(f'{i}_e{off}',o-off)
+        return i,o
+    def grow(s,ie,end):
+        m=re.match(r'(.*)_e(-?\d+)$',ie)
+        if m and end>s.emb[m[1]].get(int(m[2]),0): s.emb[m[1]][int(m[2])]=end
 class Fn:
     def __init__(s,name,code,T,selfs,opts):
         s.n=name;s.c=code;s.T=T;s.vsid={};s.selfs=selfs;s.o=opts;s.mat=set();s.unit=None
@@ -19,7 +27,8 @@ class Fn:
             i,o=s.sid(e.a[0]);return i,o+e.a[1]
         if e.k=='param': return ('S' if e.a[0]==s.selfreg else f'P_{s.n}_{e.a[0]}'),0
         if e.k=='ld':
-            i,o=s.sid(e.a[0]); return f'{i}_{o+e.a[1]}',0
+            i,o=s.sid(e.a[0]);i,o=s.T.canon(i,o+e.a[1]); return f'{i}_{o}',0
+        if e.k=='part': return e.a[1],0
         if e.k=='call': return 'R_'+str(e.a[0]),0
         if e.k=='var': return e.a[1] if len(e.a)>1 and e.a[1] else (_ for _ in ()).throw(Bail('var pointer')),0
         if e.k=='gld': return 'G_'+e.a[0],0
@@ -182,10 +191,12 @@ class Fn:
     def where(s,e):
         if e.k=='gld': return ('G',e.a[0])
         if e.k=='ldx': return '?'
-        try: i,o=s.sid(e.a[0]); return (i,o+e.a[1])
+        try: i,o=s.sid(e.a[0]); return s.T.canon(i,o+e.a[1])
         except Bail: return None
     def field(s,base,off,kind):
-        i,o=s.sid(base); s.T.f[i][o+off][kind]+=1
+        i,o=s.sid(base)
+        if base.k=='part': s.T.grow(i,(o+off+4)&~3)
+        i,o=s.T.canon(i,o+off); s.T.f[i][o][kind]+=1
     def setr(s,st,i,x,e,n):
         if i.a in s.mat and e.k in('ld','ldx','gld','call','vcall','fcall'): e=s.temp(e,i.a)
         st['reg'][x]=e
@@ -212,6 +223,14 @@ class Fn:
             v=s.imm(o[2]);v=v<<16 if b=='addis' else v; e=R(1)
             if e.k=='c': return put(C(I32((e.a[0]+v)&0xFFFFFFFF)))
             if e.k=='addk': return put(N('addk',e.t,[e.a[0],e.a[1]+v],None))
+            if b=='addi' and s.o.get('emb') and e.k in('ld','param','call','var','addk') and s.base_of(n):
+                try: ei,eo=s.sid(e)
+                except Bail: ei=None
+                if ei and eo+v>0 and not(e.k=='var' and e.a[0].startswith('item')) and not any('vtab' in s.T.f.get(ei,{}).get(q,()) for q in range(eo+v,eo+v+12)):
+                    c=s.T.canon(ei,eo+v)
+                    if c==(ei,eo+v) or c[1]==0:
+                        ie=f'{ei}_e{eo+v}' if c==(ei,eo+v) else c[0]
+                        return put(N('part','*',[N('addk',e.t,[e.a[0],e.a[1]+v] if e.k=='addk' else [e,v],None),ie],None))
             if e.k=='saddr': return put(N('saddr','*',[e.a[0]+v],e.a[0]+v))
             return put(N('addk',e.t,[e,v],None))
         if b in('ori','oris','xori','xoris','andi','andis','clrlwi','clrrwi','rlwinm','slwi','srwi','srawi'):
@@ -275,6 +294,14 @@ class Fn:
         if b=='fmsubs': st['reg'][o[0]]=N('-','float',[N('*','float',[R(1),R(2)]),R(3)]);return
         if b=='fnmsubs': st['reg'][o[0]]=N('-','float',[R(3),N('*','float',[R(1),R(2)])]);return
         raise Bail('op '+m)
+    def base_of(s,n):
+        """the address that instruction n makes is the base of a later access in the same block"""
+        d=s.c[n].o[0]
+        for j in s.c[n+1:]:
+            if (j.m in LOADS or j.m in STORES) and j.o[1].endswith(f'({d})') and mem(j.o[1])[0]: return True
+            if d in defs(j): return False
+            if j.m in('b','blr','bl','blrl') and not(j.m in('bl','blrl') and int(d[1:])>13): return False
+        return False
     def loadop(s,st,i,n):
         kind,sz=LOADS[i.m];d=i.o[0]
         off,b=(0,None) if False else mem(i.o[1])
@@ -385,7 +412,7 @@ class Fn:
             if i.r:
                 if base.k!='ha': raise Bail('lo base')
                 s.T.glob[base.a[0]][kind]+=1; s.stm+=1; s.stores.append((s.stm,('G',base.a[0]))); s.stmts.append(('g',base.a[0],kind,v)); return
-            s.field(base,off,kind); w=s.sid(base); s.stm+=1; s.stores.append((s.stm,(w[0],w[1]+off)))
+            s.field(base,off,kind); w=s.sid(base); s.stm+=1; s.stores.append((s.stm,s.T.canon(w[0],w[1]+off)))
             s.stmts.append(('s',base,off,kind,v));return
         if m in('cmpwi','cmplwi','cmpw','cmplw','fcmpu'):
             cr=o[0] if o[0].startswith('cr') else 'cr0'; q=o[1:] if o[0].startswith('cr') else o

@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_mascot_player_climb
-// 21 of 50 functions written. The others are empty stubs.
+// 23 of 50 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -8,6 +8,7 @@ struct Data_lbl_802D0B28;
 struct Data_lbl_802D0B50;
 struct Data_lbl_802D0B98;
 struct Data_lbl_802D0F08;
+struct Argument0___ct__16CMascotInventoryFv;
 struct Argument0_fn_801EB970;
 struct Argument0_fn_801EB9A0;
 struct Argument0_fn_801F048C;
@@ -27,7 +28,7 @@ struct Enemy9712_324 {
     int field0;
 };
 
-struct Data_lbl_802D0F08 {
+struct Data_lbl_802D0B98 {
     int field0;
 };
 
@@ -35,11 +36,11 @@ struct Data_lbl_802D0B28 {
     int field0;
 };
 
-struct Data_lbl_802D0B50 {
+struct Data_lbl_802D0F08 {
     int field0;
 };
 
-struct Data_lbl_802D0B98 {
+struct Data_lbl_802D0B50 {
     int field0;
 };
 
@@ -62,6 +63,11 @@ struct Argument0_fn_801EB9A0 {
     char unknown0[4];
     int field4;
     int field8;
+};
+
+struct Argument0___ct__16CMascotInventoryFv {
+    char unknown0[16];
+    int field16;
 };
 
 struct Argument0_fn_801F04F8 {
@@ -216,15 +222,18 @@ extern float lbl_802A7AC0;
 extern int lbl_8031ED0C;
 extern int lbl_8031ED20;
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(int, int);
+void sym_CPlayerClimb_SetupClimbers(Enemy*);
 Result_niGameAIGetMiniGameRef* sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(Enemy*);
 void Setup__6CActorFv(int);
 void fn_0x802235C0(void*, int);
+void fn_80102474(Argument0___ct__16CMascotInventoryFv*, int);
 void fn_801024FC(Argument0_fn_801EB970*, int);
 void fn_8010254C(Argument0_fn_801EB9A0*, int, int);
 void fn_8019B83C(int, int, Result___nw__FUi*);
 void fn_8019B8A0(Enemy*, int);
 void fn_8019B958(Enemy*, int);
 int fn_8019E9F4(Result_niGameAIGetMiniGameRef*);
+void fn_801EB9A0(Argument0_fn_801EB9A0*);
 void fn_801EBC9C(Enemy*, int);
 void fn_801EBF80(Enemy*, int);
 void fn_801ED980(Enemy*, int);
@@ -244,8 +253,11 @@ inline int Enemy9712::HasNo324() const { return field324 == 0; }
 inline int Enemy9712::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 
 extern "C" {
-void sym_ct__16CMascotInventoryFv() {
-    // not written yet
+int sym_ct__16CMascotInventoryFv(Argument0___ct__16CMascotInventoryFv* argument0) {
+    fn_80102474(argument0, 1);
+    argument0->field16 = reinterpret_cast<int>(&lbl_802D0B28);
+    fn_801EB9A0(reinterpret_cast<Argument0_fn_801EB9A0*>(argument0));
+    return reinterpret_cast<int>(argument0);
 }
 
 void fn_801EB970(Argument0_fn_801EB970* argument0, int argument1) {
@@ -336,8 +348,11 @@ void fn_801EF3EC(int argument0, int argument1) {
     lbl_8031ED0C = 0;
 }
 
-void sym_CPlayerClimb_Setup() {
-    // not written yet
+void sym_CPlayerClimb_Setup(Enemy* self, int argument1) {
+    self->field9712 = reinterpret_cast<Enemy9712*>(argument1);
+    sym_CPlayerClimb_SetupClimbers(self);
+    self->field9800 = 0.0f;
+    self->field10348 = 0.0f;
 }
 
 void fn_801EF454(Enemy* self, float number1) {
@@ -381,7 +396,7 @@ void fn_801EF5C4() {
     // not written yet
 }
 
-void sym_CPlayerClimb_SetupClimbers() {
+void sym_CPlayerClimb_SetupClimbers(Enemy*) {
     // not written yet
 }
 

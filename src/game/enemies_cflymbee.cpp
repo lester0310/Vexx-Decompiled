@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_cflymbee
-// 59 of 89 functions written. The others are empty stubs.
+// 60 of 89 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -10,23 +10,37 @@ struct Data_lbl_802848F8;
 struct Data_lbl_80284900;
 struct Data_lbl_80284960;
 struct Data_lbl_80284968;
+struct Data_lbl_802C3C28;
 struct Argument0_fn_801D3410;
+struct Result___nw__FUi;
+struct Result___nw__FUi_In1400;
+struct Result___nw__FUi_In1412;
 struct Enemy;
 struct Enemy324;
 
-struct Data_lbl_80284900 {
-    int field0;
+struct Result___nw__FUi_In1400 {
+    float field0;
+    float field4;
+    float field8;
+    void DoResult___nw__FUi_In14000();
 };
 
-struct Data_lbl_802846F8 {
-    int field0;
-};
-
-struct Data_lbl_80284968 {
-    int field0;
+struct Result___nw__FUi_In1412 {
+    float field0;
+    float field4;
+    float field8;
+    void DoResult___nw__FUi_In14120();
 };
 
 struct Data_lbl_80284960 {
+    int field0;
+};
+
+struct Data_lbl_802848F8 {
+    int field0;
+};
+
+struct Data_lbl_80284900 {
     int field0;
 };
 
@@ -34,7 +48,15 @@ struct Data_lbl_802846BC {
     int field0;
 };
 
-struct Data_lbl_802848F8 {
+struct Data_lbl_802846F8 {
+    int field0;
+};
+
+struct Data_lbl_802C3C28 {
+    int field0;
+};
+
+struct Data_lbl_80284968 {
     int field0;
 };
 
@@ -46,6 +68,14 @@ struct Enemy324 {
 struct Argument0_fn_801D3410 {
     int field0;
     char field4[4];
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[788];
+    Result___nw__FUi_In1400 field1400;
+    Result___nw__FUi_In1412 field1412;
 };
 
 struct EnemyBase {
@@ -209,6 +239,7 @@ extern Data_lbl_802848F8 lbl_802848F8;
 extern Data_lbl_80284900 lbl_80284900;
 extern Data_lbl_80284960 lbl_80284960;
 extern Data_lbl_80284968 lbl_80284968;
+extern Data_lbl_802C3C28 lbl_802C3C28;
 extern int lbl_8031EBD8;
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Enemy*, int);
 void sym_CCreature_SetMode(Enemy*, int);
@@ -217,6 +248,7 @@ void SetRendered__6CActorFi(Enemy*, int);
 void UseGroundInfo__6CActorFi(Enemy*, int);
 void __t8safe_ptr1Z6CActor(void*);
 int fn_800D3F30();
+void fn_801C3840(Result___nw__FUi*, int, int, int);
 void fn_801C3A0C(Enemy*);
 int fn_801C5C48(Enemy*);
 int fn_801C6828(Enemy*);
@@ -251,8 +283,18 @@ void fn_801D319C(int);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 }
 
+inline void Result___nw__FUi_In1400::DoResult___nw__FUi_In14000() {
+    (this)->field0 = 0.0f;
+    (this)->field4 = 0.0f;
+    (this)->field8 = 0.0f;
+}
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
 inline int Enemy::Get324_4Of() const { return field324 ? field324->field4 : 0; }
+inline void Result___nw__FUi_In1412::DoResult___nw__FUi_In14120() {
+    (this)->field0 = 0.0f;
+    (this)->field4 = 0.0f;
+    (this)->field8 = 0.0f;
+}
 
 extern "C" {
 void fn_801D11C0(Enemy*) {
@@ -362,8 +404,13 @@ void fn_801D1640() {
     // not written yet
 }
 
-void fn_801D16A8() {
-    // not written yet
+int fn_801D16A8(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1424));
+    fn_801C3840(value20, argument0, argument1, argument2);
+    value20->field608 = reinterpret_cast<int>(&lbl_802C3C28);
+    value20->field1400.DoResult___nw__FUi_In14000();
+    value20->field1412.DoResult___nw__FUi_In14120();
+    return reinterpret_cast<int>(value20);
 }
 
 void fn_801D172C() {

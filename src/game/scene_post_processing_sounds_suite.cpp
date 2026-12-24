@@ -1,5 +1,5 @@
 // Vexx (GJXP51): scene_post_processing_sounds_suite
-// 14 of 58 functions written. The others are empty stubs.
+// 20 of 58 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -16,18 +16,73 @@ struct Local8_fn_8007EB28;
 struct Argument0_PlayAudioObject__13CSoundManagerFPvi;
 struct Argument0_Update__13CSoundManagerFP5CGameP6CLevel;
 struct Argument0_fn_8007CAF8;
+struct Argument0_fn_8007CB28;
+struct Argument0_fn_8007CB28_In12;
+struct Argument0_fn_8007CC04;
+struct Argument0_fn_8007CC04_In12;
 struct Argument0_fn_8007D188;
+struct Argument0_fn_8007D1B8;
+struct Argument0_fn_8007D1B8_In12;
+struct Argument0_fn_8007D294;
+struct Argument0_fn_8007D294_In12;
 struct Argument0_fn_8007D890;
 struct Argument0_fn_8007DDA8;
 struct Argument0_fn_8007E70C;
+struct Argument0_fn_8007E7E4;
+struct Argument0_fn_8007E7E4_In12;
+struct Argument0_fn_8007EA24;
+struct Argument0_fn_8007EA24_In4;
+struct Argument1_fn_8007EA24;
 struct Argument0_fn_8007EABC;
 struct Argument0_fn_8007EB28;
 
-struct Data_lbl_802AA0A0 {
+struct Argument0_fn_8007E7E4_In12 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_8007E7E4_In120() const;
+};
+
+struct Argument0_fn_8007CB28_In12 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_8007CB28_In120() const;
+};
+
+struct Argument0_fn_8007D1B8_In12 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_8007D1B8_In120() const;
+};
+
+struct Argument0_fn_8007CC04_In12 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_8007CC04_In120() const;
+};
+
+struct Argument0_fn_8007D294_In12 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_8007D294_In120() const;
+};
+
+struct Argument0_fn_8007EA24_In4 {
+    int field0;
+    int field4;
+    int field8;
+    void DoArgument0_fn_8007EA24_In40(int value0, int value1, int value2);
+};
+
+struct Data_lbl_802AA000 {
     int field0;
 };
 
-struct Data_lbl_802AA050 {
+struct Data_lbl_802AA0A0 {
     int field0;
 };
 
@@ -35,7 +90,7 @@ struct Data_lbl_802A9FB0 {
     int field0;
 };
 
-struct Data_lbl_802AA000 {
+struct Data_lbl_802AA050 {
     int field0;
 };
 
@@ -44,25 +99,25 @@ struct Local8_fn_8007EB28 {
     char unknown4[4];
 };
 
-struct Local8_PlayAudioObject__13CSoundManagerFPvi {
-    int field0;
-};
-
 struct Argument0_fn_8007DDA8 {
     char unknown0[8];
     int field8;
+};
+
+struct Local8_PlayAudioObject__13CSoundManagerFPvi {
+    int field0;
 };
 
 struct Local12_PlayAudioObject__13CSoundManagerFPvi {
     int field0;
 };
 
-struct Argument0_fn_8007CAF8 {
+struct Argument0_fn_8007D188 {
     char unknown0[32];
     int field32;
 };
 
-struct Argument0_fn_8007D188 {
+struct Argument0_fn_8007CAF8 {
     char unknown0[32];
     int field32;
 };
@@ -75,10 +130,21 @@ struct Local12_Update__13CSoundManagerFP5CGameP6CLevel {
     int field0;
 };
 
+struct Argument1_fn_8007EA24 {
+    int field0;
+    int field4;
+    int field8;
+};
+
 struct Argument0_fn_8007EB28 {
     int field0;
     char unknown4[4];
     int field8;
+};
+
+struct Argument0_fn_8007EA24 {
+    char unknown0[4];
+    Argument0_fn_8007EA24_In4 field4;
 };
 
 struct Argument0_PlayAudioObject__13CSoundManagerFPvi {
@@ -98,6 +164,48 @@ struct Argument0_fn_8007EABC {
     char field5;
     char unknown6[2];
     int field8;
+};
+
+struct Argument0_fn_8007D294 {
+    char unknown0[8];
+    int field8;
+    Argument0_fn_8007D294_In12 field12;
+    char unknown24[12];
+    int field36;
+};
+
+struct Argument0_fn_8007CC04 {
+    char unknown0[8];
+    int field8;
+    Argument0_fn_8007CC04_In12 field12;
+    char unknown24[12];
+    int field36;
+};
+
+struct Argument0_fn_8007E7E4 {
+    char unknown0[8];
+    int field8;
+    Argument0_fn_8007E7E4_In12 field12;
+    char unknown24[44];
+    int field68;
+};
+
+struct Argument0_fn_8007CB28 {
+    char unknown0[8];
+    int field8;
+    Argument0_fn_8007CB28_In12 field12;
+    char unknown24[12];
+    int field36;
+    int field40;
+};
+
+struct Argument0_fn_8007D1B8 {
+    char unknown0[8];
+    int field8;
+    Argument0_fn_8007D1B8_In12 field12;
+    char unknown24[12];
+    int field36;
+    int field40;
 };
 
 struct Argument0_fn_8007E70C {
@@ -134,10 +242,14 @@ extern Data_lbl_802A9FB0 lbl_802A9FB0;
 extern Data_lbl_802AA000 lbl_802AA000;
 extern Data_lbl_802AA050 lbl_802AA050;
 extern Data_lbl_802AA0A0 lbl_802AA0A0;
+extern int lbl_802A4AF8;
 void AAA_InitializeHelperAppPath(int);
 int AAA_PlayAudioObject(int, int);
+void ENG_SetRenderTarget__FP8x_bitmap(int);
 void Update__7CSoundsFP5CGameP6CLevel(int, int, int);
 int sym_nw__19CGameClassAllocatorUi(int);
+int fn_8000630C();
+void fn_80006318(int, int);
 void fn_8007BCE4(void*, int);
 int fn_80080D24(int);
 void fn_80080D74(int, int);
@@ -146,7 +258,26 @@ void fn_8013B7F0(int);
 void ignore_arena_count__FRCUi(void*);
 }
 
-
+inline int Argument0_fn_8007E7E4_In12::DoArgument0_fn_8007E7E4_In120() const {
+    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+}
+inline int Argument0_fn_8007CB28_In12::DoArgument0_fn_8007CB28_In120() const {
+    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+}
+inline int Argument0_fn_8007D1B8_In12::DoArgument0_fn_8007D1B8_In120() const {
+    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+}
+inline int Argument0_fn_8007CC04_In12::DoArgument0_fn_8007CC04_In120() const {
+    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+}
+inline void Argument0_fn_8007EA24_In4::DoArgument0_fn_8007EA24_In40(int value0, int value1, int value2) {
+    (this)->field0 = value0;
+    (this)->field4 = value1;
+    (this)->field8 = value2;
+}
+inline int Argument0_fn_8007D294_In12::DoArgument0_fn_8007D294_In120() const {
+    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+}
 
 extern "C" {
 void fn_8007C52C() {
@@ -162,16 +293,24 @@ void fn_8007CAF8(Argument0_fn_8007CAF8* argument0, int argument1) {
     fn_8007BCE4(argument0, argument1);
 }
 
-void fn_8007CB28() {
-    // not written yet
+void fn_8007CB28(Argument0_fn_8007CB28* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1) {
+        if ((argument0->field36 == 0) && argument0->field12.DoArgument0_fn_8007CB28_In120()) {
+            argument0->field40 = fn_8000630C();
+            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+        }
+        argument0->field36 = argument0->field36 + 1;
+    }
 }
 
 void fn_8007CBA0() {
     // not written yet
 }
 
-void fn_8007CC04() {
-    // not written yet
+void fn_8007CC04(Argument0_fn_8007CC04* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1 && argument0->field36 > 0 && argument0->field12.DoArgument0_fn_8007CC04_In120()) {
+        fn_80006318(1, 1);
+    }
 }
 
 void fn_8007CC5C() {
@@ -187,16 +326,24 @@ void fn_8007D188(Argument0_fn_8007D188* argument0, int argument1) {
     fn_8007BCE4(argument0, argument1);
 }
 
-void fn_8007D1B8() {
-    // not written yet
+void fn_8007D1B8(Argument0_fn_8007D1B8* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1) {
+        if ((argument0->field36 == 0) && argument0->field12.DoArgument0_fn_8007D1B8_In120()) {
+            argument0->field40 = fn_8000630C();
+            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+        }
+        argument0->field36 = argument0->field36 + 1;
+    }
 }
 
 void fn_8007D230() {
     // not written yet
 }
 
-void fn_8007D294() {
-    // not written yet
+void fn_8007D294(Argument0_fn_8007D294* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1 && argument0->field36 > 0 && argument0->field12.DoArgument0_fn_8007D294_In120()) {
+        fn_80006318(1, 1);
+    }
 }
 
 void fn_8007D2EC() {
@@ -319,8 +466,10 @@ void fn_8007E70C(Argument0_fn_8007E70C* argument0, int argument1) {
     fn_8007BCE4(argument0, argument1);
 }
 
-void fn_8007E7E4() {
-    // not written yet
+void fn_8007E7E4(Argument0_fn_8007E7E4* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1 && argument0->field68 > 0 && argument0->field12.DoArgument0_fn_8007E7E4_In120()) {
+        fn_80006318(0, 1);
+    }
 }
 
 void sym_CSoundInfo_Parse() {
@@ -331,8 +480,8 @@ void fn_8007E9D4() {
     // not written yet
 }
 
-void fn_8007EA24() {
-    // not written yet
+void fn_8007EA24(int argument0, Argument1_fn_8007EA24* argument1) {
+    reinterpret_cast<Argument0_fn_8007EA24*>(argument0)->field4.DoArgument0_fn_8007EA24_In40(argument1->field0, argument1->field4, argument1->field8);
 }
 
 void fn_8007EA44() {

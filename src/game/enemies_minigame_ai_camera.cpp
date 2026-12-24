@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_minigame_ai_camera
-// 44 of 64 functions written. The others are empty stubs.
+// 47 of 64 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -15,6 +15,9 @@ struct Data_lbl_802D1688;
 struct Data_lbl_802D16D8;
 struct Data_ssing__15CPostProcessing;
 struct Data_lbl_802A7E40;
+struct Argument0_MiniGameCJinxedMiniGameAIGetMiniGameRef;
+struct Argument0_MiniGameCJinxedMiniGameAIGetMiniGameRef_88;
+struct Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap;
 struct Argument0_fn_801F0870;
 struct Argument0_fn_801F0F4C;
 struct Argument0_fn_801F0F60;
@@ -44,26 +47,6 @@ struct Enemy632 {
     int field0;
 };
 
-struct Data_lbl_802D15E8 {
-    int field0;
-};
-
-struct Data_lbl_802D16D8 {
-    int field0;
-};
-
-struct Data_lbl_802D1278 {
-    int field0;
-};
-
-struct Data_lbl_802D12C0 {
-    int field0;
-};
-
-struct Data_lbl_802D0EC0 {
-    int field0;
-};
-
 struct Data_lbl_802D1230 {
     int field0;
 };
@@ -72,7 +55,15 @@ struct Data_lbl_802D0F08 {
     int field0;
 };
 
-struct Data_lbl_802D1638 {
+struct Data_lbl_802D12C0 {
+    int field0;
+};
+
+struct Data_lbl_802D15E8 {
+    int field0;
+};
+
+struct Data_lbl_802D1278 {
     int field0;
 };
 
@@ -80,7 +71,19 @@ struct Data_lbl_802D1688 {
     int field0;
 };
 
-struct Argument0_fn_801F0F60 {
+struct Data_lbl_802D0EC0 {
+    int field0;
+};
+
+struct Data_lbl_802D16D8 {
+    int field0;
+};
+
+struct Data_lbl_802D1638 {
+    int field0;
+};
+
+struct Argument0_fn_801F1018 {
     int field0;
 };
 
@@ -92,11 +95,11 @@ struct Argument0_fn_801F0F4C {
     int field0;
 };
 
-struct Argument0_fn_801F1018 {
+struct Argument0_fn_801F467C {
     int field0;
 };
 
-struct Argument0_fn_801F467C {
+struct Argument0_fn_801F0F60 {
     int field0;
 };
 
@@ -119,7 +122,7 @@ struct Argument0_fn_801F19B4 {
     int field8;
 };
 
-struct Argument0_fn_801F314C {
+struct Argument0_fn_801F192C {
     char unknown0[32];
     int field32;
 };
@@ -134,7 +137,7 @@ struct Argument0_fn_801F4344 {
     int field32;
 };
 
-struct Argument0_fn_801F192C {
+struct Argument0_fn_801F314C {
     char unknown0[32];
     int field32;
 };
@@ -144,28 +147,17 @@ struct Data_ssing__15CPostProcessing {
     int field64;
 };
 
-struct Argument0_fn_801F1A40 {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
+struct Argument0_MiniGameCJinxedMiniGameAIGetMiniGameRef_88 {
+    char unknown0[940];
+    int field940;
 };
 
-struct Argument0_fn_801F31BC {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
+struct Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap {
+    char unknown0[32];
+    int field32;
 };
 
 struct Argument0_fn_801F2570 {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
-};
-
-struct Argument0_fn_801F2550 {
     char unknown0[8];
     int field8;
     char unknown12[24];
@@ -179,11 +171,37 @@ struct Argument0_fn_801F31DC {
     int field36;
 };
 
+struct Argument0_fn_801F31BC {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
+struct Argument0_fn_801F2550 {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
+struct Argument0_fn_801F1A40 {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
 struct Argument0_fn_801F30DC {
     char unknown0[32];
     int field32;
     char unknown36[4];
     int field40;
+};
+
+struct Argument0_MiniGameCJinxedMiniGameAIGetMiniGameRef {
+    char unknown0[88];
+    Argument0_MiniGameCJinxedMiniGameAIGetMiniGameRef_88* field88;
 };
 
 struct Argument0_fn_801F1A04 {
@@ -248,7 +266,8 @@ extern Data_lbl_802D16D8 lbl_802D16D8;
 extern Data_ssing__15CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 extern Data_lbl_802A7E40* lbl_802A7E40;
 extern int lbl_8031ED30;
-int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Result___nw__FUi*, int, int);
+float sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
+int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
 int fn_8000630C(...);
 float fn_8007B214(Argument0_fn_801F18B4*);
 void fn_8007B270(Argument0_fn_801F192C*, int);
@@ -275,6 +294,7 @@ float fn_801F59DC(Data_lbl_802A7E40*);
 float fn_801F5AEC(Data_lbl_802A7E40*);
 void fn_801F6D08();
 void fn_801F6D4C(Data_lbl_802A7E40*);
+void fn_801F6D5C(Data_lbl_802A7E40*);
 void fn_80218968(Argument0_fn_801F4344*, int);
 void x_printf__FPCce(const char*, ...);
 }
@@ -282,8 +302,8 @@ void x_printf__FPCce(const char*, ...);
 
 
 extern "C" {
-void sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef() {
-    // not written yet
+int sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(Argument0_MiniGameCJinxedMiniGameAIGetMiniGameRef* argument0) {
+    return argument0->field88->field940;
 }
 
 int fn_801F06D0(Enemy* self, int argument1) {
@@ -609,12 +629,22 @@ void fn_801F3A50() {
 
 int Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(int argument0, int argument1) {
     Result___nw__FUi* value1c = static_cast<Result___nw__FUi*>(operator new(56));
-    return sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(value1c, argument0, argument1);
+    return sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(reinterpret_cast<Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*>(value1c), argument0, argument1);
 }
 
-int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Result___nw__FUi*, int, int) {
-    // not written yet
-    return 0;
+int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap* argument0, int argument1, int argument2) {
+    sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap(argument0, argument1, argument2);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D16D8);
+    x_printf__FPCce("Post: Shimmer created\n");
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D4C(lbl_802A7E40);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D5C(lbl_802A7E40);
+    return reinterpret_cast<int>(argument0);
 }
 
 void fn_801F4344(Argument0_fn_801F4344* argument0, int argument1) {
@@ -653,7 +683,7 @@ void fn_801F467C(Argument0_fn_801F467C* argument0, Argument1_fn_801F467C* argume
     argument1->field0 = 480;
 }
 
-void sym_CSnapshotEffect_InTextureRender() {
-    // not written yet
+int sym_CSnapshotEffect_InTextureRender() {
+    return 0;
 }
 }

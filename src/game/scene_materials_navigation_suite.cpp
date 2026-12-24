@@ -1,5 +1,5 @@
 // Vexx (GJXP51): scene_materials_navigation_suite
-// 23 of 89 functions written. The others are empty stubs.
+// 24 of 89 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -8,20 +8,29 @@ struct Data_lbl_802609BC;
 struct Data_lbl_802A9C08;
 struct Data__g_Game;
 struct Local8_fn_80071118;
+struct Argument0_CAmbientVolumeManagerDefaultVolume;
+struct Argument0_CAmbientVolumeManagerDefaultVolume_In8;
 struct Argument0_fn_80070AF8;
 struct Argument0_fn_80070BF8;
 struct Argument0_fn_80074C94;
 struct Enemy;
 
+struct Argument0_CAmbientVolumeManagerDefaultVolume_In8 {
+    float field0;
+    float field4;
+    float field8;
+    void DoArgument0_CAmbientVolumeManagerDefaultVolume_In80();
+};
+
 struct Enemy {
     int field0;
 };
 
-struct Data_lbl_802A9C08 {
+struct Data_lbl_802609BC {
     int field0;
 };
 
-struct Data_lbl_802609BC {
+struct Data_lbl_802A9C08 {
     int field0;
 };
 
@@ -47,6 +56,26 @@ struct Argument0_fn_80070AF8 {
     int field160;
     char unknown164[4];
     int field168;
+};
+
+struct Argument0_CAmbientVolumeManagerDefaultVolumeBase {
+    char unknown0[8];
+    Argument0_CAmbientVolumeManagerDefaultVolume_In8 field8;
+    char unknown20[12];
+    int field32;
+    char unknown36[12];
+    int field48;
+    char unknown52[116];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+};
+struct Argument0_CAmbientVolumeManagerDefaultVolume : Argument0_CAmbientVolumeManagerDefaultVolumeBase {
+
 };
 
 struct Data__g_GameBase {
@@ -94,7 +123,11 @@ void fn_80072A70(Enemy*, int);
 void fn_8022DC90(int, Local8_fn_80071118*);
 }
 
-
+inline void Argument0_CAmbientVolumeManagerDefaultVolume_In8::DoArgument0_CAmbientVolumeManagerDefaultVolume_In80() {
+    (this)->field0 = 0.1f;
+    (this)->field4 = 0.1f;
+    (this)->field8 = 0.1f;
+}
 
 extern "C" {
 void fn_800708D8() {
@@ -136,8 +169,12 @@ int fn_80070B84() {
     return 0;
 }
 
-void sym_CAmbientVolumeManager_DefaultVolume() {
-    // not written yet
+void sym_CAmbientVolumeManager_DefaultVolume(Argument0_CAmbientVolumeManagerDefaultVolume* argument0, int argument1) {
+    if (argument1 == argument0->field48) {
+        argument0->Slot7();
+    }
+    argument0->field8.DoArgument0_CAmbientVolumeManagerDefaultVolume_In80();
+    argument0->field32 = 0;
 }
 
 int fn_80070BF8(Argument0_fn_80070BF8* argument0, int argument1, int argument2, int argument3, int argument4) {

@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_brutes_hobbletrod_hulk
-// 21 of 45 functions written. The others are empty stubs.
+// 23 of 45 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -23,15 +23,7 @@ struct Data_lbl_8028511C {
     int field0;
 };
 
-struct Data_lbl_802C7168 {
-    int field0;
-};
-
 struct Data_lbl_80284EE8 {
-    int field0;
-};
-
-struct Data_lbl_80285124 {
     int field0;
 };
 
@@ -39,11 +31,19 @@ struct Data_lbl_80284EE0 {
     int field0;
 };
 
-struct Data_lbl_80284FF4 {
+struct Data_lbl_802C7168 {
     int field0;
 };
 
 struct Data_lbl_80284FFC {
+    int field0;
+};
+
+struct Data_lbl_80285124 {
+    int field0;
+};
+
+struct Data_lbl_80284FF4 {
     int field0;
 };
 
@@ -177,6 +177,8 @@ struct Enemy : EnemyBase {
     char field1368[4];
     char unknown1372[28];
     float field1400;
+    char unknown1404[12];
+    int field1416;
     int Get324_0Of() const;
 };
 
@@ -189,6 +191,8 @@ extern Data_lbl_8028511C lbl_8028511C;
 extern Data_lbl_80285124 lbl_80285124;
 extern Data_lbl_802C7168 lbl_802C7168;
 extern int lbl_8031EC28;
+void sym_CActor_SetAnimationMultiplier(Enemy*, int, float);
+void sym_CCreature_ExitApproachMode(Enemy*);
 int sym_CGeneralAi_CTarget_operator(void*);
 int Player__6CLevelCFi(int, int);
 void fn_801C3840(Result___nw__FUi*, int, int, int);
@@ -196,6 +200,7 @@ void fn_801C3A0C(Enemy*);
 void fn_801C693C(Enemy*);
 void fn_801CAAA4(Enemy*);
 void fn_801CE960();
+void fn_801CF914(Enemy*, int);
 void fn_801D3518(void*, int);
 void fn_801D5494(int, int);
 void fn_801D5D28(void*, int, int, int);
@@ -205,8 +210,10 @@ void fn_801D68E8(int, int);
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
 
 extern "C" {
-void sym_CHobbleTrod_EnterApproachMode() {
-    // not written yet
+void sym_CHobbleTrod_EnterApproachMode(Enemy* self) {
+    int value18 = self->field88;
+    fn_801CF914(self, Player__6CLevelCFi(value18, 0));
+    self->field1416 = 0;
 }
 
 void fn_801D5924() {
@@ -270,8 +277,10 @@ void fn_801D5F80(Enemy* self) {
     fn_801CAAA4(self);
 }
 
-void sym_CHulk_ExitApproachMode() {
-    // not written yet
+void sym_CHulk_ExitApproachMode(Enemy* self) {
+    self->field1400 = 1.0f;
+    sym_CActor_SetAnimationMultiplier(self, 1, 1.0f);
+    sym_CCreature_ExitApproachMode(self);
 }
 
 void fn_801D5FF8(Enemy* self) {

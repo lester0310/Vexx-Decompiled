@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_crex_apex
-// 49 of 80 functions written. The others are empty stubs.
+// 50 of 80 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -19,7 +19,7 @@ struct Enemy324 {
     int field0;
 };
 
-struct Data_lbl_80285794 {
+struct Data_lbl_802857F4 {
     int field0;
 };
 
@@ -27,7 +27,7 @@ struct Data_lbl_80285728 {
     int field0;
 };
 
-struct Data_lbl_80285730 {
+struct Data_lbl_80285794 {
     int field0;
 };
 
@@ -35,11 +35,11 @@ struct Data_lbl_8028579C {
     int field0;
 };
 
-struct Data_lbl_802857F4 {
+struct Data_lbl_802857C0 {
     int field0;
 };
 
-struct Data_lbl_802857C0 {
+struct Data_lbl_80285730 {
     int field0;
 };
 
@@ -205,7 +205,9 @@ struct Enemy : EnemyBase {
     char field941;
     char unknown942[1];
     char field943;
-    char unknown944[352];
+    char unknown944[8];
+    unsigned char field952;
+    char unknown953[343];
     float field1296;
     char unknown1300[40];
     char field1340[4];
@@ -224,6 +226,7 @@ extern Data_lbl_8028579C lbl_8028579C;
 extern Data_lbl_802857C0 lbl_802857C0;
 extern Data_lbl_802857F4 lbl_802857F4;
 extern float lbl_8031EC90;
+void sym_CCreature_EnterReturnMode(Enemy*);
 Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
 void SetRendered__6CActorFi(Enemy*, int);
 void fn_800CB864(Enemy*, int, int, float);
@@ -263,8 +266,11 @@ inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
 
 extern "C" {
-void sym_CRex_EnterReturnMode() {
-    // not written yet
+void sym_CRex_EnterReturnMode(Enemy* self) {
+    if (self->field952 != 0) {
+        self->field952 = 0;
+    }
+    sym_CCreature_EnterReturnMode(self);
 }
 
 void fn_801DA270() {

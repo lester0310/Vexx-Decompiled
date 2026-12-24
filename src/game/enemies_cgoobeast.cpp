@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_cgoobeast
-// 17 of 44 functions written. The others are empty stubs.
+// 21 of 44 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -12,19 +12,40 @@ struct Data_lbl_80284C1C;
 struct Data_lbl_80284C24;
 struct Data_lbl_80284DB0;
 struct Data_lbl_802C6418;
+struct Argument0_CGeneralAiCTargetoperator;
+struct Argument3_CGooBeastHandleAttackFromPlayer;
 struct Argument0_fn_801D3518;
+struct Argument0_fn_801D3550;
+struct Argument0_fn_801D3550_In16;
+struct Argument1_fn_801D3550;
 struct Argument0_fn_801D5854;
 struct Result_Player__6CLevelCFi;
 struct Result___nw__FUi;
 struct Result___rf__17safe_ptrCFv;
 struct Enemy;
 struct Enemy324;
+struct Enemy512;
+
+struct Argument0_fn_801D3550_In16 {
+    int field0;
+    int field4;
+    int field8;
+    void DoArgument0_fn_801D3550_In160(int value0, int value1, int value2);
+};
 
 struct Data_lbl_80284B9C {
     int field0;
 };
 
-struct Data_lbl_80284BDC {
+struct Data_lbl_80284BA4 {
+    int field0;
+};
+
+struct Data_lbl_80284BE4 {
+    int field0;
+};
+
+struct Data_lbl_80284C1C {
     int field0;
 };
 
@@ -36,20 +57,17 @@ struct Data_lbl_802C6418 {
     int field0;
 };
 
-struct Data_lbl_80284C1C {
-    int field0;
-};
-
 struct Data_lbl_80284DB0 {
     int field0;
 };
 
-struct Data_lbl_80284BA4 {
+struct Data_lbl_80284BDC {
     int field0;
 };
 
-struct Data_lbl_80284BE4 {
-    int field0;
+struct Enemy512 {
+    char unknown0[4];
+    float field4;
 };
 
 struct Enemy324 {
@@ -62,9 +80,33 @@ struct Argument0_fn_801D3518 {
     char field4[4];
 };
 
+struct Argument3_CGooBeastHandleAttackFromPlayer {
+    float field0;
+};
+
 struct Argument0_fn_801D5854 {
     char unknown0[88];
     int field88;
+};
+
+struct Argument1_fn_801D3550 {
+    int field0;
+    int field4;
+    int field8;
+};
+
+struct Argument0_CGeneralAiCTargetoperator {
+    int field0;
+    char field4[4];
+    char unknown8[8];
+    char field16[4];
+};
+
+struct Argument0_fn_801D3550 {
+    int field0;
+    char field4[4];
+    char unknown8[8];
+    Argument0_fn_801D3550_In16 field16;
 };
 
 struct Result___nw__FUi {
@@ -209,7 +251,9 @@ struct EnemyBase {
     unsigned char field108;
     char unknown109[215];
     Enemy324* field324;
-    char unknown328[280];
+    char unknown328[184];
+    Enemy512* field512;
+    char unknown516[92];
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
@@ -359,6 +403,8 @@ struct Enemy : EnemyBase {
     char field1400[4];
     char unknown1404[8];
     float field1412;
+    char unknown1416[88];
+    int field1504;
 };
 
 extern "C" {
@@ -370,9 +416,15 @@ extern Data_lbl_80284C1C lbl_80284C1C;
 extern Data_lbl_80284C24 lbl_80284C24;
 extern Data_lbl_80284DB0 lbl_80284DB0;
 extern Data_lbl_802C6418 lbl_802C6418;
+extern int lbl_802A7DC8;
 extern int lbl_802A7DD0;
+void sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(int);
+void sym_CJinxedLevel_IncreaseSpawnedGooBeastCount(int);
+int sym_CJinxedLevel_NumberOfSpawnedGooBeasts(int);
 Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(Enemy*, int);
+void SetTrackingId__6CActorFPCv(Enemy*, int);
+int __cl__Ct8safe_ptr1Z6CActor(void*);
 Result___rf__17safe_ptrCFv* __rf__17safe_ptrCFv(void*);
 void fn_800CB864(Enemy*, int, int, float);
 int fn_800D3F30();
@@ -381,17 +433,36 @@ void fn_801C3840(Result___nw__FUi*, int, int, int);
 void fn_801C9414(Enemy*, Result_Player__6CLevelCFi*);
 void fn_801C9A50(Argument0_fn_801D5854*);
 void fn_801CD598(Enemy*, int);
+void fn_801CE574(Enemy*, int, int);
+void fn_801CF280(Enemy*);
 void fn_801CF960(int);
 void fn_801D35AC();
 void fn_8023F044(void*, int);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 }
 
-
+inline void Argument0_fn_801D3550_In16::DoArgument0_fn_801D3550_In160(int value0, int value1, int value2) {
+    (this)->field0 = value0;
+    (this)->field4 = value1;
+    (this)->field8 = value2;
+}
 
 extern "C" {
-void sym_CGeneralAi_CTarget_operator() {
-    // not written yet
+int sym_CGeneralAi_CTarget_operator(Argument0_CGeneralAiCTargetoperator* argument0) {
+    int value48r3;
+    if (argument0->field0 != 0) {
+        if (argument0->field0 == 1) {
+            value48r3 = __cl__Ct8safe_ptr1Z6CActor(&argument0->field4);
+        } else {
+            value48r3 = 0;
+            if (argument0->field0 == 2) {
+                value48r3 = reinterpret_cast<int>(&argument0->field16);
+            }
+        }
+    } else {
+        value48r3 = 0;
+    }
+    return value48r3;
 }
 
 void fn_801D3518(Argument0_fn_801D3518* argument0, int argument1) {
@@ -403,16 +474,43 @@ void fn_801D3518(Argument0_fn_801D3518* argument0, int argument1) {
     link__t8safe_ptr1Z6CActorP6CActor(&argument0->field4, argument1);
 }
 
-void fn_801D3550() {
-    // not written yet
+void fn_801D3550(Argument0_fn_801D3550* argument0, Argument1_fn_801D3550* argument1) {
+    argument0->field0 = 2;
+    link__t8safe_ptr1Z6CActorP6CActor(&argument0->field4, 0);
+    argument0->field16.DoArgument0_fn_801D3550_In160(argument1->field0, argument1->field4, argument1->field8);
 }
 
 void fn_801D35AC() {
     // not written yet
 }
 
-void sym_CGooBeast_HandleAttackFromPlayer() {
-    // not written yet
+void sym_CGooBeast_HandleAttackFromPlayer(Enemy* self, int argument1, int argument2, Argument3_CGooBeastHandleAttackFromPlayer* argument3) {
+    fn_801CE574(self, argument1, argument2);
+    float value38f12;
+    if (self->field512 != 0) {
+        value38f12 = self->field512->field4;
+    } else {
+        value38f12 = 0.0f;
+    }
+    if (value38f12 - argument3->field0 <= 0.0f) {
+        int value54 = self->field88;
+        if (sym_CJinxedLevel_NumberOfSpawnedGooBeasts(value54) <= 4) {
+            if (self->field1504 == -1) {
+                SetTrackingId__6CActorFPCv(self, -1);
+                self->Slot13(6, self, lbl_802A7DC8);
+                self->Slot13(6, self, lbl_802A7DC8);
+            } else {
+                SetTrackingId__6CActorFPCv(self, -2);
+                self->Slot13(6, self, lbl_802A7DC8);
+                SetTrackingId__6CActorFPCv(self, -1);
+                self->Slot13(6, self, lbl_802A7DC8);
+            }
+            SetTrackingId__6CActorFPCv(self, self->field1504);
+            sym_CJinxedLevel_IncreaseSpawnedGooBeastCount(value54);
+        } else {
+            self->Slot13(6, self, lbl_802A7DC8);
+        }
+    }
 }
 
 void fn_801D40BC() {
@@ -517,8 +615,11 @@ void sym_CMiniGooBeast_HandleSpawnedActor() {
     // not written yet
 }
 
-void sym_CMiniGooBeast_EnterDieMode() {
-    // not written yet
+void sym_CMiniGooBeast_EnterDieMode(Enemy* self) {
+    if (self->field1504 == -1) {
+        sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(self->field88);
+    }
+    fn_801CF280(self);
 }
 
 void fn_801D4A14() {

@@ -38,6 +38,9 @@ def comp(text,tag):
     # a crash of the compiler leaves an object without functions
     if os.path.exists(b) and re.search(r'(?m)^(void|int|float|\w+\*?) \w+\([^;]*\) \{$',text) and not score.score(b): os.remove(b);return None,'CRASH'
     return (b if os.path.exists(b) else None),r.stderr+r.stdout
+def named(o,T):
+    """instructions by retail name; sym_... names stand for names that C++ cannot spell"""
+    back={v:k for k,v in T.ren.items()};return {back.get(n,n):c for n,c in score.score(o).items()}
 def crashers(head,txt,tag):
     """functions that crash the compiler, found by halving"""
     def go(ns):
@@ -74,7 +77,7 @@ def pads(r):
     for f,c in F.items():
         if f in r and any(i.m=='stfd' for i in c) and r[f][0]!=RET[f][0]: n+=1
     return n
-OPTS=[{},{'tern':1},{'sel':0},{'sel':2,'tern':1},{'tidy':0,'sw':0,'loc':0},{'tern':1,'tidy':0,'loc':0},{'memb':0},{'sel':2,'tern':1,'test':1},{'sel':2,'tern':1,'test':2},{'sel':2,'tern':1,'test':3}]
+OPTS=[{},{'tern':1},{'sel':0},{'sel':2,'tern':1},{'tidy':0,'sw':0,'loc':0},{'tern':1,'tidy':0,'loc':0},{'memb':0},{'sel':2,'tern':1,'test':1},{'sel':2,'tern':1,'test':2},{'sel':2,'tern':1,'test':3},{'emb':1},{'emb':1,'ord':1,'sel':2,'tern':1},{'emb':1,'ord':2,'tern':1},{'emb':2,'tern':1}]
 won={};stat=Counter();best={}
 def attempt(k,opts):
     T=Types();fns={};B={}
@@ -115,7 +118,7 @@ def attempt(k,opts):
         if rnd<2 and k==0: print('compile',[l.split('.cpp:')[-1][:150] for l in err.splitlines() if re.search(r'cpp:\d+: (?!warning|In)',l)][:5])
         bad|=hit; stat['compile']+=len(hit)*(k==0)
     if not o: return k,{},{},txt,None
-    r=score.score(o);g=score.good(RET,r)
+    r=named(o,T);g=score.good(RET,r)
     return k,g,r,txt,(T,P,head)
 t0=time.time()
 k0=attempt(0,OPTS[0]);PF=None
@@ -170,7 +173,7 @@ def search(rounds=60):
                 for n,t in tx.items(): a=src.count('\n')+1;src+=t+'\n';ln[n]=(a,src.count('\n'))
                 o,err=comp(src+'}\n',f'm{j}_{k}')
                 if o:
-                    r=score.score(o);g=score.good(RET,r)
+                    r=named(o,T);g=score.good(RET,r)
                     res=[(n,0 if n in g else max(1,dist(RET[n],r[n])),MU[n][j],tx[n]) for n in tx if n in r]
                     os.remove(o);break
                 hit={n for n,(a,b) in ln.items() for x in re.finditer(r'\.cpp:(\d+): (?!warning)',err) if a<=int(x[1])<=b}

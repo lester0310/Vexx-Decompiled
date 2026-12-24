@@ -1,5 +1,5 @@
 // Vexx (GJXP51): bosses_yabu_final_encounter
-// 152 of 184 functions written. The others are empty stubs.
+// 154 of 184 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -23,28 +23,27 @@ struct Result_cl__Ct8safe_ptr1Z6CActor;
 struct Result___nw__FUi;
 struct Enemy;
 struct Enemy324;
+struct EnemyIn1168;
+struct EnemyIn1664;
 
-struct Data_lbl_802BE838 {
-    int field0;
+struct EnemyIn1664 {
+    char unknown0[12];
+    float field12;
+    float DoEnemyIn16640() const;
 };
 
-struct Data_lbl_80282698 {
-    int field0;
+struct EnemyIn1168 {
+    float field0;
+    float field4;
+    float field8;
+    void DoEnemyIn11680();
 };
 
 struct Data_lbl_802823A0 {
     int field0;
 };
 
-struct Data_lbl_802823A8 {
-    int field0;
-};
-
-struct Data_lbl_8031EB48 {
-    int field0;
-};
-
-struct Data_lbl_80282420 {
+struct Data_lbl_8031EB58 {
     int field0;
 };
 
@@ -52,11 +51,27 @@ struct Data_lbl_8028246C {
     int field0;
 };
 
+struct Data_lbl_80282698 {
+    int field0;
+};
+
+struct Data_lbl_80282420 {
+    int field0;
+};
+
+struct Data_lbl_8031EB48 {
+    int field0;
+};
+
+struct Data_lbl_802BE838 {
+    int field0;
+};
+
 struct Data_lbl_802825C8 {
     int field0;
 };
 
-struct Data_lbl_8031EB58 {
+struct Data_lbl_802823A8 {
     int field0;
 };
 
@@ -81,7 +96,7 @@ struct Result_cl__Ct8safe_ptr1Z6CActor {
     int field1600;
 };
 
-struct Argument0_fn_801BDDC4 {
+struct Argument0_fn_801BFFBC {
     char unknown0[88];
     int field88;
     char unknown92[1276];
@@ -102,7 +117,7 @@ struct Argument0_fn_801BDA40 {
     char field1368[4];
 };
 
-struct Argument0_fn_801BFFBC {
+struct Argument0_fn_801BDDC4 {
     char unknown0[88];
     int field88;
     char unknown92[1276];
@@ -110,7 +125,11 @@ struct Argument0_fn_801BFFBC {
 };
 
 struct Result_Player__6CLevelCFiBase {
-    char unknown0[512];
+    char unknown0[72];
+    float field72;
+    char unknown76[4];
+    float field80;
+    char unknown84[428];
     Result_Player__6CLevelCFi_512* field512;
     char unknown516[92];
     virtual void Slot1();
@@ -173,7 +192,11 @@ struct Result_Player__6CLevelCFi : Result_Player__6CLevelCFiBase {
 };
 
 struct EnemyBase {
-    char unknown0[88];
+    char unknown0[72];
+    float field72;
+    char unknown76[4];
+    float field80;
+    char unknown84[4];
     int field88;
     char unknown92[16];
     unsigned char field108;
@@ -257,7 +280,7 @@ struct EnemyBase {
     virtual void Slot73();
     virtual void Slot74();
     virtual void Slot75();
-    virtual void Slot76(int);
+    virtual int Slot76(int);
     virtual void Slot77();
     virtual void Slot78();
     virtual void Slot79();
@@ -422,7 +445,9 @@ struct EnemyBase {
     virtual void Slot238();
 };
 struct Enemy : EnemyBase {
-    char unknown612[604];
+    char unknown612[556];
+    EnemyIn1168 field1168;
+    char unknown1180[36];
     int field1216;
     char unknown1220[148];
     char field1368[4];
@@ -446,7 +471,9 @@ struct Enemy : EnemyBase {
     char unknown1616[16];
     float field1632;
     unsigned char field1636;
-    char unknown1637[47];
+    char unknown1637[27];
+    EnemyIn1664 field1664;
+    char unknown1680[4];
     int field1684;
     float field1688;
     char unknown1692[4];
@@ -468,6 +495,7 @@ extern Data_lbl_8031EB48 lbl_8031EB48;
 extern Data_lbl_8031EB58 lbl_8031EB58;
 extern int lbl_802A7C64;
 extern int lbl_802A7D04;
+extern float lbl_8031EB74;
 void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(int);
 void sym_CActor_SetAnimationMultiplier(int, int, float);
 Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
@@ -545,6 +573,7 @@ void fn_801CF280(Enemy*);
 void fn_801CF50C(Enemy*, int, int, float);
 void fn_801CF914(Enemy*, int);
 void fn_801CF960(Argument0_fn_801BFFBC*);
+float fn_801D3288(EnemyIn1664*);
 void fn_801D3518(void*, Result_Player__6CLevelCFi*);
 void fn_801D3550(void*, int);
 int fn_801DA548(Enemy*, int);
@@ -553,10 +582,18 @@ int fn_80254E8C(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(Data_lbl_8031EB58*, int);
 }
 
+inline void EnemyIn1168::DoEnemyIn11680() {
+    (this)->field8 = 0.0f;
+    (this)->field4 = 0.0f;
+    (this)->field0 = 0.0f;
+}
+inline float EnemyIn1664::DoEnemyIn16640() const {
+    return (this)->field12;
+}
+inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 inline int Enemy::HasNo324() const { return field324 == 0; }
 inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
-inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 
 extern "C" {
 void fn_801BD6E4(Enemy* self) {
@@ -1221,8 +1258,21 @@ void fn_801BF7CC() {
     // not written yet
 }
 
-void fn_801BF8A4() {
-    // not written yet
+int fn_801BF8A4(Enemy* self) {
+    float value20 = self->field1664.DoEnemyIn16640();
+    float value30f1 = value20;
+    if (value20 < 0.0f) {
+        value30f1 = fn_801D3288(&self->field1664);
+    }
+    if (value30f1 < 1.0471976f) {
+        int value40 = self->field88;
+        Result_Player__6CLevelCFi* value48 = Player__6CLevelCFi(value40, 0);
+        if ((self->field72 - value48->field72) * (self->field72 - value48->field72) + (self->field80 - value48->field80) * (self->field80 - value48->field80) < lbl_8031EB74) {
+            return self->Slot76(20);
+        }
+        return 0;
+    }
+    return 0;
 }
 
 void fn_801BF958() {
@@ -1266,8 +1316,8 @@ void fn_801BFAB4(int argument0) {
     sym_CActor_SetAnimationMultiplier(argument0, 1, 1.0f);
 }
 
-void fn_801BFAE0() {
-    // not written yet
+void fn_801BFAE0(Enemy* self) {
+    self->field1168.DoEnemyIn11680();
 }
 
 void fn_801BFAFC() {

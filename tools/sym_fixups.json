@@ -1,4 +1,239 @@
 {
+ "scene_post_processing_sounds_suite.o": [
+  [
+   "sym_CSoundInfo_Parse",
+   "CSoundInfo::Parse"
+  ],
+  [
+   "sym_CSoundManager_StopAudioObject",
+   "CSoundManager::StopAudioObject"
+  ],
+  [
+   "sym_CSoundManager_PauseAll",
+   "CSoundManager::PauseAll"
+  ],
+  [
+   "sym_CSoundManager_ResumeAll",
+   "CSoundManager::ResumeAll"
+  ],
+  [
+   "sym_nw__19CGameClassAllocatorUi",
+   "__nw__19CGameClassAllocatorUi"
+  ]
+ ],
+ "scene_paths_physics_suite.o": [
+  [
+   "sym_CBasePath_GetPoint",
+   "CBasePath::GetPoint"
+  ],
+  [
+   "sym_ct__6CPathsFv",
+   "__ct__6CPathsFv"
+  ],
+  [
+   "sym_dt__6CPathsFv",
+   "__dt__6CPathsFv"
+  ],
+  [
+   "sym_CSimpleParticle_GetPhyVelocity",
+   "CSimpleParticle::GetPhyVelocity"
+  ],
+  [
+   "sym_CPerformanceGroup_Load",
+   "CPerformanceGroup::Load"
+  ],
+  [
+   "sym_CPerformanceGroups___ct",
+   "CPerformanceGroups::__ct"
+  ],
+  [
+   "sym_dt__Q25x_std7stringsFv",
+   "__dt__Q25x_std7stringsFv"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ]
+ ],
+ "scene_materials_navigation_suite.o": [
+  [
+   "sym_CAmbientVolumeManager_DefaultVolume",
+   "CAmbientVolumeManager::DefaultVolume"
+  ],
+  [
+   "sym_CBaseTexture_Load",
+   "CBaseTexture::Load"
+  ],
+  [
+   "sym_CBaseTextureStage_Load",
+   "CBaseTextureStage::Load"
+  ],
+  [
+   "sym_CMaterialManager_LoadImageFile",
+   "CMaterialManager::LoadImageFile"
+  ],
+  [
+   "sym_CMaterialManager_SetupDefaultMaterial",
+   "CMaterialManager::SetupDefaultMaterial"
+  ],
+  [
+   "sym_CMaterialManager_DeferredPreRender",
+   "CMaterialManager::DeferredPreRender"
+  ],
+  [
+   "sym_CMaterialManager_DeleteMaterial",
+   "CMaterialManager::DeleteMaterial"
+  ]
+ ],
+ "enemies_world_creatures_predators.o": [
+
+ ],
+ "enemies_subterranean_stalkers.o": [
+
+ ],
+ "enemies_path_navigation.o": [
+  [
+   "sym_CTestPathFollower_Stop",
+   "CTestPathFollower::Stop"
+  ]
+ ],
+ "enemies_minigame_ai_camera.o": [
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ],
+  [
+   "sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap",
+   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
+  ],
+  [
+   "sym_CSnapshotEffect_InTextureRender",
+   "CSnapshotEffect::InTextureRender"
+  ],
+  [
+   "sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap",
+   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
+  ]
+ ],
+ "enemies_mascot_player_climb.o": [
+  [
+   "sym_ct__16CMascotInventoryFv",
+   "__ct__16CMascotInventoryFv"
+  ],
+  [
+   "sym_CPlayerClimb_Setup",
+   "CPlayerClimb::Setup"
+  ],
+  [
+   "sym_CPlayerClimb_SetupClimbers",
+   "CPlayerClimb::SetupClimbers"
+  ],
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ]
+ ],
+ "enemies_csliph.o": [
+
+ ],
+ "enemies_crex_apex.o": [
+  [
+   "sym_CRex_EnterReturnMode",
+   "CRex::EnterReturnMode"
+  ],
+  [
+   "sym_CCreature_EnterReturnMode",
+   "CCreature::EnterReturnMode"
+  ]
+ ],
+ "enemies_cgoobeast.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ],
+  [
+   "sym_CGooBeast_HandleAttackFromPlayer",
+   "CGooBeast::HandleAttackFromPlayer"
+  ],
+  [
+   "sym_CGooBeast_CopyStateFrom",
+   "CGooBeast::CopyStateFrom"
+  ],
+  [
+   "sym_CMiniGooBeast_HandleSpawnedActor",
+   "CMiniGooBeast::HandleSpawnedActor"
+  ],
+  [
+   "sym_CMiniGooBeast_EnterDieMode",
+   "CMiniGooBeast::EnterDieMode"
+  ],
+  [
+   "sym_CJinxedLevel_DecreaseSpawnedGooBeastCount",
+   "CJinxedLevel::DecreaseSpawnedGooBeastCount"
+  ],
+  [
+   "sym_CJinxedLevel_NumberOfSpawnedGooBeasts",
+   "CJinxedLevel::NumberOfSpawnedGooBeasts"
+  ],
+  [
+   "sym_CJinxedLevel_IncreaseSpawnedGooBeastCount",
+   "CJinxedLevel::IncreaseSpawnedGooBeastCount"
+  ]
+ ],
+ "enemies_cflymbee.o": [
+  [
+   "sym_CFlymbee_ExitApproachMode",
+   "CFlymbee::ExitApproachMode"
+  ],
+  [
+   "sym_CCreature_SetMode",
+   "CCreature::SetMode"
+  ]
+ ],
+ "enemies_brutes_hobbletrod_hulk.o": [
+  [
+   "sym_CHobbleTrod_EnterApproachMode",
+   "CHobbleTrod::EnterApproachMode"
+  ],
+  [
+   "sym_CHulk_ExitApproachMode",
+   "CHulk::ExitApproachMode"
+  ],
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ],
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "sym_CCreature_ExitApproachMode",
+   "CCreature::ExitApproachMode"
+  ]
+ ],
+ "bosses_yabu_final_encounter.o": [
+  [
+   "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
+   "Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode"
+  ],
+  [
+   "sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded",
+   "Bosses::CMonsterYabu::HandleAllResourcesLoaded"
+  ],
+  [
+   "sym_CSnicker_EnterSwoopAttack",
+   "CSnicker::EnterSwoopAttack"
+  ],
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "sym_ct__6CActorFPCcPCcPCc_800BA2D4",
+   "__ct__6CActorFPCcPCcPCc_800BA2D4"
+  ]
+ ],
  "scene_level_management_suite.o": [
   [
    "sym_CGameControllers_EnableAllRumbles",
@@ -159,95 +394,6 @@
    "CMeshResource::__ct"
   ]
  ],
- "scene_post_processing_sounds_suite.o": [
-  [
-   "sym_CSoundInfo_Parse",
-   "CSoundInfo::Parse"
-  ],
-  [
-   "sym_CSoundManager_StopAudioObject",
-   "CSoundManager::StopAudioObject"
-  ],
-  [
-   "sym_CSoundManager_PauseAll",
-   "CSoundManager::PauseAll"
-  ],
-  [
-   "sym_CSoundManager_ResumeAll",
-   "CSoundManager::ResumeAll"
-  ],
-  [
-   "sym_nw__19CGameClassAllocatorUi",
-   "__nw__19CGameClassAllocatorUi"
-  ]
- ],
- "scene_paths_physics_suite.o": [
-  [
-   "sym_CBasePath_GetPoint",
-   "CBasePath::GetPoint"
-  ],
-  [
-   "sym_ct__6CPathsFv",
-   "__ct__6CPathsFv"
-  ],
-  [
-   "sym_dt__6CPathsFv",
-   "__dt__6CPathsFv"
-  ],
-  [
-   "sym_CSimpleParticle_GetPhyVelocity",
-   "CSimpleParticle::GetPhyVelocity"
-  ],
-  [
-   "sym_CPerformanceGroup_Load",
-   "CPerformanceGroup::Load"
-  ],
-  [
-   "sym_CPerformanceGroups___ct",
-   "CPerformanceGroups::__ct"
-  ],
-  [
-   "sym_dl__19CGameClassAllocatorPv",
-   "__dl__19CGameClassAllocatorPv"
-  ],
-  [
-   "sym_dt__Q25x_std7stringsFv",
-   "__dt__Q25x_std7stringsFv"
-  ]
- ],
- "scene_materials_navigation_suite.o": [
-  [
-   "sym_CAmbientVolumeManager_DefaultVolume",
-   "CAmbientVolumeManager::DefaultVolume"
-  ],
-  [
-   "sym_CBaseTexture_Load",
-   "CBaseTexture::Load"
-  ],
-  [
-   "sym_CBaseTextureStage_Load",
-   "CBaseTextureStage::Load"
-  ],
-  [
-   "sym_CMaterialManager_LoadImageFile",
-   "CMaterialManager::LoadImageFile"
-  ],
-  [
-   "sym_CMaterialManager_SetupDefaultMaterial",
-   "CMaterialManager::SetupDefaultMaterial"
-  ],
-  [
-   "sym_CMaterialManager_DeferredPreRender",
-   "CMaterialManager::DeferredPreRender"
-  ],
-  [
-   "sym_CMaterialManager_DeleteMaterial",
-   "CMaterialManager::DeleteMaterial"
-  ]
- ],
- "enemies_world_creatures_predators.o": [
-
- ],
  "enemies_wallclimber_dialog_countdown.o": [
   [
    "sym_CCountdownDisplay_BuildText",
@@ -274,47 +420,6 @@
    "CWallClimber::Position"
   ]
  ],
- "enemies_subterranean_stalkers.o": [
-
- ],
- "enemies_path_navigation.o": [
-  [
-   "sym_CTestPathFollower_Stop",
-   "CTestPathFollower::Stop"
-  ]
- ],
- "enemies_minigame_ai_camera.o": [
-  [
-   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
-   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
-  ],
-  [
-   "sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap",
-   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
-  ],
-  [
-   "sym_CSnapshotEffect_InTextureRender",
-   "CSnapshotEffect::InTextureRender"
-  ]
- ],
- "enemies_mascot_player_climb.o": [
-  [
-   "sym_ct__16CMascotInventoryFv",
-   "__ct__16CMascotInventoryFv"
-  ],
-  [
-   "sym_CPlayerClimb_Setup",
-   "CPlayerClimb::Setup"
-  ],
-  [
-   "sym_CPlayerClimb_SetupClimbers",
-   "CPlayerClimb::SetupClimbers"
-  ],
-  [
-   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
-   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
-  ]
- ],
  "enemies_ctiktok.o": [
   [
    "sym_CCreature_PickNewRetreatTarget",
@@ -325,85 +430,8 @@
    "CCreature::PlayerBounceOffOfHeadEffect"
   ]
  ],
- "enemies_csliph.o": [
-
- ],
- "enemies_crex_apex.o": [
-  [
-   "sym_CRex_EnterReturnMode",
-   "CRex::EnterReturnMode"
-  ]
- ],
- "enemies_cgoobeast.o": [
-  [
-   "sym_CGeneralAi_CTarget_operator",
-   "CGeneralAi::CTarget::operator()"
-  ],
-  [
-   "sym_CGooBeast_HandleAttackFromPlayer",
-   "CGooBeast::HandleAttackFromPlayer"
-  ],
-  [
-   "sym_CGooBeast_CopyStateFrom",
-   "CGooBeast::CopyStateFrom"
-  ],
-  [
-   "sym_CMiniGooBeast_HandleSpawnedActor",
-   "CMiniGooBeast::HandleSpawnedActor"
-  ],
-  [
-   "sym_CMiniGooBeast_EnterDieMode",
-   "CMiniGooBeast::EnterDieMode"
-  ]
- ],
  "enemies_cghost.o": [
 
- ],
- "enemies_cflymbee.o": [
-  [
-   "sym_CFlymbee_ExitApproachMode",
-   "CFlymbee::ExitApproachMode"
-  ],
-  [
-   "sym_CCreature_SetMode",
-   "CCreature::SetMode"
-  ]
- ],
- "enemies_brutes_hobbletrod_hulk.o": [
-  [
-   "sym_CHobbleTrod_EnterApproachMode",
-   "CHobbleTrod::EnterApproachMode"
-  ],
-  [
-   "sym_CHulk_ExitApproachMode",
-   "CHulk::ExitApproachMode"
-  ],
-  [
-   "sym_CGeneralAi_CTarget_operator",
-   "CGeneralAi::CTarget::operator()"
-  ]
- ],
- "bosses_yabu_final_encounter.o": [
-  [
-   "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
-   "Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode"
-  ],
-  [
-   "sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded",
-   "Bosses::CMonsterYabu::HandleAllResourcesLoaded"
-  ],
-  [
-   "sym_CSnicker_EnterSwoopAttack",
-   "CSnicker::EnterSwoopAttack"
-  ],
-  [
-   "sym_CActor_SetAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
-  ],
-  [
-   "sym_ct__6CActorFPCcPCcPCc_800BA2D4",
-   "__ct__6CActorFPCcPCcPCc_800BA2D4"
-  ]
  ],
  "schizo_rotation.o": [
   [

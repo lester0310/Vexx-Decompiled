@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_csliph
-// 65 of 92 functions written. The others are empty stubs.
+// 67 of 92 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -10,15 +10,28 @@ struct Data_lbl_80282FF0;
 struct Data_lbl_8028301C;
 struct Data_lbl_802C1438;
 struct Argument0_fn_801C1024;
+struct Argument0_fn_801C21E0;
+struct Argument0_fn_801C21E0_In1400;
 struct Argument0_fn_801C278C;
 struct Argument3_fn_801C27F4;
 struct Argument0_fn_801C30A4;
 struct Result___nw__FUi;
 struct Enemy;
 struct Enemy324;
+struct EnemyIn1552;
 
-struct Data_lbl_80282E9C {
-    int field0;
+struct Argument0_fn_801C21E0_In1400 {
+    char unknown0[12];
+    float field12;
+    void DoArgument0_fn_801C21E0_In14000();
+};
+
+struct EnemyIn1552 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoEnemyIn15520() const;
+    int DoEnemyIn15521() const;
 };
 
 struct Data_lbl_80282EA4 {
@@ -26,6 +39,10 @@ struct Data_lbl_80282EA4 {
 };
 
 struct Data_lbl_802C1438 {
+    int field0;
+};
+
+struct Data_lbl_80282E9C {
     int field0;
 };
 
@@ -46,12 +63,12 @@ struct Result___nw__FUi {
     int field608;
 };
 
-struct Argument0_fn_801C30A4 {
+struct Argument0_fn_801C278C {
     char unknown0[88];
     int field88;
 };
 
-struct Argument0_fn_801C278C {
+struct Argument0_fn_801C30A4 {
     char unknown0[88];
     int field88;
 };
@@ -60,6 +77,11 @@ struct Enemy324 {
     int field0;
     char unknown4[12];
     float field16;
+};
+
+struct Argument0_fn_801C21E0 {
+    char unknown0[1400];
+    Argument0_fn_801C21E0_In1400 field1400;
 };
 
 struct Argument0_fn_801C1024 {
@@ -339,16 +361,25 @@ struct Enemy : EnemyBase {
     float field1296;
     char unknown1300[4];
     int field1304;
-    char unknown1308[116];
+    char unknown1308[60];
+    char field1368[4];
+    char unknown1372[52];
     int field1424;
     char unknown1428[12];
     int field1440;
     float field1444;
-    char unknown1448[140];
+    char unknown1448[40];
+    float field1488;
+    char unknown1492[56];
+    int field1548;
+    EnemyIn1552 field1552;
+    char unknown1564[4];
+    int field1568;
+    char unknown1572[16];
     int field1588;
     int field1592;
     int field1596;
-    char unknown1600[4];
+    int field1600;
     int field1604;
     int HasNo324() const;
     int Get324_0() const;
@@ -391,10 +422,20 @@ void fn_801CF914(Argument0_fn_801C30A4*, int);
 void fn_801CF960(Enemy*);
 void fn_801D3518(void*, int);
 void fn_8020D00C(int, int);
+void fn_80254F64(EnemyIn1552*, int);
 void fn_80255000(int, void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 }
 
+inline void Argument0_fn_801C21E0_In1400::DoArgument0_fn_801C21E0_In14000() {
+    (this)->field12 = -1.0f;
+}
+inline int EnemyIn1552::DoEnemyIn15520() const {
+    return static_cast<unsigned int>((this)->field8) > (this)->field4;
+}
+inline int EnemyIn1552::DoEnemyIn15521() const {
+    return (this)->field8;
+}
 inline int Enemy::HasNo324() const { return field324 == 0; }
 inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
@@ -456,8 +497,17 @@ void fn_801C0D4C(Enemy* self) {
     }
 }
 
-void fn_801C0DB4() {
-    // not written yet
+void fn_801C0DB4(Enemy* self) {
+    if ((self->field1600 == 0) && (self->field1604 != 0) && self->field1552.DoEnemyIn15520()) {
+        fn_80254F64(&self->field1552, self->field1568);
+        self->field1568 = self->field1552.DoEnemyIn15521();
+    }
+    self->field540 = self->field540 & -3;
+    fn_801D3518(&self->field1368, 0);
+    if (self->field1488 < 0.0f) {
+        self->field1488 = 0.5f;
+    }
+    self->field1548 = 0;
 }
 
 void fn_801C0E5C() {
@@ -561,8 +611,10 @@ void fn_801C2134() {
     // not written yet
 }
 
-void fn_801C21E0() {
-    // not written yet
+void fn_801C21E0(int argument0) {
+    fn_801C3A0C(reinterpret_cast<Enemy*>(argument0));
+    link__t8safe_ptr1Z6CActorP6CActor(&reinterpret_cast<Argument0_fn_801C21E0*>(argument0)->field1400, argument0);
+    reinterpret_cast<Argument0_fn_801C21E0*>(argument0)->field1400.DoArgument0_fn_801C21E0_In14000();
 }
 
 void fn_801C2228() {

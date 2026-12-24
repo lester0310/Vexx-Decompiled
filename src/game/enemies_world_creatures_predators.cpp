@@ -23,7 +23,11 @@ struct Enemy324 {
     int field0;
 };
 
-struct Data_lbl_802851F8 {
+struct Data_lbl_802C7810 {
+    int field0;
+};
+
+struct Data_lbl_8028549C {
     int field0;
 };
 
@@ -31,11 +35,15 @@ struct Data_lbl_80285330 {
     int field0;
 };
 
-struct Data_lbl_802C7810 {
+struct Data_lbl_802851F8 {
     int field0;
 };
 
 struct Data_lbl_8028520C {
+    int field0;
+};
+
+struct Data_lbl_80285318 {
     int field0;
 };
 
@@ -44,14 +52,6 @@ struct Data_lbl_802854C0 {
 };
 
 struct Data_lbl_802C8560 {
-    int field0;
-};
-
-struct Data_lbl_8028549C {
-    int field0;
-};
-
-struct Data_lbl_80285318 {
     int field0;
 };
 
