@@ -73,6 +73,9 @@ def write(U, CLS, F, RET, DONE, selfs, OPTS, out, TREE, comp, PS):
         if not o:
             at = [int(m[1]) for m in re.finditer(r'\.cpp:(\d+): (?!warning)', err)]
             hit = {n for n, (a, b) in lines.items() for x in at if a <= x <= b and n in text}
+            if err == 'CRASH':
+                print('the compiler crashes on the joined file')
+                return False
             print('compile', len(hit), [l.split('.cpp:')[-1][:140] for l in err.splitlines() if re.search(r'cpp:\d+: (?!warning|In)', l)][:3])
             if not hit: return False
             dropped |= hit

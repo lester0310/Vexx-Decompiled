@@ -46,8 +46,11 @@ def ctype(t): return CT.get(t) or (t[1:]+'*' if t!='*' else 'void*')
 def isp(t): return t[0]=='*'
 class N:
     """expression: k kind, t type, a args, key address, ep epoch"""
-    __slots__=('k','t','a','key','ep','pr')
-    def __init__(s,k,t,a,key=None,ep=None): s.k=k;s.t=t;s.a=a;s.key=key;s.ep=ep
+    __slots__=('k','t','a','key','ep','pr','n')
+    def __init__(s,k,t,a,key=None,ep=None):
+        s.k=k;s.t=t;s.a=a;s.key=key;s.ep=ep
+        s.n=1+sum(x.n for x in a if isinstance(x,N))
+        if s.n>300: raise Bail('expression too large')  # shared parts would be printed again and again
     def same(s,o): return isinstance(o,N) and s.k==o.k and s.key==o.key and len(s.a)==len(o.a) and all((x.same(y) if isinstance(x,N) else x==y) for x,y in zip(s.a,o.a))
 def C(v,t='int'): return N('c',t,[v])
 # live-in registers and results of all functions

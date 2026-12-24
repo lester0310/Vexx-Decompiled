@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_minigame_ai_camera
-// 37 of 64 functions written. The others are empty stubs.
+// 44 of 64 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -9,19 +9,30 @@ struct Data_lbl_802D0F08;
 struct Data_lbl_802D1230;
 struct Data_lbl_802D1278;
 struct Data_lbl_802D12C0;
+struct Data_lbl_802D15E8;
+struct Data_lbl_802D1638;
+struct Data_lbl_802D1688;
+struct Data_lbl_802D16D8;
 struct Data_ssing__15CPostProcessing;
 struct Data_lbl_802A7E40;
 struct Argument0_fn_801F0870;
 struct Argument0_fn_801F0F4C;
 struct Argument0_fn_801F0F60;
 struct Argument0_fn_801F1018;
+struct Argument0_fn_801F18B4;
+struct Argument0_fn_801F192C;
 struct Argument0_fn_801F19B4;
 struct Argument0_fn_801F1A04;
 struct Argument0_fn_801F1A40;
+struct Argument0_fn_801F2468;
+struct Argument0_fn_801F24E0;
 struct Argument0_fn_801F2550;
 struct Argument0_fn_801F2570;
+struct Argument0_fn_801F30DC;
+struct Argument0_fn_801F314C;
 struct Argument0_fn_801F31BC;
 struct Argument0_fn_801F31DC;
+struct Argument0_fn_801F4344;
 struct Argument0_fn_801F467C;
 struct Argument1_fn_801F467C;
 struct Result___nw__FUi;
@@ -37,7 +48,7 @@ struct Data_lbl_802D0EC0 {
     int field0;
 };
 
-struct Data_lbl_802D1230 {
+struct Data_lbl_802D15E8 {
     int field0;
 };
 
@@ -45,19 +56,27 @@ struct Data_lbl_802D1278 {
     int field0;
 };
 
-struct Data_lbl_802D12C0 {
-    int field0;
-};
-
 struct Data_lbl_802D0F08 {
     int field0;
 };
 
-struct Argument1_fn_801F467C {
+struct Data_lbl_802D12C0 {
     int field0;
 };
 
-struct Argument0_fn_801F0870 {
+struct Data_lbl_802D1638 {
+    int field0;
+};
+
+struct Data_lbl_802D16D8 {
+    int field0;
+};
+
+struct Data_lbl_802D1230 {
+    int field0;
+};
+
+struct Data_lbl_802D1688 {
     int field0;
 };
 
@@ -65,7 +84,15 @@ struct Argument0_fn_801F467C {
     int field0;
 };
 
-struct Argument0_fn_801F1018 {
+struct Argument1_fn_801F467C {
+    int field0;
+};
+
+struct Argument0_fn_801F0F4C {
+    int field0;
+};
+
+struct Argument0_fn_801F0870 {
     int field0;
 };
 
@@ -73,7 +100,7 @@ struct Argument0_fn_801F0F60 {
     int field0;
 };
 
-struct Argument0_fn_801F0F4C {
+struct Argument0_fn_801F1018 {
     int field0;
 };
 
@@ -92,33 +119,32 @@ struct Argument0_fn_801F19B4 {
     int field8;
 };
 
+struct Argument0_fn_801F24E0 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801F4344 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801F314C {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801F192C {
+    char unknown0[32];
+    int field32;
+};
+
 struct Data_ssing__15CPostProcessing {
     char unknown0[64];
     int field64;
 };
 
-struct Argument0_fn_801F31BC {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
-};
-
 struct Argument0_fn_801F31DC {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
-};
-
-struct Argument0_fn_801F1A40 {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
-};
-
-struct Argument0_fn_801F2570 {
     char unknown0[8];
     int field8;
     char unknown12[24];
@@ -132,6 +158,34 @@ struct Argument0_fn_801F2550 {
     int field36;
 };
 
+struct Argument0_fn_801F31BC {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
+struct Argument0_fn_801F2570 {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
+struct Argument0_fn_801F1A40 {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
+struct Argument0_fn_801F30DC {
+    char unknown0[32];
+    int field32;
+    char unknown36[4];
+    int field40;
+};
+
 struct Argument0_fn_801F1A04 {
     char unknown0[8];
     int field8;
@@ -139,6 +193,24 @@ struct Argument0_fn_801F1A04 {
     int field36;
     char unknown40[8];
     int field48;
+};
+
+struct Argument0_fn_801F18B4 {
+    char unknown0[32];
+    int field32;
+    char unknown36[4];
+    int field40;
+    char unknown44[4];
+    int field48;
+};
+
+struct Argument0_fn_801F2468 {
+    char unknown0[32];
+    int field32;
+    char unknown36[4];
+    int field40;
+    char unknown44[12];
+    int field56;
 };
 
 struct Enemy {
@@ -169,10 +241,21 @@ extern Data_lbl_802D0F08 lbl_802D0F08;
 extern Data_lbl_802D1230 lbl_802D1230;
 extern Data_lbl_802D1278 lbl_802D1278;
 extern Data_lbl_802D12C0 lbl_802D12C0;
+extern Data_lbl_802D15E8 lbl_802D15E8;
+extern Data_lbl_802D1638 lbl_802D1638;
+extern Data_lbl_802D1688 lbl_802D1688;
+extern Data_lbl_802D16D8 lbl_802D16D8;
 extern Data_ssing__15CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 extern Data_lbl_802A7E40* lbl_802A7E40;
 extern int lbl_8031ED30;
 int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Result___nw__FUi*, int, int);
+int fn_8000630C(...);
+float fn_8007B214(Argument0_fn_801F18B4*);
+void fn_8007B270(Argument0_fn_801F192C*, int);
+float fn_8007CA94(Argument0_fn_801F2468*);
+void fn_8007CAF8(Argument0_fn_801F24E0*, int);
+float fn_8007D124(Argument0_fn_801F30DC*);
+void fn_8007D188(Argument0_fn_801F314C*, int);
 void fn_8019B83C(int, int, Result___nw__FUi*);
 void fn_8019B8A0(Enemy*, int);
 void fn_8019B91C(Argument0_fn_801F0870*, int);
@@ -184,11 +267,16 @@ int fn_801F06D0(Enemy*, int);
 void fn_801F0870(Argument0_fn_801F0870*, int);
 void fn_801F0E10(int, int);
 int fn_801F0F4C(Argument0_fn_801F0F4C*);
-int fn_801F18B4(Result___nw__FUi*);
-int fn_801F2468(Result___nw__FUi*);
-int fn_801F30DC(Result___nw__FUi*);
+int fn_801F18B4(Argument0_fn_801F18B4*);
+int fn_801F2468(Argument0_fn_801F2468*);
+int fn_801F30DC(Argument0_fn_801F30DC*);
 int fn_801F4698(Result___nw__FUi*, int);
+float fn_801F59DC(Data_lbl_802A7E40*);
+float fn_801F5AEC(Data_lbl_802A7E40*);
 void fn_801F6D08();
+void fn_801F6D4C(Data_lbl_802A7E40*);
+void fn_80218968(Argument0_fn_801F4344*, int);
+void x_printf__FPCce(const char*, ...);
 }
 
 
@@ -337,16 +425,34 @@ void fn_801F16C8() {
 
 int fn_801F188C() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(52));
-    return fn_801F18B4(value10);
+    return fn_801F18B4(reinterpret_cast<Argument0_fn_801F18B4*>(value10));
 }
 
-int fn_801F18B4(Result___nw__FUi*) {
-    // not written yet
-    return 0;
+int fn_801F18B4(Argument0_fn_801F18B4* argument0) {
+    fn_8007B214(argument0);
+    argument0->field48 = 0;
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);
+    x_printf__FPCce("Post: Motionblur created\n");
+    argument0->field40 = fn_8000630C();
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D4C(lbl_802A7E40);
+    return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F192C() {
-    // not written yet
+void fn_801F192C(Argument0_fn_801F192C* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    lbl_802A7E40->field36 = 0;
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F59DC(lbl_802A7E40);
+    x_printf__FPCce("Post: Motionblur destroyed\n");
+    fn_8007B270(argument0, argument1);
 }
 
 void fn_801F19B4(Argument0_fn_801F19B4* argument0, int argument1) {
@@ -392,16 +498,30 @@ void fn_801F2008() {
 
 int fn_801F2440() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(60));
-    return fn_801F2468(value10);
+    return fn_801F2468(reinterpret_cast<Argument0_fn_801F2468*>(value10));
 }
 
-int fn_801F2468(Result___nw__FUi*) {
-    // not written yet
-    return 0;
+int fn_801F2468(Argument0_fn_801F2468* argument0) {
+    fn_8007CA94(argument0);
+    argument0->field56 = 0;
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);
+    x_printf__FPCce("Post: Prismedgedblur created\n");
+    argument0->field40 = fn_8000630C();
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D4C(lbl_802A7E40);
+    return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F24E0() {
-    // not written yet
+void fn_801F24E0(Argument0_fn_801F24E0* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F59DC(lbl_802A7E40);
+    x_printf__FPCce("Post: Prismedgedblur destroyed\n");
+    fn_8007CAF8(argument0, argument1);
 }
 
 void fn_801F2550(Argument0_fn_801F2550* argument0) {
@@ -434,16 +554,29 @@ void fn_801F2BAC() {
 
 int fn_801F30B4() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(56));
-    return fn_801F30DC(value10);
+    return fn_801F30DC(reinterpret_cast<Argument0_fn_801F30DC*>(value10));
 }
 
-int fn_801F30DC(Result___nw__FUi*) {
-    // not written yet
-    return 0;
+int fn_801F30DC(Argument0_fn_801F30DC* argument0) {
+    fn_8007D124(argument0);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1688);
+    x_printf__FPCce("Post: Radialblur created\n");
+    argument0->field40 = fn_8000630C();
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D4C(lbl_802A7E40);
+    return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F314C() {
-    // not written yet
+void fn_801F314C(Argument0_fn_801F314C* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1688);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F59DC(lbl_802A7E40);
+    x_printf__FPCce("Post: Radialblur destroyed\n");
+    fn_8007D188(argument0, argument1);
 }
 
 void fn_801F31BC(Argument0_fn_801F31BC* argument0) {
@@ -484,8 +617,18 @@ int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Result___nw__FUi*, int, int) 
     return 0;
 }
 
-void fn_801F4344() {
-    // not written yet
+void fn_801F4344(Argument0_fn_801F4344* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D16D8);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F59DC(lbl_802A7E40);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F5AEC(lbl_802A7E40);
+    x_printf__FPCce("Post: Shimmer destroyed\n");
+    fn_80218968(argument0, argument1);
 }
 
 void fn_801F43CC() {

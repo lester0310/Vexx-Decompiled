@@ -17,11 +17,11 @@ struct Enemy {
     int field0;
 };
 
-struct Data_lbl_802609BC {
+struct Data_lbl_802A9C08 {
     int field0;
 };
 
-struct Data_lbl_802A9C08 {
+struct Data_lbl_802609BC {
     int field0;
 };
 

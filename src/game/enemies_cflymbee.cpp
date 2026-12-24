@@ -14,15 +14,15 @@ struct Argument0_fn_801D3410;
 struct Enemy;
 struct Enemy324;
 
-struct Data_lbl_802846F8 {
-    int field0;
-};
-
-struct Data_lbl_802848F8 {
-    int field0;
-};
-
 struct Data_lbl_80284900 {
+    int field0;
+};
+
+struct Data_lbl_80284960 {
+    int field0;
+};
+
+struct Data_lbl_802846F8 {
     int field0;
 };
 
@@ -34,7 +34,7 @@ struct Data_lbl_802846BC {
     int field0;
 };
 
-struct Data_lbl_80284960 {
+struct Data_lbl_802848F8 {
     int field0;
 };
 

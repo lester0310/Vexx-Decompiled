@@ -23,27 +23,7 @@ struct Enemy324 {
     int field0;
 };
 
-struct Data_lbl_802C7810 {
-    int field0;
-};
-
-struct Data_lbl_802854C0 {
-    int field0;
-};
-
-struct Data_lbl_8028520C {
-    int field0;
-};
-
-struct Data_lbl_8028549C {
-    int field0;
-};
-
-struct Data_lbl_80285318 {
-    int field0;
-};
-
-struct Data_lbl_802C8560 {
+struct Data_lbl_802851F8 {
     int field0;
 };
 
@@ -51,7 +31,27 @@ struct Data_lbl_80285330 {
     int field0;
 };
 
-struct Data_lbl_802851F8 {
+struct Data_lbl_802C7810 {
+    int field0;
+};
+
+struct Data_lbl_802C8560 {
+    int field0;
+};
+
+struct Data_lbl_802854C0 {
+    int field0;
+};
+
+struct Data_lbl_80285318 {
+    int field0;
+};
+
+struct Data_lbl_8028549C {
+    int field0;
+};
+
+struct Data_lbl_8028520C {
     int field0;
 };
 
@@ -258,12 +258,12 @@ void fn_801D80F0(void*, int, int, int);
 void fn_801D883C();
 }
 
-inline int Enemy::HasNo324() const { return field324 == 0; }
-inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
-inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
 inline int Argument1_fn_801DA0AC::HasNo324() const { return field324 == 0; }
 inline int Argument1_fn_801DA0AC::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline int Argument1_fn_801DA0AC::Get324_4() const { return HasNo324() ? 0 : field324->field4; }
+inline int Enemy::HasNo324() const { return field324 == 0; }
+inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
+inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
 
 extern "C" {
 void fn_801D6F94() {

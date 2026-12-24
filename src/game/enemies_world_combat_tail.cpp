@@ -1,1693 +1,2044 @@
-// Vexx (GJXP51) - Span Area 2 Final Module: enemies_world_combat_tail
-// Address: 0x801F4698 - 0x80207978 (size 0x132E0)
-// Functions: 240 functions
+// Vexx (GJXP51): enemies_world_combat_tail
+// 96 of 240 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
 
-class CSystem {
-public:
-    void Install();
+struct Data_lbl_802D1710;
+struct Data_lbl_802D1790;
+struct Data_lbl_802D17E0;
+struct Data_lbl_802D1830;
+struct Data_lbl_802D1B90;
+struct Data_lbl_802D1BD0;
+struct Data_lbl_802D1D58;
+struct Data_lbl_802D1D80;
+struct Data_lbl_802D2068;
+struct Data_lbl_802D20A8;
+struct Data_lbl_802D20E0;
+struct Data_lbl_802D2108;
+struct Data_lbl_802D2178;
+struct Data_lbl_802D2300;
+struct Data_lbl_802D2320;
+struct Data_lbl_802D2340;
+struct Data_lbl_802D23A0;
+struct Data_lbl_802D23C0;
+struct Data_lbl_802D23E0;
+struct Data_lbl_8030AA38;
+struct Data_lbl_8031ED54;
+struct Data_lbl_8031ED60;
+struct Data_lbl_8031ED80;
+struct Data_lbl_8031FE0C;
+struct Data__g_pFogManager;
+struct Data__g_pMaterialManager;
+struct Data_lbl_802A7E40;
+struct Local8_fn_80200B18;
+struct Argument0_fn_801F4698;
+struct Argument0_fn_801F46D4;
+struct Argument0_fn_801F47F0;
+struct Argument0_fn_801F482C;
+struct Argument0_fn_801F5804;
+struct Argument0_fn_801F58E4;
+struct Argument0_fn_801F5904;
+struct Argument0_fn_801F6D4C;
+struct Argument0_fn_801F6D5C;
+struct Argument0_fn_801F6D6C;
+struct Argument0_fn_801F7660;
+struct Argument0_fn_801F76AC;
+struct Argument0_fn_801F76FC;
+struct Argument0_fn_801F7768;
+struct Argument0_fn_801F7768_140;
+struct Argument0_fn_801F780C;
+struct Argument0_fn_801F7AD8;
+struct Argument0_fn_801F7B18;
+struct Argument0_fn_801FA5A4;
+struct Argument0_fn_801FA5E8;
+struct Argument0_fn_801FA638;
+struct Argument0_fn_801FA7B8;
+struct Argument0_fn_801FA7FC;
+struct Argument0_fn_801FA8F8;
+struct Argument0_fn_801FA91C;
+struct Argument0_fn_801FA940;
+struct Argument0_fn_801FA970;
+struct Argument0_fn_801FAFF0;
+struct Argument0_fn_801FBD8C;
+struct Argument0_fn_802003B0;
+struct Argument0_fn_80200400;
+struct Argument0_fn_802005BC;
+struct Argument0_fn_8020069C;
+struct Argument0_fn_802020CC;
+struct Argument0_fn_802020CC_96;
+struct Argument0_fn_8020411C;
+struct Argument0_fn_8020411C_92;
+struct Argument0_fn_80204128;
+struct Argument0_fn_80204128_92;
+struct Argument0_fn_80204468;
+struct Argument0_fn_80204498;
+struct Argument0_fn_80204508;
+struct Argument0_fn_802048A8;
+struct Argument0_fn_80205218;
+struct Argument0_fn_80205244;
+struct Argument0_fn_8020590C;
+struct Argument1_fn_8020590C;
+struct Result__19CGameClassAllocatorUi;
+struct Result___nw__FUi;
+struct Enemy;
+
+struct Data_lbl_802D23A0 {
+    int field0;
 };
 
-class CDynamicMeshResource {
-public:
-    void Load();
+struct Data_lbl_802D2178 {
+    int field0;
 };
 
-class CPS2StreamingVideoManager {
-public:
-    void SetPresentMode();
-    void PlatformPlay();
-    void PlatformStop();
+struct Data_lbl_802D1D58 {
+    int field0;
 };
 
-namespace PS2_MPEG {
-    void SetOrigin();
-}
+struct Data_lbl_802D1BD0 {
+    int field0;
+};
+
+struct Data_lbl_802D20A8 {
+    int field0;
+};
+
+struct Data_lbl_802D2300 {
+    int field0;
+};
+
+struct Data_lbl_802D1B90 {
+    int field0;
+};
+
+struct Data_lbl_802D23C0 {
+    int field0;
+};
+
+struct Data_lbl_802D20E0 {
+    int field0;
+};
+
+struct Data_lbl_802D2320 {
+    int field0;
+};
+
+struct Data_lbl_802D23E0 {
+    int field0;
+};
+
+struct Data_lbl_802D1830 {
+    int field0;
+};
+
+struct Data_lbl_802D1790 {
+    int field0;
+};
+
+struct Data_lbl_802D1710 {
+    int field0;
+};
+
+struct Data_lbl_802D2068 {
+    int field0;
+};
+
+struct Data_lbl_802D2340 {
+    int field0;
+};
+
+struct Data_lbl_802D17E0 {
+    int field0;
+};
+
+struct Data_lbl_802D2108 {
+    int field0;
+};
+
+struct Data_lbl_802D1D80 {
+    int field0;
+};
+
+struct Argument0_fn_801FAFF0 {
+    int field0;
+};
+
+struct Argument1_fn_8020590C {
+    int field0;
+};
+
+struct Argument0_fn_80205218 {
+    int field0;
+};
+
+struct Argument0_fn_80205244 {
+    int field0;
+};
+
+struct Argument0_fn_8020590C {
+    int field0;
+};
+
+struct Data_lbl_8031FE0C {
+    int field0;
+    int field4;
+};
+
+struct Data_lbl_8031ED60 {
+    float field0;
+    float field4;
+};
+
+struct Data_lbl_8031ED54 {
+    float field0;
+    float field4;
+};
+
+struct Data_lbl_802A7E40 {
+    char unknown0[36];
+    int field36;
+};
+
+struct Local8_fn_80200B18 {
+    int field0;
+    char unknown4[260];
+};
+
+struct Argument0_fn_801F47F0 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_80200400 {
+    char unknown0[16];
+    int field16;
+};
+
+struct Argument0_fn_801FA7FC {
+    char unknown0[88];
+    int field88;
+};
+
+struct Argument0_fn_802003B0 {
+    char unknown0[40];
+    int field40;
+};
+
+struct Argument0_fn_801F780C {
+    char unknown0[12];
+    int field12;
+};
+
+struct Argument0_fn_801FA5A4 {
+    char unknown0[76];
+    int field76;
+};
+
+struct Argument0_fn_802005BC {
+    char unknown0[64];
+    int field64;
+};
+
+struct Argument0_fn_801FA8F8 {
+    char unknown0[92];
+    int field92;
+};
+
+struct Argument0_fn_801F7B18 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801F6D4C {
+    char unknown0[52];
+    int field52;
+};
+
+struct Argument0_fn_80204468 {
+    char unknown0[68];
+    int field68;
+};
+
+struct Argument0_fn_801F46D4 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801F4698 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801F76AC {
+    char unknown0[16];
+    int field16;
+};
+
+struct Argument0_fn_801F482C {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801FA91C {
+    char unknown0[92];
+    int field92;
+};
+
+struct Argument0_fn_801F6D5C {
+    char unknown0[56];
+    int field56;
+};
+
+struct Argument0_fn_80204508 {
+    char unknown0[44];
+    int field44;
+};
+
+struct Argument0_fn_801FBD8C {
+    char unknown0[88];
+    int field88;
+};
+
+struct Argument0_fn_801FA5E8 {
+    char unknown0[76];
+    int field76;
+};
+
+struct Argument0_fn_801FA7B8 {
+    char unknown0[88];
+    int field88;
+};
+
+struct Argument0_fn_801FA940 {
+    char unknown0[100];
+    int field100;
+};
+
+struct Argument0_fn_801FA970 {
+    char unknown0[100];
+    int field100;
+};
+
+struct Argument0_fn_8020069C {
+    char unknown0[18];
+    short field18;
+};
+
+struct Argument0_fn_80204128_92 {
+    char unknown0[160];
+    int field160;
+};
+
+struct Data_lbl_8030AA38 {
+    char unknown0[80];
+    int field80;
+    float field84;
+};
+
+struct Argument0_fn_8020411C_92 {
+    char unknown0[126];
+    unsigned short field126;
+};
+
+struct Argument0_fn_80204128 {
+    char unknown0[92];
+    Argument0_fn_80204128_92* field92;
+};
+
+struct Argument0_fn_8020411C {
+    char unknown0[92];
+    Argument0_fn_8020411C_92* field92;
+};
+
+struct Argument0_fn_801F6D6C {
+    int field0;
+    int field4;
+    char unknown8[64];
+    int field72;
+};
+
+struct Argument0_fn_801F58E4 {
+    char unknown0[8];
+    int field8;
+    char unknown12[56];
+    int field68;
+};
+
+struct Argument0_fn_801F5904 {
+    char unknown0[8];
+    int field8;
+    char unknown12[56];
+    int field68;
+};
+
+struct Argument0_fn_801F5804 {
+    char unknown0[32];
+    int field32;
+    char unknown36[36];
+    int field72;
+};
+
+struct Argument0_fn_801F76FC {
+    char unknown0[12];
+    int field12;
+    char unknown16[124];
+    int field140;
+};
+
+struct Argument0_fn_801F7768 {
+    char unknown0[12];
+    int field12;
+    char unknown16[124];
+    Argument0_fn_801F7768_140* field140;
+};
+
+struct Argument0_fn_802048A8 {
+    char unknown0[16];
+    int field16;
+    int field20;
+    char unknown24[4];
+    int field28;
+    int field32;
+};
+
+struct Result__19CGameClassAllocatorUi {
+    char unknown0[16];
+    int field16;
+    int field20;
+    char unknown24[16];
+    int field40;
+    int field44;
+};
+
+struct Argument0_fn_801FA638 {
+    char unknown0[84];
+    int field84;
+    int field88;
+    char unknown92[8];
+    int field100;
+    int field104;
+    char unknown108[80];
+    int field188;
+};
+
+struct Argument0_fn_801F7660 {
+    char unknown0[16];
+    int field16;
+    char unknown20[36];
+    int field56;
+    char unknown60[36];
+    int field96;
+    char unknown100[36];
+    int field136;
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[276];
+    int field888;
+    char unknown892[4];
+    int field896;
+    char unknown900[48304];
+    int field49204;
+};
+
+struct Data_lbl_8031ED80 {
+    char unknown0[76];
+    float field76;
+    int field80;
+    char unknown84[72];
+    int field156;
+    int field160;
+    char unknown164[16];
+    int field180;
+    char unknown184[32];
+    char field216[4];
+    char unknown220[112];
+    int field332;
+    int field336;
+    int field340;
+    int field344;
+};
+
+struct Argument0_fn_802020CC {
+    char unknown0[76];
+    int field76;
+    char field80[4];
+    char unknown84[12];
+    Argument0_fn_802020CC_96* field96;
+    char field100[4];
+    char unknown104[24];
+    int field128;
+    int field132;
+    int field136;
+    int field140;
+    int field144;
+    int field148;
+    int field152;
+    int field156;
+    int field160;
+};
+
+struct Enemy {
+    char unknown0[4];
+    int field4;
+    char unknown8[80];
+    int field88;
+    char unknown92[208];
+    int field300;
+    int field304;
+    int field308;
+    char unknown312[144];
+    int field456;
+    char unknown460[148];
+    int field608;
+    char unknown612[372];
+    int field984;
+    char unknown988[104];
+    int field1092;
+    char unknown1096[11544];
+    int field12640;
+};
+
+struct Data__g_pFogManagerBase {
+    char unknown0[68];
+    virtual void Slot1(int);
+};
+struct Data__g_pFogManager : Data__g_pFogManagerBase {
+
+};
+
+struct Argument0_fn_801F7AD8Base {
+    char unknown0[88];
+    virtual void Slot1(int);
+};
+struct Argument0_fn_801F7AD8 : Argument0_fn_801F7AD8Base {
+
+};
+
+struct Argument0_fn_802020CC_96Base {
+    char unknown0[16];
+    virtual void Slot1(int);
+};
+struct Argument0_fn_802020CC_96 : Argument0_fn_802020CC_96Base {
+
+};
+
+struct Argument0_fn_80204498Base {
+    char unknown0[32];
+    int field32;
+    char unknown36[8];
+    int field44;
+    char unknown48[20];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+};
+struct Argument0_fn_80204498 : Argument0_fn_80204498Base {
+
+};
+
+struct Data__g_pMaterialManagerBase {
+    char unknown0[12496];
+    int field12496;
+    char unknown12500[120];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10(int, int, int, float);
+};
+struct Data__g_pMaterialManager : Data__g_pMaterialManagerBase {
+
+};
+
+struct Argument0_fn_801F7768_140Base {
+    char unknown0[608];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76();
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+};
+struct Argument0_fn_801F7768_140 : Argument0_fn_801F7768_140Base {
+
+};
 
 extern "C" {
-// 0x801F4698 (60 bytes): fn_801F4698
-void fn_801F4698() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+extern Data_lbl_802D1710 lbl_802D1710;
+extern Data_lbl_802D1790 lbl_802D1790;
+extern Data_lbl_802D17E0 lbl_802D17E0;
+extern Data_lbl_802D1830 lbl_802D1830;
+extern Data_lbl_802D1B90 lbl_802D1B90;
+extern Data_lbl_802D1BD0 lbl_802D1BD0;
+extern Data_lbl_802D1D58 lbl_802D1D58;
+extern Data_lbl_802D1D80 lbl_802D1D80;
+extern Data_lbl_802D2068 lbl_802D2068;
+extern Data_lbl_802D20A8 lbl_802D20A8;
+extern Data_lbl_802D20E0 lbl_802D20E0;
+extern Data_lbl_802D2108 lbl_802D2108;
+extern Data_lbl_802D2178 lbl_802D2178;
+extern Data_lbl_802D2300 lbl_802D2300;
+extern Data_lbl_802D2320 lbl_802D2320;
+extern Data_lbl_802D2340 lbl_802D2340;
+extern Data_lbl_802D23A0 lbl_802D23A0;
+extern Data_lbl_802D23C0 lbl_802D23C0;
+extern Data_lbl_802D23E0 lbl_802D23E0;
+extern Data_lbl_8030AA38 lbl_8030AA38;
+extern Data_lbl_8031ED54 lbl_8031ED54;
+extern Data_lbl_8031ED60 lbl_8031ED60;
+extern Data_lbl_8031ED80 lbl_8031ED80;
+extern Data_lbl_8031FE0C lbl_8031FE0C;
+extern Data__g_pFogManager* _g_pFogManager;
+extern Data__g_pMaterialManager* _g_pMaterialManager;
+extern Data_lbl_802A7E40* lbl_802A7E40;
+extern int lbl_802A7FA0;
+extern int lbl_802A7FA8;
+extern int lbl_802A7FAC;
+extern int lbl_802A7FC4;
+extern int lbl_802A80D8;
+extern int lbl_802A80DC;
+extern int lbl_8031ED5C;
+extern int lbl_8031ED68;
+extern int lbl_8031ED70;
+extern char lbl_8031EE25;
+void sym_CMeshResource___ct(Argument0_fn_801FA5A4*);
+void ENG_SetAlphaBlendEnable__Fi(int);
+void ENG_SetGlobalAlpha(float);
+void GC_DRAW_Clear(int);
+void sym_dl__19CGameClassAllocatorPv(void*);
+Result__19CGameClassAllocatorUi* sym_nw__19CGameClassAllocatorUi(int);
+void fn_0x8022A05C(void*, int);
+void fn_80006174();
+int fn_8000630C(...);
+void fn_8000D198(int);
+void fn_8000D32C(float);
+void fn_80014604(int);
+void fn_8002A8BC();
+void fn_8002E438(int, int, int, int, int);
+void fn_8002E9CC(int, int, int, int);
+void fn_8002EBC8(int);
+void fn_80031A3C();
+int fn_80032A14();
+float fn_80032A3C(int);
+void fn_80071464(Argument0_fn_802003B0*, int);
+void fn_80074588(Result__19CGameClassAllocatorUi*, int);
+void fn_80074804(Result__19CGameClassAllocatorUi*);
+void fn_80074838(Argument0_fn_80200400*, int);
+void fn_80074A20(Argument0_fn_802005BC*, int);
+void fn_8007D2EC(Argument0_fn_801F47F0*, float);
+void fn_8007D890(Argument0_fn_801F482C*, int);
+float fn_8007DE70(Argument0_fn_801F5804*);
+void fn_80084310(Enemy*, int);
+void fn_80084590();
+void fn_80084594();
+void fn_800E25E4(Enemy*, int);
+void fn_800E7198(Result___nw__FUi*, int, int, int, int);
+void fn_800E73B8(int, int, int);
+void fn_800E7514(Argument0_fn_801F7768_140*, int, int);
+int fn_800E7B78(int);
+void fn_800E7D18(int);
+void fn_800E7DD0(Argument0_fn_801F7660*, int, int);
+void fn_800E7E2C(Argument0_fn_801F76AC*, int);
+void fn_800F3958(Result___nw__FUi*);
+void fn_800F413C(void*, int);
+void fn_800FB4DC(Argument0_fn_801FA7FC*, int);
+void fn_800FBBE4(void*, int);
+void fn_800FC824(Argument0_fn_802048A8*, int);
+void fn_80126558(Argument0_fn_80204468*, int);
+void fn_801277A4(Argument0_fn_802020CC*);
+void fn_80134084(int, int);
+void fn_801345E0(int);
+void fn_8014E46C(int);
+int fn_801F47F0(Argument0_fn_801F47F0*, float, float);
+int fn_801F5804(Argument0_fn_801F5804*);
+int fn_801F5930(Result___nw__FUi*);
+void fn_801F6D08();
+void fn_801F6D4C(Argument0_fn_801F6D4C*);
+void fn_801F8364(int, int, int, int, int, int, Data_lbl_8031ED54*, Data_lbl_8031ED60*);
+void fn_801F86B4(Argument0_fn_801FA5E8*);
+void fn_801FA388(void*, int, int, int, int);
+void fn_801FA638(Argument0_fn_801FA638*);
+int fn_801FA7B8(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
+void fn_801FA84C(void*);
+void fn_801FA850();
+void fn_801FA940(Argument0_fn_801FA940*, int, int);
+void fn_801FA970(Argument0_fn_801FA970*, int, int);
+int fn_801FAC5C(Argument0_fn_801FAFF0*);
+void fn_801FAE14(Argument0_fn_801FAFF0*);
+void fn_801FB040();
+void fn_801FB044(Argument0_fn_801FAFF0*);
+int fn_801FBD2C(void*);
+void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int);
+void fn_801FF44C(Enemy*, int, Local8_fn_80200B18*, int, int);
+int fn_8020072C(Result___nw__FUi*);
+void fn_80200B18(Enemy*, int, int);
+void fn_80201DDC(Enemy*);
+int fn_802028C4(void*, Argument0_fn_801F7B18*);
+void fn_80203F48();
+int fn_80204170(Result___nw__FUi*);
+void fn_802091D4(Enemy*, int);
+void fn_8020D410(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
+void fn_8020E4C0(Argument0_fn_801FBD8C*, int);
+void fn_8020E984(int);
+void fn_802185A8(Enemy*, int);
+int fn_80218690(int);
+void fn_80218AA0(Argument0_fn_801F4698*, int);
+void fn_80218BB0(Argument0_fn_801F46D4*, int);
+int fn_802193F0(int, int, int, int, int);
+void x_printf__FPCce(const char*, ...);
 }
 
-extern "C" {
-// 0x801F46D4 (48 bytes): fn_801F46D4
-void fn_801F46D4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
+
 
 extern "C" {
-// 0x801F4704 (4 bytes): fn_801F4704
+int fn_801F4698(Argument0_fn_801F4698* argument0, int argument1) {
+    fn_80218AA0(argument0, argument1);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
+    return reinterpret_cast<int>(argument0);
+}
+
+void fn_801F46D4(Argument0_fn_801F46D4* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
+    fn_80218BB0(argument0, argument1);
+}
+
 void fn_801F4704() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F4708 (4 bytes): fn_801F4708
 void fn_801F4708() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F470C (4 bytes): fn_801F470C
 void fn_801F470C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F4710 (152 bytes): fn_801F4710
 void fn_801F4710() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F47A8 (72 bytes): fn_801F47A8
-void fn_801F47A8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F47F0 (60 bytes): fn_801F47F0
-void fn_801F47F0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    lbl_802A7E40->field36 = 0;
+    ENG_SetAlphaBlendEnable__Fi(0);
+    _g_pMaterialManager->Slot10(_g_pMaterialManager->field12496, 0, 0, 0.0f);
+    fn_8002E9CC(1, 4, 5, 0);
+    fn_8002A8BC();
 }
 
-extern "C" {
-// 0x801F482C (48 bytes): fn_801F482C
-void fn_801F482C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801F47A8(float number1, float number2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(140));
+    return fn_801F47F0(reinterpret_cast<Argument0_fn_801F47F0*>(value20), number1, number2);
 }
 
-extern "C" {
-// 0x801F485C (4 bytes): fn_801F485C
+int fn_801F47F0(Argument0_fn_801F47F0* argument0, float number1, float number2) {
+    fn_8007D2EC(argument0, number1);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
+    return reinterpret_cast<int>(argument0);
+}
+
+void fn_801F482C(Argument0_fn_801F482C* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
+    fn_8007D890(argument0, argument1);
+}
+
 void fn_801F485C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F4860 (1796 bytes): fn_801F4860
 void fn_801F4860() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F4F64 (2168 bytes): fn_801F4F64
 void fn_801F4F64() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F57DC (40 bytes): fn_801F57DC
-void fn_801F57DC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F5804 (112 bytes): fn_801F5804
-void fn_801F5804() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801F57DC() {
+    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(112));
+    return fn_801F5804(reinterpret_cast<Argument0_fn_801F5804*>(value10));
 }
 
-extern "C" {
-// 0x801F5874 (112 bytes): fn_801F5874
+int fn_801F5804(Argument0_fn_801F5804* argument0) {
+    fn_8007DE70(argument0);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D17E0);
+    x_printf__FPCce("Post: Waterwarp created\n");
+    argument0->field72 = fn_8000630C();
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D4C(reinterpret_cast<Argument0_fn_801F6D4C*>(lbl_802A7E40));
+    return reinterpret_cast<int>(argument0);
+}
+
 void fn_801F5874() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F58E4 (32 bytes): fn_801F58E4
-void fn_801F58E4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F5904 (40 bytes): fn_801F5904
-void fn_801F5904() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801F58E4(Argument0_fn_801F58E4* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+        return;
+    }
+    argument0->field68 = argument0->field68 + 1;
 }
 
-extern "C" {
-// 0x801F592C (4 bytes): fn_801F592C
+void fn_801F5904(Argument0_fn_801F5904* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+        return;
+    }
+    if (argument0->field68 <= 0) {
+        return;
+    }
+    argument0->field68 = argument0->field68 - 1;
+}
+
 void fn_801F592C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F5930 (172 bytes): fn_801F5930
-void fn_801F5930() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801F5930(Result___nw__FUi*) {
+    // not written yet
+    return 0;
 }
 
-extern "C" {
-// 0x801F59DC (272 bytes): fn_801F59DC
 void fn_801F59DC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F5AEC (220 bytes): fn_801F5AEC
 void fn_801F5AEC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F5BC8 (452 bytes): fn_801F5BC8
 void fn_801F5BC8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F5D8C (344 bytes): fn_801F5D8C
 void fn_801F5D8C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F5EE4 (344 bytes): fn_801F5EE4
 void fn_801F5EE4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F603C (820 bytes): fn_801F603C
 void fn_801F603C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6370 (548 bytes): fn_801F6370
 void fn_801F6370() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6594 (308 bytes): fn_801F6594
 void fn_801F6594() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F66C8 (704 bytes): fn_801F66C8
 void fn_801F66C8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6988 (512 bytes): fn_801F6988
 void fn_801F6988() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6B88 (384 bytes): fn_801F6B88
 void fn_801F6B88() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6D08 (68 bytes): fn_801F6D08
 void fn_801F6D08() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F6D4C (16 bytes): fn_801F6D4C
-void fn_801F6D4C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    if (lbl_802A7E40 == 0) {
+        Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(60));
+        lbl_802A7E40 = reinterpret_cast<Data_lbl_802A7E40*>(fn_801F5930(value24));
+    }
 }
 
-extern "C" {
-// 0x801F6D5C (16 bytes): fn_801F6D5C
-void fn_801F6D5C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801F6D4C(Argument0_fn_801F6D4C* argument0) {
+    argument0->field52 = argument0->field52 + 1;
 }
 
-extern "C" {
-// 0x801F6D6C (56 bytes): fn_801F6D6C
-void fn_801F6D6C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801F6D5C(Argument0_fn_801F6D5C* argument0) {
+    argument0->field56 = argument0->field56 + 1;
 }
 
-extern "C" {
-// 0x801F6DA4 (104 bytes): fn_801F6DA4
+void fn_801F6D6C(Argument0_fn_801F6D6C* argument0, int argument1) {
+    argument0->field0 = 0;
+    argument0->field4 = 0;
+    argument0->field72 = 0;
+    if ((argument1 & 1) != 0) {
+        operator delete(argument0);
+    }
+}
+
 void fn_801F6DA4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6E0C (348 bytes): fn_801F6E0C
 void fn_801F6E0C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F6F68 (1596 bytes): fn_801F6F68
 void fn_801F6F68() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F75A4 (48 bytes): fn_801F75A4
-void fn_801F75A4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F75D4 (124 bytes): fn_801F75D4
+void fn_801F75A4(Enemy* self, int argument1) {
+    self->field608 = reinterpret_cast<int>(&lbl_802D1830);
+    fn_800E25E4(self, argument1);
+}
+
 void fn_801F75D4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F7650 (4 bytes): fn_801F7650
 void fn_801F7650() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F7654 (4 bytes): fn_801F7654
 void fn_801F7654() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F7658 (4 bytes): fn_801F7658
 void fn_801F7658() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F765C (4 bytes): fn_801F765C
 void fn_801F765C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F7660 (76 bytes): fn_801F7660
-void fn_801F7660() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F76AC (80 bytes): fn_801F76AC
-void fn_801F76AC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801F7660(Argument0_fn_801F7660* argument0, int argument1, int argument2) {
+    fn_800E7DD0(argument0, argument1, argument2);
+    argument0->field56 = 0;
+    argument0->field96 = 0;
+    argument0->field136 = 0;
+    argument0->field16 = reinterpret_cast<int>(&lbl_802D1B90);
+    return reinterpret_cast<int>(argument0);
 }
 
-extern "C" {
-// 0x801F76FC (100 bytes): fn_801F76FC
-void fn_801F76FC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F7760 (8 bytes): fn_801F7760
-void fn_801F7760() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801F76AC(Argument0_fn_801F76AC* argument0, int argument1) {
+    argument0->field16 = reinterpret_cast<int>(&lbl_802D1B90);
+    fn_800E7E2C(argument0, 0);
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
 }
 
-extern "C" {
-// 0x801F7768 (164 bytes): fn_801F7768
-void fn_801F7768() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F780C (112 bytes): fn_801F780C
-void fn_801F780C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801F76FC(Argument0_fn_801F76FC* argument0, int argument1) {
+    int value18 = argument0->field12;
+    if (fn_800E7B78(value18) == 0) {
+        int value28 = argument0->field140;
+        if (value28 != 0) {
+            int value34 = argument0->field12;
+            fn_800E73B8(value28, argument1, fn_800E7B78(value34));
+        }
+    }
+    return 0;
 }
 
-extern "C" {
-// 0x801F787C (556 bytes): fn_801F787C
+int fn_801F7760() {
+    return 0;
+}
+
+int fn_801F7768(Argument0_fn_801F7768* argument0, int argument1) {
+    int value18 = argument0->field12;
+    if (fn_800E7B78(value18) == 0) {
+        Argument0_fn_801F7768_140* value28 = argument0->field140;
+        if (value28 != 0) {
+            int value34 = argument0->field12;
+            fn_800E7514(value28, argument1, fn_800E7B78(value34));
+            argument0->field140->Slot105();
+            fn_800E7D18(argument0->field12);
+            argument0->field140->Slot106();
+        }
+    }
+    return 0;
+}
+
+int fn_801F780C(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
+    Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(904));
+    fn_800E7198(value24, argument1, argument2, argument3, argument0->field12);
+    value24->field888 = 0;
+    value24->field608 = reinterpret_cast<int>(&lbl_802D1830);
+    value24->field896 = reinterpret_cast<int>(argument0);
+    return reinterpret_cast<int>(value24);
+}
+
 void fn_801F787C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F7AA8 (48 bytes): fn_801F7AA8
 void fn_801F7AA8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F7AD8 (64 bytes): fn_801F7AD8
-void fn_801F7AD8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F7B18 (136 bytes): fn_801F7B18
-void fn_801F7B18() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801F7AD8(Argument0_fn_801F7AD8* argument0) {
+    if (argument0 != 0) {
+        argument0->Slot1(3);
+    }
 }
 
-extern "C" {
-// 0x801F7BA0 (540 bytes): fn_801F7BA0
+int fn_801F7B18(Argument0_fn_801F7B18* argument0) {
+    int value74r3 = 0;
+    switch (argument0->field32) {
+        case 1: {
+            value74r3 = fn_801FA7B8(static_cast<Argument0_fn_801FA7B8*>(operator new(360)), argument0);
+            break;
+        }
+        case 2: {
+            value74r3 = fn_802028C4(operator new(1008), argument0);
+            break;
+        }
+        case 3: {
+            value74r3 = fn_801FBD2C(operator new(360));
+            break;
+        }
+    }
+    return value74r3;
+}
+
 void fn_801F7BA0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F7DBC (892 bytes): fn_801F7DBC
 void fn_801F7DBC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F8138 (556 bytes): fn_801F8138
 void fn_801F8138() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F8364 (368 bytes): fn_801F8364
-void fn_801F8364() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F84D4 (4 bytes): fn_801F84D4
+void fn_801F8364(int, int, int, int, int, int, Data_lbl_8031ED54*, Data_lbl_8031ED60*) {
+    // not written yet
+}
+
 void fn_801F84D4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F84D8 (4 bytes): fn_801F84D8
 void fn_801F84D8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801F84DC (144 bytes): fn_801F84DC
-void fn_801F84DC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801F84DC(int argument0, int argument1, int argument2, int argument3, int argument4, int argument5) {
+    if (lbl_8031ED5C == 0) {
+        lbl_8031ED54.field0 = 0.0f;
+        lbl_8031ED5C = 1;
+        lbl_8031ED54.field4 = 0.0f;
+    }
+    if (lbl_8031ED68 == 0) {
+        lbl_8031ED60.field0 = 1.0f;
+        lbl_8031ED68 = 1;
+        lbl_8031ED60.field4 = 1.0f;
+    }
+    fn_801F8364(argument0, argument1, argument2, argument3, argument4, argument5, &lbl_8031ED54, &lbl_8031ED60);
 }
 
-extern "C" {
-// 0x801F856C (328 bytes): fn_801F856C
 void fn_801F856C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801F86B4 (228 bytes): fn_801F86B4
-void fn_801F86B4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F8798 (356 bytes): fn_801F8798
+void fn_801F86B4(Argument0_fn_801FA5E8*) {
+    // not written yet
+}
+
 void fn_801F8798() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F88FC (1836 bytes): fn_801F88FC
 void fn_801F88FC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F9028 (572 bytes): fn_801F9028
 void fn_801F9028() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F9264 (1244 bytes): fn_801F9264
 void fn_801F9264() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F9740 (1076 bytes): fn_801F9740
 void fn_801F9740() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F9B74 (656 bytes): fn_801F9B74
 void fn_801F9B74() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F9E04 (504 bytes): fn_801F9E04
 void fn_801F9E04() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801F9FFC (480 bytes): fn_801F9FFC
 void fn_801F9FFC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA1DC (428 bytes): fn_801FA1DC
 void fn_801FA1DC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FA388 (348 bytes): fn_801FA388
-void fn_801FA388() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA4E4 (56 bytes): fn_801FA4E4
+void fn_801FA388(void*, int, int, int, int) {
+    // not written yet
+}
+
 void fn_801FA4E4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA51C (32 bytes): fn_801FA51C
 void fn_801FA51C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA53C (104 bytes): fn_801FA53C
 void fn_801FA53C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FA5A4 (68 bytes): fn_801FA5A4
-void fn_801FA5A4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA5E8 (80 bytes): fn_801FA5E8
-void fn_801FA5E8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FA638 (32 bytes): fn_801FA638
-void fn_801FA638() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801FA5A4(Argument0_fn_801FA5A4* argument0) {
+    sym_CMeshResource___ct(argument0);
+    argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
+    fn_801FA638(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
+    return reinterpret_cast<int>(argument0);
 }
 
-extern "C" {
-// 0x801FA658 (196 bytes): fn_801FA658
+void fn_801FA5E8(Argument0_fn_801FA5E8* argument0, int argument1) {
+    argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
+    fn_801F86B4(argument0);
+    fn_801FA638(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
+    fn_800FBBE4(argument0, argument1);
+}
+
+void fn_801FA638(Argument0_fn_801FA638* argument0) {
+    argument0->field104 = 0;
+    argument0->field188 = 0;
+    argument0->field100 = 0;
+    argument0->field84 = 0;
+    argument0->field88 = -1;
+}
+
 void fn_801FA658() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA71C (88 bytes): fn_801FA71C
 void fn_801FA71C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA774 (40 bytes): fn_801FA774
 void fn_801FA774() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA79C (28 bytes): fn_801FA79C
 void fn_801FA79C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FA7B8 (68 bytes): fn_801FA7B8
-void fn_801FA7B8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA7FC (80 bytes): fn_801FA7FC
-void fn_801FA7FC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FA84C (4 bytes): fn_801FA84C
-void fn_801FA84C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801FA7B8(Argument0_fn_801FA7B8* argument0, Argument0_fn_801F7B18* argument1) {
+    fn_8020D410(argument0, argument1);
+    argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
+    fn_801FA84C(argument0);
+    return reinterpret_cast<int>(argument0);
 }
 
-extern "C" {
-// 0x801FA850 (4 bytes): fn_801FA850
+void fn_801FA7FC(Argument0_fn_801FA7FC* argument0, int argument1) {
+    argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
+    fn_801FA850();
+    fn_801FA84C(argument0);
+    fn_800FB4DC(argument0, argument1);
+}
+
+void fn_801FA84C(void* argument0) {
+}
+
 void fn_801FA850() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801FA854 (164 bytes): fn_801FA854
 void fn_801FA854() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FA8F8 (36 bytes): fn_801FA8F8
-void fn_801FA8F8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FA91C (36 bytes): fn_801FA91C
-void fn_801FA91C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801FA8F8(Argument0_fn_801FA8F8* argument0, int argument1, int argument2) {
+    fn_801FA940(reinterpret_cast<Argument0_fn_801FA940*>(argument0->field92), argument1, argument2);
 }
 
-extern "C" {
-// 0x801FA940 (48 bytes): fn_801FA940
-void fn_801FA940() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801FA91C(Argument0_fn_801FA91C* argument0, int argument1, int argument2) {
+    fn_801FA970(reinterpret_cast<Argument0_fn_801FA970*>(argument0->field92), argument1, argument2);
 }
 
-extern "C" {
-// 0x801FA970 (48 bytes): fn_801FA970
-void fn_801FA970() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801FA940(Argument0_fn_801FA940* argument0, int argument1, int argument2) {
+    fn_801FA388(argument0, argument0->field100, 1, argument1, argument2);
 }
 
-extern "C" {
-// 0x801FA9A0 (296 bytes): fn_801FA9A0
+void fn_801FA970(Argument0_fn_801FA970* argument0, int argument1, int argument2) {
+    fn_801FA388(argument0, argument0->field100, 0, argument1, argument2);
+}
+
 void fn_801FA9A0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FAAC8 (404 bytes): fn_801FAAC8
 void fn_801FAAC8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FAC5C (440 bytes): fn_801FAC5C
-void fn_801FAC5C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FAE14 (476 bytes): fn_801FAE14
-void fn_801FAE14() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801FAC5C(Argument0_fn_801FAFF0*) {
+    // not written yet
+    return 0;
 }
 
-extern "C" {
-// 0x801FAFF0 (80 bytes): fn_801FAFF0
-void fn_801FAFF0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801FAE14(Argument0_fn_801FAFF0*) {
+    // not written yet
 }
 
-extern "C" {
-// 0x801FB040 (4 bytes): fn_801FB040
+void fn_801FAFF0(Argument0_fn_801FAFF0* argument0) {
+    if (lbl_8031ED70 != argument0->field0) {
+        fn_801FB040();
+    }
+    fn_801FB044(argument0);
+    lbl_8031ED70 = argument0->field0;
+}
+
 void fn_801FB040() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801FB044 (60 bytes): fn_801FB044
-void fn_801FB044() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801FB044(Argument0_fn_801FAFF0* argument0) {
+    if (fn_801FAC5C(argument0) != 0) {
+        fn_801FAE14(argument0);
+    }
 }
 
-extern "C" {
-// 0x801FB080 (360 bytes): fn_801FB080
 void fn_801FB080() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FB1E8 (956 bytes): fn_801FB1E8
 void fn_801FB1E8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FB5A4 (428 bytes): fn_801FB5A4
 void fn_801FB5A4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FB750 (832 bytes): fn_801FB750
 void fn_801FB750() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBA90 (668 bytes): fn_801FBA90
 void fn_801FBA90() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FBD2C (96 bytes): fn_801FBD2C
-void fn_801FBD2C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBD8C (48 bytes): fn_801FBD8C
-void fn_801FBD8C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801FBD2C(void*) {
+    // not written yet
+    return 0;
 }
 
-extern "C" {
-// 0x801FBDBC (88 bytes): fn_801FBDBC
+void fn_801FBD8C(Argument0_fn_801FBD8C* argument0, int argument1) {
+    argument0->field88 = reinterpret_cast<int>(&lbl_802D1D80);
+    fn_8020E4C0(argument0, argument1);
+}
+
 void fn_801FBDBC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBE14 (104 bytes): fn_801FBE14
 void fn_801FBE14() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBE7C (80 bytes): fn_801FBE7C
 void fn_801FBE7C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBECC (92 bytes): fn_801FBECC
 void fn_801FBECC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FBF28 (32 bytes): fn_801FBF28
-void fn_801FBF28() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBF48 (4 bytes): fn_801FBF48
+void fn_801FBF28(int argument0) {
+    fn_8020E984(argument0);
+}
+
 void fn_801FBF48() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801FBF4C (100 bytes): fn_801FBF4C
 void fn_801FBF4C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FBFB0 (4 bytes): fn_801FBFB0
 void fn_801FBFB0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x801FBFB4 (8 bytes): fn_801FBFB4
-void fn_801FBFB4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_801FBFB4(int argument0) {
+    return argument0 + 320;
 }
 
-extern "C" {
-// 0x801FBFBC (132 bytes): fn_801FBFBC
 void fn_801FBFBC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FC040 (192 bytes): fn_801FC040
 void fn_801FC040() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FC100 (252 bytes): Fatal__FPCce
 void Fatal__FPCce() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FC1FC (768 bytes): fn_801FC1FC
 void fn_801FC1FC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FC4FC (3020 bytes): fn_801FC4FC
 void fn_801FC4FC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FD0C8 (7736 bytes): fn_801FD0C8
 void fn_801FD0C8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x801FEF00 (1356 bytes): fn_801FEF00
-void fn_801FEF00() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FF44C (876 bytes): fn_801FF44C
-void fn_801FF44C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int) {
+    // not written yet
 }
 
-extern "C" {
-// 0x801FF7B8 (564 bytes): fn_801FF7B8
+void fn_801FF44C(Enemy*, int, Local8_fn_80200B18*, int, int) {
+    // not written yet
+}
+
 void fn_801FF7B8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FF9EC (516 bytes): fn_801FF9EC
 void fn_801FF9EC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801FFBF0 (1984 bytes): fn_801FFBF0
 void fn_801FFBF0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x802003B0 (80 bytes): fn_802003B0
-void fn_802003B0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200400 (80 bytes): fn_80200400
-void fn_80200400() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_802003B0(Argument0_fn_802003B0* argument0, int argument1) {
+    argument0->field40 = reinterpret_cast<int>(&lbl_802D20E0);
+    fn_80071464(argument0, 0);
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
 }
 
-extern "C" {
-// 0x80200450 (4 bytes): fn_80200450
+void fn_80200400(Argument0_fn_80200400* argument0, int argument1) {
+    argument0->field16 = reinterpret_cast<int>(&lbl_802D20A8);
+    fn_80074838(argument0, 0);
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
+}
+
 void fn_80200450() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x80200454 (76 bytes): fn_80200454
-void fn_80200454() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_80200454() {
+    Result__19CGameClassAllocatorUi* value14 = sym_nw__19CGameClassAllocatorUi(24);
+    fn_80074804(value14);
+    value14->field20 = 0;
+    value14->field16 = reinterpret_cast<int>(&lbl_802D20A8);
+    return reinterpret_cast<int>(value14);
 }
 
-extern "C" {
-// 0x802004A0 (284 bytes): fn_802004A0
 void fn_802004A0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x802005BC (80 bytes): fn_802005BC
-void fn_802005BC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020060C (144 bytes): fn_8020060C
+void fn_802005BC(Argument0_fn_802005BC* argument0, int argument1) {
+    argument0->field64 = reinterpret_cast<int>(&lbl_802D2068);
+    fn_80074A20(argument0, 0);
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
+}
+
 void fn_8020060C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x8020069C (144 bytes): fn_8020069C
-void fn_8020069C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020072C (128 bytes): fn_8020072C
-void fn_8020072C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_8020069C(Argument0_fn_8020069C* argument0, int argument1) {
+    if (argument0->field18 == 1) {
+        fn_8002EBC8(0);
+        fn_8002E438(6, argument1, 0, 3, 255);
+        fn_8000D32C(-2.5f);
+    } else {
+        fn_8002EBC8(1);
+        fn_8002E438(6, 0, 0, 3, 255);
+        fn_8000D32C(0.0f);
+    }
 }
 
-extern "C" {
-// 0x802007AC (160 bytes): fn_802007AC
+int fn_8020072C(Result___nw__FUi*) {
+    // not written yet
+    return 0;
+}
+
 void fn_802007AC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x8020084C (84 bytes): fn_8020084C
-void fn_8020084C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802008A0 (184 bytes): fn_802008A0
+int fn_8020084C(int argument0, int argument1) {
+    Result__19CGameClassAllocatorUi* value18 = sym_nw__19CGameClassAllocatorUi(48);
+    fn_80074588(value18, argument1);
+    value18->field44 = 0;
+    value18->field40 = reinterpret_cast<int>(&lbl_802D20E0);
+    return reinterpret_cast<int>(value18);
+}
+
 void fn_802008A0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200958 (220 bytes): fn_80200958
 void fn_80200958() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80200A34 (104 bytes): fn_80200A34
-void fn_80200A34() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200A9C (124 bytes): fn_80200A9C
+int fn_80200A34(Enemy* self, int argument1, int argument2) {
+    int value38r0 = 1;
+    if (self->field4 != 0) {
+        value38r0 = fn_80218690(self->field4) == 0;
+    }
+    if (value38r0 != 0) {
+        fn_80200B18(self, argument1, argument2);
+    }
+    return 0;
+}
+
 void fn_80200A9C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80200B18 (96 bytes): fn_80200B18
-void fn_80200B18() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200B78 (252 bytes): fn_80200B78
+void fn_80200B18(Enemy* self, int argument1, int argument2) {
+    Local8_fn_80200B18 local8;
+    self->field12640 = 0;
+    fn_801FEF00(self, &local8, argument1, argument2);
+    fn_801FF44C(self, local8.field0, &local8, 0, argument2);
+    self->field12640 = 0;
+}
+
 void fn_80200B78() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200C74 (12 bytes): fn_80200C74
 void fn_80200C74() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200C80 (216 bytes): fn_80200C80
 void fn_80200C80() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80200D58 (680 bytes): fn_80200D58
 void fn_80200D58() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80201000 (492 bytes): fn_80201000
 void fn_80201000() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802011EC (524 bytes): fn_802011EC
 void fn_802011EC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802013F8 (796 bytes): fn_802013F8
 void fn_802013F8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80201714 (1284 bytes): fn_80201714
 void fn_80201714() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80201C18 (72 bytes): fn_80201C18
-void fn_80201C18() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80201C60 (196 bytes): fn_80201C60
+void fn_80201C18(Enemy* self, int argument1) {
+    self->field1092 = reinterpret_cast<int>(&lbl_802D2108);
+    fn_80201DDC(self);
+    fn_802185A8(self, argument1);
+}
+
 void fn_80201C60() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80201D24 (184 bytes): fn_80201D24
 void fn_80201D24() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80201DDC (84 bytes): fn_80201DDC
-void fn_80201DDC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80201E30 (4 bytes): fn_80201E30
+void fn_80201DDC(Enemy* self) {
+    if (self->field456 != 0) {
+        fn_8000D198(self->field456);
+        fn_801345E0(self->field456);
+        if (self->field456 != 0) {
+            fn_80134084(self->field456, 3);
+        }
+    }
+}
+
 void fn_80201E30() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x80201E34 (32 bytes): fn_80201E34
 void fn_80201E34() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    fn_80006174();
 }
 
-extern "C" {
-// 0x80201E54 (148 bytes): fn_80201E54
 void fn_80201E54() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-// 0x80201EE8 (88 bytes): CSystem::Install
-void CSystem::Install() {
-    // Subsystem initialization
+    // not written yet
 }
 
-extern "C" {
-// 0x80201F40 (92 bytes): fn_80201F40
+void sym_CSystem_Install() {
+    // not written yet
+}
+
 void fn_80201F40() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    if (_g_pFogManager != 0) {
+        _g_pFogManager->Slot1(3);
+    }
+    _g_pFogManager = 0;
+    fn_80203F48();
 }
 
-extern "C" {
-// 0x80201F9C (60 bytes): fn_80201F9C
 void fn_80201F9C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80201FD8 (40 bytes): fn_80201FD8
-void fn_80201FD8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    GC_DRAW_Clear(lbl_8030AA38.field80);
+    ENG_SetGlobalAlpha(lbl_8030AA38.field84);
 }
 
-extern "C" {
-// 0x80202000 (76 bytes): fn_80202000
-void fn_80202000() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_80201FD8() {
+    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(12656));
+    return fn_8020072C(value10);
 }
 
-extern "C" {
-// 0x8020204C (40 bytes): fn_8020204C
-void fn_8020204C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_80202000() {
+    Result___nw__FUi* value18 = static_cast<Result___nw__FUi*>(operator new(49208));
+    fn_800F3958(value18);
+    value18->field49204 = reinterpret_cast<int>(&lbl_802D23C0);
+    return reinterpret_cast<int>(value18);
 }
 
-extern "C" {
-// 0x80202074 (88 bytes): fn_80202074
+int fn_8020204C() {
+    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(136));
+    return fn_80204170(value10);
+}
+
 void fn_80202074() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x802020CC (340 bytes): fn_802020CC
-void fn_802020CC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-// 0x80202220 (1700 bytes): CDynamicMeshResource::Load
-void CDynamicMeshResource::Load() {
-    // Dynamic mesh resource loader
+void fn_802020CC(Argument0_fn_802020CC* argument0, int argument1) {
+    argument0->field76 = reinterpret_cast<int>(&lbl_802D2300);
+    if (argument0->field128 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field128));
+    }
+    argument0->field128 = 0;
+    if (argument0->field132 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field132));
+    }
+    argument0->field132 = 0;
+    if (argument0->field136 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field136));
+    }
+    argument0->field136 = 0;
+    if (argument0->field140 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field140));
+    }
+    argument0->field140 = 0;
+    if (argument0->field144 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field144));
+    }
+    argument0->field144 = 0;
+    if (argument0->field148 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field148));
+    }
+    argument0->field148 = 0;
+    if (argument0->field152 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field152));
+    }
+    argument0->field152 = 0;
+    if (argument0->field156 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field156));
+    }
+    argument0->field156 = 0;
+    if (argument0->field160 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field160));
+    }
+    argument0->field160 = 0;
+    fn_801277A4(argument0);
+    argument0->field76 = reinterpret_cast<int>(&lbl_802D2320);
+    if (argument0->field96 != 0) {
+        argument0->field96->Slot1(3);
+    }
+    argument0->field96 = 0;
+    fn_0x8022A05C(&argument0->field100, 2);
+    fn_800F413C(&argument0->field80, 2);
+    fn_800FBBE4(argument0, argument1);
 }
 
-extern "C" {
-// 0x802028C4 (532 bytes): fn_802028C4
-void fn_802028C4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void sym_CDynamicMeshResource_Load() {
+    // not written yet
 }
 
-extern "C" {
-// 0x80202AD8 (420 bytes): fn_80202AD8
+int fn_802028C4(void*, Argument0_fn_801F7B18*) {
+    // not written yet
+    return 0;
+}
+
 void fn_80202AD8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80202C7C (1420 bytes): fn_80202C7C
 void fn_80202C7C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80203208 (60 bytes): fn_80203208
 void fn_80203208() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80203244 (660 bytes): fn_80203244
 void fn_80203244() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802034D8 (1004 bytes): fn_802034D8
 void fn_802034D8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802038C4 (1324 bytes): fn_802038C4
 void fn_802038C4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80203DF0 (176 bytes): fn_80203DF0
 void fn_80203DF0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80203EA0 (92 bytes): fn_80203EA0
-void fn_80203EA0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80203EFC (76 bytes): fn_80203EFC
+void fn_80203EA0(Enemy* self, int argument1) {
+    self->field88 = reinterpret_cast<int>(&lbl_802D2178);
+    if (self->field984 != 0) {
+        operator delete[](reinterpret_cast<void*>(self->field984));
+    }
+    self->field984 = 0;
+    fn_802091D4(self, argument1);
+}
+
 void fn_80203EFC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80203F48 (64 bytes): fn_80203F48
 void fn_80203F48() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80203F88 (264 bytes): fn_80203F88
 void fn_80203F88() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80204090 (140 bytes): fn_80204090
 void fn_80204090() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x8020411C (12 bytes): fn_8020411C
-void fn_8020411C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80204128 (20 bytes): fn_80204128
-void fn_80204128() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_8020411C(Argument0_fn_8020411C* argument0) {
+    return argument0->field92->field126;
 }
 
-extern "C" {
-// 0x8020413C (52 bytes): fn_8020413C
+int fn_80204128(Argument0_fn_80204128* argument0, int argument1) {
+    return *reinterpret_cast<int*>(reinterpret_cast<char*>(argument0->field92->field160) + argument1 * 12);
+}
+
 void fn_8020413C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80204170 (392 bytes): fn_80204170
-void fn_80204170() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802042F8 (368 bytes): fn_802042F8
+int fn_80204170(Result___nw__FUi*) {
+    // not written yet
+    return 0;
+}
+
 void fn_802042F8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80204468 (48 bytes): fn_80204468
-void fn_80204468() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80204498 (112 bytes): fn_80204498
-void fn_80204498() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_80204468(Argument0_fn_80204468* argument0, int argument1) {
+    argument0->field68 = reinterpret_cast<int>(&lbl_802D2340);
+    fn_80126558(argument0, argument1);
 }
 
-extern "C" {
-// 0x80204508 (56 bytes): fn_80204508
-void fn_80204508() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_80204498(Argument0_fn_80204498* argument0) {
+    int value28r9 = 1;
+    if (argument0->field32 == 0) {
+        value28r9 = 0;
+    }
+    if (value28r9 != 0) {
+        fn_80014604(1);
+        argument0->field44 = 1;
+    } else {
+        argument0->Slot3();
+    }
 }
 
-extern "C" {
-// 0x80204540 (280 bytes): fn_80204540
+void fn_80204508(Argument0_fn_80204508* argument0) {
+    fn_80014604(0);
+    argument0->field44 = 0;
+}
+
 void fn_80204540() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80204658 (4 bytes): fn_80204658
 void fn_80204658() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x8020465C (28 bytes): fn_8020465C
 void fn_8020465C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80204678 (4 bytes): fn_80204678
 void fn_80204678() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
 }
 
-extern "C" {
-// 0x8020467C (48 bytes): fn_8020467C
 void fn_8020467C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802046AC (508 bytes): fn_802046AC
 void fn_802046AC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x802048A8 (132 bytes): fn_802048A8
-void fn_802048A8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020492C (1228 bytes): fn_8020492C
+void fn_802048A8(Argument0_fn_802048A8* argument0, int argument1) {
+    argument0->field16 = reinterpret_cast<int>(&lbl_802D23A0);
+    if (argument0->field20 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field20));
+    }
+    argument0->field20 = 0;
+    if (argument0->field28 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field28));
+    }
+    argument0->field28 = 0;
+    if (argument0->field32 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field32));
+    }
+    argument0->field32 = 0;
+    fn_800FC824(argument0, argument1);
+}
+
 void fn_8020492C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-// 0x80204DF8 (508 bytes): CPS2StreamingVideoManager::SetPresentMode
-void CPS2StreamingVideoManager::SetPresentMode() {
-    // Video presentation mode
+    // not written yet
 }
 
-// 0x80204FF4 (420 bytes): CPS2StreamingVideoManager::PlatformPlay
-void CPS2StreamingVideoManager::PlatformPlay() {
-    // Video playback start
+void sym_CPS2StreamingVideoManager_SetPresentMode() {
+    // not written yet
 }
 
-extern "C" {
-// 0x80205198 (80 bytes): fn_80205198
+void sym_CPS2StreamingVideoManager_PlatformPlay() {
+    // not written yet
+}
+
 void fn_80205198() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x802051E8 (48 bytes): fn_802051E8
-void fn_802051E8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80205218 (44 bytes): fn_80205218
-void fn_80205218() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_802051E8(Enemy* self, int argument1) {
+    self->field300 = reinterpret_cast<int>(&lbl_802D23E0);
+    fn_80084310(self, argument1);
 }
 
-extern "C" {
-// 0x80205244 (44 bytes): fn_80205244
-void fn_80205244() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-// 0x80205270 (84 bytes): CPS2StreamingVideoManager::PlatformStop
-void CPS2StreamingVideoManager::PlatformStop() {
-    // Video playback stop
+void fn_80205218(Argument0_fn_80205218* argument0) {
+    if (argument0->field0 != 1) {
+        fn_80084590();
+    }
 }
 
-extern "C" {
-// 0x802052C4 (184 bytes): fn_802052C4
+void fn_80205244(Argument0_fn_80205244* argument0) {
+    if (argument0->field0 != 1) {
+        fn_80084594();
+    }
+}
+
+void sym_CPS2StreamingVideoManager_PlatformStop() {
+    // not written yet
+}
+
 void fn_802052C4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x8020537C (16 bytes): fn_8020537C
-void fn_8020537C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020538C (16 bytes): fn_8020538C
-void fn_8020538C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+int fn_8020537C(Enemy* self) {
+    self->field308 = 1;
+    return self->field304;
 }
 
-extern "C" {
-// 0x8020539C (144 bytes): fn_8020539C
+int fn_8020538C(Enemy* self) {
+    self->field308 = 0;
+    return self->field304;
+}
+
 void fn_8020539C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020542C (192 bytes): fn_8020542C
 void fn_8020542C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802054EC (460 bytes): fn_802054EC
 void fn_802054EC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802056B8 (332 bytes): fn_802056B8
 void fn_802056B8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80205804 (108 bytes): fn_80205804
 void fn_80205804() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80205870 (144 bytes): fn_80205870
 void fn_80205870() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80205900 (12 bytes): fn_80205900
-void fn_80205900() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020590C (60 bytes): fn_8020590C
-void fn_8020590C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+float fn_80205900(int argument0, float number1) {
+    lbl_802A7FC4 = argument0;
+    return number1;
 }
 
-extern "C" {
-// 0x80205948 (36 bytes): fn_80205948
-void fn_80205948() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+void fn_8020590C(Argument0_fn_8020590C* argument0, Argument1_fn_8020590C* argument1) {
+    if (lbl_802A7FA0 == 1) {
+        argument0->field0 = lbl_8031FE0C.field0;
+        argument1->field0 = lbl_8031FE0C.field4;
+        return;
+    }
+    argument0->field0 = 0;
+    argument1->field0 = 0;
 }
 
-extern "C" {
-// 0x8020596C (72 bytes): fn_8020596C
+void fn_80205948(int argument0, int argument1) {
+    if (lbl_802A7FA0 != 1) {
+        return;
+    }
+    lbl_802A7FA8 = argument0;
+    lbl_802A7FAC = argument1;
+}
+
 void fn_8020596C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-// 0x802059B4 (20 bytes): PS2_MPEG::SetOrigin
-void PS2_MPEG::SetOrigin() {
-    // MPEG video origin offset
+    // not written yet
 }
 
-extern "C" {
-// 0x802059C8 (308 bytes): fn_802059C8
+void sym_PS2_MPEG_SetOrigin() {
+    // not written yet
+}
+
 void fn_802059C8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80205AFC (1096 bytes): fn_80205AFC
 void fn_80205AFC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80205F44 (172 bytes): fn_80205F44
 void fn_80205F44() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80205FF0 (136 bytes): fn_80205FF0
 void fn_80205FF0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206078 (336 bytes): fn_80206078
 void fn_80206078() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802061C8 (184 bytes): fn_802061C8
 void fn_802061C8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206280 (212 bytes): fn_80206280
 void fn_80206280() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206354 (436 bytes): fn_80206354
 void fn_80206354() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206508 (248 bytes): fn_80206508
 void fn_80206508() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206600 (616 bytes): fn_80206600
 void fn_80206600() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206868 (900 bytes): fn_80206868
 void fn_80206868() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206BEC (428 bytes): fn_80206BEC
 void fn_80206BEC() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206D98 (284 bytes): fn_80206D98
 void fn_80206D98() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80206EB4 (88 bytes): fn_80206EB4
-void fn_80206EB4() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80206F0C (16 bytes): fn_80206F0C
+float fn_80206EB4() {
+    fn_80031A3C();
+    int value14 = fn_80032A14();
+    if (lbl_802A80DC != 0) {
+        fn_8014E46C(lbl_802A80DC);
+    }
+    float value34 = fn_80032A3C(value14);
+    lbl_802A80D8 = 0;
+    return value34;
+}
+
 void fn_80206F0C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    lbl_8031EE25 = 1;
 }
 
-extern "C" {
-// 0x80206F1C (16 bytes): fn_80206F1C
 void fn_80206F1C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x80206F2C (104 bytes): fn_80206F2C
-void fn_80206F2C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    lbl_8031EE25 = 0;
 }
 
-extern "C" {
-// 0x80206F94 (148 bytes): fn_80206F94
+int fn_80206F2C(int argument0) {
+    int value18 = lbl_8031ED80.field332;
+    int value1c = lbl_8031ED80.field336;
+    int value20 = lbl_8031ED80.field340;
+    int value24 = lbl_8031ED80.field156;
+    int value54r3;
+    if (fn_802193F0(argument0, value18, value1c, value20, value24) != 0) {
+        value54r3 = 0;
+    } else {
+        lbl_8031ED80.field344 = *reinterpret_cast<int*>(reinterpret_cast<char*>(&lbl_8031ED80.field216) + lbl_8031ED80.field180 * 12);
+        value54r3 = 1;
+    }
+    return value54r3;
+}
+
 void fn_80206F94() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80207028 (68 bytes): fn_80207028
 void fn_80207028() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020706C (76 bytes): fn_8020706C
 void fn_8020706C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
-}
-
-extern "C" {
-// 0x802070B8 (40 bytes): fn_802070B8
-void fn_802070B8() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802070E0 (32 bytes): fn_802070E0
-void fn_802070E0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+float fn_802070B8() {
+    if (lbl_8031ED80.field160 != 0) {
+        return lbl_8031ED80.field76;
+    }
+    return 0.0f;
 }
 
-extern "C" {
-// 0x80207100 (432 bytes): fn_80207100
+int fn_802070E0() {
+    if (lbl_8031ED80.field160 == 0) {
+        return 0;
+    }
+    return lbl_8031ED80.field80;
+}
+
 void fn_80207100() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x802072B0 (1260 bytes): fn_802072B0
 void fn_802072B0() {
-    // World combat encounter, mascot interaction, and arena behavior tail
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8020779C (476 bytes): fn_8020779C
 void fn_8020779C() {
-    // World combat encounter, mascot interaction, and arena behavior tail
+    // not written yet
 }
 }
-

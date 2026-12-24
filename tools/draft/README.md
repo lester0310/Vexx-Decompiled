@@ -41,7 +41,11 @@ Indexed updates, jump tables, some nested loops and loop exits, and functions of
 
 ## State on 2026-12-24
 
-The runs over all incomplete units found about 650 new functions (instructions only). `--write` put 542 of them in `src/` on the same day. Known problems:
+`--write` made the sources of 19 suites (685 more functions equal in `report.json`). A unit can be written again after a change of the tool:
+matched functions are never lost, because the write is refused.
 
-- `actor_hierarchy_behavior_suite` and `scene_particles_link_events_suite` give no result within the 90-second limit.
-- `scene_level_management_suite` runs, but finds 0 functions. An earlier version of the tool found 41, so this is a regression.
+- `actor_hierarchy_behavior_suite`: almost nothing matches yet; its functions need forms that the tool does not try.
+- Units with code by hand (`engine_audio_render_context_suite`, `enemies_csliph_ctiktok_combat`, `enemies_cghost_cyabuguard_combat`): the drafts find
+  about 40 more functions there, which must be moved by hand from `build/draft/<unit>.json`.
+- Before you write a unit again, delete its table in `tools/sym_fixups.json`, build the object, then make the table from the
+  `rename` list in `build/draft/<unit>.write.json`.

@@ -23,11 +23,7 @@ struct Argument0_fn_8007E70C;
 struct Argument0_fn_8007EABC;
 struct Argument0_fn_8007EB28;
 
-struct Data_lbl_802AA000 {
-    int field0;
-};
-
-struct Data_lbl_802AA0A0 {
+struct Data_lbl_802AA050 {
     int field0;
 };
 
@@ -35,7 +31,11 @@ struct Data_lbl_802A9FB0 {
     int field0;
 };
 
-struct Data_lbl_802AA050 {
+struct Data_lbl_802AA0A0 {
+    int field0;
+};
+
+struct Data_lbl_802AA000 {
     int field0;
 };
 
@@ -44,25 +44,25 @@ struct Local8_fn_8007EB28 {
     char unknown4[4];
 };
 
+struct Local8_PlayAudioObject__13CSoundManagerFPvi {
+    int field0;
+};
+
 struct Argument0_fn_8007DDA8 {
     char unknown0[8];
     int field8;
-};
-
-struct Local8_PlayAudioObject__13CSoundManagerFPvi {
-    int field0;
 };
 
 struct Local12_PlayAudioObject__13CSoundManagerFPvi {
     int field0;
 };
 
-struct Argument0_fn_8007D188 {
+struct Argument0_fn_8007CAF8 {
     char unknown0[32];
     int field32;
 };
 
-struct Argument0_fn_8007CAF8 {
+struct Argument0_fn_8007D188 {
     char unknown0[32];
     int field32;
 };

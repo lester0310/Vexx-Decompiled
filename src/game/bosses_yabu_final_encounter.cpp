@@ -24,11 +24,19 @@ struct Result___nw__FUi;
 struct Enemy;
 struct Enemy324;
 
-struct Data_lbl_8031EB48 {
+struct Data_lbl_802823A8 {
     int field0;
 };
 
-struct Data_lbl_802823A8 {
+struct Data_lbl_802BE838 {
+    int field0;
+};
+
+struct Data_lbl_802823A0 {
+    int field0;
+};
+
+struct Data_lbl_8031EB58 {
     int field0;
 };
 
@@ -40,19 +48,11 @@ struct Data_lbl_8028246C {
     int field0;
 };
 
-struct Data_lbl_8031EB58 {
-    int field0;
-};
-
 struct Data_lbl_80282420 {
     int field0;
 };
 
-struct Data_lbl_802BE838 {
-    int field0;
-};
-
-struct Data_lbl_802823A0 {
+struct Data_lbl_8031EB48 {
     int field0;
 };
 
@@ -81,13 +81,6 @@ struct Result_cl__Ct8safe_ptr1Z6CActor {
     int field1600;
 };
 
-struct Argument0_fn_801BDDC4 {
-    char unknown0[88];
-    int field88;
-    char unknown92[1276];
-    char field1368[4];
-};
-
 struct Argument0_fn_801BDA40 {
     char unknown0[88];
     int field88;
@@ -96,6 +89,13 @@ struct Argument0_fn_801BDA40 {
 };
 
 struct Argument0_fn_801BFFBC {
+    char unknown0[88];
+    int field88;
+    char unknown92[1276];
+    char field1368[4];
+};
+
+struct Argument0_fn_801BDDC4 {
     char unknown0[88];
     int field88;
     char unknown92[1276];
@@ -553,10 +553,10 @@ int fn_80254E8C(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(Data_lbl_8031EB58*, int);
 }
 
+inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 inline int Enemy::HasNo324() const { return field324 == 0; }
 inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
-inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 
 extern "C" {
 void fn_801BD6E4(Enemy* self) {

@@ -17,11 +17,11 @@ struct Result___nw__FUi;
 struct Enemy;
 struct Enemy324;
 
-struct Data_lbl_80284578 {
+struct Data_lbl_80284514 {
     int field0;
 };
 
-struct Data_lbl_802C2ED8 {
+struct Data_lbl_80284580 {
     int field0;
 };
 
@@ -29,11 +29,11 @@ struct Data_lbl_8028451C {
     int field0;
 };
 
-struct Data_lbl_80284514 {
+struct Data_lbl_802C2ED8 {
     int field0;
 };
 
-struct Data_lbl_80284580 {
+struct Data_lbl_80284578 {
     int field0;
 };
 
@@ -277,10 +277,10 @@ void fn_8020D0B0(int, int);
 float x_MinAngleDiff__Fff(float, float);
 }
 
-inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 inline int Enemy::HasNo324() const { return field324 == 0; }
 inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
 inline float Enemy::Get324_16() const { return HasNo324() ? 0.0f : field324->field16; }
+inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
 
 extern "C" {
 void fn_801CF960(Enemy* self) {

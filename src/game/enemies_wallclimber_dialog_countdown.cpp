@@ -1,9 +1,10 @@
 // Vexx (GJXP51): enemies_wallclimber_dialog_countdown
-// 10 of 42 functions written. The others are empty stubs.
+// 11 of 42 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
 
+struct Data_lbl_8031ECF4;
 struct Argument0_fn_801E968C;
 struct Enemy;
 struct Enemy88;
@@ -15,6 +16,12 @@ struct Argument0_fn_801E968C {
 struct Enemy88 {
     char unknown0[44];
     int field44;
+};
+
+struct Data_lbl_8031ECF4 {
+    float field0;
+    float field4;
+    float field8;
 };
 
 struct Enemy {
@@ -32,6 +39,7 @@ struct Enemy {
 };
 
 extern "C" {
+extern Data_lbl_8031ECF4 lbl_8031ECF4;
 extern int lbl_8031ED04;
 void sym_CWallClimber_SetCollision(Argument0_fn_801E968C*, int);
 int fn_801E87E0(Argument0_fn_801E968C*, int, int, int);
@@ -149,8 +157,16 @@ void fn_801E8C94() {
     // not written yet
 }
 
-void fn_801E92B8(int, int) {
-    // not written yet
+void fn_801E92B8(int argument0, int argument1) {
+    if (argument1 != 65535) {
+        return;
+    }
+    if (argument0 == 0) {
+        return;
+    }
+    lbl_8031ECF4.field0 = 0.0f;
+    lbl_8031ECF4.field4 = 1.0f;
+    lbl_8031ECF4.field8 = 0.0f;
 }
 
 void sym_CWallClimber_Normal() {

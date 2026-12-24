@@ -8,7 +8,7 @@ OPP={'<':'>=','>=':'<','>':'<=','<=':'>','==':'!=','!=':'=='}
 IDENT=re.compile(r'[A-Za-z_]\w*$')
 class Types:
     """what is known about the memory of a unit: struct id -> offset -> Counter of kinds"""
-    def __init__(s): s.f=defaultdict(lambda:defaultdict(Counter)); s.ptr={}; s.glob=defaultdict(Counter); s.ext={}; s.slots={}; s.slotn=defaultdict(Counter);s.gsig=defaultdict(set);s.size={};s.step={};s.ops=set();s.ren={};s.par=defaultdict(lambda:defaultdict(Counter))
+    def __init__(s): s.f=defaultdict(lambda:defaultdict(Counter)); s.ptr={}; s.glob=defaultdict(Counter); s.ext={}; s.slots={}; s.slotn=defaultdict(Counter);s.gsig=defaultdict(set);s.size={};s.step={};s.addr=set();s.ops=set();s.ren={};s.par=defaultdict(lambda:defaultdict(Counter))
 class Fn:
     def __init__(s,name,code,T,selfs,opts):
         s.n=name;s.c=code;s.T=T;s.vsid={};s.selfs=selfs;s.o=opts;s.mat=set();s.unit=None
@@ -55,7 +55,7 @@ class Fn:
             if len(s.mat)==m: return out
         raise Bail('unstable')
     def once(s):
-        s.frame();c=s.c;s.ix={i.a:n for n,i in enumerate(c)};s.S=flow(c)
+        s.frame();c=s.c;s.work=6*len(c)+200;s.ix={i.a:n for n,i in enumerate(c)};s.S=flow(c)
         s.loops={};s.wloops={};s.ctx=[];s.ld=set()
         for n,x in enumerate(s.S):
             for t in list(x):
@@ -453,6 +453,8 @@ class Fn:
         s.stmts=out
         if not isinstance(s.stores,list) or n==0: s.stores=[]
         while True:
+            s.work-=1
+            if s.work<0: raise Bail('too many paths')
             if n==stop: return st
             if n in s.loops and n not in s.ld: st,n=s.loop(st,n,out);continue
             if n in s.wloops: st,n=s.wloop(st,n,out);continue

@@ -34,7 +34,17 @@ def comp(text,tag):
     if os.path.exists(b): os.remove(b)
     w=[a if x==f'src/game/{U}.cpp' else b if x==f'build/GJXP51/src/game/{U}.o' else x for x in shlex.split(CMD) if x not in('-MMD','-mps-float')]
     if PS[0]: w.insert([i for i,x in enumerate(w) if x.endswith('ngccc.exe')][0]+1 if any(x.endswith('ngccc.exe') for x in w) else -1,'-mps-float')
-    r=subprocess.run(w,capture_output=True,text=True,timeout=100);return (b if os.path.exists(b) else None),r.stderr+r.stdout
+    r=subprocess.run(w,capture_output=True,text=True,timeout=100);
+    # a crash of the compiler leaves an object without functions
+    if os.path.exists(b) and re.search(r'(?m)^(void|int|float|\w+\*?) \w+\([^;]*\) \{$',text) and not score.score(b): os.remove(b);return None,'CRASH'
+    return (b if os.path.exists(b) else None),r.stderr+r.stdout
+def crashers(head,txt,tag):
+    """functions that crash the compiler, found by halving"""
+    def go(ns):
+        if not ns or comp(head+'\n'.join(txt[n] for n in ns)+'}\n',tag)[1]!='CRASH': return set()
+        if len(ns)==1: return set(ns)
+        h=len(ns)//2; return go(ns[:h])|go(ns[h:])
+    return go(list(txt))
 # functions whose r3 is the object of the unit
 selfs=set()
 for n,c in F.items():
@@ -98,7 +108,8 @@ def attempt(k,opts):
         src+='}\n';o,err=comp(src,k)
         if o: break
         L=[int(m[1]) for m in re.finditer(r'\.cpp:(\d+): (?!warning)',err)]
-        hit={n for n,(a,b) in ln.items() for l in L if a<=l<=b}
+        hit={n for n,(a,b) in ln.items() for l in L if a<=l<=b} if err!='CRASH' else crashers(head,txt,f'c{k}')
+        if err=='CRASH' and hit and k==0: print('crash',sorted(hit)[:5])
         if not hit:
             print('head error',k,[l for l in err.splitlines() if re.search(r'cpp:\d+:',l)][:4] or err[-300:]);break
         if rnd<2 and k==0: print('compile',[l.split('.cpp:')[-1][:150] for l in err.splitlines() if re.search(r'cpp:\d+: (?!warning|In)',l)][:5])
@@ -124,7 +135,7 @@ TREE={}
 def search(rounds=60):
     cand={}
     for n in F:
-        if n in allg or n in DONE: continue
+        if n in allg or n in DONE and not A.write: continue
         for k,g,r,txt,X in R:
             if n in r and n in txt and X:
                 d=dist(RET[n],r[n])

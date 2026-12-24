@@ -57,7 +57,7 @@ class Out:
         """text before the member name"""
         while base.k=='addk': base=base.a[0]
         if base.k=='saddr': i,_=f.sid(base);s.need.add(i);return 'local'+i.split('@')[2]+'.'
-        if base.k=='gaddr': s.needg.add(('A',base.a[0])); return s.gname(base.a[0])+'.'
+        if base.k=='gaddr': s.needg.add(('A',base.a[0]));s.T.addr.add(base.a[0]); return s.gname(base.a[0])+'.'
         x,t=s.e(base,f); i,_=f.sid(base)
         want='*'+i; s.need.add(i)
         if t!=want: x=f'static_cast<{s.name(i)}*>({x})' if t=='*' else f'reinterpret_cast<{s.name(i)}*>({x})'
@@ -97,14 +97,16 @@ class Out:
             t=e.t
             if t=='int' and len(e.a)>1 and e.a[1] and s.T.f.get(e.a[1]): t='*'+e.a[1]
             return e.a[0],f.vt.setdefault(e.a[0],t)
-        if k=='gld': s.needg.add(('G',e.a[0])); return s.gname(e.a[0]),s.gtype(e.a[0])
+        if k=='gld':
+            if e.a[0] in s.T.addr: return s.both(e.a[0],e.t)
+            s.needg.add(('G',e.a[0])); return s.gname(e.a[0]),s.gtype(e.a[0])
         if k=='gaddr':
             sym=e.a[0]; m=re.search(r'([0-9A-F]{8})$',sym);sec,by=image(int(m[1],16),200) if m else (None,b'')
             if sec=='.rodata' and by and 0 in by:
                 z=by[:by.index(0)]
                 if z and all(32<=c<127 or c in(9,10) for c in z) and len(z)>1: return '"'+z.decode().replace('\\','\\\\').replace('"','\\"').replace('\n','\\n').replace('\t','\\t')+'"','*C'
             if sym in SIG: s.needf.add(sym); return f'reinterpret_cast<int>({s.sym(sym)})','int'
-            s.needg.add(('A',sym)); return '&'+s.gname(sym),'*A_'+sym
+            s.needg.add(('A',sym)); s.T.addr.add(sym); return '&'+s.gname(sym),'*A_'+sym
         if k=='this': return 'this','*'+e.a[0]
         if k=='ldx':
             x,t=s.e(e.a[0],f);y=e.a[1];sz=SZ[e.t];sh={4:2,2:1,1:0}[sz];s.sid_x(e,f)
@@ -268,6 +270,14 @@ class Out:
         for o,k in s.T.f[i].items():
             if 'vtab' in k: return o
         return None
+    def both(s,g,kind):
+        """a global that is used by address and by value"""
+        s.T.f['A_'+g][0][kind]+=1;s.needg.add(('A',g));s.need.add('A_'+g)
+        t=s.ftype('A_'+g,0);n=f'{s.gname(g)}.field0'
+        base=t if t[0]!='*' else 'int'
+        if base!=kind and not({base,kind}<={'uchar','char'} or {base,kind}<={'short','ushort'} or {base,kind}<={'int','uint'}):
+            n+={'float':'f','int':'i','short':'s','ushort':'s','uchar':'b','char':'b'}[kind];t=kind
+        return n,t
     def gtype(s,g):
         if s.T.f.get('G_'+g): return '*G_'+g
         return s.T.glob[g].most_common(1)[0][0] if s.T.glob[g] else 'int'
@@ -321,7 +331,9 @@ class Out:
             elif k=='sx':
                 z=N('ldx',x[3],[x[1],x[2]],None);l,t=s.e(z,f);v,tv=s.e(x[4],f);L.append(P+f'{l} = {s.co(v,tv,t)};')
             elif k=='g':
-                s.needg.add(('G',x[1]));t=s.gtype(x[1]);v,tv=s.e(x[3],f);L.append(P+f'{s.gname(x[1])} = {s.co(v,tv,t)};')
+                if x[1] in s.T.addr: l,t=s.both(x[1],x[2])
+                else: s.needg.add(('G',x[1]));l,t=s.gname(x[1]),s.gtype(x[1])
+                v,tv=s.e(x[3],f);L.append(P+f'{l} = {s.co(v,tv,t)};')
             elif k=='e': L.append(P+s.e(x[1],f)[0]+';')
             elif k=='?':
                 if not f.used[x[2]]: L.append(P+s.e(x[1],f)[0]+';')
@@ -435,7 +447,9 @@ class Out:
                 rs=[r for r in ARGS if r in s.T.gsig.get(fn,())];t=s.rtype(fn)
                 g=[int(x[1:]) for x in rs if x[0]=='r'];h=[int(x[1:]) for x in rs if x[0]=='f']
                 rs=(['r%d'%k for k in range(3,max(g)+1)] if g else [])+(['f%d'%k for k in range(1,max(h)+1)] if h else [])
-            ps=[];
+            va=s.T.par.get(fn,{}).get('...')
+            if va and fn not in s.fns: rs=[r for r in rs if sum(s.T.par[fn][r].values())>=va[1]]
+            ps=[]
             for r in rs:
                 q=s.ptype(fn,r)
                 if q in('*O','*F'): q='*'
