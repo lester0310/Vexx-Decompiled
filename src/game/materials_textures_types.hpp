@@ -93,6 +93,8 @@ public:
 
 struct vector2 {
     float x, y;
+    vector2() {}
+    vector2(float x_, float y_) : x(x_), y(y_) {}
     void Set(float x_, float y_) {
         x = x_;
         y = y_;
@@ -482,7 +484,6 @@ public:
 return i < stageCount ? stages[i] : 0;
     }
     bool HasBlendMode(int mode) const { return blendMode == mode; }
-    bool ComesBefore(const CBaseMaterial* other) const { return sortKey < other->sortKey; }
     bool HasFlag(uint mask) const { return (flags & mask) != 0; }
 };
 
@@ -528,7 +529,6 @@ public:
     signed char unknown75;
     int unknown76[3];
 
-    bool ComesBefore(const CDeferredClient* other) const { return order < other->order; }
     void Begin(const CDeferredRenderBase* renderer_) {
         next = 0;
         renderer = renderer_;

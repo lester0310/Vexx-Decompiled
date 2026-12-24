@@ -267,10 +267,7 @@ void CBaseTexture::Activate(int stage, float time, const CAnimTimer* animation, 
 }
 
 // 0x80071FCC (116 bytes)
-CBaseTextureStage::CBaseTextureStage() {
-    texture = -1;
-    bias = 1.0f;
-    scale.Set(1.0f, 1.0f);
+CBaseTextureStage::CBaseTextureStage() : texture(-1), bias(1.0f), scale(1.0f, 1.0f) {
     InitializeFlags();
 }
 
@@ -558,35 +555,42 @@ void CMaterialManager::DeferredEnd() {
     if (client->alpha >= 0.003921569f && material->HasFlag(2048)) {
         CDeferredClient** list;
         if (!material->HasBlendMode(2) && !material->HasBlendMode(1) && client->alpha >= 1.0f && !(client->flags & 2)) {
-            list = &material->opaqueClients;
-            if (!material->opaqueClients) {
+            CDeferredClient** first = &material->opaqueClients;
+            if (!*first) {
                 CBaseMaterial** place = &opaqueMaterials;
-                while (*place && (*place)->ComesBefore(material))
+                int key = material->sortKey;
+                while (*place && (*place)->sortKey < key)
                     place = &(*place)->nextOpaque;
                 material->nextOpaque = *place;
                 *place = material;
             }
+            list = first;
         } else {
-            list = &material->transparentClients;
-            if (!material->transparentClients) {
+            CDeferredClient** first = &material->transparentClients;
+            if (!*first) {
                 CBaseMaterial** place = &transparentMaterials;
-                while (*place && (*place)->ComesBefore(material))
+                int key = material->sortKey;
+                while (*place && (*place)->sortKey < key)
                     place = &(*place)->nextTransparent;
                 material->nextTransparent = *place;
                 *place = material;
             }
             if (material->blendMode == 1 && client->alpha >= 1.0f)
                 client->unknown16 = 1;
+            list = first;
             minimumOrder = x_min(minimumOrder, client->order);
         }
-        while (*list && (*list)->ComesBefore(client))
-            list = &(*list)->next;
+        CDeferredClient* next = *list;
+        while (next && next->order < client->order) {
+            list = &next->next;
+            next = *list;
+        }
         client->next = *list;
         *list = client;
     } else
         clientCount = x_max(0, clientCount - 1);
-    clientMaterial = -1;
     client = 0;
+    clientMaterial = -1;
 }
 
 // 0x80073E90 (292 bytes)
