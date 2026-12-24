@@ -57,3 +57,5 @@ The score counts functions with equal instructions, relocations masked. Every co
   - Earlier approvals of the same kind: `phase` in `player_claw_slash`, `level` in `snapshot_filter_reset`, `pairs` in `light_manager`.
   - The function moves a slide in and out of the screen; case 0 is "hidden". The line runs no instructions, and a port can drop it.
   - The missing reference at 0x801E6EDC is in `add_relocations`.
+- 2026-12-24: `fn_801E87E0`, 60 more forms: six of `CanHold(hit)` (default value, `||`, `?:`) with ten of the last comparison (two arms, named `bool`, inline functions, `!(a < b)`). Best stays the
+  source as it is (6 places without branch offsets). A default value or `||` in `CanHold(hit)` gives 9. None makes the copy from `r3`.
