@@ -826,7 +826,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
 
     int HasMode() const { return mode.object ? 1 : 0; }
-    int CurrentMode() const { return mode.object ? mode->current : 0; }
+    int CurrentMode() const { return LacksMode() ? 0 : mode->current; }
     const ModeInfo* CurrentModeInfo() const {
         if (!LacksMode()) return mode->info;
         return 0;

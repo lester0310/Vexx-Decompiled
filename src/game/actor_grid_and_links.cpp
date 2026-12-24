@@ -493,11 +493,6 @@ void fn_800CD740(Actor* self, CMachineConnection* connection) {
 void SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi() {
 }
 
-inline void RememberPlaces(CMachineConnection& connection, Actor& actor) {
-    connection.position = actor.position;
-    connection.SetAngles(actor.GetAngles());
-}
-
 // 0x800CE2AC (284 bytes): ConstrainByFormulaConnection(CActor&, CMachineConnection&, float)
 void fn_800CE2AC(Actor& actor, CMachineConnection& connection, float time) {
     Actor* other = connection.other;
@@ -507,7 +502,8 @@ void fn_800CE2AC(Actor& actor, CMachineConnection& connection, float time) {
     constraint.Write(other, connection.otherPosition);
     if (constraint.kind != 2) {
         connection.otherPosition = other->position;
-        RememberPlaces(connection, actor);
+        connection.position = actor.position;
+        connection.angles = actor.GetAngles();
     }
 }
 
@@ -627,7 +623,8 @@ void fn_800CFA18(Actor* self) {
             if (connection->constraint.kind != 2) {
                 Actor* other = connection->other;
                 connection->otherPosition = other->position;
-                RememberPlaces(*connection, *self);
+                connection->position = self->position;
+                connection->angles = self->GetAngles();
             }
         }
     }
