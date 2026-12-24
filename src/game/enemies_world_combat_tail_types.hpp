@@ -72,8 +72,6 @@ struct color {
 };
 struct GXColor {
     u8 r, g, b, a;
-    GXColor() {}
-    GXColor(u8 red, u8 green, u8 blue, u8 alpha) : r(red), g(green), b(blue), a(alpha) {}
 };
 struct GXColorS10 {
     short r, g, b, a;
@@ -215,6 +213,10 @@ int strcmp_(const char*, const char*) __asm__("fn_8003C638");
 int THPInit() __asm__("fn_802208B8");
 int THPVideoDecode(void*, void*, void*, void*, void*) __asm__("fn_802193F0");
 uint THPAudioDecode(short*, u8*, int) __asm__("fn_80220930");
+struct THPFrameHeader {
+    uint nextSize, previousSize;
+    uint sizes[1];              // one for each component
+};
 struct GXRenderModeObj {
     int mode;
     u16 fbWidth;                // 4
@@ -404,9 +406,10 @@ public:
     CBaseTexture* GetTexture(int i) const { return i >= 0 && i < textureCount ? textures[i] : 0; }
     void ApplyAlpha(int material, float value) {
         if (material >= 0 && material <= materialCount) {
+            CPS2MaterialManager* manager = (CPS2MaterialManager*)_g_pMaterialManager;
             alphaChanged = 1;
             alpha = value;
-            u8 test = (u8)(int)(((CPS2MaterialManager*)_g_pMaterialManager)->alpha * 160.0f);
+            u8 test = (u8)(int)(manager->alpha * 160.0f);
             fn_80013FC4(13);
             fn_800142B8(0);
             CPS2Material* m = (CPS2Material*)materials[material];
@@ -641,7 +644,7 @@ struct THPAudioInfo {
 struct THPReadBuffer {
     u8* data;
     int frameNumber;                        // 4
-    int isValid;                            // 8
+    volatile int isValid;                            // 8
 };
 struct THPAudioBuffer {
     short* buffer;
