@@ -910,9 +910,10 @@ void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3
             exitChunk__3IffFv(iff);
             x_sprintf__FPcPCce(message, "This static mesh is out of date: %s (version: %5.2f != %5.2f)", iff->name, version, 1.6f);
         }
-        int type = isSkybox ? 4 : 1;
-        lbl_8031ED6C = type;
-        self->field196 = type;
+        if (isSkybox)
+            self->field196 = lbl_8031ED6C = 4;
+        else
+            self->field196 = lbl_8031ED6C = 1;
         if (seekForm__3IffFPCci(iff, "MTRL", 0)) {
             MATERIALS->LoadMaterials(iff, self, 0, self, self->field196, reinterpret_cast<char*>(self) + 56);
             exitForm__3IffPointer(iff);
