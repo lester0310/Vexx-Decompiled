@@ -3,6 +3,20 @@
 // Built with -mps-float.
 #include "game/enemies_predators.hpp"
 
+inline int EndOf(const NavLink* link) { return link->to; }
+// The other end of a link picked by chance; not the way back, unless there is no other.
+inline int NodeByChance(const Predator* self, const LinkList& links, int count) {
+    while (true) {
+        NavLink* link = CNavData_GetLink(self->nav, links.items[x_rand2(0, count - 1)]);
+        if (((self->lastNode == link->from && self->nextNode == EndOf(link))
+             || (self->nextNode == link->from && self->lastNode == link->to)) && count != 1)
+            continue;
+        if (self->nextNode == link->from)
+            return link->to;
+        return link->from;
+    }
+}
+
 extern "C" {
 int fn_801D6F94(Creature* self, TextFileParser* parser) {
     int parsed = 0;
@@ -575,20 +589,15 @@ void fn_801D97F8(Predator* self) {
     TurnTo(self, node);
     float reach = Square(node->radius);
     if (FlatDistanceSquared(self, *CNavNode_Position(node)) <= reach) {
-        int links[12];
+        LinkList links;
         int count = 0;
         NavNode* from = CNavData_GetNode(self->nav, self->nextNode);
         for (int i = 0; i < 12; ++i) {
             int link = CNavNode_GetConnection(from, i);
             if (link != -1)
-                links[count++] = link;
+                links.items[count++] = link;
         }
-        NavLink* link;
-        do {
-            link = CNavData_GetLink(self->nav, links[x_rand2(0, count - 1)]);
-        } while (((self->lastNode == link->from && self->nextNode == link->to)
-                  || (self->nextNode == link->from && self->lastNode == link->to)) && count != 1);
-        int next = self->nextNode == link->from ? link->to : link->from;
+        int next = NodeByChance(self, links, count);
         self->lastNode = self->nextNode;
         self->nextNode = next;
     }

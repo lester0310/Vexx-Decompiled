@@ -34,6 +34,7 @@ struct NavLink {
     int words[2];
     int from, to;                   // 8: node numbers
 };
+struct LinkList { int items[12]; };
 struct NavData;
 struct Reach { float nearest, farthest; };
 struct BoneChain { int words[23]; };
