@@ -1,4 +1,22 @@
 {
+ "morph_resource_manager.o": [
+  [
+   "_vt.6CMorph",
+   "lbl_802AA9C8"
+  ],
+  [
+   "IsEmptySizes",
+   "CPrecisePathFollower::IsEmpty"
+  ],
+  [
+   "__3Iffi",
+   "__ct__3IffFi"
+  ],
+  [
+   "_._3Iff",
+   "fn_800B3C48"
+  ]
+ ],
  "bit_array.o": [
   [
    "Init__9CBitArrayii",
