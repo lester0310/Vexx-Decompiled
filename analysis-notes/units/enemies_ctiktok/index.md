@@ -2,7 +2,7 @@
 unit: game/enemies_ctiktok
 symbol: enemies_ctiktok
 status: open
-score: 21/23
+score: 23/23
 updated: 2026-12-24
 levers: []
 ---
@@ -28,3 +28,9 @@ Types: `src/game/enemies_tiktok.hpp`. It has its own view of the virtual table, 
   the factor as a parameter, a reflection function, a constructor call for the copy, other places for the named normal.
 - 2026-12-24 (integration): split by constant runs into `enemies_creature_mode_choice`, `_turning`, `_movement`, `_head_bounce` (21 functions, all gates
   passed, `main.dol` SHA-1 OK) and `enemies_creature_contact` (open: `fn_801C84A0`, `fn_801C88B8`). Shared helpers are in `src/game/enemies_tiktok.hpp`.
+- 2026-12-24: **23 of 23 functions exact.**
+  - `fn_801C84A0`: `const float speed = 6.0f, time = 0.1f;` before the `if` that guards the call. The address of 0.1 is then not in the block when it is scheduled.
+  - `fn_801C88B8`: `const float kept = 0.3f;` before the two `SlowAlong` calls (parameter), and `const Vec3& normal = contact->normal;` after the copy of the motion.
+  - The unit parts changed: `enemies_creature_touch` (head bounce and `fn_801C84A0`, matched) and `enemies_creature_contact` (`fn_801C88B8`, code exact, unit open).
+    Its `double` -0.1 at 0x80284058 needs 8-byte alignment, which holds only for a section that starts at 0x80284020, and the section end is then padded to
+    8 bytes, which moves the constants of `enemies_cghost` (0x8028406C). So 0x801C8368-0x801CC49C was one file. Join the three parts when `enemies_cghost` is done.

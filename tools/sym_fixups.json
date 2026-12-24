@@ -12059,18 +12059,6 @@
    "CNavNode::Position"
   ]
  ],
- "enemies_creature_head_bounce.o": [
-  [
-   "sym_CCreature_PlayerBounceOffOfHeadEffect",
-   "CCreature::PlayerBounceOffOfHeadEffect"
-  ]
- ],
- "enemies_creature_contact.o": [
-  [
-   "sym_CCreature_PlayerBounceOffOfHeadEffect",
-   "CCreature::PlayerBounceOffOfHeadEffect"
-  ]
- ],
  "enemies_predator_types.o": [
   [
    "__builtin_new",
@@ -12107,6 +12095,12 @@
   [
    "CNavNode_Position",
    "CNavNode::Position"
+  ]
+ ],
+ "enemies_creature_touch.o": [
+  [
+   "sym_CCreature_PlayerBounceOffOfHeadEffect",
+   "CCreature::PlayerBounceOffOfHeadEffect"
   ]
  ]
 }

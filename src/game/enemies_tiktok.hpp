@@ -129,7 +129,8 @@ struct PlayerActor : CreatureTables {
     char pad612[1368];
     int attack;                     // 1980
     int attackNumber;               // 1984
-    char pad1988[232];
+    int word1988;
+    int attackRecord[57];           // 1992: INFERRED
     int bounceKind;                 // 2220
     char pad2224[1152];
     int held3376;                   // 3376
@@ -458,10 +459,10 @@ inline bool IsA(const void* type, const void* base) {
 }
 inline bool IsCreature(CreatureTables* actor) { return IsA(actor->V1(), &lbl_802A7D00); }
 inline CreatureTables* AsCreature(CreatureTables* actor) { return actor && IsCreature(actor) ? actor : 0; }
-// Turns the part of the speed along a normal around, and keeps 0.3 of it.
-inline void SlowAlong(Vec3& velocity, const Vec3& normal) {
+// Slows the part of the speed along a normal.
+inline void SlowAlong(Vec3& velocity, const Vec3& normal, float kept) {
     float speed = Dot(velocity, normal);
-    velocity += normal * (speed * 0.3f - speed);
+    velocity += normal * (speed * kept - speed);
 }
 inline bool IsAbove(const ActorBase* actor, const ActorBase* other) {
     Vec3 top = fn_800D2BEC(actor);

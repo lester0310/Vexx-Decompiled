@@ -1,8 +1,8 @@
 ---
 unit: game/enemies_world_creatures_predators
 symbol: enemies_world_creatures_predators
-status: near-match
-score: 81/82
+status: matched
+score: 82/82
 updated: 2026-12-24
 levers: []
 ---
@@ -32,3 +32,5 @@ The unit still has to be split to own its constants. The count ignores constant 
   gates passed, `main.dol` SHA-1 OK) and `enemies_predator_create` (open: the constructor `fn_801D80F0`; its last two rounds, an inline `Construct...` function
   and 400 orders of the single fields, gave nothing better than 21). In `fn_801D7A58`, `const float longest = 5.0f;` before the test puts 5.0 before the 0.0 of
   `ModeTime()`; `cmpsub.py` does not see this, only the image check does.
+- 2026-12-24: **82 of 82, all units matched.** `fn_801D80F0`: the three `Set` calls of the look angles are in an inline function of their own (`SetLookLimits(Look&)`),
+  the mouth point stays outside it.
