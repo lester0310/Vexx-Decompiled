@@ -277,7 +277,7 @@ void fn_801FF9EC(CPS2MaterialManager* self, int opaque, int transparent) {
 void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int pass) {
     CPS2ShadowManager* shadows = self->Shadows();
     CBaseMaterial* m = self->GetMaterial(material);
-    int clients = transparent ? m->transparentClients : m->opaqueClients;
+    CDeferredClient* clients = transparent ? m->transparentClients : m->opaqueClients;
     if (!clients)
         return;
     if (!self->IsUsable(material))
