@@ -12,13 +12,14 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
+- [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] emit_shape_tri | 99.5% | 25/27 fn | 5.2 KB | next: `fn_8008CBE8` 99.5% (2.1 KB) | PS2 name: `CEmit::ShapeSphereEdge` (high) | blocked: register-schedule
-- [ ] part_def | 99.3% | 16/17 fn | 3.7 KB | next: `fn_800946F4` 97.7% (1.1 KB) | PS2 name: `CPartDef::CPartDef` (high) | blocked: cse-address
-- [ ] render_particle_table | 99.2% | 15/16 fn | 3.5 KB | next: `fn_800A5220` 88.8% (240 B) | PS2 name: `CRenderParticleTable::Render3DParticles` (high) | blocked: register-schedule
-- [ ] widget | 91.4% | 42/52 fn | 16.3 KB | next: `fn_800EF804` 98.8% (424 B) | PS2 name: `CWidget::Initialize` (high)
-- [ ] actor_grid_setup | 63.3% | 9/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
-- [ ] skeleton | 45.0% | 24/27 fn | 20.8 KB | next: `fn_800F6FA8` 0.2% (2.3 KB)
-- [ ] engine_camera_mesh_transform_suite | 41.5% | 86/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
+- [ ] widget | 98.9% | 48/52 fn | 16.3 KB | next: `fn_800F1674` 98.0% (888 B) | PS2 name: `CWidget::FinalizeY` (medium)
+- [ ] actor_type_data | 97.8% | 24/29 fn | 11.1 KB | next: `fn_800D9878` 99.9% (1.0 KB) | PS2 name: `CActorTypeInfo::~CActorTypeInfo` (high)
+- [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
+- [ ] portal | 51.3% | 65/71 fn | 22.7 KB | next: `fn_800E276C` 95.2% (260 B) | PS2 name: `CPortal::FindTargetActor` (high)
+- [ ] engine_camera_mesh_transform_suite | 43.3% | 90/198 fn | 28.9 KB | next: `fn_802418D8` 100.0% (108 B) | PS2 name: `CActorTypeInfo::CModeInformation::~CModeInformation` (low)
+- [ ] region | 30.7% | 32/33 fn | 12.8 KB | next: `ApplyTo__7CRegionFR6CActorfR7vector3f` 0.0% (8.9 KB)
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
@@ -53,9 +54,3 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_ctiktok | 0.7% | 0/23 fn | 12.0 KB | next: `fn_801C63F4` 2.0% (196 B) | PS2 name: `CCreature::EnterTauntOrNextBestMode` (low)
 - [ ] enemies_csnuffle | 0.7% | 0/23 fn | 12.1 KB | next: `fn_801C356C` 3.6% (112 B)
 - [ ] actor_hierarchy_behavior_suite | 0.5% | 0/134 fn | 96.5 KB | next: `fn_800BA160` 4.0% (100 B) | PS2 name: `Trajectory::FindLaunchForTime` (high)
-- [ ] render_grids | 0.0% | 0/6 fn | 2.8 KB | next: `fn_800EC828` 0.0% (128 B) | PS2 name: `CActorGridSet::GridForRadius` (medium)
-- [ ] camera | 0.0% | 0/14 fn | 3.5 KB | next: `fn_800DD8D4` 0.0% (4 B)
-- [ ] lightning | 0.0% | 0/19 fn | 4.7 KB | next: `fn_800E1EDC` 0.0% (12 B) | PS2 name: `CLightning::SetSpawnedBranchLifetimeRange` (high)
-- [ ] actor_type_data | 0.0% | 0/29 fn | 11.1 KB | next: `fn_800DBE84` 0.0% (24 B) | PS2 name: `CActorTypeInfo::HasHotPoints` (high)
-- [ ] region | 0.0% | 0/33 fn | 12.8 KB | next: `fn_800EB310` 0.0% (8 B)
-- [ ] portal | 0.0% | 0/71 fn | 22.7 KB | next: `fn_800E73A4` 0.0% (4 B)
