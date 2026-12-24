@@ -1,4 +1,14 @@
 {
+ "level_fragments.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__16CLevelProperties",
+   "fn_80052EBC"
+  ]
+ ],
  "link.o": [
   [
    "AddConditionals__5CLink",

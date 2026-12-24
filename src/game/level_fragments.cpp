@@ -14,8 +14,41 @@ void fn_80052C50(FragmentList* self) {
 }
 
 extern "C" {
+extern char* m_EmptyData__Q25x_std6string;
+void fn_0x80226890(FragmentList* self, unsigned int size, LevelFragment* value);
+}
+
+
+// An empty string shares one global buffer.
+struct NameString {
+    char* data;
+
+    NameString() : data(m_EmptyData__Q25x_std6string) {}
+};
+
+struct NewLevelFragment {
+    void* field00;
+    NameString name;
+    NameString nickname;
+    void* field0C;
+    void* field10;
+    void* field14;
+    void* field18;
+
+    NewLevelFragment() : field00(0), field0C(0), field10(0), field14(0), field18(0) {}
+};
+
+extern "C" {
 // 0x80052CA8 (160 bytes): Add__15CLevelFragmentsFi
-void Add__15CLevelFragmentsFi() {
+LevelFragment* Add__15CLevelFragmentsFi(FragmentList* self, int number) {
+    if (number > self->size())
+        fn_0x80226890(self, number, 0);
+    LevelFragment* fragment = self->at(number - 1);
+    if (fragment == 0) {
+        fragment = reinterpret_cast<LevelFragment*>(new NewLevelFragment);
+        const_cast<LevelFragment*&>(self->at(number - 1)) = fragment;
+    }
+    return fragment;
 }
 }
 
@@ -78,9 +111,54 @@ void fn_80052E90(int initialize, int priority) {
 }
 
 extern "C" {
-// 0x80052EBC (152 bytes): fn_80052EBC
-void fn_80052EBC() {
+extern const float lbl_8025A6E8;
+extern const float lbl_8025A6EC;
+extern const float lbl_8025A6F0;
+void fn_80126170(void* self);
 }
+
+struct PropertiesPart {
+    char field0[60];
+
+    PropertiesPart() { fn_80126170(this); }
+};
+
+struct FloatVector {
+    float x, y, z;
+
+    FloatVector() {}
+    FloatVector(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+};
+
+class CLevelProperties {
+    FloatVector gravity;
+    float field12;
+    float field16;
+    int field20;
+    int field24;
+    NameString name28;
+    NameString name32;
+    int field36;
+    int field40;
+    NameString name44;
+    PropertiesPart part;        // 48
+    int field108;
+    int field112;
+
+public:
+    CLevelProperties();
+};
+
+// 0x80052EBC (152 bytes): fn_80052EBC
+CLevelProperties::CLevelProperties() {
+    field12 = field16 = 1.0f;
+    field20 = 0;
+    field24 = 0;
+    field36 = 0;
+    field40 = 0;
+    gravity.x = gravity.z = 0.0f;
+    gravity.y = -lbl_8025A6EC;
+    field108 = field112 = -1;
 }
 
 extern "C" {
