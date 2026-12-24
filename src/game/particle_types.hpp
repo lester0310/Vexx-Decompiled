@@ -735,7 +735,9 @@ public:
     int m_Word0;
     float m_TimeStep;           // 4
     float m_Time;               // 8
-    char m_Bytes12[36];
+    char m_Bytes12[28];
+    int m_SimpleParticles;      // 40: particles without an object of their own
+    int m_Word44;
     int m_Overflows;            // 48
     char m_Bytes52[12];
     float m_Gravity;            // 64
@@ -1035,6 +1037,10 @@ public:
 struct CEmitDef {
     char m_Bytes0[12];
     unsigned int m_Count;       // 12
+    char m_Bytes16[104];
+    matrix4 m_Matrix;           // 120
+
+    int IsSet(int flag) const __asm__("fn_80234880");
 };
 
 template <class T> class safe_ptr {
