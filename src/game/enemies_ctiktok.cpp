@@ -61,7 +61,7 @@ NavNode* GetNode(NavData*, int) __asm__("sym_CNavData_GetNode");
 const Vec3& NodePosition(NavNode*) __asm__("sym_CNavNode_Position");
 void fn_80076654(NavData*);
 void fn_80076604(NavData*, int);
-void fn_800756FC(NavData*, int, CreatureCore*);
+int fn_800756FC(NavData*, int, CreatureCore*);
 void fn_80075C0C(NavData*, int*, int);
 
 float fn_801C7760(CreatureCore*);
@@ -82,16 +82,24 @@ inline bool IsPlayer(const ActorBase* actor) {
 }
 
 inline bool HasTarget(const ActorTarget* target) {
-    bool set = true;
-    if (!FindsTarget(target))
-        set = false;
-    return set;
+    return FindsTarget(target) != 0;
 }
 
 inline float FlatDistance(const ActorBase* self, const Vec3& point) {
     float x = self->position.x - point.x, z = self->position.z - point.z;
     return x * x + z * z;
 }
+
+inline float ActorDistanceSquared(const ActorBase* a, const ActorBase* b) { return distanceSquared(a->Position(), b->Position()); }
+
+inline float FirstSet(float first, float second, float fallback) {
+    if (first == 0.0f)
+        first = second != 0.0f ? second : fallback;
+    return first;
+}
+
+// The height of a point above an actor.
+inline float HeightAbove(const ActorBase* actor, float height) { return fn_800D2BEC(actor).y + height; }
 
 inline int KindBit(int kind) { return 1 << (kind - 1); }
 
@@ -242,11 +250,9 @@ void fn_801C6A10(CreatureCore* self) {
         if (player && player->attack) {
             int attack = player->attack;
             int number = player->attackNumber;
-            float reach = self->dodgeReach;
-            if (reach == 0.0f)
-                reach = self->reach864 != 0.0f ? self->reach864 : 2.0f;
+            float reach = FirstSet(self->dodgeReach, self->reach864, 2.0f);
             float reachSquared = reach * reach;
-            if (attack && number != self->lastAttack && (!self->targetKinds || (self->targetKinds & KindBit(attack)))
+            if (attack && number != self->lastAttack && (!self->targetKinds || (KindBit(attack) & self->targetKinds))
                 && flatDistanceSquared(self->position, player->position) <= reachSquared
                 && Absolute(fn_800D5650(self, player)) <= 1.39626f) {
                 self->lastAttack = number;
@@ -262,8 +268,7 @@ void fn_801C6A10(CreatureCore* self) {
 // Turns toward the look point or the target.
 int fn_801C6BAC(CreatureCore* self, float time) {
     if (!lbl_802A7D04) {
-        ActorTarget* target = &self->target1368;
-        if (HasTarget(target) && self->turnScale > 0.0f) {
+        if (HasTarget(&self->target1368) && self->turnScale > 0.0f) {
             bool direct = true;
             Vec3 point;
             if (self->Setting(64) && self->path[0] != -1 && HasTarget(&self->target) && *(NavData**)((char*)self->level + 260)) {
@@ -271,7 +276,7 @@ int fn_801C6BAC(CreatureCore* self, float time) {
                 point = self->pathPoint;
             }
             if (direct)
-                point = !self->hasLookPoint ? fn_801D345C(target) : self->lookPoint;
+                point = !self->hasLookPoint ? fn_801D345C(&self->target1368) : self->lookPoint;
             float angle = fn_800D55A0(self, point);
             float turn = ClampAround(angle, 0.0f, self->V125() * self->speed * time);
             EditAngles(self).y += turn * self->turnScale;
@@ -286,7 +291,7 @@ int fn_801C6DAC(CreatureCore* self, float time) {
     if (!lbl_802A7D04 && FindsTarget(target) && fn_801CE118(self) != 0.0f && self->turnScale > 0.0f) {
         Vec3 point = fn_801D345C(target);
         if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target)))
-            point.y = fn_800D2BEC(TargetActor(*target)).y + 0.7f;
+            point.y = HeightAbove(TargetActor(*target), 0.7f);
         float angle = fn_800D56D0(self, point);
         float turn = self->turnScale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
         if (turn != 0.0f) {
@@ -346,7 +351,7 @@ float fn_801C7760(CreatureCore* self) {
     bool waiting = self->value1308 > 0.0f;
     float sight = waiting ? 0.0f : 1.0f;
     if (player && sight > 0.0f) {
-        float away = distanceSquared(self->position, player->position);
+        float away = ActorDistanceSquared(self, player);
         float angle = self->property640[1] * fn_801CC9C4(self) + self->property640[0];
         float reach = 20.0f;
         if (fn_8019837C(player))
@@ -436,8 +441,9 @@ void sym_CCreature_PickNewRetreatTarget(CreatureCore* self) {
     const Vec3& position = self->position;
     const Vec3& player = FindPlayer(self->level, 0)->position;
     Vec3 away;
-    away.x = position.x - player.x;
-    away.z = position.z - player.z;
+    float x = position.x - player.x, z = position.z - player.z;
+    away.x = x;
+    away.z = z;
     away.y = 0.0f;
     if (!Normalize(away))
         away = XAxis__6CLevelFv();
@@ -454,8 +460,8 @@ inline bool Within(float squared, float reach) { return squared <= reach * reach
 // Must the creature give up the chase and go home?
 int fn_801C7FD0(CreatureCore* self, ActorBase* other) {
     const Vec3& point = other->position;
-    float away = FlatDistance(self, point);
     bool leave = self->range.reach > 0.0f;
+    float away = FlatDistance(self, point);
     if (Within(away, Larger(self->reach864, 5.0f)))
         leave = false;
     else {
