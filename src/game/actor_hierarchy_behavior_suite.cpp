@@ -3,7 +3,18 @@
 #include "game/actor_hierarchy_behavior_suite_types.hpp"
 
 struct CVertexColor;
-struct CBox { vector3 low, high; };
+struct CBox {
+    vector3 low, high;
+    CBox() {}
+    CBox(const float* s) {
+        low.x = s[0] - s[3];
+        low.y = s[1] - s[3];
+        low.z = s[2] - s[3];
+        high.x = s[0] + s[3];
+        high.y = s[1] + s[3];
+        high.z = s[2] + s[3];
+    }
+};
 extern "C" {
 float fn_8007A82C(CActorPhysics*, const CActorPhysics*, const vector3& normal, float friction, float bounce);
 int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const CActor&);
@@ -34,6 +45,15 @@ vector3 LeftOverMovement__10CCollisionCFv(const CCollision*);
 vector3 UnitTangent__10CCollisionCFv(const CCollision*);
 void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor(CActor*, const vector3&, CActor* const*, CActor* const*);
 extern int lbl_802A62E4;  // depth of CActor::Move
+extern int lbl_802A62E8;  // depth of CActor::Turn
+int fn_8004D238(const CLevel*, CCollision&, vector3& move, const CActor*, const quaternion&, const CActorArray&);  // FindClosestSolidCollisionOnTurn
+vector3 LocalDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+void GetLeftOverMovement__10CCollisionCFR7vector3(const CCollision*, vector3&);
+const vector3& YAxis__6CLevelFv();
+float x_acos__Ff(float);
 extern int _IsDoingBaseUpdate;
 extern vector3 lbl_8030A020;  // INFERRED: speed that the base update adds
 void fn_800D8D98(void* grid, CActorArray&, const vector3&, int);
@@ -69,9 +89,6 @@ static inline vector3 RealInertia(const vector3* inertia) {
     result.y = inertia && inertia->y > 0.0f ? inertia->y : Infinity();
     result.z = inertia && inertia->z > 0.0f ? inertia->z : Infinity();
     return result;
-}
-static inline vector3 Cross(const vector3& a, const vector3& b) {
-    return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 struct SpinResult { int field0, field4, field8; };
 
@@ -531,7 +548,191 @@ void GetShoved__6CActorFRC7vector3P6CActorPC7vector3(CActor* self, const vector3
 }
 
 // 0x800C5214 (6652 bytes)
-void Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi() {
+}
+// INFERRED: a turn that goes on from `a` through `b`; the game calls it with a part of a turn as `amount`.
+static inline quaternion Blend(const quaternion& from, const quaternion& to, float amount) {
+    quaternion result;
+    quaternion a = from;
+    quaternion b = to;
+    if (a.Dot(b) <= 0.0f) b.Negate();
+    result.x = amount * (b.x - a.x) + b.x;
+    result.y = amount * (b.y - a.y) + b.y;
+    result.z = amount * (b.z - a.z) + b.z;
+    result.w = amount * (b.w - a.w) + b.w;
+    result.Normalize();
+    return result;
+}
+static inline float AngleBetween(const vector3& a, const vector3& b) {
+    float lengths = a.Length() * b.Length();
+    if (lengths == 0.0f) return 0.0f;
+    float cosine = a.Dot(b) / lengths;
+    if (cosine > 1.0f) cosine = 1.0f;
+    else if (cosine < -1.0f) cosine = -1.0f;
+    return x_acos__Ff(cosine);
+}
+static inline bool HasValue(const void* p) { return p != 0; }
+extern "C" {
+int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
+    CActor* self, const quaternion* target, const radian3* angles, CCollisionSubspace* space, int flags, CCollision* result, int* active) {
+    int hit = 0;
+    if (self->CanTurn()) {
+        if (!self->IsCollidable()) {
+            if (target) self->SetTurn(*target);
+            else if (angles) self->AddTurn(*angles);
+        } else {
+            int byQuaternion = HasValue(target);
+            if (!byQuaternion && angles->x == 0.0f && angles->y == 0.0f && angles->z == 0.0f) return 1;
+            quaternion from;
+            if (byQuaternion) from = self->turn.Quaternion();
+            else from = quaternion(self->turn.Angles());
+            quaternion inverse = from;
+            inverse.w = -inverse.w;
+            vector3 probe(10.0f, 0.0f, 10.0f);
+            vector3 local = LocalDirection__6CActorCFRC7vector3(self, probe);
+            if (active) *active = 0;
+            if (lbl_802A62E8 > 5) {
+                if (active) *active = 0;
+                return 1;
+            }
+            ++lbl_802A62E8;
+            self->RefreshIfDirty();
+            matrix4 before = self->inverse;
+            CActor* passengers[20];
+            int count = 0;
+            for (CActor* it = self->FirstPassenger(); it; it = it->NextPassenger()) {
+                if (count < 20 && it->IsCollidable()) {
+                    SetCollides__6CActorFi(it, 0);
+                    passengers[count++] = it;
+                }
+            }
+            if (self->HasSettings(4)) {
+                if (byQuaternion) self->SetTurn(*target);
+                else {
+                    radian3 now = self->turn.Angles();
+                    now.x = x_ModAngle__Ff(now.x + angles->x);
+                    now.y = x_ModAngle__Ff(now.y + angles->y);
+                    now.z = x_ModAngle__Ff(now.z + angles->z);
+                    self->SetTurn(now);
+                }
+            } else {
+                quaternion turn;
+                if (byQuaternion) turn = inverse * *target;
+                else turn.Turn(*angles);
+                quaternion whole = turn;
+                vector3 move;
+                CActorBuffer nearby;
+                CCollision collision;
+                quaternion part;
+                CActor* items[1000];
+                nearby.Attach(items, 1000);
+                CActorArray* actors = &nearby;
+                if (!space) {
+                    CBox box(&self->position.x);
+                    const CLevel* level = self->level;
+                    int mask = self->collideMask1 | self->collideMask2;
+                    if (self->flags & 32) mask |= 128;
+                    fn_8004FE84(level, *actors, box, mask);
+                } else actors = &space->Actors();
+                CActorBuffer removed;
+                CActor* removedItems[100];
+                removed.Attach(removedItems, 100);
+                int tries = 0;
+                int again;
+                float fraction;
+                do {
+                    hit = fn_8004D238(self->level, collision, move, self, turn, *actors);
+                    again = 0;
+                    if (hit) {
+                        move *= collision.fraction;
+                        fraction = collision.fraction;
+                        ++tries;
+                        hit = 1;
+                        quaternion none;
+                        none.Identity();
+                        part = Blend(none, turn, fraction);
+                        CCollisionResponse response;
+                        response.flags = flags;
+                        HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
+                            self->level, *self, *collision.target, collision, response);
+                        if (result) *result = collision;
+                        if (active) *active = response.active;
+                        if (self->IsImmovable()) {
+                            CActor* other = collision.target;
+                            if (actors->remove(other) > 0) {
+                                again = 1;
+                                removed.push_back(other);
+                            }
+                            if (other->HasFiniteMass()) {
+                                CCollisionResponse response;
+                                CCollision otherCollision;
+                                quaternion rest = Blend(none, turn, 1.0f - collision.fraction);
+                                vector3 where = UnscaledLocalPosition__6CActorCFRC7vector3(self, other->Position());
+                                vector3 place = UnscaledWorldPosition__6CActorCFRC7vector3(self, rest * where);
+                                vector3 push = place - other->Position();
+                                other->settings |= 0x80000;
+                                Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(other, push, otherCollision, response, 0);
+                                other->SetPosition(place);
+                            }
+                        } else if (flags) {
+                            vector3 left;
+                            GetLeftOverMovement__10CCollisionCFR7vector3(&collision, left);
+                            left += collision.Normal() * 0.1f;
+                            GetShoved__6CActorFRC7vector3P6CActorPC7vector3(collision.target, left, self, &collision.Normal());
+                        }
+                    } else {
+                        fraction = 1.0f;
+                        if (self->HasSpin()) self->spin->field76.Clear();
+                        part = turn;
+                    }
+                } while (again && tries <= 3);
+                if (self->IsImmovable() && tries > 0) {
+                    part = whole;
+                    for (CActor** it = removed.begin(); it != removed.end(); ++it) actors->push_back(*it);
+                }
+                if (byQuaternion) {
+                    quaternion now = part * self->turn.Quaternion();
+                    now.Normalize();
+                    self->SetTurn(now);
+                } else {
+                    radian3 now = self->turn.Angles();
+                    now.x = x_ModAngle__Ff(now.x + fraction * angles->x);
+                    now.y = x_ModAngle__Ff(now.y + fraction * angles->y);
+                    now.z = x_ModAngle__Ff(now.z + fraction * angles->z);
+                    self->SetTurn(now);
+                }
+            }
+            if (count > 0) {
+                int collides = self->IsCollidable();
+                SetCollides__6CActorFi(self, 0);
+                vector3 now = WorldDirection__6CActorCFRC7vector3(self, local);
+                now.y = 0.0f;
+                float angle = AngleBetween(probe, now);
+                vector3 side = Cross(probe, YAxis__6CLevelFv());
+                if (side.Dot(now) > 0.0f) angle = -angle;
+                for (int i = 0; i < count; ++i) {
+                    CActor* passenger = passengers[i];
+                    SetCollides__6CActorFi(passenger, 1);
+                    if (!self->HasFlags(0x400000)) {
+                        vector3 move = WorldPosition__6CActorCFRC7vector3(self, before.Transform(passenger->Position())) - passenger->Position();
+                        CCollisionResponse response;
+                        CCollision collision;
+                        if (!Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(passenger, move, collision, response, 0)) {
+                            float length = LeftOverMovement__10CCollisionCFv(&collision).Length();
+                            vector3 slide = UnitTangent__10CCollisionCFv(&collision);
+                            slide *= length;
+                            passenger->delta += slide;
+                        }
+                        radian3 facing = passenger->turn.Angles();
+                        facing.y = x_ModAngle__Ff(facing.y + angle);
+                        passenger->SetTurn(facing);
+                    }
+                }
+                SetCollides__6CActorFi(self, collides);
+            }
+            --lbl_802A62E8;
+        }
+    }
+    return !hit;
 }
 
 int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, int flags, CCollision* result) {
