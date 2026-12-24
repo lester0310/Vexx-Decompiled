@@ -56,13 +56,19 @@ struct LinkTimerCounters {
     int Value(int number) const { return counters[number - 1].value; }
 };
 
-struct LinkPathPoints {
-    char unknown00[8];
+struct LinkPointerVector {
     void* allocator;
     char** begin;
     char** end;
 
-    int Count() const { return end - begin; }
+    int size() const { return end - begin; }
+};
+
+struct LinkPathPoints {
+    char unknown00[8];
+    LinkPointerVector points;
+
+    int Count() const { return points.size(); }
 };
 
 class CPathFollower {

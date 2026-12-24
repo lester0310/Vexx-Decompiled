@@ -27,10 +27,10 @@ struct LinkMatrix4 {
 struct LinkColorValue {
     unsigned char r, g, b, a;
     LinkColorValue(int r_, int g_, int b_, int a_) {
+        a = a_;
         r = r_;
         g = g_;
         b = b_;
-        a = a_;
     }
 };
 
@@ -80,6 +80,8 @@ public:
     char unknown14[4];
 
     CDamageInfo(float damage, int types, CActor* source, CParticle* particle);
+
+    void SetCamera(void* value) { camera = value; }
 };
 
 extern "C" {
@@ -94,7 +96,7 @@ void __builtin_delete(void*);
 void* __nw__19CGameClassAllocatorUi(unsigned int size);
 void Delete__Q25x_std6stringFv(LinkString*);
 void clear__Q25x_std6stringFv(LinkString*);
-void __as__Q25x_std6stringFRCQ25x_std6string(LinkString*, const LinkString&);
+LinkString& __as__Q25x_std6stringFRCQ25x_std6string(LinkString*, const LinkString&);
 void __as__Q25x_std6stringFPCc(LinkString*, const char*);
 int x_stricmp__FPCcT0(const char*, const char*);
 float x_frand__Fff(float, float);
@@ -165,15 +167,23 @@ extern const CActorDynamicType lbl_802A6310;                             // CPor
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const CActorDynamicType*, const CActorDynamicType*);
 }
-inline bool IsOfType(const CActor* actor, const CActorDynamicType* wanted) {
-    bool result = false;
-    const CActorDynamicType* type = actor->DynamicType();
-    if (wanted == type ||
-        (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-                     wanted, type->parent)))
-        result = true;
-    return result;
+inline bool IsOfType(const CActorDynamicType* wanted, const CActorDynamicType* type) {
+    return wanted == type ||
+           (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
+                        wanted, type->parent));
 }
+// Defines the test whether an actor is of a class, as the original wrote for each class.
+#define DEFINE_TYPE_TEST(Name, wanted) \
+    inline bool Name(const CActor* actor) { \
+        bool result = false; \
+        const CActorDynamicType* type = actor->DynamicType(); \
+        const CActorDynamicType* target = &wanted; \
+        if (target == type || (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(target, type->parent))) \
+            result = true; \
+        return result; \
+    }
+DEFINE_TYPE_TEST(IsThirdPersonCamera, lbl_802A6460)
+DEFINE_TYPE_TEST(IsPortal, lbl_802A6310)
 
 // Replaces the name "<finger>" by the level that was chosen before.
 inline const char* LevelName(const char* text) {
@@ -825,7 +835,7 @@ void fn_8006588C(const CDamageLinkEvent* self, CActor*, CActor* source, CActor* 
             }
             if (player && CanBeDamaged(player)) {
                 CDamageInfo info(self->damage, self->types, source, 0);
-                info.camera = camera;
+                info.SetCamera(camera);
                 player->Damage(&info, 1);
                 // The original drew the damage here in debug builds.
                 if (lbl_8030A908.IsOn())
@@ -893,7 +903,7 @@ void fn_80065C4C(const CDamageLinkEvent* self, CParticle* particle) {
                 player = camera->target;
             if (player && CanBeDamaged(player)) {
                 CDamageInfo info(self->damage, self->types, owner, particle);
-                info.camera = camera;
+                info.SetCamera(camera);
                 player->Damage(&info, 1);
                 if (lbl_8030A908.IsOn())
                     LinkColorValue color(255, 255, 255, 255);
@@ -955,6 +965,7 @@ struct LinkActorIterator {
         actor = first;
     }
     bool HasMore() const { return actor != 0; }
+    CActor* operator*() const { return actor; }
     void operator++() { fn_802256C0(&actor); }
 };
 const LinkVector3& YAxis__6CLevelFv();
@@ -987,36 +998,37 @@ static inline bool Normalize(LinkVector3& v) {
 void fn_80065FE8(const CForceLinkEvent* self, CActor* source, const CLevel* level, const LinkVector3& center) {
     float limit = self->radius * self->radius;
     for (LinkActorIterator it(level); it.HasMore(); ++it) {
-        CActor* actor = it.actor;
+        CActor* actor = *it;
         if (actor == source)
             continue;
         if (self->flags && !HasAny(actor->flags, self->flags))
             continue;
         if (!actor->affected || HasAny(actor->flags, 2) || HasAny(actor->flags, 0x80) || HasAny(actor->flags, 0x1000))
             continue;
-        LinkVector3 distance = center - actor->position;
+        Vector distance = center - actor->position;
         float squared = LengthSquared(distance);
         if (self->radius != 0.0f && !(squared <= limit))
             continue;
         float strength = self->strength;
         if (self->radius != 0.0f && self->edgeStrength != strength) {
             if (self->edgeStrength < strength)
-                strength = (limit - squared) / limit * (strength - self->edgeStrength) + self->edgeStrength;
+                strength = (strength - self->edgeStrength) * ((limit - squared) / limit) + self->edgeStrength;
             else
                 strength = (self->edgeStrength - strength) * (squared / limit) + strength;
         }
-        LinkVector3 forward = actor->position - center;
+        Vector forward = actor->position - center;
         if (self->direction == 1)
             forward.y = 0.0f;
         if (!Normalize(forward))
             SetVector(forward, 1.0f, 0.0f, 0.0f);
-        LinkVector3 side = Cross(forward, YAxis__6CLevelFv());
+        LinkVector3 force, side, up;
+        side = Cross(forward, YAxis__6CLevelFv());
         if (!Normalize(side))
             SetVector(side, 1.0f, 0.0f, 0.0f);
-        LinkVector3 up = Cross(side, forward);
+        up = Cross(side, forward);
         if (!Normalize(up))
             SetVector(up, 0.0f, 1.0f, 0.0f);
-        LinkVector3 force = forward * self->forward + up * self->up + side * self->side;
+        force = forward * self->forward + up * self->up + side * self->side;
         force *= strength;
         if (self->kind == 2)
             force *= 100.0f;
@@ -1096,7 +1108,7 @@ void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor*
     case 11:
     case 12: {
         int channel = self->action - 7;
-        int value = RoundToInt(target->level->calculator->channels[channel]);
+        int value = RoundToInt(target->level->calculator->Channel(channel));
         if (id) {
             fn_80043B9C(_g_Game, id, value, 0, 0, notify, level);
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy from M%i, new value:%i", channel, value);
@@ -1166,6 +1178,8 @@ struct CHistoryCopyLinkEvent : CLinkEvent {
     LinkHistoryId to;               // 0x38
 };
 
+static inline unsigned short Next(unsigned short number) { return number + 1; }
+
 // Copies a range of history items.
 void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* target) {
     CGame* game = _g_Game;
@@ -1180,8 +1194,8 @@ void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* ta
     NarrateLink__5CGameFP6CActorPCce(game, target, "History copy: [%i..%i] -> [%i]", from.value, last, to.value);
     while (from.part.number <= last) {
         fn_80043B9C(game, to.value, fn_8004671C(histories, from.value), 0, 0, 1, 0);
-        from.part.number++;
-        to.part.number++;
+        from.part.number = Next(from.part.number);
+        to.part.number = Next(to.part.number);
     }
 }
 }
@@ -1270,10 +1284,12 @@ void fn_80066DE4(const CPathLinkEvent* self, CActor*, CActor*, CActor* target) {
     }
     if (actions && target->PathFollower()) {
         CPathFollower* follower = target->PathFollower();
-        int node = self->node;
+        int point;
         if (self->node == -1 && follower->path)
-            node = follower->path->Count();
-        follower->MoveToPoint(actions, node ? node - 1 : -1);
+            point = follower->path->Count() - 1;
+        else
+            point = self->node ? self->node - 1 : -1;
+        follower->MoveToPoint(actions, point);
     }
 }
 }
@@ -1381,7 +1397,7 @@ void fn_80115AC8(CThirdPersonCamera*, float distance, float seconds);
 void fn_8011596C(CThirdPersonCamera*, float angle, int kind, float seconds);
 
 static inline CThirdPersonCamera* AsThirdPersonCamera(CActor* actor) {
-    return actor && IsOfType(actor, &lbl_802A6460) ? static_cast<CThirdPersonCamera*>(actor) : 0;
+    return actor && IsThirdPersonCamera(actor) ? static_cast<CThirdPersonCamera*>(actor) : 0;
 }
 
 // The camera event
@@ -1444,7 +1460,9 @@ void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target)
     else if (self->actions & 0x8000)
         camera->options |= 2;
     if (self->actions & 0x10000) {
-        LinkVector3 direction = self->direction;
+        Vector direction(self->direction.x, self->direction.y, self->direction.z);
+        if (LengthSquared(direction) == 0.0f)
+            direction.z = 4.0f;
         camera->LookFrom(direction, self->values[0], self->values[1], self->values[2]);
     } else if (self->actions & 0x20000) {
         camera->StopLookingFrom();
@@ -1464,7 +1482,7 @@ void fn_800E6308(CPortal*, CActor*, float);
 void fn_800E77EC(CPortal*, CActor*);
 
 static inline CPortal* AsPortal(CActor* actor) {
-    return actor && IsOfType(actor, &lbl_802A6310) ? reinterpret_cast<CPortal*>(actor) : 0;
+    return actor && IsPortal(actor) ? reinterpret_cast<CPortal*>(actor) : 0;
 }
 
 // The portal event
@@ -1496,9 +1514,19 @@ struct CLevelLinkEvent : CLinkEvent {
     int type;                       // 0x3C
     int subtype;                    // 0x40
 };
+// A text that frees its characters when it goes away.
+typedef LinkString LinkText;
+static inline void ReleaseP(LinkString* text) {
+    if (text->data != m_EmptyData__Q25x_std6string)
+        Delete__Q25x_std6stringFv(text);
+}
+static inline void Release(LinkString& text) {
+    if (text.data != m_EmptyData__Q25x_std6string)
+        Delete__Q25x_std6stringFv(&text);
+}
 // CGame::CLevelCreationInfo
 struct LevelCreationInfo {
-    LinkString level;               // 0x00
+    LinkText level;                 // 0x00
     int hidden;                     // 0x04
     int paused;                     // 0x08
     int alone;                      // 0x0C
@@ -1508,10 +1536,13 @@ struct LevelCreationInfo {
     int unknown1C;                  // 0x1C
     int unknown20;                  // 0x20
     int unknown24;                  // 0x24
-    LinkString entry;               // 0x28
+    LinkText entry;                 // 0x28
 
     LevelCreationInfo() __asm__("__ct__Q25CGame18CLevelCreationInfoFv");
-    ~LevelCreationInfo();
+    ~LevelCreationInfo() {
+        Release(entry);
+        Release(level);
+    }
 };
 class LinkLevel : public CLevel {
 public:
@@ -1540,24 +1571,16 @@ void SetAllowsOthersToUpdate__6CLevelFi(CLevel*, int);
 void CLevel_SetPendingReload(CLevel*, int);
 void SetUpdated__6CLevelFi(CLevel*, int);
 void CLevel_SetRendered(CLevel*, int);
-}
-inline LevelCreationInfo::~LevelCreationInfo() {
-    if (entry.data != m_EmptyData__Q25x_std6string)
-        Delete__Q25x_std6stringFv(&entry);
-    if (level.data != m_EmptyData__Q25x_std6string)
-        Delete__Q25x_std6stringFv(&level);
-}
-extern "C" {
 
 // The level event
 void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) {
     CGame* game = _g_Game;
     CLevel* current = target->level;
-    int saves = (self->options & 1) != 0;
-    int alone = (self->options & 2) != 0;
-    int option200 = (self->options & 0x200) == 0;
     int option2000 = (self->options & 0x2000) != 0;
+    int alone = (self->options & 2) != 0;
     int option400 = (self->options & 0x400) != 0;
+    int saves = (self->options & 1) != 0;
+    int option200 = (self->options & 0x200) == 0;
     if (self->actions & 0x8000) {
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: finger %s", self->level.data);
         if (!self->level.IsEmpty())
@@ -1620,8 +1643,8 @@ void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) 
             __as__Q25x_std6stringFPCc(&info.level, name);
             info.hidden = (self->options & 0x40) == 0;
             info.paused = (self->options & 0x80) == 0;
-            info.saves = saves;
             info.alone = alone;
+            info.saves = saves;
             info.unknown18 = (self->options & 0x100) != 0;
             info.unknown1C = (self->options & 0x800) != 0;
             __as__Q25x_std6stringFRCQ25x_std6string(&info.entry, self->entry);
