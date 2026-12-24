@@ -28,3 +28,5 @@ extern "C" void fn_80159658()
     initialize_native_pool_objects();
 #endif
 }
+
+extern "C" void HandleFirstChanceGameInitialization() {}

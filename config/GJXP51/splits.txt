@@ -1439,8 +1439,16 @@ game/x_memory_heap.cpp:
 game/allocator_debug_dispatch.cpp:
 	.text       start:0x8013890C end:0x80138938
 
+game/x_qsort.cpp:
+	.text       start:0x80138938 end:0x80138D84
+	.bss        start:0x8030AEE0 end:0x8030AEF0
+
 game/x_memcpy.cpp:
 	.text       start:0x80138D84 end:0x80138EE4
+
+game/x_sscanf.cpp:
+	.text       start:0x80138EE4 end:0x801397F4
+	.rodata     start:0x80271C08 end:0x80271C40
 
 game/x_random.cpp:
 	.text       start:0x801397F4 end:0x8013987C
@@ -1484,6 +1492,10 @@ game/x_memory.cpp:
 
 game/x_case.cpp:
 	.text       start:0x80139DE8 end:0x80139E08
+
+game/x_number.cpp:
+	.text       start:0x80139E08 end:0x80139F10
+	.rodata     start:0x80271C50 end:0x80271C58
 
 game/small_block_init.cpp:
 	.text       start:0x80139F10 end:0x80139F78
@@ -1591,7 +1603,7 @@ game/jinxed_world_actor.cpp:
 	.text       start:0x801591C4 end:0x80159658
 
 game/allocator_factory.cpp:
-	.text       start:0x80159658 end:0x80159718
+	.text       start:0x80159658 end:0x8015971C
 
 game/allocator_install.cpp:
 	.text       start:0x8015971C end:0x801597B0
@@ -1618,7 +1630,7 @@ game/allocator_context_release.cpp:
 	.text       start:0x801599E0 end:0x80159A3C
 
 game/allocator_flush.cpp:
-	.text       start:0x80159A3C end:0x80159A70
+	.text       start:0x80159A3C end:0x80159AB4
 
 game/allocator_ensure.cpp:
 	.text       start:0x80159AB4 end:0x80159AD4
@@ -7095,14 +7107,23 @@ game/enemies_world_combat_tail.cpp:
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
 
+game/bucket_destroy.cpp:
+	.text       start:0x80207A90 end:0x80207BE0
+
 game/bucket_core.cpp:
 	.text       start:0x80207BE0 end:0x80207F7C
+
+game/bucket_stats.cpp:
+	.text       start:0x80207F7C end:0x8020838C
 
 game/bucket_create_page.cpp:
 	.text       start:0x8020838C end:0x802083C8
 
 game/bucket_available.cpp:
 	.text       start:0x802083C8 end:0x80208410
+
+game/bucket_report.cpp:
+	.text       start:0x80208410 end:0x8020858C
 
 game/bucket_reset.cpp:
 	.text       start:0x8020858C end:0x8020860C
@@ -7181,6 +7202,9 @@ game/safe_ptr.cpp:
 
 game/safe_ptr_destroy.cpp:
 	.text       start:0x802257C0 end:0x80225804
+
+game/container_vector_copies.cpp:
+	.text       start:0x80225804 end:0x802260E8
 
 game/safe_ptr_access.cpp:
 	.text       start:0x802260E8 end:0x802260F0

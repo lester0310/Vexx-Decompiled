@@ -1,0 +1,151 @@
+// Separate copies of the members of x_std::vector and of a few x_std algorithms (0x80225804-0x802260E8).
+#include "game/stl_containers.hpp"
+#include "game/x_list.hpp"
+
+namespace {
+typedef x_std::vector<int> Vector;  // the elements are pointers or numbers of 4 bytes
+}
+
+// Assignment of a plain pointer to a weak pointer.
+static inline void Assign(ActorLink& link, ActorLink* actor) {
+    link.Unlink();
+    link.target = actor;
+    link.Link();
+}
+
+// Weak pointer to a region, as the list of regions keeps it.
+struct RegionPointer {
+    RegionPointer* next;
+    RegionPointer* previous;
+    const void* target;
+    operator const void*() const { return target; }
+};
+typedef x_std::list<RegionPointer> RegionList;
+
+template <class T, class V> static inline T* Find(T* first, T* last, const V& value) {
+    for (; first != last && !(*first == value); ++first) {}
+    return first;
+}
+template <class T> static inline void Swap(T& a, T& b) {
+    T old = a;
+    a = b;
+    b = old;
+}
+
+extern "C" {
+void fn_802244F8(x_std::vector<ActorRecord>* self, unsigned int index, unsigned int count);
+void fn_80224984(Vector* self, unsigned int count);
+void fn_0x80224AA8(Vector* self, unsigned int count);
+void fn_0x80224618(Vector* self, unsigned int count);
+void fn_802250E0(Vector* self, unsigned int index, unsigned int count, const int& value);
+
+Vector* fn_80225804(Vector* self) { return self->init(); }
+
+Vector* fn_8022582C(Vector* self) { return self->init(); }
+
+Vector* fn_80225854(Vector* self) { return self->init(); }
+
+void fn_8022587C(Vector* self) { self->clear(); }
+
+Vector* ConstructCameras(Vector* self) { return self->init(); }
+
+void fn_802258DC(Vector* self) { self->clear(); }
+
+Vector* fn_80225914(Vector* self) { return self->init(); }
+
+void fn_8022593C(Vector* self) { self->clear(); }
+
+Vector* fn_80225974(Vector* self) { return self->init(); }
+
+void fn_8022599C(Vector* self) { self->clear(); }
+
+void fn_802259D4(Vector* self) { self->clear(); }
+
+Vector* ConstructUnsigned(Vector* self) { return self->init(); }
+
+Vector* fn_80225A34(Vector* self) { return self->init(); }
+
+void fn_80225A5C(x_std::vector<ActorRecord>* self, int flags) {
+    fn_802244F8(self, 0, self->size());
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_80225AE8(x_std::vector<ActorRecord>* self) { self->pop_back(); }
+
+void SwapVectors(Vector* self, Vector* other) {
+    Swap(self->first, other->first);
+    Swap(self->last, other->last);
+    Swap(self->capacity, other->capacity);
+}
+
+void fn_80225B54(ActorLink* first, ActorLink* last, ActorLink* const& value) {
+    for (; first != last; ++first)
+        Assign(*first, value);
+}
+
+void PopBackProp(Vector* self) { self->pop_back(); }
+
+int* EraseCamera(Vector* self, int* position) { return self->erase(position); }
+
+int* fn_80225C54(int* first, int* last, const int& value) { return Find(first, last, value); }
+
+void fn_80225C88(Vector* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_80224984(self, self->size() + 1);
+    self->append(value);
+}
+
+int* EraseMicrophone(Vector* self, int* position) { return self->erase(position); }
+
+void PushBackProp(Vector* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_0x80224AA8(self, self->size() + 1);
+    self->append(value);
+}
+
+const int& fn_80225DFC(const int& a, const int& b) { return a < b ? b : a; }
+
+void PushBackActor(Vector* self, const int& value) {
+    if (self->capacity <= self->last)
+        fn_0x80224618(self, self->size() + 1);
+    self->append(value);
+}
+
+int* FindActor(int* first, int* last, const int& value) { return Find(first, last, value); }
+
+int* fn_80225EB8(Vector* self, int* position) { return self->erase(position); }
+
+int* FindCamera(int* first, int* last, const int& value) { return Find(first, last, value); }
+
+int* FindMicrophone(int* first, int* last, const int& value) { return Find(first, last, value); }
+
+int* fn_80225FB4(Vector* self, int* position, const int& value) {
+    int index = position - self->first;
+    fn_802250E0(self, index, 1, value);
+    return self->first + index;
+}
+
+void PopBackMenu(Vector* self) { self->pop_back(); }
+
+void fn_80226014(float* first, float* last, const float& value) {
+    for (; first != last; ++first)
+        *first = value;
+}
+
+// CActorList<CRegion>::Has
+bool fn_80226034(RegionList* self, const void* region) {
+    bool found = false;
+    if (region) {
+        for (RegionList::iterator it = self->begin(); !found && it != self->end(); ++it)
+            found = *it == region;
+    }
+    return found;
+}
+
+ActorRecord* fn_8022609C(x_std::vector<ActorRecord>* self, ActorRecord* position) {
+    fn_802244F8(self, position - self->first, 1);
+    return position;
+}
+}

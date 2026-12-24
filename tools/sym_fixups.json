@@ -1,4 +1,80 @@
 {
+ "bucket_destroy.o": [
+  [
+   "_._13CMemoryBucket",
+   "fn_80207A90"
+  ]
+ ],
+ "bucket_stats.o": [
+  [
+   "ShowStats__C13CMemoryBucketiPFPCc_v",
+   "CMemoryBucket::ShowStats"
+  ],
+  [
+   "__13CMemoryBucketUiUiiUiP20CSmallBlockAllocator",
+   "fn_802082D0"
+  ]
+ ],
+ "allocator_flush.o": [
+  [
+   "ShowPoolStats",
+   "ShowStats__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>CFiPFPCc_v"
+  ]
+ ],
+ "container_vector_copies.o": [
+  [
+   "ConstructCameras",
+   "__ct__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FRCQ25x_std20allocator<P7CCamera>"
+  ],
+  [
+   "ConstructUnsigned",
+   "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>"
+  ],
+  [
+   "SwapVectors",
+   "CCreature::GetLeashAndPatrolPropertiesFrom"
+  ],
+  [
+   "PopBackProp",
+   "pop_back__Q25x_std44vector<P5CProp,Q25x_std18allocator>Fv"
+  ],
+  [
+   "EraseCamera",
+   "erase__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FPP7CCamera"
+  ],
+  [
+   "EraseMicrophone",
+   "erase__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FPP11CMicrophone"
+  ],
+  [
+   "PushBackProp",
+   "push_back__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FRCP5CProp"
+  ],
+  [
+   "PushBackActor",
+   "push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor"
+  ],
+  [
+   "FindActor",
+   "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
+  ],
+  [
+   "FindCamera",
+   "find<PP7CCamera,P6CActor>__5x_stdFPP7CCameraPP7CCameraRCP6CActor"
+  ],
+  [
+   "FindMicrophone",
+   "find<PP11CMicrophone,P6CActor>__5x_stdFPP11CMicrophonePP11CMicrophoneRCP6CActor"
+  ],
+  [
+   "PopBackMenu",
+   "pop_back__Q25x_std68vector<Q26CLevel9CMenuInfo,Q25x_std30allocator<Q26CLevel9CMenuInfo>>Fv"
+  ],
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
  "compiled_text_file_parser.o": [
   [
    "SavePosition__20CPlainTextFileParser",
