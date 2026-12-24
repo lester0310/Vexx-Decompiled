@@ -123,6 +123,7 @@ struct PostProcessing {
     int warps;                      // 72
     struct Warp { float x, y, z, w; } warp[4];      // 76
     int warpCount;                  // 140
+    void SetWarpCount(int count) { warpCount = count; }
     void SetWarp(int index, float x, float y, float z, float w) {
         warp[index].x = x;
         warp[index].y = y;
@@ -279,6 +280,15 @@ inline void beginMaterials() {
 inline void updateFog() {
     if (_g_pFogManager)
         _g_pFogManager->Update();
+}
+
+inline ScreenLevel* currentLevel(ShimmerEffect* effect) {
+    if (effect->level)
+        return effect->level;
+    return screenEffects->level;
+}
+inline float quotient(float value, float divisor) {
+    return value / divisor;
 }
 
 #endif

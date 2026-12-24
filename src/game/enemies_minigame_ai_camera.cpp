@@ -1113,10 +1113,11 @@ void fn_801F3208(ShimmerEffect* self) {
         return;
     ScreenBitmap* target = getRenderTarget();
     ScreenCamera* mainCamera = screenEffects->camera;
-    ScreenLevel* level = self->level;
-    if (!level)
-        level = screenEffects->level;
-    if (level && (mainCamera || !self->cameras.empty()) && Camera__6CLevelCFi(level, 0) && self->particles->count) {
+    ScreenLevel* level = currentLevel(self);
+    int missing = 1;
+    if (level && (mainCamera || !self->cameras.empty()) && Camera__6CLevelCFi(level, 0))
+        missing = 0;
+    if (!missing && self->particles->count) {
         beginMaterials();
         fn_80011F2C(0x05555335);
         if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0))
@@ -1139,21 +1140,23 @@ void fn_801F3208(ShimmerEffect* self) {
                     float y0 = top;
                     float x1 = right;
                     float y1 = bottom;
-                    float scaleX = 1.0f / target->Width();
-                    float scaleY = 1.0f / target->Height();
-                    x0 *= scaleX;
-                    x1 *= scaleX;
-                    y0 *= scaleY;
-                    y1 *= scaleY;
+                    float width = target->Width();
+                    float scaleX = quotient(1.0f, width);
+                    float height = target->Height();
+                    float scaleY = quotient(1.0f, height);
+                    float u0 = x0 * scaleX;
+                    float u1 = x1 * scaleX;
+                    float v0 = y0 * scaleY;
+                    float v1 = y1 * scaleY;
                     level->camera = camera;
                     beginRender(level, camera);
                     if (_g_pMaterialManager)
                         renderDeferred(_g_pMaterialManager);
                     Matrix4 matrix;
                     getViewMatrix(camera, matrix);
-                    screenEffects->warpCount = 2;
+                    screenEffects->SetWarpCount(2);
                     screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
-                    screenEffects->SetWarp(1, x1 - x0, y1 - y0, x0, y0);
+                    screenEffects->SetWarp(1, u1 - u0, v1 - v0, u0, v0);
                     renderParticles(self->particles, matrix, 1);
                     screenEffects->warps = 0;
                     if (_g_pMaterialManager)
@@ -1167,7 +1170,7 @@ void fn_801F3208(ShimmerEffect* self) {
                 renderDeferred(_g_pMaterialManager);
             Matrix4 matrix;
             getViewMatrix(mainCamera, matrix);
-            screenEffects->warpCount = 2;
+            screenEffects->SetWarpCount(2);
             screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
             screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
             renderParticles(self->particles, matrix, 1);
@@ -1192,13 +1195,10 @@ void fn_801F3208(ShimmerEffect* self) {
         fn_8002DB90(0, 0, 1, 0, 1);
         float amount = 0.1f;
         float half = 0.5f;
-        float warp[2][3];
-        warp[0][0] = amount * half;
-        warp[0][1] = 0.0f;
-        warp[0][2] = 0.0f;
-        warp[1][0] = 0.0f;
-        warp[1][1] = amount * half;
-        warp[1][2] = 0.0f;
+        float warp[2][3] = {
+            { amount * half, 0.0f, 0.0f },
+            { 0.0f, amount * half, 0.0f },
+        };
         fn_8002D6B0(1, warp, 1);
         fn_800137F8(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
         fn_8002DB48(0);
@@ -1213,9 +1213,7 @@ void fn_801F3A50(ShimmerEffect* self) {
         return;
     ScreenBitmap* target = getRenderTarget();
     ScreenCamera* mainCamera = screenEffects->camera;
-    ScreenLevel* level = self->level;
-    if (!level)
-        level = screenEffects->level;
+    ScreenLevel* level = currentLevel(self);
     if (level && (mainCamera || !self->cameras.empty()) && self->particles->count && hasSecondStage(self->particles) == 1) {
         beginMaterials();
         fn_80011F2C(0x05555335);
@@ -1239,21 +1237,23 @@ void fn_801F3A50(ShimmerEffect* self) {
                     float y0 = top;
                     float x1 = right;
                     float y1 = bottom;
-                    float scaleX = 1.0f / target->Width();
-                    float scaleY = 1.0f / target->Height();
-                    x0 *= scaleX;
-                    x1 *= scaleX;
-                    y0 *= scaleY;
-                    y1 *= scaleY;
+                    float width = target->Width();
+                    float scaleX = quotient(1.0f, width);
+                    float height = target->Height();
+                    float scaleY = quotient(1.0f, height);
+                    float u0 = x0 * scaleX;
+                    float u1 = x1 * scaleX;
+                    float v0 = y0 * scaleY;
+                    float v1 = y1 * scaleY;
                     level->camera = camera;
                     beginRender(level, camera);
                     if (_g_pMaterialManager)
                         renderDeferred(_g_pMaterialManager);
                     Matrix4 matrix;
                     getViewMatrix(camera, matrix);
-                    screenEffects->warpCount = 2;
+                    screenEffects->SetWarpCount(2);
                     screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
-                    screenEffects->SetWarp(1, x1 - x0, y1 - y0, x0, y0);
+                    screenEffects->SetWarp(1, u1 - u0, v1 - v0, u0, v0);
                     renderParticles(self->particles, matrix, 2);
                     screenEffects->warps = 0;
                     if (_g_pMaterialManager)
@@ -1267,7 +1267,7 @@ void fn_801F3A50(ShimmerEffect* self) {
                 renderDeferred(_g_pMaterialManager);
             Matrix4 matrix;
             getViewMatrix(mainCamera, matrix);
-            screenEffects->warpCount = 2;
+            screenEffects->SetWarpCount(2);
             screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
             screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
             renderParticles(self->particles, matrix, 2);
@@ -1292,13 +1292,10 @@ void fn_801F3A50(ShimmerEffect* self) {
         fn_8002DB90(0, 0, 1, 0, 1);
         float amount = 0.1f;
         float half = 0.5f;
-        float warp[2][3];
-        warp[0][0] = amount * half;
-        warp[0][1] = 0.0f;
-        warp[0][2] = 0.0f;
-        warp[1][0] = 0.0f;
-        warp[1][1] = amount * half;
-        warp[1][2] = 0.0f;
+        float warp[2][3] = {
+            { amount * half, 0.0f, 0.0f },
+            { 0.0f, amount * half, 0.0f },
+        };
         fn_8002D6B0(1, warp, 1);
         fn_800137F8(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
         fn_8002DB48(0);
