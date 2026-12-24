@@ -60,6 +60,8 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 - 2026-12-23: `Render` written as a draft. From 1821 instructions and 968 lines to 1797 and 126 (10 with register names hidden). What helped, in this order: view functions as members, not free functions
   with `&view` (556 to 372); `position` by value at its declaration; all matrices declared before the first call; `CopyPosition(camera, position)` instead of `=` (88 to 30); the restore of `position`
   before `newPosition` is computed (30 to 10).
+- 2026-12-24: `Render`, about 100 more forms of the first two position reads (value, reference, pointer and out-parameter accessors, initialized or assigned, for camera and portal, with each form of the late reads). None is
+  better than the committed one. The late `addi r20,r27,72` stands before the first copy loop with the addresses of `savedView` and `matrix`; gcse must not see the first read as the same expression.
 
 ## Blockers
 
