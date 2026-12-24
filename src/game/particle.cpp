@@ -782,6 +782,17 @@ void CParticle::AdvanceBaseFollowActor(int& changed) {
     }
 }
 
+// INFERRED: the name and the cut. Retail has the string before the constants of SetupAnimation, so the function that prints it stands here.
+static inline void SetTexture(CParticle* particle, int texture) {
+    if (texture < 0) {
+        x_printf("&&&&& CORRUPTED PARTICLE ANIMATION &&&&&  ask steve+Jon\n");
+        texture = 0;
+    }
+    particle->m_Texture = texture;
+    if (particle->m_pDef->m_FrameShift != 1)
+        particle->m_Texture = texture >> particle->m_pDef->m_FrameShift;
+}
+
 void CParticle::SetupAnimation() {
     float start;
     if (m_pDef->IsSet(0x2000))
@@ -886,14 +897,7 @@ void CParticle::UpdateAnimation() {
         frame += m_pDef->m_FirstTexture;
     }
     if (m_LastTexture != frame) {
-        int texture = frame;
-        if (frame < 0) {
-            x_printf("&&&&& CORRUPTED PARTICLE ANIMATION &&&&&  ask steve+Jon\n");
-            texture = 0;
-        }
-        m_Texture = texture;
-        if (m_pDef->m_FrameShift != 1)
-            m_Texture = texture >> m_pDef->m_FrameShift;
+        SetTexture(this, frame);
         m_LastTexture = frame;
     }
 }
@@ -1496,63 +1500,12 @@ int CParticle::Direction(vector3& direction) {
     return 0;
 }
 
-void CParticle::Render() {
-    if (!Is(IsAlive) || !Is(IsPlaced) || m_pDef->IsSet(0x800) || Is(WaitForChildren))
-        return;
-    if (m_pDef->m_AlignType == 7 && !m_pParentAlign->m_IsReady)
-        return;
-    if (Is(RenderDisabled))
-        return;
-    if (!m_pDef->IsSet(0x20000)) {
-        float radius;
-        if (Scale().x > Scale().y)
-            radius = Scale().x * 1.4142f;
-        else
-            radius = Scale().y * 1.4142f;
-        radius *= Scale().z;
-        if (System()->IsOutside(m_Base.GetTranslation(), radius))
-            return;
-    }
-    if (!Is(IsReady))
-        return;
-    if (m_pDef->IsSet(0x10000000) && (m_pDef->m_MinDistance != 0.0f || m_pDef->m_MaxDistance != 0.0f)) {
-        vector3 away = m_pSystem->m_Camera.GetTranslation() - Base().GetTranslation();
-        float distance = away.LengthSquared();
-        if (distance < m_pDef->m_MinDistance)
-            return;
-        if (m_pDef->m_MaxDistance > 0.0f && distance > m_pDef->m_MaxDistance)
-            return;
-    }
-    if (!m_pDef->IsShared()) {
-        RenderOne(m_Base);
-        if (m_pDef->m_PrevCount) {
-            MatrixIterator it;
-            for (it = m_pPrevList->m_Matrices.begin(); it != m_pPrevList->m_Matrices.end(); ++it)
-                RenderOne(*it);
-        }
-    } else {
-        m_Flags.Clear(Follow);
-        matrix4 base = m_Base;
-        vector3 scale = m_Scale;
-        unsigned int emitIndex = m_EmitIndex;
-        for (unsigned int i = 0; i < m_pDef->m_Count; ++i) {
-            SetEmitIndex(i);
-            Advance(m_SpawnTime + m_Age);
-            RenderOne(m_Base);
-        }
-        m_Flags.Set(Follow);
-        m_Base = base;
-        SetPosition(base.GetTranslation());
-        SetEmitIndex(emitIndex);
-        m_Scale = scale;
-    }
-}
-
 int s_TableFullWarnings = 5;
 
 // Draws one copy of a particle.
-// INFERRED: the name, and that RenderOne only forwards to this function. In retail, RenderOne follows Rotate2D, Align and CameraPosition
-// but calls them. The compiler expands a call to an inline function that is already defined, so the body must come before them.
+// INFERRED: the name, and that RenderOne only forwards to this function. Retail shows that the body stands before Render: its two strings
+// come before the constants of Render, and it calls Rotate2D, Align and CameraPosition, which the compiler expands once it knows them.
+// RenderOne itself comes after them.
 static inline void RenderParticle(CParticle* particle, matrix4& matrix) {
     ++particle->m_pSystem->m_Rendered;
     if (particle->m_pDef->IsShared())
@@ -1705,6 +1658,58 @@ static inline void RenderParticle(CParticle* particle, matrix4& matrix) {
         return;
     }
     particle->m_pSystem->m_pRenderTable->AttachEntry(index, particle->AbsoluteTexture(particle->m_pDef));
+}
+
+void CParticle::Render() {
+    if (!Is(IsAlive) || !Is(IsPlaced) || m_pDef->IsSet(0x800) || Is(WaitForChildren))
+        return;
+    if (m_pDef->m_AlignType == 7 && !m_pParentAlign->m_IsReady)
+        return;
+    if (Is(RenderDisabled))
+        return;
+    if (!m_pDef->IsSet(0x20000)) {
+        float radius;
+        if (Scale().x > Scale().y)
+            radius = Scale().x * 1.4142f;
+        else
+            radius = Scale().y * 1.4142f;
+        radius *= Scale().z;
+        if (System()->IsOutside(m_Base.GetTranslation(), radius))
+            return;
+    }
+    if (!Is(IsReady))
+        return;
+    if (m_pDef->IsSet(0x10000000) && (m_pDef->m_MinDistance != 0.0f || m_pDef->m_MaxDistance != 0.0f)) {
+        vector3 away = m_pSystem->m_Camera.GetTranslation() - Base().GetTranslation();
+        float distance = away.LengthSquared();
+        if (distance < m_pDef->m_MinDistance)
+            return;
+        if (m_pDef->m_MaxDistance > 0.0f && distance > m_pDef->m_MaxDistance)
+            return;
+    }
+    if (!m_pDef->IsShared()) {
+        RenderOne(m_Base);
+        if (m_pDef->m_PrevCount) {
+            MatrixIterator it;
+            for (it = m_pPrevList->m_Matrices.begin(); it != m_pPrevList->m_Matrices.end(); ++it)
+                RenderOne(*it);
+        }
+    } else {
+        m_Flags.Clear(Follow);
+        matrix4 base = m_Base;
+        vector3 scale = m_Scale;
+        unsigned int emitIndex = m_EmitIndex;
+        for (unsigned int i = 0; i < m_pDef->m_Count; ++i) {
+            SetEmitIndex(i);
+            Advance(m_SpawnTime + m_Age);
+            RenderOne(m_Base);
+        }
+        m_Flags.Set(Follow);
+        m_Base = base;
+        SetPosition(base.GetTranslation());
+        SetEmitIndex(emitIndex);
+        m_Scale = scale;
+    }
 }
 
 inline vector2 CParticle::Rotate2D(float x, float y, float s, float c) {
