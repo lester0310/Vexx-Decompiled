@@ -12,6 +12,7 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
+- [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] portal | 99.9% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.6% (7.0 KB)
 - [ ] engine_level_runtime_tail | 99.8% | 155/158 fn | 20.3 KB | next: `Add__25CActorInfoList<6CActor,f>FP6CActor` 97.9% (376 B)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)

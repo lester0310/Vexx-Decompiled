@@ -407,6 +407,7 @@ config.libs = [
             Object(Matching, "game/smem.cpp"),
             Object(Matching, "game/text_console.cpp"),
             Object(Matching, "game/AudioInstance.cpp", extra_cflags=["-mps-float"]),
+            Object(NonMatching, "game/font.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/general_clock.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/iff.cpp"),
             Object(Matching, "game/text_file_parser.cpp"),
