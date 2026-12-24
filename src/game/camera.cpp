@@ -61,6 +61,7 @@ struct matrix4 {
         M[2][2] = cx * cy;
         M[0][3] = M[1][3] = M[2][3] = 0.0f;
     }
+    matrix4& operator*=(const matrix4& other);
     // Inverse of a matrix with rotation, scale and translation.
     bool InvertSRT() {
         matrix4 Src(*this);
@@ -92,6 +93,12 @@ struct matrix4 {
     }
 };
 extern "C" void fn_802213BC(matrix4* result, const matrix4* a, const matrix4* b);
+inline matrix4& matrix4::operator*=(const matrix4& other) {
+    matrix4 product;
+    fn_802213BC(&product, this, &other);
+    *this = product;
+    return *this;
+}
 inline vector3 operator*(const matrix4& m, const vector3& v) {
     return vector3(m.M[0][0] * v.X + m.M[1][0] * v.Y + m.M[2][0] * v.Z + m.M[3][0],
                    m.M[0][1] * v.X + m.M[1][1] * v.Y + m.M[2][1] * v.Z + m.M[3][1],
@@ -193,16 +200,14 @@ void fn_800DCEDC(CCamera* self, const matrix4* parent) {
     matrix4 matrix;
     {
         vector3 angles = Angles(self);
-        matrix4 product;
         matrix.SetupEulerRotate(angles);
-        matrix.SetTranslation(self->position.X, self->position.Y, self->position.Z);
-        const matrix4& local = matrix;
+        const vector3& position = self->position;
+        matrix.SetTranslation(position.X, position.Y, position.Z);
         if (parent == 0)
-            self->world = local;
+            self->world = matrix;
         else {
             self->world = *parent;
-            fn_802213BC(&product, &self->world, &local);
-            self->world = product;
+            self->world *= matrix;
         }
     }
     self->inverseWorld = self->world;
@@ -223,7 +228,7 @@ void fn_800DD4A0(CCamera* self) {
 
 // String of the inline functions that wait for a resource.
 extern const char lbl_80268728[] = "Blocking on an async load for CRC=%x.\n";
-// Not read by any code: it belongs to a function that the original linker removed.
+// Not read by any code. INFERRED: it belongs to a function that the original linker removed.
 extern const float lbl_80268750[] = {0.0f};
 
 const char* fn_800DD8C8() { return lbl_802A62F8; }
@@ -281,6 +286,6 @@ void fn_800DDB60(CCamera* self, matrix4& matrix) { GetV2WMatrix__4viewFR7matrix4
 // 0x800DDB84 (32 bytes)
 void fn_800DDB84(CCamera* self, float time) { Update__6CActorFf(self, time); }
 
-// Not read by any code: they belong to functions that the original linker removed.
+// Not read by any code. INFERRED: they belong to functions that the original linker removed.
 extern const float lbl_8026875C[] = {0.0f, 1e8f};
 }

@@ -12,7 +12,7 @@ levers: []
 ## Summary
 
 `CLightning`: a main branch of nodes between two actors, with side branches, drawn as swooshes. 0x800E0D24-0x800E2014, `-mps-float`.
-All 19 functions have retail's code. The constants differ in one place: one address is 4 bytes too low, so the unit is not promoted.
+All 19 functions match and the unit is promoted.
 
 ## Attempts
 
