@@ -23,7 +23,7 @@ extern "C" void fn_801E166C(char*);
 extern "C" void fn_801E16D4(char*);
 extern "C" void fn_801CF960(char*);
 extern "C" void fn_801CEF1C(char*);
-extern "C" void fn_801C7FD0(char*);
+extern "C" int fn_801C7FD0(char*);
 extern "C" void EndFollowingParticles__6CActorFv(char*);
 extern "C" void fn_801E168C(char*);
 
@@ -572,9 +572,10 @@ void fn_801E15DC() {
 
 extern "C" {
 // 0x801E1624 (72 bytes): fn_801E1624
-void fn_801E1624(char* self) {
+int fn_801E1624(char* self) {
     int v = *(int*)(self + 324) != 0 ? *(int*)*(int*)(self + 324) : 0;
-    if (v == 5) fn_801C7FD0(self);
+    if (v != 5) return fn_801C7FD0(self);
+    return 0;
 }
 }
 
