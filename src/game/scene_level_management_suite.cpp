@@ -52,6 +52,7 @@ struct Strings {
     Strings(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
     ~Strings();
     void push_back(String*) __asm__("push_back__Q25x_std7stringsFPQ25x_std6string");
+    void Add(const char* text) { push_back(new String(text)); }
 };
 struct PreCacheManager {
     char pad0[196];
@@ -292,7 +293,7 @@ char* x_strcpy__FPcPCc(char*, const char*);
 char* x_strcat__FPcPCc(char*, const char*);
 char* x_strrchr__FPCci(const char*, int);
 int x_memcmp__FPCvT0i(const void*, const void*, int);
-void x_memset__FPvii(void*, int, int);
+void* x_memset__FPvii(void*, int, int);
 void x_memcpy_pointer(void*, const void*, int);
 int x_printf__FPCce(const char*, ...);
 int x_sprintf__FPcPCce(char*, const char*, ...);
@@ -986,9 +987,9 @@ int CLevel_GetPreCacheFileName(const Level* level, char* preCacheName) {
 
 void LoadPreCacheFiles__6CLevelFv(Level* level) {
     if (level->loadState != 10 && !level->preCache) {
-        Fog& fog = level->settings.fog;
-        int flags = fog.words[0];
-        SetFogFlags(&fog, 1);
+        int flags = level->settings.fog.words[0];
+        SetFlags__4CFogFUi(&level->settings.fog, 1);
+        Apply__4CFogCFv(&level->settings.fog);
         int names = 0;
         if (level->collision)
             names = level->collision->word508;
@@ -998,7 +999,7 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
             char name[256];
             if (CLevel_GetPreCacheFileName(level, name)) {
                 Strings files;
-                files.push_back(new String(name));
+                files.push_back(new String(&name[0]));
                 PreCacheManager* manager = new PreCacheManager(level);
                 delete level->preCache;
                 level->preCache = manager;
@@ -1008,7 +1009,8 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
             }
             lbl_802A6758();
         }
-        SetFogFlags(&fog, flags);
+        SetFlags__4CFogFUi(&level->settings.fog, flags);
+        Apply__4CFogCFv(&level->settings.fog);
     }
 }
 
