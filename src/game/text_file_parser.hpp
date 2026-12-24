@@ -19,11 +19,20 @@ public:
 
     string() : data(m_EmptyData__Q25x_std6string) {}
     string(const char* text);
+    string(const string& other);
     ~string() {
         if (data != m_EmptyData__Q25x_std6string)
             Delete();
     }
     string& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+    string& operator=(const string& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
+    unsigned int size() const;
+    int compare(const string& other) const __asm__("compare__Q25x_std6stringCFRCQ25x_std6string");
+    unsigned int find(const char* text, unsigned int start) const __asm__("find__Q25x_std6stringCFPCcUi");
+    string substr(unsigned int start, unsigned int length) const __asm__("fn_80015058");
+    void RemoveLast(unsigned int count) __asm__("fn_80015358");
+    void CutAt(unsigned int length) { RemoveLast(reinterpret_cast<const int*>(data)[-2] - length); }
+    void ToLower() __asm__("x_to_lower__Q25x_std6stringFv");
     void Resize(unsigned int length) __asm__("x_resize__Q25x_std6stringFUi");
     char* Data() __asm__("x_data__Q25x_std6stringFv");
     void Delete() __asm__("Delete__Q25x_std6stringFv");
@@ -283,6 +292,7 @@ public:
         file->line = position.line;
     }
     bool HasFile() const { return file != 0; }
+    const CTextFile::tokentype& Token() const { return token; }
 };
 
 class CCompiledTextFileParser : public CTextFileParser {
