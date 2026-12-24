@@ -126,17 +126,15 @@ inline void SetLength(Vec3& v, float wanted) {
     float length = Length(v);
     v *= length > 0.0f ? wanted / length : 0.0f;
 }
-inline Creature* AsCreature(Creature* actor) {
-    if (!actor)
-        return 0;
+inline bool IsCreature(Creature* actor) {
+    const void* const* wanted = lbl_802A7D00;
     const void* const* type = reinterpret_cast<const void* const*>(actor->V1());
     bool is = false;
-    if (type == lbl_802A7D00 || (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(lbl_802A7D00, *type)))
+    if (wanted == type || (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(wanted, *type)))
         is = true;
-    if (!is)
-        actor = 0;
-    return actor;
+    return is;
 }
+inline Creature* AsCreature(Creature* actor) { return actor && IsCreature(actor) ? actor : 0; }
 struct FreeWay {
     Vec3 direction;
     int blocked;

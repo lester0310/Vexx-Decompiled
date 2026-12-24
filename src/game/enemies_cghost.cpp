@@ -176,10 +176,11 @@ int fn_801CA1F4(Creature* self, Vec3& result) {
             }
         }
     }
-    if (best < 0)
-        return 0;
-    result = ways[best].direction;
-    return 1;
+    if (best >= 0) {
+        result = ways[best].direction;
+        return 1;
+    }
+    return 0;
 }
 
 // 0x801CA6A8 (232 bytes)
