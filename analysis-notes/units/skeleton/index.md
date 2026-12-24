@@ -45,3 +45,5 @@ Kind: assembly for the 50-instruction matrix product in `fn_800F5454`.
 ## Sources
 
 - PS2: `python3 tools/names/ps2_disasm.py --funcs build/GJXP51/tmp/ps2f.tsv Evaluate__Q24Anim9CSkeleton` (also `EvaluateLocalRoot__...`, `EvaluateZeroPose__...`). On PS2 the two evaluators test a bone flag that GC does not.
+- 2026-12-23 (night/matching-progress): fn_800F6FA8 556/584 (bone r25 vs retail r24, rotations r24 vs retail r25). Ruled out: resolve-after-allocs (533, worse); positions-before-rotations alloc (553); `const Bone* bones = bone` alias (556, folded). Restored.
+- 2026-12-23 (night/matching-progress): fn_800F873C 129/133 — code-identical; only .rodata addresses (lbl_8026A9A0/8026A998 vs ours .rodata+0x68/0x60). Skeleton .rodata unowned in splits.txt; not edited here.
