@@ -680,10 +680,10 @@ void CPS2StreamingVideoManager::SetPresentMode(int mode) {
 int CPS2StreamingVideoManager::PlatformPlay() {
     if (!loaded) {
         char temporary[256];
-        x_strcpy(temporary, filename);
+        char* name = filename;
+        x_strcpy(temporary, name);
         filename[0] = '/';
         x_strcpy(&filename[1], temporary);
-        char* name = filename;
         char* extension = x_strrchr(name, '.');
         if (!extension)
             x_strcat(name, ".thp");
@@ -859,7 +859,8 @@ int MPEG_Load(const char* name) {
             lbl_802A7FCC = 0;
             lbl_802A7FA4 = 1;
             int frames = THPPlayerGetFrameCount();
-            x_printf("GC_MPEG::Load(%s)  %i frames  %f fps\n", name, frames, THPPlayerGetFrameRate());
+            float rate = THPPlayerGetFrameRate();
+            x_printf("GC_MPEG::Load(%s)  %i frames  %f fps\n", name, frames, rate);
             int result = THPPlayerDecode(lbl_802A7FC4);
             if (result == 5) {
                 x_printf("GC_MPEG::Load(%s): Movie ended\n", name);
@@ -1262,7 +1263,7 @@ int THPPlayerDecode(int track) {
     lbl_802A6758();
     if (g_Player.readBuffers[g_Player.decodeIndex].isValid) {
         u8* frame = g_Player.readBuffers[g_Player.decodeIndex].data;
-        int* sizes = (int*)(frame + 8);
+        uint* sizes = ((THPFrameHeader*)frame)->sizes;
         u8* data = frame + g_Player.components.count * 4 + 8;
         if (g_Player.audioExists) {
             if (track < 0 || track >= (int)g_Player.audio.tracks)
@@ -1584,9 +1585,10 @@ void THPDrawEnd() {
     GXSetTevSwapModeTable(3, 2, 2, 2, 3);
     static const GXColorS10 white = { 255, 255, 255, 255 };
     GXSetTevColorS10(1, white);
-    GXSetTevKColor(0, GXColor(255, 255, 255, 255));
-    GXSetTevKColor(1, GXColor(255, 255, 255, 255));
-    GXSetTevKColor(2, GXColor(255, 255, 255, 255));
+    static const GXColor opaque = { 255, 255, 255, 255 };
+    GXSetTevKColor(0, opaque);
+    GXSetTevKColor(1, opaque);
+    GXSetTevKColor(2, opaque);
     GXSetZMode(1, 3, 1);
     GXSetBlendMode(1, 4, 5, 0);
     GXSetCullMode(1);
@@ -1594,8 +1596,8 @@ void THPDrawEnd() {
 
 // 0x802072B0 (1260 bytes)
 void THPDrawBegin(const GXRenderModeObj* mode) {
-    int height = mode->efbHeight;
     int width = mode->fbWidth;
+    int height = mode->efbHeight;
     float projection[4][4];
     Mtx34 position;
     GXSetPixelFmt(0, 0);
@@ -1653,9 +1655,12 @@ void THPDrawBegin(const GXRenderModeObj* mode) {
     GXSetTevKColorSel(3, 14);
     static const GXColorS10 offset = { -90, 0, -114, 135 };
     GXSetTevColorS10(1, offset);
-    GXSetTevKColor(0, GXColor(0, 0, 226, 88));
-    GXSetTevKColor(1, GXColor(179, 0, 0, 182));
-    GXSetTevKColor(2, GXColor(255, 0, 255, 128));
+    static const GXColor tint0 = { 0, 0, 226, 88 };
+    GXSetTevKColor(0, tint0);
+    static const GXColor tint1 = { 179, 0, 0, 182 };
+    GXSetTevKColor(1, tint1);
+    static const GXColor tint2 = { 255, 0, 255, 128 };
+    GXSetTevKColor(2, tint2);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetCullMode(0);
 }
