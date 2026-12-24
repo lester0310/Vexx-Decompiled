@@ -855,10 +855,102 @@ int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) 
     return result;
 }
 
-extern "C" {
 // 0x800C03E4 (2444 bytes): HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse
-void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse() {
+extern "C" {
+extern float s_floorSlope __asm__("lbl_8030A040"); // the height of the normal of a floor
+extern float s_steepSlope __asm__("lbl_8030A044");
+float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int flag);
 }
+inline int HitsHollowPart(const CActor& self, const CActor& other, const CCollision& collision) {
+    int result = 0;
+    if ((collision.m_sourcePart >= 0 && !self.m_collision->m_parts[collision.m_sourcePart]->m_isSolid) ||
+        (collision.m_targetPart >= 0 && !other.m_collision->m_parts[collision.m_targetPart]->m_isSolid))
+        result = 1;
+    return result;
+}
+inline int StopsAt(CActor& self, CActor& other, const CCollision& collision) {
+    int hollow = HitsHollowPart(self, other, collision);
+    int result = 0;
+    if (!hollow && self.CollidesWith(other))
+        result = 1;
+    return result;
+}
+inline int IsTargetPartIgnored(const CCollision& collision) {
+    int result = 0;
+    int part = collision.m_targetPart;
+    if (part >= 0) {
+        CCollisionGeometry* geometry = collision.m_target ? collision.m_target->Collision() : 0;
+        if (geometry && !geometry->m_parts[part]->m_isSolid)
+            result = 1;
+    }
+    return result;
+}
+
+// Tells a floor (2) from a steep slope (8), and marks a target with flag 256 too
+inline unsigned char TouchKind(const CActor& other, const CCollision& collision) {
+    float height = collision.m_normal.y;
+    unsigned char touch = 0;
+    float faceHeight = collision.FaceNormal().y;
+    if (height >= s_floorSlope || faceHeight >= s_floorSlope)
+        touch |= other.HasFlag(256) ? 3 : 2;
+    else if (height >= s_steepSlope || faceHeight >= s_steepSlope)
+        touch |= other.HasFlag(256) ? 12 : 8;
+    return touch;
+}
+
+void CActor::HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response) {
+    int stops = StopsAt(*this, other, collision);
+    int movesLeft = response.m_movesLeft;
+    CMaterial* material = collision.m_material;
+    if (stops) {
+        if (IsOnGround())
+            GroundInfo()->Consider(collision);
+        m_byte105 |= TouchKind(other, collision);
+        if (material)
+            material->HandleTouch(collision.m_target, this);
+        if (CheckedBouncer() && HasFlag(1) && CheckedBouncer()->IsReady() && CheckedBouncer()->Targets(other.m_kinds) &&
+            NestedBouncer()->Bounce(*this, other, collision))
+            response.m_movesLeft = 0;
+    }
+    if (CheckedDamager() && HasFlag(2) && CheckedDamager()->DoesDamageTo(other))
+        NestedDamager()->Apply(*this, other, _g_Game->m_timeStep);
+    if (stops) {
+        if (response.m_movesLeft) {
+            // INFERRED: the test after the impact stands in both branches. The compiler merged the ends.
+            if (response.m_flag || HasKind(other.m_mask540)) {
+                if (fn_800C13C0(*this, other, collision, response.m_flag) > 0.0f)
+                    movesLeft = 1;
+                else {
+                    vector3 movement = collision.LeftOverMovement();
+                    movesLeft = Absolute(movement.Dot(collision.UnitTangent())) >= 0.0001f;
+                }
+            } else {
+                if (HitActor(&other, &collision) > 0.0f)
+                    movesLeft = 1;
+                else {
+                    vector3 movement = collision.LeftOverMovement();
+                    movesLeft = Absolute(movement.Dot(collision.UnitTangent())) >= 0.0001f;
+                }
+            }
+        }
+        if (!other.HasKind(2) && other.HasKind(256) && other.CollidesWith(*this)) {
+            if (IsCarriedAfter(&other, &collision))
+                SetCarrier(&other);
+            else
+                Actor16();
+        }
+    }
+    const CCollision* old = m_level->m_collision;
+    m_level->m_collision = &collision;
+    HandleEvent(1, &other, &collision);
+    m_level->m_collision = old;
+    if (HasKind(512) && !(other.m_kinds & 258) && m_isActive && other.m_isActive && !IsTargetPartIgnored(collision)) {
+        if (WantsToGiveTo(&other) && other.WantsToTakeFrom(this))
+            other.TakeFrom(this);
+        else
+            HandleTouch(&other);
+    }
+    response.m_movesLeft = movesLeft;
 }
 
 // 0x800C0D70 (788 bytes): fn_800C0D70
@@ -867,7 +959,7 @@ inline int IsPartIgnored(const CCollision& collision) {
     int part = collision.m_sourcePart;
     if (part >= 0) {
         CCollisionGeometry* geometry = collision.m_source ? collision.m_source->Collision() : 0;
-        if (geometry && !geometry->m_parts[part]->m_isIgnored)
+        if (geometry && !geometry->m_parts[part]->m_isSolid)
             result = 1;
     }
     return result;
