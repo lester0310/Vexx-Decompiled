@@ -2468,18 +2468,17 @@ int THPPlayerOpen(const char* name) {
     g_Player.readSize = g_Player.header.firstFrameSize;
     g_Player.readIndex = 0;
     g_Player.readFrames = 0;
-    g_Player.rampCount = 0;
     g_Player.dvdError = 0;
     g_Player.decodeIndex = 0;
-    g_Player.textureFrame = -1;
     g_Player.audioDecodeIndex = 0;
-    g_Player.volume = 127.0f;
+    g_Player.audioOutputIndex = 0;
     g_Player.preFetchState = 0;
     g_Player.audioState = 0;
-    g_Player.open = 1;
-    g_Player.targetVolume = 127.0f;
     g_Player.isLoop = 0;
-    g_Player.audioOutputIndex = 0;
+    g_Player.textureFrame = -1;
+    g_Player.open = 1;
+    g_Player.targetVolume = g_Player.volume = 127.0f;
+    g_Player.rampCount = 0;
     return 1;
 }
 
