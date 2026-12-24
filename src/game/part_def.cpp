@@ -1,8 +1,6 @@
 // Vexx (GJXP51) - part_def
-// Range: 0x800946F4 - 0x80095578. CPartDef: the definition of a particle.
+// Range: 0x800946F4 - 0x800955A4. CPartDef: the definition of a particle.
 #include "game/load_particle_types.hpp"
-
-inline void* operator new(unsigned int, x_std::string* place) { return place; }
 
 struct NameValue {
     const char* name;
@@ -12,24 +10,117 @@ struct NameValue {
 extern "C" {
 void* fn_8009FFDC(const char* formula);         // finds a formula by its text
 int fn_80057360(CLinks* links, int);
-extern const NameValue lbl_802A4B50[10];        // align types
-extern const NameValue lbl_802A4BA0[11];        // play types
-extern const NameValue lbl_802A4BF8[9];         // texture align types
-extern const NameValue lbl_802A4C40[5];         // texture blend types
-extern const NameValue lbl_802A4C68[6];         // color pick types
-extern const NameValue lbl_802A4C98[3];         // color ramp types
-extern const NameValue lbl_802A4CB0[6];         // pulse play types
-extern const NameValue lbl_802A4CE0[5];         // draw order types
-extern const float lbl_802A4D08[];              // corners of the frames in a texture of 1, 4, 16, 64 and 256 frames
-extern const float lbl_802A4D18[];
-extern const float lbl_802A4D58[];
-extern const float lbl_802A4E58[];
-extern const float lbl_802A5258[];
-extern x_std::string lbl_80308220;
-extern Vector3 lbl_80308224, lbl_80308230, lbl_8030823C;
 }
 
-inline void SetText(x_std::string& target, const char* text) { target = x_std::string(text); }
+// The inline functions belong to this file: normal globals in .text after the static initializer, not linkonce copies.
+#pragma implementation
+#pragma interface
+
+// Strings of the inline functions in x_debug.hpp, and a constant that no function here reads.
+extern const char lbl_80264D58[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80264D84[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80264DA0[] = "Filename not saved in release builds.";
+extern const int lbl_80264DC8 = 64;
+
+static NameValue sAlignTypes[] = {
+    {"PARENT", 0},
+    {"SCREEN", 1},
+    {"SCREENEXACT", 2},
+    {"COLLIDE", 3},
+    {"GLOBAL_Y", 4},
+    {"GLOBAL_UP", 5},
+    {"GLOBAL_DOWN", 6},
+    {"DIR", 7},
+    {"POSITION", 8},
+    {"PARENTSALIGN", 9},
+};
+static NameValue sPlayTypes[] = {
+    {"LOOP", 0},
+    {"LOOP_RAND", 1},
+    {"ONCE", 2},
+    {"ONCE_RAND", 3},
+    {"TOEND", 4},
+    {"TOEND_RAND", 5},
+    {"PINGPONG", 6},
+    {"PINGPONG_RAND", 7},
+    {"RAND", 8},
+    {"LIFE", 9},
+    {"LIFE_RAND", 10},
+};
+static NameValue sTextureAlignTypes[] = {
+    {"TOPLEFT", 0},
+    {"TOPMID", 1},
+    {"TOPRIGHT", 2},
+    {"MIDLEFT", 3},
+    {"CENTER", 4},
+    {"MIDRIGHT", 5},
+    {"BOTTOMLEFT", 6},
+    {"BOTTOMMID", 7},
+    {"BOTTOMRIGHT", 8},
+};
+static NameValue sTextureBlendTypes[] = {
+    {"NORMAL", 0},
+    {"ADD", 1},
+    {"SUBTRACT", 2},
+    {"MULTIPLY", 3},
+    {"SATURATEX2", 4},
+};
+static NameValue sColorPickTypes[] = {
+    {"NONE", 0},
+    {"ONE", 1},
+    {"TWO", 2},
+    {"THREE", 3},
+    {"FOUR", 4},
+    {"FORMULA", 5},
+};
+static NameValue sColorRampTypes[] = {
+    {"LINEAR", 0},
+    {"ACCEL", 1},
+    {"DECEL", 2},
+};
+static NameValue sPulsePlayTypes[] = {
+    {"NONE", 0},
+    {"LOOP", 1},
+    {"LOOP_RAND", 2},
+    {"PINGPONG", 3},
+    {"PINGPONG_RAND", 4},
+    {"RAND_HOLD", 5},
+};
+static NameValue sDrawOrderTypes[] = {
+    {"DRAWORDER_BEHIND", 0},
+    {"DRAWORDER_MIDDLE", 1},
+    {"DRAWORDER_SORTED", 2},
+    {"DRAWORDER_FRONT", 3},
+    {"DRAWORDER_2NDRENDER", 4},
+};
+
+// Texture coordinates (left, top, right, bottom) of the frames in a texture that holds 1, 4, 16, 64 or 256 of them.
+#define FRAME(n, x, top, bottom) {(x) / n##.0f, top, ((x) + 1) / n##.0f, bottom}
+#define ROW2(n, x, top, bottom) FRAME(n, x, top, bottom), FRAME(n, x + 1, top, bottom)
+#define ROW4(n, x, top, bottom) ROW2(n, x, top, bottom), ROW2(n, x + 2, top, bottom)
+#define ROW8(n, x, top, bottom) ROW4(n, x, top, bottom), ROW4(n, x + 4, top, bottom)
+#define ROW16(n, x, top, bottom) ROW8(n, x, top, bottom), ROW8(n, x + 8, top, bottom)
+static float sFrames1[1][4] = {FRAME(1, 0, 0.0f, 1.0f)};
+static float sFrames4[4][4] = {ROW2(2, 0, 0.0f, 0.5f), ROW2(2, 0, 0.5f, 1.0f)};
+static float sFrames16[16][4] = {
+    ROW4(4, 0, 0.0f, 0.25f), ROW4(4, 0, 0.25f, 0.5f), ROW4(4, 0, 0.5f, 0.75f), ROW4(4, 0, 0.75f, 1.0f),
+};
+static float sFrames64[64][4] = {
+    ROW8(8, 0, 0.0f, 0.125f), ROW8(8, 0, 0.125f, 0.25f), ROW8(8, 0, 0.25f, 0.375f), ROW8(8, 0, 0.375f, 0.5f),
+    ROW8(8, 0, 0.5f, 0.625f), ROW8(8, 0, 0.625f, 0.75f), ROW8(8, 0, 0.75f, 0.875f), ROW8(8, 0, 0.875f, 1.0f),
+};
+// Bug of the original: 0.5625 stands where 0.625 belongs, so the frames of the tenth row have no height and those of the next row are too high.
+static float sFrames256[256][4] = {
+    ROW16(16, 0, 0.0f, 0.0625f),    ROW16(16, 0, 0.0625f, 0.125f),  ROW16(16, 0, 0.125f, 0.1875f),  ROW16(16, 0, 0.1875f, 0.25f),
+    ROW16(16, 0, 0.25f, 0.3125f),   ROW16(16, 0, 0.3125f, 0.375f),  ROW16(16, 0, 0.375f, 0.4375f),  ROW16(16, 0, 0.4375f, 0.5f),
+    ROW16(16, 0, 0.5f, 0.5625f),    ROW16(16, 0, 0.5625f, 0.5625f), ROW16(16, 0, 0.5625f, 0.6875f), ROW16(16, 0, 0.6875f, 0.75f),
+    ROW16(16, 0, 0.75f, 0.8125f),   ROW16(16, 0, 0.8125f, 0.875f),  ROW16(16, 0, 0.875f, 0.9375f),  ROW16(16, 0, 0.9375f, 1.0f),
+};
+
+// Not read here (INFERRED: the pattern of the texture file names).
+const char* g_TextureNamePattern = "num.tga";
+// INFERRED: retail has a zero word here that nothing reads.
+int lbl_802A625C = 0;
 
 CPartDef::CPartDef() : name(0) {
     flags.bits = 0;
@@ -39,10 +130,10 @@ CPartDef::CPartDef() : name(0) {
     word248 = -1;
     collisionRadius = 0.0f;
     float348 = 0.0f;
-    killTime = 0.0f;
+    killTime = Abs(0.0f);
     flags.Set(4, 0);
     randomSpeed = 0.0f;
-    randomKillTime = 0.0f;
+    randomKillTime = Abs(0.0f);
     mass = 1.0f;
     previousCount = 0;
     align = 1;
@@ -56,20 +147,20 @@ CPartDef::CPartDef() : name(0) {
     drawOrder = 1;
     word444 = -1;
     geometry = 0;
-    SetText(formulaTime, "");
-    SetText(formulaAlpha, "");
-    SetText(formulaX, "");
-    SetText(formulaY, "");
-    SetText(formulaZ, "");
-    SetText(formulaRed, "");
-    SetText(formulaGreen, "");
-    SetText(formulaBlue, "");
-    SetText(formulaRotationX, "");
-    SetText(formulaRotationY, "");
-    SetText(formulaRotationZ, "");
-    SetText(formulaScaleX, "");
-    SetText(formulaScaleY, "");
-    SetText(formulaScaleZ, "");
+    SetFormulaTime("");
+    SetFormulaAlpha("");
+    SetFormulaX("");
+    SetFormulaY("");
+    SetFormulaZ("");
+    SetFormulaRed("");
+    SetFormulaGreen("");
+    SetFormulaBlue("");
+    SetFormulaRotationX("");
+    SetFormulaRotationY("");
+    SetFormulaRotationZ("");
+    SetFormulaScaleX("");
+    SetFormulaScaleY("");
+    SetFormulaScaleZ("");
     linkedTime = 0;
     linkedX = 0;
     linkedY = 0;
@@ -149,69 +240,49 @@ int CPartDef::LinkAllFormulae() {
             return table[i].value;                               \
     return table[0].value
 
-extern "C" {
-// Makes and releases the constants of this file.
-void fn_800950C8(int initialize, unsigned int priority) {
-    if (priority == 0xFFFF) {
-        if (initialize) {
-            new (&lbl_80308220) x_std::string("");
-            lbl_80308224.Set(0.0f, 0.0f, 0.0f);
-            lbl_80308230.Set(1.0f, 1.0f, 1.0f);
-            lbl_8030823C.Set(-1.0f, -1.0f, -1.0f);
-        } else {
-            lbl_80308220.~string();
-        }
-    }
-}
+// String of the inline functions that wait for a resource.
+extern const char lbl_80265074[] = "Blocking on an async load for CRC=%x.\n";
 
-// GetAlignType
-int fn_80095188(const char* name) { FIND_VALUE(lbl_802A4B50, name); }
-// GetPlayType
-int fn_800951EC(const char* name) { FIND_VALUE(lbl_802A4BA0, name); }
-// GetTexAlignType
-int fn_80095250(const char* name) { FIND_VALUE(lbl_802A4BF8, name); }
-// GetTexBlendType
-int fn_800952B4(const char* name) { FIND_VALUE(lbl_802A4C40, name); }
-// GetColorPickType
-int fn_80095318(const char* name) { FIND_VALUE(lbl_802A4C68, name); }
-// GetColorRampType
-int fn_8009537C(const char* name) { FIND_VALUE(lbl_802A4C98, name); }
-// GetPulsePlayType
-int fn_800953E0(const char* name) { FIND_VALUE(lbl_802A4CB0, name); }
-// GetDrawOrderType
-int fn_80095444(const char* name) { FIND_VALUE(lbl_802A4CE0, name); }
+// Not read by the functions of this file (INFERRED names).
+x_std::string g_EmptyText("");
+Vector3 g_NoVector(0.0f, 0.0f, 0.0f);
+Vector3 g_OneVector(1.0f, 1.0f, 1.0f);
+Vector3 g_MinusOneVector(-1.0f, -1.0f, -1.0f);
 
-// SetFramesPerTexture
-void fn_800954A8(CPartDef* self, int frames) {
+inline int CPartDef::GetAlignType(const char* name) { FIND_VALUE(sAlignTypes, name); }
+inline int CPartDef::GetPlayType(const char* name) { FIND_VALUE(sPlayTypes, name); }
+inline int CPartDef::GetTexAlignType(const char* name) { FIND_VALUE(sTextureAlignTypes, name); }
+inline int CPartDef::GetTexBlendType(const char* name) { FIND_VALUE(sTextureBlendTypes, name); }
+inline int CPartDef::GetColorPickType(const char* name) { FIND_VALUE(sColorPickTypes, name); }
+inline int CPartDef::GetColorRampType(const char* name) { FIND_VALUE(sColorRampTypes, name); }
+inline int CPartDef::GetPulsePlayType(const char* name) { FIND_VALUE(sPulsePlayTypes, name); }
+inline int CPartDef::GetDrawOrderType(const char* name) { FIND_VALUE(sDrawOrderTypes, name); }
+
+inline void CPartDef::SetFramesPerTexture(int frames) {
     if (frames == 0) {
-        self->framesPerSide = 0;
-        self->frameTable = lbl_802A4D08;
+        framesPerSide = 0;
+        frameTable = sFrames1[0];
     } else if (frames == 1) {
-        self->framesPerSide = 1;
-        self->frameTable = lbl_802A4D08;
+        framesPerSide = 1;
+        frameTable = sFrames1[0];
     } else if (frames == 4) {
-        self->framesPerSide = 2;
-        self->frameTable = lbl_802A4D18;
+        framesPerSide = 2;
+        frameTable = sFrames4[0];
     } else if (frames == 16) {
-        self->framesPerSide = 4;
-        self->frameTable = lbl_802A4D58;
+        framesPerSide = 4;
+        frameTable = sFrames16[0];
     } else if (frames == 64) {
-        self->framesPerSide = 8;
-        self->frameTable = lbl_802A4E58;
+        framesPerSide = 8;
+        frameTable = sFrames64[0];
     } else if (frames == 256) {
-        self->framesPerSide = 16;
-        self->frameTable = lbl_802A5258;
+        framesPerSide = 16;
+        frameTable = sFrames256[0];
     }
 }
 
-// ConsiderPossibleOldestParticle
-void fn_80095534(CPartDef* self, void* particle, float age) {
-    if (age > self->oldestAge) {
-        self->oldest = particle;
-        self->oldestAge = age;
+inline void CPartDef::ConsiderPossibleOldestParticle(void* particle, float age) {
+    if (age > oldestAge) {
+        oldest = particle;
+        oldestAge = age;
     }
-}
-
-void fn_8009554C() { fn_800950C8(1, 0xFFFF); }
-void fn_80095578() { fn_800950C8(0, 0xFFFF); }
 }

@@ -285,6 +285,17 @@ struct CPartDef {
     }
     void StreamlineData();
     int LinkAllFormulae();
+    // Numbers of the names in the text files. An unknown name gives the first number.
+    static int GetAlignType(const char* name);  // fn_80095188
+    static int GetPlayType(const char* name);  // fn_800951EC
+    static int GetTexAlignType(const char* name);  // fn_80095250
+    static int GetTexBlendType(const char* name);  // fn_800952B4
+    static int GetColorPickType(const char* name);  // fn_80095318
+    static int GetColorRampType(const char* name);  // fn_8009537C
+    static int GetPulsePlayType(const char* name);  // fn_800953E0
+    static int GetDrawOrderType(const char* name);  // fn_80095444
+    void SetFramesPerTexture(int frames);  // fn_800954A8
+    void ConsiderPossibleOldestParticle(void* particle, float age);  // fn_80095534
 };
 
 extern "C" {
