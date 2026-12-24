@@ -3,6 +3,9 @@
 // Functions: 85 functions
 
 extern char lbl_80286184[];
+extern "C" void fn_801DF92C(int, int);
+extern "C" void fn_801E13B0(int, int);
+extern int lbl_8031ECC0;
 extern char lbl_8028616C[];
 extern char lbl_80286358[];
 extern char lbl_80286348[];
@@ -303,7 +306,7 @@ void fn_801E0914() {
 extern "C" {
 // 0x801E0918 (44 bytes): fn_801E0918
 void fn_801E0918() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+    fn_801DF92C(1, 0xFFFF);
 }
 }
 
@@ -477,8 +480,10 @@ void fn_801E1308() {
 
 extern "C" {
 // 0x801E13B0 (40 bytes): fn_801E13B0
-void fn_801E13B0() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E13B0(int a, int b) {
+    if (b != 0xFFFF) return;
+    if (a == 0) return;
+    lbl_8031ECC0 = 0;
 }
 }
 
@@ -609,7 +614,7 @@ void CTikTok::ExitRecoverMode() {
 extern "C" {
 // 0x801E1798 (44 bytes): fn_801E1798
 void fn_801E1798() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+    fn_801E13B0(1, 0xFFFF);
 }
 }
 
