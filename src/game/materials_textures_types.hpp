@@ -321,6 +321,7 @@ public:
 };
 class CRenderTargetTexture : public CBaseTexture {
 public:
+    CRenderTargetTexture();
     virtual ~CRenderTargetTexture();
 };
 // What LoadedCallback needs to know.
@@ -544,7 +545,6 @@ public:
         unknown32 = 0;
         alpha = 1.0f;
         unknown74 = 0;
-        unknown68 = 0;
         unknown40[0] = 0;
         unknown40[1] = 0;
         unknown40[2] = 0;
@@ -552,6 +552,7 @@ public:
         unknown40[4] = 0;
         unknown40[5] = 0;
         unknown40[6] = 0;
+        unknown68 = 0;
         unknown72 = -1;
         unknown75 = -1;
     }

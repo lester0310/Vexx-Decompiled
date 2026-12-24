@@ -44,6 +44,17 @@ inline CBaseTexture::CBaseTexture(CMeshResource* resource)
 inline CBaseTexture::CBaseTexture(x_bitmap* bitmap)
     : name("<unowned>"), timer(0), bitmapCount(1), format(0), unowned(1), references(0), bitmaps(bitmap), meshResource(0) {}
 
+// The original has no separate copy of this constructor.
+#pragma interface "render_target_texture"
+inline CRenderTargetTexture::CRenderTargetTexture() {
+    bitmapCount = 1;
+    references = 1;
+    handles.reserve(0);
+    bitmaps->SetupRenderTargetBitmap(VRAM_GetRenderTargetBitmapFormat(), 512, 256);
+    VRAM_RegisterRenderTarget(*bitmaps, 0);
+}
+#pragma interface
+
 // The functions of the source file.
 
 // 0x800711DC (648 bytes)
@@ -750,13 +761,7 @@ int CMaterialManager::LoadTexture(const char* path, CMeshResource* resource, int
 // 0x800740E4 (224 bytes)
 int CMaterialManager::AllocRenderTargetTexture() {
     int slot = FindTextureSlot();
-    CRenderTargetTexture* texture = new CRenderTargetTexture;
-    texture->bitmapCount = 1;
-    texture->references = 1;
-    texture->handles.reserve(0);
-    texture->bitmaps->SetupRenderTargetBitmap(VRAM_GetRenderTargetBitmapFormat(), 512, 256);
-    VRAM_RegisterRenderTarget(*texture->bitmaps, 0);
-    textures[slot] = texture;
+    textures[slot] = new CRenderTargetTexture;
     return slot;
 }
 
