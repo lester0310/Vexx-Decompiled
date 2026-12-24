@@ -12,6 +12,7 @@ class CGame;
 class CMeshResource;
 class CMaterial;
 class CMaterialManager;
+class CDeferredClient;
 class CTextFileParser;
 struct CProperty;
 
@@ -27,7 +28,7 @@ const int& x_min(const int&, const int&) __asm__("fn_8022F1F8");
 uint x_strlen(const char* text) __asm__("x_strlen__FPCc");
 char* x_strcpy(char* to, const char* from) __asm__("x_strcpy__FPcPCc");
 char* x_strcat(char* to, const char* from) __asm__("x_strcat__FPcPCc");
-char* x_strstr(char* text, const char* part) __asm__("x_strstr__FPCcT0");
+char* x_strstr(const char* text, const char* part) __asm__("x_strstr__FPCcT0");
 int x_strcmp(const char* a, const char* b) __asm__("x_strcmp__FPCcT0");
 void x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");
 void* x_memcpy(void* to, const void* from, int size) __asm__("x_memcpy_pointer");
@@ -413,6 +414,7 @@ public:
     }
 };
 
+extern "C" CBaseTextureStage* fn_8022F07C(CBaseTextureStage* first, CBaseTextureStage* last, CBaseTextureStage* to);   // x_std::copy
 class CBaseRenderStage : public CGameClassAllocator {
 public:
     short shader;                           // 2
@@ -435,6 +437,16 @@ public:
     }
     CBaseTextureStage* TextureStage(int i) const { if (i >= 0 && i < stageCount && stages) return &stages[i]; return 0; }
     inline void SetTextureIndex(int i, int texture);
+    void SetStageCount(int count) {
+        if (count > stageCount) {
+            CBaseTextureStage* larger = new CBaseTextureStage[count];
+            if (stages)
+                fn_8022F07C(stages, stages + stageCount, larger);
+            delete[] stages;
+            stages = larger;
+        }
+        stageCount = count;
+    }
 };
 
 class CBaseMaterial : public CGameClassAllocator {
@@ -450,9 +462,9 @@ public:
     int stageCount;                         // 28
     CBaseRenderStage* stages[4];            // 32
     CBaseMaterial* nextOpaque;              // 48
-    int opaqueClients;                      // 52
+    CDeferredClient* opaqueClients;         // 52
     CBaseMaterial* nextTransparent;         // 56
-    int transparentClients;                 // 60
+    CDeferredClient* transparentClients;    // 60
     // 64: table of virtual functions
 
     CBaseMaterial(int id);
