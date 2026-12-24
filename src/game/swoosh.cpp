@@ -881,6 +881,12 @@ int fn_800A8834(CSwoosh* self, float time) {
     it = self->points.begin();
     next = it;
     ++next;
+    // INFERRED, approved exception (see AGENTS.md): retail shows that a condition stood here and left no instructions. The test of useHotpoint is
+    // well supported, the body is a guess. It only moves a local iterator that nothing reads, so a port can drop the block.
+    if (self->useHotpoint) {
+        PointList::iterator otherNext = other;
+        ++otherNext;
+    }
     int useHotpoint = self->useHotpoint;
     time -= self->startTime;
     float rate = 1.0f / self->definition->timeEndSeg;
