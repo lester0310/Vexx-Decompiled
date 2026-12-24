@@ -21,3 +21,10 @@ actor_c (`actor_grid_and_links`), level (`history` ... `scene_level_management_s
 `scene_particles_link_events_suite`), effects (`world_effects_front`), combat (`enemies_world_combat_tail`).
 Without an agent: `scene_paths_physics_suite`, `scene_post_processing_sounds_suite`, `engine_audio_render_context_suite`, `load_particle`, `portal`, `skeleton`, `shimmer_effect_draw`, `font`.
 Measured cost: about 3 KB of matched code for 1% of a 5-hour window (Max plan, 2x period).
+
+## Plan of the project owner (2026-12-24, evening)
+
+1. Now: as much quick progress as possible. Leave a function after about 3 failed forms and write down what was tried.
+2. Then the Fable model takes the most difficult functions. Start from the near matches in [open-functions.md](open-functions.md)
+   (refresh with `python3 tools/match/open_list.py`), the unit's `index.md` and the playbook. The agent guide has the method and the three checks.
+
