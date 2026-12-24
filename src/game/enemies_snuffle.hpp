@@ -392,6 +392,9 @@ inline void SetTask(BlockingTask*& place, BlockingTask* task) {
 }
 inline float InvulnerableTime(const ActorBase* actor) { return actor->health ? actor->health->invulnerable : 0.0f; }
 
+inline void SetFlag(unsigned char& flag, int on) { flag = on; }
+// All the bits of the word before settings620.
+inline void ClearState(BaseCreature* self) { reinterpret_cast<int*>(&self->settings620)[-1] = 0; }
 inline void ClearPair(float* pair) {
     pair[0] = 0.0f;
     pair[1] = 0.0f;
