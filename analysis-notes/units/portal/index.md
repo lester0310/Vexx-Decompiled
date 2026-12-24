@@ -45,10 +45,11 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 - 2026-12-23: `fn_800E276C` 65/65. One function-scope `text` holds the level name, then the default actor name (`text = self->name; name = text;`). This is the playbook row for "`b` plus an else-arm
   move": the temporary must also be set in another place. Without that second use: 64 instructions (13 more forms). `range_check.py`: 46 EXACT, 21 CONST, 1 FAIL (`fn_800E3998`).
 
+- 2026-12-23: `fn_800E3998` 82/82. An inline distance function fills the normal field by field, reads the distance, and only then copies the point. Any other order of the three steps: 28 to 38 lines
+  differ; the normal through its constructor: 28.
+
 ## Blockers
 
-- `fn_800E3998` 63/82: only the last vector block differs. Retail stores each part before it loads the next; ours loads all first.
-  Next idea: fill the two vectors part by part in an inline distance function.
 - Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.

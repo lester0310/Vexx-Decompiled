@@ -526,6 +526,17 @@ extern "C" void fn_800E3870(matrix4& matrix, const vector3& point, const vector3
 
 inline float Dot(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
+// INFERRED: the name. The order matters: normal, distance, then the copy of the point.
+inline float DistanceToPlane(const CPlane* plane, const vector3& point) {
+    vector3 normal;
+    normal.x = plane->x;
+    normal.y = plane->y;
+    normal.z = plane->z;
+    float distance = plane->distance;
+    vector3 copy(point.x, point.y, point.z);
+    return Dot(normal, copy) - distance;
+}
+
 extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
     if (!self->isOn)
         return 0;
@@ -537,7 +548,7 @@ extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
             position = self->position;
             vector3 eye = camera->Position();
             const CPlane* plane = fn_800FD0CC(planes, self->name);
-            if (plane && Dot(vector3(plane->x, plane->y, plane->z), vector3(eye.x, eye.y, eye.z)) - plane->distance < 0.0f)
+            if (plane && DistanceToPlane(plane, eye) < 0.0f)
                 return 0;
         }
     }
