@@ -65,12 +65,116 @@ struct Quaternion {
 };
 Vector3 BuildAngles(const Quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
 
+typedef float FloatPair __attribute__((mode(PS)));
+extern "C" void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 struct Matrix {
-    float m[16];
-    void Turn(Vector3& v) const {
+    union {
+        float m[16];
+        FloatPair pairs[8];
+    };
+    Matrix() {}
+    Matrix(FloatPair p0, FloatPair p1, FloatPair p2, FloatPair p3, FloatPair p4, FloatPair p5, FloatPair p6, FloatPair p7) {
+        pairs[0] = p0;
+        pairs[1] = p1;
+        pairs[2] = p2;
+        pairs[3] = p3;
+        pairs[4] = p4;
+        pairs[5] = p5;
+        pairs[6] = p6;
+        pairs[7] = p7;
+    }
+    void SetIdentity() {
+        m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
+        m[0] = m[5] = m[10] = m[15] = 1.0f;
+    }
+    void SetAngles(const Vector3& angles) {
+        float sx, cx, sy, cy, sz, cz;
+        x_sincos__FfRfRf(angles.x, sx, cx);
+        x_sincos__FfRfRf(angles.y, sy, cy);
+        x_sincos__FfRfRf(angles.z, sz, cz);
+        float sxsz = sx * sz;
+        float sxcz = sx * cz;
+        m[0] = cy * cz + sy * sxsz;
+        m[1] = cx * sz;
+        m[2] = cy * sxsz - sy * cz;
+        m[4] = sy * sxcz - sz * cy;
+        m[5] = cx * cz;
+        m[6] = sy * sz + sxcz * cy;
+        m[8] = cx * sy;
+        m[9] = -sx;
+        m[10] = cx * cy;
+        m[3] = m[7] = m[11] = m[12] = m[13] = m[14] = 0.0f;
+        m[15] = 1.0f;
+    }
+    void SetRotation(const Quaternion& q) {
+        float x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
+        float xx = x2 * q.x, yy = y2 * q.y, zz = z2 * q.z;
+        float xy = y2 * q.x, xz = z2 * q.x, yz = z2 * q.y;
+        float wx = x2 * q.w, wy = y2 * q.w, wz = z2 * q.w;
+        m[4] = xy - wz;
+        m[8] = xz + wy;
+        m[9] = yz - wx;
+        m[0] = 1.0f - (yy + zz);
+        m[5] = 1.0f - (xx + zz);
+        m[10] = 1.0f - (xx + yy);
+        m[1] = xy + wz;
+        m[2] = xz - wy;
+        m[6] = yz + wx;
+        m[12] = m[13] = m[14] = m[3] = m[7] = m[11] = 0.0f;
+        m[15] = 1.0f;
+    }
+    void Scale(const Vector3& scale) {
+        m[0] *= scale.x;
+        m[1] *= scale.y;
+        m[2] *= scale.z;
+        m[4] *= scale.x;
+        m[5] *= scale.y;
+        m[6] *= scale.z;
+        m[8] *= scale.x;
+        m[9] *= scale.y;
+        m[10] *= scale.z;
+        m[12] *= scale.x;
+        m[13] *= scale.y;
+        m[14] *= scale.z;
+    }
+    void Move(const Vector3& step) {
+        m[12] += step.x;
+        m[13] += step.y;
+        m[14] += step.z;
+    }
+    void TurnVector(Vector3& v) const {
         v.Set(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z, m[2] * v.x + m[6] * v.y + m[10] * v.z);
     }
+    Vector3 Turned(const Vector3& v) const {
+        return Vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z,
+                       m[2] * v.x + m[6] * v.y + m[10] * v.z);
+    }
+    // The product of two matrices without a projection.
+    Matrix Times(const Matrix& b) const {
+        return Matrix(
+            __builtin_ps_madds0(pairs[4], b.pairs[1], __builtin_ps_madds1(pairs[2], b.pairs[0], __builtin_ps_muls0(pairs[0], b.pairs[0]))),
+            __builtin_ps_madds0(pairs[5], b.pairs[1], __builtin_ps_madds1(pairs[3], b.pairs[0], __builtin_ps_muls0(pairs[1], b.pairs[0]))),
+            __builtin_ps_madds0(pairs[4], b.pairs[3], __builtin_ps_madds1(pairs[2], b.pairs[2], __builtin_ps_muls0(pairs[0], b.pairs[2]))),
+            __builtin_ps_madds0(pairs[5], b.pairs[3], __builtin_ps_madds1(pairs[3], b.pairs[2], __builtin_ps_muls0(pairs[1], b.pairs[2]))),
+            __builtin_ps_madds0(pairs[4], b.pairs[5], __builtin_ps_madds1(pairs[2], b.pairs[4], __builtin_ps_muls0(pairs[0], b.pairs[4]))),
+            __builtin_ps_madds0(pairs[5], b.pairs[5], __builtin_ps_madds1(pairs[3], b.pairs[4], __builtin_ps_muls0(pairs[1], b.pairs[4]))),
+            __builtin_ps_madds0(pairs[4], b.pairs[7], __builtin_ps_madds1(pairs[2], b.pairs[6], __builtin_ps_madds0(pairs[0], b.pairs[6], pairs[6]))),
+            __builtin_ps_madds0(pairs[5], b.pairs[7], __builtin_ps_madds1(pairs[3], b.pairs[6], __builtin_ps_madds0(pairs[1], b.pairs[6], pairs[7]))));
+    }
+    inline void Turn(const Vector3& angles);
+    inline void TurnFirst(const Quaternion& rotation);
 };
+Matrix operator*(const Matrix& a, const Matrix& b) __asm__("fn_802213BC");
+inline void Matrix::Turn(const Vector3& angles) {
+    Matrix turn;
+    turn.SetAngles(angles);
+    *this = turn * *this;
+}
+inline void Matrix::TurnFirst(const Quaternion& rotation) {
+    Matrix turn;
+    turn.SetRotation(rotation);
+    *this = *this * turn;
+}
 
 inline float Larger(float a, float b) { return a >= b ? a : b; }
 inline float Smaller(float a, float b) { return a <= b ? a : b; }
@@ -339,6 +443,11 @@ struct Expression {
 struct Bounds {
     Vector3 low, high;
 };
+struct HotPoint {
+    int field0, field4;
+    int bone;          // 8
+    Vector3 position;  // 12
+};
 struct ActorTypeInfo {
     char field0[20];
     const char* className;     // 20
@@ -360,6 +469,7 @@ struct ActorTypeInfo {
     void AddReference() const __asm__("AddReference__14CActorTypeInfoCFv");
     void RemoveReference() const __asm__("fn_800DBF6C");
     int HotPointCount() const __asm__("HotPointCount__14CActorTypeInfoCFv");
+    const HotPoint* GetHotPoint(int number) const __asm__("HotPoint__14CActorTypeInfoCFi");
 };
 
 struct Counter {
@@ -593,8 +703,9 @@ struct Geometry : GameClass {
     int isBlending;  // 36
     char field28[12];
     virtual ~Geometry();
-    SLOT(2) SLOT(3) SLOT(4) SLOT(5)
-    virtual void GetHotPoint(int index, Matrix& matrix);           // 6
+    SLOT(2) SLOT(3) SLOT(4)
+    virtual void GetHotPoint(int index, Matrix& matrix);           // 5
+    virtual void GetCollisionHotPoint(int index, Matrix& matrix);  // 6
     void Play(const AnimationRequest& request) __asm__("fn_800FAD28");
 };
 
@@ -961,7 +1072,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
     void TurnToWorld(Vector3& direction) const {
         const Matrix& m = CurrentMatrix();
-        if (changed != 8) m.Turn(direction);
+        if (changed != 8) m.TurnVector(direction);
     }
     int HasTransform(int part) const { return (changed | dirty) & part; }
     Quaternion GetRotation() const { return usesQuaternion ? rotation : Quaternion(angles); }
@@ -1003,6 +1114,12 @@ struct Actor : ActorPrefix, SiblingLinks {
     ModeFunction Leave() const { return CurrentModeInfo() ? CurrentModeInfo()->leave : 0; }
     ModeFunction Enter() const { return CurrentModeInfo() ? CurrentModeInfo()->enter : 0; }
     float ToLocal(float r) const { if (changed & 1) r *= 1.0f / scale.x; return r; }
+    int HasChanged(int part) const { return changed & part; }
+    int IsAnimated() const {
+        int result = 0;
+        if (!HasSetting(0x4000) && active) result = 1;
+        return result;
+    }
     int IsKind(int mask) const { return (kinds & mask) ? 1 : 0; }
     Vector3 WorldDirection(const Vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
     Vector3 WorldPosition(const Vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");

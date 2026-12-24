@@ -658,11 +658,59 @@ void fn_800CE2AC(Actor& actor, CMachineConnection& connection, float time) {
 }
 
 // 0x800CE3C8 (2304 bytes): GetHotPoint__6CActorCFiR7matrix4
-void GetHotPoint__6CActorCFiR7matrix4() {
+void GetHotPoint__6CActorCFiR7matrix4(const Actor* self, int number, Matrix& matrix) {
+    matrix.SetIdentity();
+    if (number < self->type->HotPointCount() && number >= 0) {
+        const HotPoint* point = self->type->GetHotPoint(number);
+        if (point) {
+            if (point->bone >= 0 && self->GetMesh() && self->GetMesh()->kind == 2 && self->IsAnimated()) {
+                if (self->geometry) {
+                    self->geometry->GetHotPoint(number, matrix);
+                    const Matrix& toWorld = self->CurrentMatrix();
+                    matrix = toWorld.Times(matrix);
+                    matrix.Move(toWorld.Turned(Vector3(0.0f, self->height, 0.0f)));
+                }
+            } else {
+                Vector3 position = self->position;
+                matrix.Move(point->position);
+                if (self->HasChanged(DirtyScale)) matrix.Scale(self->scale);
+                if (self->HasChanged(DirtyRotation)) {
+                    if (self->usesQuaternion) matrix.TurnFirst(self->rotation);
+                    else matrix.Turn(self->GetAngles());
+                }
+                if (self->HasChanged(DirtyOrientation)) matrix.Turn(self->orientation);
+                matrix.Move(position);
+            }
+        }
+    }
 }
 
 // 0x800CECC8 (2280 bytes): GetCollisionHotPoint__6CActorCFiR7matrix4
-void GetCollisionHotPoint__6CActorCFiR7matrix4() {
+void GetCollisionHotPoint__6CActorCFiR7matrix4(const Actor* self, int number, Matrix& matrix) {
+    matrix.SetIdentity();
+    if (number < self->type->HotPointCount() && number >= 0) {
+        const HotPoint* point = self->type->GetHotPoint(number);
+        if (point) {
+            if (point->bone >= 0 && self->GetMesh() && self->GetMesh()->kind == 2 && self->IsAnimated()) {
+                if (self->geometry) {
+                    self->geometry->GetCollisionHotPoint(number, matrix);
+                    const Matrix& toWorld = self->CurrentMatrix();
+                    matrix = toWorld.Times(matrix);
+                    matrix.Move(toWorld.Turned(Vector3(0.0f, self->height, 0.0f)));
+                }
+            } else {
+                Vector3 position = self->position;
+                matrix.Move(point->position);
+                if (self->HasChanged(DirtyScale)) matrix.Scale(self->scale);
+                if (self->HasChanged(DirtyRotation)) {
+                    if (self->usesQuaternion) matrix.TurnFirst(self->rotation);
+                    else matrix.Turn(self->angles);
+                }
+                if (self->HasChanged(DirtyOrientation)) matrix.Turn(self->orientation);
+                matrix.Move(position);
+            }
+        }
+    }
 }
 
 extern int lbl_80309C00;
