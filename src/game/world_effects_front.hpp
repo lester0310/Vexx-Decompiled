@@ -1186,6 +1186,9 @@ struct ScreenBitmap {
     int Height() const { return hasImage ? image->height : height; }
 };
 
+// The switches for the kinds of texture stages are numbers in one block.
+#define EFFECT_FLAG(i) (reinterpret_cast<const int*>(&lbl_8030AA38)[i])
+
 // The stages of a material on this platform.
 struct UvModifier {
     unsigned short type;
