@@ -344,7 +344,10 @@ config.libs = [
         "cflags": cflags_game,
         "progress_category": "game",  # str | List[str]
         "objects": [
-            Object(Matching, "game/x_SetPrintHandlers.cpp"),
+            Object(Matching, "game/x_stdio.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/x_time.cpp"),
+            Object(Matching, "game/x_std_strings.cpp"),
+            Object(Matching, "game/audio_api.cpp"),
             Object(Matching, "game/sn_debugger_stub.cpp"),
             Object(Matching, "game/sn_heap_grow.cpp", extra_cflags=["-G8"]),
             Object(Matching, "game/sn_runtime_helpers.cpp"),

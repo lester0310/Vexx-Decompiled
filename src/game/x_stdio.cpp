@@ -1,0 +1,352 @@
+// x_files: console output and file access through replaceable handlers (0x8013A098-0x8013AC50).
+// The names of the handlers without a symbol are INFERRED from their use.
+
+#include "game/platform_game_varargs.hpp"
+
+typedef unsigned int* FileHandle;
+typedef void (*ReadCallback)(char* data, int size, void* user);
+
+// A file that was read and whose callback waits for x_Synchronize.
+struct PendingRead {
+    ReadCallback callback;
+    char* data;
+    void* user;
+    int size;
+};
+
+struct Allocator {
+    Allocator() {}
+};
+
+namespace x_std {
+extern void (*x_std_deallocator_function)(void*);
+}
+
+// The vector of pending reads. Two classes, because the original calls the constructor and the destructor of the
+// local one and expands those of the static one.
+class PendingReads {
+public:
+    Allocator allocator;
+    PendingRead* first;
+    PendingRead* last;
+    PendingRead* capacity;
+
+    PendingReads(const Allocator& a) : allocator(a), first(0), last(0), capacity(0) {}
+    void clear() __asm__("fn_8024B9F4");
+    void push_back(const PendingRead& read) __asm__("fn_8024BA2C");
+    void pop_back() __asm__("fn_8024BB48");
+    PendingRead& back() { return last[-1]; }
+    bool empty() const { return !(last > first); }
+};
+
+class StaticPendingReads : public PendingReads {
+public:
+    StaticPendingReads() : PendingReads(Allocator()) {}
+    ~StaticPendingReads() {
+        clear();
+        char* memory = reinterpret_cast<char*>(first);
+        if (x_std::x_std_deallocator_function)
+            x_std::x_std_deallocator_function(memory);
+        else
+            delete[] memory;
+    }
+};
+
+class LocalPendingReads {
+public:
+    Allocator allocator;
+    PendingRead* first;
+    PendingRead* last;
+    PendingRead* capacity;
+
+    LocalPendingReads(const Allocator& a = Allocator()) __asm__("fn_8024BB20");
+    ~LocalPendingReads();
+    void push_back(const PendingRead& read) __asm__("fn_8024BA2C");
+    void pop_back() __asm__("fn_8024BB48");
+    PendingRead& back() { return last[-1]; }
+    bool empty() const { return !(last > first); }
+};
+
+extern "C" int fn_8003C0AC(char* buffer, const char* format, PlatformVaList arguments);  // x_vsprintf
+
+// Marks a value as not used.
+void UNREF(const int&);
+void ignore_arena_count(const unsigned int&);
+extern "C" void fn_8024BB58(const char** const&);
+extern "C" void fn_0x8022DBF0(int* const&);
+
+typedef void (*PrintFunc)(const char* text);
+typedef void (*PrintAtFunc)(const char* text, int x, int y);
+typedef FileHandle (*OpenFunc)(const char* name, const char* mode);
+typedef void (*CloseFunc)(FileHandle file);
+typedef int (*ReadFunc)(FileHandle file, void* data, int size);
+typedef int (*WriteFunc)(FileHandle file, const void* data, int size);
+typedef int (*FlushFunc)(FileHandle file);
+typedef int (*SeekFunc)(FileHandle file, int offset, int origin);
+typedef int (*TellFunc)(FileHandle file);
+typedef int (*EofFunc)(FileHandle file);
+typedef int (*FileLengthFunc)(FileHandle file);
+typedef void (*ReadAsyncFunc)(const char* name, ReadCallback callback, void* user, int offset, int size);
+typedef void (*SynchronizeFunc)();
+typedef int (*ResolveFileFunc)(const char** name, int* offset, int* size);
+typedef int (*FileExistsFunc)(const char* name);
+
+extern "C" {
+FileHandle fn_8013AA2C(const char*, const char*);
+int fn_8013AA34(FileHandle, void*, int);
+int fn_8013AA3C(FileHandle, const void*, int);
+int fn_8013AA44(FileHandle, int, int);
+int fn_8013AA4C(FileHandle);
+int fn_8013AA54(FileHandle);
+void fn_8013AA64(FileHandle);
+int fn_8013AA68(FileHandle);
+void fn_8013A3A4(const char* name, ReadCallback callback, void* user, int offset, int size);
+}
+void DUMMY_Synchronize();
+int DUMMY_ResolveFile(const char** name, int* offset, int* size);
+int DUMMY_FileExists(const char* name);
+void DUMMY_Print(const char*);
+void DUMMY_PrintAt(const char*, int, int);
+int DUMMY_FileLength(FileHandle file);
+
+unsigned int lbl_802A6720 = 0x12345678;
+unsigned int lbl_802A6724 = 0x12345678;
+PrintFunc _STDIO_Print = DUMMY_Print;
+PrintAtFunc _STDIO_PrintAt = DUMMY_PrintAt;
+OpenFunc _STDIO_Open = fn_8013AA2C;
+CloseFunc _STDIO_Close = fn_8013AA64;
+ReadFunc lbl_802A6738 = fn_8013AA34;
+WriteFunc lbl_802A673C = fn_8013AA3C;
+FlushFunc lbl_802A6740 = fn_8013AA68;
+SeekFunc _STDIO_Seek = fn_8013AA44;
+TellFunc lbl_802A6748 = fn_8013AA4C;
+EofFunc lbl_802A674C = fn_8013AA54;
+FileLengthFunc _STDIO_FileLength = DUMMY_FileLength;
+ReadAsyncFunc lbl_802A6754 = fn_8013A3A4;
+SynchronizeFunc lbl_802A6758 = DUMMY_Synchronize;
+ResolveFileFunc _STDIO_ResolveFile = DUMMY_ResolveFile;
+FileExistsFunc _STDIO_FileExists = DUMMY_FileExists;
+
+StaticPendingReads lbl_8030AEF0;
+char lbl_8030AF00[512];
+char lbl_8030B100[28];
+char lbl_8030B11C[512];
+
+extern "C" {
+// Formats into a shared buffer.
+char* fn_8013A098(const char* format, ...) {
+    PlatformVaList arguments;
+    platform_va_start(arguments, format);
+    fn_8003C0AC(lbl_8030B11C, format, arguments);
+    platform_va_end(arguments);
+    return lbl_8030B11C;
+}
+}
+
+int x_printf(const char* format, ...) {
+    PlatformVaList arguments;
+    platform_va_start(arguments, format);
+    int count = fn_8003C0AC(lbl_8030AF00, format, arguments);
+    platform_va_end(arguments);
+    _STDIO_Print(lbl_8030AF00);
+    return count;
+}
+
+extern "C" {
+int fn_8013A210(int x, int y, const char* format, ...) {
+    PlatformVaList arguments;
+    platform_va_start(arguments, format);
+    int count = fn_8003C0AC(lbl_8030AF00, format, arguments);
+    platform_va_end(arguments);
+    _STDIO_PrintAt(lbl_8030AF00, x, y);
+    return count;
+}
+}
+
+int x_fprintf(FileHandle file, const char* format, ...) {
+    PlatformVaList arguments;
+    platform_va_start(arguments, format);
+    int count = fn_8003C0AC(lbl_8030AF00, format, arguments);
+    platform_va_end(arguments);
+    return lbl_802A673C(file, lbl_8030AF00, count);
+}
+
+extern "C" {
+// Without asynchronous files: reads now, and calls back at the next synchronization.
+void fn_8013A3A4(const char* name, ReadCallback callback, void* user, int offset, int size) {
+    FileHandle file = _STDIO_Open(name, "rb");
+    if (!file) {
+        callback(0, 0, user);
+        return;
+    }
+    UNREF(_STDIO_Seek(file, 0, 2));
+    int length = lbl_802A6748(file);
+    if (!length) {
+        callback(0, 0, user);
+        _STDIO_Close(file);
+        return;
+    }
+    UNREF(_STDIO_Seek(file, offset, 0));
+    int count;
+    if (size < 0)
+        count = length - offset;
+    else
+        count = size;
+    char* data = new char[count];
+    PendingRead read;
+    read.callback = callback;
+    read.data = data;
+    read.user = user;
+    read.size = count;
+    ignore_arena_count(lbl_802A6738(file, read.data, count) / count);
+    lbl_8030AEF0.push_back(read);
+    _STDIO_Close(file);
+}
+}
+
+void DUMMY_Synchronize() {
+    LocalPendingReads pending;
+    while (!lbl_8030AEF0.empty()) {
+        pending.push_back(lbl_8030AEF0.back());
+        lbl_8030AEF0.pop_back();
+    }
+    while (!pending.empty()) {
+        PendingRead read = pending.back();
+        pending.pop_back();
+        read.callback(read.data, read.size, read.user);
+        delete[] read.data;
+    }
+}
+
+extern "C" {
+void x_SetIOHandlers(OpenFunc open, CloseFunc close, ReadFunc read, WriteFunc write, FlushFunc flush, SeekFunc seek, TellFunc tell, EofFunc eof,
+                     FileLengthFunc fileLength, ReadAsyncFunc readAsync, SynchronizeFunc synchronize, ResolveFileFunc resolveFile,
+                     FileExistsFunc fileExists) {
+    _STDIO_Open = open;
+    _STDIO_Close = close;
+    lbl_802A6738 = read;
+    lbl_802A673C = write;
+    lbl_802A6740 = flush;
+    _STDIO_Seek = seek;
+    lbl_802A6748 = tell;
+    lbl_802A674C = eof;
+    _STDIO_FileLength = fileLength;
+    lbl_802A6754 = readAsync;
+    lbl_802A6758 = synchronize;
+    _STDIO_ResolveFile = resolveFile;
+    _STDIO_FileExists = fileExists;
+    if (!_STDIO_Open)
+        _STDIO_Open = fn_8013AA2C;
+    if (!_STDIO_Close)
+        _STDIO_Close = fn_8013AA64;
+    if (!lbl_802A6738)
+        lbl_802A6738 = fn_8013AA34;
+    if (!lbl_802A673C)
+        lbl_802A673C = fn_8013AA3C;
+    if (!lbl_802A6740)
+        lbl_802A6740 = fn_8013AA68;
+    if (!_STDIO_Seek)
+        _STDIO_Seek = fn_8013AA44;
+    if (!lbl_802A6748)
+        lbl_802A6748 = fn_8013AA4C;
+    if (!lbl_802A674C)
+        lbl_802A674C = fn_8013AA54;
+    if (!_STDIO_FileLength)
+        _STDIO_FileLength = DUMMY_FileLength;
+    if (!lbl_802A6754)
+        lbl_802A6754 = fn_8013A3A4;
+    if (!lbl_802A6758)
+        lbl_802A6758 = DUMMY_Synchronize;
+    if (!_STDIO_ResolveFile)
+        _STDIO_ResolveFile = DUMMY_ResolveFile;
+    if (!_STDIO_FileExists)
+        _STDIO_FileExists = DUMMY_FileExists;
+}
+
+// The functions from here to the end are inline functions that retail emits between the static initializer and its two
+// stubs. The pragmas make this file their home, so they are normal globals.
+#pragma implementation
+#pragma interface
+inline void x_InitSTDIO() {
+    lbl_802A6720 = 0x12345678;
+    lbl_802A6724 = 0x12345678;
+    for (unsigned int i = 0; i < sizeof(lbl_8030B100); i++)
+        lbl_8030B100[i] = i;
+}
+}
+
+void x_SetPrintHandlers(PrintFunc print, PrintAtFunc printAt);
+
+extern "C" inline void x_KillSTDIO() {
+    x_SetIOHandlers(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    x_SetPrintHandlers(0, 0);
+}
+
+inline int DUMMY_ResolveFile(const char** name, int* offset, int* size) {
+    fn_8024BB58(name);
+    fn_0x8022DBF0(offset);
+    fn_0x8022DBF0(size);
+    return 0;
+}
+
+inline int DUMMY_FileExists(const char* name) {
+    const char* resolved = name;
+    int offset = -1;
+    int size = 0;
+    if (_STDIO_ResolveFile(&resolved, &offset, &size))
+        return 1;
+    FileHandle file = _STDIO_Open(name, "rb");
+    if (file)
+        _STDIO_Close(file);
+    return file != 0 ? 1 : 0;
+}
+
+extern "C" {
+inline FileHandle fn_8013AA2C(const char*, const char*) { return 0; }
+inline int fn_8013AA34(FileHandle, void*, int) { return 0; }
+inline int fn_8013AA3C(FileHandle, const void*, int) { return 0; }
+inline int fn_8013AA44(FileHandle, int, int) { return 0; }
+inline int fn_8013AA4C(FileHandle) { return 0; }
+inline int fn_8013AA54(FileHandle) { return 0; }
+}
+inline void DUMMY_Print(const char*) {}
+inline void DUMMY_PrintAt(const char*, int, int) {}
+extern "C" {
+inline void fn_8013AA64(FileHandle) {}
+inline int fn_8013AA68(FileHandle) { return 0; }
+}
+
+inline int DUMMY_FileLength(FileHandle file) {
+    int position = lbl_802A6748(file);
+    _STDIO_Seek(file, 0, 2);
+    int length = lbl_802A6748(file);
+    _STDIO_Seek(file, position, 0);
+    return length;
+}
+
+extern "C" inline void x_GetIOHandlers(OpenFunc* open, CloseFunc* close, ReadFunc* read, WriteFunc* write, FlushFunc* flush, SeekFunc* seek, TellFunc* tell, EofFunc* eof,
+                                FileLengthFunc* fileLength, ReadAsyncFunc* readAsync, SynchronizeFunc* synchronize, ResolveFileFunc* resolveFile,
+                                FileExistsFunc* fileExists) {
+    *open = _STDIO_Open;
+    *close = _STDIO_Close;
+    *read = lbl_802A6738;
+    *write = lbl_802A673C;
+    *flush = lbl_802A6740;
+    *seek = _STDIO_Seek;
+    *tell = lbl_802A6748;
+    *eof = lbl_802A674C;
+    *fileLength = _STDIO_FileLength;
+    *readAsync = lbl_802A6754;
+    *synchronize = lbl_802A6758;
+    *resolveFile = _STDIO_ResolveFile;
+    *fileExists = _STDIO_FileExists;
+}
+
+inline void x_SetPrintHandlers(PrintFunc print, PrintAtFunc printAt) {
+    _STDIO_Print = print;
+    _STDIO_PrintAt = printAt;
+    if (!print)
+        _STDIO_Print = DUMMY_Print;
+    if (!printAt)
+        _STDIO_PrintAt = DUMMY_PrintAt;
+}

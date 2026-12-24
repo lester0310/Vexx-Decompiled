@@ -1,0 +1,256 @@
+// The C interface of the audio library (AAA, 0x8013B0B8-0x8013B9A8). Every call returns -2 while there is no driver.
+// The names of the functions without a symbol and the meaning of their arguments are unknown.
+
+struct VECTORBehavior;
+struct AAA_OBJECTSTATUS;
+struct AAA_THREE_D_LISTENER;
+
+class AudioInstance {
+public:
+    int GetObjectStatus(AAA_OBJECTSTATUS* status) __asm__("GetObjectStauts__13AudioInstanceFP16AAA_OBJECTSTATUS");
+    int Play(int count, bool flag) __asm__("Play__13AudioInstanceFib");
+    int PausePlayback() __asm__("PausePlayback__13AudioInstanceFv");
+    int ResumePlayback() __asm__("ResumePlayback__13AudioInstanceFv");
+    int StopPlayback(float time, bool flag) __asm__("StopPlayback__13AudioInstanceFfb");
+    int Destroy(bool flag) __asm__("Destroy__13AudioInstanceFb");
+    int SetVariance(int name, int value, void* data, bool flag) __asm__("SetVariance__13AudioInstanceFiiPib");
+    int SetModulatorValue(int name, float value, bool flag) __asm__("SetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEfb");
+    int RampModulatorValue(int name, float value, float time, bool flag) __asm__("RampModulatorValue__13AudioInstanceF13AAA_PARM_NAMEffb");
+    int GetModulatorValue(int name, float* value) __asm__("GetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEPf");
+    int Set3DParameterModulatorValue(int name, void* value, bool flag) __asm__("Set3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPvb");
+    int Get3DParameterModulatorValue(int name, void* value) __asm__("Get3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPv");
+    int fn_80143180() __asm__("fn_80143180");
+};
+
+class ItemInstancePairManager {
+public:
+    AudioInstance* FindInstancePtrByID(int id) __asm__("FindInstancePtrByID__23ItemInstancePairManagerFi");
+};
+
+class AudioDriver {
+public:
+    char field0[28];
+    int field28;
+    char field32[4];
+    int status;  // 36, INFERRED
+    char field40[64];
+    ItemInstancePairManager instances;  // 104
+
+    static void Initialize(char* path, int a, float b, unsigned int c, VECTORBehavior* behavior)
+        __asm__("Initialize__11AudioDriverFPcifUiP14VECTORBehavior");
+    int LoadAudioObject(unsigned int id, AudioInstance** instance, AudioInstance* parent)
+        __asm__("LoadAudioObject__11AudioDriverFUiPP13AudioInstanceP13AudioInstance");
+    void DiskInterface() __asm__("DiskInterface__11AudioDriverFv");
+    void ManageSound() __asm__("ManageSound__11AudioDriverFv");
+    void DebugValidateObject(void* object) __asm__("DebugValidateObject__11AudioDriverFPv");
+    void RemoveInstanceFromGlobalList(void* object) __asm__("RemoveInstanceFromGlobalList__11AudioDriverFPv");
+    int Get3dListenerValue(AAA_THREE_D_LISTENER* listener) __asm__("Get3dListenerValue__11AudioDriverFP20AAA_THREE_D_LISTENER");
+    int SpeakerConfig(int config, bool flag) __asm__("SpeakerConfig__11AudioDriverF13SPEAKERCONFIGb");
+    int IsNOTPrecacheCandidate(int id) __asm__("IsNOTPrecacheCandidate__11AudioDriverFi");
+    int fn_801474B0() __asm__("fn_801474B0");
+    void PauseAll() __asm__("fn_801473E8");
+    void ResumeAll() __asm__("fn_8014744C");
+    int fn_80147734() __asm__("fn_80147734");
+    void fn_801476B0(AudioInstance* instance) __asm__("fn_801476B0");
+    int fn_80145BAC(int a, int b) __asm__("fn_80145BAC");
+    int fn_801474D8(int a, int b, int c) __asm__("fn_801474D8");
+    int fn_801470FC(int a, int b) __asm__("fn_801470FC");
+    int fn_80147B4C(int a) __asm__("fn_80147B4C");
+    int fn_80147CBC(int a) __asm__("fn_80147CBC");
+};
+
+extern AudioDriver* DriverPointer __asm__("DriverPointer__11AudioDriver");
+extern "C" char lbl_802A678C[];
+extern "C" void fn_8014DC8C(const char* path, char* result);
+
+static inline bool HasDriver() { return DriverPointer != 0; }
+
+extern "C" {
+int AAA_Initialize(char* path, int a, float b, unsigned int c, VECTORBehavior* behavior) {
+    AudioDriver::Initialize(path, a, b, c, behavior);
+    if (!DriverPointer)
+        return -2;
+    return DriverPointer->status;
+}
+
+int fn_8013B0F0() {
+    int result = -2;
+    if (DriverPointer)
+        result = DriverPointer->fn_801474B0();
+    DriverPointer = 0;
+    return result;
+}
+
+void AAA_PauseAll() {
+    if (DriverPointer)
+        DriverPointer->PauseAll();
+}
+
+void AAA_ResumeAll() {
+    if (DriverPointer)
+        DriverPointer->ResumeAll();
+}
+
+AudioInstance* fn_8013B19C(unsigned int id) {
+    AudioInstance* instance = 0;
+    if (!HasDriver())
+        return 0;
+    if (!DriverPointer->fn_80147734())
+        return 0;
+    if (DriverPointer->LoadAudioObject(id, &instance, 0) == 0 && instance)
+        DriverPointer->fn_801476B0(instance);
+    return instance;
+}
+
+int AAA_GetAudioObjectStatus(AudioInstance* instance, AAA_OBJECTSTATUS* status) {
+    if (!HasDriver())
+        return -2;
+    return instance->GetObjectStatus(status);
+}
+
+AudioInstance* AAA_GetDefaultAudioInstance(int id) {
+    AudioInstance* instance = 0;
+    if (DriverPointer)
+        instance = DriverPointer->instances.FindInstancePtrByID(id);
+    return instance;
+}
+
+void AAA_AudioDriverTick() {
+    if (HasDriver()) {
+        DriverPointer->DiskInterface();
+        DriverPointer->ManageSound();
+    }
+}
+
+int AAA_PlayAudioObject(AudioInstance* instance, int count) {
+    if (!HasDriver())
+        return -2;
+    return instance->Play(count, false);
+}
+
+int fn_8013B368(AudioInstance* instance) {
+    if (!HasDriver())
+        return -2;
+    return instance->PausePlayback();
+}
+
+int fn_8013B3B4(AudioInstance* instance) {
+    if (!HasDriver())
+        return -2;
+    return instance->ResumePlayback();
+}
+
+int AAA_StopAudioObject(AudioInstance* instance, float time) {
+    if (!HasDriver())
+        return -2;
+    return instance->StopPlayback(time, false);
+}
+
+int AAA_FreeAudioObject(AudioInstance* instance) {
+    if (!HasDriver())
+        return -2;
+    if (instance) {
+        DriverPointer->DebugValidateObject(instance);
+        DriverPointer->RemoveInstanceFromGlobalList(instance);
+        return instance->Destroy(true);
+    }
+    return -300;
+}
+
+int fn_8013B4D0(AudioInstance* instance, int name, int value) {
+    if (!HasDriver())
+        return -2;
+    return instance->SetVariance(name, value, 0, true);
+}
+
+int fn_8013B524(AudioInstance* instance, int name, float value, float time) {
+    if (!HasDriver())
+        return -2;
+    if (time <= 0.0f)
+        return instance->SetModulatorValue(name, value, true);
+    return instance->RampModulatorValue(name, value, time, true);
+}
+
+int fn_8013B590(AudioInstance* instance, int name, float* value) {
+    if (!HasDriver())
+        return -2;
+    return instance->GetModulatorValue(name, value);
+}
+
+int fn_8013B5DC(int a, int b) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->fn_80145BAC(a, b);
+}
+
+int fn_8013B630(int a, int b, int c) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->fn_801474D8(a, b, c);
+}
+
+int AAA_Set3DParameterModulatorValue(AudioInstance* instance, int name, void* value) {
+    if (!HasDriver())
+        return -2;
+    return instance->Set3DParameterModulatorValue(name, value, false);
+}
+
+int AAA_Get3DParameterModulatorValue(AudioInstance* instance, int name, void* value) {
+    if (!HasDriver())
+        return -2;
+    return instance->Get3DParameterModulatorValue(name, value);
+}
+
+int fn_8013B728(int a, int b) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->fn_801470FC(a, b);
+}
+
+int AAA_Get3dListenerValue(AAA_THREE_D_LISTENER* listener) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->Get3dListenerValue(listener);
+}
+
+void AAA_InitializeHelperAppPath(const char* path) {
+    fn_8014DC8C(path, lbl_802A678C);
+}
+
+int fn_8013B7F0(int a) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->fn_80147B4C(a);
+}
+
+int fn_8013B83C(int a) {
+    if (!HasDriver())
+        return -2;
+    DriverPointer->field28 = a;
+    return 0;
+}
+
+int fn_8013B870(int config, bool flag) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->SpeakerConfig(config, flag);
+}
+
+int AAA_IsNotPrecacheCandidate(int id) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->IsNOTPrecacheCandidate(id);
+}
+
+int fn_8013B910(int a) {
+    if (!HasDriver())
+        return -2;
+    return DriverPointer->fn_80147CBC(a);
+}
+
+int fn_8013B95C(AudioInstance* instance) {
+    if (!HasDriver())
+        return -2;
+    return instance->fn_80143180();
+}
+}
