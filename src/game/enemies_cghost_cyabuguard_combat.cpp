@@ -34,6 +34,8 @@ void fn_801C3900(void*);
 void* __nw__FUi(unsigned int);
 void* fn_801C3840(void*, void*, void*, void*);
 void* Player__6CLevelCFi(int, int);
+void fn_801CEFEC(void*);
+void fn_801D3518(void*, void*);
 void fn_801CF914(void*, void*);
 void fn_801C3A0C(void*);
 void fn_800D6AB4(void*, float);
@@ -775,8 +777,10 @@ extern "C" void fn_801E3FD8(char* self) {
 
 extern "C" {
 // 0x801E4010 (72 bytes): fn_801E4010
-void fn_801E4010() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E4010(char* self) {
+    fn_801CEFEC(self);
+    void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
+    fn_801D3518(self + 1368, player);
 }
 }
 
