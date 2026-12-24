@@ -6,8 +6,21 @@
 
 extern "C" {
 extern const Vector3 m_ZeroVector__6CActor;
+extern Vector3 lbl_80309F88, lbl_80309F94, lbl_80309FA0;  // the axes
+extern Vector3 lbl_80309FAC, lbl_80309FB8, lbl_80309FC4, lbl_80309FD0, lbl_80309FDC, lbl_80309FE8;  // forward, backward, right, left, up, down
+extern Vector3 lbl_8030A008;
+extern float lbl_8030A040, lbl_8030A044;
+extern struct TotalCount {
+    int first, second;
+    void Clear() {
+        first = 0;
+        second = 0;
+    }
+} m_TotalCount__6CActor;
+float x_cos__Ff(float);
 extern const char lbl_80267608[];  // ""
-extern struct Game* _g_Game;
+extern Game* _g_Game;
+void fn_8008646C(int player, int motor, float intensity);  // CInputManager::RumblePlay
 
 ParticleIterator beginParticles(const ParticleList&, ...);
 ParticleIterator endParticles(const ParticleList&, ...);
@@ -602,17 +615,17 @@ void fn_800CF758(Actor* self) {
     }
 }
 
-struct StringAllocator {
-    StringAllocator() {}
-};
-// x_std::vector of x_std::string
-struct Strings : StringVector {
-    Strings(const StringAllocator& allocator = StringAllocator()) __asm__("fn_8023F1A0");
-    ~Strings();
-};
 
 // 0x800CF90C (268 bytes): CActor::LoadMorphExpressions()
-void fn_800CF90C() {
+void fn_800CF90C(Actor* self) {
+    if (self->type) {
+        int count = self->type->expressions.size();
+        if (count && self->geometry && self->geometry->mesh) {
+            Strings names(count);
+            for (int i = 0; i < count; ++i) names[i].name = self->type->expressions[i]->name;
+            self->geometry->mesh->LoadExpressions(names);
+        }
+    }
 }
 
 // 0x800CFA18 (288 bytes): CActor::ResetMachineParts()
@@ -754,11 +767,22 @@ void fn_800D0878(Actor* self) {
 }
 
 // 0x800D09F8 (344 bytes): fn_800D09F8
-void fn_800D09F8() {
+void fn_800D09F8(Actor* self, const Vector3& step) {
+    if (self->FindMesh()) {
+        Vector3 worldStep = step;
+        self->TurnToWorld(worldStep);
+        self->movement.Add(worldStep);
+    }
 }
 
+
 // 0x800D0B50 (172 bytes): fn_800D0B50
-void fn_800D0B50() {
+void fn_800D0B50(Actor* self, float strength) {
+    if (self->J2() <= 7) {
+        const GameClock* clock = _g_Game->clock;
+        if (!clock->IsStopped(self->J2()))
+            fn_8008646C(self->J2(), 0, _g_Game->clock->seconds * _g_Game->clock->scale * strength);
+    }
 }
 
 // 0x800D0BFC (268 bytes): SetUpdateGridPlacement__6CActorFv
@@ -780,8 +804,21 @@ void SetGridPlacements__6CActorFv(Actor* self) {
     self->SetUpdateGridPlacement();
 }
 
-// 0x800D0E24 (580 bytes): fn_800D0E24
-void fn_800D0E24() {
+inline Quaternion operator*(const Quaternion& a, const Quaternion& b) {
+    Quaternion product;
+    product.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
+    product.x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
+    product.y = a.w * b.y + a.y * b.w + a.z * b.x - a.x * b.z;
+    product.z = a.w * b.z + a.z * b.w + a.x * b.y - a.y * b.x;
+    return product;
+}
+
+// 0x800D0E24 (580 bytes): CActor::NetRotation() const
+Quaternion fn_800D0E24(const Actor* self) {
+    Quaternion result;
+    if (self->HasTransform(DirtyRotation)) result = self->GetRotation();
+    if (self->HasTransform(DirtyOrientation)) result = Quaternion(self->orientation) * result;
+    return result;
 }
 
 // 0x800D1068 (252 bytes): SetCollides__6CActorFi
@@ -826,7 +863,7 @@ void fn_800D11F8(Actor* self) {
 // 0x800D12E8 (348 bytes): CActor::SetMovementTowards(const vector3&)
 void fn_800D12E8(Actor* self, const Vector3& target) {
     if (self->active && !self->IsHeld()) {
-        if (self->Collides()) self->movement += target - self->position;
+        if (self->Collides()) self->movement.Add(target - self->position);
         else self->SetPosition(target);
     }
 }
@@ -961,6 +998,22 @@ void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(Actor* self, int 
 }
 
 // 0x800D20B0 (364 bytes): __sinit_Actor.cpp
-void fn_800D20B0() {
+void fn_800D20B0(int isStart, int priority) {
+    if (priority == 65535 && isStart) {
+        lbl_80309F88.Set(1.0f, 0.0f, 0.0f);
+        lbl_80309F94.Set(0.0f, 1.0f, 0.0f);
+        lbl_80309FA0.Set(0.0f, 0.0f, 1.0f);
+        lbl_80309FAC.Set(0.0f, 0.0f, -1.0f);
+        lbl_80309FB8.Set(0.0f, 0.0f, 1.0f);
+        lbl_80309FC4.Set(1.0f, 0.0f, 0.0f);
+        lbl_80309FD0.Set(-1.0f, 0.0f, 0.0f);
+        lbl_80309FDC.Set(0.0f, 1.0f, 0.0f);
+        lbl_80309FE8.Set(0.0f, -1.0f, 0.0f);
+        const_cast<Vector3&>(m_ZeroVector__6CActor).Set(0.0f, 0.0f, 0.0f);
+        m_TotalCount__6CActor.Clear();
+        lbl_8030A008.Set(0.0f, 0.0f, 0.0f);
+        lbl_8030A040 = x_cos__Ff(1.0471976f);
+        lbl_8030A044 = x_cos__Ff(2.6179938f);
+    }
 }
 }

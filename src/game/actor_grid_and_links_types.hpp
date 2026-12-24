@@ -10,6 +10,13 @@ struct Actor;
 
 struct Vector3 {
     float x, y, z;
+    void Add(const Vector3& other) {
+        x += other.x;
+        float newY = y + other.y;
+        float newZ = z + other.z;
+        y = newY;
+        z = newZ;
+    }
     Vector3() {}
     Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     void Set(float newX, float newY, float newZ) {
@@ -44,11 +51,16 @@ inline Vector3 operator*(const Vector3& a, float scale) {
 struct Quaternion {
     float x, y, z, w;
     Quaternion() : x(0.0f), y(0.0f), z(0.0f), w(1.0f) {}
+    Quaternion(const Vector3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
+    void SetAngles(const Vector3& angles) __asm__("__ct__10quaternionFRC7radian3");
 };
 Vector3 BuildAngles(const Quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
 
 struct Matrix {
     float m[16];
+    void Turn(Vector3& v) const {
+        v.Set(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z, m[2] * v.x + m[6] * v.y + m[10] * v.z);
+    }
 };
 
 inline float Larger(float a, float b) { return a >= b ? a : b; }
@@ -93,6 +105,13 @@ struct String {
     void clear() __asm__("clear__Q25x_std6stringFv");
     void reserve(unsigned size) __asm__("reserve__Q25x_std6stringFUi");
 };
+
+extern "C" char* m_EmptyData__Q25x_std6string;
+inline String EmptyString() {
+    String empty;
+    empty.text = m_EmptyData__Q25x_std6string;
+    return empty;
+}
 
 // x_std::safe_ptr<CActor>
 struct ActorRef {
@@ -487,9 +506,30 @@ struct AnimationResource {
     char field0[48];
     int count;
 };
-struct StringVector {
+// The name of an animation and of the expression that belongs to it.
+struct MorphName {
+    String animation, name;
+    MorphName() {
+        animation.text = m_EmptyData__Q25x_std6string;
+        name.text = m_EmptyData__Q25x_std6string;
+    }
+};
+struct StringAllocator {
+    StringAllocator() {}
+};
+struct Strings {
     int allocator;
-    void *first, *last, *capacity;
+    MorphName *first, *last, *capacity;
+    void Construct(const StringAllocator& allocator) __asm__("fn_8023F1A0");
+    void Construct1(const StringAllocator& allocator = StringAllocator()) { Construct(allocator); }
+    void Resize(unsigned size, const MorphName& value) __asm__("fn_8023F1C8");
+    void resize(unsigned size) { Resize(size, MorphName()); }
+    Strings(unsigned size) {
+        Construct(StringAllocator());
+        resize(size);
+    }
+    ~Strings();
+    MorphName& operator[](int index) { return first[index]; }
 };
 struct Mesh {
     int kind;
@@ -503,7 +543,7 @@ struct Mesh {
     SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31)
     virtual int IsFinished() const;  // 32
     SLOT(33) SLOT(34)
-    virtual void LoadExpressions(const StringVector& names);  // 35
+    virtual void LoadExpressions(const Strings& names);  // 35
     int AnimationCount() const { return resource ? resource->count : 0; }
 };
 struct AnimationRequest {
@@ -517,6 +557,7 @@ struct AnimationRequest {
 };
 struct Geometry : GameClass {
     Mesh* mesh;
+    Mesh* GetMesh() const { return mesh; }
     char field8[28];
     int isBlending;  // 36
     char field28[12];
@@ -524,6 +565,19 @@ struct Geometry : GameClass {
     SLOT(2) SLOT(3) SLOT(4) SLOT(5)
     virtual void GetHotPoint(int index, Matrix& matrix);           // 6
     void Play(const AnimationRequest& request) __asm__("fn_800FAD28");
+};
+
+struct GameClock {
+    char field0[12];
+    int stopped;    // 12: a bit for each player
+    int IsStopped(int player) const { return stopped & (1 << player); }
+    float seconds;  // 16
+    int field14;
+    float scale;    // 24
+};
+struct Game {
+    char field0[212];
+    GameClock* clock;
 };
 
 struct Level {
@@ -543,6 +597,7 @@ struct JoystickState {
     unsigned char active, multiple, inUse, reserved;
     int field4;
     int lastId;
+    int GetId() const { return lastId; }
     int frame;
     JoystickState() __asm__("fn_800D90D4");
     void SetNumber(int number) __asm__("fn_800D9120");
@@ -859,12 +914,34 @@ struct Actor : ActorPrefix, SiblingLinks {
         return result;
     }
     Vector3& EditVelocity() { return EditPhysics()->velocity; }
+    int LacksJoystick() const { return joystick == 0; }
+    int JoystickNumber() const { return joystick ? joystick->lastId : 8; }
+    int J1() const { if (!LacksJoystick()) return joystick->lastId; return 8; }
+    int J2() const { return joystick ? joystick->GetId() : 8; }
+    int J3() const { if (joystick) return joystick->lastId; return 8; }
+    int J4() const { return LacksJoystick() ? 8 : joystick->lastId; }
+
+    const Matrix& CurrentMatrix() const {
+        if (dirty) {
+            Actor* self = const_cast<Actor*>(this);
+            self->BuildMatrix(parent ? parent->Refresh() : 0);
+            self->dirty = 0;
+        }
+        return reinterpret_cast<const Matrix&>(matrix);
+    }
+    void TurnToWorld(Vector3& direction) const {
+        const Matrix& m = CurrentMatrix();
+        if (changed != 8) m.Turn(direction);
+    }
+    int HasTransform(int part) const { return (changed | dirty) & part; }
+    Quaternion GetRotation() const { return usesQuaternion ? rotation : Quaternion(angles); }
     void SetNextPassenger(Actor* actor) { EditAssociates()->nextPassenger = actor; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {
         if (!connections.object) connections.Set(new CActorChannelConnections);
         return connections.object;
     }
+    Mesh* FindMesh() const { return geometry ? geometry->GetMesh() : 0; }
     Mesh* GetMesh() const {
         if (geometry) return geometry->mesh;
         return 0;
