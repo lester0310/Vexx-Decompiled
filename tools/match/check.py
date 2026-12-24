@@ -5,12 +5,16 @@ usage: python3 tools/match/check.py UNIT [MAX] [FUNCTION ...]
 With MAX, also print the differences of functions with at most MAX different instructions, and of the named functions.
 R is retail, O is ours. Names of relocated symbols are not compared here; verify_unit.py does that.
 """
-import difflib, re, subprocess, sys
+import difflib, os, re, subprocess, sys
 sys.path.insert(0,'tools/draft')
 import score
+# The compiler can crash without a message and return success. ninja then keeps the old object, so remove an outdated one first.
+obj='build/GJXP51/src/game/'+sys.argv[1]+'.o';src='src/game/'+sys.argv[1]+'.cpp'
+if os.path.exists(obj) and os.path.exists(src) and os.path.getmtime(src)>os.path.getmtime(obj)-2: os.remove(obj)
 r=subprocess.run(['ninja','build/GJXP51/src/game/'+sys.argv[1]+'.o'],capture_output=True,text=True).stdout
 for l in [l for l in r.split('\n') if re.search(r'[ch]pp:\d+:',l) and 'warning' not in l][:15]: print(l[:220])
 if 'FAILED' in r: sys.exit('does not compile')
+if not os.path.exists(obj): sys.exit('the compiler crashed without a message: no object was written')
 
 u=sys.argv[1];a=score.score(f'build/GJXP51/obj/game/{u}.o');b=score.score(f'build/GJXP51/src/game/{u}.o')
 nb=lambda q:[re.sub(r'(lis r\d+),-32\d+',r'\1,K',re.sub(r'@\d+','@',str(x))) for x in q]

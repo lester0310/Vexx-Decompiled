@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Span Area 3: engine_audio_render_context_suite
 // Range: 0x80246370 - 0x8024F6EC (37756 bytes, 294 functions)
 
-#include "game/x_vector.hpp"
+#include "game/x_list.hpp"
 
 typedef x_std::vector<int> IntVector;  // elements of 4 bytes
 struct Item16 { int a, b, c, d; };
@@ -23,6 +23,79 @@ struct CopiedItem12 {
 };
 struct Item24 { int a[6]; };
 struct Item36 { int a[9]; };
+struct Item120 { int a[30]; };
+// An actor in an actor chain. The destructor is the 91st virtual function; the names of the others are not needed here.
+struct ChainedActorBase {
+    char unknown0[32];
+    struct ChainedActor* next;      // 32
+    struct ChainedActor* previous;  // 36
+    char unknown40[568];
+    virtual void Slot0() = 0;  // the virtual table pointer is at 608
+};
+// Ten virtual functions of group N.
+template <int N> struct SlotGroup {};
+template <int N> struct ActorSlots : ActorSlots<N - 1> {
+    virtual void Slot0(SlotGroup<N>*) = 0;
+    virtual void Slot1(SlotGroup<N>*) = 0;
+    virtual void Slot2(SlotGroup<N>*) = 0;
+    virtual void Slot3(SlotGroup<N>*) = 0;
+    virtual void Slot4(SlotGroup<N>*) = 0;
+    virtual void Slot5(SlotGroup<N>*) = 0;
+    virtual void Slot6(SlotGroup<N>*) = 0;
+    virtual void Slot7(SlotGroup<N>*) = 0;
+    virtual void Slot8(SlotGroup<N>*) = 0;
+    virtual void Slot9(SlotGroup<N>*) = 0;
+};
+template <> struct ActorSlots<0> : ChainedActorBase {
+    virtual void First1() = 0;
+    virtual void First2() = 0;
+    virtual void First3() = 0;
+    virtual void First4() = 0;
+    virtual void First5() = 0;
+    virtual void First6() = 0;
+    virtual void First7() = 0;
+    virtual void First8() = 0;
+    virtual void First9() = 0;
+};
+struct ChainedActor : ActorSlots<8> {
+    virtual ~ChainedActor();
+};
+struct ActorChain {
+    ChainedActor* first;
+    ChainedActor* last;
+    int count;
+    ChainedActor** NextSlot(ChainedActor* actor) { return actor ? &actor->next : &first; }
+    ChainedActor** PreviousSlot(ChainedActor* actor) {
+        if (actor == 0)
+            return &last;
+        return &actor->previous;
+    }
+};
+struct ActorChainIterator {
+    ChainedActor* actor;
+    ActorChain* chain;
+};
+// A node of the collision octree: what it holds, then its eight children.
+struct OctreeBase {
+    int words[8];
+    OctreeBase();  // fn_80247998
+};
+struct OctreeNode : OctreeBase {
+    int childCount;           // 32
+    OctreeNode* children[8];  // 36
+    OctreeNode();  // fn_802477E8
+    ~OctreeNode();  // fn_8024783C
+    void DeleteChildren();  // fn_80247928
+    // Takes a child out of the node and gives it to the caller.
+    OctreeNode* Detach(int octant) {
+        OctreeNode* child = children[octant];
+        if (child) {
+            children[octant] = 0;
+            --childCount;
+        }
+        return child;
+    }
+};
 class CGameClassAllocator {
 public:
     static void operator delete(void* memory);
@@ -180,7 +253,8 @@ public:
 
 class SL_3DParms {
 public:
-    void Load3DParmsFromBuffer();
+    void Load3DParmsFromBuffer(const char* buffer);
+    int values[13];
 };
 
 // INFERRED (from here to the first function): a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset
@@ -452,7 +526,8 @@ void fn_80247214(x_std::vector<Item36>* self) { self->clear(); }
 
 extern "C" {
 // 0x80247258 (400 bytes): fn_80247258
-void fn_80247258() {
+void fn_80247258(x_std::vector<Item36>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -474,7 +549,11 @@ void fn_80247410(x_std::vector<Item36>* self, int flags) {
 
 extern "C" {
 // 0x8024747C (212 bytes): fn_8024747C
-void fn_8024747C() {
+void fn_80247258(x_std::vector<Item36>* self, unsigned int count);
+void fn_8024747C(x_std::vector<Item36>* self, const Item36& value) {
+    if (!(self->capacity > self->last))
+        fn_80247258(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -555,26 +634,49 @@ void fn_802477C8(int* first, int* last, const int& value) {
 
 extern "C" {
 // 0x802477E8 (84 bytes): fn_802477E8
-void fn_802477E8() {
 }
+OctreeNode::OctreeNode() {
+    childCount = 0;
+    for (int i = 0; i < 8; ++i)
+        children[i] = 0;
+}
+extern "C" {
 }
 
 extern "C" {
 // 0x8024783C (124 bytes): fn_8024783C
-void fn_8024783C() {
 }
+OctreeNode::~OctreeNode() {
+    for (int i = 0; i < 8; ++i)
+        delete Detach(i);
+}
+extern "C" {
 }
 
 extern "C" {
 // 0x802478B8 (112 bytes): fn_802478B8
-void fn_802478B8() {
+void fn_802478B8(OctreeNode* self, int octant, OctreeNode* child) {
+    delete self->Detach(octant);
+    self->children[octant] = child;
+    ++self->childCount;
 }
 }
 
 extern "C" {
 // 0x80247928 (112 bytes): fn_80247928
-void fn_80247928() {
 }
+void OctreeNode::DeleteChildren() {
+    for (int i = 0; i < 8; ++i) {
+        if (children[i]) {
+            children[i]->DeleteChildren();
+            if (children[i]) {
+                children[i] = 0;
+                --childCount;
+            }
+        }
+    }
+}
+extern "C" {
 }
 
 extern "C" {
@@ -671,7 +773,8 @@ void fn_80247DC0(x_std::vector<Item12>* self, unsigned int count) {
 
 extern "C" {
 // 0x80247F00 (288 bytes): fn_80247F00
-void fn_80247F00() {
+void fn_80247F00(x_std::vector<char>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -783,7 +886,24 @@ IntVector* fn_80248A38(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80248A60 (72 bytes): fn_80248A60
-void fn_80248A60() {
+struct Range16 {
+    int word0, word4;
+    unsigned int key;  // 8
+    int word12;
+};
+Range16* fn_80248A60(Range16* first, Range16* last, const Range16& value) {
+    int count = last - first;
+    while (count != 0) {
+        int half = static_cast<unsigned int>(count) >> 1;
+        Range16* middle = first + half;
+        if (middle->key < value.key) {
+            first = middle + 1;
+            int rest = count - 1;
+            count = rest - half;
+        } else
+            count = half;
+    }
+    return first;
 }
 }
 
@@ -800,7 +920,20 @@ void* fn_80248AC8(void* self, const char* name) { return Find__20CNamedItemSearc
 
 extern "C" {
 // 0x80248AE8 (172 bytes): fn_80248AE8
-void fn_80248AE8() {
+ActorChainIterator fn_80248AE8(ActorChain* self, ActorChainIterator it, int destroy) {
+    ChainedActor* actor = it.actor;
+    if (actor) {
+        ChainedActor* next = actor->next;
+        ChainedActor* previous = actor->previous;
+        ChainedActor** back = self->PreviousSlot(next);
+        *self->NextSlot(previous) = next;
+        *back = previous;
+        if (destroy)
+            delete actor;
+        --self->count;
+        it.actor = next;
+    }
+    return it;
 }
 }
 
@@ -827,7 +960,19 @@ int Add_pointer__20CNamedItemSearchTreeFPCcRb(int argument0, int argument1, int 
 
 extern "C" {
 // 0x80248C18 (76 bytes): fn_80248C18
-void fn_80248C18() {
+ChainedActor* fn_80248C18(ActorChain* self) {
+    ActorChain* none = 0;
+    ChainedActor* actor = self->last;
+    ChainedActor* previous = *(actor ? &actor->previous : &none->last);
+    if (previous == 0) {
+        self->last = previous;
+        self->first = previous;
+    } else {
+        self->last = previous;
+        previous->next = 0;
+    }
+    --self->count;
+    return actor;
 }
 }
 
@@ -934,7 +1079,8 @@ void fn_802491D0(ItemList* self) { self->clear(); }
 
 extern "C" {
 // 0x80249264 (208 bytes): fn_80249264
-void fn_80249264() {
+void fn_80249264(x_std::list<Item120>* self, const Item120& value) {
+    self->push_back(value);
 }
 }
 
@@ -1126,7 +1272,23 @@ void fn_8024B7D4(void* self, int flags) {
 
 extern "C" {
 // 0x8024B818 (160 bytes): fn_8024B818
-void fn_8024B818() {
+}
+struct BitmapFormat {
+    int word0, word4;
+    int bitsPerPixel;    // 8
+    int bitsPerColor;    // 12: of the palette. INFERRED
+    int words[9];
+};
+extern "C" const BitmapFormat lbl_80270420[];
+class x_bitmap {
+public:
+    void SetupBitmap(int format, int width, int height, int physicalWidth, int physicalHeight, int owned, int size, void* data, int paletteOwned,
+                     int paletteSize, void* palette, int colors, int levels);
+};
+extern "C" {
+void fn_8024B818(x_bitmap* self, int format, int width, int height, int owned, void* data, void* palette, int colors, int levels) {
+    self->SetupBitmap(format, width, height, width, height, owned, lbl_80270420[format].bitsPerPixel * width * height / 8, data, owned,
+                      lbl_80270420[format].bitsPerColor * colors / 8, palette, colors, levels);
 }
 }
 
@@ -1350,7 +1512,33 @@ Item12* fn_8024CCFC(x_std::vector<Item12>* self, Item12* position, const Item12&
 }
 
 // 0x8024CD58 (288 bytes): SL_3DParms::Load3DParmsFromBuffer
-void SL_3DParms::Load3DParmsFromBuffer() {
+extern "C" void x_memcpy_pointer(void*, const void*, int);
+void SL_3DParms::Load3DParmsFromBuffer(const char* buffer) {
+    x_memcpy_pointer(&values[0], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[1], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[2], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[3], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[4], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[5], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[6], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[7], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[8], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[9], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[10], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[11], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[12], buffer, 4);
 }
 
 extern "C" {
@@ -2071,7 +2259,8 @@ Item12* fn_8024EA6C(x_std::vector<Item12>* self, Item12* position, const Item12&
 
 extern "C" {
 // 0x8024EAC8 (316 bytes): fn_8024EAC8
-void fn_8024EAC8() {
+void fn_8024EAC8(x_std::vector<Item16>* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
@@ -2103,7 +2292,29 @@ void* fn_8024EDFC(void* self, const char* name) { return Find__20CNamedItemSearc
 
 extern "C" {
 // 0x8024EE1C (184 bytes): fn_8024EE1C
-void fn_8024EE1C() {
+extern void* m_EmptyData__Q25x_std6string;
+extern const void* _g_JinxedGame;
+extern const char lbl_80272E70[], lbl_80272E78[];
+const char* DataFileName__5CGameCFPCc(const void* game, const char* name);
+char* x_strstr__FPCcT0(const char* text, const char* part);
+int fn_80044B58(void* self, void* argument, const char* fileName);
+struct String {
+    char* data;
+    String(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
+    ~String() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete();
+    }
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    void ToUpper() __asm__("x_to_upper__Q25x_std6stringFv");
+};
+int fn_8024EE1C(void* self, void* argument, const char* name) {
+    int result = 0;
+    String fileName(DataFileName__5CGameCFPCc(_g_JinxedGame, name));
+    fileName.ToUpper();
+    if (!x_strstr__FPCcT0(fileName.data, lbl_80272E70) && !x_strstr__FPCcT0(fileName.data, lbl_80272E78))
+        result = fn_80044B58(self, argument, fileName.data);
+    return result;
 }
 }
 
@@ -2224,7 +2435,18 @@ void* fn_8024F230(void* self, const char* name) { return Find__20CNamedItemSearc
 
 extern "C" {
 // 0x8024F250 (52 bytes): fn_8024F250
-void fn_8024F250() {
+struct Range12 {
+    int word0, first, last, capacity;
+};
+inline void Exchange(int& a, int& b) {
+    int old = a;
+    a = b;
+    b = old;
+}
+void fn_8024F250(Range12* self, Range12* other) {
+    Exchange(self->first, other->first);
+    Exchange(self->last, other->last);
+    Exchange(self->capacity, other->capacity);
 }
 }
 
