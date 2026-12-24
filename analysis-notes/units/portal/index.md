@@ -38,9 +38,10 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 ## Blockers
 
 - `fn_800E276C` 256/260 bytes: retail has a separate branch for each source of the name. `?:` and `if/else` gave the same code.
-- `fn_800E2870` 79/97: 0.5 is loaded before the absolute value, retail loads it after. The sums of the bounds also swap registers.
-  Measured: 4 locals in two orders (79), sums in the call (62), `?:` inside `IsWithin` (396/388 bytes).
-- `fn_800E3998` 336/328 bytes: first forms only. The vector copies as floats need the copy constructor of `vector3`.
+- `fn_800E2870`: 87/97 measured with `(Abs(z) <= 0.5f) == true` and the bounds in the order x, y, left, bottom, right, top. 0.5 is still
+  loaded too early (the other five forms gave 79 or 82, or 376/388 bytes).
+- `fn_800E3998` 63/82: only the last vector block differs. Retail stores each part before it loads the next; ours loads all first.
+  Next idea: fill the two vectors part by part in an inline distance function.
 - Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.

@@ -15,7 +15,6 @@ struct vector3 {
     vector3& operator+=(const vector3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     vector3& operator-=(const vector3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     vector3(float a, float b, float c) : x(a), y(b), z(c) {}
-    vector3(const vector3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 struct radian3 { float x, y, z; };
 struct quaternion { float x, y, z, w; };
@@ -160,6 +159,7 @@ struct CActor : CActorBase {                                    // the pointer t
 
     // The rotation as angles.
     radian3 Angles() const;
+    vector3 Position() const { return position; }
     bool IsDead() const {
         bool dead = false;
         if (!health || health->amount <= 0.0f)
