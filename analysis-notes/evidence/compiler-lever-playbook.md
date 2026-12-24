@@ -2202,3 +2202,10 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | The constant for a static vector is loaded late, just before the stores | Clear it in an inline function of its own | `UpdateBasicPhysics` 433/433 |
 | A zero register is shared by two arms that end in the same test and body | The original wrote test and body in both arms; the compiler merged them. Put the vector temporary in an inline helper, so that both copies use the same stack slots | `HandleCollisionToActor` 611/611 |
 | `li rN,0` stands after the `cmpwi` of a null test, not before it (or the reverse) | `Get() ? p->Accessor() : 0` with a nested accessor, or `IsNull() ? 0 : p->member` | many functions in `actor_collision_response` |
+| `lwz r0,N(r28); mr r3,r0; cmpwi r0,0` before a call on a part of an object | The test is `parts ? parts->Part() : 0` with an inline accessor. With a plain member instead, the default goes first and the copy is gone | `fn_800C9194` 1659/1659 |
+| `subfic`/`adde`, then `lwz r3,N(r3); b; li r3,0` (value first, 0 last) | `bool none = IsNull(p); return !none ? p->Part() : 0;` with an accessor. `none ? 0 : ...` puts 0 first; a plain member gives `li r0,0` and `mr r3,r0` | `fn_800C9194` 1659/1659 |
+| `mr r3,rX` of the object is one instruction late before an assignment of a whole structure | Declare `operator=` with its usual result `T&`, not `void` | `fn_800C9194` 1659/1659 |
+| Two member loads through one pointer are in the wrong order (y before x) | No locals for the members: a pointer to their structure, and each member written where it is used | `fn_800C8D08` 136/136 |
+| Address of a vector argument is computed late, and saved registers are rotated | Pass the vector as a temporary (`f(..., vector3(0.0f, -h, 0.0f), ...)`), not as a named local | `fn_800C8D08` 136/136 |
+| A comparison appears twice with cr0 and then cr4 | An extra `int` copy of the test through an inline function that returns bool | `Turn__6CActor...` |
+| A constant differs from the decimal value by one in the last bit | The original computed it: `0.3f - 0.01f` is 0x3E947AE2, `0.29f` is 0x3E947AE1 | `fn_800C77F8` |
