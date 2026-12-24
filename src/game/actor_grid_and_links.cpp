@@ -9,7 +9,11 @@ extern const Vector3 m_ZeroVector__6CActor;
 extern Vector3 lbl_80309F88, lbl_80309F94, lbl_80309FA0;  // the axes
 extern Vector3 lbl_80309FAC, lbl_80309FB8, lbl_80309FC4, lbl_80309FD0, lbl_80309FDC, lbl_80309FE8;  // forward, backward, right, left, up, down
 extern Vector3 lbl_8030A008;
-extern float lbl_8030A040, lbl_8030A044;
+extern struct Cosine {
+    float value;
+    Cosine(float v) : value(v) {}
+    static void* operator new(Size, void* place) { return place; }
+} lbl_8030A040, lbl_8030A044;
 extern struct TotalCount {
     int first, second;
     void Clear() {
@@ -817,7 +821,11 @@ inline Quaternion operator*(const Quaternion& a, const Quaternion& b) {
 Quaternion fn_800D0E24(const Actor* self) {
     Quaternion result;
     if (self->HasTransform(DirtyRotation)) result = self->GetRotation();
-    if (self->HasTransform(DirtyOrientation)) result = Quaternion(self->orientation) * result;
+    else result.SetIdentity();
+    if (self->HasTransform(DirtyOrientation)) {
+        Quaternion orientation(self->orientation);
+        result = orientation * result;
+    }
     return result;
 }
 
@@ -1012,8 +1020,8 @@ void fn_800D20B0(int isStart, int priority) {
         const_cast<Vector3&>(m_ZeroVector__6CActor).Set(0.0f, 0.0f, 0.0f);
         m_TotalCount__6CActor.Clear();
         lbl_8030A008.Set(0.0f, 0.0f, 0.0f);
-        lbl_8030A040 = x_cos__Ff(1.0471976f);
-        lbl_8030A044 = x_cos__Ff(2.6179938f);
+        new (&lbl_8030A040) Cosine(x_cos__Ff(1.0471976f));
+        new (&lbl_8030A044) Cosine(x_cos__Ff(2.6179938f));
     }
 }
 }

@@ -50,7 +50,11 @@ inline Vector3 operator*(const Vector3& a, float scale) {
 
 struct Quaternion {
     float x, y, z, w;
-    Quaternion() : x(0.0f), y(0.0f), z(0.0f), w(1.0f) {}
+    Quaternion() {}
+    void SetIdentity() {
+        x = y = z = 0.0f;
+        w = 1.0f;
+    }
     Quaternion(const Vector3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
     void SetAngles(const Vector3& angles) __asm__("__ct__10quaternionFRC7radian3");
 };
