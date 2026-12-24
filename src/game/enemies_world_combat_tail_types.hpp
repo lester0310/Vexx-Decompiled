@@ -358,7 +358,9 @@ struct DrawSettings {
 };
 extern "C" DrawSettings lbl_8030AA38;
 struct GameState {
-    char unknown0[184];
+    char unknown0[140];
+    float time;                             // 140
+    char unknown144[40];
     uint renderFlags;                       // 184
     float alpha;                            // 188
 };
@@ -637,14 +639,46 @@ public:
 extern CFogManager* _g_pFogManager;
 
 // ---------------------------------------------------------------- Sorted transparent faces
+struct AlphaTriangle {
+    int unknown0;
+    vector3 positions[3];                   // 4
+    GXColor colors[3];                      // 40
+    float textures[3][2];                   // 52
+    float textures2[3][2];                  // 76
+    vector3 normals[3];                     // 100
+    vector3 center;                         // 136
+};
+struct AlphaEntry {
+    AlphaTriangle* triangle;
+    int matrix;                             // 4: -1 after it is drawn
+    int material;                           // 8
+    float alpha;                            // 12
+};
+struct AlphaSort {
+    int depth;
+    int entry;                              // 4
+};
+extern "C" void fn_80011B20(const Matrix*, int);
 class CAlphaManager {
 public:
-    int faceCount;
-    char unknown4[49200];
+    int count;
+    int matrixCount;                        // 4
+    int blinking;                           // 8
+    int highest;                            // 12
+    AlphaEntry entries[2048];               // 16
+    Matrix matrices[256];                   // 32784
+    AlphaSort* order;                       // 49168
+    AlphaSort** sorted;                     // 49172: from the back to the front
+    AlphaSort** buckets;                    // 49176
+    int depth;                              // 49180
+    int level;                              // 49184
+    int savedCount[2];                      // 49188
+    int savedMatrixCount[2];                // 49196
     // 49204: table of virtual functions
     CAlphaManager() __asm__("fn_800F3958");
     virtual void Flush(const Matrix* world);
     virtual void unused2();
+    int Remaining() const { return count - savedCount[level]; }
 };
 class CPS2AlphaManager : public CAlphaManager {
 public:
