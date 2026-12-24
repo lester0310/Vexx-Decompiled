@@ -17,6 +17,7 @@ struct DamageInfo {
     CActor* attacker;
     void* particle;
     int word16, word20;
+    DamageInfo(float amount, int kind, const CActor* attacker, void* particle) __asm__("__11CDamageInfofiP6CActorP9CParticle");
 };
 
 // A list in a buffer of its caller.
@@ -143,7 +144,6 @@ void fn_8007C2D8(PostProcessing*);          // CPostProcessing::Clear
 void fn_800DDB60(Camera*, Matrix4*);
 int fn_8004D850(const Level*, QuickVector<Region*>&, const Vector3&, const void*, const CActor*);   // CLevel::FindRegions
 Region* fn_800EB638(const QuickVector<Region*>&);   // CRegion::FirstFluidRegion
-void __11CDamageInfofiP6CActorP9CParticle(DamageInfo*, float, int, const CActor*, void*);
 CActor* fn_800ED340(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
 CActor* fn_800ECDD8(void*, float, float, float, float, float, float, float, float, const Camera*);
 void fn_8004F234(Level*, float, float, float, float, const Vector3&);   // CLevel::ActivateRumble
@@ -241,7 +241,7 @@ void fn_80050654(Level* level) {
 void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level* level, const char* typeName, const CActor* parent) {
     ActorType* type = FindType__14CActorTypeListCFPCc(_g_Game->actorTypes, typeName);
     if (type) {
-        Vector<const char**>& files = type->files;
+        const Vector<const char**>& files = type->Files();
         for (int i = 0; i < files.Size(); ++i) {
             AddActorInstances__6CLevelFPCcPC6CActor(level, *files[i], parent);
             if (level->loadState == 10)
@@ -629,11 +629,10 @@ int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const
     int damaged = 0;
     for (DeepIteratorAll it(level->actors->First()); it.HasMore(); ++it) {
         CActor* actor = *it;
-        if (actor != except && actor->IsAlive() && ((actor != attacker && damageOthers) || (actor == attacker && damageAttacker)) &&
+        if (except != actor && actor->IsAlive() && ((actor != attacker && damageOthers) || (actor == attacker && damageAttacker)) &&
             (kinds == 0 || actor->IsDamagedBy(kinds))) {
             damaged = 1;
-            DamageInfo damage;
-            __11CDamageInfofiP6CActorP9CParticle(&damage, amount, damageKind, attacker, 0);
+            DamageInfo damage(amount, damageKind, attacker, 0);
             actor->TakeDamage(damage, 1);
         }
     }

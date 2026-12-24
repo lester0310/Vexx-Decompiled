@@ -175,6 +175,7 @@ struct Navigation : NavigationBase {
 struct ActorType {
     char pad0[28];
     Vector<const char**> files;     // 28
+    const Vector<const char**>& Files() const { return files; }
 };
 struct ActorTypeInfo {
     char pad0[276];
@@ -222,9 +223,9 @@ struct FragmentList {
     int Size() const { return last - first; }
     CActor* operator[](int index) const { return first[index]; }
     CActor* Get(int number) const {
-        if (number > Size())
-            return 0;
-        return (*this)[number - 1];
+        if (number <= Size())
+            return (*this)[number - 1];
+        return 0;
     }
 };
 struct Particles;

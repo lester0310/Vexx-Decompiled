@@ -31,13 +31,16 @@ struct string {
     bool empty() const { return *data == 0; }
 };
 
-// A vector that owns its strings.
-struct strings {
+struct string_vector {
     allocator alloc;
     string** first;
     string** last;
     string** capacity;
-    strings(const allocator& source = allocator());
+    string_vector(const allocator& source = allocator()) __asm__("fn_0x80223C28");
+};
+// A vector that owns its strings.
+struct strings : string_vector {
+    strings() {}
     ~strings();
     strings& operator=(const strings& other);
     void clear();

@@ -65,7 +65,7 @@ void CHistory::InitializeItemFlags() {
         if (open != npos__Q25x_std6string) {
             unsigned int close = text.rfind(lbl_802A4A5C, npos__Q25x_std6string);
             if (close != npos__Q25x_std6string && open < close - 1) {
-                number = text.substr(open + 1, close - open - 1);
+                number = x_std::string(text, open + 1, close - open - 1);
                 value = x_atoi__FPCc(number.c_str());
             }
         }
@@ -178,9 +178,8 @@ int fn_800467B0(CHistories* self, CPlainTextFileParser* parser) {
 
 // CHistoryItem::CHistoryItem
 CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* self) {
+    self->item = self->history = 0;
     self->id = 0;
-    self->history = 0;
-    self->item = 0;
     return self;
 }
 
