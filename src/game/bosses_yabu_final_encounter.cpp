@@ -528,7 +528,6 @@ struct WraithLink {
 };
 struct WraithPosition {
     WraithLink* link;
-    WraithPosition(const WraithPosition& other) : link(other.link) {}
     bool operator!=(const WraithPosition& other) const { return link != other.link; }
     WraithPosition& operator++() {
         link = link->next;
@@ -553,14 +552,12 @@ inline float ValueAtFrame(const float* values, Enemy* self) {
 struct Parser;
 struct Table;
 struct WraithList {
-    WraithPosition begin() __asm__("sym_WraithsBegin");
-    WraithPosition end() __asm__("sym_WraithsEnd");
+    int unknown0;
 };
-// Both ends of a walk through the list.
-struct WraithWalk {
-    WraithPosition position, end;
-    WraithWalk(WraithList& list) : position(list.begin()), end(list.end()) {}
-};
+extern "C" {
+void sym_WraithsBegin(void* out, ...);
+void sym_WraithsEnd(void* out, ...);
+}
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
 int fn_801CDF4C(Enemy*, Parser*);
@@ -791,11 +788,14 @@ int fn_801BD8B4(Enemy* self) {
 }
 
 void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
-    for (WraithWalk walk(*reinterpret_cast<WraithList*>(self->field1492)); walk.position != walk.end; ++walk.position) {
-        Wraith* wraith = sym_WraithsActor(walk.position);
+    WraithPosition position, end;
+    sym_WraithsBegin(&position, self->field1492);
+    sym_WraithsEnd(&end, self->field1492);
+    for (; position != end; ++position) {
+        Wraith* wraith = sym_WraithsActor(position);
         if (wraith && wraith->field1444) {
             wraith->field1444 = 0;
-            *sym_WraithsInfo(walk.position) = x_frand__Fff(0.0f, 1.0f);
+            *sym_WraithsInfo(position) = x_frand__Fff(0.0f, 1.0f);
         }
     }
 }
@@ -931,11 +931,14 @@ void fn_801BDEEC(Enemy* self) {
 
 void fn_801BDF34(Enemy* self) {
     if (!self->field1540) {
-        for (WraithWalk walk(*reinterpret_cast<WraithList*>(self->field1492)); walk.position != walk.end; ++walk.position) {
-            Wraith* wraith = sym_WraithsActor(walk.position);
+        WraithPosition position, end;
+        sym_WraithsBegin(&position, self->field1492);
+        sym_WraithsEnd(&end, self->field1492);
+        for (; position != end; ++position) {
+            Wraith* wraith = sym_WraithsActor(position);
             if (wraith && wraith->field1444) {
                 wraith->field1444 = 0;
-                *sym_WraithsInfo(walk.position) = x_frand__Fff(0.0f, 1.0f);
+                *sym_WraithsInfo(position) = x_frand__Fff(0.0f, 1.0f);
             }
         }
     }
@@ -1254,11 +1257,14 @@ void fn_801BEDA4() {
 }
 
 void fn_801BEDA8(Enemy* self) {
-    for (WraithWalk walk(*reinterpret_cast<WraithList*>(self->field1492)); walk.position != walk.end; ++walk.position) {
-        Wraith* wraith = sym_WraithsActor(walk.position);
+    WraithPosition position, end;
+    sym_WraithsBegin(&position, self->field1492);
+    sym_WraithsEnd(&end, self->field1492);
+    for (; position != end; ++position) {
+        Wraith* wraith = sym_WraithsActor(position);
         if (wraith && wraith->field1444) {
             wraith->field1444 = 0;
-            *sym_WraithsInfo(walk.position) = x_frand__Fff(0.0f, 1.0f);
+            *sym_WraithsInfo(position) = x_frand__Fff(0.0f, 1.0f);
         }
     }
 }

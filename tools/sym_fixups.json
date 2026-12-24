@@ -12653,5 +12653,85 @@
    "sym_nw__19CGameClassAllocatorUi",
    "__nw__19CGameClassAllocatorUi"
   ]
+ ],
+ "world_effects_front.o": [
+  [
+   "sym_CSystem_Install",
+   "CSystem::Install"
+  ],
+  [
+   "sym_CDynamicMeshResource_Load",
+   "CDynamicMeshResource::Load"
+  ],
+  [
+   "sym_CPS2StreamingVideoManager_SetPresentMode",
+   "CPS2StreamingVideoManager::SetPresentMode"
+  ],
+  [
+   "sym_CPS2StreamingVideoManager_PlatformPlay",
+   "CPS2StreamingVideoManager::PlatformPlay"
+  ],
+  [
+   "sym_CPS2StreamingVideoManager_PlatformStop",
+   "CPS2StreamingVideoManager::PlatformStop"
+  ],
+  [
+   "sym_PS2_MPEG_SetOrigin",
+   "PS2_MPEG::SetOrigin"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ],
+  [
+   "sym_nw__19CGameClassAllocatorUi",
+   "__nw__19CGameClassAllocatorUi"
+  ],
+  [
+   "sym_CMeshResource___ct",
+   "CMeshResource::__ct"
+  ]
+ ],
+ "link_event_parameters.o": [
+  [
+   "CEffectSys_Create",
+   "CEffectSys::__ct"
+  ],
+  [
+   "Advance__13CSwooshSystem",
+   "CSwooshSystem::Advance"
+  ],
+  [
+   "CLevel_GetCurrentCameraMatrix",
+   "CLevel::GetCurrentCameraMatrix"
+  ],
+  [
+   "CParticleSystem_Render",
+   "CParticleSystem::Render"
+  ],
+  [
+   "CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
+  ],
+  [
+   "Render__18CParticleContaineri",
+   "CParticleContainer::Render"
+  ],
+  [
+   "Update__18CParticleContainer",
+   "CParticleContainer::Update"
+  ],
+  [
+   "IsTrue__16CLinkConditional",
+   "CLinkConditional::IsTrue"
+  ],
+  [
+   "Apply__28CLinkEventToChangeVisibilityPvT1P6CActor",
+   "CLinkEventToChangeVisibility::Apply"
+  ],
+  [
+   "Apply__27CLinkEventToChangeCollisionPvT1P6CActor",
+   "CLinkEventToChangeCollision::Apply"
+  ]
  ]
 }

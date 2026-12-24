@@ -679,8 +679,11 @@ game/post_effect_link_events.cpp:
 game/predefined_link_causes.cpp:
 	.text       start:0x8005B6F0 end:0x8005BD80
 
+game/link_event_parameters.cpp:
+	.text       start:0x8005BD80 end:0x80063790
+
 game/scene_particles_link_events_suite.cpp:
-	.text       start:0x8005BD80 end:0x8006AFA8
+	.text       start:0x80063790 end:0x8006AFA8
 
 game/link_events_tail.cpp:
 	.text       start:0x8006AFA8 end:0x8006C578
@@ -894,8 +897,14 @@ game/text_file_parser.cpp:
 game/compiled_text_file_parser.cpp:
 	.text       start:0x800B9768 end:0x800BA00C
 
+game/actor_collision_response.cpp:
+	.text       start:0x800BA00C end:0x800C23E4
+
 game/actor_hierarchy_behavior_suite.cpp:
-	.text       start:0x800BA00C end:0x800D221C
+	.text       start:0x800C23E4 end:0x800CAB80
+
+game/actor_grid_and_links.cpp:
+	.text       start:0x800CAB80 end:0x800D221C
 
 game/actor_component_access.cpp:
 	.text       start:0x800D221C end:0x800D24CC
@@ -7647,8 +7656,11 @@ game/snapshot_filter.cpp:
 	.text       start:0x801F43F8 end:0x801F4698
 	.rodata     start:0x80288028 end:0x80288030
 
+game/world_effects_front.cpp:
+	.text       start:0x801F4698 end:0x801FEF00
+
 game/enemies_world_combat_tail.cpp:
-	.text       start:0x801F4698 end:0x80207978
+	.text       start:0x801FEF00 end:0x80207978
 
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90

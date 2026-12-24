@@ -1,0 +1,553 @@
+// Vexx (GJXP51): declarations shared by the sources that were cut from scene_particles_link_events_suite
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
+#pragma once
+
+struct SceneVirtualEntryArg {
+    short adjustment;
+    short unused;
+    void (*call)(char*, void*);
+};
+
+struct SceneVirtualEntry {
+    short adjustment;
+    short unused;
+    void (*call)(char*);
+};
+
+struct ParticleLevelTime {
+    char unknown[0x18C];
+    float deltaTime;
+};
+
+struct ParticleLoopState {
+    int unknown00;
+    float scaledTime;
+    float deltaTime;
+    float previousDeltaTime;
+    float timeScale;
+    char unknown14[0xC];
+    int particleCount;
+    char unknown24[0x44];
+    void* swooshSystem;
+};
+
+struct SceneNameCheckEntry {
+    short adjustment;
+    short unused;
+    int (*hasProperty)(char*, const char*);
+};
+
+struct SceneString {
+    char* data;
+};
+
+struct SceneLinkCause {
+    char unknown[0xC];
+    short type;
+};
+
+struct SceneLink {
+    char unknown[8];
+    SceneLinkCause* cause;
+};
+
+struct SceneLinkVector {
+    void* allocator;
+    SceneLink** begin;
+    SceneLink** end;
+};
+
+struct SceneLinks {
+    char unknown[8];
+    SceneLinkVector entries;
+};
+
+struct SceneLinkCauseIterator {
+    const SceneLinks* links;
+    short type;
+    int index;
+    SceneLink* current;
+};
+
+struct SceneParticleSlot {
+    char* target;
+
+    bool IsPresent() const {
+        return target != 0;
+    }
+};
+
+struct SceneParticleResources {
+    void* level;
+    SceneParticleSlot particleSystem;
+    void* effectSystem;
+    void* particleLoader;
+    void* particleTable;
+    char* renderPoints;
+    SceneParticleSlot swooshSystem;
+    char* shimmer;
+};
+
+struct SceneIntVirtualCall {
+    short adjustment;
+    short unused;
+    void (*call)(char*, int);
+};
+
+struct SceneWordPair {
+    unsigned int first;
+    unsigned int second;
+};
+
+struct SceneEffectIdEntry {
+    short adjustment;
+    short unused;
+    int (*call)(char*);
+};
+
+class CActor;
+class CGame;
+class CProperty;
+
+extern "C" {
+extern const char lbl_802A8918[];
+extern const char lbl_802A8978[];
+extern const char lbl_802A89A8[];
+void* __ct__12CHistoryItemFv(void*);
+extern const char lbl_802A8BB8[];
+extern const char lbl_802A8DC8[];
+extern const char lbl_8025D5C0[];
+extern const char lbl_8025D788[];
+extern const char lbl_8025D790[];
+extern const float lbl_802606AC;
+extern const float lbl_802606B0;
+extern char* lbl_802A4B48;
+extern const char lbl_8025C738[];
+extern const char lbl_802A9BD8[];
+void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
+void fn_800CFCE4(CActor*, int, int, int, int, int, float, float);
+int x_strnicmp__FPCcT0i(const char*, const char*, int);
+void fn_8006BA98(char*);
+char* fn_8007C430(void*, int, int);
+char* fn_8007C340(void*, int, int);
+void fn_8007B6E4(void*, void*);
+extern const SceneWordPair lbl_8025B9D8;
+extern const SceneWordPair lbl_8025B9E0;
+extern const SceneWordPair lbl_8025B9E8;
+char* fn_8006B9F0(char*, const SceneWordPair*);
+char* fn_8006BA44(char*, const SceneWordPair*);
+void* __nw__FUi(unsigned int);
+void* Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(void* level, void* texture);
+extern void* _s_pPostProcessing__15CPostProcessing;
+void AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(void*, void*);
+void fn_80086E88(void*, int);
+void fn_8008E0C0(void*, int);
+void* CEffectSys_Create(void*);
+void __builtin_delete(void*);
+void fn_800A3280(void*);
+void fn_8007C018(void*, void*);
+void fn_800A5F94(void*, int);
+void fn_800A9880(void*, int);
+void fn_80226A3C(void*, int);
+void fn_800A5584(void*, int);
+void* fn_800A5F54(void*);
+void fn_800A60F4(void*, const char*);
+void* fn_800941D0(void*);
+void GetDataFileName__5CGameCFPCcPc(CGame*, const char*, char*);
+extern void* lbl_802A4A70;
+extern int lbl_802A4A74;
+extern const char lbl_8025A77C[];
+extern const char lbl_8025A798[];
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+extern const CProperty lbl_8025BA5C;
+extern const char lbl_8025BA2C[];
+extern const char lbl_8025BA30[];
+extern const char lbl_8025BAEC[];
+extern const char lbl_8025BAF0[];
+extern const char lbl_8025BB28[];
+extern const char lbl_8025BB2C[];
+extern const char lbl_8025BB68[];
+extern const char lbl_8025BB6C[];
+extern const char lbl_8025BB70[];
+extern const char lbl_8025BB74[];
+extern const float lbl_8025BB80;
+extern const float lbl_8025BB84;
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+extern const CProperty lbl_8025BA5C;
+extern const char lbl_8025BA2C[];
+extern const char lbl_8025BA30[];
+extern const char lbl_8025BAEC[];
+extern const char lbl_8025BAF0[];
+extern const char lbl_8025BB28[];
+extern const char lbl_8025BB2C[];
+extern const char lbl_8025BB68[];
+extern const char lbl_8025BB6C[];
+extern const char lbl_8025BB70[];
+extern const char lbl_8025BB74[];
+extern const float lbl_8025BB80;
+extern const float lbl_8025BB84;
+int fn_800588B4(void*, void*);
+extern const CProperty lbl_8025C464;
+extern const CProperty lbl_8025C500;
+extern const CProperty lbl_8025C550;
+extern const CProperty lbl_8025C5FC;
+const char* DataFileName__5CGameCFPCc(CGame*, const char*);
+void __as__Q25x_std6stringFPCc(SceneString*, const char*);
+void NormalizePath__5CGameFRQ25x_std6string(SceneString*);
+int fn_80045EFC(void*, void*, const char*, const char*);
+extern const CProperty lbl_8025C858;
+extern const CProperty lbl_8025C928;
+extern const CProperty lbl_8025C9B8;
+extern const CProperty lbl_8025CD34;
+extern const CProperty lbl_8025CD80;
+extern const CProperty lbl_8025CDC4;
+extern const CProperty lbl_8025D0DC;
+extern const char lbl_8025C968[];
+extern const char lbl_8025C970[];
+extern const char lbl_8025C9B0[];
+extern const char lbl_8025CD78[];
+extern const char lbl_8025CDC0[];
+extern const char lbl_8025D044[];
+extern const char lbl_8025D12C[];
+extern int lbl_803078F4[2];
+void fn_8022B794(void*, const void*);
+void fn_8022B364(void*, const void*);
+void fn_0x8022AFA4(void*, const void*);
+void* fn_80057F88(char*);
+const char* fn_800D4518(void*);
+void fn_8009D1A0(void*);
+void SetIsAlive__9CParticleFi(void*, int);
+void __dl__19CGameClassAllocatorPv(void*);
+void fn_0x8022B4A8(void*, int);
+void clear__18CPendingLinkEventsFv(void*);
+extern const char lbl_802A9BA8[];
+extern const char lbl_802A9B78[];
+extern const char lbl_802A85B8[];
+extern const char lbl_802A87F8[];
+extern const char lbl_802A8858[];
+extern const char lbl_802A89D8[];
+extern const char lbl_802A8A98[];
+extern const char lbl_802A8AF8[];
+extern const char lbl_802A8B28[];
+extern const char lbl_802A8BE8[];
+extern const char lbl_802A8C18[];
+extern const char lbl_802A8CA8[];
+extern const char lbl_802A8D00[];
+extern const char lbl_802A8D28[];
+extern const char lbl_802A8D50[];
+extern const char lbl_802A8D78[];
+extern const char lbl_802A8DA0[];
+extern const char lbl_802A8DF0[];
+extern const char lbl_802A8E18[];
+extern const char lbl_802A8E40[];
+extern const char lbl_802A8E68[];
+extern const char lbl_802A9368[];
+extern const float lbl_8025C6B8;
+extern const float lbl_8025CE84;
+extern const float lbl_8025D45C;
+extern const float lbl_8025D460;
+extern const float lbl_8025EF58;
+extern const float lbl_8025EF5C;
+extern const float lbl_8025EF60;
+extern const float lbl_8025EF64;
+extern const float lbl_8025EF68;
+extern CGame* _g_Game;
+void Advance__13CSwooshSystem(void*, float);
+extern const CProperty lbl_8025A5D4;
+extern char* m_EmptyData__Q25x_std6string;
+int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const CProperty*);
+void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char*, ...);
+void SetRendered__6CActorFi(CActor*, int);
+void SetCollides__6CActorFi(CActor*, int);
+void fn_80057594(char* object);
+void fn_80057E68(char* object);
+void fn_80059CCC(char* object);
+int fn_80057698(void*, void*);
+int fn_80057F30(void*, void*);
+extern const CProperty lbl_8025B7B0;
+extern const CProperty lbl_8025C750;
+extern const CProperty lbl_8025C7B8;
+extern const CProperty lbl_8025C7E0;
+extern const CProperty lbl_8025C80C;
+extern const CProperty lbl_8025C980;
+extern const CProperty lbl_8025CA3C;
+extern const CProperty lbl_8025CB00;
+extern const CProperty lbl_8025CB38;
+extern const CProperty lbl_8025CB68;
+extern const CProperty lbl_8025CBAC;
+extern const CProperty lbl_8025CC90;
+extern const CProperty lbl_8025CD54;
+extern const CProperty lbl_8025CDE4;
+extern const CProperty lbl_8025CE14;
+extern const CProperty lbl_8025CE38;
+extern const CProperty lbl_8025CF6C;
+extern const CProperty lbl_8025CFA8;
+extern const CProperty lbl_8025CFF4;
+extern const CProperty lbl_8025D048;
+extern const CProperty lbl_8025D1BC;
+extern const CProperty lbl_8025D210;
+extern const CProperty lbl_8025D270;
+extern const CProperty lbl_8025D338;
+extern const CProperty lbl_8025D378;
+extern const char lbl_8025D748[];
+extern const char lbl_8025D754[];
+extern const char lbl_8025D760[];
+extern const char lbl_8025D770[];
+extern const char lbl_802A8470[];
+extern const char lbl_802A84A0[];
+extern const char lbl_802A84C8[];
+extern const char lbl_802A8618[];
+extern const char lbl_802A8798[];
+extern const char lbl_802A87C8[];
+extern const char lbl_802A8828[];
+extern const char lbl_802A8888[];
+extern const char lbl_802A88B8[];
+extern const char lbl_802A8948[];
+extern const char lbl_802A8A08[];
+extern const char lbl_802A8B58[];
+extern const char lbl_802A8B88[];
+extern const char lbl_802A8C48[];
+extern const char lbl_802A8CD8[];
+extern const char lbl_802A8E90[];
+extern const char lbl_802A99C8[];
+extern const char lbl_802A99F8[];
+extern const char lbl_802A9A28[];
+extern const char lbl_802A9A58[];
+extern const char lbl_802A9A88[];
+extern const char lbl_802A9AB8[];
+extern const char lbl_802A9AE8[];
+extern const char lbl_802A9B48[];
+extern const float lbl_8025B340;
+extern const float lbl_8025BCB8;
+extern const float lbl_8025C6B4;
+extern const float lbl_8025CE80;
+extern const float lbl_8026068C;
+extern const float lbl_8026069C;
+extern const float lbl_802606A0;
+}
+
+// Allocation and constructor entry points used by the link factories below.
+extern "C" {
+void* __nw__19CGameClassAllocatorUi(unsigned int size);
+void* fn_8006E108(void* memory);
+void* fn_80070698(void* memory);
+void* fn_8006C578(void* memory);
+void* fn_8006C640(void* memory);
+void* fn_8006C758(void* memory);
+void* fn_8006C918(void* memory);
+void* fn_8006CB84(void* memory, int);
+void* fn_8006CD10(void* memory);
+void* fn_80070358(void* memory);
+void* fn_8006CDF4(void* memory);
+void* fn_8006CEAC(void* memory);
+void* fn_8006D014(void* memory);
+void* fn_8006D140(void* memory);
+void* fn_8006D1F8(void* memory);
+void* fn_8006D2F8(void* memory);
+void* fn_8006D3C0(void* memory);
+void* fn_8006D510(void* memory);
+void* fn_8006D610(void* memory);
+void* fn_8006D7FC(void* memory);
+void* fn_8006D978(void* memory);
+void* fn_8006DA18(void* memory);
+void* fn_8006DAD4(void* memory);
+void* fn_8006DCB4(void* memory);
+void* fn_8006DE7C(void* memory);
+void* fn_8006E01C(void* memory);
+void* fn_8006E1DC(void* memory);
+void* fn_8006E2D4(void* memory);
+void* fn_8006E3B0(void* memory);
+void* fn_8006E560(void* memory);
+void* fn_8006E6DC(void* memory);
+void* fn_8006E8C8(void* memory);
+void* fn_8006EA94(void* memory);
+void* fn_8006EB84(void* memory);
+void* fn_8006ED00(void* memory);
+void* fn_8006EE1C(void* memory);
+void* fn_8006EF74(void* memory);
+void* fn_8006F030(void* memory);
+void* fn_8006F0E4(void* memory);
+void* fn_8006F36C(void* memory);
+void* fn_8006F538(void* memory);
+void* fn_8006F698(void* memory);
+void* fn_8006F808(void* memory);
+void* fn_8006F8C4(void* memory);
+void* fn_8006F978(void* memory);
+void* fn_8006FA88(void* memory);
+void* fn_8006FB34(void* memory);
+void* fn_8006FC50(void* memory);
+void* fn_8006FD0C(void* memory);
+void* fn_8006F210(void* memory);
+void* fn_8006FEA8(void* memory);
+void* fn_8006FD6C(void* memory);
+void* fn_800701EC(void* memory);
+void* fn_80070438(void* memory);
+void* fn_80070604(void* memory);
+void* fn_800707DC(void* memory);
+void* fn_8006BF3C(void* memory, int);
+void* fn_8006BD2C(void* memory, int);
+void* fn_8006C0F4(void* memory, int);
+void* fn_8006C1A4(void* memory, int);
+void* fn_8006C254(void* memory, int);
+void* fn_8005AC08(void* memory);
+void* fn_8005ADE8(void* memory);
+void* fn_8005AFC8(void* memory);
+void* fn_8005B1FC(void* memory);
+void* fn_8005B380(void* memory);
+void* fn_8005B570(void* memory);
+void* fn_8005DA60(void* memory);
+void* fn_8005DBC0(void* memory);
+void* fn_8005DD2C(void* memory);
+void* fn_8005DE44(void* memory);
+void* fn_8005DF28(void* memory);
+void* fn_8005E00C(void* memory, int);
+void* fn_8005E0CC(void* memory);
+void* fn_8005E2B0(void* memory);
+void* fn_8005E304(void* memory);
+void* fn_8005E3E4(void* memory);
+void* fn_8005E444(void* memory);
+void* fn_8005E550(void* memory);
+void* fn_8005E694(void* memory);
+void* fn_8005E774(void* memory);
+void* fn_8005E854(void* memory);
+void* fn_8005E918(void* memory);
+void* fn_8005E96C(void* memory);
+void* fn_8005E9C0(void* memory);
+void* fn_8005EAC4(void* memory);
+void* fn_8005EB18(void* memory, int);
+void* fn_8005EB74(void* memory);
+void* fn_8005EC40(void* memory);
+void* fn_8005ED0C(void* memory);
+void* fn_8005EE48(void* memory);
+void* fn_8005EFBC(void* memory);
+void* fn_8005F0C8(void* memory);
+void* fn_8005F194(void* memory);
+void* fn_800609AC(void* memory);
+void* fn_80060AF4(void* memory);
+void* fn_80060C98(void* memory);
+void* fn_80060D58(void* memory);
+void* fn_8006130C(void* memory);
+void* fn_80060E14(void* memory);
+void* fn_80060EF8(void* memory);
+void* fn_80060FB4(void* memory);
+void* fn_80061074(void* memory);
+void* fn_80061124(void* memory);
+void* fn_80061170(void* memory);
+void* fn_800613C0(void* memory);
+void* fn_8006BE90(void* memory);
+void* fn_8006C338(void* memory);
+void* fn_8006C3D0(void* memory, int);
+void* fn_8006165C(void* memory);
+void* fn_80064774(void* memory);
+void* fn_80066FB8(void* memory);
+void* fn_80069C5C(void* memory);
+}
+
+class CControllerLinkCause {
+public:
+    void ConditionIsTrue();
+};
+
+class CInstanceValueLinkEvent {
+public:
+    void Apply();
+};
+
+class CLinkConditional {
+public:
+    int IsTrue();
+};
+
+class CLinkEventToActivateRumbles {
+public:
+    void Apply();
+};
+
+class CLinkEventToAttach {
+public:
+    void Apply();
+};
+
+class CLinkEventToChangeCollision {
+    char base[0x2C];
+    int enabled;
+
+public:
+    void Apply(void*, void*, CActor*);
+};
+
+class CLinkEventToChangeFog {
+public:
+    void Apply();
+};
+
+class CLinkEventToChangeTimeOfDay {
+public:
+    void Apply();
+};
+
+class CLinkEventToChangeVisibility {
+    char base[0x2C];
+    int enabled;
+
+public:
+    void Apply(void*, void*, CActor*);
+};
+
+struct ParticleLoopLink {
+    ParticleLoopState* target;
+
+    bool IsPresent() const {
+        return target != 0;
+    }
+};
+
+class CParticleContainer {
+    ParticleLevelTime* level;
+    ParticleLoopLink loop;
+    char unknown08[0x10];
+    const char* swooshPoints;
+
+public:
+    void EnableParticleSystem();
+    void Render(int stage);
+    void Update();
+};
+
+// In-progress layouts inferred from retail offsets.
+struct LevelFragment {
+    void* field00;
+    char* name;
+    char* nickname;
+    void* field0C;
+    void* field10;
+    void* field14;
+    void* field18;
+};
+
+struct FragmentList {
+    void* allocator;
+    LevelFragment** begin;
+    LevelFragment** end;
+    LevelFragment** capacity;
+
+    int size() const { return end - begin; }
+    LevelFragment* const& at(unsigned int index) const { return begin[index]; }
+    LevelFragment* GetByNumber(int number) const {
+        if (number <= size()) {
+            return at(number - 1);
+        }
+        return 0;
+    }
+};
+struct FragmentHierarchyNode { char unknown0[0x20]; FragmentHierarchyNode* next; char unknown24[0x60]; FragmentHierarchyNode* firstChild; int unknown; int childCount; FragmentHierarchyNode* GetFirstChild() const { FragmentHierarchyNode* res = 0; if (childCount != 0) res = firstChild; return res; } };
+extern "C" {
+void fn_80052670(LevelFragment*);
+int x_stricmp__FPCcT0(const char*, const char*);
+int FindNumberByNickName__15CLevelFragmentsCFPCc(const FragmentList*, const char*);
+extern const float lbl_8025A6E4;
+extern float lbl_803078D0;
+}
+extern "C" void fn_800D26A0(void*);
