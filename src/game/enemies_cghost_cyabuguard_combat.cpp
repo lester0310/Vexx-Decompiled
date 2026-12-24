@@ -809,8 +809,12 @@ void fn_801E409C() {
 
 extern "C" {
 // 0x801E410C (104 bytes): fn_801E410C
-void fn_801E410C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E410C(char* self) {
+    float v = *(int*)(self + 324) != 0 ? *(float*)(*(int*)(self + 324) + 16) : 0.0f;
+    if (v > 0.5f) {
+        char* vec = *(char**)(self + 608);
+        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 6);
+    }
 }
 }
 
