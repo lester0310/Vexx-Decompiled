@@ -21,6 +21,8 @@ levers: []
 - 2026-12-23: not worked on. The unused string at 0x80264CF4 needs no stand-in: a named constant at the end of the file, as in `swoosh`, should do (not tested). The "Blocking on..." string at 0x80264D30 is probably also
   this file's end, so its `.rodata` would be 0x802633B8-0x80264D58; `symbols.txt` is already cut there. For `fn_8008FCF4` try branches that fold away (see `part_def`).
 
+- 2026-12-24: `fn_8008FCF4` not changed, 32 of 3158 differ. Untested idea: 20 `flags.Set(mask, x_strcmp(...))` calls stand between the first color and color4. One instruction less in each gives 20, which is inside the needed range of 1 to 22.
+
 ## Blockers
 
 - `fn_8008FCF4` 2707/3158, size equal: r16-r19 permuted. After that, an unused retail string at 0x80264CF4 has no source; it may need a stand-in and the owner's approval.
