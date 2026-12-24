@@ -27,3 +27,5 @@ for f,q in a.items():
         print('##',f,len(q),len(x),n)
         for t,i,j,k,l in o[:40]: print(' R',i,'; '.join(q[i:j])[:260],'\n O','; '.join(x[k:l])[:260])
 print(len(a)-len(bad),'of',len(a),'exact');print(' '.join(bad))
+r=subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'branches.py'),u],capture_output=True,text=True).stdout.strip()
+if r: print('WRONG BRANCH TARGETS (branches.py):',r[:1500])

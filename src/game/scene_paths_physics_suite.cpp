@@ -193,6 +193,7 @@ struct vector3 {
     }
 };
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline vector3 operator*(const vector3& a, float b) { return vector3(a.x * b, a.y * b, a.z * b); }
 extern "C" void* m_EmptyData__Q25x_std6string;
 struct String {
     char* data;
@@ -212,18 +213,30 @@ template <class T> struct Items {
     T* capacity;  // 12
     int size() const { return last - first; }
     T& operator[](int index) const { return *(first + index); }
+    T* Begin() const { return first; }
+    T* End() const { return last; }
     T& Back() { return *(last - 1); }
     int IsEmpty() const { return !(last > first); }
 };
 struct quaternion {
     float x, y, z, w;
+    quaternion() {}
+    quaternion(const vector3& axis, float newW);
+    void SetIdentity() {
+        x = y = z = 0.0f;
+        w = 1.0f;
+    }
+    void Normalize();
+    void RotateX(float angle);
+    void RotateY(float angle);
+    void RotateZ(float angle);
 };
 struct PathNode {
     int word0;
     vector3 position;  // 4
-    float rotation[3];
+    vector3 rotation;  // 16: in degrees
     vector3 scale;     // 28
-    char unknown40[16];
+    quaternion orientation;  // 40
     float speed;       // 56
     float word60, word64, word68;
     float pause;       // 72
@@ -234,8 +247,10 @@ struct PathNode {
     float leaveTime;   // 92
     float returnArriveTime;  // 96
     float returnLeaveTime;   // 100
-    char unknown104[64];
+    char unknown104[60];
+    float distance;          // 164: from the node before
     virtual ~PathNode();  // the virtual table pointer is at 168
+    virtual int ParseProperty(struct Parser* parser);
 };
 struct PathNodes : Items<PathNode*> {
     void DeleteAll();
@@ -284,6 +299,67 @@ struct Parser {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
+    virtual int IsAtEnd();
+    virtual void Next();
+    virtual int Depth();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual int Is(const char* name);
+    virtual void Slot11();
+    virtual int ValueIs(const char* value);
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Message456(const char* text);
+    virtual void Message464(const char* text);
+};
+struct Game {
+    char unknown0[260];
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
@@ -291,9 +367,27 @@ struct Parser {
     virtual void Slot7();
     virtual void Slot8();
     virtual void Slot9();
-    virtual int Is(const char* name);        // 88
+    virtual void Slot10();
     virtual void Slot11();
-    virtual int ValueIs(const char* value);  // 104
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual PathNode* CreatePathNode();
 };
 // A parser that owns its file.
 struct CompiledParser : Parser {
@@ -315,7 +409,24 @@ void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 extern const char lbl_80261148[], lbl_802611C8[], lbl_802611D0[], lbl_802611D8[], lbl_802611E0[], lbl_80261388[], lbl_802612D0[], lbl_802612D8[], lbl_80261540[],
     lbl_8026154C[], lbl_8026159C[], lbl_80261658[], lbl_802A9E70[];
 extern char lbl_80309C00[];
-extern void* _g_Game;
+extern Game* _g_Game;
+extern const char lbl_802612A0[], lbl_80261268[], lbl_802612B8[], lbl_8026161C[];
+extern char lbl_80309C16[];
+float x_sqrt__Ff(float);
+void x_sincos__FfRfRf(float, float&, float&);
+float Length__10quaternionCFv(const quaternion*);
+quaternion fn_8022FEF8(const quaternion&, const quaternion&);
+int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path*, float, vector3*, quaternion*, vector3*);
+void SetTime__9CPathNodeFf(PathNode*, float);
+void fn_80079C20(PathNode*, float);
+void fn_80079BB0(const PathNode*, vector3*);
+void CalculateTimes__9CBasePathFv(Path*);
+float fn_800789B4(const Path*, int, int);
+void fn_0x8022FE20(Items<float>*, const Empty&);
+void fn_8022FC70(Items<float>*, unsigned int, float);
+void fn_0x8022F88C(Items<float>*, int);
+int fn_80083248(const char*, Items<String*>*, Items<String*>*, int);
+void fn_80230554(PerformanceGroups*, unsigned int, PerformanceGroup*);
 int x_stricmp__FPCcT0(const char*, const char*);
 void fn_8022FE70(PathNodes*);
 void fn_0x8022FEA8(Items<Path*>*);
@@ -351,7 +462,7 @@ int fn_80079F64(PerformanceGroups*, int);
 int sym_CPerformanceGroup_Load(PerformanceGroup*, const char*);
 }
 inline void PathNodes::DeleteAll() {
-    for (; !IsEmpty();) {
+    while (End() > Begin()) {
         delete Back();
         fn_8022FE70(this);
     }
@@ -374,6 +485,59 @@ inline int PerformanceGroup::Start(void* argument) {
         fn_80129A44(first[i], argument);
     isPlaying = 1;
     return 1;
+}
+struct Floats : Items<float> {
+    Floats() {
+        Empty empty;
+        fn_0x8022FE20(this, empty);
+    }
+    ~Floats() { fn_0x8022F88C(this, 2); }
+};
+inline quaternion::quaternion(const vector3& axis, float newW) : x(axis.x), y(axis.y), z(axis.z), w(newW) {}
+inline void quaternion::Normalize() {
+    float scale = 1.0f / Length__10quaternionCFv(this);
+    x *= scale;
+    y *= scale;
+    z *= scale;
+    w *= scale;
+}
+inline void quaternion::RotateX(float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle * 0.5f, sine, cosine);
+    quaternion turn;
+    turn.x = sine;
+    turn.w = cosine;
+    turn.y = 0.0f;
+    turn.z = 0.0f;
+    *this = fn_8022FEF8(turn, *this);
+}
+inline void quaternion::RotateY(float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle * 0.5f, sine, cosine);
+    quaternion turn;
+    turn.y = sine;
+    turn.w = cosine;
+    turn.z = 0.0f;
+    turn.x = 0.0f;
+    *this = fn_8022FEF8(turn, *this);
+}
+inline void quaternion::RotateZ(float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle * 0.5f, sine, cosine);
+    quaternion turn;
+    turn.z = sine;
+    turn.w = cosine;
+    turn.x = 0.0f;
+    turn.y = 0.0f;
+    *this = fn_8022FEF8(turn, *this);
+}
+inline void Clear(PerformanceGroups* self) {
+    clear__Q25x_std7stringsFv(&self->names);
+    clear__Q25x_std7stringsFv(&self->files);
+    while (!self->IsEmpty()) {
+        delete self->Back();
+        fn_0x802306A0(self);
+    }
 }
 inline float Wrap(float value, float low, float high) {
     for (; value < low;)
@@ -435,20 +599,91 @@ void fn_800785A0() {
     // not written yet
 }
 
-void Unitize__9CBasePathFv() {
-    // not written yet
+void Unitize__9CBasePathFv(Path* self) {
+    float total = 0.0f;
+    int count = self->nodes.size();
+    self->nodes[0]->distance = 0.0f;
+    for (int i = 0; i < count - 1; ++i) {
+        PathNode* node = self->nodes[i];
+        PathNode* next = self->nodes[i + 1];
+        float distance = 0.0f;
+        vector3 position = *Position__9CPathNodeCFv(node);
+        for (int step = 1; step <= 4; ++step) {
+            vector3 place;
+            GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, node->leaveTime + next->duration * (step * 0.25f), &place, 0, 0);
+            distance += x_sqrt__Ff((position - place).SquareLength());
+            position = place;
+        }
+        next->distance = distance;
+        total += distance;
+    }
+    for (int i = 0; i < count; ++i)
+        SetTime__9CPathNodeFf(self->nodes[i], self->nodes[i]->distance / total);
+    CalculateTimes__9CBasePathFv(self);
 }
 
-void fn_800789B4() {
-    // not written yet
+float fn_800789B4(const Path* self, int index, int steps) {
+    int nextIndex = 0;
+    if (index != self->nodes.size() - 1)
+        nextIndex = index + 1;
+    PathNode* node = self->nodes[index];
+    PathNode* next = self->nodes[nextIndex];
+    vector3 position = *Position__9CPathNodeCFv(node);
+    float distance = 0.0f;
+    float step = next->duration / steps;
+    float time = node->leaveTime + step;
+    for (int i = steps; i > 0; --i) {
+        vector3 place;
+        if (i == 1)
+            fn_80079BB0(next, &place);
+        else
+            GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, &place, 0, 0);
+        vector3 delta = place - position;
+        distance += x_sqrt__Ff(delta.SquareLength());
+        position = place;
+        time += step;
+    }
+    return distance;
 }
 
-void fn_80078B3C() {
-    // not written yet
+void fn_80078B3C(Path* self) {
+    int count = self->nodes.size();
+    Floats distances;
+    fn_8022FC70(&distances, count, 0.0f);
+    SetTime__9CPathNodeFf(self->nodes[0], 0.0f);
+    fn_80079C20(self->nodes[0], 0.0f);
+    for (int i = 1; i < count; ++i) {
+        fn_80079C20(self->nodes[i], 0.0f);
+        distances[i] = fn_800789B4(self, i - 1, 512);
+    }
+    for (int i = 0; i < count; ++i)
+        SetTime__9CPathNodeFf(self->nodes[i], distances[i]);
+    if (self->type == 2)
+        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, count - 1, 512));
+    else if (self->type == 3)
+        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, 0, 512));
+    CalculateTimes__9CBasePathFv(self);
 }
 
-void fn_80078CB0() {
-    // not written yet
+void fn_80078CB0(Path* self) {
+    int count = self->nodes.size();
+    Floats distances;
+    fn_8022FC70(&distances, count, 0.0f);
+    SetTime__9CPathNodeFf(self->nodes[0], 0.0f);
+    for (int i = 1; i < count; ++i)
+        distances[i] = fn_800789B4(self, i - 1, 512);
+    for (int i = 0; i < count; ++i) {
+        PathNode* node = self->nodes[i];
+        if (node->duration != 0.0f)
+            SetTime__9CPathNodeFf(node, distances[i] / node->duration);
+        else
+            SetTime__9CPathNodeFf(node, distances[i]);
+    }
+    if (self->type == 2)
+        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, count - 1, 512));
+    else if (self->type == 3)
+        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, 0, 512));
+    CalculateTimes__9CBasePathFv(self);
 }
 
 void CreateByParsing__5CPathFR15CTextFileParser() {
@@ -620,12 +855,33 @@ void fn_800796C4(Argument0_fn_800796C4* argument0) {
     argument0->field152.DoArgument0_fn_800796C4_In1520();
 }
 
-void fn_800797D4(Argument0_fn_800796C4*, float, float, float) {
-    // not written yet
+void fn_800797D4(Argument0_fn_800796C4* argument0, float x, float y, float z) {
+    PathNode* self = reinterpret_cast<PathNode*>(argument0);
+    vector3 angles(x, y, z);
+    self->rotation = angles;
+    angles = angles * 0.01745329f;
+    self->orientation.SetIdentity();
+    self->orientation.RotateZ(angles.z);
+    self->orientation.RotateX(angles.x);
+    self->orientation.RotateY(angles.y);
+    self->orientation.Normalize();
 }
 
-void fn_800799C4() {
-    // not written yet
+PathNode* fn_800799C4(Parser* parser) {
+    PathNode* node = _g_Game->CreatePathNode();
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_802612A0);
+    int depth = parser->Depth();
+    parser->Next();
+    while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
+        if (node->ParseProperty(parser)) {
+            parser->Message456(lbl_80261268);
+            parser->Next();
+        } else {
+            parser->Message464(lbl_802612B8);
+            parser->Next();
+        }
+    }
+    return node;
 }
 
 int fn_80079B30(Argument0_fn_80079B30* argument0) {
@@ -677,12 +933,12 @@ void fn_80079C04(Argument0_fn_80079C04* argument0, float number1) {
     argument0->field56 = 0.25f;
 }
 
-void fn_80079C20(Argument0_fn_80079C20* argument0, float number1) {
-    argument0->field72 = number1;
+void fn_80079C20(PathNode* argument0, float number1) {
+    argument0->pause = number1;
 }
 
-void SetTime__9CPathNodeFf(Argument0_SetTime__9CPathNodeFf* argument0, float number1) {
-    argument0->field84 = number1;
+void SetTime__9CPathNodeFf(PathNode* argument0, float number1) {
+    argument0->duration = number1;
 }
 
 int fn_80079C30(PathNode* self, Parser* parser) {
@@ -760,8 +1016,21 @@ int fn_80079F64(PerformanceGroups* self, int index) {
     return isLoaded;
 }
 
-void fn_8007A0B4() {
-    // not written yet
+int fn_8007A0B4(PerformanceGroups* self, const char* file) {
+    int count = 0;
+    Clear(self);
+    if (file && *file) {
+        count = fn_80083248(file, &self->names, &self->files, 0);
+        fn_80230554(self, count, 0);
+        for (int i = 0; i < self->files.size(); ++i) {
+            String& name = *self->files[i];
+            name = DataFileName__5CGameCFPCc(_g_Game, name.data);
+            NormalizePath__5CGameFRQ25x_std6string(*self->files[i]);
+        }
+        if (count <= 0)
+            LogWarning__5CGameFPCce(_g_Game, lbl_8026161C, file);
+    }
+    return count;
 }
 
 int fn_8007A248(PerformanceGroups* self, int index, void* argument) {
@@ -811,12 +1080,7 @@ void fn_8007A440(int argument0, int argument1) {
 }
 
 void fn_8007A4B0(PerformanceGroups* self) {
-    clear__Q25x_std7stringsFv(&self->names);
-    clear__Q25x_std7stringsFv(&self->files);
-    while (!self->IsEmpty()) {
-        delete self->Back();
-        fn_0x802306A0(self);
-    }
+    Clear(self);
 }
 
 int fn_8007A564(const PerformanceGroups* self, const char* file) {
@@ -840,7 +1104,7 @@ void fn_8007A600(PerformanceGroups* self, int index) {
 }
 
 void fn_8007A690(PerformanceGroups* self, float dt) {
-    for (int* it = self->active.first; it != self->active.last;) {
+    for (int* it = self->active.Begin(); it != self->active.End();) {
         PerformanceGroup* group = (*self)[*it];
         fn_80079E48(group, dt);
         if (group->isPlaying || group->isDone)

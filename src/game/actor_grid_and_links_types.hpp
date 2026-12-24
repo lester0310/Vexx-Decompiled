@@ -681,7 +681,6 @@ struct Strings {
     int allocator;
     MorphName *first, *last, *capacity;
     void Construct(const StringAllocator& allocator) __asm__("fn_8023F1A0");
-    void Construct1(const StringAllocator& allocator = StringAllocator()) { Construct(allocator); }
     void Resize(unsigned size, const MorphName& value) __asm__("fn_8023F1C8");
     void resize(unsigned size) { Resize(size, MorphName()); }
     Strings(unsigned size) {
@@ -1063,16 +1062,6 @@ struct Actor : ActorPrefix, SiblingLinks {
     const ModeInfo* CurrentModeInfo() const {
         if (!LacksMode()) return mode->info;
         return 0;
-    }
-    ModeAnimations* FindAnimations(const ModeInfo* info) const {
-        ModeAnimations* result = 0;
-        if (type) {
-            const Range<ModeAnimations*>& list = type->modes;
-            unsigned count = list.Count();
-            for (unsigned i = 0; !result && i < count; ++i)
-                if (list[i]->mode == info->id) result = list[i];
-        }
-        return result;
     }
     Mode* EditMode() {
         if (LacksMode()) AddMode();
