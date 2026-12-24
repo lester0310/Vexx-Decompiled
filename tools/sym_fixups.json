@@ -1167,6 +1167,12 @@
    "Info__70CActorInfoList<6CActor,Q223CMiniGameCameraBehavior17ActorToFollowInfo>FRCQ35x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>8iterator"
   ]
  ],
+ "player_claw_spin.o": [
+  [
+   "SetAnimationMultiplier__6CActorfi",
+   "CActor::SetAnimationMultiplier"
+  ]
+ ],
  "player_invuln_timer.o": [
   [
    "CWallClimber_Position_safe",

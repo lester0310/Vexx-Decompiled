@@ -2047,6 +2047,11 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | Both limits of a clamp are loaded before the first compare | Pass them as parameters: `Clamp(value, 0.0f, 1.0f)` | `region` `ApplyTo` |
 | `lwz r11,A(self); stw r0,4(r11)` twice in a row: only the choice of r10/r11 and one load position differ | Setter with a getter argument: `track->SetLevel(actor->Level())` | `player_portal_cross` 6 lines to 0 |
 | Loop bound read through `addi rX,obj,132; lwz r0,8(rX)`, ours reads `140(obj)` | Return the container by const reference: `obj->Children().count` | `player_portal_cross` |
+| `lwz rA,324(self); mr rB,rA`, and the cases of a switch use rA and rB in another split than ours | Partial redundancy elimination: cases up to the last repeated read (in source order) use the copy. Find the case where retail changes registers and look for a second read there | `player_claw_slash` |
+| Squared distance: only r9/r11 and f9/f10/f12 differ | Accessors on both sides: `other->Position().DistanceSquared(self->Position())` | `player_claw_slash` 11 lines to 0 |
+| A new array element: retail stores the flag, then z, y, x; ours moves one store | A method that sets the numbers first and the flag last | `player_claw_slash` |
+| A divided difference `(v - low) / (high - low)` loads `high` first | Pass the value last: `Fraction(low, high, value)` | `player_claw_spin` |
+| A member pair is loaded high word first and stored low word first | Pass both as arguments of the constructor: `Request(info.a, info.b, ...)` | `player_claw_spin` 73 lines to 34 |
 | Alpha of a new colour is stored before red is computed | Fill the colour in place (`BlendTo(color, a, b, t)`), alpha first; no constructor with four arguments | `fn_80095FD0` 82 to 55 different lines |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |

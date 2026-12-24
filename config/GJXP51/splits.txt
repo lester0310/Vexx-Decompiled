@@ -2902,12 +2902,15 @@ game/player_gauntlets.cpp:
 
 game/player_claw_slash.cpp:
 	.text       start:0x80180660 end:0x80180E90
+	.rodata     start:0x8027BEC8 end:0x8027BEE8
+	.bss        start:0x8031D138 end:0x8031D140
 
 game/player_attack_recovery.cpp:
 	.text       start:0x80180E90 end:0x80180F88
 
 game/player_ground_pound.cpp:
 	.text       start:0x80180F88 end:0x801815D8
+	.rodata     start:0x8027BEF0 end:0x8027BF04
 
 game/player_pound_impact.cpp:
 	.text       start:0x801815D8 end:0x80181688
@@ -2918,6 +2921,7 @@ game/player_attack_air.cpp:
 
 game/player_claw_spin.cpp:
 	.text       start:0x8018173C end:0x80181D9C
+	.rodata     start:0x8027BF90 end:0x8027BFB0
 
 game/player_spin_cutoff.cpp:
 	.text       start:0x80181D9C end:0x80181ECC
