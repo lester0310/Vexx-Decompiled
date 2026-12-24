@@ -2333,19 +2333,19 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
             order[count++] = 1024;
             order[count++] = 1025;
         }
-        int wasPair = 0;
         int isMaskReady = 0;
         int isMasked = 0;
         int isPair = 0;
         int numTextures = 0;
-        i = 0;
-        while (i < count) {
-            int index = order[i];
-            int next = order[i + 1];
+        int wasPair = 0;
+        int position = 0;
+        while (position < count) {
+            int index = order[position];
             int isLit = mode == 0;
             int filter = 4;
             TextureStage* stage = &self->stages[index];
             TextureStage* nextStage = stage;
+            int next = order[position + 1];
             if (next < self->stageCount) nextStage = &self->stages[next];
             if (index < self->stageCount) {
                 switch (stage->filter) {
@@ -2374,12 +2374,12 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                 }
                 fn_801FC4FC(lbl_802A7EB4[numTev], 22, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
-                i++;
+                position++;
             } else if (index == 1025) {
                 if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
                 fn_801FC4FC(lbl_802A7EB4[numTev], 23, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
-                i++;
+                position++;
             } else {
                 switch (self->stages[index].operation) {
                 case 3:
@@ -2391,7 +2391,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         }
                         fn_801FC4FC(lbl_802A7EB4[numTev], 6, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                         numTev++;
-                        i++;
+                        position++;
                     }
                     if (!ENG_GetAlphaBlendEnable()) {
                         fn_8002A29C(lbl_802A7F14[index], 1, filter, 60, 0, 125);
@@ -2399,11 +2399,11 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 7, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                     numTev++;
-                    i++;
+                    position++;
                     hasDetail = 1;
                     break;
                 case 15:
-                    if (count - i > 1 && self->stageCount > 1 &&
+                    if (count - position > 1 && self->stageCount > 1 &&
                         (self->stages[index + 1].operation == 1 ||
                             self->stages[index + 1].operation == 20 ||
                             self->stages[index + 1].operation == 6 ||
@@ -2447,7 +2447,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         }
                         numTextures++;
                         numTev++;
-                        i++;
+                        position++;
                         if (isMasked) isMasked = 0;
                         break;
                     }
@@ -2469,7 +2469,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 1, hasDetail, 1, isMasked, 0, 0, stage->bias, wasPair, 1);
                     numTev++;
-                    i++;
+                    position++;
                     if (isMasked) isMasked = 0;
                     break;
                 case 10:
@@ -2498,7 +2498,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         fn_801FC4FC(lbl_802A7EB4[numTev], 15, hasDetail, 0, isMasked, 0, 0, stage->bias, wasPair, 1);
                     }
                     numTev++;
-                    i++;
+                    position++;
                     if (isMasked) isMasked = 0;
                     break;
                 case 0:
@@ -2518,7 +2518,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 24, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
                     numTev++;
-                    i++;
+                    position++;
                     if (isMasked) isMasked = 0;
                     break;
                 case 4:
@@ -2539,7 +2539,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     }
                     isPair = 1;
                     fn_801FC4FC(lbl_802A7EB4[numTev], 12, hasDetail, 1, 0, 0, 0, nextStage->bias, 0, 1);
-                    i++;
+                    position++;
                     wasPair = 0;
                     numTev++;
                     isMaskReady = 1;
@@ -2571,7 +2571,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                             fn_801FC4FC(lbl_802A7EB4[numTev], 14, hasDetail, 0, 0, 0, 0, stage->bias, wasPair, 1);
                         }
                         numTev++;
-                        i++;
+                        position++;
                         if (isMaskReady) {
                             isMaskReady = 0;
                             isMasked = 1;
@@ -2579,7 +2579,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         break;
                     }
                 default:
-                    i++;
+                    position++;
                     break;
                 }
             }
@@ -2637,9 +2637,9 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         float matrix[2][3];
         float size = 0.5f;
         matrix[0][0] = matrix[1][1] = 0.05f * size;
+        matrix[0][2] = 0.0f;
         matrix[1][2] = 0.0f;
         matrix[1][0] = 0.0f;
-        matrix[0][2] = 0.0f;
         matrix[0][1] = 0.0f;
         fn_8002DB1C(1);
         fn_8002D6B0(1, matrix, 1);
