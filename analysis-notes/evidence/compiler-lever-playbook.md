@@ -2167,3 +2167,17 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | Stack addresses of a struct copy: `lwz N(r1)` or through a pointer | One more inline level folds the address; one less keeps the pointer | `fn_800CE2AC`, `fn_800CFA18` |
 | `li 1` before `andi.` | `(settings & mask) ? 1 : 0` instead of two `return` | `fn_800D1EE8` |
 | Address of a global object is taken before the call that computes its constructor argument | Placement construction: `new (&global) Cosine(f())` | `fn_800D20B0` |
+
+## 2026-12-24: constants inside inline functions, and other order levers
+
+| Symptom in the diff | Verified source lever | Evidence |
+|---|---|---|
+| A float constant is loaded after a store or late in the block; ours loads it earlier, all else is equal | Put the statement WITH its constant in an inline function. A constant that is passed as an argument does not help | `fn_801C0E5C` 15 to 0, `fn_80249F18` 27 to 17, `fn_80249334` |
+| The old value is loaded before the factors of `value += speed * time` | Inline function `value + speed * time` with three `float` parameters | `fn_80249F18` |
+| `fsubs` of a squared distance one load later, two register pairs exchanged | Write each difference twice: `(a.x - b.x) * (a.x - b.x) + ...` | `fn_801C1AE8` 8 to 0 |
+| `addi rN,r1,X` of the first array element's field, and stores to `0(rN)`, `16(rN)`, `32(rN)`; ours stores to the stack directly | The index is a variable with known values (`side = 1; ways[side].x = ...`) | `fn_801CA1F4` 34 to 4 |
+| Loads or `li` of the start values of a loop in another order | Declare the counter before the last start value: `float a; int i = 0; int best = -1; for (; ...)` | `fn_801CA1F4` 4 to 0 |
+| A comparison stands between the stores of a neighbour's start values | Compare after the initialiser and also change the store order in it; test both together | `fn_801E6F30` 12 to 0 |
+| `cmpwi rX,4; bne`, the body, then a switch tree that starts with `bgt` on the same comparison | `if (type == 4) {...} else { switch (type) { case 4: default: ... } }` | `fn_8024A4C4` |
+| Only the spill slots of addresses are in another order | They follow the hash table of the PRE pass, whose size is half the number of instructions. A form with a few more instructions that later passes remove changes it, for example two equal case bodies | `fn_80249334` 24 to 0 |
+
