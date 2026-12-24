@@ -229,10 +229,10 @@ int CLinkEvent::ParseProperty(CTextFileParser& parser) {
         result = 1;
         if (parser == lbl_8025BA2C) {
             if (delay < 0.0f)
-                delay *= -0.01666667f;
+                delay *= (-1.0f / 60.0f);
         } else if (parser == lbl_8025BA30) {
             if (delayRange < 0.0f)
-                delayRange *= -0.01666667f;
+                delayRange *= (-1.0f / 60.0f);
         }
     } else if (parser.Get(lbl_8025BAEC, &value)) {
         result = 1;

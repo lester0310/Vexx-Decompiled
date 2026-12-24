@@ -275,6 +275,8 @@ extern const char lbl_8025A918[], lbl_8025A974[], lbl_8025A990[], lbl_8025A9A4[]
     lbl_8025B094[];
 }
 
+inline int FileExists(const char* name) { return _STDIO_FileExists(name); }
+
 enum EResourceType {
     kTexture,
     kMesh,
@@ -413,7 +415,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
         char treePath[256];
         _g_Game->GetDataFileName(treeName.data, treePath);
         bool isMounted = false;
-        if (_STDIO_FileExists(treePath)) {
+        if (FileExists(treePath)) {
             isMounted = true;
             _g_Game->treeFiles->MountTree(treePath, 0, 0, 0);
             _g_Game->treeFiles->SetFileExistsBehavior(false);
@@ -427,7 +429,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                 lbl_80309C01.Print(0, lbl_8025AA20, path);
                 if (lists[list][i].isSound) {
                     LoadSoundResource(x_std::string(lists[list][i].file.data));
-                } else if (!_STDIO_FileExists(path)) {
+                } else if (!FileExists(path)) {
                     lbl_80309C00.Print(0, lbl_8025AA30, path);
                     continue;
                 } else if (lists[list][i].isPak) {
@@ -492,7 +494,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
             lbl_802A6758();
         }
         _g_Game->treeFiles->SetFileExistsBehavior(true);
-        if (isMounted && _STDIO_FileExists(treePath))
+        if (isMounted && FileExists(treePath))
             _g_Game->treeFiles->UnmountTree(treePath);
         while (!lists[list].empty())
             lists[list].pop_back();
