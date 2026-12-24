@@ -2,7 +2,7 @@
 unit: game/enemies_world_combat_tail
 symbol: enemies_world_combat_tail (0x801FEF00-0x80207978)
 status: pending
-score: 107/120
+score: 108/120
 updated: 2026-12-24
 levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-count-expression]
 ---
@@ -11,13 +11,14 @@ levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-coun
 
 ## Summary
 
-GameCube side of the material manager, shadows, dynamic (skinned) meshes, sorted triangles and THP movies. 107 of 120 functions are
-exact in `check.py`. Three more differ there only in the address of the write-gather pipe (see below), four need assembly, six are near matches.
+GameCube side of the material manager, shadows, dynamic (skinned) meshes, sorted triangles and THP movies. 108 of 120 functions are
+exact in `check.py`. Three more differ there only in the address of the write-gather pipe (see below), four need assembly, five are near matches.
 
 ## Attempts
 
-- 2026-12-24: 43 → 107 of 120 (`check.py`). `verify_unit.py` was not usable in the work tree (`objcopy` is missing there), and nothing was linked.
-  `tools/match/constants.py`: 3 differences left, all of them the same address written as `lbl_8031ED80` + offset.
+- 2026-12-24: 43 → 108 of 120 (`check.py`). `verify_unit.py game/enemies_world_combat_tail` gives `OK` for 79 functions. In the four others that
+  were compared word by word, only the write-gather pipe and the offsets into our own `.rodata` differ (`splits.txt` gives this unit no `.rodata` yet).
+  Nothing was linked. `tools/match/constants.py`: 3 differences left, all the same address written as `lbl_8031ED80` + offset.
 
 ## Blockers
 
@@ -29,7 +30,6 @@ Near matches (instructions different, what differs, what was tried, best idea):
 - `fn_80202C7C` Render (2 of 355): `addi r21,r29,720` (`lights = &self->lights`) must come two instructions later, after `addi r8,r29,988`
   in the copy of `world`. Tried: `lights` after the copy (10), after `Translate` (10), offset through a reference or pointer (49). Idea: another
   inline form of `Matrix::Translate`, so that the address of `offset` is made earlier.
-- `fn_80200958` (2 of 55): `mr r4,r27` one place too early before the last call. Idea: order of the arguments or an inline wrapper.
 - `fn_802054EC` (2 of 115): `addi r3` of the format text one place too early before a `printf`. Six forms tried. Idea: a debug wrapper.
 - `fn_80205AFC` THPPlayerOpen (4 of 274): order of the stores that reset the player. Hill climbing over the order gives 2 at best with: readIndex,
   currentOffset, readFrames, readSize, decodeIndex, audioDecodeIndex, audioOutputIndex, preFetchState, audioState, isLoop, textureFrame, open,
@@ -54,6 +54,7 @@ Assembly (no body yet): `fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C
 
 ## Findings to reuse
 
+- An early `return` for the failure case, in place of nested `if`s, moved the last argument move (`fn_80200958`, 2 → 0).
 - Wrong prototype: a float in `f1` with no visible use was an argument that the callee ignores or that our declaration left out. Compare with the definition.
 - `count - savedCount[level]` written out in each loop test gives other registers than the same text in an inline function (`fn_8020492C`, 143 → 99).
 - A setter inline with several `int` parameters shares one zero register between `stb` and `stw` (`fn_80202C7C`, 57 → 8).

@@ -491,12 +491,13 @@ extern "C" int fn_80200958(CPS2MaterialManager* self, x_bitmap* bitmap) {
         self->textures[texture] = new CPS2Texture(bitmap);
         self->ReferenceTexture(texture);
         int material = self->CreateNewMaterial();
-        if (material != -1) {
-            self->materials[material]->SetDefault();
-            self->materials[material]->SetTextureIndex(0, 0, texture);
-            return material;
+        if (material == -1) {
+            self->DeleteTexture(texture);
+            return self->defaultMaterial;
         }
-        self->DeleteTexture(texture);
+        self->materials[material]->SetDefault();
+        self->materials[material]->SetTextureIndex(0, 0, texture);
+        return material;
     }
     return self->defaultMaterial;
 }
