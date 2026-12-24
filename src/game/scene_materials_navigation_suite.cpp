@@ -85,11 +85,6 @@ struct CVolumeNode {
     ~CVolumeNode();
 };
 
-struct Pointer {
-    void* value;
-    Pointer() : value(0) {}
-};
-
 class CLightManager;
 typedef int (*IndexFunction)(CLightManager* self, int* data, int x, int y, int z);
 
@@ -109,8 +104,7 @@ public:
     int width;                              // 92
     int height;                             // 96
     int depth;                              // 100
-    Pointer unknown104;
-    Pointer unknown108;
+    unsigned long long updateTime;          // 104
     vector4 lowerColor;                     // 112
     vector4 upperColor;                     // 128
     vector3 position;                       // 144
@@ -197,6 +191,17 @@ public:
     // 44: table of virtual functions
 
     CMaterial(const char* name);
+    void Clear() {
+        types = 0;
+        flags = 0;
+        friction = -1.0f;
+        glow = 0.0f;
+        damagees = 0;
+        damage = 0.0f;
+        damageKind = 0;
+        bounce = 0;
+        specular = 0;
+    }
     virtual ~CMaterial();                            // 1
     virtual void Apply(CActor& self, CActor& other); // 2
     virtual void Apply2(const CActor& self, CActor& other);  // 3
@@ -241,8 +246,8 @@ public:
 // 0x800708D8 (264 bytes)
 CLightManager::CLightManager()
     : isEnabled(1), unknown4(0.0f), ambient(0.0f, 0.0f, 0.0f), direction(0.0f, 0.0f, 0.0f), lightCount(0), scale(1.0f, 1.0f, 1.0f),
-      id(0), volume(0), lower(0.0f, 0.0f, 0.0f), upper(0.0f, 0.0f, 0.0f), cellX(0.0f), cellY(0.0f), cellZ(0.0f), width(0), height(0), depth(0),
-           lowerColor(0.0f, 0.0f, 0.0f, 0.0f), upperColor(0.0f, 0.0f, 0.0f, 0.0f), position(0.0f, 0.0f, 0.0f), unknown156(1), root(0) {
+      id(0), volume(0), lower(0.0f, 0.0f, 0.0f), upper(0.0f, 0.0f, 0.0f),
+      cellX(0.0f), cellY(0.0f), cellZ(0.0f), width(0), height(0), depth(0), updateTime(0),      lowerColor(0.0f, 0.0f, 0.0f, 0.0f), upperColor(0.0f, 0.0f, 0.0f, 0.0f), position(0.0f, 0.0f, 0.0f), unknown156(1), root(0) {
 }
 
 extern "C" int fn_80070BF8(CLightManager* self, int* data, int x, int y, int z);
@@ -346,17 +351,8 @@ CMaterial::~CMaterial() {
 }
 
 // 0x80070F60 (132 bytes)
-CMaterial::CMaterial(const char* materialName)
-{
-    types = 0;
-    flags = 0;
-    friction = -1.0f;
-    specular = 0;
-    damage = 0.0f;
-    glow = 0.0f;
-    damagees = 0;
-    damageKind = 0;
-    bounce = 0;
+CMaterial::CMaterial(const char* materialName) {
+    Clear();
     name = materialName;
 }
 
