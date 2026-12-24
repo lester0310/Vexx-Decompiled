@@ -64,8 +64,112 @@ struct radian3 {
     radian3() {}
     radian3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 };
+struct quaternion;
+extern "C" {
+float x_ModAngle__Ff(float);
+float Length__10quaternionCFv(const quaternion*);
+quaternion fn_8022FEF8(const quaternion&, const quaternion&);  // the product
+void __ct__10quaternionFRC7radian3(quaternion*, const radian3&);
+radian3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
+}
 struct quaternion {
     float x, y, z, w;
+    quaternion() {}
+    quaternion(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
+    void Identity() {
+        x = y = z = 0.0f;
+        w = 1.0f;
+    }
+    quaternion(const radian3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { __ct__10quaternionFRC7radian3(this, angles); }
+    float Dot(const quaternion& q) const { return x * q.x + y * q.y + z * q.z + w * q.w; }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+        w = -w;
+    }
+    void Normalize() {
+        float scale = 1.0f / Length__10quaternionCFv(this);
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        w *= scale;
+    }
+    void Before(float x_, float y_, float z_, float w_) {
+        quaternion q(x_, y_, z_, w_);
+        *this = fn_8022FEF8(q, *this);
+    }
+    // The same as __ct__10quaternionFRC7radian3, written out.
+    void Turn(const radian3& angles) {
+        Identity();
+        float sine, cosine;
+        x_sincos__FfRfRf(angles.z * 0.5f, sine, cosine);
+        Before(0.0f, 0.0f, sine, cosine);
+        float sine2, cosine2;
+        x_sincos__FfRfRf(angles.x * 0.5f, sine2, cosine2);
+        Before(sine2, 0.0f, 0.0f, cosine2);
+        float sine3, cosine3;
+        x_sincos__FfRfRf(angles.y * 0.5f, sine3, cosine3);
+        Before(0.0f, sine3, 0.0f, cosine3);
+        Normalize();
+    }
+};
+inline quaternion operator*(const quaternion& a, const quaternion& b) {
+    float w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
+    float x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
+    float y = a.w * b.y + a.y * b.w + a.z * b.x - a.x * b.z;
+    float z = a.w * b.z + a.z * b.w + a.x * b.y - a.y * b.x;
+    quaternion product;
+    product.w = w;
+    product.x = x;
+    product.y = y;
+    product.z = z;
+    return product;
+}
+inline vector3 Cross(const vector3& a, const vector3& b) {
+    return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+}
+inline vector3 operator*(const quaternion& q, const vector3& v) {
+    vector3 axis(q.x, q.y, q.z);
+    vector3 once, twice;
+    once = Cross(axis, v);
+    twice = Cross(axis, once);
+    once *= 2.0f * q.w;
+    twice *= 2.0f;
+    axis = v + once;
+    axis += twice;
+    return axis;
+}
+// A rotation that is either a quaternion or three angles.
+struct CSchizoRotation {
+    int isQuaternion;
+    quaternion turn;
+    radian3 angles;
+    void Set(const quaternion& q) {
+        isQuaternion = 1;
+        turn = q;
+    }
+    void Assign(const quaternion& q) { turn = q; }
+    quaternion Quaternion() const {
+        if (isQuaternion) return turn;
+        return quaternion(angles);
+    }
+    radian3 Angles() const { return isQuaternion ? BuildAngles__15CSchizoRotationFRC10quaternion(turn) : angles; }
+    quaternion& EditQuaternion() {
+        if (!isQuaternion) {
+            isQuaternion = 1;
+            turn = quaternion(angles);
+        }
+        return turn;
+    }
+    radian3& EditAngles() {
+        if (isQuaternion) {
+            isQuaternion = 0;
+            angles = BuildAngles__15CSchizoRotationFRC10quaternion(turn);
+        }
+        return angles;
+    }
+    void Set(const radian3& a) { EditAngles() = a; }
 };
 struct matrix4;
 extern "C" matrix4 fn_802213BC(const matrix4&, const matrix4&);  // the product
@@ -118,6 +222,11 @@ struct matrix4 {
         rows[3][1] = v.y;
         rows[3][2] = v.z;
     }
+    vector3 Transform(const vector3& v) const {
+        return vector3(rows[0][0] * v.x + rows[1][0] * v.y + rows[2][0] * v.z + rows[3][0],
+                       rows[0][1] * v.x + rows[1][1] * v.y + rows[2][1] * v.z + rows[3][1],
+                       rows[0][2] * v.x + rows[1][2] * v.y + rows[2][2] * v.z + rows[3][2]);
+    }
     void AddTranslation(const vector3& v) {
         rows[3][0] += v.x;
         rows[3][1] += v.y;
@@ -157,6 +266,10 @@ template <class T> struct OwnedPtr {
     }
 };
 
+struct CSphere {
+    vector3 center;
+    float radius;
+};
 struct CMaterialInfo {
     char field0[16];
     float friction;  // 16
@@ -176,6 +289,7 @@ struct CCollision {
     unsigned materialTypes;
     int targetVertex, targetEdge, sourcePart, targetPart;
     CCollision() {}
+    const vector3& Normal() const { return normal; }
     vector3& SetMovement() { return movement; }
 };
 struct CCollisionResponse {
@@ -223,6 +337,12 @@ struct CActorArray {
 // Room for a fixed number of actors that somebody else owns.
 struct CActorBuffer : CActorArray {
     CActor** limit;
+    CActorBuffer() {}
+    void Attach(CActor** items, int count) {
+        first = items;
+        last = first;
+        limit = first + count;
+    }
     CActorBuffer(CActor** items, int count) {
         first = items;
         last = first;
@@ -450,6 +570,7 @@ struct CActorSpin {
     vector3 inertia;   // 4: 0 stands for an axis that nothing turns
     char field16[48];
     vector3 velocity;  // 64: about the three axes of the actor
+    vector3 field76;
     const vector3* Inertia() const { return &inertia; }
 };
 struct CActorLink {
@@ -530,7 +651,8 @@ struct CActorData : CActorPrefix, ChildLinks {
     vector3 rotation;           // 168
     char field180[12];
     float pivotHeight;          // 192
-    char field196[80];
+    char field196[48];
+    CSchizoRotation turn;       // 244
     CActorPhysics* physics;     // 276
     CActorBody* body;           // 280
     vector3 delta;              // 284
@@ -539,7 +661,8 @@ struct CActorData : CActorPrefix, ChildLinks {
     CActorSpin* spin;           // 320
     CActorAnimation* animation;  // 324
     matrix4 world;              // 328
-    char field392[72];
+    matrix4 inverse;            // 392
+    char field456[8];
     float field464;             // 464
     char field468[16];
     CActorDrawInfo* drawInfo;   // 484
@@ -590,6 +713,31 @@ struct CActor : CActorData {
     bool HasFiniteMass() const { return physics && physics->HasFiniteMass(); }
     bool IsImmovable() const { return !physics || physics->inverseMass == 0.0f; }
     int HasDrawInfo() const { return drawInfo ? 1 : 0; }
+    bool HasSpin() const { return spin != 0; }
+    // INFERRED: flag 0x8000 lets an actor turn.
+    bool CanTurn() const { return !IsHeld() && (flags & 0x8000); }
+    void SetTurn(const quaternion& q) {
+        turn.Set(q);
+        dirty |= 2;
+    }
+    CSchizoRotation& EditTurn() {
+        dirty |= 2;
+        return turn;
+    }
+    void SetTurn(const radian3& a) {
+        turn.Set(a);
+        dirty |= 2;
+    }
+    void AddTurn(const radian3& a) {
+        if (turn.isQuaternion) {
+            EditTurn().Assign(quaternion(a) * EditTurn().EditQuaternion());
+        } else {
+            radian3& angles = EditTurn().angles;
+            angles.x += a.x;
+            angles.y += a.y;
+            angles.z += a.z;
+        }
+    }
     bool HasBody() const { return body != 0; }
     bool HasLinks() const { return links != 0; }
 
@@ -598,6 +746,7 @@ struct CActor : CActorData {
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
     float Density() const { return body ? body->density : 0.0f; }
     const vector3& Position() const { return position; }
+    const CSphere& Sphere() const { return reinterpret_cast<const CSphere&>(position); }
     vector3& Delta() { return delta; }
     const vector3& Size() const { return size; }
     const vector3& Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
