@@ -75,7 +75,7 @@ struct Box {
 };
 struct Angles { float pitch, yaw, roll; };
 struct Quaternion { float x, y, z, w; };
-extern "C" void BuildAngles__15CSchizoRotationFRC10quaternion(Angles*, const Quaternion*);
+Angles BuildAngles(const Quaternion&) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
 extern "C" int Refresh__6CActorCFv(CActor*);
 struct View {
     int words[110];
@@ -174,11 +174,10 @@ struct ActorBase {
     }
     bool IsSolid() const { return HasOption(128) && active && Exists(collisionFile); }
     const Sphere& Bounds() const { return *reinterpret_cast<const Sphere*>(&position); }
-    void GetRotations(Angles& result) const {
+    Angles Rotations() const {
         if (hasQuaternion)
-            BuildAngles__15CSchizoRotationFRC10quaternion(&result, &quaternion);
-        else
-            result = angles;
+            return BuildAngles(quaternion);
+        return angles;
     }
     // The seconds until the actor becomes active, or a negative number.
     float DelayTime() const { return !delay ? (active ? 0.0f : -1.0f) : delay->remaining; }
@@ -240,6 +239,7 @@ struct Camera : CActor {
     char pad1056[12];
     float farDistance;              // 1068
     int portalPass;                 // 1072
+    void SetView(const View& newView) { view = newView; }
     const View& CurrentView() {
         if (viewChanged) {
             UpdateView(owner ? Refresh__6CActorCFv(owner) : 0);
@@ -407,13 +407,16 @@ template <class T> struct QuickVector {
     QuickVector(T* buffer, int count) : first(buffer), last(buffer), limit(buffer + count) {}
     void Clear() { last = first; }
     int Capacity() const { return limit - first; }
-    bool Contains(T value) const { return Holds(value); }
-    bool Holds(const T& value) const {
+    int Contains(T value) const { return Holds(value); }
+    int Holds(const T& value) const {
+        int holds = 0;
         for (T* it = first; it != last; ++it) {
-            if (*it == value)
-                return true;
+            if (*it == value) {
+                holds = 1;
+                break;
+            }
         }
-        return false;
+        return holds;
     }
     void Add(T value) {
         *last = value;

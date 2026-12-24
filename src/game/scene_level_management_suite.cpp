@@ -319,7 +319,6 @@ void fn_80225C88(Vector<Microphone*>*, Microphone* const&);     // push_back
 Microphone** fn_80225C54(Microphone** first, Microphone** last, Microphone* const&);    // find
 void SetPosition__6CActorFRC7vector3(CActor*, const Vector3&);
 void SetRotations__6CActorFRC7radian3(CActor*, const Angles&);
-void BuildAngles__15CSchizoRotationFRC10quaternion(Angles*, const Quaternion*);
 void fn_80051D20(Level*, short link, CActor* sender, const void* data);     // CLevel::TriggerLinks
 int PlayerCount__6CLevelCFv(const Level*);
 CActor* Player__6CLevelCFi(const Level*, int);
@@ -478,6 +477,13 @@ inline void RenderActor(Level* level, CActor* actor) {
     }
 }
 
+inline int IsPortalPass(const Camera* camera) {
+    int pass = 0;
+    if (camera)
+        pass = camera->portalPass;
+    return pass;
+}
+
 inline RenderLists Collect(Level* level, Camera* camera, int inPortal) {
     lbl_80303A38.Clear();
     lbl_80303A44.Clear();
@@ -506,14 +512,10 @@ inline void AddPlayers(const Level* level, QuickVector<CActor*>& actors, const B
             actors.Add(player);
     }
 }
-inline void AddUnique(Vector<Microphone*>& microphones, Microphone* microphone) {
-    if (fn_80225C54(microphones.first, microphones.last, microphone) == microphones.last)
-        fn_80225C88(&microphones, microphone);
-}
-inline void AddMicrophone(Level* level, Microphone* microphone) {
+inline void AddMicrophone(Vector<Microphone*>& microphones, Microphone* microphone) {
     if (microphone) {
-        AddUnique(level->microphones, microphone);
-        SpawnNow(level, microphone, 0);
+        if (fn_80225C54(microphones.first, microphones.last, microphone) == microphones.last)
+            fn_80225C88(&microphones, microphone);
     }
 }
 
@@ -941,10 +943,7 @@ void fn_8004B7E8(Level* level, Camera* camera) {
 
 // CLevel::RenderActors: outside of a portal, or in one
 void fn_8004B92C(Level* level, Camera* camera) {
-    int inPortal = 0;
-    if (camera)
-        inPortal = camera->portalPass;
-    if (!inPortal) {
+    if (!IsPortalPass(camera)) {
         RenderLists lists = Collect(level, camera, 0);
         fn_8022599C(&level->renderingActors);
         push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->renderingActors, 0);
@@ -1129,8 +1128,8 @@ int fn_8004D850(const Level* level, QuickVector<Region*>& regions, const Vector3
         } else {
             candidates = &contacts->regions;
         }
-        for (Region** it = candidates->first; it != candidates->last;) {
-            Region* region = *it++;
+        for (Region** it = candidates->first; it != candidates->last; ++it) {
+            Region* region = *it;
             if (region->IsDamagedBy(128) && region->isRegion && region->active && region != except && region->collisionFile) {
                 ++lbl_8030A5D0.count;
                 Region* parent = region->group;
@@ -1194,16 +1193,18 @@ int fn_8004E8CC(Level* level, Collision& closest, const ActorContacts* contacts,
     ++level->collisionTest;
     int found = 0;
     if (kinds) {
+        CActor** next;
         const QuickVector<CActor*>& actors = contacts->actors;
-        for (CActor** it = actors.first; it != actors.last; ++it) {
+        for (CActor** it = actors.first; it != actors.last; it++) {
             CActor* actor = *it;
             ++lbl_8030A4E0.count;
             if (actor->collisionTest != level->collisionTest && actor != except && actor->IsSolid() && actor->IsDamagedBy(kinds)) {
                 Collision collision;
+                Collision& result = collision;
                 actor->collisionTest = level->collisionTest;
-                if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(actor, &collision, from, to, radius) &&
-                    (!found || collision < closest)) {
-                    closest = collision;
+                if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(actor, &result, from, to, radius) &&
+                    (!found || result < closest)) {
+                    closest = result;
                     found = 1;
                 }
             } else {
@@ -1455,13 +1456,13 @@ Camera* fn_8004FB04(Level* level) {
     if (level->screenProxy) {
         CActor* proxy = level->screenProxy;
         float distance = proxy->width * 10.0f;
-        float margin = 30.0f;
+        const float margin = 30.0f;
         float angle = x_atan__Ff(proxy->width * 0.5f / distance);
         View view;
         view.SetViewport(0, 0, CGame_ScreenWidth(_g_Game), CGame_ScreenHeight(_g_Game));
         view.SetZLimits(1.0f, distance + margin);
         view.SetXFOV(angle + angle);
-        camera->view = view;
+        camera->SetView(view);
         Vector3 eye = proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, distance));
         fn_800DD9C0(camera, eye, proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, 0.0f)));
     } else {
@@ -1474,12 +1475,12 @@ Camera* fn_8004FB04(Level* level) {
 Microphone* AddMenuMicrophone__6CLevelFv(Level* level) {
     Microphone* microphone = __ct__11CMicrophoneFPCcPCcPCc(__nw__FUi(624), "[Microphone]", 0, 0);
     fn_8022593C(&level->microphones);
-    AddMicrophone(level, microphone);
+    AddMicrophone(level->microphones, microphone);
+    SpawnNow(level, microphone, 0);
     CActor* proxy = level->screenProxy;
     if (proxy) {
         SetPosition__6CActorFRC7vector3(microphone, proxy->position);
-        Angles rotations;
-        proxy->GetRotations(rotations);
+        Angles rotations = proxy->Rotations();
         SetRotations__6CActorFRC7radian3(microphone, rotations);
     }
     return microphone;
