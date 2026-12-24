@@ -8,6 +8,12 @@ struct vector3 {
     vector3() {}
     vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     inline void RotateY(float angle);
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    void Clear() { x = y = z = 0.0f; }
     vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
     vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
     float LengthSquared() const { return x * x + y * y + z * z; }
@@ -33,7 +39,7 @@ struct quaternion {
     float x, y, z, w;
 };
 struct CString {
-    char data[20];
+    char data[8];
 };
 struct dynamic_cast_info_type {
     const dynamic_cast_info_type* parent;
@@ -94,7 +100,9 @@ struct CActor {
     CLevel* level;          // 88
     char field92[40];
     CActorVector children;  // 132
-    char field144[52];
+    char field144[20];
+    void* collision;        // 164
+    char field168[28];
     vector3 field196;       // 196
     char field208[36];
     int isQuaternion;       // 244
@@ -151,16 +159,43 @@ struct CCameraTrack {
     void SetLevel(CLevel* l) { level = l; }
 };
 
+struct CJoystick {
+    int field0;
+    int number;  // 4
+
+    CJoystick(int n) : number(n) {}
+    CJoystick() {}
+};
+
+struct CControls {
+    char field0[36];
+    CJoystick joystick;  // 36
+    char field44[8];
+
+    void SetJoystick(CJoystick j) { joystick = j; }
+};
+
 struct CSwing {
     int used;
-    float field4, field8, field12;
-    void Start() { field4 = field8 = field12 = 0.0f; used = 1; }
+    vector3 field4;
+
+    void Start() { field4.x = field4.y = field4.z = 0.0f; used = 1; }
+    void Clear() { field4.Clear(); used = 0; field4.x = 0.0f; }
 };
 
 struct CPlayerObject : CActor {
-    char field612[32];
+    char field612[4];
+    int field616;                // 616
+    int field620;                // 620
+    char field624[4];
+    int field628;                // 628
+    int field632;                // 632
+    int field636;                // 636
+    int field640;                // 640
     float field644;              // 644
-    char field648[12];
+    int field648;                // 648
+    int field652;                // 652
+    char field656[4];
     float field660;              // 660
     char field664[60];
     float lateJumpTime;          // 724
@@ -174,52 +209,147 @@ struct CPlayerObject : CActor {
     float field856;              // 856
     char field860[8];
     float field868;              // 868
-    char field872[508];
+    char field872[456];
+    CControls controls;          // 1328
     int field1380;               // 1380
     char field1384[16];
     safe_ptr target;             // 1400
-    char field1412[36];
+    char field1412[12];
+    int field1424;               // 1424
+    char field1428[4];
+    int field1432;               // 1432
+    char field1436[12];
     float field1448;             // 1448
-    char field1452[20];
+    int field1452;               // 1452
+    int field1456;               // 1456
+    char field1460[8];
+    int field1468;               // 1468
     vector3 heading;             // 1472
-    char field1484[596];
+    char field1484[12];
+    float field1496;             // 1496
+    vector3 climbOffsets[30];    // 1500: the hand position in each frame of the climb
+    float climbLeans[30];        // 1860
+    int field1980;               // 1980
+    int field1984;               // 1984
+    int field1988;               // 1988
+    char field1992[64];
+    vector3 field2056;           // 2056
+    float field2068;             // 2068
+    int field2072;               // 2072
+    float field2076;             // 2076
     CString entrance;            // 2080
-    char field2100[4];
+    float field2088;             // 2088
+    float field2092;             // 2092
+    float field2096;             // 2096
+    float field2100;             // 2100
     float field2104;             // 2104
-    char field2108[8];
+    int field2108;               // 2108
+    int field2112;               // 2112
     float field2116;             // 2116
     float speed;                 // 2120
-    char field2124[16];
-    float field2140;             // 2140
-    char field2144[4];
+    char field2124[4];
+    int field2128;               // 2128
+    char field2132[4];
+    vector3 field2136;           // 2136
     safe_ptr camera;             // 2148
     vector3 direction;           // 2160
-    char field2172[48];
+    float field2172;             // 2172
+    float field2176;             // 2176
+    float field2180;             // 2180
+    float field2184;             // 2184
+    float field2188;             // 2188
+    int field2192;               // 2192
+    float field2196;             // 2196
+    float field2200;             // 2200
+    vector3 field2204;           // 2204
+    float field2216;             // 2216
     int field2220;               // 2220
-    char field2224[132];
+    char field2224[20];
+    int field2244;               // 2244
+    char field2248[104];
+    float field2352;             // 2352
     vector3 moveDirection;       // 2356
-    char field2368[116];
+    vector3 groundForward;       // 2368
+    int field2380;               // 2380
+    vector3 groundNormals[5];    // 2384
+    vector3 field2444;           // 2444
+    int field2456;               // 2456
+    int field2460;               // 2460
+    int field2464;               // 2464
+    int field2468;               // 2468
+    int field2472[3];            // 2472
     CCameraTrack* field2484;     // 2484
     CCameraTrack* field2488;     // 2488
-    char field2492[104];
+    char field2492[92];
+    vector3 field2584;           // 2584
     vector3 field2596;           // 2596
-    char field2608[96];
+    int field2608;               // 2608
+    int field2612;               // 2612
+    int field2616;               // 2616
+    int field2620;               // 2620
+    int field2624;               // 2624
+    char field2628[8];
+    char pendingButtons[12];     // 2636: a vector
+    char field2648[4];
+    int field2652;               // 2652
+    float field2656;             // 2656
+    char field2660[8];
+    int field2668;               // 2668
+    int field2672;               // 2672
+    char field2676[28];
     CActor* field2704;           // 2704
-    char field2708[100];
+    float field2708;             // 2708
+    char field2712[40];
+    int field2752;               // 2752
+    char field2756[20];
+    int field2776;               // 2776
+    float field2780;             // 2780
+    float field2784;             // 2784
+    safe_ptr field2788;          // 2788
+    int field2800;               // 2800
+    int field2804;               // 2804
     float jumpSpeed;             // 2808
-    char field2812[24];
+    float field2812;             // 2812
+    float field2816;             // 2816
+    int field2820;               // 2820
+    float field2824;             // 2824
+    int field2828;               // 2828
+    int field2832;               // 2832
     int hasClaws;                // 2836
-    char field2840[44];
+    char field2840[40];
+    float field2880;             // 2880
     safe_ptr message;            // 2884
-    char field2896[144];
+    char field2896[108];
+    int field3004;               // 3004
+    int field3008;               // 3008
+    char field3012[12];
+    int field3024;               // 3024
+    float field3028;             // 3028
+    char field3032[4];
+    int field3036;               // 3036
     int walkPair;                // 3040: which walk animations play, 0 for none
     float speedHistory[25];      // 3044
     int field3144;               // 3144
     CSwing swings[5];            // 3148
     float swingTime;             // 3228
-    char field3232[144];
+    float field3232;             // 3232
+    float field3236;             // 3236
+    char field3240[4];
+    int field3244;               // 3244
+    int field3248;               // 3248
+    float field3252;             // 3252
+    char field3256[104];
+    int field3360;               // 3360
+    float field3364;             // 3364
+    float field3368;             // 3368
+    int field3372;               // 3372
     CActor* carried;             // 3376
-    char field3380[108];
+    char field3380[72];
+    float field3452;             // 3452
+    char field3456[12];
+    float field3468;             // 3468
+    char field3472[12];
+    float field3484;             // 3484
     char recentAttacks[344];     // 3488
     char interest[112];          // 3832
     char field3944[10392];

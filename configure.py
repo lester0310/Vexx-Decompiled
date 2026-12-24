@@ -498,7 +498,7 @@ config.libs = [
             Object(Matching, "game/player_dive_strike.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_attack_release.cpp"),
                         Object(Matching, "game/player_portal_enter.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/player_portal_teleport.cpp"),
+            Object(Matching, "game/player_portal_teleport.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_portal_check.cpp"),
             Object(Matching, "game/player_portal_cross.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/player_carry_pickup.cpp"),

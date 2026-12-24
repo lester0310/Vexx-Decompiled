@@ -22,7 +22,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
-- [ ] player_portal_teleport | 4.1% | 0/1 fn | 2.5 KB | next: `fn_80182988` 4.1% (2.5 KB) | PS2 name: `CPlayerObject::Initialize` (high)
 - [ ] enemies_cflymbee | 3.9% | 3/89 fn | 8.8 KB | next: `fn_801D1730` 50.0% (8 B)
 - [ ] enemies_crex_apex | 3.6% | 9/80 fn | 8.5 KB | next: `fn_801DB6B0` 50.0% (8 B)
 - [ ] enemies_csliph | 3.6% | 15/92 fn | 10.0 KB | next: `fn_801C26C4` 50.0% (8 B)

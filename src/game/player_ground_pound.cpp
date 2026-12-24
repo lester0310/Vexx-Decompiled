@@ -71,7 +71,7 @@ extern "C" int fn_80180F88(CPlayerObject* self) {
             self->SetState(28);
             break;
         case 61: case 191:
-            if (self->field2140 < self->field868 && AnimationPhase(self) > 0.5f) self->SetState(98);
+            if (self->field2136.y < self->field868 && AnimationPhase(self) > 0.5f) self->SetState(98);
             break;
         case 70:
             self->SetState(98);

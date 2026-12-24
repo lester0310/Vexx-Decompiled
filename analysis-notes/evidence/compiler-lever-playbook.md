@@ -2058,3 +2058,13 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | `lis` of a string comes before the `mr` of the arguments | Local `const char* mode = "rb"` | `fn_800AA02C` 146 to 152/152 |
 | Exit code 99, and a label inside another file's array is undefined | A table with a first index above 0: dtk takes the shifted base for an object. Add `ha` and `l` entries with a negative `addend` to `add_relocations` | `lbl_803093D4-0x120` in `RotateShape` |
 | `range_check` or `verify_unit` differs only at a `lis` without relocation | dtk missed the high half. Add a `ha` entry to `add_relocations` | five places in this suite |
+
+## Repeated stores and the return type of a callee (2026-12-24)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| All instructions match, but two loads swap registers or two stores next to a loop swap places, and no order of the statements helps | A store that the original made twice. The compiler drops one, but the order of the rest and the register choice keep the trace. Search: repeat each store of the block at each later place | `field2352` and `CSwing::Clear` in `player_portal_teleport` |
+| `li r4` and `mr r3` before a call are swapped | The return type of the callee. `int` against `void` changes the order of the arguments' moves, although nothing reads the result | `fn_8016A2E8` in `player_portal_teleport` |
+| `lis rX,-32728` without relocation, and later `lfs fY,-16212(rZ)` after `mflr`/`mfctr` | dtk cannot follow an address through LR or CTR. Add `ha` and `l` entries to `add_relocations` | same function |
+
+When a script counts differences, compare the total, not a shortened list: a list cut after 14 entries hid a wrong result here.

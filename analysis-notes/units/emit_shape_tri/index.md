@@ -28,3 +28,6 @@ End of `CEmit`: the sphere and triangle shapes, the constructor and small method
 - `fn_8008CBE8` 2108/2112 bytes (one register copy missing), `__ct__5CEmitFv` 35/37 (two instructions swapped).
 - 2026-12-23 (night/matching-progress): fn_8008CBE8 still size 2108/2112 (missing `mr r31,r26` + 16-byte frame). Ruled out this pass: `unsigned int ringPts = numPts` used for modulo/(float) conversion (443/528, worse); `unsigned int& pts = numPts` (size 2136, worse). Restored original.
 - 2026-12-23 (night/matching-progress): __ct__5CEmitFv still 35/37 — scheduler order of `li r4,0` / `mr r3,r27` vs `stw r29,500` differs. Ruled out: `EmitterOwner* ownerPtr = &owner` (no change); swapping `unk1F8`/`level` order (33/37, worse). Restored.
+- 2026-12-24: 25/27, no new match. `fn_8008CBE8`: a second counter `unsigned int pts = numPts;` that is used only in one float conversion gives 528/528 instructions with
+  only a register swap left (13 lines; retail keeps r26 for `== 0` and the float conversions, r31 for `/ unk48` and `% numPts`). `__ct__5CEmitFv`: 35/37; 120 orders of the
+  statements and 12 forms of the link had no effect.
