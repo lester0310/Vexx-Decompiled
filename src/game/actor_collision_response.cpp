@@ -628,7 +628,7 @@ struct UpdateState {
     float m_pushLength;    // 40
 };
 struct UpdateCounters {
-    char pad0[24];
+    char unknown0[24];
     int m_actors; // 24
 };
 extern UpdateState s_update __asm__("lbl_8030A014");

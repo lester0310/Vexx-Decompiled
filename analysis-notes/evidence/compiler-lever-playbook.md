@@ -2153,3 +2153,12 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | An open function in a large file looks like library code | Look for a matched twin: compare the instructions without branch targets with all matched functions of the project. 43 open functions had one on 2026-12-24 | `engine_audio_render_context_suite` 245 to 271 of 294 |
 | The code is exact but the frame is 8 bytes too small for each saved float register | `-mps-float` | `fn_8018F87C`, `fn_801690A8` |
 | A constant used early in a function is stored after all others | A named constant (`extern const float k;`) defined after the function | `fn_801E8C94` (constant order) |
+| Retail moves a constant out of a loop (`lfs f25` before it), ours loads it at each use | Let an inline function return the constant (`static float InfiniteMass() { return 1e30f; }`): the value then gets its own register with a longer life | `CActor::Update` 1e30 |
+| Ours moves one address too many out of a loop | The loop has too many instructions before optimization. Write a vector sum out in the constructor (`vector3 arm(a.x - b.x, ...)`) in place of `a - b` | `CActor::Update` |
+| `x += v` or `x.Dot(v)` on a member: y and z are loaded in another order and other registers | An inline accessor that returns the member by reference (`EditMove() -= ...`, `Position() + move`) | `CActor::Update` (28 instructions) |
+| A static struct is addressed as `symbol+12`, retail uses `addi r7,r30,12` | Fill the struct in one member function of its own (`s_update.Start(*this)`) | `CActor::Update` (30 instructions) |
+| Retail reads the end of a list again at each step of a loop, ours once | `end()` as inline member of the list, called on the member itself, not through a local reference | `CActor::Update` |
+| A product of quaternions: other registers in all 30 instructions | A named result that is filled in the order w, x, y, z | `CActor::Update` |
+| The constant for a static vector is loaded late, just before the stores | Clear it in an inline function of its own | `UpdateBasicPhysics` 433/433 |
+| A zero register is shared by two arms that end in the same test and body | The original wrote test and body in both arms; the compiler merged them. Put the vector temporary in an inline helper, so that both copies use the same stack slots | `HandleCollisionToActor` 611/611 |
+| `li rN,0` stands after the `cmpwi` of a null test, not before it (or the reverse) | `Get() ? p->Accessor() : 0` with a nested accessor, or `IsNull() ? 0 : p->member` | many functions in `actor_collision_response` |
