@@ -2153,3 +2153,16 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | An open function in a large file looks like library code | Look for a matched twin: compare the instructions without branch targets with all matched functions of the project. 43 open functions had one on 2026-12-24 | `engine_audio_render_context_suite` 245 to 271 of 294 |
 | The code is exact but the frame is 8 bytes too small for each saved float register | `-mps-float` | `fn_8018F87C`, `fn_801690A8` |
 | A constant used early in a function is stored after all others | A named constant (`extern const float k;`) defined after the function | `fn_801E8C94` (constant order) |
+
+## Shared variables and loops that vanish: levers from world_effects_front (2026-12-24)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| A loop writes through a stepping pointer (`stw r31,0(r11); addi r11,r11,4`), but its counter is set with `li rN,1`; ours has `stwx` | After `count == 0`, the source still searches the list (`count == 0 && IsNew(list, count, i)`). The search leaves no code, but it hides the value of `count` from the first pass | `fn_801FD0C8` |
+| All matches except one volatile register at the start of a loop far away (`extsh r4,r6` against `extsh r0,r6`) | The loop counter is used again later as another variable (here the stage index of the main loop) | `fn_801FD0C8` |
+| Callee-saved registers of a counter differ between loops | Try each loop with its own `int i` and with the shared one; retail can mix both | `fn_801FD0C8` |
+| The places of spilled variables in the frame are rotated | Slots follow the order of the declarations, not of the first use | `fn_801FD0C8` |
+| A sum of an index is regrouped, and spill slots change places | Add in steps: `b += row * width; b += 1; b += column;` | `world_effects_front` |
+| A vector result is copied with direct frame addresses | A setter with `const Vector3&`: `hit->SetPoint(start + direction * time)` | `world_effects_front` |
+| `fmr` or `mr` in the prologue in another order | The place of the float parameters in the signature | `world_effects_front` |
+| `verify_unit.py` reports one compiled symbol too many (`__Q2...0_3...`) | A struct inside a function has members with constructors. Move it to file scope | `fn_801F8138` |
