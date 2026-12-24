@@ -26,11 +26,18 @@ extern const float lbl_8028660C;
 extern const float lbl_8028662C;
 extern const float lbl_802867E4;
 extern int lbl_8031ECC8;
+extern int lbl_8031ECD8;
+extern int lbl_802867F8[];
+int x_rand2__Fii(int, int);
 
 void fn_801C3900(void*);
 void* __nw__FUi(unsigned int);
+void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
+extern int lbl_802CE2F0;
 void* fn_801C3840(void*, void*, void*, void*);
 void* Player__6CLevelCFi(int, int);
+void fn_801CEFEC(void*);
+void fn_801D3518(void*, void*);
 void fn_801CF914(void*, void*);
 void fn_801C3A0C(void*);
 void fn_800D6AB4(void*, float);
@@ -38,6 +45,7 @@ void fn_801C7148(void*, float);
 void fn_801C4A18(void*, float);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 int fn_801CDF4C(void*, void*);
+extern char lbl_80286738[];
 void fn_801CF960(void*);
 void fn_801C9754(void*);
 void fn_801CEF1C(void*);
@@ -439,9 +447,9 @@ extern "C" {
 extern "C" char* fn_801E2F9C(char* a, char* b, char* c) {
     char* mem = (char*)__nw__FUi(1416);
     fn_801C3840(mem, a, b, c);
+    *(int*)(mem + 1400) = 0;
     *(int*)(mem + 1408) = 0;
     *(void**)(mem + 608) = lbl_802CC808;
-    *(int*)(mem + 1400) = 0;
     return mem;
 }
 }
@@ -534,8 +542,10 @@ void fn_801E369C() {
 
 extern "C" {
 // 0x801E3794 (40 bytes): fn_801E3794
-void fn_801E3794() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E3794(int a, int b) {
+    if (b != 0xFFFF) return;
+    if (a == 0) return;
+    lbl_8031ECD8 = 0;
 }
 }
 
@@ -612,29 +622,37 @@ void fn_801E38C4() {
 
 extern "C" {
 // 0x801E393C (52 bytes): fn_801E393C
-void fn_801E393C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E393C(char* self) {
+    fn_801C3A0C(self);
+    self[109] = 0;
 }
 }
 
 extern "C" {
 // 0x801E3970 (104 bytes): fn_801E3970
-void fn_801E3970() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E3970(char* self, char* arg) {
+    int result = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(arg, self, lbl_80286738) != 0) result = 1;
+    else if (fn_801CDF4C(self, arg) != 0) result = 1;
+    return result;
 }
 }
 
 extern "C" {
 // 0x801E39D8 (64 bytes): fn_801E39D8
-void fn_801E39D8() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E39D8() {
+    return lbl_802867F8[x_rand2__Fii(0, 1)];
 }
 }
 
 extern "C" {
 // 0x801E3A18 (68 bytes): fn_801E3A18
-void fn_801E3A18() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E3A18(char* self) {
+    int* p = *(int**)(self + 324);
+    int result = 0;
+    if ((int)p >= 0 && *p == 19) result = 1;
+    else if ((int)p >= 0 && *p == 20) result = 1;
+    return result;
 }
 }
 
@@ -642,15 +660,7 @@ extern "C" {
 // 0x801E3A5C (44 bytes): fn_801E3A5C
 extern "C" int fn_801E3A5C(char* self, int mode) {
     int result = 0;
-    if (mode == 6) {
-        goto set_one;
-    }
-    if (mode == 16 && self[941] != 0) {
-        goto set_one;
-    }
-    return result;
-set_one:
-    result = 1;
+    if (mode == 6 || (mode == 16 && self[941] != 0)) result = 1;
     return result;
 }
 }
@@ -777,8 +787,11 @@ extern "C" void fn_801E3FD8(char* self) {
 
 extern "C" {
 // 0x801E4010 (72 bytes): fn_801E4010
-void fn_801E4010() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E4010(char* self) {
+    char* sub = self + 1368;
+    fn_801CEFEC(self);
+    void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
+    fn_801D3518(sub, player);
 }
 }
 
@@ -796,15 +809,19 @@ void fn_801E409C() {
 
 extern "C" {
 // 0x801E410C (104 bytes): fn_801E410C
-void fn_801E410C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E410C(char* self) {
+    float v = *(int*)(self + 324) != 0 ? *(float*)(*(int*)(self + 324) + 16) : 0.0f;
+    if (v > 0.5f) {
+        char* vec = *(char**)(self + 608);
+        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 6);
+    }
 }
 }
 
 extern "C" {
 // 0x801E4174 (44 bytes): fn_801E4174
 void fn_801E4174() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+    fn_801E3794(1, 0xFFFF);
 }
 }
 
@@ -817,8 +834,11 @@ void fn_801E41A0() {
 
 extern "C" {
 // 0x801E4220 (92 bytes): fn_801E4220
-void fn_801E4220() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+char* fn_801E4220(char* a, char* b, char* c) {
+    char* mem = (char*)__nw__FUi(616);
+    __ct__6CActorFPCcPCcPCc_800BA2D4(mem, a, b, c);
+    *(void**)(mem + 608) = &lbl_802CE2F0;
+    return mem;
 }
 }
 
