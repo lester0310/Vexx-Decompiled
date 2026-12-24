@@ -240,18 +240,18 @@ inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y
 inline float Length(const Vec3& v) { return x_sqrt__Ff(v.SquaredLength()); }
 
 inline void NormalizeOrGrow(Vec3& v) {
-    float square = v.SquaredLength();
+    float square = v.x * v.x + v.y * v.y + v.z * v.z;
     if (square >= 1.0e-7f) {
         v *= x_1oversqrt__Ff(square);
-    } else {
-        float x = v.x * 1000000.0f, y = v.y * 1000000.0f, z = v.z * 1000000.0f;
-        square = x * x + y * y + z * z;
-        if (square >= 1.0e-7f) {
-            float scale = x_1oversqrt__Ff(square);
-            v.x = x * scale;
-            v.y = y * scale;
-            v.z = z * scale;
-        }
+        return;
+    }
+    float x = v.x * 1000000.0f, y = v.y * 1000000.0f, z = v.z * 1000000.0f;
+    square = x * x + y * y + z * z;
+    if (square >= 1.0e-7f) {
+        square = x_1oversqrt__Ff(square);
+        v.x = x * square;
+        v.y = y * square;
+        v.z = z * square;
     }
 }
 
@@ -321,6 +321,7 @@ struct PadList {
 struct PadBoard {
     int word0;
     PadList pads;                   // 4
+    const PadList& Pads() const { return pads; }
 };
 struct PadGameBase {
     char pad0[608];
@@ -405,6 +406,7 @@ inline float FlatDistance(const MascotActor* a, const MascotActor* b) {
     return Square(a->position.x - b->position.x) + Square(a->position.z - b->position.z);
 }
 inline float FlatDistance(const MascotActor* a, const Vec3& b) { return Square(a->position.x - b.x) + Square(a->position.z - b.z); }
+inline bool IsLow(float y, float limit) { return y < limit; }
 inline float FlatDistance(const Vec3& a, const Vec3& b) { return Square(a.x - b.x) + Square(a.z - b.z); }
 
 #endif

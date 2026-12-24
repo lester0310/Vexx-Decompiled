@@ -596,38 +596,35 @@ int fn_801EF838(PadOpponent* self, int& jumps) {
     return -1;
 }
 
-inline int NearestPad(const PadList& pads, const ClimbingPlayer* player) {
-    int nearest = 0;
-    float best = FlatDistance(player, pads[0].actor);
-    int count = pads.Count();
-    for (int i = 1; i < count; i++) {
-        if (pads[i].actor->isOn) {
-            float distance = FlatDistance(player, pads[i].actor);
-            if (distance < best) {
-                best = distance;
-                nearest = i;
-            }
-        }
-    }
-    return nearest;
-}
-
 // 0x801EFB08 (1460 bytes)
 int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
     ClimbingPlayer* player = opponent->player;
     PadGame* game = sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(opponent);
     PadBoard* board = game->board;
     int from = game->padOfPlayer[player->number];
-    if ((!opponent->HasActions() && player->position.y < -0.001f) || (from >= 0 && board->pads[from].actor->position.y < -0.001f)) {
+    const float low = -0.001f;
+    if ((!opponent->HasActions() && IsLow(player->position.y, low)) || (from >= 0 && board->pads[from].actor->position.y < low)) {
         fn_801F00BC(self, opponent);
         return 0;
     }
     if (player->carried == 0 && opponent->HasActions()) {
-        PadList& pads = board->pads;
         int pad = opponent->pad;
-        if (!pads[pad].actor->isOn)
-            pad = NearestPad(pads, player);
-        const Vec3& place = pads[pad].actor->Position();
+        if (!board->pads[pad].actor->isOn) {
+            const PadList& pads = board->pads;
+            pad = 0;
+            float best = FlatDistance(player, pads[0].actor);
+            int count = pads.Count();
+            for (int i = 1; i < count; i++) {
+                if (pads[i].actor->isOn) {
+                    float distance = FlatDistance(player, pads[i].actor);
+                    if (distance < best) {
+                        best = distance;
+                        pad = i;
+                    }
+                }
+            }
+        }
+        const Vec3& place = board->pads[pad].actor->Position();
         fn_8019BA54(opponent, place);
         opponent->speed = FlatDistance(player, place) > lbl_8031ED18 ? lbl_8027D4E4 : lbl_8027D4E0;
         return 0;
@@ -658,7 +655,6 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
             opponent->actions.Add(TimedAction(0, FlatDistance(player, board->pads[opponent->pad].actor) * 0.0625f));
         return 0;
     }
-    const float slow = 0.1f;
     int previous = opponent->pad;
     opponent->previousPad = previous;
     opponent->pad = next;
@@ -671,17 +667,22 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
     }
     if (previous >= 0) {
         Vec3 way = place;
+        const Vec3& direction = opponent->direction;
         way -= board->pads[previous].actor->Position();
         way.y = 0.0f;
         NormalizeOrGrow(way);
-        if (x_acos__Ff(Dot(way, opponent->direction)) > 0.523599f) {
+        if (x_acos__Ff(Dot(way, direction)) > 0.523599f) {
+            float slow = 0.1f;
             if (opponent->speed > slow) {
                 self->time = 0.0f;
                 fn_8019BA54(opponent, place);
+                opponent->speed = slow;
+                return 0;
             } else {
                 fn_8019BA54(opponent, place);
+                opponent->speed = slow;
+                return 0;
             }
-            opponent->speed = slow;
             return 0;
         }
     }
