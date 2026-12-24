@@ -836,6 +836,10 @@ game/iff.cpp:
 game/intersection.cpp:
 	.text       start:0x800B4184 end:0x800B680C
 
+game/schizo_rotation.cpp:
+	.text       start:0x800B680C end:0x800B69FC
+	.rodata     start:0x802673D0 end:0x802673E4
+
 game/text_file_parser.cpp:
 	.text       start:0x800B69FC end:0x800B9768
 

@@ -1,4 +1,18 @@
 {
+ "schizo_rotation.o": [
+  [
+   "ProfilerInstall",
+   "CRealTimeProfiler::Install"
+  ],
+  [
+   "ProfilerRemove",
+   "CRealTimeProfiler::Remove"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
  "intersection.o": [
   [
    "ReverseContact",
