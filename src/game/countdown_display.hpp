@@ -1,0 +1,303 @@
+#ifndef GAME_COUNTDOWN_DISPLAY_HPP
+#define GAME_COUNTDOWN_DISPLAY_HPP
+// The clock on the screen (CCountdownDisplay) and the picture that slides in beside it.
+//
+// INFERRED: the names of the fields and helpers come from what the code does with them. The class and function names are suggested
+// by the PS2 version.
+#include "game/enemies_wallclimber.hpp"
+
+extern "C" {
+float x_sin__Ff(float);
+float x_cos__Ff(float);
+int x_strlen__FPCc(const char*);
+int x_stricmp__FPCcT0(const char*, const char*);
+const char* x_strstr__FPCcT0(const char*, const char*);
+const char* x_strchr__FPCcc(const char*, char);
+int x_sprintf__FPcPCce(char* out, const char* format, ...);
+void* __nw__FUi(unsigned int);
+}
+
+// x_std::string
+extern const char* emptyString __asm__("m_EmptyData__Q25x_std6string");
+struct String {
+    const char* data;
+    void Init() { data = emptyString; }
+    void Free() {
+        if (data != emptyString)
+            Delete();
+    }
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+};
+
+struct CDialogBackground {
+    char pad0[640];
+    float time;                     // 640
+    char pad644[16];
+    int isShown;                    // 660
+};
+
+struct Color {
+    unsigned char r, g, b, a;
+    Color() {}
+    Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_ = 255) {
+        a = a_;
+        r = r_;
+        g = g_;
+        b = b_;
+    }
+};
+struct CTextParams {
+    int flags;                      // 0
+    float x, y;                     // 4
+    int word12;
+    Color color;                    // 16
+    float scaleX, scaleY;           // 20
+    int words28[5];
+    void* font;                     // 48
+    Color edge;                     // 52
+    int hasEdge;                    // 56
+    int word60;
+
+    CTextParams() { flags = 37; }
+    void SetScale(float x_, float y_) {
+        scaleX = x_;
+        scaleY = y_;
+        flags |= 4;
+    }
+    void SetFont(void* font_) {
+        font = font_;
+        flags |= 32;
+    }
+    void SetColor(const Color& color_) {
+        color = color_;
+        flags |= 1;
+    }
+};
+
+struct CFontMetrics {
+    char pad0[524];
+    float lineHeight;               // 524
+};
+struct CFont {
+    char pad0[16];
+    CFontMetrics* metrics;          // 16
+};
+struct CFonts {
+    int word0;
+    CFont** fonts;                  // 4
+};
+struct CGame {
+    char pad0[164];
+    CFonts* fonts;                  // 164
+};
+extern CGame* _g_Game;
+
+struct CSoundInfo {
+    char pad0[16];
+    short number;                   // 16
+};
+
+struct CScreenSpriteEntry {
+    int material;                   // 0: -1 for none
+    int width, height;              // 4
+};
+struct CScreenSpriteBase {
+    int allocator;
+    CScreenSpriteEntry* entries;    // 4
+    CScreenSpriteEntry* last;       // 8
+    CScreenSpriteEntry* capacity;   // 12
+    int index;                      // 16
+    int align;                      // 20
+    char pad24[40];
+    int inCamera;                   // 64
+    int color;                      // 68
+    int isOpaque;                   // 72
+};
+struct CScreenSprite : CScreenSpriteBase {
+    virtual ~CScreenSprite();       // 1
+    virtual void V2();
+    virtual void V3();
+    virtual int Load(int index, const char* file); // 4
+    virtual void SetPosition(float x, float y); // 5
+    virtual void SetScale(float x, float y); // 6
+    CScreenSprite(int count) __asm__("fn_8012FF64");
+    void* operator new(unsigned int size) { return __nw__FUi(size); }
+
+    void GetSize(int& width, int& height) const {
+        bool loaded = false;
+        if (index >= 0 && entries[index].material != -1)
+            loaded = true;
+        width = height = 1;
+        if (loaded) {
+            width = entries[index].width;
+            height = entries[index].height;
+        }
+    }
+};
+
+inline float Blend(float from, float to, float part) {
+    float way = (1.0f - x_cos__Ff(part * 3.1415927f)) * 0.5f;
+    return way * (to - from) + from;
+}
+
+// A move into the picture, a stay and a move out of it.
+struct CSlide {
+    float fromX, fromY;             // 0
+    float toX, toY;                 // 8
+    float timeIn;                   // 16
+    float timeOut;                  // 20
+    float timeToStay;               // 24
+    float time;                     // 28
+    int state;                      // 32: 0 hidden, 1 moves in, 2 stays, 3 moves out
+    float part;                     // 36
+
+    void Init() {
+        fromX = 1.5f;
+        fromY = 0.5f;
+        toX = toY = 0.5f;
+        timeIn = timeOut = 0.9f;
+        timeToStay = 1e30f;
+        state = 0;
+        time = part = 0.0f;
+    }
+    void Show() {
+        switch (state) {
+        case 0:
+            state = 1;
+            part = 0.0f;
+            time = 0.0f;
+            break;
+        case 1:
+        case 2:
+            break;
+        case 3:
+            state = 1;
+            time = part * timeIn;
+            break;
+        }
+    }
+    void Hide() {
+        switch (state) {
+        case 0:
+            break;
+        case 1:
+            state = 3;
+            time = part * timeOut;
+            break;
+        case 2:
+            state = 3;
+            part = 1.0f;
+            time = 0.0f;
+            break;
+        case 3:
+            break;
+        }
+    }
+    float X() const { return Blend(fromX, toX, part); }
+    float Y() const { return Blend(fromY, toY, part); }
+};
+
+struct CCountdownFormat {
+    int digits;                     // 0
+    int decimals;                   // 4
+    int hasMinutes;                 // 8
+    int hasZeros;                   // 12
+    void Init() {
+        digits = 1;
+        decimals = 0;
+        hasMinutes = 0;
+        hasZeros = 0;
+    }
+};
+
+struct ActorTable : CActorBase {
+    const void* table;              // 608
+    int word612;
+};
+struct CCountdownDisplay : ActorTable {
+    int state;                      // 616: 0 appears, 1 runs, 2 disappears
+    float pulse;                    // 620: time left of the larger digits
+    int shown;                      // 624: the last number
+    float alpha;                    // 628
+    int isPaused;                   // 632
+    CCountdownFormat format;        // 636
+    String name;                    // 652
+    float startTime;                // 656
+    float time;                     // 660
+    ActorRef owner;                 // 664
+    float rate;                     // 676: above 0 counts down
+    CScreenSprite* sprite;          // 680
+    CSlide slide;                   // 684
+    float digitWidth, pointWidth;   // 724
+    CSoundInfo* sound;              // 732
+    int isInGhostShip;              // 736
+
+    CActor* Actor() { return reinterpret_cast<CActor*>(this); }
+    bool CountsDown() const { return rate > 0.0f; }
+    bool HasSprite() const {
+        bool has = true;
+        if (!sprite)
+            has = false;
+        return has;
+    }
+};
+
+struct Allocator { Allocator() {} };
+// x_std::vector<CCountdownDisplay*>
+struct CCountdownList {
+    int allocator;
+    CCountdownDisplay** first;      // 4
+    CCountdownDisplay** last;       // 8
+    CCountdownDisplay** capacity;   // 12
+    CCountdownList(const Allocator& allocator) __asm__("fn_80255B10");
+    void* operator new(unsigned int size) { return __nw__FUi(size); }
+    void Add(CCountdownDisplay* const& item) __asm__("fn_80255B38");
+    CCountdownDisplay** Erase(CCountdownDisplay** item) __asm__("fn_80255A48");
+    bool IsEmpty() const { return last <= first; }
+};
+
+extern "C" {
+void __ct__6CActorFv_800BA1C4(void*);
+void __dt__6CActorFv(void*, int);
+void destroyRef(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
+extern const int lbl_802D0810[];
+extern CCountdownList* lbl_802A7E28;
+void fn_802559AC(CCountdownList*, int);
+CCountdownDisplay** fn_80255ADC(CCountdownDisplay** first, CCountdownDisplay** last, CCountdownDisplay* const& item);
+float fn_800B2A1C(CFont*, const char*);
+void fn_800B2334(CFont*, const char*, const CTextParams&);
+void fn_800D6450(void*, int);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
+void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char* format, ...);
+int ScreenWidth__5CGameCFv(const CGame*);
+int ScreenHeight__5CGameCFv(const CGame*);
+void fn_80130224(CScreenSprite*, float alpha);
+void fn_800D4410(void*, CSoundInfo*, int);
+void fn_80082190(void* sounds, CSoundInfo*, int, int);
+void fn_80080E28(void* sounds, CSoundInfo*, int);
+
+void fn_801E6E58(CSlide*, float dt);
+void fn_801E7350(CCountdownDisplay*, float dt);
+int sym_CCountdownDisplay_BuildText(CCountdownDisplay*, char* text);
+void fn_801E7924(CCountdownDisplay*, const char* text);
+void fn_801E7D68(CCountdownDisplay*);
+void fn_801E8308(CCountdownDisplay*);
+void fn_801E83B8(CCountdownDisplay*);
+void fn_801E8468(CCountdownDisplay*);
+}
+
+inline void RemoveFromList(CCountdownDisplay* display) {
+    if (lbl_802A7E28) {
+        CCountdownDisplay** found = fn_80255ADC(lbl_802A7E28->first, lbl_802A7E28->last, display);
+        if (found != lbl_802A7E28->last)
+            lbl_802A7E28->Erase(found);
+        if (lbl_802A7E28->IsEmpty()) {
+            if (lbl_802A7E28)
+                fn_802559AC(lbl_802A7E28, 3);
+            lbl_802A7E28 = 0;
+        }
+    }
+}
+
+#endif
