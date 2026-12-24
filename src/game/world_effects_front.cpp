@@ -2637,8 +2637,9 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         fn_8002DB90(lbl_802A7EB4[0], 0, 1, 0, 1);
         float matrix[2][3];
         float size = 0.5f;
-        matrix[0][0] = matrix[1][1] = 0.05f * size;
         matrix[0][2] = 0.0f;
+        matrix[1][1] = 0.05f * size;
+        matrix[0][0] = 0.05f * size;
         matrix[1][2] = 0.0f;
         matrix[1][0] = 0.0f;
         matrix[0][1] = 0.0f;
