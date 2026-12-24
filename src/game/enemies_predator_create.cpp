@@ -3,6 +3,13 @@
 // Built with -mps-float. Owns .rodata 0x80285560-0x80285584, so the constants must stay literals.
 #include "game/enemies_predators.hpp"
 
+// INFERRED: the limits are set in a function of their own; only this gives the order of retail.
+inline void SetLookLimits(Look& look) {
+    look.lowest.Set(-0.87266463f, -1.0471976f, 0.0f);
+    look.highest.Set(0.87266463f, 1.0471976f, 0.0f);
+    look.current.Set(0.0f, 0.0f, 0.0f);
+}
+
 extern "C" {
 // 0x801D80F0 (496 bytes)
 PredatorTable* fn_801D80F0(PredatorTable* self, int type, int name, int file) {
@@ -10,9 +17,7 @@ PredatorTable* fn_801D80F0(PredatorTable* self, int type, int name, int file) {
     self->table = lbl_802C8C08;
     self->messageTime = -1.0f;
     self->mouth.Set(0.0f, 0.0f, 0.0f);
-    self->look.lowest.Set(-0.87266463f, -1.0471976f, 0.0f);
-    self->look.highest.Set(0.87266463f, 1.0471976f, 0.0f);
-    self->look.current.Set(0.0f, 0.0f, 0.0f);
+    SetLookLimits(self->look);
     fn_8020F000(&self->chain);
     self->nav = 0;
     self->nextNode = -1;
