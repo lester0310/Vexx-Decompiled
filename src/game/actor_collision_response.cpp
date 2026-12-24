@@ -612,10 +612,207 @@ void CActor::ReduceMemory() {
         m_specialties.Set(0);
 }
 
-extern "C" {
 // 0x800BD9C8 (6396 bytes): Update__6CActorFf
-void Update__6CActorFf() {
+// What the parts of one update share
+struct UpdateState {
+    void Start(CActor& actor) {
+        m_gravityStep.SetAll(0.0f);
+        m_start = actor.m_sphere.m_center;
+        m_isPushed = actor.HasOption(0x4000);
+    }
+
+    vector3 m_start;       // 0: the position before the update
+    vector3 m_gravityStep; // 12: the last change of the position by gravity
+    int m_isPushed;        // 24
+    vector3 m_push;        // 28: the direction
+    float m_pushLength;    // 40
+};
+struct UpdateCounters {
+    char pad0[24];
+    int m_actors; // 24
+};
+extern UpdateState s_update __asm__("lbl_8030A014");
+extern const vector3 s_noTurn __asm__("lbl_8030A008");
+extern "C" int _IsDoingBaseUpdate;
+extern "C" UpdateCounters lbl_8030A620;
+
+inline void ClearGravityStep() { s_update.m_gravityStep.SetAll(0.0f); }
+
+// The angles for a time when a whole turn takes the given time
+inline vector3 TurnIn(const vector3& times, float time) {
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    if (times.x != 0.0f)
+        x = 6.2831855f / times.x * time;
+    if (times.y != 0.0f)
+        y = 6.2831855f / times.y * time;
+    if (times.z != 0.0f)
+        z = 6.2831855f / times.z * time;
+    return vector3(x, y, z);
 }
+
+void CActor::Update(float time) {
+    _IsDoingBaseUpdate = 1;
+    m_value464 += time;
+    ++lbl_8030A620.m_actors;
+    m_byte112 = 0;
+    m_byte111 = m_byte110;
+    m_byte110 = 0;
+    m_byte104 = m_byte105;
+    m_byte105 &= 0x30;
+    CCollisionSubspace subspace;
+    s_update.Start(*this);
+    UpdateFunction functions[20];
+    unsigned int count = 0;
+    for (UpdateFunctions::Item* item = m_updateFunctions.begin(); item != m_updateFunctions.end(); ++item)
+        functions[count++] = item->m_function;
+    for (unsigned int i = 0; i < count; i++)
+        functions[i](*this, time);
+    if (Carrier())
+        Carrier()->RemovePassenger(this);
+    if (IsOnGround())
+        GroundInfo()->m_item20 = 0;
+    if (s_update.m_isPushed) {
+        m_options &= ~0x4000;
+        float square = m_vector296.LengthSquared();
+        if (square <= 0.001f)
+            s_update.m_isPushed = 0;
+        else {
+            vector3 push(0.0f, 0.0f, 0.0f);
+            s_update.m_pushLength = x_sqrt__Ff(square);
+            s_update.m_push = m_vector296;
+            s_update.m_push *= 1.0f / s_update.m_pushLength;
+            s_update.m_pushLength = x_std::min(1.0f, s_update.m_pushLength);
+            float along = EditMove().Dot(s_update.m_push);
+            if (along < 0.0f)
+                EditMove() -= s_update.m_push * along;
+            m_vector296 = s_update.m_push * s_update.m_pushLength;
+            push = m_vector296;
+            EditMove() += m_vector296;
+            m_vector296.SetAll(0.0f);
+        }
+    }
+    if (CheckedPathFollower()) {
+        if (!CheckedPathFollower()->m_isOn)
+            LeavePath(0);
+        else
+            FollowPath(time);
+    }
+    if (Item8())
+        MoveWithStepping(subspace);
+    else if (!(m_move == m_ZeroVector)) {
+        if (!IsSolid()) {
+            MoveTo(Position() + m_move);
+            m_move.SetAll(0.0f);
+        } else
+            MoveWithoutStepping(subspace);
+    }
+    int isTurned = 0;
+    if (IsUpdated() && AutoSpin()) {
+        CAutoSpin* spin = AutoSpin();
+        if (spin->HasWord20() || spin->HasWord4() || spin->HasWord36()) {
+            vector3 movement = m_sphere.m_center - s_update.m_start;
+            spin->Update(*this, time, movement);
+            if (spin->HasWord4() || spin->HasWord36())
+                isTurned = 1;
+        }
+    }
+    m_vector220 = m_rotation.AnglesOnly();
+    if (TurnTimes() && IsUpdated() && (GetTurnTimes()->x != 0.0f || TurnTimes()->y != 0.0f || TurnTimes()->z != 0.0f)) {
+        vector3 angles = TurnIn(*TurnTimes(), time);
+        int isFree = IsSolid() && isTurned;
+        if (isFree)
+            SetCollides(0);
+        Turn(0, &angles, 0, 1, 0, 0);
+        if (isFree)
+            SetCollides(1);
+    }
+    if (CheckedPlatform() && CheckedPlatform()->Tips()) {
+        vector3 angles;
+        angles.x = Platform()->TipX() + Platform()->m_angles.x - m_rotation.Angles().x;
+        angles.y = 0.0f;
+        angles.z = -CheckedPlatform()->TipZ() + CheckedPlatform()->m_angles.z - m_rotation.Angles().z;
+        Turn(0, &angles, 0, 0, 0, 0);
+    }
+    if (IsUpdated() && m_angularPhysics.IsSet()) {
+        for (CActor* passenger = FirstPassenger(); passenger; passenger = passenger->NextPassenger()) {
+            float weight = passenger->Weight();
+            if (weight != 0.0f) {
+                vector3 force = m_level->m_gravity * weight;
+                vector3 xAxis = XAxisInWorld();
+                vector3 yAxis = YAxisInWorld();
+                vector3 zAxis = ZAxisInWorld();
+                const vector3& center = passenger->m_sphere.m_center;
+                vector3 arm = center - m_sphere.m_center;
+                vector3 local(arm.Dot(xAxis), arm.Dot(yAxis), arm.Dot(zAxis));
+                vector3 radii(x_sqrt__Ff(local.y * local.y + local.z * local.z), x_sqrt__Ff(local.x * local.x + local.z * local.z),
+                              x_sqrt__Ff(local.x * local.x + local.y * local.y));
+                vector3 xTurn = radii.x <= 0.0f ? m_ZeroVector : xAxis.Cross(arm - xAxis * arm.Dot(xAxis)) * (1.0f / radii.x);
+                vector3 yTurn = radii.y <= 0.0f ? m_ZeroVector : yAxis.Cross(arm - yAxis * arm.Dot(yAxis)) * (1.0f / radii.y);
+                vector3 zTurn = radii.z <= 0.0f ? m_ZeroVector : zAxis.Cross(arm - zAxis * arm.Dot(zAxis)) * (1.0f / radii.z);
+                vector3 along(xTurn.Dot(force), yTurn.Dot(force), zTurn.Dot(force));
+                m_angularPhysics->EditTorque().x += along.x * radii.x * time;
+                m_angularPhysics->EditTorque().y += along.y * radii.y * time;
+                m_angularPhysics->EditTorque().z += along.z * radii.z * time;
+            }
+        }
+        m_angularPhysics->Update(m_rotation.Angles(), time);
+        vector3 angles;
+        const vector3& spin = m_angularPhysics->m_spin;
+        angles.x = spin.x * time;
+        angles.y = spin.y * time;
+        angles.z = spin.z * time;
+        if (angles != s_noTurn)
+            Turn(0, &angles, 0, 0, 0, 0);
+    }
+    if (IsUpdated() && Rotor() && Rotor()->m_speed != 0.0f) {
+        float angle = Rotor()->m_speed * time;
+        quaternion step(Rotor()->m_axis, angle);
+        quaternion rotation = step * m_rotation.Quaternion();
+        rotation.Normalize();
+        m_rotation.Set(rotation);
+        m_isMatrixOld |= kRotated;
+    }
+    CActor* carrier = FindCarrier();
+    if (carrier)
+        SetCarrier(carrier);
+    if (Carrier() != Actor16())
+        HandleCarrierChange(Actor16(), Carrier());
+    if (m_associates.IsSet() || CheckedCarrier())
+        EditAssociates().m_actor16 = Carrier();
+    if (m_children.Count()) {
+        _IsDoingBaseUpdate = 0;
+        UpdateChildren(time);
+        _IsDoingBaseUpdate = 1;
+    }
+    if (m_pendingEvents && !m_pendingEvents->IsEmpty())
+        m_pendingEvents->Update(m_level, time, this);
+    if (m_pending480 && !m_pending480->IsEmpty())
+        m_pending480->Update(time);
+    if (m_connections.IsSet() && (!m_connections->m_connections.IsEmpty() || !m_connections->m_word16.IsEmpty()))
+        UpdateConnections(_g_Game->m_timeStep);
+    if (IsOnGround() && !CheckedGroundInfo()->m_item20)
+        CheckedGroundInfo()->m_count68 = CheckedGroundInfo()->m_count68 + 1;
+    if (m_flags & 32)
+        UpdateRegions(subspace);
+    if (s_update.m_isPushed) {
+        if ((m_flags & 0x1000) && (m_actor308.IsNull() || (m_actor308->m_flags & 0x800))) {
+            vector3 moved = m_sphere.m_center - m_vector196;
+            float along = moved.Dot(s_update.m_push);
+            if (along < s_update.m_pushLength * 0.95f) {
+                GetShoved(s_update.m_push * ((s_update.m_pushLength - along) * 0.95f), m_actor308, 0);
+                if (along < s_update.m_pushLength * 0.8f) {
+                    if (m_actor308.IsSet())
+                        m_actor308->HandlePushOf(this);
+                    HandlePush(m_actor308);
+                }
+            } else
+                m_actor308 = 0;
+        } else
+            m_actor308 = 0;
+    }
+    if (m_sounds.IsSet())
+        m_sounds->Update(m_level->Microphone(0), this);
+    _IsDoingBaseUpdate = 0;
 }
 
 // 0x800BF2C4 (300 bytes): SetupUpdateFunctions__6CActorFv
@@ -723,9 +920,6 @@ void ApplyPlatformSag__6CActorFR6CActorf(CActor& self, float) {
 
 extern "C" {
 // 0x800BF834 (1732 bytes): UpdateBasicPhysics__6CActorFR6CActorf
-extern vector3 s_gravityStep __asm__("lbl_8030A020"); // the last change of the position by gravity
-
-inline void ClearGravityStep() { s_gravityStep.SetAll(0.0f); }
 
 void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
     if (self.IsMovable() && !self.Holder()) {
@@ -743,7 +937,7 @@ void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
         if (self.Falls() && self.m_physics && self.m_physics->m_gravity != 0.0f && self.m_physics->HasMass()) {
             gravity *= self.m_physics->m_gravity;
             vector3 force = gravity * self.m_physics->m_mass;
-            s_gravityStep = gravity * time;
+            s_update.m_gravityStep = gravity * time;
             self.m_physics->m_force += force;
             if (self.Carrier() && self.Velocity().y <= 0.01f && (!self.Item8() || !self.Item8()->m_isActive))
                 self.EditMove().y -= 0.1f;
@@ -751,7 +945,7 @@ void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
         if ((self.m_flags & 16) && self.m_physics) {
             self.m_physics->Accelerate(time);
             if (self.Item8() && self.Item8()->m_isActive && (!self.IsOnGround() || self.CheckedGroundInfo()->m_item20)) {
-                self.EditVelocity() -= s_gravityStep;
+                self.EditVelocity() -= s_update.m_gravityStep;
                 ClearGravityStep();
             } else if (self.m_physics->m_velocity.y >= 0.0f)
                 ClearGravityStep();
