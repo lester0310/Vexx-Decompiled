@@ -21,5 +21,5 @@ for f,q in a.items():
     if n: bad.append(f'{f}:{len(q)}:{n}')
     if n and (n<=mx or f in sys.argv[3:]):
         print('##',f,len(q),len(x),n)
-        for t,i,j,k,l in o[:10]: print(' R',i,'; '.join(q[i:j])[:260],'\n O','; '.join(x[k:l])[:260])
+        for t,i,j,k,l in o[:40]: print(' R',i,'; '.join(q[i:j])[:260],'\n O','; '.join(x[k:l])[:260])
 print(len(a)-len(bad),'of',len(a),'exact');print(' '.join(bad))

@@ -1823,6 +1823,24 @@
    "CActor::SetAnimationMultiplier"
   ]
  ],
+ "actor_hierarchy_behavior_suite.o": [
+  [
+   "beginParticles",
+   "begin__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "endParticles",
+   "end__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "sym_regionActor",
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>14const_iterator"
+  ],
+  [
+   "sym_addCount",
+   "CRenderCounter::operatorplusequal"
+  ]
+ ],
  "actor_particle_following.o": [
   [
    "removeFollowing",
