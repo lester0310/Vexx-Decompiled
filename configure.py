@@ -2623,7 +2623,7 @@ config.libs = [
             Object(Matching, "game/fn_80250488.cpp"),
             Object(Matching, "game/input_event_bindings.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/engine_safe_ptr_bridge.cpp"),
-            Object(NonMatching, "game/engine_level_runtime_tail.cpp"),
+            Object(NonMatching, "game/engine_level_runtime_tail.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/bucket_pool.cpp"),
 
         ],

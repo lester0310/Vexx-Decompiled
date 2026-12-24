@@ -1,1113 +1,854 @@
-// Vexx (GJXP51) - Span Area 3: engine_level_runtime_tail
-// Address: 0x80251E30 - 0x80256F3C (size 0x510C)
-// Functions: 158 functions
-
-class CDebugI {
-public:
-    void PrintToScreen();
-};
+// Separate copies of container members, and a few behaviours between them (0x80251E30-0x80256F3C).
+#include "game/stl_containers.hpp"
+#include "game/x_list.hpp"
+#include "game/engine_runtime_tail_types.hpp"
 
 extern "C" {
-// 0x80251E30 (120 bytes): fn_80251E30
-void fn_80251E30() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80251EA8 (292 bytes): fn_80251EA8
-void fn_80251EA8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80251FCC (388 bytes): fn_80251FCC
-void fn_80251FCC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80252150 (40 bytes): fn_80252150
-void fn_80252150() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80252178 (64 bytes): fn_80252178
-void fn_80252178() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802521B8 (140 bytes): fn_802521B8
-void fn_802521B8() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80252244 (156 bytes): fn_80252244
-void fn_80252244() {
-    // Subsystem routine
-}
-}
+extern char lbl_802B61D8[];
+extern char lbl_802B6500[];
+extern char lbl_802B6C30[];
+extern char lbl_802B6C78[];
+extern char lbl_802B6CC0[];
+extern char lbl_802B6FE8[];
+extern char lbl_802B76C0[];
+extern char lbl_802B8968[];
+extern char lbl_802B92C8[];
+extern char lbl_802CE2F0[];
+extern char lbl_802CE920[];
+extern char lbl_802CFEC8[];
+extern char lbl_802D04F8[];
+extern char lbl_802D2320[];
 
-extern "C" {
-// 0x802522E0 (292 bytes): fn_802522E0
-void fn_802522E0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80252404 (200 bytes): fn_80252404
-void fn_80252404() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802524CC (36 bytes): fn_802524CC
-void fn_802524CC() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802524F0 (136 bytes): fn_802524F0
-void fn_802524F0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x80252578 (72 bytes): fn_80252578
-void fn_80252578() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802525C0 (40 bytes): fn_802525C0
-void fn_802525C0() {
-    // Subsystem routine
-}
-}
-
-extern "C" {
-// 0x802525E8 (120 bytes): fn_802525E8
-void fn_802525E8() {
-    // Subsystem routine
-}
+void fn_80251E30(PairVector* self, const PairVector::Item& value) {
+    if (self->capacity <= self->last)
+        fn_8025142C(self, self->size() + 1);
+    self->append(value);
 }
 
-extern "C" {
-// 0x80252660 (108 bytes): fn_80252660
-void fn_80252660() {
-    // Subsystem routine
-}
-}
+void fn_80251EA8(LinkedVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-extern "C" {
-// 0x802526CC (32 bytes): fn_802526CC
-void fn_802526CC() {
-    // Subsystem routine
-}
-}
+void fn_80251FCC(LinkedVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x802526EC (240 bytes): fn_802526EC
-void fn_802526EC() {
-    // Subsystem routine
-}
-}
+x_std::vector<int>* fn_80252150(IntVector* self) { return self->init(); }
 
-extern "C" {
-// 0x802527DC (396 bytes): fn_802527DC
-void fn_802527DC() {
-    // Subsystem routine
-}
-}
+void fn_80252178(LinkedVector* self) { fn_80251EA8(self, 0, self->size()); }
 
-extern "C" {
-// 0x80252968 (40 bytes): fn_80252968
-void fn_80252968() {
-    // Subsystem routine
+void fn_802521B8(LinkedVector* self, int flags) {
+    fn_80251EA8(self, 0, self->size());
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
-}
 
-extern "C" {
-// 0x80252990 (208 bytes): fn_80252990
-void fn_80252990() {
-    // Subsystem routine
-}
+void fn_80252244(IntVector* self, int flags) {
+    self->clear();
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x80252A60 (140 bytes): fn_80252A60
-void fn_80252A60() {
-    // Subsystem routine
-}
-}
+void fn_802522E0(IntVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x80252AEC (80 bytes): fn_80252AEC
-void fn_80252AEC() {
-    // Subsystem routine
+void fn_80252404(IntVector* self, unsigned int count, const IntVector::Item& value) {
+    self->clear();
+    fn_802522E0(self, count);
+    for (; count != 0; --count) {
+        if (self->capacity <= self->last)
+            fn_802522E0(self, self->size() + 1);
+        self->append(value);
+    }
 }
-}
 
-extern "C" {
-// 0x80252B3C (48 bytes): fn_80252B3C
-void fn_80252B3C() {
-    // Subsystem routine
 }
-}
-
+TimedValue::TimedValue(int v, float t) : value(v), time(t), elapsed(0.0f), state(0) {}
 extern "C" {
-// 0x80252B6C (8 bytes): fn_80252B6C
-void fn_80252B6C() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x80252B74 (40 bytes): fn_80252B74
-void fn_80252B74() {
-    // Subsystem routine
+void fn_802524F0(ItemVector* self, const ItemVector::Item& value) {
+    if (self->capacity <= self->last)
+        fn_8024EAC8(self, self->size() + 1);
+    self->append(value);
 }
-}
 
-extern "C" {
-// 0x80252B9C (80 bytes): fn_80252B9C
-void fn_80252B9C() {
-    // Subsystem routine
+IntVector* fn_80252578(IntVector* self, unsigned int count, const IntVector::Item& value) {
+    self->init();
+    fn_80252404(self, count, value);
+    return self;
 }
-}
 
-extern "C" {
-// 0x80252BEC (48 bytes): fn_80252BEC
-void fn_80252BEC() {
-    // Subsystem routine
-}
-}
+x_std::vector<int>* fn_802525C0(IntVector* self) { return self->init(); }
 
-extern "C" {
-// 0x80252C1C (8 bytes): fn_80252C1C
-void fn_80252C1C() {
-    // Subsystem routine
-}
+DeleteObject fn_802525E8(DeletableObject** first, DeletableObject** last, DeleteObject action) {
+    for (; first != last; ++first)
+        action(*first);
+    return action;
 }
 
-extern "C" {
-// 0x80252C24 (40 bytes): fn_80252C24
-void fn_80252C24() {
-    // Subsystem routine
-}
+void fn_80252660(ItemVector* self, int flags) {
+    fn_8024EC04(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x80252C4C (48 bytes): fn_80252C4C
-void fn_80252C4C() {
-    // Subsystem routine
-}
-}
+void fn_802526CC(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-extern "C" {
-// 0x80252C7C (4 bytes): fn_80252C7C
-void fn_80252C7C() {
-    // Subsystem routine
-}
-}
+void fn_802526EC(NumberListVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-extern "C" {
-// 0x80252C80 (108 bytes): fn_80252C80
-void fn_80252C80() {
-    // Subsystem routine
-}
-}
+void fn_802527DC(NumberListVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x80252CEC (4 bytes): fn_80252CEC
-void fn_80252CEC() {
-    // Subsystem routine
-}
-}
+x_std::vector<int>* fn_80252968(IntVector* self) { return self->init(); }
 
-extern "C" {
-// 0x80252CF0 (48 bytes): fn_80252CF0
-void fn_80252CF0() {
-    // Subsystem routine
+void fn_80252990(NumberListVector* self, const NumberListVector::Item& value) {
+    if (self->capacity <= self->last)
+        fn_802527DC(self, self->size() + 1);
+    self->append(value);
 }
-}
 
-extern "C" {
-// 0x80252D20 (196 bytes): fn_80252D20
-void fn_80252D20() {
-    // Subsystem routine
+void fn_80252A60(NumberListVector* self, int flags) {
+    fn_802526EC(self, 0, self->size());
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
-}
 
-extern "C" {
-// 0x80252DE4 (444 bytes): fn_80252DE4
-void fn_80252DE4() {
-    // Subsystem routine
-}
+void fn_80252AEC(WaitingActor* self) {
+    fn_801F068C(self);
+    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
+    state->table = lbl_802B6C78;
+    fn_8019B83C(self, 0, state);
 }
 
-extern "C" {
-// 0x80252FA0 (4 bytes): fn_80252FA0
-void fn_80252FA0() {
-    // Subsystem routine
+void fn_80252B3C(TableActor* self, int flags) {
+    self->table = lbl_802B61D8;
+    fn_801F065C(self, flags);
 }
-}
 
-extern "C" {
-// 0x80252FA4 (80 bytes): fn_80252FA4
-void fn_80252FA4() {
-    // Subsystem routine
-}
-}
+int fn_80252B6C() { return 1; }
 
-extern "C" {
-// 0x80252FF4 (48 bytes): fn_80252FF4
-void fn_80252FF4() {
-    // Subsystem routine
-}
-}
+void fn_80252B74(WaitingActor* self) { fn_8019B8A0(self, *self->pending); }
 
-extern "C" {
-// 0x80253024 (8 bytes): fn_80253024
-void fn_80253024() {
-    // Subsystem routine
-}
+void fn_80252B9C(WaitingActor* self) {
+    fn_801F068C(self);
+    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
+    state->table = lbl_802B6C30;
+    fn_8019B83C(self, 0, state);
 }
 
-extern "C" {
-// 0x8025302C (40 bytes): fn_8025302C
-void fn_8025302C() {
-    // Subsystem routine
+void fn_80252BEC(TableActor* self, int flags) {
+    self->table = lbl_802B6500;
+    fn_801F065C(self, flags);
 }
-}
 
-extern "C" {
-// 0x80253054 (48 bytes): fn_80253054
-void fn_80253054() {
-    // Subsystem routine
-}
-}
+int fn_80252C1C() { return 1; }
 
-extern "C" {
-// 0x80253084 (144 bytes): fn_80253084
-void fn_80253084() {
-    // Subsystem routine
-}
-}
+void fn_80252C24(WaitingActor* self) { fn_8019B8A0(self, *self->pending); }
 
-extern "C" {
-// 0x80253114 (304 bytes): fn_80253114
-void fn_80253114() {
-    // Subsystem routine
+void fn_80252C4C(StateTable* self, int flags) {
+    self->table = lbl_802B6C30;
+    fn_801F0870(self, flags);
 }
-}
 
-extern "C" {
-// 0x80253244 (4 bytes): fn_80253244
-void fn_80253244() {
-    // Subsystem routine
-}
-}
+void fn_80252C7C() {}
 
-extern "C" {
-// 0x80253248 (32 bytes): fn_80253248
-void fn_80253248() {
-    // Subsystem routine
+int fn_80252C80(void*, StageActor* actor) {
+    if (actor->level->player->word708) {
+        fn_801936B4(actor->held, 0);
+        actor->V55();
+        actor->held = 0;
+    }
+    return 0;
 }
-}
 
-extern "C" {
-// 0x80253268 (80 bytes): fn_80253268
-void fn_80253268() {
-    // Subsystem routine
-}
-}
+void fn_80252CEC() {}
 
-extern "C" {
-// 0x802532B8 (64 bytes): fn_802532B8
-void fn_802532B8() {
-    // Subsystem routine
+void fn_80252CF0(StateTable* self, int flags) {
+    self->table = lbl_802B6C78;
+    fn_801F0870(self, flags);
+}
+
+void fn_80252D20(void*, StageActor* actor) {
+    StageActor* held = actor->held;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
+    if (x_strcmp__FPCcT0("MinigameShadowVexx", held->name) == 0)
+        SetPosition__6CActorFRC7vector3(actor, held->spot->position);
+    else
+        SetPosition__6CActorFRC7vector3(actor, held->origin);
+    StageActor* player = actor->level->player;
+    if (player->V99(held))
+        player->V106(held);
+    fn_801936B4(held, actor);
 }
-}
 
-extern "C" {
-// 0x802532F8 (104 bytes): fn_802532F8
-void fn_802532F8() {
-    // Subsystem routine
-}
+// Is the held actor gone, or replaced by the player?
+static inline bool IsFinished(StageActor* held, StageActor* player) {
+    if (held->word2124) {
+        if (!held->IsDead() && held == player->actor672) {
+            if (held != player->actor856)
+                held->Associate()->V55();
+            fn_800CB864(held, 1, 1, 0.0f);
+        }
+        bool done = false;
+        if (fn_8019EA50(player))
+            done = held == player->actor856;
+        return done;
+    }
+    if (held->ModeId() != 30)
+        held->V76(30);
+    return false;
 }
 
-extern "C" {
-// 0x80253360 (292 bytes): fn_0x80253360
-void fn_0x80253360() {
-    // Subsystem routine
-}
+int fn_80252DE4(void*, StageActor* actor) {
+    StageActor* held = actor->held;
+    StageActor* player = actor->level->player;
+    held->GetPhysics()->velocity.x = 0.0f;
+    held->GetPhysics()->velocity.z = 0.0f;
+    if (IsFinished(held, player)) {
+        fn_801936B4(actor->held, 0);
+        actor->V55();
+        actor->held = 0;
+    }
+    return 0;
 }
 
-extern "C" {
-// 0x80253484 (148 bytes): fn_80253484
-void fn_80253484() {
-    // Subsystem routine
-}
-}
+void fn_80252FA0() {}
 
-extern "C" {
-// 0x80253518 (52 bytes): fn_80253518
-void fn_80253518() {
-    // Subsystem routine
-}
+void fn_80252FA4(WaitingActor* self) {
+    fn_801F068C(self);
+    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
+    state->table = lbl_802B6FE8;
+    fn_8019B83C(self, 0, state);
 }
 
-extern "C" {
-// 0x8025354C (16 bytes): fn_0x8025354C
-void fn_0x8025354C() {
-    // Subsystem routine
+void fn_80252FF4(TableActor* self, int flags) {
+    self->table = lbl_802B6CC0;
+    fn_801F065C(self, flags);
 }
-}
 
-extern "C" {
-// 0x8025355C (40 bytes): fn_0x8025355C
-void fn_0x8025355C() {
-    // Subsystem routine
-}
-}
+int fn_80253024() { return 1; }
 
-extern "C" {
-// 0x80253584 (112 bytes): fn_0x80253584
-void fn_0x80253584() {
-    // Subsystem routine
-}
-}
+void fn_8025302C(WaitingActor* self) { fn_8019B8A0(self, *self->pending); }
 
-extern "C" {
-// 0x802535F4 (48 bytes): fn_802535F4
-void fn_802535F4() {
-    // Subsystem routine
-}
+void fn_80253054(StateTable* self, int flags) {
+    self->table = lbl_802B6FE8;
+    fn_801F0870(self, flags);
 }
 
-extern "C" {
-// 0x80253624 (48 bytes): fn_80253624
-void fn_80253624() {
-    // Subsystem routine
+void fn_80253084(void*, StageActor* actor) {
+    StageActor* held = actor->held;
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
+    bool placed = held->spot != 0;
+    if (placed) {
+        StageActor* player = actor->level->player;
+        int number = held->number;
+        player->replaced[number] = fn_80198314(held);
+        SetActive__6CActorFi(fn_80198314(held), 0);
+    }
+    fn_801936B4(held, actor);
 }
-}
 
-extern "C" {
-// 0x80253654 (48 bytes): fn_80253654
-void fn_80253654() {
-    // Subsystem routine
+int fn_80253114(void*, StageActor* actor) {
+    StageActor* held = actor->held;
+    held->GetPhysics()->velocity.x = 0.0f;
+    held->GetPhysics()->velocity.z = 0.0f;
+    if (held->ModeId() != 30)
+        held->V76(30);
+    if (held->word2124) {
+        fn_801936B4(actor->held, 0);
+        actor->V55();
+        StageActor* released = actor->held;
+        StageActor* player = actor->level->player;
+        int number = released->number;
+        RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(released, 8192);
+        if (player->replaced[number]) {
+            fn_801936B4(released, player->replaced[number]);
+            SetActive__6CActorFi(fn_80198314(released), 1);
+            player->replaced[number] = 0;
+        }
+        actor->held = 0;
+    }
+    return 0;
 }
-}
 
-extern "C" {
-// 0x80253684 (48 bytes): fn_80253684
-void fn_80253684() {
-    // Subsystem routine
-}
-}
+void fn_80253244() {}
 
-extern "C" {
-// 0x802536B4 (48 bytes): fn_802536B4
-void fn_802536B4() {
-    // Subsystem routine
-}
-}
+void fn_80253248(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-extern "C" {
-// 0x802536E4 (48 bytes): fn_802536E4
-void fn_802536E4() {
-    // Subsystem routine
+void fn_80253268(RouteActor* self, int flags) {
+    self->table = lbl_802B76C0;
+    fn_0x8022445C(self->route, 2);
+    __dt__6CActorFv(self, flags);
 }
-}
 
-extern "C" {
-// 0x80253714 (48 bytes): fn_80253714
-void fn_80253714() {
-    // Subsystem routine
-}
-}
+void fn_802532B8(int* first, int* last) { Reverse(first, last); }
 
-extern "C" {
-// 0x80253744 (56 bytes): fn_80253744
-void fn_80253744() {
-    // Subsystem routine
+void fn_802532F8(int* first, int* last) {
+    for (unsigned int count = last - first; count > 1; ++first) {
+        --count;
+        int* other = first + x_rand2(0, count);
+        Swap(*first, *other);
+    }
 }
-}
 
-extern "C" {
-// 0x8025377C (1056 bytes): fn_8025377C
-void fn_8025377C() {
-    // Subsystem routine
-}
-}
+void ReserveMessages(IntVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x80253B9C (124 bytes): fn_80253B9C
-void fn_80253B9C() {
-    // Subsystem routine
-}
-}
+int* fn_80253484(IntVector* self, int* position) { return self->erase(position); }
 
-extern "C" {
-// 0x80253C18 (692 bytes): fn_80253C18
-void fn_80253C18() {
-    // Subsystem routine
-}
-}
+int* fn_80253518(int* first, int* last, const int& value) { return Find(first, last, value); }
 
-extern "C" {
-// 0x80253ECC (572 bytes): fn_80253ECC
-void fn_80253ECC() {
-    // Subsystem routine
-}
-}
+void PopBackMessage(IntVector* self) { self->pop_back(); }
 
-extern "C" {
-// 0x80254108 (108 bytes): fn_80254108
-void fn_80254108() {
-    // Subsystem routine
-}
-}
+x_std::vector<int>* ConstructMessages(IntVector* self) { return self->init(); }
 
-extern "C" {
-// 0x80254174 (80 bytes): fn_80254174
-void fn_80254174() {
-    // Subsystem routine
+void PushBackMessage(IntVector* self, const IntVector::Item& value) {
+    if (self->capacity <= self->last)
+        ReserveMessages(self, self->size() + 1);
+    self->append(value);
 }
-}
 
-extern "C" {
-// 0x802541C4 (212 bytes): fn_802541C4
-void fn_802541C4() {
-    // Subsystem routine
-}
-}
+void fn_802535F4(TableActor* self, int flags) {
+    self->table = lbl_802B8968;
+    fn_80208A4C(self, flags);
+}
+
+void fn_80253624(TableActor* self, int flags) {
+    self->table = lbl_802B8968;
+    fn_80208A4C(self, flags);
+}
+
+void fn_80253654(TableActor* self, int flags) {
+    self->table = lbl_802B8968;
+    fn_80208A4C(self, flags);
+}
+
+void fn_80253684(TableActor* self, int flags) {
+    self->table = lbl_802B8968;
+    fn_80208A4C(self, flags);
+}
+
+void fn_802536B4(TableActor* self, int flags) {
+    self->table = lbl_802B8968;
+    fn_80208A4C(self, flags);
+}
+
+void fn_802536E4(TableActor* self, int flags) {
+    self->table = lbl_802B8968;
+    fn_80208A4C(self, flags);
+}
+
+void fn_80253714(TableActor* self, int flags) {
+    self->table = lbl_802B92C8;
+    fn_80208A4C(self, flags);
+}
+
+void fn_80253744(x_std::vector<Item16>* self) { self->clear(); }
+
+void fn_8025377C(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value) { self->insert(index, count, value); }
+
+void fn_80253B9C(x_std::vector<Item16>* self, unsigned int count, const Item16& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_80253744(self);
+    else if (count > length)
+        fn_8025377C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
+}
+
+void fn_80253C18(Controls* self, Bindable* object) {
+    self->stopped = 0;
+    if (object) {
+        int i;
+        for (i = 0; !self->stopped && i < self->count; ++i) {
+            const Binding& binding = self->bindings[i];
+            BindingState& state = self->states.State(i);
+            if (binding.flag)
+                object->*binding.flag = state.down;
+            if (binding.level)
+                object->*binding.level = state.value;
+        }
+        for (i = 0; !self->stopped && i < self->count; ++i) {
+            BindingState& state = self->states.State(i);
+            const Binding& binding = self->bindings[i];
+            if (state.down) {
+                if (state.changed) {
+                    if (binding.onPress)
+                        (object->*binding.onPress)(state.time, state.value);
+                } else {
+                    if (binding.onHold)
+                        (object->*binding.onHold)(state.time, state.value);
+                }
+            } else {
+                if (state.changed) {
+                    if (binding.onRelease)
+                        (object->*binding.onRelease)(state.time);
+                } else {
+                    if (binding.onIdle)
+                        (object->*binding.onIdle)(state.time);
+                }
+            }
+        }
+    }
+    self->stopped = 0;
+}
+
+void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
+    int held = self->pad.Held();
+    int pressed = self->pad.Pressed();
+    int available = self->pad.Available();
+    for (int i = 0; i < self->count; ++i) {
+        const Binding& binding = self->bindings[i];
+        BindingState& state = self->states.State(i);
+        int wasDown = state.down;
+        int hadChanged = state.changed;
+        int usesAxis = 1;
+        if (binding.axis == kNoAxis)
+            usesAxis = 0;
+        float level = usesAxis ? self->pad.Axis(binding.axis) : 0.0f;
+        int down = 0;
+        int buttons = binding.buttons & held;
+        if (buttons == binding.buttons && (buttons == 0 || state.down || (buttons & pressed))
+            && (binding.required & available) == binding.required && (!usesAxis || level != 0.0f))
+            down = 1;
+        state.down = down;
+        state.changed = down != wasDown;
+        if (down ? state.changed : hadChanged)
+            state.time = 0.0f;
+        else
+            state.time += seconds;
+        state.value = 0.0f;
+        if (state.down) {
+            int left = binding.valueButtons;
+            for (int bit = 0; left && bit < 24; ++bit) {
+                int button = 1 << bit;
+                if (left & button) {
+                    state.value += self->pad.Pressure(button);
+                    left &= ~button;
+                }
+            }
+            if (binding.valueAxis != kNoAxis)
+                state.value += self->pad.Axis(binding.valueAxis);
+        }
+    }
+    if (object)
+        fn_80253C18(self, object);
+}
+
+void fn_80254108(ItemVector* self, int flags) {
+    fn_80253744(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+Controls* fn_80254174(Controls* self) { return new (reinterpret_cast<InPlace*>(self)) Controls; }
+
+void fn_802541C4(Controls* self, const Binding* bindings, int count) {
+    self->oldBindings = self->bindings;
+    self->oldCount = self->count;
+    self->bindings = bindings;
+    if (bindings)
+        self->count = count;
+    else
+        self->count = 0;
+    EmptyState empty;
+    fn_80253B9C(&self->states, self->count, empty);
+    for (int i = 0; i < self->count; ++i) {
+        BindingState& state = self->states.State(i);
+        state.down = 0;
+        state.changed = 0;
+        state.time = 0.0f;
+        state.value = 0.0f;
+    }
+    self->stopped = 1;
+}
+
+PlaceInfo* fn_80254298(ActorPlaceList* self, ActorLink* actor) {
+    PlaceInfo* info = 0;
+    if (actor) {
+        self->push_back(ActorPlaceList::Item(ActorLink(actor), PlaceInfo()));
+        info = &self->back().info;
+    }
+    return info;
+}
 
-extern "C" {
-// 0x80254298 (404 bytes): fn_80254298
-void fn_80254298() {
-    // Subsystem routine
-}
+bool fn_8025442C(LinkList* self, const ActorLink* actor) {
+    bool found = false;
+    for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
+        if ((*it).target == actor) {
+            found = true;
+            self->erase(it);
+        }
+    }
+    return found;
 }
 
-extern "C" {
-// 0x8025442C (236 bytes): fn_8025442C
-void fn_8025442C() {
-    // Subsystem routine
+void fn_80254518(LinkList* self) {
+    for (LinkList::iterator it = self->begin(); it != self->end();) {
+        if (!(*it).target)
+            it = self->erase(it);
+        else
+            ++it;
+    }
 }
-}
 
-extern "C" {
-// 0x80254518 (216 bytes): fn_80254518
-void fn_80254518() {
-    // Subsystem routine
-}
-}
+unsigned int CountMiniGameActors(const ActorFloatList* self) { return self->count; }
 
-extern "C" {
-// 0x802545F0 (8 bytes): fn_0x802545F0
-void fn_0x802545F0() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator fn_802545F8(ActorFloatList* self) { return self->begin(); }
 
-extern "C" {
-// 0x802545F8 (16 bytes): fn_802545F8
-void fn_802545F8() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator fn_80254608(ActorFloatList* self) { return self->end(); }
 
-extern "C" {
-// 0x80254608 (12 bytes): fn_80254608
-void fn_80254608() {
-    // Subsystem routine
-}
-}
+ActorLink* fn_80254614(const ActorFloatList::iterator& position) { return (*position).actor.target; }
 
-extern "C" {
-// 0x80254614 (12 bytes): fn_80254614
-void fn_80254614() {
-    // Subsystem routine
-}
-}
+float* GetMiniGameInfo(const ActorFloatList::iterator& position) { return &(*position).info; }
 
-extern "C" {
-// 0x80254620 (12 bytes): fn_0x80254620
-void fn_0x80254620() {
-    // Subsystem routine
-}
-}
+void fn_8025462C(LinkList* self) { self->clear(); }
 
-extern "C" {
-// 0x8025462C (180 bytes): fn_8025462C
-void fn_8025462C() {
-    // Subsystem routine
-}
+void fn_802546E0(LinkList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
 
-extern "C" {
-// 0x802546E0 (200 bytes): fn_802546E0
-void fn_802546E0() {
-    // Subsystem routine
-}
-}
+ListHeader* fn_802547A8(ListHeader* self) { return self->init(); }
 
-extern "C" {
-// 0x802547A8 (56 bytes): fn_802547A8
-void fn_802547A8() {
-    // Subsystem routine
+bool fn_802547E0(TargetList* self, const void* actor) {
+    bool found = false;
+    if (actor) {
+        for (TargetList::iterator it = self->begin(); !found && it != self->end(); ++it)
+            found = *it == actor;
+    }
+    return found;
 }
-}
 
-extern "C" {
-// 0x802547E0 (104 bytes): fn_802547E0
-void fn_802547E0() {
-    // Subsystem routine
-}
+float* AddActorFloat(ActorFloatList* self, ActorLink* actor) {
+    float* info = 0;
+    if (actor) {
+        self->push_back(ActorFloatList::Item(ActorLink(actor), float()));
+        info = &self->back().info;
+    }
+    return info;
 }
 
-extern "C" {
-// 0x80254848 (376 bytes): fn_0x80254848
-void fn_0x80254848() {
-    // Subsystem routine
-}
-}
+void fn_802549C0(PairVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x802549C0 (300 bytes): fn_802549C0
-void fn_802549C0() {
-    // Subsystem routine
+void fn_80254AEC(PairVector* self, unsigned int count, const PairVector::Item& value) {
+    self->clear();
+    fn_802549C0(self, count);
+    for (; count != 0; --count) {
+        if (self->capacity <= self->last)
+            fn_802549C0(self, self->size() + 1);
+        self->append(value);
+    }
 }
-}
 
-extern "C" {
-// 0x80254AEC (208 bytes): fn_80254AEC
-void fn_80254AEC() {
-    // Subsystem routine
+void fn_80254BBC(PairVector* self, int flags) {
+    self->clear();
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
-}
 
-extern "C" {
-// 0x80254BBC (156 bytes): fn_80254BBC
-void fn_80254BBC() {
-    // Subsystem routine
+void fn_80254C58(RandomTimer* self) {
+    self->left = self->base + x_frand(-self->spread, self->spread);
+    self->left = x_std::max(self->left, 0.0f);
+    self->elapsed = 0.0f;
 }
-}
 
-extern "C" {
-// 0x80254C58 (112 bytes): fn_80254C58
-void fn_80254C58() {
-    // Subsystem routine
-}
-}
+ListHeader* fn_80254CC8(ListHeader* self) { return self->init(); }
 
-extern "C" {
-// 0x80254CC8 (56 bytes): fn_80254CC8
-void fn_80254CC8() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator BeginActorFloats(ActorFloatList* self) { return self->begin(); }
 
-extern "C" {
-// 0x80254D00 (16 bytes): fn_0x80254D00
-void fn_0x80254D00() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator EndActorFloats(ActorFloatList* self) { return self->end(); }
 
-extern "C" {
-// 0x80254D10 (12 bytes): fn_0x80254D10
-void fn_0x80254D10() {
-    // Subsystem routine
-}
-}
+ActorLink* GetActorOfFloat(const ActorFloatList::iterator& position) { return (*position).actor.target; }
 
-extern "C" {
-// 0x80254D1C (12 bytes): fn_0x80254D1C
-void fn_0x80254D1C() {
-    // Subsystem routine
-}
-}
+LinkList::iterator fn_80254D28(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
 
-extern "C" {
-// 0x80254D28 (172 bytes): fn_80254D28
-void fn_80254D28() {
-    // Subsystem routine
-}
-}
+float* GetActorFloat(const ActorFloatList::iterator& position) { return &(*position).info; }
 
-extern "C" {
-// 0x80254DD4 (12 bytes): fn_0x80254DD4
-void fn_0x80254DD4() {
-    // Subsystem routine
-}
-}
+unsigned int CountActorFloats(const ActorFloatList* self) { return self->count; }
 
-extern "C" {
-// 0x80254DE0 (8 bytes): fn_0x80254DE0
-void fn_0x80254DE0() {
-    // Subsystem routine
-}
-}
+FloatPair* fn_80254DE8(FloatPair* self, const float& a, const float& b) { return new (reinterpret_cast<InPlace*>(self)) FloatPair(a, b); }
 
-extern "C" {
-// 0x80254DE8 (24 bytes): fn_80254DE8
-void fn_80254DE8() {
-    // Subsystem routine
+PairVector* fn_80254E00(PairVector* self, unsigned int count, const PairVector::Item& value) {
+    self->init();
+    fn_80254AEC(self, count, value);
+    return self;
 }
-}
 
-extern "C" {
-// 0x80254E00 (72 bytes): fn_80254E00
-void fn_80254E00() {
-    // Subsystem routine
-}
-}
+IntPair* fn_80254E48(IntPair* first, IntPair* last, const IntPair& value) { return Find(first, last, value); }
 
-extern "C" {
-// 0x80254E48 (68 bytes): fn_80254E48
-void fn_80254E48() {
-    // Subsystem routine
-}
-}
+bool fn_80254E8C(const LinkList* self) { return self->count == 0; }
 
-extern "C" {
-// 0x80254E8C (16 bytes): fn_80254E8C
-void fn_80254E8C() {
-    // Subsystem routine
+void fn_80254E9C(LinkList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
-}
 
-extern "C" {
-// 0x80254E9C (200 bytes): fn_80254E9C
-void fn_80254E9C() {
-    // Subsystem routine
-}
-}
+IntPair* fn_80254F64(PairVector* self, IntPair* position) { return self->erase(position); }
 
-extern "C" {
-// 0x80254F64 (156 bytes): fn_80254F64
-void fn_80254F64() {
-    // Subsystem routine
+bool fn_80255000(LinkList* self, const ActorLink* actor) {
+    bool found = false;
+    for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
+        if ((*it).target == actor) {
+            found = true;
+            self->erase(it);
+        }
+    }
+    return found;
 }
-}
 
-extern "C" {
-// 0x80255000 (236 bytes): fn_80255000
-void fn_80255000() {
-    // Subsystem routine
+void fn_802550EC(LinkList* self, ActorLink* actor) {
+    if (actor)
+        self->push_back(ActorLink(actor));
 }
-}
 
-extern "C" {
-// 0x802550EC (268 bytes): fn_802550EC
-void fn_802550EC() {
-    // Subsystem routine
-}
+bool fn_802551F8(LinkList* self, const ActorLink* actor) {
+    bool found = false;
+    for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
+        if ((*it).target == actor) {
+            found = true;
+            self->erase(it);
+        }
+    }
+    return found;
 }
 
-extern "C" {
-// 0x802551F8 (236 bytes): fn_802551F8
-void fn_802551F8() {
-    // Subsystem routine
+void fn_802552E4(LinkList* self, ActorLink* actor) {
+    if (actor)
+        self->push_back(ActorLink(actor));
 }
-}
 
-extern "C" {
-// 0x802552E4 (268 bytes): fn_802552E4
-void fn_802552E4() {
-    // Subsystem routine
-}
-}
+void fn_802553F0(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-extern "C" {
-// 0x802553F0 (32 bytes): fn_802553F0
-void fn_802553F0() {
-    // Subsystem routine
-}
-}
+void fn_80255410(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-extern "C" {
-// 0x80255410 (32 bytes): fn_80255410
-void fn_80255410() {
-    // Subsystem routine
-}
+void fn_80255430(TableActor* self, int flags) {
+    self->table = lbl_802CE2F0;
+    __dt__6CActorFv(self, flags);
 }
 
-extern "C" {
-// 0x80255430 (48 bytes): fn_80255430
-void fn_80255430() {
-    // Subsystem routine
+void fn_80255460(LinkList* self) {
+    for (LinkList::iterator it = self->begin(); it != self->end();) {
+        if (!(*it).target)
+            it = self->erase(it);
+        else
+            ++it;
+    }
 }
-}
 
-extern "C" {
-// 0x80255460 (216 bytes): fn_80255460
-void fn_80255460() {
-    // Subsystem routine
+void fn_80255538(LinkList* self, ActorLink* actor) {
+    if (actor)
+        self->push_back(ActorLink(actor));
 }
-}
 
-extern "C" {
-// 0x80255538 (268 bytes): fn_80255538
-void fn_80255538() {
-    // Subsystem routine
-}
+bool fn_80255644(LinkList* self, const ActorLink* actor) {
+    bool found = false;
+    for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
+        if ((*it).target == actor) {
+            found = true;
+            self->erase(it);
+        }
+    }
+    return found;
 }
 
-extern "C" {
-// 0x80255644 (236 bytes): fn_80255644
-void fn_80255644() {
-    // Subsystem routine
 }
-}
-
+NamedGroups::~NamedGroups() { table = lbl_802CE920; }
 extern "C" {
-// 0x80255730 (144 bytes): fn_80255730
-void fn_80255730() {
-    // Subsystem routine
-}
-}
 
-extern "C" {
-// 0x802557C0 (104 bytes): fn_802557C0
-void fn_802557C0() {
-    // Subsystem routine
-}
+bool fn_802557C0(TargetList* self, const void* actor) {
+    bool found = false;
+    if (actor) {
+        for (TargetList::iterator it = self->begin(); !found && it != self->end(); ++it)
+            found = *it == actor;
+    }
+    return found;
 }
 
-extern "C" {
-// 0x80255828 (48 bytes): fn_80255828
-void fn_80255828() {
-    // Subsystem routine
+void fn_80255828(TableActor* self, int flags) {
+    self->table = lbl_802CFEC8;
+    __dt__6CActorFv(self, flags);
 }
-}
 
-extern "C" {
-// 0x80255858 (48 bytes): fn_80255858
-void fn_80255858() {
-    // Subsystem routine
+void fn_80255858(TableActor* self, int flags) {
+    self->table = lbl_802D04F8;
+    __dt__6CActorFv(self, flags);
 }
-}
 
-extern "C" {
-// 0x80255888 (292 bytes): fn_80255888
-void fn_80255888() {
-    // Subsystem routine
-}
-}
+void fn_80255888(IntVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x802559AC (156 bytes): fn_802559AC
-void fn_802559AC() {
-    // Subsystem routine
-}
+void fn_802559AC(IntVector* self, int flags) {
+    self->clear();
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 
-extern "C" {
-// 0x80255A48 (148 bytes): fn_80255A48
-void fn_80255A48() {
-    // Subsystem routine
-}
-}
+int* fn_80255A48(IntVector* self, int* position) { return self->erase(position); }
 
-extern "C" {
-// 0x80255ADC (52 bytes): fn_80255ADC
-void fn_80255ADC() {
-    // Subsystem routine
-}
-}
+int* fn_80255ADC(int* first, int* last, const int& value) { return Find(first, last, value); }
 
-extern "C" {
-// 0x80255B10 (40 bytes): fn_80255B10
-void fn_80255B10() {
-    // Subsystem routine
-}
-}
+x_std::vector<int>* fn_80255B10(IntVector* self) { return self->init(); }
 
-extern "C" {
-// 0x80255B38 (112 bytes): fn_80255B38
-void fn_80255B38() {
-    // Subsystem routine
+void fn_80255B38(IntVector* self, const IntVector::Item& value) {
+    if (self->capacity <= self->last)
+        fn_80255888(self, self->size() + 1);
+    self->append(value);
 }
-}
 
-// 0x80255BA8 (76 bytes): CDebugI::PrintToScreen
-void CDebugI::PrintToScreen() {
-    // Subsystem routine
-}
+void PrintNothing(void*, ...) {}
 
-extern "C" {
-// 0x80255BF4 (200 bytes): fn_80255BF4
-void fn_80255BF4() {
-    // Subsystem routine
+void fn_80255BF4(IntVector* self, unsigned int count, const IntVector::Item& value) {
+    self->clear();
+    fn_0x80229814(self, count);
+    for (; count != 0; --count) {
+        if (self->capacity <= self->last)
+            fn_0x80229814(self, self->size() + 1);
+        self->append(value);
+    }
 }
-}
 
-extern "C" {
-// 0x80255CBC (72 bytes): fn_80255CBC
-void fn_80255CBC() {
-    // Subsystem routine
+IntVector* fn_80255CBC(IntVector* self, unsigned int count, const IntVector::Item& value) {
+    self->init();
+    fn_80255BF4(self, count, value);
+    return self;
 }
-}
 
-extern "C" {
-// 0x80255D04 (64 bytes): fn_80255D04
-void fn_80255D04() {
-    // Subsystem routine
-}
-}
+VectorGroup* fn_80255D04(VectorGroup* self) { return new (reinterpret_cast<InPlace*>(self)) VectorGroup; }
 
-extern "C" {
-// 0x80255D44 (140 bytes): fn_80255D44
-void fn_80255D44() {
-    // Subsystem routine
+void fn_80255D44(OwnerPart* self, int flags) {
+    self->table = lbl_802D2320;
+    delete self->owned;
+    self->owned = 0;
+    fn_0x8022A05C(self->part100, 2);
+    fn_800F413C(self->part80, 2);
+    fn_800FBBE4(self, flags);
 }
-}
 
-extern "C" {
-// 0x80255DD0 (32 bytes): fn_80255DD0
-void fn_80255DD0() {
-    // Subsystem routine
-}
-}
+void fn_80255DD0(void* self) { fn_800F3E3C(self); }
 
-extern "C" {
-// 0x80255DF0 (32 bytes): fn_80255DF0
-void fn_80255DF0() {
-    // Subsystem routine
-}
+void fn_80255DF0(char* first, char* last, const int& value) {
+    for (; first != last; ++first)
+        *first = value;
 }
 
-extern "C" {
-// 0x80255E10 (16 bytes): fn_80255E10
-void fn_80255E10() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator fn_80255E10(ActorFloatList* self) { return self->begin(); }
 
-extern "C" {
-// 0x80255E20 (12 bytes): fn_80255E20
-void fn_80255E20() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator fn_80255E20(ActorFloatList* self) { return self->end(); }
 
-extern "C" {
-// 0x80255E2C (140 bytes): fn_80255E2C
-void fn_80255E2C() {
-    // Subsystem routine
-}
-}
+NumberList::iterator fn_80255E2C(NumberList* self, const NumberList::iterator& position) { return self->erase(position); }
 
-extern "C" {
-// 0x80255EB8 (56 bytes): fn_80255EB8
-void fn_80255EB8() {
-    // Subsystem routine
-}
-}
+ListHeader* fn_80255EB8(ListHeader* self) { return self->init(); }
 
-extern "C" {
-// 0x80255EF0 (168 bytes): fn_80255EF0
-void fn_80255EF0() {
-    // Subsystem routine
+void fn_80255EF0(NumberList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
-}
 
-extern "C" {
-// 0x80255F98 (144 bytes): fn_80255F98
-void fn_80255F98() {
-    // Subsystem routine
-}
-}
+void fn_80255F98(NumberList* self, const int& value) { self->push_back(value); }
 
-extern "C" {
-// 0x80256028 (156 bytes): fn_80256028
-void fn_80256028() {
-    // Subsystem routine
+void fn_80256028(IntVector* self, int flags) {
+    self->clear();
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
-}
 
-extern "C" {
-// 0x802560C4 (840 bytes): fn_802560C4
-void fn_802560C4() {
-    // Subsystem routine
-}
-}
+void fn_802560C4(IntVector* self, unsigned int index, unsigned int count, const int& value) { self->insert(index, count, value); }
 
-extern "C" {
-// 0x8025640C (164 bytes): fn_8025640C
-void fn_8025640C() {
-    // Subsystem routine
+void fn_8025640C(IntVector* self, unsigned int count, int value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->clear();
+    else if (count > length)
+        fn_802560C4(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
-}
 
-extern "C" {
-// 0x802564B0 (292 bytes): fn_802564B0
-void fn_802564B0() {
-    // Subsystem routine
-}
-}
+void fn_802564B0(IntVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x802565D4 (40 bytes): fn_802565D4
-void fn_802565D4() {
-    // Subsystem routine
-}
-}
+x_std::vector<int>* fn_802565D4(IntVector* self) { return self->init(); }
 
-extern "C" {
-// 0x802565FC (16 bytes): fn_802565FC
-void fn_802565FC() {
-    // Subsystem routine
-}
-}
+void fn_802565FC(IntVector* self) { self->pop_back(); }
 
-extern "C" {
-// 0x8025660C (32 bytes): fn_8025660C
-void fn_8025660C() {
-    // Subsystem routine
-}
-}
+void fn_8025660C(void* self) { fn_800FB4DC(self); }
 
-extern "C" {
-// 0x8025662C (24 bytes): fn_8025662C
-void fn_8025662C() {
-    // Subsystem routine
-}
-}
+const unsigned char& fn_8025662C(const unsigned char& a, const unsigned char& b) { return a < b ? b : a; }
 
-extern "C" {
-// 0x80256644 (320 bytes): fn_80256644
-void fn_80256644() {
-    // Subsystem routine
-}
-}
+void fn_80256644(VectorVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x80256784 (292 bytes): fn_80256784
-void fn_80256784() {
-    // Subsystem routine
-}
-}
+void fn_80256784(FloatVector* self, unsigned int count) { self->reserve(count); }
 
-extern "C" {
-// 0x802568A8 (280 bytes): fn_802568A8
-void fn_802568A8() {
-    // Subsystem routine
-}
-}
+void fn_802568A8(ActorFollowList* self, const ActorFollowList::Item& value) { self->push_back(value); }
 
-extern "C" {
-// 0x802569C0 (364 bytes): fn_802569C0
-void fn_802569C0() {
-    // Subsystem routine
+FollowInfo* fn_802569C0(ActorFollowList* self, ActorLink* actor) {
+    FollowInfo* info = 0;
+    if (actor) {
+        fn_802568A8(self, ActorFollowList::Item(ActorLink(actor), FollowInfo()));
+        info = &self->back().info;
+    }
+    return info;
 }
-}
 
-extern "C" {
-// 0x80256B2C (8 bytes): fn_0x80256B2C
-void fn_0x80256B2C() {
-    // Subsystem routine
-}
-}
+unsigned int CountFollowed(const ActorFloatList* self) { return self->count; }
 
-extern "C" {
-// 0x80256B34 (56 bytes): fn_80256B34
-void fn_80256B34() {
-    // Subsystem routine
-}
-}
+ListHeader* fn_80256B34(ListHeader* self) { return self->init(); }
 
-extern "C" {
-// 0x80256B6C (16 bytes): fn_80256B6C
-void fn_80256B6C() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator fn_80256B6C(ActorFloatList* self) { return self->begin(); }
 
-extern "C" {
-// 0x80256B7C (12 bytes): fn_80256B7C
-void fn_80256B7C() {
-    // Subsystem routine
-}
-}
+ActorFloatList::iterator fn_80256B7C(ActorFloatList* self) { return self->end(); }
 
-extern "C" {
-// 0x80256B88 (12 bytes): fn_80256B88
-void fn_80256B88() {
-    // Subsystem routine
-}
-}
+ActorLink* fn_80256B88(const ActorFloatList::iterator& position) { return (*position).actor.target; }
 
-extern "C" {
-// 0x80256B94 (12 bytes): fn_0x80256B94
-void fn_0x80256B94() {
-    // Subsystem routine
-}
-}
+float* GetFollowInfo(const ActorFloatList::iterator& position) { return &(*position).info; }
 
-extern "C" {
-// 0x80256BA0 (172 bytes): fn_80256BA0
-void fn_80256BA0() {
-    // Subsystem routine
-}
-}
+LinkList::iterator fn_80256BA0(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
 
-extern "C" {
-// 0x80256C4C (140 bytes): fn_80256C4C
-void fn_80256C4C() {
-    // Subsystem routine
+void fn_80256C4C(VectorVector* self, const VectorVector::Item& value) {
+    if (self->capacity <= self->last)
+        fn_80256644(self, self->size() + 1);
+    self->append(value);
 }
-}
 
-extern "C" {
-// 0x80256CD8 (112 bytes): fn_80256CD8
-void fn_80256CD8() {
-    // Subsystem routine
+void fn_80256CD8(FloatVector* self, const FloatVector::Item& value) {
+    if (self->capacity <= self->last)
+        fn_80256784(self, self->size() + 1);
+    self->append(value);
 }
-}
 
-extern "C" {
-// 0x80256D48 (200 bytes): fn_80256D48
-void fn_80256D48() {
-    // Subsystem routine
+void fn_80256D48(LinkList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
 }
-}
 
-extern "C" {
-// 0x80256E10 (100 bytes): fn_80256E10
-void fn_80256E10() {
-    // Subsystem routine
-}
+float* fn_80256E10(ActorFloatList* self, const ActorLink* actor) {
+    float* info = 0;
+    if (actor) {
+        for (ActorFloatList::iterator it = self->begin(); !info && it != self->end(); ++it) {
+            if ((*it).actor.target == actor)
+                info = &(*it).info;
+        }
+    }
+    return info;
 }
 
-extern "C" {
-// 0x80256E74 (104 bytes): fn_80256E74
-void fn_80256E74() {
-    // Subsystem routine
-}
+bool fn_80256E74(TargetList* self, const void* actor) {
+    bool found = false;
+    if (actor) {
+        for (TargetList::iterator it = self->begin(); !found && it != self->end(); ++it)
+            found = *it == actor;
+    }
+    return found;
 }
 
-extern "C" {
-// 0x80256EDC (96 bytes): fn_80256EDC
-void fn_80256EDC() {
-    // Subsystem routine
+void fn_80256EDC(TwoLinks* self, int flags) {
+    self->second.Unlink();
+    self->first.Unlink();
+    fn_8021917C(self, flags);
 }
 }
-
