@@ -40,6 +40,7 @@ struct vector3 {
     float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
     float LengthSquared() const { return x * x + y * y + z * z; }
     float Length() const { return x_sqrt__Ff(LengthSquared()); }
+    void Negate() { Set(-x, -y, -z); }
     // Returns whether the vector had a length.
     int SetLength(float wanted) {
         float length = Length();
@@ -52,6 +53,7 @@ inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.
 inline vector3 operator*(const vector3& a, float s) { return vector3(a.x * s, a.y * s, a.z * s); }
 template <class T> inline T Max(T a, T b) { return a >= b ? a : b; }
 
+inline bool operator==(const vector3& a, const vector3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
 struct vector2 {
     float x, y;
     vector2() {}
@@ -184,9 +186,14 @@ struct CCollisionResponse {
     int hasNext;    // 24
     int field28;
     CCollisionResponse() : active(1), flags(0), movesLeft(4), hasNext(0) {}
+    void SetActive(int value) { active = value; }
+    int HasNext() const { return hasNext; }
+    const vector3& Next() const { return next; }
     void UseMove() {
-        hasNext = 0;
-        active = --movesLeft > 0;
+        if (active) {
+            hasNext = 0;
+            active = --movesLeft > 0;
+        }
     }
 };
 struct CActorArray {
@@ -226,6 +233,7 @@ struct CCollisionSubspace {
     vector3 low, high;
     CActorArray actors;  // 24
     CActor** limit;
+    CActorArray& Actors() { return actors; }
     void Set(const vector3& center, float reach) {
         low.x = center.x - reach;
         low.y = center.y - reach;
@@ -236,6 +244,10 @@ struct CCollisionSubspace {
     }
     CActor* items[1000];
 };
+
+// The game uses this value for "infinite", for example the mass of an actor that nothing moves.
+static inline float Abs(float v) { return v < 0.0f ? -v : v; }
+static inline float Infinity() { return 1e30f; }
 
 struct CActorPhysics {
     int field0;
@@ -249,7 +261,8 @@ struct CActorPhysics {
     vector3 field40;
     vector3 force;      // 52
 
-    bool HasFiniteMass() const { return mass > 0.0f && mass < 1e30f; }
+    bool HasFiniteMass() const { return mass > 0.0f && mass < Infinity(); }
+    float Mass() const { return mass; }
     float Friction() const { return friction; }
     float Elasticity() const { return elasticity; }
 };
@@ -265,13 +278,22 @@ struct CActorBody {
 struct CStepInfo : CGameClassAllocator {
     CStepInfo() __asm__("fn_80102330");
     int used;       // 4: the base takes the first word
-    int words[5];
+    float height;   // 8
+    float drop;     // 12
+    float stride;   // 16
+    int words[2];
+    float Stride() const {
+        const float usual = 0.5f;
+        if (stride == 0.0f) return usual;
+        return stride;
+    }
 };
 struct CGroundInfo : CGameClassAllocator {
     CGroundInfo();
     ~CGroundInfo();
     int used;       // 4: the base takes the first word
-    int words[16];
+    int words[15];
+    int field68;
 };
 struct CDamageBehaviour;
 struct CActorShadow {
@@ -407,6 +429,46 @@ struct ParticleList {
 
 struct CollisionLevel;
 struct CLevel;
+struct CAnimationState {
+    char field0[12];
+    unsigned flags;  // 12
+    bool HasFlags(unsigned mask) const { return (flags & mask) != 0; }
+};
+struct CActorAnimation {
+    char field0[12];
+    CAnimationState* state;  // 12
+    CAnimationState* State() const { return state; }
+};
+// INFERRED: only the distance that CActor::MoveWithStepping adds is known.
+struct CActorWave {
+    char field0[40];
+    float reach;  // 40
+};
+// INFERRED: how an actor turns under forces
+struct CActorSpin {
+    int field0;
+    vector3 inertia;   // 4: 0 stands for an axis that nothing turns
+    char field16[48];
+    vector3 velocity;  // 64: about the three axes of the actor
+    const vector3* Inertia() const { return &inertia; }
+};
+struct CActorLink {
+    char field0[208];
+    char target[16];  // 208: safe_ptr
+};
+// Actors that this one never collides with. INFERRED from the only use, in CActor::Move
+struct CActorLinks {
+    char field0[16];
+    struct List {
+        int allocator;
+        CActorLink** first;
+        CActorLink** last;
+        CActorLink** begin() const { return first; }
+        CActorLink** end() const { return last; }
+        int size() const { return last > first ? last - first : 0; }
+        bool empty() const { return last <= first; }
+    } list;  // 16
+};
 struct CActorChildren;
 struct ChildLinks {
     CActor* next;
@@ -473,18 +535,23 @@ struct CActorData : CActorPrefix, ChildLinks {
     CActorBody* body;           // 280
     vector3 delta;              // 284
     vector3 shove;              // 296
-    char shovedBy[16];          // 308: safe_ptr
-    int field324;
+    char shovedBy[12];          // 308: safe_ptr
+    CActorSpin* spin;           // 320
+    CActorAnimation* animation;  // 324
     matrix4 world;              // 328
     char field392[72];
     float field464;             // 464
     char field468[16];
     CActorDrawInfo* drawInfo;   // 484
-    char field488[28];
+    char field488[12];
+    CActorWave* field500;       // 500
+    char field504[12];
     CActorTimers* timers;       // 516
     CActorAssociates* associates;    // 520
     CActorSpecialties* specialties;  // 524
-    char field528[12];
+    int field528;
+    CActorLinks* links;         // 532
+    int field536;
     unsigned collideMask1;      // 540
     unsigned collideMask2;      // 544
     char field548[40];
@@ -507,7 +574,8 @@ struct CActor : CActorData {
     virtual void HandleEntryByActor(CActor* actor);     // 38
     virtual void HandleExitByActor(CActor* actor);      // 39
 #define SLOT8(n) SLOT4(n##x) SLOT4(n##y)
-    SLOT8(i) SLOT8(j) SLOT8(k) SLOT8(l) SLOT8(m) SLOT8(n) SLOT8(o) SLOT(p)
+    virtual int HandleFailedStep(int tries, const CCollision& collision, vector3& move);  // 40
+    SLOT(i0) SLOT(i1) SLOT(i2) SLOT4(ix) SLOT8(j) SLOT8(k) SLOT8(l) SLOT8(m) SLOT8(n) SLOT8(o) SLOT(p)
     virtual void RefreshMatrix(const matrix4* parent);  // 97
 
     bool HasOptions(unsigned mask) const { return (options & mask) != 0; }
@@ -523,11 +591,14 @@ struct CActor : CActorData {
     bool IsImmovable() const { return !physics || physics->inverseMass == 0.0f; }
     int HasDrawInfo() const { return drawInfo ? 1 : 0; }
     bool HasBody() const { return body != 0; }
+    bool HasLinks() const { return links != 0; }
 
+    float Mass() const { return physics ? physics->Mass() : 0.0f; }
     float Friction() const { return physics ? physics->Friction() : 0.0f; }
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
     float Density() const { return body ? body->density : 0.0f; }
     const vector3& Position() const { return position; }
+    vector3& Delta() { return delta; }
     const vector3& Size() const { return size; }
     const vector3& Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
     CActorPhysics* Physics() {
@@ -587,6 +658,18 @@ struct CActor : CActorData {
     const RegionList* Regions() const { return associates ? &associates->regions : 0; }
     RegionList* Regions() { return associates ? &associates->regions : 0; }
 
+    CAnimationState* HasAnimation() const {
+        bool none = animation == 0;
+        return none ? 0 : animation->state;
+    }
+    bool IsAnimationMoving() const { return HasAnimation() && HasAnimation()->HasFlags(2); }
+    // The step data, if the actor can climb steps now.
+    CStepInfo* ActiveStep() const {
+        if (Step() && (!Geometry() || !IsAnimationMoving()) && HasStep()->used
+            && (!(HasGround() && HasSettings(8)) || (HasGround()->field68 <= 1 && !(Velocity().y >= 2.0f))))
+            return Step();
+        return 0;
+    }
     void SetPosition(const vector3& v) {
         dirty |= 8;
         position = v;
@@ -637,7 +720,9 @@ struct CShadowMesh : CShadowMeshData {
     virtual void Render(const matrix4&, float);  // 4
 };
 struct CGameData {
-    char field0[156];
+    char field0[132];
+    float field132;          // INFERRED: length of a step
+    char field136[20];
     CGameSettings* drawing;  // 156
     char field160[24];
     int renderFlags;         // 184
