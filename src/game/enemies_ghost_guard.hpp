@@ -1,0 +1,227 @@
+#ifndef GAME_ENEMIES_GHOST_GUARD_HPP
+#define GAME_ENEMIES_GHOST_GUARD_HPP
+// Shared by the units of the ghost, the guards and the Flink enemy (0x801E1B98 - 0x801E4414).
+//
+// INFERRED: the names of the types and fields come from what the code does with them. The class names CGhost, CYabuGuard and CFlink
+// are suggested by the PS2 version.
+#include "game/enemies_creature_modes.hpp"
+
+struct Ghost : Creature {
+    int stunned;                    // 1400: hit while it was visible
+};
+
+// An enemy that jumps to a point behind the player.
+struct Lunger : Creature {
+    int word1400, word1404;
+    int lunging;                    // 1408
+};
+
+struct Flink : Creature {
+    float modeLimit;                // 1400
+    float modeElapsed;              // 1404
+    float chance;                   // 1408: of mode 19 after a mode ends
+};
+
+// The table pointer as a plain field, for the functions that set it.
+struct FlinkTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[335];
+    unsigned char fixedSpeeds;      // 947
+    char pad948[452];
+    float modeLimit, modeElapsed, chance;
+};
+struct LungerTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[788];
+    int word1400, word1404, lunging;
+};
+
+struct DamageInfo {
+    char pad0[52];
+    int kinds;                      // 52
+};
+struct Attacker {
+    char pad0[1980];
+    int attackKind;                 // 1980: from 1, 0 for none
+    int attackNumber;               // 1984
+    char pad1988[232];
+    int bounceKind;                 // 2220
+};
+inline int AttackKind(const Creature* actor) { return reinterpret_cast<const Attacker*>(actor)->attackKind; }
+inline int KindBit(int kind) { return 1 << (kind - 1); }
+inline int AttackNumber(const Creature* actor) { return reinterpret_cast<const Attacker*>(actor)->attackNumber; }
+
+struct GuardedActor {
+    char pad0[232];
+    int hotPoint, bone;             // 232
+};
+struct Matrix { float m[4][4]; };
+
+extern "C" {
+extern char lbl_802864A8[], lbl_80286494[], lbl_80286508[], lbl_80286500[], lbl_80286550[], lbl_8028653C[], lbl_802866C8[], lbl_802866AC[];
+extern const int lbl_802CD588[], lbl_802CCEC8[], lbl_802CC808[], lbl_802CDC48[], lbl_802CE2F0[];
+extern const Property lbl_80286528, lbl_80286590, lbl_80286738;
+extern void* lbl_802A7E10;
+extern void* lbl_802A7E14;
+extern void* lbl_802A7E18;
+extern const float lbl_802831A4;    // 0.5
+extern int lbl_8031ECC8, lbl_8031ECD8;
+extern const int lbl_802867F8[2];
+
+Vec3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
+void* Refresh__6CActorCFv(void*);
+void Update__6CActorFf(ActorBase*, float);
+void SpawnActor__6CLevelFP6CActorP6CActor(Level*, ActorBase*, ActorBase*);
+void GetHotPoint__6CActorCFiR7matrix4(GuardedActor*, int, Matrix&);
+void __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(ActorPtr*, const ActorPtr*);
+void* __ct__6CActorFPCcPCcPCc_800BA2D4(void*, int, int, int);
+float x_atan2__Fff(float, float);
+float x_acos__Ff(float);
+float x_cos__Ff(float);
+float x_sqrt__Ff(float);
+float x_MinAngleDiff__Fff(float, float);
+float x_ModAngle2__Ff(float);
+struct CameraView;
+int fn_80010508(CameraView&, int, const Vec3&, float);
+void fn_800BB824(ActorBase*, const Matrix&);
+void fn_800C812C(ActorBase*);
+GuardedActor* fn_800D25C0(ActorBase*);
+GuardedActor* fn_800D4DD4(GuardedActor*, ActorBase*);
+float fn_800D5650(const ActorBase*, const ActorBase*);
+float fn_800D6A94(const ActorBase*);
+void fn_800D6C58(ActorBase*, float);
+void fn_800D6D0C(ActorBase*, float);
+void fn_801C3A0C(Creature*);
+void fn_801C43E4(Creature*);
+float fn_801C7760(Creature*);
+int fn_801C78E4(Creature*, float);
+void fn_801C84A0(Creature*, Attacker*);
+void fn_801C88B8(Creature*, DamageInfo*, int, int);
+void fn_801C9754(Creature*);
+int fn_801CC82C(Creature*, float);
+void fn_801CE478(Creature*, Attacker*);
+void fn_801CE820(Creature*, float);
+void fn_801CEFEC(Creature*);
+void fn_801CF8C8(Creature*, const Vec3&);
+void fn_801CF914(Creature*, Creature*);
+const Vec3& fn_801D345C(ActorTarget*);
+void fn_801D3550(ActorTarget*, const Vec3&);
+
+void fn_801E25F4(int, unsigned short);
+void fn_801E3794(int, unsigned short);
+void fn_801E30A4(Creature*);
+void fn_801E30E4(Creature*);
+void fn_801E312C(Creature*);
+void fn_801E3C94(Flink*);
+void fn_801E3D08(Flink*, float);
+void fn_801E3DD4(Creature*);
+void fn_801E3DD8(Creature*);
+void fn_801E3DDC(Creature*);
+void fn_801E3EB0(Creature*);
+}
+
+// Brings an actor back when the camera does not see its place any more.
+struct Respawner : CreatureModes {
+    int word612;
+    ActorBase* subject;             // 616
+    float delay;                    // 620
+};
+struct CameraView { int words[60]; };
+struct CameraActor : CreatureModes {
+    char pad612[4];
+    CameraView view;                // 616
+    CameraView& View() {
+        if (flags50) {
+            V97(parent ? Refresh__6CActorCFv(parent) : 0);
+            flags50 = 0;
+        }
+        return view;
+    }
+};
+inline Creature* Player(const Creature* self) { return Player__6CLevelCFi(self->level, 0); }
+
+inline void* TargetActor(const ActorTarget& target) {
+    return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
+}
+
+inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline Vec3 operator*(const Vec3& a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
+
+inline char TryMode(Creature* self, int mode) { return self->V76(mode) != 0; }
+
+// The angles for changes; the transform must be made again.
+inline Vec3& ChangeAngles(Creature* self) {
+    self->flags50 |= 2;
+    return self->rotation.Angles();
+}
+inline Vec3 CurrentAngles(const Creature* self) {
+    if (self->rotation.isQuaternion)
+        return BuildAngles__15CSchizoRotationFRC10quaternion(self->rotation.quaternion);
+    return self->rotation.angles;
+}
+
+inline float Heading(const Vec3& direction) { return x_atan2__Fff(direction.x, direction.z); }
+
+// Goes to the target by one step at most.
+inline float Approach(float value, const float& target, float step) {
+    float difference = target - value;
+    if (difference < -step)
+        return value - step;
+    return difference > step ? value + step : target;
+}
+inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+
+// Can it hurt the player? The ghost cannot while it is nearly invisible.
+inline bool IsDangerous(const Creature* self) {
+    bool dangerous = false;
+    if (Mode(self) == 5 || (Mode(self) == 19 && fn_800D6A94(self) > 0.4f))
+        dangerous = true;
+    return dangerous;
+}
+
+inline float FlatDistanceSquared(const ActorBase* a, const ActorBase* b) {
+    float x = a->position.x - b->position.x, z = a->position.z - b->position.z;
+    return x * x + z * z;
+}
+inline float Square(float value) { return value * value; }
+
+// A point on the line from the creature to the player, beyond the player, at the player's height.
+inline void AimBeyondPlayer(Creature* self, float factor) {
+    Creature* player = Player(self);
+    Vec3 toPlayer = player->position;
+    toPlayer -= self->Position();
+    Vec3 point(toPlayer.x * factor + player->Position().x, player->Position().y, toPlayer.z * factor + player->Position().z);
+    fn_801D3550(&self->target1368, point);
+    fn_801D3550(&self->target, point);
+}
+
+// Makes the direction one unit long in the X-Z plane; false when it is too short.
+inline bool NormalizeFlat(Vec3& v) {
+    v.y = 0.0f;
+    float lengthSquared = v.x * v.x + v.z * v.z;
+    bool valid = lengthSquared >= 1e-25f;
+    if (valid) {
+        float scale = x_1oversqrt__Ff(lengthSquared);
+        v.x *= scale;
+        v.z *= scale;
+    }
+    return valid;
+}
+
+inline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline float Length(const Vec3& v) { return x_sqrt__Ff(v.SquaredLength()); }
+inline float AngleBetween(const Vec3& a, const Vec3& b) {
+    float lengths = Length(a) * Length(b);
+    if (lengths == 0.0f)
+        return 0.0f;
+    float cosine = Dot(a, b) / lengths;
+    if (cosine > 1.0f)
+        cosine = 1.0f;
+    else if (cosine < -1.0f)
+        cosine = -1.0f;
+    return x_acos__Ff(cosine);
+}
+
+#endif

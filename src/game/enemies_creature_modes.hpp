@@ -67,7 +67,7 @@ float fn_801CC9C4(Creature*);
 bool fn_801CD7E8(Creature*);
 int fn_801CDF4C(Creature*, TextFileParser*);
 void fn_801CE4FC(Creature*, Creature*, int);
-void fn_801CE574(Creature*);
+void fn_801CE574(Creature*, int, int, float*);
 void fn_801CEF1C(Creature*);
 void fn_801CF960(Creature*);
 void fn_801D3518(ActorTarget*, Creature*);

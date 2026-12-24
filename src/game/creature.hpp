@@ -153,14 +153,17 @@ struct ActorBase {
     unsigned flags;             // 64
     int flags68;                // 68
     Vec3 position;              // 72
-    char pad84[4];
+    float radius84;             // 84
     Level* level;               // 88
     char pad92[4];
     float fadeIn;               // 96
     float fadeOut;              // 100
     char pad104[4];
     unsigned char animationDone;// 108
-    char pad109[59];
+    unsigned char byte109;      // 109
+    char pad110[14];
+    ActorBase* parent;          // 124
+    char pad128[40];
     Vec3 origin;                // 168
     char pad180[64];
     Rotation rotation;          // 244
@@ -169,7 +172,8 @@ struct ActorBase {
     Vec3 push;                  // 284
     char pad296[28];
     CreatureMode* mode;         // 324
-    char pad328[140];
+    char pad328[136];
+    float age;                  // 464
     int actorId;                // 468
     char pad472[16];
     Vec3 point488;              // 488
@@ -287,9 +291,9 @@ struct CreatureModes : ActorBase {
     virtual void V94();
     virtual void V95();
     virtual void V96();
-    virtual void V97();
+    virtual void V97(void*);
     virtual void V98();
-    virtual void V99();
+    virtual int V99();
     virtual void V100();
     virtual void V101();
     virtual void V102();
@@ -307,7 +311,7 @@ struct CreatureModes : ActorBase {
     virtual void V114(ActorBase*, Collision*);
     virtual void V115();
     virtual void V116();
-    virtual void V117();
+    virtual void V117(float);
     virtual void V118();
     virtual void V119();
     virtual void V120();
@@ -443,7 +447,10 @@ struct Creature : CreatureModes {
     RandomRange waitTime;       // 680
     char pad688[8];
     RandomRange searchTime;     // 696
-    char pad704[32];
+    char pad704[8];
+    RandomRange range712;       // 712
+    char pad720[8];
+    RandomRange range728;       // 728
     RandomRange stunTime;       // 736
     RandomRange recoverTime;    // 744
     RandomRange returnTime;     // 752
@@ -452,7 +459,8 @@ struct Creature : CreatureModes {
     float timer776;             // 776
     char pad780[4];
     int reincarnationsLeft;     // 784
-    char pad788[36];
+    char pad788[32];
+    int targetKinds;            // 820: one bit for each kind of target, 0 for all
     int word824;                // 824
     int word828;                // 828
     float contactDamage;        // 832
@@ -464,7 +472,7 @@ struct Creature : CreatureModes {
     float speed;                // 900
     float scale904;             // 904
     float scale908;             // 908
-    char pad912[4];
+    int seenAttack;             // 912: number of the last attack that this creature reacted to
     int word916;                // 916
     float value920;             // 920
     char pad924[4];
@@ -472,7 +480,9 @@ struct Creature : CreatureModes {
     int lastAnimation;          // 932
     char pad936[5];
     unsigned char dying;        // 941
-    char pad942[4];
+    char pad942[2];
+    unsigned char byte944;      // 944
+    char pad945[1];
     unsigned char reportsFailedSteps;// 946
     unsigned char fixedSpeeds;  // 947
     char pad948[4];

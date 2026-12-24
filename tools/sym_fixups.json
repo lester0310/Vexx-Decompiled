@@ -37,20 +37,6 @@
    "__dl__19CGameClassAllocatorPv"
   ]
  ],
- "enemies_cghost_cyabuguard_combat.o": [
-  [
-   "EnterFadeAwayMode__6CGhost",
-   "CGhost::EnterFadeAwayMode"
-  ],
-  [
-   "sym_CYabuGuard_ExitRecoverMode",
-   "CYabuGuard::ExitRecoverMode"
-  ],
-  [
-   "sym_CCreature_ExitRecoverMode",
-   "CCreature::ExitRecoverMode"
-  ]
- ],
  "scene_level_management_suite.o": [
   [
    "sym_CGameControllers_EnableAllRumbles",
@@ -11861,6 +11847,38 @@
   ]
  ],
  "enemies_blower_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_cghost_fade_away.o": [
+  [
+   "sym_CGhost_EnterFadeAwayMode",
+   "CGhost::EnterFadeAwayMode"
+  ]
+ ],
+ "enemies_cghost_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_flink_modes.o": [
+  [
+   "sym_CYabuGuard_ExitRecoverMode",
+   "CYabuGuard::ExitRecoverMode"
+  ],
+  [
+   "sym_CCreature_ExitRecoverMode",
+   "CCreature::ExitRecoverMode"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_respawner_update.o": [
   [
    "__builtin_new",
    "__nw__FUi"

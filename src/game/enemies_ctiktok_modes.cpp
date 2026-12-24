@@ -35,10 +35,10 @@ void fn_801E1568(Creature* self) {
 }
 
 // 0x801E15DC (72 bytes)
-void fn_801E15DC(Creature* self, int, int, float* damage) {
+void fn_801E15DC(Creature* self, int kind, int value, float* damage) {
     if (self->ModeId() != 12)
         *damage = 0.0f;
-    fn_801CE574(self);
+    fn_801CE574(self, kind, value, damage);
 }
 
 // 0x801E1624 (72 bytes)

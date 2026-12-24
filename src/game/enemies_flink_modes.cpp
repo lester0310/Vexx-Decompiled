@@ -1,0 +1,264 @@
+// Vexx (GJXP51) - Flink: creation, damage and modes; guard: recover mode
+// Range: 0x801E3794 - 0x801E4174 (2528 bytes, 36 functions)
+// Built with -mps-float. Owns .rodata 0x802867B8-0x802867F8, so the constants must stay literals.
+#include "game/enemies_ghost_guard.hpp"
+
+extern "C" {
+// 0x801E3794 (40 bytes)
+void fn_801E3794(int initialize, unsigned short priority) {
+    if (priority == 0xFFFF && initialize != 0)
+        lbl_8031ECD8 = 0;
+}
+
+// 0x801E37BC (12 bytes)
+const char* fn_801E37BC() {
+    return lbl_802866C8;
+}
+
+// 0x801E37C8 (12 bytes)
+const char* fn_801E37C8() {
+    return lbl_802866AC;
+}
+
+// 0x801E37D4 (32 bytes)
+void fn_801E37D4(Flink* self) {
+    fn_801E3C94(self);
+}
+
+// 0x801E37F4 (32 bytes)
+void fn_801E37F4(Flink* self, float time) {
+    fn_801E3D08(self, time);
+}
+
+// 0x801E3814 (32 bytes)
+void fn_801E3814(Creature* self) {
+    fn_801E3DD4(self);
+}
+
+// 0x801E3834 (32 bytes)
+void fn_801E3834(Creature* self) {
+    fn_801E3DD8(self);
+}
+
+// 0x801E3854 (32 bytes)
+void fn_801E3854(Creature* self) {
+    fn_801E3DDC(self);
+}
+
+// 0x801E3874 (32 bytes)
+void fn_801E3874(Creature* self) {
+    fn_801E3EB0(self);
+}
+
+// 0x801E3894 (48 bytes)
+void fn_801E3894(CreatureTable* self) {
+    self->table = lbl_802CDC48;
+    fn_801C3900(self);
+}
+
+// 0x801E38C4 (120 bytes)
+FlinkTable* fn_801E38C4(int type, int name, int file) {
+    FlinkTable* enemy = static_cast<FlinkTable*>(operator new(1416));
+    fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
+    enemy->table = lbl_802CDC48;
+    enemy->modeElapsed = 0.0f;
+    enemy->modeLimit = 0.0f;
+    enemy->chance = 0.0f;
+    enemy->fixedSpeeds = 1;
+    return enemy;
+}
+
+// 0x801E393C (52 bytes)
+void fn_801E393C(Creature* self) {
+    fn_801C3A0C(self);
+    self->byte109 = 0;
+}
+
+// 0x801E3970 (104 bytes)
+int fn_801E3970(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286738) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801E39D8 (64 bytes)
+int fn_801E39D8() {
+    const int* values = lbl_802867F8;
+    return values[x_rand2(0, 1)];
+}
+
+// 0x801E3A18 (68 bytes)
+int fn_801E3A18(Creature* self) {
+    return Mode(self) == 19 || Mode(self) == 20;
+}
+
+// 0x801E3A5C (44 bytes)
+int fn_801E3A5C(Creature* self, int mode) {
+    int result = 0;
+    if (mode == 6 || (mode == 16 && self->dying != 0))
+        result = 1;
+    return result;
+}
+
+// 0x801E3A88 (60 bytes)
+void fn_801E3A88(Creature* self) {
+    if (self->ModeId() != 6)
+        fn_801C9754(self);
+}
+
+// 0x801E3AC4 (108 bytes)
+void fn_801E3AC4(Flink* self) {
+    float value = x_frand__Fff(0.0f, 1.0f);
+    int mode = value <= self->chance ? 19 : 5;
+    self->V76(mode);
+}
+
+// 0x801E3B30 (116 bytes)
+void fn_801E3B30(Creature* self, Attacker* player) {
+    if (self->ModeId() != 6) {
+        fn_801C84A0(self, player);
+    } else if (player->bounceKind == 2) {
+        self->dying = 1;
+        fn_800CB864(self, 1, 1, 0.0f);
+    }
+}
+
+// 0x801E3BA4 (8 bytes)
+int fn_801E3BA4() {
+    return 0;
+}
+
+// 0x801E3BAC (8 bytes)
+int fn_801E3BAC() {
+    return 0;
+}
+
+// 0x801E3BB4 (168 bytes)
+// INFERRED: "changed". Retail keeps the trace of a result that all three branches collect and nothing reads (the shared end of the
+// three calls). Its name and purpose are unknown. A port can drop it.
+void fn_801E3BB4(Creature* self) {
+    bool changed;
+    if (self->ModeId() == 8) {
+        changed = TryMode(self, 6);
+    } else if (x_rand2(0, 99) > 69) {
+        changed = TryMode(self, 12);
+    } else {
+        self->value1308 = 0.5f;
+        changed = TryMode(self, 1);
+    }
+}
+
+// 0x801E3C5C (56 bytes)
+void fn_801E3C5C(Creature* self) {
+    self->V76(1);
+}
+
+// 0x801E3C94 (116 bytes)
+void fn_801E3C94(Flink* self) {
+    self->modeElapsed = 0.0f;
+    self->bodyScale = 1.0f;
+    self->target.kind = self->target1312.kind;
+    __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(&self->target.actor, &self->target1312.actor);
+    self->target.point = self->target1312.point;
+}
+
+// 0x801E3D08 (204 bytes)
+void fn_801E3D08(Flink* self, float time) {
+    void* target = TargetActor(self->target1312);
+    self->bodyScale = 1.0f;
+    if (!target) {
+        self->scale908 = 1.0f;
+        self->scale904 = 1.0f;
+        self->V100();
+    } else if (self->animationDone) {
+        self->modeElapsed += time;
+        if (self->modeElapsed >= self->modeLimit)
+            self->V76(20);
+    }
+}
+
+// 0x801E3DD4 (4 bytes)
+void fn_801E3DD4(Creature*) {
+}
+
+// 0x801E3DD8 (4 bytes)
+void fn_801E3DD8(Creature*) {
+}
+
+// 0x801E3DDC (212 bytes)
+void fn_801E3DDC(Creature* self) {
+    Creature* target = static_cast<Creature*>(TargetActor(self->target1312));
+    self->bodyScale = 1.0f;
+    if (!target) {
+        self->V100();
+    } else if (self->animationDone) {
+        if (target->InvulnerableTime() > 0.0f)
+            self->V108();
+        else
+            self->V103();
+    }
+}
+
+// 0x801E3EB0 (4 bytes)
+void fn_801E3EB0(Creature*) {
+}
+
+// 0x801E3EB4 (128 bytes)
+void fn_801E3EB4(Creature* self) {
+    self->bodyScale = 1.0f;
+    if (self->countdown.expired != 0) {
+        if (Player(self)->ModeId() != 214)
+            self->V103();
+    }
+}
+
+// 0x801E3F34 (164 bytes)
+void fn_801E3F34(Creature* self) {
+    if (self->animationDone) {
+        if (!fn_801C80E4(self, Player(self)))
+            self->V103();
+        else
+            self->V111();
+    } else {
+        fn_801D3518(&self->target1312, Player(self));
+        fn_801C43E4(self);
+    }
+}
+
+// 0x801E3FD8 (56 bytes)
+void fn_801E3FD8(Creature* self) {
+    fn_801CEF1C(self);
+    self->speed = 1.5f;
+}
+
+// 0x801E4010 (72 bytes)
+void fn_801E4010(Creature* self) {
+    ActorTarget* target = &self->target1368;
+    fn_801CEFEC(self);
+    fn_801D3518(target, Player(self));
+}
+
+// 0x801E4058 (68 bytes)
+void sym_CYabuGuard_ExitRecoverMode(Creature* self) {
+    self->bodyScale = 1.0f;
+    sym_CCreature_ExitRecoverMode();
+    self->speed = 1.0f;
+}
+
+// 0x801E409C (112 bytes)
+void fn_801E409C(Creature* self, float time) {
+    if (fn_801C7760(self) > 0.0f)
+        fn_801D3518(&self->target1368, Player(self));
+    fn_801CE820(self, time);
+}
+
+// 0x801E410C (104 bytes)
+void fn_801E410C(Creature* self) {
+    const float shortest = 0.5f;
+    if (self->ModeTime() > shortest)
+        self->V76(6);
+}
+}

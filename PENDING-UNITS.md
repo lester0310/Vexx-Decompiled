@@ -21,7 +21,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] bosses_yabu_final_encounter | 60.0% | 154/184 fn | 10.3 KB | next: `Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode` 9.1% (44 B)
-- [ ] enemies_cghost_cyabuguard_combat | 45.2% | 77/96 fn | 10.1 KB | next: `fn_801E2DE0` 3.4% (116 B)
 - [ ] enemies_csliph | 36.9% | 67/92 fn | 10.0 KB | next: `fn_801C2D08` 8.3% (48 B)
 - [ ] engine_audio_render_context_suite | 36.8% | 245/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] enemies_cflymbee | 31.7% | 60/89 fn | 8.8 KB | next: `fn_801D14E8` 8.3% (48 B)
