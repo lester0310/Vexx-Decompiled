@@ -2,7 +2,7 @@
 // Range: 0x800C23E4 - 0x800CAB80 (34716 bytes, 25 functions). An empty body is a stub: that function is not written yet.
 #include "game/actor_hierarchy_behavior_suite_types.hpp"
 
-struct CRegion;
+struct CVertexColor;
 extern "C" {
 float fn_8007A82C(CActorPhysics*, const CActorPhysics*, const vector3& normal, float friction, float bounce);
 int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const CActor&);
@@ -25,7 +25,7 @@ void fn_800D8D98(void* grid, CActorArray&, const vector3&, int);
 void fn_8004DA90(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void fn_80042504(CGame*, int);  // CGame::SetGlobalRenderFlags
 int fn_800D54F8(const CActor*, const vector3&);
-void fn_80013D7C(int count, const vector3*, const int* colors, const vector2*, const vector3*);
+void fn_80013D7C(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
@@ -122,23 +122,69 @@ int fn_800C2F34(CActor*, int tries, const CCollision& collision, vector3& move) 
 void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&) {
 }
 
-static inline void RemoveActor(CActorArray& actors, CActor* const& actor, int& count) {
-    for (CActor** it = actors.first; it != actors.last;) {
-        if (*it == actor) {
-            ++count;
-            *it = actors.last[-1];
-            --actors.last;
-        } else ++it;
+static inline void FillSubspace(CActor* self, CCollisionSubspace& space) {
+    if (space.actors.empty()) {
+        float reach = self->radius + self->delta.Length() + 0.2f;
+        space.Set(self->position, reach);
+        int mask = self->collideMask1 | self->collideMask2;
+        if (self->flags & 32) mask |= 128;
+        SetActors__18CCollisionSubspaceFRC6CLeveli(&space, *self->level, mask);
     }
 }
 
-struct PassedActors {
-    CActor** first;
-    CActor** last;
-    CActor** limit;
-};
-
 void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space) {
+    FillSubspace(self, space);
+    CCollisionResponse response;
+    vector3 move = self->delta;
+    self->delta.Clear();
+    vector3 target = self->Position() + move;
+    vector3 lastNormal;
+    int hits = 0;
+    float lastFraction = 1.0f;
+    CActor* items[100];
+    CActorBuffer passed(items, 100);
+    CCollision collision;
+    while (response.active) {
+        int moved = Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(self, move, collision, response, &space);
+        if (moved) response.active = 0;
+        else if (self->field112) response.active = 0;
+        else if (self->IsHeld()) response.active = 0;
+        else {
+            ++hits;
+            if (self->IsImmovable()) {
+                CActor* other = collision.target;
+                if (space.actors.remove(other) > 0) {
+                    passed.push_back(other);
+                    response.active = 1;
+                } else response.active = 0;
+                if (other->HasFiniteMass()) {
+                    vector3 push = move;
+                    push *= 1.0f - collision.fraction;
+                    CCollisionResponse otherResponse;
+                    CCollision otherCollision;
+                    other->settings |= 0x80000;
+                    if (!Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(other, push, otherCollision, otherResponse, 0))
+                        GetShoved__6CActorFRC7vector3P6CActorPC7vector3(other, push * (1.1f - otherCollision.fraction), self, &collision.normal);
+                }
+            } else if (response.hasNext) move = response.next;
+            else {
+                GetBouncedMovement__10CCollisionCFR7vector3(&collision, move);
+                float along = move.Dot(collision.normal);
+                move += collision.normal * (along * self->Elasticity() - along);
+            }
+            if (response.active) response.UseMove();
+            if (collision.fraction <= 0.001f && lastFraction <= 0.001f) {
+                vector3 away = lastNormal + collision.normal;
+                if (away.SetLength(0.01f)) move += away;
+            }
+            lastNormal = collision.normal;
+            lastFraction = collision.fraction;
+        }
+    }
+    if (self->IsImmovable() && hits > 0) {
+        if (!self->field112) self->SetPosition(target);
+        for (CActor** it = passed.begin(); it != passed.end(); ++it) space.actors.push_back(*it);
+    }
 }
 
 void Move__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space) {
@@ -194,9 +240,9 @@ int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, 
         return 1;
     }
     ++_RecursionCount;
+    int count = 0;
     CActor* passengers[20];
     vector3 places[20];
-    int count = 0;
     for (CActor* actor = self->FirstPassenger(); actor; actor = actor->NextPassenger()) {
         if (count < 20 && actor->IsCollidable()) {
             SetCollides__6CActorFi(actor, 0);
@@ -205,29 +251,34 @@ int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, 
             ++count;
         }
     }
-    vector3 factor(scale.x / self->size.x, scale.y / self->size.y, scale.z / self->size.z);
-    CCollision collision;
-    int hit = FindClosestSolidCollisionOnScale__6CLevelCFR10CCollisionPC6CActorRC7vector3(self->level, collision, self, factor);
-    if (hit) {
-        hit = 1;
-        factor *= collision.fraction;
-        self->SetScale(vector3(factor.x * self->size.x, factor.y * self->size.y, factor.z * self->size.z));
-        collision.movement.Clear();
-        CCollisionResponse response;
-        response.flags = flags;
-        HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(self->level, *self, *collision.target, collision, response);
-        if (result) *result = collision;
-    } else self->SetScale(scale);
-    HandleScaleCollisions__6CActorFRC7vector3iPC6CActor(self, factor, flags, collision.target);
+    int hit;
+    const vector3& size = self->Size();
+    vector3 factor(scale.x / size.x, scale.y / size.y, scale.z / size.z);
+    {
+        CCollision collision;
+        hit = FindClosestSolidCollisionOnScale__6CLevelCFR10CCollisionPC6CActorRC7vector3(self->level, collision, self, factor);
+        if (hit) {
+            hit = 1;
+            factor *= collision.fraction;
+            self->SetScale(factor.x * size.x, factor.y * size.y, factor.z * size.z);
+            collision.SetMovement().Clear();
+            CCollisionResponse response;
+            response.flags = flags;
+            HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(self->level, *self, *collision.target, collision, response);
+            if (result) *result = collision;
+        } else self->SetScale(scale);
+        HandleScaleCollisions__6CActorFRC7vector3iPC6CActor(self, factor, flags, collision.target);
+    }
     if (count > 0) {
         int collidable = self->IsCollidable();
         SetCollides__6CActorFi(self, 0);
         for (int i = 0; i < count; ++i) {
             CActor* actor = passengers[i];
             SetCollides__6CActorFi(actor, 1);
-            vector3 move = WorldPosition__6CActorCFRC7vector3(self, places[i]) - actor->position;
-            CCollision other;
+            vector3 target = WorldPosition__6CActorCFRC7vector3(self, places[i]);
+            vector3 move = target - actor->Position();
             CCollisionResponse response;
+            CCollision other;
             Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(actor, move, other, response, 0);
         }
         SetCollides__6CActorFi(self, collidable);
@@ -243,13 +294,13 @@ void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CAct
     if (self->flags & 32 && self->HasBody() && self->regionFlags & 32 && self->body->buoyancy != 1.0f && self->HasFiniteMass()
         && self->body->density != 0.0f
         && (self->body->jumpSpeed == 0.0f || self->Velocity().LengthSquared() <= self->body->jumpSpeed * self->body->jumpSpeed)
-        && destination.y < self->position.y) {
+        && destination.y < self->Position().y) {
         int inside = 0;
         if (first) {
             for (CActor* const* it = first; !inside && it != last; ++it) {
                 CActor* region = *it;
                 if (region->HasOptions(128) && region->collides && region->Density() > 0.0f)
-                    inside = ContainsPoint__7CRegionCFRC7vector3(region, self->position);
+                    inside = ContainsPoint__7CRegionCFRC7vector3(region, self->Position());
             }
         }
         if (!inside) {
@@ -257,7 +308,7 @@ void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CAct
             float limit = self->body->jumpSpeed;
             if (limit == 0.0f) limit = self->body->buoyancy * 0.5f;
             if (Abs(self->Velocity().y) <= limit) {
-                vector3 old = self->position;
+                vector3 old = self->Position();
                 vector3 move = old - destination;
                 vector3 point = old;
                 point.y -= (point.y - destination.y) * 0.75f;
@@ -336,12 +387,12 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
     int wasInWater = (self->regionFlags & 32) != 0;
     self->regionFlags &= ~48;
     RegionList& regions = self->associates->regions;
-    if (self->Regions() && self->Regions()->size()) {
+    if (self->RegionCount() > 0) {
         for (RegionListIterator it = regions.begin(); it != regions.end(); ++it) removed[removedCount++] = fn_8023EEE4(it);
     }
     regions.clear();
     if (outside) {
-        space.actors.last = space.actors.first;
+        space.actors.clear();
         fn_800D8D98(self->level->collisionGrid, space.actors, position, 128);
     }
     fn_8004DA90(self->level, regions, self->position, space, self);
@@ -363,8 +414,9 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
     if (self->HasBody()) {
         if (inWater) {
             self->regionFlags |= 32;
-            self->body->depth = self->body->buoyancy != 1.0f ? fn_800C77F8(position, space.actors.first, space.actors.last) : 0.0f;
-            if (self->body->depth > 0.0f && self->body->depth <= 0.12f) self->regionFlags |= 16;
+            float depth = self->body->buoyancy != 1.0f ? fn_800C77F8(position, space.actors.first, space.actors.last) : 0.0f;
+            self->body->depth = depth;
+            if (depth > 0.0f && depth <= 0.12f) self->regionFlags |= 16;
         } else self->body->depth = 0.0f;
     }
     if (inWater && !wasInWater && self->HasBody()) self->EditVelocity().y *= self->body->splash;
@@ -400,31 +452,35 @@ void SuppressParticles__6CActorFi(CActor* self, int suppress) {
     }
 }
 
+static inline float Distance(const vector3& a, const vector3& b) {
+    vector3 offset(a.x - b.x, a.y - b.y, a.z - b.z);
+    return offset.Length();
+}
+
 // CActor::Render
 void fn_800C812C(CActor* self) {
     CGame* game = _g_Game;
     CGeometry* geometry = self->Geometry();
     CActor* camera = self->level->camera;
-    if (geometry) {
-        if (!camera) {
+    if (!geometry || !camera) {
+        if (geometry) {
             ++lbl_8030A670.checks;
             self->RefreshIfDirty();
-            matrix4 matrix;
-            geometry->Render(self->RenderMatrix(matrix), self->field464);
+            matrix4 buffer;
+            const matrix4& matrix = self->RenderMatrix(buffer);
+            geometry->Render(matrix, self->field464);
         }
-    }
-    if (!geometry || !camera) {
-        if (self->children.count) fn_800C9084(self);
+        if (!self->children.empty()) fn_800C9084(self);
         return;
     }
-    float distance = (self->position - camera->position).Length();
-    float alpha = 1.0f;
-    float oldAlpha = 0.0f;
+    float distance = Distance(self->position, camera->position);
+    int hasMaterials = 0;
     int renderFlags = 0;
     int oldFlags = 0;
-    int hasMaterials = 0;
+    float alpha = 1.0f;
+    float oldAlpha = 0.0f;
     int hasAlpha = 0;
-    if (self->drawInfo != 0) {
+    if (self->HasDrawInfo()) {
         alpha = self->drawInfo->alpha;
         if (alpha != 1.0f) {
             oldAlpha = game->alpha;
@@ -434,7 +490,7 @@ void fn_800C812C(CActor* self) {
         if (renderFlags) oldFlags = game->renderFlags;
         if (self->drawInfo->materials && !self->drawInfo->materials->empty()) hasMaterials = 1;
     }
-    if (!self->HasSettings(8192) && distance > self->fadeStart) {
+    if (!self->HasSettings(8192) && !(distance <= self->fadeStart)) {
         oldAlpha = game->alpha;
         hasAlpha = 1;
         alpha *= (self->drawRadius - distance) / (self->drawRadius - self->fadeStart);
@@ -455,15 +511,18 @@ void fn_800C812C(CActor* self) {
         CMaterialChanges* changes = self->drawInfo->materials;
         for (CMaterialChange* it = changes->first; it != changes->last; ++it) geometry->SetMaterial(it->index, it->value);
     }
-    matrix4 matrix;
-    geometry->Render(self->RenderMatrix(matrix), self->field464);
+    {
+        matrix4 buffer;
+        const matrix4& matrix = self->RenderMatrix(buffer);
+        geometry->Render(matrix, self->field464);
+    }
     if (hasMaterials) {
         CMaterialChanges* changes = self->drawInfo->materials;
         for (CMaterialChange* it = changes->first; it != changes->last; ++it) geometry->SetMaterial(it->index, 1.0f);
     }
     if (renderFlags) fn_80042504(game, oldFlags);
     if (hasAlpha) game->SetAlpha(oldAlpha);
-    if (self->Shadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && lbl_8030A8BC.shadows) {
+    if (self->HasShadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && lbl_8030A8BC.shadows) {
         int drawn = 0;
         if (distance <= _g_Game->drawing->shadowDistance && fn_800D54F8(camera, self->position)) {
             fn_800C8D08(self, distance);
@@ -472,32 +531,29 @@ void fn_800C812C(CActor* self) {
         lbl_8030AB20.Add(drawn);
         lbl_8030AB34.Add(!drawn);
     }
-    if (self->children.count) fn_800C9084(self);
+    if (!self->children.empty()) fn_800C9084(self);
 }
 
 struct CVertexColor {
     unsigned char r, g, b, a;
-    CVertexColor() {}
-    CVertexColor(int r_, int g_, int b_, int a_) : r(r_), g(g_), b(b_), a(a_) {}
+    CVertexColor(int r_, int g_, int b_, int a_) {
+        a = a_;
+        r = r_;
+        g = g_;
+        b = b_;
+    }
 };
 
 // DrawShadowAsMaterial
 void fn_800C8630(int material, const vector3& position, float width, float length) {
-    vector3 points[6];
-    vector2 places[6];
-    int colors[6];
     float x = width * 0.5f;
     float z = length * 0.5f;
-    vector3 up(0.0f, 1.0f, 0.0f);
-    vector3 normals[6];
+    vector3 points[6];
+    vector2 places[6];
     CVertexColor white(255, 255, 255, 255);
-    colors[0] = colors[1] = colors[2] = colors[3] = colors[4] = colors[5] = *reinterpret_cast<int*>(&white);
-    normals[0] = up;
-    normals[1] = up;
-    normals[2] = up;
-    normals[3] = up;
-    normals[4] = up;
-    normals[5] = up;
+    CVertexColor colors[6] = {white, white, white, white, white, white};
+    vector3 up(0.0f, 1.0f, 0.0f);
+    vector3 normals[6] = {up, up, up, up, up, up};
     points[2] = vector3(position.x - x, position.y, position.z - z);
     places[2] = vector2(0.0f, 0.0f);
     points[1] = vector3(position.x + x, position.y, position.z - z);
@@ -527,7 +583,8 @@ void fn_800C898C(const CActor& actor, CShadowMesh* mesh, const vector3& position
     matrix.Scale(vector3(width, 1.0f, length));
     if (collision) {
         const vector3& normal = collision->normal;
-        float pitch = -x_atan2__Fff(normal.y, x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z));
+        float flat = x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z);
+        float pitch = -x_atan2__Fff(normal.y, flat);
         float yaw = x_atan2__Fff(normal.x, normal.z);
         matrix.Rotate(radian3(Clamp(pitch + 1.570796f, -0.7853982f, 0.7853982f), yaw, 0.0f));
     }
@@ -546,8 +603,8 @@ void fn_800C8D08(CActor* self, float distance) {
         vector3 point = SourcePosition__10CCollisionCFv(&collision);
         point.y += 0.02f;
         float scale = max__H1Zf_5x_stdRCX01T1_RCX01(collision.fraction * (shadow->strength - 1.0f) + 1.0f, 0.0f);
-        float length = shadow->length * scale * self->size.z;
-        float width = shadow->width * scale * self->size.x;
+        float width = shadow->length * scale * self->size.z;
+        float length = shadow->width * scale * self->size.x;
         CShadowMesh* mesh = game->ShadowMesh(0);
         if (mesh) {
             float alpha = game->alpha;
@@ -558,11 +615,11 @@ void fn_800C8D08(CActor* self, float distance) {
                 faded = 1;
                 game->SetAlpha(1.0f - (distance - start) / (end - start));
             }
-            fn_800C898C(*self, mesh, point, &collision, width, length);
+            fn_800C898C(*self, mesh, point, &collision, length, width);
             if (faded) game->SetAlpha(alpha);
         } else {
             int material = game->ShadowMaterial(0);
-            if (material >= 0) fn_800C8630(material, point, width, length);
+            if (material >= 0) fn_800C8630(material, point, length, width);
             else LogWarning__5CGameFPCce(game, "Actor \"%s\" requested a shadow, but no shadow is available", self->name);
         }
     }

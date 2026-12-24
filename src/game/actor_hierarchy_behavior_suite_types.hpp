@@ -40,6 +40,12 @@ struct vector3 {
     float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
     float LengthSquared() const { return x * x + y * y + z * z; }
     float Length() const { return x_sqrt__Ff(LengthSquared()); }
+    // Returns whether the vector had a length.
+    int SetLength(float wanted) {
+        float length = Length();
+        *this *= length > 0.0f ? wanted / length : 0.0f;
+        return length > 0.0f;
+    }
 };
 inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
@@ -68,11 +74,18 @@ struct matrix4 {
         rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
     }
     void Scale(const vector3& s) {
-        for (int i = 0; i < 4; ++i) {
-            rows[i][0] *= s.x;
-            rows[i][1] *= s.y;
-            rows[i][2] *= s.z;
-        }
+        rows[0][0] *= s.x;
+        rows[0][1] *= s.y;
+        rows[0][2] *= s.z;
+        rows[1][0] *= s.x;
+        rows[1][1] *= s.y;
+        rows[1][2] *= s.z;
+        rows[2][0] *= s.x;
+        rows[2][1] *= s.y;
+        rows[2][2] *= s.z;
+        rows[3][0] *= s.x;
+        rows[3][1] *= s.y;
+        rows[3][2] *= s.z;
     }
     void SetRotation(const radian3& angles) {
         float sx, cx, sy, cy, sz, cz;
@@ -161,6 +174,7 @@ struct CCollision {
     unsigned materialTypes;
     int targetVertex, targetEdge, sourcePart, targetPart;
     CCollision() {}
+    vector3& SetMovement() { return movement; }
 };
 struct CCollisionResponse {
     int active;
@@ -170,15 +184,56 @@ struct CCollisionResponse {
     int hasNext;    // 24
     int field28;
     CCollisionResponse() : active(1), flags(0), movesLeft(4), hasNext(0) {}
+    void UseMove() {
+        hasNext = 0;
+        active = --movesLeft > 0;
+    }
 };
 struct CActorArray {
     CActor** first;
     CActor** last;
+    void clear() { last = first; }
+    CActor** begin() const { return first; }
+    CActor** end() const { return last; }
+    void push_back(CActor* const& actor) {
+        *last = actor;
+        ++last;
+    }
+    // Returns how many were removed. The last actor takes the free place.
+    int remove(CActor* const& actor) {
+        int count = 0;
+        for (CActor** it = first; it != last;) {
+            if (*it == actor) {
+                ++count;
+                *it = last[-1];
+                --last;
+            } else ++it;
+        }
+        return count;
+    }
+    bool empty() const { return last <= first; }
+};
+// Room for a fixed number of actors that somebody else owns.
+struct CActorBuffer : CActorArray {
+    CActor** limit;
+    CActorBuffer(CActor** items, int count) {
+        first = items;
+        last = first;
+        limit = first + count;
+    }
 };
 struct CCollisionSubspace {
     vector3 low, high;
     CActorArray actors;  // 24
     CActor** limit;
+    void Set(const vector3& center, float reach) {
+        low.x = center.x - reach;
+        low.y = center.y - reach;
+        low.z = center.z - reach;
+        high.x = center.x + reach;
+        high.y = center.y + reach;
+        high.z = center.z + reach;
+    }
     CActor* items[1000];
 };
 
@@ -249,7 +304,6 @@ struct ActorListIterator {
     void** node;
 };
 struct RegionListIterator : ActorListIterator {
-    ~RegionListIterator() {}
     bool operator!=(const RegionListIterator& other) const { return node != other.node; }
     void operator++() { node = static_cast<void**>(*node); }
 };
@@ -279,6 +333,7 @@ struct CActorAssociates {
     CActor* firstPassenger;  // 32
     char field36[24];
     RegionList regions;      // 60
+    int RegionCount() const { return regions.size(); }
 };
 
 struct CMaterialChange {
@@ -332,7 +387,6 @@ struct ParticleNode {
 };
 struct ParticleIterator {
     ParticleNode* node;
-    ~ParticleIterator() {}
     bool operator!=(const ParticleIterator& other) const { return node != other.node; }
     void operator++() { node = node->next; }
     ParticleNode* operator->() const { return node; }
@@ -373,6 +427,7 @@ struct CActorChildren {
     CActor* first;
     CActor* last;
     int count;
+    bool empty() const { return count == 0; }
     ChildIterator begin() const { return ChildIterator(first, this); }
     ChildIterator end() const { return ChildIterator(0, this); }
 };
@@ -466,12 +521,14 @@ struct CActor : CActorData {
     bool IsHeld() const { return HasTimers() && timers->hold != 0.0f; }
     bool HasFiniteMass() const { return physics && physics->HasFiniteMass(); }
     bool IsImmovable() const { return !physics || physics->inverseMass == 0.0f; }
+    int HasDrawInfo() const { return drawInfo ? 1 : 0; }
     bool HasBody() const { return body != 0; }
 
     float Friction() const { return physics ? physics->Friction() : 0.0f; }
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
     float Density() const { return body ? body->density : 0.0f; }
     const vector3& Position() const { return position; }
+    const vector3& Size() const { return size; }
     const vector3& Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
     CActorPhysics* Physics() {
         if (!physics) AddPhysics__6CActorFv(this);
@@ -517,9 +574,16 @@ struct CActor : CActorData {
     }
     CGroundInfo* Ground() const { return specialties ? specialties->Ground() : 0; }
     CActorShadow* Shadow() const { return specialties ? specialties->Shadow() : 0; }
-    CGeometry* Geometry() const { return instance ? instance->Get() : 0; }
+    CActorShadow* HasShadow() const {
+        CActorShadow* shadow = 0;
+        if (specialties) shadow = specialties->shadow;
+        return shadow;
+    }
+    const CActorChildren& Children() const { return children; }
+    CGeometry* Geometry() const { return instance ? instance->geometry : 0; }
     CActor* FirstPassenger() const { return associates ? associates->firstPassenger : 0; }
     CActor* NextPassenger() const { return associates ? associates->nextPassenger : 0; }
+    int RegionCount() const { return associates ? associates->RegionCount() : 0; }
     const RegionList* Regions() const { return associates ? &associates->regions : 0; }
     RegionList* Regions() { return associates ? &associates->regions : 0; }
 
@@ -532,6 +596,13 @@ struct CActor : CActorData {
         size.x = max__H1Zf_5x_stdRCX01T1_RCX01(v.x, 0.01f);
         size.y = max__H1Zf_5x_stdRCX01T1_RCX01(v.y, 0.01f);
         size.z = max__H1Zf_5x_stdRCX01T1_RCX01(v.z, 0.01f);
+        dirty |= 1;
+        RefreshWorldSphere__6CActorFv(this);
+    }
+    void SetScale(float x, float y, float z) {
+        size.x = max__H1Zf_5x_stdRCX01T1_RCX01(x, 0.01f);
+        size.y = max__H1Zf_5x_stdRCX01T1_RCX01(y, 0.01f);
+        size.z = max__H1Zf_5x_stdRCX01T1_RCX01(z, 0.01f);
         dirty |= 1;
         RefreshWorldSphere__6CActorFv(this);
     }
