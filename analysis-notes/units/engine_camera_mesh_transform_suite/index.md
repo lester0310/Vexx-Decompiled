@@ -46,3 +46,8 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
 
 - `build/GJXP51/obj/game/engine_camera_mesh_transform_suite.o` disassembly.
 - `analysis-notes/evidence/compiler-lever-playbook.md` (bdnz lever, line 52).
+
+- 2026-12-24: 188 of 198 exact (168 before). The container functions call the templates of `x_list.hpp` and `x_vector.hpp`, included here under other names
+  because the file has its own `x_std::vector`. `String`, `StringPair`, `StringRecord` and `MeshRecord` are INFERRED names.
+  Open: `fn_80243AEC` (11, order of two loads in the list links), `fn_80242AE8` (15, registers), `fn_80243278` (40, a copy constructor), `fn_80242C60` (153, `insertRange` of 48-byte
+  items), `Reduce` and `erase` of the nearby actor list (inline list calls in retail), the vector of `CPartInfo` (not written), `fn_802438DC` and `fn_80245BF4` (no body yet).

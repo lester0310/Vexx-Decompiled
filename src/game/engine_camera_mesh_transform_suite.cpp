@@ -621,6 +621,16 @@ template void vector<CPortal*, allocator<CPortal*> >::pop_back();
 
 // Shapes that the separate container functions below share. The element types are only known by size.
 struct Item4 { int a; };
+// The complete container templates of the library. This file has its own x_std::vector and x_std::list, whose members are separate
+// functions, so the inline ones get other names here.
+#define vector inline_vector
+#define list inline_list
+#define allocator inline_allocator
+#include "game/x_list.hpp"
+#undef vector
+#undef list
+#undef allocator
+
 struct Item8 { int a, b; };
 struct Item16 { int a, b, c, d; };
 struct Item28 { int a[7]; };
@@ -743,6 +753,7 @@ struct NodeIterator {
     bool operator==(const NodeIterator& other) const { return position == other.position; }
     bool operator!=(const NodeIterator& other) const { return position != other.position; }
 };
+struct Vector3f { float x, y, z; };
 struct ModeTable {
     struct Waiting {
         unsigned int index;
@@ -753,8 +764,8 @@ struct ModeTable {
         int word0;
         unsigned int state;  // 4: the last three 16-bit values mean "none". INFERRED
         int words[3];
-        bool isNone() const { return state >= 0xFFFD && state <= 0xFFFF; }
-        int isEmpty() const { return state == 0xFFFD; }
+        bool isNone() const { return !(state - 0xFFFD > 2); }
+        bool isEmpty() const { return state == 0xFFFD; }
     };
     int word0;
     Entry* entries;
@@ -767,6 +778,79 @@ template <class T> inline void Append(NodeList* self, const T& value) {
     new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) T(value);
     self->pushBack(node);
 }
+// Items that own strings. The string is one pointer; the shared empty text is never freed.
+extern "C" void* m_EmptyData__Q25x_std6string;
+struct String {
+    void* data;
+    String(const String& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
+    ~String() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete();
+    }
+    String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+};
+struct StringPair {
+    String first, second;
+};
+struct StringRecord {
+    int word0, word4;
+    float value;
+    int word12, word16;
+    String first, second;
+};
+struct MeshRecord {
+    Vector3f low, high;
+    unsigned short short24, short26;
+    unsigned char byte28, byte29;
+    int word32;
+    String name;
+};
+typedef x_std::inline_vector<StringPair> StringPairs;
+typedef x_std::inline_vector<StringRecord> StringRecords;
+typedef x_std::inline_vector<MeshRecord> MeshRecords;
+typedef x_std::inline_vector<Item48> Items48;
+// A vector of 48-byte items with its bounds.
+struct ItemGroup {
+    Items48 items;
+    Vector3f center;
+    int words[5];
+};
+// Weak pointer to an actor, with a count and a time.
+struct ActorLink {
+    ActorLink* next;
+    ActorLink* previous;
+    ActorLink* target;
+    void Join() {
+        if (target) {
+            ActorLink* first = target->next;
+            target->next = this;
+            next = first;
+            previous = first->previous;
+            first->previous = this;
+        }
+    }
+    ActorLink(ActorLink* actor) : next(0), previous(0), target(actor) { Join(); }
+    ActorLink(const ActorLink& other) : next(0), previous(0), target(other.target) { Join(); }
+    ~ActorLink() {
+        if (target) {
+            ActorLink* before = previous;
+            ActorLink* after = next;
+            after->previous = before;
+            before->next = after;
+        }
+    }
+};
+struct ActorTime {
+    int count;
+    float time;
+    ActorTime() : count(0), time(0.0f) {}
+};
+struct ActorTimeItem {
+    ActorLink actor;
+    ActorTime info;
+    ActorTimeItem(const ActorLink& link, const ActorTime& value) : actor(link), info(value) {}
+};
 struct ModeHandle {
     unsigned int index;
     void* data;
@@ -857,8 +941,15 @@ void fn_8023F120(Vector8* self, int flags) {
 
 extern "C" {
 // 0x8023F1C8 (172 bytes): fn_8023F1C8
-void fn_8023F1C8() {
-    // Subsystem routine
+void fn_8023E4CC(StringPairs* self, unsigned int index, unsigned int count, const StringPair& value);
+void fn_8023F1C8(StringPairs* self, unsigned int count, StringPair value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8023E3D4(reinterpret_cast<Vector8*>(self), 0, length);
+    else if (count > length)
+        fn_8023E4CC(self, length, count - length, value);
+    else if (count < length)
+        fn_8023E3D4(reinterpret_cast<Vector8*>(self), count, length - count);
 }
 }
 
@@ -876,8 +967,8 @@ Color3 fn_8023F274(unsigned int color) {
 
 extern "C" {
 // 0x8023FBA8 (328 bytes): fn_8023FBA8
-void fn_8023FBA8(Vector40*, unsigned int, unsigned int) {
-    // Subsystem routine
+void fn_8023FBA8(Vector40* self, unsigned int index, unsigned int count) {
+    reinterpret_cast<MeshRecords*>(self)->erase(index, count);
 }
 }
 
@@ -888,8 +979,8 @@ void fn_8023FCF0(Vector16* self) { self->clear(); }
 
 extern "C" {
 // 0x8023FD28 (300 bytes): fn_8023FD28
-void fn_8023FD28(Vector28*, unsigned int, unsigned int) {
-    // Subsystem routine
+void fn_8023FD28(Vector28* self, unsigned int index, unsigned int count) {
+    reinterpret_cast<StringRecords*>(self)->erase(index, count);
 }
 }
 
@@ -906,15 +997,15 @@ void fn_0x8023FF8C() {
 
 extern "C" {
 // 0x80240654 (360 bytes): fn_80240654
-void fn_80240654() {
-    // Subsystem routine
+void fn_80240654(StringPairs* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
 extern "C" {
 // 0x802407BC (316 bytes): fn_802407BC
-void fn_802407BC(Vector16*, unsigned int) {
-    // Subsystem routine
+void fn_802407BC(Vector16* self, unsigned int count) {
+    reinterpret_cast<x_std::inline_vector<Item16>*>(self)->reserve(count);
 }
 }
 
@@ -922,8 +1013,8 @@ void fn_802407BC(Vector16*, unsigned int) {
 
 extern "C" {
 // 0x80240CE4 (1424 bytes): fn_80240CE4
-void fn_80240CE4() {
-    // Subsystem routine
+void fn_80240CE4(StringRecords* self, unsigned int index, unsigned int count, const StringRecord& value) {
+    self->insert(index, count, value);
 }
 }
 
@@ -984,8 +1075,10 @@ Item4* fn_80241B38(Vector4* self, Item4* position) {
 
 extern "C" {
 // 0x80241BCC (128 bytes): fn_80241BCC
-void fn_80241BCC() {
-    // Subsystem routine
+void fn_80241BCC(StringPairs* self, const StringPair& value) {
+    if (!(self->capacity > self->last))
+        fn_80240654(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -1002,8 +1095,14 @@ void fn_80241C4C(Vector16* self, const Item16& value) {
 
 extern "C" {
 // 0x80241CFC (184 bytes): fn_80241CFC
-void fn_80241CFC() {
-    // Subsystem routine
+void fn_80241CFC(StringRecords* self, unsigned int count, StringRecord value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8023FD28(reinterpret_cast<Vector28*>(self), 0, length);
+    else if (count > length)
+        fn_80240CE4(self, length, count - length, value);
+    else if (count < length)
+        fn_8023FD28(reinterpret_cast<Vector28*>(self), count, length - count);
 }
 }
 
@@ -1017,8 +1116,15 @@ Item4* fn_8024214C(Vector4* self, Item4* position) {
 
 extern "C" {
 // 0x802421E0 (156 bytes): fn_802421E0
-void fn_802421E0() {
-    // Subsystem routine
+extern const char lbl_802AB6D8[];
+void fn_80126214(void* self, int flags);
+void fn_802421E0(char* self, int flags) {
+    *reinterpret_cast<const char**>(self + 608) = lbl_802AB6D8;
+    fn_80126214(self + 664, 2);
+    reinterpret_cast<String*>(self + 660)->~String();
+    reinterpret_cast<String*>(self + 648)->~String();
+    reinterpret_cast<String*>(self + 644)->~String();
+    __dt__6CActorFv(self, flags);
 }
 }
 
@@ -1045,56 +1151,54 @@ void fn_80242934(Vector4* self) { self->clear(); }
 
 extern "C" {
 // 0x80242AE8 (376 bytes): fn_80242AE8
-void fn_80242AE8() {
-    // Subsystem routine
+void fn_80242AE8(Items48* self, unsigned int count) {
+    self->reserve(count);
 }
 }
 
 extern "C" {
 // 0x80242C60 (1560 bytes): fn_80242C60
-void fn_80242C60() {
-    // Subsystem routine
+void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const Item48* values) {
+    self->insertRange(index, count, values);
 }
 }
 
 extern "C" {
 // 0x80243278 (228 bytes): fn_80243278
-void fn_80243278() {
-    // Subsystem routine
+void fn_80242AA4(Items48* self);
+void fn_80243278(ItemGroup* self, const ItemGroup* other) {
+    self->items.assign(other->items.alloc);
+    fn_80242AE8(&self->items, other->items.size());
+    const Item48* first = other->items.first;
+    const Item48* last = other->items.last;
+    fn_80242AA4(&self->items);
+    if (last > first)
+        fn_80242C60(&self->items, 0, last - first, first);
+    self->center = other->center;
+    for (int i = 0; i < 5; ++i)
+        self->words[i] = other->words[i];
 }
 }
 
 extern "C" {
 // 0x8024335C (192 bytes): fn_8024335C
-void fn_8024335C(NodeList* self, const int& value) {
-    NodeIterator it;
-    it.position = self->root.next;
-    while (it.position != &self->root) {
-        ListNode* entry = it.position;
-        if (static_cast<IntNode*>(entry)->value == value) {
-            ListNode* next = entry;
-            if (entry != &self->root) {
-                next = entry->next;
-                ListNode* previous = entry->previous;
-                next->previous = previous;
-                previous->next = next;
-                --self->count;
-                Deallocate(entry);
-            }
-            it.position = next;
-        } else {
-            ++it;
-        }
-    }
-}
+void fn_8024335C(NodeList* self, const int& value) { reinterpret_cast<x_std::inline_list<int>*>(self)->remove(value); }
 }
 
 
 
 extern "C" {
 // 0x8024342C (260 bytes): fn_8024342C
-void fn_8024342C() {
-    // Subsystem routine
+Items48* fn_8024342C(Items48* self, unsigned int count, const Item48& value) {
+    self->init();
+    fn_80242AA4(self);
+    fn_80242AE8(self, count);
+    for (; count != 0; --count) {
+        if (!(self->capacity > self->last))
+            fn_80242AE8(self, self->size() + 1);
+        self->append(value);
+    }
+    return self;
 }
 }
 
@@ -1118,8 +1222,11 @@ void fn_802435E4(NodeList* self, const int& value) {
 
 extern "C" {
 // 0x80243674 (144 bytes): fn_80243674
-void fn_80243674() {
-    // Subsystem routine
+void fn_80243674(x_std::inline_list<ItemGroup>* self, const ItemGroup& value) {
+    x_std::inline_list<ItemGroup>::node* node = x_std::inline_list<ItemGroup>::newNode();
+    fn_80243278(static_cast<ItemGroup*>(operator new(sizeof(ItemGroup), reinterpret_cast<x_std_PlacementNewDummy*>(&node->value))), &value);
+    ListNode* entry = reinterpret_cast<ListNode*>(node);
+    reinterpret_cast<NodeList*>(self)->pushBack(entry);
 }
 }
 
@@ -1167,22 +1274,34 @@ void fn_8024397C(CActor* self, int flags) {
 
 extern "C" {
 // 0x80243AEC (404 bytes): fn_80243AEC
-void fn_80243AEC() {
-    // Subsystem routine
+ActorTime* fn_80243AEC(x_std::inline_list<ActorTimeItem>* self, ActorLink* actor) {
+    ActorTime* info = 0;
+    if (actor) {
+        self->push_back(ActorTimeItem(ActorLink(actor), ActorTime()));
+        info = &self->back().info;
+    }
+    return info;
 }
 }
 
 extern "C" {
 // 0x80243C80 (236 bytes): fn_80243C80
-void fn_80243C80() {
-    // Subsystem routine
+bool fn_80243C80(x_std::inline_list<ActorLink>* self, const ActorLink* actor) {
+    bool found = false;
+    for (x_std::inline_list<ActorLink>::iterator it = self->begin(); !found && it != self->end(); ++it) {
+        if ((*it).target == actor) {
+            found = true;
+            self->erase(it);
+        }
+    }
+    return found;
 }
 }
 
 extern "C" {
 // 0x80243FC8 (300 bytes): fn_80243FC8
-void fn_80243FC8(Vector8*, unsigned int) {
-    // Subsystem routine
+void fn_80243FC8(Vector8* self, unsigned int count) {
+    reinterpret_cast<x_std::inline_vector<Item8>*>(self)->reserve(count);
 }
 }
 
@@ -1452,8 +1571,53 @@ void fn_802454F4(FloatPair* self, float a, float b) {
 
 extern "C" {
 // 0x802455A8 (624 bytes): fn_802455A8
-void fn_802455A8() {
-    // Subsystem routine
+float x_sqrt__Ff(float);
+void fn_80245818(quaternion* self);
+// The rotation of a matrix. The largest of the four squares is the root that is divided by.
+void fn_802455A8(quaternion* self, const float (*m)[4]) {
+    float w = (m[0][0] + m[1][1] + m[2][2] + 1.0f) * 0.25f;
+    float x = w - (m[1][1] + m[2][2]) * 0.5f;
+    float y = w - (m[2][2] + m[0][0]) * 0.5f;
+    float z = w - (m[0][0] + m[1][1]) * 0.5f;
+    int largest;
+    if (w > x)
+        largest = w > y ? (w > z ? 0 : 3) : (y > z ? 2 : 3);
+    else
+        largest = x > y ? (x > z ? 1 : 3) : (y > z ? 2 : 3);
+    float scale;
+    switch (largest) {
+    case 0:
+        self->w = x_sqrt__Ff(w);
+        scale = 0.25f / self->w;
+        self->x = (m[1][2] - m[2][1]) * scale;
+        self->y = (m[2][0] - m[0][2]) * scale;
+        self->z = (m[0][1] - m[1][0]) * scale;
+        break;
+    case 1:
+        self->x = x_sqrt__Ff(x);
+        scale = 0.25f / self->x;
+        self->w = (m[1][2] - m[2][1]) * scale;
+        self->y = (m[1][0] + m[0][1]) * scale;
+        self->z = (m[2][0] + m[0][2]) * scale;
+        break;
+    case 2:
+        self->y = x_sqrt__Ff(y);
+        scale = 0.25f / self->y;
+        self->w = (m[2][0] - m[0][2]) * scale;
+        self->z = (m[2][1] + m[1][2]) * scale;
+        self->x = (m[0][1] + m[1][0]) * scale;
+        break;
+    case 3:
+        self->z = x_sqrt__Ff(z);
+        scale = 0.25f / self->z;
+        self->w = (m[0][1] - m[1][0]) * scale;
+        self->x = (m[0][2] + m[2][0]) * scale;
+        self->y = (m[1][2] + m[2][1]) * scale;
+        break;
+    }
+    if (self->w < 0.0f)
+        self->Negate();
+    fn_80245818(self);
 }
 }
 
@@ -1485,8 +1649,36 @@ TwoInts* fn_802458B4(TwoInts* self) { return self->zero(); }
 
 extern "C" {
 // 0x802458C8 (172 bytes): fn_802458C8
-void fn_802458C8() {
-    // Subsystem routine
+struct AnimPool {
+    int words[5];
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Release(void* block);
+    virtual void Slot3();
+    virtual void Forget(void* block);
+    void Free(void* block, int count) {
+        if (block) {
+            Forget(block);
+            for (; count != 0; --count) {
+            }
+            Release(block);
+        }
+    }
+};
+struct AnimResourceManager {
+    int words[10];
+    AnimPool* pool;  // 40
+};
+struct AnimResource {
+    void* block;
+    int count;  // -1: not loaded. INFERRED
+};
+extern AnimResourceManager* _gAnimResourceManager;
+void fn_802458C8(AnimResource* self, int flags) {
+    if (self->count != -1)
+        _gAnimResourceManager->pool->Free(self->block, self->count);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -1497,8 +1689,11 @@ TwoInts* fn_80245974(TwoInts* self) { return self->zero(); }
 
 extern "C" {
 // 0x80245988 (172 bytes): fn_80245988
-void fn_80245988() {
-    // Subsystem routine
+void fn_80245988(AnimResource* self, int flags) {
+    if (self->count != -1)
+        _gAnimResourceManager->pool->Free(self->block, self->count);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -1519,11 +1714,10 @@ void fn_80245D54(ModeTable* self, const ModeHandle* handle, void (*function)(voi
         call.index = handle->index;
         call.function = function;
         call.argument = argument;
-        Append(&self->waiting, call);
-    } else {
+        reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
+    } else
         function(argument);
-        fn_0x80229CF8(handle->data, handle->index);
-    }
+    fn_0x80229CF8(handle->data, handle->index);
 }
 }
 
@@ -1547,11 +1741,10 @@ void fn_80245EBC(ModeTable* self, const ModeHandle* handle, void (*function)(voi
         call.index = handle->index;
         call.function = function;
         call.argument = argument;
-        Append(&self->waiting, call);
-    } else {
+        reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
+    } else
         function(argument);
-        fn_0x80229E44(handle->data, handle->index);
-    }
+    fn_0x80229E44(handle->data, handle->index);
 }
 }
 
@@ -1565,11 +1758,10 @@ void fn_80245FC0(ModeTable* self, const ModeHandle* handle, void (*function)(voi
         call.index = handle->index;
         call.function = function;
         call.argument = argument;
-        Append(&self->waiting, call);
-    } else {
+        reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
+    } else
         function(argument);
-        fn_0x80229F90(handle->data, handle->index);
-    }
+    fn_0x80229F90(handle->data, handle->index);
 }
 }
 

@@ -13,3 +13,11 @@ Stop at 95% of the 5-hour limit or 90% of the weekly limit. The project owner pu
 | 6 | Large functions (over 800 bytes, about 120), `load_particle` 12.6 KB, `portal` 7.2 KB, `skeleton` 7 KB | open |
 | 7 | Make the units complete: own constants, type information, link order | open, run after each unit reaches all functions |
 | 8 | The old hard near matches (`fn_801E87E0`, `fn_801F2008`, `fn_801C0E5C`, `fn_801C1AE8`, ...) | last |
+
+## Areas and branches (started 2026-12-24, 16:55)
+
+Eight agents, each in its own work tree `m_<name>` with branch `match/<name>`: actor_a (`actor_collision_response`), actor_b (`actor_hierarchy_behavior_suite`, `actor_grid_setup`),
+actor_c (`actor_grid_and_links`), level (`history` ... `scene_level_management_suite`), links (`link` ... `material_manager`), events (`link_event_parameters`,
+`scene_particles_link_events_suite`), effects (`world_effects_front`), combat (`enemies_world_combat_tail`).
+Without an agent: `scene_paths_physics_suite`, `scene_post_processing_sounds_suite`, `engine_audio_render_context_suite`, `load_particle`, `portal`, `skeleton`, `shimmer_effect_draw`, `font`.
+Measured cost: about 3 KB of matched code for 1% of a 5-hour window (Max plan, 2x period).
