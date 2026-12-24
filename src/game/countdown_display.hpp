@@ -166,8 +166,9 @@ struct CSlide {
         to.SetBoth(0.5f);
         timeOut = timeIn = 0.9f;
         timeToStay = 1e30f;
+        time = 0.0f;
         state = 0;
-        part = time = 0.0f;
+        part = 0.0f;
     }
     void Show() {
         switch (state) {
