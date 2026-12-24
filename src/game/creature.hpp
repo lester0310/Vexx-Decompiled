@@ -327,7 +327,7 @@ struct CreatureModes : ActorBase {
     virtual int V109();
     virtual void V110();
     virtual int V111();
-    virtual void V112();
+    virtual void V112(ActorBase*, int, float*);
     virtual void V113();
     virtual void V114(ActorBase*, Collision*);
     virtual void V115();
@@ -426,7 +426,7 @@ struct CreatureModes : ActorBase {
     virtual void V208();
     virtual void V209();
     virtual void V210();
-    virtual void V211();
+    virtual int V211(int);
     virtual void V212();
     virtual void V213();
     virtual void V214();
@@ -519,7 +519,8 @@ struct Creature : CreatureModes {
     float value924;             // 924
     float value928;             // 928
     int lastAnimation;          // 932
-    char pad936[5];
+    float value936;             // 936
+    unsigned char byte940;      // 940
     unsigned char dying;        // 941
     unsigned char byte942;      // 942
     unsigned char byte943;      // 943
@@ -531,7 +532,8 @@ struct Creature : CreatureModes {
     unsigned char hasHome;      // 952
     char pad953[3];
     Vec3 home;                  // 956
-    char pad968[48];
+    char pad968[4];
+    float damageFactors[11];    // 972: by kind of attack
     float moveSpeeds[11];       // 1016
     float turnSpeeds[11];       // 1060
     float speedScale;           // 1104
@@ -558,7 +560,7 @@ struct Creature : CreatureModes {
     Vec3 point1228;             // 1228
     char pad1240[44];
     float value1284, value1288; // 1284
-    char pad1292[4];
+    int lastAttack;             // 1292: number of the attack
     float bodyScale;            // 1296
     Countdown countdown;        // 1300
     float value1308;            // 1308

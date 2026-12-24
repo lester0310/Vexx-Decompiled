@@ -11,6 +11,19 @@ public:
     float value132;
 };
 
+struct Hit {
+    float damage;
+    int word4;
+    ActorBase* attacker;            // 8
+};
+// The player as an attacker.
+struct Fighter : ActorBase {
+    char pad608[792];
+    ActorPtr held;                  // 1400
+    char pad1412[568];
+    int attackKind;                 // 1980
+    int attackNumber;               // 1984
+};
 struct Obstruction {
     char pad0[36];
     Vec3 push;                      // 36
@@ -35,6 +48,10 @@ void fn_800D4620(Creature*, const int*);
 float fn_800D5678(const ActorBase*, const Vec3&);
 void fn_800D5944(Creature*, int);
 void fn_800D12E8(ActorBase*, const Vec3&);
+int fn_801983CC(ActorBase* player);
+void fn_80197D78(ActorBase* player, int kind, Creature*, int hurt);
+void fn_800CB9A0(ActorBase*, Hit*, int);
+extern int lbl_802A79F8;
 int fn_801CA1F4(Creature*, Vec3&);
 int fn_801C7A98(Creature*, const Vec3&);
 void fn_801CF50C(Creature*, void*, float, int);
@@ -127,8 +144,8 @@ inline void SetLength(Vec3& v, float wanted) {
     v *= length > 0.0f ? wanted / length : 0.0f;
 }
 inline bool IsCreature(Creature* actor) {
-    const void* const* wanted = lbl_802A7D00;
     const void* const* type = reinterpret_cast<const void* const*>(actor->V1());
+    const void* const* wanted = lbl_802A7D00;
     bool is = false;
     if (wanted == type || (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(wanted, *type)))
         is = true;
@@ -162,6 +179,13 @@ inline Vec3& ChangeVelocity(ActorBase* actor) {
     if (!actor->physics)
         AddPhysics__6CActorFv(actor);
     return actor->physics->velocity;
+}
+
+inline Fighter* AsFighter(ActorBase* actor) {
+    Fighter* player = 0;
+    if (IsKind(actor, 8))
+        player = static_cast<Fighter*>(actor);
+    return player;
 }
 
 #endif

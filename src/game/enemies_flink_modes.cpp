@@ -4,6 +4,8 @@
 #include "game/enemies_ghost_guard.hpp"
 
 extern "C" {
+void fn_801C9754(Creature*);     // INFERRED: takes more parameters; they pass through here
+
 // 0x801E3794 (40 bytes)
 void fn_801E3794(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)

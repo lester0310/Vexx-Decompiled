@@ -38,8 +38,59 @@ void fn_801C9414(Creature* self, Creature* other) {
 }
 
 // 0x801C9754 (764 bytes)
-void fn_801C9754() {
-    // not written yet
+// Takes damage.
+void fn_801C9754(Creature* self, Hit* hit, int b) {
+    int blocked = 0;
+    Fighter* player;
+    if (hit->attacker) {
+        bool isPlayer = IsKind(hit->attacker, 8);
+        player = 0;
+        if (isPlayer)
+            player = static_cast<Fighter*>(hit->attacker);
+    } else {
+        player = 0;
+    }
+    float damage = hit->damage;
+    int kind = 0;
+    if (player) {
+        int number = player->attackNumber;
+        bool repeated = blocked || self->lastAttack == number || !CanBeTouched(self);
+        self->seenAttack = number;
+        kind = lbl_802A79F8;
+        self->lastAttack = number;
+        if (!kind)
+            kind = player->attackKind;
+        if (!kind) {
+            blocked = 1;
+        } else {
+            if (!repeated && fn_801983CC(player) && self != __opP6CActor(&player->held))
+                return;
+            damage *= self->damageFactors[kind];
+            self->V112(player, kind, &damage);
+            int stopped = repeated || damage == 0.0f;
+            blocked = stopped;
+            if (ModeNumber(self) == 9 || ModeNumber(self) == 10)
+                self->stunCount++;
+        }
+    }
+    bool hurt = false;
+    if (!blocked && damage > 0.0f) {
+        if (!self->dying)
+            self->dying = self->HealthPoints() - damage <= 0.0f && !self->V211(kind);
+        float before = self->HealthPoints();
+        hit->damage = damage;
+        fn_800CB9A0(self, hit, b);
+        hurt = self->HealthPoints() < before;
+        if (hurt) {
+            self->contactTimer = self->contactInterval;
+            self->byte940 = 1;
+            self->value936 = 0.0f;
+        }
+    }
+    if (player) {
+        self->V113();
+        fn_80197D78(player, kind, self, hurt);
+    }
 }
 
 // 0x801C9A50 (308 bytes)

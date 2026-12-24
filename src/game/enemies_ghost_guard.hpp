@@ -99,7 +99,6 @@ float fn_801C7760(Creature*);
 int fn_801C78E4(Creature*, float);
 void fn_801C84A0(Creature*, Attacker*);
 void fn_801C88B8(Creature*, DamageInfo*, int, int);
-void fn_801C9754(Creature*);
 int fn_801CC82C(Creature*, float);
 void fn_801CE478(Creature*, Attacker*);
 void fn_801CE820(Creature*, float);
