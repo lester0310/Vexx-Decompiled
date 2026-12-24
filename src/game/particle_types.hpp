@@ -798,6 +798,14 @@ public:
 
     CSimpleParticle() __asm__("__ct__15CSimpleParticleFv");
     ~CSimpleParticle();
+
+    vector3 CopyOfPosition() const { return m_Position; }
+    const vector3& Position() const { return m_Position; }
+    const vector3& Scale() const { return m_Scale; }
+    void SetScale(const vector3& scale) { m_Scale = scale; }
+    const vector3& Velocity() const { return m_Velocity; }
+    void SetVelocity(const vector3& v) { m_Velocity = v; }
+    void SetPosition(const vector3& position) { m_Position = position; }
 };
 
 class CParticle : public CSimpleParticle {
@@ -947,9 +955,6 @@ public:
     void RenderOne(matrix4& matrix);
 
     bool Is(Flag flag) const { return m_Flags.IsSet(flag); }
-    vector3 CopyOfPosition() const { return m_Position; }
-    const vector3& Position() const { return m_Position; }
-    const vector3& Scale() const { return m_Scale; }
     int Texture() {
         if (!Is(AnimationDone))
             UpdateAnimation();
@@ -963,7 +968,6 @@ public:
     void SetNewPosition(const vector3& position) { m_NewPosition = position; }
     void SetForce(const vector3& force) { m_Force = force; }
     void SetExtraMatrix(const matrix4& matrix) { m_ExtraMatrix = matrix; }
-    void SetScale(const vector3& scale) { m_Scale = scale; }
     void StopMoving() {
         m_Move.Zero();
         m_Velocity.Zero();
@@ -979,11 +983,8 @@ public:
     void SetAngles(const radian3f& angles) { m_Rotation = angles; }
     void SetMove(const vector3& move) { m_Move = move; }
     const radian3f& Angles() const { return m_Rotation; }
-    void SetPosition(const vector3& position) { m_Position = position; }
     CParticleSystem* System() const { return m_pSystem; }
     CRenderParticleTable* RenderTable() const { return m_pSystem->m_pRenderTable; }
-    const vector3& Velocity() const { return m_Velocity; }
-    void SetVelocity(const vector3& v) { m_Velocity = v; }
     int AbsoluteTexture(const CPartDef* def) { return def->m_BaseTexture + Texture(); }
     void SetAge(float age) {
         m_Age = age;
