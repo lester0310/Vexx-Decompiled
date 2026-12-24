@@ -1,0 +1,32 @@
+// Vexx (GJXP51) - Minion: preparation and update
+// Range: 0x801DC458 - 0x801DC5F0 (408 bytes, 3 functions)
+// Built with -mps-float. Owns .rodata 0x80285AF4-0x80285B00, so the constants must stay literals.
+#include "game/enemies_stalkers.hpp"
+
+extern "C" {
+// 0x801DC458 (44 bytes)
+void fn_801DC458() {
+    fn_801DB414(1, 65535);
+}
+
+// 0x801DC484 (144 bytes)
+void fn_801DC484(Minion* self) {
+    fn_800CCEB0(self, 1);
+    fn_801C42D0(self);
+    self->alertTime = 7.0f;
+    int kind = WeaponKind(self);
+    self->reach864 = kind == 5 ? 7.0f : kind == 3 ? 2.0f : 2.5f;
+    fn_801DD3D8(self);
+}
+
+// 0x801DC514 (220 bytes)
+void fn_801DC514(Minion* self, float time) {
+    if (!fn_801CD7E8(self))
+        return;
+    fn_801C7148(self, time);
+    self->V122(time);
+    if (ModeNumber(self) != 20 && ModeNumber(self) != 19 && ModeNumber(self) != 21)
+        self->V119();
+    fn_801C4A18(self, time);
+}
+}

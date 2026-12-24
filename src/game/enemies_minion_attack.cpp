@@ -1,0 +1,145 @@
+// Vexx (GJXP51) - Minion: attack
+// Range: 0x801DC5F0 - 0x801DCC10 (1568 bytes, 20 functions)
+// Built with -mps-float. Owns .rodata 0x80285B40-0x80285B58 and .bss 0x8031EC94-0x8031EC9C, so the constants must stay literals.
+#include "game/enemies_stalkers.hpp"
+
+extern "C" {
+// 0x801DC5F0 (628 bytes)
+// Can the minion attack? It must look at the player; with a long weapon nothing may stand between the two.
+int fn_801DC5F0(Minion* self, float time) {
+    static float narrow = x_cos__Ff(0.5235988f);    // cosine of 30 degrees
+    Vec3 way = Player(self)->Position();
+    way -= self->Position();
+    Vec3 forward = ForwardInWorld__6CActorCFv(self);
+    NormalizeFlat(way);
+    NormalizeFlat(forward);
+    if (Dot(forward, way) > narrow) {
+        if (WeaponKind(self) == 5) {
+            Vec3 path = Player(self)->Position();
+            path -= self->Position();
+            Collision collision;
+            if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, 290, self->Position(), path, 0.0f))
+                return 0;
+        }
+        return fn_801C78E4(self, time);
+    }
+    return 0;
+}
+
+// 0x801DC864 (172 bytes)
+int fn_801DC864(Creature* self) {
+    int kind = WeaponKind(self);
+    int entered = 0;
+    switch (kind) {
+        case 1:
+        case 2:
+            entered = self->V76(19);
+            break;
+        case 3:
+        case 4:
+            entered = self->V76(20);
+            break;
+        case 5:
+            entered = self->V76(21);
+            break;
+    }
+    return entered;
+}
+
+// 0x801DC910 (264 bytes)
+void fn_801DC910(Creature* self) {
+    Creature* player = Player(self);
+    self->StartCountdown(self->range712.Pick());
+    fn_801D3518(&self->target1312, player);
+    fn_801D3518(&self->target1368, player);
+    fn_801D3518(&self->target, 0);
+    self->speedScale = 0.0f;
+    self->speedRate = 0.0f;
+    self->bodyScale = 1.0f;
+}
+
+// 0x801DCA18 (12 bytes)
+const void* fn_801DCA18() {
+    return lbl_80285A34;
+}
+
+// 0x801DCA24 (12 bytes)
+const void* fn_801DCA24() {
+    return lbl_802859F4;
+}
+
+// 0x801DCA30 (32 bytes)
+void fn_801DCA30() {
+    fn_801DD070();
+}
+
+// 0x801DCA50 (32 bytes)
+void fn_801DCA50(Creature* self) {
+    fn_801DD074(self);
+}
+
+// 0x801DCA70 (32 bytes)
+void fn_801DCA70() {
+    fn_801DD0B8();
+}
+
+// 0x801DCA90 (32 bytes)
+void fn_801DCA90(Creature* self) {
+    fn_801DD0BC(self);
+}
+
+// 0x801DCAB0 (32 bytes)
+void fn_801DCAB0(Creature* self) {
+    fn_801DD0DC(self);
+}
+
+// 0x801DCAD0 (32 bytes)
+void fn_801DCAD0(Creature* self) {
+    fn_801DD188(self);
+}
+
+// 0x801DCAF0 (32 bytes)
+void fn_801DCAF0(Creature* self) {
+    fn_801DD1A8(self);
+}
+
+// 0x801DCB10 (32 bytes)
+void fn_801DCB10(Creature* self) {
+    fn_801DD1C8(self);
+}
+
+// 0x801DCB30 (32 bytes)
+void fn_801DCB30(Creature* self) {
+    fn_801DD274(self);
+}
+
+// 0x801DCB50 (32 bytes)
+void fn_801DCB50(Creature* self) {
+    fn_801DD294(self);
+}
+
+// 0x801DCB70 (32 bytes)
+void fn_801DCB70(Creature* self) {
+    fn_801DD2B4(self);
+}
+
+// 0x801DCB90 (32 bytes)
+void fn_801DCB90() {
+    fn_801DD374();
+}
+
+// 0x801DCBB0 (32 bytes)
+void fn_801DCBB0() {
+    fn_801DD4B8();
+}
+
+// 0x801DCBD0 (32 bytes)
+void fn_801DCBD0(Creature* self) {
+    fn_801DD4BC(self);
+}
+
+// 0x801DCBF0 (32 bytes)
+void fn_801DCBF0() {
+    fn_801DD570();
+}
+}

@@ -1,0 +1,60 @@
+// Vexx (GJXP51) - Enemy that hides: creation and modes
+// Range: 0x801DFE1C - 0x801E0134 (792 bytes, 7 functions)
+// Built with -mps-float. Owns .rodata 0x80286098-0x802860B0, so the constants must stay literals.
+#include "game/enemies_stalkers.hpp"
+
+extern "C" {
+// 0x801DFE1C (56 bytes)
+void fn_801DFE1C(Creature* self) {
+    fn_801C3A0C(self);
+    self->flags68 |= 4096;
+}
+
+// 0x801DFE54 (204 bytes)
+void fn_801DFE54(Creature* self, int a) {
+    fn_801CD598(self, a);
+    self->flags68 |= 0x100000;
+    Bounds* bounds = reinterpret_cast<Bounded*>(self)->bounds;
+    if (bounds)
+        bounds->scale *= 1.1f;
+    fn_800D11F8(self);
+    self->V76(19);
+    fn_800D62B8(self, 5, fn_801DEBBC, self, 0);
+    fn_800D62B8(self, 12, fn_801DEBBC, self, 0);
+}
+
+// 0x801DFF20 (184 bytes)
+HiderTable* fn_801DFF20(int type, int name, int file) {
+    return ConstructHider(static_cast<HiderTable*>(operator new(sizeof(HiderTable))), type, name, file);
+}
+
+// 0x801DFFD8 (104 bytes)
+int fn_801DFFD8(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285FA4))
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser))
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801E0040 (8 bytes)
+int fn_801E0040() {
+    return 0;
+}
+
+// 0x801E0048 (96 bytes)
+void fn_801E0048(Creature* self) {
+    self->V76(0);
+    self->V76(21);
+}
+
+// 0x801E00A8 (140 bytes)
+void fn_801E00A8(Creature* self) {
+    if (!fn_801C80E4(self, Player(self))) {
+        self->V132();
+    } else if (self->countdown.expired) {
+        self->V76(21);
+    }
+}
+}

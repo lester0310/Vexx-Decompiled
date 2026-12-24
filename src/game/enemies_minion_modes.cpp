@@ -1,0 +1,225 @@
+// Vexx (GJXP51) - Minion: creation and modes
+// Range: 0x801DCC10 - 0x801DD5FC (2540 bytes, 32 functions)
+// Built with -mps-float. Owns .rodata 0x80285B84-0x80285BAC, so the constants must stay literals.
+#include "game/enemies_stalkers.hpp"
+
+extern "C" {
+// 0x801DCC10 (48 bytes)
+void fn_801DCC10(MinionTable* self, int) {
+    self->table = lbl_802CA6C0;
+    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+}
+
+// 0x801DCC40 (112 bytes)
+MinionTable* fn_801DCC40(int type, int name, int file) {
+    MinionTable* self = static_cast<MinionTable*>(operator new(sizeof(MinionTable)));
+    fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
+    self->table = lbl_802CA6C0;
+    self->alertTime = 0.0f;
+    self->byte947 = 1;
+    return self;
+}
+
+// 0x801DCCB0 (152 bytes)
+// Drops everything it holds.
+void fn_801DCCB0(Creature* self) {
+    for (int left = fn_800D4CFC(self); left > 0; --left) {
+        Creature* part = DrivenMachinePart__6CActorCFi(self, 0);
+        if (part)
+            part->V55();
+        else
+            LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80285B00);
+        fn_800D4E6C(self, part);
+    }
+    End__6CActorFv(self);
+}
+
+// 0x801DCD48 (104 bytes)
+int fn_801DCD48(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285B20))
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser))
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801DCDB0 (72 bytes)
+void fn_801DCDB0(Creature* self, int a, int b, float* speed) {
+    if (self->ModeId() == 6)
+        *speed = 0.0f;
+    fn_801CE574(self, a, b, speed);
+}
+
+// 0x801DCDF8 (60 bytes)
+void fn_801DCDF8(Creature* self) {
+    if (self->ModeId() != 6)
+        fn_801CE57C(self);
+}
+
+// 0x801DCE34 (8 bytes)
+int fn_801DCE34() {
+    return 0;
+}
+
+// 0x801DCE3C (92 bytes)
+bool fn_801DCE3C(Creature* self) {
+    return ModeNumber(self) == 19 || ModeNumber(self) == 20 || ModeNumber(self) == 21;
+}
+
+// 0x801DCE98 (56 bytes)
+void fn_801DCE98(Creature* self) {
+    self->V76(6);
+}
+
+// 0x801DCED0 (92 bytes)
+void fn_801DCED0(Creature* self) {
+    int mode = x_rand2(0, 4) == 0 ? 1 : 22;
+    self->V76(mode);
+}
+
+// 0x801DCF2C (116 bytes)
+void fn_801DCF2C(Creature* self, float time) {
+    if (self->countdown.expired) {
+        self->V76(0);
+        self->V126();
+    } else {
+        fn_801CE820(self, time);
+    }
+}
+
+// 0x801DCFA0 (208 bytes)
+void fn_801DCFA0(Creature* self) {
+    self->StartCountdown(self->range704.Pick());
+    fn_801CF914(self, Player(self));
+}
+
+// 0x801DD070 (4 bytes)
+void fn_801DD070() {
+}
+
+// 0x801DD074 (68 bytes)
+void fn_801DD074(Creature* self) {
+    if (self->animationDone)
+        self->V101();
+}
+
+// 0x801DD0B8 (4 bytes)
+void fn_801DD0B8() {
+}
+
+// 0x801DD0BC (32 bytes)
+void fn_801DD0BC(Creature* self) {
+    fn_801DD378(self);
+}
+
+// 0x801DD0DC (172 bytes)
+void fn_801DD0DC(Creature* self) {
+    fn_801CF960(self);
+    if (self->animationDone) {
+        if (Player(self)->InvulnerableTime() > 0.0f)
+            self->V76(13);
+        else
+            self->V76(6);
+    }
+}
+
+// 0x801DD188 (32 bytes)
+void fn_801DD188(Creature* self) {
+    fn_801DD3D8(self);
+}
+
+// 0x801DD1A8 (32 bytes)
+void fn_801DD1A8(Creature* self) {
+    fn_801DD378(self);
+}
+
+// 0x801DD1C8 (172 bytes)
+void fn_801DD1C8(Creature* self) {
+    fn_801CF960(self);
+    if (self->animationDone) {
+        if (Player(self)->InvulnerableTime() > 0.0f)
+            self->V76(13);
+        else
+            self->V76(6);
+    }
+}
+
+// 0x801DD274 (32 bytes)
+void fn_801DD274(Creature* self) {
+    fn_801DD3D8(self);
+}
+
+// 0x801DD294 (32 bytes)
+void fn_801DD294(Creature* self) {
+    fn_801DD378(self);
+}
+
+// 0x801DD2B4 (192 bytes)
+void fn_801DD2B4(Creature* self) {
+    fn_801CF914(self, Player(self));
+    if (self->animationDone) {
+        if (Player(self)->InvulnerableTime() > 0.0f)
+            self->V76(13);
+        else
+            self->V76(6);
+    }
+}
+
+// 0x801DD374 (4 bytes)
+void fn_801DD374() {
+}
+
+// 0x801DD378 (96 bytes)
+void fn_801DD378(Creature* self) {
+    int count = fn_800D4CFC(self);
+    for (int i = 0; i < count; i++)
+        DrivenMachinePart__6CActorCFi(self, i)->settings548 &= ~8;
+}
+
+// 0x801DD3D8 (96 bytes)
+void fn_801DD3D8(Creature* self) {
+    int count = fn_800D4CFC(self);
+    for (int i = 0; i < count; i++)
+        DrivenMachinePart__6CActorCFi(self, i)->settings548 |= 8;
+}
+
+// 0x801DD438 (68 bytes)
+void fn_801DD438(Creature* self) {
+    if (self->countdown.expired)
+        self->V106();
+}
+
+// 0x801DD47C (60 bytes)
+void fn_801DD47C(Creature* self) {
+    fn_801CEA2C(self);
+    self->speedScale = 1.0f;
+    self->speedRate = 1.0f;
+}
+
+// 0x801DD4B8 (4 bytes)
+void fn_801DD4B8() {
+}
+
+// 0x801DD4BC (180 bytes)
+void fn_801DD4BC(Creature* self) {
+    if (Player(self)->InvulnerableTime() == 0.0f) {
+        if (self->V120())
+            self->V103();
+        else
+            self->V101();
+    }
+}
+
+// 0x801DD570 (4 bytes)
+void fn_801DD570() {
+}
+
+// 0x801DD574 (136 bytes)
+void fn_801DD574(Creature* self) {
+    if (!(Player(self)->InvulnerableTime() > 0.0f))
+        fn_801C5EF8(self);
+    else
+        self->V76(23);
+}
+}

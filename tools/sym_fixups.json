@@ -292,7 +292,6 @@
   ]
  ],
  "enemies_world_creatures_predators.o": [],
- "enemies_subterranean_stalkers.o": [],
  "enemies_minigame_ai_camera.o": [
   [
    "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
@@ -11980,6 +11979,30 @@
   ]
  ],
  "enemies_leaper_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_minion_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_looker_create.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_looker_head.o": [
+  [
+   "sym_CGeneralAi_CTarget_operator",
+   "CGeneralAi::CTarget::operator()"
+  ]
+ ],
+ "enemies_hider_modes.o": [
   [
    "__builtin_new",
    "__nw__FUi"

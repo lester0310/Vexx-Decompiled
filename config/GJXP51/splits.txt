@@ -7267,8 +7267,43 @@ game/enemies_rex_hidden.cpp:
 	.text       start:0x801DBC28 end:0x801DC458
 	.rodata     start:0x8028595C end:0x80285980
 
-game/enemies_subterranean_stalkers.cpp:
-	.text       start:0x801DC458 end:0x801E0134
+game/enemies_minion_update.cpp:
+	.text       start:0x801DC458 end:0x801DC5F0
+	.rodata     start:0x80285AF4 end:0x80285B00
+
+game/enemies_minion_attack.cpp:
+	.text       start:0x801DC5F0 end:0x801DCC10
+	.rodata     start:0x80285B40 end:0x80285B58
+	.bss        start:0x8031EC94 end:0x8031EC9C
+
+game/enemies_minion_modes.cpp:
+	.text       start:0x801DCC10 end:0x801DD5FC
+	.rodata     start:0x80285B84 end:0x80285BAC
+
+game/enemies_looker_create.cpp:
+	.text       start:0x801DD5FC end:0x801DD6F4
+	.rodata     start:0x80285C48 end:0x80285C60
+
+game/enemies_looker_head.cpp:
+	.text       start:0x801DD6F4 end:0x801DE38C
+	.rodata     start:0x80285C70 end:0x80285CA4
+
+game/enemies_looker_modes.cpp:
+	.text       start:0x801DE38C end:0x801DE720
+	.rodata     start:0x80285CE4 end:0x80285CF8
+
+game/enemies_hider_update.cpp:
+	.text       start:0x801DE720 end:0x801DE9A4
+	.rodata     start:0x80285F84 end:0x80285F94
+
+game/enemies_hider_attack.cpp:
+	.text       start:0x801DE9A4 end:0x801DFE1C
+	.rodata     start:0x80285FF0 end:0x80286058
+	.bss        start:0x8031EC9C end:0x8031ECA4
+
+game/enemies_hider_modes.cpp:
+	.text       start:0x801DFE1C end:0x801E0134
+	.rodata     start:0x80286098 end:0x802860B0
 
 game/enemies_csliph_modes.cpp:
 	.text       start:0x801E0134 end:0x801E0A08

@@ -145,7 +145,7 @@ struct Countdown {
 
 struct HomeRange {
     float reach, reachScale;
-    int words8[2];
+    float reach656, scale660;       // 8
     float height, heightScale;      // 16
     int word24;
     Region* region;                 // 28
@@ -472,7 +472,7 @@ struct Creature : CreatureModes {
     RandomRange waitTime;       // 680
     char pad688[8];
     RandomRange searchTime;     // 696
-    char pad704[8];
+    RandomRange range704;       // 704
     RandomRange range712;       // 712
     char pad720[8];
     RandomRange range728;       // 728
