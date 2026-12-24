@@ -161,6 +161,7 @@ extern const char lbl_80268DD4[] = "";
 
 inline float Abs(float value) { return value < 0.0f ? -value : value; }
 inline bool IsWithin(float value, float limit) { return Abs(value) <= limit; }
+inline bool IsNearPortalPlane(float distance) { return Abs(distance) <= 0.5f; }
 inline bool InRange(float value, float low, float high) {
     bool in = false;
     if (value >= low && value <= high)
@@ -226,15 +227,15 @@ extern "C" int fn_800E2870(const CPortal* self, const CActor* actor, const CActo
     int close = 0;
     vector3 unscaled = UnscaledLocalPosition__6CActorCFRC7vector3(self, actor->position);
     vector3 local = LocalPosition__6CActorCFRC7vector3(self, actor->position);
-    if (IsWithin(unscaled.z, 0.5f)) {
+    if (IsNearPortalPlane(unscaled.z)) {
         const CBounds* bounds = fn_800D680C(self);
         if (bounds) {
             float x = bounds->size.x * 0.5f;
             float y = bounds->size.y * 0.5f;
-            float right = bounds->center.x + x;
-            float top = bounds->center.y + y;
             float left = bounds->center.x - x;
             float bottom = bounds->center.y - y;
+            float right = bounds->center.x + x;
+            float top = bounds->center.y + y;
             if (InRange(local.x, left, right) && InRange(local.y, bottom, top))
                 close = 1;
         } else {

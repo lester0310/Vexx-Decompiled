@@ -35,6 +35,13 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   - `fn_800E29F4` (automatic portal) 398/414 + CONST: `mfcr; rlwinm r0,r0,29,31,31` after `fcmpu cr7` is a test for less than
     zero, not for zero. A negative distance means "always near".
 
+- 2026-12-23: `fn_800E2870` 97/97. The limit 0.5 is a constant inside the inline test (`IsNearPortalPlane`), not an argument; as an argument it is loaded too early (18 lines differ, or 8 with the right order).
+  Bounds in the order x, y, left, bottom, right, top.
+  - `fn_800E276C`, 14 forms, not solved: a helper `Choose(const String&, const char* other)` gives retail's size and branches (65/65, 10 lines differ), but loads `name` before the test. With
+    `other` by reference, `?:`, one or two temporaries, or a reference to the string: 64 instructions.
+  - `fn_800E3998`, about 45 forms, not solved: `normal` filled field by field gives 30 different lines (34 with the constructor), a sum built in steps 28. Retail loads y of the eye first and
+    subtracts the distance before it stores the copy of the eye. No effect: `plane` assigned twice, vectors by value, order of the factors.
+
 ## Blockers
 
 - `fn_800E276C` 256/260 bytes: retail has a separate branch for each source of the name. `?:` and `if/else` gave the same code.
