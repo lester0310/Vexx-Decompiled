@@ -16,10 +16,19 @@ struct vector3 {
 };
 struct radian3 { float x, y, z; };
 struct quaternion { float x, y, z, w; };
-struct matrix4 { float rows[4][4]; };
+struct matrix4 {
+    float rows[4][4];
+    void Identity() {
+        rows[0][1] = rows[0][2] = rows[0][3] = rows[1][0] = rows[1][2] = rows[1][3] = rows[2][0] = rows[2][1] = rows[2][3] = rows[3][0] = rows[3][1] = rows[3][2] = 0.0f;
+        rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
+    }
+};
+struct Allocator {};                                            // an empty x_std::allocator
 
 // x_std::vector. Its members that are not inline are in the container units.
 template <class T> struct Vector {
+    Vector(const Allocator& allocator);
+    ~Vector();
     int allocator;
     T* first;
     T* last;
@@ -63,40 +72,112 @@ struct CTextFileParser {
     virtual int Is(const char* name);                           // 11
 };
 
+// x_std::string. The length is stored before the characters.
+extern const char* emptyString __asm__("m_EmptyData__Q25x_std6string");
+struct String {
+    const char* data;
+    String() : data(emptyString) {}
+    ~String() {
+        if (data != emptyString)
+            Delete();
+    }
+    void Delete();
+    int Length() const { return reinterpret_cast<const int*>(data)[-2]; }
+    String& operator=(const char* text);
+    String& operator=(const String& other);
+};
+
+struct CBounds { vector3 center; vector3 size; };
+
+struct CHealth { int word0; float amount; };
+
 struct CActorBase {
     char pad0[40];
     signed char order;                                          // 40
     char pad41[5];
     unsigned char isOn;                                         // 46
-    char pad47[25];
+    char pad47[2];
+    unsigned char isUpdated;                                    // 49
+    unsigned char inverseIsOld;                                 // 50, INFERRED
+    char pad51;
+    unsigned int kinds;                                         // 52
+    char pad56[12];
+    unsigned int state;                                         // 68
     vector3 position;                                           // 72
     int word84;
     CLevel* level;                                              // 88
-    char pad92[56];
+    char pad92[24];
+    const char* name;                                           // 116
+    int word120;
+    CActor* parent;                                             // 124
+    char pad128[16];
+    void* geometry;                                             // 144, INFERRED
     vector3 scale;                                              // 148
     char pad160[84];
     int usesQuaternion;                                         // 244
     quaternion rotation;                                        // 248
     radian3 angles;                                             // 264
-    char pad276[332];
+    char pad276[52];
+    matrix4 inverse;                                            // 328, INFERRED
+    char pad392[64];
+    CActor* nextOfName;                                         // 456, INFERRED
+    char pad460[52];
+    CHealth* health;                                            // 512
+    char pad516[92];
 };
+extern "C" void __dl__19CGameClassAllocatorPv(void*);
+extern "C" CActor* Refresh__6CActorCFv(const CActor*);
 struct CActor : CActorBase {                                    // the pointer to the virtual functions is at 608
     virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4();
     virtual void Render();                                      // 5
-    virtual void V6(); virtual void V7();
-    VIRTUALS8(A)
+    virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();
+    virtual int HandleEvent(int event, const void* sender, const void* data);   // 13
+    virtual void V14();
+    virtual void HandleFingeredActor(CActor* actor);            // 15
     virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    VIRTUALS8(B) VIRTUALS8(C) VIRTUALS8(D) VIRTUALS8(E) VIRTUALS8(F) VIRTUALS8(G) VIRTUALS8(H) VIRTUALS8(I) VIRTUALS8(J)
+    VIRTUALS8(B) VIRTUALS8(C) VIRTUALS8(D) VIRTUALS8(E) VIRTUALS8(F) VIRTUALS8(G) VIRTUALS8(H) VIRTUALS8(I)
+    VIRTUALS4(J) virtual void V88(); virtual void V89(); virtual void V90();
+    virtual ~CActor();                                          // 91
     virtual void V92();
     virtual void HandlePortalCrossed(CPortal* portal, CActor* actor);   // 93
-    virtual void V94(); virtual void V95(); virtual void V96(); virtual void V97();
+    virtual void V94(); virtual void V95(); virtual void V96();
+    virtual void UpdateInverse(CActor* parent);                 // 97, INFERRED
+
+    CActor(const char* type, const char* name, const char* values);
 
     // The rotation as angles.
-    void GetAngles(radian3& out) const;
+    radian3 Angles() const;
+    bool IsDead() const {
+        bool dead = false;
+        if (!health || health->amount <= 0.0f)
+            dead = true;
+        return dead;
+    }
+    bool Has(unsigned int mask) const {
+        bool has = true;
+        if (!(state & mask))
+            has = false;
+        return has;
+    }
+    bool IsKind(unsigned int mask) const {
+        bool is = true;
+        if (!(kinds & mask))
+            is = false;
+        return is;
+    }
+    const matrix4& Inverse() {
+        if (inverseIsOld) {
+            UpdateInverse(parent ? Refresh__6CActorCFv(parent) : 0);
+            inverseIsOld = 0;
+        }
+        return inverse;
+    }
 };
 
 struct CPortalManagerHelper;
 struct CPortalManager {
+    CPortalManager(CLevel* level);
+    ~CPortalManager();
     CLevel* level;
     CPortalManagerHelper* helper;                               // 4
     Vector<ActorPtr> crossActors;                               // 8
@@ -114,24 +195,49 @@ struct CPortalManagerHelper : CPortalManagerHelperBase {
     virtual int Render(CCamera& camera);                        // 4
     virtual int PostPostRender(CCamera& camera);                // 5
     virtual CPortal* CreatePortalActor(const char* type, const char* name, const char* values);   // 6
+
+    CPortalManagerHelper(CPortalManager* manager, CLevel* level);
+    void operator delete(void* memory) { __dl__19CGameClassAllocatorPv(memory); }
 };
 
-struct String { const char* data; };
+struct CAutomaticPortalState {
+    enum { kClosed, kLoading, kOpen, kCrossing, kCrossed, kClosing };   // INFERRED
+    int state;
+    unsigned int updates;                                       // since the last change of the state
+    CAutomaticPortalState();
+    void Set(int newState) { state = newState; updates = 0; }
+};
 
-struct CAutomaticPortalState { int word0; int word4; };
+struct CNearbyActorList {                                       // x_std::list
+    char pad0[24];
+    CNearbyActorList(const Allocator& allocator);
+    ~CNearbyActorList();
+};
+// CActorInfoList<CActor, CPortal::CNearbyActorInfo>
+struct CNearbyActors : CNearbyActorList {
+    CNearbyActors() : CNearbyActorList(Allocator()) {}
+};
+
+struct CSnapshotEffectBase { char pad0[32]; };
+struct CSnapshotEffect : CSnapshotEffectBase { virtual ~CSnapshotEffect(); };
+struct CSnapshotTexture { ~CSnapshotTexture(); };
 
 void clearTargets(Vector<ActorPtr>* targets) __asm__("fn_802439AC");
 void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("fn_8023F078");
 
 struct CPortal : CActor {
-    virtual void RigForCrossPortalActors();                     // 98
-    virtual void UnRigForCrossPortalActors();                   // 99
-    virtual void PreProcess(matrix4* matrix, unsigned char pass);   // 100
-    virtual void PreRender(CCamera& camera, unsigned char pass);    // 101
+    virtual void PreProcess(const matrix4& matrix, unsigned char pass);     // 98
+    virtual void V99(const matrix4& matrix, unsigned char pass);
+    virtual void V100(CCamera& camera, unsigned char pass);
+    virtual void RenderPass(CCamera& camera, unsigned char pass);           // 101
     virtual void PostProcess(unsigned char pass);               // 102
     virtual void V103(unsigned char pass);
     virtual void RenderPortal(CCamera& camera);                 // 104
-    virtual void V105(); virtual void V106();
+    virtual void RigForCrossPortalActors();                     // 105
+    virtual void UnRigForCrossPortalActors();                   // 106
+
+    CPortal(const char* type, const char* name, const char* values, CPortalManager* manager);
+    virtual ~CPortal();
 
     int word612;
     int Status;                                                 // 616
@@ -139,21 +245,30 @@ struct CPortal : CActor {
     int Snapshot;                                               // 624
     float float628;
     Vector<ActorPtr> targets;                                   // 632
-    int word648, word652, word656;
+    CSnapshotEffect* snapshot;                                  // 648
+    CSnapshotTexture* snapshotTexture;                          // 652
+    int word656;
     float XFOV, YFOV;                                           // 660
     CPortalManager* manager;                                    // 668
     int XResolution, YResolution;                               // 672
     float automaticDistance;                                    // 680, property po_t
-    int word684, word688;
+    float automaticLow, automaticHigh;                          // 684
     String targetName;                                          // 692, property po_n
     String targetLevel;                                         // 696, property po_l
     int automaticFlags;                                         // 700, property po_f
     CAutomaticPortalState automaticState;                       // 704
-    char nearbyActors[152];                                     // 712, a CActorInfoList
+    CNearbyActors nearbyActors;                                 // 712
+    matrix4 through;                                            // 736
+    matrix4 throughBack;                                        // 800
     float rotationThroughPortal;                                // 864
     int word868;
 
     CActor* Target() const { return targets.front(); }
+    bool HasNoDistance() const { return automaticDistance == 0.0f; }
+    bool ActorIsNear(const CActor* actor, float factor) const;  // INFERRED
+    void OpenAutomaticPortal(CActor* actor);
+    void CloseAutomaticPortal();
+    bool HasAutomaticFlag(int flag) const { return automaticFlags & flag; }
     // Leaves one target, the given actor.
     void SetTarget(CActor* actor) {
         clearTargets(&targets);

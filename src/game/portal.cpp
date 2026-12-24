@@ -2,6 +2,38 @@
 #include "game/portal_types.hpp"
 
 struct CGame;
+struct CActorTree;
+struct CPlane { int word0; vector3 normal; float distance; };
+struct CSceneNode { char pad0[8]; void* planes; };              // INFERRED
+struct CSceneOwnerBase { char pad0[72]; };
+struct CSceneOwner : CSceneOwnerBase {                          // INFERRED
+    virtual void V1(); virtual void V2(); virtual void V3();
+    virtual const CSceneNode* Find(int key);                    // 4
+};
+struct CSceneTree { char pad0[12]; int key; CSceneOwner* owner; };  // INFERRED
+struct CScene { char pad0[144]; CSceneTree* tree; };            // INFERRED
+struct CLevelBase {
+    char pad0[44];
+    const char* name;                                           // 44
+    char pad48[124];
+    CActorTree* actors;                                         // 172
+    char pad176[232];
+    CScene* scene;                                              // 408
+    char pad412[56];
+    CPortalManager* portalManager;                              // 468
+    char pad472[388];
+};
+struct CLevel : CLevelBase {
+    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
+    virtual void SetIsPortalTarget(int is);                     // 7
+    virtual void HandlePortalOpening(CPortal* portal);          // 8, INFERRED
+};
+struct CLevelCreationInfo {
+    String fileName;
+    int word4, word8, word12, word16, word20, word24, word28, word32, word36;
+    String string40;
+    CLevelCreationInfo();
+};
 struct CMaterialManagerBase { char pad0[12620]; };
 struct CMaterialManager : CMaterialManagerBase {
     VIRTUALS8(A)
@@ -12,7 +44,6 @@ struct CMaterialManager : CMaterialManagerBase {
 extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
-extern const char* m_EmptyData__Q25x_std6string;
 extern const char lbl_802AC690[], lbl_802AC650[];               // the virtual functions of CPortal and CPortalManagerHelper
 extern const char lbl_802A6310[];                               // the type information of CPortal
 extern int lbl_802A630C;
@@ -20,13 +51,13 @@ extern unsigned char lbl_802A6308;                              // the number of
 
 void* __nw__FUi(unsigned int);
 void* __nw__19CGameClassAllocatorUi(unsigned int);
+CPortalManagerHelper* fn_801F7660(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper
 void __dl__19CGameClassAllocatorPv(void*);
 void __builtin_delete(void*);
 int x_printf__FPCce(const char*, ...);
 float x_ModAngle2__Ff(float);
 void* x_memset__FPvii(void*, int, int);
 
-void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor*, const char*, const char*, const char*);
 void Update__6CActorFf(CActor*, float);
 void SetRendered__6CActorFi(CActor*, int);
 void fn_800CC3E0(CActor*);                                      // CActor::TurnOff
@@ -34,31 +65,25 @@ int fn_800C9194(CActor*, CTextFileParser*);                     // CActor::Parse
 CActor* Player__6CLevelCFi(const CLevel*, int);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 void ChangeToDataFileName__5CGameCFRQ25x_std6string(CGame*, String&);
-void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
+radian3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 void CMaterialManager_DeferredPreRender(CMaterialManager*);
 
 // x_std::vector<safe_ptr<CActor> >
-void fn_80244524(Vector<ActorPtr>*, const char& allocator);     // constructor
-void actorVectorDestroy(Vector<ActorPtr>*, int);                // destructor
 void fn_802442F8(Vector<ActorPtr>*);                            // pop_back
 ActorPtr* actorVectorErase(Vector<ActorPtr>*, ActorPtr*);       // erase
 ActorPtr* fn_8023F010(ActorPtr*, ActorPtr*, CActor* const&);    // find
 CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
-void fn_8024454C(void*, const char& allocator);                 // constructor
-void fn_80244584(void*);                                        // clear
-void fn_80243C80(void*);                                        // INFERRED: a removal
-void infoListReduce(void*);                                     // Reduce
+void fn_80244584(CNearbyActors*);                               // clear
+void fn_80243C80(CNearbyActors*, CActor*);                      // INFERRED: a removal
+void infoListReduce(CNearbyActors*);                            // Reduce
 
 // x_std::vector<CPortal*>
-Vector<CPortal*>* fn_80244638(void*, const char& allocator);    // constructor
-void fn_80243D6C(Vector<CPortal*>*, int);                       // destructor
 void fn_80244704(Vector<CPortal*>*, CPortal**);                 // erase
 CPortal** portalFind(CPortal**, CPortal**, CPortal* const&);    // find
 void portalPushBack(Vector<CPortal*>*, CPortal* const&);        // push_back
 
-CPortalManagerHelper* fn_801F7660(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper
 
 void fn_800E29F4(CPortal*, float);
 void fn_800E3290(CPortal*);
@@ -66,43 +91,422 @@ void fn_800E56F4(CPortal*);
 void UpdateNearbyActors__7CPortalFf(CPortal*, float);
 void fn_800E771C(CPortal*);
 void fn_800E7D18(CPortalManager*);
-CAutomaticPortalState* fn_800E8090(CAutomaticPortalState*);
 void setupManager(CPortalManager*);
 void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 int Add__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper*, CPortal*);
 int fn_800E7F50(CPortalManagerHelper*, CPortal*);
 }
 
-inline void CActor::GetAngles(radian3& out) const {
-    if (usesQuaternion)
-        BuildAngles__15CSchizoRotationFRC10quaternion(&out, rotation);
-    else
-        out = angles;
+inline radian3 CActor::Angles() const { return usesQuaternion ? BuildAngles__15CSchizoRotationFRC10quaternion(rotation) : angles; }
+
+extern "C" {
+CLevel* FindLevelByFileName__5CGameCFPCc(CGame*, const char*);
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+struct CActorByName { CActor* actor; void Next() { actor = actor->nextOfName; } };
+CActorByName FirstActorByName__10CActorTreeCFPCc(CActorTree*, const char*, ...);
+vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+const CBounds* fn_800D680C(const CActor*);                      // INFERRED: the bounds of the geometry
+void fn_800FAC34(void* geometry, int);
+void fn_8007C018(void* postProcessing, CSnapshotEffect*);       // INFERRED: takes the effect off the list
+extern void* _s_pPostProcessing__15CPostProcessing;
+void unrefTexture(CSnapshotTexture*);
+void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager*, CActor*);
+void fn_800E7BF4(CPortalManager*, CActor*);
+void fn_800E77EC(CPortal*, CActor*);
+void fn_800E6308(CPortal*, CActor*, float);
+void SetAllowsOthersToUpdate__6CLevelFi(CLevel*, int);
+void SetUpdated__6CLevelFi(CLevel*, int);
+void CLevel_SetPendingReload(CLevel*, int);
+CActor* Camera__6CLevelCFi(const CLevel*, int);
+void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
+int fn_800442D8(CGame*);                                        // INFERRED: the number of levels that still have to load
+void Setup__6CActorFv(CActor*);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
+const CPlane* fn_800FD0CC(void*, const char* name);
 }
 
-template <class T> inline void setVirtuals(T* object, const char* table) { *reinterpret_cast<const char**>(static_cast<char*>(static_cast<void*>(object)) + sizeof(CActorBase)) = table; }
+inline void PushTargetLevel(const String& fileName) {
+    CGame* game = _g_Game;
+    CLevelCreationInfo info;
+    info.fileName = fileName;
+    info.word8 = 0;
+    info.word4 = 0;
+    info.word20 = 1;
+    info.word24 = 1;
+    PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
+}
 
-inline CPortal* construct(CPortal* self, const char* type, const char* name, const char* values, CPortalManager* manager) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, type, name, values);
-    setVirtuals(self, lbl_802AC690);
+// Strings of the inline functions in x_debug.hpp.
+extern const char lbl_80268D64[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80268D90[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80268DAC[] = "Filename not saved in release builds.";
+extern const char lbl_80268DD4[] = "";
+
+inline float Abs(float value) { return value < 0.0f ? -value : value; }
+inline bool IsWithin(float value, float limit) { return Abs(value) <= limit; }
+inline bool InRange(float value, float low, float high) {
+    bool in = false;
+    if (value >= low && value <= high)
+        in = true;
+    return in;
+}
+
+CPortal::~CPortal() {
+    if (Snapshot && geometry)
+        fn_800FAC34(geometry, -1);
+    while (targets.size())
+        fn_802442F8(&targets);
+    if (snapshot) {
+        fn_8007C018(_s_pPostProcessing__15CPostProcessing, snapshot);
+        delete snapshot;
+        snapshot = 0;
+    }
+    if (snapshotTexture) {
+        unrefTexture(snapshotTexture);
+        delete snapshotTexture;
+        snapshotTexture = 0;
+    }
+}
+
+extern "C" CActor* fn_800E276C(CPortal* self) {
+    CGame* game = _g_Game;
+    CActor* found = 0;
+    CLevel* level;
+    if (self->targetLevel.Length()) {
+        level = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+        if (!level)
+            LogWarning__5CGameFPCce(game, "Could not find automatic portal target level '%s'", self->targetLevel.data);
+    } else {
+        level = self->level;
+    }
+    if (level) {
+        const char* name = self->targetName.Length() ? self->targetName.data : self->name;
+        for (CActorByName i = FirstActorByName__10CActorTreeCFPCc(level->actors, name); !found && i.actor; i.Next()) {
+            if (i.actor != self)
+                found = i.actor;
+        }
+        if (!found)
+            LogWarning__5CGameFPCce(game, "Could not find automatic portal target actor '%s'", name);
+    }
+    return found;
+}
+
+inline void CPortal::OpenAutomaticPortal(CActor* actor) {
+    HandleFingeredActor(actor);
+    HandleEvent(6, 0, "Opened");
+}
+
+inline void CPortal::CloseAutomaticPortal() {
+    HandleFingeredActor(this);
+    HandleEvent(6, 0, "Closed");
+    automaticState.Set(CAutomaticPortalState::kClosed);
+}
+
+extern "C" int fn_800E2870(const CPortal* self, const CActor* actor, const CActor* camera) {
+    int close = 0;
+    vector3 unscaled = UnscaledLocalPosition__6CActorCFRC7vector3(self, actor->position);
+    vector3 local = LocalPosition__6CActorCFRC7vector3(self, actor->position);
+    if (IsWithin(unscaled.z, 0.5f)) {
+        const CBounds* bounds = fn_800D680C(self);
+        if (bounds) {
+            float x = bounds->size.x * 0.5f;
+            float y = bounds->size.y * 0.5f;
+            if (InRange(local.x, bounds->center.x - x, bounds->center.x + x) && InRange(local.y, bounds->center.y - y, bounds->center.y + y))
+                close = 1;
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "Portal did not have necessary bounds information.");
+        }
+    }
+    if (close && camera)
+        close = LocalPosition__6CActorCFRC7vector3(self, camera->position).z >= 0.0f;
+    return close;
+}
+
+// Strings of messages that left no code. The second one is used below.
+extern const char lbl_80268E8C[] = "Portal closes while opening";
+extern const char lbl_80268EA8[] = "Retrying level load for target portal in level: %s\n";
+extern const char lbl_80268EDC[] = "Portal closes while waiting";
+
+inline bool CPortal::ActorIsNear(const CActor* actor, float factor) const {
+    bool near = false;
+    if (!actor->Has(0x1000000)) {
+        if (HasNoDistance()) {
+            near = isUpdated;
+        } else {
+            float distance = automaticDistance * factor;
+            distance *= distance;
+            float x = actor->position.x - position.x;
+            float square = x * x;
+            if (square <= distance) {
+                float z = actor->position.z - position.z;
+                if (z * z + square <= distance)
+                    near = InRange((actor->position.y - position.y) / factor, automaticLow, automaticHigh);
+            }
+        }
+    }
+    return near;
+}
+
+extern "C" void fn_800E29F4(CPortal* self, float) {
+    CGame* game = _g_Game;
+    CLevel* level = self->level;
+    CAutomaticPortalState& state = self->automaticState;
+    CActor* player = Player__6CLevelCFi(level, 0);
+    float factor = state.state == CAutomaticPortalState::kClosed ? 1.0f : 1.1f;
+    CActor* camera = Camera__6CLevelCFi(level, 0);
+    bool near = false;
+    if (camera && player && !player->IsDead() && self->ActorIsNear(player, factor))
+        near = true;
+    state.updates++;
+    switch (state.state) {
+    case CAutomaticPortalState::kClosed:
+        if (self->isUpdated && lbl_802A630C && near) {
+            if (!self->targetLevel.Length()) {
+                CActor* target = fn_800E276C(self);
+                if (target) {
+                    state.Set(CAutomaticPortalState::kOpen);
+                    self->OpenAutomaticPortal(target);
+                }
+            } else {
+                level->HandlePortalOpening(self);
+                PushTargetLevel(self->targetLevel);
+                state.Set(CAutomaticPortalState::kLoading);
+            }
+        }
+        break;
+    case CAutomaticPortalState::kLoading:
+        if (self->isUpdated && near && lbl_802A630C) {
+            CLevel* targetLevel = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+            if (targetLevel) {
+                CActor* target = fn_800E276C(self);
+                if (target) {
+                    state.Set(CAutomaticPortalState::kOpen);
+                    SetUpdated__6CLevelFi(targetLevel, 0);
+                    SetAllowsOthersToUpdate__6CLevelFi(level, 0);
+                    targetLevel->SetIsPortalTarget(1);
+                    self->OpenAutomaticPortal(target);
+                }
+            } else if (state.updates % 5 == 0 && !fn_800442D8(game)) {
+                LogWarning__5CGameFPCce(_g_Game, lbl_80268EA8, self->targetLevel.data);
+                PushTargetLevel(self->targetLevel);
+            }
+        } else {
+            self->CloseAutomaticPortal();
+        }
+        break;
+    case CAutomaticPortalState::kOpen:
+        if (self->isUpdated && near && lbl_802A630C) {
+            if (!self->HasAutomaticFlag(1) && fn_800E2870(self, player, camera)) {
+                fn_800E7BF4(level->portalManager, player);
+                fn_800E6308(self, player, 0.0f);
+                state.Set(CAutomaticPortalState::kCrossing);
+            }
+        } else {
+            self->CloseAutomaticPortal();
+        }
+        break;
+    case CAutomaticPortalState::kCrossing:
+        if (self->isUpdated && near && lbl_802A630C) {
+            if (!self->HasAutomaticFlag(1)) {
+                if (fn_800E2870(self, player, camera)) {
+                    fn_800E7BF4(level->portalManager, player);
+                } else {
+                    RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
+                    SetRendered__6CActorFi(player, 1);
+                    fn_800E77EC(self, player);
+                    state.Set(CAutomaticPortalState::kOpen);
+                }
+            }
+        } else {
+            if (player) {
+                RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
+                SetRendered__6CActorFi(player, 1);
+                fn_800E77EC(self, player);
+            }
+            self->CloseAutomaticPortal();
+        }
+        break;
+    case CAutomaticPortalState::kCrossed:
+        break;
+    case CAutomaticPortalState::kClosing:
+        self->CloseAutomaticPortal();
+        if (self->targetLevel.Length()) {
+            SetAllowsOthersToUpdate__6CLevelFi(level, 0);
+            SetUpdated__6CLevelFi(level, 0);
+        }
+        break;
+    }
+}
+
+extern "C" void DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CActor(CPortal* self, CActor* actor) {
+    CGame* game = _g_Game;
+    CLevel* level = self->level;
+    CAutomaticPortalState& state = self->automaticState;
+    switch (state.state) {
+    case CAutomaticPortalState::kCrossing:
+        if (actor->IsKind(8)) {
+            state.Set(CAutomaticPortalState::kCrossed);
+            RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, actor);
+            SetRendered__6CActorFi(actor, 1);
+            if (self->targetLevel.Length()) {
+                SetAllowsOthersToUpdate__6CLevelFi(level, 1);
+                CLevel* target = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+                if (target) {
+                    CLevel_SetPendingReload(target, 0);
+                    SetUpdated__6CLevelFi(target, 1);
+                    SetAllowsOthersToUpdate__6CLevelFi(target, 0);
+                }
+            }
+        }
+        break;
+    case CAutomaticPortalState::kCrossed:
+        if (actor->IsKind(0x1000)) {
+            state.Set(CAutomaticPortalState::kClosing);
+            if (self->targetLevel.Length()) {
+                CLevel_SetPendingReload(level, 0);
+                CLevel* target = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+                if (target)
+                    CLevel_SetPendingReload(target, 1);
+            }
+            CActor* player = Player__6CLevelCFi(level, 0);
+            if (player) {
+                RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
+                SetRendered__6CActorFi(player, 1);
+            }
+            if (self->targetLevel.Length()) {
+                CLevel* target = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+                if (target) {
+                    SetUpdated__6CLevelFi(target, 1);
+                    CLevel_SetPendingReload(target, 1);
+                    CLevelCreationInfo info;
+                    info.fileName = level->name;
+                    info.word4 = 0;
+                    info.word24 = 1;
+                    info.word8 = 0;
+                    PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
+                }
+            }
+        }
+        break;
+    }
+}
+
+extern "C" void fn_800E3290(CPortal* self) {
+    self->XResolution = self->YResolution = 256;
+    self->XFOV = self->YFOV = 60.0f;
+    self->through.Identity();
+    self->throughBack.Identity();
+    self->automaticHigh = 0.0f;
+    self->automaticFlags = 0;
+    self->rotationThroughPortal = 0.0f;
+    self->Status = 0;
     self->Mirror = 0;
     self->Snapshot = 0;
-    self->float628 = 90.0f;
-    char allocator;
-    fn_80244524(&self->targets, allocator);
-    self->word656 = 0;
-    self->manager = manager;
-    self->word648 = 0;
-    self->word652 = 0;
-    self->targetLevel.data = m_EmptyData__Q25x_std6string;
-    self->targetName.data = m_EmptyData__Q25x_std6string;
-    fn_800E8090(&self->automaticState);
-    char allocator2;
-    fn_8024454C(self->nearbyActors, allocator2);
-    fn_800E3290(self);
-    return self;
+    self->XFOV = 0.0f;
+    self->YFOV = 0.0f;
+    self->XResolution = 0;
+    self->YResolution = 0;
+    self->automaticDistance = 0.0f;
+    self->automaticLow = 0.0f;
 }
 
+extern "C" void fn_800E337C(CPortal* self) {
+    self->XFOV *= 0.017453292f;
+    self->YFOV *= 0.017453292f;
+    Setup__6CActorFv(self);
+    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+    if (self->automaticDistance != 0.0f) {
+        const CBounds* bounds = fn_800D680C(self);
+        if (bounds) {
+            const vector3& size = bounds->size;
+            const vector3& scale = self->scale;
+            self->automaticLow = scale.y * (bounds->center.y - size.y * 0.5f * 1.4f);
+            self->automaticHigh = scale.y * (bounds->center.y + size.y * 0.5f * 1.4f);
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "Portal did not have necessary bounds information.");
+        }
+    }
+}
+
+extern "C" void fn_800E3468(CPortal* self, CActor* camera, unsigned char pass) {
+    const vector3& scale = self->scale;
+    if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
+        return;
+    if (pass <= 1 && (self->targets.size() || self->Mirror) && self->isOn) {
+        matrix4 matrix = camera->Inverse();
+        self->PreProcess(matrix, pass);
+    }
+}
+
+extern "C" void fn_800E35E8(CPortal* self, CActor* camera, unsigned char pass) {
+    const vector3& scale = self->scale;
+    if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
+        return;
+    if (pass <= 1 && (self->targets.size() || self->Mirror) && self->isOn) {
+        matrix4 matrix = camera->Inverse();
+        self->V99(matrix, pass);
+    }
+}
+
+extern "C" void fn_800E3768(CPortal* self, CCamera& camera, unsigned char pass) {
+    const vector3& scale = self->scale;
+    if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
+        return;
+    if (pass > 1)
+        return;
+    Vector<ActorPtr>& targets = self->targets;
+    ActorPtr* i = targets.begin();
+    while (i != targets.end()) {
+        if (!i->target)
+            i = actorVectorErase(&targets, i);
+        else
+            i++;
+    }
+    if ((targets.size() || self->Mirror || self->Snapshot == 1) && self->isOn)
+        self->RenderPortal(camera);
+}
+
+extern "C" void fn_800E3870(matrix4& matrix, const vector3& point, const vector3& normal) {
+    float distance = 2.0f * (point.x * normal.x + point.y * normal.y + point.z * normal.z);
+    matrix.rows[0][0] = 1.0f - 2.0f * normal.x * normal.x;
+    matrix.rows[1][0] = -2.0f * normal.x * normal.y;
+    matrix.rows[2][0] = -2.0f * normal.x * normal.z;
+    matrix.rows[3][0] = distance * normal.x;
+    matrix.rows[0][1] = -2.0f * normal.y * normal.x;
+    matrix.rows[1][1] = 1.0f - 2.0f * normal.y * normal.y;
+    matrix.rows[2][1] = -2.0f * normal.y * normal.z;
+    matrix.rows[3][1] = distance * normal.y;
+    matrix.rows[0][2] = -2.0f * normal.z * normal.x;
+    matrix.rows[1][2] = -2.0f * normal.z * normal.y;
+    matrix.rows[2][2] = 1.0f - 2.0f * normal.z * normal.z;
+    matrix.rows[3][2] = distance * normal.z;
+    matrix.rows[0][3] = 0.0f;
+    matrix.rows[1][3] = 0.0f;
+    matrix.rows[2][3] = 0.0f;
+    matrix.rows[3][3] = 1.0f;
+}
+
+inline float Dot(vector3 a, vector3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
+    if (!self->isOn)
+        return 0;
+    if (!self->Snapshot && !self->Mirror && self->level->scene && self->level->scene->tree) {
+        const CSceneTree* tree = self->level->scene->tree;
+        const CSceneNode* node = tree->owner->Find(tree->key);
+        if (node->planes) {
+            vector3 position = self->position;
+            vector3 eye = camera->position;
+            const CPlane* plane = fn_800FD0CC(node->planes, self->name);
+            if (plane && Dot(plane->normal, eye) - plane->distance < 0.0f)
+                return 0;
+        }
+    }
+    return 1;
+}
+
+//@NEXT
 extern "C" {
 //@TAIL
 extern const CProperty lbl_80269100[] = {
@@ -122,14 +526,19 @@ extern const CProperty lbl_80269100[] = {
 
 struct SortObject { float key; int order; CPortal* portal; };
 
-const char* fn_800E718C() { return lbl_802A6310; }
+#pragma implementation
+#pragma interface
+inline const char* fn_800E718C() { return lbl_802A6310; }
 
-CPortal* fn_800E7198(CPortal* self, const char* type, const char* name, const char* values, CPortalManager* manager) {
-    return construct(self, type, name, values, manager);
 }
 
-void Update__7CPortalFf(CPortal* self, float seconds) {
-    infoListReduce(self->nearbyActors);
+inline CPortal::CPortal(const char* type, const char* name, const char* values, CPortalManager* newManager)
+    : CActor(type, name, values), Mirror(0), Snapshot(0), float628(90.0f), targets(Allocator()), snapshot(0), snapshotTexture(0), word656(0), manager(newManager) {
+    fn_800E3290(this);
+}
+extern "C" {
+inline void Update__7CPortalFf(CPortal* self, float seconds) {
+    infoListReduce(&self->nearbyActors);
     UpdateNearbyActors__7CPortalFf(self, seconds);
     Update__6CActorFf(self, seconds);
     if (self->automaticDistance != 0.0f)
@@ -137,17 +546,17 @@ void Update__7CPortalFf(CPortal* self, float seconds) {
     SetRendered__6CActorFi(self, 0);
 }
 
-void fn_800E72B8(int value) { lbl_802A630C = value; }
+inline void fn_800E72B8(int value) { lbl_802A630C = value; }
 
-void fn_800E72C4(CPortal* self) {
+inline void fn_800E72C4(CPortal* self) {
     if (Player__6CLevelCFi(self->level, 0))
         fn_800CC3E0(self);
 }
 
-void fn_800E7308(CPortal* self, CActor* actor) {
+inline void fn_800E7308(CPortal* self, CActor* actor) {
     if (actor == self) {
         clearTargets(&self->targets);
-        fn_80244584(self->nearbyActors);
+        fn_80244584(&self->nearbyActors);
     } else if (actor) {
         self->SetTarget(actor);
         fn_800E56F4(self);
@@ -155,21 +564,21 @@ void fn_800E7308(CPortal* self, CActor* actor) {
     }
 }
 
-void fn_800E73A4(CPortal*) {}
-void fn_800E73A8(CPortal*) {}
-void fn_800E73AC(CPortal*, matrix4*, unsigned char) {}
-void fn_800E73B0(CPortal*, unsigned char) {}
-void fn_800E73B4(CPortal*, unsigned char) {}
+inline void fn_800E73A4(CPortal*) {}
+inline void fn_800E73A8(CPortal*) {}
+inline void fn_800E73AC(CPortal*, CCamera&, unsigned char) {}
+inline void fn_800E73B0(CPortal*, unsigned char) {}
+inline void fn_800E73B4(CPortal*, unsigned char) {}
 
-void fn_800E73B8(CPortal* self, matrix4* matrix, unsigned char pass) {
+inline void fn_800E73B8(CPortal* self, CCamera& camera, unsigned char pass) {
     const vector3& scale = self->scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
     if (pass <= 1 && (self->targets.size() || self->Mirror) && self->isOn)
-        self->PreProcess(matrix, pass);
+        self->V100(camera, pass);
 }
 
-void fn_800E7464(CPortal* self, CCamera*, unsigned char pass) {
+inline void fn_800E7464(CPortal* self, CCamera*, unsigned char pass) {
     const vector3& scale = self->scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -177,7 +586,7 @@ void fn_800E7464(CPortal* self, CCamera*, unsigned char pass) {
         self->PostProcess(pass);
 }
 
-void fn_800E7514(CPortal* self, CCamera*, unsigned char pass) {
+inline void fn_800E7514(CPortal* self, CCamera*, unsigned char pass) {
     const vector3& scale = self->scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -185,17 +594,17 @@ void fn_800E7514(CPortal* self, CCamera*, unsigned char pass) {
         self->V103(pass);
 }
 
-int fn_800E75C4(CPortal* self) {
+inline int fn_800E75C4(CPortal* self) {
     if (self->targets.size() && ((self->targets.front().Exists() && self->Target() != self) || self->Snapshot || self->Mirror) && self->isOn)
         return 1;
     return 0;
 }
 
-int fn_800E7664(const CPortal* self) { return self->Snapshot; }
-void fn_800E766C(CPortal*) {}
-void fn_800E7670(CPortal*) {}
+inline int fn_800E7664(const CPortal* self) { return self->Snapshot; }
+inline void fn_800E766C(CPortal*) {}
+inline void fn_800E7670(CPortal*) {}
 
-int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
+inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269100)) {
         found = 1;
@@ -207,55 +616,51 @@ int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
     return found;
 }
 
-void fn_800E771C(CPortal* self) {
+inline void fn_800E771C(CPortal* self) {
     CActor* target = self->Target();
-    radian3 there;
-    target->GetAngles(there);
-    float angle = there.y + 3.1415927f;
-    radian3 here;
-    self->GetAngles(here);
-    self->rotationThroughPortal = angle - here.y;
+    float angle = target->Angles().y + 3.1415927f;
+    self->rotationThroughPortal = angle - self->Angles().y;
     self->rotationThroughPortal = x_ModAngle2__Ff(self->rotationThroughPortal);
 }
 
-void fn_800E77EC(CPortal* self) { fn_80243C80(self->nearbyActors); }
+inline void fn_800E77EC(CPortal* self, CActor* actor) { fn_80243C80(&self->nearbyActors, actor); }
 
-void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&) {}
+inline void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&) {}
 
-int InterLevelPortal__7CPortalCFv(const CPortal* self) {
+inline int InterLevelPortal__7CPortalCFv(const CPortal* self) {
     int different = 0;
-    if (self->Target() && self->level != self->Target()->level)
-        different = 1;
+    if (self->Target()) {
+        const CLevel* level = self->level;
+        if (level != self->Target()->level)
+            different = 1;
+    }
     return different;
 }
 
-CPortalManager* fn_800E7874(CPortalManager* self, CLevel* level) {
-    char allocator;
-    fn_80244524(&self->crossActors, allocator);
-    setupManager(self);
-    self->level = level;
+}
+
+inline CPortalManager::CPortalManager(CLevel* newLevel) : crossActors(Allocator()) {
+    setupManager(this);
+    level = newLevel;
     x_printf__FPCce("PORTAL: Creating GameCube Portal Manager\n");
-    self->helper = fn_801F7660(__nw__19CGameClassAllocatorUi(144), self, level);
-    return self;
+    helper = fn_801F7660(__nw__19CGameClassAllocatorUi(144), this, level);
 }
 
-void fn_800E78E4(CPortalManager* self, int flags) {
-    delete self->helper;
-    ClearCrossPortalActors__14CPortalManagerFv(self);
-    actorVectorDestroy(&self->crossActors, 2);
-    if (flags & 1)
-        __builtin_delete(self);
+inline CPortalManager::~CPortalManager() {
+    delete helper;
+    ClearCrossPortalActors__14CPortalManagerFv(this);
 }
 
-void setupManager(CPortalManager*) {}
+extern "C" {
+inline void setupManager(CPortalManager*) {}
 
-int Add__14CPortalManagerFP7CPortal(CPortalManager* self, CPortal* portal) {
+inline int Add__14CPortalManagerFP7CPortal(CPortalManager* self, CPortal* portal) {
     if (self->helper)
         return Add__20CPortalManagerHelperFP7CPortal(self->helper, portal);
     return 0;
 }
 
-int fn_800E7994(CPortalManager* self, CCamera& camera) {
+inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
     ActorPtr* actor = self->crossActors.begin();
     while (actor != self->crossActors.end()) {
         if (!actor->target) {
@@ -273,16 +678,16 @@ int fn_800E7994(CPortalManager* self, CCamera& camera) {
     return rendered;
 }
 
-void fn_800E7A5C(CPortalManager*) {}
+inline void fn_800E7A5C(CPortalManager*) {}
 
-int fn_800E7A60(CPortalManager* self) {
+inline int fn_800E7A60(CPortalManager* self) {
     int result = 0;
     if (self->helper)
         result = self->helper->PreRenderEnd();
     return result;
 }
 
-int fn_800E7AA4(CPortalManager* self, CCamera& camera) {
+inline int fn_800E7AA4(CPortalManager* self, CCamera& camera) {
     int rendered = 0;
     if (self->helper) {
         rendered = self->helper->Render(camera);
@@ -292,9 +697,9 @@ int fn_800E7AA4(CPortalManager* self, CCamera& camera) {
     return rendered;
 }
 
-void fn_800E7B0C(CPortalManager*, CCamera&) {}
+inline void fn_800E7B0C(CPortalManager*, CCamera&) {}
 
-int fn_800E7B10(CPortalManager* self, CCamera& camera) {
+inline int fn_800E7B10(CPortalManager* self, CCamera& camera) {
     int rendered = 0;
     if (self->helper) {
         rendered = self->helper->PostPostRender(camera);
@@ -304,20 +709,20 @@ int fn_800E7B10(CPortalManager* self, CCamera& camera) {
     return rendered;
 }
 
-unsigned char fn_800E7B78() { return lbl_802A6308; }
-void fn_800E7B84() { lbl_802A6308++; }
-void fn_800E7B98() { lbl_802A6308--; }
+inline unsigned char fn_800E7B78() { return lbl_802A6308; }
+inline void fn_800E7B84() { lbl_802A6308++; }
+inline void fn_800E7B98() { lbl_802A6308--; }
 
-CPortal* fn_800E7BAC(CPortalManager* self, const char* type, const char* name, const char* values) {
+inline CPortal* fn_800E7BAC(CPortalManager* self, const char* type, const char* name, const char* values) {
     return self->helper ? self->helper->CreatePortalActor(type, name, values) : 0;
 }
 
-void fn_800E7BF4(CPortalManager* self, CActor* actor) {
+inline void fn_800E7BF4(CPortalManager* self, CActor* actor) {
     if (actor && fn_8023F010(self->crossActors.begin(), self->crossActors.end(), actor) == self->crossActors.end())
         addTarget(&self->crossActors, ActorPtr(actor));
 }
 
-void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager* self, CActor* actor) {
+inline void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager* self, CActor* actor) {
     ActorPtr* i = self->crossActors.begin();
     while (i != self->crossActors.end()) {
         if (i->target == actor) {
@@ -328,12 +733,12 @@ void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager* self, CAc
     }
 }
 
-void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager* self) {
+inline void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager* self) {
     while (!self->crossActors.empty())
         fn_802442F8(&self->crossActors);
 }
 
-void fn_800E7D18(CPortalManager* self) {
+inline void fn_800E7D18(CPortalManager* self) {
     CMaterialManager_DeferredPreRender(_g_pMaterialManager);
     for (ActorPtr* i = self->crossActors.begin(); i != self->crossActors.end(); i++) {
         CActor* actor = *i;
@@ -345,52 +750,46 @@ void fn_800E7D18(CPortalManager* self) {
     _g_pMaterialManager->DeferredRender(1, 1);
 }
 
-CPortalManagerHelper* fn_800E7DD0(CPortalManagerHelper* self, CPortalManager* manager, CLevel* level) {
-    *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 16) = lbl_802AC650;
-    char allocator;
-    self->portals = fn_80244638(__nw__FUi(16), allocator);
-    self->level = level;
-    self->manager = manager;
-    return self;
 }
 
-void fn_800E7E2C(CPortalManagerHelper* self, int flags) {
-    *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 16) = lbl_802AC650;
-    while (self->portals->size())
-        fn_800E7F50(self, (*self->portals)[self->portals->size() - 1]);
-    if (self->portals)
-        fn_80243D6C(self->portals, 3);
-    self->portals = 0;
-    if (flags & 1)
-        __dl__19CGameClassAllocatorPv(self);
+inline CPortalManagerHelper::CPortalManagerHelper(CPortalManager* newManager, CLevel* newLevel) {
+    portals = new Vector<CPortal*>(Allocator());
+    level = newLevel;
+    manager = newManager;
 }
 
-int Add__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, CPortal* portal) {
+inline CPortalManagerHelper::~CPortalManagerHelper() {
+    while (portals->size())
+        fn_800E7F50(this, (*portals)[portals->size() - 1]);
+    delete portals;
+    portals = 0;
+}
+
+extern "C" {
+inline int Add__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, CPortal* portal) {
     if (portalFind(self->portals->begin(), self->portals->end(), portal) != self->portals->end())
         return 0;
     portalPushBack(self->portals, portal);
     return 1;
 }
 
-int fn_800E7F50(CPortalManagerHelper* self, CPortal* portal) {
+inline int fn_800E7F50(CPortalManagerHelper* self, CPortal* portal) {
     CPortal** found = portalFind(self->portals->begin(), self->portals->end(), portal);
-    if (found == self->portals->end())
+    Vector<CPortal*>& portals = *self->portals;
+    if (found == portals.end())
         return 0;
-    fn_80244704(self->portals, found);
+    fn_80244704(&portals, found);
     return 1;
 }
 
-int fn_800E7FB4(CPortalManagerHelper*) { return 0; }
-int fn_800E7FBC(CPortalManagerHelper*) { return 0; }
-int fn_800E7FC4(CPortalManagerHelper*) { return 0; }
+inline int fn_800E7FB4(CPortalManagerHelper*) { return 0; }
+inline int fn_800E7FBC(CPortalManagerHelper*) { return 0; }
+inline int fn_800E7FC4(CPortalManagerHelper*) { return 0; }
 
-CPortal* fn_800E7FCC(CPortalManagerHelper* self, const char* type, const char* name, const char* values) {
-    return construct(static_cast<CPortal*>(__nw__FUi(872)), type, name, values, self->manager);
+inline CPortal* fn_800E7FCC(CPortalManagerHelper* self, const char* type, const char* name, const char* values) {
+    return new CPortal(type, name, values, self->manager);
 }
 
-CAutomaticPortalState* fn_800E8090(CAutomaticPortalState* self) {
-    self->word0 = 0;
-    self->word4 = 0;
-    return self;
 }
-}
+
+inline CAutomaticPortalState::CAutomaticPortalState() : state(0), updates(0) {}
