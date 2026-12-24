@@ -1,10 +1,32 @@
 // Vexx (GJXP51): actor_collision_response
 // Range: 0x800BA00C - 0x800C23E4 (33752 bytes, 42 functions). An empty body is a stub: that function is not written yet.
-#include "game/actor_hierarchy_behavior_decls.hpp"
+#include "game/actor_collision_response.hpp"
 
 extern "C" {
 // 0x800BA00C (340 bytes): fn_800BA00C
-void fn_800BA00C() {
+// The slope at the start of the curve through a point at a part of the distance and the end point
+inline int FindSlope(float distance, float part, float end, float height, float& slope) {
+    if (Absolute(part) < 0.001f || Absolute(distance) < 0.001f || Absolute(distance - part) < 0.001f)
+        return 0;
+    float curve = (part * end - height * distance) / (distance - part) / part / distance;
+    slope = (height - curve * part * part) / part;
+    return 1;
+}
+
+// Trajectory::FindLaunchForPath: the speed that reaches an offset, with a given height at a fraction of the way
+int fn_800BA00C(vector3* out, const vector3* offset, float fraction, float height, float gravity) {
+    float distance = x_sqrt__Ff(offset->x * offset->x + offset->z * offset->z);
+    float slope;
+    if (!FindSlope(distance, distance * fraction, offset->y, height, slope))
+        return 0;
+    float drop = slope * distance - offset->y;
+    if (drop <= 0.001f)
+        return 0;
+    float speed = distance * x_sqrt__Ff(gravity * 0.5f / drop);
+    out->y = slope * speed;
+    out->x = speed * offset->x / distance;
+    out->z = speed * offset->z / distance;
+    return 1;
 }
 }
 
@@ -27,40 +49,163 @@ void fn_800BA160(vector3* out, const vector3* v, float s, float t) {
 }
 }
 
-extern "C" {
 // 0x800BA1C4 (272 bytes): __ct__6CActorFv
-void __ct__6CActorFv() {
-}
+CActor::CActor() {
+    Initialize();
+    if (++m_TotalCount.m_count > m_TotalCount.m_highest)
+        m_TotalCount.m_highest = m_TotalCount.m_count;
 }
 
-extern "C" {
 // 0x800BA2D4 (332 bytes): __ct__6CActorFPCcPCcPCc
-void __ct__6CActorFPCcPCcPCc() {
-}
+CActor::CActor(const char* name, const char* type, const char* tag) {
+    Initialize();
+    m_name = name;
+    m_type = type;
+    m_tag = tag;
+    if (++m_TotalCount.m_count > m_TotalCount.m_highest)
+        m_TotalCount.m_highest = m_TotalCount.m_count;
 }
 
-extern "C" {
 // 0x800BA420 (620 bytes): Initialize__6CActorFv
-void Initialize__6CActorFv() {
-}
+void CActor::Initialize() {
+    m_isActive = 1;
+    m_byte49 = 0;
+    m_byte48 = 0;
+    m_value464 = 0.0f;
+    m_word468 = 0;
+    m_move.SetAll(0.0f);
+    m_vector296.SetAll(0.0f);
+    m_center.SetAll(0.0f);
+    m_vector180.Set(0.0f, 0.0f, 0.0f);
+    m_byte113 = 1;
+    m_value192 = 0.0f;
+    m_level = 0;
+    m_byte41 = 0;
+    m_byte40 = 0;
+    m_typeInfo = 0;
+    m_byte109 = 0;
+    m_hasEnded = 0;
+    m_byte110 = 0;
+    m_byte111 = 0;
+    m_byte112 = 0;
+    m_byte115 = 0;
+    m_joystick = 0;
+    m_loops = 0;
+    m_word556 = 0;
+    m_word560 = 0;
+    m_isMatrixOld = 0;
+    m_byte104 = 0;
+    m_matrixFlags |= 8;
+    m_byte105 = 0;
+    m_word564 = 0;
+    m_half42 = 0;
+    m_half44 = 0;
+    m_word568 = 0;
+    m_pendingEvents = 0;
+    m_pending480 = 0;
+    m_physics = 0;
+    m_value96 = _g_Game->m_settings->m_value36;
+    m_value100 = _g_Game->m_settings->m_value40;
+    m_value92 = _g_Game->m_settings->m_value32;
+    ResetModeInfo();
+    m_geometry = 0;
+    m_sphere.Zero();
+    m_vector196.SetAll(0.0f);
+    m_vector208.SetAll(0.0f);
+    m_vector220.Set(0.0f, 0.0f, 0.0f);
+    m_vector232.Set(0.0f, 0.0f, 0.0f);
+    m_world.Identity();
+    m_inverseWorld.Identity();
+    ForceRefresh();
+    m_parent = 0;
+    m_word128 = 0;
+    m_word456 = 0;
+    m_word460 = 0;
+    ResetScale();
+    m_options = 0;
+    m_byte107 = 0;
+    m_flags = 0xFEA2845F;
+    m_kinds = 0;
+    m_mask540 = 0;
+    m_mask544 = 0;
+    m_word548 = 0;
+    m_word56 = 0;
+    m_word60 = 0;
+    m_byte114 = 0;
 }
 
-extern "C" {
 // 0x800BA68C (748 bytes): __dt__6CActorFv
-void __dt__6CActorFv() {
-}
+CActor::~CActor() {
+    SetActorTypeInfo(0);
+    SetCarrier(0);
+    RemoveAllPassengers();
+    RemoveAllRegions();
+    SetParent(0);
+    m_children.clear(true);
+    SetInventory(0);
+    delete m_joystick;
+    m_joystick = 0;
+    if (m_connections.IsSet()) {
+        while (!m_connections->m_connections.IsEmpty()) {
+            CMachineConnection* connection = m_connections->m_connections.back();
+            m_connections->m_connections.pop_back();
+            CActor* driver = connection->m_driver;
+            delete connection;
+            if (driver)
+                driver->RemoveChannelDriver(this);
+        }
+    }
+    CGameClassAllocator::operator delete(m_physics);
+    m_physics = 0;
+    delete m_pendingEvents;
+    m_pendingEvents = 0;
+    delete m_pending480;
+    m_pending480 = 0;
+    --m_TotalCount.m_count;
 }
 
 extern "C" {
 // 0x800BA978 (256 bytes): fn_800BA978
-void fn_800BA978() {
+// ActorCanSkipTurningCollisions: every part is a sphere at the origin or has flag 4
+int fn_800BA978(const CActor& actor) {
+    int result = 1;
+    const CCollisionGeometry* collision = actor.m_collision.Get();
+    if (collision) {
+        const x_std::vector<CCollisionPart*>& parts = collision->m_parts;
+        int count = parts.size();
+        for (int i = 0; i < count && result; i++) {
+            const CCollisionPart* part = parts[i];
+            if (!(part->m_attributes.m_byte28 == 1 && part->m_attributes.m_offset == vector3(CActor::m_ZeroVector)) &&
+                !((part->m_attributes.m_flags & 4) ? 1 : 0))
+                result = 0;
+        }
+    }
+    return result;
 }
 }
 
-extern "C" {
 // 0x800BAA78 (624 bytes): fn_800BAA78
-void fn_800BAA78() {
-}
+extern "C" const unsigned char* fn_800DBF90(const CActorTypeInfo*);
+
+void CActor::AddComplexCollisionGeometry() {
+    if (m_geometry && m_geometry->Holder()->m_octree) {
+        const unsigned char* proxy = m_typeInfo ? fn_800DBF90(m_typeInfo) : 0;
+        int isNeeded = 0;
+        if ((m_kinds || (m_mask540 | m_mask544)) && (!m_collision.Get() || m_collision->m_parts.empty() || proxy))
+            isNeeded = 1;
+        if (isNeeded) {
+            if (!m_collision.Get())
+                SetCollision(0.0f, 0);
+            CCollisionPart* part = m_collision->AddPart(new COctreeCollisionPart(m_geometry->Holder()->m_octree));
+            part->Refresh();
+            if (proxy) {
+                CCollisionPart::Attributes attributes = part->m_attributes;
+                attributes.m_flags = proxy[29];
+                part->m_attributes = attributes;
+            }
+            RefreshCollisionGeometry();
+        }
+    }
 }
 
 extern "C" {
@@ -69,82 +214,191 @@ void fn_800BACE8() {
 }
 }
 
-extern "C" {
 // 0x800BB824 (832 bytes): fn_800BB824
-void fn_800BB824() {
-}
+void CActor::SetObjectToWorld(const matrix4& matrix) {
+    m_world = matrix;
+    m_inverseWorld = matrix;
+    m_inverseWorld.InvertSRT();
+    SetPosition(matrix.Translation());
+    m_matrixFlags = 15;
+    m_isMatrixOld = 0;
 }
 
-extern "C" {
 // 0x800BBB64 (388 bytes): WorldPosition__6CActorCFRC7vector3
-void WorldPosition__6CActorCFRC7vector3() {
-}
+vector3 CActor::WorldPosition(const vector3& position) const {
+    const matrix4& matrix = ObjectToWorld();
+    vector3 result;
+    if (m_matrixFlags == kMoved) {
+        result = position;
+        result += m_sphere.m_center;
+    } else
+        matrix.Transform(position, result);
+    return result;
 }
 
-extern "C" {
 // 0x800BBCE8 (508 bytes): UnscaledWorldPosition__6CActorCFRC7vector3
-void UnscaledWorldPosition__6CActorCFRC7vector3() {
-}
+vector3 CActor::UnscaledWorldPosition(const vector3& position) const {
+    const matrix4& matrix = ObjectToWorld();
+    vector3 result;
+    if (m_matrixFlags & kScaled) {
+        result.x = position.x / m_scale.x;
+        result.y = position.y / m_scale.y;
+        result.z = position.z / m_scale.z;
+        matrix.Transform(result, result);
+    } else
+        matrix.Transform(position, result);
+    return result;
 }
 
-extern "C" {
 // 0x800BBEE4 (436 bytes): UnscaledWorldDirection__6CActorCFRC7vector3
-void UnscaledWorldDirection__6CActorCFRC7vector3() {
-}
+vector3 CActor::UnscaledWorldDirection(const vector3& direction) const {
+    const matrix4& matrix = ObjectToWorld();
+    vector3 result;
+    if (m_matrixFlags & kScaled) {
+        result.x = direction.x / m_scale.x;
+        result.y = direction.y / m_scale.y;
+        result.z = direction.z / m_scale.z;
+        matrix.Rotate(result, result);
+    } else
+        matrix.Rotate(direction, result);
+    return result;
 }
 
-extern "C" {
 // 0x800BC098 (316 bytes): GetWorldPosition__6CActorCFR7vector3
-void GetWorldPosition__6CActorCFR7vector3() {
-}
+void CActor::GetWorldPosition(vector3& position) const {
+    const matrix4& matrix = ObjectToWorld();
+    if (m_matrixFlags == kMoved)
+        position += m_sphere.m_center;
+    else
+        matrix.Transform(position, position);
 }
 
-extern "C" {
 // 0x800BC1D4 (300 bytes): WorldDirection__6CActorCFRC7vector3
-void WorldDirection__6CActorCFRC7vector3() {
-}
+vector3 CActor::WorldDirection(const vector3& direction) const {
+    const matrix4& matrix = ObjectToWorld();
+    if (m_matrixFlags == kMoved)
+        return direction;
+    vector3 result;
+    matrix.Rotate(direction, result);
+    return result;
 }
 
-extern "C" {
 // 0x800BC300 (388 bytes): LocalPosition__6CActorCFRC7vector3
-void LocalPosition__6CActorCFRC7vector3() {
-}
+vector3 CActor::LocalPosition(const vector3& position) const {
+    const matrix4& matrix = WorldToObject();
+    vector3 result;
+    if (m_matrixFlags == kMoved) {
+        result = position;
+        result -= m_sphere.m_center;
+    } else
+        matrix.Transform(position, result);
+    return result;
 }
 
-extern "C" {
 // 0x800BC484 (448 bytes): UnscaledLocalPosition__6CActorCFRC7vector3
-void UnscaledLocalPosition__6CActorCFRC7vector3() {
-}
+vector3 CActor::UnscaledLocalPosition(const vector3& position) const {
+    const matrix4& matrix = WorldToObject();
+    vector3 result;
+    if (m_matrixFlags == kMoved) {
+        result = position;
+        result -= m_sphere.m_center;
+    } else
+        matrix.Transform(position, result);
+    if (m_matrixFlags & kScaled) {
+
+        result.x *= m_scale.x;
+        result.y *= m_scale.y;
+        result.z *= m_scale.z;
+    }
+    return result;
 }
 
-extern "C" {
 // 0x800BC644 (300 bytes): LocalDirection__6CActorCFRC7vector3
-void LocalDirection__6CActorCFRC7vector3() {
-}
+vector3 CActor::LocalDirection(const vector3& direction) const {
+    const matrix4& matrix = WorldToObject();
+    if (m_matrixFlags == kMoved)
+        return direction;
+    vector3 result;
+    matrix.Rotate(direction, result);
+    return result;
 }
 
-extern "C" {
 // 0x800BC770 (372 bytes): UnscaledLocalDirection__6CActorCFRC7vector3
-void UnscaledLocalDirection__6CActorCFRC7vector3() {
-}
+vector3 CActor::UnscaledLocalDirection(const vector3& direction) const {
+    const matrix4& matrix = WorldToObject();
+    vector3 result;
+    if (m_matrixFlags == kMoved)
+        result = direction;
+    else
+        matrix.Rotate(direction, result);
+    if (m_matrixFlags & kScaled) {
+
+        result.x *= m_scale.x;
+        result.y *= m_scale.y;
+        result.z *= m_scale.z;
+    }
+    return result;
 }
 
-extern "C" {
 // 0x800BC8E4 (360 bytes): fn_800BC8E4
-void fn_800BC8E4() {
-}
+// Hides the actor for a time. 0 shows it.
+void CActor::SetHideTime(float time) {
+    if (time == 0.0f)
+        SetActive(1);
+    else {
+        SetActive(0);
+        if (time > 0.0f)
+            EditTimers().m_hide = time;
+    }
+    SetUpdateGridPlacement();
+    SetRenderGridPlacement();
 }
 
-extern "C" {
 // 0x800BCA4C (688 bytes): fn_800BCA4C
-void fn_800BCA4C() {
-}
+inline void StopFollower(CPathFollower* follower, CActor* actor) {
+    if (follower->m_isOn && follower->IsMoving()) {
+        follower->Leave(actor);
+        follower->Stop(0);
+    }
 }
 
-extern "C" {
-// 0x800BCCFC (228 bytes): fn_800BCCFC
-void fn_800BCCFC() {
+void CActor::UpdatePath(float time) {
+    if (IsHeld()) {
+        StopFollower(PathFollower(), this);
+        time = 0.0f;
+    }
+    if (CheckedPathFollower() && time > 0.0f) {
+        CPathFollower* follower = CheckedPathFollower();
+        int node = follower->m_node;
+        int segment = follower->m_segment;
+        StopFollower(follower, this);
+        if (CheckedPlatform()) {
+            vector3 offset(0.0f, -CheckedPlatform()->m_sag, 0.0f);
+            follower->Update(this, time, &offset);
+        } else
+            follower->Update(this, time, 0);
+        int newSegment = follower->m_segment;
+        int newNode = follower->m_node;
+        if (segment != newSegment && newSegment != -1)
+            HandleEvent(21, this, 0);
+        if (node != newNode && newNode != -1)
+            HandleEvent(17, this, 0);
+    }
 }
+
+// 0x800BCCFC (228 bytes): fn_800BCCFC
+void CActor::Begin() {
+    if (!HasOption(0x400)) {
+        m_options |= 0x400;
+        SetGridPlacements();
+        RefreshCollisionGeometry();
+        RefreshWorldSphere();
+        HandleEvent(39, 0, 0);
+        for (CActor* child = m_children.First(); child; child = child->m_nextSibling) {
+            if (!child->HasOption(0x400))
+                child->DoBegin();
+        }
+    }
 }
 
 extern "C" {
@@ -153,10 +407,51 @@ void Setup__6CActorFv() {
 }
 }
 
-extern "C" {
 // 0x800BD7D8 (496 bytes): fn_800BD7D8
-void fn_800BD7D8() {
-}
+struct DefaultMotion {
+    int m_word0;
+    int m_word4;
+    int m_words8[12];
+};
+extern "C" DefaultMotion lbl_80309DE4;
+extern "C" int lbl_80309E1C, lbl_802A62D4;
+extern "C" int lbl_802A62D8, lbl_802A62DC;
+extern "C" CAngularPhysics* lbl_802A6360;
+extern "C" CActorDrawInfo* lbl_802A6364;
+extern "C" void fn_800FEAEC(DefaultMotion*);
+
+// Deletes the parts that have only default values.
+void CActor::ReduceMemory() {
+    if (m_motion.IsSet()) {
+        if (!lbl_80309E1C) {
+            fn_800FEAEC(&lbl_80309DE4);
+            lbl_80309E1C = 1;
+        }
+        if (lbl_802A62D4) {
+            lbl_802A62D4 = 0;
+            lbl_80309DE4.m_word4 = 1;
+        }
+        if (!HasKind(32) && x_memcmp__FPCvT0i(m_motion.Get(), &lbl_80309DE4, 56) == 0)
+            m_motion.Set(0);
+    }
+    if (m_angularPhysics.IsSet() && m_angularPhysics->IsEmpty()) {
+        if (!lbl_802A6360)
+            lbl_802A6360 = m_angularPhysics.Release();
+        else {
+            ++lbl_802A62D8;
+            m_angularPhysics.Set(0);
+        }
+    }
+    if (m_drawInfo.IsSet() && m_drawInfo->IsEmpty()) {
+        if (!lbl_802A6364)
+            lbl_802A6364 = m_drawInfo.Release();
+        else {
+            ++lbl_802A62DC;
+            m_drawInfo.Set(0);
+        }
+    }
+    if (m_specialties.IsSet() && m_specialties->Reduce())
+        m_specialties.Set(0);
 }
 
 extern "C" {
@@ -165,64 +460,184 @@ void Update__6CActorFf() {
 }
 }
 
-extern "C" {
 // 0x800BF2C4 (300 bytes): SetupUpdateFunctions__6CActorFv
-void SetupUpdateFunctions__6CActorFv() {
-}
+extern "C" void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time);
+extern "C" void UpdateHealth__6CActorFR6CActorf(CActor& self, float time);
+extern "C" void UpdatePlatformBehaviour__6CActorFR6CActorf(CActor& self, float time);
+extern "C" void ApplyPlatformSag__6CActorFR6CActorf(CActor& self, float time);
+extern "C" void UpdateBouncer__6CActorFR6CActorf(CActor& self, float time);
+extern "C" void UpdateDamager__6CActorFR6CActorf(CActor& self, float time);
+
+void CActor::SetupUpdateFunctions() {
+    AddUpdateFunction(-7, UpdateBasicPhysics__6CActorFR6CActorf);
+    if (m_health.Get())
+        AddUpdateFunction(-10, UpdateHealth__6CActorFR6CActorf);
+    if (Platform()) {
+        AddUpdateFunction(-10, UpdatePlatformBehaviour__6CActorFR6CActorf);
+        if (Platform()->Sags())
+            AddUpdateFunction(-8, ApplyPlatformSag__6CActorFR6CActorf);
+    }
+    if (Bouncer())
+        AddUpdateFunction(-10, UpdateBouncer__6CActorFR6CActorf);
+    if (Damager())
+        AddUpdateFunction(-10, UpdateDamager__6CActorFR6CActorf);
 }
 
 extern "C" {
 // 0x800BF3F0 (304 bytes): fn_800BF3F0
-void fn_800BF3F0() {
+// UpdateJoystick
+inline int JoystickState1(const CActor& self) { return self.m_joystick && self.JoystickTest1(); }
+inline int JoystickState2(const CActor& self) { return self.m_joystick && self.JoystickTest2(); }
+inline int JoystickState3(const CActor& self) { return self.m_joystick && self.JoystickTest3(); }
+
+void fn_800BF3F0(CActor& self, float) {
+    if (self.m_joystick->m_updateNumber != self.m_level->m_updateNumber) {
+        if (JoystickState1(self)) {
+            if (!(_g_Game->m_pause->HasPlayer(self.m_joystick->m_player)))
+                self.HandleEvent(2, &self, 0);
+        } else if (JoystickState2(self) || JoystickState3(self))
+            self.HandleEvent(2, &self, 0);
+    }
 }
 }
 
 extern "C" {
 // 0x800BF520 (368 bytes): fn_800BF520
-void fn_800BF520() {
+// UpdateTimers
+void fn_800BF520(CActor& self, float time) {
+    CActorTimers* timers = self.m_timers.Get();
+    if (timers->m_time > 0.0f) {
+        timers->m_time -= time;
+        if (timers->m_time <= 0.0f) {
+            timers->m_time = 0.0f;
+            self.HandleEvent(14, 0, 0);
+            self.HandleTimer();
+        }
+    }
+    TimerVector& numbered = timers->m_timers;
+    if (!numbered.IsEmpty()) {
+        unsigned int count = numbered.size();
+        for (unsigned int i = 0; i < count; i++) {
+            float& timer = numbered[i];
+            if (timer > 0.0f) {
+                timer -= time;
+                if (timer <= 0.0f) {
+                    timer = 0.0f;
+                    self.HandleNumberedTimer(i + 1);
+                }
+            }
+        }
+    }
+    if (timers->m_hold > 0.0f) {
+        timers->m_hold -= time;
+        if (timers->m_hold <= 0.0f) {
+            timers->m_hold = 0.001f;
+            self.Release();
+        }
+    }
 }
 }
 
 extern "C" {
 // 0x800BF690 (240 bytes): fn_800BF690
-void fn_800BF690() {
+// UpdateHeldPhysics
+void fn_800BF690(CActor& self, float) {
+    if (self.IsHeld() || self.Holder()) {
+        if (self.m_physics) {
+            self.m_physics->m_velocity.SetAll(0.0f);
+            self.m_physics->m_force = CActor::m_ZeroVector;
+        }
+        self.m_move.SetAll(0.0f);
+    }
 }
 }
 
 extern "C" {
 // 0x800BF780 (180 bytes): ApplyPlatformSag__6CActorFR6CActorf
-void ApplyPlatformSag__6CActorFR6CActorf() {
+void ApplyPlatformSag__6CActorFR6CActorf(CActor& self, float) {
+    if (!self.CheckedPathFollower()) {
+        vector3 move(0.0f, 0.0f, 0.0f);
+        float height = self.CheckedPlatform()->m_startY - self.m_sphere.m_center.y;
+        move.y -= self.CheckedPlatform()->m_sag - height;
+        self.AddMove(move);
+    }
 }
 }
 
 extern "C" {
 // 0x800BF834 (1732 bytes): UpdateBasicPhysics__6CActorFR6CActorf
-void UpdateBasicPhysics__6CActorFR6CActorf() {
+void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
 }
 }
 
 extern "C" {
 // 0x800BFEF8 (476 bytes): fn_800BFEF8
-void fn_800BFEF8() {
+// UpdateGeometry
+void fn_800BFEF8(CActor& self, float) {
+    if (self.m_geometry) {
+        float from = 0.0f, to = 0.0f;
+        self.m_geometry->Advance(&from, &to);
+        if (to < from)
+            ++self.m_loops;
+        if (self.Mesh()) {
+            int hasEnded = 0;
+            if (!self.m_hasEnded && self.Mesh()->HasEnded())
+                hasEnded = 1;
+            if (hasEnded)
+                self.m_hasEnded = 1;
+            self.UpdateTimeEvents(from, to);
+            if (hasEnded)
+                self.HandleAnimationEnd();
+            sphere bounds;
+            self.Mesh()->GetSphere(bounds);
+            self.SetSphere(bounds);
+        }
+    }
 }
 }
 
 extern "C" {
 // 0x800C00D4 (232 bytes): fn_800C00D4
-void fn_800C00D4() {
+// Shows a hidden actor when its time is over.
+void fn_800C00D4(CActor& self, float time) {
+    if (self.m_timers.IsSet() && self.m_timers->m_hide > 0.0f) {
+        self.m_timers->m_hide -= time;
+        if (self.m_timers->m_hide <= 0.0f)
+            self.SetActive(1);
+    }
 }
 }
 
 extern "C" {
 // 0x800C01BC (216 bytes): fn_800C01BC
-void fn_800C01BC() {
+// Runs the functions of the current mode.
+void fn_800C01BC(CActor& self, float time) {
+    ModeState* state = self.State();
+    if (state) {
+        self.m_mode->m_time += time;
+        if (state->m_update)
+            state->m_update(&self);
+        ModeStep* step = self.m_mode->m_step;
+        if (step) {
+            if (!step->m_function)
+                self.m_mode->m_step = self.m_mode->m_firstStep;
+            else if (step->m_function(&self) && step == self.m_mode->m_step) {
+                self.m_mode->m_step = step + 1;
+                if (!self.m_mode->m_step->m_function)
+                    self.m_mode->m_step = self.m_mode->m_firstStep;
+            }
+        }
+    }
 }
 }
 
-extern "C" {
 // 0x800C0294 (336 bytes): fn_800C0294
-void fn_800C0294() {
-}
+int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const {
+    int result = 0;
+    vector3 up(0.0f, 1.0f, 0.0f);
+    if (Dot(collision.m_normal, up) >= 0.01f && ((Item8() && Item8()->m_isActive) || Dot(Velocity() - other.Velocity(), collision.m_normal) <= 0.2f))
+        result = 1;
+    return result;
 }
 
 extern "C" {
@@ -231,28 +646,69 @@ void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(
 }
 }
 
-extern "C" {
 // 0x800C0D70 (788 bytes): fn_800C0D70
-void fn_800C0D70() {
-}
+inline int IsPartIgnored(const CCollision& collision) {
+    int result = 0;
+    if (collision.m_sourcePart >= 0) {
+        CCollisionGeometry* geometry = collision.m_source ? collision.m_source->m_collision.Get() : 0;
+        if (geometry && !geometry->m_parts[collision.m_sourcePart]->m_isIgnored)
+            result = 1;
+    }
+    return result;
 }
 
-extern "C" {
+int CActor::HandleCollisionFromActor(CActor& other, const CCollision& collision) {
+    int isWanted = (other.m_kinds & m_mask540) ? 1 : 0;
+    int result = 1;
+    if (CheckedBouncer() && HasFlag(1) && CheckedBouncer()->IsReady() && CheckedBouncer()->Targets(other.m_kinds)) {
+        result = 0;
+        CheckedBouncer()->Bounce(*this, other, collision);
+    }
+    if (CheckedDamager() && HasFlag(2) && CheckedDamager()->DoesDamageTo(other))
+        Damager()->Apply(*this, other, _g_Game->m_timeStep);
+    if (isWanted && collision.m_material && collision.m_material->m_bouncer) {
+        result = 1;
+        collision.m_material->m_bouncer->BounceConst(*this, other, collision);
+    }
+    const CCollision* old = m_level->m_collision;
+    m_level->m_collision = &collision;
+    HandleEvent(1, &other, &collision);
+    m_level->m_collision = old;
+    if (m_isActive && HasKind(512) && !IsPartIgnored(collision)) {
+        if (WantsToGiveTo(&other) && other.WantsToTakeFrom(this)) {
+            result = 0;
+            other.TakeFrom(this);
+        } else
+            HandleTouch(&other);
+    }
+    return result;
+}
+
 // 0x800C1084 (276 bytes): XAxisInWorld__6CActorCFv
-void XAxisInWorld__6CActorCFv() {
-}
+extern "C" const vector3 lbl_80309F88;
+
+vector3 CActor::XAxisInWorld() const {
+    vector3 axis = WorldDirection(lbl_80309F88);
+    axis.Normalize();
+    return axis;
 }
 
-extern "C" {
 // 0x800C1198 (276 bytes): YAxisInWorld__6CActorCFv
-void YAxisInWorld__6CActorCFv() {
-}
+extern "C" const vector3 lbl_80309F94;
+
+vector3 CActor::YAxisInWorld() const {
+    vector3 axis = WorldDirection(lbl_80309F94);
+    axis.Normalize();
+    return axis;
 }
 
-extern "C" {
 // 0x800C12AC (276 bytes): ZAxisInWorld__6CActorCFv
-void ZAxisInWorld__6CActorCFv() {
-}
+extern "C" const vector3 lbl_80309FA0;
+
+vector3 CActor::ZAxisInWorld() const {
+    vector3 axis = WorldDirection(lbl_80309FA0);
+    axis.Normalize();
+    return axis;
 }
 
 extern "C" {

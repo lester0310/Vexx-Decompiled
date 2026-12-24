@@ -1,0 +1,855 @@
+#ifndef GAME_ACTOR_COLLISION_RESPONSE_HPP
+#define GAME_ACTOR_COLLISION_RESPONSE_HPP
+
+// CActor and its parts, as the unit actor_collision_response uses them.
+// The class names and most function names are from the PS2 build. INFERRED: the member names. A name such as m_item8 or Slot12
+// only tells the place: the byte offset, or the number of the virtual function.
+
+extern "C" {
+float x_sqrt__Ff(float);
+float x_1oversqrt__Ff(float);
+void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
+int x_memcmp__FPCvT0i(const void* a, const void* b, int size);
+}
+
+struct vector3 {
+    float x, y, z;
+
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    void Set(float x_, float y_, float z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    void SetAll(float value) { x = y = z = value; }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    float Length() const { return x_sqrt__Ff(LengthSquared()); }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    vector3& operator*=(const vector3& v) {
+        x *= v.x;
+        y *= v.y;
+        z *= v.z;
+        return *this;
+    }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    // Scales a very short vector up before the second try. Returns 0 when there is no direction.
+    int Normalize() {
+        float square = LengthSquared();
+        float scale;
+        if (square >= 1e-7f) {
+            scale = x_1oversqrt__Ff(square);
+            *this *= scale;
+            return 1;
+        }
+        float bigX = x * 1e6f;
+        float bigY = y * 1e6f;
+        float bigZ = z * 1e6f;
+        square = bigX * bigX + bigY * bigY + bigZ * bigZ;
+        if (square >= 1e-7f) {
+            scale = x_1oversqrt__Ff(square);
+            Set(bigX * scale, bigY * scale, bigZ * scale);
+            return 1;
+        }
+        return 0;
+    }
+};
+inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline vector3 operator*(const vector3& v, float s) { return vector3(v.x * s, v.y * s, v.z * s); }
+inline vector3 operator/(const vector3& a, const vector3& b) { return vector3(a.x / b.x, a.y / b.y, a.z / b.z); }
+inline float Dot(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline bool operator==(const vector3& a, const vector3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
+inline float Absolute(float value) { return value < 0.0f ? (float)-value : value; }
+
+struct sphere {
+    vector3 m_center;
+    float m_radius;
+    void Zero() __asm__("Zero__6sphereFv");
+};
+struct quaternion {
+    float x, y, z, w;
+};
+
+struct matrix4 {
+    float M[4][4];
+
+    void Identity() {
+        M[0][1] = M[0][2] = M[0][3] = M[1][0] = M[1][2] = M[1][3] = M[2][0] = M[2][1] = M[2][3] = M[3][0] = M[3][1] = M[3][2] = 0.0f;
+        M[0][0] = M[1][1] = M[2][2] = M[3][3] = 1.0f;
+    }
+    void Rotate(const vector3& v, vector3& out) const {
+        float x = v.x, y = v.y, z = v.z;
+        out.x = M[0][0] * x + M[1][0] * y + M[2][0] * z;
+        out.y = M[0][1] * x + M[1][1] * y + M[2][1] * z;
+        out.z = M[0][2] * x + M[1][2] * y + M[2][2] * z;
+    }
+    void Transform(const vector3& v, vector3& out) const {
+        float x = v.x, y = v.y, z = v.z;
+        out.x = M[0][0] * x + M[1][0] * y + M[2][0] * z + M[3][0];
+        out.y = M[0][1] * x + M[1][1] * y + M[2][1] * z + M[3][1];
+        out.z = M[0][2] * x + M[1][2] * y + M[2][2] * z + M[3][2];
+    }
+    vector3 Translation() const { return vector3(M[3][0], M[3][1], M[3][2]); }
+    // Inverse of a matrix with rotation, scale and translation.
+    bool InvertSRT() {
+        matrix4 Src(*this);
+        float Determinant;
+        float c1 = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        float c0 = M[1][0] * M[2][2] - M[1][2] * M[2][0];
+        float c2 = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+        Determinant = M[0][0] * c1 - M[0][1] * c0 + M[0][2] * c2;
+        if (Absolute(Determinant) < 0.0001f)
+            return false;
+        Determinant = 1.0f / Determinant;
+        M[0][0] = Determinant * c1;
+        M[0][1] = -Determinant * (Src.M[0][1] * Src.M[2][2] - Src.M[0][2] * Src.M[2][1]);
+        M[0][2] = Determinant * (Src.M[0][1] * Src.M[1][2] - Src.M[0][2] * Src.M[1][1]);
+        M[0][3] = 0.0f;
+        M[1][0] = -Determinant * c0;
+        M[1][1] = Determinant * (Src.M[0][0] * Src.M[2][2] - Src.M[0][2] * Src.M[2][0]);
+        M[1][2] = -Determinant * (Src.M[0][0] * Src.M[1][2] - Src.M[0][2] * Src.M[1][0]);
+        M[1][3] = 0.0f;
+        M[2][0] = Determinant * c2;
+        M[2][1] = -Determinant * (Src.M[0][0] * Src.M[2][1] - Src.M[0][1] * Src.M[2][0]);
+        M[2][2] = Determinant * (Src.M[0][0] * Src.M[1][1] - Src.M[0][1] * Src.M[1][0]);
+        M[2][3] = 0.0f;
+        M[3][0] = -(Src.M[3][0] * M[0][0] + Src.M[3][1] * M[1][0] + Src.M[3][2] * M[2][0]);
+        M[3][1] = -(Src.M[3][0] * M[0][1] + Src.M[3][1] * M[1][1] + Src.M[3][2] * M[2][1]);
+        M[3][2] = -(Src.M[3][0] * M[0][2] + Src.M[3][1] * M[1][2] + Src.M[3][2] * M[2][2]);
+        M[3][3] = 1.0f;
+        return true;
+    }
+};
+
+class CActor;
+class CCollision;
+
+// Takes the first word of a class that has it as base
+class CGameClassAllocator {
+public:
+    static void* operator new(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
+    static void operator delete(void* object) __asm__("__dl__19CGameClassAllocatorPv");
+};
+
+namespace x_std {
+class string {
+public:
+    string() : m_data(m_EmptyData) {}
+    string(const string& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
+    ~string() {
+        if (m_data != m_EmptyData)
+            Delete();
+    }
+    string& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+    string& operator=(const string& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
+
+private:
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    char* m_data;
+    static char* m_EmptyData __asm__("m_EmptyData__Q25x_std6string");
+};
+
+template <class T>
+struct vector {
+    unsigned int size() const { return m_last - m_first; }
+    bool empty() const { return size() == 0; }
+    T& operator[](int i) { return m_first[i]; }
+    const T& operator[](int i) const { return m_first[i]; }
+
+    int m_allocator;
+    T* m_first;
+    T* m_last;
+    T* m_end;
+};
+}
+
+// Owns an object made with new.
+template <class T>
+class OwnedPtr {
+public:
+    OwnedPtr() : m_object(0) {}
+    ~OwnedPtr() { delete m_object; }
+    int IsSet() const { return m_object ? 1 : 0; }
+    int IsNull() const { return m_object == 0; }
+    T* Get() const { return m_object; }
+    T* operator->() const { return m_object; }
+    T& operator*() const { return *m_object; }
+    operator T*() const { return m_object; }
+    void Set(T* object) {
+        delete m_object;
+        m_object = object;
+    }
+    T* Release() {
+        T* object = m_object;
+        m_object = 0;
+        return object;
+    }
+
+private:
+    T* m_object;
+};
+
+// x_std::safe_ptr<CActor>: becomes 0 when the actor is deleted
+class ActorRef {
+public:
+    ActorRef() __asm__("__t8safe_ptr1Z6CActor");
+    ~ActorRef() __asm__("_._t8safe_ptr1Z6CActor");
+    operator CActor*() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
+
+private:
+    void* m_words[3];
+};
+// The head of the list of the references to an actor
+class SafePtrTarget {
+public:
+    SafePtrTarget() : m_previous(this), m_next(this) {}
+    ~SafePtrTarget();
+
+private:
+    void* m_previous;
+    void* m_next;
+};
+
+struct CPhysics {
+    int m_word0;
+    float m_mass;        // 4
+    float m_inverseMass; // 8
+    float m_gravity;     // 12
+    float m_maxSpeed;    // 16
+    float m_friction;    // 20
+    float m_elasticity;  // 24
+    vector3 m_velocity;  // 28
+    vector3 m_force;     // 40
+    vector3 m_lastForce; // 52
+
+    void CorrectSpeed() __asm__("CorrectSpeed__13CBasicPhysicsFv");
+};
+class CFloatingPhysics : public CGameClassAllocator {
+public:
+    char pad4[16];
+    float m_depth; // 20
+};
+class CAngularPhysics : public CGameClassAllocator {
+public:
+    int IsEmpty() const __asm__("fn_8012A480");
+};
+// The functions of the current mode of an actor
+struct ModeStep {
+    int (*m_function)(CActor*);
+};
+struct ModeState {
+    char pad0[12];
+    void (*m_update)(CActor*); // 12
+};
+struct ModeInfo {
+    char pad0[12];
+    unsigned int m_flags; // 12
+};
+class CActorMode {
+public:
+    static void operator delete(void* object) __asm__("fn_800D9478");
+
+    char pad0[8];
+    ModeState* m_state;     // 8
+    ModeInfo* m_info;       // 12
+    float m_time;           // 16
+    ModeStep* m_firstStep;  // 20
+    ModeStep* m_step;       // 24
+};
+class CLinks {
+public:
+    ~CLinks();
+};
+class CActorDrawInfo {
+public:
+    ~CActorDrawInfo();
+    int IsEmpty() const __asm__("fn_800FE1C0");
+};
+class CActorUpdateInfo {
+public:
+    CActorUpdateInfo();
+    int m_words[3];
+};
+class CActorMotion : public CGameClassAllocator {
+public:
+    int m_words[13];
+};
+class CSounds {
+public:
+    ~CSounds();
+};
+class CActorHealth : public CGameClassAllocator {
+public:
+    float m_health; // 4
+};
+struct TimerVector : x_std::vector<float> {
+    bool IsEmpty() const { return m_last <= m_first; }
+    ~TimerVector();
+};
+class CActorTimers : public CGameClassAllocator {
+public:
+    float m_hold;         // 4
+    float m_hide;         // 8
+    float m_time;         // 12
+    TimerVector m_timers; // 16
+};
+class CRegion {
+public:
+    void ApplyTo(CActor& actor, float time, vector3& gravity, float scale) __asm__("ApplyTo__7CRegionFR6CActorfR7vector3f");
+};
+class CActorAssociates {
+public:
+    ~CActorAssociates();
+    char pad0[4];
+    ActorRef m_carrier; // 4
+};
+class CActorActivity {
+public:
+    int m_word0;
+    int m_isActive; // 4
+    char pad8[12];
+    int m_item20;   // 20
+};
+class CPathFollower {
+public:
+    int m_isOn; // 0
+    char pad4[20];
+    int m_node;    // 24
+    int m_segment; // 28
+    char pad32[20];
+    // 52: table of virtual functions
+#define SLOT(n) virtual void Slot##n();
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10) SLOT(11) SLOT(12)
+    virtual int IsMoving() const;       // 13
+    SLOT(14) SLOT(15) SLOT(16) SLOT(17)
+    virtual void Stop(int);             // 18
+    SLOT(19)
+    virtual void Leave(CActor* actor);  // 20
+    SLOT(21)
+    virtual void Update(CActor* actor, float time, const vector3* offset); // 22
+#undef SLOT
+};
+class CBounceBehaviour {
+public:
+    int Bounce(CActor& actor, CActor& target, const CCollision& collision) __asm__("Bounce__16CBounceBehaviourFR6CActorR6CActorRC10CCollision");
+    int BounceConst(CActor& actor, CActor& target, const CCollision& collision) const __asm__("fn_8010133C");
+    int IsReady() const { return m_timeLeft <= 0.0f; }
+    int Targets(int kinds) const { return (m_targetKinds & kinds) ? 1 : 0; }
+
+    char pad0[96];
+    int m_targetKinds; // 96
+    char pad100[12];
+    float m_timeLeft; // 112
+};
+class CDamageBehaviour {
+public:
+    int DoesDamageTo(const CActor& target) const __asm__("DoesDamageTo__16CDamageBehaviourCFRC6CActor");
+    void Apply(CActor& actor, CActor& target, float time) __asm__("fn_80102210");
+};
+class CPlatformBehaviour {
+public:
+    int Sags() const { return m_sagType ? 1 : 0; }
+
+    char pad0[68];
+    float m_startY; // 68
+    int m_word72;
+    int m_sagType;  // 76
+    char pad80[36];
+    float m_sag;    // 116
+};
+class CActorSpecialties {
+public:
+    ~CActorSpecialties();
+    int Reduce() __asm__("fn_800FF3B8");
+    CPathFollower* Follower() const { return m_follower; }
+    CPlatformBehaviour* Platform() const { return m_platform; }
+    CBounceBehaviour* Bouncer() const { return m_bouncer; }
+    CDamageBehaviour* Damager() const { return m_damager; }
+
+    char pad0[8];
+    CActorActivity* m_item8;       // 8
+    CActorActivity* m_groundInfo;  // 12
+    char pad16[20];
+    CPathFollower* m_follower;     // 36
+    char pad40[4];
+    CBounceBehaviour* m_bouncer;   // 44
+    CDamageBehaviour* m_damager;   // 48
+    char pad52[20];
+    CPlatformBehaviour* m_platform; // 72
+};
+class CMachineConnection {
+public:
+    ~CMachineConnection();
+    char pad0[208];
+    ActorRef m_driver; // 208
+};
+struct ConnectionVector : x_std::vector<CMachineConnection*> {
+    void pop_back() __asm__("sym_pop_back_connection");
+    CMachineConnection*& back() { return *(m_last - 1); }
+    bool IsEmpty() const { return m_last <= m_first; }
+};
+class CActorChannelConnections {
+public:
+    ~CActorChannelConnections();
+    int m_word0;
+    ActorRef m_holder; // 4
+    char pad16[16];
+    ConnectionVector m_connections; // 32
+};
+class CTimeEvents {
+public:
+    ~CTimeEvents();
+    void UpdateAnimationEvents(CActor& actor, int animation, float from, float to) __asm__("sym_UpdateAnimationEvents");
+};
+class CPendingLinkEvents {
+public:
+    ~CPendingLinkEvents();
+};
+class CPendingObject480 {
+public:
+    ~CPendingObject480();
+};
+class CActorJoystickInfo {
+public:
+    ~CActorJoystickInfo();
+    char pad0[8];
+    int m_player;       // 8
+    int m_updateNumber; // 12
+};
+class CActorTypeInfo;
+
+class CCollisionOctree;
+struct OctreeHolder {
+    int m_word0;
+    CCollisionOctree* m_octree; // 4
+};
+class COctreeSource {
+public:
+    char pad0[72];
+    // 72: table of virtual functions
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual OctreeHolder* Holder(int number); // 4
+};
+class CMesh {
+public:
+    char pad0[88];
+    // 88: table of virtual functions
+#define SLOT(n) virtual void Slot##n();
+#define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9)
+    SLOTS(1)
+    virtual int Animation() const;     // 20
+    SLOT(21) SLOT(22) SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29)
+    SLOT(30) SLOT(31)
+    virtual int HasEnded() const;      // 32
+    SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38)
+    virtual void GetSphere(sphere& out) const; // 39
+#undef SLOTS
+#undef SLOT
+};
+class CActorGeometry {
+public:
+    CMesh* Mesh() const { return m_mesh; }
+    OctreeHolder* Holder() const { return m_source->Holder(m_number); }
+
+    int m_word0;
+    CMesh* m_mesh;           // 4
+    int m_word8;
+    int m_number;            // 12
+    COctreeSource* m_source; // 16
+    char pad20[32];
+    // 52: table of virtual functions
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Advance(float* from, float* to); // 3
+};
+
+class CCollisionPart {
+public:
+    struct Attributes {
+        vector3 m_offset;            // 0
+        vector3 m_vector12;          // 12
+        unsigned short m_half24;     // 24
+        unsigned short m_half26;     // 26
+        unsigned char m_byte28;      // 28
+        unsigned char m_flags;       // 29
+        int m_word32;                // 32
+        x_std::string m_name;        // 36
+    };
+    int m_word0;
+    Attributes m_attributes; // 4
+    char pad44[5];
+    unsigned char m_isIgnored; // 49
+    char pad50[2];
+    // 52: table of virtual functions
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Refresh(); // 3
+};
+class COctreeCollisionPart : public CCollisionPart, public CGameClassAllocator {
+public:
+    COctreeCollisionPart(const CCollisionOctree* octree);
+};
+class CCollisionGeometry {
+public:
+    ~CCollisionGeometry();
+    CCollisionPart* AddPart(CCollisionPart* part) __asm__("AddPart__18CCollisionGeometryFP14CCollisionPart");
+
+    int m_word0;
+    float m_radius;                         // 4
+    x_std::vector<CCollisionPart*> m_parts; // 8
+};
+
+struct CMaterial {
+    char pad0[36];
+    CBounceBehaviour* m_bouncer; // 36
+};
+class CCollision {
+public:
+    char pad0[20];
+    float m_fraction;       // 20
+    vector3 m_touchPoint;   // 24
+    vector3 m_normal;       // 36
+    CActor* m_source;       // 48
+    CActor* m_target;       // 52
+    vector3 m_start;        // 56
+    vector3 m_movement;     // 68
+    CMaterial* m_material;  // 80
+    int m_materialTypes;    // 84
+    int m_targetVertex;     // 88
+    int m_targetEdge;       // 92
+    int m_sourcePart;       // 96
+    int m_targetPart;       // 100
+};
+class CCollisionResponse {
+public:
+    int m_movesLeft;
+    vector3 m_nextMovement;
+};
+
+class CLevel {
+public:
+    char pad0[52];
+    vector3 m_gravity;       // 52
+    char pad64[328];
+    int m_updateNumber;      // 392
+    char pad396[40];
+    const CCollision* m_collision; // 436: that is handled now
+};
+struct CameraSettings {
+    char pad0[32];
+    float m_value32;
+    float m_value36;
+    float m_value40;
+};
+struct CPauseInfo {
+    char pad0[8];
+    int m_players; // 8: one bit for each
+    int HasPlayer(int player) const { return m_players & (1 << player); }
+};
+struct CGame {
+    char pad0[132];
+    float m_timeStep;           // 132
+    char pad136[20];
+    CameraSettings* m_settings; // 156
+    char pad160[52];
+    CPauseInfo* m_pause;        // 212
+};
+extern CGame* _g_Game;
+
+// A rotation as angles or as a quaternion
+struct CSchizoRotation {
+    CSchizoRotation() : m_isQuaternion(0) { m_angles.Set(0.0f, 0.0f, 0.0f); }
+    static vector3 BuildAngles(const quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
+    vector3 Angles() const {
+        if (m_isQuaternion)
+            return BuildAngles(m_quaternion);
+        return m_angles;
+    }
+
+    int m_isQuaternion;      // 0
+    quaternion m_quaternion; // 4
+    vector3 m_angles;        // 20
+};
+
+// The actors that belong to an actor
+class CChildren {
+public:
+    CChildren() : m_first(0), m_last(0), m_count(0) {}
+    void clear(bool deletes) __asm__("fn_8023ECD0");
+    CActor* First() const { return m_count ? m_first : 0; }
+
+    CActor* m_first;
+    CActor* m_last;
+    int m_count;
+};
+struct UpdateFunctions {
+    struct Allocator {
+        Allocator() {}
+    };
+    UpdateFunctions(const Allocator& allocator = Allocator());
+    ~UpdateFunctions();
+    int m_words[4];
+};
+struct OwnedParticles {
+    struct Allocator {
+        Allocator() {}
+    };
+    OwnedParticles(const Allocator& allocator = Allocator());
+    ~OwnedParticles();
+    int m_words[5];
+};
+
+class CActor : public SafePtrTarget {
+public:
+    typedef void (*UpdateFunction)(CActor&, float);
+    enum MatrixFlags { kScaled = 1, kMoved = 8 };
+
+    void Initialize();
+    vector3 WorldPosition(const vector3& position) const;
+    vector3 UnscaledWorldPosition(const vector3& position) const;
+    vector3 UnscaledWorldDirection(const vector3& direction) const;
+    void GetWorldPosition(vector3& position) const;
+    vector3 WorldDirection(const vector3& direction) const;
+    vector3 LocalPosition(const vector3& position) const;
+    vector3 UnscaledLocalPosition(const vector3& position) const;
+    vector3 LocalDirection(const vector3& direction) const;
+    vector3 UnscaledLocalDirection(const vector3& direction) const;
+    vector3 XAxisInWorld() const;
+    vector3 YAxisInWorld() const;
+    vector3 ZAxisInWorld() const;
+    void AddComplexCollisionGeometry();
+    void SetObjectToWorld(const matrix4& matrix);
+    void SetHideTime(float time);
+    void UpdatePath(float time);
+    void Begin();
+    void ReduceMemory();
+    void SetupUpdateFunctions();
+    int ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const;
+    int HandleCollisionFromActor(CActor& other, const CCollision& collision);
+
+    void SetActorTypeInfo(const CActorTypeInfo* info) __asm__("SetActorTypeInfo__6CActorFPC14CActorTypeInfo");
+    void SetCarrier(CActor* carrier) __asm__("SetCarrier__6CActorFP6CActor");
+    void RemoveAllPassengers() __asm__("fn_800D4ACC");
+    void RemoveAllRegions() __asm__("fn_800D6524");
+    void SetParent(CActor* parent) __asm__("fn_800D18A0");
+    void SetInventory(void* inventory) __asm__("fn_800CCDC0");
+    void RemoveChannelDriver(const CActor* driver) __asm__("RemoveChannelDriver__6CActorFPC6CActor");
+    void ResetModeInfo() __asm__("ResetModeInfo__6CActorFv");
+    void ForceRefresh() __asm__("ForceRefresh__6CActorFv");
+    void ResetScale() __asm__("ResetScale__6CActorFv");
+    void SetCollision(float radius, int sphere) __asm__("SetCollision__6CActorFfi");
+    void RefreshCollisionGeometry() __asm__("fn_800D11F8");
+    void SetPosition(const vector3& position) __asm__("SetPosition__6CActorFRC7vector3");
+    void SuppressParticles(int suppress) __asm__("SuppressParticles__6CActorFi");
+    void AddTimers() __asm__("AddTimers__6CActorFv");
+    void AddPhysics() __asm__("AddPhysics__6CActorFv");
+    void SetUpdateGridPlacement() __asm__("SetUpdateGridPlacement__6CActorFv");
+    void SetRenderGridPlacement() __asm__("SetRenderGridPlacement__6CActorFv");
+    void SetGridPlacements() __asm__("SetGridPlacements__6CActorFv");
+    void RefreshWorldSphere() __asm__("RefreshWorldSphere__6CActorFv");
+    void AddUpdateFunction(int priority, UpdateFunction function) __asm__("AddUpdateFunction__6CActorFiPFR6CActorf_v");
+    void Release() __asm__("Release__6CActorFv");
+    int GroundInfoIsActive() const __asm__("GroundInfoIsActive__6CActorCFv");
+    int JoystickTest1() const __asm__("fn_800D2424");
+    int JoystickTest2() const __asm__("fn_800D2454");
+    int JoystickTest3() const __asm__("fn_800D247C");
+    const matrix4* Refresh() const __asm__("Refresh__6CActorCFv");
+    static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");
+    struct Totals {
+        int m_count, m_highest;
+    };
+    static Totals m_TotalCount __asm__("m_TotalCount__6CActor");
+
+    void RefreshMatrices() const {
+        if (m_isMatrixOld) {
+            RecomputeMatrices(m_parent ? m_parent->Refresh() : 0);
+            m_isMatrixOld = 0;
+        }
+    }
+    const matrix4& ObjectToWorld() const {
+        RefreshMatrices();
+        return m_world;
+    }
+    const matrix4& WorldToObject() const {
+        RefreshMatrices();
+        return m_inverseWorld;
+    }
+    int HasKind(int kind) const { return (m_kinds & kind) ? 1 : 0; }
+    int HasFlag(int flag) const { return (m_flags & flag) ? 1 : 0; }
+    int HasOption(int option) const { return (m_options & option) ? 1 : 0; }
+    const vector3& Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector; }
+    vector3& EditVelocity() {
+        if (!m_physics)
+            AddPhysics();
+        return m_physics->m_velocity;
+    }
+    CActorTimers& EditTimers() {
+        if (m_timers.IsNull())
+            AddTimers();
+        return *m_timers;
+    }
+    void SetActive(int active) {
+        int old = m_isActive;
+        m_isActive = active;
+        if (active != old) {
+            if (active)
+                SuppressParticles(0);
+            else
+                SuppressParticles(1);
+        }
+        if (m_timers.IsSet())
+            EditTimers().m_hide = !active ? -1.0f : 0.0f;
+        SetUpdateGridPlacement();
+        SetRenderGridPlacement();
+    }
+    int IsHeld() const { return m_timers.IsSet() && m_timers->m_hold != 0.0f; }
+    CActor* Holder() const { return m_connections.Get() ? static_cast<CActor*>(m_connections->m_holder) : 0; }
+    CActor* Carrier() const { return m_associates.Get() ? static_cast<CActor*>(m_associates->m_carrier) : 0; }
+    ModeState* State() const { return m_mode.Get() ? m_mode->m_state : 0; }
+    void AddMove(const vector3& step) { m_move.Set(m_move.x + step.x, m_move.y + step.y, m_move.z + step.z); }
+    void UpdateTimeEvents(float from, float to) {
+        if (m_timeEvents.IsSet())
+            m_timeEvents->UpdateAnimationEvents(*this, Mesh()->Animation(), from, to);
+    }
+    CMesh* Mesh() const { return m_geometry ? m_geometry->Mesh() : 0; }
+    CPathFollower* PathFollower() const { return m_specialties.Get() ? m_specialties->Follower() : 0; }
+    // These test the pointer through IsNull; the compiled code tells them apart.
+#define PART(type, name, member) \
+    type* name() const { return m_specialties.IsNull() ? 0 : m_specialties->member; }
+    PART(CPathFollower, CheckedPathFollower, m_follower)
+    PART(CActorActivity, Item8, m_item8)
+    PART(CPlatformBehaviour, CheckedPlatform, m_platform)
+    PART(CBounceBehaviour, CheckedBouncer, m_bouncer)
+    PART(CDamageBehaviour, CheckedDamager, m_damager)
+#undef PART
+    CPlatformBehaviour* Platform() const { return m_specialties.Get() ? m_specialties->m_platform : 0; }
+    CBounceBehaviour* Bouncer() const { return m_specialties.Get() ? m_specialties->m_bouncer : 0; }
+    CDamageBehaviour* Damager() const { return m_specialties.Get() ? m_specialties->m_damager : 0; }
+
+    // 8
+    char pad8[24];
+    CActor* m_nextSibling;       // 32
+    char pad36[4];
+    unsigned char m_byte40, m_byte41;
+    short m_half42, m_half44;
+    unsigned char m_isActive;    // 46
+    char pad47[1];
+    unsigned char m_byte48, m_byte49;
+    mutable unsigned char m_isMatrixOld; // 50
+    char pad51[1];
+    int m_kinds;                 // 52
+    int m_word56, m_word60;
+    int m_flags;                 // 64
+    int m_options;               // 68
+    sphere m_sphere;             // 72: the position and the radius
+    CLevel* m_level;             // 88
+    float m_value92, m_value96, m_value100;
+    unsigned char m_byte104, m_byte105;
+    unsigned char m_matrixFlags; // 106
+    unsigned char m_byte107;
+    unsigned char m_hasEnded;    // 108: the animation
+    unsigned char m_byte109, m_byte110, m_byte111, m_byte112, m_byte113, m_byte114, m_byte115;
+    x_std::string m_name;        // 116
+    x_std::string m_type;        // 120
+    CActor* m_parent;            // 124
+    int m_word128;
+    CChildren m_children;        // 132
+    CActorGeometry* m_geometry;  // 144
+    vector3 m_scale;             // 148
+    x_std::string m_tag;         // 160
+    OwnedPtr<CCollisionGeometry> m_collision; // 164
+    vector3 m_center;            // 168
+    vector3 m_vector180;
+    float m_value192;
+    vector3 m_vector196;
+    vector3 m_vector208;
+    vector3 m_vector220;
+    vector3 m_vector232;
+    CSchizoRotation m_rotation;  // 244
+    CPhysics* m_physics;         // 276
+    OwnedPtr<CFloatingPhysics> m_floating; // 280
+    vector3 m_move;              // 284: for the next update
+    vector3 m_vector296;
+    ActorRef m_actor308;
+    OwnedPtr<CAngularPhysics> m_angularPhysics; // 320
+    OwnedPtr<CActorMode> m_mode; // 324
+    matrix4 m_world;             // 328
+    matrix4 m_inverseWorld;      // 392
+    int m_word456, m_word460;
+    float m_value464;
+    int m_word468;
+    OwnedPtr<CLinks> m_links;    // 472
+    CPendingLinkEvents* m_pendingEvents; // 476
+    CPendingObject480* m_pending480;
+    OwnedPtr<CActorDrawInfo> m_drawInfo; // 484
+    CActorUpdateInfo m_updateInfo;       // 488
+    OwnedPtr<CActorMotion> m_motion;     // 500
+    OwnedPtr<CSounds> m_sounds;          // 504
+    CActorTypeInfo* m_typeInfo;          // 508
+    OwnedPtr<CActorHealth> m_health;     // 512
+    OwnedPtr<CActorTimers> m_timers;     // 516
+    OwnedPtr<CActorAssociates> m_associates;   // 520
+    OwnedPtr<CActorSpecialties> m_specialties; // 524
+    int m_loops;                 // 528: of the animation
+    OwnedPtr<CActorChannelConnections> m_connections; // 532
+    OwnedPtr<CTimeEvents> m_timeEvents; // 536
+    int m_mask540, m_mask544, m_word548;
+    CActorJoystickInfo* m_joystick; // 552
+    int m_word556, m_word560, m_word564, m_word568;
+    UpdateFunctions m_updateFunctions;  // 572
+    OwnedParticles m_particles;         // 588
+
+    // 608: table of virtual functions
+#define SLOT(n) virtual void Slot##n();
+#define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
+    SLOT(1) SLOT(2) SLOT(3)
+    virtual void SetSphere(const sphere& s); // 4
+    SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10) SLOT(11)
+    virtual void HandleAnimationEnd();       // 12
+    virtual void HandleEvent(int event, CActor* other, const void* data); // 13
+    SLOT(14) SLOT(15) SLOT(16) SLOT(17) SLOT(18) SLOT(19)
+    SLOTS(2) SLOTS(3) SLOTS(4)
+    virtual void DoBegin();                  // 50
+    SLOT(51) SLOT(52) SLOT(53) SLOT(54) SLOT(55)
+    virtual void HandleTimer();              // 56
+    virtual void HandleNumberedTimer(int number); // 57
+    SLOT(58) SLOT(59)
+    SLOT(60) SLOT(61) SLOT(62) SLOT(63) SLOT(64) SLOT(65) SLOT(66) SLOT(67)
+    virtual int WantsToGiveTo(CActor* other);     // 68
+    virtual int WantsToTakeFrom(CActor* other);   // 69
+    virtual void TakeFrom(CActor* other);         // 70
+    SLOT(71) SLOT(72)
+    virtual void HandleTouch(CActor* other);      // 73
+    SLOT(74) SLOT(75) SLOT(76) SLOT(77) SLOT(78) SLOT(79)
+    SLOTS(8)
+    SLOT(90) SLOT(91) SLOT(92) SLOT(93) SLOT(94) SLOT(95) SLOT(96)
+    virtual void RecomputeMatrices(const matrix4* parent) const; // 97
+#undef SLOTS
+#undef SLOT
+
+    CActor();
+    CActor(const char* name, const char* type, const char* tag);
+    ~CActor();
+};
+
+#endif
