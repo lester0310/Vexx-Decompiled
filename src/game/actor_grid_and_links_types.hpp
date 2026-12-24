@@ -268,6 +268,10 @@ struct ModeAnimation {
 struct ModeDetails {
     int field0, field4, field8;
     int flags;
+    int Has(int mask) const {
+        if (!(flags & mask)) return 0;
+        return 1;
+    }
 };
 struct ModeAnimations {
     int field0;
@@ -506,6 +510,12 @@ struct CollisionGeometry {
     void Refresh() __asm__("fn_8011D050");
 };
 
+struct Collision {
+    int words[24];
+    int part;  // 96
+    int field64;
+};
+
 struct AnimationResource {
     char field0[48];
     int count;
@@ -558,6 +568,8 @@ struct AnimationRequest {
     int blend;
     float duration;
     int field18;
+    AnimationRequest(int a, int p, int f, float r, int b, float d, int e)
+        : animation(a), playMode(p), flags(f), rate(r), blend(b), duration(d), field18(e) {}
 };
 struct Geometry : GameClass {
     Mesh* mesh;
@@ -773,8 +785,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     void RemovePublicSetting(int mask) __asm__("RemovePublicSetting__6CActorFQ26CActor17PublicSettingType");
 
     int Is(int mask) const {
-        if (!(settings & mask)) return 0;
-        return 1;
+        return (settings & mask) ? 1 : 0;
     }
     int IsPrivate(int mask) const {
         if (!(privateSettings & mask)) return 0;
@@ -939,6 +950,30 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
     int HasTransform(int part) const { return (changed | dirty) & part; }
     Quaternion GetRotation() const { return usesQuaternion ? rotation : Quaternion(angles); }
+    const ModeDetails* Details() const {
+        if (!LacksMode()) return mode->details;
+        return 0;
+    }
+    int IsDetail(int mask) const {
+        int result = 0;
+        if (Details() && Details()->Has(mask)) result = 1;
+        return result;
+    }
+    int NeedsAnimation(int animation, int playMode) const {
+        int result = 0;
+        if (geometry) {
+            if (!geometry->isBlending) {
+                result = 1;
+            } else {
+                Mesh* mesh = geometry->mesh;
+                if (mesh && animation != -1 && animation <= mesh->AnimationCount()
+                    && (restarts || mesh->Animation() != animation || (mesh->Animation() == animation && mesh->PlayMode() != playMode)
+                        || (mesh->Animation() == animation && mesh->IsFinished())))
+                    result = 1;
+            }
+        }
+        return result;
+    }
     void SetNextPassenger(Actor* actor) { EditAssociates()->nextPassenger = actor; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {

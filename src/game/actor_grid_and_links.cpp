@@ -22,6 +22,7 @@ extern struct TotalCount {
     }
 } m_TotalCount__6CActor;
 float x_cos__Ff(float);
+float fn_802256B8(const Collision&);
 extern const char lbl_80267608[];  // ""
 extern Game* _g_Game;
 void fn_8008646C(int player, int motor, float intensity);  // CInputManager::RumblePlay
@@ -81,11 +82,41 @@ inline void Actor::ShowJoystickChange() {
 
 extern "C" {
 // 0x800CAB80 (1448 bytes): FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3
-void FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3() {
+int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const Actor* self, Collision& collision, int part, int, int,
+                                                                          const Actor& other, const Vector3& step) {
+    return 0;
+}
+
+inline int IsCloser(const Collision& a, const Collision& b) {
+    float distance = fn_802256B8(a);
+    bool isCloser = distance < fn_802256B8(b);
+    return isCloser;
 }
 
 // 0x800CB128 (612 bytes): FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3
-void FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3() {
+int FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3(const Actor* self, Collision& collision,
+                                                                                        const Actor& other, const Vector3& movement) {
+    int isFound = 0;
+    if (self->Collides() && self->HasCollision() && other.Collides() && other.HasCollision()) {
+        Vector3 step = movement;
+        int closest = -1;
+        int count = self->collision->parts.size();
+        for (int part = 0; part < count; ++part) {
+            const CollisionPart* info = self->collision->parts[part];
+            if (info->enabled && info->group) {
+                Collision found;
+                if (FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(self, found, part, 1, 0, other, step)) {
+                    if (closest < 0 || IsCloser(found, collision)) {
+                        closest = part;
+                        collision = found;
+                        collision.part = part;
+                    }
+                }
+            }
+        }
+        isFound = closest >= 0;
+    }
+    return isFound;
 }
 
 // 0x800CB38C (424 bytes): EndFollowingParticles__6CActorFv
@@ -688,7 +719,21 @@ void fn_800CFB38(Actor* self, float time) {
 }
 
 // 0x800CFCE4 (968 bytes): fn_800CFCE4
-void fn_800CFCE4() {
+int fn_800CFCE4(Actor* self, int animation, float rate, int playMode, int blend, float duration) {
+    int isNew = self->NeedsAnimation(animation, playMode);
+    if (isNew) {
+        int flags = 0;
+        if (self->IsDetail(16)) flags |= 1;
+        if (self->IsDetail(32)) flags |= 2;
+        if (self->IsDetail(64)) flags |= 4;
+        if (self->IsDetail(1)) flags |= 8;
+        if (self->IsDetail(2)) flags |= 16;
+        if (self->IsDetail(4)) flags |= 32;
+        self->geometry->Play(AnimationRequest(animation, playMode, flags, rate, blend, duration, 0));
+        self->field6C = 0;
+        self->isLooping = playMode == 0;
+    }
+    return isNew;
 }
 
 // 0x800D00AC (272 bytes): fn_800D00AC
