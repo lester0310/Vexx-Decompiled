@@ -276,7 +276,7 @@ public:
     CMeshResource* meshResource;            // 36
     // 40: table of virtual functions
 
-    CBaseTexture(CMeshResource* resource);
+    CBaseTexture(CMeshResource* resource = 0);
     CBaseTexture(x_bitmap* bitmap);
     virtual ~CBaseTexture();                                                // 1
     virtual int Load(const char* path, int mode);                           // 2
@@ -318,7 +318,6 @@ public:
 };
 class CRenderTargetTexture : public CBaseTexture {
 public:
-    CRenderTargetTexture() : CBaseTexture((CMeshResource*)0) {}
     virtual ~CRenderTargetTexture();
 };
 // What LoadedCallback needs to know.
@@ -645,7 +644,7 @@ public:
             --textureCount;
     }
     static void KillShader(int shader, CShaders& list) {
-        if (shader >= 0 && list[shader]) {
+        if (list[shader]) {
             if (--list[shader]->references <= 0) {
                 delete list[shader];
                 list[shader] = 0;
