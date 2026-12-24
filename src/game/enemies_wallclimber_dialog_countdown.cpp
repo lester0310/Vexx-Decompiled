@@ -727,6 +727,8 @@ int fn_801E9E6C(LedgeHands* self) {
 
 // 0x801EA1A4 (3288 bytes)
 int fn_801EA1A4(LedgeHands* self, int side, float distance) {
+    const float turnLimit = 1.3962634f;
+    const float shortest = 0.4f;
     vector3 step;
     vector3 point = self->WorldPoint(side);
     float angle = self->WorldAngle(side);
@@ -749,7 +751,7 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
     vector3 toPlayer = self->player->Position() - self->WorldPoint(side);
     if (toPlayer.Length() < 1.0f) {
         if (fn_801EB168(self, side)) {
-            if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < 1.3962634f || oldLength < 0.4f || isCloser)
+            if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < turnLimit || oldLength < shortest || isCloser)
                 result = 1;
             else
                 Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
@@ -758,7 +760,7 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
         vector3 before = self->player->Position() - point;
         if (before.Length() > toPlayer.Length()) {
             if (fn_801EB168(self, side)) {
-                if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < 1.3962634f || oldLength < 0.4f || isCloser)
+                if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < turnLimit || oldLength < shortest || isCloser)
                     result = 1;
                 else
                     Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
