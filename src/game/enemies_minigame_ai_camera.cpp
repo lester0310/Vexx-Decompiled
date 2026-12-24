@@ -998,10 +998,6 @@ void fn_801F259C(TintedBlurEffect* self) {
 
 // 0x801F2BAC (1288 bytes)
 void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
-    Vertex positions[48];
-    VertexColor colors[48];
-    Vertex corners[48];
-    TexCoord uvs[48];
     unsigned char red = static_cast<unsigned char>(self->red * 255.0f);
     unsigned char green = static_cast<unsigned char>(self->green * 255.0f);
     unsigned char blue = static_cast<unsigned char>(self->blue * 255.0f);
@@ -1009,40 +1005,56 @@ void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
     int halfHeight = static_cast<int>(height) / 2;
     float centerU = (u1 - u0) * 0.5f;
     float centerV = (v1 - v0) * 0.5f;
+    float leftU = -centerU;
+    float topV = -centerV;
+    Vertex positions[48];
+    VertexColor colors[48];
+    Vertex corners[48];
+    TexCoord uvs[48];
     for (int i = 0; i < 8; ++i) {
-        int first = i * 6;
-        positions[first].Set(-halfWidth, -halfHeight, 0.0f);
-        corners[first].x = -centerU;
-        corners[first].y = -centerV;
-        positions[first + 1].Set(halfWidth, -halfHeight, 0.0f);
-        corners[first + 1].x = centerU;
-        corners[first + 1].y = -centerV;
-        positions[first + 2].Set(halfWidth, halfHeight, 0.0f);
-        corners[first + 2].x = centerU;
-        corners[first + 2].y = centerV;
-        positions[first + 3].Set(halfWidth, halfHeight, 0.0f);
-        corners[first + 3].x = centerU;
-        corners[first + 3].y = centerV;
-        positions[first + 4].Set(-halfWidth, halfHeight, 0.0f);
-        corners[first + 4].x = -centerU;
-        corners[first + 4].y = centerV;
-        positions[first + 5].Set(-halfWidth, -halfHeight, 0.0f);
-        corners[first + 5].x = -centerU;
-        corners[first + 5].y = -centerV;
-        float angle = (i * 0.125f * 6.0f + -3.0f) * 0.017453292f;
+        positions[i * 6].x = -halfWidth;
+        positions[i * 6].y = -halfHeight;
+        positions[i * 6].z = 0.0f;
+        corners[i * 6].x = leftU;
+        corners[i * 6].y = topV;
+        positions[i * 6 + 1].x = halfWidth;
+        positions[i * 6 + 1].y = -halfHeight;
+        positions[i * 6 + 1].z = 0.0f;
+        corners[i * 6 + 1].x = centerU;
+        corners[i * 6 + 1].y = topV;
+        positions[i * 6 + 2].x = halfWidth;
+        positions[i * 6 + 2].y = halfHeight;
+        positions[i * 6 + 2].z = 0.0f;
+        corners[i * 6 + 2].x = centerU;
+        corners[i * 6 + 2].y = centerV;
+        positions[i * 6 + 3].x = halfWidth;
+        positions[i * 6 + 3].y = halfHeight;
+        positions[i * 6 + 3].z = 0.0f;
+        corners[i * 6 + 3].x = centerU;
+        corners[i * 6 + 3].y = centerV;
+        positions[i * 6 + 4].x = -halfWidth;
+        positions[i * 6 + 4].y = halfHeight;
+        positions[i * 6 + 4].z = 0.0f;
+        corners[i * 6 + 4].x = leftU;
+        corners[i * 6 + 4].y = centerV;
+        positions[i * 6 + 5].x = -halfWidth;
+        positions[i * 6 + 5].y = -halfHeight;
+        positions[i * 6 + 5].z = 0.0f;
+        corners[i * 6 + 5].x = leftU;
+        corners[i * 6 + 5].y = topV;
+        float angle = along(scaled(i, 0.125f), -3.0f, 6.0f);
         for (int j = 0; j < 6; ++j) {
-            int index = first + j;
+            int index = i * 6 + j;
             positions[index].x += halfWidth + x;
             positions[index].y += halfHeight + y;
-            positions[index].z = 0.0f;
-            float sine, cosine;
-            x_sincos__FfRfRf(angle, sine, cosine);
-            float turned = cosine * corners[index].x - sine * corners[index].y;
-            corners[index].y = cosine * corners[index].y + sine * corners[index].x;
-            corners[index].x = turned;
+            corners[index].z = 0.0f;
+            turnCorner(corners[index], angle * 0.017453292f);
             uvs[index].u = corners[index].x + u0 + centerU;
             uvs[index].v = corners[index].y + v0 + centerV;
-            colors[index].Set(red, green, blue, 64);
+            colors[index].r = red;
+            colors[index].g = green;
+            colors[index].b = blue;
+            colors[index].a = 64;
         }
     }
     int left, top, right, bottom;

@@ -287,6 +287,20 @@ inline ScreenLevel* currentLevel(ShimmerEffect* effect) {
         return effect->level;
     return screenEffects->level;
 }
+inline float scaled(float value, float scale) {
+    return value * scale;
+}
+inline float along(float amount, float start, float range) {
+    return amount * range + start;
+}
+inline void turnCorner(Vertex& corner, float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle, sine, cosine);
+    float x = corner.x;
+    float y = corner.y;
+    corner.x = cosine * x - sine * y;
+    corner.y = cosine * y + sine * x;
+}
 inline float quotient(float value, float divisor) {
     return value / divisor;
 }
