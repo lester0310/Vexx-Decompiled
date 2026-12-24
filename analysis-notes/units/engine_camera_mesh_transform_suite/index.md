@@ -1,0 +1,40 @@
+---
+unit: game/engine_camera_mesh_transform_suite
+symbol: engine_camera_mesh_transform_suite
+status: in-progress
+score: 4 exact of 198 retail symbols (session batch; unit not promoted)
+updated: 2026-12-23
+levers: []
+---
+
+# engine_camera_mesh_transform_suite
+
+198 retail symbols, 0x8023EED8-0x80246270. Session work on the smallest
+stubs first; 4 functions verified exact, the rest near-matches pending.
+
+## Attempts
+
+- 2026-12-23: `fn_802428C4` (32 B): int copy loop, single increment. `verify_unit.py` → `OK 8/8`.
+- 2026-12-23: `fn_80244F94` (12 B): `*self = (char*)arg + 8`. `OK 3/3`.
+- 2026-12-23: `fn_802454E8` (12 B): dereference field at offset 4, then offset 4 of that. `OK 3/3`.
+- 2026-12-23: `fn_802454F4` (12 B): float pair store. `OK 3/3`.
+- 2026-12-23: `fn_802458B4`/`fn_80245974` (20 B): zero two ints; compiler emits stores 0-then-4 via `r3`, retail has `mr r9,r3` then 4-then-0. `FAIL size 16/20`.
+- 2026-12-23: `fn_80244F5C` (40 B): linked-list push_front. `FAIL 7/10 first@6094` (li scheduling).
+- 2026-12-23: `fn_802442F8` (44 B): tail decrement; compiler drops the redundant `prev->f4 = tail->f4` store. `FAIL size 40/44`.
+- 2026-12-23: `fn_80242934` (56 B) / `fn_8023FCF0` (56 B): vector clear, element sizes 4/16. `do { } while (--n)` form still drops the `bdnz` loop. `FAIL size 44/56`.
+- 2026-12-23: `fn_802461C4` (60 B): `fn_800ACD94` wrapper. `FAIL size 48/60`.
+- 2026-12-23: `fn_80246228` (56 B): `fn_0x80227458` count call. `FAIL 12/14 first@7364`.
+- 2026-12-23: `fn_802418D8` (108 B): vector destructor wrapper. `FAIL 26/27 first@2a20` (deallocator load form).
+- 2026-12-23: `fn_8023F044` (52 B): LinkNode insert. `FAIL 11/13 first@0174` (store order).
+- 2026-12-23: `fn_8023EF0C` (112 B): vector push_back for ints. `FAIL size 124/112` (reserve form).
+
+## Blockers
+
+- Store-order/`mr` allocation on trivial two-field structs (458B4/45974).
+- `bdnz` loop dropped for vector-clear `do { } while (--n)` (42934/3FCF0); playbook lever line 52 form used, still short.
+- Symbol count: 198 target vs 204 compiled (`--all` verification blocked).
+
+## Sources
+
+- `build/GJXP51/obj/game/engine_camera_mesh_transform_suite.o` disassembly.
+- `analysis-notes/evidence/compiler-lever-playbook.md` (bdnz lever, line 52).

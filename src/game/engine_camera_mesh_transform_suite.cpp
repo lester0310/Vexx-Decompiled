@@ -163,7 +163,7 @@ template <class T, class A> typename list<T, A>::iterator list<T, A>::erase(iter
         previous->next = next;
         --count;
         static_cast<node*>(static_cast<void*>(entry))->value.~T();
-        if (x_std_deallocator_function) {
+        if (x_std::x_std_deallocator_function) {
             x_std_deallocator_function(entry);
         } else if (entry) {
             delete[] reinterpret_cast<char*>(entry);
@@ -206,8 +206,8 @@ template <class T, class A> vector<T, A>::vector(const A& a)
 template <class T, class A> vector<T, A>::~vector() {
     clear();
     T* p = first;
-    if (x_std_deallocator_function) {
-        x_std_deallocator_function(p);
+    if (x_std::x_std_deallocator_function) {
+        x_std::x_std_deallocator_function(p);
     } else if (p) {
         delete[] reinterpret_cast<char*>(p);
     }
@@ -237,7 +237,7 @@ template <class T, class A> void vector<T, A>::reserve(unsigned int n) {
     for (T* p = old_first; p < old_last; ++p) {
         p->~T();
     }
-    if (x_std_deallocator_function) {
+    if (x_std::x_std_deallocator_function) {
         x_std_deallocator_function(old_first);
     } else if (old_first) {
         delete[] reinterpret_cast<char*>(old_first);
@@ -313,7 +313,7 @@ template <class T, class A> void vector<T, A>::insert(unsigned int pos, unsigned
         for (T* p = old_first; p < old_last; ++p) {
             p->~T();
         }
-        if (x_std_deallocator_function) {
+        if (x_std::x_std_deallocator_function) {
             x_std_deallocator_function(old_first);
         } else if (old_first) {
             delete[] reinterpret_cast<char*>(old_first);
@@ -612,9 +612,17 @@ template void vector<CPortal*, allocator<CPortal*> >::pop_back();
 
 
 extern "C" {
+struct VecPtr { void* first; void* last; void* capacity; };
+void fn_8023E034(VecPtr* self, unsigned int count);
+void fn_8023E158(VecPtr* self, unsigned int count);
+
 // 0x8023EF0C (112 bytes): fn_8023EF0C
-void fn_8023EF0C() {
-    // Subsystem routine
+void fn_8023EF0C(VecPtr* self, const int* val) {
+    if (!(self->capacity > self->last)) {
+        fn_8023E034(self, static_cast<unsigned int>(((char*)self->last - (char*)self->first) / 4 + 1));
+    }
+    ::new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) int(*val);
+    self->last = (char*)self->last + 4;
 }
 }
 
@@ -624,8 +632,19 @@ void fn_8023EF0C() {
 
 extern "C" {
 // 0x8023F044 (52 bytes): fn_8023F044
-void fn_8023F044() {
-    // Subsystem routine
+struct LinkNode { LinkNode* next; LinkNode* prev; void* extra; };
+void fn_8023F044(LinkNode* self, LinkNode* arg) {
+    self->extra = arg;
+    self->prev = 0;
+    self->next = self->prev;
+    if (arg == 0) {
+        return;
+    }
+    LinkNode* nxt = arg->next;
+    arg->next = self;
+    self->next = nxt;
+    self->prev = nxt->prev;
+    nxt->prev = self;
 }
 }
 
@@ -670,8 +689,14 @@ void fn_8023FBA8() {
 
 extern "C" {
 // 0x8023FCF0 (56 bytes): fn_8023FCF0
-void fn_8023FCF0() {
-    // Subsystem routine
+void fn_8023FCF0(VecPtr* self) {
+    unsigned int n = static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 4);
+    if (n == 0) {
+        return;
+    }
+    self->last = (char*)self->last - n * 16;
+    do {
+    } while (--n);
 }
 }
 
@@ -731,8 +756,17 @@ void fn_80241824() {
 
 extern "C" {
 // 0x802418D8 (108 bytes): fn_802418D8
-void fn_802418D8() {
-    // Subsystem routine
+void fn_802418D8(VecPtr* self, unsigned int flag) {
+    fn_8023FCF0(self);
+    void* p = self->first;
+    if (x_std::x_std_deallocator_function) {
+        x_std::x_std_deallocator_function(p);
+    } else if (p) {
+        delete[] reinterpret_cast<char*>(p);
+    }
+    if (flag & 1) {
+        delete self;
+    }
 }
 }
 
@@ -796,15 +830,24 @@ void fn_802421E0() {
 
 extern "C" {
 // 0x802428C4 (32 bytes): fn_802428C4
-void fn_802428C4() {
-    // Subsystem routine
+void fn_802428C4(int* dst, int* end, const int* src) {
+    while (dst != end) {
+        *dst = *src;
+        ++dst;
+    }
 }
 }
 
 extern "C" {
 // 0x80242934 (56 bytes): fn_80242934
-void fn_80242934() {
-    // Subsystem routine
+void fn_80242934(VecPtr* self) {
+    unsigned int n = static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 2);
+    if (n == 0) {
+        return;
+    }
+    self->last = (char*)self->last - n * 4;
+    do {
+    } while (--n);
 }
 }
 
@@ -951,8 +994,17 @@ void fn_80244230() {
 
 extern "C" {
 // 0x802442F8 (44 bytes): fn_802442F8
-void fn_802442F8() {
-    // Subsystem routine
+struct Node12 { void* f0; void* f4; void* f8; };
+struct ListTail { void* f0; void* f4; Node12* tail; };
+void fn_802442F8(ListTail* self) {
+    void* old_tail = self->tail;
+    self->tail = (Node12*)((char*)old_tail - 12);
+    if (self->tail->f8 == 0) {
+        return;
+    }
+    Node12* prev = (Node12*)((char*)old_tail - 12);
+    prev->f4 = self->tail->f4;
+    ((Node12*)self->tail->f4)->f0 = prev;
 }
 }
 
@@ -1055,8 +1107,14 @@ void fn_80244F2C() {
 
 extern "C" {
 // 0x80244F5C (40 bytes): fn_80244F5C
-void fn_80244F5C() {
-    // Subsystem routine
+void fn_80244F5C(LinkNode* self, LinkNode* arg) {
+    if (self->next != 0) {
+        self->next->prev = arg;
+    }
+    void* zero = 0;
+    arg->prev = (LinkNode*)zero;
+    arg->next = self->next;
+    self->next = arg;
 }
 }
 
@@ -1064,8 +1122,8 @@ void fn_80244F5C() {
 
 extern "C" {
 // 0x80244F94 (12 bytes): fn_80244F94
-void fn_80244F94() {
-    // Subsystem routine
+void fn_80244F94(void** self, void* arg) {
+    *self = (char*)arg + 8;
 }
 }
 
@@ -1117,15 +1175,17 @@ void fn_80245294() {
 
 extern "C" {
 // 0x802454E8 (12 bytes): fn_802454E8
-void fn_802454E8() {
-    // Subsystem routine
+void* fn_802454E8(void* self) {
+    return *(void**)((char*)*(void**)((char*)self + 4) + 4);
 }
 }
 
 extern "C" {
 // 0x802454F4 (12 bytes): fn_802454F4
-void fn_802454F4() {
-    // Subsystem routine
+struct FloatPair { float a; float b; };
+void fn_802454F4(FloatPair* self, float a, float b) {
+    self->a = a;
+    self->b = b;
 }
 }
 
@@ -1153,8 +1213,9 @@ void quaternion::Negate() {
 
 extern "C" {
 // 0x802458B4 (20 bytes): fn_802458B4
-void fn_802458B4() {
-    // Subsystem routine
+struct TwoInts { int b; int a; void zero() { void* p = this; *(int*)((char*)p + 4) = 0; *(int*)p = 0; } };
+void fn_802458B4(TwoInts* self) {
+    self->zero();
 }
 }
 
@@ -1167,8 +1228,8 @@ void fn_802458C8() {
 
 extern "C" {
 // 0x80245974 (20 bytes): fn_80245974
-void fn_80245974() {
-    // Subsystem routine
+void fn_80245974(TwoInts* self) {
+    self->zero();
 }
 }
 
@@ -1223,15 +1284,17 @@ void fn_80246160() {
 
 extern "C" {
 // 0x802461C4 (60 bytes): fn_802461C4
-void fn_802461C4() {
-    // Subsystem routine
+int fn_800ACD94(const char*, const void*);
+bool fn_802461C4(const char* name, const void* self) {
+    return fn_800ACD94(name, self) != -1;
 }
 }
 
 extern "C" {
 // 0x80246228 (56 bytes): fn_80246228
-void fn_80246228() {
-    // Subsystem routine
+void fn_0x80227458(VecPtr*, unsigned int, unsigned int);
+void fn_80246228(VecPtr* self) {
+    fn_0x80227458(self, 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
 }
 }
 
