@@ -724,6 +724,7 @@ inline void AddMicrophone(Vector<Microphone*>& microphones, Microphone* micropho
 struct CameraReverseIterator {
     Camera** position;
     CameraReverseIterator() : position(0) {}
+    CameraReverseIterator(Camera** newPosition) : position(newPosition) {}
     Camera* operator*() const { return *(position - 1); }
     CameraReverseIterator& operator++() {
         --position;
@@ -2419,13 +2420,13 @@ void fn_8004F6CC(Level* level, float fraction) {
         int minutes = seconds / clock->secondsPerMinute;
         seconds %= clock->secondsPerMinute;
         for (; minutes; --minutes) {
-            ClockTime before = clock->time;
+            ClockTime before = clock->Time();
             fn_800B2DA0(clock, backwards ? -1 : 1);
             fn_8004F94C(level, &before);
         }
         if (seconds > 0) {
             float step = seconds;
-            ClockTime before = clock->time;
+            ClockTime before = clock->Time();
             if (backwards)
                 step = -step;
             if (fn_800B2C2C(clock, step) > 1)

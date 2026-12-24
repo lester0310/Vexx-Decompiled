@@ -505,7 +505,8 @@ struct GeneralClock {
     int word12;
     ClockTime time;                 // 16
     int SecondsPerDay() const { return secondsPerMinute * minutesPerHour * hoursPerDay; }
-    int Now() const { return time.Seconds(secondsPerMinute, minutesPerHour); }
+    int Now() const { return (int)time.seconds + secondsPerMinute * (time.minutes + minutesPerHour * time.hours); }
+    const ClockTime& Time() const { return time; }
 };
 struct SimpleTaskBase { char pad0[12]; int done; };
 struct SimpleTask : SimpleTaskBase {
