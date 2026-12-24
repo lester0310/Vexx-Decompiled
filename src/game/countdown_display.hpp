@@ -60,19 +60,6 @@ struct CTextParams {
     int word60;
 
     CTextParams() { flags = 37; }
-    void SetScale(float x_, float y_) {
-        scaleX = x_;
-        scaleY = y_;
-        flags |= 4;
-    }
-    void SetFont(void* font_) {
-        font = font_;
-        flags |= 32;
-    }
-    void SetColor(const Color& color_) {
-        color = color_;
-        flags |= 1;
-    }
 };
 
 struct CFontMetrics {
@@ -141,6 +128,13 @@ struct CScreenSprite : CScreenSpriteBase {
         }
     }
 };
+
+inline bool IsFound(const char* place) {
+    bool is = true;
+    if (!place)
+        is = false;
+    return is;
+}
 
 inline float Blend(float from, float to, float part) {
     float way = (1.0f - x_cos__Ff(part * 3.1415927f)) * 0.5f;

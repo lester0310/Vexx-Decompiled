@@ -220,7 +220,7 @@ int sym_CCountdownDisplay_BuildText(CCountdownDisplay* self, char* text) {
     if (self->format.decimals > 0 && x_strlen__FPCc(text) <= 2) {
         *out++ = '.';
         float rest = self->time - (float)number;
-        for (int i = 0; i < self->format.decimals; i++) {
+        for (int i = self->format.decimals; i > 0; i--) {
             rest *= 10.0f;
             int digit = (int)rest;
             rest -= (float)digit;
@@ -234,14 +234,10 @@ int sym_CCountdownDisplay_BuildText(CCountdownDisplay* self, char* text) {
 // 0x801E7924 (1092 bytes)
 void fn_801E7924(CCountdownDisplay* self, const char* string) {
     CFont* font = _g_Game->fonts->fonts[1];
-    int hasPoint = 1;
     const char* point = x_strchr__FPCcc(string, '.');
-    if (!point)
-        hasPoint = 0;
+    bool hasPoint = IsFound(point);
     const char* end = string + x_strlen__FPCc(string);
-    const char* split = end;
-    if (hasPoint)
-        split = point;
+    const char* split = hasPoint ? point : end;
     float scale;
     if (self->pulse <= 0.0f)
         scale = 1.0f;
@@ -262,16 +258,14 @@ void fn_801E7924(CCountdownDisplay* self, const char* string) {
     float colonStep = self->pointWidth * 0.7f * scaleX;
     float top = height * 0.9f - font->metrics->lineHeight * scaleY;
     CTextParams params;
-    params.SetScale(scaleX, scaleY);
-    params.SetFont(self->level);
+    params.font = self->level;
+    params.scaleX = scaleX;
+    params.scaleY = scaleY;
     for (int pass = 1; pass <= 2; pass++) {
         char text[2];
         text[1] = 0;
         float x = width * 0.9f;
-        if (pass == 1)
-            params.SetColor(Color(0, 0, 0));
-        else
-            params.SetColor(Color(255, 255, 255));
+        params.color = pass == 1 ? Color(0, 0, 0) : Color(255, 255, 255);
         params.color.a = (unsigned char)(self->alpha * 255.99f);
         const char* p;
         for (p = end - 1; p > split; p--) {
@@ -288,8 +282,8 @@ void fn_801E7924(CCountdownDisplay* self, const char* string) {
             x -= c == ':' ? colonStep * 0.5f : 0.0f;
         }
         if (hasPoint) {
-            x -= pointStep;
             text[0] = '.';
+            x -= pointStep;
             params.x = x;
             params.y = top;
             if (pass == 1) {
