@@ -1097,25 +1097,23 @@ void fn_800C898C(const CActor& actor, CShadowMesh* mesh, const vector3& position
 // CActor::RenderShadow
 void fn_800C8D08(CActor* self, float distance) {
     CGame* game = _g_Game;
-    CActorShadow* shadow = self->Shadow();
+    CActorShadow* shadow = self->HasShadow();
     CCollision collision;
-    vector3 down(0.0f, -shadow->height, 0.0f);
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            self->level, collision, self, 258, self->position, down, 0.0f)) {
+            self->level, collision, self, 258, self->position, vector3(0.0f, -shadow->height, 0.0f), 0.0f)) {
         vector3 point = SourcePosition__10CCollisionCFv(&collision);
         point.y += 0.02f;
         float scale = max__H1Zf_5x_stdRCX01T1_RCX01(collision.fraction * (shadow->strength - 1.0f) + 1.0f, 0.0f);
-        float width = shadow->length * scale * self->size.z;
         float length = shadow->width * scale * self->size.x;
+        float width = shadow->length * scale * self->size.z;
         CShadowMesh* mesh = game->ShadowMesh(0);
         if (mesh) {
             float alpha = game->alpha;
             int faded = 0;
-            float start = game->drawing->shadowFadeStart;
-            float end = game->drawing->shadowDistance;
-            if (distance > start && start < end) {
+            const CGameSettings* settings = game->drawing;
+            if (distance > settings->shadowFadeStart && settings->shadowFadeStart < settings->shadowDistance) {
                 faded = 1;
-                game->SetAlpha(1.0f - (distance - start) / (end - start));
+                game->SetAlpha(1.0f - (distance - settings->shadowFadeStart) / (settings->shadowDistance - settings->shadowFadeStart));
             }
             fn_800C898C(*self, mesh, point, &collision, length, width);
             if (faded) game->SetAlpha(alpha);
