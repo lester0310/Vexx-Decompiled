@@ -18,8 +18,8 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] text_file | 99.7% | 28/29 fn | 7.4 KB | next: `fn_800B0C98` 96.7% (724 B) | PS2 name: `CTextFile::ZS_GetString` (high)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] intersection | 98.6% | 14/15 fn | 9.6 KB | next: `fn_800B5188` 85.1% (952 B) | PS2 name: `Intersection::MovingPointCollidesWithSphere` (high)
+- [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
-- [ ] engine_camera_mesh_transform_suite | 59.4% | 156/198 fn | 28.9 KB | next: `Reduce__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>Fv` 42.2% (216 B)
 - [ ] enemies_cghost_cyabuguard_combat | 29.1% | 63/96 fn | 10.1 KB | next: `fn_801E3A18` 64.1% (68 B)
 - [ ] enemies_csliph_ctiktok_combat | 22.3% | 56/85 fn | 6.6 KB | next: `fn_801E0F0C` 4.3% (92 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery

@@ -28,9 +28,13 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
 - 2026-12-23: `fn_8023F044` (52 B): LinkNode insert. `FAIL 11/13 first@0174` (store order).
 - 2026-12-23: `fn_8023EF0C` (112 B): vector push_back for ints. `FAIL size 124/112` (reserve form).
 
-- 2026-12-24: 93 to 156 of 198 (instructions compared one by one). One cause blocked 27 functions: `clear()` must call the general
+- 2026-12-24: 93 to 168 of 198 (instructions compared one by one). One cause blocked 27 functions: `clear()` must call the general
   `erase(index, count)` body of `x_vector.hpp`, and `insert` needs the body from there too. The blockers below about cleared vectors and two-field
   structs are solved. Item types are only known by size.
+- 2026-12-24: near: `fn_80245D54`, `fn_80245EBC`, `fn_80245FC0` (one shape, 13 of 65 instructions differ: retail keeps `handle` and the new list node in
+  different saved registers), `fn_8024335C` (removal of a value from a list; the comparison of iterators in retail goes through a 0/1 value in `cr7`), and
+  `Reduce`, which has the same comparison. Not written: resizing with an element that holds strings (`fn_8023F1C8`, `fn_80241CFC`), `fn_80243278`,
+  `fn_8024342C`, `fn_802438DC`, `fn_802458C8`, `fn_80245BF4` (bit reader) and the longer ones.
 
 ## Blockers
 
