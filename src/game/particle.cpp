@@ -1513,7 +1513,14 @@ int lbl_802A6264 = 0;
 // INFERRED: the name, and that RenderOne only forwards to this function. Retail shows that the body stands before Render: its two strings
 // come before the constants of Render, and it calls Rotate2D, Align and CameraPosition, which the compiler expands once it knows them.
 // RenderOne itself comes after them.
-static inline void RenderParticle(CParticle* particle, matrix4& matrix) {
+// Approved exception (see AGENTS.md): the original linker removed the separate copy of this function, which nothing called, but kept its
+// constants (0x8026540C). The attribute puts that copy in a section that tools/symfix.py removes after compiling. The game uses the
+// expanded copies. A port leaves MATCHING_BUILD undefined and keeps the function.
+#ifdef MATCHING_BUILD
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+void RenderParticle(CParticle* particle, matrix4& matrix) STRIPPED_BY_LINKER;
+#endif
+inline void RenderParticle(CParticle* particle, matrix4& matrix) {
     ++particle->m_pSystem->m_Rendered;
     if (particle->m_pDef->IsShared())
         ++particle->m_pSystem->m_RenderedShared;
@@ -1758,10 +1765,17 @@ inline void CParticle::Align(matrix4& result, const matrix4& base) {
     }
 }
 
+// INFERRED: the name and the body. Retail shows only that a second removed function used the constant 1.0 (0x80265424). Same exception as
+// RenderParticle.
+#ifdef MATCHING_BUILD
+bool DiffersFromOne(float value) STRIPPED_BY_LINKER;
+#endif
+inline bool DiffersFromOne(float value) { return value != 1.0f; }
+
 inline void CParticle::AlignCamera(matrix4& result, const matrix4& base) {
     const vector3& position = base.GetTranslation();
     const matrix4& camera = m_pSystem->m_Camera;
-    if (m_pDef->IsSet(0x20000) && (IsNotOne(Scale().x) || IsNotOne(Scale().y) || IsNotOne(Scale().z))) {
+    if (m_pDef->IsSet(0x20000) && (DiffersFromOne(Scale().x) || DiffersFromOne(Scale().y) || DiffersFromOne(Scale().z))) {
         vector3 scale = m_Scale;
         result.m[0][0] = -camera.m[0][0] * scale.x;
         result.m[0][1] = -camera.m[0][1] * scale.x;

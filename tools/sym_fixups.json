@@ -8388,6 +8388,11 @@
   [
    "size__C10MatrixList",
    "CPartDef::GetAlign"
+  ],
+  [
+   ".stripped",
+   "",
+   "stripped"
   ]
  ],
  "swoosh_definition.o": [
