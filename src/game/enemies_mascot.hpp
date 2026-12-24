@@ -291,6 +291,12 @@ struct IntList {
     int& operator[](int index) const { return first[index]; }
     int* begin() const { return first; }
     int* end() const { return last; }
+
+    struct Iterator {
+        int* p;
+        Iterator() {}
+        Iterator(int* q) : p(q) {}
+    };
 };
 
 struct PadUser {

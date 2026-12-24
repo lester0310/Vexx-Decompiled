@@ -548,21 +548,22 @@ void fn_801EF80C() {
 int fn_801EF838(PadOpponent* self, int& jumps) {
     PadGame* game = sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(self);
     ClimbingPlayer* player = self->player;
+    PadBoard* board = game->board;
     int from = game->padOfPlayer[player->number];
-    PadList& pads = game->board->pads;
     if (from < 0)
         return -1;
-    if (self->pad >= 0 && pads[self->pad].actor->isOn && from != self->pad)
+    if (self->pad >= 0 && board->pads[self->pad].actor->isOn && from != self->pad)
         return self->pad;
     int freeCount = 0, usedCount = 0;
-    int* end = pads[from].neighbours.end();
-    for (int* near = pads[from].neighbours.begin(); near != end; ++near) {
-        int number = *near;
-        PadUser* user = pads[number].user;
-        if (pads[number].actor->isOn && (!user || !user->IsStanding()))
-            self->freePads[freeCount++] = number;
+    int* near;
+    IntList::Iterator end;
+    end.p = board->pads[from].neighbours.end();
+    for (near = board->pads[from].neighbours.begin(); near != end.p; ++near) {
+        PadUser* user = board->pads[*near].user;
+        if (board->pads[*near].actor->isOn && (!user || !user->IsStanding()))
+            self->freePads[freeCount++] = *near;
         else
-            self->usedPads[usedCount++] = number;
+            self->usedPads[usedCount++] = *near;
     }
     if (freeCount > 0) {
         int best = -1;
@@ -571,9 +572,9 @@ int fn_801EF838(PadOpponent* self, int& jumps) {
             int number = self->freePads[i];
             if (best < 0) {
                 best = number;
-                bestAngle = distance(fn_800D5650(player, pads[best].actor));
+                bestAngle = distance(fn_800D5650(player, board->pads[best].actor));
             } else {
-                float angle = distance(fn_800D5650(player, pads[number].actor));
+                float angle = distance(fn_800D5650(player, board->pads[number].actor));
                 if (angle < bestAngle) {
                     best = number;
                     bestAngle = angle;
@@ -584,10 +585,10 @@ int fn_801EF838(PadOpponent* self, int& jumps) {
     }
     for (int i = 0; i < usedCount; i++) {
         int number = self->usedPads[i];
-        int* end = pads[number].neighbours.end();
-        for (int* near = pads[number].neighbours.begin(); near != end; ++near) {
-            if (from != *near && pads[*near].actor->isOn && !pads[*near].user &&
-                FlatDistance(pads[from].actor->position, pads[*near].actor->position) < 9.1f) {
+        int* end = board->pads[number].neighbours.end();
+        for (near = board->pads[number].neighbours.begin(); near != end; ++near) {
+            if (from != *near && board->pads[*near].actor->isOn && !board->pads[*near].user &&
+                FlatDistance(board->pads[from].actor->position, board->pads[*near].actor->position) < 9.1f) {
                 jumps = 1;
                 return *near;
             }
