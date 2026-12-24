@@ -110,7 +110,7 @@ void CActor::Initialize() {
     m_vector196.SetAll(0.0f);
     m_vector208.SetAll(0.0f);
     m_vector220.Set(0.0f, 0.0f, 0.0f);
-    m_vector232.Set(0.0f, 0.0f, 0.0f);
+    m_orientation.Set(0.0f, 0.0f, 0.0f);
     m_world.Identity();
     m_inverseWorld.Identity();
     ForceRefresh();
@@ -205,10 +205,72 @@ void CActor::AddComplexCollisionGeometry() {
     }
 }
 
-extern "C" {
 // 0x800BACE8 (2876 bytes): fn_800BACE8
-void fn_800BACE8() {
-}
+void CActor::RecomputeMatrices(const matrix4* parent) const {
+    if (m_isMatrixOld & kScaled) {
+        if (m_scale.x == 1.0f && m_scale.y == 1.0f && m_scale.z == 1.0f)
+            m_matrixFlags &= ~kScaled;
+        else
+            m_matrixFlags |= kScaled;
+    }
+    if (m_isMatrixOld & kRotated) {
+        if (m_rotation.m_isQuaternion) {
+            const quaternion& rotation = m_rotation.CopyOfQuaternion();
+            if (rotation.w == 1.0f && rotation.x == 0.0f && rotation.y == 0.0f && rotation.z == 0.0f)
+                m_matrixFlags &= ~kRotated;
+            else
+                m_matrixFlags |= kRotated;
+        } else {
+            vector3& angles = m_rotation.m_angles;
+            angles.x = x_ModAngle__Ff(angles.x);
+            angles.y = x_ModAngle__Ff(angles.y);
+            angles.z = x_ModAngle__Ff(angles.z);
+            if (angles.y == 0.0f && angles.x == 0.0f && angles.z == 0.0f)
+                m_matrixFlags &= ~kRotated;
+            else
+                m_matrixFlags |= kRotated;
+        }
+    }
+    if (m_isMatrixOld & kOriented) {
+        if (m_orientation.x == 0.0f && m_orientation.y == 0.0f && m_orientation.z == 0.0f)
+            m_matrixFlags &= ~kOriented;
+        else
+            m_matrixFlags |= kOriented;
+    }
+    {
+        matrix4 matrix;
+        matrix.Identity();
+        matrix.Scale(m_scale);
+        if (m_matrixFlags & kRotated) {
+            if (!m_rotation.m_isQuaternion) {
+                matrix4 rotation;
+                rotation.SetupEulerRotate(m_rotation.m_angles);
+                matrix.PreMultiply(rotation);
+            } else {
+                matrix4 rotation;
+                rotation.SetupRotate(m_rotation.m_quaternion);
+                matrix.PreMultiply(rotation);
+            }
+        }
+        if (m_matrixFlags & kOriented) {
+            matrix4 rotation;
+            rotation.SetupEulerRotate(m_orientation);
+            matrix.PreMultiply(rotation);
+        }
+        matrix.SetTranslation(m_sphere.m_center);
+        if (parent == 0)
+            m_world = matrix;
+        else {
+            m_world = *parent;
+            m_world *= matrix;
+        }
+    }
+    m_inverseWorld = m_world;
+    m_inverseWorld.InvertSRT();
+    m_isMatrixOld = 0;
+    unsigned int count = m_children.Count();
+    for (unsigned int i = 0; i < count; i++)
+        Child(i)->RecomputeMatrices(&m_world);
 }
 
 // 0x800BB824 (832 bytes): fn_800BB824

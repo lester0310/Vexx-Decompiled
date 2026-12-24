@@ -8,6 +8,7 @@
 extern "C" {
 float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
+float x_ModAngle__Ff(float angle);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 int x_memcmp__FPCvT0i(const void* a, const void* b, int size);
 }
@@ -94,6 +95,66 @@ struct matrix4 {
         M[0][1] = M[0][2] = M[0][3] = M[1][0] = M[1][2] = M[1][3] = M[2][0] = M[2][1] = M[2][3] = M[3][0] = M[3][1] = M[3][2] = 0.0f;
         M[0][0] = M[1][1] = M[2][2] = M[3][3] = 1.0f;
     }
+    void ClearTranslation() {
+        M[0][3] = M[1][3] = M[2][3] = M[3][0] = M[3][1] = M[3][2] = 0.0f;
+        M[3][3] = 1.0f;
+    }
+    void SetTranslation(const vector3& v) {
+        M[3][0] = v.x;
+        M[3][1] = v.y;
+        M[3][2] = v.z;
+    }
+    void Scale(const vector3& scale) {
+        M[0][0] *= scale.x;
+        M[0][1] *= scale.y;
+        M[0][2] *= scale.z;
+        M[1][0] *= scale.x;
+        M[1][1] *= scale.y;
+        M[1][2] *= scale.z;
+        M[2][0] *= scale.x;
+        M[2][1] *= scale.y;
+        M[2][2] *= scale.z;
+        M[3][0] *= scale.x;
+        M[3][1] *= scale.y;
+        M[3][2] *= scale.z;
+    }
+    void SetupEulerRotate(const vector3& angles) {
+        float sx, cx, sy, cy, sz, cz;
+        x_sincos__FfRfRf(angles.x, sx, cx);
+        x_sincos__FfRfRf(angles.y, sy, cy);
+        x_sincos__FfRfRf(angles.z, sz, cz);
+        float sxsz = sx * sz;
+        float sxcz = sx * cz;
+        M[0][0] = cy * cz + sy * sxsz;
+        M[0][1] = cx * sz;
+        M[0][2] = cy * sxsz - sy * cz;
+        M[1][0] = sy * sxcz - sz * cy;
+        M[1][1] = cx * cz;
+        M[1][2] = sy * sz + sxcz * cy;
+        M[2][0] = cx * sy;
+        M[2][1] = -sx;
+        M[2][2] = cx * cy;
+        ClearTranslation();
+    }
+    void SetupRotate(const quaternion& q) {
+        float x2 = 2.0f * q.x, y2 = 2.0f * q.y, z2 = 2.0f * q.z;
+        float xw = x2 * q.w, yw = y2 * q.w, zw = z2 * q.w;
+        float xx = x2 * q.x, xy = y2 * q.x, xz = z2 * q.x;
+        float yy = y2 * q.y, yz = z2 * q.y, zz = z2 * q.z;
+        M[0][0] = 1.0f - (yy + zz);
+        M[1][0] = xy - zw;
+        M[2][0] = xz + yw;
+        M[0][1] = xy + zw;
+        M[1][1] = 1.0f - (xx + zz);
+        M[2][1] = yz - xw;
+        M[0][2] = xz - yw;
+        M[1][2] = yz + xw;
+        M[2][2] = 1.0f - (xx + yy);
+        M[3][0] = M[3][1] = M[3][2] = M[0][3] = M[1][3] = M[2][3] = 0.0f;
+        M[3][3] = 1.0f;
+    }
+    inline matrix4& operator*=(const matrix4& other);
+    inline void PreMultiply(const matrix4& other);
     void Rotate(const vector3& v, vector3& out) const {
         float x = v.x, y = v.y, z = v.z;
         out.x = M[0][0] * x + M[1][0] * y + M[2][0] * z;
@@ -137,6 +198,19 @@ struct matrix4 {
         return true;
     }
 };
+
+extern "C" void fn_802213BC(matrix4* result, const matrix4* a, const matrix4* b);
+inline matrix4& matrix4::operator*=(const matrix4& other) {
+    matrix4 product;
+    fn_802213BC(&product, this, &other);
+    *this = product;
+    return *this;
+}
+inline void matrix4::PreMultiply(const matrix4& other) {
+    matrix4 product;
+    fn_802213BC(&product, &other, this);
+    *this = product;
+}
 
 class CActor;
 class CCollision;
@@ -590,6 +664,8 @@ struct CSchizoRotation {
         return m_angles;
     }
 
+    quaternion CopyOfQuaternion() const { return m_quaternion; }
+
     int m_isQuaternion;      // 0
     quaternion m_quaternion; // 4
     vector3 m_angles;        // 20
@@ -600,6 +676,7 @@ class CChildren {
 public:
     CChildren() : m_first(0), m_last(0), m_count(0) {}
     void clear(bool deletes) __asm__("fn_8023ECD0");
+    unsigned int Count() const { return m_count; }
     CActor* First() const { return m_count ? m_first : 0; }
 
     CActor* m_first;
@@ -626,7 +703,7 @@ struct OwnedParticles {
 class CActor : public SafePtrTarget {
 public:
     typedef void (*UpdateFunction)(CActor&, float);
-    enum MatrixFlags { kScaled = 1, kMoved = 8 };
+    enum MatrixFlags { kScaled = 1, kRotated = 2, kOriented = 4, kMoved = 8 };
 
     void Initialize();
     vector3 WorldPosition(const vector3& position) const;
@@ -642,6 +719,7 @@ public:
     vector3 YAxisInWorld() const;
     vector3 ZAxisInWorld() const;
     void AddComplexCollisionGeometry();
+    CActor* Child(unsigned int number) const __asm__("fn_800D2A54");
     void SetObjectToWorld(const matrix4& matrix);
     void SetHideTime(float time);
     void UpdatePath(float time);
@@ -774,7 +852,7 @@ public:
     CLevel* m_level;             // 88
     float m_value92, m_value96, m_value100;
     unsigned char m_byte104, m_byte105;
-    unsigned char m_matrixFlags; // 106
+    mutable unsigned char m_matrixFlags; // 106
     unsigned char m_byte107;
     unsigned char m_hasEnded;    // 108: the animation
     unsigned char m_byte109, m_byte110, m_byte111, m_byte112, m_byte113, m_byte114, m_byte115;
@@ -793,8 +871,8 @@ public:
     vector3 m_vector196;
     vector3 m_vector208;
     vector3 m_vector220;
-    vector3 m_vector232;
-    CSchizoRotation m_rotation;  // 244
+    vector3 m_orientation;       // 232: angles, turned after the rotation
+    mutable CSchizoRotation m_rotation;  // 244
     CPhysics* m_physics;         // 276
     OwnedPtr<CFloatingPhysics> m_floating; // 280
     vector3 m_move;              // 284: for the next update
@@ -802,8 +880,8 @@ public:
     ActorRef m_actor308;
     OwnedPtr<CAngularPhysics> m_angularPhysics; // 320
     OwnedPtr<CActorMode> m_mode; // 324
-    matrix4 m_world;             // 328
-    matrix4 m_inverseWorld;      // 392
+    mutable matrix4 m_world;     // 328
+    mutable matrix4 m_inverseWorld;      // 392
     int m_word456, m_word460;
     float m_value464;
     int m_word468;
