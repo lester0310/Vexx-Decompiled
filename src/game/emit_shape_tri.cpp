@@ -214,6 +214,7 @@ int fn_8008CBE8(CEmit* self, matrix4* mat) {
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
     unsigned int numPts = self->unk1E8->unkB8;
+    unsigned int pts = self->unk1E8->unkB8;
     int flag8 = fn_80234880(self->unk1E8, 8);
     const vector3& size = self->unk1E8->unk40;
 
@@ -235,7 +236,7 @@ int fn_8008CBE8(CEmit* self, matrix4* mat) {
             data->unk2C = radius;
         }
         if ((count % numPts) == 0) {
-            data->unk48 = RingCount(numPts, arc);
+            data->unk48 = RingCount(pts, arc);
             data->unk48 = (data->unk48 != 0) ? data->unk48 : 1u;
             data->unk54 = 0;
             data->unk44 = 0;
@@ -251,7 +252,7 @@ int fn_8008CBE8(CEmit* self, matrix4* mat) {
             data->unk28 += data->unk0C;
         } else {
             float ring = x_abs(x_sin(data->unk24));
-            data->unk48 = (unsigned int)(ring * x_sqrt((float)numPts * (12.566371f / arc)));
+            data->unk48 = (unsigned int)(ring * x_sqrt((float)pts * (12.566371f / arc)));
             data->unk48 = (data->unk48 != 0) ? data->unk48 : 1u;
             data->unk0C = 6.2831855f / (float)data->unk48;
             data->unk44 = 0;
@@ -289,6 +290,7 @@ void fn_8008D428(CEmit* self, matrix4* mat) {
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
     unsigned int numPts = self->unk1E8->unkB8;
+    unsigned int pts = self->unk1E8->unkB8;
     int isRandom = fn_80234880(self->unk1E8, 8);
     const vector3& size = self->unk1E8->unk40;
 
@@ -437,6 +439,11 @@ void AddChild__5CEmitFP9CParticle(CEmit* self, CParticle* child) {
     }
     self->children = child;
 }
+
+// String of the inline functions that wait for a resource; not used in this build.
+extern const char lbl_80263374[] = "Blocking on an async load for CRC=%x.\n";
+// No function here reads these: they belong to functions that the original linker removed.
+extern const float lbl_8026339C[2] = {-1.0f, 0.0f};
 
 // ShapeTri: a point inside the triangle
 void fn_8008DE30(CEmit* self, matrix4* mat) {

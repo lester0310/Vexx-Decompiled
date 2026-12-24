@@ -2064,7 +2064,8 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | Symptom | Lever | Example |
 |---|---|---|
 | All instructions match, but two loads swap registers or two stores next to a loop swap places, and no order of the statements helps | A store that the original made twice. The compiler drops one, but the order of the rest and the register choice keep the trace. Search: repeat each store of the block at each later place | `field2352` and `CSwing::Clear` in `player_portal_teleport` |
-| `li r4` and `mr r3` before a call are swapped | The return type of the callee. `int` against `void` changes the order of the arguments' moves, although nothing reads the result | `fn_8016A2E8` in `player_portal_teleport` |
+| `li r4` and `mr r3` before a call are swapped | The return type of the callee. `int` against `void` changes the order of the arguments' moves, although nothing reads the result | `fn_8016A2E8` in `player_portal_teleport`; `safe_ptr::link` returns `safe_ptr&` (constructor of `CEmit`) |
+| Only two registers are swapped, and one of them is a copy (`mr`) of a value that was just loaded | The original reads the member twice into two variables. A copy `b = a` gives the other assignment | `numPts` and `pts` in `fn_8008CBE8` |
 | `lis rX,-32728` without relocation, and later `lfs fY,-16212(rZ)` after `mflr`/`mfctr` | dtk cannot follow an address through LR or CTR. Add `ha` and `l` entries to `add_relocations` | same function |
 
 When a script counts differences, compare the total, not a shortened list: a list cut after 14 entries hid a wrong result here.

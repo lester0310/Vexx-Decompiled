@@ -12,7 +12,7 @@ public:
     safe_ptr(const safe_ptr &);
     ~safe_ptr();
     operator T *() const;
-    void link(T *actor);
+    safe_ptr &link(T *actor);
     safe_ptr &operator=(const safe_ptr &other);
 private:
     safe_ptr *link_0;

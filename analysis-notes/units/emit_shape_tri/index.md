@@ -1,9 +1,9 @@
 ---
 unit: game/emit_shape_tri
 symbol: emit_shape_tri
-status: pending
-score: 22/27
-updated: 2026-12-23
+status: matched
+score: 27/27
+updated: 2026-12-24
 levers: []
 ---
 
@@ -31,3 +31,5 @@ End of `CEmit`: the sphere and triangle shapes, the constructor and small method
 - 2026-12-24: 25/27, no new match. `fn_8008CBE8`: a second counter `unsigned int pts = numPts;` that is used only in one float conversion gives 528/528 instructions with
   only a register swap left (13 lines; retail keeps r26 for `== 0` and the float conversions, r31 for `/ unk48` and `% numPts`). `__ct__5CEmitFv`: 35/37; 120 orders of the
   statements and 12 forms of the link had no effect.
+- 2026-12-24 (later): 27/27, promoted with `.rodata` 0x80263328-0x802633B8. `fn_8008CBE8`: the number of points is read twice from the definition (`numPts` for the divisions, `pts` for the rest).
+  `__ct__5CEmitFv`: `safe_ptr::link` returns `safe_ptr&`, not `void`; the order of the arguments of a call depends on it. The shared `safe_ptr.hpp` now says so and the whole game still matches.

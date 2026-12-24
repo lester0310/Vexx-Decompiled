@@ -738,6 +738,7 @@ game/emit_shape_box_sphere.cpp:
 
 game/emit_shape_tri.cpp:
 	.text       start:0x8008CBE8 end:0x8008E0C0
+	.rodata     start:0x80263328 end:0x802633B8
 
 game/load_particle.cpp:
 	.text       start:0x8008E0C0 end:0x800946F4

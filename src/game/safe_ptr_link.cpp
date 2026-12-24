@@ -1,2 +1,2 @@
 #include "safe_ptr_link_impl.hpp"
-template void safe_ptr<CActor>::link(CActor *);
+template safe_ptr<CActor> &safe_ptr<CActor>::link(CActor *);

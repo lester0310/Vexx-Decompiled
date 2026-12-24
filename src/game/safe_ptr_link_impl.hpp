@@ -5,7 +5,7 @@
 #include <cstring>
 #endif
 
-template <class T> inline void safe_ptr<T>::link(T *actor)
+template <class T> inline safe_ptr<T> &safe_ptr<T>::link(T *actor)
 {
     if (target_8) {
         safe_ptr *first = link_0;
@@ -31,6 +31,7 @@ template <class T> inline void safe_ptr<T>::link(T *actor)
         link_4 = previous->link_4;
         previous->link_4 = this;
     }
+    return *this;
 }
 
 
