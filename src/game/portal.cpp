@@ -417,16 +417,16 @@ extern "C" void fn_800E3290(CPortal* self) {
     self->YFOV = self->XFOV = 60.0f;
     self->through.Identity();
     self->throughBack.Identity();
-    self->automaticFlags = 0;
     self->rotationThroughPortal = 0.0f;
     self->Status = 0;
     self->Mirror = 0;
     self->Snapshot = 0;
     self->XFOV = 0.0f;
     self->YFOV = 0.0f;
-    self->YResolution = 0;
     self->XResolution = 0;
+    self->YResolution = 0;
     self->automaticDistance = 0.0f;
+    self->automaticFlags = 0;
     self->automaticLow = 0.0f;
     self->automaticHigh = 0.0f;
 }
