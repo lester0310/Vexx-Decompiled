@@ -3,21 +3,29 @@
 
 struct CGame;
 struct CActorTree;
-struct CPlane { int word0; float x, y, z, distance; };
+struct CPlane { int word0; float x, y, z, distance; int word20, word24, word28, word32; };
 struct CSceneNode { char pad0[8]; void* planes; };              // INFERRED
 struct CSceneOwnerBase { char pad0[72]; };
 struct CSceneOwner : CSceneOwnerBase {                          // INFERRED
     virtual void V1(); virtual void V2(); virtual void V3();
     virtual const CSceneNode* Find(int key);                    // 4
 };
-struct CSceneTree { char pad0[12]; int key; CSceneOwner* owner; };  // INFERRED
+struct CSceneRendererBase { char pad0[88]; };
+struct CSceneRenderer : CSceneRendererBase {                    // INFERRED
+    VIRTUALS8(A)
+    virtual void EnablePlane(int, int);                         // 9
+    virtual void DisablePlane(int, int);                        // 10
+};
+struct CSceneTree { int word0; CSceneRenderer* renderer; int word8; int key; CSceneOwner* owner; };  // INFERRED
 struct CScene { char pad0[144]; CSceneTree* tree; };            // INFERRED
 struct CLevelBase {
     char pad0[44];
     const char* name;                                           // 44
     char pad48[124];
     CActorTree* actors;                                         // 172
-    char pad176[232];
+    char pad176[188];
+    CCamera* camera;                                            // 364, INFERRED: the camera that renders
+    char pad368[40];
     CScene* scene;                                              // 408
     char pad412[56];
     CPortalManager* portalManager;                              // 468
@@ -27,6 +35,8 @@ struct CLevel : CLevelBase {
     virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
     virtual void SetIsPortalTarget(int is);                     // 7
     virtual void HandlePortalOpening(CPortal* portal, const char* fileName);          // 8, INFERRED
+    virtual void V9();
+    virtual void Render(CCamera* camera);                       // 10, INFERRED
 };
 struct CLevelCreationInfo {
     String fileName;
@@ -689,6 +699,345 @@ inline vector3 operator-(const vector3& a, const vector3& b) {
 inline float DotProduct(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 extern "C" {
+}
+
+inline void matrix4::SetRotation(const radian3& angles) {
+    float sx, cx, sy, cy, sz, cz;
+    x_sincos__FfRfRf(angles.x, sx, cx);
+    x_sincos__FfRfRf(angles.y, sy, cy);
+    x_sincos__FfRfRf(angles.z, sz, cz);
+    float sxsz = sx * sz;
+    float sxcz = sx * cz;
+    rows[0][0] = cy * cz + sy * sxsz;
+    rows[0][1] = cx * sz;
+    rows[0][2] = cy * sxsz - sy * cz;
+    rows[1][0] = sy * sxcz - sz * cy;
+    rows[1][1] = cx * cz;
+    rows[1][2] = sy * sz + sxcz * cy;
+    rows[2][0] = cx * sy;
+    rows[2][1] = -sx;
+    rows[2][2] = cx * cy;
+    rows[0][3] = rows[1][3] = rows[2][3] = rows[3][0] = rows[3][1] = rows[3][2] = 0.0f;
+    rows[3][3] = 1.0f;
+}
+inline void matrix4::Rotate(const radian3& angles) {
+    matrix4 rotation;
+    rotation.SetRotation(angles);
+    *this = fn_802213BC(rotation, *this);
+}
+inline void matrix4::RotateX(float angle) {
+    if (angle != 0.0f) {
+        float sine, cosine;
+        x_sincos__FfRfRf(angle, sine, cosine);
+        matrix4 rotation;
+        rotation.rows[0][1] = rotation.rows[0][2] = rotation.rows[0][3] = rotation.rows[1][0] = rotation.rows[1][3] = rotation.rows[2][0] = rotation.rows[2][3] = rotation.rows[3][0] = rotation.rows[3][1] = rotation.rows[3][2] = 0.0f;
+        rotation.rows[0][0] = rotation.rows[3][3] = 1.0f;
+        rotation.rows[1][1] = cosine;
+        rotation.rows[2][1] = -sine;
+        rotation.rows[1][2] = sine;
+        rotation.rows[2][2] = cosine;
+        *this = fn_802213BC(rotation, *this);
+    }
+}
+typedef float ps_pair __attribute__((mode(PS)));
+// The product of two matrices, written with paired singles. INFERRED: the names.
+static inline const ps_pair* Pairs(const matrix4& m) { return reinterpret_cast<const ps_pair*>(&m); }
+struct PsMatrix : matrix4 {
+    PsMatrix() {}
+    PsMatrix(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3, ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps_pair* ps = reinterpret_cast<ps_pair*>(this);
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3; ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+    vector3 Transform(const vector3& p) const {
+        return vector3(rows[0][0] * p.x + rows[1][0] * p.y + rows[2][0] * p.z + rows[3][0],
+                       rows[0][1] * p.x + rows[1][1] * p.y + rows[2][1] * p.z + rows[3][1],
+                       rows[0][2] * p.x + rows[1][2] * p.y + rows[2][2] * p.z + rows[3][2]);
+    }
+};
+static inline PsMatrix Product(const matrix4& ma, const matrix4& mb) {
+    const ps_pair* a = Pairs(ma); const ps_pair* b = Pairs(mb);
+    return PsMatrix(
+        __builtin_ps_madds0(a[4], b[1], __builtin_ps_madds1(a[2], b[0], __builtin_ps_muls0(a[0], b[0]))),
+        __builtin_ps_madds0(a[5], b[1], __builtin_ps_madds1(a[3], b[0], __builtin_ps_muls0(a[1], b[0]))),
+        __builtin_ps_madds0(a[4], b[3], __builtin_ps_madds1(a[2], b[2], __builtin_ps_muls0(a[0], b[2]))),
+        __builtin_ps_madds0(a[5], b[3], __builtin_ps_madds1(a[3], b[2], __builtin_ps_muls0(a[1], b[2]))),
+        __builtin_ps_madds0(a[4], b[5], __builtin_ps_madds1(a[2], b[4], __builtin_ps_muls0(a[0], b[4]))),
+        __builtin_ps_madds0(a[5], b[5], __builtin_ps_madds1(a[3], b[4], __builtin_ps_muls0(a[1], b[4]))),
+        __builtin_ps_madds0(a[4], b[7], __builtin_ps_madds1(a[2], b[6], __builtin_ps_madds0(a[0], b[6], a[6]))),
+        __builtin_ps_madds0(a[5], b[7], __builtin_ps_madds1(a[3], b[6], __builtin_ps_madds0(a[1], b[6], a[7]))));
+}
+
+struct CFogManagerBase { char pad0[68]; };
+struct CFogManager : CFogManagerBase { virtual void V1(); virtual void V2(); virtual void Update(); };  // INFERRED
+struct CMaterial { int kind; };
+struct CGeometry { int word0; CMaterial* material; };
+extern "C" {
+extern CFogManager* _g_pFogManager;
+int snapshotInTextureRender();
+void* fn_800FAC78(CGeometry*);                                  // CGeometry::GetMaterial
+CSnapshotTexture* fn_80073E90(CMaterialManager*, void* material, int, int);     // INFERRED: the texture of a material
+void fn_801F467C(int* width, int* height);
+int VRAM_GetRenderTargetBitmapFormat__Fv();
+void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(CSnapshotTexture*, int format, int width, int height);
+void VRAM_RegisterRenderTarget__FR8x_bitmapi(CSnapshotTexture*, int);
+CSnapshotEffect* fn_801F4644(CSnapshotTexture*);                // CSnapshotEffect::Alloc
+void fn_800C812C(CActor*);
+void fn_800145E8(int);
+void fn_8004C7D0(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
+void fn_800517F8(CLevel*, CCamera*);                            // CLevel::EndRender
+int ENG_GetBackfaceWinding__Fv();
+void fn_800145D0(int);
+void fn_80014570(int, int);
+void GetRotations__6CActorCFP7radian3(const CActor*, radian3*);
+}
+inline radian3 operator-(const radian3& a, const radian3& b) { radian3 r; r = a; r.x -= b.x; r.y -= b.y; r.z -= b.z; return r; }
+inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline void Translate(matrix4& m, const vector3& v) { m.rows[3][0] += v.x; m.rows[3][1] += v.y; m.rows[3][2] += v.z; }
+inline vector3 Translation(const matrix4& m) { return vector3(m.rows[3][0], m.rows[3][1], m.rows[3][2]); }
+inline void PreTranslate(matrix4& m, const vector3& v) {
+    m.rows[3][0] += m.rows[0][0] * v.x + m.rows[1][0] * v.y + m.rows[2][0] * v.z;
+    m.rows[3][1] += m.rows[0][1] * v.x + m.rows[1][1] * v.y + m.rows[2][1] * v.z;
+    m.rows[3][2] += m.rows[0][2] * v.x + m.rows[1][2] * v.y + m.rows[2][2] * v.z;
+    m.rows[3][3] += m.rows[0][3] * v.x + m.rows[1][3] * v.y + m.rows[2][3] * v.z;
+}
+
+extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
+    void* targetPlanes = 0;
+    CSceneRenderer* targetRenderer = 0;
+    CSceneTree* tree = self->level->scene->tree;
+    CSceneRenderer* renderer = tree->renderer;
+    void* planes = tree->owner->Find(tree->key)->planes;
+    if (self->targets.size()) {
+        CLevel* level = __rf__17safe_ptrCFv(&self->targets.front())->level;
+        CScene* scene = level ? level->scene : 0;
+        if (scene) {
+            CSceneTree* targetTree = scene->tree;
+            targetRenderer = targetTree->renderer;
+            targetPlanes = targetTree->owner->Find(targetTree->key)->planes;
+        }
+    }
+    if (!planes && !targetPlanes && !self->Snapshot) {
+        x_printf__FPCce("PORTAL: ********************\n");
+        x_printf__FPCce("PORTAL:\n");
+        x_printf__FPCce("PORTAL: No Splitting Planes... bye...\n");
+        x_printf__FPCce("PORTAL:\n");
+        x_printf__FPCce("PORTAL: ********************\n");
+        return;
+    }
+    vector3 portalPosition;
+    vector3 savedPosition;
+    vector3 position = camera.Position();
+    portalPosition = self->position;
+    const CPlane* plane = 0;
+    camera.Inverse();
+    CView view = camera.view;
+    CView savedView = view;
+    savedPosition = camera.position;
+    matrix4 matrix;
+    view.GetMatrix(&matrix);
+    matrix4 savedMatrix = matrix;
+    CGeometry* geometry = reinterpret_cast<CGeometry*>(self->geometry);
+    if (self->Snapshot) {
+        if (geometry) {
+            if (!self->snapshot && self->targets.size()) {
+                x_printf__FPCce("Portal: *****************************************************\n");
+                if (snapshotInTextureRender() == 1 && geometry->material) {
+                    CSnapshotTexture* texture = fn_80073E90(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
+                    if (texture) {
+                        self->XResolution = texture->Width();
+                        self->YResolution = texture->Height();
+                    } else {
+                        x_printf__FPCce("Portal: Snapshot portal geometry has no texture\n");
+                        return;
+                    }
+                    x_printf__FPCce("Portal: Snapshot portal will render to texture (%ix%i)\n", self->XResolution, self->YResolution);
+                }
+                fn_801F467C(&self->XResolution, &self->YResolution);
+                self->snapshotTexture = new CSnapshotTexture;
+                SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(self->snapshotTexture, VRAM_GetRenderTargetBitmapFormat__Fv(), self->XResolution, self->YResolution);
+                x_printf__FPCce("Portal: Snapshot portal being created (%ix%i)\n", self->XResolution, self->YResolution);
+                VRAM_RegisterRenderTarget__FR8x_bitmapi(self->snapshotTexture, 0);
+                self->snapshot = fn_801F4644(self->snapshotTexture);
+                self->word656 = self->snapshot->Texture();
+                self->snapshot->isPortal = 1;
+                if (geometry) {
+                    CMaterial* material = geometry->material;
+                    if (material) {
+                        if (snapshotInTextureRender() == 1) {
+                            CSnapshotTexture* texture = fn_80073E90(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
+                            self->snapshot->SetBaseTexture(texture);
+                        }
+                        if (material->kind == 2) {
+                            self->word656 = self->snapshot->BlendedTexture();
+                            fn_800FAC34(geometry, self->word656);
+                        } else if (material->kind == 1) {
+                            self->word656 = self->snapshot->Texture();
+                            fn_800FAC34(geometry, self->word656);
+                        }
+                    }
+                    x_printf__FPCce("Portal: *****************************************************\n");
+                }
+                if (_g_pMaterialManager)
+                    CMaterialManager_DeferredPreRender(_g_pMaterialManager);
+                fn_800C812C(self);
+                if (_g_pMaterialManager)
+                    _g_pMaterialManager->DeferredRender(1, 1);
+            }
+            self->snapshot->BeginSnapshot();
+            if (self->targets.size()) {
+                vector3 targetPosition = __rf__17safe_ptrCFv(&self->targets.front())->Position();
+                radian3 angles;
+                GetRotations__6CActorCFP7radian3(__rf__17safe_ptrCFv(&self->targets.front()), &angles);
+                matrix4 targetMatrix;
+                targetMatrix.Identity();
+                targetMatrix.Rotate(angles);
+                if (_g_pFogManager) {
+                    _g_pFogManager->Update();
+                    fn_800145E8(1);
+                }
+                CView snapshotView;
+                CCamera* snapshotCamera = &self->snapshot->camera;
+                snapshotCamera->Inverse();
+                snapshotView = snapshotCamera->view;
+                snapshotView.SetViewport(0, 0, self->snapshotTexture->Width(), self->snapshotTexture->Height());
+                snapshotView.SetXFOV(self->XFOV);
+                snapshotView.SetPixelSize(snapshotView.CalculatePixelSizeForYFOV(self->YFOV));
+                snapshotView.SetMatrix(targetMatrix);
+                snapshotCamera->view = snapshotView;
+                SetPosition__6CActorFRC7vector3(snapshotCamera, targetPosition);
+                CCamera* savedCamera = self->level->camera;
+                self->level->camera = snapshotCamera;
+                snapshotCamera->renderKind = 3;
+                fn_8004C7D0(self->level, snapshotCamera);
+                self->snapshot->BeginRender();
+                fn_800517F8(self->level, snapshotCamera);
+                snapshotCamera->renderKind = 0;
+                if (_g_pFogManager)
+                    fn_800145E8(0);
+                self->level->camera = savedCamera;
+                fn_8004C7D0(self->level, &camera);
+            }
+            if (_g_pFogManager) {
+                _g_pFogManager->Update();
+                fn_800145E8(1);
+            }
+            SetRendered__6CActorFi(self, 1);
+            if (_g_pMaterialManager)
+                CMaterialManager_DeferredPreRender(_g_pMaterialManager);
+            self->snapshot->BeginGeometry();
+            fn_800C812C(self);
+            if (_g_pMaterialManager)
+                _g_pMaterialManager->DeferredRender(1, 1);
+            self->snapshot->EndGeometry();
+            SetRendered__6CActorFi(self, 0);
+            if (_g_pFogManager)
+                fn_800145E8(0);
+            self->snapshot->EndSnapshot();
+        }
+    } else if (self->Mirror) {
+        vector3 normal;
+        plane = fn_800FD0CC(planes, self->name);
+        if (plane) {
+            renderer->DisablePlane(plane->word24, plane->word32);
+            normal.x = plane->x;
+            normal.y = plane->y;
+            normal.z = plane->z;
+        } else {
+            x_printf__FPCce("PORTAL: Unable to find plane '%s'\n", self->name);
+        }
+        int winding = ENG_GetBackfaceWinding__Fv();
+        if (winding == 1)
+            fn_800145D0(2);
+        else if (winding == 2)
+            fn_800145D0(1);
+        fn_80014570(ENG_GetBackfaceWinding__Fv(), 1);
+        PsMatrix mirror;
+        fn_800E3870(mirror, portalPosition, normal);
+        vector3 mirrored;
+        mirrored = mirror.Transform(position);
+        Translate(matrix, savedPosition);
+        matrix = Product(mirror, matrix);
+        view.SetMatrix(matrix);
+        view.SetMatrixLocked(1);
+        camera.view = view;
+        camera.renderKind = 2;
+        CCamera* savedCamera = self->level->camera;
+        self->level->camera = &camera;
+        camera.SetPortalPosition(mirrored);
+        fn_8004C7D0(self->level, &camera);
+        self->level->Render(&camera);
+        fn_800517F8(self->level, &camera);
+        camera.renderKind = 0;
+        camera.SetPortalPosition(vector3(0.0f, 0.0f, 0.0f));
+        self->level->camera = savedCamera;
+        savedView.SetMatrix(savedMatrix);
+        camera.view = savedView;
+        SetPosition__6CActorFRC7vector3(&camera, position);
+        fn_8004C7D0(self->level, &camera);
+        fn_800145D0(winding);
+        fn_80014570(ENG_GetBackfaceWinding__Fv(), 1);
+        if (plane)
+            renderer->EnablePlane(plane->word24, plane->word32);
+    } else {
+        if (targetPlanes)
+            plane = fn_800FD0CC(targetPlanes, __rf__17safe_ptrCFv(&self->targets.front())->name);
+        if (plane && targetRenderer)
+            targetRenderer->DisablePlane(plane->word24, plane->word32);
+        radian3 turn;
+        vector3 newPosition;
+        vector3 targetPosition = __rf__17safe_ptrCFv(&self->targets.front())->Position();
+        radian3 angles;
+        radian3 targetAngles;
+        radian3 cameraAngles;
+        GetRotations__6CActorCFP7radian3(__rf__17safe_ptrCFv(&self->targets.front()), &targetAngles);
+        GetRotations__6CActorCFP7radian3(self, &angles);
+        GetRotations__6CActorCFP7radian3(&camera, &cameraAngles);
+        turn = targetAngles;
+        turn.x -= angles.x;
+        turn.y -= angles.y;
+        turn.z -= angles.z;
+        PsMatrix through;
+        PsMatrix half;
+        PsMatrix pitch;
+        half.Identity();
+        half.RotateY(3.1415927f);
+        pitch.Identity();
+        pitch.RotateX(cameraAngles.x);
+        through.Identity();
+        through.Rotate(turn);
+        through *= half;
+        PreTranslate(through, vector3(savedPosition.x - portalPosition.x, savedPosition.y - portalPosition.y, savedPosition.z - portalPosition.z));
+        newPosition = targetPosition + Translation(through);
+        position = camera.position;
+        matrix.Rotate(turn);
+        matrix = Product(half, matrix);
+        view.SetMatrix(matrix);
+        camera.view = view;
+        SetPosition__6CActorFRC7vector3(&camera, newPosition);
+        CCamera* savedCamera = self->level->camera;
+        self->level->camera = &camera;
+        camera.renderKind = 1;
+        camera.SetPortalPosition(newPosition);
+        fn_8004C7D0(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
+        __rf__17safe_ptrCFv(&self->targets.front())->level->Render(&camera);
+        fn_800517F8(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
+        self->RigForCrossPortalActors();
+        fn_800E7D18(self->manager);
+        self->UnRigForCrossPortalActors();
+        camera.renderKind = 0;
+        camera.SetPortalPosition(vector3(0.0f, 0.0f, 0.0f));
+        self->level->camera = savedCamera;
+        savedView.SetMatrix(savedMatrix);
+        camera.view = savedView;
+        SetPosition__6CActorFRC7vector3(&camera, position);
+        fn_8004C7D0(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
+        fn_8004C7D0(self->level, &camera);
+    }
+    if (plane && targetRenderer)
+        targetRenderer->EnablePlane(plane->word24, plane->word32);
+}
+
+extern "C" {
 // CPortal::BuildThroughMatrices: the matrices that take a point through the portal and back.
 extern "C" void fn_800E56F4(CPortal* self) {
     CActor* target = self->Target();
@@ -860,33 +1209,6 @@ struct SortObject {
     int portal;
 };
 
-typedef float ps_pair __attribute__((mode(PS)));
-// The product of two matrices, written with paired singles. INFERRED: the names.
-static inline const ps_pair* Pairs(const matrix4& m) { return reinterpret_cast<const ps_pair*>(&m); }
-struct PsMatrix : matrix4 {
-    PsMatrix() {}
-    PsMatrix(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3, ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
-        ps_pair* ps = reinterpret_cast<ps_pair*>(this);
-        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3; ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
-    }
-    vector3 Transform(const vector3& p) const {
-        return vector3(rows[0][0] * p.x + rows[1][0] * p.y + rows[2][0] * p.z + rows[3][0],
-                       rows[0][1] * p.x + rows[1][1] * p.y + rows[2][1] * p.z + rows[3][1],
-                       rows[0][2] * p.x + rows[1][2] * p.y + rows[2][2] * p.z + rows[3][2]);
-    }
-};
-static inline PsMatrix Product(const matrix4& ma, const matrix4& mb) {
-    const ps_pair* a = Pairs(ma); const ps_pair* b = Pairs(mb);
-    return PsMatrix(
-        __builtin_ps_madds0(a[4], b[1], __builtin_ps_madds1(a[2], b[0], __builtin_ps_muls0(a[0], b[0]))),
-        __builtin_ps_madds0(a[5], b[1], __builtin_ps_madds1(a[3], b[0], __builtin_ps_muls0(a[1], b[0]))),
-        __builtin_ps_madds0(a[4], b[3], __builtin_ps_madds1(a[2], b[2], __builtin_ps_muls0(a[0], b[2]))),
-        __builtin_ps_madds0(a[5], b[3], __builtin_ps_madds1(a[3], b[2], __builtin_ps_muls0(a[1], b[2]))),
-        __builtin_ps_madds0(a[4], b[5], __builtin_ps_madds1(a[2], b[4], __builtin_ps_muls0(a[0], b[4]))),
-        __builtin_ps_madds0(a[5], b[5], __builtin_ps_madds1(a[3], b[4], __builtin_ps_muls0(a[1], b[4]))),
-        __builtin_ps_madds0(a[4], b[7], __builtin_ps_madds1(a[2], b[6], __builtin_ps_madds0(a[0], b[6], a[6]))),
-        __builtin_ps_madds0(a[5], b[7], __builtin_ps_madds1(a[3], b[6], __builtin_ps_madds0(a[1], b[6], a[7]))));
-}
 extern "C" { void sortReserve(Vector<SortObject>*, int); void sortPushBack(Vector<SortObject>*, const SortObject&); void sortClear(Vector<SortObject>*); }
 extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects);
 

@@ -24,7 +24,10 @@ struct matrix4 {
         rows[0][1] = rows[0][2] = rows[0][3] = rows[1][0] = rows[1][2] = rows[1][3] = rows[2][0] = rows[2][1] = rows[2][3] = rows[3][0] = rows[3][1] = rows[3][2] = 0.0f;
         rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
     }
+    void RotateX(float angle);
     void RotateY(float angle);
+    void SetRotation(const radian3& angles);
+    void Rotate(const radian3& angles);
     bool Invert();
     void operator*=(const matrix4& other);
 };
@@ -204,7 +207,15 @@ struct CActor : CActorBase {                                    // the pointer t
 // The view of a camera. INFERRED: only its size and its destructor are known here.
 struct CView {
     int words[110];
+    CView();
     ~CView();
+    void GetMatrix(matrix4* matrix) const __asm__("GetMatrix__C4viewP7matrix4");
+    void SetMatrix(const matrix4& matrix) __asm__("fn_8000F3B8");
+    void SetMatrixLocked(int locked) __asm__("SetMatrixLocked__4viewi");
+    void SetViewport(int left, int top, int right, int bottom) __asm__("SetViewport__4viewiiii");
+    void SetXFOV(float angle) __asm__("SetXFOV__4viewf");
+    void SetPixelSize(float size) __asm__("SetPixelSize__4viewf");
+    float CalculatePixelSizeForYFOV(float angle) const __asm__("CalculatePixelSizeForYFOV__C4viewf");
 };
 struct CCamera : CActor {
     CCamera(const char* type, const char* name, const char* values);
@@ -212,6 +223,10 @@ struct CCamera : CActor {
     virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
     int word612;
     CView view;                                                 // 616
+    char pad1056[16];
+    int renderKind;                                             // 1072, INFERRED: 1 through a portal, 2 mirror, 3 snapshot
+    vector3 portalPosition;                                     // 1076, INFERRED
+    void SetPortalPosition(vector3 position) { portalPosition = position; }
 };
 
 struct CPortalManagerHelper;
@@ -275,9 +290,41 @@ struct CNearbyActors : CNearbyActorList {
     CNearbyActors() : CNearbyActorList(Allocator()) {}
 };
 
+struct CSnapshotTexture;
+extern "C" void Reset__8x_bitmapFv(CSnapshotTexture*);
 struct CSnapshotEffectBase { char pad0[32]; };
-struct CSnapshotEffect : CSnapshotEffectBase { virtual ~CSnapshotEffect(); };
-struct CSnapshotTexture { ~CSnapshotTexture(); };
+struct CSnapshotEffectInterface : CSnapshotEffectBase {         // INFERRED: the names; the pointer to the virtual functions is at 32
+    virtual ~CSnapshotEffectInterface();                                 // 1
+    virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
+    virtual void BeginSnapshot();                               // 6
+    virtual void BeginRender();                                 // 7
+    virtual void EndSnapshot();                                 // 8
+    virtual int Texture();                                      // 9
+    virtual int BlendedTexture();                               // 10
+    virtual void BeginGeometry();                               // 11
+    virtual void EndGeometry();                                 // 12
+    virtual void SetBaseTexture(CSnapshotTexture* texture);     // 13
+};
+struct CSnapshotEffect : CSnapshotEffectInterface {
+    CSnapshotEffect();
+    virtual ~CSnapshotEffect();
+    int word36, word40;
+    int isPortal;                                               // 44, INFERRED
+    CCamera camera;                                             // 48
+};
+struct CSnapshotTexture {                                       // an x_bitmap
+    struct Info { int word0; short width, height; };
+    int word0;
+    Info* info;                                                 // 4
+    int word8, word12;
+    short width, height;                                        // 16
+    char pad20[11];
+    unsigned char hasInfo;                                      // 31
+    CSnapshotTexture() { Reset__8x_bitmapFv(this); }
+    ~CSnapshotTexture();
+    int Width() const { return hasInfo ? info->width : width; }
+    int Height() const { return hasInfo ? info->height : height; }
+};
 
 void clearTargets(Vector<ActorPtr>* targets) __asm__("fn_802439AC");
 void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("fn_8023F078");
