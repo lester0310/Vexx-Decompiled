@@ -470,7 +470,8 @@ int fn_801C7148(CreatureCore* self, float time) {
             way = ForwardInWorld__6CActorCFv(self);
         else {
             way = point;
-            Subtract(way, self->position);
+            const Vec3& position = self->position;
+            Subtract(way, position);
         }
         way.y *= self->speed;
         if (!animation || !AnimationHas(animation, 178))
@@ -482,7 +483,8 @@ int fn_801C7148(CreatureCore* self, float time) {
         if (!blocked) {
             float pace = self->ModeId() != 18 ? self->V124() : 4.0f;
             way *= pace * time * self->scale904 * self->pushScale;
-            Add(self->push, way);
+            Vec3& push = self->push;
+            Add(push, way);
         }
     }
     return 1;
