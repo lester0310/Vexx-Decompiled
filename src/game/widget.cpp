@@ -460,7 +460,7 @@ int x_strlen__FPCc(const char*);
 }
 // A color in one word, red in the low byte.
 struct PackedColor : ByteColor {
-    PackedColor(unsigned v) { r = v; g = v >> 8; b = v >> 16; a = v >> 24; }
+    PackedColor(unsigned v) { unsigned char w = v >> 24, z = v >> 16, y = v >> 8, x = v; a = w; b = z; g = y; r = x; }
 };
 inline void Parser::read(ByteColor& color) {
     unsigned packed;
@@ -884,9 +884,11 @@ void fn_800F11B8(Widget* self) {
         self->position.y = -0.5f;
         self->anchor.y = -0.5f;
     } else if (root && !self->in(0x400000)) {
-        self->position.x = (root->Scale().x * 0.5f + (self->left - root->left)) / root->Scale().x;
+        float dx = self->left - root->left + root->Scale().x * 0.5f;
+        float dy = -self->top - root->top + root->Scale().y * 0.5f;
+        self->position.x = dx / root->Scale().x;
         self->position.y = -0.5f;
-        self->anchor.x = (root->Scale().y * 0.5f + (-self->top - root->top)) / root->Scale().y;
+        self->anchor.x = dy / root->Scale().y;
         self->anchor.y = -0.5f;
     }
     self->width = 0.0f;
@@ -910,7 +912,8 @@ void fn_800F11B8(Widget* self) {
         self->width = size * self->shown.x;
     }
     else {
-        float right = self->x + fn_800F1C08(self, self->font).x;
+        Vector2 textSize = fn_800F1C08(self, self->font);
+        float right = self->x + textSize.x;
         for (Widget* child = self->first(); child; child = child->next) {
             if (child->active && !child->in(0x1000)) {
                 child->call()->finalize();
@@ -1169,10 +1172,11 @@ bool CWidget::ParseProperty(Parser* parser) {
     else if (fn_800827C4(&self->textId, parser, "w_tmf", "w_tmn")) parsed = true;
     else if (fn_80083B38(parser)) {
         if (fn_80083AB0(parser)) {
+            SubstitutionList& list = self->substitutions;
             Substitution* substitution = fn_80083A3C(__nw__FUi(16));
-            fn_80245528(&self->substitutions, &substitution);
-            fn_80083A60(self->substitutions.last[-1], parser);
-        } else if (self->substitutions.filled()) fn_80083A60(self->substitutions.last[-1], parser);
+            fn_80245528(&list, &substitution);
+            fn_80083A60(list.back(), parser);
+        } else { SubstitutionList& list = self->substitutions; if (list.any()) fn_80083A60(list.back(), parser); }
         parsed = true;
     } else if (parser->is("w_fon")) {
         self->style = fn_80124384(GAME->fontManager, parser->value());
