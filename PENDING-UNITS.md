@@ -15,7 +15,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] emit_shape_tri | 99.5% | 25/27 fn | 5.2 KB | next: `fn_8008CBE8` 99.5% (2.1 KB) | PS2 name: `CEmit::ShapeSphereEdge` (high) | blocked: register-schedule
 - [ ] part_def | 99.3% | 16/17 fn | 3.7 KB | next: `fn_800946F4` 97.7% (1.1 KB) | PS2 name: `CPartDef::CPartDef` (high) | blocked: cse-address
 - [ ] render_particle_table | 99.2% | 15/16 fn | 3.5 KB | next: `fn_800A5220` 88.8% (240 B) | PS2 name: `CRenderParticleTable::Render3DParticles` (high) | blocked: register-schedule
-- [ ] particle | 98.2% | 71/72 fn | 42.6 KB | next: `fn_8009F5E8` 66.7% (2.3 KB) | blocked: register-schedule
 - [ ] widget | 91.4% | 42/52 fn | 16.3 KB | next: `fn_800EF804` 98.8% (424 B) | PS2 name: `CWidget::Initialize` (high)
 - [ ] actor_grid_setup | 63.3% | 9/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] skeleton | 45.0% | 24/27 fn | 20.8 KB | next: `fn_800F6FA8` 0.2% (2.3 KB)

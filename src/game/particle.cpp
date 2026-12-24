@@ -7,7 +7,12 @@
 #pragma implementation
 #pragma interface
 
-static const vector3 g_ZeroVector(0.0f, 0.0f, 0.0f);
+extern const float lbl_802653C0[13];
+static const vector3 g_ZeroVector(lbl_802653C0[0], lbl_802653C0[0], lbl_802653C0[0]);
+CParticle* g_pLastBounced;
+int g_IsFirstCollision;
+int g_BounceCount;
+float g_BounceTime;
 
 inline void CParticle::SetGameSpecificData(unsigned int data) { m_GameSpecificData = data; }
 
@@ -782,6 +787,17 @@ void CParticle::AdvanceBaseFollowActor(int& changed) {
     }
 }
 
+// INFERRED: the name and the cut. Retail has the string before the constants of SetupAnimation, so the function that prints it stands here.
+static inline void SetTexture(CParticle* particle, int texture) {
+    if (texture < 0) {
+        x_printf("&&&&& CORRUPTED PARTICLE ANIMATION &&&&&  ask steve+Jon\n");
+        texture = 0;
+    }
+    particle->m_Texture = texture;
+    if (particle->m_pDef->m_FrameShift != 1)
+        particle->m_Texture = texture >> particle->m_pDef->m_FrameShift;
+}
+
 void CParticle::SetupAnimation() {
     float start;
     if (m_pDef->IsSet(0x2000))
@@ -886,14 +902,7 @@ void CParticle::UpdateAnimation() {
         frame += m_pDef->m_FirstTexture;
     }
     if (m_LastTexture != frame) {
-        int texture = frame;
-        if (frame < 0) {
-            x_printf("&&&&& CORRUPTED PARTICLE ANIMATION &&&&&  ask steve+Jon\n");
-            texture = 0;
-        }
-        m_Texture = texture;
-        if (m_pDef->m_FrameShift != 1)
-            m_Texture = texture >> m_pDef->m_FrameShift;
+        SetTexture(this, frame);
         m_LastTexture = frame;
     }
 }
@@ -1496,6 +1505,175 @@ int CParticle::Direction(vector3& direction) {
     return 0;
 }
 
+int s_TableFullWarnings = 5;
+// INFERRED: retail has a zero word here that nothing reads.
+int lbl_802A6264 = 0;
+
+// Draws one copy of a particle.
+// INFERRED: the name, and that RenderOne only forwards to this function. Retail shows that the body stands before Render: its two strings
+// come before the constants of Render, and it calls Rotate2D, Align and CameraPosition, which the compiler expands once it knows them.
+// RenderOne itself comes after them.
+// Approved exception (see AGENTS.md): the original linker removed the separate copy of this function, which nothing called, but kept its
+// constants (0x8026540C). The attribute puts that copy in a section that tools/symfix.py removes after compiling. The game uses the
+// expanded copies. A port leaves MATCHING_BUILD undefined and keeps the function.
+#ifdef MATCHING_BUILD
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+void RenderParticle(CParticle* particle, matrix4& matrix) STRIPPED_BY_LINKER;
+#endif
+inline void RenderParticle(CParticle* particle, matrix4& matrix) {
+    ++particle->m_pSystem->m_Rendered;
+    if (particle->m_pDef->IsShared())
+        ++particle->m_pSystem->m_RenderedShared;
+    if (particle->m_pSystem->m_pRenderTable->IsFull()) {
+        ++particle->m_pSystem->m_Overflows;
+        if (s_TableFullWarnings-- > 0)
+            lbl_80309C00.Print(0, "particle render table fullup, particle not rendered");
+        return;
+    }
+    if (!particle->Is(CParticle::ColorDone))
+        particle->UpdateColor();
+    if (!particle->Is(CParticle::AlphaDone))
+        particle->UpdateAlpha();
+    x_color color = particle->m_Color;
+    if (color.a == 0)
+        return;
+    int index;
+    CRenderEntry* entry = particle->m_pSystem->m_pRenderTable->NewEntry(index);
+    if (!entry)
+        return;
+    entry->m_pParticle = particle;
+    entry->m_Color = color;
+    entry->m_Flags |= particle->m_pDef->m_RenderFlags;
+    if (particle->m_pDef->IsSet(0x20000)) {
+        if (!particle->Is(CParticle::IsScaled)) {
+            if (IsNotOne(particle->Scale().x) || IsNotOne(particle->Scale().y) || IsNotOne(particle->Scale().z))
+                matrix.PreScale(particle->m_Scale);
+            particle->m_Flags.Set(CParticle::IsScaled);
+        }
+        entry->m_Flags |= 16;
+        matrix4& own = entry->m_Matrix;
+        if (IsNotOne(particle->Scale().x) || IsNotOne(particle->Scale().y) || IsNotOne(particle->Scale().z))
+            own.PreScale(particle->m_Scale);
+        particle->Align(own, matrix);
+        particle->m_pSystem->m_pRenderTable->m_Models.push_back(index);
+        return;
+    }
+    float scale = particle->Scale().z;
+    float nearDistance = particle->m_pDef->m_NearDistance;
+    float farDistance = particle->m_pDef->m_FarDistance;
+    if (particle->m_pDef->m_NearScale != 1.0f || particle->m_pDef->m_FarScale != 1.0f) {
+        float range = farDistance - nearDistance;
+        if (range > 0.0f) {
+            vector3 away = particle->CameraPosition() - matrix.GetTranslation();
+            float distance = x_sqrt(away.x * away.x + away.y * away.y + away.z * away.z);
+            if (distance > farDistance)
+                distance = farDistance;
+            distance -= nearDistance;
+            if (distance < 0.0f)
+                distance = 0.0f;
+            scale *= (particle->m_pDef->m_FarScale - particle->m_pDef->m_NearScale) * distance / range + particle->m_pDef->m_NearScale;
+        }
+    }
+    vector3 size;
+    float halfWidth = particle->Scale().x * 0.5f;
+    float halfHeight = particle->Scale().y * 0.5f;
+    size.x = halfWidth * scale;
+    size.y = halfHeight * scale;
+    size.z = 0.0f;
+    float left, right, top, bottom;
+    switch (particle->m_pDef->m_TexAlignType) {
+    case 4:
+        left = -size.x;
+        right = size.x;
+        bottom = -size.y;
+        top = size.y;
+        break;
+    case 0:
+        left = 0.0f;
+        right = size.x * 2.0f;
+        bottom = size.y * -2.0f;
+        top = 0.0f;
+        break;
+    case 1:
+        left = -size.x;
+        right = size.x;
+        bottom = size.y * -2.0f;
+        top = 0.0f;
+        break;
+    case 2:
+        left = size.x * -2.0f;
+        right = 0.0f;
+        bottom = size.y * -2.0f;
+        top = 0.0f;
+        break;
+    case 3:
+        left = 0.0f;
+        right = size.x * 2.0f;
+        bottom = -size.y;
+        top = size.y;
+        break;
+    case 5:
+        left = size.x * -2.0f;
+        right = 0.0f;
+        bottom = -size.y;
+        top = size.y;
+        break;
+    case 6:
+        left = 0.0f;
+        right = size.x * 2.0f;
+        bottom = 0.0f;
+        top = size.y * 2.0f;
+        break;
+    case 7:
+        left = -size.x;
+        right = size.x;
+        bottom = 0.0f;
+        top = size.y * 2.0f;
+        break;
+    case 8:
+        left = size.x * -2.0f;
+        right = 0.0f;
+        bottom = 0.0f;
+        top = size.y * 2.0f;
+        break;
+    default:
+        left = 0.0f;
+        right = 0.0f;
+        bottom = 0.0f;
+        top = 0.0f;
+        break;
+    }
+    vector2 leftTop, leftBottom, rightTop, rightBottom;
+    if (particle->m_Roll < -0.00001f || particle->m_Roll > 0.00001f) {
+        float s = 0.0f, c = 0.0f;
+        x_sincos(particle->m_Roll, s, c);
+        leftTop = particle->Rotate2D(left, top, s, c);
+        leftBottom = particle->Rotate2D(left, bottom, s, c);
+        if (particle->m_pDef->m_TexAlignType == 4) {
+            rightBottom = -leftTop;
+            rightTop = -leftBottom;
+        } else {
+            rightTop = particle->Rotate2D(right, top, s, c);
+            rightBottom = particle->Rotate2D(right, bottom, s, c);
+        }
+    } else {
+        leftTop.Set(left, top);
+        leftBottom.Set(left, bottom);
+        rightTop.Set(right, top);
+        rightBottom.Set(right, bottom);
+    }
+    particle->Align(entry->m_Matrix, matrix);
+    entry->m_Corners[0] = leftBottom;
+    entry->m_Corners[1] = rightBottom;
+    entry->m_Corners[2] = rightTop;
+    entry->m_Corners[3] = leftTop;
+    if (particle->Texture() < 0 || particle->m_pDef->m_BaseTexture > 100000) {
+        _g_Game->LogWarning("Texture index out of range in particle.");
+        return;
+    }
+    particle->m_pSystem->m_pRenderTable->AttachEntry(index, particle->AbsoluteTexture(particle->m_pDef));
+}
+
 void CParticle::Render() {
     if (!Is(IsAlive) || !Is(IsPlaced) || m_pDef->IsSet(0x800) || Is(WaitForChildren))
         return;
@@ -1548,8 +1726,6 @@ void CParticle::Render() {
     }
 }
 
-int s_TableFullWarnings = 5;
-
 inline vector2 CParticle::Rotate2D(float x, float y, float s, float c) {
     return vector2(c * x - s * y, c * y + s * x);
 }
@@ -1589,10 +1765,17 @@ inline void CParticle::Align(matrix4& result, const matrix4& base) {
     }
 }
 
+// INFERRED: the name and the body. Retail shows only that a second removed function used the constant 1.0 (0x80265424). Same exception as
+// RenderParticle.
+#ifdef MATCHING_BUILD
+bool DiffersFromOne(float value) STRIPPED_BY_LINKER;
+#endif
+inline bool DiffersFromOne(float value) { return value != 1.0f; }
+
 inline void CParticle::AlignCamera(matrix4& result, const matrix4& base) {
     const vector3& position = base.GetTranslation();
     const matrix4& camera = m_pSystem->m_Camera;
-    if (m_pDef->IsSet(0x20000) && (IsNotOne(Scale().x) || IsNotOne(Scale().y) || IsNotOne(Scale().z))) {
+    if (m_pDef->IsSet(0x20000) && (DiffersFromOne(Scale().x) || DiffersFromOne(Scale().y) || DiffersFromOne(Scale().z))) {
         vector3 scale = m_Scale;
         result.m[0][0] = -camera.m[0][0] * scale.x;
         result.m[0][1] = -camera.m[0][1] * scale.x;
@@ -1719,159 +1902,7 @@ inline CParticle* CParticle::GetRoot() const {
     return root;
 }
 
-inline void CParticle::RenderOne(matrix4& matrix) {
-    ++m_pSystem->m_Rendered;
-    if (m_pDef->IsShared())
-        ++m_pSystem->m_RenderedShared;
-    if (m_pSystem->m_pRenderTable->IsFull()) {
-        ++m_pSystem->m_Overflows;
-        if (s_TableFullWarnings-- > 0)
-            lbl_80309C00.Print(0, "particle render table fullup, particle not rendered");
-        return;
-    }
-    if (!Is(ColorDone))
-        UpdateColor();
-    if (!Is(AlphaDone))
-        UpdateAlpha();
-    x_color color = m_Color;
-    if (color.a == 0)
-        return;
-    int index;
-    CRenderEntry* entry = m_pSystem->m_pRenderTable->NewEntry(index);
-    if (!entry)
-        return;
-    entry->m_pParticle = this;
-    entry->m_Color = color;
-    entry->m_Flags |= m_pDef->m_RenderFlags;
-    if (m_pDef->IsSet(0x20000)) {
-        if (!Is(IsScaled)) {
-            if (IsNotOne(Scale().x) || IsNotOne(Scale().y) || IsNotOne(Scale().z))
-                matrix.PreScale(m_Scale);
-            m_Flags.Set(IsScaled);
-        }
-        entry->m_Flags |= 16;
-        matrix4& own = entry->m_Matrix;
-        if (IsNotOne(Scale().x) || IsNotOne(Scale().y) || IsNotOne(Scale().z))
-            own.PreScale(m_Scale);
-        Align(own, matrix);
-        m_pSystem->m_pRenderTable->m_Models.push_back(index);
-        return;
-    }
-    float scale = Scale().z;
-    float nearDistance = m_pDef->m_NearDistance;
-    float farDistance = m_pDef->m_FarDistance;
-    if (m_pDef->m_NearScale != 1.0f || m_pDef->m_FarScale != 1.0f) {
-        float range = farDistance - nearDistance;
-        if (range > 0.0f) {
-            vector3 away = CameraPosition() - matrix.GetTranslation();
-            float distance = x_sqrt(away.x * away.x + away.y * away.y + away.z * away.z);
-            if (distance > farDistance)
-                distance = farDistance;
-            distance -= nearDistance;
-            if (distance < 0.0f)
-                distance = 0.0f;
-            scale *= (m_pDef->m_FarScale - m_pDef->m_NearScale) * distance / range + m_pDef->m_NearScale;
-        }
-    }
-    vector3 size;
-    float halfWidth = Scale().x * 0.5f;
-    float halfHeight = Scale().y * 0.5f;
-    size.x = halfWidth * scale;
-    size.y = halfHeight * scale;
-    size.z = 0.0f;
-    float left, right, top, bottom;
-    switch (m_pDef->m_TexAlignType) {
-    case 4:
-        left = -size.x;
-        right = size.x;
-        bottom = -size.y;
-        top = size.y;
-        break;
-    case 0:
-        left = 0.0f;
-        right = size.x * 2.0f;
-        bottom = size.y * -2.0f;
-        top = 0.0f;
-        break;
-    case 1:
-        left = -size.x;
-        right = size.x;
-        bottom = size.y * -2.0f;
-        top = 0.0f;
-        break;
-    case 2:
-        left = size.x * -2.0f;
-        right = 0.0f;
-        bottom = size.y * -2.0f;
-        top = 0.0f;
-        break;
-    case 3:
-        left = 0.0f;
-        right = size.x * 2.0f;
-        bottom = -size.y;
-        top = size.y;
-        break;
-    case 5:
-        left = size.x * -2.0f;
-        right = 0.0f;
-        bottom = -size.y;
-        top = size.y;
-        break;
-    case 6:
-        left = 0.0f;
-        right = size.x * 2.0f;
-        bottom = 0.0f;
-        top = size.y * 2.0f;
-        break;
-    case 7:
-        left = -size.x;
-        right = size.x;
-        bottom = 0.0f;
-        top = size.y * 2.0f;
-        break;
-    case 8:
-        left = size.x * -2.0f;
-        right = 0.0f;
-        bottom = 0.0f;
-        top = size.y * 2.0f;
-        break;
-    default:
-        left = 0.0f;
-        right = 0.0f;
-        bottom = 0.0f;
-        top = 0.0f;
-        break;
-    }
-    vector2 leftTop, leftBottom, rightTop, rightBottom;
-    if (m_Roll < -0.00001f || m_Roll > 0.00001f) {
-        float s = 0.0f, c = 0.0f;
-        x_sincos(m_Roll, s, c);
-        leftTop = Rotate2D(left, top, s, c);
-        leftBottom = Rotate2D(left, bottom, s, c);
-        if (m_pDef->m_TexAlignType == 4) {
-            rightBottom = -leftTop;
-            rightTop = -leftBottom;
-        } else {
-            rightTop = Rotate2D(right, top, s, c);
-            rightBottom = Rotate2D(right, bottom, s, c);
-        }
-    } else {
-        leftTop.Set(left, top);
-        leftBottom.Set(left, bottom);
-        rightTop.Set(right, top);
-        rightBottom.Set(right, bottom);
-    }
-    Align(entry->m_Matrix, matrix);
-    entry->m_Corners[0] = leftBottom;
-    entry->m_Corners[1] = rightBottom;
-    entry->m_Corners[2] = rightTop;
-    entry->m_Corners[3] = leftTop;
-    if (Texture() < 0 || m_pDef->m_BaseTexture > 100000) {
-        _g_Game->LogWarning("Texture index out of range in particle.");
-        return;
-    }
-    m_pSystem->m_pRenderTable->AttachEntry(index, AbsoluteTexture(m_pDef));
-}
+inline void CParticle::RenderOne(matrix4& matrix) { RenderParticle(this, matrix); }
 
 inline void CParticle::LoadSound(const void* info, int id) {
     if (!m_pSounds) {
@@ -1886,3 +1917,8 @@ inline void CParticle::SetSounds(CSounds* sounds) {
     delete m_pSounds;
     m_pSounds = sounds;
 }
+
+// String of the inline functions that wait for a resource.
+extern const char lbl_80265398[] = "Blocking on an async load for CRC=%x.\n";
+// The first is the zero of g_ZeroVector. No function here reads the others: they belong to functions that the original linker removed.
+extern const float lbl_802653C0[13] = {0.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.5f, 0.0f, 1.0f, 0.0f};

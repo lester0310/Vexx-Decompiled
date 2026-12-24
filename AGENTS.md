@@ -117,6 +117,9 @@ apply the same bar here.
   - Exception, by decision on 2026-12-23: `swoosh` alone has an **inferred block without effect** (`if (self->useHotpoint)` before the loop of `fn_800A8834`). Retail shows that a condition stood
     there and was compiled away, but not its body. The block only moves a local iterator that nothing reads. The comment in the source explains it, and a port can drop it. Another unit
     needs the project owner's approval.
+  - Exception, by decision on 2026-12-23: `particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
+    `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the
+    second function was, are guesses. The attribute sits behind `MATCHING_BUILD`, and a port keeps both functions. Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only
