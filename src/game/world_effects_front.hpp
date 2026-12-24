@@ -1,0 +1,1142 @@
+// Vexx (GJXP51): types of world_effects_front (frame store, ripple portals, static meshes, water surface)
+//
+// INFERRED: field names say what the code does with the value; a name such as unknown28 or field188 only gives the offset.
+#pragma once
+struct Data_lbl_802D1710;
+struct Data_lbl_802D1790;
+struct Data_lbl_802D17E0;
+struct Data_lbl_802D1830;
+struct Data_lbl_802D1B90;
+struct Data_lbl_802D1BD0;
+struct Data_lbl_802D1D58;
+struct Data_lbl_802D1D80;
+struct Data_lbl_8030AA38;
+struct Data_lbl_8031ED54;
+struct Data_lbl_8031ED60;
+struct Data__g_pFogManager;
+struct Data__g_pMaterialManager;
+struct Data_lbl_802A7E40;
+struct Local8_fn_80200B18;
+struct Argument0_fn_801F4698;
+struct Argument0_fn_801F46D4;
+struct Argument0_fn_801F47F0;
+struct Argument0_fn_801F482C;
+struct Argument0_fn_801F5804;
+struct Argument0_fn_801F58E4;
+struct Argument0_fn_801F5904;
+struct Argument0_fn_801F6D4C;
+struct Argument0_fn_801F6D5C;
+struct Argument0_fn_801F6D6C;
+struct Argument0_fn_801F7660;
+struct Argument0_fn_801F76AC;
+struct Argument0_fn_801F76FC;
+struct Argument0_fn_801F7768;
+struct Argument0_fn_801F7768_140;
+struct Argument0_fn_801F780C;
+struct Argument0_fn_801F7AD8;
+struct Argument0_fn_801F7B18;
+struct Argument0_fn_801FA5A4;
+struct Argument0_fn_801FA5E8;
+struct Argument0_fn_801FA638;
+struct Argument0_fn_801FA79C;
+struct Argument0_fn_801FA79C_92;
+struct Argument0_fn_801FA79C_92In16;
+struct Argument0_fn_801FA7B8;
+struct Argument0_fn_801FA7FC;
+struct Argument0_fn_801FA8F8;
+struct Argument0_fn_801FA91C;
+struct Argument0_fn_801FA940;
+struct Argument0_fn_801FA970;
+struct Argument0_fn_801FAFF0;
+struct Argument0_fn_801FBD8C;
+struct Result___nw__FUi;
+struct Enemy;
+struct Data_lbl_802D1790 {
+    int field0;
+};
+struct Data_lbl_802D1830 {
+    int field0;
+};
+struct Data_lbl_802D1D80 {
+    int field0;
+};
+struct Data_lbl_802D1B90 {
+    int field0;
+};
+struct Data_lbl_802D1BD0 {
+    int field0;
+};
+struct Data_lbl_802D1D58 {
+    int field0;
+};
+struct Data_lbl_802D17E0 {
+    int field0;
+};
+struct Data_lbl_802D1710 {
+    int field0;
+};
+struct Argument0_fn_801FAFF0 {
+    int field0;
+};
+struct Data_lbl_8031ED54 {
+    float field0;
+    float field4;
+};
+struct Data_lbl_8031ED60 {
+    float field0;
+    float field4;
+};
+struct Data_lbl_802A7E40 {
+    char unknown0[36];
+    int field36;
+};
+struct Local8_fn_80200B18 {
+    int field0;
+    char unknown4[260];
+};
+struct Argument0_fn_801FA5E8 {
+    char unknown0[76];
+    int field76;
+};
+struct Argument0_fn_801FA8F8 {
+    char unknown0[92];
+    int field92;
+};
+struct Argument0_fn_801FA7B8 {
+    char unknown0[88];
+    int field88;
+};
+struct Argument0_fn_801FA91C {
+    char unknown0[92];
+    int field92;
+};
+struct Argument0_fn_801FA79C {
+    char unknown0[92];
+    int field92;
+};
+struct Argument0_fn_801F780C {
+    char unknown0[12];
+    int field12;
+};
+struct Argument0_fn_801F46D4 {
+    char unknown0[32];
+    int field32;
+};
+struct Argument0_fn_801F482C {
+    char unknown0[32];
+    int field32;
+};
+struct Argument0_fn_801F47F0 {
+    char unknown0[32];
+    int field32;
+};
+struct Argument0_fn_801FA5A4 {
+    char unknown0[76];
+    int field76;
+};
+struct Argument0_fn_801FA7FC {
+    char unknown0[88];
+    int field88;
+};
+struct Argument0_fn_801FBD8C {
+    char unknown0[88];
+    int field88;
+};
+struct Argument0_fn_801F6D5C {
+    char unknown0[56];
+    int field56;
+};
+struct Argument0_fn_801F7B18 {
+    char unknown0[32];
+    int field32;
+};
+struct Argument0_fn_801F6D4C {
+    char unknown0[52];
+    int field52;
+};
+struct Argument0_fn_801F4698 {
+    char unknown0[32];
+    int field32;
+};
+struct Argument0_fn_801F76AC {
+    char unknown0[16];
+    int field16;
+};
+struct Argument0_fn_801FA970 {
+    char unknown0[100];
+    int field100;
+};
+struct Argument0_fn_801FA940 {
+    char unknown0[100];
+    int field100;
+};
+struct Data_lbl_8030AA38 {
+    char unknown0[80];
+    int field80;
+    float field84;
+};
+struct Argument0_fn_801FA79C_92In16 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_801FA79C_92In160() const;
+};
+struct Argument0_fn_801FA79C_92 {
+    char unknown0[16];
+    Argument0_fn_801FA79C_92In16 field16;
+};
+struct Argument0_fn_801F6D6C {
+    int field0;
+    int field4;
+    char unknown8[64];
+    int field72;
+};
+struct Argument0_fn_801F58E4 {
+    char unknown0[8];
+    int field8;
+    char unknown12[56];
+    int field68;
+};
+struct Argument0_fn_801F5904 {
+    char unknown0[8];
+    int field8;
+    char unknown12[56];
+    int field68;
+};
+struct Argument0_fn_801F5804 {
+    char unknown0[32];
+    int field32;
+    char unknown36[36];
+    int field72;
+};
+struct Argument0_fn_801F76FC {
+    char unknown0[12];
+    int field12;
+    char unknown16[124];
+    int field140;
+};
+struct Argument0_fn_801F7768 {
+    char unknown0[12];
+    int field12;
+    char unknown16[124];
+    Argument0_fn_801F7768_140* field140;
+};
+struct Argument0_fn_801FA638 {
+    char unknown0[84];
+    int field84;
+    int field88;
+    char unknown92[8];
+    int field100;
+    int field104;
+    char unknown108[80];
+    int field188;
+};
+struct Argument0_fn_801F7660 {
+    char unknown0[16];
+    int field16;
+    char unknown20[36];
+    int field56;
+    char unknown60[36];
+    int field96;
+    char unknown100[36];
+    int field136;
+};
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[276];
+    int field888;
+    char unknown892[4];
+    int field896;
+    char unknown900[48304];
+    int field49204;
+};
+struct Enemy {
+    char unknown0[4];
+    int field4;
+    char unknown8[80];
+    int field88;
+    char unknown92[208];
+    int field300;
+    int field304;
+    int field308;
+    char unknown312[144];
+    int field456;
+    char unknown460[148];
+    int field608;
+    char unknown612[372];
+    int field984;
+    char unknown988[104];
+    int field1092;
+    char unknown1096[11544];
+    int field12640;
+};
+struct Data__g_pFogManagerBase {
+    char unknown0[68];
+    virtual void Slot1(int);
+};
+struct Data__g_pFogManager : Data__g_pFogManagerBase {
+
+};
+struct Argument0_fn_801F7AD8Base {
+    char unknown0[88];
+    virtual void Slot1(int);
+};
+struct Argument0_fn_801F7AD8 : Argument0_fn_801F7AD8Base {
+
+};
+struct Data__g_pMaterialManagerBase {
+    char unknown0[12496];
+    int field12496;
+    char unknown12500[120];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10(int, int, int, float);
+};
+struct Data__g_pMaterialManager : Data__g_pMaterialManagerBase {
+
+};
+struct Argument0_fn_801F7768_140Base {
+    char unknown0[608];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76();
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+};
+struct Argument0_fn_801F7768_140 : Argument0_fn_801F7768_140Base {
+
+};
+extern "C" {
+extern Data_lbl_802D1710 lbl_802D1710;
+extern Data_lbl_802D1790 lbl_802D1790;
+extern Data_lbl_802D17E0 lbl_802D17E0;
+extern Data_lbl_802D1830 lbl_802D1830;
+extern Data_lbl_802D1B90 lbl_802D1B90;
+extern Data_lbl_802D1BD0 lbl_802D1BD0;
+extern Data_lbl_802D1D58 lbl_802D1D58;
+extern Data_lbl_802D1D80 lbl_802D1D80;
+extern Data_lbl_8030AA38 lbl_8030AA38;
+extern Data_lbl_8031ED54 lbl_8031ED54;
+extern Data_lbl_8031ED60 lbl_8031ED60;
+extern Data__g_pFogManager* _g_pFogManager;
+extern Data__g_pMaterialManager* _g_pMaterialManager;
+extern Data_lbl_802A7E40* lbl_802A7E40;
+extern int lbl_8031ED5C;
+extern int lbl_8031ED68;
+extern struct RibbonSource* lbl_8031ED70;
+void sym_CMeshResource___ct(Argument0_fn_801FA5A4*);
+void ENG_SetAlphaBlendEnable__Fi(int);
+void sym_dl__19CGameClassAllocatorPv(void*);
+int fn_8000630C(...);
+void fn_8002A8BC();
+void fn_8002E9CC(int, int, int, int);
+void fn_8007D2EC(Argument0_fn_801F47F0*, float);
+void fn_8007D890(Argument0_fn_801F482C*, int);
+float fn_8007DE70(Argument0_fn_801F5804*);
+void fn_800E25E4(Enemy*, int);
+void fn_800E7198(Result___nw__FUi*, int, int, int, int);
+void fn_800E73B8(int, int, int);
+void fn_800E7514(Argument0_fn_801F7768_140*, int, int);
+int fn_800E7B78(int);
+void fn_800E7D18(int);
+void fn_800E7DD0(Argument0_fn_801F7660*, int, int);
+void fn_800E7E2C(Argument0_fn_801F76AC*, int);
+void fn_800FB4DC(Argument0_fn_801FA7FC*, int);
+void fn_800FBBE4(void*, int);
+int fn_801F47F0(Argument0_fn_801F47F0*, float, float);
+int fn_801F5804(Argument0_fn_801F5804*);
+int fn_801F5930(Result___nw__FUi*);
+void fn_801F6D08();
+void fn_801F6D4C(Argument0_fn_801F6D4C*);
+void fn_801F86B4(Argument0_fn_801FA5E8*);
+
+void fn_801FA638(Argument0_fn_801FA638*);
+int fn_801FA7B8(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
+void fn_801FA84C(void*);
+void fn_801FA850();
+void fn_801FA940(Argument0_fn_801FA940*, int, int);
+void fn_801FA970(Argument0_fn_801FA970*, int, int);
+void fn_801FB040();
+int fn_801FBD2C(void*);
+void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int);
+int fn_802028C4(void*, Argument0_fn_801F7B18*);
+void fn_8020D410(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
+void fn_8020E4C0(Argument0_fn_801FBD8C*, int);
+void fn_8020E984(int);
+void fn_80218AA0(Argument0_fn_801F4698*, int);
+void fn_80218BB0(Argument0_fn_801F46D4*, int);
+void x_printf__FPCce(const char*, ...);
+}
+inline int Argument0_fn_801FA79C_92In16::DoArgument0_fn_801FA79C_92In160() const {
+    return (this)->field8 - (this)->field4 >> 4;
+}
+
+struct view;
+struct Data_lbl_802D1F38 { int field0; };
+typedef float FloatPair __attribute__((mode(PS)));
+struct WorldMatrix {
+    union {
+        float m[4][4];
+        FloatPair ps[8];
+    };
+    WorldMatrix() {}
+    WorldMatrix(FloatPair p0, FloatPair p1, FloatPair p2, FloatPair p3, FloatPair p4, FloatPair p5, FloatPair p6, FloatPair p7) {
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
+        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+};
+// The last column of both matrices is taken as 0, 0, 0, 1.
+inline WorldMatrix MulAffine(const WorldMatrix& a, const WorldMatrix& b) {
+    return WorldMatrix(
+        __builtin_ps_madds0(a.ps[4], b.ps[1], __builtin_ps_madds1(a.ps[2], b.ps[0], __builtin_ps_muls0(a.ps[0], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[1], __builtin_ps_madds1(a.ps[3], b.ps[0], __builtin_ps_muls0(a.ps[1], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[3], __builtin_ps_madds1(a.ps[2], b.ps[2], __builtin_ps_muls0(a.ps[0], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[3], __builtin_ps_madds1(a.ps[3], b.ps[2], __builtin_ps_muls0(a.ps[1], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[5], __builtin_ps_madds1(a.ps[2], b.ps[4], __builtin_ps_muls0(a.ps[0], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[5], __builtin_ps_madds1(a.ps[3], b.ps[4], __builtin_ps_muls0(a.ps[1], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[7], __builtin_ps_madds1(a.ps[2], b.ps[6], __builtin_ps_madds0(a.ps[0], b.ps[6], a.ps[6]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[7], __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7]))));
+}
+struct FloatVector { float x, y, z, w; };
+struct Vector2 {
+    float x, y;
+    Vector2() {}
+    void Set(float x_, float y_) { x = x_; y = y_; }
+};
+struct Vector3 {
+    float x, y, z;
+    Vector3() {}
+    Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+};
+struct Color {
+    unsigned char r, g, b, a;
+    Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_ = 255) {
+        a = a_;
+        r = r_;
+        g = g_;
+        b = b_;
+    }
+};
+
+extern "C" char* m_EmptyData__Q25x_std6string;
+namespace x_std {
+// A pointer to the characters. The length and the capacity are in the two words before them.
+class string {
+public:
+    char* data;
+
+    string() : data(m_EmptyData__Q25x_std6string) {}
+    string(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
+    ~string() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete();
+    }
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    string& format(const char* text, ...) __asm__("fn_80015884");
+    string Left(int count) const __asm__("fn_8001542C");
+    string Right(int count) const __asm__("fn_80015648");
+    const char* c_str() const { return data; }
+    int length() const { return reinterpret_cast<const int*>(data)[-2]; }
+};
+}
+
+// Hardware write-gather pipe at 0xCC008000 (provided by ldscript.ld).
+union WritePipe {
+    volatile signed char s8;
+    volatile unsigned short u16;
+    volatile unsigned int u32;
+    volatile float f32;
+};
+#define WRITE_PIPE (*reinterpret_cast<WritePipe*>(0xCC008000))
+
+
+// One texture of the frame store: its size in bytes, the texture objects and the pixels.
+struct FrameTexture {
+    unsigned int capacity;
+    unsigned int size;
+    char object[32];
+    char halfObject[32];
+    void* pixels;
+    FrameTexture() : capacity(0), size(0), pixels(0) {}
+    ~FrameTexture() { capacity = 0; size = 0; pixels = 0; }
+};
+
+// Copies of the frame buffer that post effects read.
+struct FrameStore {
+    FrameTexture* color;
+    FrameTexture* depth;
+    FrameTexture* alphaMask;
+    FrameTexture* auxColor;
+    FrameTexture* auxDepth;
+    int auxWidth;
+    int auxHeight;
+    int unknown28;
+    int auxOpaque;
+    int isColorValid;
+    int isAuxBusy;
+    int width;
+    int height;
+    int users;
+    int auxUsers;
+};
+
+struct FogManager {
+    char unknown0[28];
+    Color color;
+    char unknown32[12];
+    int isActive;
+    char unknown48[20];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void SetColor(const Color&);
+};
+
+struct AnimTimers {
+    int allocator;
+    void** first;
+    void** last;
+    int Count() const { return last - first; }
+};
+
+// A client of the deferred renderer, as in material_manager.cpp.
+struct DeferredClient {
+    int unknown0;
+    int flags;
+    int unknown8;
+    int isFogged;
+    int unknown16;
+    short unknown20;
+    short order;
+    const void* renderer;
+    float alpha;
+    void* timer;
+    float time;
+    int unknown40[3];
+    void* mesh;
+    int unknown56[4];
+    short matrix;
+    signed char matrixCount;
+    signed char unknown75;
+    const void* unknown76;
+    int unknown80;
+    int unknown84;
+};
+
+struct MaterialManagerBase {
+    int unknown0;
+    char* shadowView;
+    char unknown8[12488];
+    int defaultMaterial;
+    char unknown12500[24];
+    WorldMatrix* matrices;
+    char unknown12528[32];
+    DeferredClient* client;
+    int clientMaterial;
+    int unknown12568;
+    char unknown12572[48];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void ActivateMaterial(int, int, int, float);
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void DeferredRender(int, int);
+    void SetDeferredLight(const void* a, int b, int c, int d) {
+        client->unknown75 = d;
+        client->unknown76 = a;
+        client->unknown80 = b;
+        client->unknown84 = c;
+    }
+};
+#define MATERIALS (reinterpret_cast<MaterialManagerBase*>(_g_pMaterialManager))
+#define FOG (reinterpret_cast<FogManager*>(_g_pFogManager))
+
+struct GameState {
+    char unknown0[184];
+    unsigned int renderFlags;
+    float time;
+    bool HasAll(unsigned int flags) const { return (renderFlags & flags) == flags; }
+};
+
+// Memory for resources that can move: a handle first, then the address.
+struct CacheManager {
+    char unknown0[20];
+    virtual void Slot1();
+    virtual void* Allocate(int size, const char* file, int line);
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void* Resolve(void* handle);
+    inline void* AllocateCounted(int size, const char* file, int line);
+};
+
+struct StaticMesh;
+struct MeshLod;
+
+// A group of triangles with one material.
+struct MeshBucket {
+    int materialIndex;
+    int stripLength;
+    int triangleLength;
+    short* strips;
+    short* triangles;
+    void* centers;
+    int field24;
+    int numCenters;
+    int field32;
+    int field36;
+    MeshBucket* field40;
+    int field44;
+    int material;
+    int hidden;
+    MeshLod* lod;
+    inline ~MeshBucket();
+};
+
+struct MeshSubset {
+    int numTriangles;
+    void* triangles;
+    int materialIndex;
+    int material;
+    int hidden;
+    inline ~MeshSubset();
+};
+
+// A node of the octree: either eight children or the buckets.
+struct MeshNode {
+    MeshNode* children[8];
+    float box[6];
+    float sphere[4];
+    int numBuckets;
+    MeshBucket* buckets;
+    int numSubsets;
+    MeshSubset* subsets;
+};
+
+struct MeshLod {
+    int id;
+    char unknown4[12];
+    void* data16;
+    char unknown20[8];
+    void* data28;
+    char unknown32[8];
+    void* data40;
+    char unknown44[4];
+    void* data48;
+    char unknown52[4];
+    void* data56;
+    inline ~MeshLod();
+};
+
+struct MeshMaterial {
+    int field0;
+    int id;
+    int field8;
+    int field12;
+};
+
+struct MeshMaterials {
+    int capacity;
+    MeshMaterial* first;
+    MeshMaterial* last;
+    MeshMaterial& At(int index) { return first[index]; }
+    int GetMaterial(int index) { return index >= 0 ? first[index].id : -1; }
+};
+
+struct StaticMeshResourceBase {
+    int field0;
+    int references;
+    char unknown8[8];
+    MeshMaterials materials;
+    int unknown28;
+    int type;
+    char unknown36[40];
+    virtual void Slot1();
+    virtual void Slot2(struct Iff*, int, int);
+    virtual void Slot3(int, float, void*);
+};
+
+struct StaticMeshResource : StaticMeshResourceBase {
+    int numLods;
+    MeshLod* lods;
+    int matrix;
+    int shadow;
+    float sizeScale;
+    MeshNode* root;
+    int numDetails;
+    struct Detail {
+        float size;
+        MeshNode* node;
+    } details[10];
+    int field188;
+    StaticMesh* mesh;
+    int field196;
+};
+
+struct StaticMesh {
+    char unknown0[68];
+    char field68[16];
+    int material;
+    void* table;
+    StaticMeshResource* resource;
+    char field96[4];
+};
+
+struct WaterVertex {
+    float left;
+    float height;
+    float top;
+    float x, y, z;
+    unsigned char r, g, b, a;
+    float u, v;
+};
+
+struct WaterMesh;
+struct WaterResourceBase {
+    int field0;
+    int references;
+    WaterMesh* mesh;
+    unsigned short* rows;
+    char unknown16[8];
+    Vector3* cells;
+    unsigned char phases[256];
+    char unknown284[12];
+    float scale;
+    int width;
+    int height;
+    char unknown308[4];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5(int, float, void*);
+};
+
+struct WaterResource : WaterResourceBase {
+    int unknown316;
+    int flags;
+    WaterVertex* current;
+    int field328;
+    WaterVertex* vertices;
+};
+
+struct WaterMesh {
+    char unknown0[68];
+    char field68[20];
+    void* table;
+    WaterResource* resource;
+    char field96[4];
+};
+
+struct RenderFlags {
+    char unknown0[28];
+    int isMeshEnabled;
+};
+
+struct PostProcessing {
+    char unknown0[144];
+    int field144;
+};
+
+// A quad in the world that shows one material.
+struct PortalQuad {
+    PortalQuad* next;
+    int unknown4;
+    WorldMatrix matrix;
+    unsigned int color;
+    Vector2 corners[4];
+    void* texture;
+    int flags;
+};
+
+// Animated texture of a quad.
+struct FrameRect { float left, top, right, bottom; };
+struct FrameSheet {
+    char unknown0[596];
+    FrameRect* frames;
+    int size;
+};
+struct QuadTexture {
+    int unknown0;
+    unsigned int frame;
+    int flags;
+    char unknown12[56];
+    FrameSheet* sheet;
+};
+
+// Lines with two textures, in batches of one material.
+struct RibbonVertex {
+    int unknown0;
+    unsigned int color0;
+    unsigned int color1;
+    float u0, u1, v;
+    Vector3 position0, position1;
+};
+struct RibbonSettings {
+    char unknown0[132];
+    char texture[380];
+    int kind;
+    int blend;
+};
+struct RibbonTextures {
+    char unknown0[144];
+    int* materials;
+};
+struct RibbonOwner {
+    char unknown0[20];
+    RibbonTextures* textures;
+};
+struct RibbonSource {
+    RibbonOwner* owner;
+    RibbonSettings* settings;
+    char unknown8[44];
+    int material;
+    char unknown56[112];
+    int frame;
+};
+struct RibbonBatch {
+    RibbonSource* source;
+    unsigned int count;
+    RibbonVertex vertices[8];
+};
+struct RibbonBatches {
+    unsigned int count;
+    int allocator;
+    RibbonBatch* first;
+};
+
+extern "C" {
+extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
+extern Data_lbl_802D1F38 lbl_802D1F38;
+void* x_memset__FPvii(void*, int, int);
+void __builtin_vec_delete(void*);
+void __builtin_delete(void*);
+void* __nwa__FUiPCci(unsigned int);
+void* __nw__FUi(unsigned int);
+void ENG_GetResolution__FRiRi(int&, int&);
+view* ENG_GetActiveView__Fv();
+void GetW2VMatrix__4viewFR7matrix4(view*, WorldMatrix&);
+unsigned int fn_8002C658(unsigned short, unsigned short, int, unsigned char, unsigned char);
+void fn_8002C87C(void*, void*, unsigned short, unsigned short, int, int, int, unsigned char);
+void fn_8002CB38(void*, int, int, float, float, float, unsigned char, unsigned char, int);
+void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
+void fn_8002F03C(const void*, int);
+void fn_8002F0B8(int);
+void fn_8007E70C(void*, int);
+void fn_801F59DC(FrameStore*);
+void fn_801F5AEC(FrameStore*);
+void fn_801F5BC8(FrameStore*);
+void fn_801F5D8C(FrameStore*);
+void fn_801F5EE4(FrameStore*);
+struct Iff;
+extern GameState* _g_Game;
+extern CacheManager* lbl_802A7E48;
+extern int lbl_802A7E50;
+extern void* lbl_8030A0B4;
+extern const float lbl_8028A100;
+extern const float lbl_8028A104;
+extern const float lbl_8028A108[256];
+int sym_CPrecisePathFollower_IsEmpty(CacheManager*);
+int* fn_80239EFC(CacheManager*);
+int sym_CMesh_GetShadowType(StaticMesh*);
+void sym_CMaterialManager_DeferredPreRender(MaterialManagerBase*);
+int sym_CLoadParticle_FindTexSetNumList(void*, const x_std::string&);
+int fn_800750FC(MaterialManagerBase*, int);
+void fn_80073B48(MaterialManagerBase*, const void*, int);
+void fn_80073C78(MaterialManagerBase*);
+void fn_801FF7B8(MaterialManagerBase*, const WorldMatrix&, WorldMatrix&);
+int fn_800F3FD4(void*, const WorldMatrix&);
+void fn_800F3EC0(void*, void*, int, int, int, float);
+void fn_802088D4(const WorldMatrix&, Vector3&, Vector3&);
+int fn_80010FAC(const void*, const Vector3&, const Vector3&);
+void GetXFOV__C4viewRf(const view*, float&);
+float x_tan__Ff(float);
+void SetRendered__6CActorFi(void*, int);
+void fn_800C812C(void*);
+void fn_8002EAD0(unsigned char);
+void fn_800297F8();
+void fn_80028DE8(int, int);
+void fn_80029844(int, int, int, int, int);
+void fn_8002AED4(int);
+void fn_8002EB50(unsigned char, int, unsigned char);
+void fn_80011F2C(int);
+void fn_8002AC4C(int, int, unsigned short);
+void fn_8002A62C();
+void fn_8002A898();
+void fn_8002D11C();
+void fn_8002B76C(unsigned char, const void*, unsigned char, const void*);
+void fn_8002B04C(unsigned short, unsigned short, unsigned short, unsigned short);
+void fn_8002B150(unsigned short, unsigned short, int, unsigned char);
+void fn_8002BB20(void*, unsigned char);
+unsigned char* VIDEO_GetRenderMode();
+int seekChunk__3IffFPCci(Iff*, const char*, int);
+void exitChunk__3IffFv(Iff*);
+int chunkLength__3IffFv(Iff*);
+void readS32_pointer(Iff*, int*, int);
+void readF32_pointer(Iff*, float*, int);
+void fn_800B3FE4(Iff*, void*, int);
+void fn_800B402C(Iff*, int*, int);
+void fn_80031814(void*, int);
+void fn_8012BC80(void*);
+void fn_80099D20(void*);
+void fn_801F7BA0(const WorldMatrix&, int);
+void fn_801F8138(struct PortalQuad*);
+void fn_801F9E04(StaticMeshResource*, MeshBucket*, const WorldMatrix&, const AnimTimers*, int, float);
+void fn_801F9FFC(StaticMeshResource*, MeshNode*, const WorldMatrix&, const AnimTimers*, float);
+void fn_801FA9A0();
+void* fn_80203DF0(void*);
+int fn_801FA5A4(Argument0_fn_801FA5A4*);
+void fn_801F8364(const WorldMatrix&, const unsigned int&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&);
+int fn_801FAC5C(RibbonBatch*);
+void fn_801FAE14(RibbonBatch*);
+void fn_801FAFF0(RibbonBatch*);
+void fn_801FB044(RibbonBatch*);
+void fn_801F6370(FrameStore*);
+void fn_801F6594(FrameStore*);
+void fn_801F66C8(FrameStore*, void*, void*, void*, int, int, int, int, int, int, int);
+void fn_801F6D5C(Argument0_fn_801F6D5C*);
+void fn_801F6D6C(Argument0_fn_801F6D6C*, int);
+void fn_801F6DA4(FrameStore*);
+void fn_801F856C(MeshNode*, int);
+void fn_801F8798(StaticMeshResource*, MeshNode*);
+void fn_801FA388(void*, MeshNode*, int, int, const int*);
+void fn_801FA4E4(MeshBucket*);
+void fn_801FA51C(MeshSubset*);
+void fn_801FA53C(MeshNode*);
+void fn_801FA658(StaticMeshResource*, MeshNode*, int);
+void fn_801FA71C(StaticMeshResource*, MeshNode*);
+int fn_8020E47C(void*);
+int fn_8020E7C0(void*, int, void*, int);
+int fn_8020E830(void*, void*);
+void fn_8020E8A0(void*, int);
+WaterResource* fn_801FBE14(WaterResource*, int, void*, int);
+WaterResource* fn_801FBE7C(WaterResource*, void*);
+void fn_801FBF48(WaterResource*, int, int);
+int fn_8003C0AC(char*, const char*, struct PlatformVaState*);
+void fn_800325F4(const char*, ...);
+void fn_80032674(const char*, int, const char*, ...);
+void fn_80219344(const char*, ...);
+}
+
+inline MeshBucket::~MeshBucket() {
+    if (strips) __builtin_vec_delete(strips);
+    if (triangles) __builtin_vec_delete(triangles);
+    if (centers) __builtin_vec_delete(centers);
+    field32 = 0;
+    fn_801FA4E4(this);
+}
+
+inline MeshSubset::~MeshSubset() {
+    if (triangles) __builtin_vec_delete(triangles);
+    fn_801FA51C(this);
+}
+
+inline MeshLod::~MeshLod() {
+    if (data16) __builtin_vec_delete(data16);
+    if (data28) __builtin_vec_delete(data28);
+    if (data40) __builtin_vec_delete(data40);
+    if (data48) __builtin_vec_delete(data48);
+    if (data56) __builtin_vec_delete(data56);
+}
+
+inline void* CacheManager::AllocateCounted(int size, const char* file, int line) {
+    void* handle = Allocate(size, file, line);
+    if (!sym_CPrecisePathFollower_IsEmpty(this)) *fn_80239EFC(this) += size;
+    return handle;
+}
+
+// The part of a view matrix that a texture matrix needs, with x and z turned.
+inline void MakeViewRotation(float* out, const WorldMatrix& m) {
+    out[0] = -m.m[0][0];
+    out[4] = m.m[0][1];
+    out[8] = -m.m[0][2];
+    out[1] = -m.m[1][0];
+    out[5] = m.m[1][1];
+    out[9] = -m.m[1][2];
+    out[2] = -m.m[2][0];
+    out[6] = m.m[2][1];
+    out[10] = -m.m[2][2];
+    out[3] = -m.m[3][0];
+    out[7] = m.m[3][1];
+    out[11] = -m.m[3][2];
+}
+
+inline bool IsBoxVisible(const view* v, const Vector3& low, const Vector3& high) { return fn_80010FAC(v, low, high) != 0; }
+
+// Four bits for each of red, green, blue and alpha.
+inline unsigned short PackColor(unsigned int color) {
+    return ((color & 0xF0000000) | ((color << 4) & 0x0F000000) | ((color << 8) & 0x00F00000) | ((color << 12) & 0x000F0000)) >> 16;
+}
+
+inline FrameStore* GetFrameStore() {
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    return reinterpret_cast<FrameStore*>(lbl_802A7E40);
+}
+
+inline void DeleteFrameTexture(FrameTexture* texture) {
+    fn_801F6D6C(reinterpret_cast<Argument0_fn_801F6D6C*>(texture), 3);
+}
+
+inline void FreeFrameTexture(FrameTexture*& texture) {
+    if (texture) {
+        if (texture->pixels) {
+            __builtin_vec_delete(texture->pixels);
+            texture->pixels = 0;
+        }
+        if (texture) DeleteFrameTexture(texture);
+        texture = 0;
+    }
+}
+
+inline void* GetColorPixels(FrameStore* self) {
+    if (!self->color) fn_801F5BC8(self);
+    if (self->color) return self->color->pixels;
+    return 0;
+}
+
+inline void* GetDepthPixels(FrameStore* self) {
+    if (!self->depth) fn_801F5D8C(self);
+    if (self->depth) return self->depth->pixels;
+    return 0;
+}
+
+inline void* GetAlphaMaskPixels(FrameStore* self) {
+    if (!self->alphaMask) fn_801F5EE4(self);
+    if (self->alphaMask) return self->alphaMask->pixels;
+    return 0;
+}
+
+inline void* GetAuxColorPixels(FrameStore* self) {
+    if (!self->auxColor) fn_801F6370(self);
+    if (self->auxColor) return self->auxColor->pixels;
+    return 0;
+}
+
+inline void* GetAuxDepthPixels(FrameStore* self) {
+    if (!self->auxDepth) fn_801F6594(self);
+    if (self->auxDepth) return self->auxDepth->pixels;
+    return 0;
+}

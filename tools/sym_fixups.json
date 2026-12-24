@@ -12656,6 +12656,22 @@
  ],
  "world_effects_front.o": [
   [
+   "sym_CPrecisePathFollower_IsEmpty",
+   "CPrecisePathFollower::IsEmpty"
+  ],
+  [
+   "sym_CMesh_GetShadowType",
+   "CMesh::GetShadowType"
+  ],
+  [
+   "sym_CMaterialManager_DeferredPreRender",
+   "CMaterialManager::DeferredPreRender"
+  ],
+  [
+   "sym_CLoadParticle_FindTexSetNumList",
+   "CLoadParticle::FindTexSetNumList"
+  ],
+  [
    "sym_CSystem_Install",
    "CSystem::Install"
   ],
