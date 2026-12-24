@@ -1,6 +1,14 @@
 {
  "actor_collision_response.o": [
   [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "fn_800BACE8"
+  ],
+  [
    "WorldPosition__C6CActorRC7vector3",
    "WorldPosition__6CActorCFRC7vector3"
   ],

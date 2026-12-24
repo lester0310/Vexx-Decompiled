@@ -110,12 +110,12 @@ void CActor::Initialize() {
     m_vector196.SetAll(0.0f);
     m_vector208.SetAll(0.0f);
     m_vector220.Set(0.0f, 0.0f, 0.0f);
-    m_vector232.Set(0.0f, 0.0f, 0.0f);
+    m_orientation.Set(0.0f, 0.0f, 0.0f);
     m_world.Identity();
     m_inverseWorld.Identity();
     ForceRefresh();
     m_parent = 0;
-    m_word128 = 0;
+    m_owner = 0;
     m_word456 = 0;
     m_word460 = 0;
     ResetScale();
@@ -205,10 +205,72 @@ void CActor::AddComplexCollisionGeometry() {
     }
 }
 
-extern "C" {
 // 0x800BACE8 (2876 bytes): fn_800BACE8
-void fn_800BACE8() {
-}
+void CActor::RecomputeMatrices(const matrix4* parent) const {
+    if (m_isMatrixOld & kScaled) {
+        if (m_scale.x == 1.0f && m_scale.y == 1.0f && m_scale.z == 1.0f)
+            m_matrixFlags &= ~kScaled;
+        else
+            m_matrixFlags |= kScaled;
+    }
+    if (m_isMatrixOld & kRotated) {
+        if (m_rotation.m_isQuaternion) {
+            const quaternion& rotation = m_rotation.CopyOfQuaternion();
+            if (rotation.w == 1.0f && rotation.x == 0.0f && rotation.y == 0.0f && rotation.z == 0.0f)
+                m_matrixFlags &= ~kRotated;
+            else
+                m_matrixFlags |= kRotated;
+        } else {
+            vector3& angles = m_rotation.m_angles;
+            angles.x = x_ModAngle__Ff(angles.x);
+            angles.y = x_ModAngle__Ff(angles.y);
+            angles.z = x_ModAngle__Ff(angles.z);
+            if (angles.y == 0.0f && angles.x == 0.0f && angles.z == 0.0f)
+                m_matrixFlags &= ~kRotated;
+            else
+                m_matrixFlags |= kRotated;
+        }
+    }
+    if (m_isMatrixOld & kOriented) {
+        if (m_orientation.x == 0.0f && m_orientation.y == 0.0f && m_orientation.z == 0.0f)
+            m_matrixFlags &= ~kOriented;
+        else
+            m_matrixFlags |= kOriented;
+    }
+    {
+        matrix4 matrix;
+        matrix.Identity();
+        matrix.Scale(m_scale);
+        if (m_matrixFlags & kRotated) {
+            if (!m_rotation.m_isQuaternion) {
+                matrix4 rotation;
+                rotation.SetupEulerRotate(m_rotation.m_angles);
+                matrix.PreMultiply(rotation);
+            } else {
+                matrix4 rotation;
+                rotation.SetupRotate(m_rotation.m_quaternion);
+                matrix.PreMultiply(rotation);
+            }
+        }
+        if (m_matrixFlags & kOriented) {
+            matrix4 rotation;
+            rotation.SetupEulerRotate(m_orientation);
+            matrix.PreMultiply(rotation);
+        }
+        matrix.SetTranslation(m_sphere.m_center);
+        if (parent == 0)
+            m_world = matrix;
+        else {
+            m_world = *parent;
+            m_world *= matrix;
+        }
+    }
+    m_inverseWorld = m_world;
+    m_inverseWorld.InvertSRT();
+    m_isMatrixOld = 0;
+    unsigned int count = m_children.Count();
+    for (unsigned int i = 0; i < count; i++)
+        Child(i)->RecomputeMatrices(&m_world);
 }
 
 // 0x800BB824 (832 bytes): fn_800BB824
@@ -398,10 +460,109 @@ void CActor::Begin() {
     }
 }
 
-extern "C" {
 // 0x800BCDE0 (2552 bytes): Setup__6CActorFv
-void Setup__6CActorFv() {
-}
+void CActor::Setup() {
+    if (!HasOption(0x200)) {
+        CGame* game = _g_Game;
+        if (HasKind(256))
+            AddPublicSetting(256);
+        if (m_typeInfo && !m_typeInfo->m_name228.empty()) {
+            AddPublicSetting(256);
+            SetMass(1e30f);
+            m_mask540 |= 1;
+            m_kinds = 3;
+            m_options |= 0x2000;
+        }
+        CreateModeTableLookup();
+        if (!m_byte48 && GeometryFileName()[0] && (!HasOption(128) || (m_owner && m_owner->IsLive())))
+            LoadGeometry(GeometryFileName(), (m_flags & 0x20000) != 0);
+        if ((!HasKind(128) && FloatingValue24() > 0.0f) ||
+            (m_floating.IsSet() && m_floating->m_value4 > 0.0f)) {
+            if (!HasOption(64))
+                m_flags |= 32;
+        }
+        m_center = m_sphere.m_center;
+        m_vector196 = m_sphere.m_center;
+        if (m_typeInfo) {
+            vector3 scale = m_scale;
+            const vector3& factor = m_typeInfo->m_scale;
+            scale.x *= factor.x;
+            scale.y *= factor.y;
+            scale.z *= factor.z;
+            SetScale(scale);
+        }
+        if (m_byte114) {
+            m_orientation = m_rotation.Angles();
+            m_isMatrixOld |= kOriented;
+            m_rotation.SetAngles(0.0f, 0.0f, 0.0f);
+            m_isMatrixOld |= kRotated;
+        }
+        m_vector180 = m_rotation.Angles();
+        if (PathIdentifier()) {
+            CPath* path = m_level->m_paths->PathWithId(PathIdentifier());
+            if (!path)
+                game->LogWarning("Could not find path id %i\n", m_specialties.Get() ? m_specialties->m_path : 0);
+            else
+                FollowPath(path);
+        }
+        if (HasOption(256))
+            Appear();
+        else {
+            m_byte49 = 1;
+            Disappear();
+        }
+        if (m_timers.IsSet()) {
+            float hold = m_timers->m_hold;
+            if (hold != 0.0f) {
+                m_timers->m_hold = 0.0f;
+                Hold(hold);
+            }
+        }
+        if (CheckedPlatform()) {
+            CPlatformBehaviour* platform = CheckedPlatform();
+            platform->m_position = m_sphere.m_center;
+            platform->m_angles = m_rotation.Angles();
+            platform->m_isHeld = IsHeld();
+            platform->m_start = m_sphere.m_center;
+        }
+        if (CheckedPathFollower() && !CheckedPathFollower()->m_isOn)
+            m_specialties->RemoveFollower();
+        if (HasKind(2)) {
+            AddPhysics();
+            m_physics->m_friction = m_level->m_friction;
+            m_physics->m_elasticity = m_level->m_elasticity;
+        }
+        if (IsInvisible() && fn_800BA978(*this))
+            m_options |= 4;
+        if (!Item8() && m_motion.Get() && m_motion->HasFlag(1)) {
+            float speed = m_motion->m_speed;
+            if (speed > 0.0f) {
+                UseGroundInfo(1);
+                GroundInfo()->m_value8 = x_cos__Ff(1.0471976f);
+                UseItem8(1);
+                EditItem8()->m_value8 = speed;
+                EditItem8()->m_value12 = speed;
+                EditItem8()->m_value16 = m_motion->m_value40;
+                m_options |= 8;
+            }
+        }
+        SetGridPlacements();
+        if (CheckedObject40() && CheckedObject40()->m_value4 > 0.0f)
+            m_options |= 16;
+        if (CheckedPlatform() && CheckedPlatform()->Tips())
+            game->LogWarning("Tipping is not supported in actor '%s'", m_name.c_str());
+        {
+            CLinkCauseIterator links;
+            if (FindCause(8, links))
+                m_options |= 0x200000;
+        }
+        SetupUpdateFunctions();
+        m_options |= 0x200;
+    }
+    for (CActor* child = m_children.First(); child; child = child->m_nextSibling) {
+        if (!child->HasOption(0x200))
+            child->DoSetup();
+    }
 }
 
 // 0x800BD7D8 (496 bytes): fn_800BD7D8
@@ -553,7 +714,7 @@ extern "C" {
 void ApplyPlatformSag__6CActorFR6CActorf(CActor& self, float) {
     if (!self.CheckedPathFollower()) {
         vector3 move(0.0f, 0.0f, 0.0f);
-        float height = self.CheckedPlatform()->m_startY - self.m_sphere.m_center.y;
+        float height = self.CheckedPlatform()->m_start.y - self.m_sphere.m_center.y;
         move.y -= self.CheckedPlatform()->m_sag - height;
         self.EditMove() += move;
     }
