@@ -2665,23 +2665,27 @@
  ],
  "actor_grid_and_links.o": [
   [
-   "__dt__8ActorRefFv",
+   "__8ActorRef",
+   "__t8safe_ptr1Z6CActor"
+  ],
+  [
+   "_._8ActorRef",
    "_._t8safe_ptr1Z6CActor"
   ],
   [
-   "__dt__13CounterVectorFv",
+   "_._13CounterVector",
    "__dt__Q25x_std72vector<Q29CCounters8CCounter,Q25x_std32allocator<Q29CCounters8CCounter>>Fv"
   ],
   [
-   "__dt__11TimerVectorFv",
+   "_._11TimerVector",
    "fn_0x8022F88C"
   ],
   [
-   "__dt__11CBehavioursFv",
+   "_._11CBehaviours",
    "fn_801006F4"
   ],
   [
-   "__dt__7StringsFv",
+   "_._7Strings",
    "fn_8023F120"
   ],
   [
@@ -2715,6 +2719,26 @@
   [
    "reverseCollision",
    "CCollision::Reverse"
+  ],
+  [
+   "_._6CLinks",
+   "__dt__6CLinksFv"
+  ],
+  [
+   "_._11CTimeEvents",
+   "__dt__11CTimeEventsFv"
+  ],
+  [
+   "_._24CActorChannelConnections",
+   "__dt__24CActorChannelConnectionsFv"
+  ],
+  [
+   "_._18CMachineConnection",
+   "__dt__18CMachineConnectionFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ],
  "actor_update_callbacks.o": [
