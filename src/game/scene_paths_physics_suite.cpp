@@ -196,6 +196,7 @@ struct vector3 {
         y = -y;
         z = -z;
     }
+    vector3 operator-(const vector3& other) const { return vector3(x - other.x, y - other.y, z - other.z); }
     float Dot(const vector3& other) const { return x * other.x + y * other.y + z * other.z; }
     float SquareLength() const { return x * x + y * y + z * z; }
     void Set(float newX, float newY, float newZ) {
@@ -204,7 +205,7 @@ struct vector3 {
         z = newZ;
     }
 };
-inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline vector3 operator*(const vector3& a, float b) { return vector3(a.x * b, a.y * b, a.z * b); }
 extern "C" void* m_EmptyData__Q25x_std6string;
 struct String {
@@ -217,7 +218,9 @@ struct String {
     void Delete() __asm__("Delete__Q25x_std6stringFv");
     String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
 };
-struct Empty {};
+struct Empty {
+    Empty() {}
+};
 template <class T> struct Items {
     Empty allocator;
     T* first;     // 4
@@ -242,6 +245,8 @@ struct quaternion {
     void RotateX(float angle);
     void RotateY(float angle);
     void RotateZ(float angle);
+    // The turns are in radians: first around z, then x, then y.
+    void SetAngles(const vector3& angles);
 };
 struct PathNode {
     int word0;
@@ -259,12 +264,15 @@ struct PathNode {
     float leaveTime;   // 92
     float returnArriveTime;  // 96
     float returnLeaveTime;   // 100
-    char unknown104[12];
+    float tension;     // 104
+    float continuity;  // 108
+    float bias;        // 112
     vector3 cubic;      // 116: the curve to the next node
     vector3 square;     // 128
     vector3 linear;     // 140
     vector3 constant;   // 152
     float distance;          // 164: from the node before
+    quaternion Orientation() const { return orientation; }
     virtual ~PathNode();  // the virtual table pointer is at 168
     virtual int ParseProperty(struct Parser* parser);
 };
@@ -276,10 +284,16 @@ struct Path {
     float length;     // 24
     int hasScales, hasTurns, word36;
     char unknown40[12];
-    char* name;       // 52
+    String name;      // 52
     int id;           // 56
     int isAbsolute;   // 60
     int word64;
+    void AddNode(PathNode* node);
+    int NodeCount() const { return nodes.size(); }
+    vector3 NodePosition(int index) const;
+    vector3 NodeScale(int index) const;
+    quaternion NodeOrientation(int index) const { return nodes[index]->Orientation(); }
+    void CopyNode(int index, vector3* position, quaternion* rotation, vector3* scale) const;
     virtual ~Path();  // the virtual table pointer is at 68
     virtual int ParseProperty(struct Parser* parser);
 };
@@ -304,7 +318,7 @@ struct Performance {
 };
 // The performances that play together.
 struct PerformanceItems : Items<Performance*> {
-    PerformanceItems();
+    PerformanceItems(const Empty& newAllocator = Empty());
     ~PerformanceItems();
 };
 struct PerformanceGroup : PerformanceItems {
@@ -314,7 +328,7 @@ struct PerformanceGroup : PerformanceItems {
     float speed;    // 28
     String name;    // 32
     String file;    // 36
-    PerformanceGroup();
+    PerformanceGroup(const char* newName);
     ~PerformanceGroup();
     int Start(void* argument);
 };
@@ -424,7 +438,7 @@ struct CompiledParser : Parser {
     ~CompiledParser();
 };
 extern "C" {
-void sym_OpenFile(CompiledParser*, const char* name, int flags);
+int sym_OpenFile(CompiledParser*, const char* name, int flags);
 int IsReady__23CCompiledTextFileParserCFv(const CompiledParser*);
 void GetNext__23CCompiledTextFileParserFv(Parser*);
 int fn_800B9984(const CompiledParser*);
@@ -458,9 +472,7 @@ void fn_80079C20(PathNode*, float);
 void fn_80079BB0(const PathNode*, vector3*);
 void CalculateTimes__9CBasePathFv(Path*);
 float fn_800789B4(const Path*, int, int);
-void fn_0x8022FE20(Items<float>*, const Empty&);
 void fn_8022FC70(Items<float>*, unsigned int, float);
-void fn_0x8022F88C(Items<float>*, int);
 int fn_80083248(const char*, Items<String*>*, Items<String*>*, int);
 void fn_80230554(PerformanceGroups*, unsigned int, PerformanceGroup*);
 int x_stricmp__FPCcT0(const char*, const char*);
@@ -472,6 +484,9 @@ void fn_80079110(Path*);
 void fn_8022F7F0(PathNodes*, int);
 void __dl__19CGameClassAllocatorPv(void*);
 const vector3* Position__9CPathNodeCFv(const PathNode*);
+const vector3* GetPhyVelocity__15CSimpleParticle(const PathNode*) __asm__("sym_CSimpleParticle_GetPhyVelocity");
+float x_atan2__Fff(float, float);
+float x_sin__Ff(float);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void fn_80127E18(Performance*, int);
 void fn_80230620(PerformanceGroup*);
@@ -497,34 +512,101 @@ void fn_80079E48(PerformanceGroup*, float);
 int fn_80079F64(PerformanceGroups*, int);
 int sym_CPerformanceGroup_Load(PerformanceGroup*, const char*);
 }
-inline PerformanceItems::PerformanceItems() {
-    Empty empty;
-    fn_802305F8(this, empty);
-}
 inline PerformanceItems::~PerformanceItems() { fn_8022FFB0(this, 2); }
-inline PerformanceGroup::PerformanceGroup() {
-    isDone = 0;
+inline PerformanceGroup::PerformanceGroup(const char* newName) {
+    isPlaying = 0;
     time = 0.0f;
     speed = 1.0f;
-    isPlaying = 0;
+    isDone = 0;
+    name = newName;
 }
 inline PerformanceGroup::~PerformanceGroup() { fn_8007A38C(this); }
 inline int PerformanceGroup::Start(void* argument) {
+    int isStarted = 1;
     time = 0.0f;
     for (int i = 0; i < size(); ++i)
-        fn_80129A44(first[i], argument);
+        fn_80129A44((*this)[i], argument);
     isPlaying = 1;
-    return 1;
+    return isStarted;
+}
+inline vector3 Path::NodePosition(int index) const { return *Position__9CPathNodeCFv(nodes[index]); }
+inline int* Find(const Items<int>& items, const int& value) { return fn_802306B0(items.Begin(), items.End(), value); }
+inline void Path::AddNode(PathNode* node) { fn_8022FDB0(&nodes, node); }
+inline vector3 Path::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
+// The place, rotation and scale of one node.
+inline void Path::CopyNode(int index, vector3* position, quaternion* rotation, vector3* scale) const {
+    const vector3& place = NodePosition(index);
+    *position = place;
+    if (rotation && hasTurns) {
+        const quaternion& turn = NodeOrientation(index);
+        *rotation = turn;
+    }
+    if (scale && hasScales) {
+        const vector3& size = NodeScale(index);
+        *scale = size;
+    }
+}
+inline float Distance(const vector3& a, const vector3& b) {
+    float x = a.x - b.x;
+    float y = a.y - b.y;
+    float z = a.z - b.z;
+    return x_sqrt__Ff(x * x + y * y + z * z);
+}
+// A cubic curve a * t^3 + b * t^2 + c * t + d.
+inline void CurvePoint(vector3* point, float t, const vector3& a, const vector3& b, const vector3& c, const vector3& d) {
+    point->x = a.x * t * t * t + (b.x * t * t + (c.x * t + d.x));
+    point->y = a.y * t * t * t + (b.y * t * t + (c.y * t + d.y));
+    point->z = a.z * t * t * t + (b.z * t * t + (c.z * t + d.z));
+}
+// The curve from start to end with the given tangents.
+inline void CurveCoefficients(const vector3& start, const vector3& end, const vector3& leaving, const vector3& arriving, vector3& a, vector3& b, vector3& c, vector3& d) {
+    d.x = start.x;
+    d.y = start.y;
+    d.z = start.z;
+    c.x = leaving.x;
+    c.y = leaving.y;
+    c.z = leaving.z;
+    b.x = start.x * -3.0f + end.x * 3.0f - leaving.x * 2.0f - arriving.x;
+    b.y = start.y * -3.0f + end.y * 3.0f - leaving.y * 2.0f - arriving.y;
+    b.z = start.z * -3.0f + end.z * 3.0f - leaving.z * 2.0f - arriving.z;
+    a.x = start.x * 2.0f - end.x * 2.0f + leaving.x + arriving.x;
+    a.y = start.y * 2.0f - end.y * 2.0f + leaving.y + arriving.y;
+    a.z = start.z * 2.0f - end.z * 2.0f + leaving.z + arriving.z;
 }
 inline float Clamp(float value, float low, float high) { return value <= low ? low : (value >= high ? high : value); }
 struct Floats : Items<float> {
-    Floats() {
-        Empty empty;
-        fn_0x8022FE20(this, empty);
-    }
-    ~Floats() { fn_0x8022F88C(this, 2); }
+    Floats(const Empty& newAllocator = Empty());
+    ~Floats();
 };
 inline quaternion::quaternion(const vector3& axis, float newW) : x(axis.x), y(axis.y), z(axis.z), w(newW) {}
+// The rotation between a and b at a part of the way.
+inline quaternion Blend(quaternion a, quaternion b, float part) {
+    float cosine = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+    if (cosine <= 0.0f) {
+        b.x = -b.x;
+        b.y = -b.y;
+        b.z = -b.z;
+        b.w = -b.w;
+        cosine = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+    }
+    float sine = 1.0f - cosine * cosine;
+    if (sine < 0.0f)
+        sine = -sine;
+    sine = x_sqrt__Ff(sine);
+    if (sine < 0.814 && sine > -0.814)
+        return a;
+    float angle = x_atan2__Fff(sine, cosine);
+    float turn = part * angle;
+    float scale = 1.0f / sine;
+    float first = x_sin__Ff(angle - turn) * scale;
+    float second = x_sin__Ff(turn) * scale;
+    quaternion result;
+    result.x = first * a.x + second * b.x;
+    result.y = first * a.y + second * b.y;
+    result.z = first * a.z + second * b.z;
+    result.w = first * a.w + second * b.w;
+    return result;
+}
 inline void quaternion::Normalize() {
     float scale = 1.0f / Length__10quaternionCFv(this);
     x *= scale;
@@ -548,8 +630,8 @@ inline void quaternion::RotateY(float angle) {
     quaternion turn;
     turn.y = sine;
     turn.w = cosine;
-    turn.z = 0.0f;
     turn.x = 0.0f;
+    turn.z = 0.0f;
     *this = fn_8022FEF8(turn, *this);
 }
 inline void quaternion::RotateZ(float angle) {
@@ -562,6 +644,13 @@ inline void quaternion::RotateZ(float angle) {
     turn.y = 0.0f;
     *this = fn_8022FEF8(turn, *this);
 }
+inline void quaternion::SetAngles(const vector3& angles) {
+    SetIdentity();
+    RotateZ(angles.z);
+    RotateX(angles.x);
+    RotateY(angles.y);
+    Normalize();
+}
 inline void Clear(PerformanceGroups* self) {
     clear__Q25x_std7stringsFv(&self->names);
     clear__Q25x_std7stringsFv(&self->files);
@@ -572,8 +661,49 @@ inline void Clear(PerformanceGroups* self) {
 }
 
 extern "C" {
-void CalculateSplineCoefficients__9CBasePathCFv(const Path*) {
-    // not written yet
+void CalculateSplineCoefficients__9CBasePathCFv(const Path* self) {
+    int count = self->nodes.size();
+    for (int i = 0; i < count; ++i) {
+        PathNode* node = self->nodes[i];
+        PathNode* next;
+        if (i + 1 < count)
+            next = self->nodes[i + 1];
+        else if (self->type == 2)
+            next = self->nodes[0];
+        else
+            next = node;
+        float leaveBefore = (1.0f - node->tension) * (1.0f + node->continuity) * (1.0f + node->bias);
+        float leaveAfter = (1.0f - node->tension) * (1.0f - node->continuity) * (1.0f - node->bias);
+        float arriveBefore = (1.0f - next->tension) * (1.0f + next->continuity) * (1.0f - node->bias);
+        float arriveAfter = (1.0f - next->tension) * (1.0f - next->continuity) * (1.0f + node->bias);
+        vector3 before;
+        vector3 start = *Position__9CPathNodeCFv(node);
+        vector3 end = *Position__9CPathNodeCFv(next);
+        vector3 after;
+        if (i + 2 < count)
+            after = self->NodePosition(i + 2);
+        else
+            after = end;
+        if (self->type == 2)
+            after = self->NodePosition((i + 2) % count);
+        if (i > 0)
+            before = self->NodePosition(i - 1);
+        else
+            before = start;
+        if (self->type == 2) {
+            int last = count - 1;
+            before = self->NodePosition((i + last) % count);
+        }
+        vector3 leaving;
+        leaving.x = (leaveBefore * (start.x - before.x) + leaveAfter * (end.x - start.x)) * 0.5f;
+        leaving.y = (leaveBefore * (start.y - before.y) + leaveAfter * (end.y - start.y)) * 0.5f;
+        leaving.z = (leaveBefore * (start.z - before.z) + leaveAfter * (end.z - start.z)) * 0.5f;
+        vector3 arriving;
+        arriving.x = (arriveBefore * (end.x - start.x) + arriveAfter * (after.x - end.x)) * 0.5f;
+        arriving.y = (arriveBefore * (end.y - start.y) + arriveAfter * (after.y - end.y)) * 0.5f;
+        arriving.z = (arriveBefore * (end.z - start.z) + arriveAfter * (after.z - end.z)) * 0.5f;
+        CurveCoefficients(start, end, leaving, arriving, node->cubic, node->square, node->linear, node->constant);
+    }
 }
 
 void CalculateTimes__9CBasePathFv(Path* self) {
@@ -610,9 +740,100 @@ void CalculateTimes__9CBasePathFv(Path* self) {
     self->length = time;
 }
 
-int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path*, float, vector3*, quaternion*, vector3*) {
-    // not written yet
-    return 0;
+int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, float time, vector3* position, quaternion* rotation, vector3* scale) {
+    if (self->type == 1) {
+        if (time >= self->length) {
+            int last = self->nodes.size() - 1;
+            self->CopyNode(last, position, rotation, scale);
+            return last;
+        }
+    } else
+        time = x_fmod__Fff(time, self->length);
+    int index = -1;
+    int isReturning = 0;
+    float start = 0.0f;
+    float end = 0.0f;
+    int count = self->nodes.size();
+    for (int i = 0; i < count; ++i) {
+        PathNode* node = self->nodes[i];
+        PathNode* next;
+        int nextIndex;
+        start = node->leaveTime;
+        if (i < count - 1) {
+            nextIndex = i + 1;
+            next = self->nodes[nextIndex];
+            end = next->arriveTime;
+        } else if (self->type == 2) {
+            nextIndex = 0;
+            next = self->nodes[0];
+            end = start + next->duration;
+        } else {
+            next = node;
+            nextIndex = i;
+            end = next->arriveTime;
+        }
+        if (time >= node->arriveTime && time < node->leaveTime) {
+            self->CopyNode(i, position, rotation, scale);
+            return i;
+        }
+        if (time >= start && time < end) {
+            index = i;
+            break;
+        }
+        if (self->type == 3) {
+            start = next->returnLeaveTime;
+            end = node->returnArriveTime;
+            if (time >= next->returnArriveTime && time < start) {
+                self->CopyNode(nextIndex, position, rotation, scale);
+                return nextIndex;
+            }
+            if (time >= start && time < end) {
+                index = nextIndex;
+                isReturning = 1;
+                break;
+            }
+        }
+    }
+    if (index == -1) {
+        self->CopyNode(0, position, rotation, scale);
+        return 0;
+    }
+    int nextIndex;
+    if (!isReturning) {
+        if (index < count - 1)
+            nextIndex = index + 1;
+        else if (self->type == 2)
+            nextIndex = 0;
+        else {
+            self->CopyNode(index, position, rotation, scale);
+            return index;
+        }
+    } else {
+        if (index > 0)
+            nextIndex = index - 1;
+        else {
+            self->CopyNode(index, position, rotation, scale);
+            return index;
+        }
+    }
+    PathNode* node = self->nodes[index];
+    PathNode* next = self->nodes[nextIndex];
+    float part = (time - start) / (end - start);
+    if (self->type == 3 && nextIndex < index) {
+        PathNode* other = node;
+        node = next;
+        next = other;
+        part = 1.0f - part;
+    }
+    if (position)
+        CurvePoint(position, part, node->cubic, node->square, node->linear, node->constant);
+    if (rotation && self->hasTurns)
+        *rotation = Blend(node->Orientation(), next->Orientation(), part);
+    if (scale && self->hasScales) {
+        vector3 change = *GetPhyVelocity__15CSimpleParticle(next) - *GetPhyVelocity__15CSimpleParticle(node);
+        *scale = change * part + *GetPhyVelocity__15CSimpleParticle(node);
+    }
+    return index;
 }
 
 vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
@@ -625,8 +846,8 @@ vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
         time = x_fmod__Fff(time, self->length);
     }
     int count = self->nodes.size();
-    PathNode* previous = 0;
     int isReturning = 0;
+    PathNode* previous = 0;
     float part = 0.0f;
     for (int i = 0; node == 0 && i < count; ++i) {
         PathNode* current = self->nodes[i];
@@ -651,16 +872,20 @@ vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
             if (time >= current->returnLeaveTime) {
                 node = previous;
                 isReturning = 1;
-                part = 1.0f - (time - node->returnArriveTime) / (current->returnArriveTime - node->returnArriveTime);
+                part = (time - node->returnArriveTime) / (current->returnArriveTime - node->returnArriveTime);
+                part = 1.0f - part;
             }
         }
         previous = current;
     }
     part = Clamp(part, 0.0f, 1.0f);
+    const vector3& cubic = node->cubic;
+    const vector3& square = node->square;
+    const vector3& linear = node->linear;
     vector3 tangent;
-    tangent.x = node->cubic.x * 3.0f * part * part + (node->square.x * 2.0f * part + node->linear.x);
-    tangent.y = node->cubic.y * 3.0f * part * part + (node->square.y * 2.0f * part + node->linear.y);
-    tangent.z = node->cubic.z * 3.0f * part * part + (node->square.z * 2.0f * part + node->linear.z);
+    tangent.x = (square.x * 2.0f * part + linear.x) + cubic.x * 3.0f * part * part;
+    tangent.y = (square.y * 2.0f * part + linear.y) + cubic.y * 3.0f * part * part;
+    tangent.z = (square.z * 2.0f * part + linear.z) + cubic.z * 3.0f * part * part;
     float length = x_sqrt__Ff(tangent.SquareLength());
     if (length > 0.0f)
         tangent *= 1.0f / length;
@@ -675,8 +900,8 @@ vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
 
 // The time of each node follows its place on the straight line from the first node to the last.
 void fn_800785A0(Path* self) {
-    vector3 start = *Position__9CPathNodeCFv(self->nodes[0]);
-    vector3 end = *Position__9CPathNodeCFv(self->nodes[self->nodes.size() - 1]);
+    const vector3& start = self->NodePosition(0);
+    const vector3& end = self->NodePosition(self->NodeCount() - 1);
     vector3 direction = end - start;
     float length = x_sqrt__Ff(direction.SquareLength());
     direction *= 1.0f / length;
@@ -692,24 +917,26 @@ void fn_800785A0(Path* self) {
 }
 
 void Unitize__9CBasePathFv(Path* self) {
-    float total = 0.0f;
+    int i;
     int count = self->nodes.size();
     self->nodes[0]->distance = 0.0f;
-    for (int i = 0; i < count - 1; ++i) {
+    float total = 0.0f;
+    for (i = 0; i < count - 1; ++i) {
         PathNode* node = self->nodes[i];
         PathNode* next = self->nodes[i + 1];
         float distance = 0.0f;
         vector3 position = *Position__9CPathNodeCFv(node);
         for (int step = 1; step <= 4; ++step) {
             vector3 place;
-            GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, node->leaveTime + next->duration * (step * 0.25f), &place, 0, 0);
-            distance += x_sqrt__Ff((position - place).SquareLength());
+            float start = node->leaveTime;
+            GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, start + next->duration * (step * 0.25f), &place, 0, 0);
+            distance += Distance(position, place);
             position = place;
         }
         next->distance = distance;
         total += distance;
     }
-    for (int i = 0; i < count; ++i)
+    for (i = 0; i < count; ++i)
         SetTime__9CPathNodeFf(self->nodes[i], self->nodes[i]->distance / total);
     CalculateTimes__9CBasePathFv(self);
 }
@@ -748,8 +975,10 @@ void fn_80078B3C(Path* self) {
         fn_80079C20(self->nodes[i], 0.0f);
         distances[i] = fn_800789B4(self, i - 1, 512);
     }
-    for (int i = 0; i < count; ++i)
-        SetTime__9CPathNodeFf(self->nodes[i], distances[i]);
+    for (int i = 0; i < count; ++i) {
+        float distance = distances[i];
+        SetTime__9CPathNodeFf(self->nodes[i], distance);
+    }
     if (self->type == 2)
         SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, count - 1, 512));
     else if (self->type == 3)
@@ -765,11 +994,12 @@ void fn_80078CB0(Path* self) {
     for (int i = 1; i < count; ++i)
         distances[i] = fn_800789B4(self, i - 1, 512);
     for (int i = 0; i < count; ++i) {
+        float distance = distances[i];
         PathNode* node = self->nodes[i];
         if (node->duration != 0.0f)
-            SetTime__9CPathNodeFf(node, distances[i] / node->duration);
+            SetTime__9CPathNodeFf(node, distance / node->duration);
         else
-            SetTime__9CPathNodeFf(node, distances[i]);
+            SetTime__9CPathNodeFf(node, distance);
     }
     if (self->type == 2)
         SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, count - 1, 512));
@@ -780,9 +1010,9 @@ void fn_80078CB0(Path* self) {
 
 Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
     Path* path = _g_Game->CreatePath();
-    PathFields* fields = reinterpret_cast<PathFields*>(path);
-    fields->name = parser->Value();
-    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_802610B8, path->name);
+    const char* name = parser->Value();
+    path->name = name;
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_802610B8, path->name.data);
     int depth = parser->Depth();
     parser->Next();
     while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
@@ -792,7 +1022,7 @@ Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
         } else if (parser->Is(lbl_802610DC)) {
             PathNode* node = fn_800799C4(parser);
             if (node)
-                fn_8022FDB0(&path->nodes, node);
+                path->AddNode(node);
         } else if (path->ParseProperty(parser)) {
             parser->Message456(lbl_80260FF8);
             parser->Next();
@@ -812,7 +1042,7 @@ Path* fn_80079078(const Items<Path*>* self, const char* name) {
     Path* found = 0;
     for (int i = 0; found == 0 && i < self->size(); ++i) {
         Path* path = (*self)[i];
-        if (x_stricmp__FPCcT0(path->name, name) == 0)
+        if (x_stricmp__FPCcT0(path->name.data, name) == 0)
             found = path;
     }
     return found;
@@ -968,14 +1198,12 @@ void fn_800796C4(Argument0_fn_800796C4* argument0) {
 
 void fn_800797D4(Argument0_fn_800796C4* argument0, float x, float y, float z) {
     PathNode* self = reinterpret_cast<PathNode*>(argument0);
-    vector3 angles(x, y, z);
-    self->rotation = angles;
-    angles = angles * 0.01745329f;
-    self->orientation.SetIdentity();
-    self->orientation.RotateZ(angles.z);
-    self->orientation.RotateX(angles.x);
-    self->orientation.RotateY(angles.y);
-    self->orientation.Normalize();
+    self->rotation.Set(x, y, z);
+    vector3 angles;
+    angles.x = x * 0.0174532925f;
+    angles.y = y * 0.0174532925f;
+    angles.z = z * 0.0174532925f;
+    self->orientation.SetAngles(angles);
 }
 
 PathNode* fn_800799C4(Parser* parser) {
@@ -1095,9 +1323,9 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
 }
 
 void fn_80079E48(PerformanceGroup* self, float dt) {
-    self->isDone = 0;
     float time = dt * self->speed;
     self->isPlaying = 0;
+    self->isDone = 0;
     for (int i = 0; i < self->size(); ++i) {
         Performance* performance = (*self)[i];
         void* actor = __opP6CActor__Ct8safe_ptr1Z6CActor(performance->actor);
@@ -1113,8 +1341,7 @@ void fn_80079E48(PerformanceGroup* self, float dt) {
 int fn_80079F64(PerformanceGroups* self, int index) {
     int isLoaded = (*self)[index] != 0;
     if (!isLoaded) {
-        PerformanceGroup* group = new PerformanceGroup;
-        group->name = self->names[index]->data;
+        PerformanceGroup* group = new PerformanceGroup(self->names[index]->data);
         const char* file = self->files[index]->data;
         isLoaded = sym_CPerformanceGroup_Load(group, file);
         if (isLoaded)
@@ -1146,7 +1373,7 @@ int fn_8007A0B4(PerformanceGroups* self, const char* file) {
 
 int fn_8007A248(PerformanceGroups* self, int index, void* argument) {
     int isStarted = 0;
-    if (fn_802306B0(self->active.first, self->active.last, index) != self->active.last)
+    if (Find(self->active, index) != self->active.End())
         LogWarning__5CGameFPCce(_g_Game, lbl_80261658, self->names[index]->data);
     else if (fn_80079F64(self, index)) {
         PerformanceGroup* group = (*self)[index];
