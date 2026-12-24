@@ -130,27 +130,28 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
     v0 += self->margin;
     u1 -= self->margin;
     v1 -= self->margin;
-    float stepU = (u1 - u0) / self->columns;
-    float stepV = (v1 - v0) / self->rows;
     float stepX = width / self->columns;
     float stepY = height / self->rows;
+    float stepU = (u1 - u0) / self->columns;
+    float stepV = (v1 - v0) / self->rows;
+    int row, column;
+    WorldMatrix matrix;
     Vector3 angles;
+    Vector3 offset;
     angles.x = 0.0f;
     angles.y = 0.0f;
     float y = top;
     float v = v0;
-    for (int row = 0; row < self->pointRows; row++) {
+    for (row = 0; row < self->pointRows; row++) {
         float x = left;
         float u = u0;
-        for (int column = 0; column < self->pointColumns; column++) {
+        for (column = 0; column < self->pointColumns; column++) {
             self->points[row * self->pointColumns + column].x = x;
             self->points[row * self->pointColumns + column].y = y;
             self->points[row * self->pointColumns + column].z = 1.0f;
             angles.z = self->waves[row * self->pointColumns + column].angle;
-            WorldMatrix matrix;
             matrix.Identity();
             matrix.Rotate(angles);
-            Vector3 offset;
             offset.x = self->waves[row * self->pointColumns + column].offset;
             offset.y = 0.0f;
             offset.z = 0.0f;
@@ -168,12 +169,22 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
         v += stepV;
     }
     int quad = 0;
-    for (int row = 0; row < self->rows; row++) {
-        for (int column = 0; column < self->columns; column++) {
-            int a = row * self->pointColumns + column;
-            int b = row * self->pointColumns + column + 1;
-            int c = (row + 1) * self->pointColumns + column + 1;
-            int d = (row + 1) * self->pointColumns + column;
+    for (row = 0; row < self->rows; row++) {
+        for (column = 0; column < self->columns; column++) {
+            int a = 0;
+            a += row * self->pointColumns;
+            a += column;
+            int b = 0;
+            b += row * self->pointColumns;
+            b += 1;
+            b += column;
+            int c = 0;
+            c += (row + 1) * self->pointColumns;
+            c += 1;
+            c += column;
+            int d = 0;
+            d += (row + 1) * self->pointColumns;
+            d += column;
             self->vertices[quad * 6 + 0] = self->points[a];
             self->vertexUvs[quad * 6 + 0] = self->uvs[a];
             self->vertexColors[quad * 6 + 0] = self->colors[a];
