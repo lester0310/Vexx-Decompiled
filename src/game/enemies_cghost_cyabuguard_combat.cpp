@@ -641,8 +641,12 @@ int fn_801E39D8() {
 
 extern "C" {
 // 0x801E3A18 (68 bytes): fn_801E3A18
-void fn_801E3A18() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+int fn_801E3A18(char* self) {
+    int* p = *(int**)(self + 324);
+    int result = 0;
+    if ((int)p >= 0 && *p == 19) result = 1;
+    else if ((int)p >= 0 && *p == 20) result = 1;
+    return result;
 }
 }
 
