@@ -91,8 +91,13 @@ struct Hit {
 };
 struct HitPart { char pad0[100]; int bone; };
 struct Bone { char pad0[40]; const char* name; };
-struct BoneList { int words[3]; Bone** bones; };
-struct BodyParts { char pad0[164]; BoneList* list; };
+struct BoneList {
+    int words[3];
+    Bone** first;                   // 12
+    Bone** begin() const { return first; }
+    Bone* const& operator[](unsigned index) const { return *(begin() + index); }
+};
+struct BodyParts { char pad0[164]; BoneList* bones; };
 struct NavLevel { char pad0[260]; NavData* nav; };
 struct ModeSettings { int words[3]; int flags; };
 

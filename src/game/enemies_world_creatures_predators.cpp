@@ -747,7 +747,7 @@ void fn_801DA0AC(Predator* self, Creature* other, int kind) {
 // A hit does no damage; one on a certain part of the body makes it flinch.
 void fn_801DA154(Creature* self, Hit* hit, int kind) {
     if (hit->part && hit->part->bone >= 0) {
-        if (!x_strcmp__FPCcT0(lbl_802A7DD8, reinterpret_cast<BodyParts*>(self)->list->bones[hit->part->bone]->name))
+        if (!x_strcmp__FPCcT0(lbl_802A7DD8, (*reinterpret_cast<BodyParts*>(self)->bones)[hit->part->bone]->name))
             self->V76(8);
     }
     hit->damage = 0.0f;
