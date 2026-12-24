@@ -1689,7 +1689,7 @@ void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target)
     if (self->actions & 0x100)
         camera->turn = 0.0f;
     else if (self->actions & 0x80)
-        fn_8011596C(camera, self->turn * 0.017453292f, self->turnKind, self->turnSeconds);
+        fn_8011596C(camera, self->turn * 0.017453293f, self->turnKind, self->turnSeconds);
     if (self->actions & 0x200)
         camera->height = self->height;
     if (self->actions & 0x400)
@@ -2495,7 +2495,7 @@ void fn_80068E1C(const CVelocityLinkEvent* self, CActor* actor, CActor* source, 
         return;
     way *= 1.0f / length;
     if (self->options & 1) {
-        float angle = x_atan2__Fff(way.x, way.z) + 3.141593f;
+        float angle = x_atan2__Fff(way.x, way.z) + 3.14159265f;
         EditAngles(who).y = angle;
     }
     if (speed == 0.0f && time == 0.0f) {
@@ -3254,7 +3254,7 @@ void fn_8006A884(const CLightningLinkEvent* self, CActor*, CActor* source, CActo
             lightning->toHotPoint = toHotPoint;
             __as__Q25x_std6stringFRCQ25x_std6string(&lightning->swooshName, self->swoosh);
             lightning->waveHeight = self->waveHeight;
-            lightning->spread = x_sin__Ff(self->spread * 0.01745329f);
+            lightning->spread = x_sin__Ff(self->spread * 0.017453293f);
             lightning->length = self->length;
             lightning->lengthSpread = self->lengthSpread;
             lightning->minSteps = self->minSteps;
