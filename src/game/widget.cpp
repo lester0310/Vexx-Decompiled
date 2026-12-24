@@ -96,15 +96,15 @@ extern void* _g_Game;
 }
 struct Layer;
 struct Widget;
-struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first() const { return count ? firstChild : 0; } Widget* last() const { return count ? lastChild : 0; } };
+struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first() const { return count ? firstChild : 0; } Widget* last() const { return count ? lastChild : 0; } 
+    // The second loop of FindFocusAfter and FindFocusBefore needs this form (INFERRED: a second accessor or an iterator constructor).
+    Widget* head() const { if (!count) return 0; return firstChild; } Widget* tail() const { if (!count) return 0; return lastChild; } };
 struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
-struct Vector2 { float x, y; Vector2() {} inline Vector2(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
+struct Vector2 { float x, y; Vector2() {} Vector2(float a, float b) { Set(a, b); } void Set(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
 extern "C" {
 int fn_800D2424(void*);
 int fn_800D2454(void*);
-void* fn_802454F4(void*, float, float);
 }
-inline Vector2::Vector2(float a, float b) { fn_802454F4(this, a, b); }
 struct Point3 { float x, y, z; };
 struct WidgetMethods {
     char field0[608];
@@ -420,7 +420,7 @@ void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float
 void fn_800F0EC0(Widget*, int);
 void fn_800F08A0(Widget*, const char*, ByteColor, float, float, ByteColor);
 void fn_800C9084(Widget*);
-void fn_800B26CC(Font*, const char*, int, int, int, int, float, float, float, float);
+void fn_800B26CC(Font*, float, float, const char*, float, float, int, int, int, int);
 void fn_80130224(DeletableSprite*, float);
 void fn_801302F4(DeletableSprite*, float, float, float, float);
 void* fn_8012FF64(void*, int);
@@ -457,7 +457,6 @@ void fn_80083A60(Substitution*, Parser*);
 int fn_80124384(FontManager*, const char*);
 int fn_80045EFC(void*, Parser*, const char*, const char*);
 int x_strlen__FPCc(const char*);
-extern const char lbl_8026A44C[], lbl_8026A478[], lbl_8026A4B8[], lbl_8026A5A8[], lbl_8026A5B0[], lbl_8026A5B8[], lbl_8026A5C0[], lbl_8026A5C8[], lbl_8026A5D0[], lbl_8026A5D8[], lbl_8026A5E0[], lbl_8026A5E8[], lbl_8026A5F0[];
 }
 // A color in one word, red in the low byte.
 struct PackedColor : ByteColor {
@@ -477,8 +476,8 @@ void fn_800F388C(Widget* self);
 void SuppressParticles__6CActorFi(void*, int);
 void fn_800EF804(Widget* self) {
     self->field268 = 0;
-    self->field270 = 0;
     self->finalized = 0;
+    self->field270 = 0;
     self->age = 0.0f;
     self->state = 0;
     self->alignX = 0;
@@ -678,7 +677,7 @@ void fn_800F02DC(Widget* self) {
             if (leaf) {
                 float x = leaf->x - leaf->scale.x * 10.0f;
                 float y = leaf->y;
-                fn_800B26CC(GAME->fontManager->find(leaf->font), ">", 0, 0, 0, 0, x, y, leaf->scale.x, leaf->scale.y);
+                fn_800B26CC(GAME->fontManager->find(leaf->font), x, y, ">", leaf->scale.x, leaf->scale.y, 0, 0, 0, 0);
             }
         }
         if (lbl_8030A908 && lbl_802A6338) {
@@ -1025,7 +1024,7 @@ Widget* fn_800F1DD0(Widget* self, Widget* from, int wrap) {
         if (widget->focusable()) found = widget;
     if (found) return found;
     if (wrap && from)
-        for (ListIterator it(self->children.first()); !found && it.node; it.next())
+        for (ListIterator it(self->children.head()); !found && it.node; it.next())
             if (it.node->focusable()) found = it.node;
     return found;
 }
@@ -1037,8 +1036,8 @@ Widget* fn_800F1EDC(Widget* self, Widget* from, int wrap) {
     for (; !found && widget; widget = widget->previous)
         if (widget->focusable()) found = widget;
     if (!found && wrap && from) {
-        ListIterator it(self->children.last());
-        for (; it.node && !found; it.previous())
+        ListIterator it(self->children.tail());
+        for (; !found && it.node; it.previous())
             if (it.node->focusable()) found = it.node;
     }
     return found;
@@ -1132,21 +1131,41 @@ Widget* fn_800F2770(Widget* self, float tolerance, int wrap, int player) {
 }
 }
 
+// Names of the text file and the members they set.
+struct CProperty { const char* name; int type; int offset; int field0C; };
+extern const CProperty lbl_8026A4B8[] = {
+    { "w_t", 15, 680, 0 },
+    { "w_bm", 15, 828, 0 },
+    { "w_xlay", 14, 644, 0 },
+    { "w_ylay", 14, 648, 0 },
+    { "w_fsx", 13, 720, 0 },
+    { "w_fsy", 13, 724, 0 },
+    { "w_sp", 4, 636, 0 },
+    { "w_wc", 5, 640, 0 },
+    { "w_dsx", 13, 728, 0 },
+    { "w_dsy", 13, 732, 0 },
+    { "w_u1", 13, 744, 0 },
+    { "w_v1", 13, 748, 0 },
+    { "w_u2", 13, 752, 0 },
+    { "w_v2", 13, 756, 0 },
+    { 0, 0, 0, 0 },
+};
+
 // 0x800F29F4 CWidget::ParseProperty
 bool CWidget::ParseProperty(Parser* parser) {
     Widget* self = (Widget*)this;
     bool parsed = false;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A4B8)) {
         parsed = true;
-        if (parser->is(lbl_8026A44C)) fn_800825F8(&self->text);
-        else if (parser->is(lbl_8026A478)) {
+        if (parser->is("w_t")) fn_800825F8(&self->text);
+        else if (parser->is("w_sp")) {
             if (self->field27C & 1) self->state |= 1;
             else self->state &= ~1;
             if (self->field27C & 2) self->state |= 0x800000;
             else self->state &= ~0x800000;
         }
     } else if (fn_800C9194((Actor*)self, parser)) parsed = true;
-    else if (fn_800827C4(&self->textId, parser, lbl_8026A5A8, lbl_8026A5B0)) parsed = true;
+    else if (fn_800827C4(&self->textId, parser, "w_tmf", "w_tmn")) parsed = true;
     else if (fn_80083B38(parser)) {
         if (fn_80083AB0(parser)) {
             Substitution* substitution = fn_80083A3C(__nw__FUi(16));
@@ -1154,31 +1173,31 @@ bool CWidget::ParseProperty(Parser* parser) {
             fn_80083A60(self->substitutions.last[-1], parser);
         } else if (self->substitutions.filled()) fn_80083A60(self->substitutions.last[-1], parser);
         parsed = true;
-    } else if (parser->is(lbl_8026A5B8)) {
+    } else if (parser->is("w_fon")) {
         self->style = fn_80124384(GAME->fontManager, parser->value());
-    } else if (parser->is(lbl_8026A5C0)) {
+    } else if (parser->is("w_fc")) {
         parser->read(self->color);
         self->color.a = 255;
         parsed = true;
-    } else if (parser->is(lbl_8026A5C8)) {
+    } else if (parser->is("w_fbc")) {
         parser->read(self->shade);
         self->shade.a = 255;
         parsed = true;
-    } else if (parser->is(lbl_8026A5D0)) {
+    } else if (parser->is("w_dsc")) {
         parser->read(self->shadow);
         self->shadow.a = 255;
         parsed = true;
-    } else if (parser->is(lbl_8026A5D8)) {
+    } else if (parser->is("w_bc")) {
         unsigned char alpha = self->background.a;
         parser->read(self->background);
         self->background.a = alpha;
         parsed = true;
-    } else if (parser->is(lbl_8026A5E0)) {
+    } else if (parser->is("w_ba")) {
         float alpha;
         parser->read(&alpha);
         self->background.a = (int)(alpha * 255.99f);
         parsed = true;
-    } else if (fn_80045EFC(&self->history, parser, lbl_8026A5E8, lbl_8026A5F0)) parsed = true;
+    } else if (fn_80045EFC(&self->history, parser, "w_thf", "w_thi")) parsed = true;
     return parsed;
 }
 extern "C" {
@@ -1229,19 +1248,24 @@ typedef unsigned char Byte;
 ByteColor lbl_8030A0A8(Byte(255), Byte(255), Byte(0), Byte(255));
 ByteColor lbl_8030A0AC(Byte(255), Byte(255), Byte(255), Byte(255));
 ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
+
+// The inline functions after this point belong to this file: normal globals in .text after the static initializer, not linkonce copies.
+#pragma implementation
+#pragma interface
+
 extern "C" {
 
 // 0x800F3160 fn_800F3160
-char* fn_800F3160() { return lbl_802A633C; }
+inline char* fn_800F3160() { return lbl_802A633C; }
 
 // 0x800F316C CWidget::Make
 void* fn_800EFAD4(void* self, const char* name, const char* a, const char* b);
-void* fn_800F316C(const char* name, const char* a, const char* b) {
+inline void* fn_800F316C(const char* name, const char* a, const char* b) {
     return fn_800EFAD4(__nw__FUi(832), name, a, b);
 }
 
 // 0x800F31B4 CWidget::~CWidget
-void fn_800F31B4(Widget* self, int flags) {
+inline void fn_800F31B4(Widget* self, int flags) {
     self->methods = lbl_802AEFE8;
     __builtin_delete(self->repeat);
     self->repeat = 0;
@@ -1254,7 +1278,7 @@ void fn_800F31B4(Widget* self, int flags) {
 }
 
 // 0x800F3278 CWidget::Activate
-int fn_800F3278(Widget* self) {
+inline int fn_800F3278(Widget* self) {
     int handled = 0;
     if (self->callback) self->callback(self);
     else if (self->focus) handled = self->focus->call()->activate();
@@ -1263,21 +1287,21 @@ int fn_800F3278(Widget* self) {
 }
 
 // 0x800F330C fn_800F330C
-int fn_800F330C(Widget* self) {
+inline int fn_800F330C(Widget* self) {
     int handled = 0;
     if (self->focus) handled = self->focus->call()->moveNext();
     return handled;
 }
 
 // 0x800F3350 fn_800F3350
-int fn_800F3350(Widget* self) {
+inline int fn_800F3350(Widget* self) {
     int handled = 0;
     if (self->focus) handled = self->focus->call()->movePrevious();
     return handled;
 }
 
 // 0x800F3394 fn_800F3394
-int fn_800F3394(Widget* self) {
+inline int fn_800F3394(Widget* self) {
     int handled = 0;
     if (self->focus) handled = self->focus->call()->accept();
     if (self->in(0x20000)) fn_800F3494(self);
@@ -1285,20 +1309,20 @@ int fn_800F3394(Widget* self) {
 }
 
 // 0x800F3410 fn_800F3410
-int fn_800F3410(Widget* self) {
+inline int fn_800F3410(Widget* self) {
     if (self->parent) self->parent->call()->cancel();
     if (self->in(0x80000)) self->call()->refresh();
     return 1;
 }
 
 // 0x800F3494 fn_800F3494
-void fn_800F3494(Widget* self) { self->call()->cancel(); }
+inline void fn_800F3494(Widget* self) { self->call()->cancel(); }
 
 // 0x800F34C8 fn_800F34C8
-int fn_800F34C8() { return 0; }
+inline int fn_800F34C8() { return 0; }
 
 // 0x800F34D0 CWidget::HandleGotFocus
-bool fn_800F34D0(Widget* self) {
+inline bool fn_800F34D0(Widget* self) {
     bool handled = false;
     if (fn_800F1DD0(self, 0, 0)) {
         fn_800F3618(self, fn_800F1DD0(self, 0, 0));
@@ -1308,10 +1332,10 @@ bool fn_800F34D0(Widget* self) {
 }
 
 // 0x800F3534 CWidget::HandleLosingFocus
-int fn_800F3534() { return 0; }
+inline int fn_800F3534() { return 0; }
 
 // 0x800F353C CWidget::Setup
-void fn_800F353C(Widget* self) {
+inline void fn_800F353C(Widget* self) {
     Setup__6CActorFv((Actor*)self);
     fn_800D6450(self, 114);
     self->options |= 0x2000;
@@ -1322,7 +1346,7 @@ void fn_800F353C(Widget* self) {
 }
 
 // 0x800F35A0 CWidget::End
-void CWidget::End() {
+inline void CWidget::End() {
     Widget* self = (Widget*)this;
     if (self->parent && self->parent->focus == self) self->parent->focus = 0;
     End__6CActorFv(self);
@@ -1330,14 +1354,14 @@ void CWidget::End() {
 extern "C" {
 
 // 0x800F35E0 CWidget::FocusedLeaf
-Widget* fn_800F35E0(const Widget* self) {
+inline Widget* fn_800F35E0(const Widget* self) {
     Widget* leaf = self->focus;
     while (leaf && leaf->focus) leaf = leaf->focus;
     return leaf;
 }
 
 // 0x800F3618 CWidget::ChangeFocus
-void fn_800F3618(Widget* self, Widget* target) {
+inline void fn_800F3618(Widget* self, Widget* target) {
     if (self->focus != target) {
         if (!target) {
             if (self->focus) {
@@ -1359,7 +1383,7 @@ void fn_800F3618(Widget* self, Widget* target) {
 }
 
 // 0x800F3708 CWidget::Finalize
-void fn_800F3708(Widget* self) {
+inline void fn_800F3708(Widget* self) {
     if (self->active) {
         fn_800F19EC(self);
         fn_800F11B8(self);
@@ -1370,7 +1394,7 @@ void fn_800F3708(Widget* self) {
 }
 
 // 0x800F3798 CWidget::PreviousActiveSibling
-Widget* fn_800F3798(const Widget* self, unsigned skip) {
+inline Widget* fn_800F3798(const Widget* self, unsigned skip) {
     Widget* found = 0;
     for (ListIterator it(self->previous); !found && it.node; it.previous())
         if (it.node->active && !it.node->in(skip)) found = it.node;
@@ -1378,7 +1402,7 @@ Widget* fn_800F3798(const Widget* self, unsigned skip) {
 }
 
 // 0x800F37F0 CWidget::RestartAutoRepeat
-void fn_800F37F0(Widget* self) {
+inline void fn_800F37F0(Widget* self) {
     if (self->repeat) {
         self->repeat->count = 0;
         self->repeat->time = self->repeat->delay;
@@ -1387,14 +1411,14 @@ void fn_800F37F0(Widget* self) {
 }
 
 // 0x800F3820 CWidget::SetSprite
-void fn_800F3820(Widget* self, const char* name) {
+inline void fn_800F3820(Widget* self, const char* name) {
     __as__Q25x_std6stringFPCc(&self->spriteName, name);
     fn_800F2E98(self);
 }
 }
 
 // 0x800F3858 CWidget::AddTextSubstitution
-void CWidget::AddTextSubstitution(Substitution* substitution) {
+inline void CWidget::AddTextSubstitution(Substitution* substitution) {
     if (substitution) fn_80245528(&((Widget*)this)->substitutions, &substitution);
 }
 extern "C" {
@@ -1407,7 +1431,7 @@ static inline void destroy(Substitution* substitution) {
         __builtin_delete(substitution);
     }
 }
-void fn_800F388C(Widget* self) {
+inline void fn_800F388C(Widget* self) {
     while (self->substitutions.any()) {
         destroy(self->substitutions.back());
         self->substitutions.pop();

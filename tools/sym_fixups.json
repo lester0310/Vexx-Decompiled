@@ -7240,6 +7240,30 @@
  ],
  "widget.o": [
   [
+   "Set__7Vector2ff",
+   "fn_802454F4"
+  ],
+  [
+   "ScreenWidth__5CGame",
+   "CGame::ScreenWidth"
+  ],
+  [
+   "ScreenHeight__5CGame",
+   "CGame::ScreenHeight"
+  ],
+  [
+   "ParseProperty__7CWidgetP6Parser",
+   "CWidget::ParseProperty"
+  ],
+  [
+   "End__7CWidget",
+   "CWidget::End"
+  ],
+  [
+   "AddTextSubstitution__7CWidgetP12Substitution",
+   "CWidget::AddTextSubstitution"
+  ],
+  [
    "__12WidgetObjectUiPCc",
    "fn_800EF9AC"
   ],
