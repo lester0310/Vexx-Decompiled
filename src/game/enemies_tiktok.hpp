@@ -7,7 +7,7 @@
 #include "game/creature.hpp"
 
 struct CreatureTables : ActorBase {
-    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
+    virtual const void* V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
     virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();
     virtual void V13(int, ActorBase*, void*); virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
     virtual void V18(); virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
@@ -26,7 +26,7 @@ struct CreatureTables : ActorBase {
     virtual void V96(); virtual void V97(); virtual void V98(); virtual int V99(); virtual int V100(); virtual void V101();
     virtual int V102(); virtual int V103(); virtual void V104(); virtual void V105(); virtual void V106();
     virtual void V107(); virtual void V108(); virtual int V109(); virtual int V110(); virtual int V111(); virtual void V112();
-    virtual void V113(); virtual void V114(); virtual void V115(ActorBase*); virtual void V116(); virtual void V117();
+    virtual void V113(); virtual void V114(ActorBase*, struct Contact*); virtual void V115(ActorBase*); virtual void V116(); virtual void V117();
     virtual void V118(); virtual void V119(); virtual int V120(); virtual void V121(int); virtual void V122();
     virtual void V123(); virtual float V124(); virtual float V125(); virtual int V126(); virtual void V127();
     virtual void V128(); virtual void V129(); virtual void V130(); virtual void V131(); virtual void V132();
@@ -80,7 +80,9 @@ struct CreatureCore : CreatureTables {
     Vec3 lookPoint;                 // 956
     char pad968[144];
     float pushScale;                // 1112
-    char pad1116[76];
+    char pad1116[20];
+    float bounceTimer;              // 1136
+    char pad1140[52];
     float minimumCosine;            // 1192: how far to the side it can move
     char pad1196[52];
     Vec3 pathPoint;                 // 1248
@@ -106,6 +108,22 @@ struct CreatureCore : CreatureTables {
         return set;
     }
 };
+
+struct Surface {
+    char pad0[24];
+    int flags;                      // 24
+    float damage;                   // 28
+};
+struct Contact {
+    char pad0[36];
+    Vec3 normal;                    // 36
+    char pad48[20];
+    Vec3 motion;                    // 68
+    Surface* surface;               // 80
+    int word84;
+    int part88, part92;             // 88
+};
+struct AttackHit { int words[29]; };
 
 struct PlayerActor : CreatureTables {
     char pad612[1368];

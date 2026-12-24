@@ -1,0 +1,26 @@
+---
+unit: game/enemies_ctiktok
+symbol: enemies_ctiktok
+status: open
+score: 21/23
+updated: 2026-12-24
+levers: []
+---
+
+# enemies_ctiktok
+
+## Summary
+
+Shared creature code: choice of the next mode, turning, movement, sight, home range, and the touch of the player. The class is probably `CCreature` (INFERRED).
+Types: `src/game/enemies_tiktok.hpp`. It has its own view of the virtual table, because `creature.hpp` declares some slots without the result that this unit uses.
+
+## Attempts
+
+- 2026-12-24: rewritten on `ActorBase` with `-mps-float`; 1 to 21 of 23. What the hard functions needed:
+  - `fn_801C6DAC`, `fn_801C7148`: the result of `fn_800D2BEC` is a named `Vec3`, and the added height is a named local before it.
+  - `fn_801C7148`, `fn_801C7CC8`: `Add` and `Subtract` read the three numbers of the offset first; the position, the push and the goal are named references.
+  - `fn_801C7CC8`: `const float most = 0.99f` before the call that gives the reach.
+  - `fn_801C7FD0`: the result is declared before the distance.
+- 2026-12-24: `fn_801C84A0` (touch of the player) is 10 instructions from exact, all in the order of the last call `fn_8019945C(player, way * 6.0f, 0, 0.1f)`.
+  Tried without effect: named push, named factor, `const float` time, scale functions with `Set` and with locals, an inline wrapper, `Vec3` by value, a result type.
+- 2026-12-24: `fn_801C88B8` (collision with an actor, 727 instructions): see the source for its state.

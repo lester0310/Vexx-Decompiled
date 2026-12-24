@@ -68,6 +68,17 @@ void fn_800CB864(ActorBase*, int, int, float);
 float fn_80196D34(PlayerActor*);
 void fn_801CE478(CreatureCore*, PlayerActor*);
 void fn_8019945C(PlayerActor*, const Vec3&, int, float);
+extern const int lbl_802A7D00;      // type of CCreature
+extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
+float x_sqrt__Ff(float);
+int IsDerived(const void*, const void*)
+    __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");
+void HandleCollision(ActorBase*, ActorBase*, Contact*, void*)
+    __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
+int fn_80167288(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
+int fn_801C9B84(CreatureCore*);
+int fn_801C9C04(CreatureCore*, Vec3&, int, int, Contact*, int);
+void fn_801C9D88(CreatureCore*, const Vec3&, Vec3&);
 Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
 void fn_801C75D8(CreatureCore*);
 float fn_801C7760(CreatureCore*);
@@ -750,7 +761,105 @@ void fn_801C84A0(CreatureCore* self, PlayerActor* player) {
     }
 }
 
-void fn_801C88B8() {
-    // not written yet
+struct ActorState {
+    char pad0[104];
+    unsigned char now, before;      // 104
+};
+inline int AnimationState(const ActorBase* self) {
+    const ActorState* state = reinterpret_cast<const ActorState*>(self);
+    return state->now | state->before;
+}
+inline float ModeTime(const ActorBase* self) { return self->mode ? self->mode->time : 0.0f; }
+inline Vec3& Velocity(ActorBase* self) {
+    if (!self->physics)
+        AddPhysics__6CActorFv(self);
+    return self->physics->velocity;
+}
+inline const Vec3& CurrentVelocity(const ActorBase* self) { return self->physics ? self->physics->velocity : m_ZeroVector__6CActor; }
+inline void SetLength(Vec3& v, float length) {
+    float old = x_sqrt__Ff(v.SquaredLength());
+    v *= old > 0.0f ? length / old : 0.0f;
+}
+inline bool IsCreature(CreatureTables* actor) {
+    bool creature = false;
+    const void* type = actor->V1();
+    if (&lbl_802A7D00 == type || (type && IsDerived(&lbl_802A7D00, *(const void* const*)type)))
+        creature = true;
+    return creature;
+}
+inline CreatureTables* AsCreature(CreatureTables* actor) { return actor && IsCreature(actor) ? actor : 0; }
+
+// The creature hits another actor.
+void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, void* response) {
+    if (contact->surface && (contact->surface->flags & 8) && contact->surface->damage > 0.0f && !IsKind(self, 64)) {
+        self->dying = 1;
+        if (!IsDead(self))
+            fn_800CB864(self, 1, 1, 0.0f);
+        else
+            self->V60();
+        return;
+    }
+    if (IsKind(other, 8)) {
+        HandleCollision(self, other, contact, response);
+        AttackHit hit;
+        if (!fn_80167288((char*)other + 1992, hit, other, other->position, self))
+            self->V114(other, contact);
+        return;
+    }
+    if (Mode(self) == 10 || Mode(self) == 9) {
+        HandleCollision(self, other, contact, response);
+        int state = AnimationState(self);
+        if (!(state & 1) && (state & 2) && (self->bounceTimer < 0.0f || self->bounceTimer > 0.2f) && ModeTime(self) > 0.2f) {
+            Vec3 way = contact->motion;
+            way -= contact->normal * Dot(way, contact->normal) * 2.0f;
+            Normalize(way);
+            way *= 5.0f;
+            Velocity(self) = way;
+            self->bounceTimer = 0.0f;
+        }
+        return;
+    }
+    if (self->movesOnlyAhead && (IsKind(other, 2) || IsKind(other, 256)) && (contact->part92 >= 0 || contact->part88 >= 0)) {
+        HandleCollision(self, other, contact, response);
+        if (fn_801C9B84(self)) {
+            Vec3 way = self->position;
+            way.SubtractFlat(self->point196);
+            if (!NormalizeOnly(way)) {
+                way = lbl_80309FAC;
+                way.y = 0.0f;
+                NormalizeOnly(way);
+            }
+            Vec3 normal = contact->normal;
+            normal.y = 0.0f;
+            NormalizeOnly(normal);
+            if (Mode(self) == 7 || Mode(self) == 6 || Dot(normal, way) >= -0.1) {
+                if (fn_801C9C04(self, way, 1, 1, contact, 0))
+                    fn_801C9D88(self, way, way);
+            }
+        }
+        return;
+    }
+    if (self->movesOnlyAhead) {
+        CreatureTables* creature = AsCreature(other);
+        if (creature && CanCollide(self, creature)) {
+            const Vec3& normal = contact->normal;
+            Vec3& otherVelocity = Velocity(other);
+            float speed = Dot(otherVelocity, normal);
+            otherVelocity += normal * (speed * 0.3f - speed);
+            Vec3& velocity = Velocity(self);
+            speed = Dot(velocity, normal);
+            velocity += normal * (speed * 0.3f - speed);
+            if (fn_800D2BEC(self).y - fn_800D2BEC(creature).y >= 0.7f && CurrentVelocity(self).SquaredLength() <= Square(3.0f)) {
+                Velocity(self).y = 0.0f;
+                Vec3 away = self->position;
+                away -= creature->position;
+                away.y = 0.0f;
+                SetLength(away, 2.0f);
+                Velocity(self) += away;
+                Velocity(self).y = 2.0f;
+            }
+        }
+    }
+    HandleCollision(self, other, contact, response);
 }
 }
