@@ -8867,5 +8867,19 @@
    "Evaluate__23CParticleFormulaHandlerPCcPi",
    "Evaluate__23CParticleFormulaHandlerFPCcPi"
   ]
- ]
+ ],
+  "portal.o": [
+    ["__t8safe_ptr1Z6CActorP6CActor", "fn_8023F044"],
+    ["actorVectorDestroy", "__dt__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"],
+    ["actorVectorErase", "erase__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FP17safe_ptr<6CActor>"],
+    ["infoListReduce", "Reduce__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>Fv"],
+    ["portalFind", "find<PP7CPortal,P7CPortal>__5x_stdFPP7CPortalPP7CPortalRCP7CPortal"],
+    ["portalPushBack", "push_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FRCP7CPortal"],
+    ["CMaterialManager_DeferredPreRender", "CMaterialManager::DeferredPreRender"],
+    ["CPortal_ParseProperty", "CPortal::ParseProperty"],
+    ["setupManager", "CMemoryUnitManager::SetBrowserTitleText"],
+    ["infoListBegin", "begin__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"],
+    ["infoListEnd", "end__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"],
+    ["infoListErase", "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"]
+  ]
 }
