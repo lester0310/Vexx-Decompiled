@@ -12694,6 +12694,22 @@
  ],
  "link_event_parameters.o": [
   [
+   "CLinkConditional_IsTrue",
+   "CLinkConditional::IsTrue"
+  ],
+  [
+   "CActor_IdText",
+   "CActor::IdText"
+  ],
+  [
+   "CShadowManager_IsCollectingShadows",
+   "CShadowManager::IsCollectingShadows"
+  ],
+  [
+   "CControllerLinkCause_ConditionIsTrue",
+   "CControllerLinkCause::ConditionIsTrue"
+  ],
+  [
    "CEffectSys_Create",
    "CEffectSys::__ct"
   ],
@@ -12720,10 +12736,6 @@
   [
    "Update__18CParticleContainer",
    "CParticleContainer::Update"
-  ],
-  [
-   "IsTrue__16CLinkConditional",
-   "CLinkConditional::IsTrue"
   ],
   [
    "Apply__28CLinkEventToChangeVisibilityPvT1P6CActor",

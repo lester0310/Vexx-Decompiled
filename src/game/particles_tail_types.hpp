@@ -132,7 +132,8 @@ public:
     void* actors;
     char unknownB0[0x20];
     void* paths;
-    char unknownD4[0xD4];
+    char unknownD4[0xD0];
+    void* clock;
     CCalculator* calculator;
     char unknown1AC[0x28];
     void* portals;
