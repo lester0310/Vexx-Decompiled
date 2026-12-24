@@ -1899,7 +1899,7 @@ struct HistoryConditional {
 
 static inline int ReadCounter(CActor* target, int& value) {
     const LinkTimerCounters* counters = target->Counters();
-    int found = counters && value > 0 && counters->Has(value);
+    unsigned char found = counters && value > 0 && counters->Has(value);
     if (found)
         value = counters->Value(value);
     else
@@ -2105,10 +2105,21 @@ struct DayClock {
     int DayMinutes(const DayTime& at) const { return at.minute + minutesPerHour * at.hour; }
 };
 
-static inline bool IsBetween(int now, int first, int second) {
+// A range whose first time is after its second time goes past midnight.
+static inline int IsBetween(int now, int first, int second) {
+    int result;
+    if (first <= second)
+        result = InRange(now, first, second);
+    else
+        result = now >= first || now <= second;
+    return result;
+}
+
+// The same test, with the second time first.
+static inline int IsBetweenLate(int now, int first, int second) {
     if (first <= second)
         return InRange(now, first, second);
-    return now >= first || now <= second;
+    return now <= second || now >= first;
 }
 
 int fn_800601D8(const TimeOfDayConditional* self, CActor* target) {
@@ -2133,7 +2144,7 @@ int fn_800601D8(const TimeOfDayConditional* self, CActor* target) {
             result = now > self->second;
             break;
         case 5:
-            result = now > self->second || IsBetween(now, self->first, self->second);
+            result = now > self->second || IsBetweenLate(now, self->first, self->second);
             break;
         default:
             result = 0;
