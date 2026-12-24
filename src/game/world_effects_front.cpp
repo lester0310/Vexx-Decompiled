@@ -182,9 +182,7 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
             c += (row + 1) * self->pointColumns;
             c += 1;
             c += column;
-            int d = 0;
-            d += (row + 1) * self->pointColumns;
-            d += column;
+            int d = (row + 1) * self->pointColumns + column;
             self->vertices[quad * 6 + 0] = self->points[a];
             self->vertexUvs[quad * 6 + 0] = self->uvs[a];
             self->vertexColors[quad * 6 + 0] = self->colors[a];
