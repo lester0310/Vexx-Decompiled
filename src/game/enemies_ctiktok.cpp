@@ -383,7 +383,7 @@ void fn_801C6A10(CreatureCore* self) {
             float reachSquared = reach * reach;
             if (attack && number != self->lastAttack && (!self->targetKinds || (KindBit(attack) & self->targetKinds))
                 && flatDistanceSquared(self->position, player->position) <= reachSquared
-                && Absolute(fn_800D5650(self, player)) <= 1.39626f) {
+                && Absolute(fn_800D5650(self, player)) <= 1.39626336f) {
                 self->lastAttack = number;
                 if (x_frand__Fff(0.0f, 1.0f) <= self->dodgeChance) {
                     self->V121((int)player);
@@ -540,7 +540,7 @@ float fn_801C7760(CreatureCore* self) {
         if (fn_8019837C(player))
             reach *= 0.5f;
         if (!(away > reach * reach)) {
-            if (self->bodyScale > 0.0f || !(angle < 3.14159f) || !(Absolute(fn_800D574C(self, player)) > angle * 0.5f))
+            if (self->bodyScale > 0.0f || !(angle < 3.14159274f) || !(Absolute(fn_800D574C(self, player)) > angle * 0.5f))
                 seen = 1.0f;
         }
     }
@@ -596,7 +596,7 @@ void fn_801C7CC8(CreatureCore* self) {
     Vec3 point(0.0f, 0.0f, 0.0f);
     if (reach > 0.0f) {
         float sine, cosine;
-        x_sincos__FfRfRf(x_frand__Fff(0.0f, 6.28319f), sine, cosine);
+        x_sincos__FfRfRf(x_frand__Fff(0.0f, 6.28318548f), sine, cosine);
         point.x += reach * cosine;
         point.z += reach * sine;
         if (height > 0.0f)
@@ -825,11 +825,12 @@ void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, vo
         int state = AnimationState(self);
         bool changed = !(state & 1);
         if (changed && (state & 2) && (self->bounceTimer < 0.0f || self->bounceTimer > 0.2f) && ModeTime(self) > 0.2f) {
+            const float speed = 5.0f;
             Vec3 way = contact->motion;
             Vec3 along = contact->normal * Dot(way, contact->normal);
             way -= along * 2.0f;
             Normalize(way);
-            way *= 5.0f;
+            way *= speed;
             Velocity(self) = way;
             self->bounceTimer = 0.0f;
         }
