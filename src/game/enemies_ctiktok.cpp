@@ -64,6 +64,10 @@ void fn_80076604(NavData*, int);
 int fn_800756FC(NavData*, int, CreatureCore*);
 void fn_80075C0C(NavData*, int*, int);
 
+void fn_800CB864(ActorBase*, int, int, float);
+float fn_80196D34(PlayerActor*);
+void fn_801CE478(CreatureCore*, PlayerActor*);
+void fn_8019945C(PlayerActor*, const Vec3&, int, float);
 float fn_801C7760(CreatureCore*);
 int fn_801C7A98(CreatureCore*, const Vec3&);
 int fn_801C80E4(CreatureCore*, ActorBase*);
@@ -145,6 +149,79 @@ inline bool Normalize(Vec3& v) {
     if (valid)
         v *= x_1oversqrt__Ff(lengthSquared);
     return valid;
+}
+
+inline bool NormalizeOnly(Vec3& v) {
+    float lengthSquared = v.x * v.x + v.z * v.z;
+    bool valid = lengthSquared >= 1e-25f;
+    if (valid) {
+        float scale = x_1oversqrt__Ff(lengthSquared);
+        v.x *= scale;
+        v.z *= scale;
+    }
+    return valid;
+}
+
+struct Shape {
+    int word0;
+    float height;                   // 4
+};
+struct ShapedActor {
+    char pad0[46];
+    unsigned char solid;            // 46
+    char pad47[117];
+    Shape* shape;                   // 164
+};
+inline const ShapedActor* ShapeOf(const ActorBase* actor) { return reinterpret_cast<const ShapedActor*>(actor); }
+
+inline bool IsKind(const ActorBase* actor, int mask) {
+    bool set = true;
+    if (!(actor->kinds & mask))
+        set = false;
+    return set;
+}
+inline bool HasFlag(const ActorBase* actor, int mask) {
+    bool set = true;
+    if (!(actor->flags & mask))
+        set = false;
+    return set;
+}
+inline bool HasFlag68(const ActorBase* actor, int mask) {
+    bool set = true;
+    if (!(actor->flags68 & mask))
+        set = false;
+    return set;
+}
+inline bool Collides(const ActorBase* actor, int kinds) {
+    bool set = true;
+    if (!(actor->collisionKinds & kinds))
+        set = false;
+    return set;
+}
+inline bool Avoids(const ActorBase* actor, int kinds) {
+    bool set = true;
+    if (!(kinds & (actor->collisionMask | actor->settings548)))
+        set = false;
+    return set;
+}
+inline bool HasShape(const ActorBase* actor) {
+    bool set = true;
+    if (!ShapeOf(actor)->shape)
+        set = false;
+    return set;
+}
+inline bool IsSolid(const ActorBase* actor) {
+    bool solid = false;
+    if (HasFlag(actor, 128) && ShapeOf(actor)->solid && HasShape(actor))
+        solid = true;
+    return solid;
+}
+inline bool CanCollide(CreatureTables* a, CreatureTables* b) {
+    bool can = false;
+    if (IsSolid(a) && IsSolid(b) && Collides(a, b->kinds) && !Avoids(b, a->kinds) && !Avoids(a, b->kinds)
+        && (!HasFlag68(a, 2) || a->V30(b)) && (!HasFlag68(b, 2) || b->V30(a)))
+        can = true;
+    return can;
 }
 
 inline float Square(float value) { return value * value; }
@@ -555,8 +632,36 @@ void sym_CCreature_PlayerBounceOffOfHeadEffect(CreatureCore* self, PlayerActor* 
     }
 }
 
-void fn_801C84A0() {
-    // not written yet
+// The player touches the creature: bounce off its head, be hurt, or be pushed away.
+void fn_801C84A0(CreatureCore* self, PlayerActor* player) {
+    if (player->bounceKind == 2 && !IsKind(self, 64)) {
+        self->dying = 1;
+        fn_800CB864(self, 1, 1, 0.0f);
+        return;
+    }
+    const Vec3& playerPosition = player->position;
+    float feet = playerPosition.y - fn_80196D34(player);
+    const Vec3& position = self->position;
+    float top = position.y;
+    const Shape* shape = ShapeOf(self)->shape;
+    if (shape)
+        top += shape->height * 0.5f;
+    bool collides = CanCollide(self, player);
+    if (feet > top && !IsKind(self, 64))
+        sym_CCreature_PlayerBounceOffOfHeadEffect(self, player);
+    else if (self->V99() && !fn_801C80E4(self, player)) {
+        fn_801CE478(self, player);
+        self->V115(player);
+    } else if (collides) {
+        Vec3 way = playerPosition;
+        way.x -= position.x;
+        way.y = 0.0f;
+        way.z -= position.z;
+        if (!NormalizeOnly(way))
+            way.Set(1.0f, 0.0f, 0.0f);
+        if (!self->Setting(1) && !fn_80196720(player))
+            fn_8019945C(player, Vec3(way.x * 6.0f, way.y * 6.0f, way.z * 6.0f), 0, 0.1f);
+    }
 }
 
 void fn_801C88B8() {

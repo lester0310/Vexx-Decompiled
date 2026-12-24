@@ -69,7 +69,11 @@ struct CreatureCore : CreatureTables {
     float scale904;                 // 904
     float turnScale;                // 908
     int lastAttack;                 // 912
-    char pad916[36];
+    char pad916[25];
+    unsigned char dying;            // 941
+    char pad942[2];
+    unsigned char byte944;          // 944: moves straight ahead
+    char pad945[7];
     unsigned char hasLookPoint;     // 952
     Vec3 lookPoint;                 // 956
     char pad968[280];
