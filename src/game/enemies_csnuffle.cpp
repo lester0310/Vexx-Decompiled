@@ -98,7 +98,7 @@ ModeTimeRanges* fn_801C356C(ModeTimeRanges* self) {
 // 0x801C35DC (612 bytes)
 void fn_801C35DC(BaseCreature* self) {
     self->hasHome = 0;
-    self->home.Set(0.0f, 0.0f, 0.0f);
+    self->home.Zero();
     self->textured = 0;
     self->value936 = -1.0f;
     self->lastAnimation = -1;
@@ -124,8 +124,8 @@ void fn_801C35DC(BaseCreature* self) {
     self->scale908 = 1.0f;
     self->scale904 = 1.0f;
     self->timer928 = 0.0f;
-    self->velocity1168.Set(0.0f, 0.0f, 0.0f);
-    self->velocity1180.Set(0.0f, 0.0f, 0.0f);
+    self->velocity1168.Zero();
+    self->velocity1180.Zero();
     self->value1192 = 0.8f;
     self->pushScale = 1.0f;
     self->reportsFailedSteps = 1;
@@ -148,7 +148,7 @@ void fn_801C35DC(BaseCreature* self) {
     self->originatingActorId = 0;
     self->word948 = 0;
     self->fixedSpeeds = 0;
-    self->pathPoint.Set(0.0f, 0.0f, 0.0f);
+    self->pathPoint.Zero();
     self->node = -1;
     self->lastNode = -1;
     self->bodyScale = 0.0f;
@@ -197,8 +197,7 @@ void fn_801C35DC(BaseCreature* self) {
 BaseCreatureTable* fn_801C3840(BaseCreatureTable* self, int type, int name, int file) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, type, name, file);
     self->table = lbl_802C2830;
-    self->property640[0] = 0.0f;
-    self->property640[1] = 0.0f;
+    ClearPair(self->property640);
     ClearRange(self->range);
     fn_801C356C(&self->times);
     __t8safe_ptr1Z6CActor(&self->actor1196);
@@ -268,7 +267,7 @@ void fn_801C3A0C(BaseCreature* self) {
         self->mode18 = 1;
     if (self->probeDepth > 0.0f || (self->animation && self->animation->value40 > 0.0f))
         self->state8000 = 1;
-    if (self->animation && AnimationHas(self->animation, 0xBB))
+    if (AnimationOf(self) && AnimationHas(AnimationOf(self), 0xBB))
         self->state4000 = 1;
     if (!lbl_802A7D08)
         lbl_802A7D08 = constructAnimations(__nw__FUi(4));
@@ -303,14 +302,16 @@ void fn_801C3A0C(BaseCreature* self) {
         self->probeRadius = 0.3f;
     if ((self->InWater() || self->InAir()) && self->probeDepth != 0.0f) {
         SetTask(self->depthTask, constructTask(__nw__FUi(196)));
-        fn_80219054(self->depthTask, self->level, self, Vec3(0.0f, self->probeHeight, 0.0f), self,
-            Vec3(0.0f, self->probeHeight, -self->probeDepth), self->probeRadius, 3);
+        Vec3 from(0.0f, self->probeHeight, 0.0f);
+        Vec3 to(0.0f, self->probeHeight, -self->probeDepth);
+        fn_80219054(self->depthTask, self->level, self, from, self, to, self->probeRadius, 3);
         self->depthTask->Start();
     }
     if (self->headRoom != 0.0f) {
         SetTask(self->heightTask, constructTask(__nw__FUi(196)));
-        fn_80219054(self->heightTask, self->level, self, Vec3(0.0f, 0.0f, 0.0f), self,
-            Vec3(0.0f, -(self->headRoom + self->probeRadius), 0.0f), self->probeRadius, 3);
+        Vec3 from(0.0f, 0.0f, 0.0f);
+        Vec3 to(0.0f, -(self->headRoom + self->probeRadius), 0.0f);
+        fn_80219054(self->heightTask, self->level, self, from, self, to, self->probeRadius, 3);
         self->heightTask->Start();
     }
     float none = 0.0f;
@@ -434,8 +435,8 @@ void fn_801C4A18(BaseCreature* self, float time) {
     if (self->pushRate != 0.0f) {
         self->pushScale += self->pushRate * time;
         if (self->pushScale <= 0.0f) {
-            self->pushRate = 0.0f;
             self->pushScale = 0.0f;
+            self->pushRate = 0.0f;
         } else if (self->pushScale >= 1.0f) {
             self->pushScale = 1.0f;
             self->pushRate = 0.0f;
@@ -470,8 +471,10 @@ void fn_801C4A18(BaseCreature* self, float time) {
     else {
         if (self->contactTimer > 0.0f)
             self->contactTimer -= time;
-        if (self->bodyScale > 0.0f)
-            self->bodyScale = Approach(self->bodyScale, 0.0f, 1.0f / Larger(self->value624, 1.0f) * time);
+        if (self->bodyScale > 0.0f) {
+            const float scale = self->bodyScale;
+            self->bodyScale = Approach(scale, 0.0f, 1.0f / Larger(self->value624, 1.0f) * time);
+        }
     }
     static float fastest = Square(10.0f);
     if (self->velocity1168.SquaredLength() > fastest)

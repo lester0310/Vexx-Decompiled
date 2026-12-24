@@ -95,6 +95,7 @@ struct Tracker {
     Ground* ground;                 // 12
     int words16[17];
     BaseSlots* spawner;             // 84
+    Step* GetStep() const { return step; }
 };
 struct Tuning { char pad0[20]; float value20; };          // of the movement, INFERRED
 struct Mind { char pad0[20]; const char* text; };       // 20
@@ -334,12 +335,13 @@ void fn_801C5484(BaseCreature*, float);
 
 inline const ActorView* View(const ActorBase* self) { return reinterpret_cast<const ActorView*>(self); }
 inline const LevelView* LevelOf(const ActorBase* self) { return reinterpret_cast<const LevelView*>(self->level); }
+inline const Animation* AnimationOf(const ActorBase* self) { return self->animation; }
 inline const Tracker* TrackerOf(const ActorBase* self) { return reinterpret_cast<const Tracker*>(self->visibility); }
 inline bool HasNoTracker(const ActorBase* self) { return TrackerOf(self) == 0; }
 inline Step* StepOf(const ActorBase* self) { return HasNoTracker(self) ? 0 : TrackerOf(self)->step; }
 inline Ground* GroundOf(const ActorBase* self) { return HasNoTracker(self) ? 0 : TrackerOf(self)->ground; }
 inline BaseSlots* SpawnerOf(const ActorBase* self) { return HasNoTracker(self) ? 0 : TrackerOf(self)->spawner; }
-inline Step* StepNow(const ActorBase* self) { return TrackerOf(self) ? TrackerOf(self)->step : 0; }
+inline Step* StepNow(const ActorBase* self) { return TrackerOf(self) ? TrackerOf(self)->GetStep() : 0; }
 inline bool IsOnGround(const ActorBase* self) {
     bool on = true;
     if (!View(self)->onGround)
@@ -375,7 +377,7 @@ inline BaseCreature* AsBaseCreature(BaseSlots* actor) {
 }
 inline unsigned TextLength(const char* text) { return reinterpret_cast<const unsigned*>(text)[-2]; }
 // Goes one step to the wanted value.
-inline float Approach(float value, float wanted, float step) {
+inline float Approach(float value, const float& wanted, float step) {
     float way = wanted - value;
     return way < -step ? value - step : way > step ? value + step : wanted;
 }
@@ -390,6 +392,10 @@ inline void SetTask(BlockingTask*& place, BlockingTask* task) {
 }
 inline float InvulnerableTime(const ActorBase* actor) { return actor->health ? actor->health->invulnerable : 0.0f; }
 
+inline void ClearPair(float* pair) {
+    pair[0] = 0.0f;
+    pair[1] = 0.0f;
+}
 inline void ClearRange(HomeRange& range) {
     range.reach = 0.0f;
     range.reachScale = 0.0f;
