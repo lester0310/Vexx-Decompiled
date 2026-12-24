@@ -836,13 +836,13 @@ inline void CMaterialManager::UpdateMaterial(int index, int stage, float time, c
 
 // 0x800750CC (48 bytes)
 inline void CMaterialManager::DeferredPreRender() {
+    client = 0;
+    clientCount = 0;
+    clientMaterial = -1;
+    matrixCount = 0;
     opaqueMaterials = 0;
     transparentMaterials = 0;
     minimumOrder = 0x7FFFFFFF;
-    matrixCount = 0;
-    clientCount = 0;
-    client = 0;
-    clientMaterial = -1;
 }
 
 // 0x800750FC (108 bytes)
