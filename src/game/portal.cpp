@@ -129,6 +129,8 @@ CNearbyActorInfo* fn_80243AEC(CNearbyActors*, CActor*);         // INFERRED: Add
 CActor* infoListActor(const CNearbyActorList::iterator&);
 CNearbyActorInfo* infoListInfo(const CNearbyActorList::iterator&);
 void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
+int InterLevelPortal__7CPortalCFv(const CPortal*);
+void fn_80051D20(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
 const CPlane* fn_800FD0CC(void*, const char* name);
 }
 
@@ -584,6 +586,30 @@ void UpdateNearbyActors__7CPortalFf(CPortal* self, float) {
             ++i;
     }
 }
+}
+
+extern "C" void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal* self, CActor* actor) {
+    if (InterLevelPortal__7CPortalCFv(self)) {
+        // INFERRED: which causes to trigger in the level of this portal and in the level of the target.
+        int here = 0;
+        int there = 0;
+        if (actor->IsKind(8)) {
+            here |= 8;
+            there |= 1;
+        }
+        if (actor->IsKind(0x1000)) {
+            here |= 16;
+            there |= 2;
+        }
+        if (!Player__6CLevelCFi(self->level, 0) && !Camera__6CLevelCFi(self->level, 0)) {
+            here |= 32;
+            there |= 4;
+        }
+        if (here)
+            fn_80051D20(self->level, 28, actor, here);
+        if (there)
+            fn_80051D20(self->Target()->level, 28, actor, there);
+    }
 }
 
 struct SortObject {
