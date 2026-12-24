@@ -17,6 +17,7 @@ struct RandomTimer {
         limit = maxFloat(limit, 0.0f);
         elapsed = 0.0f;
     }
+    void Advance(float time) { elapsed += time; }
     bool IsOver() const { return elapsed > limit; }
 };
 
@@ -38,10 +39,8 @@ struct Predator : Creature {
     float value1408;                // 1408
     float messageTime;              // 1412: negative when it does not count
     Matrix4 head;                   // 1416
-    LookAngles mouth;               // 1480: a point
-    LookAngles lowest;              // 1492
-    LookAngles highest;             // 1504
-    LookAngles current;             // 1516
+    Vec3 mouth;                     // 1480
+    Look look;                      // 1492
     BoneChain chain;                // 1528
     NavData* nav;                   // 1620
     int nextNode;                   // 1624
@@ -66,7 +65,6 @@ struct Predator : Creature {
 
     int OwnNode() const;
     int PlayerNode() const;
-    const Vec3& Mouth() const { return reinterpret_cast<const Vec3&>(mouth); }
 };
 // The table pointer as a plain field, for the functions that set it.
 struct PredatorTable {
@@ -75,7 +73,8 @@ struct PredatorTable {
     char pad612[796];
     float value1408, messageTime;
     Matrix4 head;
-    LookAngles mouth, lowest, highest, current;
+    Vec3 mouth;
+    Look look;
     BoneChain chain;
     NavData* nav;
     int nextNode, lastNode, playerNode, ownNode;
@@ -152,9 +151,9 @@ inline int Predator::PlayerNode() const {
     return playerNode != -1 ? playerNode : fn_800768B0(nav, Player__6CLevelCFi(level, 0)->position);
 }
 
-inline bool IsInside(const Creature* self, NavNode* node) {
-    float reach = node->radius * node->radius;
-    return flatDistanceSquared(self->Position(), *CNavNode_Position(node)) <= reach;
+inline float FlatDistanceSquared(const ActorBase* a, const Vec3& point) {
+    float x = a->position.x - point.x, z = a->position.z - point.z;
+    return x * x + z * z;
 }
 inline void TurnTo(Creature* self, NavNode* node) { fn_801D9C6C(self, CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
 
@@ -164,6 +163,13 @@ inline bool HasTurnSetting(const Creature* self) {
     if (!(self->settings620 & 0x40))
         set = false;
     return set;
+}
+inline bool HasTarget(const ActorTarget& target) {
+    int found = sym_CGeneralAi_CTarget_operator(&target);
+    bool has = true;
+    if (!found)
+        has = false;
+    return has;
 }
 inline bool HasActorKind8(const ActorBase* actor) {
     bool has = true;

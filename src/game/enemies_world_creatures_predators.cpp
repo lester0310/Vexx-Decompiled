@@ -29,10 +29,7 @@ CreatureTable* fn_801D7008(int type, int name, int file) {
 
 // Attacks only a target that it looks at.
 int fn_801D7064(Creature* self, float time) {
-    bool set = true;
-    if (!sym_CGeneralAi_CTarget_operator(&self->target1312))
-        set = false;
-    if (set) {
+    if (HasTarget(self->target1312)) {
         const ActorPtr& actor = self->target1312.actor;
         bool isCreature = false;
         if (IsSet(actor) && HasActorKind8(__rf__17safe_ptrCFv(&actor)))
@@ -287,9 +284,9 @@ PredatorTable* fn_801D80F0(PredatorTable* self, int type, int name, int file) {
     self->table = lbl_802C8C08;
     self->messageTime = -1.0f;
     self->mouth.Set(0.0f, 0.0f, 0.0f);
-    self->lowest.Set(-0.87266463f, -1.0471976f, 0.0f);
-    self->highest.Set(0.87266463f, 1.0471976f, 0.0f);
-    self->current.Set(0.0f, 0.0f, 0.0f);
+    self->look.lowest.Set(-0.87266463f, -1.0471976f, 0.0f);
+    self->look.highest.Set(0.87266463f, 1.0471976f, 0.0f);
+    self->look.current.Set(0.0f, 0.0f, 0.0f);
     fn_8020F000(&self->chain);
     self->nav = 0;
     self->nextNode = -1;
@@ -339,8 +336,8 @@ void fn_801D82E0(Predator* self, float time) {
         Update__6CActorFf(self, time);
         return;
     }
-    self->ownNode = -1;
     self->playerNode = -1;
+    self->ownNode = -1;
     int mode = self->ModeId();
     bool near = false;
     if (mode == 19 && FlatDistanceSquared(self, Player(self)) < 7.0f)
@@ -364,11 +361,11 @@ void fn_801D82E0(Predator* self, float time) {
     if (self->messageTime >= 0.0f) {
         self->messageTime += time;
         if (self->messageTime >= 2.0f) {
-            self->nextNode = -1;
-            self->noticed = 0;
-            self->messageTime = -1.0f;
-            self->active = 0;
             self->mustTurn = 0;
+            self->active = 0;
+            self->messageTime = -1.0f;
+            self->noticed = 0;
+            self->nextNode = -1;
         }
     }
     fn_801C4A18(self, time);
@@ -398,16 +395,16 @@ void fn_801D8648(Predator* self, int, int, const char* message) {
     if (!message)
         return;
     if (!x_strcmp__FPCcT0(message, lbl_802A7DE0)) {
-        self->chaseAsked = 1;
         self->chasing = 1;
+        self->chaseAsked = 1;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DE4)) {
         self->chaseAsked = 0;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DE8)) {
-        self->restAsked = 1;
         self->resting = 1;
+        self->restAsked = 1;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DEC)) {
-        self->restAsked = 0;
         self->resting = 0;
+        self->restAsked = 0;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DDC)) {
         self->chaseAsked = 0;
         self->toggled = !self->toggled;
@@ -417,30 +414,75 @@ void fn_801D8648(Predator* self, int, int, const char* message) {
             self->active = 1;
             self->nextNode = -1;
             if (!self->noticed) {
-                self->noticed = 1;
                 self->mustTurn = 1;
+                self->noticed = 1;
             }
             self->messageTime = -1.0f;
         }
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DF0)) {
         self->asleep = 0;
-        self->forced = 1;
-        self->chasing = 1;
         self->chaseAsked = 1;
+        self->chasing = 1;
+        self->forced = 1;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DF4)) {
         self->held = 1;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DF8)) {
         self->held = 0;
-        if (Player(self)->position.y < 8.0f)
+        const float low = 8.0f;
+        if (Player(self)->position.y < low)
             self->mustTurn = self->active;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DFC)) {
         self->asleep = 0;
     }
 }
 
-const Matrix4* fn_801D883C(const Matrix4* bone, const Matrix4*, const Vec3&, int, void*) {
-    // not written yet
-    return bone;
+// Bone callback: remembers where the mouth is and turns the head to the player.
+const Matrix4* fn_801D883C(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
+    Predator* self = static_cast<Predator*>(actor);
+    if (Player(self)->IsDead())
+        return m2;
+
+    Matrix4 world = Pose(self)->objectToWorld;
+    world = world * *m1;
+    world.Translate(Pose(self)->objectToWorld.TransformNoTranslate(Vec3(0.0f, Pose(self)->height, 0.0f)));
+    self->mouth = world.GetTranslation();
+    if (self->ModeId() == 5)
+        return m2;
+    Look& look = self->look;
+
+    Matrix4 parent;
+    Pose(self)->skeleton->GetBoneMatrix(bone - 1, parent);
+    parent.ClearTranslation();
+    parent.InvertSRT();
+    world.ClearTranslation();
+    world = world * parent;
+
+    Vec3 target = Player(self)->position;
+    target -= self->mouth;
+
+    Vec3 forward(0.0f, 0.0f, -1.0f);
+    forward = world * forward;
+
+    float pitch = -Pitch(forward);
+    float yaw = Heading(forward) + R_180;
+    float targetPitch = -Pitch(target);
+    float targetYaw = Heading(target) + R_180;
+
+    yaw = Clamp(x_ModAngle2__Ff(targetYaw - yaw), look.lowest.yaw, look.highest.yaw);
+    pitch = Clamp(x_ModAngle2__Ff(targetPitch - pitch), look.lowest.pitch, look.highest.pitch);
+
+    const float turnRate = 0.1f;
+    look.current.pitch += turnRate * x_MinAngleDiff__Fff(pitch, look.current.pitch);
+    look.current.yaw += turnRate * x_MinAngleDiff__Fff(yaw, look.current.yaw);
+
+    Matrix4 local;
+    Pose(self)->skeleton->GetBoneMatrix(bone, local);
+    local.ClearTranslation();
+    self->head = parent;
+    self->head = self->head * local;
+    self->head.RotateY(-look.current.yaw);
+    self->head.PreRotateZ(-look.current.pitch);
+    return &self->head;
 }
 
 void fn_801D9224(Predator* self, float time) {
@@ -459,16 +501,18 @@ void fn_801D9224(Predator* self, float time) {
 // Goes to the node of the player.
 void fn_801D9364(Predator* self, float time) {
     self->nextNode = self->PlayerNode();
-    if (IsInside(self, CNavData_GetNode(self->nav, self->nextNode))) {
+    NavNode* node = CNavData_GetNode(self->nav, self->nextNode);
+    float reach = Square(node->radius);
+    if (FlatDistanceSquared(self, *CNavNode_Position(node)) <= reach) {
         if (self->chasing) {
-            self->chasing = 0;
             self->forced = 0;
+            self->chasing = 0;
             self->nextNode = -1;
             self->lastNode = -1;
             fillWords(self->path, self->path + 4, -1);
         }
         if (!self->resting) {
-            self->callTimer.elapsed += time;
+            self->callTimer.Advance(time);
             if (ModeNumber(self) != 21) {
                 if (self->callTimer.IsOver()) {
                     self->callTimer.Restart();
@@ -487,7 +531,7 @@ void fn_801D9364(Predator* self, float time) {
 }
 
 void fn_801D957C(Predator* self, float time) {
-    self->idleTimer.elapsed += time;
+    self->idleTimer.Advance(time);
     if (self->OwnNode() != self->PlayerNode()) {
         self->chasing = 1;
         return;
@@ -504,9 +548,10 @@ void fn_801D96C4(Predator* self) {
     if (self->path[0] != -1 && self->lastNode == self->nextNode) {
         NavNode* node = CNavData_GetNode(self->nav, self->path[0]);
         TurnTo(self, node);
-        if (IsInside(self, node)) {
-            for (int i = 0; i < 3; ++i)
-                self->path[i] = self->path[i + 1];
+        float reach = Square(node->radius);
+        if (FlatDistanceSquared(self, *CNavNode_Position(node)) <= reach) {
+            for (int i = 1; i < 4; ++i)
+                self->path[i - 1] = self->path[i];
             self->path[3] = -1;
         }
     } else {
@@ -527,7 +572,8 @@ void fn_801D97F8(Predator* self) {
     }
     NavNode* node = CNavData_GetNode(self->nav, self->nextNode);
     TurnTo(self, node);
-    if (IsInside(self, node)) {
+    float reach = Square(node->radius);
+    if (FlatDistanceSquared(self, *CNavNode_Position(node)) <= reach) {
         int links[12];
         int count = 0;
         NavNode* from = CNavData_GetNode(self->nav, self->nextNode);
@@ -578,7 +624,7 @@ void fn_801D9B54(Predator* self, float time) {
         return;
     }
     static float near = Square(7.56f);
-    if (distanceSquared(Player(self)->Position(), self->Mouth()) < near) {
+    if (distanceSquared(Player(self)->Position(), self->mouth) < near) {
         fn_800CB864(Player(self), 1, 1, 0.0f);
         SetRendered__6CActorFi(Player(self), 0);
     }
@@ -671,8 +717,8 @@ void fn_801D9F64(Predator* self) {
     fn_8020EA20(&self->chain, self, 1, reach, 1);
     self->nav = reinterpret_cast<NavLevel*>(self->level)->nav;
     self->value1192 = -1.0f;
-    self->fixedSpeeds = 1;
     self->byte944 = 1;
+    self->fixedSpeeds = 1;
 }
 
 int fn_801D9FFC(Creature* self, TextFileParser* parser) {
