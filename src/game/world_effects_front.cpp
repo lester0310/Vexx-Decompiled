@@ -2208,10 +2208,10 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
 void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
     int lastMap = 0;
     int numTev = 0;
-    int count = 0;
     int hasDetail = 0;
-    int numPasses = 0;
+    int count = 0;
     int numColors = 0;
+    int numPasses = 0;
     int order[16] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
     int i;
     float identity[3][4];
@@ -2222,7 +2222,8 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         lbl_802A7E70 = 0;
     }
     for (i = 0; i < self->stageCount; i++) {
-        if (self->stages[i].uv.type) fn_800711DC(&self->stages[i].uv);
+        TextureStage& stage = self->stages[i];
+        if (stage.uv.type) fn_800711DC(&stage.uv);
     }
     if (lbl_802A7E6C) {
         fn_80013FC4(12, lbl_802A7E68);
@@ -2679,7 +2680,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         if (hasDetail) {
             fn_8002E6E8(2);
             fn_8002A56C(1);
-            for (i = 0; i < numTev; i++) {
+            for (int i = 0; i < numTev; i++) {
                 if (self->stages[i].operation == 3) {
                     fn_8002A29C(0, 1, 5, 60, 0, 125);
                     fn_8002E50C(0, 0, lbl_802A7EF4[i], 4);
