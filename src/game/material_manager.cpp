@@ -419,11 +419,21 @@ void CMaterialManager::FlushMaterialsMarkedAsKilled(int age) {
     }
 }
 
+static inline int CountMaterials(Iff& iff) {
+    int count = 0;
+    int found = iff.seekFirstChunk("MTRL", 0);
+    while (found) {
+        ++count;
+        iff.exitChunk();
+        found = iff.seekNextChunk("MTRL", 0);
+    }
+    return count;
+}
 // 0x80072B88 (976 bytes)
 void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strings* names, CMeshResource* resource, mesh_type type) {
     int textures[1280];
+    int materialCount = CountMaterials(iff);
     int textureCount = 0;
-    int materialCount = iff.countChunks("MTRL");
     if (materialCount) {
         *list = new int[materialCount];
         *count = materialCount;
@@ -434,8 +444,13 @@ void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strin
             (*list)[i] = material;
         }
         if (!names || names->empty()) {
-            textureCount = iff.countChunks("TXTR");
             int found = iff.seekFirstChunk("TXTR", 0);
+            while (found) {
+                ++textureCount;
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+            found = iff.seekFirstChunk("TXTR", 0);
             int* texture = textures;
             while (found) {
                 char file[264];
@@ -528,29 +543,12 @@ int CMaterialManager::LoadImageFile(const char* path, int blendMode, int* width,
 void CMaterialManager::DeferredBegin(const CDeferredRenderBase* renderer, int material) {
     if (material < 0)
         material = defaultMaterial;
-    if (clientCount >= clients.size())
-        clients.resize(clients.size() * 2, CDeferredClient());
+    if (clientCount >= clients.size()) {
+        CDeferredClient empty;
+        clients.resize(clients.size() * 2, empty);
+    }
     client = &clients[clientCount++];
-    client->next = 0;
-    client->renderer = renderer;
-    client->flags = 0;
-    client->unknown8 = 0;
-    client->unknown20 = 0;
-    client->order = 0;
-    client->unknown28 = 0.0f;
-    client->unknown32 = 0;
-    client->alpha = 1.0f;
-    client->unknown75 = -1;
-    client->unknown74 = 0;
-    client->unknown68 = 0;
-    client->unknown40[0] = 0;
-    client->unknown40[1] = 0;
-    client->unknown40[2] = 0;
-    client->unknown40[3] = 0;
-    client->unknown40[4] = 0;
-    client->unknown40[5] = 0;
-    client->unknown40[6] = 0;
-    client->unknown72 = -1;
+    client->Begin(renderer);
     clientMaterial = material;
 }
 
@@ -559,11 +557,11 @@ void CMaterialManager::DeferredEnd() {
     CBaseMaterial* material = materials[clientMaterial];
     if (client->alpha >= 0.003921569f && material->HasFlag(2048)) {
         CDeferredClient** list;
-        if (material->blendMode != 2 && material->blendMode != 1 && client->alpha >= 1.0f && !(client->flags & 2)) {
+        if (!material->HasBlendMode(2) && !material->HasBlendMode(1) && client->alpha >= 1.0f && !(client->flags & 2)) {
             list = &material->opaqueClients;
             if (!material->opaqueClients) {
                 CBaseMaterial** place = &opaqueMaterials;
-                while (*place && (*place)->sortKey < material->sortKey)
+                while (*place && (*place)->ComesBefore(material))
                     place = &(*place)->nextOpaque;
                 material->nextOpaque = *place;
                 *place = material;
@@ -572,7 +570,7 @@ void CMaterialManager::DeferredEnd() {
             list = &material->transparentClients;
             if (!material->transparentClients) {
                 CBaseMaterial** place = &transparentMaterials;
-                while (*place && (*place)->sortKey < material->sortKey)
+                while (*place && (*place)->ComesBefore(material))
                     place = &(*place)->nextTransparent;
                 material->nextTransparent = *place;
                 *place = material;
@@ -581,7 +579,7 @@ void CMaterialManager::DeferredEnd() {
                 client->unknown16 = 1;
             minimumOrder = x_min(minimumOrder, client->order);
         }
-        while (*list && (*list)->order < client->order)
+        while (*list && (*list)->ComesBefore(client))
             list = &(*list)->next;
         client->next = *list;
         *list = client;
@@ -607,16 +605,17 @@ int CMaterialManager::LoadTexture(const char* path, CMeshResource* resource, int
     int slot = FindTextureSlot(path);
     if (slot >= 0) {
         if (!textures[slot]) {
+            int kind = mode;
             textures[slot] = CreateNewTexture(resource);
             int length = x_strlen(path);
             if (length > 4) {
-                const char* extension = path + length - 3;
+                const char* extension = &path[length - 3];
                 if (x_strcmp(extension, "atl") == 0)
-                    mode = 2;
+                    kind = 2;
                 if (x_strcmp(extension, "ttf") == 0)
-                    mode = 2;
+                    kind = 2;
             }
-            if (!textures[slot]->Load(path, mode)) {
+            if (!textures[slot]->Load(path, kind)) {
                 delete textures[slot];
                 textures[slot] = 0;
                 slot = -1;

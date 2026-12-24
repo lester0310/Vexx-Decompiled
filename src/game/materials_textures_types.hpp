@@ -481,6 +481,8 @@ public:
     CBaseRenderStage* Stage(int i) const {
 return i < stageCount ? stages[i] : 0;
     }
+    bool HasBlendMode(int mode) const { return blendMode == mode; }
+    bool ComesBefore(const CBaseMaterial* other) const { return sortKey < other->sortKey; }
     bool HasFlag(uint mask) const { return (flags & mask) != 0; }
 };
 
@@ -526,6 +528,29 @@ public:
     signed char unknown75;
     int unknown76[3];
 
+    bool ComesBefore(const CDeferredClient* other) const { return order < other->order; }
+    void Begin(const CDeferredRenderBase* renderer_) {
+        next = 0;
+        renderer = renderer_;
+        flags = 0;
+        unknown8 = 0;
+        unknown20 = 0;
+        order = 0;
+        unknown28 = 0.0f;
+        unknown32 = 0;
+        alpha = 1.0f;
+        unknown74 = 0;
+        unknown68 = 0;
+        unknown40[0] = 0;
+        unknown40[1] = 0;
+        unknown40[2] = 0;
+        unknown40[3] = 0;
+        unknown40[4] = 0;
+        unknown40[5] = 0;
+        unknown40[6] = 0;
+        unknown72 = -1;
+        unknown75 = -1;
+    }
     CDeferredClient() { fn_8003C3E8(this, 0, sizeof(CDeferredClient)); }
 };
 class CDeferredClients : public x_std::vector_base<CDeferredClient> {
