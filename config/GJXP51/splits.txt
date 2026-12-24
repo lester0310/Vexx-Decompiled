@@ -951,6 +951,7 @@ game/light_manager.cpp:
 game/lightning.cpp:
 	.text       start:0x800E0D24 end:0x800E2014
 	.rodata     start:0x80268A58 end:0x80268B88
+	.bss        start:0x8030A058 end:0x8030A098
 
 game/microphone.cpp:
 	.text       start:0x800E2014 end:0x800E2220

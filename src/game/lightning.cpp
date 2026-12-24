@@ -311,9 +311,16 @@ extern const char lbl_80268A58[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80268A84[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80268AA0[] = "Filename not saved in release builds.";
 extern const char lbl_80268AC8[] = "";
-// Default values. The constructor has its own copies.
-extern const float lbl_80268ACC[] = {1.0f, 1.0471976f, 0.35f, 0.15f};
-extern const int lbl_80268ADC[] = {5, 20, 120, 20, 80};
+// Default values. The constructor has its own copies; link_events_part2 reads these.
+extern const float lbl_80268ACC[] = {1.0f};
+extern const float lbl_80268AD0[] = {1.0471976f};
+extern const float lbl_80268AD4[] = {0.35f};
+extern const float lbl_80268AD8[] = {0.15f};
+extern const int lbl_80268ADC[] = {5};
+extern const int lbl_80268AE0[] = {20};
+extern const int lbl_80268AE4[] = {120};
+extern const int lbl_80268AE8[] = {20};
+extern const int lbl_80268AEC[] = {80};
 extern const CProperty lbl_80268AF0[] = {{0, 0, 0, 0}};
 }
 
@@ -489,9 +496,20 @@ extern "C" { extern const char lbl_80268B4C[] = "Blocking on an async load for C
 #pragma implementation
 #pragma interface
 
+// INFERRED: the first word is not read by any code in retail; it probably belonged to an inline function that the original linker removed.
+// A static array is written after the constants of the static initializer, which is retail's order.
+static const float sNodeZero[2] = {0.0f, 0.0f};
+
 // 0x800E1BA4 (76 bytes)
-inline CLightning::CBranch::CBranchNode::CBranchNode()
-    : position(0.0f, 0.0f, 0.0f), offset(0.0f, 0.0f, 0.0f), offsetStep(0.0f, 0.0f, 0.0f), length(0.0f), lengthStep(0.0f), steps(0) {}
+inline CLightning::CBranch::CBranchNode::CBranchNode() {
+    float zero = sNodeZero[1];
+    position.Set(zero, zero, zero);
+    offset.Set(zero, zero, zero);
+    offsetStep.Set(zero, zero, zero);
+    length = zero;
+    lengthStep = zero;
+    steps = 0;
+}
 
 // 0x800E1BF0 (152 bytes)
 inline CLightning::~CLightning() { instances.remove(this); }

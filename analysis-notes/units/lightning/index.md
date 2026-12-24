@@ -1,8 +1,8 @@
 ---
 unit: game/lightning
 symbol: lightning
-status: pending
-score: 13/19
+status: matched
+score: 19/19
 updated: 2026-12-23
 levers: []
 ---
@@ -31,3 +31,7 @@ All 19 functions have retail's code. The constants differ in one place: one addr
   - INFERRED cause: an inline function that the original linker removed, for example the separate copy of the `CBranch` constructor, which also uses 0.0.
   - Not tested. A named constant is probably written too early (before the static initializer). If only a stand-in function works, that needs approval as for `GC_Engine`.
 - For a promotion: add `.bss` 0x8030A058-0x8030A098 to `splits.txt`. The names `turn.99` and `_.tmp_0.100` in `sym_fixups.json` change when declarations are added.
+- 2026-12-23: promoted, 19/19. The unread zero at 0x80268B7C is the first word of a static `sNodeZero[2]`; the `CBranchNode` constructor reads the second.
+  A static array is written after the constants of the static initializer, an `extern const` before them. A member initializer list or `vector3(zero, zero, zero)` does not match with it;
+  `Set` calls with one local `zero` do. INFERRED: the array; retail shows only the two words. `.bss` 0x8030A058-0x8030A098 added.
+  The nine default values at 0x80268ACC need their own symbols, because `link_events_part2` reads them. DOL SHA-1 OK.
