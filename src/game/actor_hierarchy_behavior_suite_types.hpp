@@ -184,9 +184,14 @@ struct CCollisionResponse {
     int hasNext;    // 24
     int field28;
     CCollisionResponse() : active(1), flags(0), movesLeft(4), hasNext(0) {}
+    void SetActive(int value) { active = value; }
+    int HasNext() const { return hasNext; }
+    const vector3& Next() const { return next; }
     void UseMove() {
-        hasNext = 0;
-        active = --movesLeft > 0;
+        if (active) {
+            hasNext = 0;
+            active = --movesLeft > 0;
+        }
     }
 };
 struct CActorArray {
@@ -226,6 +231,7 @@ struct CCollisionSubspace {
     vector3 low, high;
     CActorArray actors;  // 24
     CActor** limit;
+    CActorArray& Actors() { return actors; }
     void Set(const vector3& center, float reach) {
         low.x = center.x - reach;
         low.y = center.y - reach;
@@ -236,6 +242,9 @@ struct CCollisionSubspace {
     }
     CActor* items[1000];
 };
+
+// The game uses this value for "infinite", for example the mass of an actor that nothing moves.
+static inline float Infinity() { return 1e30f; }
 
 struct CActorPhysics {
     int field0;
@@ -249,7 +258,7 @@ struct CActorPhysics {
     vector3 field40;
     vector3 force;      // 52
 
-    bool HasFiniteMass() const { return mass > 0.0f && mass < 1e30f; }
+    bool HasFiniteMass() const { return mass > 0.0f && mass < Infinity(); }
     float Friction() const { return friction; }
     float Elasticity() const { return elasticity; }
 };
@@ -528,6 +537,7 @@ struct CActor : CActorData {
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
     float Density() const { return body ? body->density : 0.0f; }
     const vector3& Position() const { return position; }
+    vector3& Delta() { return delta; }
     const vector3& Size() const { return size; }
     const vector3& Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
     CActorPhysics* Physics() {

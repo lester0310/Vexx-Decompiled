@@ -122,18 +122,22 @@ int fn_800C2F34(CActor*, int tries, const CCollision& collision, vector3& move) 
 void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&) {
 }
 
-static inline void FillSubspace(CActor* self, CCollisionSubspace& space) {
-    if (space.actors.empty()) {
-        float reach = self->radius + self->delta.Length() + 0.2f;
-        space.Set(self->position, reach);
-        int mask = self->collideMask1 | self->collideMask2;
-        if (self->flags & 32) mask |= 128;
-        SetActors__18CCollisionSubspaceFRC6CLeveli(&space, *self->level, mask);
-    }
+// Collects the solid actors within `reach` of an actor.
+static inline void CollectActors(const CActor* self, CCollisionSubspace& space, float reach) {
+    space.Set(self->Position(), reach);
+    const CLevel& level = *self->level;
+    int mask = self->collideMask1 | self->collideMask2;
+    if (self->flags & 32) mask |= 128;
+    SetActors__18CCollisionSubspaceFRC6CLeveli(&space, level, mask);
+}
+
+static inline void Bounce(vector3& move, const vector3& normal, float elasticity) {
+    float along = move.Dot(normal);
+    move += normal * (along * elasticity - along);
 }
 
 void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space) {
-    FillSubspace(self, space);
+    if (space.Actors().empty()) CollectActors(self, space, self->radius + self->Delta().Length() + 0.2f);
     CCollisionResponse response;
     vector3 move = self->delta;
     self->delta.Clear();
@@ -146,17 +150,17 @@ void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollision
     CCollision collision;
     while (response.active) {
         int moved = Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(self, move, collision, response, &space);
-        if (moved) response.active = 0;
-        else if (self->field112) response.active = 0;
-        else if (self->IsHeld()) response.active = 0;
+        if (moved) response.SetActive(0);
+        else if (self->field112) response.SetActive(0);
+        else if (self->IsHeld()) response.SetActive(0);
         else {
             ++hits;
             if (self->IsImmovable()) {
                 CActor* other = collision.target;
-                if (space.actors.remove(other) > 0) {
+                if (space.Actors().remove(other) > 0) {
                     passed.push_back(other);
-                    response.active = 1;
-                } else response.active = 0;
+                    response.SetActive(1);
+                } else response.SetActive(0);
                 if (other->HasFiniteMass()) {
                     vector3 push = move;
                     push *= 1.0f - collision.fraction;
@@ -166,15 +170,17 @@ void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollision
                     if (!Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(other, push, otherCollision, otherResponse, 0))
                         GetShoved__6CActorFRC7vector3P6CActorPC7vector3(other, push * (1.1f - otherCollision.fraction), self, &collision.normal);
                 }
-            } else if (response.hasNext) move = response.next;
+            } else if (response.HasNext()) move = response.Next();
             else {
                 GetBouncedMovement__10CCollisionCFR7vector3(&collision, move);
-                float along = move.Dot(collision.normal);
-                move += collision.normal * (along * self->Elasticity() - along);
+                const vector3& normal = collision.normal;
+                float elasticity = self->Elasticity();
+                Bounce(move, normal, elasticity);
             }
-            if (response.active) response.UseMove();
+            response.UseMove();
             if (collision.fraction <= 0.001f && lastFraction <= 0.001f) {
-                vector3 away = lastNormal + collision.normal;
+                const vector3& normal = collision.normal;
+                vector3 away = lastNormal + normal;
                 if (away.SetLength(0.01f)) move += away;
             }
             lastNormal = collision.normal;
@@ -183,7 +189,7 @@ void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollision
     }
     if (self->IsImmovable() && hits > 0) {
         if (!self->field112) self->SetPosition(target);
-        for (CActor** it = passed.begin(); it != passed.end(); ++it) space.actors.push_back(*it);
+        for (CActor** it = passed.begin(); it != passed.end(); ++it) space.Actors().push_back(*it);
     }
 }
 
