@@ -1349,6 +1349,10 @@
   [
    "sym_CreatePerformance",
    "CPerformance::CreateByParsing"
+  ],
+  [
+   "sym_Limiter",
+   "_Limiter$1107"
   ]
  ],
  "scene_materials_navigation_suite.o": [

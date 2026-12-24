@@ -185,6 +185,18 @@ struct vector3 {
     float x, y, z;
     vector3() {}
     vector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
+    vector3& operator*=(float scale) {
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return *this;
+    }
+    void Negate() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+    float Dot(const vector3& other) const { return x * other.x + y * other.y + z * other.z; }
     float SquareLength() const { return x * x + y * y + z * z; }
     void Set(float newX, float newY, float newZ) {
         x = newX;
@@ -247,7 +259,11 @@ struct PathNode {
     float leaveTime;   // 92
     float returnArriveTime;  // 96
     float returnLeaveTime;   // 100
-    char unknown104[60];
+    char unknown104[12];
+    vector3 cubic;      // 116: the curve to the next node
+    vector3 square;     // 128
+    vector3 linear;     // 140
+    vector3 constant;   // 152
     float distance;          // 164: from the node before
     virtual ~PathNode();  // the virtual table pointer is at 168
     virtual int ParseProperty(struct Parser* parser);
@@ -265,6 +281,20 @@ struct Path {
     int isAbsolute;   // 60
     int word64;
     virtual ~Path();  // the virtual table pointer is at 68
+    virtual int ParseProperty(struct Parser* parser);
+};
+// The fields of a path that its constructor and destructor write.
+struct PathFields {
+    int word0, word4;
+    PathNodes nodes;   // 8
+    float length;
+    int hasScales, hasTurns, word36;
+    char unknown40[12];
+    String name;       // 52
+    int id;
+    int isAbsolute;
+    int word64;
+    const char* table;  // 68
 };
 struct Performance {
     char unknown0[28];
@@ -302,8 +332,8 @@ struct Parser {
     virtual int Depth();
     virtual void Slot6();
     virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual int IntValue();
+    virtual const char* Value();
     virtual int Is(const char* name);
     virtual void Slot11();
     virtual int ValueIs(const char* value);
@@ -384,7 +414,7 @@ struct Game {
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual void Slot29();
+    virtual Path* CreatePath();
     virtual PathNode* CreatePathNode();
 };
 // A parser that owns its file.
@@ -409,7 +439,15 @@ extern const char lbl_80261148[], lbl_802611C8[], lbl_802611D0[], lbl_802611D8[]
 extern char lbl_80309C00[];
 extern Game* _g_Game;
 extern const char lbl_802612A0[], lbl_80261268[], lbl_802612B8[], lbl_8026161C[];
+extern const char lbl_802610B8[], lbl_802610D4[], lbl_802610DC[], lbl_80260FF8[], lbl_802610E4[], lbl_80261028[];
+extern int sym_Limiter;
 extern char lbl_80309C16[];
+float x_fmod__Fff(float, float);
+void fn_80221FC0(PathNodes*, int);
+void fn_8022FDB0(PathNodes*, PathNode* const&);
+void CalculateSplineCoefficients__9CBasePathCFv(const Path*);
+void fn_80078CB0(Path*);
+PathNode* fn_800799C4(Parser*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
 float Length__10quaternionCFv(const quaternion*);
@@ -478,6 +516,7 @@ inline int PerformanceGroup::Start(void* argument) {
     isPlaying = 1;
     return 1;
 }
+inline float Clamp(float value, float low, float high) { return value <= low ? low : (value >= high ? high : value); }
 struct Floats : Items<float> {
     Floats() {
         Empty empty;
@@ -533,7 +572,7 @@ inline void Clear(PerformanceGroups* self) {
 }
 
 extern "C" {
-void CalculateSplineCoefficients__9CBasePathCFv() {
+void CalculateSplineCoefficients__9CBasePathCFv(const Path*) {
     // not written yet
 }
 
@@ -576,12 +615,80 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path*, float, ve
     return 0;
 }
 
-void UnitTangent__9CBasePathCFf() {
-    // not written yet
+vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
+    PathNode* node = 0;
+    if (self->type == 1)
+        time = Clamp(time, 0.0f, self->length);
+    else {
+        while (time < 0.0f)
+            time += self->length;
+        time = x_fmod__Fff(time, self->length);
+    }
+    int count = self->nodes.size();
+    PathNode* previous = 0;
+    int isReturning = 0;
+    float part = 0.0f;
+    for (int i = 0; node == 0 && i < count; ++i) {
+        PathNode* current = self->nodes[i];
+        int isLast = i == count - 1;
+        if (time < current->arriveTime) {
+            node = previous;
+            part = (time - node->arriveTime) / (current->arriveTime - node->arriveTime);
+        } else if (time <= current->leaveTime) {
+            node = current;
+            part = 0.0f;
+        } else if (self->type == 2) {
+            if (isLast) {
+                node = current;
+                part = (time - current->arriveTime) / (self->length - current->arriveTime);
+            }
+        } else if (self->type == 1) {
+            if (isLast) {
+                node = current;
+                part = (time - current->arriveTime) / (self->nodes[0]->duration + current->leaveTime - current->arriveTime);
+            }
+        } else if (self->type == 3) {
+            if (time >= current->returnLeaveTime) {
+                node = previous;
+                isReturning = 1;
+                part = 1.0f - (time - node->returnArriveTime) / (current->returnArriveTime - node->returnArriveTime);
+            }
+        }
+        previous = current;
+    }
+    part = Clamp(part, 0.0f, 1.0f);
+    vector3 tangent;
+    tangent.x = node->cubic.x * 3.0f * part * part + (node->square.x * 2.0f * part + node->linear.x);
+    tangent.y = node->cubic.y * 3.0f * part * part + (node->square.y * 2.0f * part + node->linear.y);
+    tangent.z = node->cubic.z * 3.0f * part * part + (node->square.z * 2.0f * part + node->linear.z);
+    float length = x_sqrt__Ff(tangent.SquareLength());
+    if (length > 0.0f)
+        tangent *= 1.0f / length;
+    else if (sym_Limiter > 0) {
+        --sym_Limiter;
+        LogWarning__5CGameFPCce(_g_Game, lbl_80261028);
+    }
+    if (isReturning)
+        tangent.Negate();
+    return tangent;
 }
 
-void fn_800785A0() {
-    // not written yet
+// The time of each node follows its place on the straight line from the first node to the last.
+void fn_800785A0(Path* self) {
+    vector3 start = *Position__9CPathNodeCFv(self->nodes[0]);
+    vector3 end = *Position__9CPathNodeCFv(self->nodes[self->nodes.size() - 1]);
+    vector3 direction = end - start;
+    float length = x_sqrt__Ff(direction.SquareLength());
+    direction *= 1.0f / length;
+    float previous = 0.0f;
+    for (int i = 0; i < self->nodes.size(); ++i) {
+        PathNode* node = self->nodes[i];
+        vector3 place = *Position__9CPathNodeCFv(node) - start;
+        float time = Clamp(place.Dot(direction) / length, 0.0f, 1.0f);
+        SetTime__9CPathNodeFf(node, Clamp(time - previous, 0.0f, 1.0f));
+        previous = time;
+    }
+    CalculateTimes__9CBasePathFv(self);
 }
 
 void Unitize__9CBasePathFv(Path* self) {
@@ -671,8 +778,34 @@ void fn_80078CB0(Path* self) {
     CalculateTimes__9CBasePathFv(self);
 }
 
-void CreateByParsing__5CPathFR15CTextFileParser() {
-    // not written yet
+Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
+    Path* path = _g_Game->CreatePath();
+    PathFields* fields = reinterpret_cast<PathFields*>(path);
+    fields->name = parser->Value();
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_802610B8, path->name);
+    int depth = parser->Depth();
+    parser->Next();
+    while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
+        if (parser->Is(lbl_802610D4)) {
+            fn_80221FC0(&path->nodes, parser->IntValue());
+            parser->Next();
+        } else if (parser->Is(lbl_802610DC)) {
+            PathNode* node = fn_800799C4(parser);
+            if (node)
+                fn_8022FDB0(&path->nodes, node);
+        } else if (path->ParseProperty(parser)) {
+            parser->Message456(lbl_80260FF8);
+            parser->Next();
+        } else {
+            parser->Message464(lbl_802610E4);
+            parser->Next();
+        }
+    }
+    CalculateSplineCoefficients__9CBasePathCFv(path);
+    CalculateTimes__9CBasePathFv(path);
+    if (path->word36 == 1)
+        fn_80078CB0(path);
+    return path;
 }
 
 Path* fn_80079078(const Items<Path*>* self, const char* name) {
@@ -735,19 +868,6 @@ int IsReturning__9CBasePathCFf(const Path* self, float time) {
     return isReturning;
 }
 
-// The fields of a path that its constructor and destructor write.
-struct PathFields {
-    int word0, word4;
-    PathNodes nodes;   // 8
-    float length;
-    int hasScales, hasTurns, word36;
-    char unknown40[12];
-    String name;       // 52
-    int id;
-    int isAbsolute;
-    int word64;
-    const char* table;  // 68
-};
 Path* fn_8007934C(Path* self) {
     Empty empty;
     fn_8022FE48(&self->nodes, empty);
