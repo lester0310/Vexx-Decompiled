@@ -80,6 +80,7 @@ public:
     int size() const { return last - first; }
     bool empty() const { return !(last > first); }
     T& operator[](uint index) const { return first[index]; }
+    T& at(const uint& index) const { return first[index]; }
     T& back() const { return last[-1]; }
     void reserve(uint count);
     void resize(uint count, T value);
@@ -384,7 +385,7 @@ public:
     };
     class CModeInformation : public CGameClassAllocator {
     public:
-        CModeInformation() : field4(0), properties(0) {}
+        CModeInformation() : properties(0) { field4 = 0; }
         ~CModeInformation() {
             if (properties) delete properties;
             properties = 0;
@@ -553,15 +554,15 @@ void CActorTypeInfo::Setup() {
 
 CActorTypeInfo::~CActorTypeInfo() {
     field6C = 0;
-    while (morphs.end() > morphs.begin()) {
+    while (!morphs.empty()) {
         delete morphs.back();
         morphs.pop_back();
     }
-    while (modes.end() > modes.begin()) {
+    while (!modes.empty()) {
         delete modes.back();
         modes.pop_back();
     }
-    while (transitions.end() > transitions.begin()) {
+    while (!transitions.empty()) {
         delete transitions.back();
         transitions.pop_back();
     }
@@ -830,12 +831,13 @@ void CActorTypeInfo::ParseVariables(CTextFileParser& parser) {
         parser.GetNext();
         while (!parser.AtEnd() && parser.Depth() > depth) {
             text.append(1, '*');
-            text += parser.Name();
-            text += " = ";
-            text += '"';
-            text += parser.Value();
-            text += '"';
-            text += '\0';
+            string& line = text;
+            line += parser.Name();
+            line += " = ";
+            line += '"';
+            line += parser.Value();
+            line += '"';
+            line += '\0';
             parser.GetNext();
         }
         variables = text;
@@ -848,9 +850,11 @@ void CActorTypeInfo::ParseBounds(CTextFileParser& parser) {
         parser.GetFloat(&bounds[i].y);
         parser.GetFloat(&bounds[i].z);
     }
-    vector3 half = bounds[1] * 0.5f;
-    vector3 low = bounds[0] - half;
-    vector3 high = bounds[0] + half;
+    const vector3& size = bounds[1];
+    const vector3& center = bounds[0];
+    float x = size.x * 0.5f, y = size.y * 0.5f, z = size.z * 0.5f;
+    vector3 low(center.x - x, center.y - y, center.z - z);
+    vector3 high(center.x + x, center.y + y, center.z + z);
     float corner0 = LengthSquared(high.x, high.y, high.z);
     float corner1 = LengthSquared(high.x, high.y, low.z);
     float corner2 = LengthSquared(high.x, low.y, high.z);
@@ -883,11 +887,14 @@ void CActorTypeInfo::ParseAnimations(CTextFileParser& parser) {
             mode->name = parser.Value();
             parser.GetNext();
             int modeDepth = parser.Depth();
-            ++modeIndex;
             while (!parser.AtEnd() && parser.Depth() >= modeDepth) {
                 if (parser.Is("ANIM")) {
-                    animationFiles.push_back(CAnimationStreamFileNames());
-                    CAnimationStreamFileNames* files = &animationFiles.back();
+                    x_std::vector<CAnimationStreamFileNames>& list = animationFiles;
+                    {
+                        CAnimationStreamFileNames noFiles;
+                        list.push_back(noFiles);
+                    }
+                    CAnimationStreamFileNames* files = &list.back();
                     mode->animations.push_back(CModeAnimation());
                     CModeAnimation* animation = &mode->animations.back();
                     parser.GetNext();
@@ -921,6 +928,7 @@ void CActorTypeInfo::ParseAnimations(CTextFileParser& parser) {
                     parser.GetNext();
                 }
             }
+            ++modeIndex;
         } else parser.GetNext();
     }
 }
@@ -951,7 +959,6 @@ void CActorTypeInfo::ParseTransitions(CTextFileParser& parser) {
             parser.GetNext();
             int targetDepth = parser.Depth();
             uint targetIndex = 0;
-            ++index;
             while (!parser.AtEnd() && parser.Depth() >= targetDepth) {
                 if (parser.Is("To")) {
                     CTransitionTarget& target = transition->targets[targetIndex];
@@ -992,6 +999,7 @@ void CActorTypeInfo::ParseTransitions(CTextFileParser& parser) {
                     parser.GetNext();
                 }
             }
+            ++index;
         } else parser.GetNext();
     }
 }
