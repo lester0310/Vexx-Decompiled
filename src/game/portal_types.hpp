@@ -26,7 +26,11 @@ template <class T> struct Vector {
     T* capacity;
     unsigned int size() const { return last - first; }
     bool empty() const { return last <= first; }
-    T& back() const { return first[size() - 1]; }
+    T* begin() const { return first; }
+    T* end() const { return last; }
+    T& front() const { return *begin(); }
+    T& back() const { return *(end() - 1); }
+    T& operator[](int index) const { return first[index]; }
 };
 
 // A link to an actor that is cleared when the actor is destroyed.
@@ -149,12 +153,7 @@ struct CPortal : CActor {
     float rotationThroughPortal;                                // 864
     int word868;
 
-    bool HasTarget() const { return targets.size() != 0; }
-    bool IsVisible(unsigned char pass) const {
-        if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
-            return false;
-        return pass <= 1 && (HasTarget() || Mirror) && isOn;
-    }
+    CActor* Target() const { return targets.front(); }
     // Leaves one target, the given actor.
     void SetTarget(CActor* actor) {
         clearTargets(&targets);
