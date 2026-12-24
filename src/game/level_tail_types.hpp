@@ -130,7 +130,7 @@ struct ActorBase {
     char pad92[23];
     unsigned char timeKind;         // 115: which of the update times it uses
     char pad116[8];
-    int word124;
+    CActor* owner;                  // 124
     CActor* parent;                 // 128
     CActor* children;                // 132
     int word136;
@@ -166,21 +166,19 @@ struct ActorBase {
             damaged = false;
         return damaged;
     }
-    bool IsSolid() const { return HasOption(128) && active && Exists(collisionFile); }
     bool HasOption(unsigned int mask) const {
         bool has = true;
         if (!(options & mask))
             has = false;
         return has;
     }
+    bool IsSolid() const { return HasOption(128) && active && Exists(collisionFile); }
     const Sphere& Bounds() const { return *reinterpret_cast<const Sphere*>(&position); }
-    Angles Rotations() const {
-        Angles result;
+    void GetRotations(Angles& result) const {
         if (hasQuaternion)
             BuildAngles__15CSchizoRotationFRC10quaternion(&result, &quaternion);
         else
             result = angles;
-        return result;
     }
     // The seconds until the actor becomes active, or a negative number.
     float DelayTime() const { return !delay ? (active ? 0.0f : -1.0f) : delay->remaining; }
@@ -244,7 +242,7 @@ struct Camera : CActor {
     int portalPass;                 // 1072
     const View& CurrentView() {
         if (viewChanged) {
-            UpdateView(parent ? Refresh__6CActorCFv(parent) : 0);
+            UpdateView(owner ? Refresh__6CActorCFv(owner) : 0);
             viewChanged = 0;
         }
         return view;
@@ -409,6 +407,14 @@ template <class T> struct QuickVector {
     QuickVector(T* buffer, int count) : first(buffer), last(buffer), limit(buffer + count) {}
     void Clear() { last = first; }
     int Capacity() const { return limit - first; }
+    bool Contains(T value) const { return Holds(value); }
+    bool Holds(const T& value) const {
+        for (T* it = first; it != last; ++it) {
+            if (*it == value)
+                return true;
+        }
+        return false;
+    }
     void Add(T value) {
         *last = value;
         ++last;
