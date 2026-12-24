@@ -11,7 +11,9 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+- [x] enemies_burrower_hide | 100.0% | 1/1 fn | 280 B | ready to promote
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
+- [x] countdown_display_create | 100.0% | 1/1 fn | 1.0 KB | ready to promote
 - [x] game_controllers | 100.0% | 17/17 fn | 1.1 KB | ready to promote
 - [x] link_cause | 100.0% | 11/11 fn | 1.2 KB | ready to promote
 - [x] motion_blur_draw | 100.0% | 1/1 fn | 1.5 KB | ready to promote
@@ -49,15 +51,13 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] wall_climber_move | 97.1% | 0/3 fn | 2.7 KB | next: `fn_801E8C94` 99.6% (1.5 KB) | PS2 name: `CWallClimber::Move` (high)
 - [ ] save_files_front | 97.0% | 30/32 fn | 5.2 KB | next: `fn_80045C68` 79.2% (108 B)
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
-- [ ] countdown_display_create | 96.0% | 0/1 fn | 1.0 KB | next: `fn_801E6F30` 96.0% (1.0 KB) | PS2 name: `CCountdownDisplay::CCountdownDisplay` (high)
+- [ ] scene_paths_physics_suite | 94.9% | 52/53 fn | 13.6 KB | next: `GetPosition__5CPathCFfP7vector3P10quaternionP7vector3` 75.4% (2.8 KB)
 - [ ] engine_camera_mesh_transform_suite | 94.8% | 188/198 fn | 28.9 KB | next: `fn_80242AE8` 99.1% (376 B)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
+- [ ] scene_post_processing_sounds_suite | 93.5% | 46/58 fn | 16.2 KB | next: `fn_8007D648` 98.6% (584 B) | PS2 name: `CSuckHoleFullscreenEffect::Reset` (high)
 - [ ] level_fragments | 92.1% | 8/9 fn | 920 B | next: `fn_80052EBC` 52.0% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
-- [ ] scene_post_processing_sounds_suite | 91.8% | 46/58 fn | 16.2 KB | next: `fn_8007D648` 98.6% (584 B) | PS2 name: `CSuckHoleFullscreenEffect::Reset` (high)
 - [ ] enemies_world_combat_tail | 91.2% | 111/120 fn | 34.6 KB | next: `fn_80202C7C` 99.6% (1.4 KB)
-- [ ] material_manager | 86.7% | 51/70 fn | 17.3 KB | next: `fn_80071FCC` 99.9% (116 B) | PS2 name: `x_strstr` (high)
-- [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
+- [ ] material_manager | 86.8% | 52/70 fn | 17.3 KB | next: `fn_80071FCC` 99.9% (116 B) | PS2 name: `x_strstr` (high)
 - [ ] engine_audio_render_context_suite | 82.6% | 286/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] skeleton | 67.2% | 26/27 fn | 20.8 KB | next: `fn_800F5454` 0.1% (6.8 KB) | PS2 name: `Anim::CSkeleton::Evaluate` (high)
-- [ ] scene_paths_physics_suite | 66.8% | 40/53 fn | 13.6 KB | next: `fn_80079E48` 100.0% (284 B) | PS2 name: `CPerformanceGroup::Update` (high)
 - [ ] scene_materials_navigation_suite | 20.1% | 11/19 fn | 2.3 KB | next: `fn_80070EEC` 3.4% (116 B)
