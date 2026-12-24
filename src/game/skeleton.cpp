@@ -4,7 +4,17 @@ void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
 }
 struct IffChunk { const char* name; };
-struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
+float x_sqrt__Ff(float) __asm__("x_sqrt__Ff");
+struct Vector3 {
+    float x, y, z;
+    Vector3() {}
+    Vector3(float a, float b, float c) : x(a), y(b), z(c) {}
+    float length() const { return x_sqrt__Ff(x * x + y * y + z * z); }
+    void scale(float s) { x *= s; y *= s; z *= s; }
+    Vector3 cross(const Vector3& b) const { return Vector3(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x); }
+    Vector3 operator+(const Vector3& b) const { return Vector3(x + b.x, y + b.y, z + b.z); }
+    Vector3& operator+=(const Vector3& b) { x += b.x; y += b.y; z += b.z; return *this; }
+    void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
 extern "C" {
 void fn_802458B4(void*);
 void fn_80245974(void*);
@@ -21,8 +31,12 @@ extern const char lbl_8026A814[];
 int x_printf__FPCce(const char*, ...);
 void x_memcpy_pointer(void*, const void*, int);
 }
+struct Matrix16;
 struct Quaternion {
     float x, y, z, w;
+    Quaternion(const Matrix16& m) { setMatrix(m); }
+    void setMatrix(const Matrix16& m) __asm__("fn_802455A8");
+    void set(const Matrix16& m) { setMatrix(m); }
     Quaternion() {}
     Quaternion(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
@@ -34,6 +48,13 @@ struct Matrix16 {
     inline void setRotation(const Quaternion& q);
     inline void translate(const Vector3& v);
     inline void invert();
+    void setTranslation(const Vector3& v) { m[12] = v.x; m[13] = v.y; m[14] = v.z; }
+    void scale(const Vector3& s) {
+        m[0] *= s.x; m[1] *= s.y; m[2] *= s.z;
+        m[4] *= s.x; m[5] *= s.y; m[6] *= s.z;
+        m[8] *= s.x; m[9] *= s.y; m[10] *= s.z;
+        m[12] *= s.x; m[13] *= s.y; m[14] *= s.z;
+    }
     inline Vector3 transform(const Vector3& v) const;
 };
 struct Bone {
@@ -190,15 +211,62 @@ inline const char* alignedSource(const char* p) { if (p != alignUp(p)) return (c
 inline float absolute(float a) { if (a < 0.0f) a = -a; return a; }
 inline void Quaternion::normalize() {
     float square = x * x + y * y + z * z + w * w;
-    float scale = 2.043719f - square * 1.611413f + square * 0.5683513f * square;
+    float scale = 2.043719f - square * 1.611413f + square * 0.56835127f * square;
     set(x * scale, y * scale, z * scale, w * scale);
 }
-struct AlignedVector3 : Vector3 { float w; AlignedVector3() {} AlignedVector3(float a, float b, float c) : Vector3(a, b, c) {} };
-inline AlignedVector3 lerp(const Vector3& a, const Vector3& b, float t) { return AlignedVector3(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z)); }
+struct AlignedVector3 : Vector3 { float w; AlignedVector3() {} AlignedVector3(float a, float b, float c) : Vector3(a, b, c), w(0.0f) {} };
+struct EvaluatedStream { Quaternion rotation; AlignedVector3 position; };
+// Rotation and position of a bone, as separate values
+struct BoneTransform {
+    Quaternion rotation;
+    float x, y, z, w;
+    void set(const Quaternion& q, const Vector3& v) { rotation = q; x = v.x; y = v.y; z = v.z; w = 1.0f; }
+};
+extern "C" Matrix16 fn_802213BC(const Matrix16& a, const Matrix16& b);
+inline Matrix16 operator*(const Matrix16& a, const Matrix16& b) { return fn_802213BC(a, b); }
+inline Quaternion operator*(const Quaternion& a, const Quaternion& b) {
+    Quaternion product;
+    product.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
+    product.x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
+    product.y = a.w * b.y + a.y * b.w + a.z * b.x - a.x * b.z;
+    product.z = a.w * b.z + a.z * b.w + a.x * b.y - a.y * b.x;
+    return product;
+}
+inline Vector3 operator*(const Quaternion& q, const Vector3& v) {
+    Vector3 axis(q.x, q.y, q.z);
+    Vector3 once, twice;
+    once = axis.cross(v);
+    twice = axis.cross(once);
+    once.scale(2.0f * q.w);
+    twice.scale(2.0f);
+    axis = v + once;
+    axis += twice;
+    return axis;
+}
+inline void blendLinear(Vector3& out, const Vector3& a, const Vector3& b, float t) { out.set(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z)); }
+inline void blendLinear(AlignedVector3& out, const AlignedVector3& a, const AlignedVector3& b, float t) {
+    out.x = a.x + t * (b.x - a.x);
+    out.y = a.y + t * (b.y - a.y);
+    out.z = a.z + t * (b.z - a.z);
+    out.w = 0.0f;
+}
 inline void blend(Quaternion& out, const Quaternion& a, const Quaternion& b, float t) {
     if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0.0f)
-        out.set(a.x + t * (-b.x - a.x), a.y + t * (-b.y - a.y), a.z + t * (-b.z - a.z), a.w + t * (-b.w - a.w));
-    else out.set(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z), a.w + t * (b.w - a.w));
+    {
+        out.x = a.x + t * (-b.x - a.x);
+        out.y = a.y + t * (-b.y - a.y);
+        out.z = a.z + t * (-b.z - a.z);
+        out.w = a.w + t * (-b.w - a.w);
+    } else {
+        out.x = a.x + t * (b.x - a.x);
+        out.y = a.y + t * (b.y - a.y);
+        out.z = a.z + t * (b.z - a.z);
+        out.w = a.w + t * (b.w - a.w);
+    }
+}
+inline void blendSpherical(Quaternion& out, const Quaternion& a, const Quaternion& b, float t) {
+    blend(out, a, b, t);
+    out.normalize();
 }
 inline void Matrix16::setRotation(const Quaternion& q) {
     float x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
@@ -271,6 +339,9 @@ int fn_800F9428(const SkeletonStream* self);
 int fn_800F9430(const SkeletonStream* self, int block);
 int fn_800F9464(const SkeletonStream* self, int block);
 
+void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& result);
+void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& result);
+
 // 0x800F413C Anim::CSkeleton::~CSkeleton
 void fn_800F413C(Skeleton* self, int flags) {
     destroyArray<Bone>(lbl_802A7E48, self->bones, self->count);
@@ -332,13 +403,129 @@ void fn_800F4938(Skeleton* self, const Quaternion& rotation) {
 }
 
 // 0x800F4B08 Anim::CSkeleton::EvaluateLocalRoot
-void fn_800F4B08() {}
+void fn_800F4B08(const Skeleton* self, Vector3& position, Quaternion& rotation, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* out, const EvaluatedStream* previous, float t) {
+    Quaternion a, b;
+    Vector3 from, to, between;
+    if (count == 1) {
+        const StreamData* data = datas[0];
+        const SkeletonStream* stream = streams[0];
+        fn_800F873C(stream, 0, data->first, a);
+        fn_800F873C(stream, 0, data->second, b);
+        blendSpherical(out->rotation, a, b, data->fraction);
+        fn_800F8BA8(stream, 0, data->first, from);
+        fn_800F8BA8(stream, 0, data->second, to);
+        blendLinear(between, from, to, data->fraction);
+        out->position = AlignedVector3(between.x, between.y, between.z);
+    } else if (count == 2) {
+        const StreamData* data1 = datas[0];
+        const StreamData* data2 = datas[1];
+        const SkeletonStream* stream1 = streams[0];
+        const SkeletonStream* stream2 = streams[1];
+        Quaternion q1, q2;
+        AlignedVector3 v1, v2;
+        fn_800F873C(stream1, 0, data1->first, a);
+        fn_800F873C(stream1, 0, data1->second, b);
+        blendSpherical(q1, a, b, data1->fraction);
+        fn_800F873C(stream2, 0, data2->first, a);
+        fn_800F873C(stream2, 0, data2->second, b);
+        blendSpherical(q2, a, b, data2->fraction);
+        blendSpherical(out->rotation, q1, q2, data1->blend);
+        fn_800F8BA8(stream1, 0, data1->first, from);
+        fn_800F8BA8(stream1, 0, data1->second, to);
+        blendLinear(between, from, to, data1->fraction);
+        v1 = AlignedVector3(between.x, between.y, between.z);
+        fn_800F8BA8(stream2, 0, data2->first, from);
+        fn_800F8BA8(stream2, 0, data2->second, to);
+        blendLinear(between, from, to, data2->fraction);
+        v2 = AlignedVector3(between.x, between.y, between.z);
+        blendLinear(out->position, v1, v2, data1->blend);
+    }
+    rotation = out->rotation;
+    position = Vector3(out->position.x, out->position.y, out->position.z);
+    if (t < 1.0f) {
+        blendSpherical(rotation, previous->rotation, rotation, t);
+        Vector3 last(previous->position.x, previous->position.y, previous->position.z);
+        blendLinear(position, last, position, t);
+    }
+}
 
 // 0x800F5454 Anim::CSkeleton::Evaluate
 void fn_800F5454() {}
 
-// 0x800F6FA8 fn_800F6FA8
-void fn_800F6FA8() {}
+// 0x800F6FA8 Anim::CSkeleton::EvaluateZeroPose
+void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {
+    const Bone* bone = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    SMEM_StackPushMarker__Fv();
+    Quaternion* rotations = (Quaternion*)SMEM_StackAlloc__Fi(self->count * sizeof(Quaternion));
+    Vector3* positions = (Vector3*)SMEM_StackAlloc__Fi(self->count * sizeof(Vector3));
+    positions[0].clear();
+    Quaternion rotation;
+    int i;
+    for (i = 0; i < self->count; ++i) {
+        rotation.set(bone[i].inverseBind);
+        rotations[i] = rotation;
+        rotations[i].w = -rotations[i].w;
+    }
+    BoneTransform root;
+    rotation.set(base);
+    root.set(rotation, Vector3(base.m[12], base.m[13], base.m[14]));
+    Vector3 axisX, axisY, axisZ;
+    axisX.x = base.m[0];
+    axisY.x = base.m[1];
+    axisZ.x = base.m[2];
+    axisX.y = base.m[4];
+    axisY.y = base.m[5];
+    axisZ.y = base.m[6];
+    axisX.z = base.m[8];
+    axisY.z = base.m[9];
+    axisZ.z = base.m[10];
+    Vector3 scale(axisX.length(), axisY.length(), axisZ.length());
+    if (scale.x > 1.0f) {
+        axisX.scale(1.0f / scale.x);
+        axisY.scale(1.0f / scale.y);
+        axisZ.scale(1.0f / scale.z);
+        Matrix16 unscaled;
+        unscaled.m[0] = axisX.x;
+        unscaled.m[4] = axisX.y;
+        unscaled.m[8] = axisX.z;
+        unscaled.m[1] = axisY.x;
+        unscaled.m[5] = axisY.y;
+        unscaled.m[9] = axisY.z;
+        unscaled.m[2] = axisZ.x;
+        unscaled.m[6] = axisZ.y;
+        unscaled.m[10] = axisZ.z;
+        root.rotation = Quaternion(unscaled);
+    }
+    Vector3 offset(0.0f, 0.0f, 0.0f);
+    if (scale.x > 1.2f) {
+        root.x = root.y = root.z = root.w = 0.0f;
+        offset = Vector3(base.m[12], base.m[13], base.m[14]);
+    }
+    Matrix16* matrix = out;
+    const Quaternion* parentRotation = rotations;
+    const Vector3* parentPosition = positions;
+    for (i = 0; i < self->count; ++i) {
+        Matrix16 inverseBind;
+        if (i != 0) {
+            int parent = bone->parent;
+            parentRotation = &rotations[parent];
+            parentPosition = &positions[parent];
+        }
+        rotations[i] = *parentRotation * rotations[i];
+        positions[i] = *parentRotation * bone->offset + *parentPosition;
+        matrix->setRotation(rotations[i]);
+        matrix->setTranslation(positions[i]);
+        inverseBind = bone->inverseBind;
+        *matrix = *matrix * inverseBind;
+        matrix->scale(scale);
+        matrix->m[12] += offset.x;
+        matrix->m[13] += offset.y;
+        matrix->m[14] += offset.z;
+        ++matrix;
+        ++bone;
+    }
+    SMEM_StackPopToMarker__Fv();
+}
 
 // 0x800F78C8 Anim::CSkeletonStream::LoadHeaderInformation
 int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
@@ -638,10 +825,10 @@ void fn_800F8DA0(const SkeletonStream* self, Quaternion& rotation, Vector3& posi
     fn_800F873C(self, 0, data.second, b);
     blend(rotation, a, b, data.fraction);
     rotation.normalize();
-    AlignedVector3 from, to;
+    Vector3 from, to, between;
     fn_800F8BA8(self, 0, data.first, from);
     fn_800F8BA8(self, 0, data.second, to);
-    AlignedVector3 between = lerp(from, to, data.fraction);
+    blendLinear(between, from, to, data.fraction);
     position = Vector3(between.x, between.y, between.z);
 }
 
