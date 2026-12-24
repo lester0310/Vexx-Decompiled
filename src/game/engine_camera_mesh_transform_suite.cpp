@@ -423,16 +423,6 @@ public:
         struct node { void* next; void* prev; x_std::pair<safe_ptr<CActor>, InfoT> value; };
         return &reinterpret_cast<node*>(it.position)->value.second;
     }
-    void Reduce() {
-        typename list_t::iterator it = this->begin();
-        while (it != this->end()) {
-            if (Actor(it) == 0) {
-                it = this->erase(it);
-            } else {
-                ++it;
-            }
-        }
-    }
 };
 
 template <class T, class Links> class CSimpleInlineFrontList {
@@ -520,7 +510,6 @@ template class CSimpleInlineFrontList<CActor, CActorsInSameZoneLinks>;
 template class CSimpleInlineFrontList<CActor, CActorsInSameRenderGridLinks>;
 template CActor* CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Actor(const x_std::list<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, x_std::allocator<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator&);
 template CPortal::CNearbyActorInfo* CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Info(const x_std::list<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo>, x_std::allocator<x_std::pair<safe_ptr<CActor>, CPortal::CNearbyActorInfo> > >::iterator&);
-template void CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Reduce();
 namespace x_std {
 template safe_ptr<CActor>* find<safe_ptr<CActor>*, const CActor*>(safe_ptr<CActor>*, safe_ptr<CActor>*, const CActor* const&);
 template safe_ptr<CActor>* find<safe_ptr<CActor>*, CActor*>(safe_ptr<CActor>*, safe_ptr<CActor>*, CActor* const&); // fn_8023F010
@@ -753,6 +742,31 @@ struct NodeIterator {
     bool operator==(const NodeIterator& other) const { return position == other.position; }
     bool operator!=(const NodeIterator& other) const { return position != other.position; }
 };
+// A connection between two actors. Its class derives from CActor. INFERRED
+struct Connection {
+    char unknown0[640];
+    int from[3];  // 640: weak pointer
+    int to[3];    // 652: weak pointer
+};
+CActor* ActorOf(const void* pointer) __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
+struct IsConnectedTo {
+    CActor* actor;
+    bool operator()(const Connection* connection) const {
+        return actor == ActorOf(connection->from) || actor == ActorOf(connection->to);
+    }
+};
+struct ConnectionIterator {
+    ListNode* position;
+    Connection* operator*() const { return static_cast<ValueNode<Connection*>*>(position)->value; }
+    ConnectionIterator& operator++() { position = position->next; return *this; }
+    bool operator!=(const ConnectionIterator& other) const { return position != other.position; }
+};
+struct BitReader {
+    int bit;   // of the current byte
+    int left;  // bits that are not read yet
+    int word8;
+    const unsigned char* data;
+};
 struct Vector3f { float x, y, z; };
 struct ModeTable {
     struct Waiting {
@@ -859,6 +873,30 @@ struct Color3 {
     float x, y, z;
     Color3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
+
+// An actor near a portal, with 16 bytes about it.
+struct NearbyItem {
+    ActorLink actor;
+    int info[4];
+};
+extern "C" {
+// CActorInfoList<CActor, CPortal::CNearbyActorInfo>::Reduce: entries of actors that are gone leave the list.
+void sym_ReduceNearbyActors(x_std::inline_list<NearbyItem>* self) {
+    for (x_std::inline_list<NearbyItem>::iterator it = self->begin(); it != self->end();) {
+        if ((*it).actor.target == 0)
+            it = self->erase(it);
+        else
+            ++it;
+    }
+}
+// vector<CCollisionPart::CPartInfo>::reserve and push_back
+void sym_ReservePartInfos(MeshRecords* self, unsigned int count) { self->reserve(count); }
+void sym_PushPartInfo(MeshRecords* self, const MeshRecord& value) {
+    if (!(self->capacity > self->last))
+        sym_ReservePartInfos(self, self->size() + 1);
+    self->append(value);
+}
+}
 
 // An actor with two vectors at its end.
 struct OwnerActor : CActor {
@@ -1177,8 +1215,11 @@ void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const It
 extern "C" {
 // 0x80243278 (228 bytes): fn_80243278
 void fn_80242AA4(Items48* self);
-void fn_80243278(ItemGroup* self, const ItemGroup* other) {
-    self->items.assign(other->items.alloc);
+ItemGroup* fn_80243278(ItemGroup* self, const ItemGroup* other) {
+    self->items.first = 0;
+    self->items.last = 0;
+    self->items.capacity = 0;
+    *reinterpret_cast<int*>(&self->items) = *reinterpret_cast<const int*>(&other->items);  // the allocator, as one word
     fn_80242AE8(&self->items, other->items.size());
     const Item48* first = other->items.first;
     const Item48* last = other->items.last;
@@ -1186,8 +1227,12 @@ void fn_80243278(ItemGroup* self, const ItemGroup* other) {
     if (last > first)
         fn_80242C60(&self->items, 0, last - first, first);
     self->center = other->center;
-    for (int i = 0; i < 5; ++i)
-        self->words[i] = other->words[i];
+    self->words[0] = other->words[0];
+    self->words[1] = other->words[1];
+    self->words[2] = other->words[2];
+    self->words[3] = other->words[3];
+    self->words[4] = other->words[4];
+    return self;
 }
 }
 
@@ -1266,8 +1311,13 @@ NodeFunction fn_80243870(NodeIterator first, NodeIterator last, NodeFunction fun
 
 extern "C" {
 // 0x802438DC (160 bytes): fn_802438DC
-void fn_802438DC() {
-    // Subsystem routine
+// The first connection in a list that starts or ends at an actor.
+ConnectionIterator fn_802438DC(ConnectionIterator first, ConnectionIterator last, IsConnectedTo isWanted) {
+    for (; first != last; ++first) {
+        if (isWanted(*first))
+            break;
+    }
+    return first;
 }
 }
 
@@ -1710,8 +1760,29 @@ void fn_80245988(AnimResource* self, int flags) {
 
 extern "C" {
 // 0x80245BF4 (200 bytes): fn_80245BF4
-void fn_80245BF4() {
-    // Subsystem routine
+// Reads the next `bits` bits of a stream, lowest bit first.
+short fn_80245BF4(BitReader* self, int bits) {
+    int value;
+    switch (static_cast<unsigned int>(bits + self->bit) >> 3) {
+    case 0:
+        value = self->data[0];
+        break;
+    case 1:
+        value = self->data[0] | self->data[1] << 8;
+        break;
+    case 2:
+        value = self->data[0] | self->data[1] << 8 | self->data[2] << 16;
+        break;
+    default:
+        value = 0;
+        break;
+    }
+    value >>= self->bit;
+    int end = bits + self->bit;
+    self->data += end >> 3;
+    self->bit = end & 7;
+    self->left -= bits;
+    return value & ~(-1 << bits);
 }
 }
 
