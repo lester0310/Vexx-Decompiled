@@ -127,6 +127,7 @@ struct SoundVector {
     CSoundList* capacity;
     CSoundList* begin() { return first; }
     CSoundList* end() { return last; }
+    bool atEnd(CSoundList* item) const { return item == last; }
     unsigned int size() const { return static_cast<unsigned int>(last - first); }
 };
 struct CSoundsData {
@@ -139,6 +140,7 @@ struct SoundMessage {
     int type;
     int slot;
     int kind;
+    SoundMessage(int kind_) : type(0), kind(kind_) {}
 };
 
 struct CActorPhysics {
@@ -213,6 +215,7 @@ struct CParticle {
     Vec3 position;              // 16
     char unknown28[8];
     Vec3 velocity;              // 36
+    Vec3 Position() const { return position; }
 };
 
 struct MaterialManagerData { char unknown0[12496]; int defaultMaterial; char unknown12500[120]; };
@@ -311,13 +314,13 @@ int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundLi
 }
 inline CSoundInfo::CSoundInfo() { fn_8007E9D4(this); }
 inline CSoundList::CSoundList() {
-    audio = 0;
     slot = -1;
     hotPoint = -1;
+    audio = 0;
     state = 0;
+    offset.Zero();
     distance = 20;
     looped = 0;
-    offset.Zero();
 }
 
 // The class tables are linked from the retail data section, not emitted here.
@@ -536,18 +539,36 @@ void CRadialBlurFullscreenEffect::Display() {
     TexCoord texCoords[48];
     for (int i = 0; i < 8; ++i) {
         int n = i * 6;
-        points[n].Set(-halfWidth, -halfHeight, 0.0f);
-        texCoords[n].Set(0.0f, 0.0f);
-        points[n + 1].Set(halfWidth, -halfHeight, 0.0f);
-        texCoords[n + 1].Set(1.0f, 0.0f);
-        points[n + 2].Set(halfWidth, halfHeight, 0.0f);
-        texCoords[n + 2].Set(1.0f, 1.0f);
-        points[n + 3].Set(halfWidth, halfHeight, 0.0f);
-        texCoords[n + 3].Set(1.0f, 1.0f);
-        points[n + 4].Set(-halfWidth, halfHeight, 0.0f);
-        texCoords[n + 4].Set(0.0f, 1.0f);
-        points[n + 5].Set(-halfWidth, -halfHeight, 0.0f);
-        texCoords[n + 5].Set(0.0f, 0.0f);
+        points[n].x = -halfWidth;
+        points[n].y = -halfHeight;
+        points[n].z = 0.0f;
+        texCoords[n].u = 0.0f;
+        texCoords[n].v = 0.0f;
+        points[n + 1].x = halfWidth;
+        points[n + 1].y = -halfHeight;
+        points[n + 1].z = 0.0f;
+        texCoords[n + 1].u = 1.0f;
+        texCoords[n + 1].v = 0.0f;
+        points[n + 2].x = halfWidth;
+        points[n + 2].y = halfHeight;
+        points[n + 2].z = 0.0f;
+        texCoords[n + 2].u = 1.0f;
+        texCoords[n + 2].v = 1.0f;
+        points[n + 3].x = halfWidth;
+        points[n + 3].y = halfHeight;
+        points[n + 3].z = 0.0f;
+        texCoords[n + 3].u = 1.0f;
+        texCoords[n + 3].v = 1.0f;
+        points[n + 4].x = -halfWidth;
+        points[n + 4].y = halfHeight;
+        points[n + 4].z = 0.0f;
+        texCoords[n + 4].u = 0.0f;
+        texCoords[n + 4].v = 1.0f;
+        points[n + 5].x = -halfWidth;
+        points[n + 5].y = -halfHeight;
+        points[n + 5].z = 0.0f;
+        texCoords[n + 5].u = 0.0f;
+        texCoords[n + 5].v = 0.0f;
         float angle = i * 0.125f * 6.0f - 3.0f;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
@@ -558,7 +579,10 @@ void CRadialBlurFullscreenEffect::Display() {
             points[n + j].y = y * cosine + x * sine;
             points[n + j].x += halfWidth;
             points[n + j].y += halfHeight;
-            colors[n + j].Set(r, g, b, 64);
+            colors[n + j].r = r;
+            colors[n + j].g = g;
+            colors[n + j].b = b;
+            colors[n + j].a = 64;
         }
     }
     fn_80013DC0(48, points, colors, texCoords, 0, 1);
@@ -613,8 +637,13 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     x_bitmap* screen = fn_8000630C();
     float width = screen->Width();
     float height = screen->Height();
-    Vec3 corner(0.0f, 0.0f, 1.0f);
-    Vec3 center(width * 0.5f, height * 0.5f, 1.0f);
+    TexCoord corner;
+    corner.u = 0.0f;
+    corner.v = 0.0f;
+    Vec3 center;
+    center.x = width * 0.5f;
+    center.y = height * 0.5f;
+    center.z = 1.0f;
     float stepX = width * 0.125f;
     float stepY = height * 0.125f;
     float y = 0.0f;
@@ -663,9 +692,9 @@ void CSuckHoleFullscreenEffect::Reset() {
     }
     unknown136 = 0;
     unknown96 = 2.5f;
+    unknown92 = 0.0f;
     unknown104 = 0.0f;
     unknown124 = 1;
-    unknown92 = 0.0f;
 }
 
 // 0x8007D890
@@ -757,8 +786,17 @@ void CSuckHoleFullscreenEffect::Clear() {}
 
 // 0x8007DE70
 CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4B20), columns(3), rows(3), pointColumns(4), pointRows(4), pointCount(16), amount(0.03f), quadCount(9),
-      depth(0), oldTarget(0), red(64), green(128), blue(255), speedScaleX(0.5f), speedScaleY(0.5f) {
+    : CFullscreenEffect(lbl_802A4B20), depth(0) {
+    columns = rows = 3;
+    pointColumns = pointRows = 4;
+    pointCount = 16;
+    amount = 0.03f;
+    quadCount = 9;
+    oldTarget = 0;
+    red = 64;
+    green = 128;
+    blue = 255;
+    speedScaleX = speedScaleY = 0.5f;
     x_srand(static_cast<unsigned int>(x_GetTime__Fv()));
     int count = pointColumns * pointRows;
     ripples = new Ripple[count];
@@ -877,6 +915,7 @@ struct String {
     const char* c_str() const { return data; }
 };
 
+inline void SetVariance(CSoundList* sound, int index, int value) { fn_8013B4D0(sound->audio, sound->info.variances[index].id, value); }
 inline int HasSounds(const CSoundManager* self) { return self->sounds != 0; }
 inline void UseHeap(unsigned int heap) { ignore_arena_count__FRCUi(heap); }
 
@@ -888,20 +927,19 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         self->id = -1;
         read = 1;
     } else {
-        int id, unused;
-        if (fn_801393D8(text, "S=%d", &id, &unused) > 0) {
+        int id;
+        char unused[8];
+        if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
             self->id = id;
             String rest;
             rest = text;
             read = 1;
             int from = 0;
-            for (;;) {
-                int at = rest.find("V=", from);
-                if (at == -1)
-                    break;
+            int at;
+            while ((at = rest.find("V=", from)) != -1) {
                 rest = rest.substr(at);
                 int variance, value;
-                if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, &unused) > 0) {
+                if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
                     ++from;
                     self->variances[self->varianceCount].id = variance;
                     self->variances[self->varianceCount].value = value;
@@ -1198,20 +1236,20 @@ int fn_8007F598(CSoundsData* self, CSoundList* sound, unsigned int material) {
             int low = 0;
             int high = 0;
             fn_80081088(self, material, &low, &high);
-            SoundVariance* variances = sound->info.variances;
-            fn_8013B4D0(sound->audio, variances[0].id, low);
-            fn_8013B4D0(sound->audio, variances[1].id, high);
+            SetVariance(sound, 0, low);
+            SetVariance(sound, 1, high);
         } else {
             LogWarning__5CGameFPCce(_g_Game, "no material type for SetMaterialType for sound: %d", sound->info.id);
-            SoundVariance* variances = sound->info.variances;
-            fn_8013B4D0(sound->audio, variances[0].id, 1);
-            fn_8013B4D0(sound->audio, variances[1].id, 1);
+            SetVariance(sound, 0, 1);
+            SetVariance(sound, 1, 1);
         }
         found = 1;
     }
     return found;
 }
 
+inline bool Differs(CSoundList* a, CSoundList* b) { return a != b; }
+inline bool Differs2(CSoundList* const& a, CSoundList* const& b) { return a != b; }
 // 0x8007F668
 void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) {
     CSoundList* sound = self->sounds.begin();
@@ -1219,7 +1257,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
         return;
     if (_g_Game->soundManager->enabled != 1)
         return;
-    while (sound != self->sounds.end()) {
+    for (; !self->sounds.atEnd(sound);) {
         switch (sound->state) {
         case CSoundList::StateTooFar:
             if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
@@ -1239,10 +1277,8 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message;
-                        message.type = 0;
+                        SoundMessage message(2);
                         message.slot = slot;
-                        message.kind = 2;
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
@@ -1257,8 +1293,12 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                 if (MicrophoneCount__6CLevelCFv(level) > 1) {
                     Vec3 position = sound->info.position;
                     AAA_SOURCE_3D_INFO source;
-                    source.position.Set(position.x, position.y, position.z);
-                    source.velocity.Set(0.0f, 0.0f, 0.0f);
+                    source.position.x = position.x;
+                    source.position.y = position.y;
+                    source.position.z = position.z;
+                    source.velocity.x = 0.0f;
+                    source.velocity.y = 0.0f;
+                    source.velocity.z = 0.0f;
                     FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, level, source);
                     AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 }
@@ -1282,7 +1322,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
     CSoundList* sound = self->sounds.begin();
     if (_g_Game->soundManager->enabled != 1)
         return;
-    while (sound != self->sounds.end()) {
+    for (; !self->sounds.atEnd(sound);) {
         switch (sound->state) {
         case CSoundList::StateTooFar:
             if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
@@ -1302,10 +1342,8 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message;
-                        message.type = 0;
+                        SoundMessage message(1);
                         message.slot = slot;
-                        message.kind = 1;
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
@@ -1320,8 +1358,12 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                 if (MicrophoneCount__6CLevelCFv(level) > 1) {
                     Vec3 position = sound->info.position;
                     AAA_SOURCE_3D_INFO source;
-                    source.position.Set(position.x, position.y, position.z);
-                    source.velocity.Set(0.0f, 0.0f, 0.0f);
+                    source.position.x = position.x;
+                    source.position.y = position.y;
+                    source.position.z = position.z;
+                    source.velocity.x = 0.0f;
+                    source.velocity.y = 0.0f;
+                    source.velocity.z = 0.0f;
                     FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, level, source);
                     AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 }
@@ -1368,10 +1410,8 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message;
-                        message.type = 0;
+                        SoundMessage message(0);
                         message.slot = slot;
-                        message.kind = 0;
                         actor->HandleMessage(40, 0, &message);
                     }
                     continue;
@@ -1385,11 +1425,14 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     matrix4 place;
                     GetHotPoint__6CActorCFiR7matrix4(actor, sound->hotPoint, place);
                     Vec3 position = place.T();
-                    source.position.Set(position.x, position.y, position.z);
+                    source.position.x = position.x;
+                    source.position.y = position.y;
+                    source.position.z = position.z;
                 } else {
-                    source.position.x = actor->position.x + sound->offset.x;
-                    source.position.y = actor->position.y + sound->offset.y;
-                    source.position.z = actor->position.z + sound->offset.z;
+                    const Vec3& position = actor->position;
+                    source.position.x = position.x + sound->offset.x;
+                    source.position.y = position.y + sound->offset.y;
+                    source.position.z = position.z + sound->offset.z;
                 }
                 source.velocity.x = actor->Velocity().x;
                 source.velocity.y = actor->Velocity().y;
@@ -1461,11 +1504,14 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                     sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
                     sound->state = CSoundList::StateWaiting;
                 }
-                Vec3 position = particle->position;
+                Vec3 position = particle->Position();
                 source.position.x = position.x + sound->offset.x;
                 source.position.y = position.y + sound->offset.y;
                 source.position.z = position.z + sound->offset.z;
-                source.velocity.Set(particle->velocity.x, particle->velocity.y, particle->velocity.z);
+                const Vec3& velocity = particle->velocity;
+                source.velocity.x = velocity.x;
+                source.velocity.y = velocity.y;
+                source.velocity.z = velocity.z;
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
             }
