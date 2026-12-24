@@ -84,6 +84,8 @@ struct LinkCarrier {
     char unknown18[0xC];
     LinkVector3 position;
     int listener;
+
+    LinkVector3 Position() const { return position; }
 };
 
 struct CActorSpecialties {

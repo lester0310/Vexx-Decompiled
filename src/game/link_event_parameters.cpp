@@ -2783,6 +2783,12 @@ struct CSoundLinkEvent : CLinkEvent {
 };
 extern const char lbl_802A9998[];
 
+static inline void SetVector(LinkVector3& v, float x, float y, float z) {
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
 void* fn_8006165C(void* memory) {
     CSoundLinkEvent* self = static_cast<CSoundLinkEvent*>(memory);
     fn_80059CCC(static_cast<char*>(memory));
@@ -2805,9 +2811,7 @@ void* fn_8006165C(void* memory) {
     self->volumeMode = 0;
     self->pitchMode = 0;
     self->panMode = 0;
-    self->offset.x = 0.0f;
-    self->offset.y = 0.0f;
-    self->offset.z = 0.0f;
+    SetVector(self->offset, 0.0f, 0.0f, 0.0f);
     self->distance = 30;
     return self;
 }
@@ -2843,18 +2847,18 @@ int fn_80080EB4(void* sounds, int slot, void* level);
 int fn_80080F40(void* sounds, int handle, int listener);
 int fn_80080F98(void* sounds, const SoundInfo*, int listener);
 int fn_80081010(void* sounds, int slot, int listener);
-int fn_80081C00(void* sounds, const SoundInfo*, short hotPoint);
-int fn_80081C80(void* sounds, int slot, short hotPoint);
+int fn_80081C00(void* sounds, const SoundInfo*, int hotPoint);
+int fn_80081C80(void* sounds, int slot, int hotPoint);
 int fn_80081D1C(void* sounds, int handle, const LinkVector3* offset);
 int fn_80081DB0(void* sounds, const SoundInfo*, const LinkVector3* offset);
 int fn_80081E48(void* sounds, int slot, const LinkVector3* offset);
 int fn_80081F70(void* sounds, int handle, const LinkVector3* position);
 int fn_80081FEC(void* sounds, const SoundInfo*, const LinkVector3* position);
 int fn_80082084(void* sounds, int slot, const LinkVector3* position);
-int fn_80082190(void* sounds, const SoundInfo*, short distance, unsigned char special);
-int fn_80082228(void* sounds, int slot, short distance, unsigned char special);
+int fn_80082190(void* sounds, const SoundInfo*, int distance, int special);
+int fn_80082228(void* sounds, int slot, int distance, int special);
 int fn_8007F2B4(void* sounds, const SoundInfo*, int slot, int);
-void fn_800D4410(CActor*, const SoundInfo*, int slot);
+int fn_800D4410(CActor*, const SoundInfo*, int slot);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const void*, const char*);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, LinkMatrix*);
 void fn_802256C0(CActor**);                                              // CActorTree::CDeepIterator::operator++
@@ -2905,6 +2909,8 @@ static inline void* GlobalSounds() { return reinterpret_cast<SoundGame*>(_g_Game
     else \
         fn_80081010(sounds, self->slot, value);
 
+static inline int CanPlay(CActor* actor, const SoundInfo& sound) { return actor->CanPlaySound(sound.id); }
+
 // CSoundLinkEvent::Apply
 void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) {
     LinkVector3 position = target->position;
@@ -2937,7 +2943,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
     case 0: {
         if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
             fn_800D4410(target, &self->sound, self->slot);
-            if (!target->CanPlaySound(self->sound.id))
+            if (!CanPlay(target, self->sound))
                 return;
             PLACE_SOUND(target->sounds, &position)
             SET_SOUND_DISTANCE(target->sounds, special)
@@ -2945,7 +2951,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
                 const LinkCamera* camera = target->level->camera;
                 if (!camera)
                     return;
-                LinkVector3 offset = camera->position - position;
+                LinkOffset offset = camera->position - position;
                 SET_SOUND_OFFSET(target->sounds, &offset)
             }
             if (self->placement & 2) {
@@ -2956,7 +2962,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
             }
             if (self->placement & 4) {
                 int listener = 0;
-                LinkVector3 offset = LinkOffset(0.0f, 0.0f, 0.0f);
+                LinkOffset offset(0.0f, 0.0f, 0.0f);
                 if (!target->SoundPosition(reinterpret_cast<void**>(&listener), &offset, &self->sound))
                     return;
                 if (self->slot == 0) {
@@ -3002,7 +3008,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
             return;
         if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
             fn_8007F2B4(level->sounds, &self->sound, self->slot, 1);
-            if (!target->CanPlaySound(self->sound.id))
+            if (!CanPlay(target, self->sound))
                 return;
             PLACE_SOUND(level->sounds, &position)
             SET_SOUND_DISTANCE(level->sounds, special)
@@ -3010,7 +3016,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
                 if (self->placement & 1) {
                     if (!level->camera)
                         return;
-                    LinkVector3 offset = level->camera->position - position;
+                    LinkOffset offset = level->camera->position - position;
                     SET_SOUND_OFFSET(level->sounds, &offset)
                 }
                 if (self->placement & 2) {
@@ -3021,8 +3027,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
                 if ((self->placement & 4) && target->Carrier()) {
                     if (!target->Carrier()->active)
                         return;
-                    LinkVector3 at = target->Carrier()->position;
-                    LinkVector3 offset = at - position;
+                    LinkOffset offset = target->Carrier()->Position() - position;
                     if (self->slot == 0) {
                         fn_80080F98(level->sounds, &self->sound, target->Carrier()->listener);
                         fn_80081DB0(level->sounds, &self->sound, &offset);
@@ -3042,7 +3047,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
             return;
         if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
             fn_8007F2B4(GlobalSounds(), &self->sound, self->slot, 1);
-            if (!target->CanPlaySound(self->sound.id))
+            if (!CanPlay(target, self->sound))
                 return;
             PLACE_SOUND(GlobalSounds(), &position)
             SET_SOUND_DISTANCE(GlobalSounds(), special)
@@ -3050,7 +3055,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
                 if (self->placement & 1) {
                     if (!level->camera)
                         return;
-                    LinkVector3 offset = level->camera->position - position;
+                    LinkOffset offset = level->camera->position - position;
                     SET_SOUND_OFFSET(GlobalSounds(), &offset)
                 }
                 if (self->placement & 2) {
@@ -3061,8 +3066,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
                 if ((self->placement & 4) && target->Carrier()) {
                     if (!target->Carrier()->active)
                         return;
-                    LinkVector3 at = target->Carrier()->position;
-                    LinkVector3 offset = at - position;
+                    LinkOffset offset = target->Carrier()->Position() - position;
                     if (self->slot == 0) {
                         fn_80080F98(GlobalSounds(), &self->sound, target->Carrier()->listener);
                         fn_80081DB0(GlobalSounds(), &self->sound, &offset);
@@ -3095,13 +3099,14 @@ public:
     virtual void reserved13(); virtual void reserved14(); virtual void reserved15(); virtual void reserved16();
     virtual void reserved17(); virtual void reserved18(); virtual void reserved19();
     virtual void PlaySound(const SoundInfo*, int slot);
+    LinkVector3 Position() const { return position; }
 };
 CLevel* Level__9CParticle(const LinkParticle*);
 void fn_80050388(CLevel*, int suppress);
 
 // CSoundLinkEvent::Apply for a particle
 void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
-    LinkVector3 position = particle->position;
+    LinkVector3 position = particle->Position();
     int special = 0;
     if (self->placement & 8)
         special = 1;
@@ -3139,7 +3144,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 const LinkCamera* camera = Level__9CParticle(particle)->camera;
                 if (!camera)
                     return;
-                LinkVector3 offset = camera->position - position;
+                LinkOffset offset = camera->position - position;
                 SET_SOUND_OFFSET(particle->sounds, &offset)
             }
             if (self->placement & 2) {
@@ -3149,7 +3154,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 SET_SOUND_LISTENER(particle->sounds, camera->listener)
             }
         }
-        if (!(self->placement & 1)) {
+        if ((self->placement & 1) == 0) {
             SET_SOUND_OFFSET(particle->sounds, &self->offset)
         }
         fn_80062960(self, particle->sounds, Level__9CParticle(particle), 0);
@@ -3169,7 +3174,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 if (self->placement & 1) {
                     if (!level->camera)
                         return;
-                    LinkVector3 offset = level->camera->position - position;
+                    LinkOffset offset = level->camera->position - position;
                     if (self->slot == 0)
                         fn_80081D1C(level->sounds, handle, &offset);
                     else
@@ -3200,7 +3205,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 if (self->placement & 1) {
                     if (!level->camera)
                         return;
-                    LinkVector3 offset = level->camera->position - position;
+                    LinkOffset offset = level->camera->position - position;
                     SET_SOUND_OFFSET(GlobalSounds(), &offset)
                 }
                 if (self->placement & 2) {
@@ -3426,7 +3431,9 @@ void fn_800630B8(const CCounterLinkEvent* self, CActor*, CActor*, CActor* target
     const LinkTimerCounters* counters = target->Counters();
     int number = self->counter;
     int first = number ? number : 1;
-    int last = number ? number : counters->counters.size();
+    int last = number;
+    if (last == 0)
+        last = counters->counters.size();
     switch (self->action) {
     case 1:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: set to %i", number, self->value);
@@ -3458,7 +3465,8 @@ void fn_800630B8(const CCounterLinkEvent* self, CActor*, CActor*, CActor* target
     case 10:
         if (first == last) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: copy into m1..m5", number);
-            target->level->calculator->channels[self->action - 5] = counters->Value(self->counter);
+            int channel = self->action - 5;
+            target->level->calculator->channels[channel] = counters->Value(self->counter);
         }
         break;
     case 11:
@@ -3468,7 +3476,9 @@ void fn_800630B8(const CCounterLinkEvent* self, CActor*, CActor*, CActor* target
     case 15:
         if (first == last) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: copy from m1..m5", self->counter);
-            fn_800CD06C(target, self->counter, RoundToInt(target->level->calculator->channels[self->action - 10]));
+            int channel = self->action - 10;
+            int value = RoundToInt(target->level->calculator->channels[channel]);
+            fn_800CD06C(target, self->counter, value);
         }
         break;
     }
