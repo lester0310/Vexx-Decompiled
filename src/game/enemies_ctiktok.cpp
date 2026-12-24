@@ -780,13 +780,10 @@ inline void SetLength(Vec3& v, float length) {
     float old = x_sqrt__Ff(v.SquaredLength());
     v *= old > 0.0f ? length / old : 0.0f;
 }
-inline bool IsCreature(CreatureTables* actor) {
-    bool creature = false;
-    const void* type = actor->V1();
-    if (type == &lbl_802A7D00 || (type && IsDerived(&lbl_802A7D00, *(const void* const*)type)))
-        creature = true;
-    return creature;
+inline bool IsA(const void* type, const void* base) {
+    return base == type || (type && IsDerived(base, *(const void* const*)type));
 }
+inline bool IsCreature(CreatureTables* actor) { return IsA(actor->V1(), &lbl_802A7D00); }
 inline CreatureTables* AsCreature(CreatureTables* actor) { return actor && IsCreature(actor) ? actor : 0; }
 
 // Turns the part of the speed along a normal around, and keeps 0.3 of it.
