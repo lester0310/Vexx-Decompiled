@@ -150,7 +150,7 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
     Vec3 place = local.Translation();
     if (bone == upperArm) {
         if (fn_801EBBF4(self, hand)) {
-            int offset = hand * sizeof(Vec3);
+            int offset = hand * sizeof(Vec3);          // computed before the call
             Vec3 hold = fn_801EBA34(self, hand);
             *(Vec3*)((char*)self->hands + offset) = hold;
             if (self->player->ModeId() != kClimbIdle) {
@@ -216,11 +216,10 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
                         time -= length;
                 }
                 if (time >= start && time <= end) {
-                    end -= start;
-                    end *= 0.5f;
+                    float half = (end - start) * 0.5f;
                     weight = time - start;
-                    weight -= end;
-                    weight = Magnitude(weight) / end;
+                    weight -= half;
+                    weight = Magnitude(weight) / half;
                     weight *= weight;
                     weight *= weight;
                     weight = 1.0f - weight;
