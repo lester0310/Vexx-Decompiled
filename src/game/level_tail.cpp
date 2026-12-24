@@ -241,9 +241,8 @@ void fn_80050654(Level* level) {
 void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level* level, const char* typeName, const CActor* parent) {
     ActorType* type = FindType__14CActorTypeListCFPCc(_g_Game->actorTypes, typeName);
     if (type) {
-        const Vector<const char**>& files = type->Files();
-        for (int i = 0; i < files.Size(); ++i) {
-            AddActorInstances__6CLevelFPCcPC6CActor(level, *files[i], parent);
+        for (int i = 0; i < type->files.Size(); ++i) {
+            AddActorInstances__6CLevelFPCcPC6CActor(level, *type->files[i], parent);
             if (level->loadState == 10)
                 return;
         }

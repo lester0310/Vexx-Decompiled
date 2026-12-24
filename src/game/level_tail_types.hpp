@@ -101,7 +101,7 @@ struct CActor : ActorBase {
     virtual void Start();                                                // 50
     virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55();
     virtual void V56(); virtual void V57(); virtual void V58();
-    virtual int TakeDamage(DamageInfo& damage, int kind);                // 59
+    virtual int TakeDamage(const DamageInfo& damage, int kind);                // 59
     VIRTUALS8(D) VIRTUALS8(E) VIRTUALS8(F)
     virtual void V84(); virtual void V85(); virtual void V86(); virtual void V87(); virtual void V88();
     virtual void V89(); virtual void V90();
@@ -221,7 +221,7 @@ struct FragmentList {
     CActor** first;
     CActor** last;
     int Size() const { return last - first; }
-    CActor* operator[](int index) const { return first[index]; }
+    CActor* const& operator[](int index) const { return first[index]; }
     CActor* Get(int number) const {
         if (number <= Size())
             return (*this)[number - 1];
