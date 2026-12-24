@@ -2761,6 +2761,14 @@
  ],
  "scene_particles_link_events_suite.o": [
   [
+   "CInstanceValueLinkEvent_Apply",
+   "CInstanceValueLinkEvent::Apply"
+  ],
+  [
+   "CLightning_SetSpawnedBranchNumSegmentRange",
+   "CLightning::SetSpawnedBranchNumSegmentRange"
+  ],
+  [
    "CLinkEventToActivateRumbles_Apply",
    "CLinkEventToActivateRumbles::Apply"
   ],

@@ -2864,20 +2864,11 @@ void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, LinkMatrix*);
 void fn_802256C0(CActor**);                                              // CActorTree::CDeepIterator::operator++
 void fn_80062960(const CSoundLinkEvent*, void* sounds, CLevel*, CActor*);
 
-struct LinkActorTree {
-    CActor* first;
-    int unknown04;
-    int count;
-};
 // Walks over all actors of a level, children included.
 struct LinkActorIterator {
     CActor* actor;
     LinkActorIterator(const CLevel* level) {
-        const LinkActorTree* tree = reinterpret_cast<const LinkActorTree*>(level->actors);
-        CActor* first = 0;
-        if (tree->count)
-            first = tree->first;
-        actor = first;
+        actor = level->actors->First();
     }
     bool HasMore() const { return actor != 0; }
     void operator++() { fn_802256C0(&actor); }

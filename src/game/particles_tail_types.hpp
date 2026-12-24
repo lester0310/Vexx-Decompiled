@@ -166,6 +166,33 @@ struct CCalculator {
     float Channel(int channel) const { return channels[channel]; }
 };
 
+// A pointer to an actor that becomes 0 when the actor goes away.
+struct LinkSafePointer {
+    CActor* target;
+    void* links[2];
+};
+
+// All actors of a level.
+struct LinkActorTree {
+    CActor* first;
+    int unknown04;
+    int count;
+
+    CActor* First() const {
+        CActor* actor = 0;
+        if (count)
+            actor = first;
+        return actor;
+    }
+};
+
+// The controller that an actor listens to.
+struct LinkInput {
+    int unknown00;
+    int unknown04;
+    int number;
+};
+
 struct LinkCamera {
     char unknown00[0x18];
     LinkVector3 position;
@@ -184,7 +211,7 @@ public:
     char unknown34[0x30];
     CFogState fog;
     char unknown74[0x38];
-    void* actors;
+    LinkActorTree* actors;
     char unknownB0[0x20];
     void* paths;
     char unknownD4[0xD0];
@@ -199,6 +226,8 @@ public:
     void* fragments;
     char unknown1E8[4];
     void* particles;                // 0x1EC
+    char unknown1F0[0xC];
+    LinkSafePointer focus[9];       // 0x1FC: the widget with the focus, for all and for each controller
 };
 
 struct CActorDynamicType {
@@ -239,7 +268,9 @@ public:
     void* typeInfo;
     char unknown200[0xC];
     SpecialtiesPtr specialties;
-    char unknown210[0x50];
+    char unknown210[0x18];
+    LinkInput* input;               // 0x228
+    char unknown22C[0x34];
 
     bool Has(unsigned int mask) const { return (flags & mask) != 0; }
     int HistoryId() const;
@@ -326,7 +357,8 @@ public:
     void* histories;
     char unknownB4[0x18];
     char* memoryUnits;
-    char unknownD0[8];
+    char unknownD0[4];
+    void* controllers;              // 0x0D4
     int videoStream;
     char unknownDC[0x28];
     virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
@@ -339,11 +371,11 @@ public:
     virtual void reserved29(); virtual void reserved30(); virtual void reserved31(); virtual void reserved32();
     virtual void reserved33(); virtual void reserved34(); virtual void reserved35(); virtual void reserved36();
     virtual void reserved37(); virtual void reserved38(); virtual void reserved39();
-    virtual void ResetHistories(int keepGlobals); virtual void MemoryUnitStarted(void* data);
-    virtual void MemoryUnitDone(void* data); virtual void MemoryUnitSaveFailed(void* data);
-    virtual void MemoryUnitFailed(void* data); virtual void MemoryUnitError2(void* data);
-    virtual void MemoryUnitError3(void* data); virtual void MemoryUnitError4(void* data);
-    virtual void MemoryUnitError5(void* data);
+    virtual void ResetHistories(int keepGlobals); virtual void MemoryUnitStarted(void* request);
+    virtual void MemoryUnitAction0Done(void* request); virtual void MemoryUnitAction1Done(void* request);
+    virtual void MemoryUnitAction1Failed(void* request); virtual void MemoryUnitAction2Done(void* request);
+    virtual void MemoryUnitAction3Done(void* request); virtual void MemoryUnitAction4Done(void* request);
+    virtual void MemoryUnitAction5Done(void* request);
 };
 
 class CProperty;
@@ -355,7 +387,7 @@ public:
     virtual void reserved09(); virtual const char* Value(); virtual int IsProperty(const char* name);
     virtual void reserved12(); virtual void reserved13(); virtual void reserved14(); virtual void reserved15();
     virtual void reserved16(); virtual void reserved17(); virtual void reserved18(); virtual void reserved19();
-    virtual unsigned int ColorValue(); virtual void reserved21(); virtual void reserved22();
+    virtual void GetColor(unsigned int* value); virtual void reserved21(); virtual void reserved22();
     virtual void reserved23(); virtual void reserved24(); virtual void reserved25(); virtual void reserved26();
     virtual void reserved27(); virtual void reserved28(); virtual void reserved29(); virtual void reserved30();
     virtual void reserved31(); virtual void reserved32(); virtual void reserved33(); virtual void reserved34();
