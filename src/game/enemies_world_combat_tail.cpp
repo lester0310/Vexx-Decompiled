@@ -703,8 +703,8 @@ void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
         angle = 3.1f;
     else
         angle = 2.0f * x_asin(radius / (2.0f * distance));
-    if (angle < 0.01745329f) {
-        angle = 0.01745329f;
+    if (angle < 0.01745329238f) {
+        angle = 0.01745329238f;
         float farther = radius / 0.01746f;
         position = focus + offset * (farther / distance);
         distance = farther;
@@ -1084,6 +1084,7 @@ void fn_80203208(CDynamicMesh* self) {
 
 // The skinning of the next three functions. Each group of vertices has its own bones. If the group has morph targets, a changed copy of its
 // vertices is made in the work memory first. Then the vertices are transformed and written to `out`, the redirected write-gather pipe.
+// `bc 17,0` is `bdnz` with the prediction bit that retail has.
 // The asm blocks do not tell the compiler that they change memory. Retail shows this: it loads `morphs->sets` once, before the inner loop.
 
 // Copies the morph targets of one group of vertices and their weights. Returns how many there are.
@@ -1119,7 +1120,7 @@ static inline void StartMorph1(const MorphPoints* target, float weight, const Sk
         "stfs 28,16(17)\n"
         "stfs 29,20(17)\n"
         "psq_stu 26,24(17),0,0\n"
-        "bdnz 1b"
+        "bc 17,0,1b"
         :
         : "b"(target), "b"(from), "b"(to), "f"(weight)
         : "r14", "r15", "r16", "r17", "fr24", "fr26", "fr28", "fr29", "fr30", "fr31", "ctr", "cr0");
@@ -1143,7 +1144,7 @@ static inline void AddMorph1(const MorphPoints* target, float weight, SkinIndex*
         "fmadds 28,31,%2,28\n"
         "psq_st 24,16(17),0,0\n"
         "stfsu 28,24(17)\n"
-        "bdnz 1b"
+        "bc 17,0,1b"
         :
         : "b"(target), "b"(to), "f"(weight)
         : "r14", "r15", "r17", "fr24", "fr28", "fr30", "fr31", "ctr", "cr0");
@@ -1220,7 +1221,7 @@ void fn_80203244(CDynamicMesh* self, int out) {
             "ps_madds0 31,5,25,31\n"
             "psq_st 30,0(%2),0,6\n"
             "psq_st 31,0(%2),1,6\n"
-            "bdnz 1b"
+            "bc 17,0,1b"
             :
             : "b"(source), "b"(self->matrices), "b"(out)
             : "r14", "r17", "r20", "fr0", "fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7", "fr24", "fr25", "fr26", "fr30", "fr31", "ctr", "cr0");
@@ -1253,7 +1254,7 @@ static inline void StartMorph2(const MorphPoints* target, float weight, const Sk
         "stfs 29,20(17)\n"
         "psq_st 26,24(17),0,0\n"
         "psq_stu 27,32(17),0,0\n"
-        "bdnz 1b"
+        "bc 17,0,1b"
         :
         : "b"(target), "b"(from), "b"(to), "f"(weight)
         : "r14", "r15", "r16", "r17", "fr24", "fr26", "fr27", "fr28", "fr29", "fr30", "fr31", "ctr", "cr0");
@@ -1277,7 +1278,7 @@ static inline void AddMorph2(const MorphPoints* target, float weight, SkinIndex2
         "fmadds 28,31,%2,28\n"
         "psq_st 24,24(17),0,0\n"
         "stfsu 28,32(17)\n"
-        "bdnz 1b"
+        "bc 17,0,1b"
         :
         : "b"(target), "b"(to), "f"(weight)
         : "r14", "r15", "r17", "fr24", "fr28", "fr30", "fr31", "ctr", "cr0");
@@ -1385,7 +1386,7 @@ void fn_802034D8(CDynamicMesh* self, int out) {
             "ps_madds1 31,29,27,31\n"
             "psq_st 30,0(%2),0,6\n"
             "psq_st 31,0(%2),1,6\n"
-            "bdnz 1b\n"
+            "bc 17,0,1b\n"
             "2: cmpwi 18,0\n"
             "beq 4f\n"
             "mtctr 18\n"
@@ -1419,7 +1420,7 @@ void fn_802034D8(CDynamicMesh* self, int out) {
             "ps_madds1 31,29,27,31\n"
             "psq_st 30,0(%2),0,6\n"
             "psq_st 31,0(%2),1,6\n"
-            "bdnz 3b\n"
+            "bc 17,0,3b\n"
             "4:"
             :
             : "b"(source), "b"(self->matrices), "b"(out)
@@ -1453,7 +1454,7 @@ static inline void StartMorph3(const MorphPoints* target, float weight, const Sk
         "stfs 29,20(17)\n"
         "psq_st 26,24(17),0,0\n"
         "psq_stu 27,32(17),0,0\n"
-        "bdnz 1b"
+        "bc 17,0,1b"
         :
         : "b"(target), "b"(from), "b"(to), "f"(weight)
         : "r14", "r15", "r16", "r17", "fr24", "fr26", "fr27", "fr28", "fr29", "fr30", "fr31", "ctr", "cr0");
@@ -1477,7 +1478,7 @@ static inline void AddMorph3(const MorphPoints* target, float weight, SkinIndex3
         "fmadds 28,31,%2,28\n"
         "psq_st 24,24(17),0,0\n"
         "stfsu 28,32(17)\n"
-        "bdnz 1b"
+        "bc 17,0,1b"
         :
         : "b"(target), "b"(to), "f"(weight)
         : "r14", "r15", "r17", "fr24", "fr28", "fr30", "fr31", "ctr", "cr0");
@@ -1615,7 +1616,7 @@ void fn_802038C4(CDynamicMesh* self, int out) {
             "ps_madds1 31,29,27,31\n"
             "psq_st 30,0(%2),0,6\n"
             "psq_st 31,0(%2),1,6\n"
-            "bdnz 1b\n"
+            "bc 17,0,1b\n"
             "2: cmpwi 18,0\n"
             "beq 4f\n"
             "mtctr 18\n"
@@ -1659,7 +1660,7 @@ void fn_802038C4(CDynamicMesh* self, int out) {
             "ps_madds1 31,29,27,31\n"
             "psq_st 30,0(%2),0,6\n"
             "psq_st 31,0(%2),1,6\n"
-            "bdnz 3b\n"
+            "bc 17,0,3b\n"
             "4: cmpwi 19,0\n"
             "beq 6f\n"
             "mtctr 19\n"
@@ -1703,7 +1704,7 @@ void fn_802038C4(CDynamicMesh* self, int out) {
             "ps_madds1 31,29,27,31\n"
             "psq_st 30,0(%2),0,6\n"
             "psq_st 31,0(%2),1,6\n"
-            "bdnz 5b\n"
+            "bc 17,0,5b\n"
             "6:"
             :
             : "b"(source), "b"(self->matrices), "b"(out)

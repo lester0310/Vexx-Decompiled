@@ -25,6 +25,8 @@ exact in `check.py`. Three more differ there only in the address of the write-ga
   left out of the clobbers 43 / 56 / 54; `to = work` as a second variable 13 / 13 / 18; the morph weights as a local reference 11 / 11 / 16; one
   variable `points` for both asm blocks 0 / 0 / 6; `r19` left out of the last clobber list of `fn_802038C4` 0. SN's assembler does not know `mtgqr`
   and then fails without a message: write `mtspr 918` and `mtspr 919`.
+  The loops of the blocks are `bc 17,0` (word 0x4220....): SN's assembler ignores the hint of `bdnz-` and gives 0x4200. `check.py` does not show
+  this difference, `verify_unit.py --symbol` does. All four are `OK` there now. Also 0.01745329238f in `fn_80201714` (was one bit too small).
 
 ## Blockers
 
