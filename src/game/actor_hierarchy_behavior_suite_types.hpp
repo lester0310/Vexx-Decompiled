@@ -834,11 +834,7 @@ struct CActor : CActorData {
         if (!none) return specialties->Step();
         return 0;
     }
-    CStepInfo* Step() const {
-        CStepInfo* step = 0;
-        if (specialties) step = specialties->step.object;
-        return step;
-    }
+    CStepInfo* Step() const { return specialties ? specialties->step.object : 0; }
     CPlatformBehaviour* HasPlatform() const {
         bool none = HasNoSpecialties();
         return none ? 0 : specialties->platform;

@@ -2153,3 +2153,10 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | An open function in a large file looks like library code | Look for a matched twin: compare the instructions without branch targets with all matched functions of the project. 43 open functions had one on 2026-12-24 | `engine_audio_render_context_suite` 245 to 271 of 294 |
 | The code is exact but the frame is 8 bytes too small for each saved float register | `-mps-float` | `fn_8018F87C`, `fn_801690A8` |
 | A constant used early in a function is stored after all others | A named constant (`extern const float k;`) defined after the function | `fn_801E8C94` (constant order) |
+| `lwz r0,N(r28); mr r3,r0; cmpwi r0,0` before a call on a part of an object | The test is `parts ? parts->Part() : 0` with an inline accessor. With a plain member instead, the default goes first and the copy is gone | `fn_800C9194` 1659/1659 |
+| `subfic`/`adde`, then `lwz r3,N(r3); b; li r3,0` (value first, 0 last) | `bool none = IsNull(p); return !none ? p->Part() : 0;` with an accessor. `none ? 0 : ...` puts 0 first; a plain member gives `li r0,0` and `mr r3,r0` | `fn_800C9194` 1659/1659 |
+| `mr r3,rX` of the object is one instruction late before an assignment of a whole structure | Declare `operator=` with its usual result `T&`, not `void` | `fn_800C9194` 1659/1659 |
+| Two member loads through one pointer are in the wrong order (y before x) | No locals for the members: a pointer to their structure, and each member written where it is used | `fn_800C8D08` 136/136 |
+| Address of a vector argument is computed late, and saved registers are rotated | Pass the vector as a temporary (`f(..., vector3(0.0f, -h, 0.0f), ...)`), not as a named local | `fn_800C8D08` 136/136 |
+| A comparison appears twice with cr0 and then cr4 | An extra `int` copy of the test through an inline function that returns bool | `Turn__6CActor...` |
+| A constant differs from the decimal value by one in the last bit | The original computed it: `0.3f - 0.01f` is 0x3E947AE2, `0.29f` is 0x3E947AE1 | `fn_800C77F8` |
