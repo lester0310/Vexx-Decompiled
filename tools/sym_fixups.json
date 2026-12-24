@@ -9015,6 +9015,26 @@
  ],
  "material_manager.o": [
   [
+   "DeferredBegin__16CMaterialManagerPC19CDeferredRenderBasei",
+   "fn_80073B48"
+  ],
+  [
+   "DeferredEnd__16CMaterialManager",
+   "fn_80073C78"
+  ],
+  [
+   "GetTextureFromMaterial__C16CMaterialManageriii",
+   "fn_80073E90"
+  ],
+  [
+   "LoadTexture__16CMaterialManagerPCcP13CMeshResourcei",
+   "fn_80073FB4"
+  ],
+  [
+   "Load__16CMaterialManagerR3IffPPiPiPCQ25x_std7stringsP13CMeshResource9mesh_type",
+   "fn_80072B88"
+  ],
+  [
    "Update__11CUVModifier",
    "fn_800711DC"
   ],
