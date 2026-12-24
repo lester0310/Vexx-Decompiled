@@ -81,16 +81,74 @@ inline void Actor::ShowJoystickChange() {
 }
 
 extern "C" {
-// 0x800CAB80 (1448 bytes): FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3
-int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const Actor* self, Collision& collision, int part, int, int,
-                                                                          const Actor& other, const Vector3& step) {
-    return 0;
-}
-
 inline int IsCloser(const Collision& a, const Collision& b) {
     float distance = fn_802256B8(a);
     bool isCloser = distance < fn_802256B8(b);
     return isCloser;
+}
+
+// 0x800CAB80 (1448 bytes): FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3
+int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const Actor* self, Collision& collision, int partIndex, int group,
+                                                                          int withoutGroup, const Actor& other, const Vector3& step) {
+    int result = 0;
+    const CollisionPart* part = self->collision->parts[partIndex];
+    if (part->enabled && other.collision && (other.IsKind(2) ? part->Has(8) : part->Has(16)) && part->disabled < 0) {
+        Vector3 offset = self->WorldDirection(part->centre);
+        Vector3 start = self->position + offset;
+        Vector3 movement = step;
+        switch (part->kind) {
+        case 4: {
+            int closest = -1;
+            int count = other.collision->parts.size();
+            for (int i = 0; i < count; ++i) {
+                const CollisionPart* otherPart = other.collision->parts[i];
+                if (otherPart->enabled && otherPart->Has(16)
+                    && (otherPart->group == group || (otherPart->group == 0) == withoutGroup)) {
+                    switch (otherPart->kind) {
+                    case 4:
+                        result = 0;
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3: {
+                        Vector3 offset = start - self->position;
+                        Vector3 centre = other.WorldPosition(otherPart->centre);
+                        centre -= offset;
+                        Vector3 back = movement;
+                        back.Reverse();
+                        Collision found;
+                        int isFound = self->FindSphereCollision(found, centre, back, otherPart->radius * other.scale.x);
+                        if (isFound && (closest < 0 || IsCloser(found, collision))) {
+                            closest = i;
+                            found.SetSourceAndTargetInfo(&other, self, centre, back);
+                            found.Reverse(centre);
+                            collision = found;
+                            collision.otherPart = i;
+                            result = 1;
+                        }
+                        break;
+                    }
+                    }
+                }
+            }
+            break;
+        }
+        case 1:
+            result = other.FindAnySphereCollision(collision, start, movement, part->radius * self->scale.x, 16);
+            break;
+        case 0:
+        case 2:
+        case 3:
+            result = 0;
+            break;
+        }
+        if (result) {
+            collision.part = partIndex;
+            collision.SetSourceAndTargetInfo(self, &other, self->position, step);
+        }
+    }
+    return result;
 }
 
 // 0x800CB128 (612 bytes): FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3

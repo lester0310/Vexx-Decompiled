@@ -10,6 +10,11 @@ struct Actor;
 
 struct Vector3 {
     float x, y, z;
+    void Reverse() {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
     void Add(const Vector3& other) {
         x += other.x;
         float newY = y + other.y;
@@ -489,13 +494,22 @@ struct CActorChannelConnections : GameClass {
     ~CActorChannelConnections();
 };
 
+struct Collision {
+    int words[24];
+    int part;       // 96
+    int otherPart;  // 100
+    void SetSourceAndTargetInfo(const Actor* source, const Actor* target, const Vector3& start, const Vector3& step)
+        __asm__("SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3");
+    void Reverse(const Vector3& start) __asm__("reverseCollision");
+};
+
 struct CollisionPart {
     int field0;
     Vector3 centre;  // 4
     char field10[12];
     short disabled;  // 28
     short field1E;
-    signed char kind;  // 32
+    unsigned char kind;  // 32
     unsigned char flags;  // 33
     char field22[10];
     float radius;  // 44
@@ -511,12 +525,10 @@ struct CollisionGeometry {
     float radius;                 // 4
     Range<CollisionPart*> parts;  // 8
     void Refresh() __asm__("fn_8011D050");
-};
-
-struct Collision {
-    int words[24];
-    int part;  // 96
-    int field64;
+    int FindClosestBlocking(Collision& collision, const Actor& actor, const Vector3& start, const Vector3& step, float radius) const
+        __asm__("FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3f");
+    int FindAny(Collision& collision, const Actor& actor, const Vector3& start, const Vector3& step, float radius, int mask) const
+        __asm__("fn_8011BE30");
 };
 
 struct AnimationResource {
@@ -990,6 +1002,26 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
     ModeFunction Leave() const { return CurrentModeInfo() ? CurrentModeInfo()->leave : 0; }
     ModeFunction Enter() const { return CurrentModeInfo() ? CurrentModeInfo()->enter : 0; }
+    float ToLocal(float r) const { if (changed & 1) r *= 1.0f / scale.x; return r; }
+    int IsKind(int mask) const { return (kinds & mask) ? 1 : 0; }
+    Vector3 WorldDirection(const Vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
+    Vector3 WorldPosition(const Vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
+    int FindSphereCollision(Collision& collision, const Vector3& start, const Vector3& step, float radius) const {
+        int isFound = 0;
+        if (Collides() && HasCollision()) {
+            isFound = this->collision->FindClosestBlocking(collision, *this, start, step, ToLocal(radius));
+            if (isFound) collision.SetSourceAndTargetInfo(0, this, start, step);
+        }
+        return isFound;
+    }
+    int FindAnySphereCollision(Collision& collision, const Vector3& start, const Vector3& step, float radius, int mask) const {
+        int isFound = 0;
+        if (Collides() && HasCollision()) {
+            isFound = this->collision->FindAny(collision, *this, start, step, ToLocal(radius), mask);
+            if (isFound) collision.SetSourceAndTargetInfo(0, this, start, step);
+        }
+        return isFound;
+    }
     void SetNextPassenger(Actor* actor) { EditAssociates()->nextPassenger = actor; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {
