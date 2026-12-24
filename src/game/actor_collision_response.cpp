@@ -5,22 +5,19 @@
 extern "C" {
 // 0x800BA00C (340 bytes): fn_800BA00C
 // The slope at the start of the curve through a point at a part of the distance and the end point
-inline int FindSlope(float distance, float part, float end, float height, float& slope) {
-    if (Absolute(part) < 0.001f || Absolute(distance) < 0.001f || Absolute(distance - part) < 0.001f)
-        return 0;
+inline float StartSlope(float distance, float part, float end, float height) {
     float curve = (part * end - height * distance) / (distance - part) / part / distance;
-    slope = (height - curve * part * part) / part;
-    return 1;
+    return (height - curve * part * part) / part;
 }
 
 // Trajectory::FindLaunchForPath: the speed that reaches an offset, with a given height at a fraction of the way
 int fn_800BA00C(vector3* out, const vector3* offset, float fraction, float height, float gravity) {
     float distance = x_sqrt__Ff(offset->x * offset->x + offset->z * offset->z);
-    float slope;
-    if (!FindSlope(distance, distance * fraction, offset->y, height, slope))
-        return 0;
-    float drop = slope * distance - offset->y;
-    if (drop <= 0.001f)
+    float part = distance * fraction;
+    float end = offset->y;
+    float slope, drop;
+    if (Absolute(part) < 0.001f || Absolute(distance) < 0.001f || Absolute(distance - part) < 0.001f ||
+        (drop = (slope = StartSlope(distance, part, end, height)) * distance - end) <= 0.001f)
         return 0;
     float speed = distance * x_sqrt__Ff(gravity * 0.5f / drop);
     out->y = slope * speed;
@@ -69,8 +66,8 @@ CActor::CActor(const char* name, const char* type, const char* tag) {
 // 0x800BA420 (620 bytes): Initialize__6CActorFv
 void CActor::Initialize() {
     m_isActive = 1;
-    m_byte49 = 0;
     m_byte48 = 0;
+    m_byte49 = 0;
     m_value464 = 0.0f;
     m_word468 = 0;
     m_move.SetAll(0.0f);
@@ -93,13 +90,13 @@ void CActor::Initialize() {
     m_loops = 0;
     m_word556 = 0;
     m_word560 = 0;
+    m_word564 = 0;
+    m_half42 = 0;
+    m_half44 = 0;
     m_isMatrixOld = 0;
     m_byte104 = 0;
     m_matrixFlags |= 8;
     m_byte105 = 0;
-    m_word564 = 0;
-    m_half42 = 0;
-    m_half44 = 0;
     m_word568 = 0;
     m_pendingEvents = 0;
     m_pending480 = 0;
@@ -122,16 +119,16 @@ void CActor::Initialize() {
     m_word456 = 0;
     m_word460 = 0;
     ResetScale();
-    m_options = 0;
-    m_byte107 = 0;
-    m_flags = 0xFEA2845F;
     m_kinds = 0;
     m_mask540 = 0;
     m_mask544 = 0;
     m_word548 = 0;
     m_word56 = 0;
     m_word60 = 0;
+    m_flags = 0xFEA2845F;
     m_byte114 = 0;
+    m_byte107 = 0;
+    m_options = 0;
 }
 
 // 0x800BA68C (748 bytes): __dt__6CActorFv
@@ -171,13 +168,13 @@ int fn_800BA978(const CActor& actor) {
     int result = 1;
     const CCollisionGeometry* collision = actor.m_collision.Get();
     if (collision) {
-        const x_std::vector<CCollisionPart*>& parts = collision->m_parts;
-        int count = parts.size();
-        for (int i = 0; i < count && result; i++) {
-            const CCollisionPart* part = parts[i];
-            if (!(part->m_attributes.m_byte28 == 1 && part->m_attributes.m_offset == vector3(CActor::m_ZeroVector)) &&
-                !((part->m_attributes.m_flags & 4) ? 1 : 0))
-                result = 0;
+        int count = collision->m_parts.size();
+        for (int i = 0; result && i < count; i++) {
+            const CCollisionPart* part = collision->m_parts[i];
+            if (!(part->m_attributes.m_byte28 == 1 && part->m_attributes.m_offset == CActor::CopyOfZeroVector())) {
+                if (!part->HasFlag(4))
+                    result = 0;
+            }
         }
     }
     return result;
@@ -590,7 +587,7 @@ void fn_800BFEF8(CActor& self, float) {
             if (hasEnded)
                 self.m_hasEnded = 1;
             if (self.m_timeEvents.IsSet())
-                self.m_timeEvents->Update(self, from, to);
+                self.UpdateTimeEvents(from, to);
             if (hasEnded)
                 self.HandleAnimationEnd();
             sphere bounds;
@@ -637,19 +634,24 @@ void fn_800C01BC(CActor& self, float time) {
 }
 
 // 0x800C0294 (336 bytes): fn_800C0294
-inline int LandsOn(const CActor& self, const CActor& other, const CCollision& collision) {
+int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const {
     const float fastest = 0.2f;
     int result = 0;
     vector3 up(0.0f, 1.0f, 0.0f);
-    if (Dot(collision.m_normal, up) >= 0.01f &&
-        ((self.Item8() && self.Item8()->m_isActive) || Dot(self.Velocity() - other.Velocity(), collision.m_normal) <= fastest))
-        result = 1;
-    return result;
-}
-
-int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const {
-    int result = 0;
-    if (LandsOn(*this, other, collision))
+    int hasLanded = 0;
+    if (Dot(collision.m_normal, up) >= 0.01f) {
+        if (Item8() && Item8()->m_isActive)
+            hasLanded = 1;
+        else {
+            const vector3& velocity = Velocity();
+            const vector3& otherVelocity = other.Velocity();
+            vector3 speed(velocity.x - otherVelocity.x, velocity.y - otherVelocity.y, velocity.z - otherVelocity.z);
+            const vector3& normal = collision.m_normal;
+            if (speed.x * normal.x + speed.y * normal.y + speed.z * normal.z <= fastest)
+                hasLanded = 1;
+        }
+    }
+    if (hasLanded)
         result = 1;
     return result;
 }

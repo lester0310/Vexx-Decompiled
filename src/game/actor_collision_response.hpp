@@ -140,6 +140,7 @@ struct matrix4 {
 
 class CActor;
 class CCollision;
+class CMesh;
 
 // Takes the first word of a class that has it as base
 class CGameClassAllocator {
@@ -418,7 +419,6 @@ class CTimeEvents {
 public:
     ~CTimeEvents();
     void UpdateAnimationEvents(CActor& actor, int animation, float from, float to) __asm__("sym_UpdateAnimationEvents");
-    inline void Update(CActor& actor, float from, float to);
 };
 class CPendingLinkEvents {
 public:
@@ -497,6 +497,8 @@ public:
         int m_word32;                // 32
         x_std::string m_name;        // 36
     };
+    int HasFlag(int flag) const { return (m_attributes.m_flags & flag) ? 1 : 0; }
+
     int m_word0;
     Attributes m_attributes; // 4
     char pad44[5];
@@ -678,6 +680,7 @@ public:
     const matrix4* Refresh() const __asm__("Refresh__6CActorCFv");
     CCollisionGeometry* Collision() const { return m_collision.Get(); }
     static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");
+    static vector3 CopyOfZeroVector() { return m_ZeroVector; }
     struct Totals {
         int m_count, m_highest;
     };
@@ -731,6 +734,10 @@ public:
     ModeState* State() const { return m_mode.Get() ? m_mode->m_state : 0; }
     vector3& EditMove() { return m_move; }
     CMesh* Mesh() const { return m_geometry ? m_geometry->Mesh() : 0; }
+    void UpdateTimeEvents(float from, float to) {
+        CMesh* mesh = Mesh();
+        m_timeEvents->UpdateAnimationEvents(*this, mesh->Animation(), from, to);
+    }
     CPathFollower* PathFollower() const { return m_specialties.Get() ? m_specialties->Follower() : 0; }
     // These test the pointer through IsNull. The compiled code tells the spellings apart.
 #define PART(type, name, member) \
@@ -853,9 +860,5 @@ public:
     CActor(const char* name, const char* type, const char* tag);
     ~CActor();
 };
-
-inline void CTimeEvents::Update(CActor& actor, float from, float to) {
-    UpdateAnimationEvents(actor, actor.Mesh()->Animation(), from, to);
-}
 
 #endif
