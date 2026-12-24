@@ -615,8 +615,9 @@ void fn_801E38C4() {
 
 extern "C" {
 // 0x801E393C (52 bytes): fn_801E393C
-void fn_801E393C() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+void fn_801E393C(char* self) {
+    fn_801C3A0C(self);
+    self[109] = 0;
 }
 }
 
