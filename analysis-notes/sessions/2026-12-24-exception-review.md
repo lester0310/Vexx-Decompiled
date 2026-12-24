@@ -34,7 +34,7 @@ The three stack exceptions already use `-mps-float`, so its larger frame does no
 | Unit and function | Request | Notes |
 |---|---|---|
 | `actor_hierarchy_behavior_suite`: `Scale`, `Move`, `MoveWithoutStepping`, `MoveWithStepping` | an empty loop at the start. Four related functions with the same trace: look for one shared real cause first | `units/actor_hierarchy_behavior_suite` |
-| `scene_level_management_suite` `fn_8004F94C`, `allocator_install` `fn_800445E0`, `CLevel::Render` | unused stack arrays of 5, 32 and 880 bytes; levers not reviewed yet | `units/scene_level_management_suite`, `units/save_files_front` |
+| `scene_level_management_suite` `fn_8004F94C`, `game_controllers_front` `fn_800445E0`, `CLevel::Render` | unused stack arrays of 5, 32 and 880 bytes; levers not reviewed yet | `units/scene_level_management_suite`, `units/save_files_front` |
 | `actor_grid_and_links` | three strings that no code uses | `units/actor_grid_and_links` |
 | `world_effects_front` `fn_801FD0C8` | already in the source: `IsNewStage` is asked although `count` is 0, so it is always true. Ordinary code, but redundant. Without it 48/1934 | `units/world_effects_front` |
 
