@@ -1,6 +1,8 @@
 // Span 3: 0x800BA00C - 0x800D221C
 #include "actor_behavior.hpp"
 
+struct vector3 { float x; float y; float z; };
+
 extern "C" {
 // 0x800BA00C (340 bytes): fn_800BA00C
 void fn_800BA00C() {
@@ -8,8 +10,21 @@ void fn_800BA00C() {
 }
 
 extern "C" {
+extern const float lbl_8026758C, lbl_80267590, lbl_80267594;
+
 // 0x800BA160 (100 bytes): fn_800BA160
-void fn_800BA160() {
+// Scales a vector by 1/s. A non-positive s zeroes the result.
+void fn_800BA160(vector3* out, const vector3* v, float s, float t) {
+    if (s <= lbl_8026758C) {
+        float zero = lbl_80267590;
+        out->z = zero;
+        out->y = zero;
+        out->x = zero;
+    } else {
+        out->x = v->x / s;
+        out->z = v->z / s;
+        out->y = t * s * lbl_80267594 + v->y / s;
+    }
 }
 }
 
