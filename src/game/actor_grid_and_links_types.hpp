@@ -1,0 +1,890 @@
+// Types of actor_grid_and_links.cpp: the actor and the parts that it owns, as far as this file uses them.
+//
+// INFERRED: member names are descriptive. Names of functions come from the PS2 build where it has them. SlotN is virtual function N.
+#ifndef GAME_ACTOR_GRID_AND_LINKS_TYPES_HPP
+#define GAME_ACTOR_GRID_AND_LINKS_TYPES_HPP
+
+typedef __SIZE_TYPE__ Size;
+
+struct Actor;
+
+struct Vector3 {
+    float x, y, z;
+    void Set(float newX, float newY, float newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+    void SetAll(float value) { x = y = z = value; }
+    Vector3& operator+=(const Vector3& other) {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+        return *this;
+    }
+    Vector3& operator-=(const Vector3& other) {
+        x -= other.x;
+        y -= other.y;
+        z -= other.z;
+        return *this;
+    }
+};
+inline Vector3 operator+(const Vector3& a, const Vector3& b) {
+    Vector3 sum;
+    sum.x = a.x + b.x;
+    sum.y = a.y + b.y;
+    sum.z = a.z + b.z;
+    return sum;
+}
+inline Vector3 operator-(const Vector3& a, const Vector3& b) {
+    Vector3 difference;
+    difference.x = a.x - b.x;
+    difference.y = a.y - b.y;
+    difference.z = a.z - b.z;
+    return difference;
+}
+inline Vector3 operator*(const Vector3& a, float scale) {
+    Vector3 product;
+    product.x = a.x * scale;
+    product.y = a.y * scale;
+    product.z = a.z * scale;
+    return product;
+}
+
+struct Quaternion {
+    float x, y, z, w;
+    Quaternion() : x(0.0f), y(0.0f), z(0.0f), w(1.0f) {}
+};
+Vector3 BuildAngles(const Quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
+
+struct Matrix {
+    float m[16];
+};
+
+inline float Larger(float a, float b) { return a >= b ? a : b; }
+inline float Smaller(float a, float b) { return a <= b ? a : b; }
+
+// Allocates from the pool for game classes. As a base class it takes the first 4 bytes.
+struct GameClass {
+    static void* operator new(Size size) __asm__("__nw__19CGameClassAllocatorUi");
+    static void operator delete(void* object) __asm__("__dl__19CGameClassAllocatorPv");
+};
+
+// Owns an object made with new.
+template <class T> struct Owned {
+    T* object;
+    void Set(T* newObject) {
+        delete object;
+        object = newObject;
+    }
+    operator T*() const { return object; }
+    T* operator->() const { return object; }
+};
+
+// The range of an x_std::vector.
+template <class T> struct Range {
+    int allocator;
+    T* first;
+    T* last;
+    T* capacity;
+
+    int size() const { return last - first; }
+    unsigned Count() const { return last - first; }
+    bool IsFilled() const { return last > first; }
+    T* begin() const { return first; }
+    T* end() const { return last; }
+    T& operator[](int index) const { return first[index]; }
+};
+
+struct String {
+    char* text;
+    const char* c_str() const { return text; }
+    String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
+    void clear() __asm__("clear__Q25x_std6stringFv");
+    void reserve(unsigned size) __asm__("reserve__Q25x_std6stringFUi");
+};
+
+// x_std::safe_ptr<CActor>
+struct ActorRef {
+    int words[3];
+    ActorRef() {}
+    ActorRef(Actor* actor) __asm__("fn_8023F044");
+    ~ActorRef();
+    void operator=(Actor* actor) { Link(actor); }
+    void Link(Actor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
+    operator Actor*() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
+};
+
+struct Particle {
+    int field0, field4;
+    int flags;
+    char fieldC[24];
+    Vector3 velocity;
+    char field30[416];
+    ActorRef followed;
+
+    int Has(int mask) const {
+        if (!(flags & mask)) return 0;
+        return 1;
+    }
+    void SetIsAlive(int alive) __asm__("SetIsAlive__9CParticleFi");
+};
+// What becomes of a particle when its actor goes or changes its mode.
+struct OwnedParticle {
+    Particle* particle;
+    int endsWithMode;
+    int whenReleased;
+};
+struct ParticleNode {
+    ParticleNode *next, *previous;
+    OwnedParticle value;
+};
+struct ParticleIterator {
+    ParticleNode* node;
+    int operator!=(const ParticleIterator& other) const {
+        if (node == other.node) return 0;
+        return 1;
+    }
+    void operator++() { node = node->next; }
+    OwnedParticle& operator*() const { return node->value; }
+};
+struct ParticleList {
+    int words[5];
+};
+
+struct Link {
+    int fields[3];
+    int target;  // 12
+};
+struct LinkCause {
+    char field0[16];
+    Range<Link*> links;
+};
+struct CLinks : GameClass {
+    unsigned mask;  // one bit for each cause
+    Range<LinkCause*> causes;
+    ~CLinks();
+    int Handles(int cause) const {
+        int result = 0;
+        if (cause > 31 || (mask & (1 << cause))) result = 1;
+        return result;
+    }
+};
+
+struct AnimationLinksList {
+    int allocator;
+    void **first, **last;
+    bool IsFilled() const { return last > first; }
+};
+struct CTimeEvents : GameClass {
+    int fields[11];
+    CTimeEvents(AnimationLinksList* list) __asm__("__ct__11CTimeEventsFP19CAnimationLinksList");
+    ~CTimeEvents();
+};
+
+typedef void (*UpdateFunction)(Actor&, float);
+struct UpdateEntry {
+    int priority;
+    UpdateFunction function;
+};
+struct UpdateList {
+    int allocator;
+    UpdateEntry *first, *last, *capacity;
+    UpdateEntry* begin() { return first; }
+    UpdateEntry* end() { return last; }
+    void push_back(const UpdateEntry& entry) __asm__("appendUpdate");
+    UpdateEntry* insert(UpdateEntry* position, const UpdateEntry& entry) __asm__("insertUpdate");
+};
+
+struct Health {
+    int field0;
+    float current;        // 4
+    float maximum;        // 8
+    float minimumDamage;  // 12
+    int damageKinds;      // 16
+    float hitStunTime;    // 20
+    float hitStunLeft;    // 24
+};
+struct DamageInfo {
+    float amount;
+    int kind;
+    Actor* from;
+};
+
+struct TimerVector {
+    int words[4];
+    ~TimerVector();
+};
+struct CActorTimers : GameClass {
+    float hold;       // 4
+    float remaining;  // 8
+    float time;       // 12
+    TimerVector timers;
+    CActorTimers() __asm__("__ct__12CActorTimersFv");
+    ~CActorTimers() {}
+};
+
+struct Physics {
+    int field0;
+    float mass;     // 4
+    int field8;
+    float gravity;  // 12
+    char field10[12];
+    Vector3 velocity;      // 28
+    Vector3 acceleration;  // 40
+    void SetMass(float newMass) __asm__("SetMass__13CBasicPhysicsFf");
+    int HasFiniteMass() const {
+        int result = 0;
+        if (mass > 0.0f && mass < 1e30f) result = 1;
+        return result;
+    }
+};
+struct Tumbling {
+    char field0[64];
+    Vector3 spin;    // 64
+    Vector3 torque;  // 76
+};
+
+struct ModeAnimation {
+    float weight;
+    int animation;
+    int playMode;
+    float rate;
+};
+struct ModeDetails {
+    int field0, field4, field8;
+    int flags;
+};
+struct ModeAnimations {
+    int field0;
+    int mode;  // 4
+    const char* name;  // 8
+    Range<ModeAnimation> animations;  // 12
+    ModeDetails* details;  // 28
+};
+struct ModeInfo {
+    int id;
+    const char* name;  // 4
+    void (*enter)(Actor*);   // 8
+    int field12;
+    void (*leave)(Actor*);  // 16
+    int priority;  // 20
+    int flags;     // 24
+    int details;   // 28
+    int IsAlias() const {
+        if (!(flags & 1)) return 0;
+        return 1;
+    }
+};
+struct ModeTable {
+    ModeInfo* modes;
+    ModeTable* next;
+};
+struct Mode {
+    int current;            // 0
+    int previous;           // 4
+    const ModeInfo* info;   // 8
+    ModeDetails* details;   // 12
+    float time;             // 16
+    int field14, field18, field1C;
+    int leaves;             // 32
+    int locked;             // 36
+    Mode() __asm__("fn_800D93BC");
+    static void* operator new(Size size) __asm__("fn_800D9428");
+    static void operator delete(void* object) __asm__("fn_800D9478");
+    void Reset() __asm__("Reset__10CActorModeFv");
+};
+
+struct TransitionEntry {
+    int target;
+    int fields[5];
+    const char* name;  // 24
+};
+struct ModeTransitions {
+    int field0;
+    int source;  // 4
+    Range<TransitionEntry> entries;  // 8
+    const char* name;  // 24
+};
+struct Expression {
+    int field0, field4;
+    String name;
+};
+struct Bounds {
+    Vector3 low, high;
+};
+struct ActorTypeInfo {
+    char field0[20];
+    const char* className;     // 20
+    String geometryName;       // 24
+    char field1C[64];
+    Range<ModeAnimations*> modes;  // 92
+    int field6C;
+    int modesAreFound;             // 112
+    char field74[20];
+    Range<ModeTransitions*> transitions;  // 136
+    int transitionsAreFound;       // 152
+    Range<Expression*> expressions;       // 156
+    char fieldAC[16];
+    Bounds bounds;                 // 188
+    char fieldD4[36];
+    CLinks* links;                  // 248
+
+    void AddReference() const __asm__("AddReference__14CActorTypeInfoCFv");
+    void RemoveReference() const __asm__("fn_800DBF6C");
+    int HotPointCount() const __asm__("HotPointCount__14CActorTypeInfoCFv");
+    ModeAnimations* Find(int mode) const {
+        const Range<ModeAnimations*>& list = modes;
+        ModeAnimations* result = 0;
+        unsigned count = list.Count();
+        for (unsigned i = 0; !result && i < count; ++i)
+            if (list[i]->mode == mode) result = list[i];
+        return result;
+    }
+};
+
+struct Counter {
+    int kind;
+    int value;
+};
+struct CounterVector {
+    int allocator;
+    Counter *first, *last, *capacity;
+    ~CounterVector();
+};
+struct Counters : GameClass {
+    CounterVector counters;
+    Counters(int count) __asm__("fn_80101EA0");
+    ~Counters() {}
+    Counter& At(int index) { return counters.first[index - 1]; }
+    const Counter& At(int index) const { return counters.first[index - 1]; }
+    void Enable(int index) __asm__("fn_80102008");
+    void Disable(int index) __asm__("fn_80101F98");
+    void Reset(int index) __asm__("fn_80101F0C");
+};
+// The data of event 18.
+struct CounterChange {
+    int index;
+    int before;
+    int after;
+};
+
+struct CBehaviours : GameClass {
+    int fields[4];
+    CBehaviours() __asm__("fn_801006BC");
+    ~CBehaviours();
+};
+
+#define SLOT(n) virtual void Slot##n();
+struct Path;
+struct PathFollower : GameClass {
+    char field4[48];
+    virtual ~PathFollower();
+    SLOT(2)
+    virtual void TurnOff();  // 3
+    SLOT(4) SLOT(5) SLOT(6)
+    virtual void TurnOn();   // 7
+    SLOT(8) SLOT(9) SLOT(10) SLOT(11) SLOT(12) SLOT(13)
+    virtual void SetPath(const Path* path);  // 14
+    SLOT(15) SLOT(16) SLOT(17)
+    virtual void Reset(int restart);  // 18
+    SLOT(19)
+    virtual void Start(Actor* actor);  // 20
+};
+struct DefaultPathFollower : PathFollower {
+    char field38[44];
+    DefaultPathFollower() __asm__("fn_80111260");
+};
+struct Inventory : GameClass {
+    char field4[12];
+    virtual ~Inventory();
+};
+// A mover that takes the actor from its first position.
+struct Mover {
+    int isHeld;
+    int field4;
+    Vector3 start;     // 8
+    char field14[44];
+    Vector3 position;  // 64
+};
+struct Specialties {
+    char field0[16];
+    Owned<CBehaviours> behaviours;   // 16
+    char field14[16];
+    Owned<PathFollower> follower;   // 36
+    char field28[16];
+    const Path* path;               // 56
+    int field3C;
+    Owned<Inventory> inventory;     // 64
+    Owned<Counters> counters;       // 68
+    Mover* mover;                   // 72
+};
+
+struct Associates {
+    int field0;
+    ActorRef machine;      // 4
+    char field10[12];
+    Actor* nextPassenger;  // 28
+    Actor* passenger;      // 32
+};
+
+struct Constraint {
+    char field0[36];
+    float field24;
+    char field28[16];
+    int kind;  // 56
+    char field3C[8];
+    void Update(float time) __asm__("fn_801029DC");
+    void Read(Actor& actor, const Vector3& position, const Vector3& angles) __asm__("fn_8010C100");
+    void Write(Actor* actor, const Vector3& position) __asm__("fn_80105714");
+};
+struct CMachineConnection : GameClass {
+    Vector3 position;       // 4
+    Vector3 angles;         // 16
+    Vector3 otherPosition;  // 28
+    char field28[28];
+    Constraint constraint;  // 68
+    char field88[72];
+    ActorRef other;         // 208
+    void SetAngles(const Vector3& newAngles) { angles = newAngles; }
+    ~CMachineConnection();
+};
+struct ConnectionVector : Range<CMachineConnection*> {
+    void push_back(CMachineConnection* const& connection) __asm__("fn_8023EF0C");
+    CMachineConnection** erase(CMachineConnection** position) __asm__("eraseConnection");
+};
+struct ActorRefVector : Range<ActorRef> {
+    void push_back(const ActorRef& actor) __asm__("fn_8023F078");
+};
+struct CActorChannelConnections : GameClass {
+    ActorRef driver;            // 4
+    ConnectionVector channels;  // 16
+    ConnectionVector formulas;  // 32
+    ActorRefVector sources;     // 48
+    CActorChannelConnections() __asm__("fn_800FE04C");
+    ~CActorChannelConnections();
+};
+
+struct CollisionPart {
+    int field0;
+    Vector3 centre;  // 4
+    char field10[12];
+    short disabled;  // 28
+    short field1E;
+    signed char kind;  // 32
+    unsigned char flags;  // 33
+    char field22[10];
+    float radius;  // 44
+    unsigned char enabled;  // 48
+    signed char group;  // 49
+    int Has(int mask) const {
+        if (!(flags & mask)) return 0;
+        return 1;
+    }
+};
+struct CollisionGeometry {
+    int field0;
+    float radius;                 // 4
+    Range<CollisionPart*> parts;  // 8
+    void Refresh() __asm__("fn_8011D050");
+};
+
+struct AnimationResource {
+    char field0[48];
+    int count;
+};
+struct StringVector {
+    int allocator;
+    void *first, *last, *capacity;
+};
+struct Mesh {
+    int kind;
+    AnimationResource* resource;
+    char field8[80];
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10) SLOT(11) SLOT(12) SLOT(13)
+    SLOT(14) SLOT(15) SLOT(16) SLOT(17) SLOT(18) SLOT(19)
+    virtual int Animation() const;  // 20
+    SLOT(21)
+    virtual int PlayMode() const;   // 22
+    SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31)
+    virtual int IsFinished() const;  // 32
+    SLOT(33) SLOT(34)
+    virtual void LoadExpressions(const StringVector& names);  // 35
+    int AnimationCount() const { return resource ? resource->count : 0; }
+};
+struct AnimationRequest {
+    int animation;
+    int playMode;
+    int flags;
+    float rate;
+    int blend;
+    float duration;
+    int field18;
+};
+struct Geometry : GameClass {
+    Mesh* mesh;
+    char field8[28];
+    int isBlending;  // 36
+    char field28[12];
+    virtual ~Geometry();
+    SLOT(2) SLOT(3) SLOT(4) SLOT(5)
+    virtual void GetHotPoint(int index, Matrix& matrix);           // 6
+    void Play(const AnimationRequest& request) __asm__("fn_800FAD28");
+};
+
+struct Level {
+    char field0[28];
+    void* collisionGrids;  // 28
+    void* updateGrids;     // 32
+    void* renderGrids;     // 36
+    char field28[352];
+    int frame;             // 392
+};
+
+struct Joystick {
+    int field0;
+    int number;
+};
+struct JoystickState {
+    unsigned char active, multiple, inUse, reserved;
+    int field4;
+    int lastId;
+    int frame;
+    JoystickState() __asm__("fn_800D90D4");
+    void SetNumber(int number) __asm__("fn_800D9120");
+    void SetMultiple() __asm__("fn_800D914C");
+    void SetAny() __asm__("fn_800D9160");
+};
+// The data of event 19.
+struct JoystickChange {
+    int kind, data;
+    JoystickChange(int active) __asm__("fn_8005E3B4");
+};
+
+struct ChildList;
+struct SiblingLinks {
+    Actor *next, *previous;
+};
+struct ChildIterator {
+    Actor* node;
+    ChildList* list;
+    ChildIterator(Actor* n, ChildList* l) {
+        list = l;
+        node = n;
+    }
+    int operator!=(const ChildIterator& other) const { return node != other.node ? 1 : 0; }
+    inline void operator++();
+};
+struct ChildList {
+    Actor *first, *last;
+    int count;
+    ChildIterator begin() { return ChildIterator(first, this); }
+    ChildIterator end() { return ChildIterator(0, this); }
+};
+
+enum {
+    DirtyScale = 1,
+    DirtyRotation = 2,
+    DirtyOrientation = 4,
+    DirtyPosition = 8
+};
+
+struct ActorPrefix {
+    char field0[32];
+};
+struct Actor : ActorPrefix, SiblingLinks {
+    char field28[6];
+    unsigned char active;  // 46
+    char field2F[2];
+    unsigned char isOn;    // 49
+    unsigned char dirty;   // 50
+    char field33;
+    int kinds;             // 52
+    char field38[8];
+    int settings;          // 64: the public settings
+    int privateSettings;   // 68
+    Vector3 position;      // 72
+    float worldRadius;     // 84
+    Level* level;          // 88
+    float updateRadius;    // 92
+    char field60[10];
+    unsigned char changed;      // 106: parts of the transform that are not the default
+    char field6B;
+    unsigned char field6C;      // 108
+    unsigned char restarts;     // 109
+    char field6E[2];
+    unsigned char field70;      // 112
+    char field71[7];
+    String geometryName;   // 120
+    Actor* parent;         // 124
+    Actor* administrativeParent;  // 128
+    ChildList children;    // 132
+    Geometry* geometry;    // 144
+    Vector3 scale;         // 148
+    String className;      // 160
+    CollisionGeometry* collision;  // 164
+    Vector3 startPosition;         // 168
+    Vector3 startAngles;           // 180
+    float height;                  // 192
+    char fieldC4[36];
+    Vector3 orientation;           // 232
+    int usesQuaternion;            // 244
+    Quaternion rotation;           // 248
+    Vector3 angles;                // 264
+    Physics* physics;              // 276
+    int field118;
+    Vector3 movement;              // 284
+    char field128[24];
+    Tumbling* tumbling;            // 320
+    Owned<Mode> mode;              // 324
+    float matrix[16];              // 328
+    char field188[76];
+    int id;                        // 468
+    Owned<CLinks> links;            // 472
+    char field1DC[4];              // 476
+    void* pendingLinks;            // 480
+    char field1E4[24];
+    const ActorTypeInfo* type;     // 508
+    Health* health;                // 512
+    Owned<CActorTimers> timers;          // 516
+    Associates* associates;        // 520
+    Specialties* specialties;      // 524
+    int isLooping;                 // 528
+    Owned<CActorChannelConnections> connections;  // 532
+    Owned<CTimeEvents> events;      // 536
+    char field21C[12];
+    JoystickState* joystick;       // 552
+    const void* collisionPlace;    // 556
+    const void* renderPlace;       // 560
+    const void* updatePlace;       // 564
+    int field238;
+    UpdateList updates;            // 572
+    ParticleList particles;        // 588
+
+    virtual ~Actor();
+    SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10) SLOT(11) SLOT(12)
+    virtual void HandleEvent(int event, Actor* from, const void* data);  // 13
+    SLOT(14) SLOT(15) SLOT(16) SLOT(17) SLOT(18) SLOT(19) SLOT(20) SLOT(21) SLOT(22) SLOT(23) SLOT(24)
+    virtual void EndPath();           // 25
+    virtual void StartFalling(int);   // 26
+    SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31) SLOT(32) SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39)
+    SLOT(40) SLOT(41) SLOT(42) SLOT(43) SLOT(44) SLOT(45) SLOT(46) SLOT(47) SLOT(48) SLOT(49) SLOT(50) SLOT(51) SLOT(52)
+    SLOT(53) SLOT(54) SLOT(55) SLOT(56) SLOT(57) SLOT(58) SLOT(59)
+    virtual void HandleDeath();       // 60
+    SLOT(61) SLOT(62) SLOT(63) SLOT(64) SLOT(65) SLOT(66) SLOT(67) SLOT(68) SLOT(69) SLOT(70) SLOT(71) SLOT(72) SLOT(73)
+    virtual ModeInfo* Modes() const;       // 74
+    virtual ModeTable* ModeTables() const; // 75
+    SLOT(76) SLOT(77) SLOT(78) SLOT(79)
+    virtual void HandleModeChange(const char* previous);  // 80
+    SLOT(81) SLOT(82) SLOT(83) SLOT(84)
+    virtual void HandleNewMode();     // 85
+    SLOT(86) SLOT(87) SLOT(88) SLOT(89) SLOT(90) SLOT(91) SLOT(92) SLOT(93) SLOT(94) SLOT(95) SLOT(96)
+    virtual void BuildMatrix(const Matrix* parentMatrix);  // 97
+
+    // Defined in other files.
+    void AddHealthInfo() __asm__("AddHealthInfo__6CActor");
+    void AddSpecialties() __asm__("AddSpecialties__6CActor");
+    void AddAssociates() __asm__("AddAssociates__6CActor");
+    void AddPhysics() __asm__("AddPhysics__6CActorFv");
+    Associates* EditAssociates() __asm__("AddAssociatesIntermediate");
+    Health* EditHealth() __asm__("fn_800D231C");
+    int HasSetting(int mask) const __asm__("fn_800D2358");
+    int IsActive() const __asm__("fn_800D239C");
+    int IsDamagedBy(int kind) const __asm__("fn_800D6BA4");
+    void HandleHold() __asm__("fn_800D41E4");
+    void HandleRelease() __asm__("HandleRelease__6CActorFv");
+    void SuppressParticles(int suppress) __asm__("SuppressParticles__6CActorFi");
+    void SetRenderGridPlacement() __asm__("SetRenderGridPlacement__6CActorFv");
+    const Matrix* Refresh() const __asm__("Refresh__6CActorCFv");
+    ModeInfo* FindMode(int mode) const __asm__("fn_800D4710");
+    void SetModeDetails(int details) __asm__("fn_800D4620");
+    void DriveChannel(CMachineConnection* connection, float time) __asm__("fn_800D5490");
+    void GetTransition(int* blend, float* duration, int* first, int* second) const __asm__("fn_800D5B2C");
+    int Turn(const Quaternion* rotation, const Vector3* angles, void* subspace, int, void* collision, int*)
+        __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
+
+    // Defined in this file.
+    void AddTimers() __asm__("AddTimers__6CActorFv");
+    void AddMode() __asm__("fn_800D19F8");
+    void Release() __asm__("Release__6CActorFv");
+    void Hold(float time) __asm__("fn_800CBBA0");
+    void ResetMachineParts() __asm__("fn_800CFA18");
+    void SetMode(const ModeInfo* info) __asm__("fn_800CC4C8");
+    const ModeAnimation* ChooseAnimation(const ModeInfo* info) const __asm__("fn_800CC600");
+    int SetAnimation(int animation, float rate, int playMode, int blend, float duration, int first, int second) __asm__("fn_800CFCE4");
+    void SetGridPlacements() __asm__("SetGridPlacements__6CActorFv");
+    void SetUpdateGridPlacement() __asm__("SetUpdateGridPlacement__6CActorFv");
+    void RefreshWorldSphere() __asm__("RefreshWorldSphere__6CActorFv");
+    void AddPublicSetting(int mask) __asm__("AddPublicSetting__6CActorFQ26CActor17PublicSettingType");
+    void RemovePublicSetting(int mask) __asm__("RemovePublicSetting__6CActorFQ26CActor17PublicSettingType");
+
+    int Is(int mask) const {
+        if (!(settings & mask)) return 0;
+        return 1;
+    }
+    int IsPrivate(int mask) const {
+        if (!(privateSettings & mask)) return 0;
+        return 1;
+    }
+    int HasCollision() const { return collision ? 1 : 0; }
+    int Collides() const {
+        int result = 0;
+        if (Is(0x80) && active && HasCollision()) result = 1;
+        return result;
+    }
+    int IsRendered() const {
+        int result = 0;
+        if (Is(0x40) && active) result = 1;
+        return result;
+    }
+    int IsUpdated() const {
+        int result = 0;
+        if (!HasSetting(0x4000) && active) result = 1;
+        return result;
+    }
+
+    int HasLinks() const { return links.object ? 1 : 0; }
+    CLinks* TypeLinks() const {
+        if (type) return type->links;
+        return 0;
+    }
+
+    int IsDead() const {
+        int result = 0;
+        if (!health || health->current <= 0.0f) result = 1;
+        return result;
+    }
+    float MaximumHealth() const { return health ? health->maximum : 0.0f; }
+
+    int HasTimers() const { return timers.object ? 1 : 0; }
+    int IsHeld() const {
+        int result = 0;
+        if (HasTimers() && timers->hold != 0.0f) result = 1;
+        return result;
+    }
+    CActorTimers* EditTimers() {
+        if (!timers.object) AddTimers();
+        return timers.object;
+    }
+    float TimeLeft() const {
+        return !timers.object ? (active ? 0.0f : -1.0f) : timers->remaining;
+    }
+
+    Physics* EditPhysics() {
+        if (!physics) AddPhysics();
+        return physics;
+    }
+    void SetMass(float mass) { EditPhysics()->SetMass(mass); }
+    float Mass() const { return physics ? physics->mass : 0.0f; }
+    int HasTumbling() const { return tumbling ? 1 : 0; }
+
+    Specialties* EditSpecialties() {
+        if (!specialties) AddSpecialties();
+        return specialties;
+    }
+    int HasSpecialties() const { return specialties ? 1 : 0; }
+    int LacksSpecialties() const { return specialties == 0; }
+    CBehaviours* GetBehaviours() const {
+        if (!LacksSpecialties()) return specialties->behaviours.object;
+        return 0;
+    }
+    PathFollower* Follower() const {
+        if (!LacksSpecialties()) return specialties->follower.object;
+        return 0;
+    }
+    Inventory* GetInventory() const {
+        if (!LacksSpecialties()) return specialties->inventory.object;
+        return 0;
+    }
+    Counters* GetCounters() const {
+        if (!LacksSpecialties()) return specialties->counters.object;
+        return 0;
+    }
+    Mover* GetMover() const {
+        if (!LacksSpecialties()) return specialties->mover;
+        return 0;
+    }
+
+    int HasMode() const { return mode.object ? 1 : 0; }
+    int LacksMode() const { return mode.object == 0; }
+    int CurrentMode() const { return mode.object ? mode->current : 0; }
+    const ModeInfo* CurrentModeInfo() const {
+        if (!LacksMode()) return mode->info;
+        return 0;
+    }
+    Mode* EditMode() {
+        if (!mode.object) AddMode();
+        return mode.object;
+    }
+
+    Actor* NextPassenger() const {
+        if (associates) return associates->nextPassenger;
+        return 0;
+    }
+    Actor* Passenger() const {
+        if (associates) return associates->passenger;
+        return 0;
+    }
+    int HasConnections() const { return connections.object ? 1 : 0; }
+    CActorChannelConnections* EditConnections() {
+        if (!connections.object) connections.Set(new CActorChannelConnections);
+        return connections.object;
+    }
+    Mesh* GetMesh() const {
+        if (geometry) return geometry->mesh;
+        return 0;
+    }
+
+    Vector3 GetAngles() const {
+        if (usesQuaternion) return BuildAngles(rotation);
+        return angles;
+    }
+    Vector3& EditAngles() {
+        if (usesQuaternion) {
+            usesQuaternion = 0;
+            angles = BuildAngles(rotation);
+        }
+        return angles;
+    }
+    void SetAngles(const Vector3& newAngles) {
+        EditAngles() = newAngles;
+        dirty |= DirtyRotation;
+    }
+    void SetPosition(const Vector3& newPosition) {
+        dirty |= DirtyPosition;
+        position = newPosition;
+        SetGridPlacements();
+    }
+
+    inline void PlaceInCollisionGrid();
+    inline void PlaceInRenderGrid();
+    inline void AddUpdateFunction(int priority, UpdateFunction function);
+    inline void DriveByMachine();
+    inline void ShowJoystickChange();
+};
+#undef SLOT
+
+inline void ChildIterator::operator++() { node = static_cast<SiblingLinks*>(node)->next; }
+
+inline void Actor::AddUpdateFunction(int priority, UpdateFunction function) {
+    UpdateEntry* position = updates.begin();
+    int found = 0;
+    for (UpdateEntry* entry = position; !found && entry != updates.end(); ++entry) {
+        if (entry->function == function) found = 1;
+        else if (priority > entry->priority) position = entry + 1;
+    }
+    if (!found) {
+        if (position == updates.end()) {
+            UpdateEntry empty = {0, 0};
+            updates.push_back(empty);
+            position = updates.end() - 1;
+        } else {
+            UpdateEntry empty = {0, 0};
+            position = updates.insert(position, empty);
+        }
+        position->function = function;
+        position->priority = priority;
+    }
+}
+
+#endif
