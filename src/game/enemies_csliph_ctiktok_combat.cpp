@@ -2,6 +2,11 @@
 // Address: 0x801E0134 - 0x801E1B98 (size 0x1A64)
 // Functions: 85 functions
 
+extern char lbl_80286184[];
+extern char lbl_8028616C[];
+extern char lbl_80286358[];
+extern char lbl_80286348[];
+
 class CSliph {
 public:
     void EnterAttackMode();
@@ -306,15 +311,15 @@ void fn_801E0A08() {
 
 extern "C" {
 // 0x801E0D1C (12 bytes): fn_801E0D1C
-void fn_801E0D1C() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+char* fn_801E0D1C() {
+    return lbl_80286184;
 }
 }
 
 extern "C" {
 // 0x801E0D28 (12 bytes): fn_801E0D28
-void fn_801E0D28() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+char* fn_801E0D28() {
+    return lbl_8028616C;
 }
 }
 
@@ -467,15 +472,15 @@ void fn_801E13B0() {
 
 extern "C" {
 // 0x801E13D8 (12 bytes): fn_801E13D8
-void fn_801E13D8() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+char* fn_801E13D8() {
+    return lbl_80286358;
 }
 }
 
 extern "C" {
 // 0x801E13E4 (12 bytes): fn_801E13E4
-void fn_801E13E4() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+char* fn_801E13E4() {
+    return lbl_80286348;
 }
 }
 
