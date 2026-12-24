@@ -55,9 +55,10 @@ struct vector3 {
     void RotateY(float angle) {
         float sine, cosine;
         x_sincos__FfRfRf(angle, sine, cosine);
-        float turned = cosine * x + sine * z;
-        z = cosine * z - sine * x;
-        x = turned;
+        float oldX = x;
+        float oldZ = z;
+        x = cosine * oldX + sine * oldZ;
+        z = cosine * oldZ - sine * oldX;
     }
     // Scales a very short vector up before the second try. Returns 0 when there is no direction.
     int Normalize() {

@@ -681,11 +681,11 @@ int fn_801E9B04(LedgeHands* self, int side, vector3 start, vector3 step) {
     CCollision hit;
     int result = 0;
     const float radius = 0.1f;
-    const float height = 0.3f;
-    const float inside = -0.02f;
-    const float flat = 0.2f;
     if (self->player->level->FindClosestBlockingCollisionFromSphere(hit, self->player, 3, start, step, radius) == 1) {
         start = hit.TouchPoint();
+        const float height = 0.3f;
+        const float inside = -0.02f;
+        const float flat = 0.2f;
         vector3 toward(0.0f, 0.0f, 1.0f);
         float angle = hit.FaceNormal().Heading();
         bool isLedge = false;
@@ -693,8 +693,8 @@ int fn_801E9B04(LedgeHands* self, int side, vector3 start, vector3 step) {
         start += toward * inside;
         start.y += height;
         step.Set(0.0f, -0.5f, 0.0f);
-        if (self->player->level->FindClosestBlockingCollisionFromSphere(hit, self->player, 3, start, step, radius)) {
-            if (hit.FaceNormal().y > flat && ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.face && (hit.face->kinds & 2))))
+        if (self->player->level->FindClosestBlockingCollisionFromSphere(hit, self->player, 3, start, step, radius) && hit.FaceNormal().y > flat) {
+            if ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.face && (hit.face->kinds & 2)))
                 isLedge = true;
         }
         if (isLedge) {
@@ -737,9 +737,7 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
     vector3 point = self->WorldPoint(side);
     float angle = self->WorldAngle(side);
     int result = 0;
-    vector3 left = self->WorldPoint(0);
-    vector3 right = self->WorldPoint(1);
-    vector3 between = left - right;
+    vector3 between = self->WorldPoint(0) - self->WorldPoint(1);
     float oldLength = between.Length();
     step.Set(distance, 0.0f, 0.0f);
     step.RotateY(angle);
@@ -762,14 +760,17 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
             else
                 Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
         }
-    } else if ((self->player->Position() - point).Length() > toPlayer.Length()) {
-        if (fn_801EB168(self, side)) {
-            if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < 1.3962634f || oldLength < 0.4f || isCloser)
-                result = 1;
-            else
-                Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
+    } else {
+        vector3 before = self->player->Position() - point;
+        if (before.Length() > toPlayer.Length()) {
+            if (fn_801EB168(self, side)) {
+                if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < 1.3962634f || oldLength < 0.4f || isCloser)
+                    result = 1;
+                else
+                    Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
+            }
         }
-    }
+        }
     if (result) {
         vector3 place = point + step;
         vector3 way = place - self->player->Position();
@@ -791,9 +792,12 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
 
 // 0x801EAE7C (748 bytes)
 int fn_801EAE7C(LedgeHands* self, const vector3& left, const vector3& right) {
-    self->actors[0] = self->actors[1] = self->player;
-    vector3 way = right - left;
-    float angle = x_atan2__Fff(way.x, way.z) - 1.5707964f;
+    self->actors[1] = self->actors[0] = self->player;
+    vector3 way;
+    way.z = right.z - left.z;
+    way.x = right.x - left.x;
+    way.y = right.y - left.y;
+    float angle = way.Heading() - 1.5707964f;
     self->SetWorldAngle(0, angle);
     self->angles[1] = self->angles[0];
     self->SetWorldPoint(0, left);
