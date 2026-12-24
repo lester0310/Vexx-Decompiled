@@ -30,7 +30,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
 - [ ] countdown_display_create | 96.0% | 0/1 fn | 1.0 KB | next: `fn_801E6F30` 96.0% (1.0 KB) | PS2 name: `CCountdownDisplay::CCountdownDisplay` (high)
 - [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
-- [ ] snapshot_filter_reset | 72.4% | 0/1 fn | 44 B | next: `fn_801F43CC` 72.4% (44 B)
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] bosses_yabu_final_encounter | 60.0% | 154/184 fn | 10.3 KB | next: `Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode` 9.1% (44 B)

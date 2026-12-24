@@ -2,7 +2,7 @@
 unit: game/enemies_minigame_ai_camera
 symbol: enemies_minigame_ai_camera
 status: open
-score: 60/64
+score: 61/64
 updated: 2026-12-24
 levers: [mps-float, non-inline-destructor, inline-float-parameters, late-array-declaration]
 ---
@@ -65,8 +65,16 @@ In our object they come after. The other constants of the exact functions have t
 
 The unit is now fourteen units, one for each run of constants. The declarations are in `src/game/minigame_decls.hpp`.
 
-- Complete (9): `minigame_ai`, `minigame_ai_modes`, `minigame_ai_setup`, `motion_blur_render`, `motion_blur`, `prism_blur`, `radial_blur`, `shimmer_effect`, `snapshot_filter`.
+- Complete (10): `snapshot_filter_reset`, `minigame_ai`, `minigame_ai_modes`, `minigame_ai_setup`, `motion_blur_render`, `motion_blur`, `prism_blur`, `radial_blur`, `shimmer_effect`, `snapshot_filter`.
 - Open, all functions exact: `motion_blur_draw` and `radial_blur_draw`. Their constants hold a `double`, so the section would end 4 bytes too late: the next bytes in
   retail are the string "Blocking on an async load..." from another part of the original file.
-- Open, functions differ: `prism_blur_draw` (`fn_801F2008`), `shimmer_effect_draw` (`fn_801F3208`, `fn_801F3A50`), `snapshot_filter_reset` (`fn_801F43CC`).
+- Open, functions differ: `prism_blur_draw` (`fn_801F2008`), `shimmer_effect_draw` (`fn_801F3208`, `fn_801F3A50`).
 - The eight "Post: ..." messages stand before the constants of the drawing functions in retail. They are `extern const char` here, and no unit owns them.
+
+## fn_801F43CC, exception (delegated decision), 2026-12-24
+
+- Exact (11/11) with `ScreenLevel* level = self->level ? self->level : screenEffects->level;` after the call. Nothing reads `level`.
+- Levers: 28 forms. Exact: this one, the same with an `if`, and `int i = hasSource; if (i) i = 0;`. All others (early returns, empty `if`s, inline checks and calls, `switch`,
+  casts to a second base class, structure copies, `Onto()` and `Source()` with an empty check) leave no trace, or other instructions. Without the line: 8 instructions of 11.
+- Earlier approvals of the same kind: `phase` in `player_claw_slash`, `pairs` in `light_manager`. As there, retail proves deleted code and not what it was.
+- It runs no instructions, so a port can drop it. The first function calls the base class (`fn_80218A28`) and does nothing else.

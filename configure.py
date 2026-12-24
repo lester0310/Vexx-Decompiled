@@ -2697,7 +2697,7 @@ config.libs = [
         Object(Matching, "game/radial_blur.cpp", extra_cflags=["-mps-float"]),
         Object(NonMatching, "game/shimmer_effect_draw.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/shimmer_effect.cpp", extra_cflags=["-mps-float"]),
-        Object(NonMatching, "game/snapshot_filter_reset.cpp", extra_cflags=["-mps-float"]),
+        Object(Matching, "game/snapshot_filter_reset.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/snapshot_filter.cpp", extra_cflags=["-mps-float"]),
         Object(NonMatching, "game/enemies_world_combat_tail.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/bucket_page.cpp"),
