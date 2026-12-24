@@ -497,7 +497,7 @@
    "fn_80052B60"
   ],
   [
-   "__14ParticleObjectP5Level",
+   "__9ParticlesP5Level",
    "fn_80053A0C"
   ],
   [
@@ -13943,6 +13943,14 @@
   ]
  ],
  "save_files_front.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
   [
    "sym_CTreeFileManager_Read",
    "CTreeFileManager::Read"

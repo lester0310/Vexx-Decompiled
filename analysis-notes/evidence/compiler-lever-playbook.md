@@ -2185,3 +2185,11 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | A vector result is copied with direct frame addresses | A setter with `const Vector3&`: `hit->SetPoint(start + direction * time)` | `world_effects_front` |
 | `fmr` or `mr` in the prologue in another order | The place of the float parameters in the signature | `world_effects_front` |
 | `verify_unit.py` reports one compiled symbol too many (`__Q2...0_3...`) | A struct inside a function has members with constructors. Move it to file scope | `fn_801F8138` |
+| An address or counter gets another saved register, and the block that uses it is shared by several failed tests | Each test had its own copy of the statement (`if (a) ++skipped; else if (b) ++skipped; else ...`); the compiler merges the copies, but counts every use for the priority | `fn_8004CE00` 270/270 |
+| `cmpw r9,r6`-like order of a compare in an inlined loop over parts, two registers with the same address | Call the getter each time (`file->Parts().Size()`, `file->Parts()[i]`) instead of a local reference | `fn_8004DC2C` 372/372 |
+| `found = 1` is scheduled into the struct copy before a call | Put the assignment after the call; the scheduler moves it before the `bl` | `fn_8004CE00`, `FindClosestSolidCollision` |
+| One pair of instructions before a call is swapped, no source form helps | Change the return type of that callee (`void*` for `memset`, `strcpy`), then of the others, one at a time | `LoadVisibilityInfo` 119/119 |
+| `crclr` missing and the stack slots of two temporaries swapped at `resize(n, 0)` | The value is a one-word class with a default constructor, passed by value (`ActorSlot()`) | `AddChildren` 62/62 |
+| A global set by a function in the static initializer: retail loads its address before the call | The global is `unsigned int` and the function returns `int` (the conversion does it) | `fn_80050530` 60/60 |
+| A vector is emptied with a temporary: constructor, `swap`, destructor; the address of the member comes after the constructor | A named empty vector in its own block, then `swap(member, none)` | `fn_80047188` |
+| `x *= y` for vectors: all products first, then all stores | `v.Set(v.x * s.x, v.y * s.y, v.z * s.z)` at the call, with a named reference to `s` | `ParseNextActor` 482/482 |
