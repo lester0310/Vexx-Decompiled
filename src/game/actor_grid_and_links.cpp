@@ -418,10 +418,10 @@ CBehaviours* SetBehaviours__6CActorFv(Actor* self) {
 
 inline int IsPassenger(const Actor* self, const Actor* actor) {
     int found = 0;
-    Actor* passenger = self->P2();
+    Actor* passenger = self->FindPassenger();
     while (!found && passenger) {
         found = passenger == actor;
-        passenger = passenger->N2();
+        passenger = passenger->FindNextPassenger();
     }
     return found;
 }
@@ -444,19 +444,20 @@ void RemovePassenger__6CActorFP6CActor(Actor* self, Actor* actor) {
         if (actor == self->Passenger()) {
             found = 1;
         } else {
-            Actor* passenger = self->Passenger();
-            while (!found && passenger) {
-                if (passenger->NextPassenger() == actor) {
+            Actor* passenger = self->FindPassenger();
+            while (passenger) {
+                if (passenger->FindNextPassenger() == actor) {
                     previous = passenger;
                     found = 1;
                 }
-                passenger = passenger->NextPassenger();
+                passenger = passenger->FindNextPassenger();
+                if (found) break;
             }
         }
         if (found) {
             if (!previous) self->EditAssociates()->passenger = next;
             else previous->EditAssociates()->nextPassenger = next;
-            actor->EditAssociates()->nextPassenger = 0;
+            actor->SetNextPassenger(0);
             Actor* machine = actor->associates ? static_cast<Actor*>(actor->associates->machine) : 0;
             if (machine == self) {
                 if (!actor->associates) actor->AddAssociates();

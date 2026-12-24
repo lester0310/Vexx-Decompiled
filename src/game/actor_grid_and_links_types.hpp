@@ -854,12 +854,20 @@ struct Actor : ActorPrefix, SiblingLinks {
         if (!LacksAssociates()) return associates->passenger;
         return 0;
     }
-    Actor* N1() const { if (!LacksAssociates()) return associates->GetNext(); return 0; }
-    Actor* P1() const { if (!LacksAssociates()) return associates->GetPassenger(); return 0; }
-    Actor* N2() const { return associates ? associates->nextPassenger : 0; }
-    Actor* P2() const { return associates ? associates->passenger : 0; }
-    Actor* N3() const { return associates ? associates->GetNext() : 0; }
-    Actor* P3() const { return associates ? associates->GetPassenger() : 0; }
+    // The same, as another function that retail expands in another way.
+    Actor* FindNextPassenger() const {
+        Actor* result;
+        if (!LacksAssociates()) result = associates->nextPassenger;
+        else result = 0;
+        return result;
+    }
+    Actor* FindPassenger() const {
+        Actor* result;
+        if (!LacksAssociates()) result = associates->passenger;
+        else result = 0;
+        return result;
+    }
+    void SetNextPassenger(Actor* actor) { EditAssociates()->nextPassenger = actor; }
     int HasConnections() const { return connections.object ? 1 : 0; }
     CActorChannelConnections* EditConnections() {
         if (!connections.object) connections.Set(new CActorChannelConnections);
