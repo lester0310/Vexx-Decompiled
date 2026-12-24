@@ -510,15 +510,15 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
         }
         if (length > 0.0f)
             side *= -1.0f / length;
-        if (probe.MoveBy(side * (self->radius * 4.0f))) {
+        if (probe.MoveAlong(side, self->radius * 4.0f)) {
             result = 0;
         } else if (fn_801E87E0(self, probe.collision, &normal, &direction)) {
-            found = probe.collision;
             result = 1;
+            found = probe.collision;
         }
     } else if (fn_801E87E0(self, probe.collision, &normal, &direction)) {
-        found = probe.collision;
         result = 1;
+        found = probe.collision;
     }
     return result;
 }
@@ -535,8 +535,14 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
         wallUp.Normalize();
         vector3 wallSide = wallUp.Cross(normal);
         CSpaceProbe probe(self->level, self->radius, self->mask, vector3(1.0f, 0.0f, 0.0f), vector3(0.0f, 1.0f, 0.0f), vector3(0.0f, 0.0f, 1.0f));
-        vector3 step = wallSide * right + wallUp * up + normal * 0.01f;
-        probe.position = position;
+        vector3 step = wallSide * right;
+        {
+            vector3 away = normal * 0.01f;
+            vector3 rise = wallUp * up;
+            step += rise;
+            step += away;
+        }
+        probe.PutAt(position);
         probe.WarpBy(normal * (self->radius * 1.05f));
         if (probe.MoveBy(step)) {
             CCollision hit;
@@ -546,7 +552,7 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
             } else {
                 vector3 ahead = step;
                 ahead.Normalize();
-                if (probe.MoveBy(ahead * (self->radius * 3.0f))) {
+                if (probe.MoveAlong(ahead, self->radius * 3.0f)) {
                     if (fn_801E894C(self, hit, probe.position, normal, step)) {
                         result = 1;
                         sym_CWallClimber_SetCollision(self, hit);
@@ -560,8 +566,7 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
             result = 1;
             sym_CWallClimber_SetCollision(self, probe.collision);
         } else if (probe.collision.fraction >= 0.05f) {
-            vector3 part = step * probe.collision.fraction;
-            vector3 place = probe.position + part * 0.95f;
+            vector3 place = probe.Position() + step * probe.collision.fraction * 0.95f;
             CCollision hit;
             if (fn_801E894C(self, hit, place, normal, step)) {
                 result = 1;

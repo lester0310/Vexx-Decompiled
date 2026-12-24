@@ -258,6 +258,9 @@ struct CSpaceProbe {
     void WarpBy(float x, float y, float z) __asm__("fn_802169AC");
     int MoveBy(const vector3& v) { return MoveBy(v.x, v.y, v.z); }
     void WarpBy(const vector3& v) { WarpBy(v.x, v.y, v.z); }
+    int MoveAlong(const vector3& way, float distance) { return MoveBy(way.x * distance, way.y * distance, way.z * distance); }
+    void PutAt(const vector3& place) { position = place; }
+    const vector3& Position() const { return position; }
 };
 
 // A limit that is nearly 1 is moved out of reach.
