@@ -168,13 +168,6 @@ inline Region* FluidRegionAt(const Level* level, const Vector3& position) {
         region = fn_800EB638(regions);
     return region;
 }
-template <class T> inline bool Exists(T* pointer) {
-    bool exists = true;
-    if (!pointer)
-        exists = false;
-    return exists;
-}
-
 inline void SendEvent(const ActorPtr& to, int event, const void* sender, const int& data) {
     __rf__17safe_ptrCFv(&to)->HandleEvent(event, sender, &data);
 }
