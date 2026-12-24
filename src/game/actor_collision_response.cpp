@@ -723,7 +723,45 @@ void ApplyPlatformSag__6CActorFR6CActorf(CActor& self, float) {
 
 extern "C" {
 // 0x800BF834 (1732 bytes): UpdateBasicPhysics__6CActorFR6CActorf
+extern vector3 s_gravityStep __asm__("lbl_8030A020"); // the last change of the position by gravity
+
+inline void ClearGravityStep() { s_gravityStep.SetAll(0.0f); }
+
 void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
+    if (self.IsMovable() && !self.Holder()) {
+        vector3 gravity = self.m_level->m_gravity;
+        if (self.RegionCount() > 0 && (self.m_flags & 32)) {
+            float scale = 1.0f;
+            if (self.m_floating.IsSet() && self.m_floating->m_depth > 0.0f)
+                scale = (self.m_floating->m_depth - 0.1f) / 0.2f;
+            for (ActorList::iterator i = self.m_associates->m_regions.begin(); i != self.m_associates->m_regions.end(); ++i) {
+                CRegion* region = reinterpret_cast<CRegion*>(static_cast<CActor*>(*i));
+                if (region)
+                    region->ApplyTo(self, time, gravity, scale * scale);
+            }
+        }
+        if (self.Falls() && self.m_physics && self.m_physics->m_gravity != 0.0f && self.m_physics->HasMass()) {
+            gravity *= self.m_physics->m_gravity;
+            vector3 force = gravity * self.m_physics->m_mass;
+            s_gravityStep = gravity * time;
+            self.m_physics->m_force += force;
+            if (self.Carrier() && self.Velocity().y <= 0.01f && (!self.Item8() || !self.Item8()->m_isActive))
+                self.EditMove().y -= 0.1f;
+        }
+        if ((self.m_flags & 16) && self.m_physics) {
+            self.m_physics->Accelerate(time);
+            if (self.Item8() && self.Item8()->m_isActive && (!self.IsOnGround() || self.CheckedGroundInfo()->m_item20)) {
+                self.EditVelocity() -= s_gravityStep;
+                ClearGravityStep();
+            } else if (self.m_physics->m_velocity.y >= 0.0f)
+                ClearGravityStep();
+        } else
+            ClearGravityStep();
+        if ((self.m_flags & 8) && self.m_physics) {
+            self.m_physics->CorrectSpeed();
+            self.EditMove() += self.m_physics->m_velocity * time;
+        }
+    }
 }
 }
 

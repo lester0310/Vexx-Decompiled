@@ -39,6 +39,7 @@ struct vector3 {
         z *= v.z;
         return *this;
     }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
     vector3& operator+=(const vector3& v) {
         x += v.x;
         y += v.y;
@@ -320,6 +321,14 @@ struct CPhysics {
     vector3 m_force;     // 40
     vector3 m_lastForce; // 52
 
+    int HasMass() const { return m_mass > 0.0f && m_mass < 1e30f; }
+    void Accelerate(float time) {
+        m_velocity.x += m_force.x * time * m_inverseMass;
+        m_velocity.y += m_force.y * time * m_inverseMass;
+        m_velocity.z += m_force.z * time * m_inverseMass;
+        m_lastForce = m_force;
+        m_force.SetAll(0.0f);
+    }
     void SetMass(float mass) __asm__("SetMass__13CBasicPhysicsFf");
     void CorrectSpeed() __asm__("CorrectSpeed__13CBasicPhysicsFv");
 };
@@ -345,6 +354,7 @@ struct ModeState {
 struct ModeInfo {
     char pad0[12];
     unsigned int m_flags; // 12
+    int HasFlag(int flag) const { return (m_flags & flag) ? 1 : 0; }
 };
 class CActorMode {
 public:
@@ -404,11 +414,35 @@ class CRegion {
 public:
     void ApplyTo(CActor& actor, float time, vector3& gravity, float scale) __asm__("ApplyTo__7CRegionFR6CActorfR7vector3f");
 };
+// x_std::list<safe_ptr<CActor> >
+class ActorList {
+public:
+    struct Node {
+        Node* m_next;
+        Node* m_previous;
+        ActorRef m_actor; // 8
+    };
+    struct iterator {
+        Node* m_node;
+        ActorRef& operator*() const { return m_node->m_actor; }
+        iterator& operator++() {
+            m_node = m_node->m_next;
+            return *this;
+        }
+        bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+    };
+    int size() const __asm__("size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    // The variable arguments are only for the calling convention of the retail code.
+    iterator begin(...) __asm__("begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    iterator end(...) __asm__("SetThickness__4CFogPc"); // the linker merged both
+};
 class CActorAssociates {
 public:
     ~CActorAssociates();
     char pad0[4];
-    ActorRef m_carrier; // 4
+    ActorRef m_carrier;    // 4
+    char pad16[44];
+    ActorList m_regions;   // 60
 };
 class CActorActivity {
 public:
@@ -487,6 +521,7 @@ public:
     }
     CActorActivity* Item8() const { return m_item8; }
     CActorActivity* GroundInfo() const { return m_groundInfo; }
+    int HasGroundInfo() const { return m_groundInfo ? 1 : 0; }
     CPathFollower* Follower() const { return m_follower; }
     CPlatformBehaviour* Platform() const { return m_platform; }
     CBounceBehaviour* Bouncer() const { return m_bouncer; }
@@ -929,9 +964,18 @@ public:
         m_isMatrixOld |= kScaled;
         RefreshWorldSphere();
     }
+    int IsImmovable() const { return !m_physics || m_physics->m_inverseMass == 0.0f; }
+    int IsMovable() const { return !IsHeld() && !IsImmovable(); }
+    ModeInfo* CheckedModeInfo() const { return m_mode.IsNull() ? 0 : m_mode->m_info; }
+    int ModeHasFlag(int flag) const { return CheckedModeInfo() && CheckedModeInfo()->HasFlag(flag); }
+    int Falls() const { return (m_flags & 4) && (!Mesh() || !ModeHasFlag(2)); }
+    int HasGroundInfo() const { return m_specialties.IsSet() && m_specialties->HasGroundInfo(); }
+    int IsOnGround() const { return m_specialties.IsSet() && m_specialties->HasGroundInfo() && GroundInfoIsActive(); }
+    int RegionCount() const { return m_associates.Get() ? m_associates->m_regions.size() : 0; }
     int IsInvisible() const { return m_geometry ? m_geometry->m_word36 : GeometryFileName()[0] == 0; }
     int PathIdentifier() const { return m_specialties.IsNull() ? 0 : m_specialties->m_path; }
     CActorActivity* GroundInfo() const { return m_specialties.Get() ? m_specialties->GroundInfo() : 0; }
+    CActorActivity* CheckedGroundInfo() const { return m_specialties.IsNull() ? 0 : m_specialties->m_groundInfo; }
     CActorActivity* EditItem8() const { return m_specialties.Get() ? m_specialties->Item8() : 0; }
     CPlatformBehaviour* Platform() const { return m_specialties.Get() ? m_specialties->m_platform : 0; }
     CBounceBehaviour* Bouncer() const { return m_specialties.Get() ? m_specialties->m_bouncer : 0; }
