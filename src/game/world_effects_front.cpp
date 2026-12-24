@@ -2206,13 +2206,13 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
 }
 
 void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
-    int order[16] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
     int lastMap = 0;
     int numTev = 0;
     int count = 0;
     int hasDetail = 0;
-    int numColors = 0;
     int numPasses = 0;
+    int numColors = 0;
+    int order[16] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
     int i;
     float identity[3][4];
     fn_8002FE50(identity);
@@ -2245,8 +2245,9 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
             for (i = 0; i < self->stageCount; i++) {
                 int operation = self->stages[i].operation;
                 if (operation == 3 && self->stages[0].operation != 20) {
-                    order[count++] = i;
+                    order[count] = i;
                     if (lbl_802A7E64) count++;
+                    count++;
                     hasDetail = 1;
                 }
             }
@@ -2319,21 +2320,24 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
             }
         }
         for (i = 0; i < self->stageCount; i++) {
-            int operation = self->stages[i].operation;
-            if (operation == 0 && count == 0 && numPasses <= 3) {
-                order[count++] = i;
-                numPasses++;
+            switch (self->stages[i].operation) {
+                case 0:
+                    if (count == 0 && IsNewStage(order, count, i) && numPasses <= 3) {
+                        order[count++] = i;
+                        numPasses++;
+                    }
+                    break;
             }
         }
         if (!self->isShadowed && MATERIALS->hasShadow && MATERIALS->shadowView) {
             order[count++] = 1024;
             order[count++] = 1025;
         }
-        int numTextures = 0;
+        int wasPair = 0;
         int isMaskReady = 0;
         int isMasked = 0;
         int isPair = 0;
-        int wasPair = 0;
+        int numTextures = 0;
         i = 0;
         while (i < count) {
             int index = order[i];
@@ -2436,9 +2440,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                             if (numColors > 1) {
                                 fn_801FC4FC(lbl_802A7EB4[numTev], 10, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, 1);
                             } else {
-                                int isKept = 1;
-                                if (mode == 2) isKept = 0;
-                                fn_801FC4FC(lbl_802A7EB4[numTev], 9, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, isKept);
+                                fn_801FC4FC(lbl_802A7EB4[numTev], 9, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, mode == 2 ? 0 : 1);
                             }
                         } else if (numTextures == 1) {
                             fn_801FC4FC(lbl_802A7EB4[numTev], 11, hasDetail, 0, isMasked, isLit, isPair, 1.0f, wasPair, 1);
@@ -2537,10 +2539,10 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     }
                     isPair = 1;
                     fn_801FC4FC(lbl_802A7EB4[numTev], 12, hasDetail, 1, 0, 0, 0, nextStage->bias, 0, 1);
-                    wasPair = 0;
-                    isMaskReady = 1;
-                    numTev++;
                     i++;
+                    wasPair = 0;
+                    numTev++;
+                    isMaskReady = 1;
                     break;
                 case 6:
                 case 7:
@@ -2634,23 +2636,23 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         fn_8002DB90(lbl_802A7EB4[0], 0, 1, 0, 1);
         float matrix[2][3];
         float size = 0.5f;
-        matrix[0][0] = 0.05f * size;
-        matrix[0][1] = 0.0f;
-        matrix[0][2] = 0.0f;
-        matrix[1][0] = 0.0f;
-        matrix[1][1] = 0.05f * size;
+        matrix[0][0] = matrix[1][1] = 0.05f * size;
         matrix[1][2] = 0.0f;
+        matrix[1][0] = 0.0f;
+        matrix[0][2] = 0.0f;
+        matrix[0][1] = 0.0f;
         fn_8002DB1C(1);
         fn_8002D6B0(1, matrix, 1);
         lbl_802A7E70 = 1;
     }
     fn_800142B8(0);
     lbl_802A7E6C = 0;
-    if (EFFECT_FLAG(10)) {
+    const int* debug = reinterpret_cast<const int*>(&lbl_8030AA38);
+    if (debug[10]) {
         int isBright = lbl_802A7E60 / 30 & 1;
         PlainColor colors[10] = {
             {0, 0, 255, 255}, {0, 128, 128, 255}, {0, 192, 0, 255}, {255, 255, 0, 255}, {255, 128, 0, 255},
-            {255, 0, 0, 255}, {255, 0, 255, 255}, {255, 255, 255, 255}, {isBright ? 255 : 0, 0, 0, 255}, {isBright ? 255 : 0, isBright ? 255 : 0, 0, 255},
+            {255, 0, 0, 255}, {255, 0, 255, 255}, {255, 255, 255, 255}, {GetFlash(isBright), 0, 0, 255}, {GetFlash(isBright), GetFlash(isBright), 0, 255},
         };
         fn_8002E6E8(1);
         fn_8002A56C(0);
@@ -2661,7 +2663,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         fn_8002E04C(0, 0, 0, 0, 1, 0);
         fn_8002E268(0, 12);
         fn_8002E2D4(0, 0);
-    } else if (EFFECT_FLAG(11)) {
+    } else if (debug[11]) {
         PlainColor color = {0, 0, 32, 32};
         fn_8002E6E8(1);
         fn_8002A56C(0);
@@ -2673,7 +2675,7 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         fn_8002E268(0, 12);
         fn_8002E2D4(0, 28);
         fn_8002E9CC(1, 4, 1, 0);
-    } else if (EFFECT_FLAG(9)) {
+    } else if (debug[9]) {
         if (hasDetail) {
             fn_8002E6E8(2);
             fn_8002A56C(1);

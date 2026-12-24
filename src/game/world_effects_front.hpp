@@ -1217,6 +1217,7 @@ struct RenderStage {
     int isShadowed;
 };
 struct PlainColor { unsigned char r, g, b, a; };
+inline int GetFlash(int isBright) { return isBright ? 255 : 0; }
 
 // Lines with two textures, in batches of one material.
 struct RibbonVertex {
