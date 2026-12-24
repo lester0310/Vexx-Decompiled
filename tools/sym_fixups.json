@@ -453,6 +453,10 @@
   [
    "CLevel_RemoveProp",
    "CProp::RemoveRenderPlacement"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80050530"
   ]
  ],
  "enemies_world_combat_tail.o": [

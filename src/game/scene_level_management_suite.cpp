@@ -257,17 +257,20 @@ inline Vector3 operator-(const Vector3& a, const Vector3& b) { return Vector3(a.
 inline float SquaredLength(const Vector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 
 extern "C" {
-extern Vector3 XAxis, YAxis, ZAxis;
-extern Vector3 lbl_80303A28;                // 0, 0, 0
-extern int lbl_80303A34;                    // the length of the string below
-extern const char* lbl_802A4A64;
-extern QuickVector<CActor*> lbl_80303A38;   // the actors that update in this frame
-extern QuickVector<CActor*> lbl_80303A44;
+Vector3 XAxis(1.0f, 0.0f, 0.0f), YAxis(0.0f, 1.0f, 0.0f), ZAxis(0.0f, 0.0f, 1.0f);
+Vector3 lbl_80303A28(0.0f, 0.0f, 0.0f);
+extern const char* lbl_802A4A64;            // what a compiled text file begins with
+int x_strlen__FPCc(const char*);
+unsigned int lbl_80303A34 = x_strlen__FPCc(lbl_802A4A64);   // the length of the text above
+extern CActor* lbl_80303A50[3000];
+extern CActor* lbl_80306930[1000];
+QuickVector<CActor*> lbl_80303A38(lbl_80303A50, 3000);   // the actors that update in this frame
+QuickVector<CActor*> lbl_80303A44(lbl_80306930, 1000);
+CActor* lbl_80303A50[3000];
+CActor* lbl_80306930[1000];
 extern AlphaManager* lbl_8030A0B4;
 extern DebugWatch lbl_8030A8BC;
 extern Counter lbl_8030A4E0, lbl_8030A508, lbl_8030A5D0;    // of the debug statistics
-extern CActor* lbl_80303A50[3000];
-extern CActor* lbl_80306930[1000];
 extern int lbl_802A4A68;                    // set while the actors update
 extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
@@ -285,7 +288,6 @@ extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void*);
 extern void (*_STDIO_Close)(void*);
 
-int x_strlen__FPCc(const char*);
 char* x_strcpy__FPcPCc(char*, const char*);
 char* x_strcat__FPcPCc(char*, const char*);
 char* x_strrchr__FPCci(const char*, int);
@@ -554,7 +556,7 @@ inline bool FileExists(const char* fileName) {
 
 // A compiled text file begins with the text at lbl_802A4A64.
 inline int IsCompiled(const char* data, int length) {
-    return length >= lbl_80303A34 && !x_memcmp__FPCvT0i(data, lbl_802A4A64, lbl_80303A34);
+    return length >= (int)lbl_80303A34 && !x_memcmp__FPCvT0i(data, lbl_802A4A64, lbl_80303A34);
 }
 
 inline void SetMass(CActor* actor, float mass) {
