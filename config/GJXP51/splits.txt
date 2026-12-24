@@ -800,6 +800,10 @@ game/general_clock.cpp:
 	.text       start:0x800B2C2C end:0x800B3150
 	.rodata     start:0x80266FC8 end:0x80266FF8
 
+game/iff.cpp:
+	.text       start:0x800B3150 end:0x800B4184
+	.rodata     start:0x80266FF8 end:0x80267218
+
 game/text_file_parser.cpp:
 	.text       start:0x800B69FC end:0x800B9768
 
