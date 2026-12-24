@@ -37,3 +37,4 @@ You own the source files named in your task, in your own work tree. `AGENTS.md` 
   exact functions before and after for each unit, what is left, new levers, exception requests.
 
 - For a near match before calls, run `python3 tools/search/flip_returns.py UNIT` (tries other declared return types of the called helpers).
+- `check.py` also lists wrong branch targets. `python3 tools/match/constants.py UNIT` compares the values of the constants. Run both before each commit: a function is exact only when all three agree.
