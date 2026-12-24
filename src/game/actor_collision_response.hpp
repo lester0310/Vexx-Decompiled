@@ -187,7 +187,7 @@ public:
     OwnedPtr() : m_object(0) {}
     ~OwnedPtr() { delete m_object; }
     int IsSet() const { return m_object ? 1 : 0; }
-    int IsNull() const { return m_object == 0; }
+    bool IsNull() const { return m_object == 0; }
     T* Get() const { return m_object; }
     T* operator->() const { return m_object; }
     T& operator*() const { return *m_object; }
@@ -351,7 +351,7 @@ public:
     int Bounce(CActor& actor, CActor& target, const CCollision& collision) __asm__("Bounce__16CBounceBehaviourFR6CActorR6CActorRC10CCollision");
     int BounceConst(CActor& actor, CActor& target, const CCollision& collision) const __asm__("fn_8010133C");
     int IsReady() const { return m_timeLeft <= 0.0f; }
-    int Targets(int kinds) const { return (m_targetKinds & kinds) ? 1 : 0; }
+    int Targets(int kinds) const { return (kinds & m_targetKinds) ? 1 : 0; }
 
     char pad0[96];
     int m_targetKinds; // 96
@@ -378,6 +378,7 @@ class CActorSpecialties {
 public:
     ~CActorSpecialties();
     int Reduce() __asm__("fn_800FF3B8");
+    CActorActivity* Item8() const { return m_item8; }
     CPathFollower* Follower() const { return m_follower; }
     CPlatformBehaviour* Platform() const { return m_platform; }
     CBounceBehaviour* Bouncer() const { return m_bouncer; }
@@ -417,6 +418,7 @@ class CTimeEvents {
 public:
     ~CTimeEvents();
     void UpdateAnimationEvents(CActor& actor, int animation, float from, float to) __asm__("sym_UpdateAnimationEvents");
+    inline void Update(CActor& actor, float from, float to);
 };
 class CPendingLinkEvents {
 public:
@@ -674,6 +676,7 @@ public:
     int JoystickTest2() const __asm__("fn_800D2454");
     int JoystickTest3() const __asm__("fn_800D247C");
     const matrix4* Refresh() const __asm__("Refresh__6CActorCFv");
+    CCollisionGeometry* Collision() const { return m_collision.Get(); }
     static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");
     struct Totals {
         int m_count, m_highest;
@@ -726,14 +729,10 @@ public:
     CActor* Holder() const { return m_connections.Get() ? static_cast<CActor*>(m_connections->m_holder) : 0; }
     CActor* Carrier() const { return m_associates.Get() ? static_cast<CActor*>(m_associates->m_carrier) : 0; }
     ModeState* State() const { return m_mode.Get() ? m_mode->m_state : 0; }
-    void AddMove(const vector3& step) { m_move.Set(m_move.x + step.x, m_move.y + step.y, m_move.z + step.z); }
-    void UpdateTimeEvents(float from, float to) {
-        if (m_timeEvents.IsSet())
-            m_timeEvents->UpdateAnimationEvents(*this, Mesh()->Animation(), from, to);
-    }
+    vector3& EditMove() { return m_move; }
     CMesh* Mesh() const { return m_geometry ? m_geometry->Mesh() : 0; }
     CPathFollower* PathFollower() const { return m_specialties.Get() ? m_specialties->Follower() : 0; }
-    // These test the pointer through IsNull; the compiled code tells them apart.
+    // These test the pointer through IsNull. The compiled code tells the spellings apart.
 #define PART(type, name, member) \
     type* name() const { return m_specialties.IsNull() ? 0 : m_specialties->member; }
     PART(CPathFollower, CheckedPathFollower, m_follower)
@@ -741,9 +740,12 @@ public:
     PART(CPlatformBehaviour, CheckedPlatform, m_platform)
     PART(CBounceBehaviour, CheckedBouncer, m_bouncer)
     PART(CDamageBehaviour, CheckedDamager, m_damager)
+    PART(CPathFollower, NestedCheckedPathFollower, Follower())
 #undef PART
     CPlatformBehaviour* Platform() const { return m_specialties.Get() ? m_specialties->m_platform : 0; }
     CBounceBehaviour* Bouncer() const { return m_specialties.Get() ? m_specialties->m_bouncer : 0; }
+    CBounceBehaviour* NestedBouncer() const { return !m_specialties.IsNull() ? m_specialties->Bouncer() : 0; }
+    CDamageBehaviour* NestedDamager() const { return m_specialties.Get() ? m_specialties->Damager() : 0; }
     CDamageBehaviour* Damager() const { return m_specialties.Get() ? m_specialties->m_damager : 0; }
 
     // 8
@@ -851,5 +853,9 @@ public:
     CActor(const char* name, const char* type, const char* tag);
     ~CActor();
 };
+
+inline void CTimeEvents::Update(CActor& actor, float from, float to) {
+    UpdateAnimationEvents(actor, actor.Mesh()->Animation(), from, to);
+}
 
 #endif

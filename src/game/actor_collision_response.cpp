@@ -368,7 +368,7 @@ void CActor::UpdatePath(float time) {
         time = 0.0f;
     }
     if (CheckedPathFollower() && time > 0.0f) {
-        CPathFollower* follower = CheckedPathFollower();
+        CPathFollower* follower = NestedCheckedPathFollower();
         int node = follower->m_node;
         int segment = follower->m_segment;
         StopFollower(follower, this);
@@ -514,11 +514,10 @@ void fn_800BF520(CActor& self, float time) {
             self.HandleTimer();
         }
     }
-    TimerVector& numbered = timers->m_timers;
-    if (!numbered.IsEmpty()) {
-        unsigned int count = numbered.size();
+    if (!timers->m_timers.IsEmpty()) {
+        unsigned int count = timers->m_timers.size();
         for (unsigned int i = 0; i < count; i++) {
-            float& timer = numbered[i];
+            float& timer = timers->m_timers[i];
             if (timer > 0.0f) {
                 timer -= time;
                 if (timer <= 0.0f) {
@@ -559,7 +558,7 @@ void ApplyPlatformSag__6CActorFR6CActorf(CActor& self, float) {
         vector3 move(0.0f, 0.0f, 0.0f);
         float height = self.CheckedPlatform()->m_startY - self.m_sphere.m_center.y;
         move.y -= self.CheckedPlatform()->m_sag - height;
-        self.AddMove(move);
+        self.EditMove() += move;
     }
 }
 }
@@ -572,6 +571,13 @@ void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
 
 extern "C" {
 // 0x800BFEF8 (476 bytes): fn_800BFEF8
+inline int AnimationEndsNow(const CActor& self) {
+    int result = 0;
+    if (!self.m_hasEnded && self.Mesh()->HasEnded())
+        result = 1;
+    return result;
+}
+
 // UpdateGeometry
 void fn_800BFEF8(CActor& self, float) {
     if (self.m_geometry) {
@@ -580,12 +586,11 @@ void fn_800BFEF8(CActor& self, float) {
         if (to < from)
             ++self.m_loops;
         if (self.Mesh()) {
-            int hasEnded = 0;
-            if (!self.m_hasEnded && self.Mesh()->HasEnded())
-                hasEnded = 1;
+            int hasEnded = AnimationEndsNow(self);
             if (hasEnded)
                 self.m_hasEnded = 1;
-            self.UpdateTimeEvents(from, to);
+            if (self.m_timeEvents.IsSet())
+                self.m_timeEvents->Update(self, from, to);
             if (hasEnded)
                 self.HandleAnimationEnd();
             sphere bounds;
@@ -632,10 +637,19 @@ void fn_800C01BC(CActor& self, float time) {
 }
 
 // 0x800C0294 (336 bytes): fn_800C0294
-int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const {
+inline int LandsOn(const CActor& self, const CActor& other, const CCollision& collision) {
+    const float fastest = 0.2f;
     int result = 0;
     vector3 up(0.0f, 1.0f, 0.0f);
-    if (Dot(collision.m_normal, up) >= 0.01f && ((Item8() && Item8()->m_isActive) || Dot(Velocity() - other.Velocity(), collision.m_normal) <= 0.2f))
+    if (Dot(collision.m_normal, up) >= 0.01f &&
+        ((self.Item8() && self.Item8()->m_isActive) || Dot(self.Velocity() - other.Velocity(), collision.m_normal) <= fastest))
+        result = 1;
+    return result;
+}
+
+int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const {
+    int result = 0;
+    if (LandsOn(*this, other, collision))
         result = 1;
     return result;
 }
@@ -649,9 +663,10 @@ void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(
 // 0x800C0D70 (788 bytes): fn_800C0D70
 inline int IsPartIgnored(const CCollision& collision) {
     int result = 0;
-    if (collision.m_sourcePart >= 0) {
-        CCollisionGeometry* geometry = collision.m_source ? collision.m_source->m_collision.Get() : 0;
-        if (geometry && !geometry->m_parts[collision.m_sourcePart]->m_isIgnored)
+    int part = collision.m_sourcePart;
+    if (part >= 0) {
+        CCollisionGeometry* geometry = collision.m_source ? collision.m_source->Collision() : 0;
+        if (geometry && !geometry->m_parts[part]->m_isIgnored)
             result = 1;
     }
     return result;
@@ -661,14 +676,14 @@ int CActor::HandleCollisionFromActor(CActor& other, const CCollision& collision)
     int isWanted = (other.m_kinds & m_mask540) ? 1 : 0;
     int result = 1;
     if (CheckedBouncer() && HasFlag(1) && CheckedBouncer()->IsReady() && CheckedBouncer()->Targets(other.m_kinds)) {
+        NestedBouncer()->Bounce(*this, other, collision);
         result = 0;
-        CheckedBouncer()->Bounce(*this, other, collision);
     }
     if (CheckedDamager() && HasFlag(2) && CheckedDamager()->DoesDamageTo(other))
-        Damager()->Apply(*this, other, _g_Game->m_timeStep);
+        NestedDamager()->Apply(*this, other, _g_Game->m_timeStep);
     if (isWanted && collision.m_material && collision.m_material->m_bouncer) {
-        result = 1;
         collision.m_material->m_bouncer->BounceConst(*this, other, collision);
+        result = 1;
     }
     const CCollision* old = m_level->m_collision;
     m_level->m_collision = &collision;
