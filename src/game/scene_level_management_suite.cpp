@@ -1716,8 +1716,9 @@ int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(const L
                 if (FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3(actor, collision, *other, motion) &&
                     (!found || collision < closest)) {
                     closest = collision;
-                    found = 1;
+
                     SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3(&closest, &actor, other, actor.position, motion);
+                    found = 1;
                 }
             } else {
                 ++lbl_8030A508.count;
@@ -1728,7 +1729,8 @@ int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(const L
 }
 
 // CLevel::FindClosestSolidCollision among the actors of a list
-int fn_8004CE00(Level* level, Collision& closest, const CActor& actor, const Vector3& motion, const QuickVector<CActor*>& actors) {
+int fn_8004CE00(const Level* constLevel, Collision& closest, const CActor& actor, const Vector3& motion, const QuickVector<CActor*>& actors) {
+    Level* level = const_cast<Level*>(constLevel);
     int found = 0;
     ++level->collisionTest;
     if (actor.IsSolid() && actor.solidKinds) {
@@ -1737,14 +1739,19 @@ int fn_8004CE00(Level* level, Collision& closest, const CActor& actor, const Vec
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* other = *it;
             ++lbl_8030A4E0.count;
-            if (other->collisionTest != level->collisionTest && other != &actor && actor.IsStoppedBy(*other) && box.Touches(other->Bounds())) {
+            if (other->collisionTest == level->collisionTest || other == &actor) {
+                ++lbl_8030A508.count;
+            } else if (!actor.IsStoppedBy(*other)) {
+                ++lbl_8030A508.count;
+            } else if (box.Touches(other->Bounds())) {
                 Collision collision;
                 other->collisionTest = level->collisionTest;
                 if (FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3(actor, collision, *other, motion) &&
                     (!found || collision < closest)) {
                     closest = collision;
-                    found = 1;
+
                     SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3(&closest, &actor, other, actor.position, motion);
+                    found = 1;
                 }
             } else {
                 ++lbl_8030A508.count;
@@ -1871,9 +1878,9 @@ void fn_8004DC2C(Level* level, CActor& actor, const Vector3& motion, const Quick
                 (actor.PassesThrough(*other) || touchesAll) && actor.Notices(*other) && box.Touches(other->Bounds())) {
                 other->collisionTest = level->collisionTest;
                 bool isBlocker = other == blocker;
-                const Vector<CollisionPart*>& parts = file->Parts();
-                for (int i = 0; i < parts.Size(); ++i) {
-                    const CollisionPart* part = parts[i];
+
+                for (int i = 0; i < file->Parts().Size(); ++i) {
+                    const CollisionPart* part = file->Parts()[i];
                     if (part->active && (!isBlocker || !part->isSolid)) {
                         Collision collision;
                         if (FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(actor, collision, i, !part->isSolid, part->isSolid, *other, motion)) {
