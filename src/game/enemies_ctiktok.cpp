@@ -238,6 +238,18 @@ inline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + 
 inline bool HasNoMode(const ActorBase* self) { return self->mode == 0; }
 inline int Mode(const ActorBase* self) { return HasNoMode(self) ? 0 : self->mode->id; }
 
+inline void Add(Vec3& v, const Vec3& offset) {
+    float x = offset.x, y = offset.y, z = offset.z;
+    v.x += x;
+    v.y += y;
+    v.z += z;
+}
+inline void Subtract(Vec3& v, const Vec3& offset) {
+    float x = offset.x, y = offset.y, z = offset.z;
+    v.x -= x;
+    v.y -= y;
+    v.z -= z;
+}
 inline float Square(float value) { return value * value; }
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
@@ -458,7 +470,7 @@ int fn_801C7148(CreatureCore* self, float time) {
             way = ForwardInWorld__6CActorCFv(self);
         else {
             way = point;
-            way -= self->position;
+            Subtract(way, self->position);
         }
         way.y *= self->speed;
         if (!animation || !AnimationHas(animation, 178))
@@ -470,7 +482,7 @@ int fn_801C7148(CreatureCore* self, float time) {
         if (!blocked) {
             float pace = self->ModeId() != 18 ? self->V124() : 4.0f;
             way *= pace * time * self->scale904 * self->pushScale;
-            self->push += way;
+            Add(self->push, way);
         }
     }
     return 1;
@@ -565,7 +577,8 @@ int fn_801C7A98(CreatureCore* self, const Vec3& point) {
 
 // Picks a random point in the home range to walk to and to look at.
 void fn_801C7CC8(CreatureCore* self) {
-    float reach = HomeReach(self) * x_frand__Fff(0.0f, 0.99f);
+    const float most = 0.99f;
+    float reach = HomeReach(self) * x_frand__Fff(0.0f, most);
     float height = HomeHeight(self);
     Vec3 point(0.0f, 0.0f, 0.0f);
     if (reach > 0.0f) {
@@ -575,12 +588,14 @@ void fn_801C7CC8(CreatureCore* self) {
         point.z += reach * sine;
         if (height > 0.0f)
             point.y += height * x_frand__Fff(-1.0f, 1.0f);
-        point += self->origin;
+        const Vec3& origin = self->origin;
+        Add(point, origin);
         if (fn_801C7A98(self, point))
-            point = self->origin;
+            point = origin;
     }
-    fn_801D3550(&self->target, point);
-    fn_801D3550(&self->target1368, point);
+    const Vec3& goal = point;
+    fn_801D3550(&self->target, goal);
+    fn_801D3550(&self->target1368, goal);
     // The original drew the point here in debug builds.
     if (lbl_8030A908.IsOn())
         Color color(255, 255, 255, 255);
