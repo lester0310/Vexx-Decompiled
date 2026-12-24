@@ -519,6 +519,15 @@ struct Vector3 {
     Vector3() {}
     Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+    float Dot(const Vector3& other) const { return x * other.x + y * other.y + z * other.z; }
+    Vector3 operator+(const Vector3& other) const { return Vector3(x + other.x, y + other.y, z + other.z); }
+    Vector3 operator-(const Vector3& other) const { return Vector3(x - other.x, y - other.y, z - other.z); }
+    Vector3 operator*(float scale) const { return Vector3(x * scale, y * scale, z * scale); }
+    void operator-=(const Vector3& other) {
+        x -= other.x;
+        y -= other.y;
+        z -= other.z;
+    }
 };
 inline void WorldMatrix::Translate(const Vector3& offset) {
     m[3][0] += m[0][0] * offset.x + m[1][0] * offset.y + m[2][0] * offset.z;
@@ -757,23 +766,38 @@ struct MeshBucket {
     int material;
     int hidden;
     MeshLod* lod;
+    inline MeshBucket();
     inline ~MeshBucket();
 };
 
+struct SubsetTriangle;
 struct MeshSubset {
     int numTriangles;
-    void* triangles;
+    SubsetTriangle* triangles;
     int materialIndex;
     int material;
     int hidden;
+    inline MeshSubset();
     inline ~MeshSubset();
 };
 
 // A node of the octree: either eight children or the buckets.
+struct BoundingSphere {
+    Vector3 center;
+    float radius;
+};
+
+// The corners, normals and other values of one triangle.
+struct SubsetTriangle {
+    float values[39];
+    inline SubsetTriangle();
+};
+
 struct MeshNode {
     MeshNode* children[8];
-    float box[6];
-    float sphere[4];
+    Vector3 low;
+    Vector3 high;
+    BoundingSphere sphere;
     int numBuckets;
     MeshBucket* buckets;
     int numSubsets;
@@ -885,6 +909,14 @@ struct WaterVertex {
     float x, y, z;
     unsigned char r, g, b, a;
     float u, v;
+};
+
+// Where a line meets the surface of the water.
+struct WaterHit {
+    float time;
+    Vector3 point;
+    Vector3 normal;
+    void SetPoint(const Vector3& position) { point = position; }
 };
 
 struct WaterMesh;
@@ -1003,6 +1035,19 @@ struct WaterRenderer {
     WaterVertex* vertices;
 };
 
+struct TextureTimer {
+    char unknown0[12];
+    int flags;
+};
+struct AnimatedTexture {
+    char unknown0[8];
+    TextureTimer* timer;
+    int bitmapCount : 10;
+    unsigned int format : 3;
+    unsigned int unowned : 1;
+    int references : 18;
+};
+
 // Lines with two textures, in batches of one material.
 struct RibbonVertex {
     int unknown0;
@@ -1076,6 +1121,18 @@ extern GameState* _g_Game;
 extern CacheManager* lbl_802A7E48;
 extern int lbl_802A7E50;
 extern int lbl_802A7E54;
+extern float lbl_802A7E68;
+float x_sqrt__Ff(float);
+extern int lbl_802A7E6C;
+float x_pow__Fff(float, float);
+void fn_80255D04(SubsetTriangle*);
+void fn_800B3FC0(struct Iff*, short*, int);
+void sceSifLoadStartModule(struct Iff*, char*, int);
+void fn_8000D220(void*, int);
+void* fn_80074678(struct AnimatedTexture*, int);
+float fn_800F9D24(const struct TextureTimer*, float);
+float fn_800FA2F0(const struct TextureTimer*, float);
+double fn_801363D8(double);
 extern int lbl_8031ED6C;
 void fn_80200B78(MaterialManagerBase*, int, float);
 void fn_8002C0F4(int, Color);
@@ -1092,6 +1149,7 @@ void exitForm__3IffPointer(struct Iff*);
 int x_sprintf__FPcPCce(char*, const char*, ...);
 void fn_80216ABC(void*);
 void fn_801F88FC(StaticMeshResource*, struct Iff*, MeshLod*);
+void fn_801F9028(StaticMeshResource*, struct Iff*, MeshBucket*);
 void fn_801F9264(StaticMeshResource*, struct Iff*, MeshNode*);
 extern void* lbl_8030A0B4;
 extern const float lbl_8028A100;
@@ -1180,7 +1238,7 @@ void fn_80219344(const char*, ...);
 }
 
 inline MeshNode::MeshNode() {
-    fn_80216ABC(sphere);
+    fn_80216ABC(&sphere);
     fn_801FA53C(this);
 }
 
@@ -1192,6 +1250,9 @@ inline MeshBucket::~MeshBucket() {
     fn_801FA4E4(this);
 }
 
+inline SubsetTriangle::SubsetTriangle() { fn_80255D04(this); }
+inline MeshSubset::MeshSubset() { fn_801FA51C(this); }
+inline MeshBucket::MeshBucket() { fn_801FA4E4(this); }
 inline MeshSubset::~MeshSubset() {
     if (triangles) __builtin_vec_delete(triangles);
     fn_801FA51C(this);
@@ -1228,6 +1289,46 @@ inline void MakeViewRotation(float* out, const WorldMatrix& m) {
 }
 
 inline bool IsBoxVisible(const view* v, const Vector3& low, const Vector3& high) { return fn_80010FAC(v, low, high) != 0; }
+
+inline void LoadSubset(Iff* iff, MeshSubset* subset) {
+    if (seekChunk__3IffFPCci(iff, "SIZE", 1)) readS32_pointer(iff, &subset->numTriangles, 1);
+    subset->triangles = new SubsetTriangle[subset->numTriangles];
+    if (seekChunk__3IffFPCci(iff, "MTRL", 1)) readS32_pointer(iff, &subset->materialIndex, 1);
+    if (seekChunk__3IffFPCci(iff, "SUBS", 0)) {
+        readS32_pointer(iff, &subset->material, 1);
+        exitChunk__3IffFv(iff);
+    }
+    if (seekChunk__3IffFPCci(iff, "TRIS", 1)) {
+        for (int i = 0; i < subset->numTriangles; i++) {
+            readF32_pointer(iff, subset->triangles[i].values, 39);
+        }
+    }
+    subset->hidden = 0;
+}
+
+// The square of the distance from a point to a line, and where on the line it is closest.
+inline float LineDistance(const Vector3& point, const Vector3& start, const Vector3& direction, float* time) {
+    Vector3 offset = point - start;
+    float t = offset.Dot(direction);
+    if (t <= 0.0f) {
+        t = 0.0f;
+    } else {
+        float length = direction.Dot(direction);
+        if (t >= length) {
+            t = 1.0f;
+            offset.x -= direction.x;
+            offset.y -= direction.y;
+            offset.z -= direction.z;
+        } else {
+            t /= length;
+            offset.x -= t * direction.x;
+            offset.y -= t * direction.y;
+            offset.z -= t * direction.z;
+        }
+    }
+    *time = t;
+    return offset.Dot(offset);
+}
 
 inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {
     MeshMaterials& materials = self->materials;

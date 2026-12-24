@@ -851,8 +851,104 @@ void fn_801F8798(StaticMeshResource* self, MeshNode* node) {
     }
 }
 
-void fn_801F88FC() {
-    // not written yet
+void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
+    int isShared = 0;
+    if (seekChunk__3IffFPCci(iff, "ID", 1)) {
+        fn_800B402C(iff, &lod->id, 1);
+        exitChunk__3IffFv(iff);
+    }
+    if (seekChunk__3IffFPCci(iff, "MTID", 1)) {
+        readS32_pointer(iff, &lod->field4, 1);
+        exitChunk__3IffFv(iff);
+    }
+    if (seekChunk__3IffFPCci(iff, "ALEN", 0)) {
+        int length;
+        readS32_pointer(iff, &length, 1);
+        lod->field12 = length;
+        lod->field24 = length;
+        lod->field36 = length;
+        lod->numNormals = length;
+        lod->numColors = length;
+        isShared = 1;
+        exitChunk__3IffFv(iff);
+    }
+    if (seekChunk__3IffFPCci(iff, "POS", 1)) {
+        readS32_pointer(iff, &lod->isShortPosition, 1);
+        if (!isShared) readS32_pointer(iff, &lod->field12, 1);
+        if (lod->isShortPosition) {
+            lod->positions = new short[lod->field12 * 3];
+            fn_800B3FC0(iff, static_cast<short*>(lod->positions), lod->field12 * 3);
+            fn_80031814(lod->positions, lod->field12 * 6);
+        } else {
+            lod->positions = new float[lod->field12 * 3];
+            readF32_pointer(iff, static_cast<float*>(lod->positions), lod->field12 * 3);
+            fn_80031814(lod->positions, lod->field12 * 12);
+        }
+        exitChunk__3IffFv(iff);
+    }
+    if (seekChunk__3IffFPCci(iff, "UV0", 1)) {
+        readS32_pointer(iff, &lod->isShortTexture, 1);
+        if (!isShared) readS32_pointer(iff, &lod->field24, 1);
+        if (lod->isShortTexture) {
+            lod->textures = new short[lod->field24 * 2];
+            fn_800B3FC0(iff, static_cast<short*>(lod->textures), lod->field24 * 2);
+            fn_80031814(lod->textures, lod->field24 * 4);
+        } else {
+            lod->textures = new float[lod->field24 * 2];
+            readF32_pointer(iff, static_cast<float*>(lod->textures), lod->field24 * 2);
+            fn_80031814(lod->textures, lod->field24 * 8);
+        }
+        exitChunk__3IffFv(iff);
+    }
+    if (seekChunk__3IffFPCci(iff, "UV1", 0)) {
+        readS32_pointer(iff, &lod->isShortTexture2, 1);
+        if (!isShared) readS32_pointer(iff, &lod->field36, 1);
+        if (lod->isShortTexture2) {
+            lod->textures2 = new short[lod->field36 * 2];
+            fn_800B3FC0(iff, static_cast<short*>(lod->textures2), lod->field36 * 2);
+            exitChunk__3IffFv(iff);
+            fn_80031814(lod->textures2, lod->field36 * 4);
+        } else {
+            lod->textures2 = new float[lod->field36 * 2];
+            readF32_pointer(iff, static_cast<float*>(lod->textures2), lod->field36 * 2);
+            exitChunk__3IffFv(iff);
+            fn_80031814(lod->textures2, lod->field36 * 8);
+        }
+    }
+    if (seekChunk__3IffFPCci(iff, "RGBA", 1)) {
+        if (!isShared) readS32_pointer(iff, &lod->numColors, 1);
+        lod->colors = new int[lod->numColors];
+        fn_800B402C(iff, static_cast<int*>(lod->colors), lod->numColors);
+        exitChunk__3IffFv(iff);
+        fn_80031814(lod->colors, lod->numColors * 4);
+    }
+    for (int i = 0; i < lod->numColors; i++) {
+        unsigned int color = static_cast<unsigned int*>(lod->colors)[i];
+        unsigned int r = color >> 24;
+        unsigned int g = (color >> 16) & 255;
+        unsigned int b = (color >> 8) & 255;
+        unsigned int a = color & 255;
+        r = static_cast<unsigned int>(x_pow__Fff(r, 1.2f));
+        g = static_cast<unsigned int>(x_pow__Fff(g, 1.2f));
+        b = static_cast<unsigned int>(x_pow__Fff(b, 1.2f));
+        r += static_cast<unsigned int>((255 - r) * 0.3f);
+        g += static_cast<unsigned int>((255 - g) * 0.3f);
+        b += static_cast<unsigned int>((255 - b) * 0.3f);
+        if (r > 255) r = 255;
+        if (g > 255) g = 255;
+        if (b > 255) b = 255;
+        if (a > 255) a = 255;
+        color = (r << 24) | (g << 16) | (b << 8) | a;
+        static_cast<unsigned int*>(lod->colors)[i] = color;
+    }
+    fn_80031814(lod->colors, lod->numColors * 4);
+    if (seekChunk__3IffFPCci(iff, "NORM", 1)) {
+        if (!isShared) readS32_pointer(iff, &lod->numNormals, 1);
+        lod->normals = new char[lod->numNormals * 3];
+        sceSifLoadStartModule(iff, static_cast<char*>(lod->normals), lod->numNormals * 3);
+        exitChunk__3IffFv(iff);
+        fn_80031814(lod->normals, lod->numNormals * 3);
+    }
 }
 
 void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
@@ -891,8 +987,71 @@ void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     }
 }
 
-void fn_801F9264() {
-    // not written yet
+void fn_801F9264(StaticMeshResource* self, Iff* iff, MeshNode* node) {
+    if (iff) {
+        seekChunk__3IffFPCci(iff, "BBOX", 1);
+        readF32_pointer(iff, &node->low.x, 1);
+        readF32_pointer(iff, &node->low.y, 1);
+        readF32_pointer(iff, &node->low.z, 1);
+        readF32_pointer(iff, &node->high.x, 1);
+        readF32_pointer(iff, &node->high.y, 1);
+        readF32_pointer(iff, &node->high.z, 1);
+        exitChunk__3IffFv(iff);
+        Vector3 center;
+        center.x = (node->low.x + node->high.x) * 0.5f;
+        center.y = (node->low.y + node->high.y) * 0.5f;
+        center.z = (node->low.z + node->high.z) * 0.5f;
+        float radius = x_sqrt__Ff((node->high.x - center.x) * (node->high.x - center.x) + (node->high.y - center.y) * (node->high.y - center.y)
+            + (node->high.z - center.z) * (node->high.z - center.z));
+        node->sphere.center = center;
+        node->sphere.radius = radius;
+        if (seekForm__3IffFPCci(iff, "NODE", 0)) {
+            exitForm__3IffPointer(iff);
+            node->buckets = 0;
+            int i = 0;
+            for (int isFound = seekFirstForm__3IffFPCci(iff, "NODE", 0); isFound; isFound = seekNextForm__3IffFPCci(iff, "NODE", 0)) {
+                if (i <= 8) {
+                    node->children[i] = new MeshNode;
+                    fn_801F9264(self, iff, node->children[i]);
+                }
+                i++;
+                exitForm__3IffPointer(iff);
+            }
+        } else {
+            int isFound = seekFirstForm__3IffFPCci(iff, "GEOM", 0);
+            int count = 0;
+            while (isFound) {
+                count++;
+                exitForm__3IffPointer(iff);
+                isFound = seekNextForm__3IffFPCci(iff, "GEOM", 0);
+            }
+            node->numBuckets = count;
+            node->buckets = new MeshBucket[count];
+            int i = 0;
+            for (isFound = seekFirstForm__3IffFPCci(iff, "GEOM", 0); isFound; isFound = seekNextForm__3IffFPCci(iff, "GEOM", 0)) {
+                fn_801F9028(self, iff, &node->buckets[i]);
+                i++;
+                exitForm__3IffPointer(iff);
+            }
+            isFound = seekFirstForm__3IffFPCci(iff, "AGEO", 0);
+            count = 0;
+            while (isFound) {
+                count++;
+                exitForm__3IffPointer(iff);
+                isFound = seekNextForm__3IffFPCci(iff, "AGEO", 0);
+            }
+            node->numSubsets = count;
+            if (count) {
+                node->subsets = new MeshSubset[count];
+                i = 0;
+                for (isFound = seekFirstForm__3IffFPCci(iff, "AGEO", 0); isFound; isFound = seekNextForm__3IffFPCci(iff, "AGEO", 0)) {
+                    LoadSubset(iff, &node->subsets[i]);
+                    i++;
+                    exitForm__3IffPointer(iff);
+                }
+            }
+        }
+    }
 }
 
 void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3) {
@@ -1034,8 +1193,8 @@ void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix
 
 void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& world, float alpha, const AnimTimers* timers) {
     view* active = ENG_GetActiveView__Fv();
-    Vector3 low(node->box[0], node->box[1], node->box[2]);
-    Vector3 high(node->box[3], node->box[4], node->box[5]);
+    Vector3 low(node->low.x, node->low.y, node->low.z);
+    Vector3 high(node->high.x, node->high.y, node->high.z);
     fn_802088D4(world, low, high);
     if (IsBoxVisible(active, low, high)) {
         int isShadowed = fn_80010FAC(MATERIALS->shadowView + 16, low, high);
@@ -1123,8 +1282,8 @@ void fn_801FA51C(MeshSubset* self) {
 
 void fn_801FA53C(MeshNode* self) {
     x_memset__FPvii(self->children, 0, sizeof(self->children));
-    x_memset__FPvii(self->box, 0, sizeof(self->box));
-    x_memset__FPvii(self->sphere, 0, sizeof(self->sphere));
+    x_memset__FPvii(&self->low, 0, sizeof(self->low) + sizeof(self->high));
+    x_memset__FPvii(&self->sphere, 0, sizeof(self->sphere));
     self->numBuckets = 0;
     self->buckets = 0;
     self->subsets = 0;
@@ -1358,8 +1517,39 @@ void fn_801FB080(WaterResource* self) {
     }
 }
 
-void fn_801FB1E8() {
-    // not written yet
+int fn_801FB1E8(WaterResource* self, unsigned int* index, WaterHit* hit, const Vector3& start, const Vector3& direction, float radius) {
+    float stepX = lbl_8028A100 / (self->width - 1);
+    float stepZ = lbl_8028A100 / (self->height - 1);
+    float step = stepX <= stepZ ? stepX : stepZ;
+    float reach = step * 0.707f;
+    float square = radius * radius;
+    int first, last;
+    if (direction.z > 0.0f) {
+        first = static_cast<int>((start.z + lbl_8028A104 - stepZ) * self->height);
+        last = static_cast<int>((start.z + direction.z + lbl_8028A104 + stepZ) * self->height);
+    } else {
+        first = static_cast<int>((start.z + direction.z + lbl_8028A104 - stepZ) * self->height);
+        last = static_cast<int>((start.z + lbl_8028A104 + stepZ) * self->height);
+    }
+    if (first < 0) first = 0;
+    if (last > self->height - 1) last = self->height - 1;
+    for (int row = first; row < last; row++) {
+        for (unsigned int i = self->rows[row]; i < self->rows[row + 1]; i++) {
+            Vector3 point(self->cells[i].x, 0.0f, self->cells[i].z);
+            float time;
+            if (LineDistance(point, start, direction, &time) <= square + reach) {
+                hit->time = time;
+                hit->SetPoint(start + direction * time);
+                Vector3& normal = hit->normal;
+                normal.x = 0.0f;
+                normal.y = 1.0f;
+                normal.z = 0.0f;
+                *index = i;
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 int fn_801FB5A4(WaterResource* self, Vector3* point) {
@@ -1527,8 +1717,66 @@ void Fatal__FPCce(const char* format, ...) {
     fn_80032674("C:/Projects/NewTech/Shared/System/GC/first.cpp", 61, "HALTED");
 }
 
-void fn_801FC1FC() {
-    // not written yet
+void fn_801FC1FC(AnimatedTexture* self, int stage, float time, const TextureTimer* timer, int isBlended) {
+    int flags = 0;
+    lbl_802A7E6C = isBlended;
+    if (self->bitmapCount) {
+        float fraction = 1.0f;
+        float position = 0.0f;
+        int frame = 0;
+        int next = 0;
+        float nextPosition = 0.0f;
+        if (self->bitmapCount > 1) {
+            if (timer) {
+                flags = timer->flags;
+                position = fn_800F9D24(timer, time);
+                if (isBlended) nextPosition = fn_800FA2F0(timer, time);
+                fraction = self->bitmapCount * nextPosition;
+                fraction -= static_cast<float>(fn_801363D8(fraction));
+            } else if (self->timer) {
+                flags = self->timer->flags;
+                position = fn_800F9D24(self->timer, time);
+                if (isBlended) nextPosition = fn_800FA2F0(self->timer, time);
+                fraction = self->bitmapCount * nextPosition;
+                fraction -= static_cast<float>(fn_801363D8(fraction));
+            }
+            frame = static_cast<int>(self->bitmapCount * position);
+            next = static_cast<int>(self->bitmapCount * nextPosition);
+            if (frame > self->bitmapCount - 1) frame = self->bitmapCount - 1;
+            if (next > self->bitmapCount - 1) next = self->bitmapCount - 1;
+        } else {
+            isBlended = 0;
+        }
+        if (isBlended) {
+            int first, second;
+            if (flags & 4) {
+                if ((flags & 1) && position > nextPosition) {
+                    first = frame;
+                    second = next;
+                } else if (nextPosition > position) {
+                    first = next;
+                    second = frame;
+                } else {
+                    first = frame;
+                    second = next;
+                }
+            } else if (flags & 1) {
+                first = next;
+                second = frame;
+            } else {
+                first = frame;
+                second = next;
+            }
+            if (first > self->bitmapCount || first < 0) fn_8000D220(fn_80074678(self, 0), stage);
+            else fn_8000D220(fn_80074678(self, first), stage);
+            if (second > self->bitmapCount || second < 0) fn_8000D220(fn_80074678(self, 0), stage);
+            else fn_8000D220(fn_80074678(self, second), stage + 1);
+            lbl_802A7E68 = fraction;
+        } else {
+            if (frame > self->bitmapCount || frame < 0) fn_8000D220(fn_80074678(self, 0), stage);
+            else fn_8000D220(fn_80074678(self, frame), stage);
+        }
+    }
 }
 
 void fn_801FC4FC() {
