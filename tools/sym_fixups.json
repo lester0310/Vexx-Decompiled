@@ -1825,6 +1825,46 @@
  ],
  "actor_hierarchy_behavior_suite.o": [
   [
+   "__11CGroundInfo",
+   "__ct__11CGroundInfoFv"
+  ],
+  [
+   "_._11CGroundInfo",
+   "__dt__11CGroundInfoFv"
+  ],
+  [
+   "_._12CActorShadow",
+   "fn_800FEBFC"
+  ],
+  [
+   "_._13CPathFollower",
+   "fn_80110F04"
+  ],
+  [
+   "_._14CActorDrawInfo",
+   "fn_800FE1F8"
+  ],
+  [
+   "_._16CDamageBehaviour",
+   "fn_801020A8"
+  ],
+  [
+   "_._9CAutoSpin",
+   "fn_80100510"
+  ],
+  [
+   "_._Q212CActorTimers6Timers",
+   "fn_0x8022F88C"
+  ],
+  [
+   "_vt.13CPathFollower",
+   "lbl_802AF7D8"
+  ],
+  [
+   "_vt.20CPrecisePathFollower",
+   "lbl_802AF710"
+  ],
+  [
    "beginParticles",
    "begin__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
   ],

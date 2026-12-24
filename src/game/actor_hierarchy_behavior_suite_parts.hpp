@@ -1,0 +1,138 @@
+// Vexx (GJXP51): the optional parts of an actor, as actor_hierarchy_behavior_suite uses them in CActor::ParseProperty. Class and function
+// names come from the PS2 build (INFERRED: a name with a number is only the offset of a field or the address of a function).
+#ifndef GAME_ACTOR_HIERARCHY_BEHAVIOR_SUITE_PARTS_HPP
+#define GAME_ACTOR_HIERARCHY_BEHAVIOR_SUITE_PARTS_HPP
+
+struct CProperty {
+    const char* name;
+    int kind;
+    int offset;
+    const float* scale;
+};
+struct CTextFileParser {
+    SLOT4(a) SLOT4(b) SLOT(1)
+    virtual const char* Value();                             // 10
+    virtual int Is(const char* name);                        // 11
+    SLOT4(c) SLOT4(d) SLOT4(e) SLOT4(f) SLOT4(g) SLOT4(h) SLOT4(i) SLOT(2) SLOT(3)
+    virtual int Get(const char* name, vector3& value);       // 42
+    SLOT(4) SLOT(5)
+    virtual int GetFloat(const char* name, float& value);    // 45
+    virtual int GetInt(const char* name, int& value);        // 46
+    SLOT4(j) SLOT(6)
+    virtual int GetBool(const char* name, int& value);       // 52
+    int GetProperty(void* object, const CProperty*) __asm__("GetProperty__15CTextFileParserFPvPC9CProperty");
+};
+
+namespace x_std {
+struct string {
+    char* data;
+    string(const string&) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
+    ~string() {
+        if (data != emptyData) Delete();
+    }
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    static char* emptyData __asm__("m_EmptyData__Q25x_std6string");
+};
+}
+
+struct CPlatformBehaviour {
+    int words[62];
+    CPlatformBehaviour() __asm__("fn_80111BE0");
+    int ParseProperty(CTextFileParser&) __asm__("fn_80111D00");
+    int DoesSomething() const __asm__("fn_80112974");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_801127C8");
+};
+struct CActorMotion : CGameClassAllocator {
+    int words[9];     // 4: the base takes the first word
+    float wallHeight;  // 40
+    int words44[3];
+    CActorMotion() __asm__("fn_800FEAEC");
+    void Construct() __asm__("fn_800FEAEC");  // the constructor, for an object that has its place
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FEB38");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_800FEB88");
+};
+struct CAutoSpin : CGameClassAllocator {
+    int words[12];
+    CAutoSpin() __asm__("fn_801004C0");
+    void Construct() __asm__("fn_801004C0");  // the constructor, for an object that has its place
+    ~CAutoSpin();
+    int ParseProperty(CTextFileParser&) __asm__("fn_80100538");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_801005CC");
+};
+struct CActorHealth : CGameClassAllocator {
+    float health;  // 4
+    int words[5];
+    CActorHealth() __asm__("fn_800FE340");
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FE36C");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_800FE3BC");
+};
+struct CPathFollower {
+    int path;
+    float time;
+    int stopNode;           // 8
+    int startNode, node, leftNode, nodeNow, leftNodeNow;
+    unsigned char isForward;  // 32
+    unsigned char isStopped, isPaused, isAtEnd, isAtStopNode, isJump, isTimeSet;
+    vector3 offset;         // 40
+    virtual ~CPathFollower();  // 1; the table of virtual functions is at 52
+    SLOT4(a) SLOT4(b) SLOT(1) SLOT(2)
+    virtual int ParseProperty(CTextFileParser&);  // 12
+};
+struct CPrecisePathFollower : CPathFollower, CGameClassAllocator {
+    int value60;
+    int useCenter;          // 64
+    int isHeightFree;
+    int isSliding;
+    float bounce;           // 76
+    float release1Speed, release2Speed, friction, push;
+    int doesWarpBack;       // 96
+    CPrecisePathFollower() __asm__("fn_80111260");
+    ~CPrecisePathFollower() {}
+    virtual int ParseProperty(CTextFileParser&) __asm__("fn_80111408");
+    int IsEmpty() const __asm__("fn_801113C0");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_801113D0");
+};
+struct CBounceBehaviour {
+    int words[29];
+    CBounceBehaviour() __asm__("fn_801008C4");
+    int ParseProperty(CTextFileParser&) __asm__("fn_801015B4");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_80101604");
+};
+struct CDamageBehaviour : CGameClassAllocator {
+    int words[7];
+    CDamageBehaviour() __asm__("fn_80102078");
+    ~CDamageBehaviour();
+    int ParseProperty(CTextFileParser&) __asm__("fn_801020D0");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_80102120");
+};
+struct CActorKeySequence : CGameClassAllocator {
+    int kind;                // 4: the base takes the first word
+    int flags;
+    x_std::string trigger;   // 12
+    x_std::string sequence;  // 16
+    int triggerKeys;
+    int sequenceKeys;
+    int wasMatched;
+    CActorKeySequence() __asm__("fn_800FE70C");
+    ~CActorKeySequence() {}
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FE73C");
+    int IsEmpty() const __asm__("fn_800FE7F0");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_800FE800");
+};
+struct CInterest : CGameClassAllocator {
+    float interest;  // 4
+    CInterest() __asm__("fn_801023BC");
+    int ParseProperty(CTextFileParser&) __asm__("fn_801023D0");
+    int IsEmpty() const __asm__("fn_80102420");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_8010243C");
+};
+struct CHistoryItem {
+    int words[2];
+    int ParseProperty(CTextFileParser&, const char* first, const char* second) __asm__("fn_80045EFC");
+};
+struct CActorUpdateInfo {
+    int words[3];
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FF990");
+};
+extern "C" int x_memcmp__FPCvT0i(const void*, const void*, int);
+#endif
