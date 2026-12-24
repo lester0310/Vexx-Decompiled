@@ -202,6 +202,8 @@ struct ClimbingPlayer : MascotActor {
     HeldPoints held;                // 14340
     char pad14376[24];
     int tracksArms;                 // 14400
+
+    WallClimber* Climber(int hand) const { return climbers[hand]; }
 };
 
 class CDebugI;
@@ -372,7 +374,7 @@ float fn_800D5650(const MascotActor*, const MascotActor*);
 int fn_8019ED20(void* player, ClimbingPlayer*);
 IntList* createList(IntList*, unsigned count, const int& value, const ListAllocator& allocator) __asm__("fn_80255CBC");
 void destroyList(IntList*, int) __asm__("fn_0x802235C0");
-void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, void*);
+ActorPtr* link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, void*);
 void fn_801F06D0(PadOpponent*, int);
 void fn_8019B83C(PadOpponent*, int, PadWait*);
 void fn_8019B8A0(PadOpponent*, PadWait*);
@@ -390,6 +392,9 @@ void fn_801F0870(PadWait*, int);
 }
 
 inline float Square(float x) { return x * x; }
+inline float FlatDistance(const MascotActor* a, const MascotActor* b) {
+    return Square(a->position.x - b->position.x) + Square(a->position.z - b->position.z);
+}
 inline float FlatDistance(const Vec3& a, const Vec3& b) { return Square(a.x - b.x) + Square(a.z - b.z); }
 
 #endif

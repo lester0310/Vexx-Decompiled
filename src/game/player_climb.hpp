@@ -14,6 +14,10 @@ struct ClimbAnimation {
     float step;                     // 2400: the time between two of them
 };
 
+extern "C" {
+extern const float lbl_802A7AAC, lbl_802A7AB8, lbl_802A7ABC, lbl_802A7AC0;
+}
+
 // Looks for a wall or a bar near a hand.
 struct ClimberProbe {
     float height;                   // 0
@@ -29,6 +33,11 @@ struct ClimberProbe {
     int isBlocked;                  // 264
 
     void Search() __asm__("fn_801E9718");
+    void Setup(ClimbingPlayer* owner, float wantedRadius, float wantedHeight) {
+        player = owner;
+        radius = wantedRadius;
+        height = wantedHeight;
+    }
     void SetPosition(Vec3 place) { position = place; }
 };
 
@@ -54,13 +63,17 @@ struct CPlayerClimb {
     float barTime;                  // 10348
     float blockedTime;              // 10352
 
-    Vec3 Middle() const { return probes[1].found + (probes[0].found - probes[1].found) * 0.5f; }
+    ClimberProbe& Probe(int hand) { return probes[hand]; }
+    Vec3 Middle() const {
+        const Vec3& from = probes[1].found;
+        const Vec3& to = probes[0].found;
+        return from + (to - from) * 0.5f;
+    }
 };
 
 extern "C" {
 extern const JoystickState lbl_8031FB30[];
 extern CDebugI lbl_80309C01;
-extern const float lbl_802A7AAC, lbl_802A7AB8, lbl_802A7ABC, lbl_802A7AC0;
 void printValueAt(CDebugI&, const char*, float x, float y, ...) __asm__("sym_CDebugI_PrintToScreen_802269B0");
 
 int isPressed(const void* actions, int action) __asm__("fn_80251BB4");

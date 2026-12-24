@@ -49,25 +49,25 @@ int fn_801EB9D8(CPlayerClimb* self) {
 // 0x801EBA34 (448 bytes)
 Vec3 fn_801EBA34(CPlayerClimb* self, int hand) {
     if (self->player->ModeId() == kMonkeyBarIdleRight || self->player->ModeId() == kMonkeyBarIdleLeft || self->player->ModeId() == kMonkeyBarMove)
-        return self->probes[hand].hold;
+        return self->Probe(hand).hold;
     if (fn_801EB9D8(self) == 1) {
         HeldPoints& held = self->player->held;
         return held.actors[hand]->ToWorld() * held.points[hand];
     }
-    return self->player->climbers[hand]->Position();
+    return self->player->Climber(hand)->Position();
 }
 
 // 0x801EBBF4 (168 bytes)
 int fn_801EBBF4(CPlayerClimb* self, int hand) {
-    if (self->player->ModeId() == kMonkeyBarIdleRight || self->player->ModeId() == kMonkeyBarIdleLeft || self->player->ModeId() == kMonkeyBarMove || fn_801EB9D8(self))
-        return 1;
-    return self->player->climbers[hand]->isHolding;
+    if (self->player->ModeId() != kMonkeyBarIdleRight && self->player->ModeId() != kMonkeyBarIdleLeft && self->player->ModeId() != kMonkeyBarMove && !fn_801EB9D8(self))
+        return self->player->Climber(hand)->isHolding;
+    return 1;
 }
 
 // 0x801EBC9C (740 bytes)
 void fn_801EBC9C(CPlayerClimb* self, Vec3& move) {
-    const float outer = 0.15f, inner = 0.02f, high = 0.4f, low = 0.05f, step = 0.1f, smallStep = 0.018f;
     Vec3 place = self->player->ToLocal() * fn_801EBA34(self, self->player->movingHand);
+    const float outer = 0.15f, inner = 0.02f, high = 0.4f, low = 0.05f, step = 0.1f, smallStep = 0.018f;
     place.y -= 0.55f;
     if (self->player->stickY < 0.0f)
         move.y += -self->player->stickY * 0.023f;
@@ -100,8 +100,8 @@ void fn_801EBC9C(CPlayerClimb* self, Vec3& move) {
 
 // 0x801EBF80 (660 bytes)
 void fn_801EBF80(CPlayerClimb* self, Vec3& move) {
-    const float outer = 0.1f, inner = 0.04f, deep = 0.3f, step = 0.2f;
     Vec3 place = self->player->ToLocal() * fn_801EBA34(self, self->player->movingHand);
+    const float outer = 0.1f, inner = 0.04f, deep = 0.3f, step = 0.2f;
     place.y -= 0.55f;
     if (self->player->stickX < 0.0f)
         move.x -= self->player->stickX * 0.003f;
@@ -141,21 +141,22 @@ void fn_801ED980(CPlayerClimb* self, PlayerMode mode) {
         int slot = AnimationOfMode(mode);
         self->animations[slot].step = fn_800FB9A4(fn_800D2AE4(self->player), index) / 100.0f;
         float time = 0.0f;
-        for (int i = 0; i < 100; i++) {
+        int i;
+        for (i = 0; i < 100; i++) {
             Matrix44 bone;
             bone.Identity();
             fn_800D2AE4(self->player)->GetBoneMatrix(bone, 34, index, time);
-            self->animations[slot].samples[i].hands[0] = bone.Translation();
             time += self->animations[slot].step;
+            self->animations[slot].samples[i].hands[0] = bone.Translation();
             self->animations[slot].samples[i].hands[0].y -= 0.4f;
         }
         time = 0.0f;
-        for (int i = 0; i < 100; i++) {
+        for (i = 0; i < 100; i++) {
             Matrix44 bone;
             bone.Identity();
             fn_800D2AE4(self->player)->GetBoneMatrix(bone, 21, index, time);
-            self->animations[slot].samples[i].hands[1] = bone.Translation();
             time += self->animations[slot].step;
+            self->animations[slot].samples[i].hands[1] = bone.Translation();
             self->animations[slot].samples[i].hands[1].y -= 0.4f;
         }
     }
@@ -170,19 +171,19 @@ Vec3 fn_801EDC84(CPlayerClimb* self, int hand) {
         move -= place;
         switch (self->player->CurrentMode()) {
             case kClimbUp:
-                move.x = move.z = 0.0f;
+                move.z = move.x = 0.0f;
                 if (move.y < 0.0f)
                     move.Set(0.0f, 0.0f, 0.0f);
                 break;
             case kHang39:
             case kClimbLeft:
-                move.y = move.z = 0.0f;
+                move.z = move.y = 0.0f;
                 if (move.x > 0.0f)
                     move.Set(0.0f, 0.0f, 0.0f);
                 break;
             case kHang40:
             case kClimbRight:
-                move.y = move.z = 0.0f;
+                move.z = move.y = 0.0f;
                 if (hand == 0)
                     printValueAt(lbl_80309C01, "LH Move X= %f", 128.0f, 128.0f, move.x);
                 else
@@ -191,7 +192,7 @@ Vec3 fn_801EDC84(CPlayerClimb* self, int hand) {
                     move.Set(0.0f, 0.0f, 0.0f);
                 break;
             case kMonkeyBarMove:
-                move.x = move.y = 0.0f;
+                move.y = move.x = 0.0f;
                 if (move.z > 0.0f)
                     move.Set(0.0f, 0.0f, 0.0f);
                 break;
@@ -314,11 +315,16 @@ int fn_801EE2D0(CPlayerClimb* self) {
 int fn_801EE5A4(CPlayerClimb* self) {
     if (self->grabDelay > 0.0f)
         return 0;
-    self->probes[0].SetPosition(self->player->Position() + WorldDirection__6CActorCFRC7vector3(self->player, Vec3(-0.15f, 0.0f, 0.0f)));
-    self->probes[1].SetPosition(self->player->Position() + WorldDirection__6CActorCFRC7vector3(self->player, Vec3(0.15f, 0.0f, 0.0f)));
-    self->probes[0].Search();
-    self->probes[1].Search();
-    return self->probes[0].hasFound && self->probes[1].hasFound;
+    Vec3 place;
+    place = self->player->Position() + WorldDirection__6CActorCFRC7vector3(self->player, Vec3(-0.15f, 0.0f, 0.0f));
+    self->probes[0].SetPosition(place);
+    place = self->player->Position() + WorldDirection__6CActorCFRC7vector3(self->player, Vec3(0.15f, 0.0f, 0.0f));
+    self->probes[1].SetPosition(place);
+    ClimberProbe& left = self->probes[0];
+    ClimberProbe& right = self->probes[1];
+    left.Search();
+    right.Search();
+    return left.hasFound && right.hasFound;
 }
 
 // 0x801EE77C (416 bytes)
@@ -329,8 +335,8 @@ int fn_801EE77C(CPlayerClimb* self) {
     ClimberProbe& probe = self->probes[hand];
     Vec3 start = probe.position;
     start.y = self->player->position.y;
-    Vec3 place(0.0f, 0.0f, lbl_802A7ABC * self->elapsed);
-    place = start + WorldDirection__6CActorCFRC7vector3(self->player, place);
+    Vec3 step = WorldDirection__6CActorCFRC7vector3(self->player, Vec3(0.0f, 0.0f, lbl_802A7ABC * self->elapsed));
+    Vec3 place = start + step;
     fn_801EE91C(self, place);
     probe.SetPosition(place);
     probe.Search();
@@ -500,12 +506,8 @@ int fn_801EF5C4(CPlayerClimb* self, Vec3& place, int hand) {
 
 // 0x801EF6A0 (60 bytes)
 void sym_CPlayerClimb_SetupClimbers(CPlayerClimb* self) {
-    self->probes[0].player = self->player;
-    self->probes[0].height = lbl_802A7AAC;
-    self->probes[0].radius = 0.2f;
-    self->probes[1].player = self->player;
-    self->probes[1].height = lbl_802A7AAC;
-    self->probes[1].radius = 0.2f;
+    self->probes[0].Setup(self->player, 0.2f, lbl_802A7AAC);
+    self->probes[1].Setup(self->player, 0.2f, lbl_802A7AAC);
 }
 
 // 0x801EF6DC (100 bytes)
@@ -597,11 +599,11 @@ int fn_801EF838(PadOpponent* self, int& jumps) {
 
 inline int NearestPad(const PadList& pads, const ClimbingPlayer* player) {
     int nearest = 0;
-    float best = FlatDistance(player->position, pads[0].actor->position);
+    float best = FlatDistance(player, pads[0].actor);
     int count = pads.Count();
     for (int i = 1; i < count; i++) {
         if (pads[i].actor->isOn) {
-            float distance = FlatDistance(player->position, pads[i].actor->position);
+            float distance = FlatDistance(player, pads[i].actor);
             if (distance < best) {
                 best = distance;
                 nearest = i;
@@ -695,11 +697,11 @@ void fn_801F00BC(PadWait*, PadOpponent* opponent) {
     PadBoard* board = sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(opponent)->board;
     const PadList& pads = board->pads;
     int nearest = 0;
-    float best = FlatDistance(player->position, pads[0].actor->position);
+    float best = FlatDistance(player, pads[0].actor);
     int count = pads.Count();
     for (int i = 1; i < count; i++) {
         if (pads[i].actor->isOn) {
-            float distance = FlatDistance(player->position, pads[i].actor->position);
+            float distance = FlatDistance(player, pads[i].actor);
             if (distance < best) {
                 best = distance;
                 nearest = i;
@@ -758,7 +760,8 @@ void fn_801F033C(PadOpponent* self) {
 
 // 0x801F039C (112 bytes)
 void fn_801F039C(PadOpponent* self) {
-    sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(self)->padOfPlayer[self->player->number] = -1;
+    PadGame* game = sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(self);
+    game->padOfPlayer[self->player->number] = -1;
     link__t8safe_ptr1Z6CActorP6CActor(&self->target, 0);
     self->speed = lbl_8027D4E0;
     self->pad = -1;
@@ -812,7 +815,7 @@ int fn_801F0538(PadOpponent* self) {
         TimedActions& actions = self->actions;
         if (!actions.IsEmpty())
             actions.Clear();
-        const float now = 0.0f;
+        float now = 0.0f;
         actions.Add(TimedAction(1, now));
         actions.Add(TimedAction(9, now));
         return 1;
