@@ -799,7 +799,7 @@ void fn_801E410C() {
 extern "C" {
 // 0x801E4174 (44 bytes): fn_801E4174
 void fn_801E4174() {
-    // Ghostly phase shift, weapon collision, and guard response routine
+    fn_801E3794(1, 0xFFFF);
 }
 }
 
