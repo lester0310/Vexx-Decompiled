@@ -2021,6 +2021,9 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | The address of a member pointer is computed before the null test, and stored late | A small owning pointer class with `reset` | `render_grids` |
 | An extra bool is built inside a loop condition | Write the `\|\|` and `&&` test in the `if`, not in an inline function that returns bool | `fn_800D79A0` |
 | The compile returns 0, or fails without a message, and there is no new object | Avoid `__asm__` labels on constructors, destructors and functions that the file defines. Rename in `sym_fixups.json` | `part_def`, `render_grids` |
+| An unread constant sits between the constants of the static initializer and those of a later function | A `static const` array that the later function also reads. It is written after the initializer's constants; an `extern const` is written before them | `lightning` 19/19 |
+| A member's address stays in a saved register, while its first field is still read from the object pointer | Name a reference to the member and pass x, y and z by value to the inline function | `fn_800DCEDC` 280 to 369/369 |
+| A local matrix reaches both a copy and a product call through one pointer register | Write the product as an inline member `operator*=` with a local result | `fn_800DCEDC` |
 | Alpha of a new colour is stored before red is computed | Fill the colour in place (`BlendTo(color, a, b, t)`), alpha first; no constructor with four arguments | `fn_80095FD0` 82 to 55 different lines |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |
