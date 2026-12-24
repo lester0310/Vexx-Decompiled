@@ -37,7 +37,9 @@ struct CreatureTables : ActorBase {
 
 struct CreatureCore : CreatureTables {
     char pad612[4];
-    unsigned stateHigh : 15;        // 616
+    unsigned stateHigh : 13;        // 616
+    unsigned movesOnlyAhead : 1;    // 0x40000
+    unsigned state20000 : 1;
     unsigned inWater : 1;
     unsigned state8000 : 1;
     unsigned state4000 : 1;
@@ -76,7 +78,11 @@ struct CreatureCore : CreatureTables {
     char pad945[7];
     unsigned char hasLookPoint;     // 952
     Vec3 lookPoint;                 // 956
-    char pad968[280];
+    char pad968[144];
+    float pushScale;                // 1112
+    char pad1116[76];
+    float minimumCosine;            // 1192: how far to the side it can move
+    char pad1196[52];
     Vec3 pathPoint;                 // 1248
     int node;                       // 1260
     int lastNode;                   // 1264

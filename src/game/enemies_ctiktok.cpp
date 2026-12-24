@@ -68,6 +68,8 @@ void fn_800CB864(ActorBase*, int, int, float);
 float fn_80196D34(PlayerActor*);
 void fn_801CE478(CreatureCore*, PlayerActor*);
 void fn_8019945C(PlayerActor*, const Vec3&, int, float);
+Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
+void fn_801C75D8(CreatureCore*);
 float fn_801C7760(CreatureCore*);
 int fn_801C7A98(CreatureCore*, const Vec3&);
 int fn_801C80E4(CreatureCore*, ActorBase*);
@@ -192,9 +194,9 @@ inline bool HasFlag68(const ActorBase* actor, int mask) {
         set = false;
     return set;
 }
-inline bool Collides(const ActorBase* actor, int kinds) {
+inline bool Collides(const ActorBase* actor, const ActorBase* other) {
     bool set = true;
-    if (!(kinds & actor->collisionKinds))
+    if (!(other->kinds & actor->collisionKinds))
         set = false;
     return set;
 }
@@ -218,13 +220,26 @@ inline bool IsSolid(const ActorBase* actor) {
 }
 inline bool CanCollide(CreatureTables* a, CreatureTables* b) {
     bool can = false;
-    if (IsSolid(a) && IsSolid(b) && Collides(a, b->kinds) && !Avoids(b, a->kinds) && !Avoids(a, b->kinds)
+    if (IsSolid(a) && IsSolid(b) && Collides(a, b) && !Avoids(b, a->kinds) && !Avoids(a, b->kinds)
         && (!HasFlag68(a, 2) || a->V30(b)) && (!HasFlag68(b, 2) || b->V30(a)))
         can = true;
     return can;
 }
 
 inline Vec3 operator*(const Vec3& v, float s) { return Vec3(v.x * s, v.y * s, v.z * s); }
+inline bool AnimationHas(const Animation* animation, int mask) {
+    bool set = true;
+    if (!(animation->flags & mask))
+        set = false;
+    return set;
+}
+
+inline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+// The mode as a test in two steps: is there a mode, then which one.
+inline bool HasNoMode(const ActorBase* self) { return self->mode == 0; }
+inline int Mode(const ActorBase* self) { return HasNoMode(self) ? 0 : self->mode->id; }
+
 inline float Square(float value) { return value * value; }
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
@@ -407,8 +422,49 @@ int fn_801C7020(CreatureCore* self, float time) {
     return 1;
 }
 
-void fn_801C7148() {
-    // not written yet
+// Moves toward the target, or along the path to it.
+int fn_801C7148(CreatureCore* self, float time) {
+    ActorTarget* target = &self->target;
+    if (!lbl_802A7D04 && FindsTarget(target) && self->scale904 > 0.0f) {
+        Vec3 point = !self->hasLookPoint ? fn_801D345C(target) : self->lookPoint;
+        if (self->Setting(64)) {
+            NavData* nav = *(NavData**)((char*)self->level + 260);
+            if (nav) {
+                self->lastNode = self->node;
+                self->node = fn_800767E4(nav, point);
+                if (self->node != -1) {
+                    fn_801C75D8(self);
+                    point = self->pathPoint;
+                }
+            }
+        }
+        if (TargetActor(*target) && IsPlayer(TargetActor(*target))) {
+            point.y = HeightAbove(TargetActor(*target), 0.7f);
+            if (self->height868 != 0.0f && (Mode(self) == 4 || Mode(self) == 7))
+                point.y = HeightAbove(TargetActor(*target), self->height868);
+        }
+        const Animation* animation = self->animation;
+        Vec3 way;
+        if (self->byte944)
+            way = ForwardInWorld__6CActorCFv(self);
+        else {
+            way = point;
+            way -= self->position;
+        }
+        way.y *= self->speed;
+        if (!animation || !AnimationHas(animation, 178))
+            way.y = 0.0f;
+        Normalize(way);
+        bool blocked = false;
+        if (!animation || (self->movesOnlyAhead && self->minimumCosine > -1.0f))
+            blocked = Dot(ForwardInWorld__6CActorCFv(self), way) <= self->minimumCosine;
+        if (!blocked) {
+            float pace = self->ModeId() != 18 ? self->V124() : 4.0f;
+            way *= pace * time * self->scale904 * self->pushScale;
+            self->push += way;
+        }
+    }
+    return 1;
 }
 
 // Picks the point to walk to: the target itself, or the next node of a path to it.
@@ -475,12 +531,6 @@ int fn_801C78E4(CreatureCore* self, float scale) {
 inline float HomeReach(CreatureCore* self) { return self->range.scale660 * fn_801CC9C4(self) + self->range.reach656; }
 inline float HomeHeight(CreatureCore* self) { return self->range.heightScale * fn_801CC9C4(self) + self->range.height; }
 inline bool IsBetween(float value, float low, float high) { return value >= low && value <= high; }
-inline bool AnimationHas(const Animation* animation, int mask) {
-    bool set = true;
-    if (!(animation->flags & mask))
-        set = false;
-    return set;
-}
 inline float SquaredDistance(const Vec3& a, const Vec3& b) {
     float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
     return x * x + y * y + z * z;
