@@ -45,7 +45,7 @@ extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
 extern const char lbl_802AC690[], lbl_802AC650[];               // the virtual functions of CPortal and CPortalManagerHelper
-extern const char lbl_802A6310[];                               // the type information of CPortal
+extern const CTypeInfo lbl_802A6310;                               // the type information of CPortal
 extern int lbl_802A630C;
 extern unsigned char lbl_802A6308;                              // the number of portals that the view went through
 
@@ -131,6 +131,14 @@ CNearbyActorInfo* infoListInfo(const CNearbyActorList::iterator&);
 void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
 int InterLevelPortal__7CPortalCFv(const CPortal*);
 void fn_80051D20(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
+void x_sincos__FfRfRf(float, float&, float&);
+int IsInHierarchy(const CTypeInfo*, const CTypeInfo*) __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");
+void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
+int AddActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor* parent);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
+void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&);
+void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal*, CActor*);
 const CPlane* fn_800FD0CC(void*, const char* name);
 }
 
@@ -588,6 +596,75 @@ void UpdateNearbyActors__7CPortalFf(CPortal* self, float) {
 }
 }
 
+// Turns a vector around the vertical axis.
+inline void RotateY(vector3& v, float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle, sine, cosine);
+    float x = cosine * v.x + sine * v.z;
+    v.z = cosine * v.z - sine * v.x;
+    v.x = x;
+}
+inline vector3 operator*(const vector3& v, const matrix4& m) {
+    return vector3(m.rows[0][0] * v.x + m.rows[1][0] * v.y + m.rows[2][0] * v.z + m.rows[3][0],
+                  m.rows[0][1] * v.x + m.rows[1][1] * v.y + m.rows[2][1] * v.z + m.rows[3][1],
+                  m.rows[0][2] * v.x + m.rows[1][2] * v.y + m.rows[2][2] * v.z + m.rows[3][2]);
+}
+// The dynamic cast of the game.
+inline bool IsType(const CTypeInfo* wanted, const CTypeInfo* type) {
+    bool is = false;
+    if (wanted == type || (type && IsInHierarchy(wanted, type->parent)))
+        is = true;
+    return is;
+}
+inline CPortal* CastToPortal(CActor* actor) {
+    return IsType(&lbl_802A6310, actor->TypeInfo()) ? static_cast<CPortal*>(actor) : 0;
+}
+inline CPortal* ToPortal(const ActorPtr& pointer) {
+    CPortal* portal = 0;
+    CActor* actor = pointer;
+    if (actor)
+        portal = CastToPortal(actor);
+    return portal;
+}
+
+extern "C" void MoveActorThroughPortal__7CPortalFP6CActor(CPortal* self, CActor* actor) {
+    CActor* target = self->Target();
+    if (target) {
+        actor->HandleImpendingPortalCrossing(self);
+        if (InterLevelPortal__7CPortalCFv(self)) {
+            RemoveCrossPortalActor__14CPortalManagerFP6CActor(self->level->portalManager, actor);
+            RemoveActor__6CLevelFP6CActor(self->level, actor);
+            AddActor__6CLevelFP6CActorP6CActor(self->Target()->level, actor, 0);
+        }
+        vector3 position;
+        position = actor->position;
+        position = actor->position * self->through;
+        SetPosition__6CActorFRC7vector3(actor, position);
+        radian3 rotation = actor->Angles();
+        rotation.y += self->rotationThroughPortal;
+        SetRotations__6CActorFRC7radian3(actor, rotation);
+        vector3 velocity;
+        velocity = actor->Velocity();
+        RotateY(velocity, self->rotationThroughPortal);
+        actor->SetVelocity(velocity);
+        vector3 direction;
+        direction = actor->vector284;
+        RotateY(direction, self->rotationThroughPortal);
+        actor->SetVector284(direction);
+        if (ToPortal(self->targets.front()))
+            ReceiveActor__7CPortalFP6CActorRC7CPortal(ToPortal(self->targets.front()), actor, *self);
+        actor->HandlePortalCrossed(self, target);
+        CCamera* camera = static_cast<CCamera*>(Camera__6CLevelCFi(self->level, 0));
+        if (!camera)
+            camera = static_cast<CCamera*>(Camera__6CLevelCFi(self->Target()->level, 0));
+        if (camera)
+            camera->ActorCrossedPortal(actor, self, target);
+        TriggerCausesDueToActorCrossing__7CPortalFP6CActor(self, actor);
+    }
+    if (self->automaticDistance != 0.0f)
+        DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CActor(self, actor);
+}
+
 extern "C" void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal* self, CActor* actor) {
     if (InterLevelPortal__7CPortalCFv(self)) {
         // INFERRED: which causes to trigger in the level of this portal and in the level of the target.
@@ -665,7 +742,7 @@ extern const CProperty lbl_80269100[] = {
 
 #pragma implementation
 #pragma interface
-inline const char* fn_800E718C() { return lbl_802A6310; }
+inline const CTypeInfo* fn_800E718C() { return &lbl_802A6310; }
 
 }
 

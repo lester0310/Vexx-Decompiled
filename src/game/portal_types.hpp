@@ -93,6 +93,8 @@ struct String {
 
 struct CBounds { vector3 center; vector3 size; };
 
+struct CPhysics { char pad0[28]; vector3 velocity; };             // INFERRED
+struct CTypeInfo { const CTypeInfo* parent; };                  // INFERRED
 struct CHealth { int word0; float amount; };
 
 struct CActorBase {
@@ -121,7 +123,10 @@ struct CActorBase {
     int usesQuaternion;                                         // 244
     quaternion rotation;                                        // 248
     radian3 angles;                                             // 264
-    char pad276[52];
+    struct CPhysics* physics;                                   // 276
+    int word280;
+    vector3 vector284;                                          // INFERRED: a direction, it turns with the actor
+    char pad296[32];
     matrix4 inverse;                                            // 328, INFERRED
     char pad392[64];
     CActor* nextOfName;                                         // 456, INFERRED
@@ -130,9 +135,12 @@ struct CActorBase {
     char pad516[92];
 };
 extern "C" void __dl__19CGameClassAllocatorPv(void*);
+extern const vector3 zeroVector __asm__("m_ZeroVector__6CActor");
+extern "C" void AddPhysics__6CActorFv(CActor*);
 extern "C" CActor* Refresh__6CActorCFv(const CActor*);
 struct CActor : CActorBase {                                    // the pointer to the virtual functions is at 608
-    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4();
+    virtual const CTypeInfo* TypeInfo() const;                  // 1
+    virtual void V2(); virtual void V3(); virtual void V4();
     virtual void Render();                                      // 5
     virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();
     virtual int HandleEvent(int event, const void* sender, const void* data);   // 13
@@ -144,7 +152,8 @@ struct CActor : CActorBase {                                    // the pointer t
     virtual ~CActor();                                          // 91
     virtual void V92();
     virtual void HandlePortalCrossed(CPortal* portal, CActor* actor);   // 93
-    virtual void V94(); virtual void V95(); virtual void V96();
+    virtual void HandleImpendingPortalCrossing(CPortal* portal);        // 94
+    virtual void V95(); virtual void V96();
     virtual void UpdateInverse(CActor* parent);                 // 97, INFERRED
 
     CActor(const char* type, const char* name, const char* values);
@@ -163,6 +172,13 @@ struct CActor : CActorBase {                                    // the pointer t
             has = false;
         return has;
     }
+    const vector3& Velocity() const { return physics ? physics->velocity : zeroVector; }
+    void SetVelocity(const vector3& velocity) {
+        if (!physics)
+            AddPhysics__6CActorFv(this);
+        physics->velocity = velocity;
+    }
+    void SetVector284(const vector3& v) { vector284 = v; }
     bool IsKind(unsigned int mask) const {
         bool is = true;
         if (!(kinds & mask))
@@ -176,6 +192,12 @@ struct CActor : CActorBase {                                    // the pointer t
         }
         return inverse;
     }
+};
+
+struct CCamera : CActor {
+    CCamera(const char* type, const char* name, const char* values);
+    virtual void V98(); virtual void V99();
+    virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
 };
 
 struct CPortalManagerHelper;
