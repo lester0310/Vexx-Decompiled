@@ -402,7 +402,11 @@ void fn_800CC4C8(Actor* self, const ModeInfo* info) {
 const ModeAnimation* fn_800CC600(const Actor* self, const ModeInfo* info) {
     const ModeAnimation* result = 0;
     if (info && info->id && self->type && self->type->modes.IsFilled()) {
-        ModeAnimations* animations = self->FindAnimations(info);
+        const Range<ModeAnimations*>& list = self->type->modes;
+        unsigned modeCount = list.Count();
+        ModeAnimations* animations = 0;
+        for (unsigned i = 0; !animations && i < modeCount; ++i)
+            if (list[i]->mode == info->id) animations = list[i];
         if (animations) {
             const ModeAnimation* end = animations->animations.end();
             unsigned count = animations->animations.Count();
@@ -1154,7 +1158,11 @@ void fn_800D11F8(Actor* self) {
 // 0x800D12E8 (348 bytes): CActor::SetMovementTowards(const vector3&)
 void fn_800D12E8(Actor* self, const Vector3& target) {
     if (self->active && !self->IsHeld()) {
-        if (self->Collides()) self->movement.Add(target - self->position);
+        if (self->Collides()) {
+            const Vector3& from = self->position;
+            Vector3& movement = self->movement;
+            movement.Add(target - from);
+        }
         else self->SetPosition(target);
     }
 }
