@@ -1,629 +1,1537 @@
-// Vexx (GJXP51): scene_post_processing_sounds_suite
-// 20 of 58 functions written. The others are empty stubs.
+// Vexx (GJXP51) - more full-screen effects, CSoundInfo, CSoundManager and the front of CSounds: 0x8007C52C - 0x80080610
 //
-// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
-// function or the position of an argument. The types come from how the code uses the values.
+// INFERRED: a name such as unknown132 only tells the byte offset of a field. The other names come from the PS2 names of the functions, from the
+// messages of the game and from how the code uses the values.
+#include "game/materials_effects_types.hpp"
 
-struct Data_lbl_802A9FB0;
-struct Data_lbl_802AA000;
-struct Data_lbl_802AA050;
-struct Data_lbl_802AA0A0;
-struct Local12_PlayAudioObject__13CSoundManagerFPvi;
-struct Local8_PlayAudioObject__13CSoundManagerFPvi;
-struct Local12_Update__13CSoundManagerFP5CGameP6CLevel;
-struct Local8_Update__13CSoundManagerFP5CGameP6CLevel;
-struct Local8_fn_8007EB28;
-struct Argument0_PlayAudioObject__13CSoundManagerFPvi;
-struct Argument0_Update__13CSoundManagerFP5CGameP6CLevel;
-struct Argument0_fn_8007CAF8;
-struct Argument0_fn_8007CB28;
-struct Argument0_fn_8007CB28_In12;
-struct Argument0_fn_8007CC04;
-struct Argument0_fn_8007CC04_In12;
-struct Argument0_fn_8007D188;
-struct Argument0_fn_8007D1B8;
-struct Argument0_fn_8007D1B8_In12;
-struct Argument0_fn_8007D294;
-struct Argument0_fn_8007D294_In12;
-struct Argument0_fn_8007D890;
-struct Argument0_fn_8007DDA8;
-struct Argument0_fn_8007E70C;
-struct Argument0_fn_8007E7E4;
-struct Argument0_fn_8007E7E4_In12;
-struct Argument0_fn_8007EA24;
-struct Argument0_fn_8007EA24_In4;
-struct Argument1_fn_8007EA24;
-struct Argument0_fn_8007EABC;
-struct Argument0_fn_8007EB28;
-
-struct Argument0_fn_8007E7E4_In12 {
-    char unknown0[4];
-    int field4;
-    int field8;
-    int DoArgument0_fn_8007E7E4_In120() const;
+struct CSoundsData;
+struct CSoundList;
+struct CLevel;
+struct CActor;
+struct CMicrophone;
+struct AudioInstance;
+struct matrix4 {
+    float m[4][4];
+    Vec3 T() const { return Vec3(m[3][0], m[3][1], m[3][2]); }
+};
+struct Color {
+    unsigned char r, g, b, a;
+    Color() {}
+    Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) : r(r_), g(g_), b(b_), a(a_) {}
+    void Set(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) {
+        r = r_;
+        g = g_;
+        b = b_;
+        a = a_;
+    }
+};
+struct TexCoord {
+    float u, v;
+    TexCoord() {}
+    void Set(float u_, float v_) {
+        u = u_;
+        v = v_;
+    }
+};
+struct radian3 {
+    float x, y, z;
+    radian3() {}
 };
 
-struct Argument0_fn_8007CB28_In12 {
-    char unknown0[4];
-    int field4;
-    int field8;
-    int DoArgument0_fn_8007CB28_In120() const;
+struct x_bitmap {
+    struct Header {
+        int unknown0;
+        short width, height;    // 4
+    };
+    int unknown0;
+    Header* header;             // 4
+    int unknown8[2];
+    short width, height;        // 16
+    char unknown20[11];
+    unsigned char hasHeader;    // 31
+    int Width() const { return hasHeader ? header->width : width; }
+    int Height() const { return hasHeader ? header->height : height; }
 };
 
-struct Argument0_fn_8007D1B8_In12 {
-    char unknown0[4];
-    int field4;
-    int field8;
-    int DoArgument0_fn_8007D1B8_In120() const;
+// Values of AAA_Set3DParameterModulatorValue: 0 is the place of the sound, 1 its velocity.
+struct AAA_SOURCE_3D_INFO {
+    Vec3 position;
+    Vec3 velocity;
+    char unknown24[80];
+};
+// Same as in audio_driver.hpp
+struct AAA_OBJECTSTATUS {
+    int isStopped;
+    int flags;
+    int type;
+    int category;
 };
 
-struct Argument0_fn_8007CC04_In12 {
-    char unknown0[4];
-    int field4;
-    int field8;
-    int DoArgument0_fn_8007CC04_In120() const;
-};
-
-struct Argument0_fn_8007D294_In12 {
-    char unknown0[4];
-    int field4;
-    int field8;
-    int DoArgument0_fn_8007D294_In120() const;
-};
-
-struct Argument0_fn_8007EA24_In4 {
-    int field0;
-    int field4;
-    int field8;
-    void DoArgument0_fn_8007EA24_In40(int value0, int value1, int value2);
-};
-
-struct Data_lbl_802AA000 {
-    int field0;
-};
-
-struct Data_lbl_802AA0A0 {
-    int field0;
-};
-
-struct Data_lbl_802A9FB0 {
-    int field0;
-};
-
-struct Data_lbl_802AA050 {
-    int field0;
-};
-
-struct Local8_fn_8007EB28 {
-    int field0;
-    char unknown4[4];
-};
-
-struct Argument0_fn_8007DDA8 {
-    char unknown0[8];
-    int field8;
-};
-
-struct Local8_PlayAudioObject__13CSoundManagerFPvi {
-    int field0;
-};
-
-struct Local12_PlayAudioObject__13CSoundManagerFPvi {
-    int field0;
-};
-
-struct Argument0_fn_8007D188 {
-    char unknown0[32];
-    int field32;
-};
-
-struct Argument0_fn_8007CAF8 {
-    char unknown0[32];
-    int field32;
-};
-
-struct Local8_Update__13CSoundManagerFP5CGameP6CLevel {
-    int field0;
-};
-
-struct Local12_Update__13CSoundManagerFP5CGameP6CLevel {
-    int field0;
-};
-
-struct Argument1_fn_8007EA24 {
-    int field0;
-    int field4;
-    int field8;
-};
-
-struct Argument0_fn_8007EB28 {
-    int field0;
-    char unknown4[4];
-    int field8;
-};
-
-struct Argument0_fn_8007EA24 {
-    char unknown0[4];
-    Argument0_fn_8007EA24_In4 field4;
-};
-
-struct Argument0_PlayAudioObject__13CSoundManagerFPvi {
-    char unknown0[8];
-    int field8;
-};
-
-struct Argument0_Update__13CSoundManagerFP5CGameP6CLevel {
-    int field0;
-    char unknown4[4];
-    int field8;
-};
-
-struct Argument0_fn_8007EABC {
-    int field0;
-    char field4;
-    char field5;
+struct CSoundManager {
+    CSoundsData* sounds;        // 0
+    signed char frame;          // 4: counts from 0 to 3
+    unsigned char enabled;      // 5
     char unknown6[2];
-    int field8;
+    unsigned int heap;          // 8
 };
 
-struct Argument0_fn_8007D294 {
+struct LevelVector {
+    allocator alloc;
+    CLevel** first;
+    CLevel** last;
+    CLevel** capacity;
+    int empty() const { return last <= first; }
+    CLevel*& back() { return *(last - 1); }
+    CLevel* top() { return empty() ? 0 : back(); }
+};
+struct CGame {
     char unknown0[8];
-    int field8;
-    Argument0_fn_8007D294_In12 field12;
-    char unknown24[12];
-    int field36;
+    LevelVector levels;         // 8
+    char unknown24[108];
+    float frameTime;            // 132
+    char unknown136[72];
+    CSoundManager* soundManager; // 208
+    int unknown212;
+    int language;               // 216, INFERRED
 };
 
-struct Argument0_fn_8007CC04 {
-    char unknown0[8];
-    int field8;
-    Argument0_fn_8007CC04_In12 field12;
-    char unknown24[12];
-    int field36;
+struct SoundVariance {
+    signed char id;
+    signed char value;
+};
+struct CSoundInfo {
+    int unknown0;
+    Vec3 position;              // 4
+    short id;                   // 16
+    SoundVariance variances[4]; // 18
+    signed char varianceCount;  // 26
+    CSoundInfo();
+};
+// CSounds::CSoundList: one loaded sound
+struct CSoundList {
+    enum { StatePlaying = 1, StateStopped = 2, StateWaiting = 3, StateTooFar = 4 };
+    Vec3 offset;                // 0
+    short hotPoint;             // 12
+    short distance;             // 14
+    signed char slot;           // 16
+    unsigned char state;        // 17
+    unsigned char looped;       // 18, INFERRED
+    AudioInstance* audio;       // 20
+    CSoundInfo info;            // 24
+    CSoundList();
+};
+struct SoundVector {
+    allocator alloc;
+    CSoundList* first;
+    CSoundList* last;
+    CSoundList* capacity;
+    CSoundList* begin() { return first; }
+    CSoundList* end() { return last; }
+    unsigned int size() const { return static_cast<unsigned int>(last - first); }
+};
+struct CSoundsData {
+    int unknown0;
+    SoundVector sounds;         // 4
+    int suppressed;             // 20
 };
 
-struct Argument0_fn_8007E7E4 {
-    char unknown0[8];
-    int field8;
-    Argument0_fn_8007E7E4_In12 field12;
-    char unknown24[44];
-    int field68;
+struct SoundMessage {
+    int type;
+    int slot;
+    int kind;
 };
 
-struct Argument0_fn_8007CB28 {
-    char unknown0[8];
-    int field8;
-    Argument0_fn_8007CB28_In12 field12;
-    char unknown24[12];
-    int field36;
-    int field40;
+struct CActorPhysics {
+    char unknown0[28];
+    Vec3 velocity;              // 28
+};
+// The first 608 bytes of an actor
+struct ActorData {
+    char unknown0[50];
+    unsigned char viewChanged;  // 50, camera only
+    char unknown51[21];
+    Vec3 position;              // 72
+    char unknown84[4];
+    CLevel* level;              // 88
+    char unknown92[32];
+    CActor* parent;             // 124
+    char unknown128[148];
+    CActorPhysics* physics;     // 276
+    char unknown280[328];
+};
+#define UNUSED4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+#define UNUSED16(n) UNUSED4(n##0) UNUSED4(n##1) UNUSED4(n##2) UNUSED4(n##3)
+extern "C" const Vec3 m_ZeroVector__6CActor;
+struct CActor : ActorData {
+    UNUSED4(a) UNUSED4(b) UNUSED4(c)
+    virtual int HandleMessage(int message, int sender, void* data);     // 13
+    const Vec3& Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
+};
+struct view {
+    int words[110];
+    view() __asm__("__ct__4viewFv");
+    ~view();
+    void SetViewport(int left, int top, int width, int height) __asm__("SetViewport__4viewiiii");
+};
+extern "C" void* Refresh__6CActorCFv(const CActor*);
+struct CameraActor : ActorData {
+    UNUSED16(a) UNUSED16(b) UNUSED16(c) UNUSED16(d) UNUSED16(e) UNUSED16(f)
+    virtual void UpdateView(void* parentPlace);     // 97
+};
+struct ScreenCamera : CameraActor {
+    int unknown612;
+    view cameraView;                                // 616
+    view& View() {
+        if (viewChanged) {
+            UpdateView(parent ? Refresh__6CActorCFv(parent) : 0);
+            viewChanged = 0;
+        }
+        return cameraView;
+    }
 };
 
-struct Argument0_fn_8007D1B8 {
-    char unknown0[8];
-    int field8;
-    Argument0_fn_8007D1B8_In12 field12;
-    char unknown24[12];
-    int field36;
-    int field40;
+struct CActorTree {
+    CActor* first;
+    int unknown4;
+    int count;                  // 8
+};
+struct CLevel {
+    char unknown0[172];
+    CActorTree* actors;         // 172
+};
+// CActorTree::CConstDeepIterator
+extern "C" void __pp__Q210CActorTree18CConstDeepIteratorFv(void*);
+struct ActorIterator {
+    CActor* actor;
+    ActorIterator(const CActorTree* tree) : actor(tree->count ? tree->first : 0) {}
+    int valid() const { return actor != 0; }
+    CActor* operator*() const { return actor; }
+    void operator++() { __pp__Q210CActorTree18CConstDeepIteratorFv(this); }
+};
+struct CParticle {
+    char unknown0[16];
+    Vec3 position;              // 16
+    char unknown28[8];
+    Vec3 velocity;              // 36
 };
 
-struct Argument0_fn_8007E70C {
-    char unknown0[32];
-    int field32;
-    char unknown36[28];
-    int field64;
-    char unknown68[8];
-    int field76;
-    int field80;
-    int field84;
-    int field88;
-    int field92;
-    int field96;
+struct MaterialManagerData { char unknown0[12496]; int defaultMaterial; char unknown12500[120]; };
+struct CMaterialManager : MaterialManagerData {
+    UNUSED4(a) UNUSED4(b) virtual void c0();
+    virtual void ActivateMaterial(int material, int stage, float time, const void* timer);  // 10
 };
-
-struct Argument0_fn_8007D890 {
-    char unknown0[32];
-    int field32;
-    char unknown36[8];
-    int field44;
-    int field48;
-    int field52;
-    int field56;
-    int field60;
-    int field64;
-    int field68;
-    int field72;
-    int field76;
+struct FogManagerData { char unknown0[68]; };
+struct CFogManager : FogManagerData {
+    virtual void unused1();
+    virtual void unused2();
+    virtual void Disable();     // 3, INFERRED
 };
 
 extern "C" {
-extern Data_lbl_802A9FB0 lbl_802A9FB0;
-extern Data_lbl_802AA000 lbl_802AA000;
-extern Data_lbl_802AA050 lbl_802AA050;
-extern Data_lbl_802AA0A0 lbl_802AA0A0;
-extern int lbl_802A4AF8;
-void AAA_InitializeHelperAppPath(int);
-int AAA_PlayAudioObject(int, int);
-void ENG_SetRenderTarget__FP8x_bitmap(int);
-void Update__7CSoundsFP5CGameP6CLevel(int, int, int);
-int sym_nw__19CGameClassAllocatorUi(int);
-int fn_8000630C();
+extern CGame* _g_Game;
+extern CMaterialManager* _g_pMaterialManager;
+extern CFogManager* _g_pFogManager;
+extern x_bitmap* lbl_802A4AF8;          // the texture that the screen is drawn to
+extern const char* lbl_802A4B00;        // the names of the effects
+extern const char* lbl_802A4B10;
+extern const char* lbl_802A4B18;
+extern const char* lbl_802A4B20;
+extern float lbl_802A4B04;              // how strong the edges are blurred
+extern int lbl_802A4B08;                // set while the camera moves
+extern int lbl_802A4B28;                // how many more failed sounds are reported
+extern void* m_EmptyData__Q25x_std6string;
+extern const unsigned int npos__Q25x_std6string;
+
+x_bitmap* fn_8000630C();                // the render target
+void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
 void fn_80006318(int, int);
-void fn_8007BCE4(void*, int);
-int fn_80080D24(int);
-void fn_80080D74(int, int);
-void fn_8013B0F0();
-void fn_8013B7F0(int);
-void ignore_arena_count__FRCUi(void*);
+void fn_80011F2C(unsigned int mode);
+void ENG_SetFogLocked__Fi(x_bitmap*);   // INFERRED: sets the texture. The name of the symbol does not fit this use.
+void ConstrainXY__15CSnapshotEffectFRiRi(int);
+void fn_800144DC(int);
+void fn_80012AD8(Color, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1);
+void fn_80013DC0(int count, const Vec3*, const Color*, const TexCoord*, int, int);
+void GetRotations__6CActorCFP7radian3(const ScreenCamera*, radian3*);
+void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
+double x_GetTime__Fv();
+void x_srand(unsigned int);
+float x_frand__Fff(float, float);
+
+void ignore_arena_count__FRCUi(const unsigned int&);
+int AAA_Initialize(const char* path, int rate, float maximum, unsigned int, void* behavior);
+void AAA_InitializeHelperAppPath(const char* path);
+void AAA_AudioDriverTick();
+int AAA_PlayAudioObject(AudioInstance*, int);
+int AAA_StopAudioObject(AudioInstance*, float time);
+int AAA_FreeAudioObject(AudioInstance*);
+void AAA_PauseAll();
+void AAA_ResumeAll();
+int AAA_GetAudioObjectStatus(AudioInstance*, AAA_OBJECTSTATUS*);
+int AAA_Set3DParameterModulatorValue(AudioInstance*, int name, void* value);
+int fn_8013B0F0();
+AudioInstance* fn_8013B19C(int id);
+int fn_8013B368(AudioInstance*);
+int fn_8013B3B4(AudioInstance*);
+int fn_8013B4D0(AudioInstance*, int name, int value);
+int fn_8013B524(AudioInstance*, int name, float value, float time);
+int fn_8013B590(AudioInstance*, int name, float* value);
+int fn_8013B7F0(int);
+int fn_8013B83C(int);
+int fn_8013B910(int id);
+
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+void TriggerAllUniversalSoundLinks__5CGameFv(CGame*);
+int MicrophoneCount__6CLevelCFv(const CLevel*);
+void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
+int fn_801393D8(const char* text, const char* format, ...);     // sscanf
+
+void* sym_nw__19CGameClassAllocatorUi(unsigned int);
+CSoundsData* fn_80080D24(void*);
+void fn_80080D74(CSoundsData*, int);
+AudioInstance* fn_80080754(CSoundsData*, const CSoundInfo&);
+void fn_80081088(CSoundsData*, unsigned int material, int* low, int* high);
+CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
+CSoundList* fn_800811C4(CSoundsData*, int slot);
+int fn_8008131C(CSoundsData*, CSoundList*&, float);
+void fn_800822C8(CSoundsData*, CSoundList*);
+CSoundList* fn_80231024(SoundVector*, CSoundList*);
+void fn_80231134(SoundVector*, const CSoundList&);
+int IsSoundSuppressed__7CSoundsFv(CSoundsData*);
+int IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
+void FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(CSoundsData*, const CLevel*, AAA_SOURCE_3D_INFO&);
+
+CSoundInfo* fn_8007E9D4(CSoundInfo*);
+void fn_8007EA44(CSoundInfo*, const CSoundInfo&);
+void Update__7CSoundsFP5CGameP6CLevel(CSoundsData*, CGame*, CLevel*);
+int PlayAudioObject__13CSoundManagerFPvi(CSoundManager*, AudioInstance*, int);
+void sym_CSoundManager_StopAudioObject(CSoundManager*, AudioInstance*, float);
+void fn_8007EFF0(CSoundManager*, AudioInstance*);
+AudioInstance* fn_8007F0F4(CSoundsData*, const CSoundInfo&, CSoundList*& sound, int slot, int always);
+int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
+}
+inline CSoundInfo::CSoundInfo() { fn_8007E9D4(this); }
+inline CSoundList::CSoundList() {
+    audio = 0;
+    slot = -1;
+    hotPoint = -1;
+    state = 0;
+    distance = 20;
+    looped = 0;
+    offset.Zero();
 }
 
-inline int Argument0_fn_8007E7E4_In12::DoArgument0_fn_8007E7E4_In120() const {
-    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+// The class tables are linked from the retail data section, not emitted here.
+#pragma interface
+struct CPrismEdgedBlurFullscreenEffect : CFullscreenEffect {
+    int depth;                  // 36
+    x_bitmap* oldTarget;        // 40
+    float red, green, blue;     // 44
+    CPrismEdgedBlurFullscreenEffect();
+    ~CPrismEdgedBlurFullscreenEffect();
+    void PreRender();
+    void PostRender();
+    void Display();
+    void Clear();
+};
+struct CRadialBlurFullscreenEffect : CFullscreenEffect {
+    int depth;                  // 36
+    x_bitmap* oldTarget;        // 40
+    float red, green, blue;     // 44
+    CRadialBlurFullscreenEffect();
+    ~CRadialBlurFullscreenEffect();
+    void PreRender();
+    void PostRender();
+    void Display();
+    void Clear();
+};
+struct CSuckHoleFullscreenEffect : CFullscreenEffect {
+    int depth;                  // 36
+    x_bitmap* oldTarget;        // 40
+    Vec3* points;               // 44: a grid of 9 by 9
+    TexCoord* texCoords;        // 48
+    Color* colors;              // 52
+    Vec3* stripPoints;          // 56
+    TexCoord* stripTexCoords;   // 60
+    Color* stripColors;         // 64
+    Vec3* offsets;              // 68: from a point to the target
+    float* unknown72;           // 72
+    float* unknown76;           // 76
+    int unknown80;
+    int quadCount;              // 84
+    float unknown88;
+    float unknown92;
+    float unknown96;
+    float unknown100;
+    float unknown104;
+    Vec3 target;                // 108
+    int inward;                 // 120, INFERRED
+    int unknown124;
+    int unknown128;
+    int unknown132;
+    int unknown136;
+    CSuckHoleFullscreenEffect(float);
+    ~CSuckHoleFullscreenEffect();
+    void Reset();
+    void SetCoordinateTarget(float x, float y, int inward_);
+    void PreRender();
+    void PostRender();
+    void Set(int state_);
+    void Display();
+    void Clear();
+};
+struct Ripple {
+    float x, y;
+    float speedX;               // 8
+    float limitX;               // 12
+    float speedY;               // 16
+    float limitY;               // 20
+    float time;                 // 24
+};
+struct CWaterWarpFullscreenEffect : CFullscreenEffect {
+    int columns, rows;          // 36: squares
+    int pointColumns, pointRows; // 44
+    int pointCount;             // 52
+    float amount;               // 56
+    int quadCount;              // 60
+    Ripple* ripples;            // 64
+    int depth;                  // 68
+    x_bitmap* oldTarget;        // 72
+    Vec3* points;               // 76
+    TexCoord* texCoords;        // 80
+    Color* colors;              // 84
+    Vec3* stripPoints;          // 88
+    TexCoord* stripTexCoords;   // 92
+    Color* stripColors;         // 96
+    unsigned char red, green, blue; // 100
+    float speedScaleX;          // 104
+    float speedScaleY;          // 108
+    CWaterWarpFullscreenEffect();
+    ~CWaterWarpFullscreenEffect();
+    void PreRender();
+    void PostRender();
+    void Clear();
+    void Update();
+};
+
+inline float Length(const Vec3& v) { return x_sqrt__Ff(v.dot(v)); }
+inline float Absolute(float value) { return value < 0.0f ? -value : value; }
+
+// 0x8007C52C
+void CPrismEdgedBlurFullscreenEffect::Display() {
+    if (!isActive())
+        return;
+    int width = oldTarget->Width();
+    int height = oldTarget->Height();
+    unsigned char r = static_cast<unsigned char>(red * 255.0f);
+    unsigned char g = static_cast<unsigned char>(green * 255.0f);
+    unsigned char b = static_cast<unsigned char>(blue * 255.0f);
+    _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
+    fn_80011F2C(0x05555333);
+    if (_g_pFogManager)
+        _g_pFogManager->Disable();
+    ENG_SetFogLocked__Fi(lbl_802A4AF8);
+    float w = static_cast<float>(width);
+    float h = static_cast<float>(height);
+    float endW = w * 0.6f;
+    float endH = h * 0.6f;
+    float u0 = 0.0f, v0 = 0.0f, u1 = 1.0f, v1 = 1.0f;
+    float endU = 0.9f;
+    ScreenCamera* camera = _s_pPostProcessing__15CPostProcessing->camera;
+    if (camera) {
+        static Vec3 lastPosition;
+        static radian3 lastRotation;
+        Vec3 position = camera->position;
+        radian3 rotation;
+        GetRotations__6CActorCFP7radian3(camera, &rotation);
+        Vec3 move = position - lastPosition;
+        if (Length(move) > 0.25f) {
+            lbl_802A4B08 = 1;
+            if (lbl_802A4B04 > 0.1f)
+                lbl_802A4B04 -= 0.02666667f;
+            lastPosition = position;
+            lastRotation = rotation;
+        } else if (lbl_802A4B08 == 1) {
+            if (lbl_802A4B04 < 0.95f) {
+                lbl_802A4B04 += 0.006666667f;
+            } else {
+                lbl_802A4B04 = 0.95f;
+                lbl_802A4B08 = 0;
+            }
+        }
+    } else {
+        lbl_802A4B08 = 0;
+    }
+    int steps = 16;
+    float stepW = (endW - w) / static_cast<float>(steps);
+    float stepH = (endH - h) / static_cast<float>(steps);
+    float stepU = (1.0f - endU) / static_cast<float>(steps);
+    for (int i = 0; i < steps; ++i) {
+        float alpha = i > 0 ? (lbl_802A4B08 == 1 ? lbl_802A4B04 : i < steps - 1 ? 0.7f : 0.95f) : 1.0f;
+        fn_80012AD8(Color(r, g, b, static_cast<unsigned char>(alpha * 255.0f)), static_cast<float>(width) * 0.5f - w * 0.5f,
+                    static_cast<float>(height) * 0.5f - h * 0.5f, 1.0f, w, h, u0, v0, u1, v1);
+        w += stepW;
+        h += stepH;
+        u0 += stepU;
+        u1 -= stepU;
+        v0 += stepU;
+        v1 -= stepU;
+    }
+    _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
+    fn_80011F2C(0x05533335);
 }
-inline int Argument0_fn_8007CB28_In12::DoArgument0_fn_8007CB28_In120() const {
-    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+
+// 0x8007CA94
+CPrismEdgedBlurFullscreenEffect::CPrismEdgedBlurFullscreenEffect()
+    : CFullscreenEffect(lbl_802A4B00), depth(0), oldTarget(0), red(1.0f), green(1.0f), blue(1.0f) {}
+
+// 0x8007CAF8
+CPrismEdgedBlurFullscreenEffect::~CPrismEdgedBlurFullscreenEffect() {}
+
+// 0x8007CB28
+void CPrismEdgedBlurFullscreenEffect::PreRender() {
+    if (isActive()) {
+        if (depth == 0 && users.empty()) {
+            oldTarget = fn_8000630C();
+            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+        }
+        ++depth;
+    }
 }
-inline int Argument0_fn_8007D1B8_In12::DoArgument0_fn_8007D1B8_In120() const {
-    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+
+// 0x8007CBA0
+void CPrismEdgedBlurFullscreenEffect::PostRender() {
+    if (isActive() && depth > 0) {
+        --depth;
+        if (depth == 0 && users.empty())
+            ENG_SetRenderTarget__FP8x_bitmap(oldTarget);
+    }
 }
-inline int Argument0_fn_8007CC04_In12::DoArgument0_fn_8007CC04_In120() const {
-    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+
+// 0x8007CC04
+void CPrismEdgedBlurFullscreenEffect::Clear() {
+    if (isActive() && depth > 0 && users.empty())
+        fn_80006318(1, 1);
 }
-inline void Argument0_fn_8007EA24_In4::DoArgument0_fn_8007EA24_In40(int value0, int value1, int value2) {
-    (this)->field0 = value0;
-    (this)->field4 = value1;
-    (this)->field8 = value2;
+
+// 0x8007CC5C: draws the screen eight times, turned a little further each time
+void CRadialBlurFullscreenEffect::Display() {
+    if (!isActive())
+        return;
+    unsigned char r = static_cast<unsigned char>(red * 255.0f);
+    unsigned char g = static_cast<unsigned char>(green * 255.0f);
+    unsigned char b = static_cast<unsigned char>(blue * 255.0f);
+    int width = oldTarget->Width();
+    int height = oldTarget->Height();
+    int halfWidth = width / 2;
+    int halfHeight = height / 2;
+    _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
+    fn_80011F2C(0x05555335);
+    if (_g_pFogManager)
+        _g_pFogManager->Disable();
+    ConstrainXY__15CSnapshotEffectFRiRi(1);
+    fn_800144DC(3);
+    ENG_SetFogLocked__Fi(lbl_802A4AF8);
+    Vec3 points[48];
+    Color colors[48];
+    TexCoord texCoords[48];
+    for (int i = 0; i < 8; ++i) {
+        int n = i * 6;
+        points[n].Set(-halfWidth, -halfHeight, 0.0f);
+        texCoords[n].Set(0.0f, 0.0f);
+        points[n + 1].Set(halfWidth, -halfHeight, 0.0f);
+        texCoords[n + 1].Set(1.0f, 0.0f);
+        points[n + 2].Set(halfWidth, halfHeight, 0.0f);
+        texCoords[n + 2].Set(1.0f, 1.0f);
+        points[n + 3].Set(halfWidth, halfHeight, 0.0f);
+        texCoords[n + 3].Set(1.0f, 1.0f);
+        points[n + 4].Set(-halfWidth, halfHeight, 0.0f);
+        texCoords[n + 4].Set(0.0f, 1.0f);
+        points[n + 5].Set(-halfWidth, -halfHeight, 0.0f);
+        texCoords[n + 5].Set(0.0f, 0.0f);
+        float angle = i * 0.125f * 6.0f - 3.0f;
+        for (int j = 0; j < 6; ++j) {
+            float sine, cosine;
+            x_sincos__FfRfRf(angle * 0.01745329f, sine, cosine);
+            float x = points[n + j].x;
+            float y = points[n + j].y;
+            points[n + j].x = x * cosine - y * sine;
+            points[n + j].y = y * cosine + x * sine;
+            points[n + j].x += halfWidth;
+            points[n + j].y += halfHeight;
+            colors[n + j].Set(r, g, b, 64);
+        }
+    }
+    fn_80013DC0(48, points, colors, texCoords, 0, 1);
 }
-inline int Argument0_fn_8007D294_In12::DoArgument0_fn_8007D294_In120() const {
-    return static_cast<unsigned int>((this)->field8) <= (this)->field4;
+
+// 0x8007D124
+CRadialBlurFullscreenEffect::CRadialBlurFullscreenEffect()
+    : CFullscreenEffect(lbl_802A4B10), depth(0), oldTarget(0), red(1.0f), green(1.0f), blue(1.0f) {}
+
+// 0x8007D188
+CRadialBlurFullscreenEffect::~CRadialBlurFullscreenEffect() {}
+
+// 0x8007D1B8
+void CRadialBlurFullscreenEffect::PreRender() {
+    if (isActive()) {
+        if (depth == 0 && users.empty()) {
+            oldTarget = fn_8000630C();
+            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+        }
+        ++depth;
+    }
+}
+
+// 0x8007D230
+void CRadialBlurFullscreenEffect::PostRender() {
+    if (isActive() && depth > 0) {
+        --depth;
+        if (depth == 0 && users.empty())
+            ENG_SetRenderTarget__FP8x_bitmap(oldTarget);
+    }
+}
+
+// 0x8007D294
+void CRadialBlurFullscreenEffect::Clear() {
+    if (isActive() && depth > 0 && users.empty())
+        fn_80006318(1, 1);
+}
+
+// 0x8007D2EC
+CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
+    : CFullscreenEffect(lbl_802A4B18), depth(0), oldTarget(0), quadCount(64), unknown88(number), unknown92(0.0f), unknown96(0.0f),
+      unknown100(1.0f), unknown104(0.0f), inward(0), unknown124(1), unknown128(1), unknown136(0) {
+    points = new Vec3[81];
+    offsets = new Vec3[81];
+    texCoords = new TexCoord[81];
+    colors = new Color[81];
+    stripPoints = new Vec3[quadCount * 6];
+    stripTexCoords = new TexCoord[quadCount * 6];
+    stripColors = new Color[quadCount * 6];
+    unknown72 = new float[81];
+    unknown76 = new float[81];
+    x_bitmap* screen = fn_8000630C();
+    float width = screen->Width();
+    float height = screen->Height();
+    Vec3 corner(0.0f, 0.0f, 1.0f);
+    Vec3 center(width * 0.5f, height * 0.5f, 1.0f);
+    float stepX = width * 0.125f;
+    float stepY = height * 0.125f;
+    float y = 0.0f;
+    float v = 0.0f;
+    for (int i = 0; i < 9; ++i) {
+        float x = 0.0f;
+        float u = 0.0f;
+        for (int j = 0; j < 9; ++j) {
+            points[i * 9 + j].x = x;
+            points[i * 9 + j].y = y;
+            points[i * 9 + j].z = 1.0f;
+            texCoords[i * 9 + j].u = u;
+            texCoords[i * 9 + j].v = v;
+            colors[i * 9 + j].r = 255;
+            colors[i * 9 + j].g = 255;
+            colors[i * 9 + j].b = 255;
+            colors[i * 9 + j].a = 255;
+            x += stepX;
+            u += 0.125f;
+        }
+        y += stepY;
+        v += 0.125f;
+    }
+    SetCoordinateTarget(width * 0.5f, height * 0.5f, 1);
+    unknown96 = 4.5f;
+}
+
+// 0x8007D648
+void CSuckHoleFullscreenEffect::Reset() {
+    x_bitmap* screen = fn_8000630C();
+    float width = screen->Width();
+    float height = screen->Height();
+    float radius = x_sqrt__Ff(width * width + height * height) * 0.5f;
+    for (int i = 0; i < 9; ++i) {
+        for (int j = 0; j < 9; ++j) {
+            if (inward == 0) {
+                unknown72[i * 9 + j] = 0.0f;
+                unknown76[i * 9 + j] = Length(offsets[i * 9 + j]) / radius;
+                unknown76[i * 9 + j] += (1.0f - Length(offsets[i * 9 + j]) / radius) * 0.5f;
+            } else {
+                unknown72[i * 9 + j] = 1.0f;
+                unknown76[i * 9 + j] = -(1.0f - Length(offsets[i * 9 + j]) / radius);
+                unknown76[i * 9 + j] += -(Length(offsets[i * 9 + j]) / radius) * 0.5f;
+            }
+        }
+    }
+    unknown136 = 0;
+    unknown96 = 2.5f;
+    unknown104 = 0.0f;
+    unknown124 = 1;
+    unknown92 = 0.0f;
+}
+
+// 0x8007D890
+CSuckHoleFullscreenEffect::~CSuckHoleFullscreenEffect() {
+    if (points) {
+        delete[] points;
+        points = 0;
+        delete[] texCoords;
+        texCoords = 0;
+        delete[] colors;
+        colors = 0;
+        delete[] stripPoints;
+        stripPoints = 0;
+        delete[] stripTexCoords;
+        stripTexCoords = 0;
+        delete[] stripColors;
+        stripColors = 0;
+    }
+    if (offsets) {
+        delete[] offsets;
+        offsets = 0;
+        delete[] unknown72;
+        unknown72 = 0;
+        delete[] unknown76;
+        unknown76 = 0;
+    }
+}
+
+// 0x8007D990
+void CSuckHoleFullscreenEffect::PreRender() {
+    if (isActive()) {
+        if (depth == 0 && unknown128 == 0) {
+            oldTarget = fn_8000630C();
+            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+            fn_80006318(1, 1);
+            view screen;
+            screen = _s_pPostProcessing__15CPostProcessing->camera->View();
+            screen.SetViewport(0, 0, lbl_802A4AF8->Width(), lbl_802A4AF8->Height());
+            _s_pPostProcessing__15CPostProcessing->camera->cameraView = screen;
+        }
+        ++depth;
+    }
+}
+
+// 0x8007DB9C
+void CSuckHoleFullscreenEffect::PostRender() {
+    if (isActive()) {
+        if (depth > 0) {
+            --depth;
+            if (depth == 0 && unknown128 == 0) {
+                ENG_SetRenderTarget__FP8x_bitmap(oldTarget);
+                view screen;
+                screen = _s_pPostProcessing__15CPostProcessing->camera->View();
+                screen.SetViewport(0, 0, oldTarget->Width(), oldTarget->Height());
+                _s_pPostProcessing__15CPostProcessing->camera->cameraView = screen;
+            }
+        }
+        if (unknown128 != unknown124) {
+            unknown128 = unknown124;
+            unknown132 = 1;
+        }
+    }
+}
+
+// 0x8007DDA8
+void CSuckHoleFullscreenEffect::Set(int state_) { state = state_; }
+
+// 0x8007DDB0
+void CSuckHoleFullscreenEffect::SetCoordinateTarget(float x, float y, int inward_) {
+    target.x = x;
+    target.y = y;
+    target.z = 1.0f;
+    inward = inward_;
+    for (int i = 0; i < 9; ++i) {
+        for (int j = 0; j < 9; ++j) {
+            offsets[i * 9 + j].x = target.x - points[i * 9 + j].x;
+            offsets[i * 9 + j].y = target.y - points[i * 9 + j].y;
+            offsets[i * 9 + j].z = target.z - points[i * 9 + j].z;
+        }
+    }
+    Reset();
+}
+
+// 0x8007DE68
+void CSuckHoleFullscreenEffect::Display() {}
+
+// 0x8007DE6C
+void CSuckHoleFullscreenEffect::Clear() {}
+
+// 0x8007DE70
+CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
+    : CFullscreenEffect(lbl_802A4B20), columns(3), rows(3), pointColumns(4), pointRows(4), pointCount(16), amount(0.03f), quadCount(9),
+      depth(0), oldTarget(0), red(64), green(128), blue(255), speedScaleX(0.5f), speedScaleY(0.5f) {
+    x_srand(static_cast<unsigned int>(x_GetTime__Fv()));
+    int count = pointColumns * pointRows;
+    ripples = new Ripple[count];
+    while (count--) {
+        ripples[count].limitX = x_frand__Fff(0.0f, 3.141593f);
+        ripples[count].limitY = x_frand__Fff(amount * 0.5f, amount);
+        ripples[count].x = x_frand__Fff(-ripples[count].limitX, ripples[count].limitX);
+        ripples[count].y = x_frand__Fff(-ripples[count].limitY, ripples[count].limitY);
+        ripples[count].speedX = x_frand__Fff(-ripples[count].limitX, ripples[count].limitX) * speedScaleX;
+        ripples[count].speedY = x_frand__Fff(-ripples[count].limitY, ripples[count].limitY) * speedScaleY;
+        ripples[count].time = 0.0f;
+    }
+    points = new Vec3[pointCount];
+    texCoords = new TexCoord[pointCount];
+    colors = new Color[pointCount];
+    stripPoints = new Vec3[quadCount * 6];
+    stripTexCoords = new TexCoord[quadCount * 6];
+    stripColors = new Color[quadCount * 6];
+}
+
+// 0x8007E188
+void CWaterWarpFullscreenEffect::PreRender() {
+    if (isActive()) {
+        if (depth == 0 && users.empty()) {
+            oldTarget = fn_8000630C();
+            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+            view screen;
+            screen = _s_pPostProcessing__15CPostProcessing->camera->View();
+            screen.SetViewport(0, 0, lbl_802A4AF8->Width(), lbl_802A4AF8->Height());
+            _s_pPostProcessing__15CPostProcessing->camera->cameraView = screen;
+        }
+        ++depth;
+    }
+}
+
+// 0x8007E390
+void CWaterWarpFullscreenEffect::PostRender() {
+    if (isActive() && depth > 0) {
+        --depth;
+        if (depth == 0 && users.empty()) {
+            ENG_SetRenderTarget__FP8x_bitmap(oldTarget);
+            view screen;
+            screen = _s_pPostProcessing__15CPostProcessing->camera->View();
+            screen.SetViewport(0, 0, oldTarget->Width(), oldTarget->Height());
+            _s_pPostProcessing__15CPostProcessing->camera->cameraView = screen;
+        }
+    }
+}
+
+// 0x8007E588: moves the ripples
+void CWaterWarpFullscreenEffect::Update() {
+    if (state == StateOn || !users.empty()) {
+        int count = (columns + 1) * (rows + 1);
+        while (count--) {
+            ripples[count].x += ripples[count].speedX * _g_Game->frameTime;
+            if (ripples[count].x > 6.283185f)
+                ripples[count].x -= 6.283185f;
+            else if (ripples[count].x < -6.283185f)
+                ripples[count].x += 6.283185f;
+            ripples[count].y += ripples[count].speedY * ripples[count].time * _g_Game->frameTime;
+            if (ripples[count].time < 1.0f) {
+                ripples[count].time += _g_Game->frameTime;
+                if (ripples[count].time < 1.0f)     // the original is wrong here: the time jumps to 1 at once
+                    ripples[count].time = 1.0f;
+            }
+            if (Absolute(ripples[count].y) >= ripples[count].limitY) {
+                ripples[count].speedY = -ripples[count].speedY;
+                ripples[count].time = 0.0f;
+                ripples[count].y = ripples[count].y > 0.0f ? ripples[count].limitY : -ripples[count].limitY;
+            }
+        }
+    }
+}
+
+// 0x8007E70C
+CWaterWarpFullscreenEffect::~CWaterWarpFullscreenEffect() {
+    if (ripples) {
+        delete[] ripples;
+        ripples = 0;
+    }
+    if (points) {
+        delete[] points;
+        points = 0;
+        delete[] texCoords;
+        texCoords = 0;
+        delete[] colors;
+        colors = 0;
+        delete[] stripPoints;
+        stripPoints = 0;
+        delete[] stripTexCoords;
+        stripTexCoords = 0;
+        delete[] stripColors;
+        stripColors = 0;
+    }
+}
+
+// 0x8007E7E4
+void CWaterWarpFullscreenEffect::Clear() {
+    if (isActive() && depth > 0 && users.empty())
+        fn_80006318(0, 1);
+}
+
+struct String {
+    char* data;
+    String() : data(static_cast<char*>(m_EmptyData__Q25x_std6string)) {}
+    String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
+    ~String() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete();
+    }
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+    String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
+    unsigned int find(const char* text, unsigned int from) const __asm__("find__Q25x_std6stringCFPCcUi");
+    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const { return String(*this, from, count); }
+    const char* c_str() const { return data; }
+};
+
+inline int HasSounds(const CSoundManager* self) { return self->sounds != 0; }
+inline void UseHeap(unsigned int heap) { ignore_arena_count__FRCUi(heap); }
+
+extern "C" {
+// 0x8007E83C: reads "S=sound V=variance,value V=..."
+int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
+    int read = 0;
+    if (!text || !*text) {
+        self->id = -1;
+        read = 1;
+    } else {
+        int id, unused;
+        if (fn_801393D8(text, "S=%d", &id, &unused) > 0) {
+            self->id = id;
+            String rest;
+            rest = text;
+            read = 1;
+            int from = 0;
+            for (;;) {
+                int at = rest.find("V=", from);
+                if (at == -1)
+                    break;
+                rest = rest.substr(at);
+                int variance, value;
+                if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, &unused) > 0) {
+                    ++from;
+                    self->variances[self->varianceCount].id = variance;
+                    self->variances[self->varianceCount].value = value;
+                    ++self->varianceCount;
+                }
+            }
+        }
+    }
+    return read;
+}
+
+// 0x8007E9D4: constructor
+CSoundInfo* fn_8007E9D4(CSoundInfo* self) {
+    self->id = -1;
+    for (int i = 0; i < 4; ++i) {
+        self->variances[i].id = -1;
+        self->variances[i].value = -1;
+    }
+    self->varianceCount = 0;
+    self->position.Zero();
+    return self;
+}
+
+// 0x8007EA24: SetPosition
+void fn_8007EA24(CSoundInfo* self, const Vec3& position) { self->position = position; }
+
+// 0x8007EA44: Copy
+void fn_8007EA44(CSoundInfo* self, const CSoundInfo& other) {
+    self->id = other.id;
+    self->position = other.position;
+    self->varianceCount = other.varianceCount;
+    for (int i = 0; i < self->varianceCount; ++i) {
+        self->variances[i].id = other.variances[i].id;
+        self->variances[i].value = other.variances[i].value;
+    }
+}
+
+// 0x8007EABC: constructor
+CSoundManager* fn_8007EABC(CSoundManager* self) {
+    self->sounds = 0;
+    self->heap = 1;
+    CSoundsData* sounds = fn_80080D24(sym_nw__19CGameClassAllocatorUi(24));
+    if (self->sounds)
+        fn_80080D74(self->sounds, 3);
+    self->enabled = 0;
+    self->sounds = sounds;
+    self->frame = 0;
+    return self;
+}
+
+// 0x8007EB28: destructor
+void fn_8007EB28(CSoundManager* self, int flags) {
+    UseHeap(self->heap);
+    if (self->sounds)
+        fn_80080D74(self->sounds, 3);
+    if (flags & 1)
+        operator delete(self);
+}
+
+// 0x8007EB88
+void fn_8007EB88() { fn_8013B0F0(); }
+
+// INFERRED: limits of the audio driver
+struct AudioSettings {
+    int voices;             // 0
+    int streams;            // 4
+    int unknown8;
+    int size12;
+    int unknown16;
+    int size20;
+    int unknown24;
+    int size28;
+    int unknown32;
+};
+// 0x8007EBA8: Initialize
+void fn_8007EBA8(CSoundManager* self, const char* path) {
+    AudioSettings settings;
+    settings.voices = 36;
+    settings.streams = 25;
+    settings.unknown8 = 0;
+    settings.size12 = 4096;
+    settings.unknown16 = 0;
+    settings.size20 = 4096;
+    settings.unknown24 = 0;
+    settings.size28 = 4096;
+    settings.unknown32 = 1;
+    if (AAA_Initialize(path, 44100, 20.0f, 0, &settings) == 0)
+        self->enabled = 1;
+}
+
+// 0x8007EC34
+void fn_8007EC34(CSoundManager*, int value) { fn_8013B7F0(value); }
+
+// 0x8007EC58
+void fn_8007EC58(CSoundManager*, const char* path) { AAA_InitializeHelperAppPath(path); }
+
+// 0x8007EC7C
+void Tick__13CSoundManagerFv(CSoundManager* self) {
+    if (self->enabled == 1) {
+        UseHeap(self->heap);
+        AAA_AudioDriverTick();
+        UseHeap(self->heap);
+        if (HasSounds(self))
+            TriggerAllUniversalSoundLinks__5CGameFv(_g_Game);
+        self->frame = (self->frame + 1) % 4;
+    }
+}
+
+// 0x8007ED24
+void Update__13CSoundManagerFP5CGameP6CLevel(CSoundManager* self, CGame* game, CLevel* level) {
+    UseHeap(self->heap);
+    Update__7CSoundsFP5CGameP6CLevel(self->sounds, game, level);
+    UseHeap(self->heap);
+}
+
+// 0x8007ED84: CleanupAfterLevelDeletion
+void fn_8007ED84(CSoundManager* self) {
+    if (self->enabled == 1) {
+        UseHeap(self->heap);
+        for (int i = 0; i < 100; ++i)
+            AAA_AudioDriverTick();
+        UseHeap(self->heap);
+    }
+}
+
+// 0x8007EDEC
+AudioInstance* LoadAudioObject__13CSoundManagerFi(CSoundManager* self, int id, int now) {
+    UseHeap(self->heap);
+    if (fn_8013B910(id) == 0 && now == 0)
+        fn_8013B83C(1);
+    else
+        fn_8013B83C(0);
+    AudioInstance* audio = fn_8013B19C(id);
+    fn_8013B83C(1);
+    UseHeap(self->heap);
+    return audio;
+}
+
+// 0x8007EE80
+int PlayAudioObject__13CSoundManagerFPvi(CSoundManager* self, AudioInstance* audio, int count) {
+    UseHeap(self->heap);
+    int result = AAA_PlayAudioObject(audio, count);
+    UseHeap(self->heap);
+    return result;
+}
+
+// 0x8007EEE4: PauseAudioObject
+void fn_8007EEE4(CSoundManager* self, AudioInstance* audio) {
+    UseHeap(self->heap);
+    fn_8013B368(audio);
+    UseHeap(self->heap);
+}
+
+// 0x8007EF38: ResumeAudioObject
+void fn_8007EF38(CSoundManager* self, AudioInstance* audio) {
+    UseHeap(self->heap);
+    fn_8013B3B4(audio);
+    UseHeap(self->heap);
+}
+
+// 0x8007EF8C
+void sym_CSoundManager_StopAudioObject(CSoundManager* self, AudioInstance* audio, float time) {
+    UseHeap(self->heap);
+    AAA_StopAudioObject(audio, time);
+    UseHeap(self->heap);
+}
+
+// 0x8007EFF0: FreeAudioObject
+void fn_8007EFF0(CSoundManager* self, AudioInstance* audio) {
+    UseHeap(self->heap);
+    AAA_FreeAudioObject(audio);
+    UseHeap(self->heap);
+}
+
+// 0x8007F044
+void sym_CSoundManager_PauseAll(CSoundManager* self) {
+    UseHeap(self->heap);
+    if (self->enabled == 1)
+        AAA_PauseAll();
+    UseHeap(self->heap);
+}
+
+// 0x8007F09C
+void sym_CSoundManager_ResumeAll(CSoundManager* self) {
+    UseHeap(self->heap);
+    if (self->enabled == 1)
+        AAA_ResumeAll();
+    UseHeap(self->heap);
+}
+
+// 0x8007F0F4: LoadSound
+AudioInstance* fn_8007F0F4(CSoundsData* self, const CSoundInfo& info, CSoundList*& sound, int slot, int always) {
+    if (!_g_Game->soundManager->enabled)
+        return 0;
+    if (info.id == -1) {
+        LogWarning__5CGameFPCce(_g_Game, "LoadSound: Invalid SoundId = -1");
+        return 0;
+    }
+    if (slot == 0)
+        sound = fn_80081184(self, info);
+    else
+        sound = fn_800811C4(self, slot);
+    AudioInstance* audio;
+    if (sound == self->sounds.end() || always == 0) {
+        CSoundList entry;
+        fn_8007EA44(&entry.info, info);
+        audio = fn_80080754(self, info);
+        entry.slot = slot;
+        entry.audio = audio;
+        if (!audio) {
+            if (lbl_802A4B28 > 0) {
+                --lbl_802A4B28;
+                LogWarning__5CGameFPCce(_g_Game, "LoadSound couldn't load sound");
+            }
+        } else {
+            fn_80231134(&self->sounds, entry);
+            sound = self->sounds.end() - 1;
+            AAA_OBJECTSTATUS status;
+            AAA_GetAudioObjectStatus(entry.audio, &status);
+            if (status.category == 2)
+                fn_8013B4D0(entry.audio, 2, _g_Game->language);
+        }
+    } else {
+        audio = sound->audio;
+    }
+    return audio;
+}
+
+// 0x8007F2B4: LoadSound
+AudioInstance* fn_8007F2B4(CSoundsData* self, const CSoundInfo& info, int slot, int always) {
+    CSoundList* sound = self->sounds.end();
+    if (!_g_Game->soundManager->enabled)
+        return 0;
+    if (slot == 0)
+        sound = fn_80081184(self, info);
+    else
+        sound = fn_800811C4(self, slot);
+    if (sound != self->sounds.end()) {
+        AAA_OBJECTSTATUS status;
+        AAA_GetAudioObjectStatus(sound->audio, &status);
+        if (status.type == 32) {
+            fn_8008131C(self, sound, -1.0f);
+            if (slot == 0)
+                sound = fn_80081184(self, info);
+            else
+                sound = fn_800811C4(self, slot);
+        }
+    }
+    if (slot != 0 && sound != self->sounds.end()) {
+        sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, 0.0f);
+        fn_8007EFF0(_g_Game->soundManager, sound->audio);
+        fn_80231024(&self->sounds, sound);
+    }
+    return fn_8007F0F4(self, info, sound, slot, always);
+}
+
+// 0x8007F418
+int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData* self, CSoundList*& sound, CLevel* level) {
+    int found = 0;
+    if (!_g_Game->soundManager->enabled)
+        return 0;
+    if (sound != self->sounds.end()) {
+        if (self->suppressed == 1 || (self->suppressed == 2 && sound->distance > 0)) {
+            if (sound->looped == 1)
+                sound->state = CSoundList::StateWaiting;
+        } else {
+            if (!level)
+                level = _g_Game->levels.top();
+            if (sound->distance <= 0) {
+                int result = PlayAudioObject__13CSoundManagerFPvi(_g_Game->soundManager, sound->audio, -200);
+                if (result < 0)
+                    LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
+                sound->state = CSoundList::StatePlaying;
+            } else if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
+                sound->state = CSoundList::StateTooFar;
+            } else if (sound->looped == 1) {
+                sound->state = CSoundList::StateWaiting;
+            } else {
+                sound->state = CSoundList::StatePlaying;
+            }
+        }
+        found = 1;
+    } else {
+        LogWarning__5CGameFPCce(_g_Game, "Trying to play sound %d that wasn't loaded.", sound->info.id);
+    }
+    return found;
+}
+
+// 0x8007F598: SetMaterialType
+int fn_8007F598(CSoundsData* self, CSoundList* sound, unsigned int material) {
+    int found = 0;
+    if (sound != self->sounds.end()) {
+        if (material) {
+            int low = 0;
+            int high = 0;
+            fn_80081088(self, material, &low, &high);
+            SoundVariance* variances = sound->info.variances;
+            fn_8013B4D0(sound->audio, variances[0].id, low);
+            fn_8013B4D0(sound->audio, variances[1].id, high);
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "no material type for SetMaterialType for sound: %d", sound->info.id);
+            SoundVariance* variances = sound->info.variances;
+            fn_8013B4D0(sound->audio, variances[0].id, 1);
+            fn_8013B4D0(sound->audio, variances[1].id, 1);
+        }
+        found = 1;
+    }
+    return found;
+}
+
+// 0x8007F668
+void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) {
+    CSoundList* sound = self->sounds.begin();
+    if (IsSoundSuppressed__7CSoundsFv(self) == 1)
+        return;
+    if (_g_Game->soundManager->enabled != 1)
+        return;
+    while (sound != self->sounds.end()) {
+        switch (sound->state) {
+        case CSoundList::StateTooFar:
+            if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
+                int result = PlayAudioObject__13CSoundManagerFPvi(_g_Game->soundManager, sound->audio, -200);
+                if (result < 0)
+                    LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
+                sound->state = CSoundList::StatePlaying;
+            }
+            break;
+        case CSoundList::StatePlaying: {
+            AAA_OBJECTSTATUS status;
+            AAA_GetAudioObjectStatus(sound->audio, &status);
+            if (status.isStopped) {
+                if (sound->looped == 1) {
+                    sound->state = CSoundList::StateWaiting;
+                } else {
+                    int slot = sound->slot;
+                    fn_800822C8(self, sound);
+                    if (slot) {
+                        SoundMessage message;
+                        message.type = 0;
+                        message.slot = slot;
+                        message.kind = 2;
+                        for (ActorIterator it(level->actors); it.valid(); ++it)
+                            (*it)->HandleMessage(40, 0, &message);
+                    }
+                    continue;
+                }
+            } else {
+                if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                    && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 0) {
+                    sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
+                    sound->state = CSoundList::StateWaiting;
+                }
+                if (MicrophoneCount__6CLevelCFv(level) > 1) {
+                    Vec3 position = sound->info.position;
+                    AAA_SOURCE_3D_INFO source;
+                    source.position.Set(position.x, position.y, position.z);
+                    source.velocity.Set(0.0f, 0.0f, 0.0f);
+                    FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, level, source);
+                    AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
+                }
+            }
+            break;
+        }
+        case CSoundList::StateWaiting:
+            if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1)
+                PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level);
+            break;
+        }
+        ++sound;
+    }
+}
+
+// 0x8007F9A8: Update
+void fn_8007F9A8(CSoundsData* self, CLevel* level) {
+    if (IsSoundSuppressed__7CSoundsFv(self) == 1)
+        return;
+    CSoundList* sound = self->sounds.begin();
+    if (_g_Game->soundManager->enabled != 1)
+        return;
+    while (sound != self->sounds.end()) {
+        switch (sound->state) {
+        case CSoundList::StateTooFar:
+            if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
+                int result = PlayAudioObject__13CSoundManagerFPvi(_g_Game->soundManager, sound->audio, -200);
+                if (result < 0)
+                    LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
+                sound->state = CSoundList::StatePlaying;
+            }
+            break;
+        case CSoundList::StatePlaying: {
+            AAA_OBJECTSTATUS status;
+            AAA_GetAudioObjectStatus(sound->audio, &status);
+            if (status.isStopped) {
+                if (sound->looped == 1) {
+                    sound->state = CSoundList::StateWaiting;
+                } else {
+                    int slot = sound->slot;
+                    fn_800822C8(self, sound);
+                    if (slot) {
+                        SoundMessage message;
+                        message.type = 0;
+                        message.slot = slot;
+                        message.kind = 1;
+                        for (ActorIterator it(level->actors); it.valid(); ++it)
+                            (*it)->HandleMessage(40, 0, &message);
+                    }
+                    continue;
+                }
+            } else {
+                if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                    && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 0) {
+                    sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, 1.0f);
+                    sound->state = CSoundList::StateWaiting;
+                }
+                if (MicrophoneCount__6CLevelCFv(level) > 1) {
+                    Vec3 position = sound->info.position;
+                    AAA_SOURCE_3D_INFO source;
+                    source.position.Set(position.x, position.y, position.z);
+                    source.velocity.Set(0.0f, 0.0f, 0.0f);
+                    FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, level, source);
+                    AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
+                }
+            }
+            break;
+        }
+        case CSoundList::StateWaiting:
+            if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1)
+                PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level);
+            break;
+        }
+        ++sound;
+    }
+}
+
+// 0x8007FCD4
+void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicrophone*, CActor* actor) {
+    if (self->sounds.size() == 0)
+        return;
+    if (IsSoundSuppressed__7CSoundsFv(self) == 1)
+        return;
+    if (_g_Game->soundManager->enabled != 1)
+        return;
+    CSoundList* sound = self->sounds.begin();
+    while (sound != self->sounds.end()) {
+        switch (sound->state) {
+        case CSoundList::StateTooFar:
+            if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level) == 1) {
+                int result = PlayAudioObject__13CSoundManagerFPvi(_g_Game->soundManager, sound->audio, -200);
+                if (result < 0)
+                    LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
+                sound->state = CSoundList::StatePlaying;
+            }
+            break;
+        case CSoundList::StatePlaying: {
+            AAA_SOURCE_3D_INFO source;
+            AAA_OBJECTSTATUS status;
+            AAA_GetAudioObjectStatus(sound->audio, &status);
+            if (status.isStopped) {
+                if (sound->looped == 1) {
+                    sound->state = CSoundList::StateWaiting;
+                } else {
+                    int slot = sound->slot;
+                    fn_800822C8(self, sound);
+                    if (slot) {
+                        SoundMessage message;
+                        message.type = 0;
+                        message.slot = slot;
+                        message.kind = 0;
+                        actor->HandleMessage(40, 0, &message);
+                    }
+                    continue;
+                }
+            } else if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                       && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level) == 0) {
+                sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
+                sound->state = CSoundList::StateWaiting;
+            } else {
+                if (sound->hotPoint != -1) {
+                    matrix4 place;
+                    GetHotPoint__6CActorCFiR7matrix4(actor, sound->hotPoint, place);
+                    Vec3 position = place.T();
+                    source.position.Set(position.x, position.y, position.z);
+                } else {
+                    source.position.x = actor->position.x + sound->offset.x;
+                    source.position.y = actor->position.y + sound->offset.y;
+                    source.position.z = actor->position.z + sound->offset.z;
+                }
+                source.velocity.x = actor->Velocity().x;
+                source.velocity.y = actor->Velocity().y;
+                source.velocity.z = actor->Velocity().z;
+                if (MicrophoneCount__6CLevelCFv(actor->level) > 1)
+                    FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, actor->level, source);
+                AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
+                AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
+            }
+            break;
+        }
+        case CSoundList::StateWaiting:
+            if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level) == 1)
+                PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level);
+            break;
+        }
+        ++sound;
+    }
+}
+}
+
+inline void StopAndErase(CSoundsData* self, CSoundList*& sound, float time) {
+    if (sound != self->sounds.end()) {
+        sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, time);
+        fn_8007EFF0(_g_Game->soundManager, sound->audio);
+        sound = fn_80231024(&self->sounds, sound);
+    }
 }
 
 extern "C" {
-void fn_8007C52C() {
-    // not written yet
-}
-
-void fn_8007CA94() {
-    // not written yet
-}
-
-void fn_8007CAF8(Argument0_fn_8007CAF8* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802A9FB0);
-    fn_8007BCE4(argument0, argument1);
-}
-
-void fn_8007CB28(Argument0_fn_8007CB28* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1) {
-        if ((argument0->field36 == 0) && argument0->field12.DoArgument0_fn_8007CB28_In120()) {
-            argument0->field40 = fn_8000630C();
-            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+// 0x8008004C: Update
+void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* particle) {
+    if (self->sounds.size() == 0)
+        return;
+    if (!microphone)
+        return;
+    if (IsSoundSuppressed__7CSoundsFv(self) == 1)
+        return;
+    if (_g_Game->soundManager->enabled != 1)
+        return;
+    CSoundList* sound = self->sounds.begin();
+    while (sound != self->sounds.end()) {
+        switch (sound->state) {
+        case CSoundList::StateTooFar:
+            if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, microphone->level) == 1) {
+                int result = PlayAudioObject__13CSoundManagerFPvi(_g_Game->soundManager, sound->audio, -200);
+                if (result < 0)
+                    LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
+                sound->state = CSoundList::StatePlaying;
+            }
+            break;
+        case CSoundList::StatePlaying: {
+            AAA_SOURCE_3D_INFO source;
+            AAA_OBJECTSTATUS status;
+            AAA_GetAudioObjectStatus(sound->audio, &status);
+            if (status.isStopped) {
+                if (sound->looped == 1) {
+                    sound->state = CSoundList::StateWaiting;
+                } else if (status.flags & 2) {
+                    StopAndErase(self, sound, -1.0f);
+                    continue;
+                } else {
+                    sound->state = CSoundList::StateStopped;
+                }
+            } else {
+                if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                    && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, microphone->level) == 0) {
+                    sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
+                    sound->state = CSoundList::StateWaiting;
+                }
+                Vec3 position = particle->position;
+                source.position.x = position.x + sound->offset.x;
+                source.position.y = position.y + sound->offset.y;
+                source.position.z = position.z + sound->offset.z;
+                source.velocity.Set(particle->velocity.x, particle->velocity.y, particle->velocity.z);
+                AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
+                AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
+            }
+            break;
         }
-        argument0->field36 = argument0->field36 + 1;
+        case CSoundList::StateWaiting:
+            if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, microphone->level) == 1)
+                PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, microphone->level);
+            break;
+        }
+        ++sound;
     }
 }
 
-void fn_8007CBA0() {
-    // not written yet
-}
-
-void fn_8007CC04(Argument0_fn_8007CC04* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1 && argument0->field36 > 0 && argument0->field12.DoArgument0_fn_8007CC04_In120()) {
-        fn_80006318(1, 1);
+// 0x80080388: Volume
+int fn_80080388(CSoundsData*, CSoundList* sound, int relative, float volume, float time) {
+    float value;
+    if (relative == 1) {
+        if (fn_8013B590(sound->audio, 0, &value) == 0) {
+            value += volume;
+            if (value > 1.0f)
+                value = 1.0f;
+            else if (value < -1.0f)
+                value = -1.0f;
+            if (fn_8013B524(sound->audio, 0, value, time) != 0)
+                LogWarning__5CGameFPCce(_g_Game, "Volume failed to set modulator.");
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "Volume failed to get modulator.");
+        }
+    } else {
+        value = volume;
+        if (value > 1.0f)
+            value = 1.0f;
+        else if (value < 0.0f)
+            value = 0.0f;
+        if (fn_8013B524(sound->audio, 0, value, time) != 0)
+            LogWarning__5CGameFPCce(_g_Game, "Volume failed to set modulator.");
     }
+    return 1;
 }
 
-void fn_8007CC5C() {
-    // not written yet
-}
-
-void fn_8007D124() {
-    // not written yet
-}
-
-void fn_8007D188(Argument0_fn_8007D188* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802AA000);
-    fn_8007BCE4(argument0, argument1);
-}
-
-void fn_8007D1B8(Argument0_fn_8007D1B8* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1) {
-        if ((argument0->field36 == 0) && argument0->field12.DoArgument0_fn_8007D1B8_In120()) {
-            argument0->field40 = fn_8000630C();
-            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+// 0x800804CC: Pan
+int fn_800804CC(CSoundsData*, CSoundList* sound, int relative, float pan, float time) {
+    float value;
+    if (relative == 1) {
+        if (fn_8013B590(sound->audio, 1, &value) == 0) {
+            value += pan;
+            if (value > 1.0f)
+                value = 1.0f;
+            else if (value < -1.0f)
+                value = -1.0f;
+            if (fn_8013B524(sound->audio, 1, value, time) != 0)
+                LogWarning__5CGameFPCce(_g_Game, "Pan failed to set modulator.");
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, "Pan failed to get modulator.");
         }
-        argument0->field36 = argument0->field36 + 1;
+    } else {
+        value = pan;
+        if (value > 1.0f)
+            value = 1.0f;
+        else if (value < -1.0f)
+            value = -1.0f;
+        if (fn_8013B524(sound->audio, 1, value, time) != 0)
+            LogWarning__5CGameFPCce(_g_Game, "Pan failed to set modulator.");
     }
-}
-
-void fn_8007D230() {
-    // not written yet
-}
-
-void fn_8007D294(Argument0_fn_8007D294* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1 && argument0->field36 > 0 && argument0->field12.DoArgument0_fn_8007D294_In120()) {
-        fn_80006318(1, 1);
-    }
-}
-
-void fn_8007D2EC() {
-    // not written yet
-}
-
-void fn_8007D648() {
-    // not written yet
-}
-
-void fn_8007D890(Argument0_fn_8007D890* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802AA050);
-    if (argument0->field44 != 0) {
-        operator delete[](reinterpret_cast<void*>(argument0->field44));
-        argument0->field44 = 0;
-        if (argument0->field48 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field48));
-        }
-        argument0->field48 = 0;
-        if (argument0->field52 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field52));
-        }
-        argument0->field52 = 0;
-        if (argument0->field56 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field56));
-        }
-        argument0->field56 = 0;
-        if (argument0->field60 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field60));
-        }
-        argument0->field60 = 0;
-        if (argument0->field64 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field64));
-        }
-        argument0->field64 = 0;
-    }
-    if (argument0->field68 != 0) {
-        operator delete[](reinterpret_cast<void*>(argument0->field68));
-        argument0->field68 = 0;
-        if (argument0->field72 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field72));
-        }
-        argument0->field72 = 0;
-        if (argument0->field76 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field76));
-        }
-        argument0->field76 = 0;
-    }
-    fn_8007BCE4(argument0, argument1);
-}
-
-void fn_8007D990() {
-    // not written yet
-}
-
-void fn_8007DB9C() {
-    // not written yet
-}
-
-void fn_8007DDA8(Argument0_fn_8007DDA8* argument0, int argument1) {
-    argument0->field8 = argument1;
-}
-
-void fn_8007DDB0() {
-    // not written yet
-}
-
-void fn_8007DE68() {
-}
-
-void fn_8007DE6C() {
-}
-
-void fn_8007DE70() {
-    // not written yet
-}
-
-void fn_8007E188() {
-    // not written yet
-}
-
-void fn_8007E390() {
-    // not written yet
-}
-
-void fn_8007E588() {
-    // not written yet
-}
-
-void fn_8007E70C(Argument0_fn_8007E70C* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802AA0A0);
-    if (argument0->field64 != 0) {
-        operator delete[](reinterpret_cast<void*>(argument0->field64));
-        argument0->field64 = 0;
-    }
-    if (argument0->field76 != 0) {
-        operator delete[](reinterpret_cast<void*>(argument0->field76));
-        argument0->field76 = 0;
-        if (argument0->field80 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field80));
-        }
-        argument0->field80 = 0;
-        if (argument0->field84 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field84));
-        }
-        argument0->field84 = 0;
-        if (argument0->field88 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field88));
-        }
-        argument0->field88 = 0;
-        if (argument0->field92 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field92));
-        }
-        argument0->field92 = 0;
-        if (argument0->field96 != 0) {
-            operator delete[](reinterpret_cast<void*>(argument0->field96));
-        }
-        argument0->field96 = 0;
-    }
-    fn_8007BCE4(argument0, argument1);
-}
-
-void fn_8007E7E4(Argument0_fn_8007E7E4* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) <= 1 && argument0->field68 > 0 && argument0->field12.DoArgument0_fn_8007E7E4_In120()) {
-        fn_80006318(0, 1);
-    }
-}
-
-void sym_CSoundInfo_Parse() {
-    // not written yet
-}
-
-void fn_8007E9D4() {
-    // not written yet
-}
-
-void fn_8007EA24(int argument0, Argument1_fn_8007EA24* argument1) {
-    reinterpret_cast<Argument0_fn_8007EA24*>(argument0)->field4.DoArgument0_fn_8007EA24_In40(argument1->field0, argument1->field4, argument1->field8);
-}
-
-void fn_8007EA44() {
-    // not written yet
-}
-
-int fn_8007EABC(Argument0_fn_8007EABC* argument0) {
-    argument0->field0 = 0;
-    argument0->field8 = 1;
-    int value28 = sym_nw__19CGameClassAllocatorUi(24);
-    int value2c = fn_80080D24(value28);
-    if (argument0->field0 != 0) {
-        fn_80080D74(argument0->field0, 3);
-    }
-    argument0->field5 = 0;
-    argument0->field0 = value2c;
-    argument0->field4 = 0;
-    return reinterpret_cast<int>(argument0);
-}
-
-void fn_8007EB28(Argument0_fn_8007EB28* argument0, int argument1) {
-    Local8_fn_8007EB28 local8;
-    local8.field0 = argument0->field8;
-    ignore_arena_count__FRCUi(&local8);
-    if (argument0->field0 != 0) {
-        fn_80080D74(argument0->field0, 3);
-    }
-    if ((argument1 & 1) != 0) {
-        operator delete(argument0);
-    }
-}
-
-void fn_8007EB88() {
-    fn_8013B0F0();
-}
-
-void fn_8007EBA8() {
-    // not written yet
-}
-
-void fn_8007EC34(int argument0, int argument1) {
-    fn_8013B7F0(argument1);
-}
-
-void fn_8007EC58(int argument0, int argument1) {
-    AAA_InitializeHelperAppPath(argument1);
-}
-
-void Tick__13CSoundManagerFv() {
-    // not written yet
-}
-
-void Update__13CSoundManagerFP5CGameP6CLevel(Argument0_Update__13CSoundManagerFP5CGameP6CLevel* argument0, int argument1, int argument2) {
-    Local8_Update__13CSoundManagerFP5CGameP6CLevel local8;
-    Local12_Update__13CSoundManagerFP5CGameP6CLevel local12;
-    local8.field0 = argument0->field8;
-    ignore_arena_count__FRCUi(&local8);
-    Update__7CSoundsFP5CGameP6CLevel(argument0->field0, argument1, argument2);
-    local12.field0 = argument0->field8;
-    ignore_arena_count__FRCUi(&local12);
-}
-
-void fn_8007ED84() {
-    // not written yet
-}
-
-void LoadAudioObject__13CSoundManagerFi() {
-    // not written yet
-}
-
-int PlayAudioObject__13CSoundManagerFPvi(Argument0_PlayAudioObject__13CSoundManagerFPvi* argument0, int argument1, int argument2) {
-    Local8_PlayAudioObject__13CSoundManagerFPvi local8;
-    Local12_PlayAudioObject__13CSoundManagerFPvi local12;
-    local8.field0 = argument0->field8;
-    ignore_arena_count__FRCUi(&local8);
-    int value34 = AAA_PlayAudioObject(argument1, argument2);
-    local12.field0 = argument0->field8;
-    ignore_arena_count__FRCUi(&local12);
-    return value34;
-}
-
-void fn_8007EEE4() {
-    // not written yet
-}
-
-void fn_8007EF38() {
-    // not written yet
-}
-
-void sym_CSoundManager_StopAudioObject() {
-    // not written yet
-}
-
-void fn_8007EFF0() {
-    // not written yet
-}
-
-void sym_CSoundManager_PauseAll() {
-    // not written yet
-}
-
-void sym_CSoundManager_ResumeAll() {
-    // not written yet
-}
-
-void fn_8007F0F4() {
-    // not written yet
-}
-
-void fn_8007F2B4() {
-    // not written yet
-}
-
-void PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel() {
-    // not written yet
-}
-
-void fn_8007F598() {
-    // not written yet
-}
-
-void Update__7CSoundsFP5CGameP6CLevel(int, int, int) {
-    // not written yet
-}
-
-void fn_8007F9A8() {
-    // not written yet
-}
-
-void Update__7CSoundsFPC11CMicrophoneP6CActor() {
-    // not written yet
-}
-
-void fn_8008004C() {
-    // not written yet
-}
-
-void fn_80080388() {
-    // not written yet
-}
-
-void fn_800804CC() {
-    // not written yet
+    return 1;
 }
 }

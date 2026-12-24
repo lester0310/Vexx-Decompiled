@@ -809,7 +809,7 @@ config.libs = [
             Object(Matching, "game/motion_blur_fullscreen_effect.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/post_effects.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/post_processing.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/scene_post_processing_sounds_suite.cpp"),
+            Object(NonMatching, "game/scene_post_processing_sounds_suite.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/sounds_tail.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/text_group.cpp"),
             Object(Matching, "game/visibility.cpp"),
