@@ -318,8 +318,9 @@ void CBaseTextureStage::Load(Iff& iff, int index_, int textureCount, const int* 
 // 0x8007244C (556 bytes)
 void CBaseRenderStage::Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type) {
     int indices[4];
+    int i;
     int found = iff.seekFirstChunk("RNST", 0);
-    for (int n = 0; n < index && found; ++n) {
+    for (i = 0; i < index && found; ++i) {
         iff.exitChunk();
         found = iff.seekNextChunk("RNST", 0);
     }
@@ -339,15 +340,16 @@ void CBaseRenderStage::Load(Iff& iff, int index, int textureCount, const int* te
         iff.exitChunk();
     }
     stages = new CBaseTextureStage[stageCount];
-    for (int i = 0; i < stageCount; ++i)
+    for (i = 0; i < stageCount; ++i)
         stages[i].Load(iff, indices[i], textureCount, textures);
 }
 
 // 0x80072678 (452 bytes)
 void CBaseMaterial::Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type_) {
     int indices[4];
+    int i;
     int found = iff.seekFirstChunk("MTRL", 0);
-    for (int n = 0; n < index && found; ++n) {
+    for (i = 0; i < index && found; ++i) {
         iff.exitChunk();
         found = iff.seekNextChunk("MTRL", 0);
     }
@@ -364,7 +366,7 @@ void CBaseMaterial::Load(Iff& iff, int index, int textureCount, const int* textu
     }
     flags |= 2048;
     type = type_;
-    for (int i = 0; i < stageCount; ++i) {
+    for (i = 0; i < stageCount; ++i) {
         stages[i] = CreateRenderStage();
         stages[i]->Load(iff, indices[i], textureCount, textures, type_);
     }
@@ -415,39 +417,36 @@ void CMaterialManager::FlushMaterialsMarkedAsKilled(int age) {
     }
 }
 
-static inline int CountMaterials(Iff& iff) {
-    int count = 0;
-    int found = iff.seekFirstChunk("MTRL", 0);
-    while (found) {
-        ++count;
-        iff.exitChunk();
-        found = iff.seekNextChunk("MTRL", 0);
-    }
-    return count;
-}
 // 0x80072B88 (976 bytes)
 void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strings* names, CMeshResource* resource, mesh_type type) {
     int textures[1280];
-    int materialCount = CountMaterials(iff);
+    int materialCount = 0;
+    int found = iff.seekFirstChunk("MTRL", 0);
     int textureCount = 0;
+    while (found) {
+        ++materialCount;
+        iff.exitChunk();
+        found = iff.seekNextChunk("MTRL", 0);
+    }
+    int i;
     if (materialCount) {
         *list = new int[materialCount];
         *count = materialCount;
-        for (int i = 0; i < materialCount; ++i) {
+        for (i = 0; i < materialCount; ++i) {
             int material = CreateNewMaterial();
             if (material == -1)
                 material = defaultMaterial;
             (*list)[i] = material;
         }
         if (!names || names->empty()) {
-            int found = iff.seekFirstChunk("TXTR", 0);
+            found = iff.seekFirstChunk("TXTR", 0);
             while (found) {
                 ++textureCount;
                 iff.exitChunk();
                 found = iff.seekNextChunk("TXTR", 0);
             }
             found = iff.seekFirstChunk("TXTR", 0);
-            int* texture = textures;
+            int n = 0;
             while (found) {
                 char file[264];
                 char path[264];
@@ -455,13 +454,13 @@ void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strin
                 iff.read(file, length);
                 file[length] = 0;
                 _g_Game->GetDataFileName(file, path);
-                *texture++ = LoadTexture(path, resource, 1);
+                textures[n++] = LoadTexture(path, resource, 1);
                 iff.exitChunk();
                 found = iff.seekNextChunk("TXTR", 0);
             }
         } else {
             textureCount = names->size();
-            for (int i = 0; i < textureCount; ++i)
+            for (i = 0; i < textureCount; ++i)
                 textures[i] = LoadTexture((*names)[i]->c_str(), resource, 1);
         }
         if (iff.seekFirstChunk("LIVO", 0)) {
@@ -472,7 +471,7 @@ void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strin
             text[length] = 0;
             iff.exitChunk();
         }
-        for (int i = 0; i < materialCount; ++i) {
+        for (i = 0; i < materialCount; ++i) {
             int index = (*list)[i];
             if (index != defaultMaterial) {
                 CBaseMaterial* material = materials[index];
@@ -520,9 +519,10 @@ void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings*
         materialNames = (char**)SMEM_StackAlloc(count * 4);
         x_memset(materialNames, 0, count * 4);
     }
+    int i;
     if (count) {
-        list->Reserve(list->entries.size() + count);
-        for (int i = 0; i < count; ++i) {
+        list->Reserve(count + list->entries.size());
+        for (i = 0; i < count; ++i) {
             int material = CreateNewMaterial();
             if (material == -1)
                 material = defaultMaterial;
@@ -536,19 +536,19 @@ void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings*
                 found = iff.seekNextChunk("TXTR", 0);
             }
             found = iff.seekFirstChunk("TXTR", 0);
-            int* texture = textureNumbers;
+            int n = 0;
             while (found) {
                 int length = iff.chunkLength();
                 iff.read(file, length);
                 file[length] = 0;
                 _g_Game->GetDataFileName(file, path);
-                *texture++ = LoadTexture(path, resource, 1);
+                textureNumbers[n++] = LoadTexture(path, resource, 1);
                 iff.exitChunk();
                 found = iff.seekNextChunk("TXTR", 0);
             }
         } else {
             textureTotal = names->size();
-            for (int i = 0; i < textureTotal; ++i)
+            for (i = 0; i < textureTotal; ++i)
                 textureNumbers[i] = LoadTexture((*names)[i]->c_str(), resource, 1);
         }
         if (iff.seekFirstChunk("LIVO", 0)) {
@@ -558,7 +558,7 @@ void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings*
             file[length] = 0;
             iff.exitChunk();
         }
-        for (int i = 0; i < count; ++i) {
+        for (i = 0; i < count; ++i) {
             int index = list->GetMaterial(i);
             if (index != defaultMaterial) {
                 CBaseMaterial* material = materials[index];
@@ -585,8 +585,8 @@ void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings*
         }
         if (list && timers) {
             int total = list->entries.size();
-            timers->reserve(timers->size() + total);
-            for (int i = 0; i < total; ++i) {
+            timers->reserve(total + timers->size());
+            for (i = 0; i < total; ++i) {
                 CAnimTimer* timer = 0;
                 CBaseMaterial* material = materials[list->GetMaterial(i)];
                 if (material && (material->flags & 256)) {
