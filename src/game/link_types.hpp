@@ -69,6 +69,16 @@ public:
 };
 }
 
+namespace x_std {
+class strings : public vector<string*> {
+public:
+    ~strings();
+    void clear();
+    void push_back(string* text);
+    void push_back(const char* text) { push_back(new string(text)); }
+};
+}
+
 template <class T> class safe_ptr {
 public:
     int words[3];
@@ -86,6 +96,7 @@ public:
     T* last;
     T* limit;
 
+    CQuickVector() {}
     CQuickVector(T* buffer, int count) : first(buffer), last(buffer), limit(buffer + count) {}
     int size() const { return last - first; }
     int capacity() const { return limit - first; }
@@ -255,7 +266,13 @@ public:
     virtual int ConditionIsTrue(const CParticle* particle, const void* data) const;
     int IsTriggeredOnThisHost() const;  // fn_80057668
     int ModeMatches(const CActor& actor) const;  // fn_800577A8
-    bool HasMode() const { return reinterpret_cast<const int*>(mode.data)[-2] != 0; }
+    int ModeLength() const { return reinterpret_cast<const int*>(mode.data)[-2]; }
+    int IsForActor(const CActor* actor) const {
+        int result = 0;
+        if (!actor || !ModeLength() || ModeMatches(*actor))
+            result = 1;
+        return result;
+    }
     bool Recharges() const { return rechargeTime != 0.0f; }
 };
 
@@ -269,6 +286,11 @@ public:
 struct CRechargingCause {
     float time;
     const CLinkCause* cause;
+
+    CRechargingCause(const CLinkCause* cause_, float time_) {
+        cause = cause_;
+        time = time_;
+    }
 };
 class CRechargingLinkCauses : public x_std::vector<CRechargingCause> {
 public:
@@ -406,7 +428,8 @@ public:
     CLinkEvents events;                         // 16
     CLinkConditionals* conditionals;            // 32
 
-    CLink() : field4(0) {
+    CLink() {
+        field4 = 0;
         cause.set(0);
         conditionals = 0;
         _m_TotalCount__5CLink.Add();
@@ -416,6 +439,7 @@ public:
         conditionals = 0;
         _m_TotalCount__5CLink.Remove();
     }
+    static int ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& parser, int context);  // fn_80056184
     void AddConditionals();  // fn_80057178
 };
 
@@ -427,5 +451,22 @@ public:
     CLinks();
     ~CLinks();
     void Add(CLink* link);  // Add__6CLinksFP5CLink
+    void ParseAndAddLinks(CTextFileParser& parser, int context);
+    void Trigger(short type, CLevel& level, CActor* first, CActor* second, const void* data, CPendingLinkEvents** pending,
+                 CRechargingLinkCauses** recharging) const;  // fn_80056EB0
+    void Trigger(short type, CLevel& level, CParticle* particle, const void* data) const;
+    int HasCause(short type) const;  // fn_80057360
+};
+
+// Visits the links with one type of cause, or all of them for type 0.
+class CLinkCauseIterator {
+public:
+    const CLinks* links;
+    short type;
+    int index;
+    CLink* current;
+
+    CLinkCauseIterator& operator++();
+    int Begin(const CLinks* links, short type);
 };
 #endif

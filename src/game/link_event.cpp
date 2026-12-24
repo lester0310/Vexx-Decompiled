@@ -2,16 +2,6 @@
 // Range: 0x80058134 - 0x8005A3BC
 #include "game/link_types.hpp"
 
-namespace x_std {
-class strings : public vector<string*> {
-public:
-    ~strings();
-    void clear();
-    void push_back(string* text);
-    void push_back(const char* text) { push_back(new string(text)); }
-};
-}
-
 struct SceneWordPair {
     unsigned int first;
     unsigned int second;
