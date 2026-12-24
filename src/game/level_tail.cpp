@@ -20,14 +20,6 @@ struct DamageInfo {
     DamageInfo(float amount, int kind, const CActor* attacker, void* particle) __asm__("__11CDamageInfofiP6CActorP9CParticle");
 };
 
-// A list in a buffer of its caller.
-template <class T> struct QuickVector {
-    T* first;
-    T* last;
-    T* limit;
-    QuickVector(T* buffer, int count) : first(buffer), last(buffer), limit(buffer + count) {}
-};
-
 struct PostProcessing {
     char pad0[64];
     Camera* camera;                 // 64
@@ -50,24 +42,6 @@ struct Fragment {
     void* nickName;                 // 8
 };
 
-struct ExpensiveTask {
-    SimpleTask* task;
-    safe_ptr<CActor> owner;
-    int priority;
-    int hasOwner;
-    ExpensiveTask(SimpleTask* newTask, int newPriority, CActor* newOwner) {
-        task = newTask;
-        owner.link(newOwner);
-        priority = newPriority;
-        hasOwner = newOwner != 0;
-    }
-};
-
-struct String {
-    const char* data;
-    inline ~String();
-};
-
 struct DebugWatch { char pad0[40]; int renderProps; };
 
 extern "C" {
@@ -84,7 +58,6 @@ extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
 extern void* lbl_8030A0B4;                  // the alpha manager, defined in alpha_manager.cpp
 extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
-extern const char* m_EmptyData__Q25x_std6string;
 
 void fn_0x80224618(Vector<CActor*>*, int);
 void fn_0x8022473C(Vector<int>*, int);
@@ -152,7 +125,6 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const 
 String* __ct__Q25x_std6stringFPCc(String*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
 void NormalizePath__5CGameFRQ25x_std6string(String*);
-void Delete__Q25x_std6stringFv(String*);
 int fn_8007A564(PerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
 void fn_8007A600(PerformanceGroups*, int);          // CPerformanceGroups::StopPlaying
 void fn_80226220(void*, const ExpensiveTask&);
@@ -165,11 +137,6 @@ void SetUpdated__14CLevelFragmentFi(Fragment*, int);
 void SetRendered__14CLevelFragmentFi(Fragment*, int);
 CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 }
-inline String::~String() {
-    if (data != m_EmptyData__Q25x_std6string)
-        Delete__Q25x_std6stringFv(this);
-}
-
 // Bodies that retail also inlines into other functions of this file.
 inline void SpawnNow(Level* level, CActor* actor, CActor* parent) {
     if (actor) {
@@ -217,7 +184,7 @@ extern "C" {
 void fn_80050620() {}
 
 // CLevel::Flags; retail shares the symbol with a camera getter that has the same code
-int FollowBehavior__13CJinxedCameraCFv(const Level* level) { return level->flags; }
+int FollowBehavior__13CJinxedCameraCFv(const Level* level) { return level->settings.flags; }
 
 void fn_8005062C() {}
 
@@ -424,19 +391,19 @@ void fn_80050F94(Level* level, CActor* actor) {
 }
 
 // CLevel::UpdateSounds
-void fn_80050FE4(Level* level) {
+void fn_80050FE4(Level* level, float) {
     if (Exists(level->sounds))
         fn_8007F9A8(level->sounds, level);
 }
 
 // CLevel::UpdateNavigationData
-void fn_80051024(Level* level) {
+void fn_80051024(Level* level, float) {
     if (Exists(level->navigation))
         level->navigation->Update(level);
 }
 
 // CLevel::UpdateFog
-void fn_80051078(Level* level) { fn_80125E54(level->visibility); }
+void fn_80051078(Level* level, float) { fn_80125E54(&level->settings.fog); }
 
 // CLevel::UpdatePerformanceGroups
 void fn_8005109C(Level* level, float seconds) { fn_8007A690(level->performances, seconds); }
@@ -456,7 +423,7 @@ void fn_80051134(Level* level) {
         delete actor;
     }
     fn_8022599C(&level->endingActors);
-    fn_8022599C(&level->actors280);
+    fn_8022599C(&level->lateActors);
 }
 
 // CLevel::RenderProps
@@ -710,7 +677,7 @@ void fn_80051EB4(Level* level, const char* fileName) {
 
 // CLevel::IsEmpty
 bool fn_80051F54(const Level* level) {
-    return level->actors->count == 0 && level->children.IsEmpty();
+    return level->actors->count == 0 && level->actorMakers.IsEmpty();
 }
 
 // CLevel::ActivateTimeWarp
@@ -726,8 +693,8 @@ void CLevel_SetClock(Level* level, GeneralClock* clock) {
 }
 
 // CLevel::AddExpensiveTask
-void fn_80051FD0(Level* level, SimpleTask* task, int priority, CActor* owner) {
-    fn_80226220(level->expensiveTasks, ExpensiveTask(task, priority, owner));
+void fn_80051FD0(Level* level, SimpleTask* task, int ownsTask, CActor* owner) {
+    fn_80226220(&level->expensiveTasks, ExpensiveTask(task, ownsTask, owner));
 }
 
 // HandleEndOfVideoStream

@@ -783,7 +783,7 @@ config.libs = [
             Object(NonMatching, "game/game_controllers.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/save_files_front.cpp"),
             Object(NonMatching, "game/history.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/scene_level_management_suite.cpp"),
+            Object(NonMatching, "game/scene_level_management_suite.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/level_tail.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/level_fragments_suite.cpp"),
             Object(NonMatching, "game/level_fragments.cpp", extra_cflags=["-mps-float"]),
