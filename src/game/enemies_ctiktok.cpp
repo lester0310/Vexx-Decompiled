@@ -800,6 +800,12 @@ inline bool IsAbove(const ActorBase* actor, const ActorBase* other) {
     return top.y - otherTop.y >= 0.7f;
 }
 
+inline bool NormalizeFlat(Vec3& v) {
+    v.y = 0.0f;
+    return NormalizeOnly(v);
+}
+inline bool MovesOnlyAhead(const CreatureCore* self) { return self->movesOnlyAhead; }
+
 // The creature hits another actor.
 void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, void* response) {
     if (contact->surface && (contact->surface->flags & 8) && contact->surface->damage > 0.0f && !IsKind(self, 64)) {
@@ -832,19 +838,17 @@ void fn_801C88B8(CreatureCore* self, CreatureTables* other, Contact* contact, vo
         }
         return;
     }
-    if (self->movesOnlyAhead && (IsKind(other, 2) || IsKind(other, 256)) && (contact->part92 >= 0 || contact->part88 >= 0)) {
+    if (MovesOnlyAhead(self) && (IsKind(other, 2) || IsKind(other, 256)) && (contact->part92 >= 0 || contact->part88 >= 0)) {
         HandleCollision(self, other, contact, response);
         if (fn_801C9B84(self)) {
             Vec3 way = self->position;
             way.SubtractFlat(self->point196);
             if (!NormalizeOnly(way)) {
                 way = lbl_80309FAC;
-                way.y = 0.0f;
-                NormalizeOnly(way);
+                NormalizeFlat(way);
             }
             Vec3 normal = contact->normal;
-            normal.y = 0.0f;
-            NormalizeOnly(normal);
+            NormalizeFlat(normal);
             if (Mode(self) == 7 || Mode(self) == 6 || Dot(normal, way) >= -0.1) {
                 if (fn_801C9C04(self, way, 1, 1, contact, 0))
                     fn_801C9D88(self, way, way);
