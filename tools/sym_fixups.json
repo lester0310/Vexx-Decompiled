@@ -9888,7 +9888,6 @@
   ["sortClear", "fn_80244404"],
   ["_._5CView", "fn_8001166C"],
   ["__5CView", "__ct__4viewFv"],
-  ["snapshotInTextureRender", "CSnapshotEffect::InTextureRender"],
   [
    "__t6Vector1Z10SortObjectUiRC10SortObjectRC9Allocator",
    "fn_802444DC"

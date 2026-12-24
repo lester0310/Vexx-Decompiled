@@ -773,7 +773,7 @@ struct CMaterial { int kind; };
 struct CGeometry { int word0; CMaterial* material; };
 extern "C" {
 extern CFogManager* _g_pFogManager;
-int snapshotInTextureRender();
+int CSnapshotEffect_InTextureRender();
 void* fn_800FAC78(CGeometry*);                                  // CGeometry::GetMaterial
 CSnapshotTexture* fn_80073E90(CMaterialManager*, void* material, int, int);     // INFERRED: the texture of a material
 void fn_801F467C(int* width, int* height);
@@ -845,7 +845,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         if (geometry) {
             if (!self->snapshot && self->targets.size()) {
                 x_printf__FPCce("Portal: *****************************************************\n");
-                if (snapshotInTextureRender() == 1 && geometry->material) {
+                if (CSnapshotEffect_InTextureRender() == 1 && geometry->material) {
                     CSnapshotTexture* texture = fn_80073E90(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
                     if (texture) {
                         self->XResolution = texture->Width();
@@ -867,7 +867,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                 if (geometry) {
                     CMaterial* material = geometry->material;
                     if (material) {
-                        if (snapshotInTextureRender() == 1) {
+                        if (CSnapshotEffect_InTextureRender() == 1) {
                             CSnapshotTexture* texture = fn_80073E90(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
                             self->snapshot->SetBaseTexture(texture);
                         }
