@@ -676,13 +676,7 @@ inline void RenderActor(Level* level, CActor* actor) {
     }
 }
 
-inline int IsPortalPass(const Camera* camera) {
-    int pass = 0;
-    if (camera)
-        pass = camera->portalPass;
-    return pass;
-}
-
+inline int IsPortalPass(const Camera* camera) { return camera ? camera->portalPass : 0; }
 inline RenderLists Collect(Level* level, Camera* camera, int inPortal) {
     lbl_80303A38.Clear();
     lbl_80303A44.Clear();
@@ -872,8 +866,9 @@ void fn_80047F90(Level* level, int load) {
 
 void LoadVisibilityInfo__6CLevelFPCc(Level* level, const char* name) {
     char path[1024];
-    const char* extension = ".pvsx";
     x_memset__FPvii(path, 0, sizeof(path));
+    const char* extension;
+    extension = ".pvsx";
     int length;
     for (length = x_strlen__FPCc(name); length >= 0 && name[length] != '.'; --length) {
     }
@@ -896,24 +891,25 @@ void AddActorInstancesFromFile__6CLevelFR15CTextFileParserPC6CActor(Level* level
     while (!parser.IsAtEnd()) {
         if (parser.Is("Actor")) {
             ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, 0, parent);
-        } else if (parser.Is("Level")) {
-        } else if (parser.Is("Fragment")) {
-            ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, 0, parent);
-        } else if (parser.Is("Path")) {
-            Path* path = CreateByParsing__5CPathFR15CTextFileParser(parser);
-            if (path)
-                AddPath(level, path);
-        } else if (parser.Is("NavData")) {
-            delete level->navigation;
-            level->navigation = 0;
-            Navigation* navigation = CreateByParsing__8CNavDataFR15CTextFileParser(parser);
-            if (navigation) {
+        } else if (!parser.Is("Level")) {
+            if (parser.Is("Fragment")) {
+                ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, 0, parent);
+            } else if (parser.Is("Path")) {
+                Path* path = CreateByParsing__5CPathFR15CTextFileParser(parser);
+                if (path)
+                    AddPath(level, path);
+            } else if (parser.Is("NavData")) {
                 delete level->navigation;
-                level->navigation = navigation;
+                level->navigation = 0;
+                Navigation* navigation = CreateByParsing__8CNavDataFR15CTextFileParser(parser);
+                if (navigation) {
+                    delete level->navigation;
+                    level->navigation = navigation;
+                }
+            } else {
+                Print__7CDebugIFiPCce(&lbl_80309C00, 0, "** ERROR ** Invalid token '%s' in .ati file\n", parser.Token());
+                parser.Next();
             }
-        } else {
-            Print__7CDebugIFiPCce(&lbl_80309C00, 0, "** ERROR ** Invalid token '%s' in .ati file\n", parser.Token());
-            parser.Next();
         }
         if (!_g_Game->settings->word28)
             _g_Game->B1();
@@ -1524,7 +1520,8 @@ void fn_8004B7E8(Level* level, Camera* camera) {
 
 // CLevel::RenderActors: outside of a portal, or in one
 void fn_8004B92C(Level* level, Camera* camera) {
-    if (!IsPortalPass(camera)) {
+    int pass = IsPortalPass(camera);
+    if (!pass) {
         RenderLists lists = Collect(level, camera, 0);
         fn_8022599C(&level->renderingActors);
         push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->renderingActors, 0);
@@ -2021,7 +2018,7 @@ int fn_8004EDAC(Level* level, CActor* attacker, const float& radius, const float
                     else
                         amount = (farDamage - amount) * (squared / squaredRadius) + amount;
                 }
-                DamageInfo damage(amount, damageKind, attacker, 0);
+                DamageInfo damage = DamageInfo(amount, damageKind, attacker, 0);
                 damaged = 1;
                 actor->TakeDamage(damage, 1);
             }
