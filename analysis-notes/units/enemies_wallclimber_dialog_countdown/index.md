@@ -11,8 +11,8 @@ levers: []
 
 ## Summary
 
-Three subjects: the picture that slides in and the countdown display (0x801E6E30-0x801E871C), `CWallClimber`, which is the hold of the player on a wall and not a creature
-(0x801E871C-0x801E9718), and the two hands on a ledge (0x801E9718-0x801EB928, class `LedgeHands`, INFERRED).
+Three subjects: the picture that slides in and the countdown display (0x801E6E30-0x801E86D4), `CWallClimber`, which is the hold of the player on a wall and not a creature
+(0x801E86D4-0x801E9718), and the two hands on a ledge (0x801E9718-0x801EB928, class `LedgeHands`, INFERRED).
 Types: `src/game/countdown_display.hpp` and `src/game/enemies_wallclimber.hpp`. All of the unit needs `-mps-float`: retail reserves 8 more bytes for each saved float register.
 
 The score counts functions with equal instructions, relocations masked. Every constant that a function reads was also compared with the retail image.
