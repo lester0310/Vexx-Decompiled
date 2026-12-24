@@ -2,7 +2,7 @@
 unit: game/portal
 symbol: CPortal, CPortalManager, CPortalManagerHelper
 status: pending
-score: 64/71
+score: 65/71
 updated: 2026-12-23
 levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 ---
@@ -11,8 +11,8 @@ levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 
 ## Summary
 
-Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 64 functions are equal by `range_check.py` (46 EXACT, 18 CONST),
-4 are near, 3 are not written. The unit is NonMatching.
+Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `range_check.py` (46 EXACT, 19 CONST),
+3 are near, 3 are not written. The unit is NonMatching.
 
 ## Attempts
 
@@ -32,13 +32,14 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 64 functions are equal by `r
   - `TriggerCausesDueToActorCrossing`: first form.
   - `MoveActorThroughPortal` 283/285 + CONST: the cast needs `if (!is) portal = 0; else portal = actor;`. `?:` and
     the reverse `if` load 0 first (276/285); `portal = actor` before the test moves the copy over the compare (279/285).
+  - `fn_800E29F4` (automatic portal) 398/414 + CONST: `mfcr; rlwinm r0,r0,29,31,31` after `fcmpu cr7` is a test for less than
+    zero, not for zero. A negative distance means "always near".
 
 ## Blockers
 
 - `fn_800E276C` 256/260 bytes: retail has a separate branch for each source of the name. `?:` and `if/else` gave the same code.
 - `fn_800E2870` 79/97: 0.5 is loaded before the absolute value, retail loads it after. The sums of the bounds also swap registers.
   Measured: 4 locals in two orders (79), sums in the call (62), `?:` inside `IsWithin` (396/388 bytes).
-- `fn_800E29F4` 1664/1656 bytes: first form, the difference was not analysed.
 - `fn_800E3998` 336/328 bytes: first forms only. The vector copies as floats need the copy constructor of `vector3`.
 - Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.

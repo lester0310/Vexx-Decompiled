@@ -251,11 +251,11 @@ extern const char lbl_80268E8C[] = "Portal closes while opening";
 extern const char lbl_80268EA8[] = "Retrying level load for target portal in level: %s\n";
 extern const char lbl_80268EDC[] = "Portal closes while waiting";
 
-inline bool IsZero(float value) { return value == 0.0f; }
+inline bool IsNegative(float value) { return value < 0.0f; }
 inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
     int near = 0;
     if (!actor->Has(0x1000000)) {
-        if (IsZero(automaticDistance)) {
+        if (IsNegative(automaticDistance)) {
             near = isUpdated;
         } else {
             const vector3& there = actor->position;
