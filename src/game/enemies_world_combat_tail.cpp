@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_world_combat_tail
-// 96 of 240 functions written. The others are empty stubs.
+// 98 of 240 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -53,6 +53,9 @@ struct Argument0_fn_801F7B18;
 struct Argument0_fn_801FA5A4;
 struct Argument0_fn_801FA5E8;
 struct Argument0_fn_801FA638;
+struct Argument0_fn_801FA79C;
+struct Argument0_fn_801FA79C_92;
+struct Argument0_fn_801FA79C_92In16;
 struct Argument0_fn_801FA7B8;
 struct Argument0_fn_801FA7FC;
 struct Argument0_fn_801FA8F8;
@@ -83,15 +86,7 @@ struct Result__19CGameClassAllocatorUi;
 struct Result___nw__FUi;
 struct Enemy;
 
-struct Data_lbl_802D23C0 {
-    int field0;
-};
-
-struct Data_lbl_802D1D80 {
-    int field0;
-};
-
-struct Data_lbl_802D1790 {
+struct Data_lbl_802D2108 {
     int field0;
 };
 
@@ -99,15 +94,23 @@ struct Data_lbl_802D2300 {
     int field0;
 };
 
-struct Data_lbl_802D20A8 {
+struct Data_lbl_802D2340 {
     int field0;
 };
 
-struct Data_lbl_802D1710 {
+struct Data_lbl_802D20E0 {
     int field0;
 };
 
-struct Data_lbl_802D2108 {
+struct Data_lbl_802D2178 {
+    int field0;
+};
+
+struct Data_lbl_802D23C0 {
+    int field0;
+};
+
+struct Data_lbl_802D1790 {
     int field0;
 };
 
@@ -115,19 +118,11 @@ struct Data_lbl_802D23A0 {
     int field0;
 };
 
-struct Data_lbl_802D23E0 {
+struct Data_lbl_802D1830 {
     int field0;
 };
 
-struct Data_lbl_802D2320 {
-    int field0;
-};
-
-struct Data_lbl_802D17E0 {
-    int field0;
-};
-
-struct Data_lbl_802D2340 {
+struct Data_lbl_802D1D80 {
     int field0;
 };
 
@@ -135,7 +130,7 @@ struct Data_lbl_802D2068 {
     int field0;
 };
 
-struct Data_lbl_802D2178 {
+struct Data_lbl_802D1B90 {
     int field0;
 };
 
@@ -147,23 +142,35 @@ struct Data_lbl_802D1D58 {
     int field0;
 };
 
-struct Data_lbl_802D1830 {
+struct Data_lbl_802D17E0 {
     int field0;
 };
 
-struct Data_lbl_802D20E0 {
+struct Data_lbl_802D2320 {
     int field0;
 };
 
-struct Data_lbl_802D1B90 {
+struct Data_lbl_802D23E0 {
     int field0;
 };
 
-struct Argument0_fn_801FAFF0 {
+struct Data_lbl_802D20A8 {
+    int field0;
+};
+
+struct Data_lbl_802D1710 {
+    int field0;
+};
+
+struct Argument0_fn_8020590C {
     int field0;
 };
 
 struct Argument1_fn_8020590C {
+    int field0;
+};
+
+struct Argument0_fn_801FAFF0 {
     int field0;
 };
 
@@ -175,21 +182,17 @@ struct Argument0_fn_80205244 {
     int field0;
 };
 
-struct Argument0_fn_8020590C {
-    int field0;
-};
-
 struct Data_lbl_8031FE0C {
     int field0;
     int field4;
 };
 
-struct Data_lbl_8031ED60 {
+struct Data_lbl_8031ED54 {
     float field0;
     float field4;
 };
 
-struct Data_lbl_8031ED54 {
+struct Data_lbl_8031ED60 {
     float field0;
     float field4;
 };
@@ -204,12 +207,42 @@ struct Local8_fn_80200B18 {
     char unknown4[260];
 };
 
+struct Argument0_fn_801FA5E8 {
+    char unknown0[76];
+    int field76;
+};
+
+struct Argument0_fn_801FA8F8 {
+    char unknown0[92];
+    int field92;
+};
+
+struct Argument0_fn_801FA7B8 {
+    char unknown0[88];
+    int field88;
+};
+
 struct Argument0_fn_802003B0 {
     char unknown0[40];
     int field40;
 };
 
-struct Argument0_fn_801F47F0 {
+struct Argument0_fn_801FA91C {
+    char unknown0[92];
+    int field92;
+};
+
+struct Argument0_fn_801FA79C {
+    char unknown0[92];
+    int field92;
+};
+
+struct Argument0_fn_801F780C {
+    char unknown0[12];
+    int field12;
+};
+
+struct Argument0_fn_801F46D4 {
     char unknown0[32];
     int field32;
 };
@@ -219,32 +252,32 @@ struct Argument0_fn_801F482C {
     int field32;
 };
 
+struct Argument0_fn_80204508 {
+    char unknown0[44];
+    int field44;
+};
+
+struct Argument0_fn_801F47F0 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_801FA5A4 {
+    char unknown0[76];
+    int field76;
+};
+
+struct Argument0_fn_801FA7FC {
+    char unknown0[88];
+    int field88;
+};
+
 struct Argument0_fn_80204468 {
     char unknown0[68];
     int field68;
 };
 
-struct Argument0_fn_801FA8F8 {
-    char unknown0[92];
-    int field92;
-};
-
-struct Argument0_fn_801F7B18 {
-    char unknown0[32];
-    int field32;
-};
-
-struct Argument0_fn_801F76AC {
-    char unknown0[16];
-    int field16;
-};
-
-struct Argument0_fn_801F46D4 {
-    char unknown0[32];
-    int field32;
-};
-
-struct Argument0_fn_801FA7FC {
+struct Argument0_fn_801FBD8C {
     char unknown0[88];
     int field88;
 };
@@ -254,19 +287,14 @@ struct Argument0_fn_801F6D5C {
     int field56;
 };
 
-struct Argument0_fn_80204508 {
-    char unknown0[44];
-    int field44;
-};
-
-struct Argument0_fn_801F780C {
-    char unknown0[12];
-    int field12;
-};
-
 struct Argument0_fn_802005BC {
     char unknown0[64];
     int field64;
+};
+
+struct Argument0_fn_801F7B18 {
+    char unknown0[32];
+    int field32;
 };
 
 struct Argument0_fn_801F6D4C {
@@ -274,44 +302,19 @@ struct Argument0_fn_801F6D4C {
     int field52;
 };
 
-struct Argument0_fn_801F4698 {
-    char unknown0[32];
-    int field32;
-};
-
-struct Argument0_fn_801FA5E8 {
-    char unknown0[76];
-    int field76;
-};
-
-struct Argument0_fn_801FA7B8 {
-    char unknown0[88];
-    int field88;
-};
-
-struct Argument0_fn_801FA5A4 {
-    char unknown0[76];
-    int field76;
-};
-
 struct Argument0_fn_80200400 {
     char unknown0[16];
     int field16;
 };
 
-struct Argument0_fn_801FA91C {
-    char unknown0[92];
-    int field92;
+struct Argument0_fn_801F4698 {
+    char unknown0[32];
+    int field32;
 };
 
-struct Argument0_fn_801FBD8C {
-    char unknown0[88];
-    int field88;
-};
-
-struct Argument0_fn_801FA940 {
-    char unknown0[100];
-    int field100;
+struct Argument0_fn_801F76AC {
+    char unknown0[16];
+    int field16;
 };
 
 struct Argument0_fn_8020069C {
@@ -320,6 +323,11 @@ struct Argument0_fn_8020069C {
 };
 
 struct Argument0_fn_801FA970 {
+    char unknown0[100];
+    int field100;
+};
+
+struct Argument0_fn_801FA940 {
     char unknown0[100];
     int field100;
 };
@@ -340,14 +348,26 @@ struct Argument0_fn_8020411C_92 {
     unsigned short field126;
 };
 
+struct Argument0_fn_8020411C {
+    char unknown0[92];
+    Argument0_fn_8020411C_92* field92;
+};
+
 struct Argument0_fn_80204128 {
     char unknown0[92];
     Argument0_fn_80204128_92* field92;
 };
 
-struct Argument0_fn_8020411C {
-    char unknown0[92];
-    Argument0_fn_8020411C_92* field92;
+struct Argument0_fn_801FA79C_92In16 {
+    char unknown0[4];
+    int field4;
+    int field8;
+    int DoArgument0_fn_801FA79C_92In160() const;
+};
+
+struct Argument0_fn_801FA79C_92 {
+    char unknown0[16];
+    Argument0_fn_801FA79C_92In16 field16;
 };
 
 struct Argument0_fn_801F6D6C {
@@ -357,14 +377,14 @@ struct Argument0_fn_801F6D6C {
     int field72;
 };
 
-struct Argument0_fn_801F5904 {
+struct Argument0_fn_801F58E4 {
     char unknown0[8];
     int field8;
     char unknown12[56];
     int field68;
 };
 
-struct Argument0_fn_801F58E4 {
+struct Argument0_fn_801F5904 {
     char unknown0[8];
     int field8;
     char unknown12[56];
@@ -703,6 +723,8 @@ extern int lbl_802A7FA0;
 extern int lbl_802A7FA8;
 extern int lbl_802A7FAC;
 extern int lbl_802A7FC4;
+extern int lbl_802A7FD0;
+extern int lbl_802A7FD4;
 extern int lbl_802A80D8;
 extern int lbl_802A80DC;
 extern int lbl_8031ED5C;
@@ -796,7 +818,9 @@ int fn_802193F0(int, int, int, int, int);
 void x_printf__FPCce(const char*, ...);
 }
 
-
+inline int Argument0_fn_801FA79C_92In16::DoArgument0_fn_801FA79C_92In160() const {
+    return (this)->field8 - (this)->field4 >> 4;
+}
 
 extern "C" {
 int fn_801F4698(Argument0_fn_801F4698* argument0, int argument1) {
@@ -1224,8 +1248,8 @@ void fn_801FA774() {
     // not written yet
 }
 
-void fn_801FA79C() {
-    // not written yet
+int fn_801FA79C(Argument0_fn_801FA79C* argument0) {
+    return reinterpret_cast<Argument0_fn_801FA79C_92*>(argument0->field92)->field16.DoArgument0_fn_801FA79C_92In160();
 }
 
 int fn_801FA7B8(Argument0_fn_801FA7B8* argument0, Argument0_fn_801F7B18* argument1) {
@@ -1914,8 +1938,9 @@ void fn_8020596C() {
     // not written yet
 }
 
-void sym_PS2_MPEG_SetOrigin() {
-    // not written yet
+void sym_PS2_MPEG_SetOrigin(int argument0, int argument1) {
+    lbl_802A7FD0 = argument0;
+    lbl_802A7FD4 = argument1;
 }
 
 void fn_802059C8() {

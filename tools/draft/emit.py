@@ -504,7 +504,7 @@ class Out:
                     else: M.append(f'    virtual void Slot{k}();')
                 L2,_=fields(v+4,1<<20)
                 out.append(f'struct {nm}Base {{\n'+'\n'.join(L+M)+'\n};\n'+f'struct {nm} : {nm}Base {{\n'+'\n'.join(L2+MB)+'\n};\n')
-        return ''.join(f'struct {s.name(i)};\n' for i in sorted(done))+'\n'+'\n'.join(sorted(out,key=lambda x:(-x[:90].split('{')[0].count('In') if re.search(r'In\d+ \{',x[:90]) else 1,'Base {' in x[:80],len(x))))
+        return ''.join(f'struct {s.name(i)};\n' for i in sorted(done))+'\n'+'\n'.join(ordered(out))
     def decls(s):
         L=[]
         for a,g in sorted(s.needg):
@@ -583,3 +583,15 @@ def grouped(B,f):
         if x[0] in('s','g'): seg.append(x)
         else: flush();R.append(x)
     flush();return R
+
+def ordered(out):
+    """structs in an order that defines an embedded struct before the one that holds it"""
+    name={re.match(r'struct (\w+?)(Base)? \{',x)[1]:x for x in out};done=[];seen=set()
+    def add(n):
+        if n in seen: return
+        seen.add(n)
+        for d in re.findall(r'(?m)^    (\w+) field\d+;',name[n]):
+            if d in name: add(d)
+        done.append(name[n])
+    for n in sorted(name,key=lambda n:('Base {' in name[n][:80],len(name[n]))): add(n)
+    return done

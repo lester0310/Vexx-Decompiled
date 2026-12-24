@@ -41,7 +41,7 @@ Indexed updates, jump tables, some nested loops and loop exits, and functions of
 
 ## State on 2026-12-24
 
-`--write` made the sources of 19 suites (685 more functions equal in `report.json`). A unit can be written again after a change of the tool:
+`--write` made the sources of 19 suites (735 more functions equal in `report.json`). A unit can be written again after a change of the tool:
 matched functions are never lost, because the write is refused.
 
 - `actor_hierarchy_behavior_suite`: almost nothing matches yet; its functions need forms that the tool does not try.

@@ -28,7 +28,7 @@ obj=f'build/GJXP51/obj/game/{U}.o';F={k:v for k,v in load(obj).items() if v and 
 DONE=score.good(RET,score.score(f'build/GJXP51/src/game/{U}.o'))
 CMD=sh('ninja','-t','commands',f'build/GJXP51/src/game/{U}.o').strip().split('\n')[-1].split(' && ')[0]
 PS=['-mps-float' in CMD]
-SEARCH_LIMIT=40  # seconds from the start of the run
+SEARCH_LIMIT=70 if A.write else 40  # seconds from the start of the run
 def comp(text,tag):
     a=f'build/draft/t_{U[:20]}_{tag}.cpp';b=a[:-3]+'o';open(a,'w').write(text)
     if os.path.exists(b): os.remove(b)
@@ -150,7 +150,10 @@ def search(rounds=60):
     for n,(d,k) in cand.items():
         T,P,head=R[k][4];f=P.fns[n]
         state[n]=[d,f.B,None,k]
-    for depth in range(3):
+    # functions that already match come first: a rewrite needs their forms again
+    known={n:v for n,v in state.items() if n in DONE};later={n:v for n,v in state.items() if n not in DONE}
+    for state,depth in [(q,d) for q in (known,later) for d in range(3)]:
+        if not state: continue
         if time.time()-t0>SEARCH_LIMIT: print('search stopped at the time limit');break
         MU={n:mutants(v[1])[:40] for n,v in state.items() if n not in found}
         m=max(map(len,MU.values()),default=0);jobs=[]
@@ -190,7 +193,6 @@ def search(rounds=60):
         for n,(d,b) in best.items(): state[n][0]=d;state[n][1]=b
         for n in list(state):
             if n in found or n not in best: state.pop(n)
-        if not state: break
     return found
 found=search() if not A.no_search else {}
 allg|=set(found)

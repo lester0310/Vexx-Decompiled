@@ -1,6 +1,6 @@
 # Draft translator: sources for the enemy and scene suites
 
-`tools/draft` (see its README) wrote the sources of 19 suites that held only empty stubs: 685 more functions equal in `report.json`, none lost.
+`tools/draft` (see its README) wrote the sources of 19 suites that held only empty stubs: 735 more functions equal in `report.json`, none lost.
 All units stay `NonMatching`; functions that are not written yet are empty stubs.
 
 - `draft.py UNIT --write` joins the matches into one file. It refuses a file with code by hand, and a rewrite that would lose a matched function.
@@ -24,10 +24,9 @@ All units stay `NonMatching`; functions that are not written yet are empty stubs
 
 ## What blocks the rest, in order of value
 
-1. **Embedded objects.** Retail computes the address of an inner object first (`addi r9,r3,12; lwz r11,4(r9); lwz r0,8(r9)`), because an inline member of that
-   object does the work: vector sizes and indexes, `Set(0, 0, 0)` on a vector, timers at `field1400`. The drafts fold this into fields of the outer object.
-   The translator must keep such an address as an object with its own struct and print the accesses through an inline member. About 20 near misses have only this
-   difference, and more functions fail for it earlier. Examples: `fn_800791A8`, `PlayerCount__6CLevelCFv`, `fn_801BFAE0`, `fn_8007CC04`, `fn_801C255C`.
+1. **Embedded objects: done** (`'emb'` forms). Retail computes the address of an inner object first (`addi r9,r3,12; lwz r11,4(r9); lwz r0,8(r9)`), because an
+   inline member of that object does the work. The drafts now give such an object its own struct and print the work as inline members (`Do<struct><n>`).
+   What stays open: conditions that mix the inner object with others, and members that call a function with `this`.
 2. **Order of `mr r3,r31` and the load of a float argument** after a state test (12 functions, for example `fn_801D5DE0`). A local for the state does not solve it.
 3. **Stack slots of 4 bytes** that retail packs without a gap (`LoadAudioObject__13CSoundManagerFi`): one struct for all small locals, or scalars.
 4. Undefined registers at a call: the called function takes fewer arguments than the analysis thinks.

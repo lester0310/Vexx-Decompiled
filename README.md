@@ -14,7 +14,7 @@
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
 ![Units](https://img.shields.io/badge/Game%20units-2251%20%2F%202288%20(98.4%25)-2ea44f?style=flat-square)
-![Functions](https://img.shields.io/badge/Game%20functions-9412%20%2F%2010708%20(87.9%25)-3fb950?style=flat-square)
+![Functions](https://img.shields.io/badge/Game%20functions-9432%20%2F%2010708%20(88.1%25)-3fb950?style=flat-square)
 ![Code](https://img.shields.io/badge/Game%20code-75.1%25-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
 ![Host](https://img.shields.io/badge/Host-macOS%20(Apple%20Silicon)-000?style=flat-square&logo=apple&logoColor=white)
@@ -180,8 +180,8 @@ Game code (`src/game/`) figures, matching the
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
 | Units configured `Matching` | 2,251 | 2,288 | 98.4% |
-| Functions | 9,412 | 10,708 | 87.9% |
-| Code bytes (ObjDiff matched) | 1,831,584 | 2,440,072 | 75.1% |
+| Functions | 9,432 | 10,708 | 88.1% |
+| Code bytes (ObjDiff matched) | 1,832,904 | 2,440,072 | 75.1% |
 | `main.dol` SHA-1 | — | — | OK |
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
