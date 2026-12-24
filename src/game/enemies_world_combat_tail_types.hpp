@@ -288,7 +288,7 @@ extern int (*_STDIO_Seek)(int file, int offset, int origin);
 extern int (*lbl_802A6738)(int file, void* to, int size);       // _STDIO_Read
 extern int (*_STDIO_Close)(int file);
 extern void (*lbl_802A6758)();                                  // called before each movie frame
-void fn_80013FC4(int);
+void fn_80013FC4(int, float);
 void fn_800142B8(int);
 void fn_8000D32C(float);
 void fn_80014604(int);
@@ -450,6 +450,33 @@ struct LightSet {
     int mask;                               // 260
 };
 
+// One mesh that waits for the sorted pass. CDeferredClient has the same layout.
+struct WaitingMesh {
+    WaitingMesh* next;
+    int flags;                              // 4
+    int chunk;                              // 8
+    int fog;                                // 12
+    int pass;                               // 16
+    short unknown20;
+    short order;                            // 22
+    const int* mesh;                        // 24: starts with the kind of mesh
+    float time;                             // 28
+    const CAnimTimer* timer;                // 32
+    float alpha;                            // 36
+    int lightArguments[2];                  // 40
+    int lightType;                          // 48
+    int unknown52;
+    void (*callback)(int, int);             // 56
+    int callbackArguments[2];               // 60
+    int unknown68;
+    short matrix;                           // 72
+    signed char unknown74;
+    signed char lightCount;                 // 75
+    LightSet* lights;                       // 76
+    int unknown80;
+    enum { SHOW_THROUGH = 4, SHADOWED = 8, FORCE_DEPTH = 32 };
+};
+
 struct LightActor {
     char unknown0[72];
     vector3 position;                       // 72
@@ -491,13 +518,27 @@ public:
     LightLevel*& Level() { return *(LightLevel**)&unknown0[2]; }
     CPS2ShadowManager*& Shadows() { return *(CPS2ShadowManager**)&unknown0[1]; }
     CBaseTexture* GetTexture(int i) const { return i >= 0 && i < textureCount ? textures[i] : 0; }
+    CBaseMaterial* GetMaterial(int i) const { return i >= 0 ? materials[i] : materials[defaultMaterial]; }
+    int IsUsable(int i) const {
+        int usable = 0;
+        if (i < 0 || (materials[i] && materials[i]->HasFlag(2048)))
+            usable = 1;
+        return usable;
+    }
+    int IsOverlay(int i) const {
+        int overlay = 0;
+        if (i >= 0 && materials[i] && materials[i]->HasFlag(64))
+            overlay = 1;
+        return overlay;
+    }
+    int GetBlendMode(int i) const { return i >= 0 && materials[i] ? materials[i]->blendMode : 0; }
     void ApplyAlpha(int material, float value) {
         if (material >= 0 && material <= materialCount) {
-            CPS2MaterialManager* manager = (CPS2MaterialManager*)_g_pMaterialManager;
+            float scale = 160.0f;
             alphaChanged = 1;
             alpha = value;
-            u8 test = (u8)(int)(manager->alpha * 160.0f);
-            fn_80013FC4(13);
+            u8 test = (u8)(int)(((CPS2MaterialManager*)_g_pMaterialManager)->alpha * scale);
+            fn_80013FC4(13, value);
             fn_800142B8(0);
             CPS2Material* m = (CPS2Material*)materials[material];
             if (m)
@@ -1103,6 +1144,10 @@ void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, in
 void fn_801FF44C(CPS2MaterialManager*, int unused, LightSet* lights, int, int type);
 void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);
 void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass);
+void fn_801F9B74(const void* mesh);
+void fn_801FB750(const void* mesh);
+extern uint lbl_80288E08;                 // the number of the position matrix
+extern uint lbl_802A7F58;                       // the number of the texture matrix of the shadow
 void fn_80204090(CDynamicMesh*, void* to);
 void fn_80201000(CPS2ShadowManager*, const Matrix* world);
 void fn_802013F8(CPS2ShadowManager*);

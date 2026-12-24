@@ -273,8 +273,126 @@ void fn_801FF9EC(CPS2MaterialManager* self, int opaque, int transparent) {
     self->shadowed = 0;
 }
 
-void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass) {
-    // not written yet
+// 0x801FFBF0 (1984 bytes): draws the meshes that wait for one material
+void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int pass) {
+    CPS2ShadowManager* shadows = self->Shadows();
+    CBaseMaterial* m = self->GetMaterial(material);
+    int clients = transparent ? m->transparentClients : m->opaqueClients;
+    if (!clients)
+        return;
+    if (!self->IsUsable(material))
+        return;
+    int lastForce = -1;
+    int lastThrough = -1;
+    float lastTime = -999.0f;
+    const CAnimTimer* lastTimer = 0;
+    int lastShadowed = -1;
+    int savedShadowed = self->shadowed;
+    int first = 1;
+    const Matrix* lastWorld = 0;
+    int keepDepth = 0;
+    int drawingShadow = 0;
+    int previousShadowed = -1;
+    if ((self->IsOverlay(material) || self->GetBlendMode(material) == 2) && transparent)
+        keepDepth = 1;
+    if (shadows && shadows->IsDrawing())
+        drawingShadow = 1;
+    for (const WaitingMesh* client = (const WaitingMesh*)(transparent ? m->transparentClients : m->opaqueClients); client;
+         client = client->next) {
+        const int* mesh = client->mesh;
+        if (client->pass == pass && !(client->alpha < 1.0f / 255.0f)) {
+            if (client->callback)
+                client->callback(client->callbackArguments[0], client->callbackArguments[1]);
+            if (savedShadowed && (client->flags & WaitingMesh::SHADOWED))
+                self->shadowed = 1;
+            else
+                self->shadowed = 0;
+            if (!first && lastShadowed == self->shadowed) {
+                if (client->timer != lastTimer || lastTime != client->time) {
+                    lastTimer = client->timer;
+                    lastTime = client->time;
+                    self->UpdateMaterial(material, 0, lastTime, lastTimer);
+                }
+                self->ApplyAlpha(material, client->alpha);
+            } else {
+                lastTime = client->time;
+                lastTimer = client->timer;
+                previousShadowed = lastShadowed;
+                lastShadowed = self->shadowed;
+                ((CMaterialManager*)self)->ActivateMaterial(material, 0, lastTime, lastTimer);
+                self->ApplyAlpha(material, client->alpha);
+            }
+            if (mesh) {
+                int through = (client->flags & WaitingMesh::SHOW_THROUGH) != 0;
+                int force = (client->flags & WaitingMesh::FORCE_DEPTH) != 0;
+                if ((lastThrough != through || lastForce != force) && !drawingShadow) {
+                    if (through)
+                        GXSetZMode(1, 3, !keepDepth);
+                    else
+                        GXSetZMode(force ? 1 : 0, force ? 7 : 3, force ? 1 : 0);
+                    lastForce = force;
+                    lastThrough = through;
+                }
+                const Matrix* world = (const Matrix*)&self->matrices[client->matrix];
+                if (self->shadowed && shadows && *mesh != 2 &&
+                    (lastWorld != world || (previousShadowed != lastShadowed && lastShadowed))) {
+                    fn_80201000(shadows, world);
+                    GXLoadTexMtxImm(shadows->worldToTexture, lbl_802A7F58, 0);
+                }
+                if (lastWorld != world) {
+                    Mtx34 inverse;
+                    switch (*mesh) {
+                    case 2:
+                        PSMTXInverse(world, inverse);
+                        GXLoadNrmMtxImm(inverse, lbl_80288E08);
+                        GXLoadPosMtxImm(world, lbl_80288E08);
+                        break;
+                    case 1:
+                    case 4:
+                        PSMTXInverse(world + 1, inverse);
+                        GXLoadNrmMtxImm(inverse, lbl_80288E08);
+                        GXLoadPosMtxImm(world + 1, lbl_80288E08);
+                        break;
+                    case 0x100001: {
+                        Matrix toView;
+                        fn_801FF7B8(self, world, &toView);
+                        PSMTXInverse(&toView, inverse);
+                        GXLoadNrmMtxImm(inverse, lbl_80288E08);
+                        GXLoadPosMtxImm(&toView, lbl_80288E08);
+                        break;
+                    }
+                    }
+                    GXSetCurrentMtx(lbl_80288E08);
+                    lastWorld = world;
+                }
+                if (!drawingShadow) {
+                    self->Lights()->SetMeshType(*client->mesh, client->lightType);
+                    if (*client->mesh != 4 && (!self->Lights()->unknown48 || (int)self->Level() == self->Lights()->unknown48))
+                        self->Lights()->SetLights(client->lightArguments[0], client->lightArguments[1]);
+                    fn_801FF44C(self, client->lightCount, client->lights, client->unknown80, *mesh);
+                }
+                if (client->fog && !_g_pFogManager->IsEnabled() && !self->Shadows()->IsDrawing())
+                    _g_pFogManager->Enable();
+                if (!client->fog && _g_pFogManager->IsEnabled() && !self->Shadows()->IsDrawing())
+                    _g_pFogManager->Disable();
+                switch (*mesh) {
+                case 2:
+                    ((const DynamicMeshClient*)mesh)->Render(client->chunk);
+                    break;
+                case 1:
+                case 4:
+                    fn_801F9B74(mesh);
+                    break;
+                case 0x100001:
+                    GXSetChanCtrl(0, 1, 0, 0, 0, 0, 1);
+                    fn_801FB750(mesh);
+                    break;
+                }
+            }
+            first = 0;
+        }
+    }
+    self->shadowed = savedShadowed;
 }
 }
 
@@ -504,7 +622,7 @@ void fn_802011EC(CPS2ShadowManager* self) {
         fn_80200D58(self);
         float fov;
         self->light.GetYFOV(fov);
-        fov *= 57.29578f;
+        fov *= 57.295776f;
         C_MTXLightPerspective(self->lightToTexture, fov, 1.0f, 0.5f, 0.5f, 0.5f, 0.5f);
         self->light.GetW2VMatrix(self->worldToLight);
         vector3 from, to;
