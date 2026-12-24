@@ -402,8 +402,8 @@ void fn_801E0F68() {
 
 extern "C" {
 // 0x801E0FC4 (16 bytes): fn_801E0FC4
-void fn_801E0FC4() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0FC4(char* self) {
+    *(float*)(self + 1420) = -*(float*)(self + 1416);
 }
 }
 
@@ -423,8 +423,8 @@ void fn_801E1048() {
 
 extern "C" {
 // 0x801E104C (12 bytes): fn_801E104C
-void fn_801E104C() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E104C(char* self) {
+    *(float*)(self + 1420) = *(float*)(self + 1416);
 }
 }
 
