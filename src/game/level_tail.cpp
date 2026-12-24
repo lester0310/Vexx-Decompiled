@@ -658,8 +658,7 @@ void SetDeity__6CLevelFP6CDeity(Level* level, Deity* deity) {
 // CLevel::StopPerformanceGroup
 void fn_80051EB4(Level* level, const char* fileName) {
     PerformanceGroups* performances = level->performances;
-    String path;
-    __ct__Q25x_std6stringFPCc(&path, DataFileName__5CGameCFPCc(_g_Game, fileName));
+    String path(DataFileName__5CGameCFPCc(_g_Game, fileName));
     NormalizePath__5CGameFRQ25x_std6string(&path);
     int index = fn_8007A564(performances, path.data);
     if (index < 0)
