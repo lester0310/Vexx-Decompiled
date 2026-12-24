@@ -672,8 +672,7 @@ void fn_802013F8(CPS2ShadowManager* self) {
 // 0x80201714 (1284 bytes): points the view of the light at the middle of what the camera sees
 void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
     if (camera->changed) {
-        const CameraMethod& update = camera->methods[97];
-        update.function((char*)camera + update.offset, camera->GetActor());
+        camera->Follow(camera->GetActor());
         camera->changed = 0;
     }
     const view& from = camera->from;
@@ -1010,21 +1009,22 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
     DCInvalidateRange(vertices, size);
     fn_80204090(self, vertices);
     int index = g_Materials->DeferredAllocMatrices(1);
+    Matrix* toView = (Matrix*)&g_Materials->matrices[index];
     LightSet* lights;
     if (!(self->flags & 4)) {
-        fn_801FF7B8(g_Materials, world, (Matrix*)&g_Materials->matrices[index]);
+        fn_801FF7B8(g_Materials, world, toView);
+        fn_801FEF00(g_Materials, &self->lights, world, 2);
         lights = &self->lights;
-        fn_801FEF00(g_Materials, lights, world, 2);
     } else {
         lights = &self->lights;
         Matrix moved = *world;
         moved.Translate(self->offset);
-        fn_801FF7B8(g_Materials, &moved, (Matrix*)&g_Materials->matrices[index]);
+        fn_801FF7B8(g_Materials, &moved, toView);
         fn_801FEF00(g_Materials, lights, &moved, 2);
     }
     for (int i = 0; i < resource->chunkCount; ++i) {
         int flags = 0;
-        if ((g_Game->renderFlags & 0x50000) == 0x50000)
+        if ((g_Game->renderFlags & 0x50000) != 0x50000)
             flags = 4;
         const MeshChunk& chunk = resource->chunks[i];
         int material = resource->materials.GetMaterial(chunk.material);
