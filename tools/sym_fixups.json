@@ -2761,6 +2761,38 @@
  ],
  "scene_particles_link_events_suite.o": [
   [
+   "Apply__C21CLinkEventToChangeFogP6CActorN21",
+   "CLinkEventToChangeFog::Apply"
+  ],
+  [
+   "AddOpcodesAndConstants",
+   "CCalculator::CCompiledCalculation::AddOpcodesAndConstants"
+  ],
+  [
+   "CActorInstanceValues_SetValue",
+   "CActorInstanceValues::SetValue"
+  ],
+  [
+   "CActorInstanceValues_ResetValues",
+   "CActorInstanceValues::ResetValues"
+  ],
+  [
+   "CLinkEventToAttach_Apply",
+   "CLinkEventToAttach::Apply"
+  ],
+  [
+   "CActor_IdText",
+   "CActor::IdText"
+  ],
+  [
+   "CShadowManager_IsCollectingShadows",
+   "CShadowManager::IsCollectingShadows"
+  ],
+  [
+   "CParticle_AddVelocity",
+   "CParticle::AddVelocity"
+  ],
+  [
    "CEffectSys_Create",
    "CEffectSys::__ct"
   ],

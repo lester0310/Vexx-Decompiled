@@ -450,25 +450,13 @@ public:
     void ConditionIsTrue();
 };
 
-class CInstanceValueLinkEvent {
-public:
-    void Apply();
-};
 
 class CLinkConditional {
 public:
     int IsTrue();
 };
 
-class CLinkEventToActivateRumbles {
-public:
-    void Apply();
-};
 
-class CLinkEventToAttach {
-public:
-    void Apply();
-};
 
 class CLinkEventToChangeCollision {
     char base[0x2C];
@@ -478,10 +466,6 @@ public:
     void Apply(void*, void*, CActor*);
 };
 
-class CLinkEventToChangeFog {
-public:
-    void Apply();
-};
 
 class CLinkEventToChangeTimeOfDay {
 public:
