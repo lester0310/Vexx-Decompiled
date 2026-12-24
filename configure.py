@@ -423,7 +423,7 @@ config.libs = [
             Object(Matching, "game/compiled_text_file_parser.cpp"),
             Object(NonMatching, "game/actor_collision_response.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/actor_hierarchy_behavior_suite.cpp"),
-            Object(NonMatching, "game/actor_grid_and_links.cpp"),
+            Object(NonMatching, "game/actor_grid_and_links.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_component_access.cpp"),
             Object(Matching, "game/actor_geometry_resources.cpp"),
             Object(Matching, "game/actor_children.cpp"),

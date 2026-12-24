@@ -2073,6 +2073,60 @@
    "erase__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FP17safe_ptr<6CActor>"
   ]
  ],
+ "actor_grid_and_links.o": [
+  [
+   "__dt__8ActorRefFv",
+   "_._t8safe_ptr1Z6CActor"
+  ],
+  [
+   "__dt__13CounterVectorFv",
+   "__dt__Q25x_std72vector<Q29CCounters8CCounter,Q25x_std32allocator<Q29CCounters8CCounter>>Fv"
+  ],
+  [
+   "__dt__11TimerVectorFv",
+   "fn_0x8022F88C"
+  ],
+  [
+   "__dt__11CBehavioursFv",
+   "fn_801006F4"
+  ],
+  [
+   "__dt__7StringsFv",
+   "fn_8023F120"
+  ],
+  [
+   "beginParticles",
+   "begin__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "endParticles",
+   "end__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "clearParticles",
+   "clear__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "appendUpdate",
+   "push_back__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FRCQ26CActor19CUpdateFunctionInfo"
+  ],
+  [
+   "insertUpdate",
+   "insert__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FPQ26CActor19CUpdateFunctionInfoRCQ26CActor19CUpdateFunctionInfo"
+  ],
+  [
+   "updateTimeEvents",
+   "CActor::UpdateTimeEvents"
+  ],
+  [
+   "eraseConnection",
+   "erase__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FPP18CMachineConnection"
+  ],
+  [
+   "reverseCollision",
+   "CCollision::Reverse"
+  ]
+ ],
  "actor_update_callbacks.o": [
   [
    "actorTimeUpdate",
