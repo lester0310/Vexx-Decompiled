@@ -130,6 +130,10 @@ void fn_801EBF80(CPlayerClimb* self, Vec3& move) {
 // 0x801EC214 (5996 bytes)
 // Places the bones of an arm: the hand goes to its hold, and the elbow follows. Returns the matrix of the bone.
 Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int hand) {
+    // The part of the animation in which a hand holds on: a hand that leads and a hand that follows.
+    const float leadStart = 0.01f, leadEnd = 0.47f, followStart = 0.48f, followEnd = 0.79f;
+    const float upEarly = 0.25f, upLate = 0.75f;
+    const float barStart = 0.94f, barEnd = 0.93f;
     if (!self->isActive) {
         self->bone.Identity();
         return &self->bone;
@@ -164,32 +168,32 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
                 switch (self->player->ModeId()) {
                     case kClimbUp:
                         if (hand == 1) {
-                            start = 0.75f;
-                            end = 0.25f;
+                            start = upLate;
+                            end = upEarly;
                         } else {
-                            start = 0.25f;
-                            end = 0.75f;
+                            start = upEarly;
+                            end = upLate;
                         }
                         break;
                     case kHang39:
                     case kClimbLeft:
                         if (hand == 1) {
-                            start = 0.48f;
-                            end = 0.79f;
+                            start = followStart;
+                            end = followEnd;
                         } else {
-                            start = 0.01f;
-                            end = 0.47f;
+                            start = leadStart;
+                            end = leadEnd;
                         }
                         difference.y *= 0.2f;
                         break;
                     case kHang40:
                     case kClimbRight:
                         if (hand == 1) {
-                            start = 0.01f;
-                            end = 0.47f;
+                            start = leadStart;
+                            end = leadEnd;
                         } else {
-                            start = 0.48f;
-                            end = 0.79f;
+                            start = followStart;
+                            end = followEnd;
                         }
                         difference.y *= 0.2f;
                         break;
@@ -197,11 +201,11 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
                     case kMonkeyBarIdleRight:
                     case kMonkeyBarIdleLeft:
                         if (hand == 1) {
-                            start = 0.25f;
-                            end = 0.93f;
+                            start = upEarly;
+                            end = barEnd;
                         } else {
-                            start = 0.94f;
-                            end = 0.25f;
+                            start = barStart;
+                            end = upEarly;
                         }
                         difference.y *= 1.2f;
                         break;
@@ -239,9 +243,9 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
         float length = Length(reach);
         if (length < 0.7f) {
             if (hand == 1)
-                reach.RotateY(-1.5708f);
+                reach.RotateY(-1.5707964f);
             else
-                reach.RotateY(1.5708f);
+                reach.RotateY(1.5707964f);
             NormalizeOrGrow(reach);
             float missing = 0.7f - length;
             reach.Set(reach.x * missing * 0.2f, reach.y * missing * 0.2f, reach.z * missing * 0.2f);
@@ -268,12 +272,12 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
     Matrix44 turn;
     turn.Identity();
     if (hand == 1) {
-        rest.Rotate(Vec3(1.5708f, 1.5708f, 0.0f));
+        rest.Rotate(Vec3(1.5707964f, 1.5707964f, 0.0f));
         turn.RotateZ(-x_atan2__Fff(reach.x, reach.z));
         float flat = x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z);
         turn.PreRotateY(-x_atan2__Fff(reach.y, flat));
     } else {
-        rest.Rotate(Vec3(-1.5708f, -1.5708f, 0.0f));
+        rest.Rotate(Vec3(-1.5707964f, -1.5707964f, 0.0f));
         turn.RotateZ(x_atan2__Fff(reach.x, reach.z));
         float flat = x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z);
         turn.PreRotateY(-x_atan2__Fff(reach.y, flat));
@@ -821,13 +825,13 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
         return 0;
     }
     if (previous >= 0) {
+        const float slow = 0.1f;
         Vec3 way = place;
         const Vec3& direction = opponent->direction;
         way -= board->pads[previous].actor->Position();
         way.y = 0.0f;
         NormalizeOrGrow(way);
-        if (x_acos__Ff(Dot(way, direction)) > 0.523599f) {
-            float slow = 0.1f;
+        if (x_acos__Ff(Dot(way, direction)) > 0.5235988f) {
             if (opponent->speed > slow) {
                 self->time = 0.0f;
                 fn_8019BA54(opponent, place);
@@ -966,7 +970,8 @@ void fn_801F050C() {
 // 0x801F0538 (252 bytes)
 int fn_801F0538(PadOpponent* self) {
     ClimbingPlayer* player = self->player;
-    if (player && fn_8019ED20(self->level->player, player) && player->ModeTime() > 0.45f && x_rand2__Fii(0, 29) == 0) {
+    const float shortest = 0.45f;
+    if (player && fn_8019ED20(self->level->player, player) && player->ModeTime() > shortest && x_rand2__Fii(0, 29) == 0) {
         TimedActions& actions = self->actions;
         if (!actions.IsEmpty())
             actions.Clear();
