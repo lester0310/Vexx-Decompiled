@@ -32,3 +32,5 @@ levers: [deferred-inline, accessor-const-reference, float-locals]
 
 INFERRED: most member names in `region_types.hpp`, the effect type names, `CActorBody::area`, and `CActorMethods::ApplyRank`.
 - 2026-12-23 (night/matching-progress): fn_800EB278 34/38 — .rodata only. .rodata is 1784 vs retail 1824 bytes: tail packing differs (retail pads a 1.0f + 12 zero bytes at 0x6f0-0x720; ours packs two 1.0f at 0x6e4/0x6ec). CProperty records are otherwise identical (string-pointer encoding 0 vs section offset). Not a per-function fix.
+- 2026-12-24: removed the hand-written `fn_800EB094(int, int)` of 2026-12-23. Its test was inverted (`b != 0xFFFF`; retail runs only for `0xFFFF`) and it was an extra function: the match is the static
+  initializer that the compiler makes for `lbl_8030A0A0` (renamed in `sym_fixups.json`). `verify_unit.py` shows 0/0 for this unit until `ApplyTo` exists, because the function counts differ.
