@@ -520,8 +520,8 @@ void fn_80051430(Level*, int& pending) {
     if (pending) {
         _g_pMaterialManager->DeferredRender(1, 1);
         CMaterialManager_DeferredPreRender(_g_pMaterialManager);
-        pending = 0;
     }
+    pending = 0;
 }
 
 void fn_8005149C() { _g_pMaterialManager->DeferredRender(1, 1); }

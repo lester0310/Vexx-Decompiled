@@ -29,3 +29,5 @@ Measure again with `python3 tools/diff/range_check.py <suite> src/game/<source>.
 ## Attempts
 
 - 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 305/467.
+- 2026-12-24: split. These files have their own units now, checked by `verify_unit.py` and the report: level_fragments, particle_container, pre_cache_manager, link, link_cause, link_conditional, link_event, post_effect_link_events, predefined_link_causes (0x80052C50-0x8005BD80); link_events_tail (0x8006AFA8-0x8006C578). This unit keeps the rest.
+  `post_effect_link_events` 43/43 and `link_events_tail` 92/92: they need their own type information and constants before they can be complete. `link_events_tail.cpp` also holds 5 exact functions of the range that stayed here (`range_check.py` lists them).

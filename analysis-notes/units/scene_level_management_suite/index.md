@@ -29,3 +29,5 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
 ## Attempts
 
 - 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 7/227.
+- 2026-12-24: split. These files have their own units now, checked by `verify_unit.py` and the report: game_controllers_front (0x80044584-0x80044618); game_controllers (0x80044618-0x80044A4C); save_files_front (0x80044A4C-0x80045EFC); history (0x80045EFC-0x80046F80); level_tail (0x80050620-0x80052340). This unit keeps the rest.
+  `game_controllers` is 17/17; only its constants stop it: retail has the unused message "Blocking on an async load for CRC=%x." at 0x80259A24, from code that was removed.

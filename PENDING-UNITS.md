@@ -12,8 +12,11 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
+- [x] game_controllers | 100.0% | 17/17 fn | 1.1 KB | ready to promote
 - [x] motion_blur_draw | 100.0% | 1/1 fn | 1.5 KB | ready to promote
 - [x] radial_blur_draw | 100.0% | 2/2 fn | 2.8 KB | ready to promote
+- [x] post_effect_link_events | 100.0% | 43/43 fn | 4.8 KB | ready to promote
+- [x] link_events_tail | 100.0% | 92/92 fn | 5.5 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
@@ -21,23 +24,36 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_level_runtime_tail | 99.8% | 155/158 fn | 20.3 KB | next: `Add__25CActorInfoList<6CActor,f>FP6CActor` 97.9% (376 B)
 - [ ] text_file | 99.7% | 28/29 fn | 7.4 KB | next: `fn_800B0C98` 96.7% (724 B) | PS2 name: `CTextFile::ZS_GetString` (high)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
+- [ ] level_tail | 99.5% | 81/84 fn | 7.3 KB | next: `AddActorInstancesFromType__6CLevelFPCcPC6CActor` 96.9% (172 B)
 - [ ] enemies_creature_free_way | 99.5% | 0/1 fn | 1.2 KB | next: `fn_801CA1F4` 99.5% (1.2 KB) | PS2 name: `CCreature::FindBestDirectionToMove` (high)
 - [ ] prism_blur_draw | 99.3% | 1/2 fn | 2.5 KB | next: `fn_801F2008` 98.5% (1.1 KB) | PS2 name: `CPrismEdgedBlurFullscreenEffect::Display` (medium)
+- [ ] predefined_link_causes | 98.9% | 3/4 fn | 1.6 KB | next: `fn_8005B898` 97.4% (712 B)
+- [ ] history | 98.8% | 21/24 fn | 4.1 KB | next: `fn_800460EC` 97.2% (552 B) | PS2 name: `CJinxedGame::HandleCheckAvailableSpaceComplete` (medium)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
 - [ ] intersection | 98.6% | 14/15 fn | 9.6 KB | next: `fn_800B5188` 85.1% (952 B) | PS2 name: `Intersection::MovingPointCollidesWithSphere` (high)
 - [ ] enemies_electricute_discharge | 97.7% | 0/1 fn | 400 B | next: `fn_801C1AE8` 97.7% (400 B) | PS2 name: `CBlastBug::LightningCollidedWithPlayer` (high)
 - [ ] wall_climber_move | 97.1% | 0/3 fn | 2.7 KB | next: `fn_801E8C94` 99.6% (1.5 KB) | PS2 name: `CWallClimber::Move` (high)
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
 - [ ] countdown_display_create | 96.0% | 0/1 fn | 1.0 KB | next: `fn_801E6F30` 96.0% (1.0 KB) | PS2 name: `CCountdownDisplay::CCountdownDisplay` (high)
+- [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
 - [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
 - [ ] engine_audio_render_context_suite | 74.6% | 271/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
+- [ ] level_fragments | 67.0% | 7/9 fn | 920 B | next: `fn_80052EBC` 2.6% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
 - [ ] bosses_yabu_final_encounter | 60.0% | 154/184 fn | 10.3 KB | next: `Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode` 9.1% (44 B)
-- [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
+- [ ] material_manager | 56.9% | 34/70 fn | 17.3 KB | next: `fn_80074EC0` 97.1% (272 B)
+- [ ] link_cause | 53.3% | 7/11 fn | 1.2 KB | next: `fn_80057594` 91.4% (96 B) | PS2 name: `CLinkCause::CLinkCause` (high)
+- [ ] particle_container | 40.9% | 6/9 fn | 3.1 KB | next: `fn_80053ACC` 1.8% (224 B) | PS2 name: `CParticleContainer::SpawnParticle` (medium)
+- [ ] link_conditional | 23.7% | 7/13 fn | 2.1 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high)
+- [ ] link_event | 20.8% | 22/36 fn | 8.6 KB | next: `fn_80059CCC` 71.4% (136 B) | PS2 name: `CLinkEvent::CLinkEvent` (high)
+- [ ] scene_materials_navigation_suite | 20.1% | 11/19 fn | 2.3 KB | next: `fn_80070EEC` 3.4% (116 B)
+- [ ] scene_particles_link_events_suite | 16.0% | 127/215 fn | 60.5 KB | next: `fn_8005E694` 5.3% (76 B) | blocked: multi-function-recovery
+- [ ] link | 11.6% | 5/13 fn | 4.7 KB | next: `__pp__18CLinkCauseIteratorFv` 96.1% (160 B)
 - [ ] scene_post_processing_sounds_suite | 10.7% | 20/58 fn | 16.2 KB | next: `fn_8007E9D4` 5.0% (80 B) | PS2 name: `CSoundInfo::CSoundInfo` (high)
-- [ ] scene_level_management_suite | 9.4% | 82/227 fn | 55.4 KB | next: `fn_800445E0` 33.3% (12 B)
+- [ ] save_files_front | 7.8% | 10/32 fn | 5.2 KB | next: `fn_80044B58` 25.0% (16 B)
 - [ ] enemies_world_combat_tail | 7.4% | 98/240 fn | 76.7 KB | next: `fn_80200C74` 33.3% (12 B) | PS2 name: `CMaterialManager::GetStaticDistortionWaterSUID` (high)
+- [ ] pre_cache_manager | 6.4% | 5/22 fn | 9.3 KB | next: `__ct__16CPreCacheManagerFP6CLevel` 2.9% (140 B)
 - [ ] scene_paths_physics_suite | 6.0% | 15/53 fn | 13.6 KB | next: `CBasePath::GetPoint` 25.0% (16 B)
-- [ ] scene_materials_navigation_suite | 4.6% | 24/89 fn | 19.5 KB | next: `fn_800756EC` 33.3% (12 B)
+- [ ] scene_level_management_suite | 2.0% | 2/66 fn | 37.7 KB | next: `fn_8004F3FC` 2.7% (148 B) | PS2 name: `CLevel::TriggerHistoryEvents` (high)
 - [ ] actor_hierarchy_behavior_suite | 0.6% | 1/134 fn | 96.5 KB | next: `RefreshWorldSphere__6CActorFv` 2.7% (148 B)

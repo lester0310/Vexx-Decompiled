@@ -37,7 +37,6 @@ void CUVModifier::Update() {
     case 1:
         if (function && _g_Game->level) {
             float time = _g_Game->level->time;
-            if (frequency.x != 0.0f) {}
         }
     }
 }
@@ -141,7 +140,7 @@ int CBaseTexture::Load(const char* path, int mode) {
     } else {
         int count = 0;
         Iff iff(0);
-        const char** paths = 0;
+        char** paths = 0;
         iff.open(file, 1);
         if (iff.seekForm("FILE", 0)) {
             if (iff.seekForm("MTRL", 0)) {
@@ -154,7 +153,7 @@ int CBaseTexture::Load(const char* path, int mode) {
                     name.resize(length);
                     iff.read(name.begin(), length);
                     SMEM_StackPushMarker();
-                    paths = (const char**)SMEM_StackAlloc(count * 4);
+                    paths = (char**)SMEM_StackAlloc(count * 4);
                     for (int i = 0; i < count; ++i) {
                         iff.read(&length, 1);
                         iff.read(file, length);
@@ -162,7 +161,7 @@ int CBaseTexture::Load(const char* path, int mode) {
                         _g_Game->GetDataFileName(file, fullPath);
                         length = x_strlen(fullPath);
                         paths[i] = (char*)SMEM_StackAlloc(length + 1);
-                        x_memcpy((char*)paths[i], fullPath, length + 1);
+                        x_memcpy(paths[i], fullPath, length + 1);
                     }
                 }
                 iff.exitChunk();
@@ -172,7 +171,7 @@ int CBaseTexture::Load(const char* path, int mode) {
         iff.exitForm();
         iff.close();
         if (paths && count > 0) {
-            loaded = Load(paths, count);
+            loaded = Load(const_cast<const char**>(paths), count);
             SMEM_StackPopToMarker();
         }
         CreateTimer(rate, timerFlags);

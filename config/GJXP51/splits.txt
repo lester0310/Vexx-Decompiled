@@ -631,21 +631,69 @@ game/game_main_loop.cpp:
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
 
+game/game_controllers_front.cpp:
+	.text       start:0x80044584 end:0x80044618
+
+game/game_controllers.cpp:
+	.text       start:0x80044618 end:0x80044A4C
+
+game/save_files_front.cpp:
+	.text       start:0x80044A4C end:0x80045EFC
+
+game/history.cpp:
+	.text       start:0x80045EFC end:0x80046F80
+
 game/scene_level_management_suite.cpp:
-	.text       start:0x80044584 end:0x80052340
+	.text       start:0x80046F80 end:0x80050620
+
+game/level_tail.cpp:
+	.text       start:0x80050620 end:0x80052340
 
 game/level_fragments_suite.cpp:
 	.text       start:0x80052340 end:0x80052C50
 
+game/level_fragments.cpp:
+	.text       start:0x80052C50 end:0x80052FE8
+
+game/particle_container.cpp:
+	.text       start:0x80052FE8 end:0x80053C28
+
+game/pre_cache_manager.cpp:
+	.text       start:0x80053C28 end:0x80056184
+
+game/link.cpp:
+	.text       start:0x80056184 end:0x80057438
+
+game/link_cause.cpp:
+	.text       start:0x80057438 end:0x800578E8
+
+game/link_conditional.cpp:
+	.text       start:0x800578E8 end:0x80058134
+
+game/link_event.cpp:
+	.text       start:0x80058134 end:0x8005A3BC
+
+game/post_effect_link_events.cpp:
+	.text       start:0x8005A3BC end:0x8005B6F0
+
+game/predefined_link_causes.cpp:
+	.text       start:0x8005B6F0 end:0x8005BD80
+
 game/scene_particles_link_events_suite.cpp:
-	.text       start:0x80052C50 end:0x8006C578
+	.text       start:0x8005BD80 end:0x8006AFA8
+
+game/link_events_tail.cpp:
+	.text       start:0x8006AFA8 end:0x8006C578
 
 game/link_events_part2.cpp:
 	.text       start:0x8006C578 end:0x800708D8
 	.rodata     start:0x802606B4 end:0x8026073C
 
 game/scene_materials_navigation_suite.cpp:
-	.text       start:0x800708D8 end:0x800756FC
+	.text       start:0x800708D8 end:0x800711DC
+
+game/material_manager.cpp:
+	.text       start:0x800711DC end:0x800756FC
 
 game/nav_data.cpp:
 	.text       start:0x800756FC end:0x800769AC

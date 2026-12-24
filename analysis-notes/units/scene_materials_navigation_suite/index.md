@@ -33,3 +33,4 @@ Measure a source that is not split yet with `python3 tools/diff/range_check.py s
 
 - 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 22/467.
 - 2026-12-23: eight files (267 functions) were finished and split into matching units, and two more suites were made for the ranges behind them. What is left here: `verify_unit.py --all` → 10/89.
+- 2026-12-24: split. These files have their own units now, checked by `verify_unit.py` and the report: material_manager (0x800711DC-0x800756FC). This unit keeps the rest.
