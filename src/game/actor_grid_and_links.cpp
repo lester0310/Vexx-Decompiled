@@ -54,8 +54,9 @@ inline void Actor::DriveByMachine() {
     }
 }
 inline void Actor::ShowJoystickChange() {
-    joystick->frame = level ? level->frame : 0;
     joystick->active = 1;
+    int frame = level ? level->frame : 0;
+    joystick->frame = frame;
     JoystickChange change(1);
     HandleEvent(19, 0, &change);
 }
@@ -75,7 +76,7 @@ void EndFollowingParticles__6CActorFv(Actor* self) {
         Particle* particle = (*it).particle;
         switch ((*it).whenReleased) {
         case 0:
-            particle->followed = 0;
+            particle->Follow(0);
             particle->SetIsAlive(0);
             break;
         case 1:
@@ -106,10 +107,9 @@ void fn_800CB534(Actor* self, Actor& other) {
     other.links.object = 0;
     self->links.Set(links);
     if (links) {
-        Range<LinkCause*>& causes = links->causes;
-        int count = causes.size();
+        int count = links->causes.size();
         for (int i = 0; i < count; ++i) {
-            Range<Link*>& list = causes[i]->links;
+            Range<Link*>& list = links->causes[i]->links;
             int linkCount = list.size();
             for (int j = 0; j < linkCount; ++j) {
                 Link* link = list[j];
@@ -146,7 +146,7 @@ void fn_800CB864(Actor* self, float value, int isLimited, int notify) {
     if (self->active && notify && self->IsDead() && !wasDead) self->HandleDeath();
 }
 
-inline int IsInvulnerable(const Actor* self) { return (self->settings & 0x2000) != 0; }
+inline int CanBeDamaged(const Actor* self) { return !(self->settings & 0x2000); }
 
 // 0x800CB9A0 (512 bytes): CActor::HandleDamage(CDamageInfo&, int)
 void fn_800CB9A0(Actor* self, DamageInfo& damage, int notify) {
@@ -154,7 +154,7 @@ void fn_800CB9A0(Actor* self, DamageInfo& damage, int notify) {
     if (self->active && self->health) {
         if (amount < 0.0f) {
             self->health->current = Smaller(self->health->current - amount, self->health->maximum);
-        } else if (!IsInvulnerable(self) && self->IsDamagedBy(damage.kind)) {
+        } else if (CanBeDamaged(self) && self->IsDamagedBy(damage.kind)) {
             float minimum = self->health ? self->health->minimumDamage : 0.0f;
             if (!(amount < minimum)) {
                 float stunLeft = self->health ? self->health->hitStunLeft : 0.0f;
@@ -183,7 +183,7 @@ void fn_800CBBA0(Actor* self, float time) {
     } else {
         self->EditTimers()->hold = time;
         self->DriveByMachine();
-        if (self->GetMover()) self->GetMover()->position = self->position;
+        if (self->GetMover()) self->GetMover()->SetPosition(self->position);
         if (!wasHeld) self->HandleHold();
     }
 }
@@ -271,10 +271,8 @@ void fn_800CC4C8(Actor* self, const ModeInfo* info) {
         self->mode->info = info;
         self->mode->details = 0;
         self->SetModeDetails(info->details);
-        if (self->type) {
-            ModeAnimations* animations = self->type->Find(info->id);
-            if (animations) self->mode->details = animations->details;
-        }
+        ModeAnimations* animations = self->FindAnimations(info);
+        if (animations) self->mode->details = animations->details;
     }
     self->mode->previous = self->mode->current == before ? self->mode->previous : before;
 }
@@ -283,7 +281,7 @@ void fn_800CC4C8(Actor* self, const ModeInfo* info) {
 const ModeAnimation* fn_800CC600(const Actor* self, const ModeInfo* info) {
     const ModeAnimation* result = 0;
     if (info && info->id && self->type && self->type->modes.IsFilled()) {
-        ModeAnimations* animations = self->type->Find(info->id);
+        ModeAnimations* animations = self->FindAnimations(info);
         if (animations) {
             const Range<ModeAnimation>& list = animations->animations;
             const ModeAnimation* end = list.end();
@@ -636,8 +634,7 @@ void fn_800CFB38(Actor* self, float time) {
                 Destroy(*it);
                 it = self->connections->channels.erase(it);
             } else {
-                ++it;
-                self->DriveChannel(connection, time);
+                self->DriveChannel(*it++, time);
             }
         }
     }
@@ -651,7 +648,7 @@ void fn_800CFB38(Actor* self, float time) {
                 isDone = 1;
             } else {
                 fn_800CE2AC(*self, *connection, time);
-                if (connection->constraint.field24 < 0.0f) isDone = 1;
+                if (connection->constraint.IsBroken()) isDone = 1;
             }
             if (isDone) {
                 Destroy(connection);
@@ -806,9 +803,8 @@ void fn_800D11F8(Actor* self) {
         if (self->IsPrivate(0x100000) && self->type) {
             const Bounds& bounds = self->type->bounds;
             const Vector3& low = bounds.low;
-            const Vector3& high = bounds.high;
             float lowSquare = low.x * low.x + low.y * low.y + low.z * low.z;
-            float highSquare = (high.x * high.x + high.y * high.y + high.z * high.z) * 0.25f;
+            float highSquare = (bounds.high.x * bounds.high.x + bounds.high.y * bounds.high.y + bounds.high.z * bounds.high.z) * 0.25f;
             float lowLength = x_sqrt__Ff(lowSquare);
             float radius = x_sqrt__Ff(highSquare) + lowLength;
             if (radius > self->collision->radius) self->collision->radius = radius;
@@ -946,8 +942,8 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor* self, int mas
 void fn_800D1EE8(Actor* self, int settings) {
     int before = self->settings;
     self->settings = settings;
-    if ((before ^ self->settings) & 0x84000) self->SetUpdateGridPlacement();
-    if ((before ^ self->settings) & 0x40) self->PlaceInRenderGrid();
+    if ((before & 0x84000) != (self->settings & 0x84000)) self->SetUpdateGridPlacement();
+    if ((before & 0x40) != (self->settings & 0x40)) self->PlaceInRenderGrid();
 }
 
 // 0x800D1FCC (228 bytes): RemovePublicSetting__6CActorFQ26CActor17PublicSettingType

@@ -127,6 +127,7 @@ struct Particle {
         if (!(flags & mask)) return 0;
         return 1;
     }
+    void Follow(Actor* actor) { followed.Link(actor); }
     void SetIsAlive(int alive) __asm__("SetIsAlive__9CParticleFi");
 };
 // What becomes of a particle when its actor goes or changes its mode.
@@ -333,14 +334,6 @@ struct ActorTypeInfo {
     void AddReference() const __asm__("AddReference__14CActorTypeInfoCFv");
     void RemoveReference() const __asm__("fn_800DBF6C");
     int HotPointCount() const __asm__("HotPointCount__14CActorTypeInfoCFv");
-    ModeAnimations* Find(int mode) const {
-        const Range<ModeAnimations*>& list = modes;
-        ModeAnimations* result = 0;
-        unsigned count = list.Count();
-        for (unsigned i = 0; !result && i < count; ++i)
-            if (list[i]->mode == mode) result = list[i];
-        return result;
-    }
 };
 
 struct Counter {
@@ -406,6 +399,7 @@ struct Mover {
     Vector3 start;     // 8
     char field14[44];
     Vector3 position;  // 64
+    void SetPosition(const Vector3& newPosition) { position = newPosition; }
 };
 struct Specialties {
     char field0[16];
@@ -434,6 +428,7 @@ struct Constraint {
     char field28[16];
     int kind;  // 56
     char field3C[8];
+    int IsBroken() const { return field24 < 0.0f; }
     void Update(float time) __asm__("fn_801029DC");
     void Read(Actor& actor, const Vector3& position, const Vector3& angles) __asm__("fn_8010C100");
     void Write(Actor* actor, const Vector3& position) __asm__("fn_80105714");
@@ -743,10 +738,13 @@ struct Actor : ActorPrefix, SiblingLinks {
         return result;
     }
 
+    int LacksSpecialties() const { return specialties == 0; }
+    int LacksTimers() const { return timers.object == 0; }
+    int LacksMode() const { return mode.object == 0; }
+
     int HasLinks() const { return links.object ? 1 : 0; }
     CLinks* TypeLinks() const {
-        if (type) return type->links;
-        return 0;
+        return type ? type->links : 0;
     }
 
     int IsDead() const {
@@ -763,7 +761,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         return result;
     }
     CActorTimers* EditTimers() {
-        if (!timers.object) AddTimers();
+        if (LacksTimers()) AddTimers();
         return timers.object;
     }
     float TimeLeft() const {
@@ -779,11 +777,10 @@ struct Actor : ActorPrefix, SiblingLinks {
     int HasTumbling() const { return tumbling ? 1 : 0; }
 
     Specialties* EditSpecialties() {
-        if (!specialties) AddSpecialties();
+        if (LacksSpecialties()) AddSpecialties();
         return specialties;
     }
     int HasSpecialties() const { return specialties ? 1 : 0; }
-    int LacksSpecialties() const { return specialties == 0; }
     CBehaviours* GetBehaviours() const {
         if (!LacksSpecialties()) return specialties->behaviours.object;
         return 0;
@@ -797,8 +794,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         return 0;
     }
     Counters* GetCounters() const {
-        if (!LacksSpecialties()) return specialties->counters.object;
-        return 0;
+        return LacksSpecialties() ? 0 : specialties->counters.object;
     }
     Mover* GetMover() const {
         if (!LacksSpecialties()) return specialties->mover;
@@ -806,14 +802,23 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
 
     int HasMode() const { return mode.object ? 1 : 0; }
-    int LacksMode() const { return mode.object == 0; }
     int CurrentMode() const { return mode.object ? mode->current : 0; }
     const ModeInfo* CurrentModeInfo() const {
         if (!LacksMode()) return mode->info;
         return 0;
     }
+    ModeAnimations* FindAnimations(const ModeInfo* info) const {
+        ModeAnimations* result = 0;
+        if (type) {
+            const Range<ModeAnimations*>& list = type->modes;
+            unsigned count = list.Count();
+            for (unsigned i = 0; !result && i < count; ++i)
+                if (list[i]->mode == info->id) result = list[i];
+        }
+        return result;
+    }
     Mode* EditMode() {
-        if (!mode.object) AddMode();
+        if (LacksMode()) AddMode();
         return mode.object;
     }
 
