@@ -2209,3 +2209,6 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | Address of a vector argument is computed late, and saved registers are rotated | Pass the vector as a temporary (`f(..., vector3(0.0f, -h, 0.0f), ...)`), not as a named local | `fn_800C8D08` 136/136 |
 | A comparison appears twice with cr0 and then cr4 | An extra `int` copy of the test through an inline function that returns bool | `Turn__6CActor...` |
 | A constant differs from the decimal value by one in the last bit | The original computed it: `0.3f - 0.01f` is 0x3E947AE2, `0.29f` is 0x3E947AE1 | `fn_800C77F8` |
+| `addi rN,r1,X` (address of a local object) is set just before the loop and used only after it; ours keeps a `lis` in rN instead | The test after the loop goes through an inline method: `if (!bounce.IsEmpty()) p = new C(bounce);`. Its `this` is the pseudo that gcse moves up | `fn_80070C98` 149/149 |
+| `li r6,0; li r7,0` stored in two neighbouring words, although r0 holds 0 already | One 64-bit member: `unsigned long long time` set to 0 | `fn_800708D8` 66/66 |
+| The compiler writes an object without functions and without a message | Do not put `__asm__` names on constructors, destructors and methods that the unit defines. Use the mangled names in `tools/sym_fixups.json` | `scene_materials_navigation_suite` |

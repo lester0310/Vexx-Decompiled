@@ -174,6 +174,7 @@ public:
     int unknown4[28];
     CBounceBehaviour() __asm__("fn_801008C4");
     int ParseProperty(CTextFileParser& parser) __asm__("fn_801015B4");
+    int IsEmpty() const { return !isSet; }
 };
 
 class CMaterial : public CGameClassAllocator {
@@ -339,7 +340,7 @@ CMaterial* CMaterial::CreateByParsing(CTextFileParser& parser) {
             parser.GetNext();
         }
     }
-    if (bounce.isSet)
+    if (!bounce.IsEmpty())
         material->bounce = new CBounceBehaviour(bounce);
     return material;
 }
