@@ -39,6 +39,9 @@ struct vector3 {
         z *= v.z;
         return *this;
     }
+    vector3 operator-() const { return vector3(-x, -y, -z); }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+    vector3 Cross(const vector3& v) const { return vector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x); }
     vector3& operator+=(const vector3& v) {
         x += v.x;
         y += v.y;
@@ -320,6 +323,14 @@ struct CPhysics {
     vector3 m_force;     // 40
     vector3 m_lastForce; // 52
 
+    int HasMass() const { return m_mass > 0.0f && m_mass < 1e30f; }
+    void Accelerate(float time) {
+        m_velocity.x += m_force.x * time * m_inverseMass;
+        m_velocity.y += m_force.y * time * m_inverseMass;
+        m_velocity.z += m_force.z * time * m_inverseMass;
+        m_lastForce = m_force;
+        m_force.SetAll(0.0f);
+    }
     void SetMass(float mass) __asm__("SetMass__13CBasicPhysicsFf");
     void CorrectSpeed() __asm__("CorrectSpeed__13CBasicPhysicsFv");
 };
@@ -333,6 +344,13 @@ public:
 class CAngularPhysics : public CGameClassAllocator {
 public:
     int IsEmpty() const __asm__("fn_8012A480");
+
+    vector3& EditTorque() { return m_torque; }
+
+    vector3 m_inertia;  // 4: 0 for an axis that does not turn
+    char pad16[48];
+    vector3 m_spin;     // 64
+    vector3 m_torque;   // 76
 };
 // The functions of the current mode of an actor
 struct ModeStep {
@@ -345,6 +363,7 @@ struct ModeState {
 struct ModeInfo {
     char pad0[12];
     unsigned int m_flags; // 12
+    int HasFlag(int flag) const { return (m_flags & flag) ? 1 : 0; }
 };
 class CActorMode {
 public:
@@ -404,11 +423,36 @@ class CRegion {
 public:
     void ApplyTo(CActor& actor, float time, vector3& gravity, float scale) __asm__("ApplyTo__7CRegionFR6CActorfR7vector3f");
 };
+// x_std::list<safe_ptr<CActor> >
+class ActorList {
+public:
+    struct Node {
+        Node* m_next;
+        Node* m_previous;
+        ActorRef m_actor; // 8
+    };
+    struct iterator {
+        Node* m_node;
+        ActorRef& operator*() const { return m_node->m_actor; }
+        iterator& operator++() {
+            m_node = m_node->m_next;
+            return *this;
+        }
+        bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+    };
+    int size() const __asm__("size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    // The variable arguments are only for the calling convention of the retail code.
+    iterator begin(...) __asm__("begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    iterator end(...) __asm__("SetThickness__4CFogPc"); // the linker merged both
+};
 class CActorAssociates {
 public:
     ~CActorAssociates();
     char pad0[4];
-    ActorRef m_carrier; // 4
+    ActorRef m_carrier;    // 4
+    ActorRef m_actor16;    // 16
+    char pad28[32];
+    ActorList m_regions;   // 60
 };
 class CActorActivity {
 public:
@@ -418,6 +462,8 @@ public:
     float m_value12;
     float m_value16;
     int m_item20;   // 20
+
+    void Consider(const CCollision& collision) __asm__("Consider__11CGroundInfoFRC10CCollision");
 };
 class CPathFollower {
 public:
@@ -487,6 +533,7 @@ public:
     }
     CActorActivity* Item8() const { return m_item8; }
     CActorActivity* GroundInfo() const { return m_groundInfo; }
+    int HasGroundInfo() const { return m_groundInfo ? 1 : 0; }
     CPathFollower* Follower() const { return m_follower; }
     CPlatformBehaviour* Platform() const { return m_platform; }
     CBounceBehaviour* Bouncer() const { return m_bouncer; }
@@ -635,7 +682,7 @@ public:
     int m_word0;
     Attributes m_attributes; // 4
     char pad44[5];
-    unsigned char m_isIgnored; // 49
+    unsigned char m_isSolid;   // 49
     char pad50[2];
     // 52: table of virtual functions
     virtual void Slot1();
@@ -656,12 +703,25 @@ public:
     x_std::vector<CCollisionPart*> m_parts; // 8
 };
 
-struct CMaterial {
-    char pad0[36];
+class CMaterial {
+public:
+    char pad0[16];
+    float m_friction;            // 16: negative when the actor decides
+    char pad20[16];
     CBounceBehaviour* m_bouncer; // 36
+    int m_word40;
+    // 44: table of virtual functions
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void HandleTouch(CActor* target, CActor* source); // 3
 };
 class CCollision {
 public:
+    vector3 LeftOverMovement() const __asm__("LeftOverMovement__10CCollisionCFv");
+    vector3 UnitTangent() const __asm__("UnitTangent__10CCollisionCFv");
+    vector3 FaceNormal() const __asm__("FaceNormal__10CCollisionCFv");
+    void GetLeftOverMovement(vector3& movement) const __asm__("GetLeftOverMovement__10CCollisionCFR7vector3");
+
     char pad0[20];
     float m_fraction;       // 20
     vector3 m_touchPoint;   // 24
@@ -679,8 +739,8 @@ public:
 };
 class CCollisionResponse {
 public:
-    int m_movesLeft;
-    vector3 m_nextMovement;
+    int m_movesLeft; // 0
+    int m_flag;      // 4
 };
 
 class CLevel {
@@ -802,10 +862,12 @@ public:
     void SetupUpdateFunctions();
     void Setup();
     int ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const;
+    void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
     int HandleCollisionFromActor(CActor& other, const CCollision& collision);
 
     void SetActorTypeInfo(const CActorTypeInfo* info) __asm__("SetActorTypeInfo__6CActorFPC14CActorTypeInfo");
     void SetCarrier(CActor* carrier) __asm__("SetCarrier__6CActorFP6CActor");
+    void GetShoved(const vector3& movement, CActor* source, const vector3* normal) __asm__("GetShoved__6CActorFRC7vector3P6CActorPC7vector3");
     void RemoveAllPassengers() __asm__("fn_800D4ACC");
     void RemoveAllRegions() __asm__("fn_800D6524");
     void SetParent(CActor* parent) __asm__("fn_800D18A0");
@@ -892,6 +954,7 @@ public:
     }
     int IsHeld() const { return m_timers.IsSet() && m_timers->m_hold != 0.0f; }
     CActor* Holder() const { return m_connections.Get() ? static_cast<CActor*>(m_connections->m_holder) : 0; }
+    CActor* Actor16() const { return m_associates.Get() ? static_cast<CActor*>(m_associates->m_actor16) : 0; }
     CActor* Carrier() const { return m_associates.Get() ? static_cast<CActor*>(m_associates->m_carrier) : 0; }
     ModeState* State() const { return m_mode.Get() ? m_mode->m_state : 0; }
     vector3& EditMove() { return m_move; }
@@ -929,9 +992,38 @@ public:
         m_isMatrixOld |= kScaled;
         RefreshWorldSphere();
     }
+    float Friction() const { return m_physics ? m_physics->m_friction : 0.0f; }
+    float Elasticity() const { return m_physics ? m_physics->m_elasticity : 0.0f; }
+    float Mass() const { return m_physics ? m_physics->m_mass : 0.0f; }
+    int HasMass() const { return m_physics && m_physics->HasMass(); }
+    int Spins() const { return m_angularPhysics.IsSet(); }
+    // More than five times as heavy as the other
+    int Dominates(const CActor& other) const {
+        int result;
+        if (HasMass())
+            result = other.HasMass() && HasFlag(512) && Mass() >= other.Mass() * 5.0f;
+        else
+            result = other.HasMass();
+        return result;
+    }
+    int IsSolid() const { return HasFlag(128) && m_isActive && m_collision.IsSet(); }
+    int CollidesWith(CActor& other) {
+        return IsSolid() && other.IsSolid() && other.HasKind(m_mask540) && !HasKind(other.m_mask544 | other.m_word548) &&
+               !other.HasKind(m_mask544 | m_word548) && (!HasOption(2) || AllowsCollision(&other)) &&
+               (!other.HasOption(2) || other.AllowsCollision(this));
+    }
+    int IsImmovable() const { return !m_physics || m_physics->m_inverseMass == 0.0f; }
+    int IsMovable() const { return !IsHeld() && !IsImmovable(); }
+    ModeInfo* CheckedModeInfo() const { return m_mode.IsNull() ? 0 : m_mode->m_info; }
+    int ModeHasFlag(int flag) const { return CheckedModeInfo() && CheckedModeInfo()->HasFlag(flag); }
+    int Falls() const { return (m_flags & 4) && (!Mesh() || !ModeHasFlag(2)); }
+    int HasGroundInfo() const { return m_specialties.IsSet() && m_specialties->HasGroundInfo(); }
+    int IsOnGround() const { return m_specialties.IsSet() && m_specialties->HasGroundInfo() && GroundInfoIsActive(); }
+    int RegionCount() const { return m_associates.Get() ? m_associates->m_regions.size() : 0; }
     int IsInvisible() const { return m_geometry ? m_geometry->m_word36 : GeometryFileName()[0] == 0; }
     int PathIdentifier() const { return m_specialties.IsNull() ? 0 : m_specialties->m_path; }
     CActorActivity* GroundInfo() const { return m_specialties.Get() ? m_specialties->GroundInfo() : 0; }
+    CActorActivity* CheckedGroundInfo() const { return m_specialties.IsNull() ? 0 : m_specialties->m_groundInfo; }
     CActorActivity* EditItem8() const { return m_specialties.Get() ? m_specialties->Item8() : 0; }
     CPlatformBehaviour* Platform() const { return m_specialties.Get() ? m_specialties->m_platform : 0; }
     CBounceBehaviour* Bouncer() const { return m_specialties.Get() ? m_specialties->m_bouncer : 0; }
@@ -1021,11 +1113,15 @@ public:
     virtual void HandleAnimationEnd();       // 12
     virtual void HandleEvent(int event, CActor* other, const void* data); // 13
     SLOT(14) SLOT(15) SLOT(16) SLOT(17) SLOT(18) SLOT(19)
-    SLOT(20) SLOT(21) SLOT(22) SLOT(23) SLOT(24) SLOT(25) SLOT(26)
+    SLOT(20)
+    virtual int IsCarriedAfter(CActor* other, const CCollision* collision); // 21
+    SLOT(22) SLOT(23) SLOT(24) SLOT(25) SLOT(26)
     virtual void FollowPath(CPath* path);    // 27
     SLOT(28) SLOT(29)
-    SLOTS(3)
-    SLOT(40) SLOT(41) SLOT(42) SLOT(43) SLOT(44)
+    virtual int AllowsCollision(CActor* other); // 30
+    SLOT(31) SLOT(32) SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39)
+    SLOT(40) SLOT(41) SLOT(42) SLOT(43)
+    virtual float HitActor(CActor* other, const CCollision* collision); // 44
     virtual void LoadGeometry(const char* name, int option); // 45
     SLOT(46) SLOT(47) SLOT(48)
     virtual void DoSetup();                  // 49

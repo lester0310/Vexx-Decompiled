@@ -1,6 +1,10 @@
 {
  "actor_collision_response.o": [
   [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
    "Setup__6CActor",
    "Setup__6CActorFv"
   ],
