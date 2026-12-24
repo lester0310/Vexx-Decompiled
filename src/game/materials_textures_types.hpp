@@ -1,5 +1,6 @@
 #ifndef GAME_MATERIALS_TEXTURES_TYPES_HPP
 #define GAME_MATERIALS_TEXTURES_TYPES_HPP
+#pragma interface
 // Types shared by material.cpp and material_manager.cpp. The class and method names come from the PS2 build.
 // Offsets are in bytes. The labels bind declared functions to their retail symbols.
 
