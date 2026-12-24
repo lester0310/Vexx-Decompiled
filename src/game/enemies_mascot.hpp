@@ -513,4 +513,13 @@ inline float FlatDistance(const MascotActor* a, const Vec3& b) { return Square(a
 inline bool IsLow(float y, float limit) { return y < limit; }
 inline float FlatDistance(const Vec3& a, const Vec3& b) { return Square(a.x - b.x) + Square(a.z - b.z); }
 
+// INFERRED: the items that the player has.
+struct CMascotInventory {
+    int word0;
+    char* first;
+    char* last;
+    int word12;
+    const void* table;              // 16
+};
+
 #endif

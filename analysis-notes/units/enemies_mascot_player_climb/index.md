@@ -39,6 +39,10 @@ All names except the ones in the symbol table are INFERRED. Must be built with `
   before the first compare; we copy it to `r12` after the branch. Needed so far: `near` is shared by both loops, `*near` is read again for each
   use, and the end is an iterator structure. Tried without effect: about 100 forms of the loop (plain pointer, iterators for one or both ends,
   compare through inline functions, integer and `const` types, order of the declarations).
+- 2026-12-24 (integration): split by constant runs into eleven units, `main.dol` SHA-1 OK. Matched: `mascot_inventory`, `player_climb_drift`, `player_climb_hands`,
+  `player_climb_update`, `player_climb`, `pad_opponent_wait`, `pad_opponent_init`, `pad_opponent_modes`, `pad_opponent`. Open: `player_climb_bar_input`
+  (`fn_801EE1A0`) and `pad_opponent_choice` (`fn_801EF838`). The constants at 0x802877C8 (-0.05, 0.05) and 0x802879F4 (0, -1) that no function reads stay in
+  the gaps between units; nothing was invented for them.
 
 ## Constants
 

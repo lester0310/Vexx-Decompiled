@@ -2142,3 +2142,4 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | The z of a new vector is read back from the stack | The vector was filled in the order z, x, y | `enemies_wallclimber_dialog_countdown` |
 | Only `lis` of a constant is early, the load is late | A `const float` local before the `switch` or call | `enemies_csnuffle` |
 | A string literal is used by two units of one original file | Define it in the first unit as `extern const char lbl_X[] = "..."` at its place in the order, declare it in the second | `countdown_display_end`, `wall_climber_collision` |
+| Instructions move for no visible reason in a function with many constants | Compare the constant values first: a wrong value that equals another one is shared by the compiler and moves code | `fn_801EC214` 1499/1499 |

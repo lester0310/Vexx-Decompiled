@@ -309,24 +309,6 @@
    "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
   ]
  ],
- "enemies_mascot_player_climb.o": [
-  [
-   "sym_ct__16CMascotInventoryFv",
-   "__ct__16CMascotInventoryFv"
-  ],
-  [
-   "sym_CPlayerClimb_Setup",
-   "CPlayerClimb::Setup"
-  ],
-  [
-   "sym_CPlayerClimb_SetupClimbers",
-   "CPlayerClimb::SetupClimbers"
-  ],
-  [
-   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
-   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
-  ]
- ],
  "bosses_yabu_final_encounter.o": [
   [
    "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
@@ -12174,6 +12156,66 @@
   [
    "sym_CWallClimber_SetCollision",
    "CWallClimber::SetCollision"
+  ]
+ ],
+ "mascot_inventory.o": [
+  [
+   "sym_ct__16CMascotInventoryFv",
+   "__ct__16CMascotInventoryFv"
+  ]
+ ],
+ "player_climb.o": [
+  [
+   "sym_CPlayerClimb_Setup",
+   "CPlayerClimb::Setup"
+  ],
+  [
+   "sym_CPlayerClimb_SetupClimbers",
+   "CPlayerClimb::SetupClimbers"
+  ]
+ ],
+ "pad_opponent_choice.o": [
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ]
+ ],
+ "pad_opponent_wait.o": [
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ]
+ ],
+ "pad_opponent_modes.o": [
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "player_climb_drift.o": [
+  [
+   "sym_CWallClimber_Position",
+   "CWallClimber::Position"
+  ]
+ ],
+ "player_climb_update.o": [
+  [
+   "sym_CWallClimber_Position",
+   "CWallClimber::Position"
+  ],
+  [
+   "sym_CDebugI_PrintToScreen_80255BA8",
+   "CDebugI::PrintToScreen_80255BA8"
+  ]
+ ],
+ "player_climb_hands.o": [
+  [
+   "sym_CDebugI_PrintToScreen_802269B0",
+   "CDebugI::PrintToScreen_802269B0"
   ]
  ]
 }

@@ -7506,8 +7506,48 @@ game/enemies_wallclimber.cpp:
 	.text       start:0x801E9718 end:0x801EB928
 	.rodata     start:0x80287620 end:0x8028768C
 
-game/enemies_mascot_player_climb.cpp:
-	.text       start:0x801EB928 end:0x801F06C4
+game/mascot_inventory.cpp:
+	.text       start:0x801EB928 end:0x801EB9D8
+
+game/player_climb_drift.cpp:
+	.text       start:0x801EB9D8 end:0x801EC214
+	.rodata     start:0x8028776C end:0x802877C8
+
+game/player_climb_hands.cpp:
+	.text       start:0x801EC214 end:0x801EE1A0
+	.rodata     start:0x802877D0 end:0x80287868
+
+game/player_climb_bar_input.cpp:
+	.text       start:0x801EE1A0 end:0x801EE2D0
+	.rodata     start:0x80287868 end:0x80287870
+
+game/player_climb_update.cpp:
+	.text       start:0x801EE2D0 end:0x801EF414
+	.rodata     start:0x80287870 end:0x802878E4
+
+game/player_climb.cpp:
+	.text       start:0x801EF414 end:0x801EF838
+	.rodata     start:0x8028790C end:0x80287928
+
+game/pad_opponent_choice.cpp:
+	.text       start:0x801EF838 end:0x801EFB08
+	.rodata     start:0x80287998 end:0x802879A0
+
+game/pad_opponent_wait.cpp:
+	.text       start:0x801EFB08 end:0x801F01FC
+	.rodata     start:0x802879A0 end:0x802879C8
+
+game/pad_opponent_init.cpp:
+	.text       start:0x801F01FC end:0x801F033C
+	.rodata     start:0x802879F0 end:0x802879F4
+
+game/pad_opponent_modes.cpp:
+	.text       start:0x801F033C end:0x801F0538
+	.rodata     start:0x802879FC end:0x80287A04
+
+game/pad_opponent.cpp:
+	.text       start:0x801F0538 end:0x801F06C4
+	.rodata     start:0x80287A74 end:0x80287A7C
 
 game/enemies_minigame_ai_camera.cpp:
 	.text       start:0x801F06C4 end:0x801F4698
