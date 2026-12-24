@@ -1006,7 +1006,7 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
                 level->preCache = manager;
                 manager->Load(files);
             } else {
-                x_printf__FPCce("No pre-cache file found for %s. That's bad for final (or near-final) builds, except maybe for really", level->fileName.data);
+                x_printf__FPCce("No pre-cache file found for %s. That's bad for final (or near-final) builds, except maybe for really small levels\n", level->fileName.data);
             }
             lbl_802A6758();
         }
@@ -1607,7 +1607,7 @@ int fn_8004A6F0(const Level* level, Vector3& point, const Camera* camera) {
             found = 1;
         }
         if (!found && level->settings.flags)
-            LogWarning__5CGameFPCce(_g_Game, "Could not find camera or player for using render distances.");
+            LogWarning__5CGameFPCce(_g_Game, "Could not find camera o~r player for using render distances.");
     }
     return found;
 }
@@ -1958,7 +1958,7 @@ void fn_8004C7D0(Level*, Camera* camera) {
             View view;
             view = camera->CurrentView();
             if (lbl_8030A8BC.changeFieldOfView)
-                view.SetXFOV(lbl_8030A8BC.fieldOfView * 0.01745329f);
+                view.SetXFOV(lbl_8030A8BC.fieldOfView * 0.017453292f);
             if (lbl_8030A8BC.changeLimits)
                 view.SetZLimits(lbl_8030A8BC.nearLimit, lbl_8030A8BC.farLimit);
             fn_80005388(&view);
