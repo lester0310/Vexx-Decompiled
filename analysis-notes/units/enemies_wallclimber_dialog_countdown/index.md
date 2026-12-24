@@ -46,3 +46,7 @@ The score counts functions with equal instructions, relocations masked. Every co
 - 2026-12-24: more forms without gain. `fn_801E6E58`: the constant 0 must be created before 1. Every store order, `const float` at four places with all
   uses, and a "set state" function (five forms in six orders): best stays 1. `fn_801E6F30`: 96 places and types of `countsDown`; compared after the slide
   is initialised 30 differ. `fn_801E87E0`: 60 forms of the two material tests and nine of the last comparison: best stays 11.
+- 2026-12-24: `fn_801E87E0` 11 to 9 differences (4 of them branch offsets of one missing instruction): `CanHold(material)` tests `!material` first, and
+  `CanHold(hit)` has two returns. Left: retail makes the last comparison in `r3` and copies it to `r11`. `-limit <= dot` gives this copy, but turns the operands
+  round (2 differ). About 250 forms tried. `fn_801E8C94`: 0.01 is a named constant (`kWallGap`) defined after the function, so the order of the constants now agrees;
+  still 11 registers. `fn_801E6F30`: 220 forms of the slide setup, none better than 12.

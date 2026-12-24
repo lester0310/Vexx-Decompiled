@@ -15,7 +15,10 @@ void fn_801EE1A0(CPlayerClimb* self) {
                 mode = kMonkeyBarIdleLeft;
         }
     } else if (distance(self->player->stickY) > 0.5f || distance(self->player->stickX) > 0.5f) {
-        self->barHand = mode == kMonkeyBarIdleRight ? 0 : 1;
+        if (mode == kMonkeyBarIdleRight)
+            self->barHand = 0;
+        else
+            self->barHand = 1;
         mode = kMonkeyBarMove;
     }
     self->player->ChangeMode(mode);

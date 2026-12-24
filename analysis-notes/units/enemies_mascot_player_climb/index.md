@@ -43,6 +43,8 @@ All names except the ones in the symbol table are INFERRED. Must be built with `
   `player_climb_update`, `player_climb`, `pad_opponent_wait`, `pad_opponent_init`, `pad_opponent_modes`, `pad_opponent`. Open: `player_climb_bar_input`
   (`fn_801EE1A0`) and `pad_opponent_choice` (`fn_801EF838`). The constants at 0x802877C8 (-0.05, 0.05) and 0x802879F4 (0, -1) that no function reads stay in
   the gaps between units; nothing was invented for them.
+- 2026-12-24: `fn_801EE1A0` matches (76/76): `barHand` is stored in an `if`/`else`, not with `? :`. Then the block that follows the store is free of memory
+  writes, and the compiler puts the reload of the player there. `fn_801EF838`: 120 more forms (iterator classes, functions for begin and end): best stays 8.
 
 ## Constants
 

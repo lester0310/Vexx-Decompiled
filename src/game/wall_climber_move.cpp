@@ -46,6 +46,9 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
     return result;
 }
 
+// INFERRED: how far it pushes away from the wall. A named constant, because retail stores it after all others of the function.
+extern const float kWallGap;
+
 // 0x801E8C94 (1572 bytes)
 int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDirection) {
     int result = 0;
@@ -58,13 +61,8 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
         wallUp.Normalize();
         vector3 wallSide = wallUp.Cross(normal);
         CSpaceProbe probe(self->level, self->radius, self->mask, vector3(1.0f, 0.0f, 0.0f), vector3(0.0f, 1.0f, 0.0f), vector3(0.0f, 0.0f, 1.0f));
-        vector3 step = wallSide * right;
-        {
-            vector3 away = normal * 0.01f;
-            vector3 rise = wallUp * up;
-            step += rise;
-            step += away;
-        }
+        vector3 step = wallSide * right + wallUp * up;
+        step += normal * kWallGap;
         probe.PutAt(position);
         probe.WarpBy(normal * (self->radius * 1.05f));
         if (probe.MoveBy(step)) {
@@ -99,4 +97,6 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
     }
     return result;
 }
+
+extern const float kWallGap = 0.01f;
 }

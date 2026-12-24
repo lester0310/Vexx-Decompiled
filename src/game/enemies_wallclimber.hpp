@@ -306,8 +306,9 @@ struct CWallClimber {
     bool CanHold(const CMaterial* material) const {
         bool can = true;
         if (materialKinds) {
-            can = false;
-            if (material)
+            if (!material)
+                can = false;
+            else
                 can = material->Is(materialKinds);
         }
         return can;
@@ -319,12 +320,9 @@ struct CWallClimber {
         return can;
     }
     bool CanHold(const CCollision& hit) const {
-        bool can;
         if (CanHold(hit.material) || CanHold(hit.face))
-            can = true;
-        else
-            can = false;
-        return can;
+            return true;
+        return false;
     }
 };
 
