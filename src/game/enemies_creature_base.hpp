@@ -181,6 +181,8 @@ inline Vec3& ChangeVelocity(ActorBase* actor) {
     return actor->physics->velocity;
 }
 
+// A vector that an inline function returns is addressed directly on the stack, as in retail.
+inline Vec3 CopyOf(const Vec3& v) { return v; }
 inline void MarkHurt(Creature* self) {
     self->value936 = 0.0f;
     self->byte940 = 1;

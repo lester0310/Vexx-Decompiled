@@ -135,10 +135,12 @@ int fn_801C9C04(Creature* self, const Vec3& direction) {
     float height = 0.5f;
     if (tall != 0.0f)
         height = tall;
-    Vec3 from = direction;
-    from.Set(from.x * ahead + self->Position().x, from.y * ahead + self->Position().y + lift, from.z * ahead + self->Position().z);
+    Vec3 from = CopyOf(direction);
+    from.x = from.x * ahead + self->Position().x;
+    from.y = from.y * ahead + self->Position().y + lift;
+    from.z = from.z * ahead + self->Position().z;
     float radius = self->value924;
-    Vec3 way = YAxis__6CLevelFv();
+    Vec3 way = CopyOf(YAxis__6CLevelFv());
     way *= -(height + lift);
     Collision collision;
     return !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, self->collisionKinds, from, way, radius);
@@ -148,6 +150,8 @@ int fn_801C9C04(Creature* self, const Vec3& direction) {
 void fn_801C9D88(Creature* self, const Vec3& a, const Vec3& b) {
     float cosine = Dot(a, b);
     Vec3 home = self->origin;
+    // INFERRED: nothing uses this vector. Retail keeps 16 bytes of the stack for it, so a removed calculation or a leftover stood here.
+    Vec3 unused;
     if (cosine >= 0.9f)
         self->V76(15);
     else if (!(cosine < -0.9f))
@@ -381,7 +385,8 @@ void fn_801CB394(Creature* self) {
 
 // 0x801CB4E0 (528 bytes)
 void fn_801CB4E0(Creature* self, float) {
-    Creature* prey = Prey(self);
+    // Not Prey(self): the two tests below must read the same variable.
+    Creature* prey = self->target1312.kind == 1 ? static_cast<Creature*>(__cl__Ct8safe_ptr1Z6CActor(&self->target1312.actor)) : 0;
     self->bodyScale = 1.0f;
     if (!prey || !(prey->flags & 0x40000)) {
         self->V100();
