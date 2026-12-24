@@ -7550,8 +7550,53 @@ game/pad_opponent.cpp:
 	.text       start:0x801F0538 end:0x801F06C4
 	.rodata     start:0x80287A74 end:0x80287A7C
 
-game/enemies_minigame_ai_camera.cpp:
-	.text       start:0x801F06C4 end:0x801F4698
+game/minigame_ai.cpp:
+	.text       start:0x801F06C4 end:0x801F08D8
+	.rodata     start:0x80287AA8 end:0x80287AAC
+
+game/minigame_ai_modes.cpp:
+	.text       start:0x801F08D8 end:0x801F0ED0
+	.rodata     start:0x80287B1C end:0x80287B50
+	.bss        start:0x8031ED24 end:0x8031ED30
+
+game/minigame_ai_setup.cpp:
+	.text       start:0x801F0ED0 end:0x801F10D4
+	.rodata     start:0x80287B80 end:0x80287B88
+
+game/motion_blur_draw.cpp:
+	.text       start:0x801F10D4 end:0x801F16C8
+
+game/motion_blur_render.cpp:
+	.text       start:0x801F16C8 end:0x801F18B4
+	.rodata     start:0x80287C44 end:0x80287C4C
+
+game/motion_blur.cpp:
+	.text       start:0x801F18B4 end:0x801F1A6C
+
+game/prism_blur_draw.cpp:
+	.text       start:0x801F1A6C end:0x801F2440
+
+game/prism_blur.cpp:
+	.text       start:0x801F2440 end:0x801F259C
+
+game/radial_blur_draw.cpp:
+	.text       start:0x801F259C end:0x801F30B4
+
+game/radial_blur.cpp:
+	.text       start:0x801F30B4 end:0x801F3208
+
+game/shimmer_effect_draw.cpp:
+	.text       start:0x801F3208 end:0x801F4284
+
+game/shimmer_effect.cpp:
+	.text       start:0x801F4284 end:0x801F43CC
+
+game/snapshot_filter_reset.cpp:
+	.text       start:0x801F43CC end:0x801F43F8
+
+game/snapshot_filter.cpp:
+	.text       start:0x801F43F8 end:0x801F4698
+	.rodata     start:0x80288028 end:0x80288030
 
 game/enemies_world_combat_tail.cpp:
 	.text       start:0x801F4698 end:0x80207978

@@ -1,0 +1,139 @@
+// Vexx (GJXP51) - Prism edged blur effect: drawing
+// Range: 0x801F1A6C - 0x801F2440 (2516 bytes, 2 functions)
+// Built with -mps-float.
+#include "game/minigame_decls.hpp"
+
+extern "C" {
+// 0x801F1A6C (1436 bytes)
+void fn_801F1A6C(TintedBlurEffect* self) {
+    if (!self->IsActive() && self->cameras.empty())
+        return;
+    ScreenBitmap* target = getRenderTarget();
+    beginMaterials();
+    updateFog();
+    fn_80011F2C(0x05555333);
+    if (fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0)) {
+        beginMaterials();
+        fn_8002E6E8(1);
+        fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);
+        fn_8002A56C(1);
+        fn_8002A29C(0, 1, 4, 60, 0, 125);
+        fn_8002E50C(0, 0, 0, 4);
+        fn_8002DCE4(0, 0);
+        ENG_SetAlphaBlendEnable__Fi(1);
+        fn_8002EB50(1, 7, 1);
+        fn_8002E9CC(1, 1, 0, 3);
+        fn_8002AED4(0);
+        float u0, v0, u1, v1;
+        if (!self->cameras.empty()) {
+            for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
+                ScreenCamera* camera = *item;
+                if (!self->user || self->user->Uses(camera)) {
+                    view seen;
+                    seen = camera->View();
+                    int left, top, right, bottom;
+                    seen.GetViewport(left, top, right, bottom);
+                    float x0 = left;
+                    float y0 = top;
+                    float x1 = right;
+                    float y1 = bottom;
+                    float width = x1 - x0;
+                    float height = y1 - y0;
+                    float scaleX = 1.0f / target->Width();
+                    float scaleY = 1.0f / target->Height();
+                    self->camera = *item;
+                    u0 = x0;
+                    v0 = y0;
+                    u1 = x1;
+                    v1 = y1;
+                    fn_801F2008(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
+                }
+            }
+        } else {
+            float width = target->Width();
+            float height = target->Height();
+            self->camera = screenEffects->camera;
+            u0 = v0 = 0.0f;
+            u1 = v1 = 1.0f;
+            fn_801F2008(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
+        }
+        fn_8002EB50(1, 3, 1);
+        fn_8002E9CC(1, 4, 5, 0);
+        ENG_SetAlphaBlendEnable__Fi(0);
+        beginMaterials();
+    }
+}
+
+// 0x801F2008 (1080 bytes)
+void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
+    unsigned char red = static_cast<unsigned char>(self->red * 255.0f);
+    unsigned char green = static_cast<unsigned char>(self->green * 255.0f);
+    unsigned char blue = static_cast<unsigned char>(self->blue * 255.0f);
+    float strength = 1.0f;
+    float drawnWidth = width;
+    float drawnHeight = height;
+    float inset = 0.1f;
+    float left = u0;
+    float top = v0;
+    float right = u1;
+    float bottom = v1;
+    float lastWidth = drawnWidth * 0.6f;
+    float lastHeight = drawnHeight * 0.6f;
+    ScreenCamera* camera = self->camera;
+    if (camera) {
+        static AiVec3 lastPosition;
+        static AiVec3 lastRotation;
+        AiVec3 position = camera->position;
+        AiVec3 rotation;
+        GetRotations__6CActorCFP7radian3(camera, &rotation);
+        AiVec3 moved;
+        moved = position - lastPosition;
+        if (x_sqrt__Ff(moved.SquaredLength()) > 0.25f) {
+            lbl_802A7E34 = 1;
+            if (lbl_802A7E30 > 0.1f)
+                lbl_802A7E30 -= 0.026666667f;
+            lastPosition = position;
+            lastRotation = rotation;
+        } else if (lbl_802A7E34 == 1) {
+            if (lbl_802A7E30 < 0.95f) {
+                lbl_802A7E30 += 0.006666667f;
+            } else {
+                lbl_802A7E30 = 0.95f;
+                lbl_802A7E34 = 0;
+            }
+        }
+    } else {
+        lbl_802A7E34 = 0;
+    }
+    int steps = 16;
+    float stepWidth = (lastWidth - width) / steps;
+    float stepHeight = (lastHeight - height) / steps;
+    float stepU = (u1 - u0) * inset / steps;
+    float stepV = (v1 - v0) * inset / steps;
+    for (int i = 0; i < steps; ++i) {
+        if (i > 0) {
+            if (lbl_802A7E34 == 1)
+                strength = lbl_802A7E30;
+            else if (i < steps - 1)
+                strength = 0.7f;
+            else
+                strength = 0.95f;
+        } else {
+            strength = 1.0f;
+        }
+        VertexColor color;
+        color.r = red;
+        color.g = green;
+        color.b = blue;
+        color.a = static_cast<int>(strength * 255.0f);
+        fn_80012AD8(color, x + width * 0.5f - drawnWidth * 0.5f, y + height * 0.5f - drawnHeight * 0.5f, 1.0f, drawnWidth, drawnHeight,
+            left, top, right, bottom);
+        drawnWidth += stepWidth;
+        drawnHeight += stepHeight;
+        left += stepU;
+        right -= stepU;
+        top += stepV;
+        bottom -= stepV;
+    }
+}
+}

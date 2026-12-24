@@ -26,3 +26,5 @@ Code of an enemy that hides in the ground (`enemies_burrower_*`), the Electricut
   success: about 40 forms (block copy, words, members, helpers by value and by reference, one variable for both places, the time as a local).
 - 2026-12-24, `fn_801C1AE8`, 100 instructions, 8 differ: `fsubs` of the Y distance stands one load later in retail, and so two register pairs are swapped. Tested without
   success: about 35 forms (all orders of the three differences, limit `const` or not, helper with an actor, sum in steps, `middle` through helpers, `Collision` first).
+- 2026-12-24: `fn_801C0E5C` still 15 positions. Retail loads the constants after the stores; only constants in a struct or array that is not `const` give part of that order (11), and that is no real form.
+- 2026-12-24: `fn_801C1AE8` still 8 differ. About 36 more forms of the loop and the temporaries, no gain.

@@ -291,24 +291,6 @@
    "CMaterialManager::DeleteMaterial"
   ]
  ],
- "enemies_minigame_ai_camera.o": [
-  [
-   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
-   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
-  ],
-  [
-   "sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap",
-   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
-  ],
-  [
-   "sym_CSnapshotEffect_InTextureRender",
-   "CSnapshotEffect::InTextureRender"
-  ],
-  [
-   "sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap",
-   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
-  ]
- ],
  "bosses_yabu_final_encounter.o": [
   [
    "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
@@ -12230,6 +12212,122 @@
   [
    "sym_CWallClimber_Position",
    "CWallClimber::Position"
+  ]
+ ],
+ "minigame_ai.o": [
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ]
+ ],
+ "minigame_ai_setup.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ]
+ ],
+ "motion_blur_render.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "prism_blur.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "radial_blur.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "shimmer_effect.o": [
+  [
+   "sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap",
+   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
+  ],
+  [
+   "sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap",
+   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "snapshot_filter.o": [
+  [
+   "sym_CSnapshotEffect_InTextureRender",
+   "CSnapshotEffect::InTextureRender"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "minigame_ai_modes.o": [
+  [
+   "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ]
+ ],
+ "shimmer_effect_draw.o": [
+  [
+   "sym_CMaterialManager_DeferredPreRender",
+   "CMaterialManager::DeferredPreRender"
+  ],
+  [
+   "sym_CParticleSystem_ParticlesIn2ndRenderStage",
+   "CParticleSystem::ParticlesIn2ndRenderStage"
+  ],
+  [
+   "sym_CParticleSystem_Render",
+   "CParticleSystem::Render"
+  ],
+  [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ]
+ ],
+ "motion_blur_draw.o": [
+  [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ]
+ ],
+ "prism_blur_draw.o": [
+  [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ]
+ ],
+ "radial_blur_draw.o": [
+  [
+   "_._4view",
+   "fn_8001166C"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
   ]
  ]
 }

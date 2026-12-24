@@ -1,0 +1,49 @@
+// Vexx (GJXP51) - Snapshot effect
+// Range: 0x801F43F8 - 0x801F4698 (672 bytes, 5 functions)
+// Built with -mps-float. Owns .rodata 0x80288028-0x80288030, so the constants must stay literals.
+#include "game/minigame_decls.hpp"
+
+extern "C" {
+// 0x801F43F8 (272 bytes)
+void fn_801F43F8() {
+    beginMaterials();
+    fn_8002E6E8(1);
+    fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);
+    fn_8002A56C(1);
+    fn_8002A29C(0, 1, 4, 60, 0, 125);
+    fn_8002E50C(0, 0, 0, 255);
+    fn_8002DCE4(0, 3);
+    fn_8002E9CC(1, 1, 0, 3);
+    ENG_SetAlphaBlendEnable__Fi(1);
+}
+
+// 0x801F4508 (316 bytes)
+void fn_801F4508(SnapshotEffect* self) {
+    if (ScreenCopies::Get()->isCurrent)
+        return;
+    fn_800137F8(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 1, 0, 1);
+    ScreenCamera* source = self->Source();
+    ScreenLevel* level = self->Onto();
+    if (level && source)
+        level->Render(source);
+    fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0);
+    ScreenCopies::Get()->isCurrent = 1;
+}
+
+// 0x801F4644 (56 bytes)
+int fn_801F4644(int argument0) {
+    Result___nw__FUi* value18 = static_cast<Result___nw__FUi*>(operator new(1296));
+    return fn_801F4698(value18, argument0);
+}
+
+// 0x801F467C (20 bytes)
+void fn_801F467C(Argument0_fn_801F467C* argument0, Argument1_fn_801F467C* argument1) {
+    argument0->field0 = 640;
+    argument1->field0 = 480;
+}
+
+// 0x801F4690 (8 bytes)
+int sym_CSnapshotEffect_InTextureRender() {
+    return 0;
+}
+}

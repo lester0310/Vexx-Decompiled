@@ -60,3 +60,13 @@ In our object they come after. The other constants of the exact functions have t
 | 80288028, 8028802C | 0; 1 | 43F8; 4508 |
 
 `lbl_8027D4E0` (0) and `lbl_8027D4E4` (0.95) belong to another unit.
+
+## Split, 2026-12-24
+
+The unit is now fourteen units, one for each run of constants. The declarations are in `src/game/minigame_decls.hpp`.
+
+- Complete (9): `minigame_ai`, `minigame_ai_modes`, `minigame_ai_setup`, `motion_blur_render`, `motion_blur`, `prism_blur`, `radial_blur`, `shimmer_effect`, `snapshot_filter`.
+- Open, all functions exact: `motion_blur_draw` and `radial_blur_draw`. Their constants hold a `double`, so the section would end 4 bytes too late: the next bytes in
+  retail are the string "Blocking on an async load..." from another part of the original file.
+- Open, functions differ: `prism_blur_draw` (`fn_801F2008`), `shimmer_effect_draw` (`fn_801F3208`, `fn_801F3A50`), `snapshot_filter_reset` (`fn_801F43CC`).
+- The eight "Post: ..." messages stand before the constants of the drawing functions in retail. They are `extern const char` here, and no unit owns them.
