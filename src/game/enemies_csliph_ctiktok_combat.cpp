@@ -14,6 +14,9 @@ extern "C" void fn_801E104C(char*);
 extern "C" void fn_801E1058(char*);
 extern "C" void fn_801E10CC(char*);
 extern "C" void fn_801E166C(char*);
+extern "C" void fn_801E16D4(char*);
+extern "C" void fn_801CF960(char*);
+extern "C" void EndFollowingParticles__6CActorFv(char*);
 extern "C" void fn_801E168C(char*);
 
 class CSliph {
@@ -509,8 +512,8 @@ void fn_801E1410(char* self) {
 
 extern "C" {
 // 0x801E1430 (32 bytes): fn_801E1430
-void fn_801E1430() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1430(char* self) {
+    fn_801E16D4(self);
 }
 }
 
@@ -558,8 +561,8 @@ void fn_801E1624() {
 
 extern "C" {
 // 0x801E166C (32 bytes): fn_801E166C
-void fn_801E166C() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E166C(char* self) {
+    fn_801CF960(self);
 }
 }
 
@@ -586,8 +589,8 @@ void fn_801E16D8() {
 
 extern "C" {
 // 0x801E1710 (32 bytes): fn_801E1710
-void fn_801E1710() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1710(char* self) {
+    EndFollowingParticles__6CActorFv(self);
 }
 }
 
