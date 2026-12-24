@@ -833,6 +833,9 @@ game/iff.cpp:
 	.text       start:0x800B3150 end:0x800B4184
 	.rodata     start:0x80266FF8 end:0x80267218
 
+game/intersection.cpp:
+	.text       start:0x800B4184 end:0x800B680C
+
 game/text_file_parser.cpp:
 	.text       start:0x800B69FC end:0x800B9768
 

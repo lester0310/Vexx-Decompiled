@@ -417,6 +417,7 @@ config.libs = [
             Object(NonMatching, "game/font.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/general_clock.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/iff.cpp"),
+            Object(NonMatching, "game/intersection.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/text_file_parser.cpp"),
             Object(Matching, "game/compiled_text_file_parser.cpp"),
             Object(NonMatching, "game/actor_hierarchy_behavior_suite.cpp"),

@@ -66,6 +66,7 @@ struct CContact {
     vector3 position;  // 4
     vector3 normal;    // 16
     void SetNormal(const vector3& v) { normal = v; }
+    void SetPosition(const vector3& v) { position = v; }
     void SourcePosition(vector3& out, const vector3& start, const vector3& motion) const {
         if (time <= 0.0001f) {
             out = start;
@@ -362,45 +363,170 @@ int fn_800B5188(CContact& contact, const vector3& point, const vector3& motion, 
 // The position is relative to the center of that side; "size" is half of the width and height, and the depth.
 int fn_800B5540(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
     lbl_802A62C0++;
+    float time = 0.0f;
     float before = center.z - size.z;
     float after = before + motion.z;
     if (motion.z >= 0.0f || after >= radius || before < 0.0f)
         return 0;
-    float time = 0.0f;
     vector3 touch;
     vector3 place;
     if (before <= radius) {
         touch = center;
-        place = touch;
+        place = center;
     } else {
         time = (radius - before) / motion.z;
-        touch = center + motion * time;
+        touch = motion * time + center;
         place = touch - vector3(0.0f, 0.0f, radius);
     }
     if (Abs(place.x) <= size.x && Abs(place.y) <= size.y) {
         contact.time = time;
-        contact.position = place;
+        contact.SetPosition(place);
         contact.SetNormal(vector3(0.0f, 0.0f, 1.0f));
         return 1;
     }
     if (Abs(place.x) > size.x + radius || Abs(place.y) > size.y + radius)
         return 0;
+    vector3 a;
+    vector3 b;
     vector3 direction(0.0f, 0.0f, 0.0f);
     float distance = x_sqrt__Ff(motion.LengthSquared());
     if (distance > 0.001f)
         direction = Copy(motion) * (1.0f / distance);
     if (place.x < 0.0f) {
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, vector3(-size.x, -size.y, size.z), vector3(-size.x, size.y, size.z), size.y + size.y))
+        a.Set(-size.x, -size.y, size.z);
+        b.Set(-size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     } else {
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, vector3(size.x, size.y, size.z), vector3(size.x, -size.y, size.z), size.y + size.y))
+        a.Set(size.x, size.y, size.z);
+        b.Set(size.x, -size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     }
     if (place.y < 0.0f) {
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, vector3(size.x, -size.y, size.z), vector3(-size.x, -size.y, size.z), size.x + size.x))
+        a.Set(size.x, -size.y, size.z);
+        b.Set(-size.x, -size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
             return 1;
     } else {
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, vector3(-size.x, size.y, size.z), vector3(size.x, size.y, size.z), size.x + size.x))
+        a.Set(-size.x, size.y, size.z);
+        b.Set(size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+            return 1;
+    }
+    return 0;
+}
+
+// MovingSphereCollidesWithAxisAlignedBoxFaceY. The original passes the same line in both cases of the first test,
+// and the normal of the z face; both look like copy mistakes, and retail has them.
+int fn_800B59F4(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
+    lbl_802A62C0++;
+    float time = 0.0f;
+    float before = center.y - size.y;
+    float after = before + motion.y;
+    if (motion.y >= 0.0f || after >= radius || before < 0.0f)
+        return 0;
+    vector3 touch;
+    vector3 place;
+    if (before <= radius) {
+        touch = center;
+        place = center;
+    } else {
+        time = (radius - before) / motion.y;
+        touch = motion * time + center;
+        place = touch - vector3(0.0f, radius, 0.0f);
+    }
+    if (Abs(place.z) <= size.z && Abs(place.x) <= size.x) {
+        contact.time = time;
+        contact.SetPosition(place);
+        contact.SetNormal(vector3(0.0f, 0.0f, 1.0f));
+        return 1;
+    }
+    if (Abs(place.z) > size.z + radius || Abs(place.x) > size.x + radius)
+        return 0;
+    vector3 a;
+    vector3 b;
+    vector3 direction(0.0f, 0.0f, 0.0f);
+    float distance = x_sqrt__Ff(motion.LengthSquared());
+    if (distance > 0.001f)
+        direction = Copy(motion) * (1.0f / distance);
+    if (place.z < 0.0f) {
+        a.Set(-size.x, size.y, size.z);
+        b.Set(size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+            return 1;
+    } else {
+        a.Set(-size.x, size.y, size.z);
+        b.Set(size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+            return 1;
+    }
+    if (place.x < 0.0f) {
+        a.Set(-size.x, size.y, -size.z);
+        b.Set(-size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+            return 1;
+    } else {
+        a.Set(size.x, size.y, -size.z);
+        b.Set(size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+            return 1;
+    }
+    return 0;
+}
+
+// MovingSphereCollidesWithAxisAlignedBoxFaceX. The normal is that of the z face here too.
+int fn_800B5E50(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
+    lbl_802A62C0++;
+    float time = 0.0f;
+    float before = center.x - size.x;
+    float after = before + motion.x;
+    if (motion.x >= 0.0f || after >= radius || before < 0.0f)
+        return 0;
+    vector3 touch;
+    vector3 place;
+    if (before <= radius) {
+        touch = center;
+        place = center;
+    } else {
+        time = (radius - before) / motion.x;
+        touch = motion * time + center;
+        place = touch - vector3(radius, 0.0f, 0.0f);
+    }
+    if (Abs(place.y) <= size.y && Abs(place.z) <= size.z) {
+        contact.time = time;
+        contact.SetPosition(place);
+        contact.SetNormal(vector3(0.0f, 0.0f, 1.0f));
+        return 1;
+    }
+    if (Abs(place.y) > size.y + radius || Abs(place.z) > size.z + radius)
+        return 0;
+    vector3 a;
+    vector3 b;
+    vector3 direction(0.0f, 0.0f, 0.0f);
+    float distance = x_sqrt__Ff(motion.LengthSquared());
+    if (distance > 0.001f)
+        direction = Copy(motion) * (1.0f / distance);
+    if (place.y < 0.0f) {
+        a.Set(size.x, -size.y, -size.z);
+        b.Set(size.x, -size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+            return 1;
+    } else {
+        a.Set(size.x, size.y, -size.z);
+        b.Set(size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+            return 1;
+    }
+    if (place.z < 0.0f) {
+        a.Set(size.x, -size.y, -size.z);
+        b.Set(size.x, size.y, -size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
+            return 1;
+    } else {
+        a.Set(size.x, -size.y, size.z);
+        b.Set(size.x, size.y, size.z);
+        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     }
     return 0;
