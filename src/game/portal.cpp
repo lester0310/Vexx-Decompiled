@@ -714,10 +714,69 @@ extern "C" void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal* self
     }
 }
 
+// A portal to draw: its depth as the key, and its place in the list of portals.
 struct SortObject {
     int key;
-    CPortal* portal;
+    int portal;
 };
+
+typedef float ps_pair __attribute__((mode(PS)));
+// The product of two matrices, written with paired singles. INFERRED: the names.
+static inline const ps_pair* Pairs(const matrix4& m) { return reinterpret_cast<const ps_pair*>(&m); }
+struct PsMatrix : matrix4 {
+    PsMatrix() {}
+    PsMatrix(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3, ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps_pair* ps = reinterpret_cast<ps_pair*>(this);
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3; ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+    vector3 Transform(const vector3& p) const {
+        return vector3(rows[0][0] * p.x + rows[1][0] * p.y + rows[2][0] * p.z + rows[3][0],
+                       rows[0][1] * p.x + rows[1][1] * p.y + rows[2][1] * p.z + rows[3][1],
+                       rows[0][2] * p.x + rows[1][2] * p.y + rows[2][2] * p.z + rows[3][2]);
+    }
+};
+static inline PsMatrix Product(const matrix4& ma, const matrix4& mb) {
+    const ps_pair* a = Pairs(ma); const ps_pair* b = Pairs(mb);
+    return PsMatrix(
+        __builtin_ps_madds0(a[4], b[1], __builtin_ps_madds1(a[2], b[0], __builtin_ps_muls0(a[0], b[0]))),
+        __builtin_ps_madds0(a[5], b[1], __builtin_ps_madds1(a[3], b[0], __builtin_ps_muls0(a[1], b[0]))),
+        __builtin_ps_madds0(a[4], b[3], __builtin_ps_madds1(a[2], b[2], __builtin_ps_muls0(a[0], b[2]))),
+        __builtin_ps_madds0(a[5], b[3], __builtin_ps_madds1(a[3], b[2], __builtin_ps_muls0(a[1], b[2]))),
+        __builtin_ps_madds0(a[4], b[5], __builtin_ps_madds1(a[2], b[4], __builtin_ps_muls0(a[0], b[4]))),
+        __builtin_ps_madds0(a[5], b[5], __builtin_ps_madds1(a[3], b[4], __builtin_ps_muls0(a[1], b[4]))),
+        __builtin_ps_madds0(a[4], b[7], __builtin_ps_madds1(a[2], b[6], __builtin_ps_madds0(a[0], b[6], a[6]))),
+        __builtin_ps_madds0(a[5], b[7], __builtin_ps_madds1(a[3], b[6], __builtin_ps_madds0(a[1], b[6], a[7]))));
+}
+extern "C" { void sortReserve(Vector<SortObject>*, int); void sortPushBack(Vector<SortObject>*, const SortObject&); void sortClear(Vector<SortObject>*); }
+extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects);
+
+// CPortalManagerHelper::Render: draws the portals from the farthest to the nearest.
+extern "C" int fn_800E6AD8(CPortalManagerHelper* self, CCamera& camera) {
+    if (self->portals->size() == 0)
+        return 1;
+    camera.Inverse();
+    CView view = camera.view;
+    Vector<SortObject> objects = Allocator();
+    sortReserve(&objects, self->portals->last - self->portals->first);
+    int i;
+    for (i = 0; i < self->portals->size(); i++) {
+        PsMatrix matrix;
+        vector3 position;
+        matrix = Product(camera.Inverse(), (*self->portals)[i]->Inverse());
+        position = matrix.Transform((*self->portals)[i]->position);
+        SortObject object;
+        object.portal = i;
+        object.key = (int)(position.z * 10000.0f + 10000000.0f);
+        sortPushBack(&objects, object);
+    }
+    fn_800E6FFC(self, objects);
+    lbl_802A6308++;
+    for (i = 0; i < objects.size(); i++)
+        (*self->portals)[objects[i].portal]->RenderPass(camera, lbl_802A6308);
+    lbl_802A6308--;
+    sortClear(&objects);
+    return 0;
+}
 
 // Sorts by the low 24 bits of the key, two bits at a time.
 extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects) {

@@ -194,10 +194,17 @@ struct CActor : CActorBase {                                    // the pointer t
     }
 };
 
+// The view of a camera. INFERRED: only its size and its destructor are known here.
+struct CView {
+    int words[110];
+    ~CView();
+};
 struct CCamera : CActor {
     CCamera(const char* type, const char* name, const char* values);
     virtual void V98(); virtual void V99();
     virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
+    int word612;
+    CView view;                                                 // 616
 };
 
 struct CPortalManagerHelper;

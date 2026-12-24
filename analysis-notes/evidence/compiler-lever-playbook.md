@@ -2034,6 +2034,8 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | A named empty string appears as a second literal | Use `&name[0]`: the plain name of a constant array is folded into a literal | `ParseTransitions` |
 | A constant is loaded before an `Abs` or a test, retail loads it after | Write the constant inside the inline helper. As an argument it is loaded before the helper body | `fn_800E2870` 79 to 97/97 |
 | Loads of one vector wait for its stores, and the copy of a second vector is stored after a later scalar load | The source reads in that order: fill the first vector field by field, read the scalar into a local, then copy the second vector. Test all orders of the steps | `fn_800E3998` 63 to 82/82 |
+| A matrix or vector result is built in a temporary and then copied word by word; ours writes it in place and is shorter | Declare the variables first and assign them later. The order of the declarations gives the order on the stack | `fn_800E6AD8` 300 to 329/329 |
+| A loop counter and a parameter have swapped registers, and a second loop uses the same counter register | One counter variable for both loops | `fn_800E6AD8` |
 | Alpha of a new colour is stored before red is computed | Fill the colour in place (`BlendTo(color, a, b, t)`), alpha first; no constructor with four arguments | `fn_80095FD0` 82 to 55 different lines |
 | Switch tree has another root than ours | A case that does nothing (`case 'd': break;`) still counts for the balance of the tree | `add_operator__Fc` |
 | `if` body reloads a member that was stored just before | The `if` belongs outside the enclosing block | `fn_800A7EEC` 296 to 300 bytes |

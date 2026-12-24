@@ -9882,6 +9882,11 @@
    "infoListInfo",
    "Info__52CActorInfoListFRCQ35x_std156list<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>>>8iterator"
   ],
+  ["__t6Vector1Z10SortObjectRC9Allocator", "fn_8024443C"],
+  ["sortReserve", "fn_80243FC8"],
+  ["sortPushBack", "fn_80244464"],
+  ["sortClear", "fn_80244404"],
+  ["_._5CView", "fn_8001166C"],
   [
    "__t6Vector1Z10SortObjectUiRC10SortObjectRC9Allocator",
    "fn_802444DC"

@@ -48,9 +48,13 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 - 2026-12-23: `fn_800E3998` 82/82. An inline distance function fills the normal field by field, reads the distance, and only then copies the point. Any other order of the three steps: 28 to 38 lines
   differ; the normal through its constructor: 28.
 
+- 2026-12-23: `fn_800E6AD8` (`CPortalManagerHelper::Render`) written, 329/329. It sorts the portals by depth and draws them. The matrix product is `__builtin_ps_*`, as in `fn_8018afb4`; no assembly.
+  What was needed: `matrix` and `position` declared together and assigned later (declared at the assignment: 300 to 321 instructions); one counter `i` for both loops (two counters: 52 lines differ);
+  the index of the sort object stored before its key (after it: 20 lines differ). `Render` and `fn_800E56F4` can use the same `Product` and `Transform`.
+
 ## Blockers
 
-- Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).
+- Not written: `Render__7CPortalFR7CCamera` (7.2 KB), `fn_800E56F4` (2.7 KB, probably `BuildThroughMatrices`).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.
 
