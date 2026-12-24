@@ -1,9 +1,9 @@
 ---
 unit: game/region
 symbol: ApplyTo__7CRegionFR6CActorfR7vector3f
-status: near-match
-score: 32/33 functions (range_check, 22 EXACT + 10 CONST)
-updated: 2026-12-23
+status: matched
+score: 33/33
+updated: 2026-12-24
 levers: [deferred-inline, accessor-const-reference, float-locals]
 ---
 # region (0x800E8A5C-0x800EBD7C)
@@ -21,7 +21,7 @@ levers: [deferred-inline, accessor-const-reference, float-locals]
   - `fn_800EB414` (path effect constructor): scalar effect constructor expanded inline, then path, inField, inRamp, inHorizontal.
     The 48 flat store orders tried all failed.
 
-## Next: ApplyTo, read from the retail code (not compiled)
+## ApplyTo, read from the retail code
 
 - `int ApplyTo(CRegion*, CActor& actor, float seconds, vector3& gravity, float gravitySeconds)`, returns 1. The target is the region itself when `r_tt` is set.
 - Order: gravity factor and added gravity (x 9.8), fluid lift from the density difference, drag (step limited to 1/60 s, speed at least 0.01),
@@ -34,3 +34,6 @@ INFERRED: most member names in `region_types.hpp`, the effect type names, `CActo
 - 2026-12-23 (night/matching-progress): fn_800EB278 34/38 — .rodata only. .rodata is 1784 vs retail 1824 bytes: tail packing differs (retail pads a 1.0f + 12 zero bytes at 0x6f0-0x720; ours packs two 1.0f at 0x6e4/0x6ec). CProperty records are otherwise identical (string-pointer encoding 0 vs section offset). Not a per-function fix.
 - 2026-12-24: removed the hand-written `fn_800EB094(int, int)` of 2026-12-23. Its test was inverted (`b != 0xFFFF`; retail runs only for `0xFFFF`) and it was an extra function: the match is the static
   initializer that the compiler makes for `lbl_8030A0A0` (renamed in `sym_fixups.json`). `verify_unit.py` shows 0/0 for this unit until `ApplyTo` exists, because the function counts differ.
+- 2026-12-24: **33/33, promoted.** `ApplyTo` (9 KB) written: 2269/2269. From 518 different lines to 0, in this order: the switch of each effect in place, not in an inline function with `vector3&` (311);
+  `Clamp(value, low, high)` with the limits as parameters (289); `physics` read into a local before the force is computed (2248 to 2266 instructions, 59 lines); `Position()` accessor in `position - self->Position()` (15);
+  a `bool none` in `DamageBehaviour()` (6); a nested accessor, `associates->Damage()`, for the last read (0). With all functions present, `.rodata` is byte-identical without further work.

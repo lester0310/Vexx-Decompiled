@@ -293,6 +293,330 @@ int ContainsPoint__7CRegionCFRC7vector3(const CRegion* self, const vector3& poin
     }
     return inside;
 }
+
+// 0x800E8BB0
+static inline float SignOf(float value) { return value >= 0.0f ? 1.0f : -1.0f; }
+static inline float Absolute(float value) {
+    if (value < 0.0f) value = -value;
+    return value;
+}
+static inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+
+// CRegion::ApplyTo: gravity, lift, drag, the six effects, damage and rank of a region for one actor.
+int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float seconds, vector3& gravity, float gravitySeconds) {
+    CActor* target = &actor;
+    if (self->targetsItself) target = self;
+    if (actor.HasOptions(self->appliesTo)) {
+        vector3 position = actor.position;
+        if (target->HasFiniteMass()) {
+            if (target->GravityFactor() != 0.0f) {
+                gravity.x *= self->gravityFactor.x * self->strength;
+                gravity.y *= self->gravityFactor.y * self->strength;
+                gravity.z *= self->gravityFactor.z * self->strength;
+                gravity.x += self->addGravity.x * 9.8f * self->strength;
+                gravity.y += self->addGravity.y * 9.8f * self->strength;
+                gravity.z += self->addGravity.z * 9.8f * self->strength;
+            }
+            if (self->Density() > 0.0f && target->Density() > 0.0f) {
+                target->AddForce(gravity * -((self->Density() - target->Density()) * target->Mass() / target->Density()) * gravitySeconds);
+                gravity.Clear();
+            }
+            if (self->drag > 0.0f && target->Area() > 0.0f && target->HasFiniteMass()) {
+                float step = fn_0x8022DBB4(seconds, 1.0f / 60.0f);
+                float speed = target->Velocity().Length();
+                float base = self->drag * 10.0f;
+                float slowing = target->Area() * base * speed * speed;
+                slowing /= target->Mass();
+                if (speed >= 0.01f) {
+                    float part = Clamp(slowing * step / speed, 0.0f, 1.0f);
+                    target->Physics()->velocity *= 1.0f - part;
+                }
+            }
+            if (self->linear.type) {
+                vector3 v;
+                if (self->linear.relative) {
+                    vector3 x = XAxisInWorld__6CActorCFv(self);
+                    vector3 y = YAxisInWorld__6CActorCFv(self);
+                    vector3 z = ZAxisInWorld__6CActorCFv(self);
+                    v = x * self->linear.field.x + y * self->linear.field.y + z * self->linear.field.z;
+                } else v = self->linear.field;
+                v *= self->strength;
+                // The physics is read before the force is computed, here and below (retail order).
+                switch (self->linear.type) {
+                case EffectNone:
+                    break;
+                case EffectForce:
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDragForce:
+                    v *= self->drag * target->Area();
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDelta:
+                    target->AddDelta(v * seconds);
+                    break;
+                case EffectVelocity:
+                    target->Physics()->velocity = v;
+                    break;
+                }
+            }
+            if (self->point.type) {
+                vector3 local = UnscaledLocalPosition__6CActorCFRC7vector3(self, position);
+                float distance = local.Length();
+                float field = self->point.field * self->strength;
+                float sign = SignOf(field);
+                float power = Max(distance * self->point.ramp + Absolute(field), 0.0f);
+                vector3 v(0.0f, 0.0f, 0.0f);
+                if (distance > 0.0f) v += local * (-sign * power / distance);
+                switch (self->point.type) {
+                case EffectNone:
+                    break;
+                case EffectForce:
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDragForce:
+                    v *= self->drag * target->Area();
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDelta:
+                    target->AddDelta(v * seconds);
+                    break;
+                case EffectVelocity:
+                    target->Physics()->velocity = v;
+                    break;
+                }
+            }
+            if (self->axial.type) {
+                vector3 local;
+                if (self->axial.relative) local = LocalPosition__6CActorCFRC7vector3(self, position);
+                else local = position - self->Position();
+                vector3 fromX(0.0f, local.y, local.z);
+                vector3 fromY(local.x, 0.0f, local.z);
+                vector3 fromZ(local.x, local.y, 0.0f);
+                float distanceX = fromX.Length();
+                float distanceY = fromY.Length();
+                float distanceZ = fromZ.Length();
+                float fieldX = self->axial.field.x * self->strength;
+                float fieldY = self->axial.field.y * self->strength;
+                float fieldZ = self->axial.field.z * self->strength;
+                float signX = SignOf(fieldX);
+                float signY = SignOf(fieldY);
+                float signZ = SignOf(fieldZ);
+                float powerX = Max(distanceX * self->axial.ramp.x + Absolute(fieldX), 0.0f);
+                float powerY = Max(distanceY * self->axial.ramp.y + Absolute(fieldY), 0.0f);
+                float powerZ = Max(distanceZ * self->axial.ramp.z + Absolute(fieldZ), 0.0f);
+                vector3 v(0.0f, 0.0f, 0.0f);
+                if (distanceX > 0.0f) v += fromX * (-signX * powerX / distanceX);
+                if (distanceY > 0.0f) v += fromY * (-signY * powerY / distanceY);
+                if (distanceZ > 0.0f) v += fromZ * (-signZ * powerZ / distanceZ);
+                switch (self->axial.type) {
+                case EffectNone:
+                    break;
+                case EffectForce:
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDragForce:
+                    v *= self->drag * target->Area();
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDelta:
+                    target->AddDelta(v * seconds);
+                    break;
+                case EffectVelocity:
+                    target->Physics()->velocity = v;
+                    break;
+                }
+            }
+            if (self->planar.type) {
+                vector3 local;
+                if (self->planar.relative) local = LocalPosition__6CActorCFRC7vector3(self, position);
+                else local = position - self->Position();
+                float sideX = SignOf(local.x);
+                float sideY = SignOf(local.y);
+                float sideZ = SignOf(local.z);
+                float distanceX = Absolute(local.x);
+                float distanceY = Absolute(local.y);
+                float distanceZ = Absolute(local.z);
+                float fieldX = self->planar.field.x * self->strength;
+                float fieldY = self->planar.field.y * self->strength;
+                float fieldZ = self->planar.field.z * self->strength;
+                float signX = SignOf(fieldX);
+                float signY = SignOf(fieldY);
+                float signZ = SignOf(fieldZ);
+                float powerX = Max(distanceX * self->planar.ramp.x + Absolute(fieldX), 0.0f);
+                float powerY = Max(distanceY * self->planar.ramp.y + Absolute(fieldY), 0.0f);
+                float powerZ = Max(distanceZ * self->planar.ramp.z + Absolute(fieldZ), 0.0f);
+                vector3 v(-powerX * signX * sideX, -powerY * signY * sideY, -powerZ * signZ * sideZ);
+                if (self->planar.relative) {
+                    vector3 x = XAxisInWorld__6CActorCFv(self);
+                    vector3 y = YAxisInWorld__6CActorCFv(self);
+                    vector3 z = ZAxisInWorld__6CActorCFv(self);
+                    v = x * v.x + y * v.y + z * v.z;
+                }
+                switch (self->planar.type) {
+                case EffectNone:
+                    break;
+                case EffectForce:
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDragForce:
+                    v *= self->drag * target->Area();
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDelta:
+                    target->AddDelta(v * seconds);
+                    break;
+                case EffectVelocity:
+                    target->Physics()->velocity = v;
+                    break;
+                }
+            }
+            if (self->circular.type) {
+                vector3 local;
+                if (self->circular.relative) local = LocalPosition__6CActorCFRC7vector3(self, position);
+                else local = position - self->Position();
+                vector3 fromX(0.0f, local.y, local.z);
+                vector3 fromY(local.x, 0.0f, local.z);
+                vector3 fromZ(local.x, local.y, 0.0f);
+                float distanceX = x_sqrt__Ff(local.y * local.y + local.z * local.z);
+                float distanceY = x_sqrt__Ff(local.x * local.x + local.z * local.z);
+                float distanceZ = x_sqrt__Ff(local.x * local.x + local.y * local.y);
+                float fieldX = self->circular.field.x * self->strength;
+                float fieldY = self->circular.field.y * self->strength;
+                float fieldZ = self->circular.field.z * self->strength;
+                float signX = SignOf(fieldX);
+                float signY = SignOf(fieldY);
+                float signZ = SignOf(fieldZ);
+                float powerX = Max(distanceX * self->circular.ramp.x + Absolute(fieldX), 0.0f);
+                float powerY = Max(distanceY * self->circular.ramp.y + Absolute(fieldY), 0.0f);
+                float powerZ = Max(distanceZ * self->circular.ramp.z + Absolute(fieldZ), 0.0f);
+                vector3 axisX = self->circular.relative ? XAxisInWorld__6CActorCFv(self) : XAxis__6CLevelFv();
+                vector3 axisY = self->circular.relative ? YAxisInWorld__6CActorCFv(self) : YAxis__6CLevelFv();
+                vector3 axisZ = self->circular.relative ? ZAxisInWorld__6CActorCFv(self) : ZAxis__6CLevelFv();
+                vector3 aroundX = distanceX == 0.0f ? vector3(0.0f, 0.0f, 0.0f) : Cross(axisX, fromX) * (signX / distanceX);
+                vector3 aroundY = distanceY == 0.0f ? vector3(0.0f, 0.0f, 0.0f) : Cross(axisY, fromY) * (signY / distanceY);
+                vector3 aroundZ = distanceZ == 0.0f ? vector3(0.0f, 0.0f, 0.0f) : Cross(axisZ, fromZ) * (signZ / distanceZ);
+                vector3 v = aroundX * powerX + aroundY * powerY + aroundZ * powerZ;
+                switch (self->circular.type) {
+                case EffectNone:
+                    break;
+                case EffectForce:
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDragForce:
+                    v *= self->drag * target->Area();
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(v * 100.0f);
+                    }
+                    break;
+                case EffectDelta:
+                    target->AddDelta(v * seconds);
+                    break;
+                case EffectVelocity:
+                    target->Physics()->velocity = v;
+                    break;
+                }
+            }
+            if (self->path.type && self->path.path) {
+                vector3 first = Position__9CPathNodeCFv(self->path.path->nodes[0]);
+                vector3 last = Position__9CPathNodeCFv(self->path.path->nodes.back());
+                vector3 direction = last - first;
+                float length = direction.Length();
+                direction *= 1.0f / length;
+                vector3 offset = position - first;
+                float along = offset.Dot(direction);
+                float place = Clamp(along / length, 0.0f, 1.0f);
+                float field = self->path.field * self->strength;
+                float sign = SignOf(field);
+                float power = Max(Absolute(field) + Max(along, 0.0f) * self->path.ramp, 0.0f);
+                vector3 tangent = UnitTangent__9CBasePathCFf(self->path.path, place);
+                float inField = self->path.inField * self->strength;
+                float inRamp = self->path.inRamp * self->strength;
+                vector3 inward(0.0f, 0.0f, 0.0f);
+                float inSign = SignOf(inField);
+                if (inField != 0.0f || inRamp != 0.0f) {
+                    vector3 nearest;
+                    GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(self->path.path, place, &nearest, 0, 0);
+                    vector3 toPath = nearest - position;
+                    if (self->path.inHorizontal) toPath.y = 0.0f;
+                    float distance = toPath.Length();
+                    if (distance >= 0.0001f) {
+                        float inPower = Max(distance * inRamp + Absolute(inField), 0.0f);
+                        inward = toPath * (inPower / distance);
+                        float back = inward.Dot(tangent);
+                        if (back < 0.0f) inward += tangent * (0.0f - back);
+                    }
+                }
+                switch (self->path.type) {
+                case EffectNone:
+                    break;
+                case EffectForce:
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(tangent * (power * 100.0f * sign));
+                    }
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(inward * (inSign * 100.0f));
+                    }
+                    break;
+                case EffectDragForce:
+                    power *= self->drag * target->Area();
+                    inward *= self->drag * target->Area();
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(tangent * (power * 100.0f * sign));
+                    }
+                    {
+                        CActorPhysics* physics = target->physics;
+                        physics->AddForce(inward * (inSign * 100.0f));
+                    }
+                    break;
+                case EffectDelta:
+                    target->AddDelta(tangent * (power * seconds * sign));
+                    target->AddDelta(inward * (seconds * inSign));
+                    break;
+                case EffectVelocity:
+                    target->Physics()->velocity = tangent * (power * sign);
+                    target->Physics()->velocity += inward * inSign;
+                    break;
+                }
+            }
+        }
+        if (self->DamageBehaviour() && DoesDamageTo__16CDamageBehaviourCFRC6CActor(self->DamageBehaviour(), *target))
+            fn_80102210(self->Damage(), *self, *target, seconds);
+        if (self->rank) ((CActorMethods*)target)->ApplyRank(self->rank, self->rankPower);
+    }
+    return 1;
+}
 }
 
 extern "C" {

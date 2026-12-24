@@ -57,6 +57,8 @@ struct CDamageBehaviour;
 struct CActorAssociates {
     char field0[48];
     CDamageBehaviour* damage;  // 48
+
+    CDamageBehaviour* Damage() const { return damage; }
 };
 
 struct CActorPhysics {
@@ -68,6 +70,7 @@ struct CActorPhysics {
     vector3 velocity;     // 28
     vector3 force;        // 40
 
+    void AddForce(const vector3& change) { force += change; }
     bool HasFiniteMass() const { return mass > 0.0f && mass < 1e30f; }
 };
 
@@ -103,6 +106,7 @@ struct CActor {
     char field548[60];
     const void* methods;        // 608
 
+    const vector3& Position() const { return position; }
     const vector3& Size() const { return size; }
     bool HasOptions(unsigned mask) const { return (options & mask) != 0; }
     bool HasFiniteMass() const { return physics && physics->HasFiniteMass(); }
@@ -110,7 +114,12 @@ struct CActor {
     float GravityFactor() const { return physics ? physics->gravityFactor : 0.0f; }
     float Density() const { return body ? body->density : 0.0f; }
     float Area() const { return body ? body->area : 0.0f; }
-    CDamageBehaviour* DamageBehaviour() const { return associates ? associates->damage : 0; }
+    // INFERRED: two ways to read the same member. Retail tests the pointer differently at the two places.
+    CDamageBehaviour* Damage() const { return associates ? associates->Damage() : 0; }
+    CDamageBehaviour* DamageBehaviour() const {
+        bool none = associates == 0;
+        return none ? 0 : associates->damage;
+    }
     const vector3& Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
     CActorPhysics* Physics() {
         if (!physics) AddPhysics__6CActorFv(this);
@@ -150,11 +159,18 @@ struct RegionQuickVector {
     CRegion** last;
 };
 
+struct CPathNodes {
+    int allocator;
+    CPathNode** first;
+    CPathNode** last;
+
+    unsigned size() const { return last - first; }
+    CPathNode* const& operator[](unsigned index) const { return first[index]; }
+    CPathNode* const& back() const { return first[size() - 1]; }
+};
 struct CPath {
     int field0, field4;
-    int field8;
-    CPathNode** first;  // 12
-    CPathNode** last;   // 16
+    CPathNodes nodes;  // 8
 };
 
 // What an effect does with its vector (byte 1 of an effect). Names INFERRED from ApplyTo.
