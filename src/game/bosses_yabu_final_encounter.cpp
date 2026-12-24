@@ -1,5 +1,5 @@
 // Vexx (GJXP51): bosses_yabu_final_encounter
-// 154 of 184 functions written. The others are empty stubs.
+// 184 of 184 functions written; the unit notes list those that are not exact yet. Built with -mps-float.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -185,14 +185,28 @@ struct Result_Player__6CLevelCFiBase {
     virtual void Slot51();
     virtual void Slot52();
     virtual void Slot53();
-    virtual void Slot54(Argument0_fn_801BDDC4*, int, int, int);
+    virtual void Slot54(void*, int, int, int);
 };
 struct Result_Player__6CLevelCFi : Result_Player__6CLevelCFiBase {
     float Get512_24Of() const;
 };
 
+struct Vector {
+    float x, y, z;
+};
+struct Quaternion {
+    float x, y, z, w;
+};
+struct Animation512 {
+    int field0;
+    float field4;
+    char unknown8[16];
+    float field24;
+};
 struct EnemyBase {
-    char unknown0[72];
+    char unknown0[50];
+    unsigned char field50;
+    char unknown51[21];
     float field72;
     char unknown76[4];
     float field80;
@@ -200,9 +214,18 @@ struct EnemyBase {
     int field88;
     char unknown92[16];
     unsigned char field108;
-    char unknown109[215];
+    char unknown109[63];
+    float field172;
+    char unknown176[68];
+    int field244;
+    Quaternion field248;
+    Vector field264;
+    char unknown276[48];
     Enemy324* field324;
-    char unknown328[220];
+    char unknown328[180];
+    int field508;
+    Animation512* field512;
+    char unknown516[32];
     int field548;
     char unknown552[56];
     virtual void Slot1();
@@ -440,7 +463,7 @@ struct EnemyBase {
     virtual void Slot233();
     virtual void Slot234();
     virtual void Slot235();
-    virtual void Slot236();
+    virtual int Slot236();
     virtual void Slot237();
     virtual void Slot238();
 };
@@ -451,39 +474,181 @@ struct Enemy : EnemyBase {
     int field1216;
     char unknown1220[148];
     char field1368[4];
-    char unknown1372[60];
+    char unknown1372[36];
+    Vector field1408[2];
     char field1432[4];
-    char unknown1436[52];
+    char unknown1436[44];
+    int field1480;
+    char unknown1484[4];
     float field1488;
     char field1492[4];
     char unknown1496[16];
     int field1512;
-    char unknown1516[4];
+    int field1516;
     int field1520;
     int field1524;
     int field1528;
-    char unknown1532[16];
+    int field1532;
+    char unknown1536[4];
+    int field1540;
+    int field1544;
     int field1548;
-    char unknown1552[52];
+    char field1552[12];
+    char field1564[12];
+    char field1576[12];
+    Vector field1588;
+    char unknown1600[4];
     int field1604;
     int field1608;
     int field1612;
     char unknown1616[16];
     float field1632;
     unsigned char field1636;
-    char unknown1637[27];
+    unsigned char field1637;
+    char unknown1638[26];
     EnemyIn1664 field1664;
     char unknown1680[4];
     int field1684;
     float field1688;
-    char unknown1692[4];
+    int field1692;
     int field1696;
+    char unknown1700[28];
+    float field1728[5];
+    float field1748[33];
+    unsigned char unknown1880;
+    unsigned char field1881;
     int HasNo324() const;
     int Get324_0() const;
     int Get324_0Of() const;
 };
 
+// The list of the wraiths that the boss follows, with a time for each. Its members are separate functions in retail.
+struct WraithLink {
+    WraithLink* next;
+};
+struct WraithPosition {
+    WraithLink* link;
+    WraithPosition(const WraithPosition& other) : link(other.link) {}
+    bool operator!=(const WraithPosition& other) const { return link != other.link; }
+    WraithPosition& operator++() {
+        link = link->next;
+        return *this;
+    }
+};
+struct Wraith {
+    char unknown0[1444];
+    int field1444;
+};
+// A number that swings around a center.
+struct Swing {
+    float center, range, value, time;
+};
+inline Vector& PositionOf(Enemy* self) { return *reinterpret_cast<Vector*>(&self->field72); }
+inline const Vector& WaypointOf(Enemy* self) { return *reinterpret_cast<Vector*>(reinterpret_cast<char*>(self) + (self->field1480 * sizeof(Vector) + 1408)); }
+inline float FrameOf(const Animation512* animation) { return animation ? animation->field4 : 0.0f; }
+inline float ValueAtFrame(const float* values, Enemy* self) {
+    int offset = ((int)FrameOf(self->field512) - 1) * 4;
+    return *reinterpret_cast<const float*>(reinterpret_cast<const char*>(values) + offset);
+}
+struct Parser;
+struct Table;
+struct WraithList {
+    WraithPosition begin() __asm__("sym_WraithsBegin");
+    WraithPosition end() __asm__("sym_WraithsEnd");
+};
+// Both ends of a walk through the list.
+struct WraithWalk {
+    WraithPosition position, end;
+    WraithWalk(WraithList& list) : position(list.begin()), end(list.end()) {}
+};
 extern "C" {
+int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
+int fn_801CDF4C(Enemy*, Parser*);
+int fn_801DB5B4(Enemy*, Parser*);
+extern const Table lbl_8028213C, lbl_80281FC4, lbl_8028206C;
+}
+inline int ParseEnemy(Enemy* self, Parser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80281FC4) || fn_801CDF4C(self, parser))
+        parsed = 1;
+    return parsed;
+}
+inline int ParseGhost(Enemy* self, Parser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028206C) || fn_801DB5B4(self, parser))
+        parsed = 1;
+    return parsed;
+}
+inline int ParseYabu(Enemy* self, Parser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028213C) || ParseEnemy(self, parser))
+        parsed = 1;
+    return parsed;
+}
+
+extern "C" {
+int fn_801BD7A8(Enemy* self, Parser* parser);
+int fn_801BE1F0(Enemy* self, Parser* parser);
+int fn_801BF5B8(Enemy* self, Parser* parser);
+int fn_801BE73C(Enemy* self, Parser* parser);
+void fn_801BD884(Enemy* self, int kind, int value, float* damage);
+void fn_801BE118(Enemy* self, int flags);
+void fn_801BE3AC(Enemy* self, int flags);
+void sym_CSnicker_EnterSwoopAttack(Enemy* self);
+void fn_801BD74C(Enemy* self, int flags);
+void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self);
+void fn_801BEDA8(Enemy* self);
+void fn_801BDF34(Enemy* self);
+void fn_801BDA84(Enemy* self);
+void fn_801BDBAC(Enemy* self, float seconds);
+void fn_801BEA80(Enemy* self, float seconds);
+void fn_801BE014(Enemy* self);
+Enemy* fn_801BE168(int type, int name, int level);
+void fn_801BE33C(Enemy* self, float seconds);
+void fn_801BE650(Enemy* self, int flags);
+void fn_801BE7FC(Enemy* self);
+void fn_801BE9D4(Enemy* self);
+void fn_801BEB98(Enemy* self);
+void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(Enemy* self);
+void fn_801BF514(Enemy* self, int flags);
+void sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded(Enemy* self, int argument1);
+int fn_801BF7CC(Enemy* self, float range);
+float fn_801BF958(Enemy* self);
+void fn_801BFAFC(Enemy* self);
+void fn_801BFD4C(Enemy* self);
+void fn_801BFE6C(Enemy* self);
+extern const Table lbl_8028213C, lbl_80281FC4, lbl_80282390, lbl_8028206C, lbl_80282410, lbl_802825B8;
+extern const Table lbl_802BF200, lbl_802C06E8, lbl_802C0038, lbl_802BEB50, lbl_802BE0B0, lbl_802BDA08, lbl_802825AC;
+extern const char* lbl_802A7C88;
+extern float lbl_8031EB6C, lbl_8031EB70;
+int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
+int fn_801CDF4C(Enemy*, Parser*);
+int fn_801DB5B4(Enemy*, Parser*);
+void fn_801CE574(Enemy*, int, int, float*);
+void fn_801DB500(Enemy*, int);
+void fn_801CF850(Enemy*, int);
+void fn_80254E9C(void*, int);
+void sym_t8safe_ptr1Z6CActor(void*, int);
+Wraith* sym_WraithsActor(const WraithPosition&);
+float* sym_WraithsInfo(const WraithPosition&);
+float x_frand__Fff(float, float);
+void SetPosition__6CActorFRC7vector3(Enemy*, const Vector&);
+void* __nw__FUi(unsigned int);
+Enemy* fn_801DB47C(void*, int, int, int);
+void fn_8023F044(void*, int);
+float fn_800D6A94(Enemy*);
+void fn_801DA93C(Enemy*, float);
+int sym_empty_safe_ptr_list(void*);
+void fn_8019BF50(void*, void*);
+void fn_801B6F00(Enemy*, Vector*);
+Vector sym_BuildAngles(const Quaternion&);
+float fn_800D5650(Enemy*, void*);
+void fn_801B81B0(Enemy*);
+void fn_801B8FD4();
+void fn_800D62B8(Enemy*, int, void (*)(), Enemy*, int);
+int FindHotPointIndex__14CActorTypeInfoCFPCc(int, const char*);
+void __dt__6CActorFv(Enemy*, int);
+const float& sym_max_float(const float&, const float&);
 extern Data_lbl_802823A0 lbl_802823A0;
 extern Data_lbl_802823A8 lbl_802823A8;
 extern Data_lbl_80282420 lbl_80282420;
@@ -496,7 +661,6 @@ extern Data_lbl_8031EB58 lbl_8031EB58;
 extern int lbl_802A7C64;
 extern int lbl_802A7D04;
 extern float lbl_8031EB74;
-void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(int);
 void sym_CActor_SetAnimationMultiplier(int, int, float);
 Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
 void SetRendered__6CActorFi(Enemy*, int);
@@ -517,7 +681,6 @@ void fn_801BE920();
 void fn_801BEC70(Enemy*);
 void fn_801BECC8(Enemy*);
 void fn_801BEDA4();
-void fn_801BEDA8(int);
 void fn_801BEE70();
 void fn_801BEE74();
 void fn_801BEE78();
@@ -529,10 +692,8 @@ void fn_801BFC98();
 void fn_801BFC9C(Enemy*);
 void fn_801BFCE4(int);
 void fn_801BFD04(Enemy*);
-void fn_801BFD4C(Enemy*);
 void fn_801BFDC0(int);
 void fn_801BFDE0(Enemy*);
-void fn_801BFE6C(Enemy*);
 void fn_801BFEE0(int);
 void fn_801BFF00(Enemy*);
 void fn_801BFF48();
@@ -604,12 +765,15 @@ void fn_801BD718(Enemy* self) {
     self->Slot223();
 }
 
-void fn_801BD74C() {
-    // not written yet
+void fn_801BD74C(Enemy* self, int flags) {
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BF200;
+    fn_80254E9C(self->field1492, 0);
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
+    fn_801CF850(self, flags);
 }
 
-void fn_801BD7A8() {
-    // not written yet
+int fn_801BD7A8(Enemy* self, Parser* parser) {
+    return ParseYabu(self, parser);
 }
 
 void fn_801BD83C(Enemy* self, int argument1) {
@@ -617,16 +781,23 @@ void fn_801BD83C(Enemy* self, int argument1) {
     self->Slot76(1);
 }
 
-void fn_801BD884() {
-    // not written yet
+void fn_801BD884(Enemy* self, int kind, int value, float* damage) {
+    *damage = 0.0f;
+    fn_801CE574(self, kind, value, damage);
 }
 
 int fn_801BD8B4(Enemy* self) {
     return (fn_80254E8C(&self->field1492) != 0) && self->field1512 <= 0;
 }
 
-void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv() {
-    // not written yet
+void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
+    for (WraithWalk walk(*reinterpret_cast<WraithList*>(self->field1492)); walk.position != walk.end; ++walk.position) {
+        Wraith* wraith = sym_WraithsActor(walk.position);
+        if (wraith && wraith->field1444) {
+            wraith->field1444 = 0;
+            *sym_WraithsInfo(walk.position) = x_frand__Fff(0.0f, 1.0f);
+        }
+    }
 }
 
 void fn_801BD9CC(int argument0) {
@@ -653,8 +824,17 @@ void fn_801BDA40(Argument0_fn_801BDA40* argument0) {
     fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value18, 0));
 }
 
-void fn_801BDA84() {
-    // not written yet
+void fn_801BDA84(Enemy* self) {
+    if (self->Slot236()) {
+        self->Slot76(22);
+    } else if (Player__6CLevelCFi(self->field88, 0)->Get512_24Of() > 0.0f) {
+        if (self->field1532) {
+            self->field1532 = 0;
+            self->Slot76(13);
+        }
+    } else {
+        self->field1532 = 1;
+    }
 }
 
 void fn_801BDB4C() {
@@ -668,8 +848,24 @@ void fn_801BDB50(Enemy* self) {
     self->field1548 = 0;
 }
 
-void fn_801BDBAC() {
-    // not written yet
+void fn_801BDBAC(Enemy* self, float seconds) {
+    if (self->field108) {
+        SetRendered__6CActorFi(self, 0);
+        self->field548 |= 40;
+        if (!self->field1548) {
+            self->field1548 = 1;
+            Vector position = PositionOf(self);
+            position.y -= 3.0f;
+            SetPosition__6CActorFRC7vector3(self, position);
+        }
+        self->field1488 -= seconds;
+        if (self->field1488 < 0.0f) {
+            Vector position = PositionOf(self);
+            position.y += 3.0f;
+            SetPosition__6CActorFRC7vector3(self, position);
+            self->Slot76(25);
+        }
+    }
 }
 
 void fn_801BDCCC(Enemy* self) {
@@ -733,12 +929,25 @@ void fn_801BDEEC(Enemy* self) {
     }
 }
 
-void fn_801BDF34() {
-    // not written yet
+void fn_801BDF34(Enemy* self) {
+    if (!self->field1540) {
+        for (WraithWalk walk(*reinterpret_cast<WraithList*>(self->field1492)); walk.position != walk.end; ++walk.position) {
+            Wraith* wraith = sym_WraithsActor(walk.position);
+            if (wraith && wraith->field1444) {
+                wraith->field1444 = 0;
+                *sym_WraithsInfo(walk.position) = x_frand__Fff(0.0f, 1.0f);
+            }
+        }
+    }
+    self->field1540 = 0;
 }
 
-void fn_801BE014() {
-    // not written yet
+void fn_801BE014(Enemy* self) {
+    const float shortest = 2.0f;
+    fn_801D3518(self->field1368, 0);
+    self->field1544 = 1;
+    self->field1488 = shortest + x_frand__Fff(-0.5f, 0.5f);
+    self->field1516 = 0;
 }
 
 void fn_801BE07C(Enemy* self) {
@@ -763,16 +972,29 @@ int fn_801BE10C() {
     return reinterpret_cast<int>(&lbl_802823A0);
 }
 
-void fn_801BE118() {
-    // not written yet
+void fn_801BE118(Enemy* self, int flags) {
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
+    sym_t8safe_ptr1Z6CActor(self->field1432, 2);
+    fn_801DB500(self, flags);
 }
 
-void fn_801BE168() {
-    // not written yet
+Enemy* fn_801BE168(int type, int name, int level) {
+    Enemy* self = static_cast<Enemy*>(__nw__FUi(1448));
+    fn_801DB47C(self, type, name, level);
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
+    fn_8023F044(self->field1432, 0);
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1428) = 0;
+    *(reinterpret_cast<char*>(self) + 943) = 0;
+    return self;
 }
 
-void fn_801BE1F0() {
-    // not written yet
+int fn_801BE1F0(Enemy* self, Parser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282390) || ParseGhost(self, parser))
+        parsed = 1;
+    return parsed;
 }
 
 void fn_801BE284(Enemy* self) {
@@ -791,12 +1013,17 @@ void fn_801BE2C0(Enemy* self) {
     }
 }
 
-void fn_801BE33C() {
-    // not written yet
+void fn_801BE33C(Enemy* self, float seconds) {
+    const float limit = 0.05f;
+    if (fn_800D6A94(self) < limit)
+        self->Slot55();
+    else
+        fn_801DA93C(self, seconds);
 }
 
-void fn_801BE3AC() {
-    // not written yet
+void fn_801BE3AC(Enemy* self, int flags) {
+    *reinterpret_cast<Data_lbl_802BE838**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BE838;
+    __dt__6CActorFv(self, flags);
 }
 
 int fn_801BE3DC(int argument0, int argument1, int argument2) {
@@ -843,7 +1070,7 @@ void fn_801BE510() {
 }
 
 void fn_801BE530(int argument0) {
-    fn_801BEDA8(argument0);
+    fn_801BEDA8(reinterpret_cast<Enemy*>(argument0));
 }
 
 void fn_801BE550() {
@@ -859,7 +1086,7 @@ void fn_801BE590() {
 }
 
 void fn_801BE5B0(int argument0) {
-    sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(argument0);
+    sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(reinterpret_cast<Enemy*>(argument0));
 }
 
 void fn_801BE5D0() {
@@ -878,8 +1105,15 @@ void fn_801BE630() {
     fn_801BEEF8();
 }
 
-void fn_801BE650() {
-    // not written yet
+void fn_801BE650(Enemy* self, int flags) {
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BE0B0;
+    sym_t8safe_ptr1Z6CActor(self->field1576, 2);
+    sym_t8safe_ptr1Z6CActor(self->field1564, 2);
+    sym_t8safe_ptr1Z6CActor(self->field1552, 2);
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BF200;
+    fn_80254E9C(self->field1492, 0);
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
+    fn_801CF850(self, flags);
 }
 
 void fn_801BE6DC(int argument0, int argument1, int argument2) {
@@ -888,12 +1122,21 @@ void fn_801BE6DC(int argument0, int argument1, int argument2) {
     __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB58);
 }
 
-void fn_801BE73C() {
-    // not written yet
+int fn_801BE73C(Enemy* self, Parser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282410) || ParseYabu(self, parser))
+        parsed = 1;
+    return parsed;
 }
 
-void fn_801BE7FC() {
-    // not written yet
+void fn_801BE7FC(Enemy* self) {
+    self->Slot13(6, self, reinterpret_cast<int>(&lbl_802825AC));
+    self->field1637 = 1;
+    Result_Player__6CLevelCFi* player = Player__6CLevelCFi(self->field88, 0);
+    if (sym_empty_safe_ptr_list(reinterpret_cast<char*>(player) + 2756) != 1)
+        player->Slot54(self, 7, 0, 0);
+    fn_8019BF50(player, __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48));
+    self->field1636 = 1;
 }
 
 void fn_801BE8B8(Enemy* self) {
@@ -930,16 +1173,51 @@ void fn_801BE9A0(Enemy* self) {
     self->Slot55();
 }
 
-void fn_801BE9D4() {
-    // not written yet
+void fn_801BE9D4(Enemy* self) {
+    fn_801D3518(self->field1368, 0);
+    if (self->field1488 < 0.0f)
+        self->field1488 = 0.5f;
+    self->field1548 = 0;
+    if (!self->field1636) {
+        fn_801B6F00(self, &self->field1588);
+    } else {
+        self->field1588 = WaypointOf(self);
+        self->field1588.y = PositionOf(self).y;
+    }
 }
 
-void fn_801BEA80() {
-    // not written yet
+void fn_801BEA80(Enemy* self, float seconds) {
+    if (self->field108) {
+        SetRendered__6CActorFi(self, 0);
+        self->field548 |= 40;
+        if (!self->field1548) {
+            self->field1548 = 1;
+            Vector position = PositionOf(self);
+            position.y -= 3.0f;
+            SetPosition__6CActorFRC7vector3(self, position);
+        }
+        self->field1488 -= seconds;
+        if (self->field1488 < 0.0f) {
+            Vector position = PositionOf(self);
+            position.y += 3.0f;
+            SetPosition__6CActorFRC7vector3(self, position);
+            self->Slot76(25);
+        }
+    }
 }
 
-void fn_801BEB98() {
-    // not written yet
+void fn_801BEB98(Enemy* self) {
+    Vector position = self->field1588;
+    position.y = self->field172;
+    SetPosition__6CActorFRC7vector3(self, position);
+    self->field50 |= 2;
+    if (self->field244) {
+        self->field244 = 0;
+        self->field264 = sym_BuildAngles(self->field248);
+    }
+    Vector& angles = self->field264;
+    angles.y += fn_800D5650(self, __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48));
+    fn_801D3518(self->field1368, 0);
 }
 
 void fn_801BEC6C() {
@@ -975,8 +1253,14 @@ void fn_801BECC8(Enemy* self) {
 void fn_801BEDA4() {
 }
 
-void fn_801BEDA8(int) {
-    // not written yet
+void fn_801BEDA8(Enemy* self) {
+    for (WraithWalk walk(*reinterpret_cast<WraithList*>(self->field1492)); walk.position != walk.end; ++walk.position) {
+        Wraith* wraith = sym_WraithsActor(walk.position);
+        if (wraith && wraith->field1444) {
+            wraith->field1444 = 0;
+            *sym_WraithsInfo(walk.position) = x_frand__Fff(0.0f, 1.0f);
+        }
+    }
 }
 
 void fn_801BEE70() {
@@ -988,8 +1272,9 @@ void fn_801BEE74() {
 void fn_801BEE78() {
 }
 
-void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(int) {
-    // not written yet
+void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(Enemy* self) {
+    if (self->field108)
+        fn_801B81B0(self);
 }
 
 void fn_801BEEA8() {
@@ -1207,20 +1492,28 @@ void fn_801BF4F4(int argument0) {
     fn_801C0524(argument0);
 }
 
-void fn_801BF514() {
-    // not written yet
+void fn_801BF514(Enemy* self, int flags) {
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BDA08;
+    sym_t8safe_ptr1Z6CActor(&self->field1664, 2);
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
+    fn_801CF850(self, flags);
 }
 
 void fn_801BF570(int argument0, int argument1, int argument2) {
     fn_801B8430(operator new(1888), argument0, argument1, argument2);
 }
 
-void fn_801BF5B8() {
-    // not written yet
+int fn_801BF5B8(Enemy* self, Parser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802825B8) || ParseEnemy(self, parser))
+        parsed = 1;
+    return parsed;
 }
 
-void sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded() {
-    // not written yet
+void sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded(Enemy* self, int argument1) {
+    fn_801CD598(self, argument1);
+    fn_800D62B8(self, 6, fn_801B8FD4, self, 0);
+    self->field1692 = FindHotPointIndex__14CActorTypeInfoCFPCc(self->field508, lbl_802A7C88);
 }
 
 void fn_801BF6A8(Enemy* self) {
@@ -1254,8 +1547,17 @@ int fn_801BF79C(int argument0, int argument1) {
     return (argument1 == 31) || (argument1 == 34);
 }
 
-void fn_801BF7CC() {
-    // not written yet
+inline float DistanceTo(EnemyIn1664& target) { return target.field12 < 0.0f ? fn_801D3288(&target) : target.field12; }
+int fn_801BF7CC(Enemy* self, float range) {
+    if (DistanceTo(self->field1664) < range) {
+        Result_Player__6CLevelCFi* player = Player__6CLevelCFi(self->field88, 0);
+        float x = self->field72 - player->field72;
+        float z = self->field80 - player->field80;
+        float distance = x * x + z * z;
+        if (lbl_8031EB6C <= distance && distance <= lbl_8031EB70)
+            return self->Slot76(21);
+    }
+    return 0;
 }
 
 int fn_801BF8A4(Enemy* self) {
@@ -1275,8 +1577,8 @@ int fn_801BF8A4(Enemy* self) {
     return 0;
 }
 
-void fn_801BF958() {
-    // not written yet
+float fn_801BF958(Enemy* self) {
+    return ValueAtFrame(self->field1728, self);
 }
 
 float fn_801BF99C(Enemy* self) {
@@ -1296,8 +1598,8 @@ void fn_801BF9F0() {
 void fn_801BF9F4() {
 }
 
-void sym_CSnicker_EnterSwoopAttack() {
-    // not written yet
+void sym_CSnicker_EnterSwoopAttack(Enemy* self) {
+    fn_801CF914(self, reinterpret_cast<int>(Player__6CLevelCFi(self->field88, 0)));
 }
 
 void fn_801BFA38(int argument0) {
@@ -1320,8 +1622,12 @@ void fn_801BFAE0(Enemy* self) {
     self->field1168.DoEnemyIn11680();
 }
 
-void fn_801BFAFC() {
-    // not written yet
+void fn_801BFAFC(Enemy* self) {
+    float time = self->field324 ? self->field324->field16 : 0.0f;
+    if (time > ValueAtFrame(self->field1748, self)) {
+        self->field1881 = 1;
+        self->Slot76(34);
+    }
 }
 
 void fn_801BFB9C() {
@@ -1376,8 +1682,11 @@ void fn_801BFD04(Enemy* self) {
     }
 }
 
-void fn_801BFD4C(Enemy*) {
-    // not written yet
+void fn_801BFD4C(Enemy* self) {
+    Swing& swing = *reinterpret_cast<Swing*>(reinterpret_cast<char*>(self) + 1616);
+    swing.value = swing.center + x_frand__Fff(-swing.range, swing.range);
+    swing.value = sym_max_float(swing.value, 0.0f);
+    swing.time = 0.0f;
 }
 
 void fn_801BFDC0(int argument0) {
@@ -1394,8 +1703,11 @@ void fn_801BFDE0(Enemy* self) {
     }
 }
 
-void fn_801BFE6C(Enemy*) {
-    // not written yet
+void fn_801BFE6C(Enemy* self) {
+    Swing& swing = *reinterpret_cast<Swing*>(reinterpret_cast<char*>(self) + 1632);
+    swing.value = swing.center + x_frand__Fff(-swing.range, swing.range);
+    swing.value = sym_max_float(swing.value, 0.0f);
+    swing.time = 0.0f;
 }
 
 void fn_801BFEE0(int argument0) {

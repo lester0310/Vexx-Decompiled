@@ -311,6 +311,38 @@
   [
    "sym_ct__6CActorFPCcPCcPCc_800BA2D4",
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
+  ],
+  [
+   "sym_t8safe_ptr1Z6CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ],
+  [
+   "sym_WraithsBegin",
+   "begin__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "sym_WraithsEnd",
+   "end__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "sym_WraithsActor",
+   "Actor__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
+  ],
+  [
+   "sym_WraithsInfo",
+   "Info__25CActorInfoList<6CActor,f>FRCQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator"
+  ],
+  [
+   "sym_empty_safe_ptr_list",
+   "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ],
+  [
+   "sym_BuildAngles",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "sym_max_float",
+   "max__H1Zf_5x_stdRCX01T1_RCX01"
   ]
  ],
  "schizo_rotation.o": [
