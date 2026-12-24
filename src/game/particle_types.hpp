@@ -484,6 +484,11 @@ struct x_string {
     const char* c_str() const { return m_p; }
 };
 
+// The two corners of a part of a texture.
+struct TextureRect {
+    float left, top, right, bottom;
+};
+
 struct CPartDef {
     int m_Word0;
     const char* m_pName;        // 4
@@ -574,7 +579,7 @@ struct CPartDef {
     float (*m_pAlphaFunction)();        // 564
     CLinks m_Links;             // 568
     unsigned int m_BaseTexture; // 592
-    char m_Bytes596[4];
+    const struct TextureRect* m_pFrameRects;    // 596: the part of the texture of each frame of a simple particle
     int m_FrameShift;           // 600
     char m_Bytes604[20];
     float m_CollisionRadius;    // 624
