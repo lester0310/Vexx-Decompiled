@@ -7,7 +7,12 @@
 #pragma implementation
 #pragma interface
 
-static const vector3 g_ZeroVector(0.0f, 0.0f, 0.0f);
+extern const float lbl_802653C0[13];
+static const vector3 g_ZeroVector(lbl_802653C0[0], lbl_802653C0[0], lbl_802653C0[0]);
+CParticle* g_pLastBounced;
+int g_IsFirstCollision;
+int g_BounceCount;
+float g_BounceTime;
 
 inline void CParticle::SetGameSpecificData(unsigned int data) { m_GameSpecificData = data; }
 
@@ -1896,3 +1901,8 @@ inline void CParticle::SetSounds(CSounds* sounds) {
     delete m_pSounds;
     m_pSounds = sounds;
 }
+
+// String of the inline functions that wait for a resource.
+extern const char lbl_80265398[] = "Blocking on an async load for CRC=%x.\n";
+// The first is the zero of g_ZeroVector. No function here reads the others: they belong to functions that the original linker removed.
+extern const float lbl_802653C0[13] = {0.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.5f, 0.0f, 1.0f, 0.0f};
