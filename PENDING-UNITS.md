@@ -15,8 +15,8 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] emit_shape_tri | 99.5% | 25/27 fn | 5.2 KB | next: `fn_8008CBE8` 99.5% (2.1 KB) | PS2 name: `CEmit::ShapeSphereEdge` (high) | blocked: register-schedule
 - [ ] widget | 98.9% | 48/52 fn | 16.3 KB | next: `fn_800F1674` 98.0% (888 B) | PS2 name: `CWidget::FinalizeY` (medium)
+- [ ] portal | 69.1% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 0.0% (7.0 KB)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
-- [ ] portal | 57.4% | 69/71 fn | 22.7 KB | next: `fn_800E56F4` 0.0% (2.7 KB) | PS2 name: `CPortal::BuildThroughMatrices` (high)
 - [ ] engine_camera_mesh_transform_suite | 43.3% | 90/198 fn | 28.9 KB | next: `fn_802418D8` 100.0% (108 B) | PS2 name: `CActorTypeInfo::CModeInformation::~CModeInformation` (low)
 - [ ] region | 30.7% | 32/33 fn | 12.8 KB | next: `ApplyTo__7CRegionFR6CActorfR7vector3f` 0.0% (8.9 KB)
 - [ ] enemies_cghost_cyabuguard_combat | 23.3% | 50/96 fn | 10.1 KB | next: `fn_801E2F9C` 99.9% (104 B)
