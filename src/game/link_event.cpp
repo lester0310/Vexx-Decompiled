@@ -1,356 +1,668 @@
 // Vexx (GJXP51) - link_event
 // Range: 0x80058134 - 0x8005A3BC
-#include "game/particles_front_types.hpp"
+#include "game/link_types.hpp"
 
-struct SceneParseEntry {
-    short adjustment;
-    short unused;
-    int (*read)(char*, const char*, void*);
+namespace x_std {
+class strings : public vector<string*> {
+public:
+    ~strings();
+    void clear();
+    void push_back(string* text);
+    void push_back(const char* text) { push_back(new string(text)); }
+};
+}
+
+struct SceneWordPair {
+    unsigned int first;
+    unsigned int second;
+};
+
+// The actors with one name.
+class CActorIterator {
+public:
+    CActor* actor;
+    CActor* operator*() const { return actor; }
+
+    CActorIterator& operator++() {
+        actor = actor->nextSameName;
+        return *this;
+    }
 };
 
 extern "C" {
-// 0x80058134 (284 bytes): fn_80058134
-void fn_80058134() {
+typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
+extern const PredefinedEvent lbl_8025BFF4[84];
+extern const CProperty lbl_8025BA5C;
+extern const char lbl_8025B9D4[];
+extern const SceneWordPair lbl_8025B9D8, lbl_8025B9E0, lbl_8025B9E8;
+extern const char lbl_8025B9F0[], lbl_8025BA2C[], lbl_8025BA30[], lbl_8025BAEC[], lbl_8025BAF0[], lbl_8025BB28[],
+    lbl_8025BB2C[], lbl_8025BB68[], lbl_8025BB6C[], lbl_8025BB70[], lbl_8025BB74[], lbl_8025BB88[], lbl_8025BBA4[],
+    lbl_8025BBC0[], lbl_8025BBE0[], lbl_8025BC0C[], lbl_8025BC20[], lbl_8025BC50[];
+
+const char* x_strchr__FPCcc(const char* text, char character);
+CActorIterator FirstActorByName__10CActorTreeCFPCc(void* tree, const char* name, ...);
+const char* fn_800D4518(const CActor* actor);
+int fn_800D6180(const CActor* actor);
+
+char* fn_8006B9F0(char* memory, const SceneWordPair* descriptor);
+char* fn_8006BA44(char* memory, const SceneWordPair* descriptor);
+void* fn_8006BD2C(void* memory, int);
+void* fn_8006BF3C(void* memory, int);
+void* fn_8006C0F4(void* memory, int);
+void* fn_8006C1A4(void* memory, int);
+void* fn_8006C254(void* memory, int);
+void* fn_8006E108(void* memory);
+
+// 0x80058134 (284 bytes): writes one text for each "<...>" part, without the other "<...>" parts
+int fn_80058134(x_std::strings& list, const char* text) {
+    list.clear();
+    const char* start = x_strchr__FPCcc(text, '<');
+    while (start) {
+        char buffer[104];
+        char* out = buffer;
+        int skipping = 0;
+        int copying = 0;
+        const char* in = text;
+        while (*in) {
+            if (copying) {
+                if (*in == '>')
+                    copying = 0;
+                else
+                    *out++ = *in;
+            } else if (skipping) {
+                if (*in == '>')
+                    skipping = 0;
+            } else if (in == start) {
+                copying = 1;
+            } else if (*in == '<') {
+                skipping = 1;
+            } else {
+                *out++ = *in;
+            }
+            ++in;
+        }
+        *out = 0;
+        list.push_back(buffer);
+        start = x_strchr__FPCcc(start + 1, '<');
+    }
+    return list.last - list.first;
 }
 }
 
-extern "C" {
-// 0x80058250 (544 bytes): fn_80058250
-void fn_80058250() {
-}
+// 0x80058250 (544 bytes): FindSource__10CLinkEventFQ210CLinkEvent17SpecialSourceTypeR6CLevelP6CActorP6CActorP6CActor
+CActor* CLinkEvent::FindSource(int type, CLevel& level, CActor* first, CActor* second, CActor* target) {
+    switch (type) {
+    case 0:
+        return second;
+    case 1:
+        return first;
+    case 2:
+        return Player__6CLevelCFi(&level, 0);
+    case 3:
+        return Camera__6CLevelCFi(&level, 0);
+    case 4:
+        return level.actor1A0;
+    case 5:
+        if (second && second->relations)
+            return second->relations->parent;
+        return 0;
+    case 6:
+        if (target && target->relations)
+            return target->relations->parent;
+        return 0;
+    case 7:
+        if (second && second->relations)
+            return second->relations->second;
+        return 0;
+    case 8:
+        if (target && target->relations)
+            return target->relations->second;
+        return 0;
+    case 9:
+        if (second)
+            return second->DrivingPart();
+        break;
+    case 10:
+        if (second && fn_800D4CFC(second))
+            return DrivenMachinePart__6CActorCFi(second, 0);
+        break;
+    case 11:
+        if (target)
+            return target->DrivingPart();
+        break;
+    case 12:
+        if (target && fn_800D4CFC(target))
+            return DrivenMachinePart__6CActorCFi(target, 0);
+        break;
+    case 13:
+        return level.actors2D4[0];
+    case 14:
+        return level.actors2D4[1];
+    case 15:
+        return level.actors2D4[2];
+    case 16:
+        return level.actors2D4[3];
+    case 17:
+        return level.actors2D4[4];
+    }
+    return 0;
 }
 
-extern "C" {
-// 0x80058470 (1092 bytes): fn_80058470
-void fn_80058470() {
-}
+// 0x80058470 (1092 bytes): FindTarget__10CLinkEventFQ210CLinkEvent17SpecialTargetTypeUiR6CLevelP6CActorP6CActor
+CActor* CLinkEvent::FindTarget(int type, unsigned int number, CLevel& level, CActor* first, CActor* second) {
+    CActor* result = 0;
+    switch (type) {
+    case 0:
+        result = level.ActorByNumber(number, second);
+        if (!result)
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025B9F0, number);
+        break;
+    case 1:
+        result = first;
+        break;
+    case 2:
+        result = Player__6CLevelCFi(&level, 0);
+        break;
+    case 3:
+        result = Camera__6CLevelCFi(&level, 0);
+        break;
+    case 4:
+        result = level.actor1A0;
+        break;
+    case 5:
+        if (second && second->relations)
+            result = second->relations->parent;
+        break;
+    case 6:
+        result = level.ActorByNumber(number, second);
+        result = result ? result->Parent() : 0;
+        break;
+    case 7:
+        if (second && second->relations)
+            result = second->relations->second;
+        break;
+    case 8:
+        result = level.ActorByNumber(number, second);
+        result = result ? result->Second() : 0;
+        break;
+    case 9:
+        if (second)
+            result = second->DrivingPart();
+        break;
+    case 10:
+        if (second && fn_800D4CFC(second))
+            result = DrivenMachinePart__6CActorCFi(second, 0);
+        break;
+    case 11:
+        result = level.ActorByNumber(number, second);
+        result = result ? result->DrivingPart() : 0;
+        break;
+    case 12:
+        result = level.ActorByNumber(number, second);
+        result = result ? result->DrivenPart() : 0;
+        break;
+    case 13:
+        result = level.actors2D4[0];
+        break;
+    case 14:
+        result = level.actors2D4[1];
+        break;
+    case 15:
+        result = level.actors2D4[2];
+        break;
+    case 16:
+        result = level.actors2D4[3];
+        break;
+    case 17:
+        result = level.actors2D4[4];
+        break;
+    case 18:
+        result = level.actor1FC;
+        break;
+    case 19:
+        result = level.actor268;
+        break;
+    case 20:
+    case 21:
+        break;  // more than one target: see Send
+    }
+    return result;
 }
 
-extern "C" {
-// 0x800588B4 (736 bytes): fn_800588B4
-int fn_800588B4(void* object, void* parserObject) {
-    char* self = static_cast<char*>(object);
-    char* parser = static_cast<char*>(parserObject);
+inline bool IsInRange(int value, int low, int high) { return value >= low && value <= high; }
+
+// 0x800588B4 (736 bytes): ParseProperty__10CLinkEventFR15CTextFileParser
+int CLinkEvent::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     int value = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025BA5C) != 0) {
+    if (parser.GetProperty(this, &lbl_8025BA5C)) {
         result = 1;
-        const SceneNameCheckEntry& delay = (*reinterpret_cast<const SceneNameCheckEntry**>(parser))[11];
-        if (delay.hasProperty(parser + delay.adjustment, lbl_8025BA2C) != 0) {
-            float& time = *reinterpret_cast<float*>(self + 4);
-            if (time < lbl_8025BB80) {
-                time *= lbl_8025BB84;
-            }
-        } else {
-            const SceneNameCheckEntry& duration = (*reinterpret_cast<const SceneNameCheckEntry**>(parser))[11];
-            if (duration.hasProperty(parser + duration.adjustment, lbl_8025BA30) != 0) {
-                float& time = *reinterpret_cast<float*>(self + 8);
-                if (time < lbl_8025BB80) {
-                    time *= lbl_8025BB84;
+        if (parser == lbl_8025BA2C) {
+            if (delay < 0.0f)
+                delay *= -0.01666667f;
+        } else if (parser == lbl_8025BA30) {
+            if (delayRange < 0.0f)
+                delayRange *= -0.01666667f;
+        }
+    } else if (parser.Get(lbl_8025BAEC, &value)) {
+        result = 1;
+        if (value > 127)
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025BAF0, value);
+        repeat = value >= 0 ? (value > 1 ? value - 1 : 0) : -1;
+    } else if (parser.Get(lbl_8025BB28, &value)) {
+        result = 1;
+        if (!IsInRange(value, -128, 127))
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025BB2C, value);
+        state = value;
+    } else if (parser.Get(lbl_8025BB68, &value)) {
+        result = 1;
+        target = value;
+    } else if (parser.Get(lbl_8025BB6C, &value)) {
+        result = 1;
+        source = value;
+    } else if (parser.Get(lbl_8025BB70, &value)) {
+        result = 1;
+        hosts = value;
+    } else if (parser == lbl_8025BB74) {
+        result = 1;
+    }
+    return result;
+}
+
+// 0x80058B94 (1180 bytes): ParseEvents__10CLinkEventFR27CQuickVector<P10CLinkEvent>R15CTextFileParser
+int CLinkEvent::ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& parser) {
+    int start = events.size();
+    x_std::strings names;
+    int last = start - 1;
+    CLinkEvent* event;
+    const char* name = 0;
+    if (fn_80058134(names, parser.Value())) {
+        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025BB88, parser.Value());
+        for (int i = 0; i < int(names.size()); ++i) {
+            name = names[i]->data;
+            CLinkEvent* event = _g_Game->CreateLinkEvent(name);
+            if (event) {
+                Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025BBA4, name);
+                if (!events.full()) {
+                    last = events.size();
+                    events.push_back(event);
+                } else {
+                    LogWarning__5CGameFPCce(_g_Game, lbl_8025BBC0, events.capacity());
                 }
+            } else {
+                LogWarning__5CGameFPCce(_g_Game, lbl_8025BBE0, name);
             }
         }
     } else {
-        const SceneParseEntry& repeat = (*reinterpret_cast<const SceneParseEntry**>(parser))[0x170 / 8];
-        if (repeat.read(parser + repeat.adjustment, lbl_8025BAEC, &value)) {
-            result = 1;
-            if (value > 127) {
-                LogWarning__5CGameFPCce(_g_Game, lbl_8025BAF0, value);
-            }
-            self[0x23] = static_cast<char>(value >= 0 ? (value > 1 ? static_cast<unsigned char>(value) - 1 : 0) : -1);
-        } else {
-            const SceneParseEntry& loop = (*reinterpret_cast<const SceneParseEntry**>(parser))[0x170 / 8];
-            if (loop.read(parser + loop.adjustment, lbl_8025BB28, &value)) {
-                result = 1;
-                bool inRange = false;
-                if (value >= -128) {
-                    inRange = value <= 127;
-                }
-                if (!inRange) {
-                    LogWarning__5CGameFPCce(_g_Game, lbl_8025BB2C, value);
-                }
-                self[0x24] = static_cast<char>(value);
+        name = parser.Value();
+        CLinkEvent* event = _g_Game->CreateLinkEvent(name);
+        if (event) {
+            Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025BBA4, name);
+            if (!events.full()) {
+                last = events.size();
+                events.push_back(event);
             } else {
-                const SceneParseEntry& settingS = (*reinterpret_cast<const SceneParseEntry**>(parser))[0x170 / 8];
-                if (settingS.read(parser + settingS.adjustment, lbl_8025BB68, &value)) {
-                    result = 1;
-                    self[0x25] = static_cast<char>(value);
-                } else {
-                    const SceneParseEntry& settingE = (*reinterpret_cast<const SceneParseEntry**>(parser))[0x170 / 8];
-                    if (settingE.read(parser + settingE.adjustment, lbl_8025BB6C, &value)) {
-                        result = 1;
-                        self[0x27] = static_cast<char>(value);
-                    } else {
-                        const SceneParseEntry& settingF = (*reinterpret_cast<const SceneParseEntry**>(parser))[0x170 / 8];
-                        if (settingF.read(parser + settingF.adjustment, lbl_8025BB70, &value)) {
-                            result = 1;
-                            self[0x26] = static_cast<char>(value);
-                        } else {
-                            const SceneNameCheckEntry& target = (*reinterpret_cast<const SceneNameCheckEntry**>(parser))[11];
-                            if (target.hasProperty(parser + target.adjustment, lbl_8025BB74) != 0) {
-                                result = 1;
-                            }
-                        }
-                    }
-                }
+                LogWarning__5CGameFPCce(_g_Game, lbl_8025BBC0, events.capacity());
+                delete event;
+            }
+        } else {
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025BBE0, name);
+        }
+    }
+
+    int indentation = parser.Indentation();
+    parser.SavePosition();
+    int count = last - start + 1;
+    if (count <= 0) {
+        do {
+            parser.GetNext();
+        } while (!parser.IsDone() && parser.Indentation() >= indentation + 1);
+    }
+    for (int index = start; index <= last; ++index) {
+        event = events[index];
+        parser.RestorePosition();
+        parser.GetNext();
+        while (!parser.IsDone() && parser.Indentation() == indentation + 1) {
+            if (!event) {
+                parser.GetNext();
+            } else if (event->ParseProperty(parser)) {
+                parser.NoteSuccess(lbl_8025B9D4);
+                parser.GetNext();
+            } else {
+                parser.NoteFailure(lbl_8025BC0C);
+                parser.GetNext();
             }
         }
+    }
+    return count;
+}
+
+// Applies the event to one target.
+inline void CLinkEvent::Send(CLevel& level, CActor* first, CActor* second, CActor* target, int times) const {
+    CActor* sender = source && target ? FindSource(source, level, first, second, target) : second;
+    if (sender) {
+        // Retail counts here without doing anything.
+        for (int i = times; i > 0; --i) {
+        }
+        Apply(first, sender, target);
+        if (sender)
+            sender->HandleSentEvent(type, target);
+    }
+}
+
+// Applies the event to all its targets.
+inline void CLinkEvent::Send(CLevel& level, CActor* first, CActor* second, int times) const {
+    CActor* found = FindTarget(target, targetNumber, level, first, second);
+    if (found) {
+        Send(level, first, second, found, times);
+    } else if (target == 21) {
+        const char* name = targetName.data;
+        if (*name == 0) {
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025BC20);
+        } else {
+            CActorIterator it = FirstActorByName__10CActorTreeCFPCc(level.actorTree, name);
+            if (!*it)
+                LogWarning__5CGameFPCce(_g_Game, lbl_8025BC50, name);
+            while (*it) {
+                Send(level, first, second, *it, times);
+                ++it;
+            }
+        }
+    } else if (target == 20) {
+        CActor* start = level.ActorByNumber(targetNumber, second);
+        if (start) {
+            CActor* actor = start;
+            do {
+                Send(level, first, second, actor, times);
+                actor = actor->Parent();
+            } while (actor && actor != start);
+        }
+    }
+}
+
+#pragma implementation
+#pragma interface
+// 0x80059CCC (136 bytes): fn_80059CCC
+inline CLinkEvent::CLinkEvent() {
+    target = 0;
+    delay = 0.0f;
+    delayRange = 0.0f;
+    repeat = 0;
+    state = 0;
+    targetNumber = 0;
+    type = 0;
+    hosts = 0;
+    field20 = -1;
+    chance = 0.0f;
+    source = 0;
+    lbl_803078EC.Add();
+}
+
+extern "C" {
+// 0x80059030 (320 bytes): CreatePredefinedEvent__10CLinkEventFPCc
+CLinkEvent* fn_80059030(const char* name) {
+    CLinkEvent* result = 0;
+    const PredefinedEvent* found = 0;
+    int low = 0;
+    int high = 83;
+    while (low <= high) {
+        int middle = (low + high) / 2;
+        int order = x_stricmp(name, lbl_8025BFF4[middle].name);
+        if (order < 0)
+            high = middle - 1;
+        else if (order > 0)
+            low = middle + 1;
+        else {
+            found = &lbl_8025BFF4[middle];
+            low = high + 1;
+        }
+    }
+    if (found) {
+        if (found->create == 0)
+            result = new CLinkEvent;
+        else
+            result = found->create();
+        result->SetType(found->value);
     }
     return result;
 }
 }
 
-extern "C" {
-// 0x80058B94 (1180 bytes): fn_80058B94
-void fn_80058B94() {
-}
-}
-
-extern "C" {
-// 0x80059030 (320 bytes): fn_80059030
-void fn_80059030() {
-}
-}
-
-extern "C" {
-// 0x80059170 (1100 bytes): fn_80059170
-void fn_80059170() {
-}
-}
-
-extern "C" {
-// 0x800595BC (1556 bytes): fn_800595BC
-void fn_800595BC() {
-}
+// 0x80059170 (1100 bytes): Update__15CLinkEventStateFfR6CLevelP6CActor
+int CLinkEventState::Update(float elapsed, CLevel& level, CActor* second) {
+    int alive = 1;
+    time -= elapsed;
+    while (time <= 0.0f && alive) {
+        if (event->Happens())
+            event->Send(level, first, second, 1);
+        if (repeat > 0)
+            --repeat;
+        if (repeat != 0) {
+            time += event->delay;
+            if (event->delayRange > 0.0f)
+                time += x_frand__Fff(-event->delayRange, event->delayRange);
+        } else {
+            alive = 0;
+        }
+    }
+    return alive;
 }
 
-extern "C" {
+// 0x800595BC (1556 bytes): Start__11CLinkEventsFR6CLevelP6CActorP6CActorPP18CPendingLinkEvents
+void CLinkEvents::Start(CLevel& level, CActor* first, CActor* second, CPendingLinkEvents** pending) const {
+    float total = 0.0f;
+    int chosen = 0;
+    float roll = total;
+    for (int i = 0; i < int(items.size()); ++i) {
+        const CLinkEvent* event = items[i];
+        int happens = 1;
+        if (reinterpret_cast<const int*>(event->field14.data)[-2])
+            happens = x_stricmp(event->field14.data, fn_800D4518(second)) == 0;
+        if (event->state && second)
+            happens = event->IsForState(fn_800D6180(second));
+        if (happens && event->chance != 0.0f) {
+            if (event->chance > 0.0f) {
+                if (chosen) {
+                    happens = 0;
+                } else {
+                    if (total == 0.0f)
+                        roll = x_frand__Fff(0.0f, 100.0f);
+                    total += event->chance;
+                    happens = total >= roll;
+                    chosen = happens;
+                }
+            } else {
+                happens = 1;
+            }
+        }
+        if (happens) {
+            int times;
+            if (event->delay == 0.0f)
+                times = event->repeat + 1;
+            else
+                times = event->repeat != 0;
+            int left;
+            if (event->repeat >= 0) {
+                int used = times - 1;
+                left = event->repeat - used;
+            } else {
+                left = -1;
+            }
+            if (left != 0 && pending) {
+                if (!*pending)
+                    *pending = new CPendingLinkEvents;
+                (*pending)->Add(new CLinkEventState(event, first, left));
+            }
+            const float chance = event->chance;
+            if (chance < 0.0f)
+                times = -chance >= x_frand__Fff(0.0f, 100.0f);
+            if (times > 0)
+                event->Send(level, first, second, times);
+        }
+    }
+}
+
 // 0x80059BD0 (204 bytes): RemoveUnsedEvents__11CLinkEventsFv
-void RemoveUnsedEvents__11CLinkEventsFv() {
-}
+void CLinkEvents::RemoveUnusedEvents() {
+    for (x_std::vector<CLinkEvent*>::iterator it = items.begin(); it != items.end();) {
+        if (!(*it)->IsUsedOnThisHost()) {
+            delete *it;
+            it = items.erase(it);
+        } else {
+            ++it;
+        }
+    }
 }
 
 extern "C" {
 // 0x80059C9C (48 bytes): fn_80059C9C
-extern int lbl_803078EC[2];
-
 void fn_80059C9C(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078EC[0] = 0;
-        lbl_803078EC[1] = 0;
+        lbl_803078EC.active = 0;
+        lbl_803078EC.highest = 0;
     }
 }
 }
 
-extern "C" {
-// 0x80059CCC (136 bytes): fn_80059CCC
-void fn_80059CCC(char* object) {
-    char* emptyName = m_EmptyData__Q25x_std6string;
-    float defaultTime = lbl_8025BCB8;
-    const void* vtable = lbl_802A84C8;
-    *reinterpret_cast<const void**>(object + 0x28) = vtable;
-    *reinterpret_cast<char**>(object + 0x1C) = emptyName;
-    object[0x24] = 0;
-    *reinterpret_cast<short*>(object + 0x20) = -1;
-    *reinterpret_cast<float*>(object + 0x18) = defaultTime;
-    object[0x27] = 0;
-    *reinterpret_cast<char**>(object + 0x10) = emptyName;
-    *reinterpret_cast<char**>(object + 0x14) = emptyName;
-    object[0x25] = 0;
-    *reinterpret_cast<float*>(object + 4) = defaultTime;
-    *reinterpret_cast<float*>(object + 8) = defaultTime;
-    object[0x23] = 0;
-    *reinterpret_cast<int*>(object + 0xC) = 0;
-    object[0x22] = 0;
-    object[0x26] = 0;
-
-    int activeCount = lbl_803078EC[0] + 1;
-    lbl_803078EC[0] = activeCount;
-    if (activeCount > lbl_803078EC[1]) {
-        lbl_803078EC[1] = activeCount;
-    }
-}
-}
-
-extern "C" {
 // 0x80059D54 (164 bytes): fn_80059D54
-void fn_80059D54() {
-}
+inline CLinkEvent::~CLinkEvent() {
+    lbl_803078EC.Remove();
 }
 
-extern "C" {
 // 0x80059DF8 (4 bytes): fn_80059DF8
-void fn_80059DF8() {
-}
-}
+inline void CLinkEvent::Apply(CActor*, CActor*, CActor*) const {}
 
-extern "C" {
 // 0x80059DFC (4 bytes): fn_80059DFC
-void fn_80059DFC() {
-}
-}
+inline void CLinkEvent::Apply(CParticle*) const {}
 
-extern "C" {
 // 0x80059E00 (52 bytes): fn_80059E00
-void* fn_80059E00(void* self) {
-    struct Allocator {};
-    Allocator allocator;
-    fn_8022B794(self, &allocator);
-    return self;
-}
-}
+inline CLinkEvents::CLinkEvents() {}
 
-extern "C" {
 // 0x80059E34 (144 bytes): __dt__11CLinkEventsFv
-void __dt__11CLinkEventsFv() {
-}
-}
-
-extern "C" {
-// 0x80059EC4 (140 bytes): Trigger__5CLinkFR6CLevelP9CParticle
-void Trigger__5CLinkFR6CLevelP9CParticle() {
-}
-}
-
-extern "C" {
-// 0x80059F50 (184 bytes): fn_80059F50
-void fn_80059F50() {
-}
-}
-
-extern "C" {
-// 0x8005A008 (76 bytes): __dt__18CPendingLinkEventsFv
-void __dt__18CPendingLinkEventsFv(void* self, unsigned int flags) {
-    clear__18CPendingLinkEventsFv(self);
-    fn_0x8022B4A8(self, 0);
-    if (flags & 1) {
-        __dl__19CGameClassAllocatorPv(self);
+inline CLinkEvents::~CLinkEvents() {
+    while (!items.empty()) {
+        delete items.back();
+        items.pop_back();
     }
 }
+
+// 0x80059EC4 (140 bytes): Trigger__5CLinkFR6CLevelP9CParticle
+inline void CLinkEvents::Trigger(CLevel&, CParticle* particle) const {
+    for (int i = 0; i < int(items.size()); ++i)
+        items[i]->Apply(particle);
 }
 
-extern "C" {
+// 0x80059F50 (184 bytes): Update__18CPendingLinkEventsFfR6CLevelP6CActor
+inline void CPendingLinkEvents::Update(float time, CLevel& level, CActor* actor) {
+    int index = 0;
+    for (int left = size(); left > 0; --left) {
+        CLinkEventState* state = (*this)[index];
+        if (state->Update(time, level, actor)) {
+            ++index;
+        } else {
+            delete state;
+            erase(begin() + index);
+        }
+    }
+}
+
+// 0x8005A008 (76 bytes): __dt__18CPendingLinkEventsFv
+inline CPendingLinkEvents::~CPendingLinkEvents() {
+    clear();
+}
+
 // 0x8005A054 (104 bytes): clear__18CPendingLinkEventsFv
-void clear__18CPendingLinkEventsFv(void*) {
-}
+inline void CPendingLinkEvents::clear() {
+    while (!empty()) {
+        delete back();
+        pop_back();
+    }
 }
 
-extern "C" {
 // 0x8005A0BC (40 bytes): fn_8005A0BC
-void fn_8022B870(void*, void* const*);
-
-void fn_8005A0BC(void* self, void* event) {
-    fn_8022B870(self, &event);
-}
+inline void CLinkEvents::Add(CLinkEvent* event) {
+    items.push_back(event);
 }
 
 extern "C" {
 // 0x8005A0E4 (68 bytes): fn_8005A0E4
-char* fn_8005A0E4() {
+inline char* fn_8005A0E4() {
     SceneWordPair descriptor = lbl_8025B9D8;
     return fn_8006B9F0(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x40)), &descriptor);
 }
-}
 
-extern "C" {
 // 0x8005A128 (44 bytes): fn_8005A128
-void* fn_8005A128() {
+inline void* fn_8005A128() {
     return fn_8006BF3C(__nw__19CGameClassAllocatorUi(0x38), 0);
 }
-}
 
-extern "C" {
 // 0x8005A154 (68 bytes): fn_8005A154
-char* fn_8005A154() {
+inline char* fn_8005A154() {
     SceneWordPair descriptor = lbl_8025B9E0;
     return fn_8006BA44(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x40)), &descriptor);
 }
-}
 
-extern "C" {
 // 0x8005A198 (68 bytes): fn_8005A198
-char* fn_8005A198() {
+inline char* fn_8005A198() {
     SceneWordPair descriptor = lbl_8025B9E8;
     return fn_8006B9F0(static_cast<char*>(__nw__19CGameClassAllocatorUi(0x40)), &descriptor);
 }
-}
 
-extern "C" {
 // 0x8005A1DC (44 bytes): fn_8005A1DC
-void* fn_8005A1DC() {
+inline void* fn_8005A1DC() {
     return fn_8006BD2C(__nw__19CGameClassAllocatorUi(0x34), 1);
 }
-}
 
-extern "C" {
 // 0x8005A208 (44 bytes): fn_8005A208
-void* fn_8005A208() {
+inline void* fn_8005A208() {
     return fn_8006BD2C(__nw__19CGameClassAllocatorUi(0x34), 0);
 }
-}
 
-extern "C" {
 // 0x8005A234 (44 bytes): fn_8005A234
-void* fn_8005A234() {
+inline void* fn_8005A234() {
     return fn_8006C0F4(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
-}
 
-extern "C" {
 // 0x8005A260 (44 bytes): fn_8005A260
-void* fn_8005A260() {
+inline void* fn_8005A260() {
     return fn_8006C1A4(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
-}
 
-extern "C" {
 // 0x8005A28C (44 bytes): fn_8005A28C
-void* fn_8005A28C() {
+inline void* fn_8005A28C() {
     return fn_8006C254(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
-}
 
-extern "C" {
 // 0x8005A2B8 (44 bytes): fn_8005A2B8
-void* fn_8005A2B8() {
+inline void* fn_8005A2B8() {
     return fn_8006C1A4(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
-}
 
-extern "C" {
 // 0x8005A2E4 (44 bytes): fn_8005A2E4
-void* fn_8005A2E4() {
+inline void* fn_8005A2E4() {
     return fn_8006C254(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
-}
 
-extern "C" {
 // 0x8005A310 (44 bytes): fn_8005A310
-void* fn_8005A310() {
+inline void* fn_8005A310() {
     return fn_8006C0F4(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
-}
 
-extern "C" {
 // 0x8005A33C (44 bytes): fn_8005A33C
-void* fn_8005A33C() {
+inline void* fn_8005A33C() {
     return fn_8006BF3C(__nw__19CGameClassAllocatorUi(0x38), 1);
 }
-}
 
-extern "C" {
 // 0x8005A368 (40 bytes): fn_8005A368
-void* fn_8005A368() {
+inline void* fn_8005A368() {
     return fn_8006E108(__nw__19CGameClassAllocatorUi(0x40));
 }
-}
 
-extern "C" {
 // 0x8005A390 (44 bytes): fn_8005A390
-void fn_8005A390() {
+inline void fn_8005A390() {
     fn_80059C9C(1, 0xFFFF);
 }
 }

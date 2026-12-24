@@ -18,6 +18,7 @@ public:
     char* data;
 
     string() : data(m_EmptyData__Q25x_std6string) {}
+    string(const char* text);
     ~string() {
         if (data != m_EmptyData__Q25x_std6string)
             Delete();
