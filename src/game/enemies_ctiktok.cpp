@@ -194,7 +194,7 @@ inline bool HasFlag68(const ActorBase* actor, int mask) {
 }
 inline bool Collides(const ActorBase* actor, int kinds) {
     bool set = true;
-    if (!(actor->collisionKinds & kinds))
+    if (!(kinds & actor->collisionKinds))
         set = false;
     return set;
 }
@@ -224,10 +224,26 @@ inline bool CanCollide(CreatureTables* a, CreatureTables* b) {
     return can;
 }
 
+inline Vec3 operator*(const Vec3& v, float s) { return Vec3(v.x * s, v.y * s, v.z * s); }
 inline float Square(float value) { return value * value; }
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
 inline int ModeOf(const ActorBase* self) { return self->mode ? self->mode->id : 0; }
+
+inline float ActorDistanceSquared(const ActorBase* a, const Vec3& b) { return distanceSquared(a->Position(), b); }
+inline float TargetDistanceSquared(CreatureCore* self) {
+    float away;
+    if (self->InWater())
+        away = ActorDistanceSquared(self, fn_801D345C(&self->target1312));
+    else
+        away = FlatDistance(self, fn_801D345C(&self->target1312));
+    return away;
+}
+inline float TargetHeight(CreatureCore* self, const ActorBase* actor, float height) {
+    if (!actor)
+        return fn_801D345C(&self->target1312).y + height;
+    return fn_800D2BEC(actor).y + height;
+}
 
 extern "C" {
 int fn_801C63F4(CreatureCore* self) {
@@ -446,13 +462,11 @@ int fn_801C78E4(CreatureCore* self, float scale) {
     bool near = false;
     if (HasTarget(&self->target1312)) {
         float reach = self->reach864;
-        if (reach <= 0.0f || (self->InWater() ? distanceSquared(self->position, fn_801D345C(&self->target1312))
-                : flatDistanceSquared(self->position, fn_801D345C(&self->target1312))) <= Square(scale * reach))
+        if (reach <= 0.0f || TargetDistanceSquared(self) <= Square(scale * reach))
             near = true;
         if (near && self->height868 != 0.0f) {
             ActorBase* actor = TargetActor(self->target1312);
-            float height = self->height868 + (actor ? fn_800D2BEC(actor).y : fn_801D345C(&self->target1312).y);
-            near = Absolute(self->position.y - height) <= 0.3f;
+            near = Absolute(self->position.y - TargetHeight(self, actor, self->height868)) <= 0.3f;
         }
     }
     return near;
@@ -639,10 +653,8 @@ void fn_801C84A0(CreatureCore* self, PlayerActor* player) {
         fn_800CB864(self, 1, 1, 0.0f);
         return;
     }
-    const Vec3& playerPosition = player->position;
-    float feet = playerPosition.y - fn_80196D34(player);
-    const Vec3& position = self->position;
-    float top = position.y;
+    float feet = player->Position().y - fn_80196D34(player);
+    float top = self->Position().y;
     const Shape* shape = ShapeOf(self)->shape;
     if (shape)
         top += shape->height * 0.5f;
@@ -653,14 +665,12 @@ void fn_801C84A0(CreatureCore* self, PlayerActor* player) {
         fn_801CE478(self, player);
         self->V115(player);
     } else if (collides) {
-        Vec3 way = playerPosition;
-        way.x -= position.x;
-        way.y = 0.0f;
-        way.z -= position.z;
+        Vec3 way = player->Position();
+        way.SubtractFlat(self->Position());
         if (!NormalizeOnly(way))
             way.Set(1.0f, 0.0f, 0.0f);
         if (!self->Setting(1) && !fn_80196720(player))
-            fn_8019945C(player, Vec3(way.x * 6.0f, way.y * 6.0f, way.z * 6.0f), 0, 0.1f);
+            fn_8019945C(player, way * 6.0f, 0, 0.1f);
     }
 }
 
