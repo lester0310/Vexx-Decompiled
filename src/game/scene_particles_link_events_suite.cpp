@@ -644,6 +644,7 @@ static inline void SetAngles(CActor* actor, float x, float y, float z) {
     angles.z = z;
 }
 
+static inline void Assign(LinkVector3& a, const LinkVector3& b) { a = b; }
 // The spawn event for a particle
 void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
     LinkVector3 start = particle->Position();
@@ -664,7 +665,7 @@ void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
     case 1:
         break;
     case 2:
-        position = self->offset;
+        Assign(position, self->offset);
         break;
     }
     CActor* spawned = SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, fn_8009F55C(particle), nickname, name, position, 0);
