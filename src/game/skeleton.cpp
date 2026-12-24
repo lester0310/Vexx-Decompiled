@@ -454,7 +454,7 @@ void fn_800F5454() {}
 
 // 0x800F6FA8 Anim::CSkeleton::EvaluateZeroPose
 void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {
-    const Bone* bone = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    const Bone* bones = (const Bone*)lbl_802A7E48->resolve(self->bones);
     SMEM_StackPushMarker__Fv();
     Quaternion* rotations = (Quaternion*)SMEM_StackAlloc__Fi(self->count * sizeof(Quaternion));
     Vector3* positions = (Vector3*)SMEM_StackAlloc__Fi(self->count * sizeof(Vector3));
@@ -462,10 +462,12 @@ void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {
     Quaternion rotation;
     int i;
     for (i = 0; i < self->count; ++i) {
-        rotation.set(bone[i].inverseBind);
-        rotations[i] = rotation;
-        rotations[i].w = -rotations[i].w;
+        Quaternion& conjugate = rotations[i];
+        rotation.set(bones[i].inverseBind);
+        conjugate = rotation;
+        conjugate.w = -conjugate.w;
     }
+    const Bone* bone = bones;
     BoneTransform root;
     rotation.set(base);
     root.set(rotation, Vector3(base.m[12], base.m[13], base.m[14]));
