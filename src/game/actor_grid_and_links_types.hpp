@@ -957,6 +957,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         return 1;
     }
     int HasCollision() const { return collision ? 1 : 0; }
+    int IsCollidable() const { return HasCollision() ? 1 : 0; }
     int Collides() const {
         int result = 0;
         if (Is(0x80) && active && HasCollision()) result = 1;
@@ -1220,6 +1221,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
 
     inline void PlaceInCollisionGrid();
+    inline void RefreshCollisionGrid();
     inline void PlaceInRenderGrid();
     inline void AddUpdateFunction(int priority, UpdateFunction function);
     inline void DriveByMachine();
