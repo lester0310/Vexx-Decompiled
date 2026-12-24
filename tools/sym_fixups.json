@@ -6209,6 +6209,36 @@
    "CMaterialManager::LoadImageFile"
   ]
  ],
+ "render_grids.o": [
+  [
+   "getWorldLimits",
+   "CLevel::GetWorldLimits"
+  ],
+  [
+   "_._10GridVector",
+   "fn_80244CB4"
+  ],
+  [
+   "__10GridVectorRC13GridAllocator",
+   "fn_80244E84"
+  ],
+  [
+   "__17SquareRenderGridsRC7Vector3T1f",
+   "fn_800EBF8C"
+  ],
+  [
+   "gridForRadius__C17SquareRenderGridsf",
+   "fn_800EC828"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ]
+ ],
  "actor_grid_setup.o": [
   [
    "eraseCollision",
