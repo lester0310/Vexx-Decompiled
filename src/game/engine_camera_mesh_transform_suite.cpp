@@ -613,6 +613,8 @@ template void vector<CPortal*, allocator<CPortal*> >::pop_back();
 
 extern "C" {
 struct VecPtr { void* first; void* last; void* capacity; };
+// The same with the allocator in front.
+struct AllocatorVecPtr { void* allocator; void* first; void* last; void* capacity; };
 void fn_8023E034(VecPtr* self, unsigned int count);
 void fn_8023E158(VecPtr* self, unsigned int count);
 
@@ -635,8 +637,8 @@ extern "C" {
 struct LinkNode { LinkNode* next; LinkNode* prev; void* extra; };
 void fn_8023F044(LinkNode* self, LinkNode* arg) {
     self->extra = arg;
+    self->next = 0;
     self->prev = 0;
-    self->next = self->prev;
     if (arg == 0) {
         return;
     }
@@ -756,8 +758,8 @@ void fn_80241824() {
 
 extern "C" {
 // 0x802418D8 (108 bytes): fn_802418D8
-void fn_802418D8(VecPtr* self, unsigned int flag) {
-    fn_8023FCF0(self);
+void fn_802418D8(AllocatorVecPtr* self, unsigned int flag) {
+    fn_8023FCF0(reinterpret_cast<VecPtr*>(self));
     void* p = self->first;
     if (x_std::x_std_deallocator_function) {
         x_std::x_std_deallocator_function(p);
@@ -1293,8 +1295,8 @@ bool fn_802461C4(const char* name, const void* self) {
 extern "C" {
 // 0x80246228 (56 bytes): fn_80246228
 void fn_0x80227458(VecPtr*, unsigned int, unsigned int);
-void fn_80246228(VecPtr* self) {
-    fn_0x80227458(self, 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
+void fn_80246228(AllocatorVecPtr* self) {
+    fn_0x80227458(reinterpret_cast<VecPtr*>(self), 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
 }
 }
 

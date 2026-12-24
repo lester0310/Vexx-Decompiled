@@ -15,8 +15,8 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] portal | 99.9% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.6% (7.0 KB)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
-- [ ] engine_camera_mesh_transform_suite | 43.3% | 90/198 fn | 28.9 KB | next: `fn_802418D8` 100.0% (108 B) | PS2 name: `CActorTypeInfo::CModeInformation::~CModeInformation` (low)
-- [ ] enemies_cghost_cyabuguard_combat | 29.0% | 59/96 fn | 10.1 KB | next: `fn_801E39D8` 99.4% (64 B)
+- [ ] engine_camera_mesh_transform_suite | 43.3% | 93/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)
+- [ ] enemies_cghost_cyabuguard_combat | 29.1% | 63/96 fn | 10.1 KB | next: `fn_801E3A18` 64.1% (68 B)
 - [ ] enemies_csliph_ctiktok_combat | 22.3% | 56/85 fn | 6.6 KB | next: `fn_801E0F0C` 4.3% (92 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
 - [ ] bosses_yabu_final_encounter | 6.9% | 31/184 fn | 10.3 KB | next: `fn_801BF758` 50.0% (8 B)

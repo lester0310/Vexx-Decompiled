@@ -265,11 +265,9 @@ extern "C" void fn_801E29B8(char* self) {
 extern "C" {
 // 0x801E29D4 (32 bytes): fn_801E29D4
 extern "C" void fn_801E29D4(char* self) {
-    int v = *(int*)(self + 544);
-    v &= 0xFFFFFFF7;
+    *(int*)(self + 544) &= ~8;
+    *(int*)(self + 544) &= ~2;
     *(int*)(self + 548) |= 8;
-    v &= 0xFFFFFFFD;
-    *(int*)(self + 544) = v;
 }
 }
 
@@ -311,7 +309,7 @@ void fn_801E2B7C() {
 extern "C" {
 // 0x801E2C10 (120 bytes): fn_801E2C10
 extern "C" void fn_801E2C10(char* self) {
-    VCall4(self, 104, 6, (int)self, lbl_802A7E18, 0);
+    VCall3(self, 104, 6, (int)self, lbl_802A7E18);
     VCallF(self, 936, lbl_8028662C);
     fn_801CF960(self);
 }
@@ -391,7 +389,7 @@ extern "C" {
 extern "C" void fn_801E2E8C(char* self) {
     if (!self[108]) {
         void* player = Player__6CLevelCFi(*(int*)(self + 88), 0);
-        if (*(int*)((char*)player + 64) & 4) {
+        if (*(int*)((char*)player + 64) & 0x40000) {
             return;
         }
     }
@@ -641,7 +639,8 @@ int fn_801E3970(char* self, char* arg) {
 extern "C" {
 // 0x801E39D8 (64 bytes): fn_801E39D8
 int fn_801E39D8() {
-    return lbl_802867F8[x_rand2__Fii(0, 1)];
+    const int* values = lbl_802867F8;
+    return values[x_rand2__Fii(0, 1)];
 }
 }
 
