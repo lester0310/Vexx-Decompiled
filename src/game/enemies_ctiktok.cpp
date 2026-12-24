@@ -104,9 +104,6 @@ inline float FirstSet(float first, float second, float fallback) {
     return first;
 }
 
-// The height of a point above an actor.
-inline float HeightAbove(const ActorBase* actor, float height) { return fn_800D2BEC(actor).y + height; }
-
 inline int KindBit(int kind) { return 1 << (kind - 1); }
 
 inline bool IsSet(const ActorPtr& pointer) {
@@ -196,7 +193,8 @@ inline bool HasFlag68(const ActorBase* actor, int mask) {
 }
 inline bool Collides(const ActorBase* actor, const ActorBase* other) {
     bool set = true;
-    if (!(other->kinds & actor->collisionKinds))
+    int kinds = actor->collisionKinds;
+    if (!(other->kinds & kinds))
         set = false;
     return set;
 }
@@ -398,10 +396,14 @@ int fn_801C6DAC(CreatureCore* self, float time) {
     ActorTarget* target = &self->target1368;
     if (!lbl_802A7D04 && FindsTarget(target) && fn_801CE118(self) != 0.0f && self->turnScale > 0.0f) {
         Vec3 point = fn_801D345C(target);
-        if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target)))
-            point.y = HeightAbove(TargetActor(*target), 0.7f);
+        if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target))) {
+            float above = 0.7f;
+            Vec3 top = fn_800D2BEC(TargetActor(*target));
+            point.y = top.y + above;
+        }
         float angle = fn_800D56D0(self, point);
-        float turn = self->turnScale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
+        float scale = self->turnScale;
+        float turn = scale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
         if (turn != 0.0f) {
             Vec3& angles = EditAngles(self);
             angles.x = Clamp(x_ModAngle2__Ff(CopyAngles(self).x) + turn, -self->lowestPitch, self->highestPitch);
@@ -439,9 +441,16 @@ int fn_801C7148(CreatureCore* self, float time) {
             }
         }
         if (TargetActor(*target) && IsPlayer(TargetActor(*target))) {
-            point.y = HeightAbove(TargetActor(*target), 0.7f);
-            if (self->height868 != 0.0f && (Mode(self) == 4 || Mode(self) == 7))
-                point.y = HeightAbove(TargetActor(*target), self->height868);
+            {
+                float above = 0.7f;
+                Vec3 top = fn_800D2BEC(TargetActor(*target));
+                point.y = top.y + above;
+            }
+            if (self->height868 != 0.0f && (Mode(self) == 4 || Mode(self) == 7)) {
+                float above = self->height868;
+                Vec3 top = fn_800D2BEC(TargetActor(*target));
+                point.y = top.y + above;
+            }
         }
         const Animation* animation = self->animation;
         Vec3 way;
