@@ -6,6 +6,9 @@ extern char lbl_80286184[];
 extern "C" void fn_801DF92C(int, int);
 extern "C" void fn_801E13B0(int, int);
 extern int lbl_8031ECC0;
+extern int lbl_802CBAB8;
+extern int lbl_802CC160;
+extern "C" void fn_801C3900(char*);
 extern char lbl_8028616C[];
 extern char lbl_80286358[];
 extern char lbl_80286348[];
@@ -382,8 +385,9 @@ void fn_801E0DD4(char* self) {
 
 extern "C" {
 // 0x801E0DF4 (48 bytes): fn_801E0DF4
-void fn_801E0DF4() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0DF4(char* self) {
+    *(void**)(self + 608) = &lbl_802CBAB8;
+    fn_801C3900(self);
 }
 }
 
@@ -524,8 +528,9 @@ void fn_801E1430(char* self) {
 
 extern "C" {
 // 0x801E1450 (48 bytes): fn_801E1450
-void fn_801E1450() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E1450(char* self) {
+    *(void**)(self + 608) = &lbl_802CC160;
+    fn_801C3900(self);
 }
 }
 
