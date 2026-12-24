@@ -20,27 +20,7 @@ struct Result___rf__17safe_ptrCFv;
 struct Enemy;
 struct Enemy324;
 
-struct Data_lbl_80284BE4 {
-    int field0;
-};
-
-struct Data_lbl_802C6418 {
-    int field0;
-};
-
 struct Data_lbl_80284B9C {
-    int field0;
-};
-
-struct Data_lbl_80284C24 {
-    int field0;
-};
-
-struct Data_lbl_80284BA4 {
-    int field0;
-};
-
-struct Data_lbl_80284C1C {
     int field0;
 };
 
@@ -48,7 +28,27 @@ struct Data_lbl_80284BDC {
     int field0;
 };
 
+struct Data_lbl_80284C24 {
+    int field0;
+};
+
+struct Data_lbl_802C6418 {
+    int field0;
+};
+
+struct Data_lbl_80284C1C {
+    int field0;
+};
+
 struct Data_lbl_80284DB0 {
+    int field0;
+};
+
+struct Data_lbl_80284BA4 {
+    int field0;
+};
+
+struct Data_lbl_80284BE4 {
     int field0;
 };
 

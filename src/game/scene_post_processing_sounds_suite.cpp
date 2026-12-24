@@ -23,15 +23,15 @@ struct Argument0_fn_8007E70C;
 struct Argument0_fn_8007EABC;
 struct Argument0_fn_8007EB28;
 
+struct Data_lbl_802AA0A0 {
+    int field0;
+};
+
 struct Data_lbl_802AA050 {
     int field0;
 };
 
 struct Data_lbl_802A9FB0 {
-    int field0;
-};
-
-struct Data_lbl_802AA0A0 {
     int field0;
 };
 

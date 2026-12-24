@@ -18,15 +18,15 @@ struct Data_lbl_80284900 {
     int field0;
 };
 
-struct Data_lbl_80284960 {
-    int field0;
-};
-
 struct Data_lbl_802846F8 {
     int field0;
 };
 
 struct Data_lbl_80284968 {
+    int field0;
+};
+
+struct Data_lbl_80284960 {
     int field0;
 };
 

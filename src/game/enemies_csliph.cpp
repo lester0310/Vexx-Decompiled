@@ -17,11 +17,7 @@ struct Result___nw__FUi;
 struct Enemy;
 struct Enemy324;
 
-struct Data_lbl_8028301C {
-    int field0;
-};
-
-struct Data_lbl_80282FF0 {
+struct Data_lbl_80282E9C {
     int field0;
 };
 
@@ -33,7 +29,11 @@ struct Data_lbl_802C1438 {
     int field0;
 };
 
-struct Data_lbl_80282E9C {
+struct Data_lbl_80282FF0 {
+    int field0;
+};
+
+struct Data_lbl_8028301C {
     int field0;
 };
 

@@ -1,5 +1,5 @@
 // Vexx (GJXP51): enemies_crex_apex
-// 48 of 80 functions written. The others are empty stubs.
+// 49 of 80 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -19,15 +19,11 @@ struct Enemy324 {
     int field0;
 };
 
+struct Data_lbl_80285794 {
+    int field0;
+};
+
 struct Data_lbl_80285728 {
-    int field0;
-};
-
-struct Data_lbl_8028579C {
-    int field0;
-};
-
-struct Data_lbl_802857C0 {
     int field0;
 };
 
@@ -35,11 +31,15 @@ struct Data_lbl_80285730 {
     int field0;
 };
 
-struct Data_lbl_80285794 {
+struct Data_lbl_8028579C {
     int field0;
 };
 
 struct Data_lbl_802857F4 {
+    int field0;
+};
+
+struct Data_lbl_802857C0 {
     int field0;
 };
 
@@ -229,6 +229,7 @@ void SetRendered__6CActorFi(Enemy*, int);
 void fn_800CB864(Enemy*, int, int, float);
 void fn_801C4A18(Enemy*, float);
 void fn_801C7148(Enemy*, float);
+int fn_801C80E4(Enemy*, Result_Player__6CLevelCFi*);
 int fn_801C9B84(Enemy*);
 int fn_801CD7E8(Enemy*);
 void fn_801CE038(int, int);
@@ -239,6 +240,7 @@ void fn_801D3518(void*, Result_Player__6CLevelCFi*);
 void fn_801D9D84(int, int);
 void fn_801DA548(Enemy*, Result_Player__6CLevelCFi*);
 void fn_801DAFBC(Enemy*);
+int fn_801DB2D4(Enemy*);
 void fn_801DBF2C(Argument0_fn_801DBF2C*);
 void fn_801DBF74(Enemy*);
 void fn_801DBFBC();
@@ -355,8 +357,9 @@ void fn_801DB0B8() {
     // not written yet
 }
 
-void fn_801DB2D4() {
+int fn_801DB2D4(Enemy*) {
     // not written yet
+    return 0;
 }
 
 void fn_801DB414() {
@@ -619,8 +622,18 @@ void fn_801DC20C() {
     // not written yet
 }
 
-int fn_801DC2A0(Enemy*) {
-    // not written yet
+int fn_801DC2A0(Enemy* self) {
+    int value18 = self->field88;
+    Result_Player__6CLevelCFi* value1c = Player__6CLevelCFi(value18, 0);
+    if (fn_801C80E4(self, value1c) == 0) {
+        if (fn_801DB2D4(self) != 0) {
+            int value58 = self->Slot120();
+            if (value58 != 0) {
+                return 1;
+            }
+            return 0;
+        }
+    }
     return 0;
 }
 

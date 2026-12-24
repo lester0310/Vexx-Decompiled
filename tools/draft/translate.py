@@ -779,12 +779,35 @@ def simple(x): return x[0] in('s','g','=')
 def same(a,b):
     try: return a.same(b)
     except Exception: return False
+def first(e,k):
+    if e.k==k: return e
+    for x in e.a:
+        if isinstance(x,N):
+            r=first(x,k)
+            if r is not None: return r
+    return None
+def swapped(e,z,v):
+    if e is z: return v
+    y=N(e.k,e.t,[swapped(x,z,v) if isinstance(x,N) else x for x in e.a],e.key,e.ep);y.pr=getattr(e,'pr',None);return y
 def mutants(B):
     """equivalent or nearly equivalent forms of a body, one change each"""
     B=tidy(B); out=[]
     def rec(B,wrap):
         for n,x in enumerate(B):
             put=lambda new,k=1:out.append(wrap(B[:n]+new+B[n+k:]))
+            if x[0]=='if':
+                # a conditional value of the test in a local variable
+                z=first(x[1],'sel')
+                if z is not None:
+                    v=N('var','float' if z.t=='float' else 'int',['state%d'%n,None],'state%d'%n)
+                    put([('=',v.a[0],z),('if',swapped(x[1],z,v),x[2],x[3])])
+                # both sides set the result: return it there
+                r=B[n+1] if n+1<len(B) else None
+                if r and r[0]=='r' and r[1] is not None and r[1].k=='var' and x[2] and x[3] and all(q[-1][0]=='=' and q[-1][1]==r[1].a[0] for q in(x[2],x[3])):
+                    a,b=x[2][:-1]+[('r',x[2][-1][2])],x[3][:-1]+[('r',x[3][-1][2])]
+                    put([('if',x[1],a,None)]+b,2);put([('if',NEG(x[1]),b,None)]+a,2)
+            if x[0]=='r' and x[1] is not None and x[1].k=='sel':
+                c,a,b=x[1].a;put([('if',c,[('r',a)],None),('r',b)]);put([('if',NEG(c),[('r',b)],None),('r',a)])
             if x[0]=='loop':
                 rec(x[3],lambda q,n=n,x=x:wrap(B[:n]+[x[:3]+(q,)+x[4:]]+B[n+1:]))
                 if x[1]=='while' : put([('if',x[2],[('loop','do')+x[2:]],None)])

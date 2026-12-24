@@ -26,7 +26,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_subterranean_stalkers | 30.3% | 98/125 fn | 15.2 KB | next: `fn_801DCC10` 8.3% (48 B)
 - [ ] enemies_cflymbee | 30.2% | 59/89 fn | 8.8 KB | next: `fn_801D14E8` 8.3% (48 B)
 - [ ] enemies_cghost_cyabuguard_combat | 29.1% | 63/96 fn | 10.1 KB | next: `fn_801E3A18` 64.1% (68 B)
-- [ ] enemies_crex_apex | 26.7% | 48/80 fn | 8.5 KB | next: `fn_801DB500` 8.3% (48 B)
+- [ ] enemies_crex_apex | 28.1% | 49/80 fn | 8.5 KB | next: `fn_801DB500` 8.3% (48 B)
 - [ ] enemies_path_navigation | 26.1% | 18/36 fn | 6.1 KB | next: `CTestPathFollower::Stop` 33.3% (12 B)
 - [ ] enemies_csliph_ctiktok_combat | 24.9% | 58/85 fn | 6.6 KB | next: `fn_801E0494` 4.2% (96 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery

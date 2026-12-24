@@ -44,27 +44,7 @@ struct Enemy632 {
     int field0;
 };
 
-struct Data_lbl_802D0EC0 {
-    int field0;
-};
-
 struct Data_lbl_802D15E8 {
-    int field0;
-};
-
-struct Data_lbl_802D1278 {
-    int field0;
-};
-
-struct Data_lbl_802D0F08 {
-    int field0;
-};
-
-struct Data_lbl_802D12C0 {
-    int field0;
-};
-
-struct Data_lbl_802D1638 {
     int field0;
 };
 
@@ -72,11 +52,47 @@ struct Data_lbl_802D16D8 {
     int field0;
 };
 
+struct Data_lbl_802D1278 {
+    int field0;
+};
+
+struct Data_lbl_802D12C0 {
+    int field0;
+};
+
+struct Data_lbl_802D0EC0 {
+    int field0;
+};
+
 struct Data_lbl_802D1230 {
     int field0;
 };
 
+struct Data_lbl_802D0F08 {
+    int field0;
+};
+
+struct Data_lbl_802D1638 {
+    int field0;
+};
+
 struct Data_lbl_802D1688 {
+    int field0;
+};
+
+struct Argument0_fn_801F0F60 {
+    int field0;
+};
+
+struct Argument0_fn_801F0870 {
+    int field0;
+};
+
+struct Argument0_fn_801F0F4C {
+    int field0;
+};
+
+struct Argument0_fn_801F1018 {
     int field0;
 };
 
@@ -85,22 +101,6 @@ struct Argument0_fn_801F467C {
 };
 
 struct Argument1_fn_801F467C {
-    int field0;
-};
-
-struct Argument0_fn_801F0F4C {
-    int field0;
-};
-
-struct Argument0_fn_801F0870 {
-    int field0;
-};
-
-struct Argument0_fn_801F0F60 {
-    int field0;
-};
-
-struct Argument0_fn_801F1018 {
     int field0;
 };
 
@@ -119,17 +119,17 @@ struct Argument0_fn_801F19B4 {
     int field8;
 };
 
+struct Argument0_fn_801F314C {
+    char unknown0[32];
+    int field32;
+};
+
 struct Argument0_fn_801F24E0 {
     char unknown0[32];
     int field32;
 };
 
 struct Argument0_fn_801F4344 {
-    char unknown0[32];
-    int field32;
-};
-
-struct Argument0_fn_801F314C {
     char unknown0[32];
     int field32;
 };
@@ -144,14 +144,7 @@ struct Data_ssing__15CPostProcessing {
     int field64;
 };
 
-struct Argument0_fn_801F31DC {
-    char unknown0[8];
-    int field8;
-    char unknown12[24];
-    int field36;
-};
-
-struct Argument0_fn_801F2550 {
+struct Argument0_fn_801F1A40 {
     char unknown0[8];
     int field8;
     char unknown12[24];
@@ -172,7 +165,14 @@ struct Argument0_fn_801F2570 {
     int field36;
 };
 
-struct Argument0_fn_801F1A40 {
+struct Argument0_fn_801F2550 {
+    char unknown0[8];
+    int field8;
+    char unknown12[24];
+    int field36;
+};
+
+struct Argument0_fn_801F31DC {
     char unknown0[8];
     int field8;
     char unknown12[24];

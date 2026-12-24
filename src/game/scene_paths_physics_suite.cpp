@@ -29,14 +29,14 @@ struct Argument0_fn_80079BFC {
     int field80;
 };
 
-struct Argument0_fn_80079B6C {
-    char unknown0[168];
-    int field168;
-};
-
 struct Argument0_fn_80079C20 {
     char unknown0[72];
     float field72;
+};
+
+struct Argument0_fn_80079C04 {
+    char unknown0[56];
+    float field56;
 };
 
 struct Argument0_fn_80079B30 {
@@ -44,9 +44,9 @@ struct Argument0_fn_80079B30 {
     int field168;
 };
 
-struct Argument0_fn_80079C04 {
-    char unknown0[56];
-    float field56;
+struct Argument0_fn_80079B6C {
+    char unknown0[168];
+    int field168;
 };
 
 struct Argument0_GetType__9CBasePathCFv {
