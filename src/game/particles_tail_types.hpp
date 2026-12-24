@@ -99,6 +99,8 @@ struct CActorSpecialties {
     void* keySequence;
     char unknown38[0xC];
     LinkTimerCounters* counters;
+    char unknown48[0xC];
+    void* unknown54;
 };
 
 // An owning pointer. The accessors of CActor test it through IsNull().
@@ -107,6 +109,27 @@ struct SpecialtiesPtr {
 
     bool IsNull() const { return target == 0; }
     CActorSpecialties* operator->() const { return target; }
+};
+
+// The orientation of an actor: a quaternion that turns into angles when the angles are needed.
+struct LinkRotation {
+    int isQuaternion;
+    float quaternion[4];
+    LinkVector3 angles;
+};
+
+struct LinkPhysics {
+    char unknown00[0x1C];
+    LinkVector3 velocity;
+};
+
+struct LinkMatrix4;
+
+class LinkSkeleton {
+public:
+    char unknown00[0x34];
+    virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
+    virtual void GetHotPoint(int hotPoint, LinkMatrix4* matrix) const;
 };
 
 class CMesh {
@@ -140,13 +163,19 @@ struct CCalculator {
 struct LinkCamera {
     char unknown00[0x18];
     LinkVector3 position;
-    char unknown24[0x30];
+    char unknown24[0xC];
+    CActor* secondTarget;           // 0x30
+    CActor* target;                 // 0x34
+    char unknown38[0x1C];
     int listener;
 };
 
 class CLevel {
 public:
-    char unknown00[0x64];
+    char unknown00[0x2C];
+    const char* fileName;           // 0x02C
+    unsigned int type;              // 0x030
+    char unknown34[0x30];
     CFogState fog;
     char unknown74[0x38];
     void* actors;
@@ -162,6 +191,8 @@ public:
     char unknown1D8[8];
     void* sounds;
     void* fragments;
+    char unknown1E8[4];
+    void* particles;                // 0x1EC
 };
 
 struct CActorDynamicType {
@@ -170,15 +201,32 @@ struct CActorDynamicType {
 
 class CActor {
 public:
-    char unknown00[0x34];
+    char unknown00[0x2E];
+    unsigned char affected;         // 0x02E
+    char unknown2F;
+    unsigned char removed;          // 0x030
+    char unknown31;
+    unsigned char changes;          // 0x032
+    char unknown33;
     unsigned int flags;
-    char unknown38[0x10];
+    char unknown38[8];
+    unsigned int state;             // 0x040: 2 active, 0x2000 cannot be damaged
+    char unknown44[4];
     LinkVector3 position;
     char unknown54[4];
     CLevel* level;
     char unknown5C[0x18];
     const char* name;
-    char unknown78[0xCC];
+    char unknown78[0x18];
+    LinkSkeleton* skeleton;         // 0x090
+    float scale;                    // 0x094
+    char unknown98[4];
+    float scaleFactor;              // 0x09C
+    char unknownA0[0x48];
+    LinkVector3 addedAngles;        // 0x0E8
+    LinkRotation rotation;          // 0x0F4
+    LinkPhysics* physics;           // 0x114
+    char unknown118[0x2C];
     void** defaultMode;
     char unknown148[0xB0];
     void* sounds;
@@ -199,17 +247,17 @@ public:
     virtual void reserved08(); virtual void reserved09(); virtual void reserved10(); virtual void reserved11();
     virtual void reserved12(); virtual void SendMessage(int message, void* source, const void* data);
     virtual void reserved14(); virtual void Finger(CActor* actor); virtual void reserved16();
-    virtual void reserved17(); virtual void reserved18(); virtual void reserved19(); virtual void reserved20();
+    virtual void reserved17(); virtual const char* ActorName(const char* name); virtual const char* ParticleName(const char* name); virtual void reserved20();
     virtual void reserved21(); virtual void reserved22(); virtual void reserved23(); virtual void reserved24();
     virtual void SetPathPoints(LinkPathPoints* path); virtual void reserved26(); virtual void SetPath(void* path);
     virtual void reserved28(); virtual void reserved29(); virtual void reserved30(); virtual void reserved31();
     virtual void reserved32(); virtual void reserved33(); virtual void reserved34(); virtual void reserved35();
     virtual void reserved36(); virtual void reserved37(); virtual void reserved38(); virtual void reserved39();
-    virtual void reserved40(); virtual void reserved41(); virtual void reserved42(); virtual void reserved43();
+    virtual void reserved40(); virtual void SetHealth(float health, int); virtual void ParticleSpawned(void* particle, const char* name); virtual void reserved43();
     virtual void reserved44(); virtual void reserved45(); virtual void reserved46(); virtual void reserved47();
     virtual void reserved48(); virtual void reserved49(); virtual void reserved50(); virtual void reserved51();
     virtual void reserved52(); virtual void reserved53(); virtual void reserved54(); virtual void Remove();
-    virtual void reserved56(); virtual void reserved57(); virtual void reserved58(); virtual void reserved59();
+    virtual void reserved56(); virtual void reserved57(); virtual void reserved58(); virtual void Damage(void* info, int);
     virtual void reserved60(); virtual void reserved61(); virtual void reserved62(); virtual void reserved63();
     virtual void reserved64(); virtual void TurnOn(); virtual void Reset(); virtual void TurnOff();
     virtual void reserved68(); virtual void reserved69(); virtual void reserved70(); virtual void reserved71();
@@ -219,6 +267,8 @@ public:
     virtual int CanPlaySound(short id);
     virtual void SoundPlayed(const void* sound, int slot, int distance, int special);
     virtual int SoundPosition(void** level, LinkVector3* offset, const void* sound); virtual void ResetMode();
+    virtual void reserved86(); virtual void ActorSpawned(CActor* actor); virtual void reserved88();
+    virtual void AddForce(int kind, CActor* source, const LinkVector3& force); virtual CActor* DamageOwner();
 };
 
 inline int CActor::HistoryId() const {
@@ -313,7 +363,10 @@ public:
 struct CLinkEvent {
     char unknown00[4];
     float delay;
-    char unknown08[0x20];
+    char unknown08[0x18];
+    short hotPoint;                 // 0x20: -1 for none
+    short unknown22;
+    char unknown24[4];
     const void* vtable;
 };
 
