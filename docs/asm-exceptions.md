@@ -17,9 +17,14 @@ any other function, still fails the gate.
 | `x_asin__Ff` | `0x80135B40` | `src/game/x_math.cpp` | 11 of 59 | The same square root, inlined |
 | `x_1oversqrt__Ff` | `0x801364CC` | `src/game/x_math.cpp` | 6 of 19 | Paired-single reciprocal square root |
 | `x_MemoryInit` | `0x801368EC` | `src/game/x_memory_heap.cpp` | 1 of 101 | `.long 1` trap when no memory is left |
+| `fn_80203208` | `0x80203208` | `src/game/enemies_world_combat_tail.cpp` | 2 of 15 | Writes GQR6 and GQR7, the number formats of the skinning |
+| `fn_80203244` | `0x80203244` | `src/game/enemies_world_combat_tail.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
+| `fn_802034D8` | `0x802034D8` | `src/game/enemies_world_combat_tail.cpp` | 130 of 251 | The same with two bones |
+| `fn_802038C4` | `0x802038C4` | `src/game/enemies_world_combat_tail.cpp` | 205 of 331 | The same with three bones |
 
 Everything else in these functions is C++. The square roots live in two inline
-helpers, `PairedSqrtEstimate` and `PairedInvSqrt`.
+helpers, `PairedSqrtEstimate` and `PairedInvSqrt`. The four skinning functions were approved on 2026-12-24 by the coordinating
+session, under the authority that the project owner delegated to it (`AGENTS.md`).
 
 ## Dolphin SDK functions
 
@@ -216,6 +221,19 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 - The loop that looks for the largest free block contains the word `0x00000001`
   at `0x80136A24`. It is not a valid PowerPC instruction, so it stops the console.
 - No C++ statement compiles to it. It is reached only when the size drops to zero.
+
+### Vertex skinning (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`)
+
+- `fn_80203208` writes two graphics quantization registers. No C++ statement does that. The values are ordinary bit fields in C++.
+- The other three use `psq_lu` and `psq_st` with the formats in GQR6 and GQR7, and `ps_madds0`, `ps_madds1` and `ps_muls1` on fixed registers.
+  The compiler's own paired-single code (the `matrix4` product) only uses GQR0.
+- The original was C++ with GCC asm blocks, not whole assembly functions. The blocks use the same registers (`r14`-`r20`, `f0`-`f31`) in all
+  three functions, and the code around them has a compiled prologue and compiled register choices. With three blocks in each function
+  (first morph target, further morph targets, the vertices) and C++ for the rest, all three match exactly.
+- The blocks name no `"memory"` change, and the last one in `fn_802038C4` does not name `r19`. Both follow from retail: `morphs->sets` is
+  loaded once before a loop that contains a block, and `count` is in `r18`, not `r19`. Both are harmless with this compiler.
+- **Port:** replace all four. `fn_80203208` only sets formats (floats in, `s16` out with `vertexShift` and 14 bits of fraction), and
+  the others become plain C++ loops. The comment above each block gives the formula.
 
 ## Adding an exception
 

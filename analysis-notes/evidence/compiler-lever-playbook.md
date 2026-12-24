@@ -2222,3 +2222,17 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | `cmpwi rX,4; bne`, the body, then a switch tree that starts with `bgt` on the same comparison | `if (type == 4) {...} else { switch (type) { case 4: default: ... } }` | `fn_8024A4C4` |
 | Only the spill slots of addresses are in another order | They follow the hash table of the PRE pass, whose size is half the number of instructions. A form with a few more instructions that later passes remove changes it, for example two equal case bodies | `fn_80249334` 24 to 0 |
 
+| One address or load is made a little too early and lives in a saved register across a loop | Remove the local that caches it (`lights = &self->lights`) and write the expression at each use; the compiler shares it itself | `fn_80202C7C` 355/355 |
+| A constant is stored to two members and the order of all stores around it differs | `a = b = K` stores `b` first. Try both chains with the natural order of the other stores before a search over orders | `THPPlayerOpen` 274/274 |
+| Two float registers are swapped in a function that wraps an inline function | Write the body out, with an early `return` for the range check. The inline can still be right elsewhere | `SetMaterialAlpha` 63/63 |
+| A last argument move, or a jump to the end, differs in nested `if`s | Early `return` for the failure case | `fn_80200958` |
+| A float stays in `f1` before a call without a visible use | The prototype lacks an argument: compare with the definition | `enemies_world_combat_tail` |
+| Loop with `count - saved[level]` in the test: other registers throughout | Write the expression out in each loop test, not in an inline function | `fn_8020492C` 143 to 15 (the rest is the write-gather pipe) |
+| One zero register is shared by `stb` and `stw` | An inline setter with several `int` parameters | `fn_80202C7C` 57 to 8 |
+| `u8 * float` converts with an extra `xoris` | `(uint)` before the `u8` | `fn_8020492C` |
+| Ring-buffer loop reads its index again each time | `volatile int` for the member that an interrupt changes | `fn_80206078`, `fn_80206508` |
+| `li r0,-1; stw` again for each call with a colour | A struct with one `GXColor`, built from a literal | `fn_80207100`, `fn_802072B0` |
+| Order of the pointer sums of an array element | Take the element by reference (`MeshChunk& chunk = chunks[i]`) | `CDynamicMeshResource::Load` |
+| Shifted index in `r0`, pointer in `r11`, sum in `r9`; ours ties the sum to the index | One variable takes the sums of two statements: it is then allocated globally and not tied | `fn_80203244`, `fn_802034D8`, `fn_802038C4` |
+| `mr rX,rY` of a loaded member before a loop that holds an (approved) asm block | The block does not name `"memory"`: the load is moved out of the loop and becomes a copy | the same three |
+| Approved asm: loop branch is 0x4200 and not 0x4220, or the object file is missing without a message | SN's assembler ignores the hint of `bdnz-`: write `bc 17,0,1b`. It does not know `mtgqr`: write `mtspr 912+n`. `check.py` does not see the hint, `verify_unit.py --symbol` does | the same three, `fn_80203208` |
