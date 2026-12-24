@@ -59,6 +59,12 @@ inline void Actor::PlaceInCollisionGrid() {
     else if (collisionPlace)
         RemoveActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
 }
+inline void Actor::RefreshCollisionGrid() {
+    if (level && IsCollidable())
+        AddActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
+    else if (collisionPlace)
+        RemoveActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
+}
 inline void Actor::PlaceInRenderGrid() {
     if (level && IsRendered() && !parent && !administrativeParent)
         AddActor__17CActorRenderGridsFR6CActorRPCv(level->renderGrids, *this, renderPlace);
@@ -479,7 +485,7 @@ int fn_800CC758(Actor* self, int mode, int checksPriority) {
 void fn_800CCB48(Actor* self, const void* data) {
     self->HandleEvent(5, 0, data);
     ChildIterator it = self->children.begin();
-    for (it = self->children.begin(); it != self->children.end(); ++it)
+    for (it = self->children.begin(); it != self->children.end(); it.node = static_cast<SiblingLinks*>(it.node)->next)
         it.node->HandleEvent(31, self, data);
     if (self->HasConnections() && self->connections->channels.IsFilled()) {
         for (CMachineConnection** it = self->connections->channels.begin(); it != self->connections->channels.end(); ++it) {
@@ -651,8 +657,10 @@ void fn_800CD740(Actor* self, CMachineConnection* connection) {
         Actor* other = connection->other;
         if (other) {
             ActorRefVector& sources = other->EditConnections()->sources;
+            ActorRef* first = sources.begin();
+            ActorRef* last = sources.end();
             Actor* actor = self;
-            int found = fn_8023F010(sources.begin(), sources.end(), actor) != other->connections->sources.end() ? 1 : 0;
+            int found = fn_8023F010(first, last, actor) != other->connections->sources.end() ? 1 : 0;
             if (!found) other->connections->sources.push_back(ActorRef(self));
         }
     }
@@ -899,9 +907,9 @@ void fn_800CF90C(Actor* self) {
     if (self->type) {
         int count = self->type->expressions.size();
         if (count && self->geometry && self->geometry->mesh) {
-            Strings names(count);
-            for (int i = 0; i < count; ++i) names[i].name = self->type->expressions[i]->name;
-            self->geometry->mesh->LoadExpressions(names);
+            MorphNames names(count);
+            for (int i = 0; i < count; ++i) names.names[i].name = self->type->expressions[i]->name;
+            self->geometry->mesh->LoadExpressions(names.names);
         }
     }
 }
@@ -1022,7 +1030,7 @@ void fn_800D0350(Actor* self, PathFollower* follower) {
 
 // 0x800D0454 (284 bytes): CActor::SetupPath(const CPath*)
 void fn_800D0454(Actor* self, const Path* path) {
-    self->EndPath();
+    self->HandleNewPath(path);
     if (path) {
         if (!self->ReadFollower()) self->EditSpecialties()->follower.Set(new DefaultPathFollower);
         self->GetFollower()->SetPath(path);
@@ -1135,7 +1143,7 @@ void RefreshWorldSphere__6CActorFv(Actor* self) {
         self->worldRadius = 0.0f;
     } else {
         self->worldRadius = self->collision->radius * self->scale.x;
-        self->PlaceInCollisionGrid();
+        self->RefreshCollisionGrid();
     }
 }
 
