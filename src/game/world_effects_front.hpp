@@ -1019,6 +1019,13 @@ struct PortalQuad {
     void* texture;
     int flags;
 };
+// A type at file scope: a local one would leave its constructor in the object.
+struct PortalVertex {
+    Vector3 position;
+    Vector2 uv;
+    unsigned int color;
+    int unknown24;
+};
 
 // Animated texture of a quad.
 struct FrameRect { float left, top, right, bottom; };
@@ -1605,17 +1612,6 @@ inline void WorldMatrix::Transform(Vector3* points, int count) const {
         points[i].y = m[0][1] * x + m[1][1] * y + m[2][1] * z + m[3][1];
         points[i].z = m[0][2] * x + m[1][2] * y + m[2][2] * z + m[3][2];
     }
-}
-
-// Each texture has its own coordinates and matrix with the index of its stage.
-inline void SetStageMatrix(RenderStage* self, int index) {
-    float scale[3][4];
-    float translation[3][4];
-    float matrix[3][4];
-    fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
-    fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
-    fn_8002FEB0(scale, translation, matrix);
-    if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
 }
 
 inline bool IsNewStage(const int* order, int count, int index) {

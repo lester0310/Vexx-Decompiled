@@ -1,5 +1,5 @@
 // Vexx (GJXP51): world_effects_front
-// Range: 0x801F4698 - 0x801FEF00 (43112 bytes, 120 functions). An empty body is a stub: that function is not written yet.
+// Range: 0x801F4698 - 0x801FEF00 (43112 bytes, 120 functions).
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
@@ -922,12 +922,7 @@ void fn_801F7DBC(QuadRenderer* self) {
 void fn_801F8138(PortalQuad* first) {
     int count = 0;
     int blend = -1;
-    struct {
-        Vector3 position;
-        Vector2 uv;
-        unsigned int color;
-        int unknown24;
-    } vertices[4];
+    PortalVertex vertices[4];
     PortalQuad* quad;
     for (quad = first; quad; quad = quad->next) count++;
     if (count) {
@@ -2341,14 +2336,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         int wasPair = 0;
         int position = 0;
         while (position < count) {
-            int index = order[position];
+            // The loop counter of above is also the stage index here; "position" counts the list.
+            i = order[position];
             int isLit = mode == 0;
             int filter = 4;
-            TextureStage* stage = &self->stages[index];
+            TextureStage* stage = &self->stages[i];
             TextureStage* nextStage = stage;
             int next = order[position + 1];
             if (next < self->stageCount) nextStage = &self->stages[next];
-            if (index < self->stageCount) {
+            if (i < self->stageCount) {
                 switch (stage->filter) {
                     case 0:
                         break;
@@ -2363,40 +2359,40 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
             } else if (wasPair) {
                 wasPair = 0;
             }
-            if (index == 1024) {
-                index = self->stageCount;
-                if (index > lastMap) lastMap = index;
-                fn_8000D26C(0, 0, index);
-                fn_8000D220(*reinterpret_cast<void**>(MATERIALS->shadowView + 456), index);
-                fn_8000D26C(1, 1, index);
+            if (i == 1024) {
+                i = self->stageCount;
+                if (i > lastMap) lastMap = i;
+                fn_8000D26C(0, 0, i);
+                fn_8000D220(*reinterpret_cast<void**>(MATERIALS->shadowView + 456), i);
+                fn_8000D26C(1, 1, i);
                 if (!ENG_GetAlphaBlendEnable()) {
-                    fn_8002A29C(lbl_802A7F14[index], 0, 0, lbl_802A7F34[9], 0, 125);
-                    fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 5);
+                    fn_8002A29C(lbl_802A7F14[i], 0, 0, lbl_802A7F34[9], 0, 125);
+                    fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 5);
                 }
                 fn_801FC4FC(lbl_802A7EB4[numTev], 22, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
                 position++;
-            } else if (index == 1025) {
+            } else if (i == 1025) {
                 if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
                 fn_801FC4FC(lbl_802A7EB4[numTev], 23, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
                 position++;
             } else {
-                switch (self->stages[index].operation) {
+                switch (self->stages[i].operation) {
                 case 3:
-                    if (index > lastMap) lastMap = index;
+                    if (i > lastMap) lastMap = i;
                     if (lbl_802A7E64) {
                         if (!ENG_GetAlphaBlendEnable()) {
-                            fn_8002A29C(lbl_802A7F14[index], 1, filter, 60, 0, 125);
-                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                            fn_8002A29C(lbl_802A7F14[i], 1, filter, 60, 0, 125);
+                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                         }
                         fn_801FC4FC(lbl_802A7EB4[numTev], 6, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                         numTev++;
                         position++;
                     }
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[index], 1, filter, 60, 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                        fn_8002A29C(lbl_802A7F14[i], 1, filter, 60, 0, 125);
+                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 7, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                     numTev++;
@@ -2405,11 +2401,11 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     break;
                 case 15:
                     if (count - position > 1 && self->stageCount > 1 &&
-                        (self->stages[index + 1].operation == 1 ||
-                            self->stages[index + 1].operation == 20 ||
-                            self->stages[index + 1].operation == 6 ||
-                            self->stages[index + 1].operation == 19 ||
-                            self->stages[index + 1].operation == 10)) {
+                        (self->stages[i + 1].operation == 1 ||
+                            self->stages[i + 1].operation == 20 ||
+                            self->stages[i + 1].operation == 6 ||
+                            self->stages[i + 1].operation == 19 ||
+                            self->stages[i + 1].operation == 10)) {
                         isPair = 1;
                         wasPair = 0;
                         isLit = 0;
@@ -2422,20 +2418,20 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                 case 2:
                     {
                         float alpha = stage->bias;
-                        if (self->stages[index].operation == 15) alpha = nextStage->bias;
+                        if (self->stages[i].operation == 15) alpha = nextStage->bias;
                         {
                             float scale[3][4];
                             float translation[3][4];
                             float matrix[3][4];
-                            fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
-                            fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
+                            fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                            fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                             fn_8002FEB0(scale, translation, matrix);
-                            if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
+                            if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
                         }
-                        if (index > lastMap) lastMap = index;
+                        if (i > lastMap) lastMap = i;
                         if (!ENG_GetAlphaBlendEnable()) {
-                            fn_8002A29C(lbl_802A7F14[index], 1, filter, lbl_802A7F34[index], 0, 125);
-                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                            fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                         }
                         if (numTextures == 0) {
                             if (numColors > 1) {
@@ -2458,15 +2454,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
+                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
+                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
                     }
-                    if (index > lastMap) lastMap = index;
+                    if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[index], 1, filter, lbl_802A7F34[index], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 1, hasDetail, 1, isMasked, 0, 0, stage->bias, wasPair, 1);
                     numTev++;
@@ -2479,15 +2475,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
+                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
+                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
                     }
-                    if (index > lastMap) lastMap = index;
+                    if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[index], 1, filter, lbl_802A7F34[index], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     if (numTextures == 0) {
                         if (numColors > 1) {
@@ -2507,15 +2503,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
+                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
+                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
                     }
-                    if (index > lastMap) lastMap = index;
+                    if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[index], 1, filter, lbl_802A7F34[index], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 24, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
                     numTev++;
@@ -2528,15 +2524,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
+                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
+                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
                     }
-                    if (index > lastMap) lastMap = index;
+                    if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[index], 1, filter, lbl_802A7F34[index], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     isPair = 1;
                     fn_801FC4FC(lbl_802A7EB4[numTev], 12, hasDetail, 1, 0, 0, 0, nextStage->bias, 0, 1);
@@ -2553,18 +2549,18 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float normal[3][4];
                         GetCurrentCameraMatrix(MATERIALS->level, camera.m);
                         fn_8002FE7C(camera.m, normal);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(normal, lbl_802A7F34[index], 0);
+                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(normal, lbl_802A7F34[i], 0);
                         float translation[3][4];
                         float scale[3][4];
                         float matrix[3][4];
                         fn_80030078(scale, 0.5f, -0.5f, 0.0f);
                         fn_80030044(translation, 0.5f, 0.5f, 1.0f);
                         fn_8002FEB0(translation, scale, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F5C[index], 0);
-                        if (index > lastMap) lastMap = index;
+                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F5C[i], 0);
+                        if (i > lastMap) lastMap = i;
                         if (!ENG_GetAlphaBlendEnable()) {
-                            fn_8002A29C(lbl_802A7F14[index], 0, 1, lbl_802A7F34[index], 0, lbl_802A7F5C[index]);
-                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[index], lbl_802A7EF4[index], 4);
+                            fn_8002A29C(lbl_802A7F14[i], 0, 1, lbl_802A7F34[i], 0, lbl_802A7F5C[i]);
+                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                         }
                         if (isMaskReady) {
                             fn_801FC4FC(lbl_802A7EB4[numTev], 13, hasDetail, 1, 0, 0, 0, stage->bias, 1, 1);
@@ -2636,10 +2632,10 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         fn_8002D810(0, 0, 0);
         fn_8002DB90(lbl_802A7EB4[0], 0, 1, 0, 1);
         float matrix[2][3];
-        float size = 0.5f;
+        float size = 0.05f;
         matrix[0][2] = 0.0f;
-        matrix[1][1] = 0.05f * size;
-        matrix[0][0] = 0.05f * size;
+        matrix[1][1] = size * 0.5f;
+        matrix[0][0] = size * 0.5f;
         matrix[1][2] = 0.0f;
         matrix[1][0] = 0.0f;
         matrix[0][1] = 0.0f;

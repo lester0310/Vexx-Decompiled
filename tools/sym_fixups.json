@@ -12656,6 +12656,14 @@
  ],
  "world_effects_front.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
    "GetCurrentCameraMatrix",
    "CLevel::GetCurrentCameraMatrix"
   ],
