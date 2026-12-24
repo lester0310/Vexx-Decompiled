@@ -515,9 +515,9 @@ public:
     void BuildLights(LightSet* lights, const Matrix* world, int type);
     void ActivateLights(int unused, LightSet* lights, int, int type);
 
-    CPS2LightManager*& Lights() { return *(CPS2LightManager**)&unknown0[0]; }
-    LightLevel*& Level() { return *(LightLevel**)&unknown0[2]; }
-    CPS2ShadowManager*& Shadows() { return *(CPS2ShadowManager**)&unknown0[1]; }
+    CPS2LightManager*& Lights() { return *(CPS2LightManager**)&unknown0; }
+    LightLevel*& Level() { return *(LightLevel**)&unknown8; }
+    CPS2ShadowManager*& Shadows() { return *(CPS2ShadowManager**)&unknown4; }
     CBaseTexture* GetTexture(int i) const { return i >= 0 && i < textureCount ? textures[i] : 0; }
     CBaseMaterial* GetMaterial(int i) const { return i >= 0 ? materials[i] : materials[defaultMaterial]; }
     int IsUsable(int i) const {
