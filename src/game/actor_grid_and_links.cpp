@@ -645,7 +645,7 @@ void RemoveFollowingParticle__6CActorFP5CEmit(Actor* self, Particle* particle);
 // 0x800CD864 (2632 bytes): SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi
 Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
     Actor* self, const char* name, int type, int follows, int endsWithMode, int hasOffset, int isInWorld, const Vector3& position,
-    const Vector3& angles, int hotPoint, unsigned seed) {
+    const Vector3& angles, const int hotPoint, unsigned seed) {
     Matrix matrix;
     matrix.SetIdentity();
     if (hasOffset) {
@@ -666,11 +666,13 @@ Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7ve
         } else if (isInWorld) {
             matrix = self->CurrentMatrix();
             matrix.Turn(angles);
-            Vector3 start = self->position + self->WorldDirection(position);
+            const Vector3& base = self->position;
+            Vector3 start = base + self->WorldDirection(position);
             matrix.SetPosition(start);
         } else if (hotPoint == -1) {
             matrix.SetAngles(angles);
-            Vector3 start = self->position + position;
+            const Vector3& base = self->position;
+            Vector3 start(base.x + position.x, base.y + position.y, base.z + position.z);
             matrix.SetPosition(start);
         } else {
             GetHotPoint__6CActorCFiR7matrix4(self, hotPoint, matrix);
