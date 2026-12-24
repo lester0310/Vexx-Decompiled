@@ -13,6 +13,7 @@ struct vector3 {
     float x, y, z;
     vector3() {}
     vector3(float a, float b, float c) : x(a), y(b), z(c) {}
+    vector3(const vector3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 struct radian3 { float x, y, z; };
 struct quaternion { float x, y, z, w; };
@@ -23,7 +24,7 @@ struct matrix4 {
         rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
     }
 };
-struct Allocator {};                                            // an empty x_std::allocator
+struct Allocator { Allocator() {} };                                            // an empty x_std::allocator
 
 // x_std::vector. Its members that are not inline are in the container units.
 template <class T> struct Vector {
@@ -216,6 +217,7 @@ struct CNearbyActorList {                                       // x_std::list
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
 struct CNearbyActors : CNearbyActorList {
     CNearbyActors() : CNearbyActorList(Allocator()) {}
+    ~CNearbyActors() {}
 };
 
 struct CSnapshotEffectBase { char pad0[32]; };

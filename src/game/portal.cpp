@@ -181,7 +181,11 @@ extern "C" CActor* fn_800E276C(CPortal* self) {
         level = self->level;
     }
     if (level) {
-        const char* name = self->targetName.Length() ? self->targetName.data : self->name;
+        const char* name;
+        if (!self->targetName.Length())
+            name = self->name;
+        else
+            name = self->targetName.data;
         for (CActorByName i = FirstActorByName__10CActorTreeCFPCc(level->actors, name); !found && i.actor; i.Next()) {
             if (i.actor != self)
                 found = i.actor;
@@ -212,7 +216,11 @@ extern "C" int fn_800E2870(const CPortal* self, const CActor* actor, const CActo
         if (bounds) {
             float x = bounds->size.x * 0.5f;
             float y = bounds->size.y * 0.5f;
-            if (InRange(local.x, bounds->center.x - x, bounds->center.x + x) && InRange(local.y, bounds->center.y - y, bounds->center.y + y))
+            float right = bounds->center.x + x;
+            float top = bounds->center.y + y;
+            float left = bounds->center.x - x;
+            float bottom = bounds->center.y - y;
+            if (InRange(local.x, left, right) && InRange(local.y, bottom, top))
                 close = 1;
         } else {
             LogWarning__5CGameFPCce(_g_Game, "Portal did not have necessary bounds information.");
@@ -344,6 +352,10 @@ extern "C" void DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CA
     CLevel* level = self->level;
     CAutomaticPortalState& state = self->automaticState;
     switch (state.state) {
+    case CAutomaticPortalState::kClosed:
+    case CAutomaticPortalState::kLoading:
+    case CAutomaticPortalState::kOpen:
+        break;
     case CAutomaticPortalState::kCrossing:
         if (actor->IsKind(8)) {
             state.Set(CAutomaticPortalState::kCrossed);
@@ -381,9 +393,9 @@ extern "C" void DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CA
                     CLevel_SetPendingReload(target, 1);
                     CLevelCreationInfo info;
                     info.fileName = level->name;
-                    info.word4 = 0;
-                    info.word24 = 1;
                     info.word8 = 0;
+                    info.word24 = 1;
+                    info.word4 = 0;
                     PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
                 }
             }
@@ -393,8 +405,8 @@ extern "C" void DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CA
 }
 
 extern "C" void fn_800E3290(CPortal* self) {
-    self->XResolution = self->YResolution = 256;
-    self->XFOV = self->YFOV = 60.0f;
+    self->YResolution = self->XResolution = 256;
+    self->YFOV = self->XFOV = 60.0f;
     self->through.Identity();
     self->throughBack.Identity();
     self->automaticHigh = 0.0f;
@@ -455,15 +467,14 @@ extern "C" void fn_800E3768(CPortal* self, CCamera& camera, unsigned char pass) 
         return;
     if (pass > 1)
         return;
-    Vector<ActorPtr>& targets = self->targets;
-    ActorPtr* i = targets.begin();
-    while (i != targets.end()) {
+    ActorPtr* i = self->targets.begin();
+    while (i != self->targets.end()) {
         if (!i->target)
-            i = actorVectorErase(&targets, i);
+            i = actorVectorErase(&self->targets, i);
         else
             i++;
     }
-    if ((targets.size() || self->Mirror || self->Snapshot == 1) && self->isOn)
+    if ((self->targets.size() || self->Mirror || self->Snapshot == 1) && self->isOn)
         self->RenderPortal(camera);
 }
 
@@ -494,11 +505,13 @@ extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
         return 0;
     if (!self->Snapshot && !self->Mirror && self->level->scene && self->level->scene->tree) {
         const CSceneTree* tree = self->level->scene->tree;
-        const CSceneNode* node = tree->owner->Find(tree->key);
-        if (node->planes) {
-            vector3 position = self->position;
-            vector3 eye = camera->position;
-            const CPlane* plane = fn_800FD0CC(node->planes, self->name);
+        void* planes = tree->owner->Find(tree->key)->planes;
+        if (planes) {
+            vector3 position;
+            position = self->position;
+            vector3 eye;
+            eye = camera->position;
+            const CPlane* plane = fn_800FD0CC(planes, self->name);
             if (plane && Dot(plane->normal, eye) - plane->distance < 0.0f)
                 return 0;
         }
@@ -618,8 +631,7 @@ inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
 
 inline void fn_800E771C(CPortal* self) {
     CActor* target = self->Target();
-    float angle = target->Angles().y + 3.1415927f;
-    self->rotationThroughPortal = angle - self->Angles().y;
+    self->rotationThroughPortal = target->Angles().y + 3.1415927f - self->Angles().y;
     self->rotationThroughPortal = x_ModAngle2__Ff(self->rotationThroughPortal);
 }
 
