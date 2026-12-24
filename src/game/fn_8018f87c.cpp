@@ -1,54 +1,225 @@
-// 0x8018F87C - 0x80193190: buffered line-segment vertex initialization.
-// Partial recovery. The NonMatching slice supplies the retail implementation.
-struct BufferedLineRecord
-{
-    unsigned int index;
-    float value0;
-    float value1;
-    float value2;
-    void *buffer;
+// Vexx (GJXP51) - The table of what the player can do, one entry for each mode
+// Range: 0x8018F87C - 0x80193190 (14612 bytes, 1 function: made by the compiler for the objects below)
+//
+// Built with -mps-float. The compiler makes the whole function from the table.
+//
+// INFERRED: the names. The numbers of the modes and all values are from the retail game.
+struct Counter {
+    int value;
+    Counter() : value(0) {}
+};
+struct LineSet {                    // 808 bytes
+    int words[202];
+    LineSet();
+    ~LineSet();
+};
+struct ModeInfo {
+    int mode;
+    float speed;
+    float value8, value12;
+    const int* kinds;
 };
 
-extern "C" {
-extern unsigned int lbl_8031D144;
-extern unsigned char lbl_8031D148[];
-extern unsigned char lbl_8031D470[];
-extern unsigned char lbl_8031E4B0[];
 extern float lbl_802A7A40;
-extern float lbl_8027CC0C;
-void fn_8012595C(void *buffer);
-void fn_80125990(void *buffer, unsigned int flags);
+extern const int lbl_8031E4B0[];
+#define WalkSpeed lbl_802A7A40
+#define Kinds lbl_8031E4B0
 
-void fn_8018F87C(int initialize, unsigned int mode)
-{
-    if (mode != 0xFFFF)
-        return;
-
-    if (initialize == 0)
-    {
-        fn_80125990(lbl_8031D148, 2);
-        return;
-    }
-
-    lbl_8031D144 = 0;
-    fn_8012595C(lbl_8031D148);
-
-    BufferedLineRecord *records = (BufferedLineRecord *)lbl_8031D470;
-    for (unsigned int index = 1; index <= 5; ++index)
-    {
-        records[index - 1].index = index;
-        records[index - 1].value0 = lbl_802A7A40;
-        records[index - 1].value1 = lbl_8027CC0C;
-        records[index - 1].value2 = 0.0f;
-        records[index - 1].buffer = lbl_8031E4B0;
-    }
-
-    records[5].index = 0x24;
-    records[5].value0 = lbl_802A7A40;
-    records[5].value1 = lbl_8027CC0C;
-    records[5].value2 = lbl_8027CC0C;
-    records[5].buffer = lbl_8031E4B0 + 0x1FC;
-
-    // The remaining records and later initialization blocks are unrecovered.
-}
-}
+Counter lbl_8031D144;
+LineSet lbl_8031D148;
+ModeInfo lbl_8031D470[194] = {
+    { 1, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 2, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 3, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 4, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 5, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 36, WalkSpeed, 1.0f, 1.0f, Kinds + 127 },
+    { 6, WalkSpeed, 1.0f, 0.0f, Kinds + 99 },
+    { 7, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 8, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 9, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 10, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 11, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 12, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 13, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
+    { 24, WalkSpeed, 1.0f, 0.0f, Kinds + 98 },
+    { 25, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 224, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 26, WalkSpeed, 1.0f, 0.0f, Kinds + 98 },
+    { 215, 0.0f, 1.0f, 0.0f, Kinds },
+    { 27, 0.0f, 0.0f, 0.0f, Kinds + 96 },
+    { 28, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 29, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 37, WalkSpeed, 1.0f, 0.0f, Kinds + 7 },
+    { 30, WalkSpeed, 0.0f, 0.0f, Kinds },
+    { 31, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 32, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 33, WalkSpeed * 0.5f, 1.0f, 0.0f, Kinds },
+    { 34, WalkSpeed * 0.5f, 1.0f, 0.0f, Kinds },
+    { 35, WalkSpeed * 0.5f, 1.0f, 0.0f, Kinds },
+    { 38, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 39, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 40, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 41, 0.0f, 1.0f, 0.0f, Kinds },
+    { 46, 0.0f, 1.0f, 0.0f, Kinds },
+    { 42, 0.0f, 1.0f, 0.0f, Kinds },
+    { 43, 0.0f, 1.0f, 0.0f, Kinds },
+    { 44, 0.0f, 1.0f, 0.0f, Kinds },
+    { 45, 0.0f, 1.0f, 0.0f, Kinds },
+    { 47, 0.0f, 1.0f, 0.0f, Kinds },
+    { 48, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 49, 0.0f, 1.0f, 0.0f, Kinds },
+    { 50, 0.0f, 1.0f, 0.0f, Kinds },
+    { 51, 0.0f, 1.0f, 0.0f, Kinds },
+    { 52, 0.0f, 1.0f, 0.0f, Kinds },
+    { 53, 0.0f, 1.0f, 0.0f, Kinds },
+    { 54, 0.0f, 1.0f, 0.0f, Kinds },
+    { 55, 0.0f, 1.0f, 0.0f, Kinds },
+    { 56, WalkSpeed, 1.0f, 1.0f, Kinds },
+    { 57, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 58, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 59, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 60, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 220, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 223, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 61, WalkSpeed, 1.0f, 2.0f, Kinds },
+    { 191, WalkSpeed, 1.0f, 2.0f, Kinds },
+    { 62, WalkSpeed * 0.0f, 1.0f, 1.0f, Kinds },
+    { 63, 0.0f, 1.0f, 0.0f, Kinds },
+    { 64, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 65, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 66, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 68, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 67, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 216, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 217, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 218, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 219, 0.0f, 1.0f, 0.0f, Kinds + 62 },
+    { 70, WalkSpeed, 1.0f, 0.0f, Kinds + 62 },
+    { 71, WalkSpeed, 1.0f, 0.0f, Kinds + 62 },
+    { 72, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 73, 0.0f, 0.0f, 0.0f, Kinds },
+    { 74, 0.0f, 0.0f, 0.0f, Kinds },
+    { 75, 0.0f, 0.0f, 0.0f, Kinds },
+    { 76, 0.0f, 0.0f, 0.0f, Kinds },
+    { 77, 0.0f, 0.0f, 0.0f, Kinds },
+    { 78, 0.0f, 0.0f, 0.0f, Kinds },
+    { 80, 0.0f, 0.0f, 0.0f, Kinds },
+    { 81, WalkSpeed, 1.0f, 0.0f, Kinds + 92 },
+    { 79, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 82, 0.0f, 1.0f, 0.0f, Kinds },
+    { 83, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 84, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 85, WalkSpeed, 1.0f, 1.0f, Kinds },
+    { 88, WalkSpeed, 0.2f, 0.0f, Kinds },
+    { 86, WalkSpeed, 0.2f, 0.0f, Kinds },
+    { 87, WalkSpeed, 0.2f, 0.0f, Kinds },
+    { 89, WalkSpeed, 0.75f, 0.0f, Kinds },
+    { 90, WalkSpeed, 0.75f, 0.0f, Kinds },
+    { 91, WalkSpeed * 3.0f, 1.0f, 1.0f, Kinds },
+    { 92, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 100, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 101, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 107, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 102, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 103, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 104, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 105, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 106, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 96, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 97, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 98, WalkSpeed * 1.5f, 1.0f, 0.0f, Kinds },
+    { 99, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 108, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 110, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 111, WalkSpeed * 0.5f, 0.0f, 0.0f, Kinds },
+    { 109, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 112, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 114, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 115, 0.0f, 1.0f, 0.0f, Kinds },
+    { 116, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 117, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 118, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 119, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 120, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 121, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 122, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 123, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 124, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 125, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 189, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 190, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 130, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 126, 0.0f, 1.0f, 0.0f, Kinds },
+    { 127, 0.0f, 1.0f, 0.0f, Kinds },
+    { 128, 0.0f, 1.0f, 0.0f, Kinds },
+    { 129, 0.0f, 1.0f, 0.0f, Kinds },
+    { 206, 0.0f, 1.0f, 0.0f, Kinds },
+    { 207, 0.0f, 1.0f, 0.0f, Kinds },
+    { 208, 0.0f, 1.0f, 0.0f, Kinds },
+    { 151, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 152, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 153, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 154, 0.0f, 1.0f, 0.0f, Kinds },
+    { 155, 0.0f, 1.0f, 0.0f, Kinds },
+    { 156, 0.0f, 1.0f, 0.0f, Kinds },
+    { 157, 0.0f, 1.0f, 0.0f, Kinds },
+    { 158, 0.0f, 1.0f, 0.0f, Kinds },
+    { 159, 0.0f, 1.0f, 0.0f, Kinds },
+    { 160, 0.0f, 1.0f, 0.0f, Kinds },
+    { 131, 0.0f, 1.0f, 0.0f, Kinds },
+    { 132, 0.0f, 1.0f, 0.0f, Kinds },
+    { 133, 0.0f, 1.0f, 0.0f, Kinds },
+    { 134, 0.0f, 1.0f, 0.0f, Kinds },
+    { 135, 0.0f, 1.0f, 0.0f, Kinds },
+    { 136, 0.0f, 1.0f, 0.0f, Kinds },
+    { 137, 0.0f, 1.0f, 0.0f, Kinds },
+    { 138, 0.0f, 1.0f, 0.0f, Kinds },
+    { 139, 0.0f, 1.0f, 0.0f, Kinds },
+    { 140, 0.0f, 1.0f, 0.0f, Kinds },
+    { 141, 0.0f, 1.0f, 0.0f, Kinds },
+    { 142, 0.0f, 1.0f, 0.0f, Kinds },
+    { 143, 0.0f, 1.0f, 0.0f, Kinds },
+    { 144, 0.0f, 1.0f, 0.0f, Kinds },
+    { 145, 0.0f, 1.0f, 0.0f, Kinds },
+    { 146, 0.0f, 1.0f, 0.0f, Kinds },
+    { 147, 0.0f, 1.0f, 0.0f, Kinds },
+    { 148, 0.0f, 1.0f, 0.0f, Kinds },
+    { 149, 0.0f, 1.0f, 0.0f, Kinds },
+    { 150, 0.0f, 1.0f, 0.0f, Kinds },
+    { 161, 0.0f, 1.0f, 0.0f, Kinds },
+    { 162, 0.0f, 1.0f, 0.0f, Kinds },
+    { 187, 0.0f, 1.0f, 0.0f, Kinds },
+    { 188, 0.0f, 1.0f, 0.0f, Kinds },
+    { 192, 0.0f, 1.0f, 0.0f, Kinds },
+    { 193, 0.0f, 1.0f, 0.0f, Kinds },
+    { 194, 0.0f, 0.0f, 0.0f, Kinds },
+    { 195, 0.0f, 0.0f, 0.0f, Kinds },
+    { 196, 0.0f, 0.0f, 0.0f, Kinds },
+    { 197, 0.0f, 0.0f, 0.0f, Kinds },
+    { 198, 0.0f, 0.0f, 0.0f, Kinds },
+    { 199, 0.0f, 0.0f, 0.0f, Kinds },
+    { 200, 0.0f, 0.0f, 0.0f, Kinds },
+    { 201, 0.0f, 0.0f, 0.0f, Kinds },
+    { 202, 0.0f, 0.0f, 0.0f, Kinds },
+    { 203, 0.0f, 0.0f, 0.0f, Kinds },
+    { 204, 0.0f, 0.0f, 0.0f, Kinds },
+    { 205, 0.0f, 0.0f, 0.0f, Kinds },
+    { 209, WalkSpeed, 0.0f, 0.0f, Kinds },
+    { 210, WalkSpeed, 0.75f, 1.0f, Kinds },
+    { 211, WalkSpeed * 1.5f, 1.0f, 1.0f, Kinds },
+    { 212, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 213, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 214, WalkSpeed, 0.25f, 1.0f, Kinds },
+    { 229, WalkSpeed, 1.0f, 1.0f, Kinds },
+    { 241, 0.0f, 1.0f, 1.0f, Kinds },
+    { 230, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 231, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 232, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 233, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 234, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 240, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 242, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 113, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
+    { 0, WalkSpeed, 1.0f, 0.0f, Kinds },
+};

@@ -15,6 +15,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [x] motion_blur_draw | 100.0% | 1/1 fn | 1.5 KB | ready to promote
 - [x] radial_blur_draw | 100.0% | 2/2 fn | 2.8 KB | ready to promote
+- [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
 - [ ] load_particle | 100.0% | 18/19 fn | 25.6 KB | next: `fn_8008FCF4` 99.9% (12.3 KB) | PS2 name: `CLoadParticle::LoadPartDefData` (high) | blocked: register-matrix
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] portal | 99.9% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.6% (7.0 KB)
@@ -40,5 +41,4 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_world_combat_tail | 7.4% | 98/240 fn | 76.7 KB | next: `fn_80200C74` 33.3% (12 B) | PS2 name: `CMaterialManager::GetStaticDistortionWaterSUID` (high)
 - [ ] scene_paths_physics_suite | 6.0% | 15/53 fn | 13.6 KB | next: `CBasePath::GetPoint` 25.0% (16 B)
 - [ ] scene_materials_navigation_suite | 4.6% | 24/89 fn | 19.5 KB | next: `fn_800756EC` 33.3% (12 B)
-- [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] actor_hierarchy_behavior_suite | 0.6% | 1/134 fn | 96.5 KB | next: `RefreshWorldSphere__6CActorFv` 2.7% (148 B)

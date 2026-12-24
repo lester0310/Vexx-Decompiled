@@ -12343,5 +12343,23 @@
    "empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv",
    "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
   ]
+ ],
+ "fn_8018f87c.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_8018F87C"
+  ],
+  [
+   "__7LineSet",
+   "fn_8012595C"
+  ],
+  [
+   "_._7LineSet",
+   "fn_80125990"
+  ],
+  [
+   "memset",
+   "fn_8003C3E8"
+  ]
  ]
 }
