@@ -926,7 +926,7 @@ void CWaterWarpFullscreenEffect::Clear() {
 
 struct String {
     char* data;
-    String() : data(static_cast<char*>(m_EmptyData__Q25x_std6string)) {}
+    String() { data = static_cast<char*>(m_EmptyData__Q25x_std6string); }
     String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
     ~String() {
         if (data != m_EmptyData__Q25x_std6string)
@@ -952,23 +952,26 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         self->id = -1;
         read = 1;
     } else {
-        int id;
-        char unused[8];
+        int id, variance, value;
+        char unused[5];
         if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
             self->id = id;
             String rest;
             rest = text;
             read = 1;
             int from = 0;
-            int at;
-            while ((at = rest.find("V=", from)) != -1) {
-                rest = rest.substr(at);
-                int variance, value;
-                if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
-                    ++from;
-                    self->variances[self->varianceCount].id = variance;
-                    self->variances[self->varianceCount].value = value;
-                    ++self->varianceCount;
+            for (;;) {
+                int at = rest.find("V=", from);
+                if (at != -1) {
+                    rest = rest.substr(at);
+                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
+                        ++from;
+                        self->variances[self->varianceCount].id = variance;
+                        self->variances[self->varianceCount].value = value;
+                        ++self->varianceCount;
+                    }
+                } else {
+                    break;
                 }
             }
         }
