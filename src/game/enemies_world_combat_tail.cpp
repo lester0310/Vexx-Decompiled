@@ -531,7 +531,18 @@ void CPS2MaterialManager::SetupLights(const Matrix* world, int type) {
 }
 
 // 0x80200B78 (252 bytes)
-void CPS2MaterialManager::SetMaterialAlpha(int material, float value) { ApplyAlpha(material, value); }
+void CPS2MaterialManager::SetMaterialAlpha(int material, float value) {
+    if (material < 0 || material > materialCount)
+        return;
+    alphaChanged = 1;
+    alpha = value;
+    u8 test = (u8)(int)(g_Materials->alpha * 160.0f);
+    fn_80013FC4(13, value);
+    fn_800142B8(0);
+    CPS2Material* m = (CPS2Material*)materials[material];
+    if (m)
+        m->ApplyAlphaTest(test);
+}
 
 // 0x80200C74 (12 bytes)
 uint64 CPS2MaterialManager::GetStaticDistortionWaterSUID() { return 0xFFFFFFFAu; }
@@ -1011,17 +1022,14 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
     fn_80204090(self, vertices);
     int index = g_Materials->DeferredAllocMatrices(1);
     Matrix* toView = (Matrix*)&g_Materials->matrices[index];
-    LightSet* lights;
     if (!(self->flags & 4)) {
         fn_801FF7B8(g_Materials, world, toView);
         fn_801FEF00(g_Materials, &self->lights, world, 2);
-        lights = &self->lights;
     } else {
-        lights = &self->lights;
         Matrix moved = *world;
         moved.Translate(self->offset);
         fn_801FF7B8(g_Materials, &moved, toView);
-        fn_801FEF00(g_Materials, lights, &moved, 2);
+        fn_801FEF00(g_Materials, &self->lights, &moved, 2);
     }
     for (int i = 0; i < resource->chunkCount; ++i) {
         const MeshChunk& chunk = resource->chunks[i];
@@ -1037,7 +1045,7 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
             fn_80073B48(g_Materials, &self->clients[i], self->unknown84);
         else
             fn_80073B48(g_Materials, &self->clients[i], material);
-        g_Materials->SetClientLights(0, lights, 0, 0);
+        g_Materials->SetClientLights(0, &self->lights, 0, 0);
         g_Materials->client->unknown28 = time;
         g_Materials->client->unknown32 = (int)timer;
         g_Materials->client->flags = flags;

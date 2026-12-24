@@ -2,7 +2,7 @@
 unit: game/enemies_world_combat_tail
 symbol: enemies_world_combat_tail (0x801FEF00-0x80207978)
 status: pending
-score: 112/120
+score: 115/120
 updated: 2026-12-24
 levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-count-expression]
 ---
@@ -11,8 +11,8 @@ levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-coun
 
 ## Summary
 
-GameCube side of the material manager, shadows, dynamic (skinned) meshes, sorted triangles and THP movies. 112 of 120 functions are
-exact in `check.py`. Three more differ there only in the address of the write-gather pipe (see below), five are near matches.
+GameCube side of the material manager, shadows, dynamic (skinned) meshes, sorted triangles and THP movies. 115 of 120 functions are
+exact in `check.py`. Three more differ there only in the address of the write-gather pipe (see below), two are near matches.
 
 ## Attempts
 
@@ -28,6 +28,10 @@ exact in `check.py`. Three more differ there only in the address of the write-ga
   The loops of the blocks are `bc 17,0` (word 0x4220....): SN's assembler ignores the hint of `bdnz-` and gives 0x4200. `check.py` does not show
   this difference, `verify_unit.py --symbol` does. All four are `OK` there now. Also 0.01745329238f in `fn_80201714` (was one bit too small).
 
+- 2026-12-24: 112 → 115. `fn_80205AFC`: `targetVolume = volume = 127.0f` with the other stores in the natural order. `fn_80200B78`: body written out
+  with an early return instead of the inline `ApplyAlpha`. `fn_80202C7C`: no local `lights`, `&self->lights` at each use.
+  `constants.py`: 5 differences left, all of them one address written as `lbl_8031ED80` + offset.
+
 ## Blockers
 
 Expected to be right after the link: `fn_80200D58` (13), `fn_8020492C` (15), `fn_8020779C` (21). Every difference is `GXWGFifo`, which
@@ -35,18 +39,13 @@ Expected to be right after the link: `fn_80200D58` (13), `fn_8020492C` (15), `fn
 
 Near matches (instructions different, what differs, what was tried, best idea):
 
-- `fn_80202C7C` Render (2 of 355): `addi r21,r29,720` (`lights = &self->lights`) must come two instructions later, after `addi r8,r29,988`
-  in the copy of `world`. Tried: `lights` after the copy (10), after `Translate` (10), offset through a reference or pointer (49). Idea: another
-  inline form of `Matrix::Translate`, so that the address of `offset` is made earlier.
 - `fn_802054EC` (2 of 115): `addi r3` of the format text one place too early before a `printf`. Six forms tried. Idea: a debug wrapper.
-- `fn_80205AFC` THPPlayerOpen (4 of 274): order of the stores that reset the player. Hill climbing over the order gives 2 at best with: readIndex,
-  currentOffset, readFrames, readSize, decodeIndex, audioDecodeIndex, audioOutputIndex, preFetchState, audioState, isLoop, textureFrame, open,
-  volume, targetVolume, dvdError, rampCount. Retail stores 208, 168, 188, 344, 160, 200, 184, 192, 172, 180, 384, 388, 164, 165, 166, 196.
-- `fn_80200B78` SetMaterialAlpha (4 to 7 of 63): `f12`/`f13` are swapped between 160.0f and the converted value. The same inline `ApplyAlpha` stands
-  twice in `fn_801FFBF0`, where the present form is right. About 700 orders tried. The call `fn_80013FC4(13, value)` does have the float argument.
 - `fn_801FFBF0` DeferredRender of one material (19 of 496): (1) the stack variable `lastForce` takes its -1 from `lastThrough` (`stw r14,124(r1)`); with
   `lastThrough` first the two swap places (25). (2) `lwz r22,32(r29)` (`lastTimer`) comes after the load of the method offset. Tried all orders of
   the four assignments before `ActivateMaterial`, and `client->time` / `client->timer` as arguments. Idea: `lastForce` tested first with other uses.
+  Also tried: `lastTime = client->time` / `lastTimer = client->timer` as arguments of `ActivateMaterial` (22), `lastForce = lastThrough = -1` (25),
+  `lastForce = lastThrough` (25), `lastThrough = lastForce` in both ways (19).
+- `fn_802054EC`, also tried: both getters called in the argument list, only the rate there, `double rate` (all 2).
 
 Assembly (exact since 2026-12-24): `fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`. **Decision:** approved on 2026-12-24 by the
 coordinating session under the delegated authority, for exactly these four functions. The request:
