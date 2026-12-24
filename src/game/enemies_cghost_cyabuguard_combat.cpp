@@ -440,9 +440,9 @@ extern "C" {
 extern "C" char* fn_801E2F9C(char* a, char* b, char* c) {
     char* mem = (char*)__nw__FUi(1416);
     fn_801C3840(mem, a, b, c);
+    *(int*)(mem + 1400) = 0;
     *(int*)(mem + 1408) = 0;
     *(void**)(mem + 608) = lbl_802CC808;
-    *(int*)(mem + 1400) = 0;
     return mem;
 }
 }
