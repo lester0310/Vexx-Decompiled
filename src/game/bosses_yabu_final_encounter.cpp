@@ -948,8 +948,9 @@ void fn_801BDF34(Enemy* self) {
 void fn_801BE014(Enemy* self) {
     const float shortest = 2.0f;
     fn_801D3518(self->field1368, 0);
+    const float spread = 0.5f;
     self->field1544 = 1;
-    self->field1488 = shortest + x_frand__Fff(-0.5f, 0.5f);
+    self->field1488 = shortest + x_frand__Fff(-spread, spread);
     self->field1516 = 0;
 }
 
