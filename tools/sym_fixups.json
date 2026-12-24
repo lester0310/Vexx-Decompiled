@@ -8808,20 +8808,100 @@
  ],
  "particle_container.o": [
   [
-   "CEffectSys_Create",
-   "CEffectSys::__ct"
+   "Advance__13CSwooshSystemf",
+   "CSwooshSystem::Advance"
   ],
   [
-   "CRenderParticleTable_Create",
-   "CRenderParticleTable::__ct"
+   "CreateResources__18CParticleContainer",
+   "fn_80053408"
   ],
   [
-   "Initialise__13CSwooshSystem",
+   "Initialise__13CSwooshSystemP18CRenderSwooshTable",
    "CSwooshSystem::Initialise"
   ],
   [
-   "Advance__13CSwooshSystem",
-   "CSwooshSystem::Advance"
+   "Shimmer__18CParticleContainer",
+   "fn_80053BAC"
+  ],
+  [
+   "SpawnParticle__18CParticleContainerPCciRC7matrix4PC18CSpawnParticleVars",
+   "SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars"
+  ],
+  [
+   "SpawnParticle__18CParticleContaineriPCcRC7vector3",
+   "fn_80053ACC"
+  ],
+  [
+   "_._10CEffectSys",
+   "fn_80086E88"
+  ],
+  [
+   "_._13CLoadParticle",
+   "fn_8008E0C0"
+  ],
+  [
+   "_._13CSwooshSystem",
+   "fn_800A9880"
+  ],
+  [
+   "_._14CSwooshManager",
+   "fn_800A5F94"
+  ],
+  [
+   "_._18CParticleContainer",
+   "fn_80052FE8"
+  ],
+  [
+   "_._20CRenderParticleTable",
+   "fn_800A5584"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZP12CSwooshPointZQ25x_stdt9allocator1ZP12CSwooshPoint",
+   "fn_80226A3C"
+  ],
+  [
+   "__10CEffectSys",
+   "CEffectSys::__ct"
+  ],
+  [
+   "__13CLoadParticle",
+   "fn_800941D0"
+  ],
+  [
+   "__13CSwooshSystemUiP14CSwooshManagerP13CLoadParticlef",
+   "fn_800A981C"
+  ],
+  [
+   "__14CSwooshManager",
+   "fn_800A5F54"
+  ],
+  [
+   "__15CParticleSystem",
+   "__ct__15CParticleSystemFv"
+  ],
+  [
+   "__18CParticleContainerP6CLevel",
+   "fn_80053A0C"
+  ],
+  [
+   "__20CRenderParticleTable",
+   "CRenderParticleTable::__ct"
+  ],
+  [
+   "__Q25x_std6stringPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "__Q25x_std6stringRCQ25x_std6string",
+   "__ct__Q25x_std6stringFRCQ25x_std6string"
+  ],
+  [
+   "__Q25x_stdt6vector2ZP12CSwooshPointZQ25x_stdt9allocator1ZP12CSwooshPointRCQ25x_stdt9allocator1ZP12CSwooshPoint",
+   "fn_80226A14"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ],
   [
    "CLevel_GetCurrentCameraMatrix",
