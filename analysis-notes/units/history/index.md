@@ -19,4 +19,4 @@ levers: []
 
 ## Blockers
 
-- None in the code. `verify_unit.py`, the link and the constants after promotion are not checked.
+- `verify_unit.py game/history --all` gives 19 of 24: the other five differ only in the address of their strings (`.rodata` against `lbl_`), whose values are equal. The `.rodata` split and the link are still to do.

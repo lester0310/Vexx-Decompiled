@@ -66,6 +66,7 @@ struct Particles {
     char pad8[16];
     void* swooshes;                 // 24
     char pad28[4];
+    Particles(Level* level);
     ~Particles();
 };
 struct PostProcessing { char pad0[144]; int word144; };
@@ -772,7 +773,6 @@ struct PortalObject { int words[6]; PortalObject(Level* level); ~PortalObject();
 struct NavigationMap { int words[9]; NavigationMap(); ~NavigationMap(); };
 struct SoundObject { int word0; ~SoundObject(); };
 struct FragmentObject { int words[4]; FragmentObject(); ~FragmentObject(); };
-struct ParticleObject { int words[8]; ParticleObject(Level* level); ~ParticleObject(); };
 struct PostEffectObject { int words[4]; PostEffectObject(); ~PostEffectObject(); };
 
 struct LevelObject {
@@ -827,7 +827,7 @@ struct LevelObject {
     OwnPointer<SoundObject> sounds;                     // 480
     OwnPointer<FragmentObject> fragments;               // 484
     OwnPointer<PreCacheManager> preCache;               // 488
-    OwnPointer<ParticleObject> particles;               // 492
+    OwnPointer<Particles> particles;               // 492
     OwnPointer<PostEffectObject> postEffects;           // 496
     int fragmentNumber;                                 // 500
     CActor* fragment;                                   // 504
@@ -966,7 +966,7 @@ void fn_80047188(Level* object) {
     level->navigationMap.reset(new NavigationMap);
     level->paths.reset(new Paths);
     level->preCache.reset(0);
-    level->particles.reset(new ParticleObject(object));
+    level->particles.reset(new Particles(object));
     level->collisionGrid.reset(new Grid);
     level->updateGrid.reset(new Grid);
     level->renderGrid.reset(new RenderingGrid(object));
