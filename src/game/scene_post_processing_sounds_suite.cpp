@@ -623,8 +623,9 @@ void CRadialBlurFullscreenEffect::Clear() {
 
 // 0x8007D2EC
 CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
-    : CFullscreenEffect(lbl_802A4B18), depth(0), oldTarget(0), quadCount(64), unknown88(number), unknown92(0.0f), unknown96(0.0f),
+    : CFullscreenEffect(lbl_802A4B18), depth(0), oldTarget(0), unknown88(number), unknown92(0.0f), unknown96(0.0f),
       unknown100(1.0f), unknown104(0.0f), inward(0), unknown124(1), unknown128(1), unknown136(0) {
+    quadCount = 64;
     points = new Vec3[81];
     offsets = new Vec3[81];
     texCoords = new TexCoord[81];
@@ -637,17 +638,18 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     x_bitmap* screen = fn_8000630C();
     float width = screen->Width();
     float height = screen->Height();
-    TexCoord corner;
-    corner.u = 0.0f;
-    corner.v = 0.0f;
+    Vec3 corner;
+    float step = 0.125f;
+    corner.x = 0.0f;
+    corner.y = 0.0f;
     Vec3 center;
     center.x = width * 0.5f;
     center.y = height * 0.5f;
     center.z = 1.0f;
-    float stepX = width * 0.125f;
-    float stepY = height * 0.125f;
-    float y = 0.0f;
+    float stepX = width * step;
+    float stepY = height * step;
     float v = 0.0f;
+    float y = 0.0f;
     for (int i = 0; i < 9; ++i) {
         float x = 0.0f;
         float u = 0.0f;
@@ -662,10 +664,10 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
             colors[i * 9 + j].b = 255;
             colors[i * 9 + j].a = 255;
             x += stepX;
-            u += 0.125f;
+            u += step;
         }
         y += stepY;
-        v += 0.125f;
+        v += step;
     }
     SetCoordinateTarget(width * 0.5f, height * 0.5f, 1);
     unknown96 = 4.5f;
@@ -786,17 +788,21 @@ void CSuckHoleFullscreenEffect::Clear() {}
 
 // 0x8007DE70
 CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4B20), depth(0) {
-    columns = rows = 3;
-    pointColumns = pointRows = 4;
+    : CFullscreenEffect(lbl_802A4B20) {
+    rows = 3;
+    pointRows = 4;
     pointCount = 16;
-    amount = 0.03f;
+    columns = 3;
+    pointColumns = 4;
     quadCount = 9;
+    amount = 0.03f;
     oldTarget = 0;
     red = 64;
+    speedScaleY = 0.5f;
+    speedScaleX = 0.5f;
     green = 128;
     blue = 255;
-    speedScaleX = speedScaleY = 0.5f;
+    depth = 0;
     x_srand(static_cast<unsigned int>(x_GetTime__Fv()));
     int count = pointColumns * pointRows;
     ripples = new Ripple[count];
@@ -852,10 +858,10 @@ void CWaterWarpFullscreenEffect::Update() {
         int count = (columns + 1) * (rows + 1);
         while (count--) {
             ripples[count].x += ripples[count].speedX * _g_Game->frameTime;
-            if (ripples[count].x > 6.283185f)
-                ripples[count].x -= 6.283185f;
-            else if (ripples[count].x < -6.283185f)
-                ripples[count].x += 6.283185f;
+            if (ripples[count].x > 6.28318548f)
+                ripples[count].x -= 6.28318548f;
+            else if (ripples[count].x < -6.28318548f)
+                ripples[count].x += 6.28318548f;
             ripples[count].y += ripples[count].speedY * ripples[count].time * _g_Game->frameTime;
             if (ripples[count].time < 1.0f) {
                 ripples[count].time += _g_Game->frameTime;
