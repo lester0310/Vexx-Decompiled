@@ -112,7 +112,8 @@ int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const
                     case 1:
                     case 2:
                     case 3: {
-                        Vector3 offset = start - self->position;
+                        const Vector3& from = self->position;
+                        Vector3 offset = start - from;
                         Vector3 centre = other.WorldPosition(otherPart->centre);
                         centre -= offset;
                         Vector3 back = movement;

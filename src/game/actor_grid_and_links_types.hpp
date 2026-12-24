@@ -1144,7 +1144,9 @@ struct Actor : ActorPrefix, SiblingLinks {
         }
         return result;
     }
-    const char* ModeName() const { return mode.object && mode->info ? mode->info->name : lbl_80267608; }
+    const char* ModeName() const {
+        return mode.object ? (mode->info ? mode->info->name : lbl_80267608) : lbl_80267608;
+    }
     int IsModeLocked() const {
         int result = 0;
         if (HasMode() && mode->locked) result = 1;
