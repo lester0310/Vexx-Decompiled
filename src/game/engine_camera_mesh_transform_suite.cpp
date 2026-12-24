@@ -1118,12 +1118,23 @@ extern "C" {
 // 0x802421E0 (156 bytes): fn_802421E0
 extern const char lbl_802AB6D8[];
 void fn_80126214(void* self, int flags);
-void fn_802421E0(char* self, int flags) {
-    *reinterpret_cast<const char**>(self + 608) = lbl_802AB6D8;
-    fn_80126214(self + 664, 2);
-    reinterpret_cast<String*>(self + 660)->~String();
-    reinterpret_cast<String*>(self + 648)->~String();
-    reinterpret_cast<String*>(self + 644)->~String();
+// An actor type with three texts and a list at its end. INFERRED
+struct TextActor {
+    char base[608];
+    const char* table;  // 608
+    char unknown612[32];
+    String text644;
+    String text648;
+    char unknown652[8];
+    String text660;
+    char list664[4];
+};
+void fn_802421E0(TextActor* self, int flags) {
+    self->table = lbl_802AB6D8;
+    fn_80126214(self->list664, 2);
+    self->text660.~String();
+    self->text648.~String();
+    self->text644.~String();
     __dt__6CActorFv(self, flags);
 }
 }
