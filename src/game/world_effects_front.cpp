@@ -57,7 +57,7 @@ void fn_801F485C() {
 void fn_801F4860(WaterWarp* self) {
     int count = 0;
     if (!self->cameras.empty()) {
-        for (SceneActor** it = self->cameras.first; it != self->cameras.last; ++it) {
+        for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
             SceneActor* camera = *it;
             if (!self->filter || self->filter->Accepts(camera) == 1) count++;
         }
@@ -67,15 +67,20 @@ void fn_801F4860(WaterWarp* self) {
         const ScreenBitmap* bitmap = reinterpret_cast<const ScreenBitmap*>(fn_8000630C());
         MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
         fn_80011F2C(0x5333333);
-        int isCaptured;
         if (!self->cameras.empty()) {
-            if (lbl_802A7E38 == 1) isCaptured = fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 1);
-            else isCaptured = fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 0);
+            if (lbl_802A7E38 == 1) {
+                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 1)) return;
+            } else {
+                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 0)) return;
+            }
         } else {
-            if (lbl_802A7E38 == 1) isCaptured = fn_801F6988(GetFrameStore(), 1, 0, 0, 1, 1);
-            else isCaptured = fn_801F6988(GetFrameStore(), 1, 0, 0, 1, 0);
+            if (lbl_802A7E38 == 1) {
+                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 1, 1)) return;
+            } else {
+                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 1, 0)) return;
+            }
         }
-        if (isCaptured) {
+        {
             MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
             fn_8002E6E8(1);
             if (lbl_802A7E38 == 1) fn_8002CE7C(GetHalfColorTexture(GetFrameStore()), 0);
@@ -89,7 +94,7 @@ void fn_801F4860(WaterWarp* self) {
             fn_8002E9CC(1, 1, 0, 3);
             fn_8002AED4(0);
             if (!self->cameras.empty()) {
-                for (SceneActor** it = self->cameras.first; it != self->cameras.last; ++it) {
+                for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
                     SceneActor* camera = *it;
                     if (!self->filter || self->filter->Accepts(camera)) {
                         View view;
@@ -108,7 +113,9 @@ void fn_801F4860(WaterWarp* self) {
                     }
                 }
             } else {
-                fn_801F4F64(self, 0.0f, 0.0f, 1.0f, 1.0f, bitmap->Width(), bitmap->Height(), 0.0f, 0.0f);
+                float width = bitmap->Width();
+                float height = bitmap->Height();
+                fn_801F4F64(self, 0.0f, 0.0f, 1.0f, 1.0f, width, height, 0.0f, 0.0f);
             }
             fn_8002EB50(1, 3, 1);
             fn_8002E9CC(1, 4, 5, 0);
@@ -641,9 +648,10 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
     self->active = 0;
     if (GetFrameStore()->isColorValid == 1) return 1;
     if (fn_800E7B78(self->manager) || self->portals->size() == 0) return 1;
-    SortObjects objects;
+    SortObjects objects = EmptyAllocator();
     fn_80243FC8(&objects, self->portals->last - self->portals->first);
-    for (int i = 0; i < self->portals->size(); i++) {
+    int i;
+    for (i = 0; i < self->portals->size(); i++) {
         WorldMatrix matrix;
         Vector3 position;
         matrix = MulAffine(camera->Inverse(), (*self->portals)[i]->Inverse());
@@ -656,7 +664,7 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
     fn_800E6FFC(self, objects);
     int numOpen = 0;
     fn_800E7B84(self->manager);
-    for (unsigned int i = objects.size(); i != 0; i--) {
+    for (i = objects.size(); i != 0; i--) {
         SceneActor* portal = (*self->portals)[objects[i - 1].portal];
         if (fn_800E75C4(portal)) {
             if (numOpen > 0) {

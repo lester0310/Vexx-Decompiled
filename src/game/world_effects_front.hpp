@@ -1077,14 +1077,10 @@ struct AnimatedTexture {
     int references : 18;
 };
 
-struct EmptyAllocator {};
+struct EmptyAllocator { EmptyAllocator() {} };
 struct SortObjects;
 extern "C" {
 void* Refresh__6CActorCFv(const SceneActor*);
-void __ct__4viewFv(void*);
-void fn_8001166C(void*, int);
-void fn_8024443C(struct SortObjects*, const struct EmptyAllocator&);
-void fn_80243F2C(struct SortObjects*, int);
 }
 inline const WorldMatrix& SceneActor::Inverse() {
     if (inverseIsOld) {
@@ -1100,8 +1096,8 @@ inline const ViewCopy& SceneActor::View() {
 
 // A view that starts as a copy of the view of a camera.
 struct View : ViewCopy {
-    View() { __ct__4viewFv(this); }
-    ~View() { fn_8001166C(this, 2); }
+    View() __asm__("__ct__4viewFv");
+    ~View();
 };
 
 // A portal to draw: its depth as the key, and its place in the list of portals.
@@ -1114,8 +1110,8 @@ struct SortObjects {
     SortObject* first;
     SortObject* last;
     SortObject* capacity;
-    SortObjects() { fn_8024443C(this, EmptyAllocator()); }
-    ~SortObjects() { fn_80243F2C(this, 2); }
+    SortObjects(const EmptyAllocator& allocator) __asm__("fn_8024443C");
+    ~SortObjects();
     unsigned int size() const { return last - first; }
     SortObject& operator[](int i) const { return first[i]; }
 };
@@ -1124,7 +1120,9 @@ struct Portals {
     SceneActor** first;
     SceneActor** last;
     unsigned int size() const { return last - first; }
-    bool empty() const { return last <= first; }
+    bool empty() const { return !(last > first); }
+    SceneActor** begin() const { return first; }
+    SceneActor** end() const { return last; }
     SceneActor*& operator[](int i) const { return first[i]; }
 };
 struct PortalRenderer {
