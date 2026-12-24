@@ -1,146 +1,499 @@
-// Vexx (GJXP51): enemies_cghost
-// 1 of 28 functions written. The others are empty stubs.
-//
-// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
-// function or the position of an argument. The types come from how the code uses the values.
-
-struct Enemy;
-struct Enemy324;
-
-struct Enemy324 {
-    int field0;
-};
-
-struct Enemy {
-    char unknown0[324];
-    Enemy324* field324;
-    char unknown328[615];
-    unsigned char field943;
-    int HasNo324() const;
-    int Get324_0() const;
-};
+// The modes of all creatures: how each one starts and what it does every frame.
+#include "game/enemies_creature_base.hpp"
 
 extern "C" {
-
+// 0x801C9414 (832 bytes)
+// Touches the player: pushes both of them away.
+void fn_801C9414(Creature* self, Creature* other) {
+    Toucher* player = static_cast<Toucher*>(other);
+    bool ready = self->contactTimer <= 0.0f;
+    if (ready && CanBeTouched(player) && player->value2100 <= 0.0f) {
+        bool thrown = false;
+        if (self->value796 * self->value788 != 0.0f || self->value804 != 0.0f) {
+            Vec3 way = player->Position();
+            way -= self->Position();
+            way.y = 0.0f;
+            if (NormalizeLevel(way)) {
+                if (self->value796 * self->value788 != 0.0f) {
+                    ChangeVelocity(player).y = 0.0f;
+                    ChangeVelocity(player) = way;
+                    ChangeVelocity(player) *= self->value796 * self->value788;
+                    thrown = true;
+                }
+                way *= -self->value804;
+                ChangeVelocity(self) += way;
+            }
+        }
+        if (self->value800 * self->value792 != 0.0f) {
+            ChangeVelocity(player).y = self->value800 * self->value792;
+            thrown = true;
+        }
+        if (self->value808 != 0.0f)
+            ChangeVelocity(self).y += self->value808;
+        if (thrown)
+            fn_80182870(player);
+        else
+            fn_80176394(player, self->Position());
+    }
 }
 
-inline int Enemy::HasNo324() const { return field324 == 0; }
-inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
-
-extern "C" {
-void fn_801C9414() {
-    // not written yet
-}
-
+// 0x801C9754 (764 bytes)
 void fn_801C9754() {
     // not written yet
 }
 
-void fn_801C9A50() {
-    // not written yet
-}
-
-int fn_801C9B84(Enemy* self) {
-    int value78r10 = 0;
-    if (self->field943 != 0) {
-        value78r10 = (self->Get324_0() != 8) && (self->Get324_0() != 9) && (self->Get324_0() != 10) && (self->Get324_0() != 11);
+// 0x801C9A50 (308 bytes)
+void fn_801C9A50(Creature* self) {
+    if (self->dying && !self->byte942) {
+        SetModeFinished(self, 0);
+        self->V141();
+        fn_800D412C(self);
+        self->byte942 = 1;
+        if (!IsKind(self, 64) && IsKind(self, 32)) {
+            Creature* listener = __opP6CActor(reinterpret_cast<char*>(self->level) + 960);
+            if (listener)
+                listener->V13(6, self, const_cast<char*>("CreatureDied"));
+        }
+    } else {
+        Creature* player = Player(self);
+        if (player)
+            player->V13(51, 0, self);
     }
-    return value78r10;
 }
 
-void fn_801C9C04() {
-    // not written yet
+// 0x801C9B84 (128 bytes)
+int fn_801C9B84(Creature* self) {
+    int ready = 0;
+    if (self->byte943)
+        ready = ModeNumber(self) != 8 && ModeNumber(self) != 9 && ModeNumber(self) != 10 && ModeNumber(self) != 11;
+    return ready;
 }
 
-void fn_801C9D88() {
-    // not written yet
+// 0x801C9C04 (388 bytes)
+// Is there no ground in this direction?
+int fn_801C9C04(Creature* self, const Vec3& direction) {
+    float speed = self->animation ? self->animation->value40 : 0.0f;
+    float ahead = 0.3f;
+    if (speed != 0.0f)
+        ahead = speed;
+    const float lift = 0.2f;
+    float tall = 0.0f;
+    if (self->value920 != 0.0f)
+        tall = self->value920;
+    else if (self->animation)
+        tall = self->animation->value36;
+    float height = 0.5f;
+    if (tall != 0.0f)
+        height = tall;
+    Vec3 from = direction;
+    from.Set(from.x * ahead + self->Position().x, from.y * ahead + self->Position().y + lift, from.z * ahead + self->Position().z);
+    float radius = self->value924;
+    Vec3 way = YAxis__6CLevelFv();
+    way *= -(height + lift);
+    Collision collision;
+    return !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, self->collisionKinds, from, way, radius);
 }
 
-void fn_801C9EF0() {
-    // not written yet
+// 0x801C9D88 (360 bytes)
+void fn_801C9D88(Creature* self, const Vec3& a, const Vec3& b) {
+    float cosine = Dot(a, b);
+    Vec3 home = self->origin;
+    if (cosine >= 0.9f)
+        self->V76(15);
+    else if (!(cosine < -0.9f))
+        self->V76(15);
+    fn_801CF8C8(self, home);
+    self->value1308 = 2.5f;
+    if (Exists(self->target1368))
+        ChangeAngles(self).y = fn_800D5678(self, fn_801D345C(&self->target1368));
 }
 
-void fn_801CA1F4() {
-    // not written yet
+// 0x801C9EF0 (772 bytes)
+// Something is in its way: it goes around it or gives up.
+void fn_801C9EF0(Creature* self, Creature* other, const Obstruction& contact) {
+    if (self->V154() || ModeNumber(self) == 8 || ModeNumber(self) == 9 || ModeNumber(self) == 10 || ModeNumber(self) == 11 || ModeNumber(self) == 16)
+        return;
+    if (!IsKind(other, 8) && ModeNumber(self) != 18 && !(ModeNumber(self) == 5 && AsCreature(other)) && self->avoidsObstacles) {
+        Vec3 way;
+        if (fn_801CA1F4(self, way)) {
+            self->V76(18);
+            way *= 1.4f;
+            way += self->Position();
+            fn_801D3550(&self->target, way);
+            fn_801D3550(&self->target1368, way);
+            self->point1228 = way;
+            self->value1308 = 0.5f;
+        } else if (self->ModeId() != 1) {
+            self->value1308 = 0.5f;
+            self->V126();
+        }
+    }
+    self->velocity1168 += contact.push * 0.2f;
 }
 
-void fn_801CA6A8() {
-    // not written yet
+// 0x801CA1F4 (1204 bytes)
+// Looks for a free way around: to the right, back or to the left, the one that leads best to the target.
+int fn_801CA1F4(Creature* self, Vec3& result) {
+    if (!sym_CGeneralAi_CTarget_operator(&self->target) && !Prey(self))
+        return 0;
+    const Vec3& goal = Prey(self) ? Prey(self)->Position() : fn_801D345C(&self->target);
+    FreeWay ways[3];
+    Vec3 from = self->Position();
+    from.y += self->animation->value36;
+    Collision collision;
+    {
+        Vec3 way = RightwardInWorld__6CActorCFv(self);
+        NormalizeWay(way);
+        ways[0].direction = way;
+        way *= 2.0f;
+        ways[0].blocked = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, self->collisionKinds, from, way, 0.0f);
+    }
+    {
+        Vec3 way = BackwardInWorld__6CActorCFv(self);
+        NormalizeWay(way);
+        ways[1].direction = way;
+        way *= 2.0f;
+        ways[1].blocked = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, self->collisionKinds, from, way, 0.0f);
+    }
+    {
+        Vec3 way = LeftwardInWorld__6CActorCFv(self);
+        NormalizeWay(way);
+        ways[2].direction = way;
+        way *= 2.0f;
+        ways[2].blocked = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, self->collisionKinds, from, way, 0.0f);
+    }
+    Vec3 way = goal;
+    way.SubtractFlat(self->Position());
+    NormalizeOnly(way);
+    int best = -1;
+    float bestCosine = -1.0f;
+    for (int i = 0; i < 3; i++) {
+        if (!ways[i].blocked) {
+            float cosine = Dot(ways[i].direction, way);
+            if (cosine > bestCosine) {
+                bestCosine = cosine;
+                best = i;
+            }
+        }
+    }
+    if (best < 0)
+        return 0;
+    result = ways[best].direction;
+    return 1;
 }
 
-void fn_801CA790() {
-    // not written yet
+// 0x801CA6A8 (232 bytes)
+void fn_801CA6A8(Creature* self) {
+    if (self->ModeId() != 10 && Velocity(self).y <= 0.0f) {
+        float speed = maxFloat(self->animation ? self->animation->value20 : 0.0f, 1.0f);
+        self->velocity1168.Set(0.0f, speed, 0.0f);
+        self->velocity1180.Set(0.0f, speed * _g_JinxedGame->value132, 0.0f);
+    }
 }
 
-void fn_801CA868() {
-    // not written yet
+// 0x801CA790 (216 bytes)
+void fn_801CA790(Creature* self) {
+    self->StartCountdown(self->searchTime.Pick());
+    self->bodyScale = 1.0f;
+    fn_801D3518(&self->target, 0);
+    self->word824 = 0;
+    self->word828 = 0;
 }
 
-void fn_801CA94C() {
-    // not written yet
+// 0x801CA868 (228 bytes)
+void fn_801CA868(Creature* self) {
+    self->StartCountdown(self->range688.Pick());
+    fn_801CF960(self);
+    self->V147(0);
+    self->word824 = 0;
+    self->word828 = 0;
 }
 
-void fn_801CAAA4() {
-    // not written yet
+// 0x801CA94C (344 bytes)
+void fn_801CA94C(Creature* self) {
+    if (Prey(self) && !fn_801C80E4(self, Player(self))) {
+        self->V102();
+    } else if (IsNearHome(self) && fn_801C7A98(self, fn_801D345C(&self->target))) {
+        self->V111();
+    } else if (self->countdown.expired) {
+        self->V76(0);
+        self->V100();
+    } else if (fn_801CC82C(self, 0.5f)) {
+        self->V147(0);
+    }
 }
 
-void fn_801CAC00() {
-    // not written yet
+// 0x801CAAA4 (348 bytes)
+void fn_801CAAA4(Creature* self) {
+    self->StartCountdown(self->range704.Pick());
+    CopyTarget(self->target, self->target1312);
+    fn_800D4620(self, lbl_802843EC);
+    self->bodyScale = 1.0f;
+    void* effect = self->V153();
+    if (effect)
+        fn_801CF50C(self, effect, 1.0f, 0);
+    self->pushScale = 0.0f;
+    fn_801CF660(self, self->value812);
 }
 
-void fn_801CAE9C() {
-    // not written yet
+// 0x801CAC00 (668 bytes)
+// The player hits it: it flies away from the player.
+void fn_801CAC00(Creature* self) {
+    Creature* player = Player(self);
+    self->StartCountdown(self->range712.Pick());
+    fn_801CF914(self, player);
+    CopyTarget(self->target, self->target1312);
+    fn_800D4620(self, lbl_80284400);
+    self->bodyScale = 1.0f;
+    void* effect = self->V151();
+    if (effect)
+        fn_801CF50C(self, effect, 1.0f, 1);
+    if (player) {
+        Vec3 away = self->Position() - player->Position();
+        away.y *= 0.1f;
+        SetLength(away, 2.0f);
+        self->velocity1168 += away;
+        self->push += away * 0.2f;
+    }
 }
 
-void fn_801CB194() {
-    // not written yet
+// 0x801CAE9C (760 bytes)
+// Follows the prey, but keeps some distance.
+void fn_801CAE9C(Creature* self) {
+    Creature* prey = Prey(self);
+    self->bodyScale = 1.0f;
+    if (!prey || fn_801C80E4(self, prey)) {
+        self->V111();
+    } else if (self->countdown.expired) {
+        self->V106();
+    } else if (prey->InvulnerableTime() > 0.0f && self->state4096) {
+        self->V109();
+    } else {
+        self->bodyScale = 1.0f;
+        float near = self->value872;
+        float far = near * 1.5f;
+        float square = ActorDistanceSquared(self, prey);
+        if (square < Square(near)) {
+            Vec3 away = self->Position() - prey->Position();
+            Vec3 direction = Normalized(away);
+            if (Dot(Velocity(self), away) < 1.0f) {
+                if (!self->physics)
+                    AddPhysics__6CActorFv(self);
+                self->physics->velocity += away * (1.0f - Dot(self->physics->velocity, away));
+            }
+            fn_801D3518(&self->target, 0);
+        } else if (square > Square(far)) {
+            fn_801D3518(&self->target, prey);
+        }
+    }
 }
 
-void fn_801CB290() {
-    // not written yet
+// 0x801CB194 (252 bytes)
+void fn_801CB194(Creature* self) {
+    self->StartCountdown(self->range720.Pick());
+    self->bodyScale = 1.0f;
+    void* effect = self->V152();
+    if (effect)
+        fn_801CF50C(self, effect, 1.0f, 1);
 }
 
-void fn_801CB394() {
-    // not written yet
+// 0x801CB290 (260 bytes)
+void fn_801CB290(Creature* self) {
+    Creature* prey = Prey(self);
+    self->bodyScale = 1.0f;
+    if (!prey || fn_801C80E4(self, prey))
+        self->V111();
+    else if (self->countdown.expired)
+        self->V103();
+    else if (prey->InvulnerableTime() > 0.0f && self->state4096 && !self->word828)
+        self->V109();
+    else
+        fn_801C43E4(self);
 }
 
-void fn_801CB4E0() {
-    // not written yet
+// 0x801CB394 (332 bytes)
+void fn_801CB394(Creature* self) {
+    self->bodyScale = 1.0f;
+    CopyTarget(self->target, self->target1312);
+    self->StartCountdown(self->range728.Pick());
+    self->word824++;
+    self->word828 = 0;
+    if (!self->V146()) {
+        self->scale908 = 0.0f;
+        self->scale904 = 0.0f;
+    } else {
+        self->pushScale = 0.0f;
+        fn_801CF660(self, self->value816);
+    }
 }
 
-void fn_801CB6F0() {
-    // not written yet
+// 0x801CB4E0 (528 bytes)
+void fn_801CB4E0(Creature* self, float) {
+    Creature* prey = Prey(self);
+    self->bodyScale = 1.0f;
+    if (!prey || !(prey->flags & 0x40000)) {
+        self->V100();
+    } else if (self->range728.IsUnlimited()) {
+        if (self->animationDone) {
+            self->V76(0);
+            if (!(prey->InvulnerableTime() > 0.0f && self->state4096 && self->V109()))
+                self->V108();
+        }
+    } else if (prey->InvulnerableTime() > 0.0f && self->state4096) {
+        self->V109();
+    } else if (self->countdown.expired || !prey || fn_801C80E4(self, prey)) {
+        self->V108();
+    } else if (self->V146() && !self->V144(1.1f) && self->state8) {
+        self->V103();
+    }
 }
 
-void fn_801CB824() {
-    // not written yet
+// 0x801CB6F0 (308 bytes)
+void fn_801CB6F0(Creature* self) {
+    self->velocity1168.Zero();
+    self->StartCountdown(self->stunTime.Pick());
+    fn_801CF960(self);
+    self->bodyScale = 1.0f;
+    self->V117(0.0f);
+    SetModeFinished(self, 1);
+    fn_802552E4(&self->level->targets, self);
 }
 
-void fn_801CB964() {
-    // not written yet
+// 0x801CB824 (320 bytes)
+void fn_801CB824(Creature* self, float time) {
+    if (self->animationDone)
+        fn_800D5944(self, 9);
+    if (((self->byte105 | self->byte104) & 1) && self->ModeTime() > 0.2f) {
+        SetModeFinished(self, 0);
+        if (self->IsDead()) {
+            self->dying = 1;
+            self->V60();
+        } else {
+            self->V108();
+        }
+    } else if (self->value1136 >= 0.0f) {
+        self->value1136 += time;
+    }
 }
 
-void fn_801CBA50() {
-    // not written yet
+// 0x801CB964 (236 bytes)
+void fn_801CB964(Creature* self) {
+    fn_801CB6F0(self);
+    self->savedGravity = Gravity(self);
+    SetGravityEffect__6CActorf(self, 1.0f);
+    self->savedFriction = self->physics->friction;
+    self->physics->friction = 1.5f;
+    self->value1136 = -1.0f;
+    ChangeAngles(self).y += fn_800D5650(self, Player(self));
 }
 
-void fn_801CBBD4() {
-    // not written yet
+// 0x801CBA50 (388 bytes)
+void fn_801CBA50(Creature* self, float time) {
+    if (self->animationDone)
+        fn_800D5944(self, 10);
+    if (((self->byte105 | self->byte104) & 1) && self->ModeTime() > 0.2f) {
+        SetModeFinished(self, 0);
+        if (self->IsDead()) {
+            self->dying = 1;
+            self->V60();
+        } else if (self->AnimationHas(0x180)) {
+            self->dying = 1;
+            fn_800CB864(self, 1, 1, 0.0f);
+        } else {
+            self->V108();
+        }
+    } else if (self->value1136 >= 0.0f) {
+        self->value1136 += time;
+    }
 }
 
-void fn_801CBDF8() {
-    // not written yet
+// 0x801CBBD4 (548 bytes)
+void fn_801CBBD4(Creature* self, float time) {
+    if ((self->stunTime.IsUnlimited() && self->animationDone) || self->countdown.expired) {
+        if (self->timer776 < 0.0f)
+            self->timer776 = 0.0f;
+        if (self->timer776 > 0.5f) {
+            if (self->IsDead()) {
+                self->dying = 1;
+                self->V60();
+            } else {
+                self->V108();
+            }
+        } else {
+            self->timer776 += time;
+        }
+    } else {
+        const float ahead = 0.8f;
+        Creature* player = Player(self);
+        Vec3 point = ForwardInWorld__6CActorCFv(player);
+        point *= ahead;
+        point += player->Position();
+        point.y += self->value780;
+        fn_800D12E8(self, point);
+        ChangeAngles(self).y = CurrentAngles(player).y - 3.1415927f;
+    }
 }
 
-void fn_801CBF4C() {
-    // not written yet
+// 0x801CBDF8 (340 bytes)
+void fn_801CBDF8(Creature* self) {
+    self->StartCountdown(self->range760.Pick());
+    self->value896 = self->value888 > 0.0f ? PickAround(self->value888, self->value892) : 1.0f;
+    self->V148(0);
+    self->bodyScale = 1.0f;
+    self->word824 = 0;
+    self->word828 = 0;
 }
 
-void fn_801CC0F8() {
-    // not written yet
+// 0x801CBF4C (428 bytes)
+void fn_801CBF4C(Creature* self) {
+    if ((self->value888 > 0.0f && PlayerDistanceSquared(self) >= Square(self->value896)) || self->countdown.expired) {
+        self->V100();
+    } else if (IsNearHome(self) || fn_801CC82C(self, 0.5f) || self->V142()) {
+        self->V148(0);
+    }
 }
 
-void fn_801CC2F4() {
-    // not written yet
+// 0x801CC0F8 (508 bytes)
+// Goes back to its home.
+void fn_801CC0F8(Creature* self) {
+    if (self->hasHome) {
+        fn_801D3550(&self->target, self->home);
+        if (fn_801CC82C(self, 0.5f)) {
+            SetModeFinished(self, 0);
+            self->V100();
+            self->hasHome = 0;
+        }
+    } else {
+        Creature* prey = Prey(self);
+        if (!(self->ModeTime() < 1.0f)) {
+            if (prey && !fn_801C80E4(self, prey)) {
+                self->V102();
+            } else if (!IsNearHome(self)) {
+                if (StandsStill(self)) {
+                    if (fn_801CC82C(self, 0.5f)) {
+                        ChangeAngles(self).y = self->value184;
+                        self->V100();
+                    }
+                } else {
+                    self->V101();
+                }
+            }
+        }
+    }
+}
+
+// 0x801CC2F4 (424 bytes)
+// Stretches the body: it gets lower and wider in a wave.
+void fn_801CC2F4(Creature* self, Matrix4& matrix) {
+    if (self->value1284 <= 0.5f) {
+        Matrix4 space;
+        matrix = fn_800C8F28(self, space);
+        float height = (x_cos__Ff(2.0f * self->value1284 * 6.2831855f) + 1.0f) * 0.5f * (1.0f - self->value1288) + self->value1288;
+        float width = 1.0f - height + 1.0f;
+        Vec3 scale(width, height, width);
+        Stretch(matrix, scale);
+    } else {
+        fn_800C8F28(self, matrix);
+    }
 }
 }

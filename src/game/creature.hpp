@@ -95,7 +95,8 @@ struct Animation {
     int word0;
     int flags;
     float turn;                     // 8
-    int words[3];
+    int words12[2];
+    float value20;                  // 20
     float weight;                   // 24
     float speed;
     int word32;
@@ -167,7 +168,8 @@ struct ActorBase {
     char pad92[4];
     float fadeIn;               // 96
     float fadeOut;              // 100
-    char pad104[4];
+    unsigned char byte104, byte105; // 104
+    char pad106[2];
     unsigned char animationDone;// 108
     unsigned char byte109;      // 109
     unsigned char byte110;      // 110
@@ -214,7 +216,7 @@ struct ActorBase {
 
 // The table pointer follows the actor fields, at offset 608.
 struct CreatureModes : ActorBase {
-    virtual void V1();
+    virtual int V1();
     virtual void V2();
     virtual void V3();
     virtual void V4();
@@ -315,7 +317,7 @@ struct CreatureModes : ActorBase {
     virtual int V99();
     virtual int V100();
     virtual void V101();
-    virtual void V102();
+    virtual int V102();
     virtual int V103();
     virtual void V104();
     virtual void V105();
@@ -355,19 +357,19 @@ struct CreatureModes : ActorBase {
     virtual void V139();
     virtual void V140();
     virtual void V141();
-    virtual void V142();
+    virtual int V142();
     virtual int V143(const Vec3*);
     virtual int V144(float);
     virtual int V145(Creature*);
-    virtual void V146();
+    virtual int V146();
     virtual void V147(int);
     virtual void V148(int);
     virtual void V149();
     virtual void V150();
-    virtual void V151();
-    virtual void V152();
-    virtual void V153();
-    virtual void V154();
+    virtual void* V151();
+    virtual void* V152();
+    virtual void* V153();
+    virtual int V154();
     virtual void V155();
     virtual void V156();
     virtual void V157();
@@ -456,7 +458,9 @@ struct CreatureModes : ActorBase {
 
 struct Creature : CreatureModes {
     char pad612[4];
-    unsigned stateHigh : 15;        // 616
+    unsigned stateHigh : 12;        // 616
+    unsigned avoidsObstacles : 1;
+    unsigned stateHigh2 : 2;
     unsigned inWater : 1;
     unsigned stateMiddle : 3;
     unsigned state4096 : 1;
@@ -465,7 +469,8 @@ struct Creature : CreatureModes {
     unsigned immuneToImpact : 1;
     unsigned stateLow : 4;
     unsigned surrendered : 1;
-    unsigned stateRest : 4;
+    unsigned state8 : 1;
+    unsigned stateRest : 3;
     int settings620;            // 620
     char pad624[4];
     float turnFactor;           // 628
@@ -474,23 +479,24 @@ struct Creature : CreatureModes {
     int property640[2];         // 640
     HomeRange range;            // 648
     RandomRange waitTime;       // 680
-    char pad688[8];
+    RandomRange range688;       // 688
     RandomRange searchTime;     // 696
     RandomRange range704;       // 704
     RandomRange range712;       // 712
-    char pad720[8];
+    RandomRange range720;       // 720
     RandomRange range728;       // 728
     RandomRange stunTime;       // 736
     RandomRange recoverTime;    // 744
     RandomRange returnTime;     // 752
-    char pad760[8];
+    RandomRange range760;       // 760
     RandomRange attackTime;     // 768
     float timer776;             // 776
-    char pad780[4];
+    float value780;             // 780
     int reincarnationsLeft;     // 784
-    char pad788[8];
+    float value788, value792;   // 788
     float value796, value800;   // 796
-    char pad804[16];
+    float value804, value808;   // 804
+    float value812, value816;   // 812
     int targetKinds;            // 820: one bit for each kind of target, 0 for all
     int word824;                // 824
     int word828;                // 828
@@ -499,7 +505,11 @@ struct Creature : CreatureModes {
     float contactTimer;         // 840
     char pad844[20];
     float reach864;             // 864
-    char pad868[32];
+    char pad868[4];
+    float value872;             // 872
+    char pad876[12];
+    float value888, value892;   // 888
+    float value896;             // 896
     float speed;                // 900
     float scale904;             // 904
     float scale908;             // 908
@@ -511,7 +521,7 @@ struct Creature : CreatureModes {
     int lastAnimation;          // 932
     char pad936[5];
     unsigned char dying;        // 941
-    char pad942[1];
+    unsigned char byte942;      // 942
     unsigned char byte943;      // 943
     unsigned char byte944;      // 944
     char pad945[1];
@@ -536,7 +546,9 @@ struct Creature : CreatureModes {
     int stunCount;              // 1140
     int copies;                 // 1144
     int originatingActorId;     // 1148
-    char pad1152[40];
+    char pad1152[16];
+    Vec3 velocity1168;          // 1168
+    Vec3 velocity1180;          // 1180
     float value1192;            // 1192
     ActorPtr actor1196;         // 1196
     char pad1208[8];
@@ -544,7 +556,9 @@ struct Creature : CreatureModes {
     int* overlayListBegin;      // 1220
     int* overlayList;           // 1224
     Vec3 point1228;             // 1228
-    char pad1240[56];
+    char pad1240[44];
+    float value1284, value1288; // 1284
+    char pad1292[4];
     float bodyScale;            // 1296
     Countdown countdown;        // 1300
     float value1308;            // 1308
