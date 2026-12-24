@@ -263,6 +263,44 @@
    "x_bitmap::SetupBitmap"
   ]
  ],
+ "engine_audio_containers_suite.o": [
+  [
+   "sym_CPlayerObject_SpeedUsedToDetermineWalkingMode",
+   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
+  ],
+  [
+   "sym_dt__Q220CNamedItemSearchTree5CNodeFv",
+   "__dt__Q220CNamedItemSearchTree5CNodeFv"
+  ],
+  [
+   "Load3DParmsFromBuffer__10SL_3DParmsPCc",
+   "SL_3DParms::Load3DParmsFromBuffer"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ],
+  [
+   "_._10OctreeNode",
+   "fn_8024783C"
+  ],
+  [
+   "__10OctreeBase",
+   "fn_80247998"
+  ],
+  [
+   "__10OctreeNode",
+   "fn_802477E8"
+  ],
+  [
+   "DeleteChildren__10OctreeNode",
+   "fn_80247928"
+  ],
+  [
+   "SetupBitmap__8x_bitmapiiiiiiiPviiPvii",
+   "x_bitmap::SetupBitmap"
+  ]
+ ],
  "scene_level_management_suite.o": [
   [
    "CLevel_GetPreCacheFileName",

@@ -2759,6 +2759,8 @@ config.libs = [
             Object(Matching, "game/engine_actor_list_begin_bridge.cpp"),
             Object(NonMatching, "game/engine_camera_mesh_transform_suite.cpp"),
             Object(NonMatching, "game/engine_audio_render_context_suite.cpp"),
+            Object(NonMatching, "game/simple_particle.cpp", extra_cflags=["-mps-float"]),
+            Object(NonMatching, "game/engine_audio_containers_suite.cpp"),
             Object(Matching, "game/engine_bucket_allocator_bridge.cpp"),
             Object(Matching, "game/fn_80250488.cpp"),
             Object(Matching, "game/input_event_bindings.cpp", extra_cflags=["-mps-float"]),

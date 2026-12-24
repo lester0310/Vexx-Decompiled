@@ -7831,7 +7831,13 @@ game/actor_list.cpp:
 	.text       start:0x802462A8 end:0x80246370
 
 game/engine_audio_render_context_suite.cpp:
-	.text       start:0x80246370 end:0x8024F6EC
+	.text       start:0x80246370 end:0x80249334
+
+game/simple_particle.cpp:
+	.text       start:0x80249334 end:0x8024ACFC
+
+game/engine_audio_containers_suite.cpp:
+	.text       start:0x8024ACFC end:0x8024F6EC
 
 game/bucket_pool.cpp:
 	.text       start:0x8024F6EC end:0x8024F878
