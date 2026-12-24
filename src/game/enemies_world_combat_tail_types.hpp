@@ -21,6 +21,14 @@ struct vector3 {
     }
     void Zero() { x = y = z = 0.0f; }
     float LengthSquared() const { return x * x + y * y + z * z; }
+    bool IsLonger(float limit) const { return x * x + y * y + z * z > limit * limit; }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3 operator-() const { return vector3(-x, -y, -z); }
     inline bool Normalize();
 };
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
@@ -37,6 +45,13 @@ struct vector4 {
         w = d;
     }
     void Zero() { x = y = z = w = 0.0f; }
+    vector4& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        w *= s;
+        return *this;
+    }
 };
 
 struct Matrix {
@@ -61,7 +76,37 @@ struct Matrix {
             m[3][2] = 0.0f;
         m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
     }
+    void Move(const vector3& v) {
+        m[3][0] += v.x;
+        m[3][1] += v.y;
+        m[3][2] += v.z;
+    }
+    void Translate(const vector3& v) {
+        m[3][0] += m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z;
+        m[3][1] += m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z;
+        m[3][2] += m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z;
+        m[3][3] += m[0][3] * v.x + m[1][3] * v.y + m[2][3] * v.z;
+    }
 };
+// The product of two matrices without projection, done with paired singles.
+inline Matrix operator*(const Matrix& a, const Matrix& b) {
+    return Matrix(
+        __builtin_ps_madds0(a.ps[4], b.ps[1], __builtin_ps_madds1(a.ps[2], b.ps[0], __builtin_ps_muls0(a.ps[0], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[1], __builtin_ps_madds1(a.ps[3], b.ps[0], __builtin_ps_muls0(a.ps[1], b.ps[0]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[3], __builtin_ps_madds1(a.ps[2], b.ps[2], __builtin_ps_muls0(a.ps[0], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[3], __builtin_ps_madds1(a.ps[3], b.ps[2], __builtin_ps_muls0(a.ps[1], b.ps[2]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[5], __builtin_ps_madds1(a.ps[2], b.ps[4], __builtin_ps_muls0(a.ps[0], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[5], __builtin_ps_madds1(a.ps[3], b.ps[4], __builtin_ps_muls0(a.ps[1], b.ps[4]))),
+        __builtin_ps_madds0(a.ps[4], b.ps[7],
+                            __builtin_ps_madds1(a.ps[2], b.ps[6], __builtin_ps_madds0(a.ps[0], b.ps[6], a.ps[6]))),
+        __builtin_ps_madds0(a.ps[5], b.ps[7],
+                            __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7]))));
+}
+// Turns a direction, without the translation.
+inline vector3 Rotate(const Matrix& a, const vector3& v) {
+    return vector3(a.m[0][0] * v.x + a.m[1][0] * v.y + a.m[2][0] * v.z, a.m[0][1] * v.x + a.m[1][1] * v.y + a.m[2][1] * v.z,
+                   a.m[0][2] * v.x + a.m[1][2] * v.y + a.m[2][2] * v.z);
+}
 typedef float Mtx34[3][4];
 
 // A packed color: red in the highest byte.
@@ -132,9 +177,10 @@ void GXSetTevOrder(int stage, int coord, int map, int channel) __asm__("fn_8002E
 void GXSetTevOp(int stage, int mode) __asm__("fn_8002DCE4");
 void GXSetTevSwapMode(int stage, int ras, int tex) __asm__("fn_8002E340");
 void GXSetTevSwapModeTable(int table, int, int, int, int) __asm__("fn_8002E398");
-void GXSetTevColor(int, color) __asm__("fn_8002E10C");
+void GXSetTevColor(int, GXColor) __asm__("fn_8002E10C");
 void GXSetTevColorS10(int, GXColorS10) __asm__("fn_8002E180");
-void GXSetTevKColor(int, GXColor) __asm__("fn_8002E1F4");
+struct TevKColor;
+void GXSetTevKColor(int, TevKColor) __asm__("fn_8002E1F4");
 void GXSetTevKColorSel(int, int) __asm__("fn_8002E268");
 void GXSetTevKAlphaSel(int, int) __asm__("fn_8002E2D4");
 void GXSetTevColorIn(int, int, int, int, int) __asm__("fn_8002DE88");
@@ -217,6 +263,10 @@ struct THPFrameHeader {
     uint nextSize, previousSize;
     uint sizes[1];              // one for each component
 };
+struct TevKColor {
+    GXColor value;
+    TevKColor(const GXColor& color) : value(color) {}
+};
 struct GXRenderModeObj {
     int mode;
     u16 fbWidth;                // 4
@@ -245,7 +295,7 @@ void fn_80006174();
 void fn_8000601C(int, int, int, int);
 void fn_80006190(float (*)[4]);
 void fn_80006318(int, int);
-int fn_800E0CF4(int, int, const vector3&, vector4*, vector4*, void*);
+int fn_800E0CF4(int scene, int kind, const vector3& center, vector4* positions, vector4* colors, vector4*);   // the nearest lights
 void GC_DRAW_Clear(int);
 void ENG_SetGlobalAlpha(float);
 int fn_800289D8(void*);
@@ -301,6 +351,22 @@ struct DrawSettings {
     float lightScale2;          // 116
 };
 extern "C" DrawSettings lbl_8030AA38;
+struct GameState {
+    char unknown0[184];
+    uint renderFlags;                       // 184
+    float alpha;                            // 188
+};
+#define g_Game ((GameState*)_g_Game)
+extern "C" int lbl_802A7E60;                // number of calls of DeferredRender
+extern "C" int lbl_802A7E64;                // use the scales of DrawSettings for the ambient light
+
+struct GameOptions {
+    int unknown0[7];
+    int drawTransparent;                    // 28: do not draw them in every second millisecond
+    int useShadows;                         // 32
+    int unknown36[10];
+};
+extern "C" GameOptions lbl_8030A8BC;
 
 // ---------------------------------------------------------------- Materials
 class CPS2Texture : public CBaseTexture {
@@ -354,7 +420,8 @@ public:
     int unknown0;
     int unknown4;
     int unknown8;
-    char unknown12[36];
+    char unknown12[24];
+    vector3 ambient;                        // 36
     int unknown48;
     char unknown52[116];
     // 168: table of virtual functions
@@ -375,6 +442,16 @@ struct LightSet {
     int mask;                               // 260
 };
 
+struct LightActor {
+    char unknown0[72];
+    vector3 position;                       // 72
+};
+struct LightLevel {
+    char unknown0[364];
+    LightActor* player;                     // 364
+    char unknown368[96];
+    int lights;                             // 464
+};
 class CPS2MaterialManager : public CMaterialManager {
 public:
     float alpha;                            // 12624
@@ -390,18 +467,19 @@ public:
     virtual ~CPS2MaterialManager();
     virtual void unused4() __asm__("fn_80200958");          // NewMaterialFromBitmap: the .cpp file has the real arguments
     virtual void ActivateMaterial(int material, int stage, float time, const CAnimTimer*);
-    virtual void DeferredRender();
+    virtual void DeferredRender();   // the .cpp file has the real arguments
     virtual int CreateNewMaterial();
     virtual CBaseTexture* CreateNewTexture(CMeshResource*);
     virtual uint64 GetStaticDistortionWaterSUID();
     void DeferredRender(int material, int transparent, int pass);
     void SetMaterialAlpha(int material, float value);
-    void InvertView(const Matrix* world, Matrix* result);
+    void SetNormalMatrix(const Matrix* world, Matrix* result);
     void SetupLights(const Matrix* world, int type);
     void BuildLights(LightSet* lights, const Matrix* world, int type);
     void ActivateLights(int unused, LightSet* lights, int, int type);
 
     CPS2LightManager*& Lights() { return *(CPS2LightManager**)&unknown0[0]; }
+    LightLevel*& Level() { return *(LightLevel**)&unknown0[2]; }
     CPS2ShadowManager*& Shadows() { return *(CPS2ShadowManager**)&unknown0[1]; }
     CBaseTexture* GetTexture(int i) const { return i >= 0 && i < textureCount ? textures[i] : 0; }
     void ApplyAlpha(int material, float value) {
@@ -483,6 +561,7 @@ public:
     virtual void unused10() = 0;
     virtual void unused11();
     virtual void unused12();
+    bool HasTarget() const { return !disabled && actor; }
     void Finish() __asm__("fn_80218614");
     int IsDrawing() const __asm__("fn_80218690");
 };
@@ -502,9 +581,6 @@ public:
     virtual void DestroyBitmap();
     virtual void unused9();
     virtual void unused10();
-    void ClearBitmap();
-    void SetTextureMatrix(const Matrix* world);
-    void ActivateLight();
 };
 
 // ---------------------------------------------------------------- Fog
@@ -935,9 +1011,14 @@ struct DynamicMeshClient {
     u8* vertices;                           // 8
     void Render(int chunk) const;
 };
+class MeshTimers : public CAnimTimers {
+public:
+    CAnimTimer* Get(int i) const { return i < size() && i >= 0 ? first[i] : 0; }
+};
 class CDynamicMesh {
 public:
-    char unknown0[84];
+    char unknown0[68];
+    MeshTimers timers;                      // 68
     int unknown84;
     void* methods;                          // 88
     CDynamicMeshResource* resource;         // 92
@@ -959,7 +1040,16 @@ void fn_80209018(CDynamicMesh*);
 void fn_802091D4(CDynamicMesh*, int);
 void fn_802094A4(CDynamicMesh*);
 void fn_80209F10(CDynamicMesh*);
-void fn_8020B34C(CDynamicMesh*, Matrix*, const Matrix&);
+void fn_8020B34C(CDynamicMesh*, Matrix*, const Matrix*);
+void fn_80073B48(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin
+void fn_80073C78(CPS2MaterialManager*);                                         // DeferredEnd
+void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
+void fn_801FF44C(CPS2MaterialManager*, int unused, LightSet* lights, int, int type);
+void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);
+void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass);
+void fn_80204090(CDynamicMesh*, void* to);
+void fn_80201000(CPS2ShadowManager*, const Matrix* world);
+void fn_802013F8(CPS2ShadowManager*);
 int fn_8020B668(CDynamicMesh*, const Matrix*, int);
 void fn_8020BCF0(CDynamicMesh*, int);
 void fn_80203208(CDynamicMesh*);

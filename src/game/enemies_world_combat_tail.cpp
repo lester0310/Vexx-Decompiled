@@ -2,26 +2,250 @@
 // Range: 0x801FEF00 - 0x80207978 (35448 bytes, 120 functions). An empty body is a stub: that function is not written yet.
 #include "game/enemies_world_combat_tail_types.hpp"
 
+// Hardware write-gather pipe at 0xCC008000 (provided by ldscript.ld).
+union PPCWGPipe {
+    unsigned short u16;
+    short s16;
+    float f32;
+};
+extern volatile PPCWGPipe GXWGFifo;
+
+static inline void GXPosition3f32(float x, float y, float z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
 // ================================================================ CPS2MaterialManager
 
+// Makes the largest part 1 when a part is above 1. The result is the scale.
+static inline float LimitColor(vector4& c) {
+    float scale = 1.0f;
+    if (c.x > 1.0f || c.y > 1.0f || c.z > 1.0f) {
+        float largest = c.x;
+        if (c.y > largest)
+            largest = c.y;
+        if (c.z > largest)
+            largest = c.z;
+        scale = 1.0f / largest;
+        c.x *= scale;
+        c.y *= scale;
+        c.z *= scale;
+    }
+    return scale;
+}
+
 extern "C" {
-void fn_801FEF00() {
-    // not written yet
+// 0x801FEF00 (1356 bytes): BuildLights
+void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
+    vector4 positions[4];
+    float x = world->m[3][0];
+    float y = world->m[3][1];
+    float z = world->m[3][2];
+    LightLevel* level = self->Level();
+    vector4 colors[4];
+    vector4 unknown[4];
+    Matrix toView;
+    vector3 center(x, y, z);
+    int scene = level->lights;
+    toView.Identity();
+    fn_801FF7B8(self, &toView, &toView);
+    lights->count = 0;
+    lights->mask = 0;
+    if (scene) {
+        switch (type) {
+        case 1: {
+            lights->count = fn_800E0CF4(scene, 2, center, positions, colors, unknown);
+            for (int i = 0; i < lights->count; ++i)
+                colors[i] *= lbl_8030AA38.lightScale2;
+            break;
+        }
+        case 2: {
+            lights->count = fn_800E0CF4(scene, 3, center, positions, colors, unknown);
+            for (int i = 0; i < lights->count; ++i)
+                colors[i] *= lbl_8030AA38.lightScale3;
+            break;
+        }
+        case 4:
+        case 0x100001: {
+            if (g_Materials->Level()->player)
+                center = g_Materials->Level()->player->position;
+            lights->count = fn_800E0CF4(scene, 1, center, positions, colors, unknown);
+            for (int i = 0; i < lights->count; ++i)
+                colors[i] *= lbl_8030AA38.lightScale1;
+            break;
+        }
+        }
+    }
+    if (lights->count > 4)
+        lights->count = 4;
+    for (int i = 0; i < lights->count; ++i) {
+        int masks[4] = { 1, 2, 4, 8 };
+        vector3 position;
+        PSMTXMultVec(&toView, (const vector3*)&positions[i], &position);
+        float constant, linear, quadratic;
+        if (positions[i].w > 0.0f) {
+            constant = 1.0f;
+            linear = 0.95f / (positions[i].w * 0.05f);
+            quadratic = 0.0f;
+        } else {
+            constant = 1.0f;
+            linear = 0.0f;
+            quadratic = 0.0f;
+        }
+        float scale = LimitColor(colors[i]) * 0.57f;
+        constant *= scale;
+        linear *= scale;
+        quadratic *= scale;
+        GXColor c;
+        c.r = (u8)(int)(colors[i].x * 255.0f);
+        c.g = (u8)(int)(colors[i].y * 255.0f);
+        c.b = (u8)(int)(colors[i].z * 255.0f);
+        c.a = 255;
+        GXInitLightColor(&lights->lights[i], c);
+        GXInitLightPos(&lights->lights[i], position.x, position.y, position.z);
+        GXInitLightDir(&lights->lights[i], 0.0f, -1.0f, 0.0f);
+        GXInitLightAttnA(&lights->lights[i], 1.0f, 0.0f, 0.0f);
+        GXInitLightAttnK(&lights->lights[i], constant, linear, quadratic);
+        lights->mask |= masks[i];
+    }
 }
 
-void fn_801FF44C() {
-    // not written yet
+// 0x801FF44C (876 bytes): ActivateLights
+void fn_801FF44C(CPS2MaterialManager* self, int, LightSet* lights, int, int type) {
+    int masks[4] = { 1, 2, 4, 8 };
+    if (lights && self->currentLights != lights) {
+        self->currentLights = lights;
+        for (int i = 0; i < lights->count; ++i)
+            GXLoadLightObjImm(&lights->lights[i], masks[i]);
+        int colorSource = type == 2 ? 0 : 1;
+        int alphaSource = type == 2 ? 0 : 1;
+        GXColor white = { 255, 255, 255, 255 };
+        vector4 ambient;
+        ambient.Set(self->Lights()->ambient.x, self->Lights()->ambient.y, self->Lights()->ambient.z, 1.0f);
+        LimitColor(ambient);
+        GXColor c;
+        if (type == 4) {
+            if (lbl_802A7E64) {
+                float scale = lbl_8030AA38.unknown96;
+                float offset = lbl_8030AA38.unknown92;
+                ambient *= scale;
+                ambient.x += offset;
+                ambient.y += offset;
+                ambient.z += offset;
+                ambient *= scale;
+                c.r = (u8)(int)(ambient.x * 255.0f);
+                c.g = (u8)(int)(ambient.y * 255.0f);
+                c.b = (u8)(int)(ambient.z * 255.0f);
+                c.a = 255;
+            } else {
+                c.r = (u8)(int)(ambient.x * 128.0f);
+                c.g = (u8)(int)(ambient.y * 128.0f);
+                c.b = (u8)(int)(ambient.z * 128.0f);
+                c.a = 255;
+            }
+        } else {
+            if (lbl_802A7E64) {
+                float scale = lbl_8030AA38.unknown104;
+                float offset = lbl_8030AA38.unknown100;
+                ambient *= scale;
+                ambient.x += offset;
+                ambient.y += offset;
+                ambient.z += offset;
+                ambient *= scale;
+                c.r = (u8)(int)(ambient.x * 255.0f);
+                c.g = (u8)(int)(ambient.y * 255.0f);
+                c.b = (u8)(int)(ambient.z * 255.0f);
+                c.a = 255;
+            } else {
+                c.r = (u8)(int)(ambient.x * 64.0f);
+                c.g = (u8)(int)(ambient.y * 64.0f);
+                c.b = (u8)(int)(ambient.z * 64.0f);
+                c.a = 255;
+            }
+        }
+        GXSetChanAmbColor(4, c);
+        GXSetChanMatColor(4, white);
+        if (lights->count > 0)
+            GXSetChanCtrl(0, 1, 0, colorSource, lights->mask, 2, 1);
+        else
+            GXSetChanCtrl(0, 1, 0, colorSource, 0, 0, 1);
+        GXSetChanCtrl(2, 0, 0, alphaSource, 0, 0, 2);
+    }
 }
 
-void fn_801FF7B8() {
-    // not written yet
+// 0x801FF7B8 (564 bytes)
+void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result) {
+    Matrix worldToView;
+    ENG_GetActiveView()->GetW2VMatrix(worldToView);
+    Matrix m;
+    m = worldToView * *world;
+    result->m[0][0] = -m.m[0][0];
+    result->m[1][0] = m.m[0][1];
+    result->m[2][0] = -m.m[0][2];
+    result->m[0][1] = -m.m[1][0];
+    result->m[1][1] = m.m[1][1];
+    result->m[2][1] = -m.m[1][2];
+    result->m[0][2] = -m.m[2][0];
+    result->m[1][2] = m.m[2][1];
+    result->m[2][2] = -m.m[2][2];
+    result->m[0][3] = -m.m[3][0];
+    result->m[1][3] = m.m[3][1];
+    result->m[2][3] = -m.m[3][2];
+    result->m[3][0] = 0.0f;
+    result->m[3][1] = 0.0f;
+    result->m[3][2] = 0.0f;
+    result->m[3][3] = 1.0f;
 }
 
-void fn_801FF9EC() {
-    // not written yet
+// 0x801FF9EC (516 bytes): DeferredRender
+void fn_801FF9EC(CPS2MaterialManager* self, int opaque, int transparent) {
+    ++lbl_802A7E60;
+    if (!self->opaqueMaterials && !self->transparentMaterials)
+        return;
+    CPS2ShadowManager* shadows = self->Shadows();
+    if (shadows && lbl_8030A8BC.useShadows) {
+        if (shadows->HasTarget()) {
+            fn_802013F8(shadows);
+            self->shadowed = 1;
+        } else {
+            self->shadowed = 0;
+        }
+    } else {
+        self->shadowed = 0;
+    }
+    self->deferred = 0;
+    self->vertexFormat = 0;
+    self->currentLights = 0;
+    for (int pass = 1; pass >= 0; --pass) {
+        if (opaque) {
+            for (CBaseMaterial* m = self->opaqueMaterials; m; m = m->nextOpaque) {
+                if (m->opaqueClients) {
+                    fn_801FFBF0(self, m->id, 0, pass);
+                    if (!pass)
+                        m->opaqueClients = 0;
+                }
+            }
+        }
+        self->deferred = 1;
+        int draw = lbl_8030A8BC.drawTransparent ? (uint)x_GetTime() & 1 : 1;
+        if (transparent) {
+            for (CBaseMaterial* m = self->transparentMaterials; m; m = m->nextTransparent) {
+                if (m->transparentClients) {
+                    if (draw)
+                        fn_801FFBF0(self, m->id, 1, pass);
+                    if (!pass)
+                        m->transparentClients = 0;
+                }
+            }
+        }
+        self->deferred = 0;
+    }
+    self->currentLights = 0;
+    self->shadowed = 0;
 }
 
-void fn_801FFBF0() {
+void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass) {
     // not written yet
 }
 }
@@ -154,8 +378,8 @@ void CPS2MaterialManager::ActivateMaterial(int material, int stage, float time, 
 void CPS2MaterialManager::SetupLights(const Matrix* world, int type) {
     LightSet lights;
     currentLights = 0;
-    BuildLights(&lights, world, type);
-    ActivateLights(lights.count, &lights, 0, type);
+    fn_801FEF00(this, &lights, world, type);
+    fn_801FF44C(this, lights.count, &lights, 0, type);
     currentLights = 0;
 }
 
@@ -181,20 +405,123 @@ CPS2ShadowManager::CPS2ShadowManager() {
 }
 
 extern "C" {
-void fn_80200D58() {
-    // not written yet
+// 0x80200D58 (680 bytes): clears the bitmap of the shadow with a black and a grey rectangle
+void fn_80200D58(CPS2ShadowManager* self) {
+    int left, top, right, bottom;
+    float depth = -0.9999995f;
+    self->light.GetViewport(left, top, right, bottom);
+    fn_8000601C(left + 4, top + 4, right - 4, bottom - 4);
+    GXSetZMode(1, 7, 1);
+    GXSetZCompLoc(1);
+    GXSetAlphaCompare(7, 0, 0, 7, 255);
+    GXSetCullMode(0);
+    Mtx34 identity;
+    float ortho[4][4];
+    float saved[4][4];
+    fn_80006190(saved);
+    C_MTXOrtho(ortho, 0.0f, 4.0f, 0.0f, 4.0f, 0.0f, 1.0f);
+    GXSetProjection(ortho, 1);
+    PSMTXIdentity(identity);
+    GXLoadPosMtxImm(identity, 0);
+    GXLoadNrmMtxImm(identity, 0);
+    GXSetCurrentMtx(0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXColor black = { 0, 0, 0, 255 };
+    GXSetNumChans(1);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(0);
+    GXSetTevOrder(0, 255, 255, 4);
+    GXSetTevColor(1, black);
+    GXSetTevColorIn(0, 15, 15, 15, 2);
+    GXSetTevAlphaIn(0, 7, 7, 7, 1);
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
+    GXBegin(128, 0, 4);
+    GXPosition3f32(0.0f, 0.0f, depth);
+    GXPosition3f32(4.0f, 0.0f, depth);
+    GXPosition3f32(4.0f, 4.0f, depth);
+    GXPosition3f32(0.0f, 4.0f, depth);
+    GXSetProjection(saved, 0);
+    GXColor grey = { 150, 150, 150, 255 };
+    GXSetTevColor(1, grey);
+    GXSetCullMode(1);
+    GXDrawDone();
 }
 
-void fn_80201000() {
-    // not written yet
+// 0x80201000 (492 bytes): the texture matrix of a mesh that receives the shadow
+void fn_80201000(CPS2ShadowManager* self, const Matrix* world) {
+    Matrix m;
+    Mtx34 toLight;
+    m = self->worldToLight * *world;
+    toLight[0][0] = m.m[0][0];
+    toLight[1][0] = m.m[0][1];
+    toLight[2][0] = m.m[0][2];
+    toLight[0][1] = m.m[1][0];
+    toLight[1][1] = m.m[1][1];
+    toLight[2][1] = m.m[1][2];
+    toLight[0][2] = m.m[2][0];
+    toLight[1][2] = m.m[2][1];
+    toLight[2][2] = m.m[2][2];
+    toLight[0][3] = m.m[3][0];
+    toLight[1][3] = m.m[3][1];
+    toLight[2][3] = m.m[3][2];
+    PSMTXConcat(self->lightToTexture, toLight, self->worldToTexture);
 }
 
-void fn_802011EC() {
-    // not written yet
+// 0x802011EC (524 bytes): Begin
+void fn_802011EC(CPS2ShadowManager* self) {
+    fn_80006318(1, 1);
+    if (!self->disabled) {
+        self->active = 1;
+        fn_80200D58(self);
+        float fov;
+        self->light.GetYFOV(fov);
+        fov *= 57.29578f;
+        C_MTXLightPerspective(self->lightToTexture, fov, 1.0f, 0.5f, 0.5f, 0.5f, 0.5f);
+        self->light.GetW2VMatrix(self->worldToLight);
+        vector3 from, to;
+        self->light.ConvertPoint(view::world, from, view::unknown1, vector3(0.0f, 0.0f, 0.0f));
+        self->light.ConvertPoint(view::world, to, view::unknown1, vector3(0.0f, 0.0f, 10.0f));
+        self->direction = to - from;
+        self->direction.Normalize();
+    }
 }
 
-void fn_802013F8() {
-    // not written yet
+// 0x802013F8 (796 bytes): the light that makes the shadow
+void fn_802013F8(CPS2ShadowManager* self) {
+    vector3 lightPosition, lightDirection;
+    Matrix toView;
+    toView.Identity();
+    fn_801FF7B8(g_Materials, &toView, &toView);
+    float reach;
+    vector3 position = self->position - self->target;
+    if (self->unknown4) {
+        self->direction.Set(0.0f, -1.0f, 0.0f);
+        reach = 6.0f;
+        ENG_GetActiveView()->GetPosition(position);
+    } else {
+        position.Normalize();
+        position += self->target;
+        reach = 1.0f;
+    }
+    PSMTXMultVec(&toView, &position, &lightPosition);
+    PSMTXMultVecSR(&toView, &self->direction, &lightDirection);
+    GXLightObj light;
+    GXColor black = { 0, 0, 0, 0 };
+    GXColor white = { 255, 255, 255, 255 };
+    GXInitLightColor(&light, white);
+    GXInitLightPos(&light, lightPosition.x, lightPosition.y, lightPosition.z);
+    GXInitLightDir(&light, lightDirection.x, lightDirection.y, lightDirection.z);
+    GXInitLightSpot(&light, 89.5f, 1);
+    GXInitLightDistAttn(&light, reach, 0.025f, 3);
+    GXLoadLightObjImm(&light, 128);
+    GXSetChanAmbColor(5, black);
+    GXSetChanMatColor(5, white);
+    GXSetChanCtrl(1, 0, 0, 0, 0, 0, 2);
+    GXSetChanCtrl(3, 1, 0, 0, 128, 2, 1);
 }
 
 void fn_80201714() {
@@ -362,12 +689,87 @@ CDynamicMesh* fn_802028C4(CDynamicMesh* self) {
     return self;
 }
 
-void fn_80202AD8() {
-    // not written yet
+// 0x80202AD8 (420 bytes): moves the bones. The offset keeps the vertices of a mesh that is far from its origin exact.
+void fn_80202AD8(CDynamicMesh* self) {
+    fn_80209F10(self);
+    Matrix identity;
+    identity.Identity();
+    fn_8020B34C(self, self->matrices, &identity);
+    self->flags &= ~4;
+    vector3 position(self->matrices[0].m[3][0], self->matrices[0].m[3][1], self->matrices[0].m[3][2]);
+    if (position.IsLonger(3.0f)) {
+        self->offset = vector3(self->matrices[0].m[3][0], self->matrices[0].m[3][1], self->matrices[0].m[3][2]);
+        vector3 move = -self->offset;
+        Matrix* bone = self->matrices;
+        int count = self->resource->skeleton.count;
+        while (count--) {
+            bone->Move(move);
+            ++bone;
+        }
+        self->flags |= 4;
+    }
 }
 
-void fn_80202C7C() {
-    // not written yet
+// 0x80202C7C (1420 bytes): Render: hands each chunk to the sorted render pass
+void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
+    if (!lbl_8030AA38.unknown24)
+        return;
+    CDynamicMeshResource* resource = self->resource;
+    Matrix m = *world * self->matrices[0];
+    if (self->flags & 4) {
+        vector3 move = Rotate(*world, self->offset);
+        m.Move(move);
+    }
+    if (!fn_8020B668(self, &m, 0))
+        return;
+    if (self->morphWeights)
+        fn_8020BCF0(self, 0);
+    int size = (resource->vertexCount * 12 + 62) & ~31;
+    u8* vertices = (u8*)(((int)SMEM_StackAlloc(size) + 31) & ~31);
+    if (!vertices)
+        return;
+    DCInvalidateRange(vertices, size);
+    fn_80204090(self, vertices);
+    int index = g_Materials->DeferredAllocMatrices(1);
+    LightSet* lights = &self->lights;
+    if (!(self->flags & 4)) {
+        fn_801FF7B8(g_Materials, world, (Matrix*)&g_Materials->matrices[index]);
+        fn_801FEF00(g_Materials, lights, world, 2);
+    } else {
+        Matrix moved = *world;
+        moved.Translate(self->offset);
+        fn_801FF7B8(g_Materials, &moved, (Matrix*)&g_Materials->matrices[index]);
+        fn_801FEF00(g_Materials, lights, &moved, 2);
+    }
+    for (int i = 0; i < resource->chunkCount; ++i) {
+        int flags = 0;
+        if ((g_Game->renderFlags & 0x50000) == 0x50000)
+            flags = 4;
+        const MeshChunk& chunk = resource->chunks[i];
+        int material = resource->materials.GetMaterial(chunk.material);
+        const CAnimTimer* timer = self->timers.Get(chunk.material);
+        self->clients[i].type = 2;
+        self->clients[i].resource = resource;
+        self->clients[i].vertices = vertices;
+        if (self->unknown84 >= 0)
+            fn_80073B48(g_Materials, &self->clients[i], self->unknown84);
+        else
+            fn_80073B48(g_Materials, &self->clients[i], material);
+        g_Materials->client->unknown75 = 0;
+        g_Materials->client->unknown76[0] = (int)lights;
+        g_Materials->client->unknown76[1] = 0;
+        g_Materials->client->unknown76[2] = 0;
+        g_Materials->client->unknown28 = time;
+        g_Materials->client->unknown32 = (int)timer;
+        g_Materials->client->flags = flags;
+        g_Materials->client->unknown8 = i;
+        g_Materials->client->unknown12 = 1;
+        g_Materials->client->unknown16 = 0;
+        g_Materials->client->alpha = g_Game->alpha;
+        g_Materials->client->unknown72 = index;
+        g_Materials->client->unknown74 = 1;
+        fn_80073C78(g_Materials);
+    }
 }
 
 void fn_80203208(CDynamicMesh*) {
@@ -676,14 +1078,7 @@ void CPS2StreamingVideoManager::SetPresentMode(int mode) {
     }
 }
 
-// 0x80204FF4 (420 bytes)
-int CPS2StreamingVideoManager::PlatformPlay() {
-    if (!loaded) {
-        char temporary[256];
-        char* name = filename;
-        x_strcpy(temporary, name);
-        filename[0] = '/';
-        x_strcpy(&filename[1], temporary);
+static inline void FixExtension(char* name) {
         char* extension = x_strrchr(name, '.');
         if (!extension)
             x_strcat(name, ".thp");
@@ -696,10 +1091,20 @@ int CPS2StreamingVideoManager::PlatformPlay() {
                 x_strcpy(extension + 1, "thp");
             }
         }
-        int i = x_strlen(name);
+}
+// 0x80204FF4 (420 bytes)
+int CPS2StreamingVideoManager::PlatformPlay() {
+    if (!loaded) {
+        char temporary[256];
+        x_strcpy(temporary, filename);
+        filename[0] = '/';
+        x_strcpy(&filename[1], temporary);
+        FixExtension(filename);
+        char* name = filename;
+        int i = x_strlen(filename);
         while (i--) {
-            if (name[i] == '\\')
-                name[i] = '/';
+            if (filename[i] == '\\')
+                filename[i] = '/';
         }
         x_printf("CGCStreamingVideoManager::Platform() %s\n", name);
         MPEG_Init();
@@ -998,6 +1403,11 @@ int THPPlayerInit(int audioSystem) {
     return 1;
 }
 
+static inline int SeekFile(int file, int offset, int origin) { return _STDIO_Seek(file, offset, origin); }
+static inline int ReadFile(void* to, int size, int count, int file) {
+    return lbl_802A6738(file, to, size * count) / size;
+}
+
 // 0x80205AFC (1096 bytes)
 int THPPlayerOpen(const char* name) {
     if (!lbl_802A80D8)
@@ -1009,8 +1419,8 @@ int THPPlayerOpen(const char* name) {
     lbl_802A80E4 = _STDIO_Open(name, "rb");
     if (!lbl_802A80E4)
         return 0;
-    _STDIO_Seek(lbl_802A80E4, 0, 0);
-    if (lbl_802A6738(lbl_802A80E4, lbl_8031EF20, 64) / 64 < 0) {
+    SeekFile(lbl_802A80E4, 0, 0);
+    if (ReadFile(lbl_8031EF20, 64, 1, lbl_802A80E4) < 0) {
         _STDIO_Close(lbl_802A80E4);
         lbl_802A80E4 = 0;
         return 0;
@@ -1027,8 +1437,8 @@ int THPPlayerOpen(const char* name) {
         return 0;
     }
     int offset = g_Player.header.componentInfoOffset;
-    _STDIO_Seek(lbl_802A80E4, offset, 0);
-    if (lbl_802A6738(lbl_802A80E4, lbl_8031EF20, 32) / 32 < 0) {
+    SeekFile(lbl_802A80E4, offset, 0);
+    if (ReadFile(lbl_8031EF20, 32, 1, lbl_802A80E4) < 0) {
         _STDIO_Close(lbl_802A80E4);
         lbl_802A80E4 = 0;
         return 0;
@@ -1036,11 +1446,11 @@ int THPPlayerOpen(const char* name) {
     g_Player.components = *(THPFrameComponents*)lbl_8031EF20;
     g_Player.audioExists = 0;
     offset += sizeof(THPFrameComponents);
-    for (uint i = 0; i < g_Player.components.count; ++i) {
+    for (int i = 0; i < (int)g_Player.components.count; ++i) {
         switch (g_Player.components.type[i]) {
         case 0:
-            _STDIO_Seek(lbl_802A80E4, offset, 0);
-            if (lbl_802A6738(lbl_802A80E4, lbl_8031EF20, 32) / 32 < 0) {
+            SeekFile(lbl_802A80E4, offset, 0);
+            if (ReadFile(lbl_8031EF20, 32, 1, lbl_802A80E4) < 0) {
                 _STDIO_Close(lbl_802A80E4);
                 lbl_802A80E4 = 0;
                 return 0;
@@ -1049,8 +1459,8 @@ int THPPlayerOpen(const char* name) {
             offset += sizeof(THPVideoInfo);
             break;
         case 1:
-            _STDIO_Seek(lbl_802A80E4, offset, 0);
-            if (lbl_802A6738(lbl_802A80E4, lbl_8031EF20, 32) / 32 < 0) {
+            SeekFile(lbl_802A80E4, offset, 0);
+            if (ReadFile(lbl_8031EF20, 32, 1, lbl_802A80E4) < 0) {
                 _STDIO_Close(lbl_802A80E4);
                 lbl_802A80E4 = 0;
                 return 0;
@@ -1068,22 +1478,24 @@ int THPPlayerOpen(const char* name) {
         lbl_802A80E4 = 0;
         return 0;
     }
-    g_Player.preFetchState = 0;
-    g_Player.audioState = 0;
-    g_Player.isLoop = 0;
-    g_Player.open = 1;
-    g_Player.volume = 127.0f;
-    g_Player.targetVolume = 127.0f;
+//{
     g_Player.rampCount = 0;
     g_Player.currentOffset = g_Player.header.movieDataOffset;
     g_Player.readSize = g_Player.header.firstFrameSize;
+    g_Player.textureFrame = -1;
+    g_Player.open = 1;
+    g_Player.targetVolume = 127.0f;
     g_Player.readIndex = 0;
     g_Player.readFrames = 0;
     g_Player.dvdError = 0;
-    g_Player.textureFrame = -1;
     g_Player.decodeIndex = 0;
     g_Player.audioDecodeIndex = 0;
     g_Player.audioOutputIndex = 0;
+    g_Player.preFetchState = 0;
+    g_Player.audioState = 0;
+    g_Player.isLoop = 0;
+    g_Player.volume = 127.0f;
+//}
     return 1;
 }
 
@@ -1204,9 +1616,8 @@ int THPPlayerPreload(int loop) {
         if (loop == 0 && g_Player.header.numFrames < 10)
             count = g_Player.header.numFrames;
         for (uint i = 0; i < count; ++i) {
-            _STDIO_Seek(lbl_802A80E4, g_Player.currentOffset, 0);
-            int size = g_Player.readSize;
-            if (lbl_802A6738(lbl_802A80E4, g_Player.readBuffers[g_Player.readIndex].data, size) / size < 0) {
+            SeekFile(lbl_802A80E4, g_Player.currentOffset, 0);
+            if (ReadFile(g_Player.readBuffers[g_Player.readIndex].data, g_Player.readSize, 1, lbl_802A80E4) < 0) {
                 g_Player.dvdError = 1;
                 return 0;
             }
@@ -1242,17 +1653,17 @@ int THPPlayerStop() {
             g_Player.readBuffers[i].isValid = 0;
         for (i = 0; i < 3; ++i)
             g_Player.audioBuffers[i].validSamples = 0;
-        g_Player.currentOffset = g_Player.header.movieDataOffset;
-        g_Player.readSize = g_Player.header.firstFrameSize;
-        g_Player.volume = g_Player.targetVolume;
-        g_Player.rampCount = 0;
         g_Player.readIndex = 0;
-        g_Player.readFrames = 0;
-        g_Player.dvdError = 0;
         g_Player.textureFrame = -1;
+        g_Player.readFrames = 0;
+        g_Player.currentOffset = g_Player.header.movieDataOffset;
+        g_Player.dvdError = 0;
         g_Player.decodeIndex = 0;
+        g_Player.readSize = g_Player.header.firstFrameSize;
         g_Player.audioDecodeIndex = 0;
+        g_Player.volume = g_Player.targetVolume;
         g_Player.audioOutputIndex = 0;
+        g_Player.rampCount = 0;
         return 1;
     }
     return 0;
@@ -1265,11 +1676,12 @@ int THPPlayerDecode(int track) {
         u8* frame = g_Player.readBuffers[g_Player.decodeIndex].data;
         uint* sizes = ((THPFrameHeader*)frame)->sizes;
         u8* data = frame + g_Player.components.count * 4 + 8;
+        uint i;
         if (g_Player.audioExists) {
             if (track < 0 || track >= (int)g_Player.audio.tracks)
                 return 4;
             if (g_Player.audioBuffers[g_Player.audioDecodeIndex].validSamples == 0) {
-                for (uint i = 0; i < g_Player.components.count; ++i) {
+                for (i = 0; i < g_Player.components.count; ++i) {
                     switch (g_Player.components.type[i]) {
                     case 0:
                         if (!THPPlayerDecodeVideo(data))
@@ -1295,7 +1707,7 @@ int THPPlayerDecode(int track) {
                 return 3;
             }
         } else {
-            for (uint i = 0; i < g_Player.components.count; ++i) {
+            for (i = 0; i < g_Player.components.count; ++i) {
                 switch (g_Player.components.type[i]) {
                 case 0:
                     if (!THPPlayerDecodeVideo(data))
@@ -1314,9 +1726,9 @@ int THPPlayerDecode(int track) {
         OSRestoreInterrupts(level);
         return 0;
     }
-    if (g_Player.readFrames >= (int)g_Player.header.numFrames)
-        return 5;
-    return 2;
+    if (g_Player.readFrames < (int)g_Player.header.numFrames)
+        return 2;
+    return 5;
 }
 
 // 0x80206868 (900 bytes)
@@ -1585,10 +1997,9 @@ void THPDrawEnd() {
     GXSetTevSwapModeTable(3, 2, 2, 2, 3);
     static const GXColorS10 white = { 255, 255, 255, 255 };
     GXSetTevColorS10(1, white);
-    static const GXColor opaque = { 255, 255, 255, 255 };
-    GXSetTevKColor(0, opaque);
-    GXSetTevKColor(1, opaque);
-    GXSetTevKColor(2, opaque);
+    GXSetTevKColor(0, (GXColor){ 255, 255, 255, 255 });
+    GXSetTevKColor(1, (GXColor){ 255, 255, 255, 255 });
+    GXSetTevKColor(2, (GXColor){ 255, 255, 255, 255 });
     GXSetZMode(1, 3, 1);
     GXSetBlendMode(1, 4, 5, 0);
     GXSetCullMode(1);
@@ -1655,23 +2066,12 @@ void THPDrawBegin(const GXRenderModeObj* mode) {
     GXSetTevKColorSel(3, 14);
     static const GXColorS10 offset = { -90, 0, -114, 135 };
     GXSetTevColorS10(1, offset);
-    static const GXColor tint0 = { 0, 0, 226, 88 };
-    GXSetTevKColor(0, tint0);
-    static const GXColor tint1 = { 179, 0, 0, 182 };
-    GXSetTevKColor(1, tint1);
-    static const GXColor tint2 = { 255, 0, 255, 128 };
-    GXSetTevKColor(2, tint2);
+    GXSetTevKColor(0, (GXColor){ 0, 0, 226, 88 });
+    GXSetTevKColor(1, (GXColor){ 179, 0, 0, 182 });
+    GXSetTevKColor(2, (GXColor){ 255, 0, 255, 128 });
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetCullMode(0);
 }
-
-// Hardware write-gather pipe at 0xCC008000 (provided by ldscript.ld).
-union PPCWGPipe {
-    unsigned short u16;
-    short s16;
-    float f32;
-};
-extern volatile PPCWGPipe GXWGFifo;
 
 static inline void GXPosition(short x, short y, short z) {
     GXWGFifo.s16 = x;

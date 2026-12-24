@@ -533,6 +533,10 @@
    "fn_80074C94"
   ],
   [
+   "DeferredAllocMatrices__16CMaterialManageri",
+   "fn_800750FC"
+  ],
+  [
    "DeleteTexture__16CMaterialManageri",
    "fn_800755B4"
   ],
