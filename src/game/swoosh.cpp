@@ -884,9 +884,9 @@ int fn_800A8834(CSwoosh* self, float time) {
     int useHotpoint = self->useHotpoint;
     time -= self->startTime;
     float rate = 1.0f / self->definition->timeEndSeg;
-    float timeFade = self->definition->timeFadeSeg;
     float sizeStart = self->definition->sizeStart;
     float sizeEnd = self->definition->sizeEnd;
+    float timeFade = self->definition->timeFadeSeg;
     float ended = time - self->definition->timeEndSeg;
     float totalLength = self->totalLength;
     float textureDistance = self->textureDistance;
@@ -895,8 +895,8 @@ int fn_800A8834(CSwoosh* self, float time) {
         CPosType& point = *it;
         point.age = (time - point.birth) * rate;
         if (point.age > 1.0f) {
-            textureDistance += point.length;
             totalLength -= point.length;
+            textureDistance += point.length;
             it = self->points.erase(it);
             ++next;
             if (useHotpoint)

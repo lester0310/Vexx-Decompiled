@@ -2,7 +2,7 @@
 unit: game/swoosh
 symbol: swoosh
 status: pending
-score: 27/29
+score: 28/29
 updated: 2026-12-23
 levers: []
 ---
@@ -33,7 +33,32 @@ levers: []
 - 2026-12-23: **`fn_800A9158` 181/181 EXACT, first form.** The debug print has `%s` in its format but our call passed no name. With `self->definition->name` (offset 0 of the definition) the pointer
   itself is the fourth argument. That gives it a preference for r6, the copy `mr r6,...` disappears, and the play type takes over the preference where the pointer dies (`expand_preferences` in `global.c`).
   The missing argument was an error in our source, so no form of the `switch` could have solved it.
+- 2026-12-23: `fn_800A8834` 105 to **107/136**: `totalLength` is changed before `textureDistance`, and the definition is read in the order rate, start size, end size, fade time. Both orders are those of
+  the PS2 function (`AdvanceSegments__7CSwooshFf`). The loop body now equals retail except for register numbers.
+- 2026-12-23: **cause of the second values in `fn_800A8834`.** At the time of `gcse.c` retail had a block boundary after `++next`, and nothing of it is left in the code.
+  - PRE computes `&self->otherPoints` again at the end of the block that has it, and `cse2` turns that into a copy. In our source that is the block in front of the loop, so the copy stands behind
+    `NOTE_INSN_LOOP_BEG`, which is a barrier for `sched1` (`mr r28,r30` after the call). With the boundary it stands before the calls (`addi r4` / `mr r27,r4`).
+  - `useHotpoint` is read once on each side of the boundary. PRE makes the second read a copy (`lwz r10` / `mr r28,r10`), and `combine` cannot join them across blocks.
+  - Copies written in the source (local, reference, pointer, accessor, 60 forms) do not survive: `cprop` in `gcse.c` replaces them.
+- 2026-12-23: **136/136 EXACT, NOT APPLIED: needs the owner's approval** (code that has no effect). After `++next;`:
+  `if (self->useHotpoint) { PointList::iterator otherNext = other; ++otherNext; }`, then `int useHotpoint = self->useHotpoint;`. `range_check.py` on that copy: 29 of 29 functions EXACT. No DOL build.
+  - Without the block 107/136. Results of the other forms (a size means that the function is not 544 bytes):
+    | Form | Result |
+    |---|---|
+    | No condition, only the dead iterator; dead copy without `++`; dead read of a member or of `*other`; empty inline call | 107/136 |
+    | Local set through `? :` with the same value; flag read twice; through a reference; before `++next` | 107/136 |
+    | `? 1 : 0`, `!= 0` as `bool`, `&& 1`, `if` that sets a local, inline helper with two returns | 552-556 bytes |
+    | `x ? x : self->useHotpoint` | 540 bytes, 4 lines differ |
+    | `other` set only when the flag is set (two places) | 532, 536 bytes |
+    | `otherNext` used by the loop | 556 bytes |
+    | `otherNext` also advanced in the loop, never read | 536 bytes |
+    | Second early return `next == end` | 572 bytes |
+    | Flag read in the loop, at one or both places | 81/136, 33/136, 548 bytes |
+    | Loop with `goto`; `if` and `do`; `for (;;)` with `break` | 540 bytes; 548 bytes; 107/136 |
+    | Dead iterator from `next` instead of `other`; dead call of an inline `After(other)` | 136/136, same kind of block |
+  - What is known: there was a test of the flag after `++next` with a body that compiled to nothing. What is a guess: the body. The likeliest one is the `next` of the second list, which the loop never needs.
+  - The PS2 function has no trace of it.
 
 ## Blockers
 
-- `fn_800A8834` 105/136 and `fn_800A9158` 169/181 (registers only).
+- `fn_800A8834` 107/136 (registers and two copies). Exact with a block that has no effect; waits for the owner's decision.
