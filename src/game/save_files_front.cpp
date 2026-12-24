@@ -30,6 +30,7 @@ struct string {
 
 struct FloatRange {
     float low, high;
+    FloatRange() {}
     FloatRange(const float& newLow, const float& newHigh) : low(newLow), high(newHigh) {}
 };
 
@@ -299,10 +300,24 @@ inline int Resolve(const char* name, const char** path, int* length, int* offset
     return inTree;
 }
 
-CGameSettings::CGameSettings()
-    : unknown0(1.0f), unknown4(15), unknown8(0), unknown12(0), unknown16(0), unknown20(0), unknown24(0), unknown28(0), unknown32(1e28f),
-      unknown36(1e28f), unknown40(1e28f), unknown44(15.0f, 25.0f), unknown52(20.0f, 25.0f), unknown60(0), unknown64(40.0f),
-      unknown68(8.94f), unknown72(1.0f) {
+CGameSettings::CGameSettings() {
+    unknown0 = 1.0f;
+    unknown4 = 15;
+    unknown8 = 0;
+    unknown12 = 0;
+    unknown16 = 0;
+    unknown20 = 0;
+    unknown24 = 0;
+    unknown28 = 0;
+    unknown32 = unknown36 = unknown40 = 1e28f;
+    unknown44.low = 15.0f;
+    unknown44.high = 25.0f;
+    unknown52.low = 20.0f;
+    unknown52.high = 25.0f;
+    unknown60 = 0;
+    unknown64 = 40.0f;
+    unknown68 = 8.94f;
+    unknown72 = 1.0f;
     fn_80222C20(values, values + 8, 0);
 }
 
@@ -582,20 +597,21 @@ void sym_CTreeFileManager_Flush(void* handle) { lbl_803039FC->flush(static_cast<
 // CTreeFileManager::Seek
 int fn_80045C68(void* handle, int offset, int origin) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
-    int base = origin ? (origin == 1 ? file->position : file->length) : 0;
+    int base = origin == 0 ? 0 : origin == 1 ? file->position : file->length;
     int position = base + offset;
     int clipped;
     if (position >= 0) {
         clipped = file->length;
-        if (position <= clipped)
+        if (position <= file->length)
             clipped = position;
     } else {
         clipped = 0;
     }
     file->position = clipped;
-    file->mustSeek = 1;
     file->endOfFile = 0;
-    return base + offset < 0;
+    file->mustSeek = 1;
+    base += offset;
+    return base < 0;
 }
 
 // CTreeFileManager::Tell
