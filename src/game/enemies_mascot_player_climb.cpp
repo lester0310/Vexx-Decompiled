@@ -49,10 +49,9 @@ int fn_801EB9D8(CPlayerClimb* self) {
 // 0x801EBA34 (448 bytes)
 Vec3 fn_801EBA34(CPlayerClimb* self, int hand) {
     if (self->player->ModeId() == kMonkeyBarIdleRight || self->player->ModeId() == kMonkeyBarIdleLeft || self->player->ModeId() == kMonkeyBarMove)
-        return self->Probe(hand).hold;
+        return self->probes[hand].Hold();
     if (fn_801EB9D8(self) == 1) {
-        HeldPoints& held = self->player->held;
-        return held.actors[hand]->ToWorld() * held.points[hand];
+        return self->player->held.Place(hand);
     }
     return self->player->Climber(hand)->Position();
 }
@@ -270,38 +269,39 @@ void fn_801EE1A0(CPlayerClimb* self) {
 int fn_801EE2D0(CPlayerClimb* self) {
     if (!isPressed(self->player->actions, 0))
         return 0;
-    Vec3 leap(0.0f, 0.0f, 0.0f);
     Joystick joystick = self->player->joystick;
-    self->leapDirection = lbl_8031FB30[joystick.number].buttons & 0xF0000;
+    unsigned direction = joystick.Held() & 0xF0000;
+    Vec3 leap(0.0f, 0.0f, 0.0f);
+    self->leapDirection = direction;
     if (self->player->ModeId() == kMonkeyBarIdleRight || self->player->ModeId() == kMonkeyBarIdleLeft || self->player->ModeId() == kMonkeyBarMove) {
         self->player->SetMode(kFall);
         self->player->SetVelocity(Vec3(0.0f, 0.0f, 0.0f));
         return 1;
     }
-    switch (self->leapDirection) {
+    switch (direction) {
         case 0x40000:
-            leap.Set(0.0f, self->player->jumps.up * 1.7f, 0.0f);
+            leap.Set(0.0f, self->player->jumps.Up() * 1.7f, 0.0f);
             break;
         case 0x80000:
             leap.Set(0.0f, 0.0f, 0.0f);
             break;
         case 0x10000:
-            leap.Set(-self->player->jumps.side, self->player->jumps.sideUp, 0.0f);
+            leap.Set(-self->player->jumps.Side(), self->player->jumps.SideUp(), 0.0f);
             break;
         case 0x20000:
-            leap.Set(self->player->jumps.side, self->player->jumps.sideUp, 0.0f);
+            leap.Set(self->player->jumps.Side(), self->player->jumps.SideUp(), 0.0f);
             break;
         case 0x50000:
-            leap.Set(-self->player->jumps.side, self->player->jumps.up, 0.0f);
+            leap.Set(-self->player->jumps.Side(), self->player->jumps.Up(), 0.0f);
             break;
         case 0x60000:
-            leap.Set(self->player->jumps.side, self->player->jumps.up, 0.0f);
+            leap.Set(self->player->jumps.Side(), self->player->jumps.Up(), 0.0f);
             break;
         case 0x90000:
-            leap.Set(-self->player->jumps.side, 0.0f, 0.0f);
+            leap.Set(-self->player->jumps.Side(), 0.0f, 0.0f);
             break;
         case 0xA0000:
-            leap.Set(self->player->jumps.side, 0.0f, 0.0f);
+            leap.Set(self->player->jumps.Side(), 0.0f, 0.0f);
             break;
         default:
             fn_80198F9C(self->player);
@@ -329,9 +329,9 @@ int fn_801EE5A4(CPlayerClimb* self) {
 
 // 0x801EE77C (416 bytes)
 int fn_801EE77C(CPlayerClimb* self) {
-    int hand = self->player->movingHand;
-    if (hand == 2)
+    if (self->player->movingHand == 2)
         return 0;
+    int hand = self->player->movingHand;
     ClimberProbe& probe = self->probes[hand];
     Vec3 start = probe.position;
     start.y = self->player->position.y;
@@ -344,7 +344,7 @@ int fn_801EE77C(CPlayerClimb* self) {
         return 1;
     if (probe.isBlocked && fn_80179684(self->player))
         return 0;
-    self->probes[hand].SetPosition(start);
+    self->Probe(hand).SetPosition(start);
     return 0;
 }
 
@@ -406,8 +406,8 @@ int fn_801EEE18(CPlayerClimb* self) {
         right = self->probes[1].found;
         longest = 1.3f;
     } else if (fn_801EB9D8(self) == 1) {
-        left = self->player->held.actors[0]->ToWorld() * self->player->held.points[0];
-        right = self->player->held.actors[1]->ToWorld() * self->player->held.points[1];
+        left = self->player->held.Place(0);
+        right = self->player->held.Place(1);
     } else {
         left = self->player->climbers[0]->Position();
         right = self->player->climbers[1]->Position();
@@ -430,8 +430,7 @@ int fn_801EEE18(CPlayerClimb* self) {
     }
     if (tooFar) {
         self->player->SetMode(kFall);
-        Vec3 forward = ForwardInWorld__6CActorCFv(self->player);
-        self->player->SetVelocity(Vec3(-forward.x * 4.0f, -forward.y * 4.0f, -forward.z * 4.0f));
+        self->player->SetVelocity(Opposite(ForwardInWorld__6CActorCFv(self->player), 4.0f));
         return 1;
     }
     return 0;
@@ -630,7 +629,7 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
             pad = NearestPad(pads, player);
         const Vec3& place = pads[pad].actor->Position();
         fn_8019BA54(opponent, place);
-        opponent->speed = FlatDistance(player->Position(), place) > lbl_8031ED18 ? lbl_8027D4E4 : lbl_8027D4E0;
+        opponent->speed = FlatDistance(player, place) > lbl_8031ED18 ? lbl_8027D4E4 : lbl_8027D4E0;
         return 0;
     }
     if (opponent->HasActions())
@@ -656,7 +655,7 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
     if (next == opponent->pad && !waited) {
         opponent->speed = lbl_8027D4E4;
         if (jumps)
-            opponent->actions.Add(TimedAction(0, FlatDistance(player->Position(), board->pads[opponent->pad].actor->Position()) * 0.0625f));
+            opponent->actions.Add(TimedAction(0, FlatDistance(player, board->pads[opponent->pad].actor) * 0.0625f));
         return 0;
     }
     const float slow = 0.1f;
@@ -667,7 +666,7 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
     if (jumps) {
         fn_8019BA54(opponent, place);
         opponent->speed = lbl_8027D4E4;
-        opponent->actions.Add(TimedAction(0, FlatDistance(player->Position(), place) * 0.0625f));
+        opponent->actions.Add(TimedAction(0, FlatDistance(player, place) * 0.0625f));
         return 0;
     }
     if (previous >= 0) {
@@ -675,7 +674,7 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
         way -= board->pads[previous].actor->Position();
         way.y = 0.0f;
         NormalizeOrGrow(way);
-        if (x_acos__Ff(way.x * opponent->direction.x + way.y * opponent->direction.y + way.z * opponent->direction.z) > 0.523599f) {
+        if (x_acos__Ff(Dot(way, opponent->direction)) > 0.523599f) {
             if (opponent->speed > slow) {
                 self->time = 0.0f;
                 fn_8019BA54(opponent, place);

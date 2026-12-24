@@ -32,6 +32,7 @@ struct ClimberProbe {
     int hasFound;                   // 260
     int isBlocked;                  // 264
 
+    const Vec3& Hold() const { return hold; }
     void Search() __asm__("fn_801E9718");
     void Setup(ClimbingPlayer* owner, float wantedRadius, float wantedHeight) {
         player = owner;
@@ -103,6 +104,7 @@ int fn_801EF5C4(CPlayerClimb*, Vec3& place, int hand);
 void sym_CPlayerClimb_SetupClimbers(CPlayerClimb*);
 }
 
+inline unsigned Joystick::Held() const { return lbl_8031FB30[number].buttons; }
 inline int AnimationOfMode(PlayerMode mode) {
     switch (mode) {
         case kClimbUp: return 0;

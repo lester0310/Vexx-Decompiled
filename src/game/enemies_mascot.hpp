@@ -96,6 +96,7 @@ struct ModeAnimation {
 struct Joystick {
     int word0;
     int number;                     // 4
+    unsigned Held() const;
 };
 struct JoystickState {
     int words0[6];
@@ -173,6 +174,8 @@ struct HeldPoints {
     MascotActor* actors[2];
     int word8;
     Vec3 points[2];                 // 12: in the space of the actor
+
+    Vec3 Place(int hand) const { return actors[hand]->ToWorld() * points[hand]; }
 };
 
 struct JumpSpeeds {
@@ -180,6 +183,10 @@ struct JumpSpeeds {
     float up;                       // 360
     float side;                     // 364
     float sideUp;                   // 368
+
+    float Up() const { return up; }
+    float Side() const { return side; }
+    float SideUp() const { return sideUp; }
 };
 
 struct ClimbingPlayer : MascotActor {
@@ -227,6 +234,8 @@ inline void MascotActor::SetVelocity(const Vec3& velocity) {
 }
 
 inline Vec3 operator*(const Vec3& a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
+inline Vec3 Opposite(const Vec3& v, float scale) { return Vec3(-v.x * scale, -v.y * scale, -v.z * scale); }
+inline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline float Length(const Vec3& v) { return x_sqrt__Ff(v.SquaredLength()); }
 
@@ -395,6 +404,7 @@ inline float Square(float x) { return x * x; }
 inline float FlatDistance(const MascotActor* a, const MascotActor* b) {
     return Square(a->position.x - b->position.x) + Square(a->position.z - b->position.z);
 }
+inline float FlatDistance(const MascotActor* a, const Vec3& b) { return Square(a->position.x - b.x) + Square(a->position.z - b.z); }
 inline float FlatDistance(const Vec3& a, const Vec3& b) { return Square(a.x - b.x) + Square(a.z - b.z); }
 
 #endif
