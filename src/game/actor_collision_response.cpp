@@ -929,13 +929,117 @@ vector3 CActor::ZAxisInWorld() const {
 
 extern "C" {
 // 0x800C13C0 (1832 bytes): fn_800C13C0
-void fn_800C13C0() {
+float fn_8007A82C(CPhysics* pushed, const CPhysics* other, const vector3& normal, float friction, float elasticity);
+float fn_8007AB2C(CPhysics* physics, CPhysics* other, const vector3& normal, float friction, float elasticity);
+// What a collision with a spinning object did
+struct SpinResult {
+    int m_word0, m_word4;
+    int m_isImmovable; // 8: the actor that hit
+};
+SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
+SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
+
+// Lets two actors act on each other after a collision
+float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int flag) {
+    float result = 0.0f;
+    float friction = (collision.m_material && collision.m_material->m_friction >= 0.0f) ? collision.m_material->m_friction : other.Friction();
+    friction *= self.Friction();
+    float elasticity = other.Elasticity();
+    if ((!self.Spins() && !other.Spins()) || (!self.Spins() && other.Spins() && other.HasFlag(512))) {
+        if (!(self.HasMass() && !flag) || self.Dominates(other)) {
+            if (other.HasMass() && other.m_physics) {
+                fn_8007A82C(other.m_physics, self.m_physics, -collision.m_normal, friction, elasticity);
+                vector3 movement;
+                collision.GetLeftOverMovement(movement);
+                other.GetShoved(movement, &self, &collision.m_normal);
+            }
+        } else if (!other.HasMass() || !self.HasKind(other.m_mask540) || other.IsHeld() || other.Dominates(self))
+            result = self.HitActor(&other, &collision);
+        else if (other.m_physics && self.m_physics)
+            result = fn_8007AB2C(self.m_physics, other.m_physics, collision.m_normal, friction, self.m_physics->m_elasticity);
+    } else if (!self.Spins() && other.Spins()) {
+        if (&other != self.Actor16()) {
+            SpinResult spin = fn_800C1AE8(self, other, collision.m_touchPoint, collision.m_normal, flag);
+            if (spin.m_isImmovable) {
+                vector3 movement;
+                collision.GetLeftOverMovement(movement);
+                other.GetShoved(movement, &self, &collision.m_normal);
+            }
+        }
+    } else if (self.Spins() && !other.Spins()) {
+        SpinResult spin = fn_800C23E4(self, other, collision.m_touchPoint, collision.m_normal, flag);
+        if (spin.m_isImmovable) {
+            vector3 movement;
+            collision.GetLeftOverMovement(movement);
+            other.GetShoved(movement, &self, &collision.m_normal);
+        }
+    }
+    return result;
 }
 }
 
 extern "C" {
 // 0x800C1AE8 (2300 bytes): fn_800C1AE8
-void fn_800C1AE8() {
+// Replaces 0, for an axis that does not turn, by a very large value
+inline vector3 InertiaOf(const vector3* inertia) {
+    vector3 result;
+    result.x = (inertia && inertia->x > 0.0f) ? inertia->x : 1e30f;
+    result.y = (inertia && inertia->y > 0.0f) ? inertia->y : 1e30f;
+    result.z = (inertia && inertia->z > 0.0f) ? inertia->z : 1e30f;
+    return result;
+}
+// Lets an actor hit an actor that spins around its own axes
+SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, const vector3& normal, int) {
+    SpinResult result;
+    result.m_word0 = 0;
+    result.m_word4 = 0;
+    vector3 xAxis = other.XAxisInWorld();
+    vector3 yAxis = other.YAxisInWorld();
+    vector3 zAxis = other.ZAxisInWorld();
+    const vector3& center = other.m_sphere.m_center;
+    vector3 arm(position.x - center.x, position.y - center.y, position.z - center.z);
+    vector3 local(arm.Dot(xAxis), arm.Dot(yAxis), arm.Dot(zAxis));
+    vector3 radii(x_sqrt__Ff(local.y * local.y + local.z * local.z), x_sqrt__Ff(local.x * local.x + local.z * local.z),
+                  x_sqrt__Ff(local.x * local.x + local.y * local.y));
+    float mass;
+    if (self.Mass() == 0.0f)
+        mass = 1e30f;
+    else
+        mass = self.m_physics ? self.m_physics->m_mass : 0.0f;
+    vector3 inertia = InertiaOf(&other.m_angularPhysics->m_inertia);
+    float speed = self.Velocity().Dot(normal);
+    vector3 spin = other.m_angularPhysics->m_spin;
+    // The direction in which the point moves when it turns around each axis
+    vector3 xTurn = radii.x <= 0.0f ? CActor::m_ZeroVector : xAxis.Cross(arm - xAxis * arm.Dot(xAxis)) * (1.0f / radii.x);
+    vector3 yTurn = radii.y <= 0.0f ? CActor::m_ZeroVector : yAxis.Cross(arm - yAxis * arm.Dot(yAxis)) * (1.0f / radii.y);
+    vector3 zTurn = radii.z <= 0.0f ? CActor::m_ZeroVector : zAxis.Cross(arm - zAxis * arm.Dot(zAxis)) * (1.0f / radii.z);
+    vector3 along(xTurn.Dot(normal), yTurn.Dot(normal), zTurn.Dot(normal));
+    vector3 lever(along.x * radii.x, along.y * radii.y, along.z * radii.z);
+    float ratio = mass * (lever.x * lever.x / inertia.x + lever.y * lever.y / inertia.y + lever.z * lever.z / inertia.z);
+    float spinSpeed = spin.x * lever.x + spin.y * lever.y + spin.z * lever.z;
+    float newSpeed = (speed * (ratio - 1.0f) + 2.0f * spinSpeed) / (ratio + 1.0f);
+    vector3 newSpin(mass * lever.x / inertia.x * (speed - newSpeed) + spin.x, mass * lever.y / inertia.y * (speed - newSpeed) + spin.y,
+                    mass * lever.z / inertia.z * (speed - newSpeed) + spin.z);
+    if (speed * spinSpeed <= 0.0f || Absolute(speed) >= Absolute(spinSpeed)) {
+        if (mass != 1e30f && self.m_physics)
+            self.m_physics->m_velocity += normal * (newSpeed * self.m_physics->m_elasticity - speed);
+        if (inertia.x != 1e30f)
+            other.m_angularPhysics->m_spin.x = newSpin.x;
+        if (inertia.y != 1e30f)
+            other.m_angularPhysics->m_spin.y = newSpin.y;
+        if (inertia.z != 1e30f)
+            other.m_angularPhysics->m_spin.z = newSpin.z;
+    } else if (self.Carrier() == &other && mass != 1e30f) {
+        float time = _g_Game->m_timeStep;
+        if (inertia.x != 1e30f)
+            other.m_angularPhysics->EditTorque().x += self.m_level->m_gravity.Dot(xTurn) * mass * radii.x * time;
+        if (inertia.y != 1e30f)
+            other.m_angularPhysics->EditTorque().y += self.m_level->m_gravity.Dot(yTurn) * mass * radii.y * time;
+        if (inertia.z != 1e30f)
+            other.m_angularPhysics->EditTorque().z += self.m_level->m_gravity.Dot(zTurn) * mass * radii.z * time;
+    }
+    result.m_isImmovable = mass >= 1e30f;
+    return result;
 }
 }
 

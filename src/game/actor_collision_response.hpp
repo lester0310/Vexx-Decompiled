@@ -39,7 +39,9 @@ struct vector3 {
         z *= v.z;
         return *this;
     }
-    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3 operator-() const { return vector3(-x, -y, -z); }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+    vector3 Cross(const vector3& v) const { return vector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x); }
     vector3& operator+=(const vector3& v) {
         x += v.x;
         y += v.y;
@@ -342,6 +344,13 @@ public:
 class CAngularPhysics : public CGameClassAllocator {
 public:
     int IsEmpty() const __asm__("fn_8012A480");
+
+    vector3& EditTorque() { return m_torque; }
+
+    vector3 m_inertia;  // 4: 0 for an axis that does not turn
+    char pad16[48];
+    vector3 m_spin;     // 64
+    vector3 m_torque;   // 76
 };
 // The functions of the current mode of an actor
 struct ModeStep {
@@ -441,7 +450,8 @@ public:
     ~CActorAssociates();
     char pad0[4];
     ActorRef m_carrier;    // 4
-    char pad16[44];
+    ActorRef m_actor16;    // 16
+    char pad28[32];
     ActorList m_regions;   // 60
 };
 class CActorActivity {
@@ -692,11 +702,15 @@ public:
 };
 
 struct CMaterial {
-    char pad0[36];
+    char pad0[16];
+    float m_friction;            // 16: negative when the actor decides
+    char pad20[16];
     CBounceBehaviour* m_bouncer; // 36
 };
 class CCollision {
 public:
+    void GetLeftOverMovement(vector3& movement) const __asm__("GetLeftOverMovement__10CCollisionCFR7vector3");
+
     char pad0[20];
     float m_fraction;       // 20
     vector3 m_touchPoint;   // 24
@@ -841,6 +855,7 @@ public:
 
     void SetActorTypeInfo(const CActorTypeInfo* info) __asm__("SetActorTypeInfo__6CActorFPC14CActorTypeInfo");
     void SetCarrier(CActor* carrier) __asm__("SetCarrier__6CActorFP6CActor");
+    void GetShoved(const vector3& movement, CActor* source, const vector3* normal) __asm__("GetShoved__6CActorFRC7vector3P6CActorPC7vector3");
     void RemoveAllPassengers() __asm__("fn_800D4ACC");
     void RemoveAllRegions() __asm__("fn_800D6524");
     void SetParent(CActor* parent) __asm__("fn_800D18A0");
@@ -927,6 +942,7 @@ public:
     }
     int IsHeld() const { return m_timers.IsSet() && m_timers->m_hold != 0.0f; }
     CActor* Holder() const { return m_connections.Get() ? static_cast<CActor*>(m_connections->m_holder) : 0; }
+    CActor* Actor16() const { return m_associates.Get() ? static_cast<CActor*>(m_associates->m_actor16) : 0; }
     CActor* Carrier() const { return m_associates.Get() ? static_cast<CActor*>(m_associates->m_carrier) : 0; }
     ModeState* State() const { return m_mode.Get() ? m_mode->m_state : 0; }
     vector3& EditMove() { return m_move; }
@@ -963,6 +979,20 @@ public:
         m_scale.z = x_std::max(scale.z, 0.01f);
         m_isMatrixOld |= kScaled;
         RefreshWorldSphere();
+    }
+    float Friction() const { return m_physics ? m_physics->m_friction : 0.0f; }
+    float Elasticity() const { return m_physics ? m_physics->m_elasticity : 0.0f; }
+    float Mass() const { return m_physics ? m_physics->m_mass : 0.0f; }
+    int HasMass() const { return m_physics && m_physics->HasMass(); }
+    int Spins() const { return m_angularPhysics.IsSet(); }
+    // More than five times as heavy as the other
+    int Dominates(const CActor& other) const {
+        int result;
+        if (HasMass())
+            result = other.HasMass() && HasFlag(512) && Mass() >= other.Mass() * 5.0f;
+        else
+            result = other.HasMass();
+        return result;
     }
     int IsImmovable() const { return !m_physics || m_physics->m_inverseMass == 0.0f; }
     int IsMovable() const { return !IsHeld() && !IsImmovable(); }
@@ -1069,7 +1099,8 @@ public:
     virtual void FollowPath(CPath* path);    // 27
     SLOT(28) SLOT(29)
     SLOTS(3)
-    SLOT(40) SLOT(41) SLOT(42) SLOT(43) SLOT(44)
+    SLOT(40) SLOT(41) SLOT(42) SLOT(43)
+    virtual float HitActor(CActor* other, const CCollision* collision); // 44
     virtual void LoadGeometry(const char* name, int option); // 45
     SLOT(46) SLOT(47) SLOT(48)
     virtual void DoSetup();                  // 49
