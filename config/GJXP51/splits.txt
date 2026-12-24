@@ -7195,8 +7195,35 @@ game/enemies_brute_follow.cpp:
 game/enemies_world_creatures_predators.cpp:
 	.text       start:0x801D6F94 end:0x801DA23C
 
-game/enemies_crex_apex.cpp:
-	.text       start:0x801DA23C end:0x801DC458
+game/enemies_watcher_update.cpp:
+	.text       start:0x801DA23C end:0x801DA364
+	.rodata     start:0x802856B0 end:0x802856B4
+
+game/enemies_rex_jump.cpp:
+	.text       start:0x801DA364 end:0x801DAAB0
+	.rodata     start:0x80285760 end:0x80285784
+	.bss        start:0x8031EC5C end:0x8031EC6C
+
+game/enemies_rex_search.cpp:
+	.text       start:0x801DAAB0 end:0x801DACB4
+	.rodata     start:0x802857BC end:0x802857C0
+
+game/enemies_rex_attack.cpp:
+	.text       start:0x801DACB4 end:0x801DB414
+	.rodata     start:0x802858C4 end:0x802858FC
+	.bss        start:0x8031EC6C end:0x8031EC84
+
+game/enemies_rex_modes.cpp:
+	.text       start:0x801DB414 end:0x801DB7AC
+	.rodata     start:0x80285924 end:0x8028593C
+
+game/enemies_rex_waiting.cpp:
+	.text       start:0x801DB7AC end:0x801DBC28
+	.rodata     start:0x80285944 end:0x80285954
+
+game/enemies_rex_hidden.cpp:
+	.text       start:0x801DBC28 end:0x801DC458
+	.rodata     start:0x8028595C end:0x80285980
 
 game/enemies_subterranean_stalkers.cpp:
 	.text       start:0x801DC458 end:0x801E0134

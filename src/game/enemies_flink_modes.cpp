@@ -137,17 +137,14 @@ int fn_801E3BAC() {
 }
 
 // 0x801E3BB4 (168 bytes)
-// INFERRED: "changed". Retail keeps the trace of a result that all three branches collect and nothing reads (the shared end of the
-// three calls). Its name and purpose are unknown. A port can drop it.
 void fn_801E3BB4(Creature* self) {
-    bool changed;
     if (self->ModeId() == 8) {
-        changed = TryMode(self, 6);
+        ChangeMode(self, 6);
     } else if (x_rand2(0, 99) > 69) {
-        changed = TryMode(self, 12);
+        ChangeMode(self, 12);
     } else {
         self->value1308 = 0.5f;
-        changed = TryMode(self, 1);
+        ChangeMode(self, 1);
     }
 }
 

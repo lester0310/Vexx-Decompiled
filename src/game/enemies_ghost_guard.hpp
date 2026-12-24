@@ -150,6 +150,11 @@ inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y
 inline Vec3 operator*(const Vec3& a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
 
 inline char TryMode(Creature* self, int mode) { return self->V76(mode) != 0; }
+// INFERRED: that the result goes through a variable. Retail shares the end of these calls, which it never does for a plain call.
+inline bool ChangeMode(Creature* self, int mode) {
+    bool changed = TryMode(self, mode);
+    return changed;
+}
 
 // The angles for changes; the transform must be made again.
 inline Vec3& ChangeAngles(Creature* self) {

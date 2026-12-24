@@ -1,0 +1,170 @@
+// Vexx (GJXP51) - Third variant of the Rex, which hides: creation and modes
+// Range: 0x801DBC28 - 0x801DC458 (2096 bytes, 27 functions)
+// Built with -mps-float. Owns .rodata 0x8028595C-0x80285980, so the constants must stay literals.
+#include "game/enemies_rex.hpp"
+
+extern "C" {
+// 0x801DBC28 (48 bytes)
+void fn_801DBC28(CreatureTable* self) {
+    self->table = lbl_802CA010;
+    fn_801C3900(self);
+}
+
+// 0x801DBC58 (180 bytes)
+RexTable* fn_801DBC58(int type, int name, int file) {
+    RexTable* self = ConstructRex(static_cast<RexTable*>(operator new(1440)), type, name, file);
+    self->table = lbl_802C92B0;
+    self->hidden = 1;
+    return self;
+}
+
+// 0x801DBD0C (148 bytes)
+int fn_801DBD0C(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802858B4) || ParseRex(self, parser))
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801DBDA0 (144 bytes)
+void fn_801DBDA0(Creature* self, float time) {
+    if (fn_801CD7E8(self)) {
+        if (HasTurnSetting(self))
+            fn_801C7148(self, time);
+        self->V122(time);
+        fn_801C4A18(self, time);
+    }
+}
+
+// 0x801DBE30 (56 bytes)
+int fn_801DBE30(Rex* self) {
+    return self->hidden ? fn_801C6BAC(self) : 1;
+}
+
+// 0x801DBE68 (72 bytes)
+void fn_801DBE68(Creature* self, int a, int b, float* value) {
+    if (self->ModeId() == 21)
+        *value = 0.0f;
+    fn_801CE574(self, a, b, value);
+}
+
+// 0x801DBEB0 (28 bytes)
+void fn_801DBEB0(Creature* self) {
+    self->kinds |= 1;
+    self->collisionKinds |= 8;
+}
+
+// 0x801DBECC (28 bytes)
+void fn_801DBECC(Creature* self) {
+    self->kinds &= ~1;
+    self->collisionKinds &= ~8;
+}
+
+// 0x801DBEE8 (68 bytes)
+int fn_801DBEE8(Creature* self) {
+    return ModeNumber(self) != 15 && ModeNumber(self) != 4;
+}
+
+// 0x801DBF2C (72 bytes)
+void fn_801DBF2C(Rex* self) {
+    fn_801CF960(self);
+    fn_801D3518(&self->target1368, Player(self));
+}
+
+// 0x801DBF74 (72 bytes)
+void fn_801DBF74(Rex* self) {
+    if (self->animationDone)
+        self->V76(20);
+}
+
+// 0x801DBFBC (4 bytes)
+void fn_801DBFBC() {
+}
+
+// 0x801DBFC0 (4 bytes)
+void fn_801DBFC0() {
+}
+
+// 0x801DBFC4 (172 bytes)
+void fn_801DBFC4(Rex* self) {
+    if (fn_801DC20C(self))
+        self->V76(21);
+    else if (!self->V120())
+        self->V76(22);
+    else if (fn_801DC2A0(self))
+        self->V76(22);
+}
+
+// 0x801DC070 (4 bytes)
+void fn_801DC070() {
+}
+
+// 0x801DC074 (60 bytes)
+void fn_801DC074(Rex* self) {
+    self->V117(0.0f);
+}
+
+// 0x801DC0B0 (84 bytes)
+void fn_801DC0B0(Rex* self) {
+    SetSolid(self, 1);
+    SetRendered__6CActorFi(self, 1);
+    self->V116();
+    self->hidden = 1;
+}
+
+// 0x801DC104 (84 bytes)
+void fn_801DC104(Creature* self) {
+    self->bodyScale = 1.0f;
+    if (self->animationDone)
+        self->V76(1);
+}
+
+// 0x801DC158 (180 bytes)
+void fn_801DC158(Rex* self) {
+    self->hidden = 0;
+    self->value1308 = self->attackTime.Pick();
+    self->V76(1);
+}
+
+// 0x801DC20C (148 bytes)
+int fn_801DC20C(Rex* self) {
+    return ShouldComeOut(self);
+}
+
+// 0x801DC2A0 (128 bytes)
+int fn_801DC2A0(Rex* self) {
+    if (!fn_801C80E4(self, Player(self)) && fn_801DB2D4(self) && self->V120())
+        return 1;
+    return 0;
+}
+
+// 0x801DC320 (4 bytes)
+void fn_801DC320() {
+}
+
+// 0x801DC324 (224 bytes)
+void fn_801DC324(Rex* self) {
+    if (ShouldComeOut(self))
+        self->V76(21);
+    else if (self->animationDone)
+        self->V76(1);
+}
+
+// 0x801DC404 (4 bytes)
+void fn_801DC404() {
+}
+
+// 0x801DC408 (4 bytes)
+void fn_801DC408() {
+}
+
+// 0x801DC40C (72 bytes)
+void fn_801DC40C(Rex* self) {
+    if (self->animationDone)
+        self->V76(20);
+}
+
+// 0x801DC454 (4 bytes)
+void fn_801DC454() {
+}
+}

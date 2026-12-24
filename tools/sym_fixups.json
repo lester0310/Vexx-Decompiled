@@ -330,16 +330,6 @@
   ]
  ],
  "enemies_csliph.o": [],
- "enemies_crex_apex.o": [
-  [
-   "sym_CRex_EnterReturnMode",
-   "CRex::EnterReturnMode"
-  ],
-  [
-   "sym_CCreature_EnterReturnMode",
-   "CCreature::EnterReturnMode"
-  ]
- ],
  "enemies_cgoobeast.o": [
   [
    "sym_CGeneralAi_CTarget_operator",
@@ -11939,6 +11929,34 @@
    "ApproachAnimationOverlays",
    "ApproachAnimationOverlays__21@unnamed@Flymbee_cpp@[9]"
   ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_watcher_update.o": [
+  [
+   "sym_CRex_EnterReturnMode",
+   "CRex::EnterReturnMode"
+  ],
+  [
+   "sym_CCreature_EnterReturnMode",
+   "CCreature::EnterReturnMode"
+  ]
+ ],
+ "enemies_rex_attack.o": [
+  [
+   "sym_CActor_SetAnimationMultiplier",
+   "CActor::SetAnimationMultiplier"
+  ]
+ ],
+ "enemies_rex_waiting.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "enemies_rex_hidden.o": [
   [
    "__builtin_new",
    "__nw__FUi"

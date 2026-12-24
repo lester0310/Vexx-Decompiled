@@ -32,3 +32,5 @@ Code of the ghost, the lunging enemy, the guard, Flink and the respawner. Matche
      Unlike those, the trace here is the shared end of the calls (a call at the end of a plain function never shares its end in any function of the game that we match).
   3. **Port.** The function picks the next mode of an enemy after an attack: mode 6, 12 or 1. `changed` adds nothing to it and never has an effect. Its name and purpose are
      guesses. A port can drop it.
+- 2026-12-24, later: the exception for `fn_801E3BB4` is **withdrawn**. `ChangeMode()`, an inline helper that keeps the result in a local and returns it, gives 42/42
+  without the unused value `changed` in the function. Found on `fn_801DACB4` in `enemies_rex_attack`.

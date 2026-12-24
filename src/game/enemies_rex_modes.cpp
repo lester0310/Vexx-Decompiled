@@ -1,0 +1,103 @@
+// Vexx (GJXP51) - Rex: creation and modes
+// Range: 0x801DB414 - 0x801DB7AC (920 bytes, 13 functions)
+// Built with -mps-float. Owns .rodata 0x80285924-0x8028593C, so the constants must stay literals.
+#include "game/enemies_rex.hpp"
+
+extern "C" {
+// 0x801DB414 (80 bytes)
+void fn_801DB414(int construct, int priority) {
+    if (priority == 0xFFFF && construct != 0) {
+        lbl_8031EC88 = 0;
+        lbl_8031EC8C = Square(5.0f);
+        lbl_8031EC90 = Square(6.0f);
+    }
+}
+
+// 0x801DB464 (12 bytes)
+const char* fn_801DB464() {
+    return lbl_80285730;
+}
+
+// 0x801DB470 (12 bytes)
+const char* fn_801DB470() {
+    return lbl_80285728;
+}
+
+// 0x801DB47C (132 bytes)
+RexTable* fn_801DB47C(RexTable* self, int type, int name, int file) {
+    fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
+    self->table = lbl_802CA010;
+    self->lastVelocity.Set(0.0f, 0.0f, 0.0f);
+    self->velocity.Set(0.0f, 0.0f, 0.0f);
+    self->prey = 0;
+    self->climbs = 1;
+    self->value1192 = -1.0f;
+    SetFlag(self->byte944, 1);
+    return self;
+}
+
+// 0x801DB500 (48 bytes)
+void fn_801DB500(CreatureTable* self) {
+    self->table = lbl_802CA010;
+    fn_801C3900(self);
+}
+
+// 0x801DB530 (132 bytes)
+void fn_801DB530(Creature* self, float time) {
+    if (HasTurnSetting(self))
+        fn_801C7148(self, time);
+    self->V122(time);
+    fn_801C4A18(self, time);
+}
+
+// 0x801DB5B4 (104 bytes)
+int fn_801DB5B4(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801DB61C (144 bytes)
+void fn_801DB61C(Creature* self, Attacker* attacker) {
+    if (reinterpret_cast<Attacker*>(Player(self))->bounceKind == 2) {
+        self->dying = 1;
+        fn_800CB864(self, 1, 1, 0.0f);
+    } else if (self->ModeId() == 5) {
+        fn_801CE478(self, attacker);
+    }
+}
+
+// 0x801DB6AC (4 bytes)
+void fn_801DB6AC() {
+}
+
+// 0x801DB6B0 (8 bytes)
+int fn_801DB6B0() {
+    return 0;
+}
+
+// 0x801DB6B8 (220 bytes)
+void fn_801DB6B8(Creature* self) {
+    ChangeAngles(self).x = 0.0f;
+    if (!self->physics)
+        AddPhysics__6CActorFv(self);
+    self->physics->velocity.Zero();
+    self->byte943 = 1;
+    UseGroundInfo__6CActorFi(self, 0);
+    self->collisionMask &= ~0x103;
+    self->collisionKinds |= 0x103;
+}
+
+// 0x801DB794 (12 bytes)
+const char* fn_801DB794() {
+    return lbl_8028579C;
+}
+
+// 0x801DB7A0 (12 bytes)
+const char* fn_801DB7A0() {
+    return lbl_80285794;
+}
+}

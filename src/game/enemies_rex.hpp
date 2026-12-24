@@ -1,0 +1,143 @@
+#ifndef GAME_ENEMIES_REX_HPP
+#define GAME_ENEMIES_REX_HPP
+// Shared by the units of the Rex, the enemy that jumps on the player from a distance, and its two variants (0x801DA23C - 0x801DC458).
+//
+// INFERRED: the names of the types and fields come from what the code does with them. The class name CRex is suggested by the PS2 version.
+#include "game/enemies_flymbee.hpp"
+
+// Jumps along a curve and leans into it.
+struct Rex : FlyingEnemy {
+    Creature* prey;                 // 1424
+    int climbs;                     // 1428: jumps to its own height when the player is much higher or lower
+    int hidden;                     // 1432: the third variant only; INFERRED
+};
+
+// The table pointer as a plain field, for the functions that set it.
+struct RexTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[332];
+    unsigned char byte944;          // 944
+    char pad945[247];
+    float value1192;                // 1192
+    char pad1196[204];
+    Vec3 lastVelocity, velocity;    // 1400, 1412
+    Creature* prey;                 // 1424
+    int climbs;                     // 1428
+    int hidden;                     // 1432
+    int word1436;
+};
+
+// An enemy of the unit before; its last function is here.
+struct Watcher : Creature {
+    char pad1400[224];
+    int word1624, word1628;         // 1624
+    char pad1632[8];
+    int words1640[4];               // 1640
+    char pad1656[32];
+    unsigned char mustClear;        // 1688
+    char pad1689[3];
+    unsigned char active;           // 1692
+    unsigned char waiting;          // 1693
+};
+
+struct PlayerState {
+    char pad0[2124];
+    int word2124;                   // 2124
+};
+
+extern "C" {
+extern const int lbl_802C92B0[], lbl_802C9960[], lbl_802CA010[];
+extern char lbl_80285728[], lbl_80285730[], lbl_80285794[], lbl_8028579C[], lbl_802857C0[], lbl_802857F4[];
+extern const Property lbl_80285750, lbl_80285784, lbl_802858B4;
+extern int lbl_8031EC88;
+extern float lbl_8031EC8C, lbl_8031EC90;    // squares of 5 and 6
+
+void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
+void sym_CCreature_EnterReturnMode(Creature*);
+int fn_800D378C(Creature*, Creature*, DamageInfo*, int);
+float fn_800D65D8(const ActorBase*);
+int fn_801C6BAC(Creature*);
+int fn_801C9B84(Creature*);
+void fn_801CE038(int, int);
+void fn_801CEAF0(Creature*);
+void fn_801D97F8(Watcher*);
+void fn_801D99F0(Watcher*, float);
+void fn_801D9D84(int, int);
+int fn_801DA548(Rex*, Creature*);
+void fn_801DAFBC(Rex*);
+int fn_801DB2D4(Rex*);
+void fn_801DBF2C(Rex*);
+void fn_801DBF74(Rex*);
+void fn_801DBFBC();
+void fn_801DBFC0();
+void fn_801DBFC4(Rex*);
+void fn_801DC070();
+void fn_801DC074(Rex*);
+void fn_801DC0B0(Rex*);
+int fn_801DC20C(Rex*);
+int fn_801DC2A0(Rex*);
+void fn_801DC320();
+void fn_801DC324(Rex*);
+void fn_801DC404();
+void fn_801DC408();
+void fn_801DC40C(Rex*);
+void fn_801DC454();
+}
+
+// INFERRED: what the flag in settings620 means.
+inline bool HasTurnSetting(const Creature* self) {
+    bool set = true;
+    if (!(self->settings620 & 0x40))
+        set = false;
+    return set;
+}
+inline bool IsStrike(const DamageInfo* damage) {
+    bool strike = true;
+    if (!(damage->kinds & 2))
+        strike = false;
+    return strike;
+}
+
+// INFERRED: what byte943 means.
+inline void SetSolid(Creature* self, int solid) { self->byte943 = solid; }
+
+inline void SetFlag(unsigned char& flag, int on) { flag = on; }
+// Like Approach(), with the target as a value.
+inline float StepTo(float value, float target, float step) {
+    float difference = target - value;
+    if (difference < -step)
+        return value - step;
+    if (difference > step)
+        return value + step;
+    return target;
+}
+
+inline RexTable* ConstructRex(RexTable* self, int type, int name, int file) {
+    fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
+    self->table = lbl_802CA010;
+    self->lastVelocity.Set(0.0f, 0.0f, 0.0f);
+    self->velocity.Set(0.0f, 0.0f, 0.0f);
+    self->prey = 0;
+    self->climbs = 1;
+    self->value1192 = -1.0f;
+    SetFlag(self->byte944, 1);
+    return self;
+}
+
+inline bool ParseRex(Creature* self, TextFileParser* parser) {
+    bool parsed = false;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) || fn_801CDF4C(self, parser))
+        parsed = true;
+    return parsed;
+}
+
+// Is it time to come out, or is the player near and does not look?
+inline bool ShouldComeOut(Rex* self) {
+    bool come = false;
+    if (self->value1308 > 0.0f || (FlatDistanceSquared(self, Player(self)) < lbl_8031EC8C && !fn_801DB2D4(self)))
+        come = true;
+    return come;
+}
+
+#endif
