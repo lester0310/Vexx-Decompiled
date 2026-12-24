@@ -1513,32 +1513,25 @@ Item12* fn_8024CCFC(x_std::vector<Item12>* self, Item12* position, const Item12&
 
 // 0x8024CD58 (288 bytes): SL_3DParms::Load3DParmsFromBuffer
 extern "C" void x_memcpy_pointer(void*, const void*, int);
+// Copies one value and gives the place of the next one.
+inline const char* ReadValue(void* to, const char* from) {
+    x_memcpy_pointer(to, from, 4);
+    return from + 4;
+}
 void SL_3DParms::Load3DParmsFromBuffer(const char* buffer) {
-    x_memcpy_pointer(&values[0], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[1], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[2], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[3], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[4], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[5], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[6], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[7], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[8], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[9], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[10], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[11], buffer, 4);
-    buffer += 4;
-    x_memcpy_pointer(&values[12], buffer, 4);
+    buffer = ReadValue(&values[0], buffer);
+    buffer = ReadValue(&values[1], buffer);
+    buffer = ReadValue(&values[2], buffer);
+    buffer = ReadValue(&values[3], buffer);
+    buffer = ReadValue(&values[4], buffer);
+    buffer = ReadValue(&values[5], buffer);
+    buffer = ReadValue(&values[6], buffer);
+    buffer = ReadValue(&values[7], buffer);
+    buffer = ReadValue(&values[8], buffer);
+    buffer = ReadValue(&values[9], buffer);
+    buffer = ReadValue(&values[10], buffer);
+    buffer = ReadValue(&values[11], buffer);
+    buffer = ReadValue(&values[12], buffer);
 }
 
 extern "C" {
@@ -2524,6 +2517,39 @@ void fn_8024F5C4(Argument0_fn_8024F5C4* argument0, Argument1_fn_8024F5C4* argume
 
 extern "C" {
 // 0x8024F5F8 (244 bytes): fn_8024F5F8
-void fn_8024F5F8() {
+extern const char lbl_80274F18[];
+void* fn_801386E4(unsigned int size, const char* name, int flags);
+struct CSmallBlockAllocator {
+    int words[7];
+    CSmallBlockAllocator(void* memory, unsigned int size, unsigned int blockSize) __asm__("__20CSmallBlockAllocatorPvUiUi");
+};
+// Allocator for items of one size.
+struct SizeAllocator {
+    int words[10];
+    SizeAllocator(unsigned int itemSize, int argument1, int argument2, int argument3, CSmallBlockAllocator* blocks) __asm__("fn_802082D0");
+};
+struct SizeLock {};
+struct SizeAllocators {
+    int word0;
+    unsigned int count;       // 4
+    SizeLock lock;            // 8
+    SizeAllocator** items;    // 12: for the sizes 8, 16, 24 and so on
+    CSmallBlockAllocator* blocks;  // 16
+    void Init(SizeLock) { blocks = 0; }  // INFERRED: retail copies the empty member for a call that left no other code
+};
+SizeAllocators* fn_8024F5F8(SizeAllocators* self, int argument0, unsigned int count, int argument1, const SizeLock&, int argument2, int argument3,
+                            unsigned int blockCount) {
+    self->Init(self->lock);
+    if (blockCount) {
+        unsigned int size = blockCount * 4096;
+        void* memory = fn_801386E4(size, lbl_80274F18, 0);
+        self->blocks = new CSmallBlockAllocator(memory, size, 4096);
+    }
+    self->word0 = argument0;
+    self->count = count;
+    self->items = new SizeAllocator*[count];
+    for (unsigned int i = 0; i < count; ++i)
+        self->items[i] = new SizeAllocator((i + 1) * 8, argument1, argument2, argument3, self->blocks);
+    return self;
 }
 }
