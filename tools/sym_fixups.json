@@ -1451,6 +1451,18 @@
  ],
  "scene_paths_physics_suite.o": [
   [
+   "__6FloatsRC5Empty",
+   "fn_0x8022FE20"
+  ],
+  [
+   "_._6Floats",
+   "fn_0x8022F88C"
+  ],
+  [
+   "__16PerformanceItemsRC5Empty",
+   "fn_802305F8"
+  ],
+  [
    "sym_CBasePath_GetPoint",
    "CBasePath::GetPoint"
   ],
