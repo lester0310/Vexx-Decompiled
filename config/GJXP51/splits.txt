@@ -1021,11 +1021,13 @@ game/water_actor.cpp:
 
 game/widget.cpp:
 	.text       start:0x800EF804 end:0x800F3958
-	.rodata     start:0x8026A37C end:0x8026A690
+	.rodata     start:0x8026A308 end:0x8026A600
+	.bss        start:0x8030A0A8 end:0x8030A0B4
 
 game/alpha_manager.cpp:
 	.text       start:0x800F3958 end:0x800F413C
 	.rodata     start:0x8026A6D8 end:0x8026A728
+	.bss        start:0x8030A0B4 end:0x8030A0B8
 
 game/skeleton.cpp:
 	.text       start:0x800F413C end:0x800F9464

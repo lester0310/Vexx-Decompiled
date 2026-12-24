@@ -80,7 +80,7 @@ extern DebugWatch lbl_8030A8BC;
 extern MaterialManager* _g_pMaterialManager;
 extern FogManager* _g_pFogManager;
 extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern void* lbl_8030A0B4;                  // the profiler
+extern void* lbl_8030A0B4;                  // the alpha manager, defined in alpha_manager.cpp
 extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
 extern const char* m_EmptyData__Q25x_std6string;

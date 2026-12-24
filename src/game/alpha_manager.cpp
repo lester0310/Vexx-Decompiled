@@ -67,6 +67,9 @@ AlphaObject::AlphaObject() : count(0), matrixCount(0), blinking(0), highest(0) {
     savedCount[level] = count;
     savedMatrixCount[level] = matrixCount;
 }
+// The alpha manager of the game. INFERRED: `level_tail` passes it to fn_800F3DD0, and it stands between the data of the neighbour units.
+AlphaState* lbl_8030A0B4;
+
 extern "C" {
 
 // 0x800F3A08 fn_800F3A08

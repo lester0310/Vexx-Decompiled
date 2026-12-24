@@ -32,6 +32,11 @@ struct Mesh {
 };
 struct Parser;
 struct Substitution;
+// Strings of the inline functions in x_debug.hpp.
+extern const char lbl_8026A308[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026A334[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026A350[] = "Filename not saved in release builds.";
+extern const char lbl_8026A378[] = "";
 class CWidget { public: void AddTextSubstitution(Substitution*); void End(); bool ParseProperty(Parser*); };
 extern "C" {
 void __builtin_delete(void*);
@@ -879,9 +884,11 @@ void fn_800F11B8(Widget* self) {
     Widget* parent = self->parent;
     Widget* root = self->layer->root;
     if (self->in(0x800000)) {
-        self->position.x = (self->left + 32.0f) * 0.015625f;
-        self->anchor.x = (24.0f - self->top) / 48.0f;
+        float dx = self->left + 32.0f;
+        float dy = 24.0f - self->top;
+        self->position.x = dx * 0.015625f;
         self->position.y = -0.5f;
+        self->anchor.x = dy / 48.0f;
         self->anchor.y = -0.5f;
     } else if (root && !self->in(0x400000)) {
         float dx = self->left - root->left + root->Scale().x * 0.5f;
