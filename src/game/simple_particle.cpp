@@ -228,7 +228,7 @@ void fn_80249F18(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, fl
     particle->m_Roll = AddProduct(particle->m_Roll, particle->m_RollSpeed, step);
     if (def->m_EndScale.z >= 0.0f) {
         float left = particle->m_SpawnTime + def->m_Lifetime - particle->m_Float64;
-        if (left < 0.44721)
+        if (left < 0.00001)
             particle->m_Scale.z = def->m_EndScale.z;
         else {
             vector3& scale = particle->m_Scale;
