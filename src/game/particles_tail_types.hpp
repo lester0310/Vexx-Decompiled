@@ -77,8 +77,21 @@ public:
     virtual void reserved18(); virtual void reserved19(); virtual void Attach(CActor* actor);
 };
 
+// The object that an actor rides or is held by.
+struct LinkCarrier {
+    char unknown00[0x14];
+    int active;
+    char unknown18[0xC];
+    LinkVector3 position;
+    int listener;
+
+    LinkVector3 Position() const { return position; }
+};
+
 struct CActorSpecialties {
-    char unknown00[0x18];
+    char unknown00[0xC];
+    LinkCarrier* carrier;
+    char unknown10[8];
     int historyId;
     char unknown1C[8];
     CPathFollower* pathFollower;
@@ -124,6 +137,13 @@ struct CCalculator {
     float Channel(int channel) const { return channels[channel]; }
 };
 
+struct LinkCamera {
+    char unknown00[0x18];
+    LinkVector3 position;
+    char unknown24[0x30];
+    int listener;
+};
+
 class CLevel {
 public:
     char unknown00[0x64];
@@ -132,9 +152,12 @@ public:
     void* actors;
     char unknownB0[0x20];
     void* paths;
-    char unknownD4[0xD4];
+    char unknownD4[0xD0];
+    void* clock;
     CCalculator* calculator;
-    char unknown1AC[0x28];
+    char unknown1AC[8];
+    LinkCamera* camera;
+    char unknown1B8[0x1C];
     void* portals;
     char unknown1D8[8];
     void* sounds;
@@ -149,11 +172,16 @@ class CActor {
 public:
     char unknown00[0x34];
     unsigned int flags;
-    char unknown38[0x20];
+    char unknown38[0x10];
+    LinkVector3 position;
+    char unknown54[4];
     CLevel* level;
     char unknown5C[0x18];
     const char* name;
-    char unknown78[0x184];
+    char unknown78[0xCC];
+    void** defaultMode;
+    char unknown148[0xB0];
+    void* sounds;
     void* typeInfo;
     char unknown200[0xC];
     SpecialtiesPtr specialties;
@@ -164,6 +192,7 @@ public:
     CPathFollower* PathFollower() const;
     void* KeySequence() const;
     LinkTimerCounters* Counters() const;
+    LinkCarrier* Carrier() const;
 
     virtual const CActorDynamicType* DynamicType() const; virtual void reserved02(); virtual void reserved03();
     virtual void reserved04(); virtual void reserved05(); virtual void reserved06(); virtual void reserved07();
@@ -183,6 +212,13 @@ public:
     virtual void reserved56(); virtual void reserved57(); virtual void reserved58(); virtual void reserved59();
     virtual void reserved60(); virtual void reserved61(); virtual void reserved62(); virtual void reserved63();
     virtual void reserved64(); virtual void TurnOn(); virtual void Reset(); virtual void TurnOff();
+    virtual void reserved68(); virtual void reserved69(); virtual void reserved70(); virtual void reserved71();
+    virtual void reserved72(); virtual void reserved73(); virtual void reserved74(); virtual void reserved75();
+    virtual void reserved76(); virtual int SetMode(const char* name); virtual void reserved78();
+    virtual void reserved79(); virtual void reserved80(); virtual void reserved81();
+    virtual int CanPlaySound(short id);
+    virtual void SoundPlayed(const void* sound, int slot, int distance, int special);
+    virtual int SoundPosition(void** level, LinkVector3* offset, const void* sound); virtual void ResetMode();
 };
 
 inline int CActor::HistoryId() const {
@@ -194,6 +230,7 @@ inline CPathFollower* CActor::PathFollower() const {
 inline void* CActor::KeySequence() const {
     return specialties.IsNull() ? 0 : specialties->keySequence;
 }
+inline LinkCarrier* CActor::Carrier() const { return specialties.IsNull() ? 0 : specialties->carrier; }
 inline LinkTimerCounters* CActor::Counters() const { return specialties.IsNull() ? 0 : specialties->counters; }
 
 // A volume that is a fixed value (channel 0) or follows one of the calculator channels of the level.
@@ -237,12 +274,12 @@ public:
     int videoStream;
     char unknownDC[0x28];
     virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
-    virtual void reserved05(); virtual void reserved06(); virtual void reserved07(); virtual void reserved08();
+    virtual void reserved05(); virtual void reserved06(); virtual void reserved07(); virtual int DefaultSoundDistance();
     virtual void reserved09(); virtual void reserved10(); virtual void reserved11(); virtual void reserved12();
     virtual void reserved13(); virtual void reserved14(); virtual void reserved15(); virtual void reserved16();
     virtual void reserved17(); virtual void reserved18(); virtual void reserved19(); virtual void reserved20();
     virtual void reserved21(); virtual void reserved22(); virtual void reserved23(); virtual void reserved24();
-    virtual void reserved25(); virtual void reserved26(); virtual void reserved27(); virtual void reserved28();
+    virtual void reserved25(); virtual void reserved26(); virtual void reserved27(); virtual unsigned int MaterialBits(int material);
     virtual void reserved29(); virtual void reserved30(); virtual void reserved31(); virtual void reserved32();
     virtual void reserved33(); virtual void reserved34(); virtual void reserved35(); virtual void reserved36();
     virtual void reserved37(); virtual void reserved38(); virtual void reserved39();

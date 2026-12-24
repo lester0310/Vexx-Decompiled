@@ -12874,6 +12874,54 @@
  ],
  "link_event_parameters.o": [
   [
+   "CSounds_UnSuppressSound",
+   "CSounds::UnSuppressSound"
+  ],
+  [
+   "CSoundManager_PauseAll",
+   "CSoundManager::PauseAll"
+  ],
+  [
+   "CSoundManager_ResumeAll",
+   "CSoundManager::ResumeAll"
+  ],
+  [
+   "CSoundInfo_Parse",
+   "CSoundInfo::Parse"
+  ],
+  [
+   "CLinkEventToChangeTimeOfDay_Apply",
+   "CLinkEventToChangeTimeOfDay::Apply"
+  ],
+  [
+   "CGeneralClock_SetDays",
+   "CGeneralClock::SetDays"
+  ],
+  [
+   "CGeneralClock_SetHours",
+   "CGeneralClock::SetHours"
+  ],
+  [
+   "CGeneralClock_SetMinutes",
+   "CGeneralClock::SetMinutes"
+  ],
+  [
+   "CLinkConditional_IsTrue",
+   "CLinkConditional::IsTrue"
+  ],
+  [
+   "CActor_IdText",
+   "CActor::IdText"
+  ],
+  [
+   "CShadowManager_IsCollectingShadows",
+   "CShadowManager::IsCollectingShadows"
+  ],
+  [
+   "CControllerLinkCause_ConditionIsTrue",
+   "CControllerLinkCause::ConditionIsTrue"
+  ],
+  [
    "CEffectSys_Create",
    "CEffectSys::__ct"
   ],
@@ -12900,10 +12948,6 @@
   [
    "Update__18CParticleContainer",
    "CParticleContainer::Update"
-  ],
-  [
-   "IsTrue__16CLinkConditional",
-   "CLinkConditional::IsTrue"
   ],
   [
    "Apply__28CLinkEventToChangeVisibilityPvT1P6CActor",
