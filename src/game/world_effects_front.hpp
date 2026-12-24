@@ -303,8 +303,23 @@ struct Data__g_pMaterialManagerBase {
 struct Data__g_pMaterialManager : Data__g_pMaterialManagerBase {
 
 };
-struct Argument0_fn_801F7768_140Base {
-    char unknown0[608];
+struct SceneActor;
+struct ViewCopy { int words[110]; };
+// The parts of an actor that this unit reads.
+struct SceneActorData {
+    char unknown0[50];
+    unsigned char inverseIsOld;
+    char unknown51[21];
+    float position[3];
+    char unknown84[32];
+    const char* name;
+    int unknown120;
+    SceneActor* parent;
+    char unknown128[200];
+    float inverse[16];
+    char unknown392[216];
+};
+struct Argument0_fn_801F7768_140Base : SceneActorData {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
@@ -401,11 +416,11 @@ struct Argument0_fn_801F7768_140Base {
     virtual void Slot94();
     virtual void Slot95();
     virtual void Slot96();
-    virtual void Slot97();
+    virtual void UpdateInverse(void* parent);
     virtual void Slot98();
     virtual void Slot99();
     virtual void Slot100();
-    virtual void Slot101();
+    virtual void RenderPass(struct SceneActor* camera, int pass);
     virtual void Slot102();
     virtual void Slot103();
     virtual void Slot104();
@@ -414,6 +429,12 @@ struct Argument0_fn_801F7768_140Base {
 };
 struct Argument0_fn_801F7768_140 : Argument0_fn_801F7768_140Base {
 
+};
+struct SceneActor : Argument0_fn_801F7768_140Base {
+    int unknown612;
+    ViewCopy view;
+    inline const struct WorldMatrix& Inverse();
+    inline const ViewCopy& View();
 };
 extern "C" {
 extern Data_lbl_802D1710 lbl_802D1710;
@@ -489,6 +510,14 @@ struct WorldMatrix {
         FloatPair ps[8];
     };
     WorldMatrix() {}
+    void Identity() {
+        m[0][1] = m[0][2] = m[0][3] = m[1][0] = m[1][2] = m[1][3] = m[2][0] = m[2][1] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;
+        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
+    }
+    inline void SetRotation(const struct Vector3& angles);
+    inline void Rotate(const struct Vector3& angles);
+    inline struct Vector3 Transform(const struct Vector3& p) const;
+    inline void Transform(struct Vector3* points, int count) const;
     // Moves by an offset in local space.
     inline void Translate(const struct Vector3& offset);
     WorldMatrix(FloatPair p0, FloatPair p1, FloatPair p2, FloatPair p3, FloatPair p4, FloatPair p5, FloatPair p6, FloatPair p7) {
@@ -1048,6 +1077,113 @@ struct AnimatedTexture {
     int references : 18;
 };
 
+struct EmptyAllocator {};
+struct SortObjects;
+extern "C" {
+void* Refresh__6CActorCFv(const SceneActor*);
+void __ct__4viewFv(void*);
+void fn_8001166C(void*, int);
+void fn_8024443C(struct SortObjects*, const struct EmptyAllocator&);
+void fn_80243F2C(struct SortObjects*, int);
+}
+inline const WorldMatrix& SceneActor::Inverse() {
+    if (inverseIsOld) {
+        UpdateInverse(parent ? Refresh__6CActorCFv(parent) : 0);
+        inverseIsOld = 0;
+    }
+    return *reinterpret_cast<const WorldMatrix*>(inverse);
+}
+inline const ViewCopy& SceneActor::View() {
+    Inverse();
+    return view;
+}
+
+// A view that starts as a copy of the view of a camera.
+struct View : ViewCopy {
+    View() { __ct__4viewFv(this); }
+    ~View() { fn_8001166C(this, 2); }
+};
+
+// A portal to draw: its depth as the key, and its place in the list of portals.
+struct SortObject {
+    int key;
+    int portal;
+};
+struct SortObjects {
+    int allocator;
+    SortObject* first;
+    SortObject* last;
+    SortObject* capacity;
+    SortObjects() { fn_8024443C(this, EmptyAllocator()); }
+    ~SortObjects() { fn_80243F2C(this, 2); }
+    unsigned int size() const { return last - first; }
+    SortObject& operator[](int i) const { return first[i]; }
+};
+struct Portals {
+    int allocator;
+    SceneActor** first;
+    SceneActor** last;
+    unsigned int size() const { return last - first; }
+    bool empty() const { return last <= first; }
+    SceneActor*& operator[](int i) const { return first[i]; }
+};
+struct PortalRenderer {
+    int unknown0[2];
+    Portals* portals;
+    int manager;
+    int unknown16[31];
+    SceneActor* active;
+};
+
+// Chooses the cameras for which an effect is drawn.
+struct CameraFilter {
+    virtual void Slot1();
+    virtual int Accepts(SceneActor* camera);
+};
+struct WarpWave {
+    float angle;
+    float offset;
+    float unknown8[5];
+};
+struct WarpColor { unsigned char r, g, b, a; };
+struct TexCoord { float u, v; };
+// Draws the frame again on a grid that moves like water.
+struct WaterWarp {
+    int unknown0[2];
+    unsigned int state;
+    Portals cameras;
+    int unknown24;
+    CameraFilter* filter;
+    int unknown32;
+    int columns;
+    int rows;
+    int pointColumns;
+    int pointRows;
+    int unknown52;
+    float margin;
+    int numTriangles;
+    WarpWave* waves;
+    int unknown68[2];
+    Vector3* points;
+    TexCoord* uvs;
+    WarpColor* colors;
+    Vector3* vertices;
+    TexCoord* vertexUvs;
+    WarpColor* vertexColors;
+    unsigned char r, g, b;
+};
+struct ScreenBitmap {
+    int unknown0;
+    struct { int unknown0; short width, height; }* image;
+    char unknown8[8];
+    short width;
+    short height;
+    char unknown20[11];
+    unsigned char hasImage;
+    int Width() const { return hasImage ? image->width : width; }
+    int Height() const { return hasImage ? image->height : height; }
+};
+
 // Lines with two textures, in batches of one material.
 struct RibbonVertex {
     int unknown0;
@@ -1122,6 +1258,34 @@ extern CacheManager* lbl_802A7E48;
 extern int lbl_802A7E50;
 extern int lbl_802A7E54;
 extern float lbl_802A7E68;
+extern int lbl_802A7E38;
+int fn_801F6988(FrameStore*, int, int, int, int, int);
+void GetViewport__C4viewRiN31(const void*, int&, int&, int&, int&);
+void fn_80243FC8(struct SortObjects*, int);
+void fn_80244464(struct SortObjects*, const struct SortObject&);
+void fn_80244404(struct SortObjects*);
+void fn_800E6FFC(void*, struct SortObjects&);
+void fn_800E7B84(int);
+void fn_800E7B98(int);
+int fn_800E75C4(SceneActor*);
+int fn_800E7664(SceneActor*);
+int fn_800E3998(SceneActor*, SceneActor*);
+void fn_800E3468(SceneActor*, SceneActor*, int);
+void fn_800E35E8(SceneActor*, SceneActor*, int);
+void fn_800E7464(SceneActor*, SceneActor*, int);
+void fn_8007E588(struct WaterWarp*);
+void fn_8002E6E8(int);
+void fn_8002CE7C(const void*, int);
+void fn_8002A56C(int);
+void fn_8002A29C(int, int, int, int, int, int);
+void fn_8002E50C(int, int, int, int);
+void fn_8002DCE4(int, int);
+void fn_801F4F64(struct WaterWarp*, float, float, float, float, float, float, float, float);
+void x_sincos__FfRfRf(float, float&, float&);
+void ENG_Get2DClipArea(int&, int&, int&, int&);
+void fn_8000601C(int, int, int, int);
+void fn_80013DC0(int, void*, void*, void*, int, int);
+WorldMatrix fn_802213BC(const WorldMatrix&, const WorldMatrix&);
 float x_sqrt__Ff(float);
 extern int lbl_802A7E6C;
 float x_pow__Fff(float, float);
@@ -1330,6 +1494,46 @@ inline float LineDistance(const Vector3& point, const Vector3& start, const Vect
     return offset.Dot(offset);
 }
 
+inline void WorldMatrix::SetRotation(const Vector3& angles) {
+    float sx, cx, sy, cy, sz, cz;
+    x_sincos__FfRfRf(angles.x, sx, cx);
+    x_sincos__FfRfRf(angles.y, sy, cy);
+    x_sincos__FfRfRf(angles.z, sz, cz);
+    float sxsz = sx * sz;
+    float sxcz = sx * cz;
+    m[0][0] = cy * cz + sy * sxsz;
+    m[0][1] = cx * sz;
+    m[0][2] = cy * sxsz - sy * cz;
+    m[1][0] = sy * sxcz - sz * cy;
+    m[1][1] = cx * cz;
+    m[1][2] = sy * sz + sxcz * cy;
+    m[2][0] = cx * sy;
+    m[2][1] = -sx;
+    m[2][2] = cx * cy;
+    m[0][3] = m[1][3] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;
+    m[3][3] = 1.0f;
+}
+inline void WorldMatrix::Rotate(const Vector3& angles) {
+    WorldMatrix rotation;
+    rotation.SetRotation(angles);
+    *this = fn_802213BC(rotation, *this);
+}
+inline Vector3 WorldMatrix::Transform(const Vector3& p) const {
+    return Vector3(m[0][0] * p.x + m[1][0] * p.y + m[2][0] * p.z + m[3][0],
+                   m[0][1] * p.x + m[1][1] * p.y + m[2][1] * p.z + m[3][1],
+                   m[0][2] * p.x + m[1][2] * p.y + m[2][2] * p.z + m[3][2]);
+}
+inline void WorldMatrix::Transform(Vector3* points, int count) const {
+    for (int i = 0; i < count; i++) {
+        float x = points[i].x;
+        float y = points[i].y;
+        float z = points[i].z;
+        points[i].x = m[0][0] * x + m[1][0] * y + m[2][0] * z + m[3][0];
+        points[i].y = m[0][1] * x + m[1][1] * y + m[2][1] * z + m[3][1];
+        points[i].z = m[0][2] * x + m[1][2] * y + m[2][2] * z + m[3][2];
+    }
+}
+
 inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {
     MeshMaterials& materials = self->materials;
     if (subset && subset->hidden >= 0) {
@@ -1380,6 +1584,19 @@ inline void FreeFrameTexture(FrameTexture*& texture) {
 inline void* GetColorPixels(FrameStore* self) {
     if (!self->color) fn_801F5BC8(self);
     if (self->color) return self->color->pixels;
+    return 0;
+}
+
+inline void* GetColorTexture(FrameStore* self) {
+    if (!self->color) fn_801F5BC8(self);
+    if (self->color) return self->color->object;
+    return 0;
+}
+
+// The second texture object, for a frame of half the size.
+inline void* GetHalfColorTexture(FrameStore* self) {
+    if (!self->color) fn_801F5BC8(self);
+    if (self->color) return self->color->halfObject;
     return 0;
 }
 
