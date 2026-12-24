@@ -1,6 +1,60 @@
 // Vexx (GJXP51) - Span Area 3: engine_audio_render_context_suite
 // Range: 0x80246370 - 0x8024F6EC (37756 bytes, 294 functions)
 
+#include "game/x_vector.hpp"
+
+typedef x_std::vector<int> IntVector;  // elements of 4 bytes
+struct Item16 { int a, b, c, d; };
+struct Vector3 {
+    float x, y, z;
+    Vector3() { x = y = z = 0.0f; }
+};
+struct VectorPair { Vector3 first, second; };
+class InPlace;
+inline void* operator new(unsigned int, InPlace* place) { return place; }
+struct ListLink { ListLink* next; ListLink* previous; };
+struct ItemList {
+    int words[2];
+    ListLink root;       // 8
+    unsigned int count;  // 16
+};
+struct ListPosition {
+    ListLink* position;
+    ListPosition(ListLink* link) : position(link) {}
+};
+
+// Objects that the accessors below read and write. Only the offsets, sizes and kinds of the fields are known.
+struct Object1 {
+    char unknown0[52];
+    int field52;
+    char unknown56[8];
+    int field64;
+    int field68;
+    float field72;
+    float field76;
+    float field80;
+    unsigned int field84;
+    int field88;
+    unsigned short field92;
+};
+struct Object2 {
+    char unknown0[64];
+    float field64;
+    float field68;
+    int field72;
+    unsigned short field76;
+};
+struct Object3 {
+    int field0;
+    unsigned short field4;
+    char unknown6[58];
+    int field64;
+    int field68;
+    float field72;
+    float field76;
+    unsigned int field80;
+};
+
 class CPlayerObject {
 public:
     void SpeedUsedToDetermineWalkingMode();
@@ -19,8 +73,7 @@ void fn_80246370() {
 
 extern "C" {
 // 0x8024640C (40 bytes): fn_8024640C
-void fn_8024640C() {
-}
+IntVector* fn_8024640C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -37,8 +90,7 @@ void fn_802464D0() {
 
 extern "C" {
 // 0x80246548 (40 bytes): fn_80246548
-void fn_80246548() {
-}
+IntVector* fn_80246548(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -55,8 +107,7 @@ void fn_8024660C() {
 
 extern "C" {
 // 0x80246730 (40 bytes): fn_80246730
-void fn_80246730() {
-}
+IntVector* fn_80246730(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -73,8 +124,7 @@ void fn_802467C8() {
 
 extern "C" {
 // 0x8024685C (16 bytes): fn_8024685C
-void fn_8024685C() {
-}
+void fn_8024685C(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -91,8 +141,7 @@ void fn_80246BFC() {
 
 extern "C" {
 // 0x80246CAC (40 bytes): fn_80246CAC
-void fn_80246CAC() {
-}
+IntVector* fn_80246CAC(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -115,8 +164,7 @@ void fn_80247100() {
 
 extern "C" {
 // 0x802471B0 (40 bytes): fn_802471B0
-void fn_802471B0() {
-}
+IntVector* fn_802471B0(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -145,8 +193,7 @@ void fn_80247258() {
 
 extern "C" {
 // 0x802473E8 (40 bytes): fn_802473E8
-void fn_802473E8() {
-}
+IntVector* fn_802473E8(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -175,14 +222,12 @@ void fn_802475EC() {
 
 extern "C" {
 // 0x8024765C (40 bytes): fn_8024765C
-void fn_8024765C() {
-}
+IntVector* fn_8024765C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x80247684 (16 bytes): fn_80247684
-void fn_80247684() {
-}
+void fn_80247684(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -199,7 +244,12 @@ void fn_80247728() {
 
 extern "C" {
 // 0x8024772C (40 bytes): fn_8024772C
-void fn_8024772C() {
+struct LocalRecord { int words[8]; };
+void fn_80247754(LocalRecord* record);
+int fn_8024772C() {
+    LocalRecord record;
+    fn_80247754(&record);
+    return 4;
 }
 }
 
@@ -217,7 +267,9 @@ void fn_80247758() {
 
 extern "C" {
 // 0x802477C8 (32 bytes): fn_802477C8
-void fn_802477C8() {
+void fn_802477C8(int* first, int* last, const int& value) {
+    for (; first != last; ++first)
+        *first = value;
 }
 }
 
@@ -247,8 +299,7 @@ void fn_80247928() {
 
 extern "C" {
 // 0x80247998 (44 bytes): fn_80247998
-void fn_80247998() {
-}
+VectorPair* fn_80247998(VectorPair* self) { return new (reinterpret_cast<InPlace*>(self)) VectorPair; }
 }
 
 extern "C" {
@@ -289,14 +340,12 @@ void fn_80247C40() {
 
 extern "C" {
 // 0x80247CB0 (40 bytes): fn_80247CB0
-void fn_80247CB0() {
-}
+IntVector* fn_80247CB0(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x80247CD8 (16 bytes): fn_80247CD8
-void fn_80247CD8() {
-}
+void fn_80247CD8(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -343,8 +392,7 @@ void fn_802483BC() {
 
 extern "C" {
 // 0x80248448 (40 bytes): fn_80248448
-void fn_80248448() {
-}
+IntVector* fn_80248448(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -355,8 +403,7 @@ void fn_80248470() {
 
 extern "C" {
 // 0x802484DC (40 bytes): fn_802484DC
-void fn_802484DC() {
-}
+IntVector* fn_802484DC(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -391,8 +438,7 @@ void fn_802489BC() {
 
 extern "C" {
 // 0x80248A38 (40 bytes): fn_80248A38
-void fn_80248A38() {
-}
+IntVector* fn_80248A38(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -403,14 +449,13 @@ void fn_80248A60() {
 
 extern "C" {
 // 0x80248AA8 (32 bytes): fn_80248AA8
-void fn_80248AA8() {
-}
+void* Find__20CNamedItemSearchTreeFPCc(void* self, const char* name);
+void* fn_80248AA8(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
 }
 
 extern "C" {
 // 0x80248AC8 (32 bytes): fn_80248AC8
-void fn_80248AC8() {
-}
+void* fn_80248AC8(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
 }
 
 extern "C" {
@@ -427,8 +472,7 @@ void fn_80248B94() {
 
 extern "C" {
 // 0x80248BD8 (32 bytes): fn_80248BD8
-void fn_80248BD8() {
-}
+void* fn_80248BD8(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
 }
 
 extern "C" {
@@ -445,8 +489,7 @@ void fn_80248C18() {
 
 extern "C" {
 // 0x80248C64 (40 bytes): fn_80248C64
-void fn_80248C64() {
-}
+void fn_80248C64(void* argument, void (*const* function)(void*)) { (*function)(argument); }
 }
 
 extern "C" {
@@ -463,14 +506,12 @@ void fn_80248D28() {
 
 extern "C" {
 // 0x80248E4C (40 bytes): fn_80248E4C
-void fn_80248E4C() {
-}
+IntVector* fn_80248E4C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x80248E74 (16 bytes): fn_80248E74
-void fn_80248E74() {
-}
+void fn_80248E74(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -499,8 +540,7 @@ void fn_80249068() {
 
 extern "C" {
 // 0x802490F0 (40 bytes): fn_802490F0
-void fn_802490F0() {
-}
+IntVector* fn_802490F0(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -515,8 +555,7 @@ void CPlayerObject::SpeedUsedToDetermineWalkingMode() {
 
 extern "C" {
 // 0x8024918C (12 bytes): fn_8024918C
-void fn_8024918C() {
-}
+ListPosition fn_8024918C(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
@@ -575,14 +614,12 @@ void fn_8024AD00() {
 
 extern "C" {
 // 0x8024ADA8 (16 bytes): fn_8024ADA8
-void fn_8024ADA8() {
-}
+ListPosition fn_8024ADA8(ItemList* self) { return ListPosition(self->root.next); }
 }
 
 extern "C" {
 // 0x8024ADB8 (12 bytes): fn_8024ADB8
-void fn_8024ADB8() {
-}
+ListPosition fn_8024ADB8(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
@@ -599,14 +636,12 @@ void fn_8024AE60() {
 
 extern "C" {
 // 0x8024AEEC (16 bytes): fn_8024AEEC
-void fn_8024AEEC() {
-}
+ListPosition fn_8024AEEC(ItemList* self) { return ListPosition(self->root.next); }
 }
 
 extern "C" {
 // 0x8024AEFC (12 bytes): fn_8024AEFC
-void fn_8024AEFC() {
-}
+ListPosition fn_8024AEFC(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
@@ -647,8 +682,7 @@ void fn_8024B450() {
 
 extern "C" {
 // 0x8024B4D8 (40 bytes): fn_8024B4D8
-void fn_8024B4D8() {
-}
+IntVector* fn_8024B4D8(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -671,14 +705,12 @@ void fn_8024B608() {
 
 extern "C" {
 // 0x8024B72C (40 bytes): fn_8024B72C
-void fn_8024B72C() {
-}
+IntVector* fn_8024B72C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024B754 (16 bytes): fn_8024B754
-void fn_8024B754() {
-}
+void fn_8024B754(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -725,14 +757,12 @@ void fn_8024BAB4() {
 
 extern "C" {
 // 0x8024BB20 (40 bytes): fn_8024BB20
-void fn_8024BB20() {
-}
+IntVector* fn_8024BB20(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024BB48 (16 bytes): fn_8024BB48
-void fn_8024BB48() {
-}
+void fn_8024BB48(x_std::vector<Item16>* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -749,8 +779,7 @@ void fn_8024BB5C() {
 
 extern "C" {
 // 0x8024BEA4 (16 bytes): fn_8024BEA4
-void fn_8024BEA4() {
-}
+void fn_8024BEA4(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
@@ -809,8 +838,7 @@ void fn_8024C43C() {
 
 extern "C" {
 // 0x8024C4B4 (16 bytes): fn_8024C4B4
-void fn_8024C4B4() {
-}
+int fn_8024C4B4(const ItemList* self) { return self->count == 0; }
 }
 
 extern "C" {
@@ -827,14 +855,12 @@ void fn_8024C558() {
 
 extern "C" {
 // 0x8024C600 (16 bytes): fn_8024C600
-void fn_8024C600() {
-}
+ListPosition fn_8024C600(ItemList* self) { return ListPosition(self->root.next); }
 }
 
 extern "C" {
 // 0x8024C610 (12 bytes): fn_8024C610
-void fn_8024C610() {
-}
+ListPosition fn_8024C610(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
@@ -857,8 +883,7 @@ void fn_8024C6E4() {
 
 extern "C" {
 // 0x8024C770 (8 bytes): fn_8024C770
-void fn_8024C770() {
-}
+unsigned int fn_8024C770(const ItemList* self) { return self->count; }
 }
 
 extern "C" {
@@ -903,8 +928,7 @@ void fn_8024CE78() {
 
 extern "C" {
 // 0x8024CEAC (8 bytes): fn_8024CEAC
-void fn_8024CEAC() {
-}
+int fn_8024CEAC() { return 52; }
 }
 
 extern "C" {
@@ -915,26 +939,22 @@ void fn_8024CEB4() {
 
 extern "C" {
 // 0x8024CF2C (8 bytes): fn_8024CF2C
-void fn_8024CF2C() {
-}
+int fn_8024CF2C() { return 52; }
 }
 
 extern "C" {
 // 0x8024CF34 (8 bytes): fn_8024CF34
-void fn_8024CF34() {
-}
+int fn_8024CF34(const Object1* self) { return self->field52; }
 }
 
 extern "C" {
 // 0x8024CF3C (8 bytes): fn_8024CF3C
-void fn_8024CF3C() {
-}
+void fn_8024CF3C(Object1* self, int value) { self->field52 = value; }
 }
 
 extern "C" {
 // 0x8024CF44 (8 bytes): fn_8024CF44
-void fn_8024CF44() {
-}
+int fn_8024CF44() { return 0; }
 }
 
 extern "C" {
@@ -945,8 +965,7 @@ void fn_8024CF4C() {
 
 extern "C" {
 // 0x8024CF50 (8 bytes): fn_8024CF50
-void fn_8024CF50() {
-}
+int fn_8024CF50() { return 0; }
 }
 
 extern "C" {
@@ -957,8 +976,7 @@ void fn_8024CF58() {
 
 extern "C" {
 // 0x8024CF5C (8 bytes): fn_8024CF5C
-void fn_8024CF5C() {
-}
+int fn_8024CF5C() { return 0; }
 }
 
 extern "C" {
@@ -969,8 +987,7 @@ void fn_8024CF64() {
 
 extern "C" {
 // 0x8024CF68 (12 bytes): fn_8024CF68
-void fn_8024CF68() {
-}
+float fn_8024CF68() { return 0.0f; }
 }
 
 extern "C" {
@@ -981,8 +998,7 @@ void fn_8024CF74() {
 
 extern "C" {
 // 0x8024CF78 (12 bytes): fn_8024CF78
-void fn_8024CF78() {
-}
+float fn_8024CF78() { return 0.0f; }
 }
 
 extern "C" {
@@ -993,8 +1009,7 @@ void fn_8024CF84() {
 
 extern "C" {
 // 0x8024CF88 (12 bytes): fn_8024CF88
-void fn_8024CF88() {
-}
+float fn_8024CF88() { return 0.0f; }
 }
 
 extern "C" {
@@ -1005,8 +1020,7 @@ void fn_8024CF94() {
 
 extern "C" {
 // 0x8024CF98 (12 bytes): fn_8024CF98
-void fn_8024CF98() {
-}
+float fn_8024CF98() { return 0.0f; }
 }
 
 extern "C" {
@@ -1017,8 +1031,7 @@ void fn_8024CFA4() {
 
 extern "C" {
 // 0x8024CFA8 (8 bytes): fn_8024CFA8
-void fn_8024CFA8() {
-}
+int fn_8024CFA8() { return 1; }
 }
 
 extern "C" {
@@ -1029,8 +1042,7 @@ void fn_8024CFB0() {
 
 extern "C" {
 // 0x8024CFB4 (12 bytes): fn_8024CFB4
-void fn_8024CFB4() {
-}
+float fn_8024CFB4() { return 0.0f; }
 }
 
 extern "C" {
@@ -1041,8 +1053,7 @@ void fn_8024CFC0() {
 
 extern "C" {
 // 0x8024CFC4 (12 bytes): fn_8024CFC4
-void fn_8024CFC4() {
-}
+float fn_8024CFC4() { return 0.0f; }
 }
 
 extern "C" {
@@ -1053,8 +1064,7 @@ void fn_8024CFD0() {
 
 extern "C" {
 // 0x8024CFD4 (12 bytes): fn_8024CFD4
-void fn_8024CFD4() {
-}
+float fn_8024CFD4() { return 1.0f; }
 }
 
 extern "C" {
@@ -1065,8 +1075,7 @@ void fn_8024CFE0() {
 
 extern "C" {
 // 0x8024CFE4 (12 bytes): fn_8024CFE4
-void fn_8024CFE4() {
-}
+float fn_8024CFE4() { return 0.0f; }
 }
 
 extern "C" {
@@ -1077,8 +1086,7 @@ void fn_8024CFF0() {
 
 extern "C" {
 // 0x8024CFF4 (12 bytes): fn_8024CFF4
-void fn_8024CFF4() {
-}
+float fn_8024CFF4() { return 0.0f; }
 }
 
 extern "C" {
@@ -1089,8 +1097,7 @@ void fn_8024D000() {
 
 extern "C" {
 // 0x8024D004 (8 bytes): fn_8024D004
-void fn_8024D004() {
-}
+int fn_8024D004() { return 0; }
 }
 
 extern "C" {
@@ -1101,14 +1108,12 @@ void fn_8024D00C() {
 
 extern "C" {
 // 0x8024D010 (8 bytes): fn_8024D010
-void fn_8024D010() {
-}
+int fn_8024D010() { return 0; }
 }
 
 extern "C" {
 // 0x8024D018 (8 bytes): fn_8024D018
-void fn_8024D018() {
-}
+int fn_8024D018() { return 0; }
 }
 
 extern "C" {
@@ -1119,8 +1124,7 @@ void fn_8024D020() {
 
 extern "C" {
 // 0x8024D024 (8 bytes): fn_8024D024
-void fn_8024D024() {
-}
+int fn_8024D024() { return 0; }
 }
 
 extern "C" {
@@ -1131,8 +1135,7 @@ void fn_8024D02C() {
 
 extern "C" {
 // 0x8024D030 (8 bytes): fn_8024D030
-void fn_8024D030() {
-}
+int fn_8024D030() { return 0; }
 }
 
 extern "C" {
@@ -1143,8 +1146,7 @@ void fn_8024D038() {
 
 extern "C" {
 // 0x8024D03C (8 bytes): fn_8024D03C
-void fn_8024D03C() {
-}
+int fn_8024D03C() { return 0; }
 }
 
 extern "C" {
@@ -1155,8 +1157,7 @@ void fn_8024D044() {
 
 extern "C" {
 // 0x8024D048 (8 bytes): fn_8024D048
-void fn_8024D048() {
-}
+int fn_8024D048() { return 0; }
 }
 
 extern "C" {
@@ -1173,104 +1174,87 @@ void fn_8024D0C8() {
 
 extern "C" {
 // 0x8024D114 (8 bytes): fn_8024D114
-void fn_8024D114() {
-}
+int fn_8024D114(const Object1* self) { return self->field64; }
 }
 
 extern "C" {
 // 0x8024D11C (8 bytes): fn_8024D11C
-void fn_8024D11C() {
-}
+void fn_8024D11C(Object1* self, int value) { self->field64 = value; }
 }
 
 extern "C" {
 // 0x8024D124 (8 bytes): fn_8024D124
-void fn_8024D124() {
-}
+int fn_8024D124(const Object1* self) { return self->field68; }
 }
 
 extern "C" {
 // 0x8024D12C (8 bytes): fn_8024D12C
-void fn_8024D12C() {
-}
+void fn_8024D12C(Object1* self, int value) { self->field68 = value; }
 }
 
 extern "C" {
 // 0x8024D134 (8 bytes): fn_8024D134
-void fn_8024D134() {
-}
+float fn_8024D134(const Object1* self) { return self->field72; }
 }
 
 extern "C" {
 // 0x8024D13C (8 bytes): fn_8024D13C
-void fn_8024D13C() {
-}
+void fn_8024D13C(Object1* self, float value) { self->field72 = value; }
 }
 
 extern "C" {
 // 0x8024D144 (8 bytes): fn_8024D144
-void fn_8024D144() {
-}
+float fn_8024D144(const Object1* self) { return self->field76; }
 }
 
 extern "C" {
 // 0x8024D14C (8 bytes): fn_8024D14C
-void fn_8024D14C() {
-}
+float fn_8024D14C(const Object1* self) { return self->field80; }
 }
 
 extern "C" {
 // 0x8024D154 (8 bytes): fn_8024D154
-void fn_8024D154() {
-}
+unsigned int fn_8024D154(const Object1* self) { return self->field84 & 0xFF; }
 }
 
 extern "C" {
 // 0x8024D15C (8 bytes): fn_8024D15C
-void fn_8024D15C() {
-}
+unsigned int fn_8024D15C(const Object1* self) { return self->field84; }
 }
 
 extern "C" {
 // 0x8024D164 (24 bytes): fn_8024D164
-void fn_8024D164() {
-}
+void fn_8024D164(Object1* self, unsigned int value) { self->field84 = (self->field84 & ~0xFF) | (value & 0xFF); }
 }
 
 extern "C" {
 // 0x8024D17C (8 bytes): fn_8024D17C
-void fn_8024D17C() {
-}
+unsigned int fn_8024D17C(const Object1* self) { return (self->field84 >> 8) & 0xFF; }
 }
 
 extern "C" {
 // 0x8024D184 (24 bytes): fn_8024D184
-void fn_8024D184() {
-}
+void fn_8024D184(Object1* self, unsigned int value) { self->field84 = (self->field84 & ~0xFF00) | ((value & 0xFF) << 8); }
 }
 
 extern "C" {
 // 0x8024D19C (8 bytes): fn_8024D19C
-void fn_8024D19C() {
-}
+int fn_8024D19C(const Object1* self) { return self->field88; }
 }
 
 extern "C" {
 // 0x8024D1A4 (8 bytes): fn_8024D1A4
-void fn_8024D1A4() {
-}
+void fn_8024D1A4(Object1* self, int value) { self->field88 = value; }
 }
 
 extern "C" {
 // 0x8024D1AC (8 bytes): fn_8024D1AC
-void fn_8024D1AC() {
-}
+unsigned short fn_8024D1AC(const Object1* self) { return self->field92; }
 }
 
 extern "C" {
 // 0x8024D1B4 (8 bytes): fn_8024D1B4
-void fn_8024D1B4() {
-}
+void fn_8024D1B4(Object1* self, unsigned short value) { self->field92 = value; }
 }
 
 extern "C" {
@@ -1287,38 +1271,32 @@ void fn_8024D234() {
 
 extern "C" {
 // 0x8024D280 (8 bytes): fn_8024D280
-void fn_8024D280() {
-}
+float fn_8024D280(const Object2* self) { return self->field64; }
 }
 
 extern "C" {
 // 0x8024D288 (8 bytes): fn_8024D288
-void fn_8024D288() {
-}
+float fn_8024D288(const Object2* self) { return self->field68; }
 }
 
 extern "C" {
 // 0x8024D290 (8 bytes): fn_8024D290
-void fn_8024D290() {
-}
+int fn_8024D290(const Object2* self) { return self->field72; }
 }
 
 extern "C" {
 // 0x8024D298 (8 bytes): fn_8024D298
-void fn_8024D298() {
-}
+void fn_8024D298(Object2* self, int value) { self->field72 = value; }
 }
 
 extern "C" {
 // 0x8024D2A0 (8 bytes): fn_8024D2A0
-void fn_8024D2A0() {
-}
+unsigned short fn_8024D2A0(const Object2* self) { return self->field76; }
 }
 
 extern "C" {
 // 0x8024D2A8 (8 bytes): fn_8024D2A8
-void fn_8024D2A8() {
-}
+void fn_8024D2A8(Object2* self, unsigned short value) { self->field76 = value; }
 }
 
 extern "C" {
@@ -1329,8 +1307,7 @@ void fn_8024D2B0() {
 
 extern "C" {
 // 0x8024D328 (8 bytes): fn_8024D328
-void fn_8024D328() {
-}
+int fn_8024D328() { return 64; }
 }
 
 extern "C" {
@@ -1341,86 +1318,72 @@ void fn_8024D330() {
 
 extern "C" {
 // 0x8024D3A8 (8 bytes): fn_8024D3A8
-void fn_8024D3A8() {
-}
+int fn_8024D3A8() { return 72; }
 }
 
 extern "C" {
 // 0x8024D3B0 (8 bytes): fn_8024D3B0
-void fn_8024D3B0() {
-}
+int fn_8024D3B0(const Object3* self) { return self->field64; }
 }
 
 extern "C" {
 // 0x8024D3B8 (8 bytes): fn_8024D3B8
-void fn_8024D3B8() {
-}
+int fn_8024D3B8(const Object3* self) { return self->field68; }
 }
 
 extern "C" {
 // 0x8024D3C0 (8 bytes): fn_8024D3C0
-void fn_8024D3C0() {
-}
+float fn_8024D3C0(const Object3* self) { return self->field72; }
 }
 
 extern "C" {
 // 0x8024D3C8 (8 bytes): fn_8024D3C8
-void fn_8024D3C8() {
-}
+float fn_8024D3C8(const Object3* self) { return self->field76; }
 }
 
 extern "C" {
 // 0x8024D3D0 (8 bytes): fn_8024D3D0
-void fn_8024D3D0() {
-}
+void fn_8024D3D0(Object3* self, int value) { self->field64 = value; }
 }
 
 extern "C" {
 // 0x8024D3D8 (8 bytes): fn_8024D3D8
-void fn_8024D3D8() {
-}
+void fn_8024D3D8(Object3* self, int value) { self->field68 = value; }
 }
 
 extern "C" {
 // 0x8024D3E0 (8 bytes): fn_8024D3E0
-void fn_8024D3E0() {
-}
+void fn_8024D3E0(Object3* self, float value) { self->field72 = value; }
 }
 
 extern "C" {
 // 0x8024D3E8 (8 bytes): fn_8024D3E8
-void fn_8024D3E8() {
-}
+void fn_8024D3E8(Object3* self, float value) { self->field76 = value; }
 }
 
 extern "C" {
 // 0x8024D3F0 (8 bytes): fn_8024D3F0
-void fn_8024D3F0() {
-}
+unsigned int fn_8024D3F0(const Object3* self) { return self->field80 & 0xFF; }
 }
 
 extern "C" {
 // 0x8024D3F8 (8 bytes): fn_8024D3F8
-void fn_8024D3F8() {
-}
+unsigned int fn_8024D3F8(const Object3* self) { return self->field80; }
 }
 
 extern "C" {
 // 0x8024D400 (24 bytes): fn_8024D400
-void fn_8024D400() {
-}
+void fn_8024D400(Object3* self, unsigned int value) { self->field80 = (self->field80 & ~0xFF) | (value & 0xFF); }
 }
 
 extern "C" {
 // 0x8024D418 (8 bytes): fn_8024D418
-void fn_8024D418() {
-}
+unsigned int fn_8024D418(const Object3* self) { return (self->field80 >> 8) & 0xFF; }
 }
 
 extern "C" {
 // 0x8024D420 (24 bytes): fn_8024D420
-void fn_8024D420() {
-}
+void fn_8024D420(Object3* self, unsigned int value) { self->field80 = (self->field80 & ~0xFF00) | ((value & 0xFF) << 8); }
 }
 
 extern "C" {
@@ -1431,8 +1394,7 @@ void fn_8024D438() {
 
 extern "C" {
 // 0x8024D46C (8 bytes): fn_8024D46C
-void fn_8024D46C() {
-}
+int fn_8024D46C() { return 60; }
 }
 
 extern "C" {
@@ -1485,8 +1447,7 @@ void fn_8024DEBC() {
 
 extern "C" {
 // 0x8024E24C (40 bytes): fn_8024E24C
-void fn_8024E24C() {
-}
+IntVector* fn_8024E24C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -1497,14 +1458,12 @@ void fn_8024E274() {
 
 extern "C" {
 // 0x8024E2E0 (40 bytes): fn_8024E2E0
-void fn_8024E2E0() {
-}
+IntVector* fn_8024E2E0(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024E308 (40 bytes): fn_8024E308
-void fn_8024E308() {
-}
+IntVector* fn_8024E308(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -1515,8 +1474,7 @@ void fn_8024E330() {
 
 extern "C" {
 // 0x8024E39C (40 bytes): fn_8024E39C
-void fn_8024E39C() {
-}
+IntVector* fn_8024E39C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -1527,8 +1485,7 @@ void fn_8024E3C4() {
 
 extern "C" {
 // 0x8024E430 (40 bytes): fn_8024E430
-void fn_8024E430() {
-}
+IntVector* fn_8024E430(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -1545,14 +1502,12 @@ void fn_8024E4F4() {
 
 extern "C" {
 // 0x8024E544 (8 bytes): fn_8024E544
-void fn_8024E544() {
-}
+void fn_8024E544(Object3* self, int value) { self->field0 = value; }
 }
 
 extern "C" {
 // 0x8024E54C (8 bytes): fn_8024E54C
-void fn_8024E54C() {
-}
+void fn_8024E54C(Object3* self, unsigned short value) { self->field4 = value; }
 }
 
 extern "C" {
@@ -1605,8 +1560,7 @@ void fn_8024ECD8() {
 
 extern "C" {
 // 0x8024EDFC (32 bytes): fn_8024EDFC
-void fn_8024EDFC() {
-}
+void* fn_8024EDFC(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
 }
 
 extern "C" {
@@ -1623,19 +1577,22 @@ void get__17safe_ptrCFv() {
 
 extern "C" {
 // 0x8024EEDC (40 bytes): fn_8024EEDC
-void fn_8024EEDC() {
-}
+IntVector* fn_8024EEDC(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024EF04 (32 bytes): fn_8024EF04
-void fn_8024EF04() {
+void fn_8024EF04(int* first, int* last, const int& value) {
+    for (; first != last; ++first)
+        *first = value;
 }
 }
 
 extern "C" {
 // 0x8024EF24 (32 bytes): fn_8024EF24
-void fn_8024EF24() {
+void fn_8024EF24(int* first, int* last, const int& value) {
+    for (; first != last; ++first)
+        *first = value;
 }
 }
 
@@ -1701,8 +1658,7 @@ void fn_8024F1EC() {
 
 extern "C" {
 // 0x8024F230 (32 bytes): fn_8024F230
-void fn_8024F230() {
-}
+void* fn_8024F230(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
 }
 
 extern "C" {
@@ -1719,8 +1675,7 @@ void fn_8024F284() {
 
 extern "C" {
 // 0x8024F2C8 (40 bytes): fn_8024F2C8
-void fn_8024F2C8() {
-}
+IntVector* fn_8024F2C8(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -1743,8 +1698,7 @@ void fn_8024F3F8() {
 
 extern "C" {
 // 0x8024F51C (40 bytes): fn_8024F51C
-void fn_8024F51C() {
-}
+IntVector* fn_8024F51C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -1755,8 +1709,7 @@ void fn_8024F544() {
 
 extern "C" {
 // 0x8024F5B4 (16 bytes): fn_8024F5B4
-void fn_8024F5B4() {
-}
+void fn_8024F5B4(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {
