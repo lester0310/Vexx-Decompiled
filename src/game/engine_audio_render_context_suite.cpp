@@ -13,14 +13,113 @@ struct VectorPair { Vector3 first, second; };
 class InPlace;
 inline void* operator new(unsigned int, InPlace* place) { return place; }
 struct ListLink { ListLink* next; ListLink* previous; };
+struct Item4 { int a; };
+struct Item8 { int a, b; };
+struct Item12 { int a[3]; };
+struct Item24 { int a[6]; };
+struct Item36 { int a[9]; };
+class CGameClassAllocator {
+public:
+    static void operator delete(void* memory);
+};
+extern "C" void __builtin_delete(void* memory);
+
+struct ListPosition;
+struct IntNode : ListLink { int value; };
 struct ItemList {
     int words[2];
     ListLink root;       // 8
     unsigned int count;  // 16
+
+    IntNode* newNode(const int& value) {
+        IntNode* node;
+        if (!x_std::x_std_allocator_function)
+            node = static_cast<IntNode*>(x_std_allocate(sizeof(IntNode)));
+        else
+            node = static_cast<IntNode*>(x_std::x_std_allocator_function(sizeof(IntNode)));
+        new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) int(value);
+        return node;
+    }
+    void link(ListLink* node, ListLink* place) {
+        ListLink* previous = place->previous;
+        previous->next = node;
+        node->previous = previous;
+        place->previous = node;
+        node->next = place;
+        ++count;
+    }
+    void unlink(ListLink* entry) {
+        ListLink* next = entry->next;
+        ListLink* previous = entry->previous;
+        next->previous = previous;
+        previous->next = next;
+        --count;
+        x_std::deallocate(entry);
+    }
+    void clear() {
+        while (count != 0) {
+            ListLink* entry = root.next;
+            if (entry != &root)
+                unlink(entry);
+        }
+    }
+    void pushBack(const int& value) { link(newNode(value), &root); }
+    ListLink* insert(ListLink* place, const int& value) {
+        IntNode* node = newNode(value);
+        link(node, place);
+        return node;
+    }
+    ListPosition erase(ListPosition position);
 };
 struct ListPosition {
     ListLink* position;
     ListPosition(ListLink* link) : position(link) {}
+};
+inline ListPosition ItemList::erase(ListPosition position) {
+    ListLink* place = position.position;
+    ListLink* entry = place;
+    if (entry != &root) {
+        place = place->next;
+        unlink(entry);
+    }
+    return ListPosition(place);
+}
+struct ListAnchor {
+    x_std::allocator alloc;
+    void* next;
+    void* previous;
+    ListAnchor(const x_std::allocator& source) : alloc(source), next(0), previous(0) {}
+};
+struct ListHeader {
+    int word0;
+    ListAnchor anchor;   // 4
+    unsigned int count;  // 16
+    ListHeader(const x_std::allocator& source) : anchor(source) {
+        anchor.next = &anchor.next;
+        anchor.previous = &anchor.next;
+        count = 0;
+    }
+    ListHeader* init() { return new (reinterpret_cast<InPlace*>(this)) ListHeader(anchor.alloc); }
+};
+
+// Objects with a virtual table behind their fields; one kind owns an object of the other kind.
+struct RenderObject {
+    char fields[52];
+    virtual ~RenderObject();
+    virtual int Size() const;
+};
+struct Object52 {
+    char fields[52];
+    void* table;
+};
+struct Object60 {
+    char fields[60];
+    void* table;
+};
+struct Owner60 {
+    char fields[56];
+    RenderObject* child;
+    void* table;
 };
 
 // Objects that the accessors below read and write. Only the offsets, sizes and kinds of the fields are known.
@@ -67,7 +166,10 @@ public:
 
 extern "C" {
 // 0x80246370 (156 bytes): fn_80246370
-void fn_80246370() {
+void fn_80246370(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -78,13 +180,20 @@ IntVector* fn_8024640C(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80246434 (156 bytes): fn_80246434
-void fn_80246434() {
+void fn_80246434(x_std::vector<Item8>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x802464D0 (120 bytes): fn_802464D0
-void fn_802464D0() {
+void fn_8022C85C(x_std::vector<Item8>* self, unsigned int count);
+void fn_802464D0(x_std::vector<Item8>* self, const Item8& value) {
+    if (!(self->capacity > self->last))
+        fn_8022C85C(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -95,13 +204,16 @@ IntVector* fn_80246548(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80246570 (156 bytes): fn_80246570
-void fn_80246570() {
+void fn_80246570(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024660C (292 bytes): fn_8024660C
-void fn_8024660C() {
+void fn_8024660C(x_std::vector<Item4>* self, unsigned int count) {
 }
 }
 
@@ -112,14 +224,17 @@ IntVector* fn_80246730(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80246758 (112 bytes): fn_80246758
-void fn_80246758() {
+void fn_8024660C(x_std::vector<Item4>* self, unsigned int count);
+void fn_80246758(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_8024660C(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x802467C8 (148 bytes): fn_802467C8
-void fn_802467C8() {
-}
+Item4* fn_802467C8(x_std::vector<Item4>* self, Item4* position) { return self->erase(position); }
 }
 
 extern "C" {
@@ -129,13 +244,21 @@ void fn_8024685C(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x8024686C (912 bytes): fn_8024686C
-void fn_8024686C() {
+void fn_8024686C(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value) {
 }
 }
 
 extern "C" {
 // 0x80246BFC (176 bytes): fn_80246BFC
-void fn_80246BFC() {
+void fn_8024686C(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value);
+void fn_80246BFC(x_std::vector<Item8>* self, unsigned int count, Item8 value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->clear();
+    else if (count > length)
+        fn_8024686C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
@@ -146,19 +269,30 @@ IntVector* fn_80246CAC(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80246CD4 (156 bytes): fn_80246CD4
-void fn_80246CD4() {
+void fn_80246CD4(x_std::vector<Item8>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x80246D70 (912 bytes): fn_80246D70
-void fn_80246D70() {
+void fn_80246D70(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value) {
 }
 }
 
 extern "C" {
 // 0x80247100 (176 bytes): fn_80247100
-void fn_80247100() {
+void fn_80246D70(x_std::vector<Item8>* self, unsigned int index, unsigned int count, const Item8& value);
+void fn_80247100(x_std::vector<Item8>* self, unsigned int count, Item8 value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->clear();
+    else if (count > length)
+        fn_80246D70(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
@@ -175,14 +309,17 @@ void __ml__17safe_ptrCFv() {
 
 extern "C" {
 // 0x802471E0 (52 bytes): fn_802471E0
-void fn_802471E0() {
+extern void* lbl_802AF7D8[];
+void fn_802471E0(Object52* self, int flags) {
+    self->table = lbl_802AF7D8;
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x80247214 (68 bytes): fn_80247214
-void fn_80247214() {
-}
+void fn_80247214(x_std::vector<Item36>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -198,7 +335,12 @@ IntVector* fn_802473E8(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80247410 (108 bytes): fn_80247410
-void fn_80247410() {
+void fn_80247214(x_std::vector<Item36>* self);
+void fn_80247410(x_std::vector<Item36>* self, int flags) {
+    fn_80247214(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -210,13 +352,20 @@ void fn_8024747C() {
 
 extern "C" {
 // 0x80247550 (156 bytes): fn_80247550
-void fn_80247550() {
+void fn_80247550(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x802475EC (112 bytes): fn_802475EC
-void fn_802475EC() {
+void fn_80221E9C(x_std::vector<Item4>* self, unsigned int count);
+void fn_802475EC(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_80221E9C(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -232,8 +381,7 @@ void fn_80247684(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x80247694 (148 bytes): fn_80247694
-void fn_80247694() {
-}
+Item4* fn_80247694(x_std::vector<Item4>* self, Item4* position) { return self->erase(position); }
 }
 
 extern "C" {
@@ -255,13 +403,17 @@ int fn_8024772C() {
 
 extern "C" {
 // 0x80247754 (4 bytes): fn_80247754
-void fn_80247754() {
+void fn_80247754(LocalRecord* record) {
 }
 }
 
 extern "C" {
 // 0x80247758 (112 bytes): fn_80247758
-void fn_80247758() {
+void fn_802216DC(x_std::vector<Item4>* self, unsigned int count);
+void fn_80247758(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_802216DC(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -304,37 +456,56 @@ VectorPair* fn_80247998(VectorPair* self) { return new (reinterpret_cast<InPlace
 
 extern "C" {
 // 0x802479C4 (68 bytes): fn_802479C4
-void fn_802479C4() {
+void fn_80122740(void* self, int argument);
+void fn_802479C4(void* self, int flags) {
+    fn_80122740(self, 0);
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x80247A08 (68 bytes): fn_80247A08
-void fn_80247A08() {
+void fn_80247A08(void* self, int flags) {
+    fn_80122740(self, 0);
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x80247A4C (52 bytes): fn_80247A4C
-void fn_80247A4C() {
+int* fn_80247A4C(int* first, int* last, const int& value) {
+    for (; first != last; ++first) {
+        if (*first == value)
+            break;
+    }
+    return first;
 }
 }
 
 extern "C" {
 // 0x80247A80 (156 bytes): fn_80247A80
-void fn_80247A80() {
+void fn_80247A80(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x80247B1C (292 bytes): fn_80247B1C
-void fn_80247B1C() {
+void fn_80247B1C(x_std::vector<Item4>* self, unsigned int count) {
 }
 }
 
 extern "C" {
 // 0x80247C40 (112 bytes): fn_80247C40
-void fn_80247C40() {
+void fn_80247B1C(x_std::vector<Item4>* self, unsigned int count);
+void fn_80247C40(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_80247B1C(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -350,19 +521,21 @@ void fn_80247CD8(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x80247CE8 (68 bytes): fn_80247CE8
-void fn_80247CE8() {
-}
+void fn_80247CE8(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x80247D2C (148 bytes): fn_80247D2C
-void fn_80247D2C() {
+void fn_80247D2C(x_std::vector<char>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x80247DC0 (320 bytes): fn_80247DC0
-void fn_80247DC0() {
+void fn_80247DC0(x_std::vector<Item12>* self, unsigned int count) {
 }
 }
 
@@ -374,19 +547,31 @@ void fn_80247F00() {
 
 extern "C" {
 // 0x80248020 (772 bytes): fn_80248020
-void fn_80248020() {
+void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value) {
 }
 }
 
 extern "C" {
 // 0x80248324 (152 bytes): fn_80248324
-void fn_80248324() {
+void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value);
+void fn_80248324(x_std::vector<char>* self, unsigned int count, char value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->clear();
+    else if (count > length)
+        fn_80248020(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
 extern "C" {
 // 0x802483BC (140 bytes): fn_802483BC
-void fn_802483BC() {
+void fn_80247DC0(x_std::vector<Item12>* self, unsigned int count);
+void fn_802483BC(x_std::vector<Item12>* self, const Item12& value) {
+    if (!(self->capacity > self->last))
+        fn_80247DC0(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -397,7 +582,12 @@ IntVector* fn_80248448(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80248470 (108 bytes): fn_80248470
-void fn_80248470() {
+void fn_80247CE8(x_std::vector<Item12>* self);
+void fn_80248470(x_std::vector<Item12>* self, int flags) {
+    fn_80247CE8(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -408,31 +598,49 @@ IntVector* fn_802484DC(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80248504 (48 bytes): fn_80248504
-void fn_80248504() {
-}
+void fn_80248504(x_std::vector<char>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x80248534 (52 bytes): fn_80248534
-void fn_80248534() {
+Item12* fn_80248534(Item12* first, Item12* last, const int& value) {
+    for (; first != last; ++first) {
+        if (first->a[0] == value)
+            break;
+    }
+    return first;
 }
 }
 
 extern "C" {
 // 0x80248568 (52 bytes): fn_80248568
-void fn_80248568() {
+Item12* fn_80248568(Item12* first, Item12* last, const int& value) {
+    for (; first != last; ++first) {
+        if (first->a[0] == value)
+            break;
+    }
+    return first;
 }
 }
 
 extern "C" {
 // 0x8024859C (1056 bytes): fn_8024859C
-void fn_8024859C() {
+void fn_8024859C(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value) {
 }
 }
 
 extern "C" {
 // 0x802489BC (124 bytes): fn_802489BC
-void fn_802489BC() {
+void fn_0x80222D50(x_std::vector<Item16>* self);
+void fn_8024859C(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value);
+void fn_802489BC(x_std::vector<Item16>* self, unsigned int count, const Item16& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_0x80222D50(self);
+    else if (count > length)
+        fn_8024859C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
@@ -494,13 +702,16 @@ void fn_80248C64(void* argument, void (*const* function)(void*)) { (*function)(a
 
 extern "C" {
 // 0x80248C8C (156 bytes): fn_80248C8C
-void fn_80248C8C() {
+void fn_80248C8C(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x80248D28 (292 bytes): fn_80248D28
-void fn_80248D28() {
+void fn_80248D28(x_std::vector<Item4>* self, unsigned int count) {
 }
 }
 
@@ -516,25 +727,32 @@ void fn_80248E74(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x80248E84 (112 bytes): fn_80248E84
-void fn_80248E84() {
+void fn_80248D28(x_std::vector<Item4>* self, unsigned int count);
+void fn_80248E84(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_80248D28(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x80248EF4 (56 bytes): fn_80248EF4
-void fn_80248EF4() {
-}
+void fn_80248EF4(x_std::vector<Item16>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x80248F2C (316 bytes): fn_80248F2C
-void fn_80248F2C() {
+void fn_80248F2C(x_std::vector<Item16>* self, unsigned int count) {
 }
 }
 
 extern "C" {
 // 0x80249068 (136 bytes): fn_80249068
-void fn_80249068() {
+void fn_80248F2C(x_std::vector<Item16>* self, unsigned int count);
+void fn_80249068(x_std::vector<Item16>* self, const Item16& value) {
+    if (!(self->capacity > self->last))
+        fn_80248F2C(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -545,7 +763,12 @@ IntVector* fn_802490F0(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80249118 (108 bytes): fn_80249118
-void fn_80249118() {
+void fn_80248EF4(x_std::vector<Item16>* self);
+void fn_80249118(x_std::vector<Item16>* self, int flags) {
+    fn_80248EF4(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -560,14 +783,12 @@ ListPosition fn_8024918C(ItemList* self) { return ListPosition(&self->root); }
 
 extern "C" {
 // 0x80249198 (56 bytes): fn_80249198
-void fn_80249198() {
-}
+ListHeader* fn_80249198(ListHeader* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x802491D0 (148 bytes): fn_802491D0
-void fn_802491D0() {
-}
+void fn_802491D0(ItemList* self) { self->clear(); }
 }
 
 extern "C" {
@@ -608,7 +829,10 @@ void fn_8024ACFC() {
 
 extern "C" {
 // 0x8024AD00 (168 bytes): fn_8024AD00
-void fn_8024AD00() {
+void fn_8024AD00(ItemList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -624,14 +848,12 @@ ListPosition fn_8024ADB8(ItemList* self) { return ListPosition(&self->root); }
 
 extern "C" {
 // 0x8024ADC4 (156 bytes): fn_8024ADC4
-void fn_8024ADC4() {
-}
+ListPosition fn_8024ADC4(ItemList* self, ListPosition position, const int& value) { return self->insert(position.position, value); }
 }
 
 extern "C" {
 // 0x8024AE60 (140 bytes): fn_8024AE60
-void fn_8024AE60() {
-}
+ListPosition fn_8024AE60(ItemList* self, ListPosition position) { return self->erase(position); }
 }
 
 extern "C" {
@@ -646,14 +868,12 @@ ListPosition fn_8024AEFC(ItemList* self) { return ListPosition(&self->root); }
 
 extern "C" {
 // 0x8024AF08 (56 bytes): fn_8024AF08
-void fn_8024AF08() {
-}
+ListHeader* fn_8024AF08(ListHeader* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024AF40 (144 bytes): fn_8024AF40
-void fn_8024AF40() {
-}
+void fn_8024AF40(ItemList* self, const int& value) { self->pushBack(value); }
 }
 
 extern "C" {
@@ -664,19 +884,27 @@ void __dt__Q220CNamedItemSearchTree5CNodeFv() {
 
 extern "C" {
 // 0x8024B034 (68 bytes): fn_8024B034
-void fn_8024B034() {
-}
+void fn_8024B034(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024B078 (984 bytes): fn_8024B078
-void fn_8024B078() {
+void fn_8024B078(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
 }
 }
 
 extern "C" {
 // 0x8024B450 (136 bytes): fn_8024B450
-void fn_8024B450() {
+void fn_8024B034(x_std::vector<Item12>* self);
+void fn_8024B078(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value);
+void fn_8024B450(x_std::vector<Item12>* self, unsigned int count, const Item12& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8024B034(self);
+    else if (count > length)
+        fn_8024B078(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
@@ -687,19 +915,26 @@ IntVector* fn_8024B4D8(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024B500 (108 bytes): fn_8024B500
-void fn_8024B500() {
+void fn_8024B500(x_std::vector<Item12>* self, int flags) {
+    fn_8024B034(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024B56C (156 bytes): fn_8024B56C
-void fn_8024B56C() {
+void fn_8024B56C(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024B608 (292 bytes): fn_8024B608
-void fn_8024B608() {
+void fn_8024B608(x_std::vector<Item4>* self, unsigned int count) {
 }
 }
 
@@ -715,13 +950,20 @@ void fn_8024B754(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x8024B764 (112 bytes): fn_8024B764
-void fn_8024B764() {
+void fn_8024B608(x_std::vector<Item4>* self, unsigned int count);
+void fn_8024B764(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_8024B608(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x8024B7D4 (68 bytes): fn_8024B7D4
-void fn_8024B7D4() {
+void fn_8024B7D4(void* self, int flags) {
+    fn_80122740(self, 0);
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -733,25 +975,33 @@ void fn_8024B818() {
 
 extern "C" {
 // 0x8024B8B8 (316 bytes): fn_8024B8B8
-void fn_8024B8B8() {
+void fn_8024B8B8(x_std::vector<Item16>* self, unsigned int count) {
 }
 }
 
 extern "C" {
 // 0x8024B9F4 (56 bytes): fn_8024B9F4
-void fn_8024B9F4() {
-}
+void fn_8024B9F4(x_std::vector<Item16>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024BA2C (136 bytes): fn_8024BA2C
-void fn_8024BA2C() {
+void fn_8024B8B8(x_std::vector<Item16>* self, unsigned int count);
+void fn_8024BA2C(x_std::vector<Item16>* self, const Item16& value) {
+    if (!(self->capacity > self->last))
+        fn_8024B8B8(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x8024BAB4 (108 bytes): fn_8024BAB4
-void fn_8024BAB4() {
+void fn_8024B9F4(x_std::vector<Item16>* self);
+void fn_8024BAB4(x_std::vector<Item16>* self, int flags) {
+    fn_8024B9F4(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -773,7 +1023,7 @@ void fn_8024BB58() {
 
 extern "C" {
 // 0x8024BB5C (840 bytes): fn_8024BB5C
-void fn_8024BB5C() {
+void fn_8024BB5C(x_std::vector<Item4>* self, unsigned int index, unsigned int count, const Item4& value) {
 }
 }
 
@@ -784,55 +1034,64 @@ void fn_8024BEA4(IntVector* self) { self->pop_back(); }
 
 extern "C" {
 // 0x8024BEB4 (80 bytes): fn_8024BEB4
-void fn_8024BEB4() {
+void fn_8024BB5C(x_std::vector<Item4>* self, unsigned int index, unsigned int count, const Item4& value);
+Item4* fn_8024BEB4(x_std::vector<Item4>* self, Item4* position, const Item4& value) {
+    unsigned int index = static_cast<unsigned int>(position - self->first);
+    fn_8024BB5C(self, index, 1, value);
+    return self->begin() + index;
 }
 }
 
 extern "C" {
 // 0x8024BF04 (148 bytes): fn_8024BF04
-void fn_8024BF04() {
-}
+Item4* fn_8024BF04(x_std::vector<Item4>* self, Item4* position) { return self->erase(position); }
 }
 
 extern "C" {
 // 0x8024BF98 (112 bytes): fn_8024BF98
-void fn_8024BF98() {
+void fn_0x802215B8(x_std::vector<Item4>* self, unsigned int count);
+void fn_8024BF98(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_0x802215B8(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x8024C008 (68 bytes): fn_8024C008
-void fn_8024C008() {
-}
+void fn_8024C008(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024C04C (320 bytes): fn_8024C04C
-void fn_8024C04C() {
+void fn_8024C04C(x_std::vector<Item12>* self, unsigned int count) {
 }
 }
 
 extern "C" {
 // 0x8024C18C (68 bytes): fn_8024C18C
-void fn_8024C18C() {
-}
+void fn_8024C18C(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024C1D0 (320 bytes): fn_8024C1D0
-void fn_8024C1D0() {
+void fn_8024C1D0(x_std::vector<Item12>* self, unsigned int count) {
 }
 }
 
 extern "C" {
 // 0x8024C310 (300 bytes): fn_8024C310
-void fn_8024C310() {
+void fn_8024C310(x_std::vector<Item8>* self, unsigned int count) {
 }
 }
 
 extern "C" {
 // 0x8024C43C (120 bytes): fn_8024C43C
-void fn_8024C43C() {
+void fn_8024C310(x_std::vector<Item8>* self, unsigned int count);
+void fn_8024C43C(x_std::vector<Item8>* self, const Item8& value) {
+    if (!(self->capacity > self->last))
+        fn_8024C310(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -843,13 +1102,15 @@ int fn_8024C4B4(const ItemList* self) { return self->count == 0; }
 
 extern "C" {
 // 0x8024C4C4 (148 bytes): fn_8024C4C4
-void fn_8024C4C4() {
-}
+void fn_8024C4C4(ItemList* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024C558 (168 bytes): fn_8024C558
-void fn_8024C558() {
+void fn_8024C558(ItemList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -865,20 +1126,17 @@ ListPosition fn_8024C610(ItemList* self) { return ListPosition(&self->root); }
 
 extern "C" {
 // 0x8024C61C (56 bytes): fn_8024C61C
-void fn_8024C61C() {
-}
+ListHeader* fn_8024C61C(ListHeader* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024C654 (144 bytes): fn_8024C654
-void fn_8024C654() {
-}
+void fn_8024C654(ItemList* self, const int& value) { self->pushBack(value); }
 }
 
 extern "C" {
 // 0x8024C6E4 (140 bytes): fn_8024C6E4
-void fn_8024C6E4() {
-}
+ListPosition fn_8024C6E4(ItemList* self, ListPosition position) { return self->erase(position); }
 }
 
 extern "C" {
@@ -888,31 +1146,43 @@ unsigned int fn_8024C770(const ItemList* self) { return self->count; }
 
 extern "C" {
 // 0x8024C778 (984 bytes): fn_8024C778
-void fn_8024C778() {
+void fn_8024C778(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
 }
 }
 
 extern "C" {
 // 0x8024CB50 (180 bytes): fn_8024CB50
-void fn_8024CB50() {
-}
+Item12* fn_8024CB50(x_std::vector<Item12>* self, Item12* position) { return self->erase(position); }
 }
 
 extern "C" {
 // 0x8024CC04 (108 bytes): fn_8024CC04
-void fn_8024CC04() {
+void fn_8024C18C(x_std::vector<Item12>* self);
+void fn_8024CC04(x_std::vector<Item12>* self, int flags) {
+    fn_8024C18C(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024CC70 (140 bytes): fn_8024CC70
-void fn_8024CC70() {
+void fn_8024C1D0(x_std::vector<Item12>* self, unsigned int count);
+void fn_8024CC70(x_std::vector<Item12>* self, const Item12& value) {
+    if (!(self->capacity > self->last))
+        fn_8024C1D0(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x8024CCFC (92 bytes): fn_8024CCFC
-void fn_8024CCFC() {
+void fn_8024C778(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value);
+Item12* fn_8024CCFC(x_std::vector<Item12>* self, Item12* position, const Item12& value) {
+    unsigned int index = static_cast<unsigned int>(position - self->first);
+    fn_8024C778(self, index, 1, value);
+    return self->begin() + index;
 }
 }
 
@@ -922,7 +1192,11 @@ void SL_3DParms::Load3DParmsFromBuffer() {
 
 extern "C" {
 // 0x8024CE78 (52 bytes): fn_8024CE78
-void fn_8024CE78() {
+extern void* lbl_802B1EB0[];
+void fn_8024CE78(Object52* self, int flags) {
+    self->table = lbl_802B1EB0;
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -933,7 +1207,15 @@ int fn_8024CEAC() { return 52; }
 
 extern "C" {
 // 0x8024CEB4 (120 bytes): fn_8024CEB4
-void fn_8024CEB4() {
+extern void* lbl_802B1D50[];
+void fn_8024CEB4(Owner60* self, int flags) {
+    self->table = lbl_802B1D50;
+    if (self->child) {
+        delete self->child;
+        self->child = 0;
+    }
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -1162,13 +1444,26 @@ int fn_8024D048() { return 0; }
 
 extern "C" {
 // 0x8024D050 (120 bytes): fn_8024D050
-void fn_8024D050() {
+void fn_8024D050(Owner60* self, int flags) {
+    self->table = lbl_802B1D50;
+    if (self->child) {
+        delete self->child;
+        self->child = 0;
+    }
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x8024D0C8 (76 bytes): fn_8024D0C8
-void fn_8024D0C8() {
+int fn_8024D0C8(const Owner60* self) {
+    int size;
+    if (!self->child)
+        size = 76;
+    else
+        size = self->child->Size() + 76;
+    return size;
 }
 }
 
@@ -1259,13 +1554,26 @@ void fn_8024D1B4(Object1* self, unsigned short value) { self->field92 = value; }
 
 extern "C" {
 // 0x8024D1BC (120 bytes): fn_8024D1BC
-void fn_8024D1BC() {
+void fn_8024D1BC(Owner60* self, int flags) {
+    self->table = lbl_802B1D50;
+    if (self->child) {
+        delete self->child;
+        self->child = 0;
+    }
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x8024D234 (76 bytes): fn_8024D234
-void fn_8024D234() {
+int fn_8024D234(const Owner60* self) {
+    int size;
+    if (!self->child)
+        size = 60;
+    else
+        size = self->child->Size() + 60;
+    return size;
 }
 }
 
@@ -1301,7 +1609,14 @@ void fn_8024D2A8(Object2* self, unsigned short value) { self->field76 = value; }
 
 extern "C" {
 // 0x8024D2B0 (120 bytes): fn_8024D2B0
-void fn_8024D2B0() {
+void fn_8024D2B0(Owner60* self, int flags) {
+    self->table = lbl_802B1D50;
+    if (self->child) {
+        delete self->child;
+        self->child = 0;
+    }
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -1312,7 +1627,14 @@ int fn_8024D328() { return 64; }
 
 extern "C" {
 // 0x8024D330 (120 bytes): fn_8024D330
-void fn_8024D330() {
+void fn_8024D330(Owner60* self, int flags) {
+    self->table = lbl_802B1D50;
+    if (self->child) {
+        delete self->child;
+        self->child = 0;
+    }
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -1388,7 +1710,11 @@ void fn_8024D420(Object3* self, unsigned int value) { self->field80 = (self->fie
 
 extern "C" {
 // 0x8024D438 (52 bytes): fn_8024D438
-void fn_8024D438() {
+extern void* lbl_802B17B0[];
+void fn_8024D438(Object60* self, int flags) {
+    self->table = lbl_802B17B0;
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -1399,31 +1725,41 @@ int fn_8024D46C() { return 60; }
 
 extern "C" {
 // 0x8024D474 (56 bytes): fn_8024D474
-void fn_8024D474() {
-}
+void fn_8024D474(x_std::vector<Item8>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024D4AC (68 bytes): fn_8024D4AC
-void fn_8024D4AC() {
-}
+void fn_8024D4AC(x_std::vector<Item24>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024D4F0 (156 bytes): fn_8024D4F0
-void fn_8024D4F0() {
+void fn_8024D4F0(x_std::vector<Item8>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024D58C (1212 bytes): fn_8024D58C
-void fn_8024D58C() {
+void fn_8024D58C(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value) {
 }
 }
 
 extern "C" {
 // 0x8024DA48 (136 bytes): fn_8024DA48
-void fn_8024DA48() {
+void fn_8024D4AC(x_std::vector<Item24>* self);
+void fn_8024D58C(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value);
+void fn_8024DA48(x_std::vector<Item24>* self, unsigned int count, const Item24& value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        fn_8024D4AC(self);
+    else if (count > length)
+        fn_8024D58C(self, length, count - length, value);
+    else if (count < length)
+        self->erase(count, length - count);
 }
 }
 
@@ -1452,7 +1788,12 @@ IntVector* fn_8024E24C(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024E274 (108 bytes): fn_8024E274
-void fn_8024E274() {
+void fn_8024C008(x_std::vector<Item12>* self);
+void fn_8024E274(x_std::vector<Item12>* self, int flags) {
+    fn_8024C008(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -1468,7 +1809,12 @@ IntVector* fn_8024E308(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024E330 (108 bytes): fn_8024E330
-void fn_8024E330() {
+void fn_8024D474(x_std::vector<Item8>* self);
+void fn_8024E330(x_std::vector<Item8>* self, int flags) {
+    fn_8024D474(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -1479,7 +1825,11 @@ IntVector* fn_8024E39C(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024E3C4 (108 bytes): fn_8024E3C4
-void fn_8024E3C4() {
+void fn_8024E3C4(x_std::vector<Item24>* self, int flags) {
+    fn_8024D4AC(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
@@ -1512,25 +1862,32 @@ void fn_8024E54C(Object3* self, unsigned short value) { self->field4 = value; }
 
 extern "C" {
 // 0x8024E554 (984 bytes): fn_8024E554
-void fn_8024E554() {
+void fn_8024E554(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
 }
 }
 
 extern "C" {
 // 0x8024E92C (180 bytes): fn_8024E92C
-void fn_8024E92C() {
-}
+Item12* fn_8024E92C(x_std::vector<Item12>* self, Item12* position) { return self->erase(position); }
 }
 
 extern "C" {
 // 0x8024E9E0 (140 bytes): fn_8024E9E0
-void fn_8024E9E0() {
+void fn_8024C04C(x_std::vector<Item12>* self, unsigned int count);
+void fn_8024E9E0(x_std::vector<Item12>* self, const Item12& value) {
+    if (!(self->capacity > self->last))
+        fn_8024C04C(self, self->size() + 1);
+    self->append(value);
 }
 }
 
 extern "C" {
 // 0x8024EA6C (92 bytes): fn_8024EA6C
-void fn_8024EA6C() {
+void fn_8024E554(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value);
+Item12* fn_8024EA6C(x_std::vector<Item12>* self, Item12* position, const Item12& value) {
+    unsigned int index = static_cast<unsigned int>(position - self->first);
+    fn_8024E554(self, index, 1, value);
+    return self->begin() + index;
 }
 }
 
@@ -1542,19 +1899,21 @@ void fn_8024EAC8() {
 
 extern "C" {
 // 0x8024EC04 (56 bytes): fn_8024EC04
-void fn_8024EC04() {
-}
+void fn_8024EC04(x_std::vector<Item16>* self) { self->clear(); }
 }
 
 extern "C" {
 // 0x8024EC3C (156 bytes): fn_8024EC3C
-void fn_8024EC3C() {
+void fn_8024EC3C(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024ECD8 (292 bytes): fn_8024ECD8
-void fn_8024ECD8() {
+void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count) {
 }
 }
 
@@ -1598,7 +1957,11 @@ void fn_8024EF24(int* first, int* last, const int& value) {
 
 extern "C" {
 // 0x8024EF44 (112 bytes): fn_8024EF44
-void fn_8024EF44() {
+void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count);
+void fn_8024EF44(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_8024ECD8(self, self->size() + 1);
+    self->append(value);
 }
 }
 
@@ -1640,19 +2003,31 @@ void fn_8024F11C() {
 
 extern "C" {
 // 0x8024F164 (68 bytes): fn_8024F164
-void fn_8024F164() {
+void fn_80079B6C(void* self, int argument);
+void fn_8024F164(void* self, int flags) {
+    fn_80079B6C(self, 0);
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x8024F1A8 (68 bytes): fn_8024F1A8
-void fn_8024F1A8() {
+void fn_800793BC(void* self, int argument);
+void fn_8024F1A8(void* self, int flags) {
+    fn_800793BC(self, 0);
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
 // 0x8024F1EC (68 bytes): fn_8024F1EC
-void fn_8024F1EC() {
+void fn_80076ED4(void* self, int argument);
+void fn_8024F1EC(void* self, int flags) {
+    fn_80076ED4(self, 0);
+    if (flags & 1)
+        CGameClassAllocator::operator delete(self);
 }
 }
 
@@ -1669,8 +2044,7 @@ void fn_8024F250() {
 
 extern "C" {
 // 0x8024F284 (68 bytes): fn_8024F284
-void fn_8024F284() {
-}
+void fn_8024F284(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -1680,19 +2054,27 @@ IntVector* fn_8024F2C8(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024F2F0 (108 bytes): fn_8024F2F0
-void fn_8024F2F0() {
+void fn_8024F284(x_std::vector<Item12>* self);
+void fn_8024F2F0(x_std::vector<Item12>* self, int flags) {
+    fn_8024F284(self);
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024F35C (156 bytes): fn_8024F35C
-void fn_8024F35C() {
+void fn_8024F35C(x_std::vector<Item4>* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
 }
 }
 
 extern "C" {
 // 0x8024F3F8 (292 bytes): fn_8024F3F8
-void fn_8024F3F8() {
+void fn_8024F3F8(x_std::vector<Item4>* self, unsigned int count) {
 }
 }
 
@@ -1703,7 +2085,11 @@ IntVector* fn_8024F51C(IntVector* self) { return self->init(); }
 
 extern "C" {
 // 0x8024F544 (112 bytes): fn_8024F544
-void fn_8024F544() {
+void fn_8024F3F8(x_std::vector<Item4>* self, unsigned int count);
+void fn_8024F544(x_std::vector<Item4>* self, const Item4& value) {
+    if (!(self->capacity > self->last))
+        fn_8024F3F8(self, self->size() + 1);
+    self->append(value);
 }
 }
 

@@ -20,6 +20,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] intersection | 98.6% | 14/15 fn | 9.6 KB | next: `fn_800B5188` 85.1% (952 B) | PS2 name: `Intersection::MovingPointCollidesWithSphere` (high)
 - [ ] engine_camera_mesh_transform_suite | 69.0% | 168/198 fn | 28.9 KB | next: `fn_80245D54` 96.1% (260 B) | PS2 name: `TResourceManager<18CGeometryResources>::SetResourceCallback` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
+- [ ] engine_audio_render_context_suite | 34.7% | 230/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] enemies_cghost_cyabuguard_combat | 29.1% | 63/96 fn | 10.1 KB | next: `fn_801E3A18` 64.1% (68 B)
 - [ ] enemies_csliph_ctiktok_combat | 22.3% | 56/85 fn | 6.6 KB | next: `fn_801E0F0C` 4.3% (92 B)
 - [ ] scene_particles_link_events_suite | 22.2% | 305/467 fn | 102.3 KB | next: `fn_80057E68` 96.2% (84 B) | PS2 name: `CLinkConditional::CLinkConditional` (high) | blocked: multi-function-recovery
@@ -29,7 +30,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] enemies_crex_apex | 3.6% | 9/80 fn | 8.5 KB | next: `fn_801DB6B0` 50.0% (8 B)
 - [ ] enemies_csliph | 3.6% | 15/92 fn | 10.0 KB | next: `fn_801C26C4` 50.0% (8 B)
 - [ ] enemies_subterranean_stalkers | 3.2% | 5/125 fn | 15.2 KB | next: `fn_801DCE34` 50.0% (8 B)
-- [ ] engine_audio_render_context_suite | 3.1% | 22/294 fn | 36.9 KB | next: `__ml__17safe_ptrCFv` 50.0% (8 B)
 - [ ] enemies_brutes_hobbletrod_hulk | 3.0% | 1/45 fn | 5.7 KB | next: `fn_801D5ED8` 50.0% (8 B)
 - [ ] enemies_world_creatures_predators | 2.5% | 15/82 fn | 12.7 KB | next: `fn_801D7000` 50.0% (8 B)
 - [ ] enemies_path_navigation | 2.2% | 0/36 fn | 6.1 KB | next: `fn_801D0090` 33.3% (12 B)
