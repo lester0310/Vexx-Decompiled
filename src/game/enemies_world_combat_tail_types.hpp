@@ -34,6 +34,7 @@ struct vector3 {
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline vector3 operator*(const vector3& a, float s) { return vector3(a.x * s, a.y * s, a.z * s); }
+inline vector3 operator/(const vector3& a, float s) { return a * (1.0f / s); }
 
 struct vector4 {
     float x, y, z, w;
@@ -573,6 +574,27 @@ public:
         return header;
     }
 };
+
+// The camera whose shadows are drawn. INFERRED: only the members that SetTarget reads are known.
+class CActor;
+struct CameraMethod {
+    short offset;                           // from the object to the class that owns the method
+    short index;
+    void (*function)(void*, CActor*);
+};
+struct ShadowTarget {
+    char unknown0[50];
+    u8 changed;                             // 50
+    char unknown51[73];
+    void* actor;                            // 124: reference to an actor
+    char unknown128[480];
+    const CameraMethod* methods;            // 608
+    int unknown612;
+    view from;                              // 616
+    CActor* GetActor() const;
+};
+CActor* RefreshReference(void*) __asm__("Refresh__6CActorCFv");
+inline CActor* ShadowTarget::GetActor() const { return actor ? RefreshReference(actor) : 0; }
 
 class CShadowManager {
 public:

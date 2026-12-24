@@ -667,9 +667,60 @@ void fn_802013F8(CPS2ShadowManager* self) {
     GXSetChanCtrl(3, 1, 0, 0, 128, 2, 1);
 }
 
-void fn_80201714() {
-    // not written yet
 }
+
+// 0x80201714 (1284 bytes): points the view of the light at the middle of what the camera sees
+void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
+    if (camera->changed) {
+        const CameraMethod& update = camera->methods[97];
+        update.function((char*)camera + update.offset, camera->GetActor());
+        camera->changed = 0;
+    }
+    const view& from = camera->from;
+    vector3 focus;
+    vector3 offset;
+    vector3 edges[5];
+    vector3 eye;
+    float fov, nearZ, farZ;
+    int left, top, right, bottom;
+    from.GetPosition(eye);
+    from.GetXFOV(fov);
+    from.GetZLimits(nearZ, farZ);
+    from.GetViewEdges(view::world, edges[1], edges[2], edges[3], edges[4]);
+    from.GetViewport(left, top, right, bottom);
+    fov *= 0.5f;
+    edges[0].Set(0.0f, 0.0f, 0.0f);
+    for (uint i = 1; i < 5; ++i)
+        edges[0] += edges[i];
+    edges[0].Normalize();
+    focus = eye + edges[0] * radius / 2.0f;
+    position = focus;
+    position.y += 70.0f;
+    offset = position - focus;
+    float distance = x_sqrt(offset.LengthSquared());
+    float angle;
+    if (radius * (1.0f / 2.0f) + 0.1f >= distance)
+        angle = 3.1f;
+    else
+        angle = 2.0f * x_asin(radius / (2.0f * distance));
+    if (angle < 0.01745329f) {
+        angle = 0.01745329f;
+        float farther = radius / 0.01746f;
+        position = focus + offset * (farther / distance);
+        distance = farther;
+    }
+    float nearest = distance - radius;
+    if (nearest < 0.1f)
+        nearest = 0.1f;
+    float farthest = radius + distance + 400.0f;
+    target = focus;
+    light.SetPosition(view::world, position);
+    light.HorizLookAt(view::world, focus);
+    light.SetXFOV(angle);
+    light.SetZLimits(nearest, farthest);
+    light.SetPixelSize(1.0f);
+    light.SetViewport(left, top, left + width, top + height);
+    light.GetW2VMatrix(worldToLight);
 }
 
 // 0x80201C18 (72 bytes)
