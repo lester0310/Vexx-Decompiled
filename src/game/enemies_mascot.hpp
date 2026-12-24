@@ -62,6 +62,8 @@ struct Matrix44 {
         M[2][0] = cx * sy;
         M[2][1] = -sx;
         M[2][2] = cx * cy;
+        M[0][3] = M[1][3] = M[2][3] = M[3][0] = M[3][1] = M[3][2] = 0.0f;
+        M[3][3] = 1.0f;
     }
     void Rotate(const Vec3& angles);
     void RotateZ(float angle);
@@ -74,7 +76,6 @@ void multiplyBy(Matrix44* a, const Matrix44& b) __asm__("fn_80244798");
 }
 inline void Matrix44::Rotate(const Vec3& angles) {
     Matrix44 turn;
-    turn.Identity();
     turn.SetAngles(angles);
     *this = multiply(turn, *this);
 }
@@ -116,11 +117,7 @@ inline Matrix44 operator*(const Matrix44& a, const Matrix44& b) {
         __builtin_ps_madds0(a.pairs[4], b.pairs[7], __builtin_ps_madds1(a.pairs[2], b.pairs[6], __builtin_ps_madds0(a.pairs[0], b.pairs[6], a.pairs[6]))),
         __builtin_ps_madds0(a.pairs[5], b.pairs[7], __builtin_ps_madds1(a.pairs[3], b.pairs[6], __builtin_ps_madds0(a.pairs[1], b.pairs[6], a.pairs[7]))));
 }
-inline float Magnitude(float value) {
-    if (value < 0.0f)
-        value = -value;
-    return value;
-}
+inline float Magnitude(float value) { return value < 0.0f ? -value : value; }
 // Inverse of a matrix with rotation, scale and translation.
 inline void Matrix44::Invert() {
     Matrix44 from(*this);

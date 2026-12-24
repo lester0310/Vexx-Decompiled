@@ -150,14 +150,17 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
     Vec3 place = local.Translation();
     if (bone == upperArm) {
         if (fn_801EBBF4(self, hand)) {
+            int offset = hand * sizeof(Vec3);
             Vec3 hold = fn_801EBA34(self, hand);
-            self->hands[hand] = hold;
+            *(Vec3*)((char*)self->hands + offset) = hold;
             if (self->player->ModeId() != kClimbIdle) {
                 fn_801EF5C4(self, hold, hand);
-                Vec3 difference = hold - self->player->ToLocal() * self->hands[hand];
+                Vec3 held = self->player->ToLocal() * self->hands[hand];
+                Vec3 difference = hold - held;
                 float time = self->player->mesh->mesh->AnimationTime();
                 float length = self->player->mesh->mesh->AnimationLength();
-                float start = 0.0f, end = 0.0f;
+                float start, end;
+                start = end = 0.0f;
                 switch (self->player->ModeId()) {
                     case kClimbUp:
                         if (hand == 1) {
@@ -213,8 +216,11 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
                         time -= length;
                 }
                 if (time >= start && time <= end) {
-                    float half = (end - start) * 0.5f;
-                    weight = Magnitude(time - start - half) / half;
+                    end -= start;
+                    end *= 0.5f;
+                    weight = time - start;
+                    weight -= end;
+                    weight = Magnitude(weight) / end;
                     weight *= weight;
                     weight *= weight;
                     weight = 1.0f - weight;
@@ -265,11 +271,13 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
     if (hand == 1) {
         rest.Rotate(Vec3(1.5708f, 1.5708f, 0.0f));
         turn.RotateZ(-x_atan2__Fff(reach.x, reach.z));
-        turn.PreRotateY(-x_atan2__Fff(reach.y, x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z)));
+        float flat = x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z);
+        turn.PreRotateY(-x_atan2__Fff(reach.y, flat));
     } else {
         rest.Rotate(Vec3(-1.5708f, -1.5708f, 0.0f));
         turn.RotateZ(x_atan2__Fff(reach.x, reach.z));
-        turn.PreRotateY(-x_atan2__Fff(reach.y, x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z)));
+        float flat = x_sqrt__Ff(reach.x * reach.x + reach.z * reach.z);
+        turn.PreRotateY(-x_atan2__Fff(reach.y, flat));
     }
     turn = rest * turn;
     turn.SetTranslation(place);
