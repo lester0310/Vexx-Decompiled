@@ -3100,6 +3100,7 @@ game/player_invuln_timer.cpp:
 
 game/player_respawn_point.cpp:
 	.text       start:0x80187A78 end:0x80188234
+	.rodata     start:0x8027C298 end:0x8027C2B0
 
 game/player_death_trigger.cpp:
 	.text       start:0x80188234 end:0x80188304

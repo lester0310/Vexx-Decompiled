@@ -2144,4 +2144,5 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | A string literal is used by two units of one original file | Define it in the first unit as `extern const char lbl_X[] = "..."` at its place in the order, declare it in the second | `countdown_display_end`, `wall_climber_collision` |
 | Instructions move for no visible reason in a function with many constants | Compare the constant values first: a wrong value that equals another one is shared by the compiler and moves code | `fn_801EC214` 1499/1499 |
 | Retail reloads a pointer in one arm only; ours reloads it after the join | A store before the join blocks the move: write it in an `if`/`else`, not `x = c ? a : b` | `fn_801EE1A0` 76/76 |
+| `addi r3,r1,N` is computed again for the next call; ours keeps it in a register, and a by-value vector gets another slot | Put the pair of calls in an inline function (`Vec3 p = f(self); return g(self, p);`) | `fn_80187A78` 495/495 |
 | A constant used early in a function is stored after all others | A named constant (`extern const float k;`) defined after the function | `fn_801E8C94` (constant order) |

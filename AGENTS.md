@@ -121,6 +121,8 @@ apply the same bar here.
     left no instructions, but not its purpose. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_contact` alone has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
     instructions. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by delegated decision on 2026-12-24: `player_respawn_point` alone has an **unused collision record** (`unusedCollision` in `fn_80187A78`). Retail reserves 104 bytes of the stack there for
+    something that left no instructions. The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_update` alone has an **unused array** (`unused[96]` in `fn_801C4A18`). Retail reserves 96 bytes of the stack there for something
     that left no instructions (92 to 96 bytes give an exact match, 100 do not). The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and

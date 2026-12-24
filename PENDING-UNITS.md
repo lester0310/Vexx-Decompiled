@@ -38,6 +38,5 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_paths_physics_suite | 6.0% | 15/53 fn | 13.6 KB | next: `CBasePath::GetPoint` 25.0% (16 B)
 - [ ] player_ledge_grab | 4.9% | 0/1 fn | 2.7 KB | next: `fn_801690A8` 4.9% (2.7 KB) | PS2 name: `CPlayerObject::Update` (high)
 - [ ] scene_materials_navigation_suite | 4.6% | 24/89 fn | 19.5 KB | next: `fn_800756EC` 33.3% (12 B)
-- [ ] player_respawn_point | 1.6% | 0/1 fn | 1.9 KB | next: `fn_80187A78` 1.6% (1.9 KB) | PS2 name: `CPlayerObject::CommonClimbAdvance` (medium)
 - [ ] fn_8018f87c | 1.4% | 0/1 fn | 14.3 KB | next: `fn_8018F87C` 1.4% (14.3 KB)
 - [ ] actor_hierarchy_behavior_suite | 0.6% | 1/134 fn | 96.5 KB | next: `RefreshWorldSphere__6CActorFv` 2.7% (148 B)

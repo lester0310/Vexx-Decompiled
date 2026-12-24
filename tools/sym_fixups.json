@@ -12217,5 +12217,19 @@
    "sym_CDebugI_PrintToScreen_802269B0",
    "CDebugI::PrintToScreen_802269B0"
   ]
+ ],
+ "player_respawn_point.o": [
+  [
+   "sym_CPlayerObject_MoveActiveHandClimbing",
+   "CPlayerObject::MoveActiveHandClimbing"
+  ],
+  [
+   "sym_CPlayerObject_OrientPlayerOnCliff",
+   "CPlayerObject::OrientPlayerOnCliff"
+  ],
+  [
+   "sym_CWallClimber_Position",
+   "CWallClimber::Position"
+  ]
  ]
 }
