@@ -307,12 +307,11 @@ struct CPortal : CActor {
     int word868;
 
     CActor* Target() const { return targets.front(); }
-    bool HasNoDistance() const { return automaticDistance == 0.0f; }
-    bool ActorIsNear(const CActor* actor, float factor) const;  // INFERRED
+    int ActorIsNear(const CActor* actor, float factor) const;  // INFERRED
     void OpenAutomaticPortal(CActor* actor);
     void CloseAutomaticPortal();
     void CalculateRotationThroughPortal();
-    bool HasAutomaticFlag(int flag) const { return automaticFlags & flag; }
+    int IsAutomatic() const { return !(automaticFlags & 1); }   // INFERRED
     // Leaves one target, the given actor.
     void SetTarget(CActor* actor) {
         clearTargets(&targets);

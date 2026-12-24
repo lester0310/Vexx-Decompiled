@@ -3,7 +3,7 @@
 
 struct CGame;
 struct CActorTree;
-struct CPlane { int word0; vector3 normal; float distance; };
+struct CPlane { int word0; float x, y, z, distance; };
 struct CSceneNode { char pad0[8]; void* planes; };              // INFERRED
 struct CSceneOwnerBase { char pad0[72]; };
 struct CSceneOwner : CSceneOwnerBase {                          // INFERRED
@@ -145,11 +145,11 @@ const CPlane* fn_800FD0CC(void*, const char* name);
 inline void PushTargetLevel(const String& fileName) {
     CGame* game = _g_Game;
     CLevelCreationInfo info;
-    info.fileName = fileName;
     info.word8 = 0;
     info.word4 = 0;
     info.word20 = 1;
     info.word24 = 1;
+    info.fileName = fileName;
     PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(game, info);
 }
 
@@ -252,20 +252,23 @@ extern const char lbl_80268E8C[] = "Portal closes while opening";
 extern const char lbl_80268EA8[] = "Retrying level load for target portal in level: %s\n";
 extern const char lbl_80268EDC[] = "Portal closes while waiting";
 
-inline bool CPortal::ActorIsNear(const CActor* actor, float factor) const {
-    bool near = false;
+inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
+    int near = 0;
     if (!actor->Has(0x1000000)) {
-        if (HasNoDistance()) {
+        int noDistance = automaticDistance == 0.0f;
+        if (noDistance) {
             near = isUpdated;
         } else {
+            const vector3& there = actor->position;
+            const vector3& here = position;
             float distance = automaticDistance * factor;
             distance *= distance;
-            float x = actor->position.x - position.x;
+            float x = there.x - here.x;
             float square = x * x;
             if (square <= distance) {
-                float z = actor->position.z - position.z;
+                float z = there.z - here.z;
                 if (z * z + square <= distance)
-                    near = InRange((actor->position.y - position.y) / factor, automaticLow, automaticHigh);
+                    near = InRange((there.y - here.y) / factor, automaticLow, automaticHigh);
             }
         }
     }
@@ -321,7 +324,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
         break;
     case CAutomaticPortalState::kOpen:
         if (self->isUpdated && near && lbl_802A630C) {
-            if (!self->HasAutomaticFlag(1) && fn_800E2870(self, player, camera)) {
+            if (self->IsAutomatic() && fn_800E2870(self, player, camera)) {
                 fn_800E7BF4(level->portalManager, player);
                 fn_800E6308(self, player, 0.0f);
                 state.Set(CAutomaticPortalState::kCrossing);
@@ -331,24 +334,22 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
         }
         break;
     case CAutomaticPortalState::kCrossing:
-        if (self->isUpdated && near && lbl_802A630C) {
-            if (!self->HasAutomaticFlag(1)) {
-                if (fn_800E2870(self, player, camera)) {
-                    fn_800E7BF4(level->portalManager, player);
-                } else {
-                    RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
-                    SetRendered__6CActorFi(player, 1);
-                    fn_800E77EC(self, player);
-                    state.Set(CAutomaticPortalState::kOpen);
-                }
-            }
-        } else {
+        if (!self->isUpdated || !near || !lbl_802A630C) {
             if (player) {
                 RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
                 SetRendered__6CActorFi(player, 1);
                 fn_800E77EC(self, player);
             }
             self->CloseAutomaticPortal();
+        } else if (self->IsAutomatic()) {
+            if (fn_800E2870(self, player, camera)) {
+                fn_800E7BF4(level->portalManager, player);
+            } else {
+                RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
+                SetRendered__6CActorFi(player, 1);
+                fn_800E77EC(self, player);
+                state.Set(CAutomaticPortalState::kOpen);
+            }
         }
         break;
     case CAutomaticPortalState::kCrossed:
@@ -528,7 +529,7 @@ extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
             vector3 eye;
             eye = camera->position;
             const CPlane* plane = fn_800FD0CC(planes, self->name);
-            if (plane && Dot(plane->normal, eye) - plane->distance < 0.0f)
+            if (plane && Dot(vector3(plane->x, plane->y, plane->z), eye) - plane->distance < 0.0f)
                 return 0;
         }
     }
