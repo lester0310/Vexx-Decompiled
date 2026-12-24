@@ -103,6 +103,7 @@ class Out:
             if sec=='.rodata' and by and 0 in by:
                 z=by[:by.index(0)]
                 if z and all(32<=c<127 or c in(9,10) for c in z) and len(z)>1: return '"'+z.decode().replace('\\','\\\\').replace('"','\\"').replace('\n','\\n').replace('\t','\\t')+'"','*C'
+            if sym in SIG: s.needf.add(sym); return f'reinterpret_cast<int>({s.sym(sym)})','int'
             s.needg.add(('A',sym)); return '&'+s.gname(sym),'*A_'+sym
         if k=='this': return 'this','*'+e.a[0]
         if k=='ldx':
@@ -292,6 +293,7 @@ class Out:
                 if x[2].k in('call','vcall','fcall') and t=='int' and ty=='void': ty='int'
                 if ty in('short','ushort','char','uchar'): ty='int'
                 f.vt[x[1]]=ty; v=s.co(v,t,ty)
+                if v==x[1]: continue
                 if ty in('*O','*F'): ty=f.vt[x[1]]='*'
                 L.append(P+(f'{s.t(ty)} ' if x[1] not in dec else '')+f'{x[1]} = {v};'); dec.add(x[1])
             elif k=='s':
@@ -362,7 +364,7 @@ class Out:
             if len(t)>1 and t[0]=='*': s.need.add(t[1:])
         L=[f'    {s.name(f"K@{f.n}@{a}")} local{a};' for a in sorted(f.usedloc)]+L
         for a in f.usedloc: s.need.add(f'K@{f.n}@{a}')
-        return f'{s.t(f.rt(s))} {s.sym(f.n)}({ps}) {{\n'+'\n'.join(L)+'\n}\n'
+        return f'{s.t(f.rt(s))} {s.sym(f.n)}({ps}) {{\n'+''.join(l+'\n' for l in L)+'}\n'
     # --- declarations
     def structs(s):
         s.inl=[];done={};out=[];todo=set(s.need);names=set()

@@ -1,558 +1,1385 @@
-// Vexx (GJXP51) - Span Area 1: bosses_yabu_final_encounter
-// Address: 0x801BD6E4 - 0x801C0004
-// Functions: 184 functions
+// Vexx (GJXP51): bosses_yabu_final_encounter
+// 152 of 184 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
+
+struct Data_lbl_802823A0;
+struct Data_lbl_802823A8;
+struct Data_lbl_80282420;
+struct Data_lbl_8028246C;
+struct Data_lbl_802825C8;
+struct Data_lbl_80282698;
+struct Data_lbl_802BE838;
+struct Data_lbl_8031EB48;
+struct Data_lbl_8031EB58;
+struct Argument0_fn_801BDA40;
+struct Argument0_fn_801BDDC4;
+struct Argument0_fn_801BDEA8;
+struct Argument0_fn_801BFFBC;
+struct Result_Player__6CLevelCFi;
+struct Result_Player__6CLevelCFi_512;
+struct Result_cl__Ct8safe_ptr1Z6CActor;
+struct Result___nw__FUi;
+struct Enemy;
+struct Enemy324;
+
+struct Data_lbl_8031EB48 {
+    int field0;
+};
+
+struct Data_lbl_802823A8 {
+    int field0;
+};
+
+struct Data_lbl_802825C8 {
+    int field0;
+};
+
+struct Data_lbl_8028246C {
+    int field0;
+};
+
+struct Data_lbl_8031EB58 {
+    int field0;
+};
+
+struct Data_lbl_80282420 {
+    int field0;
+};
+
+struct Data_lbl_802BE838 {
+    int field0;
+};
+
+struct Data_lbl_802823A0 {
+    int field0;
+};
+
+struct Data_lbl_80282698 {
+    int field0;
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+};
+
+struct Enemy324 {
+    int field0;
+    char unknown4[12];
+    float field16;
+};
+
+struct Result_Player__6CLevelCFi_512 {
+    char unknown0[24];
+    float field24;
+};
+
+struct Result_cl__Ct8safe_ptr1Z6CActor {
+    char unknown0[1600];
+    int field1600;
+};
+
+struct Argument0_fn_801BDDC4 {
+    char unknown0[88];
+    int field88;
+    char unknown92[1276];
+    char field1368[4];
+};
+
+struct Argument0_fn_801BDA40 {
+    char unknown0[88];
+    int field88;
+    char unknown92[1276];
+    char field1368[4];
+};
+
+struct Argument0_fn_801BFFBC {
+    char unknown0[88];
+    int field88;
+    char unknown92[1276];
+    char field1368[4];
+};
+
+struct Argument0_fn_801BDEA8 {
+    char unknown0[88];
+    int field88;
+    char unknown92[1276];
+    char field1368[4];
+};
+
+struct Result_Player__6CLevelCFiBase {
+    char unknown0[512];
+    Result_Player__6CLevelCFi_512* field512;
+    char unknown516[92];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54(Argument0_fn_801BDDC4*, int, int, int);
+};
+struct Result_Player__6CLevelCFi : Result_Player__6CLevelCFiBase {
+    float Get512_24Of() const;
+};
+
+struct EnemyBase {
+    char unknown0[88];
+    int field88;
+    char unknown92[16];
+    unsigned char field108;
+    char unknown109[215];
+    Enemy324* field324;
+    char unknown328[220];
+    int field548;
+    char unknown552[56];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13(int, Enemy*, int);
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76(int);
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117(float);
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+    virtual void Slot133();
+    virtual void Slot134();
+    virtual void Slot135();
+    virtual void Slot136();
+    virtual void Slot137();
+    virtual void Slot138();
+    virtual void Slot139();
+    virtual void Slot140();
+    virtual void Slot141();
+    virtual void Slot142();
+    virtual void Slot143();
+    virtual void Slot144();
+    virtual void Slot145();
+    virtual void Slot146();
+    virtual void Slot147();
+    virtual void Slot148();
+    virtual void Slot149();
+    virtual void Slot150();
+    virtual void Slot151();
+    virtual void Slot152();
+    virtual void Slot153();
+    virtual void Slot154();
+    virtual void Slot155();
+    virtual void Slot156();
+    virtual void Slot157();
+    virtual void Slot158();
+    virtual void Slot159();
+    virtual void Slot160();
+    virtual void Slot161();
+    virtual void Slot162();
+    virtual void Slot163();
+    virtual void Slot164();
+    virtual void Slot165();
+    virtual void Slot166();
+    virtual void Slot167();
+    virtual void Slot168();
+    virtual void Slot169();
+    virtual void Slot170();
+    virtual void Slot171();
+    virtual void Slot172();
+    virtual void Slot173();
+    virtual void Slot174();
+    virtual void Slot175();
+    virtual void Slot176();
+    virtual void Slot177();
+    virtual void Slot178();
+    virtual void Slot179();
+    virtual void Slot180();
+    virtual void Slot181();
+    virtual void Slot182();
+    virtual void Slot183();
+    virtual void Slot184();
+    virtual void Slot185();
+    virtual void Slot186();
+    virtual void Slot187();
+    virtual void Slot188();
+    virtual void Slot189();
+    virtual void Slot190();
+    virtual void Slot191();
+    virtual void Slot192();
+    virtual void Slot193();
+    virtual void Slot194();
+    virtual void Slot195();
+    virtual void Slot196();
+    virtual void Slot197();
+    virtual void Slot198();
+    virtual void Slot199();
+    virtual void Slot200();
+    virtual void Slot201();
+    virtual void Slot202();
+    virtual void Slot203();
+    virtual void Slot204();
+    virtual void Slot205();
+    virtual void Slot206();
+    virtual void Slot207();
+    virtual void Slot208();
+    virtual void Slot209();
+    virtual void Slot210();
+    virtual void Slot211();
+    virtual void Slot212();
+    virtual void Slot213();
+    virtual void Slot214();
+    virtual void Slot215();
+    virtual void Slot216();
+    virtual void Slot217();
+    virtual void Slot218();
+    virtual void Slot219();
+    virtual void Slot220();
+    virtual void Slot221();
+    virtual void Slot222();
+    virtual void Slot223();
+    virtual void Slot224();
+    virtual void Slot225();
+    virtual void Slot226();
+    virtual void Slot227();
+    virtual void Slot228();
+    virtual void Slot229();
+    virtual void Slot230();
+    virtual void Slot231();
+    virtual void Slot232();
+    virtual void Slot233();
+    virtual void Slot234();
+    virtual void Slot235();
+    virtual void Slot236();
+    virtual void Slot237();
+    virtual void Slot238();
+};
+struct Enemy : EnemyBase {
+    char unknown612[604];
+    int field1216;
+    char unknown1220[148];
+    char field1368[4];
+    char unknown1372[60];
+    char field1432[4];
+    char unknown1436[52];
+    float field1488;
+    char field1492[4];
+    char unknown1496[16];
+    int field1512;
+    char unknown1516[4];
+    int field1520;
+    int field1524;
+    int field1528;
+    char unknown1532[16];
+    int field1548;
+    char unknown1552[52];
+    int field1604;
+    int field1608;
+    int field1612;
+    char unknown1616[16];
+    float field1632;
+    unsigned char field1636;
+    char unknown1637[47];
+    int field1684;
+    float field1688;
+    char unknown1692[4];
+    int field1696;
+    int HasNo324() const;
+    int Get324_0() const;
+    int Get324_0Of() const;
+};
 
 extern "C" {
-void fn_801BD6E4() {
-    // Boss Yabu final encounter routine
+extern Data_lbl_802823A0 lbl_802823A0;
+extern Data_lbl_802823A8 lbl_802823A8;
+extern Data_lbl_80282420 lbl_80282420;
+extern Data_lbl_8028246C lbl_8028246C;
+extern Data_lbl_802825C8 lbl_802825C8;
+extern Data_lbl_80282698 lbl_80282698;
+extern Data_lbl_802BE838 lbl_802BE838;
+extern Data_lbl_8031EB48 lbl_8031EB48;
+extern Data_lbl_8031EB58 lbl_8031EB58;
+extern int lbl_802A7C64;
+extern int lbl_802A7D04;
+void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(int);
+void sym_CActor_SetAnimationMultiplier(int, int, float);
+Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
+void SetRendered__6CActorFi(Enemy*, int);
+void Update__6CActorFf(int, float);
+Result_cl__Ct8safe_ptr1Z6CActor* __cl__Ct8safe_ptr1Z6CActor(void*);
+void sym_ct__6CActorFPCcPCcPCc_800BA2D4(Result___nw__FUi*, int, int, int);
+int fn_801B7C10(Result___nw__FUi*, int, int, int);
+void fn_801B8430(void*, int, int, int);
+void fn_801BA744(int);
+void fn_801BA86C(int);
+void fn_801BA9F4(int, float);
+void fn_801BAC3C(int);
+void fn_801BAE68(int);
+void fn_801BB0E4(int);
+void fn_801BE918();
+void fn_801BE91C();
+void fn_801BE920();
+void fn_801BEC70(Enemy*);
+void fn_801BECC8(Enemy*);
+void fn_801BEDA4();
+void fn_801BEDA8(int);
+void fn_801BEE70();
+void fn_801BEE74();
+void fn_801BEE78();
+void fn_801BEEA8();
+void fn_801BEEAC();
+void fn_801BEEB0(Enemy*);
+void fn_801BEEF8();
+void fn_801BFC98();
+void fn_801BFC9C(Enemy*);
+void fn_801BFCE4(int);
+void fn_801BFD04(Enemy*);
+void fn_801BFD4C(Enemy*);
+void fn_801BFDC0(int);
+void fn_801BFDE0(Enemy*);
+void fn_801BFE6C(Enemy*);
+void fn_801BFEE0(int);
+void fn_801BFF00(Enemy*);
+void fn_801BFF48();
+void fn_801BFF4C(int);
+void fn_801BFF6C(Enemy*);
+void fn_801BFFB4();
+void fn_801BFFB8();
+void fn_801BFFBC(Argument0_fn_801BFFBC*);
+void fn_801C0004(int);
+void fn_801C008C(int);
+void fn_801C00F8(int);
+void fn_801C013C(int);
+void fn_801C0184();
+void fn_801C0188();
+void fn_801C018C(int);
+void fn_801C0210(int);
+void fn_801C0284();
+void fn_801C0288(int);
+void fn_801C02D0();
+void fn_801C02D4(int);
+void fn_801C0344(int);
+void fn_801C0370(int);
+void fn_801C0390(int);
+void fn_801C03D8();
+void fn_801C03DC();
+void fn_801C03E0(int);
+void fn_801C0428();
+void fn_801C042C();
+void fn_801C0430(int);
+void fn_801C04C8();
+void fn_801C04CC(int);
+void fn_801C04DC(int);
+void fn_801C0524(int);
+void fn_801C0578();
+void fn_801C84A0(Enemy*, int);
+void fn_801CD598(Enemy*, int);
+void fn_801CF280(Enemy*);
+void fn_801CF50C(Enemy*, int, int, float);
+void fn_801CF914(Enemy*, int);
+void fn_801CF960(Argument0_fn_801BFFBC*);
+void fn_801D3518(void*, Result_Player__6CLevelCFi*);
+void fn_801D3550(void*, int);
+int fn_801DA548(Enemy*, int);
+void fn_8020D00C(int, int);
+int fn_80254E8C(void*);
+void link__t8safe_ptr1Z6CActorP6CActor(Data_lbl_8031EB58*, int);
 }
-void fn_801BD718() {
-    // Boss Yabu final encounter routine
+
+inline int Enemy::HasNo324() const { return field324 == 0; }
+inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
+inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
+inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
+
+extern "C" {
+void fn_801BD6E4(Enemy* self) {
+    self->Slot222();
 }
+
+void fn_801BD718(Enemy* self) {
+    self->Slot223();
+}
+
 void fn_801BD74C() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BD7A8() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BD83C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BD83C(Enemy* self, int argument1) {
+    fn_801CD598(self, argument1);
+    self->Slot76(1);
 }
+
 void fn_801BD884() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BD8B4() {
-    // Boss Yabu final encounter routine
+
+int fn_801BD8B4(Enemy* self) {
+    return (fn_80254E8C(&self->field1492) != 0) && self->field1512 <= 0;
 }
+
 void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BD9CC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BD9CC(int argument0) {
+    fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
+
 void fn_801BD9EC() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BD9F0() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BD9F4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BD9F4(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(23);
+    }
 }
+
 void fn_801BDA3C() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BDA40() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDA40(Argument0_fn_801BDA40* argument0) {
+    int value18 = argument0->field88;
+    fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value18, 0));
 }
+
 void fn_801BDA84() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BDB4C() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BDB50() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDB50(Enemy* self) {
+    fn_801D3518(&self->field1368, 0);
+    if (self->field1488 < 0.0f) {
+        self->field1488 = 0.5f;
+    }
+    self->field1548 = 0;
 }
+
 void fn_801BDBAC() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BDCCC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDCCC(Enemy* self) {
+    SetRendered__6CActorFi(self, 1);
+    self->field548 = self->field548 & -41;
+    self->field1488 = -1.0f;
 }
+
 void fn_801BDD18() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BDD1C() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BDD20() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BDD24() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDD24(Enemy* self) {
+    fn_801D3550(&self->field1368, reinterpret_cast<int>(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)) + 72);
+    if (self->field1512 < 0) {
+        self->field1512 = self->field1528;
+    }
 }
-void fn_801BDD7C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDD7C(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(21);
+    }
 }
-void fn_801BDDC4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDDC4(Argument0_fn_801BDDC4* argument0) {
+    int value18 = argument0->field88;
+    Player__6CLevelCFi(value18, 0)->Slot54(argument0, 5, 0, 0);
+    int value4c = argument0->field88;
+    fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value4c, 0));
 }
-void fn_801BDE3C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDE3C(Enemy* self) {
+    float value2cf13;
+    if (self->field324 != 0) {
+        value2cf13 = self->field324->field16;
+    } else {
+        value2cf13 = 0.0f;
+    }
+    if (value2cf13 > 1.25f) {
+        self->Slot76(24);
+    }
 }
+
 void fn_801BDEA4() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BDEA8() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDEA8(Argument0_fn_801BDEA8* argument0) {
+    int value18 = argument0->field88;
+    fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value18, 0));
 }
-void fn_801BDEEC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BDEEC(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(23);
+    }
 }
+
 void fn_801BDF34() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BE014() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BE07C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE07C(Enemy* self) {
+    if (self->field108 != 0) {
+        int value20 = self->field1520;
+        self->field1520 = value20 + 1;
+        if (value20 + 1 >= self->field1524) {
+            self->Slot238();
+        }
+        self->Slot76(24);
+    }
 }
+
 void fn_801BE0FC() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BE100() {
-    // Boss Yabu final encounter routine
+
+int fn_801BE100() {
+    return reinterpret_cast<int>(&lbl_802823A8);
 }
-void fn_801BE10C() {
-    // Boss Yabu final encounter routine
+
+int fn_801BE10C() {
+    return reinterpret_cast<int>(&lbl_802823A0);
 }
+
 void fn_801BE118() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BE168() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BE1F0() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BE284() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE284(Enemy* self) {
+    self->Slot76(4);
 }
+
 void fn_801BE2BC() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BE2C0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE2C0(Enemy* self) {
+    Result_cl__Ct8safe_ptr1Z6CActor* value18 = __cl__Ct8safe_ptr1Z6CActor(&self->field1432);
+    fn_801CF914(self, value18->field1600);
+    int value2c = value18->field1600;
+    if (fn_801DA548(self, value2c) != 0) {
+        self->Slot13(6, self, lbl_802A7C64);
+    }
 }
+
 void fn_801BE33C() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BE3AC() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BE3DC() {
-    // Boss Yabu final encounter routine
+
+int fn_801BE3DC(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(616));
+    sym_ct__6CActorFPCcPCcPCc_800BA2D4(value20, argument0, argument1, argument2);
+    value20->field608 = reinterpret_cast<int>(&lbl_802BE838);
+    return reinterpret_cast<int>(value20);
 }
-void fn_801BE438() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE438(int argument0, float number1) {
+    Update__6CActorFf(argument0, number1);
 }
-void fn_801BE458() {
-    // Boss Yabu final encounter routine
+
+int fn_801BE458() {
+    return reinterpret_cast<int>(&lbl_8028246C);
 }
-void fn_801BE464() {
-    // Boss Yabu final encounter routine
+
+int fn_801BE464() {
+    return reinterpret_cast<int>(&lbl_80282420);
 }
+
 void fn_801BE470() {
-    // Boss Yabu final encounter routine
+    fn_801BE918();
 }
+
 void fn_801BE490() {
-    // Boss Yabu final encounter routine
+    fn_801BE91C();
 }
+
 void fn_801BE4B0() {
-    // Boss Yabu final encounter routine
+    fn_801BE920();
 }
-void fn_801BE4D0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE4D0(Enemy* self) {
+    fn_801BEC70(self);
 }
-void fn_801BE4F0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE4F0(Enemy* self) {
+    fn_801BECC8(self);
 }
+
 void fn_801BE510() {
-    // Boss Yabu final encounter routine
+    fn_801BEDA4();
 }
-void fn_801BE530() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE530(int argument0) {
+    fn_801BEDA8(argument0);
 }
+
 void fn_801BE550() {
-    // Boss Yabu final encounter routine
+    fn_801BEE70();
 }
+
 void fn_801BE570() {
-    // Boss Yabu final encounter routine
+    fn_801BEE74();
 }
+
 void fn_801BE590() {
-    // Boss Yabu final encounter routine
+    fn_801BEE78();
 }
-void fn_801BE5B0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE5B0(int argument0) {
+    sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(argument0);
 }
+
 void fn_801BE5D0() {
-    // Boss Yabu final encounter routine
+    fn_801BEEA8();
 }
+
 void fn_801BE5F0() {
-    // Boss Yabu final encounter routine
+    fn_801BEEAC();
 }
-void fn_801BE610() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE610(Enemy* self) {
+    fn_801BEEB0(self);
 }
+
 void fn_801BE630() {
-    // Boss Yabu final encounter routine
+    fn_801BEEF8();
 }
+
 void fn_801BE650() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BE6DC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE6DC(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1640));
+    link__t8safe_ptr1Z6CActorP6CActor(&lbl_8031EB58, fn_801B7C10(value20, argument0, argument1, argument2));
+    __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB58);
 }
+
 void fn_801BE73C() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BE7FC() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BE8B8() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE8B8(Enemy* self) {
+    self->field1604 = 4;
 }
-void fn_801BE8C4() {
-    // Boss Yabu final encounter routine
+
+int fn_801BE8C4(Enemy* self) {
+    return (self->Get324_0() != 30) && (self->Get324_0() != 31) && (self->field1636 == 0);
 }
+
 void fn_801BE918() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BE91C() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BE920() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BE924() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE924(Enemy* self, float number1) {
+    if (self->field1636 != 0) {
+        if (self->field1632 < 0.0f) {
+            self->field1632 = 0.0f;
+        }
+        float value34 = self->field1632;
+        self->field1632 = value34 + number1;
+        if (value34 + number1 > 3.0f) {
+            self->Slot76(29);
+        }
+    }
 }
-void fn_801BE9A0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BE9A0(Enemy* self) {
+    self->Slot55();
 }
+
 void fn_801BE9D4() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BEA80() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BEB98() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BEC6C() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BEC70() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEC70(Enemy* self) {
+    if (self->field1608 < 0) {
+        int value20 = self->field88;
+        fn_801D3518(&self->field1368, Player__6CLevelCFi(value20, 0));
+        self->field1608 = 2;
+    }
 }
-void fn_801BECC8() {
-    // Boss Yabu final encounter routine
+
+void fn_801BECC8(Enemy* self) {
+    if (self->field108 != 0) {
+        int value20 = self->field1608;
+        self->field1608 = value20 - 1;
+        if (value20 - 1 > 0) {
+            self->Slot76(0);
+            self->Slot76(28);
+        } else {
+            self->field1608 = -1;
+            self->field1604 = self->field1604 - 1;
+            self->Slot76(24);
+            if (self->field1604 <= 0 && (self->field1612 == 0)) {
+                self->field1612 = 1;
+                self->field1528 = 3;
+            }
+        }
+    }
 }
+
 void fn_801BEDA4() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BEDA8() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEDA8(int) {
+    // not written yet
 }
+
 void fn_801BEE70() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BEE74() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BEE78() {
-    // Boss Yabu final encounter routine
 }
-void AdvanceSummonWraithsToSelf2Mode() {
-    // Boss Yabu final encounter routine
+
+void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(int) {
+    // not written yet
 }
+
 void fn_801BEEA8() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BEEAC() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BEEB0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEEB0(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(30);
+    }
 }
+
 void fn_801BEEF8() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BEEFC() {
-    // Boss Yabu final encounter routine
+
+int fn_801BEEFC() {
+    return reinterpret_cast<int>(&lbl_80282698);
 }
-void fn_801BEF08() {
-    // Boss Yabu final encounter routine
+
+int fn_801BEF08() {
+    return reinterpret_cast<int>(&lbl_802825C8);
 }
+
 void fn_801BEF14() {
-    // Boss Yabu final encounter routine
+    fn_801BFC98();
 }
-void fn_801BEF34() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEF34(Enemy* self) {
+    fn_801BFC9C(self);
 }
-void fn_801BEF54() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEF54(int argument0) {
+    fn_801BA744(argument0);
 }
-void fn_801BEF74() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEF74(int argument0) {
+    fn_801BFCE4(argument0);
 }
-void fn_801BEF94() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEF94(Enemy* self) {
+    fn_801BFD04(self);
 }
-void fn_801BEFB4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEFB4(Enemy* self) {
+    fn_801BFD4C(self);
 }
-void fn_801BEFD4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEFD4(int argument0) {
+    fn_801BFDC0(argument0);
 }
-void fn_801BEFF4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BEFF4(Enemy* self) {
+    fn_801BFDE0(self);
 }
-void fn_801BF014() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF014(Enemy* self) {
+    fn_801BFE6C(self);
 }
-void fn_801BF034() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF034(int argument0) {
+    fn_801BFEE0(argument0);
 }
-void fn_801BF054() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF054(Enemy* self) {
+    fn_801BFF00(self);
 }
+
 void fn_801BF074() {
-    // Boss Yabu final encounter routine
+    fn_801BFF48();
 }
-void fn_801BF094() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF094(int argument0) {
+    fn_801BFF4C(argument0);
 }
-void fn_801BF0B4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF0B4(Enemy* self) {
+    fn_801BFF6C(self);
 }
+
 void fn_801BF0D4() {
-    // Boss Yabu final encounter routine
+    fn_801BFFB4();
 }
+
 void fn_801BF0F4() {
-    // Boss Yabu final encounter routine
+    fn_801C0284();
 }
-void fn_801BF114() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF114(int argument0) {
+    fn_801C0288(argument0);
 }
+
 void fn_801BF134() {
-    // Boss Yabu final encounter routine
+    fn_801C02D0();
 }
-void fn_801BF154() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF154(int argument0) {
+    fn_801C02D4(argument0);
 }
-void fn_801BF174() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF174(int argument0) {
+    fn_801BAC3C(argument0);
 }
-void fn_801BF194() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF194(int argument0) {
+    fn_801C0344(argument0);
 }
-void fn_801BF1B4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF1B4(int argument0) {
+    fn_801C0370(argument0);
 }
-void fn_801BF1D4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF1D4(int argument0) {
+    fn_801C0390(argument0);
 }
+
 void fn_801BF1F4() {
-    // Boss Yabu final encounter routine
+    fn_801C03D8();
 }
+
 void fn_801BF214() {
-    // Boss Yabu final encounter routine
+    fn_801C03DC();
 }
-void fn_801BF234() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF234(int argument0) {
+    fn_801C03E0(argument0);
 }
+
 void fn_801BF254() {
-    // Boss Yabu final encounter routine
+    fn_801C0428();
 }
+
 void fn_801BF274() {
-    // Boss Yabu final encounter routine
+    fn_801C042C();
 }
-void fn_801BF294() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF294(int argument0) {
+    fn_801C0430(argument0);
 }
+
 void fn_801BF2B4() {
-    // Boss Yabu final encounter routine
+    fn_801C04C8();
 }
-void fn_801BF2D4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF2D4(int argument0) {
+    fn_801C04CC(argument0);
 }
-void fn_801BF2F4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF2F4(int argument0) {
+    fn_801C04DC(argument0);
 }
+
 void fn_801BF314() {
-    // Boss Yabu final encounter routine
+    fn_801C0578();
 }
-void fn_801BF334() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF334(int argument0) {
+    fn_801BA86C(argument0);
 }
-void fn_801BF354() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF354(int argument0, float number1) {
+    fn_801BA9F4(argument0, number1);
 }
+
 void fn_801BF374() {
-    // Boss Yabu final encounter routine
+    fn_801BFFB8();
 }
-void fn_801BF394() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF394(int argument0) {
+    fn_801BFFBC(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
-void fn_801BF3B4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF3B4(int argument0) {
+    fn_801C0004(argument0);
 }
-void fn_801BF3D4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF3D4(int argument0) {
+    fn_801C008C(argument0);
 }
-void fn_801BF3F4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF3F4(int argument0) {
+    fn_801C00F8(argument0);
 }
-void fn_801BF414() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF414(int argument0) {
+    fn_801C013C(argument0);
 }
+
 void fn_801BF434() {
-    // Boss Yabu final encounter routine
+    fn_801C0184();
 }
+
 void fn_801BF454() {
-    // Boss Yabu final encounter routine
+    fn_801C0188();
 }
-void fn_801BF474() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF474(int argument0) {
+    fn_801C018C(argument0);
 }
-void fn_801BF494() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF494(int argument0) {
+    fn_801C0210(argument0);
 }
-void fn_801BF4B4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF4B4(int argument0) {
+    fn_801BAE68(argument0);
 }
-void fn_801BF4D4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF4D4(int argument0) {
+    fn_801BB0E4(argument0);
 }
-void fn_801BF4F4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF4F4(int argument0) {
+    fn_801C0524(argument0);
 }
+
 void fn_801BF514() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BF570() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF570(int argument0, int argument1, int argument2) {
+    fn_801B8430(operator new(1888), argument0, argument1, argument2);
 }
+
 void fn_801BF5B8() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void HandleAllResourcesLoaded() {
-    // Boss Yabu final encounter routine
+
+void sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded() {
+    // not written yet
 }
-void fn_801BF6A8() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF6A8(Enemy* self) {
+    if (self->Get324_0Of() == 7) {
+        if (self->field1688 > 2.5f) {
+            if (self->field1216 != 0) {
+                fn_8020D00C(self->field1216, 3);
+            }
+            self->field1216 = 0;
+        } else {
+            self->Slot76(0);
+            self->Slot76(7);
+        }
+    }
 }
-void fn_801BF758() {
-    // Boss Yabu final encounter routine
+
+int fn_801BF758() {
+    return 0;
 }
-void fn_801BF760() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF760(Enemy* self, int argument1) {
+    if (self->Get324_0Of() != 32) {
+        fn_801C84A0(self, argument1);
+    }
 }
-void fn_801BF79C() {
-    // Boss Yabu final encounter routine
+
+int fn_801BF79C(int argument0, int argument1) {
+    if (lbl_802A7D04 != 0) {
+        return 0;
+    }
+    return (argument1 == 31) || (argument1 == 34);
 }
+
 void fn_801BF7CC() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BF8A4() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BF958() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
-void fn_801BF99C() {
-    // Boss Yabu final encounter routine
+
+float fn_801BF99C(Enemy* self) {
+    if (self->Get324_0Of() != 7) {
+        return 5.5f;
+    }
+    return 3.5f;
 }
-void fn_801BF9D0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BF9D0(int argument0) {
+    fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
+
 void fn_801BF9F0() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BF9F4() {
-    // Boss Yabu final encounter routine
 }
-void EnterSwoopAttack() {
-    // Boss Yabu final encounter routine
+
+void sym_CSnicker_EnterSwoopAttack() {
+    // not written yet
 }
-void fn_801BFA38() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFA38(int argument0) {
+    sym_CActor_SetAnimationMultiplier(argument0, 1, 1.0f);
 }
-void fn_801BFA64() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFA64(Enemy* self) {
+    if (self->field1688 < 0.0f) {
+        self->field1688 = 0.0f;
+        self->field1684 = 8;
+    }
+    fn_801CF50C(self, 8, 1, 1.0f);
 }
-void fn_801BFAB4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFAB4(int argument0) {
+    sym_CActor_SetAnimationMultiplier(argument0, 1, 1.0f);
 }
+
 void fn_801BFAE0() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BFAFC() {
-    // Boss Yabu final encounter routine
+    // not written yet
 }
+
 void fn_801BFB9C() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BFBA0() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BFBA4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFBA4(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(24);
+    }
 }
-void fn_801BFBEC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFBEC(Enemy* self) {
+    self->field1696 = 0;
 }
+
 void fn_801BFBF8() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BFBFC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFBFC(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(1);
+    }
 }
+
 void fn_801BFC44() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BFC48() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFC48(Enemy* self) {
+    self->Slot117(0.0f);
+    fn_801CF280(self);
 }
+
 void fn_801BFC98() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BFC9C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFC9C(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(4);
+    }
 }
-void fn_801BFCE4() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFCE4(int argument0) {
+    fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
-void fn_801BFD04() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFD04(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(4);
+    }
 }
-void fn_801BFD4C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFD4C(Enemy*) {
+    // not written yet
 }
-void fn_801BFDC0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFDC0(int argument0) {
+    fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
-void fn_801BFDE0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFDE0(Enemy* self) {
+    int choice74r4;
+    if (self->field108 != 0) {
+        int value20 = self->field88;
+        Result_Player__6CLevelCFi* value28 = Player__6CLevelCFi(value20, 0);
+        choice74r4 = value28->Get512_24Of() > 0.0f ? 28 : 29;
+        self->Slot76(choice74r4);
+    }
 }
-void fn_801BFE6C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFE6C(Enemy*) {
+    // not written yet
 }
-void fn_801BFEE0() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFEE0(int argument0) {
+    fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
-void fn_801BFF00() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFF00(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(4);
+    }
 }
+
 void fn_801BFF48() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BFF4C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFF4C(int argument0) {
+    fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
-void fn_801BFF6C() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFF6C(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot76(4);
+    }
 }
+
 void fn_801BFFB4() {
-    // Boss Yabu final encounter routine
 }
+
 void fn_801BFFB8() {
-    // Boss Yabu final encounter routine
 }
-void fn_801BFFBC() {
-    // Boss Yabu final encounter routine
+
+void fn_801BFFBC(Argument0_fn_801BFFBC* argument0) {
+    fn_801CF960(argument0);
+    int value1c = argument0->field88;
+    fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value1c, 0));
 }
 }

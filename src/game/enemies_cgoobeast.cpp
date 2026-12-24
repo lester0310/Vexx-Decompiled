@@ -1,322 +1,613 @@
-// Vexx (GJXP51) - Span Area 2: enemies_cgoobeast
-// Address: 0x801D34C0 - 0x801D58DC (size 0x241C)
-// Functions: 44 functions
+// Vexx (GJXP51): enemies_cgoobeast
+// 17 of 44 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
 
-class CGeneralAi {
-public:
-    class CTarget {
-    public:
-        void operator()();
-    };
+struct Data_lbl_80284B9C;
+struct Data_lbl_80284BA4;
+struct Data_lbl_80284BDC;
+struct Data_lbl_80284BE4;
+struct Data_lbl_80284C1C;
+struct Data_lbl_80284C24;
+struct Data_lbl_80284DB0;
+struct Data_lbl_802C6418;
+struct Argument0_fn_801D3518;
+struct Argument0_fn_801D5854;
+struct Result_Player__6CLevelCFi;
+struct Result___nw__FUi;
+struct Result___rf__17safe_ptrCFv;
+struct Enemy;
+struct Enemy324;
+
+struct Data_lbl_80284BA4 {
+    int field0;
 };
 
-class CGooBeast {
-public:
-    void HandleAttackFromPlayer();
-    void CopyStateFrom();
+struct Data_lbl_80284B9C {
+    int field0;
 };
 
-class CMiniGooBeast {
-public:
-    void HandleSpawnedActor();
-    void EnterDieMode();
+struct Data_lbl_802C6418 {
+    int field0;
 };
 
-// 0x801D34C0 (88 bytes): CGeneralAi::CTarget::operator()
-void CGeneralAi::CTarget::operator()() {
-    // Target query invocation
-}
+struct Data_lbl_80284DB0 {
+    int field0;
+};
+
+struct Data_lbl_80284BE4 {
+    int field0;
+};
+
+struct Data_lbl_80284BDC {
+    int field0;
+};
+
+struct Data_lbl_80284C1C {
+    int field0;
+};
+
+struct Data_lbl_80284C24 {
+    int field0;
+};
+
+struct Enemy324 {
+    char unknown0[16];
+    float field16;
+};
+
+struct Argument0_fn_801D3518 {
+    int field0;
+    char field4[4];
+};
+
+struct Argument0_fn_801D5854 {
+    char unknown0[88];
+    int field88;
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[788];
+    char field1400[4];
+    char unknown1404[8];
+    float field1412;
+    int field1416;
+    int field1420;
+};
+
+struct Result___rf__17safe_ptrCFvBase {
+    char unknown0[608];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+};
+struct Result___rf__17safe_ptrCFv : Result___rf__17safe_ptrCFvBase {
+
+};
+
+struct Result_Player__6CLevelCFiBase {
+    char unknown0[608];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54(Argument0_fn_801D5854*, int, int, int);
+};
+struct Result_Player__6CLevelCFi : Result_Player__6CLevelCFiBase {
+    char unknown612[492];
+    float field1104;
+};
+
+struct EnemyBase {
+    char unknown0[88];
+    int field88;
+    char unknown92[16];
+    unsigned char field108;
+    char unknown109[215];
+    Enemy324* field324;
+    char unknown328[280];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13(int, Enemy*, int);
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76(int);
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117();
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+    virtual void Slot133();
+    virtual void Slot134();
+    virtual void Slot135();
+    virtual void Slot136();
+    virtual void Slot137();
+    virtual void Slot138();
+    virtual void Slot139();
+    virtual void Slot140();
+    virtual void Slot141();
+};
+struct Enemy : EnemyBase {
+    char unknown612[329];
+    char field941;
+    char unknown942[458];
+    char field1400[4];
+    char unknown1404[8];
+    float field1412;
+};
 
 extern "C" {
-// 0x801D3518 (56 bytes): fn_801D3518
-void fn_801D3518() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+extern Data_lbl_80284B9C lbl_80284B9C;
+extern Data_lbl_80284BA4 lbl_80284BA4;
+extern Data_lbl_80284BDC lbl_80284BDC;
+extern Data_lbl_80284BE4 lbl_80284BE4;
+extern Data_lbl_80284C1C lbl_80284C1C;
+extern Data_lbl_80284C24 lbl_80284C24;
+extern Data_lbl_80284DB0 lbl_80284DB0;
+extern Data_lbl_802C6418 lbl_802C6418;
+extern int lbl_802A7DD0;
+Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
+void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(Enemy*, int);
+Result___rf__17safe_ptrCFv* __rf__17safe_ptrCFv(void*);
+void fn_800CB864(Enemy*, int, int, float);
+int fn_800D3F30();
+void fn_800D62B8(Enemy*, int, int, Enemy*, int);
+void fn_801C3840(Result___nw__FUi*, int, int, int);
+void fn_801C9414(Enemy*, Result_Player__6CLevelCFi*);
+void fn_801C9A50(Argument0_fn_801D5854*);
+void fn_801CD598(Enemy*, int);
+void fn_801CF960(int);
+void fn_801D35AC();
+void fn_8023F044(void*, int);
+void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 }
 
+
+
 extern "C" {
-// 0x801D3550 (92 bytes): fn_801D3550
+void sym_CGeneralAi_CTarget_operator() {
+    // not written yet
+}
+
+void fn_801D3518(Argument0_fn_801D3518* argument0, int argument1) {
+    int value1cr0 = 1;
+    if (argument1 == 0) {
+        value1cr0 = 0;
+    }
+    argument0->field0 = value1cr0;
+    link__t8safe_ptr1Z6CActorP6CActor(&argument0->field4, argument1);
+}
+
 void fn_801D3550() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D35AC (2440 bytes): fn_801D35AC
 void fn_801D35AC() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-// 0x801D3F34 (392 bytes): CGooBeast::HandleAttackFromPlayer
-void CGooBeast::HandleAttackFromPlayer() {
-    // CGooBeast player damage response
+    // not written yet
 }
 
-extern "C" {
-// 0x801D40BC (316 bytes): fn_801D40BC
+void sym_CGooBeast_HandleAttackFromPlayer() {
+    // not written yet
+}
+
 void fn_801D40BC() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D41F8 (12 bytes): fn_801D41F8
-void fn_801D41F8() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4204 (12 bytes): fn_801D4204
-void fn_801D4204() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+int fn_801D41F8() {
+    return reinterpret_cast<int>(&lbl_80284BA4);
 }
 
-extern "C" {
-// 0x801D4210 (48 bytes): fn_801D4210
+int fn_801D4204() {
+    return reinterpret_cast<int>(&lbl_80284B9C);
+}
+
 void fn_801D4210() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4240 (148 bytes): fn_801D4240
 void fn_801D4240() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D42D4 (168 bytes): fn_801D42D4
 void fn_801D42D4() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D437C (96 bytes): fn_801D437C
-void fn_801D437C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D43DC (68 bytes): fn_801D43DC
-void fn_801D43DC() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D4420 (12 bytes): fn_801D4420
-void fn_801D4420() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+void fn_801D437C(Enemy* self, int argument1) {
+    fn_801CD598(self, argument1);
+    fn_800D62B8(self, 9, reinterpret_cast<int>(fn_801D35AC), self, 0);
+    self->Slot127();
 }
 
-extern "C" {
-// 0x801D442C (12 bytes): fn_801D442C
-void fn_801D442C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+void fn_801D43DC(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot55();
+    }
 }
 
-extern "C" {
-// 0x801D4438 (48 bytes): fn_801D4438
+int fn_801D4420() {
+    return reinterpret_cast<int>(&lbl_80284BE4);
+}
+
+int fn_801D442C() {
+    return reinterpret_cast<int>(&lbl_80284BDC);
+}
+
 void fn_801D4438() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4468 (228 bytes): fn_801D4468
 void fn_801D4468() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D454C (180 bytes): fn_801D454C
 void fn_801D454C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-// 0x801D4600 (84 bytes): CGooBeast::CopyStateFrom
-void CGooBeast::CopyStateFrom() {
-    // CGooBeast copy parent creature state
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4654 (12 bytes): fn_801D4654
-void fn_801D4654() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+void sym_CGooBeast_CopyStateFrom() {
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4660 (12 bytes): fn_801D4660
-void fn_801D4660() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+int fn_801D4654() {
+    return reinterpret_cast<int>(&lbl_80284C24);
 }
 
-extern "C" {
-// 0x801D466C (48 bytes): fn_801D466C
+int fn_801D4660() {
+    return reinterpret_cast<int>(&lbl_80284C1C);
+}
+
 void fn_801D466C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D469C (232 bytes): fn_801D469C
 void fn_801D469C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4784 (160 bytes): fn_801D4784
 void fn_801D4784() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4824 (104 bytes): fn_801D4824
 void fn_801D4824() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D488C (140 bytes): fn_801D488C
-void fn_801D488C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-// 0x801D4918 (184 bytes): CMiniGooBeast::HandleSpawnedActor
-void CMiniGooBeast::HandleSpawnedActor() {
-    // CMiniGooBeast spawned split handler
+void fn_801D488C(Enemy* self) {
+    float value30f13;
+    if (self->field324 != 0) {
+        value30f13 = self->field324->field16;
+    } else {
+        value30f13 = 0.0f;
+    }
+    if (value30f13 > 0.1f) {
+        self->field941 = 1;
+        fn_800CB864(self, 1, 1, 0.0f);
+        self->Slot141();
+    }
 }
 
-// 0x801D49D0 (68 bytes): CMiniGooBeast::EnterDieMode
-void CMiniGooBeast::EnterDieMode() {
-    // CMiniGooBeast death sequence
+void sym_CMiniGooBeast_HandleSpawnedActor() {
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4A14 (1044 bytes): fn_801D4A14
+void sym_CMiniGooBeast_EnterDieMode() {
+    // not written yet
+}
+
 void fn_801D4A14() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4E28 (176 bytes): fn_801D4E28
 void fn_801D4E28() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D4ED8 (356 bytes): fn_801D4ED8
 void fn_801D4ED8() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D503C (780 bytes): fn_801D503C
 void fn_801D503C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D5348 (332 bytes): fn_801D5348
 void fn_801D5348() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D5494 (128 bytes): fn_801D5494
 void fn_801D5494() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D5514 (12 bytes): fn_801D5514
-void fn_801D5514() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D5520 (80 bytes): fn_801D5520
+int fn_801D5514() {
+    return reinterpret_cast<int>(&lbl_80284DB0);
+}
+
 void fn_801D5520() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D5570 (104 bytes): fn_801D5570
 void fn_801D5570() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D55D8 (128 bytes): fn_801D55D8
-void fn_801D55D8() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D5658 (4 bytes): fn_801D5658
+int fn_801D55D8(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1424));
+    fn_801C3840(value20, argument0, argument1, argument2);
+    value20->field608 = reinterpret_cast<int>(&lbl_802C6418);
+    fn_8023F044(&value20->field1400, 0);
+    value20->field1416 = 0;
+    value20->field1420 = 0;
+    value20->field1412 = -1.0f;
+    return reinterpret_cast<int>(value20);
+}
+
 void fn_801D5658() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
 }
 
-extern "C" {
-// 0x801D565C (272 bytes): fn_801D565C
-void fn_801D565C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+int fn_801D565C(Enemy* self, int argument1, int argument2) {
+    int valuef8r3;
+    if (argument2 != 6) {
+        valuef8r3 = fn_800D3F30();
+    } else {
+        __rf__17safe_ptrCFv(&self->field1400)->Slot55();
+        link__t8safe_ptr1Z6CActorP6CActor(&self->field1400, 0);
+        self->Slot76(9);
+        int value74 = self->field88;
+        Result_Player__6CLevelCFi* value7c = Player__6CLevelCFi(value74, 0);
+        float value90 = value7c->field1104;
+        value7c->field1104 = value90 * 0.25f;
+        int value9c = self->field88;
+        fn_801C9414(self, Player__6CLevelCFi(value9c, 0));
+        value7c->field1104 = value90;
+        self->field1412 = -1.0f;
+        RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 524288);
+        self->Slot13(6, self, lbl_802A7DD0);
+        valuef8r3 = 0;
+    }
+    return valuef8r3;
 }
 
-extern "C" {
-// 0x801D576C (232 bytes): fn_801D576C
 void fn_801D576C() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
-}
-
-extern "C" {
-// 0x801D5854 (100 bytes): fn_801D5854
-void fn_801D5854() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801D58B8 (32 bytes): fn_801D58B8
-void fn_801D58B8() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
-}
+void fn_801D5854(Argument0_fn_801D5854* argument0) {
+    int value18 = argument0->field88;
+    Player__6CLevelCFi(value18, 0)->Slot54(argument0, 7, 0, 0);
+    fn_801C9A50(argument0);
 }
 
-extern "C" {
-// 0x801D58D8 (4 bytes): fn_801D58D8
+void fn_801D58B8(int argument0) {
+    fn_801CF960(argument0);
+}
+
 void fn_801D58D8() {
-    // CGooBeast / CMiniGooBeast amorphous split and strike routine
 }
 }
-

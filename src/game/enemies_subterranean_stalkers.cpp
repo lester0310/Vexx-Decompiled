@@ -1,879 +1,967 @@
-// Vexx (GJXP51) - Span Area 2: enemies_subterranean_stalkers
-// Address: 0x801DC458 - 0x801E0134 (size 0x3CDC)
-// Functions: 125 functions
+// Vexx (GJXP51): enemies_subterranean_stalkers
+// 98 of 125 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
+
+struct Data_lbl_802859F4;
+struct Data_lbl_80285A34;
+struct Data_lbl_80285C20;
+struct Data_lbl_80285C28;
+struct Data_lbl_80285D6C;
+struct Data_lbl_80285DD4;
+struct Data_lbl_802CA6C0;
+struct Argument0_fn_801DFE1C;
+struct Result_nMachinePart__6CActorCFi;
+struct Result_Player__6CLevelCFi;
+struct Result_Player__6CLevelCFi_512;
+struct Result___nw__FUi;
+struct Enemy;
+struct Enemy324;
+struct Enemy524;
+struct Enemy524_68;
+struct Enemy524_68_8;
+
+struct Enemy324 {
+    int field0;
+};
+
+struct Data_lbl_80285C20 {
+    int field0;
+};
+
+struct Data_lbl_80285C28 {
+    int field0;
+};
+
+struct Data_lbl_802CA6C0 {
+    int field0;
+};
+
+struct Data_lbl_80285A34 {
+    int field0;
+};
+
+struct Data_lbl_802859F4 {
+    int field0;
+};
+
+struct Data_lbl_80285D6C {
+    int field0;
+};
+
+struct Data_lbl_80285DD4 {
+    int field0;
+};
+
+struct Enemy524_68_8 {
+    char unknown0[4];
+    int field4;
+};
+
+struct Enemy524 {
+    char unknown0[68];
+    Enemy524_68* field68;
+};
+
+struct Enemy524_68 {
+    char unknown0[8];
+    Enemy524_68_8* field8;
+};
+
+struct Argument0_fn_801DFE1C {
+    char unknown0[68];
+    int field68;
+};
+
+struct Result_Player__6CLevelCFi_512 {
+    char unknown0[24];
+    float field24;
+};
+
+struct Result_nMachinePart__6CActorCFi {
+    char unknown0[548];
+    int field548;
+};
+
+struct Result_Player__6CLevelCFi {
+    char unknown0[512];
+    Result_Player__6CLevelCFi_512* field512;
+    float Get512_24Of() const;
+};
+
+struct Result___nw__FUi {
+    char unknown0[608];
+    int field608;
+    char unknown612[335];
+    char field947;
+    char unknown948[452];
+    float field1400;
+};
+
+struct EnemyBase {
+    char unknown0[88];
+    int field88;
+    char unknown92[16];
+    unsigned char field108;
+    char unknown109[215];
+    Enemy324* field324;
+    char unknown328[196];
+    Enemy524* field524;
+    char unknown528[12];
+    int field540;
+    char unknown544[4];
+    int field548;
+    char unknown552[56];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual int Slot76(int);
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117(float);
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual int Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+};
+struct Enemy : EnemyBase {
+    char unknown612[316];
+    float field928;
+    char unknown932[172];
+    float field1104;
+    float field1108;
+    char unknown1112[184];
+    float field1296;
+    char unknown1300[4];
+    int field1304;
+    int HasNo324() const;
+    int Get324_0() const;
+    int Get324_0Of() const;
+};
 
 extern "C" {
-// 0x801DC458 (44 bytes): fn_801DC458
+extern Data_lbl_802859F4 lbl_802859F4;
+extern Data_lbl_80285A34 lbl_80285A34;
+extern Data_lbl_80285C20 lbl_80285C20;
+extern Data_lbl_80285C28 lbl_80285C28;
+extern Data_lbl_80285D6C lbl_80285D6C;
+extern Data_lbl_80285DD4 lbl_80285DD4;
+extern Data_lbl_802CA6C0 lbl_802CA6C0;
+extern int lbl_8031ECA8;
+Result_nMachinePart__6CActorCFi* DrivenMachinePart__6CActorCFi(Enemy*, int);
+Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
+int fn_800D4CFC(Enemy*);
+void fn_800D62B8(Enemy*, int, int, Enemy*, int);
+void fn_801C3840(Result___nw__FUi*, int, int, int);
+void fn_801C3A0C(Argument0_fn_801DFE1C*);
+void fn_801C5EF8(Enemy*);
+int fn_801C80E4(Enemy*, Result_Player__6CLevelCFi*);
+void fn_801C84A0(Enemy*, int);
+void fn_801CD598(Enemy*, int);
+void fn_801CE57C(Enemy*);
+void fn_801CE820(Enemy*);
+void fn_801CEA2C();
+void fn_801CF914(Enemy*, Result_Player__6CLevelCFi*);
+void fn_801CF960(Enemy*);
+void fn_801DB414(int, int);
+void fn_801DD070();
+void fn_801DD074(Enemy*);
+void fn_801DD0B8();
+void fn_801DD0BC(int);
+void fn_801DD0DC(Enemy*);
+void fn_801DD188(Enemy*);
+void fn_801DD1A8(int);
+void fn_801DD1C8(Enemy*);
+void fn_801DD274(Enemy*);
+void fn_801DD294(int);
+void fn_801DD2B4(Enemy*);
+void fn_801DD374();
+void fn_801DD378(int);
+void fn_801DD3D8(Enemy*);
+void fn_801DD4B8();
+void fn_801DD4BC(Enemy*);
+void fn_801DD570();
+void fn_801DD6F4();
+void fn_801E01B4(int);
+void fn_801E0244(int, float);
+void fn_801E0304(int);
+void fn_801E0384();
+void fn_801E0388(int);
+void fn_801E03E0();
+void fn_801E03E4();
+void fn_801E03E8(int);
+void fn_801E0430();
+void fn_801E0434();
+void fn_801E0438(int);
+void fn_801E0490();
+void fn_801E053C();
+void fn_801E0540(int);
+void fn_801E05A8();
+void fn_801E05AC();
+void fn_801E05B0(int);
+void fn_801E0618();
+void fn_801E061C();
+void fn_801E0620(int);
+void fn_801E0688();
+void fn_801E068C();
+void fn_801E0690(int);
+void fn_801E06F8();
+void fn_801E06FC();
+void fn_801E0700(int);
+void fn_801E0768();
+void fn_801E076C();
+void fn_801E0770(int);
+void fn_801E07D8();
+void fn_801E07DC();
+void fn_801E07E0(int);
+void fn_801E0848();
+void fn_801E084C();
+void fn_801E0850(int);
+void fn_801E0914();
+int x_rand2__Fii(int, int);
+}
+
+inline float Result_Player__6CLevelCFi::Get512_24Of() const { return field512 ? field512->field24 : 0.0f; }
+inline int Enemy::HasNo324() const { return field324 == 0; }
+inline int Enemy::Get324_0() const { return HasNo324() ? 0 : field324->field0; }
+inline int Enemy::Get324_0Of() const { return field324 ? field324->field0 : 0; }
+
+extern "C" {
 void fn_801DC458() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801DB414(1, 65535);
 }
 
-extern "C" {
-// 0x801DC484 (144 bytes): fn_801DC484
 void fn_801DC484() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DC514 (220 bytes): fn_801DC514
 void fn_801DC514() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DC5F0 (628 bytes): fn_801DC5F0
 void fn_801DC5F0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DC864 (172 bytes): fn_801DC864
-void fn_801DC864() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DC910 (264 bytes): fn_801DC910
+int fn_801DC864(Enemy* self) {
+    Enemy524_68* value24r10 = 0;
+    if (self->field524 != 0) {
+        value24r10 = self->field524->field68;
+    }
+    int value9cr3 = 0;
+    switch (value24r10->field8->field4) {
+        case 1:
+        case 2: {
+            value9cr3 = self->Slot76(19);
+            break;
+        }
+        case 3:
+        case 4: {
+            value9cr3 = self->Slot76(20);
+            break;
+        }
+        case 5: {
+            value9cr3 = self->Slot76(21);
+            break;
+        }
+    }
+    return value9cr3;
+}
+
 void fn_801DC910() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCA18 (12 bytes): fn_801DCA18
-void fn_801DCA18() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DCA24 (12 bytes): fn_801DCA24
-void fn_801DCA24() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DCA18() {
+    return reinterpret_cast<int>(&lbl_80285A34);
 }
 
-extern "C" {
-// 0x801DCA30 (32 bytes): fn_801DCA30
+int fn_801DCA24() {
+    return reinterpret_cast<int>(&lbl_802859F4);
+}
+
 void fn_801DCA30() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCA50 (32 bytes): fn_801DCA50
-void fn_801DCA50() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801DD070();
 }
 
-extern "C" {
-// 0x801DCA70 (32 bytes): fn_801DCA70
+void fn_801DCA50(Enemy* self) {
+    fn_801DD074(self);
+}
+
 void fn_801DCA70() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCA90 (32 bytes): fn_801DCA90
-void fn_801DCA90() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801DD0B8();
 }
 
-extern "C" {
-// 0x801DCAB0 (32 bytes): fn_801DCAB0
-void fn_801DCAB0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCA90(int argument0) {
+    fn_801DD0BC(argument0);
 }
 
-extern "C" {
-// 0x801DCAD0 (32 bytes): fn_801DCAD0
-void fn_801DCAD0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCAB0(Enemy* self) {
+    fn_801DD0DC(self);
 }
 
-extern "C" {
-// 0x801DCAF0 (32 bytes): fn_801DCAF0
-void fn_801DCAF0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCAD0(Enemy* self) {
+    fn_801DD188(self);
 }
 
-extern "C" {
-// 0x801DCB10 (32 bytes): fn_801DCB10
-void fn_801DCB10() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCAF0(int argument0) {
+    fn_801DD1A8(argument0);
 }
 
-extern "C" {
-// 0x801DCB30 (32 bytes): fn_801DCB30
-void fn_801DCB30() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCB10(Enemy* self) {
+    fn_801DD1C8(self);
 }
 
-extern "C" {
-// 0x801DCB50 (32 bytes): fn_801DCB50
-void fn_801DCB50() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCB30(Enemy* self) {
+    fn_801DD274(self);
 }
 
-extern "C" {
-// 0x801DCB70 (32 bytes): fn_801DCB70
-void fn_801DCB70() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCB50(int argument0) {
+    fn_801DD294(argument0);
 }
 
-extern "C" {
-// 0x801DCB90 (32 bytes): fn_801DCB90
+void fn_801DCB70(Enemy* self) {
+    fn_801DD2B4(self);
+}
+
 void fn_801DCB90() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801DD374();
 }
 
-extern "C" {
-// 0x801DCBB0 (32 bytes): fn_801DCBB0
 void fn_801DCBB0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCBD0 (32 bytes): fn_801DCBD0
-void fn_801DCBD0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801DD4B8();
 }
 
-extern "C" {
-// 0x801DCBF0 (32 bytes): fn_801DCBF0
+void fn_801DCBD0(Enemy* self) {
+    fn_801DD4BC(self);
+}
+
 void fn_801DCBF0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801DD570();
 }
 
-extern "C" {
-// 0x801DCC10 (48 bytes): fn_801DCC10
 void fn_801DCC10() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCC40 (112 bytes): fn_801DCC40
-void fn_801DCC40() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DCCB0 (152 bytes): fn_801DCCB0
+int fn_801DCC40(int argument0, int argument1, int argument2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1408));
+    fn_801C3840(value20, argument0, argument1, argument2);
+    value20->field608 = reinterpret_cast<int>(&lbl_802CA6C0);
+    value20->field1400 = 0.0f;
+    value20->field947 = 1;
+    return reinterpret_cast<int>(value20);
+}
+
 void fn_801DCCB0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DCD48 (104 bytes): fn_801DCD48
 void fn_801DCD48() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DCDB0 (72 bytes): fn_801DCDB0
 void fn_801DCDB0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCDF8 (60 bytes): fn_801DCDF8
-void fn_801DCDF8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DCE34 (8 bytes): fn_801DCE34
-void fn_801DCE34() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DCE3C (92 bytes): fn_801DCE3C
-void fn_801DCE3C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCDF8(Enemy* self) {
+    if (self->Get324_0Of() != 6) {
+        fn_801CE57C(self);
+    }
 }
 
-extern "C" {
-// 0x801DCE98 (56 bytes): fn_801DCE98
-void fn_801DCE98() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DCE34() {
+    return 0;
 }
 
-extern "C" {
-// 0x801DCED0 (92 bytes): fn_801DCED0
-void fn_801DCED0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DCE3C(Enemy* self) {
+    return (self->Get324_0() == 19) || (self->Get324_0() == 20) || (self->Get324_0() == 21);
 }
 
-extern "C" {
-// 0x801DCF2C (116 bytes): fn_801DCF2C
-void fn_801DCF2C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DCE98(Enemy* self) {
+    self->Slot76(6);
 }
 
-extern "C" {
-// 0x801DCFA0 (208 bytes): fn_801DCFA0
+void fn_801DCED0(Enemy* self) {
+    int value1c = x_rand2__Fii(0, 4);
+    int choice44r4 = (value1c == 0) ? 1 : 22;
+    self->Slot76(choice44r4);
+}
+
+void fn_801DCF2C(Enemy* self) {
+    if (self->field1304 != 0) {
+        self->Slot76(0);
+        self->Slot126();
+    } else {
+        fn_801CE820(self);
+    }
+}
+
 void fn_801DCFA0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DD070 (4 bytes): fn_801DD070
 void fn_801DD070() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
 }
 
-extern "C" {
-// 0x801DD074 (68 bytes): fn_801DD074
-void fn_801DD074() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD074(Enemy* self) {
+    if (self->field108 != 0) {
+        self->Slot101();
+    }
 }
 
-extern "C" {
-// 0x801DD0B8 (4 bytes): fn_801DD0B8
 void fn_801DD0B8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
 }
 
-extern "C" {
-// 0x801DD0BC (32 bytes): fn_801DD0BC
-void fn_801DD0BC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD0BC(int argument0) {
+    fn_801DD378(argument0);
 }
 
-extern "C" {
-// 0x801DD0DC (172 bytes): fn_801DD0DC
-void fn_801DD0DC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DD188 (32 bytes): fn_801DD188
-void fn_801DD188() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DD1A8 (32 bytes): fn_801DD1A8
-void fn_801DD1A8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD0DC(Enemy* self) {
+    fn_801CF960(self);
+    if (self->field108 != 0) {
+        int value24 = self->field88;
+        Result_Player__6CLevelCFi* value2c = Player__6CLevelCFi(value24, 0);
+        if (value2c->Get512_24Of() > 0.0f) {
+            self->Slot76(13);
+        } else {
+            self->Slot76(6);
+        }
+    }
 }
 
-extern "C" {
-// 0x801DD1C8 (172 bytes): fn_801DD1C8
-void fn_801DD1C8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD188(Enemy* self) {
+    fn_801DD3D8(self);
 }
 
-extern "C" {
-// 0x801DD274 (32 bytes): fn_801DD274
-void fn_801DD274() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD1A8(int argument0) {
+    fn_801DD378(argument0);
 }
 
-extern "C" {
-// 0x801DD294 (32 bytes): fn_801DD294
-void fn_801DD294() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD1C8(Enemy* self) {
+    fn_801CF960(self);
+    if (self->field108 != 0) {
+        int value24 = self->field88;
+        Result_Player__6CLevelCFi* value2c = Player__6CLevelCFi(value24, 0);
+        if (value2c->Get512_24Of() > 0.0f) {
+            self->Slot76(13);
+        } else {
+            self->Slot76(6);
+        }
+    }
 }
 
-extern "C" {
-// 0x801DD2B4 (192 bytes): fn_801DD2B4
-void fn_801DD2B4() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD274(Enemy* self) {
+    fn_801DD3D8(self);
 }
 
-extern "C" {
-// 0x801DD374 (4 bytes): fn_801DD374
+void fn_801DD294(int argument0) {
+    fn_801DD378(argument0);
+}
+
+void fn_801DD2B4(Enemy* self) {
+    int value18 = self->field88;
+    fn_801CF914(self, Player__6CLevelCFi(value18, 0));
+    if (self->field108 != 0) {
+        int value38 = self->field88;
+        Result_Player__6CLevelCFi* value40 = Player__6CLevelCFi(value38, 0);
+        if (value40->Get512_24Of() > 0.0f) {
+            self->Slot76(13);
+        } else {
+            self->Slot76(6);
+        }
+    }
+}
+
 void fn_801DD374() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
 }
 
-extern "C" {
-// 0x801DD378 (96 bytes): fn_801DD378
-void fn_801DD378() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DD3D8 (96 bytes): fn_801DD3D8
-void fn_801DD3D8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD378(int argument0) {
+    int value18 = fn_800D4CFC(reinterpret_cast<Enemy*>(argument0));
+    int item28r31 = 0;
+    while (item28r31 < value18) {
+        Result_nMachinePart__6CActorCFi* value30 = DrivenMachinePart__6CActorCFi(reinterpret_cast<Enemy*>(argument0), item28r31);
+        value30->field548 = value30->field548 & -9;
+        item28r31 = item28r31 + 1;
+    }
 }
 
-extern "C" {
-// 0x801DD438 (68 bytes): fn_801DD438
-void fn_801DD438() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DD47C (60 bytes): fn_801DD47C
-void fn_801DD47C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD3D8(Enemy* self) {
+    int value18 = fn_800D4CFC(self);
+    int item28r31 = 0;
+    while (item28r31 < value18) {
+        Result_nMachinePart__6CActorCFi* value30 = DrivenMachinePart__6CActorCFi(self, item28r31);
+        value30->field548 = value30->field548 | 8;
+        item28r31 = item28r31 + 1;
+    }
 }
 
-extern "C" {
-// 0x801DD4B8 (4 bytes): fn_801DD4B8
+void fn_801DD438(Enemy* self) {
+    if (self->field1304 != 0) {
+        self->Slot106();
+    }
+}
+
+void fn_801DD47C(Enemy* self) {
+    fn_801CEA2C();
+    self->field1104 = 1.0f;
+    self->field1108 = 1.0f;
+}
+
 void fn_801DD4B8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
 }
 
-extern "C" {
-// 0x801DD4BC (180 bytes): fn_801DD4BC
-void fn_801DD4BC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD4BC(Enemy* self) {
+    int value18 = self->field88;
+    Result_Player__6CLevelCFi* value1c = Player__6CLevelCFi(value18, 0);
+    if (value1c->Get512_24Of() == 0.0f) {
+        if (self->Slot120() != 0) {
+            self->Slot103();
+        } else {
+            self->Slot101();
+        }
+    }
 }
 
-extern "C" {
-// 0x801DD570 (4 bytes): fn_801DD570
 void fn_801DD570() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
 }
 
-extern "C" {
-// 0x801DD574 (136 bytes): fn_801DD574
-void fn_801DD574() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DD574(Enemy* self) {
+    int value18 = self->field88;
+    Result_Player__6CLevelCFi* value1c = Player__6CLevelCFi(value18, 0);
+    if (!(value1c->Get512_24Of() > 0.0f)) {
+        fn_801C5EF8(self);
+    } else {
+        self->Slot76(23);
+    }
 }
 
-extern "C" {
-// 0x801DD5FC (248 bytes): fn_801DD5FC
 void fn_801DD5FC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DD6F4 (2436 bytes): fn_801DD6F4
 void fn_801DD6F4() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE078 (372 bytes): fn_801DE078
 void fn_801DE078() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE1EC (416 bytes): fn_801DE1EC
 void fn_801DE1EC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DE38C (12 bytes): fn_801DE38C
-void fn_801DE38C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE398 (12 bytes): fn_801DE398
-void fn_801DE398() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DE38C() {
+    return reinterpret_cast<int>(&lbl_80285C28);
 }
 
-extern "C" {
-// 0x801DE3A4 (48 bytes): fn_801DE3A4
+int fn_801DE398() {
+    return reinterpret_cast<int>(&lbl_80285C20);
+}
+
 void fn_801DE3A4() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE3D4 (148 bytes): fn_801DE3D4
 void fn_801DE3D4() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE468 (104 bytes): fn_801DE468
 void fn_801DE468() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DE4D0 (100 bytes): fn_801DE4D0
-void fn_801DE4D0() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE534 (76 bytes): fn_801DE534
-void fn_801DE534() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DE580 (40 bytes): fn_801DE580
-void fn_801DE580() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DE4D0(Enemy* self, int argument1) {
+    fn_801CD598(self, argument1);
+    fn_800D62B8(self, 13, reinterpret_cast<int>(fn_801DD6F4), self, 0);
+    self->Slot76(2);
 }
 
-extern "C" {
-// 0x801DE5A8 (32 bytes): fn_801DE5A8
-void fn_801DE5A8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DE534(Enemy* self, int argument1) {
+    fn_801C84A0(self, argument1);
+    self->Slot117(1.0f);
 }
 
-extern "C" {
-// 0x801DE5C8 (200 bytes): fn_801DE5C8
+void fn_801DE580(Enemy* self) {
+    self->field540 = self->field540 | 8;
+    self->field548 = self->field548 & -9;
+    self->field928 = 0.0f;
+}
+
+void fn_801DE5A8(Enemy* self, float number1) {
+    self->field928 = number1;
+    self->field540 = self->field540 & -9;
+    self->field548 = self->field548 | 8;
+}
+
 void fn_801DE5C8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DE690 (8 bytes): fn_801DE690
-void fn_801DE690() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE698 (84 bytes): fn_801DE698
-void fn_801DE698() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DE690() {
+    return 0;
 }
 
-extern "C" {
-// 0x801DE6EC (52 bytes): fn_801DE6EC
-void fn_801DE6EC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DE698(Enemy* self) {
+    self->field1296 = 1.0f;
+    if (self->field1304 != 0) {
+        self->Slot76(2);
+    }
 }
 
-extern "C" {
-// 0x801DE720 (644 bytes): fn_801DE720
+void fn_801DE6EC(Enemy* self) {
+    self->Slot55();
+}
+
 void fn_801DE720() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DE9A4 (536 bytes): fn_801DE9A4
 void fn_801DE9A4() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DEBBC (2432 bytes): fn_801DEBBC
 void fn_801DEBBC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DF53C (288 bytes): fn_801DF53C
 void fn_801DF53C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DF65C (384 bytes): fn_801DF65C
 void fn_801DF65C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DF7DC (336 bytes): fn_801DF7DC
 void fn_801DF7DC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DF92C (40 bytes): fn_801DF92C
-void fn_801DF92C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DF954 (12 bytes): fn_801DF954
-void fn_801DF954() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DF960 (12 bytes): fn_801DF960
-void fn_801DF960() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DF92C(int argument0, int argument1) {
+    if (argument1 != 65535) {
+        return;
+    }
+    if (argument0 == 0) {
+        return;
+    }
+    lbl_8031ECA8 = 0;
 }
 
-extern "C" {
-// 0x801DF96C (32 bytes): fn_801DF96C
-void fn_801DF96C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DF954() {
+    return reinterpret_cast<int>(&lbl_80285DD4);
 }
 
-extern "C" {
-// 0x801DF98C (32 bytes): fn_801DF98C
-void fn_801DF98C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801DF960() {
+    return reinterpret_cast<int>(&lbl_80285D6C);
 }
 
-extern "C" {
-// 0x801DF9AC (32 bytes): fn_801DF9AC
-void fn_801DF9AC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801DF96C(int argument0) {
+    fn_801E01B4(argument0);
 }
 
-extern "C" {
-// 0x801DF9CC (32 bytes): fn_801DF9CC
+void fn_801DF98C(int argument0, float number1) {
+    fn_801E0244(argument0, number1);
+}
+
+void fn_801DF9AC(int argument0) {
+    fn_801E0304(argument0);
+}
+
 void fn_801DF9CC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DF9EC (32 bytes): fn_801DF9EC
-void fn_801DF9EC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0384();
 }
 
-extern "C" {
-// 0x801DFA0C (32 bytes): fn_801DFA0C
+void fn_801DF9EC(int argument0) {
+    fn_801E0388(argument0);
+}
+
 void fn_801DFA0C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E03E0();
 }
 
-extern "C" {
-// 0x801DFA2C (32 bytes): fn_801DFA2C
 void fn_801DFA2C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFA4C (32 bytes): fn_801DFA4C
-void fn_801DFA4C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E03E4();
 }
 
-extern "C" {
-// 0x801DFA6C (32 bytes): fn_801DFA6C
+void fn_801DFA4C(int argument0) {
+    fn_801E03E8(argument0);
+}
+
 void fn_801DFA6C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0430();
 }
 
-extern "C" {
-// 0x801DFA8C (32 bytes): fn_801DFA8C
 void fn_801DFA8C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFAAC (32 bytes): fn_801DFAAC
-void fn_801DFAAC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0434();
 }
 
-extern "C" {
-// 0x801DFACC (32 bytes): fn_801DFACC
+void fn_801DFAAC(int argument0) {
+    fn_801E0438(argument0);
+}
+
 void fn_801DFACC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0490();
 }
 
-extern "C" {
-// 0x801DFAEC (32 bytes): fn_801DFAEC
 void fn_801DFAEC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFB0C (32 bytes): fn_801DFB0C
-void fn_801DFB0C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E084C();
 }
 
-extern "C" {
-// 0x801DFB2C (32 bytes): fn_801DFB2C
+void fn_801DFB0C(int argument0) {
+    fn_801E0850(argument0);
+}
+
 void fn_801DFB2C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0914();
 }
 
-extern "C" {
-// 0x801DFB4C (32 bytes): fn_801DFB4C
 void fn_801DFB4C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFB6C (32 bytes): fn_801DFB6C
-void fn_801DFB6C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E053C();
 }
 
-extern "C" {
-// 0x801DFB8C (32 bytes): fn_801DFB8C
+void fn_801DFB6C(int argument0) {
+    fn_801E0540(argument0);
+}
+
 void fn_801DFB8C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E05A8();
 }
 
-extern "C" {
-// 0x801DFBAC (32 bytes): fn_801DFBAC
 void fn_801DFBAC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFBCC (32 bytes): fn_801DFBCC
-void fn_801DFBCC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E05AC();
 }
 
-extern "C" {
-// 0x801DFBEC (32 bytes): fn_801DFBEC
+void fn_801DFBCC(int argument0) {
+    fn_801E05B0(argument0);
+}
+
 void fn_801DFBEC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0618();
 }
 
-extern "C" {
-// 0x801DFC0C (32 bytes): fn_801DFC0C
 void fn_801DFC0C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFC2C (32 bytes): fn_801DFC2C
-void fn_801DFC2C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E061C();
 }
 
-extern "C" {
-// 0x801DFC4C (32 bytes): fn_801DFC4C
+void fn_801DFC2C(int argument0) {
+    fn_801E0620(argument0);
+}
+
 void fn_801DFC4C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0688();
 }
 
-extern "C" {
-// 0x801DFC6C (32 bytes): fn_801DFC6C
 void fn_801DFC6C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFC8C (32 bytes): fn_801DFC8C
-void fn_801DFC8C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E068C();
 }
 
-extern "C" {
-// 0x801DFCAC (32 bytes): fn_801DFCAC
+void fn_801DFC8C(int argument0) {
+    fn_801E0690(argument0);
+}
+
 void fn_801DFCAC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E06F8();
 }
 
-extern "C" {
-// 0x801DFCCC (32 bytes): fn_801DFCCC
 void fn_801DFCCC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFCEC (32 bytes): fn_801DFCEC
-void fn_801DFCEC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E06FC();
 }
 
-extern "C" {
-// 0x801DFD0C (32 bytes): fn_801DFD0C
+void fn_801DFCEC(int argument0) {
+    fn_801E0700(argument0);
+}
+
 void fn_801DFD0C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0768();
 }
 
-extern "C" {
-// 0x801DFD2C (32 bytes): fn_801DFD2C
 void fn_801DFD2C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFD4C (32 bytes): fn_801DFD4C
-void fn_801DFD4C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E076C();
 }
 
-extern "C" {
-// 0x801DFD6C (32 bytes): fn_801DFD6C
+void fn_801DFD4C(int argument0) {
+    fn_801E0770(argument0);
+}
+
 void fn_801DFD6C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E07D8();
 }
 
-extern "C" {
-// 0x801DFD8C (32 bytes): fn_801DFD8C
 void fn_801DFD8C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFDAC (32 bytes): fn_801DFDAC
-void fn_801DFDAC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E07DC();
 }
 
-extern "C" {
-// 0x801DFDCC (32 bytes): fn_801DFDCC
+void fn_801DFDAC(int argument0) {
+    fn_801E07E0(argument0);
+}
+
 void fn_801DFDCC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    fn_801E0848();
 }
 
-extern "C" {
-// 0x801DFDEC (48 bytes): fn_801DFDEC
 void fn_801DFDEC() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801DFE1C (56 bytes): fn_801DFE1C
-void fn_801DFE1C() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DFE54 (204 bytes): fn_801DFE54
+void fn_801DFE1C(Argument0_fn_801DFE1C* argument0) {
+    fn_801C3A0C(argument0);
+    argument0->field68 = argument0->field68 | 4096;
+}
+
 void fn_801DFE54() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DFF20 (184 bytes): fn_801DFF20
 void fn_801DFF20() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801DFFD8 (104 bytes): fn_801DFFD8
 void fn_801DFFD8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
-}
-
-extern "C" {
-// 0x801E0040 (8 bytes): fn_801E0040
-void fn_801E0040() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E0048 (96 bytes): fn_801E0048
-void fn_801E0048() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+int fn_801E0040() {
+    return 0;
 }
 
-extern "C" {
-// 0x801E00A8 (140 bytes): fn_801E00A8
-void fn_801E00A8() {
-    // Subterranean stalker burrow, emerge ambush, tracking, and attack sequence
-}
+void fn_801E0048(Enemy* self) {
+    self->Slot76(0);
+    self->Slot76(21);
 }
 
+void fn_801E00A8(Enemy* self) {
+    int value18 = self->field88;
+    Result_Player__6CLevelCFi* value1c = Player__6CLevelCFi(value18, 0);
+    if (fn_801C80E4(self, value1c) == 0) {
+        self->Slot132();
+    } else {
+        if (self->field1304 != 0) {
+            self->Slot76(21);
+        }
+    }
+}
+}

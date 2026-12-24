@@ -3,7 +3,7 @@
     python3 tools/draft/draft.py UNIT [--cls NAME] [--show FN ...] [--no-search]
     python3 tools/draft/draft.py --all
 
-Changes no source file. Results go to build/draft/UNIT.json. See README.md in this folder.
+Changes no source file without --write. Results go to build/draft/UNIT.json. See README.md in this folder.
 """
 import argparse, json, os, shlex, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +13,7 @@ A.add_argument('unit', nargs='?', help='unit name without game/')
 A.add_argument('--all', action='store_true', help='every incomplete unit, four at a time')
 A.add_argument('--cls', default='Enemy', help='name for the class that the unit works on')
 A.add_argument('--show', nargs='*', default=[], help='print the draft and the differences of these functions')
+A.add_argument('--write', action='store_true', help='write src/game/UNIT.cpp from the matches, with stubs for the rest')
 A.add_argument('--no-search', action='store_true', help='skip the search over small variations')
 A = A.parse_args()
 if not A.unit and not A.all: sys.exit('give a unit or --all')
@@ -119,6 +120,7 @@ for k,g,r,txt,_ in R:
 print(U,'total',len(F),'done before',len(DONE),'match now',len(allg),'union',len(allg|DONE),'%.0fs'%(time.time()-t0));print(stat.most_common(16))
 import difflib
 def dist(a,b): return sum(max(y-x,w-z) for q,x,y,z,w in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes() if q!='equal')
+TREE={}
 def search(rounds=60):
     cand={}
     for n in F:
@@ -169,7 +171,7 @@ def search(rounds=60):
         for q in jobs:
             if time.time()-t0>SEARCH_LIMIT: break
             for n,d,b,t in job(q):
-                if d==0 and n not in found: found[n]=(q[1],t);state[n][1]=b
+                if d==0 and n not in found: found[n]=(q[1],t);TREE[n]=b;state[n][1]=b
                 elif d<best.get(n,(state[n][0],))[0]: best[n]=(d,b)
         for n,(d,b) in best.items(): state[n][0]=d;state[n][1]=b
         for n in list(state):
@@ -181,7 +183,7 @@ allg|=set(found)
 print(U,'total',len(F),'done before',len(DONE),'match now',len(allg),'union',len(allg|DONE),'found by search',len(found),'%.0fs'%(time.time()-t0))
 out={'ps_float':PS[0],'functions':{},'declarations':{}}
 for k,g,r,txt,X in R:
-    for n in set(g)-DONE:
+    for n in set(g):
         if n in txt and n not in out['functions']: out['functions'][n]={'variant':k,'text':txt[n]}
 for n,(k,t) in found.items(): out['functions'].setdefault(n,{'variant':k,'text':t})
 for k in {v['variant'] for v in out['functions'].values()}: out['declarations'][k]=R[k][4][2]
@@ -202,3 +204,7 @@ for n in DBG:
         k=q[0][3];_,g,r,txt,_=R[k];print(txt[n])
         for z,a,b,c,d in difflib.SequenceMatcher(None,RET[n],r[n],autojunk=False).get_opcodes():
             if z!='equal': print('  R',' ; '.join(RET[n][a:b]),'| O',' ; '.join(r[n][c:d]))
+
+if A.write:
+    from write import write
+    write(U,CLS,F,RET,DONE,selfs,OPTS,out,TREE,comp,PS)

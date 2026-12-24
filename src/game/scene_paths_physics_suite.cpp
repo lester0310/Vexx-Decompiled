@@ -1,332 +1,310 @@
-// Vexx (GJXP51) - Span 2: Paths and Performance groups
-// Range: 0x8007709C - 0x8007A734 (13976 bytes, 53 functions)
+// Vexx (GJXP51): scene_paths_physics_suite
+// 11 of 53 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
 
-class CBasePath {
-public:
-    void GetPoint();
+struct Data_lbl_802A9E90;
+struct Argument0_GetType__9CBasePathCFv;
+struct Argument0_SetTime__9CPathNodeFf;
+struct Argument0_fn_80079110;
+struct Argument0_fn_80079B30;
+struct Argument0_fn_80079B6C;
+struct Argument0_fn_80079BD8;
+struct Argument0_fn_80079BFC;
+struct Argument0_fn_80079C04;
+struct Argument0_fn_80079C20;
+
+struct Data_lbl_802A9E90 {
+    int field0;
 };
 
-class CPerformanceGroup {
-public:
-    void Load();
+struct Argument0_fn_80079BD8 {
+    char unknown0[76];
+    int field76;
 };
 
-class CPerformanceGroups {
-public:
-    void __ct();
+struct Argument0_fn_80079BFC {
+    char unknown0[80];
+    int field80;
 };
 
-class CSimpleParticle {
-public:
-    void GetPhyVelocity();
+struct Argument0_fn_80079C20 {
+    char unknown0[72];
+    float field72;
+};
+
+struct Argument0_fn_80079B30 {
+    char unknown0[168];
+    int field168;
+};
+
+struct Argument0_fn_80079C04 {
+    char unknown0[56];
+    float field56;
+};
+
+struct Argument0_fn_80079B6C {
+    char unknown0[168];
+    int field168;
+};
+
+struct Argument0_GetType__9CBasePathCFv {
+    char unknown0[4];
+    int field4;
+};
+
+struct Argument0_SetTime__9CPathNodeFf {
+    char unknown0[84];
+    float field84;
+};
+
+struct Argument0_fn_80079110 {
+    char unknown0[4];
+    int field4;
+    char unknown8[16];
+    float field24;
 };
 
 extern "C" {
-// 0x8007709C (1296 bytes): CalculateSplineCoefficients__9CBasePathCFv
+extern Data_lbl_802A9E90 lbl_802A9E90;
+void sym_dl__19CGameClassAllocatorPv(Argument0_fn_80079B6C*);
+void sym_dt__Q25x_std7stringsFv(int, int);
+void fn_0x802235C0(int, int);
+void fn_800796C4(Argument0_fn_80079B30*);
+void fn_8007A4B0(int);
+void fn_80230170(int, int);
+}
+
+
+
+extern "C" {
 void CalculateSplineCoefficients__9CBasePathCFv() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800775AC (276 bytes): CalculateTimes__9CBasePathFv
 void CalculateTimes__9CBasePathFv() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800776C0 (2900 bytes): GetPosition__5CPathCFfP7vector3P10quaternionP7vector3
 void GetPosition__5CPathCFfP7vector3P10quaternionP7vector3() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80078214 (908 bytes): UnitTangent__9CBasePathCFf
 void UnitTangent__9CBasePathCFf() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800785A0 (576 bytes): fn_800785A0
 void fn_800785A0() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800787E0 (468 bytes): Unitize__9CBasePathFv
 void Unitize__9CBasePathFv() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800789B4 (392 bytes): fn_800789B4
 void fn_800789B4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80078B3C (372 bytes): fn_80078B3C
 void fn_80078B3C() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80078CB0 (372 bytes): fn_80078CB0
 void fn_80078CB0() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80078E24 (596 bytes): CreateByParsing__5CPathFR15CTextFileParser
 void CreateByParsing__5CPathFR15CTextFileParser() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079078 (152 bytes): fn_80079078
 void fn_80079078() {
-}
-}
-
-extern "C" {
-// 0x80079110 (24 bytes): fn_80079110
-void fn_80079110() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079128 (128 bytes): fn_80079128
+void fn_80079110(Argument0_fn_80079110* argument0) {
+    argument0->field4 = 2;
+    argument0->field24 = 0.0f;
+}
+
 void fn_80079128() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800791A8 (24 bytes): fn_800791A8
 void fn_800791A8() {
-}
-}
-
-// 0x800791C0 (16 bytes): CBasePath::GetPoint
-void CBasePath::GetPoint() {
+    // not written yet
 }
 
-extern "C" {
-// 0x800791D0 (8 bytes): GetType__9CBasePathCFv
-void GetType__9CBasePathCFv() {
-}
+void sym_CBasePath_GetPoint() {
+    // not written yet
 }
 
-extern "C" {
-// 0x800791D8 (240 bytes): fn_800791D8
+int GetType__9CBasePathCFv(Argument0_GetType__9CBasePathCFv* argument0) {
+    return argument0->field4;
+}
+
 void fn_800791D8() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800792C8 (132 bytes): IsReturning__9CBasePathCFf
 void IsReturning__9CBasePathCFf() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007934C (112 bytes): fn_8007934C
 void fn_8007934C() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800793BC (120 bytes): fn_800793BC
 void fn_800793BC() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079434 (80 bytes): GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3
 void GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079484 (280 bytes): fn_80079484
 void fn_80079484() {
-}
-}
-
-extern "C" {
-// 0x8007959C (52 bytes): __ct__6CPathsFv
-void __ct__6CPathsFv() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800795D0 (144 bytes): __dt__6CPathsFv
-void __dt__6CPathsFv() {
-}
+void sym_ct__6CPathsFv() {
+    // not written yet
 }
 
-extern "C" {
-// 0x80079660 (100 bytes): PathWithId__6CPathsCFi
+void sym_dt__6CPathsFv() {
+    // not written yet
+}
+
 void PathWithId__6CPathsCFi() {
-}
-}
-
-extern "C" {
-// 0x800796C4 (272 bytes): fn_800796C4
-void fn_800796C4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800797D4 (496 bytes): fn_800797D4
+void fn_800796C4(Argument0_fn_80079B30*) {
+    // not written yet
+}
+
 void fn_800797D4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800799C4 (364 bytes): fn_800799C4
 void fn_800799C4() {
-}
-}
-
-extern "C" {
-// 0x80079B30 (60 bytes): fn_80079B30
-void fn_80079B30() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079B6C (52 bytes): fn_80079B6C
-void fn_80079B6C() {
-}
+int fn_80079B30(Argument0_fn_80079B30* argument0) {
+    argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
+    fn_800796C4(argument0);
+    return reinterpret_cast<int>(argument0);
 }
 
-extern "C" {
-// 0x80079BA0 (16 bytes): fn_80079BA0
+void fn_80079B6C(Argument0_fn_80079B6C* argument0, int argument1) {
+    argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
+}
+
 void fn_80079BA0() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079BB0 (32 bytes): fn_80079BB0
 void fn_80079BB0() {
-}
-}
-
-extern "C" {
-// 0x80079BD0 (8 bytes): Position__9CPathNodeCFv
-void Position__9CPathNodeCFv() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079BD8 (8 bytes): fn_80079BD8
-void fn_80079BD8() {
-}
+int Position__9CPathNodeCFv(int argument0) {
+    return argument0 + 4;
 }
 
-extern "C" {
-// 0x80079BE0 (20 bytes): fn_80079BE0
+void fn_80079BD8(Argument0_fn_80079BD8* argument0, int argument1) {
+    argument0->field76 = argument1;
+}
+
 void fn_80079BE0() {
-}
-}
-
-// 0x80079BF4 (8 bytes): CSimpleParticle::GetPhyVelocity
-void CSimpleParticle::GetPhyVelocity() {
+    // not written yet
 }
 
-extern "C" {
-// 0x80079BFC (8 bytes): fn_80079BFC
-void fn_80079BFC() {
-}
+void sym_CSimpleParticle_GetPhyVelocity() {
+    // not written yet
 }
 
-extern "C" {
-// 0x80079C04 (28 bytes): fn_80079C04
-void fn_80079C04() {
-}
+void fn_80079BFC(Argument0_fn_80079BFC* argument0, int argument1) {
+    argument0->field80 = argument1;
 }
 
-extern "C" {
-// 0x80079C20 (8 bytes): fn_80079C20
-void fn_80079C20() {
-}
-}
-
-extern "C" {
-// 0x80079C28 (8 bytes): SetTime__9CPathNodeFf
-void SetTime__9CPathNodeFf() {
-}
+void fn_80079C04(Argument0_fn_80079C04* argument0, float number1) {
+    argument0->field56 = number1;
+    if (!(number1 < 0.25f)) {
+        return;
+    }
+    argument0->field56 = 0.25f;
 }
 
-extern "C" {
-// 0x80079C30 (176 bytes): fn_80079C30
+void fn_80079C20(Argument0_fn_80079C20* argument0, float number1) {
+    argument0->field72 = number1;
+}
+
+void SetTime__9CPathNodeFf(Argument0_SetTime__9CPathNodeFf* argument0, float number1) {
+    argument0->field84 = number1;
+}
+
 void fn_80079C30() {
-}
-}
-
-// 0x80079CE0 (360 bytes): CPerformanceGroup::Load
-void CPerformanceGroup::Load() {
+    // not written yet
 }
 
-extern "C" {
-// 0x80079E48 (284 bytes): fn_80079E48
+void sym_CPerformanceGroup_Load() {
+    // not written yet
+}
+
 void fn_80079E48() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80079F64 (336 bytes): fn_80079F64
 void fn_80079F64() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A0B4 (404 bytes): fn_8007A0B4
 void fn_8007A0B4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A248 (324 bytes): fn_8007A248
 void fn_8007A248() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A38C (92 bytes): fn_8007A38C
 void fn_8007A38C() {
-}
-}
-
-// 0x8007A3E8 (88 bytes): CPerformanceGroups::__ct
-void CPerformanceGroups::__ct() {
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A440 (112 bytes): fn_8007A440
-void fn_8007A440() {
-}
+void sym_CPerformanceGroups___ct() {
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A4B0 (180 bytes): fn_8007A4B0
-void fn_8007A4B0() {
-}
+void fn_8007A440(int argument0, int argument1) {
+    fn_8007A4B0(argument0);
+    fn_0x802235C0(argument0 + 48, 2);
+    sym_dt__Q25x_std7stringsFv(argument0 + 32, 2);
+    sym_dt__Q25x_std7stringsFv(argument0 + 16, 2);
+    fn_80230170(argument0, 2);
+    if ((argument1 & 1) != 0) {
+        operator delete(reinterpret_cast<void*>(argument0));
+    }
 }
 
-extern "C" {
-// 0x8007A564 (156 bytes): fn_8007A564
+void fn_8007A4B0(int) {
+    // not written yet
+}
+
 void fn_8007A564() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A600 (144 bytes): fn_8007A600
 void fn_8007A600() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007A690 (164 bytes): fn_8007A690
 void fn_8007A690() {
+    // not written yet
 }
 }

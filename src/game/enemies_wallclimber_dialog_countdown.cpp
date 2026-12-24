@@ -1,303 +1,238 @@
-// Vexx (GJXP51) - Span Area 2: enemies_wallclimber_dialog_countdown
-// Address: 0x801E6E30 - 0x801EB928 (size 0x4AF8)
-// Functions: 42 functions
+// Vexx (GJXP51): enemies_wallclimber_dialog_countdown
+// 10 of 42 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
 
-class CDialogBackground {
-public:
-    void SlideIn();
+struct Argument0_fn_801E968C;
+struct Enemy;
+struct Enemy88;
+
+struct Argument0_fn_801E968C {
+    int field0;
 };
 
-class CCountdownDisplay {
-public:
-    void BuildText();
-    void Render();
+struct Enemy88 {
+    char unknown0[44];
+    int field44;
 };
 
-class CWallClimber {
-public:
-    void SetCollision();
-    void Normal();
-    void FaceNormal();
-    void Position();
+struct Enemy {
+    char unknown0[88];
+    Enemy88* field88;
+    char unknown92[540];
+    int field632;
+    char unknown636[4];
+    float field640;
+    char unknown644[12];
+    float field656;
+    int field660;
+    char unknown664[72];
+    int field736;
 };
-
-// 0x801E6E30 (24 bytes): CDialogBackground::SlideIn
-void CDialogBackground::SlideIn() {
-    // Dialog background slide in transition
-}
 
 extern "C" {
-// 0x801E6E48 (16 bytes): fn_801E6E48
-void fn_801E6E48() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+extern int lbl_8031ED04;
+void sym_CWallClimber_SetCollision(Argument0_fn_801E968C*, int);
+int fn_801E87E0(Argument0_fn_801E968C*, int, int, int);
+void fn_801E92B8(int, int);
+int fn_801E9984(int, int);
+void fn_801EB87C(int, int);
+int x_strstr__FPCcT0(int, const char*);
 }
 
+
+
 extern "C" {
-// 0x801E6E58 (216 bytes): fn_801E6E58
+void SlideIn__17CDialogBackground(Enemy* self) {
+    self->field660 = 1;
+    self->field640 = 1e+30f;
+}
+
+void fn_801E6E48(Enemy* self) {
+    self->field640 = 0.0f;
+}
+
 void fn_801E6E58() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E6F30 (1056 bytes): fn_801E6F30
 void fn_801E6F30() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E7350 (516 bytes): fn_801E7350
 void fn_801E7350() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-// 0x801E7554 (976 bytes): CCountdownDisplay::BuildText
-void CCountdownDisplay::BuildText() {
-    // Format countdown timer text display
+    // not written yet
 }
 
-extern "C" {
-// 0x801E7924 (1092 bytes): fn_801E7924
+void sym_CCountdownDisplay_BuildText() {
+    // not written yet
+}
+
 void fn_801E7924() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E7D68 (276 bytes): fn_801E7D68
 void fn_801E7D68() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E7E7C (376 bytes): fn_801E7E7C
 void fn_801E7E7C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E7FF4 (252 bytes): fn_801E7FF4
 void fn_801E7FF4() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-extern "C" {
-// 0x801E80F0 (80 bytes): fn_801E80F0
-void fn_801E80F0() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E8140 (244 bytes): fn_801E8140
+void fn_801E80F0(Enemy* self) {
+    Enemy88* value18 = self->field88;
+    int value20 = value18->field44;
+    int value24 = x_strstr__FPCcT0(value20, "inside_ghost_ship");
+    self->field736 = (value24 == 0) ? 0 : 1;
+}
+
 void fn_801E8140() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-// 0x801E8234 (212 bytes): CCountdownDisplay::Render
-void CCountdownDisplay::Render() {
-    // Render countdown timer overlay
+    // not written yet
 }
 
-extern "C" {
-// 0x801E8308 (176 bytes): fn_801E8308
+void sym_CCountdownDisplay_Render() {
+    // not written yet
+}
+
 void fn_801E8308() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E83B8 (176 bytes): fn_801E83B8
 void fn_801E83B8() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E8468 (88 bytes): fn_801E8468
 void fn_801E8468() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E84C0 (156 bytes): fn_801E84C0
 void fn_801E84C0() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E855C (220 bytes): fn_801E855C
 void fn_801E855C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E8638 (140 bytes): fn_801E8638
 void fn_801E8638() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-extern "C" {
-// 0x801E86C4 (8 bytes): fn_801E86C4
-void fn_801E86C4() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E86CC (8 bytes): fn_801E86CC
-void fn_801E86CC() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+void fn_801E86C4(Enemy* self, float number1) {
+    self->field656 = number1;
 }
 
-// 0x801E86D4 (268 bytes): CWallClimber::SetCollision
-void CWallClimber::SetCollision() {
-    // Wall climber surface collision register
+void fn_801E86CC(Enemy* self, int argument1) {
+    self->field632 = argument1;
 }
 
-extern "C" {
-// 0x801E87E0 (364 bytes): fn_801E87E0
-void fn_801E87E0() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+void sym_CWallClimber_SetCollision(Argument0_fn_801E968C*, int) {
+    // not written yet
 }
 
-extern "C" {
-// 0x801E894C (840 bytes): fn_801E894C
+int fn_801E87E0(Argument0_fn_801E968C*, int, int, int) {
+    // not written yet
+    return 0;
+}
+
 void fn_801E894C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E8C94 (1572 bytes): fn_801E8C94
 void fn_801E8C94() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-extern "C" {
-// 0x801E92B8 (64 bytes): fn_801E92B8
-void fn_801E92B8() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-// 0x801E92F8 (148 bytes): CWallClimber::Normal
-void CWallClimber::Normal() {
-    // Wall surface normal vector retrieval
+void fn_801E92B8(int, int) {
+    // not written yet
 }
 
-// 0x801E938C (148 bytes): CWallClimber::FaceNormal
-void CWallClimber::FaceNormal() {
-    // Wall polygon face normal retrieval
+void sym_CWallClimber_Normal() {
+    // not written yet
 }
 
-// 0x801E9420 (148 bytes): CWallClimber::Position
-void CWallClimber::Position() {
-    // Wall climber contact position retrieval
+void sym_CWallClimber_FaceNormal() {
+    // not written yet
 }
 
-extern "C" {
-// 0x801E94B4 (472 bytes): fn_801E94B4
+void sym_CWallClimber_Position() {
+    // not written yet
+}
+
 void fn_801E94B4() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-extern "C" {
-// 0x801E968C (96 bytes): fn_801E968C
-void fn_801E968C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E96EC (44 bytes): fn_801E96EC
+int fn_801E968C(Argument0_fn_801E968C* argument0, int argument1) {
+    argument0->field0 = 0;
+    if (fn_801E87E0(argument0, argument1, 0, 0) != 0) {
+        argument0->field0 = 1;
+        sym_CWallClimber_SetCollision(argument0, argument1);
+    }
+    return argument0->field0;
+}
+
 void fn_801E96EC() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    fn_801E92B8(1, 65535);
 }
 
-extern "C" {
-// 0x801E9718 (620 bytes): fn_801E9718
 void fn_801E9718() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-extern "C" {
-// 0x801E9984 (384 bytes): fn_801E9984
-void fn_801E9984() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E9B04 (872 bytes): fn_801E9B04
+int fn_801E9984(int, int) {
+    // not written yet
+    return 0;
+}
+
 void fn_801E9B04() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801E9E6C (824 bytes): fn_801E9E6C
 void fn_801E9E6C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801EA1A4 (3288 bytes): fn_801EA1A4
 void fn_801EA1A4() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801EAE7C (748 bytes): fn_801EAE7C
 void fn_801EAE7C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801EB168 (1812 bytes): fn_801EB168
 void fn_801EB168() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
-}
-
-extern "C" {
-// 0x801EB87C (40 bytes): fn_801EB87C
-void fn_801EB87C() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x801EB8A4 (88 bytes): fn_801EB8A4
-void fn_801EB8A4() {
-    // Wall clinging physics, surface adherence, and event UI presentation
-}
+void fn_801EB87C(int argument0, int argument1) {
+    if (argument1 != 65535) {
+        return;
+    }
+    if (argument0 == 0) {
+        return;
+    }
+    lbl_8031ED04 = 0;
 }
 
-extern "C" {
-// 0x801EB8FC (44 bytes): fn_801EB8FC
+int fn_801EB8A4(int argument0) {
+    int value40r30 = 0;
+    if (fn_801E9984(argument0, 0) != 0) {
+        value40r30 = 0;
+        if (fn_801E9984(argument0, 1) != 0) {
+            value40r30 = 1;
+        }
+    }
+    return value40r30;
+}
+
 void fn_801EB8FC() {
-    // Wall clinging physics, surface adherence, and event UI presentation
+    fn_801EB87C(1, 65535);
 }
 }
-

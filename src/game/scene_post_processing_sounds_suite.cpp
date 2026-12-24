@@ -1,354 +1,480 @@
-// Vexx (GJXP51) - Span 2: Post-processing, Fullscreen effects and Sounds
-// Range: 0x8007C52C - 0x80080610 (16612 bytes, 58 functions)
+// Vexx (GJXP51): scene_post_processing_sounds_suite
+// 14 of 58 functions written. The others are empty stubs.
+//
+// INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
+// function or the position of an argument. The types come from how the code uses the values.
 
-class CSoundInfo {
-public:
-    void Parse();
+struct Data_lbl_802A9FB0;
+struct Data_lbl_802AA000;
+struct Data_lbl_802AA050;
+struct Data_lbl_802AA0A0;
+struct Local12_PlayAudioObject__13CSoundManagerFPvi;
+struct Local8_PlayAudioObject__13CSoundManagerFPvi;
+struct Local12_Update__13CSoundManagerFP5CGameP6CLevel;
+struct Local8_Update__13CSoundManagerFP5CGameP6CLevel;
+struct Local8_fn_8007EB28;
+struct Argument0_PlayAudioObject__13CSoundManagerFPvi;
+struct Argument0_Update__13CSoundManagerFP5CGameP6CLevel;
+struct Argument0_fn_8007CAF8;
+struct Argument0_fn_8007D188;
+struct Argument0_fn_8007D890;
+struct Argument0_fn_8007DDA8;
+struct Argument0_fn_8007E70C;
+struct Argument0_fn_8007EABC;
+struct Argument0_fn_8007EB28;
+
+struct Data_lbl_802AA000 {
+    int field0;
 };
 
-class CSoundManager {
-public:
-    void PauseAll();
-    void ResumeAll();
-    void StopAudioObject();
+struct Data_lbl_802AA0A0 {
+    int field0;
+};
+
+struct Data_lbl_802A9FB0 {
+    int field0;
+};
+
+struct Data_lbl_802AA050 {
+    int field0;
+};
+
+struct Local8_fn_8007EB28 {
+    int field0;
+    char unknown4[4];
+};
+
+struct Argument0_fn_8007DDA8 {
+    char unknown0[8];
+    int field8;
+};
+
+struct Local8_PlayAudioObject__13CSoundManagerFPvi {
+    int field0;
+};
+
+struct Local12_PlayAudioObject__13CSoundManagerFPvi {
+    int field0;
+};
+
+struct Argument0_fn_8007D188 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Argument0_fn_8007CAF8 {
+    char unknown0[32];
+    int field32;
+};
+
+struct Local8_Update__13CSoundManagerFP5CGameP6CLevel {
+    int field0;
+};
+
+struct Local12_Update__13CSoundManagerFP5CGameP6CLevel {
+    int field0;
+};
+
+struct Argument0_fn_8007EB28 {
+    int field0;
+    char unknown4[4];
+    int field8;
+};
+
+struct Argument0_PlayAudioObject__13CSoundManagerFPvi {
+    char unknown0[8];
+    int field8;
+};
+
+struct Argument0_Update__13CSoundManagerFP5CGameP6CLevel {
+    int field0;
+    char unknown4[4];
+    int field8;
+};
+
+struct Argument0_fn_8007EABC {
+    int field0;
+    char field4;
+    char field5;
+    char unknown6[2];
+    int field8;
+};
+
+struct Argument0_fn_8007E70C {
+    char unknown0[32];
+    int field32;
+    char unknown36[28];
+    int field64;
+    char unknown68[8];
+    int field76;
+    int field80;
+    int field84;
+    int field88;
+    int field92;
+    int field96;
+};
+
+struct Argument0_fn_8007D890 {
+    char unknown0[32];
+    int field32;
+    char unknown36[8];
+    int field44;
+    int field48;
+    int field52;
+    int field56;
+    int field60;
+    int field64;
+    int field68;
+    int field72;
+    int field76;
 };
 
 extern "C" {
-// 0x8007C52C (1384 bytes): fn_8007C52C
+extern Data_lbl_802A9FB0 lbl_802A9FB0;
+extern Data_lbl_802AA000 lbl_802AA000;
+extern Data_lbl_802AA050 lbl_802AA050;
+extern Data_lbl_802AA0A0 lbl_802AA0A0;
+void AAA_InitializeHelperAppPath(int);
+int AAA_PlayAudioObject(int, int);
+void Update__7CSoundsFP5CGameP6CLevel(int, int, int);
+int sym_nw__19CGameClassAllocatorUi(int);
+void fn_8007BCE4(void*, int);
+int fn_80080D24(int);
+void fn_80080D74(int, int);
+void fn_8013B0F0();
+void fn_8013B7F0(int);
+void ignore_arena_count__FRCUi(void*);
+}
+
+
+
+extern "C" {
 void fn_8007C52C() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007CA94 (100 bytes): fn_8007CA94
 void fn_8007CA94() {
-}
-}
-
-extern "C" {
-// 0x8007CAF8 (48 bytes): fn_8007CAF8
-void fn_8007CAF8() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007CB28 (120 bytes): fn_8007CB28
+void fn_8007CAF8(Argument0_fn_8007CAF8* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802A9FB0);
+    fn_8007BCE4(argument0, argument1);
+}
+
 void fn_8007CB28() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007CBA0 (100 bytes): fn_8007CBA0
 void fn_8007CBA0() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007CC04 (88 bytes): fn_8007CC04
 void fn_8007CC04() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007CC5C (1224 bytes): fn_8007CC5C
 void fn_8007CC5C() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D124 (100 bytes): fn_8007D124
 void fn_8007D124() {
-}
-}
-
-extern "C" {
-// 0x8007D188 (48 bytes): fn_8007D188
-void fn_8007D188() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D1B8 (120 bytes): fn_8007D1B8
+void fn_8007D188(Argument0_fn_8007D188* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802AA000);
+    fn_8007BCE4(argument0, argument1);
+}
+
 void fn_8007D1B8() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D230 (100 bytes): fn_8007D230
 void fn_8007D230() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D294 (88 bytes): fn_8007D294
 void fn_8007D294() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D2EC (860 bytes): fn_8007D2EC
 void fn_8007D2EC() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D648 (584 bytes): fn_8007D648
 void fn_8007D648() {
-}
-}
-
-extern "C" {
-// 0x8007D890 (256 bytes): fn_8007D890
-void fn_8007D890() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007D990 (524 bytes): fn_8007D990
+void fn_8007D890(Argument0_fn_8007D890* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802AA050);
+    if (argument0->field44 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field44));
+        argument0->field44 = 0;
+        if (argument0->field48 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field48));
+        }
+        argument0->field48 = 0;
+        if (argument0->field52 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field52));
+        }
+        argument0->field52 = 0;
+        if (argument0->field56 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field56));
+        }
+        argument0->field56 = 0;
+        if (argument0->field60 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field60));
+        }
+        argument0->field60 = 0;
+        if (argument0->field64 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field64));
+        }
+        argument0->field64 = 0;
+    }
+    if (argument0->field68 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field68));
+        argument0->field68 = 0;
+        if (argument0->field72 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field72));
+        }
+        argument0->field72 = 0;
+        if (argument0->field76 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field76));
+        }
+        argument0->field76 = 0;
+    }
+    fn_8007BCE4(argument0, argument1);
+}
+
 void fn_8007D990() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007DB9C (524 bytes): fn_8007DB9C
 void fn_8007DB9C() {
-}
-}
-
-extern "C" {
-// 0x8007DDA8 (8 bytes): fn_8007DDA8
-void fn_8007DDA8() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007DDB0 (184 bytes): fn_8007DDB0
+void fn_8007DDA8(Argument0_fn_8007DDA8* argument0, int argument1) {
+    argument0->field8 = argument1;
+}
+
 void fn_8007DDB0() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007DE68 (4 bytes): fn_8007DE68
 void fn_8007DE68() {
 }
-}
 
-extern "C" {
-// 0x8007DE6C (4 bytes): fn_8007DE6C
 void fn_8007DE6C() {
 }
-}
 
-extern "C" {
-// 0x8007DE70 (792 bytes): fn_8007DE70
 void fn_8007DE70() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007E188 (520 bytes): fn_8007E188
 void fn_8007E188() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007E390 (504 bytes): fn_8007E390
 void fn_8007E390() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007E588 (388 bytes): fn_8007E588
 void fn_8007E588() {
-}
-}
-
-extern "C" {
-// 0x8007E70C (216 bytes): fn_8007E70C
-void fn_8007E70C() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007E7E4 (88 bytes): fn_8007E7E4
+void fn_8007E70C(Argument0_fn_8007E70C* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802AA0A0);
+    if (argument0->field64 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field64));
+        argument0->field64 = 0;
+    }
+    if (argument0->field76 != 0) {
+        operator delete[](reinterpret_cast<void*>(argument0->field76));
+        argument0->field76 = 0;
+        if (argument0->field80 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field80));
+        }
+        argument0->field80 = 0;
+        if (argument0->field84 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field84));
+        }
+        argument0->field84 = 0;
+        if (argument0->field88 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field88));
+        }
+        argument0->field88 = 0;
+        if (argument0->field92 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field92));
+        }
+        argument0->field92 = 0;
+        if (argument0->field96 != 0) {
+            operator delete[](reinterpret_cast<void*>(argument0->field96));
+        }
+        argument0->field96 = 0;
+    }
+    fn_8007BCE4(argument0, argument1);
+}
+
 void fn_8007E7E4() {
-}
-}
-
-// 0x8007E83C (408 bytes): CSoundInfo::Parse
-void CSoundInfo::Parse() {
+    // not written yet
 }
 
-extern "C" {
-// 0x8007E9D4 (80 bytes): fn_8007E9D4
+void sym_CSoundInfo_Parse() {
+    // not written yet
+}
+
 void fn_8007E9D4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EA24 (32 bytes): fn_8007EA24
 void fn_8007EA24() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EA44 (120 bytes): fn_8007EA44
 void fn_8007EA44() {
-}
-}
-
-extern "C" {
-// 0x8007EABC (108 bytes): fn_8007EABC
-void fn_8007EABC() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EB28 (96 bytes): fn_8007EB28
-void fn_8007EB28() {
-}
+int fn_8007EABC(Argument0_fn_8007EABC* argument0) {
+    argument0->field0 = 0;
+    argument0->field8 = 1;
+    int value28 = sym_nw__19CGameClassAllocatorUi(24);
+    int value2c = fn_80080D24(value28);
+    if (argument0->field0 != 0) {
+        fn_80080D74(argument0->field0, 3);
+    }
+    argument0->field5 = 0;
+    argument0->field0 = value2c;
+    argument0->field4 = 0;
+    return reinterpret_cast<int>(argument0);
 }
 
-extern "C" {
-// 0x8007EB88 (32 bytes): fn_8007EB88
+void fn_8007EB28(Argument0_fn_8007EB28* argument0, int argument1) {
+    Local8_fn_8007EB28 local8;
+    local8.field0 = argument0->field8;
+    ignore_arena_count__FRCUi(&local8);
+    if (argument0->field0 != 0) {
+        fn_80080D74(argument0->field0, 3);
+    }
+    if ((argument1 & 1) != 0) {
+        operator delete(argument0);
+    }
+}
+
 void fn_8007EB88() {
-}
+    fn_8013B0F0();
 }
 
-extern "C" {
-// 0x8007EBA8 (140 bytes): fn_8007EBA8
 void fn_8007EBA8() {
-}
-}
-
-extern "C" {
-// 0x8007EC34 (36 bytes): fn_8007EC34
-void fn_8007EC34() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EC58 (36 bytes): fn_8007EC58
-void fn_8007EC58() {
-}
+void fn_8007EC34(int argument0, int argument1) {
+    fn_8013B7F0(argument1);
 }
 
-extern "C" {
-// 0x8007EC7C (168 bytes): Tick__13CSoundManagerFv
+void fn_8007EC58(int argument0, int argument1) {
+    AAA_InitializeHelperAppPath(argument1);
+}
+
 void Tick__13CSoundManagerFv() {
-}
-}
-
-extern "C" {
-// 0x8007ED24 (96 bytes): Update__13CSoundManagerFP5CGameP6CLevel
-void Update__13CSoundManagerFP5CGameP6CLevel() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007ED84 (104 bytes): fn_8007ED84
+void Update__13CSoundManagerFP5CGameP6CLevel(Argument0_Update__13CSoundManagerFP5CGameP6CLevel* argument0, int argument1, int argument2) {
+    Local8_Update__13CSoundManagerFP5CGameP6CLevel local8;
+    Local12_Update__13CSoundManagerFP5CGameP6CLevel local12;
+    local8.field0 = argument0->field8;
+    ignore_arena_count__FRCUi(&local8);
+    Update__7CSoundsFP5CGameP6CLevel(argument0->field0, argument1, argument2);
+    local12.field0 = argument0->field8;
+    ignore_arena_count__FRCUi(&local12);
+}
+
 void fn_8007ED84() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EDEC (148 bytes): LoadAudioObject__13CSoundManagerFi
 void LoadAudioObject__13CSoundManagerFi() {
-}
-}
-
-extern "C" {
-// 0x8007EE80 (100 bytes): PlayAudioObject__13CSoundManagerFPvi
-void PlayAudioObject__13CSoundManagerFPvi() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EEE4 (84 bytes): fn_8007EEE4
+int PlayAudioObject__13CSoundManagerFPvi(Argument0_PlayAudioObject__13CSoundManagerFPvi* argument0, int argument1, int argument2) {
+    Local8_PlayAudioObject__13CSoundManagerFPvi local8;
+    Local12_PlayAudioObject__13CSoundManagerFPvi local12;
+    local8.field0 = argument0->field8;
+    ignore_arena_count__FRCUi(&local8);
+    int value34 = AAA_PlayAudioObject(argument1, argument2);
+    local12.field0 = argument0->field8;
+    ignore_arena_count__FRCUi(&local12);
+    return value34;
+}
+
 void fn_8007EEE4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EF38 (84 bytes): fn_8007EF38
 void fn_8007EF38() {
-}
-}
-
-// 0x8007EF8C (100 bytes): CSoundManager::StopAudioObject
-void CSoundManager::StopAudioObject() {
+    // not written yet
 }
 
-extern "C" {
-// 0x8007EFF0 (84 bytes): fn_8007EFF0
+void sym_CSoundManager_StopAudioObject() {
+    // not written yet
+}
+
 void fn_8007EFF0() {
-}
-}
-
-// 0x8007F044 (88 bytes): CSoundManager::PauseAll
-void CSoundManager::PauseAll() {
+    // not written yet
 }
 
-// 0x8007F09C (88 bytes): CSoundManager::ResumeAll
-void CSoundManager::ResumeAll() {
+void sym_CSoundManager_PauseAll() {
+    // not written yet
 }
 
-extern "C" {
-// 0x8007F0F4 (448 bytes): fn_8007F0F4
+void sym_CSoundManager_ResumeAll() {
+    // not written yet
+}
+
 void fn_8007F0F4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007F2B4 (356 bytes): fn_8007F2B4
 void fn_8007F2B4() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007F418 (384 bytes): PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel
 void PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007F598 (208 bytes): fn_8007F598
 void fn_8007F598() {
-}
-}
-
-extern "C" {
-// 0x8007F668 (832 bytes): Update__7CSoundsFP5CGameP6CLevel
-void Update__7CSoundsFP5CGameP6CLevel() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007F9A8 (812 bytes): fn_8007F9A8
+void Update__7CSoundsFP5CGameP6CLevel(int, int, int) {
+    // not written yet
+}
+
 void fn_8007F9A8() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8007FCD4 (888 bytes): Update__7CSoundsFPC11CMicrophoneP6CActor
 void Update__7CSoundsFPC11CMicrophoneP6CActor() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x8008004C (828 bytes): fn_8008004C
 void fn_8008004C() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x80080388 (324 bytes): fn_80080388
 void fn_80080388() {
-}
+    // not written yet
 }
 
-extern "C" {
-// 0x800804CC (324 bytes): fn_800804CC
 void fn_800804CC() {
+    // not written yet
 }
 }
