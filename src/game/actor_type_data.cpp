@@ -80,7 +80,6 @@ public:
     int size() const { return last - first; }
     bool empty() const { return !(last > first); }
     T& operator[](uint index) const { return first[index]; }
-    T& at(const uint& index) const { return first[index]; }
     T& back() const { return last[-1]; }
     void reserve(uint count);
     void resize(uint count, T value);
@@ -678,6 +677,8 @@ void CActorTypeInfo::ParseCollisionParts(CTextFileParser& parser) {
                 if (!parser.Is("PRPS") && !info.ParseProperty(parser)) parser.NoteFailure("Collision part property");
                 parser.GetNext();
             }
+            // INFERRED: format of a debug print that the original compiled out; nothing reads it.
+            static const char format[] = "  Collision part: type=%i pos=[%4.1f,%4.1f,%4.1f] size=[%4.1f,%4.1f,%4.1f]\n";
             collisionParts.push_back(info);
         } else {
             parser.NoteFailure("Collision parts");
@@ -964,7 +965,7 @@ void CActorTypeInfo::ParseTransitions(CTextFileParser& parser) {
                     CTransitionTarget& target = transition->targets[targetIndex];
                     target.name = parser.Value();
                     target.field0 = 0;
-                    target.animation = "";
+                    target.animation = &lbl_8026808C[0];  // the shared empty text; the plain name becomes a second literal
                     if (blend.valid) {
                         target.mode = blend.mode;
                         target.time = blend.time;
@@ -1053,3 +1054,7 @@ void CActorTypeInfo::ParseEventList(CTextFileParser& parser) {
         } else if (parser.Is("LINK")) animationLinks->back()->links->ParseAndAddLinks(parser, 1);
     }
 }
+
+// Message and constants of a function that the original linker removed; nothing reads them (actor_type_list has the same message).
+extern const char lbl_80268390[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_802683B8[4] = { 0.0f, 1.0f, 0.0f, 0.0f };  // INFERRED
