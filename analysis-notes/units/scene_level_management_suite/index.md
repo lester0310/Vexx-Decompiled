@@ -2,8 +2,8 @@
 unit: game/scene_level_management_suite
 symbol: scene_level_management_suite
 status: pending
-score: 7/227
-updated: 2026-12-23
+score: 59/66
+updated: 2026-12-24
 levers: []
 ---
 
@@ -31,3 +31,20 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
 - 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 7/227.
 - 2026-12-24: split. These files have their own units now, checked by `verify_unit.py` and the report: game_controllers_front (0x80044584-0x80044618); game_controllers (0x80044618-0x80044A4C); save_files_front (0x80044A4C-0x80045EFC); history (0x80045EFC-0x80046F80); level_tail (0x80050620-0x80052340). This unit keeps the rest.
   `game_controllers` is 17/17; only its constants stop it: retail has the unused message "Blocking on an async load for CRC=%x." at 0x80259A24, from code that was removed.
+- 2026-12-24: front part of Level.cpp (0x80046F80-0x80050620, 66 functions): 2 to 59 exact by `tools/match/check.py`, 0 constants differ, lint 0 blocking. The unit now uses `-mps-float` like `level_tail`. All functions have a body.
+  Level.cpp is one original file from 0x80046F80 to 0x80052670: `fn_80052644` in `level_fragments_suite` is its `_GLOBAL_.I`, which calls the static initializer `fn_80050530`.
+  So our object has one extra function (`_GLOBAL_.I...`) until the parts are one unit. It also owns `.bss` 0x80303A04-0x803078D0 (0x3ECC bytes, the same size as ours), which `splits.txt` does not list yet.
+
+### Open functions (instructions, different)
+
+- `fn_80047188` Reset (544, 4): only two stack slots of saved addresses are swapped: retail keeps `&performances` (404) at 184(r1) and the third zero for `fill` at 188(r1). Tried: a named object for `new`, other places of
+  `word360`, a reference for the member, a `Fill` template, return types. Best idea: one more or one fewer use of the address of `performances` changes the priority.
+- `fn_8005191C`-like `fn_8004EDAC` (158, 2): `li r6,0; mr r3,r29` before the constructor of `DamageInfo`; see `level_tail`.
+- `fn_8004AEA4` (251, 3): `extsb r0,r0; cmpwi r0,0`, ours `extsb.`; the first `push_back` is not merged with the other one. About 30 forms of the test and the insertion tried. Best idea: the order goes through an `int` parameter.
+- `LoadPreCacheFiles` (87, 6): retail computes `&files` for each call (`addi r3,r1,264`) and keeps `&name` in r30; ours keeps `&files`. Tried: `Add`/`Append` inlines, named pointers, return types. Best idea: `files` is filled by an
+  inline function that has its own local, or the string is created by a helper.
+- `fn_8004F94C` (46, 6): code exact, but retail reserves 8 more bytes of the stack. `char unused[5]` makes it exact (8 bytes in an 8-byte array do not get a slot). Not committed, it needs an approval.
+- `fn_8004F6CC` (160, 29): the clock. Retail keeps `&clock->time` in r31 for minutes and hours, reads seconds through `clock`, and copies r31 to r28 for the loop. Tried: `Now()` as method of the clock or of the time, local references and pointers,
+  `abs` and `if` (`abs` is right). With a reference in `Now()` and `time` in both copies: 30 different, and the frame is right. Best idea: a reference in `Now()`, but `clock->time` in both copies without an extra saved register.
+- `CLevel::Render` (194, 25): retail reserves 880 more bytes of the stack, twice the size of a `View`. With `char unused[880]` 7 differences are left: r31 holds the 0 for `currentCamera`, and the iterator gets a 0 before its first value.
+  Two real `View` locals add constructor calls (78 different). Not committed, it needs an approval; first find the last 7.
