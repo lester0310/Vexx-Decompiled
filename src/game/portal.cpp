@@ -801,6 +801,10 @@ inline void PreTranslate(matrix4& m, const vector3& v) {
     m.rows[3][3] += m.rows[0][3] * v.x + m.rows[1][3] * v.y + m.rows[2][3] * v.z;
 }
 
+// INFERRED: the name. The position is written through a reference; a plain assignment gives other registers.
+static inline void CopyPosition(const CActor& a, vector3& to) { to = a.position; }
+// Draws what is seen through the portal: into a texture (Snapshot), as a mirror, or from the target portal.
+// DRAFT: 1797 of 1797 instructions; one address near the top is kept in a register where retail computes it again.
 extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     void* targetPlanes = 0;
     CSceneRenderer* targetRenderer = 0;
@@ -832,7 +836,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     camera.Inverse();
     CView view = camera.view;
     CView savedView = view;
-    savedPosition = camera.position;
+    CopyPosition(camera, savedPosition);
     matrix4 matrix;
     view.GetMatrix(&matrix);
     matrix4 savedMatrix = matrix;
@@ -1007,8 +1011,8 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         through.Rotate(turn);
         through *= half;
         PreTranslate(through, vector3(savedPosition.x - portalPosition.x, savedPosition.y - portalPosition.y, savedPosition.z - portalPosition.z));
+        CopyPosition(camera, position);
         newPosition = targetPosition + Translation(through);
-        position = camera.position;
         matrix.Rotate(turn);
         matrix = Product(half, matrix);
         view.SetMatrix(matrix);

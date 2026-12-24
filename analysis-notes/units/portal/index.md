@@ -57,9 +57,16 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   address of `through` is then taken before the branch. A reference to `through` at the top: 16.
   The matrix at 328 works as local to world here and the one at 392 as world to local, so the inferred name `inverse` for 328 is probably wrong. Not renamed.
 
+- 2026-12-23: `Render` written as a draft. From 1821 instructions and 968 lines to 1797 and 126 (10 with register names hidden). What helped, in this order: view functions as members, not free functions
+  with `&view` (556 to 372); `position` by value at its declaration; all matrices declared before the first call; `CopyPosition(camera, position)` instead of `=` (88 to 30); the restore of `position`
+  before `newPosition` is computed (30 to 10).
+
 ## Blockers
 
-- Not written: `Render__7CPortalFR7CCamera` (7.2 KB).
+- `Render__7CPortalFR7CCamera`: draft, 1797/1797 instructions, exact frame. Seven differences with register names hidden, all from one cause. Retail computes the address of `camera.position`
+  (`addi r20,r27,72`) again after `camera.Inverse()`; ours keeps the address of the first read (`mr r20,r9`), because gcse sees both. The scratch registers of that part follow from it.
+  Needed: a first read of `camera.position` that gcse does not connect with the second one. No effect: by value, copy constructor, reference, helper for both positions, order, a named reference.
+  By components (`vector3(p.x, p.y, p.z)`) the late `addi` was not checked on its own: 39 lines, but fewer with registers.
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.
 
