@@ -15,6 +15,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] portal | 99.9% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.6% (7.0 KB)
 - [ ] engine_level_runtime_tail | 99.8% | 155/158 fn | 20.3 KB | next: `Add__25CActorInfoList<6CActor,f>FP6CActor` 97.9% (376 B)
+- [ ] text_file | 99.7% | 28/29 fn | 7.4 KB | next: `fn_800B0C98` 96.7% (724 B) | PS2 name: `CTextFile::ZS_GetString` (high)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] engine_camera_mesh_transform_suite | 43.3% | 93/198 fn | 28.9 KB | next: `fn_8023F57C` 91.4% (156 B) | PS2 name: `x_std::vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>::~vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>` (high)

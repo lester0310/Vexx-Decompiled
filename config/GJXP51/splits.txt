@@ -796,6 +796,9 @@ game/memory_hierarchy.cpp:
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
 
+game/text_file.cpp:
+	.text       start:0x800AFA60 end:0x800B17C8
+
 game/font.cpp:
 	.text       start:0x800B17F8 end:0x800B2C2C
 
