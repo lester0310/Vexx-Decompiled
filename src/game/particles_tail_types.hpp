@@ -125,7 +125,9 @@ struct LinkRotation {
 };
 
 struct LinkPhysics {
-    char unknown00[0x1C];
+    char unknown00[0xC];
+    float gravityEffect;            // 0x0C
+    char unknown10[0xC];
     LinkVector3 velocity;
 };
 
@@ -172,6 +174,12 @@ struct LinkSafePointer {
     void* links[2];
 };
 
+// The actors that belong to an actor.
+struct LinkAssociates {
+    char unknown00[0x24];
+    LinkSafePointer owner;          // 0x24
+};
+
 // All actors of a level.
 struct LinkActorTree {
     CActor* first;
@@ -208,7 +216,8 @@ public:
     char unknown00[0x2C];
     const char* fileName;           // 0x02C
     unsigned int type;              // 0x030
-    char unknown34[0x30];
+    LinkVector3 gravity;            // 0x034
+    char unknown40[0x24];
     CFogState fog;
     char unknown74[0x38];
     LinkActorTree* actors;
@@ -266,7 +275,8 @@ public:
     char unknown148[0xB0];
     void* sounds;
     void* typeInfo;
-    char unknown200[0xC];
+    char unknown200[8];
+    LinkAssociates* associates;     // 0x208
     SpecialtiesPtr specialties;
     char unknown210[0x18];
     LinkInput* input;               // 0x228

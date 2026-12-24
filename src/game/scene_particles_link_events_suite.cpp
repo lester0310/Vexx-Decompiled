@@ -2142,7 +2142,130 @@ void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CAct
 
 extern "C" {
 // 0x80068E1C (1636 bytes): fn_80068E1C
-void fn_80068E1C() {
+struct CVelocityLinkEvent : CLinkEvent {
+    int who;                        // 0x2C: see SelectActor
+    int target;                     // 0x30
+    int kind;                       // 0x34: 0 straight, 1 an arc, 2 an arc with a time that follows from the distance
+    float time;                     // 0x38
+    float speed;                    // 0x3C
+    int space;                      // 0x40: 0 level, 1 and 2 target
+    LinkVector3 offset;             // 0x44
+    unsigned int options;           // 0x50: 1 turns the actor
+};
+LinkVector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
+const LinkVector3& fn_800D22FC(const CActor*);                           // CActor::Velocity
+LinkVector3 fn_800BA160(const LinkVector3& way, float time, float gravity); // the speed for an arc
+
+static inline CActor* Owner(const CActor* actor) {
+    return actor->associates ? __opP6CActor__Ct8safe_ptr1Z6CActor(&actor->associates->owner) : 0;
+}
+static inline CActor* SelectActor(int which, const CLevel* level, CActor* self, CActor* source, CActor* target) {
+    CActor* actor;
+    switch (which) {
+    case 1:
+        actor = source;
+        break;
+    case 2:
+        actor = target;
+        break;
+    case 3:
+        actor = self;
+        break;
+    case 4:
+        actor = Owner(source);
+        break;
+    case 5:
+        actor = Owner(target);
+        break;
+    case 6:
+        actor = Player__6CLevelCFi(level, 0);
+        break;
+    case 0:
+        actor = 0;
+        break;
+    default:
+        actor = 0;
+        break;
+    }
+    return actor;
+}
+static inline float Length(const LinkVector3& v) { return x_sqrt__Ff(LengthSquared(v)); }
+static inline float HorizontalDistance(const LinkVector3& a, const LinkVector3& b) {
+    Vector way = a - b;
+    return x_sqrt__Ff(way.x * way.x + way.z * way.z);
+}
+static inline LinkVector3& EditVelocity(CActor* actor) {
+    if (!actor->physics)
+        AddPhysics__6CActorFv(actor);
+    return actor->physics->velocity;
+}
+static inline float GravityEffect(const CActor* actor) { return actor->physics ? actor->physics->gravityEffect : 0.0f; }
+static inline const LinkVector3& Gravity(const CLevel* level) { return level->gravity; }
+
+void fn_80068E1C(const CVelocityLinkEvent* self, CActor* actor, CActor* source, CActor* target) {
+    CLevel* level = target->level;
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Velocity");
+    CActor* who = SelectActor(self->who, level, actor, source, target);
+    if (!who)
+        return;
+    CActor* to = SelectActor(self->target, level, actor, source, target);
+    LinkVector3 position;
+    SetVector(position, 0.0f, 0.0f, 0.0f);
+    switch (self->space) {
+    case 0:
+        position = self->offset;
+        break;
+    case 1:
+        if (to)
+            position = UnscaledWorldPosition__6CActorCFRC7vector3(to, self->offset);
+        break;
+    case 2:
+        if (to)
+            position = UnscaledWorldPosition__6CActorCFRC7vector3(to, self->offset);
+        break;
+    }
+    float speed = self->speed != 0.0f ? self->speed : self->time == 0.0f ? Length(fn_800D22FC(who)) : 0.0f;
+    float time = self->speed == 0.0f ? self->time : 0.0f;
+    if (speed < 0.001f)
+        speed = 0.0f;
+    if (time < 0.001f)
+        time = 0.0f;
+    Vector way = position - who->position;
+    float length = Length(way);
+    if (length <= 0.001f)
+        return;
+    way *= 1.0f / length;
+    if (self->options & 1) {
+        float angle = x_atan2__Fff(way.x, way.z) + 3.141593f;
+        EditAngles(who).y = angle;
+    }
+    if (speed == 0.0f && time == 0.0f) {
+        LogWarning__5CGameFPCce(_g_Game, "Velocity event: speed and duration are both to small.");
+        return;
+    }
+    if (self->kind == 0) {
+        if (speed == 0.0f)
+            speed = length / time;
+        EditVelocity(who) = way;
+        EditVelocity(who) *= speed;
+    } else if (self->kind == 1) {
+        float gravity = -Gravity(level).y * GravityEffect(who);
+        if (gravity <= 0.0f) {
+            LogWarning__5CGameFPCce(_g_Game, "Velocity event: actor has no gravity effect, can't move in parabolic arc.");
+        } else if (time > 0.0f) {
+            LinkVector3 velocity = fn_800BA160(position - who->position, time, gravity);
+            EditVelocity(who) = velocity;
+        }
+    } else if (self->kind == 2) {
+        float gravity = -Gravity(level).y * GravityEffect(who);
+        if (gravity <= 0.0f) {
+            LogWarning__5CGameFPCce(_g_Game, "Velocity event: actor has no gravity effect, can't move in parabolic arc.");
+        } else if (time > 0.0f) {
+            time = time * x_sqrt__Ff(HorizontalDistance(who->position, position)) * 0.2f;
+            LinkVector3 velocity = fn_800BA160(position - who->position, time, gravity);
+            EditVelocity(who) = velocity;
+        }
+    }
 }
 }
 
@@ -2478,10 +2601,12 @@ void fn_80069D0C(const CWidgetLinkEvent* self, CActor*, CActor*, CActor* target)
         __as__Q25x_std6stringFRCQ25x_std6string(&widget->text, self->text);
     if (self->textId.file)
         widget->textId = self->textId;
-    if (self->scaleX >= 0.0f)
-        widget->textScale.Set(self->scaleX, widget->textScale.y);
+    if (self->scaleX >= 0.0f) {
+        WidgetScale* scale = &widget->textScale;
+        scale->Set(self->scaleX, scale->y);
+    }
     if (self->scaleY >= 0.0f)
-        widget->textScale.y = self->scaleY;
+        widget->textScale.Set(widget->textScale.x, self->scaleY);
     if (self->font)
         widget->font = self->font;
     if (!IsUnset(self->color))
