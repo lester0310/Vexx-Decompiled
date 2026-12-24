@@ -8355,6 +8355,10 @@
  ],
  "material_manager.o": [
   [
+   "Load__16CMaterialManagerR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typeP11CAnimTimers",
+   "fn_80072F58"
+  ],
+  [
    "DeferredBegin__16CMaterialManagerPC19CDeferredRenderBasei",
    "fn_80073B48"
   ],

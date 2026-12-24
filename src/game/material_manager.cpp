@@ -1,6 +1,5 @@
 // Vexx (GJXP51) - textures, render stages, materials and their manager
 // Range: 0x800711DC - 0x800756FC
-// Not written yet: 0x80072F58.
 #include "game/materials_textures_types.hpp"
 
 inline int FileExists(const char* path) { return _STDIO_FileExists(path); }
@@ -488,6 +487,124 @@ void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strin
         *list = 0;
         *count = 0;
     }
+}
+
+// 0x80072F58 (1916 bytes)
+void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings* names, CMeshResource* resource, mesh_type type,
+                            CAnimTimers* timers) {
+    char file[264];
+    char path[264];
+    int textureNumbers[1280];
+    int count = 0;
+    int textureTotal = 0;
+    char** materialNames;
+    SMEM_StackPushMarker();
+    if (iff.seekFirstChunk("MNMS", 0)) {
+        iff.read(&count, 1);
+        materialNames = (char**)SMEM_StackAlloc(count * 4);
+        for (int i = 0; i < count; ++i) {
+            int length;
+            iff.read(&length, 1);
+            char* name = (char*)SMEM_StackAlloc(length + 1);
+            iff.read(name, length);
+            name[length] = 0;
+            materialNames[i] = name;
+        }
+    } else {
+        int found = iff.seekFirstChunk("MTRL", 0);
+        while (found) {
+            iff.exitChunk();
+            ++count;
+            found = iff.seekNextChunk("MTRL", 0);
+        }
+        materialNames = (char**)SMEM_StackAlloc(count * 4);
+        x_memset(materialNames, 0, count * 4);
+    }
+    if (count) {
+        list->Reserve(list->entries.size() + count);
+        for (int i = 0; i < count; ++i) {
+            int material = CreateNewMaterial();
+            if (material == -1)
+                material = defaultMaterial;
+            list->AddMaterial(materialNames[i], material);
+        }
+        if (!names || names->empty()) {
+            int found = iff.seekFirstChunk("TXTR", 0);
+            while (found) {
+                ++textureTotal;
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+            found = iff.seekFirstChunk("TXTR", 0);
+            int* texture = textureNumbers;
+            while (found) {
+                int length = iff.chunkLength();
+                iff.read(file, length);
+                file[length] = 0;
+                _g_Game->GetDataFileName(file, path);
+                *texture++ = LoadTexture(path, resource, 1);
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+        } else {
+            textureTotal = names->size();
+            for (int i = 0; i < textureTotal; ++i)
+                textureNumbers[i] = LoadTexture((*names)[i]->c_str(), resource, 1);
+        }
+        if (iff.seekFirstChunk("LIVO", 0)) {
+            uint length;
+            iff.read(&length, 1);
+            iff.read(file, length);
+            file[length] = 0;
+            iff.exitChunk();
+        }
+        for (int i = 0; i < count; ++i) {
+            int index = list->GetMaterial(i);
+            if (index != defaultMaterial) {
+                CBaseMaterial* material = materials[index];
+                if (x_strstr(materialNames[i], "_diswater"))
+                    staticDistortion = GetStaticDistortionWaterSUID();
+                material->Load(iff, i, textureTotal, textureNumbers, type);
+                if (x_strstr(materialNames[i], "_diswater")) {
+                    material->stages[0]->stages[1].wrapU = 1;
+                    material->stages[0]->stages[1].wrapV = 1;
+                }
+                staticDistortion = 0;
+                // Use an equal material that is already loaded.
+                int same;
+                for (same = 0; same < materialCount; ++same) {
+                    if (same != index && materials[same] && *materials[same] == *material)
+                        break;
+                }
+                if (same != materialCount) {
+                    list->SetMaterial(i, same);
+                    materials[same]->AddReference();
+                    KillMaterial(index);
+                }
+            }
+        }
+        if (list && timers) {
+            int total = list->entries.size();
+            timers->reserve(timers->size() + total);
+            for (int i = 0; i < total; ++i) {
+                CAnimTimer* timer = 0;
+                CBaseMaterial* material = materials[list->GetMaterial(i)];
+                if (material && (material->flags & 256)) {
+                    list->SetFlag(i, 1);
+                    for (int j = 0; !timer && j < material->stageCount; ++j) {
+                        CBaseRenderStage* stage = material->stages[j];
+                        for (int k = 0; !timer && k < stage->stageCount; ++k) {
+                            CBaseTexture* texture = textures[stage->stages[k].texture];
+                            if (texture && texture->bitmapCount > 1)
+                                timer = new CAnimTimer(*texture->timer);
+                        }
+                    }
+                }
+                timers->push_back(timer);
+            }
+        }
+    }
+    SMEM_StackPopToMarker();
 }
 
 // 0x800736D4 (1140 bytes)

@@ -479,9 +479,13 @@ public:
 
     void Initialize();
     void SetDefault();
+    void AddReference() {
+        killTime = -1;
+        ++references;
+    }
     void SetTextureIndex(int stage, int i, int texture);
     CBaseRenderStage* Stage(int i) const {
-return i < stageCount ? stages[i] : 0;
+        return i < stageCount ? stages[i] : 0;
     }
     bool HasBlendMode(int mode) const { return blendMode == mode; }
     bool HasFlag(uint mask) const { return (flags & mask) != 0; }
