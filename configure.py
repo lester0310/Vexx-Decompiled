@@ -441,7 +441,7 @@ config.libs = [
             Object(Matching, "game/actor_grid_traversal.cpp"),
             Object(Matching, "game/joystick_info.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_mode.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/actor_type_data.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/actor_type_data.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_type_list.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/camera.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/deity.cpp", extra_cflags=["-mps-float"]),
