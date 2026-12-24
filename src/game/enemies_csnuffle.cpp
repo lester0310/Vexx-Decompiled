@@ -16,8 +16,32 @@ void fn_801C34C4() {
     // CSnuffle suction, blow force, and aerodynamic state routine
 }
 // 0x801C356C (112 bytes): AdvanceSuck__8CSnuffleFR6CActorf
-void fn_801C356C() {
-    // CSnuffle suction, blow force, and aerodynamic state routine
+void fn_801C356C(void* self) {
+    float* a = static_cast<float*>(self);
+    a[0] = 0.0f;
+    a[1] = 0.0f;
+    a[2] = 0.0f;
+    a[3] = 0.0f;
+    a[4] = 0.0f;
+    a[5] = 0.0f;
+    a[6] = 0.0f;
+    a[7] = 0.0f;
+    a[8] = 0.0f;
+    a[9] = 0.0f;
+    a[10] = 0.0f;
+    a[11] = 0.0f;
+    a[12] = 0.0f;
+    a[13] = 0.0f;
+    a[14] = 0.0f;
+    a[15] = 0.0f;
+    a[16] = 0.0f;
+    a[17] = 0.0f;
+    a[18] = 0.0f;
+    a[19] = 0.0f;
+    a[20] = 0.0f;
+    a[21] = 0.0f;
+    a[22] = 0.0f;
+    a[23] = 0.0f;
 }
 // 0x801C35DC (612 bytes): ExitSuck__8CSnuffleFR6CActor
 void fn_801C35DC() {

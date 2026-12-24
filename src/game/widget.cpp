@@ -949,7 +949,8 @@ void fn_800F1674(Widget* self) {
         self->height = size * self->shown.y;
     }
     else {
-        float bottom = self->y + fn_800F1C08(self, self->font).y;
+        Vector2 textSize = fn_800F1C08(self, self->font);
+        float bottom = self->y + textSize.y;
         for (Widget* child = self->first(); child; child = child->next) {
             if (child->active && !child->in(0x1000)) {
                 child->call()->finalize();

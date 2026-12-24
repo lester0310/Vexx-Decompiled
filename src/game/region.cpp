@@ -65,6 +65,14 @@ CRegionPathEffect* fn_800EB414(CRegionPathEffect*);
 
 RegionCount lbl_8030A0A0;
 
+// 0x800EB094: reset the region count/peak when both arguments are set
+void fn_800EB094(int a, int b) {
+    if (a != 0 && b != 0xFFFF) {
+        lbl_8030A0A0.count = 0;
+        lbl_8030A0A0.peak = 0;
+    }
+}
+
 // CRegion::CRegion, only used by the constructors below.
 static inline void ConstructRegion(CRegion* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
