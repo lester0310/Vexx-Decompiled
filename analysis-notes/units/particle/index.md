@@ -2,7 +2,7 @@
 unit: game/particle
 symbol: particle
 status: pending
-score: 39/72
+score: 40/72
 updated: 2026-12-23
 levers: []
 ---
@@ -39,7 +39,36 @@ levers: []
   through the pointer, and the three-colour branch assigns it again before its last read. **Inferred**: that repeated assignment (`def = m_pDef;`) changes nothing in the program. Without it
   (4 forms) one instruction is missing. Why it works: `make_regs_eqv` in `cse.c` prefers the copy only when its last use is after the path and after the last use of the original.
   - No effect: 126 combinations of accessor or local pointer at the six reads, 15 inline condition helpers, a folded loop at three places, shared colour variables.
+- 2026-12-23: **`RenderOne` (`fn_8009F5E8`) equal in retail's order.** `range_check.py` 40 EXACT, 32 CONST, 0 FAIL. The body is a `static inline` helper (`RenderParticle`) before `Render`; the late
+  `RenderOne` only forwards to it. Evidence: the two strings of `RenderOne` come before the constants of `Render` in retail, and strings are written when a body is parsed. The calls are fixed when
+  the body is parsed, so Rotate2D, Align and CameraPosition, which follow, stay calls. A second copy of the constants of `RenderOne` (0x8026540C) fits the removed separate copy of the helper.
+  The names are **inferred**. The idea "late but not expandable" is not needed. Read in the compiler: with the interface known, a function that cannot be inlined is written at once, not late.
+  - `-finline-functions` on a source without the `inline` words is wrong too: the constructor, `Delete` and `UpdateEffectiveTime` become late, and retail has them early.
+- 2026-12-23: the same evidence for the string of `UpdateAnimation`: it comes before the constants of `SetupAnimation`, so it is in a helper before it (`SetTexture`, **inferred** name).
+- 2026-12-23: `.rodata` 0x80265118-0x802654B0, `.data` 0x802A6260-0x802A6268 and `.bss` 0x80308248-0x80308264 split. DOL SHA-1 OK with the unit `NonMatching`. The zero of the zero vector is read from
+  the named array at 0x802653C0, whose other 12 words nothing reads. **Inferred**: the zero word at 0x802A6264, without which the linked `.data` is 4 bytes short.
+  `verify_unit.py` 40/72: it accepts constants only when the whole `.rodata` is equal, and 28 bytes at 0x8026540C are missing (0x378 of 0x398).
+- 2026-12-23: the 28 bytes: 1.0, 0.0, 0.5, -2.0, -0.00001, 0.00001 (the constants of `RenderOne` again) and 1.0. Nothing reads them. Forms measured with `range_check` rules:
+
+  | Form | EXACT/CONST/FAIL | `.rodata` (0x398) | `.text` (0xaa38) |
+  |---|---|---|---|
+  | Committed: helper `static inline` | 40/32/0 | 0x378 | equal |
+  | Named array at the end of the file | 40/32/0 | right size, 28 bytes too early | equal |
+  | Helper as a normal (comdat) inline | 40/32/0 | 0x378, no separate copy | equal |
+  | Both helpers global, separate copies kept | 72/0/0 | 0x398 | 0xb360 |
+  | Own up to 0x8026540C, later constants by label: best form | 47/23/2 | - | two sizes or registers differ |
+  | **Exception**: both separate copies in `.stripped`, unit linked | **72/72, DOL SHA-1 OK** | equal | equal |
+
+  - By label, about 50 forms. AlignCamera, AlignAxis, AlignFlat, AlignFlatDown, AlignWorld, RotateZ and RotateY become exact. Open: `fn_8009E7A4` (984 of 1000 bytes: the compiler forwards the label
+    values of `up`, retail reads the vector back from memory) and `RenderOne` (563/579: the zero gets 4 references instead of 3, so f29, f30 and f31 rotate). Cause: `integrate.c` drops
+    `RTX_UNCHANGING_P` of a named constant in an expanded body, but not of a compiler constant. `RenderOne` must be an expanded body.
+  - Parallel runs of `range_check.py` share one output file and give wrong scores. Give each run its own object.
+
+## Decision needed: `.stripped`
+
+Test build only, **not applied**. Two functions get `__attribute__((section(".stripped")))` and lose `static`: `RenderParticle` and a copy of `IsNotOne` that `AlignCamera` uses. `sym_fixups.json` gets
+the `"stripped"` entry. Unlike `GC_Engine`, both bodies are real code that runs as expanded copies. Only the second function is a guess (known: one constant, 1.0). A port drops the attribute.
 
 ## Blockers
 
-- `fn_8009F5E8` (RenderOne; order in the file: 576/579 CONST when defined after `Render`). Then the split of the constants.
+- The 28 bytes of constants at 0x8026540C (above). All 72 functions are equal apart from the constants.

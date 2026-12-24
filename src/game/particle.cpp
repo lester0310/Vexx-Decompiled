@@ -1506,6 +1506,8 @@ int CParticle::Direction(vector3& direction) {
 }
 
 int s_TableFullWarnings = 5;
+// INFERRED: retail has a zero word here that nothing reads.
+int lbl_802A6264 = 0;
 
 // Draws one copy of a particle.
 // INFERRED: the name, and that RenderOne only forwards to this function. Retail shows that the body stands before Render: its two strings

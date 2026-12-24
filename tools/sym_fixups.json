@@ -8366,7 +8366,8 @@
   ],
   [
    "_GLOBAL_.I.__9CParticle",
-   "fn_8009FFB0"
+   "fn_8009FFB0",
+   "ctor"
   ],
   [
    "g_ZeroVector",
