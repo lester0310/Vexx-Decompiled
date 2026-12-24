@@ -1,0 +1,51 @@
+---
+unit: game/portal
+symbol: CPortal, CPortalManager, CPortalManagerHelper
+status: pending
+score: 65/71
+updated: 2026-12-23
+levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
+---
+
+# portal
+
+## Summary
+
+Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `range_check.py` (46 EXACT, 19 CONST),
+3 are near, 3 are not written. The unit is NonMatching.
+
+## Attempts
+
+- 2026-12-23: first source. `range_check.py portal` → 42 EXACT, 14 CONST, 6 FAIL. `verify_unit.py game/portal --all` stops
+  at "symbol count target=71 compiled=62", so it gives no score yet. No DOL check was run.
+  - Functions from `fn_800E718C` on are `inline` after `#pragma implementation` and `#pragma interface`. This lets
+    `fn_800E7198` (constructor) be inlined in `fn_800E7FCC` and also be emitted in retail order.
+  - Real C++ constructors and destructors gave the store order; assignments in an inline helper did not (23/40 to 38/40 + CONST).
+  - An empty `Allocator` needs `Allocator() {}`: without it the compiler stores a zero byte.
+  - A base list needs a derived class with its own `~CNearbyActors() {}`.
+- 2026-12-23, later: `fn_800E6308`, `InFrontOfPortal` and `UpdateNearbyActors` equal → 43 EXACT, 16 CONST, 7 FAIL.
+  `begin()`, `end()` and `erase()` as real members with an `iterator` that has no constructor give retail's `crclr`.
+- 2026-12-23, last: five more equal → 46 EXACT, 17 CONST, 4 FAIL.
+  - `fn_800E25E4`: the list has its own `operator delete`; then the call of its destructor gets 0 (97/98 to 98/98).
+  - `fn_800E6FFC`: `i` and `bucket` are declared once for the function (396 bytes to 100/100). A new `i` in each loop gives `bdnz`.
+  - `fn_800E3290`: the last use of a register is moved up, so the order of the last assignments decides (45/59 to 53/59 + CONST).
+  - `TriggerCausesDueToActorCrossing`: first form.
+  - `MoveActorThroughPortal` 283/285 + CONST: the cast needs `if (!is) portal = 0; else portal = actor;`. `?:` and
+    the reverse `if` load 0 first (276/285); `portal = actor` before the test moves the copy over the compare (279/285).
+  - `fn_800E29F4` (automatic portal) 398/414 + CONST: `mfcr; rlwinm r0,r0,29,31,31` after `fcmpu cr7` is a test for less than
+    zero, not for zero. A negative distance means "always near".
+
+## Blockers
+
+- `fn_800E276C` 256/260 bytes: retail has a separate branch for each source of the name. `?:` and `if/else` gave the same code.
+- `fn_800E2870`: 87/97 measured with `(Abs(z) <= 0.5f) == true` and the bounds in the order x, y, left, bottom, right, top. 0.5 is still
+  loaded too early (the other five forms gave 79 or 82, or 376/388 bytes).
+- `fn_800E3998` 63/82: only the last vector block differs. Retail stores each part before it loads the next; ours loads all first.
+  Next idea: fill the two vectors part by part in an inline distance function.
+- Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).
+- `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
+  The order of `.rodata` is not checked.
+
+## Sources
+
+- `prop`, `level_tail` (layouts and idioms), `swoosh` (`#pragma implementation`).
