@@ -64,6 +64,11 @@ levers: []
     `RTX_UNCHANGING_P` of a named constant in an expanded body, but not of a compiler constant. `RenderOne` must be an expanded body.
   - Parallel runs of `range_check.py` share one output file and give wrong scores. Give each run its own object.
 
+- 2026-12-23, second check by another session. The gap is between `SetEmitIndex` and `AlignCamera`. Five more forms without the exception, `.rodata` against retail (0x398, gap at 0x2F4):
+  local static array in `AlignCamera`, or in an inline helper called there: right size, wrong from 0x280; in `SetEmitIndex`: 0x390, and `.text` 0xa968; explicit template static member: right size, wrong
+  from 0x2DC (written before all late functions); template static member that is only named: 0x378, not written.
+  The exception with a `MATCHING_BUILD` guard and the unit linked: **72/72, DOL SHA-1 OK**. With only `RenderParticle` stripped, or `IsNotOne` itself in place of a second function: 40/72, `.rodata` 0x390.
+
 ## Decision needed: `.stripped`
 
 Test build only, **not applied**. Two functions get `__attribute__((section(".stripped")))` and lose `static`: `RenderParticle` and a copy of `IsNotOne` that `AlignCamera` uses. `sym_fixups.json` gets
