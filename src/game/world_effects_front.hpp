@@ -489,6 +489,8 @@ struct WorldMatrix {
         FloatPair ps[8];
     };
     WorldMatrix() {}
+    // Moves by an offset in local space.
+    inline void Translate(const struct Vector3& offset);
     WorldMatrix(FloatPair p0, FloatPair p1, FloatPair p2, FloatPair p3, FloatPair p4, FloatPair p5, FloatPair p6, FloatPair p7) {
         ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
         ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
@@ -518,8 +520,15 @@ struct Vector3 {
     Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 };
+inline void WorldMatrix::Translate(const Vector3& offset) {
+    m[3][0] += m[0][0] * offset.x + m[1][0] * offset.y + m[2][0] * offset.z;
+    m[3][1] += m[0][1] * offset.x + m[1][1] * offset.y + m[2][1] * offset.z;
+    m[3][2] += m[0][2] * offset.x + m[1][2] * offset.y + m[2][2] * offset.z;
+    m[3][3] += m[0][3] * offset.x + m[1][3] * offset.y + m[2][3] * offset.z;
+}
 struct Color {
     unsigned char r, g, b, a;
+    Color() {}
     Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_ = 255) {
         a = a_;
         r = r_;
@@ -567,7 +576,15 @@ inline void WritePosition(float x, float y, float z) {
     WRITE_PIPE.f32 = z;
 }
 
+inline void WriteIndex(unsigned short index) { WRITE_PIPE.u16 = index; }
+
 inline void WriteColor(unsigned short color) { WRITE_PIPE.u16 = color; }
+
+inline void WriteNormal(signed char x, signed char y, signed char z) {
+    WRITE_PIPE.s8 = x;
+    WRITE_PIPE.s8 = y;
+    WRITE_PIPE.s8 = z;
+}
 
 inline void WriteTexCoord(signed char u, signed char v) {
     WRITE_PIPE.s8 = u;
@@ -668,7 +685,7 @@ struct MaterialManagerBase {
     char unknown12572[48];
     virtual void Slot1();
     virtual void Slot2();
-    virtual void Slot3();
+    virtual void LoadMaterials(struct Iff*, void*, const void*, void*, int, void*);
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
@@ -696,7 +713,11 @@ struct MaterialManagerBase {
         client->unknown84 = c;
     }
 };
-#define MATERIALS (reinterpret_cast<MaterialManagerBase*>(_g_pMaterialManager))
+struct MaterialManagerPlatform : MaterialManagerBase {
+    int unknown12624[6];
+    int vertexFormat;
+};
+#define MATERIALS (reinterpret_cast<MaterialManagerPlatform*>(_g_pMaterialManager))
 #define FOG (reinterpret_cast<FogManager*>(_g_pFogManager))
 
 struct GameState {
@@ -757,20 +778,41 @@ struct MeshNode {
     MeshBucket* buckets;
     int numSubsets;
     MeshSubset* subsets;
+    inline MeshNode();
 };
 
 struct MeshLod {
     int id;
-    char unknown4[12];
-    void* data16;
-    char unknown20[8];
-    void* data28;
-    char unknown32[8];
-    void* data40;
-    char unknown44[4];
-    void* data48;
-    char unknown52[4];
-    void* data56;
+    int field4;
+    int isShortPosition;
+    int field12;
+    void* positions;
+    int isShortTexture;
+    int field24;
+    void* textures;
+    int isShortTexture2;
+    int field36;
+    void* textures2;
+    int numNormals;
+    void* normals;
+    int numColors;
+    void* colors;
+    MeshLod() {
+        field4 = 0;
+        isShortPosition = 0;
+        field12 = 0;
+        positions = 0;
+        isShortTexture = 0;
+        field24 = 0;
+        textures = 0;
+        isShortTexture2 = 0;
+        field36 = 0;
+        textures2 = 0;
+        numNormals = 0;
+        normals = 0;
+        numColors = 0;
+        colors = 0;
+    }
     inline ~MeshLod();
 };
 
@@ -847,11 +889,12 @@ struct WaterVertex {
 
 struct WaterMesh;
 struct WaterResourceBase {
-    int field0;
+    int material;
     int references;
     WaterMesh* mesh;
     unsigned short* rows;
-    char unknown16[8];
+    unsigned int renderCount;
+    int unknown20;
     Vector3* cells;
     unsigned char phases[256];
     char unknown284[12];
@@ -864,6 +907,14 @@ struct WaterResourceBase {
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5(int, float, void*);
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual const void* Renderer();
 };
 
 struct WaterResource : WaterResourceBase {
@@ -885,6 +936,7 @@ struct WaterMesh {
 struct RenderFlags {
     char unknown0[28];
     int isMeshEnabled;
+    int isWaterEnabled;
 };
 
 struct PostProcessing {
@@ -910,17 +962,45 @@ struct FrameSheet {
     FrameRect* frames;
     int size;
 };
+struct QuadTextureSet { char unknown0[144]; int* materials; int& At(int i) { return materials[i]; } };
+struct QuadTextureOwner { char unknown0[108]; QuadTextureSet* set; };
 struct QuadTexture {
     int unknown0;
     unsigned int frame;
     int flags;
     char unknown12[56];
     FrameSheet* sheet;
+    struct QuadTextureOwner* owner;
     bool IsSet(int flag) const {
         bool set = true;
         if (!(flags & flag)) set = false;
         return set;
     }
+};
+
+struct QuadList { PortalQuad* first; int unknown4; };
+struct QuadLists {
+    int allocator;
+    QuadList* first;
+    QuadList& At(int i) { return first[i]; }
+};
+struct QuadRenderer {
+    int count;
+    int unknown4[9];
+    QuadLists lists;
+    int unknown48[8];
+    int firstList;
+    int lastList;
+};
+
+// What the deferred renderer calls: a table or flags, then the data.
+struct BucketRenderer {
+    int unknown0;
+    MeshBucket* bucket;
+};
+struct WaterRenderer {
+    int unknown0;
+    WaterVertex* vertices;
 };
 
 // Lines with two textures, in batches of one material.
@@ -991,10 +1071,28 @@ void fn_801F5AEC(FrameStore*);
 void fn_801F5BC8(FrameStore*);
 void fn_801F5D8C(FrameStore*);
 void fn_801F5EE4(FrameStore*);
-struct Iff;
+struct Iff { const char* name; };
 extern GameState* _g_Game;
 extern CacheManager* lbl_802A7E48;
 extern int lbl_802A7E50;
+extern int lbl_802A7E54;
+extern int lbl_8031ED6C;
+void fn_80200B78(MaterialManagerBase*, int, float);
+void fn_8002C0F4(int, Color);
+void fn_8002C25C(int, Color);
+void fn_8002C410(int, unsigned char, int, int, unsigned int, int, int);
+void fn_8002A200(int, void*, unsigned char);
+void fn_8021922C(void*, int);
+void fn_800B4098(struct Iff*, void*, int);
+int fn_800B396C(struct Iff*, const char*, int);
+int seekForm__3IffFPCci(struct Iff*, const char*, int);
+int seekFirstForm__3IffFPCci(struct Iff*, const char*, int);
+int seekNextForm__3IffFPCci(struct Iff*, const char*, int);
+void exitForm__3IffPointer(struct Iff*);
+int x_sprintf__FPcPCce(char*, const char*, ...);
+void fn_80216ABC(void*);
+void fn_801F88FC(StaticMeshResource*, struct Iff*, MeshLod*);
+void fn_801F9264(StaticMeshResource*, struct Iff*, MeshNode*);
 extern void* lbl_8030A0B4;
 extern const float lbl_8028A100;
 extern const float lbl_8028A104;
@@ -1081,6 +1179,11 @@ void fn_80032674(const char*, int, const char*, ...);
 void fn_80219344(const char*, ...);
 }
 
+inline MeshNode::MeshNode() {
+    fn_80216ABC(sphere);
+    fn_801FA53C(this);
+}
+
 inline MeshBucket::~MeshBucket() {
     if (strips) __builtin_vec_delete(strips);
     if (triangles) __builtin_vec_delete(triangles);
@@ -1095,11 +1198,11 @@ inline MeshSubset::~MeshSubset() {
 }
 
 inline MeshLod::~MeshLod() {
-    if (data16) __builtin_vec_delete(data16);
-    if (data28) __builtin_vec_delete(data28);
-    if (data40) __builtin_vec_delete(data40);
-    if (data48) __builtin_vec_delete(data48);
-    if (data56) __builtin_vec_delete(data56);
+    if (positions) __builtin_vec_delete(positions);
+    if (textures) __builtin_vec_delete(textures);
+    if (textures2) __builtin_vec_delete(textures2);
+    if (normals) __builtin_vec_delete(normals);
+    if (colors) __builtin_vec_delete(colors);
 }
 
 inline void* CacheManager::AllocateCounted(int size, const char* file, int line) {
@@ -1142,6 +1245,13 @@ inline int GetFadeFlags() {
 // Four bits for each of red, green, blue and alpha.
 inline unsigned short PackColor(unsigned int color) {
     return ((color & 0xF0000000) | ((color << 4) & 0x0F000000) | ((color << 8) & 0x00F00000) | ((color << 12) & 0x000F0000)) >> 16;
+}
+
+inline void WriteWaterVertex(const WaterVertex* vertices, unsigned short index) {
+    const WaterVertex& vertex = *reinterpret_cast<const WaterVertex*>(index * sizeof(WaterVertex) + reinterpret_cast<int>(vertices));
+    WritePosition(vertex.left, vertex.height, vertex.top);
+    WriteNormal(static_cast<int>(vertex.x * 64.0f), static_cast<int>(vertex.y * 64.0f), static_cast<int>(vertex.z * 64.0f));
+    WriteIndex(index);
 }
 
 inline FrameStore* GetFrameStore() {

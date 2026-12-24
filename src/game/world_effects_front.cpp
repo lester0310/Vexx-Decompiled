@@ -658,8 +658,57 @@ void fn_801F7BA0(const WorldMatrix& world, int) {
     fn_8002F03C(out, 18);
 }
 
-void fn_801F7DBC() {
-    // not written yet
+void fn_801F7DBC(QuadRenderer* self) {
+    fn_80200B78(MATERIALS, 0, 1.0f);
+    if (lbl_802A7E54) lbl_802A7E54 = 0;
+    if (self->count) {
+        Color grey;
+        grey.r = 127;
+        grey.g = 127;
+        grey.b = 127;
+        grey.a = 255;
+        fn_8002C0F4(0, grey);
+        fn_8002C25C(0, grey);
+        fn_8002C410(0, 1, 0, 1, 0, 0, 2);
+        fn_8002C410(2, 0, 1, 1, 0, 0, 2);
+        fn_800297F8();
+        fn_80028DE8(9, 1);
+        fn_80028DE8(11, 1);
+        fn_80028DE8(13, 1);
+        fn_8002F0B8(18);
+        fn_80029844(7, 9, 1, 4, 0);
+        fn_80029844(7, 11, 1, 5, 0);
+        fn_80029844(7, 13, 1, 4, 0);
+        Color saved = FOG->color;
+        for (int i = self->firstList; i <= self->lastList; i++) {
+            PortalQuad* quad = self->lists.At(i).first;
+            if (quad) {
+                MATERIALS->ActivateMaterial(static_cast<QuadTexture*>(quad->texture)->owner->set->At(i), 0, 0, 0.0f);
+                switch (quad->flags & 7) {
+                    case 0:
+                        fn_8002E9CC(1, 4, 5, 0);
+                        break;
+                    case 1:
+                        fn_8002E9CC(1, 4, 1, 0);
+                        FOG->SetColor(Color(0, 0, 0, 0));
+                        break;
+                    case 2:
+                        fn_8002E9CC(3, 4, 5, 0);
+                        FOG->SetColor(Color(0, 0, 0, 0));
+                        break;
+                }
+                fn_8002EB50(1, 3, 0);
+                fn_8002AED4(0);
+                fn_8002C410(0, 0, 1, 1, 0, 0, 2);
+                fn_8002C410(2, 0, 1, 1, 0, 0, 2);
+                fn_801F8138(quad);
+                FOG->SetColor(saved);
+            }
+        }
+        fn_80011F2C(0x5335335);
+        fn_8002EB50(1, 6, 0);
+        lbl_802A7E50 = 0;
+    }
 }
 
 void fn_801F8138(PortalQuad* first) {
@@ -694,11 +743,11 @@ void fn_801F8138(PortalQuad* first) {
                 vertices[2].uv.Set(bottomRight.x, topLeft.y);
                 vertices[3].uv.Set(topLeft.x, topLeft.y);
                 for (int i = 0; i < 4; i++) {
-                    vertices[i].position.Set(quad->corners[i].x, quad->corners[i].y, 0.0f);
+                    vertices[i].position.x = quad->corners[i].x;
+                    vertices[i].position.y = quad->corners[i].y;
+                    vertices[i].position.z = 0.0f;
                     vertices[i].color = quad->color;
-                    WRITE_PIPE.f32 = vertices[i].position.x;
-                    WRITE_PIPE.f32 = vertices[i].position.y;
-                    WRITE_PIPE.f32 = vertices[i].position.z;
+                    WritePosition(vertices[i].position.x, vertices[i].position.y, vertices[i].position.z);
                     WRITE_PIPE.u32 = vertices[i].color;
                     WRITE_PIPE.f32 = vertices[i].uv.x;
                     WRITE_PIPE.f32 = vertices[i].uv.y;
@@ -846,12 +895,113 @@ void fn_801F9264() {
     // not written yet
 }
 
-void fn_801F9740() {
-    // not written yet
+void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3) {
+    x_printf__FPCce("Attempting CStaticMeshResource::load\n");
+    if (iff) {
+        char message[1024];
+        char date[1024];
+        float version;
+        seekChunk__3IffFPCci(iff, "VERS", 1);
+        readF32_pointer(iff, &version, 1);
+        exitChunk__3IffFv(iff);
+        if (version != 1.6f) {
+            seekChunk__3IffFPCci(iff, "DATE", 1);
+            fn_800B4098(iff, date, chunkLength__3IffFv(iff));
+            exitChunk__3IffFv(iff);
+            x_sprintf__FPcPCce(message, "This static mesh is out of date: %s (version: %5.2f != %5.2f)", iff->name, version, 1.6f);
+        }
+        int type = isSkybox ? 4 : 1;
+        lbl_8031ED6C = type;
+        self->field196 = type;
+        if (seekForm__3IffFPCci(iff, "MTRL", 0)) {
+            MATERIALS->LoadMaterials(iff, self, 0, self, self->field196, reinterpret_cast<char*>(self) + 56);
+            exitForm__3IffPointer(iff);
+        }
+        int count = 0;
+        for (int isFound = seekFirstForm__3IffFPCci(iff, "VARY", 0); isFound; isFound = seekNextForm__3IffFPCci(iff, "VARY", 0)) {
+            count++;
+            exitForm__3IffPointer(iff);
+        }
+        self->numLods = count;
+        self->lods = new MeshLod[count];
+        if (seekFirstForm__3IffFPCci(iff, "VARY", 0)) {
+            int i = 0;
+            do {
+                fn_801F88FC(self, iff, &self->lods[i]);
+                i++;
+                exitForm__3IffPointer(iff);
+            } while (seekNextForm__3IffFPCci(iff, "VARY", 0));
+        }
+        if (seekForm__3IffFPCci(iff, "NODE", 0)) {
+            MeshNode* node = new MeshNode;
+            self->root = node;
+            fn_801F9264(self, iff, node);
+            exitForm__3IffPointer(iff);
+        }
+        if (seekForm__3IffFPCci(iff, "LOD", 0)) {
+            self->numDetails = 0;
+            float last = 0.0f;
+            int limit = 10;
+            while (fn_800B396C(iff, "HDR", 0) && self->numDetails < 10 && self->numDetails < limit) {
+                x_printf__FPCce("*********************\nLOADING LOD %i\n********************* \n", self->numDetails);
+                readF32_pointer(iff, &self->details[self->numDetails].size, 1);
+                fn_800B402C(iff, &limit, 1);
+                if (self->details[self->numDetails].size < last) break;
+                last = self->details[self->numDetails].size;
+                exitChunk__3IffFv(iff);
+                if (seekNextForm__3IffFPCci(iff, "NODE", 0)) {
+                    self->details[self->numDetails].node = new MeshNode;
+                    fn_801F9264(self, iff, self->details[self->numDetails].node);
+                    exitForm__3IffPointer(iff);
+                }
+                self->numDetails++;
+            }
+            exitForm__3IffPointer(iff);
+        } else {
+            self->numDetails = 0;
+        }
+    }
+    fn_801FA658(self, self->root, argument3);
 }
 
-void fn_801F9B74() {
-    // not written yet
+void fn_801F9B74(BucketRenderer* self) {
+    MeshBucket* bucket = self->bucket;
+    if (bucket->hidden >= 0) {
+        int isShortPosition = bucket->lod->isShortPosition;
+        int isShortTexture = bucket->lod->isShortTexture;
+        int isShortTexture2 = bucket->lod->isShortTexture2;
+        int format = 1;
+        if (isShortPosition) format |= 8;
+        if (isShortTexture) format |= 16;
+        if (isShortTexture2) format |= 32;
+        if (format != MATERIALS->vertexFormat) {
+            MATERIALS->vertexFormat = format;
+            fn_800297F8();
+            fn_80028DE8(9, 3);
+            fn_80028DE8(10, 3);
+            fn_80028DE8(11, 3);
+            fn_80028DE8(13, 3);
+            fn_80028DE8(14, 3);
+            if (isShortPosition) fn_80029844(6, 9, 1, 3, 9);
+            else fn_80029844(6, 9, 1, 4, 0);
+            fn_80029844(6, 10, 0, 1, 0);
+            fn_80029844(6, 11, 1, 5, 0);
+            if (isShortTexture) fn_80029844(6, 13, 1, 3, 9);
+            else fn_80029844(6, 13, 1, 4, 0);
+            if (isShortTexture2) fn_80029844(6, 14, 1, 3, 9);
+            else fn_80029844(6, 14, 1, 4, 0);
+        }
+        if (isShortPosition) fn_8002A200(9, bucket->lod->positions, 6);
+        else fn_8002A200(9, bucket->lod->positions, 12);
+        fn_8002A200(10, bucket->lod->normals, 3);
+        fn_8002A200(11, bucket->lod->colors, 4);
+        if (isShortTexture) fn_8002A200(13, bucket->lod->textures, 4);
+        else fn_8002A200(13, bucket->lod->textures, 8);
+        if (isShortTexture2) fn_8002A200(14, bucket->lod->textures2, 4);
+        else fn_8002A200(14, bucket->lod->textures2, 8);
+        if (bucket->strips) fn_8021922C(bucket->strips, bucket->stripLength);
+        if (bucket->triangles) fn_8021922C(bucket->triangles, bucket->triangleLength);
+    }
 }
 
 void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, float alpha, const AnimTimers* timers, int isShadowed) {
@@ -1228,12 +1378,56 @@ int fn_801FB5A4(WaterResource* self, Vector3* point) {
     return 0;
 }
 
-void fn_801FB750() {
-    // not written yet
+void fn_801FB750(WaterRenderer* self) {
+    if (reinterpret_cast<RenderFlags*>(&lbl_8030AA38)->isWaterEnabled) {
+        int format = 4;
+        WaterVertex* vertices = self->vertices;
+        if (format != MATERIALS->vertexFormat) {
+            MATERIALS->vertexFormat = format;
+            fn_800297F8();
+            fn_80028DE8(9, 1);
+            fn_80028DE8(10, 1);
+            fn_80028DE8(13, 3);
+            fn_80029844(5, 9, 1, 4, 0);
+            fn_80029844(5, 10, 0, 1, 6);
+            fn_80029844(5, 13, 1, 4, 0);
+        }
+        fn_8002A200(13, &vertices->u, 36);
+        fn_8002AC4C(128, 5, 1024);
+        for (unsigned int y = 0; y < 16; y++) {
+            unsigned int index = y * 17;
+            for (unsigned int x = 0; x < 16; x++) {
+                WriteWaterVertex(vertices, index);
+                WriteWaterVertex(vertices, index + 17);
+                WriteWaterVertex(vertices, index + 18);
+                WriteWaterVertex(vertices, index + 1);
+                index++;
+            }
+        }
+    }
 }
 
-void fn_801FBA90() {
-    // not written yet
+void fn_801FBA90(WaterResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
+    void* timer = 0;
+    if (timers && timers->last > timers->first) timer = timers->first[0];
+    const void* renderer = self->Renderer();
+    for (unsigned int i = 0; i < self->renderCount; i++) {
+        int index = fn_800750FC(MATERIALS, 1);
+        WorldMatrix& matrix = MATERIALS->matrices[index];
+        matrix = world;
+        matrix.Translate(self->cells[i]);
+        fn_80073B48(MATERIALS, renderer, self->material);
+        MATERIALS->SetDeferredLight(&self->mesh->field96, 0, 0, 0);
+        MATERIALS->client->alpha = alpha;
+        MATERIALS->client->timer = timer;
+        MATERIALS->SetDeferredState(4, 0, 1, 0);
+        MATERIALS->client->matrix = index;
+        MATERIALS->client->matrixCount = 1;
+        MATERIALS->client->unknown20 = 0;
+        void* mesh = self->mesh;
+        MATERIALS->client->mesh = mesh;
+        fn_80073C78(MATERIALS);
+    }
 }
 
 int fn_801FBD2C(void* memory) {
