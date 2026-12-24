@@ -543,7 +543,7 @@
    "fn_802020CC"
   ],
   [
-   "sym_CDynamicMeshResource_Load",
+   "Load__20CDynamicMeshResourceR3Iff",
    "CDynamicMeshResource::Load"
   ],
   [
@@ -801,6 +801,10 @@
   [
    "ComputeSortKey__13CBaseMaterial",
    "fn_80074C94"
+  ],
+  [
+   "DeferredAllocMatrices__16CMaterialManageri",
+   "fn_800750FC"
   ],
   [
    "DeleteTexture__16CMaterialManageri",
