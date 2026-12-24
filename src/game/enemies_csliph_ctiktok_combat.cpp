@@ -25,6 +25,7 @@ extern "C" void fn_801CF960(char*);
 extern "C" void fn_801CEF1C(char*);
 extern "C" int fn_801C7FD0(char*);
 extern "C" void fn_801CE574(char*);
+extern "C" void SetRendered__6CActorFi(char*, int);
 extern "C" void EndFollowingParticles__6CActorFv(char*);
 extern "C" void fn_801E168C(char*);
 
@@ -73,8 +74,12 @@ void fn_801E0384() {
 
 extern "C" {
 // 0x801E0388 (88 bytes): fn_801E0388
-void fn_801E0388() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0388(char* self) {
+    SetRendered__6CActorFi(self, 1);
+    if (self[108] != 0) {
+        char* vec = *(char**)(self + 608);
+        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 21);
+    }
 }
 }
 
@@ -118,8 +123,12 @@ void fn_801E0434() {
 
 extern "C" {
 // 0x801E0438 (88 bytes): fn_801E0438
-void fn_801E0438() {
-    // Subterranean attack arcs, explosion ignition, and proximity triggers
+void fn_801E0438(char* self) {
+    SetRendered__6CActorFi(self, 1);
+    if (self[108] != 0) {
+        char* vec = *(char**)(self + 608);
+        ((void (*)(char*, int))*(int*)(vec + 612))(self + *(short*)(vec + 608), 1);
+    }
 }
 }
 
