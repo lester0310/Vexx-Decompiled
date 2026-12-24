@@ -18,11 +18,21 @@ struct Vector3 {
         y = newY;
         z = newZ;
     }
+    Vector3& operator*=(const Vector3& other) {
+        x *= other.x;
+        y *= other.y;
+        z *= other.z;
+        return *this;
+    }
 };
 
 struct String {
     const char* data;
+    String() {}
+    String(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
+    String(const String& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
     inline ~String();
+    bool IsEmpty() const { return reinterpret_cast<const int*>(data)[-2] == 0; }
     String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
 };
 
@@ -107,6 +117,27 @@ struct CollisionNode {
 };
 struct CollisionFile { int words[3]; CollisionNode** nodes; };
 
+struct Parser;
+struct Links {
+    int word0;
+    unsigned int kinds;             // 4: a bit for each kind of link
+    bool HasKind(unsigned int mask) const {
+        bool has = false;
+        if (kinds & mask)
+            has = true;
+        return has;
+    }
+};
+// The fragment (part of a level) that an actor can load.
+struct FragmentInfo {
+    char pad0[16];
+    const char* file;               // 16
+    char pad20[208];
+    String nickName;                // 228
+    char pad232[16];
+    Links* links;                   // 248
+};
+
 struct ActorBase {
     char pad0[32];
     CActor* next;                    // 32
@@ -127,17 +158,20 @@ struct ActorBase {
     Vector3 position;               // 72
     float radius;                   // 84
     Level* level;                   // 88
-    char pad92[23];
+    char pad92[15];
+    unsigned char fragmentNumber;   // 107
+    char pad108[7];
     unsigned char timeKind;         // 115: which of the update times it uses
-    char pad116[8];
+    const char* name;               // 116
+    int word120;
     CActor* owner;                  // 124
     CActor* parent;                 // 128
     CActor* children;                // 132
     int word136;
     int childCount;                 // 140
     int word144;
-    float width;                    // 148
-    char pad152[12];
+    Vector3 scale;                  // 148
+    int word160;
     CollisionFile* collisionFile;   // 164: 0 while it loads
     char pad168[28];
     Vector3 lastPosition;           // 196
@@ -149,14 +183,28 @@ struct ActorBase {
     Attachment* attachment;         // 276
     char pad280[188];
     int id;                         // 468
-    char pad472[32];
+    Links* links;                   // 472
+    char pad476[28];
     Sounds* sounds;                 // 504
-    char pad508[8];
+    union {
+        FragmentInfo* fragmentInfo; // 508
+        int word508;
+    };
+    int word512;
     DelayTimer* delay;              // 516
-    char pad520[48];
+    char pad520[20];
+    int word540;
+    char pad544[24];
     int collisionTest;              // 568: the last test that saw this actor
     char pad572[36];
 
+    const char* Name() const { return name ? name : "<none>"; }
+    // Whether it has a link of a kind, or its fragment has one.
+    bool HasLinkOfKind(unsigned int kinds) const {
+        const Links* own = Exists(links) ? links : 0;
+        const Links* other = fragmentInfo ? fragmentInfo->links : 0;
+        return (own && own->HasKind(kinds)) || (other && other->HasKind(kinds));
+    }
     CActor* FirstChild() const { return childCount ? children : 0; }
     bool IsInPortal() const { return order < 0; }
     bool IsAlive() const { return !(options & 0x2000); }
@@ -213,8 +261,9 @@ struct CActor : ActorBase {
     virtual void SetUpdating(int updating);                              // 16
     virtual void SetRendering(int rendering);                            // 17
     VIRTUALS8(A) VIRTUALS8(B) VIRTUALS8(C)
-    virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46();
-    virtual void V47();
+    virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45();
+    virtual int ParseProperty(Parser& parser);                           // 46
+    virtual void HandleAddition();                                       // 47
     virtual void HandleRemoval();                                        // 48
     virtual void Initialize();                                           // 49
     virtual void Start();                                                // 50
@@ -230,6 +279,7 @@ struct CActor : ActorBase {
     virtual void UpdateView(int parentMatrix);                            // 97
     virtual void BeginRender();                                           // 98
     virtual void EndRender();                                            // 99
+    Vector3 WorldPosition(const Vector3& local) const __asm__("WorldPosition__6CActorCFRC7vector3");
     Vector3 UnscaledWorldPosition(const Vector3& local) const __asm__("UnscaledWorldPosition__6CActorCFRC7vector3");
 };
 
@@ -250,6 +300,7 @@ struct Camera : CActor {
 };
 struct Microphone;
 
+struct NamedActor { CActor* actor; };
 struct ActorTree {
     CActor* first;
     int word4;
@@ -260,6 +311,7 @@ struct ActorTree {
             actor = first;
         return actor;
     }
+    NamedActor FirstActorByName(const char* name, ...) const __asm__("FirstActorByName__10CActorTreeCFPCc");
 };
 
 struct DeepIterator;
@@ -295,13 +347,13 @@ struct DeepIteratorAll {
 struct PropBase { char pad0[100]; };
 struct Prop : PropBase {
     virtual ~Prop();
-    virtual void V2();
+    virtual int ParseProperty(Parser& parser);      // 2
     virtual void Setup();
 };
 
 struct NavigationBase { char pad0[88]; };
 struct Navigation : NavigationBase {
-    virtual void V1();
+    virtual ~Navigation();
     virtual void V2(Level* level);
     virtual void Update(Level* level);
 };
@@ -326,8 +378,17 @@ struct GameClock {
     float seconds;                  // 24
     int IsStopped(int player) const { return stopped & (1 << player); }
 };
+struct GameSettings {
+    char pad0[28];
+    int word28;
+    float updateDistance;           // 32
+    int word36;
+    float renderDistance;           // 40
+};
 struct GameBase {
-    char pad0[176];
+    char pad0[156];
+    GameSettings* settings;         // 156
+    char pad160[16];
     CHistories* histories;          // 176
     char pad180[32];
     GameClock* clock;               // 212
@@ -396,6 +457,7 @@ struct PerformanceGroups;
 struct Portals;
 struct PropTree;
 struct Visibility;
+struct PreCacheManager;
 struct Deity;
 
 // A list in a buffer of its caller.
@@ -451,13 +513,13 @@ struct LevelBase {
     ActorGrid* renderGrid;                              // 36
     PropTree* propTree;                                 // 40
     String fileName;                                    // 44
-    int word48;
+    int nameId;                                         // 48
     LevelSettings settings;                             // 52
     int word168;
     ActorTree* actors;                                  // 172
     Vector<Prop*> props;                                // 176
     Vector<CActor*> actorsById;                         // 192
-    int word208;
+    void* paths;                                        // 208
     Vector<Camera*> cameras;                            // 212
     Vector<Microphone*> microphones;                    // 228
     Vector<CActor*> endingActors;                        // 244
@@ -494,7 +556,7 @@ struct LevelBase {
     Visibility* visibility;                             // 476
     Sounds* sounds;                                     // 480
     FragmentList* fragments;                            // 484
-    int word488;
+    PreCacheManager* preCache;                          // 488
     Particles* particles;                               // 492
     PostEffects* postEffects;                           // 496
     int fragmentNumber;                                 // 500
@@ -505,9 +567,9 @@ struct LevelBase {
     int loadState;                                      // 784
     Vector<CActor*> timedActors;                        // 788: they want clock events
     Vector<int> standbyChildren;                        // 804
-    char pad820[8];
+    int word820, word824;
     Vector<ExpensiveTask> expensiveTasks;               // 828
-    char pad844[5];
+    unsigned char flag844, flag845, flag846, flag847, flag848;
     unsigned char isStandby;                            // 849
     char pad850;
     unsigned char pendingStandby;                       // 851
@@ -528,7 +590,7 @@ struct Level : LevelBase {
     virtual void HandleEndOfVideoStream();                                                                    // 12
 };
 
-struct MaterialManagerBase { char pad0[8]; Level* level; char pad12[12556]; int word12568; char pad12572[48]; };
+struct MaterialManagerBase { char pad0[8]; Level* level; Level* loadingLevel; char pad16[12552]; int word12568; char pad12572[48]; };
 struct MaterialManager : MaterialManagerBase {
     VIRTUALS8(A)
     virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();
@@ -550,7 +612,7 @@ inline String::~String() {
 }
 extern "C" {
 extern Game* _g_Game;
-int AddActor__6CLevelFP6CActorP6CActor(Level*, CActor*, CActor* parent);
+CActor* AddActor__6CLevelFP6CActorP6CActor(Level*, CActor*, CActor* parent);
 void RemoveActor__6CLevelFP6CActor(Level*, CActor*);
 void Load__6CLevelFPCc(Level*, const char*);
 int LogWarning__5CGameFPCce(Game*, const char*, ...);

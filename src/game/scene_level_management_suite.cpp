@@ -3,6 +3,72 @@
 // Names without a symbol come from the PS2 match list or are inferred.
 #include "game/level_tail_types.hpp"
 
+struct Allocator { Allocator() {} };
+struct Parser {
+    virtual void V1(); virtual void V2(); virtual void V3();
+    virtual int IsAtEnd();                                      // 4
+    virtual void Next();                                        // 5
+    virtual int Depth();                                        // 6
+    virtual void V7();
+    virtual const char* Token();                                // 8
+    virtual void V9();
+    virtual const char* String();                               // 10
+    virtual int Is(const char* token);                          // 11
+    VIRTUALS8(A) VIRTUALS8(B) VIRTUALS8(C) VIRTUALS8(D) VIRTUALS8(E)
+    virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55(); virtual void V56();
+    virtual void Expect(const char* token);                     // 57
+    virtual void ReportUnknown(const char* what);               // 58
+};
+struct PlainParser : Parser {
+    char pad4[2192];
+    void* data;                     // 2196
+    char pad2200[3112];
+    PlainParser(const char* name) __asm__("__ct__20CPlainTextFileParserFPCc");
+    virtual ~PlainParser();
+    int Load(const char* name, int) __asm__("Load__20CPlainTextFileParserFPCc");
+    const char* RawData() const __asm__("RawData__20CPlainTextFileParserCFv");
+    int RawDataLength() const __asm__("RawDataLength__20CPlainTextFileParserCFv_800B8668");
+};
+struct CompiledParser : Parser {
+    char pad4[64];
+    CompiledParser() __asm__("__ct__23CCompiledTextFileParserFv");
+    virtual ~CompiledParser();
+    int OpenStream(const void* data, int length) __asm__("OpenStream__23CCompiledTextFileParserFPCvi");
+};
+struct Path;
+struct Visibility {
+    char pad0[36];
+    Visibility(const char* name) __asm__("__ct__11CVisibilityFPCc");
+    ~Visibility();
+    int isValid() __asm__("isValid__11CVisibilityFv");
+};
+struct Strings {
+    char pad0[16];
+    Strings(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
+    ~Strings();
+    void push_back(String*) __asm__("push_back__Q25x_std7stringsFPQ25x_std6string");
+};
+struct PreCacheManager {
+    char pad0[196];
+    PreCacheManager(Level* level) __asm__("__ct__16CPreCacheManagerFP6CLevel");
+    ~PreCacheManager();
+    void Load(const Strings& files) __asm__("LoadPreCacheFiles__16CPreCacheManagerFRCQ25x_std7strings");
+};
+struct Particles {
+    int word0;
+    void* systems;                  // 4
+    char pad8[16];
+    void* swooshes;                 // 24
+    char pad28[4];
+    ~Particles();
+};
+struct PostProcessing { char pad0[144]; int word144; };
+struct LoadScreenBase { char pad0[20]; };
+struct LoadScreen : LoadScreenBase {
+    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
+    virtual void V7();
+};
+
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
 struct Deity : CActor {
@@ -140,7 +206,8 @@ struct HistoryEvent {
 };
 
 struct ActorInfo {
-    char pad0[20];
+    char pad0[16];
+    const char* name;               // 16
     const char* values;             // 20
     const char* typeName;           // 24
     char pad28[248];
@@ -188,13 +255,68 @@ extern FogManager* _g_pFogManager;
 extern void (*lbl_802A6758)();              // waits for the asynchronous loads
 
 int abs(int);
+extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
+extern LoadScreen* lbl_802A629C;
+extern char lbl_80309C16;
+extern int (*_STDIO_ResolveFile)(const char** name, int* size, int* offset);
+extern void* (*_STDIO_Open)(const char* name, const char* mode);
+extern int (*_STDIO_FileLength)(void*);
+extern void (*_STDIO_Close)(void*);
+
 int x_strlen__FPCc(const char*);
+char* x_strcpy__FPcPCc(char*, const char*);
+char* x_strcat__FPcPCc(char*, const char*);
+char* x_strrchr__FPCci(const char*, int);
+int x_memcmp__FPCvT0i(const void*, const void*, int);
+void x_memset__FPvii(void*, int, int);
+void x_memcpy_pointer(void*, const void*, int);
+int x_printf__FPCce(const char*, ...);
+int x_sprintf__FPcPCce(char*, const char*, ...);
+void Fatal__FPCce(const char*, ...);
+double x_GetTime__Fv();
+float x_ModAngle__Ff(float);
+void ENG_BeginRenderMode();
+void AAA_AudioDriverTick();
+String* __as__Q25x_std6stringFPCc(String*, const char*);
+int ReportSeriousError__5CGameFPCce(Game*, const char*, ...);
+void SetFlags__4CFogFUi(Fog*, unsigned int);
+int HashedId__6CLevelFPCc(const char*);
+ActorInfo* LoadActorTypes__6CLevelFPCc(Level*, const char*);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
+void AddPhysics__6CActorFv(CActor*);
+void SetMass__13CBasicPhysicsFf(void*, float);
+void ClearCrossPortalActors__14CPortalManagerFv(Portals*);
+int CActorTypeList_BytesReadFromAtrFiles(ActorTypeList*);
+int fn_800DCC4C(ActorTypeList*);            // CActorTypeList::BytesSaved
+void fn_800A3280(void*);
+void fn_800A98D4(void*);
+void SetCollisionGridPlacement__6CActorFv(CActor*);
+void SetUpdateGridPlacement__6CActorFv(CActor*);
+void SetRenderGridPlacement__6CActorFv(CActor*);
+Path* CreateByParsing__5CPathFR15CTextFileParser(Parser&);
+Navigation* CreateByParsing__8CNavDataFR15CTextFileParser(Parser&);
+void fn_80225738(void* paths, Path* const&);    // push_back
+Prop* CreateProp__6CLevelCFPCc(const Level*, const char*);
+void AddLinks__6CActorFv(CActor*);
+void ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType(Links*, Parser&, int);
+void SetScale__6CActorFRC7vector3(CActor*, const Vector3&);
+int AddFragment__6CLevelFP6CActorPCcPCci(Level*, CActor*, const char* nickName, const char* name, int active);
+void fn_800520CC(Level*, int);              // CLevel::SetCurrentFragmentNumber
+void reserveProps(Vector<Prop*>*, unsigned int);
+void push_backProp(Vector<Prop*>*, Prop* const&);
+void AddActor__10CActorTreeFP6CActor(ActorTree*, CActor*);
+void AddLight__13CLightManagerFP6CLight(void*, CActor*);
+void Add__14CPortalManagerFP7CPortal(Portals*, CActor*);
+void AttachChild__6CActorFP6CActor(CActor*, CActor*);
+void AttachAdministrativeChild__6CActorFP6CActor(CActor*, CActor*);
+
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 String* __ct__Q25x_std6stringFPCc(String*, const char*);
 void NormalizePath__5CGameFRQ25x_std6string(String*);
 char* GetDataFileName__5CGameCFPCcPc(Game*, const char*, char*);
 char* DataFileName__5CGameCFPCc(Game*, const char*);
 ActorInfo* FindType__14CActorTypeListCFPCc(ActorTypeList*, const char*);
+inline ActorType* FindType(ActorTypeList* types, const char* name) { return reinterpret_cast<ActorType*>(FindType__14CActorTypeListCFPCc(types, name)); }
 ActorInfo* AddTypeInfoFromFile__14CActorTypeListFPCc(ActorTypeList*, const char*);
 void AddReference__14CActorTypeInfoCFPC6CLevel(ActorInfo*, const Level*);
 void SetupActor__14CActorTypeInfoCFP6CActor(ActorInfo*, CActor*);
@@ -328,6 +450,18 @@ void CLevel_SetWasJustMovedOffStandby(Level*, int);
 void CGame_StartThreadedLevelLoad(Level*, float);   // the symbol has another name; it loads the next part of the level
 
 // This part
+int CLevel_GetPreCacheFileName(const Level*, char*);
+void LoadPreCacheFiles__6CLevelFv(Level*);
+void LoadVisibilityInfo__6CLevelFPCc(Level*, const char*);
+CActor* CreateActor__6CLevelCFPCcPCc(const Level*, const char* type, const char* name);
+void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level*, const char*, const CActor* parent);
+void AddActorInstances__6CLevelFPCcPC6CActor(Level*, const char*, const CActor* parent);
+void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level*, Parser&, const char* parentName, const CActor* origin);
+void fn_80047188(Level*);
+void fn_8004878C(Level*);
+void fn_800489C0(Level*);
+void CLevel_SetupActor(Level*, CActor*);
+void CLevel_SetupProps(Level*);
 void AddChildren__6CLevelFP6CActor(Level*, CActor*);
 int FindUpdateReferencePoint(const Level*, Vector3&);
 void fn_80048A94(Level*);
@@ -372,6 +506,36 @@ inline void SendToAll(Level* level, int event, const void* sender, const void* d
 inline bool IsUpdating(const CActor* actor) { return !fn_800D2358(actor, 16384) && actor->active; }
 
 inline bool IsFinished(int orphan, const SimpleTask* task) { return orphan || task->done; }
+
+inline bool FileExists(const char* fileName) {
+    const char* name = fileName;
+    int size = -1;
+    int offset = 0;
+    if (!_STDIO_ResolveFile(&name, &size, &offset)) {
+        void* file = _STDIO_Open(fileName, "rb");
+        if (file) {
+            size = _STDIO_FileLength(file);
+            _STDIO_Close(file);
+        }
+    }
+    bool exists = true;
+    if (!(size > 0))
+        exists = false;
+    return exists;
+}
+
+// A compiled text file begins with the text at lbl_802A4A64.
+inline int IsCompiled(const char* data, int length) {
+    return length >= lbl_80303A34 && !x_memcmp__FPCvT0i(data, lbl_802A4A64, lbl_80303A34);
+}
+
+inline void SetMass(CActor* actor, float mass) {
+    if (!actor->attachment)
+        AddPhysics__6CActorFv(actor);
+    SetMass__13CBasicPhysicsFf(actor->attachment, mass);
+}
+
+inline void AddPath(Level* level, Path* path) { fn_80225738(level->paths, path); }
 
 inline void RemoveFrom(Vector<CActor*>& actors, CActor* const& actor) {
     CActor** found = findActor(actors.first, actors.last, actor);
@@ -536,6 +700,222 @@ struct CameraReverseIterator {
 };
 
 extern "C" {
+// CLevel::GetPreCacheFileName: true if the file exists
+int CLevel_GetPreCacheFileName(const Level* level, char* preCacheName) {
+    char name[256];
+    x_strcpy__FPcPCc(name, level->fileName.data);
+    x_strcpy__FPcPCc(name, x_strrchr__FPCci(name, '\\') + 1);
+    *x_strrchr__FPCci(name, '.') = 0;
+    x_strcpy__FPcPCc(preCacheName, "y:\\data\\precachelists\\autolists\\");
+    x_strcat__FPcPCc(preCacheName, name);
+    x_strcat__FPcPCc(preCacheName, ".pcl");
+    return FileExists(DataFileName__5CGameCFPCc(_g_Game, preCacheName));
+}
+
+void LoadPreCacheFiles__6CLevelFv(Level* level) {
+    if (level->loadState != 10 && !level->preCache) {
+        Fog& fog = level->settings.fog;
+        int flags = fog.words[0];
+        SetFlags__4CFogFUi(&fog, 1);
+        Apply__4CFogCFv(&fog);
+        int names = 0;
+        if (level->collision)
+            names = level->collision->word508;
+        if (!names) {
+            ReportSeriousError__5CGameFPCce(_g_Game, "Level seems to be empty - perhaps it needs to be compiled.");
+        } else {
+            char name[256];
+            if (CLevel_GetPreCacheFileName(level, name)) {
+                Strings files;
+                files.push_back(new String(name));
+                PreCacheManager* manager = new PreCacheManager(level);
+                delete level->preCache;
+                level->preCache = manager;
+                manager->Load(files);
+            } else {
+                x_printf__FPCce("No pre-cache file found for %s. That's bad for final (or near-final) builds, except maybe for really", level->fileName.data);
+            }
+            lbl_802A6758();
+        }
+        SetFlags__4CFogFUi(&fog, flags);
+        Apply__4CFogCFv(&fog);
+    }
+}
+
+void Load__6CLevelFPCc(Level* level, const char* name) {
+    Print__7CDebugIFiPCce(&lbl_80309C00, 0, "----------------------------------- Start level load: %s\n", name ? name : "<unnamed>");
+    _s_pPostProcessing__15CPostProcessing->word144 = 1;
+    double start = x_GetTime__Fv();
+    _g_pMaterialManager->loadingLevel = level;
+    lbl_802A629C->V7();
+    __as__Q25x_std6stringFPCc(&level->fileName, name);
+    level->nameId = HashedId__6CLevelFPCc(name);
+    if (!name) {
+        Print__7CDebugIFiPCce(&lbl_80309C16, 0, "Making an empty level\n");
+    } else {
+        ActorInfo* type = LoadActorTypes__6CLevelFPCc(level, name);
+        if (!type) {
+            ReportSeriousError__5CGameFPCce(_g_Game, "Level seems to be empty - perhaps it needs to be compiled.");
+        } else {
+            if (!level->collision) {
+                LoadVisibilityInfo__6CLevelFPCc(level, level->fileName.data);
+                level->settings.flags = 1;
+                level->collision = CreateActor__6CLevelCFPCcPCc(level, "[Level]", type->name);
+                AddPublicSetting__6CActorFQ26CActor17PublicSettingType(level->collision, 256);
+                AddActor__6CLevelFP6CActorP6CActor(level, level->collision, 0);
+                SetMass(level->collision, 1e30f);
+                level->collision->damageKinds = 2;
+                level->collision->word540 |= 1;
+                level->collision->state |= 0x2000;
+                AddPublicSetting__6CActorFQ26CActor17PublicSettingType(level->collision, 0x80000);
+                AddPublicSetting__6CActorFQ26CActor17PublicSettingType(level->collision, 0x1000000);
+                AddReference__14CActorTypeInfoCFPC6CLevel(type, level);
+            }
+            level->V4();
+            level->V5();
+            LoadPreCacheFiles__6CLevelFv(level);
+            AddActorInstancesFromType__6CLevelFPCcPC6CActor(level, type->name, 0);
+        }
+    }
+    if (level->loadState != 10) {
+        ClearCrossPortalActors__14CPortalManagerFv(level->portals);
+        fn_8004878C(level);
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes processed: %i\n", CActorTypeList_BytesReadFromAtrFiles(_g_Game->actorTypes));
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes saved    : %i\n", fn_800DCC4C(_g_Game->actorTypes));
+        level->loadState = 11;
+    }
+    Print__7CDebugIFiPCce(&lbl_80309C00, 0, "----------------------------------- End level load\n");
+    x_printf__FPCce("Level Load Took. %f\n", (float)(x_GetTime__Fv() - start));
+}
+
+// CLevel::Reload: empties the level and, if asked, loads its file again; particles and pre-cached files stay
+void fn_80047F90(Level* level, int load) {
+    ENG_BeginRenderMode();
+    CActor* collision = 0;
+    String name(level->fileName);
+    Particles* particles = level->particles;
+    PreCacheManager* preCache = level->preCache;
+    unsigned char flag844 = level->flag844;
+    unsigned char flag845 = level->flag845;
+    unsigned char flag846 = level->flag846;
+    unsigned char flag847 = level->flag847;
+    int word824 = level->word824;
+    level->noParticles = 1;
+    level->preCache = 0;
+    level->particles = 0;
+    if (particles) {
+        if (Exists(particles->systems))
+            fn_800A3280(particles->systems);
+        if (Exists(particles->swooshes))
+            fn_800A98D4(particles->swooshes);
+    }
+    if (level->collision) {
+        collision = level->collision;
+        level->collision = 0;
+        RemoveActor__6CLevelFP6CActor(level, collision);
+    }
+    fn_80047188(level);
+    delete level->preCache;
+    level->preCache = preCache;
+    delete level->particles;
+    level->particles = particles;
+    if (collision) {
+        level->collision = collision;
+        AddActor__6CLevelFP6CActorP6CActor(level, collision, 0);
+    }
+    level->flag844 = flag844;
+    level->flag845 = flag845;
+    level->flag846 = flag846;
+    level->flag847 = flag847;
+    level->word824 = word824;
+    for (int i = 0; i < 20; ++i)
+        AAA_AudioDriverTick();
+    if (load)
+        Load__6CLevelFPCc(level, name.data);
+    if (collision)
+        SetCollisionGridPlacement__6CActorFv(level->collision);
+    level->noParticles = 0;
+}
+
+void LoadVisibilityInfo__6CLevelFPCc(Level* level, const char* name) {
+    char path[1024];
+    const char* extension = ".pvsx";
+    x_memset__FPvii(path, 0, sizeof(path));
+    int length;
+    for (length = x_strlen__FPCc(name); length >= 0 && name[length] != '.'; --length) {
+    }
+    x_memcpy_pointer(path, name, length);
+    x_memcpy_pointer(path + length, extension, x_strlen__FPCc(extension) + 1);
+    String file(DataFileName__5CGameCFPCc(_g_Game, path));
+    if (FileExists(file.data)) {
+        Visibility* visibility = new Visibility(file.data);
+        delete level->visibility;
+        level->visibility = visibility;
+        if (!visibility->isValid()) {
+            delete level->visibility;
+            level->visibility = 0;
+        }
+    }
+}
+
+void AddActorInstancesFromFile__6CLevelFR15CTextFileParserPC6CActor(Level* level, Parser& parser, const CActor* parent) {
+    parser.Next();
+    while (!parser.IsAtEnd()) {
+        if (parser.Is("Actor")) {
+            ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, 0, parent);
+        } else if (parser.Is("Level")) {
+        } else if (parser.Is("Fragment")) {
+            ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, 0, parent);
+        } else if (parser.Is("Path")) {
+            Path* path = CreateByParsing__5CPathFR15CTextFileParser(parser);
+            if (path)
+                AddPath(level, path);
+        } else if (parser.Is("NavData")) {
+            delete level->navigation;
+            level->navigation = 0;
+            Navigation* navigation = CreateByParsing__8CNavDataFR15CTextFileParser(parser);
+            if (navigation) {
+                delete level->navigation;
+                level->navigation = navigation;
+            }
+        } else {
+            Print__7CDebugIFiPCce(&lbl_80309C00, 0, "** ERROR ** Invalid token '%s' in .ati file\n", parser.Token());
+            parser.Next();
+        }
+        if (!_g_Game->settings->word28)
+            _g_Game->B1();
+    }
+}
+
+void AddActorInstances__6CLevelFPCcPC6CActor(Level* level, const char* name, const CActor* parent) {
+    if (name && *name && level->loadState != 10) {
+        String file(DataFileName__5CGameCFPCc(_g_Game, name));
+        PlainParser parser(0);
+        if (_g_Game->settings->word28) {
+            Print__7CDebugIFiPCce(&lbl_80309C16, 0, "Loading actor instances from file '%s'\n", file.data);
+            parser.Load(file.data, 0);
+        } else {
+            Print__7CDebugIFiPCce(&lbl_80309C16, 0, "Loading actor instances from file '%s'\n", file.data);
+            parser.Load(file.data, 0);
+        }
+        if (Exists(parser.data)) {
+            const char* data = parser.RawData();
+            int length = parser.RawDataLength();
+            if (IsCompiled(data, length)) {
+                CompiledParser compiled;
+                if (compiled.OpenStream(data + lbl_80303A34, length - lbl_80303A34))
+                    AddActorInstancesFromFile__6CLevelFR15CTextFileParserPC6CActor(level, compiled, parent);
+                else
+                    LogWarning__5CGameFPCce(_g_Game, "Unable to open compiled .ati file: %s", name);
+            } else {
+                AddActorInstancesFromFile__6CLevelFR15CTextFileParserPC6CActor(level, parser, parent);
+            }
+        } else {
+            Fatal__FPCce("Unable to load level actor instances file '%s'", file.data);
+        }
+    }
+}
+
 // CLevel::DoSetup
 void fn_8004878C(Level* level) {
     if (level->deity)
@@ -576,6 +956,173 @@ void fn_800489C0(Level* level) {
         level->limits = 0;
         fn_800D8B98(level->collisionGrid, 0, "Collision grids", 7.0f, 2.0f);
     }
+}
+
+// CLevel::SetupActors
+void fn_80048A94(Level* level) {
+    if (level->collision) {
+        level->collision->Initialize();
+        fn_800489C0(level);
+    }
+    fn_800D8B98(level->updateGrid, level, "Update grids", _g_Game->settings->updateDistance * 0.51f, 1.5f);
+    fn_800D8B98(level->renderGrid, level, "Update grids", _g_Game->settings->renderDistance * 0.51f, 1.5f);
+    if (level->deity)
+        level->deity->Initialize();
+    DeepIterator it(level->actors->First());
+    for (; it.HasMore(); ++it) {
+        CActor* actor = it.actor;
+        CLevel_SetupActor(level, actor);
+        if (actor->IsDamagedBy(8))
+            actor->Initialize();
+    }
+    for (it = DeepIterator(level->actors->First()); it.HasMore(); ++it) {
+        CActor* actor = it.actor;
+        if (!actor->Has(512))
+            actor->Initialize();
+        SetUpdateGridPlacement__6CActorFv(actor);
+        SetRenderGridPlacement__6CActorFv(actor);
+        if (!_g_Game->settings->word28)
+            _g_Game->B1();
+    }
+    if (level->deity)
+        level->deity->Start();
+    for (it = DeepIterator(level->actors->First()); it.HasMore(); ++it) {
+        CActor* actor = it.actor;
+        if (!actor->Has(1024))
+            actor->Start();
+    }
+    CLevel_SetupProps(level);
+}
+
+void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level* level, Parser& parser, const char* parentName, const CActor* origin) {
+    int depth = parser.Depth();
+    int isFragment = parser.Is("Fragment");
+    String type(parser.String());
+    CActor* actor = CreateActor__6CLevelCFPCcPCc(level, type.data, type.data);
+    Prop* prop;
+    if (!actor)
+        prop = CreateProp__6CLevelCFPCc(level, type.data);
+    else
+        prop = 0;
+    if (actor) {
+        parser.Next();
+        while (!parser.IsAtEnd() && parser.Depth() > depth) {
+            if (parser.Is("Actor_Variables")) {
+                parser.Next();
+            } else if (actor->ParseProperty(parser)) {
+                parser.Expect("");
+                parser.Next();
+            } else if (parser.Is("Actor")) {
+                ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, actor->name, origin);
+            } else if (parser.Is("Link")) {
+                AddLinks__6CActorFv(actor);
+                ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType(actor->links, parser, 0);
+            } else {
+                parser.ReportUnknown("Actor property");
+                parser.Next();
+            }
+        }
+        fn_800BD7D8(actor);
+    } else if (prop) {
+        parser.Next();
+        while (!parser.IsAtEnd() && parser.Depth() > depth) {
+            if (prop->ParseProperty(parser)) {
+                parser.Expect("");
+                parser.Next();
+            } else {
+                parser.ReportUnknown("Prop property");
+                parser.Next();
+            }
+        }
+    } else {
+        parser.Next();
+        while (!parser.IsAtEnd() && parser.Depth() > depth)
+            parser.Next();
+    }
+    if (actor && origin) {
+        {
+            Vector3 position = origin->WorldPosition(actor->position);
+            SetPosition__6CActorFRC7vector3(actor, position);
+        }
+        {
+            Vector3 scale = actor->scale;
+            scale *= origin->scale;
+            SetScale__6CActorFRC7vector3(actor, scale);
+        }
+        Angles rotations = actor->Rotations();
+        rotations.pitch = x_ModAngle__Ff(rotations.pitch + origin->Rotations().pitch);
+        rotations.yaw = x_ModAngle__Ff(rotations.yaw + origin->Rotations().yaw);
+        rotations.roll = x_ModAngle__Ff(rotations.roll + origin->Rotations().roll);
+        SetRotations__6CActorFRC7radian3(actor, rotations);
+    }
+    int previousFragment = level->fragmentNumber;
+    FragmentInfo* info = 0;
+    if (actor)
+        info = actor->fragmentInfo;
+    int isNamed = info ? !info->nickName.IsEmpty() : 0;
+    if (actor) {
+        CActor* parent = parentName ? level->actors->FirstActorByName(parentName).actor : 0;
+        if (parent)
+            AddActor__6CLevelFP6CActorP6CActor(level, actor, parent);
+        else
+            AddActor__6CLevelFP6CActorP6CActor(level, actor, 0);
+    }
+    if (isNamed || isFragment) {
+        const char* nickName = 0;
+        if (isFragment)
+            nickName = actor->name;
+        else if (info)
+            nickName = info->nickName.data;
+        fn_800520CC(level, AddFragment__6CLevelFP6CActorPCcPCci(level, actor, nickName, info->file, 0));
+    }
+    ActorType* actorType = FindType(_g_Game->actorTypes, type.data);
+    if (actorType) {
+        for (int i = 0; i < actorType->files.Size(); ++i) {
+            AddActorInstances__6CLevelFPCcPC6CActor(level, *actorType->files[i], actor);
+            if (level->loadState == 10)
+                break;
+        }
+    }
+    fn_800520CC(level, previousFragment);
+    if (prop) {
+        if (level->props.IsEmpty())
+            reserveProps(&level->props, 1000);
+        push_backProp(&level->props, prop);
+    }
+}
+
+CActor* AddActor__6CLevelFP6CActorP6CActor(Level* level, CActor* actor, CActor* parent) {
+    CActor* fragment = level->fragment;
+    actor->level = level;
+    if (!parent && !level->fragment) {
+        if (actor->fragmentNumber) {
+            char name[16];
+            x_sprintf__FPcPCce(name, "%i", actor->fragmentNumber);
+            fragment = level->fragments->Get(AddFragment__6CLevelFP6CActorPCcPCci(level, 0, name, "", 1));
+        } else {
+            AddActor__10CActorTreeFP6CActor(level->actors, actor);
+        }
+    }
+    AddActorNames__10CActorTreeFP6CActor(level->actors, actor);
+    if (actor->HasLinkOfKind(8) || actor->HasLinkOfKind(16))
+        push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->timedActors, actor);
+    if (actor->IsDamagedBy(8))
+        push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->players, actor);
+    if (actor->IsDamagedBy(8192))
+        AddLight__13CLightManagerFP6CLight(level->lights, actor);
+    SetActorId(level, actor);
+    if (actor->IsDamagedBy(16384))
+        Add__14CPortalManagerFP7CPortal(level->portals, actor);
+    if (parent) {
+        Print__7CDebugIFiPCce(&lbl_80309C16, 0, "Adding actor '%s' to parent '%s'\n", actor->Name(), parent->Name());
+        AttachChild__6CActorFP6CActor(parent, actor);
+    } else if (fragment) {
+        AttachAdministrativeChild__6CActorFP6CActor(*reinterpret_cast<CActor**>(fragment), actor);
+        actor->state |= 128;
+    }
+    actor->HandleAddition();
+    AddChildren__6CLevelFP6CActor(level, actor);
+    return actor;
 }
 
 void AddChildren__6CLevelFP6CActor(Level* level, CActor* parent) {
@@ -830,7 +1377,7 @@ void fn_8004AEA4(Level* level, const float* times, const QuickVector<CActor*>& a
         if (actor->DelayTime() > 0.0f) {
             fn_800C00D4(actor, times[actor->timeKind]);
         } else if (actor->active) {
-            if (actor->updateOrder != 0) {
+            if (actor->updateOrder) {
                 if (actor->updateOrder < 0)
                     InsertByOrder(level->earlyActors, actor);
                 else
@@ -1455,9 +2002,9 @@ Camera* fn_8004FB04(Level* level) {
     SpawnNow(level, camera, 0);
     if (level->screenProxy) {
         CActor* proxy = level->screenProxy;
-        float distance = proxy->width * 10.0f;
+        float distance = proxy->scale.x * 10.0f;
         const float margin = 30.0f;
-        float angle = x_atan__Ff(proxy->width * 0.5f / distance);
+        float angle = x_atan__Ff(proxy->scale.x * 0.5f / distance);
         View view;
         view.SetViewport(0, 0, CGame_ScreenWidth(_g_Game), CGame_ScreenHeight(_g_Game));
         view.SetZLimits(1.0f, distance + margin);
