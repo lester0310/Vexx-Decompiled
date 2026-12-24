@@ -41,7 +41,7 @@ The score counts functions with equal instructions, relocations masked. Every co
   and sets it to 0 again after the second move. Constant 4 comes before -1 in retail. Tried without effect: other places of the result, `bool`, early `return`, an inline for the whole test, a named reach.
 - 2026-12-24 (integration): split by constant runs into eleven units, `main.dol` SHA-1 OK. Matched: `dialog_background_slide`, `countdown_display`,
   `countdown_display_end`, `countdown_display_render`, `wall_climber_collision`, `wall_climber_vectors`, `enemies_wallclimber`.
-  Open: `countdown_slide_update` (`fn_801E6E58`), `countdown_display_create` (`fn_801E6F30`), `wall_climber_move` (`fn_801E87E0`, `fn_801E894C`, `fn_801E8C94`),
+  Open: `countdown_display_create` (`fn_801E6F30`), `wall_climber_move` (`fn_801E87E0`, `fn_801E894C`, `fn_801E8C94`),
   and `wall_climber_attach`: its three functions match, but its `double` needs an 8-aligned section and its constants start at 0x80287594.
 - 2026-12-24: more forms without gain. `fn_801E6E58`: the constant 0 must be created before 1. Every store order, `const float` at four places with all
   uses, and a "set state" function (five forms in six orders): best stays 1. `fn_801E6F30`: 96 places and types of `countsDown`; compared after the slide
@@ -50,3 +50,10 @@ The score counts functions with equal instructions, relocations masked. Every co
   `CanHold(hit)` has two returns. Left: retail makes the last comparison in `r3` and copies it to `r11`. `-limit <= dot` gives this copy, but turns the operands
   round (2 differ). About 250 forms tried. `fn_801E8C94`: 0.01 is a named constant (`kWallGap`) defined after the function, so the order of the constants now agrees;
   still 11 registers. `fn_801E6F30`: 220 forms of the slide setup, none better than 12.
+- 2026-12-24: `fn_801E6E58` matched, `countdown_slide_update` is complete, with one exception (delegated decision): `float part = 0.0f;` in the empty case 0, which nothing reads.
+  - Levers: the store orders, `const float` and "set state" functions above, and today 32 more forms: a default value at the top, in the cases and in both arms, helpers for the ratio and for
+    the end of a state, and the local used in every combination of the later stores. All that use the local change the code (5 instructions or more); all others give the constants 1, 0.
+    Without the line, the code is the same and only the two constants are exchanged, so the image is wrong.
+  - Earlier approvals of the same kind: `phase` in `player_claw_slash`, `level` in `snapshot_filter_reset`, `pairs` in `light_manager`.
+  - The function moves a slide in and out of the screen; case 0 is "hidden". The line runs no instructions, and a port can drop it.
+  - The missing reference at 0x801E6EDC is in `add_relocations`.

@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] countdown_slide_update | 100.0% | 1/1 fn | 216 B | ready to promote
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [x] motion_blur_draw | 100.0% | 1/1 fn | 1.5 KB | ready to promote
 - [x] radial_blur_draw | 100.0% | 2/2 fn | 2.8 KB | ready to promote

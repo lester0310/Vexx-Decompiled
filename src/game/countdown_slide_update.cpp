@@ -8,8 +8,11 @@ extern "C" {
 void fn_801E6E58(CSlide* self, float dt) {
     self->time += dt;
     switch (self->state) {
-    case 0:
+    case 0: {
+        // INFERRED: nothing reads this. The constant 0 comes before 1 in retail, so something here used it first and left no code.
+        float part = 0.0f;
         break;
+    }
     case 1:
         if (self->time >= self->timeIn) {
             self->state = 2;
