@@ -712,7 +712,8 @@ struct DeferredClient {
 struct MaterialManagerBase {
     int unknown0;
     char* shadowView;
-    char unknown8[12488];
+    void* level;
+    char unknown12[12484];
     int defaultMaterial;
     char unknown12500[24];
     WorldMatrix* matrices;
@@ -752,7 +753,10 @@ struct MaterialManagerBase {
     }
 };
 struct MaterialManagerPlatform : MaterialManagerBase {
-    int unknown12624[6];
+    int unknown12624[2];
+    int hasShadow;
+    int unknown12636[2];
+    int isFogged;
     int vertexFormat;
 };
 #define MATERIALS (reinterpret_cast<MaterialManagerPlatform*>(_g_pMaterialManager))
@@ -1182,6 +1186,35 @@ struct ScreenBitmap {
     int Height() const { return hasImage ? image->height : height; }
 };
 
+// The stages of a material on this platform.
+struct UvModifier {
+    unsigned short type;
+    unsigned short function;
+    Vector2 speed;
+    Vector2 frequency;
+    float amplitude;
+    float offset;
+    Vector2 value;
+};
+struct TextureStage {
+    int unknown0;
+    int texture;
+    float bias;
+    Vector2 scale;
+    UvModifier uv;
+    unsigned int operation : 6;
+    unsigned int unknown56b : 22;
+    int filter : 4;
+};
+struct RenderStage {
+    int unknown0[2];
+    short stageCount;
+    TextureStage* stages;
+    int unknown16;
+    int isShadowed;
+};
+struct PlainColor { unsigned char r, g, b, a; };
+
 // Lines with two textures, in batches of one material.
 struct RibbonVertex {
     int unknown0;
@@ -1257,6 +1290,34 @@ extern int lbl_802A7E50;
 extern int lbl_802A7E54;
 extern float lbl_802A7E68;
 extern int lbl_802A7E64;
+extern int lbl_802A7E60;
+extern int lbl_802A7E70;
+extern int lbl_802A7EB4[];
+extern int lbl_802A7EF4[];
+extern int lbl_802A7F14[];
+extern int lbl_802A7F34[];
+extern int lbl_802A7F5C[];
+void fn_8002FE50(float (*)[4]);
+void fn_8002DB48(int);
+void fn_8002DB1C(int);
+void fn_800711DC(struct UvModifier*);
+void fn_8000D26C(int, int, int);
+void fn_80030078(float (*)[4], float, float, float);
+void fn_80030044(float (*)[4], float, float, float);
+void fn_8002FEB0(const float (*)[4], const float (*)[4], float (*)[4]);
+void fn_8002FE7C(const float (*)[4], float (*)[4]);
+void fn_8002F0F4(const float (*)[4], int, int);
+void fn_8002C3C4(int);
+void fn_8002E1F4(int, Color);
+void fn_8002E268(int, int);
+void fn_8002E2D4(int, int);
+void fn_8002D9E4(int, int, int);
+void fn_8002D810(int, int, int);
+void fn_8002DB90(int, int, int, int, int);
+void fn_8002D6B0(int, const float (*)[3], int);
+void fn_800142B8(int);
+void GetCurrentCameraMatrix(void*, float (*)[4]);
+void fn_801FC4FC(int, int, int, int, int, int, int, float, int, int);
 extern int lbl_802A7E74[];
 int ENG_GetAlphaBlendEnable();
 void fn_80013FC4(int, float);
@@ -1282,9 +1343,9 @@ void fn_800E3468(SceneActor*, SceneActor*, int);
 void fn_800E35E8(SceneActor*, SceneActor*, int);
 void fn_800E7464(SceneActor*, SceneActor*, int);
 void fn_8007E588(struct WaterWarp*);
-void fn_8002E6E8(int);
+void fn_8002E6E8(unsigned char);
 void fn_8002CE7C(const void*, int);
-void fn_8002A56C(int);
+void fn_8002A56C(unsigned char);
 void fn_8002A29C(int, int, int, int, int, int);
 void fn_8002E50C(int, int, int, int);
 void fn_8002DCE4(int, int);
@@ -1540,6 +1601,24 @@ inline void WorldMatrix::Transform(Vector3* points, int count) const {
         points[i].y = m[0][1] * x + m[1][1] * y + m[2][1] * z + m[3][1];
         points[i].z = m[0][2] * x + m[1][2] * y + m[2][2] * z + m[3][2];
     }
+}
+
+// Each texture has its own coordinates and matrix with the index of its stage.
+inline void SetStageMatrix(RenderStage* self, int index) {
+    float scale[3][4];
+    float translation[3][4];
+    float matrix[3][4];
+    fn_80030078(scale, self->stages[index].scale.x, self->stages[index].scale.y, 0.0f);
+    fn_80030044(translation, self->stages[index].uv.value.x, self->stages[index].uv.value.y, 1.0f);
+    fn_8002FEB0(scale, translation, matrix);
+    if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[index], 1);
+}
+
+inline bool IsNewStage(const int* order, int count, int index) {
+    for (int i = 0; i < count; i++) {
+        if (order[i] == index) return false;
+    }
+    return true;
 }
 
 inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {

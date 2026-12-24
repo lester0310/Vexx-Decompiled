@@ -12656,6 +12656,10 @@
  ],
  "world_effects_front.o": [
   [
+   "GetCurrentCameraMatrix",
+   "CLevel::GetCurrentCameraMatrix"
+  ],
+  [
    "_._4View",
    "fn_8001166C"
   ],
