@@ -16,3 +16,7 @@ updated: 2026-12-24
 - 2026-12-24: 245 to 271 of 294. The empty bodies of the vector functions were twins of functions that already match in other units: `reserve`, `insert` and `erase` of `x_vector.hpp`.
   Other finds: `CopiedItem12` (a copy constructor makes the copies of 12-byte items go field by field), `eraseLink` for the list copies that keep the position in one variable.
   Still open and close: `fn_80248020` (28 differ), `fn_8024CB50` and `fn_8024E92C` (11, register order in `erase` of 12-byte items). The rest has no body yet.
+
+- 2026-12-24: 286 of 294 exact (271 before). New: collision octree nodes, actor chain (`fn_80248AE8`, `fn_80248C18`), containers, bitmap setup, `Load3DParmsFromBuffer`, `fn_8024EE1C`.
+  Open: `fn_80249334` (744), `fn_80249F18` (363) and `fn_8024A4C4` (526): start, update and drawing of one simple particle, called by `emit_simple.cpp`, no body yet; best done by whoever
+  works on `load_particle`. `fn_80247F00` (3, place of `mr r3,r4`), `fn_80248020` (28), `fn_8024CB50` and `fn_8024E92C` (11, registers), `fn_8024F5F8` (11, a copy of the empty member at 8).

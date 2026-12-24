@@ -44,7 +44,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] engine_camera_mesh_transform_suite | 94.8% | 188/198 fn | 28.9 KB | next: `fn_80242AE8` 99.1% (376 B)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
 - [ ] enemies_burrower_hide | 86.5% | 0/1 fn | 280 B | next: `fn_801C0E5C` 86.5% (280 B)
-- [ ] engine_audio_render_context_suite | 82.3% | 285/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
+- [ ] engine_audio_render_context_suite | 82.6% | 286/294 fn | 36.9 KB | next: `fn_8024CB50` 98.8% (180 B)
 - [ ] skeleton | 67.1% | 25/27 fn | 20.8 KB | next: `fn_800F6FA8` 99.5% (2.3 KB)
 - [ ] level_fragments | 67.0% | 7/9 fn | 920 B | next: `fn_80052EBC` 2.6% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
 - [ ] world_effects_front | 62.2% | 115/120 fn | 42.1 KB | next: `fn_801F6F68` 0.3% (1.6 KB)

@@ -1512,26 +1512,34 @@ Item12* fn_8024CCFC(x_std::vector<Item12>* self, Item12* position, const Item12&
 }
 
 // 0x8024CD58 (288 bytes): SL_3DParms::Load3DParmsFromBuffer
-extern "C" void x_memcpy_pointer(void*, const void*, int);
-// Copies one value and gives the place of the next one.
-inline const char* ReadValue(void* to, const char* from) {
-    x_memcpy_pointer(to, from, 4);
-    return from + 4;
-}
+extern "C" void* x_memcpy_pointer(void*, const void*, int);
 void SL_3DParms::Load3DParmsFromBuffer(const char* buffer) {
-    buffer = ReadValue(&values[0], buffer);
-    buffer = ReadValue(&values[1], buffer);
-    buffer = ReadValue(&values[2], buffer);
-    buffer = ReadValue(&values[3], buffer);
-    buffer = ReadValue(&values[4], buffer);
-    buffer = ReadValue(&values[5], buffer);
-    buffer = ReadValue(&values[6], buffer);
-    buffer = ReadValue(&values[7], buffer);
-    buffer = ReadValue(&values[8], buffer);
-    buffer = ReadValue(&values[9], buffer);
-    buffer = ReadValue(&values[10], buffer);
-    buffer = ReadValue(&values[11], buffer);
-    buffer = ReadValue(&values[12], buffer);
+    x_memcpy_pointer(&values[0], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[1], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[2], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[3], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[4], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[5], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[6], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[7], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[8], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[9], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[10], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[11], buffer, 4);
+    buffer += 4;
+    x_memcpy_pointer(&values[12], buffer, 4);
+    buffer += 4;
 }
 
 extern "C" {
@@ -2528,7 +2536,9 @@ struct SizeAllocator {
     int words[10];
     SizeAllocator(unsigned int itemSize, int argument1, int argument2, int argument3, CSmallBlockAllocator* blocks) __asm__("fn_802082D0");
 };
-struct SizeLock {};
+struct SizeLock {
+    SizeLock() {}
+};
 struct SizeAllocators {
     int word0;
     unsigned int count;       // 4

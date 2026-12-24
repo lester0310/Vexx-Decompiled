@@ -35,3 +35,5 @@ You own the source files named in your task, in your own work tree. `AGENTS.md` 
 - Never search from `/` or the home folder. Keep tool output small: it is your context.
 - At the end add a dated bullet to `analysis-notes/units/UNIT/index.md` (counts, open functions with what was tried), commit, and report in at most 15 lines:
   exact functions before and after for each unit, what is left, new levers, exception requests.
+
+- For a near match before calls, run `python3 tools/search/flip_returns.py UNIT` (tries other declared return types of the called helpers).
