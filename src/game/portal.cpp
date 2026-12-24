@@ -26,7 +26,7 @@ struct CLevelBase {
 struct CLevel : CLevelBase {
     virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
     virtual void SetIsPortalTarget(int is);                     // 7
-    virtual void HandlePortalOpening(CPortal* portal);          // 8, INFERRED
+    virtual void HandlePortalOpening(CPortal* portal, const char* fileName);          // 8, INFERRED
 };
 struct CLevelCreationInfo {
     String fileName;
@@ -220,7 +220,6 @@ inline void CPortal::OpenAutomaticPortal(CActor* actor) {
 inline void CPortal::CloseAutomaticPortal() {
     HandleFingeredActor(this);
     HandleEvent(6, 0, "Closed");
-    automaticState.Set(CAutomaticPortalState::kClosed);
 }
 
 extern "C" int fn_800E2870(const CPortal* self, const CActor* actor, const CActor* camera) {
@@ -252,22 +251,22 @@ extern const char lbl_80268E8C[] = "Portal closes while opening";
 extern const char lbl_80268EA8[] = "Retrying level load for target portal in level: %s\n";
 extern const char lbl_80268EDC[] = "Portal closes while waiting";
 
+inline bool IsZero(float value) { return value == 0.0f; }
 inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
     int near = 0;
     if (!actor->Has(0x1000000)) {
-        int noDistance = automaticDistance == 0.0f;
-        if (noDistance) {
+        if (IsZero(automaticDistance)) {
             near = isUpdated;
         } else {
             const vector3& there = actor->position;
             const vector3& here = position;
             float distance = automaticDistance * factor;
-            distance *= distance;
             float x = there.x - here.x;
             float square = x * x;
-            if (square <= distance) {
+            float range = distance * distance;
+            if (square <= range) {
                 float z = there.z - here.z;
-                if (z * z + square <= distance)
+                if (z * z + square <= range)
                     near = InRange((there.y - here.y) / factor, automaticLow, automaticHigh);
             }
         }
@@ -296,7 +295,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
                     self->OpenAutomaticPortal(target);
                 }
             } else {
-                level->HandlePortalOpening(self);
+                level->HandlePortalOpening(self, self->targetLevel.data);
                 PushTargetLevel(self->targetLevel);
                 state.Set(CAutomaticPortalState::kLoading);
             }
@@ -304,7 +303,8 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
         break;
     case CAutomaticPortalState::kLoading:
         if (self->isUpdated && near && lbl_802A630C) {
-            CLevel* targetLevel = FindLevelByFileName__5CGameCFPCc(game, self->targetLevel.data);
+            const String& fileName = self->targetLevel;
+            CLevel* targetLevel = FindLevelByFileName__5CGameCFPCc(game, fileName.data);
             if (targetLevel) {
                 CActor* target = fn_800E276C(self);
                 if (target) {
@@ -315,11 +315,12 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
                     self->OpenAutomaticPortal(target);
                 }
             } else if (state.updates % 5 == 0 && !fn_800442D8(game)) {
-                LogWarning__5CGameFPCce(_g_Game, lbl_80268EA8, self->targetLevel.data);
-                PushTargetLevel(self->targetLevel);
+                LogWarning__5CGameFPCce(_g_Game, lbl_80268EA8, fileName.data);
+                PushTargetLevel(fileName);
             }
         } else {
             self->CloseAutomaticPortal();
+            state.Set(CAutomaticPortalState::kClosed);
         }
         break;
     case CAutomaticPortalState::kOpen:
@@ -331,6 +332,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
             }
         } else {
             self->CloseAutomaticPortal();
+            state.Set(CAutomaticPortalState::kClosed);
         }
         break;
     case CAutomaticPortalState::kCrossing:
@@ -341,6 +343,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
                 fn_800E77EC(self, player);
             }
             self->CloseAutomaticPortal();
+            state.Set(CAutomaticPortalState::kClosed);
         } else if (self->IsAutomatic()) {
             if (fn_800E2870(self, player, camera)) {
                 fn_800E7BF4(level->portalManager, player);
@@ -356,6 +359,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
         break;
     case CAutomaticPortalState::kClosing:
         self->CloseAutomaticPortal();
+        state.Set(CAutomaticPortalState::kClosed);
         if (self->targetLevel.Length()) {
             SetAllowsOthersToUpdate__6CLevelFi(level, 0);
             SetUpdated__6CLevelFi(level, 0);
