@@ -4,6 +4,19 @@
 // INFERRED: field names come from what the code does with them. The class is probably CCreature.
 #include "game/enemies_tiktok.hpp"
 
+struct DebugFlag {
+    int allowed, unused, wanted;
+    bool IsOn() const {
+        bool on = false;
+        if (wanted && allowed)
+            on = true;
+        return on;
+    }
+};
+struct Color {
+    unsigned char r, g, b, a;
+    Color(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha) { a = alpha; r = red; g = green; b = blue; }
+};
 struct NavData;
 struct NavNode {
     char pad0[104];
@@ -14,12 +27,12 @@ extern "C" {
 extern int lbl_802A7D04;            // stops the thinking of all creatures
 extern int lbl_802A7D10;            // depth of nested mode changes
 extern void* lbl_802A7D14;
-extern int lbl_8030A908[];
+extern DebugFlag lbl_8030A908;
 
 PlayerActor* FindPlayer(Level*, int) __asm__("Player__6CLevelCFi");
 ActorBase* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 ActorBase* __rf__17safe_ptrCFv(const ActorPtr*);
-bool HasTarget(const ActorTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
+int FindsTarget(const ActorTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
 const Vec3& fn_801D345C(ActorTarget*);
 void fn_801D3518(ActorTarget*, ActorBase*);
 void fn_801D3550(ActorTarget*, const Vec3&);
@@ -60,6 +73,7 @@ inline ActorBase* TargetActor(const ActorTarget& target) {
     return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
 }
 
+
 inline bool IsPlayer(const ActorBase* actor) {
     bool player = true;
     if (!(actor->kinds & 8))
@@ -67,11 +81,32 @@ inline bool IsPlayer(const ActorBase* actor) {
     return player;
 }
 
+inline bool HasTarget(const ActorTarget* target) {
+    bool set = true;
+    if (!FindsTarget(target))
+        set = false;
+    return set;
+}
+
+inline float FlatDistance(const ActorBase* self, const Vec3& point) {
+    float x = self->position.x - point.x, z = self->position.z - point.z;
+    return x * x + z * z;
+}
+
+inline int KindBit(int kind) { return 1 << (kind - 1); }
+
 inline bool IsSet(const ActorPtr& pointer) {
     bool set = true;
     if (!pointer.words[2])
         set = false;
     return set;
+}
+
+inline bool PointsToPlayer(const ActorPtr& pointer) {
+    bool player = false;
+    if (IsSet(pointer) && IsPlayer(__rf__17safe_ptrCFv(&pointer)))
+        player = true;
+    return player;
 }
 
 // Keeps a value within a distance of a center.
@@ -88,6 +123,14 @@ inline Vec3& EditAngles(ActorBase* self) {
     return self->rotation.Angles();
 }
 
+inline Vec3 CopyAngles(const ActorBase* self) {
+    if (self->rotation.isQuaternion)
+        return BuildAngles__15CSchizoRotationFRC10quaternion(self->rotation.quaternion);
+    return self->rotation.angles;
+}
+
+inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+
 inline bool Normalize(Vec3& v) {
     float lengthSquared = v.SquaredLength();
     bool valid = lengthSquared >= 1e-25f;
@@ -99,6 +142,8 @@ inline bool Normalize(Vec3& v) {
 inline float Square(float value) { return value * value; }
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
+inline int ModeOf(const ActorBase* self) { return self->mode ? self->mode->id : 0; }
+
 extern "C" {
 int fn_801C63F4(CreatureCore* self) {
     int result = 0;
@@ -108,7 +153,7 @@ int fn_801C63F4(CreatureCore* self) {
         if (self->state1000 && !self->word828)
             result = self->V138();
         else
-            self->V103();
+            result = self->V103();
     }
     lbl_802A7D10--;
     return result;
@@ -185,11 +230,8 @@ void fn_801C693C(CreatureCore* self) {
     if (!lbl_802A7D04) {
         if (self->V120())
             self->V121(0);
-        else {
-            const ActorPtr& actor = self->target1312.actor;
-            if (IsSet(actor) && IsPlayer(__rf__17safe_ptrCFv(&actor)))
-                fn_801D3518(&self->target1312, 0);
-        }
+        else if (PointsToPlayer(self->target1312.actor))
+            fn_801D3518(&self->target1312, 0);
     }
 }
 
@@ -200,9 +242,11 @@ void fn_801C6A10(CreatureCore* self) {
         if (player && player->attack) {
             int attack = player->attack;
             int number = player->attackNumber;
-            float reach = self->dodgeReach != 0.0f ? self->dodgeReach : self->reach864 != 0.0f ? self->reach864 : 2.0f;
+            float reach = self->dodgeReach;
+            if (reach == 0.0f)
+                reach = self->reach864 != 0.0f ? self->reach864 : 2.0f;
             float reachSquared = reach * reach;
-            if (attack && number != self->lastAttack && (!self->targetKinds || (self->targetKinds & 1 << (attack - 1)))
+            if (attack && number != self->lastAttack && (!self->targetKinds || (self->targetKinds & KindBit(attack)))
                 && flatDistanceSquared(self->position, player->position) <= reachSquared
                 && Absolute(fn_800D5650(self, player)) <= 1.39626f) {
                 self->lastAttack = number;
@@ -227,7 +271,7 @@ int fn_801C6BAC(CreatureCore* self, float time) {
                 point = self->pathPoint;
             }
             if (direct)
-                point = self->hasLookPoint ? self->lookPoint : fn_801D345C(target);
+                point = !self->hasLookPoint ? fn_801D345C(target) : self->lookPoint;
             float angle = fn_800D55A0(self, point);
             float turn = ClampAround(angle, 0.0f, self->V125() * self->speed * time);
             EditAngles(self).y += turn * self->turnScale;
@@ -236,8 +280,21 @@ int fn_801C6BAC(CreatureCore* self, float time) {
     return 1;
 }
 
-void fn_801C6DAC() {
-    // not written yet
+// Turns up or down toward the target.
+int fn_801C6DAC(CreatureCore* self, float time) {
+    ActorTarget* target = &self->target1368;
+    if (!lbl_802A7D04 && FindsTarget(target) && fn_801CE118(self) != 0.0f && self->turnScale > 0.0f) {
+        Vec3 point = fn_801D345C(target);
+        if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target)))
+            point.y = fn_800D2BEC(TargetActor(*target)).y + 0.7f;
+        float angle = fn_800D56D0(self, point);
+        float turn = self->turnScale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
+        if (turn != 0.0f) {
+            Vec3& angles = EditAngles(self);
+            angles.x = Clamp(x_ModAngle2__Ff(CopyAngles(self).x) + turn, -self->lowestPitch, self->highestPitch);
+        }
+    }
+    return 1;
 }
 
 // Turns toward the player.
@@ -266,9 +323,9 @@ void fn_801C75D8(CreatureCore* self) {
         NavNode* next = GetNode(nav, self->path[0]);
         self->pathPoint = NodePosition(next);
         float radius = next->radius * next->radius;
-        if (flatDistanceSquared(self->position, NodePosition(next)) <= radius) {
-            for (int i = 0; i < 3; i++)
-                self->path[i] = self->path[i + 1];
+        if (FlatDistance(self, NodePosition(next)) <= radius) {
+            for (int i = 1; i < 4; i++)
+                self->path[i - 1] = self->path[i];
             self->path[3] = -1;
         }
     } else if (node != -1) {
@@ -294,8 +351,8 @@ float fn_801C7760(CreatureCore* self) {
         float reach = 20.0f;
         if (fn_8019837C(player))
             reach *= 0.5f;
-        if (away <= reach * reach) {
-            if (self->bodyScale > 0.0f || angle >= 3.14159f || Absolute(fn_800D574C(self, player)) <= angle * 0.5f)
+        if (!(away > reach * reach)) {
+            if (self->bodyScale > 0.0f || !(angle < 3.14159f) || !(Absolute(fn_800D574C(self, player)) > angle * 0.5f))
                 seen = 1.0f;
         }
     }
@@ -307,7 +364,7 @@ int fn_801C78E4(CreatureCore* self, float scale) {
     bool near = false;
     if (HasTarget(&self->target1312)) {
         float reach = self->reach864;
-        if (reach <= 0.0f || (self->inWater ? distanceSquared(self->position, fn_801D345C(&self->target1312))
+        if (reach <= 0.0f || (self->InWater() ? distanceSquared(self->position, fn_801D345C(&self->target1312))
                 : flatDistanceSquared(self->position, fn_801D345C(&self->target1312))) <= Square(scale * reach))
             near = true;
         if (near && self->height868 != 0.0f) {
@@ -319,25 +376,69 @@ int fn_801C78E4(CreatureCore* self, float scale) {
     return near;
 }
 
+inline float HomeReach(CreatureCore* self) { return self->range.scale660 * fn_801CC9C4(self) + self->range.reach656; }
+inline float HomeHeight(CreatureCore* self) { return self->range.heightScale * fn_801CC9C4(self) + self->range.height; }
+inline bool IsBetween(float value, float low, float high) { return value >= low && value <= high; }
+inline bool AnimationHas(const Animation* animation, int mask) {
+    bool set = true;
+    if (!(animation->flags & mask))
+        set = false;
+    return set;
+}
+inline float SquaredDistance(const Vec3& a, const Vec3& b) {
+    float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+    return x * x + y * y + z * z;
+}
+
 // Is a point outside the home range?
 int fn_801C7A98(CreatureCore* self, const Vec3& point) {
-    bool outside = false;
     bool walks = false;
-    float reach = self->range.scale660 * fn_801CC9C4(self) + self->range.reach656;
-    if (!self->animation || !(self->animation->flags & 0xA0))
+    float reach = HomeReach(self);
+    if (!self->animation || !AnimationHas(self->animation, 0xA0))
         walks = true;
+    Vec3 place = point;
+    Vec3 home = self->origin;
+    int outside = 0;
+    if ((reach <= 0.0f && !fn_801CF9AC(self, 0.5f))
+        || (HomeHeight(self) > 0.0f && !IsBetween(point.y, home.y - HomeHeight(self), home.y + HomeHeight(self)))
+        || (reach > 0.0f && walks && flatDistanceSquared(home, place) >= reach * reach)
+        || (reach > 0.0f && !walks && SquaredDistance(place, home) >= reach * reach)
+        || (self->range.region && !ContainsPoint__7CRegionCFRC7vector3(self->range.region, point)))
+        outside = 1;
     return outside;
 }
 
-void fn_801C7CC8() {
-    // not written yet
+// Picks a random point in the home range to walk to and to look at.
+void fn_801C7CC8(CreatureCore* self) {
+    float reach = HomeReach(self) * x_frand__Fff(0.0f, 0.99f);
+    float height = HomeHeight(self);
+    Vec3 point(0.0f, 0.0f, 0.0f);
+    if (reach > 0.0f) {
+        float sine, cosine;
+        x_sincos__FfRfRf(x_frand__Fff(0.0f, 6.28319f), sine, cosine);
+        point.x += reach * cosine;
+        point.z += reach * sine;
+        if (height > 0.0f)
+            point.y += height * x_frand__Fff(-1.0f, 1.0f);
+        point += self->origin;
+        if (fn_801C7A98(self, point))
+            point = self->origin;
+    }
+    fn_801D3550(&self->target, point);
+    fn_801D3550(&self->target1368, point);
+    // The original drew the point here in debug builds.
+    if (lbl_8030A908.IsOn())
+        Color color(255, 255, 255, 255);
 }
 
 // Runs away from the player.
 void sym_CCreature_PickNewRetreatTarget(CreatureCore* self) {
     const Vec3& position = self->position;
     const Vec3& player = FindPlayer(self->level, 0)->position;
-    Vec3 away(position.x - player.x, 0.0f, position.z - player.z);
+    Vec3 away;
+    away.x = position.x - player.x;
+    away.z = position.z - player.z;
+    away.y = 0.0f;
     if (!Normalize(away))
         away = XAxis__6CLevelFv();
     Vec3 goal = away;
@@ -347,17 +448,18 @@ void sym_CCreature_PickNewRetreatTarget(CreatureCore* self) {
     fn_801CF8C8(self, goal);
 }
 
+inline float Larger(float a, float b) { return maxFloat(a, b); }
 inline bool Within(float squared, float reach) { return squared <= reach * reach; }
 
 // Must the creature give up the chase and go home?
 int fn_801C7FD0(CreatureCore* self, ActorBase* other) {
     const Vec3& point = other->position;
-    float away = flatDistanceSquared(self->position, point);
+    float away = FlatDistance(self, point);
     bool leave = self->range.reach > 0.0f;
-    if (Within(away, maxFloat(self->reach864, 5.0f)))
+    if (Within(away, Larger(self->reach864, 5.0f)))
         leave = false;
     else {
-        float home = flatDistanceSquared(self->position, self->origin);
+        float home = FlatDistance(self, self->origin);
         if (home >= flatDistanceSquared(self->origin, point) && away <= home * 0.5f)
             leave = false;
     }
@@ -383,39 +485,50 @@ int fn_801C80E4(CreatureCore* self, ActorBase* other) {
     int ignore = 0;
     PlayerActor* player = FindPlayer(self->level, 0);
     if (self->value1308 > 0.0f || !(other->flags & 0x40000)
-        || (IsPlayer(other) && (!IsHeld(player) || IsDead(other) || (self->inWater && !fn_80196A84(player))
-            || (!self->inWater && fn_80196A84(player))))
+        || (IsPlayer(other) && (!IsHeld(player) || IsDead(other) || (self->InWater() && !fn_80196A84(player))
+            || (!self->InWater() && fn_80196A84(player))))
         || self->ModeId() == 8 || (self->V145(other) && self->V143(&other->position)))
         ignore = 1;
     return ignore;
 }
 
-int fn_801C8264(CreatureCore* self) {
+void fn_801C8264(CreatureCore* self) {
     switch (self->ModeId()) {
     case 4:
-        return self->V109();
+        self->V109();
+        break;
     case 5:
-        return self->V109();
+        self->V109();
+        break;
     case 14:
-        return self->V110();
-    case 1:
-    case 2:
-    case 3:
+        self->V110();
+        break;
     case 15:
-        return self->V102();
+        self->V102();
+        break;
+    case 1:
+        self->V102();
+        break;
+    case 2:
+        self->V102();
+        break;
+    case 3:
+        self->V102();
+        break;
+    default:
+        self->V109();
+        break;
     case 8:
     case 12:
     case 16:
         break;
-    default:
-        return self->V109();
     }
 }
 
 // The player lands on the head of this creature and jumps off it.
 void sym_CCreature_PlayerBounceOffOfHeadEffect(CreatureCore* self, PlayerActor* player) {
     if (!fn_80196720(player)) {
-        if (player->mode ? player->mode->id != 56 : true) {
+        if (ModeOf(player) != 56) {
             int jump = 29;
             bool held = true;
             if (!player->held3376)
@@ -425,7 +538,8 @@ void sym_CCreature_PlayerBounceOffOfHeadEffect(CreatureCore* self, PlayerActor* 
             player->V76(jump);
             if (!player->physics)
                 AddPhysics__6CActorFv(player);
-            player->physics->velocity.y *= 0.75f;
+            Vec3& velocity = player->physics->velocity;
+            velocity.y *= 0.75f;
             NoHeightTuningOnJump__13CPlayerObject(player);
         }
         if (self->timer1288 < 1.0f)

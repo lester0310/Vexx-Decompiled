@@ -12,7 +12,7 @@ struct CreatureTables : ActorBase {
     virtual void V13(int, ActorBase*, void*); virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
     virtual void V18(); virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
     virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
+    virtual int V30(ActorBase*); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
     virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39(); virtual void V40(); virtual void V41();
     virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
     virtual void V48(); virtual void V49(); virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
@@ -23,12 +23,12 @@ struct CreatureTables : ActorBase {
     virtual void V78(); virtual void V79(); virtual void V80(); virtual void V81(); virtual void V82(); virtual void V83();
     virtual void V84(); virtual void V85(); virtual void V86(); virtual void V87(); virtual void V88(); virtual void V89();
     virtual void V90(); virtual void V91(); virtual void V92(); virtual void V93(); virtual void V94(); virtual void V95();
-    virtual void V96(); virtual void V97(); virtual void V98(); virtual void V99(); virtual int V100(); virtual void V101();
-    virtual int V102(); virtual void V103(); virtual void V104(); virtual void V105(); virtual void V106();
+    virtual void V96(); virtual void V97(); virtual void V98(); virtual int V99(); virtual int V100(); virtual void V101();
+    virtual int V102(); virtual int V103(); virtual void V104(); virtual void V105(); virtual void V106();
     virtual void V107(); virtual void V108(); virtual int V109(); virtual int V110(); virtual int V111(); virtual void V112();
-    virtual void V113(); virtual void V114(); virtual void V115(); virtual void V116(); virtual void V117();
+    virtual void V113(); virtual void V114(); virtual void V115(ActorBase*); virtual void V116(); virtual void V117();
     virtual void V118(); virtual void V119(); virtual int V120(); virtual void V121(int); virtual void V122();
-    virtual void V123(); virtual void V124(); virtual float V125(); virtual int V126(); virtual void V127();
+    virtual void V123(); virtual float V124(); virtual float V125(); virtual int V126(); virtual void V127();
     virtual void V128(); virtual void V129(); virtual void V130(); virtual void V131(); virtual void V132();
     virtual void V133(); virtual void V134(); virtual void V135(); virtual void V136(); virtual int V137();
     virtual int V138(); virtual int V139(); virtual int V140(); virtual void V141(); virtual void V142();
@@ -87,6 +87,7 @@ struct CreatureCore : CreatureTables {
     ActorTarget target;             // 1340
     ActorTarget target1368;         // 1368
 
+    bool InWater() const { return inWater; }
     int ModeId() const { return mode ? mode->id : 0; }
     bool Setting(int mask) const {
         bool set = true;
@@ -100,7 +101,9 @@ struct PlayerActor : CreatureTables {
     char pad612[1368];
     int attack;                     // 1980
     int attackNumber;               // 1984
-    char pad1988[1388];
+    char pad1988[232];
+    int bounceKind;                 // 2220
+    char pad2224[1152];
     int held3376;                   // 3376
 };
 
