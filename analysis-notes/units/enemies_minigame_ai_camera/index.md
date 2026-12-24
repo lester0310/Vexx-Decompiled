@@ -78,3 +78,10 @@ The unit is now fourteen units, one for each run of constants. The declarations 
   casts to a second base class, structure copies, `Onto()` and `Source()` with an empty check) leave no trace, or other instructions. Without the line: 8 instructions of 11.
 - Earlier approvals of the same kind: `phase` in `player_claw_slash`, `pairs` in `light_manager`. As there, retail proves deleted code and not what it was.
 - It runs no instructions, so a port can drop it. The first function calls the base class (`fn_80218A28`) and does nothing else.
+
+## fn_801F2008, second attempt, 2026-12-24 (no gain, still 16 differ)
+
+- The camera block as an inline function (203), the drawing or the color as an inline function (17 to 34), `const int steps` (46): no better.
+- A plain color type without a copy constructor, with an initializer list, puts the color at 80(r1) as in retail (this compiler gives such a variable its place last). But
+  `&color` then stays in a register: two more saved registers, frame 424, 44 differ. The same type with separate stores is at 16(r1) again.
+- So look for a form that keeps the plain type and computes the address again before each use.
