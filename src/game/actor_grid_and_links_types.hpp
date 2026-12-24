@@ -343,14 +343,14 @@ struct Counter {
 struct CounterVector {
     int allocator;
     Counter *first, *last, *capacity;
+    Counter& operator[](int index) { return first[index]; }
     ~CounterVector();
 };
 struct Counters : GameClass {
     CounterVector counters;
     Counters(int count) __asm__("fn_80101EA0");
     ~Counters() {}
-    Counter& At(int index) { return counters.first[index - 1]; }
-    const Counter& At(int index) const { return counters.first[index - 1]; }
+    Counter& At(int index) { return counters[index - 1]; }
     void Enable(int index) __asm__("fn_80102008");
     void Disable(int index) __asm__("fn_80101F98");
     void Reset(int index) __asm__("fn_80101F0C");
@@ -360,6 +360,7 @@ struct CounterChange {
     int index;
     int before;
     int after;
+    CounterChange(int i, int b, int a) : index(i), before(b), after(a) {}
 };
 
 struct CBehaviours : GameClass {
@@ -412,6 +413,7 @@ struct Specialties {
     Owned<Inventory> inventory;     // 64
     Owned<Counters> counters;       // 68
     Mover* mover;                   // 72
+    Counters* GetCounters() const { return counters.object; }
 };
 
 struct Associates {
@@ -793,8 +795,14 @@ struct Actor : ActorPrefix, SiblingLinks {
         if (!LacksSpecialties()) return specialties->inventory.object;
         return 0;
     }
+    // The same twice: retail expands the pointer that is passed on in another way than the one that is read here.
     Counters* GetCounters() const {
-        return LacksSpecialties() ? 0 : specialties->counters.object;
+        if (!LacksSpecialties()) return specialties->counters.object;
+        return 0;
+    }
+    Counters* PassCounters() const {
+        if (!LacksSpecialties()) return specialties->GetCounters();
+        return 0;
     }
     Mover* GetMover() const {
         if (!LacksSpecialties()) return specialties->mover;

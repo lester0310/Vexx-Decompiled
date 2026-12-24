@@ -212,7 +212,7 @@ void fn_800CBEBC(Actor* self) {
 
 // 0x800CBFD4 (232 bytes): CActor::TurnOn()
 void fn_800CBFD4(Actor* self) {
-    if (self->GetCounters()) self->GetCounters()->Enable(0);
+    if (self->GetCounters()) self->PassCounters()->Enable(0);
     if (self->Follower()) self->Follower()->TurnOn();
     if (!self->isOn) {
         self->isOn = 1;
@@ -238,7 +238,7 @@ void fn_800CC0BC(Actor* self) {
     if (self->HasTimers()) self->EditTimers()->remaining = 0.0f;
     self->SetUpdateGridPlacement();
     self->SetRenderGridPlacement();
-    if (self->GetCounters()) self->GetCounters()->Reset(0);
+    if (self->GetCounters()) self->PassCounters()->Reset(0);
     if (self->tumbling) {
         self->tumbling->spin.SetAll(0.0f);
         self->tumbling->torque.SetAll(0.0f);
@@ -256,7 +256,7 @@ void fn_800CC0BC(Actor* self) {
 void fn_800CC3E0(Actor* self) {
     if (self->isOn) {
         self->isOn = 0;
-        if (self->GetCounters()) self->GetCounters()->Disable(0);
+        if (self->GetCounters()) self->PassCounters()->Disable(0);
         self->HandleEvent(45, 0, 0);
     }
     if (self->Follower()) self->Follower()->TurnOff();
@@ -384,7 +384,7 @@ void fn_800CCF8C(Actor* self, int index, int amount) {
         int before = self->GetCounters()->At(index).value;
         int after = before + amount;
         self->GetCounters()->At(index).value = after;
-        CounterChange change = {index, before, after};
+        CounterChange change(index, before, after);
         self->HandleEvent(18, 0, &change);
     }
 }
@@ -394,7 +394,7 @@ void fn_800CD06C(Actor* self, int index, int value) {
     if (self->GetCounters() && self->GetCounters()->At(index).kind == 0) {
         int before = self->GetCounters()->At(index).value;
         self->GetCounters()->At(index).value = value;
-        CounterChange change = {index, before, value};
+        CounterChange change(index, before, value);
         self->HandleEvent(18, 0, &change);
     }
 }
@@ -405,7 +405,7 @@ void fn_800CD154(Actor* self, int index) {
         int before = self->GetCounters()->At(index).value;
         int after = !before;
         self->GetCounters()->At(index).value = after;
-        CounterChange change = {index, before, after};
+        CounterChange change(index, before, after);
         self->HandleEvent(18, 0, &change);
     }
 }
