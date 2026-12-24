@@ -7427,6 +7427,29 @@
    "CLightManager::__ct"
   ]
  ],
+ "region.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800EB094"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80269390",
+   "fn_800EBD50",
+   "ctor"
+  ],
+  [
+   "CRegion_SetupPath",
+   "CRegion::SetupPath"
+  ],
+  [
+   "CRegion_Setup",
+   "CRegion::Setup"
+  ],
+  [
+   "CRegion_ctCylinder",
+   "CRegion::__ct"
+  ]
+ ],
  "prop.o": [
   [
    "Setup__5CProp",
