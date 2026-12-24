@@ -1,0 +1,91 @@
+// Vexx (GJXP51) - TikTok: creation, damage and modes
+// Range: 0x801E1480 - 0x801E17C4 (836 bytes, 13 functions)
+// Built with -mps-float. Owns .rodata 0x802863E8-0x802863F4, so the constants must stay literals.
+#include "game/enemies_creature_modes.hpp"
+
+extern "C" {
+// 0x801E1480 (128 bytes)
+CreatureTable* fn_801E1480(int type, int name, int file) {
+    CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
+    fn_801C3840(enemy, type, name, file);
+    enemy->table = lbl_802CC160;
+    enemy->value1192 = -1.0f;
+    enemy->speedScale = 0.0f;
+    enemy->byte944 = 1;
+    enemy->speedRate = 0.0f;
+    return enemy;
+}
+
+// 0x801E1500 (104 bytes)
+int fn_801E1500(Creature* self, TextFileParser* parser) {
+    int parsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802863A0) != 0)
+        parsed = 1;
+    else if (fn_801CDF4C(self, parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801E1568 (116 bytes)
+void fn_801E1568(Creature* self) {
+    if (self->ModeId() != 18)
+        self->V103();
+    else
+        self->V76(19);
+}
+
+// 0x801E15DC (72 bytes)
+void fn_801E15DC(Creature* self, int, int, float* damage) {
+    if (self->ModeId() != 12)
+        *damage = 0.0f;
+    fn_801CE574(self);
+}
+
+// 0x801E1624 (72 bytes)
+int fn_801E1624(Creature* self) {
+    if (self->ModeId() != 5)
+        return fn_801C7FD0(self);
+    return 0;
+}
+
+// 0x801E166C (32 bytes)
+void fn_801E166C(Creature* self) {
+    fn_801CF960(self);
+}
+
+// 0x801E168C (72 bytes)
+void fn_801E168C(Creature* self) {
+    if (self->animationDone)
+        self->V76(5);
+}
+
+// 0x801E16D4 (4 bytes)
+void fn_801E16D4(Creature*) {}
+
+// 0x801E16D8 (56 bytes)
+void fn_801E16D8(Creature* self) {
+    self->V76(19);
+}
+
+// 0x801E1710 (32 bytes)
+void fn_801E1710(Creature* self) {
+    EndFollowingParticles__6CActorFv(self);
+}
+
+// 0x801E1730 (52 bytes)
+void fn_801E1730(Creature* self) {
+    fn_801CEF1C(self);
+    fn_801CF960(self);
+}
+
+// 0x801E1764 (52 bytes)
+void sym_CTikTok_ExitRecoverMode(Creature* self) {
+    sym_CCreature_ExitRecoverMode();
+    fn_801CF960(self);
+}
+
+// 0x801E1798 (44 bytes)
+void fn_801E1798() {
+    fn_801E13B0(1, 0xFFFF);
+}
+}

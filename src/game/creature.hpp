@@ -12,8 +12,21 @@ struct Vec3 {
     void Zero() { x = y = z = 0.0f; }
     float SquaredLength() const { return x * x + y * y + z * z; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+    void SubtractFlat(const Vec3& v) { x -= v.x; z -= v.z; y = 0.0f; }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    void RotateY(float angle);
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
 };
+
+extern "C" void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
+
+inline void Vec3::RotateY(float angle) {
+    float sine, cosine;
+    x_sincos__FfRfRf(angle, sine, cosine);
+    float turned = cosine * x + sine * z;
+    z = cosine * z - sine * x;
+    x = turned;
+}
 
 inline Vec3 operator-(const Vec3& a, const Vec3& b) {
     return Vec3(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -125,7 +138,9 @@ struct Countdown {
 
 struct HomeRange {
     float reach, reachScale;
-    int words8[5];
+    int words8[2];
+    float height, heightScale;      // 16
+    int word24;
     Region* region;                 // 28
 };
 
@@ -151,7 +166,8 @@ struct ActorBase {
     Rotation rotation;          // 244
     Physics* physics;           // 276
     Floating* floating;         // 280
-    char pad284[40];
+    Vec3 push;                  // 284
+    char pad296[28];
     CreatureMode* mode;         // 324
     char pad328[140];
     int actorId;                // 468
@@ -169,6 +185,7 @@ struct ActorBase {
     int settings548;            // 548
     char pad552[56];
 
+    const Vec3& Position() const { return position; }
     float FloatingDepth() const { return floating ? floating->depth : 0.0f; }
 };
 
@@ -186,7 +203,7 @@ struct CreatureModes : ActorBase {
     virtual void V10();
     virtual void V11();
     virtual void V12();
-    virtual void V13();
+    virtual void V13(int, ActorBase*, void*);
     virtual void V14();
     virtual void V15();
     virtual void V16();
@@ -249,7 +266,7 @@ struct CreatureModes : ActorBase {
     virtual void V73();
     virtual void V74();
     virtual void V75();
-    virtual void V76(int);
+    virtual int V76(int);
     virtual void V77();
     virtual void V78();
     virtual void V79();
@@ -430,7 +447,8 @@ struct Creature : CreatureModes {
     RandomRange stunTime;       // 736
     RandomRange recoverTime;    // 744
     RandomRange returnTime;     // 752
-    char pad760[16];
+    char pad760[8];
+    RandomRange attackTime;     // 768
     float timer776;             // 776
     char pad780[4];
     int reincarnationsLeft;     // 784
@@ -440,7 +458,9 @@ struct Creature : CreatureModes {
     float contactDamage;        // 832
     float contactInterval;      // 836
     float contactTimer;         // 840
-    char pad844[56];
+    char pad844[20];
+    float reach864;             // 864
+    char pad868[32];
     float speed;                // 900
     float scale904;             // 904
     float scale908;             // 908

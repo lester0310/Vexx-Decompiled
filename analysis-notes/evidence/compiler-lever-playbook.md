@@ -2093,3 +2093,13 @@ Details and more levers: the notes in [`scene_effects_swoosh_runtime_suite`](../
 | `lis rX,-32728` without relocation, and later `lfs fY,-16212(rZ)` after `mflr`/`mfctr` | dtk cannot follow an address through LR or CTR. Add `ha` and `l` entries to `add_relocations` | same function |
 
 When a script counts differences, compare the total, not a shortened list: a list cut after 14 entries hid a wrong result here.
+
+## Constant loads that wait for stores, and constant order (2026-12-24)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| All instructions match, but the load of a float constant comes right after its `lis`; retail loads it later, after stores to a local vector | Put the comparison or the whole step in an inline function. A literal in the function itself gives `mem/u` (`-dR`), which may pass any store. The copy that comes from an inlined function has lost the `/u`, so it waits for the stores | `NormalizeFlat` in `enemies_blower_push` |
+| Code matches, but two constants are swapped in `.rodata` | `const float limit = ...;` at the top of the function, before the call that uses the other constant. A plain `float` changes the code | `fn_801E17C4` in `enemies_cghost_reappear` |
+| Retail computes `addi r9,rN,72; mr r29,r9` and uses both | An accessor that returns a reference (`self->Position()`), written again at each use, not a local reference | `enemies_blower_push` |
+| A static local: its value is computed before the guard test, with one store after it | A constructor whose initialiser list calls an inline function | `RisingRate` in `enemies_blower_push` |
+| A NonMatching unit is exact, but its constants lie in several separate runs of `.rodata` | Split the unit at the functions where the run changes. Each part then owns one run | the seven units from `enemies_csliph_ctiktok_combat` |

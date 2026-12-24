@@ -1,9 +1,11 @@
 {
- "enemies_csliph_ctiktok_combat.o": [
+ "enemies_csliph_modes.o": [
   [
-   "EnterAttackMode__6CSliph",
+   "sym_CSliph_EnterAttackMode",
    "CSliph::EnterAttackMode"
-  ],
+  ]
+ ],
+ "enemies_ctiktok_modes.o": [
   [
    "sym_CTikTok_ExitRecoverMode",
    "CTikTok::ExitRecoverMode"
@@ -11,6 +13,10 @@
   [
    "sym_CCreature_ExitRecoverMode",
    "CCreature::ExitRecoverMode"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ],
  "engine_audio_render_context_suite.o": [
@@ -299,12 +305,8 @@
    "CMaterialManager::DeleteMaterial"
   ]
  ],
- "enemies_world_creatures_predators.o": [
-
- ],
- "enemies_subterranean_stalkers.o": [
-
- ],
+ "enemies_world_creatures_predators.o": [],
+ "enemies_subterranean_stalkers.o": [],
  "enemies_path_navigation.o": [
   [
    "sym_CTestPathFollower_Stop",
@@ -347,9 +349,7 @@
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
   ]
  ],
- "enemies_csliph.o": [
-
- ],
+ "enemies_csliph.o": [],
  "enemies_crex_apex.o": [
   [
    "sym_CRex_EnterReturnMode",
@@ -484,9 +484,7 @@
    "CCreature::PlayerBounceOffOfHeadEffect"
   ]
  ],
- "enemies_cghost.o": [
-
- ],
+ "enemies_cghost.o": [],
  "schizo_rotation.o": [
   [
    "ProfilerInstall",
@@ -11829,12 +11827,30 @@
    "infoListInfo",
    "Info__52CActorInfoListFRCQ35x_std156list<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>>>8iterator"
   ],
-  ["__t6Vector1Z10SortObjectRC9Allocator", "fn_8024443C"],
-  ["sortReserve", "fn_80243FC8"],
-  ["sortPushBack", "fn_80244464"],
-  ["sortClear", "fn_80244404"],
-  ["_._5CView", "fn_8001166C"],
-  ["__5CView", "__ct__4viewFv"],
+  [
+   "__t6Vector1Z10SortObjectRC9Allocator",
+   "fn_8024443C"
+  ],
+  [
+   "sortReserve",
+   "fn_80243FC8"
+  ],
+  [
+   "sortPushBack",
+   "fn_80244464"
+  ],
+  [
+   "sortClear",
+   "fn_80244404"
+  ],
+  [
+   "_._5CView",
+   "fn_8001166C"
+  ],
+  [
+   "__5CView",
+   "__ct__4viewFv"
+  ],
   [
    "__t6Vector1Z10SortObjectUiRC10SortObjectRC9Allocator",
    "fn_802444DC"
@@ -11842,6 +11858,12 @@
   [
    "_._t6Vector1Z10SortObject",
    "fn_80243F2C"
+  ]
+ ],
+ "enemies_blower_modes.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ]
 }

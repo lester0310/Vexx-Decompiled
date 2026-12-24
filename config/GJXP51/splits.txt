@@ -7130,8 +7130,34 @@ game/enemies_crex_apex.cpp:
 game/enemies_subterranean_stalkers.cpp:
 	.text       start:0x801DC458 end:0x801E0134
 
-game/enemies_csliph_ctiktok_combat.cpp:
-	.text       start:0x801E0134 end:0x801E1B98
+game/enemies_csliph_modes.cpp:
+	.text       start:0x801E0134 end:0x801E0A08
+	.rodata     start:0x802860B0 end:0x802860F8
+
+game/enemies_blower_push.cpp:
+	.text       start:0x801E0A08 end:0x801E0D1C
+	.rodata     start:0x80286284 end:0x80286294
+	.bss        start:0x8031ECAC end:0x8031ECBC
+
+game/enemies_blower_modes.cpp:
+	.text       start:0x801E0D1C end:0x801E10D0
+	.rodata     start:0x802862C0 end:0x802862CC
+
+game/enemies_ctiktok_update.cpp:
+	.text       start:0x801E10D0 end:0x801E11D0
+	.rodata     start:0x80286398 end:0x802863A0
+
+game/enemies_ctiktok_contact.cpp:
+	.text       start:0x801E11D0 end:0x801E1480
+	.rodata     start:0x802863B0 end:0x802863B8
+
+game/enemies_ctiktok_modes.cpp:
+	.text       start:0x801E1480 end:0x801E17C4
+	.rodata     start:0x802863E8 end:0x802863F4
+
+game/enemies_cghost_reappear.cpp:
+	.text       start:0x801E17C4 end:0x801E1B98
+	.rodata     start:0x802864E8 end:0x802864FC
 
 game/enemies_cghost_cyabuguard_combat.cpp:
 	.text       start:0x801E1B98 end:0x801E4414

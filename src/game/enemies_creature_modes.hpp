@@ -1,0 +1,94 @@
+#ifndef GAME_ENEMIES_CREATURE_MODES_HPP
+#define GAME_ENEMIES_CREATURE_MODES_HPP
+// Shared by the units of the Sliph, blower, TikTok and ghost enemies (0x801E0134 - 0x801E1B98).
+//
+// INFERRED: the names of the types and fields come from what the code does with them. "Blower" is the enemy whose two modes are named
+// "Suck" and "Blow" in the game's own table.
+#include "game/creature.hpp"
+
+// Pushes the player away or pulls the player near, in a cone in front of it.
+struct Blower : Creature {
+    float blowTime;                 // 1400
+    float radius;                   // 1404
+    float nearForce;                // 1408
+    float farForce;                 // 1412
+    float force;                    // 1416
+    float activeForce;              // 1420: negative to pull
+    float coneAngle;                // 1424
+};
+
+// The table pointer as a plain field, for the functions that set it.
+struct CreatureTable {
+    char pad0[608];
+    const void* table;              // 608
+    char pad612[332];
+    char byte944;                   // 944
+    char pad945[159];
+    float speedScale;               // 1104
+    float speedRate;                // 1108
+    char pad1112[80];
+    float value1192;                // 1192
+    char pad1196[204];
+    float blowTime;                 // 1400
+    float radius, nearForce, farForce, force, activeForce, coneAngle;
+};
+
+int x_rand2(int low, int high);
+
+extern "C" {
+extern char lbl_80286184[], lbl_8028616C[], lbl_80286358[], lbl_80286348[];
+extern const Property lbl_80286214, lbl_802863A0;
+extern int lbl_8031ECC0;
+extern const int lbl_802CBAB8[], lbl_802CC160[];
+extern void* lbl_802A7E1C;
+
+void* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
+ActorBase* Camera__6CLevelCFi(Level*, int);
+Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
+int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
+    Level*, Collision&, ActorBase*, int, const Vec3&, const Vec3&, float);
+float x_1oversqrt__Ff(float);
+void SetRendered__6CActorFi(Creature*, int);
+void EndFollowingParticles__6CActorFv(Creature*);
+void SetPosition__6CActorFRC7vector3(Creature*, const Vec3&);
+void fn_800CB864(Creature*, int, int, float);
+float fn_800D55A0(const ActorBase*, const Vec3&);
+void fn_800D6AB4(Creature*, float);
+CreatureTable* fn_801C3840(CreatureTable*, int, int, int);
+void fn_801C3900(CreatureTable*);
+void fn_801C4A18(Creature*, float);
+int fn_801C7148(Creature*, float);
+int fn_801C7A98(Creature*, const Vec3&);
+int fn_801C7FD0(Creature*);
+int fn_801C80E4(Creature*, void*);
+void fn_801C9414(Creature*, Creature*);
+void fn_801CB394(Creature*);
+float fn_801CC9C4(Creature*);
+bool fn_801CD7E8(Creature*);
+int fn_801CDF4C(Creature*, TextFileParser*);
+void fn_801CE4FC(Creature*, Creature*, int);
+void fn_801CE574(Creature*);
+void fn_801CEF1C(Creature*);
+void fn_801CF960(Creature*);
+void fn_801D3518(ActorTarget*, Creature*);
+void fn_801DF92C(int, int);
+void sym_CCreature_ExitRecoverMode();
+
+void fn_801E0A08(Blower*);
+void fn_801E0FC4(Blower*);
+void fn_801E0FD4(Blower*);
+void fn_801E1048(Blower*);
+void fn_801E104C(Blower*);
+void fn_801E1058(Blower*);
+void fn_801E10CC(Blower*);
+void fn_801E13B0(int, int);
+void fn_801E166C(Creature*);
+void fn_801E168C(Creature*);
+void fn_801E16D4(Creature*);
+
+// The mode as a test in two steps: is there a mode, then which one.
+inline bool HasNoMode(const Creature* self) { return self->mode == 0; }
+inline int Mode(const Creature* self) { return HasNoMode(self) ? 0 : self->mode->id; }
+}
+
+#endif
