@@ -617,7 +617,12 @@ inline bool IsType(const CTypeInfo* wanted, const CTypeInfo* type) {
     return is;
 }
 inline CPortal* CastToPortal(CActor* actor) {
-    return IsType(&lbl_802A6310, actor->TypeInfo()) ? static_cast<CPortal*>(actor) : 0;
+    CPortal* portal;
+    if (!IsType(&lbl_802A6310, actor->TypeInfo()))
+        portal = 0;
+    else
+        portal = static_cast<CPortal*>(actor);
+    return portal;
 }
 inline CPortal* ToPortal(const ActorPtr& pointer) {
     CPortal* portal = 0;

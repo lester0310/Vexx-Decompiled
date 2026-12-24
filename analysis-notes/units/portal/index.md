@@ -2,7 +2,7 @@
 unit: game/portal
 symbol: CPortal, CPortalManager, CPortalManagerHelper
 status: pending
-score: 63/71
+score: 64/71
 updated: 2026-12-23
 levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 ---
@@ -11,8 +11,8 @@ levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 
 ## Summary
 
-Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 63 functions are equal by `range_check.py` (46 EXACT, 17 CONST),
-4 are near, 4 are not written. The unit is NonMatching.
+Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 64 functions are equal by `range_check.py` (46 EXACT, 18 CONST),
+4 are near, 3 are not written. The unit is NonMatching.
 
 ## Attempts
 
@@ -30,6 +30,8 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 63 functions are equal by `r
   - `fn_800E6FFC`: `i` and `bucket` are declared once for the function (396 bytes to 100/100). A new `i` in each loop gives `bdnz`.
   - `fn_800E3290`: the last use of a register is moved up, so the order of the last assignments decides (45/59 to 53/59 + CONST).
   - `TriggerCausesDueToActorCrossing`: first form.
+  - `MoveActorThroughPortal` 283/285 + CONST: the cast needs `if (!is) portal = 0; else portal = actor;`. `?:` and
+    the reverse `if` load 0 first (276/285); `portal = actor` before the test moves the copy over the compare (279/285).
 
 ## Blockers
 
@@ -38,7 +40,7 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 63 functions are equal by `r
   Measured: 4 locals in two orders (79), sums in the call (62), `?:` inside `IsWithin` (396/388 bytes).
 - `fn_800E29F4` 1664/1656 bytes: first form, the difference was not analysed.
 - `fn_800E3998` 336/328 bytes: first forms only. The vector copies as floats need the copy constructor of `vector3`.
-- Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `MoveActorThroughPortal`, `fn_800E6AD8` (helper Render).
+- Not written: `Render__7CPortalFR7CCamera`, `fn_800E56F4`, `fn_800E6AD8` (helper Render).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.
 
