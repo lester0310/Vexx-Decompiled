@@ -22,7 +22,97 @@ struct LinkMatrix4 {
     float m[4][4];
 
     Vector Position() const { return Vector(m[3][0], m[3][1], m[3][2]); }
+    void Identity() {
+        m[0][1] = m[0][2] = m[0][3] = m[1][0] = m[1][2] = m[1][3] = m[2][0] = m[2][1] = m[2][3] = m[3][0] = m[3][1] =
+            m[3][2] = 0.0f;
+        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
+    }
+    void SetTranslation(const LinkVector3& v) {
+        m[3][0] = v.x;
+        m[3][1] = v.y;
+        m[3][2] = v.z;
+    }
+    void Translate(const LinkVector3& v) {
+        m[3][0] += v.x;
+        m[3][1] += v.y;
+        m[3][2] += v.z;
+    }
+    void PreMultiply(const LinkMatrix4& other);
+    void SetRotation(const LinkVector3& angles);
+    void RotateX(float angle);
+    void RotateY(float angle);
+    void RotateZ(float angle);
 };
+extern "C" {
+void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
+LinkMatrix4 fn_802213BC(const LinkMatrix4&, const LinkMatrix4&);         // the product
+}
+
+inline void LinkMatrix4::PreMultiply(const LinkMatrix4& other) { *this = fn_802213BC(other, *this); }
+inline void LinkMatrix4::SetRotation(const LinkVector3& angles) {
+    float sx, cx, sy, cy, sz, cz;
+    x_sincos__FfRfRf(angles.x, sx, cx);
+    x_sincos__FfRfRf(angles.y, sy, cy);
+    x_sincos__FfRfRf(angles.z, sz, cz);
+    float sxsz = sx * sz;
+    float sxcz = sx * cz;
+    m[0][0] = cy * cz + sy * sxsz;
+    m[0][1] = cx * sz;
+    m[0][2] = cy * sxsz - sy * cz;
+    m[1][0] = sy * sxcz - sz * cy;
+    m[1][1] = cx * cz;
+    m[1][2] = sy * sz + sxcz * cy;
+    m[2][0] = cx * sy;
+    m[2][1] = -sx;
+    m[2][2] = cx * cy;
+    m[0][3] = m[1][3] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;
+    m[3][3] = 1.0f;
+}
+inline void LinkMatrix4::RotateX(float angle) {
+    if (angle != 0.0f) {
+        float s, c;
+        x_sincos__FfRfRf(angle, s, c);
+        LinkMatrix4 turn;
+        turn.m[0][1] = turn.m[0][2] = turn.m[0][3] = turn.m[1][0] = turn.m[1][3] = turn.m[2][0] = turn.m[2][3] = turn.m[3][0] =
+            turn.m[3][1] = turn.m[3][2] = 0.0f;
+        turn.m[0][0] = turn.m[3][3] = 1.0f;
+        turn.m[1][1] = c;
+        turn.m[2][1] = -s;
+        turn.m[1][2] = s;
+        turn.m[2][2] = c;
+        *this = fn_802213BC(turn, *this);
+    }
+}
+inline void LinkMatrix4::RotateY(float angle) {
+    if (angle != 0.0f) {
+        float s, c;
+        x_sincos__FfRfRf(angle, s, c);
+        LinkMatrix4 turn;
+        turn.m[0][1] = turn.m[0][3] = turn.m[1][0] = turn.m[1][2] = turn.m[1][3] = turn.m[2][1] = turn.m[2][3] = turn.m[3][0] =
+            turn.m[3][1] = turn.m[3][2] = 0.0f;
+        turn.m[1][1] = turn.m[3][3] = 1.0f;
+        turn.m[0][0] = c;
+        turn.m[2][0] = s;
+        turn.m[0][2] = -s;
+        turn.m[2][2] = c;
+        *this = fn_802213BC(turn, *this);
+    }
+}
+inline void LinkMatrix4::RotateZ(float angle) {
+    if (angle != 0.0f) {
+        float s, c;
+        x_sincos__FfRfRf(angle, s, c);
+        LinkMatrix4 turn;
+        turn.m[0][2] = turn.m[0][3] = turn.m[1][2] = turn.m[1][3] = turn.m[2][0] = turn.m[2][1] = turn.m[2][3] = turn.m[3][0] =
+            turn.m[3][1] = turn.m[3][2] = 0.0f;
+        turn.m[2][2] = turn.m[3][3] = 1.0f;
+        turn.m[0][0] = c;
+        turn.m[1][0] = -s;
+        turn.m[0][1] = s;
+        turn.m[1][1] = c;
+        *this = fn_802213BC(turn, *this);
+    }
+}
 
 struct LinkColorValue {
     unsigned char r, g, b, a;
@@ -43,6 +133,13 @@ struct DebugLines {
     bool IsOn() const { return ready && enabled; }
 };
 
+class CParticle;
+// The place of a particle in a list.
+struct ParticleLinks {
+    CParticle* previous;
+    CParticle* next;
+};
+
 class CParticle {
 public:
     char unknown000[8];
@@ -56,11 +153,17 @@ public:
     char unknown03C[8];
     void* emitter;                  // 0x044
     CLevel* container;              // 0x048
-    char unknown04C[0x7C];
+    char unknown04C[0x2C];
+    LinkMatrix4 matrix;             // 0x078
+    char unknown0B8[4];
+    int unknown0BC;                 // 0x0BC
+    char unknown0C0[8];
     LinkVector3 startPosition;      // 0x0C8
     char unknown0D4[0xC];
     LinkVector3 startAngles;        // 0x0E0
-    char unknown0EC[0xD8];
+    char unknown0EC[0xC8];
+    ParticleLinks followers;        // 0x1B4
+    char unknown1BC[8];
     virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
     virtual void reserved05(); virtual void reserved06(); virtual void reserved07(); virtual void reserved08();
     virtual void reserved09(); virtual void reserved10(); virtual void reserved11(); virtual void reserved12();
@@ -68,7 +171,16 @@ public:
     virtual CActor* Owner();
 
     LinkVector3 Position() const { return position; }
+    void UnlinkFollowers();
 };
+inline void CParticle::UnlinkFollowers() {
+    if (followers.next)
+        followers.next->followers.previous = followers.previous;
+    if (followers.previous)
+        followers.previous->followers.next = followers.next;
+    followers.next = 0;
+    followers.previous = 0;
+}
 
 // What hurts an actor.
 class CDamageInfo {
@@ -684,9 +796,143 @@ void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor*
 }
 }
 
+// A pointer that becomes 0 when the object goes away.
+template <class T> class safe_ptr {
+public:
+    safe_ptr();
+    ~safe_ptr();
+    void link(T*);
+
+private:
+    T* target;
+    void* links[2];
+};
+extern "C" void fn_80226AA8(void*);
+// Where a new particle belongs.
+struct SpawnParticleVars {
+    int positionOnly;               // 0x00
+    int unknown04;                  // 0x04
+    safe_ptr<CActor> actor;         // 0x08
+    int hotPoint;                   // 0x14
+    const void* type;               // 0x18
+    int unknown1C;                  // 0x1C
+
+    SpawnParticleVars() { fn_80226AA8(this); }
+    void Clear() {
+        positionOnly = 0;
+        unknown04 = 0;
+        actor.link(0);
+        type = 0;
+        unknown1C = 0;
+    }
+};
+struct ParticleWorld {
+    char unknown0000[0x4288];
+    LinkVector3 surfaceNormal;      // 0x4288
+    char unknown4294[0x80];
+    CActor* player;                 // 0x4314
+};
 extern "C" {
 // 0x80064AF4 (2932 bytes): fn_80064AF4
-void fn_80064AF4() {
+void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
+CParticle* SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars(void* particles, const char* name, int,
+                                                                               const LinkMatrix4&, const SpawnParticleVars*);
+int CParticle_ClipToCollisionSurface(CParticle*);
+void SetIsAlive__9CParticleFi(CParticle*, int);
+
+static inline const char* ParticleNameFor(CActor* actor, const char* name) { return actor ? actor->ParticleName(name) : name; }
+static inline void GetAngles(const LinkVector3& way, float& x, float& y) {
+    float distance = x_sqrt__Ff(way.x * way.x + way.z * way.z);
+    float pitch = -x_atan2__Fff(way.y, distance);
+    float yaw = x_atan2__Fff(way.x, way.z);
+    x = pitch;
+    y = yaw;
+}
+static inline void ScaleBy(LinkVector3& v, float scale) {
+    v.x *= scale;
+    v.y *= scale;
+    v.z *= scale;
+}
+static inline Vector Way(const LinkVector3& to, const LinkVector3& from) { return Vector(to.x - from.x, to.y - from.y, to.z - from.z); }
+
+// The particle event for a particle
+void fn_80064AF4(const CParticleSpawnLinkEvent* self, CParticle* particle) {
+    CActor* owner = particle->Owner();
+    const char* name = ParticleNameFor(owner, self->particle.data);
+    if (!name || !*name)
+        return;
+    LinkMatrix4 matrix;
+    if (self->followActor) {
+        matrix = particle->matrix;
+    } else {
+        matrix.Identity();
+        matrix.Translate(particle->Position());
+    }
+    if (self->unknown30) {
+        matrix.Translate(self->offset);
+        LinkMatrix4 rotation;
+        rotation.SetRotation(self->angles);
+        matrix.PreMultiply(rotation);
+    }
+    SpawnParticleVars vars;
+    vars.Clear();
+    if (self->relationship != 1)
+        vars.actor.link(owner);
+    vars.type = fn_8009F55C(particle);
+    vars.unknown1C = particle->unknown0BC;
+    CParticle* spawned;
+    ParticleWorld* world;
+    CActor* player;
+    if ((self->options & 4) && (world = reinterpret_cast<ParticleWorld*>(particle->container), player = world->player)) {
+        if (player->removed)
+            return;
+        LinkVector3 offset;
+        LinkVector3 angles;
+        offset = Way(particle->Position(), player->position);
+        GetAngles(world->surfaceNormal, angles.x, angles.y);
+        LinkVector3& turn = angles;
+        turn.z = 0.0f;
+        if (player == player->level->player) {
+            int hotPoint = self->hotPoint;
+            spawned = SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
+                player, self->particle.data, self->relationship, 0, (self->options & 2) != 0, 1, self->followActor, offset, turn,
+                hotPoint, 0);
+        } else {
+            vars.actor.link(player);
+            vars.unknown04 = 1;
+            vars.hotPoint = -1;
+            ScaleBy(offset, 1.0f / player->scale);
+            matrix.Identity();
+            matrix.SetRotation(angles);
+            matrix.SetTranslation(offset);
+            matrix.RotateY(-Angles(player).y);
+            matrix.RotateX(-Angles(player).x);
+            matrix.RotateZ(-Angles(player).z);
+            spawned = SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars(
+                Level__9CParticle(particle)->particles, self->particle.data, 1, matrix, &vars);
+        }
+        if (spawned && CParticle_ClipToCollisionSurface(spawned))
+            spawned->UnlinkFollowers();
+    } else {
+        spawned = SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars(
+            Level__9CParticle(particle)->particles, self->particle.data, 1, matrix, &vars);
+    }
+    if (spawned) {
+        if (self->mimicSource) {
+            if (IsLoose(spawned))
+                fn_8008DB54(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
+            else
+                fn_8009AB04(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
+        }
+        if (self->addSourceVelocity) {
+            if (IsLoose(spawned))
+                fn_8008DB00(spawned, particle->velocity);
+            else
+                CParticle_AddVelocity(spawned, particle->velocity);
+        }
+    }
+    if (self->killAfter)
+        SetIsAlive__9CParticleFi(particle, 0);
 }
 }
 
@@ -698,10 +944,6 @@ struct CShakeLinkEvent : CLinkEvent {
     float edgeMagnitude;            // 0x34
     float radius;                   // 0x38
     int who;                        // 0x3C: 0 everyone in the radius, 1 the first player, 2 one player
-};
-struct ParticleWorld {
-    char unknown0000[0x4314];
-    CActor* player;                 // 0x4314
 };
 extern int lbl_802A4AB4;
 void fn_8004F234(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);

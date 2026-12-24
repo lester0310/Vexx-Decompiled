@@ -2761,6 +2761,10 @@
  ],
  "scene_particles_link_events_suite.o": [
   [
+   "CParticle_ClipToCollisionSurface",
+   "CParticle::ClipToCollisionSurface"
+  ],
+  [
    "CInstanceValueLinkEvent_Apply",
    "CInstanceValueLinkEvent::Apply"
   ],

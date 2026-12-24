@@ -223,7 +223,9 @@ public:
     LinkActorTree* actors;
     char unknownB0[0x20];
     void* paths;
-    char unknownD4[0xD0];
+    char unknownD4[0xC4];
+    CActor* player;                 // 0x198
+    char unknown19C[8];
     void* clock;
     CCalculator* calculator;
     char unknown1AC[8];
