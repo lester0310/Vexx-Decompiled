@@ -46,3 +46,4 @@ levers: [void-callee-schedule, list-accessor-form, late-inline-pragmas]
 ## Sources
 
 - PS2 names from `analysis-notes/runs/ps2-gc-function-matches.tsv`.
+- 2026-12-23 (night/matching-progress): fn_800F1674 884/888 -> 212/222. Lever: `Vector2 textSize = fn_800F1C08(self, self->font); float bottom = self->y + textSize.y;` flipped self to r31 (was r30). Remaining diffs are only .rodata offsets (unit .rodata order shifted by 4/8 bytes, e.g. missing double-pair at 0x30 in fn_800F01C4's constant layout) — not this function's code. Ruled out: `Widget* child` declared outside loop (no change).
