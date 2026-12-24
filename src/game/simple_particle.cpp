@@ -47,7 +47,163 @@ inline int Smaller(int a, int b) {
     return b;
 }
 
+// True for an angle that is worth a rotation. INFERRED: the name.
+inline int IsRotated(float angle) { return angle < -0.00001f || angle > 0.00001f; }
+
+inline vector2 Rotate2D(float x, float y, float s, float c) { return vector2(c * x - s * y, c * y + s * x); }
+
+// The rotation that turns a particle to the camera, as in CParticle::AlignCamera.
+inline void AlignCamera(matrix4& result, const matrix4& camera) {
+    result.m[0][0] = -camera.m[0][0];
+    result.m[0][1] = -camera.m[0][1];
+    result.m[0][2] = -camera.m[0][2];
+    result.m[0][3] = camera.m[0][3];
+    result.m[1][0] = camera.m[1][0];
+    result.m[1][1] = camera.m[1][1];
+    result.m[1][2] = camera.m[1][2];
+    result.m[1][3] = camera.m[1][3];
+    result.m[2][0] = -camera.m[2][0];
+    result.m[2][1] = -camera.m[2][1];
+    result.m[2][2] = -camera.m[2][2];
+    result.m[2][3] = camera.m[2][3];
+}
+
 extern "C" {
+// Draw one quad, the first with a part of the texture and the second with all of it.
+void fn_801F8364(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
+                 const vector2& rightTop, const vector2& leftTop, const vector2& first, const vector2& last);
+void fn_801F84DC(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
+                 const vector2& rightTop, const vector2& leftTop);
+
+// Draws one particle.
+void fn_8024A4C4(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def) {
+    if (!particle->m_Flags.IsSet(CParticle::IsAlive))
+        return;
+    if (self->System()->IsOutside(particle->CopyOfPosition(), particle->Scale().z * 1.4142f))
+        return;
+    ++self->m_pSystem->m_Word2776;
+    if (def->m_MinDistance != 0.0f || def->m_MaxDistance != 0.0f) {
+        vector3 away = self->m_pSystem->m_Camera.GetTranslation() - particle->CopyOfPosition();
+        float distance = away.LengthSquared();
+        if (distance < def->m_MinDistance)
+            return;
+        if (def->m_MaxDistance > 0.0f && distance > def->m_MaxDistance)
+            return;
+    }
+    float scale = particle->Scale().z;
+    float nearDistance = def->m_NearDistance;
+    float farDistance = def->m_FarDistance;
+    if (def->m_NearScale != 1.0f || def->m_FarScale != 1.0f) {
+        float range = farDistance - nearDistance;
+        if (range > 0.0f) {
+            vector3 away = self->m_pSystem->m_Camera.GetTranslation() - particle->CopyOfPosition();
+            float distance = away.Length();
+            if (distance > farDistance)
+                distance = farDistance;
+            distance -= nearDistance;
+            if (distance < 0.0f)
+                distance = 0.0f;
+            scale *= (def->m_FarScale - def->m_NearScale) * distance / range + def->m_NearScale;
+        }
+    }
+    float left, right, top, bottom;
+    if (def->m_TexAlignType == 4) {
+        left = -(scale * 0.5f);
+        right = scale * 0.5f;
+        bottom = -(scale * 0.5f);
+        top = scale * 0.5f;
+    } else {
+        switch (def->m_TexAlignType) {
+        case 4:
+        default:
+            left = -(scale * 0.5f);
+            right = scale * 0.5f;
+            bottom = -(scale * 0.5f);
+            top = scale * 0.5f;
+            break;
+        case 0:
+            left = 0.0f;
+            right = scale;
+            bottom = -scale;
+            top = 0.0f;
+            break;
+        case 1:
+            left = -(scale * 0.5f);
+            right = scale * 0.5f;
+            bottom = -scale;
+            top = 0.0f;
+            break;
+        case 2:
+            left = -scale;
+            right = 0.0f;
+            bottom = -scale;
+            top = 0.0f;
+            break;
+        case 3:
+            left = 0.0f;
+            bottom = -(scale * 0.5f);
+            top = scale * 0.5f;
+            right = scale;
+            break;
+        case 5:
+            left = -scale;
+            right = 0.0f;
+            bottom = -(scale * 0.5f);
+            top = scale * 0.5f;
+            break;
+        case 6:
+            left = 0.0f;
+            right = scale;
+            bottom = 0.0f;
+            top = scale;
+            break;
+        case 7:
+            left = -(scale * 0.5f);
+            right = scale * 0.5f;
+            bottom = 0.0f;
+            top = scale;
+            break;
+        case 8:
+            left = -scale;
+            right = 0.0f;
+            bottom = 0.0f;
+            top = scale;
+            break;
+        }
+    }
+    vector2 leftTop, leftBottom, rightTop, rightBottom;
+    if (IsRotated(particle->m_Roll)) {
+        float s = 0.0f, c = 0.0f;
+        x_sincos(particle->m_Roll, s, c);
+        leftTop = Rotate2D(left, top, s, c);
+        leftBottom = Rotate2D(left, bottom, s, c);
+        if (def->m_TexAlignType == 4) {
+            rightBottom = -leftTop;
+            rightTop = -leftBottom;
+        } else {
+            rightBottom = Rotate2D(right, bottom, s, c);
+            rightTop = Rotate2D(right, top, s, c);
+        }
+    } else {
+        leftBottom.Set(left, bottom);
+        rightBottom.Set(right, bottom);
+        rightTop.Set(right, top);
+        leftTop.Set(left, top);
+    }
+    matrix4 matrix;
+    AlignCamera(matrix, self->m_pSystem->m_Camera);
+    matrix.SetTranslation(particle->CopyOfPosition());
+    matrix.m[3][3] = 1.0f;
+    int frames = def->m_FrameShift * def->m_FrameShift;
+    if (frames > 1) {
+        const TextureRect& rect = def->m_pFrameRects[particle->m_LastTexture & (frames - 1)];
+        fn_801F8364(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop, vector2(rect.left, rect.top),
+                    vector2(rect.right, rect.bottom));
+    } else {
+        fn_801F84DC(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop);
+    }
+}
+
 // Moves one particle, and changes its size, alpha and texture.
 void fn_80249F18(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, SimpleParticleChunk* chunk) {
     float step = time - particle->m_Float64;
