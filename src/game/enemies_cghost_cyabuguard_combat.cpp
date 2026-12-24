@@ -645,15 +645,7 @@ extern "C" {
 // 0x801E3A5C (44 bytes): fn_801E3A5C
 extern "C" int fn_801E3A5C(char* self, int mode) {
     int result = 0;
-    if (mode == 6) {
-        goto set_one;
-    }
-    if (mode == 16 && self[941] != 0) {
-        goto set_one;
-    }
-    return result;
-set_one:
-    result = 1;
+    if (mode == 6 || (mode == 16 && self[941] != 0)) result = 1;
     return result;
 }
 }
