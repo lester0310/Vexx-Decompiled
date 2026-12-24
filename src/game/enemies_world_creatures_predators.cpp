@@ -361,11 +361,11 @@ void fn_801D82E0(Predator* self, float time) {
     if (self->messageTime >= 0.0f) {
         self->messageTime += time;
         if (self->messageTime >= 2.0f) {
-            self->mustTurn = 0;
             self->active = 0;
-            self->messageTime = -1.0f;
-            self->noticed = 0;
+            self->mustTurn = 0;
             self->nextNode = -1;
+            self->noticed = 0;
+            self->messageTime = -1.0f;
         }
     }
     fn_801C4A18(self, time);
@@ -421,8 +421,8 @@ void fn_801D8648(Predator* self, int, int, const char* message) {
         }
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DF0)) {
         self->asleep = 0;
-        self->chaseAsked = 1;
         self->chasing = 1;
+        self->chaseAsked = 1;
         self->forced = 1;
     } else if (!x_strcmp__FPCcT0(message, lbl_802A7DF4)) {
         self->held = 1;
@@ -480,8 +480,8 @@ const Matrix4* fn_801D883C(const Matrix4* m1, const Matrix4* m2, const Vec3& unu
     local.ClearTranslation();
     self->head = parent;
     self->head = self->head * local;
-    self->head.RotateY(-look.current.yaw);
-    self->head.PreRotateZ(-look.current.pitch);
+    RotateZ(self->head, -look.current.yaw);
+    PreRotateY(self->head, -look.current.pitch);
     return &self->head;
 }
 
@@ -490,7 +490,8 @@ void fn_801D9224(Predator* self, float time) {
     Creature* player = Player(self);
     Vec3 way(player->position.x - self->position.x, 0.0f, player->position.z - self->position.z);
     float angle = Heading(way) + 3.1415927f;
-    if (distance(x_MinAngleDiff__Fff(angle, CurrentAngles(self).y)) < enough) {
+    float turn = x_MinAngleDiff__Fff(angle, CurrentAngles(self).y);
+    if (turn < 0.0f ? -turn < enough : turn < enough) {
         self->mustTurn = 0;
         self->V76(22);
     } else {

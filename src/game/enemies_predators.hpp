@@ -110,7 +110,7 @@ NavNode* CNavData_GetNode(NavData*, int);
 NavLink* CNavData_GetLink(NavData*, int);
 const Vec3* CNavNode_Position(NavNode*);
 int CNavNode_GetConnection(NavNode*, int);
-void fn_800756FC(NavData*, int start, Creature*);
+int fn_800756FC(NavData*, int start, Creature*);
 void fn_80075C0C(NavData*, int* path, int count);
 void fn_80076604(NavData*, int goal);
 void fn_80076654(NavData*);
@@ -144,6 +144,33 @@ void fn_801D9364(Predator*, float);
 void fn_801D957C(Predator*, float);
 void fn_801D96C4(Predator*);
 void fn_801D9C6C(Creature*, float x, float z);
+}
+
+inline void RotateZ(Matrix4& matrix, float angle) {
+    Matrix4 T;
+    float S, C;
+    if (angle == 0.0f)
+        return;
+    x_sincos__FfRfRf(angle, S, C);
+    T.Identity();
+    T.M[0][0] = C;
+    T.M[1][0] = -S;
+    T.M[0][1] = S;
+    T.M[1][1] = C;
+    matrix = multiply(T, matrix);
+}
+inline void PreRotateY(Matrix4& matrix, float angle) {
+    Matrix4 T;
+    float S, C;
+    if (angle == 0.0f)
+        return;
+    x_sincos__FfRfRf(angle, S, C);
+    T.Identity();
+    T.M[0][0] = C;
+    T.M[2][0] = S;
+    T.M[0][2] = -S;
+    T.M[2][2] = C;
+    multiplyBy(&matrix, T);
 }
 
 inline int Predator::OwnNode() const { return ownNode != -1 ? ownNode : fn_800768B0(nav, position); }
