@@ -290,11 +290,15 @@ void fn_80108FE8(CActor*, int channel, float value);
 void fn_8010A25C(CActor*, int channel, float value, float minimum, float maximum);
 float fn_80102B1C(const CActor*, int channel);
 
+static inline float FromCalculator(const CLevel* level, float value, int channel) {
+    if (channel)
+        value *= level->calculator->Channel(channel);
+    return value;
+}
+
 void fn_80063A08(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target) {
     CLevel* level = target->level;
-    float value = self->change.value + (self->random != 0.0f ? x_frand__Fff(-self->random, self->random) : 0.0f);
-    if (self->calculatorChannel)
-        value *= level->calculator->channels[self->calculatorChannel];
+    float value = FromCalculator(level, self->change.value + (self->random != 0.0f ? x_frand__Fff(-self->random, self->random) : 0.0f), self->calculatorChannel);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Channel change");
     if (!target)
         return;
@@ -306,11 +310,13 @@ void fn_80063A08(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target
     }
     float scale = self->change.perSecond ? reinterpret_cast<FrameGame*>(_g_Game)->frameSeconds : 1.0f;
     switch (self->change.kind) {
-    case 0:
-        if (self->change.minimum < self->change.maximum)
-            value = Clamp(value * scale, self->change.minimum, self->change.maximum);
-        fn_8010831C(target, self->change.channel, value);
+    case 0: {
+        float limited = self->change.minimum < self->change.maximum
+                            ? Clamp(value * scale, self->change.minimum, self->change.maximum)
+                            : value;
+        fn_8010831C(target, self->change.channel, limited);
         break;
+    }
     case 1:
         if (self->change.minimum < self->change.maximum)
             fn_8010A25C(target, self->change.channel, value * scale, self->change.minimum, self->change.maximum);
@@ -363,11 +369,6 @@ void fn_80063C30(const CSpawnLinkEvent* self, CActor* spawned, CActor* source, C
 
 extern "C" {
 // 0x80063D60 (600 bytes): fn_80063D60
-static inline void Scale(LinkVector3& v, const LinkVector3& factors) {
-    v.x *= factors.x;
-    v.y *= factors.y;
-    v.z *= factors.z;
-}
 
 void fn_80063D60(const CSpawnLinkEvent* self, LinkVector3& velocity, const CActor* source, const CActor* target,
                  const CActor* spawned) {
@@ -386,14 +387,18 @@ void fn_80063D60(const CSpawnLinkEvent* self, LinkVector3& velocity, const CActo
     case 3:
         if (target && spawned) {
             LinkVector3 other = Velocity(target);
-            Scale(other, self->velocity);
+            other.x *= self->velocity.x;
+            other.y *= self->velocity.y;
+            other.z *= self->velocity.z;
             velocity += other;
         }
         break;
     case 4:
         if (target && spawned) {
             LinkVector3 other = UnscaledLocalDirection__6CActorCFRC7vector3(target, Velocity(target));
-            Scale(other, self->velocity);
+            other.x *= self->velocity.x;
+            other.y *= self->velocity.y;
+            other.z *= self->velocity.z;
             velocity += UnscaledWorldDirection__6CActorCFRC7vector3(spawned, other);
         }
         break;
@@ -414,15 +419,15 @@ void fn_80063FB8(const CSpawnLinkEvent* self, LinkVector3& angles, const CActor*
         break;
     case 1:
         break;
-    case 2:
-        angles = self->angles;
-        break;
     case 3:
         if (target) {
             angles += Angles(target);
             angles += target->addedAngles;
             angles += self->angles;
         }
+        break;
+    case 2:
+        angles = self->angles;
         break;
     }
 }
@@ -455,10 +460,14 @@ static inline const char* SpawnNickname(const CSpawnLinkEvent* self) {
     return self->nickname.IsEmpty() ? "<spawned>" : self->nickname.data;
 }
 
+static inline const char* SpawnedName(CActor* target, const char* name) {
+    return target ? target->ActorName(name) : name;
+}
+
 // The spawn event
 void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* target) {
     CActor* place = target ? target : source;
-    const char* name = target ? target->ActorName(self->actor.data) : self->actor.data;
+    const char* name = SpawnedName(target, self->actor.data);
     if (!name || !*name)
         return;
     CLevel* level = place->level;
@@ -492,8 +501,9 @@ void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* t
         if (level->camera)
             position = level->camera->position;
     }
+    const char* nickname = SpawnNickname(self);
     CActor* spawned =
-        SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, SpawnedType(target), SpawnNickname(self), self->actor.data, position, 0);
+        SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, SpawnedType(target), nickname, self->actor.data, position, 0);
     if (spawned) {
         fn_80063C30(self, spawned, source, target);
         target->ActorSpawned(spawned);
@@ -510,9 +520,17 @@ extern "C" {
 const void* fn_8009F55C(const CParticle*);
 int fn_8009D2F8(const CParticle*, LinkVector3* normal);
 
+static inline void SetAngles(CActor* actor, float x, float y, float z) {
+    LinkVector3& angles = EditAngles(actor);
+    angles.x = x;
+    angles.y = y;
+    angles.z = z;
+}
+
 // The spawn event for a particle
 void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
-    LinkVector3 position = particle->Position();
+    LinkVector3 start = particle->Position();
+    LinkVector3 position = start;
     CLevel* level = Level__9CParticle(particle);
     const char* name = self->actor.data;
     if (!name || !*name)
@@ -538,9 +556,11 @@ void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
         if (self->options & 2) {
             LinkVector3 normal;
             if (fn_8009D2F8(particle, &normal)) {
-                float pitch = x_atan2__Fff(normal.y, x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z));
+                float zero = 0.0f;
+                float length = x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z);
+                float pitch = x_atan2__Fff(normal.y, length);
                 float yaw = x_atan2__Fff(normal.x, normal.z) + 3.1415927f;
-                EditAngles(spawned) = Vector(pitch, yaw, 0.0f);
+                SetAngles(spawned, pitch, yaw, zero);
             }
         }
         NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Actor spawn(particle): %s", name);
@@ -576,15 +596,16 @@ static inline void SetVector(LinkVector3& v, float x, float y, float z) {
     v.z = z;
 }
 
+static inline void Clear(LinkVector3& v) { v.x = v.y = v.z = 0.0f; }
 void* fn_80064774(void* memory) {
     CParticleSpawnLinkEvent* self = static_cast<CParticleSpawnLinkEvent*>(memory);
     fn_80059CCC(self);
+    char* empty = m_EmptyData__Q25x_std6string;
     self->vtable = lbl_802A9698;
-    SetVector(self->offset, 0.0f, 0.0f, 0.0f);
-    SetVector(self->angles, 0.0f, 0.0f, 0.0f);
-    self->particle.data = m_EmptyData__Q25x_std6string;
-    self->nickname.data = m_EmptyData__Q25x_std6string;
-    self->hotPointName.data = m_EmptyData__Q25x_std6string;
+    self->particle.data = empty;
+    self->nickname.data = empty;
+    self->hotPointName.data = empty;
+    Clear(self->offset);
     self->unknown2C = 0;
     self->unknown30 = 0;
     self->useOffset = 0;
@@ -593,7 +614,7 @@ void* fn_80064774(void* memory) {
     self->mimicSource = 0;
     self->addSourceVelocity = 0;
     self->options = 0;
-    SetVector(self->offset, 0.0f, 0.0f, 0.0f);
+    Clear(self->offset);
     SetVector(self->angles, 0.0f, 0.0f, 0.0f);
     self->relationship = 0;
     return self;
@@ -616,7 +637,9 @@ void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor*
     CActor* original = target;
     if (!target)
         target = source;
-    const char* name = original ? original->ParticleName(self->particle.data) : self->particle.data;
+    const char* name = self->particle.data;
+    if (original)
+        name = original->ParticleName(name);
     if (!target || target->removed || !name || !*name)
         return;
     if (self->options & 1) {
@@ -630,9 +653,12 @@ void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor*
         int second = (self->options & 2) != 0;
         if (self->hotPoint == -1 && !self->hotPointName.IsEmpty())
             self->hotPoint = FindHotPointIndex__14CActorTypeInfoCFPCc(target->typeInfo, self->hotPointName.data);
+        const char* type = self->particle.data;
+        unsigned int none = 0;
+        int hotPoint = self->hotPoint;
         CParticle* particle = SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
-            target, self->particle.data, self->relationship, self->unknown2C, second, self->unknown30, self->followActor, self->offset,
-            self->angles, self->hotPoint, 0);
+            target, type, self->relationship, self->unknown2C, second, self->unknown30, self->followActor, self->offset,
+            self->angles, hotPoint, none);
         if (particle) {
             if (self->mimicSource) {
                 if (IsLoose(particle))
