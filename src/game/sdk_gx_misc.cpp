@@ -48,9 +48,9 @@ void fn_8002A62C() {
 static inline void waitTicks(u32 ticks) {
     s64 start;
     s64 now;
-    start = x_GetTimerTicks__Fv();
+    start = OSGetTime();
     do {
-        now = x_GetTimerTicks__Fv();
+        now = OSGetTime();
     } while (now - start <= ticks);
 }
 

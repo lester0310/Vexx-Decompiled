@@ -130,7 +130,7 @@ void GXClearVtxDesc(void) __asm__("fn_800297F8");
 void GXSetVtxDesc(int attribute, int type) __asm__("fn_80028DE8");
 void GXSetVtxAttrFmt(int format, int attribute, int count, int type, u8 fraction) __asm__("fn_80029844");
 void GXSetNumTexGens(u8) __asm__("fn_8002A56C");
-void GXDrawDone(void) __asm__("_InitSys");
+void AXQuit(void) __asm__("AXQuit");
 void GXAbortFrame(void) __asm__("fn_8002A688");
 void GXBegin(int primitive, int format, u16 count) __asm__("fn_8002AC4C");
 void GXSetCullMode(int) __asm__("fn_8002AED4");
@@ -183,7 +183,7 @@ void x_Init(void);
 void x_Kill(void);
 void x_SmallBlockKill(void);
 void x_SetPrintHandlers__FPFPCc_vPFPCcii_v(void (*print)(const char*), void (*printAt)(const char*, s32, s32));
-s64 x_GetTimerTicks__Fv(void);
+s64 OSGetTime(void);
 void x_sincos__FfRfRf(f32 angle, f32& sine, f32& cosine);
 void* x_memcpy(void*, const void*, s32) __asm__("x_memcpy_pointer");
 s32 QuagMain__FiPPc(s32 argc, char** argv);
@@ -605,7 +605,7 @@ xbool ENG_Activate__Fiiii(s32, s32, s32 mode, s32)
     x_printf("---------------------------------------\n");
 
     s_Initialized = 1;
-    s_StartTime = x_GetTimerTicks__Fv();
+    s_StartTime = OSGetTime();
     fn_8000601C(0, 0, ENG_XRES - 1, ENG_YRES - 1);
     fn_80005538(0, 0, ENG_XRES, ENG_YRES);
     s_FirstFrame = 1;
@@ -652,7 +652,7 @@ void fn_8000511C(void)
     xbool pressed = OSGetResetSwitchState();
     if (s_ResetPressed && !pressed && idle)
     {
-        GXDrawDone();
+        AXQuit();
         GXAbortFrame();
         fn_80005EE8();
         VISetBlack(1);
@@ -949,7 +949,7 @@ void ENG_GetResolution__FRiRi(s32& width, s32& height)
 }
 
 // 0x80006244
-s32 APP_Quitting(void)
+s32 ENG_GetPageFlipCount(void)
 {
     return s_FrameCount;
 }

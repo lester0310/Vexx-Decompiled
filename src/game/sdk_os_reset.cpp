@@ -41,8 +41,9 @@ void fn_80033578(ResetFunction* entry) {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
-// ASM EXCEPTION (docs/asm-exceptions.md): resets the console from the instruction cache
-asm void thunk_FUN_80033600(u32 code) {
+// 0x800335FC: resets the console from the instruction cache. ASM EXCEPTION (docs/asm-exceptions.md)
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void Reset(u32 code) {
     nofralloc
     b at_8003361C
 at_80033600:
@@ -88,7 +89,7 @@ void fn_8003366C(u32 code) {
     fn_80032A14();
     videoInterface[1] = 0;
     fn_80031914();
-    thunk_FUN_80033600(code << 3);
+    Reset(code << 3);
 }
 
 static inline int callReset(int final) {

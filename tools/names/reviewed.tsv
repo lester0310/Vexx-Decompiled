@@ -1,0 +1,161 @@
+# Functions that somebody looked at, for tools/names/rename.py: address and reason.
+# Such a function may get a name that the sources use already, and with --correct it may lose any name that it has now.
+0x80003350	read is a common word
+0x800048EC	wrong name corrected, see names.tsv
+0x800048F0	wrong name corrected, see names.tsv
+0x800048F8	wrong name corrected, see names.tsv
+0x80006244	wrong name corrected, see names.tsv
+0x8000A1F8	wrong name corrected, see names.tsv
+0x8000C94C	wrong name corrected, see names.tsv
+0x80017560	wrong name corrected, see names.tsv
+0x8001A2B4	wrong name corrected, see names.tsv
+0x80020A64	the sources already declare or call this function by this name
+0x80021308	the sources already declare or call this function by this name
+0x800218F4	the sources already declare or call this function by this name
+0x800219E0	the sources already declare or call this function by this name
+0x80021C04	the sources already declare or call this function by this name
+0x80021CF4	the sources already declare or call this function by this name
+0x80023E54	the sources already declare or call this function by this name
+0x80028628	the sources already declare or call this function by this name
+0x80028DE8	the sources already declare or call this function by this name
+0x800297F8	the sources already declare or call this function by this name
+0x80029844	the sources already declare or call this function by this name
+0x8002A200	the sources already declare or call this function by this name
+0x8002A28C	the sources already declare or call this function by this name
+0x8002A29C	the sources already declare or call this function by this name
+0x8002A56C	the sources already declare or call this function by this name
+0x8002A62C	the sources already declare or call this function by this name
+0x8002A688	the sources already declare or call this function by this name
+0x8002A754	the sources already declare or call this function by this name
+0x8002A80C	the sources already declare or call this function by this name
+0x8002A818	the sources already declare or call this function by this name
+0x8002A898	the sources already declare or call this function by this name
+0x8002AC4C	the sources already declare or call this function by this name
+0x8002AED4	the sources already declare or call this function by this name
+0x8002AF8C	the sources already declare or call this function by this name
+0x8002B04C	the sources already declare or call this function by this name
+0x8002B10C	the sources already declare or call this function by this name
+0x8002B150	the sources already declare or call this function by this name
+0x8002B2EC	the sources already declare or call this function by this name
+0x8002B368	the sources already declare or call this function by this name
+0x8002B3F8	the sources already declare or call this function by this name
+0x8002B630	the sources already declare or call this function by this name
+0x8002B704	the sources already declare or call this function by this name
+0x8002B76C	the sources already declare or call this function by this name
+0x8002B994	the sources already declare or call this function by this name
+0x8002B9B0	the sources already declare or call this function by this name
+0x8002BB20	the sources already declare or call this function by this name
+0x8002BCE8	the sources already declare or call this function by this name
+0x8002BCF8	the sources already declare or call this function by this name
+0x8002BD08	the sources already declare or call this function by this name
+0x8002BE88	the sources already declare or call this function by this name
+0x8002BF58	the sources already declare or call this function by this name
+0x8002BF68	the sources already declare or call this function by this name
+0x8002BF84	the sources already declare or call this function by this name
+0x8002BFAC	the sources already declare or call this function by this name
+0x8002C0F4	the sources already declare or call this function by this name
+0x8002C25C	the sources already declare or call this function by this name
+0x8002C3C4	the sources already declare or call this function by this name
+0x8002C410	the sources already declare or call this function by this name
+0x8002C658	the sources already declare or call this function by this name
+0x8002C87C	the sources already declare or call this function by this name
+0x8002CAF0	the sources already declare or call this function by this name
+0x8002CB38	the sources already declare or call this function by this name
+0x8002CE7C	the sources already declare or call this function by this name
+0x8002CED0	the sources already declare or call this function by this name
+0x8002CF18	the sources already declare or call this function by this name
+0x8002D11C	the sources already declare or call this function by this name
+0x8002DB1C	the sources already declare or call this function by this name
+0x8002DCE4	the sources already declare or call this function by this name
+0x8002DE88	the sources already declare or call this function by this name
+0x8002DF08	the sources already declare or call this function by this name
+0x8002DF8C	the sources already declare or call this function by this name
+0x8002E04C	the sources already declare or call this function by this name
+0x8002E10C	the sources already declare or call this function by this name
+0x8002E180	the sources already declare or call this function by this name
+0x8002E1F4	the sources already declare or call this function by this name
+0x8002E268	the sources already declare or call this function by this name
+0x8002E2D4	the sources already declare or call this function by this name
+0x8002E340	the sources already declare or call this function by this name
+0x8002E398	the sources already declare or call this function by this name
+0x8002E438	the sources already declare or call this function by this name
+0x8002E50C	the sources already declare or call this function by this name
+0x8002E6E8	the sources already declare or call this function by this name
+0x8002E9CC	the sources already declare or call this function by this name
+0x8002EAD0	the sources already declare or call this function by this name
+0x8002EB10	the sources already declare or call this function by this name
+0x8002EB50	the sources already declare or call this function by this name
+0x8002EBC8	the sources already declare or call this function by this name
+0x8002EC08	the sources already declare or call this function by this name
+0x8002EE64	the sources already declare or call this function by this name
+0x8002EF38	the sources already declare or call this function by this name
+0x8002F03C	the sources already declare or call this function by this name
+0x8002F078	the sources already declare or call this function by this name
+0x8002F0B8	the sources already declare or call this function by this name
+0x8002F0F4	the sources already declare or call this function by this name
+0x8002F178	the sources already declare or call this function by this name
+0x8002F294	the sources already declare or call this function by this name
+0x8002F2B8	the sources already declare or call this function by this name
+0x8002FE50	the sources already declare or call this function by this name
+0x8002FEB0	the sources already declare or call this function by this name
+0x800300A0	the sources already declare or call this function by this name
+0x8003016C	the sources already declare or call this function by this name
+0x80030390	the sources already declare or call this function by this name
+0x80031430	the sources already declare or call this function by this name
+0x80031440	the sources already declare or call this function by this name
+0x800314B0	the sources already declare or call this function by this name
+0x8003151C	the sources already declare or call this function by this name
+0x80031524	the sources already declare or call this function by this name
+0x80031534	the sources already declare or call this function by this name
+0x800317E4	the sources already declare or call this function by this name
+0x80031814	the sources already declare or call this function by this name
+0x80031A04	the sources already declare or call this function by this name
+0x80031A3C	the sources already declare or call this function by this name
+0x80031BE4	the sources already declare or call this function by this name
+0x800325F4	the sources already declare or call this function by this name
+0x80032A14	the sources already declare or call this function by this name
+0x80032A28	the sources already declare or call this function by this name
+0x80032A3C	the sources already declare or call this function by this name
+0x800335FC	wrong name corrected, see names.tsv
+0x800336B4	the sources already declare or call this function by this name
+0x80033CE8	the sources already declare or call this function by this name
+0x800344F0	the sources already declare or call this function by this name
+0x8003550C	wrong name corrected, see names.tsv
+0x800355B0	wrong name corrected, see names.tsv
+0x80035604	wrong name corrected, see names.tsv
+0x80036100	the sources already declare or call this function by this name
+0x80036200	the sources already declare or call this function by this name
+0x80036304	the sources already declare or call this function by this name
+0x80036514	the sources already declare or call this function by this name
+0x800368C0	the sources already declare or call this function by this name
+0x80036978	the sources already declare or call this function by this name
+0x80036A1C	the sources already declare or call this function by this name
+0x80038B74	the sources already declare or call this function by this name
+0x8003912C	the sources already declare or call this function by this name
+0x800395A4	the sources already declare or call this function by this name
+0x80039A6C	the sources already declare or call this function by this name
+0x8003A208	the sources already declare or call this function by this name
+0x8003A324	the sources already declare or call this function by this name
+0x8003A390	the sources already declare or call this function by this name
+0x8003A40C	the sources already declare or call this function by this name
+0x8003A47C	the sources already declare or call this function by this name
+0x8003C258	the sources already declare or call this function by this name
+0x8003CB98	the sources already declare or call this function by this name
+0x8003CD04	the sources already declare or call this function by this name
+0x8003CDE0	the sources already declare or call this function by this name
+0x8003CE60	the sources already declare or call this function by this name
+0x8003D0F0	the sources already declare or call this function by this name
+0x8003D1D8	the sources already declare or call this function by this name
+0x8003D284	the sources already declare or call this function by this name
+0x8003D4A8	the sources already declare or call this function by this name
+0x8003D7F8	the sources already declare or call this function by this name
+0x8003D81C	the sources already declare or call this function by this name
+0x8003E0A8	the sources already declare or call this function by this name
+0x8003E180	the sources already declare or call this function by this name
+0x8003E29C	the sources already declare or call this function by this name
+0x8003E2D0	the sources already declare or call this function by this name
+0x8003E394	the sources already declare or call this function by this name
+0x8003E3D4	the sources already declare or call this function by this name
+0x8003E414	the sources already declare or call this function by this name
+0x8003EA00	the sources already declare or call this function by this name
+0x8003EA40	the sources already declare or call this function by this name

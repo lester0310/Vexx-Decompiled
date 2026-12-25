@@ -79,7 +79,7 @@ int ENG_GetAlphaBlendEnable(void); // 12 B
 void VIDEO_KillModule(void); // 88 B
 xbool VIDEO_IsFieldMode(void); // 28 B
 void VIDEO_GC_EnableTextureCopyFiltering(xbool bEnable); // 32 B
-void ENG_BeginRenderMode(void); // 192 B
+void ENG_WaitForGraphicsSynch(void); // 192 B
 // Sets the gamma of the display copy (1.0, 1.7 or 2.2).
 void GC_DRAW_Clear(int clearMode); // 96 B
 void ENG_SetGlobalAlpha(float alpha); // 12 B

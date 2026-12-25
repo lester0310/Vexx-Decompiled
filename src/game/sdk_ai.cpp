@@ -263,13 +263,13 @@ void fn_8014EB64() {
         samples = ReadSampleCount();
         while (samples == audioInterface[2])
             ;
-        rise32 = x_GetTimerTicks__Fv();
+        rise32 = OSGetTime();
         audioInterface[0] = (audioInterface[0] & ~2) | 2;
         audioInterface[0] = (audioInterface[0] & ~1) | 1;
         samples = ReadSampleCount();
         while (samples == audioInterface[2])
             ;
-        rise48 = x_GetTimerTicks__Fv();
+        rise48 = OSGetTime();
         difference = rise48 - rise32;
         audioInterface[0] &= ~2;
         audioInterface[0] &= ~1;
@@ -283,7 +283,7 @@ void fn_8014EB64() {
             done = 0;
         }
     }
-    while (rise48 + wait > x_GetTimerTicks__Fv())
+    while (rise48 + wait > OSGetTime())
         ;
 }
 }

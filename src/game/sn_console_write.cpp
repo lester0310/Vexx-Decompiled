@@ -32,8 +32,9 @@ int fn_800032FC(int file, const char* pText, int length)
     return fn_800035AC(file, pText, length);
 }
 
-// 0x80003350: exit
-void fn_80003350(int code)
+// 0x80003350: a call to the host (number 4 of the debugger stub, reading a file); the other arguments stay in their registers
+// Name from the official library, identified by use; not in the PS2 symbols.
+void read(int code)
 {
     fn_800035A4(code);
 }

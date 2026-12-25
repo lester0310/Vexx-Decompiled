@@ -20,12 +20,12 @@ void x_InitTime() {
 void fn_8013ACB4() {}
 }
 
-long long x_GetTimerTicks();
+extern "C" long long OSGetTime();
 
 extern "C" long long fn_8013ACB8() {
-    return x_GetTimerTicks() & 0x00000FFFFFFFFFFFLL;
+    return OSGetTime() & 0x00000FFFFFFFFFFFLL;
 }
 
 double x_GetTime() {
-    return (x_GetTimerTicks() & 0x00000FFFFFFFFFFFLL) * g_sOneOverTimerTicksPerSecond;
+    return (OSGetTime() & 0x00000FFFFFFFFFFFLL) * g_sOneOverTimerTicksPerSecond;
 }

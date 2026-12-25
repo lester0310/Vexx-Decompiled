@@ -233,7 +233,7 @@ void* fn_8003C3E8(void*, int, u32);
 Settings* fn_80033FB4();
 int fn_80034374(int commit);
 SettingsEx* fn_80034010();
-s64 x_GetTimerTicks__Fv();
+s64 OSGetTime();
 int fn_8003C1C8(const void*, const void*, u32);
 u32 fn_8003C47C(const char*);
 char* fn_8003C4E8(char*, const char*, u32);

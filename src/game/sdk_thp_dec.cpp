@@ -44,7 +44,7 @@ struct THPFileInfo {
 typedef s16 THPCoeff;
 
 extern "C" {
-u32 Clear__17CRealTimeProfilerFv(); // PPCMfhid2
+u32 PPCMfhid2(); // PPCMfhid2
 void fn_800318AC(void*, u32);       // DCZeroRange
 void fn_80031A88(void*, void*, u32); // LCStoreData
 void fn_80031B34(u32);              // LCQueueWait
@@ -114,7 +114,7 @@ s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work) {
         goto noOutput;
     if (!work)
         goto noWork;
-    if (!(Clear__17CRealTimeProfilerFv() & 0x10000000))
+    if (!(PPCMfhid2() & 0x10000000))
         goto noLockedCache;
     if (!initialized)
         goto notInitialized;

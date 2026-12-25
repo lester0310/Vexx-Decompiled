@@ -10,13 +10,14 @@ extern "C" {
 #pragma peephole off
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads the time base
-asm s64 x_GetTimerTicks__Fv() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm s64 OSGetTime() {
     nofralloc
     mftb r3, 269
     mftb r4, 268
     mftb r5, 269
     cmpw r3, r5
-    bne x_GetTimerTicks__Fv
+    bne OSGetTime
     blr
 }
 
@@ -33,7 +34,7 @@ s64 fn_8003552C() {
     s64 time;
     s64* offset = &systemTime;
     enabled = fn_80032A14();
-    time = *offset + x_GetTimerTicks__Fv();
+    time = *offset + OSGetTime();
     fn_80032A3C(enabled);
     return time;
 }

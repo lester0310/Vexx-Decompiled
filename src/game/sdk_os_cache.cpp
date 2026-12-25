@@ -298,7 +298,7 @@ void fn_80031B4C() {
 
 // 0x80031BE4: machine check handler for the locked cache DMA
 void fn_80031BE4(u16, Context* context, ...) {
-    u32 hid2 = Clear__17CRealTimeProfilerFv();
+    u32 hid2 = PPCMfhid2();
     fn_800325F4("Machine check received\n");
     fn_800325F4("HID2 = 0x%x   SRR1 = 0x%x\n", hid2, context->srr1);
     if (!(hid2 & 0x00F00000) || !(context->srr1 & 0x00200000)) {

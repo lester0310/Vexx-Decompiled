@@ -374,7 +374,7 @@ struct ViewStatus {
     unsigned char inactive;         // 0x30
 };
 extern const char lbl_8025D464[];   // the name that stands for the level that was fingered
-const char* CShadowManager_IsCollectingShadows(CGame*);
+const char* FingeredLevelFileName__5CGameCFv(CGame*);
 int FindStandbyLevelByFileName__5CGameCFPCc(CGame*, const char*);
 ViewStatus* Player__6CLevelCFi(const CLevel*, int);
 int PlayerCount__6CLevelCFv(const CLevel*);
@@ -384,7 +384,7 @@ int fn_800442D8(CGame*);
 
 static inline const char* LevelName(const char* name) {
     if (x_stricmp__FPCcT0(name, lbl_8025D464) == 0) {
-        name = CShadowManager_IsCollectingShadows(_g_Game);
+        name = FingeredLevelFileName__5CGameCFv(_g_Game);
         if (*name == 0)
             LogWarning__5CGameFPCce(_g_Game, "Special level name %s was specified but there was no fingered level.", lbl_8025D464);
     }

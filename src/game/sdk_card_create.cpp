@@ -31,7 +31,7 @@ static void fn_8001E1F8(s32 channel, s32 result) {
     SET_ICON_SPEED(entry, 0, 1);
     card->fileInfo->offset = 0;
     card->fileInfo->block = entry->startBlock;
-    entry->time = (u32)TICKS_TO_SECONDS(x_GetTimerTicks__Fv());
+    entry->time = (u32)TICKS_TO_SECONDS(OSGetTime());
     result = fn_8001BB78(channel, callback);
     if (result < 0)
         goto error;

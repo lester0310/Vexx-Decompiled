@@ -117,7 +117,7 @@ s32 fn_8001F1CC(s32 channel, s32 number, CardStatus* status, CardCallback callba
     fn_8001EEA8(entry, status);
     if (entry->iconAddress == 0xFFFFFFFF)
         SET_ICON_SPEED(entry, 0, 1);
-    entry->time = (u32)TICKS_TO_SECONDS(x_GetTimerTicks__Fv());
+    entry->time = (u32)TICKS_TO_SECONDS(OSGetTime());
     result = fn_8001BB78(channel, callback);
     if (result < 0)
         fn_8001B308(card, result);

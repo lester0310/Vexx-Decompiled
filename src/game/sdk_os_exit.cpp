@@ -11,15 +11,17 @@ typedef void (*Destructor)();
 extern "C" {
 extern Destructor lbl_8028B1D8[];
 void fn_8001A2A0();
-void _Exit();
+void _ExitProcess();
 
-void fn_80035590() { _Exit(); }
+void fn_80035590() { _ExitProcess(); }
 
-void Exit(int) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void exit(int) {
     for (int i = 0; lbl_8028B1D8[i]; i++)
         lbl_8028B1D8[i]();
-    _Exit();
+    _ExitProcess();
 }
 
-void _Exit() { fn_8001A2A0(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void _ExitProcess() { fn_8001A2A0(); }
 }

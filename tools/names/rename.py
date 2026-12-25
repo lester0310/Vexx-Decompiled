@@ -46,6 +46,7 @@ import mangle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMES = "tools/names/names.tsv"
+REVIEWED = "tools/names/reviewed.tsv"
 SYMBOLS = "config/GJXP51/symbols.txt"
 FIXUPS = "tools/sym_fixups.json"
 OBJECTS = "build/GJXP51/src"
@@ -99,6 +100,22 @@ def read_names(path):
     return rows
 
 
+def read_reviewed(path):
+    """Addresses that somebody looked at: {address: reason}. See the header of the file."""
+    lines = path.read_text().splitlines() if path.is_file() else []
+    rows = [line.split("\t") for line in lines if line and not line.startswith("#")]
+    bad = [row for row in rows if len(row) != 2 or not re.fullmatch(r"0x[0-9A-F]{8}", row[0]) or not row[1].strip()]
+    if bad:
+        raise NameErrors("%s: every line needs an address and a reason: %s" % (path, bad[0]))
+    return dict(rows)
+
+
+def plain(name):
+    """The C++ name of a free function in the PS2 spelling: `ENG_BeginRenderMode__Fv` -> `ENG_BeginRenderMode`."""
+    m = re.fullmatch(r"([A-Za-z]\w*?)__F\w+", name)
+    return m[1] if m else safe(name)
+
+
 def safe(name):
     """The spelling for the source: the name itself, or `_` for each character C does not allow."""
     return re.sub(r"\W", "_", name)
@@ -135,7 +152,7 @@ def object_symbols(root, wanted):
     return uses
 
 
-def plan(rows, symbols, sources, fixups, limit=None, correct=False):
+def plan(rows, symbols, sources, fixups, limit=None, correct=False, reviewed=()):
     """Return {old name: new name} for the open rows, or raise NameErrors.
 
     `sources` are the texts of the source files.
@@ -153,7 +170,8 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False):
     spelled = collections.Counter(safe(r["name"]) for r in rows)
     # Names that another row takes away from their function in the same run: a swap is fine.
     leaving = {current[r["address"]] for r in rows
-               if correct and current.get(r["address"], r["name"]) != r["name"] and mangled(current[r["address"]])}
+               if correct and current.get(r["address"], r["name"]) != r["name"]
+               and (mangled(current[r["address"]]) or r["address"] in reviewed)}
     mapping, errors = {}, []
     for row in rows:
         address, name = row["address"], row["name"]
@@ -165,19 +183,44 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False):
             errors.append(where + "used for more than one function")
         elif old == name:
             continue
-        elif not UNNAMED.fullmatch(old) and not (correct and IDENTIFIER.fullmatch(old) and mangled(old) and not paired[old]):
+        elif not UNNAMED.fullmatch(old) and not (correct and IDENTIFIER.fullmatch(old)
+                                                 and (address in reviewed or mangled(old) and not paired[old])):
             errors.append(where + "symbols.txt already names it " + old)
         elif name in taken and name not in leaving:
             errors.append(where + "symbols.txt has this name at another address")
         elif paired[safe(name)] - {old}:
             errors.append(where + "sym_fixups.json uses the spelling for " + ", ".join(paired[safe(name)] - {old}))
-        elif safe(name) in words and paired[safe(name)] != {old} and name not in leaving:
+        elif safe(name) in words and paired[safe(name)] != {old} and name not in leaving and address not in reviewed:
             errors.append(where + "the sources already use this name")
         else:
             mapping[old] = name
     if errors:
         raise NameErrors("\n".join(errors))
     return dict(list(mapping.items())[:limit])
+
+
+def correct_text(text, mapping, is_source):
+    """Replace old names that are ordinary words (`Exit`): not in comments, and in other files only in quotes.
+
+    A comment that gives the address of a function is changed too (`// 0x800355B0 (84 bytes): Exit`).
+    `mapping` is {old name: (new name, address)}.
+    """
+    count = 0
+    spans = [m.span() for m in COMMENT.finditer(text)] if is_source else []
+
+    def replace(m):
+        nonlocal count
+        if m[0] not in mapping:
+            return m[0]
+        name, address = mapping[m[0]]
+        quoted = text[m.start() - 1:m.start()] in ('"', "`") and text[m.end():m.end() + 1] in ('"', "`")
+        comment = next((text[a:b] for a, b in spans if a <= m.start() < b), None)
+        if comment is not None and address.lower() not in comment.lower() or comment is None and not is_source and not quoted:
+            return m[0]
+        count += 1
+        return safe(name) if quoted or comment is not None else plain(name)
+
+    return TOKEN.sub(replace, text), count
 
 
 def rename_text(text, mapping, spell=safe):
@@ -193,7 +236,7 @@ def rename_text(text, mapping, spell=safe):
     return TOKEN.sub(replace, text), count
 
 
-def rename_fixups(fixups, mapping, uses):
+def rename_fixups(fixups, mapping, uses, corrected=()):
     """Return the new table: pairs point to the new names, and template names get their pairs."""
     unseen = sorted(old for old, name in mapping.items() if safe(name) != name and not uses.get(old))
     if unseen:
@@ -204,11 +247,20 @@ def rename_fixups(fixups, mapping, uses):
         for source, target, *flags in entries:
             stub = re.match(r"_GLOBAL_\.[ID]\.", source)  # named after the first symbol of the file
             first = source[stub.end():] if stub else source
+            spelled = re.match(r"(\w+?)(__F\w+)$", first)  # what the compiler makes of a C++ declaration `void fn_80001234()`
             if first in mapping:
-                source = (stub[0] if stub else "") + safe(mapping[first])
+                new = plain(mapping[first]) if first in corrected else safe(mapping[first])
+                source = (stub[0] if stub else "") + new
+            elif spelled and spelled[1] in mapping and target == spelled[1]:
+                new = mapping[spelled[1]]
+                source = (stub[0] if stub else "") + (plain(new) if spelled[1] in corrected else safe(new)) + spelled[2]
             target = mapping.get(target, target)
             if source != target or flags:
                 table[obj].append([source, target] + flags)
+    for old in corrected:  # a C declaration has the short name, the symbol the full one
+        name = mapping[old]
+        for obj in sorted(uses.get(old, ())) if plain(name) != name else ():
+            table.setdefault(obj, []).append([plain(name), name])
     for old, name in mapping.items():
         if safe(name) == name:
             continue
@@ -226,26 +278,30 @@ def read(path):
     return path.read_bytes().decode("utf-8", "surrogateescape")
 
 
-def run(root, rows, write=False, limit=None, exclude=(), correct=False):
+def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed=()):
     """Rename in the tree at `root`. Return (names, files, replacements)."""
     skip = {root / e for e in exclude}
     sources = {p: read(p) for p in sorted((root / "src").rglob("*")) if p.suffix in SUFFIXES and p not in skip}
     symbols = read(root / SYMBOLS)
     fixups = json.loads(read(root / FIXUPS))
-    mapping = plan(rows, symbols, sources.values(), fixups, limit, correct)
+    mapping = plan(rows, symbols, sources.values(), fixups, limit, correct, reviewed)
+    at = {name: address for address, name in functions(symbols).items()}
+    corrected = {old: (name, at[old]) for old, name in mapping.items() if not UNNAMED.fullmatch(old) and not mangled(old)}
+    direct = {old: name for old, name in mapping.items() if old not in corrected}
     uses = object_symbols(root, set(mapping)) if mapping else {}
     texts = dict(sources)
     texts.update({root / f: read(root / f) for f in OTHER_FILES})
     changed, total = {}, 0
     for path, text in texts.items():
-        new, count = rename_text(text, mapping)
-        if count:
-            changed[path], total = new, total + count
+        new, more = correct_text(text, corrected, path in sources) if corrected else (text, 0)
+        new, count = rename_text(new, direct)
+        if count + more:
+            changed[path], total = new, total + count + more
     # symbols.txt has the full name, also when it is not a C identifier.
     new, count = rename_text(symbols, mapping, spell=str)
     if count:
         changed[root / SYMBOLS], total = new, total + count
-    table = rename_fixups(fixups, mapping, uses)
+    table = rename_fixups(fixups, mapping, uses, corrected)
     if table != fixups:
         changed[root / FIXUPS] = json.dumps(table, indent=1) + "\n"
     if write:
@@ -260,13 +316,15 @@ def main():
     ap.add_argument("--limit", type=int, help="rename only the first N open rows")
     ap.add_argument("--correct", action="store_true", help="also replace a method name that symbols.txt has now by the one in the table")
     ap.add_argument("--exclude", action="append", default=[], metavar="FILE", help="source file to leave alone")
+    ap.add_argument("--reviewed", type=Path, help="addresses that may have a name that the sources use already, or replace any old name; default: " + REVIEWED)
     ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--table", type=Path, help="default: " + NAMES)
     a = ap.parse_args()
     root = a.root.resolve()
     try:
         rows = read_names(a.table or root / NAMES)
-        mapping, changed, total = run(root, rows, a.write, a.limit, a.exclude, a.correct)
+        mapping, changed, total = run(root, rows, a.write, a.limit, a.exclude, a.correct,
+                                      read_reviewed(a.reviewed or root / REVIEWED))
     except NameErrors as error:
         print("%s\nnothing was changed" % error, file=sys.stderr)
         return 1

@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x80017560: stop the mixer
-void _InitSys() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXQuit() {
     fn_800176D4();
     fn_80019D58();
     fn_80019110();

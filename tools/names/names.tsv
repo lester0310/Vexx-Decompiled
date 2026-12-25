@@ -1,7 +1,12 @@
 address	name	evidence	confidence	date	note
+0x80003350	read	INFERRED	medium	2026-12-25	library function of SN's libsn, next to write; passes its arguments to host call 4
 0x800048A0	__cvt_fp2unsigned	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x800048E8	__shr2u	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800048EC	__div2i	INFERRED	high	2026-12-25	library function; calls to it use this name; one jump to __divdi3
+0x800048F0	__shl2i	INFERRED	high	2026-12-25	library function; calls to it use this name; one jump to __ashldi3
+0x800048F8	__shr2i	INFERRED	high	2026-12-25	library function; calls to it use this name; one jump to __ashrdi3
 0x800056FC	ENG_FillZBufferArea__Fif	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 5 callees, 1 of 1 callers, 6% of 30 constants
+0x80006244	ENG_GetPageFlipCount__Fv	PS2	medium	2026-12-25	read: returns the frame counter; was APP_Quitting by mistake
 0x8000630C	ENG_GetRenderTarget__Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 16 of 16 callers
 0x80007D0C	INPUT_GetLocatorX__Fss	PS2	high	2026-12-25	matcher (vtable), strong; code: 50% of 4 constants
 0x80007F48	INPUT_ClearDebounce__Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
@@ -12,6 +17,8 @@ address	name	evidence	confidence	date	note
 0x800081D4	INPUT_RumbleResume__Fi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 3 constants
 0x80009F5C	MEMORY_UNIT_Create__FPc	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80009FAC	MEMORY_UNIT_Initialize__FPc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
+0x8000A1F8	MEMORY_UNIT_GetRequiredBlocks	INFERRED	medium	2026-12-25	read: writes the number of blocks that a save needs; was MEMORY_UNIT_GetSaveGameList, but it returns no list
+0x8000C94C	ENG_WaitForGraphicsSynch__Fv	PS2	high	2026-12-25	read: writes a token to the graphics chip and waits until it arrives; was ENG_BeginRenderMode by mistake
 0x8000D198	VRAM_UnRegister__FR8x_bitmap	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x8000D390	__ct__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x8000D3C0	__dt__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
@@ -43,7 +50,13 @@ address	name	evidence	confidence	date	note
 0x80015884	x_format__Q25x_std6stringFPCce	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 6 of 6 callers, 0% of 3 constants
 0x80015938	__pl__5x_stdFRCQ25x_std6stringPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 6 callees, 2 of 2 callers
 0x80015E00	assign__Q25x_std6stringFPCcUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 1 of 1 callers, 80% of 10 constants
+0x80017560	AXQuit	INFERRED	high	2026-12-25	library function; the shutdown calls of all AX parts; was _InitSys by mistake
+0x8001A2B4	PPCMfhid2	INFERRED	high	2026-12-25	library function; one instruction, mfhid2; was Clear__17CRealTimeProfilerFv by mistake
 0x800219BC	DVDClose	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800335FC	Reset	INFERRED	medium	2026-12-25	library function; the hardware reset of OSReset; was thunk_FUN_80033600
+0x8003550C	OSGetTime	INFERRED	high	2026-12-25	library function; the loop that reads the time base; the PS2 build has x_GetTimerTicks__Fv in its place
+0x800355B0	exit	INFERRED	high	2026-12-25	library function; was Exit
+0x80035604	_ExitProcess	INFERRED	high	2026-12-25	library function; was _Exit
 0x8003E360	__main	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003EF84	__udivdi3	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003F49C	__umoddi3	INFERRED	high	2026-12-25	library function; calls to it use this name
@@ -72,7 +85,8 @@ address	name	evidence	confidence	date	note
 0x80042CB8	DeleteStandbyLevel__5CGameFPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 4 constants
 0x80042D64	MoveLevelsToStandby__5CGameFUiUi	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80042EAC	CancelLevelLoad__5CGameFPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
-0x80043114	DeleteLevel__5CGameFP6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callers
+0x80043048	DeleteLevel__5CGameFP6CLevel	PS2	high	2026-12-25	read: the code does what the name says; 2 of 2 callees, 4 of 4 callers agree
+0x80043114	FlushMemory__5CGameFv	PS2	high	2026-12-25	read: the code does what the name says; was DeleteLevel__5CGameFP6CLevel by mistake, which is 0x80043048
 0x80043160	AdjustedUpdateTime__5CGameCFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800431B4	ShadowMaterial__5CGameCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800431BC	ShadowMesh__5CGameCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -117,6 +131,7 @@ address	name	evidence	confidence	date	note
 0x800441E8	UpdateNarrative__5CGameFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800441EC	PrepareLevelSelectionList__5CGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 66% of 3 constants
 0x8004429C	LevelDebugDisplayName__5CGameCFPCc	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800442A4	FingeredLevelFileName__5CGameCFv	PS2	high	2026-12-25	read: returns the string at 228 of CGame that 0x800442AC sets, and the callers use it as a level name; was CShadowManager::IsCollectingShadows by mistake
 0x800442D0	ReplacementFont__5CGameCFPCcPc	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800442F0	CreateDeity__5CGameFPCcPCcPCc	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80044414	MakeDeity__FPCcPCcPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees

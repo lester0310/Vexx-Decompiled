@@ -111,7 +111,7 @@ int MEMORY_UNIT_SelectActiveMemoryUnit__FiPUci(int, unsigned char*, int);
 int MEMORY_UNIT_ReleaseActiveMemoryUnit__Fv(void);
 int fn_8000A1A8(void);
 int fn_8000A1D0(void);
-int MEMORY_UNIT_GetSaveGameList(int, int*, int);
+int MEMORY_UNIT_GetRequiredBlocks(int, int*, int);
 int MEMORY_UNIT_Format__Fv(void);
 int MEMORY_UNIT_SaveGame__FiiPvPci(int, int, void*, char*, int);
 int MEMORY_UNIT_LoadGame__FiiPv(int, int, void*);
@@ -245,7 +245,7 @@ static inline int DoGetFreeBlocks(CMemoryUnitManagerData* self) {
 static inline void DoGetRequiredBlocks(CMemoryUnitManagerData* self, int saveType, int* outBlocks, int worstCase) {
     self->cmd.errorCode = 24;
     if (CMemoryUnitManager_BeginCommand(self, 8) == 1)
-        self->cmd.errorCode = MEMORY_UNIT_GetSaveGameList(saveType, outBlocks, worstCase);
+        self->cmd.errorCode = MEMORY_UNIT_GetRequiredBlocks(saveType, outBlocks, worstCase);
     self->cmd.errorCode = 0;
 }
 

@@ -281,7 +281,7 @@ void fn_80032EEC(u8, Context* context) {
         if (handler) {
             if (interrupt > 4) {
                 lbl_80320528 = interrupt;
-                lbl_80320530 = x_GetTimerTicks__Fv();
+                lbl_80320530 = OSGetTime();
                 lbl_80320524 = context->srr0;
             }
             fn_80034854();

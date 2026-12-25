@@ -127,7 +127,8 @@ int fn_8000A1D0(void)
 }
 
 // 0x8000A1F8
-int MEMORY_UNIT_GetSaveGameList(int saveType, int *pRequiredBlocks, int worstCase)
+// Name INFERRED (not recovered): describes what the code does.
+int MEMORY_UNIT_GetRequiredBlocks(int saveType, int *pRequiredBlocks, int worstCase)
 {
     return fn_8000A8A4(_gpGCNMemoryUnitManager, saveType, pRequiredBlocks, worstCase);
 }

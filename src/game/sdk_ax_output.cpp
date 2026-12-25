@@ -42,7 +42,7 @@ void fn_80018620(u32 lostCycles) {
     u8* to;
     u8* from;
     u32 i;
-    times.frameStart = x_GetTimerTicks__Fv();
+    times.frameStart = OSGetTime();
     fn_800198AC(lostCycles);
     fn_80018CEC();
     commands = fn_80017EF8();
@@ -53,18 +53,18 @@ void fn_80018620(u32 lostCycles) {
     while (fn_80020A18())
         ;
     fn_800175AC();
-    times.auxiliaryStart = x_GetTimerTicks__Fv();
+    times.auxiliaryStart = OSGetTime();
     fn_80017CA8();
-    times.auxiliaryEnd = x_GetTimerTicks__Fv();
-    times.userStart = x_GetTimerTicks__Fv();
+    times.auxiliaryEnd = OSGetTime();
+    times.userStart = OSGetTime();
     if (userCallback)
         userCallback();
-    times.userEnd = x_GetTimerTicks__Fv();
+    times.userEnd = OSGetTime();
     fn_80017F34(surround, stereo[frame]);
     frame++;
     frame &= 1;
     fn_8014E4B0((u32)stereo[frame], sizeof(stereo[0]));
-    times.frameEnd = x_GetTimerTicks__Fv();
+    times.frameEnd = OSGetTime();
     times.voiceCount = fn_800191A8();
     to = (u8*)fn_8001A218();
     if (to) {
@@ -77,7 +77,7 @@ void fn_80018620(u32 lostCycles) {
 // 0x800187A8: the audio interface wants the next frame
 void fn_800187A8() {
     if (dspState == DSP_WAITS)
-        lateTime = x_GetTimerTicks__Fv();
+        lateTime = OSGetTime();
     if (dspState == DSP_FINISHED) {
         dspState = DSP_WAITS;
         fn_80018620(0);
@@ -94,7 +94,7 @@ void fn_80018810(void*) { isReady = 1; }
 void fn_8001881C(void*) {
     if (dspState == DSP_LATE) {
         dspState = DSP_WAITS;
-        fn_80018620((u32)(x_GetTimerTicks__Fv() - lateTime) / 4);
+        fn_80018620((u32)(OSGetTime() - lateTime) / 4);
     } else {
         dspState = DSP_FINISHED;
     }

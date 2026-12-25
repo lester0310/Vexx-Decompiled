@@ -32,7 +32,7 @@ int fn_80034894();
 void fn_80034D38();
 void fn_8003217C(Context*);
 void fn_80032280(Context*);
-long long x_GetTimerTicks__Fv();
+long long OSGetTime();
 
 extern volatile unsigned lbl_80320524;           // where the last interrupt came
 extern volatile short lbl_80320528;              // its number
@@ -87,7 +87,7 @@ void fn_800327BC(unsigned char error, Context* context, unsigned dsisr, unsigned
     fn_800325F4("\n");
     fn_80032280(context);
     fn_800325F4("\nDSISR = 0x%08x                   DAR  = 0x%08x\n", dsisr, dar);
-    fn_800325F4("TB = 0x%016llx\n", x_GetTimerTicks__Fv());
+    fn_800325F4("TB = 0x%016llx\n", OSGetTime());
     switch (error) {
     case 2:
         fn_800325F4("\nInstruction at 0x%x (read from SRR0) attempted to access invalid address 0x%x (read from DAR)\n",

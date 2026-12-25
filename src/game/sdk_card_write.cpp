@@ -27,7 +27,7 @@ static void fn_8001E9C0(s32 channel, s32 result) {
     if (file->length <= 0) {
         dir = fn_8001B9D8(card);
         entry = &dir[file->number];
-        entry->time = (u32)TICKS_TO_SECONDS(x_GetTimerTicks__Fv());
+        entry->time = (u32)TICKS_TO_SECONDS(OSGetTime());
         callback = card->apiCallback;
         card->apiCallback = 0;
         result = fn_8001BB78(channel, callback);

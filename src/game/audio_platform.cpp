@@ -254,7 +254,7 @@ void fn_8024E54C(AudioTime*, int milliseconds);
 
 void* fn_800312B8(int, unsigned int);    // OSAllocFromHeap
 void fn_800313B4(int, void*);            // OSFreeToHeap
-void _InitSys();
+void AXQuit();
 void fn_80017EE4(void (*)(void*, void*), void*);  // AXRegisterAuxACallback
 void fn_8001860C(int);                   // AXSetMode
 int fn_8015070C(Reverb*);        // starts the reverb
@@ -739,7 +739,7 @@ inline int fn_8014D410(int) {
             lbl_802A68C8 = 0;
         }
         fn_80150A44();
-        _InitSys();
+        AXQuit();
     }
     return result;
 }

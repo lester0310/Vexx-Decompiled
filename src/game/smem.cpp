@@ -35,7 +35,7 @@ extern char* _s_StackTop;
 extern "C" {
 void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
 void __dt__8CPosTypeFv(void* memory);                              // operator delete[]
-void ENG_BeginRenderMode();
+void ENG_WaitForGraphicsSynch();
 }
 
 void InitializeSection() {
@@ -93,8 +93,8 @@ extern "C" void SMEM_KillModule__Fv() {
 
 void SMEM_Toggle() {
     if (lbl_802E792C != lbl_802E7928) {
-        ENG_BeginRenderMode();
-        ENG_BeginRenderMode();
+        ENG_WaitForGraphicsSynch();
+        ENG_WaitForGraphicsSynch();
         __dt__8CPosTypeFv(lbl_8029CAFC[0]);
         __dt__8CPosTypeFv(lbl_8029CAFC[1]);
         lbl_8029CAFC[0] = allocate(lbl_802E792C);

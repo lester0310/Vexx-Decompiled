@@ -73,7 +73,8 @@ at_8001A2A4:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads HID2
-asm u32 Clear__17CRealTimeProfilerFv() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 PPCMfhid2() {
     nofralloc
     mfspr r3, 920
     blr

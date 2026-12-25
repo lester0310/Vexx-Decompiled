@@ -26,7 +26,7 @@ extern RenderMode lbl_802A169C; // MPAL
 extern RenderMode lbl_802A1840; // PAL
 extern RenderMode lbl_802A19E4; // EURGB60
 u32 fn_8003A5BC();
-u32 Clear__17CRealTimeProfilerFv(); // reads HID2
+u32 PPCMfhid2(); // reads HID2
 void GXInitTexCacheRegion(GxTextureRegion* region, u8 wide, u32 evenAddress, int evenSize, u32 oddAddress, int oddSize);
 void GXInitTlutRegion(GxPaletteRegion* region, u32 address, int size);
 void __GXSetTmemConfig(int layout);
@@ -155,7 +155,7 @@ GxFifo* GXInit(void* base, u32 size) {
     GXSetCPUFifo(&mainFifo);
     GXSetGPFifo(&mainFifo);
     __GXPEInit();
-    hid2 = Clear__17CRealTimeProfilerFv();
+    hid2 = PPCMfhid2();
     PPCMtwpar(0x0C008000);
     PPCMthid2(hid2 | 0x40000000);
     gx->generalMode = 0;

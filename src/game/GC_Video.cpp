@@ -281,7 +281,7 @@ void VIDEO_GC_EnableTextureCopyFiltering(xbool bEnable)
         s_bClearEFB = 1;
 }
 
-void ENG_BeginRenderMode(void)
+void ENG_WaitForGraphicsSynch(void)
 {
     void *readPtr;
     void *writePtr;

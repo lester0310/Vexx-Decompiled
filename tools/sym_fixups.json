@@ -1616,6 +1616,10 @@
   [
    "Has__20CActorList_7CRegion_FPC7CRegion",
    "Has__20CActorList<7CRegion>FPC7CRegion"
+  ],
+  [
+   "ENG_WaitForGraphicsSynch",
+   "ENG_WaitForGraphicsSynch__Fv"
   ]
  ],
  "ps2_material_and_shadow_managers.o": [
@@ -6920,10 +6924,6 @@
    "CGame::UpdateLoadingScreen"
   ],
   [
-   "IsCollectingShadows__14CShadowManager",
-   "CShadowManager::IsCollectingShadows"
-  ],
-  [
    "__dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv",
    "__dt__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
   ],
@@ -6974,6 +6974,14 @@
   [
    "pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv",
    "pop_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
+  ],
+  [
+   "ENG_GetPageFlipCount",
+   "ENG_GetPageFlipCount__Fv"
+  ],
+  [
+   "ENG_WaitForGraphicsSynch",
+   "ENG_WaitForGraphicsSynch__Fv"
   ]
  ],
  "fn_8015d264.o": [
@@ -7118,10 +7126,6 @@
   [
    "CActor_IdText",
    "CActor::IdText"
-  ],
-  [
-   "CShadowManager_IsCollectingShadows",
-   "CShadowManager::IsCollectingShadows"
   ],
   [
    "CParticle_AddVelocity",
@@ -11398,76 +11402,6 @@
    "__ct__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FRCQ25x_std28allocator<P14CLevelFragment>"
   ]
  ],
- "sdk_os_alarm.o": [
-  [
-   "__div2i",
-   "thunk_FUN_8003e414"
-  ]
- ],
- "sdk_os_reset_switch.o": [
-  [
-   "__div2i",
-   "thunk_FUN_8003e414"
-  ]
- ],
- "sdk_pad.o": [
-  [
-   "__shr2i",
-   "thunk_FUN_8003e3d4"
-  ]
- ],
- "sdk_vi.o": [
-  [
-   "__shl2i",
-   "thunk_FUN_8003e394"
-  ]
- ],
- "sdk_thp_audio.o": [
-  [
-   "__shl2i",
-   "thunk_FUN_8003e394"
-  ],
-  [
-   "__shr2i",
-   "thunk_FUN_8003e3d4"
-  ]
- ],
- "sdk_card_check.o": [
-  [
-   "__shr2i",
-   "thunk_FUN_8003e3d4"
-  ]
- ],
- "sdk_card_format.o": [
-  [
-   "__shr2i",
-   "thunk_FUN_8003e3d4"
-  ]
- ],
- "sdk_card_create.o": [
-  [
-   "__div2i",
-   "thunk_FUN_8003e414"
-  ]
- ],
- "sdk_card_write.o": [
-  [
-   "__div2i",
-   "thunk_FUN_8003e414"
-  ]
- ],
- "sdk_card_stat.o": [
-  [
-   "__div2i",
-   "thunk_FUN_8003e414"
-  ]
- ],
- "sdk_exi.o": [
-  [
-   "__div2i",
-   "thunk_FUN_8003e414"
-  ]
- ],
  "fog.o": [
   [
    "ColorFromRGB__C4CFog",
@@ -11643,6 +11577,10 @@
    ".stripped",
    "",
    "stripped"
+  ],
+  [
+   "ENG_GetPageFlipCount",
+   "ENG_GetPageFlipCount__Fv"
   ]
  ],
  "crt_exception.o": [
@@ -14592,6 +14530,10 @@
   [
    "__dt__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__Fv",
    "__dt__Q25x_std64vector<15CDeferredClient,Q25x_std28allocator<15CDeferredClient>>Fv"
+  ],
+  [
+   "ENG_GetPageFlipCount",
+   "ENG_GetPageFlipCount__Fv"
   ]
  ],
  "render_grids.o": [
@@ -15709,10 +15651,6 @@
   [
    "CActorInstanceValues_ResetValues",
    "CActorInstanceValues::ResetValues"
-  ],
-  [
-   "CShadowManager_IsCollectingShadows",
-   "CShadowManager::IsCollectingShadows"
   ]
  ],
  "basic_physics.o": [
@@ -21239,10 +21177,6 @@
    "CActor::IdText"
   ],
   [
-   "CShadowManager_IsCollectingShadows",
-   "CShadowManager::IsCollectingShadows"
-  ],
-  [
    "CControllerLinkCause_ConditionIsTrue",
    "CControllerLinkCause::ConditionIsTrue"
   ],
@@ -21291,10 +21225,6 @@
   [
    "CActor_IdText",
    "CActor::IdText"
-  ],
-  [
-   "CShadowManager_IsCollectingShadows",
-   "CShadowManager::IsCollectingShadows"
   ]
  ],
  "link_events_front.o": [
@@ -27573,6 +27503,30 @@
   [
    "LedgeShimmyExit__13CPlayerObjectR6CActor",
    "LedgeShimmyExit__13CPlayerObjectFR6CActor"
+  ]
+ ],
+ "platform_boot_hardware_init_suite.o": [
+  [
+   "ENG_GetPageFlipCount",
+   "ENG_GetPageFlipCount__Fv"
+  ]
+ ],
+ "GC_Video.o": [
+  [
+   "ENG_WaitForGraphicsSynch",
+   "ENG_WaitForGraphicsSynch__Fv"
+  ]
+ ],
+ "platform_gc_video_vram_suite.o": [
+  [
+   "ENG_WaitForGraphicsSynch",
+   "ENG_WaitForGraphicsSynch__Fv"
+  ]
+ ],
+ "smem.o": [
+  [
+   "ENG_WaitForGraphicsSynch",
+   "ENG_WaitForGraphicsSynch__Fv"
   ]
  ]
 }

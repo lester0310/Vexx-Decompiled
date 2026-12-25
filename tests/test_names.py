@@ -89,6 +89,13 @@ class Plan(unittest.TestCase):
         plain = SYMBOLS.replace("Known__6CActorFv", "memset")
         self.refused("already names it", rows, symbols=plain, correct=True)
 
+    def test_a_reviewed_function(self):
+        plain = SYMBOLS.replace("Known__6CActorFv", "Exit")
+        rows = [row("0x80000010", "Taken"), row("0x80000030", "exit")]
+        mapping = rename.plan(rows, plain, ["Taken(); exit();"], {}, correct=True, reviewed={"0x80000010": "x", "0x80000030": "x"})
+        self.assertEqual(mapping, {"fn_80000010": "Taken", "Exit": "exit"})
+        self.refused("already names it", rows[1:], symbols=plain, correct=True)
+
     def test_two_functions_can_swap_their_names(self):
         symbols = SYMBOLS.replace("fn_80000010", "Stop__6CActorFv")
         rows = [row("0x80000010", "Known__6CActorFv"), row("0x80000030", "Stop__6CActorFv")]
@@ -116,6 +123,19 @@ class Texts(unittest.TestCase):
         self.assertEqual(
             rename.rename_text(text, self.MAP),
             ('A__1BFv(); "game/fn_80000010" fn_80000010.o fn_80000010x my_fn_80000010 f_i___Fv;', 2))
+
+    def test_correcting_a_common_word(self):
+        table = {"Exit": ("Leave__Fv", "0x80000030")}
+        source = '// 0x80000030: Exit\n// Exit of a state\nvoid Exit(); int a asm("Exit");'
+        self.assertEqual(rename.correct_text(source, table, True)[0],
+                         '// 0x80000030: Leave__Fv\n// Exit of a state\nvoid Leave(); int a asm("Leave__Fv");')
+        self.assertEqual(rename.correct_text('"""Exit status"""\n"Exit": 28, `Exit`', table, False)[0],
+                         '"""Exit status"""\n"Leave__Fv": 28, `Leave__Fv`')
+
+    def test_fixups_of_a_cpp_declaration(self):
+        fixups = {"a.o": [["fn_80000010__Fv", "fn_80000010"], ["Exit__Fv", "Exit"]]}
+        table = rename.rename_fixups(fixups, {"fn_80000010": "Flush", "Exit": "Leave__Fv"}, {"Exit": {"b.o"}}, {"Exit": 0})
+        self.assertEqual(table, {"b.o": [["Leave", "Leave__Fv"]], "a.o": [["Flush__Fv", "Flush"]]})
 
     def test_fixups(self):
         table = {

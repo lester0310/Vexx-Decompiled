@@ -232,7 +232,7 @@ int fn_80025D28(s32 channel) {
             probeStartTime[channel] = 0;
         }
         if (status & 0x1000) {
-            time = (s32)(TICKS_TO_MILLISECONDS(x_GetTimerTicks__Fv()) / 100) + 1;
+            time = (s32)(TICKS_TO_MILLISECONDS(OSGetTime()) / 100) + 1;
             if (probeStartTime[channel] == 0)
                 probeStartTime[channel] = time;
             if (time - probeStartTime[channel] < 3)

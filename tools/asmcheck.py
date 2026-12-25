@@ -126,13 +126,13 @@ ASM_EXCEPTIONS = {
         "fn_80035694": 4,
     },
     "src/game/sdk_os_reset.cpp": {
-        "thunk_FUN_80033600": 28,
+        "Reset": 28,
     },
     "src/game/sdk_os_sync.cpp": {
         "fn_8003468C": 8,
     },
     "src/game/sdk_os_time.cpp": {
-        "x_GetTimerTicks__Fv": 6,
+        "OSGetTime": 6,
         "fn_80035524": 2,
     },
     "src/game/sdk_ppc.cpp": {
@@ -145,7 +145,7 @@ ASM_EXCEPTIONS = {
         "fn_8001A290": 2,
         "fn_8001A298": 2,
         "fn_8001A2A0": 5,
-        "Clear__17CRealTimeProfilerFv": 2,
+        "PPCMfhid2": 2,
         "PPCMthid2": 2,
         "fn_8001A2C4": 3,
         "PPCMtwpar": 2,
@@ -156,10 +156,10 @@ ASM_EXCEPTIONS = {
     "src/game/sn_runtime_helpers.cpp": {
         "__cvt_fp2unsigned": 18,
         "__shr2u": 1,
-        "thunk_FUN_8003e414": 1,
-        "thunk_FUN_8003e394": 1,
+        "__div2i": 1,
+        "__shl2i": 1,
         "fn_800048F4": 1,
-        "thunk_FUN_8003e3d4": 1,
+        "__shr2i": 1,
         "fn_800048FC": 1,
         "fn_80004900": 1,
     },

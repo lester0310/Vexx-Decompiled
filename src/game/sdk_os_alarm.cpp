@@ -13,14 +13,14 @@ void fn_8001A278(unsigned);
 unsigned fn_8001A280();
 void fn_8001A288(unsigned);
 void fn_8001A298();
-unsigned Clear__17CRealTimeProfilerFv();
+unsigned PPCMfhid2();
 void PPCMthid2(unsigned);
 void fn_80031914();
 extern volatile unsigned discInterface[16] : 0xCC006000;
 
 // 0x80030B14 (56 bytes): fn_80030B14
 void fn_80030B14() {
-    PPCMthid2(Clear__17CRealTimeProfilerFv() | 0xa0000000u);
+    PPCMthid2(PPCMfhid2() | 0xa0000000u);
     fn_80031914();
     __sync();
     // ASM EXCEPTION (docs/asm-exceptions.md): clears GQR0

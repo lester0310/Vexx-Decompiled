@@ -255,7 +255,7 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const
 int ParseProperty__10CLinkEventFR15CTextFileParser(void* event, CTextFileParser*);                          // CLinkEvent::ParseProperty
 void __ct__10CLinkEventFv(void* event);                                           // CLinkEvent::CLinkEvent
 const char* CActor_IdText(const CActor*);
-const char* CShadowManager_IsCollectingShadows(CGame*);
+const char* FingeredLevelFileName__5CGameCFv(CGame*);
 CLevel* FindLevelByFileName__5CGameCFPCc(const CGame*, const char*);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const void*, const char*);
 LinkVector3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
@@ -328,7 +328,7 @@ DEFINE_TYPE_TEST(IsWidget, lbl_802A633C)
 inline const char* LevelName(const char* text) {
     const char* name = text;
     if (x_stricmp__FPCcT0(name, lbl_8026073C) == 0) {
-        name = CShadowManager_IsCollectingShadows(_g_Game);
+        name = FingeredLevelFileName__5CGameCFv(_g_Game);
         if (!*name)
             LogWarning__5CGameFPCce(_g_Game, lbl_8025D4E4, lbl_8026073C);
     }

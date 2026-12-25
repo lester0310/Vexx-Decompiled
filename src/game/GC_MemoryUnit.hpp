@@ -30,7 +30,7 @@ int MEMORY_UNIT_SelectActiveMemoryUnit__FiPUci(int unitId, unsigned char *buf, i
 int MEMORY_UNIT_ReleaseActiveMemoryUnit__Fv(void);
 int fn_8000A1A8(void);
 int fn_8000A1D0(void);
-int MEMORY_UNIT_GetSaveGameList(int saveType, int *pRequiredBlocks, int worstCase);
+int MEMORY_UNIT_GetRequiredBlocks(int saveType, int *pRequiredBlocks, int worstCase);
 int MEMORY_UNIT_Format__Fv(void);
 int MEMORY_UNIT_SaveGame__FiiPvPci(int type, int offset, void *data, char *browserInfo, int breakOffset);
 int MEMORY_UNIT_LoadGame__FiiPv(int type, int offset, void *data);

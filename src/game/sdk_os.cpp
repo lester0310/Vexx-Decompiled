@@ -197,7 +197,7 @@ void fn_80030390() {
     fn_80033E80();
     fn_80034710();
     fn_8003153C();
-    PPCMthid2(Clear__17CRealTimeProfilerFv() & 0xBFFFFFFF);
+    PPCMthid2(PPCMfhid2() & 0xBFFFFFFF);
     if ((lbl_803204B8->consoleType & CONSOLE_DEVELOPMENT) != 0)
         lbl_803204B8->consoleType = CONSOLE_HARDWARE1;
     else

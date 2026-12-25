@@ -55,21 +55,23 @@ asm(
 );
 
 // 0x800048EC, __div2i: signed 64-bit a / b (libgcc __divdi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl thunk_FUN_8003e414\n"
-    ".type thunk_FUN_8003e414,@function\n"
-    "thunk_FUN_8003e414:\n"
+    ".globl __div2i\n"
+    ".type __div2i,@function\n"
+    "__div2i:\n"
     "b fn_8003E414\n"
-    ".size thunk_FUN_8003e414,.-thunk_FUN_8003e414\n"
+    ".size __div2i,.-__div2i\n"
 );
 
 // 0x800048F0, __shl2i: 64-bit value << shift (libgcc __ashldi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl thunk_FUN_8003e394\n"
-    ".type thunk_FUN_8003e394,@function\n"
-    "thunk_FUN_8003e394:\n"
+    ".globl __shl2i\n"
+    ".type __shl2i,@function\n"
+    "__shl2i:\n"
     "b fn_8003E394\n"
-    ".size thunk_FUN_8003e394,.-thunk_FUN_8003e394\n"
+    ".size __shl2i,.-__shl2i\n"
 );
 
 // 0x800048F4, __mod2i: signed 64-bit a % b (libgcc __moddi3)
@@ -82,12 +84,13 @@ asm(
 );
 
 // 0x800048F8, __shr2i: signed 64-bit value >> shift (libgcc __ashrdi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl thunk_FUN_8003e3d4\n"
-    ".type thunk_FUN_8003e3d4,@function\n"
-    "thunk_FUN_8003e3d4:\n"
+    ".globl __shr2i\n"
+    ".type __shr2i,@function\n"
+    "__shr2i:\n"
     "b fn_8003E3D4\n"
-    ".size thunk_FUN_8003e3d4,.-thunk_FUN_8003e3d4\n"
+    ".size __shr2i,.-__shr2i\n"
 );
 
 // 0x800048FC, __div2u: unsigned 64-bit a / b (libgcc __udivdi3)

@@ -314,7 +314,7 @@ int x_sprintf__FPcPCce(char*, const char*, ...);
 void Fatal__FPCce(const char*, ...);
 double x_GetTime__Fv();
 float x_ModAngle__Ff(float);
-void ENG_BeginRenderMode();
+void ENG_WaitForGraphicsSynch();
 void AAA_AudioDriverTick();
 String* __as__Q25x_std6stringFPCc(String*, const char*);
 int ReportSeriousError__5CGameFPCce(Game*, const char*, ...);
@@ -895,7 +895,7 @@ extern "C" {
 
 // CLevel::Reset: empties the level and gives it new managers
 void Reset__6CLevelFv(LevelObject* level) {
-    ENG_BeginRenderMode();
+    ENG_WaitForGraphicsSynch();
     lbl_802A629C->V7();
 
     level->nameId = 0;
@@ -1097,7 +1097,7 @@ void Load__6CLevelFPCc(Level* level, const char* name) {
 
 // CLevel::Reload: empties the level and, if asked, loads its file again; particles and pre-cached files stay
 void Reload__6CLevelFv(Level* level, int load) {
-    ENG_BeginRenderMode();
+    ENG_WaitForGraphicsSynch();
     CActor* collision = 0;
     String name(level->fileName);
     Particles* particles = level->particles;
@@ -1305,7 +1305,7 @@ void SetupActors__6CLevelFv(Level* level) {
 }
 // CLevel::~CLevel
 LevelObject::~LevelObject() {
-    ENG_BeginRenderMode();
+    ENG_WaitForGraphicsSynch();
     RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventFP6CLevel(reinterpret_cast<Level*>(this));
     if (!(CLevel_Flags(reinterpret_cast<Level*>(this)) & 2))
         CLevel_StopPostProcessing(_s_pPostProcessing__15CPostProcessing);

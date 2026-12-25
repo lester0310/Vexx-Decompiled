@@ -61,7 +61,7 @@ s32 fn_8001D704(s32 channel, u16 encoding, CardCallback callback) {
     *(u32*)&id->serial[20] = settings->counterBias;
     *(u32*)&id->serial[24] = settings->language;
     fn_80034374(0);
-    random = time = x_GetTimerTicks__Fv();
+    random = time = OSGetTime();
     settingsEx = fn_80034010();
     for (i = 0; i < 12; i++) {
         random = (random * 1103515245 + 12345) >> 16;

@@ -97,9 +97,9 @@ Game code still needs approval function by function.
 | `sdk_os_memory` | `fn_800333C0` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
 | `sdk_os_memory` | `fn_80033440` | 6 of 6 | `mtsrr0`, `mfmsr`, `mtsrr1`, `rfi` |
 | `sdk_os_reboot` | `fn_80035694` | 4 of 16 | `sync`, `isync` |
-| `sdk_os_reset` | `thunk_FUN_80033600` | 28 of 28 | `mfspr`, `mtspr`, `isync`, `sync`, `mftb` |
+| `sdk_os_reset` | `Reset` | 28 of 28 | `mfspr`, `mtspr`, `isync`, `sync`, `mftb` |
 | `sdk_os_sync` | `fn_8003468C` | 8 of 8 | `mfspr`, `mtspr`, `isync`, `sync`, `rfi` |
-| `sdk_os_time` | `x_GetTimerTicks__Fv` | 6 of 6 | `mftb` |
+| `sdk_os_time` | `OSGetTime` | 6 of 6 | `mftb` |
 | `sdk_os_time` | `fn_80035524` | 2 of 2 | `mftb` |
 | `sdk_ppc` | `fn_8001A260` | 2 of 2 | `mfmsr` |
 | `sdk_ppc` | `fn_8001A268` | 2 of 2 | `mtmsr` |
@@ -110,7 +110,7 @@ Game code still needs approval function by function.
 | `sdk_ppc` | `fn_8001A290` | 2 of 2 | `mtdec` |
 | `sdk_ppc` | `fn_8001A298` | 2 of 2 | `sc` |
 | `sdk_ppc` | `fn_8001A2A0` | 5 of 5 | `sync` |
-| `sdk_ppc` | `Clear__17CRealTimeProfilerFv` | 2 of 2 | `mfspr` |
+| `sdk_ppc` | `PPCMfhid2` | 2 of 2 | `mfspr` |
 | `sdk_ppc` | `PPCMthid2` | 2 of 2 | `mtspr` |
 | `sdk_ppc` | `fn_8001A2C4` | 3 of 3 | `sync`, `mfspr` |
 | `sdk_ppc` | `PPCMtwpar` | 2 of 2 | `mtspr` |
@@ -193,10 +193,10 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 |---|---|---:|---|
 | `__cvt_fp2unsigned` | `__cvt_fp2unsigned` | 18 | separate `addi` for the constant's address; six SN compilers all fold it into the `lfd` |
 | `__shr2u` | `__shr2u` | 1 | a lone jump into libgcc; the compilers make a call with a frame |
-| `thunk_FUN_8003e414` | `__div2i` | 1 | the same |
-| `thunk_FUN_8003e394` | `__shl2i` | 1 | the same |
+| `__div2i` | `__div2i` | 1 | the same |
+| `__shl2i` | `__shl2i` | 1 | the same |
 | `fn_800048F4` | `__mod2i` | 1 | the same |
-| `thunk_FUN_8003e3d4` | `__shr2i` | 1 | the same |
+| `__shr2i` | `__shr2i` | 1 | the same |
 | `fn_800048FC` | `__div2u` | 1 | the same |
 | `fn_80004900` | `__mod2u` | 1 | the same |
 

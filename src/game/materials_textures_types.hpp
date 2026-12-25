@@ -35,7 +35,7 @@ void* x_memcpy(void* to, const void* from, int size) __asm__("x_memcpy_pointer")
 int SMEM_StackPushMarker() __asm__("SMEM_StackPushMarker__Fv");
 void* SMEM_StackAlloc(int size) __asm__("SMEM_StackAlloc__Fi");
 void SMEM_StackPopToMarker() __asm__("SMEM_StackPopToMarker__Fv");
-int GetFrameCounter() __asm__("APP_Quitting");
+int GetFrameCounter() __asm__("ENG_GetPageFlipCount__Fv");
 extern "C" void* fn_8003C3E8(void* to, int value, int size, ...);     // memset
 void* operator new[](uint size);
 

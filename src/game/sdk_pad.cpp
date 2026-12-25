@@ -52,7 +52,7 @@ extern unsigned char resetSetting : 0x800030E3;
 int fn_80032A14();
 int fn_80032A3C(int);
 void fn_80033578(ResetFunction* function);
-long long x_GetTimerTicks__Fv();
+long long OSGetTime();
 void fn_800345E0(s32 channel, unsigned short id);
 void fn_80032094(Context*);
 void fn_8003225C(Context*);
@@ -309,7 +309,7 @@ int fn_80036304() {
         fn_80036A1C(lbl_803205A8);
     lbl_80320580 = 1;
     if (lbl_803205B8) {
-        long long time = x_GetTimerTicks__Fv();
+        long long time = OSGetTime();
         wirelessFixMode = ((time & 0xFFFF) + (time >> 16 & 0xFFFF) + (time >> 32 & 0xFFFF) + (time >> 48 & 0xFFFF)) & 0x3FFF;
         lbl_8032058C = ALL_CHANNELS;
     }
