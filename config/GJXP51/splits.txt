@@ -640,6 +640,8 @@ game/game_controllers.cpp:
 
 game/save_files_front.cpp:
 	.text       start:0x80044A4C end:0x80045EFC
+	.rodata     start:0x80259A5C end:0x80259C80
+	.data       start:0x802A4A30 end:0x802A4A50
 
 game/history.cpp:
 	.text       start:0x80045EFC end:0x80046F80
