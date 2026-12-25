@@ -1281,7 +1281,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
         return;
     if (_g_Game->soundManager->enabled != 1)
         return;
-    for (; !self->sounds.atEnd(sound);) {
+    while (sound != self->sounds.end()) {
         switch (sound->state) {
         case CSoundList::StateTooFar:
             if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
@@ -1290,6 +1290,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                     LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
                 sound->state = CSoundList::StatePlaying;
             }
+            ++sound;
             break;
         case CSoundList::StatePlaying: {
             AAA_OBJECTSTATUS status;
@@ -1297,6 +1298,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
             if (status.isStopped) {
                 if (sound->looped == 1) {
                     sound->state = CSoundList::StateWaiting;
+                    ++sound;
                 } else {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
@@ -1305,7 +1307,6 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
-                    continue;
                 }
             } else {
                 if (sound->looped == 1 && _g_Game->soundManager->frame == 0
@@ -1325,6 +1326,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                     FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, level, source);
                     AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 }
+                ++sound;
             }
             break;
         }
@@ -1332,9 +1334,12 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
             if (sound->looped == 1 && _g_Game->soundManager->frame == 0
                 && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1)
                 PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level);
+            ++sound;
+            break;
+        default:
+            ++sound;
             break;
         }
-        ++sound;
     }
 }
 
@@ -1345,7 +1350,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
     CSoundList* sound = self->sounds.begin();
     if (_g_Game->soundManager->enabled != 1)
         return;
-    for (; !self->sounds.atEnd(sound);) {
+    while (sound != self->sounds.end()) {
         switch (sound->state) {
         case CSoundList::StateTooFar:
             if (IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1) {
@@ -1354,6 +1359,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                     LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
                 sound->state = CSoundList::StatePlaying;
             }
+            ++sound;
             break;
         case CSoundList::StatePlaying: {
             AAA_OBJECTSTATUS status;
@@ -1361,6 +1367,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
             if (status.isStopped) {
                 if (sound->looped == 1) {
                     sound->state = CSoundList::StateWaiting;
+                    ++sound;
                 } else {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
@@ -1369,7 +1376,6 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
-                    continue;
                 }
             } else {
                 if (sound->looped == 1 && _g_Game->soundManager->frame == 0
@@ -1389,6 +1395,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                     FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, level, source);
                     AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 }
+                ++sound;
             }
             break;
         }
@@ -1396,9 +1403,12 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
             if (sound->looped == 1 && _g_Game->soundManager->frame == 0
                 && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1)
                 PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level);
+            ++sound;
+            break;
+        default:
+            ++sound;
             break;
         }
-        ++sound;
     }
 }
 
@@ -1420,6 +1430,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
                 sound->state = CSoundList::StatePlaying;
             }
+            ++sound;
             break;
         case CSoundList::StatePlaying: {
             AAA_SOURCE_3D_INFO source;
@@ -1428,6 +1439,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
             if (status.isStopped) {
                 if (sound->looped == 1) {
                     sound->state = CSoundList::StateWaiting;
+                    ++sound;
                 } else {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
@@ -1435,12 +1447,12 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                         SoundMessage message(slot, 0);
                         actor->HandleMessage(40, 0, &message);
                     }
-                    continue;
                 }
             } else if (sound->looped == 1 && _g_Game->soundManager->frame == 0
                        && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level) == 0) {
                 sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
                 sound->state = CSoundList::StateWaiting;
+                ++sound;
             } else {
                 if (sound->hotPoint != -1) {
                     matrix4 place;
@@ -1462,6 +1474,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(self, actor->level, source);
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
+                ++sound;
             }
             break;
         }
@@ -1469,9 +1482,12 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
             if (sound->looped == 1 && _g_Game->soundManager->frame == 0
                 && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level) == 1)
                 PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, actor->level);
+            ++sound;
+            break;
+        default:
+            ++sound;
             break;
         }
-        ++sound;
     }
 }
 }
@@ -1505,6 +1521,7 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                     LogWarning__5CGameFPCce(_g_Game, "failed to play sound. err:%d  Sound %d", result, sound->info.id);
                 sound->state = CSoundList::StatePlaying;
             }
+            ++sound;
             break;
         case CSoundList::StatePlaying: {
             AAA_SOURCE_3D_INFO source;
@@ -1513,11 +1530,12 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
             if (status.isStopped) {
                 if (sound->looped == 1) {
                     sound->state = CSoundList::StateWaiting;
+                    ++sound;
                 } else if (status.flags & 2) {
                     StopAndErase(self, sound, -1.0f);
-                    continue;
                 } else {
                     sound->state = CSoundList::StateStopped;
+                    ++sound;
                 }
             } else {
                 if (sound->looped == 1 && _g_Game->soundManager->frame == 0
@@ -1534,6 +1552,7 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                 source.velocity.z = particle->velocity.z;
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
+                ++sound;
             }
             break;
         }
@@ -1541,9 +1560,12 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
             if (sound->looped == 1 && _g_Game->soundManager->frame == 0
                 && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, microphone->level) == 1)
                 PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, microphone->level);
+            ++sound;
+            break;
+        default:
+            ++sound;
             break;
         }
-        ++sound;
     }
 }
 
