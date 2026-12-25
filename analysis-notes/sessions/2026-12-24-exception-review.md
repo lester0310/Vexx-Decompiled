@@ -124,3 +124,12 @@ likely one. None of the entries below has a form without such a statement.
   the vtable pointer, because constants of an inlined body are not marked unchanging. Retail issues the vtable store after that load, so in the original instruction stream the vtable store came after the load.
   In this compiler only the initializer of a base class runs before the vtable store. Measured: members in a second base class 31 (199 instructions; the stores go through a pointer `this + 36`),
   a class in between 35 (201; its own vtable store stays, because `flow` removes a dead store only when the next store follows directly). Not solved.
+
+### Second part (same night)
+
+| Entry | Answer | Basis |
+|---|---|---|
+| `GC_Input` `fn_80006DD4` | Keep. An empty inline debug report in an `else if` is ordinary release code; nothing more natural exists for a removed call. | records and source |
+| `skeleton_stream` `fn_800F94A4` | Keep, and it hardly counts as a guess: `skipAny` is correct general code (whole bytes, then the rest). | records and source |
+| `light_manager`, `player_claw_slash` | Keep. Same forced kind (a value that nothing reads); many forms are recorded and I have no new lever. | records only |
+| `HandleFootSphereCollision`, `particle`, `GC_Engine` | Keep. For the two `.stripped` cases the constants are in retail and their code is not, so no source without removed code can own them. | records only |
