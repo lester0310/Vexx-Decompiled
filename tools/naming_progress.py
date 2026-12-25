@@ -15,7 +15,7 @@ SYMBOLS = ROOT / "config/GJXP51/symbols.txt"
 NAMES = ROOT / "tools/names/names.tsv"
 
 SYMBOL_RE = re.compile(r"^(\S+) = \.?\w+:0x([0-9A-Fa-f]{8});.*\btype:(function|object)\b")
-ADDRESS_NAME = re.compile(r"^(fn|lbl|jumptable|gap)_[0-9A-Fa-f_]+$")
+ADDRESS_NAME = re.compile(r"^(fn|lbl|jumptable|gap)_(0x)?[0-9A-Fa-f_]+$")  # also fn_0x8022108C
 
 # (step numbers of the plan, title, state). Change the state here when a step starts or ends.
 STEPS = [
