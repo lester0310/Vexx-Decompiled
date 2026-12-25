@@ -16,6 +16,8 @@ Particle systems of a level.
 ## Attempts
 
 - 2026-12-24: 6/9 to 8/9 with real classes.
+- 2026-12-24 (PS2-first pass): `SpawnParticle` still 4 of 245. PS2 shows `start = find + strlen - 1` and `data + (start + 1)`; 11 forms gave 4 to 68. `flags` and `matrix` have equal priority (2 uses, 147 instructions). PS2 gives no
+  other hint. Next idea: something that makes the life of `flags` one instruction shorter.
 
 ## Blockers
 

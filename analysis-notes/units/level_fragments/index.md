@@ -1,9 +1,8 @@
 ---
 unit: game/level_fragments
 symbol: level_fragments
-status: open
-status: partial
-score: 8/9
+status: matched-instructions
+score: 9/9
 updated: 2026-12-24
 levers: []
 ---
@@ -20,7 +19,6 @@ Breakable pieces of a level.
 
 ## Blockers
 
-- `fn_80052EBC`: 23 of 38 instructions differ (17 with the best statement order). The stores of 1.0 are scheduled before the loads of 9.8 and 0.0. Tried: literals, chained assignments, a vector constructor, `extern float`, a search over the statement order. Best idea: constants as `const float` before a block, or stores made twice (playbook, 2026-12-24).
 Level fragments and the constructor of the level properties (0x80052C50-0x80052FE8).
 
 ## Attempts
@@ -29,3 +27,5 @@ Level fragments and the constructor of the level properties (0x80052C50-0x80052F
   Still different: retail loads 0 and 9.8 one after the other, then stores z, negates 9.8 (`fneg`), stores 112, y, x, 108. Ours stores x between the two loads. Tried: about 550 forms (order of the
   statements, chains, `Set` by value and by reference, 9.8 as literal, `const`, `static const` and label, `y = 9.8; y = -y`). A literal `-9.8f` in `Set(0, -9.8f, 0)` gives retail's order of loads and
   stores, but as one constant without `fneg`. Best idea: find a form in which the negation stays, but the scheduler sees it with the priority of a plain load.
+- 2026-12-24 (PS2-first pass): 9/9. `fn_80052EBC` 5 to 0. `y = -StandardGravity()`, an inline function that returns 9.8, keeps the `fneg` and gives retail's order; the settings are set by an inline function first, the vector and
+  the two -1 in the constructor. Found by a search over 8,400 bodies. The PS2 code gives only the order of the groups. Both function names are INFERRED.
