@@ -1,11 +1,9 @@
 // Vexx (GJXP51) - link
-// Range: 0x80056184 - 0x80057438
+// Range: 0x80056184 - 0x80057438. Owns .rodata 0x8025B124-0x8025B290.
 #include "game/link_types.hpp"
 
 extern "C" {
-extern const char lbl_8025B124[], lbl_8025B128[], lbl_8025B130[], lbl_8025B148[], lbl_8025B150[], lbl_8025B16C[],
-    lbl_8025B188[], lbl_8025B1B0[], lbl_8025B1DC[], lbl_8025B1F8[], lbl_8025B208[], lbl_8025B210[], lbl_8025B238[],
-    lbl_8025B240[], lbl_8025B250[];
+extern const char lbl_8025B124[] = "";   // the first string of the file in retail
 int fn_8005605C(x_std::strings& list, const char* text);
 }
 
@@ -14,9 +12,9 @@ enum { kMaxCauses = 10, kMaxEvents = 2000 };
 // 0x80056184 (2764 bytes): ParseAndCreateLinks__5CLinkFR21CQuickVector<P5CLink>R15CTextFileParserQ25CLink18ParsingContextType
 int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& parser, int) {
     int created = 0;
-    if (parser == lbl_8025B128) {
+    if (parser == "Link") {
         CLink* link = new CLink;
-        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B130, parser.Value());
+        Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading link '%s'...\n", parser.Value());
         int indentation = parser.Indentation();
         parser.GetNext();
         CLinkEvent* eventBuffer[kMaxEvents];
@@ -31,34 +29,34 @@ int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& par
         causes.last = causeBuffer;
         causes.limit = causeBuffer + kMaxCauses;
         while (!parser.IsDone() && parser.Indentation() >= indentation + 1) {
-            if (parser == lbl_8025B148) {
+            if (parser == "Cause") {
                 if (causes.empty()) {
                     if (fn_8005605C(names, parser.Value())) {
-                        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B150, parser.Value());
+                        Print__7CDebugIFiPCce(lbl_80309C16, 0, "  Permuting cause: '%s'\n", parser.Value());
                         for (int i = 0; i < int(names.size()); ++i) {
                             const char* name = names[i]->data;
                             CLinkCause* cause = _g_Game->CreateLinkCause(name);
                             if (cause) {
-                                Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B16C, name);
+                                Print__7CDebugIFiPCce(lbl_80309C16, 0, "  Link cause found: '%s'\n", name);
                                 if (!causes.full())
                                     causes.push_back(cause);
                                 else
-                                    LogWarning__5CGameFPCce(_g_Game, lbl_8025B188, kMaxCauses);
+                                    LogWarning__5CGameFPCce(_g_Game, "Too many causes in link: limit is %i", kMaxCauses);
                             } else {
-                                LogWarning__5CGameFPCce(_g_Game, lbl_8025B1B0, name);
+                                LogWarning__5CGameFPCce(_g_Game, "** ERROR ** Unrecognized link cause: '%s'", name);
                             }
                         }
                     } else {
                         const char* name = parser.Value();
                         CLinkCause* cause = _g_Game->CreateLinkCause(name);
                         if (cause) {
-                            Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B16C, name);
+                            Print__7CDebugIFiPCce(lbl_80309C16, 0, "  Link cause found: '%s'\n", name);
                             if (!causes.full())
                                 causes.push_back(cause);
                             else
-                                LogWarning__5CGameFPCce(_g_Game, lbl_8025B188, kMaxCauses);
+                                LogWarning__5CGameFPCce(_g_Game, "Too many causes in link: limit is %i", kMaxCauses);
                         } else {
-                            LogWarning__5CGameFPCce(_g_Game, lbl_8025B1B0, name);
+                            LogWarning__5CGameFPCce(_g_Game, "** ERROR ** Unrecognized link cause: '%s'", name);
                         }
                     }
                 }
@@ -68,22 +66,22 @@ int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& par
                     if (causes.empty()) {
                         parser.GetNext();
                     } else if (causes[0]->ParseProperty(parser)) {
-                        parser.NoteSuccess(lbl_8025B124);
+                        parser.NoteSuccess(&lbl_8025B124[0]);
                         for (int i = 1; i < causes.size(); ++i) {
                             if (!causes[i]->ParseProperty(parser))
-                                parser.NoteFailure(lbl_8025B1DC);
+                                parser.NoteFailure("Replicated cause property");
                         }
                         parser.GetNext();
                     } else {
-                        parser.NoteFailure(lbl_8025B1F8);
+                        parser.NoteFailure("Cause property");
                         parser.GetNext();
                     }
                 }
-            } else if (parser == lbl_8025B208) {
+            } else if (parser == "Events") {
                 if (parser.Count() > kMaxEvents)
-                    LogWarning__5CGameFPCce(_g_Game, lbl_8025B210, kMaxEvents);
+                    LogWarning__5CGameFPCce(_g_Game, "Too many events in link: limit is %i", kMaxEvents);
                 parser.GetNext();
-            } else if (parser == lbl_8025B238) {
+            } else if (parser == "Event") {
                 CLinkConditional* conditional = CLinkConditional::CreateByParsing(parser);
                 if (conditional) {
                     link->AddConditionals();
@@ -92,7 +90,7 @@ int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& par
                     CLinkEvent::ParseEvents(events, parser);
                 }
             } else {
-                parser.NoteFailure(lbl_8025B240);
+                parser.NoteFailure("Link property");
                 parser.GetNext();
             }
         }
@@ -122,7 +120,7 @@ int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& par
                 links.push_back(pair);
             }
             if (causes.size() != events.size()) {
-                LogWarning__5CGameFPCce(_g_Game, lbl_8025B250, causes.size(), events.size());
+                LogWarning__5CGameFPCce(_g_Game, "Multiple cause/event mismatch in link. %i causes, %i links", causes.size(), events.size());
                 for (int i = pairs; i < causes.size(); ++i) {
                     delete causes[i];
                     causes[i] = 0;
@@ -139,7 +137,7 @@ int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& par
 
 // 0x80056C50 (356 bytes): ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType
 void CLinks::ParseAndAddLinks(CTextFileParser& parser, int context) {
-    while (parser == lbl_8025B128) {
+    while (parser == "Link") {
         CLink* buffer[256];
         CQuickVector<CLink*> links(buffer, 256);
         int count = CLink::ParseAndCreateLinks(links, parser, context);

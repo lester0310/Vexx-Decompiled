@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Radial blur effect: drawing
 // Range: 0x801F259C - 0x801F30B4 (2840 bytes, 2 functions)
-// Built with -mps-float.
+// Built with -mps-float. Owns .rodata 0x80287E40-0x80287EA8, so the constants must stay literals.
 #include "game/minigame_decls.hpp"
 
 extern "C" {
@@ -145,4 +145,7 @@ void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
     fn_80013DC0(48, positions, colors, uvs, 0, 1);
     fn_8000601C(left, top, right, bottom);
 }
+
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_80287E7C[] = "Blocking on an async load for CRC=%x.\n";
 }

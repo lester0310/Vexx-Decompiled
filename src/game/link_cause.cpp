@@ -1,14 +1,86 @@
 // Vexx (GJXP51) - link_cause
-// Range: 0x80057438 - 0x800578E8
+// Range: 0x80057438 - 0x800578E8. Owns .rodata 0x8025B304-0x8025B728.
 #include "game/link_types.hpp"
 
 extern "C" {
 typedef CPredefined<CLinkCause, short> PredefinedCause;
-extern const PredefinedCause lbl_8025B50C[45];
-extern const char lbl_8025B304[];
-extern const char lbl_8025B308[];
-extern const char lbl_8025B30C[];
-extern const char lbl_8025B310[];
+CLinkCause* fn_8005D710();
+CLinkCause* fn_8005D760();
+CLinkCause* fn_8005D738();
+CLinkCause* fn_8005D5C8();
+CLinkCause* fn_8005D828();
+CLinkCause* fn_8005D878();
+CLinkCause* fn_8005D91C();
+CLinkCause* fn_8005D8F0();
+CLinkCause* fn_8005D850();
+CLinkCause* fn_8005D8A0();
+CLinkCause* fn_8005D668();
+CLinkCause* fn_8005D948();
+CLinkCause* fn_8005D788();
+CLinkCause* fn_8005D9E8();
+CLinkCause* fn_8005D7B0();
+CLinkCause* fn_8005D800();
+CLinkCause* fn_8005D7D8();
+CLinkCause* fn_8005D690();
+CLinkCause* fn_8005D6BC();
+CLinkCause* fn_8005D6E8();
+CLinkCause* fn_8005D970();
+CLinkCause* fn_8005D998();
+CLinkCause* fn_8005D8C8();
+CLinkCause* fn_8005DA38();
+CLinkCause* fn_8005D5F0();
+CLinkCause* fn_8005D618();
+CLinkCause* fn_8005D640();
+CLinkCause* fn_8005DA10();
+CLinkCause* fn_8005D9C0();
+// The causes by name, in alphabetical order. A value without a function makes a CSimpleLinkCause.
+static const PredefinedCause lbl_8025B50C[45] = {
+    {"AnimEnd", 16, 0},
+    {"CoBu", 2, fn_8005D710},
+    {"Collided", 1, fn_8005D760},
+    {"Contr", 19, fn_8005D738},
+    {"Counter", 18, fn_8005D5C8},
+    {"Damaged", 20, fn_8005D828},
+    {"Died", 22, 0},
+    {"Disembarked by", 9, fn_8005D878},
+    {"Drop", 23, fn_8005D91C},
+    {"Dropped", 24, fn_8005D8F0},
+    {"Embarked by", 10, fn_8005D878},
+    {"Entered", 11, fn_8005D850},
+    {"Entered by player with", 12, 0},
+    {"Exited", 13, fn_8005D850},
+    {"Focus", 25, fn_8005D8A0},
+    {"Held", 26, 0},
+    {"History", 7, fn_8005D668},
+    {"KeySeq", 27, fn_8005D948},
+    {"Level.", 28, fn_8005D788},
+    {"MemU", 29, fn_8005D9E8},
+    {"ModeChange", 5, fn_8005D7B0},
+    {"Name", 6, fn_8005D800},
+    {"NotTaken", 30, 0},
+    {"ParentModeChange", 31, fn_8005D7D8},
+    {"PathArrive", 17, fn_8005D690},
+    {"PathDepart", 21, fn_8005D6BC},
+    {"PerfFin", 32, fn_8005D6E8},
+    {"Platform", 35, fn_8005D970},
+    {"PlUse", 36, 0},
+    {"Released", 37, 0},
+    {"Setup", 39, 0},
+    {"Sound", 40, fn_8005D998},
+    {"Spawned", 41, fn_8005D8C8},
+    {"Taken", 33, 0},
+    {"TestPath", 42, fn_8005DA38},
+    {"Time", 43, fn_8005D5F0},
+    {"Timer Expired", 14, 0},
+    {"Tod", 3, fn_8005D618},
+    {"Todr", 4, fn_8005D640},
+    {"Took actor", 34, 0},
+    {"Turned off", 45, 0},
+    {"Turned on", 44, 0},
+    {"UpSt", 8, fn_8005DA10},
+    {"VidStr", 46, fn_8005D9C0},
+    {"Was reset", 38, 0},
+};
 const char* fn_800D4518(const CActor* actor);
 }
 
@@ -23,6 +95,32 @@ inline CLinkCause::CLinkCause() {
     lbl_803078DC.Add();
 }
 
+// 0x800575F4 (116 bytes): fn_800575F4
+inline CLinkCause::~CLinkCause() {
+    lbl_803078DC.Remove();
+}
+
+// 0x80057668 (48 bytes): fn_80057668
+inline int CLinkCause::IsTriggeredOnThisHost() const {
+    int mask = hosts;
+    return mask == 0 || (mask & _g_Game->host->mask) != 0;
+}
+
+// 0x80057698 (272 bytes): fn_80057698
+inline int CLinkCause::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    int value = result;
+    if (parser.Get("cM", &mode) || parser.Get("cR", &rechargeTime)) {
+        result = 1;
+    } else if (parser.Get("cP", &value)) {
+        result = 1;
+        hosts = value;
+    } else if (parser.Get("cC", &value)) {
+        result = 1;
+        formula = value;
+    }
+    return result;
+}
 
 extern "C" {
 // 0x80057438 (300 bytes): CreatePredefinedCause__10CLinkCauseFPCc
@@ -63,33 +161,9 @@ void fn_80057564(int initialize, int priority) {
         lbl_803078DC.highest = 0;
     }
 }
-}
 
-// 0x800575F4 (116 bytes): fn_800575F4
-inline CLinkCause::~CLinkCause() {
-    lbl_803078DC.Remove();
-}
-
-// 0x80057668 (48 bytes): fn_80057668
-inline int CLinkCause::IsTriggeredOnThisHost() const {
-    int mask = hosts;
-    return mask == 0 || (mask & _g_Game->host->mask) != 0;
-}
-
-// 0x80057698 (272 bytes): fn_80057698
-inline int CLinkCause::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    int value = result;
-    if (parser.Get(lbl_8025B304, &mode) || parser.Get(lbl_8025B308, &rechargeTime)) {
-        result = 1;
-    } else if (parser.Get(lbl_8025B30C, &value)) {
-        result = 1;
-        hosts = value;
-    } else if (parser.Get(lbl_8025B310, &value)) {
-        result = 1;
-        formula = value;
-    }
-    return result;
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_8025B318[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x800577A8 (64 bytes): fn_800577A8
