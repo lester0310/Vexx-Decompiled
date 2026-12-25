@@ -51,6 +51,7 @@ struct x_bitmap {
     unsigned char hasHeader;    // 31
     int Width() const { return hasHeader ? header->width : width; }
     int Height() const { return hasHeader ? header->height : height; }
+    void GetSize(int& w, int& h) const { w = Width(); h = Height(); }
 };
 
 // Values of AAA_Set3DParameterModulatorValue: 0 is the place of the sound, 1 its velocity.
@@ -417,14 +418,22 @@ struct CWaterWarpFullscreenEffect : CFullscreenEffect {
 };
 
 inline float Length(const Vec3& v) { return x_sqrt__Ff(v.dot(v)); }
+inline void Turn(Vec3& point, const float& sine, const float& cosine) {
+    float x = point.x;
+    float y = point.y;
+    point.x = cosine * x - sine * y;
+    point.y = cosine * y + sine * x;
+}
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
 // 0x8007C52C
 void CPrismEdgedBlurFullscreenEffect::Display() {
     if (!isActive())
         return;
-    int width = oldTarget->Width();
-    int height = oldTarget->Height();
+    int width;
+    if (oldTarget->hasHeader) width = oldTarget->header->width; else width = oldTarget->width;
+    int height;
+    if (oldTarget->hasHeader) height = oldTarget->header->height; else height = oldTarget->height;
     unsigned char r = static_cast<unsigned char>(red * 255.0f);
     unsigned char g = static_cast<unsigned char>(green * 255.0f);
     unsigned char b = static_cast<unsigned char>(blue * 255.0f);
@@ -446,7 +455,8 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
         Vec3 position = camera->position;
         radian3 rotation;
         GetRotations__6CActorCFP7radian3(camera, &rotation);
-        Vec3 move = position - lastPosition;
+        Vec3 move;
+        move = position - lastPosition;
         if (Length(move) > 0.25f) {
             lbl_802A4B08 = 1;
             if (lbl_802A4B04 > 0.1f)
@@ -469,7 +479,17 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     float stepH = (endH - h) / static_cast<float>(steps);
     float stepU = (1.0f - endU) / static_cast<float>(steps);
     for (int i = 0; i < steps; ++i) {
-        float alpha = i > 0 ? (lbl_802A4B08 == 1 ? lbl_802A4B04 : i < steps - 1 ? 0.7f : 0.95f) : 1.0f;
+        float alpha;
+        if (i > 0) {
+            if (lbl_802A4B08 == 1)
+                alpha = lbl_802A4B04;
+            else if (i < steps - 1)
+                alpha = 0.7f;
+            else
+                alpha = 0.95f;
+        } else {
+            alpha = 1.0f;
+        }
         fn_80012AD8(Color(r, g, b, static_cast<unsigned char>(alpha * 255.0f)), static_cast<float>(width) * 0.5f - w * 0.5f,
                     static_cast<float>(height) * 0.5f - h * 0.5f, 1.0f, w, h, u0, v0, u1, v1);
         w += stepW;
@@ -537,52 +557,51 @@ void CRadialBlurFullscreenEffect::Display() {
     Vec3 points[48];
     Color colors[48];
     TexCoord texCoords[48];
+    float step = 0.125f;
+    float first = -3.0f;
+    float range = 6.0f;
     for (int i = 0; i < 8; ++i) {
-        int n = i * 6;
-        points[n].x = -halfWidth;
-        points[n].y = -halfHeight;
-        points[n].z = 0.0f;
-        texCoords[n].u = 0.0f;
-        texCoords[n].v = 0.0f;
-        points[n + 1].x = halfWidth;
-        points[n + 1].y = -halfHeight;
-        points[n + 1].z = 0.0f;
-        texCoords[n + 1].u = 1.0f;
-        texCoords[n + 1].v = 0.0f;
-        points[n + 2].x = halfWidth;
-        points[n + 2].y = halfHeight;
-        points[n + 2].z = 0.0f;
-        texCoords[n + 2].u = 1.0f;
-        texCoords[n + 2].v = 1.0f;
-        points[n + 3].x = halfWidth;
-        points[n + 3].y = halfHeight;
-        points[n + 3].z = 0.0f;
-        texCoords[n + 3].u = 1.0f;
-        texCoords[n + 3].v = 1.0f;
-        points[n + 4].x = -halfWidth;
-        points[n + 4].y = halfHeight;
-        points[n + 4].z = 0.0f;
-        texCoords[n + 4].u = 0.0f;
-        texCoords[n + 4].v = 1.0f;
-        points[n + 5].x = -halfWidth;
-        points[n + 5].y = -halfHeight;
-        points[n + 5].z = 0.0f;
-        texCoords[n + 5].u = 0.0f;
-        texCoords[n + 5].v = 0.0f;
-        float angle = i * 0.125f * 6.0f - 3.0f;
+        points[i * 6].x = -halfWidth;
+        points[i * 6].y = -halfHeight;
+        points[i * 6].z = 0.0f;
+        texCoords[i * 6].u = 0.0f;
+        texCoords[i * 6].v = 0.0f;
+        points[i * 6 + 1].x = halfWidth;
+        points[i * 6 + 1].y = -halfHeight;
+        points[i * 6 + 1].z = 0.0f;
+        texCoords[i * 6 + 1].u = 1.0f;
+        texCoords[i * 6 + 1].v = 0.0f;
+        points[i * 6 + 2].x = halfWidth;
+        points[i * 6 + 2].y = halfHeight;
+        points[i * 6 + 2].z = 0.0f;
+        texCoords[i * 6 + 2].u = 1.0f;
+        texCoords[i * 6 + 2].v = 1.0f;
+        points[i * 6 + 3].x = halfWidth;
+        points[i * 6 + 3].y = halfHeight;
+        points[i * 6 + 3].z = 0.0f;
+        texCoords[i * 6 + 3].u = 1.0f;
+        texCoords[i * 6 + 3].v = 1.0f;
+        points[i * 6 + 4].x = -halfWidth;
+        points[i * 6 + 4].y = halfHeight;
+        points[i * 6 + 4].z = 0.0f;
+        texCoords[i * 6 + 4].u = 0.0f;
+        texCoords[i * 6 + 4].v = 1.0f;
+        points[i * 6 + 5].x = -halfWidth;
+        points[i * 6 + 5].y = -halfHeight;
+        points[i * 6 + 5].z = 0.0f;
+        texCoords[i * 6 + 5].u = 0.0f;
+        texCoords[i * 6 + 5].v = 0.0f;
+        float angle = i * step * range + first;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
             x_sincos__FfRfRf(angle * 0.01745329f, sine, cosine);
-            float x = points[n + j].x;
-            float y = points[n + j].y;
-            points[n + j].x = x * cosine - y * sine;
-            points[n + j].y = y * cosine + x * sine;
-            points[n + j].x += halfWidth;
-            points[n + j].y += halfHeight;
-            colors[n + j].r = r;
-            colors[n + j].g = g;
-            colors[n + j].b = b;
-            colors[n + j].a = 64;
+            Turn(points[i * 6 + j], sine, cosine);
+            points[i * 6 + j].x += halfWidth;
+            points[i * 6 + j].y += halfHeight;
+            colors[i * 6 + j].r = r;
+            colors[i * 6 + j].g = g;
+            colors[i * 6 + j].b = b;
+            colors[i * 6 + j].a = 64;
         }
     }
     fn_80013DC0(48, points, colors, texCoords, 0, 1);
@@ -623,8 +642,9 @@ void CRadialBlurFullscreenEffect::Clear() {
 
 // 0x8007D2EC
 CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
-    : CFullscreenEffect(lbl_802A4B18), depth(0), oldTarget(0), quadCount(64), unknown88(number), unknown92(0.0f), unknown96(0.0f),
+    : CFullscreenEffect(lbl_802A4B18), depth(0), oldTarget(0), unknown88(number), unknown92(0.0f), unknown96(0.0f),
       unknown100(1.0f), unknown104(0.0f), inward(0), unknown124(1), unknown128(1), unknown136(0) {
+    quadCount = 64;
     points = new Vec3[81];
     offsets = new Vec3[81];
     texCoords = new TexCoord[81];
@@ -637,17 +657,18 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     x_bitmap* screen = fn_8000630C();
     float width = screen->Width();
     float height = screen->Height();
-    TexCoord corner;
-    corner.u = 0.0f;
-    corner.v = 0.0f;
+    Vec3 corner;
+    float step = 0.125f;
+    corner.x = 0.0f;
+    corner.y = 0.0f;
     Vec3 center;
     center.x = width * 0.5f;
     center.y = height * 0.5f;
     center.z = 1.0f;
-    float stepX = width * 0.125f;
-    float stepY = height * 0.125f;
-    float y = 0.0f;
+    float stepX = width * step;
+    float stepY = height * step;
     float v = 0.0f;
+    float y = 0.0f;
     for (int i = 0; i < 9; ++i) {
         float x = 0.0f;
         float u = 0.0f;
@@ -662,10 +683,10 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
             colors[i * 9 + j].b = 255;
             colors[i * 9 + j].a = 255;
             x += stepX;
-            u += 0.125f;
+            u += step;
         }
         y += stepY;
-        v += 0.125f;
+        v += step;
     }
     SetCoordinateTarget(width * 0.5f, height * 0.5f, 1);
     unknown96 = 4.5f;
@@ -786,17 +807,21 @@ void CSuckHoleFullscreenEffect::Clear() {}
 
 // 0x8007DE70
 CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4B20), depth(0) {
-    columns = rows = 3;
-    pointColumns = pointRows = 4;
+    : CFullscreenEffect(lbl_802A4B20) {
+    rows = 3;
+    pointRows = 4;
     pointCount = 16;
-    amount = 0.03f;
+    columns = 3;
+    pointColumns = 4;
     quadCount = 9;
+    amount = 0.03f;
     oldTarget = 0;
     red = 64;
+    speedScaleY = 0.5f;
+    speedScaleX = 0.5f;
     green = 128;
     blue = 255;
-    speedScaleX = speedScaleY = 0.5f;
+    depth = 0;
     x_srand(static_cast<unsigned int>(x_GetTime__Fv()));
     int count = pointColumns * pointRows;
     ripples = new Ripple[count];
@@ -852,10 +877,10 @@ void CWaterWarpFullscreenEffect::Update() {
         int count = (columns + 1) * (rows + 1);
         while (count--) {
             ripples[count].x += ripples[count].speedX * _g_Game->frameTime;
-            if (ripples[count].x > 6.283185f)
-                ripples[count].x -= 6.283185f;
-            else if (ripples[count].x < -6.283185f)
-                ripples[count].x += 6.283185f;
+            if (ripples[count].x > 6.28318548f)
+                ripples[count].x -= 6.28318548f;
+            else if (ripples[count].x < -6.28318548f)
+                ripples[count].x += 6.28318548f;
             ripples[count].y += ripples[count].speedY * ripples[count].time * _g_Game->frameTime;
             if (ripples[count].time < 1.0f) {
                 ripples[count].time += _g_Game->frameTime;
@@ -901,7 +926,7 @@ void CWaterWarpFullscreenEffect::Clear() {
 
 struct String {
     char* data;
-    String() : data(static_cast<char*>(m_EmptyData__Q25x_std6string)) {}
+    String() { data = static_cast<char*>(m_EmptyData__Q25x_std6string); }
     String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
     ~String() {
         if (data != m_EmptyData__Q25x_std6string)
@@ -927,23 +952,26 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         self->id = -1;
         read = 1;
     } else {
-        int id;
-        char unused[8];
+        int id, variance, value;
+        char unused[5];
         if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
             self->id = id;
             String rest;
             rest = text;
             read = 1;
             int from = 0;
-            int at;
-            while ((at = rest.find("V=", from)) != -1) {
-                rest = rest.substr(at);
-                int variance, value;
-                if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
-                    ++from;
-                    self->variances[self->varianceCount].id = variance;
-                    self->variances[self->varianceCount].value = value;
-                    ++self->varianceCount;
+            for (;;) {
+                int at = rest.find("V=", from);
+                if (at != -1) {
+                    rest = rest.substr(at);
+                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
+                        ++from;
+                        self->variances[self->varianceCount].id = variance;
+                        self->variances[self->varianceCount].value = value;
+                        ++self->varianceCount;
+                    }
+                } else {
+                    break;
                 }
             }
         }
