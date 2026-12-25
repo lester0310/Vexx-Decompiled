@@ -48,3 +48,8 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
   the choice is `material && friction >= 0 ? ... : other.Friction()` with one `else` reached from two tests (so 0.0 is loaded again); and one variable `factor` holds the material's friction and then this actor's
   (lever of `fn_800C13C0`, see the playbook). About 50 forms measured before that.
   PS2 `Scale` and `Move` have a guarded first-time initialization of `_RecursionCount` where GameCube has its trace; initializer forms on GameCube (`= 0`, `= int()`, a `const int`) change nothing (4).
+- 2026-12-24 (Fable pass, `fn_800C812C`, still 3 of 321): the difference comes from the second scheduling pass (`-dR -fsched-verbose=4`), not the first. In the block of the early return the ready list holds
+  the load of the function pointer and the load of the `this` offset together; ours takes the offset first (`lha`, `lwz`, `add`, `mtlr`), retail the pointer (`lwz`, `lha`, `mtlr`, `add`). For `RenderMatrix` in the same
+  block ours takes the pointer first, as retail does. Retail's second `Render(matrix, field464)` (0x364) has our order, so the two call sites differ in the original. Measured, all 3 or worse: call with the
+  matrix as direct argument (66), `buffer` as argument (4), pointer instead of reference, the float as local or reference. Next: find what differs between the two sites (another overload, an inline wrapper, or a
+  different `this` adjustment) and compare the priorities the scheduler prints.
