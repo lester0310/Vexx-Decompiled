@@ -2370,3 +2370,18 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | Retail saves a null test in a register (`mfcr r30`, later `mtcrf 128,r30`), ours compares again | The first test and the later ones must use the same variable. `gcse` replaces a copy of the pointer only outside the block of the copy, so a helper `Ready(bitmap)` breaks it: put the test in the same inline function that sets the local | `CBaseTexture::ReadyBitmap` in `LoadImageFile` 3 to 0 |
 | `mr r3,r10; mr r10,r3; mr r3,r10` at the end, and the saved registers of reference parameters are rotated | Repeat the assignments in each branch of nested `if`s and put the value in a separate result variable. The compiler joins the branches after register allocation, but each store counts for the priority | `CBaseTexture::GetFrameInfo` 29 to 0 |
 | A constructor loads float constants one by one, right before their stores | Groups of members are set by inline functions **without parameters** that contain the constants. The group whose constants load last is a second function | `CGameSettings` 49 to 0 |
+
+### Levers of 2026-12-24 (second pass over near matches)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| Constructor: the member values are loaded before the address of the virtual table, although a sister class has the other order | The class derives from the sister class. Expand the base constructor: it stores the base table first, the dead store is deleted, but it moves the final table store to the end | `fn_8005E694` 19/19 |
+| Two spill slots of addresses are swapped, all else is equal | Slots follow the bucket of the address in the gcse hash table (`(register number + constant) % size`, see `-dG`). A parameter with the right type instead of a cast copy lowers all pseudo numbers by one | `fn_80047188` 544/544 |
+| A copied struct is read back through a pointer (`12(r8)`), ours forwards the values from the registers; or an address is computed again | Pass the source in a small object that holds a pointer (`struct Source { const T* value; Source(const T& v) : value(&v) {} }`), or as `const T* const&` | `Turn` 1663/1663, `fn_8004F6CC` 160/160 |
+| `addi` of a member's address stands before `addi rN,r1,X` of a local in a vector subtraction, ours the reverse | Inline getter that returns the member by reference: `CameraPosition(camera) - position` | `fn_80062240` 456/456 |
+| Two uses of a loaded value are in two registers (`mr r8,r10` after the load) | Something with a second jump to its end must stand between the load and the uses: a getter with an early `return`. One use reads the member again, the other the local | `fn_80061228` 57/57 |
+| `extsb r0,r0; cmpwi r0,0; beq; bge` on a `signed char` member, ours `extsb.` | The second test is an inline function (`UpdatesEarly(actor)`) | `fn_8004AEA4` 3 to 1 |
+| Format text address (`addi r3`) one place too early before a variadic call | The function returns `int`. `flip_returns.py` does not see functions behind a macro or with an `__asm__` name: test those by hand | `fn_802054EC` 115/115 |
+| Address of a container is computed for each call before a block, and kept after it | Real class: the container derives from the vector and has an empty inline constructor, elements go in through an inline `Add(text)` | `LoadPreCacheFiles` 87/87 |
+| Registers of two variables are swapped and one gets the preference of the other | Read the operands of `subf rD,rA,rB` (= rB - rA) again: the subtraction can be the wrong way round in our source. Then the code is wrong, not only the registers | `fn_8004F6CC` 4 to 0 |
+| `li r0,1; bgt; li r0,0` after a call, ours sets the 1 before the call in a saved register | `return f() > 0;` instead of a variable set to `true` first | `CLevel::Render` |

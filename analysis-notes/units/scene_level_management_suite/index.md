@@ -52,3 +52,13 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
 - 2026-12-24: `fn_8004EDAC` 2 to 0 with `damaged = 1;` after `TakeDamage` (PS2 order). 60 of 66 (`check.py`).
 - 2026-12-24: .rodata range is 0x80259E00-0x8025A498 (shared with `level_tail`; joining plan in `level_tail/index.md`). The order of our constants now equals retail, except for those that belong to `level_tail`
   (0x8025A210, A37C, A38C) and the unread 1e30 and 0.0 at 0x8025A48C. Levers: `CreateLevelActor` and `ReportAtrBytes` are inline functions, `lbl_802A4A64 = "\001ati"` is defined after `fn_80047188`.
+- 2026-12-24 (second pass): 59 to 62 of 66 by `tools/match/check.py`, 97 constants agree.
+  - Exact now: `LoadPreCacheFiles` (`Strings` derives from the vector, its inline constructor calls the vector's; `files.Add(name)`), `fn_80047188` (the parameter has the type `LevelObject*`; the extra
+    pseudo of a cast copy moved one bucket of the gcse hash table and swapped two spill slots), `fn_8004F6CC` (reference in `Now()`, second time read through a small object; also a real error: the
+    direction was `now - target`, retail has `target - now`).
+  - `fn_8004AEA4` 3 to 1 of 251, branch targets right (`UpdatesEarly(actor)` for the first test). Left: retail jumps from the first `push_back` to the `bl` of the last one. In our dump the last call is followed by
+    `(use (const_int 0))`, which flow adds when a call ends a block. So in retail a block with deleted code stood after the first insertion. About 45 forms tried.
+  - `CLevel::Render` 25 to 19 of 194: one `camera` variable for all loops, set to 0 at the top, and `HasCamera` as one `return`. Left: 880 unknown bytes of stack, and the 0 that the default constructor of the iterator
+    stores (retail keeps this dead store). Measured with `char unused[880]` (not in the source): only that store is missing. About 60 forms of the iterator tried.
+  - `fn_8004EDAC` 2 of 158, same as `fn_8005191C`: about 45 more forms (wrapper functions and classes, types of the last parameter, return type of `TakeDamage` and of the constructor). All 2 or worse.
+  - `fn_8004F94C`: unchanged, needs a decision about 8 unused bytes.

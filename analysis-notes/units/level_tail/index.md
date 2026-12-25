@@ -31,3 +31,8 @@ Rear part of Level.cpp (0x80050620-0x80052340). It uses `-mps-float` and shares 
      put `LoadActorTypes` after `ParseNextActor` ("Loading actor library", 0x8025A210), and `fn_80051E0C` and `SetDeity` after `fn_8004F234` (0x8025A37C, 0x8025A38C).
   4. Open: 7 functions of the suite (list in its index.md), and 1e30 and 0.0 at 0x8025A48C-0x8025A494, which nothing reads. They stand between the constants of the static initializer and those of `fn_80050F80`,
      so they belong to a stripped late inline function. A named constant comes too early there; try the label method first (own .rodata up to 0x8025A48C), otherwise it needs a `.stripped` approval.
+- `fn_8005191C` (74 instructions, 2 different): before the constructor of `DamageInfo`, retail has `li r6,0; addi r3,r1,8`, ours the reverse. Tried: `damaged = 1` before and after, copy initialization, a temporary in the call,
+  other types and `...` for the last argument, other return types of the callees. `fn_8004EDAC` in the suite has the same swap, so one lever should fix both. Best idea: another signature or a default argument of the constructor.
+- 2026-12-24 (second pass), `fn_8005191C`: 13 types of the last constructor parameter, a one-word class, inline getters for the 0, the 0 set before the loop, 7 return types of `TakeDamage`, and one flipped return type
+  for each of 141 declarations: never better than 2.
+
