@@ -2,7 +2,7 @@
 unit: game/actor_collision_response
 symbol: CActor (42 functions, 0x800BA00C-0x800C23E4)
 status: near-match
-score: 40/42
+score: 38/40
 updated: 2026-12-24
 levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
 ---
@@ -29,7 +29,7 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
   - Clear of the angles: constructors `vector3(float)` (list, assignment, `SetAll`), a static `Zero()`, `vector3().Clear()`: 25 to 33, none better.
   - Slot of 16 bytes: `push` in a chain or at function level, named temporaries for the products, the angles by constructor: the frame stays 4536 (or 4552).
 - 2026-12-24: .rodata prepared, not promoted. Order and values equal retail over 0x80267524-0x80267734, except in `Update` (open: 1e30 and 0.5 swapped). **Two original files**: Trajectory.cpp is
-  0x800BA00C-0x800BA1C4 with .rodata 0x80267524-0x80267598, both functions exact. As a unit of its own it can be completed now. Actor.cpp starts at 0x800BA1C4 / 0x80267598 and goes on in `actor_hierarchy_behavior_suite`
+  0x800BA00C-0x800BA1C4 with .rodata 0x80267524-0x80267598, both functions exact. It is the unit `trajectory` now, so 38 of 40 are left here. Actor.cpp starts at 0x800BA1C4 / 0x80267598 and goes on in `actor_hierarchy_behavior_suite`
   (0x80267734) and later units. In `fn_800C1AE8`, 1.0 comes first with `const float one = 1.0f;` at the start.
 
 ## Blockers
