@@ -589,12 +589,9 @@ void CRadialBlurFullscreenEffect::Display() {
         points[i * 6 + 5].z = 0.0f;
         texCoords[i * 6 + 5].u = 0.0f;
         texCoords[i * 6 + 5].v = 0.0f;
-        float step = 0.125f;
-        float first = -3.0f;
-        float range = 6.0f;
-        float angle = i * step * range + first;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
+            float angle = -3.0f + 6.0f * (i * 0.125f);      // -3 to 3 degrees
             x_sincos__FfRfRf(angle * 0.0174532925f, sine, cosine);
             Turn(points[i * 6 + j], sine, cosine);
             points[i * 6 + j].x += halfWidth;
@@ -670,7 +667,7 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     float stepY = height * step;
     float v = 0.0f;
     float y = 0.0f;
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i < 9; ++i, y += stepY, v += step) {
         float x = 0.0f;
         float u = 0.0f;
         for (int j = 0; j < 9; ++j) {
@@ -686,8 +683,6 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
             x += stepX;
             u += step;
         }
-        y += stepY;
-        v += step;
     }
     SetCoordinateTarget(width * 0.5f, height * 0.5f, 1);
     unknown96 = 4.5f;
