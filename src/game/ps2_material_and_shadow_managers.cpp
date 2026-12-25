@@ -288,10 +288,10 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
         return;
     if (!self->IsUsable(material))
         return;
-    int lastForce = -1;
-    int lastThrough = -1;
     float lastTime = -999.0f;
     const CAnimTimer* lastTimer = 0;
+    int lastThrough = -1;
+    int lastForce = -1;
     int lastShadowed = -1;
     int savedShadowed = self->shadowed;
     int first = 1;
@@ -321,11 +321,9 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
                 }
                 self->ApplyAlpha(material, client->alpha);
             } else {
-                lastTime = client->time;
-                lastTimer = client->timer;
                 previousShadowed = lastShadowed;
                 lastShadowed = self->shadowed;
-                ((CMaterialManager*)self)->ActivateMaterial(material, 0, lastTime, lastTimer);
+                ((CMaterialManager*)self)->ActivateMaterial(material, 0, lastTime = client->time, lastTimer = client->timer);
                 self->ApplyAlpha(material, client->alpha);
             }
             if (mesh) {

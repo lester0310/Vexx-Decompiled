@@ -2431,3 +2431,15 @@ Lever: the constructor call stands in an inline function whose result sets the f
 - Cross-jumping runs **after** the second scheduling pass. So retail's code can show a label right after the call (a shared tail) although the block went on at scheduling time.
 - Lever: where retail has the pointer load first and a shared tail follows the call, write the tail twice in the source (two early returns with the same statements) instead of one `if` around the first part. 3 to 0 of 321.
 - Check: another call site of the same function in retail (0x364) has `lha` first; there a label really follows the call.
+## `lwz r0,END; ...; mr rN,r0; cmpw rI,rN` before a list loop (`pad_opponent_choice`, 2026-12-24)
+
+Retail loads the end of a list into a scratch register and copies it before the first compare; a plain `end` gives a direct `lwz rN`, an iterator structure gives the copy after the branch.
+Lever: the end goes through a long-lived variable that is assigned again in the same block: `IntList::Iterator last(list.end()); near = last.p; int* end = near; for (near = list.begin(); ...)`.
+cse keeps `near` as canonical and writes `end = near`; gcse cannot propagate that copy because `near` changes later in the block; combine and regmove leave `tmp = mem; end = tmp`.
+Without the temporary object cse swaps `tmp = mem; near = tmp` and one more `mr` appears. Evidence: `analysis-notes/units/pad_opponent_choice/index.md`.
+
+## Order of several `li` at the start and which local is on the stack (`ps2_material_and_shadow_managers`, 2026-12-24)
+
+When the registers run out, the order of ALL declarations with a start value decides which local is spilled and whether reload takes its constant from another register (`stw r14,124(r1)`
+instead of `li r0,-1; stw r0`). Try all orders of the neighbours too (120 for five), not only of the two variables in the difference. A load that retail does after the `this` adjustment of a
+virtual call is an assignment inside the argument list (`f(a, last = p->x)`).
