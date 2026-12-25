@@ -1,4 +1,5 @@
 // Intersection (0x800B4184-0x800B680C): moving spheres against points, lines, edges and boxes.
+// Owns .rodata 0x802672A4-0x80267340.
 // Function names follow the PS2 release; field and parameter names are guesses.
 
 extern "C" float x_sqrt__Ff(float);
@@ -368,6 +369,9 @@ int fn_800B5188(CContact& contact, const vector3& point, const vector3& motion, 
     return hit;
 }
 
+// Constants of a function that the original linker removed; nothing reads them.
+extern const float lbl_802672F0[4] = { 0.0f, 0.01f, 1.0f, 0.0001f };
+
 // MovingSphereCollidesWithAxisAlignedBoxFaceZ: the side of the box at zero, looking along z.
 // The position is relative to the center of that side; "size" is half of the width and height, and the depth.
 int fn_800B5540(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
@@ -565,6 +569,9 @@ void fn_800B630C(CBox* box, const CSphereCast& cast) {
         box->high.z = cast.start.center.z + cast.start.radius + cast.motion.z;
     }
 }
+
+// Constant of a function that the original linker removed; nothing reads it.
+extern const float lbl_80267328 = 0.0f;
 
 // Do a box and a sphere overlap?
 bool fn_800B6434(const CBox& box, const sphere& ball) {

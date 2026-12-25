@@ -1,8 +1,8 @@
 ---
 unit: game/link_event
 symbol: link_event
-status: open
-score: 35/36
+status: matched
+score: 36/36
 updated: 2026-12-24
 levers: []
 ---
@@ -17,8 +17,5 @@ Events that a link sends.
 
 - 2026-12-24: 22/36 to 35/36.
 - 2026-12-24: the seconds-to-frames factor in `fn_800588B4` was wrong by one bit; it is `-1.0f / 60.0f` (0xBC888889).
-
-## Blockers
-
-- `verify_unit.py` reports FAIL with `reloc=None/None` for functions with float or string literals: the unit has no `.rodata` range in `splits.txt` yet. `check.py` counts them as exact and `constants.py` finds no wrong value.
-- `fn_800595BC`: 88 of 389 instructions differ. Retail keeps the result of the sender test in `r31`, ours in `cr4`, and ours has one more `addi r24,r25,1`. About 25 forms were tried (flag as bool, int and enum, test inside and before the loop, inline functions, order of declarations). Best idea: the flag is assigned in more than one place, so that it cannot live in a condition register.
+- 2026-12-24 (2): complete, 36/36. Owns `.rodata` 0x8025B9D4-0x8025BCBC. `Send` is defined after `fn_80059030` (order of the strings) as `static inline` functions: a method that is defined after `#pragma implementation` gets a separate copy, which retail does not have.
+  Retail has one more 0.0f at 0x8025BCBC that nothing reads, between the constant of the late `fn_80059CCC` and the table of event names. It is probably from the separate copy of the constructor of `CLinkEventState`, which the linker removed. No named constant can come at that place in this file, so the constant and the table (0x8025BCBC-0x8025C3E4) are the unit `link_event_names`, which has only data. `verify_unit.py` has nothing to compare there ("no target text symbols"); the image SHA-1 proves it.
