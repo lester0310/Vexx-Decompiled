@@ -103,6 +103,17 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
       parameter that reads more than the first field, or a struct copy), gcse would make the register of `&mirrored` one with two sets, as in the exact case above. Measure with `build/tmp/portal/metric.py`
       (prints position and live length of the two pointers) before the full score.
 
+  - Third pass (idea: a second pseudo for `fp+1144` or `fp+1080`), 7 forms, still 26. `cameraAngles` read through `PitchOf(const radian3&)`, `RotateXBy(matrix, const radian3&)` or a pointer: 26, the
+    address is folded to `fp+1144` and no pseudo is left (metric unchanged: 901 at position 10, 900 at 18). A real copy `radian3 cam = cameraAngles` does give the shared register and moves `901 = 707`
+    to position 6 (length 248, the order retail needs), but it adds 10 instructions (371 different). `newPosition` (`fp+1080`) written through `AddTo(vector3&, ...)`: 72. `cameraAngles` declared first: 34.
+    The operator form of `turn`: 230.
+    - Retail rules the idea out as the cause: `fp+1144` appears there only as `addi r8,r1,1144` (mirror branch) and as the call argument `addi r4,r1,1144` (`cameraAngles`); in the snapshot branch 1144 is inside
+      `targetMatrix`. A register with two sets would show a second `addi rN,r1,1144` into a saved register. So retail has the same single copy `mr r21,r8` as ours, and it is ranked after `901 = 707` for another reason.
+    - Open question for the next pass: why `rank_for_schedule` puts `1765 = 706` before `901 = 707` in ours. Both have priority and register weight equal by the dumps; the next rules are the relation to the
+      last scheduled instruction and the number of dependent instructions (`INSN_DEPEND`, which also counts users in other blocks of the same region). The SN source is in `GC source code/NGC_GNU_SRC/NGC/gcc/haifa-sched.c`
+      (`rank_for_schedule`, `priority`); `debug_dependencies` is not printed by this compiler. A form that changes the users of `&mirrored` (the copy inside `SetPortalPosition(mirrored)`) or of the temporary at
+      `fp+1160` after the loop is the place to look.
+
 ## Blockers
 
 - `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 26 differ, only the two address registers of the matrix copy at 0xC64. No wrong branch target. See the Fable pass of 2026-12-24.
