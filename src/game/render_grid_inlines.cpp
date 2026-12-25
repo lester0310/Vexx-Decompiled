@@ -1,0 +1,68 @@
+// Vexx (GJXP51) - separate copies of inline functions that were first used by the render grids (render_grids.cpp)
+// Range: 0x80244CB4 - 0x80244F84 (8 functions)
+
+#include "game/shared_inlines.hpp"
+
+extern "C" {
+// 0x80244CB4 (156 bytes)
+void fn_80244CB4(PointerVector* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+}
+
+extern "C" {
+// 0x80244D50 (292 bytes)
+void fn_80244D50(PointerVector* self, unsigned int count) { self->reserveItems(count); }
+}
+
+extern "C" {
+// 0x80244E74 (16 bytes)
+void* fn_80244E74(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
+}
+
+extern "C" {
+// 0x80244E84 (40 bytes)
+PointerVector* fn_80244E84(PointerVector* self) { return self->init(); }
+}
+
+extern "C" {
+// 0x80244EAC (112 bytes)
+void fn_80244EAC(PointerVector* self, void* const& value) {
+    if (self->capacity <= self->last)
+        fn_80244D50(self, self->size() + 1);
+    new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Pointer(value);
+    ++self->last;
+}
+}
+
+extern "C" {
+// 0x80244F1C (16 bytes)
+void fn_80244F1C(PointerVector* self) { self->popItem(); }
+}
+
+extern "C" {
+// 0x80244F2C (48 bytes)
+void fn_80244F2C(LinkNode* self, LinkNode* arg) {
+    LinkNode* next = arg->next;
+    LinkNode* prev = arg->prev;
+    if (arg == self->next)
+        self->next = next;
+    else
+        prev->next = next;
+    if (next)
+        next->prev = prev;
+}
+}
+
+extern "C" {
+// 0x80244F5C (40 bytes)
+void fn_80244F5C(LinkNode* self, LinkNode* arg) {
+    if (self->next)
+        self->next->prev = arg;
+    arg->next = self->next;
+    arg->prev = 0;
+    self->next = arg;
+}
+}

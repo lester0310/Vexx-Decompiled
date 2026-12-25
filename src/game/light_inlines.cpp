@@ -1,0 +1,82 @@
+// Vexx (GJXP51) - separate copies of inline functions that were first used by the light manager (light_manager.cpp)
+// Range: 0x8024227C - 0x80242AA4 (12 functions)
+
+#include "game/shared_inlines.hpp"
+
+extern "C" {
+// 0x8024227C (156 bytes)
+void fn_8024227C(PointerVector* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+}
+
+extern "C" {
+// 0x80242318 (156 bytes)
+void fn_80242318(PointerVector* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+}
+
+// 0x802423B4 (292 bytes)
+template <> void x_std::vector<CLight*, x_std::allocator<CLight*> >::reserve(unsigned int count) { reserveItems(count); }
+
+extern "C" {
+// 0x802424D8 (840 bytes)
+void fn_802424D8(PointerVector* self, unsigned int index, unsigned int count, void* const& value) { self->insertItems(index, count, value); }
+}
+
+extern "C" {
+// 0x80242820 (164 bytes)
+void fn_80242820(PointerVector* self, unsigned int count, void* value) {
+    unsigned int length = self->size();
+    if (count == 0)
+        self->clearItems();
+    else if (count > length)
+        fn_802424D8(self, length, count - length, value);
+    else if (count < length)
+        self->eraseItems(count, length - count);
+}
+}
+
+extern "C" {
+// 0x802428C4 (32 bytes)
+void fn_802428C4(int* dst, int* end, const int* src) {
+    while (dst != end) {
+        *dst = *src;
+        ++dst;
+    }
+}
+}
+
+extern "C" {
+// 0x802428E4 (40 bytes)
+PointerVector* fn_802428E4(PointerVector* self) { return self->init(); }
+}
+
+extern "C" {
+// 0x8024290C (40 bytes)
+PointerVector* fn_8024290C(PointerVector* self) { return self->init(); }
+}
+
+extern "C" {
+// 0x80242934 (56 bytes)
+void fn_80242934(Vector4* self) { self->clearItems(); }
+}
+
+// 0x8024296C (52 bytes)
+namespace x_std {
+template <> CLight** find<CLight**, CLight*>(CLight** first, CLight** last, CLight* const& value) { return findItem(first, last, value); }
+}
+
+// 0x802429A0 (112 bytes)
+template <> void x_std::vector<CLight*, x_std::allocator<CLight*> >::push_back(CLight* const& value) { pushItem(value); }
+
+// 0x80242A10 (148 bytes)
+template <> CLight** x_std::vector<CLight*, x_std::allocator<CLight*> >::erase(CLight** position) {
+    eraseItems(static_cast<unsigned int>(position - first), 1);
+    return position;
+}
